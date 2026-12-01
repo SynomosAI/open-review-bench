@@ -1,0 +1,26 @@
+# Acceptance run 2026-12-01T16:44:00+0800
+
+| # | station | result | detail |
+|---|---|---|---|
+| 1 | environment | PASS | python 3.13.18, cryptography 45.0.7 |
+| 2 | probe self-test | PASS | 9 checks |
+| 3 | probe four shapes | PASS | 4/4 shapes render with their own header |
+| 4 | seats self-test | PASS | 7 checks, 7 items |
+| 5 | seats table build | PASS | table built, 9 voice files (rc=0) |
+| 6 | gap cards | PASS | 19 cards, 2/9/8 |
+| 7 | dossier rebuild + tamper refusal | PASS | core+ops rebuilt; tampered record refused |
+| 8 | signing self-test | PASS | 4 checks incl. refusal path |
+| 9 | records chain | PASS | 6 records, genesis + 5 chained |
+| 10 | uc30 fixtures | PASS | 52 fixtures, digest_stable 30e36d64ac9c28a3 |
+| 11 | plan import | PASS | import self-test 7 checks |
+| 12 | format lock and schemas | PASS | locks 0 problems; formats ok |
+| 13 | tamper and delete drills | PASS | 10 attack cases behaved as claimed |
+| 14 | page links | PASS | "broken": 0, |
+
+14 of 14 stations passed.
+
+## What this does not prove
+
+- that a passing station is a good station: most of these check that a script still refuses what it should, not that the design is right;
+- that the run is reproducible on another machine: Python version and OS are printed above, and a green run elsewhere is not this run;
+- that anything here was reviewed by a second person.
