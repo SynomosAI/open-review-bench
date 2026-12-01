@@ -1,4 +1,4 @@
-# 中英对照页的漂移读数（2026-12-02 07:14 中国标准时间）
+# 中英对照页的漂移读数（2026-12-02 07:18 中国标准时间）
 
 由 `zh_drift.py` 生成，只读、不设门。中英两边本就各自独立维护，结构不同不算错；
 这份读数存在的唯一目的，是让我们在说「两边说的是同一件事」之前先看一眼数字。
@@ -14,10 +14,10 @@ An earlier version of this table counted 10 same / 7 differ / 2 bilingual. It wa
 | `FORMATS.md` | 7 / 7 | 27 / 27 | same shape |
 | `PANORAMA.md` | 8 / 8 | 20 / 21 | same shape |
 | `PRIVACY.md` | 8 / 8 | 24 / 19 | same shape |
-| `README.md` | 7 / 10 | 20 / 28 | base is bilingual; this separate page is the fuller text |
+| `README.md` | 7 / 10 | 21 / 28 | base is bilingual; this separate page is the fuller text |
 | `ROUNDS.md` | 6 / 6 | 18 / 15 | same shape |
 | `STATUS.md` | 4 / 4 | 9 / 9 | same shape |
-| `TRY.md` | 7 / 7 | 17 / 17 | same shape |
+| `TRY.md` | 7 / 7 | 18 / 18 | same shape |
 | `interop-report.md` | 5 / 5 | 12 / 13 | same shape |
 | `ats/ats.md` | 7 / 7 | 19 / 19 | same shape |
 | `ats/pics.md` | 5 / 5 | 12 / 12 | same shape |
