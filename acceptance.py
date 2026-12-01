@@ -239,7 +239,7 @@ def s_pins():
     if not os.path.isdir(base):
         return None, ("SKIP: _remote/ is not in this checkout (it is gitignored). "
                       "Run `python pins_fetch.py --fetch` first: remote-pins.json records a public URL "
-                      "and a sha256 for each text, so this station is runnable anywhere with network.", {}), {}
+                      "and a sha256 for each text, so this station is runnable anywhere with network."), {}
     checked, bad = 0, []
     for name, want in pins["locked"].items():
         p = os.path.join(base, name)
