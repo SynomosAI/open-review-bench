@@ -1,8 +1,6 @@
 # Competitors: who else answers without a human, and how far they go
 
-**[English](https://github.com/SynomosAI/open-review-bench/blob/main/COMPETITORS.md)** · **[中文](https://github.com/SynomosAI/open-review-bench/blob/main/COMPETITORS.zh-CN.md)** &nbsp;|&nbsp; [Open this page machine-translated into your language ↗](https://github-com.translate.goog/SynomosAI/open-review-bench/blob/main/COMPETITORS.md?_x_tr_sl=en&_x_tr_tl=zh-CN&_x_tr_hl=zh-CN)
-
-
+A field note, written 2026-12-01. English first, Chinese after. 英文在前，中文在后。
 
 We looked only at things we can point a link at, and only at the question this bench actually asks: **can a stranger say one sentence and get a computable answer, with nobody from the team online?** Not "does the product have more features".
 
@@ -49,3 +47,81 @@ We looked only at things we can point a link at, and only at the question this b
 We will not write "better than CodeRabbit", "first deterministic review bench", or "the only one that separates rounds". None of that is checkable, and the moment one number is wrong the whole bench reads as marketing. What is checkable today: three runs, one reply each, two rounds' worth of CI green, and a self-test that refuses a verdict.
 
 ---
+
+## 中文
+
+### 分赛道看现存的东西
+
+| 赛道 | 例子 | 它能自动答什么 | 它停在哪 |
+|---|---|---|---|
+| GitHub 上的智能体式 issue 分诊 | GitHub Next `gh-aw` 的 issue-triage 工作流 | 打标签并说明为什么，靠 Actions 里的模型 | 答案是**标签**；不形成证据，对错取决于当天那个模型 |
+| 重复检测 / 受理机器人 | GitHub Models 的去重示例 | "这条像 #1234" | 同样是建议性的、依赖模型 |
+| 仓库级分诊技能 | 我们读到的两份公开 `triage` SKILL.md | 一套角色状态机；第二份用 Jaccard 相似度（≥0.60 判重）**完全不用模型** | 最终仍落到人的动作清单，且明确不自动关闭 |
+| AI PR 评审 | CodeRabbit（1300 万 PR、200 万仓）、Greptile、Qodo、PR-Agent | 带严重级别的评审意见与一键修复 | 全是**建议性**；独立基准与厂商基准互相打架；没有可签名产物、没有托管链 |
+| 多智能体 issue"站会" | 社区的实测报告 | 起草、汇总、标阻塞 | 那份实测自己的结论：关闭与优先级必须留在人手上；吵的 agent 会被弃用 |
+
+### 别人几乎不做的三件事
+
+1. **不用模型也能答。** 我们找到的公开案例里，唯一同类是那个 Jaccard 判重——而它只会说"相似"。我们的 `probe.py` 答的是**你落在 19 张具名缺口卡的哪一张、谁能关门**，靠停用词表与字段权重，且自测里有一条：一旦它声称结论就判失败。
+2. **明说判不了什么。** 上面每一个机器人都停在"这是一个观察"。没有一个会出厂自带"我们判不了这个，某域专家能"——因为那会削弱它显得有用。我们把它设成未知输入的默认回答。
+3. **把轮次分开。** 分诊机器人把"机器说了"和"维护者决定了"混在同一条串、同一个口吻里。我们拆成 R0–R3（见 `ROUNDS.md`）：只有 R2 能产生批准，只有 R3 能称"已验证"。
+
+### 它们比我们强的地方（照实写）
+
+| 它们的优势 | 我们的现状 | 老实话 |
+|---|---|---|
+| 语义匹配（模型读懂意图） | 只有字符串与别名匹配 | 换一种说法我们可能接不住；换来的是确定性、无密钥、无成本。加模型回退**可以**，但必须标明是猜测，不是读数 |
+| 用户量与缺陷语料 | 14 天 0 次外部阅读 | 它们有 1300 万 PR 的反馈；我们只有 3 条测试 issue |
+| 跨 issue 记忆与判重 | 没有——只比对缺口卡与 subject | Jaccard 那套值得抄：纯集合运算，不花成本 |
+| 自动修复 / 一键建议 | 没有 | 不在范围内：我们不改，我们记 |
+| 多语言、多平台 | 只有 GitHub | 现阶段可接受；上 GitLab 是加一条工作流，不是重写 |
+
+### 学到手的（与没抄的）
+
+- **抄**：`concurrency: <workflow>-<issue>` 这个并发护栏（GitHub 自己的去重示例用的就是它）——我们曾经在没有它的时候真的回了两条，现在它写在 `triage.yml` 里。
+- **抄（候选）**：确定性相似度做第一道筛（它们的阈值 0.60），尚未实现。
+- **不抄**：每次状态变化都发一条机器人评论（它们的 agent 随便改标签；我们的回复是一个 issue 一条，这是设计）。
+- **不抄**：让模型来措辞。模型一旦写出"你的发现成立"，这个台子就发布了没人签过的结论。
+- **不抄**：自动关闭。四家评审产品与两份分诊技能都把关闭留给人；我们同意，而且更远一步——我们的机器**没有关闭这个调用**。
+
+### 我们不会写的那句话
+
+不写"比 CodeRabbit 更好"、"首个确定性评审台"、"唯一把轮次分开的"。这些都无法核验，一旦有一个数字错，整台就被读成营销。今天可核验的只有：三次实跑、每次一条回复、CI 两轮全绿、一份见到结论就判失败的自测。
+
+---
+
+## Stage by stage, against the best in each stage (2026-12-01)
+
+The lane table above asks who answers without a person. This table asks a different question: **at each stage of the work, who is already better than us, and by what mechanism**. A tool that beats us at one stage is not a competitor overall — but pretending the stage does not exist is how a bench ends up looking naive to the first expert who opens it.
+
+| Stage | Best in class | What they do that we do not | What we do instead | Honest gap |
+|---|---|---|---|---|
+| argument structure and visualisation | Adelard ASCE: GSN v3, CAE, modular GSN, change control across narrative / structure / evidence, a read-only viewer for reviewers | a navigable argument graph, reusable case patterns, impact analysis when a node changes | one sentence in, one named card or one `HUMAN` out | we have no argument graph at all; we chose a string matcher over a notation |
+| evidence change tracking | ASCE: flags changes in the underlying evidential documents and lets you assess impact | per-evidence change detection inside the tool | two lock files (`cards-lock.json`, `ledger-lock.json`) plus per-file sha256 in `remote-pins.json` | ours is coarser: whole-file digests, no per-node impact |
+| mapping to a standard's clauses | OpenCert (Eclipse, open source, ISO 26262 compliance module), NOR-STA (ISO/IEC 15026 TRUST-IT) | clause-level compliance checking against a standard model | 19 gap cards keyed to fields, not to clauses | no clause mapping; we deliberately do not interpret standards |
+| open, no-install command line | gsn2x (open-source GSN CLI) | a GSN CLI that emits documents | plain Python, one dependency, no install step | no notation output — nothing to hand a diagram-oriented reviewer |
+| item-level archive with provenance | OpenEval: one JSON schema per item, environment snapshots, 155k+ items, 10M responses | scale, and an item schema with contributor and provenance fields | 52 fixtures with `EXPECTED.json`, stable digest per run | two orders of magnitude smaller; our fixtures carry less provenance |
+| ground truth validated by outsiders | ReviewBench: 219 PRs, outside senior engineers re-labelled every finding with 96.6% agreement, six metrics, public leaderboard | blind re-labelling by people who did not build the set, plus a ranking | a written `expected` column, and boundary pairs | **zero outsiders have touched our expected values.** This is the largest real gap we have. |
+| resisting contamination | Vals: held-out twins, private test material, gap between named and hidden halves as the measurement | the score itself shows whether the test leaked | 8 boundary pairs (a sentence that must hit, a lookalike that must not) | same idea at miniature scale, four topics only |
+| audited submission and peer review | MLPerf Endpoints: third-party auditing, peer review, no interpolated numbers | an audit trail attached to each submitted result | reproducibility commands printed in every reply | no submission or audit pipeline; a run is reproducible, not audited |
+| scale and community | Kaggle: community-built evals, public notebooks, 53k models | volume, and the network effects that come with it | 19 cards, 52 fixtures, 15 acceptance stations | we have no community, and no plan to manufacture one |
+
+### What we take from this, and what we refuse
+
+Take, in our own idiom and this week:
+
+1. **The twin rule.** Every card should ship with a negative-control sentence that must *not* land on it — Vals's held-out twin, at our scale. We have four pairs today; the target is one per card.
+2. **Provenance on fixtures.** Each fixture gets an id, a source, and an expected value, so a stranger can tell what a number refers to. Partly done via `EXPECTED.json`.
+3. **Per-file change tracking.** Extend the locks to the pinned theory texts, so a swapped `SPEC.md` is as loud as an edited card.
+
+Refuse, and say why:
+
+- **an argument-graph editor.** It would make us authors of arguments, which is the one thing a bench must not be.
+- **clause-level compliance mapping.** It would put us in the position of reading a standard for you, which we cannot defend.
+- **a leaderboard.** Ranking submissions is a verdict; we answer with shapes, and a shape is not a score.
+
+### What this does not prove
+
+- that we found the best tool in each stage — this is one afternoon of reading vendor pages and surveys, not a systematic review;
+- that a stage we name is a stage that matters to the first outsider, who may care about none of them;
+- that being behind on every stage except the reply shape is survivable — that is an open question, not a settled claim.
