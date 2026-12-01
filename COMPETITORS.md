@@ -146,8 +146,8 @@ who already specifies this and how far past us they are. They are well past us.
 ### Where they are ahead, without softening it
 
 1. **Dimensionality.** AIP narrows across tools, budget, domains and time. Since 2026-12-02 we
-   read tools and domains as two string sets (`tool:` / `domain:` prefixes) and time as ISO date
-   strings, and we count hops against a declared depth. **Budget is now read, and it is the thinnest
+   read tools and domains as two string sets (`tool:` / `domain:` prefixes) and time as calendar dates
+   (so `2027-3-31` and `2027-03-31` are the same day), and we count hops against a declared depth. **Budget is now read, and it is the thinnest
    of the four**: one ceiling number inside one currency, so a per-tool budget, a percentage, or a
    hop pair in two currencies is counted as not comparable instead of guessed at. A wildcard is caught only when it is
    literally `*`; `all`, or "same domains as the parent", is not modelled.
