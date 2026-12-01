@@ -44,3 +44,12 @@ this page claimed "10 of 39", which counted the wrong set.
 - Not claimed: that declared equals checked. Today 10 of 39.
 - Not claimed: that a failing check means the surface is unsafe; it means the
   declaration and the repository disagree, which is a bookkeeping failure.
+
+## When was each of these last reached?
+
+`outward/last-probe.json` is a committed receipt: one anonymous GET per declared URL,
+one `checked_at` per row. On 2026-12-01 23:40 +0800 it read **24 reached, 15 unreachable
+from this machine, 1 login door** (the issue template). CI checks only that the receipt
+is present, covers every declared URL, and is younger than 14 days — it does no network
+itself, because a probe that fails inside CI is noise rather than proof. Regenerating it
+takes about three minutes on this connection.
