@@ -43,6 +43,18 @@ A person, if one answers, speaks in a separate comment. Only a signed human repl
 </details>"""
 
 # 中文侧的口语词 -> 缺口卡字段。英文侧直接按字段名与卡内英文词匹配。
+# English prose an outsider actually writes -> the field it belongs to.
+EN_ALIASES = {
+    "passport": "passport_subject", "identity verification": "passport_subject",
+    "verifier": "verifier_declared", "verification provider": "verifier_declared",
+    "scope covers": "scope_covers_act", "covered by the scope": "scope_covers_act",
+    "licence": "grant_current", "license": "grant_current", "valid until": "grant_current",
+    "enrolled": "grantee_enrolled", "onboarded": "grantee_enrolled",
+    "jurisdiction": "jurisdiction_evidence", "cross-border": "jurisdiction_evidence",
+    "sanctions list": "authority_ref", "official list": "authority_ref",
+    "duplicate": "duplicate_item", "entry order": "order", "sequence": "order",
+}
+
 ZH_ALIASES = {
     "去重": "duplicate_item", "重复入账": "duplicate_item", "重复": "duplicate_item",
     "声明": "claim", "越界": "claim",
@@ -92,8 +104,11 @@ def match(text, gaps, subjects):
         field = row["field"]
         en = (row.get("why_undecidable_en", "") + " " + row.get("our_equivalent_en", "")).lower()
         score = 0
-        if field.lower() in low:
-            score += 3
+        if re.search(r"(?<![a-z0-9_])" + re.escape(field.lower()) + r"(?![a-z0-9_])", low):
+            score += 3 if len(field) >= 8 else 1
+        for en_key, en_field in EN_ALIASES.items():
+            if en_field == field and en_key in low:
+                score += 2
         for w in words:
             if w in STOP or len(w) < 6:
                 continue
