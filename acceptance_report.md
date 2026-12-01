@@ -1,4 +1,4 @@
-# Acceptance run 2026-12-01T17:54:54+0800
+# Acceptance run 2026-12-01T17:58:16+0800
 
 | # | station | result | detail |
 |---|---|---|---|
@@ -16,7 +16,7 @@
 | 12 | card twins | PASS | 19/19 cards survived a lookalike |
 | 13 | interop table | PASS | 12 rows: 3 covered, 6 analogous, 3 absent -> interop-report.md |
 | 14 | outside worksheet | PASS | worksheet 12 rows, 7 selftests, example dry-run ok, unfilled form refused |
-| 15 | outreach drafts | PASS | 2 draft(s), clean |
+| 15 | outreach drafts | PASS | 3 draft(s), clean |
 | 16 | roles and permissions | PASS | 9 contributions, 5 roles -> roles-report.md |
 | 17 | format lock and schemas | PASS | locks 0 problems; formats ok |
 | 18 | tamper and delete drills | PASS | 10 attack cases behaved as claimed |
