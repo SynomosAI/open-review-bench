@@ -1,0 +1,56 @@
+{
+  "note": "Test purposes for the delegation claim, written in the shape a conformance laboratory would want: each has a precondition, a selection rule, a verdict rule and the artefact that decides it. This is not a TTCN-3 abstract test suite (X.292) and no laboratory has adopted it.",
+  "claim_under_test": "For a delegation record, four fields can be checked offline: who delegated to each hop, whether scope narrowed at each hop, whether each hop's authority resolves inside the record, and whether each hop says which hop it follows.",
+  "verdict_vocabulary": {
+    "pass": "the purpose's condition holds on the record",
+    "fail": "the purpose's condition does not hold, and the record is complete enough to say so",
+    "inconclusive": "the record cannot be read as a chain (chain_check.py exits 3), so no verdict is given"
+  },
+  "purposes": [
+    {
+      "id": "TP-DEL-01",
+      "title": "every hop declares its delegator",
+      "invariant": "delegator_not_declared",
+      "precondition": "the record parses as a chain with at least one hop, each hop carrying a non-empty id and a scope list",
+      "selection": "all hops",
+      "fail_when": "a hop's delegator field is absent or empty",
+      "pass_when": "every hop names a delegator",
+      "decided_by": "python delegation/chain_check.py --file <record>"
+    },
+    {
+      "id": "TP-DEL-02",
+      "title": "scope never widens along the chain",
+      "invariant": "scope_widens",
+      "precondition": "the record parses as a chain; each hop carries a scope list of strings",
+      "selection": "every hop after the first",
+      "fail_when": "a hop's scope contains an element absent from the scope of the hop it follows",
+      "pass_when": "each hop's scope is a subset of its predecessor's",
+      "decided_by": "python delegation/chain_check.py --file <record>"
+    },
+    {
+      "id": "TP-DEL-03",
+      "title": "each hop's authority resolves inside the record",
+      "invariant": "authority_not_resolvable",
+      "precondition": "the record parses as a chain",
+      "selection": "the first hop (must carry an external reference) and every later hop (must point at an earlier hop id)",
+      "fail_when": "a later hop's authority matches no earlier hop id, or the first hop's authority is neither urn:, did:, org: nor ext: prefixed",
+      "pass_when": "authority resolves in every hop",
+      "decided_by": "python delegation/chain_check.py --file <record>"
+    },
+    {
+      "id": "TP-DEL-04",
+      "title": "each hop says which hop it follows",
+      "invariant": "order_undeclared",
+      "precondition": "the record parses as a chain",
+      "selection": "every hop after the first",
+      "fail_when": "a hop's follows field does not equal the id of the hop immediately before it",
+      "pass_when": "follows matches at every hop",
+      "decided_by": "python delegation/chain_check.py --file <record>"
+    }
+  ],
+  "what_this_is_not": [
+    "not an implementation conformance statement (X.296) - that is ats/pics.md, and it is still ours to fill",
+    "not an abstract test suite in TTCN-3 (X.292); no laboratory has reviewed or adopted these purposes",
+    "not a judgement of whether a delegation is lawful; a pass means four fields held, nothing more"
+  ]
+}
