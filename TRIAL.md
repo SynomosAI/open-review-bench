@@ -17,7 +17,7 @@ Decision on 2026-12-01: this is not released to outsiders yet. It gets used by u
 | Day | sentence used | what came back | wrong? how | fixed? commit |
 |---|---|---|---|---|
 | 1 | `本台可以承接 W3C VC Data Model 2.0 的一致性测试套件` | `HUMAN` — the three-column ask (object / where the evidence sits / how far you can go), plus "this creates no record" | not wrong, but it exposes a real hole: no card is about *hosting or being judged by an upstream suite*, so every sentence like this must fall to `HUMAN`. The most common outward claim we make has nowhere to land. Written down, not fixed (it needs a new kind of object, not a keyword) | open, see below |
-| 2 |  |  |  |  |
+| 2 | subject `骨架:核心不变量`; asked whether the command it prints actually rebuilds that history | first rebuild printed `dossier.json sha256 7bfcefd2…`; a second rebuild printed `sha256 46e04c15…` — **the same history, two different digests** | yes, and it was our most load-bearing kind of wrong: the dossier stamped itself with the wall clock (`generated_at = now`), so every rebuild hashed differently. A digest nobody can reproduce is not evidence; "your numbers must match ours" was false for the one artefact that carries the numbers | **fixed in code, same day**: `generated_at` replaced by `as_of` = the newest record's own timestamp, so the file is a function of its contents only; `acceptance.py` now rebuilds twice and refuses to pass if any of `dossier.json` / `dossier.md` / `DOSSIER.sha256` differs by one byte |
 | 3 |  |  |  |  |
 | 4 |  |  |  |  |
 | 5 |  |  |  |  |
