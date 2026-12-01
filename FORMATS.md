@@ -64,6 +64,16 @@ Nothing else. No greeting, no thanks, no "great question", no follow-up question
 
 Rounds 1–3 argue. R0 does not argue; it sorts. A table makes sorting visible: the row you landed in, the row that is empty, the column that says who can close it. Prose would let the machine sound like it has an opinion, which it does not have the right to hold.
 
+## Live evidence, one issue per shape
+
+| Kind | Issue | What was said |
+|---|---|---|
+| `GAP` | [#4](https://github.com/SynomosAI/open-review-bench/issues/4) | "`stage_evidence` 这个字段为什么你们判不了？" - replied GAP-14 |
+| `SUBJECT` | [#5](https://github.com/SynomosAI/open-review-bench/issues/5) | asked for the full history of a subject we hold |
+| `HUMAN` | [#6](https://github.com/SynomosAI/open-review-bench/issues/6) | a sentence that fits no card and no subject |
+| `EMPTY` | [#10](https://github.com/SynomosAI/open-review-bench/issues/10) | a blank body - and the first two attempts (#8, #9) show a workflow bug, kept visible |
+
+Each thread carries exactly one machine comment. Issues #8 and #9 exist because the workflow could not run at all - that failure is part of the record, not erased.
 ## Check it yourself
 
 ```bash
