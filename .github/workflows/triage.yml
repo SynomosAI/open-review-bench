@@ -27,8 +27,7 @@ jobs:
           TITLE: ${{ github.event.issue.title }}
           BODY: ${{ github.event.issue.body }}
         run: |
-          printf '%s
-' "$BODY" > /tmp/in.txt
+          printf '%s\n' "$BODY" > /tmp/in.txt
 
       - name: probe, deterministically
         run: |
