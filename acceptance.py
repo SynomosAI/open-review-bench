@@ -187,6 +187,13 @@ def s_outreach():
     return ok, (a["out"] or a["err"]).strip()[-100:], {}
 
 
+def s_roles():
+    a = run([PY, os.path.join("roles", "role_map.py"), "--selftest"])
+    b = run([PY, os.path.join("roles", "role_map.py")])
+    ok = a["rc"] == 0 and b["rc"] == 0 and "9 contributions" in b["out"]
+    return ok, (b["out"] or b["err"]).strip()[-100:], {}
+
+
 def s_locks():
     a = run([PY, "locks.py", "--verify"])
     b = run([PY, "schema_check.py"])
@@ -243,6 +250,7 @@ def main(argv=None):
     station("interop table", s_interop)
     station("outside worksheet", s_worksheet)
     station("outreach drafts", s_outreach)
+    station("roles and permissions", s_roles)
     station("format lock and schemas", s_locks)
     station("tamper and delete drills", s_attack)
     station("page links", s_links)
