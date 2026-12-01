@@ -240,8 +240,10 @@ def s_delegation():
     a = run([PY, os.path.join("delegation", "chain_check.py"), "--selftest"])
     b = run([PY, os.path.join("delegation", "chain_check.py"), "--check"])
     c = run([PY, os.path.join("ats", "build_pdf.py"), "--check"])
-    ok = a["rc"] == 0 and b["rc"] == 0 and c["rc"] == 0
-    return ok, ("7 chains, six invariants, declared findings match, including a three-hop agent-to-agent-to-agent chain; the two-page pdf is exactly what "
+    d = run([PY, os.path.join("delegation", "chain_check.py"), "--aip",
+             os.path.join("delegation", "aip-example.json"), "--check"])
+    ok = a["rc"] == 0 and b["rc"] == 0 and c["rc"] == 0 and d["rc"] == 0
+    return ok, ("7 chains, six invariants, plus 2 chains written in AIP field names, all declared findings match; the two-page pdf is exactly what "
                 "the script builds" if ok
                 else (a["out"] + b["out"] + c["out"] or a["err"] + b["err"] + c["err"]).strip()[-120:]), {}
 
