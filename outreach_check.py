@@ -23,7 +23,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "outreach")
 
-REQUIRED_STATUS = ["DRAFT", "Not submitted", "No TIDA document number"]
+REQUIRED_STATUS = ["DRAFT", "Submission record"]
+STATUS_STATES = ("No TIDA document number", "Document number:")
 REQUIRED_SECTIONS = ["Proposed source", "Contact", "not claimed"]
 BANNED = [
     (r"world's first|first ever|首创|pioneered by us", "priority claim"),
@@ -46,6 +47,12 @@ def check_text(text):
     for phrase in REQUIRED_STATUS:
         if phrase not in text:
             problems.append("missing status phrase %r" % phrase)
+    if not any(s in text for s in STATUS_STATES):
+        problems.append("submission record says neither 'No TIDA document number' nor 'Document number:'")
+    if "Document number:" in text:
+        for phrase in ("Submitted by", "date filed"):
+            if phrase not in text:
+                problems.append("a document number is given but %r is missing" % phrase)
     for phrase in REQUIRED_SECTIONS:
         if phrase not in text:
             problems.append("missing %r" % phrase)
@@ -78,7 +85,8 @@ def run():
 def selftest():
     bad = []
     good = "\n".join([
-        "**Status: DRAFT. Not submitted. No TIDA document number.**",
+        "**Status: DRAFT.**",
+        "| Submission record | No TIDA document number |",
         "| Proposed source | someone |", "| Contact | someone |",
         "Cannot be shown, and is therefore not claimed: nothing.",
         "Citations are references, not endorsements.",
@@ -86,6 +94,9 @@ def selftest():
     ])
     if check_text(good):
         bad.append("a compliant draft was rejected")
+    with_number = good.replace("No TIDA document number", "Document number: TIDA-000")
+    if not any("Submitted by" in p for p in check_text(with_number)):
+        bad.append("a document number without a submitter line was accepted")
     for phrase, why in [("this is the world's first bench", "priority claim"),
                         ("approved by the group", "verdict claim"),
                         ("全面超越 competitors", "comparison claim")]:
@@ -100,7 +111,7 @@ def selftest():
         bad.append("a draft with no status block was accepted")
     for m in bad:
         print("FAIL " + m)
-    print("5 checks %s" % ("passed" if not bad else "failed"))
+    print("6 checks %s" % ("passed" if not bad else "failed"))
     return 0 if not bad else 1
 
 
