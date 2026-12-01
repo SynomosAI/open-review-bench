@@ -1,0 +1,8 @@
+name: hello2
+on: workflow_dispatch
+jobs:
+  hi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: ls -1 | head -5
