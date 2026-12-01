@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Six offline invariants for an AI-to-AI delegation chain.
+"""Six offline invariants for an AI-to-AI delegation chain, in our shape or in AIP's.
 
 This does not decide whether a delegation is lawful, who is accountable, or whether the
 delegates are who they claim to be. It decides six things that can be decided from the
@@ -13,17 +13,24 @@ record alone, and names the field that is missing when one of them fails:
                            an external reference for the first hop
   depth_exceeded           the chain is longer than the max_depth it itself declares
 
-The last two are narrow on purpose. `expires_widens` compares date strings, not lifetimes or
-clock skew; `depth_exceeded` counts hops, not anything the hops mean. Domains and budget -
-the other two dimensions of AIP - are not checked here and the page says so.
+Two input dialects:
+
+  our shape   hops carry `scope` (a list of strings)
+  AIP shape   hops carry `tools` and `domains` (lists), optional `budget`
+              -> converted to scope as `tool:<x>` / `domain:<x>`, so AIP's narrowing rule
+                 (child tools subset of parent tools, child domains subset of parent domains,
+                 no wildcard under a concrete parent) falls out of the same set comparison.
+                 `budget` is printed as NOT CHECKED; it is never part of the answer.
 
 Exit code is about the chain, not about the tool: 0 = no finding, 2 = at least one finding,
 3 = the file could not be read as a chain (so nothing was decided).
 
-    python delegation/chain_check.py                 # run the recorded chains
-    python delegation/chain_check.py --check         # every chain's declared finding must match
-    python delegation/chain_check.py --file mine.json  # someone else's chain
-    python delegation/chain_check.py --selftest      # prove the checker still bites
+    python delegation/chain_check.py                      # our seven recorded chains
+    python delegation/chain_check.py --check              # their expect must match the record
+    python delegation/chain_check.py --aip aip.json        # a chain written in AIP's names
+    python delegation/chain_check.py --aip aip.json --check
+    python delegation/chain_check.py --file yours.json
+    python delegation/chain_check.py --selftest           # the checker still bites
 """
 import argparse
 import hashlib
@@ -33,16 +40,14 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CHAINS = os.path.join(HERE, "chains.json")
+AIP_EXAMPLE = os.path.join(HERE, "aip-example.json")
 
 FINDINGS = ("delegator_not_declared", "order_undeclared", "scope_widens", "expires_widens",
             "authority_not_resolvable", "depth_exceeded")
 FIRST_HOP_EXTERNAL_PREFIX = ("urn:", "did:", "org:", "ext:")
 
 
-def load(path):
-    with open(path, encoding="utf-8") as f:
-        d = json.load(f)
-    chains = d["chains"] if isinstance(d, dict) else d
+def _validate(chains):
     if not isinstance(chains, list) or not chains:
         raise ValueError("no chains")
     for c in chains:
@@ -51,13 +56,74 @@ def load(path):
         for h in c["hops"]:
             if not isinstance(h.get("id"), str) or not h["id"]:
                 raise ValueError("a hop has no id")
-            if not isinstance(h.get("scope"), list):
-                raise ValueError("hop %r has no scope list" % h.get("id"))
+            if "scope" in h and not isinstance(h["scope"], list):
+                raise ValueError("hop %r has a non-list scope" % h.get("id"))
             if "expires" in h and not isinstance(h["expires"], str):
                 raise ValueError("hop %r has a non-string expires" % h.get("id"))
         if "max_depth" in c and not isinstance(c["max_depth"], int):
             raise ValueError("chain %r has a non-integer max_depth" % c.get("id"))
     return chains
+
+
+def load(path):
+    with open(path, encoding="utf-8") as f:
+        d = json.load(f)
+    chains = d["chains"] if isinstance(d, dict) else d
+    _validate(chains)
+    for c in chains:
+        for h in c["hops"]:
+            if not isinstance(h.get("scope"), list):
+                raise ValueError("hop %r has no scope list" % h.get("id"))
+    return chains
+
+
+def _as_list(v, what, hid):
+    if v is None:
+        return []
+    if not isinstance(v, list):
+        raise ValueError("hop %r has a non-list %s" % (hid, what))
+    return v
+
+
+def load_aip(path):
+    """Read a chain written in AIP field names; return (chains, notes).
+
+    tools and domains become `tool:x` and `domain:x` scope entries. budget is counted and
+    reported, never checked - the note says so on every run.
+    """
+    with open(path, encoding="utf-8") as f:
+        d = json.load(f)
+    raw = d["chains"] if isinstance(d, dict) else d
+    _validate(raw)
+    out = []
+    budget_hops = 0
+    for c in raw:
+        hops = []
+        for h in c["hops"]:
+            hid = h["id"]
+            tools = _as_list(h.get("tools"), "tools", hid)
+            domains = _as_list(h.get("domains"), "domains", hid)
+            if "scope" in h and (tools or domains):
+                raise ValueError("hop %r mixes scope with tools/domains" % hid)
+            if not tools and not domains and "scope" not in h:
+                raise ValueError("hop %r has neither scope nor tools/domains" % hid)
+            scope = h.get("scope") if "scope" in h else (
+                ["tool:%s" % t for t in tools] + ["domain:%s" % x for x in domains])
+            if h.get("budget") is not None:
+                budget_hops += 1
+            nh = dict(h)
+            nh.pop("tools", None)
+            nh.pop("domains", None)
+            nh.pop("budget", None)
+            nh["scope"] = scope
+            hops.append(nh)
+        out.append({"id": c.get("id"), "max_depth": c.get("max_depth"),
+                    "expect": c.get("expect", []), "hops": hops})
+    notes = {"budget_declared_on": budget_hops,
+             "budget_checked": False,
+             "budget_note": "budget is one of AIP's four narrowing dimensions and this checker "
+                            "does not check it: a stated budget changes no finding below."}
+    return out, notes
 
 
 def check_chain(chain):
@@ -89,7 +155,7 @@ def check_chain(chain):
                 out.append((hid, "authority_not_resolvable"))
         seen.append(hid)
         prev_scope = h["scope"]
-        prev_expires = h.get("expires", prev_expires if i else None)
+        prev_expires = h["expires"] if "expires" in h else prev_expires
     md = chain.get("max_depth")
     if isinstance(md, int) and len(chain["hops"]) > md:
         out.append((chain["hops"][md]["id"], "depth_exceeded"))
@@ -101,7 +167,7 @@ def digest(chains):
     return hashlib.sha256(body.encode("utf-8")).hexdigest()
 
 
-def render(chains):
+def render(chains, notes=None):
     lines = ["| chain | hop | finding |", "|---|---|---|"]
     total = 0
     for c in chains:
@@ -113,17 +179,15 @@ def render(chains):
             lines.append("| %s | %s | `%s` |" % (c["id"], hid, f))
     lines += ["", "%d chain(s), %d finding(s), digest %s" % (len(chains), total, digest(chains)[:16]), "",
               "This says which named field is missing, not whether the delegation is lawful."]
+    if notes:
+        lines += ["", "%s (%d hop(s) declare a budget)" %
+                  (notes["budget_note"], notes["budget_declared_on"])]
     return "\n".join(lines)
 
 
-def run_file(path):
-    chains = load(path)
-    print(render(chains))
-    return 2 if any(check_chain(c) for c in chains) else 0
-
-
-def check_declared():
-    chains = load(CHAINS)
+def check_declared(path=CHAINS, chains=None):
+    if chains is None:
+        chains = load(path)
     bad = []
     for c in chains:
         got = [f for _, f in check_chain(c)]
@@ -138,12 +202,19 @@ def check_declared():
     return 0
 
 
+def run_file(path, notes=None):
+    chains = load(path)
+    print(render(chains, notes))
+    return 2 if any(check_chain(c) for c in chains) else 0
+
+
 def selftest():
     import copy
     import tempfile
     chains = load(CHAINS)
     base = chains[0]
     deep = [c for c in chains if c["id"] == "ai-to-ai-to-ai"][0]
+    aip, notes = load_aip(AIP_EXAMPLE)
     checks = {}
     checks["clean_chain_has_no_finding"] = check_chain(base) == []
     checks["three_hop_clean_has_no_finding"] = check_chain(deep) == []
@@ -165,6 +236,17 @@ def selftest():
                                                     [f for _, f in check_chain({"id": "x", "hops": [
                                                         {"id": "h1", "delegator": "org:a", "delegate": "agent:b",
                                                          "scope": ["read"], "authority": "somewhere"}]})])
+
+    aip_clean = [c for c in aip if c["id"] == "aip-clean"][0]
+    checks["aip_chain_converts_and_is_clean"] = check_chain(aip_clean) == []
+    checks["aip_tools_become_prefixed_scope"] = aip_clean["hops"][0]["scope"] == [
+        "tool:read", "tool:settle", "domain:claims", "domain:payment"]
+    checks["aip_wildcard_domain_under_concrete_parent_is_widening"] = (
+        "scope_widens" in [f for _, f in check_chain([c for c in aip if c["id"] == "aip-domain-wildcard"][0])])
+    checks["aip_budget_is_counted_but_not_checked"] = (
+        notes["budget_declared_on"] == 2 and notes["budget_checked"] is False)
+    checks["aip_check_mode_recomputes_expect"] = check_declared(chains=aip) == 0
+
     checks["deterministic"] = digest(chains) == digest(chains)
     tmp = tempfile.mkdtemp()
     p = os.path.join(tmp, "broken.json")
@@ -184,10 +266,21 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--file")
+    ap.add_argument("--aip")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args(argv)
     if a.selftest:
         return selftest()
+    if a.aip:
+        try:
+            chains, notes = load_aip(a.aip)
+        except (ValueError, KeyError) as e:
+            print("cannot read %s as an AIP chain: %s" % (a.aip, e))
+            return 3
+        if a.check:
+            return check_declared(chains=chains)
+        print(render(chains, notes))
+        return 2 if any(check_chain(c) for c in chains) else 0
     if a.check:
         return check_declared()
     if a.file:
@@ -196,8 +289,9 @@ def main(argv=None):
         except (ValueError, KeyError) as e:
             print("cannot read %s as a chain: %s" % (a.file, e))
             return 3
-    print(render(load(CHAINS)))
-    return 2 if any(check_chain(c) for c in load(CHAINS)) else 0
+    chains = load(CHAINS)
+    print(render(chains))
+    return 2 if any(check_chain(c) for c in chains) else 0
 
 
 if __name__ == "__main__":
