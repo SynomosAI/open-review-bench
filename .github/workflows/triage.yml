@@ -56,7 +56,7 @@ jobs:
 
           body = open('/tmp/probe/reply.md', encoding='utf-8').read()
           kind = json.load(open('/tmp/probe/probe.json', encoding='utf-8'))
-          body += ("\n\n<sub>probe: `%s` · 自动回复，人工复核会另行出现。"
+          body += ("\n\n<sub>probe: `%s` · automatic reply; a human review, if any, appears separately."
                    " No model was called; this reply is a string match against the gap cards.</sub>\n"
                    % kind['kind'])
           req = urllib.request.Request(base, data=json.dumps({"body": body}).encode(), headers=dict(hdr, **{"Content-Type": "application/json"}))
