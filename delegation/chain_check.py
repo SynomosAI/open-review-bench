@@ -217,6 +217,15 @@ def empty_scope_entries(chains):
     return sum(len([x for x in h["scope"] if not str(x).strip()]) for c in chains for h in c["hops"])
 
 
+def limitations(chains):
+    """What this run did not compare. The text output prints these; the JSON must too."""
+    cmp_, skip_ = budget_pairs(chains)
+    return {"empty_scope_entries": empty_scope_entries(chains),
+            "unreadable_expires": unreadable_expires(chains),
+            "budget_pairs_compared": cmp_,
+            "budget_pairs_not_comparable": skip_}
+
+
 def check_chain(chain):
     """Return [(hop_id, finding)] for everything the record can decide."""
     out = []
@@ -295,13 +304,14 @@ def render(chains, notes=None):
     lines += ["", "%d chain(s), %d finding(s), digest %s" % (len(chains), total, digest(chains)[:16]), "",
               "This says which named field is missing, not whether the delegation is lawful."]
     if notes:
-        nempty = empty_scope_entries(chains)
+        lim = limitations(chains)
+        nempty = lim["empty_scope_entries"]
         if nempty:
             lines += ["", "%d empty scope entr(y/ies) were dropped before comparison." % nempty]
-        nbad = unreadable_expires(chains)
+        nbad = lim["unreadable_expires"]
         if nbad:
             lines += ["", "%d hop(s) state an expiry that is not an ISO date; no such date was compared." % nbad]
-        cmp_, skip_ = budget_pairs(chains)
+        cmp_, skip_ = lim["budget_pairs_compared"], lim["budget_pairs_not_comparable"]
         lines += ["", "%s (%d hop(s) declare a budget; %d pair(s) compared, %d not comparable)" %
                   (notes["budget_note"], notes["budget_declared_on"], cmp_, skip_)]
     return "\n".join(lines)
@@ -323,7 +333,7 @@ def as_json(chains, notes=None):
                     "clean": not check_chain(c),
                     "findings": [{"hop": h, "finding": f} for h, f in check_chain(c)]}
                    for c in chains],
-        "notes": notes or {},
+        "notes": dict(notes or {}, **limitations(chains)),
     }
     return json.dumps(body, sort_keys=True, ensure_ascii=False, indent=2) + "\n"
 
@@ -389,6 +399,18 @@ def selftest():
     checks["urn_and_did_still_count"] = (is_absolute_reference("urn:example:policy")
                                          and is_absolute_reference("did:web:example.com"))
     checks["bare_label_is_not_external"] = not is_absolute_reference("policy-clause-9.2")
+    e = copy.deepcopy(base); e["hops"][1]["scope"] = ["read", ""]
+    bj = json.loads(as_json([e]))
+    checks["json_reports_what_it_did_not_compare"] = bj["notes"]["empty_scope_entries"] == 1
+    dj = json.loads(as_json([m]))
+    checks["json_reports_unreadable_dates"] = dj["notes"]["unreadable_expires"] == 1
+    cj = json.loads(as_json(aip, notes))
+    checks["json_reports_budget_pair_counts"] = (
+        cj["notes"]["budget_pairs_compared"] == 2 and cj["notes"]["budget_pairs_not_comparable"] == 0
+        and cj["notes"]["budget_checked"] is True)
+    basej = json.loads(as_json([base]))
+    checks["json_says_zero_when_nothing_was_skipped"] = all(
+        v == 0 for v in basej["notes"].values())
     checks["empty_scope_entry_is_dropped_and_counted"] = (
         empty_scope_entries([{"id": "x", "hops": [{"id": "a", "scope": ["", "read"]}]}]) == 1)
     cs = copy.deepcopy(base)
