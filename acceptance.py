@@ -237,9 +237,9 @@ def s_pins():
     pins = json.load(open(os.path.join(HERE, "remote-pins.json"), encoding="utf-8"))
     base = os.path.join(HERE, "_remote")
     if not os.path.isdir(base):
-        return None, ("SKIP: local-only inputs absent (_remote/ not in this checkout). "
-                      "This station can only be run where the returned texts were stored; "
-                      "an outside clone cannot run it and must not count it as passed."), {}
+        return None, ("SKIP: _remote/ is not in this checkout (it is gitignored). "
+                      "Run `python pins_fetch.py --fetch` first: remote-pins.json records a public URL "
+                      "and a sha256 for each text, so this station is runnable anywhere with network.", {}), {}
     checked, bad = 0, []
     for name, want in pins["locked"].items():
         p = os.path.join(base, name)
