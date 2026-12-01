@@ -155,6 +155,12 @@ def s_import():
     return ok, ("import self-test 7 checks" if ok else (r.out or r.err).strip()[-120:])
 
 
+def s_twins():
+    r = run([PY, "twin_check.py"])
+    ok = r["rc"] == 0 and "19/19" in r["out"]
+    return ok, ("19/19 cards survived a lookalike" if ok else (r["out"] or r["err"]).strip()[-120:]), {}
+
+
 def s_locks():
     a = run([PY, "locks.py", "--verify"])
     b = run([PY, "schema_check.py"])
@@ -207,6 +213,7 @@ def main(argv=None):
     station("records chain", s_records)
     station("uc30 fixtures", s_uc30)
     station("plan import", s_import)
+    station("card twins", s_twins)
     station("format lock and schemas", s_locks)
     station("tamper and delete drills", s_attack)
     station("page links", s_links)
