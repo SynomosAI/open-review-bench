@@ -1,0 +1,11 @@
+{
+ "sha256": "e6dbf2ead41919a617875b799786041ca7f4444a935821e490f4b4168260c448",
+ "cards": 19,
+ "status_mix": {
+  "covered": 2,
+  "analogous": 9,
+  "out_of_scope": 8
+ },
+ "note": "Anything that changes this file must run `python locks.py --write cards` in a commit that says why. The lock is a tripwire, not a signature.",
+ "at": "2026-12-01T16:29:12+0800"
+}
