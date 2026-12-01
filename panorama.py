@@ -44,14 +44,9 @@ def numbers():
     p = os.path.join(HERE, "interop", "filed.jsonl")
     if os.path.exists(p):
         filed = sum(1 for l in open(p, encoding="utf-8") if l.strip())
-    acc = None
-    ap = os.path.join(HERE, "acceptance_report.json")
-    if os.path.exists(ap):
-        try:
-            data = json.load(open(ap, encoding="utf-8"))
-            acc = (sum(1 for s in data["stations"] if s["ok"]), len(data["stations"]))
-        except Exception:
-            acc = None
+    # 站数从 acceptance.py 自己数出来，不看上一次运行的报告：报告会被任何一次本地重跑改写，
+    # 而首页描述的是「这个仓里定义了多少站」，这件事在每份副本里都一样。
+    acc = len(re.findall(r"^def s_[a-z0-9_]+\(", open(os.path.join(HERE, "acceptance.py"), encoding="utf-8").read(), re.M))
     rm = json.load(open(os.path.join(HERE, "roles", "role-map.json"), encoding="utf-8"))
     th = {k: 0 for k in ("phase", "no-trust", "unit-of-interop", "none")}
     for c in cards:
@@ -66,7 +61,7 @@ def numbers():
         "rows_total": len(conf["rows"]),
         "covered": verdicts["covered"], "analogous": verdicts["analogous"], "absent": verdicts["absent"],
         "filings": filed,
-        "acceptance": "%d/%d" % acc if acc else "not run",
+        "acceptance": str(acc) if acc else "not defined",
         "contributions": len(rm["contributions"]),
         "assigned": sum(1 for c in rm["contributions"] if c["owner"] != "unassigned"),
         "th_phase": th["phase"], "th_notrust": th["no-trust"], "th_unit": th["unit-of-interop"],
@@ -83,7 +78,7 @@ BLOCK = """<!-- counts:start -->
 | sealed records | {records} |
 | rows in the interoperability table | {rows_total} ({covered} covered, {analogous} analogous, {absent} absent) |
 | outside filings (someone who is not us) | **{filings}** |
-| acceptance stations passing | {acceptance} |
+| acceptance stations defined (last run: `acceptance_report.md`) | {acceptance} |
 | cards that illustrate a claim on the theory page | {th_linked} of {cards} ({th_phase} on §1 phase, {th_notrust} on §2 no-trust, {th_unit} on §3 unit-of-interop; {th_none} on no claim) |
 | contribution packages, assigned | {contributions}, {assigned} assigned |
 <!-- counts:end -->"""
