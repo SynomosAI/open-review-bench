@@ -1,0 +1,12 @@
+{
+  "name": "report",
+  "applies_to": "every markdown report this bench writes (acceptance_report.md, finance_report.md, import/report_*.md)",
+  "required": ["title", "table", "counts", "does_not_prove_block"],
+  "rules": {
+    "title": "the first non-empty line starts with '# '",
+    "table": "at least one markdown table row starting with '| '",
+    "counts": "at least one table whose header mentions a count of checks, statements, or stations",
+    "does_not_prove_block": "a heading 'What this does not prove' followed by at least one '- ' bullet",
+    "forbidden_verdict_words": ["approved", "passed review", "certified", "verified by us"]
+  }
+}
