@@ -2,6 +2,19 @@
 
 **[English](https://github.com/SynomosAI/open-review-bench/blob/main/ROUNDS.md)** · **[中文](https://github.com/SynomosAI/open-review-bench/blob/main/ROUNDS.zh-CN.md)** &nbsp;|&nbsp; [Open this page machine-translated into English ↗](https://github-com.translate.goog/SynomosAI/open-review-bench/blob/main/ROUNDS.zh-CN.md?_x_tr_sl=zh-CN&_x_tr_tl=en&_x_tr_hl=en)
 
+```mermaid
+flowchart LR
+  IN["有人说一句话"] --> E{"R0 · Echo<br/>字符串匹配，不调模型"}
+  E -->|"落在某张缺口卡"| G["GAP<br/>卡号 · 为什么判不了 · 谁能关门"]
+  E -->|"点了某个对象"| S["SUBJECT<br/>一条命令调全部历史"]
+  E -->|"什么都没命中"| H["HUMAN<br/>人需要的三样"]
+  E -->|"正文为空"| M["EMPTY<br/>该填什么"]
+  G --> S1["R1 · 具名席位<br/>只写刚算出来的读数"]
+  H --> S1
+  S --> S1
+  S1 --> P["R2 · 持有人<br/>签名，或书面拒绝"]
+  P --> W["R3 · 独立见证<br/>唯一能说已验证的轮"]
+```
 ### 四轮
 
 | 轮 | 谁动 | 由什么触发 | 产出 | 退出条件 |
