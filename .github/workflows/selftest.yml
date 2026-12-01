@@ -39,3 +39,9 @@ jobs:
           else
             echo 'refused as expected (exit 2)'
           fi
+
+      - name: link check
+        run: |
+          python3 linkcheck.py --selftest
+          python3 linkcheck.py
+
