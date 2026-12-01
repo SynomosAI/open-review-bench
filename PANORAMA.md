@@ -25,7 +25,7 @@ Nothing else is needed to start. The other sixty-odd scripts exist for the day s
 | thing | count |
 | --- | --- |
 | python scripts in the repository | 33 |
-| markdown pages | 52 |
+| markdown pages | 53 |
 | gap cards, each with a lookalike pair | 19 / 19 pairs |
 | sealed records | 6 |
 | rows in the interoperability table | 12 (3 covered, 6 analogous, 3 absent) |
@@ -42,6 +42,14 @@ Nothing else is needed to start. The other sixty-odd scripts exist for the day s
 | **evidence** | `locks.py`, `security_check.py`, `finance_probe.py`, `uc30/`, `dossier/`, `seat_voice.py`, `human_sign.py` | turns "trust us" into "run this" | no, only repaired |
 | **interface** | `interop/`, `interop/filed.jsonl`, `roles/`, `outreach/` | the only place an outsider can write something | **yes, this is the growth area** |
 | **scaffolding** | `schemas/`, `linkcheck.py`, `panorama.py`, `import_plan.py` | keeps the other three layers honest about their own shape | no |
+
+## What this is not
+
+Not the only instrument in this project's toolchain, and not the one that checks our own work.
+Two other things are called a bench internally: one reads other people's corpora against a
+reading, one gates our own letters and reports before they go out. They judge different objects,
+so a result from one is never a result from another. **This is the only one meant for outsiders**;
+the others are internal and nobody needs them to use this page.
 
 ## If you feel lost, that is the design failing, not you
 
