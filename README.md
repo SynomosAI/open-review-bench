@@ -7,6 +7,8 @@
 
 Languages: English first, Chinese after. 本仓文档一律英文在前、中文在后。
 
+**Start here / 从这里开始:** [PANORAMA.md](PANORAMA.md) — one page: what this is, the three doors, and the freeze.
+
 ---
 
 ## English
