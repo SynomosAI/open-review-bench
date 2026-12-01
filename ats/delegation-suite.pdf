@@ -9,7 +9,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 7 0 R /F2 8 0 R >> >> /Contents 4 0 R >>
 endobj
 4 0 obj
-<< /Length 4333 >>
+<< /Length 4341 >>
 stream
 BT /F2 15.0 Tf 46.00 787.00 Td (Delegation record: four test purposes) Tj ET
 BT /F1 9.2 Tf 46.00 746.03 Td (A suite structure a laboratory could adopt, written by a party that is not a laboratory.) Tj ET
@@ -55,9 +55,9 @@ BT /F1 7.8 Tf 227.08 183.38 Td (the file cannot be read as a chain, so no verdic
 BT /F1 9.2 Tf 46.00 162.89 Td (A laboratory that maps exit 3 onto fail reports a missing record as a defective delegation. That is the one) Tj ET
 BT /F1 9.2 Tf 46.00 150.92 Td (mapping this suite asks it not to make.) Tj ET
 BT /F2 10.5 Tf 46.00 127.95 Td (3. Test data) Tj ET
-BT /F1 9.2 Tf 46.00 93.98 Td (Four recorded chains: one clean, three with one named defect each \(scope widens, delegator missing, authority) Tj ET
-BT /F1 9.2 Tf 46.00 82.01 Td (dangling\). Each states what the record forces us to find, and --check recomputes it, so the expectations) Tj ET
-BT /F1 9.2 Tf 46.00 70.04 Td (cannot drift. All subjects are invented; no deployment was observed.) Tj ET
+BT /F1 9.2 Tf 46.00 93.98 Td (Seven recorded chains: two clean \(two hops, and agent-to-agent-to-agent\), five with one delegator missing,) Tj ET
+BT /F1 9.2 Tf 46.00 82.01 Td (authority dangling\). Each states what the record forces us to find, and --check recomputes it, so the) Tj ET
+BT /F1 9.2 Tf 46.00 70.04 Td (expectations cannot drift. All subjects are invented; no deployment was observed.) Tj ET
 BT /F1 7 Tf 46.00 66.00 Td (This is a document a laboratory could pick up. It is not an abstract test suite in TTCN-3 \(ITU-T X.292\), no laboratory has reviewed it, and no) Tj ET
 BT /F1 7 Tf 46.00 66.00 Td (part of it has been adopted by ITU-T or W3C.) Tj ET
 BT /F1 7 Tf 46.00 52.00 Td (Open Review Bench  ·  ats/  ·  read 2026-12-01) Tj ET
@@ -67,7 +67,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 7 0 R /F2 8 0 R >> >> /Contents 6 0 R >>
 endobj
 6 0 obj
-<< /Length 5482 >>
+<< /Length 5480 >>
 stream
 BT /F2 15.0 Tf 46.00 787.00 Td (Implementation statement \(X.296 shaped, about our record\)) Tj ET
 BT /F1 9.2 Tf 46.00 746.03 Td (Not a statement about a product: we have no product. This table is about the published record.) Tj ET
@@ -115,7 +115,7 @@ BT /F1 7.8 Tf 176.78 472.79 Td (N) Tj ET
 BT /F1 7.8 Tf 227.08 472.79 Td (we name a missing field, not a pass) Tj ET
 BT /F2 10.5 Tf 46.00 444.31 Td (5. Limitations to carry into a laboratory's report) Tj ET
 BT /F1 9.2 Tf 46.00 410.34 Td (\267) Tj ET
-BT /F1 9.2 Tf 57.00 410.34 Td (A pass means four fields held on one record; it does not mean the chain is sound.) Tj ET
+BT /F1 9.2 Tf 57.00 410.34 Td (A pass means six fields held on one record; it does not mean the chain is sound.) Tj ET
 BT /F1 9.2 Tf 46.00 395.37 Td (\267) Tj ET
 BT /F1 9.2 Tf 57.00 395.37 Td (TP-DEL-02 cannot see a widening expressed with a different string for the same permission \(["rd"] against) Tj ET
 BT /F1 9.2 Tf 57.00 383.40 Td (["read"] passes, wrongly\).) Tj ET
@@ -123,7 +123,7 @@ BT /F1 9.2 Tf 46.00 368.43 Td (\267) Tj ET
 BT /F1 9.2 Tf 57.00 368.43 Td (The first hop's authority is accepted on a prefix test alone \(urn:, did:, org:, ext:\); nothing is fetched) Tj ET
 BT /F1 9.2 Tf 57.00 356.46 Td (to check it exists.) Tj ET
 BT /F1 9.2 Tf 46.00 341.49 Td (\267) Tj ET
-BT /F1 9.2 Tf 57.00 341.49 Td (All four records are ours; reporting them as field evidence reports an artefact of this repository.) Tj ET
+BT /F1 9.2 Tf 57.00 341.49 Td (All seven records are ours; reporting them as field evidence reports an artefact of this repository.) Tj ET
 BT /F2 10.5 Tf 46.00 318.52 Td (6. What a laboratory must still supply) Tj ET
 BT /F1 9.2 Tf 46.00 284.55 Td (\267) Tj ET
 BT /F1 9.2 Tf 57.00 284.55 Td (Its own records: a suite validated only on invented data validates nothing about the field.) Tj ET
@@ -131,7 +131,7 @@ BT /F1 9.2 Tf 46.00 269.58 Td (\267) Tj ET
 BT /F1 9.2 Tf 57.00 269.58 Td (Its accreditation and independence; this document does not make us a body and does not substitute for) Tj ET
 BT /F1 9.2 Tf 57.00 257.61 Td (ISO/IEC 17025 scope.) Tj ET
 BT /F1 9.2 Tf 46.00 242.64 Td (\267) Tj ET
-BT /F1 9.2 Tf 57.00 242.64 Td (The mapping to a Recommendation: our four invariants are not testable clauses in X.1254, VC 2.0 or DID) Tj ET
+BT /F1 9.2 Tf 57.00 242.64 Td (The mapping to a Recommendation: our six invariants are not testable clauses in X.1254, VC 2.0 or DID) Tj ET
 BT /F1 9.2 Tf 57.00 230.67 Td (Core, and the interoperability table records that as three absent rows.) Tj ET
 BT /F1 9.2 Tf 46.00 215.70 Td (\267) Tj ET
 BT /F1 9.2 Tf 57.00 215.70 Td (A decision about TP-DEL-02's string comparison: accept it as narrow, or define a semantic subset rule,) Tj ET
@@ -142,7 +142,7 @@ BT /F1 9.2 Tf 57.00 146.79 Td (Not an abstract test suite in TTCN-3 \(X.292\), a
 BT /F1 9.2 Tf 46.00 131.82 Td (\267) Tj ET
 BT /F1 9.2 Tf 57.00 131.82 Td (Not adopted, reviewed or endorsed by ITU-T, W3C or any laboratory.) Tj ET
 BT /F1 9.2 Tf 46.00 116.85 Td (\267) Tj ET
-BT /F1 9.2 Tf 57.00 116.85 Td (Not a conformance verdict about any delegation. A pass means four fields held on one record.) Tj ET
+BT /F1 9.2 Tf 57.00 116.85 Td (Not a conformance verdict about any delegation. A pass means six fields held on one record.) Tj ET
 BT /F1 7 Tf 46.00 66.00 Td (This is a document a laboratory could pick up. It is not an abstract test suite in TTCN-3 \(ITU-T X.292\), no laboratory has reviewed it, and no) Tj ET
 BT /F1 7 Tf 46.00 66.00 Td (part of it has been adopted by ITU-T or W3C.) Tj ET
 BT /F1 7 Tf 46.00 52.00 Td (Open Review Bench  ·  ats/  ·  read 2026-12-01) Tj ET
@@ -164,13 +164,13 @@ xref
 0000000058 00000 n 
 0000000121 00000 n 
 0000000257 00000 n 
-0000004642 00000 n 
-0000004778 00000 n 
-0000010312 00000 n 
-0000010409 00000 n 
-0000010511 00000 n 
+0000004650 00000 n 
+0000004786 00000 n 
+0000010318 00000 n 
+0000010415 00000 n 
+0000010517 00000 n 
 trailer
 << /Size 10 /Root 1 0 R /Info 9 0 R >>
 startxref
-10739
+10745
 %%EOF
