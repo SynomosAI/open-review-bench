@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""A gate on outreach drafts: an input document may not pretend to be more than a draft.
+
+Every file in `outreach/` that ends in `.md` and is not a `.zh-CN` page must carry:
+
+  - a status block containing `DRAFT`, `Not submitted`, and `No TIDA document number`;
+  - a named proposed source and a contact line;
+  - a section stating what cannot be shown (the words "not claimed" or "Cannot be shown");
+  - no priority claim: `first ever`, `world's first`, `首创`, `pioneered by us`;
+  - no verdict-claim: `approved by`, `certified`, `endorsed by`, `verified by us`;
+  - no `全面超越`, `best in the world`, `no competitor`;
+  - every `python X` command named must be a script that exists in the repository.
+
+    python outreach_check.py
+    python outreach_check.py --selftest
+"""
+
+import io
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "outreach")
+
+REQUIRED_STATUS = ["DRAFT", "Not submitted", "No TIDA document number"]
+REQUIRED_SECTIONS = ["Proposed source", "Contact", "not claimed"]
+BANNED = [
+    (r"world's first|first ever|首创|pioneered by us", "priority claim"),
+    (r"approved by|certified by|endorsed by|verified by us", "verdict claim"),
+    (r"全面超越|best in the world|no competitor|outperforms all", "comparison claim"),
+    (r"we conform to", "conformance claim"),
+]
+CMD = re.compile(r"python\s+([A-Za-z0-9_./\\]+\.py)")
+
+
+def drafts():
+    if not os.path.isdir(OUT):
+        return []
+    return [os.path.join(OUT, f) for f in sorted(os.listdir(OUT))
+            if f.endswith(".md") and not f.endswith(".zh-CN.md")]
+
+
+def check_text(text):
+    problems = []
+    for phrase in REQUIRED_STATUS:
+        if phrase not in text:
+            problems.append("missing status phrase %r" % phrase)
+    for phrase in REQUIRED_SECTIONS:
+        if phrase not in text:
+            problems.append("missing %r" % phrase)
+    for pat, what in BANNED:
+        m = re.search(pat, text, re.I)
+        if m:
+            problems.append("%s: %r" % (what, m.group(0)))
+    if "not an endorsement" not in text and "not endorsements" not in text:
+        problems.append("citations are not marked as non-endorsements")
+    for name in set(CMD.findall(text)):
+        rel = name.replace("\\", "/")
+        if not os.path.exists(os.path.join(HERE, rel.replace("/", os.sep))) and \
+           not os.path.exists(os.path.join(HERE, "interop", rel.replace("/", os.sep))):
+            problems.append("command names a script that does not exist: %s" % rel)
+    return problems
+
+
+def run():
+    files = drafts()
+    problems = []
+    for f in files:
+        for p in check_text(open(f, encoding="utf-8").read()):
+            problems.append("%s: %s" % (os.path.basename(f), p))
+    for p in problems:
+        print("FAIL " + p)
+    print("%d draft(s), %s" % (len(files), "clean" if not problems else "%d problems" % len(problems)))
+    return 0 if not problems else 1
+
+
+def selftest():
+    bad = []
+    good = "\n".join([
+        "**Status: DRAFT. Not submitted. No TIDA document number.**",
+        "| Proposed source | someone |", "| Contact | someone |",
+        "Cannot be shown, and is therefore not claimed: nothing.",
+        "Citations are references, not endorsements.",
+        "```", "python acceptance.py", "```",
+    ])
+    if check_text(good):
+        bad.append("a compliant draft was rejected")
+    for phrase, why in [("this is the world's first bench", "priority claim"),
+                        ("approved by the group", "verdict claim"),
+                        ("全面超越 competitors", "comparison claim")]:
+        t = good + "\n" + phrase
+        if not any(why in p for p in check_text(t)):
+            bad.append("%r was not caught as a %s" % (phrase, why))
+    if any("does not exist" in p for p in check_text(good + "\npython not_a_script.py")):
+        pass
+    else:
+        bad.append("a command naming a missing script was accepted")
+    if not any("missing status phrase" in p for p in check_text("no status here")):
+        bad.append("a draft with no status block was accepted")
+    for m in bad:
+        print("FAIL " + m)
+    print("5 checks %s" % ("passed" if not bad else "failed"))
+    return 0 if not bad else 1
+
+
+def main(argv=None):
+    argv = argv or sys.argv[1:]
+    if "--selftest" in argv:
+        return selftest()
+    return run()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
