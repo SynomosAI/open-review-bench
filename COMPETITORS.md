@@ -147,8 +147,9 @@ who already specifies this and how far past us they are. They are well past us.
 
 1. **Dimensionality.** AIP narrows across tools, budget, domains and time. Since 2026-12-02 we
    read tools and domains as two string sets (`tool:` / `domain:` prefixes) and time as ISO date
-   strings, and we count hops against a declared depth. **Budget is still unread**: `--aip` prints
-   how many hops declare one and then says NOT CHECKED. A wildcard is caught only when it is
+   strings, and we count hops against a declared depth. **Budget is now read, and it is the thinnest
+   of the four**: one ceiling number inside one currency, so a per-tool budget, a percentage, or a
+   hop pair in two currencies is counted as not comparable instead of guessed at. A wildcard is caught only when it is
    literally `*`; `all`, or "same domains as the parent", is not modelled.
 2. **A decision procedure.** AAT defines a subsumption relation that is decidable by structure
    and says so normatively. Ours is set membership plus string comparison.
@@ -161,7 +162,7 @@ who already specifies this and how far past us they are. They are well past us.
 5. **Error vocabulary.** AIP already emits named failures. Our six finding names are not an
    improvement on that; they are six of the same kind, at a smaller scope.
 
-So the six invariants are still a **weak subset of AIP §3.4**, and a reader who knows that draft
+So the seven invariants are still a **weak subset of AIP §3.4**, and a reader who knows that draft
 will see it in the first minute. `ats/ats.md` says this in the open instead of leaving a reader to
 discover it.
 
