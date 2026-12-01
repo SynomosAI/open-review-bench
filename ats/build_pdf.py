@@ -68,7 +68,7 @@ def page1_blocks():
                 "delegation. That is the one mapping this suite asks it not to make."),
           ("sp", 8),
           ("h2", "3. Test data"),
-          ("p", "Four recorded chains: one clean, three with one named defect each (scope widens, "
+          ("p", "Seven recorded chains: two clean (two hops, and agent-to-agent-to-agent), five with one "
                 "delegator missing, authority dangling). Each states what the record forces us to "
                 "find, and --check recomputes it, so the expectations cannot drift. All subjects are "
                 "invented; no deployment was observed.")]
@@ -83,18 +83,18 @@ def page2_blocks():
             ("table", PICS),
             ("sp", 8),
             ("h2", "5. Limitations to carry into a laboratory's report"),
-            ("b", "A pass means four fields held on one record; it does not mean the chain is sound."),
+            ("b", "A pass means six fields held on one record; it does not mean the chain is sound."),
             ("b", "TP-DEL-02 cannot see a widening expressed with a different string for the same permission "
                   "([\"rd\"] against [\"read\"] passes, wrongly)."),
             ("b", "The first hop's authority is accepted on a prefix test alone (urn:, did:, org:, ext:); "
                   "nothing is fetched to check it exists."),
-            ("b", "All four records are ours; reporting them as field evidence reports an artefact of this repository."),
+            ("b", "All seven records are ours; reporting them as field evidence reports an artefact of this repository."),
             ("sp", 8),
             ("h2", "6. What a laboratory must still supply"),
             ("b", "Its own records: a suite validated only on invented data validates nothing about the field."),
             ("b", "Its accreditation and independence; this document does not make us a body and does not "
                   "substitute for ISO/IEC 17025 scope."),
-            ("b", "The mapping to a Recommendation: our four invariants are not testable clauses in X.1254, "
+            ("b", "The mapping to a Recommendation: our six invariants are not testable clauses in X.1254, "
                   "VC 2.0 or DID Core, and the interoperability table records that as three absent rows."),
             ("b", "A decision about TP-DEL-02's string comparison: accept it as narrow, or define a semantic "
                   "subset rule, which no one has defined for these scopes."),
@@ -102,7 +102,7 @@ def page2_blocks():
             ("h2", "7. What this is not"),
             ("b", "Not an abstract test suite in TTCN-3 (X.292), and not an X.296 PICS for a product."),
             ("b", "Not adopted, reviewed or endorsed by ITU-T, W3C or any laboratory."),
-            ("b", "Not a conformance verdict about any delegation. A pass means four fields held on one record.")]
+            ("b", "Not a conformance verdict about any delegation. A pass means six fields held on one record.")]
 
 
 def esc(s):
