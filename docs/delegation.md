@@ -58,7 +58,7 @@ Exit code: `0` no finding, `2` at least one finding, `3` the file could not be r
 
 The file is a JSON object with `chains`, each having `id`, optional `expect`, optional
 `max_depth`, and `hops`. A hop has `id`, `delegator`, `delegate`, `scope` (list), `authority`,
-and optional `follows`, `expires` (a `YYYY-M-D` date) and `evidence`. Nothing about our chains
+and optional `follows`, `expires` (a `YYYY-M-D` date), `max_depth` (an integer, or an integer in quotes) and `evidence`. Nothing about our chains
 is required — you can bring one chain of your own and get the seven findings back.
 `delegation/chains.json` is the shape reference.
 
@@ -75,7 +75,7 @@ checker converts two of those dimensions into scope entries.
 | wildcard (`*`) | caught only because `*` is not in the parent set | a wildcard written as `all`, or an implicit "same domains as parent", is not modelled |
 | `budget` | `{currency, ceiling}`: `budget_widens` when the ceiling rises, disappears under a parent that stated one, or changes currency | no per-tool budget, no percentages, no conversion |
 | `expires` | `expires_widens` as on our own chains | no renewal, revocation or clock skew |
-| `max_depth` | `depth_exceeded` | no counting of anything but hops |
+| `max_depth` | `depth_exceeded`; the limit may be written as `2` or as `"2"`, because a number typed into YAML or a form is often text | no counting of anything but hops; a limit written as a word is refused, not guessed |
 
 `delegation/aip-example.json` holds three such chains: `aip-clean` (tools and domains narrow,
 expiry shortens, the ceiling drops from 25000 to 0) and `aip-domain-wildcard` (tools
