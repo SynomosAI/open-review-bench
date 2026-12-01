@@ -98,4 +98,5 @@ jobs:
         run: |
           python3 uc30/check_uc30.py --self-test
           python3 uc30/check_uc30.py --stable-check
-
+      - name: the front page must describe the repository an outsider gets
+        run: python3 panorama.py --check
