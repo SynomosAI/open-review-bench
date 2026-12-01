@@ -1,5 +1,5 @@
 {
- "at": "2026-12-01T17:46:29+0800",
+ "at": "2026-12-01T17:51:56+0800",
  "stations": [
   {
    "station": "environment",
@@ -175,7 +175,7 @@
   {
    "station": "delegation chains",
    "ok": true,
-   "detail": "4 chains, four invariants, declared findings match",
+   "detail": "4 chains, four invariants, declared findings match; the two-page pdf is exactly what the script builds",
    "extra": {}
   },
   {
