@@ -22,6 +22,34 @@ F = "out_of_scope"
 A = "analogous"
 C = "covered"
 
+# Which claim in docs/theory-advantage.md this card illustrates. Three claims exist there;
+# a card that illustrates none says "none" rather than being forced into the nearest one.
+# Keys are the three sections of that page; values are what the card shows about it.
+THEORY = {
+    "phase": "§1 a level hides the phase that is short; a card does not",
+    "no-trust": "§2 nothing in the answer requires trusting us",
+    "unit-of-interop": "§3 the unit of interoperability is a gap, not a certificate",
+    "none": "not used by any claim on that page",
+}
+
+# field -> which of the three sections it illustrates
+THEORY_OF = {
+    # phase: the card exists because a stage is declared or traced but not evidenced
+    "stage_declared": "phase",
+    "stage_evidence": "phase",
+    "stage_trace": "phase",
+    "stakeholder_evidence": "phase",
+    "jurisdiction_evidence": "phase",
+    # no-trust: the card is about who vouches, not about what we computed
+    "registry_root": "no-trust",
+    "authority_ref": "no-trust",
+    "verifier_declared": "no-trust",
+    "passport_subject": "no-trust",
+    # unit-of-interop: the card is a field that must be present for two parties to compare at all
+    "scope_present": "unit-of-interop",
+    "scope_covers_act": "unit-of-interop",
+}
+
 # field, status, ours(EN), why(EN), who(EN), ours(ZH), why(ZH), who(ZH)
 CARDS = [
     ("registry_root", A,
@@ -118,6 +146,7 @@ def build(outdir):
             "our_equivalent": ours_zh, "why_undecidable": why_zh, "who_could_close": who_zh,
             "our_equivalent_en": ours_en, "why_undecidable_en": why_en, "who_could_close_en": who_en,
             "rerun": RERUN,
+            "theory": THEORY_OF.get(field, "none"),
             "proves": [], "does_not_prove": ["that the field is decidable by us",
                                              "that the defect belongs to UC30"],
         })
@@ -136,22 +165,22 @@ def build(outdir):
         "> decide it, who can, and how to rerun once they do.",
         "> 这是我们的自我点名，不是对 UC30 的缺陷认定。每张卡都写明：凭什么判不了、谁判得了、补上后怎么复跑。",
         "",
-        "| Card | Field | Status | What we have | Why we cannot decide | Who can close it |",
-        "|---|---|---|---|---|---|",
+        "| Card | Field | Status | What we have | Why we cannot decide | Who can close it | Theory |",
+        "|---|---|---|---|---|---|---|",
     ]
     for r in rows:
-        L.append("| %s | `%s` | %s | %s | %s | %s |" % (
+        L.append("| %s | `%s` | %s | %s | %s | %s | %s |" % (
             r["card"], r["field"], r["status"], r["our_equivalent_en"],
-            r["why_undecidable_en"], r["who_could_close_en"]))
+            r["why_undecidable_en"], r["who_could_close_en"], THEORY[r["theory"]]))
     L += ["", "## Rerun / 复跑", "", "`" + RERUN + "`", "",
           "---", "",
           "# 缺口卡 · UC30 十九字段（中文）", "",
-          "| 卡号 | 字段 | 状态 | 我们的对应 | 为什么判不了 | 谁来关门 |",
-          "|---|---|---|---|---|---|"]
+          "| 卡号 | 字段 | 状态 | 我们的对应 | 为什么判不了 | 谁来关门 | 对应理论 |",
+          "|---|---|---|---|---|---|---|"]
     for r in rows:
-        L.append("| %s | `%s` | %s | %s | %s | %s |" % (
+        L.append("| %s | `%s` | %s | %s | %s | %s | %s |" % (
             r["card"], r["field"], r["status"], r["our_equivalent"],
-            r["why_undecidable"], r["who_could_close"]))
+            r["why_undecidable"], r["who_could_close"], THEORY[r["theory"]]))
     L += ["", "人类签核位：________________（留空，直到持有人亲手签）"]
     open(os.path.join(outdir, "gap_cards.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
     return len(rows)
@@ -168,6 +197,8 @@ def selftest():
         "nineteen": n == 19,
         "every_card_has_owner": all(r["who_could_close"] for r in rows if r["status"] != C),
         "every_card_has_rerun": all(r["rerun"] for r in rows),
+        "theory_values_known": all(r["theory"] in THEORY for r in rows),
+        "theory_is_partial_on_purpose": sum(1 for r in rows if r["theory"] != "none") < len(rows),
         "no_false_claim": all(not r["proves"] for r in rows),
         "bilingual": all(r["why_undecidable_en"] and r["who_could_close_en"] for r in rows),
         "english_first": md.index("| Card |") < md.index("| 卡号 |"),
