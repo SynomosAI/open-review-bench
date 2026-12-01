@@ -1,0 +1,400 @@
+{
+ "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
+ "pages": {
+  "count": 54,
+  "items": [
+   "COMPETITORS.md",
+   "COMPETITORS.zh-CN.md",
+   "CONTRIBUTING.md",
+   "CONTRIBUTING.zh-CN.md",
+   "FORMATS.md",
+   "FORMATS.zh-CN.md",
+   "OUTREACH.md",
+   "PANORAMA.md",
+   "PANORAMA.zh-CN.md",
+   "PRIVACY.md",
+   "PRIVACY.zh-CN.md",
+   "README.md",
+   "README.zh-CN.md",
+   "ROUNDS.md",
+   "ROUNDS.zh-CN.md",
+   "STATUS.md",
+   "STATUS.zh-CN.md",
+   "TRIAL.md",
+   "TRY.md",
+   "TRY.zh-CN.md",
+   "acceptance_report.md",
+   "docs/coverage.md",
+   "docs/delegation.md",
+   "docs/delegation.zh-CN.md",
+   "docs/external-anchor.md",
+   "docs/filing-a-worksheet.md",
+   "docs/filing-a-worksheet.zh-CN.md",
+   "docs/finance-trial.md",
+   "docs/formats-standard.md",
+   "docs/importing.md",
+   "docs/outward.md",
+   "docs/pins.md",
+   "docs/pins.zh-CN.md",
+   "docs/plain-words.md",
+   "docs/reply-playbook.md",
+   "docs/seats.md",
+   "docs/security.md",
+   "docs/signing.md",
+   "docs/theory-advantage.md",
+   "docs/theory-advantage.zh-CN.md",
+   "docs/uc30.md",
+   "finance_report.md",
+   "gap-cards/gap_cards.md",
+   "interop-report.md",
+   "interop-report.zh-CN.md",
+   "interop/FILING.md",
+   "interop/FILING.zh-CN.md",
+   "interop/upstream-report.md",
+   "interop/upstream-report.zh-CN.md",
+   "outreach/FG-TIDA-input-draft.md",
+   "outreach/FG-TIDA-input-draft.zh-CN.md",
+   "outreach/ats-cover-letter.md",
+   "outreach/tl-database-reading.md",
+   "roles-report.md"
+  ]
+ },
+ "urls": {
+  "count": 36,
+  "by_domain": {
+   "github.com": 18,
+   "github-com.translate.goog": 10,
+   "raw.githubusercontent.com": 2,
+   "aicodereview.cc": 1,
+   "awesomeagents.ai": 1,
+   "codeload.github.com": 1,
+   "github.blog": 1,
+   "github.github.io": 1,
+   "partnerinai.com": 1
+  },
+  "items": {
+   "http://raw.githubusercontent.com/FlorianBruniaux/claude-code-ultimate-guide/main/examples/skills/issue-triage/SKILL.md": [
+    "COMPETITORS.md"
+   ],
+   "http://raw.githubusercontent.com/ecology9191/skills/HEAD/skills/engineering/triage/SKILL.md": [
+    "COMPETITORS.md"
+   ],
+   "https://aicodereview.cc/blog/ai-code-review-large-codebase/": [
+    "COMPETITORS.md"
+   ],
+   "https://awesomeagents.ai/tools/best-ai-code-review-tools-2026/": [
+    "COMPETITORS.md"
+   ],
+   "https://codeload.github.com/SynomosAI/open-review-bench/zip/refs/heads/main": [
+    "docs/pins.md",
+    "docs/pins.zh-CN.md"
+   ],
+   "https://github-com.translate.goog/SynomosAI/open-review-bench/blob/main/COMPETITORS.zh-CN.md?_x_tr_sl=zh-CN&_x_tr_tl=en&_x_tr_hl=en": [
+    "COMPETITORS.zh-CN.md"
+   ],
+   "https://github-com.translate.goog/SynomosAI/open-review-bench/blob/main/CONTRIBUTING.zh-CN.md?_x_tr_sl=zh-CN&_x_tr_tl=en&_x_tr_hl=en": [
+    "CONTRIBUTING.zh-CN.md"
+   ],
+   "https://github-com.translate.goog/SynomosAI/open-review-bench/blob/main/PANORAMA.md?_x_tr_sl=en&_x_tr_tl=zh-CN": [
+    "PANORAMA.zh-CN.md"
+   ],
+   "https://github-com.translate.goog/SynomosAI/open-review-bench/blob/main/PRIVACY.zh-CN.md?_x_tr_sl=zh-CN&_x_tr_tl=en&_x_tr_hl=en": [
+    "PRIVACY.zh-CN.md"
+   ],
+   "https://github-com.translate.goog/SynomosAI/open-review-bench/blob/main/README.zh-CN.md?_x_tr_sl=zh-CN&_x_tr_tl=en&_x_tr_hl=en": [
+    "README.zh-CN.md"
+   ],
+   "https://github-com.translate.goog/SynomosAI/open-review-bench/blob/main/ROUNDS.zh-CN.md?_x_tr_sl=zh-CN&_x_tr_tl=en&_x_tr_hl=en": [
+    "ROUNDS.zh-CN.md"
+   ],
+   "https://github-com.translate.goog/SynomosAI/open-review-bench/blob/main/docs/filing-a-worksheet.md?_x_tr_sl=en&_x_tr_tl=zh-CN": [
+    "docs/filing-a-worksheet.zh-CN.md"
+   ],
+   "https://github-com.translate.goog/SynomosAI/open-review-bench/blob/main/docs/theory-advantage.md?_x_tr_sl=en&_x_tr_tl=zh-CN": [
+    "docs/theory-advantage.zh-CN.md"
+   ],
+   "https://github-com.translate.goog/SynomosAI/open-review-bench/blob/main/interop-report.md?_x_tr_sl=en&_x_tr_tl=zh-CN": [
+    "interop-report.zh-CN.md"
+   ],
+   "https://github-com.translate.goog/SynomosAI/open-review-bench/blob/main/outreach/FG-TIDA-input-draft.md?_x_tr_sl=en&_x_tr_tl=zh-CN": [
+    "outreach/FG-TIDA-input-draft.zh-CN.md"
+   ],
+   "https://github.blog/open-source/maintainers/how-github-models-can-help-open-source-maintainers-focus-on-what-matters/": [
+    "COMPETITORS.md"
+   ],
+   "https://github.com/SynomosAI/open-review-bench": [
+    "CONTRIBUTING.md",
+    "CONTRIBUTING.zh-CN.md",
+    "outreach/FG-TIDA-input-draft.md"
+   ],
+   "https://github.com/SynomosAI/open-review-bench/blob/main/COMPETITORS.md": [
+    "COMPETITORS.zh-CN.md"
+   ],
+   "https://github.com/SynomosAI/open-review-bench/blob/main/COMPETITORS.zh-CN.md": [
+    "COMPETITORS.zh-CN.md"
+   ],
+   "https://github.com/SynomosAI/open-review-bench/blob/main/CONTRIBUTING.md": [
+    "CONTRIBUTING.zh-CN.md"
+   ],
+   "https://github.com/SynomosAI/open-review-bench/blob/main/CONTRIBUTING.zh-CN.md": [
+    "CONTRIBUTING.zh-CN.md"
+   ],
+   "https://github.com/SynomosAI/open-review-bench/blob/main/PRIVACY.md": [
+    "PRIVACY.zh-CN.md"
+   ],
+   "https://github.com/SynomosAI/open-review-bench/blob/main/PRIVACY.zh-CN.md": [
+    "PRIVACY.zh-CN.md"
+   ],
+   "https://github.com/SynomosAI/open-review-bench/blob/main/README.md": [
+    "README.zh-CN.md"
+   ],
+   "https://github.com/SynomosAI/open-review-bench/blob/main/README.zh-CN.md": [
+    "README.zh-CN.md"
+   ],
+   "https://github.com/SynomosAI/open-review-bench/blob/main/ROUNDS.md": [
+    "ROUNDS.zh-CN.md"
+   ],
+   "https://github.com/SynomosAI/open-review-bench/blob/main/ROUNDS.zh-CN.md": [
+    "ROUNDS.zh-CN.md"
+   ],
+   "https://github.com/SynomosAI/open-review-bench/blob/main/TRY.md": [
+    "OUTREACH.md"
+   ],
+   "https://github.com/SynomosAI/open-review-bench/issues/10": [
+    "STATUS.md",
+    "STATUS.zh-CN.md"
+   ],
+   "https://github.com/SynomosAI/open-review-bench/issues/3": [
+    "STATUS.md",
+    "STATUS.zh-CN.md"
+   ],
+   "https://github.com/SynomosAI/open-review-bench/issues/4": [
+    "STATUS.md",
+    "STATUS.zh-CN.md"
+   ],
+   "https://github.com/SynomosAI/open-review-bench/issues/5": [
+    "STATUS.md",
+    "STATUS.zh-CN.md"
+   ],
+   "https://github.com/SynomosAI/open-review-bench/issues/6": [
+    "STATUS.md",
+    "STATUS.zh-CN.md"
+   ],
+   "https://github.com/SynomosAI/open-review-bench/issues/new?template=review-request.yml": [
+    "CONTRIBUTING.md",
+    "CONTRIBUTING.zh-CN.md",
+    "TRY.md",
+    "TRY.zh-CN.md"
+   ],
+   "https://github.github.io/gh-aw/blog/2026-01-13-meet-the-workflows/": [
+    "COMPETITORS.md"
+   ],
+   "https://partnerinai.com/blogs/open-source-ai-scrum-team-github-issues-review": [
+    "COMPETITORS.md"
+   ]
+  }
+ },
+ "commands": {
+  "count": 48,
+  "items": {
+   "acceptance.py": [
+    "PANORAMA.md",
+    "PANORAMA.zh-CN.md",
+    "TRIAL.md",
+    "outreach/FG-TIDA-input-draft.md",
+    "outreach/FG-TIDA-input-draft.zh-CN.md"
+   ],
+   "ats/build_pdf.py": [
+    "outreach/ats-cover-letter.md"
+   ],
+   "ats/build_pdf.py --check": [
+    "outreach/ats-cover-letter.md"
+   ],
+   "delegation/chain_check.py --check": [
+    "docs/delegation.md",
+    "docs/delegation.zh-CN.md"
+   ],
+   "delegation/chain_check.py --file": [
+    "docs/delegation.md",
+    "docs/delegation.zh-CN.md",
+    "outreach/ats-cover-letter.md"
+   ],
+   "delegation/chain_check.py --selftest": [
+    "docs/delegation.md",
+    "docs/delegation.zh-CN.md"
+   ],
+   "dossier/approval_dossier.py --out --records --subject": [
+    "README.md"
+   ],
+   "dossier/approval_dossier.py --records --subject": [
+    "STATUS.md",
+    "STATUS.zh-CN.md"
+   ],
+   "finance_probe.py": [
+    "docs/finance-trial.md",
+    "outreach/FG-TIDA-input-draft.md",
+    "outreach/FG-TIDA-input-draft.zh-CN.md"
+   ],
+   "finance_probe.py --boundary": [
+    "docs/finance-trial.md"
+   ],
+   "gap-cards/gap_cards.py --out": [
+    "gap-cards/gap_cards.md"
+   ],
+   "gap-cards/gap_cards.py --selftest": [
+    "CONTRIBUTING.md",
+    "CONTRIBUTING.zh-CN.md",
+    "README.md",
+    "README.zh-CN.md",
+    "STATUS.md",
+    "STATUS.zh-CN.md",
+    "docs/coverage.md"
+   ],
+   "human_sign.py": [
+    "CONTRIBUTING.md",
+    "CONTRIBUTING.zh-CN.md",
+    "README.md",
+    "README.zh-CN.md",
+    "STATUS.md",
+    "STATUS.zh-CN.md",
+    "docs/signing.md"
+   ],
+   "human_sign.py --key --target": [
+    "CONTRIBUTING.md",
+    "CONTRIBUTING.zh-CN.md"
+   ],
+   "human_sign.py --out": [
+    "CONTRIBUTING.md",
+    "CONTRIBUTING.zh-CN.md"
+   ],
+   "import_plan.py --dry-run --file": [
+    "docs/importing.md"
+   ],
+   "import_plan.py --file": [
+    "docs/importing.md"
+   ],
+   "import_plan.py --selftest": [
+    "docs/importing.md"
+   ],
+   "interop/conformance.py": [
+    "docs/theory-advantage.md",
+    "interop-report.md",
+    "outreach/FG-TIDA-input-draft.md",
+    "outreach/FG-TIDA-input-draft.zh-CN.md"
+   ],
+   "interop/file_worksheet.py": [
+    "README.md",
+    "outreach/ats-cover-letter.md"
+   ],
+   "interop/file_worksheet.py --dry-run --file": [
+    "docs/filing-a-worksheet.md"
+   ],
+   "interop/file_worksheet.py --file": [
+    "PANORAMA.md",
+    "PANORAMA.zh-CN.md",
+    "docs/filing-a-worksheet.md"
+   ],
+   "interop/filed.py --check": [
+    "interop/FILING.md",
+    "interop/FILING.zh-CN.md"
+   ],
+   "interop/filed.py --selftest": [
+    "interop/FILING.md",
+    "interop/FILING.zh-CN.md"
+   ],
+   "interop/filed.py --template": [
+    "interop/FILING.md",
+    "interop/FILING.zh-CN.md"
+   ],
+   "locks.py --verify": [
+    "outreach/FG-TIDA-input-draft.md",
+    "outreach/FG-TIDA-input-draft.zh-CN.md"
+   ],
+   "locks.py --write": [
+    "docs/formats-standard.md"
+   ],
+   "outward_check.py": [
+    "docs/outward.md"
+   ],
+   "outward_check.py --check": [
+    "docs/outward.md"
+   ],
+   "panorama.py --check": [
+    "TRIAL.md"
+   ],
+   "pins_fetch.py --check": [
+    "docs/pins.md",
+    "docs/pins.zh-CN.md"
+   ],
+   "pins_fetch.py --fetch": [
+    "TRIAL.md",
+    "docs/pins.md",
+    "docs/pins.zh-CN.md"
+   ],
+   "pins_fetch.py --selftest": [
+    "docs/pins.md",
+    "docs/pins.zh-CN.md"
+   ],
+   "pins_fetch.py --verify": [
+    "docs/pins.md",
+    "docs/pins.zh-CN.md"
+   ],
+   "probe.py --out --text": [
+    "FORMATS.md",
+    "FORMATS.zh-CN.md",
+    "PANORAMA.md",
+    "PANORAMA.zh-CN.md"
+   ],
+   "probe.py --selftest": [
+    "FORMATS.md",
+    "FORMATS.zh-CN.md"
+   ],
+   "probe.py --text": [
+    "OUTREACH.md",
+    "TRY.md",
+    "TRY.zh-CN.md"
+   ],
+   "schema_check.py": [
+    "docs/formats-standard.md",
+    "outreach/FG-TIDA-input-draft.md",
+    "outreach/FG-TIDA-input-draft.zh-CN.md"
+   ],
+   "seat_voice.py --ambassadors --base-dir --core-lock --out --records": [
+    "docs/seats.md"
+   ],
+   "seat_voice.py --ambassadors --records": [
+    "README.md"
+   ],
+   "seat_voice.py --selftest": [
+    "CONTRIBUTING.md",
+    "CONTRIBUTING.zh-CN.md",
+    "README.md",
+    "README.zh-CN.md"
+   ],
+   "security_check.py": [
+    "docs/security.md",
+    "outreach/FG-TIDA-input-draft.md",
+    "outreach/FG-TIDA-input-draft.zh-CN.md"
+   ],
+   "twin_check.py": [
+    "outreach/FG-TIDA-input-draft.md",
+    "outreach/FG-TIDA-input-draft.zh-CN.md"
+   ],
+   "uc30/check_uc30.py": [
+    "docs/uc30.md"
+   ],
+   "uc30/check_uc30.py --fields": [
+    "docs/uc30.md"
+   ],
+   "uc30/check_uc30.py --report": [
+    "docs/uc30.md"
+   ],
+   "uc30/check_uc30.py --self-test": [
+    "docs/uc30.md"
+   ],
+   "uc30/check_uc30.py --stable-check": [
+    "docs/uc30.md"
+   ]
+  }
+ }
+}
