@@ -1,0 +1,34 @@
+# External anchors: what is stamped, and what is still pending
+
+A hash chain inside one repository proves order. It does not prove the repository existed before a certain date. An external stamp is the cheapest way to fix that — and until it confirms, we say so.
+
+## Three stamped objects
+
+| Object | sha256 | Stamp state |
+|---|---|---|
+| `dossier/out/core/dossier.json` | `73027c3d…19c8e3` | **pending** |
+| `dossier/out/ops/dossier.json` | `7301b86f…5d98bb` | **pending** |
+| `records/all.jsonl` | `78b86198…d11a5d` | **pending** |
+
+Submissions were sent to the `eternitywall` and `catallaxy` calendars with the OpenTimestamps client. Nothing has confirmed yet.
+
+## Three sentences we are not allowed to write right now
+
+1. "This existed before <date>." — pending is not confirmed.
+2. "Independently timestamped." — an unconfirmed stamp is not a timestamp.
+3. "Anchored to Bitcoin." — a calendar submission is not a block.
+
+## What we can say
+
+- The digests above are reproducible from the repository at any time, by anyone, with one command.
+- If a later stamp confirms, the confirmation will be printed with its block height, and only then will the wording change.
+
+## When the wording changes
+
+| State | Permitted wording |
+|---|---|
+| pending | "submitted to a public calendar" |
+| confirmed | "confirmed in block <height>, <date>" |
+| failed / dropped | "the submission did not confirm; the digest itself is unchanged" |
+
+The distinction is the whole point: a chain of hashes is a claim about order, and it stops being interesting once someone can rewrite history undetected.
