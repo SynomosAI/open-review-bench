@@ -1,11 +1,12 @@
 # Input document draft — assessment criteria for agentic trust
 
-**Status: DRAFT. Not submitted. No TIDA document number. Not registered for any meeting.**
-Nothing in this file has been seen by the ITU secretariat, by a co-chair, or by any delegate.
-If it is submitted, this paragraph is replaced by the registration facts, not deleted.
+**Status: DRAFT.** This file is the repository's working copy, not the document registered
+with the group. If the two differ, the registered document is the one that counts and this
+copy is wrong.
 
 | | |
 |---|---|
+| Submission record | No TIDA document number — this repository does not hold the number of the document filed through the FG-TIDA DataTracker. Put the number here before quoting this text anywhere else. |
 | Proposed source | LGD-Eval (supporter; no member state, no sector member, no administration) |
 | Contact | a single contact address, to be filled at submission (clause 6 of the ToR asks for one) |
 | Targets | FG-TIDA work item 5, *security criteria and benchmarks for the continuous assessment of AI agents*; feeds work item 3, *trust frameworks and lifecycle (assurance) models* |
