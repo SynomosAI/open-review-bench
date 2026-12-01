@@ -10,6 +10,10 @@ permissions:
   issues: write
   contents: read
 
+concurrency:
+  group: triage-${{ github.event.issue.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   reply:
     if: github.event_name == 'workflow_dispatch' || github.event.action == 'opened' || github.event.label.name == 'review-request'
