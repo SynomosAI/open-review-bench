@@ -1,0 +1,70 @@
+{
+  "note": "Two chains written in AIP field names (tools / domains / budget / expires / max_depth), not ours. chain_check.py --aip converts tools and domains to tool:/domain: scope entries and checks the same six invariants. budget is counted and printed as NOT CHECKED. The finding names in 'expect' are ours, because the answer this checker gives is ours.",
+  "what_these_are_not": [
+    "not a submission to IETF or a claim of conformance to draft-prakash-aip",
+    "not a record of a real deployment; every agent and organisation here is invented",
+    "not a budget check: a declared budget changes no finding"
+  ],
+  "chains": [
+    {
+      "id": "aip-clean",
+      "story": "An organisation delegates read-and-settle tools and two domains; the agent narrows both dimensions and shortens the expiry; both hops state a budget that this checker does not read.",
+      "max_depth": 2,
+      "expect": [],
+      "hops": [
+        {
+          "id": "h1",
+          "delegator": "org:acme-treasury",
+          "delegate": "agent:treasury-lead",
+          "tools": ["read", "settle"],
+          "domains": ["claims", "payment"],
+          "budget": {"currency": "EUR", "ceiling": "25000"},
+          "expires": "2027-06-30",
+          "authority": "urn:example:policy:treasury-2026",
+          "evidence": "policy clause 9.2 (outside this record)"
+        },
+        {
+          "id": "h2",
+          "delegator": "agent:treasury-lead",
+          "delegate": "agent:invoice-reader",
+          "tools": ["read"],
+          "domains": ["claims"],
+          "budget": {"currency": "EUR", "ceiling": "0"},
+          "expires": "2027-03-31",
+          "authority": "h1",
+          "follows": "h1",
+          "evidence": "h1"
+        }
+      ]
+    },
+    {
+      "id": "aip-domain-wildcard",
+      "story": "Tools narrow, but the second hop asks for every domain under a parent that named one: a wildcard substituted for a concrete value.",
+      "max_depth": 2,
+      "expect": ["scope_widens"],
+      "hops": [
+        {
+          "id": "h1",
+          "delegator": "org:acme-hospital",
+          "delegate": "agent:records-lead",
+          "tools": ["read", "settle"],
+          "domains": ["claims"],
+          "expires": "2027-06-30",
+          "authority": "urn:example:policy:hospital-2026",
+          "evidence": "policy clause 4.7"
+        },
+        {
+          "id": "h2",
+          "delegator": "agent:records-lead",
+          "delegate": "agent:tool-batch",
+          "tools": ["read"],
+          "domains": ["*"],
+          "expires": "2027-03-31",
+          "authority": "h1",
+          "follows": "h1",
+          "evidence": "h1"
+        }
+      ]
+    }
+  ]
+}
