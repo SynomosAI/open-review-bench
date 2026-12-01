@@ -26,16 +26,21 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 MACHINE_STAMP = "**Echo** · machine reply · not a review, not a verdict"
 
-FOOTER = """---
-**Echo** — the bench's echo. Round R0, no seat, no passport.
+FOOTER = """<details><summary>Echo — who this is, and what it may do</summary>
 
-- **Duty**: say which of the 19 gap cards your sentence lands on, which dossier to pull, or what is missing. Nothing else.
-- **May**: read issues · post exactly one comment per issue · read this repository.
-- **May not**: approve · mark anything covered · create a record · label · close · merge · speak as a person.
-- **Cost of being wrong**: it can only misplace you on a card, and it prints the card so you can check by hand.
-- **No model, no key**: a deterministic string match, reproducible with `python probe.py --text "<your sentence>"`.
+**Echo** — the bench's echo. Round R0. No seat, no passport, no model, no key.
 
-A person, if one answers, speaks in a separate comment. Only a signed human reply can become an approval."""
+| | |
+|---|---|
+| **Duty** | Say which of the 19 gap cards your sentence lands on, which dossier to pull, or what a human needs. Nothing else. |
+| **May** | read issues · post exactly one comment per issue · read this repository |
+| **May not** | approve · mark anything covered · create a record · label · close · merge · speak as a person |
+| **Being wrong costs** | it can only misplace you on a card — and it prints the card, so you can check by hand |
+| **Reproduce** | `python probe.py --text "<your sentence>"` |
+
+A person, if one answers, speaks in a separate comment. Only a signed human reply can become an approval.
+
+</details>"""
 
 # 中文侧的口语词 -> 缺口卡字段。英文侧直接按字段名与卡内英文词匹配。
 ZH_ALIASES = {
@@ -111,42 +116,81 @@ def match(text, gaps, subjects):
 
 
 def reply(text, gaps, subjects, records_path):
+    """Four fixed formats, one per outcome. Shape never varies inside a kind."""
     cards, subj = match(text, gaps, subjects)
-    lines = [MACHINE_STAMP, ""]
+
     if not text.strip():
-        lines += ["I read nothing. Say what the object is: a clause, a case id, or one behaviour.",
-                  "", "Rerun: `python seat_voice.py --selftest`"]
-        return "unknown-empty", "\n".join(lines + ["", FOOTER])
+        body = [
+            "### `EMPTY` — I read nothing",
+            "",
+            "| What to put in | Example |",
+            "|---|---|",
+            "| the object you want looked at | a clause (`B.3.2`), a case id (`fx_md_class3_pacemaker_vigilance`), or one behaviour |",
+            "",
+            "**Next:** edit this issue with one object, then it lands in `GAP`, `SUBJECT`, or `HUMAN`.",
+            "",
+            MACHINE_STAMP, "", FOOTER,
+        ]
+        return "unknown-empty", "\n".join(body)
 
     if cards:
-        lines.append("**This lands on a gap we already admit**")
-        lines.append("")
+        rows = ["| Gap | Field | Why we cannot decide | Who could close it | What we have |",
+                "|---|---|---|---|---|"]
         for r in cards[:3]:
-            lines.append("- `%s` (%s) — %s" % (r["field"], r["card"], r["status"]))
-            lines.append("  - what we have: %s" % (r.get("our_equivalent_en") or "none"))
-            lines.append("  - why we cannot decide: %s" % (r.get("why_undecidable_en") or "not written down"))
-            lines.append("  - who could close it: %s" % (r.get("who_could_close_en") or "not named"))
-        lines += ["", "Full table: [`gap-cards/gap_cards.md`](../blob/main/gap-cards/gap_cards.md)",
-                  "", "Rerun: `python gap-cards/gap_cards.py --selftest`"]
-        return "known-gap", "\n".join(lines + ["", FOOTER])
+            rows.append("| `%s` | `%s` | %s | %s | %s |" % (
+                r["card"], r["field"],
+                (r.get("why_undecidable_en") or "not written down").replace("|", "/"),
+                (r.get("who_could_close_en") or "not named").replace("|", "/"),
+                (r.get("our_equivalent_en") or "none").replace("|", "/")))
+        body = [
+            "### `GAP` — this lands on a gap we already admit",
+            "",
+            "**What this means:** we admit the gap, we cannot close it here, and the row names who can.",
+            "",
+        ] + rows + [
+            "",
+            "**Next:** [full table of all 19 cards →](../blob/main/gap-cards/gap_cards.md) · or rerun `python gap-cards/gap_cards.py --selftest`",
+            "",
+            "This is not a finding about your work. It is a statement about our own coverage.",
+            "",
+            MACHINE_STAMP, "", FOOTER,
+        ]
+        return "known-gap", "\n".join(body)
 
     if subj:
-        lines.append("**Records we hold for this subject**")
-        lines += ["- `%s`" % s for s in subj[:3]]
-        lines += ["", "Pull the whole history in one go:", "",
-                  "```bash",
-                  "python dossier/approval_dossier.py --records %s --subject '%s' --out out/x"
-                  % (records_path, subj[0]), "```"]
-        return "known-subject", "\n".join(lines + ["", FOOTER])
+        rows = ["| Subject | Pull the whole history |", "|---|---|"]
+        for s in subj[:3]:
+            rows.append("| `%s` | `python dossier/approval_dossier.py --records %s --subject '%s' --out out/x` |"
+                        % (s, records_path, s))
+        body = [
+            "### `SUBJECT` — we hold records for this",
+            "",
+        ] + rows + [
+            "",
+            "**Next:** run the command in the row. It rebuilds the dossier from the records and prints its digest, so you can compare before and after.",
+            "",
+            "A subject appearing here means records exist. It does not mean they were reviewed or signed.",
+            "",
+            MACHINE_STAMP, "", FOOTER,
+        ]
+        return "known-subject", "\n".join(body)
 
-    lines += ["**Nothing matched. A person has to look.**", "",
-              "Add three things and a human can act:",
-              "1. the object — which clause, which case id, or which behaviour;",
-              "2. where the evidence sits — file and line, or one command and its output;",
-              "3. how far you can go — just this sentence / you reran it / you will witness independently.",
-              "", "Until it is wired into the chain this creates no record and counts as no coverage.",
-              "", "Rerun: `python seat_voice.py --selftest`"]
-    return "unknown", "\n".join(lines + ["", FOOTER])
+    body = [
+        "### `HUMAN` — nothing matched, a person has to look",
+        "",
+        "| What a human needs | Why | Example |",
+        "|---|---|---|",
+        "| the object | without it the sentence cannot be addressed | `B.3.2` / `fx_md_class3_pacemaker_vigilance` / one behaviour |",
+        "| where the evidence sits | a claim with no location cannot be rerun | `dossier/out/core/dossier.json` line 12, or a command and its output |",
+        "| how far you can go | decides whether this can ever become a witness record | just this sentence / I reran it / I will witness independently |",
+        "",
+        "**Next:** edit this issue with those three lines. Until then:",
+        "",
+        "> This creates no record and counts as no coverage.",
+        "",
+        MACHINE_STAMP, "", FOOTER,
+    ]
+    return "unknown", "\n".join(body)
 
 
 def selftest():
@@ -160,12 +204,14 @@ def selftest():
     k2, t2 = reply("我们这一条重复入账了没有", gaps, subjects, "records/all.jsonl")
     checks["chinese_alias_hits_card"] = k2 == "known-gap" and "duplicate_item" in t2
     k3, t3 = reply("something nobody has ever heard of: zzz qqq", gaps, subjects, "records/all.jsonl")
-    checks["unknown_goes_to_a_human"] = k3 == "unknown" and "a person has to look" in t3.lower()
+    checks["unknown_goes_to_a_human"] = k3 == "unknown" and "`HUMAN`" in t3
     k4, t4 = reply("", gaps, subjects, "records/all.jsonl")
-    checks["empty_asks_for_object"] = k4 == "unknown-empty"
+    checks["empty_asks_for_object"] = k4 == "unknown-empty" and "`EMPTY`" in t4
     alltext = t1 + t2 + t3 + t4
     checks["never_claims_a_verdict"] = "not a verdict" in alltext.lower() and "not a review" in alltext.lower()
     checks["states_its_permissions"] = alltext.count("May not") == 4 and "approve" in alltext
+    checks["one_shape_per_outcome"] = all("### `" in x for x in (t1, t2, t3, t4))
+    checks["table_in_every_reply"] = all("|---|" in x for x in (t1, t2, t3, t4))
     checks["deterministic"] = reply("stage_evidence", gaps, subjects, "records/all.jsonl")[1] == \
                                reply("stage_evidence", gaps, subjects, "records/all.jsonl")[1]
     print(json.dumps({"ok": all(checks.values()), "checks": checks}, ensure_ascii=False, indent=2))
