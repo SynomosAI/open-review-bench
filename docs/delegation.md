@@ -1,4 +1,4 @@
-# A delegation chain, judged on four things only
+# A delegation chain, judged on six things only
 
 **English** · [中文](delegation.zh-CN.md)
 
@@ -9,19 +9,41 @@ decided from the record alone is narrower, and it is enough to be useful:
 | finding name | what it means |
 |---|---|
 | `delegator_not_declared` | a hop does not say who delegated to it |
-| `scope_widens` | a hop's scope is not a subset of the hop it rests on |
-| `authority_not_resolvable` | a hop's authority points at no earlier hop, and is not an external reference for the first hop |
 | `order_undeclared` | a hop does not say which hop it follows |
+| `scope_widens` | a hop's scope is not a subset of the hop it rests on |
+| `expires_widens` | a hop expires later than the hop it rests on, or does not say when it expires |
+| `authority_not_resolvable` | a hop's authority points at no earlier hop, and is not an external reference for the first hop |
+| `depth_exceeded` | the chain is longer than the `max_depth` it itself declares |
 
-Four chains are recorded in `delegation/chains.json`: one clean two-hop chain, one that widens
-scope at the second hop, one with a hop that names no delegator, one whose evidence points at an
-authorisation that is not in the record. Each chain states what the record forces us to find;
-`--check` recomputes it and fails if the two disagree, so the recorded expectation cannot drift
-away from the checker.
+The last two were added on 2026-12-02 and they are narrow on purpose. `expires_widens` compares
+date strings, not lifetimes, clock skew or time zones. `depth_exceeded` counts hops, not anything
+the hops mean. Before that date this page listed four; those four are unchanged.
+
+## Seven chains, and what each one is for
+
+`delegation/chains.json` records seven chains. Four are the ones this page started with, three
+are new:
+
+| chain | what it shows | expected finding |
+|---|---|---|
+| `two-hop-clean` | an agent narrows a paid scope to read-only and passes it to a tool | none |
+| `three-hop-widened` | the second hop hands on more scope than it was given | `scope_widens` |
+| `missing-delegator` | a hop that does not say who delegated to it | `delegator_not_declared` |
+| `dangling-authority` | evidence points at an authorisation not in the record | `authority_not_resolvable` |
+| `ai-to-ai-to-ai` | agent → agent → agent, narrowing in scope and in time, inside a declared limit of three | none |
+| `expires-widened` | scope narrows at every hop, but the second hop claims a later expiry than its own warrant | `expires_widens` |
+| `depth-beyond-limit` | a chain that declares a limit of two hops and then runs to three | `depth_exceeded` |
+
+`ai-to-ai-to-ai` is the one that answers "can you test a delegation of a delegation?" — it is a
+three-hop chain, and the answer is a finding list, not a certificate. `expires-widened` is the
+sub-agent that outlives its warrant, which is the failure mode a scope-only checker misses.
+
+Each chain states what the record forces us to find; `--check` recomputes it and fails if the
+two disagree, so the recorded expectation cannot drift away from the checker.
 
 ```
 python delegation/chain_check.py --check      # recorded expectations still match
-python delegation/chain_check.py --selftest   # the checker still bites
+python delegation/chain_check.py --selftest   # the checker still bites (12 checks)
 python delegation/chain_check.py --file yours.json
 ```
 
@@ -30,10 +52,11 @@ Exit code: `0` no finding, `2` at least one finding, `3` the file could not be r
 
 ## Bring your own chain
 
-The file is a JSON object with `chains`, each having `id`, optional `expect`, and `hops`.
-A hop has `id`, `delegator`, `delegate`, `scope` (list), `authority`, optional `follows` and
-`evidence`. Nothing about our chains is required — you can bring one chain of your own and get
-the four findings back. `delegation/chains.json` is the shape reference.
+The file is a JSON object with `chains`, each having `id`, optional `expect`, optional
+`max_depth`, and `hops`. A hop has `id`, `delegator`, `delegate`, `scope` (list), `authority`,
+and optional `follows`, `expires` (an ISO date string) and `evidence`. Nothing about our chains
+is required — you can bring one chain of your own and get the six findings back.
+`delegation/chains.json` is the shape reference.
 
 ## What this does not do
 
@@ -42,7 +65,17 @@ the four findings back. `delegation/chains.json` is the shape reference.
   authenticated party.
 - It does not check that scope subsets are semantically correct: `["read"]` is a subset of
   `["read","pay"]` because the strings match, not because the meanings were compared.
-- It does not replace a person reading the chain. When all four invariants hold, the answer is
-  "no finding on these four invariants", which is a weaker sentence than "the chain is sound".
-- The four chains are ours. No enterprise deployment was observed; all organisations, agents and
-  clauses are invented, and the page says so rather than implying a field record.
+- It does not check that a date means what a date means: `2027-03-31` is compared with
+  `2027-06-30` as a string, and renewal, revocation and clock skew are not modelled.
+- It does not replace a person reading the chain. When all six invariants hold, the answer is
+  "no finding on these six invariants", which is a weaker sentence than "the chain is sound".
+- The seven chains are ours. No enterprise deployment was observed; all organisations, agents
+  and clauses are invented, and the page says so rather than implying a field record.
+
+## Two of the four AIP dimensions are still unbuilt
+
+`draft-prakash-aip` narrows delegation along four dimensions: tools, budget, domains and time.
+This checker covers scope (the tools-and-domains list, treated as a set of strings) and, since
+2026-12-02, time. **Budget is not checked at all, and domains are not checked as domains** — the
+string `pay` and the string `payment` are unrelated here. Saying "we test AIP" would be false;
+saying "we test two of its four dimensions, one of them only as strings" is what the code does.
