@@ -1,4 +1,4 @@
-# 中英对照页的漂移读数（2026-12-01 23:48 中国标准时间）
+# 中英对照页的漂移读数（2026-12-02 06:25 中国标准时间）
 
 由 `zh_drift.py` 生成，只读、不设门。中英两边本就各自独立维护，结构不同不算错；
 这份读数存在的唯一目的，是让我们在说「两边说的是同一件事」之前先看一眼数字。
@@ -7,7 +7,7 @@
 
 | pair | headings en/zh | paragraphs en/zh | shape |
 |---|---|---|---|
-| `COMPETITORS.md` | 20 / 6 | 48 / 12 | -14 headings |
+| `COMPETITORS.md` | 20 / 13 | 48 / 33 | -7 headings |
 | `CONTRIBUTING.md` | 7 / 6 | 22 / 17 | -1 headings |
 | `FORMATS.md` | 7 / 7 | 27 / 27 | same shape |
 | `PANORAMA.md` | 8 / 7 | 20 / 18 | -1 headings |
