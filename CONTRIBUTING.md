@@ -12,7 +12,7 @@ Languages: English first, Chinese after. 英文在前，中文在后。
 
 Open a [review-request issue](../../issues/new?template=review-request.yml) stating which scenario or clause you think is not covered, or which check you think is wrong.
 
-We do exactly two things: decide whether the existing chain (verifier / fixtures / gap cards) already covers it, and — if it does not — open a [gap card](../gap-cards/缺口卡.md) naming who can close it.
+We do exactly two things: decide whether the existing chain (verifier / fixtures / gap cards) already covers it, and — if it does not — open a [gap card](../gap-cards/gap_cards.md) naming who can close it.
 
 **This does not make you a witness**, and we will not put your name anywhere that reads "confirmed by an outside party".
 
@@ -58,7 +58,7 @@ Code MIT; documents CC BY 4.0 with attribution. `_remote/` holds local copies of
 
 开一个 [review-request issue](../../issues/new?template=review-request.yml)，写清：你觉得哪个场景/条款没被覆盖、或者哪条判定错了。
 
-我们只做两件事：判"现有链路是否覆盖" → 覆盖了就给你复跑命令；没覆盖就开一张 [缺口卡](../gap-cards/缺口卡.md)，写明谁来关门。
+我们只做两件事：判"现有链路是否覆盖" → 覆盖了就给你复跑命令；没覆盖就开一张 [缺口卡](../gap-cards/gap_cards.md)，写明谁来关门。
 
 **你不因此成为见证人**，我们也不会把你的名字写在任何"已获外部确认"的地方。
 
