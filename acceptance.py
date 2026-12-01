@@ -241,7 +241,7 @@ def s_delegation():
     b = run([PY, os.path.join("delegation", "chain_check.py"), "--check"])
     c = run([PY, os.path.join("ats", "build_pdf.py"), "--check"])
     ok = a["rc"] == 0 and b["rc"] == 0 and c["rc"] == 0
-    return ok, ("4 chains, four invariants, declared findings match; the two-page pdf is exactly what "
+    return ok, ("7 chains, six invariants, declared findings match, including a three-hop agent-to-agent-to-agent chain; the two-page pdf is exactly what "
                 "the script builds" if ok
                 else (a["out"] + b["out"] + c["out"] or a["err"] + b["err"] + c["err"]).strip()[-120:]), {}
 
