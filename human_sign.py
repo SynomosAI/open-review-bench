@@ -144,9 +144,35 @@ def main(argv=None):
     v.add_argument("--pub", required=True)
     v.add_argument("--target", required=True)
     sub.add_parser("selftest", help="run the 4 self-checks (--selftest is accepted too)")
+
+    # 一条命令版本：只在"我要开始签"这一个场景存在，参数全部有默认值
+    i = sub.add_parser("init", help="one-time setup: make a key and print what to publish")
+    i.add_argument("--who", required=True)
+    i.add_argument("--out", default=os.path.expanduser("~/keys/holder_ed25519.key"))
+    c = sub.add_parser("signcore", help="sign the core dossier with the key made by init")
+    c.add_argument("--who", required=True)
+    c.add_argument("--key", default=os.path.expanduser("~/keys/holder_ed25519.key"))
+    c.add_argument("--target", default=os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                                    "dossier", "out", "core", "dossier.json"))
+    c.add_argument("--note", default="")
+
     a = ap.parse_args(argv)
     if a.cmd == "keygen":
         return keygen(a.out)
+    if a.cmd == "init":
+        print("step 1/2 - making a key that only you hold")
+        rc = keygen(a.out)
+        print("")
+        print("step 2/2 - sign the core dossier when you are ready:")
+        print('  python human_sign.py signcore --who "%s"' % a.who)
+        print("")
+        print("keep the private key off the repository and off any synced folder.")
+        return rc
+    if a.cmd == "signcore":
+        if not os.path.exists(a.key):
+            print("no key at %s - run: python human_sign.py init --who \"%s\"" % (a.key, a.who))
+            return 2
+        return sign(a.key, a.target, a.who, "holder", True, a.note)
     if a.cmd == "sign":
         return sign(a.key, a.target, a.who, a.role, a.human_present, a.note)
     if a.cmd == "verify":
