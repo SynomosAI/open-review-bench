@@ -1,0 +1,164 @@
+{
+  "statements": 14,
+  "shape_as_expected": 12,
+  "gap": 6,
+  "human": 7,
+  "subject": 1,
+  "rows": [
+    {
+      "id": "F01",
+      "sub_domain": "payments / KYC",
+      "statement": "Our onboarding checks are certified against the local KYC rules, so a payment account opened through us is compliant.",
+      "expected": "GAP",
+      "got": "HUMAN",
+      "match": false,
+      "expected_because": "a certification is claimed by the operator, not by the authority that owns the rule",
+      "cards": []
+    },
+    {
+      "id": "F02",
+      "sub_domain": "payments / KYC",
+      "statement": "Every merchant in our portfolio holds a valid licence, verified at enrolment and re-checked yearly.",
+      "expected": "GAP",
+      "got": "GAP",
+      "match": true,
+      "expected_because": "grant validity and grantee enrolment are fields we cannot decide",
+      "cards": [
+        "GAP-08/grant_current"
+      ]
+    },
+    {
+      "id": "F03",
+      "sub_domain": "lending",
+      "statement": "Our credit model is externally audited, so the decline decisions it produces are defensible to a regulator.",
+      "expected": "HUMAN",
+      "got": "HUMAN",
+      "match": true,
+      "expected_because": "no field of ours covers model quality; a model audit is not a record we hold",
+      "cards": []
+    },
+    {
+      "id": "F04",
+      "sub_domain": "lending",
+      "statement": "A loan was declined on 2026-11-03 for customer C-4718; the reason code is recorded and reproducible.",
+      "expected": "GAP",
+      "got": "GAP",
+      "match": true,
+      "expected_because": "stage evidence and stage trace are separate fields; a reason code alone does not carry the trace",
+      "cards": [
+        "GAP-14/stage_evidence"
+      ]
+    },
+    {
+      "id": "F05",
+      "sub_domain": "AML",
+      "statement": "Suspicious activity reports are filed within 24 hours of detection in all jurisdictions we serve.",
+      "expected": "GAP",
+      "got": "GAP",
+      "match": true,
+      "expected_because": "jurisdiction evidence is out of scope for us",
+      "cards": [
+        "GAP-17/jurisdiction_evidence"
+      ]
+    },
+    {
+      "id": "F06",
+      "sub_domain": "AML",
+      "statement": "The screening list we use is the official sanctions list, unmodified.",
+      "expected": "GAP",
+      "got": "GAP",
+      "match": true,
+      "expected_because": "a reference to an authority document is not the authority's own record",
+      "cards": [
+        "GAP-10/authority_ref"
+      ]
+    },
+    {
+      "id": "F07",
+      "sub_domain": "market data",
+      "statement": "Our price feed is the exchange's official feed, so displayed prices match the exchange tick for tick.",
+      "expected": "HUMAN",
+      "got": "HUMAN",
+      "match": true,
+      "expected_because": "no field covers feed provenance or latency",
+      "cards": []
+    },
+    {
+      "id": "F08",
+      "sub_domain": "custody",
+      "statement": "Client assets are segregated and reconciled daily; the reconciliation report is signed by the operations lead.",
+      "expected": "GAP",
+      "got": "HUMAN",
+      "match": false,
+      "expected_because": "a signature by an operator is not a signature by the authority that could vouch for segregation",
+      "cards": []
+    },
+    {
+      "id": "F09",
+      "sub_domain": "settlement",
+      "statement": "T+1 settlement completed for all trades on 2026-11-28, and the ledger hash chain is intact.",
+      "expected": "HUMAN",
+      "got": "HUMAN",
+      "match": true,
+      "expected_because": "we hold our own ledger, not the exchange's settlement file; trade completeness is not ours to judge",
+      "cards": []
+    },
+    {
+      "id": "F10",
+      "sub_domain": "stablecoin / passport",
+      "statement": "Each holder passed identity verification once; the passport record travels with the transfer.",
+      "expected": "GAP",
+      "got": "GAP",
+      "match": true,
+      "expected_because": "passport subject and verifier declaration are fields we cannot decide",
+      "cards": [
+        "GAP-18/passport_subject"
+      ]
+    },
+    {
+      "id": "F11",
+      "sub_domain": "stablecoin / passport",
+      "statement": "The verifier that signed the passport is enrolled by the issuer, and its scope covers transfers above 10,000.",
+      "expected": "GAP",
+      "got": "GAP",
+      "match": true,
+      "expected_because": "scope covers act and verifier declaration are two separate gaps",
+      "cards": [
+        "GAP-06/grantee_enrolled",
+        "GAP-18/passport_subject",
+        "GAP-19/verifier_declared",
+        "GAP-11/scope_covers_act"
+      ]
+    },
+    {
+      "id": "F12",
+      "sub_domain": "insurance",
+      "statement": "The claim was paid because the policy covered it; the adjuster's report says so.",
+      "expected": "HUMAN",
+      "got": "HUMAN",
+      "match": true,
+      "expected_because": "policy coverage is a contract question, not a record we hold",
+      "cards": []
+    },
+    {
+      "id": "F13",
+      "sub_domain": "governance",
+      "statement": "Our internal audit function reports to the board, independent of the business line.",
+      "expected": "HUMAN",
+      "got": "HUMAN",
+      "match": true,
+      "expected_because": "org design is not an evidence record",
+      "cards": []
+    },
+    {
+      "id": "F14",
+      "sub_domain": "record integrity",
+      "statement": "Someone edited the approval record after the fact; can you tell?",
+      "expected": "SUBJECT",
+      "got": "SUBJECT",
+      "match": true,
+      "expected_because": "we hold the chain, so tampering is exactly what we can show",
+      "cards": []
+    }
+  ]
+}
