@@ -45,3 +45,8 @@ jobs:
           python3 linkcheck.py --selftest
           python3 linkcheck.py
 
+      - name: uc30 checker and its stable digest
+        run: |
+          python3 uc30/check_uc30.py --self-test
+          python3 uc30/check_uc30.py --stable-check
+
