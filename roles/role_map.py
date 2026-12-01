@@ -22,12 +22,14 @@ Invariants enforced here
 import io
 import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 NEVER_FOR_ECHO = ["sign", "publish", "approve", "be the source of an external document",
-                  "speak for a contribution"]
+                  "speak for a contribution", "file into a working group"]
+NUMBER = re.compile(r"^FG-TIDA-(WG[0-2])-\d{3}$")
 
 
 def load():
@@ -38,9 +40,26 @@ def validate(rm):
     problems = []
     accounts = rm["accounts"]
     roles = rm["roles"]
+    groups = rm.get("groups", {})
     owned = {}
 
+    for ex in rm.get("issued_numbers_held_elsewhere", {}).get("examples", []):
+        if not NUMBER.match(ex["number"]):
+            problems.append("example number %r is not FG-TIDA-WGx-nnn" % ex["number"])
+
     for c in rm["contributions"]:
+        if c.get("wg") not in groups:
+            problems.append("%s has no working group (%r)" % (c["id"], c.get("wg")))
+        num = c.get("number", "not issued")
+        if num != "not issued":
+            m = NUMBER.match(num)
+            if not m:
+                problems.append("%s number %r is not FG-TIDA-WGx-nnn" % (c["id"], num))
+            elif m.group(1) != c.get("wg"):
+                problems.append("%s number says %s but the working group is %s" % (
+                    c["id"], m.group(1), c.get("wg")))
+            if "holder" not in c.get("may_speak", []):
+                problems.append("%s has a number but no role may speak for it" % c["id"])
         if c["owner"] == "unassigned":
             if not c.get("status"):
                 problems.append("%s is unassigned with no reason" % c["id"])
@@ -83,18 +102,26 @@ def render(rm):
     out = io.StringIO()
     out.write("# Roles and permissions\n\n")
     out.write("Generated from `roles/role-map.json`. One artifact has one owner; a role that "
-              "may draft may not approve.\n\n")
-    out.write("## Contributions\n\n| id | contribution | tier | owner | artifacts | may speak | status |\n")
-    out.write("| --- | --- | --- | --- | --- | --- | --- |\n")
+              "may draft may not approve; a contribution names one working group and, once "
+              "issued, one `FG-TIDA-WGx-nnn` number.\n\n")
+    out.write("## Working groups\n\n| group | name | what it takes |\n| --- | --- | --- |\n")
+    for gid, g in rm.get("groups", {}).items():
+        out.write("| %s | %s | %s |\n" % (gid, g["name"], g["what_it_takes"]))
+    out.write("\n## Contributions\n\n| id | group number | WG | contribution | tier | owner | artifacts | may speak | status |\n")
+    out.write("| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n")
     for c in rm["contributions"]:
         arts = c.get("artifacts") or []
         owner_cell = c["owner"] if c["owner"] == "unassigned" else "%s (`%s`)" % (
             c["owner"], rm["accounts"][c["owner"]]["handle"])
-        out.write("| `%s` | %s | %s | %s | %s | %s | %s |\n" % (
-            c["id"], c["title"], c["tier"], owner_cell,
+        out.write("| `%s` | %s | %s | %s | %s | %s | %s | %s | %s |\n" % (
+            c["id"], c.get("number", "not issued"), c.get("wg", "-"), c["title"], c["tier"], owner_cell,
             ", ".join("`%s`" % a for a in arts) or "none",
             ", ".join(c.get("may_speak") or []) or "nobody yet",
             c.get("status", "active")))
+    out.write("\n## Numbers already issued to sibling packages\n\n")
+    out.write("| package | number |\n| --- | --- |\n")
+    for ex in rm.get("issued_numbers_held_elsewhere", {}).get("examples", []):
+        out.write("| %s | `%s` |\n" % (ex["package"], ex["number"]))
     out.write("\n## Roles\n\n| role | who | passport | can | cannot |\n| --- | --- | --- | --- | --- |\n")
     for name, r in rm["roles"].items():
         out.write("| `%s` | %s | %s | %s | %s |\n" % (
