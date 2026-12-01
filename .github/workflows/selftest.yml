@@ -110,3 +110,6 @@ jobs:
         run: |
           python3 outward_probe.py --selftest
           python3 outward_probe.py --check
+
+      - name: the Chinese coverage table must be current
+        run: python3 zh_cover.py --check
