@@ -7,6 +7,10 @@
 
 Languages: English first, Chinese after. 本仓文档一律英文在前、中文在后。
 
+**What it is, in one sentence:** You write one sentence about an assurance case; a matcher with no
+model in it answers with the named field that cannot be closed, or says a human must look.
+你写一句关于某个保障案的说法；一个里面没有任何模型的匹配器，告诉你“这里有个填不上的字段、它叫什么”，或者“得让人来看”。
+
 **Start here / 从这里开始:** [PANORAMA.md](PANORAMA.md) — one page: what this is, the three doors, and the freeze.
 
 ---
