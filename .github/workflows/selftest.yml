@@ -100,3 +100,8 @@ jobs:
           python3 uc30/check_uc30.py --stable-check
       - name: the front page must describe the repository an outsider gets
         run: python3 panorama.py --check
+
+      - name: the outward surface must equal the declared list
+        run: |
+          python3 outward_check.py --selftest
+          python3 outward_check.py --check
