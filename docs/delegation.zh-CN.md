@@ -35,7 +35,7 @@
 
 ```
 python delegation/chain_check.py --check      # 记录里的期望值仍与检查器一致
-python delegation/chain_check.py --selftest   # 检查器还会咬人（12 项）
+python delegation/chain_check.py --selftest   # 检查器还会咬人（17 项）
 python delegation/chain_check.py --file 你的链.json
 ```
 
@@ -47,6 +47,26 @@ python delegation/chain_check.py --file 你的链.json
 一跳包含 `id`、`delegator`、`delegate`、`scope`（列表）、`authority`，可选 `follows`、`expires`（ISO 日期字符串）与 `evidence`。
 不要求用我们的链——你带一条自己的来，同样拿回那六个缺口名。格式参照 `delegation/chains.json`。
 
+## 如果你的链是用 AIP 的名字写的
+
+`draft-prakash-aip` 描述的链有 `tools`、`domains`、`budget`、`expires`、`max_depth`。你不必先翻成我们的形状：用 `--aip` 直接喂进去，检查器会把其中两个维度转成范围条目。
+
+| AIP 字段 | 检查器做什么 | 不做什么 |
+|---|---|---|
+| `tools` | 变成范围里的 `tool:<名字>`；子列表不是父列表的子集就是 `scope_widens` | 不检查工具名是不是真表示那个意思 |
+| `domains` | 变成 `domain:<名字>`；同一条子集规则 | 不判域语义、不做后缀匹配：`pay` 不等于 `payment` |
+| 通配（`*`） | 只因为 `*` 不在父集合里才被抓到 | 写成 `all` 的通配、或“默认继承父域”，没有建模 |
+| `budget` | 计数并印成 **NOT CHECKED** | 永远不影响任何缺口 |
+| `expires` | 与自有链相同的 `expires_widens` | 续期、撤销、时钟偏差都不建模 |
+| `max_depth` | `depth_exceeded` | 只数跳，不数别的 |
+
+`delegation/aip-example.json` 里有两条这样的链：`aip-clean`（两个维度都收窄、到期时间变短、两跳都写了没人读的预算）与 `aip-domain-wildcard`（工具收窄，但第二跳把具体域换成 `*`）。
+
+```
+python delegation/chain_check.py --aip delegation/aip-example.json
+python delegation/chain_check.py --aip delegation/aip-example.json --check
+```
+
 ## 它不做什么
 
 - 不判“这次委托是否合法”、谁负责、被委托方是不是它自称的那个主体。记录里所有主体都是标签，不是通过认证的一方。
@@ -55,6 +75,13 @@ python delegation/chain_check.py --file 你的链.json
 - 不替代人读链。六项都通过时，答案只是“这六项上未发现缺口”，这句话比“这条链是健全的”弱得多。
 - 七条链都是我们造的，没有观察过任何真实企业部署；组织、代理、条款全是虚构，本页明说，不用“现场记录”暗示。
 
-## AIP 的四个维度里，还有两个没建
+## AIP 的四个维度里，还差一个
 
-`draft-prakash-aip` 沿四个维度收窄委托：工具、预算、域、时间。这个检查器覆盖的是范围（即“工具与域”那串字符串，当作集合处理），以及自 2026-12-02 起的时间。**预算完全没有检查，域也没有按“域”来检查**——字符串 `pay` 和字符串 `payment` 在这里毫无关系。说“我们测了 AIP”是假的；说“我们测了它四个维度里的两个，其中一个只按字符串”才是代码在做的事。
+`draft-prakash-aip` 沿四个维度收窄委托：工具、预算、域、时间。自 2026-12-02 起：
+工具与域都进了检查（用 `tool:`/`domain:` 前缀当字符串集合比，`*` 因为不在父集合里而被抓），
+时间有 `expires_widens`，深度有 `depth_exceeded`。**预算仍然完全没有检查**：`--aip` 会把
+声明了预算的跳数印出来，然后明写 NOT CHECKED——它不改变任何缺口。
+
+还有一处必须说清：域是“字符串集合”，不是域。`pay` 与 `payment` 在这里毫无关系；
+写成 `all` 的通配、或“默认继承父域的域”，都抓不到。说“我们测了 AIP”仍然是假的；
+说“四个维度里我们测了三个，其中两个只按字符串”才是代码在做的事。
