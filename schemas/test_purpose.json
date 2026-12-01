@@ -1,0 +1,15 @@
+{
+  "name": "test purpose",
+  "applies_to": "each item in ats/purposes.json's purposes array",
+  "required": ["id", "title", "invariant", "precondition", "selection", "fail_when", "pass_when", "decided_by"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^TP-DEL-[0-9]{2}$"},
+    "title": {"type": "string", "minLength": 8},
+    "invariant": {"type": "string", "enum": ["delegator_not_declared", "scope_widens", "authority_not_resolvable", "order_undeclared"]},
+    "precondition": {"type": "string", "minLength": 20},
+    "selection": {"type": "string", "minLength": 5},
+    "fail_when": {"type": "string", "minLength": 15},
+    "pass_when": {"type": "string", "minLength": 10},
+    "decided_by": {"type": "string", "pattern": "^python delegation/chain_check.py"}
+  }
+}
