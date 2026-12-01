@@ -208,6 +208,14 @@ def s_attack():
     return ok, ("10 attack cases behaved as claimed" if ok else (r["out"] or r["err"]).strip()[-120:]), {}
 
 
+def s_delegation():
+    a = run([PY, os.path.join("delegation", "chain_check.py"), "--selftest"])
+    b = run([PY, os.path.join("delegation", "chain_check.py"), "--check"])
+    ok = a["rc"] == 0 and b["rc"] == 0
+    return ok, ("4 chains, four invariants, declared findings match" if ok
+                else (a["out"] + b["out"] or a["err"] + b["err"]).strip()[-120:]), {}
+
+
 def s_links():
     r = run([PY, "linkcheck.py"])
     return r["rc"] == 0, r["out"].strip().splitlines()[-3].strip() if r["rc"] == 0 else r["out"][:200], {}
@@ -258,6 +266,7 @@ def main(argv=None):
     station("roles and permissions", s_roles)
     station("format lock and schemas", s_locks)
     station("tamper and delete drills", s_attack)
+    station("delegation chains", s_delegation)
     station("page links", s_links)
     if not a.ci:
         station("pinned theory texts", s_pins)
