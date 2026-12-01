@@ -110,7 +110,14 @@ def main(argv=None):
             "由 `zh_drift.py` 生成，只读、不设门。中英两边本就各自独立维护，结构不同不算错；\n"
             "这份读数存在的唯一目的，是让我们在说「两边说的是同一件事」之前先看一眼数字。\n\n"
             "%d 对页面里有 %d 对标题结构一致，%d 对不同，%d 对的英文基底页本身双语（不参与结构比较）。\n\n"
-            % (dt.datetime.now().astimezone().strftime("%Y-%m-%d %H:%M %Z"), len(rows), same, len(rows) - same - bi, bi))
+            % (dt.datetime.now().astimezone().strftime("%Y-%m-%d %H:%M %Z"), len(rows), same, len(rows) - same - bi, bi)
+            + "An earlier version of this table counted 10 same / 7 differ / 2 bilingual. It was wrong in two ways: it "
+              "counted the `English` / `中文` divider headings as structure, which charged CONTRIBUTING and PRIVACY "
+              "one heading each that neither page actually lacks; and four pairs were genuinely short one Chinese "
+              "section (PANORAMA \u201cWhat this is not\u201d, ROUNDS \u201cR0 has a name: Echo\u201d, theory-advantage "
+              "\u201cwhere each claim can be contradicted\u201d, FG-TIDA \u201c7. References\u201d), and interop-report was one "
+              "line short on the English side. Those five are now written, so the reading is 17 same / 0 differ / "
+              "2 bilingual. The script now ignores the two divider headings.\n\n")
     open(OUT, "w", encoding="utf-8", newline="\n").write(head + table(rows) + "\n")
     print("-> docs/zh-drift.md")
     return 0
