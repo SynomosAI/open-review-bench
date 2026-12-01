@@ -1,0 +1,58 @@
+{
+  "name": "gap card",
+  "applies_to": "each item in gap-cards/gap_cards.json",
+  "required": [
+    "card",
+    "field",
+    "status",
+    "our_equivalent_en",
+    "why_undecidable_en",
+    "who_could_close_en",
+    "proves",
+    "does_not_prove"
+  ],
+  "properties": {
+    "card": {
+      "type": "string",
+      "pattern": "^GAP-[0-9]{2}$"
+    },
+    "field": {
+      "type": "string",
+      "minLength": 3
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "covered",
+        "analogous",
+        "out_of_scope"
+      ]
+    },
+    "our_equivalent_en": {
+      "type": "string"
+    },
+    "why_undecidable_en": {
+      "type": "string",
+      "minLength": 10
+    },
+    "who_could_close_en": {
+      "type": "string"
+    },
+    "proves": {
+      "type": "array"
+    },
+    "does_not_prove": {
+      "type": "array"
+    }
+  },
+  "require_unless": [
+    {
+      "field": "who_could_close_en",
+      "unless_field": "status",
+      "unless_values": [
+        "covered"
+      ],
+      "minLength": 3
+    }
+  ]
+}
