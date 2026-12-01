@@ -1,6 +1,6 @@
 {
   "repo": "https://github.com/zhaoxinghua09-cell/lgd-theory",
-  "note": "公共理论文本指纹：本席每次重算，变了就点名。与 vm 本地 core-lock 的四份 lgd-core 文本不是同一份，不得互相顶替。 每条都在同一公开仓的 raw URL 下可取；sha256 与 _remote/ 内的字节一致，任何人可重建。",
+  "note": "公共理论文本指纹：本席每次重算，变了就点名。与 vm 本地 core-lock 的四份 lgd-core 文本不是同一份，不得互相顶替。五份都能在同一公开仓按 sources 里的路径以 raw URL 取回，sha256 与 _remote/ 内的字节一致，任何人可重建。",
   "locked": {
     "SPEC.md": "sha256:12be5470f34d89e6ecb146651b5103080835af83a29e2ccfff678d4a1ce724e5",
     "A3.md": "sha256:4c7b3a41590e0f5138d1cf145d8737120ccbf1b231f99cd9cd036dabd85dbc2e",
@@ -9,5 +9,12 @@
     "XCGS.md": "sha256:2906cd05f68fd55bf7f2b71fbd4bcc91ed524e8d1a412cb2ee1d57708270b0c8"
   },
   "raw_base": "https://raw.githubusercontent.com/zhaoxinghua09-cell/lgd-theory/main/",
-  "read_on": "2026-12-01"
+  "read_on": "2026-12-01",
+  "sources": {
+    "SPEC.md": "SPEC.md",
+    "A3.md": "docs/theories/A3-Three-Laws-of-AI-Making-v1.0.md",
+    "DOCTRINE-EN.md": "docs/LGD-Lifecycle-Governance-Doctrine-EN-v1.0.md",
+    "DOCTRINE.md": "docs/LGD-Lifecycle-Governance-Doctrine-v1.0.md",
+    "XCGS.md": "docs/theories/XCGS-Governance-Safety-Framework-v1.0.md"
+  }
 }
