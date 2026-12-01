@@ -69,7 +69,7 @@ the shape, which is documented in `docs/delegation.md`.
   nothing about the field.
 - **Its accreditation and independence.** This document does not make us a body and does not
   substitute for ISO/IEC 17025 scope.
-- **The mapping to a Recommendation.** Our four invariants are not in X.1254, VC 2.0 or DID Core
+- **The mapping to a Recommendation.** Our six invariants are not in X.1254, VC 2.0 or DID Core
   as testable clauses; `interop/conformance.json` records that as three `absent` rows rather than
   claiming a clause we do not have.
 - **A decision about TP-DEL-02's string comparison.** Either accept it as a narrow check or ask
