@@ -10,6 +10,19 @@
 
 ## English
 
+```mermaid
+flowchart LR
+  IN["someone writes one sentence"] --> E{"R0 · Echo<br/>string match, no model"}
+  E -->|"lands on a gap card"| G["GAP<br/>card · why undecidable · who can close"]
+  E -->|"names a subject"| S["SUBJECT<br/>one command to pull the whole history"]
+  E -->|"matches nothing"| H["HUMAN<br/>three things a person needs"]
+  E -->|"empty"| M["EMPTY<br/>what to put in"]
+  G --> S1["R1 · named seat<br/>statement of computed readings only"]
+  H --> S1
+  S --> S1
+  S1 --> P["R2 · holder<br/>signs, or refuses in writing"]
+  P --> W["R3 · independent witness<br/>the only round that may say verified"]
+```
 ### The four rounds
 
 | Round | Who acts | Triggered by | What comes out | Exit condition |
