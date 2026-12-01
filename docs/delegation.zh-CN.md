@@ -10,7 +10,7 @@
 | `order_undeclared` | 某一跳没有写它接在哪一跳之后 |
 | `scope_widens` | 某一跳的范围不是它依据的那一跳的子集（越权下放） |
 | `expires_widens` | 某一跳的到期时间晚于它依据的那一跳，或根本没有写到期时间 |
-| `authority_not_resolvable` | 某一跳的授权指向记录里不存在的东西；首跳则要求授权是绝对引用（带 URI scheme），否则记录无法证明它指向自身之外 |
+| `authority_not_resolvable` | 某一跳重复使用了别的跳已经用过的 id（没有任何东西能唯一地解析到它），或某一跳的授权指向记录里不存在的东西；首跳则要求授权是绝对引用（带 URI scheme），否则记录无法证明它指向自身之外 |
 | `depth_exceeded` | 整条链比它自己声明的 `max_depth` 更长 |
 | `budget_widens` | 某一跳写的上限比它所依据的那一跳更高、在声明了上限的父跳下干脆不写，或换了币种 |
 
@@ -77,7 +77,7 @@ python delegation/chain_check.py --aip delegation/aip-example.json --check
 | `tool` | 字符串 `delegation/chain_check.py`，让消费方知道是谁答的 |
 | `digest` | 对 `[[链 id, 缺口]]` 的 sha256，与文本输出里显示的是同一个值 |
 | `chains` | 每条链：`id`、`hops`、`clean`、`findings`（每项 `{hop, finding}`） |
-| `notes` | 每次都有：这次**没有比较**的东西——`empty_scope_entries`、`unreadable_expires`、`budget_pairs_compared`、`budget_pairs_not_comparable`；用 `--aip` 时另有预算说明与 `budget_checked` |
+| `notes` | 每次都有：这次**没有比较**的东西——`empty_scope_entries`、`unreadable_expires`、`duplicate_hop_ids`、`budget_pairs_compared`、`budget_pairs_not_comparable`；用 `--aip` 时另有预算说明与 `budget_checked` |
 
 两个性质是故意的：**没有时间戳**，所以字节稳定、消费方可以 diff；`--json` 即使有缺口也退 `0`，因为退出码是给人用来卡推送的。卡门请用 `--check`（不要用 `--json`）。
 
@@ -100,6 +100,8 @@ python delegation/chain_check.py --file 你的链.json > findings.txt; test $? -
 - 首跳授权接受**任意** URI scheme（`urn:`、`did:`、`doc:`、`https:`、`mailto:`……）：用哪个 scheme 不是我们说了算。
   像 `policy-clause-9.2` 这样的裸标签不接受，因为它和跳 id 长得一模一样。2026-12-02 之前只认四个前缀
   （`urn:`、`did:`、`org:`、`ext:`），于是政策文档的网页链接会被误报为不可解析；这一天把规则放宽了，这句就是披露。
+- 跳 id 在同一条链里必须唯一。两跳都叫 `h1`，则所有 `authority: "h1"` 都指不清，第二跳算缺口，
+  计数同时出现在文字输出与 `notes`（`duplicate_hop_ids`）里。2026-12-02 之前这样的记录被判为干净。
 - 空格不算差别：范围里的 `" read "`、`follows` 后的 `"h1 "` 在比较前都去掉首尾空格，手写的记录不会因为一个空格被判放大。
   大小写**不**处理，因为 `READ` 与 `read` 可能是两个不同权限。空的范围条目会被丢掉并计数，不当成权力。
 - 日期只按日历日读：`2027-03-31` 对 `2027-06-30` 是收窄；写不成日期的值无法证明收窄，于是报出来，不去猜。续期、撤销、时钟偏差仍然没有建模。
