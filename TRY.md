@@ -4,9 +4,10 @@ Three minutes, no account beyond the GitHub one you already have, nothing to ins
 
 ## Do this
 
-1. Open **[a new review-request issue](https://github.com/SynomosAI/open-review-bench/issues/new?template=review-request.yml)**.
-2. Write **one** sentence in the body — not in the title. Say what you want looked at.
-3. Submit. Wait about a minute. You get one comment back.
+1. You need a GitHub account (measured 2026-12-01: an anonymous visit is redirected to `github.com/login`). Any account will do.
+2. Open **[a new review-request issue](https://github.com/SynomosAI/open-review-bench/issues/new?template=review-request.yml)**.
+3. Write **one** sentence in the body — not in the title. Say what you want looked at.
+4. Submit. Wait about a minute. You get one comment back.
 
 ## What comes back
 
