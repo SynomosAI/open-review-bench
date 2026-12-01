@@ -45,11 +45,14 @@ Nothing else is needed to start. The other sixty-odd scripts exist for the day s
 
 ## What this is not
 
-Not the only instrument in this project's toolchain, and not the one that checks our own work.
-Two other things are called a bench internally: one reads other people's corpora against a
-reading, one gates our own letters and reports before they go out. They judge different objects,
-so a result from one is never a result from another. **This is the only one meant for outsiders**;
-the others are internal and nobody needs them to use this page.
+Not the only bench in this project's toolchain. There is one internal gate — the Assurance
+Instrument Test Bench, 试真台 — and it judges the opposite thing from this one: our own drafts,
+corpora, implementations and channels, before they go out. It needs credentials, network probes
+and unpublished material, so it cannot live here: if this repository acquired those, the answer
+would stop being recomputable by a stranger, which is the only property it has.
+
+Two benches, two objects. A result from the gate is never a result from this bench. This is the
+only one meant for outsiders.
 
 ## If you feel lost, that is the design failing, not you
 
