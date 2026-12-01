@@ -43,7 +43,7 @@ two disagree, so the recorded expectation cannot drift away from the checker.
 
 ```
 python delegation/chain_check.py --check      # recorded expectations still match
-python delegation/chain_check.py --selftest   # the checker still bites (12 checks)
+python delegation/chain_check.py --selftest   # the checker still bites (17 checks)
 python delegation/chain_check.py --file yours.json
 ```
 
@@ -57,6 +57,30 @@ The file is a JSON object with `chains`, each having `id`, optional `expect`, op
 and optional `follows`, `expires` (an ISO date string) and `evidence`. Nothing about our chains
 is required — you can bring one chain of your own and get the six findings back.
 `delegation/chains.json` is the shape reference.
+
+## If your chain is written in AIP's names
+
+`draft-prakash-aip` describes a chain with `tools`, `domains`, `budget`, `expires` and
+`max_depth`. You do not have to translate it into our shape: pass it with `--aip` and the
+checker converts two of those dimensions into scope entries.
+
+| AIP field | what the checker does | what it does not do |
+|---|---|---|
+| `tools` | becomes `tool:<name>` entries in scope; a child list that is not a subset is `scope_widens` | no check that a tool name means what the string says |
+| `domains` | becomes `domain:<name>` entries; same subset rule | no domain semantics, no suffix matching: `pay` is not `payment` |
+| wildcard (`*`) | caught only because `*` is not in the parent set | a wildcard written as `all`, or an implicit "same domains as parent", is not modelled |
+| `budget` | counted and printed as **NOT CHECKED** | never affects a finding |
+| `expires` | `expires_widens` as on our own chains | no renewal, revocation or clock skew |
+| `max_depth` | `depth_exceeded` | no counting of anything but hops |
+
+`delegation/aip-example.json` holds two such chains: `aip-clean` (both dimensions narrow,
+expiry shortens, two hops declare a budget nobody reads) and `aip-domain-wildcard` (tools
+narrow but the second hop swaps a concrete domain for `*`).
+
+```
+python delegation/chain_check.py --aip delegation/aip-example.json
+python delegation/chain_check.py --aip delegation/aip-example.json --check
+```
 
 ## What this does not do
 
@@ -72,10 +96,15 @@ is required — you can bring one chain of your own and get the six findings bac
 - The seven chains are ours. No enterprise deployment was observed; all organisations, agents
   and clauses are invented, and the page says so rather than implying a field record.
 
-## Two of the four AIP dimensions are still unbuilt
+## One of the four AIP dimensions is still unbuilt
 
 `draft-prakash-aip` narrows delegation along four dimensions: tools, budget, domains and time.
-This checker covers scope (the tools-and-domains list, treated as a set of strings) and, since
-2026-12-02, time. **Budget is not checked at all, and domains are not checked as domains** — the
-string `pay` and the string `payment` are unrelated here. Saying "we test AIP" would be false;
-saying "we test two of its four dimensions, one of them only as strings" is what the code does.
+Since 2026-12-02, tools and domains are both checked (as `tool:` / `domain:` string sets, with
+`*` caught only because it is absent from the parent set), time has `expires_widens`, and depth
+has `depth_exceeded`. **Budget is still not checked at all**: `--aip` prints how many hops
+declare one and then says NOT CHECKED - it changes no finding.
+
+One thing has to be said plainly: a domain is here a string in a set, not a domain. `pay` and
+`payment` are unrelated; a wildcard written `all`, or an implicit "same domains as parent", is
+not caught. Saying "we test AIP" would still be false; saying "we check three of its four
+dimensions, two of them only as strings" is what the code does.
