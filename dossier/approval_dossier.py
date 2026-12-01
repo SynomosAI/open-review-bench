@@ -116,10 +116,14 @@ def readiness(recs):
 def build(recs, subject):
     sel = [r for r in recs if r["subject"] == subject]
     sel = sorted(sel, key=lambda x: (x["at"], x.get("_line", 0)))
+    # The timestamp is the newest record's own `at`, never the wall clock: a dossier
+    # that carries "generated now" cannot be rebuilt byte for byte by anyone, and a
+    # digest nobody can reproduce is not evidence. Empty subject -> no timestamp.
+    as_of = sel[-1]["at"] if sel else None
     return {
         "format": "uibc/approval-dossier/1",
         "subject": subject,
-        "generated_at": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
+        "as_of": as_of,
         "operator": "same operator unless a record says otherwise",
         "records": [{k: v for k, v in r.items() if k != "_line"} for r in sel],
         "readiness": readiness(sel),
@@ -129,8 +133,8 @@ def build(recs, subject):
 
 def to_md(doc, chain_ok):
     lines = ["# Approval dossier — %s" % doc["subject"], "",
-             "generated %s ｜ %d records ｜ chain %s" % (
-                 doc["generated_at"], doc["count"], "intact" if chain_ok else "BROKEN (refused)"),
+             "as of %s ｜ %d records ｜ chain %s" % (
+                 doc["as_of"] or "no records", doc["count"], "intact" if chain_ok else "BROKEN (refused)"),
              "",
              "| at | kind | actor | status | summary |",
              "|---|---|---|---|---|"]
