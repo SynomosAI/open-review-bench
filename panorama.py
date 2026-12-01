@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""Keep the numbers in PANORAMA.md true, and keep the front page to one page.
+
+The panorama is the only page a newcomer should need. Its counts are computed
+from the repository, between `<!-- counts:start -->` and `<!-- counts:end -->`,
+so the page cannot quietly describe a repository that no longer exists.
+
+    python panorama.py           # refresh the numbers
+    python panorama.py --check   # fail if the page is out of date
+"""
+
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PAGE = os.path.join(HERE, "PANORAMA.md")
+
+
+def count_py():
+    n = 0
+    for base, dirs, files in os.walk(HERE):
+        dirs[:] = [d for d in dirs if d not in ("_remote", "_acc", "out", "out_nine", "imports", "uc30")]
+        n += sum(1 for f in files if f.endswith(".py"))
+    return n
+
+
+def count_md():
+    n = 0
+    for base, dirs, files in os.walk(HERE):
+        dirs[:] = [d for d in dirs if d not in ("_remote", "_acc", "out", "out_nine", "imports", "fixtures")]
+        n += sum(1 for f in files if f.endswith(".md"))
+    return n
+
+
+def numbers():
+    cards = json.load(open(os.path.join(HERE, "gap-cards", "gap_cards.json"), encoding="utf-8"))
+    twins = json.load(open(os.path.join(HERE, "gap-cards", "twins.json"), encoding="utf-8"))["pairs"]
+    rows = [json.loads(l) for l in open(os.path.join(HERE, "records", "all.jsonl"), encoding="utf-8") if l.strip()]
+    conf = json.load(open(os.path.join(HERE, "interop", "conformance.json"), encoding="utf-8"))
+    verdicts = {v: sum(1 for r in conf["rows"] if r["verdict"] == v) for v in ("covered", "analogous", "absent")}
+    filed = 0
+    p = os.path.join(HERE, "interop", "filed.jsonl")
+    if os.path.exists(p):
+        filed = sum(1 for l in open(p, encoding="utf-8") if l.strip())
+    acc = None
+    ap = os.path.join(HERE, "acceptance_report.json")
+    if os.path.exists(ap):
+        try:
+            data = json.load(open(ap, encoding="utf-8"))
+            acc = (sum(1 for s in data["stations"] if s["ok"]), len(data["stations"]))
+        except Exception:
+            acc = None
+    rm = json.load(open(os.path.join(HERE, "roles", "role-map.json"), encoding="utf-8"))
+    return {
+        "scripts": count_py(),
+        "pages": count_md(),
+        "cards": len(cards),
+        "twins": len(twins),
+        "records": len(rows),
+        "rows_total": len(conf["rows"]),
+        "covered": verdicts["covered"], "analogous": verdicts["analogous"], "absent": verdicts["absent"],
+        "filings": filed,
+        "acceptance": "%d/%d" % acc if acc else "not run",
+        "contributions": len(rm["contributions"]),
+        "assigned": sum(1 for c in rm["contributions"] if c["owner"] != "unassigned"),
+    }
+
+
+BLOCK = """<!-- counts:start -->
+| thing | count |
+| --- | --- |
+| python scripts in the repository | {scripts} |
+| markdown pages | {pages} |
+| gap cards, each with a lookalike pair | {cards} / {twins} pairs |
+| sealed records | {records} |
+| rows in the interoperability table | {rows_total} ({covered} covered, {analogous} analogous, {absent} absent) |
+| outside filings (someone who is not us) | **{filings}** |
+| acceptance stations passing | {acceptance} |
+| contribution packages, assigned | {contributions}, {assigned} assigned |
+<!-- counts:end -->"""
+
+
+def render(text):
+    body = BLOCK.format(**numbers())
+    return re.sub(r"<!-- counts:start -->.*?<!-- counts:end -->", lambda m: body, text, flags=re.S)
+
+
+def main(argv=None):
+    argv = argv or sys.argv[1:]
+    text = open(PAGE, encoding="utf-8").read()
+    new = render(text)
+    if "--check" in argv:
+        if new != text:
+            print("FAIL PANORAMA.md numbers are out of date; run python panorama.py")
+            return 1
+        print("panorama numbers are current")
+        return 0
+    open(PAGE, "w", encoding="utf-8", newline="\n").write(new)
+    print("panorama refreshed: %d scripts, %d pages, %d filings" % (
+        numbers()["scripts"], numbers()["pages"], numbers()["filings"]))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
