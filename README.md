@@ -1,5 +1,7 @@
 # Open Review Bench
 
+![gaps](https://img.shields.io/badge/gaps%20named-19-lightgrey) ![coverage](https://img.shields.io/badge/covered%202%20%C2%B7%20analogous%209%20%C2%B7%20out%20of%20scope%208-informational) ![reply](https://img.shields.io/badge/replies-4%20fixed%20shapes-blue) ![self-tests](https://img.shields.io/badge/self--tests-9%20checks-brightgreen)
+
 **[English](https://github.com/SynomosAI/open-review-bench/blob/main/README.md)** · **[中文](https://github.com/SynomosAI/open-review-bench/blob/main/README.zh-CN.md)** &nbsp;|&nbsp; [Open this page machine-translated into your language ↗](https://github-com.translate.goog/SynomosAI/open-review-bench/blob/main/README.md?_x_tr_sl=en&_x_tr_tl=zh-CN&_x_tr_hl=zh-CN)
 
 
