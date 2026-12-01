@@ -71,6 +71,26 @@
       "read": "2026-12-01",
       "we_can": "one column of it",
       "why": "The nineteen gap cards are a reading of one use case's field list, and the interoperability table is our own mapping. Both are inputs a working group can contradict; neither substitutes for the group's own process."
+    },
+    {
+      "body": "IETF",
+      "asset": "draft-prakash-aip, Agent Identity Protocol (v00 and v01)",
+      "what_it_actually_tests": "A normative structural attenuation walk: at every hop, tools, budget, domains and time may only narrow; a depth bound; holder-bound proof of possession; named failures such as aip_scope_insufficient",
+      "requirement_to_run": "an implementation of the token format and its verifier, with keys",
+      "url": "https://www.ietf.org/archive/id/draft-prakash-aip-01.txt",
+      "read": "2026-12-01",
+      "we_can": "neither",
+      "why": "This draft already specifies more than our four invariants: four dimensions against our one string list, plus cryptographic binding we do not have. Our four names are a weak subset of its attenuation walk, and COMPETITORS.md says so rather than presenting them as new."
+    },
+    {
+      "body": "IETF",
+      "asset": "draft-niyikiza-oauth-attenuating-agent-tokens, Attenuating Authorization Tokens (AAT)",
+      "what_it_actually_tests": "A typed constraint vocabulary with a normative subsumption relation, so any party holding the chain can verify monotonicity structurally without calling a service; asymmetric proof of possession; chain-position claims",
+      "requirement_to_run": "an AAT implementation producing and verifying tokens",
+      "url": "https://datatracker.ietf.org/doc/draft-niyikiza-oauth-attenuating-agent-tokens/01/",
+      "read": "2026-12-01",
+      "we_can": "neither",
+      "why": "AAT defines the decision procedure our chain_check approximates with set membership over strings. Where a signature exists, its route is the better one; ours is aimed at records where no key ever touched the chain."
     }
   ]
 }
