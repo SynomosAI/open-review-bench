@@ -24,8 +24,18 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MACHINE_STAMP = ("机器回复 · machine reply — 这不是评审结论，也不是任何人的判断。"
-                 " This is a deterministic string match, not a review, not a verdict.")
+MACHINE_STAMP = "**Echo** · machine reply · not a review, not a verdict"
+
+FOOTER = """---
+**Echo** — the bench's echo. Round R0, no seat, no passport.
+
+- **Duty**: say which of the 19 gap cards your sentence lands on, which dossier to pull, or what is missing. Nothing else.
+- **May**: read issues · post exactly one comment per issue · read this repository.
+- **May not**: approve · mark anything covered · create a record · label · close · merge · speak as a person.
+- **Cost of being wrong**: it can only misplace you on a card, and it prints the card so you can check by hand.
+- **No model, no key**: a deterministic string match, reproducible with `python probe.py --text "<your sentence>"`.
+
+A person, if one answers, speaks in a separate comment. Only a signed human reply can become an approval."""
 
 # 中文侧的口语词 -> 缺口卡字段。英文侧直接按字段名与卡内英文词匹配。
 ZH_ALIASES = {
@@ -104,40 +114,39 @@ def reply(text, gaps, subjects, records_path):
     cards, subj = match(text, gaps, subjects)
     lines = [MACHINE_STAMP, ""]
     if not text.strip():
-        lines += ["我没读到内容。请在 issue 里写清：要评审的对象是什么（条款、用例编号、或一段行为）。",
-                  "I read nothing. Say what the object is: a clause, a case id, or one behaviour.",
-                  "", "复跑 / rerun: `python seat_voice.py --selftest`"]
-        return "unknown-empty", "\n".join(lines)
+        lines += ["I read nothing. Say what the object is: a clause, a case id, or one behaviour.",
+                  "", "Rerun: `python seat_voice.py --selftest`"]
+        return "unknown-empty", "\n".join(lines + ["", FOOTER])
 
     if cards:
-        lines.append("**命中的是已知缺口 / this lands on a gap we already admit**")
+        lines.append("**This lands on a gap we already admit**")
         lines.append("")
         for r in cards[:3]:
-            lines.append("- `%s`（%s）%s" % (r["field"], r["card"], r["status"]))
-            lines.append("  - 我们的对应 / what we have: %s" % r.get("our_equivalent_en") or "none")
-            lines.append("  - 为什么判不了 / why we cannot decide: %s" % r.get("why_undecidable_en"))
-            lines.append("  - 谁能关门 / who can close it: %s" % r.get("who_could_close_en"))
-        lines += ["", "整表 / full table: [`gap-cards/gap_cards.md`](../blob/main/gap-cards/gap_cards.md)",
-                  "", "复跑 / rerun: `python gap-cards/gap_cards.py --selftest`"]
-        return "known-gap", "\n".join(lines)
+            lines.append("- `%s` (%s) — %s" % (r["field"], r["card"], r["status"]))
+            lines.append("  - what we have: %s" % (r.get("our_equivalent_en") or "none"))
+            lines.append("  - why we cannot decide: %s" % (r.get("why_undecidable_en") or "not written down"))
+            lines.append("  - who could close it: %s" % (r.get("who_could_close_en") or "not named"))
+        lines += ["", "Full table: [`gap-cards/gap_cards.md`](../blob/main/gap-cards/gap_cards.md)",
+                  "", "Rerun: `python gap-cards/gap_cards.py --selftest`"]
+        return "known-gap", "\n".join(lines + ["", FOOTER])
 
     if subj:
-        lines.append("**我们手上这个 subject 的记录 / records we hold for this subject**")
+        lines.append("**Records we hold for this subject**")
         lines += ["- `%s`" % s for s in subj[:3]]
-        lines += ["", "要把它的全部历史一次调出来 / pull the whole history in one go:",
-                  "", "```bash", "python dossier/approval_dossier.py --records %s --subject '%s' --out out/x"
+        lines += ["", "Pull the whole history in one go:", "",
+                  "```bash",
+                  "python dossier/approval_dossier.py --records %s --subject '%s' --out out/x"
                   % (records_path, subj[0]), "```"]
-        return "known-subject", "\n".join(lines)
+        return "known-subject", "\n".join(lines + ["", FOOTER])
 
-    lines += ["**没匹配到任何已知项：这一条要人来看 / nothing matched: a person has to look**", "",
-              "请补三样，人才能动手 / add three things and a human can act:",
-              "1. 对象：哪个条款、哪个用例编号、或哪一段行为；",
-              "2. 证据位置：文件 + 行号，或一条能跑的命令与它的输出；",
-              "3. 你能做到哪一步：只提一句 / 复跑过 / 愿意作独立见证。",
-              "", "在我们把这些接进链路之前，这条不会变成记录，也不会被算作覆盖。",
-              "Until it is wired into the chain, this creates no record and counts as no coverage.",
-              "", "复跑 / rerun: `python seat_voice.py --selftest`"]
-    return "unknown", "\n".join(lines)
+    lines += ["**Nothing matched. A person has to look.**", "",
+              "Add three things and a human can act:",
+              "1. the object — which clause, which case id, or which behaviour;",
+              "2. where the evidence sits — file and line, or one command and its output;",
+              "3. how far you can go — just this sentence / you reran it / you will witness independently.",
+              "", "Until it is wired into the chain this creates no record and counts as no coverage.",
+              "", "Rerun: `python seat_voice.py --selftest`"]
+    return "unknown", "\n".join(lines + ["", FOOTER])
 
 
 def selftest():
@@ -151,11 +160,12 @@ def selftest():
     k2, t2 = reply("我们这一条重复入账了没有", gaps, subjects, "records/all.jsonl")
     checks["chinese_alias_hits_card"] = k2 == "known-gap" and "duplicate_item" in t2
     k3, t3 = reply("something nobody has ever heard of: zzz qqq", gaps, subjects, "records/all.jsonl")
-    checks["unknown_goes_to_a_human"] = k3 == "unknown" and "人来看" in t3
+    checks["unknown_goes_to_a_human"] = k3 == "unknown" and "a person has to look" in t3.lower()
     k4, t4 = reply("", gaps, subjects, "records/all.jsonl")
     checks["empty_asks_for_object"] = k4 == "unknown-empty"
     alltext = t1 + t2 + t3 + t4
-    checks["never_claims_a_verdict"] = ("不是评审" in alltext and "verdict" in alltext.lower())
+    checks["never_claims_a_verdict"] = "not a verdict" in alltext.lower() and "not a review" in alltext.lower()
+    checks["states_its_permissions"] = alltext.count("May not") == 4 and "approve" in alltext
     checks["deterministic"] = reply("stage_evidence", gaps, subjects, "records/all.jsonl")[1] == \
                                reply("stage_evidence", gaps, subjects, "records/all.jsonl")[1]
     print(json.dumps({"ok": all(checks.values()), "checks": checks}, ensure_ascii=False, indent=2))
