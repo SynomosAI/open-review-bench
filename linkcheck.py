@@ -13,7 +13,7 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PAGES = ["README.md", "STATUS.md", "ROUNDS.md", "FORMATS.md", "CONTRIBUTORS.md",
+PAGES = ["README.md", "STATUS.md", "ROUNDS.md", "FORMATS.md",
          "COMPETITORS.md", "CONTRIBUTING.md", "PRIVACY.md",
          "docs/seats.md", "docs/signing.md", "docs/external-anchor.md", "docs/coverage.md"]
 
