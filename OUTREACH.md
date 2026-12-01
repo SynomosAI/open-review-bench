@@ -22,7 +22,7 @@ Rule that governs all three: **state what the thing does, what it refuses to do,
 >
 > I have a small open repository whose only job is to say, honestly, which questions about an assurance case it cannot answer. A stranger can test it in about three minutes: open one issue, write one sentence in the body, and a workflow replies with the named gap it lands on, or with a statement that it matched nothing and a person has to look.
 >
-> There is no model involved and no key: it is a table match, so you can rerun it yourself with `python probe.py --text "<your sentence>"`. It does not grade work, does not create records, and cannot close anything.
+> There is no model involved and no key: it is a table match, so you can rerun it yourself with `python probe.py --text "<your sentence>" --out out/x` (writes `out/x/reply.md`; without `--out` it only prints the state). It does not grade work, does not create records, and cannot close anything.
 >
 > What I am not claiming: that this is better than anything else, that it is certified, or that any organisation endorses it. Two of nineteen gap cards are covered, nine are only analogous, eight are out of scope - that is on the page.
 >
