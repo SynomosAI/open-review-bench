@@ -35,9 +35,11 @@ Exit code is about the chain, not about the tool: 0 = no finding, 2 = at least o
     python delegation/chain_check.py --selftest           # the checker still bites
 """
 import argparse
+import datetime
 import hashlib
 import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -133,6 +135,32 @@ def load_aip(path):
     return out, notes
 
 
+_DATE_RE = re.compile(r"^(\d{4})-(\d{1,2})-(\d{1,2})$")
+
+
+def _date(v):
+    """Parse a YYYY-M-D string; return None when it is not one.
+
+    `date.fromisoformat` refuses `2027-3-31`, and two spellings of the same day must not
+    produce a finding, so the shape is parsed here and the values are validated by `date`.
+    """
+    if not isinstance(v, str):
+        return None
+    m = _DATE_RE.match(v.strip())
+    if not m:
+        return None
+    try:
+        return datetime.date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+    except ValueError:
+        return None
+
+
+def unreadable_expires(chains):
+    """How many hops state an expiry that is not an ISO date."""
+    return sum(1 for c in chains for h in c["hops"]
+               if h.get("expires") is not None and _date(h["expires"]) is None)
+
+
 def _validate_budget(b, hid):
     if not isinstance(b.get("currency"), str) or not b["currency"].strip():
         raise ValueError("hop %r has a budget with no currency" % hid)
@@ -189,8 +217,18 @@ def check_chain(chain):
             if not cur <= pre:
                 out.append((hid, "scope_widens"))
             if prev_expires is not None:
-                if h.get("expires") is None or h["expires"] > prev_expires:
+                cur_exp = h.get("expires")
+                if cur_exp is None:
                     out.append((hid, "expires_widens"))
+                else:
+                    pd_, cd_ = _date(prev_expires), _date(cur_exp)
+                    if pd_ is not None and cd_ is not None:
+                        if cd_ > pd_:
+                            out.append((hid, "expires_widens"))
+                    elif pd_ is not None:
+                        # the child's date cannot be read, so it cannot be shown to narrow
+                        out.append((hid, "expires_widens"))
+                    # a parent date that is not a date is not compared at all, and is counted
             b = h.get("budget")
             if isinstance(prev_budget, dict):
                 if not isinstance(b, dict):
@@ -236,6 +274,9 @@ def render(chains, notes=None):
     lines += ["", "%d chain(s), %d finding(s), digest %s" % (len(chains), total, digest(chains)[:16]), "",
               "This says which named field is missing, not whether the delegation is lawful."]
     if notes:
+        nbad = unreadable_expires(chains)
+        if nbad:
+            lines += ["", "%d hop(s) state an expiry that is not an ISO date; no such date was compared." % nbad]
         cmp_, skip_ = budget_pairs(chains)
         lines += ["", "%s (%d hop(s) declare a budget; %d pair(s) compared, %d not comparable)" %
                   (notes["budget_note"], notes["budget_declared_on"], cmp_, skip_)]
@@ -307,6 +348,13 @@ def selftest():
     checks["widened_expiry_is_caught"] = ("expires_widens" in [f for _, f in check_chain(m)])
     m = copy.deepcopy(deep); m["hops"][1].pop("expires")
     checks["missing_expiry_is_widening"] = ("expires_widens" in [f for _, f in check_chain(m)])
+    m = copy.deepcopy(deep); m["hops"][1]["expires"] = "2027-3-31"
+    checks["unpadded_date_that_narrows_is_not_a_finding"] = ("expires_widens" not in [f for _, f in check_chain(m)])
+    m = copy.deepcopy(deep); m["hops"][1]["expires"] = "31/03/2027"
+    checks["date_that_is_not_a_date_cannot_narrow"] = ("expires_widens" in [f for _, f in check_chain(m)])
+    m = copy.deepcopy(deep); m["hops"][0]["expires"] = "sometime in 2027"
+    checks["unreadable_parent_date_is_not_compared"] = ("expires_widens" not in [f for _, f in check_chain(m)])
+    checks["unreadable_dates_are_counted"] = unreadable_expires([m]) == 1
     m = copy.deepcopy(deep); m["max_depth"] = 2
     checks["depth_beyond_declared_limit_is_caught"] = ("depth_exceeded" in [f for _, f in check_chain(m)])
     m = copy.deepcopy(base); m["hops"][1]["authority"] = "h-does-not-exist"
