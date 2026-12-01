@@ -161,6 +161,12 @@ def s_twins():
     return ok, ("19/19 cards survived a lookalike" if ok else (r["out"] or r["err"]).strip()[-120:]), {}
 
 
+def s_interop():
+    r = run([PY, os.path.join("interop", "conformance.py")])
+    ok = r["rc"] == 0 and "12 rows" in r["out"]
+    return ok, (r["out"] or r["err"]).strip()[-120:], {}
+
+
 def s_locks():
     a = run([PY, "locks.py", "--verify"])
     b = run([PY, "schema_check.py"])
@@ -214,6 +220,7 @@ def main(argv=None):
     station("uc30 fixtures", s_uc30)
     station("plan import", s_import)
     station("card twins", s_twins)
+    station("interop table", s_interop)
     station("format lock and schemas", s_locks)
     station("tamper and delete drills", s_attack)
     station("page links", s_links)
