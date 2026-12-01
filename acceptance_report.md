@@ -1,4 +1,4 @@
-# Acceptance run 2026-12-01T16:44:00+0800
+# Acceptance run 2026-12-01T16:48:52+0800
 
 | # | station | result | detail |
 |---|---|---|---|
@@ -13,11 +13,13 @@
 | 9 | records chain | PASS | 6 records, genesis + 5 chained |
 | 10 | uc30 fixtures | PASS | 52 fixtures, digest_stable 30e36d64ac9c28a3 |
 | 11 | plan import | PASS | import self-test 7 checks |
-| 12 | format lock and schemas | PASS | locks 0 problems; formats ok |
-| 13 | tamper and delete drills | PASS | 10 attack cases behaved as claimed |
-| 14 | page links | PASS | "broken": 0, |
+| 12 | card twins | PASS | 19/19 cards survived a lookalike |
+| 13 | format lock and schemas | PASS | locks 0 problems; formats ok |
+| 14 | tamper and delete drills | PASS | 10 attack cases behaved as claimed |
+| 15 | page links | PASS | "broken": 0, |
+| 16 | pinned theory texts | PASS | 5 public texts checked, 0 problems |
 
-14 of 14 stations passed.
+16 of 16 stations passed.
 
 ## What this does not prove
 
