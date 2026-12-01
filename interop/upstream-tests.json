@@ -1,0 +1,76 @@
+{
+  "note": "What ITU-T and W3C actually publish as tests, read on the dates below, and what a bench with no live service and no accredited laboratory can and cannot do with each. Every 'neither' here is a statement about us, not about them.",
+  "read_on": "2026-12-01",
+  "assets": [
+    {
+      "body": "W3C",
+      "asset": "W3C VC Data Model 2.0 test suite (w3c/vc-data-model-2.0-test-suite, results in vc-test-suite-implementations)",
+      "what_it_actually_tests": "An issuer, verifier or presentation-verifier service answering HTTP calls at /credentials/issue and /credentials/verify, registered in a manifest with the tag vc2.0; the README states that only HTTP response codes are checked",
+      "requirement_to_run": "a deployed endpoint speaking the VC-API, plus eddsa-rdfc-2022 signing keys, plus an entry in the implementations repo",
+      "url": "https://github.com/w3c/vc-data-model-2.0-test-suite",
+      "read": "2026-12-01",
+      "we_can": "neither",
+      "why": "We have no issuer or verifier service, no signing keys and no implementation to register. A bench that answers offline cannot pretend to be an endpoint; adding one would make every answer depend on a live host we do not run."
+    },
+    {
+      "body": "W3C",
+      "asset": "W3C VC-API test suite and the vc-test-suite-implementations manifest",
+      "what_it_actually_tests": "Whether a party's own HTTP service interoperates with others' services when driven by a shared client; the manifest is a list of live endpoints, not a set of fixtures",
+      "requirement_to_run": "one or more live VC-API endpoints and a manifest entry per endpoint",
+      "url": "https://github.com/w3c/vc-test-suite-implementations",
+      "read": "2026-12-01",
+      "we_can": "neither",
+      "why": "Our unit of work is one sentence about a case, decided from files. There is no service to put in a manifest, and a manifest entry for a static repository would be a false claim of interoperability."
+    },
+    {
+      "body": "W3C",
+      "asset": "W3C Data Integrity / securing-mechanism test suites",
+      "what_it_actually_tests": "Whether an implementation produces and verifies proofs with a named cryptosuite (eddsa-rdfc-2022 and others) over live or generated documents",
+      "requirement_to_run": "an implementation that signs and verifies, with keys",
+      "url": "https://github.com/w3c/vc-data-integrity",
+      "read": "2026-12-01",
+      "we_can": "neither",
+      "why": "We deliberately hold no production key and do not sign; the signing layer in this repository is a refusal test. Claiming a proof test would require exactly the thing we say we do not have."
+    },
+    {
+      "body": "W3C",
+      "asset": "W3C DID Core resolution test suites (did-test-suite and resolver harnesses)",
+      "what_it_actually_tests": "Whether a DID method's resolver returns documents that match the data model, against a live resolver for a given method",
+      "requirement_to_run": "a DID method and a running resolver",
+      "url": "https://github.com/w3c/did-test-suite",
+      "read": "2026-12-01",
+      "we_can": "neither",
+      "why": "We define no DID method and run no resolver; the interoperability table already records 'no DID resolver' as an absent row rather than dressing a mismatch as coverage."
+    },
+    {
+      "body": "ITU-T",
+      "asset": "ITU-T X.290-X.296 conformance testing methodology (PICS/PIXIT, abstract test suites, test realisation, requirements on test laboratories)",
+      "what_it_actually_tests": "The method by which an accredited laboratory tests a product against a Recommendation: the abstract test suite, the implementation conformance statement, and the assessment process",
+      "requirement_to_run": "a laboratory working to the X.290 series process, with a test suite for the Recommendation under test",
+      "url": "https://www.itu.int/rec/T-REC-X",
+      "read": "2026-12-01",
+      "we_can": "one column of it",
+      "why": "X.296 asks an implementation to declare which capabilities it supports. That declaration is prose plus a table, and what it does not say is exactly what this bench names; but the assessment itself is a laboratory's job, not ours."
+    },
+    {
+      "body": "ITU-T",
+      "asset": "ITU C&I Programme, Pillar 1 conformity assessment and the ITU Product Conformity Database",
+      "what_it_actually_tests": "Whether a product was tested or certified by a body recognised by ITU: a testing laboratory accredited to ISO/IEC 17025 by an ILAC MRA signatory with the Recommendation in its scope, or a certification body accredited to ISO/IEC 17065",
+      "requirement_to_run": "accreditation by an ILAC MRA signatory, recognition by ITU, and a product entry submitted to the database",
+      "url": "https://www.itu.int/en/ITU-T/C-I/Pages/CIT-portal/CIT-Pillar-1.aspx",
+      "read": "2026-12-01",
+      "we_can": "neither",
+      "why": "We are not an accredited laboratory, hold no ISO/IEC 17025 accreditation and have no product. This is not a gap we can close by writing more checks; it is a different kind of institution, and pretending otherwise would be the one thing this bench exists to prevent."
+    },
+    {
+      "body": "ITU-T FG-TIDA",
+      "asset": "FG-TIDA working-group outputs (use cases in WG0, gap analysis in WG1, the tracker as the contribution channel)",
+      "what_it_actually_tests": "Nothing yet: the group produces use cases, gap analysis and draft technical reports, and documents arrive through the DataTracker rather than through a test harness",
+      "requirement_to_run": "a contribution filed by a member through the DataTracker, with a document number",
+      "url": "https://www.itu.int/en/ITU-T/focusgroups/tida/Pages/default.aspx",
+      "read": "2026-12-01",
+      "we_can": "one column of it",
+      "why": "The nineteen gap cards are a reading of one use case's field list, and the interoperability table is our own mapping. Both are inputs a working group can contradict; neither substitutes for the group's own process."
+    }
+  ]
+}
