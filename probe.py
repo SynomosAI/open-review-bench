@@ -63,6 +63,12 @@ EN_ALIASES = {
     "sanctions list": "authority_ref", "official list": "authority_ref",
     "duplicate": "duplicate_item", "entry order": "order", "sequence": "order",
     "reason code": "stage_evidence", "decision record": "stage_evidence",
+    "assertion": "claim", "asserts": "claim",
+    "state version": "state_version", "version of the state": "state_version",
+    "scope field": "scope_present",
+    "data producer": "producer_enrolled",
+    "stage evidence": "stage_evidence", "stage trace": "stage_trace",
+    "stage was declared": "stage_declared", "declared stage": "stage_declared",
 }
 
 ZH_ALIASES = {
