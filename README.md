@@ -35,6 +35,8 @@ When a standard or a test case goes up for review, there are usually only two op
 `docs/theory-advantage.md` is the one-page argument, and it ends with what is not claimed.
 A citation there is a reference, not an endorsement — none of those bodies has seen this repo.
 
+If you disagree with a row, interop/worksheet.json has a box for your verdict: fill it and file it with python interop/file_worksheet.py. See [docs/filing-a-worksheet.md](docs/filing-a-worksheet.md). Filing records that you said it; it does not record that we checked it. interop/filed.jsonl is currently empty.
+
 ### Prerequisites
 
 Python 3.10+ (tested on 3.13, Windows 10 and Linux). Everything ships in the repository — `ambassadors.json`, `records/all.jsonl` (6 sealed records) and the fixtures are all committed, so nothing has to be generated before the self-checks run. The standard library covers all checks; only signing needs one package:
