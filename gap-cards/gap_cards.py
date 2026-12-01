@@ -153,7 +153,7 @@ def build(outdir):
             r["card"], r["field"], r["status"], r["our_equivalent"],
             r["why_undecidable"], r["who_could_close"]))
     L += ["", "人类签核位：________________（留空，直到持有人亲手签）"]
-    open(os.path.join(outdir, "缺口卡.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
+    open(os.path.join(outdir, "gap_cards.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
     return len(rows)
 
 
@@ -162,7 +162,7 @@ def selftest():
     tmp = tempfile.mkdtemp()
     n = build(tmp)
     rows = json.load(open(os.path.join(tmp, "gap_cards.json"), encoding="utf-8"))
-    md = open(os.path.join(tmp, "缺口卡.md"), encoding="utf-8").read()
+    md = open(os.path.join(tmp, "gap_cards.md"), encoding="utf-8").read()
     _, c, a, f = counts(rows)
     checks = {
         "nineteen": n == 19,
