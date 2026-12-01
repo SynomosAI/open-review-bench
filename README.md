@@ -7,6 +7,11 @@
 
 Languages: English first, Chinese after. 本仓文档一律英文在前、中文在后。
 
+**Status, 2026-12-02: in trial, not released.** We use it ourselves for five working days
+before anyone else is invited; days 1-4 are logged in [TRIAL.md](TRIAL.md) and day 5 is
+still blank. Until that row is filled nothing here is offered to an outsider as a
+service: this repository does not yet take review requests on anyone's behalf.
+
 **What it is, in one sentence:** You write one sentence about an assurance case; a matcher with no
 model in it answers with the named field that cannot be closed, or says a human must look.
 你写一句关于某个保障案的说法；一个里面没有任何模型的匹配器，告诉你“这里有个填不上的字段、它叫什么”，或者“得让人来看”。
@@ -108,6 +113,10 @@ python dossier/approval_dossier.py --records records/all.jsonl --subject '骨架
 | `seats/`（九声席位） | 九位具名 AI 大使，各管一域，出预审队列与发声稿；汇总成一页表，不刷屏 | `seat_voice.py`、`ambassadors.json` |
 | `dossier/`（审批卷） | 按 subject 汇全部历史，链断即拒，必备记录类缺项点名 | `dossier/approval_dossier.py` |
 | `gap-cards/`（缺口卡） | 判不了的字段逐张开卡：凭什么判不了、谁判得了、补上后怎么复跑 | `gap-cards/gap_cards.py` |
+
+**状态（2026-12-02）：试用中，未发布。** 我们先自己用满五个工作日再请别人进来；第 1–4 天已记在
+[TRIAL.md](TRIAL.md) 里，第 5 天仍是空的。这一行没填之前，这里的任何东西都不是对外提供的服务，
+本仓也不代任何人受理评审请求。
 
 ### 运行前提
 
