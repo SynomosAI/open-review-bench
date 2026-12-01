@@ -1,15 +1,11 @@
-# Open Review Bench
-
-![gaps](https://img.shields.io/badge/gaps%20named-19-lightgrey) ![coverage](https://img.shields.io/badge/covered%202%20%C2%B7%20analogous%209%20%C2%B7%20out%20of%20scope%208-informational) ![reply](https://img.shields.io/badge/replies-4%20fixed%20shapes-blue) ![self-tests](https://img.shields.io/badge/self--tests-9%20checks-brightgreen)
-
-**[English](https://github.com/SynomosAI/open-review-bench/blob/main/README.md)** · **[中文](https://github.com/SynomosAI/open-review-bench/blob/main/README.zh-CN.md)** &nbsp;|&nbsp; [Open this page machine-translated into your language ↗](https://github-com.translate.goog/SynomosAI/open-review-bench/blob/main/README.md?_x_tr_sl=en&_x_tr_tl=zh-CN&_x_tr_hl=zh-CN)
-
+# Open Review Bench · 开放评审台
 
 > **A bench, not a body.**
 > A place where outside people review, recompute and sign. It issues no conformance verdicts,
 > grants no certifications, and speaks for no organization.
 > 这是一个"台子"，不是机构：不发合格证、不做认证、不代表任何组织。
 
+Languages: English first, Chinese after. 本仓文档一律英文在前、中文在后。
 
 ---
 
@@ -24,30 +20,6 @@ When a standard or a test case goes up for review, there are usually only two op
 - **One dossier per subject.** `run / coverage / issue / fix / witness / vote / approval` are chained by `prev + digest` in time order. Break the chain and the dossier refuses to be written; a missing record class is named on the spot.
 - **Signing is a human act.** The Ed25519 private key stays with the holder. A seat has no key, and signing on someone's behalf is refused in code.
 
-### One line in, one answer out, without anyone watching
-
-Open a review-request issue and state one thing. Within about a minute a workflow answers, with no model and no key involved:
-
-- it matches your sentence against the 19 gap cards and the recorded subjects;
-- a known gap → it replies with what we have, why we cannot decide, and who can close it;
-- a known subject → it replies with the command that pulls that subject's whole history;
-- nothing matched → it replies asking for three things (object, evidence location, what depth you can go to).
-
-Every reply is stamped `machine reply`, says it is a string match rather than a review, and appears **once per issue**. A human reply, if any, comes separately. See issue #1–#3 in this repository for the three runs that proved it, one of which shows the second trigger being cancelled instead of answering twice.
-
-```mermaid
-flowchart LR
-  IN["someone writes one sentence"] --> E{"R0 · Echo<br/>string match, no model"}
-  E -->|"lands on a gap card"| G["GAP<br/>card · why undecidable · who can close"]
-  E -->|"names a subject"| S["SUBJECT<br/>one command to pull the whole history"]
-  E -->|"matches nothing"| H["HUMAN<br/>three things a person needs"]
-  E -->|"empty"| M["EMPTY<br/>what to put in"]
-  G --> S1["R1 · named seat<br/>statement of computed readings only"]
-  H --> S1
-  S --> S1
-  S1 --> P["R2 · holder<br/>signs, or refuses in writing"]
-  P --> W["R3 · independent witness<br/>the only round that may say verified"]
-```
 ### Three parts
 
 | Part | What it does | Entry point |
@@ -55,6 +27,13 @@ flowchart LR
 | `seats/` (nine named AI ambassadors) | Nine named AI seats, one domain each, producing a pre-review queue and statements; merged into one page, never a wall of text | `seat_voice.py`, `ambassadors.json` |
 | `dossier/` (approval dossier) | Collects every record for a subject, refuses on a broken chain, names each missing required class | `dossier/approval_dossier.py` |
 | `gap-cards/` (gap cards) | For each field we cannot decide: why not, who can, and the command to rerun once they do | `gap-cards/gap_cards.py` |
+| `interop/` (mapping table) | Twelve rows taking one requirement each from ITU-T X.1254, W3C VC 2.0, DID Core and RFC 9943, with a verdict a reader can contradict | `interop/conformance.py` |
+
+### Where we stand against the standards we cite
+
+`interop-report.md` is the table: three rows `covered`, six `analogous`, three `absent`.
+`docs/theory-advantage.md` is the one-page argument, and it ends with what is not claimed.
+A citation there is a reference, not an endorsement — none of those bodies has seen this repo.
 
 ### Prerequisites
 
@@ -101,3 +80,68 @@ python dossier/approval_dossier.py --records records/all.jsonl --subject '骨架
 - Documents and text: CC BY 4.0 with attribution. Files under `_remote/` are local copies of other repositories' text; rights stay with the original repositories and are not relicensed here.
 
 ---
+
+## 中文
+
+### 它解决什么
+
+一份标准、一个用例要上会评审时，通常只有两种选择：信平台的截图，或信自己的说法。这个台子给第三种：
+
+- **任何人能复跑**：判器源码、夹具、期望值都在包里，跑出来的数字必须一样；
+- **每句话都是算出的事实**：席位发声稿只允许写刚算出来的读数，禁用词命中就不许落地；
+- **每个 subject 一部审批卷**：`run / coverage / issue / fix / witness / vote / approval` 按时间串成 `prev + digest` 链，断链就拒绝出卷，缺哪类当场点名；
+- **签核是人做的事**：Ed25519 私钥在持有人手上，AI 席位没有钥，代签直接拒。
+
+### 三个模块
+
+| 模块 | 做什么 | 入口 |
+|---|---|---|
+| `seats/`（九声席位） | 九位具名 AI 大使，各管一域，出预审队列与发声稿；汇总成一页表，不刷屏 | `seat_voice.py`、`ambassadors.json` |
+| `dossier/`（审批卷） | 按 subject 汇全部历史，链断即拒，必备记录类缺项点名 | `dossier/approval_dossier.py` |
+| `gap-cards/`（缺口卡） | 判不了的字段逐张开卡：凭什么判不了、谁判得了、补上后怎么复跑 | `gap-cards/gap_cards.py` |
+
+### 运行前提
+
+Python 3.10 以上（在 3.13、Windows 10 与 Linux 上实测过）。所有输入都随仓提供——`ambassadors.json`、`records/all.jsonl`（6 条已封链记录）、夹具全部在仓里，跑自检不需要先生成任何东西。自检只用标准库；只有签字需要装一个包：
+
+```bash
+python -m pip install -r requirements.txt   # 仅 human_sign.py 需要 cryptography
+```
+
+可选：只有重新打时间锚才需要 `pip install opentimestamps-client`；验证已有的 `.ots` 不需要联网。
+
+### 五分钟上手
+
+以下命令都在仓根目录执行（git clone 之后）。
+
+```bash
+python -m pip install -r requirements.txt   # 装一次；只有 human_sign.py 需要
+python seat_voice.py --selftest                 # 7 项自检：AI 见证不计、漂移必点名、禁用词拒发
+python gap-cards/gap_cards.py --selftest        # 19 张缺口卡，7 项自检
+python human_sign.py selftest                   # 4 项自检：席位不能签、改动即拒
+```
+
+### 现状（2026-12-01 实测，不修饰）
+
+- 席位：九席全部"护照待签发（待持有人批准）"，因此每份稿强制两枚章：`AI-AMBASSADOR（非人类发言人）`、`PASSPORT-PENDING`；
+- 台账：6 条记录已封 `prev + digest` 链；
+- 外部时间锚：三份文件（两卷 + 台账）已提交 OpenTimestamps 日历，**仍在等比特币确认，状态是 pending，不是"已锚定"**；
+- 第三方见证：**0 位**。这条机器永远补不上；
+- 覆盖：UC30 十九字段中 **覆盖 2 / 同构 9 / 判不了 8**（详见缺口卡，判不了的一律写明"我们判不了"）。
+
+### 边界
+
+- 不是标准组织，不发认证，不做合规判定；
+- 不把"同操作者干跑"记成外人实测；不把 AI 席位记成第三方见证；
+- 不主张任何组织的采纳、背书或认可；
+- 医疗内容只做记录与流程校验，不构成医疗、法律或投资意见。
+
+### 许可
+
+- 代码：MIT。
+- 文档与文本：CC BY 4.0，署名引用；`_remote/` 下为他仓文本的本地副本，权利归原仓，不随本仓再授权。
+
+---
+
+维护者：Steven Zhao（赵兴华）· ORCID 0009-0001-0512-1237
+名称状态：MedXpert / SynomosAI / LGD 等为项目标识，未申请实体注册或商标注册，出现仅作来源标识。
