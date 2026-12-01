@@ -96,7 +96,7 @@ python delegation/chain_check.py --aip delegation/aip-example.json --check
 | `tool` | the string `delegation/chain_check.py`, so a consumer knows what answered |
 | `digest` | sha256 over `[[chain id, findings]]`, the same value the text output shows |
 | `chains` | per chain: `id`, `hops`, `clean`, `findings` (each `{hop, finding}`) |
-| `notes` | only for `--aip`: how many hops declared a budget, that ceilings are compared, and how many hop pairs were not comparable |
+| `notes` | always: what this run did **not** compare - `empty_scope_entries`, `unreadable_expires`, `budget_pairs_compared`, `budget_pairs_not_comparable`. With `--aip` it also carries the budget legend and `budget_checked` |
 
 Two properties are deliberate: there is **no timestamp**, so the bytes are stable and a
 consumer can diff them; and `--json` exits `0` even when there are findings, because exit codes
