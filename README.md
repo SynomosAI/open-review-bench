@@ -40,7 +40,10 @@ Optional, only to re-stamp the time anchor: `pip install opentimestamps-client`.
 
 ### Five minutes
 
+Run these from the repository root, after git clone.
+
 ```bash
+python -m pip install -r requirements.txt   # once; only human_sign.py needs it
 python seat_voice.py --selftest                 # 7 checks: AI witness not counted, drift named, forbidden words refused
 python gap-cards/gap_cards.py --selftest        # 19 gap cards, 7 checks
 python human_sign.py selftest                   # 4 checks: seats cannot sign, tamper refused
@@ -55,7 +58,7 @@ python dossier/approval_dossier.py --records records/all.jsonl --subject '骨架
 - **Ledger: 6 records, sealed in a `prev + digest` chain.**
 - **External time anchor: three files** (two dossiers plus the ledger) submitted to OpenTimestamps calendars. They are **pending**, i.e. waiting for Bitcoin confirmation — not "anchored".
 - **Independent witnesses: 0.** No machine can fill this slot.
-- **Coverage: of the 19 UC30 fields, 2 covered / 9 analogous / 8 undecidable.** Every undecidable one says so; see `gap-cards/缺口卡.md`.
+- **Coverage: of the 19 UC30 fields, 2 covered / 9 analogous / 8 undecidable.** Every undecidable one says so; see `gap-cards/gap_cards.md`.
 
 ### Limits
 
@@ -102,7 +105,10 @@ python -m pip install -r requirements.txt   # 仅 human_sign.py 需要 cryptogra
 
 ### 五分钟上手
 
+以下命令都在仓根目录执行（git clone 之后）。
+
 ```bash
+python -m pip install -r requirements.txt   # 装一次；只有 human_sign.py 需要
 python seat_voice.py --selftest                 # 7 项自检：AI 见证不计、漂移必点名、禁用词拒发
 python gap-cards/gap_cards.py --selftest        # 19 张缺口卡，7 项自检
 python human_sign.py selftest                   # 4 项自检：席位不能签、改动即拒
