@@ -12,7 +12,7 @@ decided from the record alone is narrower, and it is enough to be useful:
 | `order_undeclared` | a hop does not say which hop it follows |
 | `scope_widens` | a hop's scope is not a subset of the hop it rests on |
 | `expires_widens` | a hop expires later than the hop it rests on, or does not say when it expires |
-| `authority_not_resolvable` | a hop's authority points at no earlier hop; for the first hop, the authority is not an absolute reference (it carries no URI scheme), so the record cannot show it points outside itself |
+| `authority_not_resolvable` | a hop reuses an id another hop already used (nothing can resolve to it uniquely), or a hop's authority points at no earlier hop; for the first hop, the authority is not an absolute reference (it carries no URI scheme), so the record cannot show it points outside itself |
 | `depth_exceeded` | the chain is longer than the `max_depth` it itself declares |
 | `budget_widens` | a hop's ceiling is higher than the one it rests on, is missing under a parent that stated one, or is in another currency than the parent's |
 
@@ -96,7 +96,7 @@ python delegation/chain_check.py --aip delegation/aip-example.json --check
 | `tool` | the string `delegation/chain_check.py`, so a consumer knows what answered |
 | `digest` | sha256 over `[[chain id, findings]]`, the same value the text output shows |
 | `chains` | per chain: `id`, `hops`, `clean`, `findings` (each `{hop, finding}`) |
-| `notes` | always: what this run did **not** compare - `empty_scope_entries`, `unreadable_expires`, `budget_pairs_compared`, `budget_pairs_not_comparable`. With `--aip` it also carries the budget legend and `budget_checked` |
+| `notes` | always: what this run did **not** compare - `empty_scope_entries`, `unreadable_expires`, `duplicate_hop_ids`, `budget_pairs_compared`, `budget_pairs_not_comparable`. With `--aip` it also carries the budget legend and `budget_checked` |
 
 Two properties are deliberate: there is **no timestamp**, so the bytes are stable and a
 consumer can diff them; and `--json` exits `0` even when there are findings, because exit codes
@@ -128,6 +128,9 @@ unreadable. `--json` is for reading, not for gating.
   `policy-clause-9.2` is not accepted, because it is spelled exactly like a hop id. Before 2026-12-02
   only four prefixes (`urn:`, `did:`, `org:`, `ext:`) were accepted, so an HTTP policy link was wrongly
   reported as unresolvable; the rule was widened on that date and this sentence is the disclosure.
+- A hop id must be unique inside its chain. Two hops both called `h1` make every `authority: "h1"`
+  ambiguous, so the second one is a finding and the count appears in the text and in `notes`
+  (`duplicate_hop_ids`). Before 2026-12-02 such a record was reported as clean.
 - Surrounding whitespace is not a difference: `" read "` in a scope list and `"h1 "` after `follows`
   are trimmed before comparison, so a hand-typed record is not accused of widening over a space. Case
   is **not** trimmed, because `READ` and `read` may be two different permissions. An empty scope
