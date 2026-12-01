@@ -123,6 +123,10 @@ unreadable. `--json` is for reading, not for gating.
   authenticated party.
 - It does not check that scope subsets are semantically correct: `["read"]` is a subset of
   `["read","pay"]` because the strings match, not because the meanings were compared.
+- Surrounding whitespace is not a difference: `" read "` in a scope list and `"h1 "` after `follows`
+  are trimmed before comparison, so a hand-typed record is not accused of widening over a space. Case
+  is **not** trimmed, because `READ` and `read` may be two different permissions. An empty scope
+  entry is dropped and counted rather than silently treated as authority.
 - A date is read as a calendar day and nothing more: `2027-03-31` against `2027-06-30` is a
   narrowing, while a value that is not a date cannot be shown to narrow and is reported, not
   guessed. Renewal, revocation and clock skew are still not modelled.
