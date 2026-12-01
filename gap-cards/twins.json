@@ -1,0 +1,120 @@
+{
+ "note": "One twin pair per gap card: a sentence that must land on the card, and a lookalike that must not. Written before the run, so a failure cannot be rationalised afterwards. A card with no pair is a card nobody has tested.",
+ "date": "2026-12-01",
+ "pairs": [
+  {
+   "card": "GAP-01",
+   "field": "registry_root",
+   "positive": "The registry root that the registry authority signs under is published, and our record points at it.",
+   "negative": "Our internal registry of office assets is kept in a spreadsheet."
+  },
+  {
+   "card": "GAP-02",
+   "field": "duplicate_item",
+   "positive": "The same item was entered twice and the duplicate entry was refused.",
+   "negative": "The invoice was printed twice and one copy was filed."
+  },
+  {
+   "card": "GAP-03",
+   "field": "inclusion",
+   "positive": "Inclusion of the supplier into the scheme was decided by the scheme owner.",
+   "negative": "The parcel was returned to the sender."
+  },
+  {
+   "card": "GAP-04",
+   "field": "claim",
+   "positive": "The assertion that the system is compliant goes beyond what we recorded.",
+   "negative": "The insurance claim was paid after the adjuster's report."
+  },
+  {
+   "card": "GAP-05",
+   "field": "state_version",
+   "positive": "The state version of the record changed after the amendment.",
+   "negative": "Version 2.1 of the brochure looks better."
+  },
+  {
+   "card": "GAP-06",
+   "field": "grantee_enrolled",
+   "positive": "The grantee was enrolled before it issued the first record.",
+   "negative": "New joiners are given a laptop on their first day."
+  },
+  {
+   "card": "GAP-07",
+   "field": "scope_present",
+   "positive": "The scope field is present on the grant, so the scope is declared.",
+   "negative": "The microscope in the lab has a narrow field of view."
+  },
+  {
+   "card": "GAP-08",
+   "field": "grant_current",
+   "positive": "The licence is valid until 2027-06-30, so the grant is current.",
+   "negative": "The soup was served warm."
+  },
+  {
+   "card": "GAP-09",
+   "field": "producer_enrolled",
+   "positive": "The data producer was enrolled by the scheme before issuing any record.",
+   "negative": "The film producer asked for a credit at the end."
+  },
+  {
+   "card": "GAP-10",
+   "field": "authority_ref",
+   "positive": "The authority reference on the certificate points to the official list.",
+   "negative": "The referee whistled for a foul in the second half."
+  },
+  {
+   "card": "GAP-11",
+   "field": "scope_covers_act",
+   "positive": "The scope covers the act performed, so the scope covers the transfer.",
+   "negative": "The survey team visited four hundred households."
+  },
+  {
+   "card": "GAP-12",
+   "field": "order",
+   "positive": "The entry order of the two records is wrong; the sequence was reversed.",
+   "negative": "We bought more paper for the printer."
+  },
+  {
+   "card": "GAP-13",
+   "field": "stage_declared",
+   "positive": "The stage was declared before the evidence was produced.",
+   "negative": "The theatre stage was rebuilt last year."
+  },
+  {
+   "card": "GAP-14",
+   "field": "stage_evidence",
+   "positive": "Stage evidence for the design stage is missing from the file.",
+   "negative": "The stage lighting failed during the second act."
+  },
+  {
+   "card": "GAP-15",
+   "field": "stage_trace",
+   "positive": "The stage trace shows which stage followed which.",
+   "negative": "A trace of the fox was found in the snow."
+  },
+  {
+   "card": "GAP-16",
+   "field": "stakeholder_evidence",
+   "positive": "Stakeholder evidence from the notified body is attached to the file.",
+   "negative": "Our stakeholders met on Tuesday afternoon."
+  },
+  {
+   "card": "GAP-17",
+   "field": "jurisdiction_evidence",
+   "positive": "Jurisdiction evidence for the second country is missing.",
+   "negative": "The hearing was moved to a different courthouse."
+  },
+  {
+   "card": "GAP-18",
+   "field": "passport_subject",
+   "positive": "The passport names its subject, and the passport is on file.",
+   "negative": "Passporting rights are traded between funds."
+  },
+  {
+   "card": "GAP-19",
+   "field": "verifier_declared",
+   "positive": "The verifier is declared in the record by the issuer.",
+   "negative": "Meter readings are taken by hand every month."
+  }
+ ]
+}
