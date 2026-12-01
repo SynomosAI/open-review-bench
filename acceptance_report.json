@@ -1,5 +1,5 @@
 {
- "at": "2026-12-01T21:43:56+0800",
+ "at": "2026-12-01T21:47:46+0800",
  "stations": [
   {
    "station": "environment",
@@ -72,7 +72,7 @@
   {
    "station": "dossier rebuild + tamper refusal",
    "ok": true,
-   "detail": "core+ops rebuilt; tampered record refused",
+   "detail": "core+ops rebuilt twice, byte-identical; tampered record refused",
    "extra": {
     "core": {
      "rc": 0,
@@ -85,6 +85,10 @@
     "tamper": {
      "rc": 2,
      "out": "90771eb6d5997717e36002c0000425d2157dcd7fe7f9026d82aeb, record says sha256:3a0f0a015c25b747b86915fac2b44900f9867badfd6542a379c07bcf8f472bc8)\nA dossier built on a broken chain is worse than no dossier.\n"
+    },
+    "rebuild": {
+     "identical": true,
+     "differs": []
     }
    }
   },
