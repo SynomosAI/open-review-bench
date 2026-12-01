@@ -198,6 +198,15 @@ def budget_pairs(chains):
     return compared, skipped
 
 
+def clean_scope(v):
+    """Scope entries with surrounding whitespace trimmed; empty entries are dropped."""
+    return [str(x).strip() for x in v if str(x).strip()]
+
+
+def empty_scope_entries(chains):
+    return sum(len([x for x in h["scope"] if not str(x).strip()]) for c in chains for h in c["hops"])
+
+
 def check_chain(chain):
     """Return [(hop_id, finding)] for everything the record can decide."""
     out = []
@@ -205,15 +214,16 @@ def check_chain(chain):
     prev_scope = None
     prev_expires = None
     prev_budget = None
+    prev_hid = None
     for i, h in enumerate(chain["hops"]):
-        hid = h["id"]
+        hid = str(h["id"]).strip()
         delegator = (h.get("delegator") or "").strip()
         if not delegator:
             out.append((hid, "delegator_not_declared"))
         if i > 0:
-            if h.get("follows") != chain["hops"][i - 1]["id"]:
+            if str(h.get("follows") or "").strip() != prev_hid:
                 out.append((hid, "order_undeclared"))
-            cur, pre = set(h["scope"]), set(prev_scope)
+            cur, pre = set(clean_scope(h["scope"])) - {""}, set(prev_scope)
             if not cur <= pre:
                 out.append((hid, "scope_widens"))
             if prev_expires is not None:
@@ -246,7 +256,8 @@ def check_chain(chain):
             if not auth.startswith(FIRST_HOP_EXTERNAL_PREFIX):
                 out.append((hid, "authority_not_resolvable"))
         seen.append(hid)
-        prev_scope = h["scope"]
+        prev_hid = hid
+        prev_scope = clean_scope(h["scope"])
         prev_expires = h["expires"] if "expires" in h else prev_expires
         if isinstance(h.get("budget"), dict):
             prev_budget = h["budget"]
@@ -274,6 +285,9 @@ def render(chains, notes=None):
     lines += ["", "%d chain(s), %d finding(s), digest %s" % (len(chains), total, digest(chains)[:16]), "",
               "This says which named field is missing, not whether the delegation is lawful."]
     if notes:
+        nempty = empty_scope_entries(chains)
+        if nempty:
+            lines += ["", "%d empty scope entr(y/ies) were dropped before comparison." % nempty]
         nbad = unreadable_expires(chains)
         if nbad:
             lines += ["", "%d hop(s) state an expiry that is not an ISO date; no such date was compared." % nbad]
@@ -355,6 +369,17 @@ def selftest():
     m = copy.deepcopy(deep); m["hops"][0]["expires"] = "sometime in 2027"
     checks["unreadable_parent_date_is_not_compared"] = ("expires_widens" not in [f for _, f in check_chain(m)])
     checks["unreadable_dates_are_counted"] = unreadable_expires([m]) == 1
+    sp = copy.deepcopy(base)
+    sp["hops"][0]["scope"] = ["read", " pay"]
+    sp["hops"][1]["scope"] = [" read "]
+    sp["hops"][1]["id"] = "h2 "
+    sp["hops"][1]["follows"] = " h1 "
+    checks["surrounding_whitespace_is_not_a_finding"] = check_chain(sp) == []
+    checks["empty_scope_entry_is_dropped_and_counted"] = (
+        empty_scope_entries([{"id": "x", "hops": [{"id": "a", "scope": ["", "read"]}]}]) == 1)
+    cs = copy.deepcopy(base)
+    cs["hops"][1]["scope"] = ["READ"]
+    checks["case_is_still_significant"] = ("scope_widens" in [f for _, f in check_chain(cs)])
     m = copy.deepcopy(deep); m["max_depth"] = 2
     checks["depth_beyond_declared_limit_is_caught"] = ("depth_exceeded" in [f for _, f in check_chain(m)])
     m = copy.deepcopy(base); m["hops"][1]["authority"] = "h-does-not-exist"
