@@ -16,7 +16,7 @@ is evidence that it is true.
 |---|---|---|
 | try one sentence | `python probe.py --text "…" --out out/x` | one of four shapes, and the card it lands on |
 | know whether the bench is honest | `python acceptance.py` | every station, pass or fail, no summary that hides a failure |
-| argue with a row as an outsider | fill `interop/worksheet.json`, then `python interop/file_worksheet.py --file interop/worksheet.json` | one line in `interop/filed.jsonl` |
+| argue with a row as an outsider | fill `interop/worksheet.json`, then `python interop/file_worksheet.py --file interop/worksheet.json` | one line in `interop/filed.jsonl` (rules: [interop/FILING.md](interop/FILING.md)) |
 
 Nothing else is needed to start. The other sixty-odd scripts exist for the day someone asks
 "why should I believe you", not for the first day.
@@ -24,13 +24,13 @@ Nothing else is needed to start. The other sixty-odd scripts exist for the day s
 <!-- counts:start -->
 | thing | count |
 | --- | --- |
-| python scripts in the repository | 35 |
-| markdown pages | 63 |
+| python scripts in the repository | 36 |
+| markdown pages | 65 |
 | gap cards, each with a lookalike pair | 19 / 19 pairs |
 | sealed records | 6 |
 | rows in the interoperability table | 12 (3 covered, 6 analogous, 3 absent) |
 | outside filings (someone who is not us) | **0** |
-| acceptance stations passing | 20/21 |
+| acceptance stations passing | 22/22 |
 | cards that illustrate a claim on the theory page | 11 of 19 (5 on §1 phase, 4 on §2 no-trust, 2 on §3 unit-of-interop; 8 on no claim) |
 | contribution packages, assigned | 9, 8 assigned |
 <!-- counts:end -->
