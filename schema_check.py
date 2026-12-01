@@ -136,6 +136,8 @@ def all_checks():
     p, n = check_collection(os.path.join(HERE, "interop", "upstream-tests.json"), "upstream_test",
                             key="assets")
     problems += p; groups.append(("upstream test assets", n))
+    p, n = check_collection(os.path.join(HERE, "ats", "purposes.json"), "test_purpose", key="purposes")
+    problems += p; groups.append(("test purposes", n))
 
     sample = os.path.join(HERE, "examples", "plan_sample.json")
     if os.path.exists(sample):
