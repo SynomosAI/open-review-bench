@@ -47,6 +47,14 @@ def check_manifest(man):
     locked = man.get("locked", {})
     if not locked:
         problems.append("`locked` is empty; a manifest with no texts pins nothing")
+    sources = man.get("sources", {})
+    for name in locked:
+        if name not in sources:
+            problems.append("`%s`: no path in `sources`, so nobody can fetch it back" % name)
+        else:
+            use = str(sources[name])
+            if use.startswith("/") or ".." in use or "\\" in use:
+                problems.append("`%s`: source path must be a plain forward-slash path" % name)
     for name, want in locked.items():
         if "/" in name or "\\" in name or ".." in name:
             problems.append("`%s`: a pinned name must be a plain filename" % name)
@@ -97,7 +105,7 @@ def fetch(man, base=BASE):
             kept += 1
             print("keep   %s (bytes already match)" % name)
             continue
-        url = raw + name
+        url = raw + man.get("sources", {}).get(name, name)
         try:
             req = urllib.request.Request(url, headers=UA)
             data = urllib.request.urlopen(req, timeout=60).read()
@@ -121,7 +129,7 @@ def selftest():
     bad = []
     good = {"repo": "https://github.com/x/y", "raw_base": "https://raw.githubusercontent.com/x/y/main/",
             "read_on": "2026-12-01",
-            "locked": {"A.md": "sha256:" + "a" * 64}}
+            "locked": {"A.md": "sha256:" + "a" * 64}, "sources": {"A.md": "docs/A.md"}}
 
     if check_manifest(good):
         bad.append("a well-formed manifest was rejected")
@@ -133,6 +141,7 @@ def selftest():
         ("a fingerprint that is not sha256", lambda m: m["locked"].update({"A.md": "md5:abc"})),
         ("a fingerprint of the wrong length", lambda m: m["locked"].update({"A.md": "sha256:abc"})),
         ("a manifest with no date", lambda m: m.pop("read_on")),
+        ("a text with no source path", lambda m: m["sources"].pop("A.md")),
     ]:
         man = json.loads(json.dumps(good))
         mutate(man)
@@ -153,7 +162,7 @@ def selftest():
 
     for msg in bad:
         print("FAIL " + msg)
-    print("7 checks %s" % ("passed" if not bad else "failed"))
+    print("8 checks %s" % ("passed" if not bad else "failed"))
     return 0 if not bad else 1
 
 
@@ -178,3 +187,4 @@ def main(argv=None):
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
