@@ -16,7 +16,7 @@ Decision on 2026-12-01: this is not released to outsiders yet. It gets used by u
 
 | Day | sentence used | what came back | wrong? how | fixed? commit |
 |---|---|---|---|---|
-| 1 |  |  |  |  |
+| 1 | `本台可以承接 W3C VC Data Model 2.0 的一致性测试套件` | `HUMAN` — the three-column ask (object / where the evidence sits / how far you can go), plus "this creates no record" | not wrong, but it exposes a real hole: no card is about *hosting or being judged by an upstream suite*, so every sentence like this must fall to `HUMAN`. The most common outward claim we make has nowhere to land. Written down, not fixed (it needs a new kind of object, not a keyword) | open, see below |
 | 2 |  |  |  |  |
 | 3 |  |  |  |  |
 | 4 |  |  |  |  |
@@ -29,8 +29,30 @@ Decision on 2026-12-01: this is not released to outsiders yet. It gets used by u
 3. **Nothing goes to an outsider until day 5 is clean** — including the outbound drafts, which stay unsent.
 4. **Readership stays zero during the week**, and that is fine: this week is for finding our own breakage, not for looking popular.
 
+## Defects carried, not fixed (rule 2)
+
+| found on | defect | why it is not fixed | cost of releasing with it |
+|---|---|---|---|
+| day 1 | a sentence about *hosting or being judged by an upstream test suite* always returns `HUMAN`, because the 19 cards are about fields of an assurance case, not about capability claims | fixing it means a new object class (an asset claim) and that is a design decision, not a keyword edit | an outsider asking "can you take the W3C suite" gets a three-column ask instead of an answer; the bench looks like it does not know its own inventory |
+
+## Additions made inside the trial window (disclosed, not counted as clean)
+
+The freeze below says this week adds no tools. That was broken four times, on this date, by
+things this repository now ships:
+
+| added | what it is | why it was not deferred |
+|---|---|---|
+| `delegation/chain_check.py` | four invariants on an AI-to-AI delegation record | the case came from a real conversation about agent-to-agent authorisation, and a bench with no answer for it was missing the case people actually ask about |
+| `ats/` | test purposes, a PICS-style declaration, a two-page attachment | the delegation invariants needed a shape a laboratory could adopt |
+| `interop/filed.py` + `FILING.md` | the channel an outsider files a line through | before it, `interop/filed.jsonl` was 0 bytes with no stated rules |
+| `pins_fetch.py` | rebuilds the five pinned texts from public URLs and their hashes | the last `SKIP` in `acceptance.py` was only un-runnable for people who were not us |
+
+The honest reading: the trial is running while the thing under trial keeps changing. That is a
+weaker trial than the one described above, and the release decision should be read with it.
+
 ## Exit condition for release
 
 - five log rows filled, every `wrong? how` cell addressed either by a commit or by a written reason;
-- one full acceptance run (`python acceptance.py`, 12 stations) green on a clean clone;
+- one full acceptance run (`python acceptance.py`, 22 stations) green on a clean copy of the repository,
+  *including* the stations that need `python pins_fetch.py --fetch` first;
 - the day-5 reading pass produces no "I would not have known this" note left unanswered.
