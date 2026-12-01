@@ -35,7 +35,7 @@
 
 ```
 python delegation/chain_check.py --check      # 记录里的期望值仍与检查器一致
-python delegation/chain_check.py --selftest   # 检查器还会咬人（17 项）
+python delegation/chain_check.py --selftest   # 检查器还会咬人（21 项）
 python delegation/chain_check.py --file 你的链.json
 ```
 
@@ -66,6 +66,31 @@ python delegation/chain_check.py --file 你的链.json
 python delegation/chain_check.py --aip delegation/aip-example.json
 python delegation/chain_check.py --aip delegation/aip-example.json --check
 ```
+
+## 如果你要的是 JSON
+
+`--json` 把同样六个缺口打成对象，供别的工具消费：
+
+| 键 | 里面是什么 |
+|---|---|
+| `tool` | 字符串 `delegation/chain_check.py`，让消费方知道是谁答的 |
+| `digest` | 对 `[[链 id, 缺口]]` 的 sha256，与文本输出里显示的是同一个值 |
+| `chains` | 每条链：`id`、`hops`、`clean`、`findings`（每项 `{hop, finding}`） |
+| `notes` | 只有 `--aip` 才有：多少跳声明了预算，以及预算没有被检查 |
+
+两个性质是故意的：**没有时间戳**，所以字节稳定、消费方可以 diff；`--json` 即使有缺口也退 `0`，因为退出码是给人用来卡推送的。卡门请用 `--check`（不要用 `--json`）。
+
+```
+python delegation/chain_check.py --json --file 你的链.json > findings.json
+```
+
+若你的 CI 要在“范围被放大”时拒绝，卡的是缺口清单，不是 `--json` 的退出码：
+
+```
+python delegation/chain_check.py --file 你的链.json > findings.txt; test $? -eq 0
+```
+
+第二条才是今天诚实的门：退出 `0` 无缺口，`2` 至少一个，`3` 读不成链。`--json` 是给人读的，不是给门用的。
 
 ## 它不做什么
 
