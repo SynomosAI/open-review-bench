@@ -77,7 +77,7 @@ python delegation/chain_check.py --aip delegation/aip-example.json --check
 | `tool` | 字符串 `delegation/chain_check.py`，让消费方知道是谁答的 |
 | `digest` | 对 `[[链 id, 缺口]]` 的 sha256，与文本输出里显示的是同一个值 |
 | `chains` | 每条链：`id`、`hops`、`clean`、`findings`（每项 `{hop, finding}`） |
-| `notes` | 只有 `--aip` 才有：多少跳声明了预算、上限确实被比较、以及多少对跳无法比较 |
+| `notes` | 每次都有：这次**没有比较**的东西——`empty_scope_entries`、`unreadable_expires`、`budget_pairs_compared`、`budget_pairs_not_comparable`；用 `--aip` 时另有预算说明与 `budget_checked` |
 
 两个性质是故意的：**没有时间戳**，所以字节稳定、消费方可以 diff；`--json` 即使有缺口也退 `0`，因为退出码是给人用来卡推送的。卡门请用 `--check`（不要用 `--json`）。
 
