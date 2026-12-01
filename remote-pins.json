@@ -1,11 +1,13 @@
 {
   "repo": "https://github.com/zhaoxinghua09-cell/lgd-theory",
-  "note": "公共理论文本指纹：本席每次重算，变了就点名。与 vm 本地 core-lock 的四份 lgd-core 文本不是同一份，不得互相顶替。",
+  "note": "公共理论文本指纹：本席每次重算，变了就点名。与 vm 本地 core-lock 的四份 lgd-core 文本不是同一份，不得互相顶替。 每条都在同一公开仓的 raw URL 下可取；sha256 与 _remote/ 内的字节一致，任何人可重建。",
   "locked": {
     "SPEC.md": "sha256:12be5470f34d89e6ecb146651b5103080835af83a29e2ccfff678d4a1ce724e5",
     "A3.md": "sha256:4c7b3a41590e0f5138d1cf145d8737120ccbf1b231f99cd9cd036dabd85dbc2e",
     "DOCTRINE-EN.md": "sha256:4304448321fbd20e0323e20fd40bfa6514baff0ad1c78c5d0fc9c88ad1d48d39",
     "DOCTRINE.md": "sha256:c838f183fdab690a63e28c5ade5c76fb0363af17ad8b634708e3390d9cebed95",
     "XCGS.md": "sha256:2906cd05f68fd55bf7f2b71fbd4bcc91ed524e8d1a412cb2ee1d57708270b0c8"
-  }
+  },
+  "raw_base": "https://raw.githubusercontent.com/zhaoxinghua09-cell/lgd-theory/main/",
+  "read_on": "2026-12-01"
 }
