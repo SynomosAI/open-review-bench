@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""Declare the outward surface, so "all of it" stops being a word and becomes a list.
+
+The repository makes claims to strangers in exactly three ways: pages they read,
+URLs those pages point at, and commands the front page tells them to type.
+`outward/surfaces.json` is the declared set of these; this script derives the same
+set from the repository and refuses to pass when the two differ.
+
+    python outward_check.py            # derive, write outward/surfaces.json
+    python outward_check.py --check    # derive, compare, fail on any drift
+    python outward_check.py --selftest # the checks themselves must be able to fail
+
+Exit codes: 0 ok, 2 the declaration and the repository disagree.
+"""
+
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "outward", "surfaces.json")
+SKIP_DIRS = ("_remote", "_acc", "_local", "out", "out_nine", "imports", "import",
+             "uc30", "fixtures", "schemas", "records", "ats", ".git", ".github")
+URL_RE = re.compile(r"https?://[^\s<>)\]\|`\"']+")
+CMD_RE = re.compile(r"python3? ([a-z0-9_./-]+\.py)((?: [^\n`|]*)?)")
+
+
+def docs():
+    for base, dirs, files in os.walk(HERE):
+        dirs[:] = [d for d in dirs if not d.startswith(("_", ".")) and d not in SKIP_DIRS]
+        for f in sorted(files):
+            if f.endswith(".md"):
+                yield os.path.join(base, f)
+
+
+def derive():
+    urls, cmds, pages = {}, {}, []
+    for p in docs():
+        rel = os.path.relpath(p, HERE).replace("\\", "/")
+        pages.append(rel)
+        text = open(p, encoding="utf-8").read()
+        for u in URL_RE.findall(text):
+            u = u.rstrip(".,;:)")
+            urls.setdefault(u, []).append(rel)
+        for m in CMD_RE.finditer(text):
+            script = m.group(1)
+            if not os.path.exists(os.path.join(HERE, script)):
+                continue  # a command a stranger cannot run is not a surface we have
+            flags = " ".join(sorted(set(re.findall(r"--[a-z-]+", m.group(2) or ""))))
+            key = script + (" " + flags if flags else "")
+            cmds.setdefault(key, []).append(rel)
+    return {
+        "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
+        "pages": {"count": len(pages), "items": sorted(pages)},
+        "urls": {"count": len(urls), "by_domain": _domains(urls), "items": {u: sorted(set(v)) for u, v in sorted(urls.items())}},
+        "commands": {"count": len(cmds), "items": {c: sorted(set(v)) for c, v in sorted(cmds.items())}},
+    }
+
+
+def _domains(urls):
+    out = {}
+    for u in urls:
+        d = re.sub(r"^https?://", "", u).split("/")[0]
+        out[d] = out.get(d, 0) + 1
+    return dict(sorted(out.items(), key=lambda kv: (-kv[1], kv[0])))
+
+
+def compare(old, new):
+    bad = []
+    for k in ("pages", "urls", "commands"):
+        if old.get(k, {}).get("count") != new[k]["count"]:
+            bad.append("%s: declared %s, repository has %s" % (k, old.get(k, {}).get("count"), new[k]["count"]))
+    oi, ni = old.get("urls", {}).get("items", {}), new["urls"]["items"]
+    for u in sorted(set(ni) - set(oi)):
+        bad.append("url not declared: " + u)
+    for u in sorted(set(oi) - set(ni)):
+        bad.append("url declared but gone: " + u)
+    oc, nc = old.get("commands", {}).get("items", {}), new["commands"]["items"]
+    for c in sorted(set(nc) - set(oc)):
+        bad.append("command not declared: " + c)
+    for c in sorted(set(oc) - set(nc)):
+        bad.append("command declared but gone: " + c)
+    return bad
+
+
+def selftest():
+    checks = []
+    a = derive()
+    checks.append(("derive finds pages", a["pages"]["count"] > 0))
+    checks.append(("derive finds urls", a["urls"]["count"] > 0))
+    checks.append(("derive finds commands", a["commands"]["count"] > 0))
+    b = json.loads(json.dumps(a))
+    b["urls"]["items"]["https://example.invalid/x"] = ["README.md"]
+    b["urls"]["count"] = a["urls"]["count"] + 1
+    checks.append(("an undeclared url is refused", any("not declared" in m for m in compare(a, b))))
+    c = json.loads(json.dumps(a))
+    del c["commands"]["items"][sorted(a["commands"]["items"])[0]]
+    c["commands"]["count"] = a["commands"]["count"] - 1
+    checks.append(("a vanished command is refused", any("declared but gone" in m for m in compare(a, c))))
+    d = json.loads(json.dumps(a))
+    d["pages"]["count"] = a["pages"]["count"] + 1
+    checks.append(("a changed page count is refused", any(m.startswith("pages:") for m in compare(a, d))))
+    ok = all(v for _, v in checks)
+    for name, v in checks:
+        print("%s %s" % ("ok  " if v else "FAIL", name))
+    return ok
+
+
+def main(argv=None):
+    argv = argv or sys.argv[1:]
+    if "--selftest" in argv:
+        return 0 if selftest() else 1
+    new = derive()
+    if "--check" in argv:
+        if not os.path.exists(OUT):
+            print("FAIL no declaration at outward/surfaces.json; run python outward_check.py")
+            return 2
+        old = json.load(open(OUT, encoding="utf-8"))
+        bad = compare(old, new)
+        if bad:
+            print("FAIL the declaration no longer matches the repository (%d lines)" % len(bad))
+            for m in bad[:20]:
+                print("  " + m)
+            return 2
+        print("declared surface matches: %d pages, %d urls, %d commands" % (
+            new["pages"]["count"], new["urls"]["count"], new["commands"]["count"]))
+        return 0
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    json.dump(new, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("declared: %d pages, %d urls, %d commands -> outward/surfaces.json" % (
+        new["pages"]["count"], new["urls"]["count"], new["commands"]["count"]))
+    print("domains: " + ", ".join("%s=%d" % kv for kv in new["urls"]["by_domain"].items()))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
