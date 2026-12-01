@@ -1,0 +1,53 @@
+name: triage
+
+# 别人一句话，台子自己回一句。不调模型、不读密钥、不联网问任何人。
+on:
+  issues:
+    types: [opened, labeled]
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  reply:
+    if: github.event_name == 'workflow_dispatch' || github.event.action == 'opened' || github.event.label.name == 'review-request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: fetch the repository without using any action
+        run: git clone --depth 1 "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" .
+
+      - name: combine title and body into one text file
+        env:
+          TITLE: ${{ github.event.issue.title }}
+          BODY: ${{ github.event.issue.body }}
+        run: |
+          printf '%s\n\n%s\n' "$TITLE" "$BODY" > /tmp/in.txt
+
+      - name: probe, deterministically
+        run: |
+          python3 probe.py --selftest
+          python3 probe.py --text-file /tmp/in.txt --out /tmp/probe
+
+      - name: post the reply
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE: ${{ github.event.issue.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          body = open('/tmp/probe/reply.md', encoding='utf-8').read()
+          kind = json.load(open('/tmp/probe/probe.json', encoding='utf-8'))
+          body += ("\n\n<sub>probe: `%s` · 自动回复，人工复核会另行出现。"
+                   " No model was called; this reply is a string match against the gap cards.</sub>\n"
+                   % kind['kind'])
+          req = urllib.request.Request(
+              "https://api.github.com/repos/%s/issues/%s/comments" % (os.environ['REPO'], os.environ['ISSUE']),
+              data=json.dumps({"body": body}).encode(),
+              headers={"Authorization": "Bearer " + os.environ['GH_TOKEN'],
+                       "Accept": "application/vnd.github+json",
+                       "Content-Type": "application/json"})
+          print(urllib.request.urlopen(req, timeout=30).status)
+          PY
