@@ -56,6 +56,26 @@ defend. It is not a claim that our mapping is right.
 Everything else — the nineteen cards, the four shapes, the locks, the ten drills — exists to
 make that sentence true and to keep it from quietly becoming false.
 
+## Where each claim is testable, and where it is not
+
+Each claim above is linked back to the artefacts that would fail if it were wrong. The link
+lives in the data, not in this page: every card in `gap-cards/gap_cards.json` carries a `theory`
+field whose value is one of `phase`, `no-trust`, `unit-of-interop`, or `none`, and the schema
+(`schemas/gap_card.json`) refuses any other value. `gap-cards/gap_cards.md` prints that column,
+so the mapping can be read and contradicted without reading this page.
+
+- **§1 (a level hides the short phase)** — carried by the cards about stage declaration,
+  stage evidence and stage trace: `git grep '"theory": "phase"' gap-cards/gap_cards.json`.
+- **§2 (nothing requires trusting us)** — carried by the cards about who vouches — registry root,
+  authority reference, verifier declaration, passport subject: `git grep '"theory": "no-trust"'`.
+- **§3 (the unit of interoperability is a gap)** — carried by the scope cards, and by
+  `interop/conformance.json`, which has its own twelve rows: `python interop/conformance.py`.
+
+Eight of nineteen cards carry `none`. That is the honest state of the link, not an oversight:
+those cards name a gap this page makes no claim about, and forcing them into the nearest section
+would manufacture support the page does not have. The count is printed on `PANORAMA.md` and
+computed from the cards, so it cannot drift upward without the cards changing.
+
 ## What is not claimed
 
 - Not conformance to VC 2.0, DID Core, X.1254 or RFC 9943. We cite them; they have not seen us.
