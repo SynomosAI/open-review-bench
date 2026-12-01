@@ -68,7 +68,7 @@ jobs:
         run: |
           python3 delegation/chain_check.py --selftest
           python3 delegation/chain_check.py --check
-      python3 delegation/chain_check.py --aip delegation/aip-example.json --check
+          python3 delegation/chain_check.py --aip delegation/aip-example.json --check
 
       - name: test purposes and the two-page attachment
         run: |
