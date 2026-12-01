@@ -1,0 +1,64 @@
+name: selftest
+
+# 三组自检每次 push 都跑。红的就是红的，不跳过、不放宽。
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install -r requirements.txt
+
+      - name: seats (7 checks)
+        run: python seat_voice.py --selftest
+
+      - name: gap cards (7 checks)
+        run: python gap-cards/gap_cards.py --selftest
+
+      - name: signing layer (4 checks)
+        run: python human_sign.py selftest || python human_sign.py --selftest
+
+      - name: gap card count must stay 19
+        run: |
+          python gap-cards/gap_cards.py --out /tmp/gc
+          python - <<'PY'
+          import json
+          rows = json.load(open('/tmp/gc/gap_cards.json', encoding='utf-8'))
+          assert len(rows) == 19, len(rows)
+          cov = [r for r in rows if r['status'] == 'covered']
+          ano = [r for r in rows if r['status'] == 'analogous']
+          und = [r for r in rows if r['status'] == 'out_of_scope']
+          print('covered', len(cov), 'analogous', len(ano), 'undecidable', len(und))
+          assert (len(cov), len(ano), len(und)) == (2, 9, 8)
+          assert all(r['who_could_close'] for r in rows if r['status'] != 'covered')
+          PY
+
+      - name: dossier refuses on a broken chain
+        run: |
+          python dossier/approval_dossier.py --records records/all.jsonl \
+                 --subject '骨架:核心不变量' --out /tmp/d1
+          # 篡改一条记录后必须 exit 2
+          python - <<'PY'
+          import json
+          src = open('records/all.jsonl', encoding='utf-8').read().splitlines()
+          bad = src[:]
+          d = json.loads(bad[-1]); d['note'] = (d.get('note') or '') + 'tampered'
+          bad[-1] = json.dumps(d, ensure_ascii=False)
+          open('/tmp/tampered.jsonl', 'w', encoding='utf-8').write('\n'.join(bad) + '\n')
+          PY
+          set +e
+          python dossier/approval_dossier.py --records /tmp/tampered.jsonl \
+                 --subject '骨架:核心不变量' --out /tmp/d2
+          rc=$?
+          set -e
+          test "$rc" = "2"
