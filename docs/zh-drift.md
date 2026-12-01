@@ -1,18 +1,18 @@
-# 中英对照页的漂移读数（2026-12-02 06:25 中国标准时间）
+# 中英对照页的漂移读数（2026-12-02 06:28 中国标准时间）
 
 由 `zh_drift.py` 生成，只读、不设门。中英两边本就各自独立维护，结构不同不算错；
 这份读数存在的唯一目的，是让我们在说「两边说的是同一件事」之前先看一眼数字。
 
-19 对页面里有 10 对标题结构一致，9 对不同。
+19 对页面里有 10 对标题结构一致，7 对不同，2 对的英文基底页本身双语（不参与结构比较）。
 
 | pair | headings en/zh | paragraphs en/zh | shape |
 |---|---|---|---|
-| `COMPETITORS.md` | 20 / 13 | 48 / 33 | -7 headings |
+| `COMPETITORS.md` | 5 / 13 | 11 / 33 | base is bilingual; this separate page is the fuller text |
 | `CONTRIBUTING.md` | 7 / 6 | 22 / 17 | -1 headings |
 | `FORMATS.md` | 7 / 7 | 27 / 27 | same shape |
 | `PANORAMA.md` | 8 / 7 | 20 / 18 | -1 headings |
 | `PRIVACY.md` | 9 / 8 | 24 / 19 | -1 headings |
-| `README.md` | 18 / 9 | 50 / 26 | -9 headings |
+| `README.md` | 7 / 10 | 20 / 28 | base is bilingual; this separate page is the fuller text |
 | `ROUNDS.md` | 7 / 5 | 18 / 11 | -2 headings |
 | `STATUS.md` | 4 / 4 | 9 / 9 | same shape |
 | `TRY.md` | 7 / 7 | 17 / 17 | same shape |
