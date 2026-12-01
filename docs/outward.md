@@ -45,6 +45,15 @@ this page claimed "10 of 39", which counted the wrong set.
 - Not claimed: that a failing check means the surface is unsafe; it means the
   declaration and the repository disagree, which is a bookkeeping failure.
 
+### The 13 machine-translation entry points are a convenience, not a door
+
+All thirteen are `github-com.translate.goog` links placed on Chinese pages so a reader
+can open the English version through a translator. On 2026-12-01 **all thirteen were
+unreachable from this machine**, so we cannot say they work for anyone else. They are
+listed, not recommended: if one does not open for you, read the Chinese page in this
+repository directly — it is the thing the entry point points at, and it needs no third
+party to load.
+
 ## When was each of these last reached?
 
 `outward/last-probe.json` is a committed receipt: one anonymous GET per declared URL,
