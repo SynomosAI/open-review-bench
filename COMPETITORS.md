@@ -125,3 +125,52 @@ Refuse, and say why:
 - that we found the best tool in each stage — this is one afternoon of reading vendor pages and surveys, not a systematic review;
 - that a stage we name is a stage that matters to the first outsider, who may care about none of them;
 - that being behind on every stage except the reply shape is survivable — that is an open question, not a settled claim.
+
+
+## Delegation chains, against the drafts that got there first (2026-12-01)
+
+We added four invariants for an AI-to-AI delegation record this week. Reading the field honestly
+means saying, in the same document, who already specifies this and how far past us they are. They
+are well past us.
+
+| work | what it already specifies | read |
+|---|---|---|
+| `draft-prakash-aip` (Agent Identity Protocol, v00 and v01) | a normative attenuation walk: at each hop, tools, budget, domains and time may only narrow, never widen; a wildcard may not appear in a child if the parent had a specific value; a bound on delegation depth; holder-bound proof of possession per invocation; error codes such as `aip_scope_insufficient` | 2026-12-01 |
+| `draft-niyikiza-oauth-attenuating-agent-tokens` (AAT, -01/-02) | typed constraint vocabulary with a normative subsumption relation, so any party holding the chain can check monotonicity *structurally* without calling a service; asymmetric proof of possession; chain-position claims | 2026-12-01 |
+| Eclipse Biscuit | public-key signed append-only blocks; attenuation by adding blocks; an execution-scope rule that stops later blocks from granting themselves facts the authority did not create; Datalog policy evaluation | 2026-12-01 |
+| Macaroons | HMAC-chained caveats: any holder attenuates by appending, the service checks every caveat at runtime | 2026-12-01 |
+
+### Where they are ahead, without softening it
+
+1. **Dimensionality.** AIP narrows across four dimensions; our `scope_widens` compares one list of
+   strings. Budgets, domains and expiry are fields we do not look at at all.
+2. **A decision procedure.** AAT defines a subsumption relation that is decidable by structure, and
+   says so normatively. We compare set membership of strings and call the gap by a name.
+3. **Cryptographic binding.** Biscuit and AAT bind each hop to keys and to a holder. Our records
+   carry labels; nothing is signed, and we say so in `ats/pics.md` rather than implying otherwise.
+4. **Error vocabulary.** AIP already emits named failures (`aip_scope_insufficient`). Our four
+   finding names are not an improvement on that; they are four of the same kind, at a smaller scope.
+
+So the four invariants we published are a **weak subset of AIP §3.4**, and any reader who knows
+that draft will see it in the first minute. `ats/ats.md` now says this in the open instead of
+leaving a reader to discover it.
+
+### What is left that is genuinely ours, stated as a position and not as superiority
+
+- **A record with no signatures.** Every work above assumes a signed, machine-verifiable chain.
+  The case we are built for is the one where a hop exists as prose in a policy document and no key
+  ever touched it. That is a narrower and less valuable case, and it is the one we can decide
+  offline.
+- **Refusal to grade.** None of them refuses to say whether a delegation is lawful; they define
+  lawful narrowing and check it. We answer with a field name and stop, which is a weaker answer
+  that is harder to misuse.
+- **Zero dependencies.** A JSON file and a script. Their verification needs a parser for a token
+  format, a Datalog engine, or a key store. Ours needs Python.
+
+### What this does not prove
+
+- that our four names are what a delegation standard needs — AIP's authors have not seen them, and
+  their vocabulary is richer;
+- that the no-signature case is worth a bench — it is a plausible case, not a measured one;
+- that we read these drafts completely — we read the sections named above on the dates above,
+  and a section we did not read is not covered by this table.
