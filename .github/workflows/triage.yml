@@ -22,12 +22,13 @@ jobs:
       - name: fetch the repository without using any action
         run: git clone --depth 1 "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" .
 
-      - name: combine title and body into one text file
+      - name: write the issue body to a text file
         env:
           TITLE: ${{ github.event.issue.title }}
           BODY: ${{ github.event.issue.body }}
         run: |
-          printf '%s\n\n%s\n' "$TITLE" "$BODY" > /tmp/in.txt
+          printf '%s
+' "$BODY" > /tmp/in.txt
 
       - name: probe, deterministically
         run: |
