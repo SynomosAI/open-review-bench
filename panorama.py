@@ -96,6 +96,14 @@ def main(argv=None):
     if "--check" in argv:
         if new != text:
             print("FAIL PANORAMA.md numbers are out of date; run python panorama.py")
+            n = numbers()
+            print("here: " + ", ".join("%s=%s" % (k, v) for k, v in sorted(n.items())))
+            old_lines = text.splitlines()
+            new_lines = new.splitlines()
+            for a, b in zip(old_lines, new_lines):
+                if a != b:
+                    print("page: " + a.strip())
+                    print("repo: " + b.strip())
             return 1
         print("panorama numbers are current")
         return 0
