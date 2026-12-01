@@ -1,4 +1,4 @@
-# Acceptance run 2026-12-01T17:08:02+0800
+# Acceptance run 2026-12-01T17:10:27+0800
 
 | # | station | result | detail |
 |---|---|---|---|
@@ -17,12 +17,13 @@
 | 13 | interop table | PASS | 12 rows: 3 covered, 6 analogous, 3 absent -> interop-report.md |
 | 14 | outside worksheet | PASS | worksheet 12 rows, 7 selftests, example dry-run ok, unfilled form refused |
 | 15 | outreach drafts | PASS | 1 draft(s), clean |
-| 16 | format lock and schemas | PASS | locks 0 problems; formats ok |
-| 17 | tamper and delete drills | PASS | 10 attack cases behaved as claimed |
-| 18 | page links | PASS | "broken": 0, |
-| 19 | pinned theory texts | PASS | 5 public texts checked, 0 problems |
+| 16 | roles and permissions | PASS | 9 contributions, 5 roles -> roles-report.md |
+| 17 | format lock and schemas | PASS | locks 0 problems; formats ok |
+| 18 | tamper and delete drills | PASS | 10 attack cases behaved as claimed |
+| 19 | page links | PASS | "broken": 0, |
+| 20 | pinned theory texts | PASS | 5 public texts checked, 0 problems |
 
-19 of 19 stations passed.
+20 of 20 stations passed.
 
 ## What this does not prove
 
