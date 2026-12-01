@@ -24,8 +24,8 @@ Nothing else is needed to start. The other sixty-odd scripts exist for the day s
 <!-- counts:start -->
 | thing | count |
 | --- | --- |
-| python scripts in the repository | 36 |
-| markdown pages | 65 |
+| python scripts in the repository | 37 |
+| markdown pages | 67 |
 | gap cards, each with a lookalike pair | 19 / 19 pairs |
 | sealed records | 6 |
 | rows in the interoperability table | 12 (3 covered, 6 analogous, 3 absent) |
@@ -40,7 +40,7 @@ Nothing else is needed to start. The other sixty-odd scripts exist for the day s
 | layer | what is in it | why it exists | may grow? |
 |---|---|---|---|
 | **core** | `probe.py`, `gap-cards/`, `records/`, `twin_check.py`, `acceptance.py` | answers the one sentence, and proves the answer is reproducible | no, only repaired |
-| **evidence** | `locks.py`, `security_check.py`, `finance_probe.py`, `uc30/`, `dossier/`, `seat_voice.py`, `human_sign.py` | turns "trust us" into "run this" | no, only repaired |
+| **evidence** | `locks.py`, `security_check.py`, `finance_probe.py`, `uc30/`, `dossier/`, `seat_voice.py`, `human_sign.py`, `pins_fetch.py` | turns "trust us" into "run this"; `pins_fetch.py` rebuilds the five pinned theory texts from public URLs, so the last `SKIP` is one command ([docs/pins.md](docs/pins.md)) | no, only repaired |
 | **interface** | `interop/`, `interop/filed.jsonl`, `roles/`, `outreach/` | the only place an outsider can write something | **yes, this is the growth area** |
 | **scaffolding** | `schemas/`, `linkcheck.py`, `panorama.py`, `import_plan.py` | keeps the other three layers honest about their own shape | no |
 
