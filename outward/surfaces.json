@@ -73,12 +73,6 @@
    "partnerinai.com": 1
   },
   "items": {
-   "http://raw.githubusercontent.com/FlorianBruniaux/claude-code-ultimate-guide/main/examples/skills/issue-triage/SKILL.md": [
-    "COMPETITORS.md"
-   ],
-   "http://raw.githubusercontent.com/ecology9191/skills/HEAD/skills/engineering/triage/SKILL.md": [
-    "COMPETITORS.md"
-   ],
    "https://aicodereview.cc/blog/ai-code-review-large-codebase/": [
     "COMPETITORS.md"
    ],
@@ -205,6 +199,12 @@
     "COMPETITORS.md"
    ],
    "https://partnerinai.com/blogs/open-source-ai-scrum-team-github-issues-review": [
+    "COMPETITORS.md"
+   ],
+   "https://raw.githubusercontent.com/FlorianBruniaux/claude-code-ultimate-guide/main/examples/skills/issue-triage/SKILL.md": [
+    "COMPETITORS.md"
+   ],
+   "https://raw.githubusercontent.com/ecology9191/skills/HEAD/skills/engineering/triage/SKILL.md": [
     "COMPETITORS.md"
    ]
   }
