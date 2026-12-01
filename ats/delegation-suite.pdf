@@ -1,0 +1,176 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 7 0 R /F2 8 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 4333 >>
+stream
+BT /F2 15.0 Tf 46.00 787.00 Td (Delegation record: four test purposes) Tj ET
+BT /F1 9.2 Tf 46.00 746.03 Td (A suite structure a laboratory could adopt, written by a party that is not a laboratory.) Tj ET
+BT /F2 10.5 Tf 46.00 725.06 Td (1. Test purposes) Tj ET
+BT /F1 9.2 Tf 46.00 691.09 Td (Selection and verdict rules are in ats/purposes.json; the deciding command is offline and keyless.) Tj ET
+BT /F2 9.2 Tf 46.00 676.12 Td (TP-DEL-01 every hop declares its delegator) Tj ET
+BT /F1 9.2 Tf 46.00 646.15 Td (precondition: the record parses as a chain with at least one hop, each hop carrying a non-empty id and a) Tj ET
+BT /F1 9.2 Tf 46.00 634.18 Td (scope list) Tj ET
+BT /F1 9.2 Tf 46.00 619.21 Td (selection: all hops) Tj ET
+BT /F1 9.2 Tf 46.00 604.24 Td (fails when: a hop's delegator field is absent or empty) Tj ET
+BT /F1 9.2 Tf 46.00 589.27 Td (passes when: every hop names a delegator) Tj ET
+BT /F2 9.2 Tf 46.00 569.30 Td (TP-DEL-02 scope never widens along the chain) Tj ET
+BT /F1 9.2 Tf 46.00 539.33 Td (precondition: the record parses as a chain; each hop carries a scope list of strings) Tj ET
+BT /F1 9.2 Tf 46.00 524.36 Td (selection: every hop after the first) Tj ET
+BT /F1 9.2 Tf 46.00 509.39 Td (fails when: a hop's scope contains an element absent from the scope of the hop it follows) Tj ET
+BT /F1 9.2 Tf 46.00 494.42 Td (passes when: each hop's scope is a subset of its predecessor's) Tj ET
+BT /F2 9.2 Tf 46.00 474.45 Td (TP-DEL-03 each hop's authority resolves inside the record) Tj ET
+BT /F1 9.2 Tf 46.00 444.48 Td (precondition: the record parses as a chain) Tj ET
+BT /F1 9.2 Tf 46.00 429.51 Td (selection: the first hop \(must carry an external reference\) and every later hop \(must point at an earlier hop) Tj ET
+BT /F1 9.2 Tf 46.00 417.54 Td (id\)) Tj ET
+BT /F1 9.2 Tf 46.00 402.57 Td (fails when: a later hop's authority matches no earlier hop id, or the first hop's authority is neither urn:,) Tj ET
+BT /F1 9.2 Tf 46.00 390.60 Td (did:, org: nor ext: prefixed) Tj ET
+BT /F1 9.2 Tf 46.00 375.63 Td (passes when: authority resolves in every hop) Tj ET
+BT /F2 9.2 Tf 46.00 355.66 Td (TP-DEL-04 each hop says which hop it follows) Tj ET
+BT /F1 9.2 Tf 46.00 325.69 Td (precondition: the record parses as a chain) Tj ET
+BT /F1 9.2 Tf 46.00 310.72 Td (selection: every hop after the first) Tj ET
+BT /F1 9.2 Tf 46.00 295.75 Td (fails when: a hop's follows field does not equal the id of the hop immediately before it) Tj ET
+BT /F1 9.2 Tf 46.00 280.78 Td (passes when: follows matches at every hop) Tj ET
+BT /F2 10.5 Tf 46.00 260.81 Td (2. Verdicts, from the command's exit code) Tj ET
+BT /F2 7.8 Tf 46.00 226.84 Td (exit) Tj ET
+BT /F2 7.8 Tf 176.78 226.84 Td (verdict) Tj ET
+BT /F2 7.8 Tf 227.08 226.84 Td (meaning) Tj ET
+0.7 0.7 0.7 RG 0.5 w 46.00 223.35 m 549.00 223.35 l S
+BT /F1 7.8 Tf 46.00 212.35 Td (0) Tj ET
+BT /F1 7.8 Tf 176.78 212.35 Td (pass) Tj ET
+BT /F1 7.8 Tf 227.08 212.35 Td (no finding on the selected purposes) Tj ET
+BT /F1 7.8 Tf 46.00 197.86 Td (2) Tj ET
+BT /F1 7.8 Tf 176.78 197.86 Td (fail) Tj ET
+BT /F1 7.8 Tf 227.08 197.86 Td (at least one finding; the failing purpose is named) Tj ET
+BT /F1 7.8 Tf 46.00 183.38 Td (3) Tj ET
+BT /F1 7.8 Tf 176.78 183.38 Td (inconclusive) Tj ET
+BT /F1 7.8 Tf 227.08 183.38 Td (the file cannot be read as a chain, so no verdict is given) Tj ET
+BT /F1 9.2 Tf 46.00 162.89 Td (A laboratory that maps exit 3 onto fail reports a missing record as a defective delegation. That is the one) Tj ET
+BT /F1 9.2 Tf 46.00 150.92 Td (mapping this suite asks it not to make.) Tj ET
+BT /F2 10.5 Tf 46.00 127.95 Td (3. Test data) Tj ET
+BT /F1 9.2 Tf 46.00 93.98 Td (Four recorded chains: one clean, three with one named defect each \(scope widens, delegator missing, authority) Tj ET
+BT /F1 9.2 Tf 46.00 82.01 Td (dangling\). Each states what the record forces us to find, and --check recomputes it, so the expectations) Tj ET
+BT /F1 9.2 Tf 46.00 70.04 Td (cannot drift. All subjects are invented; no deployment was observed.) Tj ET
+BT /F1 7 Tf 46.00 66.00 Td (This is a document a laboratory could pick up. It is not an abstract test suite in TTCN-3 \(ITU-T X.292\), no laboratory has reviewed it, and no) Tj ET
+BT /F1 7 Tf 46.00 66.00 Td (part of it has been adopted by ITU-T or W3C.) Tj ET
+BT /F1 7 Tf 46.00 52.00 Td (Open Review Bench  �  ats/  �  read 2026-12-01) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 7 0 R /F2 8 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 5482 >>
+stream
+BT /F2 15.0 Tf 46.00 787.00 Td (Implementation statement \(X.296 shaped, about our record\)) Tj ET
+BT /F1 9.2 Tf 46.00 746.03 Td (Not a statement about a product: we have no product. This table is about the published record.) Tj ET
+BT /F2 10.5 Tf 46.00 725.06 Td (4. Capabilities) Tj ET
+BT /F2 7.8 Tf 46.00 691.09 Td (capability) Tj ET
+BT /F2 7.8 Tf 176.78 691.09 Td (Y/N) Tj ET
+BT /F2 7.8 Tf 227.08 691.09 Td (note) Tj ET
+0.7 0.7 0.7 RG 0.5 w 46.00 687.60 m 549.00 687.60 l S
+BT /F1 7.8 Tf 46.00 676.60 Td (declare a delegator per hop) Tj ET
+BT /F1 7.8 Tf 176.78 676.60 Td (Y) Tj ET
+BT /F1 7.8 Tf 227.08 676.60 Td (TP-DEL-01) Tj ET
+BT /F1 7.8 Tf 46.00 662.11 Td (narrow scope monotonically along) Tj ET
+BT /F1 7.8 Tf 46.00 651.63 Td (the chain) Tj ET
+BT /F1 7.8 Tf 176.78 662.11 Td (Y) Tj ET
+BT /F1 7.8 Tf 227.08 662.11 Td (string subset only; see the TP-DEL-02 limitation) Tj ET
+BT /F1 7.8 Tf 46.00 637.14 Td (resolve each hop's authority) Tj ET
+BT /F1 7.8 Tf 46.00 626.65 Td (inside the record) Tj ET
+BT /F1 7.8 Tf 176.78 637.14 Td (Y) Tj ET
+BT /F1 7.8 Tf 227.08 637.14 Td (external reference required on the first hop) Tj ET
+BT /F1 7.8 Tf 46.00 612.16 Td (declare hop order) Tj ET
+BT /F1 7.8 Tf 176.78 612.16 Td (Y) Tj ET
+BT /F1 7.8 Tf 227.08 612.16 Td (TP-DEL-04) Tj ET
+BT /F1 7.8 Tf 46.00 597.67 Td (authenticate the parties named) Tj ET
+BT /F1 7.8 Tf 46.00 587.19 Td (in the record) Tj ET
+BT /F1 7.8 Tf 176.78 597.67 Td (N) Tj ET
+BT /F1 7.8 Tf 227.08 597.67 Td (labels, not authenticated identities) Tj ET
+BT /F1 7.8 Tf 46.00 572.70 Td (verify a signature over the) Tj ET
+BT /F1 7.8 Tf 46.00 562.21 Td (record) Tj ET
+BT /F1 7.8 Tf 176.78 572.70 Td (N) Tj ET
+BT /F1 7.8 Tf 227.08 572.70 Td (the signing layer is a refusal test only) Tj ET
+BT /F1 7.8 Tf 46.00 547.72 Td (judge whether a scope is) Tj ET
+BT /F1 7.8 Tf 46.00 537.23 Td (semantically appropriate) Tj ET
+BT /F1 7.8 Tf 176.78 547.72 Td (N) Tj ET
+BT /F1 7.8 Tf 227.08 547.72 Td (no semantic subset rule exists here) Tj ET
+BT /F1 7.8 Tf 46.00 522.75 Td (judge whether the delegation is) Tj ET
+BT /F1 7.8 Tf 46.00 512.26 Td (lawful) Tj ET
+BT /F1 7.8 Tf 176.78 522.75 Td (N) Tj ET
+BT /F1 7.8 Tf 227.08 522.75 Td (out of scope by design) Tj ET
+BT /F1 7.8 Tf 46.00 497.77 Td (resolve a DID or fetch a) Tj ET
+BT /F1 7.8 Tf 46.00 487.28 Td (registry entry) Tj ET
+BT /F1 7.8 Tf 176.78 497.77 Td (N) Tj ET
+BT /F1 7.8 Tf 227.08 497.77 Td (no resolver, no network) Tj ET
+BT /F1 7.8 Tf 46.00 472.79 Td (issue a conformance verdict) Tj ET
+BT /F1 7.8 Tf 176.78 472.79 Td (N) Tj ET
+BT /F1 7.8 Tf 227.08 472.79 Td (we name a missing field, not a pass) Tj ET
+BT /F2 10.5 Tf 46.00 444.31 Td (5. Limitations to carry into a laboratory's report) Tj ET
+BT /F1 9.2 Tf 46.00 410.34 Td (\267) Tj ET
+BT /F1 9.2 Tf 57.00 410.34 Td (A pass means four fields held on one record; it does not mean the chain is sound.) Tj ET
+BT /F1 9.2 Tf 46.00 395.37 Td (\267) Tj ET
+BT /F1 9.2 Tf 57.00 395.37 Td (TP-DEL-02 cannot see a widening expressed with a different string for the same permission \(["rd"] against) Tj ET
+BT /F1 9.2 Tf 57.00 383.40 Td (["read"] passes, wrongly\).) Tj ET
+BT /F1 9.2 Tf 46.00 368.43 Td (\267) Tj ET
+BT /F1 9.2 Tf 57.00 368.43 Td (The first hop's authority is accepted on a prefix test alone \(urn:, did:, org:, ext:\); nothing is fetched) Tj ET
+BT /F1 9.2 Tf 57.00 356.46 Td (to check it exists.) Tj ET
+BT /F1 9.2 Tf 46.00 341.49 Td (\267) Tj ET
+BT /F1 9.2 Tf 57.00 341.49 Td (All four records are ours; reporting them as field evidence reports an artefact of this repository.) Tj ET
+BT /F2 10.5 Tf 46.00 318.52 Td (6. What a laboratory must still supply) Tj ET
+BT /F1 9.2 Tf 46.00 284.55 Td (\267) Tj ET
+BT /F1 9.2 Tf 57.00 284.55 Td (Its own records: a suite validated only on invented data validates nothing about the field.) Tj ET
+BT /F1 9.2 Tf 46.00 269.58 Td (\267) Tj ET
+BT /F1 9.2 Tf 57.00 269.58 Td (Its accreditation and independence; this document does not make us a body and does not substitute for) Tj ET
+BT /F1 9.2 Tf 57.00 257.61 Td (ISO/IEC 17025 scope.) Tj ET
+BT /F1 9.2 Tf 46.00 242.64 Td (\267) Tj ET
+BT /F1 9.2 Tf 57.00 242.64 Td (The mapping to a Recommendation: our four invariants are not testable clauses in X.1254, VC 2.0 or DID) Tj ET
+BT /F1 9.2 Tf 57.00 230.67 Td (Core, and the interoperability table records that as three absent rows.) Tj ET
+BT /F1 9.2 Tf 46.00 215.70 Td (\267) Tj ET
+BT /F1 9.2 Tf 57.00 215.70 Td (A decision about TP-DEL-02's string comparison: accept it as narrow, or define a semantic subset rule,) Tj ET
+BT /F1 9.2 Tf 57.00 203.73 Td (which no one has defined for these scopes.) Tj ET
+BT /F2 10.5 Tf 46.00 180.76 Td (7. What this is not) Tj ET
+BT /F1 9.2 Tf 46.00 146.79 Td (\267) Tj ET
+BT /F1 9.2 Tf 57.00 146.79 Td (Not an abstract test suite in TTCN-3 \(X.292\), and not an X.296 PICS for a product.) Tj ET
+BT /F1 9.2 Tf 46.00 131.82 Td (\267) Tj ET
+BT /F1 9.2 Tf 57.00 131.82 Td (Not adopted, reviewed or endorsed by ITU-T, W3C or any laboratory.) Tj ET
+BT /F1 9.2 Tf 46.00 116.85 Td (\267) Tj ET
+BT /F1 9.2 Tf 57.00 116.85 Td (Not a conformance verdict about any delegation. A pass means four fields held on one record.) Tj ET
+BT /F1 7 Tf 46.00 66.00 Td (This is a document a laboratory could pick up. It is not an abstract test suite in TTCN-3 \(ITU-T X.292\), no laboratory has reviewed it, and no) Tj ET
+BT /F1 7 Tf 46.00 66.00 Td (part of it has been adopted by ITU-T or W3C.) Tj ET
+BT /F1 7 Tf 46.00 52.00 Td (Open Review Bench  �  ats/  �  read 2026-12-01) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+8 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+9 0 obj
+<< /Title (Delegation record: four test purposes) /Author (Open Review Bench) /Creator (ats/build_pdf.py) /Producer (ats/build_pdf.py) /CreationDate (D:20261201120000+08'00') /ModDate (D:20261201120000+08'00') >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000004642 00000 n 
+0000004778 00000 n 
+0000010312 00000 n 
+0000010409 00000 n 
+0000010511 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R /Info 9 0 R >>
+startxref
+10739
+%%EOF
