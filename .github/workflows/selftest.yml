@@ -74,6 +74,11 @@ jobs:
           python3 ats/build_pdf.py --check
           python3 -c "import json;d=json.load(open('ats/purposes.json',encoding='utf-8'));p=d['purposes'];assert len(p)==4 and [x['id'] for x in p]==['TP-DEL-01','TP-DEL-02','TP-DEL-03','TP-DEL-04'];print('4 test purposes')"
 
+      - name: the filing channel, and its honest zero
+        run: |
+          python3 interop/filed.py --selftest
+          python3 interop/filed.py --check
+
       - name: locks and format schemas
         run: |
           python3 locks.py --verify
