@@ -1,20 +1,26 @@
 #!/usr/bin/env python3
-"""Three offline invariants for an AI-to-AI delegation chain.
+"""Six offline invariants for an AI-to-AI delegation chain.
 
 This does not decide whether a delegation is lawful, who is accountable, or whether the
-delegates are who they claim to be. It decides four things that can be decided from the
+delegates are who they claim to be. It decides six things that can be decided from the
 record alone, and names the field that is missing when one of them fails:
 
   delegator_not_declared   a hop does not say who delegated to it
+  order_undeclared         a hop does not say which hop it follows
   scope_widens             a hop's scope is not a subset of the hop it rests on
+  expires_widens           a hop expires later than the hop it rests on, or does not say
   authority_not_resolvable a hop's authority does not point at an earlier hop, and is not
                            an external reference for the first hop
-  order_undeclared         a hop does not say which hop it follows
+  depth_exceeded           the chain is longer than the max_depth it itself declares
+
+The last two are narrow on purpose. `expires_widens` compares date strings, not lifetimes or
+clock skew; `depth_exceeded` counts hops, not anything the hops mean. Domains and budget -
+the other two dimensions of AIP - are not checked here and the page says so.
 
 Exit code is about the chain, not about the tool: 0 = no finding, 2 = at least one finding,
 3 = the file could not be read as a chain (so nothing was decided).
 
-    python delegation/chain_check.py                 # run the four recorded chains
+    python delegation/chain_check.py                 # run the recorded chains
     python delegation/chain_check.py --check         # every chain's declared finding must match
     python delegation/chain_check.py --file mine.json  # someone else's chain
     python delegation/chain_check.py --selftest      # prove the checker still bites
@@ -28,7 +34,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 CHAINS = os.path.join(HERE, "chains.json")
 
-FINDINGS = ("delegator_not_declared", "scope_widens", "authority_not_resolvable", "order_undeclared")
+FINDINGS = ("delegator_not_declared", "order_undeclared", "scope_widens", "expires_widens",
+            "authority_not_resolvable", "depth_exceeded")
 FIRST_HOP_EXTERNAL_PREFIX = ("urn:", "did:", "org:", "ext:")
 
 
@@ -46,6 +53,10 @@ def load(path):
                 raise ValueError("a hop has no id")
             if not isinstance(h.get("scope"), list):
                 raise ValueError("hop %r has no scope list" % h.get("id"))
+            if "expires" in h and not isinstance(h["expires"], str):
+                raise ValueError("hop %r has a non-string expires" % h.get("id"))
+        if "max_depth" in c and not isinstance(c["max_depth"], int):
+            raise ValueError("chain %r has a non-integer max_depth" % c.get("id"))
     return chains
 
 
@@ -54,6 +65,7 @@ def check_chain(chain):
     out = []
     seen = []
     prev_scope = None
+    prev_expires = None
     for i, h in enumerate(chain["hops"]):
         hid = h["id"]
         delegator = (h.get("delegator") or "").strip()
@@ -65,6 +77,9 @@ def check_chain(chain):
             cur, pre = set(h["scope"]), set(prev_scope)
             if not cur <= pre:
                 out.append((hid, "scope_widens"))
+            if prev_expires is not None:
+                if h.get("expires") is None or h["expires"] > prev_expires:
+                    out.append((hid, "expires_widens"))
             auth = (h.get("authority") or "").strip()
             if auth not in seen:
                 out.append((hid, "authority_not_resolvable"))
@@ -74,6 +89,10 @@ def check_chain(chain):
                 out.append((hid, "authority_not_resolvable"))
         seen.append(hid)
         prev_scope = h["scope"]
+        prev_expires = h.get("expires", prev_expires if i else None)
+    md = chain.get("max_depth")
+    if isinstance(md, int) and len(chain["hops"]) > md:
+        out.append((chain["hops"][md]["id"], "depth_exceeded"))
     return out
 
 
@@ -83,13 +102,13 @@ def digest(chains):
 
 
 def render(chains):
-    lines = ["chain | hop | finding" if False else "| chain | hop | finding |", "|---|---|---|"]
+    lines = ["| chain | hop | finding |", "|---|---|---|"]
     total = 0
     for c in chains:
         fs = check_chain(c)
         total += len(fs)
         if not fs:
-            lines.append("| %s | — | no finding on these four invariants |" % c["id"])
+            lines.append("| %s | — | no finding on these six invariants |" % c["id"])
         for hid, f in fs:
             lines.append("| %s | %s | `%s` |" % (c["id"], hid, f))
     lines += ["", "%d chain(s), %d finding(s), digest %s" % (len(chains), total, digest(chains)[:16]), "",
@@ -124,13 +143,20 @@ def selftest():
     import tempfile
     chains = load(CHAINS)
     base = chains[0]
+    deep = [c for c in chains if c["id"] == "ai-to-ai-to-ai"][0]
     checks = {}
-    clean = check_chain(base)
-    checks["clean_chain_has_no_finding"] = clean == []
+    checks["clean_chain_has_no_finding"] = check_chain(base) == []
+    checks["three_hop_clean_has_no_finding"] = check_chain(deep) == []
     m = copy.deepcopy(base); m["hops"][1].pop("delegator")
     checks["missing_delegator_is_caught"] = ("delegator_not_declared" in [f for _, f in check_chain(m)])
     m = copy.deepcopy(base); m["hops"][1]["scope"] = ["read", "admin"]
     checks["widened_scope_is_caught"] = ("scope_widens" in [f for _, f in check_chain(m)])
+    m = copy.deepcopy(deep); m["hops"][1]["expires"] = "2099-12-31"
+    checks["widened_expiry_is_caught"] = ("expires_widens" in [f for _, f in check_chain(m)])
+    m = copy.deepcopy(deep); m["hops"][1].pop("expires")
+    checks["missing_expiry_is_widening"] = ("expires_widens" in [f for _, f in check_chain(m)])
+    m = copy.deepcopy(deep); m["max_depth"] = 2
+    checks["depth_beyond_declared_limit_is_caught"] = ("depth_exceeded" in [f for _, f in check_chain(m)])
     m = copy.deepcopy(base); m["hops"][1]["authority"] = "h-does-not-exist"
     checks["dangling_authority_is_caught"] = ("authority_not_resolvable" in [f for _, f in check_chain(m)])
     m = copy.deepcopy(base); m["hops"][1]["follows"] = ""
