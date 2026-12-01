@@ -5,6 +5,7 @@
     "card",
     "field",
     "status",
+    "theory",
     "our_equivalent_en",
     "why_undecidable_en",
     "who_could_close_en",
@@ -26,6 +27,15 @@
         "covered",
         "analogous",
         "out_of_scope"
+      ]
+    },
+    "theory": {
+      "type": "string",
+      "enum": [
+        "phase",
+        "no-trust",
+        "unit-of-interop",
+        "none"
       ]
     },
     "our_equivalent_en": {
