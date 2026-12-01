@@ -48,7 +48,10 @@ def chinese_block(text):
 def heads(path):
     text = open(path, encoding="utf-8").read()
     text = chinese_block(text)
-    return [re.sub(r"^#+\s*", "", l).strip() for l in text.splitlines() if re.match(r"^#{1,6}\s", l)]
+    IGNORE = {"English", "中文"}
+    return [re.sub(r"^#+\s*", "", l).strip()
+            for l in text.splitlines()
+            if re.match(r"^#{1,6}\s", l) and re.sub(r"^#+\s*", "", l).strip() not in IGNORE]
 
 
 def paras(path):
