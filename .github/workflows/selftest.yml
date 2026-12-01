@@ -64,6 +64,11 @@ jobs:
       - name: every card survives a lookalike
         run: python3 twin_check.py
 
+      - name: delegation chains, four invariants
+        run: |
+          python3 delegation/chain_check.py --selftest
+          python3 delegation/chain_check.py --check
+
       - name: locks and format schemas
         run: |
           python3 locks.py --verify
