@@ -1,0 +1,131 @@
+{
+ "batch": {
+  "batch_id": "b-fx_eco_reverse_logistics",
+  "committed_at": "2026-12-10T09:00:00Z",
+  "leaves": [
+   {
+    "artifact_sha256": "eaca1b396c4db546035cd0138de7c17afe7ab682209899d9074001a114e3f3e3",
+    "item_id": "d1"
+   },
+   {
+    "artifact_sha256": "5fa59bb6bf42a179d917bf5b18c4629ad54393bf0172f258d438bd6701083f93",
+    "item_id": "d2"
+   },
+   {
+    "artifact_sha256": "ff273300fbed7fc0442209e1fe928d19b0853b2bf0ad1b7d16e22d298801e5cb",
+    "item_id": "d3"
+   }
+  ]
+ },
+ "case": "fx_eco_reverse_logistics",
+ "claims": {
+  "d1": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d1 artefact exists under grant g-1",
+   "source": "synthetic note d1"
+  },
+  "d2": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d2 artefact exists under grant g-1",
+   "source": "synthetic note d2"
+  },
+  "d3": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d3 artefact exists under grant g-1",
+   "source": "synthetic note d3"
+  }
+ },
+ "device_class": "III",
+ "device_context": "synthetic-ecosystem-device",
+ "evidence": [
+  {
+   "artifact_sha256": "eaca1b396c4db546035cd0138de7c17afe7ab682209899d9074001a114e3f3e3",
+   "authority_ref": "g-1",
+   "item_id": "d1",
+   "kind": "draft-deliverable",
+   "produced_at": "2026-12-08T09:10:00Z",
+   "produced_by": "a1",
+   "state_version": "psv-07"
+  },
+  {
+   "artifact_sha256": "5fa59bb6bf42a179d917bf5b18c4629ad54393bf0172f258d438bd6701083f93",
+   "authority_ref": "g-1",
+   "item_id": "d2",
+   "kind": "verification-note",
+   "produced_at": "2026-12-09T13:40:00Z",
+   "produced_by": "a2",
+   "state_version": "psv-07"
+  },
+  {
+   "artifact_sha256": "ff273300fbed7fc0442209e1fe928d19b0853b2bf0ad1b7d16e22d298801e5cb",
+   "authority_ref": "g-1",
+   "item_id": "d3",
+   "kind": "release-block-decision",
+   "produced_at": "2026-12-10T08:30:00Z",
+   "produced_by": "h1",
+   "state_version": "psv-07"
+  }
+ ],
+ "grant": {
+  "expires_at": "2026-12-20T00:00:00Z",
+  "gate_version": "gate-0.3",
+  "grant_id": "g-1",
+  "granted_by": "h1",
+  "grantee": "a1",
+  "issued_at": "2026-11-20T08:00:00Z",
+  "scope": [
+   "prepare-deliverable",
+   "record-verification",
+   "accountable-release"
+  ]
+ },
+ "lifecycle": {
+  "predecessor": "uc30://record/predecessor-fsca",
+  "predecessor_digest": "sha256:5137ba515dc6c73e3512b323c76df28ba875e4f8d9de871f16216ec8bfc9b42a",
+  "provided": {
+   "customer_notification": "d2",
+   "fsca_plan": "d1",
+   "recall_decision": "d3"
+  },
+  "requirements": [
+   "fsca_plan",
+   "customer_notification",
+   "recall_decision"
+  ],
+  "stage": "fsca",
+  "stakeholder_evidence": {
+   "logistics": "d1"
+  },
+  "stakeholders": [
+   "logistics",
+   "hospital",
+   "regulator"
+  ]
+ },
+ "note": "Synthetic ecosystem fixture for use case 30. No production data, no customer data, no real device.",
+ "registry": {
+  "members": [
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a1",
+    "role": "prepare-deliverable"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a2",
+    "role": "verify-claims"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "human",
+    "member_id": "h1",
+    "role": "accountable-release"
+   }
+  ],
+  "registry_root": "sha256:2ff62a1f615669daddd486af1080cfa8439e5624f58b27260f5a865032a0646d",
+  "team": "team-synthetic"
+ },
+ "subject": "reverse logistics and field-action execution record"
+}

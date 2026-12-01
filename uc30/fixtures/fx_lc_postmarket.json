@@ -1,0 +1,126 @@
+{
+ "batch": {
+  "batch_id": "b-fx_lc_postmarket",
+  "committed_at": "2026-12-10T09:00:00Z",
+  "leaves": [
+   {
+    "artifact_sha256": "3f6af031ab1171bbcb3176bbb5fcf6e45b65cb67c1a5abf5ec926e98bda24b02",
+    "item_id": "d1"
+   },
+   {
+    "artifact_sha256": "87e37bb6d687ec424799312d1ee9b421e69488a89c4c7d678979d574d1cc823d",
+    "item_id": "d2"
+   },
+   {
+    "artifact_sha256": "b96bf43f1ee8c73bfa9fd850530442a92917de4bfcff3676688176b131b11e71",
+    "item_id": "d3"
+   }
+  ]
+ },
+ "case": "fx_lc_postmarket",
+ "claims": {
+  "d1": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d1 artefact for stage postmarket exists under grant g-1",
+   "source": "synthetic note d1"
+  },
+  "d2": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d2 artefact for stage postmarket exists under grant g-1",
+   "source": "synthetic note d2"
+  },
+  "d3": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d3 artefact for stage postmarket exists under grant g-1",
+   "source": "synthetic note d3"
+  }
+ },
+ "device_class": "IIb",
+ "device_context": "synthetic-postmarket-device",
+ "evidence": [
+  {
+   "artifact_sha256": "3f6af031ab1171bbcb3176bbb5fcf6e45b65cb67c1a5abf5ec926e98bda24b02",
+   "authority_ref": "g-1",
+   "item_id": "d1",
+   "kind": "draft-deliverable",
+   "produced_at": "2026-12-08T09:10:00Z",
+   "produced_by": "a1",
+   "state_version": "psv-07"
+  },
+  {
+   "artifact_sha256": "87e37bb6d687ec424799312d1ee9b421e69488a89c4c7d678979d574d1cc823d",
+   "authority_ref": "g-1",
+   "item_id": "d2",
+   "kind": "verification-note",
+   "produced_at": "2026-12-09T13:40:00Z",
+   "produced_by": "a2",
+   "state_version": "psv-07"
+  },
+  {
+   "artifact_sha256": "b96bf43f1ee8c73bfa9fd850530442a92917de4bfcff3676688176b131b11e71",
+   "authority_ref": "g-1",
+   "item_id": "d3",
+   "kind": "release-block-decision",
+   "produced_at": "2026-12-10T08:30:00Z",
+   "produced_by": "h1",
+   "state_version": "psv-07"
+  }
+ ],
+ "grant": {
+  "expires_at": "2026-12-20T00:00:00Z",
+  "gate_version": "gate-0.3",
+  "grant_id": "g-1",
+  "granted_by": "h1",
+  "grantee": "a1",
+  "issued_at": "2026-11-20T08:00:00Z",
+  "scope": [
+   "prepare-deliverable",
+   "record-verification",
+   "accountable-release"
+  ]
+ },
+ "lifecycle": {
+  "predecessor": "uc30://record/fx_lc_postmarket",
+  "predecessor_digest": "sha256:e1f130ea225a2487c7ac96b6bed9084339cbd85f1b926fa70e467d63c6598147",
+  "provided": {
+   "pms_report": "d1",
+   "trend_report": "d3",
+   "vigilance_record": "d2"
+  },
+  "requirements": [
+   "pms_report",
+   "vigilance_record",
+   "trend_report"
+  ],
+  "stage": "postmarket",
+  "standard_refs": [
+   "MDR Art. 83-86; 21 CFR 803/806"
+  ]
+ },
+ "note": "Synthetic full-lifecycle fixture for use case 30. No production data, no customer data, no real device.",
+ "registry": {
+  "members": [
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a1",
+    "role": "prepare-deliverable"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a2",
+    "role": "verify-claims"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "human",
+    "member_id": "h1",
+    "role": "accountable-release"
+   }
+  ],
+  "registry_root": "sha256:2ff62a1f615669daddd486af1080cfa8439e5624f58b27260f5a865032a0646d",
+  "team": "team-synthetic"
+ },
+ "subject": "full-lifecycle fixture: postmarket stage"
+}

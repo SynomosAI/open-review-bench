@@ -1,0 +1,124 @@
+{
+ "batch": {
+  "batch_id": "b-fx_lc_concept",
+  "committed_at": "2026-12-10T09:00:00Z",
+  "leaves": [
+   {
+    "artifact_sha256": "f5ed4b602761acd61b5d9d6b0119ec7406ff2c83a431a3c763b4ed5b2f01f1bd",
+    "item_id": "d1"
+   },
+   {
+    "artifact_sha256": "76e285fe1e067c65dc0abfab88b4dab65a34928ca397d0a7d88b55eaf40dced2",
+    "item_id": "d2"
+   },
+   {
+    "artifact_sha256": "6e91215c8a7fea51ba31a8a27fc70e378e2d2ee0f11a215c0ef7daac8cff7832",
+    "item_id": "d3"
+   }
+  ]
+ },
+ "case": "fx_lc_concept",
+ "claims": {
+  "d1": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d1 artefact for stage concept exists under grant g-1",
+   "source": "synthetic note d1"
+  },
+  "d2": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d2 artefact for stage concept exists under grant g-1",
+   "source": "synthetic note d2"
+  },
+  "d3": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d3 artefact for stage concept exists under grant g-1",
+   "source": "synthetic note d3"
+  }
+ },
+ "device_class": "I",
+ "device_context": "synthetic-concept-device",
+ "evidence": [
+  {
+   "artifact_sha256": "f5ed4b602761acd61b5d9d6b0119ec7406ff2c83a431a3c763b4ed5b2f01f1bd",
+   "authority_ref": "g-1",
+   "item_id": "d1",
+   "kind": "draft-deliverable",
+   "produced_at": "2026-12-08T09:10:00Z",
+   "produced_by": "a1",
+   "state_version": "psv-07"
+  },
+  {
+   "artifact_sha256": "76e285fe1e067c65dc0abfab88b4dab65a34928ca397d0a7d88b55eaf40dced2",
+   "authority_ref": "g-1",
+   "item_id": "d2",
+   "kind": "verification-note",
+   "produced_at": "2026-12-09T13:40:00Z",
+   "produced_by": "a2",
+   "state_version": "psv-07"
+  },
+  {
+   "artifact_sha256": "6e91215c8a7fea51ba31a8a27fc70e378e2d2ee0f11a215c0ef7daac8cff7832",
+   "authority_ref": "g-1",
+   "item_id": "d3",
+   "kind": "release-block-decision",
+   "produced_at": "2026-12-10T08:30:00Z",
+   "produced_by": "h1",
+   "state_version": "psv-07"
+  }
+ ],
+ "grant": {
+  "expires_at": "2026-12-20T00:00:00Z",
+  "gate_version": "gate-0.3",
+  "grant_id": "g-1",
+  "granted_by": "h1",
+  "grantee": "a1",
+  "issued_at": "2026-11-20T08:00:00Z",
+  "scope": [
+   "prepare-deliverable",
+   "record-verification",
+   "accountable-release"
+  ]
+ },
+ "lifecycle": {
+  "provided": {
+   "classification": "d3",
+   "intended_use": "d2",
+   "need_statement": "d1"
+  },
+  "requirements": [
+   "need_statement",
+   "intended_use",
+   "classification"
+  ],
+  "stage": "concept",
+  "standard_refs": [
+   "ISO 13485:2016 7.2; MDR Annex II 1.1"
+  ]
+ },
+ "note": "Synthetic full-lifecycle fixture for use case 30. No production data, no customer data, no real device.",
+ "registry": {
+  "members": [
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a1",
+    "role": "prepare-deliverable"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a2",
+    "role": "verify-claims"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "human",
+    "member_id": "h1",
+    "role": "accountable-release"
+   }
+  ],
+  "registry_root": "sha256:2ff62a1f615669daddd486af1080cfa8439e5624f58b27260f5a865032a0646d",
+  "team": "team-synthetic"
+ },
+ "subject": "full-lifecycle fixture: concept stage"
+}

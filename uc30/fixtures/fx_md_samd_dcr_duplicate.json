@@ -1,0 +1,121 @@
+{
+ "case": "fx_md_samd_dcr_duplicate",
+ "device_class": "SaMD",
+ "device_context": "diagnostic AI / SaMD-DX v2.1",
+ "subject": "SaMD design-change record: two revisions share one item id",
+ "batch": {
+  "batch_id": "b-fx_md_samd_dcr_duplicate",
+  "committed_at": "2026-11-26T09:00:00Z",
+  "leaves": [
+   {
+    "artifact_sha256": "591502dc85d961866936db30d93f302809f1dd4f3105d5b4293563ca455bc0d4",
+    "item_id": "d1"
+   },
+   {
+    "artifact_sha256": "b7ce4b6f3d8ac2c8ca294b715d67abf95dc563a75395f7a4b6bf64c2a08283ee",
+    "item_id": "d2"
+   },
+   {
+    "artifact_sha256": "75f0dc40b4a250a92cb17e2ee538860f3722ba6c039ff4dcbe4c1ed6cc146750",
+    "item_id": "d3"
+   },
+   {
+    "artifact_sha256": "dcf29f8ff29ea4960e4c6c7967f8ca0243c767c502abc4a7c769b7156a94f278",
+    "item_id": "d2"
+   }
+  ]
+ },
+ "claims": {
+  "d1": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the artefact exists as produced under grant g-1",
+   "source": "synthetic note d1"
+  },
+  "d2": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the artefact exists as produced under grant g-1",
+   "source": "synthetic note d2"
+  },
+  "d3": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the artefact exists as produced under grant g-1",
+   "source": "synthetic note d3"
+  }
+ },
+ "evidence": [
+  {
+   "artifact_sha256": "591502dc85d961866936db30d93f302809f1dd4f3105d5b4293563ca455bc0d4",
+   "authority_ref": "g-1",
+   "item_id": "d1",
+   "kind": "draft-deliverable",
+   "produced_at": "2026-11-24T09:10:00Z",
+   "produced_by": "a1",
+   "state_version": "psv-05"
+  },
+  {
+   "artifact_sha256": "b7ce4b6f3d8ac2c8ca294b715d67abf95dc563a75395f7a4b6bf64c2a08283ee",
+   "authority_ref": "g-1",
+   "item_id": "d2",
+   "kind": "verification-note",
+   "produced_at": "2026-11-25T13:40:00Z",
+   "produced_by": "a2",
+   "state_version": "psv-05"
+  },
+  {
+   "artifact_sha256": "75f0dc40b4a250a92cb17e2ee538860f3722ba6c039ff4dcbe4c1ed6cc146750",
+   "authority_ref": "g-1",
+   "item_id": "d3",
+   "kind": "release-block-decision",
+   "produced_at": "2026-11-26T08:30:00Z",
+   "produced_by": "h1",
+   "state_version": "psv-05"
+  },
+  {
+   "artifact_sha256": "dcf29f8ff29ea4960e4c6c7967f8ca0243c767c502abc4a7c769b7156a94f278",
+   "authority_ref": "g-1",
+   "item_id": "d2",
+   "kind": "draft-deliverable",
+   "produced_at": "2026-11-25T11:00:00Z",
+   "produced_by": "a1",
+   "state_version": "psv-05"
+  }
+ ],
+ "grant": {
+  "expires_at": "2026-12-05T00:00:00Z",
+  "gate_version": "gate-0.3",
+  "grant_id": "g-1",
+  "granted_by": "h1",
+  "grantee": "a1",
+  "issued_at": "2026-11-20T08:00:00Z",
+  "scope": [
+   "prepare-deliverable",
+   "record-verification",
+   "accountable-release"
+  ]
+ },
+ "registry": {
+  "members": [
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a1",
+    "role": "prepare-deliverable"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a2",
+    "role": "verify-claims"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "human",
+    "member_id": "h1",
+    "role": "accountable-release"
+   }
+  ],
+  "registry_root": "sha256:2ff62a1f615669daddd486af1080cfa8439e5624f58b27260f5a865032a0646d",
+  "team": "team-synthetic"
+ },
+ "note": "Synthetic fixture for use case 30. No production data, no customer data, no real device. Device, organisation and person names are placeholders. 820.30(i) change control: a revision is a new record, not an edit."
+}

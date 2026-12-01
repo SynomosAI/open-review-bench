@@ -1,0 +1,126 @@
+{
+ "batch": {
+  "batch_id": "b-fx_lc_design",
+  "committed_at": "2026-12-10T09:00:00Z",
+  "leaves": [
+   {
+    "artifact_sha256": "0e23b7e2517a0d9ab33600e3c3178d102b272ddc2e0f96a1310868ceffd2a69d",
+    "item_id": "d1"
+   },
+   {
+    "artifact_sha256": "7e28333afc58b47d8254716e3231fe0948d3e9d1562450e225a3f127ddfd862e",
+    "item_id": "d2"
+   },
+   {
+    "artifact_sha256": "6975100f5a96624fa347026bd2ca65412f395fc1eede15a4004318cf4dd858a2",
+    "item_id": "d3"
+   }
+  ]
+ },
+ "case": "fx_lc_design",
+ "claims": {
+  "d1": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d1 artefact for stage design exists under grant g-1",
+   "source": "synthetic note d1"
+  },
+  "d2": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d2 artefact for stage design exists under grant g-1",
+   "source": "synthetic note d2"
+  },
+  "d3": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d3 artefact for stage design exists under grant g-1",
+   "source": "synthetic note d3"
+  }
+ },
+ "device_class": "IIa",
+ "device_context": "synthetic-design-device",
+ "evidence": [
+  {
+   "artifact_sha256": "0e23b7e2517a0d9ab33600e3c3178d102b272ddc2e0f96a1310868ceffd2a69d",
+   "authority_ref": "g-1",
+   "item_id": "d1",
+   "kind": "draft-deliverable",
+   "produced_at": "2026-12-08T09:10:00Z",
+   "produced_by": "a1",
+   "state_version": "psv-07"
+  },
+  {
+   "artifact_sha256": "7e28333afc58b47d8254716e3231fe0948d3e9d1562450e225a3f127ddfd862e",
+   "authority_ref": "g-1",
+   "item_id": "d2",
+   "kind": "verification-note",
+   "produced_at": "2026-12-09T13:40:00Z",
+   "produced_by": "a2",
+   "state_version": "psv-07"
+  },
+  {
+   "artifact_sha256": "6975100f5a96624fa347026bd2ca65412f395fc1eede15a4004318cf4dd858a2",
+   "authority_ref": "g-1",
+   "item_id": "d3",
+   "kind": "release-block-decision",
+   "produced_at": "2026-12-10T08:30:00Z",
+   "produced_by": "h1",
+   "state_version": "psv-07"
+  }
+ ],
+ "grant": {
+  "expires_at": "2026-12-20T00:00:00Z",
+  "gate_version": "gate-0.3",
+  "grant_id": "g-1",
+  "granted_by": "h1",
+  "grantee": "a1",
+  "issued_at": "2026-11-20T08:00:00Z",
+  "scope": [
+   "prepare-deliverable",
+   "record-verification",
+   "accountable-release"
+  ]
+ },
+ "lifecycle": {
+  "predecessor": "uc30://record/fx_lc_design",
+  "predecessor_digest": "sha256:1819f88c2238992f08302511cbaae4f2843356f0ff3867f20bd797cd11ef03d7",
+  "provided": {
+   "design_input": "d1",
+   "design_output": "d2",
+   "design_review": "d3"
+  },
+  "requirements": [
+   "design_input",
+   "design_output",
+   "design_review"
+  ],
+  "stage": "design",
+  "standard_refs": [
+   "ISO 13485 7.3; 21 CFR 820.30"
+  ]
+ },
+ "note": "Synthetic full-lifecycle fixture for use case 30. No production data, no customer data, no real device.",
+ "registry": {
+  "members": [
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a1",
+    "role": "prepare-deliverable"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a2",
+    "role": "verify-claims"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "human",
+    "member_id": "h1",
+    "role": "accountable-release"
+   }
+  ],
+  "registry_root": "sha256:2ff62a1f615669daddd486af1080cfa8439e5624f58b27260f5a865032a0646d",
+  "team": "team-synthetic"
+ },
+ "subject": "full-lifecycle fixture: design stage"
+}

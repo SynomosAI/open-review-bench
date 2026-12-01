@@ -1,0 +1,108 @@
+{
+ "case": "fx_md_ivd_glucose_supplier",
+ "device_class": "IVD",
+ "device_context": "blood-glucose test strips / lot G-2026-03",
+ "subject": "IVD supplier performance review produced by an external lab not on the roster",
+ "batch": {
+  "batch_id": "b-fx_md_ivd_glucose_supplier",
+  "committed_at": "2026-11-26T09:00:00Z",
+  "leaves": [
+   {
+    "artifact_sha256": "2409306724c615e60467c85b3a8dffd437f187211cb3fe30e9b97e442368342d",
+    "item_id": "d1"
+   },
+   {
+    "artifact_sha256": "a3e90fd0c3062df0e352de7325d578751386dd87da4dd06d39e78bd5ac27a1df",
+    "item_id": "d2"
+   },
+   {
+    "artifact_sha256": "cda12e5ddd4732c08f75ba6c9fbc95fba9be3cc0bc2aeba20ed03865a8811ad9",
+    "item_id": "d3"
+   }
+  ]
+ },
+ "claims": {
+  "d1": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the artefact exists as produced under grant g-1",
+   "source": "synthetic note d1"
+  },
+  "d2": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the artefact exists as produced under grant g-1",
+   "source": "synthetic note d2"
+  },
+  "d3": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the artefact exists as produced under grant g-1",
+   "source": "synthetic note d3"
+  }
+ },
+ "evidence": [
+  {
+   "artifact_sha256": "2409306724c615e60467c85b3a8dffd437f187211cb3fe30e9b97e442368342d",
+   "authority_ref": "g-1",
+   "item_id": "d1",
+   "kind": "draft-deliverable",
+   "produced_at": "2026-11-24T09:10:00Z",
+   "produced_by": "a1",
+   "state_version": "psv-05"
+  },
+  {
+   "artifact_sha256": "a3e90fd0c3062df0e352de7325d578751386dd87da4dd06d39e78bd5ac27a1df",
+   "authority_ref": "g-1",
+   "item_id": "d2",
+   "kind": "verification-note",
+   "produced_at": "2026-11-25T13:40:00Z",
+   "produced_by": "ext-lab-2",
+   "state_version": "psv-05"
+  },
+  {
+   "artifact_sha256": "cda12e5ddd4732c08f75ba6c9fbc95fba9be3cc0bc2aeba20ed03865a8811ad9",
+   "authority_ref": "g-1",
+   "item_id": "d3",
+   "kind": "release-block-decision",
+   "produced_at": "2026-11-26T08:30:00Z",
+   "produced_by": "h1",
+   "state_version": "psv-05"
+  }
+ ],
+ "grant": {
+  "expires_at": "2026-12-05T00:00:00Z",
+  "gate_version": "gate-0.3",
+  "grant_id": "g-1",
+  "granted_by": "h1",
+  "grantee": "a1",
+  "issued_at": "2026-11-20T08:00:00Z",
+  "scope": [
+   "prepare-deliverable",
+   "record-verification",
+   "accountable-release"
+  ]
+ },
+ "registry": {
+  "members": [
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a1",
+    "role": "prepare-deliverable"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a2",
+    "role": "verify-claims"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "human",
+    "member_id": "h1",
+    "role": "accountable-release"
+   }
+  ],
+  "registry_root": "sha256:2ff62a1f615669daddd486af1080cfa8439e5624f58b27260f5a865032a0646d",
+  "team": "team-synthetic"
+ },
+ "note": "Synthetic fixture for use case 30. No production data, no customer data, no real device. Device, organisation and person names are placeholders. ISO 15197 / 820.50: an unlisted producer yields inconclusive, not fail."
+}

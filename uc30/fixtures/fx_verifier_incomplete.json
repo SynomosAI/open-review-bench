@@ -1,0 +1,126 @@
+{
+ "batch": {
+  "batch_id": "b-fx_verifier_incomplete",
+  "committed_at": "2026-12-10T09:00:00Z",
+  "leaves": [
+   {
+    "artifact_sha256": "88f47241be6be6ef3a8f40d80bb3bd1729a33d40ab5f78c37b63c15968ff3542",
+    "item_id": "d1"
+   },
+   {
+    "artifact_sha256": "033be22435c9f2e8c302a40d3ebc1faff2bdf6c7de8705634d6085fa77510d7a",
+    "item_id": "d2"
+   },
+   {
+    "artifact_sha256": "bccf752d46bf125e1fa30f19e9cb82f953a2d4730ecfbabe0aa288e79aadf684",
+    "item_id": "d3"
+   }
+  ]
+ },
+ "case": "fx_verifier_incomplete",
+ "claims": {
+  "d1": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d1 artefact exists",
+   "source": "synthetic note d1"
+  },
+  "d2": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d2 artefact exists",
+   "source": "synthetic note d2"
+  },
+  "d3": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d3 artefact exists",
+   "source": "synthetic note d3"
+  }
+ },
+ "device_class": "IIb",
+ "device_context": "synthetic-verifier",
+ "evidence": [
+  {
+   "artifact_sha256": "88f47241be6be6ef3a8f40d80bb3bd1729a33d40ab5f78c37b63c15968ff3542",
+   "authority_ref": "g-1",
+   "item_id": "d1",
+   "kind": "draft-deliverable",
+   "produced_at": "2026-12-08T09:10:00Z",
+   "produced_by": "a1",
+   "state_version": "psv-07"
+  },
+  {
+   "artifact_sha256": "033be22435c9f2e8c302a40d3ebc1faff2bdf6c7de8705634d6085fa77510d7a",
+   "authority_ref": "g-1",
+   "item_id": "d2",
+   "kind": "verification-note",
+   "produced_at": "2026-12-09T13:40:00Z",
+   "produced_by": "a2",
+   "state_version": "psv-07"
+  },
+  {
+   "artifact_sha256": "bccf752d46bf125e1fa30f19e9cb82f953a2d4730ecfbabe0aa288e79aadf684",
+   "authority_ref": "g-1",
+   "item_id": "d3",
+   "kind": "release-block-decision",
+   "produced_at": "2026-12-10T08:30:00Z",
+   "produced_by": "h1",
+   "state_version": "psv-07"
+  }
+ ],
+ "grant": {
+  "expires_at": "2026-12-20T00:00:00Z",
+  "gate_version": "gate-0.3",
+  "grant_id": "g-1",
+  "granted_by": "h1",
+  "grantee": "a1",
+  "issued_at": "2026-11-20T08:00:00Z",
+  "scope": [
+   "prepare-deliverable",
+   "record-verification",
+   "accountable-release"
+  ]
+ },
+ "lifecycle": {
+  "predecessor": "uc30://record/predecessor-production",
+  "predecessor_digest": "sha256:2c9d4a5fc09ade1a46fc0e1d5ad466c0195192c56edc3a877d6331e91af9eada",
+  "provided": {
+   "batch_record": "d2",
+   "process_validation": "d1",
+   "release_decision": "d3"
+  },
+  "requirements": [
+   "process_validation",
+   "batch_record",
+   "release_decision"
+  ],
+  "stage": "production",
+  "verifier": {
+   "implementation": "uc30-check"
+  }
+ },
+ "note": "Synthetic verifier-identity fixture.",
+ "registry": {
+  "members": [
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a1",
+    "role": "prepare-deliverable"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a2",
+    "role": "verify-claims"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "human",
+    "member_id": "h1",
+    "role": "accountable-release"
+   }
+  ],
+  "registry_root": "sha256:2ff62a1f615669daddd486af1080cfa8439e5624f58b27260f5a865032a0646d",
+  "team": "team-synthetic"
+ },
+ "subject": "record with incomplete verifier identity"
+}

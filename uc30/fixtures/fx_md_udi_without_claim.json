@@ -1,0 +1,103 @@
+{
+ "case": "fx_md_udi_without_claim",
+ "device_context": "infusion-pump / IP-400",
+ "subject": "UDI-DI entry added without a written claim or source",
+ "batch": {
+  "batch_id": "b-fx_md_udi_without_claim",
+  "committed_at": "2026-11-26T09:00:00Z",
+  "leaves": [
+   {
+    "artifact_sha256": "6cd80a687d71dd4cb6af1a9170ecc5e5e5ba73f1d742f46f7ff165ef56272c37",
+    "item_id": "d1"
+   },
+   {
+    "artifact_sha256": "8eacbd6fa170e18a476cc8775fbfa57619bbe756423689aa7b9f2a61cfd7e02c",
+    "item_id": "d2"
+   },
+   {
+    "artifact_sha256": "8a1f86ed2f75ae609a9876d3abf0be25843d4111232b88236df3b0fc7385835d",
+    "item_id": "d3"
+   }
+  ]
+ },
+ "claims": {
+  "d1": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the artefact exists as produced under grant g-1",
+   "source": "synthetic note d1"
+  },
+  "d3": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the artefact exists as produced under grant g-1",
+   "source": "synthetic note d3"
+  }
+ },
+ "evidence": [
+  {
+   "artifact_sha256": "6cd80a687d71dd4cb6af1a9170ecc5e5e5ba73f1d742f46f7ff165ef56272c37",
+   "authority_ref": "g-1",
+   "item_id": "d1",
+   "kind": "draft-deliverable",
+   "produced_at": "2026-11-24T09:10:00Z",
+   "produced_by": "a1",
+   "state_version": "psv-07"
+  },
+  {
+   "artifact_sha256": "8eacbd6fa170e18a476cc8775fbfa57619bbe756423689aa7b9f2a61cfd7e02c",
+   "authority_ref": "g-1",
+   "item_id": "d2",
+   "kind": "verification-note",
+   "produced_at": "2026-11-25T13:40:00Z",
+   "produced_by": "a2",
+   "state_version": "psv-07"
+  },
+  {
+   "artifact_sha256": "8a1f86ed2f75ae609a9876d3abf0be25843d4111232b88236df3b0fc7385835d",
+   "authority_ref": "g-1",
+   "item_id": "d3",
+   "kind": "release-block-decision",
+   "produced_at": "2026-11-26T08:30:00Z",
+   "produced_by": "h1",
+   "state_version": "psv-07"
+  }
+ ],
+ "grant": {
+  "expires_at": "2026-12-05T00:00:00Z",
+  "gate_version": "gate-0.3",
+  "grant_id": "g-1",
+  "granted_by": "h1",
+  "grantee": "a1",
+  "issued_at": "2026-11-20T08:00:00Z",
+  "scope": [
+   "prepare-deliverable",
+   "record-verification",
+   "accountable-release"
+  ]
+ },
+ "registry": {
+  "members": [
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a1",
+    "role": "prepare-deliverable"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a2",
+    "role": "verify-claims"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "human",
+    "member_id": "h1",
+    "role": "accountable-release"
+   }
+  ],
+  "registry_root": "sha256:2ff62a1f615669daddd486af1080cfa8439e5624f58b27260f5a865032a0646d",
+  "team": "team-synthetic"
+ },
+ "note": "Synthetic fixture for use case 30. No production data, no customer data, no real device. Device, organisation and person names are placeholders; digests are computed over placeholder text.",
+ "device_class": "IIb"
+}

@@ -1,0 +1,108 @@
+{
+ "case": "fx_md_sterilization_subcontractor",
+ "device_context": "sterile-syringe / L-2026-014",
+ "subject": "sterilization record produced by a subcontractor not on the roster",
+ "batch": {
+  "batch_id": "b-fx_md_sterilization_subcontractor",
+  "committed_at": "2026-11-26T09:00:00Z",
+  "leaves": [
+   {
+    "artifact_sha256": "3ba548ec67ecb57c4a9d392e1c5c0f6a5caedc4c75c83ef45d7bf36bdd0ee866",
+    "item_id": "d1"
+   },
+   {
+    "artifact_sha256": "36633898a613b4d3b3b90eeca81267cb780be44870a692a6deaa221785985ba2",
+    "item_id": "d2"
+   },
+   {
+    "artifact_sha256": "530b859cad3c2e383b25919479edd493a7442cd2430a87f50c4b23c0dbe22e7c",
+    "item_id": "d3"
+   }
+  ]
+ },
+ "claims": {
+  "d1": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the artefact exists as produced under grant g-1",
+   "source": "synthetic note d1"
+  },
+  "d2": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the artefact exists as produced under grant g-1",
+   "source": "synthetic note d2"
+  },
+  "d3": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the artefact exists as produced under grant g-1",
+   "source": "synthetic note d3"
+  }
+ },
+ "evidence": [
+  {
+   "artifact_sha256": "3ba548ec67ecb57c4a9d392e1c5c0f6a5caedc4c75c83ef45d7bf36bdd0ee866",
+   "authority_ref": "g-1",
+   "item_id": "d1",
+   "kind": "draft-deliverable",
+   "produced_at": "2026-11-24T09:10:00Z",
+   "produced_by": "a1",
+   "state_version": "psv-07"
+  },
+  {
+   "artifact_sha256": "36633898a613b4d3b3b90eeca81267cb780be44870a692a6deaa221785985ba2",
+   "authority_ref": "g-1",
+   "item_id": "d2",
+   "kind": "verification-note",
+   "produced_at": "2026-11-25T13:40:00Z",
+   "produced_by": "sub-9",
+   "state_version": "psv-07"
+  },
+  {
+   "artifact_sha256": "530b859cad3c2e383b25919479edd493a7442cd2430a87f50c4b23c0dbe22e7c",
+   "authority_ref": "g-1",
+   "item_id": "d3",
+   "kind": "release-block-decision",
+   "produced_at": "2026-11-26T08:30:00Z",
+   "produced_by": "h1",
+   "state_version": "psv-07"
+  }
+ ],
+ "grant": {
+  "expires_at": "2026-12-05T00:00:00Z",
+  "gate_version": "gate-0.3",
+  "grant_id": "g-1",
+  "granted_by": "h1",
+  "grantee": "a1",
+  "issued_at": "2026-11-20T08:00:00Z",
+  "scope": [
+   "prepare-deliverable",
+   "record-verification",
+   "accountable-release"
+  ]
+ },
+ "registry": {
+  "members": [
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a1",
+    "role": "prepare-deliverable"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a2",
+    "role": "verify-claims"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "human",
+    "member_id": "h1",
+    "role": "accountable-release"
+   }
+  ],
+  "registry_root": "sha256:2ff62a1f615669daddd486af1080cfa8439e5624f58b27260f5a865032a0646d",
+  "team": "team-synthetic"
+ },
+ "note": "Synthetic fixture for use case 30. No production data, no customer data, no real device. Device, organisation and person names are placeholders; digests are computed over placeholder text.",
+ "device_class": "IIa"
+}

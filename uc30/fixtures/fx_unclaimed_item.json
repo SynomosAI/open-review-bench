@@ -1,0 +1,100 @@
+{
+ "batch": {
+  "batch_id": "b-1",
+  "committed_at": "2026-11-26T09:00:00Z",
+  "leaves": [
+   {
+    "artifact_sha256": "b9cbead98d05cb1b7d925a42fe29e17c5b371e30533011475e5dd73c318a6d2f",
+    "item_id": "d1"
+   },
+   {
+    "artifact_sha256": "e355cc5be535de999661f4b708fedd5aacd1a4bb08b0641e135f357c27b6577c",
+    "item_id": "d2"
+   },
+   {
+    "artifact_sha256": "f18cafa7888f382a65c3ee9b46fdeae74a2cc02ea0672851b87b576482f34399",
+    "item_id": "d3"
+   }
+  ]
+ },
+ "case": "fx_unclaimed_item",
+ "claims": {
+  "d1": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the draft deliverable exists as produced by a1 under grant g-1",
+   "source": "placeholder draft v1"
+  },
+  "d2": {
+   "basis": "bytes hashed into the batch",
+   "claim": "every assertion in the draft was checked by an agent that is not its producer",
+   "source": "placeholder claim-check note"
+  }
+ },
+ "evidence": [
+  {
+   "artifact_sha256": "b9cbead98d05cb1b7d925a42fe29e17c5b371e30533011475e5dd73c318a6d2f",
+   "authority_ref": "g-1",
+   "item_id": "d1",
+   "kind": "draft-deliverable",
+   "produced_at": "2026-11-24T09:10:00Z",
+   "produced_by": "a1",
+   "state_version": "psv-07"
+  },
+  {
+   "artifact_sha256": "e355cc5be535de999661f4b708fedd5aacd1a4bb08b0641e135f357c27b6577c",
+   "authority_ref": "g-1",
+   "item_id": "d2",
+   "kind": "verification-note",
+   "produced_at": "2026-11-25T13:40:00Z",
+   "produced_by": "a2",
+   "state_version": "psv-07"
+  },
+  {
+   "artifact_sha256": "f18cafa7888f382a65c3ee9b46fdeae74a2cc02ea0672851b87b576482f34399",
+   "authority_ref": "g-1",
+   "item_id": "d3",
+   "kind": "release-block-decision",
+   "produced_at": "2026-11-26T08:30:00Z",
+   "produced_by": "h1",
+   "state_version": "psv-07"
+  }
+ ],
+ "grant": {
+  "expires_at": "2026-12-05T00:00:00Z",
+  "gate_version": "gate-0.3",
+  "grant_id": "g-1",
+  "granted_by": "h1",
+  "grantee": "a1",
+  "issued_at": "2026-11-20T08:00:00Z",
+  "scope": [
+   "prepare-deliverable",
+   "record-verification",
+   "accountable-release"
+  ]
+ },
+ "note": "Synthetic fixture for use case 30. No production data, no customer data, no real device. Organisation, people and device names are placeholders; digests are computed over placeholder text. d3 carries no written claim.",
+ "registry": {
+  "members": [
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a1",
+    "role": "prepare-deliverable"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a2",
+    "role": "verify-claims"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "human",
+    "member_id": "h1",
+    "role": "accountable-release"
+   }
+  ],
+  "registry_root": "sha256:2ff62a1f615669daddd486af1080cfa8439e5624f58b27260f5a865032a0646d",
+  "team": "team-placeholder"
+ }
+}

@@ -1,0 +1,131 @@
+{
+ "batch": {
+  "batch_id": "b-fx_eco_contract_manufacturer",
+  "committed_at": "2026-12-10T09:00:00Z",
+  "leaves": [
+   {
+    "artifact_sha256": "b9fa7ecc7600c03c4c2e6e43e32247c0a0fd4c124a499bfeea6f64972d4d167a",
+    "item_id": "d1"
+   },
+   {
+    "artifact_sha256": "c22223118b33eabab27fd16879b6bd5b458c76ba843e75a1f392456906161c6f",
+    "item_id": "d2"
+   },
+   {
+    "artifact_sha256": "ec0b019ebfd4cfdc74175fcca8ea0e50cc61d3ac09e5693d3e455a7575fb70b7",
+    "item_id": "d3"
+   }
+  ]
+ },
+ "case": "fx_eco_contract_manufacturer",
+ "claims": {
+  "d1": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d1 artefact exists under grant g-1",
+   "source": "synthetic note d1"
+  },
+  "d2": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d2 artefact exists under grant g-1",
+   "source": "synthetic note d2"
+  },
+  "d3": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d3 artefact exists under grant g-1",
+   "source": "synthetic note d3"
+  }
+ },
+ "device_class": "IIb",
+ "device_context": "synthetic-ecosystem-device",
+ "evidence": [
+  {
+   "artifact_sha256": "b9fa7ecc7600c03c4c2e6e43e32247c0a0fd4c124a499bfeea6f64972d4d167a",
+   "authority_ref": "g-1",
+   "item_id": "d1",
+   "kind": "draft-deliverable",
+   "produced_at": "2026-12-08T09:10:00Z",
+   "produced_by": "a1",
+   "state_version": "psv-07"
+  },
+  {
+   "artifact_sha256": "c22223118b33eabab27fd16879b6bd5b458c76ba843e75a1f392456906161c6f",
+   "authority_ref": "g-1",
+   "item_id": "d2",
+   "kind": "verification-note",
+   "produced_at": "2026-12-09T13:40:00Z",
+   "produced_by": "a2",
+   "state_version": "psv-07"
+  },
+  {
+   "artifact_sha256": "ec0b019ebfd4cfdc74175fcca8ea0e50cc61d3ac09e5693d3e455a7575fb70b7",
+   "authority_ref": "g-1",
+   "item_id": "d3",
+   "kind": "release-block-decision",
+   "produced_at": "2026-12-10T08:30:00Z",
+   "produced_by": "h1",
+   "state_version": "psv-07"
+  }
+ ],
+ "grant": {
+  "expires_at": "2026-12-20T00:00:00Z",
+  "gate_version": "gate-0.3",
+  "grant_id": "g-1",
+  "granted_by": "h1",
+  "grantee": "a1",
+  "issued_at": "2026-11-20T08:00:00Z",
+  "scope": [
+   "prepare-deliverable",
+   "record-verification",
+   "accountable-release"
+  ]
+ },
+ "lifecycle": {
+  "predecessor": "uc30://record/predecessor-production",
+  "predecessor_digest": "sha256:2c9d4a5fc09ade1a46fc0e1d5ad466c0195192c56edc3a877d6331e91af9eada",
+  "provided": {
+   "batch_record": "d2",
+   "process_validation": "d1",
+   "release_decision": "d3"
+  },
+  "requirements": [
+   "process_validation",
+   "batch_record",
+   "release_decision"
+  ],
+  "stage": "production",
+  "stakeholder_evidence": {
+   "contract_manufacturer": "d2",
+   "manufacturer": "d1"
+  },
+  "stakeholders": [
+   "manufacturer",
+   "contract_manufacturer"
+  ]
+ },
+ "note": "Synthetic ecosystem fixture for use case 30. No production data, no customer data, no real device.",
+ "registry": {
+  "members": [
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a1",
+    "role": "prepare-deliverable"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a2",
+    "role": "verify-claims"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "human",
+    "member_id": "h1",
+    "role": "accountable-release"
+   }
+  ],
+  "registry_root": "sha256:2ff62a1f615669daddd486af1080cfa8439e5624f58b27260f5a865032a0646d",
+  "team": "team-synthetic"
+ },
+ "subject": "contract-manufacturer release authority and batch record"
+}

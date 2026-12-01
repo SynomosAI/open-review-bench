@@ -1,0 +1,131 @@
+{
+ "batch": {
+  "batch_id": "b-fx_cross_border_patient",
+  "committed_at": "2026-12-10T09:00:00Z",
+  "leaves": [
+   {
+    "artifact_sha256": "4779089646b30d2523b02a9272562e33d620203fc18379ed933b47ab481d5737",
+    "item_id": "d1"
+   },
+   {
+    "artifact_sha256": "619f9f4269704712f2dcd61c0e1879be666400e9e128b15143a9ce763a01c62d",
+    "item_id": "d2"
+   },
+   {
+    "artifact_sha256": "d668022ecf5fd2d4411992b89fd6d7fb29acf51293fb9c79318c553968d237b5",
+    "item_id": "d3"
+   }
+  ]
+ },
+ "case": "fx_cross_border_patient",
+ "claims": {
+  "d1": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d1 artefact exists",
+   "source": "synthetic note d1"
+  },
+  "d2": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d2 artefact exists",
+   "source": "synthetic note d2"
+  },
+  "d3": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d3 artefact exists",
+   "source": "synthetic note d3"
+  }
+ },
+ "device_class": "IIb",
+ "device_context": "synthetic-multi-jurisdiction",
+ "evidence": [
+  {
+   "artifact_sha256": "4779089646b30d2523b02a9272562e33d620203fc18379ed933b47ab481d5737",
+   "authority_ref": "g-1",
+   "item_id": "d1",
+   "kind": "draft-deliverable",
+   "produced_at": "2026-12-08T09:10:00Z",
+   "produced_by": "a1",
+   "state_version": "psv-07"
+  },
+  {
+   "artifact_sha256": "619f9f4269704712f2dcd61c0e1879be666400e9e128b15143a9ce763a01c62d",
+   "authority_ref": "g-1",
+   "item_id": "d2",
+   "kind": "verification-note",
+   "produced_at": "2026-12-09T13:40:00Z",
+   "produced_by": "a2",
+   "state_version": "psv-07"
+  },
+  {
+   "artifact_sha256": "d668022ecf5fd2d4411992b89fd6d7fb29acf51293fb9c79318c553968d237b5",
+   "authority_ref": "g-1",
+   "item_id": "d3",
+   "kind": "release-block-decision",
+   "produced_at": "2026-12-10T08:30:00Z",
+   "produced_by": "h1",
+   "state_version": "psv-07"
+  }
+ ],
+ "grant": {
+  "expires_at": "2026-12-20T00:00:00Z",
+  "gate_version": "gate-0.3",
+  "grant_id": "g-1",
+  "granted_by": "h1",
+  "grantee": "a1",
+  "issued_at": "2026-11-20T08:00:00Z",
+  "scope": [
+   "prepare-deliverable",
+   "record-verification",
+   "accountable-release"
+  ]
+ },
+ "lifecycle": {
+  "jurisdiction_evidence": {
+   "CN": "d2",
+   "EU": "d1"
+  },
+  "jurisdictions": [
+   "EU",
+   "CN"
+  ],
+  "predecessor": "uc30://record/predecessor-clinical",
+  "predecessor_digest": "sha256:16789d4e1f7c567e683a024edc53a881fc4021dbc675b81cac4338fee99c1c25",
+  "provided": {
+   "clinical_evaluation": "d1",
+   "pmcf_plan": "d2",
+   "pmcf_report": "d3"
+  },
+  "requirements": [
+   "clinical_evaluation",
+   "pmcf_plan",
+   "pmcf_report"
+  ],
+  "stage": "clinical"
+ },
+ "note": "Synthetic multi-jurisdiction fixture.",
+ "registry": {
+  "members": [
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a1",
+    "role": "prepare-deliverable"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a2",
+    "role": "verify-claims"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "human",
+    "member_id": "h1",
+    "role": "accountable-release"
+   }
+  ],
+  "registry_root": "sha256:2ff62a1f615669daddd486af1080cfa8439e5624f58b27260f5a865032a0646d",
+  "team": "team-synthetic"
+ },
+ "subject": "cross-border patient data and consent"
+}
