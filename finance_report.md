@@ -26,3 +26,9 @@ Run on the fixed list below. `match = no` means the bench and I disagreed about 
 | gap | 6 |
 | human | 7 |
 | subject | 1 |
+
+## What this does not prove
+
+- that any bank would write these sentences, or that fourteen is a sample of anything;
+- that a statement landing on a card is a statement we can settle; landing on a card means we name the hole;
+- that the `expected` column is right: it is one person's judgement, written before the run.
