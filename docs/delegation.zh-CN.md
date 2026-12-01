@@ -59,7 +59,7 @@ python delegation/chain_check.py --file 你的链.json
 | 通配（`*`） | 只因为 `*` 不在父集合里才被抓到 | 写成 `all` 的通配、或“默认继承父域”，没有建模 |
 | `budget` | `{currency, ceiling}`：上限升高、在声明了上限的父跳下缺失、或换币种，都出 `budget_widens` | 不做按工具分配、不看百分比、不换算币种 |
 | `expires` | 与自有链相同的 `expires_widens` | 续期、撤销、时钟偏差都不建模 |
-| `max_depth` | `depth_exceeded` | 只数跳，不数别的 |
+| `max_depth` | `depth_exceeded`；上限写成 `2` 或 `"2"` 都接受，因为从 YAML 或表单里抄来的数字常常是文本 | 只数跳，不数别的 |
 
 `delegation/aip-example.json` 里有三条这样的链：`aip-clean`（工具与域都收窄、到期变短、同一币种内上限从 25000 降到 0）、`aip-domain-wildcard`（工具收窄，但第二跳把具体域换成 `*`）、`aip-budget-widened`（其余都在收窄，只有钱从 25000 涨到 40000）。
 
