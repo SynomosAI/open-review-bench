@@ -1,0 +1,209 @@
+#!/usr/bin/env python3
+"""Whole-platform acceptance run: every station, one report.
+
+Not a unit test. It walks the chain the way a stranger would, in order, and
+records what actually happened - including the stations that break.
+
+    python acceptance.py            # run all stations, write acceptance_report.{json,md}
+    python acceptance.py --quick    # skip the two slow ones (dossier rebuild)
+"""
+import argparse
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PY = sys.executable
+results = []
+
+
+def run(cmd, cwd=None, timeout=180, env=None):
+    t0 = time.time()
+    p = subprocess.run(cmd, cwd=cwd or HERE, capture_output=True, text=True,
+                       timeout=timeout, env=env)
+    return {"rc": p.returncode, "out": (p.stdout or "")[-1200:], "err": (p.stderr or "")[-600:],
+            "sec": round(time.time() - t0, 1)}
+
+
+def station(name, fn):
+    try:
+        ok, detail, extra = fn()
+    except Exception as e:
+        ok, detail, extra = False, "%s: %s" % (type(e).__name__, e), {}
+    results.append({"station": name, "ok": ok, "detail": detail, "extra": extra})
+    print(("PASS " if ok else "FAIL ") + name + " - " + detail)
+    return ok
+
+
+# --- stations ---------------------------------------------------------------
+
+def s_env():
+    r = run([PY, "-c", "import sys,cryptography;print(sys.version.split()[0], cryptography.__version__)"])
+    parts = r["out"].split()
+    ok = r["rc"] == 0 and len(parts) >= 2
+    return ok, "python %s, cryptography %s" % (parts[0], parts[1]) if ok else r["err"][:120], {}
+
+
+def s_probe():
+    r = run([PY, "probe.py", "--selftest"])
+    j = json.loads(r["out"])
+    ok = j["ok"] and len(j["checks"]) == 9
+    return ok, "%d checks" % len(j["checks"]), {"checks": j["checks"]}
+
+
+def s_probe_shapes():
+    outs = {}
+    for kind, text in (("GAP", "the stage_evidence field is never checked"),
+                       ("SUBJECT", "骨架:核心不变量"),
+                       ("HUMAN", "something nobody has heard of zzz qqq"),
+                       ("EMPTY", " ")):
+        d = os.path.join(HERE, "_acc", kind)
+        r = run([PY, "probe.py", "--text", text, "--out", d])
+        first = open(os.path.join(d, "reply.md"), encoding="utf-8").readline().strip()
+        outs[kind] = first
+        if "`%s`" % kind not in first:
+            return False, "%s produced %r" % (kind, first[:60]), outs
+    return True, "4/4 shapes render with their own header", outs
+
+
+def s_seats():
+    r = run([PY, "seat_voice.py", "--selftest"])
+    j = json.loads(r["out"])
+    ok = j["ok"] and j.get("items") == 7
+    return ok, "%s checks, %s items" % (len(j["checks"]), j.get("items")), {}
+
+
+def s_seats_build():
+    out = os.path.join(HERE, "_acc", "nine")
+    r = run([PY, "seat_voice.py", "--ambassadors", "ambassadors.json",
+             "--records", "records/all.jsonl", "--core-lock", "remote-pins.json",
+             "--base-dir", "_remote", "--out", out])
+    ok = r["rc"] == 0 and os.path.exists(os.path.join(out, "汇总表.md"))
+    voices = len([f for f in os.listdir(out) if f.startswith("voice_")]) if os.path.isdir(out) else 0
+    return ok, "table built, %d voice files (rc=%d)" % (voices, r["rc"]), {"rc": r["rc"], "err": r["err"][:300]}
+
+
+def s_gaps():
+    r = run([PY, os.path.join("gap-cards", "gap_cards.py"), "--selftest"])
+    j = json.loads(r["out"])
+    c = j["counts"]
+    ok = j["ok"] and c["covered"] == 2 and c["analogous"] == 9 and c["undecidable"] == 8
+    return ok, "19 cards, %d/%d/%d" % (c["covered"], c["analogous"], c["undecidable"]), {"checks": j["checks"]}
+
+
+def s_dossier_chain():
+    """Rebuild core and ops, then prove a tampered record is refused."""
+    outs = {}
+    for name, subj in (("core", "骨架:核心不变量"), ("ops", "运转:CI")):
+        d = os.path.join(HERE, "_acc", "dossier_" + name)
+        r = run([PY, os.path.join("dossier", "approval_dossier.py"),
+                 "--records", os.path.join("records", "all.jsonl"),
+                 "--subject", subj, "--out", d])
+        outs[name] = {"rc": r["rc"], "err": r["err"][:200]}
+        if r["rc"] != 0:
+            return False, "%s rebuild rc=%d" % (name, r["rc"]), outs
+    # tamper: copy records, change one byte, expect non-zero
+    tmp = os.path.join(HERE, "_acc", "tamper.jsonl")
+    os.makedirs(os.path.dirname(tmp), exist_ok=True)
+    lines = open(os.path.join(HERE, "records", "all.jsonl"), encoding="utf-8").read().splitlines()
+    lines[0] = lines[0].replace("a", "b", 1)
+    open(tmp, "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    r = run([PY, os.path.join("dossier", "approval_dossier.py"), "--records", tmp,
+             "--subject", "骨架:核心不变量", "--out", os.path.join(HERE, "_acc", "tamper_out")])
+    refused = r["rc"] != 0
+    outs["tamper"] = {"rc": r["rc"], "out": r["out"][-200:]}
+    return refused, "core+ops rebuilt; tampered record %s" % ("refused" if refused else "ACCEPTED (bad)"), outs
+
+
+def s_sign():
+    r = run([PY, "human_sign.py", "--selftest"], timeout=240)
+    j = json.loads(r["out"].split("{", 1)[1].join(["{", ""]) if False else r["out"][r["out"].index("{"):])
+    ok = j["ok"] and len(j["checks"]) == 4
+    return ok, "%d checks incl. refusal path" % len(j["checks"]), {"checks": j["checks"]}
+
+
+def s_records():
+    p = os.path.join(HERE, "records", "all.jsonl")
+    rows = [json.loads(l) for l in open(p, encoding="utf-8") if l.strip()]
+    prevs = [r.get("prev") for r in rows]
+    ok = len(rows) == 6 and sum(1 for x in prevs if x) == 5  # row 1 is the genesis, it has no prev
+    return ok, "%d records, genesis + 5 chained" % len(rows), {"subjects": sorted({r.get("subject") for r in rows})}
+
+
+def s_uc30():
+    src = os.path.join(HERE, "uc30")
+    r = run([PY, "check_uc30.py", "--self-test"], cwd=src)
+    ok_self = "52/52 as expected" in r["out"]
+    r2 = run([PY, "check_uc30.py", "--stable-check"], cwd=src)
+    ok_stable = json.loads(r2["out"])["ok"] if r2["rc"] == 0 else False
+    r3 = run([PY, "check_uc30.py", "--report"], cwd=src)
+    rep = json.load(open(os.path.join(src, "uc30_report.json"), encoding="utf-8"))
+    n = len(rep["records"])
+    digest = rep["digest_stable"]
+    return ok_self and ok_stable, "%d fixtures, digest_stable %s" % (n, digest[:16]), {"digest": digest}
+
+
+def s_links():
+    r = run([PY, "linkcheck.py"])
+    return r["rc"] == 0, r["out"].strip().splitlines()[-3].strip() if r["rc"] == 0 else r["out"][:200], {}
+
+
+def s_pins():
+    pins = json.load(open(os.path.join(HERE, "remote-pins.json"), encoding="utf-8"))
+    base = os.path.join(HERE, "_remote")
+    checked, bad = 0, []
+    for name, want in pins["locked"].items():
+        p = os.path.join(base, name)
+        if not os.path.exists(p):
+            bad.append(name + " missing")
+            continue
+        got = hashlib.sha256(open(p, "rb").read()).hexdigest()
+        checked += 1
+        if isinstance(want, str) and ("sha256:" + got) != want:
+            bad.append(name + " differs")
+    return (not bad), "%d public texts checked, %d problems" % (checked, len(bad)), {"bad": bad}
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--quick", action="store_true")
+    ap.add_argument("--ci", action="store_true", help="skip stations that need local-only inputs (_remote)")
+    a = ap.parse_args(argv)
+
+    station("environment", s_env)
+    station("probe self-test", s_probe)
+    station("probe four shapes", s_probe_shapes)
+    station("seats self-test", s_seats)
+    station("seats table build", s_seats_build)
+    station("gap cards", s_gaps)
+    if not a.quick:
+        station("dossier rebuild + tamper refusal", s_dossier_chain)
+    station("signing self-test", s_sign)
+    station("records chain", s_records)
+    station("uc30 fixtures", s_uc30)
+    station("page links", s_links)
+    if not a.ci:
+        station("pinned theory texts", s_pins)
+
+    ok = sum(1 for r in results if r["ok"])
+    out = {"at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+           "stations": results, "passed": ok, "total": len(results)}
+    json.dump(out, open(os.path.join(HERE, "acceptance_report.json"), "w", encoding="utf-8"),
+              ensure_ascii=False, indent=1)
+    lines = ["# Acceptance run %s" % out["at"], "",
+             "| # | station | result | detail |", "|---|---|---|---|"]
+    for i, r in enumerate(results, 1):
+        lines.append("| %d | %s | %s | %s |" % (i, r["station"], "PASS" if r["ok"] else "**FAIL**",
+                                                r["detail"].replace("|", "/")))
+    lines += ["", "%d of %d stations passed." % (ok, len(results))]
+    open(os.path.join(HERE, "acceptance_report.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    print("\n%d/%d stations passed -> acceptance_report.md" % (ok, len(results)))
+    return 0 if ok == len(results) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
