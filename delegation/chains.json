@@ -1,0 +1,114 @@
+{
+  "note": "Four chains, recorded by us, each stating what the record alone forces us to find. 'expect' is not a wish: chain_check.py --check recomputes it and fails if the two disagree.",
+  "what_these_are_not": [
+    "not a claim that any of these delegations is lawful",
+    "not a record of a real enterprise deployment - all subjects are made up",
+    "not a judgement of identity: agent:a is a label, not an authenticated party"
+  ],
+  "chains": [
+    {
+      "id": "two-hop-clean",
+      "story": "An organisation delegates a read-and-pay scope to an agent; that agent narrows it to read and delegates to a tool.",
+      "expect": [],
+      "hops": [
+        {
+          "id": "h1",
+          "delegator": "org:acme-procurement",
+          "delegate": "agent:buyer-1",
+          "scope": ["read", "pay"],
+          "authority": "urn:example:policy:procurement-2026",
+          "evidence": "policy clause 4.2 (outside this record)"
+        },
+        {
+          "id": "h2",
+          "delegator": "agent:buyer-1",
+          "delegate": "agent:tool-quote",
+          "scope": ["read"],
+          "authority": "h1",
+          "follows": "h1",
+          "evidence": "h1"
+        }
+      ]
+    },
+    {
+      "id": "three-hop-widened",
+      "story": "The second hop hands on more scope than it was given: the classic over-delegation.",
+      "expect": ["scope_widens"],
+      "hops": [
+        {
+          "id": "h1",
+          "delegator": "org:acme-finance",
+          "delegate": "agent:ledger-bot",
+          "scope": ["read"],
+          "authority": "urn:example:policy:finance-2026",
+          "evidence": "policy clause 7.1"
+        },
+        {
+          "id": "h2",
+          "delegator": "agent:ledger-bot",
+          "delegate": "agent:report-writer",
+          "scope": ["read", "write"],
+          "authority": "h1",
+          "follows": "h1",
+          "evidence": "h1"
+        },
+        {
+          "id": "h3",
+          "delegator": "agent:report-writer",
+          "delegate": "agent:tool-publish",
+          "scope": ["read"],
+          "authority": "h2",
+          "follows": "h2",
+          "evidence": "h2"
+        }
+      ]
+    },
+    {
+      "id": "missing-delegator",
+      "story": "A hop that does not say who delegated to it: unaccountable by construction.",
+      "expect": ["delegator_not_declared"],
+      "hops": [
+        {
+          "id": "h1",
+          "delegator": "org:acme-clinic",
+          "delegate": "agent:triage",
+          "scope": ["read"],
+          "authority": "urn:example:policy:clinic-2026",
+          "evidence": "policy clause 2.4"
+        },
+        {
+          "id": "h2",
+          "delegate": "agent:tool-summary",
+          "scope": ["read"],
+          "authority": "h1",
+          "follows": "h1",
+          "evidence": "h1"
+        }
+      ]
+    },
+    {
+      "id": "dangling-authority",
+      "story": "A hop whose evidence points at an authorisation that is not in the record.",
+      "expect": ["authority_not_resolvable"],
+      "hops": [
+        {
+          "id": "h1",
+          "delegator": "org:acme-logistics",
+          "delegate": "agent:router",
+          "scope": ["read", "route"],
+          "authority": "urn:example:policy:logistics-2026",
+          "evidence": "policy clause 5.3"
+        },
+        {
+          "id": "h2",
+          "delegator": "agent:router",
+          "delegate": "agent:tool-book",
+          "scope": ["read"],
+          "authority": "h-approval-not-in-record",
+          "follows": "h1",
+          "evidence": "an approval nobody can point at"
+        }
+      ]
+    }
+  ]
+}
