@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""Gap cards: one card per UC30 field the bench cannot decide, written so someone else can close it.
+
+A gap card is not a defect report against UC30. It is our own admission plus a route:
+  - what the field asks for, in our own words;
+  - why we cannot decide it (no equivalent stage / needs a party we do not have);
+  - who could decide it;
+  - the exact command to rerun once they do.
+
+Source of the 19-field list: uc30/check_uc30.py SEQ (lines 23-26), read 2026-12-01.
+Status values come from our own coverage judgement; they are not UC30's verdicts.
+"""
+import argparse
+import json
+import os
+import sys
+
+F = "out_of_scope"; A = "analogous"; C = "covered"
+
+CARDS = [
+    ("registry_root", A, "S5 台账根", "同构：我们有 subject 级哈希根，但签名主体是操作者而非注册机构", "任何有注册机构权限的评审人"),
+    ("duplicate_item", F, "无对应", "UC30 要判同一事项被重复入账；我们的台账按 subject 分组，不做去重判定", "台账所有者"),
+    ("inclusion", A, "S13 纳入判定", "同构：纳入范围由人写，我们不判该成员是否该被纳入", "评审人"),
+    ("claim", F, "无对应", "UC30 判声明本身是否越界；我们只记录声明，判越界需领域专家", "领域专家 / 合规"),
+    ("state_version", A, "S3 状态版本", "同构：状态版本可比对，但我们不定义版本推进规则", "协议所有者"),
+    ("grantee_enrolled", A, "S2 主体在册", "同构：主体在册可查，授权对象是否在册需注册机构判", "注册机构"),
+    ("scope_present", C, "S2 scope 字段", "我们要求 scope 必填；此处不是缺口", "—"),
+    ("grant_current", A, "S19 时效", "同构：能查到期时间，但『当前』的判定时区/宽限由协议定", "协议所有者"),
+    ("producer_enrolled", A, "S2 生产者在册", "同构同上，授权生产者是否在册需注册机构判", "注册机构"),
+    ("authority_ref", F, "无对应", "UC30 要求指到具体授权条款；我们没有条款库", "标准起草组"),
+    ("scope_covers_act", F, "无对应", "判『此行为是否落在该 scope 内』属语义判断，机器只能列判不了", "协议作者 / 评审人"),
+    ("order", F, "无对应", "UC30 判事件顺序是否合法；我们按到达时间排序，不判合法性", "流程所有者"),
+    ("stage_declared", C, "S17 阶段声明", "我们有阶段字段并可校验存在性", "—"),
+    ("stage_evidence", F, "无对应", "每个阶段该带什么证据，需要行业阶段清单；我们只有样例", "行业专家（医疗域）"),
+    ("stage_trace", A, "S17 阶段追溯", "同构：能串起阶段记录，但不能判阶段是否真的做完", "评审人"),
+    ("stakeholder_evidence", F, "无对应", "利益相关方证据没有来源就无从判", "第三方见证人"),
+    ("jurisdiction_evidence", F, "无对应", "法域证据需法律判断", "法律顾问"),
+    ("passport_subject", A, "S2 主体护照", "同构：主体标识可查，护照归属规则未定义", "护照签发人"),
+    ("verifier_declared", A, "S10 判器声明", "同构：判器版本可声明，但外部判器是否符合规范需外部认定", "外部评审 / 认可机构"),
+]
+
+
+def build(outdir):
+    rows = []
+    for i, (field, status, ours, why, who) in enumerate(CARDS, 1):
+        rows.append({
+            "card": "GAP-%02d" % i, "field": field, "status": status, "our_equivalent": ours,
+            "why_undecidable": why, "who_could_close": who,
+            "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+            "proves": [], "does_not_prove": ["字段能被我们判定", "缺陷归 UC30 一方"],
+        })
+    open(os.path.join(outdir, "gap_cards.json"), "w", encoding="utf-8").write(
+        json.dumps(rows, ensure_ascii=False, indent=2) + "\n")
+    L = ["# 缺口卡 · UC30 十九字段", "",
+         "> 生成于 %s ｜ %d 张卡 ｜ 覆盖 %d / 同构 %d / 判不了 %d" % (
+             __import__("datetime").datetime.now().astimezone().isoformat(timespec="seconds"),
+             len(rows), sum(1 for r in rows if r["status"] == C),
+             sum(1 for r in rows if r["status"] == A), sum(1 for r in rows if r["status"] == F)),
+         "",
+         "> 这是我们的自我点名，不是对 UC30 的缺陷认定。每张卡都写明：凭什么判不了、谁判得了、补上后怎么复跑。",
+         "", "| 卡号 | 字段 | 状态 | 我们的对应 | 为什么判不了 | 谁来关门 |", "|---|---|---|---|---|---|"]
+    for r in rows:
+        L.append("| %s | `%s` | %s | %s | %s | %s |" % (
+            r["card"], r["field"], r["status"], r["our_equivalent"], r["why_undecidable"], r["who_could_close"]))
+    L += ["", "## 复跑", "", "`" + rows[0]["rerun"] + "`", "",
+          "---", "人类签核位：________________（留空，直到持有人亲手签）"]
+    open(os.path.join(outdir, "缺口卡.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
+    return len(rows)
+
+
+def selftest():
+    import tempfile
+    tmp = tempfile.mkdtemp()
+    n = build(tmp)
+    rows = json.load(open(os.path.join(tmp, "gap_cards.json"), encoding="utf-8"))
+    checks = {
+        "nineteen": n == 19,
+        "every_card_has_owner": all(r["who_could_close"] for r in rows if r["status"] != C),
+        "every_card_has_rerun": all(r["rerun"] for r in rows),
+        "no_false_claim": all(not r["proves"] for r in rows),
+    }
+    print(json.dumps({"ok": all(checks.values()), "checks": checks}, ensure_ascii=False, indent=2))
+    return 0 if all(checks.values()) else 1
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=".")
+    ap.add_argument("--selftest", action="store_true")
+    a = ap.parse_args(argv)
+    if a.selftest:
+        return selftest()
+    os.makedirs(a.out, exist_ok=True)
+    n = build(a.out)
+    print("wrote %d gap cards to %s" % (n, a.out))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

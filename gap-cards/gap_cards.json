@@ -1,0 +1,268 @@
+[
+  {
+    "card": "GAP-01",
+    "field": "registry_root",
+    "status": "analogous",
+    "our_equivalent": "S5 台账根",
+    "why_undecidable": "同构：我们有 subject 级哈希根，但签名主体是操作者而非注册机构",
+    "who_could_close": "任何有注册机构权限的评审人",
+    "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+    "proves": [],
+    "does_not_prove": [
+      "字段能被我们判定",
+      "缺陷归 UC30 一方"
+    ]
+  },
+  {
+    "card": "GAP-02",
+    "field": "duplicate_item",
+    "status": "out_of_scope",
+    "our_equivalent": "无对应",
+    "why_undecidable": "UC30 要判同一事项被重复入账；我们的台账按 subject 分组，不做去重判定",
+    "who_could_close": "台账所有者",
+    "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+    "proves": [],
+    "does_not_prove": [
+      "字段能被我们判定",
+      "缺陷归 UC30 一方"
+    ]
+  },
+  {
+    "card": "GAP-03",
+    "field": "inclusion",
+    "status": "analogous",
+    "our_equivalent": "S13 纳入判定",
+    "why_undecidable": "同构：纳入范围由人写，我们不判该成员是否该被纳入",
+    "who_could_close": "评审人",
+    "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+    "proves": [],
+    "does_not_prove": [
+      "字段能被我们判定",
+      "缺陷归 UC30 一方"
+    ]
+  },
+  {
+    "card": "GAP-04",
+    "field": "claim",
+    "status": "out_of_scope",
+    "our_equivalent": "无对应",
+    "why_undecidable": "UC30 判声明本身是否越界；我们只记录声明，判越界需领域专家",
+    "who_could_close": "领域专家 / 合规",
+    "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+    "proves": [],
+    "does_not_prove": [
+      "字段能被我们判定",
+      "缺陷归 UC30 一方"
+    ]
+  },
+  {
+    "card": "GAP-05",
+    "field": "state_version",
+    "status": "analogous",
+    "our_equivalent": "S3 状态版本",
+    "why_undecidable": "同构：状态版本可比对，但我们不定义版本推进规则",
+    "who_could_close": "协议所有者",
+    "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+    "proves": [],
+    "does_not_prove": [
+      "字段能被我们判定",
+      "缺陷归 UC30 一方"
+    ]
+  },
+  {
+    "card": "GAP-06",
+    "field": "grantee_enrolled",
+    "status": "analogous",
+    "our_equivalent": "S2 主体在册",
+    "why_undecidable": "同构：主体在册可查，授权对象是否在册需注册机构判",
+    "who_could_close": "注册机构",
+    "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+    "proves": [],
+    "does_not_prove": [
+      "字段能被我们判定",
+      "缺陷归 UC30 一方"
+    ]
+  },
+  {
+    "card": "GAP-07",
+    "field": "scope_present",
+    "status": "covered",
+    "our_equivalent": "S2 scope 字段",
+    "why_undecidable": "我们要求 scope 必填；此处不是缺口",
+    "who_could_close": "—",
+    "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+    "proves": [],
+    "does_not_prove": [
+      "字段能被我们判定",
+      "缺陷归 UC30 一方"
+    ]
+  },
+  {
+    "card": "GAP-08",
+    "field": "grant_current",
+    "status": "analogous",
+    "our_equivalent": "S19 时效",
+    "why_undecidable": "同构：能查到期时间，但『当前』的判定时区/宽限由协议定",
+    "who_could_close": "协议所有者",
+    "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+    "proves": [],
+    "does_not_prove": [
+      "字段能被我们判定",
+      "缺陷归 UC30 一方"
+    ]
+  },
+  {
+    "card": "GAP-09",
+    "field": "producer_enrolled",
+    "status": "analogous",
+    "our_equivalent": "S2 生产者在册",
+    "why_undecidable": "同构同上，授权生产者是否在册需注册机构判",
+    "who_could_close": "注册机构",
+    "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+    "proves": [],
+    "does_not_prove": [
+      "字段能被我们判定",
+      "缺陷归 UC30 一方"
+    ]
+  },
+  {
+    "card": "GAP-10",
+    "field": "authority_ref",
+    "status": "out_of_scope",
+    "our_equivalent": "无对应",
+    "why_undecidable": "UC30 要求指到具体授权条款；我们没有条款库",
+    "who_could_close": "标准起草组",
+    "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+    "proves": [],
+    "does_not_prove": [
+      "字段能被我们判定",
+      "缺陷归 UC30 一方"
+    ]
+  },
+  {
+    "card": "GAP-11",
+    "field": "scope_covers_act",
+    "status": "out_of_scope",
+    "our_equivalent": "无对应",
+    "why_undecidable": "判『此行为是否落在该 scope 内』属语义判断，机器只能列判不了",
+    "who_could_close": "协议作者 / 评审人",
+    "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+    "proves": [],
+    "does_not_prove": [
+      "字段能被我们判定",
+      "缺陷归 UC30 一方"
+    ]
+  },
+  {
+    "card": "GAP-12",
+    "field": "order",
+    "status": "out_of_scope",
+    "our_equivalent": "无对应",
+    "why_undecidable": "UC30 判事件顺序是否合法；我们按到达时间排序，不判合法性",
+    "who_could_close": "流程所有者",
+    "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+    "proves": [],
+    "does_not_prove": [
+      "字段能被我们判定",
+      "缺陷归 UC30 一方"
+    ]
+  },
+  {
+    "card": "GAP-13",
+    "field": "stage_declared",
+    "status": "covered",
+    "our_equivalent": "S17 阶段声明",
+    "why_undecidable": "我们有阶段字段并可校验存在性",
+    "who_could_close": "—",
+    "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+    "proves": [],
+    "does_not_prove": [
+      "字段能被我们判定",
+      "缺陷归 UC30 一方"
+    ]
+  },
+  {
+    "card": "GAP-14",
+    "field": "stage_evidence",
+    "status": "out_of_scope",
+    "our_equivalent": "无对应",
+    "why_undecidable": "每个阶段该带什么证据，需要行业阶段清单；我们只有样例",
+    "who_could_close": "行业专家（医疗域）",
+    "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+    "proves": [],
+    "does_not_prove": [
+      "字段能被我们判定",
+      "缺陷归 UC30 一方"
+    ]
+  },
+  {
+    "card": "GAP-15",
+    "field": "stage_trace",
+    "status": "analogous",
+    "our_equivalent": "S17 阶段追溯",
+    "why_undecidable": "同构：能串起阶段记录，但不能判阶段是否真的做完",
+    "who_could_close": "评审人",
+    "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+    "proves": [],
+    "does_not_prove": [
+      "字段能被我们判定",
+      "缺陷归 UC30 一方"
+    ]
+  },
+  {
+    "card": "GAP-16",
+    "field": "stakeholder_evidence",
+    "status": "out_of_scope",
+    "our_equivalent": "无对应",
+    "why_undecidable": "利益相关方证据没有来源就无从判",
+    "who_could_close": "第三方见证人",
+    "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+    "proves": [],
+    "does_not_prove": [
+      "字段能被我们判定",
+      "缺陷归 UC30 一方"
+    ]
+  },
+  {
+    "card": "GAP-17",
+    "field": "jurisdiction_evidence",
+    "status": "out_of_scope",
+    "our_equivalent": "无对应",
+    "why_undecidable": "法域证据需法律判断",
+    "who_could_close": "法律顾问",
+    "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+    "proves": [],
+    "does_not_prove": [
+      "字段能被我们判定",
+      "缺陷归 UC30 一方"
+    ]
+  },
+  {
+    "card": "GAP-18",
+    "field": "passport_subject",
+    "status": "analogous",
+    "our_equivalent": "S2 主体护照",
+    "why_undecidable": "同构：主体标识可查，护照归属规则未定义",
+    "who_could_close": "护照签发人",
+    "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+    "proves": [],
+    "does_not_prove": [
+      "字段能被我们判定",
+      "缺陷归 UC30 一方"
+    ]
+  },
+  {
+    "card": "GAP-19",
+    "field": "verifier_declared",
+    "status": "analogous",
+    "our_equivalent": "S10 判器声明",
+    "why_undecidable": "同构：判器版本可声明，但外部判器是否符合规范需外部认定",
+    "who_could_close": "外部评审 / 认可机构",
+    "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+    "proves": [],
+    "does_not_prove": [
+      "字段能被我们判定",
+      "缺陷归 UC30 一方"
+    ]
+  }
+]
