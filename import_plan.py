@@ -38,6 +38,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CARDS = os.path.join(HERE, "gap-cards", "gap_cards.json")
 LEDGER = os.path.join(HERE, "imports.jsonl")
 OUTDIR = os.path.join(HERE, "import")
+MAX_CHECKS = 5000        # a plan bigger than this is a flood, not a plan
+MAX_BYTES = 2 * 1024 * 1024
 
 
 def sha256_file(path):
@@ -49,12 +51,17 @@ def sha256_file(path):
 
 
 def load_plan(path):
+    size = os.path.getsize(path)
+    if size > MAX_BYTES:
+        raise ValueError("plan is %d bytes; the limit is %d" % (size, MAX_BYTES))
     with open(path, encoding="utf-8") as f:
         plan = json.load(f)
     if not isinstance(plan, dict) or not isinstance(plan.get("checks"), list):
         raise ValueError("a plan needs a `checks` list")
     if not plan["checks"]:
         raise ValueError("a plan with no checks is not a plan")
+    if len(plan["checks"]) > MAX_CHECKS:
+        raise ValueError("plan has %d checks; the limit is %d" % (len(plan["checks"]), MAX_CHECKS))
     return plan
 
 
