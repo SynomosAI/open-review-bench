@@ -16,10 +16,11 @@ decided from the record alone is narrower, and it is enough to be useful:
 | `depth_exceeded` | the chain is longer than the `max_depth` it itself declares |
 | `budget_widens` | a hop's ceiling is higher than the one it rests on, is missing under a parent that stated one, or is in another currency than the parent's |
 
-The last three were added on 2026-12-02 and they are narrow on purpose. `budget_widens` compares
-one number inside one currency; a percentage, a per-tool budget or a ceiling written as prose is
+The last three were added on 2026-12-02 and they are narrow on purpose. `expires_widens` compares
+two dates as calendar days, not as text: `2027-3-31` and `2027-03-31` are the same day and neither
+produces a finding. `budget_widens` compares one number inside one currency; a percentage, a per-tool budget or a ceiling written as prose is
 not compared at all and is counted as *not comparable* rather than guessed at. `expires_widens` compares
-date strings, not lifetimes, clock skew or time zones. `depth_exceeded` counts hops, not anything
+calendar days, not lifetimes, clock skew or time zones. `depth_exceeded` counts hops, not anything
 the hops mean. Before that date this page listed four; those four are unchanged.
 
 ## Seven chains, and what each one is for
@@ -57,7 +58,7 @@ Exit code: `0` no finding, `2` at least one finding, `3` the file could not be r
 
 The file is a JSON object with `chains`, each having `id`, optional `expect`, optional
 `max_depth`, and `hops`. A hop has `id`, `delegator`, `delegate`, `scope` (list), `authority`,
-and optional `follows`, `expires` (an ISO date string) and `evidence`. Nothing about our chains
+and optional `follows`, `expires` (a `YYYY-M-D` date) and `evidence`. Nothing about our chains
 is required — you can bring one chain of your own and get the seven findings back.
 `delegation/chains.json` is the shape reference.
 
@@ -122,8 +123,9 @@ unreadable. `--json` is for reading, not for gating.
   authenticated party.
 - It does not check that scope subsets are semantically correct: `["read"]` is a subset of
   `["read","pay"]` because the strings match, not because the meanings were compared.
-- It does not check that a date means what a date means: `2027-03-31` is compared with
-  `2027-06-30` as a string, and renewal, revocation and clock skew are not modelled.
+- A date is read as a calendar day and nothing more: `2027-03-31` against `2027-06-30` is a
+  narrowing, while a value that is not a date cannot be shown to narrow and is reported, not
+  guessed. Renewal, revocation and clock skew are still not modelled.
 - It does not replace a person reading the chain. When all seven invariants hold, the answer is
   "no finding on these seven invariants", which is a weaker sentence than "the chain is sound".
 - The seven chains are ours. No enterprise deployment was observed; all organisations, agents
