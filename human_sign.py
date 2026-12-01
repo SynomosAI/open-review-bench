@@ -125,6 +125,10 @@ def selftest():
 
 
 def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    # 两种写法都认：`selftest` 与 `--selftest`（外人常按另外两个脚本的写法来敲）
+    if argv and argv[0] == "--selftest":
+        argv[0] = "selftest"
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd")
     g = sub.add_parser("keygen")
@@ -139,7 +143,7 @@ def main(argv=None):
     v = sub.add_parser("verify")
     v.add_argument("--pub", required=True)
     v.add_argument("--target", required=True)
-    sub.add_parser("--selftest" if False else "selftest")
+    sub.add_parser("selftest", help="run the 4 self-checks (--selftest is accepted too)")
     a = ap.parse_args(argv)
     if a.cmd == "keygen":
         return keygen(a.out)

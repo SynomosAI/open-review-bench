@@ -1,54 +1,129 @@
 # Open Review Bench · 开放评审台
 
 > **A bench, not a body.**
-> This repository is a place where outside people review, recompute and sign. It issues no
-> conformance verdicts, grants no certifications, and speaks for no organization.
-> 这里是一个"台子"，不是机构：不发合格证、不做认证、不代表任何组织。
+> A place where outside people review, recompute and sign. It issues no conformance verdicts,
+> grants no certifications, and speaks for no organization.
+> 这是一个"台子"，不是机构：不发合格证、不做认证、不代表任何组织。
 
-## 它解决什么 / What it is for
+Languages: English first, Chinese after. 本仓文档一律英文在前、中文在后。
+
+---
+
+## English
+
+### What it is for
+
+When a standard or a test case goes up for review, there are usually only two options: trust the platform's screenshot, or trust the author's own account. This bench offers a third one.
+
+- **Anyone can rerun.** Verifier source, fixtures and expected values ship in the box. Your numbers must match ours.
+- **Every statement is a computed fact.** A seat's statement may only quote readings it just computed. Hit a forbidden word and the draft refuses to land.
+- **One dossier per subject.** `run / coverage / issue / fix / witness / vote / approval` are chained by `prev + digest` in time order. Break the chain and the dossier refuses to be written; a missing record class is named on the spot.
+- **Signing is a human act.** The Ed25519 private key stays with the holder. A seat has no key, and signing on someone's behalf is refused in code.
+
+### Three parts
+
+| Part | What it does | Entry point |
+|---|---|---|
+| `seats/` (nine named AI ambassadors) | Nine named AI seats, one domain each, producing a pre-review queue and statements; merged into one page, never a wall of text | `seat_voice.py`, `ambassadors.json` |
+| `dossier/` (approval dossier) | Collects every record for a subject, refuses on a broken chain, names each missing required class | `dossier/approval_dossier.py` |
+| `gap-cards/` (gap cards) | For each field we cannot decide: why not, who can, and the command to rerun once they do | `gap-cards/gap_cards.py` |
+
+### Prerequisites
+
+Python 3.10+ (tested on 3.13, Windows 10 and Linux). Everything ships in the repository — `ambassadors.json`, `records/all.jsonl` (6 sealed records) and the fixtures are all committed, so nothing has to be generated before the self-checks run. The standard library covers all checks; only signing needs one package:
+
+```bash
+python -m pip install -r requirements.txt   # cryptography, for human_sign.py only
+```
+
+Optional, only to re-stamp the time anchor: `pip install opentimestamps-client`. Verifying an existing `.ots` needs no network.
+
+### Five minutes
+
+```bash
+python seat_voice.py --selftest                 # 7 checks: AI witness not counted, drift named, forbidden words refused
+python gap-cards/gap_cards.py --selftest        # 19 gap cards, 7 checks
+python human_sign.py selftest                   # 4 checks: seats cannot sign, tamper refused
+python seat_voice.py --ambassadors ambassadors.json --records records/all.jsonl \
+       --core-lock remote-pins.json --base-dir _remote --out out_nine
+python dossier/approval_dossier.py --records records/all.jsonl --subject '骨架:核心不变量' --out dossier/out/core
+```
+
+### Status, measured 2026-12-01 (unpolished)
+
+- **Seats: nine, all "passport pending (awaiting holder approval)".** Every statement therefore carries two seals: `AI-AMBASSADOR` (not a human spokesperson) and `PASSPORT-PENDING`.
+- **Ledger: 6 records, sealed in a `prev + digest` chain.**
+- **External time anchor: three files** (two dossiers plus the ledger) submitted to OpenTimestamps calendars. They are **pending**, i.e. waiting for Bitcoin confirmation — not "anchored".
+- **Independent witnesses: 0.** No machine can fill this slot.
+- **Coverage: of the 19 UC30 fields, 2 covered / 9 analogous / 8 undecidable.** Every undecidable one says so; see `gap-cards/缺口卡.md`.
+
+### Limits
+
+- Not a standards body; issues no certification; makes no compliance finding.
+- Never records a same-operator dry run as an outside test, and never records an AI seat as an independent witness.
+- Claims no adoption, endorsement or recognition by any organization.
+- Medical material is recorded and process-checked only; not medical, legal or investment advice.
+
+### Licence
+
+- Code: MIT.
+- Documents and text: CC BY 4.0 with attribution. Files under `_remote/` are local copies of other repositories' text; rights stay with the original repositories and are not relicensed here.
+
+---
+
+## 中文
+
+### 它解决什么
 
 一份标准、一个用例要上会评审时，通常只有两种选择：信平台的截图，或信自己的说法。这个台子给第三种：
 
 - **任何人能复跑**：判器源码、夹具、期望值都在包里，跑出来的数字必须一样；
 - **每句话都是算出的事实**：席位发声稿只允许写刚算出来的读数，禁用词命中就不许落地；
-- **每个 subject 一部审批卷**：run / coverage / issue / fix / witness / vote / approval 按时间串成 `prev + digest` 链，断链就拒绝出卷，缺哪类当场点名；
+- **每个 subject 一部审批卷**：`run / coverage / issue / fix / witness / vote / approval` 按时间串成 `prev + digest` 链，断链就拒绝出卷，缺哪类当场点名；
 - **签核是人做的事**：Ed25519 私钥在持有人手上，AI 席位没有钥，代签直接拒。
 
-## 三个模块 / Three parts
+### 三个模块
 
 | 模块 | 做什么 | 入口 |
 |---|---|---|
 | `seats/`（九声席位） | 九位具名 AI 大使，各管一域，出预审队列与发声稿；汇总成一页表，不刷屏 | `seat_voice.py`、`ambassadors.json` |
-| `dossier/`（审批卷） | 按 subject 汇全部历史，链断即拒，六项必备缺项点名 | `审批卷/approval_dossier.py` |
-| `board/` + `gap-cards/` | 一页汇总表（含签核列）；判不了的字段逐张开缺口卡，写明谁判得了、补上后怎么复跑 | `座位汇总`、`场景/医疗/gap_cards.py` |
+| `dossier/`（审批卷） | 按 subject 汇全部历史，链断即拒，必备记录类缺项点名 | `dossier/approval_dossier.py` |
+| `gap-cards/`（缺口卡） | 判不了的字段逐张开卡：凭什么判不了、谁判得了、补上后怎么复跑 | `gap-cards/gap_cards.py` |
 
-## 五分钟上手 / Five minutes
+### 运行前提
+
+Python 3.10 以上（在 3.13、Windows 10 与 Linux 上实测过）。所有输入都随仓提供——`ambassadors.json`、`records/all.jsonl`（6 条已封链记录）、夹具全部在仓里，跑自检不需要先生成任何东西。自检只用标准库；只有签字需要装一个包：
 
 ```bash
-python seat_voice.py --selftest                 # 7 项自检：AI 见证不计、漂移必点名、禁用词拒发…
-python gap_cards.py --selftest                  # 19 张缺口卡的自检
-python seat_voice.py --ambassadors ambassadors.json --records records/all.jsonl \
-       --core-lock remote-pins.json --base-dir _remote --out out
-python ../../审批卷/approval_dossier.py --records records/all.jsonl --subject '骨架:核心不变量' --out d
-python human_sign.py keygen --out keys/holder.key   # 私钥只在持有人手上，永不入仓
+python -m pip install -r requirements.txt   # 仅 human_sign.py 需要 cryptography
 ```
 
-## 现状（2026-12-01 实测，不修饰）
+可选：只有重新打时间锚才需要 `pip install opentimestamps-client`；验证已有的 `.ots` 不需要联网。
+
+### 五分钟上手
+
+```bash
+python seat_voice.py --selftest                 # 7 项自检：AI 见证不计、漂移必点名、禁用词拒发
+python gap-cards/gap_cards.py --selftest        # 19 张缺口卡，7 项自检
+python human_sign.py selftest                   # 4 项自检：席位不能签、改动即拒
+```
+
+### 现状（2026-12-01 实测，不修饰）
 
 - 席位：九席全部"护照待签发（待持有人批准）"，因此每份稿强制两枚章：`AI-AMBASSADOR（非人类发言人）`、`PASSPORT-PENDING`；
 - 台账：6 条记录已封 `prev + digest` 链；
 - 外部时间锚：三份文件（两卷 + 台账）已提交 OpenTimestamps 日历，**仍在等比特币确认，状态是 pending，不是"已锚定"**；
 - 第三方见证：**0 位**。这条机器永远补不上；
-- 覆盖：UC30 十九字段中 覆盖 3 / 同构 9 / 判不了 7（详见缺口卡，判不了的一律写明"我们判不了"）。
+- 覆盖：UC30 十九字段中 **覆盖 2 / 同构 9 / 判不了 8**（详见缺口卡，判不了的一律写明"我们判不了"）。
 
-## 边界 / Limits
+### 边界
 
 - 不是标准组织，不发认证，不做合规判定；
 - 不把"同操作者干跑"记成外人实测；不把 AI 席位记成第三方见证；
 - 不主张任何组织的采纳、背书或认可；
 - 医疗内容只做记录与流程校验，不构成医疗、法律或投资意见。
 
-## 许可 / License
+### 许可
 
 - 代码：MIT。
 - 文档与文本：CC BY 4.0，署名引用；`_remote/` 下为他仓文本的本地副本，权利归原仓，不随本仓再授权。

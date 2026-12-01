@@ -6,11 +6,14 @@
     "our_equivalent": "S5 台账根",
     "why_undecidable": "同构：我们有 subject 级哈希根，但签名主体是操作者而非注册机构",
     "who_could_close": "任何有注册机构权限的评审人",
-    "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+    "our_equivalent_en": "S5 ledger root",
+    "why_undecidable_en": "Analogous: we keep a subject-level hash root, but the signing subject is the operator, not a registry authority",
+    "who_could_close_en": "any reviewer holding registry authority",
+    "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
     "proves": [],
     "does_not_prove": [
-      "字段能被我们判定",
-      "缺陷归 UC30 一方"
+      "that the field is decidable by us",
+      "that the defect belongs to UC30"
     ]
   },
   {
@@ -20,11 +23,14 @@
     "our_equivalent": "无对应",
     "why_undecidable": "UC30 要判同一事项被重复入账；我们的台账按 subject 分组，不做去重判定",
     "who_could_close": "台账所有者",
-    "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+    "our_equivalent_en": "none",
+    "why_undecidable_en": "UC30 decides whether the same item was booked twice; our ledger groups by subject and does not deduplicate",
+    "who_could_close_en": "ledger owner",
+    "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
     "proves": [],
     "does_not_prove": [
-      "字段能被我们判定",
-      "缺陷归 UC30 一方"
+      "that the field is decidable by us",
+      "that the defect belongs to UC30"
     ]
   },
   {
@@ -34,11 +40,14 @@
     "our_equivalent": "S13 纳入判定",
     "why_undecidable": "同构：纳入范围由人写，我们不判该成员是否该被纳入",
     "who_could_close": "评审人",
-    "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+    "our_equivalent_en": "S13 inclusion decision",
+    "why_undecidable_en": "Analogous: inclusion scope is written by a person; we do not decide whether a member ought to be included",
+    "who_could_close_en": "reviewer",
+    "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
     "proves": [],
     "does_not_prove": [
-      "字段能被我们判定",
-      "缺陷归 UC30 一方"
+      "that the field is decidable by us",
+      "that the defect belongs to UC30"
     ]
   },
   {
@@ -48,11 +57,14 @@
     "our_equivalent": "无对应",
     "why_undecidable": "UC30 判声明本身是否越界；我们只记录声明，判越界需领域专家",
     "who_could_close": "领域专家 / 合规",
-    "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+    "our_equivalent_en": "none",
+    "why_undecidable_en": "UC30 decides whether the claim itself is out of scope; we only record claims, deciding overreach needs a domain expert",
+    "who_could_close_en": "domain expert / compliance",
+    "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
     "proves": [],
     "does_not_prove": [
-      "字段能被我们判定",
-      "缺陷归 UC30 一方"
+      "that the field is decidable by us",
+      "that the defect belongs to UC30"
     ]
   },
   {
@@ -62,11 +74,14 @@
     "our_equivalent": "S3 状态版本",
     "why_undecidable": "同构：状态版本可比对，但我们不定义版本推进规则",
     "who_could_close": "协议所有者",
-    "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+    "our_equivalent_en": "S3 state version",
+    "why_undecidable_en": "Analogous: versions can be compared, but we do not define the rules for advancing them",
+    "who_could_close_en": "protocol owner",
+    "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
     "proves": [],
     "does_not_prove": [
-      "字段能被我们判定",
-      "缺陷归 UC30 一方"
+      "that the field is decidable by us",
+      "that the defect belongs to UC30"
     ]
   },
   {
@@ -76,11 +91,14 @@
     "our_equivalent": "S2 主体在册",
     "why_undecidable": "同构：主体在册可查，授权对象是否在册需注册机构判",
     "who_could_close": "注册机构",
-    "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+    "our_equivalent_en": "S2 subject enrolment",
+    "why_undecidable_en": "Analogous: subject records are queryable; whether a grantee is enrolled must be judged by the registry",
+    "who_could_close_en": "registry authority",
+    "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
     "proves": [],
     "does_not_prove": [
-      "字段能被我们判定",
-      "缺陷归 UC30 一方"
+      "that the field is decidable by us",
+      "that the defect belongs to UC30"
     ]
   },
   {
@@ -90,11 +108,14 @@
     "our_equivalent": "S2 scope 字段",
     "why_undecidable": "我们要求 scope 必填；此处不是缺口",
     "who_could_close": "—",
-    "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+    "our_equivalent_en": "S2 scope field",
+    "why_undecidable_en": "We require scope; this is not a gap",
+    "who_could_close_en": "—",
+    "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
     "proves": [],
     "does_not_prove": [
-      "字段能被我们判定",
-      "缺陷归 UC30 一方"
+      "that the field is decidable by us",
+      "that the defect belongs to UC30"
     ]
   },
   {
@@ -104,11 +125,14 @@
     "our_equivalent": "S19 时效",
     "why_undecidable": "同构：能查到期时间，但『当前』的判定时区/宽限由协议定",
     "who_could_close": "协议所有者",
-    "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+    "our_equivalent_en": "S19 validity window",
+    "why_undecidable_en": "Analogous: expiry is queryable, but the timezone and grace period for 'current' are set by the protocol",
+    "who_could_close_en": "protocol owner",
+    "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
     "proves": [],
     "does_not_prove": [
-      "字段能被我们判定",
-      "缺陷归 UC30 一方"
+      "that the field is decidable by us",
+      "that the defect belongs to UC30"
     ]
   },
   {
@@ -118,11 +142,14 @@
     "our_equivalent": "S2 生产者在册",
     "why_undecidable": "同构同上，授权生产者是否在册需注册机构判",
     "who_could_close": "注册机构",
-    "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+    "our_equivalent_en": "S2 producer enrolment",
+    "why_undecidable_en": "As above: enrolment of the producer needs the registry",
+    "who_could_close_en": "registry authority",
+    "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
     "proves": [],
     "does_not_prove": [
-      "字段能被我们判定",
-      "缺陷归 UC30 一方"
+      "that the field is decidable by us",
+      "that the defect belongs to UC30"
     ]
   },
   {
@@ -132,11 +159,14 @@
     "our_equivalent": "无对应",
     "why_undecidable": "UC30 要求指到具体授权条款；我们没有条款库",
     "who_could_close": "标准起草组",
-    "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+    "our_equivalent_en": "none",
+    "why_undecidable_en": "UC30 requires a reference to the specific authorizing clause; we have no clause library",
+    "who_could_close_en": "standards drafting group",
+    "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
     "proves": [],
     "does_not_prove": [
-      "字段能被我们判定",
-      "缺陷归 UC30 一方"
+      "that the field is decidable by us",
+      "that the defect belongs to UC30"
     ]
   },
   {
@@ -146,11 +176,14 @@
     "our_equivalent": "无对应",
     "why_undecidable": "判『此行为是否落在该 scope 内』属语义判断，机器只能列判不了",
     "who_could_close": "协议作者 / 评审人",
-    "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+    "our_equivalent_en": "none",
+    "why_undecidable_en": "Deciding whether an act falls inside a scope is a semantic judgement; a machine can only list it as undecidable",
+    "who_could_close_en": "protocol author / reviewer",
+    "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
     "proves": [],
     "does_not_prove": [
-      "字段能被我们判定",
-      "缺陷归 UC30 一方"
+      "that the field is decidable by us",
+      "that the defect belongs to UC30"
     ]
   },
   {
@@ -160,11 +193,14 @@
     "our_equivalent": "无对应",
     "why_undecidable": "UC30 判事件顺序是否合法；我们按到达时间排序，不判合法性",
     "who_could_close": "流程所有者",
-    "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+    "our_equivalent_en": "none",
+    "why_undecidable_en": "UC30 judges whether the order of events is legal; we sort by arrival time and do not judge legality",
+    "who_could_close_en": "process owner",
+    "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
     "proves": [],
     "does_not_prove": [
-      "字段能被我们判定",
-      "缺陷归 UC30 一方"
+      "that the field is decidable by us",
+      "that the defect belongs to UC30"
     ]
   },
   {
@@ -174,11 +210,14 @@
     "our_equivalent": "S17 阶段声明",
     "why_undecidable": "我们有阶段字段并可校验存在性",
     "who_could_close": "—",
-    "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+    "our_equivalent_en": "S17 stage declaration",
+    "why_undecidable_en": "We have a stage field and can check that it is present",
+    "who_could_close_en": "—",
+    "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
     "proves": [],
     "does_not_prove": [
-      "字段能被我们判定",
-      "缺陷归 UC30 一方"
+      "that the field is decidable by us",
+      "that the defect belongs to UC30"
     ]
   },
   {
@@ -188,11 +227,14 @@
     "our_equivalent": "无对应",
     "why_undecidable": "每个阶段该带什么证据，需要行业阶段清单；我们只有样例",
     "who_could_close": "行业专家（医疗域）",
-    "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+    "our_equivalent_en": "none",
+    "why_undecidable_en": "What evidence each stage must carry needs an industry stage list; we only have samples",
+    "who_could_close_en": "domain expert (medical)",
+    "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
     "proves": [],
     "does_not_prove": [
-      "字段能被我们判定",
-      "缺陷归 UC30 一方"
+      "that the field is decidable by us",
+      "that the defect belongs to UC30"
     ]
   },
   {
@@ -202,11 +244,14 @@
     "our_equivalent": "S17 阶段追溯",
     "why_undecidable": "同构：能串起阶段记录，但不能判阶段是否真的做完",
     "who_could_close": "评审人",
-    "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+    "our_equivalent_en": "S17 stage trace",
+    "why_undecidable_en": "Analogous: stage records can be chained, but we cannot judge whether a stage was actually completed",
+    "who_could_close_en": "reviewer",
+    "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
     "proves": [],
     "does_not_prove": [
-      "字段能被我们判定",
-      "缺陷归 UC30 一方"
+      "that the field is decidable by us",
+      "that the defect belongs to UC30"
     ]
   },
   {
@@ -216,11 +261,14 @@
     "our_equivalent": "无对应",
     "why_undecidable": "利益相关方证据没有来源就无从判",
     "who_could_close": "第三方见证人",
-    "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+    "our_equivalent_en": "none",
+    "why_undecidable_en": "Evidence from stakeholders cannot be judged without a source",
+    "who_could_close_en": "independent witness",
+    "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
     "proves": [],
     "does_not_prove": [
-      "字段能被我们判定",
-      "缺陷归 UC30 一方"
+      "that the field is decidable by us",
+      "that the defect belongs to UC30"
     ]
   },
   {
@@ -230,11 +278,14 @@
     "our_equivalent": "无对应",
     "why_undecidable": "法域证据需法律判断",
     "who_could_close": "法律顾问",
-    "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+    "our_equivalent_en": "none",
+    "why_undecidable_en": "Jurisdiction evidence needs a legal judgement",
+    "who_could_close_en": "legal counsel",
+    "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
     "proves": [],
     "does_not_prove": [
-      "字段能被我们判定",
-      "缺陷归 UC30 一方"
+      "that the field is decidable by us",
+      "that the defect belongs to UC30"
     ]
   },
   {
@@ -244,11 +295,14 @@
     "our_equivalent": "S2 主体护照",
     "why_undecidable": "同构：主体标识可查，护照归属规则未定义",
     "who_could_close": "护照签发人",
-    "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+    "our_equivalent_en": "S2 subject passport",
+    "why_undecidable_en": "Analogous: subject identity is queryable, but passport ownership rules are undefined",
+    "who_could_close_en": "passport issuer",
+    "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
     "proves": [],
     "does_not_prove": [
-      "字段能被我们判定",
-      "缺陷归 UC30 一方"
+      "that the field is decidable by us",
+      "that the defect belongs to UC30"
     ]
   },
   {
@@ -258,11 +312,14 @@
     "our_equivalent": "S10 判器声明",
     "why_undecidable": "同构：判器版本可声明，但外部判器是否符合规范需外部认定",
     "who_could_close": "外部评审 / 认可机构",
-    "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
+    "our_equivalent_en": "S10 verifier declaration",
+    "why_undecidable_en": "Analogous: a verifier version can be declared, but whether an external verifier conforms needs external recognition",
+    "who_could_close_en": "external reviewer / accreditation body",
+    "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
     "proves": [],
     "does_not_prove": [
-      "字段能被我们判定",
-      "缺陷归 UC30 一方"
+      "that the field is decidable by us",
+      "that the defect belongs to UC30"
     ]
   }
 ]

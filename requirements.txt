@@ -1,0 +1,11 @@
+# Open Review Bench — Python requirements
+#
+# Python 3.10 or newer (tested on 3.13, Windows 10 and Linux).
+# The standard library covers everything except Ed25519 signing.
+#
+#   python -m pip install -r requirements.txt   # only needed for human_sign.py
+#
+# Optional, only for the external time anchor: the OpenTimestamps client
+# (`pip install opentimestamps-client`, binary `ots`). Verifying an existing
+# `.ots` file needs no network.
+cryptography>=42.0

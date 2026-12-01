@@ -7,63 +7,152 @@ A gap card is not a defect report against UC30. It is our own admission plus a r
   - who could decide it;
   - the exact command to rerun once they do.
 
-Source of the 19-field list: uc30/check_uc30.py SEQ (lines 23-26), read 2026-12-01.
-Status values come from our own coverage judgement; they are not UC30's verdicts.
+The markdown output is bilingual on purpose: English table first, Chinese table second.
+Field-level statuses are our own coverage judgement; they are not UC30's verdicts.
+
+Source of the 19-field list: uc30/check_uc30.py SEQ, read 2026-12-01.
 """
 import argparse
+import datetime
 import json
 import os
 import sys
 
-F = "out_of_scope"; A = "analogous"; C = "covered"
+F = "out_of_scope"
+A = "analogous"
+C = "covered"
 
+# field, status, ours(EN), why(EN), who(EN), ours(ZH), why(ZH), who(ZH)
 CARDS = [
-    ("registry_root", A, "S5 台账根", "同构：我们有 subject 级哈希根，但签名主体是操作者而非注册机构", "任何有注册机构权限的评审人"),
-    ("duplicate_item", F, "无对应", "UC30 要判同一事项被重复入账；我们的台账按 subject 分组，不做去重判定", "台账所有者"),
-    ("inclusion", A, "S13 纳入判定", "同构：纳入范围由人写，我们不判该成员是否该被纳入", "评审人"),
-    ("claim", F, "无对应", "UC30 判声明本身是否越界；我们只记录声明，判越界需领域专家", "领域专家 / 合规"),
-    ("state_version", A, "S3 状态版本", "同构：状态版本可比对，但我们不定义版本推进规则", "协议所有者"),
-    ("grantee_enrolled", A, "S2 主体在册", "同构：主体在册可查，授权对象是否在册需注册机构判", "注册机构"),
-    ("scope_present", C, "S2 scope 字段", "我们要求 scope 必填；此处不是缺口", "—"),
-    ("grant_current", A, "S19 时效", "同构：能查到期时间，但『当前』的判定时区/宽限由协议定", "协议所有者"),
-    ("producer_enrolled", A, "S2 生产者在册", "同构同上，授权生产者是否在册需注册机构判", "注册机构"),
-    ("authority_ref", F, "无对应", "UC30 要求指到具体授权条款；我们没有条款库", "标准起草组"),
-    ("scope_covers_act", F, "无对应", "判『此行为是否落在该 scope 内』属语义判断，机器只能列判不了", "协议作者 / 评审人"),
-    ("order", F, "无对应", "UC30 判事件顺序是否合法；我们按到达时间排序，不判合法性", "流程所有者"),
-    ("stage_declared", C, "S17 阶段声明", "我们有阶段字段并可校验存在性", "—"),
-    ("stage_evidence", F, "无对应", "每个阶段该带什么证据，需要行业阶段清单；我们只有样例", "行业专家（医疗域）"),
-    ("stage_trace", A, "S17 阶段追溯", "同构：能串起阶段记录，但不能判阶段是否真的做完", "评审人"),
-    ("stakeholder_evidence", F, "无对应", "利益相关方证据没有来源就无从判", "第三方见证人"),
-    ("jurisdiction_evidence", F, "无对应", "法域证据需法律判断", "法律顾问"),
-    ("passport_subject", A, "S2 主体护照", "同构：主体标识可查，护照归属规则未定义", "护照签发人"),
-    ("verifier_declared", A, "S10 判器声明", "同构：判器版本可声明，但外部判器是否符合规范需外部认定", "外部评审 / 认可机构"),
+    ("registry_root", A,
+     "S5 ledger root", "Analogous: we keep a subject-level hash root, but the signing subject is the operator, not a registry authority",
+     "any reviewer holding registry authority",
+     "S5 台账根", "同构：我们有 subject 级哈希根，但签名主体是操作者而非注册机构", "任何有注册机构权限的评审人"),
+    ("duplicate_item", F,
+     "none", "UC30 decides whether the same item was booked twice; our ledger groups by subject and does not deduplicate",
+     "ledger owner",
+     "无对应", "UC30 要判同一事项被重复入账；我们的台账按 subject 分组，不做去重判定", "台账所有者"),
+    ("inclusion", A,
+     "S13 inclusion decision", "Analogous: inclusion scope is written by a person; we do not decide whether a member ought to be included",
+     "reviewer",
+     "S13 纳入判定", "同构：纳入范围由人写，我们不判该成员是否该被纳入", "评审人"),
+    ("claim", F,
+     "none", "UC30 decides whether the claim itself is out of scope; we only record claims, deciding overreach needs a domain expert",
+     "domain expert / compliance",
+     "无对应", "UC30 判声明本身是否越界；我们只记录声明，判越界需领域专家", "领域专家 / 合规"),
+    ("state_version", A,
+     "S3 state version", "Analogous: versions can be compared, but we do not define the rules for advancing them",
+     "protocol owner",
+     "S3 状态版本", "同构：状态版本可比对，但我们不定义版本推进规则", "协议所有者"),
+    ("grantee_enrolled", A,
+     "S2 subject enrolment", "Analogous: subject records are queryable; whether a grantee is enrolled must be judged by the registry",
+     "registry authority",
+     "S2 主体在册", "同构：主体在册可查，授权对象是否在册需注册机构判", "注册机构"),
+    ("scope_present", C,
+     "S2 scope field", "We require scope; this is not a gap",
+     "—",
+     "S2 scope 字段", "我们要求 scope 必填；此处不是缺口", "—"),
+    ("grant_current", A,
+     "S19 validity window", "Analogous: expiry is queryable, but the timezone and grace period for 'current' are set by the protocol",
+     "protocol owner",
+     "S19 时效", "同构：能查到期时间，但『当前』的判定时区/宽限由协议定", "协议所有者"),
+    ("producer_enrolled", A,
+     "S2 producer enrolment", "As above: enrolment of the producer needs the registry",
+     "registry authority",
+     "S2 生产者在册", "同构同上，授权生产者是否在册需注册机构判", "注册机构"),
+    ("authority_ref", F,
+     "none", "UC30 requires a reference to the specific authorizing clause; we have no clause library",
+     "standards drafting group",
+     "无对应", "UC30 要求指到具体授权条款；我们没有条款库", "标准起草组"),
+    ("scope_covers_act", F,
+     "none", "Deciding whether an act falls inside a scope is a semantic judgement; a machine can only list it as undecidable",
+     "protocol author / reviewer",
+     "无对应", "判『此行为是否落在该 scope 内』属语义判断，机器只能列判不了", "协议作者 / 评审人"),
+    ("order", F,
+     "none", "UC30 judges whether the order of events is legal; we sort by arrival time and do not judge legality",
+     "process owner",
+     "无对应", "UC30 判事件顺序是否合法；我们按到达时间排序，不判合法性", "流程所有者"),
+    ("stage_declared", C,
+     "S17 stage declaration", "We have a stage field and can check that it is present",
+     "—",
+     "S17 阶段声明", "我们有阶段字段并可校验存在性", "—"),
+    ("stage_evidence", F,
+     "none", "What evidence each stage must carry needs an industry stage list; we only have samples",
+     "domain expert (medical)",
+     "无对应", "每个阶段该带什么证据，需要行业阶段清单；我们只有样例", "行业专家（医疗域）"),
+    ("stage_trace", A,
+     "S17 stage trace", "Analogous: stage records can be chained, but we cannot judge whether a stage was actually completed",
+     "reviewer",
+     "S17 阶段追溯", "同构：能串起阶段记录，但不能判阶段是否真的做完", "评审人"),
+    ("stakeholder_evidence", F,
+     "none", "Evidence from stakeholders cannot be judged without a source",
+     "independent witness",
+     "无对应", "利益相关方证据没有来源就无从判", "第三方见证人"),
+    ("jurisdiction_evidence", F,
+     "none", "Jurisdiction evidence needs a legal judgement",
+     "legal counsel",
+     "无对应", "法域证据需法律判断", "法律顾问"),
+    ("passport_subject", A,
+     "S2 subject passport", "Analogous: subject identity is queryable, but passport ownership rules are undefined",
+     "passport issuer",
+     "S2 主体护照", "同构：主体标识可查，护照归属规则未定义", "护照签发人"),
+    ("verifier_declared", A,
+     "S10 verifier declaration", "Analogous: a verifier version can be declared, but whether an external verifier conforms needs external recognition",
+     "external reviewer / accreditation body",
+     "S10 判器声明", "同构：判器版本可声明，但外部判器是否符合规范需外部认定", "外部评审 / 认可机构"),
 ]
+
+RERUN = "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory"
+
+
+def counts(rows):
+    return (len(rows), sum(1 for r in rows if r["status"] == C),
+            sum(1 for r in rows if r["status"] == A), sum(1 for r in rows if r["status"] == F))
 
 
 def build(outdir):
     rows = []
-    for i, (field, status, ours, why, who) in enumerate(CARDS, 1):
+    for i, (field, status, ours_en, why_en, who_en, ours_zh, why_zh, who_zh) in enumerate(CARDS, 1):
         rows.append({
-            "card": "GAP-%02d" % i, "field": field, "status": status, "our_equivalent": ours,
-            "why_undecidable": why, "who_could_close": who,
-            "rerun": "python 场景/医疗/demo_one_case.py --out demo  # 或由外部在 uc30/ 目录内跑 check_uc30.py",
-            "proves": [], "does_not_prove": ["字段能被我们判定", "缺陷归 UC30 一方"],
+            "card": "GAP-%02d" % i, "field": field, "status": status,
+            "our_equivalent": ours_zh, "why_undecidable": why_zh, "who_could_close": who_zh,
+            "our_equivalent_en": ours_en, "why_undecidable_en": why_en, "who_could_close_en": who_en,
+            "rerun": RERUN,
+            "proves": [], "does_not_prove": ["that the field is decidable by us",
+                                             "that the defect belongs to UC30"],
         })
     open(os.path.join(outdir, "gap_cards.json"), "w", encoding="utf-8").write(
         json.dumps(rows, ensure_ascii=False, indent=2) + "\n")
-    L = ["# 缺口卡 · UC30 十九字段", "",
-         "> 生成于 %s ｜ %d 张卡 ｜ 覆盖 %d / 同构 %d / 判不了 %d" % (
-             __import__("datetime").datetime.now().astimezone().isoformat(timespec="seconds"),
-             len(rows), sum(1 for r in rows if r["status"] == C),
-             sum(1 for r in rows if r["status"] == A), sum(1 for r in rows if r["status"] == F)),
-         "",
-         "> 这是我们的自我点名，不是对 UC30 的缺陷认定。每张卡都写明：凭什么判不了、谁判得了、补上后怎么复跑。",
-         "", "| 卡号 | 字段 | 状态 | 我们的对应 | 为什么判不了 | 谁来关门 |", "|---|---|---|---|---|---|"]
+
+    ts = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
+    n, c, a, f = counts(rows)
+    L = [
+        "# Gap cards · UC30, 19 fields",
+        "",
+        "> Generated %s · %d cards · covered %d / analogous %d / undecidable %d" % (ts, n, c, a, f),
+        "> 生成于 %s · %d 张卡 · 覆盖 %d / 同构 %d / 判不了 %d" % (ts, n, c, a, f),
+        "",
+        "> This is us naming our own limits, not a finding against UC30. Each card states why we cannot",
+        "> decide it, who can, and how to rerun once they do.",
+        "> 这是我们的自我点名，不是对 UC30 的缺陷认定。每张卡都写明：凭什么判不了、谁判得了、补上后怎么复跑。",
+        "",
+        "| Card | Field | Status | What we have | Why we cannot decide | Who can close it |",
+        "|---|---|---|---|---|---|",
+    ]
     for r in rows:
         L.append("| %s | `%s` | %s | %s | %s | %s |" % (
-            r["card"], r["field"], r["status"], r["our_equivalent"], r["why_undecidable"], r["who_could_close"]))
-    L += ["", "## 复跑", "", "`" + rows[0]["rerun"] + "`", "",
-          "---", "人类签核位：________________（留空，直到持有人亲手签）"]
+            r["card"], r["field"], r["status"], r["our_equivalent_en"],
+            r["why_undecidable_en"], r["who_could_close_en"]))
+    L += ["", "## Rerun / 复跑", "", "`" + RERUN + "`", "",
+          "---", "",
+          "# 缺口卡 · UC30 十九字段（中文）", "",
+          "| 卡号 | 字段 | 状态 | 我们的对应 | 为什么判不了 | 谁来关门 |",
+          "|---|---|---|---|---|---|"]
+    for r in rows:
+        L.append("| %s | `%s` | %s | %s | %s | %s |" % (
+            r["card"], r["field"], r["status"], r["our_equivalent"],
+            r["why_undecidable"], r["who_could_close"]))
+    L += ["", "人类签核位：________________（留空，直到持有人亲手签）"]
     open(os.path.join(outdir, "缺口卡.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
     return len(rows)
 
@@ -73,13 +162,20 @@ def selftest():
     tmp = tempfile.mkdtemp()
     n = build(tmp)
     rows = json.load(open(os.path.join(tmp, "gap_cards.json"), encoding="utf-8"))
+    md = open(os.path.join(tmp, "缺口卡.md"), encoding="utf-8").read()
+    _, c, a, f = counts(rows)
     checks = {
         "nineteen": n == 19,
         "every_card_has_owner": all(r["who_could_close"] for r in rows if r["status"] != C),
         "every_card_has_rerun": all(r["rerun"] for r in rows),
         "no_false_claim": all(not r["proves"] for r in rows),
+        "bilingual": all(r["why_undecidable_en"] and r["who_could_close_en"] for r in rows),
+        "english_first": md.index("| Card |") < md.index("| 卡号 |"),
+        "counts_sum_to_nineteen": c + a + f == 19,
     }
-    print(json.dumps({"ok": all(checks.values()), "checks": checks}, ensure_ascii=False, indent=2))
+    print(json.dumps({"ok": all(checks.values()), "checks": checks,
+                      "counts": {"covered": c, "analogous": a, "undecidable": f}},
+                     ensure_ascii=False, indent=2))
     return 0 if all(checks.values()) else 1
 
 
