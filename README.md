@@ -27,6 +27,7 @@ When a standard or a test case goes up for review, there are usually only two op
 | `seats/` (nine named AI ambassadors) | Nine named AI seats, one domain each, producing a pre-review queue and statements; merged into one page, never a wall of text | `seat_voice.py`, `ambassadors.json` |
 | `dossier/` (approval dossier) | Collects every record for a subject, refuses on a broken chain, names each missing required class | `dossier/approval_dossier.py` |
 | `gap-cards/` (gap cards) | For each field we cannot decide: why not, who can, and the command to rerun once they do | `gap-cards/gap_cards.py` |
+| `roles/` (who may do what) | One artifact, one owning contribution; a role that drafts may not approve; the R0 voice may never sign, publish or be a source | `roles/role_map.py` |
 | `interop/` (mapping table) | Twelve rows taking one requirement each from ITU-T X.1254, W3C VC 2.0, DID Core and RFC 9943, with a verdict a reader can contradict | `interop/conformance.py` |
 
 ### Where we stand against the standards we cite
@@ -41,9 +42,9 @@ If you disagree with a row, interop/worksheet.json has a box for your verdict: f
 
 Python 3.10+ (tested on 3.13, Windows 10 and Linux). Everything ships in the repository — `ambassadors.json`, `records/all.jsonl` (6 sealed records) and the fixtures are all committed, so nothing has to be generated before the self-checks run. The standard library covers all checks; only signing needs one package:
 
-```bash
+``bash
 python -m pip install -r requirements.txt   # cryptography, for human_sign.py only
-```
+``
 
 Optional, only to re-stamp the time anchor: `pip install opentimestamps-client`. Verifying an existing `.ots` needs no network.
 
@@ -51,7 +52,7 @@ Optional, only to re-stamp the time anchor: `pip install opentimestamps-client`.
 
 Run these from the repository root, after git clone.
 
-```bash
+``bash
 python -m pip install -r requirements.txt   # once; only human_sign.py needs it
 python seat_voice.py --selftest                 # 7 checks: AI witness not counted, drift named, forbidden words refused
 python gap-cards/gap_cards.py --selftest        # 19 gap cards, 7 checks
@@ -59,7 +60,7 @@ python human_sign.py selftest                   # 4 checks: seats cannot sign, t
 python seat_voice.py --ambassadors ambassadors.json --records records/all.jsonl \
        --core-lock remote-pins.json --base-dir _remote --out out_nine
 python dossier/approval_dossier.py --records records/all.jsonl --subject '骨架:核心不变量' --out dossier/out/core
-```
+``
 
 ### Status, measured 2026-12-01 (unpolished)
 
@@ -106,9 +107,9 @@ python dossier/approval_dossier.py --records records/all.jsonl --subject '骨架
 
 Python 3.10 以上（在 3.13、Windows 10 与 Linux 上实测过）。所有输入都随仓提供——`ambassadors.json`、`records/all.jsonl`（6 条已封链记录）、夹具全部在仓里，跑自检不需要先生成任何东西。自检只用标准库；只有签字需要装一个包：
 
-```bash
+``bash
 python -m pip install -r requirements.txt   # 仅 human_sign.py 需要 cryptography
-```
+``
 
 可选：只有重新打时间锚才需要 `pip install opentimestamps-client`；验证已有的 `.ots` 不需要联网。
 
@@ -116,12 +117,12 @@ python -m pip install -r requirements.txt   # 仅 human_sign.py 需要 cryptogra
 
 以下命令都在仓根目录执行（git clone 之后）。
 
-```bash
+``bash
 python -m pip install -r requirements.txt   # 装一次；只有 human_sign.py 需要
 python seat_voice.py --selftest                 # 7 项自检：AI 见证不计、漂移必点名、禁用词拒发
 python gap-cards/gap_cards.py --selftest        # 19 张缺口卡，7 项自检
 python human_sign.py selftest                   # 4 项自检：席位不能签、改动即拒
-```
+``
 
 ### 现状（2026-12-01 实测，不修饰）
 
