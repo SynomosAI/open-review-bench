@@ -1,5 +1,5 @@
 {
- "at": "2026-12-01T16:54:42+0800",
+ "at": "2026-12-01T16:58:59+0800",
  "stations": [
   {
    "station": "environment",
@@ -138,6 +138,12 @@
    "extra": {}
   },
   {
+   "station": "outside worksheet",
+   "ok": true,
+   "detail": "worksheet 12 rows, 7 selftests, example dry-run ok, unfilled form refused",
+   "extra": {}
+  },
+  {
    "station": "format lock and schemas",
    "ok": true,
    "detail": "locks 0 problems; formats ok",
@@ -167,6 +173,6 @@
    }
   }
  ],
- "passed": 17,
- "total": 17
+ "passed": 18,
+ "total": 18
 }
