@@ -49,7 +49,17 @@ AIP_EXAMPLE = os.path.join(HERE, "aip-example.json")
 FINDINGS = ("delegator_not_declared", "order_undeclared", "scope_widens", "expires_widens",
             "budget_widens",
             "authority_not_resolvable", "depth_exceeded")
-FIRST_HOP_EXTERNAL_PREFIX = ("urn:", "did:", "org:", "ext:")
+_SCHEME = re.compile(r"^[A-Za-z][A-Za-z0-9+.\-]*:")
+
+
+def is_absolute_reference(v):
+    """True when `v` carries a URI scheme (`urn:`, `did:`, `https:`, `doc:`, ...).
+
+    A bare label is not accepted as a first-hop authority: it is spelled exactly like a hop id,
+    so the record cannot show it points outside itself. Any scheme is accepted, because which
+    scheme a record uses is not something this checker gets to decide.
+    """
+    return bool(_SCHEME.match(v or ""))
 
 
 def _validate(chains):
@@ -253,7 +263,7 @@ def check_chain(chain):
                 out.append((hid, "authority_not_resolvable"))
         else:
             auth = (h.get("authority") or "").strip()
-            if not auth.startswith(FIRST_HOP_EXTERNAL_PREFIX):
+            if not is_absolute_reference(auth):
                 out.append((hid, "authority_not_resolvable"))
         seen.append(hid)
         prev_hid = hid
@@ -375,6 +385,10 @@ def selftest():
     sp["hops"][1]["id"] = "h2 "
     sp["hops"][1]["follows"] = " h1 "
     checks["surrounding_whitespace_is_not_a_finding"] = check_chain(sp) == []
+    checks["url_authority_counts_as_external"] = is_absolute_reference("https://example.com/policy#9.2")
+    checks["urn_and_did_still_count"] = (is_absolute_reference("urn:example:policy")
+                                         and is_absolute_reference("did:web:example.com"))
+    checks["bare_label_is_not_external"] = not is_absolute_reference("policy-clause-9.2")
     checks["empty_scope_entry_is_dropped_and_counted"] = (
         empty_scope_entries([{"id": "x", "hops": [{"id": "a", "scope": ["", "read"]}]}]) == 1)
     cs = copy.deepcopy(base)
