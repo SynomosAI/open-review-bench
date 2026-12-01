@@ -122,6 +122,11 @@ def render(conf, phase, cards):
         out.write("| %s | %s | %d |\n" % (
             ph, ", ".join("`%s` %s" % (i, by_card[i]["field"]) for i in ids), len(ids)))
 
+    out.write("\n## The theory difference, in one sentence\n\n")
+    out.write("A standard gives a level number; we give the name of a missing field. A number "
+              "hides which stage was short; a name does not. This is the `ITU-2` row, said once. "
+              "Until 2026-12-02 the sentence was on the Chinese page only.\n")
+
     out.write("\n## What this does not prove\n\n")
     for r in conf["rows"]:
         if r["verdict"] == "absent":
