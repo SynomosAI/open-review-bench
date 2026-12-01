@@ -1,5 +1,5 @@
 {
- "at": "2026-12-01T17:54:54+0800",
+ "at": "2026-12-01T17:58:16+0800",
  "stations": [
   {
    "station": "environment",
@@ -148,7 +148,7 @@
   {
    "station": "outreach drafts",
    "ok": true,
-   "detail": "2 draft(s), clean",
+   "detail": "3 draft(s), clean",
    "extra": {}
   },
   {
