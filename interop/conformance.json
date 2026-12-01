@@ -1,0 +1,139 @@
+{
+ "note": "Every source below was read from the URL on the date shown. Requirements are paraphrased, not quoted at length. A citation here is a reference, not an endorsement: no body named here has seen this bench.",
+ "sources": {
+  "x1254": {
+   "title": "ITU-T X.1254 (2020) Entity authentication assurance framework",
+   "url": "https://www.itu.int/rec/dologin_pub.asp?lang=e&id=T-REC-X.1254-202009-I!!PDF-E&type=items",
+   "read": "2026-12-01",
+   "what_it_values": "the three phases (enrolment, credential management, entity authentication); IAL / AAL / FAL kept as separate options rather than one ordinal level; guidance for mapping other schemes onto its levels and for exchanging authentication results across schemes (clauses 6.6, 6.7, 8)"
+  },
+  "vc20": {
+   "title": "W3C Verifiable Credentials Data Model 2.0 (Recommendation, May 2025)",
+   "url": "https://www.w3.org/TR/vc-data-model-2.0/",
+   "read": "2026-12-01",
+   "what_it_values": "explicit conformance classes (document / issuer / verifier); a verifier that MUST produce errors on non-conforming input; a written verification algorithm (clause 7.1); a securing mechanism identified per credential (clause 4.9); status evaluation (A.8); a warning that verification can leak correlation (clause 8.11)"
+  },
+  "didcore": {
+   "title": "W3C Decentralized Identifiers (DIDs) v1.0 (Recommendation)",
+   "url": "https://www.w3.org/TR/did-core/",
+   "read": "2026-12-01",
+   "what_it_values": "verification methods that may be embedded or referenced by URL and MUST carry id / type / controller (clause 5.4); resolution and dereferencing as separate processes with defined inputs and metadata (clauses 7.1, 7.2); revocation of a verification method (clause 9.8)"
+  },
+  "scitt": {
+   "title": "IETF RFC 9943 An Architecture for Trustworthy and Transparent Digital Supply Chains (June 2026)",
+   "url": "https://www.rfc-editor.org/rfc/rfc9943.pdf",
+   "read": "2026-12-01",
+   "what_it_values": "Issuer / Transparency Service / Relying Party as distinct roles; a Receipt as proof of registration; a linear, replayable log so a relying party can audit consistency; content-agnostic statements"
+  }
+ },
+ "rows": [
+  {
+   "id": "ITU-1",
+   "source": "x1254",
+   "citation": "clause 8 (8.1 enrolment, 8.2 credential management, 8.3 entity authentication)",
+   "requirement": "Assurance is assessed per phase; a scheme states what it requires at each of the three phases.",
+   "our_artifact": "interop/phase-map.json",
+   "verdict": "covered",
+   "why": "All 19 of our cards are assigned to one of the three phases; the checker refuses a card with no phase. We state what we hold per phase and what we do not."
+  },
+  {
+   "id": "ITU-2",
+   "source": "x1254",
+   "citation": "clause 8.1, and the rule that the achieved level is the level of the weakest phase",
+   "requirement": "A single assurance level is derived from the lowest phase, which is what makes a level number comparable between schemes.",
+   "our_artifact": "gap-cards/gap_cards.json",
+   "verdict": "analogous",
+   "why": "We do not compute a level. We name the field that is missing at the phase where it is missing, and print no number that could be compared. This is the deliberate difference: a level hides which phase is short; a card does not."
+  },
+  {
+   "id": "ITU-3",
+   "source": "x1254",
+   "citation": "clause 6.6 mapping and 6.7 exchanging results",
+   "requirement": "Schemes should be mappable to each other and results exchangeable, with the mapping stated rather than assumed.",
+   "our_artifact": "interop/conformance.json",
+   "verdict": "analogous",
+   "why": "This file is a mapping table, not a mapping engine: each row says covered / analogous / absent and why. It is a place to record disagreements about a mapping, which is what a mapping claim needs in order to be argued with."
+  },
+  {
+   "id": "ITU-4",
+   "source": "x1254",
+   "citation": "clause 10 threats and controls",
+   "requirement": "Threats are enumerated per phase with the controls that mitigate them.",
+   "our_artifact": "security_check.py",
+   "verdict": "analogous",
+   "why": "We enumerate ten concrete attacks (edit a card, delete a card, truncate, rewrite a row, inject an instruction, flood, oversized plan, path-shaped field, restore from copy, lookalike script) and show the expected detection. These are attacks on our artifacts, not on a credential exchange; we do not cover authenticator compromise."
+  },
+  {
+   "id": "VC-1",
+   "source": "vc20",
+   "citation": "clause 1.3 Conformance",
+   "requirement": "A conforming verifier consumes conforming documents and MUST produce errors when a non-conforming document is detected.",
+   "our_artifact": "none",
+   "verdict": "absent",
+   "why": "We are not a VC verifier and do not claim conformance to this specification. Our probe reads one English sentence, not a credential document, and its output is a shape (GAP / SUBJECT / HUMAN / EMPTY), not an error set."
+  },
+  {
+   "id": "VC-2",
+   "source": "vc20",
+   "citation": "clause 4.9 Securing Mechanisms",
+   "requirement": "A credential states which securing mechanism protects it; conformance does not depend on which one.",
+   "our_artifact": "human_sign.py",
+   "verdict": "absent",
+   "why": "We sign our own records and dossiers, and we do not sign credentials. The rule we took from this clause is structural: identify the mechanism in the artifact rather than assume it, so a record says demo key or holder key and a reader can tell which."
+  },
+  {
+   "id": "VC-3",
+   "source": "vc20",
+   "citation": "clause 7.1 Verification algorithm, clause A.8 Status",
+   "requirement": "Verification is a written algorithm; status is evaluated when present, and verification does not imply the truth of the claims.",
+   "our_artifact": "probe.py",
+   "verdict": "analogous",
+   "why": "Our matcher is a written algorithm with no model and no key, and it returns a shape and never a verdict. Status: GAP-08 checks that a grant-current statement exists, it does not perform a revocation check. We took the sentence 'verification is not truth' as a design rule and print it on every reply."
+  },
+  {
+   "id": "VC-4",
+   "source": "vc20",
+   "citation": "clause 8.11 Correlation during verification",
+   "requirement": "Verification can leak who is checking whom; a scheme is urged not to introduce correlation.",
+   "our_artifact": "probe.py",
+   "verdict": "covered",
+   "why": "The probe makes no network call, holds no identifier of the asker, and writes only the local output files the operator names. There is nothing in it that can tell a third party that a check happened."
+  },
+  {
+   "id": "DID-1",
+   "source": "didcore",
+   "citation": "clause 5.4 Verification Methods (embedded or referenced, MUST carry id / type / controller)",
+   "requirement": "A verification method is identified unambiguously and may be referenced rather than embedded.",
+   "our_artifact": "gap-cards/gap_cards.json",
+   "verdict": "analogous",
+   "why": "GAP-19 asks whether a verifier was declared, and GAP-06/GAP-09 ask whether the grantee or producer was enrolled. We check the declaration exists; we do not resolve a DID document and do not validate key material."
+  },
+  {
+   "id": "DID-2",
+   "source": "didcore",
+   "citation": "clauses 7.1 Resolution and 7.2 Dereferencing",
+   "requirement": "Resolution and dereferencing are separate processes with stated inputs, outputs and metadata.",
+   "our_artifact": "none",
+   "verdict": "absent",
+   "why": "We have no resolver and no dereferencer. GAP-01 asks whether a registry root exists; that is a question about a missing object, not a resolution implementation."
+  },
+  {
+   "id": "SCITT-1",
+   "source": "scitt",
+   "citation": "section 5, roles: Issuer, Transparency Service, Relying Party; Receipt as proof of registration",
+   "requirement": "Registration produces a receipt a relying party can check offline; the log is replayable for consistency.",
+   "our_artifact": "locks.py",
+   "verdict": "analogous",
+   "why": "records/ledger-lock.json holds a row count, a head digest and per-row digests, so a replay detects truncation and in-place edits; that is a receipt-like artifact. We are not a Transparency Service and issue no COSE receipt; nothing here is registered with a third party."
+  },
+  {
+   "id": "SCITT-2",
+   "source": "scitt",
+   "citation": "section 1, content-agnostic statements",
+   "requirement": "The transparency layer should not be tied to one content type.",
+   "our_artifact": "probe.py",
+   "verdict": "covered",
+   "why": "The matcher has no vocabulary of its own beyond the 19 fields it admits; anyone can add a check through import_plan.py without a new content type. This is a structural parallel, not an implementation of the RFC."
+  }
+ ]
+}
