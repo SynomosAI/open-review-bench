@@ -35,6 +35,19 @@ Open a review-request issue and state one thing. Within about a minute a workflo
 
 Every reply is stamped `machine reply`, says it is a string match rather than a review, and appears **once per issue**. A human reply, if any, comes separately. See issue #1–#3 in this repository for the three runs that proved it, one of which shows the second trigger being cancelled instead of answering twice.
 
+```mermaid
+flowchart LR
+  IN["someone writes one sentence"] --> E{"R0 · Echo<br/>string match, no model"}
+  E -->|"lands on a gap card"| G["GAP<br/>card · why undecidable · who can close"]
+  E -->|"names a subject"| S["SUBJECT<br/>one command to pull the whole history"]
+  E -->|"matches nothing"| H["HUMAN<br/>three things a person needs"]
+  E -->|"empty"| M["EMPTY<br/>what to put in"]
+  G --> S1["R1 · named seat<br/>statement of computed readings only"]
+  H --> S1
+  S --> S1
+  S1 --> P["R2 · holder<br/>signs, or refuses in writing"]
+  P --> W["R3 · independent witness<br/>the only round that may say verified"]
+```
 ### Three parts
 
 | Part | What it does | Entry point |
