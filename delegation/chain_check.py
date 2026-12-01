@@ -217,10 +217,24 @@ def empty_scope_entries(chains):
     return sum(len([x for x in h["scope"] if not str(x).strip()]) for c in chains for h in c["hops"])
 
 
+def duplicate_hop_ids(chains):
+    """How many hops reuse an id already used earlier in the same chain."""
+    n = 0
+    for c in chains:
+        seen = set()
+        for h in c["hops"]:
+            hid = str(h["id"]).strip()
+            if hid in seen:
+                n += 1
+            seen.add(hid)
+    return n
+
+
 def limitations(chains):
     """What this run did not compare. The text output prints these; the JSON must too."""
     cmp_, skip_ = budget_pairs(chains)
     return {"empty_scope_entries": empty_scope_entries(chains),
+            "duplicate_hop_ids": duplicate_hop_ids(chains),
             "unreadable_expires": unreadable_expires(chains),
             "budget_pairs_compared": cmp_,
             "budget_pairs_not_comparable": skip_}
@@ -267,6 +281,9 @@ def check_chain(chain):
                     if b.get("currency") == prev_budget.get("currency") and \
                             pc is not None and cc is not None and cc > pc:
                         out.append((hid, "budget_widens"))
+            if hid in seen:
+                # two hops share one id, so nothing can resolve to it unambiguously
+                out.append((hid, "authority_not_resolvable"))
             auth = (h.get("authority") or "").strip()
             if auth not in seen:
                 out.append((hid, "authority_not_resolvable"))
@@ -305,6 +322,10 @@ def render(chains, notes=None):
               "This says which named field is missing, not whether the delegation is lawful."]
     if notes:
         lim = limitations(chains)
+        ndup = lim["duplicate_hop_ids"]
+        if ndup:
+            lines += ["", "%d hop id(s) are used more than once in their chain; no authority can "
+                      "resolve to such an id." % ndup]
         nempty = lim["empty_scope_entries"]
         if nempty:
             lines += ["", "%d empty scope entr(y/ies) were dropped before comparison." % nempty]
@@ -402,6 +423,10 @@ def selftest():
     e = copy.deepcopy(base); e["hops"][1]["scope"] = ["read", ""]
     bj = json.loads(as_json([e]))
     checks["json_reports_what_it_did_not_compare"] = bj["notes"]["empty_scope_entries"] == 1
+    dp = copy.deepcopy(base); dp["hops"][1]["id"] = "h1"
+    checks["duplicate_hop_id_is_not_clean"] = ("authority_not_resolvable" in [f for _, f in check_chain(dp)])
+    checks["duplicate_hop_id_is_counted"] = duplicate_hop_ids([dp]) == 1
+    checks["unique_ids_are_counted_as_zero"] = duplicate_hop_ids(chains) == 0
     dj = json.loads(as_json([m]))
     checks["json_reports_unreadable_dates"] = dj["notes"]["unreadable_expires"] == 1
     cj = json.loads(as_json(aip, notes))
