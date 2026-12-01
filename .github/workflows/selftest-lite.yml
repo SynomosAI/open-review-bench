@@ -1,0 +1,9 @@
+name: selftest-lite
+on:
+  push:
+    branches: [main]
+jobs:
+  hi:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
