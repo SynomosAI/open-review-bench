@@ -153,8 +153,18 @@ def match(text, gaps, subjects):
     return cards, subj_hits
 
 
+MAX_TEXT = 8000   # longer than this gets one fixed answer instead of a scan
+
+
 def reply(text, gaps, subjects, records_path):
     """Four fixed formats, one per outcome. Shape never varies inside a kind."""
+    if len(text) > MAX_TEXT:
+        body = ["### `HUMAN` — I read too much", "",
+                "| What happened | What to do |", "|---|---|",
+                "| the text is %d characters, over the %d limit | send one sentence, or one clause, per issue |" % (len(text), MAX_TEXT),
+                "", "**Next:** cut it to the one claim you want looked at.", "", MACHINE_STAMP, "", FOOTER]
+        return "unknown-human", chr(10).join(body)
+
     cards, subj = match(text, gaps, subjects)
 
     if not text.strip():
