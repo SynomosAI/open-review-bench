@@ -1,0 +1,14 @@
+{
+  "author": "example only — not a third party, written to show the shape",
+  "title": "A stranger's assurance checklist, as they would hand it over",
+  "source": "handed over in a meeting; file kept as given",
+  "version": "2026-11",
+  "checks": [
+    {"id": "E01", "field": "passport_subject", "question": "does each passport name the subject it was issued to?"},
+    {"id": "E02", "field": "verifier_declared", "question": "is the verifier named, and is it the one the issuer enrolled?"},
+    {"id": "E03", "field": "scope_covers_act", "question": "does the scope of the grant cover the act performed?"},
+    {"id": "E04", "field": "segregation_attested", "question": "is client asset segregation attested by someone other than the operator?"},
+    {"id": "E05", "field": "model_quality", "question": "has the credit model been independently validated?"},
+    {"question": "and is that enough for a regulator?"}
+  ]
+}
