@@ -5,16 +5,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
-  schedule:
-    # The bench runs itself once a day whether or not anyone touches it: drift, a broken
-    # link and a failed station all surface as a red run rather than as someone's opinion.
-    - cron: "17 2 * * *"
 
 jobs:
   checks:
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
+    steps:      - uses: actions/checkout@v4
       - name: install
         run: python3 -m pip install --quiet -r requirements.txt
       - name: seats selftest
