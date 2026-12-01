@@ -1,0 +1,166 @@
+{
+ "at": "2026-12-01T16:48:52+0800",
+ "stations": [
+  {
+   "station": "environment",
+   "ok": true,
+   "detail": "python 3.13.18, cryptography 45.0.7",
+   "extra": {}
+  },
+  {
+   "station": "probe self-test",
+   "ok": true,
+   "detail": "9 checks",
+   "extra": {
+    "checks": {
+     "english_gap_field_hits_card": true,
+     "chinese_alias_hits_card": true,
+     "unknown_goes_to_a_human": true,
+     "empty_asks_for_object": true,
+     "never_claims_a_verdict": true,
+     "states_its_permissions": true,
+     "one_shape_per_outcome": true,
+     "table_in_every_reply": true,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "station": "probe four shapes",
+   "ok": true,
+   "detail": "4/4 shapes render with their own header",
+   "extra": {
+    "GAP": "### `GAP` — this lands on a gap we already admit",
+    "SUBJECT": "### `SUBJECT` — we hold records for this",
+    "HUMAN": "### `HUMAN` — nothing matched, a person has to look",
+    "EMPTY": "### `EMPTY` — I read nothing"
+   }
+  },
+  {
+   "station": "seats self-test",
+   "ok": true,
+   "detail": "7 checks, 7 items",
+   "extra": {}
+  },
+  {
+   "station": "seats table build",
+   "ok": true,
+   "detail": "table built, 9 voice files (rc=0)",
+   "extra": {
+    "rc": 0,
+    "err": ""
+   }
+  },
+  {
+   "station": "gap cards",
+   "ok": true,
+   "detail": "19 cards, 2/9/8",
+   "extra": {
+    "checks": {
+     "nineteen": true,
+     "every_card_has_owner": true,
+     "every_card_has_rerun": true,
+     "no_false_claim": true,
+     "bilingual": true,
+     "english_first": true,
+     "counts_sum_to_nineteen": true
+    }
+   }
+  },
+  {
+   "station": "dossier rebuild + tamper refusal",
+   "ok": true,
+   "detail": "core+ops rebuilt; tampered record refused",
+   "extra": {
+    "core": {
+     "rc": 0,
+     "err": ""
+    },
+    "ops": {
+     "rc": 0,
+     "err": ""
+    },
+    "tamper": {
+     "rc": 2,
+     "out": "90771eb6d5997717e36002c0000425d2157dcd7fe7f9026d82aeb, record says sha256:3a0f0a015c25b747b86915fac2b44900f9867badfd6542a379c07bcf8f472bc8)\nA dossier built on a broken chain is worse than no dossier.\n"
+    }
+   }
+  },
+  {
+   "station": "signing self-test",
+   "ok": true,
+   "detail": "4 checks incl. refusal path",
+   "extra": {
+    "checks": {
+     "ai_seat_refused": true,
+     "holder_signs": true,
+     "verify_ok": true,
+     "tamper_refused": true
+    }
+   }
+  },
+  {
+   "station": "records chain",
+   "ok": true,
+   "detail": "6 records, genesis + 5 chained",
+   "extra": {
+    "subjects": [
+     "FG-TIDA-WG0-056 / fx_md_class3_pacemaker_vigilance",
+     "运转:CI",
+     "骨架:核心不变量"
+    ]
+   }
+  },
+  {
+   "station": "uc30 fixtures",
+   "ok": true,
+   "detail": "52 fixtures, digest_stable 30e36d64ac9c28a3",
+   "extra": {
+    "digest": "30e36d64ac9c28a3b263f8d1f7fcce91bfd853ab744353b28cb4230b55068d1f"
+   }
+  },
+  {
+   "station": "plan import",
+   "ok": true,
+   "detail": "import self-test 7 checks",
+   "extra": {}
+  },
+  {
+   "station": "card twins",
+   "ok": true,
+   "detail": "19/19 cards survived a lookalike",
+   "extra": {}
+  },
+  {
+   "station": "format lock and schemas",
+   "ok": true,
+   "detail": "locks 0 problems; formats ok",
+   "extra": {
+    "locks": 0,
+    "formats": 0
+   }
+  },
+  {
+   "station": "tamper and delete drills",
+   "ok": true,
+   "detail": "10 attack cases behaved as claimed",
+   "extra": {}
+  },
+  {
+   "station": "page links",
+   "ok": true,
+   "detail": "\"broken\": 0,",
+   "extra": {}
+  },
+  {
+   "station": "pinned theory texts",
+   "ok": true,
+   "detail": "5 public texts checked, 0 problems",
+   "extra": {
+    "bad": []
+   }
+  }
+ ],
+ "passed": 16,
+ "total": 16
+}
