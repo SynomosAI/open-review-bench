@@ -167,6 +167,19 @@ def s_interop():
     return ok, (r["out"] or r["err"]).strip()[-120:], {}
 
 
+def s_worksheet():
+    a = run([PY, os.path.join("interop", "make_worksheet.py"), "--check"])
+    b = run([PY, os.path.join("interop", "file_worksheet.py"), "--selftest"])
+    c = run([PY, os.path.join("interop", "file_worksheet.py"), "--file",
+             os.path.join("examples", "filled_sample.json"), "--dry-run"])
+    d = run([PY, os.path.join("interop", "file_worksheet.py"), "--file",
+             os.path.join("interop", "worksheet.json"), "--dry-run"])
+    ok = (a["rc"] == 0 and b["rc"] == 0 and c["rc"] == 0
+          and d["rc"] != 0 and "REFUSED" in d["out"])
+    note = "worksheet 12 rows, 7 selftests, example dry-run ok, unfilled form refused"
+    return ok, note, {}
+
+
 def s_locks():
     a = run([PY, "locks.py", "--verify"])
     b = run([PY, "schema_check.py"])
@@ -221,6 +234,7 @@ def main(argv=None):
     station("plan import", s_import)
     station("card twins", s_twins)
     station("interop table", s_interop)
+    station("outside worksheet", s_worksheet)
     station("format lock and schemas", s_locks)
     station("tamper and delete drills", s_attack)
     station("page links", s_links)
