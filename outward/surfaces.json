@@ -62,7 +62,7 @@
   ]
  },
  "urls": {
-  "count": 39,
+  "count": 43,
   "by_domain": {
    "github.com": 18,
    "github-com.translate.goog": 13,
@@ -70,9 +70,13 @@
    "aicodereview.cc": 1,
    "awesomeagents.ai": 1,
    "codeload.github.com": 1,
+   "doc.biscuitsec.org": 1,
    "github.blog": 1,
    "github.github.io": 1,
-   "partnerinai.com": 1
+   "openfga.dev": 1,
+   "partnerinai.com": 1,
+   "research.google": 1,
+   "www.rfc-editor.org": 1
   },
   "items": {
    "https://aicodereview.cc/blog/ai-code-review-large-codebase/": [
@@ -84,6 +88,10 @@
    "https://codeload.github.com/SynomosAI/open-review-bench/zip/refs/heads/main": [
     "docs/pins.md",
     "docs/pins.zh-CN.md"
+   ],
+   "https://doc.biscuitsec.org/": [
+    "COMPETITORS.md",
+    "COMPETITORS.zh-CN.md"
    ],
    "https://github-com.translate.goog/SynomosAI/open-review-bench/blob/main/COMPETITORS.zh-CN.md?_x_tr_sl=zh-CN&_x_tr_tl=en&_x_tr_hl=en": [
     "COMPETITORS.zh-CN.md"
@@ -201,6 +209,10 @@
    "https://github.github.io/gh-aw/blog/2026-01-13-meet-the-workflows/": [
     "COMPETITORS.md"
    ],
+   "https://openfga.dev/": [
+    "COMPETITORS.md",
+    "COMPETITORS.zh-CN.md"
+   ],
    "https://partnerinai.com/blogs/open-source-ai-scrum-team-github-issues-review": [
     "COMPETITORS.md"
    ],
@@ -209,6 +221,14 @@
    ],
    "https://raw.githubusercontent.com/ecology9191/skills/HEAD/skills/engineering/triage/SKILL.md": [
     "COMPETITORS.md"
+   ],
+   "https://research.google/pubs/macaroons-cookies-with-contextual-caveats-for-decentralized-authorization-in-the-cloud/": [
+    "COMPETITORS.md",
+    "COMPETITORS.zh-CN.md"
+   ],
+   "https://www.rfc-editor.org/rfc/rfc9396": [
+    "COMPETITORS.md",
+    "COMPETITORS.zh-CN.md"
    ]
   }
  },
@@ -246,7 +266,8 @@
     "outreach/ats-cover-letter.md"
    ],
    "delegation/chain_check.py --file --json": [
-    "docs/delegation.md"
+    "docs/delegation.md",
+    "docs/delegation.zh-CN.md"
    ],
    "delegation/chain_check.py --selftest": [
     "docs/delegation.md",
@@ -373,17 +394,18 @@
    "probe.py --out --text": [
     "FORMATS.md",
     "FORMATS.zh-CN.md",
+    "OUTREACH.md",
     "PANORAMA.md",
-    "PANORAMA.zh-CN.md"
+    "PANORAMA.zh-CN.md",
+    "TRY.md",
+    "TRY.zh-CN.md"
    ],
    "probe.py --selftest": [
     "FORMATS.md",
     "FORMATS.zh-CN.md"
    ],
    "probe.py --text": [
-    "OUTREACH.md",
-    "TRY.md",
-    "TRY.zh-CN.md"
+    "TRIAL.md"
    ],
    "schema_check.py": [
     "docs/formats-standard.md",
