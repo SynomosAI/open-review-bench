@@ -12,7 +12,7 @@ decided from the record alone is narrower, and it is enough to be useful:
 | `order_undeclared` | a hop does not say which hop it follows |
 | `scope_widens` | a hop's scope is not a subset of the hop it rests on |
 | `expires_widens` | a hop expires later than the hop it rests on, or does not say when it expires |
-| `authority_not_resolvable` | a hop's authority points at no earlier hop, and is not an external reference for the first hop |
+| `authority_not_resolvable` | a hop's authority points at no earlier hop; for the first hop, the authority is not an absolute reference (it carries no URI scheme), so the record cannot show it points outside itself |
 | `depth_exceeded` | the chain is longer than the `max_depth` it itself declares |
 | `budget_widens` | a hop's ceiling is higher than the one it rests on, is missing under a parent that stated one, or is in another currency than the parent's |
 
@@ -123,6 +123,11 @@ unreadable. `--json` is for reading, not for gating.
   authenticated party.
 - It does not check that scope subsets are semantically correct: `["read"]` is a subset of
   `["read","pay"]` because the strings match, not because the meanings were compared.
+- A first hop's authority is accepted with **any** URI scheme (`urn:`, `did:`, `doc:`,
+  `https:`, `mailto:`, ...): which scheme a record uses is not ours to decide. A bare label such as
+  `policy-clause-9.2` is not accepted, because it is spelled exactly like a hop id. Before 2026-12-02
+  only four prefixes (`urn:`, `did:`, `org:`, `ext:`) were accepted, so an HTTP policy link was wrongly
+  reported as unresolvable; the rule was widened on that date and this sentence is the disclosure.
 - Surrounding whitespace is not a difference: `" read "` in a scope list and `"h1 "` after `follows`
   are trimmed before comparison, so a hand-typed record is not accused of widening over a space. Case
   is **not** trimmed, because `READ` and `read` may be two different permissions. An empty scope
