@@ -4,7 +4,10 @@
 
 This is the thing we said we would write: the four delegation invariants turned into the shape a
 conformance laboratory already works in — test purposes, a precondition, a selection rule, a
-verdict vocabulary, and an implementation conformance statement. It is **not** an abstract test
+verdict vocabulary, and an implementation conformance statement. **Two-page attachment**:
+[`delegation-suite.pdf`](delegation-suite.pdf), built from `ats/purposes.json` by
+`ats/build_pdf.py` (no font embedded, no dependency, fixed dates, so `--check` can prove the
+committed PDF is exactly what the script builds). It is **not** an abstract test
 suite in TTCN-3 (ITU-T X.292), and no laboratory has reviewed or adopted it. What it is is a
 document a laboratory can pick up without rewriting our intentions from scratch.
 
