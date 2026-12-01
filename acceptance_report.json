@@ -1,5 +1,5 @@
 {
- "at": "2026-12-01T17:08:02+0800",
+ "at": "2026-12-01T17:10:27+0800",
  "stations": [
   {
    "station": "environment",
@@ -150,6 +150,12 @@
    "extra": {}
   },
   {
+   "station": "roles and permissions",
+   "ok": true,
+   "detail": "9 contributions, 5 roles -> roles-report.md",
+   "extra": {}
+  },
+  {
    "station": "format lock and schemas",
    "ok": true,
    "detail": "locks 0 problems; formats ok",
@@ -179,6 +185,6 @@
    }
   }
  ],
- "passed": 19,
- "total": 19
+ "passed": 20,
+ "total": 20
 }
