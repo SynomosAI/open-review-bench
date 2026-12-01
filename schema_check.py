@@ -138,6 +138,8 @@ def all_checks():
     problems += p; groups.append(("upstream test assets", n))
     p, n = check_collection(os.path.join(HERE, "ats", "purposes.json"), "test_purpose", key="purposes")
     problems += p; groups.append(("test purposes", n))
+    p, n = check_jsonl(os.path.join(HERE, "interop", "filed.jsonl"), "filing")
+    problems += p; groups.append(("filings", n))
 
     sample = os.path.join(HERE, "examples", "plan_sample.json")
     if os.path.exists(sample):
@@ -167,7 +169,8 @@ def selftest():
     tmp = tempfile.mkdtemp()
 
     # 1. every schema parses and names itself
-    for name in ("gap_card", "record", "plan", "seat", "report"):
+    for name in ("gap_card", "record", "plan", "seat", "report", "filing",
+                 "upstream_test", "test_purpose"):
         s = load_schema(name)
         if not s.get("name"):
             bad.append("schema %s has no name" % name)
