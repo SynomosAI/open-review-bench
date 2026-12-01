@@ -12,6 +12,8 @@ Three routes, ordered by the effort you are willing to spend. **None requires cr
 
 ### 1. Say one line (cheapest)
 
+A GitHub account is required, and nothing else is: an anonymous visit to that link is redirected to `github.com/login` (measured 2026-12-01).
+
 Open a [review-request issue](https://github.com/SynomosAI/open-review-bench/issues/new?template=review-request.yml) stating which scenario or clause you think is not covered, or which check you think is wrong.
 
 We do exactly two things: decide whether the existing chain (verifier / fixtures / gap cards) already covers it, and — if it does not — open a [gap card](gap-cards/gap_cards.md) naming who can close it.
