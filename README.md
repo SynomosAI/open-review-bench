@@ -20,6 +20,17 @@ When a standard or a test case goes up for review, there are usually only two op
 - **One dossier per subject.** `run / coverage / issue / fix / witness / vote / approval` are chained by `prev + digest` in time order. Break the chain and the dossier refuses to be written; a missing record class is named on the spot.
 - **Signing is a human act.** The Ed25519 private key stays with the holder. A seat has no key, and signing on someone's behalf is refused in code.
 
+### One line in, one answer out, without anyone watching
+
+Open a review-request issue and state one thing. Within about a minute a workflow answers, with no model and no key involved:
+
+- it matches your sentence against the 19 gap cards and the recorded subjects;
+- a known gap → it replies with what we have, why we cannot decide, and who can close it;
+- a known subject → it replies with the command that pulls that subject's whole history;
+- nothing matched → it replies asking for three things (object, evidence location, what depth you can go to).
+
+Every reply is stamped `machine reply`, says it is a string match rather than a review, and appears **once per issue**. A human reply, if any, comes separately. See issue #1–#3 in this repository for the three runs that proved it, one of which shows the second trigger being cancelled instead of answering twice.
+
 ### Three parts
 
 | Part | What it does | Entry point |
@@ -84,6 +95,17 @@ python dossier/approval_dossier.py --records records/all.jsonl --subject '骨架
 - **每句话都是算出的事实**：席位发声稿只允许写刚算出来的读数，禁用词命中就不许落地；
 - **每个 subject 一部审批卷**：`run / coverage / issue / fix / witness / vote / approval` 按时间串成 `prev + digest` 链，断链就拒绝出卷，缺哪类当场点名；
 - **签核是人做的事**：Ed25519 私钥在持有人手上，AI 席位没有钥，代签直接拒。
+
+### 一句话进去，一句回答出来，不需要人盯着
+
+开一个 review-request issue，写一件事。大约一分钟内工作流会回：不调模型、不读密钥。
+
+- 拿你这句话去比对 19 张缺口卡与台账里的 subject；
+- 命中已知缺口 → 回"我们有什么、为什么判不了、谁能关门"；
+- 命中已知 subject → 回一条能把该 subject 全部历史调出来的命令；
+- 什么都没命中 → 回"请补三样：对象、证据位置、你能做到哪一步"。
+
+每条回复都带 `machine reply` 章，写明这是字符串匹配而不是评审，且**一个 issue 只回一条**；人工回复（如果有）另起一条。仓内 #1–#3 是三次实跑，其中一次可以看到第二次触发被取消，而不是回了两条。
 
 ### 三个模块
 
