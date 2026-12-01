@@ -12,9 +12,9 @@ Three routes, ordered by the effort you are willing to spend. **None requires cr
 
 ### 1. Say one line (cheapest)
 
-Open a [review-request issue](../../issues/new?template=review-request.yml) stating which scenario or clause you think is not covered, or which check you think is wrong.
+Open a [review-request issue](https://github.com/SynomosAI/open-review-bench/issues/new?template=review-request.yml) stating which scenario or clause you think is not covered, or which check you think is wrong.
 
-We do exactly two things: decide whether the existing chain (verifier / fixtures / gap cards) already covers it, and — if it does not — open a [gap card](../gap-cards/gap_cards.md) naming who can close it.
+We do exactly two things: decide whether the existing chain (verifier / fixtures / gap cards) already covers it, and — if it does not — open a [gap card](gap-cards/gap_cards.md) naming who can close it.
 
 **This does not make you a witness**, and we will not put your name anywhere that reads "confirmed by an outside party".
 
