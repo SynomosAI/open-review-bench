@@ -1,4 +1,4 @@
-# Acceptance run 2026-12-01T16:48:52+0800
+# Acceptance run 2026-12-01T16:54:42+0800
 
 | # | station | result | detail |
 |---|---|---|---|
@@ -14,12 +14,13 @@
 | 10 | uc30 fixtures | PASS | 52 fixtures, digest_stable 30e36d64ac9c28a3 |
 | 11 | plan import | PASS | import self-test 7 checks |
 | 12 | card twins | PASS | 19/19 cards survived a lookalike |
-| 13 | format lock and schemas | PASS | locks 0 problems; formats ok |
-| 14 | tamper and delete drills | PASS | 10 attack cases behaved as claimed |
-| 15 | page links | PASS | "broken": 0, |
-| 16 | pinned theory texts | PASS | 5 public texts checked, 0 problems |
+| 13 | interop table | PASS | 12 rows: 3 covered, 6 analogous, 3 absent -> interop-report.md |
+| 14 | format lock and schemas | PASS | locks 0 problems; formats ok |
+| 15 | tamper and delete drills | PASS | 10 attack cases behaved as claimed |
+| 16 | page links | PASS | "broken": 0, |
+| 17 | pinned theory texts | PASS | 5 public texts checked, 0 problems |
 
-16 of 16 stations passed.
+17 of 17 stations passed.
 
 ## What this does not prove
 
