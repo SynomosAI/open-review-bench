@@ -1,0 +1,55 @@
+# 全景页（中文页）
+
+English: [PANORAMA.md](PANORAMA.md) · [machine translation](https://github-com.translate.goog/SynomosAI/open-review-bench/blob/main/PANORAMA.md?_x_tr_sl=en&_x_tr_tl=zh-CN)
+
+一页。若后面的页面与这页冲突，改后面那些页，不改这页。
+
+## 一句话
+
+你写一句关于某个保证案的话，一个里面没有模型的匹配器回答：这落在哪个我们已承认的缺口上，
+或者——得由人来判。
+
+这就是全部产品。仓里别的东西，要么在支撑这句话，要么是这句话为真的证据。
+
+## 三个门
+
+| 你想 | 就跑 | 得到 |
+|---|---|---|
+| 试一句 | `python probe.py --text "…" --out out/x` | 四种形状之一，以及落在哪张卡 |
+| 判断这个台子是否诚实 | `python acceptance.py` | 每一站逐条通过或失败，不给会掩盖失败的总结 |
+| 以外部身份反驳某一行 | 填 `interop/worksheet.json`，再跑 `python interop/file_worksheet.py --file interop/worksheet.json` | `interop/filed.jsonl` 里多一行 |
+
+别的都不必先碰。剩下那些脚本，是留给"凭什么信你"这个问题的，不是第一天要用的。
+
+## 四层，各自为什么存在
+
+| 层 | 内容 | 存在理由 | 可否增长 |
+|---|---|---|---|
+| **核心** | `probe.py`、`gap-cards/`、`records/`、`twin_check.py`、`acceptance.py` | 回答那句话，并证明答案可复现 | 只修，不增 |
+| **证据** | `locks.py`、`security_check.py`、`finance_probe.py`、`uc30/`、`dossier/`、`seat_voice.py`、`human_sign.py` | 把"信我们"换成"跑这个" | 只修，不增 |
+| **接口** | `interop/`、`interop/filed.jsonl`、`roles/`、`outreach/` | 唯一允许外人写入的地方 | **可以增，这是增长区** |
+| **脚手架** | `schemas/`、`linkcheck.py`、`panorama.py`、`import_plan.py` | 让上面三层对自己的形状保持诚实 | 不增 |
+
+## 你觉得乱，是设计的问题，不是你
+
+2026-11-28 到 12-01 之间加了十件工具：两把锁、十项演练、五份 schema、金融清单、方案导入器、
+十九对近似句、十二行映射表、外部工作表、职责映射、一份草稿输入文稿。每一件单看都站得住，
+合起来超过了任何一个人的记忆容量，而且到刚才为止没有一页总览。这是本仓的缺陷，这一页是修它。
+
+**在 `TRIAL.md` 记满五天之前，冻结新增**：不许再加新工具。允许做的是修已有的，以及等第一个外部人
+在 `interop/filed.jsonl` 里写下第一行。
+
+## 不加形容词的现状
+
+- 外部评审：**0**。每个期望值都出自写匹配器的那只手。
+- 持有人真钥：**未生成**。仓内出现的签名一律是标注过的演示钥。
+- 时间锚：pending，未确认。
+- 贡献包：九个，一个未指派（`C9`），没有一个持自己的 `FG-TIDA-WGx-nnn` 号。同一来源的兄弟包持有
+  编号，那些是格式示例，不是本台的号。
+- 阅读量：0 浏览、0 克隆。
+
+## 只有一小时的话
+
+1. 跑 `python acceptance.py`。有站失败，这一个小时就是修它。
+2. 都过，就读 `interop-report.md` 的"这不证明什么"，逐行核对你是否同意。
+3. 同意，下一个小时不在这个仓里：去找一个人，让他跑一条命令，然后在 `interop/filed.jsonl` 写一行。
