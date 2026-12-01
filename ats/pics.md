@@ -13,9 +13,9 @@ A party bringing its own record should fill the same table about its own record.
 | item | declared | note |
 |---|---|---|
 | record | `delegation/chains.json`, seven chains | invented subjects; no deployment observed |
-| purpose of the record | illustrate six invariants, two clean and five with one named defect each | not a sample of field data |
+| purpose of the record | illustrate seven invariants, two clean and five with one named defect each | not a sample of field data |
 | readable by a stranger offline | yes | one JSON file, one script, no key, no network |
-| decides "is the delegation lawful" | **no** | six fields only |
+| decides "is the delegation lawful" | **no** | seven fields only |
 
 ## 2. Capabilities declared (Y = we support, N = we do not, - = not applicable)
 
