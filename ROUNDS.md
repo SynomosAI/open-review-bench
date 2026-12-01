@@ -28,6 +28,20 @@ Rounds never skip. R0 can answer in a minute because it claims nothing; R1 may s
 - **R2** may not sign for a seat, and may not sign an unreviewed diff.
 - **R3** may not be played by us, and may not be replaced by a model reading the file.
 
+### R0 has a name: Echo
+
+The machine that answers in round R0 is called **Echo**, and it signs every reply that way. The name is a registration, not an honour:
+
+| Field | Value |
+|---|---|
+| Seat id | `voice-echo` (no passport; not one of the nine) |
+| Round | R0 only |
+| May | read issues · post one comment per issue · read this repository |
+| May not | approve · record · label · close · merge · speak as a person |
+| Runs on | GitHub Actions, no model, no key - `probe.py` string match |
+| Reply shape | one of four fixed shapes, spec in [FORMATS.md](FORMATS.md) |
+
+Naming it makes one thing harder to do: blame "the system" for an answer. There is a specific thing that answered, it printed what it may and may not do, and you can rerun it with one command.
 ### Why rounds, and not one pipeline
 
 A single pipeline can only report red or green. Rounds separate **"the machine answered"** from **"a person decided"** — which is exactly the distinction an outside reviewer cares about, and the one that is easiest to blur when everything runs in one job.
