@@ -1,4 +1,4 @@
-# Acceptance run 2026-12-01T18:01:15+0800
+# Acceptance run 2026-12-01T18:06:25+0800
 
 | # | station | result | detail |
 |---|---|---|---|
@@ -16,15 +16,16 @@
 | 12 | card twins | PASS | 19/19 cards survived a lookalike |
 | 13 | interop table | PASS | 12 rows: 3 covered, 6 analogous, 3 absent -> interop-report.md |
 | 14 | outside worksheet | PASS | worksheet 12 rows, 7 selftests, example dry-run ok, unfilled form refused |
-| 15 | outreach drafts | PASS | 3 draft(s), clean |
-| 16 | roles and permissions | PASS | 9 contributions, 5 roles -> roles-report.md |
-| 17 | format lock and schemas | PASS | locks 0 problems; formats ok |
-| 18 | tamper and delete drills | PASS | 10 attack cases behaved as claimed |
-| 19 | delegation chains | PASS | 4 chains, four invariants, declared findings match; the two-page pdf is exactly what the script builds |
-| 20 | page links | PASS | "broken": 0, |
-| 21 | pinned theory texts | PASS | 5 public texts checked, 0 problems |
+| 15 | filing channel | PASS | filing channel: 7 selftests, 0 problems, still empty by others |
+| 16 | outreach drafts | PASS | 3 draft(s), clean |
+| 17 | roles and permissions | PASS | 9 contributions, 5 roles -> roles-report.md |
+| 18 | format lock and schemas | PASS | locks 0 problems; formats ok |
+| 19 | tamper and delete drills | PASS | 10 attack cases behaved as claimed |
+| 20 | delegation chains | PASS | 4 chains, four invariants, declared findings match; the two-page pdf is exactly what the script builds |
+| 21 | page links | PASS | "broken": 0, |
+| 22 | pinned theory texts | PASS | 5 public texts checked, 0 problems |
 
-21 of 21 stations passed.
+22 of 22 stations passed.
 
 ## What this does not prove
 
