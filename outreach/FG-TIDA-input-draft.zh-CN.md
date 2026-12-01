@@ -46,6 +46,19 @@ X.1254 第 6.6 条要求方案之间可映射、结果可交换。一方对自�
 2. 持续评估的判据，是否应要求在被测模型撤下之后仍可重放？若是，凡是调用在线模型的判据都不合格。
 3. 谁有权对另一方的判据填写判词：任何注册专家，还是组里指定的那些人？
 
+### 7. 引用
+
+| id | 文本 |
+|---|---|
+| X.1254 | ITU-T X.1254 (2020)，*Entity authentication assurance framework*，第 6.6、6.7、8、10 条 |
+| A.7 | ITU-T A.7，焦点组工作程序（不与研究组工作重复） |
+| VC 2.0 | W3C Verifiable Credentials Data Model 2.0（2025 年建议），第 1.3、4.9、7.1、8.11 条 |
+| DID Core | W3C Decentralized Identifiers v1.0（建议），第 5.4、7.1、7.2 条 |
+| RFC 9943 | IETF RFC 9943，*An Architecture for Trustworthy and Transparent Digital Supply Chains*（2026） |
+| bench | `https://github.com/SynomosAI/open-review-bench` —— 夹具、匹配器、检查、对照表 |
+
+引用是引用，不是背书。上面这些机构都没有看过这个仓。
+
 ## 许可
 
 文本 CC BY 4.0，代码 MIT。代表或另一个标准组织可以把这三件工具抄进自己的文本，不必先问我们；署名到这份草稿即可，我们不要共同署名，也不主张组里写出的任何文本的所有权。
