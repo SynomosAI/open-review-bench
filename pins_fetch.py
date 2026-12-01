@@ -20,6 +20,7 @@ import hashlib
 import json
 import os
 import sys
+import time
 import tempfile
 import urllib.request
 
@@ -106,11 +107,19 @@ def fetch(man, base=BASE):
             print("keep   %s (bytes already match)" % name)
             continue
         url = raw + man.get("sources", {}).get(name, name)
-        try:
-            req = urllib.request.Request(url, headers=UA)
-            data = urllib.request.urlopen(req, timeout=60).read()
-        except Exception as exc:
-            bad.append("%s: could not download (%s)" % (name, exc))
+        # 单次断连不等于文件不存在：raw.githubusercontent 在我们这台机器上时通时不通，
+        # 所以给三次机会。指纹仍是唯一的接受条件，重试不会让错的字节过关。
+        data, last = None, None
+        for attempt in range(3):
+            try:
+                req = urllib.request.Request(url, headers=UA)
+                data = urllib.request.urlopen(req, timeout=60).read()
+                break
+            except Exception as exc:
+                last = exc
+                time.sleep(2 + attempt * 2)
+        if data is None:
+            bad.append("%s: could not download after 3 attempts (%s)" % (name, last))
             continue
         got_sha = "sha256:" + hashlib.sha256(data).hexdigest()
         if got_sha != want:
