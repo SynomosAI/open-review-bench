@@ -147,6 +147,14 @@ def s_uc30():
     return ok_self and ok_stable, "%d fixtures, digest_stable %s" % (n, digest[:16]), {"digest": digest}
 
 
+def s_import():
+    r = run([PY, "import_plan.py", "--selftest"])
+    ok = r["rc"] == 0 and "7 checks passed" in r["out"]
+    return (ok, ("import self-test 7 checks" if ok else (r["out"] or r["err"]).strip()[-120:]), {"sql": []}) if False else (ok, ("import self-test 7 checks" if ok else (r["out"] or r["err"]).strip()[-120:]), {})
+    ok = r.rc == 0 and "7 checks passed" in r.out
+    return ok, ("import self-test 7 checks" if ok else (r.out or r.err).strip()[-120:])
+
+
 def s_links():
     r = run([PY, "linkcheck.py"])
     return r["rc"] == 0, r["out"].strip().splitlines()[-3].strip() if r["rc"] == 0 else r["out"][:200], {}
@@ -185,6 +193,7 @@ def main(argv=None):
     station("signing self-test", s_sign)
     station("records chain", s_records)
     station("uc30 fixtures", s_uc30)
+    station("plan import", s_import)
     station("page links", s_links)
     if not a.ci:
         station("pinned theory texts", s_pins)
