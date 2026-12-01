@@ -30,7 +30,7 @@ jobs:
           python3 probe.py --selftest
           python3 probe.py --text-file /tmp/in.txt --out /tmp/probe
 
-      - name: post the reply
+      - name: post the reply, once per issue
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE: ${{ github.event.issue.number }}
@@ -38,16 +38,23 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, os, urllib.request
+          repo, issue = os.environ['REPO'], os.environ['ISSUE']
+          tok = os.environ['GH_TOKEN']
+          hdr = {"Authorization": "Bearer " + tok, "Accept": "application/vnd.github+json"}
+          base = "https://api.github.com/repos/%s/issues/%s/comments" % (repo, issue)
+
+          # 一次 issue 只回一条：已经回过就不再回（防止 opened + labeled 触发两次）
+          existing = json.load(urllib.request.urlopen(
+              urllib.request.Request(base, headers=hdr), timeout=30))
+          if any("<sub>probe:" in c.get("body", "") for c in existing):
+              print("already answered, skip")
+              raise SystemExit(0)
+
           body = open('/tmp/probe/reply.md', encoding='utf-8').read()
           kind = json.load(open('/tmp/probe/probe.json', encoding='utf-8'))
           body += ("\n\n<sub>probe: `%s` · 自动回复，人工复核会另行出现。"
                    " No model was called; this reply is a string match against the gap cards.</sub>\n"
                    % kind['kind'])
-          req = urllib.request.Request(
-              "https://api.github.com/repos/%s/issues/%s/comments" % (os.environ['REPO'], os.environ['ISSUE']),
-              data=json.dumps({"body": body}).encode(),
-              headers={"Authorization": "Bearer " + os.environ['GH_TOKEN'],
-                       "Accept": "application/vnd.github+json",
-                       "Content-Type": "application/json"})
+          req = urllib.request.Request(base, data=json.dumps({"body": body}).encode(), headers=dict(hdr, **{"Content-Type": "application/json"}))
           print(urllib.request.urlopen(req, timeout=30).status)
           PY
