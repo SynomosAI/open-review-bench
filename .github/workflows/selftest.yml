@@ -50,7 +50,8 @@ jobs:
       - name: finance scenario list
         run: |
           python3 finance_probe.py --selftest
-          python3 finance_probe.py --boundary`n          python3 finance_probe.py > /dev/null
+          python3 finance_probe.py --boundary
+python3 finance_probe.py > /dev/null
 
       - name: uc30 checker and its stable digest
         run: |
