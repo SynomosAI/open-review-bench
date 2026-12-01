@@ -1,0 +1,58 @@
+# 哪些页面有中文版，哪些没有
+
+这份表由 `zh_cover.py` 从仓库里算出来，不是手写的：新加一个 `.zh-CN.md`，或者删掉一个，
+表就跟着变；表过时了 CI 会红。
+
+读法：先看下面第一列。有对照的页面，中文版和英文版**各自独立**——不是逐字翻译，两边都
+可以改；没有对照的页面，中文读者点进去看到的还是英文。这不是缺陷，只是事实，所以要写明。
+
+<!-- zh:start -->
+**19 pages carry a Chinese counterpart; 20 do not** (of 58 English pages).
+
+| Chinese page | mirrors | counterpart exists |
+|---|---|---|
+| `COMPETITORS.zh-CN.md` | `COMPETITORS.md` | yes |
+| `CONTRIBUTING.zh-CN.md` | `CONTRIBUTING.md` | yes |
+| `FORMATS.zh-CN.md` | `FORMATS.md` | yes |
+| `PANORAMA.zh-CN.md` | `PANORAMA.md` | yes |
+| `PRIVACY.zh-CN.md` | `PRIVACY.md` | yes |
+| `README.zh-CN.md` | `README.md` | yes |
+| `ROUNDS.zh-CN.md` | `ROUNDS.md` | yes |
+| `STATUS.zh-CN.md` | `STATUS.md` | yes |
+| `TRY.zh-CN.md` | `TRY.md` | yes |
+| `ats/ats.zh-CN.md` | `ats/ats.md` | yes |
+| `ats/pics.zh-CN.md` | `ats/pics.md` | yes |
+| `docs/delegation.zh-CN.md` | `docs/delegation.md` | yes |
+| `docs/filing-a-worksheet.zh-CN.md` | `docs/filing-a-worksheet.md` | yes |
+| `docs/pins.zh-CN.md` | `docs/pins.md` | yes |
+| `docs/theory-advantage.zh-CN.md` | `docs/theory-advantage.md` | yes |
+| `interop-report.zh-CN.md` | `interop-report.md` | yes |
+| `interop/FILING.zh-CN.md` | `interop/FILING.md` | yes |
+| `interop/upstream-report.zh-CN.md` | `interop/upstream-report.md` | yes |
+| `outreach/FG-TIDA-input-draft.zh-CN.md` | `outreach/FG-TIDA-input-draft.md` | yes |
+
+Pages with no Chinese counterpart: **20 of 58 English pages**. They are listed in full below, so a Chinese reader is not left guessing.
+
+| page |
+|---|
+| `OUTREACH.md` |
+| `TRIAL.md` |
+| `acceptance_report.md` |
+| `docs/coverage.md` |
+| `docs/external-anchor.md` |
+| `docs/finance-trial.md` |
+| `docs/formats-standard.md` |
+| `docs/importing.md` |
+| `docs/outward.md` |
+| `docs/plain-words.md` |
+| `docs/reply-playbook.md` |
+| `docs/seats.md` |
+| `docs/security.md` |
+| `docs/signing.md` |
+| `docs/uc30.md` |
+| `finance_report.md` |
+| `gap-cards/gap_cards.md` |
+| `outreach/ats-cover-letter.md` |
+| `outreach/tl-database-reading.md` |
+| `roles-report.md` |
+<!-- zh:end -->
