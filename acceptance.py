@@ -155,6 +155,19 @@ def s_import():
     return ok, ("import self-test 7 checks" if ok else (r.out or r.err).strip()[-120:])
 
 
+def s_locks():
+    a = run([PY, "locks.py", "--verify"])
+    b = run([PY, "schema_check.py"])
+    ok = a["rc"] == 0 and b["rc"] == 0
+    return ok, ("locks 0 problems; formats ok" if ok else "drift"), {"locks": a["rc"], "formats": b["rc"]}
+
+
+def s_attack():
+    r = run([PY, "security_check.py"], timeout=300)
+    ok = r["rc"] == 0 and "10/10" in r["out"]
+    return ok, ("10 attack cases behaved as claimed" if ok else (r["out"] or r["err"]).strip()[-120:]), {}
+
+
 def s_links():
     r = run([PY, "linkcheck.py"])
     return r["rc"] == 0, r["out"].strip().splitlines()[-3].strip() if r["rc"] == 0 else r["out"][:200], {}
@@ -194,6 +207,8 @@ def main(argv=None):
     station("records chain", s_records)
     station("uc30 fixtures", s_uc30)
     station("plan import", s_import)
+    station("format lock and schemas", s_locks)
+    station("tamper and delete drills", s_attack)
     station("page links", s_links)
     if not a.ci:
         station("pinned theory texts", s_pins)
@@ -208,7 +223,10 @@ def main(argv=None):
     for i, r in enumerate(results, 1):
         lines.append("| %d | %s | %s | %s |" % (i, r["station"], "PASS" if r["ok"] else "**FAIL**",
                                                 r["detail"].replace("|", "/")))
-    lines += ["", "%d of %d stations passed." % (ok, len(results))]
+    lines += ["", "%d of %d stations passed." % (ok, len(results)), "", "## What this does not prove", "",
+             "- that a passing station is a good station: most of these check that a script still refuses what it should, not that the design is right;",
+             "- that the run is reproducible on another machine: Python version and OS are printed above, and a green run elsewhere is not this run;",
+             "- that anything here was reviewed by a second person."]
     open(os.path.join(HERE, "acceptance_report.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
     print("\n%d/%d stations passed -> acceptance_report.md" % (ok, len(results)))
     return 0 if ok == len(results) else 1
