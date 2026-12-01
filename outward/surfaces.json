@@ -130,7 +130,8 @@
    "https://github.com/SynomosAI/open-review-bench": [
     "CONTRIBUTING.md",
     "CONTRIBUTING.zh-CN.md",
-    "outreach/FG-TIDA-input-draft.md"
+    "outreach/FG-TIDA-input-draft.md",
+    "outreach/FG-TIDA-input-draft.zh-CN.md"
    ],
    "https://github.com/SynomosAI/open-review-bench/blob/main/COMPETITORS.md": [
     "COMPETITORS.zh-CN.md"
@@ -212,7 +213,7 @@
   }
  },
  "commands": {
-  "count": 48,
+  "count": 50,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -226,6 +227,14 @@
    ],
    "ats/build_pdf.py --check": [
     "outreach/ats-cover-letter.md"
+   ],
+   "delegation/chain_check.py --aip": [
+    "docs/delegation.md",
+    "docs/delegation.zh-CN.md"
+   ],
+   "delegation/chain_check.py --aip --check": [
+    "docs/delegation.md",
+    "docs/delegation.zh-CN.md"
    ],
    "delegation/chain_check.py --check": [
     "docs/delegation.md",
@@ -295,12 +304,14 @@
    ],
    "interop/conformance.py": [
     "docs/theory-advantage.md",
+    "docs/theory-advantage.zh-CN.md",
     "interop-report.md",
     "outreach/FG-TIDA-input-draft.md",
     "outreach/FG-TIDA-input-draft.zh-CN.md"
    ],
    "interop/file_worksheet.py": [
     "README.md",
+    "README.zh-CN.md",
     "outreach/ats-cover-letter.md"
    ],
    "interop/file_worksheet.py --dry-run --file": [
