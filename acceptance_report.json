@@ -1,5 +1,5 @@
 {
- "at": "2026-12-01T17:23:34+0800",
+ "at": "2026-12-01T17:30:33+0800",
  "stations": [
   {
    "station": "environment",
@@ -60,6 +60,8 @@
      "nineteen": true,
      "every_card_has_owner": true,
      "every_card_has_rerun": true,
+     "theory_values_known": true,
+     "theory_is_partial_on_purpose": true,
      "no_false_claim": true,
      "bilingual": true,
      "english_first": true,
@@ -186,5 +188,7 @@
   }
  ],
  "passed": 20,
+ "skipped": 0,
+ "failed": 0,
  "total": 20
 }
