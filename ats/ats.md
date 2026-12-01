@@ -33,7 +33,10 @@ document a laboratory can pick up without rewriting our intentions from scratch.
 
 TP-DEL-02 compares strings, not meanings: `["read"]` is a subset of `["read","pay"]` because the
 elements match, not because anyone compared what they mean. A laboratory adopting this suite
-should treat that as a known limitation of TP-DEL-02, not as a property of the suite.
+should treat that as a known limitation of TP-DEL-02, not as a property of the suite. It is also
+where we are furthest behind: `draft-prakash-aip` specifies this walk across tools, budget, domains
+and time with a depth bound and named failures, which is more than this suite does — the comparison
+is in `COMPETITORS.md` rather than left for a reader to discover.
 
 ## 3. Verdicts
 
