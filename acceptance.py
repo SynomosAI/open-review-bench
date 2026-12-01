@@ -211,9 +211,11 @@ def s_attack():
 def s_delegation():
     a = run([PY, os.path.join("delegation", "chain_check.py"), "--selftest"])
     b = run([PY, os.path.join("delegation", "chain_check.py"), "--check"])
-    ok = a["rc"] == 0 and b["rc"] == 0
-    return ok, ("4 chains, four invariants, declared findings match" if ok
-                else (a["out"] + b["out"] or a["err"] + b["err"]).strip()[-120:]), {}
+    c = run([PY, os.path.join("ats", "build_pdf.py"), "--check"])
+    ok = a["rc"] == 0 and b["rc"] == 0 and c["rc"] == 0
+    return ok, ("4 chains, four invariants, declared findings match; the two-page pdf is exactly what "
+                "the script builds" if ok
+                else (a["out"] + b["out"] + c["out"] or a["err"] + b["err"] + c["err"]).strip()[-120:]), {}
 
 
 def s_links():
