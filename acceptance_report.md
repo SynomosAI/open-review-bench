@@ -1,4 +1,4 @@
-# Acceptance run 2026-12-01T21:43:56+0800
+# Acceptance run 2026-12-01T21:47:46+0800
 
 | # | station | result | detail |
 |---|---|---|---|
@@ -8,7 +8,7 @@
 | 4 | seats self-test | PASS | 7 checks, 7 items |
 | 5 | seats table build | PASS | table built, 9 voice files (rc=0) |
 | 6 | gap cards | PASS | 19 cards, 2/9/8 |
-| 7 | dossier rebuild + tamper refusal | PASS | core+ops rebuilt; tampered record refused |
+| 7 | dossier rebuild + tamper refusal | PASS | core+ops rebuilt twice, byte-identical; tampered record refused |
 | 8 | signing self-test | PASS | 4 checks incl. refusal path |
 | 9 | records chain | PASS | 6 records, genesis + 5 chained |
 | 10 | uc30 fixtures | PASS | 52 fixtures, digest_stable 30e36d64ac9c28a3 |
