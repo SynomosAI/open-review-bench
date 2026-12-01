@@ -34,8 +34,9 @@ One row per requirement taken from a published text. Verdicts are `covered`, `an
 
 ## The theory difference, in one sentence
 
-A standard gives a level number; we give the name of a missing field. A number hides which stage
-was short; a name does not.
+A standard gives a level number; we give the name of a missing field. A number hides which
+stage was short; a name does not. (Until 2026-12-02 this line was on the Chinese page only; it
+is the `ITU-2` row, said once.)
 
 ## What this does not prove
 
