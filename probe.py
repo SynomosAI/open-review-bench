@@ -13,10 +13,20 @@ things:
 It never claims to have reviewed anything, and it never says a finding is valid.
 Deterministic string matching only: same text in, same answer out, no API key, no network.
 
+Two vocabularies, and they are not the same words. On stdout the state is one of
+`known-gap`, `known-subject`, `unknown`, `unknown-empty`, `unknown-human` — an internal name
+a script can branch on. Inside `reply.md` the heading is one of four shapes, `GAP`, `SUBJECT`,
+`HUMAN`, `EMPTY` (`unknown-human` is `HUMAN`: an oversized paste falls to a person).
+
 Usage:
-    python probe.py --text "the stage_evidence field is not checked" --out /tmp
+    python probe.py --text "the stage_evidence field is not checked" --out /tmp/x
     python probe.py --selftest
+
+Without `--out` this writes no file: it prints the state and stops. It used to write
+`reply.md` and `probe.json` into the current directory by default, which put two untracked
+files into whatever tree the reader happened to run it from (day 4 of the trial).
 """
+
 import argparse
 import json
 import os
@@ -276,7 +286,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--text", default="")
     ap.add_argument("--text-file", default="")
-    ap.add_argument("--out", default=".")
+    ap.add_argument("--out", default="")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args(argv)
     if a.selftest:
@@ -288,12 +298,15 @@ def main(argv=None):
     recs = [json.loads(l) for l in open(os.path.join(HERE, "records", "all.jsonl"), encoding="utf-8") if l.strip()]
     subjects = sorted({r.get("subject") for r in recs if r.get("subject")})
     kind, body = reply(a.text, gaps, subjects, "records/all.jsonl")
-    os.makedirs(a.out, exist_ok=True)
-    open(os.path.join(a.out, "reply.md"), "w", encoding="utf-8").write(body + "\n")
-    open(os.path.join(a.out, "probe.json"), "w", encoding="utf-8").write(
-        json.dumps({"kind": kind, "matched_cards": [r["field"] for r in match(a.text, gaps, subjects)[0]]},
-                   ensure_ascii=False, indent=2) + "\n")
+    if a.out:
+        os.makedirs(a.out, exist_ok=True)
+        open(os.path.join(a.out, "reply.md"), "w", encoding="utf-8").write(body + "\n")
+        open(os.path.join(a.out, "probe.json"), "w", encoding="utf-8").write(
+            json.dumps({"kind": kind, "matched_cards": [r["field"] for r in match(a.text, gaps, subjects)[0]]},
+                       ensure_ascii=False, indent=2) + "\n")
     print(kind)
+    if not a.out:
+        print("(no files written; pass --out DIR to get reply.md)", file=sys.stderr)
     return 0
 
 
