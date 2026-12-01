@@ -30,6 +30,7 @@ Exit code is about the chain, not about the tool: 0 = no finding, 2 = at least o
     python delegation/chain_check.py --aip aip.json        # a chain written in AIP's names
     python delegation/chain_check.py --aip aip.json --check
     python delegation/chain_check.py --file yours.json
+    python delegation/chain_check.py --json               # the same answer, for a program
     python delegation/chain_check.py --selftest           # the checker still bites
 """
 import argparse
@@ -185,6 +186,27 @@ def render(chains, notes=None):
     return "\n".join(lines)
 
 
+JSON_KEYS = ("chains", "digest", "notes", "tool")
+
+
+def as_json(chains, notes=None):
+    """The same answer, for a program rather than a reader.
+
+    Deterministic on purpose: no timestamp, keys sorted, so two runs over the same
+    chain produce the same bytes and a consumer can diff them.
+    """
+    body = {
+        "tool": "delegation/chain_check.py",
+        "digest": digest(chains),
+        "chains": [{"id": c["id"], "hops": len(c["hops"]),
+                    "clean": not check_chain(c),
+                    "findings": [{"hop": h, "finding": f} for h, f in check_chain(c)]}
+                   for c in chains],
+        "notes": notes or {},
+    }
+    return json.dumps(body, sort_keys=True, ensure_ascii=False, indent=2) + "\n"
+
+
 def check_declared(path=CHAINS, chains=None):
     if chains is None:
         chains = load(path)
@@ -202,8 +224,11 @@ def check_declared(path=CHAINS, chains=None):
     return 0
 
 
-def run_file(path, notes=None):
+def run_file(path, notes=None, want_json=False):
     chains = load(path)
+    if want_json:
+        sys.stdout.write(as_json(chains, notes))
+        return 0
     print(render(chains, notes))
     return 2 if any(check_chain(c) for c in chains) else 0
 
@@ -247,6 +272,17 @@ def selftest():
         notes["budget_declared_on"] == 2 and notes["budget_checked"] is False)
     checks["aip_check_mode_recomputes_expect"] = check_declared(chains=aip) == 0
 
+    j = json.loads(as_json(chains))
+    checks["json_has_exactly_the_declared_keys"] = tuple(j.keys()) == tuple(sorted(JSON_KEYS))
+    checks["json_says_which_chains_are_clean"] = (
+        [c["id"] for c in j["chains"] if c["clean"]] == ["two-hop-clean", "ai-to-ai-to-ai"] and
+        [f["finding"] for c in j["chains"] for f in c["findings"]] ==
+        ["scope_widens", "delegator_not_declared", "authority_not_resolvable",
+         "expires_widens", "depth_exceeded"])
+    checks["json_is_byte_stable"] = as_json(chains) == as_json(chains)
+    checks["json_aip_says_budget_not_checked"] = (
+        json.loads(as_json(aip, notes))["notes"]["budget_checked"] is False)
+
     checks["deterministic"] = digest(chains) == digest(chains)
     tmp = tempfile.mkdtemp()
     p = os.path.join(tmp, "broken.json")
@@ -267,6 +303,7 @@ def main(argv=None):
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--file")
     ap.add_argument("--aip")
+    ap.add_argument("--json", action="store_true")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args(argv)
     if a.selftest:
@@ -279,17 +316,23 @@ def main(argv=None):
             return 3
         if a.check:
             return check_declared(chains=chains)
+        if a.json:
+            sys.stdout.write(as_json(chains, notes))
+            return 0
         print(render(chains, notes))
         return 2 if any(check_chain(c) for c in chains) else 0
     if a.check:
         return check_declared()
     if a.file:
         try:
-            return run_file(a.file)
+            return run_file(a.file, want_json=a.json)
         except (ValueError, KeyError) as e:
             print("cannot read %s as a chain: %s" % (a.file, e))
             return 3
     chains = load(CHAINS)
+    if a.json:
+        sys.stdout.write(as_json(chains))
+        return 0
     print(render(chains))
     return 2 if any(check_chain(c) for c in chains) else 0
 
