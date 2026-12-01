@@ -3,7 +3,7 @@
   "applies_to": "each item in interop/upstream-tests.json's assets array",
   "required": ["body", "asset", "what_it_actually_tests", "requirement_to_run", "url", "read", "we_can", "why"],
   "properties": {
-    "body": {"type": "string", "enum": ["W3C", "ITU-T", "ITU-T FG-TIDA"]},
+    "body": {"type": "string", "enum": ["W3C", "ITU-T", "ITU-T FG-TIDA", "IETF"]},
     "asset": {"type": "string", "minLength": 6},
     "what_it_actually_tests": {"type": "string", "minLength": 20},
     "requirement_to_run": {"type": "string", "minLength": 10},
