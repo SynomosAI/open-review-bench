@@ -127,33 +127,43 @@ Refuse, and say why:
 - that being behind on every stage except the reply shape is survivable — that is an open question, not a settled claim.
 
 
-## Delegation chains, against the drafts that got there first (2026-12-01)
+## Delegation chains, against the systems and drafts that got there first (2026-12-02)
 
-We added four invariants for an AI-to-AI delegation record this week. Reading the field honestly
-means saying, in the same document, who already specifies this and how far past us they are. They
-are well past us.
+We built invariants for an AI-to-AI delegation record this week: four on 2026-12-01, two more
+(`expires_widens`, `depth_exceeded`) on 2026-12-02, plus an input dialect that reads a chain
+written in AIP's field names. Reading the field honestly means saying, in the same document,
+who already specifies this and how far past us they are. They are well past us.
 
 | work | what it already specifies | read |
 |---|---|---|
-| `draft-prakash-aip` (Agent Identity Protocol, v00 and v01) | a normative attenuation walk: at each hop, tools, budget, domains and time may only narrow, never widen; a wildcard may not appear in a child if the parent had a specific value; a bound on delegation depth; holder-bound proof of possession per invocation; error codes such as `aip_scope_insufficient` | 2026-12-01 |
-| `draft-niyikiza-oauth-attenuating-agent-tokens` (AAT, -01/-02) | typed constraint vocabulary with a normative subsumption relation, so any party holding the chain can check monotonicity *structurally* without calling a service; asymmetric proof of possession; chain-position claims | 2026-12-01 |
-| Eclipse Biscuit | public-key signed append-only blocks; attenuation by adding blocks; an execution-scope rule that stops later blocks from granting themselves facts the authority did not create; Datalog policy evaluation | 2026-12-01 |
-| Macaroons | HMAC-chained caveats: any holder attenuates by appending, the service checks every caveat at runtime | 2026-12-01 |
+| `draft-prakash-aip` (v00, v01) | a normative attenuation walk: at each hop, tools, budget, domains and time may only narrow; a wildcard may not appear under a specific parent value; a bound on depth; holder-bound proof of possession per invocation; names failures (`aip_scope_insufficient`) | 2026-12-01 |
+| `draft-niyikiza-oauth-attenuating-agent-tokens` (AAT) | a typed constraint vocabulary with a normative subsumption relation, so monotonicity is checkable structurally without calling a service; asymmetric proof of possession; chain-position claims | 2026-12-01 |
+| [Eclipse Biscuit](https://doc.biscuitsec.org/) | an open-source token-based authorization system: decentralized verification with public keys; **offline attenuation**, where a narrower token can be made from each token; policy enforced with a logic language; implementations in Rust, Haskell, Go, Java, WebAssembly and C | 2026-12-02 |
+| [Macaroons](https://research.google/pubs/macaroons-cookies-with-contextual-caveats-for-decentralized-authorization-in-the-cloud/) (Google, 2014) | credentials with nested chained MACs; any holder attenuates by appending a caveat; the service checks every caveat when it is used | 2026-12-02 |
+| [OpenFGA](https://openfga.dev/) (CNCF) | relation-based, fine-grained authorization: a model written in a DSL plus relationship tuples; the system answers "may this subject do this action" at runtime | 2026-12-02 |
+| [RFC 9396](https://www.rfc-editor.org/rfc/rfc9396) (OAuth RAR) | one request parameter, `authorization_details`, carrying fine-grained authorization data in OAuth messages | 2026-12-02 |
 
 ### Where they are ahead, without softening it
 
-1. **Dimensionality.** AIP narrows across four dimensions; our `scope_widens` compares one list of
-   strings. Budgets, domains and expiry are fields we do not look at at all.
-2. **A decision procedure.** AAT defines a subsumption relation that is decidable by structure, and
-   says so normatively. We compare set membership of strings and call the gap by a name.
-3. **Cryptographic binding.** Biscuit and AAT bind each hop to keys and to a holder. Our records
-   carry labels; nothing is signed, and we say so in `ats/pics.md` rather than implying otherwise.
-4. **Error vocabulary.** AIP already emits named failures (`aip_scope_insufficient`). Our four
-   finding names are not an improvement on that; they are four of the same kind, at a smaller scope.
+1. **Dimensionality.** AIP narrows across tools, budget, domains and time. Since 2026-12-02 we
+   read tools and domains as two string sets (`tool:` / `domain:` prefixes) and time as ISO date
+   strings, and we count hops against a declared depth. **Budget is still unread**: `--aip` prints
+   how many hops declare one and then says NOT CHECKED. A wildcard is caught only when it is
+   literally `*`; `all`, or "same domains as the parent", is not modelled.
+2. **A decision procedure.** AAT defines a subsumption relation that is decidable by structure
+   and says so normatively. Ours is set membership plus string comparison.
+3. **Enforcement versus judgement — the widest gap in this table.** Biscuit, Macaroons and
+   OpenFGA *enforce*: they decide, at runtime, whether an action is allowed, and they can refuse
+   it. We never decide anything about an action. We read a document, name a missing field, and
+   stop. Everything else on this page is a smaller gap than that one.
+4. **Cryptographic binding.** Biscuit and AAT bind hops to keys and to a holder. Our records carry
+   labels; nothing is signed, which `ats/pics.md` declares rather than implies otherwise.
+5. **Error vocabulary.** AIP already emits named failures. Our six finding names are not an
+   improvement on that; they are six of the same kind, at a smaller scope.
 
-So the four invariants we published are a **weak subset of AIP §3.4**, and any reader who knows
-that draft will see it in the first minute. `ats/ats.md` now says this in the open instead of
-leaving a reader to discover it.
+So the six invariants are still a **weak subset of AIP §3.4**, and a reader who knows that draft
+will see it in the first minute. `ats/ats.md` says this in the open instead of leaving a reader to
+discover it.
 
 ### What is left that is genuinely ours, stated as a position and not as superiority
 
@@ -165,12 +175,14 @@ leaving a reader to discover it.
   lawful narrowing and check it. We answer with a field name and stop, which is a weaker answer
   that is harder to misuse.
 - **Zero dependencies.** A JSON file and a script. Their verification needs a parser for a token
-  format, a Datalog engine, or a key store. Ours needs Python.
+  format, a Datalog engine, a running service, or a key store. Ours needs Python.
 
 ### What this does not prove
 
-- that our four names are what a delegation standard needs — AIP's authors have not seen them, and
+- that our six names are what a delegation standard needs — AIP's authors have not seen them, and
   their vocabulary is richer;
 - that the no-signature case is worth a bench — it is a plausible case, not a measured one;
-- that we read these drafts completely — we read the sections named above on the dates above,
-  and a section we did not read is not covered by this table.
+- that this table compares like with like: Biscuit, Macaroons and OpenFGA authorize actions, we
+  read a record; the two columns describe different objects and neither side was measured here;
+- that we read these works completely — we read the pages linked above on the dates above, and a
+  section we did not read is not covered by this table.
