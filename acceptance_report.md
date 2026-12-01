@@ -1,4 +1,4 @@
-# Acceptance run 2026-12-01T17:23:34+0800
+# Acceptance run 2026-12-01T17:30:33+0800
 
 | # | station | result | detail |
 |---|---|---|---|
@@ -29,4 +29,5 @@
 
 - that a passing station is a good station: most of these check that a script still refuses what it should, not that the design is right;
 - that the run is reproducible on another machine: Python version and OS are printed above, and a green run elsewhere is not this run;
+- that a skipped station would pass if run: it needs inputs that are not in this checkout;
 - that anything here was reviewed by a second person.
