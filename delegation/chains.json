@@ -1,9 +1,10 @@
 {
-  "note": "Four chains, recorded by us, each stating what the record alone forces us to find. 'expect' is not a wish: chain_check.py --check recomputes it and fails if the two disagree.",
+  "note": "Seven chains, recorded by us, each stating what the record alone forces us to find. 'expect' is not a wish: chain_check.py --check recomputes it and fails if the two disagree.",
   "what_these_are_not": [
     "not a claim that any of these delegations is lawful",
     "not a record of a real enterprise deployment - all subjects are made up",
-    "not a judgement of identity: agent:a is a label, not an authenticated party"
+    "not a judgement of identity: agent:a is a label, not an authenticated party",
+    "not a check of domain or budget: those two dimensions of AIP are not implemented here"
   ],
   "chains": [
     {
@@ -107,6 +108,107 @@
           "authority": "h-approval-not-in-record",
           "follows": "h1",
           "evidence": "an approval nobody can point at"
+        }
+      ]
+    },
+    {
+      "id": "ai-to-ai-to-ai",
+      "story": "An organisation delegates to an agent, which delegates to another agent, which delegates to a third: three hops, each narrower in scope and shorter in time, under a declared limit of three.",
+      "max_depth": 3,
+      "expect": [],
+      "hops": [
+        {
+          "id": "h1",
+          "delegator": "org:acme-insurance",
+          "delegate": "agent:claims-lead",
+          "scope": ["read", "assess", "settle"],
+          "expires": "2027-06-30",
+          "authority": "urn:example:policy:claims-2026",
+          "evidence": "policy clause 3.1 (outside this record)"
+        },
+        {
+          "id": "h2",
+          "delegator": "agent:claims-lead",
+          "delegate": "agent:assessor",
+          "scope": ["read", "assess"],
+          "expires": "2027-03-31",
+          "authority": "h1",
+          "follows": "h1",
+          "evidence": "h1"
+        },
+        {
+          "id": "h3",
+          "delegator": "agent:assessor",
+          "delegate": "agent:doc-reader",
+          "scope": ["read"],
+          "expires": "2027-01-31",
+          "authority": "h2",
+          "follows": "h2",
+          "evidence": "h2"
+        }
+      ]
+    },
+    {
+      "id": "expires-widened",
+      "story": "Scope narrows at every hop, but the second hop claims a later expiry than the delegation it rests on: the sub-agent outlives its own warrant.",
+      "max_depth": 3,
+      "expect": ["expires_widens"],
+      "hops": [
+        {
+          "id": "h1",
+          "delegator": "org:acme-utilities",
+          "delegate": "agent:meter-reader",
+          "scope": ["read", "bill"],
+          "expires": "2027-06-30",
+          "authority": "urn:example:policy:utilities-2026",
+          "evidence": "policy clause 6.2"
+        },
+        {
+          "id": "h2",
+          "delegator": "agent:meter-reader",
+          "delegate": "agent:bill-drafter",
+          "scope": ["read"],
+          "expires": "2028-01-01",
+          "authority": "h1",
+          "follows": "h1",
+          "evidence": "h1"
+        }
+      ]
+    },
+    {
+      "id": "depth-beyond-limit",
+      "story": "A chain that declares its own limit of two hops, then runs to three: the fourth party's warrant rests on a chain longer than the chain allowed itself.",
+      "max_depth": 2,
+      "expect": ["depth_exceeded"],
+      "hops": [
+        {
+          "id": "h1",
+          "delegator": "org:acme-retail",
+          "delegate": "agent:order-router",
+          "scope": ["read", "route"],
+          "expires": "2027-06-30",
+          "authority": "urn:example:policy:retail-2026",
+          "evidence": "policy clause 8.4"
+        },
+        {
+          "id": "h2",
+          "delegator": "agent:order-router",
+          "delegate": "agent:courier-picker",
+          "scope": ["read"],
+          "expires": "2027-03-31",
+          "authority": "h1",
+          "follows": "h1",
+          "evidence": "h1"
+        },
+        {
+          "id": "h3",
+          "delegator": "agent:courier-picker",
+          "delegate": "agent:label-print",
+          "scope": ["read"],
+          "expires": "2027-02-28",
+          "authority": "h2",
+          "follows": "h2",
+          "evidence": "h2"
         }
       ]
     }
