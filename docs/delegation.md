@@ -43,7 +43,7 @@ two disagree, so the recorded expectation cannot drift away from the checker.
 
 ```
 python delegation/chain_check.py --check      # recorded expectations still match
-python delegation/chain_check.py --selftest   # the checker still bites (17 checks)
+python delegation/chain_check.py --selftest   # the checker still bites (21 checks)
 python delegation/chain_check.py --file yours.json
 ```
 
@@ -81,6 +81,35 @@ narrow but the second hop swaps a concrete domain for `*`).
 python delegation/chain_check.py --aip delegation/aip-example.json
 python delegation/chain_check.py --aip delegation/aip-example.json --check
 ```
+
+## If you want the answer as JSON
+
+`--json` prints the same six findings as an object, so another tool can consume them:
+
+| key | what is in it |
+|---|---|
+| `tool` | the string `delegation/chain_check.py`, so a consumer knows what answered |
+| `digest` | sha256 over `[[chain id, findings]]`, the same value the text output shows |
+| `chains` | per chain: `id`, `hops`, `clean`, `findings` (each `{hop, finding}`) |
+| `notes` | only for `--aip`: how many hops declared a budget, and that budget is not checked |
+
+Two properties are deliberate: there is **no timestamp**, so the bytes are stable and a
+consumer can diff them; and `--json` exits `0` even when there are findings, because exit codes
+are for humans gating a push. Use `--check` (not `--json`) in a gate.
+
+```
+python delegation/chain_check.py --json --file mine.json > findings.json
+```
+
+If your CI wants to refuse a widened chain, gate on the finding list, not on the exit code of
+`--json`:
+
+```
+python delegation/chain_check.py --file mine.json > findings.txt; test $? -eq 0
+```
+
+The second command is the honest gate today: exit `0` means no finding, `2` at least one, `3`
+unreadable. `--json` is for reading, not for gating.
 
 ## What this does not do
 
