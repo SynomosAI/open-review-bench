@@ -180,6 +180,13 @@ def s_worksheet():
     return ok, note, {}
 
 
+def s_outreach():
+    a = run([PY, "outreach_check.py"])
+    b = run([PY, "outreach_check.py", "--selftest"])
+    ok = a["rc"] == 0 and b["rc"] == 0 and "clean" in a["out"]
+    return ok, (a["out"] or a["err"]).strip()[-100:], {}
+
+
 def s_locks():
     a = run([PY, "locks.py", "--verify"])
     b = run([PY, "schema_check.py"])
@@ -235,6 +242,7 @@ def main(argv=None):
     station("card twins", s_twins)
     station("interop table", s_interop)
     station("outside worksheet", s_worksheet)
+    station("outreach drafts", s_outreach)
     station("format lock and schemas", s_locks)
     station("tamper and delete drills", s_attack)
     station("page links", s_links)
