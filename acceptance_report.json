@@ -1,5 +1,5 @@
 {
- "at": "2026-12-01T17:30:33+0800",
+ "at": "2026-12-01T17:38:18+0800",
  "stations": [
   {
    "station": "environment",
@@ -173,6 +173,12 @@
    "extra": {}
   },
   {
+   "station": "delegation chains",
+   "ok": true,
+   "detail": "4 chains, four invariants, declared findings match",
+   "extra": {}
+  },
+  {
    "station": "page links",
    "ok": true,
    "detail": "\"broken\": 0,",
@@ -187,8 +193,8 @@
    }
   }
  ],
- "passed": 20,
+ "passed": 21,
  "skipped": 0,
  "failed": 0,
- "total": 20
+ "total": 21
 }
