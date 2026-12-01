@@ -1,4 +1,4 @@
-# Acceptance run 2026-12-01T17:46:29+0800
+# Acceptance run 2026-12-01T17:51:56+0800
 
 | # | station | result | detail |
 |---|---|---|---|
@@ -20,7 +20,7 @@
 | 16 | roles and permissions | PASS | 9 contributions, 5 roles -> roles-report.md |
 | 17 | format lock and schemas | PASS | locks 0 problems; formats ok |
 | 18 | tamper and delete drills | PASS | 10 attack cases behaved as claimed |
-| 19 | delegation chains | PASS | 4 chains, four invariants, declared findings match |
+| 19 | delegation chains | PASS | 4 chains, four invariants, declared findings match; the two-page pdf is exactly what the script builds |
 | 20 | page links | PASS | "broken": 0, |
 | 21 | pinned theory texts | PASS | 5 public texts checked, 0 problems |
 
