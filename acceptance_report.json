@@ -1,5 +1,5 @@
 {
- "at": "2026-12-01T18:01:15+0800",
+ "at": "2026-12-01T18:06:25+0800",
  "stations": [
   {
    "station": "environment",
@@ -146,6 +146,12 @@
    "extra": {}
   },
   {
+   "station": "filing channel",
+   "ok": true,
+   "detail": "filing channel: 7 selftests, 0 problems, still empty by others",
+   "extra": {}
+  },
+  {
    "station": "outreach drafts",
    "ok": true,
    "detail": "3 draft(s), clean",
@@ -193,8 +199,8 @@
    }
   }
  ],
- "passed": 21,
+ "passed": 22,
  "skipped": 0,
  "failed": 0,
- "total": 21
+ "total": 22
 }
