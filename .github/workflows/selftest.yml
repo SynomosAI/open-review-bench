@@ -53,6 +53,11 @@ jobs:
           python3 finance_probe.py --boundary
           python3 finance_probe.py > /dev/null
 
+      - name: import someone else's plan
+        run: |
+          python3 import_plan.py --selftest
+          python3 import_plan.py --file examples/plan_sample.json --dry-run
+
       - name: uc30 checker and its stable digest
         run: |
           python3 uc30/check_uc30.py --self-test
