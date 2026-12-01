@@ -2,3 +2,6 @@ _remote/
 out/
 out_nine/
 __pycache__/
+keys/
+demo_sign_index.json
+out_demo/

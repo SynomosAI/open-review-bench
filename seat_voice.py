@@ -244,8 +244,9 @@ def render(amb, q, facts, rules, outdir):
     return p
 
 
-def render_board(cfg, rows, facts_all, outdir):
+def render_board(cfg, rows, facts_all, outdir, sign_index=None):
     """One page for the client: one table, every seat's items folded into it."""
+    sign_index = sign_index or {}
     stamp = [STAMP_AI, "PASSPORT-PENDING（九席均待签发）"]
     merged = {}
     for r in rows:
@@ -257,15 +258,19 @@ def render_board(cfg, rows, facts_all, outdir):
              "> 生成于 %s ｜ %d 个对象 ｜ %d 条待办（已按对象合并席位） ｜ 最后一列是这条归谁发声" % (
                  now().isoformat(timespec="seconds"), len(subs), len(merged)),
              "",
-             "| # | 优先级 | 对象 | 事项 | 归属席位（大使） | 只有人类能做 |",
-             "|---|---|---|---|---|---|"]
+             "| # | 优先级 | 对象 | 事项 | 归属席位（大使） | 只有人类能做 | 签核 |",
+             "|---|---|---|---|---|---|---|"]
     order = {"P1": 0, "P2": 1, "P3": 2, "P4": 3}
     items = sorted(merged.values(), key=lambda x: (order.get("P%d" % x["row"]["priority"], 9),
                                                   x["row"]["subject"]))
     for i, m in enumerate(items, 1):
         r = m["row"]
-        lines.append("| %d | P%d %s | %s | %s | %s | %s |" % (
-            i, r["priority"], r["kind"], r["subject"], r["what"], "、".join(m["seats"]), r["only_human"]))
+        sg = sign_index.get(r["subject"])
+        sigcell = ("已签 %s（%s）" % (sg.get("who", "?"), sg.get("at", "?")) if sg
+                   else "未签（无人类签名钥）")
+        lines.append("| %d | P%d %s | %s | %s | %s | %s | %s |" % (
+            i, r["priority"], r["kind"], r["subject"], r["what"],
+            "、".join(m["seats"]), r["only_human"], sigcell))
     if not rows:
         lines.append("| — | — | — | 今日无待办 | — | 给九个席一个议题编号即可开工 |")
     lines.append("")
@@ -297,11 +302,13 @@ def render_board(cfg, rows, facts_all, outdir):
     cp = os.path.join(outdir, "汇总表.csv")
     with open(cp, "w", encoding="utf-8-sig", newline="") as fh:
         w = csv.writer(fh)
-        w.writerow(["优先级", "对象", "事项", "归属席位", "只有人类能做"])
+        w.writerow(["优先级", "对象", "事项", "归属席位", "只有人类能做", "签核"])
         for m in items:
             r = m["row"]
+            sg = sign_index.get(r["subject"])
             w.writerow(["P%d %s" % (r["priority"], r["kind"]), r["subject"], r["what"],
-                        "、".join(m["seats"]), r["only_human"]])
+                        "、".join(m["seats"]), r["only_human"],
+                        ("已签 %s" % sg.get("who", "?")) if sg else "未签"])
     return p
 
 
@@ -358,6 +365,8 @@ def main(argv=None):
     ap.add_argument("--core-change")
     ap.add_argument("--ci")
     ap.add_argument("--base-dir", default=None)
+    ap.add_argument("--sign-index", default=None,
+                    help="json {subject: {who, at}} of human signatures actually verified")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args(argv)
     if a.selftest:
@@ -393,7 +402,8 @@ def main(argv=None):
         summary[amb["id"]] = {"name": amb["name"], "items": len(q), "file": os.path.basename(p),
                               "passport": amb.get("passport")}
         print("%s（%s）：%d 条待办 → %s" % (amb["name"], amb["domain"], len(q), os.path.basename(p)))
-    bp = render_board(cfg, board_rows, facts_all, a.out)
+    si = json.load(open(a.sign_index, encoding="utf-8")) if a.sign_index and os.path.exists(a.sign_index) else {}
+    bp = render_board(cfg, board_rows, facts_all, a.out, si)
     print("汇总表 → %s（%d 行）" % (os.path.basename(bp), len(board_rows)))
     json.dump(summary, open(os.path.join(a.out, "seats.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=2)
