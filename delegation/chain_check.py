@@ -77,8 +77,8 @@ def _validate(chains):
                 raise ValueError("hop %r has a non-string expires" % h.get("id"))
         if "budget" in h and not isinstance(h["budget"], dict):
             raise ValueError("hop %r has a budget that is not an object" % h.get("id"))
-        if "max_depth" in c and not isinstance(c["max_depth"], int):
-            raise ValueError("chain %r has a non-integer max_depth" % c.get("id"))
+        if "max_depth" in c and _depth(c["max_depth"]) is None:
+            raise ValueError("chain %r has a max_depth that is not a whole number" % c.get("id"))
     return chains
 
 
@@ -217,6 +217,19 @@ def empty_scope_entries(chains):
     return sum(len([x for x in h["scope"] if not str(x).strip()]) for c in chains for h in c["hops"])
 
 
+def _depth(v):
+    """A hop limit written as an int or as a numeric string; anything else is not a limit."""
+    if isinstance(v, bool):
+        return None
+    if isinstance(v, int):
+        return v
+    if isinstance(v, str):
+        t = v.strip()
+        if t.isdigit():
+            return int(t)
+    return None
+
+
 def duplicate_hop_ids(chains):
     """How many hops reuse an id already used earlier in the same chain."""
     n = 0
@@ -297,8 +310,8 @@ def check_chain(chain):
         prev_expires = h["expires"] if "expires" in h else prev_expires
         if isinstance(h.get("budget"), dict):
             prev_budget = h["budget"]
-    md = chain.get("max_depth")
-    if isinstance(md, int) and len(chain["hops"]) > md:
+    md = _depth(chain.get("max_depth"))
+    if md is not None and len(chain["hops"]) > md:
         out.append((chain["hops"][md]["id"], "depth_exceeded"))
     return out
 
@@ -424,6 +437,16 @@ def selftest():
     bj = json.loads(as_json([e]))
     checks["json_reports_what_it_did_not_compare"] = bj["notes"]["empty_scope_entries"] == 1
     dp = copy.deepcopy(base); dp["hops"][1]["id"] = "h1"
+    ds = copy.deepcopy(deep); ds["max_depth"] = "2"
+    checks["depth_written_as_text_is_still_a_limit"] = ("depth_exceeded" in [f for _, f in check_chain(ds)])
+    checks["depth_of_two_still_allows_two_hops"] = (check_chain({"id": "x", "max_depth": "2", "hops": [
+        {"id": "a", "delegator": "org:a", "delegate": "b", "scope": ["read"], "authority": "urn:example:p"},
+        {"id": "b", "delegator": "a", "delegate": "c", "scope": ["read"], "authority": "a", "follows": "a"}]}) == [])
+    bad = copy.deepcopy(base); bad["max_depth"] = "two"
+    try:
+        _validate([bad]); checks["a_word_is_not_a_depth"] = False
+    except ValueError:
+        checks["a_word_is_not_a_depth"] = True
     checks["duplicate_hop_id_is_not_clean"] = ("authority_not_resolvable" in [f for _, f in check_chain(dp)])
     checks["duplicate_hop_id_is_counted"] = duplicate_hop_ids([dp]) == 1
     checks["unique_ids_are_counted_as_zero"] = duplicate_hop_ids(chains) == 0
