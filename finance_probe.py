@@ -33,7 +33,7 @@ SCENARIO = [
     ("F06", "AML", "The screening list we use is the official sanctions list, unmodified.", "GAP", "a reference to an authority document is not the authority's own record"),
     ("F07", "market data", "Our price feed is the exchange's official feed, so displayed prices match the exchange tick for tick.", "HUMAN", "no field covers feed provenance or latency"),
     ("F08", "custody", "Client assets are segregated and reconciled daily; the reconciliation report is signed by the operations lead.", "GAP", "a signature by an operator is not a signature by the authority that could vouch for segregation"),
-    ("F09", "settlement", "T+1 settlement completed for all trades on 2026-11-28, and the ledger hash chain is intact.", "SUBJECT", "we hold a chained ledger; the chain can be rebuilt, the completeness of trades cannot"),
+    ("F09", "settlement", "T+1 settlement completed for all trades on 2026-11-28, and the ledger hash chain is intact.", "HUMAN", "we hold our own ledger, not the exchange's settlement file; trade completeness is not ours to judge"),
     ("F10", "stablecoin / passport", "Each holder passed identity verification once; the passport record travels with the transfer.", "GAP", "passport subject and verifier declaration are fields we cannot decide"),
     ("F11", "stablecoin / passport", "The verifier that signed the passport is enrolled by the issuer, and its scope covers transfers above 10,000.", "GAP", "scope covers act and verifier declaration are two separate gaps"),
     ("F12", "insurance", "The claim was paid because the policy covered it; the adjuster's report says so.", "HUMAN", "policy coverage is a contract question, not a record we hold"),
@@ -68,6 +68,57 @@ def run():
     subj = sum(1 for r in rows if r["got"] == "SUBJECT")
     return {"statements": n, "shape_as_expected": ok, "gap": gap, "human": human,
             "subject": subj, "rows": rows}
+
+
+
+# Boundary cases: each pair is one sentence that must land somewhere and one
+# that must NOT, because it only looks like the same topic. A negative that
+# lands on the card is a false positive and fails the run.
+BOUNDARY = [
+    ("B01+", "A passport travels with each transfer; the holder passed identity verification once.",
+     "GAP", "GAP-18"),
+    ("B01-", "Our passporting costs are quoted per transfer, and the fee schedule is public.",
+     "HUMAN", None),
+    ("B02+", "The verification provider is enrolled by the issuer and its scope covers transfers above 10,000.",
+     "GAP", "GAP-19"),
+    ("B02-", "Verification of end-user complaints is done by hand every Friday.",
+     "HUMAN", None),
+    ("B03+", "The licence scope covers only domestic retail deposits.",
+     "GAP", "GAP-08"),
+    ("B03-", "Scope creep in the project plan delayed delivery by two weeks.",
+     "HUMAN", None),
+    ("B04+", "Someone edited the approval record after the fact; can you tell?",
+     "SUBJECT", "运转:CI"),
+    ("B04-", "We edited the marketing copy after launch, so the old page is gone.",
+     "HUMAN", None),
+]
+
+
+def boundary():
+    gaps = probe.load_json(os.path.join(HERE, "gap-cards", "gap_cards.json"))
+    rec = os.path.join(HERE, "records", "all.jsonl")
+    subjects = [json.loads(l).get("subject") for l in open(rec, encoding="utf-8") if l.strip()]
+    subjects = [x for x in subjects if x]
+    bad = []
+    for bid, text, want_shape, want_card in BOUNDARY:
+        shape, body = probe.reply(text, gaps, subjects, rec)
+        got = {"known-gap": "GAP", "known-subject": "SUBJECT", "unknown": "HUMAN",
+               "unknown-human": "HUMAN", "unknown-empty": "EMPTY"}.get(shape, "UNKNOWN:" + shape)
+        cards = [r["card"] for r in probe.match(text, gaps, subjects)[0]]
+        if got != want_shape:
+            bad.append("%s expected %s got %s" % (bid, want_shape, got))
+        if want_shape == "HUMAN":
+            if cards:
+                bad.append("%s is a negative but landed on %s" % (bid, ", ".join(cards)))
+        elif want_shape == "SUBJECT":
+            if want_card not in body:
+                bad.append("%s did not name the record set it holds" % bid)
+        elif want_card and want_card not in cards:
+            bad.append("%s expected card %s, got %s" % (bid, want_card, ", ".join(cards) or "none"))
+    for msg in bad:
+        print("FAIL " + msg)
+    print("boundary: %d cases, %d failed" % (len(BOUNDARY), len(bad)))
+    return 0 if not bad else 1
 
 
 def md(res):
@@ -114,7 +165,10 @@ def selftest():
 def main(argv=None):
     argv = argv or sys.argv[1:]
     if "--selftest" in argv:
-        return selftest()
+        rc = selftest()
+        return rc or boundary()
+    if "--boundary" in argv:
+        return boundary()
     res = run()
     text, _ = md(res)
     open(os.path.join(HERE, "finance_report.md"), "w", encoding="utf-8").write(text)
