@@ -10,6 +10,7 @@
     "why_undecidable_en": "Analogous: we keep a subject-level hash root, but the signing subject is the operator, not a registry authority",
     "who_could_close_en": "any reviewer holding registry authority",
     "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
+    "theory": "no-trust",
     "proves": [],
     "does_not_prove": [
       "that the field is decidable by us",
@@ -27,6 +28,7 @@
     "why_undecidable_en": "UC30 decides whether the same item was booked twice; our ledger groups by subject and does not deduplicate",
     "who_could_close_en": "ledger owner",
     "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
+    "theory": "none",
     "proves": [],
     "does_not_prove": [
       "that the field is decidable by us",
@@ -44,6 +46,7 @@
     "why_undecidable_en": "Analogous: inclusion scope is written by a person; we do not decide whether a member ought to be included",
     "who_could_close_en": "reviewer",
     "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
+    "theory": "none",
     "proves": [],
     "does_not_prove": [
       "that the field is decidable by us",
@@ -61,6 +64,7 @@
     "why_undecidable_en": "UC30 decides whether the claim itself is out of scope; we only record claims, deciding overreach needs a domain expert",
     "who_could_close_en": "domain expert / compliance",
     "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
+    "theory": "none",
     "proves": [],
     "does_not_prove": [
       "that the field is decidable by us",
@@ -78,6 +82,7 @@
     "why_undecidable_en": "Analogous: versions can be compared, but we do not define the rules for advancing them",
     "who_could_close_en": "protocol owner",
     "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
+    "theory": "none",
     "proves": [],
     "does_not_prove": [
       "that the field is decidable by us",
@@ -95,6 +100,7 @@
     "why_undecidable_en": "Analogous: subject records are queryable; whether a grantee is enrolled must be judged by the registry",
     "who_could_close_en": "registry authority",
     "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
+    "theory": "none",
     "proves": [],
     "does_not_prove": [
       "that the field is decidable by us",
@@ -112,6 +118,7 @@
     "why_undecidable_en": "We require scope; this is not a gap",
     "who_could_close_en": "—",
     "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
+    "theory": "unit-of-interop",
     "proves": [],
     "does_not_prove": [
       "that the field is decidable by us",
@@ -129,6 +136,7 @@
     "why_undecidable_en": "Analogous: expiry is queryable, but the timezone and grace period for 'current' are set by the protocol",
     "who_could_close_en": "protocol owner",
     "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
+    "theory": "none",
     "proves": [],
     "does_not_prove": [
       "that the field is decidable by us",
@@ -146,6 +154,7 @@
     "why_undecidable_en": "As above: enrolment of the producer needs the registry",
     "who_could_close_en": "registry authority",
     "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
+    "theory": "none",
     "proves": [],
     "does_not_prove": [
       "that the field is decidable by us",
@@ -163,6 +172,7 @@
     "why_undecidable_en": "UC30 requires a reference to the specific authorizing clause; we have no clause library",
     "who_could_close_en": "standards drafting group",
     "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
+    "theory": "no-trust",
     "proves": [],
     "does_not_prove": [
       "that the field is decidable by us",
@@ -180,6 +190,7 @@
     "why_undecidable_en": "Deciding whether an act falls inside a scope is a semantic judgement; a machine can only list it as undecidable",
     "who_could_close_en": "protocol author / reviewer",
     "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
+    "theory": "unit-of-interop",
     "proves": [],
     "does_not_prove": [
       "that the field is decidable by us",
@@ -197,6 +208,7 @@
     "why_undecidable_en": "UC30 judges whether the order of events is legal; we sort by arrival time and do not judge legality",
     "who_could_close_en": "process owner",
     "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
+    "theory": "none",
     "proves": [],
     "does_not_prove": [
       "that the field is decidable by us",
@@ -214,6 +226,7 @@
     "why_undecidable_en": "We have a stage field and can check that it is present",
     "who_could_close_en": "—",
     "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
+    "theory": "phase",
     "proves": [],
     "does_not_prove": [
       "that the field is decidable by us",
@@ -231,6 +244,7 @@
     "why_undecidable_en": "What evidence each stage must carry needs an industry stage list; we only have samples",
     "who_could_close_en": "domain expert (medical)",
     "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
+    "theory": "phase",
     "proves": [],
     "does_not_prove": [
       "that the field is decidable by us",
@@ -248,6 +262,7 @@
     "why_undecidable_en": "Analogous: stage records can be chained, but we cannot judge whether a stage was actually completed",
     "who_could_close_en": "reviewer",
     "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
+    "theory": "phase",
     "proves": [],
     "does_not_prove": [
       "that the field is decidable by us",
@@ -265,6 +280,7 @@
     "why_undecidable_en": "Evidence from stakeholders cannot be judged without a source",
     "who_could_close_en": "independent witness",
     "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
+    "theory": "phase",
     "proves": [],
     "does_not_prove": [
       "that the field is decidable by us",
@@ -282,6 +298,7 @@
     "why_undecidable_en": "Jurisdiction evidence needs a legal judgement",
     "who_could_close_en": "legal counsel",
     "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
+    "theory": "phase",
     "proves": [],
     "does_not_prove": [
       "that the field is decidable by us",
@@ -299,6 +316,7 @@
     "why_undecidable_en": "Analogous: subject identity is queryable, but passport ownership rules are undefined",
     "who_could_close_en": "passport issuer",
     "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
+    "theory": "no-trust",
     "proves": [],
     "does_not_prove": [
       "that the field is decidable by us",
@@ -316,6 +334,7 @@
     "why_undecidable_en": "Analogous: a verifier version can be declared, but whether an external verifier conforms needs external recognition",
     "who_could_close_en": "external reviewer / accreditation body",
     "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
+    "theory": "no-trust",
     "proves": [],
     "does_not_prove": [
       "that the field is decidable by us",
