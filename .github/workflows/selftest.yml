@@ -45,6 +45,8 @@ jobs:
           python3 linkcheck.py --selftest
           python3 linkcheck.py
 
+      - name: whole-bench acceptance
+        run: python3 acceptance.py --ci
       - name: uc30 checker and its stable digest
         run: |
           python3 uc30/check_uc30.py --self-test
