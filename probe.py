@@ -44,6 +44,15 @@ A person, if one answers, speaks in a separate comment. Only a signed human repl
 
 # 中文侧的口语词 -> 缺口卡字段。英文侧直接按字段名与卡内英文词匹配。
 # English prose an outsider actually writes -> the field it belongs to.
+# Which record set an ordinary sentence is pointing at. Keys are phrases an
+# outsider would actually type; values must be an exact subject we hold.
+SUBJECT_ALIASES = {
+    "approval record": "运转:CI", "run record": "运转:CI", "run history": "运转:CI",
+    "core invariant": "骨架:核心不变量", "core invariants": "骨架:核心不变量",
+    "the invariants": "骨架:核心不变量", "骨架": "骨架:核心不变量",
+    "pacemaker": "FG-TIDA-WG0-056", "起搏器": "FG-TIDA-WG0-056",
+}
+
 EN_ALIASES = {
     "passport": "passport_subject", "identity verification": "passport_subject",
     "verifier": "verifier_declared", "verification provider": "verifier_declared",
@@ -53,6 +62,7 @@ EN_ALIASES = {
     "jurisdiction": "jurisdiction_evidence", "cross-border": "jurisdiction_evidence",
     "sanctions list": "authority_ref", "official list": "authority_ref",
     "duplicate": "duplicate_item", "entry order": "order", "sequence": "order",
+    "reason code": "stage_evidence", "decision record": "stage_evidence",
 }
 
 ZH_ALIASES = {
@@ -96,6 +106,11 @@ STOP = {
 }
 
 
+def _phrase(key, text):
+    """Whole-word match for an alias key, so 'passporting' never counts as 'passport'."""
+    return re.search(r"(?<![a-z0-9])" + re.escape(key) + r"(?:s|es)?(?![a-z0-9])", text) is not None
+
+
 def match(text, gaps, subjects):
     words, cjk = tokens(text)
     hits = []
@@ -107,7 +122,7 @@ def match(text, gaps, subjects):
         if re.search(r"(?<![a-z0-9_])" + re.escape(field.lower()) + r"(?![a-z0-9_])", low):
             score += 3 if len(field) >= 8 else 1
         for en_key, en_field in EN_ALIASES.items():
-            if en_field == field and en_key in low:
+            if en_field == field and _phrase(en_key, low):
                 score += 2
         for w in words:
             if w in STOP or len(w) < 6:
@@ -127,6 +142,14 @@ def match(text, gaps, subjects):
             cards.append(row)
 
     subj_hits = [s for s in subjects if any(w in s.lower() for w in words) or any(c in s for c in cjk)]
+    for phrase, subject in SUBJECT_ALIASES.items():
+        if _phrase(phrase, low) and any(subject in s for s in subjects) and subject not in subj_hits:
+            subj_hits.append(subject)
+    subj_seen, subj = set(), []
+    for x in subj_hits:
+        if x not in subj_seen:
+            subj_seen.add(x)
+            subj.append(x)
     return cards, subj_hits
 
 
