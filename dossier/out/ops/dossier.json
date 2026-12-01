@@ -1,0 +1,56 @@
+{
+  "count": 1,
+  "format": "uibc/approval-dossier/1",
+  "generated_at": "2026-12-01T12:40:25+08:00",
+  "operator": "same operator unless a record says otherwise",
+  "readiness": {
+    "have": [
+      "run"
+    ],
+    "missing": [
+      "coverage",
+      "issue",
+      "fix",
+      "witness",
+      "approval"
+    ],
+    "note": "not ready: missing kinds coverage, issue, fix, witness, approval; no confirmed third-party witness",
+    "ready": false,
+    "required": {
+      "approval": "a signed decision within a declared scope",
+      "coverage": "a coverage judgement saying what we do and do not decide",
+      "fix": "what changed in response, or why nothing did",
+      "issue": "any defect we found, written down",
+      "run": "at least one test run on the subject",
+      "witness": "an attestation from someone with no connection to us"
+    },
+    "third_party_witnesses": 0
+  },
+  "records": [
+    {
+      "actor": "同操作者（诺衡 Krites 席）",
+      "actor_kind": "operator",
+      "at": "2026-12-01T12:40:25+08:00",
+      "digest": "sha256:b678dfd757417ec1bdbd9a87e323515bc6ff4d50bdb421ef2f05ed5f2dad198f",
+      "does_not_prove": [
+        "主仓 16 项 CI 已绿",
+        "生产可用",
+        "外部可访问"
+      ],
+      "evidence": {
+        "path": "场景/大使/out_nine/汇总表.md",
+        "sha256": "0710dcf88767bd370121aedaa16c6832d98f2f6cbe04e4aa70cf77d09664177c"
+      },
+      "kind": "run",
+      "prev": "sha256:0155a4f979350eae9c829a22dbfbb6b5355a6783a0b999d4ebf7dc3d825720bb",
+      "proves": [
+        "席位脚本自测 7 项全过",
+        "汇总表可由同一命令重生成"
+      ],
+      "status": "closed",
+      "subject": "运转:CI",
+      "summary": "本机无 CI 服务：以 seat_voice 自测 7/7 + 九席汇总表生成作为本轮运转读数；主仓 16 项 CI 未在本机复跑"
+    }
+  ],
+  "subject": "运转:CI"
+}

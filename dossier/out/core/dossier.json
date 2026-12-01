@@ -1,0 +1,56 @@
+{
+  "count": 1,
+  "format": "uibc/approval-dossier/1",
+  "generated_at": "2026-12-01T12:40:25+08:00",
+  "operator": "same operator unless a record says otherwise",
+  "readiness": {
+    "have": [
+      "run"
+    ],
+    "missing": [
+      "coverage",
+      "issue",
+      "fix",
+      "witness",
+      "approval"
+    ],
+    "note": "not ready: missing kinds coverage, issue, fix, witness, approval; no confirmed third-party witness",
+    "ready": false,
+    "required": {
+      "approval": "a signed decision within a declared scope",
+      "coverage": "a coverage judgement saying what we do and do not decide",
+      "fix": "what changed in response, or why nothing did",
+      "issue": "any defect we found, written down",
+      "run": "at least one test run on the subject",
+      "witness": "an attestation from someone with no connection to us"
+    },
+    "third_party_witnesses": 0
+  },
+  "records": [
+    {
+      "actor": "同操作者（诺源 Arche 席）",
+      "actor_kind": "operator",
+      "at": "2026-12-01T12:40:25+08:00",
+      "digest": "sha256:0155a4f979350eae9c829a22dbfbb6b5355a6783a0b999d4ebf7dc3d825720bb",
+      "does_not_prove": [
+        "文本内容正确",
+        "已获外部审阅",
+        "与 vm core-lock 的 lgd-core SPEC.md 是同一份文件",
+        "骨架改动已被审"
+      ],
+      "evidence": {
+        "path": "场景/大使/remote-pins.json",
+        "sha256": "2cbde098bd0b2b01e2993c3c8268a55450833112a42866ab1bedb8d6978b8b50"
+      },
+      "kind": "run",
+      "prev": null,
+      "proves": [
+        "五份公共理论文本的指纹可在同一提交上复算"
+      ],
+      "status": "closed",
+      "subject": "骨架:核心不变量",
+      "summary": "逐份重算 lgd-theory 五份公共理论文本 sha256，5/5 与钉住指纹一致；core-change 记录 0 份"
+    }
+  ],
+  "subject": "骨架:核心不变量"
+}
