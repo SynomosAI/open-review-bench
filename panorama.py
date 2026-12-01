@@ -53,6 +53,10 @@ def numbers():
         except Exception:
             acc = None
     rm = json.load(open(os.path.join(HERE, "roles", "role-map.json"), encoding="utf-8"))
+    th = {k: 0 for k in ("phase", "no-trust", "unit-of-interop", "none")}
+    for c in cards:
+        k = c.get("theory", "none")
+        th[k] = th.get(k, 0) + 1
     return {
         "scripts": count_py(),
         "pages": count_md(),
@@ -65,6 +69,8 @@ def numbers():
         "acceptance": "%d/%d" % acc if acc else "not run",
         "contributions": len(rm["contributions"]),
         "assigned": sum(1 for c in rm["contributions"] if c["owner"] != "unassigned"),
+        "th_phase": th["phase"], "th_notrust": th["no-trust"], "th_unit": th["unit-of-interop"],
+        "th_none": th["none"], "th_linked": len(cards) - th["none"],
     }
 
 
@@ -78,6 +84,7 @@ BLOCK = """<!-- counts:start -->
 | rows in the interoperability table | {rows_total} ({covered} covered, {analogous} analogous, {absent} absent) |
 | outside filings (someone who is not us) | **{filings}** |
 | acceptance stations passing | {acceptance} |
+| cards that illustrate a claim on the theory page | {th_linked} of {cards} ({th_phase} on §1 phase, {th_notrust} on §2 no-trust, {th_unit} on §3 unit-of-interop; {th_none} on no claim) |
 | contribution packages, assigned | {contributions}, {assigned} assigned |
 <!-- counts:end -->"""
 
