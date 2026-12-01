@@ -1,4 +1,4 @@
-# A delegation chain, judged on six things only
+# A delegation chain, judged on seven things only
 
 **English** · [中文](delegation.zh-CN.md)
 
@@ -14,8 +14,11 @@ decided from the record alone is narrower, and it is enough to be useful:
 | `expires_widens` | a hop expires later than the hop it rests on, or does not say when it expires |
 | `authority_not_resolvable` | a hop's authority points at no earlier hop, and is not an external reference for the first hop |
 | `depth_exceeded` | the chain is longer than the `max_depth` it itself declares |
+| `budget_widens` | a hop's ceiling is higher than the one it rests on, is missing under a parent that stated one, or is in another currency than the parent's |
 
-The last two were added on 2026-12-02 and they are narrow on purpose. `expires_widens` compares
+The last three were added on 2026-12-02 and they are narrow on purpose. `budget_widens` compares
+one number inside one currency; a percentage, a per-tool budget or a ceiling written as prose is
+not compared at all and is counted as *not comparable* rather than guessed at. `expires_widens` compares
 date strings, not lifetimes, clock skew or time zones. `depth_exceeded` counts hops, not anything
 the hops mean. Before that date this page listed four; those four are unchanged.
 
@@ -55,7 +58,7 @@ Exit code: `0` no finding, `2` at least one finding, `3` the file could not be r
 The file is a JSON object with `chains`, each having `id`, optional `expect`, optional
 `max_depth`, and `hops`. A hop has `id`, `delegator`, `delegate`, `scope` (list), `authority`,
 and optional `follows`, `expires` (an ISO date string) and `evidence`. Nothing about our chains
-is required — you can bring one chain of your own and get the six findings back.
+is required — you can bring one chain of your own and get the seven findings back.
 `delegation/chains.json` is the shape reference.
 
 ## If your chain is written in AIP's names
@@ -69,13 +72,14 @@ checker converts two of those dimensions into scope entries.
 | `tools` | becomes `tool:<name>` entries in scope; a child list that is not a subset is `scope_widens` | no check that a tool name means what the string says |
 | `domains` | becomes `domain:<name>` entries; same subset rule | no domain semantics, no suffix matching: `pay` is not `payment` |
 | wildcard (`*`) | caught only because `*` is not in the parent set | a wildcard written as `all`, or an implicit "same domains as parent", is not modelled |
-| `budget` | counted and printed as **NOT CHECKED** | never affects a finding |
+| `budget` | `{currency, ceiling}`: `budget_widens` when the ceiling rises, disappears under a parent that stated one, or changes currency | no per-tool budget, no percentages, no conversion |
 | `expires` | `expires_widens` as on our own chains | no renewal, revocation or clock skew |
 | `max_depth` | `depth_exceeded` | no counting of anything but hops |
 
-`delegation/aip-example.json` holds two such chains: `aip-clean` (both dimensions narrow,
-expiry shortens, two hops declare a budget nobody reads) and `aip-domain-wildcard` (tools
-narrow but the second hop swaps a concrete domain for `*`).
+`delegation/aip-example.json` holds three such chains: `aip-clean` (tools and domains narrow,
+expiry shortens, the ceiling drops from 25000 to 0) and `aip-domain-wildcard` (tools
+narrow but the second hop swaps a concrete domain for `*`), and `aip-budget-widened` (everything
+narrows except money, which rises from 25000 to 40000).
 
 ```
 python delegation/chain_check.py --aip delegation/aip-example.json
@@ -84,14 +88,14 @@ python delegation/chain_check.py --aip delegation/aip-example.json --check
 
 ## If you want the answer as JSON
 
-`--json` prints the same six findings as an object, so another tool can consume them:
+`--json` prints the same seven findings as an object, so another tool can consume them:
 
 | key | what is in it |
 |---|---|
 | `tool` | the string `delegation/chain_check.py`, so a consumer knows what answered |
 | `digest` | sha256 over `[[chain id, findings]]`, the same value the text output shows |
 | `chains` | per chain: `id`, `hops`, `clean`, `findings` (each `{hop, finding}`) |
-| `notes` | only for `--aip`: how many hops declared a budget, and that budget is not checked |
+| `notes` | only for `--aip`: how many hops declared a budget, that ceilings are compared, and how many hop pairs were not comparable |
 
 Two properties are deliberate: there is **no timestamp**, so the bytes are stable and a
 consumer can diff them; and `--json` exits `0` even when there are findings, because exit codes
@@ -120,18 +124,19 @@ unreadable. `--json` is for reading, not for gating.
   `["read","pay"]` because the strings match, not because the meanings were compared.
 - It does not check that a date means what a date means: `2027-03-31` is compared with
   `2027-06-30` as a string, and renewal, revocation and clock skew are not modelled.
-- It does not replace a person reading the chain. When all six invariants hold, the answer is
-  "no finding on these six invariants", which is a weaker sentence than "the chain is sound".
+- It does not replace a person reading the chain. When all seven invariants hold, the answer is
+  "no finding on these seven invariants", which is a weaker sentence than "the chain is sound".
 - The seven chains are ours. No enterprise deployment was observed; all organisations, agents
   and clauses are invented, and the page says so rather than implying a field record.
 
-## One of the four AIP dimensions is still unbuilt
+## All four AIP dimensions are now read, one of them thinly
 
 `draft-prakash-aip` narrows delegation along four dimensions: tools, budget, domains and time.
-Since 2026-12-02, tools and domains are both checked (as `tool:` / `domain:` string sets, with
-`*` caught only because it is absent from the parent set), time has `expires_widens`, and depth
-has `depth_exceeded`. **Budget is still not checked at all**: `--aip` prints how many hops
-declare one and then says NOT CHECKED - it changes no finding.
+Since 2026-12-02, tools and domains are checked as `tool:` / `domain:` string sets (with `*` caught
+only because it is absent from the parent set), time has `expires_widens`, depth has
+`depth_exceeded`, and budget has `budget_widens`. Budget is the thinnest of the four: it compares
+one ceiling number inside one currency, so a per-tool budget, a percentage, or two hops whose
+currencies differ are counted as **not comparable** and change no finding.
 
 One thing has to be said plainly: a domain is here a string in a set, not a domain. `pay` and
 `payment` are unrelated; a wildcard written `all`, or an implicit "same domains as parent", is
