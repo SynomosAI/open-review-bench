@@ -20,7 +20,8 @@ Two input dialects:
               -> converted to scope as `tool:<x>` / `domain:<x>`, so AIP's narrowing rule
                  (child tools subset of parent tools, child domains subset of parent domains,
                  no wildcard under a concrete parent) falls out of the same set comparison.
-                 `budget` is printed as NOT CHECKED; it is never part of the answer.
+                 `budget` is a {currency, ceiling} pair; the ceiling is compared hop over hop when both hops
+state the same currency, and reported as not comparable otherwise.
 
 Exit code is about the chain, not about the tool: 0 = no finding, 2 = at least one finding,
 3 = the file could not be read as a chain (so nothing was decided).
@@ -44,6 +45,7 @@ CHAINS = os.path.join(HERE, "chains.json")
 AIP_EXAMPLE = os.path.join(HERE, "aip-example.json")
 
 FINDINGS = ("delegator_not_declared", "order_undeclared", "scope_widens", "expires_widens",
+            "budget_widens",
             "authority_not_resolvable", "depth_exceeded")
 FIRST_HOP_EXTERNAL_PREFIX = ("urn:", "did:", "org:", "ext:")
 
@@ -61,6 +63,8 @@ def _validate(chains):
                 raise ValueError("hop %r has a non-list scope" % h.get("id"))
             if "expires" in h and not isinstance(h["expires"], str):
                 raise ValueError("hop %r has a non-string expires" % h.get("id"))
+        if "budget" in h and not isinstance(h["budget"], dict):
+            raise ValueError("hop %r has a budget that is not an object" % h.get("id"))
         if "max_depth" in c and not isinstance(c["max_depth"], int):
             raise ValueError("chain %r has a non-integer max_depth" % c.get("id"))
     return chains
@@ -112,19 +116,58 @@ def load_aip(path):
                 ["tool:%s" % t for t in tools] + ["domain:%s" % x for x in domains])
             if h.get("budget") is not None:
                 budget_hops += 1
+                _validate_budget(h["budget"], hid)
             nh = dict(h)
             nh.pop("tools", None)
             nh.pop("domains", None)
-            nh.pop("budget", None)
             nh["scope"] = scope
             hops.append(nh)
         out.append({"id": c.get("id"), "max_depth": c.get("max_depth"),
                     "expect": c.get("expect", []), "hops": hops})
     notes = {"budget_declared_on": budget_hops,
-             "budget_checked": False,
-             "budget_note": "budget is one of AIP's four narrowing dimensions and this checker "
-                            "does not check it: a stated budget changes no finding below."}
+             "budget_checked": True,
+             "budget_note": "budget is read as one ceiling number in one currency that may only "
+                            "go down; per-tool budgets, percentages and non-numeric ceilings are "
+                            "not modelled, and a hop pair whose currencies differ is counted as "
+                            "not comparable rather than guessed at."}
     return out, notes
+
+
+def _validate_budget(b, hid):
+    if not isinstance(b.get("currency"), str) or not b["currency"].strip():
+        raise ValueError("hop %r has a budget with no currency" % hid)
+
+
+def _ceiling(b):
+    """Return the ceiling as a number, or None when it is not a plain number."""
+    v = b.get("ceiling")
+    if isinstance(v, bool) or v is None:
+        return None
+    if isinstance(v, (int, float)):
+        return float(v)
+    if isinstance(v, str):
+        try:
+            return float(v.strip())
+        except ValueError:
+            return None
+    return None
+
+
+def budget_pairs(chains):
+    """(pairs compared, pairs not comparable) over the parent/child budget pairs present."""
+    compared = skipped = 0
+    for c in chains:
+        prev = None
+        for h in c["hops"]:
+            b = h.get("budget")
+            if isinstance(b, dict) and prev is not None:
+                if b.get("currency") == prev.get("currency") and _ceiling(b) is not None                         and _ceiling(prev) is not None:
+                    compared += 1
+                else:
+                    skipped += 1
+            if isinstance(b, dict):
+                prev = b
+    return compared, skipped
 
 
 def check_chain(chain):
@@ -133,6 +176,7 @@ def check_chain(chain):
     seen = []
     prev_scope = None
     prev_expires = None
+    prev_budget = None
     for i, h in enumerate(chain["hops"]):
         hid = h["id"]
         delegator = (h.get("delegator") or "").strip()
@@ -147,6 +191,15 @@ def check_chain(chain):
             if prev_expires is not None:
                 if h.get("expires") is None or h["expires"] > prev_expires:
                     out.append((hid, "expires_widens"))
+            b = h.get("budget")
+            if isinstance(prev_budget, dict):
+                if not isinstance(b, dict):
+                    out.append((hid, "budget_widens"))
+                else:
+                    pc, cc = _ceiling(prev_budget), _ceiling(b)
+                    if b.get("currency") == prev_budget.get("currency") and \
+                            pc is not None and cc is not None and cc > pc:
+                        out.append((hid, "budget_widens"))
             auth = (h.get("authority") or "").strip()
             if auth not in seen:
                 out.append((hid, "authority_not_resolvable"))
@@ -157,6 +210,8 @@ def check_chain(chain):
         seen.append(hid)
         prev_scope = h["scope"]
         prev_expires = h["expires"] if "expires" in h else prev_expires
+        if isinstance(h.get("budget"), dict):
+            prev_budget = h["budget"]
     md = chain.get("max_depth")
     if isinstance(md, int) and len(chain["hops"]) > md:
         out.append((chain["hops"][md]["id"], "depth_exceeded"))
@@ -175,14 +230,15 @@ def render(chains, notes=None):
         fs = check_chain(c)
         total += len(fs)
         if not fs:
-            lines.append("| %s | — | no finding on these six invariants |" % c["id"])
+            lines.append("| %s | — | no finding on these seven invariants |" % c["id"])
         for hid, f in fs:
             lines.append("| %s | %s | `%s` |" % (c["id"], hid, f))
     lines += ["", "%d chain(s), %d finding(s), digest %s" % (len(chains), total, digest(chains)[:16]), "",
               "This says which named field is missing, not whether the delegation is lawful."]
     if notes:
-        lines += ["", "%s (%d hop(s) declare a budget)" %
-                  (notes["budget_note"], notes["budget_declared_on"])]
+        cmp_, skip_ = budget_pairs(chains)
+        lines += ["", "%s (%d hop(s) declare a budget; %d pair(s) compared, %d not comparable)" %
+                  (notes["budget_note"], notes["budget_declared_on"], cmp_, skip_)]
     return "\n".join(lines)
 
 
@@ -268,9 +324,24 @@ def selftest():
         "tool:read", "tool:settle", "domain:claims", "domain:payment"]
     checks["aip_wildcard_domain_under_concrete_parent_is_widening"] = (
         "scope_widens" in [f for _, f in check_chain([c for c in aip if c["id"] == "aip-domain-wildcard"][0])])
-    checks["aip_budget_is_counted_but_not_checked"] = (
-        notes["budget_declared_on"] == 2 and notes["budget_checked"] is False)
+    checks["aip_budget_is_counted"] = notes["budget_declared_on"] >= 2
+    checks["aip_budget_is_checked"] = notes["budget_checked"] is True
+    checks["aip_budget_widening_is_caught"] = (
+        "budget_widens" in [f for _, f in check_chain(
+            [c for c in aip if c["id"] == "aip-budget-widened"][0])])
+    m = copy.deepcopy(aip_clean); m["hops"][1].pop("budget")
+    checks["aip_missing_budget_under_declared_parent_is_widening"] = (
+        "budget_widens" in [f for _, f in check_chain(m)])
+    m = copy.deepcopy(aip_clean); m["hops"][1]["budget"] = {"currency": "USD", "ceiling": "9000"}
+    checks["aip_currency_mismatch_is_a_finding"] = (
+        "budget_widens" not in [f for _, f in check_chain(m)])
+    checks["aip_currency_mismatch_is_counted_as_not_comparable"] = (
+        budget_pairs([m]) == (0, 1))
+    m = copy.deepcopy(aip_clean); m["hops"][0]["budget"] = {"currency": "EUR", "ceiling": "zero"}
+    checks["aip_non_numeric_ceiling_is_not_guessed"] = (
+        "budget_widens" not in [f for _, f in check_chain(m)])
     checks["aip_check_mode_recomputes_expect"] = check_declared(chains=aip) == 0
+    checks["aip_example_has_three_chains"] = len(aip) == 3
 
     j = json.loads(as_json(chains))
     checks["json_has_exactly_the_declared_keys"] = tuple(j.keys()) == tuple(sorted(JSON_KEYS))
@@ -280,8 +351,8 @@ def selftest():
         ["scope_widens", "delegator_not_declared", "authority_not_resolvable",
          "expires_widens", "depth_exceeded"])
     checks["json_is_byte_stable"] = as_json(chains) == as_json(chains)
-    checks["json_aip_says_budget_not_checked"] = (
-        json.loads(as_json(aip, notes))["notes"]["budget_checked"] is False)
+    checks["json_aip_says_budget_checked"] = (
+        json.loads(as_json(aip, notes))["notes"]["budget_checked"] is True)
 
     checks["deterministic"] = digest(chains) == digest(chains)
     tmp = tempfile.mkdtemp()
