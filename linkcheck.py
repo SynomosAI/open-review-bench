@@ -13,9 +13,25 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PAGES = ["README.md", "STATUS.md", "ROUNDS.md", "FORMATS.md",
-         "COMPETITORS.md", "CONTRIBUTING.md", "PRIVACY.md", "TRY.md", "TRIAL.md", "OUTREACH.md",
-         "docs/seats.md", "docs/signing.md", "docs/external-anchor.md", "docs/coverage.md", "docs/uc30.md", "docs/finance-trial.md", "docs/importing.md", "docs/security.md", "docs/formats-standard.md", "docs/reply-playbook.md", "docs/plain-words.md"]
+SKIP_DIRS = {"_remote", "_acc", "out", "out_nine", "imports", "fixtures", ".git", "node_modules"}
+
+
+def pages(root):
+    """Every markdown page in the repository, found rather than listed.
+
+    A hardcoded list is a list that goes stale the first time a page is added,
+    and a page nobody checks is a page whose links are not checked.
+    """
+    out = []
+    for base, dirs, files in os.walk(root):
+        dirs[:] = [d for d in dirs if d not in SKIP_DIRS and not d.startswith("out_")]
+        for f in files:
+            if f.endswith(".md"):
+                out.append(os.path.relpath(os.path.join(base, f), root).replace(os.sep, "/"))
+    return sorted(out)
+
+
+PAGES = pages(HERE)
 
 LINK = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
 
