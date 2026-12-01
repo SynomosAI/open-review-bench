@@ -1,5 +1,5 @@
 {
- "at": "2026-12-01T16:48:52+0800",
+ "at": "2026-12-01T16:54:42+0800",
  "stations": [
   {
    "station": "environment",
@@ -132,6 +132,12 @@
    "extra": {}
   },
   {
+   "station": "interop table",
+   "ok": true,
+   "detail": "12 rows: 3 covered, 6 analogous, 3 absent -> interop-report.md",
+   "extra": {}
+  },
+  {
    "station": "format lock and schemas",
    "ok": true,
    "detail": "locks 0 problems; formats ok",
@@ -161,6 +167,6 @@
    }
   }
  ],
- "passed": 16,
- "total": 16
+ "passed": 17,
+ "total": 17
 }
