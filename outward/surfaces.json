@@ -213,7 +213,7 @@
   }
  },
  "commands": {
-  "count": 50,
+  "count": 51,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -244,6 +244,9 @@
     "docs/delegation.md",
     "docs/delegation.zh-CN.md",
     "outreach/ats-cover-letter.md"
+   ],
+   "delegation/chain_check.py --file --json": [
+    "docs/delegation.md"
    ],
    "delegation/chain_check.py --selftest": [
     "docs/delegation.md",
