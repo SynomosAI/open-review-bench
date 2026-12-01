@@ -30,6 +30,15 @@
 | `dossier/`（审批卷） | 按 subject 汇全部历史，链断即拒，必备记录类缺项点名 | `dossier/approval_dossier.py` |
 | `gap-cards/`（缺口卡） | 判不了的字段逐张开卡：凭什么判不了、谁判得了、补上后怎么复跑 | `gap-cards/gap_cards.py` |
 
+### 我们和我们引用的标准，离多远
+
+`interop-report.md` 是那张表：三行 `covered`、六行 `analogous`、三行 `absent`。
+`docs/theory-advantage.md` 是一页的论证，结尾写的就是不主张什么。
+那里的引用是引用，不是背书——那几家机构都没有看过这个仓。
+
+如果你不同意某一行的判读，`interop/worksheet.json` 里有一个给你写判读的格子：填好，用
+`python interop/file_worksheet.py` 提交，见 [docs/filing-a-worksheet.md](docs/filing-a-worksheet.md)。
+提交只记录「你说过这句话」，不记录「我们核过它」。`interop/filed.jsonl` 现在是空的。
 ### 运行前提
 
 Python 3.10 以上（在 3.13、Windows 10 与 Linux 上实测过）。所有输入都随仓提供——`ambassadors.json`、`records/all.jsonl`（6 条已封链记录）、夹具全部在仓里，跑自检不需要先生成任何东西。自检只用标准库；只有签字需要装一个包：
