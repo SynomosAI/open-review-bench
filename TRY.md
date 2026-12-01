@@ -20,6 +20,11 @@ The comment is one of four shapes, and it says which:
 | `HUMAN` | it matched nothing | the three things a person needs from you |
 | `EMPTY` | the body was blank | what to put there |
 
+Outputs go to the `--out` directory you name. Anything under `out/`, `out_nine/` or
+`out_demo/` is scratch: those paths are gitignored, no check reads them, and deleting them
+changes nothing. No other command in this repository writes outside the directory you pass
+it.
+
 Each reply prints what the machine may and may not do, and how to rerun it yourself with `python probe.py --text "<your sentence>" --out out/x` (the reply goes to `out/x/reply.md`).
 
 ## Examples that work
