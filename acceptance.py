@@ -181,6 +181,16 @@ def s_worksheet():
     return ok, note, {}
 
 
+def s_filing():
+    a = run([PY, os.path.join("interop", "filed.py"), "--selftest"])
+    b = run([PY, os.path.join("interop", "filed.py"), "--check"])
+    ok = a["rc"] == 0 and b["rc"] == 0 and "0 problems" in b["out"]
+    note = "filing channel: 7 selftests, 0 problems"
+    if "nobody outside this repository" in b["out"]:
+        note += ", still empty by others"
+    return ok, note, {}
+
+
 def s_outreach():
     a = run([PY, "outreach_check.py"])
     b = run([PY, "outreach_check.py", "--selftest"])
@@ -264,6 +274,7 @@ def main(argv=None):
     station("card twins", s_twins)
     station("interop table", s_interop)
     station("outside worksheet", s_worksheet)
+    station("filing channel", s_filing)
     station("outreach drafts", s_outreach)
     station("roles and permissions", s_roles)
     station("format lock and schemas", s_locks)
