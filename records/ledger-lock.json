@@ -1,0 +1,13 @@
+{
+ "rows": 6,
+ "head": "sha256:bde09fc5058ff904863d484cd92ac347df06512731bdf4ee43c464ccd75081e1",
+ "head_recomputed": "sha256:bde09fc5058ff904863d484cd92ac347df06512731bdf4ee43c464ccd75081e1",
+ "rows_not_self_consistent": [],
+ "subjects": [
+  "FG-TIDA-WG0-056 / fx_md_class3_pacemaker_vigilance",
+  "运转:CI",
+  "骨架:核心不变量"
+ ],
+ "note": "Truncation of the ledger is visible here even when the remaining chain is valid.",
+ "at": "2026-12-01T16:42:14+0800"
+}
