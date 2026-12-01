@@ -14,7 +14,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PAGES = ["README.md", "STATUS.md", "ROUNDS.md", "FORMATS.md",
-         "COMPETITORS.md", "CONTRIBUTING.md", "PRIVACY.md",
+         "COMPETITORS.md", "CONTRIBUTING.md", "PRIVACY.md", "TRY.md",
          "docs/seats.md", "docs/signing.md", "docs/external-anchor.md", "docs/coverage.md"]
 
 LINK = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
