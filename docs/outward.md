@@ -23,10 +23,19 @@ each `.zh-CN` page; they are links we publish, not claims we make.
 It buys a way to be wrong out loud: `python outward_check.py --check` is now a CI
 step, so "we cover all of it" can be checked instead of asserted.
 
-It does **not** buy coverage. Only ten of the 39 URLs are machine-probed for
-reachability (`cite_probe.py` in the review folder, 10/10 at 2026-12-01 22:24 +0800);
-the other 29 are declared and unprobed. Reachability of a URL is also not an
-endorsement: a page answering `200` says nothing about whether it agrees with us.
+It does **not** buy coverage. On 2026-12-01 every one of the 39 URLs was fetched
+once, anonymously, at 8 at a time (`cite_probe.py --all`, 130 s): **21 answered 200 and
+nothing more was checked** (a page answering 200 says nothing about whether it agrees with
+us), **17 could not be reached from this network** (all 13 `translate.goog` entry points,
+two `raw.githubusercontent.com` citations, and two `github.com` blob pages that returned
+`503`), and **one lands on a login door**: `issues/new?template=review-request.yml`
+redirects an anonymous visitor to `github.com/login`. That is not a broken link — filing
+an issue needs an account — but the page now says so before the click.
+
+The ten URLs that `cite_probe.py` verifies by content (10/10, 22:24 +0800) are a
+**different set**: they are the external citations in `COMPETITORS.md` and
+`interop/upstream-tests.json`. There is no overlap with these 39. An earlier version of
+this page claimed "10 of 39", which counted the wrong set.
 
 ## Not claimed
 
