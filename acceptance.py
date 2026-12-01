@@ -34,8 +34,9 @@ def station(name, fn):
         ok, detail, extra = fn()
     except Exception as e:
         ok, detail, extra = False, "%s: %s" % (type(e).__name__, e), {}
+    mark = "SKIP" if ok is None else ("PASS" if ok else "FAIL")
     results.append({"station": name, "ok": ok, "detail": detail, "extra": extra})
-    print(("PASS " if ok else "FAIL ") + name + " - " + detail)
+    print(mark + " " + name + " - " + detail)
     return ok
 
 
@@ -215,6 +216,10 @@ def s_links():
 def s_pins():
     pins = json.load(open(os.path.join(HERE, "remote-pins.json"), encoding="utf-8"))
     base = os.path.join(HERE, "_remote")
+    if not os.path.isdir(base):
+        return None, ("SKIP: local-only inputs absent (_remote/ not in this checkout). "
+                      "This station can only be run where the returned texts were stored; "
+                      "an outside clone cannot run it and must not count it as passed."), {}
     checked, bad = 0, []
     for name, want in pins["locked"].items():
         p = os.path.join(base, name)
@@ -257,23 +262,30 @@ def main(argv=None):
     if not a.ci:
         station("pinned theory texts", s_pins)
 
-    ok = sum(1 for r in results if r["ok"])
+    ok = sum(1 for r in results if r["ok"] is True)
+    skipped = sum(1 for r in results if r["ok"] is None)
+    failed = len(results) - ok - skipped
     out = {"at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
-           "stations": results, "passed": ok, "total": len(results)}
+           "stations": results, "passed": ok, "skipped": skipped, "failed": failed,
+           "total": len(results)}
     json.dump(out, open(os.path.join(HERE, "acceptance_report.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     lines = ["# Acceptance run %s" % out["at"], "",
              "| # | station | result | detail |", "|---|---|---|---|"]
     for i, r in enumerate(results, 1):
-        lines.append("| %d | %s | %s | %s |" % (i, r["station"], "PASS" if r["ok"] else "**FAIL**",
-                                                r["detail"].replace("|", "/")))
-    lines += ["", "%d of %d stations passed." % (ok, len(results)), "", "## What this does not prove", "",
+        mark = "**SKIP**" if r["ok"] is None else ("PASS" if r["ok"] else "**FAIL**")
+        lines.append("| %d | %s | %s | %s |" % (i, r["station"], mark, r["detail"].replace("|", "/")))
+    summary = "%d of %d stations passed" % (ok, len(results))
+    if skipped:
+        summary += ", %d skipped (local-only inputs), %d failed" % (skipped, failed)
+    lines += ["", summary + ".", "", "## What this does not prove", "",
              "- that a passing station is a good station: most of these check that a script still refuses what it should, not that the design is right;",
              "- that the run is reproducible on another machine: Python version and OS are printed above, and a green run elsewhere is not this run;",
+             "- that a skipped station would pass if run: it needs inputs that are not in this checkout;",
              "- that anything here was reviewed by a second person."]
     open(os.path.join(HERE, "acceptance_report.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
-    print("\n%d/%d stations passed -> acceptance_report.md" % (ok, len(results)))
-    return 0 if ok == len(results) else 1
+    print("\n" + summary + " -> acceptance_report.md")
+    return 0 if failed == 0 else 1
 
 
 if __name__ == "__main__":
