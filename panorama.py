@@ -21,7 +21,7 @@ PAGE = os.path.join(HERE, "PANORAMA.md")
 def count_py():
     n = 0
     for base, dirs, files in os.walk(HERE):
-        dirs[:] = [d for d in dirs if not d.startswith(("_", ".")) and d not in ("out", "out_nine", "imports", "uc30")]
+        dirs[:] = [d for d in dirs if not d.startswith(("_", ".")) and d not in ("out", "out_nine", "imports", "import", "uc30")]
         n += sum(1 for f in files if f.endswith(".py"))
     return n
 
@@ -29,7 +29,7 @@ def count_py():
 def count_md():
     n = 0
     for base, dirs, files in os.walk(HERE):
-        dirs[:] = [d for d in dirs if not d.startswith(("_", ".")) and d not in ("out", "out_nine", "imports", "fixtures")]
+        dirs[:] = [d for d in dirs if not d.startswith(("_", ".")) and d not in ("out", "out_nine", "imports", "import", "fixtures")]
         n += sum(1 for f in files if f.endswith(".md"))
     return n
 
@@ -45,7 +45,7 @@ def numbers():
     if os.path.exists(p):
         filed = sum(1 for l in open(p, encoding="utf-8") if l.strip())
     # 站数从 acceptance.py 自己数出来，不看上一次运行的报告：报告会被任何一次本地重跑改写，
-    # 而首页描述的是「这个仓里定义了多少站」，这件事在每份副本里都一样。
+    
     acc = len(re.findall(r"^def s_[a-z0-9_]+\(", open(os.path.join(HERE, "acceptance.py"), encoding="utf-8").read(), re.M))
     rm = json.load(open(os.path.join(HERE, "roles", "role-map.json"), encoding="utf-8"))
     th = {k: 0 for k in ("phase", "no-trust", "unit-of-interop", "none")}
