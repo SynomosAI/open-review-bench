@@ -139,6 +139,12 @@ def md(res):
     for k in ("statements", "shape_as_expected", "gap", "human", "subject"):
         out.append("| %s | %d |" % (k.replace("_", " "), res[k]))
     out.append("")
+    out.append("## What this does not prove")
+    out.append("")
+    out.append("- that any bank would write these sentences, or that fourteen is a sample of anything;")
+    out.append("- that a statement landing on a card is a statement we can settle; landing on a card means we name the hole;")
+    out.append("- that the `expected` column is right: it is one person's judgement, written before the run.");
+    out.append("")
     return "\n".join(out), res
 
 
