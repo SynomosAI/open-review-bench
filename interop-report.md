@@ -32,6 +32,11 @@ One row per requirement taken from a published text. Verdicts are `covered`, `an
 | credential management | `GAP-04` claim, `GAP-05` state_version, `GAP-07` scope_present, `GAP-08` grant_current, `GAP-10` authority_ref, `GAP-11` scope_covers_act | 6 |
 | entity authentication | `GAP-12` order, `GAP-13` stage_declared, `GAP-14` stage_evidence, `GAP-15` stage_trace, `GAP-17` jurisdiction_evidence, `GAP-18` passport_subject, `GAP-19` verifier_declared | 7 |
 
+## The theory difference, in one sentence
+
+A standard gives a level number; we give the name of a missing field. A number hides which stage
+was short; a name does not.
+
 ## What this does not prove
 
 - `VC-1` is absent, so nothing here stands in for clause 1.3 Conformance.
