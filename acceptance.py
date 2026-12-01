@@ -117,7 +117,25 @@ def s_dossier_chain():
              "--subject", "骨架:核心不变量", "--out", os.path.join(HERE, "_acc", "tamper_out")])
     refused = r["rc"] != 0
     outs["tamper"] = {"rc": r["rc"], "out": r["out"][-200:]}
-    return refused, "core+ops rebuilt; tampered record %s" % ("refused" if refused else "ACCEPTED (bad)"), outs
+    # reproducibility: a second rebuild must be byte-identical, or its digest is not evidence
+    again = os.path.join(HERE, "_acc", "dossier_core_again")
+    r2 = run([PY, os.path.join("dossier", "approval_dossier.py"),
+              "--records", os.path.join("records", "all.jsonl"),
+              "--subject", "骨架:核心不变量", "--out", again])
+    if r2["rc"] != 0:
+        return False, "second rebuild rc=%d" % r2["rc"], outs
+    pairs = []
+    for f in ("dossier.json", "dossier.md", "DOSSIER.sha256"):
+        a = os.path.join(HERE, "_acc", "dossier_core", f)
+        b = os.path.join(again, f)
+        same = open(a, "rb").read() == open(b, "rb").read()
+        pairs.append((f, same))
+    unstable = [f for f, same in pairs if not same]
+    outs["rebuild"] = {"identical": not unstable, "differs": unstable}
+    if unstable:
+        return False, "rebuild differs in %s" % ", ".join(unstable), outs
+    return refused, "core+ops rebuilt twice, byte-identical; tampered record %s" % (
+        "refused" if refused else "ACCEPTED (bad)"), outs
 
 
 def s_sign():
