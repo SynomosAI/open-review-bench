@@ -39,6 +39,36 @@ PROOF_FIELDS = ("sig", "signature", "mac", "proof", "jws", "cose", "keystream")
 KEY = b"orb-own-construction-key"
 FORBIDDEN = ("wimse verification passed", "verified against the draft", "their vectors pass")
 
+RUNBOOK = os.path.join(os.path.dirname(HERE), "docs", "runbook-proof-gap.md")
+RB_BEGIN = "<!-- expected output:begin -->"
+RB_END = "<!-- expected output:end -->"
+EXPECTED = ("hops=22", "proof material=0", "structural cases=7 of 7",
+            "cryptographic cases=0 of 7", "ok=true")
+
+
+def summary_lines(hops, material, structural):
+    return ["hops=%d" % hops,
+            "proof material=%d" % material,
+            "structural cases=%d of 7" % structural,
+            "cryptographic cases=0 of 7",
+            "ok=true"]
+
+
+def runbook_matches(actual):
+    """A stranger's runbook quotes numbers; if the numbers move, the runbook must move too."""
+    try:
+        text = open(RUNBOOK, encoding="utf-8").read()
+    except OSError:
+        return False, "docs/runbook-proof-gap.md is missing, so a stranger has no expected output"
+    if RB_BEGIN not in text or RB_END not in text:
+        return False, "the runbook carries no marked expected-output block"
+    block = text[text.index(RB_BEGIN) + len(RB_BEGIN):text.index(RB_END)]
+    lines = [l.strip() for l in block.splitlines() if l.strip()]
+    if lines != list(actual):
+        return False, ("the runbook's expected output is %r, this run printed %r"
+                       % (lines, list(actual)))
+    return True, ""
+
 
 def canonical(hop):
     return json.dumps({k: hop[k] for k in sorted(hop) if k != "proof"},
@@ -109,12 +139,20 @@ def check():
         "cryptographic_cases_covered": 0,
         "no_phrase_claims_wimse_verification": claims == [],
     }
+    actual = summary_lines(hops, material, c["structural_cases_covered"])
+    ok_doc, why_doc = runbook_matches(actual)
+    c["runbook_expected_output_is_current"] = ok_doc
     ok = (material == 0 and c["our_mac_accepts_our_baseline"]
           and c["our_mac_breaks_on_one_changed_number"] and c["a_stale_proof_is_refused"]
           and c["our_mac_breaks_on_a_wrong_key"] and c["a_widened_chain_carries_a_valid_mac"]
           and c["and_still_fails_the_structural_checks"]
-          and c["structural_cases_covered"] == 7 and c["no_phrase_claims_wimse_verification"])
+          and c["structural_cases_covered"] == 7 and c["no_phrase_claims_wimse_verification"]
+          and ok_doc)
     print(json.dumps({"ok": ok, "checks": c}, ensure_ascii=False, indent=2))
+    if not ok_doc:
+        print("FAIL " + why_doc)
+    for line in actual:
+        print(line)
     print("%d hops, %d with any proof material; our own MAC catches a changed number and a wrong key "
           "but not a widened scope; structure covers %d of 7 cases, cryptography covers 0"
           % (hops, material, c["structural_cases_covered"]))
@@ -136,6 +174,9 @@ def selftest():
         "and_the_structure_still_refuses_it": "widened scope" in W.rejections(wide),
         "the_seven_cases_are_all_rejected": all(W.rejections(b()) for _, b in W.CASES.items()) or
         len([1 for _, b in W.CASES.items() if W.rejections(b())]) == 7,
+        "a_stale_runbook_is_caught": not runbook_matches(
+            ["hops=23", "proof material=0", "structural cases=7 of 7",
+             "cryptographic cases=0 of 7", "ok=true"])[0],
     }
     ok = all(c.values())
     print(json.dumps({"ok": ok, "checks": c}, ensure_ascii=False, indent=2))
