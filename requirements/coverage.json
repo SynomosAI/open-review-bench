@@ -1,7 +1,7 @@
 {
   "note": "Every script in the tree is either governed by a requirement row or declared out of scope here with a category and a sentence saying why. The ratio is the honest number: 8 of 44 scripts have a requirement behind them. Declaring the rest out of scope is not coverage; it is the absence of coverage made visible.",
   "checked_on": "2026-12-02",
-  "scripts_counted": 48,
+  "scripts_counted": 49,
   "governed_by_a_requirement": [
     "delegation/chain_check.py",
     "claims/evidence_levels.py",
@@ -84,6 +84,12 @@
       "category": "generator",
       "what": "Import someone else's plan or preset, without adopting it.",
       "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
+    },
+    {
+      "path": "interop/aivs_probe.py",
+      "category": "probe",
+      "what": "aivs_probe.py",
+      "why_out_of_scope": "compares AIVS's audit-row and micro-proof field lists with one of our ledger rows and our receipt, and refuses to convert; it judges neither format"
     },
     {
       "path": "interop/conformance.py",
@@ -254,6 +260,6 @@
       "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
     }
   ],
-  "panorama_style_count": 47,
+  "panorama_style_count": 48,
   "count_disclosure": "PANORAMA.md 报的是 panorama_style_count；本账多算 uc30/ 下的脚本，因为 panorama.py 按名字跳过 uc30。两个数不同是已知口径差，检查器要求差值正好等于被跳过的那几个。"
 }
