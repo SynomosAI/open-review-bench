@@ -1,0 +1,118 @@
+{
+  "note": "Ten outcomes, each at one of four statuses and nothing in between. The point of the four is that they cannot be conflated: a task being finished is PLANNED -> IMPLEMENTED, a check being green is still IMPLEMENTED, and nothing here reaches VERIFIED while the outside-receipt file is empty. Every row states its own limitations, because an outcome with no limitation is usually one that was written by the person who benefited from it.",
+  "checked_on": "2026-12-02",
+  "statuses": ["PLANNED", "IMPLEMENTED", "VERIFIED", "ACCEPTED"],
+  "maintainer": "zhaoxinghua09-cell",
+  "outcomes": [
+    {
+      "id": "O1",
+      "goal": "a delegated scope cannot grow between hops",
+      "success_criteria": "scope, budget and depth are checked hop by hop, and the checker's own expectations are recomputed rather than trusted",
+      "owner": "maintainer",
+      "deliverables": ["delegation/chain_check.py", "delegation/chains.json"],
+      "evidence": [{"path": "delegation/chain_check.py", "command": "python delegation/chain_check.py --selftest"}],
+      "status": "IMPLEMENTED",
+      "known_limitations": ["seven chains we wrote ourselves; no real delegation has been checked", "identity is a label, not an authenticated party"],
+      "revision_history": ["2026-11-28 first version", "2026-12-01 six defect classes fixed"]
+    },
+    {
+      "id": "O2",
+      "goal": "no claim may sit above the evidence behind it",
+      "success_criteria": "six claims declared at E1-E2, two refused, and a level that cannot be raised by writing a bigger letter",
+      "owner": "maintainer",
+      "deliverables": ["claims/claims.json", "claims/evidence_levels.py", "docs/evidence-levels.md"],
+      "evidence": [{"path": "claims/evidence_levels.py", "command": "python claims/evidence_levels.py --check"}],
+      "status": "IMPLEMENTED",
+      "known_limitations": ["E3 is decided by a username test, so a fresh account passes it", "no outside receipt has ever been filed"],
+      "revision_history": ["2026-12-01 ladder added", "2026-12-02 receipt schema and independence policy"]
+    },
+    {
+      "id": "O3",
+      "goal": "name what breaks if one thing breaks",
+      "success_criteria": "eleven dependencies listed, each with whether an alternative exists and what the risk is",
+      "owner": "maintainer",
+      "deliverables": ["risk/single-points.json", "risk/single_points.py"],
+      "evidence": [{"path": "risk/single_points.py", "command": "python risk/single_points.py --check"}],
+      "status": "IMPLEMENTED",
+      "known_limitations": ["four of eleven have no alternative; listing them does not create one", "the list was written by the person who is one of the risks"],
+      "revision_history": ["2026-12-02 added"]
+    },
+    {
+      "id": "O4",
+      "goal": "tell a stranger how far behind this bench is, on one page",
+      "success_criteria": "six competitors, six fixed markers, and the widest gap named",
+      "owner": "maintainer",
+      "deliverables": ["COMPETITORS.md", "COMPETITORS.zh-CN.md"],
+      "evidence": [{"path": "COMPETITORS.md", "command": "python linkcheck.py"}],
+      "status": "IMPLEMENTED",
+      "known_limitations": ["markers are our reading of their documents, not their statement", "the widest gap is execution versus judgement, and it is not closable by writing"],
+      "revision_history": ["2026-12-01 six rows", "2026-12-02 third invariant counted"]
+    },
+    {
+      "id": "O5",
+      "goal": "say in advance what money may not buy here",
+      "success_criteria": "three refusals and a fixed COI field, published before any payment exists",
+      "owner": "maintainer",
+      "deliverables": ["docs/independence-policy.md", "docs/independence-policy.zh-CN.md"],
+      "evidence": [{"path": "docs/independence-policy.md", "command": "python zh_drift.py"}],
+      "status": "IMPLEMENTED",
+      "known_limitations": ["a policy binds only the party that wrote it until someone outside cites it"],
+      "revision_history": ["2026-12-02 added"]
+    },
+    {
+      "id": "O6",
+      "goal": "name the attacks that would make this look better than it is",
+      "success_criteria": "ten attacks, six with a real detector, four with none and the cost written out",
+      "owner": "maintainer",
+      "deliverables": ["gaming/vectors.json", "gaming/vectors.py"],
+      "evidence": [{"path": "gaming/vectors.py", "command": "python gaming/vectors.py --check"}],
+      "status": "IMPLEMENTED",
+      "known_limitations": ["the four open ones are the ones that matter: `_`-prefix counting, username independence, contribution padding, no held-out tests"],
+      "revision_history": ["2026-12-02 added"]
+    },
+    {
+      "id": "O7",
+      "goal": "keep lessons with a shelf life instead of prose",
+      "success_criteria": "five lessons, each citing a file and a runnable command, each with a re-read date",
+      "owner": "maintainer",
+      "deliverables": ["lessons/lessons.json", "lessons/lessons.py"],
+      "evidence": [{"path": "lessons/lessons.py", "command": "python lessons/lessons.py --check"}],
+      "status": "IMPLEMENTED",
+      "known_limitations": ["only expiry is mechanical; a lesson cannot yet be retired by a counter-example"],
+      "revision_history": ["2026-12-02 added"]
+    },
+    {
+      "id": "O8",
+      "goal": "record whether the work stayed the work that was asked for",
+      "success_criteria": "three tasks with verdicts held to evidence, and PASS refused wherever a change has no approval",
+      "owner": "maintainer",
+      "deliverables": ["drift/tasks.json", "drift/drift.py"],
+      "evidence": [{"path": "drift/drift.py", "command": "python drift/drift.py --check"}],
+      "status": "IMPLEMENTED",
+      "known_limitations": ["the sample is three tasks we chose ourselves, two of them about us"],
+      "revision_history": ["2026-12-02 added"]
+    },
+    {
+      "id": "O9",
+      "goal": "measure what a fork would actually need",
+      "success_criteria": "four answers measured, three refused with reasons, and the dependency surface pinned to one declared import",
+      "owner": "maintainer",
+      "deliverables": ["exit/exit_test.py"],
+      "evidence": [{"path": "exit/exit_test.py", "command": "python exit/exit_test.py --check"}],
+      "status": "IMPLEMENTED",
+      "known_limitations": ["no outsider has taken the repository away and run it", "a fork can verify a signature but cannot make one"],
+      "revision_history": ["2026-12-02 added"]
+    },
+    {
+      "id": "O10",
+      "goal": "one outside reviewer runs two commands and files one receipt",
+      "success_criteria": "a receipt in claims/outside_receipts.jsonl from someone not on the maintainer list, naming a scope and a COI",
+      "owner": "unassigned",
+      "deliverables": ["claims/outside_receipts.jsonl"],
+      "evidence": [{"path": "claims/outside_receipts.jsonl", "command": "python claims/evidence_levels.py --check"}],
+      "status": "PLANNED",
+      "known_limitations": ["nobody has been asked", "the ask itself is the deliverable and it has not been written"],
+      "revision_history": ["2026-12-02 identified as the only action that changes any level"]
+    }
+  ]
+}
