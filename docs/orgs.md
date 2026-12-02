@@ -14,7 +14,7 @@ plainly cannot do.
 | ITU-T FG-TIDA (under SG17) | [ToR](https://www.itu.int/en/ITU-T/focusgroups/tida/Pages/ToR.aspx) | machine-readable trust metadata; evidence criteria at each trust lifecycle stage; a common way for a government system to check an agent's authorisation before it acts | a record reader that names a missing field instead of deciding lawfulness | read; no submission made |
 | IETF OAuth WG, `draft-prakash-aip` | [draft](https://datatracker.ietf.org/doc/draft-prakash-aip/) | a normative attenuation walk over tools, budget, domains and time, with a depth bound and named failures | seven findings; one asks the same narrowing question of an unsigned record | read; **tried on a chain built to their field list**: our loader refuses it and our checker returns a false `scope_widens` — see below |
 | IETF OAuth WG, `draft-niyikiza-...-attenuating-agent-tokens` (AAT) | [draft](https://datatracker.ietf.org/doc/draft-niyikiza-oauth-attenuating-agent-tokens/) | capability claims as `authorization_details` entries with tool and argument constraints; offline attenuation as the only permitted direction | a set comparison that says which scope is wider, on plain JSON | read; **tried on their §3.6.1 and §3.6.2 payloads**: tool set reads, argument constraints do not — see below |
-| IETF WIMSE WG, `draft-sweeney-wimse-credential-delegation` and neighbours | [draft](https://datatracker.ietf.org/doc/draft-sweeney-wimse-credential-delegation/) | an offline-verifiable delegation chain naming scope narrowing, depth, linkage, expiry ordering and ceiling narrowing; a WG session already showed requirements, test vectors and implementation results | the same five questions asked of a record with no signature | read; we cannot verify a JWT, so their vectors stay out of reach |
+| IETF WIMSE WG, `draft-asor-wimse-agent-delegation-chain` | [draft](https://www.ietf.org/archive/id/draft-asor-wimse-agent-delegation-chain-00.html) | an offline-verifiable delegation chain: subsumption over actions, locations and typed constraints, monotonic expiry, `del_max_depth` that may only decrease, holder binding, status-list revocation; plus seven test vectors | seven findings that ask the same questions of a record with no signature | read; **diffed row by row** — 3 strong, 1 partial, 3 different instruments, 5 they have and we do not; the fairness of that table is not ours to grade |
 | W3C, Agentic Integrity Verification Specification CG (AIVS) | [draft](https://datatracker.ietf.org/doc/html/draft-stone-aivs) | session-level proof that every action is accounted for, unmodified and in order, produced by a named identity, verifiable offline with only Python 3 | an append-only record chain, sha256 over canonical JSON, offline, with no signature anywhere in it | **read**, but not through the group's own link: the GitHub path in its launch message was dead on 2026-12-02, and the specification is an individual draft on datatracker — see below |
 | W3C, AI Knowledge Representation CG | [crosswalk](https://w3c-cg.github.io/aikr/crosswalks/agenticaivocabs.html) | converge three identity/trust efforts on the Credentials CG vocabulary instead of each inventing its own terms | nothing yet | read; we have no vocabulary to contribute |
 
@@ -98,7 +98,29 @@ arguments*, on the same two objects, and on AIP we can answer *which tools* only
 wildcards. It is also the smallest possible demonstration that the bench's premise — decide only what
 the record settles — is a limit, not a slogan.
 
-## What this page does not establish
+## What the WIMSE table actually says
+
+`interop/wimse_diff.json` puts all seven of our findings against WIMSE's five subsumption conditions
+(§4.2) and eight verification steps (§6), one row each, with a checker (`interop/wimse_diff.py`) that
+reads the finding names out of `delegation/chain_check.py` rather than retyping them. The arithmetic:
+
+- **3 strong**: scope narrowing, monotonic expiry, bounded depth. Same question, our instrument
+  weaker — literal sets with no wildcard or prefix rule, one date per hop, one declared depth ceiling.
+- **1 partial**: budget. They define five core constraint types (`max`, `one_of`, `not_one_of`,
+  `prefix`, `rank`) and fail closed on unknown ones; we model one numeric ceiling in one currency.
+- **3 different instrument**: who delegated, which hop this follows, whether the authority resolves.
+  They answer all three with signatures and a parent byte-commitment; we ask the record to *declare*
+  them and report the field missing. That is not the same question, and the table says so rather than
+  scoring it as a match.
+- **5 they have and we do not**: holder binding, status-list revocation, request authorisation,
+  fail-closed unknown constraints, and the seven adversarial test vectors (widened scope, exceeded
+  ceiling, spliced parent, exceeded depth, non-monotonic expiry, revoked entry, replayed token).
+
+The table also carries a section titled *who could settle this*: an outsider who knows the draft and
+has not read our table. We are the party that benefits from every row reading "same question", so the
+one thing we cannot produce is a fair verdict on our own diff — which is why the three weakest rows are
+marked `different_instrument` rather than counted as coverage.
+
 
 - that any of these bodies wants anything from a 46-script repository with zero external receipts;
 - that our names match their vocabulary — they do not, and a mapping would have to be argued clause
