@@ -28,6 +28,18 @@ Last measured: 2026-12-01. 27 self-test checks pass across four scripts.
 | Semantic understanding | wild phrasing falls to `HUMAN` | a model fallback, but it must be labelled a guess |
 | Reader statistics | GitHub shows us aggregate counts only, and they are zero | not fixable by us; and never to be described as "someone read it" |
 
+## The one invitation, and who answered it
+
+On 2026-12-02 the bench posted one request for an independent run as issue #12 in this repository: two
+commands, one receipt, eight fields. Checked on the same day, the issue is open and has exactly one
+comment - written by this repository's own echo, a string match against the gap cards that says it is
+not a review and not a verdict.
+
+So the honest reading of the door is: it is open, it is documented, and nobody outside has walked
+through it. Whether that is because nobody saw it or because nobody would is not something this page
+can tell, and the difference matters: watchers and forks are zero, and a zero that comes from silence
+is not evidence that the work was read and rejected.
+
 ## What this page is not
 
 It is not a certificate, a ranking, or a comparison result. It is the same table we would want an outsider to fill in about us — published early, so that when a row is wrong, someone can say so in an issue and the machine will answer them.
