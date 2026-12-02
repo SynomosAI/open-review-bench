@@ -79,11 +79,11 @@
    "task": "competitors page",
    "outcome": "O4",
    "deliverable": "COMPETITORS.md",
-   "sha256": "d51ee51590766e667df512cfeb0cb360a7a2948fcc246fc15574d2abfe12f2b0",
+   "sha256": "34d53e612841df8c4310493ae5fead4ce72db8933b33880bb7b2b4963af578fc",
    "command": "python linkcheck.py",
    "verdict": "UNVERIFIED",
    "reviewed_on": "2026-12-03",
-   "review_scope": "eleven rows, eleven quotes with the text printed before each, four layers",
+   "review_scope": "eleven rows, eleven whole-sentence quotes opening at a stop, four layers",
    "verification_method": "own run, single operator",
    "history": [
     {
@@ -125,6 +125,10 @@
     {
      "on": "2026-12-03",
      "why": "five fragment quotes were replaced by whole sentences"
+    },
+    {
+     "on": "2026-12-03",
+     "why": "the label 'whole sentence' is now checked against the page, not trusted"
     }
    ]
   },
@@ -352,7 +356,7 @@
    "task": "the four-layer table",
    "outcome": "O5",
    "deliverable": "competitors/check.py",
-   "sha256": "eafcb0c86918b61f14e90c402250699207ddea95ddbee2b618d985a611d2318a",
+   "sha256": "f1162fa1ebb0d7c2b7207d8235944a68bfb1dade8535c1f9e8e53042ef74aa5f",
    "command": "python competitors/check.py --selftest",
    "verdict": "UNVERIFIED",
    "reviewed_on": "2026-12-03",
@@ -386,6 +390,10 @@
     {
      "on": "2026-12-03",
      "why": "each quote now carries the text printed before it, and a row that hides that text is refused"
+    },
+    {
+     "on": "2026-12-03",
+     "why": "a quote that calls itself a sentence now has to open after a stop, or the row fails"
     }
    ]
   },
