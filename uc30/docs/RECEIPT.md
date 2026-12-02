@@ -19,7 +19,19 @@
 
 A receipt that claims to be signed and is not would be worse than no receipt. So the file says `signed: false`, carries the warning in plain text, and the checker's docstring says the same: *a verdict here is a computation, not a record.*
 
-To become an attestation the receipt needs three things this repository cannot supply by itself:
+The mechanism exists and is tested, though: `--sign-receipt <receipt> <key.pem>` signs the five fields that matter with an **external** Ed25519 key (the checker holds no key of its own), and `--verify-receipt <receipt> <pub.pem>` checks it against a key the reader already trusts. `tools/receipt_selfcheck.py` is the negative control — five checks, 5/5:
+
+```
+sign                                       ok
+a real signature verifies                  ok
+editing a signed field is caught           ok
+editing commentary does not break it       ok
+the wrong public key is refused            ok
+```
+
+Signed fields: `receipt_version`, `semantics`, `issued_at`, `subject`, `verdicts_digest`. Everything else — the note, the signature itself — is commentary and is deliberately outside the signature, so correcting a typo in a warning does not invalidate a receipt, while editing a digest does.
+
+To become an attestation the receipt still needs three things this repository cannot supply by itself:
 
 1. **A signature** over the receipt by a key the reader already trusts — an HSM, a hardware token, or a CI OIDC identity bound to a short-lived certificate the way Sigstore does it. The signer must be outside the party being judged.
 2. **An external anchor on the root.** A published root, a transparency-log inclusion, or an OpenTimestamps proof. Without one, a forger recomputes `batch.root` over a leaf set of their choosing and the checker agrees with them. RFC 9162 requires a client to verify the root against a signed tree head it trusts, never against the root the server handed it.

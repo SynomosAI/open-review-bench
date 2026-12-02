@@ -113,6 +113,34 @@ def c20(d):
     d['evidence'][0]['produced_at'] = '2026-11-26T09:00:00+09:00'   # 00:00Z, before the 09:00Z commit
 
 
+# C21-C25 exist because a reason-code audit found five codes no case could reach.
+# A code nothing can trigger is either dead or untested, and a reader cannot tell
+# which from the source alone.
+
+def c21(d):
+    d['batch'].pop('root', None)          # the set is unbound: BATCH_ROOT_ABSENT
+
+
+def c22(d):
+    target = d['lifecycle']['provided'][sorted(d['lifecycle']['provided'])[0]]
+    for e in d['evidence']:
+        if e['item_id'] == target:
+            e.pop('declared_type', None)  # a binding nothing can be compared to
+
+
+def c23(d):
+    d['evidence'][0]['kind'] = 'audit-memo'   # outside the taxonomy
+
+
+def c24(d):
+    d['evidence'][0].pop('produced_at', None)  # no instant to compare: ORDER_UNSTATED
+
+
+def c25(d):
+    d['lifecycle'].pop('predecessor_digest', None)
+    d['evidence'][0]['state_version'] = 'psv-0002'   # a successor with no predecessor
+
+
 CASES = [
     ('C01 structure: drop produced_by', BASE, c01),
     ('C02 structure: empty evidence', BASE, c02),
@@ -134,6 +162,11 @@ CASES = [
     ('C18 duplicate: same item across both tables', AUTH, c18),
     ('C19 order: produced after commit, written +09:00', AUTH, c19),
     ('C20 order: legal time written +09:00', AUTH, c20),
+    ('C21 batch: no root at all', BASE, c21),
+    ('C22 stage: requirement target declares no type', BASE, c22),
+    ('C23 evidence: a kind outside the taxonomy', BASE, c23),
+    ('C24 order: no production instant at all', BASE, c24),
+    ('C25 state: a successor with no predecessor digest', BASE, c25),
 ]
 
 UNVERIFIABLE = {'C09', 'C11'}   # need an external anchor to catch, not a better self-check

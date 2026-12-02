@@ -37,9 +37,15 @@
                 % (n, fields, n * fields, v))
           PY
 
-          # the contract battery: 16 records that must be refused, 2 that must be kept,
-          # 2 declared open because only an external anchor could close them
+          # the contract battery: records that must be refused, records that must be kept,
+          # and cases declared open because only an external anchor could close them
           python3 uc30/tools/contract_battery.py
+
+          # every reason code the checker defines must be reachable by some case
+          python3 uc30/tools/code_coverage.py --check
+
+          # a receipt can be signed by an external key, and an altered one must be caught
+          python3 uc30/tools/receipt_selfcheck.py
 
           # the mutation floor: a suite that cannot kill its checker's mutants is decoration
           python3 uc30/tools/mutation_score.py > /tmp/msi.txt

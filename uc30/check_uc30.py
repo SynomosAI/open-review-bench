@@ -532,6 +532,60 @@ def stable_check():
     return 0 if ok else 1
 
 
+def _receipt_bytes(rec):
+    """The five fields a signature can be about. Anything else in the file --
+    the note, the signature itself -- is commentary and must not be signed."""
+    head = {k: rec[k] for k in ('receipt_version', 'semantics', 'issued_at', 'subject',
+                                'verdicts_digest')}
+    return json.dumps(head, sort_keys=True, separators=(',', ':')).encode('utf-8')
+
+
+def sign_receipt(path, key_path):
+    """Sign a receipt with an Ed25519 key that is NOT this repository's.
+
+    The checker signs nothing by itself: the key belongs to whoever is accountable,
+    and this command only turns their key into the `signature` field.
+    """
+    try:
+        from cryptography.hazmat.primitives import serialization
+    except ImportError:
+        print('cryptography is not installed; cannot sign (and that is not a pass)')
+        return 2
+    rec = json.load(open(path, encoding='utf-8'))
+    key = serialization.load_pem_private_key(open(key_path, 'rb').read(), password=None)
+    sig = key.sign(_receipt_bytes(rec))
+    rec['signature'] = 'ed25519:' + __import__('base64').b64encode(sig).decode()
+    rec['signed'] = True
+    rec['note'] = ('Signed by an external key over receipt_version, semantics, issued_at, '
+                   'subject and verdicts_digest. This is still not an attestation: an '
+                   'attestation also needs an external anchor on the batch root.')
+    json.dump(rec, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('signed: %s' % os.path.basename(path))
+    return 0
+
+
+def verify_receipt(path, pub_path):
+    """Check a receipt's signature against a public key the reader already trusts."""
+    try:
+        from cryptography.hazmat.primitives import serialization
+    except ImportError:
+        print('cryptography is not installed; cannot verify (and that is not a pass)')
+        return 2
+    rec = json.load(open(path, encoding='utf-8'))
+    sig = (rec.get('signature') or '')
+    ok, why = False, 'no signature in the file'
+    if sig.startswith('ed25519:'):
+        pub = serialization.load_pem_public_key(open(pub_path, 'rb').read())
+        try:
+            pub.verify(__import__('base64').b64decode(sig[8:]), _receipt_bytes(rec))
+            ok, why = True, 'signature matches the five signed fields'
+        except Exception:
+            ok, why = False, 'signature does not match: the receipt was altered, or the key is not the one that signed'
+    print(json.dumps({'ok': ok, 'why': why, 'signed': bool(rec.get('signed')),
+                      'verdicts_digest': rec.get('verdicts_digest')}, indent=1))
+    return 0 if ok else 1
+
+
 def receipt():
     rows = _rows()
     out = {'receipt_version': VERSION, 'semantics': SEMANTICS,
@@ -574,6 +628,10 @@ if __name__ == '__main__':
         sys.exit(stable_check())
     if a == ['--receipt']:
         sys.exit(receipt())
+    if len(a) == 3 and a[0] == '--sign-receipt':
+        sys.exit(sign_receipt(a[1], a[2]))
+    if len(a) == 3 and a[0] == '--verify-receipt':
+        sys.exit(verify_receipt(a[1], a[2]))
     if len(a) == 1:
         sys.exit(0 if one(a[0])[0] != 'FAIL' else 1)
     print('v%s (%s)\n%s' % (VERSION, SEMANTICS, __doc__))

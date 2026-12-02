@@ -20,6 +20,8 @@ tools/mutation_score.py          relational mutants over the decision functions
 tools/prep_fixtures.py           how the 52 originals got roots, declared types, N/A reasons
 tools/add_boundary.py            boundary fixtures added because mutants survived
 tools/add_boundary2.py           four-leaf tree and equal-instant ordering
+tools/code_coverage.py           which reason codes a case can actually reach
+tools/receipt_selfcheck.py       sign a receipt with an external key, then try to break it
 ```
 
 ## Run it
@@ -30,7 +32,9 @@ python check_uc30.py --report           # 64 records, 1280 slots
 python check_uc30.py --metric           # decided 53 | cannot determine 11
 python check_uc30.py --stable-check     # digest 21a54ce4…856a4, twice
 python check_uc30.py --receipt          # unsigned, by design
-python tools/contract_battery.py        # 16/16 refused, 2/2 kept, 2 open
+python tools/contract_battery.py        # 21/21 refused, 2/2 kept, 2 open
+python tools/code_coverage.py           # 31 reason codes, 31 reachable
+python tools/receipt_selfcheck.py       # 5/5 sign-verify checks
 python tools/mutation_score.py          # 88.0 % MSI
 ```
 

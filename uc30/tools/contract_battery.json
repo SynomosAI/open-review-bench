@@ -140,10 +140,45 @@
    "reason": null,
    "note": "kept as pass",
    "unverifiable_without_anchor": false
+  },
+  {
+   "case": "C21 batch: no root at all",
+   "verdict": "NOT EVALUABLE",
+   "reason": "BATCH_ROOT_ABSENT",
+   "note": "refused",
+   "unverifiable_without_anchor": false
+  },
+  {
+   "case": "C22 stage: requirement target declares no type",
+   "verdict": "NOT EVALUABLE",
+   "reason": "EVIDENCE_TYPE_UNBOUND",
+   "note": "refused",
+   "unverifiable_without_anchor": false
+  },
+  {
+   "case": "C23 evidence: a kind outside the taxonomy",
+   "verdict": "NOT EVALUABLE",
+   "reason": "KIND_NOT_IN_TAXONOMY",
+   "note": "refused",
+   "unverifiable_without_anchor": false
+  },
+  {
+   "case": "C24 order: no production instant at all",
+   "verdict": "NOT EVALUABLE",
+   "reason": "ORDER_UNSTATED",
+   "note": "refused",
+   "unverifiable_without_anchor": false
+  },
+  {
+   "case": "C25 state: a successor with no predecessor digest",
+   "verdict": "FAIL",
+   "reason": "PREDECESSOR_DIGEST_MISSING",
+   "note": "refused",
+   "unverifiable_without_anchor": false
   }
  ],
- "refused": 16,
- "must_refuse": 16,
+ "refused": 21,
+ "must_refuse": 21,
  "pass_kept": 2,
  "must_pass": 2
 }

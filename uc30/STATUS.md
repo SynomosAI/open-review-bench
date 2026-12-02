@@ -14,9 +14,11 @@ Written 2026-12-02. Every number below is reproducible with the commands in the 
 | reason codes exercised | 18 |
 | `--metric` | decided 53 · cannot determine 11 (equals PASS+FAIL / NOT EVALUABLE) |
 | digest_stable | `21a54ce488958dfdbe47f0e1d4c6dddb4d0080879e8592691ac0414f5cf856a4` |
-| contract battery | 16 / 16 refused · 2 / 2 legal kept · 2 open by design |
+| contract battery | 21 / 21 refused · 2 / 2 legal kept · 2 open by design |
 | mutation score | 88.0 % (22 killed / 25 valid; 2 invalid, 3 equivalent) |
 | field coverage | 20 / 20 fields carry at least one non-N/A finding |
+| reason codes | 31 defined, 31 reachable by a fixture or battery case |
+| receipt signature | sign/verify mechanism tested 5/5; published receipt unsigned |
 
 ## Evidence level
 
@@ -62,7 +64,7 @@ python tools/contract_battery.py
 python tools/mutation_score.py
 ```
 
-Expected: `64/64 as expected`, 1280 slots, decided 53 / cannot determine 11, digest `21a54ce4…856a4`, `16/16`, `88.0 %`.
+Expected: `64/64 as expected`, 1280 slots, decided 53 / cannot determine 11, digest `21a54ce4…856a4`, `21/21`, `88.0 %`, `31/31`.
 
 ## Not done here, and why
 

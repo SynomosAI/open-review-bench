@@ -16,7 +16,7 @@ Scope: `check_uc30.py` and the fixture set. The v1.0 numbers are kept so anyone 
 | distinct reason codes | 16 | 18 |
 | `--metric` decided | 52 (wrong) | 53 |
 | `--metric` cannot determine | 0 (wrong) | 11 |
-| contract battery refusals | 0 / 9 | 16 / 16 |
+| contract battery refusals | 0 / 9 | 21 / 21 |
 | mutation score | not measured | 88.0 % (22/25) |
 | digest_stable | `30e36d64…68d1f` | `21a54ce4…856a4` |
 
