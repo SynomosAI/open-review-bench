@@ -364,7 +364,7 @@
    "task": "the four-layer table",
    "outcome": "O5",
    "deliverable": "competitors/check.py",
-   "sha256": "3db303bcd2e431db4d3aec87079b86fe1ec20c6f88105d941d6465a328bab6d4",
+   "sha256": "648c6ef523200dca997601f7e66394e6125e2edd534a4366eecb4dc347c39fc4",
    "command": "python competitors/check.py --selftest",
    "verdict": "UNVERIFIED",
    "reviewed_on": "2026-12-03",
@@ -410,6 +410,10 @@
     {
      "on": "2026-12-03",
      "why": "seven closed defect codes, each verified; three rows failed the first version of this rule"
+    },
+    {
+     "on": "2026-12-03",
+     "why": "a consequence word now counts only outside brackets, so a parenthetical cannot stand in for the assertion"
     }
    ]
   },
