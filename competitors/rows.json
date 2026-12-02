@@ -80,13 +80,13 @@
    "status": 200,
    "anchor": "attenu-guard",
    "anchor_found": true,
-   "quote": "A permissively licensed reference implementation (the \"attenu-guard\" library) and a set of offline-verification test vectors (chains that MUST verify and adversarial chains that MUST be rejected: widened scope, exceeded ceiling, spliced parent, exceeded depth, non-monotonic expiry, revoked entry, replayed token) accompany this draft and are intended for interoperability testing across independent implementations.",
+   "quote": "OAuth 2.0 Token Exchange (RFC 8693) models two-party delegation and records prior actors in a nested \"act\" claim, but that claim is informational only and cannot enforce attenuation across a chain of depth two or more.",
    "quote_found": true,
    "quote_kind": "sentence",
    "quote_word_bounded": true,
-   "quote_sentence_start": false,
-   "quote_supports": "supports that the vectors accompany the draft rather than sit inside Appendix B; it does not show that we ever ran them - we have not - and our records carry no proof material for a verifier to check",
-   "quote_opens_after": "nd Test Vectors"
+   "quote_sentence_start": true,
+   "quote_supports": "supports their own judgement that RFC 8693's act claim cannot enforce attenuation past depth two; it does not show the invariant we compare, nor that we ran their vectors - we have not.",
+   "quote_opens_after": "a trusted root."
   },
   {
    "id": "rfc9396",
@@ -105,13 +105,13 @@
    "status": 200,
    "anchor": "authorization_details",
    "anchor_found": true,
-   "quote": "The registration of authorization details types with the AS is outside the scope of this specification.",
+   "quote": "Whether enrichment is allowed and specifics of how it works are necessarily part of the definition of the respective authorization details type.",
    "quote_found": true,
    "quote_kind": "sentence",
    "quote_word_bounded": true,
-   "quote_sentence_start": false,
-   "quote_supports": "supports that registering authorization details types is outside the RFC's scope; it does not describe how the parameter narrows anything, and the page's other mentions are JSON examples, not prose.",
-   "quote_opens_after": "ization Details"
+   "quote_sentence_start": true,
+   "quote_supports": "supports that what a type permits lives in a definition written elsewhere; it does not describe how authorization_details narrows a request, and our checks never touch an OAuth message.",
+   "quote_opens_after": "details object."
   },
   {
    "id": "aivs",
@@ -151,13 +151,13 @@
    "status": 200,
    "anchor": "scorecard",
    "anchor_found": true,
-   "quote": "We rely on Security Scorecards i.e., OpenSSF Scorecard to ensure we follow secure development best practices.",
+   "quote": "Scorecard assesses open source projects for security risks through a series of automated checks.",
    "quote_found": true,
    "quote_kind": "sentence",
    "quote_word_bounded": true,
-   "quote_sentence_start": false,
-   "quote_supports": "supports that a named adopter relies on Scorecard for secure-development practice; it does not show the weights behind any score, so our row cannot claim to reproduce one.",
-   "quote_opens_after": "ions Learn more"
+   "quote_sentence_start": true,
+   "quote_supports": "supports that Scorecard is a series of automated checks over projects; it does not show the weights behind any score, and our checks report pass or fail, never a number someone quotes.",
+   "quote_opens_after": "nSSF Scorecard?"
   },
   {
    "id": "slsa",
@@ -186,7 +186,7 @@
    "id": "biscuit",
    "layer": "downstream",
    "work": "Eclipse Biscuit",
-   "url": "https://doc.biscuitsec.org/",
+   "url": "https://doc.biscuitsec.org/reference/specifications",
    "label": "Conceptual",
    "read_date": "2026-12-03",
    "verified_by": "us",
@@ -200,19 +200,19 @@
    "status": 200,
    "anchor": "token",
    "anchor_found": true,
-   "quote": "Eclipse Biscuit can be used with the command line and support is available in Rust, Haskell, Go, Java, WebAssembly and C.",
+   "quote": "The token also contains the private key corresponding to the last public key, to sign a new block and attenuate the token, or a signature of the last block by the last private key, to seal the token.",
    "quote_found": true,
    "quote_kind": "sentence",
    "quote_word_bounded": true,
-   "quote_sentence_start": false,
-   "quote_supports": "supports that Biscuit ships with a command line and bindings in several languages; it does not show decentralized verification or offline attenuation, which we read elsewhere on the same page, and we ran none of it.",
-   "quote_opens_after": "logic language"
+   "quote_sentence_start": true,
+   "quote_supports": "supports that attenuation happens by adding a signed block, so it needs no server; it does not show an implementation we ran - we ran none - and the logic language is read, not exercised.",
+   "quote_opens_after": "e previous key."
   },
   {
    "id": "openfga",
    "layer": "downstream",
    "work": "OpenFGA",
-   "url": "https://openfga.dev/",
+   "url": "https://openfga.dev/docs/concepts",
    "label": "Unsupported",
    "read_date": "2026-12-03",
    "verified_by": "us",
@@ -223,13 +223,13 @@
    "status": 200,
    "anchor": "relation",
    "anchor_found": true,
-   "quote": "OpenFGA takes the best ideas from Google's Zanzibar paper for Relationship-Based Access Control, and also solves problems for Role-based Access Control and Attribute-Based Access Control use cases.",
+   "quote": "Checks reference your authorization model against your relationship tuples for authorization authority.",
    "quote_found": true,
    "quote_kind": "sentence",
    "quote_word_bounded": true,
-   "quote_sentence_start": false,
-   "quote_supports": "supports that OpenFGA models relations on the Zanzibar idea and covers role- and attribute-based cases; it does not show a decision any of our checks make, since we make none.",
-   "quote_opens_after": "rization system"
+   "quote_sentence_start": true,
+   "quote_supports": "supports that a check reads the model and the relationship tuples; it does not show a decision any of our checks make, since we make none, and no engine has run against this repository.",
+   "quote_opens_after": "ct and a user ."
   },
   {
    "id": "spire",
@@ -246,13 +246,13 @@
    "status": 200,
    "anchor": "workload",
    "anchor_found": true,
-   "quote": "SPIFFE and SPIRE provide a uniform identity control plane across modern and heterogeneous infrastructure.",
+   "quote": "SPIRE (the SPIFFE Runtime Environment) is a toolchain of APIs for establishing trust between software systems across a wide variety of hosting platforms.",
    "quote_found": true,
    "quote_kind": "sentence",
    "quote_word_bounded": true,
-   "quote_sentence_start": false,
-   "quote_supports": "supports that SPIFFE and SPIRE claim one identity control plane across heterogeneous platforms; it does not show a deployment that has run against our checks, and none has.",
-   "quote_opens_after": "sed By Overview"
+   "quote_sentence_start": true,
+   "quote_supports": "supports that SPIRE is a toolchain of APIs for trust across hosting platforms; it does not show a deployment that has run against our checks, and none has.",
+   "quote_opens_after": "ation services."
   },
   {
    "id": "macaroons",
@@ -271,13 +271,13 @@
    "status": 200,
    "anchor": "caveat",
    "anchor_found": true,
-   "quote": "Macaroons are authorization credentials whose efficiency and ease-of-deployment equal that of Web cookies, thanks to their chained-HMAC construction.",
+   "quote": "Thus, macaroons can flexibly confine how, by whom, and in what context, authority can be exercised.",
    "quote_found": true,
    "quote_kind": "sentence",
    "quote_word_bounded": true,
-   "quote_sentence_start": false,
-   "quote_supports": "supports that macaroons are chained-HMAC credentials; it does not carry the caveats or the paper's security analysis, and we reproduce the chain mechanism only.",
-   "quote_opens_after": "2014 Abstract:"
+   "quote_sentence_start": true,
+   "quote_supports": "supports that caveats confine how, by whom and in what context authority is used; it does not carry the paper's security analysis, and we reproduce the chain mechanism only.",
+   "quote_opens_after": "like SPKI/SDSI."
   }
  ]
 }
