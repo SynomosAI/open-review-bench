@@ -128,6 +128,21 @@ def problems(doc=None):
         if r.get("quote") and not str(r.get("quote_opens_after") or "").strip():
             out.append("%s: does not record what the page prints immediately before its quote, so "
                        "whether the quote opens a sentence cannot be checked" % who)
+        alt = str(r.get("quote_alternative") or "").strip()
+        if r.get("quote"):
+            if len(alt) < 40:
+                out.append("%s: names no second sentence from the same page, so nobody can see what it "
+                           "passed over" % who)
+            elif r.get("quote_alternative_found") is not True:
+                out.append("%s: its passed-over sentence is not on the page it cites" % who)
+            elif r.get("quote_alternative_word_bounded") is not True:
+                out.append("%s: its passed-over sentence is cut mid-word" % who)
+            elif alt in str(r.get("quote") or ""):
+                out.append("%s: its passed-over sentence sits inside the quote it chose" % who)
+            choice = str(r.get("quote_choice") or "").strip()
+            if len(choice) < 60:
+                out.append("%s: does not say why this sentence and not the other one, in 60 characters "
+                           "or more" % who)
         sup = str(r.get("quote_supports") or "").strip()
         if not sup:
             out.append("%s: does not say which half of the row its quote supports, so the quote is "
@@ -210,6 +225,10 @@ def probe():
                 r["quote_sentence_start"] = bool(q) and at >= 0 and _sentence_start(body, at)
                 r["quote_opens_after"] = ("(page start)" if at == 0 else
                                           body[max(0, at - 16):at].strip()) if at >= 0 else ""
+                alt = str(r.get("quote_alternative") or "")
+                aat = body.find(alt) if alt else -1
+                r["quote_alternative_found"] = aat >= 0
+                r["quote_alternative_word_bounded"] = bool(alt) and aat >= 0 and _bounded(body, aat, len(alt))
         except Exception as e:
             r["reachable"] = False
             r["status"] = getattr(e, "code", type(e).__name__)
@@ -245,14 +264,15 @@ def zh_block(doc=None):
         "\u5b57\u6570\u4e0e\u300c\u6574\u53e5/\u7247\u6bb5\u300d\u4e5f\u4e00\u5b57\u4e0d\u6539\u3002\u8bd1\u6587\u4e0d\u5728\u8fd9\u91cc\uff1a"
         "\u4e00\u65e6\u8bd1\u4e00\u53e5\uff0c\u5c31\u5f97\u6709\u4eba\u5bf9\u7740\u539f\u6587\u6838\u5bf9\uff0c\u800c\u6211\u4eec\u6ca1\u6709\u8fd9\u4e2a\u4eba\u3002",
         "",
-        "| 工作 | 层 | 引文类型 | 字数 | 引文前面印着什么 | 原话（英文） | 这句话支持哪半句、不支持哪半句 |",
-        "|---|---|---|---|---|---|---|",
+        "| 工作 | 层 | 引文类型 | 字数 | 引文前面印着什么 | 原话（英文） | 同时放弃的另一句 | 为什么选这句不选那句 | 这句话支持哪半句、不支持哪半句 |",
+        "|---|---|---|---|---|---|---|---|---|",
     ]
     for r in doc["rows"]:
-        out.append("| %s | %s | %s | %d | …%s | “%s” | %s |" % (
+        out.append("| %s | %s | %s | %d | …%s | “%s” | “%s” | %s | %s |" % (
             r["work"], r["layer"], KIND_ZH.get(r.get("quote_kind"), "?"),
             len(str(r.get("quote") or "")), str(r.get("quote_opens_after") or ""),
-            str(r.get("quote") or ""),
+            str(r.get("quote") or ""), str(r.get("quote_alternative") or ""),
+            str(r.get("quote_choice") or ""),
             str(r.get("quote_supports") or "")))
     out.append(ZH_END)
     return "\n".join(out)
@@ -299,6 +319,8 @@ def render(doc=None):
             if r.get("quote"):
                 out.append("  - in their words (%s): \"%s\"" % (r.get("quote_kind"), r["quote"]))
                 out.append("  - the page prints, immediately before it: \"%s\"" % r.get("quote_opens_after"))
+                out.append("  - also on that page, and passed over: \"%s\"" % r.get("quote_alternative"))
+                out.append("  - why this one and not that one: %s" % r.get("quote_choice"))
                 out.append("  - what that quote does and does not support: %s" % r.get("quote_supports"))
         out.append("")
     with open(PAGE, "w", encoding="utf-8") as f:
@@ -408,6 +430,12 @@ def selftest():
     mid_para = json.loads(json.dumps(doc))
     mid_para["rows"][0]["quote_sentence_start"] = False
     c["a_sentence_quote_that_opens_mid_paragraph_is_caught"] = bool(problems(mid_para))
+    no_alt = json.loads(json.dumps(doc))
+    no_alt["rows"][0]["quote_alternative"] = ""
+    c["a_row_that_names_no_passed_over_sentence_is_caught"] = bool(problems(no_alt))
+    bad_alt = json.loads(json.dumps(doc))
+    bad_alt["rows"][0]["quote_alternative"] = "a sentence that this page never prints at all, forty char"
+    c["a_passed_over_sentence_absent_from_the_page_is_caught"] = bool(problems(bad_alt))
     alien = json.loads(json.dumps(doc))
     alien["rows"][0]["maps"] = {"authority_shifts": "Partial"}
     c["a_finding_that_does_not_exist_is_caught"] = bool(problems(alien))
