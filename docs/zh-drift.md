@@ -1,9 +1,9 @@
-# 中英对照页的漂移读数（2026-12-02 09:58 中国标准时间）
+# 中英对照页的漂移读数（2026-12-02 11:37 中国标准时间）
 
 由 `zh_drift.py` 生成，只读、不设门。中英两边本就各自独立维护，结构不同不算错；
 这份读数存在的唯一目的，是让我们在说「两边说的是同一件事」之前先看一眼数字。
 
-22 对页面里有 20 对标题结构一致，0 对不同，2 对的英文基底页本身双语（不参与结构比较）。
+22 对页面里有 19 对标题结构一致，1 对不同，2 对的英文基底页本身双语（不参与结构比较）。
 
 An earlier version of this table counted 10 same / 7 differ / 2 bilingual. It was wrong in two ways: it counted the `English` / `中文` divider headings as structure, which charged CONTRIBUTING and PRIVACY one heading each that neither page actually lacks; and four pairs were genuinely short one Chinese section (PANORAMA “What this is not”, ROUNDS “R0 has a name: Echo”, theory-advantage “where each claim can be contradicted”, FG-TIDA “7. References”), and interop-report was one line short on the English side. Those five are now written, so the reading is 17 same / 0 differ / 2 bilingual. The script now ignores the two divider headings.
 
@@ -16,7 +16,7 @@ An earlier version of this table counted 10 same / 7 differ / 2 bilingual. It wa
 | `PRIVACY.md` | 8 / 8 | 24 / 19 | same shape |
 | `README.md` | 7 / 10 | 21 / 28 | base is bilingual; this separate page is the fuller text |
 | `ROUNDS.md` | 6 / 6 | 18 / 15 | same shape |
-| `STATUS.md` | 4 / 4 | 9 / 9 | same shape |
+| `STATUS.md` | 5 / 4 | 12 / 9 | -1 headings |
 | `TRY.md` | 7 / 7 | 18 / 18 | same shape |
 | `interop-report.md` | 5 / 5 | 12 / 13 | same shape |
 | `ats/ats.md` | 7 / 7 | 19 / 19 | same shape |
