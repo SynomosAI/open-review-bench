@@ -53,14 +53,14 @@
   {
    "id": "ietf-wimse-asor",
    "org": "IETF",
-   "group": "WIMSE WG, draft-asor-wimse-agent-delegation-chain and neighbours (sweeney credential delegation, hulea agent mandate)",
-   "url": "https://datatracker.ietf.org/doc/draft-sweeney-wimse-credential-delegation/",
+   "group": "WIMSE WG, draft-asor-wimse-agent-delegation-chain-00 (Verifiable Attenuated Delegation for AI Agent Chains), with sweeney/hulea as neighbours",
+   "url": "https://www.ietf.org/archive/id/draft-asor-wimse-agent-delegation-chain-00.html",
    "asks": "an offline-verifiable delegation chain naming scope narrowing, depth, linkage, expiry ordering and ceiling narrowing; a WG session already presented requirements, test vectors and implementation results",
    "ours": "the same five questions asked of a record that has no signature at all",
-   "test": "python delegation/chain_check.py --selftest",
+   "test": "python interop/wimse_diff.py --check",
    "entry": "public-list",
    "status": "read",
-   "cannot": "their test vectors are signed JWT chains; nothing of ours can verify a signature, so running them is out of reach until we can at least parse them"
+   "cannot": "their chain is signed JWT and we verify no signature, so none of their seven test vectors (widened scope, exceeded ceiling, spliced parent, exceeded depth, non-monotonic expiry, revoked entry, replayed token) can be run here; and the diff table's fairness is not ours to grade"
   },
   {
    "id": "w3c-aivs",
