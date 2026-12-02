@@ -50,6 +50,21 @@ The PASS count went up (26 → 32) even though the checker got stricter: the new
 - contract battery grown to 34 records: 28/28 refused, 4/4 legal kept, 2 open. A head must also name its signer: `key_id` is SHA-256 over the DER SPKI (RFC 6962 3.2), so a head cannot be re-attributed to a different key.
 - 12 new fixtures, each with a written `why`: grantee not enrolled, scope absent, authority ref mismatch, unregistered stage, truly expired `+08:00` grant, legal `+08:00` production time, stage type mismatch, expiry == commit, claim exactly 8 characters, single-leaf batch, four-leaf batch with proofs for every leaf, produced exactly at commit.
 
+## Added after the first merge (2026-12-03): the receipt names its checker
+
+The 2026 portable-checked-result drafts bind a certificate to the artifact bytes, the predicate, the verdict, the evidence and **the exact checker implementation**. We had the first four and a version string for the fifth, which is not the same thing. Now:
+
+- `uc30_receipt.json` carries `checker: {path, sha256, version}`, where `sha256` is over the checker's own bytes at import time.
+- `checker` is inside the signed payload: `receipt_version`, `semantics`, `issued_at`, `subject`, `verdicts_digest`, `checker` — six fields.
+- `--verify-receipt` compares `checker.sha256` with the bytes of the checker it is running, before it looks at the signature, and refuses:
+  - a receipt produced by another build (`checker digest mismatch: …`);
+  - a receipt with no checker digest at all.
+- `tools/receipt_selfcheck.py` grew from 5 to 9 controls: a receipt from another checker build, validly re-signed with the same key, is still refused; a receipt with the `checker` block removed is refused; signature bytes altered in place are refused; editing commentary still does not break a receipt.
+
+What this does not buy: an attacker who rebuilds the checker and the receipt together still passes, because both hashes then agree. The only thing that catches that is an external anchor on the root — unchanged, and still open.
+
+`VERSION` stays `1.1.0`: no record is judged differently, so the record semantics and every fixture expectation are untouched. What changed is what a receipt says about the program that made it — and a receipt produced before this change will fail `--verify-receipt`, which is the intended answer.
+
 ## Known, not fixed
 
 - No signature verification: the receipt says `signed: false` and must not be read as an attestation.

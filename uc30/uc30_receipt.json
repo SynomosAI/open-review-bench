@@ -1,13 +1,18 @@
 {
  "receipt_version": "1.1.0",
  "semantics": "uc30-record/1.1",
- "issued_at": "2026-12-02T22:28:48Z",
+ "issued_at": "2026-12-02T23:31:18Z",
  "subject": {
   "kind": "fixture-suite",
   "count": 66
  },
  "verdicts_digest": "c86a33859996833d83d141052b0455467d55742d05176ac21a5bbe29ed1cd380",
+ "checker": {
+  "path": "uc30/check_uc30.py",
+  "sha256": "d1353df0cf016d9baea5aa711c358c90ebf9248743bc4864cc431bd325c44623",
+  "version": "1.1.0"
+ },
  "signed": false,
  "signature": null,
- "note": "UNSIGNED. This is a statement about a computation, not a record. A relying party must not read it as an attestation; adding a signature and a transparency-log receipt is a separate step (see docs/RECEIPT.md)."
+ "note": "UNSIGNED. This is a statement about a computation, not a record, and it names the exact checker bytes that computed it. A relying party must not read it as an attestation; adding a signature and a transparency-log receipt is a separate step (see docs/RECEIPT.md)."
 }
