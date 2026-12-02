@@ -70,6 +70,9 @@ jobs:
           python3 delegation/chain_check.py --check
           python3 delegation/chain_check.py --aip delegation/aip-example.json --check
 
+      - name: claims, five evidence levels, and no level raised by writing a letter
+        run: python3 claims/evidence_levels.py --selftest && python3 claims/evidence_levels.py --check
+
       - name: test purposes and the two-page attachment
         run: |
           python3 ats/build_pdf.py --check
