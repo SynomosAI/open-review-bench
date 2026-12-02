@@ -183,3 +183,8 @@ jobs:
         run: |
           python3 gaming/mutation.py --selftest
           python3 gaming/mutation.py --check
+
+      - name: the invitation must run in a clean copy
+        run: |
+          python3 receive/stranger_path.py --selftest
+          python3 receive/stranger_path.py --check
