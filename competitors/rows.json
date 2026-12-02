@@ -1,7 +1,7 @@
 {
  "tool": "competitors/rows.json",
  "read_on": "2026-12-03",
- "note": "One row per work this repository compares itself to, in four layers, each with the column that decides things: what_we_lack. Every row carries a link, a read date, a label from a fixed six-word vocabulary, a measured reachability and an anchor phrase that must appear on the page it cites, and a statement of who verified the reading - and only 'us' exists as a possible value today, because no author of these works has read our table.",
+ "note": "One row per work this repository compares itself to, in four layers, each with the column that decides things: what_we_lack. Every row carries a link, a read date, a label from a fixed six-word vocabulary, a measured reachability and an anchor phrase and an 80-character run of that page's own text, both measured, and a statement of who verified the reading - and only 'us' exists as a possible value today, because no author of these works has read our table.",
  "vocabulary": [
   "Exact",
   "Partial",
@@ -30,7 +30,9 @@
    },
    "status": 200,
    "anchor": "attenuation",
-   "anchor_found": true
+   "anchor_found": true,
+   "quote": "al delegation chain model with a single attenuation invariant, a normative verification algorithm, and two encodings of the model: a chain o",
+   "quote_found": true
   },
   {
    "id": "aat",
@@ -49,7 +51,9 @@
    },
    "status": 200,
    "anchor": "subsumption",
-   "anchor_found": true
+   "anchor_found": true,
+   "quote": "gainst a root key, and narrowing by the subsumption relation of Section 4.5. An enforcement point checks at each hop that a derived token's ",
+   "quote_found": true
   },
   {
    "id": "wimse_chain",
@@ -65,7 +69,9 @@
    "maps": {},
    "status": 200,
    "anchor": "attenu-guard",
-   "anchor_found": true
+   "anchor_found": true,
+   "quote": "licensed reference implementation (the \"attenu-guard\" library) and a set of offline-verification test vectors (chains that MUST verify and a",
+   "quote_found": true
   },
   {
    "id": "rfc9396",
@@ -83,7 +89,9 @@
    },
    "status": 200,
    "anchor": "authorization_details",
-   "anchor_found": true
+   "anchor_found": true,
+   "quote": "ns and Terminology 2 Request Parameter \"authorization_details\" 2.1 Authorization Details Types 2.2 Common Data Fields 3 Authorization Reques",
+   "quote_found": true
   },
   {
    "id": "aivs",
@@ -99,7 +107,9 @@
    "maps": {},
    "status": 200,
    "anchor": "attestation",
-   "anchor_found": true
+   "anchor_found": true,
+   "quote": "ed. AIVS does not include external time attestation (e.g., RFC 3161). Implementations requiring trusted timestamps SHOULD layer RFC 3161 on ",
+   "quote_found": true
   },
   {
    "id": "scorecard",
@@ -115,7 +125,9 @@
    "maps": {},
    "status": 200,
    "anchor": "scorecard",
-   "anchor_found": true
+   "anchor_found": true,
+   "quote": "OpenSSF Scorecard openssf scorecard Build better security habits, one test at a time Quickly assess open sou",
+   "quote_found": true
   },
   {
    "id": "slsa",
@@ -131,7 +143,9 @@
    "maps": {},
    "status": 200,
    "anchor": "provenance",
-   "anchor_found": true
+   "anchor_found": true,
+   "quote": "pecific threats (and their prevention), provenance and fully detailed requirements. Learn more SLSA is a cross-industry collaboration. © 202",
+   "quote_found": true
   },
   {
    "id": "biscuit",
@@ -150,7 +164,9 @@
    },
    "status": 200,
    "anchor": "token",
-   "anchor_found": true
+   "anchor_found": true,
+   "quote": "Home Eclipse Biscuit is an open-source, token-based authorization system. With Eclipse Biscuit, you can: allow decentralized verification th",
+   "quote_found": true
   },
   {
    "id": "openfga",
@@ -166,7 +182,9 @@
    "maps": {},
    "status": 200,
    "anchor": "relation",
-   "anchor_found": true
+   "anchor_found": true,
+   "quote": " ideas from Google's Zanzibar paper for Relationship-Based Access Control, and also solves problems for Role-based Access Control and Attrib",
+   "quote_found": true
   },
   {
    "id": "spire",
@@ -182,7 +200,9 @@
    "maps": {},
    "status": 200,
    "anchor": "workload",
-   "anchor_found": true
+   "anchor_found": true,
+   "quote": "y attested, cryptographic identities to workloads across a wide variety of platforms Get started Download Used By Overview SPIFFE and SPIRE ",
+   "quote_found": true
   },
   {
    "id": "macaroons",
@@ -200,7 +220,9 @@
    },
    "status": 200,
    "anchor": "caveat",
-   "anchor_found": true
+   "anchor_found": true,
+   "quote": "tton Macaroons: Cookies with Contextual Caveats for Decentralized Authorization in the Cloud Author(s): Arnar Birgisson, Joe Gibbs Politz, U",
+   "quote_found": true
   }
  ]
 }
