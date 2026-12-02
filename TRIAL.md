@@ -69,3 +69,18 @@ weaker trial than the one described above, and the release decision should be re
 - one full acceptance run (`python acceptance.py`, 22 stations) green on a clean copy of the repository,
   *including* the stations that need `python pins_fetch.py --fetch` first;
 - the day-5 reading pass produces no "I would not have known this" note left unanswered.
+
+## day16 - the attacks named, and a scheduler that does not exist
+
+Landed: `gaming/vectors.json` plus `gaming/vectors.py`, CI step 18. Ten attacks that would make
+this bench look better than it is; six have a detector that is a real file and a real command,
+and four (g6 `_`-prefix counting, g7 username-based outsider, g8 contribution padding,
+g9 no held-out tests) are published as **nothing today** with the cost written out. The check
+refuses a row that cites a check that no longer exists, so "we catch it" cannot point at nothing.
+
+Carried defect: doc 15 proposes a unified task pool with priority, cost, budget and stop
+conditions across nine projects. What exists here is one line of that: `budget_widens` in
+`delegation/chain_check.py` refuses a chain whose budget or depth was widened without approval.
+That is a budget rule for a chain of delegated steps, not a resource budget for a set of agents,
+and there is no pool, no priority order, no capacity, and no second project in this repository to
+schedule against. Nine projects, one maintainer, one work copy: the scheduler is the person.
