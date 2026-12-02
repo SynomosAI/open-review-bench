@@ -10,14 +10,14 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
 
 - **draft-prakash-aip** — Partial, read 2026-12-03 — <https://datatracker.ietf.org/doc/draft-prakash-aip/> — we lack: an execution of their §3.4 wildcard semantics against a running implementation; we read the draft and re-implement its rules in our own files
   - what they specify: a normative attenuation walk: at each hop, tools, budget, domains and time may only narrow, with a bound on depth and named failures
-  - in their words (sentence): "In the flows of AIMS Sections 10.4 through 10.6, narrowing is done by an authorization server or a transaction token service, which evaluates its policy and issues a new token, through token exchange [RFC8693], transaction tokens [I-D.ietf-oauth-transaction-tokens], or identity and authorization chaining across domains [I-D.ietf-oauth-identity-chaining]."
-  - the page prints, immediately before it: "ision of labor."
-  - also on that page, and passed over: "AIP has no way to mark a class of actions as requiring execution-time evidence of a human approval, nor to carry or verify such evidence."
-  - what is wrong with it, from the closed list: different_subject (approval)
-  - why this one and not that one: The chosen sentence says who performs narrowing and through which token mechanisms, which is the attenuation half we would run; the passed-over sentence is their own note on human approval evidence instead.
-  - what that quote does and does not support: It supports that narrowing happens at an authorization server or token service in the flows they name; it does not show their chain invariant being executed, nor any run of theirs by us.
+  - in their words (sentence): "AIP has no way to mark a class of actions as requiring execution-time evidence of a human approval, nor to carry or verify such evidence."
+  - the page prints, immediately before it: "ation: NOT MET."
+  - also on that page, and passed over: "In the flows of AIMS Sections 10.4 through 10.6, narrowing is done by an authorization server or a transaction token service, which evaluates its policy and issues a new token, through token exchange [RFC8693], transaction tokens [I-D.ietf-oauth-transaction-tokens], or identity and authorization chaining across domains [I-D.ietf-oauth-identity-chaining]."
+  - what is wrong with it, from the closed list: different_subject (narrowing)
+  - why this one and not that one: The chosen sentence is AIP saying it cannot require execution-time evidence, which is the gap we own; the passed-over sentence describes which server narrows in the AIMS flows they cite, a different mechanism.
+  - what that quote does and does not support: It supports that AIP states no way to require execution-time evidence of a human approval; it does not show their 3.4 wildcard semantics being executed, nor any run of theirs by us.
   - what it cannot be used to support, from the closed list: no_execution
-  - the phrase in that quote which speaks to the gap: "narrowing is done by an authorization server" - and the quote itself does mention that capability
+  - the phrase in that quote which speaks to the gap: "requiring execution-time evidence of a human approval" - and the quote itself does mention that capability
 - **draft-niyikiza-oauth-attenuating-agent-tokens** — Partial, read 2026-12-03 — <https://datatracker.ietf.org/doc/draft-niyikiza-oauth-attenuating-agent-tokens/> — we lack: a parser for their typed constraint grammar; our argument-subsumption check works on our own JSON schema, not on theirs
   - what they specify: a typed constraint vocabulary with a normative subsumption relation, so monotonicity is checkable structurally without calling a service
   - in their words (sentence): "A parser or protocol binding MUST preserve the exact mathematical value until this check is complete; once an input has been reduced to a double, lost precision cannot be recovered."
