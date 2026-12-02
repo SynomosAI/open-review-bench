@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 58,
+  "count": 60,
   "items": [
    "COMPETITORS.md",
    "COMPETITORS.zh-CN.md",
@@ -35,6 +35,8 @@
    "docs/finance-trial.md",
    "docs/formats-standard.md",
    "docs/importing.md",
+   "docs/independence-policy.md",
+   "docs/independence-policy.zh-CN.md",
    "docs/outward.md",
    "docs/pins.md",
    "docs/pins.zh-CN.md",
