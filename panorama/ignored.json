@@ -1,0 +1,15 @@
+{
+ "note": "Directories the counts skip, each with a reason. On 2026-12-02 and before, panorama.py skipped every directory whose name began with an underscore, which meant a file moved into `_local/` vanished from the numbers without any check complaining - attack g6 in gaming/vectors.json. That rule is replaced by this list: an underscore directory that is not named here is a failure, not a silent zero. A directory named here that no longer exists is also a failure, so the list cannot rot into a hiding place.",
+ "checked_on": "2026-12-02",
+ "dirs": [
+  {"path": "_acc", "why": "scratch output of acceptance.py; rewritten on every run"},
+  {"path": "_local", "why": "this machine's tooling: the push script, the parity inventory scratch copy. Never published"},
+  {"path": "_remote", "why": "a local mirror used when reading the published tree; never published"},
+  {"path": "out", "why": "generated sample dossiers, one per probe shape; regenerated on demand"},
+  {"path": "out_nine", "why": "the nine-seat sample run; regenerated on demand"},
+  {"path": "dossier/out", "why": "generated dossier copies inside the dossier module"},
+  {"path": "uc30", "why": "the UC30 fixture runner; counted separately by its own report"},
+  {"path": "uc30/fixtures", "why": "twenty-two JSON fixtures; data, not pages or scripts"},
+  {"path": ".git", "why": "the version control store, never content"}
+ ]
+}
