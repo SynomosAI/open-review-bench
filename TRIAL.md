@@ -435,3 +435,47 @@ What is now true that was not true this morning: the bench can point at the door
 only its own echo has spoken through it. What is still not true: that anyone outside has run the two
 commands, that any receipt exists, that any of the six standards efforts has read the tables about
 them, or that the labels in the comparison page mean what an outsider would mean by them.
+
+## day 30 - the copy we test must be the copy we publish
+
+Four reds in a row came from the same cause: a file existed here and never went up. `rows.json` was
+referenced by its own checker and absent upstream; a regenerated `PANORAMA.md` was not pushed; a new
+`STATUS.md` row pushed the command count from 53 to 54 without regenerating `outward/surfaces.json`.
+Each gate caught the next one - which is the gates working - but always after the push.
+
+So today's one thing is `publish_parity.py`: one fingerprint per published file, taken from GitHub's
+own blobs, with CRLF normalised to LF. 10 self-checks, CI step 44.
+
+What the hand run found, before the tool existed:
+
+- 66 apparent differences, 63 of them nothing but CRLF. A checker that reports line endings would
+  have buried the real rows - which is why normalisation is in the tool, not in the reviewer's eye.
+- Of the three that remained, `acceptance_report.json` was also only line endings. The two real ones
+  were `FORMATS.md` and `.github/workflows/triage.yml`, and **the published copy was newer than
+  mine**: upstream had the concurrency guard, the one-reply-per-issue check, title+body merged, and
+  the live-evidence table. Pushing my copy would have been a regression. Pulled instead, did not push.
+- `.gitignore` was missing `_acc/`, the acceptance run's scratch directory.
+
+Design consequence, stated in the file so it cannot be forgotten: files our own checks rewrite
+(`acceptance_report.*`, `PANORAMA.md`, `docs/outward.md`, `docs/zh-*.md`, `outward/surfaces.json`,
+`outward/last-probe.json`, `uc30/uc30_report.json`, `import/report_*.md`) are exempt from byte
+comparison but must still exist; and the checker cannot verify its own bytes, so it exempts itself.
+That is a hole, and it is written down rather than covered.
+
+Two more reds before green, both mine: #718 failed on the front-page numbers because I regenerated
+`PANORAMA.md` and did not push it; #723 failed on the surface declaration for the same shape of
+reason; #727 failed on the parity gate itself, because the inventory was frozen one commit behind.
+The first landing of a parity gate cannot pass - it would have to describe bytes that do not exist
+yet - and that is the honest cost of adding it.
+
+Then the machine went offline for about half an hour while the inventory was being refrozen. Python's
+urllib to api.github.com started timing out at that point, PowerShell's HttpClient did not, so the
+freeze was rewritten to use the latter with a retry per blob (240 blobs, 0 failures). Nothing was
+pushed twice; the first push had not happened.
+
+Green: #729 `c217eae`, 44 steps, parity reporting 240 published files, 0 unpublished, 0 missing,
+0 changed.
+
+What this proves and does not: the tree tested here is byte-identical to the published tree (modulo
+the exempt list above). It does not prove the content correct, does not prove anyone else ran it, and
+does not touch the six standards tables.
