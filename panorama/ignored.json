@@ -2,13 +2,50 @@
  "note": "Directories the counts skip, each with a reason. On 2026-12-02 and before, panorama.py skipped every directory whose name began with an underscore, which meant a file moved into `_local/` vanished from the numbers without any check complaining - attack g6 in gaming/vectors.json. That rule is replaced by this list: an underscore directory that is not named here is a failure, not a silent zero. `in_clone` says whether the directory must exist in a fresh checkout: a listing for local scratch (which no one else has) is harmless when absent, but a listing for a directory that is part of the published tree is not, so that one has to be there or the list is lying.",
  "checked_on": "2026-12-03",
  "dirs": [
-  {"path": "_acc", "in_clone": false, "why": "scratch output of acceptance.py; rewritten on every run, gitignored"},
-  {"path": "_local", "in_clone": false, "why": "this machine's tooling: the push script, the parity inventory scratch copy. gitignored, never published"},
-  {"path": "_remote", "in_clone": false, "why": "a local mirror used when reading the published tree; gitignored, never published"},
-  {"path": "out", "in_clone": false, "why": "generated sample dossiers, one per probe shape; gitignored, regenerated on demand"},
-  {"path": "out_nine", "in_clone": false, "why": "the nine-seat sample run; gitignored, regenerated on demand"},
-  {"path": "dossier/out", "in_clone": true, "why": "generated dossier copies that are published with their .ots receipts; not counted as scripts or pages"},
-  {"path": "uc30", "in_clone": true, "why": "the UC30 fixture runner; counted separately by its own report"},
-  {"path": "uc30/fixtures", "in_clone": true, "why": "twenty-two JSON fixtures; data, not pages or scripts"}
+  {
+   "path": "_acc",
+   "in_clone": false,
+   "why": "scratch output of acceptance.py; rewritten on every run, gitignored"
+  },
+  {
+   "path": "_local",
+   "in_clone": false,
+   "why": "this machine's tooling: the push script, the parity inventory scratch copy. gitignored, never published"
+  },
+  {
+   "path": "_remote",
+   "in_clone": false,
+   "why": "a local mirror used when reading the published tree; gitignored, never published"
+  },
+  {
+   "path": "out",
+   "in_clone": false,
+   "why": "generated sample dossiers, one per probe shape; gitignored, regenerated on demand"
+  },
+  {
+   "path": "out_nine",
+   "in_clone": false,
+   "why": "the nine-seat sample run; gitignored, regenerated on demand"
+  },
+  {
+   "path": "dossier/out",
+   "in_clone": true,
+   "why": "generated dossier copies that are published with their .ots receipts; not counted as scripts or pages"
+  },
+  {
+   "path": "uc30",
+   "in_clone": true,
+   "why": "the UC30 fixture runner; counted separately by its own report"
+  },
+  {
+   "path": "uc30/fixtures",
+   "in_clone": true,
+   "why": "twenty-two JSON fixtures; data, not pages or scripts"
+  },
+  {
+   "path": "import",
+   "in_clone": false,
+   "why": "generated import reports (import/report_*.md) written by the workflow before the count runs; outputs, not pages"
+  }
  ]
 }
