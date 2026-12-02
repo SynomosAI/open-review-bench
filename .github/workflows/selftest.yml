@@ -76,6 +76,9 @@ jobs:
       - name: eleven dependencies, and a risk note that cannot be blank
         run: python3 risk/single_points.py --selftest && python3 risk/single_points.py --check
 
+      - name: six requirements bound to the bytes they reviewed
+        run: python3 requirements/requirements.py --selftest && python3 requirements/requirements.py --check
+
       - name: ten outcomes, four statuses, no way to jump
         run: python3 outcomes/outcomes.py --selftest && python3 outcomes/outcomes.py --check
 
