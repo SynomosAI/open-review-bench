@@ -79,11 +79,11 @@
    "task": "competitors page",
    "outcome": "O4",
    "deliverable": "COMPETITORS.md",
-   "sha256": "42f6a9f2a189c6314e2141f01db00f853505befa4e1e8fdebb65687b9abadc42",
+   "sha256": "c18ce8b6821644b08c49458f5068e586091ce829c3ea6034452f0469cdd3b18a",
    "command": "python linkcheck.py",
    "verdict": "UNVERIFIED",
    "reviewed_on": "2026-12-03",
-   "review_scope": "eleven rows; each gap points at a phrase inside its own quote, and the page prints whether that quote mentions the capability at all",
+   "review_scope": "eleven rows; three of them now quote a sentence that uses the capability their gap names, so the page's mention count reads 4 of 11",
    "verification_method": "own run, single operator",
    "history": [
     {
@@ -145,6 +145,10 @@
     {
      "on": "2026-12-03",
      "why": "measured: 1 of 11 quotes touch the capability their gap is about"
+    },
+    {
+     "on": "2026-12-03",
+     "why": "aat, wimse_chain and aivs re-quoted; mentions 1 of 11 -> 4 of 11"
     }
    ]
   },
@@ -430,6 +434,10 @@
     {
      "on": "2026-12-03",
      "why": "the quote-to-gap link is now a phrase inside the quote, and the mention of the capability is counted, not asserted"
+    },
+    {
+     "on": "2026-12-03",
+     "why": "the same checks now run over the re-quoted rows; nothing was relaxed"
     }
    ]
   },
