@@ -204,6 +204,7 @@
     "OUTREACH.md"
    ],
    "https://github.com/SynomosAI/open-review-bench/issues/10": [
+    "FORMATS.md",
     "STATUS.md",
     "STATUS.zh-CN.md"
    ],
@@ -217,14 +218,17 @@
     "STATUS.zh-CN.md"
    ],
    "https://github.com/SynomosAI/open-review-bench/issues/4": [
+    "FORMATS.md",
     "STATUS.md",
     "STATUS.zh-CN.md"
    ],
    "https://github.com/SynomosAI/open-review-bench/issues/5": [
+    "FORMATS.md",
     "STATUS.md",
     "STATUS.zh-CN.md"
    ],
    "https://github.com/SynomosAI/open-review-bench/issues/6": [
+    "FORMATS.md",
     "STATUS.md",
     "STATUS.zh-CN.md"
    ],
@@ -273,7 +277,7 @@
   }
  },
  "commands": {
-  "count": 53,
+  "count": 54,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -455,6 +459,9 @@
    ],
    "probe.py --text": [
     "TRIAL.md"
+   ],
+   "publish_parity.py --check": [
+    "STATUS.md"
    ],
    "schema_check.py": [
     "docs/formats-standard.md",
