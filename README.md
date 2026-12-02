@@ -135,7 +135,7 @@ python -m pip install -r requirements.txt   # 仅 human_sign.py 需要 cryptogra
 ``bash
 python -m pip install -r requirements.txt   # 装一次；只有 human_sign.py 需要
 python seat_voice.py --selftest                 # 7 项自检：AI 见证不计、漂移必点名、禁用词拒发
-python gap-cards/gap_cards.py --selftest        # 19 张缺口卡，7 项自检
+python gap-cards/gap_cards.py --selftest        # 19 张缺口卡，9 项自检
 python human_sign.py selftest                   # 4 项自检：席位不能签、改动即拒
 ``
 
