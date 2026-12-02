@@ -1,0 +1,36 @@
+{
+ "_source": {
+  "document": "draft-niyikiza-oauth-attenuating-agent-tokens-02",
+  "section": "3.6.1 Root Token (payload)",
+  "url": "https://datatracker.ietf.org/doc/draft-niyikiza-oauth-attenuating-agent-tokens/",
+  "transcribed": "2026-12-02",
+  "note": "transcribed by hand from the fetched page; comments in the draft are not included"
+ },
+ "jti": "01957a3f-4e23-7b01-a9d1-0050569c2e4f",
+ "iss": "https://auth.example.com",
+ "iat": 1741600000,
+ "exp": 1741603600,
+ "del_depth": 0,
+ "del_max_depth": 3,
+ "cnf": {
+  "jwk": {
+   "kty": "OKP",
+   "crv": "Ed25519",
+   "x": "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"
+  }
+ },
+ "authorization_details": [
+  {
+   "type": "attenuating_agent_token",
+   "tools": {
+    "read_file": {
+     "path": {
+      "constraint_type": "one_of",
+      "values": ["/data/q3-report.pdf", "/data/q4-report.pdf"]
+     }
+    },
+    "search_index": {}
+   }
+  }
+ ]
+}
