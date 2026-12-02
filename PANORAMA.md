@@ -33,6 +33,7 @@ Nothing else is needed to start. The other sixty-odd scripts exist for the day s
 | acceptance stations defined (last run: `acceptance_report.md`) | 22 |
 | cards that illustrate a claim on the theory page | 11 of 19 (5 on §1 phase, 4 on §2 no-trust, 2 on §3 unit-of-interop; 8 on no claim) |
 | contribution packages, assigned | 9, 8 assigned |
+| directories the counts skip, declared with reasons in `panorama/ignored.json` | 9 |
 <!-- counts:end -->
 
 ## The four layers, and what each is load-bearing for
