@@ -92,7 +92,7 @@
 | `draft-prakash-aip`（v00、v01） | 一条规范性的衰减走法：每一跳上工具、预算、域、时间只能收窄；具体父值下不许出现通配；有深度上限；每次调用要求持有方证明；失败有名字（`aip_scope_insufficient`） | 2026-12-01 | | **Partial** |
 | `draft-niyikiza-oauth-attenuating-agent-tokens`（AAT） | 类型化的约束词汇 + 规范性的包含关系，所以单调性可以按结构判定、不必调服务；非对称持有证明；链位声明 | 2026-12-01 | | **Partial** |
 | [Eclipse Biscuit](https://doc.biscuitsec.org/) | 开源的、基于令牌的授权系统：用公钥做去中心化验证；**离线衰减**——从每个令牌都能造出权利更窄的新令牌；用逻辑语言执行策略；有 Rust、Haskell、Go、Java、WebAssembly、C 实现 | 2026-12-02 | | **Conceptual** |
-| [Macaroons](https://research.google/pubs/macaroons-cookies-with-contextual-caveats-for-decentralized-authorization-in-the-cloud/)（Google，2014） | 嵌套串联 MAC 的凭据；任何持有方都能追加 caveat 来衰减；服务在使用时逐条检查 caveat | 2026-12-02 | | **Conceptual** |
+| [Macaroons](https://www.ndss-symposium.org/ndss2014/macaroons-cookies-contextual-caveats-decentralized-authorization-cloud/)（Google，2014） | 嵌套串联 MAC 的凭据；任何持有方都能追加 caveat 来衰减；服务在使用时逐条检查 caveat | 2026-12-02 | | **Conceptual** |
 | [OpenFGA](https://openfga.dev/)（CNCF） | 基于关系的细粒度授权：DSL 写的模型 + 关系元组；由系统在运行时回答“这个主体能不能做这个动作” | 2026-12-02 | | **Unsupported** |
 | [RFC 9396](https://www.rfc-editor.org/rfc/rfc9396)（OAuth RAR） | 一个请求参数 `authorization_details`，在 OAuth 消息里携带细粒度授权数据 | 2026-12-02 | | **Conceptual** |
 
