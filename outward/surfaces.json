@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 60,
+  "count": 62,
   "items": [
    "COMPETITORS.md",
    "COMPETITORS.zh-CN.md",
@@ -61,6 +61,8 @@
    "outreach/FG-TIDA-input-draft.md",
    "outreach/FG-TIDA-input-draft.zh-CN.md",
    "outreach/ats-cover-letter.md",
+   "outreach/review-request.md",
+   "outreach/review-request.zh-CN.md",
    "outreach/tl-database-reading.md",
    "roles-report.md"
   ]
@@ -237,7 +239,7 @@
   }
  },
  "commands": {
-  "count": 51,
+  "count": 52,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -362,6 +364,10 @@
     "interop/FILING.md",
     "interop/FILING.zh-CN.md"
    ],
+   "linkcheck.py": [
+    "outreach/review-request.md",
+    "outreach/review-request.zh-CN.md"
+   ],
    "locks.py --verify": [
     "outreach/FG-TIDA-input-draft.md",
     "outreach/FG-TIDA-input-draft.zh-CN.md"
@@ -373,7 +379,9 @@
     "docs/outward.md"
    ],
    "outward_check.py --check": [
-    "docs/outward.md"
+    "docs/outward.md",
+    "outreach/review-request.md",
+    "outreach/review-request.zh-CN.md"
    ],
    "panorama.py --check": [
     "TRIAL.md"
