@@ -225,3 +225,37 @@ stale behind two edits to a bilingual page. Both are the family this repository 
 generated artefact outliving the thing it was generated from. Fixed by rerunning the generators
 (#616 green, 38 steps). The coverage check now prints the first differing lines instead of only
 saying "out of date", because a failure that names nothing costs a round trip.
+
+## day 23 - where the same question is already being asked
+
+Today the bench got a page it did not have: `docs/orgs.md`, six rows on standards work that asks a
+question this repository also asks. Three of the six are closer than expected. FG-TIDA's terms of
+reference ask for "machine-readable trust metadata" and "evidence criteria at each stage of the trust
+lifecycle" and "a common way for a government system to check an agent's authorization before
+allowing it to act" - the last of those is the same sentence our chain reader is a refusal to answer
+badly. WIMSE has already run a session titled around requirements, test vectors and implementation
+results for cross-organisational agent delegation, and one of its slides reports an independent
+implementation finding a bug in approval reuse. AIVS, a W3C community group started this year, opens
+by saying there is no agreed way to prove what an agent did, in what order, and whether the record
+was altered, verifiable without network access - which is our premise with different nouns.
+
+None of that is a relationship, and the page says so in its own section. What is new and checkable is
+narrower:
+
+- `interop/orgs.json`, six rows, and `interop/orgs_check.py` (8 self-tests) refusing a row whose link
+  is not in the declared outward surface, whose status is not one of read/requested/unreachable,
+  whose command does not exist, whose `asks` is too short to be a statement of what they want, or
+  whose text contains a boast. CI step 39.
+- One measured negative, from reading rather than supposing: AAT's example expresses constraints as
+  nested objects (`constraint_type` / `values`), and our dialect reads flat string sets, so their
+  example does not parse into ours. That is the only row where the gap was settled by trying.
+- One honest unreachable: the specification link in the AIVS group's launch message did not resolve
+  on 2026-12-02 (`raw.githubusercontent.com/bkauto3/Conduit/main/spec/AIVS.md`), so the row records
+  the announcement, not the spec. Reading it is the next stack of work.
+
+Numbers moved: outward surface 62 -> 63 pages, 44 -> 50 urls; scripts 46 -> 47 (39 out of scope with
+stated reasons, 8 governed); panorama 46 scripts / 68 pages. 22/22 stations, 0 broken links, 16
+retyped facts still agree.
+
+What is still not true: no submission to any of the six, no reply from any of them, no external
+receipt in the ledger, and the receipt file is still 0 bytes.
