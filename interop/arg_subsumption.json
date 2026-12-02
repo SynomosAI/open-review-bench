@@ -1,0 +1,22 @@
+{
+ "probe": "argument subsumption, decided on their field shapes",
+ "parent": "aat-root-3.6.1.json",
+ "child": "aat-derived-3.6.2.json",
+ "one_word": "narrows",
+ "rows": [
+  {
+   "where": "read_file(path)",
+   "verdict": "narrow",
+   "why": "the child's set is a proper subset (1 of 2 values)"
+  }
+ ],
+ "how_one_of_is_read": "as a set of permitted values, not as an ordered list and not as a prefix rule",
+ "what_this_is_not": [
+  "a signature check",
+  "a holder binding check",
+  "a verdict on whether the token should have been issued",
+  "a claim that our chain dialect can carry an argument - it cannot, and this module exists because that is not a reason to leave their question unanswered"
+ ],
+ "not_decided": 0,
+ "widening_rows": 0
+}
