@@ -1182,3 +1182,22 @@ evidence that the earlier text was right, only that it was not wrong in this way
 
 The self-check count in this file is now 32. What this still cannot do: depth zero in a string is not
 meaning. "Attenuation" outside brackets, in the middle of a disclaimer, still passes.
+
+## day 58 - "does not support" became a claim you can grep
+
+`quote_supports` was the last free-text field with real power: it said what the quote does not cover,
+and the only checks were length, the word "not", and a list of boastful phrases.
+
+Now every row also declares `unsupported_aspect` from ten codes - no_execution, no_parser, no_verifier,
+no_mapping, no_weights, no_provenance, no_implementation, no_runtime, no_deployment, no_analysis - and
+the row's own `what_we_lack` must contain at least one of that code's words. AIP's gap says "an execution
+of their §3.4 wildcard semantics", so it may claim no_execution. Macaroons' gap says "the paper's
+security analysis", so it may claim no_analysis. A row that claims no_weights while its gap says nothing
+about weights is refused.
+
+The two self-checks are the ones that matter: a code outside the list is refused, and an aspect the row
+never calls a gap is refused. Both pages carry the code in a column of their own.
+
+What this still cannot do: the code is checked against a sentence the row wrote, not against the page.
+A row can have a real gap, name it correctly, and still attach that gap to a quote that does not fit it.
+The fit between quote and gap is now the only unchecked link left in this table.
