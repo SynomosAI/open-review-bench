@@ -67,6 +67,32 @@ missing-runbook -> docs/runbook-proof-gap.md is missing, so a stranger has no ex
 Read them as: the left is what was broken, the right is what the gate then says. `crafted` is not among
 them, because a fault we could stage by editing a file is not a fault a stranger can verify.
 
+## Bring your own bad chain
+
+The five faults above are ours. To bring yours, write a JSON file with a `chain` (a list of hops, each
+with `issuer`, `subject`, `ops`, `ceiling`, `expires`, `parent`, `revoked`, `nonce`) and, optionally, the
+`expect` name you think our rules should report. An example to start from:
+
+    python3 interop/proof_gap.py --example-fault > my-chain.json
+    python3 interop/proof_gap.py --fault-file my-chain.json
+
+Expected output for that example:
+
+<!-- foreign output:begin -->
+chain hops=2
+rejections=exceeded ceiling; widened scope
+caught=widened scope
+<!-- foreign output:end -->
+
+Exit code 0 means your chain was caught under the name you stated. Exit 2 with "your chain was not
+caught under the name ..." means our rules disagree with you about what is wrong with it - which is the
+interesting case, and the one worth writing down: it is either a hole in our rules or a misunderstanding
+on your side, and both are findings.
+
+A missing field is reported by name before any judgement is made, so a broken file cannot be mistaken
+for a chain our rules failed to catch. And the block above is compared on every run: change the example
+in the script and the runbook fails until it matches again.
+
 ## What this does not prove
 
 - That anyone else ran it. The run is ours, in our CI; `verification_method` in R18 says so.
