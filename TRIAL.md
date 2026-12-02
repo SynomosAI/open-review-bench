@@ -563,6 +563,24 @@ catches it; seven of ten attacks now have a real check behind them. Three remain
 described: g7 (a receipt filed by username rather than a person), g8 (contribution padding), g9
 (self-serving labels).
 
+The first push of this fix went red three times, and each red was a real defect in the fix rather than
+in the thing being fixed:
+
+- the vectors selftest asserted *four* open gaps by count; with g6 closed the count became three, and
+  the selftest failed. It now names the open ones by id (`g7`, `g8`, `g9`) instead of counting them,
+  because a count silently re-derives itself while a name does not;
+- step 19 failed because R5 is bound to `gaming/vectors.py`'s hash; re-signed with the reason and the
+  verdict left at UNVERIFIED;
+- step 39 failed because this machine has `_acc/`, `_local/`, `_remote/`, `out/`, `out_nine/` and a
+  fresh clone does not, so my new "a declared directory that is missing is a failure" rule fired on the
+  five directories that are *supposed* to be local-only. The list now says, per directory, whether it
+  must exist in a fresh checkout (`in_clone`), the stale rule applies only to those, and the walk skips
+  `.git` as code rather than as a declaration. Both cases were then re-tested in a copied tree with the
+  local-only directories left out: clean, and a planted `_sneak/` still fails.
+
+That is the seventh time in this repository that a gate caught me on the day I wrote the gate. It is
+also the reason the gates exist: the defect was invisible on the machine that had the directories.
+
 What this does not do: it does not stop a file being *added* and counted; it stops one being
 *removed* from the count by where it is put. Those are different attacks and only the second is
 closed today.
