@@ -59,8 +59,11 @@
   {
    "id": "g7",
    "attack": "file a receipt as an outsider using a second account",
-   "caught_by": null,
-   "risk": "real and currently open: E3 is decided by checking the reviewer's name against a maintainer list, which is a username test, not a relationship test. A fresh account passes it."
+   "caught_by": {
+    "path": "receive/identity.py",
+    "command": "python receive/identity.py --selftest"
+   },
+   "why": "a receipt now has to carry an identity block whose pointer is shaped like something a third party could check - a key fingerprint, an organisation domain, an ORCID or DOI, or a signed https page; a username-only basis is refused by name, and the same pointer on the same claim and the same scope is one reviewer, not two. What it still cannot do: it cannot prove the person is that person, so a fresh account that also supplies a checkable pointer still passes - that residue is named in receive/identity.py and in docs/evidence-levels.md"
   },
   {
    "id": "g8",
