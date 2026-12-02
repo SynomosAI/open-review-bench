@@ -1,15 +1,16 @@
 {
- "note": "Every script in the tree is either governed by a requirement row or declared out of scope here with a category and a sentence saying why. The ratio is the honest number: 8 of 53 scripts have a requirement behind them. Declaring the rest out of scope is not coverage; it is the absence of coverage made visible.",
- "checked_on": "2026-12-02",
- "scripts_counted": 53,
+ "note": "Every script in the tree is either governed by a requirement row or declared out of scope here with a category and a sentence saying why. The ratio is the honest number: 9 of 54 scripts have a requirement behind them. Declaring the rest out of scope is not coverage; it is the absence of coverage made visible.",
+ "checked_on": "2026-12-03",
+ "scripts_counted": 54,
  "governed_by_a_requirement": [
-  "delegation/chain_check.py",
   "claims/evidence_levels.py",
-  "risk/single_points.py",
+  "delegation/chain_check.py",
   "gaming/vectors.py",
-  "outcomes/outcomes.py",
   "linkcheck.py",
+  "outcomes/outcomes.py",
   "outward_check.py",
+  "receive/identity.py",
+  "risk/single_points.py",
   "zh_drift.py"
  ],
  "out_of_scope": [
@@ -284,6 +285,6 @@
    "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
   }
  ],
- "panorama_style_count": 52,
+ "panorama_style_count": 53,
  "count_disclosure": "PANORAMA.md 报的是 panorama_style_count；本账多算 uc30/ 下的脚本，因为 panorama.py 按名字跳过 uc30。两个数不同是已知口径差，检查器要求差值正好等于被跳过的那几个。"
 }
