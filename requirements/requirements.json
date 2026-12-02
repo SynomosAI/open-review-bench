@@ -79,11 +79,11 @@
    "task": "competitors page",
    "outcome": "O4",
    "deliverable": "COMPETITORS.md",
-   "sha256": "1636c6b6ffc1ed23167dbc7dca7a46cec93fba1ccfd9fddf6a5c30c77f2895b1",
+   "sha256": "24cc82ae900920ed1045e8b5800d43db01c4e45174a267b8117d5ebe23dd0a7b",
    "command": "python linkcheck.py",
    "verdict": "UNVERIFIED",
    "reviewed_on": "2026-12-03",
-   "review_scope": "eleven rows, eight of them quoting a sentence that uses the capability the gap names; the other three are counted and named on the page",
+   "review_scope": "eleven rows; eight quote a sentence naming their gap, and the three that do not print the measured reason instead of an argument",
    "verification_method": "own run, single operator",
    "history": [
     {
@@ -157,6 +157,10 @@
     {
      "on": "2026-12-03",
      "why": "aip re-quoted; mentions 7 of 11 -> 8 of 11; rfc9396, openfga and macaroons stopped at 0 occurrences for other reasons"
+    },
+    {
+     "on": "2026-12-03",
+     "why": "abstention on three rows is now backed by a counted fact (0 words, or 0 quotable sentences), not by my word"
     }
    ]
   },
@@ -384,7 +388,7 @@
    "task": "the four-layer table",
    "outcome": "O5",
    "deliverable": "competitors/check.py",
-   "sha256": "e81931b9dab0cd8a911ceabf27e07bc5521aa075348e8c45567f0c712a961f90",
+   "sha256": "6a674a37c6af298da0bc954e58d9f625168b3eeb7e46bf5cb8c25bb132a1db27",
    "command": "python competitors/check.py --selftest",
    "verdict": "UNVERIFIED",
    "reviewed_on": "2026-12-03",
@@ -454,6 +458,10 @@
     {
      "on": "2026-12-03",
      "why": "no rule changed; a 356-character quote with bracketed references was accepted verbatim by the same checks"
+    },
+    {
+     "on": "2026-12-03",
+     "why": "probe now counts the gap word and the quotable sentences per page; the checker reddens an abstention the page did not force"
     }
    ]
   },
