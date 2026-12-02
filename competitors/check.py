@@ -35,6 +35,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 ROWS = os.path.join(HERE, "rows.json")
 PAGE = os.path.join(ROOT, "COMPETITORS.md")
+ZH_PAGE = os.path.join(ROOT, "COMPETITORS.zh-CN.md")
+ZH_BEGIN = "<!-- quotes:begin - written by competitors/check.py --render-zh, do not edit -->"
+ZH_END = "<!-- quotes:end -->"
 CHAIN = os.path.join(ROOT, "delegation", "chain_check.py")
 LAYERS = ("upstream", "peer", "downstream", "adjacent")
 BANNED = ("首创", "全面超越", "superior", "better than", "conformance", "outperforms", "最好")
@@ -140,6 +143,18 @@ def problems(doc=None):
     for b in BANNED:
         if b.lower() in text:
             out.append("contains %r, which this repository refuses to claim" % b)
+    try:
+        zh = open(ZH_PAGE, encoding="utf-8").read()
+    except OSError:
+        zh = ""
+    if ZH_BEGIN not in zh or ZH_END not in zh:
+        out.append("the Chinese page carries no machine-checked quote table, so its quotes are "
+                   "unaccounted for")
+    else:
+        have = zh[zh.index(ZH_BEGIN):zh.index(ZH_END) + len(ZH_END)]
+        if have != zh_block(doc):
+            out.append("the Chinese page's quote table no longer matches rows.json, so the two "
+                       "pages quote different things (run --render-zh)")
     return out
 
 
@@ -194,6 +209,48 @@ HEADS = {
 }
 
 
+KIND_ZH = {"sentence": "\u6574\u53e5", "run": "\u7247\u6bb5"}
+
+
+def zh_block(doc=None):
+    """The quote table the Chinese page carries, written from the same rows as the English page."""
+    doc = load_rows() if doc is None else doc
+    out = [
+        ZH_BEGIN,
+        "",
+        "## \u4ed6\u4eec\u7684\u539f\u8bdd\uff08\u673a\u5668\u751f\u6210\uff0c\u4e0d\u624b\u6539\uff09",
+        "",
+        "\u4e0b\u8868\u7531 `competitors/check.py --render-zh` \u4ece `competitors/rows.json` \u76f4\u63a5\u5199\u51fa\uff0c"
+        "\u6bcf\u4e00\u884c\u7684\u5f15\u6587\u90fd\u662f\u82f1\u6587\u9875\u540c\u4e00\u884c\u7684\u540c\u4e00\u6bb5\u539f\u8bdd\uff0c"
+        "\u5b57\u6570\u4e0e\u300c\u6574\u53e5/\u7247\u6bb5\u300d\u4e5f\u4e00\u5b57\u4e0d\u6539\u3002\u8bd1\u6587\u4e0d\u5728\u8fd9\u91cc\uff1a"
+        "\u4e00\u65e6\u8bd1\u4e00\u53e5\uff0c\u5c31\u5f97\u6709\u4eba\u5bf9\u7740\u539f\u6587\u6838\u5bf9\uff0c\u800c\u6211\u4eec\u6ca1\u6709\u8fd9\u4e2a\u4eba\u3002",
+        "",
+        "| \u5de5\u4f5c | \u5c42 | \u5f15\u6587\u7c7b\u578b | \u5b57\u6570 | \u539f\u8bdd\uff08\u82f1\u6587\uff09 |",
+        "|---|---|---|---|---|",
+    ]
+    for r in doc["rows"]:
+        out.append("| %s | %s | %s | %d | \u201c%s\u201d |" % (
+            r["work"], r["layer"], KIND_ZH.get(r.get("quote_kind"), "?"),
+            len(str(r.get("quote") or "")), str(r.get("quote") or "")))
+    out.append(ZH_END)
+    return "\n".join(out)
+
+
+def render_zh(doc=None):
+    doc = load_rows() if doc is None else doc
+    block = zh_block(doc)
+    text = open(ZH_PAGE, encoding="utf-8").read()
+    if ZH_BEGIN in text and ZH_END in text:
+        pre = text[:text.index(ZH_BEGIN)]
+        post = text[text.index(ZH_END) + len(ZH_END):]
+        text = pre + block + post
+    else:
+        text = text.rstrip("\n") + "\n\n" + block + "\n"
+    with open(ZH_PAGE, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+    print("wrote %d quotes into %s" % (len(doc["rows"]), os.path.relpath(ZH_PAGE, ROOT)))
+
+
 def render(doc=None):
     doc = load_rows() if doc is None else doc
     out = [
@@ -231,6 +288,7 @@ def main(argv=None):
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--probe", action="store_true")
     ap.add_argument("--render", action="store_true")
+    ap.add_argument("--render-zh", action="store_true")
     a = ap.parse_args(argv)
     if a.selftest:
         return selftest()
@@ -238,6 +296,8 @@ def main(argv=None):
         probe()
     if a.render:
         render()
+    if a.render_zh:
+        render_zh()
         return 0
     bad = problems()
     if a.check and bad:
