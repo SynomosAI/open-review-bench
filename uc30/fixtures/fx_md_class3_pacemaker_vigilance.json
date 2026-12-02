@@ -19,7 +19,8 @@
     "artifact_sha256": "e2a591672e90be5eb023cb889915fd27639059efe41d77536823cbeaafa8ec35",
     "item_id": "d3"
    }
-  ]
+  ],
+  "root": "sha256:80e113776db61ad78555a10af103bfb2c873ff770a097804bab1cf10629495fd"
  },
  "claims": {
   "d1": {
@@ -104,5 +105,9 @@
   "registry_root": "sha256:2ff62a1f615669daddd486af1080cfa8439e5624f58b27260f5a865032a0646d",
   "team": "team-synthetic"
  },
- "note": "Synthetic fixture for use case 30. No production data, no customer data, no real device. Device, organisation and person names are placeholders. MDR Article 87: the report must name the SOP revision in force."
+ "note": "Synthetic fixture for use case 30. No production data, no customer data, no real device. Device, organisation and person names are placeholders. MDR Article 87: the report must name the SOP revision in force.",
+ "lifecycle": {
+  "stage": "not-applicable",
+  "why": "fixture predates the lifecycle extension; no stage, predecessor or stakeholder claim is made, so those seven fields are not applicable"
+ }
 }

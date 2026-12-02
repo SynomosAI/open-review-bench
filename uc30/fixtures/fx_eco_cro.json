@@ -15,7 +15,8 @@
     "artifact_sha256": "47447eebe7da0d648cc7dafbd3634f80201291602fa5d5e8d0c6bca13a4d3976",
     "item_id": "d3"
    }
-  ]
+  ],
+  "root": "sha256:3d9b9602567c7165e47500d52ceb644c1ad0736a63d92b1f1f510a37b629157e"
  },
  "case": "fx_eco_cro",
  "claims": {
@@ -45,7 +46,8 @@
    "kind": "draft-deliverable",
    "produced_at": "2026-12-08T09:10:00Z",
    "produced_by": "a1",
-   "state_version": "psv-07"
+   "state_version": "psv-07",
+   "declared_type": "clinical_evaluation"
   },
   {
    "artifact_sha256": "525bdc9d2b8e73d74b53a0e8c7a3f6015f74730a6be661f53ce18ec64ee72445",
@@ -54,7 +56,8 @@
    "kind": "verification-note",
    "produced_at": "2026-12-09T13:40:00Z",
    "produced_by": "a2",
-   "state_version": "psv-07"
+   "state_version": "psv-07",
+   "declared_type": "pmcf_plan"
   },
   {
    "artifact_sha256": "47447eebe7da0d648cc7dafbd3634f80201291602fa5d5e8d0c6bca13a4d3976",
@@ -63,7 +66,8 @@
    "kind": "release-block-decision",
    "produced_at": "2026-12-10T08:30:00Z",
    "produced_by": "h1",
-   "state_version": "psv-07"
+   "state_version": "psv-07",
+   "declared_type": "pmcf_report"
   }
  ],
  "grant": {

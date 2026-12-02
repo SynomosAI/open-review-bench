@@ -1,4 +1,4 @@
-# Acceptance run 2026-12-03T00:49:51+0800
+# Acceptance run 2026-12-03T00:59:52+0800
 
 | # | station | result | detail |
 |---|---|---|---|
@@ -11,7 +11,7 @@
 | 7 | dossier rebuild + tamper refusal | PASS | core+ops rebuilt twice, byte-identical; tampered record refused |
 | 8 | signing self-test | PASS | 4 checks incl. refusal path |
 | 9 | records chain | PASS | 6 records, genesis + 5 chained |
-| 10 | uc30 fixtures | PASS | 52 fixtures, digest_stable 30e36d64ac9c28a3 |
+| 10 | uc30 fixtures | PASS | 64 fixtures (64 expected rows, 64 report rows), digest_stable 21a54ce488958dfd |
 | 11 | plan import | PASS | import self-test 7 checks |
 | 12 | card twins | PASS | 19/19 cards survived a lookalike |
 | 13 | interop table | PASS | 12 rows: 3 covered, 6 analogous, 3 absent -> interop-report.md |
@@ -21,11 +21,12 @@
 | 17 | roles and permissions | PASS | 9 contributions, 5 roles -> roles-report.md |
 | 18 | format lock and schemas | PASS | locks 0 problems; formats ok |
 | 19 | tamper and delete drills | PASS | 10 attack cases behaved as claimed |
-| 20 | delegation chains | PASS | 7 chains, seven invariants, plus 3 chains written in AIP field names, all declared findings match; the two-page pdf is exactly what the script builds |
+| 20 | delegation chains | **FAIL** | al_to_rebuild": false
+}
+FAIL the committed pdf is not what ats/build_pdf.py builds; rebuild it in a commit that says why |
 | 21 | page links | PASS | "broken": 0, |
-| 22 | pinned theory texts | PASS | 5 public texts checked, 0 problems |
 
-22 of 22 stations passed.
+20 of 21 stations passed.
 
 ## What this does not prove
 

@@ -1,0 +1,21 @@
+C01 structure: drop produced_by                            NOT EVALUABLE  PRODUCER_NOT_ENROLLED                  refused
+C02 structure: empty evidence                              FAIL           STRUCTURE_INVALID                      refused
+C03 time: expired 13:00+08:00                              NOT EVALUABLE  AUTHORITY_NOT_CURRENT                  refused
+C04 time: legal 10:00+08:00                                PASS           None                                   SURVIVED
+C05 scope: all producers human, scope narrow               FAIL           SCOPE_NOT_COVERING                     refused
+C06 lifecycle: block removed                               NOT EVALUABLE  LIFECYCLE_ABSENT                       refused
+C07 lifecycle: not-applicable without a reason             NOT EVALUABLE  LIFECYCLE_NOT_APPLICABLE_UNREASONED    refused
+C08 batch: orphan artefact appended                        FAIL           BATCH_ROOT_MISMATCH                    refused
+C09 batch: root re-frozen with a new leaf                  PASS           None                                   SURVIVED
+C10 batch: leaf proof that misses the root                 FAIL           INCLUSION_PROOF_INVALID                refused
+C11 registry: member added, root re-frozen                 PASS           None                                   SURVIVED
+C12 claims: blank claim and source                         FAIL           CLAIM_UNMAPPED                         refused
+C13 claims: one-character claim                            FAIL           CLAIM_TOO_THIN                         refused
+C14 state: psv-9999 and a non-digest predecessor           FAIL           PREDECESSOR_DIGEST_MALFORMED           refused
+C15 stage: requirement bound to another type               FAIL           STAGE_EVIDENCE_TYPE_MISMATCH           refused
+C16 stage: unknown stage name                              FAIL           STAGE_UNKNOWN                          refused
+C17 authority: item cites another grant                    NOT EVALUABLE  AUTHORITY_NOT_CURRENT                  refused
+C18 duplicate: same item across both tables                FAIL           DUPLICATE_ITEM                         refused
+C19 order: produced after commit, written +09:00           PASS           None                                   SURVIVED
+
+contract refusals 15/19 = 79% | legal records kept 0/0 | unverifiable by design: 2

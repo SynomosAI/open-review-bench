@@ -19,7 +19,8 @@
     "artifact_sha256": "cda12e5ddd4732c08f75ba6c9fbc95fba9be3cc0bc2aeba20ed03865a8811ad9",
     "item_id": "d3"
    }
-  ]
+  ],
+  "root": "sha256:eea0cff7e6e5dabfc7a2d5d20da3a83999da7371e7b51fb467ea4a27e94c57cd"
  },
  "claims": {
   "d1": {
@@ -104,5 +105,9 @@
   "registry_root": "sha256:2ff62a1f615669daddd486af1080cfa8439e5624f58b27260f5a865032a0646d",
   "team": "team-synthetic"
  },
- "note": "Synthetic fixture for use case 30. No production data, no customer data, no real device. Device, organisation and person names are placeholders. ISO 15197 / 820.50: an unlisted producer yields inconclusive, not fail."
+ "note": "Synthetic fixture for use case 30. No production data, no customer data, no real device. Device, organisation and person names are placeholders. ISO 15197 / 820.50: an unlisted producer yields inconclusive, not fail.",
+ "lifecycle": {
+  "stage": "not-applicable",
+  "why": "fixture predates the lifecycle extension; no stage, predecessor or stakeholder claim is made, so those seven fields are not applicable"
+ }
 }

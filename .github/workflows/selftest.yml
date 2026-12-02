@@ -146,10 +146,20 @@ jobs:
       - name: tamper and delete drills
         run: python3 security_check.py
 
-      - name: uc30 checker and its stable digest
+      - name: uc30 checker, report conservation, contract battery, mutation floor
         run: |
-          python3 uc30/check_uc30.py --self-test
-          python3 uc30/check_uc30.py --stable-check
+          cd uc30
+          python3 check_uc30.py --self-test
+          python3 check_uc30.py --stable-check
+          python3 check_uc30.py --report
+          python3 check_uc30.py --metric
+          python3 -c "import json;r=json.load(open('uc30_report.json',encoding='utf-8'));rows=r['records'];n=len(rows);f=len(r['seq']);v=r['verdicts'];assert n==r['records_count'],'header disagrees with rows';assert sum(len(x['fields']) for x in rows)==n*f,'a record is missing fields';assert v['NOT EVALUABLE']==sum(1 for x in rows if x['verdict']=='NOT EVALUABLE');assert all(x['reason'] for x in rows if x['verdict']!='PASS'),'a non-PASS row has no reason';print('uc30: %d records x %d fields = %d slots, %s'%(n,f,n*f,v))"
+          python3 -c "import json,subprocess,sys;o=subprocess.run([sys.executable,'check_uc30.py','--metric'],capture_output=True,text=True,check=True).stdout.splitlines()[0];r=json.load(open('uc30_report.json',encoding='utf-8'));v=r['verdicts'];assert int(o.split('decided')[1].split('|')[0])==v['PASS']+v['FAIL'],'metric decided != PASS+FAIL';assert int(o.split('cannot determine')[1].strip())==v['NOT EVALUABLE'],'metric cannot-determine != NOT EVALUABLE rows';print('metric agrees with the report')"
+          python3 tools/contract_battery.py
+          python3 tools/mutation_score.py
+          python3 -c "import json;s=json.load(open('tools/mutation_score.json',encoding='utf-8'));assert s['msi']>=80.0,'mutation score %.1f%% below the 80%% floor'%s['msi'];print('mutation score %.1f%% (killed %d / valid %d)'%(s['msi'],s['killed'],s['valid']))"
+          python3 check_uc30.py --receipt
+          python3 -c "import json;r=json.load(open('uc30_receipt.json',encoding='utf-8'));assert r['signed'] is False and r['signature'] is None and 'UNSIGNED' in r['note'];print('receipt carries its own warning')"
       - name: the front page must describe the repository an outsider gets
         run: python3 panorama.py --check
 

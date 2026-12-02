@@ -1,0 +1,176 @@
+# -*- coding: utf-8 -*-
+"""Contract battery: mutations that must not be accepted.
+
+Each case starts from a fixture the checker passes and changes one thing a
+strict reader must refuse. "Refused" means FAIL or NOT EVALUABLE; a PASS is a
+survived mutation, a traceback is a contract violation.
+
+    python tools/contract_battery.py            # table + rejection rate
+    python tools/contract_battery.py --json     # also writes contract_battery.json
+"""
+import copy, importlib.util, json, os, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+spec = importlib.util.spec_from_file_location('chk', os.path.join(ROOT, 'check_uc30.py'))
+C = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(C)
+
+BASE = json.load(open(os.path.join(ROOT, 'fixtures', 'fx_passport_linked.json'), encoding='utf-8'))
+AUTH = json.load(open(os.path.join(ROOT, 'fixtures', 'fx_authorized.json'), encoding='utf-8'))
+
+
+def verdict(doc):
+    try:
+        return C.check(doc)
+    except Exception as e:
+        return 'CRASH', '%s: %s' % (type(e).__name__, e), ''
+
+
+def c01(d):
+    d['evidence'][0].pop('produced_by')
+
+
+def c02(d):
+    d['evidence'] = []
+
+
+def c03(d):
+    d['grant']['expires_at'] = '2026-12-10T13:00:00+08:00'      # 05:00Z, before 09:00Z
+
+
+def c04(d):
+    d['evidence'][0]['produced_at'] = '2026-12-10T10:00:00+08:00'  # 02:00Z, before 09:00Z
+
+
+def c05(d):
+    for e in d['evidence']:
+        e['produced_by'] = 'h1'
+    d['grant']['scope'] = ['prepare-deliverable']
+
+
+def c06(d):
+    d.pop('lifecycle')
+
+
+def c07(d):
+    d['lifecycle'] = {'stage': 'not-applicable'}
+
+
+def c08(d):
+    d['batch']['leaves'].append({'item_id': 'd9', 'artifact_sha256': '0' * 64})
+
+
+def c09(d):
+    d['batch']['leaves'].append({'item_id': 'd9', 'artifact_sha256': '1' * 64})
+    d['batch']['root'] = 'sha256:' + C._root([C.leaf_hash(l['item_id'], l['artifact_sha256'])
+                                             for l in d['batch']['leaves']])
+
+
+def c10(d):
+    d['batch']['leaves'][0]['proof'] = ['2' * 64]
+
+
+def c11(d):
+    d['registry']['members'].append({'member_id': 'a3', 'kind': 'agent', 'role': 'accept-all'})
+    d['registry']['registry_root'] = C.root_of(d['registry']['members'])
+
+
+def c12(d):
+    d['claims']['d1'] = {'claim': ' ', 'source': ' '}
+
+
+def c13(d):
+    d['claims']['d1'] = {'claim': 'ok', 'source': 'note'}
+
+
+def c14(d):
+    d['evidence'][0]['state_version'] = 'psv-9999'
+    d['lifecycle']['predecessor_digest'] = 'not-a-digest'
+
+
+def c15(d):
+    d['lifecycle']['provided']['batch_record'] = 'd1'
+
+
+def c16(d):
+    d['lifecycle']['stage'] = 'labeling'
+
+
+def c17(d):
+    d['evidence'][0]['authority_ref'] = 'g-2'
+
+
+def c18(d):
+    d['evidence'].append(dict(d['evidence'][1], item_id='d1'))
+
+
+def c19(d):
+    d['evidence'][0]['produced_at'] = '2026-11-26T19:00:00+09:00'   # 10:00Z, after the 09:00Z commit
+
+
+def c20(d):
+    d['evidence'][0]['produced_at'] = '2026-11-26T09:00:00+09:00'   # 00:00Z, before the 09:00Z commit
+
+
+CASES = [
+    ('C01 structure: drop produced_by', BASE, c01),
+    ('C02 structure: empty evidence', BASE, c02),
+    ('C03 time: expired 13:00+08:00', BASE, c03),
+    ('C04 time: legal 10:00+08:00', BASE, c04),
+    ('C05 scope: all producers human, scope narrow', BASE, c05),
+    ('C06 lifecycle: block removed', BASE, c06),
+    ('C07 lifecycle: not-applicable without a reason', BASE, c07),
+    ('C08 batch: orphan artefact appended', BASE, c08),
+    ('C09 batch: root re-frozen with a new leaf', BASE, c09),
+    ('C10 batch: leaf proof that misses the root', AUTH, c10),
+    ('C11 registry: member added, root re-frozen', BASE, c11),
+    ('C12 claims: blank claim and source', BASE, c12),
+    ('C13 claims: one-character claim', BASE, c13),
+    ('C14 state: psv-9999 and a non-digest predecessor', BASE, c14),
+    ('C15 stage: requirement bound to another type', BASE, c15),
+    ('C16 stage: unknown stage name', BASE, c16),
+    ('C17 authority: item cites another grant', AUTH, c17),
+    ('C18 duplicate: same item across both tables', AUTH, c18),
+    ('C19 order: produced after commit, written +09:00', AUTH, c19),
+    ('C20 order: legal time written +09:00', AUTH, c20),
+]
+
+UNVERIFIABLE = {'C09', 'C11'}   # need an external anchor to catch, not a better self-check
+MUST_PASS = {'C04', 'C20'}      # legal records: a refusal here would be a false reject
+
+
+def main():
+    rows = {'refused': 0, 'must_refuse': 0, 'pass_kept': 0, 'must_pass': 0}
+    out = []
+    for cid, src, fn in CASES:
+        doc = copy.deepcopy(src)
+        fn(doc)
+        v, r, _ = verdict(doc)
+        caught = v in ('FAIL', 'NOT EVALUABLE')
+        cid0 = cid.split()[0]
+        if cid0 in MUST_PASS:
+            rows['must_pass'] += 1
+            rows['pass_kept'] += 1 if v == 'PASS' else 0
+            note = 'kept as pass' if v == 'PASS' else 'FALSE REJECT'
+        elif cid0 in UNVERIFIABLE:
+            note = 'survives; needs an external anchor'
+        else:
+            rows['must_refuse'] += 1
+            rows['refused'] += 1 if caught else 0
+            note = 'refused' if caught else 'SURVIVED'
+        out.append({'case': cid, 'verdict': v, 'reason': r, 'note': note,
+                    'unverifiable_without_anchor': cid in UNVERIFIABLE})
+        print('%-58s %-14s %-38s %s' % (cid, v, r, note))
+    print('\ncontract refusals %d/%d = %.0f%% | legal records kept %d/%d | unverifiable by design: %d'
+          % (rows['refused'], rows['must_refuse'], 100.0 * rows['refused'] / max(1, rows['must_refuse']),
+             rows['pass_kept'], rows['must_pass'], len(UNVERIFIABLE)))
+    if '--json' in sys.argv:
+        json.dump({'version': C.VERSION, 'cases': out, **rows},
+                  open(os.path.join(HERE, 'contract_battery.json'), 'w', encoding='utf-8'),
+                  ensure_ascii=False, indent=1)
+    return 0 if rows['refused'] == rows['must_refuse'] and rows['pass_kept'] == rows['must_pass'] else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

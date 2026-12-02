@@ -18,7 +18,8 @@
     "artifact_sha256": "befdf7e380d30681d4206267e6a4a56ea272ce050074999795ebba66d59e1508",
     "item_id": "d3"
    }
-  ]
+  ],
+  "root": "sha256:b1a7bb0109fa3c45cadd1b4f7f030c7e6da6582a9829c5f0cf90c1657e12019d"
  },
  "claims": {
   "d1": {
@@ -104,5 +105,9 @@
   "team": "team-synthetic"
  },
  "note": "Synthetic fixture for use case 30. No production data, no customer data, no real device. Device, organisation and person names are placeholders; digests are computed over placeholder text.",
- "device_class": "IIa"
+ "device_class": "IIa",
+ "lifecycle": {
+  "stage": "not-applicable",
+  "why": "fixture predates the lifecycle extension; no stage, predecessor or stakeholder claim is made, so those seven fields are not applicable"
+ }
 }

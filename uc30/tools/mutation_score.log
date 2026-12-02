@@ -1,0 +1,29 @@
+1    L100  ==   -> !=   invalid
+2    L125  ==   -> !=   killed
+3    L127  ==   -> !=   killed
+4    L136  ==   -> !=   killed
+5    L136  ==   -> !=   killed
+6    L216  ==   -> !=   killed
+7    L277  ==   -> !=   survived
+8    L340  ==   -> !=   killed
+9    L439  ==   -> !=   killed
+10   L442  ==   -> !=   killed
+11   L129  !=   -> ==   killed
+12   L219  !=   -> ==   killed
+13   L219  !=   -> ==   killed
+14   L231  !=   -> ==   killed
+15   L231  !=   -> ==   killed
+16   L238  !=   -> ==   killed
+17   L299  !=   -> ==   killed
+18   L371  !=   -> ==   killed
+19   L388  !=   -> ==   killed
+20   L391  !=   -> ==   killed
+21   L121  >=   -> >    survived
+22   L121  <=   -> <    survived
+23   L288  >    -> >=   killed
+24   L321  >    -> >=   killed
+25   L103  <    -> <=   invalid
+26   L121  <    -> <=   killed
+27   L260  <    -> <=   killed
+
+mutants 27 (skipped 20 outside the decision code) | valid 25 | killed 22 | survived 3 | MSI 88.0%

@@ -1,0 +1,149 @@
+{
+ "version": "1.1.0",
+ "cases": [
+  {
+   "case": "C01 structure: drop produced_by",
+   "verdict": "NOT EVALUABLE",
+   "reason": "PRODUCER_NOT_ENROLLED",
+   "note": "refused",
+   "unverifiable_without_anchor": false
+  },
+  {
+   "case": "C02 structure: empty evidence",
+   "verdict": "FAIL",
+   "reason": "STRUCTURE_INVALID",
+   "note": "refused",
+   "unverifiable_without_anchor": false
+  },
+  {
+   "case": "C03 time: expired 13:00+08:00",
+   "verdict": "NOT EVALUABLE",
+   "reason": "AUTHORITY_NOT_CURRENT",
+   "note": "refused",
+   "unverifiable_without_anchor": false
+  },
+  {
+   "case": "C04 time: legal 10:00+08:00",
+   "verdict": "PASS",
+   "reason": null,
+   "note": "kept as pass",
+   "unverifiable_without_anchor": false
+  },
+  {
+   "case": "C05 scope: all producers human, scope narrow",
+   "verdict": "FAIL",
+   "reason": "SCOPE_NOT_COVERING",
+   "note": "refused",
+   "unverifiable_without_anchor": false
+  },
+  {
+   "case": "C06 lifecycle: block removed",
+   "verdict": "NOT EVALUABLE",
+   "reason": "LIFECYCLE_ABSENT",
+   "note": "refused",
+   "unverifiable_without_anchor": false
+  },
+  {
+   "case": "C07 lifecycle: not-applicable without a reason",
+   "verdict": "NOT EVALUABLE",
+   "reason": "LIFECYCLE_NOT_APPLICABLE_UNREASONED",
+   "note": "refused",
+   "unverifiable_without_anchor": false
+  },
+  {
+   "case": "C08 batch: orphan artefact appended",
+   "verdict": "FAIL",
+   "reason": "BATCH_ROOT_MISMATCH",
+   "note": "refused",
+   "unverifiable_without_anchor": false
+  },
+  {
+   "case": "C09 batch: root re-frozen with a new leaf",
+   "verdict": "PASS",
+   "reason": null,
+   "note": "survives; needs an external anchor",
+   "unverifiable_without_anchor": false
+  },
+  {
+   "case": "C10 batch: leaf proof that misses the root",
+   "verdict": "FAIL",
+   "reason": "INCLUSION_PROOF_INVALID",
+   "note": "refused",
+   "unverifiable_without_anchor": false
+  },
+  {
+   "case": "C11 registry: member added, root re-frozen",
+   "verdict": "PASS",
+   "reason": null,
+   "note": "survives; needs an external anchor",
+   "unverifiable_without_anchor": false
+  },
+  {
+   "case": "C12 claims: blank claim and source",
+   "verdict": "FAIL",
+   "reason": "CLAIM_UNMAPPED",
+   "note": "refused",
+   "unverifiable_without_anchor": false
+  },
+  {
+   "case": "C13 claims: one-character claim",
+   "verdict": "FAIL",
+   "reason": "CLAIM_TOO_THIN",
+   "note": "refused",
+   "unverifiable_without_anchor": false
+  },
+  {
+   "case": "C14 state: psv-9999 and a non-digest predecessor",
+   "verdict": "FAIL",
+   "reason": "PREDECESSOR_DIGEST_MALFORMED",
+   "note": "refused",
+   "unverifiable_without_anchor": false
+  },
+  {
+   "case": "C15 stage: requirement bound to another type",
+   "verdict": "FAIL",
+   "reason": "STAGE_EVIDENCE_TYPE_MISMATCH",
+   "note": "refused",
+   "unverifiable_without_anchor": false
+  },
+  {
+   "case": "C16 stage: unknown stage name",
+   "verdict": "FAIL",
+   "reason": "STAGE_UNKNOWN",
+   "note": "refused",
+   "unverifiable_without_anchor": false
+  },
+  {
+   "case": "C17 authority: item cites another grant",
+   "verdict": "NOT EVALUABLE",
+   "reason": "AUTHORITY_NOT_CURRENT",
+   "note": "refused",
+   "unverifiable_without_anchor": false
+  },
+  {
+   "case": "C18 duplicate: same item across both tables",
+   "verdict": "FAIL",
+   "reason": "DUPLICATE_ITEM",
+   "note": "refused",
+   "unverifiable_without_anchor": false
+  },
+  {
+   "case": "C19 order: produced after commit, written +09:00",
+   "verdict": "FAIL",
+   "reason": "ORDER",
+   "note": "refused",
+   "unverifiable_without_anchor": false
+  },
+  {
+   "case": "C20 order: legal time written +09:00",
+   "verdict": "PASS",
+   "reason": null,
+   "note": "kept as pass",
+   "unverifiable_without_anchor": false
+  }
+ ],
+ "refused": 16,
+ "must_refuse": 16,
+ "pass_kept": 2,
+ "must_pass": 2
+}

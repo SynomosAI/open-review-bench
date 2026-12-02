@@ -1,5 +1,5 @@
 {
- "at": "2026-12-03T00:49:51+0800",
+ "at": "2026-12-03T00:59:52+0800",
  "stations": [
   {
    "station": "environment",
@@ -120,9 +120,9 @@
   {
    "station": "uc30 fixtures",
    "ok": true,
-   "detail": "52 fixtures, digest_stable 30e36d64ac9c28a3",
+   "detail": "64 fixtures (64 expected rows, 64 report rows), digest_stable 21a54ce488958dfd",
    "extra": {
-    "digest": "30e36d64ac9c28a3b263f8d1f7fcce91bfd853ab744353b28cb4230b55068d1f"
+    "digest": "21a54ce488958dfdbe47f0e1d4c6dddb4d0080879e8592691ac0414f5cf856a4"
    }
   },
   {
@@ -184,8 +184,8 @@
   },
   {
    "station": "delegation chains",
-   "ok": true,
-   "detail": "7 chains, seven invariants, plus 3 chains written in AIP field names, all declared findings match; the two-page pdf is exactly what the script builds",
+   "ok": false,
+   "detail": "al_to_rebuild\": false\n}\nFAIL the committed pdf is not what ats/build_pdf.py builds; rebuild it in a commit that says why",
    "extra": {}
   },
   {
@@ -193,18 +193,10 @@
    "ok": true,
    "detail": "\"broken\": 0,",
    "extra": {}
-  },
-  {
-   "station": "pinned theory texts",
-   "ok": true,
-   "detail": "5 public texts checked, 0 problems",
-   "extra": {
-    "bad": []
-   }
   }
  ],
- "passed": 22,
+ "passed": 20,
  "skipped": 0,
- "failed": 0,
- "total": 22
+ "failed": 1,
+ "total": 21
 }

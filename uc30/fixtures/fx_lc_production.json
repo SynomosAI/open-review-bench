@@ -15,7 +15,8 @@
     "artifact_sha256": "c2ce23741eb0514de632f952c25510be39ec8fc194e28eff265cdd58bf849824",
     "item_id": "d3"
    }
-  ]
+  ],
+  "root": "sha256:baf8a6d6e6764aaa9fd4d778baf3c68aee865d9ad150fa0ed14d0259b6c42940"
  },
  "case": "fx_lc_production",
  "claims": {
@@ -45,7 +46,8 @@
    "kind": "draft-deliverable",
    "produced_at": "2026-12-08T09:10:00Z",
    "produced_by": "a1",
-   "state_version": "psv-07"
+   "state_version": "psv-07",
+   "declared_type": "process_validation"
   },
   {
    "artifact_sha256": "4f4b90a6f698de4e399855f818bfeb2652d2e9e7ecb4489ec393f3d27e5fca76",
@@ -54,7 +56,8 @@
    "kind": "verification-note",
    "produced_at": "2026-12-09T13:40:00Z",
    "produced_by": "a2",
-   "state_version": "psv-07"
+   "state_version": "psv-07",
+   "declared_type": "batch_record"
   },
   {
    "artifact_sha256": "c2ce23741eb0514de632f952c25510be39ec8fc194e28eff265cdd58bf849824",
@@ -63,7 +66,8 @@
    "kind": "release-block-decision",
    "produced_at": "2026-12-10T08:30:00Z",
    "produced_by": "h1",
-   "state_version": "psv-07"
+   "state_version": "psv-07",
+   "declared_type": "release_decision"
   }
  ],
  "grant": {

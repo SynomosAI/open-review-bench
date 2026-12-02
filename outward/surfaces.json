@@ -265,7 +265,7 @@
   }
  },
  "commands": {
-  "count": 55,
+  "count": 59,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -486,6 +486,12 @@
    "uc30/check_uc30.py --fields": [
     "docs/uc30.md"
    ],
+   "uc30/check_uc30.py --metric": [
+    "docs/uc30.md"
+   ],
+   "uc30/check_uc30.py --receipt": [
+    "docs/uc30.md"
+   ],
    "uc30/check_uc30.py --report": [
     "docs/uc30.md"
    ],
@@ -493,6 +499,12 @@
     "docs/uc30.md"
    ],
    "uc30/check_uc30.py --stable-check": [
+    "docs/uc30.md"
+   ],
+   "uc30/tools/contract_battery.py": [
+    "docs/uc30.md"
+   ],
+   "uc30/tools/mutation_score.py": [
     "docs/uc30.md"
    ]
   }

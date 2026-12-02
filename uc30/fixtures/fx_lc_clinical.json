@@ -15,7 +15,8 @@
     "artifact_sha256": "59a237d02e6a1a070b4ee3c2f0314423413b073ff101dc1d8599ee0163a84960",
     "item_id": "d3"
    }
-  ]
+  ],
+  "root": "sha256:34d5a5790b15ae6174ffe8ecfac8090073649843fe3363a58e297a67d97fc3d8"
  },
  "case": "fx_lc_clinical",
  "claims": {
@@ -45,7 +46,8 @@
    "kind": "draft-deliverable",
    "produced_at": "2026-12-08T09:10:00Z",
    "produced_by": "a1",
-   "state_version": "psv-07"
+   "state_version": "psv-07",
+   "declared_type": "clinical_evaluation"
   },
   {
    "artifact_sha256": "9879d6401dcb2fd8dfdb8e3915b8a7c8391f411b6457492fce9e7b4de7df7fe3",
@@ -54,7 +56,8 @@
    "kind": "verification-note",
    "produced_at": "2026-12-09T13:40:00Z",
    "produced_by": "a2",
-   "state_version": "psv-07"
+   "state_version": "psv-07",
+   "declared_type": "pmcf_plan"
   },
   {
    "artifact_sha256": "59a237d02e6a1a070b4ee3c2f0314423413b073ff101dc1d8599ee0163a84960",
@@ -63,7 +66,8 @@
    "kind": "release-block-decision",
    "produced_at": "2026-12-10T08:30:00Z",
    "produced_by": "h1",
-   "state_version": "psv-07"
+   "state_version": "psv-07",
+   "declared_type": "pmcf_report"
   }
  ],
  "grant": {

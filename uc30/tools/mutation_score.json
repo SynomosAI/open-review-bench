@@ -1,0 +1,207 @@
+{
+ "version": "1.1.0",
+ "scope": [
+  "_root",
+  "carrier",
+  "check",
+  "fields",
+  "structure",
+  "verify_proof",
+  "when"
+ ],
+ "mutants": [
+  {
+   "n": 1,
+   "line": 100,
+   "op": "==",
+   "to": "!=",
+   "verdict": "invalid"
+  },
+  {
+   "n": 2,
+   "line": 125,
+   "op": "==",
+   "to": "!=",
+   "verdict": "killed"
+  },
+  {
+   "n": 3,
+   "line": 127,
+   "op": "==",
+   "to": "!=",
+   "verdict": "killed"
+  },
+  {
+   "n": 4,
+   "line": 136,
+   "op": "==",
+   "to": "!=",
+   "verdict": "killed"
+  },
+  {
+   "n": 5,
+   "line": 136,
+   "op": "==",
+   "to": "!=",
+   "verdict": "killed"
+  },
+  {
+   "n": 6,
+   "line": 216,
+   "op": "==",
+   "to": "!=",
+   "verdict": "killed"
+  },
+  {
+   "n": 7,
+   "line": 277,
+   "op": "==",
+   "to": "!=",
+   "verdict": "survived"
+  },
+  {
+   "n": 8,
+   "line": 340,
+   "op": "==",
+   "to": "!=",
+   "verdict": "killed"
+  },
+  {
+   "n": 9,
+   "line": 439,
+   "op": "==",
+   "to": "!=",
+   "verdict": "killed"
+  },
+  {
+   "n": 10,
+   "line": 442,
+   "op": "==",
+   "to": "!=",
+   "verdict": "killed"
+  },
+  {
+   "n": 11,
+   "line": 129,
+   "op": "!=",
+   "to": "==",
+   "verdict": "killed"
+  },
+  {
+   "n": 12,
+   "line": 219,
+   "op": "!=",
+   "to": "==",
+   "verdict": "killed"
+  },
+  {
+   "n": 13,
+   "line": 219,
+   "op": "!=",
+   "to": "==",
+   "verdict": "killed"
+  },
+  {
+   "n": 14,
+   "line": 231,
+   "op": "!=",
+   "to": "==",
+   "verdict": "killed"
+  },
+  {
+   "n": 15,
+   "line": 231,
+   "op": "!=",
+   "to": "==",
+   "verdict": "killed"
+  },
+  {
+   "n": 16,
+   "line": 238,
+   "op": "!=",
+   "to": "==",
+   "verdict": "killed"
+  },
+  {
+   "n": 17,
+   "line": 299,
+   "op": "!=",
+   "to": "==",
+   "verdict": "killed"
+  },
+  {
+   "n": 18,
+   "line": 371,
+   "op": "!=",
+   "to": "==",
+   "verdict": "killed"
+  },
+  {
+   "n": 19,
+   "line": 388,
+   "op": "!=",
+   "to": "==",
+   "verdict": "killed"
+  },
+  {
+   "n": 20,
+   "line": 391,
+   "op": "!=",
+   "to": "==",
+   "verdict": "killed"
+  },
+  {
+   "n": 21,
+   "line": 121,
+   "op": ">=",
+   "to": ">",
+   "verdict": "survived"
+  },
+  {
+   "n": 22,
+   "line": 121,
+   "op": "<=",
+   "to": "<",
+   "verdict": "survived"
+  },
+  {
+   "n": 23,
+   "line": 288,
+   "op": ">",
+   "to": ">=",
+   "verdict": "killed"
+  },
+  {
+   "n": 24,
+   "line": 321,
+   "op": ">",
+   "to": ">=",
+   "verdict": "killed"
+  },
+  {
+   "n": 25,
+   "line": 103,
+   "op": "<",
+   "to": "<=",
+   "verdict": "invalid"
+  },
+  {
+   "n": 26,
+   "line": 121,
+   "op": "<",
+   "to": "<=",
+   "verdict": "killed"
+  },
+  {
+   "n": 27,
+   "line": 260,
+   "op": "<",
+   "to": "<=",
+   "verdict": "killed"
+  }
+ ],
+ "killed": 22,
+ "valid": 25,
+ "skipped": 21,
+ "msi": 88.0
+}
