@@ -164,6 +164,21 @@ def coverage_problems(data, root=None):
     if cov.get("scripts_counted") != len(scripts_in_tree(root)):
         out.append("coverage.json says %r scripts, the tree has %d"
                    % (cov.get("scripts_counted"), len(scripts_in_tree(root))))
+    # Two published counts, one repository: PANORAMA.md counts with panorama.py's skip list, which
+    # drops uc30 by name. Rather than quietly reconcile them, the difference is required to equal
+    # the number of scripts that skip list hides.
+    try:
+        import glob as _glob
+        hidden = [p for p in _glob.glob(os.path.join(root, "uc30", "**", "*.py"), recursive=True)]
+        panorama_style = len([p for p in scripts_in_tree(root) if not p.startswith("uc30/")])
+        if len(scripts_in_tree(root)) - panorama_style != len(hidden):
+            out.append("the two counts differ by %d scripts, but the skip list hides %d"
+                       % (len(scripts_in_tree(root)) - panorama_style, len(hidden)))
+        if cov.get("panorama_style_count") != panorama_style:
+            out.append("coverage.json records panorama_style_count %r, recomputed %d"
+                       % (cov.get("panorama_style_count"), panorama_style))
+    except OSError:
+        pass
     return out
 
 
