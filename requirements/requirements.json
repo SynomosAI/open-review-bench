@@ -79,11 +79,11 @@
    "task": "competitors page",
    "outcome": "O4",
    "deliverable": "COMPETITORS.md",
-   "sha256": "9b4e15a9a5e3b007c0cdc67f92e7874b72ea97e23afeb4d7da9ca0de85d5ac3e",
+   "sha256": "5498ff12a391a85dddd119b19b49c2ec9455c8327538d92232dc9038097cdea9",
    "command": "python linkcheck.py",
    "verdict": "UNVERIFIED",
    "reviewed_on": "2026-12-03",
-   "review_scope": "eleven rows, each with a passed-over sentence whose defect is machine-checked, four layers",
+   "review_scope": "eleven rows, each naming what its quote cannot support, in words its own gap statement owns",
    "verification_method": "own run, single operator",
    "history": [
     {
@@ -137,6 +137,10 @@
     {
      "on": "2026-12-03",
      "why": "a reason now has to name a defect the page shows, not one it sounds like"
+    },
+    {
+     "on": "2026-12-03",
+     "why": "'does not support' is now a closed code tied to what_we_lack"
     }
    ]
   },
@@ -364,7 +368,7 @@
    "task": "the four-layer table",
    "outcome": "O5",
    "deliverable": "competitors/check.py",
-   "sha256": "648c6ef523200dca997601f7e66394e6125e2edd534a4366eecb4dc347c39fc4",
+   "sha256": "3348cf82d9f9b1b55ef5e717b1d14018b733306bbb8bfc81e4e179711e60ab4d",
    "command": "python competitors/check.py --selftest",
    "verdict": "UNVERIFIED",
    "reviewed_on": "2026-12-03",
@@ -414,6 +418,10 @@
     {
      "on": "2026-12-03",
      "why": "a consequence word now counts only outside brackets, so a parenthetical cannot stand in for the assertion"
+    },
+    {
+     "on": "2026-12-03",
+     "why": "ten unsupported-aspect codes, each checked against the gap the row already states"
     }
    ]
   },
