@@ -12,7 +12,7 @@ plainly cannot do.
 | effort | where | what they say they need | what we have | status |
 |---|---|---|---|---|
 | ITU-T FG-TIDA (under SG17) | [ToR](https://www.itu.int/en/ITU-T/focusgroups/tida/Pages/ToR.aspx) | machine-readable trust metadata; evidence criteria at each trust lifecycle stage; a common way for a government system to check an agent's authorisation before it acts | a record reader that names a missing field instead of deciding lawfulness | read; no submission made |
-| IETF OAuth WG, `draft-prakash-aip` | [draft](https://datatracker.ietf.org/doc/draft-prakash-aip/) | a normative attenuation walk over tools, budget, domains and time, with a depth bound and named failures | seven findings; one asks the same narrowing question of an unsigned record | read; our seven are a weak subset of §3.4 |
+| IETF OAuth WG, `draft-prakash-aip` | [draft](https://datatracker.ietf.org/doc/draft-prakash-aip/) | a normative attenuation walk over tools, budget, domains and time, with a depth bound and named failures | seven findings; one asks the same narrowing question of an unsigned record | read; **tried on a chain built to their field list**: our loader refuses it and our checker returns a false `scope_widens` — see below |
 | IETF OAuth WG, `draft-niyikiza-...-attenuating-agent-tokens` (AAT) | [draft](https://datatracker.ietf.org/doc/draft-niyikiza-oauth-attenuating-agent-tokens/) | capability claims as `authorization_details` entries with tool and argument constraints; offline attenuation as the only permitted direction | a set comparison that says which scope is wider, on plain JSON | read; **tried on their §3.6.1 and §3.6.2 payloads**: tool set reads, argument constraints do not — see below |
 | IETF WIMSE WG, `draft-sweeney-wimse-credential-delegation` and neighbours | [draft](https://datatracker.ietf.org/doc/draft-sweeney-wimse-credential-delegation/) | an offline-verifiable delegation chain naming scope narrowing, depth, linkage, expiry ordering and ceiling narrowing; a WG session already showed requirements, test vectors and implementation results | the same five questions asked of a record with no signature | read; we cannot verify a JWT, so their vectors stay out of reach |
 | W3C, Agentic Integrity Verification Specification CG (AIVS) | [group](https://www.w3.org/community/aivs/) | an agreed way to prove what an agent did, in what order, and that the record was not altered — verifiable without network access or external infrastructure | an append-only record bench, offline, that refuses to grade | **unreachable**: the spec link in the group's launch message did not resolve on 2026-12-02, and joining needs a W3C account |
@@ -50,9 +50,28 @@ CI. What it finds:
   narrowing to `exact` is outside anything we can decide. The probe says `ours_can_decide_argument_
   subsumption: false` and gives the reason rather than a guess.
 
+## The second row where the gap was settled by trying
+
+The same probe takes a two-link chain built to AIP's field list — L0 permits `tool:*`, L1 narrows to
+`tool:search`, which AIP §3.4 says an ancestor wildcard permits — and runs it through our loader, then
+through our checker:
+
+- **our loader refuses their links** with `a hop has no id`. AIP defines no hop identifier; it
+  establishes order by signature chaining and by `issuer(Li) == delegate(L(i-1))`. Our dialect
+  demands an `id` per hop, so their field list cannot enter it unchanged.
+- **after adding only the fields our dialect demands**, our checker returns `scope_widens` on the
+  L0→L1 hop. Their §3.4 says that hop narrows. So this is a **false finding produced by us**, not a
+  defect in their draft: our comparison is literal set membership with no wildcard rule. It is
+  recorded as `false_positive: scope_widens` in `interop/parse_probe.json`, and it is the most useful
+  thing the probe has produced — a place where being stricter than the record can be, is wrong.
+- **the budget pair is not compared at all**: their `budget_ceiling` is an integer number of cents
+  with the currency agreed out of band; our checker requires a currency string before it compares
+  anything. Rather than invent a currency, the probe reports that no ceiling comparison was made.
+
 That is the honest shape of the gap: we can answer *which tools* and we cannot answer *which
-arguments*, on the same two objects. It is also the smallest possible demonstration that the
-bench's premise — decide only what the record settles — is a limit, not a slogan.
+arguments*, on the same two objects, and on AIP we can answer *which tools* only by being wrong about
+wildcards. It is also the smallest possible demonstration that the bench's premise — decide only what
+the record settles — is a limit, not a slogan.
 
 ## What this page does not establish
 
