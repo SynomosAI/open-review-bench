@@ -31,6 +31,9 @@
   "STAKEHOLDER_EVIDENCE_MISSING",
   "STATE_VERSION_MALFORMED",
   "STATE_VERSION_MISSING",
+  "STH_INVALID",
+  "STH_MISMATCH",
+  "STH_UNVERIFIABLE",
   "STRUCTURE_INVALID",
   "VERIFIER_INCOMPLETE"
  ],
@@ -223,6 +226,15 @@
   ],
   "CONSISTENCY_UNSTATED": [
    "C28 batch: a prev that states no size and no digest"
+  ],
+  "STH_INVALID": [
+   "C30 sth: a head signed by another key"
+  ],
+  "STH_MISMATCH": [
+   "C31 sth: a head that covers a different leaf count"
+  ],
+  "STH_UNVERIFIABLE": [
+   "C32 sth: a head, but no trusted key supplied"
   ]
  },
  "unreachable": []

@@ -14,11 +14,12 @@ Written 2026-12-02. Every number below is reproducible with the commands in the 
 | reason codes exercised | 18 |
 | `--metric` | decided 53 · cannot determine 11 (equals PASS+FAIL / NOT EVALUABLE) |
 | digest_stable | `21a54ce488958dfdbe47f0e1d4c6dddb4d0080879e8592691ac0414f5cf856a4` |
-| contract battery | 23 / 23 refused · 3 / 3 legal kept · 2 open by design |
+| contract battery | 26 / 26 refused · 4 / 4 legal kept · 2 open by design |
 | mutation score | 88.0 % (22 killed / 25 valid; 2 invalid, 3 equivalent) |
 | field coverage | 20 / 20 fields carry at least one non-N/A finding |
-| reason codes | 33 defined, 33 reachable by a fixture or battery case |
+| reason codes | 36 defined, 36 reachable by a fixture or battery case |
 | batch chaining | RFC 9162 consistency proof verified when `batch.prev` is present; 780 (m, n) pairs generated and verified |
+| signed tree head | a `batch.prev.sth` is verified against a key the run is told to trust (`--sth-key`); `tools/sth_sign.py` signs one over the RFC 6962 3.5 structure |
 | receipt signature | sign/verify mechanism tested 5/5; published receipt unsigned |
 
 ## Evidence level
@@ -49,7 +50,7 @@ Being explicit about this is the point. A repository that prints "16/16" without
 
 1. **Outside eyes.** One reviewer who did not write the fixtures, re-deriving expected values from the written defect descriptions only. Until that happens, every "green" here is self-agreement.
 2. **Anchor.** Publish `digest_stable` somewhere the record cannot rewrite, or get a timestamp proof; then C09/C11 stop being open by design.
-3. **A trusted tree head.** Consistency proofs are implemented and tested (`batch.prev`), but the old root they check against is still declared by the record. A client needs a tree head it already trusts -- a signed STH -- or the chain proves only that the forger was consistent with himself.
+3. **Key distribution.** A signed tree head can now be verified, but the key that makes it trustworthy is supplied by whoever runs the check. Nothing here says which key a FG-TIDA reader should hold, and the CLI will not fetch one.
 4. **Signature verification.** The checker judges records; it does not verify who signed them. A record that asserts a signature is currently neither checked nor refused — worth a field.
 5. **Real, de-identified records.** All 64 fixtures are synthetic. A single real record (de-identified, with consent) would test the taxonomy far harder than twelve invented edge cases.
 
@@ -65,7 +66,7 @@ python tools/contract_battery.py
 python tools/mutation_score.py
 ```
 
-Expected: `64/64 as expected`, 1280 slots, decided 53 / cannot determine 11, digest `21a54ce4…856a4`, `23/23`, `88.0 %`, `33/33`.
+Expected: `64/64 as expected`, 1280 slots, decided 53 / cannot determine 11, digest `21a54ce4…856a4`, `26/26`, `88.0 %`, `36/36`, `5/5`.
 
 ## Not done here, and why
 

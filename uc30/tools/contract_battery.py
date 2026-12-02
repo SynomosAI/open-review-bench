@@ -165,6 +165,45 @@ def c28(d):
     d['batch']['prev'] = {'root': 'not-a-tree-head', 'proof': []}   # no size, no digest
 
 
+# ---- signed tree heads: a client that trusts a key, not the record ----
+
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
+
+KEY = Ed25519PrivateKey.generate()
+C.STH_KEY = KEY.public_key().public_bytes(Encoding.PEM, PublicFormat.SubjectPublicKeyInfo)
+
+
+def _head(d, size, signer=None, claimed_size=None):
+    hs = [C.leaf_hash(l['item_id'], l['artifact_sha256']) for l in d['batch']['leaves']]
+    root = C._root(hs[:size])
+    ts = 1765000000000
+    sig = (signer or KEY).sign(C.sth_input(size, root, ts)).hex()
+    return {'tree_size': claimed_size or size, 'root': 'sha256:' + root,
+            'timestamp': ts, 'signature': sig}
+
+
+def c29(d):
+    _chain(d, 2)
+    d['batch']['prev']['sth'] = _head(d, 2)
+
+
+def c30(d):
+    _chain(d, 2)
+    d['batch']['prev']['sth'] = _head(d, 2, signer=Ed25519PrivateKey.generate())
+
+
+def c31(d):
+    _chain(d, 3)
+    d['batch']['prev']['sth'] = _head(d, 2, claimed_size=3)
+
+
+def c32(d):
+    _chain(d, 2)
+    d['batch']['prev']['sth'] = _head(d, 2)
+    C.STH_KEY = None       # a head nobody is asked to trust is a head nobody can check
+
+
 CASES = [
     ('C01 structure: drop produced_by', BASE, c01),
     ('C02 structure: empty evidence', BASE, c02),
@@ -194,10 +233,14 @@ CASES = [
     ('C26 batch: a batch that extends the one before it', AUTH, c26),
     ('C27 batch: an entry rewritten under an old proof', AUTH, c27),
     ('C28 batch: a prev that states no size and no digest', AUTH, c28),
+    ('C29 sth: a head signed by the key this run trusts', AUTH, c29),
+    ('C30 sth: a head signed by another key', AUTH, c30),
+    ('C31 sth: a head that covers a different leaf count', AUTH, c31),
+    ('C32 sth: a head, but no trusted key supplied', AUTH, c32),
 ]
 
 UNVERIFIABLE = {'C09', 'C11'}   # need an external anchor to catch, not a better self-check
-MUST_PASS = {'C04', 'C20', 'C26'}   # legal records: a refusal here would be a false reject
+MUST_PASS = {'C04', 'C20', 'C26', 'C29'}   # legal records: a refusal here would be a false reject
 
 
 def main():
@@ -205,8 +248,10 @@ def main():
     out = []
     for cid, src, fn in CASES:
         doc = copy.deepcopy(src)
+        key = C.STH_KEY
         fn(doc)
         v, r, _ = verdict(doc)
+        C.STH_KEY = key
         caught = v in ('FAIL', 'NOT EVALUABLE')
         cid0 = cid.split()[0]
         if cid0 in MUST_PASS:

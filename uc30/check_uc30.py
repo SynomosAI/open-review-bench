@@ -23,7 +23,7 @@ What changed from v1.0 (see docs/CHANGELOG.md):
 No signature verification, no network, no production data. A verdict here is a
 computation, not a record: this checker does not sign and does not claim to.
 """
-import hashlib, json, os, re, sys
+import hashlib, json, os, re, struct, sys
 from datetime import datetime, timezone
 
 VERSION = '1.1.0'
@@ -181,6 +181,37 @@ def verify_consistency(m, n, first, second, proof):
     return sn == 0 and fr == first and sr == second
 
 
+# ---------- signed tree head (RFC 6962 3.5) ----------
+
+STH_KEY = None      # PEM bytes of the tree-head signer this run is told to trust
+
+
+def sth_input(tree_size, root_hex, timestamp):
+    """The exact bytes a tree head signs: version, signature type, time, size, root."""
+    return (b'\x00\x01' + struct.pack('>Q', int(timestamp))
+            + struct.pack('>Q', int(tree_size)) + bytes.fromhex(root_hex))
+
+
+def verify_sth(sth, key_pem):
+    """True only if the signature over the RFC 6962 structure checks out."""
+    if not key_pem:
+        return None
+    try:
+        from cryptography.hazmat.primitives.serialization import load_pem_public_key
+        from cryptography.exceptions import InvalidSignature
+    except ImportError:
+        return None
+    try:
+        key = load_pem_public_key(key_pem)
+        root = str(sth['root'])
+        root = root[7:] if root.startswith('sha256:') else root
+        msg = sth_input(sth['tree_size'], root, sth['timestamp'])
+        key.verify(bytes.fromhex(sth['signature']), msg)
+        return True
+    except (InvalidSignature, ValueError, TypeError, KeyError):
+        return False
+
+
 # ---------- structure ----------
 
 def carrier(doc):
@@ -238,6 +269,27 @@ def structure(doc):
 
 
 # ---------- fields ----------
+
+def sth_verdict(sth, m, prev_root):
+    """A tree head the client is told to trust must cover the same root the record claims."""
+    try:
+        size, root, ts = int(sth['tree_size']), str(sth['root'])[7:], int(sth['timestamp'])
+        sig = str(sth['signature'])
+    except (KeyError, TypeError, ValueError):
+        return ('ne', 'STH_UNVERIFIABLE', 'batch.prev.sth is not a tree head this judge can read')
+    if size != m or root != prev_root:
+        return ('fail', 'STH_MISMATCH',
+                'the signed head covers %d leaves / %s, the record claims %d / %s'
+                % (size, root[:12], m, prev_root[:12]))
+    ok = verify_sth({'tree_size': size, 'root': root, 'timestamp': ts, 'signature': sig},
+                    STH_KEY)
+    if ok is None:
+        return ('ne', 'STH_UNVERIFIABLE',
+                'no trusted key was supplied, or cryptography is unavailable: the head cannot be checked')
+    if ok is False:
+        return ('fail', 'STH_INVALID', 'the tree head signature does not verify under the supplied key')
+    return ('ok', None, 'signed head covers %d leaves; the chain is anchored to a key this run trusts' % m)
+
 
 def fields(doc):
     """Return {field: (status, code, detail)}; status is ok / fail / ne."""
@@ -314,6 +366,9 @@ def fields(doc):
                                         % (m, len(leaves)))
                 else:
                     out['inclusion'] = ('ok', None, 'root matches the leaf set and extends %d leaves' % m)
+                sth = prev.get('sth')
+                if isinstance(sth, dict) and out['inclusion'][0] == 'ok':
+                    out['inclusion'] = sth_verdict(sth, m, first)
         else:
             out['inclusion'] = ('ok', None, 'root matches the leaf set')
 
@@ -698,6 +753,9 @@ if __name__ == '__main__':
         sys.exit(sign_receipt(a[1], a[2]))
     if len(a) == 3 and a[0] == '--verify-receipt':
         sys.exit(verify_receipt(a[1], a[2]))
+    if len(a) == 3 and a[0] == '--sth-key':
+        STH_KEY = open(a[2], 'rb').read()
+        sys.exit(0 if one(a[1])[0] != 'FAIL' else 1)
     if len(a) == 1:
         sys.exit(0 if one(a[0])[0] != 'FAIL' else 1)
     print('v%s (%s)\n%s' % (VERSION, SEMANTICS, __doc__))

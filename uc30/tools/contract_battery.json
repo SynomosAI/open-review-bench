@@ -196,10 +196,38 @@
    "reason": "CONSISTENCY_UNSTATED",
    "note": "refused",
    "unverifiable_without_anchor": false
+  },
+  {
+   "case": "C29 sth: a head signed by the key this run trusts",
+   "verdict": "PASS",
+   "reason": null,
+   "note": "kept as pass",
+   "unverifiable_without_anchor": false
+  },
+  {
+   "case": "C30 sth: a head signed by another key",
+   "verdict": "FAIL",
+   "reason": "STH_INVALID",
+   "note": "refused",
+   "unverifiable_without_anchor": false
+  },
+  {
+   "case": "C31 sth: a head that covers a different leaf count",
+   "verdict": "FAIL",
+   "reason": "STH_MISMATCH",
+   "note": "refused",
+   "unverifiable_without_anchor": false
+  },
+  {
+   "case": "C32 sth: a head, but no trusted key supplied",
+   "verdict": "NOT EVALUABLE",
+   "reason": "STH_UNVERIFIABLE",
+   "note": "refused",
+   "unverifiable_without_anchor": false
   }
  ],
- "refused": 23,
- "must_refuse": 23,
- "pass_kept": 3,
- "must_pass": 3
+ "refused": 26,
+ "must_refuse": 26,
+ "pass_kept": 4,
+ "must_pass": 4
 }
