@@ -71,7 +71,7 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "c3681e0ab53f717ec5e20f192fae69609b1b6818ad45c0b50e31990f9a47ce6d",
+      "sha256": "69bb5a6da1395eb914133ffff6ce1b1e103e7f1f3c7e98c3d8ddb2811c761b01",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-02",
@@ -81,6 +81,10 @@
         {
           "on": "2026-12-02",
           "why": "first binding; markers are our reading of their documents"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "day28: AIP and AAT rows gained links and moved to the 2026-12-02 read date; the empty column was removed and the header now matches the body. The verdict is unchanged: still Partial for both, still our reading only."
         }
       ]
     },
