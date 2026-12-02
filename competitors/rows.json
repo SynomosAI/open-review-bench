@@ -174,7 +174,7 @@
    "verified_by": "us",
    "reachable": true,
    "what_they_specify": "credentials with nested chained MACs; any holder attenuates by appending a caveat; the service checks every caveat when it is used",
-   "what_we_lack": "a single reproduced proof step from the paper; we cite the construction and never check a MAC",
+   "what_we_lack": "the paper's security analysis: the chain mechanism is now reproduced mechanically (interop/macaroon_step.py, 7 checks), but not one proof step of their analysis, and nothing runs against an implementation",
    "maps": {
     "scope_widens": "Conceptual"
    },
