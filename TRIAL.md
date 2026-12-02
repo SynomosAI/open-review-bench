@@ -386,3 +386,30 @@ stations, 0 broken, 16 facts agree, 37 of 37 CI commands portable.
 Still not true: no submission, no reply, no external receipt, ledger still 0 bytes; the diff is a
 reading of their text by the party that benefits from it, and only an outsider can say whether the
 three rows marked "same question" are fair.
+
+## day 28 - the comparison page, held to its own data
+
+`competitors/rows.json` had been sitting there since the competitors page was first written, with
+`competitors/check.py` never built and a real defect in the page: the table declared four columns
+and every row carried five cells, one of them empty. AIP and AAT had no links at all, and both said
+they were read on 2026-12-01 while the data said 2026-12-02.
+
+The checker now holds the page and the data together, and the first run found exactly the two rows
+the summary said it would:
+
+- every row's URL must appear on exactly one page line, and that line must carry the row's read date;
+  AIP and AAT failed both, and were fixed by adding the links and moving the date;
+- the label and every per-finding mapping must come from the six-word vocabulary, and every finding
+  named must be a finding of `delegation/chain_check.py`, read out of the module at check time;
+- `verified_by` must be exactly `us`. No author of these six works has read this table, so any other
+  value would be a claim we cannot make.
+
+The header/body mismatch was fixed by deleting the empty cell rather than by widening the header, because
+the empty cell was a column nobody could fill: "how our seven map" is already the label column.
+
+9 self-tests, CI step 43. Numbers: 63 pages, 51 urls, 53 commands; scripts 51, 39 out of scope with
+reasons, 8 governed; 22/22 stations, 0 broken, 16 facts agree, 38 of 38 CI commands portable.
+
+Still not true: this checks the page against the rows, not the rows against the works. Every label in
+that table is still our reading, taken on a stated date, with nobody from AIP, AAT, Biscuit, Macaroons,
+OpenFGA or RFC 9396 having seen it.
