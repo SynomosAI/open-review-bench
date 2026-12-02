@@ -36,7 +36,8 @@
    "quote_kind": "sentence",
    "quote_word_bounded": true,
    "quote_sentence_start": true,
-   "quote_supports": "supports that the draft contains a chain model with one attenuation invariant and two encodings; it does not show that our seven checks are that invariant, nor that either encoding verifies under our reader."
+   "quote_supports": "supports that the draft contains a chain model with one attenuation invariant and two encodings; it does not show that our seven checks are that invariant, nor that either encoding verifies under our reader.",
+   "quote_opens_after": "ts at each hop."
   },
   {
    "id": "aat",
@@ -61,7 +62,8 @@
    "quote_kind": "sentence",
    "quote_word_bounded": true,
    "quote_sentence_start": true,
-   "quote_supports": "supports that AATs define structural subsumption, a depth bound and holder-bound proof at each invocation; it does not show that we parse their constraint grammar - we do not."
+   "quote_supports": "supports that AATs define structural subsumption, a depth bound and holder-bound proof at each invocation; it does not show that we parse their constraint grammar - we do not.",
+   "quote_opens_after": "ification time."
   },
   {
    "id": "wimse_chain",
@@ -83,7 +85,8 @@
    "quote_kind": "sentence",
    "quote_word_bounded": true,
    "quote_sentence_start": false,
-   "quote_supports": "supports that the vectors accompany the draft rather than sit inside Appendix B; it does not show that we ever ran them - we have not - and our records carry no proof material for a verifier to check"
+   "quote_supports": "supports that the vectors accompany the draft rather than sit inside Appendix B; it does not show that we ever ran them - we have not - and our records carry no proof material for a verifier to check",
+   "quote_opens_after": "nd Test Vectors"
   },
   {
    "id": "rfc9396",
@@ -107,7 +110,8 @@
    "quote_kind": "sentence",
    "quote_word_bounded": true,
    "quote_sentence_start": false,
-   "quote_supports": "supports that registering authorization details types is outside the RFC's scope; it does not describe how the parameter narrows anything, and the page's other mentions are JSON examples, not prose."
+   "quote_supports": "supports that registering authorization details types is outside the RFC's scope; it does not describe how the parameter narrows anything, and the page's other mentions are JSON examples, not prose.",
+   "quote_opens_after": "ization Details"
   },
   {
    "id": "aivs",
@@ -124,12 +128,13 @@
    "status": 200,
    "anchor": "attestation",
    "anchor_found": true,
-   "quote": "AIVS does not include external time attestation (e.g., RFC 3161). Implementations requiring trusted timestamps SHOULD layer RFC 3161 on",
+   "quote": "AIVS does not include external time attestation (e.g., RFC 3161). Implementations requiring trusted timestamps SHOULD layer RFC 3161 on top.",
    "quote_found": true,
-   "quote_kind": "run",
+   "quote_kind": "sentence",
    "quote_word_bounded": true,
    "quote_sentence_start": true,
-   "quote_supports": "supports that AIVS leaves external time attestation out; it does not carry the field set we compare, which came from other sections we read the same day."
+   "quote_supports": "supports that AIVS leaves external time attestation out and tells implementers to layer it on top; it does not carry the field set we compare, which came from other sections read the same day.",
+   "quote_opens_after": "self-reported."
   },
   {
    "id": "scorecard",
@@ -151,7 +156,8 @@
    "quote_kind": "sentence",
    "quote_word_bounded": true,
    "quote_sentence_start": false,
-   "quote_supports": "supports that a named adopter relies on Scorecard for secure-development practice; it does not show the weights behind any score, so our row cannot claim to reproduce one."
+   "quote_supports": "supports that a named adopter relies on Scorecard for secure-development practice; it does not show the weights behind any score, so our row cannot claim to reproduce one.",
+   "quote_opens_after": "ions Learn more"
   },
   {
    "id": "slsa",
@@ -173,7 +179,8 @@
    "quote_kind": "sentence",
    "quote_word_bounded": true,
    "quote_sentence_start": true,
-   "quote_supports": "supports that the documentation covers threats, provenance and detailed requirements; it does not show that we produce provenance for our own build - we cannot."
+   "quote_supports": "supports that the documentation covers threats, provenance and detailed requirements; it does not show that we produce provenance for our own build - we cannot.",
+   "quote_opens_after": "ion’s security?"
   },
   {
    "id": "biscuit",
@@ -193,12 +200,13 @@
    "status": 200,
    "anchor": "token",
    "anchor_found": true,
-   "quote": "With Eclipse Biscuit, you can: allow decentralized verification through public key cryptography allow offline attenuation where, from each token, a new one with narrower rights can be generated",
+   "quote": "Eclipse Biscuit can be used with the command line and support is available in Rust, Haskell, Go, Java, WebAssembly and C.",
    "quote_found": true,
-   "quote_kind": "run",
+   "quote_kind": "sentence",
    "quote_word_bounded": true,
-   "quote_sentence_start": true,
-   "quote_supports": "supports that tokens can be attenuated offline into narrower ones with a logic language; it does not show any implementation we ran, because we ran none."
+   "quote_sentence_start": false,
+   "quote_supports": "supports that Biscuit ships with a command line and bindings in several languages; it does not show decentralized verification or offline attenuation, which we read elsewhere on the same page, and we ran none of it.",
+   "quote_opens_after": "logic language"
   },
   {
    "id": "openfga",
@@ -217,10 +225,11 @@
    "anchor_found": true,
    "quote": "OpenFGA takes the best ideas from Google's Zanzibar paper for Relationship-Based Access Control, and also solves problems for Role-based Access Control and Attribute-Based Access Control use cases.",
    "quote_found": true,
-   "quote_kind": "run",
+   "quote_kind": "sentence",
    "quote_word_bounded": true,
    "quote_sentence_start": false,
-   "quote_supports": "supports that OpenFGA models relations on the Zanzibar idea; it does not show a decision our checks make, since we make none."
+   "quote_supports": "supports that OpenFGA models relations on the Zanzibar idea and covers role- and attribute-based cases; it does not show a decision any of our checks make, since we make none.",
+   "quote_opens_after": "rization system"
   },
   {
    "id": "spire",
@@ -237,12 +246,13 @@
    "status": 200,
    "anchor": "workload",
    "anchor_found": true,
-   "quote": "strongly attested, cryptographic identities to workloads across a wide variety of platforms",
+   "quote": "SPIFFE and SPIRE provide a uniform identity control plane across modern and heterogeneous infrastructure.",
    "quote_found": true,
-   "quote_kind": "run",
+   "quote_kind": "sentence",
    "quote_word_bounded": true,
    "quote_sentence_start": false,
-   "quote_supports": "supports that SPIFFE and SPIRE assert cryptographic workload identities; it does not show a deployment that has run against our checks, and none has."
+   "quote_supports": "supports that SPIFFE and SPIRE claim one identity control plane across heterogeneous platforms; it does not show a deployment that has run against our checks, and none has.",
+   "quote_opens_after": "sed By Overview"
   },
   {
    "id": "macaroons",
@@ -261,12 +271,13 @@
    "status": 200,
    "anchor": "caveat",
    "anchor_found": true,
-   "quote": "Macaroons: Cookies with Contextual Caveats for Decentralized Authorization in the Cloud",
+   "quote": "Macaroons are authorization credentials whose efficiency and ease-of-deployment equal that of Web cookies, thanks to their chained-HMAC construction.",
    "quote_found": true,
-   "quote_kind": "run",
+   "quote_kind": "sentence",
    "quote_word_bounded": true,
-   "quote_sentence_start": true,
-   "quote_supports": "supports that the paper is about chained-HMAC credentials carrying caveats; it does not carry the paper's security analysis, and we reproduce the chain mechanism only."
+   "quote_sentence_start": false,
+   "quote_supports": "supports that macaroons are chained-HMAC credentials; it does not carry the caveats or the paper's security analysis, and we reproduce the chain mechanism only.",
+   "quote_opens_after": "2014 Abstract:"
   }
  ]
 }
