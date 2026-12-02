@@ -78,6 +78,24 @@ ASPECTS = {
 }
 
 
+def inside_words(text, phrase):
+    """True if `phrase` occurs in `text` at word edges on both sides."""
+    at = text.find(phrase)
+    if at < 0:
+        return False
+    before_ok = at == 0 or not text[at - 1].isalnum()
+    after = at + len(phrase)
+    after_ok = after >= len(text) or not text[after].isalnum()
+    return before_ok and after_ok
+
+
+def quote_mentions_gap(row):
+    """Measured, not claimed: does the chosen quote use any of its aspect's words, outside brackets?"""
+    words = ASPECTS.get(str(row.get("unsupported_aspect") or ""), ())
+    q = str(row.get("quote") or "")
+    return any(outside_brackets(q, w) for w in words)
+
+
 def outside_brackets(text, token):
     """True if `token` appears at least once outside parentheses, square brackets and quotes."""
     low = text.lower()
@@ -272,6 +290,17 @@ def problems(doc=None):
             elif not any(w in lack for w in ASPECTS[aspect]):
                 out.append("%s: calls its gap %r, but the row's what_we_lack never says %s"
                            % (who, aspect, " or ".join(repr(w) for w in ASPECTS[aspect])))
+            else:
+                link = str(r.get("gap_link") or "").strip()
+                q = str(r.get("quote") or "")
+                if len(link) < 12:
+                    out.append("%s: names no phrase from its own quote that speaks to that gap" % who)
+                elif link not in q:
+                    out.append("%s: its gap phrase is not inside the quote it chose" % who)
+                elif link == q:
+                    out.append("%s: its gap phrase is the whole quote, so nothing is pointed at" % who)
+                elif not inside_words(q, link):
+                    out.append("%s: its gap phrase starts or ends mid-word inside the quote" % who)
         sup = str(r.get("quote_supports") or "").strip()
         if not sup:
             out.append("%s: does not say which half of the row its quote supports, so the quote is "
@@ -393,18 +422,20 @@ def zh_block(doc=None):
         "\u5b57\u6570\u4e0e\u300c\u6574\u53e5/\u7247\u6bb5\u300d\u4e5f\u4e00\u5b57\u4e0d\u6539\u3002\u8bd1\u6587\u4e0d\u5728\u8fd9\u91cc\uff1a"
         "\u4e00\u65e6\u8bd1\u4e00\u53e5\uff0c\u5c31\u5f97\u6709\u4eba\u5bf9\u7740\u539f\u6587\u6838\u5bf9\uff0c\u800c\u6211\u4eec\u6ca1\u6709\u8fd9\u4e2a\u4eba\u3002",
         "",
-        "| 工作 | 层 | 引文类型 | 字数 | 引文前面印着什么 | 原话（英文） | 同时放弃的另一句 | 放弃它的理由（机器可查的缺陷码） | 为什么选这句不选那句 | 不能用它来支持什么（缺口码） | 这句话支持哪半句、不支持哪半句 |",
-        "|---|---|---|---|---|---|---|---|---|---|---|",
+        "| 工作 | 层 | 引文类型 | 字数 | 引文前面印着什么 | 原话（英文） | 同时放弃的另一句 | 放弃它的理由（机器可查的缺陷码） | 为什么选这句不选那句 | 不能用它来支持什么（缺口码） | 引文是否真的提到该能力 | 引文里指向该缺口的短语 | 这句话支持哪半句、不支持哪半句 |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for r in doc["rows"]:
         d = r.get("quote_alternative_defect") or {}
-        out.append("| %s | %s | %s | %d | …%s | “%s” | “%s” | %s%s | %s | %s | %s |" % (
+        out.append("| %s | %s | %s | %d | …%s | “%s” | “%s” | %s%s | %s | %s | %s | “%s” | %s |" % (
             r["work"], r["layer"], KIND_ZH.get(r.get("quote_kind"), "?"),
             len(str(r.get("quote") or "")), str(r.get("quote_opens_after") or ""),
             str(r.get("quote") or ""), str(r.get("quote_alternative") or ""),
             d.get("code") or "?", ("（%s）" % d["token"]) if d.get("token") else "",
             str(r.get("quote_choice") or ""),
             str(r.get("unsupported_aspect") or ""),
+            "提到" if quote_mentions_gap(r) else "没有提到",
+            str(r.get("gap_link") or ""),
             str(r.get("quote_supports") or "")))
     out.append(ZH_END)
     return "\n".join(out)
@@ -459,6 +490,10 @@ def render(doc=None):
                 out.append("  - what that quote does and does not support: %s" % r.get("quote_supports"))
                 out.append("  - what it cannot be used to support, from the closed list: %s"
                            % r.get("unsupported_aspect"))
+                out.append("  - the phrase in that quote which speaks to the gap: \"%s\" - and the quote "
+                           "itself %s that capability" % (r.get("gap_link"),
+                                                          "does mention" if quote_mentions_gap(r)
+                                                          else "does not mention"))
         out.append("")
     with open(PAGE, "w", encoding="utf-8") as f:
         f.write("\n".join(out).rstrip("\n") + "\n")
@@ -590,6 +625,12 @@ def selftest():
     aspect_without_gap = json.loads(json.dumps(doc))
     aspect_without_gap["rows"][0]["unsupported_aspect"] = "no_weights"
     c["an_aspect_the_row_never_calls_a_gap_is_caught"] = bool(problems(aspect_without_gap))
+    link_outside = json.loads(json.dumps(doc))
+    link_outside["rows"][0]["gap_link"] = "a phrase the chosen quote does not contain"
+    c["a_gap_phrase_outside_the_quote_is_caught"] = bool(problems(link_outside))
+    link_whole = json.loads(json.dumps(doc))
+    link_whole["rows"][0]["gap_link"] = link_whole["rows"][0]["quote"]
+    c["a_gap_phrase_that_is_the_whole_quote_is_caught"] = bool(problems(link_whole))
     alien = json.loads(json.dumps(doc))
     alien["rows"][0]["maps"] = {"authority_shifts": "Partial"}
     c["a_finding_that_does_not_exist_is_caught"] = bool(problems(alien))
