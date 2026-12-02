@@ -15,7 +15,7 @@ plainly cannot do.
 | IETF OAuth WG, `draft-prakash-aip` | [draft](https://datatracker.ietf.org/doc/draft-prakash-aip/) | a normative attenuation walk over tools, budget, domains and time, with a depth bound and named failures | seven findings; one asks the same narrowing question of an unsigned record | read; **tried on a chain built to their field list**: our loader refuses it and our checker returns a false `scope_widens` — see below |
 | IETF OAuth WG, `draft-niyikiza-...-attenuating-agent-tokens` (AAT) | [draft](https://datatracker.ietf.org/doc/draft-niyikiza-oauth-attenuating-agent-tokens/) | capability claims as `authorization_details` entries with tool and argument constraints; offline attenuation as the only permitted direction | a set comparison that says which scope is wider, on plain JSON | read; **tried on their §3.6.1 and §3.6.2 payloads**: tool set reads, argument constraints do not — see below |
 | IETF WIMSE WG, `draft-sweeney-wimse-credential-delegation` and neighbours | [draft](https://datatracker.ietf.org/doc/draft-sweeney-wimse-credential-delegation/) | an offline-verifiable delegation chain naming scope narrowing, depth, linkage, expiry ordering and ceiling narrowing; a WG session already showed requirements, test vectors and implementation results | the same five questions asked of a record with no signature | read; we cannot verify a JWT, so their vectors stay out of reach |
-| W3C, Agentic Integrity Verification Specification CG (AIVS) | [group](https://www.w3.org/community/aivs/) | an agreed way to prove what an agent did, in what order, and that the record was not altered — verifiable without network access or external infrastructure | an append-only record bench, offline, that refuses to grade | **unreachable**: the spec link in the group's launch message did not resolve on 2026-12-02, and joining needs a W3C account |
+| W3C, Agentic Integrity Verification Specification CG (AIVS) | [draft](https://datatracker.ietf.org/doc/html/draft-stone-aivs) | session-level proof that every action is accounted for, unmodified and in order, produced by a named identity, verifiable offline with only Python 3 | an append-only record chain, sha256 over canonical JSON, offline, with no signature anywhere in it | **read**, but not through the group's own link: the GitHub path in its launch message was dead on 2026-12-02, and the specification is an individual draft on datatracker — see below |
 | W3C, AI Knowledge Representation CG | [crosswalk](https://w3c-cg.github.io/aikr/crosswalks/agenticaivocabs.html) | converge three identity/trust efforts on the Credentials CG vocabulary instead of each inventing its own terms | nothing yet | read; we have no vocabulary to contribute |
 
 ## The three places where an outsider could actually test us, and where we could test them
@@ -67,6 +67,31 @@ through our checker:
 - **the budget pair is not compared at all**: their `budget_ceiling` is an integer number of cents
   with the currency agreed out of band; our checker requires a currency string before it compares
   anything. Rather than invent a currency, the probe reports that no ceiling comparison was made.
+
+## The third row where the gap was settled by trying
+
+AIVS was recorded as `unreachable` on 2026-12-02 because the community group's launch message pointed at
+a GitHub path that returned link dead. That was the wrong conclusion: the specification is reachable as an
+individual Internet-Draft on datatracker (the group itself is at
+[community/aivs](https://www.w3.org/community/aivs/)), and reading it changes the row from "their spec is
+unread by us" to a comparison that can be recomputed. `interop/aivs_probe.py` transcribes their two
+record shapes and holds them against the two we already have:
+
+- **their audit row, seven fields** (`row_id`, `session_id`, `action_type`, `tool_name`, `cost_cents`,
+  `timestamp`, `prev_hash`, hashed as canonical-JSON sha256 with `prev_hash` *inside* the hashed input)
+  against **one of our ledger rows**: we supply three of the seven by name (`kind`, `at`, `prev`), and
+  four are simply not in our shape. Both sides use sha256 over canonical JSON chained by a previous
+  hash — the primitive matches — but the digests are not interchangeable, and the probe refuses to
+  convert rather than invent a `session_id` or a `cost_cents`.
+- **their AIVS-Micro, six fields** against **our eight-field receipt**: the overlap is empty. Their
+  `signature` field may literally be the string `unsigned`, which is the only case our receipt could
+  ever occupy, because our schema has no signature field at all.
+- **one thing they say about themselves that we would have had to say for them**: §9.2 lists
+  truthfulness, origin integrity, timeliness, key authenticity and non-repudiation as things the format
+  does not prove. That is the same shape as our E0–E4 levels, arrived at independently.
+
+So the honest sentence is: same primitive, different field lists, neither a subset of the other — and
+the earlier `unreachable` was our reading failure, not their publishing failure.
 
 That is the honest shape of the gap: we can answer *which tools* and we cannot answer *which
 arguments*, on the same two objects, and on AIP we can answer *which tools* only by being wrong about
