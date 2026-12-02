@@ -122,6 +122,9 @@ def problems(doc=None):
             if q and (q[-1] not in ".?!" or q[0].islower()):
                 out.append("%s: calls its quote a sentence, but it does not end at a stop after a "
                            "capital" % who)
+            if q and r.get("quote_sentence_start") is not True:
+                out.append("%s: calls its quote a sentence, but the page opens it after something other "
+                           "than a stop - see quote_opens_after" % who)
         if r.get("quote") and not str(r.get("quote_opens_after") or "").strip():
             out.append("%s: does not record what the page prints immediately before its quote, so "
                        "whether the quote opens a sentence cannot be checked" % who)
@@ -402,6 +405,9 @@ def selftest():
     hidden_open = json.loads(json.dumps(doc))
     hidden_open["rows"][0]["quote_opens_after"] = ""
     c["a_row_that_hides_what_precedes_its_quote_is_caught"] = bool(problems(hidden_open))
+    mid_para = json.loads(json.dumps(doc))
+    mid_para["rows"][0]["quote_sentence_start"] = False
+    c["a_sentence_quote_that_opens_mid_paragraph_is_caught"] = bool(problems(mid_para))
     alien = json.loads(json.dumps(doc))
     alien["rows"][0]["maps"] = {"authority_shifts": "Partial"}
     c["a_finding_that_does_not_exist_is_caught"] = bool(problems(alien))
