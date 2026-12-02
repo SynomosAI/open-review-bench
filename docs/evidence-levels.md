@@ -39,9 +39,11 @@ important number on this page.
 
 ## What a receipt looks like
 
-A receipt is one line in `claims/outside_receipts.jsonl`, and it carries eight fields. They are
-the same fields an evaluator would have to disclose for a review to be readable as independent,
-so the shape is fixed here rather than invented per filing:
+A receipt is one line in `claims/outside_receipts.jsonl`. Eight fields are the ones an evaluator
+would have to disclose for a review to be readable as independent, so their shape is fixed here
+rather than invented per filing. A ninth, `identity`, was added on 2026-12-03 because
+`gaming/vectors.json` g7 named this hole in our own words: a `reviewer` string is a name the filer
+chose for themselves, and nothing stopped anyone from typing someone else's into the file.
 
 | field | what it must say |
 |---|---|
@@ -53,9 +55,14 @@ so the shape is fixed here rather than invented per filing:
 | `evidence_source` | how they got it: own run, copy, report |
 | `review_status` | complete, partial, withdrawn |
 | `independence` | `independent`, or one of the honest weaker values: `self-review`, `second-run-by-us`, `maintainer` |
+| `identity` | `{"basis": …, "pointer": …}` — one of `public-key` (a key fingerprint), `organization-domain` (a domain), `persistent-id` (an ORCID or DOI), `signed-artifact` (an `https://` page they signed). `username-only` is refused by name |
 
-The last field is the one that decides whether the receipt moves a claim to E3. A receipt that
-declares itself `self-review`, `second-run-by-us`, or `maintainer` is still a receipt — it is
+`receive/identity.py` decides whether the `identity` block is checkable — shape only. It cannot
+prove the reviewer is that person, and a receipt that passes it is recorded as *checkable*, never as
+*checked by us*.
+
+The `independence` field is the one that decides whether the receipt moves a claim to E3. A receipt
+that declares itself `self-review`, `second-run-by-us`, or `maintainer` is still a receipt — it is
 simply not evidence of independence, and the checker counts it accordingly. A receipt with a
 missing or blank `coi` is refused outright, because an omission and a "none" are not the same
 statement and a reader cannot tell them apart afterwards.
