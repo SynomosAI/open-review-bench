@@ -850,3 +850,28 @@ would have caught only because I changed the sentence first. Anchoring is a floo
 
 Also confirmed this round, after the machine came back: run #895 `c128dc0`, 51 steps, no failing step -
 that is the run day 42 could not read, so day 42's freeze is now closed rather than merely pushed.
+
+## day 44 - from one word to eighty characters
+
+Day 43's anchor was a single word, which proves almost nothing: `attenu-guard` appears in the WIMSE
+appendix whether the vectors are in the appendix or merely accompany it. So every row now also carries
+`quote`: an 80-character run of the cited page's own text, and `--probe` re-fetches the page, strips the
+tags, decodes the entities, collapses the whitespace and requires the run to be there verbatim.
+
+Eleven runs, all found, among them:
+
+- WIMSE: `permissively licensed reference implementation (the "attenu-guard" library) and a set of
+  offline-verification test vectors (chains that MUST verify and ...` - the sentence that says the
+  vectors accompany the draft, which is what the row now says;
+- AAT: `AATs use typed constraints with structural subsumption, a bound on delegation depth, and
+  holder-bound proof of possession at each invocation.`;
+- RFC 9396: a table-of-contents run naming `authorization_details` - a weak quote, kept because it is
+  what the page actually contains, not because it reads well.
+
+Two limits, both visible rather than smoothed over: the runs are **text runs, not sentences** - several
+begin mid-word, because that is where the anchor happened to fall; and one run being on the page still
+does not prove the *rest* of the row. It is a floor under the sentence, not a reading of it.
+
+What would have caught day 42's error automatically: a row claiming vectors *inside* Appendix B has no
+run of Appendix B text saying so - it could only quote "a set of ... test vectors ... accompany this
+draft", which contradicts the claim. The gate cannot see the contradiction; a reader can.
