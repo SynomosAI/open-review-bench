@@ -30,6 +30,11 @@ If either command fails, file the same receipt with `"review_status": "failed"` 
 **A failing receipt is worth as much to this repository as a passing one**, because both of them
 are evidence and neither is a guess.
 
+The line goes in through `receive/ingest.py --add`, which runs the same validator this
+repository uses to decide evidence levels. It refuses a receipt with a blank field, an independence
+word we do not use, or a reviewer account that maintains this repository - including ours. It
+cannot tell whether you are who you say you are, and says so when it prints.
+
 ## What this does and does not mean
 
 - It moves R7 from `UNVERIFIED` to `VERIFIED` in `requirements/requirements.json`, which is the
