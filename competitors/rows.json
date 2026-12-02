@@ -45,7 +45,8 @@
    "quote_alternative_defect": {
     "code": "missing_anchor",
     "token": ""
-   }
+   },
+   "unsupported_aspect": "no_execution"
   },
   {
    "id": "aat",
@@ -79,7 +80,8 @@
    "quote_alternative_defect": {
     "code": "other_system",
     "token": "Biscuit"
-   }
+   },
+   "unsupported_aspect": "no_parser"
   },
   {
    "id": "wimse_chain",
@@ -110,7 +112,8 @@
    "quote_alternative_defect": {
     "code": "no_consequence",
     "token": "attenuation"
-   }
+   },
+   "unsupported_aspect": "no_verifier"
   },
   {
    "id": "rfc9396",
@@ -143,7 +146,8 @@
    "quote_alternative_defect": {
     "code": "different_subject",
     "token": "enriches"
-   }
+   },
+   "unsupported_aspect": "no_parser"
   },
   {
    "id": "aivs",
@@ -174,7 +178,8 @@
    "quote_alternative_defect": {
     "code": "different_subject",
     "token": "key authenticity"
-   }
+   },
+   "unsupported_aspect": "no_mapping"
   },
   {
    "id": "scorecard",
@@ -205,7 +210,8 @@
    "quote_alternative_defect": {
     "code": "missing_anchor",
     "token": ""
-   }
+   },
+   "unsupported_aspect": "no_weights"
   },
   {
    "id": "slsa",
@@ -236,7 +242,8 @@
    "quote_alternative_defect": {
     "code": "missing_anchor",
     "token": ""
-   }
+   },
+   "unsupported_aspect": "no_provenance"
   },
   {
    "id": "biscuit",
@@ -270,7 +277,8 @@
    "quote_alternative_defect": {
     "code": "no_consequence",
     "token": "attenuate"
-   }
+   },
+   "unsupported_aspect": "no_implementation"
   },
   {
    "id": "openfga",
@@ -301,7 +309,8 @@
    "quote_alternative_defect": {
     "code": "page_chrome",
     "token": ""
-   }
+   },
+   "unsupported_aspect": "no_runtime"
   },
   {
    "id": "spire",
@@ -332,7 +341,8 @@
    "quote_alternative_defect": {
     "code": "different_subject",
     "token": "framework"
-   }
+   },
+   "unsupported_aspect": "no_deployment"
   },
   {
    "id": "macaroons",
@@ -365,7 +375,8 @@
    "quote_alternative_defect": {
     "code": "comparative",
     "token": ""
-   }
+   },
+   "unsupported_aspect": "no_analysis"
   }
  ]
 }
