@@ -288,3 +288,35 @@ scope with reasons, 8 governed; 22/22 stations, 0 broken, 16 facts agree.
 
 Still not true, unchanged: no submission, no reply, no external receipt, ledger still 0 bytes, and
 this probe judges nobody's specification - it only says what our reader can and cannot do with it.
+
+## day 25 - the first place where being strict is wrong
+
+Day 24 left one item: does AIP's example go through the reader the way AAT's did. It does not, and the
+answer is worse for us than "unreadable".
+
+The sample is a two-link chain built to AIP-02 section 3.1's field list, not copied from an example in
+the draft: L0 permits `tool:*` and `budget_ceiling` 500 cents, L1 narrows to `tool:search` and 200.
+Section 3.4 says an ancestor wildcard permits a narrower literal, so that hop narrows, and their V4
+walk should pass it. Ours does not:
+
+- our loader refuses the links outright - `a hop has no id`. AIP defines no hop identifier; it
+  establishes order by signature chaining and by `issuer(Li) == delegate(L(i-1))`.
+- after adding only the four fields our dialect demands and nothing else, our checker returns
+  `scope_widens` on that hop. That is a false finding, produced by our reader, on a chain their rules
+  call correct: our comparison is literal set membership and has no wildcard rule, so `tool:search`
+  under `tool:*` looks like an addition.
+- the budget pair is never compared. Their ceiling is an integer number of cents, currency agreed out
+  of band; our checker demands a currency string first. Rather than invent a currency, the probe
+  reports that no comparison was made.
+
+Eighteen self-tests now, seven of them about AIP, one of which exists to assert that we call the
+finding our own false positive rather than a defect in their draft. `docs/orgs.md` was edited again,
+for the same reason as yesterday: the AIP row said our seven are a weak subset of section 3.4, and the
+truer sentence is that our reader is wrong about one narrowing their rules allow.
+
+Numbers unchanged from day 24: 63 pages, 50 urls, 53 commands, 48 scripts, 22/22 stations, 0 broken,
+16 facts agree.
+
+Still not true: no submission, no reply, no external receipt; and this probe still judges nobody's
+specification - it only reports what our own reader does with two of their objects, one of which it
+gets wrong.
