@@ -23,6 +23,15 @@ Two input dialects:
                  `budget` is a {currency, ceiling} pair; the ceiling is compared hop over hop when both hops
 state the same currency, and reported as not comparable otherwise.
 
+Scope comparison, when an entry ends in `*`:
+
+  A trailing `*` is a prefix wildcard, because that is how AIP §3.4 writes narrowing
+  (`tool:*` permits `tool:search`). It was added on 2026-12-03, after the AIP probe
+  showed us returning `scope_widens` on a hop their clause list calls lawful - a false
+  finding of ours, now covered by four self-checks (wildcard parent, narrower wildcard
+  child, wider wildcard child, crossing case and crossing kind). A `*` inside an entry is
+  a character, not a wildcard: no specification we have read gives it meaning.
+
 Exit code is about the chain, not about the tool: 0 = no finding, 2 = at least one finding,
 3 = the file could not be read as a chain (so nothing was decided).
 
@@ -213,6 +222,47 @@ def clean_scope(v):
     return [str(x).strip() for x in v if str(x).strip()]
 
 
+def entry_covers(parent, child):
+    """Does one scope entry cover another?
+
+    A trailing `*` is a prefix wildcard, which is how AIP §3.4 writes narrowing:
+    `tool:*` permits `tool:search`, and it also permits the narrower `tool:se*`.
+    Without this, a lawful narrowing under a wildcard reads as widening - which
+    is the false finding we produced on the AIP chain on 2026-12-02 and fixed on
+    2026-12-03 after reading their clause list again.
+
+    Case stays significant: `read` does not cover `READ`. Nothing else is a
+    wildcard - a bare `*` is a wildcard that covers everything, and a `*` in the
+    middle of an entry is just a character, because we have not seen a
+    specification that gives it meaning and we will not guess at one.
+    """
+    if parent == child:
+        return True
+    if not parent.endswith("*"):
+        return False
+    prefix = parent[:-1]
+    if prefix == "":
+        return True
+    if not child.startswith(prefix):
+        return False
+    if child.endswith("*") and len(child) < len(parent):
+        # the child is broader than the parent's prefix allows
+        return False
+    return True
+
+
+def covered_scope(prev_entries, cur_entries):
+    """Return the child entries no parent entry covers. Empty means it narrows."""
+    return [c for c in cur_entries if not any(entry_covers(p, c) for p in prev_entries)]
+
+
+def wildcard_scope_entries(chains):
+    """Entries that end in `*`, so the reader can see how much of a scope is
+    being compared by prefix rather than by equality."""
+    return sum(len([x for x in clean_scope(h["scope"]) if x.endswith("*")])
+               for c in chains for h in c["hops"])
+
+
 def empty_scope_entries(chains):
     return sum(len([x for x in h["scope"] if not str(x).strip()]) for c in chains for h in c["hops"])
 
@@ -269,8 +319,8 @@ def check_chain(chain):
         if i > 0:
             if str(h.get("follows") or "").strip() != prev_hid:
                 out.append((hid, "order_undeclared"))
-            cur, pre = set(clean_scope(h["scope"])) - {""}, set(prev_scope)
-            if not cur <= pre:
+            cur, pre = clean_scope(h["scope"]), prev_scope or []
+            if covered_scope(pre, cur):
                 out.append((hid, "scope_widens"))
             if prev_expires is not None:
                 cur_exp = h.get("expires")
@@ -481,6 +531,23 @@ def selftest():
         "tool:read", "tool:settle", "domain:claims", "domain:payment"]
     checks["aip_wildcard_domain_under_concrete_parent_is_widening"] = (
         "scope_widens" in [f for _, f in check_chain([c for c in aip if c["id"] == "aip-domain-wildcard"][0])])
+    checks["wildcard_parent_covers_a_concrete_child"] = entry_covers("tool:*", "tool:search")
+    checks["wildcard_parent_covers_a_narrower_wildcard"] = entry_covers("tool:*", "tool:se*")
+    checks["wildcard_child_under_concrete_parent_is_not_covered"] = not entry_covers("tool:search", "tool:*")
+    checks["wildcard_does_not_cross_case"] = not entry_covers("tool:*", "TOOL:search")
+    checks["wildcard_does_not_cross_kind"] = not entry_covers("tool:*", "domain:search")
+    checks["mid_entry_asterisk_is_a_character_not_a_wildcard"] = (
+        not entry_covers("tool:se*", "tool:*") and entry_covers("tool:se*", "tool:search"))
+    wc = [{"id": "wc", "hops": [
+        {"id": "h1", "delegator": "org:a", "delegate": "agent:b",
+         "scope": ["tool:*"], "authority": "urn:example:p"},
+        {"id": "h2", "delegator": "agent:b", "delegate": "agent:c",
+         "scope": ["tool:search", "tool:se*"], "authority": "h1", "follows": "h1"}]}]
+    checks["a_lawful_narrowing_under_a_wildcard_is_no_longer_widening"] = check_chain(wc[0]) == []
+    ww = copy.deepcopy(wc); ww[0]["hops"][1]["scope"] = ["tool:search", "domain:new"]
+    checks["a_genuinely_uncovered_entry_is_still_widening"] = (
+        "scope_widens" in [f for _, f in check_chain(ww[0])])
+    checks["wildcard_entries_are_counted_for_disclosure"] = wildcard_scope_entries(wc) == 2
     checks["aip_budget_is_counted"] = notes["budget_declared_on"] >= 2
     checks["aip_budget_is_checked"] = notes["budget_checked"] is True
     checks["aip_budget_widening_is_caught"] = (
