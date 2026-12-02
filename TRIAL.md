@@ -1252,3 +1252,29 @@ What is still true and worth printing: seven rows still quote a sentence that ne
 their gap is about, and "mentions the word" is still not "is about the same thing". AAT's sentence
 mentions a parser without showing the subsumption relation; WIMSE's mentions a verifier without the
 narrowing algorithm; AIVS's mentions a field without the mapping we admit lacking.
+
+## day 59 (continued 2) - seven of eleven
+
+Scorecard now quotes "The risk level adds a weighting to the score, and this weighting is compiled into a
+single, aggregate score", the sentence that says a weight exists. Passed over: the general statement of
+what the checks do.
+
+SPIRE moves to its server-configuration page and quotes "SPIRE supports configuring federation
+relationships in the SPIRE Server configuration file (static relationships) and through the Trust Domain
+API (dynamic relationships)." The first sentence I tried, "SPIRE Server can be configured to federate
+...", failed the sentence-start rule - the page prints it after a section heading ("federation
+configuration"), not after a stop - so it was dropped for the one on the same page that does open after
+a stop. That is the rule doing its work on my own choice, not on someone else's.
+
+Biscuit quotes "Since a Biscuit implementation at version N can receive a valid token generated at
+version N-1, new implementations must be able to recognize older formats." Passed over: the refusal rule
+for a newer block format.
+
+Mentions: 4 of 11 -> 7 of 11. Four rows remain: AIP (execution), RFC 9396 (parser), OpenFGA (runtime),
+Macaroons (analysis). For OpenFGA the page's "runtime" appears only in navigation ("Runtime Issues"), and
+I am not going to pass a menu item off as a sentence; for Macaroons the paper page's "analysis" appears in
+section headings. Those two may need a different page rather than a different sentence.
+
+Still not supportable: a word in a sentence is not the same as the sentence being about the thing. SPIRE's
+sentence names the configuration file, not a running server; Scorecard's names a weighting, not its
+values.
