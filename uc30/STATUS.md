@@ -6,21 +6,21 @@ Written 2026-12-02. Every number below is reproducible with the commands in the 
 
 | metric | value |
 |---|---|
-| fixtures | 64 (52 original, expectations unchanged, + 12 new) |
+| fixtures | 66 (52 original, expectations unchanged, + 14 new) |
 | fields per record | 20 |
-| report slots | 64 × 20 = 1280 |
-| verdicts | PASS 31 · FAIL 22 · NOT EVALUABLE 11 |
+| report slots | 66 × 20 = 1320 |
+| verdicts | PASS 32 · FAIL 22 · NOT EVALUABLE 12 |
 | field-level | fail 24 · ne 13 · na 217 · ok 1026 |
 | reason codes exercised | 18 |
-| `--metric` | decided 53 · cannot determine 11 (equals PASS+FAIL / NOT EVALUABLE) |
-| digest_stable | `21a54ce488958dfdbe47f0e1d4c6dddb4d0080879e8592691ac0414f5cf856a4` |
+| `--metric` | decided 54 · cannot determine 12 (equals PASS+FAIL / NOT EVALUABLE) |
+| digest_stable | `c86a33859996833d83d141052b0455467d55742d05176ac21a5bbe29ed1cd380` |
 | contract battery | 28 / 28 refused · 4 / 4 legal kept · 2 open by design |
-| mutation score | 88.0 % (22 killed / 25 valid; 2 invalid, 3 equivalent) |
+| mutation score | 92.6 % (25 killed / 27 valid; 2 invalid, 2 equivalent) |
 | field coverage | 20 / 20 fields carry at least one non-N/A finding |
 | reason codes | 38 defined, 38 reachable by a fixture or battery case |
 | batch chaining | RFC 9162 consistency proof verified when `batch.prev` is present; 780 (m, n) pairs generated and verified |
 | outsider packet | `tools/outward_packet.py` builds one zip; `tools/verify_packet.py` recomputes its manifest root and runs six checks, printing a receipt a stranger can send back. No outsider has run it yet. |
-| metamorphic | 6 relations over 64 fixtures (key order, unknown field, id spelling, uniform time shift, UTC notation, ordering): 0 violations |
+| metamorphic | 6 relations over 66 fixtures (key order, unknown field, id spelling, uniform time shift, UTC notation, ordering): 0 violations |
 | signed tree head | a `batch.prev.sth` is verified against a key the run is told to trust (`--sth-key`), and the head must name the key it came from (RFC 6962 3.2 key id); `tools/sth_sign.py` signs one over the RFC 6962 3.5 structure |
 | receipt signature | sign/verify mechanism tested 5/5; published receipt unsigned |
 
@@ -44,7 +44,7 @@ Being explicit about this is the point. A repository that prints "16/16" without
 | Sigstore bundle | everything needed to verify travels with the artefact | fixtures self-contained; one JSON per record | no identity binding, no bundle format |
 | SLSA / in-toto | verify signature and subject digest before predicate | digest binding and subject checks | no signature layer to verify |
 | JSON Schema 2020-12 | `format-assertion` actually asserts dates | dates parsed to UTC in code; schema shipped for authors | schema not used as the gate (deliberate: keeps granular codes) |
-| mutation testing | MSI ≥ 80 % on decision code, equivalents analysed | 88.0 %, three equivalents written up | only relational operators; no statement/logical mutants |
+| mutation testing | MSI ≥ 80 % on decision code, equivalents analysed | 92.6 %, two equivalents written up, and two dark branches closed by new fixtures | only relational operators; no statement/logical mutants |
 | ReviewBench-style blind review | 200+ cases labelled by people who did not write them | 0 such cases | the single largest gap, and not one a script can close |
 | held-out twin set | a second suite the author never sees | none | would need an outside custodian |
 
@@ -54,7 +54,7 @@ Being explicit about this is the point. A repository that prints "16/16" without
 2. **Anchor.** Publish `digest_stable` somewhere the record cannot rewrite, or get a timestamp proof; then C09/C11 stop being open by design.
 3. **Key distribution.** A signed tree head can now be verified, but the key that makes it trustworthy is supplied by whoever runs the check. Nothing here says which key a FG-TIDA reader should hold, and the CLI will not fetch one.
 4. **Signature verification.** The checker judges records; it does not verify who signed them. A record that asserts a signature is currently neither checked nor refused — worth a field.
-5. **Real, de-identified records.** All 64 fixtures are synthetic. A single real record (de-identified, with consent) would test the taxonomy far harder than twelve invented edge cases.
+5. **Real, de-identified records.** All 66 fixtures are synthetic. A single real record (de-identified, with consent) would test the taxonomy far harder than twelve invented edge cases.
 
 ## Reproduce
 
@@ -68,7 +68,7 @@ python tools/contract_battery.py
 python tools/mutation_score.py
 ```
 
-Expected: `64/64 as expected`, 1280 slots, decided 53 / cannot determine 11, digest `21a54ce4…856a4`, `26/26`, `88.0 %`, `36/36`, `5/5`.
+Expected: `66/66 as expected`, 1320 slots, decided 54 / cannot determine 12, digest `c86a3385…d380`, `28/28` refusals with `4/4` legal and 2 open, `92.6 %`, `38/38` codes, `6/6` signed-head checks.
 
 ## Not done here, and why
 

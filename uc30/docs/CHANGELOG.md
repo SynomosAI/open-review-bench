@@ -6,21 +6,21 @@ Scope: `check_uc30.py` and the fixture set. The v1.0 numbers are kept so anyone 
 
 | | v1.0 | v1.1 |
 |---|---|---|
-| fixtures | 52 | 64 |
+| fixtures | 52 | 66 |
 | fields per record | 19 | 20 |
-| report slots | 988 | 1280 |
-| PASS / FAIL / NOT EVALUABLE | 26 / 19 / 7 | 31 / 22 / 11 |
+| report slots | 988 | 1320 |
+| PASS / FAIL / NOT EVALUABLE | 26 / 19 / 7 | 32 / 22 / 12 |
 | field-level fail | 21 | 24 |
 | field-level ne | 7 | 13 |
 | field-level na | — | 217 |
 | distinct reason codes | 16 | 18 |
 | `--metric` decided | 52 (wrong) | 53 |
-| `--metric` cannot determine | 0 (wrong) | 11 |
+| `--metric` cannot determine | 0 (wrong) | 12 |
 | contract battery refusals | 0 / 9 | 28 / 28 |
-| mutation score | not measured | 88.0 % (22/25) |
-| digest_stable | `30e36d64…68d1f` | `21a54ce4…856a4` |
+| mutation score | not measured | 92.6 % (25/27) |
+| digest_stable | `30e36d64…68d1f` | `c86a3385…d380` |
 
-The PASS count went up (26 → 31) even though the checker got stricter: the new fixtures include three positive controls (a legal `+08:00` timestamp, an 8-character claim, a single-leaf batch) plus the reasoning fixes below. The 19 v1.0 fail records stayed fail; no expected value was rewritten to make the new checker look good — the 52 original expectations were held fixed through every step of the rewrite, and only new fixtures carry new rows.
+The PASS count went up (26 → 32) even though the checker got stricter: the new fixtures include four positive controls (a legal `+08:00` timestamp, an 8-character claim, a single-leaf batch, a batch that proves it extends an earlier tree head) plus the reasoning fixes below. The 19 v1.0 fail records stayed fail; no expected value was rewritten to make the new checker look good — the 52 original expectations were held fixed through every step of the rewrite, and only new fixtures carry new rows.
 
 ## Fixed (P0) — decisions that were wrong, not just untested
 
@@ -42,10 +42,10 @@ The PASS count went up (26 → 31) even though the checker got stricter: the new
 - Versioning: `VERSION` and `SEMANTICS` inside the checker, echoed in the report and the receipt.
 - `--receipt`: a machine-readable summary of a run, explicitly `signed: false`. See `docs/RECEIPT.md`.
 - `tools/contract_battery.py` — 20 records in three buckets (must refuse / must keep / unverifiable without an anchor), 16/16 refusals, 2/2 legal records kept.
-- `tools/mutation_score.py` — relational-operator mutation of the decision functions only, 88.0 % MSI.
+- `tools/mutation_score.py` — relational-operator mutation of the decision functions only, 92.6 % MSI.
 - `batch.prev` — an RFC 9162 consistency proof, verified when a batch claims to extend the one before it; `tools/consistency_selfcheck.py` generates and verifies 780 `(m, n)` pairs and breaks five of them on purpose.
 - `batch.prev.sth` — a signed tree head, signed over the RFC 6962 3.5 structure and verified against `--sth-key`, so the old root stops being something the record declares about itself; `tools/sth_sign.py --selfcheck` is 6/6.
-- `tools/metamorphic.py` — six relations applied to all 64 fixtures (key order, an unknown publisher field, consistent id renaming with the root re-frozen, every timestamp moved a day, the same instants written at +00:00, claims and evidence reordered): 0 violations. The first run of the id relation failed on 42 fixtures — correctly, because the batch root binds item ids; the relation was fixed to re-freeze what binds them, which is the honest form of the test.
+- `tools/metamorphic.py` — six relations applied to all 66 fixtures (key order, an unknown publisher field, consistent id renaming with the root re-frozen, every timestamp moved a day, the same instants written at +00:00, claims and evidence reordered): 0 violations. The first run of the id relation failed on 42 fixtures — correctly, because the batch root binds item ids; the relation was fixed to re-freeze what binds them, which is the honest form of the test.
 - `tools/outward_packet.py` / `tools/verify_packet.py` — one zip with the judge, fixtures and tools plus a Merkle manifest; `verify_packet.py` recomputes the root and runs six checks, emitting a canonical receipt. The root proves intact transport, not authorship; no outsider has run it yet, and that is what it would take to move L1 evidence to L2.
 - contract battery grown to 34 records: 28/28 refused, 4/4 legal kept, 2 open. A head must also name its signer: `key_id` is SHA-256 over the DER SPKI (RFC 6962 3.2), so a head cannot be re-attributed to a different key.
 - 12 new fixtures, each with a written `why`: grantee not enrolled, scope absent, authority ref mismatch, unregistered stage, truly expired `+08:00` grant, legal `+08:00` production time, stage type mismatch, expiry == commit, claim exactly 8 characters, single-leaf batch, four-leaf batch with proofs for every leaf, produced exactly at commit.

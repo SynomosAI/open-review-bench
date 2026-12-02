@@ -1,7 +1,7 @@
 {
- "note": "Every script in the tree is either governed by a requirement row or declared out of scope here with a category and a sentence saying why. The ratio is the honest number: 17 of 61 scripts have a requirement behind them. Declaring the rest out of scope is not coverage; it is the absence of coverage made visible.",
+ "note": "Every script in the tree is either governed by a requirement row or declared out of scope here with a category and a sentence saying why. The ratio is the honest number: 17 of 75 scripts have a requirement behind them. Declaring the rest out of scope is not coverage; it is the absence of coverage made visible.",
  "checked_on": "2026-12-03",
- "scripts_counted": 61,
+ "scripts_counted": 75,
  "governed_by_a_requirement": [
   "claims/evidence_levels.py",
   "competitors/check.py",
@@ -273,6 +273,90 @@
    "category": "gate",
    "what": "UC30 checker: decide field by field, then aggregate to PASS / FAIL / NOT EVALUABLE, with a reason code.",
    "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
+  },
+  {
+   "path": "uc30/tools/add_boundary.py",
+   "category": "instrument",
+   "what": "Adds boundary fixtures (first version).",
+   "why_out_of_scope": "one-off fixture authoring script; it edits test data, it promises nothing"
+  },
+  {
+   "path": "uc30/tools/add_boundary2.py",
+   "category": "instrument",
+   "what": "Adds boundary fixtures (second version).",
+   "why_out_of_scope": "one-off fixture authoring script; it edits test data, it promises nothing"
+  },
+  {
+   "path": "uc30/tools/code_coverage.py",
+   "category": "instrument",
+   "what": "Reason-code reachability: which declared codes can actually be produced by a fixture.",
+   "why_out_of_scope": "an instrument for the uc30 checker; a dead code is a defect in the checker, not a promise to a reader"
+  },
+  {
+   "path": "uc30/tools/consistency_selfcheck.py",
+   "category": "instrument",
+   "what": "RFC 9162 consistency proofs replayed over 780 (m, n) pairs and six negative controls.",
+   "why_out_of_scope": "an instrument for the uc30 checker; the tree head it exercises belongs to a record, not to this repository"
+  },
+  {
+   "path": "uc30/tools/contract_battery.py",
+   "category": "instrument",
+   "what": "Contract battery: 28 adversarial records that must be refused, 4 legal ones that must be kept, 2 left open on purpose.",
+   "why_out_of_scope": "an instrument for the uc30 checker; it measures what the checker refuses, it does not itself promise a deliverable"
+  },
+  {
+   "path": "uc30/tools/fix_expect.py",
+   "category": "instrument",
+   "what": "Retired: rewrote EXPECTED expectations. Kept as a tombstone, not run by CI.",
+   "why_out_of_scope": "retired process script, preserved instead of rewritten after publication; it is not part of any gate"
+  },
+  {
+   "path": "uc30/tools/metamorphic.py",
+   "category": "instrument",
+   "what": "Six metamorphic relations over the fixtures: key order, unknown fields, id renaming, time shifts, offsets, reordering.",
+   "why_out_of_scope": "an instrument for the uc30 checker; it asserts invariance, it does not guarantee an outcome"
+  },
+  {
+   "path": "uc30/tools/mutation_score.py",
+   "category": "instrument",
+   "what": "Mutation score over the decision code, with a floor the build enforces.",
+   "why_out_of_scope": "an instrument for the uc30 checker; it grades the grader, it is not a deliverable in its own right"
+  },
+  {
+   "path": "uc30/tools/outward_packet.py",
+   "category": "instrument",
+   "what": "Outward review packet builder: files, per-file sha256, and a Merkle root over path:digest.",
+   "why_out_of_scope": "a packaging instrument; the root covers the bytes of the zip it produces, and the packet is the unit"
+  },
+  {
+   "path": "uc30/tools/patch_cb.py",
+   "category": "instrument",
+   "what": "Retired: patched contract battery rows. Kept as a tombstone, not run by CI.",
+   "why_out_of_scope": "retired process script, preserved instead of rewritten after publication; it is not part of any gate"
+  },
+  {
+   "path": "uc30/tools/prep_fixtures.py",
+   "category": "instrument",
+   "what": "Fixture preparation helper used while the fixture set was rebuilt.",
+   "why_out_of_scope": "one-off preparation script; kept so the rebuild can be repeated, it gates nothing"
+  },
+  {
+   "path": "uc30/tools/receipt_selfcheck.py",
+   "category": "instrument",
+   "what": "Receipt self-check: the unsigned receipt carries its own warning and the signed path is exercised.",
+   "why_out_of_scope": "an instrument for the uc30 checker; the receipt is a record of a run, not a commitment of the repository"
+  },
+  {
+   "path": "uc30/tools/sth_sign.py",
+   "category": "instrument",
+   "what": "Signed tree head helper and its self-check (RFC 6962 binary structure, key id, signature).",
+   "why_out_of_scope": "a signing helper used by the checker's own tests; it holds no key of its own and makes no promise"
+  },
+  {
+   "path": "uc30/tools/verify_packet.py",
+   "category": "instrument",
+   "what": "Outward packet verifier: recomputes the root and runs six checks, printing a canonical receipt.",
+   "why_out_of_scope": "a verification instrument for the packet; it promises nothing about the checker's judgements"
   },
   {
    "path": "voice.py",

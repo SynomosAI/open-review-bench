@@ -58,7 +58,18 @@ def main():
     ok = C.verify_consistency(9, 8, C._root(hs), C._root(hs), [])
     print('m > n is refused:                    %s' % ('ok' if not ok else 'FAILED'))
     assert not ok
-    print('6/6 consistency checks')
+    # 7. the boundaries of the inclusion verifier: an empty tree, an index at size, a negative index
+    leaf = C.leaf_hash('d0', '0' * 64)
+    one = C._root([leaf])
+    assert C.verify_proof(0, 1, leaf, [], one)
+    print('single-leaf tree accepted:           %s' % 'ok')
+    assert not C.verify_proof(0, 0, leaf, [], one)
+    print('an empty tree is refused:            %s' % 'ok')
+    assert not C.verify_proof(1, 1, leaf, [], one)
+    print('an index at size is refused:         %s' % 'ok')
+    assert not C.verify_proof(-1, 1, leaf, [], one)
+    print('a negative index is refused:         %s' % 'ok')
+    print('6 consistency checks + 4 boundaries')
     return 0
 
 

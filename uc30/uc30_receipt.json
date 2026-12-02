@@ -1,12 +1,12 @@
 {
  "receipt_version": "1.1.0",
  "semantics": "uc30-record/1.1",
- "issued_at": "2026-12-02T19:01:07Z",
+ "issued_at": "2026-12-02T22:28:48Z",
  "subject": {
   "kind": "fixture-suite",
-  "count": 64
+  "count": 66
  },
- "verdicts_digest": "21a54ce488958dfdbe47f0e1d4c6dddb4d0080879e8592691ac0414f5cf856a4",
+ "verdicts_digest": "c86a33859996833d83d141052b0455467d55742d05176ac21a5bbe29ed1cd380",
  "signed": false,
  "signature": null,
  "note": "UNSIGNED. This is a statement about a computation, not a record. A relying party must not read it as an attestation; adding a signature and a transparency-log receipt is a separate step (see docs/RECEIPT.md)."

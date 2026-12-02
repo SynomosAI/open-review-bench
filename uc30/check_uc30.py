@@ -610,7 +610,42 @@ def self_test():
         if not same:
             print('   %-40s expected %s/%s, got %s/%s' % (row['case'], row['verdict'], row['reason'], v, r))
     print('self-test %d/%d as expected' % (ok, len(exp)))
-    return 0 if ok == len(exp) else 1
+    b = boundaries()
+    print('boundaries %d/%d held' % (b[0], b[1]))
+    return 0 if (ok == len(exp) and b[0] == b[1]) else 1
+
+
+def boundaries():
+    """The edges of the two proof verifiers, called directly.
+
+    A record-level fixture can reach most of a proof check but not its degenerate cases:
+    an empty tree, an index equal to the size, a negative index, m == n, m > n. Those are
+    exactly where a verifier written on autopilot says yes. They are checked here, on the
+    functions, because a fixture has to carry a batch to say anything at all.
+    """
+    hs = [leaf_hash('d%d' % i, '%064x' % i) for i in range(8)]
+    leaf = hs[0]
+    one = _root([leaf])
+    cases = [
+        ('a single-leaf tree verifies', verify_proof(0, 1, leaf, [], one), True),
+        ('an empty tree is refused', verify_proof(0, 0, leaf, [], one), False),
+        ('an index at the size is refused', verify_proof(1, 1, leaf, [], one), False),
+        ('a negative index is refused', verify_proof(-1, 1, leaf, [], one), False),
+        ('the trivial extension is accepted',
+         verify_consistency(8, 8, _root(hs), _root(hs), []), True),
+        ('m > n is refused', verify_consistency(9, 8, _root(hs), _root(hs), []), False),
+        ('an empty consistency proof is refused',
+         verify_consistency(4, 8, _root(hs[:4]), _root(hs), []), False),
+        ('a proof from a shifted tree is refused',
+         verify_consistency(4, 8, _root(hs[:4]), _root(hs[1:]), _consistency(4, hs)), False),
+    ]
+    good = 0
+    for name, got, want in cases:
+        if got == want:
+            good += 1
+        else:
+            print('   boundary %-38s expected %s, got %s' % (name, want, got))
+    return good, len(cases)
 
 
 def metric():

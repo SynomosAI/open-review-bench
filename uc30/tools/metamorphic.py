@@ -90,6 +90,11 @@ def r_rename_ids(doc):
         m = int(prev['size'])
         prev['root'] = 'sha256:' + C._root(hs[:m])
         prev['proof'] = C._consistency(m, hs)
+        sth = prev.get('sth')
+        if isinstance(sth, dict) and sth.get('root'):
+            # the signed head names the same past tree, so it moves with the ids too;
+            # the signature over it is not re-created here, and no relation depends on one
+            sth['root'] = prev['root']
     return doc
 
 

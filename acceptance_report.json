@@ -1,5 +1,5 @@
 {
- "at": "2026-12-03T05:31:54+0800",
+ "at": "2026-12-03T06:28:30+0800",
  "stations": [
   {
    "station": "environment",
@@ -120,9 +120,9 @@
   {
    "station": "uc30 fixtures",
    "ok": true,
-   "detail": "64 fixtures (64 expected rows, 64 report rows), digest_stable 21a54ce488958dfd",
+   "detail": "66 fixtures (66 expected rows, 66 report rows), digest_stable c86a33859996833d",
    "extra": {
-    "digest": "21a54ce488958dfdbe47f0e1d4c6dddb4d0080879e8592691ac0414f5cf856a4"
+    "digest": "c86a33859996833d83d141052b0455467d55742d05176ac21a5bbe29ed1cd380"
    }
   },
   {

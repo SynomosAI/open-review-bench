@@ -1,4 +1,4 @@
-# Acceptance run 2026-12-03T05:31:54+0800
+# Acceptance run 2026-12-03T06:28:30+0800
 
 | # | station | result | detail |
 |---|---|---|---|
@@ -11,7 +11,7 @@
 | 7 | dossier rebuild + tamper refusal | PASS | core+ops rebuilt twice, byte-identical; tampered record refused |
 | 8 | signing self-test | PASS | 4 checks incl. refusal path |
 | 9 | records chain | PASS | 6 records, genesis + 5 chained |
-| 10 | uc30 fixtures | PASS | 64 fixtures (64 expected rows, 64 report rows), digest_stable 21a54ce488958dfd |
+| 10 | uc30 fixtures | PASS | 66 fixtures (66 expected rows, 66 report rows), digest_stable c86a33859996833d |
 | 11 | plan import | PASS | import self-test 7 checks |
 | 12 | card twins | PASS | 19/19 cards survived a lookalike |
 | 13 | interop table | PASS | 12 rows: 3 covered, 6 analogous, 3 absent -> interop-report.md |

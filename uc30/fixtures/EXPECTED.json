@@ -3,9 +3,308 @@
  "semantics": "uc30-record/1.1",
  "expected": [
   {
+   "case": "fx_authority_ref_mismatch",
+   "verdict": "NOT EVALUABLE",
+   "reason": "AUTHORITY_NOT_CURRENT",
+   "why": "an item cites a different grant than the run; the authority is not established"
+  },
+  {
    "case": "fx_authorized",
    "verdict": "PASS",
    "reason": null
+  },
+  {
+   "case": "fx_batch4_proofs",
+   "verdict": "PASS",
+   "reason": null,
+   "why": "a four-leaf batch exercises both branches of the tree split; every proof must reach the root"
+  },
+  {
+   "case": "fx_boundary_claim_len8",
+   "verdict": "PASS",
+   "reason": null,
+   "why": "a claim at the minimum length must pass; the boundary belongs to the record, not the checker"
+  },
+  {
+   "case": "fx_boundary_expiry_equal",
+   "verdict": "NOT EVALUABLE",
+   "reason": "AUTHORITY_NOT_CURRENT",
+   "why": "a grant that expires exactly at the commit is expired; equality is not currency"
+  },
+  {
+   "case": "fx_boundary_order_equal",
+   "verdict": "PASS",
+   "reason": null,
+   "why": "produced at the commit instant is not late; the boundary must not be read as violence"
+  },
+  {
+   "case": "fx_cross_border_patient",
+   "verdict": "PASS",
+   "reason": null
+  },
+  {
+   "case": "fx_duplicate_item",
+   "verdict": "FAIL",
+   "reason": "DUPLICATE_ITEM"
+  },
+  {
+   "case": "fx_eco_contract_manufacturer",
+   "verdict": "PASS",
+   "reason": null
+  },
+  {
+   "case": "fx_eco_cro",
+   "verdict": "FAIL",
+   "reason": "STAKEHOLDER_EVIDENCE_MISSING"
+  },
+  {
+   "case": "fx_eco_hospital",
+   "verdict": "PASS",
+   "reason": null
+  },
+  {
+   "case": "fx_eco_logistics",
+   "verdict": "PASS",
+   "reason": null
+  },
+  {
+   "case": "fx_eco_metrology",
+   "verdict": "PASS",
+   "reason": null
+  },
+  {
+   "case": "fx_eco_notified_body_audit",
+   "verdict": "PASS",
+   "reason": null
+  },
+  {
+   "case": "fx_eco_patient",
+   "verdict": "PASS",
+   "reason": null
+  },
+  {
+   "case": "fx_eco_regulator",
+   "verdict": "NOT EVALUABLE",
+   "reason": "STAGE_TRACE_MISSING"
+  },
+  {
+   "case": "fx_eco_reverse_logistics",
+   "verdict": "FAIL",
+   "reason": "STAKEHOLDER_EVIDENCE_MISSING"
+  },
+  {
+   "case": "fx_eco_secondary_distributor",
+   "verdict": "PASS",
+   "reason": null
+  },
+  {
+   "case": "fx_grant_expiry_timezone",
+   "verdict": "NOT EVALUABLE",
+   "reason": "AUTHORITY_NOT_CURRENT",
+   "why": "the same instant written with a non-UTC zone; it expired before the commit"
+  },
+  {
+   "case": "fx_grantee_not_enrolled",
+   "verdict": "NOT EVALUABLE",
+   "reason": "AUTHORITY_NOT_CURRENT",
+   "why": "the grant is held by nobody in the roster; a check must refuse, not pass"
+  },
+  {
+   "case": "fx_lc_capa",
+   "verdict": "PASS",
+   "reason": null
+  },
+  {
+   "case": "fx_lc_clinical",
+   "verdict": "PASS",
+   "reason": null
+  },
+  {
+   "case": "fx_lc_concept",
+   "verdict": "PASS",
+   "reason": null
+  },
+  {
+   "case": "fx_lc_design",
+   "verdict": "PASS",
+   "reason": null
+  },
+  {
+   "case": "fx_lc_fsca",
+   "verdict": "FAIL",
+   "reason": "STAGE_EVIDENCE_MISSING"
+  },
+  {
+   "case": "fx_lc_postmarket",
+   "verdict": "PASS",
+   "reason": null
+  },
+  {
+   "case": "fx_lc_production",
+   "verdict": "PASS",
+   "reason": null
+  },
+  {
+   "case": "fx_lc_registration",
+   "verdict": "PASS",
+   "reason": null
+  },
+  {
+   "case": "fx_lc_retirement",
+   "verdict": "NOT EVALUABLE",
+   "reason": "STAGE_TRACE_MISSING"
+  },
+  {
+   "case": "fx_lc_risk",
+   "verdict": "PASS",
+   "reason": null
+  },
+  {
+   "case": "fx_lc_supplier",
+   "verdict": "PASS",
+   "reason": null
+  },
+  {
+   "case": "fx_lc_vv",
+   "verdict": "PASS",
+   "reason": null
+  },
+  {
+   "case": "fx_md_audit_trail_order",
+   "verdict": "FAIL",
+   "reason": "ORDER"
+  },
+  {
+   "case": "fx_md_batch_release",
+   "verdict": "PASS",
+   "reason": null
+  },
+  {
+   "case": "fx_md_change_impact",
+   "verdict": "PASS",
+   "reason": null
+  },
+  {
+   "case": "fx_md_class1_dressing",
+   "verdict": "PASS",
+   "reason": null
+  },
+  {
+   "case": "fx_md_class3_pacemaker_vigilance",
+   "verdict": "FAIL",
+   "reason": "STATE_VERSION_MISSING"
+  },
+  {
+   "case": "fx_md_expired_grant",
+   "verdict": "NOT EVALUABLE",
+   "reason": "AUTHORITY_NOT_CURRENT"
+  },
+  {
+   "case": "fx_md_ifu_revision_scope",
+   "verdict": "FAIL",
+   "reason": "SCOPE_NOT_COVERING"
+  },
+  {
+   "case": "fx_md_ivd_glucose_supplier",
+   "verdict": "NOT EVALUABLE",
+   "reason": "PRODUCER_NOT_ENROLLED"
+  },
+  {
+   "case": "fx_md_pms_report",
+   "verdict": "PASS",
+   "reason": null
+  },
+  {
+   "case": "fx_md_samd_dcr_duplicate",
+   "verdict": "FAIL",
+   "reason": "DUPLICATE_ITEM"
+  },
+  {
+   "case": "fx_md_sterilization_subcontractor",
+   "verdict": "NOT EVALUABLE",
+   "reason": "PRODUCER_NOT_ENROLLED"
+  },
+  {
+   "case": "fx_md_udi_without_claim",
+   "verdict": "FAIL",
+   "reason": "CLAIM_UNMAPPED"
+  },
+  {
+   "case": "fx_multi_regime",
+   "verdict": "PASS",
+   "reason": null
+  },
+  {
+   "case": "fx_multi_regime_missing_cn",
+   "verdict": "FAIL",
+   "reason": "JURISDICTION_EVIDENCE_MISSING"
+  },
+  {
+   "case": "fx_order_violation",
+   "verdict": "FAIL",
+   "reason": "ORDER"
+  },
+  {
+   "case": "fx_passport_linked",
+   "verdict": "PASS",
+   "reason": null
+  },
+  {
+   "case": "fx_passport_wrong",
+   "verdict": "FAIL",
+   "reason": "PASSPORT_MISMATCH"
+  },
+  {
+   "case": "fx_prev_extends",
+   "verdict": "PASS",
+   "reason": null,
+   "note": "the batch extends an earlier tree head: consistency proof verified"
+  },
+  {
+   "case": "fx_prev_sth_nokey",
+   "verdict": "NOT EVALUABLE",
+   "reason": "STH_KEY_ID_ABSENT",
+   "note": "the head names no key: readable, covering, and unattributable"
+  },
+  {
+   "case": "fx_produced_timezone_legal",
+   "verdict": "PASS",
+   "reason": null,
+   "why": "legal production time written with a non-UTC zone; must not be read as late"
+  },
+  {
+   "case": "fx_registry_drift",
+   "verdict": "FAIL",
+   "reason": "REGISTRY_ROOT_MISMATCH"
+  },
+  {
+   "case": "fx_scope_absent",
+   "verdict": "FAIL",
+   "reason": "SCOPE_NOT_COVERING",
+   "why": "a grant with no scope authorises no act; the record still claims three, so it is a violation, not a blank"
+  },
+  {
+   "case": "fx_scope_not_covering",
+   "verdict": "FAIL",
+   "reason": "SCOPE_NOT_COVERING"
+  },
+  {
+   "case": "fx_single_leaf",
+   "verdict": "PASS",
+   "reason": null,
+   "why": "a one-leaf batch is a valid tree; the root must still bind it"
+  },
+  {
+   "case": "fx_stage_type_mismatch",
+   "verdict": "FAIL",
+   "reason": "STAGE_EVIDENCE_TYPE_MISMATCH",
+   "why": "the batch-record requirement points at an item that declares another type"
+  },
+  {
+   "case": "fx_stage_unregistered",
+   "verdict": "FAIL",
+   "reason": "STAGE_UNKNOWN",
+   "why": "a stage name outside the published twelve; it cannot be judged, so it fails"
   },
   {
    "case": "fx_tampered_evidence",
@@ -23,234 +322,14 @@
    "reason": "CLAIM_UNMAPPED"
   },
   {
-   "case": "fx_unversioned_item",
-   "verdict": "FAIL",
-   "reason": "STATE_VERSION_MISSING"
-  },
-  {
-   "case": "fx_scope_not_covering",
-   "verdict": "FAIL",
-   "reason": "SCOPE_NOT_COVERING"
-  },
-  {
-   "case": "fx_order_violation",
-   "verdict": "FAIL",
-   "reason": "ORDER"
-  },
-  {
-   "case": "fx_duplicate_item",
-   "verdict": "FAIL",
-   "reason": "DUPLICATE_ITEM"
-  },
-  {
-   "case": "fx_registry_drift",
-   "verdict": "FAIL",
-   "reason": "REGISTRY_ROOT_MISMATCH"
-  },
-  {
    "case": "fx_unenrolled_producer",
    "verdict": "NOT EVALUABLE",
    "reason": "PRODUCER_NOT_ENROLLED"
   },
   {
-   "case": "fx_version_wrong_type",
-   "verdict": "FAIL",
-   "reason": "STATE_VERSION_MALFORMED"
-  },
-  {
-   "case": "fx_md_change_impact",
-   "verdict": "PASS",
-   "reason": null
-  },
-  {
-   "case": "fx_md_pms_report",
-   "verdict": "PASS",
-   "reason": null
-  },
-  {
-   "case": "fx_md_batch_release",
-   "verdict": "PASS",
-   "reason": null
-  },
-  {
-   "case": "fx_md_ifu_revision_scope",
-   "verdict": "FAIL",
-   "reason": "SCOPE_NOT_COVERING"
-  },
-  {
-   "case": "fx_md_sterilization_subcontractor",
-   "verdict": "NOT EVALUABLE",
-   "reason": "PRODUCER_NOT_ENROLLED"
-  },
-  {
-   "case": "fx_md_expired_grant",
-   "verdict": "NOT EVALUABLE",
-   "reason": "AUTHORITY_NOT_CURRENT"
-  },
-  {
-   "case": "fx_md_udi_without_claim",
-   "verdict": "FAIL",
-   "reason": "CLAIM_UNMAPPED"
-  },
-  {
-   "case": "fx_md_audit_trail_order",
-   "verdict": "FAIL",
-   "reason": "ORDER"
-  },
-  {
-   "case": "fx_md_class1_dressing",
-   "verdict": "PASS",
-   "reason": null
-  },
-  {
-   "case": "fx_md_class3_pacemaker_vigilance",
+   "case": "fx_unversioned_item",
    "verdict": "FAIL",
    "reason": "STATE_VERSION_MISSING"
-  },
-  {
-   "case": "fx_md_ivd_glucose_supplier",
-   "verdict": "NOT EVALUABLE",
-   "reason": "PRODUCER_NOT_ENROLLED"
-  },
-  {
-   "case": "fx_md_samd_dcr_duplicate",
-   "verdict": "FAIL",
-   "reason": "DUPLICATE_ITEM"
-  },
-  {
-   "case": "fx_lc_concept",
-   "verdict": "PASS",
-   "reason": null
-  },
-  {
-   "case": "fx_lc_design",
-   "verdict": "PASS",
-   "reason": null
-  },
-  {
-   "case": "fx_lc_risk",
-   "verdict": "PASS",
-   "reason": null
-  },
-  {
-   "case": "fx_lc_vv",
-   "verdict": "PASS",
-   "reason": null
-  },
-  {
-   "case": "fx_lc_clinical",
-   "verdict": "PASS",
-   "reason": null
-  },
-  {
-   "case": "fx_lc_supplier",
-   "verdict": "PASS",
-   "reason": null
-  },
-  {
-   "case": "fx_lc_production",
-   "verdict": "PASS",
-   "reason": null
-  },
-  {
-   "case": "fx_lc_registration",
-   "verdict": "PASS",
-   "reason": null
-  },
-  {
-   "case": "fx_lc_postmarket",
-   "verdict": "PASS",
-   "reason": null
-  },
-  {
-   "case": "fx_lc_capa",
-   "verdict": "PASS",
-   "reason": null
-  },
-  {
-   "case": "fx_lc_fsca",
-   "verdict": "FAIL",
-   "reason": "STAGE_EVIDENCE_MISSING"
-  },
-  {
-   "case": "fx_lc_retirement",
-   "verdict": "NOT EVALUABLE",
-   "reason": "STAGE_TRACE_MISSING"
-  },
-  {
-   "case": "fx_eco_logistics",
-   "verdict": "PASS",
-   "reason": null
-  },
-  {
-   "case": "fx_eco_metrology",
-   "verdict": "PASS",
-   "reason": null
-  },
-  {
-   "case": "fx_eco_hospital",
-   "verdict": "PASS",
-   "reason": null
-  },
-  {
-   "case": "fx_eco_cro",
-   "verdict": "FAIL",
-   "reason": "STAKEHOLDER_EVIDENCE_MISSING"
-  },
-  {
-   "case": "fx_eco_regulator",
-   "verdict": "NOT EVALUABLE",
-   "reason": "STAGE_TRACE_MISSING"
-  },
-  {
-   "case": "fx_eco_patient",
-   "verdict": "PASS",
-   "reason": null
-  },
-  {
-   "case": "fx_eco_contract_manufacturer",
-   "verdict": "PASS",
-   "reason": null
-  },
-  {
-   "case": "fx_eco_reverse_logistics",
-   "verdict": "FAIL",
-   "reason": "STAKEHOLDER_EVIDENCE_MISSING"
-  },
-  {
-   "case": "fx_eco_secondary_distributor",
-   "verdict": "PASS",
-   "reason": null
-  },
-  {
-   "case": "fx_eco_notified_body_audit",
-   "verdict": "PASS",
-   "reason": null
-  },
-  {
-   "case": "fx_multi_regime",
-   "verdict": "PASS",
-   "reason": null
-  },
-  {
-   "case": "fx_multi_regime_missing_cn",
-   "verdict": "FAIL",
-   "reason": "JURISDICTION_EVIDENCE_MISSING"
-  },
-  {
-   "case": "fx_cross_border_patient",
-   "verdict": "PASS",
-   "reason": null
-  },
-  {
-   "case": "fx_passport_linked",
-   "verdict": "PASS",
-   "reason": null
-  },
-  {
-   "case": "fx_passport_wrong",
-   "verdict": "FAIL",
-   "reason": "PASSPORT_MISMATCH"
   },
   {
    "case": "fx_verifier_declared",
@@ -263,76 +342,9 @@
    "reason": "VERIFIER_INCOMPLETE"
   },
   {
-   "case": "fx_grantee_not_enrolled",
-   "verdict": "NOT EVALUABLE",
-   "reason": "AUTHORITY_NOT_CURRENT",
-   "why": "the grant is held by nobody in the roster; a check must refuse, not pass"
-  },
-  {
-   "case": "fx_scope_absent",
+   "case": "fx_version_wrong_type",
    "verdict": "FAIL",
-   "reason": "SCOPE_NOT_COVERING",
-   "why": "a grant with no scope authorises no act; the record still claims three, so it is a violation, not a blank"
-  },
-  {
-   "case": "fx_authority_ref_mismatch",
-   "verdict": "NOT EVALUABLE",
-   "reason": "AUTHORITY_NOT_CURRENT",
-   "why": "an item cites a different grant than the run; the authority is not established"
-  },
-  {
-   "case": "fx_stage_unregistered",
-   "verdict": "FAIL",
-   "reason": "STAGE_UNKNOWN",
-   "why": "a stage name outside the published twelve; it cannot be judged, so it fails"
-  },
-  {
-   "case": "fx_grant_expiry_timezone",
-   "verdict": "NOT EVALUABLE",
-   "reason": "AUTHORITY_NOT_CURRENT",
-   "why": "the same instant written with a non-UTC zone; it expired before the commit"
-  },
-  {
-   "case": "fx_produced_timezone_legal",
-   "verdict": "PASS",
-   "reason": null,
-   "why": "legal production time written with a non-UTC zone; must not be read as late"
-  },
-  {
-   "case": "fx_stage_type_mismatch",
-   "verdict": "FAIL",
-   "reason": "STAGE_EVIDENCE_TYPE_MISMATCH",
-   "why": "the batch-record requirement points at an item that declares another type"
-  },
-  {
-   "case": "fx_boundary_expiry_equal",
-   "verdict": "NOT EVALUABLE",
-   "reason": "AUTHORITY_NOT_CURRENT",
-   "why": "a grant that expires exactly at the commit is expired; equality is not currency"
-  },
-  {
-   "case": "fx_boundary_claim_len8",
-   "verdict": "PASS",
-   "reason": null,
-   "why": "a claim at the minimum length must pass; the boundary belongs to the record, not the checker"
-  },
-  {
-   "case": "fx_single_leaf",
-   "verdict": "PASS",
-   "reason": null,
-   "why": "a one-leaf batch is a valid tree; the root must still bind it"
-  },
-  {
-   "case": "fx_batch4_proofs",
-   "verdict": "PASS",
-   "reason": null,
-   "why": "a four-leaf batch exercises both branches of the tree split; every proof must reach the root"
-  },
-  {
-   "case": "fx_boundary_order_equal",
-   "verdict": "PASS",
-   "reason": null,
-   "why": "produced at the commit instant is not late; the boundary must not be read as violence"
+   "reason": "STATE_VERSION_MALFORMED"
   }
  ]
 }

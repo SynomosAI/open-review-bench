@@ -5,14 +5,14 @@ The record checker, second generation. Everything here runs offline, on the fixt
 ```
 check_uc30.py                    the checker (VERSION 1.1.0, SEMANTICS uc30-record/1.1)
 uc30-record.schema.json          strict 2020-12 schema for authors and publishers
-fixtures/                        64 records + EXPECTED.json (what each must produce, and why)
-uc30_report.json                 per-field report over all 64 (1280 slots)
+fixtures/                        66 records + EXPECTED.json (what each must produce, and why)
+uc30_report.json                 per-field report over all 66 (1320 slots)
 uc30_receipt.json                unsigned summary of the run; says so in plain text
 docs/uc30.md                     the record format: 20 fields, three states, the rules
 docs/CHANGELOG.md                v1.0 → v1.1, with before/after numbers
 docs/RECEIPT.md                  what the receipt is not, and what makes it an attestation
 docs/CONTRACT.md                 the 20-case battery, three buckets, two cases left open on purpose
-docs/MUTATION.md                 mutation score 88.0%, scope, three equivalent mutants, argued
+docs/MUTATION.md                 mutation score 92.6%, scope, two equivalent mutants, argued
 STATUS.md                        what is measured, what is only claimed, what is missing
 ci_step.yml                      drop-in replacement for the uc30 step in .github/workflows
 tools/contract_battery.py        20 records: must refuse / must keep / unverifiable
@@ -32,20 +32,20 @@ tools/verify_packet.py           recompute its manifest root, then run every che
 ## Run it
 
 ```
-python check_uc30.py --self-test        # 64/64 as expected
-python check_uc30.py --report           # 64 records, 1280 slots
-python check_uc30.py --metric           # decided 53 | cannot determine 11
-python check_uc30.py --stable-check     # digest 21a54ce4…856a4, twice
+python check_uc30.py --self-test        # 66/66 as expected
+python check_uc30.py --report           # 66 records, 1320 slots
+python check_uc30.py --metric           # decided 54 | cannot determine 12
+python check_uc30.py --stable-check     # digest c86a3385…d380, twice
 python check_uc30.py --receipt          # unsigned, by design
 python tools/contract_battery.py        # 28/28 refused, 4/4 kept, 2 open
 python tools/code_coverage.py           # 38 reason codes, 38 reachable
 python tools/receipt_selfcheck.py       # 5/5 sign-verify checks
 python tools/consistency_selfcheck.py   # 780 proofs + 5 negative controls
 python tools/sth_sign.py --selfcheck    # 6/6 signed tree head checks
-python tools/metamorphic.py             # 6 relations x 64 fixtures, 0 violations
+python tools/metamorphic.py             # 6 relations x 66 fixtures, 0 violations
 python tools/outward_packet.py          # one zip + manifest root, for someone outside this repo
 python tools/verify_packet.py dist/<name>.zip   # what the stranger runs; prints a receipt
-python tools/mutation_score.py          # 88.0 % MSI
+python tools/mutation_score.py          # 92.6 % MSI
 ```
 
 ## Read this before quoting a number
