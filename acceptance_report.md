@@ -1,4 +1,4 @@
-# Acceptance run 2026-12-02T09:21:35+0800
+# Acceptance run 2026-12-02T09:26:47+0800
 
 | # | station | result | detail |
 |---|---|---|---|
@@ -17,7 +17,7 @@
 | 13 | interop table | PASS | 12 rows: 3 covered, 6 analogous, 3 absent -> interop-report.md |
 | 14 | outside worksheet | PASS | worksheet 12 rows, 7 selftests, example dry-run ok, unfilled form refused |
 | 15 | filing channel | PASS | filing channel: 7 selftests, 0 problems, still empty by others |
-| 16 | outreach drafts | PASS | 3 draft(s), clean |
+| 16 | outreach drafts | PASS | 4 draft(s), clean |
 | 17 | roles and permissions | PASS | 9 contributions, 5 roles -> roles-report.md |
 | 18 | format lock and schemas | PASS | locks 0 problems; formats ok |
 | 19 | tamper and delete drills | PASS | 10 attack cases behaved as claimed |
