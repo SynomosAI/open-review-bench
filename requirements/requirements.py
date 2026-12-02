@@ -17,6 +17,7 @@ file that has since been rewritten twice - is the exact failure this mechanism e
 Exit codes: 0 ok, 2 a requirement is broken or stale, 3 unreadable.
 """
 import argparse
+import datetime
 import hashlib
 import json
 import os
@@ -29,6 +30,14 @@ OUTCOMES = os.path.join(ROOT, "outcomes", "outcomes.json")
 RECEIPTS = os.path.join(ROOT, "claims", "outside_receipts.jsonl")
 VERDICTS = ("VERIFIED", "UNVERIFIED", "FAILED", "BLOCKED")
 TODAY = "2026-12-02"
+TRIAL_START = datetime.date(2026, 6, 1)
+
+
+def parse_date(s):
+    try:
+        return datetime.date.fromisoformat(s)
+    except (TypeError, ValueError):
+        return None
 
 
 def sha(path):
@@ -92,7 +101,15 @@ def problems(data, root=None):
             out.append("%s: no history, so a revision would be silent" % who)
         if r.get("verdict") == "VERIFIED" and receipt_count(root) == 0:
             out.append("%s: VERIFIED while no outside receipt exists" % who)
-        if r.get("reviewed_on") and str(r["reviewed_on"]) < "2026-06-01":
+        # Parse the date, do not compare the text. This line used to be the string comparison that
+        # lesson L1 names, living twenty days after L1 was written down; `2026-1-5` sorts after
+        # `2026-06-01` as text and is earlier than it as a date.
+        d = parse_date(r.get("reviewed_on"))
+        if not r.get("reviewed_on"):
+            out.append("%s: no reviewed_on date" % who)
+        elif d is None:
+            out.append("%s: reviewed_on %r is not a date" % (who, r.get("reviewed_on")))
+        elif d < TRIAL_START:
             out.append("%s: reviewed before the trial began" % who)
     # no false completion: an accepted outcome may not contain an unverified requirement
     accepted = set()
@@ -235,6 +252,10 @@ def selftest():
     checks["an_unknown_outcome_fails"] = bad(outcome="ZZ")
     checks["verified_without_a_receipt_fails"] = (receipt_count() == 0 and bad(verdict="VERIFIED"))
     checks["missing_scope_fails"] = bad(review_scope="")
+    checks["a_malformed_review_date_fails"] = bad(reviewed_on="2026-1-5")
+    # fromisoformat refuses an unpadded month, so it is reported as "not a date" rather than
+    # silently sorted as text - that is the difference between loud and wrong.
+    checks["an_unpadded_date_is_refused_not_mis_sorted"] = parse_date("2027-3-31") is None
     here = json.load(open(FILE, encoding="utf-8"))
     checks["the_shipped_file_is_clean"] = problems(here) == []
     checks["nothing_shipped_is_verified"] = all(
