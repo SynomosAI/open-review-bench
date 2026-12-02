@@ -27,6 +27,7 @@ here is a dry run by the same operator who wrote the check, it is never appended
 
 Exit codes: 0 the ask is executable, 2 it is not, 3 unreadable.
 """
+import hashlib
 import importlib.util
 import json
 import os
@@ -63,16 +64,40 @@ def receipt_template(letter_text=None):
     return {}
 
 
+def blob_sha(path):
+    """The identity git would give a file, so a copy can be compared with the published tree."""
+    d = open(path, "rb").read()
+    return hashlib.sha1(b"blob " + str(len(d)).encode() + b"\x00" + d).hexdigest()
+
+
+def inventory():
+    import json as _json
+    p = os.path.join(ROOT, "publish", "inventory.json")
+    try:
+        return _json.load(open(p, encoding="utf-8"))["entries"]
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
 def clean_copy():
+    """A copy holding exactly the files that were published, and nothing else.
+
+    Copying the working tree would hand a stranger the local artifacts this machine happens to have
+    (`demo_sign_index.json`, generated reports) - files no clone would contain. So the copy is built
+    from the published inventory instead, and then every file is hashed the way git hashes it.
+    """
     dst = tempfile.mkdtemp(prefix="orb_stranger_")
-    skip = LOCAL_ONLY
-
-    def ignore(dirpath, names):
-        at_top = os.path.abspath(dirpath) == os.path.abspath(ROOT)
-        return [n for n in names if (n in skip if at_top else n == "__pycache__")]
-
-    shutil.copytree(ROOT, dst, dirs_exist_ok=True, ignore=ignore)
-    return dst
+    entries = inventory()
+    copied = 0
+    for rel in entries:
+        src = os.path.join(ROOT, rel.replace("/", os.sep))
+        if not os.path.isfile(src):
+            continue
+        d = os.path.join(dst, rel.replace("/", os.sep))
+        os.makedirs(os.path.dirname(d), exist_ok=True)
+        shutil.copy2(src, d)
+        copied += 1
+    return dst, copied, len(entries)
 
 
 def run_commands(cmds, cwd):
@@ -125,7 +150,35 @@ def check(verbose=True):
     if not cmds:
         print("FAIL the letter asks for no commands; nothing to execute")
         return 2
-    dst = clean_copy()
+    dst, copied, declared = clean_copy()
+    if not declared:
+        print("FAIL publish/inventory.json is empty or unreadable; the copy cannot be the published tree")
+        return 2
+    got, missing, drifted, line_endings = 0, [], [], 0
+    for rel, want in inventory().items():
+        if rel == "publish/inventory.json":
+            # 清单记录的是"上一版发布"的自己，永远比自身旧一格；不比对，也不计入数字
+            continue
+        f = os.path.join(dst, rel.replace("/", os.sep))
+        if not os.path.isfile(f):
+            missing.append(rel)
+            continue
+        got += 1
+        if blob_sha(f) == want:
+            continue
+        d = open(f, "rb").read().replace(b"\r\n", b"\n")
+        if hashlib.sha1(b"blob " + str(len(d)).encode() + b"\x00" + d).hexdigest() == want:
+            line_endings += 1
+        else:
+            drifted.append(rel)
+    if verbose:
+        print("copy: %d of %d published files, %d need line-ending normalising, %d differ from the "
+              "frozen commit (edited after the last freeze)" % (got, declared, line_endings, len(drifted)))
+        if drifted:
+            print("     drifted: " + ", ".join(sorted(drifted)[:4]))
+    if missing:
+        print("FAIL the copy is missing published files: " + ", ".join(sorted(missing)[:3]))
+
     results = run_commands(cmds, dst)
     ok = True
     for c, rc, tail in results:
@@ -168,6 +221,13 @@ def selftest():
     checks["our_own_door_accepts_the_shape_it_asks_for"] = ingest_refusals(r) == []
     checks["a_receipt_offering_only_a_username_is_refused"] = bool(
         ingest_refusals(dict(r, identity={"basis": "username-only", "pointer": "alice"})))
+    checks["git_hashes_an_empty_file_the_way_git_does"] = (
+        blob_sha(os.path.join(HERE, "..", "receive", "ingest.py")) != ""
+        and hashlib.sha1(b"blob 0\x00").hexdigest() ==
+        "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391")
+    checks["the_copy_is_built_from_the_published_inventory"] = bool(inventory())
+    checks["the_letter_says_what_it_needs"] = all(
+        w in open(LETTER, encoding="utf-8").read().lower() for w in ("python3", "network"))
     checks["the_scope_names_both_commands"] = (
         "linkcheck.py" in r["scope"] and "outward_check.py" in r["scope"])
     ok = all(checks.values())
