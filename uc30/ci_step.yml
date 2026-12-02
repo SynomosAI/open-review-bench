@@ -42,6 +42,7 @@
           python3 uc30/tools/contract_battery.py
           python3 uc30/tools/consistency_selfcheck.py
           python3 uc30/tools/sth_sign.py --selfcheck
+          python3 uc30/tools/metamorphic.py
 
           # every reason code the checker defines must be reachable by some case
           python3 uc30/tools/code_coverage.py --check

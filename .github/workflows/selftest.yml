@@ -158,6 +158,7 @@ jobs:
           python3 tools/contract_battery.py
           python3 tools/consistency_selfcheck.py
           python3 tools/sth_sign.py --selfcheck
+          python3 tools/metamorphic.py
           python3 tools/code_coverage.py --check
           python3 tools/receipt_selfcheck.py
           python3 tools/mutation_score.py

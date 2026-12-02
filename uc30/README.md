@@ -24,6 +24,7 @@ tools/code_coverage.py           which reason codes a case can actually reach
 tools/receipt_selfcheck.py       sign a receipt with an external key, then try to break it
 tools/consistency_selfcheck.py   RFC 9162 consistency proofs, generated, verified, then broken
 tools/sth_sign.py                sign a tree head over the RFC 6962 3.5 bytes; the judge verifies one with --sth-key
+tools/metamorphic.py             look for decisions that depend on presentation: key order, id spelling, time offset
 ```
 
 ## Run it
@@ -39,6 +40,7 @@ python tools/code_coverage.py           # 36 reason codes, 36 reachable
 python tools/receipt_selfcheck.py       # 5/5 sign-verify checks
 python tools/consistency_selfcheck.py   # 780 proofs + 5 negative controls
 python tools/sth_sign.py --selfcheck    # 5/5 signed tree head checks
+python tools/metamorphic.py             # 6 relations x 64 fixtures, 0 violations
 python tools/mutation_score.py          # 88.0 % MSI
 ```
 

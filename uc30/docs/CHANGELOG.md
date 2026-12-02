@@ -45,6 +45,7 @@ The PASS count went up (26 → 31) even though the checker got stricter: the new
 - `tools/mutation_score.py` — relational-operator mutation of the decision functions only, 88.0 % MSI.
 - `batch.prev` — an RFC 9162 consistency proof, verified when a batch claims to extend the one before it; `tools/consistency_selfcheck.py` generates and verifies 780 `(m, n)` pairs and breaks five of them on purpose.
 - `batch.prev.sth` — a signed tree head, signed over the RFC 6962 3.5 structure and verified against `--sth-key`, so the old root stops being something the record declares about itself; `tools/sth_sign.py --selfcheck` is 5/5.
+- `tools/metamorphic.py` — six relations applied to all 64 fixtures (key order, an unknown publisher field, consistent id renaming with the root re-frozen, every timestamp moved a day, the same instants written at +00:00, claims and evidence reordered): 0 violations. The first run of the id relation failed on 42 fixtures — correctly, because the batch root binds item ids; the relation was fixed to re-freeze what binds them, which is the honest form of the test.
 - contract battery grown to 32 records: 26/26 refused, 4/4 legal kept, 2 open.
 - 12 new fixtures, each with a written `why`: grantee not enrolled, scope absent, authority ref mismatch, unregistered stage, truly expired `+08:00` grant, legal `+08:00` production time, stage type mismatch, expiry == commit, claim exactly 8 characters, single-leaf batch, four-leaf batch with proofs for every leaf, produced exactly at commit.
 
