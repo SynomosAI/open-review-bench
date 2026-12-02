@@ -35,7 +35,8 @@
    "quote_found": true,
    "quote_kind": "sentence",
    "quote_word_bounded": true,
-   "quote_sentence_start": true
+   "quote_sentence_start": true,
+   "quote_supports": "supports that the draft contains a chain model with one attenuation invariant and two encodings; it does not show that our seven checks are that invariant, nor that either encoding verifies under our reader."
   },
   {
    "id": "aat",
@@ -59,7 +60,8 @@
    "quote_found": true,
    "quote_kind": "sentence",
    "quote_word_bounded": true,
-   "quote_sentence_start": true
+   "quote_sentence_start": true,
+   "quote_supports": "supports that AATs define structural subsumption, a depth bound and holder-bound proof at each invocation; it does not show that we parse their constraint grammar - we do not."
   },
   {
    "id": "wimse_chain",
@@ -80,7 +82,8 @@
    "quote_found": true,
    "quote_kind": "sentence",
    "quote_word_bounded": true,
-   "quote_sentence_start": false
+   "quote_sentence_start": false,
+   "quote_supports": "supports that the vectors accompany the draft rather than sit inside Appendix B; it does not show that we ever ran them, and we have not."
   },
   {
    "id": "rfc9396",
@@ -103,7 +106,8 @@
    "quote_found": true,
    "quote_kind": "sentence",
    "quote_word_bounded": true,
-   "quote_sentence_start": false
+   "quote_sentence_start": false,
+   "quote_supports": "supports that registering authorization details types is outside the RFC's scope; it does not describe how the parameter narrows anything, and the page's other mentions are JSON examples, not prose."
   },
   {
    "id": "aivs",
@@ -124,7 +128,8 @@
    "quote_found": true,
    "quote_kind": "run",
    "quote_word_bounded": true,
-   "quote_sentence_start": true
+   "quote_sentence_start": true,
+   "quote_supports": "supports that AIVS leaves external time attestation out; it does not carry the field set we compare, which came from other sections we read the same day."
   },
   {
    "id": "scorecard",
@@ -145,7 +150,8 @@
    "quote_found": true,
    "quote_kind": "sentence",
    "quote_word_bounded": true,
-   "quote_sentence_start": false
+   "quote_sentence_start": false,
+   "quote_supports": "supports that a named adopter relies on Scorecard for secure-development practice; it does not show the weights behind any score, so our row cannot claim to reproduce one."
   },
   {
    "id": "slsa",
@@ -166,7 +172,8 @@
    "quote_found": true,
    "quote_kind": "sentence",
    "quote_word_bounded": true,
-   "quote_sentence_start": true
+   "quote_sentence_start": true,
+   "quote_supports": "supports that the documentation covers threats, provenance and detailed requirements; it does not show that we produce provenance for our own build - we cannot."
   },
   {
    "id": "biscuit",
@@ -190,7 +197,8 @@
    "quote_found": true,
    "quote_kind": "run",
    "quote_word_bounded": true,
-   "quote_sentence_start": true
+   "quote_sentence_start": true,
+   "quote_supports": "supports that tokens can be attenuated offline into narrower ones with a logic language; it does not show any implementation we ran, because we ran none."
   },
   {
    "id": "openfga",
@@ -211,7 +219,8 @@
    "quote_found": true,
    "quote_kind": "run",
    "quote_word_bounded": true,
-   "quote_sentence_start": false
+   "quote_sentence_start": false,
+   "quote_supports": "supports that OpenFGA models relations on the Zanzibar idea; it does not show a decision our checks make, since we make none."
   },
   {
    "id": "spire",
@@ -232,7 +241,8 @@
    "quote_found": true,
    "quote_kind": "run",
    "quote_word_bounded": true,
-   "quote_sentence_start": false
+   "quote_sentence_start": false,
+   "quote_supports": "supports that SPIFFE and SPIRE assert cryptographic workload identities; it does not show a deployment that has run against our checks, and none has."
   },
   {
    "id": "macaroons",
@@ -255,7 +265,8 @@
    "quote_found": true,
    "quote_kind": "run",
    "quote_word_bounded": true,
-   "quote_sentence_start": true
+   "quote_sentence_start": true,
+   "quote_supports": "supports that the paper is about chained-HMAC credentials carrying caveats; it does not carry the paper's security analysis, and we reproduce the chain mechanism only."
   }
  ]
 }
