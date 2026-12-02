@@ -680,3 +680,29 @@ detectors, not about having survived anything: nobody outside has run these.
 What this does not do: it measures two data records, not the checkers' code paths; an "equivalent"
 verdict is a judgement a reader has to accept or reject; and a mutation set derived from our own data
 is still our own data.
+
+## day 37 - playing the stranger, badly on purpose
+
+The letter asks for two commands and one line. Nobody had checked that the two commands, run in a
+clean copy by someone with only `python3`, actually finish. `receive/stranger_path.py` plays that
+person:
+
+1. it reads the commands **from the letter's own fenced block**, so the letter cannot drift away from
+   what is tested;
+2. it copies the tree into a temporary directory with the local-only directories left out
+   (`_local/`, `_acc/`, `_remote/`, `out/`, `out_nine/` - none of which exist in a clone);
+3. it runs each command there and requires exit 0;
+4. it builds the receipt from the letter's JSON template and passes it through the door.
+
+What it establishes: the ask is executable without an account, and the receipt shape it asks for is
+accepted by our own validator. What it does **not** establish: that a stranger did it. The receipt
+built here is stamped `second-run-by-us`, is never appended to the ledger, and the scope line says it
+was a clean copy of HEAD run by the maintainer. This is the same rule that keeps "we simulated an
+outsider" from ever being printed as "an outsider reviewed us".
+
+Thirteen requirements now: R13 binds this file, UNVERIFIED - the requirement itself is "the invitation
+can be executed", and the only evidence that counts for it is a stranger's receipt, which is still zero.
+
+What this does not do: it does not fetch the letter's links or check that a stranger's environment
+matches ours (Python version, no network, Windows line endings); and the clean copy is a copy, not a
+`git clone`, so nothing here proves the published repository is what a clone produces.
