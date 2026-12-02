@@ -69,15 +69,15 @@
   ]
  },
  "urls": {
-  "count": 48,
+  "count": 47,
   "by_domain": {
-   "github.com": 20,
+   "github.com": 19,
    "github-com.translate.goog": 13,
    "datatracker.ietf.org": 3,
    "codeload.github.com": 1,
    "doc.biscuitsec.org": 1,
    "openfga.dev": 1,
-   "research.google": 1,
+   "scorecard.dev": 1,
    "slsa.dev": 1,
    "spiffe.io": 1,
    "w3c-cg.github.io": 1,
@@ -227,15 +227,12 @@
     "TRY.md",
     "TRY.zh-CN.md"
    ],
-   "https://github.com/ossf/scorecard": [
-    "COMPETITORS.md"
-   ],
    "https://openfga.dev/": [
     "COMPETITORS.md",
     "COMPETITORS.zh-CN.md"
    ],
-   "https://research.google/pubs/macaroons-cookies-with-contextual-caveats-for-decentralized-authorization-in-the-cloud/": [
-    "COMPETITORS.zh-CN.md"
+   "https://scorecard.dev/": [
+    "COMPETITORS.md"
    ],
    "https://slsa.dev/": [
     "COMPETITORS.md"
@@ -254,7 +251,8 @@
     "docs/orgs.md"
    ],
    "https://www.ndss-symposium.org/ndss2014/macaroons-cookies-contextual-caveats-decentralized-authorization-cloud/": [
-    "COMPETITORS.md"
+    "COMPETITORS.md",
+    "COMPETITORS.zh-CN.md"
    ],
    "https://www.rfc-editor.org/rfc/rfc9396": [
     "COMPETITORS.md",
