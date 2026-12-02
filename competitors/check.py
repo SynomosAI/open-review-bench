@@ -122,6 +122,9 @@ def problems(doc=None):
             if q and (q[-1] not in ".?!" or q[0].islower()):
                 out.append("%s: calls its quote a sentence, but it does not end at a stop after a "
                            "capital" % who)
+        if r.get("quote") and not str(r.get("quote_opens_after") or "").strip():
+            out.append("%s: does not record what the page prints immediately before its quote, so "
+                       "whether the quote opens a sentence cannot be checked" % who)
         sup = str(r.get("quote_supports") or "").strip()
         if not sup:
             out.append("%s: does not say which half of the row its quote supports, so the quote is "
@@ -202,6 +205,8 @@ def probe():
                 r["quote_found"] = at >= 0
                 r["quote_word_bounded"] = bool(q) and at >= 0 and _bounded(body, at, len(q))
                 r["quote_sentence_start"] = bool(q) and at >= 0 and _sentence_start(body, at)
+                r["quote_opens_after"] = ("(page start)" if at == 0 else
+                                          body[max(0, at - 16):at].strip()) if at >= 0 else ""
         except Exception as e:
             r["reachable"] = False
             r["status"] = getattr(e, "code", type(e).__name__)
@@ -237,13 +242,14 @@ def zh_block(doc=None):
         "\u5b57\u6570\u4e0e\u300c\u6574\u53e5/\u7247\u6bb5\u300d\u4e5f\u4e00\u5b57\u4e0d\u6539\u3002\u8bd1\u6587\u4e0d\u5728\u8fd9\u91cc\uff1a"
         "\u4e00\u65e6\u8bd1\u4e00\u53e5\uff0c\u5c31\u5f97\u6709\u4eba\u5bf9\u7740\u539f\u6587\u6838\u5bf9\uff0c\u800c\u6211\u4eec\u6ca1\u6709\u8fd9\u4e2a\u4eba\u3002",
         "",
-        "| 工作 | 层 | 引文类型 | 字数 | 原话（英文） | 这句话支持哪半句、不支持哪半句 |",
-        "|---|---|---|---|---|---|",
+        "| 工作 | 层 | 引文类型 | 字数 | 引文前面印着什么 | 原话（英文） | 这句话支持哪半句、不支持哪半句 |",
+        "|---|---|---|---|---|---|---|",
     ]
     for r in doc["rows"]:
-        out.append("| %s | %s | %s | %d | “%s” | %s |" % (
+        out.append("| %s | %s | %s | %d | …%s | “%s” | %s |" % (
             r["work"], r["layer"], KIND_ZH.get(r.get("quote_kind"), "?"),
-            len(str(r.get("quote") or "")), str(r.get("quote") or ""),
+            len(str(r.get("quote") or "")), str(r.get("quote_opens_after") or ""),
+            str(r.get("quote") or ""),
             str(r.get("quote_supports") or "")))
     out.append(ZH_END)
     return "\n".join(out)
@@ -289,6 +295,7 @@ def render(doc=None):
             out.append("  - what they specify: %s" % r["what_they_specify"])
             if r.get("quote"):
                 out.append("  - in their words (%s): \"%s\"" % (r.get("quote_kind"), r["quote"]))
+                out.append("  - the page prints, immediately before it: \"%s\"" % r.get("quote_opens_after"))
                 out.append("  - what that quote does and does not support: %s" % r.get("quote_supports"))
         out.append("")
     with open(PAGE, "w", encoding="utf-8") as f:
@@ -392,6 +399,9 @@ def selftest():
     bad_map = json.loads(json.dumps(doc))
     bad_map["rows"][0]["maps"] = {"scope_widens": "Excellent"}
     c["an_invented_mapping_label_is_caught"] = bool(problems(bad_map))
+    hidden_open = json.loads(json.dumps(doc))
+    hidden_open["rows"][0]["quote_opens_after"] = ""
+    c["a_row_that_hides_what_precedes_its_quote_is_caught"] = bool(problems(hidden_open))
     alien = json.loads(json.dumps(doc))
     alien["rows"][0]["maps"] = {"authority_shifts": "Partial"}
     c["a_finding_that_does_not_exist_is_caught"] = bool(problems(alien))
