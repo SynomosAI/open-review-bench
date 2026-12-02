@@ -16,7 +16,7 @@ python outward_check.py --check
 ```json
 {"claim": "R7", "reviewer": "<你的名字>", "affiliation": "<你的机构，或 'independent'>",
  "coi": "none declared", "scope": "ran linkcheck.py and outward_check.py --check on <commit>",
- "evidence_source": "own run", "review_status": "reviewed", "independence": "outside"}
+ "evidence_source": "own run", "review_status": "reviewed", "independence": "independent"}
 ```
 
 如果任一命令失败，照样写这份回执，把 `"review_status"` 写成 `"failed"` 并附上输出。
