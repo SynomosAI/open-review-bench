@@ -924,3 +924,24 @@ that is machine-checkable, not a hand-wave.
 What this still cannot show: that a reader of Chinese and a reader of English come away with the
 same understanding. Byte equality of a quotation is not equality of comprehension, and the section
 that carries it is written by us, in our voice, with our judgement of what the sentence is worth.
+
+## day 47 - a quote that says which half of the sentence it carries
+
+Every row now has `quote_supports`: one line naming what the quotation establishes and what it leaves
+unproven. The checker refuses three things - an empty line, a line shorter than forty characters, and
+a line that never says "not". A line like "it supports everything and proves the row" is rejected by
+name.
+
+Written for all eleven, and the honest ones are the uncomfortable ones:
+
+- WIMSE: the quote establishes that the vectors **accompany** the draft rather than sit in Appendix B.
+  It establishes nothing about our ever running them; we have not.
+- RFC 9396: the quote establishes that type registration is out of scope. It establishes nothing about
+  how the parameter narrows, because the prose on that page never says so.
+- Biscuit, OpenFGA, SPIRE: the quotes establish what the thing is. They establish nothing about
+  anything having run; no implementation has ever run against these checks.
+
+The gate can tell a vague line from a specific one only by shape - length, the word "not", a list of
+banned phrases. It cannot tell a real limitation from an invented one. A row whose `quote_supports`
+says "does not show that we ran them" while we in fact ran them would pass, and that is a lie the
+checker cannot see. What it can see is that no row is allowed to be silent about the boundary.
