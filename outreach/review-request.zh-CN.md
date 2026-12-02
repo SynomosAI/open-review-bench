@@ -1,3 +1,9 @@
+Status: SUBMITTED 2026-12-02
+
+Submission record: GitHub issue #12 - https://github.com/SynomosAI/open-review-bench/issues/12
+
+No TIDA document number
+
 # 一次复核、两条命令、一份回执
 
 这是本仓目前对外提出的唯一请求，刻意做得很小：两条命令、一个文件、不开会。
