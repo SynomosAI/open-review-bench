@@ -218,3 +218,10 @@ The surface grew by one URL, the issue link itself, so the declaration moved fro
 the generated page followed without being retyped.
 
 Still zero: receipts, VERIFIED, ACCEPTED. An issue is an ask, not a review.
+
+Two CI steps went red on the way (#610, #611, #612) and neither was a surprise in the end: the
+probe receipt still covered 43 URLs while the surface had become 44, and the coverage table had gone
+stale behind two edits to a bilingual page. Both are the family this repository keeps meeting - a
+generated artefact outliving the thing it was generated from. Fixed by rerunning the generators
+(#616 green, 38 steps). The coverage check now prints the first differing lines instead of only
+saying "out of date", because a failure that names nothing costs a round trip.
