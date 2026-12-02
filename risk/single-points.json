@@ -1,0 +1,94 @@
+{
+  "note": "The eleven dependencies this repository would stop working without, each with an honest answer to three questions: is there an alternative today, what would recovery actually look like, and what is the risk while neither exists. A blank risk_note is refused by risk/single_points.py --check, because a dependency we cannot describe is a dependency we have not thought about. Dates are the day the answer was last re-read.",
+  "checked_on": "2026-12-02",
+  "points": [
+    {
+      "id": "s1",
+      "name": "the founder",
+      "what_it_is": "one person decides what the bench checks, writes the checks, and signs the filings",
+      "has_alternative": false,
+      "recovery_plan": "none written",
+      "risk_note": "highest single point in this repository: the same person authors the rules, runs the checks and holds the signing key. A second person could run the code tomorrow, but could not sign or decide a criteria change."
+    },
+    {
+      "id": "s2",
+      "name": "the sole working copy",
+      "what_it_is": "the repository is edited on one Windows machine and pushed from it",
+      "has_alternative": false,
+      "recovery_plan": "clone from the public remote onto any machine with Python 3.10+",
+      "risk_note": "on 2026-12-02 this machine went offline three times mid-task; the public remote stayed readable, so nothing was lost, but no second working copy exists and pushing needs a token that lives on that machine only."
+    },
+    {
+      "id": "s3",
+      "name": "the GitHub account",
+      "what_it_is": "repository hosting, issues, and Actions as the second reader",
+      "has_alternative": true,
+      "recovery_plan": "a clone plus a fork elsewhere keeps history and code; issues and runs would not follow",
+      "risk_note": "no mirror is published today, so an account problem would take the front door down even though the content survives."
+    },
+    {
+      "id": "s4",
+      "name": "the CI service",
+      "what_it_is": "GitHub Actions runs the 27 steps that a local run also runs",
+      "has_alternative": true,
+      "recovery_plan": "python acceptance.py and the per-directory checkers run the same steps locally, in this order",
+      "risk_note": "CI is a second opinion, not the only opinion; the gap is that CI runs in a fresh clone and locally we run in the working copy, so a defect that needs a clean tree is only caught there."
+    },
+    {
+      "id": "s5",
+      "name": "an AI model vendor",
+      "what_it_is": "authoring and auditing conversations happen with a hosted model",
+      "has_alternative": true,
+      "recovery_plan": "nothing in the repository calls a model at run time; every check is plain Python",
+      "risk_note": "the bench runs without any model, so this is a dependency of the author, not of the artefact. That is a real asymmetry: the thing we ship is more portable than the process that produced it."
+    },
+    {
+      "id": "s6",
+      "name": "the cloud host used for replies",
+      "what_it_is": "a second machine used only to read public pages when the working copy is offline",
+      "has_alternative": true,
+      "recovery_plan": "any shell with curl can read raw.githubusercontent.com",
+      "risk_note": "used only for read-only checks; it holds no credentials and no repository copy, so it cannot repair anything."
+    },
+    {
+      "id": "s7",
+      "name": "the signing key",
+      "what_it_is": "one key held by one person, used to sign filings",
+      "has_alternative": false,
+      "recovery_plan": "none; a lost key means re-issuing identity and re-signing everything",
+      "risk_note": "zero signed records exist today, so the blast radius of losing it is currently nil - and that is also the reason nothing can be shown to a laboratory yet."
+    },
+    {
+      "id": "s8",
+      "name": "a domain name",
+      "what_it_is": "we own none; outward links point at github.com and at public documents",
+      "has_alternative": true,
+      "recovery_plan": "not applicable while no domain is owned",
+      "risk_note": "no domain means no address that survives leaving GitHub, and no place to publish a hash we control."
+    },
+    {
+      "id": "s9",
+      "name": "a database",
+      "what_it_is": "there is none; records are JSON and JSONL files in the repository",
+      "has_alternative": true,
+      "recovery_plan": "the files are the database; a copy of the tree is a copy of everything",
+      "risk_note": "this is the one dependency we do not have, and it is why the repository can be verified offline at all."
+    },
+    {
+      "id": "s10",
+      "name": "funding",
+      "what_it_is": "zero; no sponsor, no bounty, no paid audit",
+      "has_alternative": false,
+      "recovery_plan": "none written",
+      "risk_note": "with no funding there is no second maintainer and no independent review, so the two gaps this repository admits - no succession, no outside receipt - have the same cause."
+    },
+    {
+      "id": "s11",
+      "name": "core knowledge",
+      "what_it_is": "why each invariant exists, written in docs/delegation.md and TRIAL.md",
+      "has_alternative": true,
+      "recovery_plan": "the reasoning is in the repository, not in one person's head; the four criteria changes are dated",
+      "risk_note": "partly portable: the rules and their reasons are written down, but the judgement about what to check next is not."
+    }
+  ]
+}
