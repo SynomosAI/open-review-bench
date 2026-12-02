@@ -46,7 +46,8 @@
     "code": "missing_anchor",
     "token": ""
    },
-   "unsupported_aspect": "no_execution"
+   "unsupported_aspect": "no_execution",
+   "gap_link": "Section 5 two encodings"
   },
   {
    "id": "aat",
@@ -81,7 +82,8 @@
     "code": "other_system",
     "token": "Biscuit"
    },
-   "unsupported_aspect": "no_parser"
+   "unsupported_aspect": "no_parser",
+   "gap_link": "structural subsumption"
   },
   {
    "id": "wimse_chain",
@@ -113,7 +115,8 @@
     "code": "no_consequence",
     "token": "attenuation"
    },
-   "unsupported_aspect": "no_verifier"
+   "unsupported_aspect": "no_verifier",
+   "gap_link": "cannot enforce attenuation"
   },
   {
    "id": "rfc9396",
@@ -147,7 +150,8 @@
     "code": "different_subject",
     "token": "enriches"
    },
-   "unsupported_aspect": "no_parser"
+   "unsupported_aspect": "no_parser",
+   "gap_link": "definition of the respective authorization details type"
   },
   {
    "id": "aivs",
@@ -179,7 +183,8 @@
     "code": "different_subject",
     "token": "key authenticity"
    },
-   "unsupported_aspect": "no_mapping"
+   "unsupported_aspect": "no_mapping",
+   "gap_link": "does not include external time attestation"
   },
   {
    "id": "scorecard",
@@ -211,7 +216,8 @@
     "code": "missing_anchor",
     "token": ""
    },
-   "unsupported_aspect": "no_weights"
+   "unsupported_aspect": "no_weights",
+   "gap_link": "series of automated checks"
   },
   {
    "id": "slsa",
@@ -243,7 +249,8 @@
     "code": "missing_anchor",
     "token": ""
    },
-   "unsupported_aspect": "no_provenance"
+   "unsupported_aspect": "no_provenance",
+   "gap_link": "provenance and fully detailed requirements"
   },
   {
    "id": "biscuit",
@@ -278,7 +285,8 @@
     "code": "no_consequence",
     "token": "attenuate"
    },
-   "unsupported_aspect": "no_implementation"
+   "unsupported_aspect": "no_implementation",
+   "gap_link": "sign a new block and attenuate the token"
   },
   {
    "id": "openfga",
@@ -310,7 +318,8 @@
     "code": "page_chrome",
     "token": ""
    },
-   "unsupported_aspect": "no_runtime"
+   "unsupported_aspect": "no_runtime",
+   "gap_link": "your relationship tuples"
   },
   {
    "id": "spire",
@@ -342,7 +351,8 @@
     "code": "different_subject",
     "token": "framework"
    },
-   "unsupported_aspect": "no_deployment"
+   "unsupported_aspect": "no_deployment",
+   "gap_link": "toolchain of APIs for establishing trust"
   },
   {
    "id": "macaroons",
@@ -376,7 +386,8 @@
     "code": "comparative",
     "token": ""
    },
-   "unsupported_aspect": "no_analysis"
+   "unsupported_aspect": "no_analysis",
+   "gap_link": "macaroons can flexibly confine"
   }
  ]
 }
