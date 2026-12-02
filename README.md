@@ -163,3 +163,13 @@ python human_sign.py selftest                   # 4 项自检：席位不能签�
 
 维护者：Steven Zhao（赵兴华）· ORCID 0009-0001-0512-1237
 名称状态：MedXpert / SynomosAI / LGD 等为项目标识，未申请实体注册或商标注册，出现仅作来源标识。
+
+## An open invitation, in the repository rather than in an inbox
+
+The one thing this bench asks of anyone outside it is written down at
+[`outreach/review-request.md`](outreach/review-request.md): two commands, one receipt, no meeting.
+If you would rather open the conversation yourself than wait to be asked, the issue form at
+`.github/ISSUE_TEMPLATE/review-invitation.md` records the same two commands and the same receipt.
+
+No receipt has been filed yet, so nothing here has been verified by anyone but the maintainer. That
+is stated on the page itself and in `outcomes/outcomes.json`.
