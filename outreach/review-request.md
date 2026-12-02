@@ -23,7 +23,7 @@ Then write one line into `claims/outside_receipts.jsonl`, in this shape:
 ```json
 {"claim": "R7", "reviewer": "<your name>", "affiliation": "<your affiliation or 'independent'>",
  "coi": "none declared", "scope": "ran linkcheck.py and outward_check.py --check on <commit>",
- "evidence_source": "own run", "review_status": "reviewed", "independence": "outside"}
+ "evidence_source": "own run", "review_status": "reviewed", "independence": "independent"}
 ```
 
 If either command fails, file the same receipt with `"review_status": "failed"` and the output.
