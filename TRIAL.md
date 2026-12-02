@@ -1278,3 +1278,31 @@ section headings. Those two may need a different page rather than a different se
 Still not supportable: a word in a sentence is not the same as the sentence being about the thing. SPIRE's
 sentence names the configuration file, not a running server; Scorecard's names a weighting, not its
 values.
+
+## day 59 (continued 3) - eight of eleven, and why three stop here
+
+AIP now quotes the narrowing sentence: "In the flows of AIMS Sections 10.4 through 10.6, narrowing is done
+by an authorization server or a transaction token service, which evaluates its policy and issues a new
+token, through token exchange [RFC8693], transaction tokens [I-D.ietf-oauth-transaction-tokens], or
+identity and authorization chaining across domains [I-D.ietf-oauth-identity-chaining]." Three hundred and
+fifty-six characters with bracketed references, accepted verbatim and after the stop that closes "Division
+of labor." Passed over: their own note that AIP has no way to require execution-time evidence of human
+approval.
+
+Mentions: 7 of 11 -> 8 of 11. Three rows stop, and I checked the reason by counting the word on the page
+rather than guessing:
+
+- RFC 9396: "parser" occurs 0 times on the RFC page. Nothing to point at.
+- Macaroons: "analysis" occurs 0 times on the NDSS symposium page. The paper page is a listing, not the
+  paper.
+- OpenFGA: "runtime" occurs 39 times, and every prose occurrence is the viewer's own JavaScript
+  (setRuntime, runtime.selectLanguages) or the navigation item "Runtime Issues". The one sentence that
+  reads as prose sits inside a code block with JSX markers around it, so it is not a sentence anyone could
+  quote.
+
+So the count is 8 of 11 and will stay there until the cited pages change or a different page is cited:
+RFC 9396 would need a page that says "parser", Macaroons a page carrying the paper's text, OpenFGA a docs
+page where "runtime" appears in a paragraph rather than in the viewer script.
+
+Still not supportable: AIP's sentence names who narrows, not their §3.4 wildcard semantics being executed;
+a word on the page is still not the claim.
