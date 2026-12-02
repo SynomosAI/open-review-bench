@@ -1136,3 +1136,31 @@ What this still cannot do: it checks that the second sentence exists and that a 
 characters. It cannot check that the reason is the real one. A row could name a plausible sentence and
 write a plausible excuse, and this bench would pass it - which is why the reasons are short, concrete, and
 each points at something a reader can go and read.
+
+## day 56 - the excuse got a type, and three rows had the wrong one
+
+Day 55 required a reason for passing a sentence over, and said plainly that a plausible excuse would
+pass. That was true and it was the hole.
+
+Now the reason must name one of seven defects, and each is checked against the page: `other_system`
+(the sentence names a different work, which the chosen quote does not), `different_subject`,
+`missing_anchor` (the sentence never uses the row's anchor term, while the chosen quote does),
+`page_chrome`, `no_consequence` (the sentence stops before the consequence word the chosen quote
+carries), `comparative`, `direction_adds`.
+
+The first version of the rule failed on three rows, and each failure was a sentence of mine that had
+looked fine:
+
+- WIMSE's passed-over sentence was tagged `missing_anchor`, but the chosen quote also lacks
+  `attenu-guard`, so nothing was gained - it is now `no_consequence` on `attenuation`.
+- RFC 9396's was tagged `direction_adds`, but the chosen quote says "enrichment" too, so the contrast
+  was invented - it is now `different_subject` on `enriches`.
+- SPIRE's was tagged `missing_anchor`, but neither sentence uses `workload` - it is now
+  `different_subject` on `framework`.
+
+Two self-checks joined in: a code outside the list is refused, and a defect the page does not show is
+refused. Both pages list the code beside the reason.
+
+What this still cannot do: the codes cover seven kinds of weakness and a sentence can be weak in a
+kind that is not on the list. `no_consequence` also trusts one token, so a sentence that reaches the
+word without the sense would pass. This narrows the lie; it does not remove it.
