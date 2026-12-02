@@ -79,11 +79,11 @@
    "task": "competitors page",
    "outcome": "O4",
    "deliverable": "COMPETITORS.md",
-   "sha256": "5498ff12a391a85dddd119b19b49c2ec9455c8327538d92232dc9038097cdea9",
+   "sha256": "42f6a9f2a189c6314e2141f01db00f853505befa4e1e8fdebb65687b9abadc42",
    "command": "python linkcheck.py",
    "verdict": "UNVERIFIED",
    "reviewed_on": "2026-12-03",
-   "review_scope": "eleven rows, each naming what its quote cannot support, in words its own gap statement owns",
+   "review_scope": "eleven rows; each gap points at a phrase inside its own quote, and the page prints whether that quote mentions the capability at all",
    "verification_method": "own run, single operator",
    "history": [
     {
@@ -141,6 +141,10 @@
     {
      "on": "2026-12-03",
      "why": "'does not support' is now a closed code tied to what_we_lack"
+    },
+    {
+     "on": "2026-12-03",
+     "why": "measured: 1 of 11 quotes touch the capability their gap is about"
     }
    ]
   },
@@ -368,7 +372,7 @@
    "task": "the four-layer table",
    "outcome": "O5",
    "deliverable": "competitors/check.py",
-   "sha256": "3348cf82d9f9b1b55ef5e717b1d14018b733306bbb8bfc81e4e179711e60ab4d",
+   "sha256": "e81931b9dab0cd8a911ceabf27e07bc5521aa075348e8c45567f0c712a961f90",
    "command": "python competitors/check.py --selftest",
    "verdict": "UNVERIFIED",
    "reviewed_on": "2026-12-03",
@@ -422,6 +426,10 @@
     {
      "on": "2026-12-03",
      "why": "ten unsupported-aspect codes, each checked against the gap the row already states"
+    },
+    {
+     "on": "2026-12-03",
+     "why": "the quote-to-gap link is now a phrase inside the quote, and the mention of the capability is counted, not asserted"
     }
    ]
   },
