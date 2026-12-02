@@ -79,11 +79,11 @@
    "task": "competitors page",
    "outcome": "O4",
    "deliverable": "COMPETITORS.md",
-   "sha256": "b11c472bb3453f3db1bd46127c11116da277ed4a54b1824d3215cb99effa8db7",
+   "sha256": "1636c6b6ffc1ed23167dbc7dca7a46cec93fba1ccfd9fddf6a5c30c77f2895b1",
    "command": "python linkcheck.py",
    "verdict": "UNVERIFIED",
    "reviewed_on": "2026-12-03",
-   "review_scope": "eleven rows, seven of them quoting a sentence that uses the capability the gap names; spire now cites its server-configuration page",
+   "review_scope": "eleven rows, eight of them quoting a sentence that uses the capability the gap names; the other three are counted and named on the page",
    "verification_method": "own run, single operator",
    "history": [
     {
@@ -153,6 +153,10 @@
     {
      "on": "2026-12-03",
      "why": "scorecard, spire, biscuit re-quoted; mentions 4 of 11 -> 7 of 11"
+    },
+    {
+     "on": "2026-12-03",
+     "why": "aip re-quoted; mentions 7 of 11 -> 8 of 11; rfc9396, openfga and macaroons stopped at 0 occurrences for other reasons"
     }
    ]
   },
@@ -446,6 +450,10 @@
     {
      "on": "2026-12-03",
      "why": "same checks, three more rows; one candidate sentence was rejected by the sentence-start rule and replaced on the same page"
+    },
+    {
+     "on": "2026-12-03",
+     "why": "no rule changed; a 356-character quote with bracketed references was accepted verbatim by the same checks"
     }
    ]
   },
