@@ -25,7 +25,7 @@ We do exactly two things: decide whether the existing chain (verifier / fixtures
 ```bash
 git clone https://github.com/SynomosAI/open-review-bench && cd open-review-bench
 python seat_voice.py --selftest                  # 7 checks
-python gap-cards/gap_cards.py --selftest         # 19 cards, 7 checks
+python gap-cards/gap_cards.py --selftest         # 19 cards, 9 checks
 python human_sign.py selftest                    # 4 checks
 ots verify dossier/out/core/dossier.json.ots     # should still say pending
 ```
