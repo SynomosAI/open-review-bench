@@ -259,3 +259,32 @@ retyped facts still agree.
 
 What is still not true: no submission to any of the six, no reply from any of them, no external
 receipt in the ledger, and the receipt file is still 0 bytes.
+
+## day 24 - the one gap that was settled by trying
+
+`interop/parse_probe.py` was the only item worth doing next from day 23's list, so it is what day 24
+is. It takes the two AAT payloads from the draft (§3.6.1 root, §3.6.2 derived), transcribed by hand
+into `interop/samples/` with the section number and the fetch date on each, and runs them through our
+own reader. Eleven self-tests, CI step 40, `--check` compares the regenerated JSON against the file.
+
+The result is not the flat "does not parse" the page said yesterday. It splits in two on the same
+object:
+
+- tool set: root authorises `read_file` and `search_index`; derived carries `read_file`; our subset
+  comparison settles it and names `search_index` as the tool the child dropped. Decided, and
+  recomputed by anyone who runs the command.
+- argument constraints: `path` is `one_of` over two values in the parent, `exact` over one in the
+  child, nested two deep. Our dialect wants `tools` to be a list of identifiers per hop and models
+  no argument at all, so `one_of -> exact` is outside anything we can decide. The probe reports
+  `ours_can_decide_argument_subsumption: false` with the reason.
+
+That is the whole finding, and it is worth more than a page of adjectives: on two published objects,
+we can answer which tools and cannot answer which arguments. It also fixes yesterday's overstatement
+on `docs/orgs.md`, which is why the page was edited rather than left alone - the AAT row said the
+nested constraints "do not parse into our flat dialect", and that was true and too coarse.
+
+Numbers: 63 pages, 50 urls, 53 commands (the probe added one command); scripts 47 -> 48, 39 out of
+scope with reasons, 8 governed; 22/22 stations, 0 broken, 16 facts agree.
+
+Still not true, unchanged: no submission, no reply, no external receipt, ledger still 0 bytes, and
+this probe judges nobody's specification - it only says what our reader can and cannot do with it.
