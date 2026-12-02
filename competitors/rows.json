@@ -31,23 +31,23 @@
    "status": 200,
    "anchor": "attenuation",
    "anchor_found": true,
-   "quote": "Section 3 defines the chain and its attenuation invariant, Section 4 the verification algorithm, and Section 5 two encodings.",
+   "quote": "In the flows of AIMS Sections 10.4 through 10.6, narrowing is done by an authorization server or a transaction token service, which evaluates its policy and issues a new token, through token exchange [RFC8693], transaction tokens [I-D.ietf-oauth-transaction-tokens], or identity and authorization chaining across domains [I-D.ietf-oauth-identity-chaining].",
    "quote_found": true,
    "quote_kind": "sentence",
    "quote_word_bounded": true,
    "quote_sentence_start": true,
-   "quote_supports": "supports that the draft contains a chain model with one attenuation invariant and two encodings; it does not show that our seven checks are that invariant, nor that either encoding verifies under our reader.",
-   "quote_opens_after": "ts at each hop.",
-   "quote_alternative": "For every action it lets a relying party answer three questions from the presented token: who authorized the action, through which delegation chain, and with what constraints at each hop.",
-   "quote_choice": "It is the draft's own statement of what AIP is for, which reads like a summary of the invariant; quoting it would have described the ambition and skipped the rule the enforcement point has to apply.",
+   "quote_supports": "It supports that narrowing happens at an authorization server or token service in the flows they name; it does not show their chain invariant being executed, nor any run of theirs by us.",
+   "quote_opens_after": "ision of labor.",
+   "quote_alternative": "AIP has no way to mark a class of actions as requiring execution-time evidence of a human approval, nor to carry or verify such evidence.",
+   "quote_choice": "The chosen sentence says who performs narrowing and through which token mechanisms, which is the attenuation half we would run; the passed-over sentence is their own note on human approval evidence instead.",
    "quote_alternative_found": true,
    "quote_alternative_word_bounded": true,
    "quote_alternative_defect": {
-    "code": "missing_anchor",
-    "token": ""
+    "code": "different_subject",
+    "token": "approval"
    },
    "unsupported_aspect": "no_execution",
-   "gap_link": "Section 5 two encodings"
+   "gap_link": "narrowing is done by an authorization server"
   },
   {
    "id": "aat",
