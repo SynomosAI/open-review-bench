@@ -1331,3 +1331,30 @@ What this cannot do: it still counts a word, not a claim. And the three pages ar
 an RFC, a symposium listing, a docs site - so "0 quotable sentences" is a fact about those pages, not about
 the works behind them. A page carrying the Macaroons paper text, or an RFC 9396 implementation guide that
 says "parser", would move the count; none has been found yet.
+
+## day 59 (continued 5) - the counter was counting menus
+
+The instrument from the last entry had a second false positive, and the search for pages is what exposed
+it. I went looking for an OpenFGA docs page where "runtime" appears in prose, found
+`setup-openfga/overview` reporting one quotable sentence, and printed it: it was 2061 characters of the site
+menu - "Navigation Setup OpenFGA Docs Concepts Configuration Options Install SDK Client Playground
+Reporting Adopters Blog Pricing ...". It passed every structural test because punctuation, not content, was
+all the test looked at.
+
+So the counter gained one more rule: a candidate carrying three or more site-chrome words is not an offer.
+That is the same shape of mistake as the JavaScript, caught the same way - by reading what the number
+counted. Selftest 37 -> 39. Side effect, printed rather than hidden: AIVS 21 -> 17 quotable sentences, SPIRE
+103 -> 100.
+
+Where the three rows stand after this round's page hunt, all with counts measured this evening:
+
+- RFC 9396, "parser": 0 on the RFC's HTML rendering, 0 on its plain-text rendering, 0 on Authlete's RAR
+  guide, and two Curity pages that answer 404. The word does not appear on the pages I can reach.
+- OpenFGA, "runtime": the only pages with prose occurrences are the docs pages whose "runtime" lives in the
+  viewer script or the menu; `cli` and `best-practices` report 3 occurrences each and 0 quotable
+  sentences.
+- Macaroons, "analysis": the paper exists as PDF on three hosts (NDSS, Stanford theory, Chalmers). Our
+  checker reads HTML; on a PDF its text extraction is noise, so citing one would make `quote_found` a
+  fiction. That is a limit of our instrument, not of the paper.
+
+So the count stays 8 of 11, and now for a reason that is printed three times rather than argued once.
