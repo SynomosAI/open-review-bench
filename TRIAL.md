@@ -101,3 +101,24 @@ Carried defect, and it is the same family as g6: `panorama.py` skips directories
 with a dot, so the issue form is a page a stranger reads and our published page count does not see.
 Page count stayed 66 while the tree gained a page. Not fixed here, because fixing the skip rule
 recounts every published number; recorded instead.
+
+
+## day18 - the page about our surface stopped being hand-typed
+
+`docs/outward.md` is the page a stranger reads to learn how much of this repository is aimed at
+them. It said 54 pages. The surface was 62. The page that describes the surface understated the
+surface by eight pages - and it did so while claiming the numbers came from the check.
+
+Fixed at the root, not at the text: `outward_check.py` now writes that page from the same derived
+data it verifies, and `--check` fails when the file and the render disagree. Editing the page by
+hand turns CI red on the next run.
+
+What this cost: `outward_check.py` is a bound deliverable under R8, so changing it failed
+`requirements/requirements.py --check` immediately, quoting the hash it had on review. Re-binding
+required `--resign R8 --why ...`, and the reason is now a line in `requirements.json` rather than
+something said in chat. That is the mechanism doing its job on its own author, which is the only
+test of it worth recording.
+
+Still not true: two other pages (`docs/delegation.md`, the gap-card counts) were corrected to match
+running scripts the day before, and neither is generated. The number guard covers three facts out of
+roughly thirty prose numbers, so "our prose numbers are right" remains false as a general claim.
