@@ -79,7 +79,7 @@
    "task": "competitors page",
    "outcome": "O4",
    "deliverable": "COMPETITORS.md",
-   "sha256": "8c7631cc52c1a2f30b1c8a27b707ee2d5d834c8d78c7aef97f66b18437cda52f",
+   "sha256": "3c91cad0807b157e089de8353e5ea9f20627474728ed6acd4b6ca04c895caf7b",
    "command": "python linkcheck.py",
    "verdict": "UNVERIFIED",
    "reviewed_on": "2026-12-02",
@@ -117,6 +117,10 @@
     {
      "on": "2026-12-03",
      "why": "the page now prints what each quote does and does not support"
+    },
+    {
+     "on": "2026-12-03",
+     "why": "the WIMSE row now cites the measured count instead of an adjective"
     }
    ]
   },
