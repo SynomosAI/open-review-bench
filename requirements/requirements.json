@@ -79,7 +79,7 @@
    "task": "competitors page",
    "outcome": "O4",
    "deliverable": "COMPETITORS.md",
-   "sha256": "2d37a9fc2027e234d1698200286f32bff32398653c65099a24f2e173e2ac3d38",
+   "sha256": "1e73e53ca24a134154d41891eff0fbbffd2c712ca811ebb0e32cee6852f4bb4e",
    "command": "python linkcheck.py",
    "verdict": "UNVERIFIED",
    "reviewed_on": "2026-12-02",
@@ -109,6 +109,10 @@
     {
      "on": "2026-12-02",
      "why": "the WIMSE row stopped claiming vectors inside Appendix B, which the appendix does not contain"
+    },
+    {
+     "on": "2026-12-03",
+     "why": "the page now carries the quoted sentences, so the recorded hash moved"
     }
    ]
   },
