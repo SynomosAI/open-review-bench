@@ -47,7 +47,9 @@
     "token": "approval"
    },
    "unsupported_aspect": "no_execution",
-   "gap_link": "narrowing is done by an authorization server"
+   "gap_link": "narrowing is done by an authorization server",
+   "gap_word_count": 3,
+   "gap_quotable_count": 2
   },
   {
    "id": "aat",
@@ -83,7 +85,9 @@
     "token": "denial-of-service"
    },
    "unsupported_aspect": "no_parser",
-   "gap_link": "A parser or protocol binding"
+   "gap_link": "A parser or protocol binding",
+   "gap_word_count": 6,
+   "gap_quotable_count": 5
   },
   {
    "id": "wimse_chain",
@@ -116,7 +120,9 @@
     "token": "revoked"
    },
    "unsupported_aspect": "no_verifier",
-   "gap_link": "A verifier that encounters"
+   "gap_link": "A verifier that encounters",
+   "gap_word_count": 12,
+   "gap_quotable_count": 8
   },
   {
    "id": "rfc9396",
@@ -151,7 +157,9 @@
     "token": "enriches"
    },
    "unsupported_aspect": "no_parser",
-   "gap_link": "definition of the respective authorization details type"
+   "gap_link": "definition of the respective authorization details type",
+   "gap_word_count": 0,
+   "gap_quotable_count": 0
   },
   {
    "id": "aivs",
@@ -184,7 +192,9 @@
     "token": "audit row"
    },
    "unsupported_aspect": "no_mapping",
-   "gap_link": "the aivs_version field"
+   "gap_link": "the aivs_version field",
+   "gap_word_count": 32,
+   "gap_quotable_count": 17
   },
   {
    "id": "scorecard",
@@ -217,7 +227,9 @@
     "token": "checks"
    },
    "unsupported_aspect": "no_weights",
-   "gap_link": "a weighting to the score"
+   "gap_link": "a weighting to the score",
+   "gap_word_count": 2,
+   "gap_quotable_count": 1
   },
   {
    "id": "slsa",
@@ -250,7 +262,9 @@
     "token": ""
    },
    "unsupported_aspect": "no_provenance",
-   "gap_link": "provenance and fully detailed requirements"
+   "gap_link": "provenance and fully detailed requirements",
+   "gap_word_count": 2,
+   "gap_quotable_count": 1
   },
   {
    "id": "biscuit",
@@ -286,7 +300,9 @@
     "token": "blocks"
    },
    "unsupported_aspect": "no_implementation",
-   "gap_link": "Biscuit implementation at version N"
+   "gap_link": "Biscuit implementation at version N",
+   "gap_word_count": 12,
+   "gap_quotable_count": 7
   },
   {
    "id": "openfga",
@@ -319,7 +335,9 @@
     "token": ""
    },
    "unsupported_aspect": "no_runtime",
-   "gap_link": "your relationship tuples"
+   "gap_link": "your relationship tuples",
+   "gap_word_count": 39,
+   "gap_quotable_count": 0
   },
   {
    "id": "spire",
@@ -352,7 +370,9 @@
     "token": "JWT"
    },
    "unsupported_aspect": "no_deployment",
-   "gap_link": "SPIRE Server configuration file"
+   "gap_link": "SPIRE Server configuration file",
+   "gap_word_count": 374,
+   "gap_quotable_count": 100
   },
   {
    "id": "macaroons",
@@ -387,7 +407,9 @@
     "token": ""
    },
    "unsupported_aspect": "no_analysis",
-   "gap_link": "macaroons can flexibly confine"
+   "gap_link": "macaroons can flexibly confine",
+   "gap_word_count": 0,
+   "gap_quotable_count": 0
   }
  ]
 }
