@@ -79,11 +79,11 @@
    "task": "competitors page",
    "outcome": "O4",
    "deliverable": "COMPETITORS.md",
-   "sha256": "c18ce8b6821644b08c49458f5068e586091ce829c3ea6034452f0469cdd3b18a",
+   "sha256": "b11c472bb3453f3db1bd46127c11116da277ed4a54b1824d3215cb99effa8db7",
    "command": "python linkcheck.py",
    "verdict": "UNVERIFIED",
    "reviewed_on": "2026-12-03",
-   "review_scope": "eleven rows; three of them now quote a sentence that uses the capability their gap names, so the page's mention count reads 4 of 11",
+   "review_scope": "eleven rows, seven of them quoting a sentence that uses the capability the gap names; spire now cites its server-configuration page",
    "verification_method": "own run, single operator",
    "history": [
     {
@@ -149,6 +149,10 @@
     {
      "on": "2026-12-03",
      "why": "aat, wimse_chain and aivs re-quoted; mentions 1 of 11 -> 4 of 11"
+    },
+    {
+     "on": "2026-12-03",
+     "why": "scorecard, spire, biscuit re-quoted; mentions 4 of 11 -> 7 of 11"
     }
    ]
   },
@@ -438,6 +442,10 @@
     {
      "on": "2026-12-03",
      "why": "the same checks now run over the re-quoted rows; nothing was relaxed"
+    },
+    {
+     "on": "2026-12-03",
+     "why": "same checks, three more rows; one candidate sentence was rejected by the sentence-start rule and replaced on the same page"
     }
    ]
   },
