@@ -354,3 +354,35 @@ portable.
 
 Still not true: no submission, no reply, no external receipt, ledger still 0 bytes; and this is still
 not conformance - we have no AIVS verifier, we only typed their field lists and compared sets.
+
+## day 27 - the diff table, and the section that says we cannot grade it
+
+The last item on day 23's list was the machine-readable difference between our seven findings and
+WIMSE's rules. It exists now: `interop/wimse_diff.json`, checked by `interop/wimse_diff.py` (9
+self-tests, CI step 42), twelve rows against `draft-asor-wimse-agent-delegation-chain-00` section 4.2
+(five subsumption conditions) and section 6 (eight verification steps).
+
+The arithmetic, which the checker recomputes rather than trusting a sentence:
+
+- 3 strong: scope narrowing, monotonic expiry, bounded depth - same question, our instrument weaker.
+- 1 partial: budget - they have five typed constraint types and fail closed on unknown ones; we have
+  one numeric ceiling in one currency.
+- 3 different instrument: who delegated, which hop this follows, whether the authority resolves. They
+  answer with signatures and a parent byte-commitment; we ask the record to declare the fields.
+- 5 theirs only: holder binding, status-list revocation, request authorisation, fail-closed unknown
+  constraints, and seven adversarial vectors.
+
+Two structural decisions, both of them refusals:
+
+- the finding names are read out of `delegation/chain_check.py` at check time, not retyped into the
+  table, so a finding renamed in the module and not here turns the CI red instead of drifting;
+- the table carries `who_could_settle_this`, naming an outsider who knows the draft and has not read
+  our table, and listing what we do not claim (priority, equivalence, conformance, that any of their
+  seven vectors passes). The checker refuses a table that has nothing to say there.
+
+Numbers: 63 pages, 51 urls, 53 commands; scripts 50, 39 out of scope with reasons, 8 governed; 22/22
+stations, 0 broken, 16 facts agree, 37 of 37 CI commands portable.
+
+Still not true: no submission, no reply, no external receipt, ledger still 0 bytes; the diff is a
+reading of their text by the party that benefits from it, and only an outsider can say whether the
+three rows marked "same question" are fair.
