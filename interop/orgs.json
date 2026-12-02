@@ -2,8 +2,17 @@
  "tool": "interop/orgs.json",
  "read_on": "2026-12-02",
  "note": "Where this bench could plausibly relate to a standards body, and what of theirs we can actually test today. A row is a reading of their published page on the date shown, nothing more. No row asserts a relationship: none exists yet.",
- "entry_vocabulary": ["public-list", "account-required", "membership-not-required", "no-path-found"],
- "status_vocabulary": ["read", "requested", "unreachable"],
+ "entry_vocabulary": [
+  "public-list",
+  "account-required",
+  "membership-not-required",
+  "no-path-found"
+ ],
+ "status_vocabulary": [
+  "read",
+  "requested",
+  "unreachable"
+ ],
  "rows": [
   {
    "id": "itu-fgtida",
@@ -57,13 +66,13 @@
    "id": "w3c-aivs",
    "org": "W3C",
    "group": "Agentic Integrity Verification Specification Community Group (AIVS)",
-   "url": "https://www.w3.org/community/aivs/",
-   "asks": "the announcement states the problem directly: no agreed way to prove what an agent actually did, in what sequence, and whether the record was tampered with, in a form verifiable 'without network access or external infrastructure'",
-   "ours": "exactly that shape of artifact, at bench scale: append-only records, digests, refusal to grade, offline checks",
-   "test": "python outcomes/outcomes.py --check",
-   "entry": "account-required",
-   "status": "unreachable",
-   "cannot": "the specification link given in the group's launch message did not resolve when we tried it on 2026-12-02, so we have read the announcement and not the spec; joining a CG needs a W3C account we do not have"
+   "url": "https://datatracker.ietf.org/doc/html/draft-stone-aivs",
+   "asks": "session-level proof that every action is accounted for, unmodified, in order, produced by a named identity, verifiable offline with only Python 3 standard library",
+   "ours": "an append-only record chain hashed with sha256 over canonical JSON, offline, with no signature anywhere in it",
+   "test": "python interop/aivs_probe.py --selftest",
+   "entry": "public-list",
+   "status": "read",
+   "cannot": "the GitHub path in the community group launch message returned link dead on 2026-12-02; what we read is draft-stone-aivs, an individual submission, not a W3C deliverable, and our receipt has no signature field at all so only their unsigned case is reachable for us"
   },
   {
    "id": "w3c-aikr",
