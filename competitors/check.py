@@ -63,6 +63,30 @@ COMPARE = ("rivals", "unlike", "better than", "faster", "superior", "outperforms
 ADDS = ("in addition", "enrich", "adds ", "expand", "widen")
 
 
+def outside_brackets(text, token):
+    """True if `token` appears at least once outside parentheses, square brackets and quotes."""
+    low = text.lower()
+    tok = token.lower()
+    depth = 0
+    in_quote = False
+    found = False
+    i = 0
+    while i < len(low):
+        ch = low[i]
+        if ch in "([":
+            depth += 1
+        elif ch in ")]":
+            depth = max(0, depth - 1)
+        elif ch in "\"“”":
+            in_quote = not in_quote
+        elif depth == 0 and not in_quote and low.startswith(tok, i):
+            found = True
+            i += len(tok)
+            continue
+        i += 1
+    return found
+
+
 def defect_holds(row, alt, defect):
     """None if the claimed defect is true of the sentence they passed over, else a reason."""
     code = defect.get("code")
@@ -103,6 +127,9 @@ def defect_holds(row, alt, defect):
             return "the passed-over sentence does reach %r" % token
         if token.lower() not in low_q:
             return "the chosen quote does not carry %r either" % token
+        if not outside_brackets(q, token):
+            return ("the chosen quote carries %r only inside brackets or quotes, so the sentence does not "
+                    "assert it" % token)
     elif code == "comparative":
         if not any(c in low_alt for c in COMPARE):
             return "the passed-over sentence makes no comparison"
@@ -526,6 +553,11 @@ def selftest():
     false_claim = json.loads(json.dumps(doc))
     false_claim["rows"][0]["quote_alternative_defect"] = {"code": "other_system", "token": "OAuth"}
     c["a_defect_the_page_does_not_show_is_caught"] = bool(problems(false_claim))
+    in_brackets = json.loads(json.dumps(doc))
+    in_brackets["rows"][0]["quote"] = ("AIP specifies that check (attenuation is the point), and says "
+                                       "the invariant holds at every hop.")
+    in_brackets["rows"][0]["quote_alternative_defect"] = {"code": "no_consequence", "token": "attenuation"}
+    c["a_consequence_word_that_lives_only_in_brackets_is_caught"] = bool(problems(in_brackets))
     alien = json.loads(json.dumps(doc))
     alien["rows"][0]["maps"] = {"authority_shifts": "Partial"}
     c["a_finding_that_does_not_exist_is_caught"] = bool(problems(alien))
