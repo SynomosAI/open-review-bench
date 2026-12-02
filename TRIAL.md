@@ -1112,3 +1112,27 @@ adds a signed block", not "we can verify one" - we cannot.
 What this still cannot do: word boundaries and sentence boundaries are typing, not meaning. A quote can
 start at a stop, end at a stop, and still be the least interesting sentence on the page - which is why
 each row separately has to say what it does not support.
+
+## day 55 - what each quote passed over
+
+Day 54 left one criticism standing: a quote can start at a stop, end at a stop, and still be the least
+interesting sentence on the page. Nothing in the file answered it.
+
+Now each of the eleven rows names a **second sentence from the same page** and says why it chose the one
+it did. The second sentence is not decorative: it must be found on the cited page, word-bounded, at least
+forty characters, and it must not sit inside the chosen quote. A row with no such sentence is refused; so
+is a row whose sentence the page does not print.
+
+The reasons are the plain ones and they are all faintly embarrassing. The AIP row passed over the draft's
+own summary of what AIP is for, because that reads like the invariant and would have skipped the rule. The
+RFC 9396 row passed over the AS enriching the data - the opposite direction from narrowing. The SLSA row
+passed over a pointer to a tutorial, because "they publish tools" is true and useless. The Macaroons row
+passed over a comparison with public-key schemes, because that is a claim we cannot test.
+
+Both pages now list these in a column each: chosen sentence, passed-over sentence, reason. The Chinese
+page carries the same three, because they are generated from the same rows.
+
+What this still cannot do: it checks that the second sentence exists and that a reason is at least sixty
+characters. It cannot check that the reason is the real one. A row could name a plausible sentence and
+write a plausible excuse, and this bench would pass it - which is why the reasons are short, concrete, and
+each points at something a reader can go and read.
