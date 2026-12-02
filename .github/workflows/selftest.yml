@@ -178,3 +178,8 @@ jobs:
         run: |
           python3 contributions/ledger.py --selftest
           python3 contributions/ledger.py --check
+
+      - name: mutations the checkers were never shown
+        run: |
+          python3 gaming/mutation.py --selftest
+          python3 gaming/mutation.py --check
