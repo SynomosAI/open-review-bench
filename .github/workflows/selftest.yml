@@ -97,6 +97,9 @@ jobs:
       - name: retyped numbers must equal the scripts that own them
         run: python3 docs/number_check.py --selftest && python3 docs/number_check.py --check
 
+      - name: the comparison table and the rows behind it agree
+        run: python3 competitors/check.py --selftest && python3 competitors/check.py --check
+
       - name: seven findings against WIMSE's five conditions
         run: python3 interop/wimse_diff.py --selftest && python3 interop/wimse_diff.py --check
 
