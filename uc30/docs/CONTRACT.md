@@ -1,16 +1,16 @@
-# Contract battery: 32 records, three buckets
+# Contract battery: 34 records, three buckets
 
-`python tools/contract_battery.py` builds 32 records from one honest baseline and asks the checker to judge each. Unlike the fixture suite, the expected answer here is written from the defect's **legal meaning**, not from what the checker happens to say, so the battery can disagree with the checker and that disagreement is the finding.
+`python tools/contract_battery.py` builds 34 records from one honest baseline and asks the checker to judge each. Unlike the fixture suite, the expected answer here is written from the defect's **legal meaning**, not from what the checker happens to say, so the battery can disagree with the checker and that disagreement is the finding.
 
 ## The three buckets
 
 | bucket | meaning | count | requirement |
 |---|---|---|---|
-| must refuse | a record a reviewer should not act on | 26 | FAIL or NOT EVALUABLE |
+| must refuse | a record a reviewer should not act on | 28 | FAIL or NOT EVALUABLE |
 | must keep | a record that is legal, written in a different timezone or at a boundary | 2 | PASS |
 | unverifiable by design | no external anchor exists, so a fully consistent forgery is indistinguishable | 2 | not counted either way |
 
-## Result: 26 / 26 refused, 4 / 4 kept, 2 declared open
+## Result: 28 / 28 refused, 4 / 4 kept, 2 declared open
 
 ```
 C01 structure: drop produced_by                     NOT EVALUABLE  PRODUCER_NOT_ENROLLED               refused
@@ -45,6 +45,8 @@ C29 sth: a head signed by the trusted key            PASS           –         
 C30 sth: a head signed by another key                FAIL           STH_INVALID                         refused
 C31 sth: a head covering a different leaf count      FAIL           STH_MISMATCH                        refused
 C32 sth: a head, but no trusted key supplied         NOT EVALUABLE  STH_UNVERIFIABLE                    refused
+C33 sth: a head naming another key id                FAIL           STH_KEY_ID_MISMATCH                 refused
+C34 sth: a head with no key id                       NOT EVALUABLE  STH_KEY_ID_ABSENT                   refused
 ```
 
 C21–C25 were added after `tools/code_coverage.py` found five reason codes that no case could reach. A code nothing can trigger is either dead or untested, and a reader cannot tell which from the source; the battery now exercises all 31 codes the checker defines.

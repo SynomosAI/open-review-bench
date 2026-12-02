@@ -192,6 +192,13 @@ def sth_input(tree_size, root_hex, timestamp):
             + struct.pack('>Q', int(tree_size)) + bytes.fromhex(root_hex))
 
 
+def key_id_of(key_pem):
+    """RFC 6962 3.2: an log's id is SHA-256 over its public key as DER SPKI."""
+    from cryptography.hazmat.primitives.serialization import load_pem_public_key, Encoding, PublicFormat
+    return sha256_hex(load_pem_public_key(key_pem).public_bytes(
+        Encoding.DER, PublicFormat.SubjectPublicKeyInfo))
+
+
 def verify_sth(sth, key_pem):
     """True only if the signature over the RFC 6962 structure checks out."""
     if not key_pem:
@@ -281,6 +288,10 @@ def sth_verdict(sth, m, prev_root):
         return ('fail', 'STH_MISMATCH',
                 'the signed head covers %d leaves / %s, the record claims %d / %s'
                 % (size, root[:12], m, prev_root[:12]))
+    claimed_key = str(sth.get('key_id') or '')
+    if not claimed_key:
+        return ('ne', 'STH_KEY_ID_ABSENT',
+                'the head does not name the key it came from, so it cannot be attributed to any one signer')
     ok = verify_sth({'tree_size': size, 'root': root, 'timestamp': ts, 'signature': sig},
                     STH_KEY)
     if ok is None:
@@ -288,6 +299,14 @@ def sth_verdict(sth, m, prev_root):
                 'no trusted key was supplied, or cryptography is unavailable: the head cannot be checked')
     if ok is False:
         return ('fail', 'STH_INVALID', 'the tree head signature does not verify under the supplied key')
+    try:
+        actual = key_id_of(STH_KEY)
+    except Exception:
+        actual = None
+    if actual and claimed_key.lower() != actual.lower():
+        return ('fail', 'STH_KEY_ID_MISMATCH',
+                'the head names key %s, the key supplied is %s'
+                % (claimed_key[:12], actual[:12]))
     return ('ok', None, 'signed head covers %d leaves; the chain is anchored to a key this run trusts' % m)
 
 

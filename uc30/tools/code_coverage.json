@@ -32,6 +32,8 @@
   "STATE_VERSION_MALFORMED",
   "STATE_VERSION_MISSING",
   "STH_INVALID",
+  "STH_KEY_ID_ABSENT",
+  "STH_KEY_ID_MISMATCH",
   "STH_MISMATCH",
   "STH_UNVERIFIABLE",
   "STRUCTURE_INVALID",
@@ -235,6 +237,12 @@
   ],
   "STH_UNVERIFIABLE": [
    "C32 sth: a head, but no trusted key supplied"
+  ],
+  "STH_KEY_ID_MISMATCH": [
+   "C33 sth: a head naming another key id"
+  ],
+  "STH_KEY_ID_ABSENT": [
+   "C34 sth: a head with no key id at all"
   ]
  },
  "unreachable": []

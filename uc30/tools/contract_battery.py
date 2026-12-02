@@ -179,7 +179,8 @@ def _head(d, size, signer=None, claimed_size=None):
     root = C._root(hs[:size])
     ts = 1765000000000
     sig = (signer or KEY).sign(C.sth_input(size, root, ts)).hex()
-    return {'tree_size': claimed_size or size, 'root': 'sha256:' + root,
+    kid = C.key_id_of((signer or KEY).public_key().public_bytes(Encoding.PEM, PublicFormat.SubjectPublicKeyInfo))
+    return {'tree_size': claimed_size or size, 'root': 'sha256:' + root, 'key_id': kid,
             'timestamp': ts, 'signature': sig}
 
 
@@ -202,6 +203,21 @@ def c32(d):
     _chain(d, 2)
     d['batch']['prev']['sth'] = _head(d, 2)
     C.STH_KEY = None       # a head nobody is asked to trust is a head nobody can check
+
+
+def c33(d):
+    _chain(d, 2)
+    d['batch']['prev']['sth'] = _head(d, 2)
+    d['batch']['prev']['sth']['key_id'] = C.key_id_of(
+        Ed25519PrivateKey.generate().public_key().public_bytes(
+            Encoding.PEM, PublicFormat.SubjectPublicKeyInfo))
+
+
+def c34(d):
+    _chain(d, 2)
+    head = _head(d, 2)
+    head.pop('key_id')      # a head that names no key cannot be attributed
+    d['batch']['prev']['sth'] = head
 
 
 CASES = [
@@ -237,6 +253,8 @@ CASES = [
     ('C30 sth: a head signed by another key', AUTH, c30),
     ('C31 sth: a head that covers a different leaf count', AUTH, c31),
     ('C32 sth: a head, but no trusted key supplied', AUTH, c32),
+    ('C33 sth: a head naming another key id', AUTH, c33),
+    ('C34 sth: a head with no key id at all', AUTH, c34),
 ]
 
 UNVERIFIABLE = {'C09', 'C11'}   # need an external anchor to catch, not a better self-check

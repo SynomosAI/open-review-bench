@@ -224,10 +224,24 @@
    "reason": "STH_UNVERIFIABLE",
    "note": "refused",
    "unverifiable_without_anchor": false
+  },
+  {
+   "case": "C33 sth: a head naming another key id",
+   "verdict": "FAIL",
+   "reason": "STH_KEY_ID_MISMATCH",
+   "note": "refused",
+   "unverifiable_without_anchor": false
+  },
+  {
+   "case": "C34 sth: a head with no key id at all",
+   "verdict": "NOT EVALUABLE",
+   "reason": "STH_KEY_ID_ABSENT",
+   "note": "refused",
+   "unverifiable_without_anchor": false
   }
  ],
- "refused": 26,
- "must_refuse": 26,
+ "refused": 28,
+ "must_refuse": 28,
  "pass_kept": 4,
  "must_pass": 4
 }

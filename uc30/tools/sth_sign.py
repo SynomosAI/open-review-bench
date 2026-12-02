@@ -34,11 +34,13 @@ def make(doc, size):
 
 
 def sign(head, key_path):
-    from cryptography.hazmat.primitives.serialization import load_pem_private_key
+    from cryptography.hazmat.primitives.serialization import load_pem_private_key, Encoding, PublicFormat
     key = load_pem_private_key(open(key_path, 'rb').read(), None)
     msg = C.sth_input(head['tree_size'], head['root'], head['timestamp'])
     out = dict(head)
     out['root'] = 'sha256:' + head['root']
+    out['key_id'] = C.key_id_of(key.public_key().public_bytes(
+        Encoding.PEM, PublicFormat.SubjectPublicKeyInfo))
     out['signature'] = key.sign(msg).hex()
     return out
 
@@ -71,6 +73,8 @@ def selfcheck():
     other = Ed25519PrivateKey.generate()
     checks.append(('the wrong key is refused', C.verify_sth(
         head, other.public_key().public_bytes(Encoding.PEM, PublicFormat.SubjectPublicKeyInfo)) is False))
+    checks.append(('the head names the key that signed it',
+                   head['key_id'] == C.key_id_of(open(pp, 'rb').read())))
     for name, ok in checks:
         print('%-34s %s' % (name, 'ok' if ok else 'FAILED'))
     print('%d/%d tree-head checks' % (sum(1 for _, ok in checks if ok), len(checks)))
