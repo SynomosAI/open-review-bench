@@ -37,7 +37,7 @@
       "task": "evidence ladder",
       "outcome": "O2",
       "deliverable": "claims/evidence_levels.py",
-      "sha256": "127f39e128249187837c275a0d1dff9ab1f67e81be3af34fe4f7dd7db8cce8d0",
+      "sha256": "8ae32bbad2b8a2f7583046102f1870d6e67275cd0ec2c0b99799369f1ca7002c",
       "command": "python claims/evidence_levels.py --check",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-02",
@@ -47,6 +47,10 @@
         {
           "on": "2026-12-02",
           "why": "first binding; E3 still rests on a username test, so the requirement is not met"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "a duplicated claim id is now refused before the ladders are read; found by the mutation run, verdict unchanged (UNVERIFIED)"
         }
       ]
     },
@@ -98,7 +102,7 @@
       "task": "anti-gaming catalogue",
       "outcome": "O6",
       "deliverable": "gaming/vectors.py",
-      "sha256": "bf0b7f0639bef6d81edfaf211349559f5e6a911cd629a6cf0389b08e4af174d5",
+      "sha256": "7fec1e2a0f55ad535b377f2db1044dc806d2eeaac85656bda60d9f4abdf66d83",
       "command": "python gaming/vectors.py --check",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-02",
@@ -120,6 +124,10 @@
         {
           "on": "2026-12-02",
           "why": "g8 is closed today, so the selftest now names the one remaining open gap (g9); same rule, new bytes"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "g9 is closed, so the selftest no longer expects any open gap; same rule, new bytes"
         }
       ]
     },
@@ -242,6 +250,25 @@
         {
           "on": "2026-12-03",
           "why": "first binding; the record is empty, so the rule is exercised and the count is still 0"
+        }
+      ]
+    },
+    {
+      "id": "R12",
+      "requirement": "the checks must catch changes they were never shown, not recognise the fixtures they were written on",
+      "task": "anti-overfitting",
+      "outcome": "O3",
+      "deliverable": "gaming/mutation.py",
+      "sha256": "1d3f8f011aab5f26e06394c17f43860e211ea086fed2976a80a01a69c63bc6df",
+      "command": "python gaming/mutation.py --selftest",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-03",
+      "review_scope": "26 derived mutations over claims and chains, 2 declared equivalent with reasons",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-03",
+          "why": "first binding; it measures two records, not the checkers' code paths"
         }
       ]
     }
