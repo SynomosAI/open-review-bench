@@ -37,6 +37,29 @@ keeps the sentences it would like to say and cannot:
 `--json` publishes the same numbers, including `independent_receipts: 0`. That zero is the most
 important number on this page.
 
+## What a receipt looks like
+
+A receipt is one line in `claims/outside_receipts.jsonl`, and it carries eight fields. They are
+the same fields an evaluator would have to disclose for a review to be readable as independent,
+so the shape is fixed here rather than invented per filing:
+
+| field | what it must say |
+|---|---|
+| `claim` | which claim id (c1…c6) this receipt is about |
+| `reviewer` | a name that is not a maintainer of this repository |
+| `affiliation` | who they work for, or "unaffiliated" |
+| `coi` | the conflict of interest, or the words "none declared" — **an empty string fails the check** |
+| `scope` | what exactly they looked at |
+| `evidence_source` | how they got it: own run, copy, report |
+| `review_status` | complete, partial, withdrawn |
+| `independence` | `independent`, or one of the honest weaker values: `self-review`, `second-run-by-us`, `maintainer` |
+
+The last field is the one that decides whether the receipt moves a claim to E3. A receipt that
+declares itself `self-review`, `second-run-by-us`, or `maintainer` is still a receipt — it is
+simply not evidence of independence, and the checker counts it accordingly. A receipt with a
+missing or blank `coi` is refused outright, because an omission and a "none" are not the same
+statement and a reader cannot tell them apart afterwards.
+
 ## What this does not do
 
 - It does not check that a claim is *interesting* or *useful* — only that its level is no higher
