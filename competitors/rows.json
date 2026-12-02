@@ -37,7 +37,11 @@
    "quote_word_bounded": true,
    "quote_sentence_start": true,
    "quote_supports": "supports that the draft contains a chain model with one attenuation invariant and two encodings; it does not show that our seven checks are that invariant, nor that either encoding verifies under our reader.",
-   "quote_opens_after": "ts at each hop."
+   "quote_opens_after": "ts at each hop.",
+   "quote_alternative": "For every action it lets a relying party answer three questions from the presented token: who authorized the action, through which delegation chain, and with what constraints at each hop.",
+   "quote_choice": "It is the draft's own statement of what AIP is for, which reads like a summary of the invariant; quoting it would have described the ambition and skipped the rule the enforcement point has to apply.",
+   "quote_alternative_found": true,
+   "quote_alternative_word_bounded": true
   },
   {
    "id": "aat",
@@ -63,7 +67,11 @@
    "quote_word_bounded": true,
    "quote_sentence_start": true,
    "quote_supports": "supports that AATs define structural subsumption, a depth bound and holder-bound proof at each invocation; it does not show that we parse their constraint grammar - we do not.",
-   "quote_opens_after": "ification time."
+   "quote_opens_after": "ification time.",
+   "quote_alternative": "Biscuit expresses policies in a Datalog variant evaluated at verification time.",
+   "quote_choice": "It sits in their related work about another system, so a reader would have taken it as AAT's own design; the sentence we quote states the constructs AAT itself relies on.",
+   "quote_alternative_found": true,
+   "quote_alternative_word_bounded": true
   },
   {
    "id": "wimse_chain",
@@ -86,7 +94,11 @@
    "quote_word_bounded": true,
    "quote_sentence_start": true,
    "quote_supports": "supports their own judgement that RFC 8693's act claim cannot enforce attenuation past depth two; it does not show the invariant we compare, nor that we ran their vectors - we have not.",
-   "quote_opens_after": "a trusted root."
+   "quote_opens_after": "a trusted root.",
+   "quote_alternative": "This document defines the Agent Delegation Chain: a profile of OAuth 2.0 JWT access tokens (RFC 9068) that carries authority as Rich Authorization Requests (RFC 9396)",
+   "quote_choice": "It says what the container is; the row's claim is what an enforcement point must be able to check, so the definition would have described the envelope and not the rule.",
+   "quote_alternative_found": true,
+   "quote_alternative_word_bounded": true
   },
   {
    "id": "rfc9396",
@@ -111,7 +123,11 @@
    "quote_word_bounded": true,
    "quote_sentence_start": true,
    "quote_supports": "supports that what a type permits lives in a definition written elsewhere; it does not describe how authorization_details narrows a request, and our checks never touch an OAuth message.",
-   "quote_opens_after": "details object."
+   "quote_opens_after": "details object.",
+   "quote_alternative": "In addition to the user authorizing less than what the client requested, there are some use cases where the AS enriches the data in an authorization details object.",
+   "quote_choice": "That sentence is about the AS adding data, the opposite direction from narrowing; quote it and this row would look like the RFC discusses narrowing when it discusses enrichment.",
+   "quote_alternative_found": true,
+   "quote_alternative_word_bounded": true
   },
   {
    "id": "aivs",
@@ -134,7 +150,11 @@
    "quote_word_bounded": true,
    "quote_sentence_start": true,
    "quote_supports": "supports that AIVS leaves external time attestation out and tells implementers to layer it on top; it does not carry the field set we compare, which came from other sections read the same day.",
-   "quote_opens_after": "self-reported."
+   "quote_opens_after": "self-reported.",
+   "quote_alternative": "Implementations requiring key authenticity SHOULD use a separate trust registry or Verifiable Credentials.",
+   "quote_choice": "It answers a different gap - whose key this is - and picking it would have let the row look covered on authenticity while saying nothing about timestamps.",
+   "quote_alternative_found": true,
+   "quote_alternative_word_bounded": true
   },
   {
    "id": "scorecard",
@@ -157,7 +177,11 @@
    "quote_word_bounded": true,
    "quote_sentence_start": true,
    "quote_supports": "supports that Scorecard is a series of automated checks over projects; it does not show the weights behind any score, and our checks report pass or fail, never a number someone quotes.",
-   "quote_opens_after": "nSSF Scorecard?"
+   "quote_opens_after": "nSSF Scorecard?",
+   "quote_alternative": "It was created by OSS developers to help improve the health of critical projects that the community depends on.",
+   "quote_choice": "It explains who made Scorecard and why, not what a check computes; the row's claim is about a series of automated checks, so origin tells a reader nothing about method.",
+   "quote_alternative_found": true,
+   "quote_alternative_word_bounded": true
   },
   {
    "id": "slsa",
@@ -180,7 +204,11 @@
    "quote_word_bounded": true,
    "quote_sentence_start": true,
    "quote_supports": "supports that the documentation covers threats, provenance and detailed requirements; it does not show that we produce provenance for our own build - we cannot.",
-   "quote_opens_after": "ion’s security?"
+   "quote_opens_after": "ion’s security?",
+   "quote_alternative": "We’ve put together a walkthrough with the steps you’ll need to take and available tools you can use.",
+   "quote_choice": "That is a pointer to a tutorial. Quoting it would have supported 'they publish tools', which is true and useless for the claim that provenance is what SLSA is built on.",
+   "quote_alternative_found": true,
+   "quote_alternative_word_bounded": true
   },
   {
    "id": "biscuit",
@@ -206,7 +234,11 @@
    "quote_word_bounded": true,
    "quote_sentence_start": true,
    "quote_supports": "supports that attenuation happens by adding a signed block, so it needs no server; it does not show an implementation we ran - we ran none - and the logic language is read, not exercised.",
-   "quote_opens_after": "e previous key."
+   "quote_opens_after": "e previous key.",
+   "quote_alternative": "Each block contains the serialized Datalog, the next public key, and the signature by the previous key.",
+   "quote_choice": "It describes the block layout and stops before the consequence; the sentence we quote says attenuation happens by signing a new block, which is the part a verifier would have to act on.",
+   "quote_alternative_found": true,
+   "quote_alternative_word_bounded": true
   },
   {
    "id": "openfga",
@@ -229,7 +261,11 @@
    "quote_word_bounded": true,
    "quote_sentence_start": true,
    "quote_supports": "supports that a check reads the model and the relationship tuples; it does not show a decision any of our checks make, since we make none, and no engine has run against this repository.",
-   "quote_opens_after": "ct and a user ."
+   "quote_opens_after": "ct and a user .",
+   "quote_alternative": "Below are explanations of basic FGA concepts, like type and authorization model , and a playground to test your knowledge.",
+   "quote_choice": "That is page furniture pointing at explanations - quoting a table of contents - while the sentence we quote states the operation a check performs.",
+   "quote_alternative_found": true,
+   "quote_alternative_word_bounded": true
   },
   {
    "id": "spire",
@@ -252,7 +288,11 @@
    "quote_word_bounded": true,
    "quote_sentence_start": true,
    "quote_supports": "supports that SPIRE is a toolchain of APIs for trust across hosting platforms; it does not show a deployment that has run against our checks, and none has.",
-   "quote_opens_after": "ation services."
+   "quote_opens_after": "ation services.",
+   "quote_alternative": "SPIFFE, the Secure Production Identity Framework For Everyone (SPIFFE) Project defines a framework and set of standards for identifying and securing communications between application services.",
+   "quote_choice": "It defines the framework; the gap this row records is a deployment, so the framework sentence hides the piece that has to run.",
+   "quote_alternative_found": true,
+   "quote_alternative_word_bounded": true
   },
   {
    "id": "macaroons",
@@ -277,7 +317,11 @@
    "quote_word_bounded": true,
    "quote_sentence_start": true,
    "quote_supports": "supports that caveats confine how, by whom and in what context authority is used; it does not carry the paper's security analysis, and we reproduce the chain mechanism only.",
-   "quote_opens_after": "like SPKI/SDSI."
+   "quote_opens_after": "like SPKI/SDSI.",
+   "quote_alternative": "Unlike cookies, macaroons support efficient, widely-applicable forms of decentralized delegation, with expressiveness that rivals public-key-based mechanisms like SPKI/SDSI.",
+   "quote_choice": "It makes a comparison we cannot test; the sentence we quote states what caveats confine, which is the behaviour our reproduced step actually touches.",
+   "quote_alternative_found": true,
+   "quote_alternative_word_bounded": true
   }
  ]
 }
