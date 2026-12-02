@@ -166,3 +166,30 @@ outsider.
 What is still prose on these pages, and will stay so: judgement sentences, dates, links, counts of
 things no script enumerates. The guard's own limit is written into its output: it covers facts a
 command can compute, and claims that "our numbers are right" beyond those sixteen remain false.
+
+
+## day21 - the door, and what happens when I try to walk through it myself
+
+day17 made the ask checkable; it did not make the receipt acceptable. A stranger pasting the line
+from the letter would have been trusting that we would take it, and taking it would have been a
+sentence in an issue. `receive/ingest.py` now exists: it validates the receipt against the same
+validator that decides evidence levels, refuses blank fields, refuses an independence word outside
+the four we use, refuses a self-declared example, refuses a duplicate, and refuses a receipt signed
+by an account that maintains this repository.
+
+Tested by attempting the cheat: I wrote a receipt for claim R7, filled every field correctly, and
+signed it `stevenzhao07`. The door said:
+
+    REFUSED _tmp_selfreceipt.json
+      stevenzhao07 maintains this repository, so a receipt from that account is not independent
+
+Then the file was deleted and the ledger checked again: 0 receipts. The refusal is the whole point;
+an entry rule that I can satisfy proves nothing.
+
+What this still does not do: it cannot tell whether a reviewer is who they claim to be, and it
+cannot make R7 `VERIFIED` without an actual person. The commit being reviewed lives in the free-text
+`scope` field, so a receipt can be complete and still not say which commit it was about - a weakness
+named in the script's own docstring rather than fixed by inventing a ninth field the letter does not
+ask for.
+
+Readings: 46 scripts, 45 counted by panorama's own rule, 38 CI steps, 0 receipts, 0 VERIFIED.
