@@ -1,5 +1,5 @@
 {
- "naming": "C1..C9 are filed contribution packages, each with a working-group number; they are not seats, and not contribution classes. Contribution classes from outside strategy notes are written V1..V8 in this repository, never C-n. Seats are the named roles below (holder, seat, ...).",
+ "naming": "C1..C9 are filed contribution packages, each with a working-group number; they are not seats, and not contribution classes. Contribution classes (information, issue and reproduction, test, code, rule, independent verification, upkeep, innovation) are written T1..T8, never C-n. V1..V7 is reserved for value dimensions (risk, efficiency, reliability, interoperability, evidence, ecosystem, commercial), so a V-number never means a contribution type. Seats are the named roles below (holder, seat, ...).",
  "note": "Two identifiers per contribution: our internal package id (C1..C9) and the group's own number (FG-TIDA-WGx-nnn), which is scoped to the working group that receives it. A document is filed into one WG, so a contribution names exactly one WG; a contribution with no issued number says so instead of borrowing one.",
  "groups": {
   "WG0": {"name": "Use cases", "what_it_takes": "submissions and the submission template"},
