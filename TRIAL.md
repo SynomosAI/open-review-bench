@@ -706,3 +706,34 @@ can be executed", and the only evidence that counts for it is a stranger's recei
 What this does not do: it does not fetch the letter's links or check that a stranger's environment
 matches ours (Python version, no network, Windows line endings); and the clean copy is a copy, not a
 `git clone`, so nothing here proves the published repository is what a clone produces.
+
+## day 38 - the copy is the published tree, and the ask says what it needs
+
+Yesterday's stranger path copied the working tree and skipped the local-only directories by name.
+That was a guess about which local files are not published, and the guess was wrong twice: the copy
+carried `demo_sign_index.json` and `uc30/uc30_report.json`, neither of which any clone would contain.
+A stranger handed those files is not running the repository we published.
+
+So `clean_copy()` no longer copies the working tree. It reads `publish/inventory.json` and copies
+**exactly the files listed there**, then hashes each one the way git does (`blob <len>\0<bytes>`,
+line endings normalised before comparing, because this machine writes CRLF and git stores LF). The
+gate is: no published file may be missing from the copy. Hash drift is reported, not failed - drift
+means "edited after the last freeze", which is normal between a code push and a freeze, and calling it
+a failure would make the check red for the whole working day.
+
+Measured, in that order:
+
+- before the freeze: 247 of 248 files, 101 needing line-ending normalising, 2 drifted (the letter and
+  this file, both edited after the previous freeze);
+- froze 248 published files at `c40a570`;
+- after the freeze, same check: 247 of 248, **0 drifted**, both commands still exit 0.
+
+The letter now also states what it needs - `python3`, and network for the first command - in both
+languages. Until today the letter asked for two commands and never said the first one fetches links;
+a reviewer on an air-gapped machine would have read that failure as our bug.
+
+What this still cannot say: the copy is built from the inventory, so if the inventory is wrong the
+copy is wrong in the same way - the hash comparison is against that same inventory, which makes this
+self-consistent rather than independently checked. And 247 of 248: the one skipped file is
+`publish/inventory.json` itself, which always records the version before it, so it can never match
+itself. That skip is a hole of exactly one file, declared here rather than hidden.
