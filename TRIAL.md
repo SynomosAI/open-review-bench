@@ -624,3 +624,27 @@ Nine requirements became ten: R10 binds the receipt door to this file's bytes an
 verdict UNVERIFIED - the gate exists, no receipt has come through it. Eight of ten attacks now have a
 real check; the two still open are g8 (contribution padding) and g9 (self-serving labels), and the
 selftest names them.
+
+## day 35 - a record that counts effects
+
+g8 said: "no contribution record exists to inflate: interop/filed.jsonl is 0 bytes. The risk is that
+the first record we do build copies doc 5's count-based taxonomy rather than an effect-based one."
+
+So the first record is built now, before the first filing, and it counts effects. One sentence in
+`contributions/ledger.py`: a row is not a contribution; an effect is. The vocabulary is five words -
+`text-change`, `test-added`, `bug-reproduced`, `artifact-located`, `record-corrected` - and a filing
+that says "was involved" is refused as a label.
+
+Refused by name: an effect outside the vocabulary; an artifact that is neither a path in the tree nor
+an `https://` location; evidence that does not exist, so the effect cannot be checked; a second filing
+of the same contributor, effect and artifact; a `split_of` parent or child, because a parent and its
+parts counted together is exactly the inflation g8 described; an orphan `split_of`.
+
+The printed number is distinct (contributor, effect, artifact) triples, never rows. The ledger ships
+empty, so the number is **0** - and `--check` prints that zero with the same voice as any other
+number, because zero is a real answer.
+
+Eleven requirements now: R11 binds this file's bytes and its own command, verdict UNVERIFIED, since
+the rule is exercised and no effect has yet been filed. Nine of ten attacks have a real check; g9
+(overfitting to published tests, with no held-out set and no rotation) is the last one still named
+without a detector, and the selftest says so.
