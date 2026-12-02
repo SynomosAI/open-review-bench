@@ -1,0 +1,36 @@
+{
+ "_source": {
+  "document": "draft-niyikiza-oauth-attenuating-agent-tokens-02",
+  "section": "3.6.2 Derived Token (payload)",
+  "url": "https://datatracker.ietf.org/doc/draft-niyikiza-oauth-attenuating-agent-tokens/",
+  "transcribed": "2026-12-02",
+  "note": "transcribed by hand from the fetched page; the iss thumbprint is abbreviated in the draft exactly as it is abbreviated here"
+ },
+ "jti": "01957a41-0081-7c20-bf3a-00a0c91e1234",
+ "iss": "urn:ietf:params:oauth:jwk-thumbprint:sha-256:kPrK...",
+ "iat": 1741600120,
+ "exp": 1741601920,
+ "del_depth": 1,
+ "del_max_depth": 3,
+ "par_hash": "m-4p_oLqO3pUuExBdJy1oeWhSHqkHgkSU2CFl12csjM",
+ "cnf": {
+  "jwk": {
+   "kty": "OKP",
+   "crv": "Ed25519",
+   "x": "rAl9xvTDAeUADPnIWlGpFHtGg4Y8OqcQE5N4XYNdLPs"
+  }
+ },
+ "authorization_details": [
+  {
+   "type": "attenuating_agent_token",
+   "tools": {
+    "read_file": {
+     "path": {
+      "constraint_type": "exact",
+      "value": "/data/q3-report.pdf"
+     }
+    }
+   }
+  }
+ ]
+}
