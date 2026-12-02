@@ -128,3 +128,24 @@
 - 不证明这张表在同类相比：Biscuit、Macaroons、OpenFGA 授权的是**动作**，我们读的是**记录**；两栏描述的是不同对象，
   两边在这里都没有被测量；
 - 不证明我们把这些工作读全了——我们只在上面写的日期读了上面链接的页面，没读到的章节不在这张表的覆盖里。
+
+<!-- quotes:begin - written by competitors/check.py --render-zh, do not edit -->
+
+## 他们的原话（机器生成，不手改）
+
+下表由 `competitors/check.py --render-zh` 从 `competitors/rows.json` 直接写出，每一行的引文都是英文页同一行的同一段原话，字数与「整句/片段」也一字不改。译文不在这里：一旦译一句，就得有人对着原文核对，而我们没有这个人。
+
+| 工作 | 层 | 引文类型 | 字数 | 原话（英文） |
+|---|---|---|---|---|
+| draft-prakash-aip | upstream | 整句 | 125 | “Section 3 defines the chain and its attenuation invariant, Section 4 the verification algorithm, and Section 5 two encodings.” |
+| draft-niyikiza-oauth-attenuating-agent-tokens | upstream | 整句 | 141 | “AATs use typed constraints with structural subsumption, a bound on delegation depth, and holder-bound proof of possession at each invocation.” |
+| draft-asor-wimse-agent-delegation-chain | upstream | 整句 | 416 | “A permissively licensed reference implementation (the "attenu-guard" library) and a set of offline-verification test vectors (chains that MUST verify and adversarial chains that MUST be rejected: widened scope, exceeded ceiling, spliced parent, exceeded depth, non-monotonic expiry, revoked entry, replayed token) accompany this draft and are intended for interoperability testing across independent implementations.” |
+| RFC 9396 | upstream | 整句 | 103 | “The registration of authorization details types with the AS is outside the scope of this specification.” |
+| draft-stone-aivs | upstream | 片段 | 135 | “AIVS does not include external time attestation (e.g., RFC 3161). Implementations requiring trusted timestamps SHOULD layer RFC 3161 on” |
+| OpenSSF Scorecard | peer | 整句 | 109 | “We rely on Security Scorecards i.e., OpenSSF Scorecard to ensure we follow secure development best practices.” |
+| SLSA | peer | 整句 | 147 | “Here’s the documentation behind the framework, with use cases, specific threats (and their prevention), provenance and fully detailed requirements.” |
+| Eclipse Biscuit | downstream | 片段 | 193 | “With Eclipse Biscuit, you can: allow decentralized verification through public key cryptography allow offline attenuation where, from each token, a new one with narrower rights can be generated” |
+| OpenFGA | downstream | 片段 | 197 | “OpenFGA takes the best ideas from Google's Zanzibar paper for Relationship-Based Access Control, and also solves problems for Role-based Access Control and Attribute-Based Access Control use cases.” |
+| SPIFFE / SPIRE | downstream | 片段 | 91 | “strongly attested, cryptographic identities to workloads across a wide variety of platforms” |
+| Macaroons | adjacent | 片段 | 87 | “Macaroons: Cookies with Contextual Caveats for Decentralized Authorization in the Cloud” |
+<!-- quotes:end -->
