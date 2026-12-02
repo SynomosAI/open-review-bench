@@ -23,8 +23,16 @@ Then write one line into `claims/outside_receipts.jsonl`, in this shape:
 ```json
 {"claim": "R7", "reviewer": "<your name>", "affiliation": "<your affiliation or 'independent'>",
  "coi": "none declared", "scope": "ran linkcheck.py and outward_check.py --check on <commit>",
- "evidence_source": "own run", "review_status": "reviewed", "independence": "independent"}
+ "evidence_source": "own run", "review_status": "reviewed", "independence": "independent",
+ "identity": {"basis": "<see below>", "pointer": "<the thing a third party could check>"}}
 ```
+
+The `identity` block is the one field we added after finding a hole of our own: a `reviewer` string
+alone is a name you chose for yourself, and nothing stops anyone from typing someone else's. Name
+one thing another person could check, in one of these four forms - `public-key` with a key
+fingerprint, `organization-domain` with your organisation's domain, `persistent-id` with an ORCID
+or a DOI, or `signed-artifact` with an `https://` page you signed. A `username-only` basis is
+refused by name. We will not check it for you either, and the receipt says so.
 
 If either command fails, file the same receipt with `"review_status": "failed"` and the output.
 **A failing receipt is worth as much to this repository as a passing one**, because both of them
