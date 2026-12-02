@@ -148,3 +148,21 @@ missing `Proposed source` and `Contact`. Written; the reading is 20 same / 0 dif
 
 None of this is verified by anybody outside. It is four counts that now agree with their own scripts,
 which is a weaker statement than "the numbers are right".
+
+
+## day20 - the gap cards stopped being prose
+
+Last group of hand-typed counts: "19 gap cards" and "2 covered / 9 analogous / 8 undecidable"
+appeared on five pages in seven phrasings, including `docs/coverage.md` stating the same three
+numbers three separate ways - a title, a table, and a total. The guard now reads them out of
+`gap-cards/gap_cards.py --selftest` and requires each page to contain the computed phrasing. Sixteen
+facts are guarded; every one of them is a number a command settles.
+
+Proof that it bites, done here and not asserted: changing one "2" to "3" in `README.md` made the
+check print `FAIL gap_split: README.md does not contain the computed value ...`; reverting made it
+pass again. That is a self-inflicted red run, which is the only kind I can produce without an
+outsider.
+
+What is still prose on these pages, and will stay so: judgement sentences, dates, links, counts of
+things no script enumerates. The guard's own limit is written into its output: it covers facts a
+command can compute, and claims that "our numbers are right" beyond those sixteen remain false.
