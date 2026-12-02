@@ -479,3 +479,34 @@ Green: #729 `c217eae`, 44 steps, parity reporting 240 published files, 0 unpubli
 What this proves and does not: the tree tested here is byte-identical to the published tree (modulo
 the exempt list above). It does not prove the content correct, does not prove anyone else ran it, and
 does not touch the six standards tables.
+
+## day 31 - the finding that was ours
+
+Day 25 recorded that AIP allows `tool:*` on one hop and `tool:search` on the next (their §3.4), and
+that our checker called that hop `scope_widens`. We wrote it down as `false_positive: scope_widens`,
+said out loud that a stricter reader can be wrong, and left it standing. Leaving it standing is worse
+than being wrong once: every chain our reader judges carries the same error.
+
+So today it was fixed at the source, in `delegation/chain_check.py`:
+
+- a trailing `*` is a prefix wildcard: `tool:*` covers `tool:search` and also the narrower `tool:se*`;
+- the guardrails are kept and each has a self-check: a wildcard child under a concrete parent is still
+  widening, `tool:*` does not cover `domain:search`, `read` does not cover `READ`, and a `*` in the
+  middle of an entry is a character (no specification we have read gives it meaning, so we do not
+  invent one);
+- 48 self-checks became 57, and `docs/delegation.md` plus its Chinese pair now state the new count,
+  which `docs/number_check.py` holds to.
+
+The probe's record was not quietly improved: `interop/parse_probe.json` keeps
+`was_false_positive_before_2026_12_03: scope_widens` next to `false_positive: null`. A reader can see
+both the error and its repair. What still comes back on that chain is one finding, and it is also
+ours: `authority_not_resolvable`, because AIP establishes order by signature and issuer/delegate
+linking, and we added no hop reference.
+
+R1 was bound to `delegation/chain_check.py`, so it was re-signed with that reason recorded rather than
+having its hash refreshed silently; the verdict did not move - nine requirements, still none VERIFIED.
+
+What this changes: our reader no longer produces a finding on a hop their clause list calls lawful.
+What it does not change: the budget pair is still not compared (their ceiling is integer cents, ours
+insists on a currency string), their links still cannot enter our loader unchanged (no hop id), and
+none of their authors has read any of this.
