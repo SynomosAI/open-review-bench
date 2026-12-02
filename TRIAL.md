@@ -901,3 +901,26 @@ page's mentions of the field are JSON examples and figure captions.
 The word-boundary check is what would have caught day 44's real defect - a run that began inside
 "neutral" and therefore quoted a word nobody wrote. Starting after a heading or caption is still
 allowed, and that is the difference between a gate and a reading.
+
+## day 46 - the Chinese page quotes the same bytes, not the same meaning
+
+The English page has carried a quoted run per row since day 44; the Chinese page carried none, and
+nothing compared the two. Now `--render-zh` writes a marked table into `COMPETITORS.zh-CN.md` straight
+from `rows.json`, and `--check` regenerates the block and compares it **byte for byte** with what is
+on disk. Eleven rows, same work, same layer, same quote, same character count, same sentence-or-run
+marking.
+
+What the table does not do is translate. Every quote is the English sentence as the source wrote it.
+That is a deliberate gap: a translated quote is a second claim, made by us, about what the sentence
+means, and nobody here is qualified to sign that for an AIP invariant, an AAT constraint grammar or a
+WIMSE appendix. So the Chinese page tells a reader "this is their sentence, here is how long it is, ask
+the English page if you want to see how it sits in the row" - and says so in the section's own words.
+
+Drift, measured rather than smoothed: with the new section, `zh_drift.py` reads COMPETITORS as
+**+9 headings** against its English base rather than same shape. The two pages are now formally
+different in structure, and the number says so; the quote table is the reason, and it is a reason
+that is machine-checkable, not a hand-wave.
+
+What this still cannot show: that a reader of Chinese and a reader of English come away with the
+same understanding. Byte equality of a quotation is not equality of comprehension, and the section
+that carries it is written by us, in our voice, with our judgement of what the sentence is worth.
