@@ -48,6 +48,7 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
   - what that quote does and does not support: supports that what a type permits lives in a definition written elsewhere; it does not describe how authorization_details narrows a request, and our checks never touch an OAuth message.
   - what it cannot be used to support, from the closed list: no_parser
   - the phrase in that quote which speaks to the gap: "definition of the respective authorization details type" - and the quote itself does not mention that capability
+    the page names it 0 time(s), in 0 whole sentence(s) that open after a stop - measured, not argued (probe)
 - **draft-stone-aivs** — Conceptual, read 2026-12-03 — <https://datatracker.ietf.org/doc/html/draft-stone-aivs> — we lack: a mapping past field names: we compare the field set and have never walked one of their flows end to end
   - what they specify: an audit/attestation vocabulary with issuer, subject and relying-party roles, and a registry of identifiers
   - in their words (sentence): "Implementations MUST check the aivs_version field in manifest.json to determine which serialization to apply during verification."
@@ -104,6 +105,7 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
   - what that quote does and does not support: supports that a check reads the model and the relationship tuples; it does not show a decision any of our checks make, since we make none, and no engine has run against this repository.
   - what it cannot be used to support, from the closed list: no_runtime
   - the phrase in that quote which speaks to the gap: "your relationship tuples" - and the quote itself does not mention that capability
+    the page names it 39 time(s), in 0 whole sentence(s) that open after a stop - measured, not argued (probe)
 - **SPIFFE / SPIRE** — Unsupported, read 2026-12-03 — <https://spiffe.io/docs/latest/deploying/spire_server/> — we lack: a deployment: no SPIRE server has ever run against these checks, so our workload-identity claims are read, not exercised
   - what they specify: workload identity issued at runtime, with short-lived credentials and a registry of workloads
   - in their words (sentence): "SPIRE supports configuring federation relationships in the SPIRE Server configuration file (static relationships) and through the Trust Domain API (dynamic relationships)."
@@ -127,3 +129,4 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
   - what that quote does and does not support: supports that caveats confine how, by whom and in what context authority is used; it does not carry the paper's security analysis, and we reproduce the chain mechanism only.
   - what it cannot be used to support, from the closed list: no_analysis
   - the phrase in that quote which speaks to the gap: "macaroons can flexibly confine" - and the quote itself does not mention that capability
+    the page names it 0 time(s), in 0 whole sentence(s) that open after a stop - measured, not argued (probe)
