@@ -1201,3 +1201,26 @@ never calls a gap is refused. Both pages carry the code in a column of their own
 What this still cannot do: the code is checked against a sentence the row wrote, not against the page.
 A row can have a real gap, name it correctly, and still attach that gap to a quote that does not fit it.
 The fit between quote and gap is now the only unchecked link left in this table.
+
+## day 59 - the last unchecked link, measured instead of fixed
+
+Day 58 left one link unguarded: whether the quote and the gap are about the same capability. I said it
+was hard, and it is, so this round measures it rather than pretending to close it.
+
+Two things were added. Each row names `gap_link`: a phrase **inside its own quote**, at least twelve
+characters, at word edges, not the whole quote - the place a reader should look. And the page now prints
+a computed fact beside every gap: does that quote use any of its aspect's words, outside brackets.
+
+The answer is 1 of 11. Only SLSA's quote says "provenance", which is its gap; the other ten quotes do not
+mention the capability their gap is about. That is not a formatting problem, it is the finding this
+bench should have printed fifty days ago: for ten of eleven rows, the sentence we quote and the
+capability we admit lacking are different subjects, and a reader who wants to check "do they even talk
+about this" now sees the answer on the page.
+
+Fixing ten rows means finding, on each page, a sentence that both opens at a sentence boundary (day 54),
+mentions the capability in question (day 59), and survives day 55's passed-over comparison. I did not
+have such a sentence for most of them tonight, and inventing one would be the fault this table exists to
+prevent.
+
+What this still cannot do: it checks which words appear, not whether the phrase and the gap mean the
+same thing. "Provenance" in a list of ingredients is the word without the claim.
