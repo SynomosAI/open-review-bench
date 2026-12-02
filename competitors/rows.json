@@ -67,23 +67,23 @@
    "status": 200,
    "anchor": "subsumption",
    "anchor_found": true,
-   "quote": "AATs use typed constraints with structural subsumption, a bound on delegation depth, and holder-bound proof of possession at each invocation.",
+   "quote": "A parser or protocol binding MUST preserve the exact mathematical value until this check is complete; once an input has been reduced to a double, lost precision cannot be recovered.",
    "quote_found": true,
    "quote_kind": "sentence",
    "quote_word_bounded": true,
    "quote_sentence_start": true,
-   "quote_supports": "supports that AATs define structural subsumption, a depth bound and holder-bound proof at each invocation; it does not show that we parse their constraint grammar - we do not.",
-   "quote_opens_after": "ification time.",
-   "quote_alternative": "Biscuit expresses policies in a Datalog variant evaluated at verification time.",
-   "quote_choice": "It sits in their related work about another system, so a reader would have taken it as AAT's own design; the sentence we quote states the constructs AAT itself relies on.",
+   "quote_supports": "It supports that their typed constraints are carried as JSON whose numeric values a parser must preserve exactly; it does not show the subsumption relation itself, nor any parser of ours that reads their grammar.",
+   "quote_opens_after": "ssible numbers.",
+   "quote_alternative": "This ordering prevents parser-based denial-of-service attacks on maliciously crafted payloads.",
+   "quote_choice": "The chosen sentence states the precision rule a parser has to keep for the subsumption check; the passed-over sentence only explains why one step is ordered that way against hostile payloads.",
    "quote_alternative_found": true,
    "quote_alternative_word_bounded": true,
    "quote_alternative_defect": {
-    "code": "other_system",
-    "token": "Biscuit"
+    "code": "different_subject",
+    "token": "denial-of-service"
    },
    "unsupported_aspect": "no_parser",
-   "gap_link": "structural subsumption"
+   "gap_link": "A parser or protocol binding"
   },
   {
    "id": "wimse_chain",
@@ -100,23 +100,23 @@
    "status": 200,
    "anchor": "attenu-guard",
    "anchor_found": true,
-   "quote": "OAuth 2.0 Token Exchange (RFC 8693) models two-party delegation and records prior actors in a nested \"act\" claim, but that claim is informational only and cannot enforce attenuation across a chain of depth two or more.",
+   "quote": "A verifier that encounters an unknown constraint type MUST treat the action as denied (fail-closed), never as unconstrained.",
    "quote_found": true,
    "quote_kind": "sentence",
    "quote_word_bounded": true,
    "quote_sentence_start": true,
-   "quote_supports": "supports their own judgement that RFC 8693's act claim cannot enforce attenuation past depth two; it does not show the invariant we compare, nor that we ran their vectors - we have not.",
-   "quote_opens_after": "a trusted root.",
-   "quote_alternative": "This document defines the Agent Delegation Chain: a profile of OAuth 2.0 JWT access tokens (RFC 9068) that carries authority as Rich Authorization Requests (RFC 9396)",
-   "quote_choice": "It says what the container is; the row's claim is what an enforcement point must be able to check, so the definition would have described the envelope and not the rule.",
+   "quote_supports": "It supports that the document puts an obligation on the verifier for unknown constraint types, which is the half our records never exercise; it does not show the narrowing algorithm the verifier runs, nor any signature check of ours.",
+   "quote_opens_after": "nstraint types.",
+   "quote_alternative": "Offline verification means an enforcement point may honor a token that has been revoked but whose status-list update it has not yet fetched.",
+   "quote_choice": "The chosen sentence is the verifier's own fail-closed rule on an unknown constraint type, which is what a verifier has to implement; the passed-over sentence is about revocation latency instead.",
    "quote_alternative_found": true,
    "quote_alternative_word_bounded": true,
    "quote_alternative_defect": {
-    "code": "no_consequence",
-    "token": "attenuation"
+    "code": "different_subject",
+    "token": "revoked"
    },
    "unsupported_aspect": "no_verifier",
-   "gap_link": "cannot enforce attenuation"
+   "gap_link": "A verifier that encounters"
   },
   {
    "id": "rfc9396",
@@ -168,23 +168,23 @@
    "status": 200,
    "anchor": "attestation",
    "anchor_found": true,
-   "quote": "AIVS does not include external time attestation (e.g., RFC 3161). Implementations requiring trusted timestamps SHOULD layer RFC 3161 on top.",
+   "quote": "Implementations MUST check the aivs_version field in manifest.json to determine which serialization to apply during verification.",
    "quote_found": true,
    "quote_kind": "sentence",
    "quote_word_bounded": true,
    "quote_sentence_start": true,
-   "quote_supports": "supports that AIVS leaves external time attestation out and tells implementers to layer it on top; it does not carry the field set we compare, which came from other sections read the same day.",
-   "quote_opens_after": "self-reported.",
-   "quote_alternative": "Implementations requiring key authenticity SHOULD use a separate trust registry or Verifiable Credentials.",
-   "quote_choice": "It answers a different gap - whose key this is - and picking it would have let the row look covered on authenticity while saying nothing about timestamps.",
+   "quote_supports": "It supports that a version field in the manifest selects the serialization a verifier applies; it does not show the field-to-field correspondence with our chain, nor any walk of their flow by us.",
+   "quote_opens_after": "concatenation.",
+   "quote_alternative": "Audit Row A JSON object recording one action with its inputs, outputs, timestamp, cost, and hash chain fields.",
+   "quote_choice": "The chosen sentence says which field decides serialization at verification time, which is the field-level rule we would have to map to; the passed-over sentence only names one row's contents.",
    "quote_alternative_found": true,
    "quote_alternative_word_bounded": true,
    "quote_alternative_defect": {
     "code": "different_subject",
-    "token": "key authenticity"
+    "token": "audit row"
    },
    "unsupported_aspect": "no_mapping",
-   "gap_link": "does not include external time attestation"
+   "gap_link": "the aivs_version field"
   },
   {
    "id": "scorecard",
