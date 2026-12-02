@@ -1,0 +1,76 @@
+{
+ "_source": {
+  "document": "draft-asor-wimse-agent-delegation-chain-00",
+  "url": "https://www.ietf.org/archive/id/draft-asor-wimse-agent-delegation-chain-00.html",
+  "transcribed": "2026-12-02"
+ },
+ "note": "Seven findings from delegation/chain_check.py on the left, WIMSE's own rules on the right. Every row is a reading of their text; no row is a verdict about the draft, and the last section says who could settle the disagreements we cannot.",
+ "our_findings": ["delegator_not_declared", "order_undeclared", "scope_widens", "expires_widens",
+                  "budget_widens", "authority_not_resolvable", "depth_exceeded"],
+ "their_subsumption_conditions": {
+  "section": "4.2 Subsumption Rules",
+  "conditions": [
+   {"n": 1, "text": "every authorization detail in C is subsumed by one of the same type in P; actions and locations are subsets, with prefix and wildcard semantics"},
+   {"n": 2, "text": "every constraint present in P is present in C with an admissible set that is a subset"},
+   {"n": 3, "text": "a constraint present in P must not be absent in C, because absence means unbounded"},
+   {"n": 4, "text": "C.exp <= P.exp, monotonic expiry"},
+   {"n": 5, "text": "C.del_max_depth <= P.del_max_depth"}
+  ]
+ },
+ "their_verification_steps": {
+  "section": "6 Offline Verification Algorithm",
+  "steps": [
+   "verify the JWS signature of every DT, root under a trusted key",
+   "compare sha256 of the parent's JWS Signing Input to the child's par_hash, in constant time",
+   "del_depth equals position, and chain length is below del_max_depth",
+   "each authority is subsumed by its parent's",
+   "nbf <= now <= exp, with exp monotonic along the chain",
+   "holder binding proven by a DPoP proof for DT_n.cnf",
+   "revocation via the Token Status List references",
+   "the attempted action is inside DT_n's authority"
+  ]
+ },
+ "rows": [
+  {"our_finding": "scope_widens", "their_rule": "4.2 condition 1", "same_question": "strong",
+   "their_text": "actions and locations are subsets of the parent's, with prefix and wildcard semantics as defined by the type",
+   "ours_weaker_because": "we compare literal string sets with no prefix or wildcard rule, so on their own example of a lawful narrowing our checker reports a finding"},
+  {"our_finding": "expires_widens", "their_rule": "4.2 condition 4 and step 5", "same_question": "strong",
+   "their_text": "C.exp <= P.exp; exp monotonic non-increasing along the chain",
+   "ours_weaker_because": "we compare one ISO date per hop and drop an unreadable date without a verdict, while they require nbf/exp to bound the wall clock at every hop"},
+  {"our_finding": "budget_widens", "their_rule": "4.2 conditions 2 and 3", "same_question": "partial",
+   "their_text": "constraints: max, one_of, not_one_of, prefix, rank, and an unknown type fails closed",
+   "ours_weaker_because": "we model one numeric ceiling in one currency per hop and do not model typed constraints, so four of their five core constraint types have nowhere to live in our shape"},
+  {"our_finding": "depth_exceeded", "their_rule": "4.2 condition 5 and step 3", "same_question": "strong",
+   "their_text": "del_max_depth may only decrease; del_depth equals the position; chain length stays below it",
+   "ours_weaker_because": "we check only that the hop count does not exceed one declared max_depth, and do not bind every hop limit to its parent's limit"},
+  {"our_finding": "delegator_not_declared", "their_rule": "step 1", "same_question": "different_instrument",
+   "their_text": "the root verifies under a trusted key, and each link's signature is checked",
+   "ours_weaker_because": "they establish who delegated by a signature we cannot verify at all; we ask the record to name its delegator and report the field missing"},
+  {"our_finding": "order_undeclared", "their_rule": "step 2", "same_question": "different_instrument",
+   "their_text": "the child's par_hash is sha256 over the parent's exact JWS Signing Input",
+   "ours_weaker_because": "they bind order by a byte commitment to the parent; we ask a hop to name the hop it follows, and a chain that omits the name fails our check with nothing to say about whether the bytes were bound"},
+  {"our_finding": "authority_not_resolvable", "their_rule": "steps 1 and 2", "same_question": "different_instrument",
+   "their_text": "trusted root key plus a parent hash for every link",
+   "ours_weaker_because": "our authority resolution is a name lookup inside the record; their resolution is cryptographic and needs a key distribution we do not model"},
+  {"our_finding": null, "their_rule": "step 6", "same_question": "theirs_only",
+   "their_text": "holder binding proven by a DPoP proof bound to the request",
+   "ours_weaker_because": "we have no notion of a presenter or a request, so a whole hop of their algorithm has no counterpart here"},
+  {"our_finding": null, "their_rule": "step 7", "same_question": "theirs_only",
+   "their_text": "revocation consulted against a cached Token Status List",
+   "ours_weaker_because": "our ledger has no revocation state; nothing we wrote can say a delegation was revoked"},
+  {"our_finding": null, "their_rule": "step 8", "same_question": "theirs_only",
+   "their_text": "the attempted action must fall inside the leaf authority",
+   "ours_weaker_because": "we check the chain, never an action; the bench has no request to authorise"},
+  {"our_finding": null, "their_rule": "4.1 unknown constraint types", "same_question": "theirs_only",
+   "their_text": "a verifier that meets an unknown constraint type treats the action as denied",
+   "ours_weaker_because": "we have no constraint types at all, so fail-closed has nothing to fail on"},
+  {"our_finding": null, "their_rule": "Appendix B test vectors", "same_question": "theirs_only",
+   "their_text": "chains that must verify and adversarial chains that must be rejected: widened scope, exceeded ceiling, spliced parent, exceeded depth, non-monotonic expiry, revoked entry, replayed token",
+   "ours_weaker_because": "their vectors are signed JWT chains and we verify no signature, so we cannot run any of the seven"}
+ ],
+ "who_could_settle_this": {
+  "answer": "an outsider who knows the draft and has not read our table",
+  "why_not_us": "we are the party that benefits from every row being judged 'same question'; three rows are explicitly marked different_instrument precisely because we cannot be trusted to grade them",
+  "what_we_do_not_claim": ["priority", "equivalence", "conformance", "that any of their seven vectors passes here"]
+ }
+}
