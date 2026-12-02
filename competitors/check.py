@@ -87,6 +87,11 @@ def problems(doc=None):
             out.append("%s: what_we_lack is too short to name an artifact" % who)
         if r.get("reachable") is not True:
             out.append("%s: not measured reachable (run --probe)" % who)
+        if not str(r.get("anchor") or "").strip():
+            out.append("%s: names no anchor phrase, so nothing on the cited page is checked" % who)
+        elif r.get("anchor_found") is not True:
+            out.append("%s: its anchor %r does not appear on the page it cites"
+                       % (who, r.get("anchor")))
         if r.get("label") not in vocab:
             out.append("%s: label %r is not in the vocabulary" % (who, r.get("label")))
         if r.get("verified_by") != "us":
@@ -122,10 +127,12 @@ def probe():
             with urllib.request.urlopen(req, timeout=40) as resp:
                 r["reachable"] = 200 <= resp.status < 400
                 r["status"] = resp.status
+                body = resp.read().decode("utf-8", "replace").lower()
+                r["anchor_found"] = str(r.get("anchor") or "").lower() in body
         except Exception as e:
             r["reachable"] = False
             r["status"] = getattr(e, "code", type(e).__name__)
-        print("%-12s %-5s %s" % (r["id"], r["status"], r["url"]))
+        print("%-12s %-5s anchor=%-5s %s" % (r["id"], r["status"], r.get("anchor_found"), r["url"]))
     doc["read_on"] = max(r["read_date"] for r in doc["rows"])
     with open(ROWS, "w", encoding="utf-8") as f:
         json.dump(doc, f, indent=1, ensure_ascii=False)
@@ -217,6 +224,12 @@ def selftest():
     dead = json.loads(json.dumps(doc))
     dead["rows"][0]["reachable"] = False
     c["a_row_nobody_measured_is_caught"] = bool(problems(dead))
+    no_anchor = json.loads(json.dumps(doc))
+    no_anchor["rows"][0]["anchor"] = ""
+    c["a_row_with_no_anchor_is_caught"] = bool(problems(no_anchor))
+    bad_anchor = json.loads(json.dumps(doc))
+    bad_anchor["rows"][0]["anchor_found"] = False
+    c["an_anchor_absent_from_the_page_is_caught"] = bool(problems(bad_anchor))
     bad_label = json.loads(json.dumps(doc))
     bad_label["rows"][0]["label"] = "Mostly"
     c["an_invented_label_is_caught"] = bool(problems(bad_label))
