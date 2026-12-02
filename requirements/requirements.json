@@ -79,7 +79,7 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "0586f6f723c2240db379684afbd651053b3de029e3142019b1c87ec6ceb0c4cf",
+      "sha256": "c51672faaabda81c88552133f01d6eae27379cb498ab79aa5c6d855eb21541d1",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-02",
@@ -97,6 +97,10 @@
         {
           "on": "2026-12-02",
           "why": "the page is now rendered from eleven rows in four layers with a mandated 'what we lack' column; the requirement is unchanged"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "Scorecard's link moved from github.com/ossf/scorecard (rate-limited to a 0) to scorecard.dev, which answers 200"
         }
       ]
     },
