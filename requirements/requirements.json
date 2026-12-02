@@ -147,7 +147,7 @@
       "task": "outward surface declaration",
       "outcome": "O4",
       "deliverable": "outward_check.py",
-      "sha256": "1ee1e32066af23260aa93ba7a24f2ae8713f692ccfab00260f01849429d6abab",
+      "sha256": "e4ba77df0f3e98620f231d3c7992a3024807d79724940ba90b6886074bb44e54",
       "command": "python outward_check.py --check",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-02",
@@ -157,6 +157,10 @@
         {
           "on": "2026-12-02",
           "why": "first binding; the probe receipt expires after 14 days and is not refreshed by this check"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "the page docs/outward.md is now generated from the same derived surface the check verifies, because the hand-typed version said 54 pages while the surface was 62"
         }
       ]
     },
