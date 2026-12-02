@@ -110,6 +110,63 @@ def problems(data, root=None):
     return out
 
 
+COVERAGE = os.path.join(HERE, "coverage.json")
+SKIP_DIRS = ("_local", "_remote", ".git", ".skills", "__pycache__")
+
+
+def scripts_in_tree(root=None):
+    import glob
+    root = root or ROOT
+    out = []
+    for p in glob.glob(os.path.join(root, "**", "*.py"), recursive=True):
+        rel = os.path.relpath(p, root).replace("\\", "/")
+        if any(part in rel.split("/") for part in SKIP_DIRS):
+            continue
+        out.append(rel)
+    return sorted(out)
+
+
+def coverage_problems(data, root=None):
+    """Every script is either governed by a requirement or declared out of scope with a reason.
+
+    Declaring something out of scope is not coverage - it is the absence of coverage, written down
+    where a reader can count it. The check exists so that a new script cannot appear in the tree
+    and quietly belong to nobody.
+    """
+    root = root or ROOT
+    out = []
+    try:
+        cov = json.load(open(COVERAGE, encoding="utf-8"))
+    except (OSError, ValueError):
+        return ["requirements/coverage.json is missing or unreadable"]
+    governed = {r.get("deliverable") for r in data.get("requirements", []) if str(r.get("deliverable") or "").endswith(".py")}
+    declared = {}
+    for e in cov.get("out_of_scope", []):
+        p = e.get("path")
+        if not p:
+            out.append("an out-of-scope entry has no path")
+            continue
+        if p in declared:
+            out.append("%s is declared out of scope twice" % p)
+        declared[p] = e
+        if not os.path.exists(os.path.join(root, p)):
+            out.append("%s is declared out of scope but does not exist" % p)
+        if not str(e.get("why_out_of_scope") or "").strip():
+            out.append("%s is declared out of scope with no reason" % p)
+        if not str(e.get("category") or "").strip():
+            out.append("%s is declared out of scope with no category" % p)
+    if set(declared) & governed:
+        out.append("a script is both governed by a requirement and declared out of scope: %s"
+                   % sorted(set(declared) & governed))
+    for p in scripts_in_tree(root):
+        if p not in governed and p not in declared:
+            out.append("%s belongs to no requirement and is not declared out of scope" % p)
+    if cov.get("scripts_counted") != len(scripts_in_tree(root)):
+        out.append("coverage.json says %r scripts, the tree has %d"
+                   % (cov.get("scripts_counted"), len(scripts_in_tree(root))))
+    return out
+
+
 def render(data):
     lines = ["| req | requirement | deliverable | command | verdict | bound on |", "|---|---|---|---|---|---|"]
     for r in data.get("requirements", []):
@@ -169,6 +226,9 @@ def selftest():
         r["verdict"] != "VERIFIED" for r in here["requirements"])
     checks["every_hash_is_bound"] = all(
         r["sha256"] == sha(os.path.join(ROOT, r["deliverable"])) for r in here["requirements"])
+    checks["every_script_is_accounted_for"] = coverage_problems(here) == []
+    checks["emptying_the_requirement_list_fails_coverage"] = bool(
+        coverage_problems({"requirements": []}))
     good = all(checks.values())
     print(json.dumps({"ok": good, "checks": checks}, ensure_ascii=False, indent=2))
     return 0 if good else 1
@@ -195,19 +255,22 @@ def main(argv=None):
             return 2
         return resign(data, a.resign, a.why)
     bad_ = problems(data)
+    cov_bad = coverage_problems(data)
     if a.json:
         print(json.dumps({"tool": "requirements/requirements.py",
                           "requirements": len(data.get("requirements", [])),
-                          "problems": bad_}, ensure_ascii=False, indent=2))
+                          "problems": bad_ + cov_bad}, ensure_ascii=False, indent=2))
         return 0
     if a.check:
-        for b in bad_:
+        for b in bad_ + cov_bad:
             print("FAIL " + b)
-        if bad_:
+        if bad_ or cov_bad:
             return 2
         n = len(data.get("requirements", []))
-        print("%d requirements traced to a deliverable and a command, %d of them bound to a "
-              "matching sha256; no verdict is VERIFIED" % (n, n))
+        total = len(scripts_in_tree())
+        print("%d requirements traced to a deliverable and a command, %d bound to a matching "
+              "sha256; %d of %d scripts governed, the rest declared out of scope with reasons; "
+              "no verdict is VERIFIED" % (n, n, n - 1, total))
         return 0
     print(render(data))
     return 0
