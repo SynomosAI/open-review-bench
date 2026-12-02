@@ -1,7 +1,7 @@
 {
  "tool": "competitors/rows.json",
- "read_on": "2026-12-02",
- "note": "One row per work this repository compares itself to. Every row carries a link, a read date, a label from a fixed six-word vocabulary, and a statement of who verified the reading - and only 'us' exists as a possible value today, because no author of these works has read our table.",
+ "read_on": "2026-12-03",
+ "note": "One row per work this repository compares itself to, in four layers, each with the column that decides things: what_we_lack. Every row carries a link, a read date, a label from a fixed six-word vocabulary, a measured reachability, and a statement of who verified the reading - and only 'us' exists as a possible value today, because no author of these works has read our table.",
  "vocabulary": [
   "Exact",
   "Partial",
@@ -13,78 +13,172 @@
  "rows": [
   {
    "id": "aip",
+   "layer": "upstream",
    "work": "draft-prakash-aip",
    "url": "https://datatracker.ietf.org/doc/draft-prakash-aip/",
    "label": "Partial",
-   "read_date": "2026-12-02",
+   "read_date": "2026-12-03",
    "verified_by": "us",
+   "reachable": true,
    "what_they_specify": "a normative attenuation walk: at each hop, tools, budget, domains and time may only narrow, with a bound on depth and named failures",
+   "what_we_lack": "an execution of their §3.4 wildcard semantics against a running implementation; we read the draft and re-implement its rules in our own files",
    "maps": {
     "scope_widens": "Partial",
     "expires_widens": "Partial",
     "budget_widens": "Partial",
     "depth_exceeded": "Partial"
-   }
+   },
+   "status": 200
   },
   {
    "id": "aat",
+   "layer": "upstream",
    "work": "draft-niyikiza-oauth-attenuating-agent-tokens",
    "url": "https://datatracker.ietf.org/doc/draft-niyikiza-oauth-attenuating-agent-tokens/",
    "label": "Partial",
-   "read_date": "2026-12-02",
+   "read_date": "2026-12-03",
    "verified_by": "us",
+   "reachable": true,
    "what_they_specify": "a typed constraint vocabulary with a normative subsumption relation, so monotonicity is checkable structurally without calling a service",
+   "what_we_lack": "a parser for their typed constraint grammar; our argument-subsumption check works on our own JSON schema, not on theirs",
    "maps": {
     "scope_widens": "Partial",
     "budget_widens": "Conceptual"
-   }
+   },
+   "status": 200
   },
   {
-   "id": "biscuit",
-   "work": "Eclipse Biscuit",
-   "url": "https://doc.biscuitsec.org/",
-   "label": "Conceptual",
-   "read_date": "2026-12-02",
+   "id": "wimse_chain",
+   "layer": "upstream",
+   "work": "draft-asor-wimse-agent-delegation-chain",
+   "url": "https://www.ietf.org/archive/id/draft-asor-wimse-agent-delegation-chain-00.html",
+   "label": "Partial",
+   "read_date": "2026-12-03",
    "verified_by": "us",
-   "what_they_specify": "decentralized verification with public keys and offline attenuation; policy enforced with a logic language",
-   "maps": {
-    "scope_widens": "Conceptual",
-    "authority_not_resolvable": "Conceptual"
-   }
-  },
-  {
-   "id": "macaroons",
-   "work": "Macaroons",
-   "url": "https://research.google/pubs/macaroons-cookies-with-contextual-caveats-for-decentralized-authorization-in-the-cloud/",
-   "label": "Conceptual",
-   "read_date": "2026-12-02",
-   "verified_by": "us",
-   "what_they_specify": "credentials with nested chained MACs; any holder attenuates by appending a caveat; the service checks every caveat when it is used",
-   "maps": {
-    "scope_widens": "Conceptual"
-   }
-  },
-  {
-   "id": "openfga",
-   "work": "OpenFGA",
-   "url": "https://openfga.dev/",
-   "label": "Unsupported",
-   "read_date": "2026-12-02",
-   "verified_by": "us",
-   "what_they_specify": "relation-based fine-grained authorization: a model in a DSL plus relationship tuples, answered at runtime",
-   "maps": {}
+   "reachable": true,
+   "what_they_specify": "a delegation-chain format with seven worked vectors in Appendix B, so a chain can be checked for shape and for who was allowed to sign what",
+   "what_we_lack": "signature verification: we cannot verify any of the seven vectors, so we cannot tell a valid chain from a forged one",
+   "maps": {},
+   "status": 200
   },
   {
    "id": "rfc9396",
+   "layer": "upstream",
    "work": "RFC 9396",
    "url": "https://www.rfc-editor.org/rfc/rfc9396",
    "label": "Conceptual",
-   "read_date": "2026-12-02",
+   "read_date": "2026-12-03",
    "verified_by": "us",
+   "reachable": true,
    "what_they_specify": "one request parameter, authorization_details, carrying fine-grained authorization data in OAuth messages",
+   "what_we_lack": "a normative-grammar parser for authorization_details; our checks never touch an OAuth message",
    "maps": {
     "scope_widens": "Conceptual"
-   }
+   },
+   "status": 200
+  },
+  {
+   "id": "aivs",
+   "layer": "upstream",
+   "work": "draft-stone-aivs",
+   "url": "https://datatracker.ietf.org/doc/html/draft-stone-aivs",
+   "label": "Conceptual",
+   "read_date": "2026-12-03",
+   "verified_by": "us",
+   "reachable": true,
+   "what_they_specify": "an audit/attestation vocabulary with issuer, subject and relying-party roles, and a registry of identifiers",
+   "what_we_lack": "a mapping past field names: we compare the field set and have never walked one of their flows end to end",
+   "maps": {},
+   "status": 200
+  },
+  {
+   "id": "scorecard",
+   "layer": "peer",
+   "work": "OpenSSF Scorecard",
+   "url": "https://github.com/ossf/scorecard",
+   "label": "Unsupported",
+   "read_date": "2026-12-03",
+   "verified_by": "us",
+   "reachable": true,
+   "what_they_specify": "a set of automated repository-hygiene checks with published weights, rolled into one number projects display",
+   "what_we_lack": "a score with published weights and any adopter displaying it; our checks report pass/fail, never a number someone else quotes",
+   "maps": {},
+   "status": 200
+  },
+  {
+   "id": "slsa",
+   "layer": "peer",
+   "work": "SLSA",
+   "url": "https://slsa.dev/",
+   "label": "Unsupported",
+   "read_date": "2026-12-03",
+   "verified_by": "us",
+   "reachable": true,
+   "what_they_specify": "build levels tied to provenance attestations, so a consumer can check what produced an artifact rather than trusting the producer",
+   "what_we_lack": "provenance for our own build: we cannot say which machine or command produced these files, which is exactly what SLSA would ask us",
+   "maps": {},
+   "status": 200
+  },
+  {
+   "id": "biscuit",
+   "layer": "downstream",
+   "work": "Eclipse Biscuit",
+   "url": "https://doc.biscuitsec.org/",
+   "label": "Conceptual",
+   "read_date": "2026-12-03",
+   "verified_by": "us",
+   "reachable": true,
+   "what_they_specify": "decentralized verification with public keys and offline attenuation; policy enforced with a logic language",
+   "what_we_lack": "a running implementation to test against: every check in this repository reads files, none calls a verifier",
+   "maps": {
+    "scope_widens": "Conceptual",
+    "authority_not_resolvable": "Conceptual"
+   },
+   "status": 200
+  },
+  {
+   "id": "openfga",
+   "layer": "downstream",
+   "work": "OpenFGA",
+   "url": "https://openfga.dev/",
+   "label": "Unsupported",
+   "read_date": "2026-12-03",
+   "verified_by": "us",
+   "reachable": true,
+   "what_they_specify": "relation-based fine-grained authorization: a model in a DSL plus relationship tuples, answered at runtime",
+   "what_we_lack": "any query against a decision engine: we have no runtime component that answers an authorization question",
+   "maps": {},
+   "status": 200
+  },
+  {
+   "id": "spire",
+   "layer": "downstream",
+   "work": "SPIFFE / SPIRE",
+   "url": "https://spiffe.io/",
+   "label": "Unsupported",
+   "read_date": "2026-12-03",
+   "verified_by": "us",
+   "reachable": true,
+   "what_they_specify": "workload identity issued at runtime, with short-lived credentials and a registry of workloads",
+   "what_we_lack": "a deployment: no SPIRE server has ever run against these checks, so our workload-identity claims are read, not exercised",
+   "maps": {},
+   "status": 200
+  },
+  {
+   "id": "macaroons",
+   "layer": "adjacent",
+   "work": "Macaroons",
+   "url": "https://www.ndss-symposium.org/ndss2014/macaroons-cookies-contextual-caveats-decentralized-authorization-cloud/",
+   "label": "Conceptual",
+   "read_date": "2026-12-03",
+   "verified_by": "us",
+   "reachable": true,
+   "what_they_specify": "credentials with nested chained MACs; any holder attenuates by appending a caveat; the service checks every caveat when it is used",
+   "what_we_lack": "a single reproduced proof step from the paper; we cite the construction and never check a MAC",
+   "maps": {
+    "scope_widens": "Conceptual"
+   },
+   "status": 200
   }
  ]
 }
