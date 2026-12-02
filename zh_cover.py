@@ -23,7 +23,7 @@ MARK_END = "<!-- zh:end -->"
 def pages():
     out = []
     for base, dirs, files in os.walk(HERE):
-        dirs[:] = [d for d in dirs if not d.startswith(("_", ".")) and
+        dirs[:] = [d for d in dirs if not d.startswith("_") and d != ".git" and
                    d not in ("out", "out_nine", "imports", "import", "uc30", "fixtures")]
         for f in sorted(files):
             if f.endswith(".md"):
