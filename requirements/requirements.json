@@ -98,7 +98,7 @@
       "task": "anti-gaming catalogue",
       "outcome": "O6",
       "deliverable": "gaming/vectors.py",
-      "sha256": "b9da700ced8c4145314caf8d6a6ad0f246b967b80e615eedaf7710362bbacbbc",
+      "sha256": "bf0b7f0639bef6d81edfaf211349559f5e6a911cd629a6cf0389b08e4af174d5",
       "command": "python gaming/vectors.py --check",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-02",
@@ -116,6 +116,10 @@
         {
           "on": "2026-12-02",
           "why": "g7 is closed today, so the selftest now names the two remaining open gaps (g8, g9) instead of three; same rule, new bytes"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "g8 is closed today, so the selftest now names the one remaining open gap (g9); same rule, new bytes"
         }
       ]
     },
@@ -219,6 +223,25 @@
         {
           "on": "2026-12-03",
           "why": "first binding; it checks shape only, so no receipt can be VERIFIED by it"
+        }
+      ]
+    },
+    {
+      "id": "R11",
+      "requirement": "a contribution record counts effects, not filings, and cannot be padded by splits or duplicates",
+      "task": "the contribution record",
+      "outcome": "O6",
+      "deliverable": "contributions/ledger.py",
+      "sha256": "710bd966db600e3e80fb3c0abf5bded7980c2fcee5b8199428b3b93bc7618835",
+      "command": "python contributions/ledger.py --selftest",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-03",
+      "review_scope": "the fixed effect vocabulary, duplicate and split refusal, the empty ledger counting zero",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-03",
+          "why": "first binding; the record is empty, so the rule is exercised and the count is still 0"
         }
       ]
     }
