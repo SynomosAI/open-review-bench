@@ -737,3 +737,27 @@ copy is wrong in the same way - the hash comparison is against that same invento
 self-consistent rather than independently checked. And 247 of 248: the one skipped file is
 `publish/inventory.json` itself, which always records the version before it, so it can never match
 itself. That skip is a hole of exactly one file, declared here rather than hidden.
+
+## day 39 - asking someone else what we published
+
+Yesterday's copy check compares the inventory with a copy built from the inventory. Same source twice:
+if the inventory is wrong, both are wrong together and the check still says ok. That is
+self-consistency, and day 38's own note said so.
+
+`publish/tarball_check.py` breaks the circle by asking GitHub's tarball endpoint - public, tokenless,
+and indifferent to us - what it serves at the frozen commit, then hashes each served file the way git
+does and compares it with `publish/inventory.json`.
+
+First run, immediately red: 0 missing, 0 extra, **42 differing**. Cause is this machine, not GitHub:
+42 files were pushed with CRLF, while the inventory records the LF-normalised hash. So the repository
+we publish carries mixed line endings, and our own record of it hides that. The check now counts those
+under their own heading - "differ only by line endings (served as CRLF, recorded as LF)" - which prints
+the number 42 on every run instead of normalising it out of sight.
+
+At `c40a570`: 248 served, 248 listed, 0 missing, 0 extra, 0 differing, 42 CRLF. That is the closest
+thing to a third party saying our published tree is what we claim it is, and it still is not a third
+party saying the work is good.
+
+What it does not say: the 42 CRLF files are still CRLF in the published repository - a reader on a
+link-fetching tool may see different bytes than we measure; and the tarball is one endpoint's view,
+not `git clone`, so `.gitattributes` or archive substitutions would not show up here.
