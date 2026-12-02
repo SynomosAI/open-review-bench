@@ -1,31 +1,42 @@
 #!/usr/bin/env python3
-"""The comparison table on the page and the rows behind it, kept from drifting apart.
+"""The comparison table, its rows, and the one column that matters: what we are worse at.
 
-COMPETITORS.md states, in prose, how six works relate to this repository. competitors/rows.json states
-the same six as data. Prose rots: a link gets dropped from a line, a read date moves, a label becomes
-"Partial" in the data and "most of it" on the page. This holds the two together mechanically:
+`COMPETITORS.md` used to be six rows saying how other works relate to this repository. That answers
+"do we cover the same ground", which is the flattering question. It never said what those works have
+that we do not, so it could not be used to decide anything.
 
-  every row's URL appears on exactly one page line, and that line carries the row's read date
-  every label and every per-finding mapping comes from the six-word vocabulary
-  verified_by is exactly "us" - no author of these works has read the table
-  every finding named in a mapping is a finding of delegation/chain_check.py
-  no row claims priority, superiority or conformance
+This file is the same table with four layers and a mandatory column:
 
-    python competitors/check.py            # one line per row
-    python competitors/check.py --check
+  upstream   the specifications this repository reviews - where the rules come from
+  peer       other assurance instruments - the things that would grade us
+  downstream implementations that would consume a finding - the things that would use us
+  adjacent   research lineage - where the ideas came from
+
+Every row must state `what_we_lack`: a concrete artifact or capability the other work has and we do
+not. "Nothing" is refused, an empty string is refused. Every row must also carry `reachable`, measured
+by `--probe`, so a row cannot point at a page nobody can open. The page is rendered from the rows, so
+prose cannot drift from data.
+
+    python competitors/check.py            # one line per row, with what we lack
+    python competitors/check.py --check    # exit 2 on any problem
+    python competitors/check.py --probe    # re-measure reachability, rewrite rows.json
+    python competitors/check.py --render   # rewrite COMPETITORS.md from rows.json
     python competitors/check.py --selftest
 """
 import argparse
 import json
 import os
 import sys
+import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 ROWS = os.path.join(HERE, "rows.json")
 PAGE = os.path.join(ROOT, "COMPETITORS.md")
 CHAIN = os.path.join(ROOT, "delegation", "chain_check.py")
-BANNED = ("首创", "全面超越", "superior", "better than", "conformance", "outperforms")
+LAYERS = ("upstream", "peer", "downstream", "adjacent")
+BANNED = ("首创", "全面超越", "superior", "better than", "conformance", "outperforms", "最好")
+REFUSED_LACKS = ("", "nothing", "none", "n/a", "无")
 
 
 def load_rows():
@@ -54,14 +65,28 @@ def problems(doc=None):
     known = findings()
     lines = page_lines()
     out = []
-    ids = [r["id"] for r in doc["rows"]]
+    rows = doc["rows"]
+    ids = [r["id"] for r in rows]
     if len(set(ids)) != len(ids):
         out.append("two rows share an id")
-    for r in doc["rows"]:
+    for layer in LAYERS:
+        if not any(r.get("layer") == layer for r in rows):
+            out.append("no row is in the %s layer, so the table is silent about it" % layer)
+    for r in rows:
         who = r.get("id") or "unnamed"
-        for k in ("work", "url", "label", "read_date", "verified_by", "what_they_specify"):
+        for k in ("work", "url", "label", "read_date", "verified_by", "what_they_specify",
+                  "what_we_lack", "layer"):
             if not str(r.get(k) or "").strip():
                 out.append("%s: missing %s" % (who, k))
+        if r.get("layer") not in LAYERS:
+            out.append("%s: layer %r is not one of %s" % (who, r.get("layer"), ", ".join(LAYERS)))
+        lack = str(r.get("what_we_lack") or "").strip().lower()
+        if lack in REFUSED_LACKS:
+            out.append("%s: says it lacks nothing, which is the one thing a row may not say" % who)
+        elif lack and len(lack) < 12:
+            out.append("%s: what_we_lack is too short to name an artifact" % who)
+        if r.get("reachable") is not True:
+            out.append("%s: not measured reachable (run --probe)" % who)
         if r.get("label") not in vocab:
             out.append("%s: label %r is not in the vocabulary" % (who, r.get("label")))
         if r.get("verified_by") != "us":
@@ -74,13 +99,13 @@ def problems(doc=None):
             out.append("%s: its URL appears on %d page lines" % (who, len(hit)))
         elif r.get("read_date") and r["read_date"] not in hit[0]:
             out.append("%s: the page line does not carry the read date %s" % (who, r.get("read_date")))
+        if r.get("what_we_lack") and hit and "lack" not in hit[0].lower():
+            out.append("%s: the page line does not show what we lack" % who)
         for f, lab in (r.get("maps") or {}).items():
             if f not in known:
                 out.append("%s: maps names %r, which is not a finding of chain_check.py" % (who, f))
             if lab not in vocab:
                 out.append("%s: maps %s to %r, outside the vocabulary" % (who, f, lab))
-        if not str(r.get("what_they_specify") or "").strip():
-            out.append("%s: does not say what they specify" % who)
     text = json.dumps(doc, ensure_ascii=False).lower()
     for b in BANNED:
         if b.lower() in text:
@@ -88,25 +113,84 @@ def problems(doc=None):
     return out
 
 
+def probe():
+    """Measure each row's URL and rewrite rows.json with the result."""
+    doc = load_rows()
+    for r in doc["rows"]:
+        try:
+            req = urllib.request.Request(r["url"], headers={"User-Agent": "Mozilla/5.0 orb-probe"})
+            with urllib.request.urlopen(req, timeout=40) as resp:
+                r["reachable"] = 200 <= resp.status < 400
+                r["status"] = resp.status
+        except Exception as e:
+            r["reachable"] = False
+            r["status"] = getattr(e, "code", type(e).__name__)
+        print("%-12s %-5s %s" % (r["id"], r["status"], r["url"]))
+    doc["read_on"] = max(r["read_date"] for r in doc["rows"])
+    with open(ROWS, "w", encoding="utf-8") as f:
+        json.dump(doc, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+    return doc
+
+
+HEADS = {
+    "upstream": "## Upstream: the specifications this repository reviews",
+    "peer": "## Peers: other assurance instruments, the things that would grade us",
+    "downstream": "## Downstream: implementations that would consume a finding",
+    "adjacent": "## Adjacent: research lineage, where the ideas came from",
+}
+
+
+def render(doc=None):
+    doc = load_rows() if doc is None else doc
+    out = [
+        "# Works this repository compares itself to",
+        "",
+        "Generated by `competitors/check.py --render` from `competitors/rows.json`. Do not edit by hand.",
+        "",
+        "Every row carries a link, a read date measured by `--probe`, a label from a six-word "
+        "vocabulary, and the column this page exists for: **what we lack**. A row that cannot name "
+        "something the other work has and we do not is refused by the checker.",
+        "",
+        "`verified_by` is `us` on every row. No author of these works has read this table, so nothing "
+        "here is a statement from them about us.",
+        "",
+    ]
+    for layer in LAYERS:
+        rows = [r for r in doc["rows"] if r["layer"] == layer]
+        out.append(HEADS[layer])
+        out.append("")
+        for r in rows:
+            out.append("- **%s** — %s, read %s — <%s> — we lack: %s"
+                       % (r["work"], r["label"], r["read_date"], r["url"], r["what_we_lack"]))
+            out.append("  - what they specify: %s" % r["what_they_specify"])
+        out.append("")
+    with open(PAGE, "w", encoding="utf-8") as f:
+        f.write("\n".join(out).rstrip("\n") + "\n")
+    print("rendered %d rows into %s" % (len(doc["rows"]), os.path.relpath(PAGE, ROOT)))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--probe", action="store_true")
+    ap.add_argument("--render", action="store_true")
     a = ap.parse_args(argv)
     if a.selftest:
         return selftest()
+    if a.probe:
+        probe()
+    if a.render:
+        render()
+        return 0
     bad = problems()
     if a.check and bad:
         for b in bad:
             print("FAIL " + b)
         return 2
-    if a.check:
-        doc = load_rows()
-        print("%d rows: link on the page, read date on the same line, label and mappings from the "
-              "six-word vocabulary, verified by us and only by us" % len(doc["rows"]))
-        return 0
     for r in load_rows()["rows"]:
-        print("%-12s %-12s %s" % (r["id"], r["label"], r["url"]))
+        print("%-12s %-11s %-12s %s" % (r["id"], r["layer"], r["label"], r["what_we_lack"][:64]))
     for b in bad:
         print("note " + b)
     return 0
@@ -116,6 +200,23 @@ def selftest():
     c = {}
     doc = load_rows()
     c["the_file_passes"] = problems() == []
+    c["all_four_layers_have_a_row"] = all(
+        any(r["layer"] == l for r in doc["rows"]) for l in LAYERS)
+    dropped = json.loads(json.dumps(doc))
+    dropped["rows"] = [r for r in dropped["rows"] if r["layer"] != "peer"]
+    c["a_layer_with_no_rows_is_caught"] = bool(problems(dropped))
+    bad_layer = json.loads(json.dumps(doc))
+    bad_layer["rows"][0]["layer"] = "somewhere"
+    c["an_invented_layer_is_caught"] = bool(problems(bad_layer))
+    empty = json.loads(json.dumps(doc))
+    empty["rows"][0]["what_we_lack"] = "nothing"
+    c["a_row_that_lacks_nothing_is_caught"] = bool(problems(empty))
+    short = json.loads(json.dumps(doc))
+    short["rows"][0]["what_we_lack"] = "less"
+    c["a_lack_too_short_to_name_an_artifact_is_caught"] = bool(problems(short))
+    dead = json.loads(json.dumps(doc))
+    dead["rows"][0]["reachable"] = False
+    c["a_row_nobody_measured_is_caught"] = bool(problems(dead))
     bad_label = json.loads(json.dumps(doc))
     bad_label["rows"][0]["label"] = "Mostly"
     c["an_invented_label_is_caught"] = bool(problems(bad_label))
