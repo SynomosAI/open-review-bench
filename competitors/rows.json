@@ -73,7 +73,7 @@
    "verified_by": "us",
    "reachable": true,
    "what_they_specify": "a delegation-chain format with one invariant - each hop narrows the last - and Appendix B that names a reference implementation (attenu-guard) plus seven vector categories: widened scope, exceeded ceiling, spliced parent, exceeded depth, non-monotonic expiry, revoked entry, replayed token",
-   "what_we_lack": "signature verification: our seven adversarial chains (interop/wimse_vectors.py) exercise the seven categories as shape rules, but an unsigned chain and a forged one are identical to us, and we have never run attenu-guard's own vectors",
+   "what_we_lack": "signature verification: our seven adversarial chains (interop/wimse_vectors.py) decide shape only, and interop/proof_gap.py measures why - 0 of 22 hops in our records carry any proof material, and a chain that widens its scope carries a valid MAC under our own construction",
    "maps": {},
    "status": 200,
    "anchor": "attenu-guard",
@@ -83,7 +83,7 @@
    "quote_kind": "sentence",
    "quote_word_bounded": true,
    "quote_sentence_start": false,
-   "quote_supports": "supports that the vectors accompany the draft rather than sit inside Appendix B; it does not show that we ever ran them, and we have not."
+   "quote_supports": "supports that the vectors accompany the draft rather than sit inside Appendix B; it does not show that we ever ran them - we have not - and our records carry no proof material for a verifier to check"
   },
   {
    "id": "rfc9396",
