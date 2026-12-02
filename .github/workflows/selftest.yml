@@ -17,6 +17,16 @@ jobs:
     steps:
       - name: fetch the repository without using any action
         run: git clone --depth 1 "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" .
+      - name: check out the commit under test, and say it when that is a replay
+        run: |
+          git fetch --depth 1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          head=$(git ls-remote origin refs/heads/main | cut -f1)
+          if [ "$GITHUB_SHA" != "$head" ]; then
+            echo "::warning title=replay of another commit::this run tests $GITHUB_SHA, while main is at $head. A red below describes that commit, not the repository's current state."
+          else
+            echo "this run tests the head of main ($head)"
+          fi
       - name: install the one dependency
         run: python3 -m pip install --quiet -r requirements.txt
       - name: seats, seven checks
