@@ -115,6 +115,16 @@ def check(data, receipts):
     bad = []
     for problem in receipt_problems(receipts):
         bad.append("receipt refused: " + problem)
+    # Two claims under one id make every later reference ambiguous, so it is refused before the
+    # ladders are read - found by mutation (gaming/mutation.py), not by reading the file, 2026-12-03.
+    seen = {}
+    for c in data.get("claims", []):
+        cid = c.get("id")
+        if cid in seen:
+            bad.append("%s: this id is used by more than one claim; a reference to it cannot say "
+                       "which claim it means" % cid)
+        else:
+            seen[cid] = True
     for c in data.get("claims", []):
         ok, why = support(c, receipts)
         if not ok:
