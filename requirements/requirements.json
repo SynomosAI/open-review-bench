@@ -83,7 +83,7 @@
    "command": "python linkcheck.py",
    "verdict": "UNVERIFIED",
    "reviewed_on": "2026-12-03",
-   "review_scope": "eleven rows; eight quote a sentence naming their gap, and the three that do not print the measured reason instead of an argument",
+   "review_scope": "eleven rows; the counted reason beside the three abstentions no longer counts site menus as sentences",
    "verification_method": "own run, single operator",
    "history": [
     {
@@ -161,6 +161,10 @@
     {
      "on": "2026-12-03",
      "why": "abstention on three rows is now backed by a counted fact (0 words, or 0 quotable sentences), not by my word"
+    },
+    {
+     "on": "2026-12-03",
+     "why": "the counter's second false positive (a 2061-character menu dump) was found and excluded; aivs 21->17, spire 103->100"
     }
    ]
   },
@@ -388,7 +392,7 @@
    "task": "the four-layer table",
    "outcome": "O5",
    "deliverable": "competitors/check.py",
-   "sha256": "6a674a37c6af298da0bc954e58d9f625168b3eeb7e46bf5cb8c25bb132a1db27",
+   "sha256": "260d232e3c6119508d5acdcb036303249f9f4604175fc0ac091656700cc03a9d",
    "command": "python competitors/check.py --selftest",
    "verdict": "UNVERIFIED",
    "reviewed_on": "2026-12-03",
@@ -462,6 +466,10 @@
     {
      "on": "2026-12-03",
      "why": "probe now counts the gap word and the quotable sentences per page; the checker reddens an abstention the page did not force"
+    },
+    {
+     "on": "2026-12-03",
+     "why": "a candidate sentence with three or more site-chrome words is not an offer; selftest 37 -> 39"
     }
    ]
   },
