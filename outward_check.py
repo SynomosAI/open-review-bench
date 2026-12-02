@@ -29,7 +29,7 @@ CMD_RE = re.compile(r"python3? ([a-z0-9_./-]+\.py)((?: [^\n`|]*)?)")
 
 def docs():
     for base, dirs, files in os.walk(HERE):
-        dirs[:] = [d for d in dirs if not d.startswith(("_", ".")) and d not in SKIP_DIRS]
+        dirs[:] = [d for d in dirs if not d.startswith("_") and d != ".git" and d not in SKIP_DIRS]
         for f in sorted(files):
             if f.endswith(".md"):
                 yield os.path.join(base, f)
