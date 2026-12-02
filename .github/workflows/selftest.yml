@@ -201,3 +201,8 @@ jobs:
       - name: the seven categories WIMSE names must each be rejected
         run: |
           python3 interop/wimse_vectors.py --selftest
+
+      - name: a proof shows who said it and not whether it was allowed
+        run: |
+          python3 interop/proof_gap.py --selftest
+          python3 interop/proof_gap.py --check
