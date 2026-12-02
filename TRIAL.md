@@ -1000,3 +1000,25 @@ claim, it is only refusing to let the claim drift.
 What this does not fix: R18's expected values are ours. The seven structural cases and the four
 verifier refusals are all judged by code we wrote against a reading we made; a stranger with the file
 can recompute them, and none of them is thereby verified.
+
+## day 50 - a runbook whose numbers are checked
+
+R18 said the file must count and must demonstrate. It said nothing about a stranger being able to
+follow it. Now `docs/runbook-proof-gap.md` is one page: what you need (python3, nothing else), the
+one command, five stable output lines, what each line means, a table of what to look at when it
+fails, and what the whole thing does not prove.
+
+The five lines are not typed into the gate. `proof_gap.py` prints them from the same run that decides
+`ok`, and `--check` compares them with the marked block in the runbook. Change the fixtures and the
+hop count moves; the gate then fails with "the runbook's expected output is ..., this run printed ...".
+Hand-editing the numbers to match is possible, and that is the one cheat the check cannot see - but it
+makes the runbook disagree with the next run, which is exactly what a reader would notice.
+
+One thing this forced into the open: a new English page with no Chinese counterpart moves the coverage
+table, so `zh_cover.py` now reads **22 mirrored / 24 not, of 68 pages**. The runbook is one of the 24.
+A Chinese reader clicking it lands in English, and the table says so rather than implying a translation
+that does not exist.
+
+What a stranger still cannot check: whether our run is the run they would get on another machine with
+another Python, and whether the seven structural rejections are judged correctly. The runbook tells
+them where to look; it cannot read the draft for them.
