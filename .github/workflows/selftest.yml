@@ -118,7 +118,7 @@ jobs:
       - name: five lessons, each with a shelf life
         run: python3 lessons/lessons.py --selftest && python3 lessons/lessons.py --check
 
-      - name: ten attacks, six caught, four named as open
+      - name: ten attacks, seven caught, three named as open
         run: python3 gaming/vectors.py --selftest && python3 gaming/vectors.py --check
 
       - name: test purposes and the two-page attachment
