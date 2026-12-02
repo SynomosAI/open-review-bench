@@ -374,13 +374,15 @@ def _sentence_start(body, at):
 
 
 CODE_NOISE = ("`", "{", "}", "=>", "_jsx", "document.", "window.", "const ", "function(")
+SITE_CHROME = ("navigation", "docs", "playground", "install", "settings", "blog", "pricing",
+               "sign up", "log in", "adopters", "reporting")
 
 
 def count_quotable(body, words):
     """How many whole sentences on this page both name the capability and open after a stop.
 
-    A sentence with code syntax in it is not a sentence a reader can quote, so page markup and
-    viewer scripts are not counted as offers."""
+    A sentence with code syntax in it is not a sentence a reader can quote, and neither is a run of
+    the site's own menu: page markup, viewer scripts and navigation are not offers."""
     n = 0
     for m in re.finditer(r"[.?!]\s", body):
         start = m.end()
@@ -395,6 +397,9 @@ def count_quotable(body, words):
         if not _sentence_start(body, at) or not _bounded(body, at, len(seg)):
             continue
         if any(c in seg for c in CODE_NOISE):
+            continue
+        hits = sum(1 for c in SITE_CHROME if c in seg.lower())
+        if hits >= 3:
             continue
         if any(outside_brackets(seg, w) for w in words):
             n += 1
@@ -686,6 +691,11 @@ def selftest():
     c["code_syntax_is_not_counted_as_a_quotable_sentence"] = count_quotable(
         "A viewer script sets runtime here. if(!script){script=document.createElement(`script`)} and "
         "runtime.selectLanguages picks a language.", ["runtime"]) == 0
+    c["a_menu_dump_is_not_counted_as_a_quotable_sentence"] = count_quotable(
+        "Navigation Docs Concepts Configuration Options Install SDK Client Playground Reporting "
+        "Adopters Blog Pricing Settings Sign up Log in Documentation Setup Configure Deployment "
+        "runtime runtime runtime and more runtime text that keeps running past eighty characters.",
+        ["runtime"]) == 0
     alien = json.loads(json.dumps(doc))
     alien["rows"][0]["maps"] = {"authority_shifts": "Partial"}
     c["a_finding_that_does_not_exist_is_caught"] = bool(problems(alien))
