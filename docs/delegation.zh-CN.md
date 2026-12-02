@@ -36,7 +36,7 @@
 
 ```
 python delegation/chain_check.py --check      # 记录里的期望值仍与检查器一致
-python delegation/chain_check.py --selftest   # 检查器还会咬人（48 项）
+python delegation/chain_check.py --selftest   # 检查器还会咬人（57 项）
 python delegation/chain_check.py --file 你的链.json
 ```
 
