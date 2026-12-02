@@ -19,6 +19,7 @@ Written 2026-12-02. Every number below is reproducible with the commands in the 
 | field coverage | 20 / 20 fields carry at least one non-N/A finding |
 | reason codes | 38 defined, 38 reachable by a fixture or battery case |
 | batch chaining | RFC 9162 consistency proof verified when `batch.prev` is present; 780 (m, n) pairs generated and verified |
+| outsider packet | `tools/outward_packet.py` builds one zip; `tools/verify_packet.py` recomputes its manifest root and runs six checks, printing a receipt a stranger can send back. No outsider has run it yet. |
 | metamorphic | 6 relations over 64 fixtures (key order, unknown field, id spelling, uniform time shift, UTC notation, ordering): 0 violations |
 | signed tree head | a `batch.prev.sth` is verified against a key the run is told to trust (`--sth-key`), and the head must name the key it came from (RFC 6962 3.2 key id); `tools/sth_sign.py` signs one over the RFC 6962 3.5 structure |
 | receipt signature | sign/verify mechanism tested 5/5; published receipt unsigned |

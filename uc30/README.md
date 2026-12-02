@@ -25,6 +25,8 @@ tools/receipt_selfcheck.py       sign a receipt with an external key, then try t
 tools/consistency_selfcheck.py   RFC 9162 consistency proofs, generated, verified, then broken
 tools/sth_sign.py                sign a tree head over the RFC 6962 3.5 bytes; the judge verifies one with --sth-key
 tools/metamorphic.py             look for decisions that depend on presentation: key order, id spelling, time offset
+tools/outward_packet.py          build one zip a stranger can verify without trusting this repository
+tools/verify_packet.py           recompute its manifest root, then run every check inside it
 ```
 
 ## Run it
@@ -41,6 +43,8 @@ python tools/receipt_selfcheck.py       # 5/5 sign-verify checks
 python tools/consistency_selfcheck.py   # 780 proofs + 5 negative controls
 python tools/sth_sign.py --selfcheck    # 6/6 signed tree head checks
 python tools/metamorphic.py             # 6 relations x 64 fixtures, 0 violations
+python tools/outward_packet.py          # one zip + manifest root, for someone outside this repo
+python tools/verify_packet.py dist/<name>.zip   # what the stranger runs; prints a receipt
 python tools/mutation_score.py          # 88.0 % MSI
 ```
 

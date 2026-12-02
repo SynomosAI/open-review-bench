@@ -7,3 +7,5 @@ demo_sign_index.json
 __pycache__/
 _acc/
 _local/
+
+/dist/
