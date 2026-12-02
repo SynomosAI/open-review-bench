@@ -1,5 +1,5 @@
 {
- "commit": "1aa86bd5bb9fc0cf8a991166dddb1d3945576668",
+ "commit": "e1d193c63e45bc230c0c35a60938283c943a0f3a",
  "entries": {
   ".github/ISSUE_TEMPLATE/review-invitation.md": "e458f93b245240fd0c7e0ffa3cfef2dc4f574555",
   ".github/ISSUE_TEMPLATE/review-request.yml": "7d70cfb280faef5bfa22c2f1ff3c79b91277774e",
@@ -28,8 +28,8 @@
   "TRY.md": "4a28a003abee1908eb2baf42b3e5256effe34f8d",
   "TRY.zh-CN.md": "94a9a3454c27270e0deb00705cb6abaf4b08d6a7",
   "acceptance.py": "19c56457e7271048395abfcb5f1dae2f1175fa38",
-  "acceptance_report.json": "c948aa2bd172eb6334e785da8fc45d78975c8428",
-  "acceptance_report.md": "a5d5903019a393671fea9452200adc550cd1e7ef",
+  "acceptance_report.json": "4a8def62360b513e7af7dd38f75bb95509f4c2ac",
+  "acceptance_report.md": "e1880cfe405333268902063f2e3f693d28607211",
   "ambassador_review.py": "defc1bd9f1a886c23fbd526415d5ff320c935de2",
   "ambassadors.json": "ebb2719f6cbbed3eb6f59628c1bb4fb4d211c31e",
   "ats/ats.md": "f740bc2d53d3e9dedc0b88ebbf40989f9f6e5453",
@@ -164,7 +164,7 @@
   "panorama/ignored.json": "bd0ebb7969ee3ddb12ce774f8a2dd40b8d51f934",
   "pins_fetch.py": "a8e8720d97622823d6eeb5f6d6cfd34f096d4571",
   "probe.py": "04223da14145ec17c67d8459ad04028a18c50eba",
-  "publish/inventory.json": "fa54aee63fb118b5264681e4f00b6697229e1e18",
+  "publish/inventory.json": "352f6ff5dcf6c83088f1be540e6a6059201ba9f7",
   "publish/tarball_check.py": "337022665f602f53621e42ec6511d76a89a0aca7",
   "publish_parity.py": "0523eebe0da0e1aeb06ad089a44f3d8e1c314156",
   "receive/identity.py": "aed5fbdc4e7599e1cdcd236505ecaae599edc2de",
@@ -295,7 +295,7 @@
   "uc30/tools/verify_packet.py": "f2accf95e2572ee4fb1c30693a4267025b2ae9d7",
   "uc30/uc30-record.schema.json": "b794577bf6d0c24500290ee14bcd7022fd041dca",
   "uc30/uc30_receipt.json": "2db546d2ff6f11d7b2611e102da20924dcd8b857",
-  "uc30/uc30_report.json": "8dc94cc484faa850c818e28d070a111f64d9f032",
+  "uc30/uc30_report.json": "f353b71dccea5f9b7db11a11bfa54348f9e716c6",
   "voice.py": "6f607c86656438a78834ca22075be5a77498de6e",
   "zh_cover.py": "145fe9bda1af9ba33e8d1531a4565589fc660cc7",
   "zh_drift.py": "d9c0931c3ffcb5042de4c4ef5ec5cb8b6242ba56"
