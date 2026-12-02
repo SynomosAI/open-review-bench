@@ -188,10 +188,23 @@ def probe():
                                "scope sets over hops, and no argument is modelled anywhere in "
                                "the checker, so a path going one_of -> exact is outside what we "
                                "can decide",
+            "decided_elsewhere": {
+                "by": "interop/arg_subsumption.py",
+                "since": "2026-12-03",
+                "how": "on their own field shapes rather than by converting them into ours: "
+                       "`exact` and `one_of` are read as value sets, and a proper subset is "
+                       "narrowing; unread constraint types come back UNDECIDED with the type named",
+                "record": "interop/arg_subsumption.json",
+                "verdict_on_these_two_samples": "narrows on one row: read_file(path) 1 of 2 values",
+                "still_not_decided": "signatures, holder binding, and whether one_of means "
+                                     "'these only' or an order - we read it as a set and say so",
+            },
             "constraint_types_present": consts,
             "deepest_constraint_nesting": deepest,
         },
-        "verdict": "readable at tool-set level, not at argument level",
+        "verdict": "readable at tool-set level by our checker, and at argument level by "
+                   "interop/arg_subsumption.py; not readable through our chain dialect, which has "
+                   "no argument to model",
         "aip": aip_attempt(),
     }
 
@@ -236,6 +249,9 @@ def selftest():
     c["tool_subset_is_decided"] = p["attenuation_between_the_two_samples"]["tool_subset_holds"] is True
     c["argument_subsumption_is_refused"] = (
         p["attenuation_between_the_two_samples"]["ours_can_decide_argument_subsumption"] is False)
+    c["and_the_probe_says_where_it_is_decided"] = (
+        p["attenuation_between_the_two_samples"]["decided_elsewhere"]["by"]
+        == "interop/arg_subsumption.py")
     c["dropped_tool_is_named"] = p["attenuation_between_the_two_samples"]["parent_tools_dropped"] == [
         "search_index"]
     c["an_empty_tools_map_counts_no_arguments"] = r["argument_counts"]["search_index"] == 0
