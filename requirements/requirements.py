@@ -283,9 +283,11 @@ def main(argv=None):
             return 2
         n = len(data.get("requirements", []))
         total = len(scripts_in_tree())
-        print("%d requirements traced to a deliverable and a command, %d bound to a matching "
-              "sha256; %d of %d scripts governed, the rest declared out of scope with reasons; "
-              "no verdict is VERIFIED" % (n, n, n - 1, total))
+        governed = len([r for r in data.get("requirements", [])
+                        if str(r.get("deliverable") or "").endswith(".py")])
+        print("%d requirements traced to a deliverable and a command, every one bound to a "
+              "matching sha256; %d of %d scripts governed, the rest declared out of scope with "
+              "reasons; no verdict is VERIFIED" % (n, governed, total))
         return 0
     print(render(data))
     return 0
