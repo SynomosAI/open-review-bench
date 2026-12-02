@@ -1,0 +1,80 @@
+{
+  "note": "Every positive claim this repository makes about itself, with the weakest honest level and the artefact that decides it. A level above E2 needs an independent receipt in claims/outside_receipts.jsonl, which is empty, so nothing may be written as E3 or E4. The ladder is defined in docs/evidence-levels.md. The `refused` block holds claims we are not making: the checker refuses to let one be asserted while it is unsupported, and complains if it ever becomes supportable.",
+  "checked_on": "2026-12-02",
+  "claims": [
+    {
+      "id": "c1",
+      "claim": "Seven invariants are decided over seven recorded chains, and the expectations stored with them are recomputed rather than trusted.",
+      "level": "E2",
+      "evidence": {
+        "path": "delegation/chains.json",
+        "command": "python delegation/chain_check.py --check",
+        "note": "the file holds the chains and their declared findings; the command recomputes them"
+      }
+    },
+    {
+      "id": "c2",
+      "claim": "A chain written in AIP field names is accepted, its tools and domains become scope entries, and its expiry, depth and budget are compared.",
+      "level": "E2",
+      "evidence": {
+        "path": "delegation/aip-example.json",
+        "command": "python delegation/chain_check.py --aip delegation/aip-example.json --check",
+        "note": "three chains; one of them exists only because a budget rose"
+      }
+    },
+    {
+      "id": "c3",
+      "claim": "The two-page attachment a laboratory would read is byte-identical to what the generator writes.",
+      "level": "E2",
+      "evidence": {
+        "path": "ats/delegation-suite.pdf",
+        "command": "python ats/build_pdf.py --check",
+        "note": "the check rebuilds and compares, so a hand-edited pdf fails"
+      }
+    },
+    {
+      "id": "c4",
+      "claim": "The outward surface equals the declared list, and the receipt saying each URL was reached is not stale.",
+      "level": "E2",
+      "evidence": {
+        "path": "outward/surfaces.json",
+        "command": "python outward_check.py --check",
+        "note": "a URL that is declared but never probed fails the check"
+      }
+    },
+    {
+      "id": "c5",
+      "claim": "The programmatic answer is byte-stable and reports what it did not compare.",
+      "level": "E2",
+      "evidence": {
+        "path": "delegation/chain_check.py",
+        "command": "python delegation/chain_check.py --selftest",
+        "note": "two checks assert exactly that: the same bytes twice, and notes that are never silently empty"
+      }
+    },
+    {
+      "id": "c6",
+      "claim": "There is a filing channel an outsider can use.",
+      "level": "E1",
+      "evidence": {
+        "path": "interop/filed.jsonl",
+        "command": "python interop/filed.py --selftest",
+        "note": "the channel exists and its format is tested; the file is 0 bytes, which is the honest count of filings"
+      }
+    }
+  ],
+  "refused": [
+    {
+      "id": "c7",
+      "claim": "Someone outside this repository has read a chain and disagreed with the answer.",
+      "level": "E3",
+      "why": "claims/outside_receipts.jsonl has no entries, so there is no independent receipt to point at"
+    },
+    {
+      "id": "c8",
+      "claim": "A second implementation of this checker produces the same findings.",
+      "level": "E2",
+      "why": "no second implementation exists; one implementation cannot be its own comparison"
+    }
+  ]
+}
