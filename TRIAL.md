@@ -945,3 +945,30 @@ The gate can tell a vague line from a specific one only by shape - length, the w
 banned phrases. It cannot tell a real limitation from an invented one. A row whose `quote_supports`
 says "does not show that we ran them" while we in fact ran them would pass, and that is a lie the
 checker cannot see. What it can see is that no row is allowed to be silent about the boundary.
+
+## day 48 - "we cannot verify signatures", turned into a count
+
+The WIMSE row said signature verification is something we cannot do. A sentence. Now there is a file:
+`interop/proof_gap.py`.
+
+First it counts. Every hop of every vector we build - baseline plus the seven cases, 22 hops - is
+inspected for a signature, MAC, proof or keystream field. **0 of 22.** So the reason we do not verify
+signatures is not that we skipped it; there is nothing in our records to verify. That distinction
+matters, because "we skipped it" invites "then go do it", and the honest answer is "with what key,
+attached to what hop, by whom".
+
+Second it builds a verifier for **our own construction, not theirs**: an HMAC over each hop's
+canonical form, chained through the parent. It catches a changed number, a stale proof, a proof
+moved to another hop, and a wrong key. It does **not** catch a chain that widens its scope: attach
+valid proofs to the widened chain and it verifies, while the structural checks still refuse it. That
+is the sentence this file exists to make executable - cryptography says who said it, not whether
+saying it was allowed.
+
+The first version I wrote was wrong in the same way day 41's was: I attached fresh proofs to an
+already-tampered chain and asked whether verification failed, which it obviously did not. The test only
+means something if the proof is attached first and the byte changed after. Fixed, and now in the
+self-test as `a_changed_number_does_not`.
+
+What this file cannot show: anything about the draft's own vectors. It never touches them, it says
+"our construction" everywhere it could be misread, and `--check` scans its own body for phrases that
+would turn it into a claim about WIMSE.
