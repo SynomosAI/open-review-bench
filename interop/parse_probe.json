@@ -87,12 +87,12 @@
   },
   "with_only_our_required_fields_added": {
    "findings": [
-    "scope_widens",
     "authority_not_resolvable"
    ],
    "which_aip_would_also_report": [],
-   "false_positive": "scope_widens",
-   "explanation": "L0 permits 'tool:*' and L1 declares 'tool:search'. Their section 3.4 says an ancestor wildcard permits a narrower literal, so this hop narrows. Our comparison is literal set membership with no wildcard rule, so it reports the hop as widening: a false finding produced by our reader, on a chain their rules call correct.",
+   "false_positive": null,
+   "was_false_positive_before_2026_12_03": "scope_widens",
+   "explanation": "L0 permits 'tool:*' and L1 declares 'tool:search'. Their section 3.4 says an ancestor wildcard permits a narrower literal, so this hop narrows. On 2026-12-02 our comparison was literal set membership with no wildcard rule and reported this hop as widening: a false finding produced by our reader, on a chain their rules call correct. On 2026-12-03 the wildcard rule was implemented in delegation/chain_check.py against the clause text and four self-checks, so the finding is gone. What is still ours is the finding below.",
    "our_dialect_artifacts": [
     "authority_not_resolvable: our finding wants a hop id to resolve to; AIP establishes order by signature chaining and by issuer(Li) == delegate(L(i-1)), and we did not add a hop reference, so this finding is ours, not theirs"
    ]
