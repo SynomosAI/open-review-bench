@@ -232,5 +232,7 @@
       "what": "How far have the Chinese pages drifted from their English counterparts?",
       "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
     }
-  ]
+  ],
+  "panorama_style_count": 41,
+  "count_disclosure": "PANORAMA.md 报的是 panorama_style_count；本账多算 uc30/ 下的脚本，因为 panorama.py 按名字跳过 uc30。两个数不同是已知口径差，检查器要求差值正好等于被跳过的那几个。"
 }
