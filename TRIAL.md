@@ -761,3 +761,30 @@ party saying the work is good.
 What it does not say: the 42 CRLF files are still CRLF in the published repository - a reader on a
 link-fetching tool may see different bytes than we measure; and the tarball is one endpoint's view,
 not `git clone`, so `.gitattributes` or archive substitutions would not show up here.
+
+## day 40 - the table gained the only column that decides anything
+
+`COMPETITORS.md` was six rows saying how other works relate to us: do we cover the same ground. That
+is the flattering question, and it cannot be acted on. It never named one thing those works have that
+we do not.
+
+The table is now four layers - upstream (the specifications we review), peers (instruments that would
+grade us), downstream (implementations that would consume a finding), adjacent (research lineage) -
+and eleven rows. Every row must carry `what_we_lack`: a concrete artifact or capability, refused if it
+is empty, "nothing" or shorter than a dozen characters. The page is rendered from the rows, so a
+hand-written sentence cannot survive; and every row carries a `reachable` measured by `--probe`, so a
+row cannot point at a page nobody opens.
+
+Wrong on the first probe: the Macaroons link I had been using since day 2 -
+`research.google/pubs/macaroons-...` - does not resolve. It sat in a table that `linkcheck.py` passes,
+because that page was never in the link set. Replaced with the NDSS 2014 paper page, which answers.
+
+What the eleven rows say we lack, in short: no execution of AIP's wildcard semantics against a
+running implementation; no parser for AAT's typed constraints; no signature verification for any of
+WIMSE's seven vectors; no parser for `authorization_details`; no end-to-end walk of an AIVS flow; no
+score and no adopter, while Scorecard has both; no provenance for our own build, which is what SLSA
+would ask us first; no call into any verifier (Biscuit), no query to any decision engine (OpenFGA), no
+SPIRE deployment ever run; and not one reproduced proof step from the Macaroons paper.
+
+That list is the honest answer to "are we the best": a table of works we have never exercised, graded
+by us alone, is not a ranking - it is a to-do list we wrote ourselves.
