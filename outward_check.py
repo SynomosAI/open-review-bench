@@ -20,6 +20,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "outward", "surfaces.json")
+DOC = os.path.join(HERE, "docs", "outward.md")
 SKIP_DIRS = ("_remote", "_acc", "_local", "out", "out_nine", "imports", "import",
              "uc30", "fixtures", "schemas", "records", "ats", ".git", ".github")
 URL_RE = re.compile(r"https?://[^\s<>)\]\|`\"']+")
@@ -32,6 +33,31 @@ def docs():
         for f in sorted(files):
             if f.endswith(".md"):
                 yield os.path.join(base, f)
+
+
+def render_doc(d):
+    """The page is written from the same data the check verifies. It used to be typed by hand, and
+    it said 54 pages while the surface was 62 - the page about the surface understated the surface."""
+    urls = d["urls"]["by_domain"]
+    rows = "\n".join("| %s | %d |" % (k, v) for k, v in sorted(urls.items(), key=lambda kv: -kv[1]))
+    return (
+        "# The outward surface, as a list\n\n"
+        "`outward/surfaces.json` is the declared set of everything this repository shows a stranger:\n"
+        "the pages they read, the URLs those pages point at, and the commands the front page tells them\n"
+        "to type. Neither the file nor this page is maintained by hand - `python outward_check.py`\n"
+        "derives both from the repository, and `--check` fails when they differ.\n\n"
+        "Today the declaration is **%d pages, %d URLs, %d commands**. Counts by domain:\n\n"
+        "| domain | URLs |\n|---|---|\n%s\n\n"
+        "The `translate.goog` entries are the machine-translation entry points listed on each\n"
+        "`.zh-CN` page; they are links we publish, not claims we make.\n\n"
+        "## What this buys, and what it does not\n\n"
+        "It buys a way to be wrong out loud: `python outward_check.py --check` is a CI step, so\n"
+        "\"we cover all of it\" can be checked instead of asserted.\n\n"
+        "It does **not** buy coverage. A probe receipt records what was fetched and when; it expires,\n"
+        "and an expired receipt is not a live link. It also does not say the pages are worth reading.\n\n"
+        "This page is generated. Editing it by hand fails the check on the next run.\n"
+        % (d["pages"]["count"], d["urls"]["count"], d["commands"]["count"], rows)
+    )
 
 
 def derive():
@@ -123,10 +149,14 @@ def main(argv=None):
             for m in bad[:20]:
                 print("  " + m)
             return 2
+        if open(DOC, encoding="utf-8").read() != render_doc(new):
+            print("FAIL docs/outward.md no longer matches the derived surface")
+            return 2
         print("declared surface matches: %d pages, %d urls, %d commands" % (
             new["pages"]["count"], new["urls"]["count"], new["commands"]["count"]))
         return 0
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    open(DOC, "w", encoding="utf-8", newline="\n").write(render_doc(new))
     json.dump(new, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("declared: %d pages, %d urls, %d commands -> outward/surfaces.json" % (
         new["pages"]["count"], new["urls"]["count"], new["commands"]["count"]))
