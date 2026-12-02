@@ -103,7 +103,10 @@ def aip_attempt():
     their section 3.4 calls a lawful narrowing.
     """
     import tempfile
-    from delegation import chain_check as cc
+    from importlib.util import module_from_spec, spec_from_file_location
+    spec = spec_from_file_location("orb_chain_check", os.path.join(ROOT, "delegation", "chain_check.py"))
+    cc = module_from_spec(spec)
+    spec.loader.exec_module(cc)
     raw = load(AIP_SAMPLE)["links"]
     out = {"sample": AIP_SAMPLE, "links": len(raw),
            "what_this_is_not": ["a signature check", "a verdict on their V4 walk",
