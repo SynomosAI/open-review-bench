@@ -193,3 +193,28 @@ named in the script's own docstring rather than fixed by inventing a ninth field
 ask for.
 
 Readings: 46 scripts, 45 counted by panorama's own rule, 38 CI steps, 0 receipts, 0 VERIFIED.
+
+
+## day22 - the invitation left the repository, and only as far as its own issue list
+
+Until today the letter's status block read `Status: DRAFT / Submission record: Not submitted`, which
+was true and also useless: the ask had never left the page it was written on. Issue
+https://github.com/SynomosAI/open-review-bench/issues/12 now carries it, posted from the repository's
+own account into the repository's own issue list. No third-party site, no named recipient, no address
+of anyone who did not ask for it.
+
+Making that a checkable fact required changing the state vocabulary rather than the sentence:
+`outreach_check.py` now accepts two states - `Status: DRAFT` with a submission record, or
+`Status: SUBMITTED <date>` with an issue link in this repository - and refuses a SUBMITTED letter with
+no link, a link to some other repository, or a date that does not parse. Nine self-tests, three of
+them about that state alone. What it cannot check: whether the issue is still open, or whether anyone
+reads it. Reachability is not the same as being seen.
+
+Adding the rule immediately caught another letter: `outreach/FG-TIDA-input-draft.md` declared DRAFT
+with a submission record that named no record. The rule was relaxed to accept "No TIDA document
+number", because that is what a filed-through-a-group draft honestly says; the general point stands.
+
+The surface grew by one URL, the issue link itself, so the declaration moved from 43 to 44 URLs and
+the generated page followed without being retyped.
+
+Still zero: receipts, VERIFIED, ACCEPTED. An issue is an ask, not a review.
