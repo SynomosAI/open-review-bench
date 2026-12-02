@@ -1,0 +1,56 @@
+# Runbook: run the proof-gap measurement yourself
+
+**What this is.** One file, one command, no network, no keys, no third-party packages. It answers two
+questions about `interop/proof_gap.py`:
+
+1. how many hops in this repository's own delegation vectors carry any proof material;
+2. whether a verifier built here catches a changed byte, a stale proof and a wrong key - and whether
+   it still accepts a chain that widens its scope.
+
+**What you need.** `python3` (3.10 or newer). Nothing else. The script imports
+`interop/wimse_vectors.py` from the same tree and reads nothing outside it.
+
+## The command
+
+    python3 interop/proof_gap.py --check
+
+## Expected output
+
+The five lines below are the stable ones; the JSON above them is diagnostic and may gain keys.
+
+<!-- expected output:begin -->
+hops=22
+proof material=0
+structural cases=7 of 7
+cryptographic cases=0 of 7
+ok=true
+<!-- expected output:end -->
+
+## What each line means
+
+- `hops=22` - baseline plus the seven adversarial cases, counted in hops.
+- `proof material=0` - a hop counts as carrying proof material if it has a `sig`, `signature`, `mac`,
+  `proof`, `jws`, `cose` or `keystream` field. Zero is the reason signature verification is not a task
+  we skipped here: our records are not tokens.
+- `structural cases=7 of 7` - each of the seven categories the WIMSE appendix names is rejected by the
+  shape rules, for that category's own reason.
+- `cryptographic cases=0 of 7` - no category is decided by cryptography, because there is nothing to
+  cryptographically decide.
+- `ok=true` - the six verifier facts and the runbook itself agree.
+
+## When it fails
+
+| what you see | look at |
+|---|---|
+| `proof material` not 0 | a vector in `interop/wimse_vectors.py` gained a proof-shaped field; the count is derived, so something changed in the fixtures |
+| `our_mac_breaks_on_one_changed_number` false | `tamper()` edited a chain after proof attachment instead of before; the test is meaningless in that order |
+| `a_widened_chain_carries_a_valid_mac` false | the widened chain is no longer structurally widened, so the demonstration lost its subject |
+| `the runbook's expected output is ...` | this file's marked block is stale; regenerate it from the run, do not hand-edit the numbers |
+| `docs/runbook-proof-gap.md is missing` | the runbook was deleted or renamed; the gate treats that as a failure, not a skip |
+
+## What this does not prove
+
+- That anyone else ran it. The run is ours, in our CI; `verification_method` in R18 says so.
+- Anything about the draft's own test vectors. This file never fetches them and never claims to.
+- That a signature is worthless. It shows the opposite in one direction - a valid proof over an
+  unauthorized chain - which is the reason the table keeps the two questions apart.
