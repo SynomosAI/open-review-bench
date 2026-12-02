@@ -7,6 +7,7 @@
     python check_uc30.py --fields          # field x fixture matrix
     python check_uc30.py --stable-check    # same digest twice, or red
     python check_uc30.py --receipt         # UNSIGNED receipt over the run
+    python check_uc30.py --replay <receipt>  # does this suite still produce that receipt
     python check_uc30.py fixtures/fx_authorized.json
 
 What changed from v1.0 (see docs/CHANGELOG.md):
@@ -804,6 +805,33 @@ def receipt():
     return 0
 
 
+def replay(path):
+    """Re-run the suite and ask whether the result still equals what the receipt says.
+
+    A signature proves who wrote a receipt; it does not prove the receipt is still true
+    here and now. This is the other half: four bindings, recomputed from the fixtures in
+    front of the reader -- which checker, which semantics, which suite size, which result.
+    It never needs the signer's key, so anyone can run it on a receipt signed by someone
+    they have never met.
+    """
+    rec = json.load(open(path, encoding='utf-8'))
+    rows = _rows()
+    digest = _stable_digest(rows)
+    ck = rec.get('checker') or {}
+    checks = {
+        'checker_same_bytes': ck.get('sha256') == CHECKER_SHA,
+        'semantics_same_id': rec.get('semantics') == SEMANTICS,
+        'subject_same_size': (rec.get('subject') or {}).get('count') == len(rows),
+        'verdicts_same_digest': rec.get('verdicts_digest') == digest,
+    }
+    print(json.dumps({'ok': all(checks.values()), 'checks': checks,
+                      'receipt': {'checker': (ck.get('sha256') or '')[:16],
+                                  'verdicts_digest': (rec.get('verdicts_digest') or '')[:16]},
+                      'this_run': {'checker': CHECKER_SHA[:16], 'verdicts_digest': digest[:16],
+                                   'records': len(rows)}}, indent=1))
+    return 0 if all(checks.values()) else 1
+
+
 def matrix():
     print('case\t' + '\t'.join(SEQ) + '\tverdict\treason')
     for c in [r['case'] for r in _exp()]:
@@ -833,6 +861,8 @@ if __name__ == '__main__':
         sys.exit(sign_receipt(a[1], a[2]))
     if len(a) == 3 and a[0] == '--verify-receipt':
         sys.exit(verify_receipt(a[1], a[2]))
+    if len(a) == 2 and a[0] == '--replay':
+        sys.exit(replay(a[1]))
     if len(a) == 3 and a[0] == '--sth-key':
         STH_KEY = open(a[2], 'rb').read()
         sys.exit(0 if one(a[1])[0] != 'FAIL' else 1)

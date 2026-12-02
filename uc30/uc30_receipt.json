@@ -1,7 +1,7 @@
 {
  "receipt_version": "1.1.0",
  "semantics": "uc30-record/1.1",
- "issued_at": "2026-12-02T23:31:18Z",
+ "issued_at": "2026-12-02T23:40:30Z",
  "subject": {
   "kind": "fixture-suite",
   "count": 66
@@ -9,7 +9,7 @@
  "verdicts_digest": "c86a33859996833d83d141052b0455467d55742d05176ac21a5bbe29ed1cd380",
  "checker": {
   "path": "uc30/check_uc30.py",
-  "sha256": "d1353df0cf016d9baea5aa711c358c90ebf9248743bc4864cc431bd325c44623",
+  "sha256": "959222e151774ae1fc6ee9ee49bbeb8b3a9ec63e89c421eca87bad43f8ef406e",
   "version": "1.1.0"
  },
  "signed": false,

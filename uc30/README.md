@@ -39,7 +39,7 @@ python check_uc30.py --stable-check     # digest c86a3385…d380, twice
 python check_uc30.py --receipt          # unsigned, by design
 python tools/contract_battery.py        # 28/28 refused, 4/4 kept, 2 open
 python tools/code_coverage.py           # 38 reason codes, 38 reachable
-python tools/receipt_selfcheck.py       # 9/9 sign-verify-envelope checks
+python tools/receipt_selfcheck.py       # 11/11 sign-verify-envelope-replay checks
 python tools/consistency_selfcheck.py   # 780 proofs + 5 negative controls
 python tools/sth_sign.py --selfcheck    # 6/6 signed tree head checks
 python tools/metamorphic.py             # 6 relations x 66 fixtures, 0 violations
