@@ -44,6 +44,8 @@ RB_BEGIN = "<!-- expected output:begin -->"
 RB_END = "<!-- expected output:end -->"
 FB_BEGIN = "<!-- fault output:begin -->"
 FB_END = "<!-- fault output:end -->"
+XB_BEGIN = "<!-- foreign output:begin -->"
+XB_END = "<!-- foreign output:end -->"
 EXPECTED = ("hops=22", "proof material=0", "structural cases=7 of 7",
             "cryptographic cases=0 of 7", "ok=true")
 
@@ -147,17 +149,21 @@ def check():
     c["runbook_expected_output_is_current"] = ok_doc
     ok_f, why_f = runbook_faults_current()
     c["runbook_fault_output_is_current"] = ok_f
+    ok_x, why_x = runbook_foreign_current()
+    c["runbook_foreign_output_is_current"] = ok_x
     ok = (material == 0 and c["our_mac_accepts_our_baseline"]
           and c["our_mac_breaks_on_one_changed_number"] and c["a_stale_proof_is_refused"]
           and c["our_mac_breaks_on_a_wrong_key"] and c["a_widened_chain_carries_a_valid_mac"]
           and c["and_still_fails_the_structural_checks"]
           and c["structural_cases_covered"] == 7 and c["no_phrase_claims_wimse_verification"]
-          and ok_doc and ok_f)
+          and ok_doc and ok_f and ok_x)
     print(json.dumps({"ok": ok, "checks": c}, ensure_ascii=False, indent=2))
     if not ok_doc:
         print("FAIL " + why_doc)
     if not ok_f:
         print("FAIL " + why_f)
+    if not ok_x:
+        print("FAIL " + why_x)
     for line in actual:
         print(line)
     print("%d hops, %d with any proof material; our own MAC catches a changed number and a wrong key "
@@ -183,6 +189,47 @@ def runbook_faults_current(got=None):
     lines = [l.strip() for l in block.splitlines() if l.strip()]
     if lines != list(got):
         return False, "the runbook's fault block is %r, this run printed %r" % (lines, list(got))
+    return True, ""
+
+
+EXAMPLE = {"expect": "widened scope", "chain": W.CASES["widened scope"]()}
+HOP_KEYS = ("issuer", "subject", "ops", "ceiling", "expires", "parent", "revoked", "nonce")
+
+
+def validate(chain):
+    """A stranger's chain is checked for shape before it is judged, so a broken file says which field."""
+    if not isinstance(chain, list) or not chain:
+        return "chain: must be a non-empty list of hops"
+    for i, h in enumerate(chain):
+        if not isinstance(h, dict):
+            return "hop %d: is not an object" % i
+        missing = [k for k in HOP_KEYS if k not in h]
+        if missing:
+            return "hop %d: missing %s" % (i, ", ".join(missing))
+        if not isinstance(h["ops"], dict):
+            return "hop %d: ops must be an object of operation -> number" % i
+    return ""
+
+
+def foreign_lines(chain, expect=None):
+    rej = W.rejections(chain)
+    return ["chain hops=%d" % len(chain),
+            "rejections=%s" % ("; ".join(rej) if rej else "none"),
+            "caught=%s" % (expect if expect and expect in rej else "nothing it names")]
+
+
+def runbook_foreign_current(got=None):
+    got = got if got is not None else foreign_lines(EXAMPLE["chain"], EXAMPLE["expect"])
+    try:
+        text = open(RUNBOOK, encoding="utf-8").read()
+    except OSError:
+        return False, "docs/runbook-proof-gap.md is missing"
+    if XB_BEGIN not in text or XB_END not in text:
+        return False, "the runbook quotes no marked block for a stranger's own chain"
+    block = text[text.index(XB_BEGIN) + len(XB_BEGIN):text.index(XB_END)]
+    lines = [l.strip() for l in block.splitlines() if l.strip()]
+    if lines != list(got):
+        return False, "the runbook's foreign block is %r, this run printed %r" % (lines, list(got))
     return True, ""
 
 
@@ -222,6 +269,10 @@ def selftest():
              "cryptographic cases=0 of 7", "ok=true"])[0],
         "a_stale_fault_block_is_caught": not runbook_faults_current(
             ["material -> proof material=9"])[0],
+        "a_chain_with_a_missing_field_is_refused_by_name": "missing" in validate(
+            [{"issuer": "x", "subject": "y"}]),
+        "a_stale_foreign_block_is_caught": not runbook_foreign_current(
+            ["chain hops=9", "rejections=none", "caught=nothing it names"])[0],
     }
     ok = all(c.values())
     print(json.dumps({"ok": ok, "checks": c}, ensure_ascii=False, indent=2))
@@ -232,6 +283,35 @@ def main(argv=None):
     argv = argv or sys.argv[1:]
     if "--selftest" in argv:
         return selftest()
+    if "--fault-file" in argv:
+        i = argv.index("--fault-file")
+        if i + 1 >= len(argv):
+            print("--fault-file needs a path")
+            return 2
+        try:
+            data = json.load(open(argv[i + 1], encoding="utf-8"))
+        except (OSError, ValueError) as e:
+            print("cannot read %s: %s" % (argv[i + 1], type(e).__name__))
+            return 2
+        bad = validate(data.get("chain") if isinstance(data, dict) else None)
+        if bad:
+            print("that chain cannot be judged: " + bad)
+            return 2
+        expect = data.get("expect")
+        lines = foreign_lines(data["chain"], expect)
+        for line in lines:
+            print(line)
+        if not expect:
+            print("no expectation stated, so this file says only what our rules report")
+            return 0
+        if expect in W.rejections(data["chain"]):
+            return 0
+        print("your chain was not caught under the name %r; our rules report %r"
+              % (expect, "; ".join(W.rejections(data["chain"])) or "none"))
+        return 2
+    if "--example-fault" in argv:
+        print(json.dumps(EXAMPLE, indent=1, ensure_ascii=False))
+        return 0
     if "--fault" in argv:
         names = [a for a in argv[argv.index("--fault") + 1:] if not a.startswith("--")]
         got = faults()
