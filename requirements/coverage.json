@@ -1,5 +1,5 @@
 {
- "note": "Every script in the tree is either governed by a requirement row or declared out of scope here with a category and a sentence saying why. The ratio is the honest number: 16 of 61 scripts have a requirement behind them. Declaring the rest out of scope is not coverage; it is the absence of coverage made visible.",
+ "note": "Every script in the tree is either governed by a requirement row or declared out of scope here with a category and a sentence saying why. The ratio is the honest number: 17 of 61 scripts have a requirement behind them. Declaring the rest out of scope is not coverage; it is the absence of coverage made visible.",
  "checked_on": "2026-12-03",
  "scripts_counted": 61,
  "governed_by_a_requirement": [
@@ -18,7 +18,8 @@
   "receive/identity.py",
   "receive/stranger_path.py",
   "risk/single_points.py",
-  "zh_drift.py"
+  "zh_drift.py",
+  "interop/proof_gap.py"
  ],
  "out_of_scope": [
   {
@@ -146,12 +147,6 @@
    "category": "probe",
    "what": "parse_probe.py",
    "why_out_of_scope": "feeds two published AAT payloads through our own reader and reports which level (tool set, argument constraints) is decidable; it grades nobody's specification"
-  },
-  {
-   "path": "interop/proof_gap.py",
-   "category": "measured gap",
-   "what": "Counts proof material in our own vectors and builds a verifier for our construction, to make 'we cannot verify signatures' a number instead of an adjective.",
-   "why_out_of_scope": "it measures a gap and asserts no guarantee, so there is no promise for a requirement row to bind; it runs in CI for arithmetic only"
   },
   {
    "path": "interop/wimse_diff.py",
