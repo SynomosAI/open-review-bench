@@ -188,3 +188,8 @@ jobs:
         run: |
           python3 receive/stranger_path.py --selftest
           python3 receive/stranger_path.py --check
+
+      - name: what GitHub serves must be what we recorded
+        run: |
+          python3 publish/tarball_check.py --selftest
+          python3 publish/tarball_check.py --check
