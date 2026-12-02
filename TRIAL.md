@@ -1090,3 +1090,25 @@ What this still cannot do: it cannot tell a sentence that the author meant as a 
 that reads like one. Seven quotes - not five, as this entry first said - start at a capital after a
 heading or a colon rather than after a previous sentence; that is now printed row by row on the page,
 and not fixed.
+
+## day 54 - the label stopped being a promise
+
+Day 53 made the seven mid-paragraph quotes look like sentences and printed what precedes each one.
+That fixed the shape and left the label unchecked: a row could call itself a sentence and open anywhere.
+
+Now it cannot. `quote_sentence_start` was a recording and became a refusal: a row whose kind is
+"sentence" and whose page opens the quote after something other than a stop fails the run. The
+self-check gained the case - flip that flag on one row and the file must go red.
+
+All eleven quotes now start where the page starts a sentence and end at a stop. Two rows had to move
+their URL to a page that carries such a sentence: Biscuit's landing page only has list fragments, so the
+row now cites `doc.biscuitsec.org/reference/specifications`; OpenFGA's home page opens its Zanzibar
+sentence after a menu heading, so the row now cites `openfga.dev/docs/concepts`. Both are the same
+projects, one page inward, and the surfaces table moved from 47 URLs to 49 because of it.
+
+Support text was rewritten with the quotes, not after them: the Biscuit quote now supports "attenuation
+adds a signed block", not "we can verify one" - we cannot.
+
+What this still cannot do: word boundaries and sentence boundaries are typing, not meaning. A quote can
+start at a stop, end at a stop, and still be the least interesting sentence on the page - which is why
+each row separately has to say what it does not support.
