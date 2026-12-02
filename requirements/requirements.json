@@ -79,11 +79,11 @@
    "task": "competitors page",
    "outcome": "O4",
    "deliverable": "COMPETITORS.md",
-   "sha256": "3c91cad0807b157e089de8353e5ea9f20627474728ed6acd4b6ca04c895caf7b",
+   "sha256": "d51ee51590766e667df512cfeb0cb360a7a2948fcc246fc15574d2abfe12f2b0",
    "command": "python linkcheck.py",
    "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-02",
-   "review_scope": "six rows, six markers, three invariants counted",
+   "reviewed_on": "2026-12-03",
+   "review_scope": "eleven rows, eleven quotes with the text printed before each, four layers",
    "verification_method": "own run, single operator",
    "history": [
     {
@@ -121,6 +121,10 @@
     {
      "on": "2026-12-03",
      "why": "the WIMSE row now cites the measured count instead of an adjective"
+    },
+    {
+     "on": "2026-12-03",
+     "why": "five fragment quotes were replaced by whole sentences"
     }
    ]
   },
@@ -348,7 +352,7 @@
    "task": "the four-layer table",
    "outcome": "O5",
    "deliverable": "competitors/check.py",
-   "sha256": "9cd803b53239cce27b00bbffbcab752e4cfb44791287efd6ecedc3e2de5ddda2",
+   "sha256": "eafcb0c86918b61f14e90c402250699207ddea95ddbee2b618d985a611d2318a",
    "command": "python competitors/check.py --selftest",
    "verdict": "UNVERIFIED",
    "reviewed_on": "2026-12-03",
@@ -378,6 +382,10 @@
     {
      "on": "2026-12-03",
      "why": "a quote doing a claim's work is the failure this table exists to prevent"
+    },
+    {
+     "on": "2026-12-03",
+     "why": "each quote now carries the text printed before it, and a row that hides that text is refused"
     }
    ]
   },
