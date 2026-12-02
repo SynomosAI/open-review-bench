@@ -48,6 +48,25 @@ ok=true
 | `the runbook's expected output is ...` | this file's marked block is stale; regenerate it from the run, do not hand-edit the numbers |
 | `docs/runbook-proof-gap.md is missing` | the runbook was deleted or renamed; the gate treats that as a failure, not a skip |
 
+## Watch a fault happen
+
+Five things can go wrong, and each can be provoked on a copy without touching the tree:
+
+    python3 interop/proof_gap.py --fault
+
+Expected output:
+
+<!-- fault output:begin -->
+material -> proof material=3
+tamper-order -> our_mac_breaks_on_one_changed_number=false
+widened -> and_still_fails_the_structural_checks=false
+runbook -> the runbook's expected output is ['hops=22', 'proof material=0', 'structural cases=7 of 7', 'cryptographic cases=0 of 7', 'ok=true'], this run printed ['hops=23', 'proof material=0', 'structural cases=0 of 7', 'cryptographic cases=0 of 7', 'ok=true']
+missing-runbook -> docs/runbook-proof-gap.md is missing, so a stranger has no expected output
+<!-- fault output:end -->
+
+Read them as: the left is what was broken, the right is what the gate then says. `crafted` is not among
+them, because a fault we could stage by editing a file is not a fault a stranger can verify.
+
 ## What this does not prove
 
 - That anyone else ran it. The run is ours, in our CI; `verification_method` in R18 says so.
