@@ -68,9 +68,9 @@
   ]
  },
  "urls": {
-  "count": 43,
+  "count": 44,
   "by_domain": {
-   "github.com": 18,
+   "github.com": 19,
    "github-com.translate.goog": 13,
    "raw.githubusercontent.com": 2,
    "aicodereview.cc": 1,
@@ -189,6 +189,10 @@
    "https://github.com/SynomosAI/open-review-bench/issues/10": [
     "STATUS.md",
     "STATUS.zh-CN.md"
+   ],
+   "https://github.com/SynomosAI/open-review-bench/issues/12": [
+    "outreach/review-request.md",
+    "outreach/review-request.zh-CN.md"
    ],
    "https://github.com/SynomosAI/open-review-bench/issues/3": [
     "STATUS.md",
