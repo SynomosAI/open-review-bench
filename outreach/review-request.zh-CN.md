@@ -17,6 +17,8 @@ python linkcheck.py
 python outward_check.py --check
 ```
 
+你需要什么：`python3` 与联网。第一条命令要抓链接，第二条只读树里的文件。其余什么都不用：不要账号、不要密钥、不要额外的仓库之外的东西。
+
 然后往 `claims/outside_receipts.jsonl` 写一行，格式如下：
 
 ```json
