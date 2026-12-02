@@ -1,4 +1,4 @@
-# Acceptance run 2026-12-03T07:04:09+0800
+# Acceptance run 2026-12-03T07:21:25+0800
 
 | # | station | result | detail |
 |---|---|---|---|
@@ -21,12 +21,10 @@
 | 17 | roles and permissions | PASS | 9 contributions, 5 roles -> roles-report.md |
 | 18 | format lock and schemas | PASS | locks 0 problems; formats ok |
 | 19 | tamper and delete drills | PASS | 10 attack cases behaved as claimed |
-| 20 | delegation chains | **FAIL** | al_to_rebuild": false
-}
-FAIL the committed pdf is not what ats/build_pdf.py builds; rebuild it in a commit that says why |
+| 20 | delegation chains | PASS | 7 chains, seven invariants, plus 3 chains written in AIP field names, all declared findings match; the two-page pdf is exactly what the script builds |
 | 21 | page links | PASS | "broken": 0, |
 
-20 of 21 stations passed.
+21 of 21 stations passed.
 
 ## What this does not prove
 

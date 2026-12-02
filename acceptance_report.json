@@ -1,5 +1,5 @@
 {
- "at": "2026-12-03T07:04:09+0800",
+ "at": "2026-12-03T07:21:25+0800",
  "stations": [
   {
    "station": "environment",
@@ -184,8 +184,8 @@
   },
   {
    "station": "delegation chains",
-   "ok": false,
-   "detail": "al_to_rebuild\": false\n}\nFAIL the committed pdf is not what ats/build_pdf.py builds; rebuild it in a commit that says why",
+   "ok": true,
+   "detail": "7 chains, seven invariants, plus 3 chains written in AIP field names, all declared findings match; the two-page pdf is exactly what the script builds",
    "extra": {}
   },
   {
@@ -195,8 +195,8 @@
    "extra": {}
   }
  ],
- "passed": 20,
+ "passed": 21,
  "skipped": 0,
- "failed": 1,
+ "failed": 0,
  "total": 21
 }
