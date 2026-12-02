@@ -73,7 +73,7 @@
   "by_domain": {
    "github.com": 19,
    "github-com.translate.goog": 13,
-   "datatracker.ietf.org": 4,
+   "datatracker.ietf.org": 3,
    "raw.githubusercontent.com": 2,
    "aicodereview.cc": 1,
    "awesomeagents.ai": 1,
@@ -85,6 +85,7 @@
    "partnerinai.com": 1,
    "research.google": 1,
    "w3c-cg.github.io": 1,
+   "www.ietf.org": 1,
    "www.itu.int": 1,
    "www.rfc-editor.org": 1,
    "www.w3.org": 1
@@ -104,9 +105,6 @@
     "docs/orgs.md"
    ],
    "https://datatracker.ietf.org/doc/draft-prakash-aip/": [
-    "docs/orgs.md"
-   ],
-   "https://datatracker.ietf.org/doc/draft-sweeney-wimse-credential-delegation/": [
     "docs/orgs.md"
    ],
    "https://datatracker.ietf.org/doc/html/draft-stone-aivs": [
@@ -255,6 +253,9 @@
     "COMPETITORS.zh-CN.md"
    ],
    "https://w3c-cg.github.io/aikr/crosswalks/agenticaivocabs.html": [
+    "docs/orgs.md"
+   ],
+   "https://www.ietf.org/archive/id/draft-asor-wimse-agent-delegation-chain-00.html": [
     "docs/orgs.md"
    ],
    "https://www.itu.int/en/ITU-T/focusgroups/tida/Pages/ToR.aspx": [
