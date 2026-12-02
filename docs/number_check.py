@@ -63,6 +63,10 @@ def facts():
          "note": "the checker's own self-test count"},
         {"key": "gap_card_checks", "value": "%d checks" % cards,
          "pages": ["README.md", "CONTRIBUTING.md", "docs/coverage.md"]},
+        {"key": "chain_checks_zh", "value": "%d \u9879" % chain,
+         "pages": ["docs/delegation.zh-CN.md"]},
+        {"key": "gap_card_checks_zh", "value": "%d \u9879\u81ea\u68c0" % cards,
+         "pages": ["README.md"]},
     ]
 
 
@@ -84,6 +88,34 @@ def problems(rows=None):
     return out
 
 
+
+def scope_problems():
+    """Three tools count pages; each counts a slightly different set. The differences are a fact
+    worth stating, not an accident: .github templates and the ats markdown twins are outside the
+    surface list, and the zh coverage table is not a page it tracks. This checks the differences
+    are exactly the declared ones, so a page silently entering or leaving a scope fails here."""
+    dec = json.load(open(os.path.join(HERE, "counts.json"), encoding="utf-8"))
+    items = json.load(open(os.path.join(ROOT, "outward", "surfaces.json"),
+                           encoding="utf-8"))["pages"]["items"]
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("zc", os.path.join(ROOT, "zh_cover.py"))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    zh = set(os.path.relpath(os.path.abspath(os.path.join(ROOT, x)), ROOT)
+               .replace("\\", "/") for x in m.pages())
+    a = set(items)
+    out = []
+    if sorted(a - zh) != sorted(dec["only_in_panorama_and_outward"]):
+        out.append("surface minus zh scope is %s, declared %s"
+                   % (sorted(a - zh), sorted(dec["only_in_panorama_and_outward"])))
+    if sorted(zh - a) != sorted(dec["only_in_panorama"]):
+        out.append("zh scope minus surface is %s, declared %s"
+                   % (sorted(zh - a), sorted(dec["only_in_panorama"])))
+    if not set(dec["only_in_panorama_and_outward"]) & a:
+        out.append("a page declared to be in the surface but absent: %s"
+                   % dec["only_in_panorama_and_outward"])
+    return out
+
 def render():
     lines = ["| fact | computed value | must appear in |", "|---|---|---|"]
     for f in facts():
@@ -99,6 +131,7 @@ def selftest():
     checks["the_chain_self_test_runs"] = checks_of("delegation/chain_check.py")[1] is True
     checks["the_gap_cards_self_test_runs"] = checks_of("gap-cards/gap_cards.py")[1] is True
     checks["every_shipped_page_is_consistent"] = problems() == []
+    checks["the_three_page_scopes_differ_as_declared"] = scope_problems() == []
     sentinel = {"key": "sentinel", "value": "999 pages, 999 URLs, 999 commands",
                 "pages": ["docs/outward.md"]}
     checks["a_wrong_number_is_detected"] = bool(problems([sentinel]))
