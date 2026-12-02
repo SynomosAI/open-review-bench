@@ -14,7 +14,7 @@
       "task": "delegation chain checker",
       "outcome": "O1",
       "deliverable": "delegation/chain_check.py",
-      "sha256": "b99027bfce525c4ffbe6979dab96ba6d791a748992ea359ff084a95eaeb1ec6b",
+      "sha256": "16167802eb28c09fd599bd02264749f55b24301a0bf54aa469fcac1900460322",
       "command": "python delegation/chain_check.py --selftest",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-02",
@@ -24,6 +24,10 @@
         {
           "on": "2026-12-02",
           "why": "first binding; verdict left UNVERIFIED because no outside reviewer has seen it"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "wildcard prefix rule added to scope comparison after the AIP probe showed us reporting a false scope_widens on the narrowing their section 3.4 permits; the verdict does not change (still UNVERIFIED, still no outside run)"
         }
       ]
     },
