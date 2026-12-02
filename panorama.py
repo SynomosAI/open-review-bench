@@ -5,8 +5,18 @@ The panorama is the only page a newcomer should need. Its counts are computed
 from the repository, between `<!-- counts:start -->` and `<!-- counts:end -->`,
 so the page cannot quietly describe a repository that no longer exists.
 
+Since 2026-12-03 the directories the counts skip are a declared list
+(`panorama/ignored.json`), not a prefix rule. Before that, `panorama.py` skipped
+every directory whose name began with an underscore, so moving a file into
+`_local/` removed it from the numbers with nothing complaining - attack g6 in
+`gaming/vectors.json`. Now:
+
+  an underscore directory that is not declared  -> failure, named
+  a declared directory that no longer exists    -> failure, named
+  a declared directory with no reason           -> failure, named
+
     python panorama.py           # refresh the numbers
-    python panorama.py --check   # fail if the page is out of date
+    python panorama.py --check   # fail if the page is out of date or the list is wrong
 """
 
 import json
@@ -16,22 +26,61 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PAGE = os.path.join(HERE, "PANORAMA.md")
+LIST = os.path.join(HERE, "panorama", "ignored.json")
+
+
+def ignored():
+    """The declared skip list: {relative path: reason}."""
+    data = json.load(open(LIST, encoding="utf-8"))
+    out = {}
+    for row in data["dirs"]:
+        if not str(row.get("why", "")).strip():
+            raise SystemExit("panorama/ignored.json: %r is declared without a reason" % row.get("path"))
+        out[row["path"].strip("/")] = row["why"]
+    return out
+
+
+def _walk(suffix, skip):
+    """Count files ending in `suffix`, descending only through declared directories."""
+    n = 0
+    for base, dirs, files in os.walk(HERE):
+        rel = os.path.relpath(base, HERE).replace("\\", "/")
+        rel = "" if rel == "." else rel + "/"
+        keep = []
+        for d in dirs:
+            path = rel + d
+            if path in skip:
+                continue
+            keep.append(d)
+        dirs[:] = keep
+        n += sum(1 for f in files if f.endswith(suffix))
+    return n
+
+
+def problems():
+    """Directories that are hidden without a declaration, or declared and gone."""
+    skip = ignored()
+    found = []
+    for base, dirs, _files in os.walk(HERE):
+        rel = os.path.relpath(base, HERE).replace("\\", "/")
+        rel = "" if rel == "." else rel + "/"
+        for d in dirs:
+            path = (rel + d).strip("/")
+            if d.startswith("_") and path not in skip:
+                found.append(("hidden", path))
+        dirs[:] = [d for d in dirs if (rel + d).strip("/") not in skip]
+    for path in skip:
+        if not os.path.isdir(os.path.join(HERE, path.replace("/", os.sep))):
+            found.append(("stale", path))
+    return sorted(found)
 
 
 def count_py():
-    n = 0
-    for base, dirs, files in os.walk(HERE):
-        dirs[:] = [d for d in dirs if not d.startswith("_") and d != ".git" and d not in ("out", "out_nine", "imports", "import", "uc30")]
-        n += sum(1 for f in files if f.endswith(".py"))
-    return n
+    return _walk(".py", ignored())
 
 
 def count_md():
-    n = 0
-    for base, dirs, files in os.walk(HERE):
-        dirs[:] = [d for d in dirs if not d.startswith("_") and d != ".git" and d not in ("out", "out_nine", "imports", "import", "fixtures")]
-        n += sum(1 for f in files if f.endswith(".md"))
-    return n
+    return _walk(".md", ignored())
 
 
 def numbers():
@@ -45,7 +94,6 @@ def numbers():
     if os.path.exists(p):
         filed = sum(1 for l in open(p, encoding="utf-8") if l.strip())
     # 站数从 acceptance.py 自己数出来，不看上一次运行的报告：报告会被任何一次本地重跑改写，
-    
     acc = len(re.findall(r"^def s_[a-z0-9_]+\(", open(os.path.join(HERE, "acceptance.py"), encoding="utf-8").read(), re.M))
     rm = json.load(open(os.path.join(HERE, "roles", "role-map.json"), encoding="utf-8"))
     th = {k: 0 for k in ("phase", "no-trust", "unit-of-interop", "none")}
@@ -66,6 +114,7 @@ def numbers():
         "assigned": sum(1 for c in rm["contributions"] if c["owner"] != "unassigned"),
         "th_phase": th["phase"], "th_notrust": th["no-trust"], "th_unit": th["unit-of-interop"],
         "th_none": th["none"], "th_linked": len(cards) - th["none"],
+        "declared_skips": len(ignored()),
     }
 
 
@@ -81,6 +130,7 @@ BLOCK = """<!-- counts:start -->
 | acceptance stations defined (last run: `acceptance_report.md`) | {acceptance} |
 | cards that illustrate a claim on the theory page | {th_linked} of {cards} ({th_phase} on §1 phase, {th_notrust} on §2 no-trust, {th_unit} on §3 unit-of-interop; {th_none} on no claim) |
 | contribution packages, assigned | {contributions}, {assigned} assigned |
+| directories the counts skip, declared with reasons in `panorama/ignored.json` | {declared_skips} |
 <!-- counts:end -->"""
 
 
@@ -91,6 +141,12 @@ def render(text):
 
 def main(argv=None):
     argv = argv or sys.argv[1:]
+    for kind, path in problems():
+        print("FAIL %s directory: %s" % (kind, path))
+    if problems():
+        print("a directory is hidden without a declaration, or declared and missing; "
+              "fix panorama/ignored.json rather than the rule")
+        return 2
     text = open(PAGE, encoding="utf-8").read()
     new = render(text)
     if "--check" in argv:
