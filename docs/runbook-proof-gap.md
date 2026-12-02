@@ -48,6 +48,51 @@ ok=true
 | `the runbook's expected output is ...` | this file's marked block is stale; regenerate it from the run, do not hand-edit the numbers |
 | `docs/runbook-proof-gap.md is missing` | the runbook was deleted or renamed; the gate treats that as a failure, not a skip |
 
+## Watch a fault happen
+
+Five things can go wrong, and each can be provoked on a copy without touching the tree:
+
+    python3 interop/proof_gap.py --fault
+
+Expected output:
+
+<!-- fault output:begin -->
+material -> proof material=3
+tamper-order -> our_mac_breaks_on_one_changed_number=false
+widened -> and_still_fails_the_structural_checks=false
+runbook -> the runbook's expected output is ['hops=22', 'proof material=0', 'structural cases=7 of 7', 'cryptographic cases=0 of 7', 'ok=true'], this run printed ['hops=23', 'proof material=0', 'structural cases=0 of 7', 'cryptographic cases=0 of 7', 'ok=true']
+missing-runbook -> docs/runbook-proof-gap.md is missing, so a stranger has no expected output
+<!-- fault output:end -->
+
+Read them as: the left is what was broken, the right is what the gate then says. `crafted` is not among
+them, because a fault we could stage by editing a file is not a fault a stranger can verify.
+
+## Bring your own bad chain
+
+The five faults above are ours. To bring yours, write a JSON file with a `chain` (a list of hops, each
+with `issuer`, `subject`, `ops`, `ceiling`, `expires`, `parent`, `revoked`, `nonce`) and, optionally, the
+`expect` name you think our rules should report. An example to start from:
+
+    python3 interop/proof_gap.py --example-fault > my-chain.json
+    python3 interop/proof_gap.py --fault-file my-chain.json
+
+Expected output for that example:
+
+<!-- foreign output:begin -->
+chain hops=2
+rejections=exceeded ceiling; widened scope
+caught=widened scope
+<!-- foreign output:end -->
+
+Exit code 0 means your chain was caught under the name you stated. Exit 2 with "your chain was not
+caught under the name ..." means our rules disagree with you about what is wrong with it - which is the
+interesting case, and the one worth writing down: it is either a hole in our rules or a misunderstanding
+on your side, and both are findings.
+
+A missing field is reported by name before any judgement is made, so a broken file cannot be mistaken
+for a chain our rules failed to catch. And the block above is compared on every run: change the example
+in the script and the runbook fails until it matches again.
+
 ## What this does not prove
 
 - That anyone else ran it. The run is ours, in our CI; `verification_method` in R18 says so.

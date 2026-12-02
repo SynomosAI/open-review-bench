@@ -70,14 +70,14 @@
   ]
  },
  "urls": {
-  "count": 47,
+  "count": 49,
   "by_domain": {
    "github.com": 19,
    "github-com.translate.goog": 13,
    "datatracker.ietf.org": 3,
+   "doc.biscuitsec.org": 2,
+   "openfga.dev": 2,
    "codeload.github.com": 1,
-   "doc.biscuitsec.org": 1,
-   "openfga.dev": 1,
    "scorecard.dev": 1,
    "slsa.dev": 1,
    "spiffe.io": 1,
@@ -106,8 +106,10 @@
     "docs/orgs.md"
    ],
    "https://doc.biscuitsec.org/": [
-    "COMPETITORS.md",
     "COMPETITORS.zh-CN.md"
+   ],
+   "https://doc.biscuitsec.org/reference/specifications": [
+    "COMPETITORS.md"
    ],
    "https://github-com.translate.goog/SynomosAI/open-review-bench/blob/main/COMPETITORS.zh-CN.md?_x_tr_sl=zh-CN&_x_tr_tl=en&_x_tr_hl=en": [
     "COMPETITORS.zh-CN.md"
@@ -229,8 +231,10 @@
     "TRY.zh-CN.md"
    ],
    "https://openfga.dev/": [
-    "COMPETITORS.md",
     "COMPETITORS.zh-CN.md"
+   ],
+   "https://openfga.dev/docs/concepts": [
+    "COMPETITORS.md"
    ],
    "https://scorecard.dev/": [
     "COMPETITORS.md"
@@ -265,7 +269,7 @@
   }
  },
  "commands": {
-  "count": 59,
+  "count": 62,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -394,6 +398,15 @@
     "docs/orgs.md"
    ],
    "interop/proof_gap.py --check": [
+    "docs/runbook-proof-gap.md"
+   ],
+   "interop/proof_gap.py --example-fault": [
+    "docs/runbook-proof-gap.md"
+   ],
+   "interop/proof_gap.py --fault": [
+    "docs/runbook-proof-gap.md"
+   ],
+   "interop/proof_gap.py --fault-file": [
     "docs/runbook-proof-gap.md"
    ],
    "linkcheck.py": [

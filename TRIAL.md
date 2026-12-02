@@ -1022,3 +1022,233 @@ that does not exist.
 What a stranger still cannot check: whether our run is the run they would get on another machine with
 another Python, and whether the seven structural rejections are judged correctly. The runbook tells
 them where to look; it cannot read the draft for them.
+
+## day 51 - the runbook now shows it failing
+
+Day 50 gave a stranger the passing run. A passing run is the easy half: it tells you the numbers, not
+whether the gate would notice if they moved. `--fault` provokes five failures, each on a copy, and each
+prints the line the gate would then report:
+
+- `material` - a hop carrying a proof field, so the count is 3 and not 0;
+- `tamper-order` - the day 48 mistake itself: proofs attached to an already-changed chain, so the
+  "catches one changed number" fact reads false;
+- `widened` - a chain that is not actually widened, so the demonstration loses its subject;
+- `runbook` - an expected block that no longer matches the run;
+- `missing-runbook` - the page deleted, which the gate treats as failure and not as a skip.
+
+Both blocks in the runbook are checked, not just the passing one: change a fixture, edit a fault, and
+the runbook's quoted output fails to match on the next run. That is the difference between a page that
+describes the gate and a page that is part of it.
+
+Two limits stay. The fault list is five because those are the five the file can stage honestly; a
+sixth - "someone edited the numbers in the markdown to match" - cannot be staged, so it is not on the
+list. And every one of these faults is still a fault **we** provoke; a stranger running `--fault` sees
+our five, not their own.
+
+## day 52 - their bad chain, not only ours
+
+Day 51 showed five ways the gate can fail, all staged by us. A reader could watch, not participate.
+`--fault-file` changes that: hand it a JSON file with a `chain` and, optionally, the `expect` name you
+think our rules should report, and it answers in three lines - how many hops it saw, which names our
+rules raise, and whether the name you stated is among them.
+
+The interesting outcome is not success. Exit 2 with "your chain was not caught under the name %r" is a
+finding either way: either a hole in our rules, or a misunderstanding by the author. Both are worth
+keeping, and neither is a compliment.
+
+A missing field is reported **by name before any judgement**, so a malformed file cannot be mistaken for
+a chain our rules let through. That ordering is the whole difference between "we failed to catch it" and
+"we could not read it", and the two must never be confused in a bench.
+
+The example chain in the runbook is checked like the other two blocks: change it in the script, and the
+runbook's quoted output fails on the next run.
+
+What this still cannot do: it judges with our rules. A chain that is malformed in a way our seven
+categories do not name will come back "caught=nothing it names" - and that is a gap in our vocabulary,
+not a proof that the chain is sound.
+
+## day 53 - five fragments became five sentences
+
+Day 45 classified 11 quotes as 6 whole sentences and 5 runs. The runs were honest but useless as
+quotations: they began mid-clause and stopped wherever the interesting word ended, so a reader could
+verify the words and not the sentence.
+
+All five now end at a full stop, begin at a capital, and run past 100 characters: AIVS on external time
+attestation, Biscuit on its command line and language bindings, OpenFGA on where its model comes from,
+SPIFFE/SPIRE on one identity control plane, and macaroons on chained-HMAC credentials.
+
+Replacing the quote forced three of the `quote_supports` sentences to be rewritten - the new sentence
+supports less than the old fragment did, and saying otherwise would have been the same fault as before
+with better formatting.
+
+Then a check that was missing: each row now records **what the page prints immediately before its
+quote** - up to sixteen characters - and prints it on both pages. A quote can be a whole sentence and
+still open in the middle of a paragraph; the reader now sees which, instead of trusting a label. A row
+that leaves that field blank is refused.
+
+What this still cannot do: it cannot tell a sentence that the author meant as a caveat from a sentence
+that reads like one. Seven quotes - not five, as this entry first said - start at a capital after a
+heading or a colon rather than after a previous sentence; that is now printed row by row on the page,
+and not fixed.
+
+## day 54 - the label stopped being a promise
+
+Day 53 made the seven mid-paragraph quotes look like sentences and printed what precedes each one.
+That fixed the shape and left the label unchecked: a row could call itself a sentence and open anywhere.
+
+Now it cannot. `quote_sentence_start` was a recording and became a refusal: a row whose kind is
+"sentence" and whose page opens the quote after something other than a stop fails the run. The
+self-check gained the case - flip that flag on one row and the file must go red.
+
+All eleven quotes now start where the page starts a sentence and end at a stop. Two rows had to move
+their URL to a page that carries such a sentence: Biscuit's landing page only has list fragments, so the
+row now cites `doc.biscuitsec.org/reference/specifications`; OpenFGA's home page opens its Zanzibar
+sentence after a menu heading, so the row now cites `openfga.dev/docs/concepts`. Both are the same
+projects, one page inward, and the surfaces table moved from 47 URLs to 49 because of it.
+
+Support text was rewritten with the quotes, not after them: the Biscuit quote now supports "attenuation
+adds a signed block", not "we can verify one" - we cannot.
+
+What this still cannot do: word boundaries and sentence boundaries are typing, not meaning. A quote can
+start at a stop, end at a stop, and still be the least interesting sentence on the page - which is why
+each row separately has to say what it does not support.
+
+## day 55 - what each quote passed over
+
+Day 54 left one criticism standing: a quote can start at a stop, end at a stop, and still be the least
+interesting sentence on the page. Nothing in the file answered it.
+
+Now each of the eleven rows names a **second sentence from the same page** and says why it chose the one
+it did. The second sentence is not decorative: it must be found on the cited page, word-bounded, at least
+forty characters, and it must not sit inside the chosen quote. A row with no such sentence is refused; so
+is a row whose sentence the page does not print.
+
+The reasons are the plain ones and they are all faintly embarrassing. The AIP row passed over the draft's
+own summary of what AIP is for, because that reads like the invariant and would have skipped the rule. The
+RFC 9396 row passed over the AS enriching the data - the opposite direction from narrowing. The SLSA row
+passed over a pointer to a tutorial, because "they publish tools" is true and useless. The Macaroons row
+passed over a comparison with public-key schemes, because that is a claim we cannot test.
+
+Both pages now list these in a column each: chosen sentence, passed-over sentence, reason. The Chinese
+page carries the same three, because they are generated from the same rows.
+
+What this still cannot do: it checks that the second sentence exists and that a reason is at least sixty
+characters. It cannot check that the reason is the real one. A row could name a plausible sentence and
+write a plausible excuse, and this bench would pass it - which is why the reasons are short, concrete, and
+each points at something a reader can go and read.
+
+## day 56 - the excuse got a type, and three rows had the wrong one
+
+Day 55 required a reason for passing a sentence over, and said plainly that a plausible excuse would
+pass. That was true and it was the hole.
+
+Now the reason must name one of seven defects, and each is checked against the page: `other_system`
+(the sentence names a different work, which the chosen quote does not), `different_subject`,
+`missing_anchor` (the sentence never uses the row's anchor term, while the chosen quote does),
+`page_chrome`, `no_consequence` (the sentence stops before the consequence word the chosen quote
+carries), `comparative`, `direction_adds`.
+
+The first version of the rule failed on three rows, and each failure was a sentence of mine that had
+looked fine:
+
+- WIMSE's passed-over sentence was tagged `missing_anchor`, but the chosen quote also lacks
+  `attenu-guard`, so nothing was gained - it is now `no_consequence` on `attenuation`.
+- RFC 9396's was tagged `direction_adds`, but the chosen quote says "enrichment" too, so the contrast
+  was invented - it is now `different_subject` on `enriches`.
+- SPIRE's was tagged `missing_anchor`, but neither sentence uses `workload` - it is now
+  `different_subject` on `framework`.
+
+Two self-checks joined in: a code outside the list is refused, and a defect the page does not show is
+refused. Both pages list the code beside the reason.
+
+What this still cannot do: the codes cover seven kinds of weakness and a sentence can be weak in a
+kind that is not on the list. `no_consequence` also trusts one token, so a sentence that reaches the
+word without the sense would pass. This narrows the lie; it does not remove it.
+
+## day 57 - a word in brackets is not an assertion
+
+`no_consequence` was the weakest of the seven codes: it asked whether the chosen quote contained the
+consequence word, and a word can sit inside a parenthetical aside and mean nothing. A sentence could
+pass by writing "(attenuation is the point)".
+
+Now the word has to occur outside parentheses, square brackets and quotation marks in the chosen quote.
+The check walks the string, tracks bracket depth and open quotes, and only counts occurrences at depth
+zero. A self-check pins the case: a quote whose only "attenuation" sits in brackets is refused.
+
+Both rows that use this code were already clean - WIMSE's quote asserts attenuation across a depth-two
+chain, Biscuit's asserts a new block being signed - so nothing changed on the page. That is also the
+honest part: this closes a hole that nobody had fallen into yet, and a hole closed before use is not
+evidence that the earlier text was right, only that it was not wrong in this way.
+
+The self-check count in this file is now 32. What this still cannot do: depth zero in a string is not
+meaning. "Attenuation" outside brackets, in the middle of a disclaimer, still passes.
+
+## day 58 - "does not support" became a claim you can grep
+
+`quote_supports` was the last free-text field with real power: it said what the quote does not cover,
+and the only checks were length, the word "not", and a list of boastful phrases.
+
+Now every row also declares `unsupported_aspect` from ten codes - no_execution, no_parser, no_verifier,
+no_mapping, no_weights, no_provenance, no_implementation, no_runtime, no_deployment, no_analysis - and
+the row's own `what_we_lack` must contain at least one of that code's words. AIP's gap says "an execution
+of their §3.4 wildcard semantics", so it may claim no_execution. Macaroons' gap says "the paper's
+security analysis", so it may claim no_analysis. A row that claims no_weights while its gap says nothing
+about weights is refused.
+
+The two self-checks are the ones that matter: a code outside the list is refused, and an aspect the row
+never calls a gap is refused. Both pages carry the code in a column of their own.
+
+What this still cannot do: the code is checked against a sentence the row wrote, not against the page.
+A row can have a real gap, name it correctly, and still attach that gap to a quote that does not fit it.
+The fit between quote and gap is now the only unchecked link left in this table.
+
+## day 59 - the last unchecked link, measured instead of fixed
+
+Day 58 left one link unguarded: whether the quote and the gap are about the same capability. I said it
+was hard, and it is, so this round measures it rather than pretending to close it.
+
+Two things were added. Each row names `gap_link`: a phrase **inside its own quote**, at least twelve
+characters, at word edges, not the whole quote - the place a reader should look. And the page now prints
+a computed fact beside every gap: does that quote use any of its aspect's words, outside brackets.
+
+The answer is 1 of 11. Only SLSA's quote says "provenance", which is its gap; the other ten quotes do not
+mention the capability their gap is about. That is not a formatting problem, it is the finding this
+bench should have printed fifty days ago: for ten of eleven rows, the sentence we quote and the
+capability we admit lacking are different subjects, and a reader who wants to check "do they even talk
+about this" now sees the answer on the page.
+
+Fixing ten rows means finding, on each page, a sentence that both opens at a sentence boundary (day 54),
+mentions the capability in question (day 59), and survives day 55's passed-over comparison. I did not
+have such a sentence for most of them tonight, and inventing one would be the fault this table exists to
+prevent.
+
+What this still cannot do: it checks which words appear, not whether the phrase and the gap mean the
+same thing. "Provenance" in a list of ingredients is the word without the claim.
+
+## day 59 (continued) - three quotes that now name the thing the gap names
+
+Last entry measured 1 of 11. This one moves it to 4 of 11 without touching a rule.
+
+AAT now quotes: "A parser or protocol binding MUST preserve the exact mathematical value until this
+check is complete; once an input has been reduced to a double, lost precision cannot be recovered."
+That sentence is about a parser keeping precision for their check, which is the capability our lack
+names. The sentence passed over - "This ordering prevents parser-based denial-of-service attacks on
+maliciously crafted payloads" - is about hostile input ordering, a different subject.
+
+WIMSE Chain now quotes: "A verifier that encounters an unknown constraint type MUST treat the action
+as denied (fail-closed), never as unconstrained." That puts an obligation on the verifier, which is
+what our records never exercise. Passed over: the revocation-latency sentence, a different subject.
+
+AIVS now quotes: "Implementations MUST check the aivs_version field in manifest.json to determine
+which serialization to apply during verification." That is a field-level rule at verification time.
+Passed over: the audit-row contents sentence, a different subject.
+
+All three keep the old discipline: whole sentence, opens after a stop, verbatim on the page, a
+passed-over sentence recorded with a defect code the checker verifies, a reason, a gap phrase inside
+the quote, and a supports-line that says what the sentence does not cover. Nothing in the checker was
+loosened; the count moved because the quotes changed.
+
+What is still true and worth printing: seven rows still quote a sentence that never says the word
+their gap is about, and "mentions the word" is still not "is about the same thing". AAT's sentence
+mentions a parser without showing the subsumption relation; WIMSE's mentions a verifier without the
+narrowing algorithm; AIVS's mentions a field without the mapping we admit lacking.

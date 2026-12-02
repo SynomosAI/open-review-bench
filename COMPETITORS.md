@@ -11,53 +11,119 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
 - **draft-prakash-aip** — Partial, read 2026-12-03 — <https://datatracker.ietf.org/doc/draft-prakash-aip/> — we lack: an execution of their §3.4 wildcard semantics against a running implementation; we read the draft and re-implement its rules in our own files
   - what they specify: a normative attenuation walk: at each hop, tools, budget, domains and time may only narrow, with a bound on depth and named failures
   - in their words (sentence): "Section 3 defines the chain and its attenuation invariant, Section 4 the verification algorithm, and Section 5 two encodings."
+  - the page prints, immediately before it: "ts at each hop."
+  - also on that page, and passed over: "For every action it lets a relying party answer three questions from the presented token: who authorized the action, through which delegation chain, and with what constraints at each hop."
+  - what is wrong with it, from the closed list: missing_anchor
+  - why this one and not that one: It is the draft's own statement of what AIP is for, which reads like a summary of the invariant; quoting it would have described the ambition and skipped the rule the enforcement point has to apply.
   - what that quote does and does not support: supports that the draft contains a chain model with one attenuation invariant and two encodings; it does not show that our seven checks are that invariant, nor that either encoding verifies under our reader.
+  - what it cannot be used to support, from the closed list: no_execution
+  - the phrase in that quote which speaks to the gap: "Section 5 two encodings" - and the quote itself does not mention that capability
 - **draft-niyikiza-oauth-attenuating-agent-tokens** — Partial, read 2026-12-03 — <https://datatracker.ietf.org/doc/draft-niyikiza-oauth-attenuating-agent-tokens/> — we lack: a parser for their typed constraint grammar; our argument-subsumption check works on our own JSON schema, not on theirs
   - what they specify: a typed constraint vocabulary with a normative subsumption relation, so monotonicity is checkable structurally without calling a service
-  - in their words (sentence): "AATs use typed constraints with structural subsumption, a bound on delegation depth, and holder-bound proof of possession at each invocation."
-  - what that quote does and does not support: supports that AATs define structural subsumption, a depth bound and holder-bound proof at each invocation; it does not show that we parse their constraint grammar - we do not.
+  - in their words (sentence): "A parser or protocol binding MUST preserve the exact mathematical value until this check is complete; once an input has been reduced to a double, lost precision cannot be recovered."
+  - the page prints, immediately before it: "ssible numbers."
+  - also on that page, and passed over: "This ordering prevents parser-based denial-of-service attacks on maliciously crafted payloads."
+  - what is wrong with it, from the closed list: different_subject (denial-of-service)
+  - why this one and not that one: The chosen sentence states the precision rule a parser has to keep for the subsumption check; the passed-over sentence only explains why one step is ordered that way against hostile payloads.
+  - what that quote does and does not support: It supports that their typed constraints are carried as JSON whose numeric values a parser must preserve exactly; it does not show the subsumption relation itself, nor any parser of ours that reads their grammar.
+  - what it cannot be used to support, from the closed list: no_parser
+  - the phrase in that quote which speaks to the gap: "A parser or protocol binding" - and the quote itself does mention that capability
 - **draft-asor-wimse-agent-delegation-chain** — Partial, read 2026-12-03 — <https://www.ietf.org/archive/id/draft-asor-wimse-agent-delegation-chain-00.html> — we lack: signature verification: our seven adversarial chains (interop/wimse_vectors.py) decide shape only, and interop/proof_gap.py measures why - 0 of 22 hops in our records carry any proof material, and a chain that widens its scope carries a valid MAC under our own construction
   - what they specify: a delegation-chain format with one invariant - each hop narrows the last - and Appendix B that names a reference implementation (attenu-guard) plus seven vector categories: widened scope, exceeded ceiling, spliced parent, exceeded depth, non-monotonic expiry, revoked entry, replayed token
-  - in their words (sentence): "A permissively licensed reference implementation (the "attenu-guard" library) and a set of offline-verification test vectors (chains that MUST verify and adversarial chains that MUST be rejected: widened scope, exceeded ceiling, spliced parent, exceeded depth, non-monotonic expiry, revoked entry, replayed token) accompany this draft and are intended for interoperability testing across independent implementations."
-  - what that quote does and does not support: supports that the vectors accompany the draft rather than sit inside Appendix B; it does not show that we ever ran them - we have not - and our records carry no proof material for a verifier to check
+  - in their words (sentence): "A verifier that encounters an unknown constraint type MUST treat the action as denied (fail-closed), never as unconstrained."
+  - the page prints, immediately before it: "nstraint types."
+  - also on that page, and passed over: "Offline verification means an enforcement point may honor a token that has been revoked but whose status-list update it has not yet fetched."
+  - what is wrong with it, from the closed list: different_subject (revoked)
+  - why this one and not that one: The chosen sentence is the verifier's own fail-closed rule on an unknown constraint type, which is what a verifier has to implement; the passed-over sentence is about revocation latency instead.
+  - what that quote does and does not support: It supports that the document puts an obligation on the verifier for unknown constraint types, which is the half our records never exercise; it does not show the narrowing algorithm the verifier runs, nor any signature check of ours.
+  - what it cannot be used to support, from the closed list: no_verifier
+  - the phrase in that quote which speaks to the gap: "A verifier that encounters" - and the quote itself does mention that capability
 - **RFC 9396** — Conceptual, read 2026-12-03 — <https://www.rfc-editor.org/rfc/rfc9396> — we lack: a normative-grammar parser for authorization_details; our checks never touch an OAuth message
   - what they specify: one request parameter, authorization_details, carrying fine-grained authorization data in OAuth messages
-  - in their words (sentence): "The registration of authorization details types with the AS is outside the scope of this specification."
-  - what that quote does and does not support: supports that registering authorization details types is outside the RFC's scope; it does not describe how the parameter narrows anything, and the page's other mentions are JSON examples, not prose.
+  - in their words (sentence): "Whether enrichment is allowed and specifics of how it works are necessarily part of the definition of the respective authorization details type."
+  - the page prints, immediately before it: "details object."
+  - also on that page, and passed over: "In addition to the user authorizing less than what the client requested, there are some use cases where the AS enriches the data in an authorization details object."
+  - what is wrong with it, from the closed list: different_subject (enriches)
+  - why this one and not that one: That sentence is about the AS adding data, the opposite direction from narrowing; quote it and this row would look like the RFC discusses narrowing when it discusses enrichment.
+  - what that quote does and does not support: supports that what a type permits lives in a definition written elsewhere; it does not describe how authorization_details narrows a request, and our checks never touch an OAuth message.
+  - what it cannot be used to support, from the closed list: no_parser
+  - the phrase in that quote which speaks to the gap: "definition of the respective authorization details type" - and the quote itself does not mention that capability
 - **draft-stone-aivs** — Conceptual, read 2026-12-03 — <https://datatracker.ietf.org/doc/html/draft-stone-aivs> — we lack: a mapping past field names: we compare the field set and have never walked one of their flows end to end
   - what they specify: an audit/attestation vocabulary with issuer, subject and relying-party roles, and a registry of identifiers
-  - in their words (run): "AIVS does not include external time attestation (e.g., RFC 3161). Implementations requiring trusted timestamps SHOULD layer RFC 3161 on"
-  - what that quote does and does not support: supports that AIVS leaves external time attestation out; it does not carry the field set we compare, which came from other sections we read the same day.
+  - in their words (sentence): "Implementations MUST check the aivs_version field in manifest.json to determine which serialization to apply during verification."
+  - the page prints, immediately before it: "concatenation."
+  - also on that page, and passed over: "Audit Row A JSON object recording one action with its inputs, outputs, timestamp, cost, and hash chain fields."
+  - what is wrong with it, from the closed list: different_subject (audit row)
+  - why this one and not that one: The chosen sentence says which field decides serialization at verification time, which is the field-level rule we would have to map to; the passed-over sentence only names one row's contents.
+  - what that quote does and does not support: It supports that a version field in the manifest selects the serialization a verifier applies; it does not show the field-to-field correspondence with our chain, nor any walk of their flow by us.
+  - what it cannot be used to support, from the closed list: no_mapping
+  - the phrase in that quote which speaks to the gap: "the aivs_version field" - and the quote itself does mention that capability
 
 ## Peers: other assurance instruments, the things that would grade us
 
 - **OpenSSF Scorecard** — Unsupported, read 2026-12-03 — <https://scorecard.dev/> — we lack: a score with published weights and any adopter displaying it; our checks report pass/fail, never a number someone else quotes
   - what they specify: a set of automated repository-hygiene checks with published weights, rolled into one number projects display
-  - in their words (sentence): "We rely on Security Scorecards i.e., OpenSSF Scorecard to ensure we follow secure development best practices."
-  - what that quote does and does not support: supports that a named adopter relies on Scorecard for secure-development practice; it does not show the weights behind any score, so our row cannot claim to reproduce one.
+  - in their words (sentence): "Scorecard assesses open source projects for security risks through a series of automated checks."
+  - the page prints, immediately before it: "nSSF Scorecard?"
+  - also on that page, and passed over: "It was created by OSS developers to help improve the health of critical projects that the community depends on."
+  - what is wrong with it, from the closed list: missing_anchor
+  - why this one and not that one: It explains who made Scorecard and why, not what a check computes; the row's claim is about a series of automated checks, so origin tells a reader nothing about method.
+  - what that quote does and does not support: supports that Scorecard is a series of automated checks over projects; it does not show the weights behind any score, and our checks report pass or fail, never a number someone quotes.
+  - what it cannot be used to support, from the closed list: no_weights
+  - the phrase in that quote which speaks to the gap: "series of automated checks" - and the quote itself does not mention that capability
 - **SLSA** — Unsupported, read 2026-12-03 — <https://slsa.dev/> — we lack: provenance for our own build: we cannot say which machine or command produced these files, which is exactly what SLSA would ask us
   - what they specify: build levels tied to provenance attestations, so a consumer can check what produced an artifact rather than trusting the producer
   - in their words (sentence): "Here’s the documentation behind the framework, with use cases, specific threats (and their prevention), provenance and fully detailed requirements."
+  - the page prints, immediately before it: "ion’s security?"
+  - also on that page, and passed over: "We’ve put together a walkthrough with the steps you’ll need to take and available tools you can use."
+  - what is wrong with it, from the closed list: missing_anchor
+  - why this one and not that one: That is a pointer to a tutorial. Quoting it would have supported 'they publish tools', which is true and useless for the claim that provenance is what SLSA is built on.
   - what that quote does and does not support: supports that the documentation covers threats, provenance and detailed requirements; it does not show that we produce provenance for our own build - we cannot.
+  - what it cannot be used to support, from the closed list: no_provenance
+  - the phrase in that quote which speaks to the gap: "provenance and fully detailed requirements" - and the quote itself does mention that capability
 
 ## Downstream: implementations that would consume a finding
 
-- **Eclipse Biscuit** — Conceptual, read 2026-12-03 — <https://doc.biscuitsec.org/> — we lack: a running implementation to test against: every check in this repository reads files, none calls a verifier
+- **Eclipse Biscuit** — Conceptual, read 2026-12-03 — <https://doc.biscuitsec.org/reference/specifications> — we lack: a running implementation to test against: every check in this repository reads files, none calls a verifier
   - what they specify: decentralized verification with public keys and offline attenuation; policy enforced with a logic language
-  - in their words (run): "With Eclipse Biscuit, you can: allow decentralized verification through public key cryptography allow offline attenuation where, from each token, a new one with narrower rights can be generated"
-  - what that quote does and does not support: supports that tokens can be attenuated offline into narrower ones with a logic language; it does not show any implementation we ran, because we ran none.
-- **OpenFGA** — Unsupported, read 2026-12-03 — <https://openfga.dev/> — we lack: any query against a decision engine: we have no runtime component that answers an authorization question
+  - in their words (sentence): "The token also contains the private key corresponding to the last public key, to sign a new block and attenuate the token, or a signature of the last block by the last private key, to seal the token."
+  - the page prints, immediately before it: "e previous key."
+  - also on that page, and passed over: "Each block contains the serialized Datalog, the next public key, and the signature by the previous key."
+  - what is wrong with it, from the closed list: no_consequence (attenuate)
+  - why this one and not that one: It describes the block layout and stops before the consequence; the sentence we quote says attenuation happens by signing a new block, which is the part a verifier would have to act on.
+  - what that quote does and does not support: supports that attenuation happens by adding a signed block, so it needs no server; it does not show an implementation we ran - we ran none - and the logic language is read, not exercised.
+  - what it cannot be used to support, from the closed list: no_implementation
+  - the phrase in that quote which speaks to the gap: "sign a new block and attenuate the token" - and the quote itself does not mention that capability
+- **OpenFGA** — Unsupported, read 2026-12-03 — <https://openfga.dev/docs/concepts> — we lack: any query against a decision engine: we have no runtime component that answers an authorization question
   - what they specify: relation-based fine-grained authorization: a model in a DSL plus relationship tuples, answered at runtime
-  - in their words (run): "OpenFGA takes the best ideas from Google's Zanzibar paper for Relationship-Based Access Control, and also solves problems for Role-based Access Control and Attribute-Based Access Control use cases."
-  - what that quote does and does not support: supports that OpenFGA models relations on the Zanzibar idea; it does not show a decision our checks make, since we make none.
+  - in their words (sentence): "Checks reference your authorization model against your relationship tuples for authorization authority."
+  - the page prints, immediately before it: "ct and a user ."
+  - also on that page, and passed over: "Below are explanations of basic FGA concepts, like type and authorization model , and a playground to test your knowledge."
+  - what is wrong with it, from the closed list: page_chrome
+  - why this one and not that one: That is page furniture pointing at explanations - quoting a table of contents - while the sentence we quote states the operation a check performs.
+  - what that quote does and does not support: supports that a check reads the model and the relationship tuples; it does not show a decision any of our checks make, since we make none, and no engine has run against this repository.
+  - what it cannot be used to support, from the closed list: no_runtime
+  - the phrase in that quote which speaks to the gap: "your relationship tuples" - and the quote itself does not mention that capability
 - **SPIFFE / SPIRE** — Unsupported, read 2026-12-03 — <https://spiffe.io/> — we lack: a deployment: no SPIRE server has ever run against these checks, so our workload-identity claims are read, not exercised
   - what they specify: workload identity issued at runtime, with short-lived credentials and a registry of workloads
-  - in their words (run): "strongly attested, cryptographic identities to workloads across a wide variety of platforms"
-  - what that quote does and does not support: supports that SPIFFE and SPIRE assert cryptographic workload identities; it does not show a deployment that has run against our checks, and none has.
+  - in their words (sentence): "SPIRE (the SPIFFE Runtime Environment) is a toolchain of APIs for establishing trust between software systems across a wide variety of hosting platforms."
+  - the page prints, immediately before it: "ation services."
+  - also on that page, and passed over: "SPIFFE, the Secure Production Identity Framework For Everyone (SPIFFE) Project defines a framework and set of standards for identifying and securing communications between application services."
+  - what is wrong with it, from the closed list: different_subject (framework)
+  - why this one and not that one: It defines the framework; the gap this row records is a deployment, so the framework sentence hides the piece that has to run.
+  - what that quote does and does not support: supports that SPIRE is a toolchain of APIs for trust across hosting platforms; it does not show a deployment that has run against our checks, and none has.
+  - what it cannot be used to support, from the closed list: no_deployment
+  - the phrase in that quote which speaks to the gap: "toolchain of APIs for establishing trust" - and the quote itself does not mention that capability
 
 ## Adjacent: research lineage, where the ideas came from
 
 - **Macaroons** — Conceptual, read 2026-12-03 — <https://www.ndss-symposium.org/ndss2014/macaroons-cookies-contextual-caveats-decentralized-authorization-cloud/> — we lack: the paper's security analysis: the chain mechanism is now reproduced mechanically (interop/macaroon_step.py, 7 checks), but not one proof step of their analysis, and nothing runs against an implementation
   - what they specify: credentials with nested chained MACs; any holder attenuates by appending a caveat; the service checks every caveat when it is used
-  - in their words (run): "Macaroons: Cookies with Contextual Caveats for Decentralized Authorization in the Cloud"
-  - what that quote does and does not support: supports that the paper is about chained-HMAC credentials carrying caveats; it does not carry the paper's security analysis, and we reproduce the chain mechanism only.
+  - in their words (sentence): "Thus, macaroons can flexibly confine how, by whom, and in what context, authority can be exercised."
+  - the page prints, immediately before it: "like SPKI/SDSI."
+  - also on that page, and passed over: "Unlike cookies, macaroons support efficient, widely-applicable forms of decentralized delegation, with expressiveness that rivals public-key-based mechanisms like SPKI/SDSI."
+  - what is wrong with it, from the closed list: comparative
+  - why this one and not that one: It makes a comparison we cannot test; the sentence we quote states what caveats confine, which is the behaviour our reproduced step actually touches.
+  - what that quote does and does not support: supports that caveats confine how, by whom and in what context authority is used; it does not carry the paper's security analysis, and we reproduce the chain mechanism only.
+  - what it cannot be used to support, from the closed list: no_analysis
+  - the phrase in that quote which speaks to the gap: "macaroons can flexibly confine" - and the quote itself does not mention that capability

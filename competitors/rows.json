@@ -36,7 +36,18 @@
    "quote_kind": "sentence",
    "quote_word_bounded": true,
    "quote_sentence_start": true,
-   "quote_supports": "supports that the draft contains a chain model with one attenuation invariant and two encodings; it does not show that our seven checks are that invariant, nor that either encoding verifies under our reader."
+   "quote_supports": "supports that the draft contains a chain model with one attenuation invariant and two encodings; it does not show that our seven checks are that invariant, nor that either encoding verifies under our reader.",
+   "quote_opens_after": "ts at each hop.",
+   "quote_alternative": "For every action it lets a relying party answer three questions from the presented token: who authorized the action, through which delegation chain, and with what constraints at each hop.",
+   "quote_choice": "It is the draft's own statement of what AIP is for, which reads like a summary of the invariant; quoting it would have described the ambition and skipped the rule the enforcement point has to apply.",
+   "quote_alternative_found": true,
+   "quote_alternative_word_bounded": true,
+   "quote_alternative_defect": {
+    "code": "missing_anchor",
+    "token": ""
+   },
+   "unsupported_aspect": "no_execution",
+   "gap_link": "Section 5 two encodings"
   },
   {
    "id": "aat",
@@ -56,12 +67,23 @@
    "status": 200,
    "anchor": "subsumption",
    "anchor_found": true,
-   "quote": "AATs use typed constraints with structural subsumption, a bound on delegation depth, and holder-bound proof of possession at each invocation.",
+   "quote": "A parser or protocol binding MUST preserve the exact mathematical value until this check is complete; once an input has been reduced to a double, lost precision cannot be recovered.",
    "quote_found": true,
    "quote_kind": "sentence",
    "quote_word_bounded": true,
    "quote_sentence_start": true,
-   "quote_supports": "supports that AATs define structural subsumption, a depth bound and holder-bound proof at each invocation; it does not show that we parse their constraint grammar - we do not."
+   "quote_supports": "It supports that their typed constraints are carried as JSON whose numeric values a parser must preserve exactly; it does not show the subsumption relation itself, nor any parser of ours that reads their grammar.",
+   "quote_opens_after": "ssible numbers.",
+   "quote_alternative": "This ordering prevents parser-based denial-of-service attacks on maliciously crafted payloads.",
+   "quote_choice": "The chosen sentence states the precision rule a parser has to keep for the subsumption check; the passed-over sentence only explains why one step is ordered that way against hostile payloads.",
+   "quote_alternative_found": true,
+   "quote_alternative_word_bounded": true,
+   "quote_alternative_defect": {
+    "code": "different_subject",
+    "token": "denial-of-service"
+   },
+   "unsupported_aspect": "no_parser",
+   "gap_link": "A parser or protocol binding"
   },
   {
    "id": "wimse_chain",
@@ -78,12 +100,23 @@
    "status": 200,
    "anchor": "attenu-guard",
    "anchor_found": true,
-   "quote": "A permissively licensed reference implementation (the \"attenu-guard\" library) and a set of offline-verification test vectors (chains that MUST verify and adversarial chains that MUST be rejected: widened scope, exceeded ceiling, spliced parent, exceeded depth, non-monotonic expiry, revoked entry, replayed token) accompany this draft and are intended for interoperability testing across independent implementations.",
+   "quote": "A verifier that encounters an unknown constraint type MUST treat the action as denied (fail-closed), never as unconstrained.",
    "quote_found": true,
    "quote_kind": "sentence",
    "quote_word_bounded": true,
-   "quote_sentence_start": false,
-   "quote_supports": "supports that the vectors accompany the draft rather than sit inside Appendix B; it does not show that we ever ran them - we have not - and our records carry no proof material for a verifier to check"
+   "quote_sentence_start": true,
+   "quote_supports": "It supports that the document puts an obligation on the verifier for unknown constraint types, which is the half our records never exercise; it does not show the narrowing algorithm the verifier runs, nor any signature check of ours.",
+   "quote_opens_after": "nstraint types.",
+   "quote_alternative": "Offline verification means an enforcement point may honor a token that has been revoked but whose status-list update it has not yet fetched.",
+   "quote_choice": "The chosen sentence is the verifier's own fail-closed rule on an unknown constraint type, which is what a verifier has to implement; the passed-over sentence is about revocation latency instead.",
+   "quote_alternative_found": true,
+   "quote_alternative_word_bounded": true,
+   "quote_alternative_defect": {
+    "code": "different_subject",
+    "token": "revoked"
+   },
+   "unsupported_aspect": "no_verifier",
+   "gap_link": "A verifier that encounters"
   },
   {
    "id": "rfc9396",
@@ -102,12 +135,23 @@
    "status": 200,
    "anchor": "authorization_details",
    "anchor_found": true,
-   "quote": "The registration of authorization details types with the AS is outside the scope of this specification.",
+   "quote": "Whether enrichment is allowed and specifics of how it works are necessarily part of the definition of the respective authorization details type.",
    "quote_found": true,
    "quote_kind": "sentence",
    "quote_word_bounded": true,
-   "quote_sentence_start": false,
-   "quote_supports": "supports that registering authorization details types is outside the RFC's scope; it does not describe how the parameter narrows anything, and the page's other mentions are JSON examples, not prose."
+   "quote_sentence_start": true,
+   "quote_supports": "supports that what a type permits lives in a definition written elsewhere; it does not describe how authorization_details narrows a request, and our checks never touch an OAuth message.",
+   "quote_opens_after": "details object.",
+   "quote_alternative": "In addition to the user authorizing less than what the client requested, there are some use cases where the AS enriches the data in an authorization details object.",
+   "quote_choice": "That sentence is about the AS adding data, the opposite direction from narrowing; quote it and this row would look like the RFC discusses narrowing when it discusses enrichment.",
+   "quote_alternative_found": true,
+   "quote_alternative_word_bounded": true,
+   "quote_alternative_defect": {
+    "code": "different_subject",
+    "token": "enriches"
+   },
+   "unsupported_aspect": "no_parser",
+   "gap_link": "definition of the respective authorization details type"
   },
   {
    "id": "aivs",
@@ -124,12 +168,23 @@
    "status": 200,
    "anchor": "attestation",
    "anchor_found": true,
-   "quote": "AIVS does not include external time attestation (e.g., RFC 3161). Implementations requiring trusted timestamps SHOULD layer RFC 3161 on",
+   "quote": "Implementations MUST check the aivs_version field in manifest.json to determine which serialization to apply during verification.",
    "quote_found": true,
-   "quote_kind": "run",
+   "quote_kind": "sentence",
    "quote_word_bounded": true,
    "quote_sentence_start": true,
-   "quote_supports": "supports that AIVS leaves external time attestation out; it does not carry the field set we compare, which came from other sections we read the same day."
+   "quote_supports": "It supports that a version field in the manifest selects the serialization a verifier applies; it does not show the field-to-field correspondence with our chain, nor any walk of their flow by us.",
+   "quote_opens_after": "concatenation.",
+   "quote_alternative": "Audit Row A JSON object recording one action with its inputs, outputs, timestamp, cost, and hash chain fields.",
+   "quote_choice": "The chosen sentence says which field decides serialization at verification time, which is the field-level rule we would have to map to; the passed-over sentence only names one row's contents.",
+   "quote_alternative_found": true,
+   "quote_alternative_word_bounded": true,
+   "quote_alternative_defect": {
+    "code": "different_subject",
+    "token": "audit row"
+   },
+   "unsupported_aspect": "no_mapping",
+   "gap_link": "the aivs_version field"
   },
   {
    "id": "scorecard",
@@ -146,12 +201,23 @@
    "status": 200,
    "anchor": "scorecard",
    "anchor_found": true,
-   "quote": "We rely on Security Scorecards i.e., OpenSSF Scorecard to ensure we follow secure development best practices.",
+   "quote": "Scorecard assesses open source projects for security risks through a series of automated checks.",
    "quote_found": true,
    "quote_kind": "sentence",
    "quote_word_bounded": true,
-   "quote_sentence_start": false,
-   "quote_supports": "supports that a named adopter relies on Scorecard for secure-development practice; it does not show the weights behind any score, so our row cannot claim to reproduce one."
+   "quote_sentence_start": true,
+   "quote_supports": "supports that Scorecard is a series of automated checks over projects; it does not show the weights behind any score, and our checks report pass or fail, never a number someone quotes.",
+   "quote_opens_after": "nSSF Scorecard?",
+   "quote_alternative": "It was created by OSS developers to help improve the health of critical projects that the community depends on.",
+   "quote_choice": "It explains who made Scorecard and why, not what a check computes; the row's claim is about a series of automated checks, so origin tells a reader nothing about method.",
+   "quote_alternative_found": true,
+   "quote_alternative_word_bounded": true,
+   "quote_alternative_defect": {
+    "code": "missing_anchor",
+    "token": ""
+   },
+   "unsupported_aspect": "no_weights",
+   "gap_link": "series of automated checks"
   },
   {
    "id": "slsa",
@@ -173,13 +239,24 @@
    "quote_kind": "sentence",
    "quote_word_bounded": true,
    "quote_sentence_start": true,
-   "quote_supports": "supports that the documentation covers threats, provenance and detailed requirements; it does not show that we produce provenance for our own build - we cannot."
+   "quote_supports": "supports that the documentation covers threats, provenance and detailed requirements; it does not show that we produce provenance for our own build - we cannot.",
+   "quote_opens_after": "ion’s security?",
+   "quote_alternative": "We’ve put together a walkthrough with the steps you’ll need to take and available tools you can use.",
+   "quote_choice": "That is a pointer to a tutorial. Quoting it would have supported 'they publish tools', which is true and useless for the claim that provenance is what SLSA is built on.",
+   "quote_alternative_found": true,
+   "quote_alternative_word_bounded": true,
+   "quote_alternative_defect": {
+    "code": "missing_anchor",
+    "token": ""
+   },
+   "unsupported_aspect": "no_provenance",
+   "gap_link": "provenance and fully detailed requirements"
   },
   {
    "id": "biscuit",
    "layer": "downstream",
    "work": "Eclipse Biscuit",
-   "url": "https://doc.biscuitsec.org/",
+   "url": "https://doc.biscuitsec.org/reference/specifications",
    "label": "Conceptual",
    "read_date": "2026-12-03",
    "verified_by": "us",
@@ -193,18 +270,29 @@
    "status": 200,
    "anchor": "token",
    "anchor_found": true,
-   "quote": "With Eclipse Biscuit, you can: allow decentralized verification through public key cryptography allow offline attenuation where, from each token, a new one with narrower rights can be generated",
+   "quote": "The token also contains the private key corresponding to the last public key, to sign a new block and attenuate the token, or a signature of the last block by the last private key, to seal the token.",
    "quote_found": true,
-   "quote_kind": "run",
+   "quote_kind": "sentence",
    "quote_word_bounded": true,
    "quote_sentence_start": true,
-   "quote_supports": "supports that tokens can be attenuated offline into narrower ones with a logic language; it does not show any implementation we ran, because we ran none."
+   "quote_supports": "supports that attenuation happens by adding a signed block, so it needs no server; it does not show an implementation we ran - we ran none - and the logic language is read, not exercised.",
+   "quote_opens_after": "e previous key.",
+   "quote_alternative": "Each block contains the serialized Datalog, the next public key, and the signature by the previous key.",
+   "quote_choice": "It describes the block layout and stops before the consequence; the sentence we quote says attenuation happens by signing a new block, which is the part a verifier would have to act on.",
+   "quote_alternative_found": true,
+   "quote_alternative_word_bounded": true,
+   "quote_alternative_defect": {
+    "code": "no_consequence",
+    "token": "attenuate"
+   },
+   "unsupported_aspect": "no_implementation",
+   "gap_link": "sign a new block and attenuate the token"
   },
   {
    "id": "openfga",
    "layer": "downstream",
    "work": "OpenFGA",
-   "url": "https://openfga.dev/",
+   "url": "https://openfga.dev/docs/concepts",
    "label": "Unsupported",
    "read_date": "2026-12-03",
    "verified_by": "us",
@@ -215,12 +303,23 @@
    "status": 200,
    "anchor": "relation",
    "anchor_found": true,
-   "quote": "OpenFGA takes the best ideas from Google's Zanzibar paper for Relationship-Based Access Control, and also solves problems for Role-based Access Control and Attribute-Based Access Control use cases.",
+   "quote": "Checks reference your authorization model against your relationship tuples for authorization authority.",
    "quote_found": true,
-   "quote_kind": "run",
+   "quote_kind": "sentence",
    "quote_word_bounded": true,
-   "quote_sentence_start": false,
-   "quote_supports": "supports that OpenFGA models relations on the Zanzibar idea; it does not show a decision our checks make, since we make none."
+   "quote_sentence_start": true,
+   "quote_supports": "supports that a check reads the model and the relationship tuples; it does not show a decision any of our checks make, since we make none, and no engine has run against this repository.",
+   "quote_opens_after": "ct and a user .",
+   "quote_alternative": "Below are explanations of basic FGA concepts, like type and authorization model , and a playground to test your knowledge.",
+   "quote_choice": "That is page furniture pointing at explanations - quoting a table of contents - while the sentence we quote states the operation a check performs.",
+   "quote_alternative_found": true,
+   "quote_alternative_word_bounded": true,
+   "quote_alternative_defect": {
+    "code": "page_chrome",
+    "token": ""
+   },
+   "unsupported_aspect": "no_runtime",
+   "gap_link": "your relationship tuples"
   },
   {
    "id": "spire",
@@ -237,12 +336,23 @@
    "status": 200,
    "anchor": "workload",
    "anchor_found": true,
-   "quote": "strongly attested, cryptographic identities to workloads across a wide variety of platforms",
+   "quote": "SPIRE (the SPIFFE Runtime Environment) is a toolchain of APIs for establishing trust between software systems across a wide variety of hosting platforms.",
    "quote_found": true,
-   "quote_kind": "run",
+   "quote_kind": "sentence",
    "quote_word_bounded": true,
-   "quote_sentence_start": false,
-   "quote_supports": "supports that SPIFFE and SPIRE assert cryptographic workload identities; it does not show a deployment that has run against our checks, and none has."
+   "quote_sentence_start": true,
+   "quote_supports": "supports that SPIRE is a toolchain of APIs for trust across hosting platforms; it does not show a deployment that has run against our checks, and none has.",
+   "quote_opens_after": "ation services.",
+   "quote_alternative": "SPIFFE, the Secure Production Identity Framework For Everyone (SPIFFE) Project defines a framework and set of standards for identifying and securing communications between application services.",
+   "quote_choice": "It defines the framework; the gap this row records is a deployment, so the framework sentence hides the piece that has to run.",
+   "quote_alternative_found": true,
+   "quote_alternative_word_bounded": true,
+   "quote_alternative_defect": {
+    "code": "different_subject",
+    "token": "framework"
+   },
+   "unsupported_aspect": "no_deployment",
+   "gap_link": "toolchain of APIs for establishing trust"
   },
   {
    "id": "macaroons",
@@ -261,12 +371,23 @@
    "status": 200,
    "anchor": "caveat",
    "anchor_found": true,
-   "quote": "Macaroons: Cookies with Contextual Caveats for Decentralized Authorization in the Cloud",
+   "quote": "Thus, macaroons can flexibly confine how, by whom, and in what context, authority can be exercised.",
    "quote_found": true,
-   "quote_kind": "run",
+   "quote_kind": "sentence",
    "quote_word_bounded": true,
    "quote_sentence_start": true,
-   "quote_supports": "supports that the paper is about chained-HMAC credentials carrying caveats; it does not carry the paper's security analysis, and we reproduce the chain mechanism only."
+   "quote_supports": "supports that caveats confine how, by whom and in what context authority is used; it does not carry the paper's security analysis, and we reproduce the chain mechanism only.",
+   "quote_opens_after": "like SPKI/SDSI.",
+   "quote_alternative": "Unlike cookies, macaroons support efficient, widely-applicable forms of decentralized delegation, with expressiveness that rivals public-key-based mechanisms like SPKI/SDSI.",
+   "quote_choice": "It makes a comparison we cannot test; the sentence we quote states what caveats confine, which is the behaviour our reproduced step actually touches.",
+   "quote_alternative_found": true,
+   "quote_alternative_word_bounded": true,
+   "quote_alternative_defect": {
+    "code": "comparative",
+    "token": ""
+   },
+   "unsupported_aspect": "no_analysis",
+   "gap_link": "macaroons can flexibly confine"
   }
  ]
 }
