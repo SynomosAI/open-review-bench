@@ -31,8 +31,11 @@
    "status": 200,
    "anchor": "attenuation",
    "anchor_found": true,
-   "quote": "al delegation chain model with a single attenuation invariant, a normative verification algorithm, and two encodings of the model: a chain o",
-   "quote_found": true
+   "quote": "Section 3 defines the chain and its attenuation invariant, Section 4 the verification algorithm, and Section 5 two encodings.",
+   "quote_found": true,
+   "quote_kind": "sentence",
+   "quote_word_bounded": true,
+   "quote_sentence_start": true
   },
   {
    "id": "aat",
@@ -52,8 +55,11 @@
    "status": 200,
    "anchor": "subsumption",
    "anchor_found": true,
-   "quote": "gainst a root key, and narrowing by the subsumption relation of Section 4.5. An enforcement point checks at each hop that a derived token's ",
-   "quote_found": true
+   "quote": "AATs use typed constraints with structural subsumption, a bound on delegation depth, and holder-bound proof of possession at each invocation.",
+   "quote_found": true,
+   "quote_kind": "sentence",
+   "quote_word_bounded": true,
+   "quote_sentence_start": true
   },
   {
    "id": "wimse_chain",
@@ -70,8 +76,11 @@
    "status": 200,
    "anchor": "attenu-guard",
    "anchor_found": true,
-   "quote": "licensed reference implementation (the \"attenu-guard\" library) and a set of offline-verification test vectors (chains that MUST verify and a",
-   "quote_found": true
+   "quote": "A permissively licensed reference implementation (the \"attenu-guard\" library) and a set of offline-verification test vectors (chains that MUST verify and adversarial chains that MUST be rejected: widened scope, exceeded ceiling, spliced parent, exceeded depth, non-monotonic expiry, revoked entry, replayed token) accompany this draft and are intended for interoperability testing across independent implementations.",
+   "quote_found": true,
+   "quote_kind": "sentence",
+   "quote_word_bounded": true,
+   "quote_sentence_start": false
   },
   {
    "id": "rfc9396",
@@ -90,8 +99,11 @@
    "status": 200,
    "anchor": "authorization_details",
    "anchor_found": true,
-   "quote": "ns and Terminology 2 Request Parameter \"authorization_details\" 2.1 Authorization Details Types 2.2 Common Data Fields 3 Authorization Reques",
-   "quote_found": true
+   "quote": "The registration of authorization details types with the AS is outside the scope of this specification.",
+   "quote_found": true,
+   "quote_kind": "sentence",
+   "quote_word_bounded": true,
+   "quote_sentence_start": false
   },
   {
    "id": "aivs",
@@ -108,8 +120,11 @@
    "status": 200,
    "anchor": "attestation",
    "anchor_found": true,
-   "quote": "ed. AIVS does not include external time attestation (e.g., RFC 3161). Implementations requiring trusted timestamps SHOULD layer RFC 3161 on ",
-   "quote_found": true
+   "quote": "AIVS does not include external time attestation (e.g., RFC 3161). Implementations requiring trusted timestamps SHOULD layer RFC 3161 on",
+   "quote_found": true,
+   "quote_kind": "run",
+   "quote_word_bounded": true,
+   "quote_sentence_start": true
   },
   {
    "id": "scorecard",
@@ -126,8 +141,11 @@
    "status": 200,
    "anchor": "scorecard",
    "anchor_found": true,
-   "quote": "OpenSSF Scorecard openssf scorecard Build better security habits, one test at a time Quickly assess open sou",
-   "quote_found": true
+   "quote": "We rely on Security Scorecards i.e., OpenSSF Scorecard to ensure we follow secure development best practices.",
+   "quote_found": true,
+   "quote_kind": "sentence",
+   "quote_word_bounded": true,
+   "quote_sentence_start": false
   },
   {
    "id": "slsa",
@@ -144,8 +162,11 @@
    "status": 200,
    "anchor": "provenance",
    "anchor_found": true,
-   "quote": "pecific threats (and their prevention), provenance and fully detailed requirements. Learn more SLSA is a cross-industry collaboration. © 202",
-   "quote_found": true
+   "quote": "Here’s the documentation behind the framework, with use cases, specific threats (and their prevention), provenance and fully detailed requirements.",
+   "quote_found": true,
+   "quote_kind": "sentence",
+   "quote_word_bounded": true,
+   "quote_sentence_start": true
   },
   {
    "id": "biscuit",
@@ -165,8 +186,11 @@
    "status": 200,
    "anchor": "token",
    "anchor_found": true,
-   "quote": "Home Eclipse Biscuit is an open-source, token-based authorization system. With Eclipse Biscuit, you can: allow decentralized verification th",
-   "quote_found": true
+   "quote": "With Eclipse Biscuit, you can: allow decentralized verification through public key cryptography allow offline attenuation where, from each token, a new one with narrower rights can be generated",
+   "quote_found": true,
+   "quote_kind": "run",
+   "quote_word_bounded": true,
+   "quote_sentence_start": true
   },
   {
    "id": "openfga",
@@ -183,8 +207,11 @@
    "status": 200,
    "anchor": "relation",
    "anchor_found": true,
-   "quote": " ideas from Google's Zanzibar paper for Relationship-Based Access Control, and also solves problems for Role-based Access Control and Attrib",
-   "quote_found": true
+   "quote": "OpenFGA takes the best ideas from Google's Zanzibar paper for Relationship-Based Access Control, and also solves problems for Role-based Access Control and Attribute-Based Access Control use cases.",
+   "quote_found": true,
+   "quote_kind": "run",
+   "quote_word_bounded": true,
+   "quote_sentence_start": false
   },
   {
    "id": "spire",
@@ -201,8 +228,11 @@
    "status": 200,
    "anchor": "workload",
    "anchor_found": true,
-   "quote": "y attested, cryptographic identities to workloads across a wide variety of platforms Get started Download Used By Overview SPIFFE and SPIRE ",
-   "quote_found": true
+   "quote": "strongly attested, cryptographic identities to workloads across a wide variety of platforms",
+   "quote_found": true,
+   "quote_kind": "run",
+   "quote_word_bounded": true,
+   "quote_sentence_start": false
   },
   {
    "id": "macaroons",
@@ -221,8 +251,11 @@
    "status": 200,
    "anchor": "caveat",
    "anchor_found": true,
-   "quote": "tton Macaroons: Cookies with Contextual Caveats for Decentralized Authorization in the Cloud Author(s): Arnar Birgisson, Joe Gibbs Politz, U",
-   "quote_found": true
+   "quote": "Macaroons: Cookies with Contextual Caveats for Decentralized Authorization in the Cloud",
+   "quote_found": true,
+   "quote_kind": "run",
+   "quote_word_bounded": true,
+   "quote_sentence_start": true
   }
  ]
 }
