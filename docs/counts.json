@@ -1,0 +1,31 @@
+{
+  "note": "Three scripts count pages, and they do not count the same set. This file makes each scope explicit so the differences are a declared fact rather than an accident. Every entry below is a file that genuinely differs between two scopes; a new page entering or leaving a scope without this file being updated makes docs/number_check.py fail.",
+  "scopes": {
+    "outward": {
+      "tool": "outward_check.py",
+      "what": "pages a stranger is shown a link to from the repository",
+      "excludes": [
+        "ats/*.md: deliverables described by the PDF, not part of the surface list",
+        ".github/*: templates a stranger may fill in, not pages we list"
+      ]
+    },
+    "panorama": {
+      "tool": "panorama.py",
+      "what": "every markdown file in the tree"
+    },
+    "zh_cover": {
+      "tool": "zh_cover.py",
+      "what": "every markdown file that could in principle carry a Chinese twin; the coverage table itself is not a page it tracks"
+    }
+  },
+  "only_in_panorama": [
+    "ats/ats.md",
+    "ats/ats.zh-CN.md",
+    "ats/pics.md",
+    "ats/pics.zh-CN.md",
+    ".github/ISSUE_TEMPLATE/review-invitation.md"
+  ],
+  "only_in_panorama_and_outward": [
+    "docs/zh-coverage.md"
+  ]
+}
