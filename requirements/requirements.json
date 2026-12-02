@@ -340,11 +340,11 @@
    "task": "the four-layer table",
    "outcome": "O5",
    "deliverable": "competitors/check.py",
-   "sha256": "ad802045839cd16f06331400d2d42f41eadc32764ae98e71480529e5e9bcafd6",
+   "sha256": "0e3f638c7efc141d50cd29dbae920b3c1eeb7c8de23e2ab2abca7ada80939eba",
    "command": "python competitors/check.py --selftest",
    "verdict": "UNVERIFIED",
    "reviewed_on": "2026-12-03",
-   "review_scope": "11 rows in four layers, each with what_we_lack and a probe-measured URL; the page is rendered from the rows; every row also carries an anchor phrase that must appear on the page it cites, measured by --probe; every row also must quote an 80-character run of the page's own text, matched verbatim after whitespace normalisation; each quote must also say whether it is a whole sentence or a run, and a run may not be cut mid-word",
+   "review_scope": "11 rows in four layers, each with what_we_lack and a probe-measured URL; the page is rendered from the rows; every row also carries an anchor phrase that must appear on the page it cites, measured by --probe; every row also must quote an 80-character run of the page's own text, matched verbatim after whitespace normalisation; each quote must also say whether it is a whole sentence or a run, and a run may not be cut mid-word; and the Chinese page's quote table is regenerated from rows.json and compared byte for byte",
    "verification_method": "own run; no author of these works has read the table, so verified_by is 'us' on every row",
    "history": [
     {
@@ -362,6 +362,10 @@
     {
      "on": "2026-12-03",
      "why": "eight characters is a floor, not speech: quotes now say what they are"
+    },
+    {
+     "on": "2026-12-03",
+     "why": "the quotes now exist on both pages, or the check says they do not"
     }
    ]
   },
