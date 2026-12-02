@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 56,
+  "count": 58,
   "items": [
    "COMPETITORS.md",
    "COMPETITORS.zh-CN.md",
@@ -27,6 +27,8 @@
    "docs/coverage.md",
    "docs/delegation.md",
    "docs/delegation.zh-CN.md",
+   "docs/evidence-levels.md",
+   "docs/evidence-levels.zh-CN.md",
    "docs/external-anchor.md",
    "docs/filing-a-worksheet.md",
    "docs/filing-a-worksheet.zh-CN.md",
