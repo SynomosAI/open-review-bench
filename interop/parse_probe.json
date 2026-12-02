@@ -66,13 +66,21 @@
   "ours_can_decide_tool_subset": true,
   "ours_can_decide_argument_subsumption": false,
   "argument_reason": "constraints live at argument level; our seven findings are about scope sets over hops, and no argument is modelled anywhere in the checker, so a path going one_of -> exact is outside what we can decide",
+  "decided_elsewhere": {
+   "by": "interop/arg_subsumption.py",
+   "since": "2026-12-03",
+   "how": "on their own field shapes rather than by converting them into ours: `exact` and `one_of` are read as value sets, and a proper subset is narrowing; unread constraint types come back UNDECIDED with the type named",
+   "record": "interop/arg_subsumption.json",
+   "verdict_on_these_two_samples": "narrows on one row: read_file(path) 1 of 2 values",
+   "still_not_decided": "signatures, holder binding, and whether one_of means 'these only' or an order - we read it as a set and say so"
+  },
   "constraint_types_present": [
    "exact",
    "one_of"
   ],
   "deepest_constraint_nesting": 3
  },
- "verdict": "readable at tool-set level, not at argument level",
+ "verdict": "readable at tool-set level by our checker, and at argument level by interop/arg_subsumption.py; not readable through our chain dialect, which has no argument to model",
  "aip": {
   "sample": "aip-wildcard-chain.json",
   "links": 2,
