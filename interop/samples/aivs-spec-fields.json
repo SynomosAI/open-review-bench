@@ -1,0 +1,35 @@
+{
+ "_source": {
+  "document": "draft-stone-aivs-01 (AIVS: Agentic Integrity Verification Standard)",
+  "url": "https://datatracker.ietf.org/doc/html/draft-stone-aivs",
+  "transcribed": "2026-12-02",
+  "note": "the specification text was reachable on datatracker; the GitHub link carried by the W3C community group's launch message (github.com/bkauto3/Conduit/blob/main/spec/AIVS.md) returned link dead on 2026-12-02, which is why the earlier reading recorded only the announcement"
+ },
+ "audit_row_fields": {
+  "section": "3.1 Row Hash Computation / 3.2 Field Definitions",
+  "fields": ["row_id", "session_id", "action_type", "tool_name", "cost_cents", "timestamp",
+             "prev_hash"],
+  "hash": "SHA-256 over canonical JSON of those seven fields: keys sorted, no whitespace, UTF-8",
+  "chain": "chain_hash = SHA-256 over the concatenated row hashes; empty chain = SHA-256(b\"empty\")"
+ },
+ "manifest_fields": {
+  "section": "6.4 manifest.json",
+  "fields": ["session_id", "exported_at", "action_count", "chain_hash", "aivs_version"],
+  "optional": ["generator", "generator_url"]
+ },
+ "micro_fields": {
+  "section": "7.3 Field Definitions",
+  "fields": ["url", "dom_hash", "timestamp", "signature", "scanner_version_hash", "scan_origin"],
+  "signature_optional": "signature may be the literal string \"unsigned\" when no identity key is available",
+  "canonical_payload": "{url}|{dom_hash}|{timestamp}|{scanner_version_hash}|{scan_origin}"
+ },
+ "self_stated_limits": {
+  "section": "9.2 What AIVS Does NOT Prove",
+  "items": ["truthfulness: a fabricated but internally consistent chain verifies",
+            "origin integrity: a logging process controlled by the agent can construct a valid chain",
+            "timeliness: timestamps are self-reported",
+            "key authenticity: the public key in the bundle is self-asserted",
+            "non-repudiation: limited without a trusted timestamp and key binding"]
+ },
+ "verification_exit_codes": {"section": "8.3", "codes": {"0": "verified", "1": "chain broken or signature invalid"}}
+}
