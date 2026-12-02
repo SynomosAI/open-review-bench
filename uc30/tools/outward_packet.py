@@ -85,6 +85,8 @@ def build():
              'signed': False}, indent=1, sort_keys=True, ensure_ascii=False))
     print('packet %s\nfiles %d\nmanifest root sha256:%s' % (path, len(files), root))
     print('this root proves the packet was not altered in transit; it does not say who built it')
+    print('it covers the bytes in this zip: a git checkout on another platform may differ in '
+          'line endings and will produce a different root, which is why the zip is the unit')
     return 0
 
 
