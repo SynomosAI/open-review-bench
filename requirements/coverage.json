@@ -1,277 +1,283 @@
 {
-  "note": "Every script in the tree is either governed by a requirement row or declared out of scope here with a category and a sentence saying why. The ratio is the honest number: 8 of 44 scripts have a requirement behind them. Declaring the rest out of scope is not coverage; it is the absence of coverage made visible.",
-  "checked_on": "2026-12-02",
-  "scripts_counted": 51,
-  "governed_by_a_requirement": [
-    "delegation/chain_check.py",
-    "claims/evidence_levels.py",
-    "risk/single_points.py",
-    "gaming/vectors.py",
-    "outcomes/outcomes.py",
-    "linkcheck.py",
-    "outward_check.py",
-    "zh_drift.py"
-  ],
-  "out_of_scope": [
-    {
-      "path": "acceptance.py",
-      "category": "gate",
-      "what": "Whole-platform acceptance run: every station, one report.",
-      "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
-    },
-    {
-      "path": "ambassador_review.py",
-      "category": "voice",
-      "what": "Ambassador auto-review: each ambassador gets a queue for their own domain.",
-      "why_out_of_scope": "models a persona or a voice; not evidence of anything"
-    },
-    {
-      "path": "ats/build_pdf.py",
-      "category": "generator",
-      "what": "Build the two-page attachment as PDF, with no dependency and no font embedded.",
-      "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
-    },
-    {
-      "path": "competitors/check.py",
-      "category": "gate",
-      "what": "check.py",
-      "why_out_of_scope": "holds the comparison page and competitors/rows.json together: link on the line, read date on the line, labels from a six-word vocabulary; it grades no competing work"
-    },
-    {
-      "path": "core_voice.py",
-      "category": "voice",
-      "what": "Core / operations seat: the seat that must speak when the skeleton changes or the bench runs.",
-      "why_out_of_scope": "models a persona or a voice; not evidence of anything"
-    },
-    {
-      "path": "docs/number_check.py",
-      "category": "gate",
-      "what": "number_check.py",
-      "why_out_of_scope": "guards a retyped number; not itself a requirement row yet"
-    },
-    {
-      "path": "dossier/approval_dossier.py",
-      "category": "gate",
-      "what": "Approval dossier: pull every historical record about one subject into one file.",
-      "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
-    },
-    {
-      "path": "drift/drift.py",
-      "category": "gate",
-      "what": "drift.py",
-      "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
-    },
-    {
-      "path": "exit/exit_test.py",
-      "category": "gate",
-      "what": "exit_test.py",
-      "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
-    },
-    {
-      "path": "finance_probe.py",
-      "category": "network",
-      "what": "Finance-domain trial for UIBC / passport wording.",
-      "why_out_of_scope": "reaches a host; never in CI's --check path, and needs a network a fork may not have"
-    },
-    {
-      "path": "gap-cards/gap_cards.py",
-      "category": "generator",
-      "what": "Gap cards: one card per UC30 field the bench cannot decide, written so someone else can close it.",
-      "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
-    },
-    {
-      "path": "human_sign.py",
-      "category": "signing",
-      "what": "Human signature layer: the one thing an agent must never do for you.",
-      "why_out_of_scope": "produces or checks a signature; bound to the key that is single point s7"
-    },
-    {
-      "path": "import_plan.py",
-      "category": "generator",
-      "what": "Import someone else's plan or preset, without adopting it.",
-      "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
-    },
-    {
-      "path": "interop/aivs_probe.py",
-      "category": "probe",
-      "what": "aivs_probe.py",
-      "why_out_of_scope": "compares AIVS's audit-row and micro-proof field lists with one of our ledger rows and our receipt, and refuses to convert; it judges neither format"
-    },
-    {
-      "path": "interop/conformance.py",
-      "category": "gate",
-      "what": "Render the interoperability table, and refuse to render it dishonestly.",
-      "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
-    },
-    {
-      "path": "interop/file_worksheet.py",
-      "category": "generator",
-      "what": "Accept a filled worksheet and file it. No judgement, no score, no badge.",
-      "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
-    },
-    {
-      "path": "interop/filed.py",
-      "category": "gate",
-      "what": "filed.py",
-      "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
-    },
-    {
-      "path": "interop/make_example.py",
-      "category": "generator",
-      "what": "Write an example filled worksheet, and say in the file that it is an example.",
-      "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
-    },
-    {
-      "path": "interop/make_worksheet.py",
-      "category": "generator",
-      "what": "Build the fillable worksheet from the mapping table, so the two cannot drift.",
-      "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
-    },
-    {
-      "path": "interop/orgs_check.py",
-      "category": "gate",
-      "what": "orgs_check.py",
-      "why_out_of_scope": "checks that each standards row carries a declared link, a real command, and a statement of what we cannot do; it judges no row"
-    },
-    {
-      "path": "interop/parse_probe.py",
-      "category": "probe",
-      "what": "parse_probe.py",
-      "why_out_of_scope": "feeds two published AAT payloads through our own reader and reports which level (tool set, argument constraints) is decidable; it grades nobody's specification"
-    },
-    {
-      "path": "interop/wimse_diff.py",
-      "category": "diff",
-      "what": "wimse_diff.py",
-      "why_out_of_scope": "checks that the seven findings appear once each against WIMSE's rules and that no row claims priority; it grades neither the draft nor our checker"
-    },
-    {
-      "path": "lessons/lessons.py",
-      "category": "gate",
-      "what": "lessons.py",
-      "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
-    },
-    {
-      "path": "lessons/transfer_scan.py",
-      "category": "gate",
-      "what": "transfer_scan.py",
-      "why_out_of_scope": "runs in CI as part of the lessons gate; not itself a requirement row yet"
-    },
-    {
-      "path": "locks.py",
-      "category": "signing",
-      "what": "Two lock files, because two things can be poisoned quietly.",
-      "why_out_of_scope": "produces or checks a signature; bound to the key that is single point s7"
-    },
-    {
-      "path": "merge_records.py",
-      "category": "generator",
-      "what": "Merge the medical demo records and the seat run records into one ledger.",
-      "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
-    },
-    {
-      "path": "outreach/letter_check.py",
-      "category": "gate",
-      "what": "letter_check.py",
-      "why_out_of_scope": "runs as part of the review ask; not itself a requirement row yet"
-    },
-    {
-      "path": "outreach_check.py",
-      "category": "gate",
-      "what": "A gate on outreach drafts: an input document may not pretend to be more than a draft.",
-      "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
-    },
-    {
-      "path": "outward_probe.py",
-      "category": "network",
-      "what": "Fetch every URL the repository declares outward, once, and leave a dated receipt.",
-      "why_out_of_scope": "reaches a host; never in CI's --check path, and needs a network a fork may not have"
-    },
-    {
-      "path": "panorama.py",
-      "category": "generator",
-      "what": "Keep the numbers in PANORAMA.md true, and keep the front page to one page.",
-      "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
-    },
-    {
-      "path": "pins_fetch.py",
-      "category": "network",
-      "what": "The five pinned theory texts: where they live, and how a stranger gets them back.",
-      "why_out_of_scope": "reaches a host; never in CI's --check path, and needs a network a fork may not have"
-    },
-    {
-      "path": "probe.py",
-      "category": "network",
-      "what": "probe.py -- the bench answers one line, by itself, without an LLM.",
-      "why_out_of_scope": "reaches a host; never in CI's --check path, and needs a network a fork may not have"
-    },
-    {
-      "path": "receive/ingest.py",
-      "category": "gate",
-      "what": "ingest.py",
-      "why_out_of_scope": "refuses a receipt the validator would already refuse, or refuses one that claims independence from a maintainer account"
-    },
-    {
-      "path": "requirements/requirements.py",
-      "category": "ledger",
-      "what": "Requirement integrity: a review is valid for the bytes that were reviewed, and no others.",
-      "why_out_of_scope": "this coverage ledger; it cannot be a requirement about itself"
-    },
-    {
-      "path": "roles/role_map.py",
-      "category": "gate",
-      "what": "Check the role map and render it, so permissions are a file rather than a habit.",
-      "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
-    },
-    {
-      "path": "schema_check.py",
-      "category": "gate",
-      "what": "One checker for every format we claim to keep.",
-      "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
-    },
-    {
-      "path": "seat_voice.py",
-      "category": "voice",
-      "what": "Seat voice: nine-voice ambassadors auto-review their own domain and speak facts only.",
-      "why_out_of_scope": "models a persona or a voice; not evidence of anything"
-    },
-    {
-      "path": "security_check.py",
-      "category": "gate",
-      "what": "What happens if someone rewrites or deletes our data.",
-      "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
-    },
-    {
-      "path": "seed_run_records.py",
-      "category": "generator",
-      "what": "Append two honest operator run records: one for the skeleton, one for the run column.",
-      "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
-    },
-    {
-      "path": "twin_check.py",
-      "category": "gate",
-      "what": "Every card must survive a lookalike.",
-      "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
-    },
-    {
-      "path": "uc30/check_uc30.py",
-      "category": "gate",
-      "what": "UC30 checker: decide field by field, then aggregate to PASS / FAIL / NOT EVALUABLE, with a reason code.",
-      "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
-    },
-    {
-      "path": "voice.py",
-      "category": "voice",
-      "what": "Ambassador voice: draft a statement for a seat, from records, in that seat's own domain.",
-      "why_out_of_scope": "models a persona or a voice; not evidence of anything"
-    },
-    {
-      "path": "zh_cover.py",
-      "category": "gate",
-      "what": "Which pages have a Chinese counterpart, and which do not.",
-      "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
-    }
-  ],
-  "panorama_style_count": 50,
-  "count_disclosure": "PANORAMA.md 报的是 panorama_style_count；本账多算 uc30/ 下的脚本，因为 panorama.py 按名字跳过 uc30。两个数不同是已知口径差，检查器要求差值正好等于被跳过的那几个。"
+ "note": "Every script in the tree is either governed by a requirement row or declared out of scope here with a category and a sentence saying why. The ratio is the honest number: 8 of 52 scripts have a requirement behind them. Declaring the rest out of scope is not coverage; it is the absence of coverage made visible.",
+ "checked_on": "2026-12-02",
+ "scripts_counted": 52,
+ "governed_by_a_requirement": [
+  "delegation/chain_check.py",
+  "claims/evidence_levels.py",
+  "risk/single_points.py",
+  "gaming/vectors.py",
+  "outcomes/outcomes.py",
+  "linkcheck.py",
+  "outward_check.py",
+  "zh_drift.py"
+ ],
+ "out_of_scope": [
+  {
+   "path": "acceptance.py",
+   "category": "gate",
+   "what": "Whole-platform acceptance run: every station, one report.",
+   "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
+  },
+  {
+   "path": "ambassador_review.py",
+   "category": "voice",
+   "what": "Ambassador auto-review: each ambassador gets a queue for their own domain.",
+   "why_out_of_scope": "models a persona or a voice; not evidence of anything"
+  },
+  {
+   "path": "ats/build_pdf.py",
+   "category": "generator",
+   "what": "Build the two-page attachment as PDF, with no dependency and no font embedded.",
+   "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
+  },
+  {
+   "path": "competitors/check.py",
+   "category": "gate",
+   "what": "check.py",
+   "why_out_of_scope": "holds the comparison page and competitors/rows.json together: link on the line, read date on the line, labels from a six-word vocabulary; it grades no competing work"
+  },
+  {
+   "path": "core_voice.py",
+   "category": "voice",
+   "what": "Core / operations seat: the seat that must speak when the skeleton changes or the bench runs.",
+   "why_out_of_scope": "models a persona or a voice; not evidence of anything"
+  },
+  {
+   "path": "docs/number_check.py",
+   "category": "gate",
+   "what": "number_check.py",
+   "why_out_of_scope": "guards a retyped number; not itself a requirement row yet"
+  },
+  {
+   "path": "dossier/approval_dossier.py",
+   "category": "gate",
+   "what": "Approval dossier: pull every historical record about one subject into one file.",
+   "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
+  },
+  {
+   "path": "drift/drift.py",
+   "category": "gate",
+   "what": "drift.py",
+   "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
+  },
+  {
+   "path": "exit/exit_test.py",
+   "category": "gate",
+   "what": "exit_test.py",
+   "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
+  },
+  {
+   "path": "finance_probe.py",
+   "category": "network",
+   "what": "Finance-domain trial for UIBC / passport wording.",
+   "why_out_of_scope": "reaches a host; never in CI's --check path, and needs a network a fork may not have"
+  },
+  {
+   "path": "gap-cards/gap_cards.py",
+   "category": "generator",
+   "what": "Gap cards: one card per UC30 field the bench cannot decide, written so someone else can close it.",
+   "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
+  },
+  {
+   "path": "human_sign.py",
+   "category": "signing",
+   "what": "Human signature layer: the one thing an agent must never do for you.",
+   "why_out_of_scope": "produces or checks a signature; bound to the key that is single point s7"
+  },
+  {
+   "path": "import_plan.py",
+   "category": "generator",
+   "what": "Import someone else's plan or preset, without adopting it.",
+   "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
+  },
+  {
+   "path": "interop/aivs_probe.py",
+   "category": "probe",
+   "what": "aivs_probe.py",
+   "why_out_of_scope": "compares AIVS's audit-row and micro-proof field lists with one of our ledger rows and our receipt, and refuses to convert; it judges neither format"
+  },
+  {
+   "path": "interop/conformance.py",
+   "category": "gate",
+   "what": "Render the interoperability table, and refuse to render it dishonestly.",
+   "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
+  },
+  {
+   "path": "interop/file_worksheet.py",
+   "category": "generator",
+   "what": "Accept a filled worksheet and file it. No judgement, no score, no badge.",
+   "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
+  },
+  {
+   "path": "interop/filed.py",
+   "category": "gate",
+   "what": "filed.py",
+   "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
+  },
+  {
+   "path": "interop/make_example.py",
+   "category": "generator",
+   "what": "Write an example filled worksheet, and say in the file that it is an example.",
+   "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
+  },
+  {
+   "path": "interop/make_worksheet.py",
+   "category": "generator",
+   "what": "Build the fillable worksheet from the mapping table, so the two cannot drift.",
+   "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
+  },
+  {
+   "path": "interop/orgs_check.py",
+   "category": "gate",
+   "what": "orgs_check.py",
+   "why_out_of_scope": "checks that each standards row carries a declared link, a real command, and a statement of what we cannot do; it judges no row"
+  },
+  {
+   "path": "interop/parse_probe.py",
+   "category": "probe",
+   "what": "parse_probe.py",
+   "why_out_of_scope": "feeds two published AAT payloads through our own reader and reports which level (tool set, argument constraints) is decidable; it grades nobody's specification"
+  },
+  {
+   "path": "interop/wimse_diff.py",
+   "category": "diff",
+   "what": "wimse_diff.py",
+   "why_out_of_scope": "checks that the seven findings appear once each against WIMSE's rules and that no row claims priority; it grades neither the draft nor our checker"
+  },
+  {
+   "path": "lessons/lessons.py",
+   "category": "gate",
+   "what": "lessons.py",
+   "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
+  },
+  {
+   "path": "lessons/transfer_scan.py",
+   "category": "gate",
+   "what": "transfer_scan.py",
+   "why_out_of_scope": "runs in CI as part of the lessons gate; not itself a requirement row yet"
+  },
+  {
+   "path": "locks.py",
+   "category": "signing",
+   "what": "Two lock files, because two things can be poisoned quietly.",
+   "why_out_of_scope": "produces or checks a signature; bound to the key that is single point s7"
+  },
+  {
+   "path": "merge_records.py",
+   "category": "generator",
+   "what": "Merge the medical demo records and the seat run records into one ledger.",
+   "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
+  },
+  {
+   "path": "outreach/letter_check.py",
+   "category": "gate",
+   "what": "letter_check.py",
+   "why_out_of_scope": "runs as part of the review ask; not itself a requirement row yet"
+  },
+  {
+   "path": "outreach_check.py",
+   "category": "gate",
+   "what": "A gate on outreach drafts: an input document may not pretend to be more than a draft.",
+   "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
+  },
+  {
+   "path": "outward_probe.py",
+   "category": "network",
+   "what": "Fetch every URL the repository declares outward, once, and leave a dated receipt.",
+   "why_out_of_scope": "reaches a host; never in CI's --check path, and needs a network a fork may not have"
+  },
+  {
+   "path": "panorama.py",
+   "category": "generator",
+   "what": "Keep the numbers in PANORAMA.md true, and keep the front page to one page.",
+   "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
+  },
+  {
+   "path": "pins_fetch.py",
+   "category": "network",
+   "what": "The five pinned theory texts: where they live, and how a stranger gets them back.",
+   "why_out_of_scope": "reaches a host; never in CI's --check path, and needs a network a fork may not have"
+  },
+  {
+   "path": "probe.py",
+   "category": "network",
+   "what": "probe.py -- the bench answers one line, by itself, without an LLM.",
+   "why_out_of_scope": "reaches a host; never in CI's --check path, and needs a network a fork may not have"
+  },
+  {
+   "path": "publish_parity.py",
+   "category": "gate",
+   "what": "Compares this working tree to the published tree, one fingerprint per file, with CRLF normalised.",
+   "why_out_of_scope": "it guards the act of publishing, not the behaviour of the platform; and it can only run against an inventory frozen from the published tree, so it has nothing to verify about itself"
+  },
+  {
+   "path": "receive/ingest.py",
+   "category": "gate",
+   "what": "ingest.py",
+   "why_out_of_scope": "refuses a receipt the validator would already refuse, or refuses one that claims independence from a maintainer account"
+  },
+  {
+   "path": "requirements/requirements.py",
+   "category": "ledger",
+   "what": "Requirement integrity: a review is valid for the bytes that were reviewed, and no others.",
+   "why_out_of_scope": "this coverage ledger; it cannot be a requirement about itself"
+  },
+  {
+   "path": "roles/role_map.py",
+   "category": "gate",
+   "what": "Check the role map and render it, so permissions are a file rather than a habit.",
+   "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
+  },
+  {
+   "path": "schema_check.py",
+   "category": "gate",
+   "what": "One checker for every format we claim to keep.",
+   "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
+  },
+  {
+   "path": "seat_voice.py",
+   "category": "voice",
+   "what": "Seat voice: nine-voice ambassadors auto-review their own domain and speak facts only.",
+   "why_out_of_scope": "models a persona or a voice; not evidence of anything"
+  },
+  {
+   "path": "security_check.py",
+   "category": "gate",
+   "what": "What happens if someone rewrites or deletes our data.",
+   "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
+  },
+  {
+   "path": "seed_run_records.py",
+   "category": "generator",
+   "what": "Append two honest operator run records: one for the skeleton, one for the run column.",
+   "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
+  },
+  {
+   "path": "twin_check.py",
+   "category": "gate",
+   "what": "Every card must survive a lookalike.",
+   "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
+  },
+  {
+   "path": "uc30/check_uc30.py",
+   "category": "gate",
+   "what": "UC30 checker: decide field by field, then aggregate to PASS / FAIL / NOT EVALUABLE, with a reason code.",
+   "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
+  },
+  {
+   "path": "voice.py",
+   "category": "voice",
+   "what": "Ambassador voice: draft a statement for a seat, from records, in that seat's own domain.",
+   "why_out_of_scope": "models a persona or a voice; not evidence of anything"
+  },
+  {
+   "path": "zh_cover.py",
+   "category": "gate",
+   "what": "Which pages have a Chinese counterpart, and which do not.",
+   "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
+  }
+ ],
+ "panorama_style_count": 51,
+ "count_disclosure": "PANORAMA.md 报的是 panorama_style_count；本账多算 uc30/ 下的脚本，因为 panorama.py 按名字跳过 uc30。两个数不同是已知口径差，检查器要求差值正好等于被跳过的那几个。"
 }
