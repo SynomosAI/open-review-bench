@@ -7,7 +7,7 @@
 可以改；没有对照的页面，中文读者点进去看到的还是英文。这不是缺陷，只是事实，所以要写明。
 
 <!-- zh:start -->
-**22 pages carry a Chinese counterpart; 21 do not** (of 65 English pages).
+**22 pages carry a Chinese counterpart; 22 do not** (of 66 English pages).
 
 | Chinese page | mirrors | counterpart exists |
 |---|---|---|
@@ -34,10 +34,11 @@
 | `outreach/FG-TIDA-input-draft.zh-CN.md` | `outreach/FG-TIDA-input-draft.md` | yes |
 | `outreach/review-request.zh-CN.md` | `outreach/review-request.md` | yes |
 
-Pages with no Chinese counterpart: **21 of 65 English pages**. They are listed in full below, so a Chinese reader is not left guessing.
+Pages with no Chinese counterpart: **22 of 66 English pages**. They are listed in full below, so a Chinese reader is not left guessing.
 
 | page |
 |---|
+| `.github/ISSUE_TEMPLATE/review-invitation.md` |
 | `OUTREACH.md` |
 | `TRIAL.md` |
 | `acceptance_report.md` |
