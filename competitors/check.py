@@ -45,6 +45,76 @@ REFUSED_LACKS = ("", "nothing", "none", "n/a", "无")
 VAGUE = ("everything", "all of the row", "the whole row", "supports all", "entire claim",
          "proves the row", "支持全部")
 
+# What can be wrong with a sentence you did not choose, in a way a machine can check.
+# Every code below is verified against the page and the row - a reason that merely sounds
+# convincing is refused.
+DEFECT_CODES = (
+    "other_system",        # names a different work; the chosen quote does not
+    "different_subject",   # carries a topic token the chosen quote does not
+    "missing_anchor",      # never uses the row's anchor term at all
+    "page_chrome",         # page furniture: a pointer, a table of contents
+    "no_consequence",      # stops before the consequence word the chosen quote carries
+    "comparative",         # makes a comparison the chosen quote does not
+    "direction_adds",      # speaks of adding rather than of narrowing
+)
+CHROME = ("skip to toc", "copy page", "learn more", "read more", "get started", "download",
+          "below are explanations", "press ", "search ctrl", "menu")
+COMPARE = ("rivals", "unlike", "better than", "faster", "superior", "outperforms", "more than")
+ADDS = ("in addition", "enrich", "adds ", "expand", "widen")
+
+
+def defect_holds(row, alt, defect):
+    """None if the claimed defect is true of the sentence they passed over, else a reason."""
+    code = defect.get("code")
+    token = str(defect.get("token") or "")
+    q = str(row.get("quote") or "")
+    low_alt, low_q = alt.lower(), q.lower()
+    if code == "other_system":
+        if not token:
+            return "it gives no name, so naming another work cannot be checked"
+        if token.lower() not in low_alt:
+            return "the passed-over sentence does not name %r" % token
+        if token.lower() in low_q:
+            return "the chosen quote also names %r" % token
+    elif code == "different_subject":
+        if not token:
+            return "it gives no topic, so a different subject cannot be checked"
+        if token.lower() not in low_alt:
+            return "the passed-over sentence is not about %r" % token
+        if token.lower() in low_q:
+            return "the chosen quote is also about %r" % token
+    elif code == "missing_anchor":
+        anchor = str(row.get("anchor") or "").lower()
+        if not anchor:
+            return "the row has no anchor term to be missing"
+        if anchor in low_alt:
+            return "the passed-over sentence does use %r" % anchor
+        if anchor not in low_q:
+            return "the chosen quote does not use %r either, so nothing was gained" % anchor
+    elif code == "page_chrome":
+        if not any(c in low_alt for c in CHROME):
+            return "the passed-over sentence is not page furniture"
+        if any(c in low_q for c in CHROME):
+            return "the chosen quote is page furniture too"
+    elif code == "no_consequence":
+        if not token:
+            return "it does not say which consequence the sentence stops short of"
+        if token.lower() in low_alt:
+            return "the passed-over sentence does reach %r" % token
+        if token.lower() not in low_q:
+            return "the chosen quote does not carry %r either" % token
+    elif code == "comparative":
+        if not any(c in low_alt for c in COMPARE):
+            return "the passed-over sentence makes no comparison"
+        if any(c in low_q for c in COMPARE):
+            return "the chosen quote also makes one"
+    elif code == "direction_adds":
+        if not any(c in low_alt for c in ADDS):
+            return "the passed-over sentence does not speak of adding or widening"
+        if any(c in low_q for c in ADDS):
+            return "the chosen quote speaks of adding too, so the contrast is invented"
+    return None
+
 
 def page_text(body):
     """The page as a reader sees it: tags gone, entities decoded, whitespace collapsed."""
@@ -139,6 +209,15 @@ def problems(doc=None):
                 out.append("%s: its passed-over sentence is cut mid-word" % who)
             elif alt in str(r.get("quote") or ""):
                 out.append("%s: its passed-over sentence sits inside the quote it chose" % who)
+            defect = r.get("quote_alternative_defect") or {}
+            if not isinstance(defect, dict) or defect.get("code") not in DEFECT_CODES:
+                out.append("%s: does not name, from the closed list, what is wrong with the sentence it "
+                           "passed over" % who)
+            else:
+                why = defect_holds(r, alt, defect)
+                if why:
+                    out.append("%s: says the passed-over sentence is %s, but %s"
+                               % (who, defect["code"], why))
             choice = str(r.get("quote_choice") or "").strip()
             if len(choice) < 60:
                 out.append("%s: does not say why this sentence and not the other one, in 60 characters "
@@ -264,14 +343,16 @@ def zh_block(doc=None):
         "\u5b57\u6570\u4e0e\u300c\u6574\u53e5/\u7247\u6bb5\u300d\u4e5f\u4e00\u5b57\u4e0d\u6539\u3002\u8bd1\u6587\u4e0d\u5728\u8fd9\u91cc\uff1a"
         "\u4e00\u65e6\u8bd1\u4e00\u53e5\uff0c\u5c31\u5f97\u6709\u4eba\u5bf9\u7740\u539f\u6587\u6838\u5bf9\uff0c\u800c\u6211\u4eec\u6ca1\u6709\u8fd9\u4e2a\u4eba\u3002",
         "",
-        "| 工作 | 层 | 引文类型 | 字数 | 引文前面印着什么 | 原话（英文） | 同时放弃的另一句 | 为什么选这句不选那句 | 这句话支持哪半句、不支持哪半句 |",
-        "|---|---|---|---|---|---|---|---|---|",
+        "| 工作 | 层 | 引文类型 | 字数 | 引文前面印着什么 | 原话（英文） | 同时放弃的另一句 | 放弃它的理由（机器可查的缺陷码） | 为什么选这句不选那句 | 这句话支持哪半句、不支持哪半句 |",
+        "|---|---|---|---|---|---|---|---|---|---|",
     ]
     for r in doc["rows"]:
-        out.append("| %s | %s | %s | %d | …%s | “%s” | “%s” | %s | %s |" % (
+        d = r.get("quote_alternative_defect") or {}
+        out.append("| %s | %s | %s | %d | …%s | “%s” | “%s” | %s%s | %s | %s |" % (
             r["work"], r["layer"], KIND_ZH.get(r.get("quote_kind"), "?"),
             len(str(r.get("quote") or "")), str(r.get("quote_opens_after") or ""),
             str(r.get("quote") or ""), str(r.get("quote_alternative") or ""),
+            d.get("code") or "?", ("（%s）" % d["token"]) if d.get("token") else "",
             str(r.get("quote_choice") or ""),
             str(r.get("quote_supports") or "")))
     out.append(ZH_END)
@@ -320,6 +401,9 @@ def render(doc=None):
                 out.append("  - in their words (%s): \"%s\"" % (r.get("quote_kind"), r["quote"]))
                 out.append("  - the page prints, immediately before it: \"%s\"" % r.get("quote_opens_after"))
                 out.append("  - also on that page, and passed over: \"%s\"" % r.get("quote_alternative"))
+                d = r.get("quote_alternative_defect") or {}
+                out.append("  - what is wrong with it, from the closed list: %s%s"
+                           % (d.get("code"), (" (%s)" % d["token"]) if d.get("token") else ""))
                 out.append("  - why this one and not that one: %s" % r.get("quote_choice"))
                 out.append("  - what that quote does and does not support: %s" % r.get("quote_supports"))
         out.append("")
@@ -436,6 +520,12 @@ def selftest():
     bad_alt = json.loads(json.dumps(doc))
     bad_alt["rows"][0]["quote_alternative"] = "a sentence that this page never prints at all, forty char"
     c["a_passed_over_sentence_absent_from_the_page_is_caught"] = bool(problems(bad_alt))
+    bad_code = json.loads(json.dumps(doc))
+    bad_code["rows"][0]["quote_alternative_defect"] = {"code": "it_was_boring"}
+    c["a_defect_outside_the_closed_list_is_caught"] = bool(problems(bad_code))
+    false_claim = json.loads(json.dumps(doc))
+    false_claim["rows"][0]["quote_alternative_defect"] = {"code": "other_system", "token": "OAuth"}
+    c["a_defect_the_page_does_not_show_is_caught"] = bool(problems(false_claim))
     alien = json.loads(json.dumps(doc))
     alien["rows"][0]["maps"] = {"authority_shifts": "Partial"}
     c["a_finding_that_does_not_exist_is_caught"] = bool(problems(alien))
