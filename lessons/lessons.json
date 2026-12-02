@@ -1,5 +1,5 @@
 {
-  "note": "What this repository has actually learned, written down as records rather than as prose. Each lesson points at the evidence that supports it and carries a date after which it must be re-read. Two things the checker refuses: a lesson whose evidence does not exist, and a lesson claiming E3 or higher while the outside-receipt file is empty. A lesson is not a rule; it is a claim about what went wrong once, with a shelf life.",
+  "note": "What this repository has actually learned, written down as records rather than as prose. Each lesson points at the evidence that supports it, carries a date after which it must be re-read, and can be retired by a named counter-example rather than by time alone. Three things the checker refuses: a lesson whose evidence does not exist, a lesson claiming E3 or higher while the outside-receipt file is empty, and a retired lesson with no counter-example or no reason.",
   "checked_on": "2026-12-02",
   "lessons": [
     {
@@ -13,7 +13,9 @@
       "lesson": "compare parsed values, never their written form; if a value has a canonical machine form, parse before comparing",
       "applies_to": "any checker that reads dates, budgets, depths out of a document",
       "at_level": "E2",
-      "review_by": "2027-06-30"
+      "review_by": "2027-06-30",
+      "status": "active",
+      "counterexample": null
     },
     {
       "id": "L2",
@@ -26,7 +28,9 @@
       "lesson": "normalise the field before comparing it, and if normalising changes the meaning, say so in the output",
       "applies_to": "all free-text fields that a checker reasons about",
       "at_level": "E2",
-      "review_by": "2027-06-30"
+      "review_by": "2027-06-30",
+      "status": "active",
+      "counterexample": null
     },
     {
       "id": "L3",
@@ -39,7 +43,9 @@
       "lesson": "one function computes the finding; every rendering formats that value and nothing else",
       "applies_to": "every tool with more than one output mode",
       "at_level": "E2",
-      "review_by": "2027-06-30"
+      "review_by": "2027-06-30",
+      "status": "active",
+      "counterexample": null
     },
     {
       "id": "L4",
@@ -52,7 +58,9 @@
       "lesson": "validate by type once, then apply it everywhere; a second hand-written validator is a second set of rules",
       "applies_to": "any schema whose fields are read by more than one code path",
       "at_level": "E2",
-      "review_by": "2027-06-30"
+      "review_by": "2027-06-30",
+      "status": "active",
+      "counterexample": null
     },
     {
       "id": "L5",
@@ -65,7 +73,29 @@
       "lesson": "if a number can be computed, it must be generated and checked; hand-written numbers decay silently",
       "applies_to": "every count that appears on a public page",
       "at_level": "E2",
-      "review_by": "2027-06-30"
+      "review_by": "2027-06-30",
+      "status": "active",
+      "counterexample": null
+    },
+    {
+      "id": "L6",
+      "source": "requirements ledger, day 20 of the trial",
+      "context": "the requirement checker still compares review dates as strings",
+      "failure": "`reviewed_on` is tested with a lexical `<` against a literal date, which is exactly the disease L1 named",
+      "root_cause": "L1 was written down and applied in one file, not adopted as a habit",
+      "evidence_path": "requirements/requirements.py",
+      "evidence_command": "python requirements/requirements.py --check",
+      "lesson": "a lesson kept in a file is not a lesson applied; the same defect reappearing elsewhere means the lesson did not transfer",
+      "applies_to": "every comparison in every checker",
+      "at_level": "E2",
+      "review_by": "2027-06-30",
+      "status": "active",
+      "counterexample": null,
+      "transfer_check": "listed here because the defect it generalises recurred after it was recorded"
     }
+  ],
+  "statuses": [
+    "active",
+    "retired"
   ]
 }
