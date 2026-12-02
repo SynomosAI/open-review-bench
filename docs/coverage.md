@@ -23,4 +23,4 @@ Both are chain-level facts, not judgements: the digest of the invariant text mat
 - No number here implies a level of assurance, accreditation, or conformity.
 - The count moves only when a card moves; the card is the unit, and the number is derived.
 
-Reproduce: `python gap-cards/gap_cards.py --selftest` (7 checks, asserts 19 cards and the 2/9/8 split).
+Reproduce: `python gap-cards/gap_cards.py --selftest` (9 checks, asserts 19 cards and the 2/9/8 split).
