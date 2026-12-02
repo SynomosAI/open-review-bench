@@ -26,6 +26,8 @@ prose cannot drift from data.
 import argparse
 import json
 import os
+import html
+import re
 import sys
 import urllib.request
 
@@ -37,6 +39,13 @@ CHAIN = os.path.join(ROOT, "delegation", "chain_check.py")
 LAYERS = ("upstream", "peer", "downstream", "adjacent")
 BANNED = ("首创", "全面超越", "superior", "better than", "conformance", "outperforms", "最好")
 REFUSED_LACKS = ("", "nothing", "none", "n/a", "无")
+
+
+def page_text(body):
+    """The page as a reader sees it: tags gone, entities decoded, whitespace collapsed."""
+    body = re.sub(r"(?is)<(script|style).*?</\1>", " ", body)
+    body = re.sub(r"(?s)<[^>]+>", " ", body)
+    return re.sub(r"\s+", " ", html.unescape(body)).strip()
 
 
 def load_rows():
@@ -92,6 +101,11 @@ def problems(doc=None):
         elif r.get("anchor_found") is not True:
             out.append("%s: its anchor %r does not appear on the page it cites"
                        % (who, r.get("anchor")))
+        q = str(r.get("quote") or "")
+        if len(q) < 80:
+            out.append("%s: carries no 80-character run of the page's own text" % who)
+        elif r.get("quote_found") is not True:
+            out.append("%s: its quoted run cannot be found verbatim on the page it cites" % who)
         if r.get("label") not in vocab:
             out.append("%s: label %r is not in the vocabulary" % (who, r.get("label")))
         if r.get("verified_by") != "us":
@@ -127,8 +141,9 @@ def probe():
             with urllib.request.urlopen(req, timeout=40) as resp:
                 r["reachable"] = 200 <= resp.status < 400
                 r["status"] = resp.status
-                body = resp.read().decode("utf-8", "replace").lower()
-                r["anchor_found"] = str(r.get("anchor") or "").lower() in body
+                body = page_text(resp.read().decode("utf-8", "replace"))
+                r["anchor_found"] = str(r.get("anchor") or "").lower() in body.lower()
+                r["quote_found"] = str(r.get("quote") or "") in body
         except Exception as e:
             r["reachable"] = False
             r["status"] = getattr(e, "code", type(e).__name__)
@@ -230,6 +245,12 @@ def selftest():
     bad_anchor = json.loads(json.dumps(doc))
     bad_anchor["rows"][0]["anchor_found"] = False
     c["an_anchor_absent_from_the_page_is_caught"] = bool(problems(bad_anchor))
+    short_q = json.loads(json.dumps(doc))
+    short_q["rows"][0]["quote"] = "too short"
+    c["a_quote_shorter_than_eighty_characters_is_caught"] = bool(problems(short_q))
+    lost_q = json.loads(json.dumps(doc))
+    lost_q["rows"][0]["quote_found"] = False
+    c["a_quote_not_on_the_page_is_caught"] = bool(problems(lost_q))
     bad_label = json.loads(json.dumps(doc))
     bad_label["rows"][0]["label"] = "Mostly"
     c["an_invented_label_is_caught"] = bool(problems(bad_label))
