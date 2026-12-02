@@ -15,6 +15,7 @@ Last measured: 2026-12-01. 27 self-test checks pass across four scripts.
 | Any subject's whole history in one command | `python dossier/approval_dossier.py --records records/all.jsonl --subject '<s>'` | only subjects that already have records |
 | A seat may not sign for a person | `python human_sign.py selftest` (4 checks, refusal path included) | the demo key is labelled non-holder everywhere |
 | Weekly self-test with no human online | `selftest.yml`, Mondays 01:00 UTC | runs checks only; writes nothing |
+| The copy we tested is the copy we published | `python publish_parity.py --check` (10 checks, offline) | one fingerprint per file against an inventory frozen from the published commit; CRLF is normalised, and files our own checks rewrite are exempt but must still exist |
 
 ## Does not work yet
 
