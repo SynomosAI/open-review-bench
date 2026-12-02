@@ -168,3 +168,8 @@ jobs:
 
       - name: the tree we tested must be the tree we published (behaviour only)
         run: python3 publish_parity.py --selftest
+
+      - name: argument subsumption is decided on their fields, not ours
+        run: |
+          python3 interop/arg_subsumption.py --selftest
+          python3 interop/arg_subsumption.py --check
