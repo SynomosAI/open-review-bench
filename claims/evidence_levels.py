@@ -12,6 +12,12 @@ claims/outside_receipts.jsonl naming a reviewer who is not a maintainer; E4 need
 such reviewers. The receipts file does not exist yet, so every E3 or E4 claim is refused - and
 that refusal is a feature, not an outage.
 
+A receipt carries eight fields (claim, reviewer, affiliation, coi, scope, evidence_source,
+review_status, independence). `coi` must say something - "none declared" is a declaration, an
+empty string is an omission - and a receipt naming a maintainer, or declaring itself
+self-review, does not count toward E3. A malformed receipt fails `--check` rather than being
+quietly ignored.
+
     python claims/evidence_levels.py            # the table
     python claims/evidence_levels.py --check    # refuse any unsupported level
     python claims/evidence_levels.py --json
@@ -30,6 +36,12 @@ CLAIMS = os.path.join(HERE, "claims.json")
 RECEIPTS = os.path.join(HERE, "outside_receipts.jsonl")
 LEVELS = ("E0", "E1", "E2", "E3", "E4")
 MAINTAINERS = ("stevenzhao07", "zhaoxinghua09-cell", "SynomosAI", "LGD-Eval")
+# A receipt is not a name in a file. It carries the fields an evaluator would have to disclose
+# for the review to be readable as independent, and `coi` is one of them: "none declared" is a
+# declaration, an empty string is an omission.
+RECEIPT_KEYS = ("claim", "reviewer", "affiliation", "coi", "scope", "evidence_source",
+                "review_status", "independence")
+INDEPENDENCE = ("independent", "self-review", "second-run-by-us", "maintainer")
 
 
 def load_receipts(path=RECEIPTS):
@@ -45,11 +57,27 @@ def load_receipts(path=RECEIPTS):
     return out
 
 
+def receipt_problems(receipts):
+    """Every receipt must carry the eight fields; reasons say which one is missing or unusable."""
+    out = []
+    for i, r in enumerate(receipts):
+        who = r.get("reviewer") or "receipt #%d" % (i + 1)
+        missing = [k for k in RECEIPT_KEYS if str(r.get(k) or "").strip() == ""]
+        if missing:
+            out.append("%s: missing %s" % (who, ", ".join(missing)))
+            continue
+        if r["independence"] not in INDEPENDENCE:
+            out.append("%s: independence %r is not one of %s"
+                       % (who, r["independence"], ", ".join(INDEPENDENCE)))
+    return out
+
+
 def reviews_for(claim_id, receipts):
     """Distinct reviewers who filed an independent receipt for this claim."""
     who = set()
     for r in receipts:
-        if r.get("claim") == claim_id and r.get("kind") == "independent":
+        if r.get("claim") == claim_id and (r.get("independence") == "independent"
+                                           or r.get("kind") == "independent"):
             name = (r.get("reviewer") or "").strip()
             if name and name not in MAINTAINERS:
                 who.add(name)
@@ -85,6 +113,8 @@ def support(claim, receipts):
 
 def check(data, receipts):
     bad = []
+    for problem in receipt_problems(receipts):
+        bad.append("receipt refused: " + problem)
     for c in data.get("claims", []):
         ok, why = support(c, receipts)
         if not ok:
@@ -95,6 +125,12 @@ def check(data, receipts):
             bad.append("%s is listed as refused but its evidence now supports %s: promote it or "
                        "delete the line" % (c.get("id"), c.get("level")))
     return bad
+
+
+def independent_count(receipts):
+    """Receipts that claim independence - validity is judged separately by receipt_problems."""
+    return len([r for r in receipts
+                if r.get("independence") == "independent" or r.get("kind") == "independent"])
 
 
 def render(data, receipts):
@@ -109,7 +145,7 @@ def render(data, receipts):
     lines += ["", "%d claim(s) at a supported level; %d listed as refused." % (
         len(data.get("claims", [])), len(data.get("refused", []))),
               "Nothing here is above E2: the receipts file holds %d independent review(s)."
-              % len([r for r in receipts if r.get("kind") == "independent"])]
+              % independent_count(receipts)]
     if note:
         lines += ["", note]
     return "\n".join(lines)
@@ -122,7 +158,7 @@ def as_json(data, receipts):
         "claims": [{"id": c["id"], "level": c["level"],
                     "supported": support(c, receipts)[0]} for c in data.get("claims", [])],
         "refused": [{"id": c["id"], "level": c["level"]} for c in data.get("refused", [])],
-        "independent_receipts": len([r for r in receipts if r.get("kind") == "independent"]),
+        "independent_receipts": independent_count(receipts),
     }, sort_keys=True, ensure_ascii=False, indent=2) + "\n"
 
 
@@ -137,14 +173,23 @@ def selftest():
         {"id": "x", "level": "E1", "evidence": {"path": "no/such/file.md"}}, empty)[0]
     checks["e3_is_refused_without_a_receipt"] = not support(
         {"id": "x", "level": "E3", "evidence": {"path": "README.md", "command": "ls"}}, empty)[0]
-    one = [{"claim": "x", "reviewer": "outsider", "kind": "independent", "date": "2026-12-02"}]
+    one = [{"claim": "x", "reviewer": "outsider", "affiliation": "unaffiliated",
+            "coi": "none declared", "scope": "one chain", "evidence_source": "own run",
+            "review_status": "complete", "independence": "independent", "date": "2026-12-02"}]
     checks["e3_is_allowed_with_one_outside_receipt"] = support(
         {"id": "x", "level": "E3", "evidence": {"path": "README.md", "command": "ls"}}, one)[0]
     checks["e4_needs_two"] = not support(
         {"id": "x", "level": "E4", "evidence": {"path": "README.md", "command": "ls"}}, one)[0]
     checks["a_maintainer_is_not_an_outsider"] = not support(
         {"id": "x", "level": "E3", "evidence": {"path": "README.md", "command": "ls"}},
-        [{"claim": "x", "reviewer": "stevenzhao07", "kind": "independent", "date": "2026-12-02"}])[0]
+        [dict(one[0], reviewer="stevenzhao07")])[0]
+    checks["a_receipt_without_coi_is_refused"] = bool(receipt_problems(
+        [{k: v for k, v in one[0].items() if k != "coi"}]))
+    checks["an_empty_coi_is_an_omission"] = bool(receipt_problems([dict(one[0], coi="  ")]))
+    checks["none_declared_is_a_declaration"] = receipt_problems(one) == []
+    checks["a_self_review_does_not_count_as_outsider"] = not support(
+        {"id": "x", "level": "E3", "evidence": {"path": "README.md", "command": "ls"}},
+        [dict(one[0], independence="self-review")])[0]
     good = {"claims": [{"id": "g", "level": "E2", "evidence": {"path": "README.md",
                                                                "command": "python -V"}}], "refused": []}
     checks["a_supported_claim_passes_check"] = check(good, empty) == []
