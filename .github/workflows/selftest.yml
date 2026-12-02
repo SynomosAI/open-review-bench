@@ -97,6 +97,9 @@ jobs:
       - name: retyped numbers must equal the scripts that own them
         run: python3 docs/number_check.py --selftest && python3 docs/number_check.py --check
 
+      - name: standards rows point at links we list, and say what we cannot do
+        run: python3 interop/orgs_check.py --selftest && python3 interop/orgs_check.py --check
+
       - name: six lessons, scanned for whether they transferred
         run: python3 lessons/transfer_scan.py --selftest && python3 lessons/transfer_scan.py --check
 
