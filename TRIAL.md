@@ -875,3 +875,29 @@ does not prove the *rest* of the row. It is a floor under the sentence, not a re
 What would have caught day 42's error automatically: a row claiming vectors *inside* Appendix B has no
 run of Appendix B text saying so - it could only quote "a set of ... test vectors ... accompany this
 draft", which contradicts the claim. The gate cannot see the contradiction; a reader can.
+
+## day 45 - a quote that says what it is
+
+Day 44's rule was "eighty characters, found on the page". That admitted two things it should not have:
+runs cut mid-word (`al delegation chain model...`, starting inside "neutral"), and runs that are
+fragments where the page does have a sentence to offer. So each row now names `quote_kind`:
+
+- `sentence` - the run begins and ends where a sentence does, so it can be read as the source speaking;
+- `run` - a stretch of the page that is not a sentence, admitted only if it starts and ends on a word
+  boundary, never mid-word.
+
+Measured today: **6 of 11 rows quote a whole sentence; 5 are runs** (scorecard is prose, biscuit and
+openfga and spiffe are marketing paragraphs whose sentence boundaries do not survive the page's markup,
+macaroons' only eighty-character sentence-bearing string is the paper's title). Of the 6, 4 also start
+after a stop; the other 2 start after a heading or a figure caption, and `quote_sentence_start` is
+recorded per row so that is visible rather than assumed.
+
+RFC 9396 got a real sentence at last, and it is a weak one in a different way: "The registration of
+authorization details types with the AS is outside the scope of this specification." That is a
+disclaimer, not a description of the mechanism, and it says "authorization details" with a space where
+the spec's field is `authorization_details`. It is what the prose on that page says; the rest of the
+page's mentions of the field are JSON examples and figure captions.
+
+The word-boundary check is what would have caught day 44's real defect - a run that began inside
+"neutral" and therefore quoted a word nobody wrote. Starting after a heading or caption is still
+allowed, and that is the difference between a gate and a reading.
