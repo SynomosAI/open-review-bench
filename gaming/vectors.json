@@ -68,8 +68,11 @@
   {
    "id": "g8",
    "attack": "inflate the contribution record with splits and duplicate filings",
-   "caught_by": null,
-   "risk": "no contribution record exists to inflate: interop/filed.jsonl is 0 bytes. The risk is that the first record we do build copies doc 5's count-based taxonomy rather than an effect-based one."
+   "caught_by": {
+    "path": "contributions/ledger.py",
+    "command": "python contributions/ledger.py --selftest"
+   },
+   "why": "the record now exists and counts effects, not rows: the effect vocabulary is fixed (a label is refused), an artifact and its evidence must exist in the tree, the same contributor/effect/artifact is one contribution however many times it is filed, and a split_of parent or child is refused outright. What it cannot do: it cannot tell whether an effect is significant, and it cannot stop two people honestly describing the same change in different words"
   },
   {
    "id": "g9",
