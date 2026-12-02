@@ -1,0 +1,90 @@
+{
+ "tool": "competitors/rows.json",
+ "read_on": "2026-12-02",
+ "note": "One row per work this repository compares itself to. Every row carries a link, a read date, a label from a fixed six-word vocabulary, and a statement of who verified the reading - and only 'us' exists as a possible value today, because no author of these works has read our table.",
+ "vocabulary": [
+  "Exact",
+  "Partial",
+  "Conceptual",
+  "Unsupported",
+  "Conflict",
+  "Unknown"
+ ],
+ "rows": [
+  {
+   "id": "aip",
+   "work": "draft-prakash-aip",
+   "url": "https://datatracker.ietf.org/doc/draft-prakash-aip/",
+   "label": "Partial",
+   "read_date": "2026-12-02",
+   "verified_by": "us",
+   "what_they_specify": "a normative attenuation walk: at each hop, tools, budget, domains and time may only narrow, with a bound on depth and named failures",
+   "maps": {
+    "scope_widens": "Partial",
+    "expires_widens": "Partial",
+    "budget_widens": "Partial",
+    "depth_exceeded": "Partial"
+   }
+  },
+  {
+   "id": "aat",
+   "work": "draft-niyikiza-oauth-attenuating-agent-tokens",
+   "url": "https://datatracker.ietf.org/doc/draft-niyikiza-oauth-attenuating-agent-tokens/",
+   "label": "Partial",
+   "read_date": "2026-12-02",
+   "verified_by": "us",
+   "what_they_specify": "a typed constraint vocabulary with a normative subsumption relation, so monotonicity is checkable structurally without calling a service",
+   "maps": {
+    "scope_widens": "Partial",
+    "budget_widens": "Conceptual"
+   }
+  },
+  {
+   "id": "biscuit",
+   "work": "Eclipse Biscuit",
+   "url": "https://doc.biscuitsec.org/",
+   "label": "Conceptual",
+   "read_date": "2026-12-02",
+   "verified_by": "us",
+   "what_they_specify": "decentralized verification with public keys and offline attenuation; policy enforced with a logic language",
+   "maps": {
+    "scope_widens": "Conceptual",
+    "authority_not_resolvable": "Conceptual"
+   }
+  },
+  {
+   "id": "macaroons",
+   "work": "Macaroons",
+   "url": "https://research.google/pubs/macaroons-cookies-with-contextual-caveats-for-decentralized-authorization-in-the-cloud/",
+   "label": "Conceptual",
+   "read_date": "2026-12-02",
+   "verified_by": "us",
+   "what_they_specify": "credentials with nested chained MACs; any holder attenuates by appending a caveat; the service checks every caveat when it is used",
+   "maps": {
+    "scope_widens": "Conceptual"
+   }
+  },
+  {
+   "id": "openfga",
+   "work": "OpenFGA",
+   "url": "https://openfga.dev/",
+   "label": "Unsupported",
+   "read_date": "2026-12-02",
+   "verified_by": "us",
+   "what_they_specify": "relation-based fine-grained authorization: a model in a DSL plus relationship tuples, answered at runtime",
+   "maps": {}
+  },
+  {
+   "id": "rfc9396",
+   "work": "RFC 9396",
+   "url": "https://www.rfc-editor.org/rfc/rfc9396",
+   "label": "Conceptual",
+   "read_date": "2026-12-02",
+   "verified_by": "us",
+   "what_they_specify": "one request parameter, authorization_details, carrying fine-grained authorization data in OAuth messages",
+   "maps": {
+    "scope_widens": "Conceptual"
+   }
+  }
+ ]
+}
