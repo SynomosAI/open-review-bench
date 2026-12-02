@@ -972,3 +972,31 @@ self-test as `a_changed_number_does_not`.
 What this file cannot show: anything about the draft's own vectors. It never touches them, it says
 "our construction" everywhere it could be misread, and `--check` scans its own body for phrases that
 would turn it into a claim about WIMSE.
+
+## day 49 - every script CI runs now has a promise behind it
+
+Day 48 left one loose end and said so: `interop/proof_gap.py` was run by CI and bound to nobody. It is
+now R18.
+
+The promise R18 states is narrow on purpose:
+
+  * the count of proof material is **derived** from the vectors, not typed into the file;
+  * a verifier the file builds must catch a changed byte, a stale proof, a moved proof and a wrong key;
+  * the same verifier must **accept** a chain that widens its scope, while the structural checks still
+    refuse it.
+
+That third clause is the point. A requirement that only said "catches tampering" would be satisfied by
+a verifier nobody could use honestly, because a valid signature over an unauthorized chain is exactly
+the failure this repository exists to name. R18 requires the file to keep demonstrating that signature
+and authorization are different questions.
+
+The scope says what it does not cover, in the same row: it does not verify WIMSE signatures, it never
+touches the draft's vectors, and `verification_method` reads "own run in CI; no third party has run it".
+
+Arithmetic moves with it: 18 requirements, **17 of 61 scripts governed**, 44 declared out of scope with
+a category and a reason each. Requirements are still all UNVERIFIED - binding a hash is not verifying a
+claim, it is only refusing to let the claim drift.
+
+What this does not fix: R18's expected values are ours. The seven structural cases and the four
+verifier refusals are all judged by code we wrote against a reading we made; a stranger with the file
+can recompute them, and none of them is thereby verified.
