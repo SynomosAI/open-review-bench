@@ -1,6 +1,6 @@
-Status: DRAFT
+Status: SUBMITTED 2026-12-02
 
-Submission record: Not submitted
+Submission record: GitHub issue #12 - https://github.com/SynomosAI/open-review-bench/issues/12
 
 No TIDA document number
 
