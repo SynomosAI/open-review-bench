@@ -1,0 +1,126 @@
+{
+  "note": "Six requirements, each traced from a goal to a deliverable to a command to a verdict - and each bound to the exact bytes that were reviewed. The binding is the point: the sha256 recorded here is of the file as it was when the requirement was last looked at, so editing one of these files fails the build until someone re-signs it with a reason. A review that survives the reviewed object changing is not a review.",
+  "checked_on": "2026-12-02",
+  "verdicts": [
+    "VERIFIED",
+    "UNVERIFIED",
+    "FAILED",
+    "BLOCKED"
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "requirement": "a delegated scope cannot grow between hops, and the checker's expectations are recomputed rather than trusted",
+      "task": "delegation chain checker",
+      "outcome": "O1",
+      "deliverable": "delegation/chain_check.py",
+      "sha256": "b99027bfce525c4ffbe6979dab96ba6d791a748992ea359ff084a95eaeb1ec6b",
+      "command": "python delegation/chain_check.py --selftest",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-02",
+      "review_scope": "the seven invariants and the 48 self-checks, run locally",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-02",
+          "why": "first binding; verdict left UNVERIFIED because no outside reviewer has seen it"
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "requirement": "no claim may sit above the evidence behind it",
+      "task": "evidence ladder",
+      "outcome": "O2",
+      "deliverable": "claims/evidence_levels.py",
+      "sha256": "127f39e128249187837c275a0d1dff9ab1f67e81be3af34fe4f7dd7db8cce8d0",
+      "command": "python claims/evidence_levels.py --check",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-02",
+      "review_scope": "six declared claims, two refused entries, receipt schema",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-02",
+          "why": "first binding; E3 still rests on a username test, so the requirement is not met"
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "requirement": "eleven dependencies are named, each with whether an alternative exists",
+      "task": "single-point register",
+      "outcome": "O3",
+      "deliverable": "risk/single_points.py",
+      "sha256": "138cc2eb4773605c8e0d51f46efea770522b37c786344312a0aa76209ccda95b",
+      "command": "python risk/single_points.py --check",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-02",
+      "review_scope": "eleven rows, four without an alternative",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-02",
+          "why": "first binding; the author is one of the risks listed"
+        }
+      ]
+    },
+    {
+      "id": "R4",
+      "requirement": "a stranger can see how far behind this bench is, on one page, with reachable citations",
+      "task": "competitors page",
+      "outcome": "O4",
+      "deliverable": "COMPETITORS.md",
+      "sha256": "c3681e0ab53f717ec5e20f192fae69609b1b6818ad45c0b50e31990f9a47ce6d",
+      "command": "python linkcheck.py",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-02",
+      "review_scope": "six rows, six markers, three invariants counted",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-02",
+          "why": "first binding; markers are our reading of their documents"
+        }
+      ]
+    },
+    {
+      "id": "R5",
+      "requirement": "the attacks that would make this look better than it is are named, including the ones nothing catches",
+      "task": "anti-gaming catalogue",
+      "outcome": "O6",
+      "deliverable": "gaming/vectors.py",
+      "sha256": "a106db955baa3b09cd60ec26f9986fded317b24681f9b1b2bac67d9624ac5c5f",
+      "command": "python gaming/vectors.py --check",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-02",
+      "review_scope": "ten attacks, six detectors, four open with costs stated",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-02",
+          "why": "first binding; four gaps remain open by name"
+        }
+      ]
+    },
+    {
+      "id": "R6",
+      "requirement": "four statuses are paid for, and no outcome reaches VERIFIED while the receipt file is empty",
+      "task": "outcome ledger",
+      "outcome": "O10",
+      "deliverable": "outcomes/outcomes.py",
+      "sha256": "4a0631edb5e3979d991aaf306614bdd33f1b5d1163a8c737f05c37c041269af1",
+      "command": "python outcomes/outcomes.py --check",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-02",
+      "review_scope": "ten outcomes, 9 IMPLEMENTED, 1 PLANNED, 0 VERIFIED, 0 ACCEPTED",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-02",
+          "why": "first binding; zero verified outcomes is the finding, not a defect in the ledger"
+        }
+      ]
+    }
+  ]
+}
