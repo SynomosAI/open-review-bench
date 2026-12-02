@@ -539,3 +539,30 @@ revocation.
 Housekeeping that the gates forced, in order: `docs/delegation.md` self-check count (57), coverage
 table (53 scripts, 8 governed), panorama (52 by its own counting), surface declaration (54 commands,
 40 CI commands portable). Each of those is a number that a script owns; none was typed by hand.
+
+## day 33 - the silent zero
+
+`gaming/vectors.json` g6 said, in our own words: "real and currently open - panorama.py excludes
+`_`-prefixed directories from its counts, so a file moved into `_local/` disappears from the numbers
+without any check complaining". A bench whose whole claim is that numbers are held to their sources
+cannot keep a count it can hide a file from.
+
+So the prefix rule is gone. `panorama.py` now skips only directories declared in
+`panorama/ignored.json`, each with a reason, and fails on all three ways the list can lie:
+
+- an underscore directory that is not declared -> `FAIL hidden directory: _hiddenprobe` (tested by
+  creating one, and by deleting it again);
+- a declared directory that no longer exists -> `FAIL stale directory`;
+- a declaration without a reason -> refusal at load.
+
+The counts did not move: 52 scripts, 68 pages, same as before, which is the point - the rule changed
+and no number had to be re-explained. What changed is that hiding is now loud.
+
+g6 is marked covered, with `panorama/ignored.json` and `python panorama.py --check` named as what
+catches it; seven of ten attacks now have a real check behind them. Three remain null and stay
+described: g7 (a receipt filed by username rather than a person), g8 (contribution padding), g9
+(self-serving labels).
+
+What this does not do: it does not stop a file being *added* and counted; it stops one being
+*removed* from the count by where it is put. Those are different attacks and only the second is
+closed today.
