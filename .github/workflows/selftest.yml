@@ -91,6 +91,9 @@ jobs:
       - name: three tasks, verdicts held to evidence
         run: python3 drift/drift.py --selftest && python3 drift/drift.py --check
 
+      - name: a receipt from an outsider, and the door it goes through
+        run: python3 receive/ingest.py --selftest && python3 receive/ingest.py --check
+
       - name: retyped numbers must equal the scripts that own them
         run: python3 docs/number_check.py --selftest && python3 docs/number_check.py --check
 
