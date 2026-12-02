@@ -76,6 +76,9 @@ jobs:
       - name: eleven dependencies, and a risk note that cannot be blank
         run: python3 risk/single_points.py --selftest && python3 risk/single_points.py --check
 
+      - name: ten attacks, six caught, four named as open
+        run: python3 gaming/vectors.py --selftest && python3 gaming/vectors.py --check
+
       - name: test purposes and the two-page attachment
         run: |
           python3 ats/build_pdf.py --check
