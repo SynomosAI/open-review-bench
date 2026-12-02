@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 62,
+  "count": 63,
   "items": [
    "COMPETITORS.md",
    "COMPETITORS.zh-CN.md",
@@ -37,6 +37,7 @@
    "docs/importing.md",
    "docs/independence-policy.md",
    "docs/independence-policy.zh-CN.md",
+   "docs/orgs.md",
    "docs/outward.md",
    "docs/pins.md",
    "docs/pins.zh-CN.md",
@@ -68,10 +69,11 @@
   ]
  },
  "urls": {
-  "count": 44,
+  "count": 50,
   "by_domain": {
    "github.com": 19,
    "github-com.translate.goog": 13,
+   "datatracker.ietf.org": 3,
    "raw.githubusercontent.com": 2,
    "aicodereview.cc": 1,
    "awesomeagents.ai": 1,
@@ -82,7 +84,10 @@
    "openfga.dev": 1,
    "partnerinai.com": 1,
    "research.google": 1,
-   "www.rfc-editor.org": 1
+   "w3c-cg.github.io": 1,
+   "www.itu.int": 1,
+   "www.rfc-editor.org": 1,
+   "www.w3.org": 1
   },
   "items": {
    "https://aicodereview.cc/blog/ai-code-review-large-codebase/": [
@@ -94,6 +99,15 @@
    "https://codeload.github.com/SynomosAI/open-review-bench/zip/refs/heads/main": [
     "docs/pins.md",
     "docs/pins.zh-CN.md"
+   ],
+   "https://datatracker.ietf.org/doc/draft-niyikiza-oauth-attenuating-agent-tokens/": [
+    "docs/orgs.md"
+   ],
+   "https://datatracker.ietf.org/doc/draft-prakash-aip/": [
+    "docs/orgs.md"
+   ],
+   "https://datatracker.ietf.org/doc/draft-sweeney-wimse-credential-delegation/": [
+    "docs/orgs.md"
    ],
    "https://doc.biscuitsec.org/": [
     "COMPETITORS.md",
@@ -191,6 +205,7 @@
     "STATUS.zh-CN.md"
    ],
    "https://github.com/SynomosAI/open-review-bench/issues/12": [
+    "TRIAL.md",
     "outreach/review-request.md",
     "outreach/review-request.zh-CN.md"
    ],
@@ -236,9 +251,18 @@
     "COMPETITORS.md",
     "COMPETITORS.zh-CN.md"
    ],
+   "https://w3c-cg.github.io/aikr/crosswalks/agenticaivocabs.html": [
+    "docs/orgs.md"
+   ],
+   "https://www.itu.int/en/ITU-T/focusgroups/tida/Pages/ToR.aspx": [
+    "docs/orgs.md"
+   ],
    "https://www.rfc-editor.org/rfc/rfc9396": [
     "COMPETITORS.md",
     "COMPETITORS.zh-CN.md"
+   ],
+   "https://www.w3.org/community/aivs/": [
+    "docs/orgs.md"
    ]
   }
  },
