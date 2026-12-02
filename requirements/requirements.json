@@ -79,7 +79,7 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "bbd349ea214c7dd7668f2c31bf81d110da712dfc77a7d2780de82d2f780fc072",
+      "sha256": "2d37a9fc2027e234d1698200286f32bff32398653c65099a24f2e173e2ac3d38",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-02",
@@ -105,6 +105,10 @@
         {
           "on": "2026-12-02",
           "why": "the macaroons row narrowed after interop/macaroon_step.py reproduced the chain mechanism"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "the WIMSE row stopped claiming vectors inside Appendix B, which the appendix does not contain"
         }
       ]
     },
@@ -361,6 +365,25 @@
         {
           "on": "2026-12-03",
           "why": "first binding; the first attempt's 'tampered caveat' case was itself wrong - it compared a value with itself"
+        }
+      ]
+    },
+    {
+      "id": "R17",
+      "requirement": "the seven failure categories WIMSE names must each be rejected by our shape rules, and the baseline must pass",
+      "task": "the WIMSE vector categories",
+      "outcome": "O5",
+      "deliverable": "interop/wimse_vectors.py",
+      "sha256": "120cfdfd6963ef587966b5c0a657d015e0b15c99ad50c84c4404e667a50c6580",
+      "command": "python interop/wimse_vectors.py --selftest",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-03",
+      "review_scope": "seven chains built here in the draft's field names, one per named category, each rejected for that reason; baseline passes",
+      "verification_method": "own run; no signature verification, and attenu-guard's own vectors were never fetched",
+      "history": [
+        {
+          "on": "2026-12-03",
+          "why": "first binding; the draft's Appendix B names categories but carries no vectors, so the fixtures are ours"
         }
       ]
     }
