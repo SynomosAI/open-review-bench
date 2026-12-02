@@ -788,3 +788,25 @@ SPIRE deployment ever run; and not one reproduced proof step from the Macaroons 
 
 That list is the honest answer to "are we the best": a table of works we have never exercised, graded
 by us alone, is not a ranking - it is a to-do list we wrote ourselves.
+
+## day 41 - one step of the Macaroons construction, reproduced
+
+Yesterday's table said we had never reproduced a single proof step from the Macaroons paper.
+`interop/macaroon_step.py` reproduces the mechanical step, not the analysis: an HMAC chain
+`m1 = HMAC(root, c1)`, `m2 = HMAC(m1, c2)`, so a holder can append caveats without the root key and a
+verifier holding the root key recomputes the whole chain and reaches the same value.
+
+Seven checks, all on our own construction: attenuation verifies; a caveat widened to `time < 2099-12-31`
+does not verify against the old MAC; a dropped caveat does not; reordering does not; a foreign root key
+does not; the empty chain is the root value; appending keeps the earlier prefix.
+
+The first version of the "tampered caveat" case was wrong in the way these cases usually are wrong: it
+computed a MAC over the altered caveat and compared it with itself, which of course verified. The case
+had to be "the altered caveat checked against the *original* MAC". That is written into TRIAL rather
+than quietly fixed, because a check that cannot fail is worse than no check.
+
+What this does not establish: nothing about the paper's security analysis (no proof step), nothing about
+Biscuit's Datalog policy language, and nothing about any implementation - it reproduces a mechanism we
+wrote, in the shape the paper describes.
+
+The macaroons row in `competitors/rows.json` now says exactly that, and the page is rendered from it.
