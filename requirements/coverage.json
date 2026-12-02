@@ -1,7 +1,7 @@
 {
- "note": "Every script in the tree is either governed by a requirement row or declared out of scope here with a category and a sentence saying why. The ratio is the honest number: 8 of 52 scripts have a requirement behind them. Declaring the rest out of scope is not coverage; it is the absence of coverage made visible.",
+ "note": "Every script in the tree is either governed by a requirement row or declared out of scope here with a category and a sentence saying why. The ratio is the honest number: 8 of 53 scripts have a requirement behind them. Declaring the rest out of scope is not coverage; it is the absence of coverage made visible.",
  "checked_on": "2026-12-02",
- "scripts_counted": 52,
+ "scripts_counted": 53,
  "governed_by_a_requirement": [
   "delegation/chain_check.py",
   "claims/evidence_levels.py",
@@ -96,6 +96,12 @@
    "category": "probe",
    "what": "aivs_probe.py",
    "why_out_of_scope": "compares AIVS's audit-row and micro-proof field lists with one of our ledger rows and our receipt, and refuses to convert; it judges neither format"
+  },
+  {
+   "path": "interop/arg_subsumption.py",
+   "category": "interop",
+   "what": "Decides argument subsumption between two AAT payloads on their own field shapes.",
+   "why_out_of_scope": "it answers a question about their draft, not about what this platform guarantees to a user; no requirement row would be honest about it"
   },
   {
    "path": "interop/conformance.py",
@@ -278,6 +284,6 @@
    "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
   }
  ],
- "panorama_style_count": 51,
+ "panorama_style_count": 52,
  "count_disclosure": "PANORAMA.md 报的是 panorama_style_count；本账多算 uc30/ 下的脚本，因为 panorama.py 按名字跳过 uc30。两个数不同是已知口径差，检查器要求差值正好等于被跳过的那几个。"
 }
