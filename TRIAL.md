@@ -1066,3 +1066,26 @@ runbook's quoted output fails on the next run.
 What this still cannot do: it judges with our rules. A chain that is malformed in a way our seven
 categories do not name will come back "caught=nothing it names" - and that is a gap in our vocabulary,
 not a proof that the chain is sound.
+
+## day 53 - five fragments became five sentences
+
+Day 45 classified 11 quotes as 6 whole sentences and 5 runs. The runs were honest but useless as
+quotations: they began mid-clause and stopped wherever the interesting word ended, so a reader could
+verify the words and not the sentence.
+
+All five now end at a full stop, begin at a capital, and run past 100 characters: AIVS on external time
+attestation, Biscuit on its command line and language bindings, OpenFGA on where its model comes from,
+SPIFFE/SPIRE on one identity control plane, and macaroons on chained-HMAC credentials.
+
+Replacing the quote forced three of the `quote_supports` sentences to be rewritten - the new sentence
+supports less than the old fragment did, and saying otherwise would have been the same fault as before
+with better formatting.
+
+Then a check that was missing: each row now records **what the page prints immediately before its
+quote** - up to sixteen characters - and prints it on both pages. A quote can be a whole sentence and
+still open in the middle of a paragraph; the reader now sees which, instead of trusting a label. A row
+that leaves that field blank is refused.
+
+What this still cannot do: it cannot tell a sentence that the author meant as a caveat from a sentence
+that reads like one. Five quotes now start at a capital after a heading or a colon rather than after a
+previous sentence; that is visible on the page and not fixed.
