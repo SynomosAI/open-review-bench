@@ -165,3 +165,8 @@ jobs:
 
       - name: the Chinese coverage table must be current
         run: python3 zh_cover.py --check
+
+      - name: the tree we tested must be the tree we published
+        run: |
+          python3 publish_parity.py --selftest
+          python3 publish_parity.py --check
