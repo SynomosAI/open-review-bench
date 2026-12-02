@@ -1,5 +1,5 @@
 {
-  "note": "Every script in the tree is either governed by a requirement row or declared out of scope here with a category and a sentence saying why. The ratio is the honest number: five of 42 scripts have a requirement behind them. Declaring the rest out of scope is not coverage; it is the absence of coverage made visible.",
+  "note": "Every script in the tree is either governed by a requirement row or declared out of scope here with a category and a sentence saying why. The ratio is the honest number: 8 of 42 scripts have a requirement behind them. Declaring the rest out of scope is not coverage; it is the absence of coverage made visible.",
   "checked_on": "2026-12-02",
   "scripts_counted": 42,
   "governed_by_a_requirement": [
@@ -7,7 +7,10 @@
     "claims/evidence_levels.py",
     "risk/single_points.py",
     "gaming/vectors.py",
-    "outcomes/outcomes.py"
+    "outcomes/outcomes.py",
+    "linkcheck.py",
+    "outward_check.py",
+    "zh_drift.py"
   ],
   "out_of_scope": [
     {
@@ -113,12 +116,6 @@
       "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
     },
     {
-      "path": "linkcheck.py",
-      "category": "gate",
-      "what": "Check that every relative link in a page points at a file that exists.",
-      "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
-    },
-    {
       "path": "locks.py",
       "category": "signing",
       "what": "Two lock files, because two things can be poisoned quietly.",
@@ -134,12 +131,6 @@
       "path": "outreach_check.py",
       "category": "gate",
       "what": "A gate on outreach drafts: an input document may not pretend to be more than a draft.",
-      "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
-    },
-    {
-      "path": "outward_check.py",
-      "category": "gate",
-      "what": "Declare the outward surface, so \"all of it\" stops being a word and becomes a list.",
       "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
     },
     {
@@ -224,12 +215,6 @@
       "path": "zh_cover.py",
       "category": "gate",
       "what": "Which pages have a Chinese counterpart, and which do not.",
-      "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
-    },
-    {
-      "path": "zh_drift.py",
-      "category": "gate",
-      "what": "How far have the Chinese pages drifted from their English counterparts?",
       "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
     }
   ],
