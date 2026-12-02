@@ -129,19 +129,21 @@ Refuse, and say why:
 
 ## Delegation chains, against the systems and drafts that got there first (2026-12-02)
 
-We built invariants for an AI-to-AI delegation record this week: four on 2026-12-01, two more
-(`expires_widens`, `depth_exceeded`) on 2026-12-02, plus an input dialect that reads a chain
+We built invariants for an AI-to-AI delegation record this week: four on 2026-12-01, three more
+(`expires_widens`, `budget_widens`, `depth_exceeded`) on 2026-12-02, plus an input dialect that reads a chain
 written in AIP's field names. Reading the field honestly means saying, in the same document,
 who already specifies this and how far past us they are. They are well past us.
 
-| work | what it already specifies | read |
-|---|---|---|
-| `draft-prakash-aip` (v00, v01) | a normative attenuation walk: at each hop, tools, budget, domains and time may only narrow; a wildcard may not appear under a specific parent value; a bound on depth; holder-bound proof of possession per invocation; names failures (`aip_scope_insufficient`) | 2026-12-01 |
-| `draft-niyikiza-oauth-attenuating-agent-tokens` (AAT) | a typed constraint vocabulary with a normative subsumption relation, so monotonicity is checkable structurally without calling a service; asymmetric proof of possession; chain-position claims | 2026-12-01 |
-| [Eclipse Biscuit](https://doc.biscuitsec.org/) | an open-source token-based authorization system: decentralized verification with public keys; **offline attenuation**, where a narrower token can be made from each token; policy enforced with a logic language; implementations in Rust, Haskell, Go, Java, WebAssembly and C | 2026-12-02 |
-| [Macaroons](https://research.google/pubs/macaroons-cookies-with-contextual-caveats-for-decentralized-authorization-in-the-cloud/) (Google, 2014) | credentials with nested chained MACs; any holder attenuates by appending a caveat; the service checks every caveat when it is used | 2026-12-02 |
-| [OpenFGA](https://openfga.dev/) (CNCF) | relation-based, fine-grained authorization: a model written in a DSL plus relationship tuples; the system answers "may this subject do this action" at runtime | 2026-12-02 |
-| [RFC 9396](https://www.rfc-editor.org/rfc/rfc9396) (OAuth RAR) | one request parameter, `authorization_details`, carrying fine-grained authorization data in OAuth messages | 2026-12-02 |
+How our seven invariants map onto each of these is stated with six labels and nothing softer: **Exact** (same rule, same object), **Partial** (they specify part of what we check, or we check part of what they specify), **Conceptual** (same idea, different object), **Unsupported** (nothing of ours maps onto it, or nothing of theirs onto us), **Conflict** (they permit what we report), **Unknown** (we have not read enough to say). A label is a reading, not a score, and Partial is the strongest honest label any of these six can carry today.
+
+| work | what it already specifies | how our seven map | read |
+|---|---|---|---|
+| `draft-prakash-aip` (v00, v01) | a normative attenuation walk: at each hop, tools, budget, domains and time may only narrow; a wildcard may not appear under a specific parent value; a bound on depth; holder-bound proof of possession per invocation; names failures (`aip_scope_insufficient`) | 2026-12-01 | | **Partial** |
+| `draft-niyikiza-oauth-attenuating-agent-tokens` (AAT) | a typed constraint vocabulary with a normative subsumption relation, so monotonicity is checkable structurally without calling a service; asymmetric proof of possession; chain-position claims | 2026-12-01 | | **Partial** |
+| [Eclipse Biscuit](https://doc.biscuitsec.org/) | an open-source token-based authorization system: decentralized verification with public keys; **offline attenuation**, where a narrower token can be made from each token; policy enforced with a logic language; implementations in Rust, Haskell, Go, Java, WebAssembly and C | 2026-12-02 | | **Conceptual** |
+| [Macaroons](https://research.google/pubs/macaroons-cookies-with-contextual-caveats-for-decentralized-authorization-in-the-cloud/) (Google, 2014) | credentials with nested chained MACs; any holder attenuates by appending a caveat; the service checks every caveat when it is used | 2026-12-02 | | **Conceptual** |
+| [OpenFGA](https://openfga.dev/) (CNCF) | relation-based, fine-grained authorization: a model written in a DSL plus relationship tuples; the system answers "may this subject do this action" at runtime | 2026-12-02 | | **Unsupported** |
+| [RFC 9396](https://www.rfc-editor.org/rfc/rfc9396) (OAuth RAR) | one request parameter, `authorization_details`, carrying fine-grained authorization data in OAuth messages | 2026-12-02 | | **Conceptual** |
 
 ### Where they are ahead, without softening it
 
