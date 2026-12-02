@@ -1022,3 +1022,25 @@ that does not exist.
 What a stranger still cannot check: whether our run is the run they would get on another machine with
 another Python, and whether the seven structural rejections are judged correctly. The runbook tells
 them where to look; it cannot read the draft for them.
+
+## day 51 - the runbook now shows it failing
+
+Day 50 gave a stranger the passing run. A passing run is the easy half: it tells you the numbers, not
+whether the gate would notice if they moved. `--fault` provokes five failures, each on a copy, and each
+prints the line the gate would then report:
+
+- `material` - a hop carrying a proof field, so the count is 3 and not 0;
+- `tamper-order` - the day 48 mistake itself: proofs attached to an already-changed chain, so the
+  "catches one changed number" fact reads false;
+- `widened` - a chain that is not actually widened, so the demonstration loses its subject;
+- `runbook` - an expected block that no longer matches the run;
+- `missing-runbook` - the page deleted, which the gate treats as failure and not as a skip.
+
+Both blocks in the runbook are checked, not just the passing one: change a fixture, edit a fault, and
+the runbook's quoted output fails to match on the next run. That is the difference between a page that
+describes the gate and a page that is part of it.
+
+Two limits stay. The fault list is five because those are the five the file can stage honestly; a
+sixth - "someone edited the numbers in the markdown to match" - cannot be staged, so it is not on the
+list. And every one of these faults is still a fault **we** provoke; a stranger running `--fault` sees
+our five, not their own.
