@@ -47,7 +47,7 @@ two disagree, so the recorded expectation cannot drift away from the checker.
 
 ```
 python delegation/chain_check.py --check      # recorded expectations still match
-python delegation/chain_check.py --selftest   # the checker still bites (21 checks)
+python delegation/chain_check.py --selftest   # the checker still bites (48 checks)
 python delegation/chain_check.py --file yours.json
 ```
 
