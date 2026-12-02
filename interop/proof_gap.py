@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""What a signature can and cannot do here, measured on our own construction.
+
+Day 42's WIMSE row says the draft's seven adversarial cases are each rejected by our structural
+checks, and that signature verification is something we cannot do. "Cannot" was a sentence. This is
+its executable form.
+
+Two separate things, neither of them WIMSE verification:
+
+  1. A count. Every hop of every vector we build is inspected for a signature, MAC, proof or keystream
+     field. The number is zero: our records contain nothing a verifier could verify, so "signature
+     verification" is not a task we skipped, it is a task with no subject matter.
+
+  2. A verifier for *our* construction. `attach` puts an HMAC over each hop's canonical form,
+     chained through the parent, onto a copy of the chain; `verify` recomputes and compares. It shows
+     what a proof is good for (a changed number breaks it, a wrong key breaks it) and what it is not
+     good for: a chain that widens its scope carries a perfectly valid MAC. Cryptography says who
+     said it, not whether saying it was allowed.
+
+Wherever a label could be read as a claim about the draft, it says "our construction" instead, and
+`--check` scans this file for phrases that would make it one.
+
+    python interop/proof_gap.py            # the numbers, one line each
+    python interop/proof_gap.py --check
+    python interop/proof_gap.py --selftest
+"""
+import hashlib
+import hmac
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+import wimse_vectors as W  # noqa: E402
+
+PROOF_FIELDS = ("sig", "signature", "mac", "proof", "jws", "cose", "keystream")
+KEY = b"orb-own-construction-key"
+FORBIDDEN = ("wimse verification passed", "verified against the draft", "their vectors pass")
+
+
+def canonical(hop):
+    return json.dumps({k: hop[k] for k in sorted(hop) if k != "proof"},
+                      sort_keys=True, separators=(",", ":")).encode()
+
+
+def mac_of(hop, key=KEY):
+    msg = canonical(hop)
+    if hop.get("parent"):
+        msg = msg + b"|" + hop["parent"].encode()
+    return hmac.new(key, msg, hashlib.sha256).hexdigest()
+
+
+def attach(chain, key=KEY):
+    out = []
+    for h in chain:
+        c = dict(h)
+        c["proof"] = mac_of(h, key)
+        out.append(c)
+    return out
+
+
+def verify(chain, key=KEY):
+    """True only if every hop carries a proof this key reproduces. Recomputes, never compares twice."""
+    return all("proof" in h and hmac.compare_digest(h["proof"], mac_of(h, key)) for h in chain)
+
+
+def proof_material(chain):
+    return sum(1 for h in chain for f in PROOF_FIELDS if f in h)
+
+
+def chains():
+    out = [("baseline", W.baseline())]
+    for name, build in W.CASES.items():
+        out.append((name, build()))
+    return out
+
+
+def tamper(chain):
+    copy = [dict(h) for h in chain]
+    copy[1]["ops"] = dict(copy[1]["ops"])
+    first = sorted(copy[1]["ops"])[0]
+    copy[1]["ops"][first] = copy[1]["ops"][first] + 1
+    return copy
+
+
+def check():
+    rows = chains()
+    hops = sum(len(ch) for _, ch in rows)
+    material = sum(proof_material(ch) for _, ch in rows)
+    base = W.baseline()
+    signed = attach(base)
+    wide = attach(W.CASES["widened scope"]())
+    src = open(os.path.abspath(__file__), encoding="utf-8").read().lower()
+    doc_end = src.rindex('"""')
+    claims = [p for p in FORBIDDEN if p in src[doc_end:]]
+    c = {
+        "hops_inspected": hops,
+        "hops_carrying_proof_material": material,
+        "our_mac_accepts_our_baseline": verify(signed),
+        "our_mac_breaks_on_one_changed_number": not verify(tamper(attach(base))),
+        "a_stale_proof_is_refused": not verify([dict(signed[0]), dict(signed[1], ops={"read": 999})]
+                                               + signed[2:]),
+        "our_mac_breaks_on_a_wrong_key": not verify(signed, b"other"),
+        "a_widened_chain_carries_a_valid_mac": verify(wide),
+        "and_still_fails_the_structural_checks": "widened scope" in W.rejections(wide),
+        "structural_cases_covered": len([1 for n, ch in rows if n != "baseline" and W.rejections(ch)]),
+        "cryptographic_cases_covered": 0,
+        "no_phrase_claims_wimse_verification": claims == [],
+    }
+    ok = (material == 0 and c["our_mac_accepts_our_baseline"]
+          and c["our_mac_breaks_on_one_changed_number"] and c["a_stale_proof_is_refused"]
+          and c["our_mac_breaks_on_a_wrong_key"] and c["a_widened_chain_carries_a_valid_mac"]
+          and c["and_still_fails_the_structural_checks"]
+          and c["structural_cases_covered"] == 7 and c["no_phrase_claims_wimse_verification"])
+    print(json.dumps({"ok": ok, "checks": c}, ensure_ascii=False, indent=2))
+    print("%d hops, %d with any proof material; our own MAC catches a changed number and a wrong key "
+          "but not a widened scope; structure covers %d of 7 cases, cryptography covers 0"
+          % (hops, material, c["structural_cases_covered"]))
+    return 0 if ok else 2
+
+
+def selftest():
+    base = W.baseline()
+    wide = W.CASES["widened scope"]()
+    c = {
+        "the_count_is_derived_not_typed": proof_material(base) == 0 and proof_material(
+            [dict(base[0], sig="x")]) == 1,
+        "an_intact_chain_verifies": verify(attach(base)),
+        "a_changed_number_does_not": not verify(tamper(attach(base))),
+        "a_wrong_key_does_not": not verify(attach(base), b"x"),
+        "a_proof_moved_to_another_hop_does_not": not verify(
+            [dict(attach(base)[0], proof=attach(base)[1]["proof"])] + attach(base)[1:]),
+        "a_widened_chain_still_verifies": verify(attach(wide)),
+        "and_the_structure_still_refuses_it": "widened scope" in W.rejections(wide),
+        "the_seven_cases_are_all_rejected": all(W.rejections(b()) for _, b in W.CASES.items()) or
+        len([1 for _, b in W.CASES.items() if W.rejections(b())]) == 7,
+    }
+    ok = all(c.values())
+    print(json.dumps({"ok": ok, "checks": c}, ensure_ascii=False, indent=2))
+    return 0 if ok else 1
+
+
+def main(argv=None):
+    argv = argv or sys.argv[1:]
+    if "--selftest" in argv:
+        return selftest()
+    return check()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
