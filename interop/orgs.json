@@ -1,0 +1,81 @@
+{
+ "tool": "interop/orgs.json",
+ "read_on": "2026-12-02",
+ "note": "Where this bench could plausibly relate to a standards body, and what of theirs we can actually test today. A row is a reading of their published page on the date shown, nothing more. No row asserts a relationship: none exists yet.",
+ "entry_vocabulary": ["public-list", "account-required", "membership-not-required", "no-path-found"],
+ "status_vocabulary": ["read", "requested", "unreachable"],
+ "rows": [
+  {
+   "id": "itu-fgtida",
+   "org": "ITU-T",
+   "group": "FG-TIDA, Focus Group on Trust and Identity for Humans and Agentic AI (under SG17)",
+   "url": "https://www.itu.int/en/ITU-T/focusgroups/tida/Pages/ToR.aspx",
+   "asks": "deliverables include machine-readable trust metadata, a trust lifecycle with evidence criteria at each stage, and 'a common way for a government system to check an agent's authorization before allowing it to act'",
+   "ours": "a refused-to-grade record: a delegation chain reader that names a missing field instead of deciding lawfulness, plus a receipt with eight fields",
+   "test": "python delegation/chain_check.py --selftest",
+   "entry": "membership-not-required",
+   "status": "read",
+   "cannot": "we hold no TIDA document number, have attended no meeting, and our input draft has not been submitted; a focus group's output is a report, not a review of us"
+  },
+  {
+   "id": "ietf-oauth-aip",
+   "org": "IETF",
+   "group": "OAuth WG, draft-prakash-aip (agentic identity/delegation attenuation)",
+   "url": "https://datatracker.ietf.org/doc/draft-prakash-aip/",
+   "asks": "a normative attenuation walk: at each hop tools, budget, domains and time may only narrow, with a depth bound and named failures",
+   "ours": "seven findings, one of which is the same narrowing question asked of an unsigned record; an input dialect that reads AIP field names",
+   "test": "python delegation/chain_check.py --selftest",
+   "entry": "public-list",
+   "status": "read",
+   "cannot": "we cannot enforce anything and our seven findings are a weak subset of AIP section 3.4; nobody from that working group has seen them"
+  },
+  {
+   "id": "ietf-oauth-aat",
+   "org": "IETF",
+   "group": "OAuth WG, draft-niyikiza-oauth-attenuating-agent-tokens (AAT, v02)",
+   "url": "https://datatracker.ietf.org/doc/draft-niyikiza-oauth-attenuating-agent-tokens/",
+   "asks": "capability claims as authorization_details entries with tool/argument constraints, offline attenuation as the only permitted derivation direction",
+   "ours": "a reader that compares two scope sets and says which one is wider, on plain JSON with no token format",
+   "test": "python import_plan.py --selftest",
+   "entry": "public-list",
+   "status": "read",
+   "cannot": "AAT's example is nested constraint objects (constraint_type/values); our dialect reads flat string sets, so their example does not parse into ours - measured, not assumed"
+  },
+  {
+   "id": "ietf-wimse-asor",
+   "org": "IETF",
+   "group": "WIMSE WG, draft-asor-wimse-agent-delegation-chain and neighbours (sweeney credential delegation, hulea agent mandate)",
+   "url": "https://datatracker.ietf.org/doc/draft-sweeney-wimse-credential-delegation/",
+   "asks": "an offline-verifiable delegation chain naming scope narrowing, depth, linkage, expiry ordering and ceiling narrowing; a WG session already presented requirements, test vectors and implementation results",
+   "ours": "the same five questions asked of a record that has no signature at all",
+   "test": "python delegation/chain_check.py --selftest",
+   "entry": "public-list",
+   "status": "read",
+   "cannot": "their test vectors are signed JWT chains; nothing of ours can verify a signature, so running them is out of reach until we can at least parse them"
+  },
+  {
+   "id": "w3c-aivs",
+   "org": "W3C",
+   "group": "Agentic Integrity Verification Specification Community Group (AIVS)",
+   "url": "https://www.w3.org/community/aivs/",
+   "asks": "the announcement states the problem directly: no agreed way to prove what an agent actually did, in what sequence, and whether the record was tampered with, in a form verifiable 'without network access or external infrastructure'",
+   "ours": "exactly that shape of artifact, at bench scale: append-only records, digests, refusal to grade, offline checks",
+   "test": "python outcomes/outcomes.py --check",
+   "entry": "account-required",
+   "status": "unreachable",
+   "cannot": "the specification link given in the group's launch message did not resolve when we tried it on 2026-12-02, so we have read the announcement and not the spec; joining a CG needs a W3C account we do not have"
+  },
+  {
+   "id": "w3c-aikr",
+   "org": "W3C",
+   "group": "AI Knowledge Representation CG, agentic vocabulary crosswalk effort",
+   "url": "https://w3c-cg.github.io/aikr/crosswalks/agenticaivocabs.html",
+   "asks": "converge three identity/trust efforts on the Credentials CG / VC vocabulary instead of each defining DID and credential terms separately",
+   "ours": "nothing yet: we have no vocabulary to contribute, only a record shape",
+   "test": "python docs/number_check.py --check",
+   "entry": "public-list",
+   "status": "read",
+   "cannot": "we are not a vocabulary effort and should not pretend to be one; contributing terms without a use case would be noise"
+  }
+ ]
+}
