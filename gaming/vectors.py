@@ -103,7 +103,7 @@ def selftest():
     open_ids = sorted(r["id"] for r in here["vectors"] if r.get("caught_by") is None)
     # 老名字是 four_known_gaps_are_named；g6 在 2026-12-03 补上真实检查后只剩三条，
     # 所以这里改成按 id 点名，而不是按条数——条数会随修复自己变小，点名不会。
-    checks["the_open_gaps_are_the_one_named"] = open_ids == ["g8", "g9"]
+    checks["the_open_gaps_are_the_one_named"] = open_ids == ["g9"]
     ok = all(checks.values())
     print(json.dumps({"ok": ok, "checks": checks}, ensure_ascii=False, indent=2))
     return 0 if ok else 1
