@@ -38,24 +38,42 @@ def surface():
             "commands": count(data.get("commands"))}
 
 
-def checks_of(rel):
+def self_test_of(rel):
+    """The self-test output of a tool, parsed. Some tools print a summary line before the JSON."""
     r = subprocess.run([sys.executable, os.path.join(ROOT, rel), "--selftest"],
                        capture_output=True, text=True, timeout=300)
     out = r.stdout
-    # Some tools print a one-line summary before the JSON block; start at the first brace.
     start = out.find("{")
     try:
-        d = json.loads(out[start:] if start >= 0 else out)
-        return len(d.get("checks", {})), d.get("ok")
+        return json.loads(out[start:] if start >= 0 else out)
     except ValueError:
-        m = re.search(r"(\d+) checks passed", out)
-        return (int(m.group(1)) if m else None), ("passed" in out)
+        return None
+
+
+def checks_of(rel):
+    d = self_test_of(rel)
+    if d is None:
+        r = subprocess.run([sys.executable, os.path.join(ROOT, rel), "--selftest"],
+                           capture_output=True, text=True, timeout=300)
+        m = re.search(r"(\d+) checks passed", r.stdout)
+        return (int(m.group(1)) if m else None), ("passed" in r.stdout)
+    return len(d.get("checks", {})), d.get("ok")
+
+
+def gap_cards():
+    """How many cards, and how the 19 UC30 fields split. Both numbers live in prose on five pages,
+    which is the family of defect L5 named: a number retyped until it is wrong."""
+    d = self_test_of("gap-cards/gap_cards.py") or {}
+    c = d.get("counts") or {}
+    n = sum(v for v in c.values()) if c else None
+    return n, c.get("covered"), c.get("analogous"), c.get("undecidable")
 
 
 def facts():
     s = surface()
     chain, chain_ok = checks_of("delegation/chain_check.py")
     cards, cards_ok = checks_of("gap-cards/gap_cards.py")
+    n, cov, ana, und = gap_cards()
     return [
         {"key": "surface", "value": "%d pages, %d URLs, %d commands" % (s["pages"], s["urls"], s["commands"]),
          "pages": ["docs/outward.md"]},
@@ -67,13 +85,35 @@ def facts():
          "pages": ["docs/delegation.zh-CN.md"]},
         {"key": "gap_card_checks_zh", "value": "%d \u9879\u81ea\u68c0" % cards,
          "pages": ["README.md"]},
+        {"key": "gap_cards_readme", "value": "%s gap cards" % n, "pages": ["README.md"]},
+        {"key": "gap_cards_short", "value": "%s cards" % n,
+         "pages": ["CONTRIBUTING.md", "docs/coverage.md"]},
+        {"key": "gap_cards_zh", "value": "%s 张缺口卡" % n, "pages": ["README.md"]},
+        {"key": "gap_split", "value": "%s covered / %s analogous / %s undecidable" % (cov, ana, und),
+         "pages": ["README.md"]},
+        {"key": "gap_split_zh", "value": "覆盖 %s / 同构 %s / 判不了 %s" % (cov, ana, und),
+         "pages": ["README.md"]},
+        {"key": "gap_split_short", "value": "%s/%s/%s" % (cov, ana, und),
+         "pages": ["docs/coverage.md"]},
+        # docs/coverage.md states the same three numbers three more ways: a title, a table, a total.
+        # Each is a separate retyping, so each gets its own fact.
+        {"key": "coverage_title", "value": "%s covered, %s analogous, %s out of scope" % (cov, ana, und),
+         "pages": ["docs/coverage.md"]},
+        {"key": "coverage_row_covered", "value": "| **covered** | %s |" % cov,
+         "pages": ["docs/coverage.md"]},
+        {"key": "coverage_row_analogous", "value": "| **analogous** | %s |" % ana,
+         "pages": ["docs/coverage.md"]},
+        {"key": "coverage_row_scope", "value": "| **out of scope** | %s |" % und,
+         "pages": ["docs/coverage.md"]},
+        {"key": "coverage_total", "value": "Total: %s." % n,
+         "pages": ["docs/coverage.md"]},
     ]
 
 
 def problems(rows=None):
     out = []
     for f in (rows if rows is not None else facts()):
-        if f["value"].startswith("None"):
+        if "None" in str(f["value"]):
             out.append("%s: the value could not be computed" % f["key"])
             continue
         for rel in f["pages"]:
@@ -119,7 +159,8 @@ def scope_problems():
 def render():
     lines = ["| fact | computed value | must appear in |", "|---|---|---|"]
     for f in facts():
-        lines.append("| %s | %s | %s |" % (f["key"], f["value"], ", ".join(f["pages"])))
+        lines.append("| %s | %s | %s |" % (f["key"], str(f["value"]).replace("|", "\\|"),
+                                           ", ".join(f["pages"])))
     lines += ["", "Only facts a command can settle are here. A page that states a number no script "
               "computes is still prose, and prose is not covered by this guard."]
     return "\n".join(lines)
@@ -135,6 +176,8 @@ def selftest():
     sentinel = {"key": "sentinel", "value": "999 pages, 999 URLs, 999 commands",
                 "pages": ["docs/outward.md"]}
     checks["a_wrong_number_is_detected"] = bool(problems([sentinel]))
+    card_sentinel = {"key": "sentinel_cards", "value": "999 gap cards", "pages": ["README.md"]}
+    checks["a_wrong_card_count_is_detected"] = bool(problems([card_sentinel]))
     good = all(checks.values())
     print(json.dumps({"ok": good, "checks": checks}, ensure_ascii=False, indent=2))
     return 0 if good else 1
