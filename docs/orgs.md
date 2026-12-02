@@ -44,11 +44,18 @@ CI. What it finds:
 - the **tool set reads**: root authorises `read_file` and `search_index`; the derived token carries
   `read_file` and drops `search_index`, and our subset comparison settles that — `search_index` is
   named as the dropped tool;
-- the **argument constraints do not read**: `path` carries `one_of` against two values in the parent
-  and `exact` against one in the child, nested two deep. Our dialect expects `tools` to be a list of
-  identifiers per hop, and no argument is modelled anywhere in the seven findings, so a `one_of`
-  narrowing to `exact` is outside anything we can decide. The probe says `ours_can_decide_argument_
-  subsumption: false` and gives the reason rather than a guess.
+- the **argument constraints do not read through our chain dialect**: `path` carries `one_of` against
+  two values in the parent and `exact` against one in the child, nested two deep. Our dialect expects
+  `tools` to be a list of identifiers per hop, and no argument is modelled in the seven findings, so
+  the probe still says `ours_can_decide_argument_subsumption: false` and gives the reason.
+- **the question is answered elsewhere instead.** `interop/arg_subsumption.py` compares the two
+  payloads on *their* field shapes, without converting them into ours: `exact` and `one_of` are read
+  as value sets, a proper subset is narrowing, a dropped parameter the parent constrained is widening,
+  a parameter only the child constrains is narrowing, and any constraint type we do not read comes back
+  `undecided` with the type named rather than a guess. On §3.6.1 against §3.6.2 it returns **narrows**,
+  one row: `read_file(path)`, 1 of 2 values. Recorded in `interop/arg_subsumption.json`, re-checked by
+  `--check`. What it still cannot say: whether their `one_of` means "these values only" or an order
+  (we read it as a set), and nothing about signatures, holder binding or revocation.
 
 ## The second row where the gap was settled by trying
 
