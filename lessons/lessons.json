@@ -1,0 +1,71 @@
+{
+  "note": "What this repository has actually learned, written down as records rather than as prose. Each lesson points at the evidence that supports it and carries a date after which it must be re-read. Two things the checker refuses: a lesson whose evidence does not exist, and a lesson claiming E3 or higher while the outside-receipt file is empty. A lesson is not a rule; it is a claim about what went wrong once, with a shelf life.",
+  "checked_on": "2026-12-02",
+  "lessons": [
+    {
+      "id": "L1",
+      "source": "delegation chain, day 2",
+      "context": "chain_check.py compared dates as strings",
+      "failure": "`2027-3-31` sorted after `2027-06-30`, so a legal narrowing of a window was reported as a widening",
+      "root_cause": "human-written text compared as machine bytes: no parse, only lexicographic order",
+      "evidence_path": "delegation/chain_check.py",
+      "evidence_command": "python delegation/chain_check.py --selftest",
+      "lesson": "compare parsed values, never their written form; if a value has a canonical machine form, parse before comparing",
+      "applies_to": "any checker that reads dates, budgets, depths out of a document",
+      "at_level": "E2",
+      "review_by": "2027-06-30"
+    },
+    {
+      "id": "L2",
+      "source": "delegation chain, day 2",
+      "context": "an entry that read ` read ` produced two phantom gaps",
+      "failure": "trailing and leading spaces made a declared capability look missing",
+      "root_cause": "same disease as L1: the text was compared, the value was never extracted",
+      "evidence_path": "delegation/chain_check.py",
+      "evidence_command": "python delegation/chain_check.py --check",
+      "lesson": "normalise the field before comparing it, and if normalising changes the meaning, say so in the output",
+      "applies_to": "all free-text fields that a checker reasons about",
+      "at_level": "E2",
+      "review_by": "2027-06-30"
+    },
+    {
+      "id": "L3",
+      "source": "delegation chain, day 7",
+      "context": "`--json` said `clean: true` while the text output said one empty range was dropped",
+      "failure": "two renderings of one finding disagreed, and the machine-readable one was the flattering one",
+      "root_cause": "the summary was computed separately from the detail, so the two could drift",
+      "evidence_path": "delegation/chain_check.py",
+      "evidence_command": "python delegation/chain_check.py --json",
+      "lesson": "one function computes the finding; every rendering formats that value and nothing else",
+      "applies_to": "every tool with more than one output mode",
+      "at_level": "E2",
+      "review_by": "2027-06-30"
+    },
+    {
+      "id": "L4",
+      "source": "delegation chain, day 6",
+      "context": "`max_depth: \"2\"` was rejected while a budget of `\"25000\"` was accepted",
+      "failure": "the same class of field was validated in two different ways",
+      "root_cause": "validation written per field instead of per type",
+      "evidence_path": "delegation/chain_check.py",
+      "evidence_command": "python delegation/chain_check.py --aip delegation/aip-example.json --check",
+      "lesson": "validate by type once, then apply it everywhere; a second hand-written validator is a second set of rules",
+      "applies_to": "any schema whose fields are read by more than one code path",
+      "at_level": "E2",
+      "review_by": "2027-06-30"
+    },
+    {
+      "id": "L5",
+      "source": "TRIAL.md day 15",
+      "context": "the competitors page still said two invariants three days after the third landed",
+      "failure": "the prose number went stale in the direction that flattered us least and nobody noticed",
+      "root_cause": "a number that code owns was written by hand into prose, with no generator and no check",
+      "evidence_path": "outward/surfaces.json",
+      "evidence_command": "python outward_check.py --check",
+      "lesson": "if a number can be computed, it must be generated and checked; hand-written numbers decay silently",
+      "applies_to": "every count that appears on a public page",
+      "at_level": "E2",
+      "review_by": "2027-06-30"
+    }
+  ]
+}
