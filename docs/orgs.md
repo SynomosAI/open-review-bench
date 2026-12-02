@@ -12,7 +12,7 @@ plainly cannot do.
 | effort | where | what they say they need | what we have | status |
 |---|---|---|---|---|
 | ITU-T FG-TIDA (under SG17) | [ToR](https://www.itu.int/en/ITU-T/focusgroups/tida/Pages/ToR.aspx) | machine-readable trust metadata; evidence criteria at each trust lifecycle stage; a common way for a government system to check an agent's authorisation before it acts | a record reader that names a missing field instead of deciding lawfulness | read; no submission made |
-| IETF OAuth WG, `draft-prakash-aip` | [draft](https://datatracker.ietf.org/doc/draft-prakash-aip/) | a normative attenuation walk over tools, budget, domains and time, with a depth bound and named failures | seven findings; one asks the same narrowing question of an unsigned record | read; **tried on a chain built to their field list**: our loader refuses it and our checker returns a false `scope_widens` — see below |
+| IETF OAuth WG, `draft-prakash-aip` | [draft](https://datatracker.ietf.org/doc/draft-prakash-aip/) | a normative attenuation walk over tools, budget, domains and time, with a depth bound and named failures | seven findings; one asks the same narrowing question of an unsigned record | read; **tried on a chain built to their field list**: our loader refuses it, and the `scope_widens` we reported on their lawful narrowing has been fixed against their §3.4 — see below |
 | IETF OAuth WG, `draft-niyikiza-...-attenuating-agent-tokens` (AAT) | [draft](https://datatracker.ietf.org/doc/draft-niyikiza-oauth-attenuating-agent-tokens/) | capability claims as `authorization_details` entries with tool and argument constraints; offline attenuation as the only permitted direction | a set comparison that says which scope is wider, on plain JSON | read; **tried on their §3.6.1 and §3.6.2 payloads**: tool set reads, argument constraints do not — see below |
 | IETF WIMSE WG, `draft-asor-wimse-agent-delegation-chain` | [draft](https://www.ietf.org/archive/id/draft-asor-wimse-agent-delegation-chain-00.html) | an offline-verifiable delegation chain: subsumption over actions, locations and typed constraints, monotonic expiry, `del_max_depth` that may only decrease, holder binding, status-list revocation; plus seven test vectors | seven findings that ask the same questions of a record with no signature | read; **diffed row by row** — 3 strong, 1 partial, 3 different instruments, 5 they have and we do not; the fairness of that table is not ours to grade |
 | W3C, Agentic Integrity Verification Specification CG (AIVS) | [draft](https://datatracker.ietf.org/doc/html/draft-stone-aivs) | session-level proof that every action is accounted for, unmodified and in order, produced by a named identity, verifiable offline with only Python 3 | an append-only record chain, sha256 over canonical JSON, offline, with no signature anywhere in it | **read**, but not through the group's own link: the GitHub path in its launch message was dead on 2026-12-02, and the specification is an individual draft on datatracker — see below |
@@ -59,11 +59,16 @@ through our checker:
 - **our loader refuses their links** with `a hop has no id`. AIP defines no hop identifier; it
   establishes order by signature chaining and by `issuer(Li) == delegate(L(i-1))`. Our dialect
   demands an `id` per hop, so their field list cannot enter it unchanged.
-- **after adding only the fields our dialect demands**, our checker returns `scope_widens` on the
-  L0→L1 hop. Their §3.4 says that hop narrows. So this is a **false finding produced by us**, not a
-  defect in their draft: our comparison is literal set membership with no wildcard rule. It is
-  recorded as `false_positive: scope_widens` in `interop/parse_probe.json`, and it is the most useful
-  thing the probe has produced — a place where being stricter than the record can be, is wrong.
+- **after adding only the fields our dialect demands**, our checker used to return `scope_widens` on
+  the L0→L1 hop, which their §3.4 calls narrowing. That was a **false finding produced by us**, not a
+  defect in their draft: our comparison was literal set membership with no wildcard rule. On
+  2026-12-03 the prefix-wildcard rule was implemented in `delegation/chain_check.py`, against the
+  clause text, with four self-checks that keep the guardrails (a wildcard child under a concrete
+  parent is still widening; case and `tool:`/`domain:` prefixes are not crossed; a `*` inside an
+  entry is not a wildcard). The probe now returns no `scope_widens` on that hop, keeps the fact of the
+  old error in `interop/parse_probe.json` (`was_false_positive_before_2026_12_03`), and still reports
+  one finding of ours — `authority_not_resolvable`, because their order is established by signature
+  and we added no hop reference.
 - **the budget pair is not compared at all**: their `budget_ceiling` is an integer number of cents
   with the currency agreed out of band; our checker requires a currency string before it compares
   anything. Rather than invent a currency, the probe reports that no ceiling comparison was made.
