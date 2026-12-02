@@ -1,9 +1,10 @@
 {
- "note": "Every script in the tree is either governed by a requirement row or declared out of scope here with a category and a sentence saying why. The ratio is the honest number: 13 of 58 scripts have a requirement behind them. Declaring the rest out of scope is not coverage; it is the absence of coverage made visible.",
+ "note": "Every script in the tree is either governed by a requirement row or declared out of scope here with a category and a sentence saying why. The ratio is the honest number: 14 of 58 scripts have a requirement behind them. Declaring the rest out of scope is not coverage; it is the absence of coverage made visible.",
  "checked_on": "2026-12-03",
  "scripts_counted": 58,
  "governed_by_a_requirement": [
   "claims/evidence_levels.py",
+  "competitors/check.py",
   "contributions/ledger.py",
   "delegation/chain_check.py",
   "gaming/mutation.py",
@@ -35,12 +36,6 @@
    "category": "generator",
    "what": "Build the two-page attachment as PDF, with no dependency and no font embedded.",
    "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
-  },
-  {
-   "path": "competitors/check.py",
-   "category": "gate",
-   "what": "check.py",
-   "why_out_of_scope": "holds the comparison page and competitors/rows.json together: link on the line, read date on the line, labels from a six-word vocabulary; it grades no competing work"
   },
   {
    "path": "core_voice.py",
