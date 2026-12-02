@@ -13,6 +13,7 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
   - in their words (sentence): "Section 3 defines the chain and its attenuation invariant, Section 4 the verification algorithm, and Section 5 two encodings."
   - the page prints, immediately before it: "ts at each hop."
   - also on that page, and passed over: "For every action it lets a relying party answer three questions from the presented token: who authorized the action, through which delegation chain, and with what constraints at each hop."
+  - what is wrong with it, from the closed list: missing_anchor
   - why this one and not that one: It is the draft's own statement of what AIP is for, which reads like a summary of the invariant; quoting it would have described the ambition and skipped the rule the enforcement point has to apply.
   - what that quote does and does not support: supports that the draft contains a chain model with one attenuation invariant and two encodings; it does not show that our seven checks are that invariant, nor that either encoding verifies under our reader.
 - **draft-niyikiza-oauth-attenuating-agent-tokens** — Partial, read 2026-12-03 — <https://datatracker.ietf.org/doc/draft-niyikiza-oauth-attenuating-agent-tokens/> — we lack: a parser for their typed constraint grammar; our argument-subsumption check works on our own JSON schema, not on theirs
@@ -20,6 +21,7 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
   - in their words (sentence): "AATs use typed constraints with structural subsumption, a bound on delegation depth, and holder-bound proof of possession at each invocation."
   - the page prints, immediately before it: "ification time."
   - also on that page, and passed over: "Biscuit expresses policies in a Datalog variant evaluated at verification time."
+  - what is wrong with it, from the closed list: other_system (Biscuit)
   - why this one and not that one: It sits in their related work about another system, so a reader would have taken it as AAT's own design; the sentence we quote states the constructs AAT itself relies on.
   - what that quote does and does not support: supports that AATs define structural subsumption, a depth bound and holder-bound proof at each invocation; it does not show that we parse their constraint grammar - we do not.
 - **draft-asor-wimse-agent-delegation-chain** — Partial, read 2026-12-03 — <https://www.ietf.org/archive/id/draft-asor-wimse-agent-delegation-chain-00.html> — we lack: signature verification: our seven adversarial chains (interop/wimse_vectors.py) decide shape only, and interop/proof_gap.py measures why - 0 of 22 hops in our records carry any proof material, and a chain that widens its scope carries a valid MAC under our own construction
@@ -27,6 +29,7 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
   - in their words (sentence): "OAuth 2.0 Token Exchange (RFC 8693) models two-party delegation and records prior actors in a nested "act" claim, but that claim is informational only and cannot enforce attenuation across a chain of depth two or more."
   - the page prints, immediately before it: "a trusted root."
   - also on that page, and passed over: "This document defines the Agent Delegation Chain: a profile of OAuth 2.0 JWT access tokens (RFC 9068) that carries authority as Rich Authorization Requests (RFC 9396)"
+  - what is wrong with it, from the closed list: no_consequence (attenuation)
   - why this one and not that one: It says what the container is; the row's claim is what an enforcement point must be able to check, so the definition would have described the envelope and not the rule.
   - what that quote does and does not support: supports their own judgement that RFC 8693's act claim cannot enforce attenuation past depth two; it does not show the invariant we compare, nor that we ran their vectors - we have not.
 - **RFC 9396** — Conceptual, read 2026-12-03 — <https://www.rfc-editor.org/rfc/rfc9396> — we lack: a normative-grammar parser for authorization_details; our checks never touch an OAuth message
@@ -34,6 +37,7 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
   - in their words (sentence): "Whether enrichment is allowed and specifics of how it works are necessarily part of the definition of the respective authorization details type."
   - the page prints, immediately before it: "details object."
   - also on that page, and passed over: "In addition to the user authorizing less than what the client requested, there are some use cases where the AS enriches the data in an authorization details object."
+  - what is wrong with it, from the closed list: different_subject (enriches)
   - why this one and not that one: That sentence is about the AS adding data, the opposite direction from narrowing; quote it and this row would look like the RFC discusses narrowing when it discusses enrichment.
   - what that quote does and does not support: supports that what a type permits lives in a definition written elsewhere; it does not describe how authorization_details narrows a request, and our checks never touch an OAuth message.
 - **draft-stone-aivs** — Conceptual, read 2026-12-03 — <https://datatracker.ietf.org/doc/html/draft-stone-aivs> — we lack: a mapping past field names: we compare the field set and have never walked one of their flows end to end
@@ -41,6 +45,7 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
   - in their words (sentence): "AIVS does not include external time attestation (e.g., RFC 3161). Implementations requiring trusted timestamps SHOULD layer RFC 3161 on top."
   - the page prints, immediately before it: "self-reported."
   - also on that page, and passed over: "Implementations requiring key authenticity SHOULD use a separate trust registry or Verifiable Credentials."
+  - what is wrong with it, from the closed list: different_subject (key authenticity)
   - why this one and not that one: It answers a different gap - whose key this is - and picking it would have let the row look covered on authenticity while saying nothing about timestamps.
   - what that quote does and does not support: supports that AIVS leaves external time attestation out and tells implementers to layer it on top; it does not carry the field set we compare, which came from other sections read the same day.
 
@@ -51,6 +56,7 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
   - in their words (sentence): "Scorecard assesses open source projects for security risks through a series of automated checks."
   - the page prints, immediately before it: "nSSF Scorecard?"
   - also on that page, and passed over: "It was created by OSS developers to help improve the health of critical projects that the community depends on."
+  - what is wrong with it, from the closed list: missing_anchor
   - why this one and not that one: It explains who made Scorecard and why, not what a check computes; the row's claim is about a series of automated checks, so origin tells a reader nothing about method.
   - what that quote does and does not support: supports that Scorecard is a series of automated checks over projects; it does not show the weights behind any score, and our checks report pass or fail, never a number someone quotes.
 - **SLSA** — Unsupported, read 2026-12-03 — <https://slsa.dev/> — we lack: provenance for our own build: we cannot say which machine or command produced these files, which is exactly what SLSA would ask us
@@ -58,6 +64,7 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
   - in their words (sentence): "Here’s the documentation behind the framework, with use cases, specific threats (and their prevention), provenance and fully detailed requirements."
   - the page prints, immediately before it: "ion’s security?"
   - also on that page, and passed over: "We’ve put together a walkthrough with the steps you’ll need to take and available tools you can use."
+  - what is wrong with it, from the closed list: missing_anchor
   - why this one and not that one: That is a pointer to a tutorial. Quoting it would have supported 'they publish tools', which is true and useless for the claim that provenance is what SLSA is built on.
   - what that quote does and does not support: supports that the documentation covers threats, provenance and detailed requirements; it does not show that we produce provenance for our own build - we cannot.
 
@@ -68,6 +75,7 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
   - in their words (sentence): "The token also contains the private key corresponding to the last public key, to sign a new block and attenuate the token, or a signature of the last block by the last private key, to seal the token."
   - the page prints, immediately before it: "e previous key."
   - also on that page, and passed over: "Each block contains the serialized Datalog, the next public key, and the signature by the previous key."
+  - what is wrong with it, from the closed list: no_consequence (attenuate)
   - why this one and not that one: It describes the block layout and stops before the consequence; the sentence we quote says attenuation happens by signing a new block, which is the part a verifier would have to act on.
   - what that quote does and does not support: supports that attenuation happens by adding a signed block, so it needs no server; it does not show an implementation we ran - we ran none - and the logic language is read, not exercised.
 - **OpenFGA** — Unsupported, read 2026-12-03 — <https://openfga.dev/docs/concepts> — we lack: any query against a decision engine: we have no runtime component that answers an authorization question
@@ -75,6 +83,7 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
   - in their words (sentence): "Checks reference your authorization model against your relationship tuples for authorization authority."
   - the page prints, immediately before it: "ct and a user ."
   - also on that page, and passed over: "Below are explanations of basic FGA concepts, like type and authorization model , and a playground to test your knowledge."
+  - what is wrong with it, from the closed list: page_chrome
   - why this one and not that one: That is page furniture pointing at explanations - quoting a table of contents - while the sentence we quote states the operation a check performs.
   - what that quote does and does not support: supports that a check reads the model and the relationship tuples; it does not show a decision any of our checks make, since we make none, and no engine has run against this repository.
 - **SPIFFE / SPIRE** — Unsupported, read 2026-12-03 — <https://spiffe.io/> — we lack: a deployment: no SPIRE server has ever run against these checks, so our workload-identity claims are read, not exercised
@@ -82,6 +91,7 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
   - in their words (sentence): "SPIRE (the SPIFFE Runtime Environment) is a toolchain of APIs for establishing trust between software systems across a wide variety of hosting platforms."
   - the page prints, immediately before it: "ation services."
   - also on that page, and passed over: "SPIFFE, the Secure Production Identity Framework For Everyone (SPIFFE) Project defines a framework and set of standards for identifying and securing communications between application services."
+  - what is wrong with it, from the closed list: different_subject (framework)
   - why this one and not that one: It defines the framework; the gap this row records is a deployment, so the framework sentence hides the piece that has to run.
   - what that quote does and does not support: supports that SPIRE is a toolchain of APIs for trust across hosting platforms; it does not show a deployment that has run against our checks, and none has.
 
@@ -92,5 +102,6 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
   - in their words (sentence): "Thus, macaroons can flexibly confine how, by whom, and in what context, authority can be exercised."
   - the page prints, immediately before it: "like SPKI/SDSI."
   - also on that page, and passed over: "Unlike cookies, macaroons support efficient, widely-applicable forms of decentralized delegation, with expressiveness that rivals public-key-based mechanisms like SPKI/SDSI."
+  - what is wrong with it, from the closed list: comparative
   - why this one and not that one: It makes a comparison we cannot test; the sentence we quote states what caveats confine, which is the behaviour our reproduced step actually touches.
   - what that quote does and does not support: supports that caveats confine how, by whom and in what context authority is used; it does not carry the paper's security analysis, and we reproduce the chain mechanism only.
