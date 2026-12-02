@@ -23,8 +23,13 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "outreach")
 
-REQUIRED_STATUS = ["DRAFT", "Submission record"]
+REQUIRED_STATUS = ["Submission record"]
 STATUS_STATES = ("No TIDA document number", "Document number:")
+# A letter is either a draft nobody has received, or a submission with a public record. The second
+# state did not exist until the repository posted its own ask; before that, "submitted" was a word
+# with nothing behind it.
+SUBMITTED = re.compile(r"Status: SUBMITTED (\d{4}-\d{2}-\d{2})")
+ISSUE_URL = re.compile(r"https://github\.com/SynomosAI/open-review-bench/issues/\d+")
 REQUIRED_SECTIONS = ["Proposed source", "Contact", "not claimed"]
 BANNED = [
     (r"world's first|first ever|首创|pioneered by us", "priority claim"),
@@ -47,6 +52,19 @@ def check_text(text):
     for phrase in REQUIRED_STATUS:
         if phrase not in text:
             problems.append("missing status phrase %r" % phrase)
+    m = SUBMITTED.search(text)
+    if m:
+        import datetime
+        try:
+            datetime.date.fromisoformat(m.group(1))
+        except ValueError:
+            problems.append("status says SUBMITTED but the date after it is not a date")
+        if not ISSUE_URL.search(text):
+            problems.append("status says SUBMITTED but names no issue in this repository")
+    elif "Status: DRAFT" not in text:
+        problems.append("status is neither 'Status: DRAFT' nor 'Status: SUBMITTED <date>'")
+    elif not any(p in text for p in ("Not submitted", "No TIDA document number")):
+        problems.append("status says DRAFT but the submission record names no record at all")
     if not any(s in text for s in STATUS_STATES):
         problems.append("submission record says neither 'No TIDA document number' nor 'Document number:'")
     if "Document number:" in text:
@@ -109,9 +127,19 @@ def selftest():
         bad.append("a command naming a missing script was accepted")
     if not any("missing status phrase" in p for p in check_text("no status here")):
         bad.append("a draft with no status block was accepted")
+    sub = good.replace("**Status: DRAFT.**", "**Status: SUBMITTED 2026-12-02**")
+    if not any("names no issue" in p for p in check_text(sub)):
+        bad.append("a SUBMITTED letter naming no issue was accepted")
+    sub_ok = sub.replace("| Submission record |",
+                         "| Submission record | https://github.com/SynomosAI/open-review-bench/issues/12 |")
+    if check_text(sub_ok):
+        bad.append("a SUBMITTED letter with a real issue link was rejected: %s" % check_text(sub_ok))
+    sub_bad_date = sub_ok.replace("2026-12-02", "2026-12-2")
+    if not check_text(sub_bad_date):
+        bad.append("a SUBMITTED letter with an unpadded date was accepted")
     for m in bad:
         print("FAIL " + m)
-    print("6 checks %s" % ("passed" if not bad else "failed"))
+    print("9 checks %s" % ("passed" if not bad else "failed"))
     return 0 if not bad else 1
 
 
