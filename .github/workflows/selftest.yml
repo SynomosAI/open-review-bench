@@ -76,6 +76,9 @@ jobs:
       - name: eleven dependencies, and a risk note that cannot be blank
         run: python3 risk/single_points.py --selftest && python3 risk/single_points.py --check
 
+      - name: exit test, four answers and three refusals
+        run: python3 exit/exit_test.py --selftest && python3 exit/exit_test.py --check
+
       - name: three tasks, verdicts held to evidence
         run: python3 drift/drift.py --selftest && python3 drift/drift.py --check
 
