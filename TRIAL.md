@@ -810,3 +810,25 @@ Biscuit's Datalog policy language, and nothing about any implementation - it rep
 wrote, in the shape the paper describes.
 
 The macaroons row in `competitors/rows.json` now says exactly that, and the page is rendered from it.
+
+## day 42 - the seven vectors do not exist, and that is the finding
+
+Yesterday's next step was "make WIMSE Appendix B's seven vectors executable". Reading the appendix
+first turned that into a correction: **Appendix B carries no vectors**. It says a permissively licensed
+reference implementation (`attenu-guard`) and a set of test vectors "accompany this draft", and it
+names the seven categories those vectors cover - widened scope, exceeded ceiling, spliced parent,
+exceeded depth, non-monotonic expiry, revoked entry, replayed token. That is a list of failure modes,
+not a fixture file, and our table had been claiming "seven worked vectors in Appendix B" since day 2.
+
+So `interop/wimse_vectors.py` builds one adversarial chain per named category in the draft's field
+names and requires our shape rules to reject each one *for that reason*, with the baseline chain
+required to pass - because rejections that also reject the good chain prove nothing. Eight checks.
+Signatures are not verified anywhere: an unsigned chain and a forged one look identical to us, and that
+sentence is printed on every run.
+
+Two bugs on the first run, both mine: the "widened scope" case was actually a narrowed scope (so it
+passed), and the replay rule compared a nonce against a list it had already filtered. Both were
+rewritten until each case failed for its own named reason.
+
+The row in `competitors/rows.json` now says what the appendix says, and that we have never fetched
+`attenu-guard`'s own vectors - the ones a real interop run would use.
