@@ -37,5 +37,5 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
 
 ## Adjacent: research lineage, where the ideas came from
 
-- **Macaroons** — Conceptual, read 2026-12-03 — <https://www.ndss-symposium.org/ndss2014/macaroons-cookies-contextual-caveats-decentralized-authorization-cloud/> — we lack: a single reproduced proof step from the paper; we cite the construction and never check a MAC
+- **Macaroons** — Conceptual, read 2026-12-03 — <https://www.ndss-symposium.org/ndss2014/macaroons-cookies-contextual-caveats-decentralized-authorization-cloud/> — we lack: the paper's security analysis: the chain mechanism is now reproduced mechanically (interop/macaroon_step.py, 7 checks), but not one proof step of their analysis, and nothing runs against an implementation
   - what they specify: credentials with nested chained MACs; any holder attenuates by appending a caveat; the service checks every caveat when it is used
