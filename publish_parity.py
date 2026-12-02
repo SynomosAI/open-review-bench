@@ -34,10 +34,12 @@ What it deliberately cannot do
 
 from __future__ import annotations
 
+import fnmatch
 import hashlib
 import json
 import os
 import sys
+import time
 import urllib.request
 from pathlib import Path
 
@@ -81,6 +83,8 @@ def ignored_prefixes(root: Path) -> list[str]:
 
 
 def is_ignored(rel: str, prefixes: list[str]) -> bool:
+    if "__pycache__/" in rel or rel.startswith("__pycache__/"):
+        return True
     for p in LOCAL_ONLY_ALWAYS:
         if rel == p.rstrip("/") or rel.startswith(p if p.endswith("/") else p + "/"):
             return True
@@ -134,8 +138,15 @@ def freeze(root: Path, token: str, out: Path) -> dict:
             "User-Agent": "orb-publish-parity",
             "Accept": "application/vnd.github.raw",
         })
-        with urllib.request.urlopen(req, timeout=60) as r:
-            entries[b["path"]] = blob_sha(r.read())
+        for attempt in range(4):
+            try:
+                with urllib.request.urlopen(req, timeout=60) as r:
+                    entries[b["path"]] = blob_sha(r.read())
+                break
+            except Exception:
+                if attempt == 3:
+                    raise
+                time.sleep(2 * (attempt + 1))
     inv = {
         "note": ("one sha256-shaped fingerprint per published file, taken from "
                  "GitHub's own blobs at the commit below, with CRLF normalised to "
@@ -159,13 +170,18 @@ EXEMPT = (
     "docs/zh-coverage.md", "docs/zh-drift.md", "docs/outward.md",
     "outward/surfaces.json", "outward/last-probe.json",
     "publish/inventory.json",  # cannot describe its own bytes
+    "publish_parity.py",       # cannot verify the bytes it is made of
     "uc30/uc30_report.json",   # written by the uc30 check on every run
+    "import/report_*.md",      # written by the import planner on every run
+    "**/__pycache__/*",        # interpreter cache, already gitignored
 )
 
 
 def compare(local: dict[str, str], inv: dict) -> dict:
     remote = inv["entries"]
-    keep = lambda d: {k: v for k, v in d.items() if k not in EXEMPT}
+    def keep(d):
+        return {k: v for k, v in d.items()
+                if not any(fnmatch.fnmatch(k, pat) for pat in EXEMPT)}
     local, remote = keep(local), keep(remote)
     unpublished = sorted(set(local) - set(remote))
     missing = sorted(set(remote) - set(local))
