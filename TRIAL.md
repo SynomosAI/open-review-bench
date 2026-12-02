@@ -320,3 +320,37 @@ Numbers unchanged from day 24: 63 pages, 50 urls, 53 commands, 48 scripts, 22/22
 Still not true: no submission, no reply, no external receipt; and this probe still judges nobody's
 specification - it only reports what our own reader does with two of their objects, one of which it
 gets wrong.
+
+## day 26 - the row I had called unreachable
+
+Yesterday it was `unreachable`: the W3C community group's launch message pointed at
+`github.com/bkauto3/Conduit/blob/main/spec/AIVS.md`, and that returned link dead. Two fetches today
+(master branch, then the repository page, which robots.txt forbids automated access to) failed the
+same way. The specification is not missing, though: it is an individual Internet-Draft,
+`draft-stone-aivs-01`, on datatracker, and reading it took one request.
+
+So the `unreachable` was our reading failure, and `docs/orgs.md` now says so. What replaced it is a
+comparison that folds into arithmetic:
+
+- their audit row is seven named fields hashed as canonical-JSON sha256 with `prev_hash` inside the
+  hashed input; our ledger row supplies three of the seven by name (`kind`, `at`, `prev`) and has no
+  `row_id`, `session_id`, `tool_name` or `cost_cents` at all. Same primitive, different field lists,
+  not interchangeable, and the probe refuses to convert rather than invent a session id.
+- their AIVS-Micro is six fields and its `signature` may literally be `unsigned`; our eight-field
+  receipt overlaps it in nothing, because our schema has no signature field to leave empty. Their
+  unsigned case is the only case we could ever occupy.
+- their section 9.2 lists truthfulness, origin integrity, timeliness, key authenticity and
+  non-repudiation as what the format does not prove. We did not have to be told that; it is our E0-E4
+  distinction, arrived at from the other side.
+
+`interop/aivs_probe.py`, 10 self-tests, CI step 41, `interop/samples/aivs-spec-fields.json` carrying
+the section numbers it was transcribed from. My first self-test run asserted two supplied fields and
+five absent; the probe said three and four, and the assertion was corrected to match the arithmetic
+rather than the probe being bent to match the assertion.
+
+Numbers: 63 pages, 51 urls (the CG link went in, one came out), 53 commands; scripts 49, 39 out of
+scope with reasons, 8 governed; 22/22 stations, 0 broken, 16 facts agree, 36 of 36 CI commands
+portable.
+
+Still not true: no submission, no reply, no external receipt, ledger still 0 bytes; and this is still
+not conformance - we have no AIVS verifier, we only typed their field lists and compared sets.
