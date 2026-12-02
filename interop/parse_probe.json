@@ -72,5 +72,35 @@
   ],
   "deepest_constraint_nesting": 3
  },
- "verdict": "readable at tool-set level, not at argument level"
+ "verdict": "readable at tool-set level, not at argument level",
+ "aip": {
+  "sample": "aip-wildcard-chain.json",
+  "links": 2,
+  "what_this_is_not": [
+   "a signature check",
+   "a verdict on their V4 walk",
+   "a claim that our dialect is a subset of theirs"
+  ],
+  "loader": {
+   "accepted": false,
+   "why": "a hop has no id"
+  },
+  "with_only_our_required_fields_added": {
+   "findings": [
+    "scope_widens",
+    "authority_not_resolvable"
+   ],
+   "which_aip_would_also_report": [],
+   "false_positive": "scope_widens",
+   "explanation": "L0 permits 'tool:*' and L1 declares 'tool:search'. Their section 3.4 says an ancestor wildcard permits a narrower literal, so this hop narrows. Our comparison is literal set membership with no wildcard rule, so it reports the hop as widening: a false finding produced by our reader, on a chain their rules call correct.",
+   "our_dialect_artifacts": [
+    "authority_not_resolvable: our finding wants a hop id to resolve to; AIP establishes order by signature chaining and by issuer(Li) == delegate(L(i-1)), and we did not add a hop reference, so this finding is ours, not theirs"
+   ]
+  },
+  "budget": {
+   "theirs": "budget_ceiling is an integer number of cents; the currency is agreed out of band",
+   "ours": "a budget must carry a currency string, checked before anything else",
+   "consequence": "the pair cannot be compared without inventing a currency, so no ceiling comparison is reported rather than a guessed one"
+  }
+ }
 }
