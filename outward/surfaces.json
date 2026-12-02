@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 63,
+  "count": 64,
   "items": [
    "COMPETITORS.md",
    "COMPETITORS.zh-CN.md",
@@ -43,6 +43,7 @@
    "docs/pins.zh-CN.md",
    "docs/plain-words.md",
    "docs/reply-playbook.md",
+   "docs/runbook-proof-gap.md",
    "docs/seats.md",
    "docs/security.md",
    "docs/signing.md",
@@ -264,7 +265,7 @@
   }
  },
  "commands": {
-  "count": 54,
+  "count": 55,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -391,6 +392,9 @@
    ],
    "interop/parse_probe.py": [
     "docs/orgs.md"
+   ],
+   "interop/proof_gap.py --check": [
+    "docs/runbook-proof-gap.md"
    ],
    "linkcheck.py": [
     "outreach/review-request.md",
