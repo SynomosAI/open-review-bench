@@ -79,11 +79,11 @@
    "task": "competitors page",
    "outcome": "O4",
    "deliverable": "COMPETITORS.md",
-   "sha256": "c18ce8b6821644b08c49458f5068e586091ce829c3ea6034452f0469cdd3b18a",
+   "sha256": "24cc82ae900920ed1045e8b5800d43db01c4e45174a267b8117d5ebe23dd0a7b",
    "command": "python linkcheck.py",
    "verdict": "UNVERIFIED",
    "reviewed_on": "2026-12-03",
-   "review_scope": "eleven rows; three of them now quote a sentence that uses the capability their gap names, so the page's mention count reads 4 of 11",
+   "review_scope": "eleven rows; the counted reason beside the three abstentions no longer counts site menus as sentences",
    "verification_method": "own run, single operator",
    "history": [
     {
@@ -149,6 +149,22 @@
     {
      "on": "2026-12-03",
      "why": "aat, wimse_chain and aivs re-quoted; mentions 1 of 11 -> 4 of 11"
+    },
+    {
+     "on": "2026-12-03",
+     "why": "scorecard, spire, biscuit re-quoted; mentions 4 of 11 -> 7 of 11"
+    },
+    {
+     "on": "2026-12-03",
+     "why": "aip re-quoted; mentions 7 of 11 -> 8 of 11; rfc9396, openfga and macaroons stopped at 0 occurrences for other reasons"
+    },
+    {
+     "on": "2026-12-03",
+     "why": "abstention on three rows is now backed by a counted fact (0 words, or 0 quotable sentences), not by my word"
+    },
+    {
+     "on": "2026-12-03",
+     "why": "the counter's second false positive (a 2061-character menu dump) was found and excluded; aivs 21->17, spire 103->100"
     }
    ]
   },
@@ -376,7 +392,7 @@
    "task": "the four-layer table",
    "outcome": "O5",
    "deliverable": "competitors/check.py",
-   "sha256": "e81931b9dab0cd8a911ceabf27e07bc5521aa075348e8c45567f0c712a961f90",
+   "sha256": "260d232e3c6119508d5acdcb036303249f9f4604175fc0ac091656700cc03a9d",
    "command": "python competitors/check.py --selftest",
    "verdict": "UNVERIFIED",
    "reviewed_on": "2026-12-03",
@@ -438,6 +454,22 @@
     {
      "on": "2026-12-03",
      "why": "the same checks now run over the re-quoted rows; nothing was relaxed"
+    },
+    {
+     "on": "2026-12-03",
+     "why": "same checks, three more rows; one candidate sentence was rejected by the sentence-start rule and replaced on the same page"
+    },
+    {
+     "on": "2026-12-03",
+     "why": "no rule changed; a 356-character quote with bracketed references was accepted verbatim by the same checks"
+    },
+    {
+     "on": "2026-12-03",
+     "why": "probe now counts the gap word and the quotable sentences per page; the checker reddens an abstention the page did not force"
+    },
+    {
+     "on": "2026-12-03",
+     "why": "a candidate sentence with three or more site-chrome words is not an offer; selftest 37 -> 39"
     }
    ]
   },

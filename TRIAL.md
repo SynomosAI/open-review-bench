@@ -1252,3 +1252,129 @@ What is still true and worth printing: seven rows still quote a sentence that ne
 their gap is about, and "mentions the word" is still not "is about the same thing". AAT's sentence
 mentions a parser without showing the subsumption relation; WIMSE's mentions a verifier without the
 narrowing algorithm; AIVS's mentions a field without the mapping we admit lacking.
+
+## day 59 (continued 2) - seven of eleven
+
+Scorecard now quotes "The risk level adds a weighting to the score, and this weighting is compiled into a
+single, aggregate score", the sentence that says a weight exists. Passed over: the general statement of
+what the checks do.
+
+SPIRE moves to its server-configuration page and quotes "SPIRE supports configuring federation
+relationships in the SPIRE Server configuration file (static relationships) and through the Trust Domain
+API (dynamic relationships)." The first sentence I tried, "SPIRE Server can be configured to federate
+...", failed the sentence-start rule - the page prints it after a section heading ("federation
+configuration"), not after a stop - so it was dropped for the one on the same page that does open after
+a stop. That is the rule doing its work on my own choice, not on someone else's.
+
+Biscuit quotes "Since a Biscuit implementation at version N can receive a valid token generated at
+version N-1, new implementations must be able to recognize older formats." Passed over: the refusal rule
+for a newer block format.
+
+Mentions: 4 of 11 -> 7 of 11. Four rows remain: AIP (execution), RFC 9396 (parser), OpenFGA (runtime),
+Macaroons (analysis). For OpenFGA the page's "runtime" appears only in navigation ("Runtime Issues"), and
+I am not going to pass a menu item off as a sentence; for Macaroons the paper page's "analysis" appears in
+section headings. Those two may need a different page rather than a different sentence.
+
+Still not supportable: a word in a sentence is not the same as the sentence being about the thing. SPIRE's
+sentence names the configuration file, not a running server; Scorecard's names a weighting, not its
+values.
+
+## day 59 (continued 3) - eight of eleven, and why three stop here
+
+AIP now quotes the narrowing sentence: "In the flows of AIMS Sections 10.4 through 10.6, narrowing is done
+by an authorization server or a transaction token service, which evaluates its policy and issues a new
+token, through token exchange [RFC8693], transaction tokens [I-D.ietf-oauth-transaction-tokens], or
+identity and authorization chaining across domains [I-D.ietf-oauth-identity-chaining]." Three hundred and
+fifty-six characters with bracketed references, accepted verbatim and after the stop that closes "Division
+of labor." Passed over: their own note that AIP has no way to require execution-time evidence of human
+approval.
+
+Mentions: 7 of 11 -> 8 of 11. Three rows stop, and I checked the reason by counting the word on the page
+rather than guessing:
+
+- RFC 9396: "parser" occurs 0 times on the RFC page. Nothing to point at.
+- Macaroons: "analysis" occurs 0 times on the NDSS symposium page. The paper page is a listing, not the
+  paper.
+- OpenFGA: "runtime" occurs 39 times, and every prose occurrence is the viewer's own JavaScript
+  (setRuntime, runtime.selectLanguages) or the navigation item "Runtime Issues". The one sentence that
+  reads as prose sits inside a code block with JSX markers around it, so it is not a sentence anyone could
+  quote.
+
+So the count is 8 of 11 and will stay there until the cited pages change or a different page is cited:
+RFC 9396 would need a page that says "parser", Macaroons a page carrying the paper's text, OpenFGA a docs
+page where "runtime" appears in a paragraph rather than in the viewer script.
+
+Still not supportable: AIP's sentence names who narrows, not their §3.4 wildcard semantics being executed;
+a word on the page is still not the claim.
+
+## day 59 (continued 4) - the abstention becomes a measurement, and it caught my own counter first
+
+The last entry ended with three rows that could not quote a sentence naming their gap. "Could not" is the
+kind of sentence this repository is supposed to distrust, so it is now a number.
+
+`--probe` counts two things per cited page: how many times the row's gap word appears at all, and how many
+whole sentences on that page both contain it and open after a stop. The page prints both. And the checker
+now reddens any row whose quote does not name its gap when the page actually offers such sentences:
+
+- RFC 9396: 0 occurrences of "parser", 0 quotable sentences.
+- Macaroons: 0 occurrences of "analysis", 0 quotable sentences.
+- OpenFGA: 39 occurrences of "runtime", 0 quotable sentences.
+- (For contrast, SPIRE's page names "server" 374 times in 103 quotable sentences, and its quote names it.)
+
+The first version of that counter said OpenFGA offered 6 quotable sentences, and the rule immediately
+reddened the row. They were the viewer's own JavaScript: `setRuntime`, `runtime.selectLanguages`, wrapped in
+backticks and braces - sentences by punctuation, code by content. So the counter gained one rule: a sentence
+containing code syntax is not an offer. With that, OpenFGA reads 0 again, and the check passes for the
+reason it should pass, not because I removed the rule.
+
+What this cannot do: it still counts a word, not a claim. And the three pages are cited for what they are -
+an RFC, a symposium listing, a docs site - so "0 quotable sentences" is a fact about those pages, not about
+the works behind them. A page carrying the Macaroons paper text, or an RFC 9396 implementation guide that
+says "parser", would move the count; none has been found yet.
+
+## day 59 (continued 5) - the counter was counting menus
+
+The instrument from the last entry had a second false positive, and the search for pages is what exposed
+it. I went looking for an OpenFGA docs page where "runtime" appears in prose, found
+`setup-openfga/overview` reporting one quotable sentence, and printed it: it was 2061 characters of the site
+menu - "Navigation Setup OpenFGA Docs Concepts Configuration Options Install SDK Client Playground
+Reporting Adopters Blog Pricing ...". It passed every structural test because punctuation, not content, was
+all the test looked at.
+
+So the counter gained one more rule: a candidate carrying three or more site-chrome words is not an offer.
+That is the same shape of mistake as the JavaScript, caught the same way - by reading what the number
+counted. Selftest 37 -> 39. Side effect, printed rather than hidden: AIVS 21 -> 17 quotable sentences, SPIRE
+103 -> 100.
+
+Where the three rows stand after this round's page hunt, all with counts measured this evening:
+
+- RFC 9396, "parser": 0 on the RFC's HTML rendering, 0 on its plain-text rendering, 0 on Authlete's RAR
+  guide, and two Curity pages that answer 404. The word does not appear on the pages I can reach.
+- OpenFGA, "runtime": the only pages with prose occurrences are the docs pages whose "runtime" lives in the
+  viewer script or the menu; `cli` and `best-practices` report 3 occurrences each and 0 quotable
+  sentences.
+- Macaroons, "analysis": the paper exists as PDF on three hosts (NDSS, Stanford theory, Chalmers). Our
+  checker reads HTML; on a PDF its text extraction is noise, so citing one would make `quote_found` a
+  fiction. That is a limit of our instrument, not of the paper.
+
+So the count stays 8 of 11, and now for a reason that is printed three times rather than argued once.
+
+## day 59 (continued 6) - CI tested a tree it was not labelled with
+
+Tonight's third unexplained red sent me to the workflow itself, and the defect was ours, not the
+dispatcher's. CI began with `git clone --depth 1 ... .`, which clones the **default branch head**. It never
+checked out the commit the run is labelled with. On a push those coincide, which is why fifty-two green
+runs said nothing about it. On anything else - a dispatch to an older ref, a pull request - the run wears
+one commit's name and tests another tree's contents.
+
+The fix, in one step, without any action: fetch `$GITHUB_SHA` at depth one, detach onto `FETCH_HEAD`, read
+`refs/heads/main` from the remote, and print which case you are in - "this run tests the head of main (<sha>)"
+or a warning naming both commits when they differ. The label and the tree can no longer disagree silently.
+
+I also shipped a guard against removing that step: `exit/exit_test.py` now reddens when the workflow has no
+`git checkout --detach FETCH_HEAD` on `"$GITHUB_SHA"`, with a selftest line of its own.
+
+What this does not fix, and should be said plainly: a `workflow_dispatch` pointed at an *older* ref runs the
+workflow file that old commit carries, so its steps and its expectations are that commit's. Our side cannot
+change what an old tree says about itself. What we can do - and now do - is make every run we control
+report the commit it actually read, and refuse to run a workflow that stops doing that.

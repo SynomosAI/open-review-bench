@@ -10,14 +10,14 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
 
 - **draft-prakash-aip** — Partial, read 2026-12-03 — <https://datatracker.ietf.org/doc/draft-prakash-aip/> — we lack: an execution of their §3.4 wildcard semantics against a running implementation; we read the draft and re-implement its rules in our own files
   - what they specify: a normative attenuation walk: at each hop, tools, budget, domains and time may only narrow, with a bound on depth and named failures
-  - in their words (sentence): "Section 3 defines the chain and its attenuation invariant, Section 4 the verification algorithm, and Section 5 two encodings."
-  - the page prints, immediately before it: "ts at each hop."
-  - also on that page, and passed over: "For every action it lets a relying party answer three questions from the presented token: who authorized the action, through which delegation chain, and with what constraints at each hop."
-  - what is wrong with it, from the closed list: missing_anchor
-  - why this one and not that one: It is the draft's own statement of what AIP is for, which reads like a summary of the invariant; quoting it would have described the ambition and skipped the rule the enforcement point has to apply.
-  - what that quote does and does not support: supports that the draft contains a chain model with one attenuation invariant and two encodings; it does not show that our seven checks are that invariant, nor that either encoding verifies under our reader.
+  - in their words (sentence): "In the flows of AIMS Sections 10.4 through 10.6, narrowing is done by an authorization server or a transaction token service, which evaluates its policy and issues a new token, through token exchange [RFC8693], transaction tokens [I-D.ietf-oauth-transaction-tokens], or identity and authorization chaining across domains [I-D.ietf-oauth-identity-chaining]."
+  - the page prints, immediately before it: "ision of labor."
+  - also on that page, and passed over: "AIP has no way to mark a class of actions as requiring execution-time evidence of a human approval, nor to carry or verify such evidence."
+  - what is wrong with it, from the closed list: different_subject (approval)
+  - why this one and not that one: The chosen sentence says who performs narrowing and through which token mechanisms, which is the attenuation half we would run; the passed-over sentence is their own note on human approval evidence instead.
+  - what that quote does and does not support: It supports that narrowing happens at an authorization server or token service in the flows they name; it does not show their chain invariant being executed, nor any run of theirs by us.
   - what it cannot be used to support, from the closed list: no_execution
-  - the phrase in that quote which speaks to the gap: "Section 5 two encodings" - and the quote itself does not mention that capability
+  - the phrase in that quote which speaks to the gap: "narrowing is done by an authorization server" - and the quote itself does mention that capability
 - **draft-niyikiza-oauth-attenuating-agent-tokens** — Partial, read 2026-12-03 — <https://datatracker.ietf.org/doc/draft-niyikiza-oauth-attenuating-agent-tokens/> — we lack: a parser for their typed constraint grammar; our argument-subsumption check works on our own JSON schema, not on theirs
   - what they specify: a typed constraint vocabulary with a normative subsumption relation, so monotonicity is checkable structurally without calling a service
   - in their words (sentence): "A parser or protocol binding MUST preserve the exact mathematical value until this check is complete; once an input has been reduced to a double, lost precision cannot be recovered."
@@ -48,6 +48,7 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
   - what that quote does and does not support: supports that what a type permits lives in a definition written elsewhere; it does not describe how authorization_details narrows a request, and our checks never touch an OAuth message.
   - what it cannot be used to support, from the closed list: no_parser
   - the phrase in that quote which speaks to the gap: "definition of the respective authorization details type" - and the quote itself does not mention that capability
+    the page names it 0 time(s), in 0 whole sentence(s) that open after a stop - measured, not argued (probe)
 - **draft-stone-aivs** — Conceptual, read 2026-12-03 — <https://datatracker.ietf.org/doc/html/draft-stone-aivs> — we lack: a mapping past field names: we compare the field set and have never walked one of their flows end to end
   - what they specify: an audit/attestation vocabulary with issuer, subject and relying-party roles, and a registry of identifiers
   - in their words (sentence): "Implementations MUST check the aivs_version field in manifest.json to determine which serialization to apply during verification."
@@ -63,14 +64,14 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
 
 - **OpenSSF Scorecard** — Unsupported, read 2026-12-03 — <https://scorecard.dev/> — we lack: a score with published weights and any adopter displaying it; our checks report pass/fail, never a number someone else quotes
   - what they specify: a set of automated repository-hygiene checks with published weights, rolled into one number projects display
-  - in their words (sentence): "Scorecard assesses open source projects for security risks through a series of automated checks."
-  - the page prints, immediately before it: "nSSF Scorecard?"
-  - also on that page, and passed over: "It was created by OSS developers to help improve the health of critical projects that the community depends on."
-  - what is wrong with it, from the closed list: missing_anchor
-  - why this one and not that one: It explains who made Scorecard and why, not what a check computes; the row's claim is about a series of automated checks, so origin tells a reader nothing about method.
-  - what that quote does and does not support: supports that Scorecard is a series of automated checks over projects; it does not show the weights behind any score, and our checks report pass or fail, never a number someone quotes.
+  - in their words (sentence): "The risk level adds a weighting to the score, and this weighting is compiled into a single, aggregate score ."
+  - the page prints, immediately before it: "a risk level ."
+  - also on that page, and passed over: "Scorecard assesses open source projects for security risks through a series of automated checks."
+  - what is wrong with it, from the closed list: different_subject (checks)
+  - why this one and not that one: The chosen sentence says the risk level carries a weight that is compiled into the aggregate score, which is the weighting we would need published; the passed-over sentence is the general statement of what the checks do.
+  - what that quote does and does not support: It supports that a weighting exists and is folded into one aggregate score; it does not publish the weight values, nor let us recompute a score from our own inputs.
   - what it cannot be used to support, from the closed list: no_weights
-  - the phrase in that quote which speaks to the gap: "series of automated checks" - and the quote itself does not mention that capability
+  - the phrase in that quote which speaks to the gap: "a weighting to the score" - and the quote itself does mention that capability
 - **SLSA** — Unsupported, read 2026-12-03 — <https://slsa.dev/> — we lack: provenance for our own build: we cannot say which machine or command produced these files, which is exactly what SLSA would ask us
   - what they specify: build levels tied to provenance attestations, so a consumer can check what produced an artifact rather than trusting the producer
   - in their words (sentence): "Here’s the documentation behind the framework, with use cases, specific threats (and their prevention), provenance and fully detailed requirements."
@@ -86,14 +87,14 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
 
 - **Eclipse Biscuit** — Conceptual, read 2026-12-03 — <https://doc.biscuitsec.org/reference/specifications> — we lack: a running implementation to test against: every check in this repository reads files, none calls a verifier
   - what they specify: decentralized verification with public keys and offline attenuation; policy enforced with a logic language
-  - in their words (sentence): "The token also contains the private key corresponding to the last public key, to sign a new block and attenuate the token, or a signature of the last block by the last private key, to seal the token."
-  - the page prints, immediately before it: "e previous key."
-  - also on that page, and passed over: "Each block contains the serialized Datalog, the next public key, and the signature by the previous key."
-  - what is wrong with it, from the closed list: no_consequence (attenuate)
-  - why this one and not that one: It describes the block layout and stops before the consequence; the sentence we quote says attenuation happens by signing a new block, which is the part a verifier would have to act on.
-  - what that quote does and does not support: supports that attenuation happens by adding a signed block, so it needs no server; it does not show an implementation we ran - we ran none - and the logic language is read, not exercised.
+  - in their words (sentence): "Since a Biscuit implementation at version N can receive a valid token generated at version N-1, new implementations must be able to recognize older formats."
+  - the page prints, immediately before it: "was generated."
+  - also on that page, and passed over: "An implementation must refuse a token containing blocks with a newer format than the range they know."
+  - what is wrong with it, from the closed list: different_subject (blocks)
+  - why this one and not that one: The chosen sentence gives the compatibility rule an implementation owes between two versions; the passed-over sentence is the refusal rule for a block format instead.
+  - what that quote does and does not support: It supports that version compatibility is a rule implementations must meet, which is one thing we could test; it does not show the signature chain itself, nor any implementation of it running in our repository.
   - what it cannot be used to support, from the closed list: no_implementation
-  - the phrase in that quote which speaks to the gap: "sign a new block and attenuate the token" - and the quote itself does not mention that capability
+  - the phrase in that quote which speaks to the gap: "Biscuit implementation at version N" - and the quote itself does mention that capability
 - **OpenFGA** — Unsupported, read 2026-12-03 — <https://openfga.dev/docs/concepts> — we lack: any query against a decision engine: we have no runtime component that answers an authorization question
   - what they specify: relation-based fine-grained authorization: a model in a DSL plus relationship tuples, answered at runtime
   - in their words (sentence): "Checks reference your authorization model against your relationship tuples for authorization authority."
@@ -104,16 +105,17 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
   - what that quote does and does not support: supports that a check reads the model and the relationship tuples; it does not show a decision any of our checks make, since we make none, and no engine has run against this repository.
   - what it cannot be used to support, from the closed list: no_runtime
   - the phrase in that quote which speaks to the gap: "your relationship tuples" - and the quote itself does not mention that capability
-- **SPIFFE / SPIRE** — Unsupported, read 2026-12-03 — <https://spiffe.io/> — we lack: a deployment: no SPIRE server has ever run against these checks, so our workload-identity claims are read, not exercised
+    the page names it 39 time(s), in 0 whole sentence(s) that open after a stop - measured, not argued (probe)
+- **SPIFFE / SPIRE** — Unsupported, read 2026-12-03 — <https://spiffe.io/docs/latest/deploying/spire_server/> — we lack: a deployment: no SPIRE server has ever run against these checks, so our workload-identity claims are read, not exercised
   - what they specify: workload identity issued at runtime, with short-lived credentials and a registry of workloads
-  - in their words (sentence): "SPIRE (the SPIFFE Runtime Environment) is a toolchain of APIs for establishing trust between software systems across a wide variety of hosting platforms."
-  - the page prints, immediately before it: "ation services."
-  - also on that page, and passed over: "SPIFFE, the Secure Production Identity Framework For Everyone (SPIFFE) Project defines a framework and set of standards for identifying and securing communications between application services."
-  - what is wrong with it, from the closed list: different_subject (framework)
-  - why this one and not that one: It defines the framework; the gap this row records is a deployment, so the framework sentence hides the piece that has to run.
-  - what that quote does and does not support: supports that SPIRE is a toolchain of APIs for trust across hosting platforms; it does not show a deployment that has run against our checks, and none has.
+  - in their words (sentence): "SPIRE supports configuring federation relationships in the SPIRE Server configuration file (static relationships) and through the Trust Domain API (dynamic relationships)."
+  - the page prints, immediately before it: "trust domains."
+  - also on that page, and passed over: "The server will not generate JWT keys, sign JWT-SVIDs, or implement JWT-related API calls."
+  - what is wrong with it, from the closed list: different_subject (JWT)
+  - why this one and not that one: The chosen sentence says where federation is configured, which is the part of their trust story our records never stand up; the passed-over sentence is about which key types one server setting leaves off.
+  - what that quote does and does not support: It supports that federation relationships live in the server's configuration file and in a Trust Domain API; it does not show a server ever started by us, nor any bundle exchange we have watched.
   - what it cannot be used to support, from the closed list: no_deployment
-  - the phrase in that quote which speaks to the gap: "toolchain of APIs for establishing trust" - and the quote itself does not mention that capability
+  - the phrase in that quote which speaks to the gap: "SPIRE Server configuration file" - and the quote itself does mention that capability
 
 ## Adjacent: research lineage, where the ideas came from
 
@@ -127,3 +129,4 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
   - what that quote does and does not support: supports that caveats confine how, by whom and in what context authority is used; it does not carry the paper's security analysis, and we reproduce the chain mechanism only.
   - what it cannot be used to support, from the closed list: no_analysis
   - the phrase in that quote which speaks to the gap: "macaroons can flexibly confine" - and the quote itself does not mention that capability
+    the page names it 0 time(s), in 0 whole sentence(s) that open after a stop - measured, not argued (probe)

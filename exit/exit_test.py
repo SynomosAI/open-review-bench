@@ -159,6 +159,13 @@ def problems(rep):
                    % rep["measured"]["credential_free"]["secret_like_files"])
     if not rep["measured"]["re_licensable"]["licence_files"]:
         out.append("no LICENSE, so a fork has no terms to fork under")
+    try:
+        wp = open(WORKFLOW, encoding="utf-8").read()
+    except OSError:
+        wp = ""
+    if "git checkout --detach FETCH_HEAD" not in wp or '"$GITHUB_SHA"' not in wp:
+        out.append("CI never detaches onto the commit it names, so a run labelled with a commit may have "
+                   "tested another tree")
     return out
 
 
@@ -207,6 +214,8 @@ def selftest():
     leaked = json.loads(json.dumps(rep))
     leaked["measured"]["credential_free"]["secret_like_files"] = ["x.md"]
     checks["a_leaked_secret_fails"] = bool(problems(leaked))
+    checks["ci_detaches_onto_the_commit_it_names"] = not any(
+        "never detaches" in b for b in problems(rep))
     good = all(checks.values())
     print(json.dumps({"ok": good, "checks": checks}, ensure_ascii=False, indent=2))
     return 0 if good else 1

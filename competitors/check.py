@@ -301,6 +301,14 @@ def problems(doc=None):
                     out.append("%s: its gap phrase is the whole quote, so nothing is pointed at" % who)
                 elif not inside_words(q, link):
                     out.append("%s: its gap phrase starts or ends mid-word inside the quote" % who)
+                if not quote_mentions_gap(r):
+                    if r.get("gap_word_count") is None or r.get("gap_quotable_count") is None:
+                        out.append("%s: its quote does not name its gap, and the page was never counted, "
+                                   "so the abstention is unmeasured (run --probe)" % who)
+                    elif r["gap_word_count"] > 0 and r["gap_quotable_count"] > 0:
+                        out.append("%s: its quote does not name its gap, yet the page offers %d whole "
+                                   "sentence(s) that do - the abstention is not a page limit"
+                                   % (who, r["gap_quotable_count"]))
         sup = str(r.get("quote_supports") or "").strip()
         if not sup:
             out.append("%s: does not say which half of the row its quote supports, so the quote is "
@@ -365,6 +373,39 @@ def _sentence_start(body, at):
     return i < 0 or body[i] in ".?!\u00b6"
 
 
+CODE_NOISE = ("`", "{", "}", "=>", "_jsx", "document.", "window.", "const ", "function(")
+SITE_CHROME = ("navigation", "docs", "playground", "install", "settings", "blog", "pricing",
+               "sign up", "log in", "adopters", "reporting")
+
+
+def count_quotable(body, words):
+    """How many whole sentences on this page both name the capability and open after a stop.
+
+    A sentence with code syntax in it is not a sentence a reader can quote, and neither is a run of
+    the site's own menu: page markup, viewer scripts and navigation are not offers."""
+    n = 0
+    for m in re.finditer(r"[.?!]\s", body):
+        start = m.end()
+        nxt = re.search(r"[.?!]($|\s)", body[start:])
+        if not nxt:
+            continue
+        end = start + nxt.start() + 1
+        seg = body[start:end].strip()
+        at = body.find(seg, start)
+        if len(seg) < 80 or at < 0:
+            continue
+        if not _sentence_start(body, at) or not _bounded(body, at, len(seg)):
+            continue
+        if any(c in seg for c in CODE_NOISE):
+            continue
+        hits = sum(1 for c in SITE_CHROME if c in seg.lower())
+        if hits >= 3:
+            continue
+        if any(outside_brackets(seg, w) for w in words):
+            n += 1
+    return n
+
+
 def probe():
     """Measure each row's URL and rewrite rows.json with the result."""
     doc = load_rows()
@@ -387,6 +428,9 @@ def probe():
                 aat = body.find(alt) if alt else -1
                 r["quote_alternative_found"] = aat >= 0
                 r["quote_alternative_word_bounded"] = bool(alt) and aat >= 0 and _bounded(body, aat, len(alt))
+                words = ASPECTS.get(str(r.get("unsupported_aspect") or ""), ())
+                r["gap_word_count"] = sum(len(re.findall(w, body, re.I)) for w in words)
+                r["gap_quotable_count"] = count_quotable(body, words)
         except Exception as e:
             r["reachable"] = False
             r["status"] = getattr(e, "code", type(e).__name__)
@@ -494,6 +538,10 @@ def render(doc=None):
                            "itself %s that capability" % (r.get("gap_link"),
                                                           "does mention" if quote_mentions_gap(r)
                                                           else "does not mention"))
+                if not quote_mentions_gap(r):
+                    out.append("    the page names it %s time(s), in %s whole sentence(s) that open after a "
+                               "stop - measured, not argued (probe)"
+                               % (r.get("gap_word_count"), r.get("gap_quotable_count")))
         out.append("")
     with open(PAGE, "w", encoding="utf-8") as f:
         f.write("\n".join(out).rstrip("\n") + "\n")
@@ -631,6 +679,23 @@ def selftest():
     link_whole = json.loads(json.dumps(doc))
     link_whole["rows"][0]["gap_link"] = link_whole["rows"][0]["quote"]
     c["a_gap_phrase_that_is_the_whole_quote_is_caught"] = bool(problems(link_whole))
+    unmeasured = json.loads(json.dumps(doc))
+    unmeasured["rows"][0]["gap_word_count"] = None
+    unmeasured["rows"][0]["quote"] = "A sentence that says nothing about the capability the row admits lacking."
+    c["an_unmeasured_abstention_is_caught"] = bool(problems(unmeasured))
+    offered = json.loads(json.dumps(doc))
+    quotable_row = next(r for r in offered["rows"] if not quote_mentions_gap(r))
+    quotable_row["gap_word_count"] = 7
+    quotable_row["gap_quotable_count"] = 3
+    c["an_abstention_while_the_page_offers_sentences_is_caught"] = bool(problems(offered))
+    c["code_syntax_is_not_counted_as_a_quotable_sentence"] = count_quotable(
+        "A viewer script sets runtime here. if(!script){script=document.createElement(`script`)} and "
+        "runtime.selectLanguages picks a language.", ["runtime"]) == 0
+    c["a_menu_dump_is_not_counted_as_a_quotable_sentence"] = count_quotable(
+        "Navigation Docs Concepts Configuration Options Install SDK Client Playground Reporting "
+        "Adopters Blog Pricing Settings Sign up Log in Documentation Setup Configure Deployment "
+        "runtime runtime runtime and more runtime text that keeps running past eighty characters.",
+        ["runtime"]) == 0
     alien = json.loads(json.dumps(doc))
     alien["rows"][0]["maps"] = {"authority_shifts": "Partial"}
     c["a_finding_that_does_not_exist_is_caught"] = bool(problems(alien))
