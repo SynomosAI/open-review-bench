@@ -1,0 +1,104 @@
+{
+ "probe": "AIVS's record shapes, against ours",
+ "source": {
+  "document": "draft-stone-aivs-01 (AIVS: Agentic Integrity Verification Standard)",
+  "url": "https://datatracker.ietf.org/doc/html/draft-stone-aivs",
+  "transcribed": "2026-12-02",
+  "note": "the specification text was reachable on datatracker; the GitHub link carried by the W3C community group's launch message (github.com/bkauto3/Conduit/blob/main/spec/AIVS.md) returned link dead on 2026-12-02, which is why the earlier reading recorded only the announcement"
+ },
+ "what_this_is_not": [
+  "a conformance test: we have no AIVS verifier",
+  "a verdict on draft-stone-aivs",
+  "an implementation of the format"
+ ],
+ "audit_row": {
+  "their_fields": [
+   "row_id",
+   "session_id",
+   "action_type",
+   "tool_name",
+   "cost_cents",
+   "timestamp",
+   "prev_hash"
+  ],
+  "our_row_fields": [
+   "actor",
+   "actor_kind",
+   "at",
+   "digest",
+   "does_not_prove",
+   "evidence",
+   "kind",
+   "prev",
+   "proves",
+   "status",
+   "subject",
+   "summary"
+  ],
+  "mapping": {
+   "supplied": [
+    "action_type",
+    "timestamp",
+    "prev_hash"
+   ],
+   "absent": [
+    "row_id",
+    "session_id",
+    "tool_name",
+    "cost_cents"
+   ],
+   "our_name": {
+    "action_type": "kind",
+    "timestamp": "at",
+    "prev_hash": "prev"
+   }
+  },
+  "same_primitive": "SHA-256 over canonical JSON, chained by a previous hash - both sides use this; the field lists differ, so the digests are not interchangeable",
+  "why_not_interchangeable": "five of their seven inputs are not in our row (row_id, session_id, tool_name, cost_cents, and prev_hash under that name); their prev_hash is inside the hashed input, ours is outside it (our digest excludes the digest itself)",
+  "convertible_without_inventing": false
+ },
+ "micro": {
+  "their_fields": [
+   "url",
+   "dom_hash",
+   "timestamp",
+   "signature",
+   "scanner_version_hash",
+   "scan_origin"
+  ],
+  "our_receipt_fields": [
+   "claim",
+   "reviewer",
+   "affiliation",
+   "coi",
+   "scope",
+   "evidence_source",
+   "review_status",
+   "independence"
+  ],
+  "mapping": {
+   "supplied": [],
+   "absent": [
+    "url",
+    "dom_hash",
+    "timestamp",
+    "signature",
+    "scanner_version_hash",
+    "scan_origin"
+   ],
+   "our_name": {}
+  },
+  "overlap": [],
+  "their_signature_is_optional": "signature may be the literal string \"unsigned\" when no identity key is available",
+  "our_stance": "the receipt schema has no signature field at all, so their 'unsigned' case is the only case we could ever occupy",
+  "convertible_without_inventing": false
+ },
+ "their_own_limits": [
+  "truthfulness: a fabricated but internally consistent chain verifies",
+  "origin integrity: a logging process controlled by the agent can construct a valid chain",
+  "timeliness: timestamps are self-reported",
+  "key authenticity: the public key in the bundle is self-asserted",
+  "non-repudiation: limited without a trusted timestamp and key binding"
+ ],
+ "verdict": "same primitive, different field lists; neither is a subset of the other"
+}
