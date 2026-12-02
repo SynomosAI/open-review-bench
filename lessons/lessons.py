@@ -77,6 +77,21 @@ def problems(data, root=None, today=None):
         level = str(r.get("at_level") or "")
         if level in ("E3", "E4") and receipt_count(root) == 0:
             out.append("%s: claims %s while the outside-receipt file is empty" % (who, level))
+        # A lesson can end in two ways: the date passes, or a counter-example arrives. The second
+        # needs a name and a reason, because "we stopped believing this" is itself a claim.
+        st = str(r.get("status") or "active")
+        if st not in ("active", "retired"):
+            out.append("%s: status %r is neither active nor retired" % (who, st))
+        if st == "retired":
+            ce = str(r.get("counterexample") or "").strip()
+            if not ce:
+                out.append("%s: retired with no counter-example" % who)
+            if not str(r.get("retired_on") or "").strip():
+                out.append("%s: retired with no date" % who)
+            if not str(r.get("retired_why") or "").strip():
+                out.append("%s: retired with no reason" % who)
+        elif str(r.get("counterexample") or "").strip():
+            out.append("%s: carries a counter-example but is still marked active" % who)
     return out
 
 
@@ -113,6 +128,13 @@ def selftest():
     here = json.load(open(FILE, encoding="utf-8"))
     checks["the_shipped_file_is_clean"] = problems(here) == []
     checks["every_lesson_is_at_e2_at_most"] = all(r.get("at_level") in ("E1", "E2") for r in here["lessons"])
+    checks["a_retired_lesson_needs_a_counterexample"] = bool(problems(
+        {"lessons": [dict(ok, status="retired")]}, ROOT, TODAY))
+    checks["a_retired_lesson_with_one_passes"] = problems(
+        {"lessons": [dict(ok, status="retired", counterexample="e", retired_on="2026-12-02",
+                          retired_why="w")]}, ROOT, TODAY) == []
+    checks["an_active_lesson_with_a_counterexample_fails"] = bool(problems(
+        {"lessons": [dict(ok, counterexample="e")]}, ROOT, TODAY))
     good = all(checks.values())
     print(json.dumps({"ok": good, "checks": checks}, ensure_ascii=False, indent=2))
     return 0 if good else 1
