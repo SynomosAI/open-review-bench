@@ -79,7 +79,7 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "c51672faaabda81c88552133f01d6eae27379cb498ab79aa5c6d855eb21541d1",
+      "sha256": "bbd349ea214c7dd7668f2c31bf81d110da712dfc77a7d2780de82d2f780fc072",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-02",
@@ -101,6 +101,10 @@
         {
           "on": "2026-12-02",
           "why": "Scorecard's link moved from github.com/ossf/scorecard (rate-limited to a 0) to scorecard.dev, which answers 200"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "the macaroons row narrowed after interop/macaroon_step.py reproduced the chain mechanism"
         }
       ]
     },
@@ -338,6 +342,25 @@
         {
           "on": "2026-12-03",
           "why": "first binding; six rows became eleven and gained the only column that decides anything"
+        }
+      ]
+    },
+    {
+      "id": "R16",
+      "requirement": "the Macaroons citation must stand on a reproduced construction step, not on a read",
+      "task": "one mechanical step",
+      "outcome": "O5",
+      "deliverable": "interop/macaroon_step.py",
+      "sha256": "43f52b61296f2514045454448864d76acdbbfe671c3a9803218f1974d48e2519",
+      "command": "python interop/macaroon_step.py --selftest",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-03",
+      "review_scope": "HMAC chain: attenuation verifies, widened caveat does not verify against the old MAC, dropped caveat and reordering fail, foreign root key fails",
+      "verification_method": "own run over our own construction; the paper's security analysis is not reproduced",
+      "history": [
+        {
+          "on": "2026-12-03",
+          "why": "first binding; the first attempt's 'tampered caveat' case was itself wrong - it compared a value with itself"
         }
       ]
     }
