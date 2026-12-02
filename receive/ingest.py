@@ -16,6 +16,13 @@ cannot misfire on a stranger following the letter:
   - a receipt that declares itself an example is refused;
   - the same person filing twice for the same claim and the same scope is not a second reviewer.
 
+On 2026-12-03 one field was added, and it is the exception that proves the rule: `identity`, because
+the existing `reviewer` string was exactly what g7 in `gaming/vectors.json` described - a name the
+filer chose for themselves, carrying nothing another person could check. `receive/identity.py` now
+decides which identity blocks count (a key fingerprint, an organisation's domain, a persistent
+identifier, a signed page) and refuses `username-only` by name. A receipt that passes is `checkable`,
+not `checked by us`.
+
 What this cannot do: it cannot check that the reviewer is who they say. Independence is a fact about
 the world; what is checkable is whether the receipt says enough to be argued with. The commit the
 reviewer ran on lives in the free-text `scope` field, which is a known weakness - a receipt can be
@@ -47,6 +54,13 @@ def levels_module():
     return m
 
 
+def identity_module():
+    spec = importlib.util.spec_from_file_location("orb_identity", os.path.join(HERE, "identity.py"))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
 def load():
     if not os.path.exists(LEDGER):
         return []
@@ -68,6 +82,11 @@ def refusals(r, existing=None):
     out = list(L.receipt_problems([r]))  # the eight fields, and the independence vocabulary
     if out:
         return out
+    I = identity_module()
+    for b in I.problems(r.get("identity")):
+        out.append(b)
+    if out:
+        return out
     who = str(r.get("reviewer") or "").strip()
     if r.get("independence") == "independent" and who in L.MAINTAINERS:
         out.append("%s maintains this repository, so a receipt from that account is not independent"
@@ -80,6 +99,15 @@ def refusals(r, existing=None):
                     and e.get("scope") == r.get("scope")):
                 out.append("%s already filed this receipt (%s, same scope); a repeat is not a "
                            "second reviewer" % (who, r.get("claim")))
+                break
+            same = ((e.get("identity") or {}).get("pointer"),
+                    (e.get("identity") or {}).get("basis"))
+            now = ((r.get("identity") or {}).get("pointer"), (r.get("identity") or {}).get("basis"))
+            if same == now and e.get("claim") == r.get("claim") and e.get("scope") == r.get("scope"):
+                # 换了个名字、同一个可核验的指针，同一条主张同一范围——还是同一个人，不是第二位复核者。
+                out.append("this identity (%s) already filed this receipt (%s, same scope); one "
+                           "pointer is one reviewer" % (now[0], r.get("claim")))
+                break
     return out
 
 
@@ -117,8 +145,9 @@ def check():
         for b in bad:
             print("FAIL " + b)
         return 2
-    print("%d receipt(s) in the ledger, every one carrying the eight fields; "
-          "none of this proves the reviewer is independent" % len(rows))
+    print("%d receipt(s) in the ledger, every one carrying the eight fields and an identity block "
+          "whose pointer a third party could check; none of this proves the reviewer is that person, "
+          "and none of it was checked by us" % len(rows))
     return 0
 
 
@@ -128,6 +157,7 @@ GOOD = {
     "affiliation": "independent", "coi": "none declared",
     "scope": "ran linkcheck.py and outward_check.py --check on 3f2a9c1d",
     "evidence_source": "own run", "review_status": "reviewed", "independence": "independent",
+    "identity": {"basis": "organization-domain", "pointer": "acme.example.org"},
 }
 
 
@@ -143,6 +173,16 @@ def selftest():
     checks["a_self_declared_example_is_refused"] = bool(
         refusals(dict(GOOD, review_status="example")))
     checks["a_duplicate_is_not_counted_twice"] = bool(refusals(GOOD, [dict(GOOD)]))
+    # g7：把「给我一个用户名」当成一份回执的旧形状，现在必须被点名拒绝。
+    checks["a_receipt_with_a_bare_username_is_refused"] = bool(
+        refusals(dict(GOOD, identity={"basis": "username-only", "pointer": "alice"})))
+    checks["a_receipt_with_no_identity_block_is_refused"] = bool(
+        refusals({k: v for k, v in GOOD.items() if k != "identity"}))
+    checks["a_key_fingerprint_counts_as_identity"] = refusals(
+        dict(GOOD, identity={"basis": "public-key",
+                             "pointer": "9F2A1C7B44D08E156B332A9071CF08DD3E445B11"})) == []
+    checks["the_same_pointer_is_one_reviewer_not_two"] = bool(
+        refusals(dict(GOOD, reviewer="someone-else"), [dict(GOOD)]))
     # The letter offers a template, so compare the fields it names, not the words in them.
     import re
     letter = open(os.path.join(ROOT, "outreach", "review-request.md"), encoding="utf-8").read()
