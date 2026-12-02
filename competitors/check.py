@@ -42,6 +42,8 @@ CHAIN = os.path.join(ROOT, "delegation", "chain_check.py")
 LAYERS = ("upstream", "peer", "downstream", "adjacent")
 BANNED = ("首创", "全面超越", "superior", "better than", "conformance", "outperforms", "最好")
 REFUSED_LACKS = ("", "nothing", "none", "n/a", "无")
+VAGUE = ("everything", "all of the row", "the whole row", "supports all", "entire claim",
+         "proves the row", "支持全部")
 
 
 def page_text(body):
@@ -120,6 +122,16 @@ def problems(doc=None):
             if q and (q[-1] not in ".?!" or q[0].islower()):
                 out.append("%s: calls its quote a sentence, but it does not end at a stop after a "
                            "capital" % who)
+        sup = str(r.get("quote_supports") or "").strip()
+        if not sup:
+            out.append("%s: does not say which half of the row its quote supports, so the quote is "
+                       "doing a claim's work" % who)
+        elif len(sup) < 40:
+            out.append("%s: quote_supports is too short to say what the quote does not cover" % who)
+        elif "not" not in sup.lower():
+            out.append("%s: quote_supports never says what the quote does not cover" % who)
+        elif any(v in sup.lower() for v in VAGUE):
+            out.append("%s: quote_supports claims the quote carries the whole row" % who)
         if r.get("label") not in vocab:
             out.append("%s: label %r is not in the vocabulary" % (who, r.get("label")))
         if r.get("verified_by") != "us":
@@ -225,13 +237,14 @@ def zh_block(doc=None):
         "\u5b57\u6570\u4e0e\u300c\u6574\u53e5/\u7247\u6bb5\u300d\u4e5f\u4e00\u5b57\u4e0d\u6539\u3002\u8bd1\u6587\u4e0d\u5728\u8fd9\u91cc\uff1a"
         "\u4e00\u65e6\u8bd1\u4e00\u53e5\uff0c\u5c31\u5f97\u6709\u4eba\u5bf9\u7740\u539f\u6587\u6838\u5bf9\uff0c\u800c\u6211\u4eec\u6ca1\u6709\u8fd9\u4e2a\u4eba\u3002",
         "",
-        "| \u5de5\u4f5c | \u5c42 | \u5f15\u6587\u7c7b\u578b | \u5b57\u6570 | \u539f\u8bdd\uff08\u82f1\u6587\uff09 |",
-        "|---|---|---|---|---|",
+        "| 工作 | 层 | 引文类型 | 字数 | 原话（英文） | 这句话支持哪半句、不支持哪半句 |",
+        "|---|---|---|---|---|---|",
     ]
     for r in doc["rows"]:
-        out.append("| %s | %s | %s | %d | \u201c%s\u201d |" % (
+        out.append("| %s | %s | %s | %d | “%s” | %s |" % (
             r["work"], r["layer"], KIND_ZH.get(r.get("quote_kind"), "?"),
-            len(str(r.get("quote") or "")), str(r.get("quote") or "")))
+            len(str(r.get("quote") or "")), str(r.get("quote") or ""),
+            str(r.get("quote_supports") or "")))
     out.append(ZH_END)
     return "\n".join(out)
 
@@ -276,6 +289,7 @@ def render(doc=None):
             out.append("  - what they specify: %s" % r["what_they_specify"])
             if r.get("quote"):
                 out.append("  - in their words (%s): \"%s\"" % (r.get("quote_kind"), r["quote"]))
+                out.append("  - what that quote does and does not support: %s" % r.get("quote_supports"))
         out.append("")
     with open(PAGE, "w", encoding="utf-8") as f:
         f.write("\n".join(out).rstrip("\n") + "\n")
@@ -353,6 +367,16 @@ def selftest():
     unmarked = json.loads(json.dumps(doc))
     unmarked["rows"][0]["quote_kind"] = ""
     c["a_quote_of_unstated_kind_is_caught"] = bool(problems(unmarked))
+    vague = json.loads(json.dumps(doc))
+    vague["rows"][0]["quote_supports"] = "It supports everything the row says and proves the row."
+    c["a_row_whose_quote_supports_everything_is_caught"] = bool(problems(vague))
+    one_sided = json.loads(json.dumps(doc))
+    one_sided["rows"][0]["quote_supports"] = ("It supports the claim that the draft defines an "
+                                              "attenuation invariant and a verification algorithm.")
+    c["a_row_that_never_says_what_the_quote_does_not_cover_is_caught"] = bool(problems(one_sided))
+    empty_sup = json.loads(json.dumps(doc))
+    empty_sup["rows"][0]["quote_supports"] = ""
+    c["a_row_with_no_quote_supports_is_caught"] = bool(problems(empty_sup))
     bad_label = json.loads(json.dumps(doc))
     bad_label["rows"][0]["label"] = "Mostly"
     c["an_invented_label_is_caught"] = bool(problems(bad_label))
