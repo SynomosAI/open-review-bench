@@ -66,7 +66,7 @@ Run these from the repository root, after git clone.
 ``bash
 python -m pip install -r requirements.txt   # once; only human_sign.py needs it
 python seat_voice.py --selftest                 # 7 checks: AI witness not counted, drift named, forbidden words refused
-python gap-cards/gap_cards.py --selftest        # 19 gap cards, 7 checks
+python gap-cards/gap_cards.py --selftest        # 19 gap cards, 9 checks
 python human_sign.py selftest                   # 4 checks: seats cannot sign, tamper refused
 python seat_voice.py --ambassadors ambassadors.json --records records/all.jsonl \
        --core-lock remote-pins.json --base-dir _remote --out out_nine
