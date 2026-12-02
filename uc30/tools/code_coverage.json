@@ -1,0 +1,253 @@
+{
+ "defined": [
+  "AUTHORITY_NOT_CURRENT",
+  "BATCH_ROOT_ABSENT",
+  "BATCH_ROOT_MISMATCH",
+  "CLAIM_TOO_THIN",
+  "CLAIM_UNMAPPED",
+  "CONSISTENCY_INVALID",
+  "CONSISTENCY_UNSTATED",
+  "DUPLICATE_ITEM",
+  "EVIDENCE_TYPE_UNBOUND",
+  "INCLUSION_MISMATCH",
+  "INCLUSION_PROOF_INVALID",
+  "JURISDICTION_EVIDENCE_MISSING",
+  "KIND_NOT_IN_TAXONOMY",
+  "LIFECYCLE_ABSENT",
+  "LIFECYCLE_NOT_APPLICABLE",
+  "LIFECYCLE_NOT_APPLICABLE_UNREASONED",
+  "ORDER",
+  "ORDER_UNSTATED",
+  "PASSPORT_MISMATCH",
+  "PREDECESSOR_DIGEST_MALFORMED",
+  "PREDECESSOR_DIGEST_MISSING",
+  "PRODUCER_NOT_ENROLLED",
+  "REGISTRY_ROOT_MISMATCH",
+  "SCOPE_NOT_COVERING",
+  "STAGE_EVIDENCE_MISSING",
+  "STAGE_EVIDENCE_TYPE_MISMATCH",
+  "STAGE_TRACE_MISSING",
+  "STAGE_UNKNOWN",
+  "STAKEHOLDER_EVIDENCE_MISSING",
+  "STATE_VERSION_MALFORMED",
+  "STATE_VERSION_MISSING",
+  "STH_INVALID",
+  "STH_KEY_ID_ABSENT",
+  "STH_KEY_ID_MISMATCH",
+  "STH_MISMATCH",
+  "STH_UNVERIFIABLE",
+  "STRUCTURE_INVALID",
+  "VERIFIER_INCOMPLETE"
+ ],
+ "seen": {
+  "AUTHORITY_NOT_CURRENT": [
+   "C03 time: expired 13:00+08:00",
+   "C17 authority: item cites another grant",
+   "fx_authority_ref_mismatch",
+   "fx_authority_ref_mismatch (verdict)",
+   "fx_boundary_expiry_equal",
+   "fx_boundary_expiry_equal (verdict)",
+   "fx_grant_expiry_timezone",
+   "fx_grant_expiry_timezone (verdict)",
+   "fx_grantee_not_enrolled",
+   "fx_grantee_not_enrolled (verdict)",
+   "fx_md_expired_grant",
+   "fx_md_expired_grant (verdict)",
+   "fx_scope_absent",
+   "fx_unauthorized_same_shape",
+   "fx_unauthorized_same_shape (verdict)"
+  ],
+  "LIFECYCLE_NOT_APPLICABLE": [
+   "fx_authority_ref_mismatch",
+   "fx_authorized",
+   "fx_batch4_proofs",
+   "fx_boundary_claim_len8",
+   "fx_boundary_expiry_equal",
+   "fx_boundary_order_equal",
+   "fx_duplicate_item",
+   "fx_grantee_not_enrolled",
+   "fx_md_audit_trail_order",
+   "fx_md_batch_release",
+   "fx_md_change_impact",
+   "fx_md_class1_dressing",
+   "fx_md_class3_pacemaker_vigilance",
+   "fx_md_expired_grant",
+   "fx_md_ifu_revision_scope",
+   "fx_md_ivd_glucose_supplier",
+   "fx_md_pms_report",
+   "fx_md_samd_dcr_duplicate",
+   "fx_md_sterilization_subcontractor",
+   "fx_md_udi_without_claim",
+   "fx_order_violation",
+   "fx_prev_extends",
+   "fx_prev_sth_nokey",
+   "fx_registry_drift",
+   "fx_scope_absent",
+   "fx_scope_not_covering",
+   "fx_single_leaf",
+   "fx_tampered_evidence",
+   "fx_unauthorized_same_shape",
+   "fx_unclaimed_item",
+   "fx_unenrolled_producer",
+   "fx_unversioned_item",
+   "fx_version_wrong_type"
+  ],
+  "DUPLICATE_ITEM": [
+   "C18 duplicate: same item across both tables",
+   "fx_duplicate_item",
+   "fx_duplicate_item (verdict)",
+   "fx_md_samd_dcr_duplicate",
+   "fx_md_samd_dcr_duplicate (verdict)"
+  ],
+  "INCLUSION_MISMATCH": [
+   "fx_duplicate_item",
+   "fx_md_samd_dcr_duplicate",
+   "fx_tampered_evidence",
+   "fx_tampered_evidence (verdict)"
+  ],
+  "STAKEHOLDER_EVIDENCE_MISSING": [
+   "fx_eco_cro",
+   "fx_eco_cro (verdict)",
+   "fx_eco_reverse_logistics",
+   "fx_eco_reverse_logistics (verdict)"
+  ],
+  "STAGE_TRACE_MISSING": [
+   "fx_eco_regulator",
+   "fx_eco_regulator (verdict)",
+   "fx_lc_retirement",
+   "fx_lc_retirement (verdict)"
+  ],
+  "STAGE_EVIDENCE_MISSING": [
+   "fx_lc_fsca",
+   "fx_lc_fsca (verdict)"
+  ],
+  "ORDER": [
+   "C19 order: produced after commit, written +09:00",
+   "fx_md_audit_trail_order",
+   "fx_md_audit_trail_order (verdict)",
+   "fx_order_violation",
+   "fx_order_violation (verdict)"
+  ],
+  "STATE_VERSION_MISSING": [
+   "fx_md_class3_pacemaker_vigilance",
+   "fx_md_class3_pacemaker_vigilance (verdict)",
+   "fx_unversioned_item",
+   "fx_unversioned_item (verdict)"
+  ],
+  "SCOPE_NOT_COVERING": [
+   "C05 scope: all producers human, scope narrow",
+   "fx_md_ifu_revision_scope",
+   "fx_md_ifu_revision_scope (verdict)",
+   "fx_scope_absent",
+   "fx_scope_absent (verdict)",
+   "fx_scope_not_covering",
+   "fx_scope_not_covering (verdict)"
+  ],
+  "PRODUCER_NOT_ENROLLED": [
+   "C01 structure: drop produced_by",
+   "fx_md_ivd_glucose_supplier",
+   "fx_md_ivd_glucose_supplier (verdict)",
+   "fx_md_sterilization_subcontractor",
+   "fx_md_sterilization_subcontractor (verdict)",
+   "fx_unenrolled_producer",
+   "fx_unenrolled_producer (verdict)"
+  ],
+  "CLAIM_UNMAPPED": [
+   "C12 claims: blank claim and source",
+   "fx_md_udi_without_claim",
+   "fx_md_udi_without_claim (verdict)",
+   "fx_unclaimed_item",
+   "fx_unclaimed_item (verdict)"
+  ],
+  "JURISDICTION_EVIDENCE_MISSING": [
+   "fx_multi_regime_missing_cn",
+   "fx_multi_regime_missing_cn (verdict)"
+  ],
+  "PASSPORT_MISMATCH": [
+   "fx_passport_wrong",
+   "fx_passport_wrong (verdict)"
+  ],
+  "STH_KEY_ID_ABSENT": [
+   "C34 sth: a head with no key id at all",
+   "fx_prev_sth_nokey",
+   "fx_prev_sth_nokey (verdict)"
+  ],
+  "REGISTRY_ROOT_MISMATCH": [
+   "fx_registry_drift",
+   "fx_registry_drift (verdict)"
+  ],
+  "STAGE_EVIDENCE_TYPE_MISMATCH": [
+   "C15 stage: requirement bound to another type",
+   "fx_stage_type_mismatch",
+   "fx_stage_type_mismatch (verdict)"
+  ],
+  "STAGE_UNKNOWN": [
+   "C16 stage: unknown stage name",
+   "fx_stage_unregistered",
+   "fx_stage_unregistered (verdict)"
+  ],
+  "VERIFIER_INCOMPLETE": [
+   "fx_verifier_incomplete",
+   "fx_verifier_incomplete (verdict)"
+  ],
+  "STATE_VERSION_MALFORMED": [
+   "fx_version_wrong_type",
+   "fx_version_wrong_type (verdict)"
+  ],
+  "STRUCTURE_INVALID": [
+   "C02 structure: empty evidence"
+  ],
+  "LIFECYCLE_ABSENT": [
+   "C06 lifecycle: block removed"
+  ],
+  "LIFECYCLE_NOT_APPLICABLE_UNREASONED": [
+   "C07 lifecycle: not-applicable without a reason"
+  ],
+  "BATCH_ROOT_MISMATCH": [
+   "C08 batch: orphan artefact appended"
+  ],
+  "INCLUSION_PROOF_INVALID": [
+   "C10 batch: leaf proof that misses the root"
+  ],
+  "CLAIM_TOO_THIN": [
+   "C13 claims: one-character claim"
+  ],
+  "PREDECESSOR_DIGEST_MALFORMED": [
+   "C14 state: psv-9999 and a non-digest predecessor"
+  ],
+  "BATCH_ROOT_ABSENT": [
+   "C21 batch: no root at all"
+  ],
+  "EVIDENCE_TYPE_UNBOUND": [
+   "C22 stage: requirement target declares no type"
+  ],
+  "KIND_NOT_IN_TAXONOMY": [
+   "C23 evidence: a kind outside the taxonomy"
+  ],
+  "ORDER_UNSTATED": [
+   "C24 order: no production instant at all"
+  ],
+  "PREDECESSOR_DIGEST_MISSING": [
+   "C25 state: a successor with no predecessor digest"
+  ],
+  "CONSISTENCY_INVALID": [
+   "C27 batch: an entry rewritten under an old proof"
+  ],
+  "CONSISTENCY_UNSTATED": [
+   "C28 batch: a prev that states no size and no digest"
+  ],
+  "STH_INVALID": [
+   "C30 sth: a head signed by another key"
+  ],
+  "STH_MISMATCH": [
+   "C31 sth: a head that covers a different leaf count"
+  ],
+  "STH_UNVERIFIABLE": [
+   "C32 sth: a head, but no trusted key supplied"
+  ],
+  "STH_KEY_ID_MISMATCH": [
+   "C33 sth: a head naming another key id"
+  ]
+ },
+ "unreachable": []
+}

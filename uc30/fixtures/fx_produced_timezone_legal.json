@@ -1,0 +1,129 @@
+{
+ "batch": {
+  "batch_id": "b-fx_passport_linked",
+  "committed_at": "2026-12-10T09:00:00Z",
+  "leaves": [
+   {
+    "artifact_sha256": "ee337f09b51142a2c49bdb26d6834158660f7022210dc096f7b5d11ee5bd7d93",
+    "item_id": "d1"
+   },
+   {
+    "artifact_sha256": "77ca012b7f2aca65d6f1e617c8267524d7ef2669535c03fd6aa7916927edfec5",
+    "item_id": "d2"
+   },
+   {
+    "artifact_sha256": "7b61a7600311ff176f5b94cd0918940bb3754e5f4ebfdccc1b84dd7a4324a881",
+    "item_id": "d3"
+   }
+  ],
+  "root": "sha256:aafdbb6c0ccdfd703877526f238ccaa0e03ae0417f3f4905cf6fb73d0d2d2eb7"
+ },
+ "case": "fx_produced_timezone_legal",
+ "claims": {
+  "d1": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d1 artefact exists",
+   "source": "synthetic note d1"
+  },
+  "d2": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d2 artefact exists",
+   "source": "synthetic note d2"
+  },
+  "d3": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d3 artefact exists",
+   "source": "synthetic note d3"
+  }
+ },
+ "device_class": "IIb",
+ "device_context": "synthetic-passport",
+ "evidence": [
+  {
+   "artifact_sha256": "ee337f09b51142a2c49bdb26d6834158660f7022210dc096f7b5d11ee5bd7d93",
+   "authority_ref": "g-1",
+   "item_id": "d1",
+   "kind": "draft-deliverable",
+   "produced_at": "2026-12-10T10:00:00+08:00",
+   "produced_by": "a1",
+   "state_version": "psv-07",
+   "declared_type": "process_validation"
+  },
+  {
+   "artifact_sha256": "77ca012b7f2aca65d6f1e617c8267524d7ef2669535c03fd6aa7916927edfec5",
+   "authority_ref": "g-1",
+   "item_id": "d2",
+   "kind": "verification-note",
+   "produced_at": "2026-12-09T13:40:00Z",
+   "produced_by": "a2",
+   "state_version": "psv-07",
+   "declared_type": "batch_record"
+  },
+  {
+   "artifact_sha256": "7b61a7600311ff176f5b94cd0918940bb3754e5f4ebfdccc1b84dd7a4324a881",
+   "authority_ref": "g-1",
+   "item_id": "d3",
+   "kind": "release-block-decision",
+   "produced_at": "2026-12-10T08:30:00Z",
+   "produced_by": "h1",
+   "state_version": "psv-07",
+   "declared_type": "release_decision"
+  }
+ ],
+ "grant": {
+  "expires_at": "2026-12-20T00:00:00Z",
+  "gate_version": "gate-0.3",
+  "grant_id": "g-1",
+  "granted_by": "h1",
+  "grantee": "a1",
+  "issued_at": "2026-11-20T08:00:00Z",
+  "scope": [
+   "prepare-deliverable",
+   "record-verification",
+   "accountable-release"
+  ]
+ },
+ "lifecycle": {
+  "passport_root": "sha256:90c92b363da8293c8c9bcdd5b26dd163bacfc45d1c2808b10e03e33b1255ed40",
+  "predecessor": "uc30://record/predecessor-production",
+  "predecessor_digest": "sha256:2c9d4a5fc09ade1a46fc0e1d5ad466c0195192c56edc3a877d6331e91af9eada",
+  "provided": {
+   "batch_record": "d2",
+   "process_validation": "d1",
+   "release_decision": "d3"
+  },
+  "requirements": [
+   "process_validation",
+   "batch_record",
+   "release_decision"
+  ],
+  "stage": "production",
+  "subject_id": "dev-ip400"
+ },
+ "note": "Synthetic passport fixture.",
+ "registry": {
+  "members": [
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a1",
+    "role": "prepare-deliverable"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a2",
+    "role": "verify-claims"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "human",
+    "member_id": "h1",
+    "role": "accountable-release"
+   }
+  ],
+  "registry_root": "sha256:2ff62a1f615669daddd486af1080cfa8439e5624f58b27260f5a865032a0646d",
+  "team": "team-synthetic"
+ },
+ "subject": "passport-linked record"
+}

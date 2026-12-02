@@ -15,7 +15,8 @@
     "artifact_sha256": "662a633aba299064edb075901de4624dc1b8bf2ae0d779fc4042d2f1901ff85e",
     "item_id": "d3"
    }
-  ]
+  ],
+  "root": "sha256:4901fc1d3a351560c9c91326e34ffe0d226d91b82b2501ac2245fdb417a0efc6"
  },
  "case": "fx_eco_metrology",
  "claims": {
@@ -45,7 +46,8 @@
    "kind": "draft-deliverable",
    "produced_at": "2026-12-08T09:10:00Z",
    "produced_by": "a1",
-   "state_version": "psv-07"
+   "state_version": "psv-07",
+   "declared_type": "unit_verification"
   },
   {
    "artifact_sha256": "cf582aaf13affc449ab9e244ac4f94e45705c11e4708693b3b979ab9d45865a3",
@@ -54,7 +56,8 @@
    "kind": "verification-note",
    "produced_at": "2026-12-09T13:40:00Z",
    "produced_by": "a2",
-   "state_version": "psv-07"
+   "state_version": "psv-07",
+   "declared_type": "integration_test"
   },
   {
    "artifact_sha256": "662a633aba299064edb075901de4624dc1b8bf2ae0d779fc4042d2f1901ff85e",
@@ -63,7 +66,8 @@
    "kind": "release-block-decision",
    "produced_at": "2026-12-10T08:30:00Z",
    "produced_by": "h1",
-   "state_version": "psv-07"
+   "state_version": "psv-07",
+   "declared_type": "usability_validation"
   }
  ],
  "grant": {

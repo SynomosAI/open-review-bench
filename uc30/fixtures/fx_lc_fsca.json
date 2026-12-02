@@ -15,7 +15,8 @@
     "artifact_sha256": "cf1f3ae479ccee63242c55f4f01ab868e060c520b5a0e810df7124c03f5ae1fc",
     "item_id": "d3"
    }
-  ]
+  ],
+  "root": "sha256:fcae97472975b03d4dae4694502bb79fa92ffcc24c6f79cc00a7eb785ccb8e41"
  },
  "case": "fx_lc_fsca",
  "claims": {
@@ -45,7 +46,8 @@
    "kind": "draft-deliverable",
    "produced_at": "2026-12-08T09:10:00Z",
    "produced_by": "a1",
-   "state_version": "psv-07"
+   "state_version": "psv-07",
+   "declared_type": "fsca_plan"
   },
   {
    "artifact_sha256": "443ecc4fb7f4685f01ff392cd80714656d2d97d46f32504db81449b34eeed1b5",
@@ -63,7 +65,8 @@
    "kind": "release-block-decision",
    "produced_at": "2026-12-10T08:30:00Z",
    "produced_by": "h1",
-   "state_version": "psv-07"
+   "state_version": "psv-07",
+   "declared_type": "recall_decision"
   }
  ],
  "grant": {

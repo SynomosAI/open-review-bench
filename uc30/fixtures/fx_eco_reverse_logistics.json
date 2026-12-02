@@ -15,7 +15,8 @@
     "artifact_sha256": "ff273300fbed7fc0442209e1fe928d19b0853b2bf0ad1b7d16e22d298801e5cb",
     "item_id": "d3"
    }
-  ]
+  ],
+  "root": "sha256:73bc5a37f39287427bab4a7ee3f4de6bf3e245e2a8a4cb7d32fb271fc1b121a4"
  },
  "case": "fx_eco_reverse_logistics",
  "claims": {
@@ -45,7 +46,8 @@
    "kind": "draft-deliverable",
    "produced_at": "2026-12-08T09:10:00Z",
    "produced_by": "a1",
-   "state_version": "psv-07"
+   "state_version": "psv-07",
+   "declared_type": "fsca_plan"
   },
   {
    "artifact_sha256": "5fa59bb6bf42a179d917bf5b18c4629ad54393bf0172f258d438bd6701083f93",
@@ -54,7 +56,8 @@
    "kind": "verification-note",
    "produced_at": "2026-12-09T13:40:00Z",
    "produced_by": "a2",
-   "state_version": "psv-07"
+   "state_version": "psv-07",
+   "declared_type": "customer_notification"
   },
   {
    "artifact_sha256": "ff273300fbed7fc0442209e1fe928d19b0853b2bf0ad1b7d16e22d298801e5cb",
@@ -63,7 +66,8 @@
    "kind": "release-block-decision",
    "produced_at": "2026-12-10T08:30:00Z",
    "produced_by": "h1",
-   "state_version": "psv-07"
+   "state_version": "psv-07",
+   "declared_type": "recall_decision"
   }
  ],
  "grant": {

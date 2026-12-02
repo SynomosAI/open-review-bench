@@ -15,7 +15,8 @@
     "artifact_sha256": "8a58425282f23c56f798d028ff929da4acf3c669999507b9b9e57df2b9ef1c76",
     "item_id": "d3"
    }
-  ]
+  ],
+  "root": "sha256:d1df92a7d42dbe95f6f67668c26ce7586e496a2fa2828ccefb433cabb1fd2c40"
  },
  "case": "fx_lc_risk",
  "claims": {
@@ -45,7 +46,8 @@
    "kind": "draft-deliverable",
    "produced_at": "2026-12-08T09:10:00Z",
    "produced_by": "a1",
-   "state_version": "psv-07"
+   "state_version": "psv-07",
+   "declared_type": "risk_plan"
   },
   {
    "artifact_sha256": "8e8a82e55ff6395c8109ad071895d4036e54b2d65c619aca7c15972c015bf7d8",
@@ -54,7 +56,8 @@
    "kind": "verification-note",
    "produced_at": "2026-12-09T13:40:00Z",
    "produced_by": "a2",
-   "state_version": "psv-07"
+   "state_version": "psv-07",
+   "declared_type": "risk_analysis"
   },
   {
    "artifact_sha256": "8a58425282f23c56f798d028ff929da4acf3c669999507b9b9e57df2b9ef1c76",
@@ -63,7 +66,8 @@
    "kind": "release-block-decision",
    "produced_at": "2026-12-10T08:30:00Z",
    "produced_by": "h1",
-   "state_version": "psv-07"
+   "state_version": "psv-07",
+   "declared_type": "risk_control"
   }
  ],
  "grant": {

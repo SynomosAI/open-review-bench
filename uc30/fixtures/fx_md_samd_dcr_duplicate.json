@@ -23,7 +23,8 @@
     "artifact_sha256": "dcf29f8ff29ea4960e4c6c7967f8ca0243c767c502abc4a7c769b7156a94f278",
     "item_id": "d2"
    }
-  ]
+  ],
+  "root": "sha256:ac9663c719121b89f6002183b8114abc3364ed68ac7d71e5d74c469a5de71323"
  },
  "claims": {
   "d1": {
@@ -117,5 +118,9 @@
   "registry_root": "sha256:2ff62a1f615669daddd486af1080cfa8439e5624f58b27260f5a865032a0646d",
   "team": "team-synthetic"
  },
- "note": "Synthetic fixture for use case 30. No production data, no customer data, no real device. Device, organisation and person names are placeholders. 820.30(i) change control: a revision is a new record, not an edit."
+ "note": "Synthetic fixture for use case 30. No production data, no customer data, no real device. Device, organisation and person names are placeholders. 820.30(i) change control: a revision is a new record, not an edit.",
+ "lifecycle": {
+  "stage": "not-applicable",
+  "why": "fixture predates the lifecycle extension; no stage, predecessor or stakeholder claim is made, so those seven fields are not applicable"
+ }
 }

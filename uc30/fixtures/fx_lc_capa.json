@@ -15,7 +15,8 @@
     "artifact_sha256": "bca5d1ec15a83de2a69f9908ceda06d1b61e8d818737e9bf571273c351e488a4",
     "item_id": "d3"
    }
-  ]
+  ],
+  "root": "sha256:0347df5120d3971a63d4baaf88c43cd4d06e922e00151e3efaf62d11ac1fb3f6"
  },
  "case": "fx_lc_capa",
  "claims": {
@@ -45,7 +46,8 @@
    "kind": "draft-deliverable",
    "produced_at": "2026-12-08T09:10:00Z",
    "produced_by": "a1",
-   "state_version": "psv-07"
+   "state_version": "psv-07",
+   "declared_type": "root_cause"
   },
   {
    "artifact_sha256": "002168685b3d03f13b60cb78cd65813f262cc42e40cf8560a31829c5fdbe7322",
@@ -54,7 +56,8 @@
    "kind": "verification-note",
    "produced_at": "2026-12-09T13:40:00Z",
    "produced_by": "a2",
-   "state_version": "psv-07"
+   "state_version": "psv-07",
+   "declared_type": "corrective_action"
   },
   {
    "artifact_sha256": "bca5d1ec15a83de2a69f9908ceda06d1b61e8d818737e9bf571273c351e488a4",
@@ -63,7 +66,8 @@
    "kind": "release-block-decision",
    "produced_at": "2026-12-10T08:30:00Z",
    "produced_by": "h1",
-   "state_version": "psv-07"
+   "state_version": "psv-07",
+   "declared_type": "effectiveness_check"
   }
  ],
  "grant": {

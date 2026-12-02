@@ -1,0 +1,64 @@
+# Drop-in replacement for the uc30 step in .github/workflows/selftest.yml
+#
+# The v1.0 workflow ran two commands: --self-test and --stable-check. Two commands
+# cannot tell whether the report agrees with the suite, whether the checker still
+# refuses the records it used to refuse, or whether the suite has any teeth left.
+# The step below asserts all four, and fails the build on any of them.
+
+      - name: uc30 checker, report conservation, contract battery, mutation floor
+        run: |
+          set -e
+          python3 uc30/check_uc30.py --self-test
+          python3 uc30/check_uc30.py --stable-check
+
+          # the report must agree with the self-test: same count, same verdicts,
+          # and the number of slots must be records x fields, not a retyped constant
+          python3 uc30/check_uc30.py --report > /dev/null
+          python3 uc30/check_uc30.py --metric
+          python3 - <<'PY'
+          import json, subprocess, sys
+          r = json.load(open('uc30/uc30_report.json', encoding='utf-8'))
+          rows = r['records']
+          fields = len(r['seq'])
+          n = len(rows)
+          assert n == r['records_count'], 'report header disagrees with its own rows'
+          assert sum(len(x['fields']) for x in rows) == n * fields, 'a record is missing fields'
+          v = {k: sum(1 for x in rows if x['verdict'] == k) for k in ('PASS', 'FAIL', 'NOT EVALUABLE')}
+          assert v['NOT EVALUABLE'] == sum(1 for x in rows if x['reason'] and x['verdict'] == 'NOT EVALUABLE'), \
+              'a NOT EVALUABLE row has no reason code'
+          out = subprocess.run([sys.executable, 'uc30/check_uc30.py', '--metric'],
+                               capture_output=True, text=True, check=True).stdout
+          first = out.splitlines()[0]
+          decided = int(first.split('decided')[1].split('|')[0])
+          cannot = int(first.split('cannot determine')[1].strip())
+          assert decided == v['PASS'] + v['FAIL'], 'metric decided != PASS + FAIL'
+          assert cannot == v['NOT EVALUABLE'], 'metric cannot-determine != NOT EVALUABLE rows'
+          print('uc30: %d records x %d fields = %d slots, %s, metric agrees'
+                % (n, fields, n * fields, v))
+          PY
+
+          # the contract battery: records that must be refused, records that must be kept,
+          # and cases declared open because only an external anchor could close them
+          python3 uc30/tools/contract_battery.py
+          python3 uc30/tools/consistency_selfcheck.py
+          python3 uc30/tools/sth_sign.py --selfcheck
+          python3 uc30/tools/metamorphic.py
+
+          # every reason code the checker defines must be reachable by some case
+          python3 uc30/tools/code_coverage.py --check
+
+          # a receipt can be signed by an external key, and an altered one must be caught
+          python3 uc30/tools/receipt_selfcheck.py
+
+          # the mutation floor: a suite that cannot kill its checker's mutants is decoration
+          python3 uc30/tools/mutation_score.py > /tmp/msi.txt
+          python3 - <<'PY'
+          import json
+          s = json.load(open('uc30/tools/mutation_score.json', encoding='utf-8'))
+          assert s['msi'] >= 80.0, 'mutation score fell to %.1f%% (floor 80%%)' % s['msi']
+          print('uc30 mutation score %.1f%% (killed %d / valid %d)' % (s['msi'], s['killed'], s['valid']))
+          PY
+
+          # the unsigned receipt must say it is unsigned
+          python3 uc30/check_uc30.py --receipt > /dev/null
+          python3 -c "import json;r=json.load(open('uc30/uc30_receipt.json',encoding='utf-8'));assert r['signed'] is False and r['signature'] is None and 'UNSIGNED' in r['note'];print('receipt carries its own warning')"

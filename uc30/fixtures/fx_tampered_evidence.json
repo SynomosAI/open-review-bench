@@ -15,7 +15,8 @@
     "artifact_sha256": "f18cafa7888f382a65c3ee9b46fdeae74a2cc02ea0672851b87b576482f34399",
     "item_id": "d3"
    }
-  ]
+  ],
+  "root": "sha256:86ba8babd00d78960efcd15b8d9d0a95ee213101a02101fc221fafd58f585d73"
  },
  "case": "fx_tampered_evidence",
  "claims": {
@@ -101,5 +102,9 @@
   ],
   "registry_root": "sha256:2ff62a1f615669daddd486af1080cfa8439e5624f58b27260f5a865032a0646d",
   "team": "team-placeholder"
+ },
+ "lifecycle": {
+  "stage": "not-applicable",
+  "why": "fixture predates the lifecycle extension; no stage, predecessor or stakeholder claim is made, so those seven fields are not applicable"
  }
 }

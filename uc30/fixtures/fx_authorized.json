@@ -5,17 +5,29 @@
   "leaves": [
    {
     "artifact_sha256": "b9cbead98d05cb1b7d925a42fe29e17c5b371e30533011475e5dd73c318a6d2f",
-    "item_id": "d1"
+    "item_id": "d1",
+    "proof": [
+     "1439f1d3209f9321a91913835f1c551d4779db9d7d738fc677e78b9d3a836228",
+     "ae5dc9a9ae538cb7033e2d6885872e23d6c2c891b64f8e4ba31d5e56b3d0cc8b"
+    ]
    },
    {
     "artifact_sha256": "e355cc5be535de999661f4b708fedd5aacd1a4bb08b0641e135f357c27b6577c",
-    "item_id": "d2"
+    "item_id": "d2",
+    "proof": [
+     "1fa8f307037edbef0abb16aec71763952ac8440ec392626a4787d6d9149587ec",
+     "ae5dc9a9ae538cb7033e2d6885872e23d6c2c891b64f8e4ba31d5e56b3d0cc8b"
+    ]
    },
    {
     "artifact_sha256": "f18cafa7888f382a65c3ee9b46fdeae74a2cc02ea0672851b87b576482f34399",
-    "item_id": "d3"
+    "item_id": "d3",
+    "proof": [
+     "ff9e44f08ab6f74faaeaaccdc94cd40ba439a6dc073df2e20f59fc56d3e7ed92"
+    ]
    }
-  ]
+  ],
+  "root": "sha256:7d787a6a2803e0319a5e6a14d06a53137e75b23947e6c121a08020b9d20e0a34"
  },
  "case": "fx_authorized",
  "claims": {
@@ -101,5 +113,9 @@
   ],
   "registry_root": "sha256:2ff62a1f615669daddd486af1080cfa8439e5624f58b27260f5a865032a0646d",
   "team": "team-placeholder"
+ },
+ "lifecycle": {
+  "stage": "not-applicable",
+  "why": "fixture predates the lifecycle extension; no stage, predecessor or stakeholder claim is made, so those seven fields are not applicable"
  }
 }

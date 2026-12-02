@@ -15,7 +15,8 @@
     "artifact_sha256": "08c02874a95a72a581ceb4c8d150c97965287845e240514a8f6abd6a1b79327a",
     "item_id": "d3"
    }
-  ]
+  ],
+  "root": "sha256:d4e65c6b5c8c026386cbee32a8dfa0b509dbf74aa9551b61aa0969d6e660db8c"
  },
  "case": "fx_eco_notified_body_audit",
  "claims": {
@@ -45,7 +46,8 @@
    "kind": "draft-deliverable",
    "produced_at": "2026-12-08T09:10:00Z",
    "produced_by": "a1",
-   "state_version": "psv-07"
+   "state_version": "psv-07",
+   "declared_type": "technical_documentation"
   },
   {
    "artifact_sha256": "17b62aa273e9506a55d9f0f9eff224480dab52a771a0a3b8f1f30fc3a1e91474",
@@ -54,7 +56,8 @@
    "kind": "verification-note",
    "produced_at": "2026-12-09T13:40:00Z",
    "produced_by": "a2",
-   "state_version": "psv-07"
+   "state_version": "psv-07",
+   "declared_type": "udi_assignment"
   },
   {
    "artifact_sha256": "08c02874a95a72a581ceb4c8d150c97965287845e240514a8f6abd6a1b79327a",
@@ -63,7 +66,8 @@
    "kind": "release-block-decision",
    "produced_at": "2026-12-10T08:30:00Z",
    "produced_by": "h1",
-   "state_version": "psv-07"
+   "state_version": "psv-07",
+   "declared_type": "submission_record"
   }
  ],
  "grant": {

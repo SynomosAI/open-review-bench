@@ -1,0 +1,13 @@
+{
+ "relations": [
+  "key order and serialisation",
+  "an unknown publisher field",
+  "item ids renamed consistently",
+  "every timestamp moved one day later",
+  "times rewritten at +00:00, same instant",
+  "claims and evidence reordered"
+ ],
+ "fixtures": 64,
+ "checks": 384,
+ "violations": []
+}

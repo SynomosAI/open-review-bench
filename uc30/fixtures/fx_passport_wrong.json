@@ -15,7 +15,8 @@
     "artifact_sha256": "d666bbedaa85996dd7eb8e795bc9315b17b0f9d1ab0e2632c14d26274efc5c81",
     "item_id": "d3"
    }
-  ]
+  ],
+  "root": "sha256:da5c18f454af078eb17f681ef20f04994a5d8074024f795339f0eba0a7dd4425"
  },
  "case": "fx_passport_wrong",
  "claims": {
@@ -45,7 +46,8 @@
    "kind": "draft-deliverable",
    "produced_at": "2026-12-08T09:10:00Z",
    "produced_by": "a1",
-   "state_version": "psv-07"
+   "state_version": "psv-07",
+   "declared_type": "process_validation"
   },
   {
    "artifact_sha256": "4cfa8f44f3aea4a6f0bd1c01ead83ec32c80b6b6c67497dc8f9c2e50bcde5c7a",
@@ -54,7 +56,8 @@
    "kind": "verification-note",
    "produced_at": "2026-12-09T13:40:00Z",
    "produced_by": "a2",
-   "state_version": "psv-07"
+   "state_version": "psv-07",
+   "declared_type": "batch_record"
   },
   {
    "artifact_sha256": "d666bbedaa85996dd7eb8e795bc9315b17b0f9d1ab0e2632c14d26274efc5c81",
@@ -63,7 +66,8 @@
    "kind": "release-block-decision",
    "produced_at": "2026-12-10T08:30:00Z",
    "produced_by": "h1",
-   "state_version": "psv-07"
+   "state_version": "psv-07",
+   "declared_type": "release_decision"
   }
  ],
  "grant": {

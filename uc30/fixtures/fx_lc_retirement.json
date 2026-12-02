@@ -15,7 +15,8 @@
     "artifact_sha256": "cdb04e8346cb0f1953e4e0357ffce37ae77ab5f2bd53ad96cd9977c9ac24737d",
     "item_id": "d3"
    }
-  ]
+  ],
+  "root": "sha256:0ca4e11b33d29e7c0eee3c98d4dfdb33b00dbcd3efef1ed932d848f3eaf6a8fb"
  },
  "case": "fx_lc_retirement",
  "claims": {
@@ -45,7 +46,8 @@
    "kind": "draft-deliverable",
    "produced_at": "2026-12-08T09:10:00Z",
    "produced_by": "a1",
-   "state_version": "psv-07"
+   "state_version": "psv-07",
+   "declared_type": "retention_plan"
   },
   {
    "artifact_sha256": "75515d57d6fa5615dddae7a738c889cd3b255e3081d0a12737bb0edee941ed69",
@@ -54,7 +56,8 @@
    "kind": "verification-note",
    "produced_at": "2026-12-09T13:40:00Z",
    "produced_by": "a2",
-   "state_version": "psv-07"
+   "state_version": "psv-07",
+   "declared_type": "disposal_record"
   },
   {
    "artifact_sha256": "cdb04e8346cb0f1953e4e0357ffce37ae77ab5f2bd53ad96cd9977c9ac24737d",
@@ -63,7 +66,8 @@
    "kind": "release-block-decision",
    "produced_at": "2026-12-10T08:30:00Z",
    "produced_by": "h1",
-   "state_version": "psv-07"
+   "state_version": "psv-07",
+   "declared_type": "final_review"
   }
  ],
  "grant": {

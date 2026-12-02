@@ -11,6 +11,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -156,14 +157,23 @@ def s_records():
 def s_uc30():
     src = os.path.join(HERE, "uc30")
     r = run([PY, "check_uc30.py", "--self-test"], cwd=src)
-    ok_self = "52/52 as expected" in r["out"]
+    # Do not retype the fixture count here: read it off the run and cross-check it
+    # against EXPECTED.json and the report. A hardcoded "52" is exactly the defect
+    # this station is supposed to catch, one level up.
+    m = re.search(r"\b(\d+)/(\d+) as expected\b", r["out"] or "")
+    ok_self = bool(m) and m.group(1) == m.group(2)
+    n_self = int(m.group(1)) if m else 0
+    exp = json.load(open(os.path.join(src, "fixtures", "EXPECTED.json"), encoding="utf-8"))
+    ok_exp = n_self == len(exp["expected"])
     r2 = run([PY, "check_uc30.py", "--stable-check"], cwd=src)
     ok_stable = json.loads(r2["out"])["ok"] if r2["rc"] == 0 else False
     r3 = run([PY, "check_uc30.py", "--report"], cwd=src)
     rep = json.load(open(os.path.join(src, "uc30_report.json"), encoding="utf-8"))
     n = len(rep["records"])
     digest = rep["digest_stable"]
-    return ok_self and ok_stable, "%d fixtures, digest_stable %s" % (n, digest[:16]), {"digest": digest}
+    ok = ok_self and ok_exp and n_self == n and ok_stable
+    return ok, "%d fixtures (%d expected rows, %d report rows), digest_stable %s" % (
+        n_self, len(exp["expected"]), n, digest[:16]), {"digest": digest}
 
 
 def s_import():

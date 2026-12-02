@@ -46,7 +46,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 INVENTORY = ROOT / "publish" / "inventory.json"
 REPO = "SynomosAI/open-review-bench"
-REF = "main"
+REF = os.environ.get("PUBLISH_REF", "main")
 
 # Paths git already refuses to publish. Read from .gitignore when present, so
 # the two never drift apart by hand; these are the fallback defaults.
