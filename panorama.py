@@ -21,7 +21,7 @@ PAGE = os.path.join(HERE, "PANORAMA.md")
 def count_py():
     n = 0
     for base, dirs, files in os.walk(HERE):
-        dirs[:] = [d for d in dirs if not d.startswith(("_", ".")) and d not in ("out", "out_nine", "imports", "import", "uc30")]
+        dirs[:] = [d for d in dirs if not d.startswith("_") and d != ".git" and d not in ("out", "out_nine", "imports", "import", "uc30")]
         n += sum(1 for f in files if f.endswith(".py"))
     return n
 
@@ -29,7 +29,7 @@ def count_py():
 def count_md():
     n = 0
     for base, dirs, files in os.walk(HERE):
-        dirs[:] = [d for d in dirs if not d.startswith(("_", ".")) and d not in ("out", "out_nine", "imports", "import", "fixtures")]
+        dirs[:] = [d for d in dirs if not d.startswith("_") and d != ".git" and d not in ("out", "out_nine", "imports", "import", "fixtures")]
         n += sum(1 for f in files if f.endswith(".md"))
     return n
 
