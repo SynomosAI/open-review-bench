@@ -42,6 +42,8 @@ FORBIDDEN = ("wimse verification passed", "verified against the draft", "their v
 RUNBOOK = os.path.join(os.path.dirname(HERE), "docs", "runbook-proof-gap.md")
 RB_BEGIN = "<!-- expected output:begin -->"
 RB_END = "<!-- expected output:end -->"
+FB_BEGIN = "<!-- fault output:begin -->"
+FB_END = "<!-- fault output:end -->"
 EXPECTED = ("hops=22", "proof material=0", "structural cases=7 of 7",
             "cryptographic cases=0 of 7", "ok=true")
 
@@ -54,10 +56,11 @@ def summary_lines(hops, material, structural):
             "ok=true"]
 
 
-def runbook_matches(actual):
+def runbook_matches(actual, path=None):
     """A stranger's runbook quotes numbers; if the numbers move, the runbook must move too."""
+    path = path or RUNBOOK
     try:
-        text = open(RUNBOOK, encoding="utf-8").read()
+        text = open(path, encoding="utf-8").read()
     except OSError:
         return False, "docs/runbook-proof-gap.md is missing, so a stranger has no expected output"
     if RB_BEGIN not in text or RB_END not in text:
@@ -142,21 +145,61 @@ def check():
     actual = summary_lines(hops, material, c["structural_cases_covered"])
     ok_doc, why_doc = runbook_matches(actual)
     c["runbook_expected_output_is_current"] = ok_doc
+    ok_f, why_f = runbook_faults_current()
+    c["runbook_fault_output_is_current"] = ok_f
     ok = (material == 0 and c["our_mac_accepts_our_baseline"]
           and c["our_mac_breaks_on_one_changed_number"] and c["a_stale_proof_is_refused"]
           and c["our_mac_breaks_on_a_wrong_key"] and c["a_widened_chain_carries_a_valid_mac"]
           and c["and_still_fails_the_structural_checks"]
           and c["structural_cases_covered"] == 7 and c["no_phrase_claims_wimse_verification"]
-          and ok_doc)
+          and ok_doc and ok_f)
     print(json.dumps({"ok": ok, "checks": c}, ensure_ascii=False, indent=2))
     if not ok_doc:
         print("FAIL " + why_doc)
+    if not ok_f:
+        print("FAIL " + why_f)
     for line in actual:
         print(line)
     print("%d hops, %d with any proof material; our own MAC catches a changed number and a wrong key "
           "but not a widened scope; structure covers %d of 7 cases, cryptography covers 0"
           % (hops, material, c["structural_cases_covered"]))
     return 0 if ok else 2
+
+
+def fault_lines():
+    return ["%s -> %s" % (n, line) for n, line in faults()]
+
+
+def runbook_faults_current(got=None):
+    """The runbook also quotes what each provoked fault prints; that is checked the same way."""
+    got = got if got is not None else fault_lines()
+    try:
+        text = open(RUNBOOK, encoding="utf-8").read()
+    except OSError:
+        return False, "docs/runbook-proof-gap.md is missing"
+    if FB_BEGIN not in text or FB_END not in text:
+        return False, "the runbook quotes no marked block of fault output"
+    block = text[text.index(FB_BEGIN) + len(FB_BEGIN):text.index(FB_END)]
+    lines = [l.strip() for l in block.splitlines() if l.strip()]
+    if lines != list(got):
+        return False, "the runbook's fault block is %r, this run printed %r" % (lines, list(got))
+    return True, ""
+
+
+def faults():
+    """Five ways this can go wrong, each provoked on a copy so a reader can watch it red."""
+    base = W.baseline()
+    out = []
+    out.append(("material", "proof material=%d" % proof_material([dict(h, proof="x") for h in base])))
+    out.append(("tamper-order", "our_mac_breaks_on_one_changed_number=%s"
+                % str(not verify(attach(tamper(base)))).lower()))
+    out.append(("widened", "and_still_fails_the_structural_checks=%s"
+                % str("widened scope" in W.rejections(base)).lower()))
+    ok, why = runbook_matches(["hops=23"] + summary_lines(0, 0, 0)[1:])
+    out.append(("runbook", why or "no mismatch produced"))
+    ok, why = runbook_matches([], path=os.path.join(os.path.dirname(RUNBOOK), "no-such-runbook.md"))
+    out.append(("missing-runbook", why))
+    return out
 
 
 def selftest():
@@ -177,6 +220,8 @@ def selftest():
         "a_stale_runbook_is_caught": not runbook_matches(
             ["hops=23", "proof material=0", "structural cases=7 of 7",
              "cryptographic cases=0 of 7", "ok=true"])[0],
+        "a_stale_fault_block_is_caught": not runbook_faults_current(
+            ["material -> proof material=9"])[0],
     }
     ok = all(c.values())
     print(json.dumps({"ok": ok, "checks": c}, ensure_ascii=False, indent=2))
@@ -187,6 +232,22 @@ def main(argv=None):
     argv = argv or sys.argv[1:]
     if "--selftest" in argv:
         return selftest()
+    if "--fault" in argv:
+        names = [a for a in argv[argv.index("--fault") + 1:] if not a.startswith("--")]
+        got = faults()
+        if not names:
+            for n, line in got:
+                print("%-16s -> %s" % (n, line))
+            return 0
+        for n in names:
+            for fn, line in got:
+                if fn == n:
+                    print("fault %s: %s" % (fn, line))
+                    break
+            else:
+                print("no such fault %r; try: %s" % (n, ", ".join(f for f, _ in got)))
+                return 2
+        return 0
     return check()
 
 
