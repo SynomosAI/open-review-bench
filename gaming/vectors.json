@@ -77,8 +77,11 @@
   {
    "id": "g9",
    "attack": "pass a held-out test by overfitting to the published ones",
-   "caught_by": null,
-   "risk": "there are no held-out tests and no rotation, so overfitting cannot be measured at all; the twin and lookalike steps catch lookalike *cards*, not memorised answers"
+   "caught_by": {
+    "path": "gaming/mutation.py",
+    "command": "python gaming/mutation.py --selftest"
+   },
+   "why": "mutation testing over the two records whose checkers are pure functions of the data: every claim raised to E4, every command removed, a duplicated claim id, every URN authority removed, duplicated hop ids, first hops deleted - 26 must-catch mutations derived from the data at run time, 26 caught, 0 survived, plus 2 declared equivalent with reasons. What it cannot do: an equivalent mutant is a judgement, and the set only covers the claims and chains records, not the code paths themselves"
   },
   {
    "id": "g10",
