@@ -201,23 +201,23 @@
    "status": 200,
    "anchor": "scorecard",
    "anchor_found": true,
-   "quote": "Scorecard assesses open source projects for security risks through a series of automated checks.",
+   "quote": "The risk level adds a weighting to the score, and this weighting is compiled into a single, aggregate score .",
    "quote_found": true,
    "quote_kind": "sentence",
    "quote_word_bounded": true,
    "quote_sentence_start": true,
-   "quote_supports": "supports that Scorecard is a series of automated checks over projects; it does not show the weights behind any score, and our checks report pass or fail, never a number someone quotes.",
-   "quote_opens_after": "nSSF Scorecard?",
-   "quote_alternative": "It was created by OSS developers to help improve the health of critical projects that the community depends on.",
-   "quote_choice": "It explains who made Scorecard and why, not what a check computes; the row's claim is about a series of automated checks, so origin tells a reader nothing about method.",
+   "quote_supports": "It supports that a weighting exists and is folded into one aggregate score; it does not publish the weight values, nor let us recompute a score from our own inputs.",
+   "quote_opens_after": "a risk level .",
+   "quote_alternative": "Scorecard assesses open source projects for security risks through a series of automated checks.",
+   "quote_choice": "The chosen sentence says the risk level carries a weight that is compiled into the aggregate score, which is the weighting we would need published; the passed-over sentence is the general statement of what the checks do.",
    "quote_alternative_found": true,
    "quote_alternative_word_bounded": true,
    "quote_alternative_defect": {
-    "code": "missing_anchor",
-    "token": ""
+    "code": "different_subject",
+    "token": "checks"
    },
    "unsupported_aspect": "no_weights",
-   "gap_link": "series of automated checks"
+   "gap_link": "a weighting to the score"
   },
   {
    "id": "slsa",
@@ -270,23 +270,23 @@
    "status": 200,
    "anchor": "token",
    "anchor_found": true,
-   "quote": "The token also contains the private key corresponding to the last public key, to sign a new block and attenuate the token, or a signature of the last block by the last private key, to seal the token.",
+   "quote": "Since a Biscuit implementation at version N can receive a valid token generated at version N-1, new implementations must be able to recognize older formats.",
    "quote_found": true,
    "quote_kind": "sentence",
    "quote_word_bounded": true,
    "quote_sentence_start": true,
-   "quote_supports": "supports that attenuation happens by adding a signed block, so it needs no server; it does not show an implementation we ran - we ran none - and the logic language is read, not exercised.",
-   "quote_opens_after": "e previous key.",
-   "quote_alternative": "Each block contains the serialized Datalog, the next public key, and the signature by the previous key.",
-   "quote_choice": "It describes the block layout and stops before the consequence; the sentence we quote says attenuation happens by signing a new block, which is the part a verifier would have to act on.",
+   "quote_supports": "It supports that version compatibility is a rule implementations must meet, which is one thing we could test; it does not show the signature chain itself, nor any implementation of it running in our repository.",
+   "quote_opens_after": "was generated.",
+   "quote_alternative": "An implementation must refuse a token containing blocks with a newer format than the range they know.",
+   "quote_choice": "The chosen sentence gives the compatibility rule an implementation owes between two versions; the passed-over sentence is the refusal rule for a block format instead.",
    "quote_alternative_found": true,
    "quote_alternative_word_bounded": true,
    "quote_alternative_defect": {
-    "code": "no_consequence",
-    "token": "attenuate"
+    "code": "different_subject",
+    "token": "blocks"
    },
    "unsupported_aspect": "no_implementation",
-   "gap_link": "sign a new block and attenuate the token"
+   "gap_link": "Biscuit implementation at version N"
   },
   {
    "id": "openfga",
@@ -325,7 +325,7 @@
    "id": "spire",
    "layer": "downstream",
    "work": "SPIFFE / SPIRE",
-   "url": "https://spiffe.io/",
+   "url": "https://spiffe.io/docs/latest/deploying/spire_server/",
    "label": "Unsupported",
    "read_date": "2026-12-03",
    "verified_by": "us",
@@ -336,23 +336,23 @@
    "status": 200,
    "anchor": "workload",
    "anchor_found": true,
-   "quote": "SPIRE (the SPIFFE Runtime Environment) is a toolchain of APIs for establishing trust between software systems across a wide variety of hosting platforms.",
+   "quote": "SPIRE supports configuring federation relationships in the SPIRE Server configuration file (static relationships) and through the Trust Domain API (dynamic relationships).",
    "quote_found": true,
    "quote_kind": "sentence",
    "quote_word_bounded": true,
    "quote_sentence_start": true,
-   "quote_supports": "supports that SPIRE is a toolchain of APIs for trust across hosting platforms; it does not show a deployment that has run against our checks, and none has.",
-   "quote_opens_after": "ation services.",
-   "quote_alternative": "SPIFFE, the Secure Production Identity Framework For Everyone (SPIFFE) Project defines a framework and set of standards for identifying and securing communications between application services.",
-   "quote_choice": "It defines the framework; the gap this row records is a deployment, so the framework sentence hides the piece that has to run.",
+   "quote_supports": "It supports that federation relationships live in the server's configuration file and in a Trust Domain API; it does not show a server ever started by us, nor any bundle exchange we have watched.",
+   "quote_opens_after": "trust domains.",
+   "quote_alternative": "The server will not generate JWT keys, sign JWT-SVIDs, or implement JWT-related API calls.",
+   "quote_choice": "The chosen sentence says where federation is configured, which is the part of their trust story our records never stand up; the passed-over sentence is about which key types one server setting leaves off.",
    "quote_alternative_found": true,
    "quote_alternative_word_bounded": true,
    "quote_alternative_defect": {
     "code": "different_subject",
-    "token": "framework"
+    "token": "JWT"
    },
    "unsupported_aspect": "no_deployment",
-   "gap_link": "toolchain of APIs for establishing trust"
+   "gap_link": "SPIRE Server configuration file"
   },
   {
    "id": "macaroons",
