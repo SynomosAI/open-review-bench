@@ -79,11 +79,11 @@
    "task": "competitors page",
    "outcome": "O4",
    "deliverable": "COMPETITORS.md",
-   "sha256": "541b0b94ba53afd20856541d02407e951398fdde90f7cd867716d7e89ca713e7",
+   "sha256": "9b4e15a9a5e3b007c0cdc67f92e7874b72ea97e23afeb4d7da9ca0de85d5ac3e",
    "command": "python linkcheck.py",
    "verdict": "UNVERIFIED",
    "reviewed_on": "2026-12-03",
-   "review_scope": "eleven rows, each with a passed-over sentence and a reason, four layers",
+   "review_scope": "eleven rows, each with a passed-over sentence whose defect is machine-checked, four layers",
    "verification_method": "own run, single operator",
    "history": [
     {
@@ -133,6 +133,10 @@
     {
      "on": "2026-12-03",
      "why": "a quote now has to show what it passed over, not only what it says"
+    },
+    {
+     "on": "2026-12-03",
+     "why": "a reason now has to name a defect the page shows, not one it sounds like"
     }
    ]
   },
@@ -360,7 +364,7 @@
    "task": "the four-layer table",
    "outcome": "O5",
    "deliverable": "competitors/check.py",
-   "sha256": "0fb47eb6c3d4a6584e5b4412429eaf9f522ae594b95d8c2a67f1b924cc5b3295",
+   "sha256": "3db303bcd2e431db4d3aec87079b86fe1ec20c6f88105d941d6465a328bab6d4",
    "command": "python competitors/check.py --selftest",
    "verdict": "UNVERIFIED",
    "reviewed_on": "2026-12-03",
@@ -402,6 +406,10 @@
     {
      "on": "2026-12-03",
      "why": "naming a second sentence is required, and it is checked against the page"
+    },
+    {
+     "on": "2026-12-03",
+     "why": "seven closed defect codes, each verified; three rows failed the first version of this rule"
     }
    ]
   },
