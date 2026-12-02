@@ -1,66 +1,87 @@
 {
-  "note": "Attacks that could make this bench look better than it is, and what actually catches each one. A row with `caught_by: null` is not a gap we forgot; it is a gap we are naming, and the `risk` field must say what it costs. The checker refuses a row whose named command or file does not exist, so a claim of coverage cannot point at nothing.",
-  "checked_on": "2026-12-02",
-  "vectors": [
-    {
-      "id": "g1",
-      "attack": "write the expectations to match the checker's current output",
-      "caught_by": {"path": "delegation/chains.json", "command": "python delegation/chain_check.py --check"},
-      "why": "the expectations are recomputed from the chains on every run; an edited expectation that the code disagrees with fails the check"
-    },
-    {
-      "id": "g2",
-      "attack": "run only the checks that pass",
-      "caught_by": {"path": "acceptance.py", "command": "python acceptance.py"},
-      "why": "acceptance runs all 22 stations and reports the count; a skipped station is a missing number, not a silent pass"
-    },
-    {
-      "id": "g3",
-      "attack": "hand-edit the two-page attachment to say something better",
-      "caught_by": {"path": "ats/build_pdf.py", "command": "python ats/build_pdf.py --check"},
-      "why": "the check rebuilds from the generator and compares bytes, so a hand-edit fails"
-    },
-    {
-      "id": "g4",
-      "attack": "claim a page or link exists because it did once",
-      "caught_by": {"path": "outward/last-probe.json", "command": "python outward_probe.py --check"},
-      "why": "the receipt is dated and refused after 14 days; a URL that was never reached is a missing row, not a zero"
-    },
-    {
-      "id": "g5",
-      "attack": "let the Chinese page drift so the English one reads better than the shipped product",
-      "caught_by": {"path": "docs/zh-coverage.md", "command": "python zh_cover.py --check"},
-      "why": "the coverage table is generated, and the check fails when the table and the repository disagree"
-    },
-    {
-      "id": "g6",
-      "attack": "hide files under a directory whose name starts with an underscore, so the counts look smaller",
-      "caught_by": null,
-      "risk": "real and currently open: panorama.py excludes `_`-prefixed and a few other scratch directories from its counts, so a file moved into `_local/` disappears from the numbers without any check complaining. Closing it means replacing the prefix rule with an explicit allow-list."
-    },
-    {
-      "id": "g7",
-      "attack": "file a receipt as an outsider using a second account",
-      "caught_by": null,
-      "risk": "real and currently open: E3 is decided by checking the reviewer's name against a maintainer list, which is a username test, not a relationship test. A fresh account passes it."
-    },
-    {
-      "id": "g8",
-      "attack": "inflate the contribution record with splits and duplicate filings",
-      "caught_by": null,
-      "risk": "no contribution record exists to inflate: interop/filed.jsonl is 0 bytes. The risk is that the first record we do build copies doc 5's count-based taxonomy rather than an effect-based one."
-    },
-    {
-      "id": "g9",
-      "attack": "pass a held-out test by overfitting to the published ones",
-      "caught_by": null,
-      "risk": "there are no held-out tests and no rotation, so overfitting cannot be measured at all; the twin and lookalike steps catch lookalike *cards*, not memorised answers"
-    },
-    {
-      "id": "g10",
-      "attack": "make a hash stand in for authenticity",
-      "caught_by": {"path": "claims/evidence_levels.py", "command": "python claims/evidence_levels.py --check"},
-      "why": "a hash and a rebuild are E2 by construction; the ladder refuses any claim above E2 without an outside receipt, so 'the hash matches' cannot be written as 'it is true'"
-    }
-  ]
+ "note": "Attacks that could make this bench look better than it is, and what actually catches each one. A row with `caught_by: null` is not a gap we forgot; it is a gap we are naming, and the `risk` field must say what it costs. The checker refuses a row whose named command or file does not exist, so a claim of coverage cannot point at nothing.",
+ "checked_on": "2026-12-03",
+ "vectors": [
+  {
+   "id": "g1",
+   "attack": "write the expectations to match the checker's current output",
+   "caught_by": {
+    "path": "delegation/chains.json",
+    "command": "python delegation/chain_check.py --check"
+   },
+   "why": "the expectations are recomputed from the chains on every run; an edited expectation that the code disagrees with fails the check"
+  },
+  {
+   "id": "g2",
+   "attack": "run only the checks that pass",
+   "caught_by": {
+    "path": "acceptance.py",
+    "command": "python acceptance.py"
+   },
+   "why": "acceptance runs all 22 stations and reports the count; a skipped station is a missing number, not a silent pass"
+  },
+  {
+   "id": "g3",
+   "attack": "hand-edit the two-page attachment to say something better",
+   "caught_by": {
+    "path": "ats/build_pdf.py",
+    "command": "python ats/build_pdf.py --check"
+   },
+   "why": "the check rebuilds from the generator and compares bytes, so a hand-edit fails"
+  },
+  {
+   "id": "g4",
+   "attack": "claim a page or link exists because it did once",
+   "caught_by": {
+    "path": "outward/last-probe.json",
+    "command": "python outward_probe.py --check"
+   },
+   "why": "the receipt is dated and refused after 14 days; a URL that was never reached is a missing row, not a zero"
+  },
+  {
+   "id": "g5",
+   "attack": "let the Chinese page drift so the English one reads better than the shipped product",
+   "caught_by": {
+    "path": "docs/zh-coverage.md",
+    "command": "python zh_cover.py --check"
+   },
+   "why": "the coverage table is generated, and the check fails when the table and the repository disagree"
+  },
+  {
+   "id": "g6",
+   "attack": "hide files under a directory whose name starts with an underscore, so the counts look smaller",
+   "caught_by": {
+    "path": "panorama/ignored.json",
+    "command": "python panorama.py --check"
+   },
+   "why": "the skip list is declared in panorama/ignored.json with a reason per directory; an underscore directory that is not declared is a failure, and so is a declared directory that no longer exists, so neither hiding nor a stale hiding place survives the check"
+  },
+  {
+   "id": "g7",
+   "attack": "file a receipt as an outsider using a second account",
+   "caught_by": null,
+   "risk": "real and currently open: E3 is decided by checking the reviewer's name against a maintainer list, which is a username test, not a relationship test. A fresh account passes it."
+  },
+  {
+   "id": "g8",
+   "attack": "inflate the contribution record with splits and duplicate filings",
+   "caught_by": null,
+   "risk": "no contribution record exists to inflate: interop/filed.jsonl is 0 bytes. The risk is that the first record we do build copies doc 5's count-based taxonomy rather than an effect-based one."
+  },
+  {
+   "id": "g9",
+   "attack": "pass a held-out test by overfitting to the published ones",
+   "caught_by": null,
+   "risk": "there are no held-out tests and no rotation, so overfitting cannot be measured at all; the twin and lookalike steps catch lookalike *cards*, not memorised answers"
+  },
+  {
+   "id": "g10",
+   "attack": "make a hash stand in for authenticity",
+   "caught_by": {
+    "path": "claims/evidence_levels.py",
+    "command": "python claims/evidence_levels.py --check"
+   },
+   "why": "a hash and a rebuild are E2 by construction; the ladder refuses any claim above E2 without an outside receipt, so 'the hash matches' cannot be written as 'it is true'"
+  }
+ ]
 }
