@@ -1,0 +1,76 @@
+{
+ "probe": "their AAT examples, through our reader",
+ "what_this_is_not": [
+  "a signature check: we verify none",
+  "a judgement of their attenuation rules",
+  "a conformance claim of any kind"
+ ],
+ "samples": [
+  {
+   "sample": "aat-root-3.6.1.json",
+   "section": "3.6.1 Root Token (payload)",
+   "url": "https://datatracker.ietf.org/doc/draft-niyikiza-oauth-attenuating-agent-tokens/",
+   "entries": 1,
+   "our_dialect": {
+    "readable": false,
+    "why": "our delegation dialect expects each hop to carry `tools` and `domains` as lists of identifiers; AAT carries `tools` as an object mapping tool identifiers to constraint maps, so there is no place in our shape for an argument constraint",
+    "tools_is": "object",
+    "our_shape_expects": "list of identifiers"
+   },
+   "tools": [
+    "read_file",
+    "search_index"
+   ],
+   "argument_counts": {
+    "read_file": 1,
+    "search_index": 0
+   },
+   "constraints": [
+    {
+     "type": "one_of",
+     "depth": 3
+    }
+   ]
+  },
+  {
+   "sample": "aat-derived-3.6.2.json",
+   "section": "3.6.2 Derived Token (payload)",
+   "url": "https://datatracker.ietf.org/doc/draft-niyikiza-oauth-attenuating-agent-tokens/",
+   "entries": 1,
+   "our_dialect": {
+    "readable": false,
+    "why": "our delegation dialect expects each hop to carry `tools` and `domains` as lists of identifiers; AAT carries `tools` as an object mapping tool identifiers to constraint maps, so there is no place in our shape for an argument constraint",
+    "tools_is": "object",
+    "our_shape_expects": "list of identifiers"
+   },
+   "tools": [
+    "read_file"
+   ],
+   "argument_counts": {
+    "read_file": 1
+   },
+   "constraints": [
+    {
+     "type": "exact",
+     "depth": 3
+    }
+   ]
+  }
+ ],
+ "attenuation_between_the_two_samples": {
+  "tool_subset_holds": true,
+  "child_tools_not_in_parent": [],
+  "parent_tools_dropped": [
+   "search_index"
+  ],
+  "ours_can_decide_tool_subset": true,
+  "ours_can_decide_argument_subsumption": false,
+  "argument_reason": "constraints live at argument level; our seven findings are about scope sets over hops, and no argument is modelled anywhere in the checker, so a path going one_of -> exact is outside what we can decide",
+  "constraint_types_present": [
+   "exact",
+   "one_of"
+  ],
+  "deepest_constraint_nesting": 3
+ },
+ "verdict": "readable at tool-set level, not at argument level"
+}
