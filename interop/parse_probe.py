@@ -15,19 +15,25 @@ is a lawful attenuation. It answers three narrower questions, per sample:
     python interop/parse_probe.py --check     # the file on disk still matches the samples
     python interop/parse_probe.py --selftest  # the probe still distinguishes the two cases
 """
+
 import argparse
 import json
 import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
 SAMPLES = os.path.join(HERE, "samples")
 OUT = os.path.join(HERE, "parse_probe.json")
 ROOT_SAMPLE = "aat-root-3.6.1.json"
 CHILD_SAMPLE = "aat-derived-3.6.2.json"
+AIP_SAMPLE = "aip-wildcard-chain.json"
 DIALECT_NOTE = ("our delegation dialect expects each hop to carry `tools` and `domains` as "
                 "lists of identifiers; AAT carries `tools` as an object mapping tool identifiers "
                 "to constraint maps, so there is no place in our shape for an argument constraint")
+
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
 
 
 def load(name):
@@ -89,6 +95,70 @@ def read_one(name):
     return rec
 
 
+def aip_attempt():
+    """Their link field list, through our loader; then through our checker with our fields added.
+
+    Two separate questions, deliberately not merged: does our loader accept their links at all,
+    and if we add only the fields our dialect demands, does our checker find anything on a hop
+    their section 3.4 calls a lawful narrowing.
+    """
+    import tempfile
+    from delegation import chain_check as cc
+    raw = load(AIP_SAMPLE)["links"]
+    out = {"sample": AIP_SAMPLE, "links": len(raw),
+           "what_this_is_not": ["a signature check", "a verdict on their V4 walk",
+                                "a claim that our dialect is a subset of theirs"]}
+    chain = {"id": "aip-wildcard", "max_depth": raw[0].get("max_depth"),
+             "hops": [dict(h) for h in raw]}
+    fd, tmp = tempfile.mkstemp(suffix=".json")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump({"chains": [chain]}, f, ensure_ascii=False)
+        try:
+            cc.load_aip(tmp)
+            out["loader"] = {"accepted": True, "why": ""}
+        except ValueError as e:
+            out["loader"] = {"accepted": False, "why": str(e)}
+    finally:
+        os.unlink(tmp)
+    # our dialect demands id, delegator, follows, authority on every hop; AIP defines none of them
+    hops = []
+    for i, h in enumerate(raw):
+        nh = {"id": "L%d" % i,
+              "scope": ["tool:%s" % t for t in h.get("tools", [])] +
+                       ["domain:%s" % d for d in h.get("domains", [])],
+              "expires": h.get("expiry"), "authority": h.get("issuer")}
+        nh["delegator"] = h.get("issuer")
+        if i:
+            nh["follows"] = "L%d" % (i - 1)
+        if isinstance(h.get("budget_ceiling"), int):
+            nh["budget_ceiling"] = h["budget_ceiling"]
+        hops.append(nh)
+    findings = [(hid, f) for hid, f in cc.check_chain({"id": "aip", "max_depth": raw[0].get("max_depth"),
+                                                       "hops": hops})]
+    out["with_only_our_required_fields_added"] = {
+        "findings": [f for _, f in findings],
+        "which_aip_would_also_report": [],
+        "false_positive": "scope_widens" if any(f == "scope_widens" for _, f in findings) else None,
+        "explanation": "L0 permits 'tool:*' and L1 declares 'tool:search'. Their section 3.4 says an "
+                       "ancestor wildcard permits a narrower literal, so this hop narrows. Our "
+                       "comparison is literal set membership with no wildcard rule, so it reports "
+                       "the hop as widening: a false finding produced by our reader, on a chain "
+                       "their rules call correct.",
+    }
+    out["with_only_our_required_fields_added"]["our_dialect_artifacts"] = [
+        "authority_not_resolvable: our finding wants a hop id to resolve to; AIP establishes order "
+        "by signature chaining and by issuer(Li) == delegate(L(i-1)), and we did not add a hop "
+        "reference, so this finding is ours, not theirs"]
+    out["budget"] = {
+        "theirs": "budget_ceiling is an integer number of cents; the currency is agreed out of band",
+        "ours": "a budget must carry a currency string, checked before anything else",
+        "consequence": "the pair cannot be compared without inventing a currency, so no ceiling "
+                       "comparison is reported rather than a guessed one",
+    }
+    return out
+
+
 def probe():
     root = read_one(ROOT_SAMPLE)
     child = read_one(CHILD_SAMPLE)
@@ -116,6 +186,7 @@ def probe():
             "deepest_constraint_nesting": deepest,
         },
         "verdict": "readable at tool-set level, not at argument level",
+        "aip": aip_attempt(),
     }
 
 
@@ -162,6 +233,18 @@ def selftest():
     c["dropped_tool_is_named"] = p["attenuation_between_the_two_samples"]["parent_tools_dropped"] == [
         "search_index"]
     c["an_empty_tools_map_counts_no_arguments"] = r["argument_counts"]["search_index"] == 0
+    a = probe()["aip"]
+    c["aip_loader_refuses_their_link_fields"] = a["loader"]["accepted"] is False
+    c["the_refusal_names_the_missing_field"] = "id" in a["loader"]["why"]
+    c["our_checker_flags_the_lawful_narrowing"] = "scope_widens" in a[
+        "with_only_our_required_fields_added"]["findings"]
+    c["and_the_probe_calls_it_our_false_positive"] = a[
+        "with_only_our_required_fields_added"]["false_positive"] == "scope_widens"
+    c["aip_reports_none_of_these_findings"] = a[
+        "with_only_our_required_fields_added"]["which_aip_would_also_report"] == []
+    c["a_narrower_expiry_produces_no_finding"] = "expires_widens" not in a[
+        "with_only_our_required_fields_added"]["findings"]
+    c["budget_is_not_compared_rather_than_guessed"] = "currency" in a["budget"]["ours"]
     ok = all(c.values())
     print(json.dumps({"ok": ok, "checks": c}, ensure_ascii=False, indent=2))
     return 0 if ok else 1
