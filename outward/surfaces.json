@@ -265,7 +265,7 @@
   }
  },
  "commands": {
-  "count": 55,
+  "count": 56,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -394,6 +394,9 @@
     "docs/orgs.md"
    ],
    "interop/proof_gap.py --check": [
+    "docs/runbook-proof-gap.md"
+   ],
+   "interop/proof_gap.py --fault": [
     "docs/runbook-proof-gap.md"
    ],
    "linkcheck.py": [
