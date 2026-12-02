@@ -91,7 +91,10 @@
       "review_by": "2027-06-30",
       "status": "active",
       "counterexample": null,
-      "transfer_check": "listed here because the defect it generalises recurred after it was recorded"
+      "transfer_check": "the defect recurred here on day 20; fixed on 2026-12-02 by parsing with date.fromisoformat and reporting an unparseable date as a failure",
+      "applied_in": "requirements/requirements.py",
+      "applied_on": "2026-12-02",
+      "applied_evidence": "python requirements/requirements.py --selftest"
     }
   ],
   "statuses": [
