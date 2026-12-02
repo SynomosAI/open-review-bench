@@ -76,6 +76,9 @@ jobs:
       - name: eleven dependencies, and a risk note that cannot be blank
         run: python3 risk/single_points.py --selftest && python3 risk/single_points.py --check
 
+      - name: three tasks, verdicts held to evidence
+        run: python3 drift/drift.py --selftest && python3 drift/drift.py --check
+
       - name: five lessons, each with a shelf life
         run: python3 lessons/lessons.py --selftest && python3 lessons/lessons.py --check
 
