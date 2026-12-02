@@ -1,7 +1,7 @@
 {
  "receipt_version": "1.1.0",
  "semantics": "uc30-record/1.1",
- "issued_at": "2026-12-02T17:56:26Z",
+ "issued_at": "2026-12-02T19:01:07Z",
  "subject": {
   "kind": "fixture-suite",
   "count": 64

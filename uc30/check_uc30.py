@@ -136,6 +136,51 @@ def verify_proof(index, size, leaf, proof, root):
     return sn == 0 and r == root
 
 
+def _consistency(m, hs, b=True):
+    """RFC 9162 consistency proof: the first m leaves are a prefix of this tree."""
+    n = len(hs)
+    if m == n:
+        return [] if b else [_root(hs)]
+    k = 1
+    while k * 2 < n:
+        k *= 2
+    if m <= k:
+        return _consistency(m, hs[:k], b) + [_root(hs[k:])]
+    return _consistency(m - k, hs[k:], False) + [_root(hs[:k])]
+
+
+def verify_consistency(m, n, first, second, proof):
+    """RFC 9162 §2.1.4.2: the tree of size n extends the one of size m."""
+    if m > n or m == 0:
+        return False
+    if m == n:
+        return not proof and first == second
+    if not proof:
+        return False
+    path = list(proof)
+    if m & (m - 1) == 0:          # exact power of two: the old root is a node of the new tree
+        path = [first] + path
+    fn, sn = m - 1, n - 1
+    while fn & 1:
+        fn >>= 1
+        sn >>= 1
+    fr = sr = path[0]
+    for c in path[1:]:
+        if sn == 0:
+            return False
+        if fn & 1 or fn == sn:
+            fr = _h(c, fr)
+            sr = _h(c, sr)
+            while fn != 0 and not (fn & 1):
+                fn >>= 1
+                sn >>= 1
+        else:
+            sr = _h(sr, c)
+        fn >>= 1
+        sn >>= 1
+    return sn == 0 and fr == first and sr == second
+
+
 # ---------- structure ----------
 
 def carrier(doc):
@@ -247,9 +292,30 @@ def fields(doc):
             if not verify_proof(i, len(leaves), leaf_hash(l['item_id'], l.get('artifact_sha256') or ''),
                                 l['proof'], declared_root[7:]):
                 broken.append(l['item_id'])
-        out['inclusion'] = ('fail', 'INCLUSION_PROOF_INVALID',
-                            'leaf %s has a proof that does not reach the root' % broken[0]) if broken \
-            else ('ok', None, 'root matches the leaf set')
+        prev = batch.get('prev')
+        if broken:
+            out['inclusion'] = ('fail', 'INCLUSION_PROOF_INVALID',
+                                'leaf %s has a proof that does not reach the root' % broken[0])
+        elif isinstance(prev, dict):
+            try:
+                m = int(prev.get('size'))
+                first = str(prev.get('root') or '')[7:]
+                proof = list(prev.get('proof') or [])
+            except (TypeError, ValueError):
+                out['inclusion'] = ('ne', 'CONSISTENCY_UNSTATED',
+                                    'batch.prev does not state a size, a root and a proof')
+            else:
+                if str(prev.get('root') or '')[:7] != 'sha256:':
+                    out['inclusion'] = ('fail', 'CONSISTENCY_INVALID',
+                                        'prev root is not a sha256 tree head')
+                elif not verify_consistency(m, len(leaves), first, computed_root[7:], proof):
+                    out['inclusion'] = ('fail', 'CONSISTENCY_INVALID',
+                                        'this batch does not extend the one before it (m=%d, n=%d)'
+                                        % (m, len(leaves)))
+                else:
+                    out['inclusion'] = ('ok', None, 'root matches the leaf set and extends %d leaves' % m)
+        else:
+            out['inclusion'] = ('ok', None, 'root matches the leaf set')
 
     claims = doc['claims']
     bad = [e['item_id'] for e in ev

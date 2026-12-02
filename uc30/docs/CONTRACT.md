@@ -1,16 +1,16 @@
-# Contract battery: 25 records, three buckets
+# Contract battery: 28 records, three buckets
 
-`python tools/contract_battery.py` builds 25 records from one honest baseline and asks the checker to judge each. Unlike the fixture suite, the expected answer here is written from the defect's **legal meaning**, not from what the checker happens to say, so the battery can disagree with the checker and that disagreement is the finding.
+`python tools/contract_battery.py` builds 28 records from one honest baseline and asks the checker to judge each. Unlike the fixture suite, the expected answer here is written from the defect's **legal meaning**, not from what the checker happens to say, so the battery can disagree with the checker and that disagreement is the finding.
 
 ## The three buckets
 
 | bucket | meaning | count | requirement |
 |---|---|---|---|
-| must refuse | a record a reviewer should not act on | 21 | FAIL or NOT EVALUABLE |
+| must refuse | a record a reviewer should not act on | 23 | FAIL or NOT EVALUABLE |
 | must keep | a record that is legal, written in a different timezone or at a boundary | 2 | PASS |
 | unverifiable by design | no external anchor exists, so a fully consistent forgery is indistinguishable | 2 | not counted either way |
 
-## Result: 21 / 21 refused, 2 / 2 kept, 2 declared open
+## Result: 23 / 23 refused, 3 / 3 kept, 2 declared open
 
 ```
 C01 structure: drop produced_by                     NOT EVALUABLE  PRODUCER_NOT_ENROLLED               refused
@@ -38,6 +38,9 @@ C22 stage: requirement target declares no type      NOT EVALUABLE  EVIDENCE_TYPE
 C23 evidence: a kind outside the taxonomy            NOT EVALUABLE  KIND_NOT_IN_TAXONOMY               refused
 C24 order: no production instant at all             NOT EVALUABLE  ORDER_UNSTATED                     refused
 C25 state: a successor with no predecessor digest    FAIL           PREDECESSOR_DIGEST_MISSING         refused
+C26 batch: a batch that extends the one before it   PASS           –                                   kept
+C27 batch: an entry rewritten under an old proof     FAIL           CONSISTENCY_INVALID                 refused
+C28 batch: a prev with no size and no digest         NOT EVALUABLE  CONSISTENCY_UNSTATED                refused
 ```
 
 C21–C25 were added after `tools/code_coverage.py` found five reason codes that no case could reach. A code nothing can trigger is either dead or untested, and a reader cannot tell which from the source; the battery now exercises all 31 codes the checker defines.

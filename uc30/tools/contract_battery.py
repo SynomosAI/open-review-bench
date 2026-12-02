@@ -141,6 +141,30 @@ def c25(d):
     d['evidence'][0]['state_version'] = 'psv-0002'   # a successor with no predecessor
 
 
+def _chain(d, size):
+    hs = [C.leaf_hash(l['item_id'], l['artifact_sha256']) for l in d['batch']['leaves']]
+    d['batch']['prev'] = {'size': size, 'root': 'sha256:' + C._root(hs[:size]),
+                          'proof': C._consistency(size, hs)}
+
+
+def c26(d):
+    _chain(d, 2)          # a batch that really does extend the one before it
+
+
+def c27(d):
+    # The proof is a real one for this tree, but the old root it is checked against
+    # belongs to a different history: local membership still holds, the chain does not.
+    hs = [C.leaf_hash(l['item_id'], l['artifact_sha256']) for l in d['batch']['leaves']]
+    other = list(hs)
+    other[0] = C.leaf_hash('d1', '9' * 64)
+    d['batch']['prev'] = {'size': 2, 'root': 'sha256:' + C._root(other[:2]),
+                          'proof': C._consistency(2, hs)}
+
+
+def c28(d):
+    d['batch']['prev'] = {'root': 'not-a-tree-head', 'proof': []}   # no size, no digest
+
+
 CASES = [
     ('C01 structure: drop produced_by', BASE, c01),
     ('C02 structure: empty evidence', BASE, c02),
@@ -167,10 +191,13 @@ CASES = [
     ('C23 evidence: a kind outside the taxonomy', BASE, c23),
     ('C24 order: no production instant at all', BASE, c24),
     ('C25 state: a successor with no predecessor digest', BASE, c25),
+    ('C26 batch: a batch that extends the one before it', AUTH, c26),
+    ('C27 batch: an entry rewritten under an old proof', AUTH, c27),
+    ('C28 batch: a prev that states no size and no digest', AUTH, c28),
 ]
 
 UNVERIFIABLE = {'C09', 'C11'}   # need an external anchor to catch, not a better self-check
-MUST_PASS = {'C04', 'C20'}      # legal records: a refusal here would be a false reject
+MUST_PASS = {'C04', 'C20', 'C26'}   # legal records: a refusal here would be a false reject
 
 
 def main():

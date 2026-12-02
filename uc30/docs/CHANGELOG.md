@@ -16,7 +16,7 @@ Scope: `check_uc30.py` and the fixture set. The v1.0 numbers are kept so anyone 
 | distinct reason codes | 16 | 18 |
 | `--metric` decided | 52 (wrong) | 53 |
 | `--metric` cannot determine | 0 (wrong) | 11 |
-| contract battery refusals | 0 / 9 | 21 / 21 |
+| contract battery refusals | 0 / 9 | 23 / 23 |
 | mutation score | not measured | 88.0 % (22/25) |
 | digest_stable | `30e36d64…68d1f` | `21a54ce4…856a4` |
 
@@ -43,6 +43,7 @@ The PASS count went up (26 → 31) even though the checker got stricter: the new
 - `--receipt`: a machine-readable summary of a run, explicitly `signed: false`. See `docs/RECEIPT.md`.
 - `tools/contract_battery.py` — 20 records in three buckets (must refuse / must keep / unverifiable without an anchor), 16/16 refusals, 2/2 legal records kept.
 - `tools/mutation_score.py` — relational-operator mutation of the decision functions only, 88.0 % MSI.
+- `batch.prev` — an RFC 9162 consistency proof, verified when a batch claims to extend the one before it; `tools/consistency_selfcheck.py` generates and verifies 780 `(m, n)` pairs and breaks five of them on purpose.
 - 12 new fixtures, each with a written `why`: grantee not enrolled, scope absent, authority ref mismatch, unregistered stage, truly expired `+08:00` grant, legal `+08:00` production time, stage type mismatch, expiry == commit, claim exactly 8 characters, single-leaf batch, four-leaf batch with proofs for every leaf, produced exactly at commit.
 
 ## Known, not fixed

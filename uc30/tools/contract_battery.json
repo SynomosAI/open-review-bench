@@ -175,10 +175,31 @@
    "reason": "PREDECESSOR_DIGEST_MISSING",
    "note": "refused",
    "unverifiable_without_anchor": false
+  },
+  {
+   "case": "C26 batch: a batch that extends the one before it",
+   "verdict": "PASS",
+   "reason": null,
+   "note": "kept as pass",
+   "unverifiable_without_anchor": false
+  },
+  {
+   "case": "C27 batch: an entry rewritten under an old proof",
+   "verdict": "FAIL",
+   "reason": "CONSISTENCY_INVALID",
+   "note": "refused",
+   "unverifiable_without_anchor": false
+  },
+  {
+   "case": "C28 batch: a prev that states no size and no digest",
+   "verdict": "NOT EVALUABLE",
+   "reason": "CONSISTENCY_UNSTATED",
+   "note": "refused",
+   "unverifiable_without_anchor": false
   }
  ],
- "refused": 21,
- "must_refuse": 21,
- "pass_kept": 2,
- "must_pass": 2
+ "refused": 23,
+ "must_refuse": 23,
+ "pass_kept": 3,
+ "must_pass": 3
 }

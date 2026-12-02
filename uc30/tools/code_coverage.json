@@ -5,6 +5,8 @@
   "BATCH_ROOT_MISMATCH",
   "CLAIM_TOO_THIN",
   "CLAIM_UNMAPPED",
+  "CONSISTENCY_INVALID",
+  "CONSISTENCY_UNSTATED",
   "DUPLICATE_ITEM",
   "EVIDENCE_TYPE_UNBOUND",
   "INCLUSION_MISMATCH",
@@ -215,6 +217,12 @@
   ],
   "PREDECESSOR_DIGEST_MISSING": [
    "C25 state: a successor with no predecessor digest"
+  ],
+  "CONSISTENCY_INVALID": [
+   "C27 batch: an entry rewritten under an old proof"
+  ],
+  "CONSISTENCY_UNSTATED": [
+   "C28 batch: a prev that states no size and no digest"
   ]
  },
  "unreachable": []

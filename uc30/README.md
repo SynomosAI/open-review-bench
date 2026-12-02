@@ -22,6 +22,7 @@ tools/add_boundary.py            boundary fixtures added because mutants survive
 tools/add_boundary2.py           four-leaf tree and equal-instant ordering
 tools/code_coverage.py           which reason codes a case can actually reach
 tools/receipt_selfcheck.py       sign a receipt with an external key, then try to break it
+tools/consistency_selfcheck.py   RFC 9162 consistency proofs, generated, verified, then broken
 ```
 
 ## Run it
@@ -32,9 +33,10 @@ python check_uc30.py --report           # 64 records, 1280 slots
 python check_uc30.py --metric           # decided 53 | cannot determine 11
 python check_uc30.py --stable-check     # digest 21a54ce4…856a4, twice
 python check_uc30.py --receipt          # unsigned, by design
-python tools/contract_battery.py        # 21/21 refused, 2/2 kept, 2 open
-python tools/code_coverage.py           # 31 reason codes, 31 reachable
+python tools/contract_battery.py        # 23/23 refused, 3/3 kept, 2 open
+python tools/code_coverage.py           # 33 reason codes, 33 reachable
 python tools/receipt_selfcheck.py       # 5/5 sign-verify checks
+python tools/consistency_selfcheck.py   # 780 proofs + 5 negative controls
 python tools/mutation_score.py          # 88.0 % MSI
 ```
 
