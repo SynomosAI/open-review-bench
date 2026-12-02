@@ -28,7 +28,7 @@
 
 ## 回执长什么样
 
-一条回执是 `claims/outside_receipts.jsonl` 里的一行，带八个字段。这八个字段就是一个评测者若要让自己的复核可被读作「独立」时必须披露的东西，所以形状在这里定死，而不是每来一份就现造一套：
+一条回执是 `claims/outside_receipts.jsonl` 里的一行。八个字段是一个评测者若要让自己的复核可被读作「独立」时必须披露的东西，所以形状在这里定死，而不是每来一份就现造一套。第九个字段 `identity` 是 2026-12-03 补的，原因写在 `gaming/vectors.json` 的 g7 里：只写一个 `reviewer` 名字，那是填表人给自己起的名字，谁也拦不住把别人的名字填进去。
 
 | 字段 | 必须写什么 |
 |---|---|
@@ -40,8 +40,11 @@
 | `evidence_source` | 证据从哪来：自己跑、拿到的副本、报告 |
 | `review_status` | 完整、部分、已撤回 |
 | `independence` | `independent`，或如实写出更弱的值：`self-review`、`second-run-by-us`、`maintainer` |
+| `identity` | `{"basis": …, "pointer": …}`，四选一：`public-key`（密钥指纹）、`organization-domain`（域名）、`persistent-id`（ORCID 或 DOI）、`signed-artifact`（签过的 `https://` 页面）；`username-only` 会被点名退回 |
 
-最后一个字段决定这条回执能不能把主张抬到 E3。自称 `self-review`、`second-run-by-us`、`maintainer` 的回执仍然是回执，只是不构成独立的证据，检查器照此计数。缺 `coi` 或写空的回执一律拒收——因为「漏写」与「写了无」是两回事，事后读者分不出来。
+`receive/identity.py` 只判形状：指针像不像它那样的东西。它证明不了复核人就是那个人；通过这一关的回执记为「可核验」，从不记为「我们已核验」。
+
+`independence` 字段决定这条回执能不能把主张抬到 E3。自称 `self-review`、`second-run-by-us`、`maintainer` 的回执仍然是回执，只是不构成独立的证据，检查器照此计数。缺 `coi` 或写空的回执一律拒收——因为「漏写」与「写了无」是两回事，事后读者分不出来。
 
 ## 它不做什么
 
