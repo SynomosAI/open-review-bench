@@ -84,3 +84,20 @@ conditions across nine projects. What exists here is one line of that: `budget_w
 That is a budget rule for a chain of delegated steps, not a resource budget for a set of agents,
 and there is no pool, no priority order, no capacity, and no second project in this repository to
 schedule against. Nine projects, one maintainer, one work copy: the scheduler is the person.
+
+## day17 - the ask became checkable, and a page our own count does not see
+
+`outreach/letter_check.py` imports the real validator and runs it over the receipt printed in the
+review request. First run: the letter asked for `"independence": "outside"`, which is not in the
+vocabulary (`independent`, `self-review`, `second-run-by-us`, `maintainer`). A stranger following
+the letter exactly would have had the receipt refused. Fixed, and now CI step 24 fails if the
+offered example and the validator ever disagree again.
+
+The invitation is now reachable from the repository itself: a section in `README.md`, and an issue
+form at `.github/ISSUE_TEMPLATE/review-invitation.md` for a reviewer who would rather open the
+conversation than wait to be asked. Nothing has been posted anywhere; no recipient is named.
+
+Carried defect, and it is the same family as g6: `panorama.py` skips directories whose name starts
+with a dot, so the issue form is a page a stranger reads and our published page count does not see.
+Page count stayed 66 while the tree gained a page. Not fixed here, because fixing the skip rule
+recounts every published number; recorded instead.
