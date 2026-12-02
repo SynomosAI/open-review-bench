@@ -95,7 +95,7 @@
    "id": "scorecard",
    "layer": "peer",
    "work": "OpenSSF Scorecard",
-   "url": "https://github.com/ossf/scorecard",
+   "url": "https://scorecard.dev/",
    "label": "Unsupported",
    "read_date": "2026-12-03",
    "verified_by": "us",
