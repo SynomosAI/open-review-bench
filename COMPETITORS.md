@@ -11,42 +11,53 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
 - **draft-prakash-aip** — Partial, read 2026-12-03 — <https://datatracker.ietf.org/doc/draft-prakash-aip/> — we lack: an execution of their §3.4 wildcard semantics against a running implementation; we read the draft and re-implement its rules in our own files
   - what they specify: a normative attenuation walk: at each hop, tools, budget, domains and time may only narrow, with a bound on depth and named failures
   - in their words (sentence): "Section 3 defines the chain and its attenuation invariant, Section 4 the verification algorithm, and Section 5 two encodings."
+  - what that quote does and does not support: supports that the draft contains a chain model with one attenuation invariant and two encodings; it does not show that our seven checks are that invariant, nor that either encoding verifies under our reader.
 - **draft-niyikiza-oauth-attenuating-agent-tokens** — Partial, read 2026-12-03 — <https://datatracker.ietf.org/doc/draft-niyikiza-oauth-attenuating-agent-tokens/> — we lack: a parser for their typed constraint grammar; our argument-subsumption check works on our own JSON schema, not on theirs
   - what they specify: a typed constraint vocabulary with a normative subsumption relation, so monotonicity is checkable structurally without calling a service
   - in their words (sentence): "AATs use typed constraints with structural subsumption, a bound on delegation depth, and holder-bound proof of possession at each invocation."
+  - what that quote does and does not support: supports that AATs define structural subsumption, a depth bound and holder-bound proof at each invocation; it does not show that we parse their constraint grammar - we do not.
 - **draft-asor-wimse-agent-delegation-chain** — Partial, read 2026-12-03 — <https://www.ietf.org/archive/id/draft-asor-wimse-agent-delegation-chain-00.html> — we lack: signature verification: our seven adversarial chains (interop/wimse_vectors.py) exercise the seven categories as shape rules, but an unsigned chain and a forged one are identical to us, and we have never run attenu-guard's own vectors
   - what they specify: a delegation-chain format with one invariant - each hop narrows the last - and Appendix B that names a reference implementation (attenu-guard) plus seven vector categories: widened scope, exceeded ceiling, spliced parent, exceeded depth, non-monotonic expiry, revoked entry, replayed token
   - in their words (sentence): "A permissively licensed reference implementation (the "attenu-guard" library) and a set of offline-verification test vectors (chains that MUST verify and adversarial chains that MUST be rejected: widened scope, exceeded ceiling, spliced parent, exceeded depth, non-monotonic expiry, revoked entry, replayed token) accompany this draft and are intended for interoperability testing across independent implementations."
+  - what that quote does and does not support: supports that the vectors accompany the draft rather than sit inside Appendix B; it does not show that we ever ran them, and we have not.
 - **RFC 9396** — Conceptual, read 2026-12-03 — <https://www.rfc-editor.org/rfc/rfc9396> — we lack: a normative-grammar parser for authorization_details; our checks never touch an OAuth message
   - what they specify: one request parameter, authorization_details, carrying fine-grained authorization data in OAuth messages
   - in their words (sentence): "The registration of authorization details types with the AS is outside the scope of this specification."
+  - what that quote does and does not support: supports that registering authorization details types is outside the RFC's scope; it does not describe how the parameter narrows anything, and the page's other mentions are JSON examples, not prose.
 - **draft-stone-aivs** — Conceptual, read 2026-12-03 — <https://datatracker.ietf.org/doc/html/draft-stone-aivs> — we lack: a mapping past field names: we compare the field set and have never walked one of their flows end to end
   - what they specify: an audit/attestation vocabulary with issuer, subject and relying-party roles, and a registry of identifiers
   - in their words (run): "AIVS does not include external time attestation (e.g., RFC 3161). Implementations requiring trusted timestamps SHOULD layer RFC 3161 on"
+  - what that quote does and does not support: supports that AIVS leaves external time attestation out; it does not carry the field set we compare, which came from other sections we read the same day.
 
 ## Peers: other assurance instruments, the things that would grade us
 
 - **OpenSSF Scorecard** — Unsupported, read 2026-12-03 — <https://scorecard.dev/> — we lack: a score with published weights and any adopter displaying it; our checks report pass/fail, never a number someone else quotes
   - what they specify: a set of automated repository-hygiene checks with published weights, rolled into one number projects display
   - in their words (sentence): "We rely on Security Scorecards i.e., OpenSSF Scorecard to ensure we follow secure development best practices."
+  - what that quote does and does not support: supports that a named adopter relies on Scorecard for secure-development practice; it does not show the weights behind any score, so our row cannot claim to reproduce one.
 - **SLSA** — Unsupported, read 2026-12-03 — <https://slsa.dev/> — we lack: provenance for our own build: we cannot say which machine or command produced these files, which is exactly what SLSA would ask us
   - what they specify: build levels tied to provenance attestations, so a consumer can check what produced an artifact rather than trusting the producer
   - in their words (sentence): "Here’s the documentation behind the framework, with use cases, specific threats (and their prevention), provenance and fully detailed requirements."
+  - what that quote does and does not support: supports that the documentation covers threats, provenance and detailed requirements; it does not show that we produce provenance for our own build - we cannot.
 
 ## Downstream: implementations that would consume a finding
 
 - **Eclipse Biscuit** — Conceptual, read 2026-12-03 — <https://doc.biscuitsec.org/> — we lack: a running implementation to test against: every check in this repository reads files, none calls a verifier
   - what they specify: decentralized verification with public keys and offline attenuation; policy enforced with a logic language
   - in their words (run): "With Eclipse Biscuit, you can: allow decentralized verification through public key cryptography allow offline attenuation where, from each token, a new one with narrower rights can be generated"
+  - what that quote does and does not support: supports that tokens can be attenuated offline into narrower ones with a logic language; it does not show any implementation we ran, because we ran none.
 - **OpenFGA** — Unsupported, read 2026-12-03 — <https://openfga.dev/> — we lack: any query against a decision engine: we have no runtime component that answers an authorization question
   - what they specify: relation-based fine-grained authorization: a model in a DSL plus relationship tuples, answered at runtime
   - in their words (run): "OpenFGA takes the best ideas from Google's Zanzibar paper for Relationship-Based Access Control, and also solves problems for Role-based Access Control and Attribute-Based Access Control use cases."
+  - what that quote does and does not support: supports that OpenFGA models relations on the Zanzibar idea; it does not show a decision our checks make, since we make none.
 - **SPIFFE / SPIRE** — Unsupported, read 2026-12-03 — <https://spiffe.io/> — we lack: a deployment: no SPIRE server has ever run against these checks, so our workload-identity claims are read, not exercised
   - what they specify: workload identity issued at runtime, with short-lived credentials and a registry of workloads
   - in their words (run): "strongly attested, cryptographic identities to workloads across a wide variety of platforms"
+  - what that quote does and does not support: supports that SPIFFE and SPIRE assert cryptographic workload identities; it does not show a deployment that has run against our checks, and none has.
 
 ## Adjacent: research lineage, where the ideas came from
 
 - **Macaroons** — Conceptual, read 2026-12-03 — <https://www.ndss-symposium.org/ndss2014/macaroons-cookies-contextual-caveats-decentralized-authorization-cloud/> — we lack: the paper's security analysis: the chain mechanism is now reproduced mechanically (interop/macaroon_step.py, 7 checks), but not one proof step of their analysis, and nothing runs against an implementation
   - what they specify: credentials with nested chained MACs; any holder attenuates by appending a caveat; the service checks every caveat when it is used
   - in their words (run): "Macaroons: Cookies with Contextual Caveats for Decentralized Authorization in the Cloud"
+  - what that quote does and does not support: supports that the paper is about chained-HMAC credentials carrying caveats; it does not carry the paper's security analysis, and we reproduce the chain mechanism only.
