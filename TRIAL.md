@@ -1358,3 +1358,23 @@ Where the three rows stand after this round's page hunt, all with counts measure
   fiction. That is a limit of our instrument, not of the paper.
 
 So the count stays 8 of 11, and now for a reason that is printed three times rather than argued once.
+
+## day 59 (continued 6) - CI tested a tree it was not labelled with
+
+Tonight's third unexplained red sent me to the workflow itself, and the defect was ours, not the
+dispatcher's. CI began with `git clone --depth 1 ... .`, which clones the **default branch head**. It never
+checked out the commit the run is labelled with. On a push those coincide, which is why fifty-two green
+runs said nothing about it. On anything else - a dispatch to an older ref, a pull request - the run wears
+one commit's name and tests another tree's contents.
+
+The fix, in one step, without any action: fetch `$GITHUB_SHA` at depth one, detach onto `FETCH_HEAD`, read
+`refs/heads/main` from the remote, and print which case you are in - "this run tests the head of main (<sha>)"
+or a warning naming both commits when they differ. The label and the tree can no longer disagree silently.
+
+I also shipped a guard against removing that step: `exit/exit_test.py` now reddens when the workflow has no
+`git checkout --detach FETCH_HEAD` on `"$GITHUB_SHA"`, with a selftest line of its own.
+
+What this does not fix, and should be said plainly: a `workflow_dispatch` pointed at an *older* ref runs the
+workflow file that old commit carries, so its steps and its expectations are that commit's. Our side cannot
+change what an old tree says about itself. What we can do - and now do - is make every run we control
+report the commit it actually read, and refuse to run a workflow that stops doing that.
