@@ -425,11 +425,11 @@
    "task": "what a signature can and cannot do",
    "outcome": "O5",
    "deliverable": "interop/proof_gap.py",
-   "sha256": "9d71907c5613241714f975a79482543b3e6dca96cadfddc105dae9daceafbea4",
+   "sha256": "5e52c1801c0abc34ca89666f0fad6a59f0a3fa381927722d14d239a9f113b12a",
    "command": "python interop/proof_gap.py --check",
    "verdict": "UNVERIFIED",
    "reviewed_on": "2026-12-03",
-   "review_scope": "counts signature/mac/proof fields over 22 hops of our own chains (zero), and verifies an HMAC the file itself attaches; it does not verify WIMSE signatures and never touches the draft's vectors; and the five stable output lines it prints must equal the block quoted in docs/runbook-proof-gap.md, so a stranger's expected output cannot drift",
+   "review_scope": "counts signature/mac/proof fields over 22 hops of our own chains (zero), and verifies an HMAC the file itself attaches; it does not verify WIMSE signatures and never touches the draft's vectors; and the five stable output lines it prints must equal the block quoted in docs/runbook-proof-gap.md, so a stranger's expected output cannot drift; a reader can provoke five named faults and the gate must report each one, and the fault block quoted in the runbook is compared like the summary block",
    "verification_method": "own run in CI; no third party has run it, and it establishes nothing about the draft's own test vectors",
    "history": [
     {
@@ -439,6 +439,10 @@
     {
      "on": "2026-12-03",
      "why": "the runbook is now part of the promise: numbers a stranger reads are checked"
+    },
+    {
+     "on": "2026-12-03",
+     "why": "the runbook now shows how it fails, not only how it passes"
     }
    ]
   }
