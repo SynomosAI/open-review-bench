@@ -41,7 +41,11 @@
    "quote_alternative": "For every action it lets a relying party answer three questions from the presented token: who authorized the action, through which delegation chain, and with what constraints at each hop.",
    "quote_choice": "It is the draft's own statement of what AIP is for, which reads like a summary of the invariant; quoting it would have described the ambition and skipped the rule the enforcement point has to apply.",
    "quote_alternative_found": true,
-   "quote_alternative_word_bounded": true
+   "quote_alternative_word_bounded": true,
+   "quote_alternative_defect": {
+    "code": "missing_anchor",
+    "token": ""
+   }
   },
   {
    "id": "aat",
@@ -71,7 +75,11 @@
    "quote_alternative": "Biscuit expresses policies in a Datalog variant evaluated at verification time.",
    "quote_choice": "It sits in their related work about another system, so a reader would have taken it as AAT's own design; the sentence we quote states the constructs AAT itself relies on.",
    "quote_alternative_found": true,
-   "quote_alternative_word_bounded": true
+   "quote_alternative_word_bounded": true,
+   "quote_alternative_defect": {
+    "code": "other_system",
+    "token": "Biscuit"
+   }
   },
   {
    "id": "wimse_chain",
@@ -98,7 +106,11 @@
    "quote_alternative": "This document defines the Agent Delegation Chain: a profile of OAuth 2.0 JWT access tokens (RFC 9068) that carries authority as Rich Authorization Requests (RFC 9396)",
    "quote_choice": "It says what the container is; the row's claim is what an enforcement point must be able to check, so the definition would have described the envelope and not the rule.",
    "quote_alternative_found": true,
-   "quote_alternative_word_bounded": true
+   "quote_alternative_word_bounded": true,
+   "quote_alternative_defect": {
+    "code": "no_consequence",
+    "token": "attenuation"
+   }
   },
   {
    "id": "rfc9396",
@@ -127,7 +139,11 @@
    "quote_alternative": "In addition to the user authorizing less than what the client requested, there are some use cases where the AS enriches the data in an authorization details object.",
    "quote_choice": "That sentence is about the AS adding data, the opposite direction from narrowing; quote it and this row would look like the RFC discusses narrowing when it discusses enrichment.",
    "quote_alternative_found": true,
-   "quote_alternative_word_bounded": true
+   "quote_alternative_word_bounded": true,
+   "quote_alternative_defect": {
+    "code": "different_subject",
+    "token": "enriches"
+   }
   },
   {
    "id": "aivs",
@@ -154,7 +170,11 @@
    "quote_alternative": "Implementations requiring key authenticity SHOULD use a separate trust registry or Verifiable Credentials.",
    "quote_choice": "It answers a different gap - whose key this is - and picking it would have let the row look covered on authenticity while saying nothing about timestamps.",
    "quote_alternative_found": true,
-   "quote_alternative_word_bounded": true
+   "quote_alternative_word_bounded": true,
+   "quote_alternative_defect": {
+    "code": "different_subject",
+    "token": "key authenticity"
+   }
   },
   {
    "id": "scorecard",
@@ -181,7 +201,11 @@
    "quote_alternative": "It was created by OSS developers to help improve the health of critical projects that the community depends on.",
    "quote_choice": "It explains who made Scorecard and why, not what a check computes; the row's claim is about a series of automated checks, so origin tells a reader nothing about method.",
    "quote_alternative_found": true,
-   "quote_alternative_word_bounded": true
+   "quote_alternative_word_bounded": true,
+   "quote_alternative_defect": {
+    "code": "missing_anchor",
+    "token": ""
+   }
   },
   {
    "id": "slsa",
@@ -208,7 +232,11 @@
    "quote_alternative": "We’ve put together a walkthrough with the steps you’ll need to take and available tools you can use.",
    "quote_choice": "That is a pointer to a tutorial. Quoting it would have supported 'they publish tools', which is true and useless for the claim that provenance is what SLSA is built on.",
    "quote_alternative_found": true,
-   "quote_alternative_word_bounded": true
+   "quote_alternative_word_bounded": true,
+   "quote_alternative_defect": {
+    "code": "missing_anchor",
+    "token": ""
+   }
   },
   {
    "id": "biscuit",
@@ -238,7 +266,11 @@
    "quote_alternative": "Each block contains the serialized Datalog, the next public key, and the signature by the previous key.",
    "quote_choice": "It describes the block layout and stops before the consequence; the sentence we quote says attenuation happens by signing a new block, which is the part a verifier would have to act on.",
    "quote_alternative_found": true,
-   "quote_alternative_word_bounded": true
+   "quote_alternative_word_bounded": true,
+   "quote_alternative_defect": {
+    "code": "no_consequence",
+    "token": "attenuate"
+   }
   },
   {
    "id": "openfga",
@@ -265,7 +297,11 @@
    "quote_alternative": "Below are explanations of basic FGA concepts, like type and authorization model , and a playground to test your knowledge.",
    "quote_choice": "That is page furniture pointing at explanations - quoting a table of contents - while the sentence we quote states the operation a check performs.",
    "quote_alternative_found": true,
-   "quote_alternative_word_bounded": true
+   "quote_alternative_word_bounded": true,
+   "quote_alternative_defect": {
+    "code": "page_chrome",
+    "token": ""
+   }
   },
   {
    "id": "spire",
@@ -292,7 +328,11 @@
    "quote_alternative": "SPIFFE, the Secure Production Identity Framework For Everyone (SPIFFE) Project defines a framework and set of standards for identifying and securing communications between application services.",
    "quote_choice": "It defines the framework; the gap this row records is a deployment, so the framework sentence hides the piece that has to run.",
    "quote_alternative_found": true,
-   "quote_alternative_word_bounded": true
+   "quote_alternative_word_bounded": true,
+   "quote_alternative_defect": {
+    "code": "different_subject",
+    "token": "framework"
+   }
   },
   {
    "id": "macaroons",
@@ -321,7 +361,11 @@
    "quote_alternative": "Unlike cookies, macaroons support efficient, widely-applicable forms of decentralized delegation, with expressiveness that rivals public-key-based mechanisms like SPKI/SDSI.",
    "quote_choice": "It makes a comparison we cannot test; the sentence we quote states what caveats confine, which is the behaviour our reproduced step actually touches.",
    "quote_alternative_found": true,
-   "quote_alternative_word_bounded": true
+   "quote_alternative_word_bounded": true,
+   "quote_alternative_defect": {
+    "code": "comparative",
+    "token": ""
+   }
   }
  ]
 }
