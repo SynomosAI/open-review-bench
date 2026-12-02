@@ -336,11 +336,11 @@
    "task": "the four-layer table",
    "outcome": "O5",
    "deliverable": "competitors/check.py",
-   "sha256": "392083d20800b3e06fb6d761481adf9beb818341c21301eeebed39ac5a568d01",
+   "sha256": "f108913534a3109216f8d73e35370e3e637f501c31fa411576371d57091d99d0",
    "command": "python competitors/check.py --selftest",
    "verdict": "UNVERIFIED",
    "reviewed_on": "2026-12-03",
-   "review_scope": "11 rows in four layers, each with what_we_lack and a probe-measured URL; the page is rendered from the rows; every row also carries an anchor phrase that must appear on the page it cites, measured by --probe",
+   "review_scope": "11 rows in four layers, each with what_we_lack and a probe-measured URL; the page is rendered from the rows; every row also carries an anchor phrase that must appear on the page it cites, measured by --probe; every row also must quote an 80-character run of the page's own text, matched verbatim after whitespace normalisation",
    "verification_method": "own run; no author of these works has read the table, so verified_by is 'us' on every row",
    "history": [
     {
@@ -350,6 +350,10 @@
     {
      "on": "2026-12-03",
      "why": "an anchor was added after a row spent a month claiming vectors the appendix does not contain"
+    },
+    {
+     "on": "2026-12-03",
+     "why": "one word proves too little, so a literal run of the page was added as a floor"
     }
    ]
   },
