@@ -1,7 +1,7 @@
 {
   "note": "Every script in the tree is either governed by a requirement row or declared out of scope here with a category and a sentence saying why. The ratio is the honest number: 8 of 44 scripts have a requirement behind them. Declaring the rest out of scope is not coverage; it is the absence of coverage made visible.",
   "checked_on": "2026-12-02",
-  "scripts_counted": 45,
+  "scripts_counted": 46,
   "governed_by_a_requirement": [
     "delegation/chain_check.py",
     "claims/evidence_levels.py",
@@ -176,6 +176,12 @@
       "why_out_of_scope": "reaches a host; never in CI's --check path, and needs a network a fork may not have"
     },
     {
+      "path": "receive/ingest.py",
+      "category": "gate",
+      "what": "ingest.py",
+      "why_out_of_scope": "refuses a receipt the validator would already refuse, or refuses one that claims independence from a maintainer account"
+    },
+    {
       "path": "requirements/requirements.py",
       "category": "ledger",
       "what": "Requirement integrity: a review is valid for the bytes that were reviewed, and no others.",
@@ -236,6 +242,6 @@
       "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
     }
   ],
-  "panorama_style_count": 44,
+  "panorama_style_count": 45,
   "count_disclosure": "PANORAMA.md 报的是 panorama_style_count；本账多算 uc30/ 下的脚本，因为 panorama.py 按名字跳过 uc30。两个数不同是已知口径差，检查器要求差值正好等于被跳过的那几个。"
 }
