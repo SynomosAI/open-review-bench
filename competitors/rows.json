@@ -56,8 +56,8 @@
    "read_date": "2026-12-03",
    "verified_by": "us",
    "reachable": true,
-   "what_they_specify": "a delegation-chain format with seven worked vectors in Appendix B, so a chain can be checked for shape and for who was allowed to sign what",
-   "what_we_lack": "signature verification: we cannot verify any of the seven vectors, so we cannot tell a valid chain from a forged one",
+   "what_they_specify": "a delegation-chain format with one invariant - each hop narrows the last - and Appendix B that names a reference implementation (attenu-guard) plus seven vector categories: widened scope, exceeded ceiling, spliced parent, exceeded depth, non-monotonic expiry, revoked entry, replayed token",
+   "what_we_lack": "signature verification: our seven adversarial chains (interop/wimse_vectors.py) exercise the seven categories as shape rules, but an unsigned chain and a forged one are identical to us, and we have never run attenu-guard's own vectors",
    "maps": {},
    "status": 200
   },
