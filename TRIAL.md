@@ -1164,3 +1164,21 @@ refused. Both pages list the code beside the reason.
 What this still cannot do: the codes cover seven kinds of weakness and a sentence can be weak in a
 kind that is not on the list. `no_consequence` also trusts one token, so a sentence that reaches the
 word without the sense would pass. This narrows the lie; it does not remove it.
+
+## day 57 - a word in brackets is not an assertion
+
+`no_consequence` was the weakest of the seven codes: it asked whether the chosen quote contained the
+consequence word, and a word can sit inside a parenthetical aside and mean nothing. A sentence could
+pass by writing "(attenuation is the point)".
+
+Now the word has to occur outside parentheses, square brackets and quotation marks in the chosen quote.
+The check walks the string, tracks bracket depth and open quotes, and only counts occurrences at depth
+zero. A self-check pins the case: a quote whose only "attenuation" sits in brackets is refused.
+
+Both rows that use this code were already clean - WIMSE's quote asserts attenuation across a depth-two
+chain, Biscuit's asserts a new block being signed - so nothing changed on the page. That is also the
+honest part: this closes a hole that nobody had fallen into yet, and a hole closed before use is not
+evidence that the earlier text was right, only that it was not wrong in this way.
+
+The self-check count in this file is now 32. What this still cannot do: depth zero in a string is not
+meaning. "Attenuation" outside brackets, in the middle of a disclaimer, still passes.
