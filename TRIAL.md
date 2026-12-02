@@ -577,6 +577,9 @@ in the thing being fixed:
   must exist in a fresh checkout (`in_clone`), the stale rule applies only to those, and the walk skips
   `.git` as code rather than as a declaration. Both cases were then re-tested in a copied tree with the
   local-only directories left out: clean, and a planted `_sneak/` still fails.
+- and then step 39 failed a fourth time on `FAIL hidden directory: __pycache__`, which is a directory
+  CI creates by itself. Bytecode caches and `.git` are now skipped by the walk as non-content, and the
+  hidden-directory rule no longer sees them.
 
 That is the seventh time in this repository that a gate caught me on the day I wrote the gate. It is
 also the reason the gates exist: the defect was invisible on the machine that had the directories.
