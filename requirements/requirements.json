@@ -79,11 +79,11 @@
    "task": "competitors page",
    "outcome": "O4",
    "deliverable": "COMPETITORS.md",
-   "sha256": "34d53e612841df8c4310493ae5fead4ce72db8933b33880bb7b2b4963af578fc",
+   "sha256": "541b0b94ba53afd20856541d02407e951398fdde90f7cd867716d7e89ca713e7",
    "command": "python linkcheck.py",
    "verdict": "UNVERIFIED",
    "reviewed_on": "2026-12-03",
-   "review_scope": "eleven rows, eleven whole-sentence quotes opening at a stop, four layers",
+   "review_scope": "eleven rows, each with a passed-over sentence and a reason, four layers",
    "verification_method": "own run, single operator",
    "history": [
     {
@@ -129,6 +129,10 @@
     {
      "on": "2026-12-03",
      "why": "the label 'whole sentence' is now checked against the page, not trusted"
+    },
+    {
+     "on": "2026-12-03",
+     "why": "a quote now has to show what it passed over, not only what it says"
     }
    ]
   },
@@ -356,7 +360,7 @@
    "task": "the four-layer table",
    "outcome": "O5",
    "deliverable": "competitors/check.py",
-   "sha256": "f1162fa1ebb0d7c2b7207d8235944a68bfb1dade8535c1f9e8e53042ef74aa5f",
+   "sha256": "0fb47eb6c3d4a6584e5b4412429eaf9f522ae594b95d8c2a67f1b924cc5b3295",
    "command": "python competitors/check.py --selftest",
    "verdict": "UNVERIFIED",
    "reviewed_on": "2026-12-03",
@@ -394,6 +398,10 @@
     {
      "on": "2026-12-03",
      "why": "a quote that calls itself a sentence now has to open after a stop, or the row fails"
+    },
+    {
+     "on": "2026-12-03",
+     "why": "naming a second sentence is required, and it is checked against the page"
     }
    ]
   },
