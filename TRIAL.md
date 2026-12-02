@@ -122,3 +122,29 @@ test of it worth recording.
 Still not true: two other pages (`docs/delegation.md`, the gap-card counts) were corrected to match
 running scripts the day before, and neither is generated. The number guard covers three facts out of
 roughly thirty prose numbers, so "our prose numbers are right" remains false as a general claim.
+
+
+## day19 - three counts, three scopes, and the Chinese page that never got the fix
+
+`panorama.py`, `outward_check.py` and `zh_cover.py` each count pages, and they disagreed by up to
+five. Two of the three skipped every directory starting with a dot, which meant the issue form a
+stranger can fill in was invisible to two counts and, from day17, recorded rather than fixed. The
+skip rule now excludes `.git` only. Pages move to 67 (panorama) and 66 (zh coverage); the surface
+list stays at 62 by choice, because the `ats/` markdown twins and the `.github` templates are not
+pages we point a stranger at.
+
+The differences are now a declared artefact, `docs/counts.json`, and `docs/number_check.py` fails
+if the sets stop differing exactly as declared - a page entering or leaving a scope is a check now,
+not a silent drift in a published number.
+
+`docs/delegation.zh-CN.md` still said the checker ran 21 checks. The English page had been corrected
+two days earlier and the Chinese one was not touched, which is the ordinary way a bilingual pair
+diverges. `README.md`'s Chinese line still said the gap cards run 7 checks. Both fixed, and both
+facts are now guarded in the number check, so the guard covers the Chinese pages rather than the
+English ones only.
+
+`zh_drift.py` then reported 1 pair of 22 with different shape: the Chinese invitation letter was
+missing `Proposed source` and `Contact`. Written; the reading is 20 same / 0 differ / 2 bilingual.
+
+None of this is verified by anybody outside. It is four counts that now agree with their own scripts,
+which is a weaker statement than "the numbers are right".
