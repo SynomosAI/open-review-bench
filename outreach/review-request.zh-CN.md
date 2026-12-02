@@ -22,8 +22,11 @@ python outward_check.py --check
 ```json
 {"claim": "R7", "reviewer": "<你的名字>", "affiliation": "<你的机构，或 'independent'>",
  "coi": "none declared", "scope": "ran linkcheck.py and outward_check.py --check on <commit>",
- "evidence_source": "own run", "review_status": "reviewed", "independence": "independent"}
+ "evidence_source": "own run", "review_status": "reviewed", "independence": "independent",
+ "identity": {"basis": "<见下>", "pointer": "<第三方可核验的那样东西>"}}
 ```
+
+`identity` 这一块是我们发现自己有个洞之后补的：只写一个 `reviewer` 名字，那是你给自己起的名字，谁也拦不住有人把别人的名字填进去。请点名一样别人能查的东西，四选一——`public-key` 配密钥指纹、`organization-domain` 配你所属机构的域名、`persistent-id` 配 ORCID 或 DOI、`signed-artifact` 配一个你签过的 `https://` 页面。`username-only` 这一种会被点名退回。我们也不会替你去核，回执里会把这一点写清楚。
 
 如果任一命令失败，照样写这份回执，把 `"review_status"` 写成 `"failed"` 并附上输出。
 **一份失败的回执对本站与一份通过的回执同样有用**，因为两者都是证据，都不是猜测。
