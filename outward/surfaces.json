@@ -267,7 +267,7 @@
   }
  },
  "commands": {
-  "count": 52,
+  "count": 53,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -391,6 +391,9 @@
    "interop/filed.py --template": [
     "interop/FILING.md",
     "interop/FILING.zh-CN.md"
+   ],
+   "interop/parse_probe.py": [
+    "docs/orgs.md"
    ],
    "linkcheck.py": [
     "outreach/review-request.md",
