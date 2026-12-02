@@ -143,11 +143,14 @@ def aip_attempt():
         "findings": [f for _, f in findings],
         "which_aip_would_also_report": [],
         "false_positive": "scope_widens" if any(f == "scope_widens" for _, f in findings) else None,
+        "was_false_positive_before_2026_12_03": "scope_widens",
         "explanation": "L0 permits 'tool:*' and L1 declares 'tool:search'. Their section 3.4 says an "
-                       "ancestor wildcard permits a narrower literal, so this hop narrows. Our "
-                       "comparison is literal set membership with no wildcard rule, so it reports "
-                       "the hop as widening: a false finding produced by our reader, on a chain "
-                       "their rules call correct.",
+                       "ancestor wildcard permits a narrower literal, so this hop narrows. On "
+                       "2026-12-02 our comparison was literal set membership with no wildcard rule "
+                       "and reported this hop as widening: a false finding produced by our reader, "
+                       "on a chain their rules call correct. On 2026-12-03 the wildcard rule was "
+                       "implemented in delegation/chain_check.py against the clause text and four "
+                       "self-checks, so the finding is gone. What is still ours is the finding below.",
     }
     out["with_only_our_required_fields_added"]["our_dialect_artifacts"] = [
         "authority_not_resolvable: our finding wants a hop id to resolve to; AIP establishes order "
@@ -239,10 +242,12 @@ def selftest():
     a = probe()["aip"]
     c["aip_loader_refuses_their_link_fields"] = a["loader"]["accepted"] is False
     c["the_refusal_names_the_missing_field"] = "id" in a["loader"]["why"]
-    c["our_checker_flags_the_lawful_narrowing"] = "scope_widens" in a[
+    c["our_checker_no_longer_flags_the_lawful_narrowing"] = "scope_widens" not in a[
         "with_only_our_required_fields_added"]["findings"]
-    c["and_the_probe_calls_it_our_false_positive"] = a[
-        "with_only_our_required_fields_added"]["false_positive"] == "scope_widens"
+    c["the_old_false_positive_is_kept_in_the_record"] = a[
+        "with_only_our_required_fields_added"]["was_false_positive_before_2026_12_03"] == "scope_widens"
+    c["and_no_false_positive_is_reported_now"] = a[
+        "with_only_our_required_fields_added"]["false_positive"] is None
     c["aip_reports_none_of_these_findings"] = a[
         "with_only_our_required_fields_added"]["which_aip_would_also_report"] == []
     c["a_narrower_expiry_produces_no_finding"] = "expires_widens" not in a[
