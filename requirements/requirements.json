@@ -121,6 +121,63 @@
           "why": "first binding; zero verified outcomes is the finding, not a defect in the ledger"
         }
       ]
+    },
+    {
+      "id": "R7",
+      "requirement": "every link on a public page answers with a reachable status, and a link that stops answering is a failure rather than a warning",
+      "task": "link checker",
+      "outcome": "O4",
+      "deliverable": "linkcheck.py",
+      "sha256": "27a567189b09329179afc62b827cc2483388aa097bb21c4bd380f2e3388ddd0b",
+      "command": "python linkcheck.py",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-02",
+      "review_scope": "all links in the tree, one run; broken count must be zero",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-02",
+          "why": "first binding; the number of links checked is not the same as the number a stranger reached"
+        }
+      ]
+    },
+    {
+      "id": "R8",
+      "requirement": "the public surface a stranger is told about equals the surface the repository actually has, and the difference is computed rather than asserted",
+      "task": "outward surface declaration",
+      "outcome": "O4",
+      "deliverable": "outward_check.py",
+      "sha256": "1ee1e32066af23260aa93ba7a24f2ae8713f692ccfab00260f01849429d6abab",
+      "command": "python outward_check.py --check",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-02",
+      "review_scope": "60 pages, 43 urls, 51 commands, recomputed against the tree",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-02",
+          "why": "first binding; the probe receipt expires after 14 days and is not refreshed by this check"
+        }
+      ]
+    },
+    {
+      "id": "R9",
+      "requirement": "the Chinese page and the English page say the same thing, and a difference is located rather than rounded off",
+      "task": "bilingual drift check",
+      "outcome": "O4",
+      "deliverable": "zh_drift.py",
+      "sha256": "2f3a6e74142aead1b414b5a17f8e64e6caa3ebc5478a093556eab3a4397d144b",
+      "command": "python zh_drift.py",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-02",
+      "review_scope": "21 mirrored pairs, same shape, 0 differing; two bilingual bases excluded",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-02",
+          "why": "first binding; shape equality is not meaning equality, and a machine check cannot read"
+        }
+      ]
     }
   ]
 }
