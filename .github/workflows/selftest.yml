@@ -197,3 +197,7 @@ jobs:
       - name: the Macaroons citation must stand on a reproduced step
         run: |
           python3 interop/macaroon_step.py --selftest
+
+      - name: the seven categories WIMSE names must each be rejected
+        run: |
+          python3 interop/wimse_vectors.py --selftest
