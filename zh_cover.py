@@ -73,7 +73,11 @@ def main(argv=None):
     new = build(text)
     if "--check" in argv:
         if new != text:
+            import difflib
             print("FAIL docs/zh-coverage.md is out of date; run python zh_cover.py")
+            for line in list(difflib.unified_diff(text.splitlines(), new.splitlines(), "on disk",
+                                                  "recomputed", lineterm="", n=0))[:12]:
+                print("  " + line)
             return 1
         print("zh coverage table is current")
         return 0
