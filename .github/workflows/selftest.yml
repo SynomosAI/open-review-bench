@@ -91,6 +91,9 @@ jobs:
       - name: three tasks, verdicts held to evidence
         run: python3 drift/drift.py --selftest && python3 drift/drift.py --check
 
+      - name: six lessons, scanned for whether they transferred
+        run: python3 lessons/transfer_scan.py --selftest && python3 lessons/transfer_scan.py --check
+
       - name: five lessons, each with a shelf life
         run: python3 lessons/lessons.py --selftest && python3 lessons/lessons.py --check
 
