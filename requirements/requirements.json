@@ -147,7 +147,7 @@
       "task": "outward surface declaration",
       "outcome": "O4",
       "deliverable": "outward_check.py",
-      "sha256": "e4ba77df0f3e98620f231d3c7992a3024807d79724940ba90b6886074bb44e54",
+      "sha256": "0561441200dd8c88bec78deb98da5db9abcc637b2e8f90c23e3eb665cbb57a79",
       "command": "python outward_check.py --check",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-02",
@@ -161,6 +161,10 @@
         {
           "on": "2026-12-02",
           "why": "the page docs/outward.md is now generated from the same derived surface the check verifies, because the hand-typed version said 54 pages while the surface was 62"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "the page count scope now includes dot-directories other than .git, so the surface listing sees .github/ISSUE_TEMPLATE the way panorama already did"
         }
       ]
     },
