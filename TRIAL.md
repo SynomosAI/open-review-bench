@@ -594,3 +594,33 @@ also the reason the gates exist: the defect was invisible on the machine that ha
 What this does not do: it does not stop a file being *added* and counted; it stops one being
 *removed* from the count by where it is put. Those are different attacks and only the second is
 closed today.
+
+## day 34 - who filed it
+
+g7 said, in our own words: "E3 is decided by checking the reviewer's name against a maintainer list,
+which is a username test, not a relationship test. A fresh account passes it."
+
+Closing it means admitting what the old field was: `reviewer` was a string the filer typed. So a
+receipt now carries `identity` - `{"basis": ..., "pointer": ...}` - and `receive/identity.py` decides
+which bases count:
+
+- `public-key` with a fingerprint (32-64 hex characters);
+- `organization-domain` with a domain, no scheme, no address;
+- `persistent-id` with an ORCID or a DOI;
+- `signed-artifact` with an `https://` page;
+- `username-only` refused by name, because that is the shape g7 described.
+
+One pointer on one claim and one scope is one reviewer: a second name filing the same pointer is
+refused as a repeat, so renaming does not create a second review. The invitation now tells a stranger
+what to write, in both languages, and `receive/ingest.py --selftest` fails if the letter's block and
+the validator's fields drift apart.
+
+What this is not: it does not prove the person is that person. It cannot, and the receipt says so -
+`checkable`, never `checked by us`. The residue is named in `receive/identity.py`, in
+`docs/evidence-levels.md`, and in g7's own note: someone who supplies a checkable pointer while
+claiming to be someone else still passes. What changed is that a bare name cannot.
+
+Nine requirements became ten: R10 binds the receipt door to this file's bytes and its own command,
+verdict UNVERIFIED - the gate exists, no receipt has come through it. Eight of ten attacks now have a
+real check; the two still open are g8 (contribution padding) and g9 (self-serving labels), and the
+selftest names them.
