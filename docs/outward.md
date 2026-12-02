@@ -6,7 +6,7 @@ front page tells them to type. It is not maintained by hand — `python outward_
 derives it from the repository, and `--check` fails when the two differ, so a URL
 added to a page and not declared turns CI red.
 
-Today the declaration is **54 pages, 39 URLs, 48 commands**. Counts by domain:
+Today the declaration is **62 pages, 43 URLs, 52 commands**. Counts by domain:
 
 | domain | URLs |
 |---|---|
