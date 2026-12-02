@@ -36,6 +36,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FX = os.path.join(HERE, 'fixtures')
 SCHEMA = os.path.join(HERE, 'uc30-record.schema.json')
 
+# The bytes of this file, so a receipt can name the exact build that produced it.
+# A receipt is a statement about a computation; a statement that does not say which
+# program computed it cannot be replayed by anyone who has a different copy.
+CHECKER_PATH = 'uc30/check_uc30.py'
+CHECKER_SHA = hashlib.sha256(open(os.path.join(HERE, 'check_uc30.py'), 'rb').read()).hexdigest()
+
 NEED = {'draft-deliverable': 'prepare-deliverable',
         'verification-note': 'record-verification',
         'release-block-decision': 'accountable-release'}
@@ -708,10 +714,13 @@ def stable_check():
 
 
 def _receipt_bytes(rec):
-    """The five fields a signature can be about. Anything else in the file --
-    the note, the signature itself -- is commentary and must not be signed."""
+    """The fields a signature can be about. Anything else in the file --
+    the note, the signature itself -- is commentary and must not be signed.
+
+    `checker` is inside the signature on purpose: a receipt that does not bind
+    the program that produced it can be replayed only against the same bytes."""
     head = {k: rec[k] for k in ('receipt_version', 'semantics', 'issued_at', 'subject',
-                                'verdicts_digest')}
+                                'verdicts_digest', 'checker')}
     return json.dumps(head, sort_keys=True, separators=(',', ':')).encode('utf-8')
 
 
@@ -732,8 +741,8 @@ def sign_receipt(path, key_path):
     rec['signature'] = 'ed25519:' + __import__('base64').b64encode(sig).decode()
     rec['signed'] = True
     rec['note'] = ('Signed by an external key over receipt_version, semantics, issued_at, '
-                   'subject and verdicts_digest. This is still not an attestation: an '
-                   'attestation also needs an external anchor on the batch root.')
+                   'subject, verdicts_digest and checker. This is still not an attestation: '
+                   'an attestation also needs an external anchor on the batch root.')
     json.dump(rec, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('signed: %s' % os.path.basename(path))
     return 0
@@ -747,18 +756,33 @@ def verify_receipt(path, pub_path):
         print('cryptography is not installed; cannot verify (and that is not a pass)')
         return 2
     rec = json.load(open(path, encoding='utf-8'))
+    ck = rec.get('checker') or {}
+    if not ck.get('sha256'):
+        ok, why, rc = False, 'no checker digest in the receipt: it does not say which build produced it', 1
+        return _say(rec, ok, why, rc)
+    if ck['sha256'] != CHECKER_SHA:
+        ok = False
+        why = ('checker digest mismatch: the receipt was produced by %s, this is %s; '
+               'a verdict cannot be replayed against a program other than the one that made it'
+               % (ck['sha256'][:16], CHECKER_SHA[:16]))
+        return _say(rec, ok, why, 1)
     sig = (rec.get('signature') or '')
     ok, why = False, 'no signature in the file'
     if sig.startswith('ed25519:'):
         pub = serialization.load_pem_public_key(open(pub_path, 'rb').read())
         try:
             pub.verify(__import__('base64').b64decode(sig[8:]), _receipt_bytes(rec))
-            ok, why = True, 'signature matches the five signed fields'
+            ok, why = True, 'signature matches the signed fields, and the checker digest matches this build'
         except Exception:
             ok, why = False, 'signature does not match: the receipt was altered, or the key is not the one that signed'
+    return _say(rec, ok, why, 0 if ok else 1)
+
+
+def _say(rec, ok, why, rc):
     print(json.dumps({'ok': ok, 'why': why, 'signed': bool(rec.get('signed')),
+                      'checker': (rec.get('checker') or {}).get('sha256'),
                       'verdicts_digest': rec.get('verdicts_digest')}, indent=1))
-    return 0 if ok else 1
+    return rc
 
 
 def receipt():
@@ -767,11 +791,13 @@ def receipt():
            'issued_at': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
            'subject': {'kind': 'fixture-suite', 'count': len(rows)},
            'verdicts_digest': _stable_digest(rows),
+           'checker': {'path': CHECKER_PATH, 'sha256': CHECKER_SHA, 'version': VERSION},
            'signed': False,
            'signature': None,
-           'note': 'UNSIGNED. This is a statement about a computation, not a record. '
-                   'A relying party must not read it as an attestation; adding a signature '
-                   'and a transparency-log receipt is a separate step (see docs/RECEIPT.md).'}
+           'note': 'UNSIGNED. This is a statement about a computation, not a record, and it names '
+                   'the exact checker bytes that computed it. A relying party must not read it as '
+                   'an attestation; adding a signature and a transparency-log receipt is a '
+                   'separate step (see docs/RECEIPT.md).'}
     p = os.path.join(HERE, 'uc30_receipt.json')
     json.dump(out, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('receipt written: %s (signed=%s)' % (os.path.basename(p), out['signed']))

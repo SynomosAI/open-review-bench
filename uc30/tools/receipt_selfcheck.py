@@ -63,6 +63,34 @@ def main():
     r = run('--verify-receipt', rec, wrong)
     checks.append(('the wrong public key is refused', r.returncode != 0))
 
+    # Envelope cases the 2026 portable-checked-result drafts care about: a receipt that
+    # names another build, a receipt that names no build, and a receipt whose signature
+    # is byte-altered. The first two are refused before the signature is even looked at.
+    d = json.load(open(rec, encoding='utf-8'))
+    d['checker'] = dict(d['checker'], sha256='0' * 64)
+    foreign = os.path.join(tmp, 'foreign.json')
+    json.dump(d, open(foreign, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    run('--sign-receipt', foreign, priv)               # validly re-signed, still the wrong build
+    r = run('--verify-receipt', foreign, pub)
+    checks.append(('a receipt from another checker build is refused', r.returncode != 0))
+    checks.append(('...and the reason names a digest mismatch', 'checker digest mismatch' in r.stdout))
+
+    d = json.load(open(rec, encoding='utf-8'))
+    d.pop('checker')
+    naked = os.path.join(tmp, 'naked.json')
+    json.dump(d, open(naked, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    r = run('--verify-receipt', naked, pub)
+    checks.append(('a receipt with no checker digest is refused', r.returncode != 0))
+
+    d = json.load(open(rec, encoding='utf-8'))
+    sig = d['signature']
+    d['signature'] = sig[:-4] + ('AAAA' if sig[-4:] != 'AAAA' else 'BBBB')
+    d['signed'] = True
+    envelope = os.path.join(tmp, 'envelope.json')
+    json.dump(d, open(envelope, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    r = run('--verify-receipt', envelope, pub)
+    checks.append(('altered signature bytes are refused', r.returncode != 0))
+
     ok = all(v for _, v in checks)
     for name, v in checks:
         print('%-42s %s' % (name, 'ok' if v else 'FAILED'))
