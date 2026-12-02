@@ -1224,3 +1224,31 @@ prevent.
 
 What this still cannot do: it checks which words appear, not whether the phrase and the gap mean the
 same thing. "Provenance" in a list of ingredients is the word without the claim.
+
+## day 59 (continued) - three quotes that now name the thing the gap names
+
+Last entry measured 1 of 11. This one moves it to 4 of 11 without touching a rule.
+
+AAT now quotes: "A parser or protocol binding MUST preserve the exact mathematical value until this
+check is complete; once an input has been reduced to a double, lost precision cannot be recovered."
+That sentence is about a parser keeping precision for their check, which is the capability our lack
+names. The sentence passed over - "This ordering prevents parser-based denial-of-service attacks on
+maliciously crafted payloads" - is about hostile input ordering, a different subject.
+
+WIMSE Chain now quotes: "A verifier that encounters an unknown constraint type MUST treat the action
+as denied (fail-closed), never as unconstrained." That puts an obligation on the verifier, which is
+what our records never exercise. Passed over: the revocation-latency sentence, a different subject.
+
+AIVS now quotes: "Implementations MUST check the aivs_version field in manifest.json to determine
+which serialization to apply during verification." That is a field-level rule at verification time.
+Passed over: the audit-row contents sentence, a different subject.
+
+All three keep the old discipline: whole sentence, opens after a stop, verbatim on the page, a
+passed-over sentence recorded with a defect code the checker verifies, a reason, a gap phrase inside
+the quote, and a supports-line that says what the sentence does not cover. Nothing in the checker was
+loosened; the count moved because the quotes changed.
+
+What is still true and worth printing: seven rows still quote a sentence that never says the word
+their gap is about, and "mentions the word" is still not "is about the same thing". AAT's sentence
+mentions a parser without showing the subsumption relation; WIMSE's mentions a verifier without the
+narrowing algorithm; AIVS's mentions a field without the mapping we admit lacking.
