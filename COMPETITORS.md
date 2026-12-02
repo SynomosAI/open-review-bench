@@ -20,24 +20,24 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
   - the phrase in that quote which speaks to the gap: "Section 5 two encodings" - and the quote itself does not mention that capability
 - **draft-niyikiza-oauth-attenuating-agent-tokens** — Partial, read 2026-12-03 — <https://datatracker.ietf.org/doc/draft-niyikiza-oauth-attenuating-agent-tokens/> — we lack: a parser for their typed constraint grammar; our argument-subsumption check works on our own JSON schema, not on theirs
   - what they specify: a typed constraint vocabulary with a normative subsumption relation, so monotonicity is checkable structurally without calling a service
-  - in their words (sentence): "AATs use typed constraints with structural subsumption, a bound on delegation depth, and holder-bound proof of possession at each invocation."
-  - the page prints, immediately before it: "ification time."
-  - also on that page, and passed over: "Biscuit expresses policies in a Datalog variant evaluated at verification time."
-  - what is wrong with it, from the closed list: other_system (Biscuit)
-  - why this one and not that one: It sits in their related work about another system, so a reader would have taken it as AAT's own design; the sentence we quote states the constructs AAT itself relies on.
-  - what that quote does and does not support: supports that AATs define structural subsumption, a depth bound and holder-bound proof at each invocation; it does not show that we parse their constraint grammar - we do not.
+  - in their words (sentence): "A parser or protocol binding MUST preserve the exact mathematical value until this check is complete; once an input has been reduced to a double, lost precision cannot be recovered."
+  - the page prints, immediately before it: "ssible numbers."
+  - also on that page, and passed over: "This ordering prevents parser-based denial-of-service attacks on maliciously crafted payloads."
+  - what is wrong with it, from the closed list: different_subject (denial-of-service)
+  - why this one and not that one: The chosen sentence states the precision rule a parser has to keep for the subsumption check; the passed-over sentence only explains why one step is ordered that way against hostile payloads.
+  - what that quote does and does not support: It supports that their typed constraints are carried as JSON whose numeric values a parser must preserve exactly; it does not show the subsumption relation itself, nor any parser of ours that reads their grammar.
   - what it cannot be used to support, from the closed list: no_parser
-  - the phrase in that quote which speaks to the gap: "structural subsumption" - and the quote itself does not mention that capability
+  - the phrase in that quote which speaks to the gap: "A parser or protocol binding" - and the quote itself does mention that capability
 - **draft-asor-wimse-agent-delegation-chain** — Partial, read 2026-12-03 — <https://www.ietf.org/archive/id/draft-asor-wimse-agent-delegation-chain-00.html> — we lack: signature verification: our seven adversarial chains (interop/wimse_vectors.py) decide shape only, and interop/proof_gap.py measures why - 0 of 22 hops in our records carry any proof material, and a chain that widens its scope carries a valid MAC under our own construction
   - what they specify: a delegation-chain format with one invariant - each hop narrows the last - and Appendix B that names a reference implementation (attenu-guard) plus seven vector categories: widened scope, exceeded ceiling, spliced parent, exceeded depth, non-monotonic expiry, revoked entry, replayed token
-  - in their words (sentence): "OAuth 2.0 Token Exchange (RFC 8693) models two-party delegation and records prior actors in a nested "act" claim, but that claim is informational only and cannot enforce attenuation across a chain of depth two or more."
-  - the page prints, immediately before it: "a trusted root."
-  - also on that page, and passed over: "This document defines the Agent Delegation Chain: a profile of OAuth 2.0 JWT access tokens (RFC 9068) that carries authority as Rich Authorization Requests (RFC 9396)"
-  - what is wrong with it, from the closed list: no_consequence (attenuation)
-  - why this one and not that one: It says what the container is; the row's claim is what an enforcement point must be able to check, so the definition would have described the envelope and not the rule.
-  - what that quote does and does not support: supports their own judgement that RFC 8693's act claim cannot enforce attenuation past depth two; it does not show the invariant we compare, nor that we ran their vectors - we have not.
+  - in their words (sentence): "A verifier that encounters an unknown constraint type MUST treat the action as denied (fail-closed), never as unconstrained."
+  - the page prints, immediately before it: "nstraint types."
+  - also on that page, and passed over: "Offline verification means an enforcement point may honor a token that has been revoked but whose status-list update it has not yet fetched."
+  - what is wrong with it, from the closed list: different_subject (revoked)
+  - why this one and not that one: The chosen sentence is the verifier's own fail-closed rule on an unknown constraint type, which is what a verifier has to implement; the passed-over sentence is about revocation latency instead.
+  - what that quote does and does not support: It supports that the document puts an obligation on the verifier for unknown constraint types, which is the half our records never exercise; it does not show the narrowing algorithm the verifier runs, nor any signature check of ours.
   - what it cannot be used to support, from the closed list: no_verifier
-  - the phrase in that quote which speaks to the gap: "cannot enforce attenuation" - and the quote itself does not mention that capability
+  - the phrase in that quote which speaks to the gap: "A verifier that encounters" - and the quote itself does mention that capability
 - **RFC 9396** — Conceptual, read 2026-12-03 — <https://www.rfc-editor.org/rfc/rfc9396> — we lack: a normative-grammar parser for authorization_details; our checks never touch an OAuth message
   - what they specify: one request parameter, authorization_details, carrying fine-grained authorization data in OAuth messages
   - in their words (sentence): "Whether enrichment is allowed and specifics of how it works are necessarily part of the definition of the respective authorization details type."
@@ -50,14 +50,14 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
   - the phrase in that quote which speaks to the gap: "definition of the respective authorization details type" - and the quote itself does not mention that capability
 - **draft-stone-aivs** — Conceptual, read 2026-12-03 — <https://datatracker.ietf.org/doc/html/draft-stone-aivs> — we lack: a mapping past field names: we compare the field set and have never walked one of their flows end to end
   - what they specify: an audit/attestation vocabulary with issuer, subject and relying-party roles, and a registry of identifiers
-  - in their words (sentence): "AIVS does not include external time attestation (e.g., RFC 3161). Implementations requiring trusted timestamps SHOULD layer RFC 3161 on top."
-  - the page prints, immediately before it: "self-reported."
-  - also on that page, and passed over: "Implementations requiring key authenticity SHOULD use a separate trust registry or Verifiable Credentials."
-  - what is wrong with it, from the closed list: different_subject (key authenticity)
-  - why this one and not that one: It answers a different gap - whose key this is - and picking it would have let the row look covered on authenticity while saying nothing about timestamps.
-  - what that quote does and does not support: supports that AIVS leaves external time attestation out and tells implementers to layer it on top; it does not carry the field set we compare, which came from other sections read the same day.
+  - in their words (sentence): "Implementations MUST check the aivs_version field in manifest.json to determine which serialization to apply during verification."
+  - the page prints, immediately before it: "concatenation."
+  - also on that page, and passed over: "Audit Row A JSON object recording one action with its inputs, outputs, timestamp, cost, and hash chain fields."
+  - what is wrong with it, from the closed list: different_subject (audit row)
+  - why this one and not that one: The chosen sentence says which field decides serialization at verification time, which is the field-level rule we would have to map to; the passed-over sentence only names one row's contents.
+  - what that quote does and does not support: It supports that a version field in the manifest selects the serialization a verifier applies; it does not show the field-to-field correspondence with our chain, nor any walk of their flow by us.
   - what it cannot be used to support, from the closed list: no_mapping
-  - the phrase in that quote which speaks to the gap: "does not include external time attestation" - and the quote itself does not mention that capability
+  - the phrase in that quote which speaks to the gap: "the aivs_version field" - and the quote itself does mention that capability
 
 ## Peers: other assurance instruments, the things that would grade us
 
