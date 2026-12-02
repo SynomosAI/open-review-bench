@@ -57,10 +57,25 @@ DEFECT_CODES = (
     "comparative",         # makes a comparison the chosen quote does not
     "direction_adds",      # speaks of adding rather than of narrowing
 )
-CHROME = ("skip to toc", "copy page", "learn more", "read more", "get started", "download",
+CHROME = ("skip to toc","copy page", "learn more", "read more", "get started", "download",
           "below are explanations", "press ", "search ctrl", "menu")
 COMPARE = ("rivals", "unlike", "better than", "faster", "superior", "outperforms", "more than")
 ADDS = ("in addition", "enrich", "adds ", "expand", "widen")
+
+# What a quote cannot be used to support, in words the row itself already has to own.
+# Choosing one is a claim: the row's own what_we_lack must contain at least one of its words.
+ASPECTS = {
+    "no_execution": ("execution", "trace", "flow"),
+    "no_parser": ("parser",),
+    "no_verifier": ("verification", "verifier"),
+    "no_mapping": ("mapping", "field"),
+    "no_weights": ("weight",),
+    "no_provenance": ("provenance",),
+    "no_implementation": ("implementation",),
+    "no_runtime": ("runtime",),
+    "no_deployment": ("deployment", "server"),
+    "no_analysis": ("analysis",),
+}
 
 
 def outside_brackets(text, token):
@@ -249,6 +264,14 @@ def problems(doc=None):
             if len(choice) < 60:
                 out.append("%s: does not say why this sentence and not the other one, in 60 characters "
                            "or more" % who)
+            aspect = str(r.get("unsupported_aspect") or "")
+            lack = str(r["what_we_lack"]).lower()
+            if aspect not in ASPECTS:
+                out.append("%s: does not name, from the closed list, what its quote cannot be used to "
+                           "support" % who)
+            elif not any(w in lack for w in ASPECTS[aspect]):
+                out.append("%s: calls its gap %r, but the row's what_we_lack never says %s"
+                           % (who, aspect, " or ".join(repr(w) for w in ASPECTS[aspect])))
         sup = str(r.get("quote_supports") or "").strip()
         if not sup:
             out.append("%s: does not say which half of the row its quote supports, so the quote is "
@@ -370,17 +393,18 @@ def zh_block(doc=None):
         "\u5b57\u6570\u4e0e\u300c\u6574\u53e5/\u7247\u6bb5\u300d\u4e5f\u4e00\u5b57\u4e0d\u6539\u3002\u8bd1\u6587\u4e0d\u5728\u8fd9\u91cc\uff1a"
         "\u4e00\u65e6\u8bd1\u4e00\u53e5\uff0c\u5c31\u5f97\u6709\u4eba\u5bf9\u7740\u539f\u6587\u6838\u5bf9\uff0c\u800c\u6211\u4eec\u6ca1\u6709\u8fd9\u4e2a\u4eba\u3002",
         "",
-        "| 工作 | 层 | 引文类型 | 字数 | 引文前面印着什么 | 原话（英文） | 同时放弃的另一句 | 放弃它的理由（机器可查的缺陷码） | 为什么选这句不选那句 | 这句话支持哪半句、不支持哪半句 |",
-        "|---|---|---|---|---|---|---|---|---|---|",
+        "| 工作 | 层 | 引文类型 | 字数 | 引文前面印着什么 | 原话（英文） | 同时放弃的另一句 | 放弃它的理由（机器可查的缺陷码） | 为什么选这句不选那句 | 不能用它来支持什么（缺口码） | 这句话支持哪半句、不支持哪半句 |",
+        "|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for r in doc["rows"]:
         d = r.get("quote_alternative_defect") or {}
-        out.append("| %s | %s | %s | %d | …%s | “%s” | “%s” | %s%s | %s | %s |" % (
+        out.append("| %s | %s | %s | %d | …%s | “%s” | “%s” | %s%s | %s | %s | %s |" % (
             r["work"], r["layer"], KIND_ZH.get(r.get("quote_kind"), "?"),
             len(str(r.get("quote") or "")), str(r.get("quote_opens_after") or ""),
             str(r.get("quote") or ""), str(r.get("quote_alternative") or ""),
             d.get("code") or "?", ("（%s）" % d["token"]) if d.get("token") else "",
             str(r.get("quote_choice") or ""),
+            str(r.get("unsupported_aspect") or ""),
             str(r.get("quote_supports") or "")))
     out.append(ZH_END)
     return "\n".join(out)
@@ -433,6 +457,8 @@ def render(doc=None):
                            % (d.get("code"), (" (%s)" % d["token"]) if d.get("token") else ""))
                 out.append("  - why this one and not that one: %s" % r.get("quote_choice"))
                 out.append("  - what that quote does and does not support: %s" % r.get("quote_supports"))
+                out.append("  - what it cannot be used to support, from the closed list: %s"
+                           % r.get("unsupported_aspect"))
         out.append("")
     with open(PAGE, "w", encoding="utf-8") as f:
         f.write("\n".join(out).rstrip("\n") + "\n")
@@ -558,6 +584,12 @@ def selftest():
                                        "the invariant holds at every hop.")
     in_brackets["rows"][0]["quote_alternative_defect"] = {"code": "no_consequence", "token": "attenuation"}
     c["a_consequence_word_that_lives_only_in_brackets_is_caught"] = bool(problems(in_brackets))
+    bad_aspect = json.loads(json.dumps(doc))
+    bad_aspect["rows"][0]["unsupported_aspect"] = "no_vibes"
+    c["an_unsupported_aspect_outside_the_closed_list_is_caught"] = bool(problems(bad_aspect))
+    aspect_without_gap = json.loads(json.dumps(doc))
+    aspect_without_gap["rows"][0]["unsupported_aspect"] = "no_weights"
+    c["an_aspect_the_row_never_calls_a_gap_is_caught"] = bool(problems(aspect_without_gap))
     alien = json.loads(json.dumps(doc))
     alien["rows"][0]["maps"] = {"authority_shifts": "Partial"}
     c["a_finding_that_does_not_exist_is_caught"] = bool(problems(alien))
