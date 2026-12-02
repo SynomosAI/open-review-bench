@@ -301,14 +301,33 @@ def problems(doc=None):
                     out.append("%s: its gap phrase is the whole quote, so nothing is pointed at" % who)
                 elif not inside_words(q, link):
                     out.append("%s: its gap phrase starts or ends mid-word inside the quote" % who)
+                if quote_mentions_gap(r) and not any(
+                        outside_brackets(link, w) for w in ASPECTS[aspect]):
+                    out.append("%s: its gap phrase sits inside the quote yet never says the gap word "
+                               "itself - that points at a neighbourhood, not at the gap" % who)
                 if not quote_mentions_gap(r):
                     if r.get("gap_word_count") is None or r.get("gap_quotable_count") is None:
                         out.append("%s: its quote does not name its gap, and the page was never counted, "
                                    "so the abstention is unmeasured (run --probe)" % who)
                     elif r["gap_word_count"] > 0 and r["gap_quotable_count"] > 0:
-                        out.append("%s: its quote does not name its gap, yet the page offers %d whole "
-                                   "sentence(s) that do - the abstention is not a page limit"
-                                   % (who, r["gap_quotable_count"]))
+                        reason = str(r.get("abstention_reason") or "")
+                        samples = r.get("gap_quotable_samples") or []
+                        if reason not in ABSTENTION_CODES:
+                            out.append("%s: its quote does not name its gap, and the page offers %d "
+                                       "whole sentence(s) that use the word, yet the row never says, "
+                                       "from the closed list, why none of them is about the gap"
+                                       % (who, r["gap_quotable_count"]))
+                        elif len(samples) < min(3, r["gap_quotable_count"]):
+                            out.append("%s: says why it abstains, but the page's own sentences were "
+                                       "never captured beside it (run --probe)" % who)
+                        else:
+                            words = ASPECTS[aspect]
+                            miss = [s for s in samples
+                                    if not any(outside_brackets(s, w) for w in words)]
+                            if miss:
+                                out.append("%s: a verbatim sample beside its abstention does not use "
+                                           "its gap word, so it is not the sentence being declined"
+                                           % who)
         sup = str(r.get("quote_supports") or "").strip()
         if not sup:
             out.append("%s: does not say which half of the row its quote supports, so the quote is "
@@ -378,12 +397,15 @@ SITE_CHROME = ("navigation", "docs", "playground", "install", "settings", "blog"
                "sign up", "log in", "adopters", "reporting")
 
 
-def count_quotable(body, words):
-    """How many whole sentences on this page both name the capability and open after a stop.
+ABSTENTION_CODES = ("word_incidental", "different_subject", "no_consequence")
+
+
+def quotable_samples(body, words, limit=3):
+    """The whole sentences on this page that name the capability, in page order, capped at `limit`.
 
     A sentence with code syntax in it is not a sentence a reader can quote, and neither is a run of
     the site's own menu: page markup, viewer scripts and navigation are not offers."""
-    n = 0
+    out = []
     for m in re.finditer(r"[.?!]\s", body):
         start = m.end()
         nxt = re.search(r"[.?!]($|\s)", body[start:])
@@ -402,8 +424,15 @@ def count_quotable(body, words):
         if hits >= 3:
             continue
         if any(outside_brackets(seg, w) for w in words):
-            n += 1
-    return n
+            out.append(seg)
+            if len(out) >= limit:
+                break
+    return out
+
+
+def count_quotable(body, words):
+    """How many whole sentences on this page name the capability and open after a stop."""
+    return len(quotable_samples(body, words, limit=10 ** 6))
 
 
 def probe():
@@ -431,6 +460,7 @@ def probe():
                 words = ASPECTS.get(str(r.get("unsupported_aspect") or ""), ())
                 r["gap_word_count"] = sum(len(re.findall(w, body, re.I)) for w in words)
                 r["gap_quotable_count"] = count_quotable(body, words)
+                r["gap_quotable_samples"] = quotable_samples(body, words)
         except Exception as e:
             r["reachable"] = False
             r["status"] = getattr(e, "code", type(e).__name__)
@@ -542,6 +572,11 @@ def render(doc=None):
                     out.append("    the page names it %s time(s), in %s whole sentence(s) that open after a "
                                "stop - measured, not argued (probe)"
                                % (r.get("gap_word_count"), r.get("gap_quotable_count")))
+                    if r.get("gap_quotable_count"):
+                        out.append("    why none of those is about the gap, from the closed list: %s"
+                                   % r.get("abstention_reason"))
+                        for s in (r.get("gap_quotable_samples") or ()):
+                            out.append("    one of them, verbatim: \"%s\"" % s)
         out.append("")
     with open(PAGE, "w", encoding="utf-8") as f:
         f.write("\n".join(out).rstrip("\n") + "\n")
@@ -679,6 +714,23 @@ def selftest():
     link_whole = json.loads(json.dumps(doc))
     link_whole["rows"][0]["gap_link"] = link_whole["rows"][0]["quote"]
     c["a_gap_phrase_that_is_the_whole_quote_is_caught"] = bool(problems(link_whole))
+    link_label = json.loads(json.dumps(doc))
+    tgt = next(r for r in link_label["rows"] if quote_mentions_gap(r))
+    word = ASPECTS[tgt["unsupported_aspect"]][0]
+    tgt["quote"] = ("The page keeps %s in view for every hop of the walk that it describes at "
+                    "length, and the rest of this sentence is filler prose." % word)
+    tgt["gap_link"] = "the rest of this sentence is filler prose"
+    c["a_gap_phrase_that_names_a_neighbourhood_instead_of_the_gap_is_caught"] = any(
+        "never says the gap word" in p for p in problems(link_label))
+    taken = json.loads(json.dumps(doc))
+    sampling = next(r for r in taken["rows"] if not quote_mentions_gap(r))
+    sampling["gap_word_count"] = 1
+    sampling["gap_quotable_count"] = 1
+    sampling["gap_quotable_samples"] = ["A sentence of this page that never uses the gap word at all, "
+                                        "though it runs long enough to be quoted."]
+    sampling["abstention_reason"] = "word_incidental"
+    c["a_sample_beside_an_abstention_that_does_not_use_the_gap_word_is_caught"] = any(
+        "not the sentence being declined" in p for p in problems(taken))
     unmeasured = json.loads(json.dumps(doc))
     unmeasured["rows"][0]["gap_word_count"] = None
     unmeasured["rows"][0]["quote"] = "A sentence that says nothing about the capability the row admits lacking."
@@ -687,7 +739,10 @@ def selftest():
     quotable_row = next(r for r in offered["rows"] if not quote_mentions_gap(r))
     quotable_row["gap_word_count"] = 7
     quotable_row["gap_quotable_count"] = 3
-    c["an_abstention_while_the_page_offers_sentences_is_caught"] = bool(problems(offered))
+    quotable_row["gap_quotable_samples"] = []
+    quotable_row["abstention_reason"] = ""
+    c["an_abstention_that_never_says_why_the_offered_sentences_will_not_do_is_caught"] = any(
+        "why none of them is about the gap" in p for p in problems(offered))
     c["code_syntax_is_not_counted_as_a_quotable_sentence"] = count_quotable(
         "A viewer script sets runtime here. if(!script){script=document.createElement(`script`)} and "
         "runtime.selectLanguages picks a language.", ["runtime"]) == 0

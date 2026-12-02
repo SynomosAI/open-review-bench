@@ -1378,3 +1378,35 @@ What this does not fix, and should be said plainly: a `workflow_dispatch` pointe
 workflow file that old commit carries, so its steps and its expectations are that commit's. Our side cannot
 change what an old tree says about itself. What we can do - and now do - is make every run we control
 report the commit it actually read, and refuse to run a workflow that stops doing that.
+
+
+## day 59 (continued 7) - the gap phrase has to say the gap word
+
+The last unmechanised link in the quote layer was the gap phrase. `gap_link` only had to be a run of twelve
+characters or more sitting inside the chosen quote - which a phrase describing the neighbourhood of the gap
+passes just as easily as a phrase naming it. The first row it was pointed at, AIP, failed it.
+
+AIP's quote read "In the flows of AIMS Sections 10.4 through 10.6, narrowing is done by an authorization
+server ...", and its gap phrase was "narrowing is done by an authorization server". The quote was counted as
+mentioning execution only because the word "flows" occurs in it - the plural of "flow", inside a pointer to
+two sections of another draft. That is a word, not a capability. The checker now refuses it: if the quote
+mentions the gap, the gap phrase itself must carry the gap word, outside brackets.
+
+AIP's row therefore changed its quote rather than its link. It now quotes the sentence in which AIP says it
+has no way to mark a class of actions as requiring execution-time evidence of a human approval, nor to carry
+or verify such evidence - the closest thing on that page to what we lack - and the passed-over sentence is
+the flows sentence, declined as `different_subject` on the token "narrowing". The quote supports that AIP
+states no such requirement; it does not show their 3.4 wildcard semantics being executed, and we have run
+nothing of theirs.
+
+The same rule exposed a second hole: an abstention - a quote that does not mention the gap - was measured,
+never explained. If the page offered whole sentences that do use the word, the row carried two counts and
+nothing else. Now it must also name, from a closed list, why none of those sentences is about the gap
+(`word_incidental`, `different_subject`, `no_consequence`), and print them verbatim; `--probe` captures up
+to three of the page's own sentences beside the counts. None of the three abstaining rows needs a sample -
+rfc9396 counts 0 words, openfga 39 words but 0 quotable sentences, macaroons 0 - and the pages say so.
+
+Result, measured: 8 of 11 rows quote a sentence that mentions the gap capability, and all eight gap phrases
+now carry the gap word themselves. Checker selftest 39 -> 41. This still does not say the phrase and the
+gap are the same thing - a word can be present while the capability is not, which is exactly why the counts
+and the reasons are printed beside it instead of being summarised into a score.

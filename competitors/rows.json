@@ -31,25 +31,29 @@
    "status": 200,
    "anchor": "attenuation",
    "anchor_found": true,
-   "quote": "In the flows of AIMS Sections 10.4 through 10.6, narrowing is done by an authorization server or a transaction token service, which evaluates its policy and issues a new token, through token exchange [RFC8693], transaction tokens [I-D.ietf-oauth-transaction-tokens], or identity and authorization chaining across domains [I-D.ietf-oauth-identity-chaining].",
+   "quote": "AIP has no way to mark a class of actions as requiring execution-time evidence of a human approval, nor to carry or verify such evidence.",
    "quote_found": true,
    "quote_kind": "sentence",
    "quote_word_bounded": true,
    "quote_sentence_start": true,
-   "quote_supports": "It supports that narrowing happens at an authorization server or token service in the flows they name; it does not show their chain invariant being executed, nor any run of theirs by us.",
-   "quote_opens_after": "ision of labor.",
-   "quote_alternative": "AIP has no way to mark a class of actions as requiring execution-time evidence of a human approval, nor to carry or verify such evidence.",
-   "quote_choice": "The chosen sentence says who performs narrowing and through which token mechanisms, which is the attenuation half we would run; the passed-over sentence is their own note on human approval evidence instead.",
+   "quote_supports": "It supports that AIP states no way to require execution-time evidence of a human approval; it does not show their 3.4 wildcard semantics being executed, nor any run of theirs by us.",
+   "quote_opens_after": "ation: NOT MET.",
+   "quote_alternative": "In the flows of AIMS Sections 10.4 through 10.6, narrowing is done by an authorization server or a transaction token service, which evaluates its policy and issues a new token, through token exchange [RFC8693], transaction tokens [I-D.ietf-oauth-transaction-tokens], or identity and authorization chaining across domains [I-D.ietf-oauth-identity-chaining].",
+   "quote_choice": "The chosen sentence is AIP saying it cannot require execution-time evidence, which is the gap we own; the passed-over sentence describes which server narrows in the AIMS flows they cite, a different mechanism.",
    "quote_alternative_found": true,
    "quote_alternative_word_bounded": true,
    "quote_alternative_defect": {
     "code": "different_subject",
-    "token": "approval"
+    "token": "narrowing"
    },
    "unsupported_aspect": "no_execution",
-   "gap_link": "narrowing is done by an authorization server",
+   "gap_link": "requiring execution-time evidence of a human approval",
    "gap_word_count": 3,
-   "gap_quotable_count": 2
+   "gap_quotable_count": 2,
+   "gap_quotable_samples": [
+    "In the flows of AIMS Sections 10.4 through 10.6, narrowing is done by an authorization server or a transaction token service, which evaluates its policy and issues a new token, through token exchange [RFC8693], transaction tokens [I-D.ietf-oauth-transaction-tokens], or identity and authorization chaining across domains [I-D.ietf-oauth-identity-chaining].",
+    "AIP has no way to mark a class of actions as requiring execution-time evidence of a human approval, nor to carry or verify such evidence."
+   ]
   },
   {
    "id": "aat",
@@ -87,7 +91,12 @@
    "unsupported_aspect": "no_parser",
    "gap_link": "A parser or protocol binding",
    "gap_word_count": 6,
-   "gap_quotable_count": 5
+   "gap_quotable_count": 5,
+   "gap_quotable_samples": [
+    "A parser or protocol binding MUST preserve the exact mathematical value until this check is complete; once an input has been reduced to a double, lost precision cannot be recovered.",
+    "This ordering prevents parser-based denial-of-service attacks on maliciously crafted payloads.",
+    "Steps 3b, 4b, 6b, and 7b reject duplicate JSON member names in claims and in arguments, because parsers differ in which duplicate they keep ([RFC8259], Section 4)."
+   ]
   },
   {
    "id": "wimse_chain",
@@ -122,7 +131,12 @@
    "unsupported_aspect": "no_verifier",
    "gap_link": "A verifier that encounters",
    "gap_word_count": 12,
-   "gap_quotable_count": 8
+   "gap_quotable_count": 8,
+   "gap_quotable_samples": [
+    "This document defines the Agent Delegation Chain: a profile of OAuth 2.0 JWT access tokens (RFC 9068) that carries authority as Rich Authorization Requests (RFC 9396), links each delegation to its parent by a cryptographic byte-commitment, and specifies a deterministic offline verification algorithm that enforces monotonic attenuation, bounded depth, and monotonic expiry.",
+    "¶ This document fills the gap by reusing the JOSE/OAuth stack and adding only the chain linkage and the subsumption-enforcing verification algorithm.",
+    "A verifier that encounters an unknown constraint type MUST treat the action as denied (fail-closed), never as unconstrained."
+   ]
   },
   {
    "id": "rfc9396",
@@ -159,7 +173,8 @@
    "unsupported_aspect": "no_parser",
    "gap_link": "definition of the respective authorization details type",
    "gap_word_count": 0,
-   "gap_quotable_count": 0
+   "gap_quotable_count": 0,
+   "gap_quotable_samples": []
   },
   {
    "id": "aivs",
@@ -194,7 +209,12 @@
    "unsupported_aspect": "no_mapping",
    "gap_link": "the aivs_version field",
    "gap_word_count": 32,
-   "gap_quotable_count": 17
+   "gap_quotable_count": 17,
+   "gap_quotable_samples": [
+    "¶ AIVS also defines AIVS-Micro : a minimal 6-field attestation (~200 bytes) for continuous monitoring, embedded widgets, and API responses where a full session bundle is not required.",
+    "Audit Row A JSON object recording one action with its inputs, outputs, timestamp, cost, and hash chain fields.",
+    "AIVS-Micro A minimal 6-field JSON proof (~200 bytes) for a single-URL scan attestation."
+   ]
   },
   {
    "id": "scorecard",
@@ -229,7 +249,10 @@
    "unsupported_aspect": "no_weights",
    "gap_link": "a weighting to the score",
    "gap_word_count": 2,
-   "gap_quotable_count": 1
+   "gap_quotable_count": 1,
+   "gap_quotable_samples": [
+    "The risk level adds a weighting to the score, and this weighting is compiled into a single, aggregate score ."
+   ]
   },
   {
    "id": "slsa",
@@ -264,7 +287,10 @@
    "unsupported_aspect": "no_provenance",
    "gap_link": "provenance and fully detailed requirements",
    "gap_word_count": 2,
-   "gap_quotable_count": 1
+   "gap_quotable_count": 1,
+   "gap_quotable_samples": [
+    "Here’s the documentation behind the framework, with use cases, specific threats (and their prevention), provenance and fully detailed requirements."
+   ]
   },
   {
    "id": "biscuit",
@@ -302,7 +328,12 @@
    "unsupported_aspect": "no_implementation",
    "gap_link": "Biscuit implementation at version N",
    "gap_word_count": 12,
-   "gap_quotable_count": 7
+   "gap_quotable_count": 7,
+   "gap_quotable_samples": [
+    "Operations Here are the currently defined unary operations: negate : boolean negation parens : returns its argument without modification (this is used when printing the expression, to avoid precedence errors) length : defined on strings, byte arrays, sets, arrays and maps (for strings, length is defined as the number of bytes in the UTF-8 encoded string; the alternative of counting grapheme clusters would be inconsistent between languages) type , defined on all types, returns a string (v3.3+) integer string date bytes bool set null array map external call: implementation-defined, allows the datalog engine to call out to a function provided by the host language.",
+    "short circuiting and , defined on booleans, takes a closure () -> boolean, returns a boolean (v3.3+) short circuiting or , defined on booleans, takes a closure () -> boolean, returns a boolean (v3.3+) get , defined on arrays and maps (v3.3+) on arrays, takes an integer and returns the corresponding element (or null , if out of bounds) on maps, takes either an integer or a string and returns the corresponding element (or null , if out of bounds) external call: implementation-defined, allows the datalog engine to call out to a function provided by the host language.",
+    "Since a Biscuit implementation at version N can receive a valid token generated at version N-1, new implementations must be able to recognize older formats."
+   ]
   },
   {
    "id": "openfga",
@@ -337,7 +368,8 @@
    "unsupported_aspect": "no_runtime",
    "gap_link": "your relationship tuples",
    "gap_word_count": 39,
-   "gap_quotable_count": 0
+   "gap_quotable_count": 0,
+   "gap_quotable_samples": []
   },
   {
    "id": "spire",
@@ -372,7 +404,12 @@
    "unsupported_aspect": "no_deployment",
    "gap_link": "SPIRE Server configuration file",
    "gap_word_count": 374,
-   "gap_quotable_count": 100
+   "gap_quotable_count": 100,
+   "gap_quotable_samples": [
+    "It includes information about plugin types, built-in plugins, the server configuration file, plugin configuration, and command line options for spire-server commands.",
+    "KeyManager Implements both signing and key storage logic for the server’s signing operations.",
+    "Notified by SPIRE server for certain events that are happening or have happened."
+   ]
   },
   {
    "id": "macaroons",
@@ -409,7 +446,8 @@
    "unsupported_aspect": "no_analysis",
    "gap_link": "macaroons can flexibly confine",
    "gap_word_count": 0,
-   "gap_quotable_count": 0
+   "gap_quotable_count": 0,
+   "gap_quotable_samples": []
   }
  ]
 }
