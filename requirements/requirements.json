@@ -98,7 +98,7 @@
       "task": "anti-gaming catalogue",
       "outcome": "O6",
       "deliverable": "gaming/vectors.py",
-      "sha256": "602a41893d05372ff427cd54cb6ff9b46a7ae9df5be894b0f0da99981f7aae87",
+      "sha256": "b9da700ced8c4145314caf8d6a6ad0f246b967b80e615eedaf7710362bbacbbc",
       "command": "python gaming/vectors.py --check",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-02",
@@ -112,6 +112,10 @@
         {
           "on": "2026-12-02",
           "why": "g6's check now exists: the selftest names the open gaps by id (g7,g8,g9) instead of counting four, so the hash moved and the verdict has to be re-stated; the verdict itself is unchanged, still UNVERIFIED"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "g7 is closed today, so the selftest now names the two remaining open gaps (g8, g9) instead of three; same rule, new bytes"
         }
       ]
     },
@@ -196,6 +200,25 @@
         {
           "on": "2026-12-02",
           "why": "first binding; shape equality is not meaning equality, and a machine check cannot read"
+        }
+      ]
+    },
+    {
+      "id": "R10",
+      "requirement": "a receipt must name something a third party could check, not just a name the filer chose",
+      "task": "the receipt door",
+      "outcome": "O2",
+      "deliverable": "receive/identity.py",
+      "sha256": "bb16a2eb3769f982bb163c3a8dceb0b886075dba95e4664f40d75e58688dc866",
+      "command": "python receive/identity.py --selftest",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-03",
+      "review_scope": "the four accepted identity bases and the refused username-only shape; nothing resolved",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-03",
+          "why": "first binding; it checks shape only, so no receipt can be VERIFIED by it"
         }
       ]
     }
