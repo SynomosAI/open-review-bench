@@ -1,318 +1,341 @@
 {
- "note": "Six requirements, each traced from a goal to a deliverable to a command to a verdict - and each bound to the exact bytes that were reviewed. The binding is the point: the sha256 recorded here is of the file as it was when the requirement was last looked at, so editing one of these files fails the build until someone re-signs it with a reason. A review that survives the reviewed object changing is not a review.",
- "checked_on": "2026-12-02",
- "verdicts": [
-  "VERIFIED",
-  "UNVERIFIED",
-  "FAILED",
-  "BLOCKED"
- ],
- "requirements": [
-  {
-   "id": "R1",
-   "requirement": "a delegated scope cannot grow between hops, and the checker's expectations are recomputed rather than trusted",
-   "task": "delegation chain checker",
-   "outcome": "O1",
-   "deliverable": "delegation/chain_check.py",
-   "sha256": "16167802eb28c09fd599bd02264749f55b24301a0bf54aa469fcac1900460322",
-   "command": "python delegation/chain_check.py --selftest",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-02",
-   "review_scope": "the seven invariants and the 48 self-checks, run locally",
-   "verification_method": "own run, single operator",
-   "history": [
+  "note": "Six requirements, each traced from a goal to a deliverable to a command to a verdict - and each bound to the exact bytes that were reviewed. The binding is the point: the sha256 recorded here is of the file as it was when the requirement was last looked at, so editing one of these files fails the build until someone re-signs it with a reason. A review that survives the reviewed object changing is not a review.",
+  "checked_on": "2026-12-02",
+  "verdicts": [
+    "VERIFIED",
+    "UNVERIFIED",
+    "FAILED",
+    "BLOCKED"
+  ],
+  "requirements": [
     {
-     "on": "2026-12-02",
-     "why": "first binding; verdict left UNVERIFIED because no outside reviewer has seen it"
+      "id": "R1",
+      "requirement": "a delegated scope cannot grow between hops, and the checker's expectations are recomputed rather than trusted",
+      "task": "delegation chain checker",
+      "outcome": "O1",
+      "deliverable": "delegation/chain_check.py",
+      "sha256": "16167802eb28c09fd599bd02264749f55b24301a0bf54aa469fcac1900460322",
+      "command": "python delegation/chain_check.py --selftest",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-02",
+      "review_scope": "the seven invariants and the 48 self-checks, run locally",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-02",
+          "why": "first binding; verdict left UNVERIFIED because no outside reviewer has seen it"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "wildcard prefix rule added to scope comparison after the AIP probe showed us reporting a false scope_widens on the narrowing their section 3.4 permits; the verdict does not change (still UNVERIFIED, still no outside run)"
+        }
+      ]
     },
     {
-     "on": "2026-12-02",
-     "why": "wildcard prefix rule added to scope comparison after the AIP probe showed us reporting a false scope_widens on the narrowing their section 3.4 permits; the verdict does not change (still UNVERIFIED, still no outside run)"
-    }
-   ]
-  },
-  {
-   "id": "R2",
-   "requirement": "no claim may sit above the evidence behind it",
-   "task": "evidence ladder",
-   "outcome": "O2",
-   "deliverable": "claims/evidence_levels.py",
-   "sha256": "8ae32bbad2b8a2f7583046102f1870d6e67275cd0ec2c0b99799369f1ca7002c",
-   "command": "python claims/evidence_levels.py --check",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-02",
-   "review_scope": "six declared claims, two refused entries, receipt schema",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-02",
-     "why": "first binding; E3 still rests on a username test, so the requirement is not met"
+      "id": "R2",
+      "requirement": "no claim may sit above the evidence behind it",
+      "task": "evidence ladder",
+      "outcome": "O2",
+      "deliverable": "claims/evidence_levels.py",
+      "sha256": "8ae32bbad2b8a2f7583046102f1870d6e67275cd0ec2c0b99799369f1ca7002c",
+      "command": "python claims/evidence_levels.py --check",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-02",
+      "review_scope": "six declared claims, two refused entries, receipt schema",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-02",
+          "why": "first binding; E3 still rests on a username test, so the requirement is not met"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "a duplicated claim id is now refused before the ladders are read; found by the mutation run, verdict unchanged (UNVERIFIED)"
+        }
+      ]
     },
     {
-     "on": "2026-12-02",
-     "why": "a duplicated claim id is now refused before the ladders are read; found by the mutation run, verdict unchanged (UNVERIFIED)"
-    }
-   ]
-  },
-  {
-   "id": "R3",
-   "requirement": "eleven dependencies are named, each with whether an alternative exists",
-   "task": "single-point register",
-   "outcome": "O3",
-   "deliverable": "risk/single_points.py",
-   "sha256": "138cc2eb4773605c8e0d51f46efea770522b37c786344312a0aa76209ccda95b",
-   "command": "python risk/single_points.py --check",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-02",
-   "review_scope": "eleven rows, four without an alternative",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-02",
-     "why": "first binding; the author is one of the risks listed"
-    }
-   ]
-  },
-  {
-   "id": "R4",
-   "requirement": "a stranger can see how far behind this bench is, on one page, with reachable citations",
-   "task": "competitors page",
-   "outcome": "O4",
-   "deliverable": "COMPETITORS.md",
-   "sha256": "69bb5a6da1395eb914133ffff6ce1b1e103e7f1f3c7e98c3d8ddb2811c761b01",
-   "command": "python linkcheck.py",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-02",
-   "review_scope": "six rows, six markers, three invariants counted",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-02",
-     "why": "first binding; markers are our reading of their documents"
+      "id": "R3",
+      "requirement": "eleven dependencies are named, each with whether an alternative exists",
+      "task": "single-point register",
+      "outcome": "O3",
+      "deliverable": "risk/single_points.py",
+      "sha256": "138cc2eb4773605c8e0d51f46efea770522b37c786344312a0aa76209ccda95b",
+      "command": "python risk/single_points.py --check",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-02",
+      "review_scope": "eleven rows, four without an alternative",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-02",
+          "why": "first binding; the author is one of the risks listed"
+        }
+      ]
     },
     {
-     "on": "2026-12-02",
-     "why": "day28: AIP and AAT rows gained links and moved to the 2026-12-02 read date; the empty column was removed and the header now matches the body. The verdict is unchanged: still Partial for both, still our reading only."
-    }
-   ]
-  },
-  {
-   "id": "R5",
-   "requirement": "the attacks that would make this look better than it is are named, including the ones nothing catches",
-   "task": "anti-gaming catalogue",
-   "outcome": "O6",
-   "deliverable": "gaming/vectors.py",
-   "sha256": "7fec1e2a0f55ad535b377f2db1044dc806d2eeaac85656bda60d9f4abdf66d83",
-   "command": "python gaming/vectors.py --check",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-02",
-   "review_scope": "ten attacks, six detectors, four open with costs stated",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-02",
-     "why": "first binding; four gaps remain open by name"
+      "id": "R4",
+      "requirement": "a stranger can see how far behind this bench is, on one page, with reachable citations",
+      "task": "competitors page",
+      "outcome": "O4",
+      "deliverable": "COMPETITORS.md",
+      "sha256": "0586f6f723c2240db379684afbd651053b3de029e3142019b1c87ec6ceb0c4cf",
+      "command": "python linkcheck.py",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-02",
+      "review_scope": "six rows, six markers, three invariants counted",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-02",
+          "why": "first binding; markers are our reading of their documents"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "day28: AIP and AAT rows gained links and moved to the 2026-12-02 read date; the empty column was removed and the header now matches the body. The verdict is unchanged: still Partial for both, still our reading only."
+        },
+        {
+          "on": "2026-12-02",
+          "why": "the page is now rendered from eleven rows in four layers with a mandated 'what we lack' column; the requirement is unchanged"
+        }
+      ]
     },
     {
-     "on": "2026-12-02",
-     "why": "g6's check now exists: the selftest names the open gaps by id (g7,g8,g9) instead of counting four, so the hash moved and the verdict has to be re-stated; the verdict itself is unchanged, still UNVERIFIED"
+      "id": "R5",
+      "requirement": "the attacks that would make this look better than it is are named, including the ones nothing catches",
+      "task": "anti-gaming catalogue",
+      "outcome": "O6",
+      "deliverable": "gaming/vectors.py",
+      "sha256": "7fec1e2a0f55ad535b377f2db1044dc806d2eeaac85656bda60d9f4abdf66d83",
+      "command": "python gaming/vectors.py --check",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-02",
+      "review_scope": "ten attacks, six detectors, four open with costs stated",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-02",
+          "why": "first binding; four gaps remain open by name"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "g6's check now exists: the selftest names the open gaps by id (g7,g8,g9) instead of counting four, so the hash moved and the verdict has to be re-stated; the verdict itself is unchanged, still UNVERIFIED"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "g7 is closed today, so the selftest now names the two remaining open gaps (g8, g9) instead of three; same rule, new bytes"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "g8 is closed today, so the selftest now names the one remaining open gap (g9); same rule, new bytes"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "g9 is closed, so the selftest no longer expects any open gap; same rule, new bytes"
+        }
+      ]
     },
     {
-     "on": "2026-12-02",
-     "why": "g7 is closed today, so the selftest now names the two remaining open gaps (g8, g9) instead of three; same rule, new bytes"
+      "id": "R6",
+      "requirement": "four statuses are paid for, and no outcome reaches VERIFIED while the receipt file is empty",
+      "task": "outcome ledger",
+      "outcome": "O10",
+      "deliverable": "outcomes/outcomes.py",
+      "sha256": "4a0631edb5e3979d991aaf306614bdd33f1b5d1163a8c737f05c37c041269af1",
+      "command": "python outcomes/outcomes.py --check",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-02",
+      "review_scope": "ten outcomes, 9 IMPLEMENTED, 1 PLANNED, 0 VERIFIED, 0 ACCEPTED",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-02",
+          "why": "first binding; zero verified outcomes is the finding, not a defect in the ledger"
+        }
+      ]
     },
     {
-     "on": "2026-12-02",
-     "why": "g8 is closed today, so the selftest now names the one remaining open gap (g9); same rule, new bytes"
+      "id": "R7",
+      "requirement": "every link on a public page answers with a reachable status, and a link that stops answering is a failure rather than a warning",
+      "task": "link checker",
+      "outcome": "O4",
+      "deliverable": "linkcheck.py",
+      "sha256": "27a567189b09329179afc62b827cc2483388aa097bb21c4bd380f2e3388ddd0b",
+      "command": "python linkcheck.py",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-02",
+      "review_scope": "all links in the tree, one run; broken count must be zero",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-02",
+          "why": "first binding; the number of links checked is not the same as the number a stranger reached"
+        }
+      ]
     },
     {
-     "on": "2026-12-02",
-     "why": "g9 is closed, so the selftest no longer expects any open gap; same rule, new bytes"
-    }
-   ]
-  },
-  {
-   "id": "R6",
-   "requirement": "four statuses are paid for, and no outcome reaches VERIFIED while the receipt file is empty",
-   "task": "outcome ledger",
-   "outcome": "O10",
-   "deliverable": "outcomes/outcomes.py",
-   "sha256": "4a0631edb5e3979d991aaf306614bdd33f1b5d1163a8c737f05c37c041269af1",
-   "command": "python outcomes/outcomes.py --check",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-02",
-   "review_scope": "ten outcomes, 9 IMPLEMENTED, 1 PLANNED, 0 VERIFIED, 0 ACCEPTED",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-02",
-     "why": "first binding; zero verified outcomes is the finding, not a defect in the ledger"
-    }
-   ]
-  },
-  {
-   "id": "R7",
-   "requirement": "every link on a public page answers with a reachable status, and a link that stops answering is a failure rather than a warning",
-   "task": "link checker",
-   "outcome": "O4",
-   "deliverable": "linkcheck.py",
-   "sha256": "27a567189b09329179afc62b827cc2483388aa097bb21c4bd380f2e3388ddd0b",
-   "command": "python linkcheck.py",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-02",
-   "review_scope": "all links in the tree, one run; broken count must be zero",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-02",
-     "why": "first binding; the number of links checked is not the same as the number a stranger reached"
-    }
-   ]
-  },
-  {
-   "id": "R8",
-   "requirement": "the public surface a stranger is told about equals the surface the repository actually has, and the difference is computed rather than asserted",
-   "task": "outward surface declaration",
-   "outcome": "O4",
-   "deliverable": "outward_check.py",
-   "sha256": "0561441200dd8c88bec78deb98da5db9abcc637b2e8f90c23e3eb665cbb57a79",
-   "command": "python outward_check.py --check",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-02",
-   "review_scope": "60 pages, 43 urls, 51 commands, recomputed against the tree",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-02",
-     "why": "first binding; the probe receipt expires after 14 days and is not refreshed by this check"
+      "id": "R8",
+      "requirement": "the public surface a stranger is told about equals the surface the repository actually has, and the difference is computed rather than asserted",
+      "task": "outward surface declaration",
+      "outcome": "O4",
+      "deliverable": "outward_check.py",
+      "sha256": "0561441200dd8c88bec78deb98da5db9abcc637b2e8f90c23e3eb665cbb57a79",
+      "command": "python outward_check.py --check",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-02",
+      "review_scope": "60 pages, 43 urls, 51 commands, recomputed against the tree",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-02",
+          "why": "first binding; the probe receipt expires after 14 days and is not refreshed by this check"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "the page docs/outward.md is now generated from the same derived surface the check verifies, because the hand-typed version said 54 pages while the surface was 62"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "the page count scope now includes dot-directories other than .git, so the surface listing sees .github/ISSUE_TEMPLATE the way panorama already did"
+        }
+      ]
     },
     {
-     "on": "2026-12-02",
-     "why": "the page docs/outward.md is now generated from the same derived surface the check verifies, because the hand-typed version said 54 pages while the surface was 62"
+      "id": "R9",
+      "requirement": "the Chinese page and the English page say the same thing, and a difference is located rather than rounded off",
+      "task": "bilingual drift check",
+      "outcome": "O4",
+      "deliverable": "zh_drift.py",
+      "sha256": "2f3a6e74142aead1b414b5a17f8e64e6caa3ebc5478a093556eab3a4397d144b",
+      "command": "python zh_drift.py",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-02",
+      "review_scope": "21 mirrored pairs, same shape, 0 differing; two bilingual bases excluded",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-02",
+          "why": "first binding; shape equality is not meaning equality, and a machine check cannot read"
+        }
+      ]
     },
     {
-     "on": "2026-12-02",
-     "why": "the page count scope now includes dot-directories other than .git, so the surface listing sees .github/ISSUE_TEMPLATE the way panorama already did"
-    }
-   ]
-  },
-  {
-   "id": "R9",
-   "requirement": "the Chinese page and the English page say the same thing, and a difference is located rather than rounded off",
-   "task": "bilingual drift check",
-   "outcome": "O4",
-   "deliverable": "zh_drift.py",
-   "sha256": "2f3a6e74142aead1b414b5a17f8e64e6caa3ebc5478a093556eab3a4397d144b",
-   "command": "python zh_drift.py",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-02",
-   "review_scope": "21 mirrored pairs, same shape, 0 differing; two bilingual bases excluded",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-02",
-     "why": "first binding; shape equality is not meaning equality, and a machine check cannot read"
-    }
-   ]
-  },
-  {
-   "id": "R10",
-   "requirement": "a receipt must name something a third party could check, not just a name the filer chose",
-   "task": "the receipt door",
-   "outcome": "O2",
-   "deliverable": "receive/identity.py",
-   "sha256": "bb16a2eb3769f982bb163c3a8dceb0b886075dba95e4664f40d75e58688dc866",
-   "command": "python receive/identity.py --selftest",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-03",
-   "review_scope": "the four accepted identity bases and the refused username-only shape; nothing resolved",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-03",
-     "why": "first binding; it checks shape only, so no receipt can be VERIFIED by it"
-    }
-   ]
-  },
-  {
-   "id": "R11",
-   "requirement": "a contribution record counts effects, not filings, and cannot be padded by splits or duplicates",
-   "task": "the contribution record",
-   "outcome": "O6",
-   "deliverable": "contributions/ledger.py",
-   "sha256": "710bd966db600e3e80fb3c0abf5bded7980c2fcee5b8199428b3b93bc7618835",
-   "command": "python contributions/ledger.py --selftest",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-03",
-   "review_scope": "the fixed effect vocabulary, duplicate and split refusal, the empty ledger counting zero",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-03",
-     "why": "first binding; the record is empty, so the rule is exercised and the count is still 0"
-    }
-   ]
-  },
-  {
-   "id": "R12",
-   "requirement": "the checks must catch changes they were never shown, not recognise the fixtures they were written on",
-   "task": "anti-overfitting",
-   "outcome": "O3",
-   "deliverable": "gaming/mutation.py",
-   "sha256": "1d3f8f011aab5f26e06394c17f43860e211ea086fed2976a80a01a69c63bc6df",
-   "command": "python gaming/mutation.py --selftest",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-03",
-   "review_scope": "26 derived mutations over claims and chains, 2 declared equivalent with reasons",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-03",
-     "why": "first binding; it measures two records, not the checkers' code paths"
-    }
-   ]
-  },
-  {
-   "id": "R13",
-   "requirement": "the invitation must be executable by someone who is not us, with nothing but python3, in a clean copy",
-   "task": "the stranger path",
-   "outcome": "O5",
-   "deliverable": "receive/stranger_path.py",
-   "sha256": "0e3f5f3585f1e2468cb1d5c4373c11f7a299da1638af546e42808524e97ad870",
-   "command": "python receive/stranger_path.py --selftest",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-02",
-   "review_scope": "the letter's two commands run in a copy without the local-only directories; the receipt it asks for is accepted by our door",
-   "verification_method": "own run, single operator - a dry run by us, never a stranger's receipt",
-   "history": [
-    {
-     "on": "2026-12-03",
-     "why": "first binding; it shows the ask is executable, it cannot show a stranger executed it"
+      "id": "R10",
+      "requirement": "a receipt must name something a third party could check, not just a name the filer chose",
+      "task": "the receipt door",
+      "outcome": "O2",
+      "deliverable": "receive/identity.py",
+      "sha256": "bb16a2eb3769f982bb163c3a8dceb0b886075dba95e4664f40d75e58688dc866",
+      "command": "python receive/identity.py --selftest",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-03",
+      "review_scope": "the four accepted identity bases and the refused username-only shape; nothing resolved",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-03",
+          "why": "first binding; it checks shape only, so no receipt can be VERIFIED by it"
+        }
+      ]
     },
     {
-     "on": "2026-12-02",
-     "why": "the copy is now built from the published inventory and compared file by file; the file changed, the requirement did not"
-    }
-   ]
-  },
-  {
-   "id": "R14",
-   "requirement": "the published tree must be what GitHub serves at the frozen commit, checked against an endpoint that owes us nothing",
-   "task": "the inventory against GitHub",
-   "outcome": "O5",
-   "deliverable": "publish/tarball_check.py",
-   "sha256": "fd78383cb48b8fa226e2d6d05bd1076587a06e551afff6184c46cb208e194996",
-   "command": "python publish/tarball_check.py --selftest",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-03",
-   "review_scope": "every file served at the frozen commit is hashed and compared with the inventory; line-ending differences are counted separately",
-   "verification_method": "own run against GitHub's tarball - a machine agreeing with us about bytes, not a reviewer agreeing about quality",
-   "history": [
+      "id": "R11",
+      "requirement": "a contribution record counts effects, not filings, and cannot be padded by splits or duplicates",
+      "task": "the contribution record",
+      "outcome": "O6",
+      "deliverable": "contributions/ledger.py",
+      "sha256": "710bd966db600e3e80fb3c0abf5bded7980c2fcee5b8199428b3b93bc7618835",
+      "command": "python contributions/ledger.py --selftest",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-03",
+      "review_scope": "the fixed effect vocabulary, duplicate and split refusal, the empty ledger counting zero",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-03",
+          "why": "first binding; the record is empty, so the rule is exercised and the count is still 0"
+        }
+      ]
+    },
     {
-     "on": "2026-12-03",
-     "why": "first binding; the run found 42 files served as CRLF where the inventory said LF"
+      "id": "R12",
+      "requirement": "the checks must catch changes they were never shown, not recognise the fixtures they were written on",
+      "task": "anti-overfitting",
+      "outcome": "O3",
+      "deliverable": "gaming/mutation.py",
+      "sha256": "1d3f8f011aab5f26e06394c17f43860e211ea086fed2976a80a01a69c63bc6df",
+      "command": "python gaming/mutation.py --selftest",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-03",
+      "review_scope": "26 derived mutations over claims and chains, 2 declared equivalent with reasons",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-03",
+          "why": "first binding; it measures two records, not the checkers' code paths"
+        }
+      ]
+    },
+    {
+      "id": "R13",
+      "requirement": "the invitation must be executable by someone who is not us, with nothing but python3, in a clean copy",
+      "task": "the stranger path",
+      "outcome": "O5",
+      "deliverable": "receive/stranger_path.py",
+      "sha256": "0e3f5f3585f1e2468cb1d5c4373c11f7a299da1638af546e42808524e97ad870",
+      "command": "python receive/stranger_path.py --selftest",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-02",
+      "review_scope": "the letter's two commands run in a copy without the local-only directories; the receipt it asks for is accepted by our door",
+      "verification_method": "own run, single operator - a dry run by us, never a stranger's receipt",
+      "history": [
+        {
+          "on": "2026-12-03",
+          "why": "first binding; it shows the ask is executable, it cannot show a stranger executed it"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "the copy is now built from the published inventory and compared file by file; the file changed, the requirement did not"
+        }
+      ]
+    },
+    {
+      "id": "R14",
+      "requirement": "the published tree must be what GitHub serves at the frozen commit, checked against an endpoint that owes us nothing",
+      "task": "the inventory against GitHub",
+      "outcome": "O5",
+      "deliverable": "publish/tarball_check.py",
+      "sha256": "fd78383cb48b8fa226e2d6d05bd1076587a06e551afff6184c46cb208e194996",
+      "command": "python publish/tarball_check.py --selftest",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-03",
+      "review_scope": "every file served at the frozen commit is hashed and compared with the inventory; line-ending differences are counted separately",
+      "verification_method": "own run against GitHub's tarball - a machine agreeing with us about bytes, not a reviewer agreeing about quality",
+      "history": [
+        {
+          "on": "2026-12-03",
+          "why": "first binding; the run found 42 files served as CRLF where the inventory said LF"
+        }
+      ]
+    },
+    {
+      "id": "R15",
+      "requirement": "every work the table compares itself to must state what we lack, in a layer, with a measured link - a table that cannot name a gap is not a comparison",
+      "task": "the four-layer table",
+      "outcome": "O5",
+      "deliverable": "competitors/check.py",
+      "sha256": "9afa76522ce2ffc2ddfe47e63a1e5ebfb82ac0c294368c1c74c4a1bb7dc51698",
+      "command": "python competitors/check.py --selftest",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-03",
+      "review_scope": "11 rows in four layers, each with what_we_lack and a probe-measured URL; the page is rendered from the rows",
+      "verification_method": "own run; no author of these works has read the table, so verified_by is 'us' on every row",
+      "history": [
+        {
+          "on": "2026-12-03",
+          "why": "first binding; six rows became eleven and gained the only column that decides anything"
+        }
+      ]
     }
-   ]
-  }
- ]
+  ]
 }
