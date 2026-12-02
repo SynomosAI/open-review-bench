@@ -832,3 +832,21 @@ rewritten until each case failed for its own named reason.
 
 The row in `competitors/rows.json` now says what the appendix says, and that we have never fetched
 `attenu-guard`'s own vectors - the ones a real interop run would use.
+
+## day 43 - the sentences get checked too, one word of them
+
+Day 42 found that a row had claimed "seven worked vectors in Appendix B" for a month, and nothing in
+the repository looked at the sentences - only at links, dates and labels. So every row now carries an
+`anchor`: one literal phrase that must appear on the page the row cites, measured by `--probe` when the
+row's link is probed. No anchor, or an anchor the page does not contain, fails.
+
+Eleven anchors, all found: `attenuation`, `subsumption`, `attenu-guard`, `authorization_details`,
+`attestation`, `scorecard`, `provenance`, `token`, `relation`, `workload`, `caveat`.
+
+What this does and does not do: it proves the cited page contains that word. It does not prove the page
+supports the whole sentence - "attenu-guard" appears in the WIMSE appendix, and that alone cannot
+distinguish "vectors accompany the draft" from "vectors are in the appendix", which is the mistake it
+would have caught only because I changed the sentence first. Anchoring is a floor, not a review.
+
+Also confirmed this round, after the machine came back: run #895 `c128dc0`, 51 steps, no failing step -
+that is the run day 42 could not read, so day 42's freeze is now closed rather than merely pushed.
