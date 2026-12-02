@@ -1306,3 +1306,28 @@ page where "runtime" appears in a paragraph rather than in the viewer script.
 
 Still not supportable: AIP's sentence names who narrows, not their §3.4 wildcard semantics being executed;
 a word on the page is still not the claim.
+
+## day 59 (continued 4) - the abstention becomes a measurement, and it caught my own counter first
+
+The last entry ended with three rows that could not quote a sentence naming their gap. "Could not" is the
+kind of sentence this repository is supposed to distrust, so it is now a number.
+
+`--probe` counts two things per cited page: how many times the row's gap word appears at all, and how many
+whole sentences on that page both contain it and open after a stop. The page prints both. And the checker
+now reddens any row whose quote does not name its gap when the page actually offers such sentences:
+
+- RFC 9396: 0 occurrences of "parser", 0 quotable sentences.
+- Macaroons: 0 occurrences of "analysis", 0 quotable sentences.
+- OpenFGA: 39 occurrences of "runtime", 0 quotable sentences.
+- (For contrast, SPIRE's page names "server" 374 times in 103 quotable sentences, and its quote names it.)
+
+The first version of that counter said OpenFGA offered 6 quotable sentences, and the rule immediately
+reddened the row. They were the viewer's own JavaScript: `setRuntime`, `runtime.selectLanguages`, wrapped in
+backticks and braces - sentences by punctuation, code by content. So the counter gained one rule: a sentence
+containing code syntax is not an offer. With that, OpenFGA reads 0 again, and the check passes for the
+reason it should pass, not because I removed the rule.
+
+What this cannot do: it still counts a word, not a claim. And the three pages are cited for what they are -
+an RFC, a symposium listing, a docs site - so "0 quotable sentences" is a fact about those pages, not about
+the works behind them. A page carrying the Macaroons paper text, or an RFC 9396 implementation guide that
+says "parser", would move the count; none has been found yet.
