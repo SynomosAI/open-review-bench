@@ -21,7 +21,7 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
 
 ## Peers: other assurance instruments, the things that would grade us
 
-- **OpenSSF Scorecard** — Unsupported, read 2026-12-03 — <https://github.com/ossf/scorecard> — we lack: a score with published weights and any adopter displaying it; our checks report pass/fail, never a number someone else quotes
+- **OpenSSF Scorecard** — Unsupported, read 2026-12-03 — <https://scorecard.dev/> — we lack: a score with published weights and any adopter displaying it; our checks report pass/fail, never a number someone else quotes
   - what they specify: a set of automated repository-hygiene checks with published weights, rolled into one number projects display
 - **SLSA** — Unsupported, read 2026-12-03 — <https://slsa.dev/> — we lack: provenance for our own build: we cannot say which machine or command produced these files, which is exactly what SLSA would ask us
   - what they specify: build levels tied to provenance attestations, so a consumer can check what produced an artifact rather than trusting the producer
