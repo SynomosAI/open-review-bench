@@ -17,10 +17,9 @@ jobs:
     steps:
       - name: fetch the repository without using any action
         run: git clone --depth 1 "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" .
-      - name: on a pull request, test the pull request and not the base branch
-        if: github.event_name == 'pull_request'
+      - name: check out the commit under test, not the default branch
         run: |
-          git fetch --depth 1 origin "${{ github.event.pull_request.head.sha }}"
+          git fetch --depth 1 origin "${{ github.event.pull_request.head.sha || github.sha }}"
           git checkout -q FETCH_HEAD
           git log --oneline -1
       - name: install the one dependency
