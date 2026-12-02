@@ -1044,3 +1044,25 @@ Two limits stay. The fault list is five because those are the five the file can 
 sixth - "someone edited the numbers in the markdown to match" - cannot be staged, so it is not on the
 list. And every one of these faults is still a fault **we** provoke; a stranger running `--fault` sees
 our five, not their own.
+
+## day 52 - their bad chain, not only ours
+
+Day 51 showed five ways the gate can fail, all staged by us. A reader could watch, not participate.
+`--fault-file` changes that: hand it a JSON file with a `chain` and, optionally, the `expect` name you
+think our rules should report, and it answers in three lines - how many hops it saw, which names our
+rules raise, and whether the name you stated is among them.
+
+The interesting outcome is not success. Exit 2 with "your chain was not caught under the name %r" is a
+finding either way: either a hole in our rules, or a misunderstanding by the author. Both are worth
+keeping, and neither is a compliment.
+
+A missing field is reported **by name before any judgement**, so a malformed file cannot be mistaken for
+a chain our rules let through. That ordering is the whole difference between "we failed to catch it" and
+"we could not read it", and the two must never be confused in a bench.
+
+The example chain in the runbook is checked like the other two blocks: change it in the script, and the
+runbook's quoted output fails on the next run.
+
+What this still cannot do: it judges with our rules. A chain that is malformed in a way our seven
+categories do not name will come back "caught=nothing it names" - and that is a gap in our vocabulary,
+not a proof that the chain is sound.
