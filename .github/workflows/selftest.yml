@@ -173,3 +173,8 @@ jobs:
         run: |
           python3 interop/arg_subsumption.py --selftest
           python3 interop/arg_subsumption.py --check
+
+      - name: contributions, counted by effect and not by row
+        run: |
+          python3 contributions/ledger.py --selftest
+          python3 contributions/ledger.py --check
