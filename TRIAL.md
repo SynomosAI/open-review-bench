@@ -648,3 +648,35 @@ Eleven requirements now: R11 binds this file's bytes and its own command, verdic
 the rule is exercised and no effect has yet been filed. Nine of ten attacks have a real check; g9
 (overfitting to published tests, with no held-out set and no rotation) is the last one still named
 without a detector, and the selftest says so.
+
+## day 36 - mutations they were never shown
+
+g9 said: "there are no held-out tests and no rotation, so overfitting cannot be measured at all; the
+twin and lookalike steps catch lookalike *cards*, not memorised answers".
+
+The measurement that does not need a second author is mutation: change the data in ways the checker
+was never shown and see whether it refuses. `gaming/mutation.py` mutates the two records whose
+checkers are pure functions of the data, and derives the set at run time so it cannot become a fixture:
+
+- every claim raised to E4 with no receipt behind it - 6 mutations, 6 caught;
+- every claim with its `command` removed - 6 mutations, 6 caught;
+- two claims sharing one id - 1 mutation, caught only after the fix below;
+- every hop naming a URN authority losing it - 8 mutations, 8 caught;
+- two hops sharing one id, per chain - 7 mutations, 7 caught;
+- the first hop deleted, where the recorded finding changes - 5 mutations, 5 caught.
+
+26 must-catch mutations, 26 caught, **0 survived**, plus 2 declared `equivalent` with a reason each
+(deleting the first hop of a `dangling-authority` chain leaves its recorded finding in place). An
+equivalent mutation without a reason fails, so equivalence cannot become where survivors hide.
+
+The duplicated-claim-id mutation **survived on the first run**, which is the point of running it:
+`claims/evidence_levels.py` checked levels but never checked that two claims did not share an id. The
+fix is one loop in `check()`, and R2 was re-signed with that reason, verdict unchanged.
+
+Twelve requirements now: R12 binds `gaming/mutation.py`, UNVERIFIED. **All ten attacks in
+`gaming/vectors.json` now have a real check behind them** - and that is a statement about having
+detectors, not about having survived anything: nobody outside has run these.
+
+What this does not do: it measures two data records, not the checkers' code paths; an "equivalent"
+verdict is a judgement a reader has to accept or reject; and a mutation set derived from our own data
+is still our own data.
