@@ -1087,5 +1087,6 @@ still open in the middle of a paragraph; the reader now sees which, instead of t
 that leaves that field blank is refused.
 
 What this still cannot do: it cannot tell a sentence that the author meant as a caveat from a sentence
-that reads like one. Five quotes now start at a capital after a heading or a colon rather than after a
-previous sentence; that is visible on the page and not fixed.
+that reads like one. Seven quotes - not five, as this entry first said - start at a capital after a
+heading or a colon rather than after a previous sentence; that is now printed row by row on the page,
+and not fixed.
