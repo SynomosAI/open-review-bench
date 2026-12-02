@@ -510,3 +510,32 @@ What this changes: our reader no longer produces a finding on a hop their clause
 What it does not change: the budget pair is still not compared (their ceiling is integer cents, ours
 insists on a currency string), their links still cannot enter our loader unchanged (no hop id), and
 none of their authors has read any of this.
+
+## day 32 - the question we refused to answer, answered on their fields
+
+`interop/parse_probe.py` has said since day 24 that we cannot decide argument subsumption: our chain
+dialect has no argument, only a scope entry. That sentence was true and it was also a place to stand
+still. The two AAT payloads (§3.6.1, §3.6.2) carry `path` as `one_of` two values in the parent and
+`exact` one value in the child. Nothing about that question needs our dialect; it needs their fields
+and a subset rule.
+
+So `interop/arg_subsumption.py` (12 self-checks, CI step 45):
+
+- `exact` and `one_of` are read as value sets; a proper subset is **narrowing**, the same set is
+  **equal**, anything else is **widening**;
+- a parameter the parent constrains that the child drops is widening; a parameter only the child
+  constrains is narrowing; a tool the parent never granted is widening;
+- a constraint type we have not read comes back **undecided** with the type named - not guessed.
+
+On the two samples it returns `narrows`, one row: `read_file(path)`, 1 of 2 values, recorded in
+`interop/arg_subsumption.json` and re-checked every run. The probe now keeps its truthful
+`ours_can_decide_argument_subsumption: false` and adds `decided_elsewhere`, so a reader sees both the
+limit of the dialect and where the question was answered.
+
+What it still does not decide, written into the module: whether their `one_of` means "these values
+only" or an order (we read it as a set and say so), and nothing about signatures, holder binding or
+revocation.
+
+Housekeeping that the gates forced, in order: `docs/delegation.md` self-check count (57), coverage
+table (53 scripts, 8 governed), panorama (52 by its own counting), surface declaration (54 commands,
+40 CI commands portable). Each of those is a number that a script owns; none was typed by hand.
