@@ -80,18 +80,21 @@
 
 ## 委托链，对的是先到的系统与草案 (2026-12-02)
 
-这一周我们给「AI 委托 AI 的记录」加了判定项：2026-12-01 四项，2026-12-02 又加两项
-（`expires_widens`、`depth_exceeded`），并加了一个直接读 AIP 字段名的输入方言。诚实读这个领域，
+这一周我们给「AI 委托 AI 的记录」加了判定项：2026-12-01 四项，2026-12-02 又加三项
+（`expires_widens`、`budget_widens`、`depth_exceeded`），并加了一个直接读 AIP 字段名的输入方言。诚实读这个领域，
 意味着在同一份文档里写清：谁已经规范了这件事、他们比我们领先多远。领先得很远。
 
-| 工作 | 已经规范了什么 | 读于 |
-|---|---|---|
-| `draft-prakash-aip`（v00、v01） | 一条规范性的衰减走法：每一跳上工具、预算、域、时间只能收窄；具体父值下不许出现通配；有深度上限；每次调用要求持有方证明；失败有名字（`aip_scope_insufficient`） | 2026-12-01 |
-| `draft-niyikiza-oauth-attenuating-agent-tokens`（AAT） | 类型化的约束词汇 + 规范性的包含关系，所以单调性可以按结构判定、不必调服务；非对称持有证明；链位声明 | 2026-12-01 |
-| [Eclipse Biscuit](https://doc.biscuitsec.org/) | 开源的、基于令牌的授权系统：用公钥做去中心化验证；**离线衰减**——从每个令牌都能造出权利更窄的新令牌；用逻辑语言执行策略；有 Rust、Haskell、Go、Java、WebAssembly、C 实现 | 2026-12-02 |
-| [Macaroons](https://research.google/pubs/macaroons-cookies-with-contextual-caveats-for-decentralized-authorization-in-the-cloud/)（Google，2014） | 嵌套串联 MAC 的凭据；任何持有方都能追加 caveat 来衰减；服务在使用时逐条检查 caveat | 2026-12-02 |
-| [OpenFGA](https://openfga.dev/)（CNCF） | 基于关系的细粒度授权：DSL 写的模型 + 关系元组；由系统在运行时回答“这个主体能不能做这个动作” | 2026-12-02 |
-| [RFC 9396](https://www.rfc-editor.org/rfc/rfc9396)（OAuth RAR） | 一个请求参数 `authorization_details`，在 OAuth 消息里携带细粒度授权数据 | 2026-12-02 |
+我们这七项不变量与它们各自的关系，只允许用六个标记写，不许更软：
+**Exact**（同一条规则、同一个对象）、**Partial**（他们规范了我们检查的一部分，或我们检查了他们规范的一部分）、**Conceptual**（同一个想法，不同对象）、**Unsupported**（我们这里没有能映射上去的东西，反之亦然）、**Conflict**（他们允许我们判为缺口的事）、**Unknown**（读得不够，说不清）。标记是读法，不是分数；今天这六个里能诚实给出的最强标记就是 Partial。
+
+| 工作 | 已经规范了什么 | 我们的七项如何对应 | 读于 |
+|---|---|---|---|
+| `draft-prakash-aip`（v00、v01） | 一条规范性的衰减走法：每一跳上工具、预算、域、时间只能收窄；具体父值下不许出现通配；有深度上限；每次调用要求持有方证明；失败有名字（`aip_scope_insufficient`） | 2026-12-01 | | **Partial** |
+| `draft-niyikiza-oauth-attenuating-agent-tokens`（AAT） | 类型化的约束词汇 + 规范性的包含关系，所以单调性可以按结构判定、不必调服务；非对称持有证明；链位声明 | 2026-12-01 | | **Partial** |
+| [Eclipse Biscuit](https://doc.biscuitsec.org/) | 开源的、基于令牌的授权系统：用公钥做去中心化验证；**离线衰减**——从每个令牌都能造出权利更窄的新令牌；用逻辑语言执行策略；有 Rust、Haskell、Go、Java、WebAssembly、C 实现 | 2026-12-02 | | **Conceptual** |
+| [Macaroons](https://research.google/pubs/macaroons-cookies-with-contextual-caveats-for-decentralized-authorization-in-the-cloud/)（Google，2014） | 嵌套串联 MAC 的凭据；任何持有方都能追加 caveat 来衰减；服务在使用时逐条检查 caveat | 2026-12-02 | | **Conceptual** |
+| [OpenFGA](https://openfga.dev/)（CNCF） | 基于关系的细粒度授权：DSL 写的模型 + 关系元组；由系统在运行时回答“这个主体能不能做这个动作” | 2026-12-02 | | **Unsupported** |
+| [RFC 9396](https://www.rfc-editor.org/rfc/rfc9396)（OAuth RAR） | 一个请求参数 `authorization_details`，在 OAuth 消息里携带细粒度授权数据 | 2026-12-02 | | **Conceptual** |
 
 ### 他们领先在哪，不打折扣地说
 
