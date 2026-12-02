@@ -18,6 +18,9 @@ python linkcheck.py
 python outward_check.py --check
 ```
 
+What you need: `python3` and network access - the first command fetches the links, the second reads
+only files in the tree. Nothing else: no account, no key, no clone beyond the repository itself.
+
 Then write one line into `claims/outside_receipts.jsonl`, in this shape:
 
 ```json
