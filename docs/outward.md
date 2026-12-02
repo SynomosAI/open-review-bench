@@ -11,7 +11,7 @@ Today the declaration is **63 pages, 51 URLs, 53 commands**. Counts by domain:
 |---|---|
 | github.com | 19 |
 | github-com.translate.goog | 13 |
-| datatracker.ietf.org | 4 |
+| datatracker.ietf.org | 3 |
 | raw.githubusercontent.com | 2 |
 | aicodereview.cc | 1 |
 | awesomeagents.ai | 1 |
@@ -23,6 +23,7 @@ Today the declaration is **63 pages, 51 URLs, 53 commands**. Counts by domain:
 | partnerinai.com | 1 |
 | research.google | 1 |
 | w3c-cg.github.io | 1 |
+| www.ietf.org | 1 |
 | www.itu.int | 1 |
 | www.rfc-editor.org | 1 |
 | www.w3.org | 1 |
