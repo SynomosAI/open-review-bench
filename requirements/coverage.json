@@ -1,7 +1,7 @@
 {
   "note": "Every script in the tree is either governed by a requirement row or declared out of scope here with a category and a sentence saying why. The ratio is the honest number: 8 of 44 scripts have a requirement behind them. Declaring the rest out of scope is not coverage; it is the absence of coverage made visible.",
   "checked_on": "2026-12-02",
-  "scripts_counted": 44,
+  "scripts_counted": 45,
   "governed_by_a_requirement": [
     "delegation/chain_check.py",
     "claims/evidence_levels.py",
@@ -36,6 +36,12 @@
       "category": "voice",
       "what": "Core / operations seat: the seat that must speak when the skeleton changes or the bench runs.",
       "why_out_of_scope": "models a persona or a voice; not evidence of anything"
+    },
+    {
+      "path": "docs/number_check.py",
+      "category": "gate",
+      "what": "number_check.py",
+      "why_out_of_scope": "guards a retyped number; not itself a requirement row yet"
     },
     {
       "path": "dossier/approval_dossier.py",
@@ -230,6 +236,6 @@
       "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
     }
   ],
-  "panorama_style_count": 43,
+  "panorama_style_count": 44,
   "count_disclosure": "PANORAMA.md 报的是 panorama_style_count；本账多算 uc30/ 下的脚本，因为 panorama.py 按名字跳过 uc30。两个数不同是已知口径差，检查器要求差值正好等于被跳过的那几个。"
 }
