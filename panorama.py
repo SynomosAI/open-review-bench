@@ -25,8 +25,10 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-# version control is not content: skipped by the walk itself, not by a declaration
-ALWAYS_SKIP = {".git"}
+# version control and bytecode caches are not content: skipped by the walk itself, not by a declaration.
+# `__pycache__` starts with an underscore, so without this line the hidden-directory rule fires on
+# something CI creates by itself (found in run 777, step 39).
+ALWAYS_SKIP = {".git", "__pycache__"}
 PAGE = os.path.join(HERE, "PANORAMA.md")
 LIST = os.path.join(HERE, "panorama", "ignored.json")
 
@@ -71,7 +73,7 @@ def problems():
         rel = "" if rel == "." else rel + "/"
         for d in dirs:
             path = (rel + d).strip("/")
-            if d.startswith("_") and path not in skip:
+            if d.startswith("_") and path not in skip and d not in ALWAYS_SKIP:
                 found.append(("hidden", path))
         dirs[:] = [d for d in dirs if (rel + d).strip("/") not in skip and d not in ALWAYS_SKIP]
     for path, row in skip.items():
