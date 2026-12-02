@@ -69,34 +69,25 @@
   ]
  },
  "urls": {
-  "count": 51,
+  "count": 48,
   "by_domain": {
-   "github.com": 19,
+   "github.com": 20,
    "github-com.translate.goog": 13,
    "datatracker.ietf.org": 3,
-   "raw.githubusercontent.com": 2,
-   "aicodereview.cc": 1,
-   "awesomeagents.ai": 1,
    "codeload.github.com": 1,
    "doc.biscuitsec.org": 1,
-   "github.blog": 1,
-   "github.github.io": 1,
    "openfga.dev": 1,
-   "partnerinai.com": 1,
    "research.google": 1,
+   "slsa.dev": 1,
+   "spiffe.io": 1,
    "w3c-cg.github.io": 1,
    "www.ietf.org": 1,
    "www.itu.int": 1,
+   "www.ndss-symposium.org": 1,
    "www.rfc-editor.org": 1,
    "www.w3.org": 1
   },
   "items": {
-   "https://aicodereview.cc/blog/ai-code-review-large-codebase/": [
-    "COMPETITORS.md"
-   ],
-   "https://awesomeagents.ai/tools/best-ai-code-review-tools-2026/": [
-    "COMPETITORS.md"
-   ],
    "https://codeload.github.com/SynomosAI/open-review-bench/zip/refs/heads/main": [
     "docs/pins.md",
     "docs/pins.zh-CN.md"
@@ -110,6 +101,7 @@
     "docs/orgs.md"
    ],
    "https://datatracker.ietf.org/doc/html/draft-stone-aivs": [
+    "COMPETITORS.md",
     "docs/orgs.md"
    ],
    "https://doc.biscuitsec.org/": [
@@ -154,9 +146,6 @@
    ],
    "https://github-com.translate.goog/SynomosAI/open-review-bench/blob/main/outreach/FG-TIDA-input-draft.md?_x_tr_sl=en&_x_tr_tl=zh-CN": [
     "outreach/FG-TIDA-input-draft.zh-CN.md"
-   ],
-   "https://github.blog/open-source/maintainers/how-github-models-can-help-open-source-maintainers-focus-on-what-matters/": [
-    "COMPETITORS.md"
    ],
    "https://github.com/SynomosAI/open-review-bench": [
     "CONTRIBUTING.md",
@@ -238,34 +227,34 @@
     "TRY.md",
     "TRY.zh-CN.md"
    ],
-   "https://github.github.io/gh-aw/blog/2026-01-13-meet-the-workflows/": [
+   "https://github.com/ossf/scorecard": [
     "COMPETITORS.md"
    ],
    "https://openfga.dev/": [
     "COMPETITORS.md",
     "COMPETITORS.zh-CN.md"
    ],
-   "https://partnerinai.com/blogs/open-source-ai-scrum-team-github-issues-review": [
-    "COMPETITORS.md"
-   ],
-   "https://raw.githubusercontent.com/FlorianBruniaux/claude-code-ultimate-guide/main/examples/skills/issue-triage/SKILL.md": [
-    "COMPETITORS.md"
-   ],
-   "https://raw.githubusercontent.com/ecology9191/skills/HEAD/skills/engineering/triage/SKILL.md": [
-    "COMPETITORS.md"
-   ],
    "https://research.google/pubs/macaroons-cookies-with-contextual-caveats-for-decentralized-authorization-in-the-cloud/": [
-    "COMPETITORS.md",
     "COMPETITORS.zh-CN.md"
+   ],
+   "https://slsa.dev/": [
+    "COMPETITORS.md"
+   ],
+   "https://spiffe.io/": [
+    "COMPETITORS.md"
    ],
    "https://w3c-cg.github.io/aikr/crosswalks/agenticaivocabs.html": [
     "docs/orgs.md"
    ],
    "https://www.ietf.org/archive/id/draft-asor-wimse-agent-delegation-chain-00.html": [
+    "COMPETITORS.md",
     "docs/orgs.md"
    ],
    "https://www.itu.int/en/ITU-T/focusgroups/tida/Pages/ToR.aspx": [
     "docs/orgs.md"
+   ],
+   "https://www.ndss-symposium.org/ndss2014/macaroons-cookies-contextual-caveats-decentralized-authorization-cloud/": [
+    "COMPETITORS.md"
    ],
    "https://www.rfc-editor.org/rfc/rfc9396": [
     "COMPETITORS.md",
