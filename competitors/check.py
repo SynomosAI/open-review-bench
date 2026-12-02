@@ -106,6 +106,17 @@ def problems(doc=None):
             out.append("%s: carries no 80-character run of the page's own text" % who)
         elif r.get("quote_found") is not True:
             out.append("%s: its quoted run cannot be found verbatim on the page it cites" % who)
+        elif r.get("quote_word_bounded") is not True:
+            out.append("%s: its quoted run is cut mid-word, so it is not a quotation anyone could check"
+                       % who)
+        kind = r.get("quote_kind")
+        if kind not in ("sentence", "run"):
+            out.append("%s: does not say whether its quote is a whole sentence or a run of one"
+                       % who)
+        elif kind == "sentence":
+            if q and (q[-1] not in ".?!" or q[0].islower()):
+                out.append("%s: calls its quote a sentence, but it does not end at a stop after a "
+                           "capital" % who)
         if r.get("label") not in vocab:
             out.append("%s: label %r is not in the vocabulary" % (who, r.get("label")))
         if r.get("verified_by") != "us":
@@ -132,6 +143,22 @@ def problems(doc=None):
     return out
 
 
+def _bounded(body, at, n):
+    """A quotation starts and ends where words do: whitespace either side, or the page edge."""
+    before_ok = at == 0 or body[at - 1].isspace()
+    after = at + n
+    after_ok = after >= len(body) or body[after].isspace() or body[after] in ".?!,;:)]"
+    return before_ok and after_ok
+
+
+def _sentence_start(body, at):
+    """A sentence begins at the page edge, or after a stop and its whitespace."""
+    i = at - 1
+    while i >= 0 and body[i].isspace():
+        i -= 1
+    return i < 0 or body[i] in ".?!\u00b6"
+
+
 def probe():
     """Measure each row's URL and rewrite rows.json with the result."""
     doc = load_rows()
@@ -143,7 +170,11 @@ def probe():
                 r["status"] = resp.status
                 body = page_text(resp.read().decode("utf-8", "replace"))
                 r["anchor_found"] = str(r.get("anchor") or "").lower() in body.lower()
-                r["quote_found"] = str(r.get("quote") or "") in body
+                q = str(r.get("quote") or "")
+                at = body.find(q) if q else -1
+                r["quote_found"] = at >= 0
+                r["quote_word_bounded"] = bool(q) and at >= 0 and _bounded(body, at, len(q))
+                r["quote_sentence_start"] = bool(q) and at >= 0 and _sentence_start(body, at)
         except Exception as e:
             r["reachable"] = False
             r["status"] = getattr(e, "code", type(e).__name__)
@@ -186,6 +217,8 @@ def render(doc=None):
             out.append("- **%s** — %s, read %s — <%s> — we lack: %s"
                        % (r["work"], r["label"], r["read_date"], r["url"], r["what_we_lack"]))
             out.append("  - what they specify: %s" % r["what_they_specify"])
+            if r.get("quote"):
+                out.append("  - in their words (%s): \"%s\"" % (r.get("quote_kind"), r["quote"]))
         out.append("")
     with open(PAGE, "w", encoding="utf-8") as f:
         f.write("\n".join(out).rstrip("\n") + "\n")
@@ -251,6 +284,15 @@ def selftest():
     lost_q = json.loads(json.dumps(doc))
     lost_q["rows"][0]["quote_found"] = False
     c["a_quote_not_on_the_page_is_caught"] = bool(problems(lost_q))
+    cut = json.loads(json.dumps(doc))
+    cut["rows"][0]["quote_word_bounded"] = False
+    c["a_quote_cut_mid_word_is_caught"] = bool(problems(cut))
+    open_end = json.loads(json.dumps(doc))
+    open_end["rows"][0]["quote"] = "A run of the page that never comes to a stop before"
+    c["a_quote_that_does_not_end_at_a_stop_is_caught"] = bool(problems(open_end))
+    unmarked = json.loads(json.dumps(doc))
+    unmarked["rows"][0]["quote_kind"] = ""
+    c["a_quote_of_unstated_kind_is_caught"] = bool(problems(unmarked))
     bad_label = json.loads(json.dumps(doc))
     bad_label["rows"][0]["label"] = "Mostly"
     c["an_invented_label_is_caught"] = bool(problems(bad_label))
