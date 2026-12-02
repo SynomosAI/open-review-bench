@@ -25,18 +25,23 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# version control is not content: skipped by the walk itself, not by a declaration
+ALWAYS_SKIP = {".git"}
 PAGE = os.path.join(HERE, "PANORAMA.md")
 LIST = os.path.join(HERE, "panorama", "ignored.json")
 
 
 def ignored():
-    """The declared skip list: {relative path: reason}."""
+    """The declared skip list: {relative path: entry}."""
     data = json.load(open(LIST, encoding="utf-8"))
     out = {}
     for row in data["dirs"]:
         if not str(row.get("why", "")).strip():
             raise SystemExit("panorama/ignored.json: %r is declared without a reason" % row.get("path"))
-        out[row["path"].strip("/")] = row["why"]
+        if "in_clone" not in row:
+            raise SystemExit("panorama/ignored.json: %r does not say whether it exists in a fresh checkout "
+                             "(in_clone true or false)" % row.get("path"))
+        out[row["path"].strip("/")] = row
     return out
 
 
@@ -49,7 +54,7 @@ def _walk(suffix, skip):
         keep = []
         for d in dirs:
             path = rel + d
-            if path in skip:
+            if path in skip or d in ALWAYS_SKIP:
                 continue
             keep.append(d)
         dirs[:] = keep
@@ -68,9 +73,9 @@ def problems():
             path = (rel + d).strip("/")
             if d.startswith("_") and path not in skip:
                 found.append(("hidden", path))
-        dirs[:] = [d for d in dirs if (rel + d).strip("/") not in skip]
-    for path in skip:
-        if not os.path.isdir(os.path.join(HERE, path.replace("/", os.sep))):
+        dirs[:] = [d for d in dirs if (rel + d).strip("/") not in skip and d not in ALWAYS_SKIP]
+    for path, row in skip.items():
+        if row["in_clone"] and not os.path.isdir(os.path.join(HERE, path.replace("/", os.sep))):
             found.append(("stale", path))
     return sorted(found)
 
