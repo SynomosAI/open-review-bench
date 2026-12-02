@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+"""Their examples, fed to our reader. What comes out is a measured gap, not an opinion.
+
+Two AAT payloads from draft-niyikiza-oauth-attenuating-agent-tokens-02, transcribed into
+interop/samples/ with their section numbers. This does not verify their signatures, does not
+judge whether their attenuation rules are right, and does not decide whether the derived token
+is a lawful attenuation. It answers three narrower questions, per sample:
+
+  1. can our dialect read the tool set at all            (a yes or a no with the field named)
+  2. which constraint types are present, and how deep    (a count, not a verdict)
+  3. can we decide the attenuation between two samples   (tool subset: yes; argument subsumption:
+                                                          we have no model of arguments)
+
+    python interop/parse_probe.py             # regenerate interop/parse_probe.json
+    python interop/parse_probe.py --check     # the file on disk still matches the samples
+    python interop/parse_probe.py --selftest  # the probe still distinguishes the two cases
+"""
+import argparse
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SAMPLES = os.path.join(HERE, "samples")
+OUT = os.path.join(HERE, "parse_probe.json")
+ROOT_SAMPLE = "aat-root-3.6.1.json"
+CHILD_SAMPLE = "aat-derived-3.6.2.json"
+DIALECT_NOTE = ("our delegation dialect expects each hop to carry `tools` and `domains` as "
+                "lists of identifiers; AAT carries `tools` as an object mapping tool identifiers "
+                "to constraint maps, so there is no place in our shape for an argument constraint")
+
+
+def load(name):
+    with open(os.path.join(SAMPLES, name), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def aat_entries(doc):
+    ad = doc.get("authorization_details")
+    if not isinstance(ad, list):
+        return []
+    return [e for e in ad if isinstance(e, dict) and e.get("type") == "attenuating_agent_token"]
+
+
+def walk_constraints(obj, depth=1):
+    """Collect (constraint_type, depth) for every constraint object under a tools map."""
+    got = []
+    if isinstance(obj, dict):
+        if "constraint_type" in obj:
+            got.append((str(obj["constraint_type"]), depth))
+        for k, v in obj.items():
+            if k in ("values", "value", "max", "min") or k == "constraint_type" or k == "optional":
+                continue
+            if isinstance(v, dict):
+                got.extend(walk_constraints(v, depth + (0 if "constraint_type" in obj else 1)))
+    return got
+
+
+def read_one(name):
+    doc = load(name)
+    src = doc.get("_source", {})
+    entries = aat_entries(doc)
+    rec = {"sample": name, "section": src.get("section"), "url": src.get("url"),
+           "entries": len(entries)}
+    if not entries:
+        rec["our_dialect"] = {"readable": False,
+                              "why": "no attenuating_agent_token entry, so nothing to read"}
+        rec["tools"] = []
+        rec["constraints"] = []
+        return rec
+    tools = entries[0].get("tools")
+    if isinstance(tools, dict):
+        names = sorted(tools)
+        args = {t: len([k for k in tools[t] if isinstance(tools[t].get(k), dict)])
+                for t in names if isinstance(tools[t], dict)}
+        cons = []
+        for t in names:
+            cons.extend(walk_constraints({t: tools[t]}))
+        rec["our_dialect"] = {"readable": False, "why": DIALECT_NOTE,
+                              "tools_is": "object", "our_shape_expects": "list of identifiers"}
+        rec["tools"] = names
+        rec["argument_counts"] = args
+        rec["constraints"] = [{"type": c, "depth": d} for c, d in cons]
+    else:
+        rec["our_dialect"] = {"readable": isinstance(tools, list) or tools is None,
+                              "why": "tools is not an object, which the draft requires"}
+        rec["tools"] = names if isinstance(tools, list) else []
+        rec["constraints"] = []
+    return rec
+
+
+def probe():
+    root = read_one(ROOT_SAMPLE)
+    child = read_one(CHILD_SAMPLE)
+    subset = sorted(set(child["tools"]) - set(root["tools"]))
+    dropped = sorted(set(root["tools"]) - set(child["tools"]))
+    consts = sorted({c["type"] for c in root["constraints"] + child["constraints"]})
+    deepest = max([c["depth"] for c in root["constraints"] + child["constraints"]] or [0])
+    return {
+        "probe": "their AAT examples, through our reader",
+        "what_this_is_not": ["a signature check: we verify none",
+                             "a judgement of their attenuation rules",
+                             "a conformance claim of any kind"],
+        "samples": [root, child],
+        "attenuation_between_the_two_samples": {
+            "tool_subset_holds": not subset,
+            "child_tools_not_in_parent": subset,
+            "parent_tools_dropped": dropped,
+            "ours_can_decide_tool_subset": True,
+            "ours_can_decide_argument_subsumption": False,
+            "argument_reason": "constraints live at argument level; our seven findings are about "
+                               "scope sets over hops, and no argument is modelled anywhere in "
+                               "the checker, so a path going one_of -> exact is outside what we "
+                               "can decide",
+            "constraint_types_present": consts,
+            "deepest_constraint_nesting": deepest,
+        },
+        "verdict": "readable at tool-set level, not at argument level",
+    }
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--selftest", action="store_true")
+    a = ap.parse_args(argv)
+    if a.selftest:
+        return selftest()
+    got = probe()
+    text = json.dumps(got, ensure_ascii=False, indent=1, sort_keys=False) + "\n"
+    if a.check:
+        if not os.path.exists(OUT):
+            print("FAIL no interop/parse_probe.json on disk")
+            return 2
+        with open(OUT, encoding="utf-8") as f:
+            if f.read() != text:
+                print("FAIL parse_probe.json does not match what the samples produce")
+                return 2
+        print("%s: %d samples, %s" % (got["probe"], len(got["samples"]), got["verdict"]))
+        return 0
+    with open(OUT, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+    print("%s: %d samples, %s" % (got["probe"], len(got["samples"]), got["verdict"]))
+    return 0
+
+
+def selftest():
+    c = {}
+    r = read_one(ROOT_SAMPLE)
+    ch = read_one(CHILD_SAMPLE)
+    c["root_tools_are_read"] = r["tools"] == ["read_file", "search_index"]
+    c["derived_drops_search_index"] = ch["tools"] == ["read_file"]
+    c["dialect_is_reported_unreadable"] = r["our_dialect"]["readable"] is False
+    c["the_reason_names_the_field"] = "tools" in r["our_dialect"]["why"]
+    c["root_constraint_is_one_of"] = sorted(x["type"] for x in r["constraints"]) == ["one_of"]
+    c["derived_finds_exact"] = sorted(x["type"] for x in ch["constraints"]) == ["exact"]
+    c["nesting_is_two_not_one"] = max(x["depth"] for x in r["constraints"]) >= 2
+    p = probe()
+    c["tool_subset_is_decided"] = p["attenuation_between_the_two_samples"]["tool_subset_holds"] is True
+    c["argument_subsumption_is_refused"] = (
+        p["attenuation_between_the_two_samples"]["ours_can_decide_argument_subsumption"] is False)
+    c["dropped_tool_is_named"] = p["attenuation_between_the_two_samples"]["parent_tools_dropped"] == [
+        "search_index"]
+    c["an_empty_tools_map_counts_no_arguments"] = r["argument_counts"]["search_index"] == 0
+    ok = all(c.values())
+    print(json.dumps({"ok": ok, "checks": c}, ensure_ascii=False, indent=2))
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
