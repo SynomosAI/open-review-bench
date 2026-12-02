@@ -580,6 +580,13 @@ in the thing being fixed:
 - and then step 39 failed a fourth time on `FAIL hidden directory: __pycache__`, which is a directory
   CI creates by itself. Bytecode caches and `.git` are now skipped by the walk as non-content, and the
   hidden-directory rule no longer sees them.
+- and then step 39 failed again, twice, for two different reasons: the page I regenerated after
+  changing the list (`PANORAMA.md` 9 vs 8) was pushed two commits late; and CI writes
+  `import/report-*.md` before the count runs, which this machine never has, so the clone counted one
+  page more than the repository did. The generated report directory is now declared too
+  (`in_clone: false`), and the page was re-generated after the last change to the list, not before it.
+Run 782 at `22fcd2a` is green: 45 steps, 45 passed, 0 failed. Recording the sequence because the
+count of reds on one change is the honest measure of how much of it I got right first time: five.
 
 That is the seventh time in this repository that a gate caught me on the day I wrote the gate. It is
 also the reason the gates exist: the defect was invisible on the machine that had the directories.
