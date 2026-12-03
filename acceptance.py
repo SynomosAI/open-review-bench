@@ -52,6 +52,12 @@ def s_provenance():
     return j["ok"] and len(j["checks"]) == 6, "%d checks" % len(j["checks"]), {"checks": j["checks"]}
 
 
+def s_lifecycle():
+    r = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py")])
+    ok = r["rc"] == 0 and "result=PASS" in r["out"] and "disagreed=0" in r["out"]
+    return ok, (r["out"].strip().splitlines()[-1][:120] if r["out"] else r["err"][:120]), {}
+
+
 def s_env():
     r = run([PY, "-c", "import sys,cryptography;print(sys.version.split()[0], cryptography.__version__)"])
     parts = r["out"].split()
@@ -310,6 +316,7 @@ def main(argv=None):
     station("records chain", s_records)
     station("uc30 fixtures", s_uc30)
     station("packet provenance", s_provenance)
+    station("lifecycle increment", s_lifecycle)
     station("plan import", s_import)
     station("card twins", s_twins)
     station("interop table", s_interop)

@@ -1,0 +1,117 @@
+{
+ "as_of": "2026-12-03",
+ "note": "The stages of a medical-device conformity workflow, the obligation each stage carries, and the evidence a record at that stage must hold. The basis column names the document the obligation comes from. Naming a document is not implementing it: nothing here reproduces a regulator's text, and no record judged by this module is a submission.",
+ "versions": [
+  "mdr-2017-745-r1",
+  "iso-14971-2019",
+  "iso-13485-2016",
+  "iec-62304-2006-a1"
+ ],
+ "stages": [
+  {
+   "id": "design-input",
+   "obligation": "D1",
+   "text": "what the device is for, and what it must do, stated before it is built",
+   "basis": "MDR Annex II 1.1",
+   "evidence": [
+    "intended-use-statement",
+    "design-input-list"
+   ],
+   "text_zh": "器械是用来做什么的、必须做到什么，在造之前就写明"
+  },
+  {
+   "id": "risk-management",
+   "obligation": "R1",
+   "text": "each identified hazard has a control and a residual-risk decision",
+   "basis": "ISO 14971 clause 4-7",
+   "evidence": [
+    "hazard-log",
+    "risk-control-record"
+   ],
+   "text_zh": "每个已识别的危害都有控制措施，并留下剩余风险的决定"
+  },
+  {
+   "id": "verification-validation",
+   "obligation": "V1",
+   "text": "the requirements were verified against outputs, and validated against the intended use",
+   "basis": "IEC 62304 clause 5.5-5.7",
+   "evidence": [
+    "verification-report",
+    "validation-report"
+   ],
+   "text_zh": "需求对着输出验证过，也对着预期用途确认过"
+  },
+  {
+   "id": "clinical-evaluation",
+   "obligation": "C1",
+   "text": "clinical evidence supports the intended use, or its absence is justified",
+   "basis": "MDR Annex XIV Part A",
+   "evidence": [
+    "clinical-evaluation-report",
+    "literature-review"
+   ],
+   "text_zh": "临床证据支持预期用途，或缺它的理由成立"
+  },
+  {
+   "id": "manufacturing-transfer",
+   "obligation": "M1",
+   "text": "the process that makes the device is specified, and the transfer to it is recorded",
+   "basis": "ISO 13485 clause 7.5.1",
+   "evidence": [
+    "process-specification",
+    "transfer-record"
+   ],
+   "text_zh": "制造器械的工艺有规定，转到该工艺的过程有记录"
+  },
+  {
+   "id": "labelling-udi",
+   "obligation": "U1",
+   "text": "the label and the unique device identifier match what was registered",
+   "basis": "MDR Article 27",
+   "evidence": [
+    "label-proof",
+    "udi-record"
+   ],
+   "text_zh": "标签与唯一器械标识跟登记的一致"
+  },
+  {
+   "id": "post-market-surveillance",
+   "obligation": "P1",
+   "text": "events after release are collected, and the plan for collecting them is current",
+   "basis": "MDR Article 83-86",
+   "evidence": [
+    "pms-plan",
+    "event-log"
+   ],
+   "text_zh": "上市之后的事件被收集，收集计划当前有效"
+  },
+  {
+   "id": "change-control",
+   "obligation": "X1",
+   "text": "a change to the device or its process was assessed before it took effect",
+   "basis": "ISO 13485 clause 7.3.9",
+   "evidence": [
+    "change-request",
+    "impact-assessment"
+   ],
+   "text_zh": "对器械或工艺的变更，在生效之前评估过"
+  }
+ ],
+ "supplier": {
+  "note": "One layer, not an ecosystem: a supplier record carries who supplied what, at which tier, on what qualification, with which audit, and whether a change was notified.",
+  "tiers": [
+   1,
+   2,
+   3
+  ],
+  "checks": [
+   "tier named and known",
+   "qualification evidence with a validity date",
+   "audit not expired at the as_of date",
+   "critical component carries a change notice",
+   "a tier above one carries a flow-down list"
+  ],
+  "note_zh": "只有一层，不是生态：供应商记录写明谁供了什么、在第几层、凭什么资质、哪次审核、变更是否通知。"
+ },
+ "note_zh": "医疗器械符合性工作流的各个阶段、每个阶段承担的义务、以及该阶段记录必须持有的证据。basis 一栏写的是义务出自哪份文件；写出来源不等于实现它：这里不复刻任何监管正文，被本模块判过的记录也不是任何监管提交物。"
+}

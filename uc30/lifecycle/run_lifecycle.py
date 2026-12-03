@@ -1,0 +1,189 @@
+# -*- coding: utf-8 -*-
+"""One command for the lifecycle increment, and one receipt line that says what it is.
+
+    python uc30/lifecycle/run_lifecycle.py             # judge the fixtures, print the receipt
+    python uc30/lifecycle/run_lifecycle.py --selftest  # and refuse if a verdict moved
+    python uc30/lifecycle/run_lifecycle.py --json      # the same, as data
+
+The receipt is a different line from the UC30 one on purpose: this module judges
+records at eight named stages plus one supplier layer, and it does not judge whether
+an obligation was met, only whether the record makes the claim decidable.
+"""
+import json, os, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import judge  # noqa: E402
+
+STAGES = os.path.join(HERE, "stages.json")
+RECORDS = os.path.join(HERE, "records.json")
+
+
+def render(stages_doc, verdicts):
+    """Write both pages from the same data, so the prose cannot drift from the counts."""
+    counts = {k: sum(1 for v in verdicts if v["verdict"] == k) for k in judge.STAGE_VERDICTS}
+    root = os.path.dirname(os.path.dirname(HERE))
+    en = [
+        "# Eight stages and one supplier layer",
+        "",
+        "This is the first increment towards a lifecycle, and the page is written to be read",
+        "before the numbers: %d stages are named, each with an obligation and two evidence kinds,"
+        % len(stages_doc["stages"]),
+        "and one supplier layer with five checks. %d fixtures judge to %d pass, %d fail and %d"
+        % (len(verdicts), counts["pass"], counts["fail"], counts["cannot-determine"]),
+        "cannot-determine. The reason codes are %d, all of them reachable by a fixture." % len(judge.CODES),
+        "",
+        "## What it asks a record to hold",
+        "",
+        "| stage | obligation | what the stage asks for | evidence the record must carry | basis named |",
+        "|---|---|---|---|---|",
+    ]
+    for s in stages_doc["stages"]:
+        en.append("| `%s` | %s | %s | %s | %s |" % (
+            s["id"], s["obligation"], s["text"], ", ".join("`%s`" % e for e in s["evidence"]), s["basis"]))
+    en += [
+        "",
+        "The basis column names where the obligation comes from. Naming a document is not implementing",
+        "it: no regulator's text is reproduced here, and no record judged by this module is a submission.",
+        "",
+        "## The supplier layer",
+        "",
+        "A supplier record carries the supplier, its tier, qualification evidence with a validity date,",
+        "an audit with a validity date, whether the part is critical, a change notice where it is, and",
+        "a flow-down list when the tier is above one.",
+        "",
+        "| check | what it refuses |",
+        "|---|---|",
+        "| tier | a record that does not say which tier the supplier sits at |",
+        "| qualification | evidence with no reference, no kind, or no validity date |",
+        "| audit | an audit whose validity ended before %s |" % stages_doc["as_of"],
+        "| change notice | a critical component that moved with no notice |",
+        "| flow-down | a tier above one with no list of what was passed down |",
+        "",
+        "## What it does not do",
+        "",
+        "- It does not judge whether an obligation was met in substance. `pass` means the record holds",
+        "  the pieces that make the claim decidable; it does not mean the claim is true.",
+        "- Vigilance (incident reporting) is not a stage here. The fixtures carry an unknown-stage",
+        "  record on purpose, so a stage this module has not modelled is refused rather than guessed at.",
+        "- One device class (IIa) appears in the fixtures. Other classes ship other obligations.",
+        "- The supplier layer is one tier deep. An ecosystem -- subcontractors of subcontractors,",
+        "  outsourced processes, country of origin -- is not modelled.",
+        "- No real supplier record, no real device record and no regulator has been involved.",
+        "",
+        "## How to run it",
+        "",
+        "```",
+        "python uc30/lifecycle/run_lifecycle.py            # judge the fixtures, print one receipt line",
+        "python uc30/lifecycle/run_lifecycle.py --json     # the same, as data",
+        "```",
+        "",
+        "The receipt line: `lifecycle v1 stages=8 codes=14 records=19 ... result=PASS`.",
+    ]
+    open(os.path.join(root, "docs", "lifecycle.md"), "w", encoding="utf-8", newline="\n").write(
+        "\n".join(en) + "\n")
+
+    zh = [
+        "# 八个阶段与一层供应商",
+        "",
+        "这是走向全生命周期的第一个增量，本页请先读这几句再读数字：命名了 %d 个阶段，"
+        % len(stages_doc["stages"]),
+        "每个阶段一条义务、两类证据；供应商只有一层、五项检查。%d 条夹具判出 %d 通过、%d 不通过、"
+        % (len(verdicts), counts["pass"], counts["fail"]),
+        "%d 判不了。理由码 %d 个，每一个都有夹具能触到。" % (counts["cannot-determine"], len(judge.CODES)),
+        "",
+        "## 它要记录持有什么",
+        "",
+        "| 阶段 | 义务 | 该阶段要问什么 | 记录必须带的证据 | 写明的出处 |",
+        "|---|---|---|---|---|",
+    ]
+    for s in stages_doc["stages"]:
+        zh.append("| `%s` | %s | %s | %s | %s |" % (
+            s["id"], s["obligation"], s.get("text_zh", s["text"]),
+            "、".join("`%s`" % e for e in s["evidence"]), s["basis"]))
+    zh += [
+        "",
+        "出处一栏写的是义务来自哪份文件。写出来源不等于实现它：这里不复刻任何监管正文，"
+        "被本模块判过的记录也不是任何监管提交物。",
+        "",
+        "## 供应商这一层",
+        "",
+        "供应商记录写明供应商、层级、带有效期的资质证据、带有效期的审核、部件是否关键、"
+        "有变更时的变更通知，以及层级高于一层时的传导清单。",
+        "",
+        "| 检查 | 它拒绝什么 |",
+        "|---|---|",
+        "| 层级 | 不说清供应商在第几层的记录 |",
+        "| 资质 | 没有编号、没有类别、或没有有效期的证据 |",
+        "| 审核 | 有效期早于 %s 的审核 |" % stages_doc["as_of"],
+        "| 变更通知 | 关键部件动了却没有通知 |",
+        "| 传导 | 层级高于一层却没有传导清单 |",
+        "",
+        "## 它不做什么",
+        "",
+        "- 不判断义务在实质上是否被满足。`pass` 只表示记录持有让主张可判的部件，不表示主张为真。",
+        "- 警戒（事件报告）不是一个阶段。夹具里故意放了一条未知阶段的记录，"
+        "未建模的阶段被拒，而不是被猜。",
+        "- 夹具里只出现一个器械类别（IIa）。其他类别承担其他义务。",
+        "- 供应商只有一层。供应商的供应商、外包过程、原产国，都没有建模。",
+        "- 没有真实供应商记录、没有真实器械记录、也没有任何监管方参与。",
+        "",
+        "## 怎么跑",
+        "",
+        "```",
+        "python uc30/lifecycle/run_lifecycle.py            # 判夹具，打一行回执",
+        "python uc30/lifecycle/run_lifecycle.py --json     # 同样的内容，给机器读",
+        "```",
+        "",
+        "回执行：`lifecycle v1 stages=8 codes=14 records=19 ... result=PASS`。",
+    ]
+    open(os.path.join(root, "docs", "lifecycle.zh-CN.md"), "w", encoding="utf-8", newline="\n").write(
+        "\n".join(zh) + "\n")
+
+
+def main(argv):
+    stages_doc = judge.load_stages(STAGES)
+    records_doc = json.load(open(RECORDS, encoding="utf-8"))
+    verdicts = judge.judge_all(records_doc, stages_doc)
+
+    disagreed = [v for v in verdicts if v["verdict"] != (v["expect"].get("verdict") or "")
+                 or (v["code"] or None) != (v["expect"].get("code") or None)]
+    counts = {k: sum(1 for v in verdicts if v["verdict"] == k) for k in judge.STAGE_VERDICTS}
+    unknown = [v for v in verdicts if v["code"] and v["code"] not in judge.CODES]
+    used = {v["code"] for v in verdicts if v["code"]}
+    unreached = [c for c in judge.CODES if c not in used]
+    bad_codes = [c for c in judge.CODES if c not in judge.CODES]  # kept for symmetry; empty by construction
+
+    defects = len(disagreed) + len(unknown) + len(unreached) + len(bad_codes)
+    fields = [
+        ("stages", len(stages_doc["stages"])),
+        ("codes", len(judge.CODES)),
+        ("records", len(verdicts)),
+        ("supplier", sum(1 for v in verdicts if v["kind"] == "supplier")),
+        ("pass", counts["pass"]),
+        ("fail", counts["fail"]),
+        ("ne", counts["cannot-determine"]),
+        ("unreached_codes", len(unreached)),
+        ("disagreed", len(disagreed)),
+        ("result", "PASS" if defects == 0 else "FAIL"),
+    ]
+    if "--render" in argv:
+        render(stages_doc, verdicts)
+        print("wrote docs/lifecycle.md and docs/lifecycle.zh-CN.md")
+    if "--json" in argv:
+        print(json.dumps({"verdicts": verdicts, "fields": dict(fields)}, indent=1, ensure_ascii=False))
+    else:
+        print("lifecycle v1 " + " ".join("%s=%s" % kv for kv in fields))
+    for v in disagreed:
+        print("# %s: judged %s/%s, fixture says %s/%s" % (
+            v["id"], v["verdict"], v["code"], v["expect"].get("verdict"), v["expect"].get("code")),
+            file=sys.stderr)
+    for c in unreached:
+        print("# reason code %s is defined and never reached by any fixture" % c, file=sys.stderr)
+    for v in unknown:
+        print("# %s: code %r is not in the closed list" % (v["id"], v["code"]), file=sys.stderr)
+    return 0 if defects == 0 else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

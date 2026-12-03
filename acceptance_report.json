@@ -1,5 +1,5 @@
 {
- "at": "2026-12-03T22:19:40+0800",
+ "at": "2026-12-03T22:28:43+0800",
  "stations": [
   {
    "station": "environment",
@@ -141,6 +141,12 @@
    }
   },
   {
+   "station": "lifecycle increment",
+   "ok": true,
+   "detail": "lifecycle v1 stages=8 codes=14 records=19 supplier=6 pass=5 fail=3 ne=11 unreached_codes=0 disagreed=0 result=PASS",
+   "extra": {}
+  },
+  {
    "station": "plan import",
    "ok": true,
    "detail": "import self-test 7 checks",
@@ -210,8 +216,8 @@
    "extra": {}
   }
  ],
- "passed": 22,
+ "passed": 23,
  "skipped": 0,
  "failed": 0,
- "total": 22
+ "total": 23
 }

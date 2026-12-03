@@ -1,0 +1,107 @@
+# -*- coding: utf-8 -*-
+"""Judge a lifecycle record at one stage, and a supplier record at one tier.
+
+Three verdicts, the same as the rest of this repository: pass, fail, cannot-determine.
+A missing field is never a pass. `cannot-determine` means "the record as handed over
+does not carry what this stage asks for", and it is the verdict for every absent
+field rather than a quarter of a decision.
+
+This is a first increment, not a lifecycle: eight stages are named, each with two
+evidence kinds, and a supplier record with five checks. It does not judge whether an
+obligation was met in substance -- only whether the record holds the pieces that make
+the claim decidable, and it says so in every reply.
+"""
+
+CODES = {
+    "L01": ("stage-unknown", "the record names a stage this module does not know"),
+    "L02": ("device-class-absent", "no device class, so the obligation cannot be fixed"),
+    "L03": ("intended-use-absent", "no intended use, so validation has nothing to point at"),
+    "L04": ("obligation-mismatch", "the claim names an obligation that belongs to another stage"),
+    "L05": ("evidence-absent", "no evidence of either kind this stage asks for"),
+    "L06": ("evidence-undated", "evidence without a reference or a date"),
+    "L07": ("rule-version-unpinned", "no known rule version, so the same record may be judged differently later"),
+    "L08": ("approver-absent", "no approver, so nobody is answerable for the decision"),
+    "L09": ("self-approval", "the owner and the approver are the same party"),
+    "S01": ("tier-absent", "the supplier's tier is not named or not known"),
+    "S02": ("qualification-absent", "no qualification evidence with a reference and a validity date"),
+    "S03": ("audit-expired", "the audit's validity ended before the as_of date"),
+    "S04": ("change-notice-absent", "a critical component moved without a change notice"),
+    "S05": ("flow-down-absent", "a tier above one carries no flow-down list"),
+}
+
+STAGE_VERDICTS = ("pass", "fail", "cannot-determine")
+
+
+def _blank(value):
+    return value is None or (isinstance(value, str) and not value.strip())
+
+
+def load_stages(path):
+    import json
+    return json.load(open(path, encoding="utf-8"))
+
+
+def judge_stage(record, stages_doc):
+    """Return (verdict, code or None). The first failing check names the reason."""
+    by_id = {s["id"]: s for s in stages_doc["stages"]}
+    stage = by_id.get(str(record.get("stage") or "").strip())
+    if stage is None:
+        return "cannot-determine", "L01"
+    if _blank(record.get("device_class")):
+        return "cannot-determine", "L02"
+    if _blank(record.get("intended_use")):
+        return "cannot-determine", "L03"
+    if str(record.get("obligation") or "").strip() != stage["obligation"]:
+        return "fail", "L04"
+    evidence = record.get("evidence") or []
+    kinds = {str(e.get("kind") or "").strip() for e in evidence if isinstance(e, dict)}
+    if not kinds.intersection(stage["evidence"]):
+        return "cannot-determine", "L05"
+    for e in evidence:
+        if not isinstance(e, dict) or _blank(e.get("ref")) or _blank(e.get("at")):
+            return "cannot-determine", "L06"
+    if str(record.get("rule_version") or "").strip() not in stages_doc["versions"]:
+        return "cannot-determine", "L07"
+    if _blank(record.get("approver")):
+        return "cannot-determine", "L08"
+    if str(record.get("owner") or "").strip() == str(record.get("approver") or "").strip():
+        return "fail", "L09"
+    return "pass", None
+
+
+def judge_supplier(record, stages_doc):
+    as_of = stages_doc["as_of"]
+    tiers = set(stages_doc["supplier"]["tiers"])
+    if record.get("tier") not in tiers:
+        return "cannot-determine", "S01"
+    qual = record.get("qualification") or []
+    good = [q for q in qual if isinstance(q, dict) and not _blank(q.get("ref"))
+            and not _blank(q.get("kind")) and not _blank(q.get("valid_to"))]
+    if not good:
+        return "cannot-determine", "S02"
+    audit = record.get("audit") or {}
+    if not isinstance(audit, dict) or _blank(audit.get("ref")) or _blank(audit.get("valid_to")):
+        return "cannot-determine", "S02"
+    if str(audit["valid_to"]) < as_of:
+        return "fail", "S03"
+    critical = bool(record.get("critical_component"))
+    notice = record.get("change_notice") or {}
+    if critical and (not isinstance(notice, dict) or _blank(notice.get("ref"))):
+        return "cannot-determine", "S04"
+    if record.get("tier") in (2, 3) and not (record.get("flow_down") or []):
+        return "cannot-determine", "S05"
+    return "pass", None
+
+
+def judge_all(records, stages_doc):
+    """Every record, judged; a supplier record is judged by its own five checks."""
+    out = []
+    for r in records["records"]:
+        kind = r.get("kind", "stage")
+        if kind == "supplier":
+            verdict, code = judge_supplier(r, stages_doc)
+        else:
+            verdict, code = judge_stage(r, stages_doc)
+        out.append({"id": r["id"], "kind": kind, "verdict": verdict, "code": code,
+                    "expect": r.get("expect") or {}})
+    return out

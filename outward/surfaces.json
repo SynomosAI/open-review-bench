@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 64,
+  "count": 66,
   "items": [
    "COMPETITORS.md",
    "COMPETITORS.zh-CN.md",
@@ -37,6 +37,8 @@
    "docs/importing.md",
    "docs/independence-policy.md",
    "docs/independence-policy.zh-CN.md",
+   "docs/lifecycle.md",
+   "docs/lifecycle.zh-CN.md",
    "docs/orgs.md",
    "docs/outward.md",
    "docs/pins.md",
@@ -282,7 +284,7 @@
   }
  },
  "commands": {
-  "count": 63,
+  "count": 65,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -529,6 +531,14 @@
    ],
    "uc30/check_uc30.py --stable-check": [
     "docs/uc30.md"
+   ],
+   "uc30/lifecycle/run_lifecycle.py": [
+    "docs/lifecycle.md",
+    "docs/lifecycle.zh-CN.md"
+   ],
+   "uc30/lifecycle/run_lifecycle.py --json": [
+    "docs/lifecycle.md",
+    "docs/lifecycle.zh-CN.md"
    ],
    "uc30/tools/contract_battery.py": [
     "docs/uc30.md"
