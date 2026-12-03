@@ -701,7 +701,7 @@
    }
   },
   {
-   "id": "S8-tier3-no-flowdown",
+   "id": "S8-tier3-no-chain",
    "kind": "supplier",
    "supplier": "sub-optics-oy",
    "tier": 3,
@@ -721,7 +721,7 @@
    "flow_down": [],
    "expect": {
     "verdict": "cannot-determine",
-    "code": "S05"
+    "code": "S08"
    }
   },
   {
@@ -1383,6 +1383,329 @@
     "verdict": "pass",
     "code": null
    }
+  },
+  {
+   "id": "S11-t3-chain",
+   "kind": "supplier",
+   "tier": 3,
+   "supplies": "sterile barrier film",
+   "qualification": [
+    {
+     "kind": "iso-13485-cert",
+     "ref": "cert/13485",
+     "valid_to": "2027-06-30"
+    }
+   ],
+   "audit": {
+    "ref": "audit/2026-05",
+    "valid_to": "2027-05-31"
+   },
+   "expect": {
+    "verdict": "pass",
+    "code": null
+   },
+   "chain": [
+    {
+     "supplier": "S7-tier2-flowdown",
+     "ref": "flow/2026-08"
+    }
+   ]
+  },
+  {
+   "id": "S12-t3-chain-absent",
+   "kind": "supplier",
+   "tier": 3,
+   "supplies": "sterile barrier film",
+   "qualification": [
+    {
+     "kind": "iso-13485-cert",
+     "ref": "cert/13485",
+     "valid_to": "2027-06-30"
+    }
+   ],
+   "audit": {
+    "ref": "audit/2026-05",
+    "valid_to": "2027-05-31"
+   },
+   "expect": {
+    "verdict": "cannot-determine",
+    "code": "S08"
+   }
+  },
+  {
+   "id": "S13-t3-chain-unknown",
+   "kind": "supplier",
+   "tier": 3,
+   "supplies": "sterile barrier film",
+   "qualification": [
+    {
+     "kind": "iso-13485-cert",
+     "ref": "cert/13485",
+     "valid_to": "2027-06-30"
+    }
+   ],
+   "audit": {
+    "ref": "audit/2026-05",
+    "valid_to": "2027-05-31"
+   },
+   "expect": {
+    "verdict": "cannot-determine",
+    "code": "S09"
+   },
+   "chain": [
+    {
+     "supplier": "S99-ghost",
+     "ref": "flow/x"
+    }
+   ]
+  },
+  {
+   "id": "S14-t3-chain-self",
+   "kind": "supplier",
+   "tier": 3,
+   "supplies": "sterile barrier film",
+   "qualification": [
+    {
+     "kind": "iso-13485-cert",
+     "ref": "cert/13485",
+     "valid_to": "2027-06-30"
+    }
+   ],
+   "audit": {
+    "ref": "audit/2026-05",
+    "valid_to": "2027-05-31"
+   },
+   "expect": {
+    "verdict": "cannot-determine",
+    "code": "S09"
+   },
+   "chain": [
+    {
+     "supplier": "S14-t3-chain-self",
+     "ref": "flow/y"
+    }
+   ]
+  },
+  {
+   "id": "S15-t3-outsource-no-verification",
+   "kind": "supplier",
+   "tier": 3,
+   "supplies": "sterile barrier film",
+   "qualification": [
+    {
+     "kind": "iso-13485-cert",
+     "ref": "cert/13485",
+     "valid_to": "2027-06-30"
+    }
+   ],
+   "audit": {
+    "ref": "audit/2026-05",
+    "valid_to": "2027-05-31"
+   },
+   "expect": {
+    "verdict": "cannot-determine",
+    "code": "S10"
+   },
+   "chain": [
+    {
+     "supplier": "S7-tier2-flowdown",
+     "ref": "flow/2026-08"
+    }
+   ],
+   "outsource_process": "sterilisation",
+   "process_record": {
+    "ref": "process/sterilisation-2026",
+    "owner": "tier3"
+   }
+  },
+  {
+   "id": "S16-t3-outsource-verified",
+   "kind": "supplier",
+   "tier": 3,
+   "supplies": "sterile barrier film",
+   "qualification": [
+    {
+     "kind": "iso-13485-cert",
+     "ref": "cert/13485",
+     "valid_to": "2027-06-30"
+    }
+   ],
+   "audit": {
+    "ref": "audit/2026-05",
+    "valid_to": "2027-05-31"
+   },
+   "expect": {
+    "verdict": "pass",
+    "code": null
+   },
+   "chain": [
+    {
+     "supplier": "S7-tier2-flowdown",
+     "ref": "flow/2026-08"
+    }
+   ],
+   "outsource_process": "sterilisation",
+   "verification": {
+    "ref": "verify/2026-07",
+    "valid_to": "2027-01-31"
+   },
+   "process_record": {
+    "ref": "process/sterilisation-2026",
+    "owner": "tier3"
+   }
+  },
+  {
+   "id": "S17-t3-audit-expired",
+   "kind": "supplier",
+   "tier": 3,
+   "supplies": "sterile barrier film",
+   "qualification": [
+    {
+     "kind": "iso-13485-cert",
+     "ref": "cert/13485",
+     "valid_to": "2027-06-30"
+    }
+   ],
+   "audit": {
+    "ref": "audit/2024-03",
+    "valid_to": "2025-03-31"
+   },
+   "expect": {
+    "verdict": "fail",
+    "code": "S03"
+   },
+   "chain": [
+    {
+     "supplier": "S7-tier2-flowdown",
+     "ref": "flow/2026-08"
+    }
+   ]
+  },
+  {
+   "id": "S18-t3-critical-no-notice",
+   "kind": "supplier",
+   "tier": 3,
+   "supplies": "sterile barrier film",
+   "qualification": [
+    {
+     "kind": "iso-13485-cert",
+     "ref": "cert/13485",
+     "valid_to": "2027-06-30"
+    }
+   ],
+   "audit": {
+    "ref": "audit/2026-05",
+    "valid_to": "2027-05-31"
+   },
+   "expect": {
+    "verdict": "cannot-determine",
+    "code": "S04"
+   },
+   "chain": [
+    {
+     "supplier": "S7-tier2-flowdown",
+     "ref": "flow/2026-08"
+    }
+   ],
+   "critical_component": true
+  },
+  {
+   "id": "S19-t3-no-qual",
+   "kind": "supplier",
+   "tier": 3,
+   "supplies": "sterile barrier film",
+   "qualification": [],
+   "audit": null,
+   "expect": {
+    "verdict": "cannot-determine",
+    "code": "S02"
+   },
+   "chain": [
+    {
+     "supplier": "S7-tier2-flowdown",
+     "ref": "flow/2026-08"
+    }
+   ]
+  },
+  {
+   "id": "S20-t2-no-chain",
+   "kind": "supplier",
+   "tier": 2,
+   "supplies": "sterile barrier film",
+   "qualification": [
+    {
+     "kind": "iso-13485-cert",
+     "ref": "cert/13485",
+     "valid_to": "2027-06-30"
+    }
+   ],
+   "audit": {
+    "ref": "audit/2026-05",
+    "valid_to": "2027-05-31"
+   },
+   "expect": {
+    "verdict": "pass",
+    "code": null
+   },
+   "flow_down": [
+    {
+     "supplier": "S11-t3-chain",
+     "ref": "flow/2026-09"
+    }
+   ]
+  },
+  {
+   "id": "S21-t3-chain-no-ref",
+   "kind": "supplier",
+   "tier": 3,
+   "supplies": "sterile barrier film",
+   "qualification": [
+    {
+     "kind": "iso-13485-cert",
+     "ref": "cert/13485",
+     "valid_to": "2027-06-30"
+    }
+   ],
+   "audit": {
+    "ref": "audit/2026-05",
+    "valid_to": "2027-05-31"
+   },
+   "expect": {
+    "verdict": "cannot-determine",
+    "code": "S07"
+   },
+   "chain": [
+    {
+     "supplier": "S7-tier2-flowdown"
+    }
+   ]
+  },
+  {
+   "id": "S22-t3-minimal",
+   "kind": "supplier",
+   "tier": 3,
+   "supplies": "sterile barrier film",
+   "qualification": [
+    {
+     "kind": "iso-13485-cert",
+     "ref": "cert/13485",
+     "valid_to": "2027-06-30"
+    }
+   ],
+   "audit": {
+    "ref": "audit/2026-05",
+    "valid_to": "2027-05-31"
+   },
+   "expect": {
+    "verdict": "pass",
+    "code": null
+   },
+   "chain": [
+    {
+     "supplier": "S7-tier2-flowdown",
+     "ref": "flow/2026-08"
+    }
+   ]
   }
  ]
 }

@@ -31,6 +31,9 @@ CODES = {
     "S05": ("flow-down-absent", "a tier above one carries no flow-down list"),
     "S06": ("outsource-record-absent", "a process was outsourced and no process record names it"),
     "S07": ("flow-down-incomplete", "a flow-down entry names neither the supplier nor a reference"),
+    "S08": ("chain-absent", "a tier-3 supplier names nothing about the tiers above it"),
+    "S09": ("chain-unresolved", "a chain link names a supplier this record set does not contain, or itself"),
+    "S10": ("controls-unverified", "an outsourced process at tier 3 carries no reference to how the tier below was controlled"),
 }
 
 STAGE_VERDICTS = ("pass", "fail", "cannot-determine")
@@ -79,7 +82,7 @@ def judge_stage(record, stages_doc):
     return "pass", None
 
 
-def judge_supplier(record, stages_doc):
+def judge_supplier(record, stages_doc, known_ids=None):
     as_of = stages_doc["as_of"]
     tiers = set(stages_doc["supplier"]["tiers"])
     if record.get("tier") not in tiers:
@@ -102,11 +105,25 @@ def judge_supplier(record, stages_doc):
         proc = record.get("process_record") or {}
         if not isinstance(proc, dict) or _blank(proc.get("ref")):
             return "cannot-determine", "S06"
-    if record.get("tier") in (2, 3) and not (record.get("flow_down") or []):
+    if record.get("tier") == 2 and not (record.get("flow_down") or []):
         return "cannot-determine", "S05"
     for entry in record.get("flow_down") or []:
         if not isinstance(entry, dict) or _blank(entry.get("supplier")) or _blank(entry.get("ref")):
             return "cannot-determine", "S07"
+    if record.get("tier") == 3:
+        chain = record.get("chain") or []
+        if not isinstance(chain, list) or not chain:
+            return "cannot-determine", "S08"
+        for link in chain:
+            if not isinstance(link, dict) or _blank(link.get("supplier")) or _blank(link.get("ref")):
+                return "cannot-determine", "S07"
+            name = str(link["supplier"])
+            if name == record.get("id") or name not in (known_ids or set()):
+                return "cannot-determine", "S09"
+        if record.get("outsource_process"):
+            ver = record.get("verification") or {}
+            if not isinstance(ver, dict) or _blank(ver.get("ref")):
+                return "cannot-determine", "S10"
     return "pass", None
 
 
@@ -116,7 +133,8 @@ def judge_all(records, stages_doc):
     for r in records["records"]:
         kind = r.get("kind", "stage")
         if kind == "supplier":
-            verdict, code = judge_supplier(r, stages_doc)
+            ids = {x["id"] for x in records["records"] if x.get("kind") == "supplier"}
+            verdict, code = judge_supplier(r, stages_doc, ids)
         else:
             verdict, code = judge_stage(r, stages_doc)
         out.append({"id": r["id"], "kind": kind, "verdict": verdict, "code": code,

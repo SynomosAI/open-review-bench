@@ -33,9 +33,12 @@ def render(stages_doc, verdicts):
         "| qualification | evidence with no reference, no kind, or no validity date |",
         "| audit | an audit whose validity ended before %s |" % as_of,
         "| change notice | a critical component that moved with no notice |",
-        "| flow-down | a tier above one with no list of what was passed down |",
+        "| flow-down | a tier-2 record with no list of what was passed down |",
         "| outsourced process | a process marked outsourced with no process record naming it |",
         "| flow-down entry | an entry that names neither the supplier below nor a reference |",
+        "| chain | a tier-3 record that names nothing about the tiers above it |",
+        "| chain link | a link naming a supplier this record set does not contain, or itself |",
+        "| tier-3 controls | an outsourced process at tier 3 with no reference to how the tier below was controlled |",
     ]
     en = [
         "# Thirteen stages, four device classes and one supplier layer",
@@ -43,7 +46,7 @@ def render(stages_doc, verdicts):
         "This is the first increment towards a lifecycle, and the page is written to be read",
         "before the numbers: %d stages are named, each with an obligation and evidence kinds,"
         % len(stages),
-        "and one supplier layer with %d checks. %d fixtures judge to %d pass, %d fail and %d"
+        "and three supplier tiers with %d checks. %d fixtures judge to %d pass, %d fail and %d"
         % (len(checks), len(verdicts), counts["pass"], counts["fail"], counts["cannot-determine"]),
         "cannot-determine. The reason codes are %d, all of them reachable by a fixture." % len(judge.CODES),
         "",
@@ -116,9 +119,12 @@ def render(stages_doc, verdicts):
         "| 资质 | 没有编号、没有类别、或没有有效期的证据 |",
         "| 审核 | 有效期早于 %s 的审核 |" % as_of,
         "| 变更通知 | 关键部件动了却没有通知 |",
-        "| 传导 | 层级高于一层却没有传导清单 |",
+        "| 传导 | 二级供应商没有传导清单 |",
         "| 外包过程 | 标了外包、却没有点名该过程的记录 |",
         "| 传导条目 | 既没写下一层供应商、也没写编号的条目 |",
+        "| 链条 | 三级记录对上方的层级一字未提 |",
+        "| 链条环节 | 环节指向记录集里没有的供应商，或指向自己 |",
+        "| 三级管控 | 三级的外包过程没有写明下一层是怎么被管控的 |",
     ]
     zh_classes = ["## 类别加什么", "",
                   "类别只加证据，不加阶段：阶段要求什么，类别再要求一两件，因为义务更重。", "",
@@ -129,10 +135,10 @@ def render(stages_doc, verdicts):
     zh_classes += ["", "这张表是为夹具写的工作清单，不是任何监管分类规则的转写。"
                   "本模块不认识的类别被拒（`L11`），不取默认值。", ""]
     zh = [
-        "# 十三个阶段、四类器械与一层供应商",
+        "# 十三个阶段、四类器械与三级供应商",
         "",
         "这是走向全生命周期的第一个增量，本页请先读这几句再读数字：命名了 %d 个阶段，" % len(stages),
-        "每个阶段一条义务与若干证据；供应商只有一层、%d 项检查。%d 条夹具判出 %d 通过、%d 不通过、"
+        "每个阶段一条义务与若干证据；供应商分三级、%d 项检查。%d 条夹具判出 %d 通过、%d 不通过、"
         % (len(checks), len(verdicts), counts["pass"], counts["fail"]),
         "%d 判不了。理由码 %d 个，每一个都有夹具能触到。" % (counts["cannot-determine"], len(judge.CODES)),
         "",
@@ -154,7 +160,8 @@ def render(stages_doc, verdicts):
         "## 供应商这一层",
         "",
         "供应商记录写明供应商、层级、带有效期的资质证据、带有效期的审核、部件是否关键、"
-        "有变更时的变更通知、哪个过程外包了，以及向下一层传导了什么。",
+        "有变更时的变更通知、哪个过程外包了，以及向下一层传导了什么；三级记录还须写出上方的链条，"
+        "每一环必须解析到本记录集内的供应商。不跨集取数，所以这是链条解析，不是逐层传导。",
         "",
     ] + zh_table + [
         "",

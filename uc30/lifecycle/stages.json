@@ -153,7 +153,7 @@
   }
  ],
  "supplier": {
-  "note": "One layer, not an ecosystem: a supplier record carries who supplied what, at which tier, on what qualification, with which audit, whether a change was notified, whether a process was outsourced and what was passed down to the tier below.",
+  "note": "Three tiers, but still records, not an ecology: a supplier record carries who supplied what, at which tier, on what qualification, with which audit, whether a change was notified, whether a process was outsourced and what was passed down. A tier-3 record must also name the chain above it, and every link must resolve to a supplier inside the same record set; nothing is fetched across record sets, so this is chain resolution inside one set, not propagation across sets.",
   "tiers": [
    1,
    2,
@@ -164,11 +164,14 @@
    "qualification evidence with a validity date",
    "audit not expired at the as_of date",
    "critical component carries a change notice",
-   "a tier above one carries a flow-down list",
+   "a tier-2 supplier carries a flow-down list",
    "an outsourced process carries a process record",
-   "every flow-down entry names the supplier and a reference"
+   "every flow-down entry names the supplier and a reference",
+   "a tier-3 supplier names the chain above it",
+   "every chain link resolves to a supplier in this record set and not to itself",
+   "an outsourced process at tier 3 carries a reference to how the tier below was controlled"
   ],
-  "note_zh": "只有一层，不是生态：供应商记录写明谁供了什么、在第几层、凭什么资质、哪次审核、变更是否通知、哪个过程外包了、向下一层传导了什么。"
+  "note_zh": "分三层，但仍是记录，不是生态：供应商记录写明谁供了什么、在第几层、凭什么资质、哪次审核、变更是否通知、哪个过程外包了、向下一层传导了什么。三级记录还须写出上方的链条，每一环必须解析到同一记录集内的供应商；不跨记录集取数，所以这是同一记录集内的链条解析，不是跨集逐层传导。"
  },
  "note_zh": "医疗器械符合性工作流的各个阶段、每个阶段承担的义务、以及该阶段记录必须持有的证据。basis 一栏写的是义务出自哪份文件；写出来源不等于实现它：这里不复刻任何监管正文，被本模块判过的记录也不是任何监管提交物。",
  "classes": {

@@ -2,8 +2,8 @@
 
 This is the first increment towards a lifecycle, and the page is written to be read
 before the numbers: 13 stages are named, each with an obligation and evidence kinds,
-and one supplier layer with 7 checks. 51 fixtures judge to 18 pass, 8 fail and 25
-cannot-determine. The reason codes are 18, all of them reachable by a fixture.
+and three supplier tiers with 10 checks. 63 fixtures judge to 22 pass, 9 fail and 32
+cannot-determine. The reason codes are 21, all of them reachable by a fixture.
 
 ## What the class adds
 
@@ -53,9 +53,12 @@ whether a process was outsourced and what was passed down to the tier below.
 | qualification | evidence with no reference, no kind, or no validity date |
 | audit | an audit whose validity ended before 2026-12-03 |
 | change notice | a critical component that moved with no notice |
-| flow-down | a tier above one with no list of what was passed down |
+| flow-down | a tier-2 record with no list of what was passed down |
 | outsourced process | a process marked outsourced with no process record naming it |
 | flow-down entry | an entry that names neither the supplier below nor a reference |
+| chain | a tier-3 record that names nothing about the tiers above it |
+| chain link | a link naming a supplier this record set does not contain, or itself |
+| tier-3 controls | an outsourced process at tier 3 with no reference to how the tier below was controlled |
 
 ## What it does not do
 
@@ -75,4 +78,4 @@ python uc30/lifecycle/run_lifecycle.py            # judge the fixtures, print on
 python uc30/lifecycle/run_lifecycle.py --json     # the same, as data
 ```
 
-The receipt line: `lifecycle v1 stages=13 codes=18 records=51 ... result=PASS`.
+The receipt line: `lifecycle v1 stages=13 codes=21 records=63 ... result=PASS`.
