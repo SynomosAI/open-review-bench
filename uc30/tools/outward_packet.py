@@ -21,7 +21,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 DIST = os.path.join(os.path.dirname(ROOT), 'dist')
 
-INCLUDE = ['check_uc30.py', 'uc30-record.schema.json', 'uc30_report.json',
+INCLUDE = ['check_uc30.py', 'run.py', 'requirements.txt', 'SCOPE.md',
+           'uc30-record.schema.json', 'uc30_report.json',
            'uc30_receipt.json', 'README.md', 'STATUS.md', 'ci_step.yml',
            'fixtures', 'tools', 'docs']
 

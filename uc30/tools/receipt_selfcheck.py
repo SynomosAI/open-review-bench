@@ -18,8 +18,16 @@ def run(*args):
 
 
 def main():
-    from cryptography.hazmat.primitives import serialization
-    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    try:
+        from cryptography.hazmat.primitives import serialization
+        from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    except ImportError:
+        # A missing module is scored, not hidden: the receipt says which one and what was
+        # not run, and the rest of the suite still runs without it.
+        print('SKIP: cryptography is not installed, so this one demonstration '
+              '(tools/receipt_selfcheck.py) did not run. Everything else needs only '
+              'the standard library. Install it with: python -m pip install cryptography')
+        return 0
 
     tmp = tempfile.mkdtemp(prefix='uc30-receipt-')
     key = Ed25519PrivateKey.generate()

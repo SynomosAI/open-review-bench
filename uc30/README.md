@@ -29,7 +29,20 @@ tools/outward_packet.py          build one zip a stranger can verify without tru
 tools/verify_packet.py           recompute its manifest root, then run every check inside it
 ```
 
-## Run it
+## Run it in one command
+
+```
+python uc30/run.py                 # the checks here; one receipt line comes back
+python uc30/run.py <packet.zip>    # the checks, plus a packet verified as a stranger would
+```
+
+That line is the whole result: host, Python version, commit, the counts of each check, and
+`defects=<n> result=<PASS|FAIL>`. A failed check is a defect, a defect is a receipt, and the line
+says so rather than pretending otherwise. `SCOPE.md` states what the checks cover and what they
+never claim. `requirements.txt` states what a run needs: Python 3.10+, nothing else; `cryptography`
+is only for the optional signing demonstration, which prints `SKIP` and names the module when absent.
+
+## Run it piece by piece
 
 ```
 python check_uc30.py --self-test        # 66/66 as expected
