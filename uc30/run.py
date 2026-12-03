@@ -54,6 +54,16 @@ def ratio(text, pattern):
 
 
 def main():
+    try:
+        import cryptography  # noqa: F401
+    except ImportError:
+        print('receipt v1 host=%s-%s python=%s commit=%s defects=1 result=FAIL'
+              % (platform.system().lower(), platform.machine().lower(),
+                 platform.python_version(), commit()))
+        print('# missing dependency: cryptography. The battery and the tree-head '
+              'selfcheck sign with Ed25519. Install: python -m pip install -r '
+              'uc30/requirements.txt', file=sys.stderr)
+        return 1
     codes, out = {}, {}
     for name, args in CHECKS:
         codes[name], out[name] = run(args)

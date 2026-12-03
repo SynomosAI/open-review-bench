@@ -1,15 +1,14 @@
 # UC30 — what a run actually needs
 #
-# The checks need nothing but Python 3.10 or newer. No third-party package is imported
-# by check_uc30.py, the fixture tools, the battery, the coverage script, the tree-head
-# selfcheck, the metamorphic run, the consistency run, the receipt replay, run.py, or
-# verify_packet.py.
+# The checks need Python 3.10 or newer and one third-party package: cryptography.
+# The contract battery signs its cases with Ed25519 and the tree-head selfcheck signs
+# tree heads, so a run without cryptography cannot complete those checks. Install:
 #
-# cryptography is used by ONE optional demonstration: tools/receipt_selfcheck.py signs
-# a receipt with a key held outside this repository. Without it that demonstration
-# prints SKIP, names the module, and every other check still runs.
+#   python -m pip install -r uc30/requirements.txt
 #
-#   python -m pip install cryptography
+# Without it, run.py stops before the checks and names the missing module instead of
+# reporting tracebacks as defects. tools/receipt_selfcheck.py additionally uses it for
+# the signing demonstration.
 #
 # Optional, only for an external time anchor: opentimestamps-client (binary `ots`).
 # Nothing in this packet needs it, and verifying an existing .ots file needs no network.

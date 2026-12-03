@@ -19,6 +19,9 @@ to any regulator.
   about them.
 - **Other jurisdictions.** No national regulator's guidance is implemented. The seven checks are a
   contract about record completeness, not a claim of regulatory conformity anywhere.
+- **A regulatory submission.** Nothing here is, or is offered as, a submission to a regulator: no
+  document produced by this checker may be filed as one, and passing says nothing about whether a
+  filing would be accepted.
 - **Clinical use.** Nothing here evaluates a clinical decision, a clinical outcome, or the safety of
   a device in use. A passing record says the paperwork is decidable, not that the device is safe.
 - **Real deployments.** No enterprise has run this against its own delivery records. Until one does

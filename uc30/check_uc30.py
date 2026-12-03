@@ -41,7 +41,12 @@ SCHEMA = os.path.join(HERE, 'uc30-record.schema.json')
 # A receipt is a statement about a computation; a statement that does not say which
 # program computed it cannot be replayed by anyone who has a different copy.
 CHECKER_PATH = 'uc30/check_uc30.py'
-CHECKER_SHA = hashlib.sha256(open(os.path.join(HERE, 'check_uc30.py'), 'rb').read()).hexdigest()
+# Line endings are normalised before hashing: a Windows checkout with autocrlf
+# rewrites CRLF into the file, and the same source must carry the same identity
+# on every platform, or no receipt replays across machines.
+CHECKER_SHA = hashlib.sha256(
+    open(os.path.join(HERE, 'check_uc30.py'), 'rb').read().replace(b'\r\n', b'\n')
+).hexdigest()
 
 NEED = {'draft-deliverable': 'prepare-deliverable',
         'verification-note': 'record-verification',

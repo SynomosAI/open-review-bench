@@ -39,8 +39,10 @@ python uc30/run.py <packet.zip>    # the checks, plus a packet verified as a str
 That line is the whole result: host, Python version, commit, the counts of each check, and
 `defects=<n> result=<PASS|FAIL>`. A failed check is a defect, a defect is a receipt, and the line
 says so rather than pretending otherwise. `SCOPE.md` states what the checks cover and what they
-never claim. `requirements.txt` states what a run needs: Python 3.10+, nothing else; `cryptography`
-is only for the optional signing demonstration, which prints `SKIP` and names the module when absent.
+never claim. `requirements.txt` states what a run needs: Python 3.10+ and `cryptography` (the battery and
+the tree-head selfcheck sign with Ed25519). Install once with
+`python -m pip install -r uc30/requirements.txt`; without it, `run.py` stops and names the
+missing module.
 
 ## Run it piece by piece
 
