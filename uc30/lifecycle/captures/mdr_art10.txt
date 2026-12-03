@@ -1,0 +1,12 @@
+# Captured text, not a summary.
+
+Source: Regulation (EU) 2017/745, Article 10 (General obligations of manufacturers).
+URL: https://www.legislation.gov.uk/eur/2017/745/article/10/adopted
+Read: 2026-12-04, by a page fetch in the same session that produced the stage quotes in stages.json.
+Caveat: one mirror of the adopted text. EUR-Lex returned an empty body in this session.
+
+10(2) Manufacturers shall establish, document, implement and maintain a system for risk management as described in Section 3 of Annex I.
+10(3) Manufacturers shall conduct a clinical evaluation in accordance with the requirements set out in Article 61 and Annex XIV, including a PMCF.
+10(9) Manufacturers shall ensure that procedures are in place to keep series production in conformity with the requirements of this Regulation. Changes in device design or characteristics and changes in the harmonised standards or CS by reference to which the conformity of a device is declared shall be adequately taken into account in a timely manner.
+10(10) Manufacturers of devices shall implement and keep up to date the post-market surveillance system in accordance with Article 83.
+10(11) Manufacturers shall ensure that the device is accompanied by the information set out in Section 23 of Annex I in an official Union language(s) determined by the Member State in which the device is made available to the user or patient.

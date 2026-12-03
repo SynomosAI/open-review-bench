@@ -28,7 +28,12 @@
     "hazard-log",
     "risk-control-record"
    ],
-   "text_zh": "每个已识别的危害都有控制措施，并留下剩余风险的决定"
+   "text_zh": "每个已识别的危害都有控制措施，并留下剩余风险的决定",
+   "quote": {
+    "para": "10(2)",
+    "text": "Manufacturers shall establish, document, implement and maintain a system for risk management as described in Section 3 of Annex I.",
+    "url": "https://www.legislation.gov.uk/eur/2017/745/article/10/adopted"
+   }
   },
   {
    "id": "verification-validation",
@@ -50,7 +55,12 @@
     "clinical-evaluation-report",
     "literature-review"
    ],
-   "text_zh": "临床证据支持预期用途，或缺它的理由成立"
+   "text_zh": "临床证据支持预期用途，或缺它的理由成立",
+   "quote": {
+    "para": "10(3)",
+    "text": "Manufacturers shall conduct a clinical evaluation in accordance with the requirements set out in Article 61 and Annex XIV, including a PMCF.",
+    "url": "https://www.legislation.gov.uk/eur/2017/745/article/10/adopted"
+   }
   },
   {
    "id": "manufacturing-transfer",
@@ -61,7 +71,12 @@
     "process-specification",
     "transfer-record"
    ],
-   "text_zh": "制造器械的工艺有规定，转到该工艺的过程有记录"
+   "text_zh": "制造器械的工艺有规定，转到该工艺的过程有记录",
+   "quote": {
+    "para": "10(9)",
+    "text": "Manufacturers shall ensure that procedures are in place to keep series production in conformity with the requirements of this Regulation.",
+    "url": "https://www.legislation.gov.uk/eur/2017/745/article/10/adopted"
+   }
   },
   {
    "id": "labelling-udi",
@@ -72,7 +87,12 @@
     "label-proof",
     "udi-record"
    ],
-   "text_zh": "标签与唯一器械标识跟登记的一致"
+   "text_zh": "标签与唯一器械标识跟登记的一致",
+   "quote": {
+    "para": "10(11)",
+    "text": "Manufacturers shall ensure that the device is accompanied by the information set out in Section 23 of Annex I in an official Union language(s) determined by the Member State in which the device is made available to the user or patient.",
+    "url": "https://www.legislation.gov.uk/eur/2017/745/article/10/adopted"
+   }
   },
   {
    "id": "post-market-surveillance",
@@ -83,7 +103,12 @@
     "pms-plan",
     "event-log"
    ],
-   "text_zh": "上市之后的事件被收集，收集计划当前有效"
+   "text_zh": "上市之后的事件被收集，收集计划当前有效",
+   "quote": {
+    "para": "10(10)",
+    "text": "Manufacturers of devices shall implement and keep up to date the post-market surveillance system in accordance with Article 83.",
+    "url": "https://www.legislation.gov.uk/eur/2017/745/article/10/adopted"
+   }
   },
   {
    "id": "change-control",
@@ -94,7 +119,12 @@
     "change-request",
     "impact-assessment"
    ],
-   "text_zh": "对器械或工艺的变更，在生效之前评估过"
+   "text_zh": "对器械或工艺的变更，在生效之前评估过",
+   "quote": {
+    "para": "10(9)",
+    "text": "Changes in device design or characteristics and changes in the harmonised standards or CS by reference to which the conformity of a device is declared shall be adequately taken into account in a timely manner.",
+    "url": "https://www.legislation.gov.uk/eur/2017/745/article/10/adopted"
+   }
   },
   {
    "id": "vigilance",

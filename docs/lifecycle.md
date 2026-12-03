@@ -126,3 +126,35 @@ python uc30/lifecycle/run_lifecycle.py --json     # the same, as data
 ```
 
 The receipt line: `lifecycle v1 stages=13 codes=38 records=90 ... result=PASS`.
+
+## Which obligations are quoted, and which are mine
+
+Six of the thirteen stages carry a sentence quoted from Article 10 of Regulation (EU)2017/745. The other seven are a working list with no sentence behind them, and they arenamed as such below rather than folded into the count.
+
+> Manufacturers shall establish, document, implement and maintain a system for risk management as described in Section 3 of Annex I.
+>
+> — Article 10(2), for stage `risk-management`
+
+> Manufacturers shall conduct a clinical evaluation in accordance with the requirements set out in Article 61 and Annex XIV, including a PMCF.
+>
+> — Article 10(3), for stage `clinical-evaluation`
+
+> Manufacturers shall ensure that procedures are in place to keep series production in conformity with the requirements of this Regulation.
+>
+> — Article 10(9), for stage `manufacturing-transfer`
+
+> Manufacturers shall ensure that the device is accompanied by the information set out in Section 23 of Annex I in an official Union language(s) determined by the Member State in which the device is made available to the user or patient.
+>
+> — Article 10(11), for stage `labelling-udi`
+
+> Manufacturers of devices shall implement and keep up to date the post-market surveillance system in accordance with Article 83.
+>
+> — Article 10(10), for stage `post-market-surveillance`
+
+> Changes in device design or characteristics and changes in the harmonised standards or CS by reference to which the conformity of a device is declared shall be adequately taken into account in a timely manner.
+>
+> — Article 10(9), for stage `change-control`
+
+No sentence is quoted for: `design-input`, `verification-validation`, `vigilance`, `software-update`, `periodic-re-evaluation`, `packaging-sterility`, `distribution-traceability`. Those stages are asked for because a reviewer would want
+them checked, not because a sentence names them. The same file, one language on each page.
+

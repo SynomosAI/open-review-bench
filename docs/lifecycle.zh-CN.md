@@ -103,3 +103,34 @@ python uc30/lifecycle/run_lifecycle.py --json     # 同样的内容，给机器�
 ```
 
 回执行：`lifecycle v1 stages=13 codes=38 records=90 ... result=PASS`。
+
+## 哪些义务有引文，哪些是我写的
+
+十三个阶段里有六个带一句引自《欧盟条例 2017/745》第 10 条的原文；另外七个没有句子支撑，在这里点名列出，而不是混进计数里。
+
+> Manufacturers shall establish, document, implement and maintain a system for risk management as described in Section 3 of Annex I.
+>
+> ——第 10(2) 条，对应阶段 `risk-management`
+
+> Manufacturers shall conduct a clinical evaluation in accordance with the requirements set out in Article 61 and Annex XIV, including a PMCF.
+>
+> ——第 10(3) 条，对应阶段 `clinical-evaluation`
+
+> Manufacturers shall ensure that procedures are in place to keep series production in conformity with the requirements of this Regulation.
+>
+> ——第 10(9) 条，对应阶段 `manufacturing-transfer`
+
+> Manufacturers shall ensure that the device is accompanied by the information set out in Section 23 of Annex I in an official Union language(s) determined by the Member State in which the device is made available to the user or patient.
+>
+> ——第 10(11) 条，对应阶段 `labelling-udi`
+
+> Manufacturers of devices shall implement and keep up to date the post-market surveillance system in accordance with Article 83.
+>
+> ——第 10(10) 条，对应阶段 `post-market-surveillance`
+
+> Changes in device design or characteristics and changes in the harmonised standards or CS by reference to which the conformity of a device is declared shall be adequately taken into account in a timely manner.
+>
+> ——第 10(9) 条，对应阶段 `change-control`
+
+没有引文的阶段：`design-input`、`verification-validation`、`vigilance`、`software-update`、`periodic-re-evaluation`、`packaging-sterility`、`distribution-traceability`。这些阶段被要求，是因为审查者会想查它，而不是因为条文里点了它的名。
+

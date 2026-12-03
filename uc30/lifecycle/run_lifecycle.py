@@ -17,6 +17,32 @@ import judge  # noqa: E402
 
 STAGES = os.path.join(HERE, "stages.json")
 RECORDS = os.path.join(HERE, "records.json")
+def check_stage_quotes(stages_doc):
+    """A stage may carry a quote; if it does, the sentence must appear verbatim in one of the
+    captured texts, and the quote must name a paragraph. A stage without a quote is reported as
+    unquoted, not treated as anchored."""
+    captures = []
+    cdir = os.path.join(HERE, "captures")
+    if os.path.isdir(cdir):
+        for name in sorted(os.listdir(cdir)):
+            if name.endswith(".txt"):
+                captures.append(" ".join(open(os.path.join(cdir, name), encoding="utf-8").read().split()))
+    problems, quoted = [], 0
+    for s in stages_doc["stages"]:
+        q = s.get("quote")
+        if not q:
+            continue
+        quoted += 1
+        text = " ".join(str(q.get("text", "")).split())
+        if not text:
+            problems.append("stage %s has an empty quote" % s["id"])
+        elif not any(text in c for c in captures):
+            problems.append("stage %s quote is in no capture" % s["id"])
+        elif not str(q.get("para") or "").strip():
+            problems.append("stage %s quote names no paragraph" % s["id"])
+    return problems, quoted
+
+
 CAPTURE = os.path.join(HERE, "captures", "art87.txt")
 
 
@@ -184,6 +210,29 @@ def render(stages_doc, verdicts):
         "The receipt line: `lifecycle v1 stages=%d codes=%d records=%d ... result=PASS`."
         % (len(stages), len(judge.CODES), len(verdicts)),
     ]
+    en += [
+        "",
+        "## Which obligations are quoted, and which are mine",
+        "",
+        "Six of the thirteen stages carry a sentence quoted from Article 10 of Regulation (EU)"
+        "2017/745. The other seven are a working list with no sentence behind them, and they are"
+        "named as such below rather than folded into the count.",
+        "",
+    ]
+    for st in stages:
+        q = st.get("quote")
+        if q:
+            en.append("> %s" % q["text"])
+            en.append(">")
+            en.append("> — Article %s, for stage `%s`" % (q["para"], st["id"]))
+            en.append("")
+    unquoted_en = [st["id"] for st in stages if not st.get("quote")]
+    en += [
+        "No sentence is quoted for: %s. Those stages are asked for because a reviewer would want"
+        % ", ".join("`%s`" % u for u in unquoted_en),
+        "them checked, not because a sentence names them. The same file, one language on each page.",
+        "",
+    ]
     open(os.path.join(root, "docs", "lifecycle.md"), "w", encoding="utf-8", newline="\n").write(
         "\n".join(en) + "\n")
 
@@ -294,6 +343,27 @@ def render(stages_doc, verdicts):
         "回执行：`lifecycle v1 stages=%d codes=%d records=%d ... result=PASS`。"
         % (len(stages), len(judge.CODES), len(verdicts)),
     ]
+    zh += [
+        "",
+        "## 哪些义务有引文，哪些是我写的",
+        "",
+        "十三个阶段里有六个带一句引自《欧盟条例 2017/745》第 10 条的原文；另外七个没有句子支撑，"
+        "在这里点名列出，而不是混进计数里。",
+        "",
+    ]
+    for zst in stages:
+        zq = zst.get("quote")
+        if zq:
+            zh.append("> %s" % zq["text"])
+            zh.append(">")
+            zh.append("> ——第 %s 条，对应阶段 `%s`" % (zq["para"], zst["id"]))
+            zh.append("")
+    unquoted_zh = [zst["id"] for zst in stages if not zst.get("quote")]
+    zh += [
+        "没有引文的阶段：%s。这些阶段被要求，是因为审查者会想查它，而不是因为条文里点了它的名。"
+        % "、".join("`%s`" % u for u in unquoted_zh),
+        "",
+    ]
     open(os.path.join(root, "docs", "lifecycle.zh-CN.md"), "w", encoding="utf-8", newline="\n").write(
         "\n".join(zh) + "\n")
 
@@ -311,8 +381,10 @@ def main(argv):
     unreached = [c for c in judge.CODES if c not in used]
     bad_codes = [c for c in judge.CODES if c not in judge.CODES]  # kept for symmetry; empty by construction
     quote_problems = check_quotes(stages_doc)
+    stage_problems, stage_quoted = check_stage_quotes(stages_doc)
 
-    defects = len(disagreed) + len(unknown) + len(unreached) + len(bad_codes) + len(quote_problems)
+    defects = (len(disagreed) + len(unknown) + len(unreached) + len(bad_codes)
+               + len(quote_problems) + len(stage_problems))
     fields = [
         ("stages", len(stages_doc["stages"])),
         ("classes", len([k for k, v in stages_doc.get("classes", {}).items() if isinstance(v, list)])),
@@ -323,6 +395,8 @@ def main(argv):
         ("reports", sum(1 for v in verdicts if v["kind"] == "report")),
         ("quotes", "%d/%s" % (len(stages_doc.get("report", {}).get("quotes") or []),
                               "ok" if not quote_problems else "fail")),
+        ("stage_quotes", "%d/%d%s" % (stage_quoted, len(stages_doc["stages"]),
+                                      "" if not stage_problems else " fail")),
         ("pass", counts["pass"]),
         ("fail", counts["fail"]),
         ("ne", counts["cannot-determine"]),
