@@ -15,6 +15,8 @@ Submissions were sent to the `eternitywall` and `catallaxy` calendars with the O
 
 The fourth file states what is being stamped rather than leaving it to a filename: checker `1.1.0`, semantics `uc30-record/1.1`, 66 × 20 slots, `32 / 22 / 12`, `digest_stable c86a3385…`, mutation 92.6 %, and the sentence that an anchor proves existence, not correctness. Its proof sits beside it as `uc30/uc30_anchor_20261203.txt.ots`; `ots verify` reads it, and today it answers *pending*.
 
+A stamp covers bytes, so a checkout that rewrites line endings quietly invalidates it — the same failure class as the PDF. The first clone of this proof did exactly that: 894 bytes instead of the stamped 877, and `ots verify` said *File does not match original*. `.gitattributes` now pins the stamped file with `-text` as well as `*.ots`, and a fresh Windows clone reproduces sha256 `3108caf3…e20d` byte for byte. If you ever rewrite this pair, re-stamp rather than "fix" the file.
+
 ## Three sentences we are not allowed to write right now
 
 1. "This existed before <date>." — pending is not confirmed.
