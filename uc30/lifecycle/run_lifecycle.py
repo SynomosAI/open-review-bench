@@ -385,7 +385,42 @@ def render(stages_doc, verdicts):
         "\n".join(zh) + "\n")
 
 
+def mutation():
+    """Blank one field at a time and see whether the verdict moves.
+
+    A key that can be emptied on every record carrying it, without a single verdict moving,
+    is a key the judge never reads. That is not automatically wrong -- a device name can be
+    context -- but it has to be counted, not assumed.
+    """
+    stages_doc = judge.load_stages(STAGES)
+    records = json.load(open(RECORDS, encoding="utf-8"))["records"]
+    base = {v["id"]: (v["verdict"], v["code"]) for v in judge.judge_all({"records": records}, stages_doc)}
+    blanks = 0
+    moved = {}
+    carried = {}
+    for r in records:
+        for k in list(r.keys()):
+            if k in ("id", "kind", "expect"):
+                continue
+            blanks += 1
+            carried[k] = carried.get(k, 0) + 1
+            m = dict(r)
+            m[k] = ""
+            others = [x for x in records if x["id"] != r["id"]]
+            v = judge.judge_all({"records": [m] + others}, stages_doc)
+            got = (v[0]["verdict"], v[0]["code"]) if v else (None, None)
+            if got != base[r["id"]]:
+                moved[k] = moved.get(k, 0) + 1
+    silent = [k for k in carried if moved.get(k, 0) == 0]
+    print("mutation v1 blanks=%d moved=%d silent=%d silent_keys=%s"
+          % (blanks, sum(moved.values()), len(silent), ",".join(sorted(silent)) or "none"))
+    return 0
+
+
 def main(argv):
+    if "--mutation" in argv:
+        return mutation()
+
     stages_doc = judge.load_stages(STAGES)
     records_doc = json.load(open(RECORDS, encoding="utf-8"))
     verdicts = judge.judge_all(records_doc, stages_doc)
