@@ -4,9 +4,15 @@
     python tools/verify_packet.py dist/uc30-packet-XXXXXXXX.zip
 
 Exit 0 means: the manifest recomputes to the root the packet carries, and the
-judge, fixtures, battery, reason-code coverage, tree head, metamorphic relations
-and consistency proofs all behave as claimed -- on this machine, from files that
-were not taken on trust from the sender.
+judge, fixtures, battery, reason-code coverage, tree head, metamorphic relations,
+consistency proofs, and the replay of the receipt against the checker inside this
+packet all behave as claimed -- on this machine, from files that were not taken on
+trust from the sender.
+
+The last two checks are the ones a recipient can settle without trusting anyone:
+the receipt must name the checker bytes in this zip (so the receipt cannot
+describe a different program), and re-running the suite must reproduce the
+receipt's verdicts digest (so the receipt cannot describe a different result).
 
 The last line is a canonical receipt. It is what a stranger pastes back. It is
 not a signature, and this script cannot know whether the person running it is
@@ -47,6 +53,9 @@ CHECKS = [
     ('signed tree head', ['uc30/tools/sth_sign.py', '--selfcheck']),
     ('metamorphic relations', ['uc30/tools/metamorphic.py']),
     ('consistency proofs', ['uc30/tools/consistency_selfcheck.py']),
+    # The receipt in this zip must describe this zip's checker and this zip's result.
+    # A stranger needs no key for either: both are recomputed from the files they hold.
+    ('receipt replays here', ['uc30/check_uc30.py', '--replay', 'uc30/uc30_receipt.json']),
 ]
 
 
