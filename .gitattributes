@@ -1,0 +1,10 @@
+# Binary artefacts must not be line-ending converted.
+#
+# Found by cloning this repository fresh on Windows with core.autocrlf=true and
+# running acceptance.py --ci: station 20 (delegation chains) failed, because the
+# checkout had rewritten ats/delegation-suite.pdf with CRLF and the bytes no
+# longer matched what ats/build_pdf.py builds. Every Linux CI run was green, so
+# nothing caught it until someone behaved like a stranger.
+#
+# -text means: store and check out exactly the bytes in the blob, never normalise.
+*.pdf -text
