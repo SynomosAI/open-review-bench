@@ -50,6 +50,7 @@ CODES = {
     "R03": ("report-late", "the report is dated beyond the window the rule allows"),
     "R04": ("report-body-absent", "no incident description or seriousness classification"),
     "R05": ("report-other-device", "the report names a different device than the closure it belongs to"),
+    "R06": ("seriousness-unknown", "a seriousness classification the stage document gives no window for"),
 }
 
 STAGE_VERDICTS = ("pass", "fail", "cannot-determine")
@@ -193,14 +194,18 @@ def judge_report(record, stages_doc, by_id=None):
     date runs past it is a fail -- not a cannot-determine -- because the record itself
     carries the evidence of the lateness.
     """
-    window = int(stages_doc.get("report", {}).get("window_days", 15))
+    if _blank(record.get("description")) or _blank(record.get("seriousness")):
+        return "cannot-determine", "R04"
+    windows = stages_doc.get("report", {}).get("windows") or {"serious": 15}
+    cls = str(record.get("seriousness") or "")
+    if cls not in windows:
+        return "cannot-determine", "R06"
+    window = int(windows[cls])
     if _blank(record.get("closure_ref")):
         return "cannot-determine", "R01"
     parent = (by_id or {}).get(str(record["closure_ref"]))
     if parent is None or parent.get("kind") != "closure":
         return "cannot-determine", "R02"
-    if _blank(record.get("description")) or _blank(record.get("seriousness")):
-        return "cannot-determine", "R04"
     dev, parent_dev = str(record.get("device") or ""), str(parent.get("device") or "")
     if not dev or not parent_dev:
         return "cannot-determine", "R05"

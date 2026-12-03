@@ -116,8 +116,10 @@ def render(stages_doc, verdicts):
         "The third record in the chain is the report to the competent authority. It must name the"
         "closure it belongs to (`R01`, `R02`), carry a description and a seriousness classification"
         "(`R04`), name the same device as that closure (`R05`), and arrive inside the window the stage"
-        "document states — fifteen days for a serious incident here (`R03`). The window is read from"
-        "the document, not remembered in code; the shorter death and threat windows are not modelled."
+        "document gives its seriousness class (`R03`). The windows are data in that document, not"
+        "constants in code: two days for death, ten for a threat to public health, fifteen for a"
+        "serious incident. A class the document gives no window for is refused (`R06`), not"
+        "defaulted to fifteen.",
         "",
         "## What it does not do",
         "",
@@ -219,8 +221,9 @@ def render(stages_doc, verdicts):
         "",
         "链条上第三件记录是报给主管机关的报告：须点名它所属的闭环（`R01`、`R02`）、带事件描述与"
         "严重性分类（`R04`）、器械与该闭环一致（`R05`）、并在阶段文件写明的期限内到达——"
-        "这里写的是严重事件的十五天（`R03`）。期限从文件里读，不硬记在代码里；更短的致死与威胁期限没有建模。",
-        "",
+        "严重性分类（`R04`）、器械与该闭环一致（`R05`）、并在阶段文件按它的严重性分类给出的期限内到达（`R03`）。"
+        "期限是文件里的数据、不是代码里的常数：致死两天、公共卫生威胁十天、严重事件十五天；"
+        "文件没给期限的分类被拒（`R06`），不默认成十五天。"
         "## 它不做什么",
         "",
         "- 不判断义务在实质上是否被满足。`pass` 只表示记录持有让主张可判的部件，不表示主张为真。",

@@ -2323,6 +2323,76 @@
     "verdict": "fail",
     "code": "R05"
    }
+  },
+  {
+   "id": "R7-death-window-ok",
+   "kind": "report",
+   "closure_ref": "F16-closure-for-report",
+   "device": "radio-triage-v2",
+   "aware_at": "2026-07-20",
+   "report_at": "2026-07-22",
+   "description": "mis-ordered study",
+   "seriousness": "death",
+   "expect": {
+    "verdict": "pass",
+    "code": null
+   }
+  },
+  {
+   "id": "R8-death-late",
+   "kind": "report",
+   "closure_ref": "F16-closure-for-report",
+   "device": "radio-triage-v2",
+   "aware_at": "2026-07-20",
+   "report_at": "2026-07-25",
+   "description": "mis-ordered study",
+   "seriousness": "death",
+   "expect": {
+    "verdict": "fail",
+    "code": "R03"
+   }
+  },
+  {
+   "id": "R9-threat-ok",
+   "kind": "report",
+   "closure_ref": "F16-closure-for-report",
+   "device": "radio-triage-v2",
+   "aware_at": "2026-07-20",
+   "report_at": "2026-07-30",
+   "description": "mis-ordered study",
+   "seriousness": "threat",
+   "expect": {
+    "verdict": "pass",
+    "code": null
+   }
+  },
+  {
+   "id": "R10-threat-late",
+   "kind": "report",
+   "closure_ref": "F16-closure-for-report",
+   "device": "radio-triage-v2",
+   "aware_at": "2026-07-20",
+   "report_at": "2026-08-01",
+   "description": "mis-ordered study",
+   "seriousness": "threat",
+   "expect": {
+    "verdict": "fail",
+    "code": "R03"
+   }
+  },
+  {
+   "id": "R11-class-without-window",
+   "kind": "report",
+   "closure_ref": "F16-closure-for-report",
+   "device": "radio-triage-v2",
+   "aware_at": "2026-07-20",
+   "report_at": "2026-07-24",
+   "description": "mis-ordered study",
+   "seriousness": "near-miss-not-defined-here",
+   "expect": {
+    "verdict": "cannot-determine",
+    "code": "R06"
+   }
   }
  ]
 }
