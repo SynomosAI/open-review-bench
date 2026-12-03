@@ -45,3 +45,12 @@ packet=<verified|skipped> defects=<n> result=<PASS|FAIL>
 A defect is a receipt too. It goes into the public ledger marked as a defect, and fixing it is what
 the next version is for. A run that finds nothing is not more valuable than a run that finds
 something.
+
+## Who built the packet
+
+`uc30/tools/packet_provenance.py <packet.zip>` writes an in-toto statement in SLSA's field names
+for that zip: the machine, the command, the commit, and the digest of the tool that built it.
+
+It is unsigned. So it answers "which machine and which command produced these bytes", and it does
+not answer "who". `--check` recomputes the zip's digest and refuses a statement whose subject no
+longer matches the file, and prints that limit in its last line.

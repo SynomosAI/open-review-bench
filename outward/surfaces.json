@@ -70,7 +70,7 @@
   ]
  },
  "urls": {
-  "count": 51,
+  "count": 53,
   "by_domain": {
    "github.com": 19,
    "github-com.translate.goog": 13,
@@ -79,16 +79,20 @@
    "openfga.dev": 2,
    "www.ietf.org": 2,
    "www.rfc-editor.org": 2,
+   "www.w3.org": 2,
+   "artificialintelligenceact.eu": 1,
    "codeload.github.com": 1,
    "scorecard.dev": 1,
    "slsa.dev": 1,
    "spiffe.io": 1,
    "w3c-cg.github.io": 1,
    "www.itu.int": 1,
-   "www.ndss-symposium.org": 1,
-   "www.w3.org": 1
+   "www.ndss-symposium.org": 1
   },
   "items": {
+   "https://artificialintelligenceact.eu/article/12/": [
+    "COMPETITORS.md"
+   ],
    "https://codeload.github.com/SynomosAI/open-review-bench/zip/refs/heads/main": [
     "docs/pins.md",
     "docs/pins.zh-CN.md"
@@ -267,6 +271,9 @@
     "COMPETITORS.zh-CN.md"
    ],
    "https://www.rfc-editor.org/rfc/rfc9943.html": [
+    "COMPETITORS.md"
+   ],
+   "https://www.w3.org/TR/vc-data-model-2.0/": [
     "COMPETITORS.md"
    ],
    "https://www.w3.org/community/aivs/": [

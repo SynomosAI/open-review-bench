@@ -74,6 +74,31 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
     one of them, verbatim: "A Receipt's verification key, signing algorithm, validity period, header parameters or other claims MAY change each time a Receipt is produced."
     one of them, verbatim: "¶ TS Signed Statement Verification and Validation ¶ The TS MUST perform signature verification per Section 4.4 of RFC 9052 [ STD96 ] and MUST verify the signature of the Signed Statement with the signature algorithm and verification key of the Issuer per [ RFC9360 ] ."
     one of them, verbatim: "¶ A TS MAY accept a Signed Statement with content in its unprotected header and MAY use values from that unprotected header during verification and registration policy evaluation."
+- **W3C Verifiable Credentials Data Model 2.0** — Conceptual, read 2026-12-03 — <https://www.w3.org/TR/vc-data-model-2.0/> — we lack: a verifier other parties already run: our receipts are JSON that only our own verifier reads, and no wallet, resolver or independent verifier has ever checked a credential we issued
+  - what they specify: a data model for claims that carry their own proof: an issuer, a subject, the claims, status information, and a proof a holder presents to a party that checks it without calling the issuer
+  - in their words (sentence): "A verifiable credential is a set of tamper-evident claims and metadata that cryptographically prove who issued it."
+  - the page prints, immediately before it: "ion, and so on."
+  - also on that page, and passed over: "Examples of verifiable credentials include, but are not limited to, digital employee identification cards, digital driver's licenses, and digital educational certificates."
+  - what is wrong with it, from the closed list: different_subject (digital)
+  - why this one and not that one: The chosen sentence states what the model is at its core, which is the shape we imitate; the passed-over sentence lists example credentials, a catalogue rather than a model.
+  - what that quote does and does not support: It supports that the model is about claims that carry their own proof rather than about a registry; it does not show any independent verifier consuming a credential produced here.
+  - what it cannot be used to support, from the closed list: no_verifier
+  - the phrase in that quote which speaks to the gap: "tamper-evident claims" - and the quote itself does not mention that capability
+    the page names it 273 time(s), in 189 whole sentence(s) that open after a stop - measured, not argued (probe)
+    why none of those is about the gap, from the closed list: different_subject
+    one of them, verbatim: "This specification describes the extensible data model for verifiable credentials , how they can be secured from tampering, and a three-party ecosystem for the exchange of these credentials that is composed of issuers , holders , and verifiers ."
+    one of them, verbatim: "Holders of verifiable credentials can generate verifiable presentations and then share these verifiable presentations with verifiers to prove they possess verifiable credentials with specific characteristics."
+    one of them, verbatim: "Instead, upon establishing the authenticity and currency of a verifiable credential or verifiable presentation , a verifier validates the included claims using their own business rules before relying on them."
+- **Regulation (EU) 2024/1689, Article 12 (record-keeping, high-risk systems)** — Conceptual, read 2026-12-03 — <https://artificialintelligenceact.eu/article/12/> — we lack: an execution log kept over a system's lifetime: our receipts record one evaluation over a record set handed to us, and no trace is captured while a device actually runs
+  - what they specify: that providers of high-risk systems must make the system technically capable of recording events over its lifetime, so the functioning of the system can be traced after the fact
+  - in their words (run): "In order to ensure a level of traceability of the functioning of a high-risk AI system"
+  - the page prints, immediately before it: "the system. 2."
+  - also on that page, and passed over: "High-risk AI systems shall technically allow for the automatic recording of events (logs) over the lifetime of the system."
+  - what is wrong with it, from the closed list: different_subject (lifetime)
+  - why this one and not that one: The chosen run names the purpose the logs serve, which is what our receipts cannot do; the passed-over sentence names the logging duty but says nothing about what the logs are for.
+  - what that quote does and does not support: It supports that traceability of the running system is the obligation the article serves; it does not show this repository capturing any runtime event.
+  - what it cannot be used to support, from the closed list: no_execution
+  - the phrase in that quote which speaks to the gap: "traceability" - and the quote itself does mention that capability
 
 ## Peers: other assurance instruments, the things that would grade us
 
@@ -87,7 +112,7 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
   - what that quote does and does not support: It supports that a weighting exists and is folded into one aggregate score; it does not publish the weight values, nor let us recompute a score from our own inputs.
   - what it cannot be used to support, from the closed list: no_weights
   - the phrase in that quote which speaks to the gap: "a weighting to the score" - and the quote itself does mention that capability
-- **SLSA** — Unsupported, read 2026-12-03 — <https://slsa.dev/> — we lack: provenance for our own build: we cannot say which machine or command produced these files, which is exactly what SLSA would ask us
+- **SLSA** — Unsupported, read 2026-12-03 — <https://slsa.dev/> — we lack: provenance a third party verifies: we now emit an in-toto statement in SLSA's field names for the packet, but it is unsigned and single-operator, so no outside builder certifies it
   - what they specify: build levels tied to provenance attestations, so a consumer can check what produced an artifact rather than trusting the producer
   - in their words (sentence): "Here’s the documentation behind the framework, with use cases, specific threats (and their prevention), provenance and fully detailed requirements."
   - the page prints, immediately before it: "ion’s security?"

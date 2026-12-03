@@ -87,6 +87,7 @@ def main():
         ('coverage', '%d/%d' % (len(c.get('seen') or []), len(c.get('defined') or []))),
         ('sth', ratio(out['sth'], r'(\d+)/(\d+) tree-head')),
         ('meta', '%d/%d' % (len(m.get('relations') or []), len(m.get('violations') or []))),
+        ('consistency', 'ok' if codes['consistency'] == 0 else 'fail'),
         ('replay', 'true' if codes['replay'] == 0 else 'false'),
         ('signing', signing),
         ('packet', packet),

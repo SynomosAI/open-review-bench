@@ -43,6 +43,15 @@ def station(name, fn):
 
 # --- stations ---------------------------------------------------------------
 
+def s_provenance():
+    r = run([PY, os.path.join("uc30", "tools", "packet_provenance.py"), "--selftest"])
+    try:
+        j = json.loads(r["out"].strip().splitlines()[-1])
+    except Exception:
+        return False, "no selftest json: %s" % (r["err"][:120] or r["out"][-120:]), {}
+    return j["ok"] and len(j["checks"]) == 6, "%d checks" % len(j["checks"]), {"checks": j["checks"]}
+
+
 def s_env():
     r = run([PY, "-c", "import sys,cryptography;print(sys.version.split()[0], cryptography.__version__)"])
     parts = r["out"].split()
@@ -300,6 +309,7 @@ def main(argv=None):
     station("signing self-test", s_sign)
     station("records chain", s_records)
     station("uc30 fixtures", s_uc30)
+    station("packet provenance", s_provenance)
     station("plan import", s_import)
     station("card twins", s_twins)
     station("interop table", s_interop)

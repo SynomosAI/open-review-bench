@@ -264,7 +264,7 @@
    "verified_by": "us",
    "reachable": true,
    "what_they_specify": "build levels tied to provenance attestations, so a consumer can check what produced an artifact rather than trusting the producer",
-   "what_we_lack": "provenance for our own build: we cannot say which machine or command produced these files, which is exactly what SLSA would ask us",
+   "what_we_lack": "provenance a third party verifies: we now emit an in-toto statement in SLSA's field names for the packet, but it is unsigned and single-operator, so no outside builder certifies it",
    "maps": {},
    "status": 200,
    "anchor": "provenance",
@@ -527,6 +527,84 @@
     "A Receipt's verification key, signing algorithm, validity period, header parameters or other claims MAY change each time a Receipt is produced.",
     "¶ TS Signed Statement Verification and Validation ¶ The TS MUST perform signature verification per Section 4.4 of RFC 9052 [ STD96 ] and MUST verify the signature of the Signed Statement with the signature algorithm and verification key of the Issuer per [ RFC9360 ] .",
     "¶ A TS MAY accept a Signed Statement with content in its unprotected header and MAY use values from that unprotected header during verification and registration policy evaluation."
+   ]
+  },
+  {
+   "id": "vc-dm-2",
+   "layer": "upstream",
+   "work": "W3C Verifiable Credentials Data Model 2.0",
+   "url": "https://www.w3.org/TR/vc-data-model-2.0/",
+   "label": "Conceptual",
+   "read_date": "2026-12-03",
+   "verified_by": "us",
+   "anchor": "verifiable credential",
+   "what_they_specify": "a data model for claims that carry their own proof: an issuer, a subject, the claims, status information, and a proof a holder presents to a party that checks it without calling the issuer",
+   "what_we_lack": "a verifier other parties already run: our receipts are JSON that only our own verifier reads, and no wallet, resolver or independent verifier has ever checked a credential we issued",
+   "quote": "A verifiable credential is a set of tamper-evident claims and metadata that cryptographically prove who issued it.",
+   "quote_kind": "sentence",
+   "quote_supports": "It supports that the model is about claims that carry their own proof rather than about a registry; it does not show any independent verifier consuming a credential produced here.",
+   "quote_alternative": "Examples of verifiable credentials include, but are not limited to, digital employee identification cards, digital driver's licenses, and digital educational certificates.",
+   "quote_choice": "The chosen sentence states what the model is at its core, which is the shape we imitate; the passed-over sentence lists example credentials, a catalogue rather than a model.",
+   "quote_alternative_defect": {
+    "code": "different_subject",
+    "token": "digital"
+   },
+   "unsupported_aspect": "no_verifier",
+   "gap_link": "tamper-evident claims",
+   "abstention_reason": "different_subject",
+   "reachable": true,
+   "status": 200,
+   "anchor_found": true,
+   "quote_found": true,
+   "quote_word_bounded": true,
+   "quote_sentence_start": true,
+   "quote_opens_after": "ion, and so on.",
+   "quote_alternative_found": true,
+   "quote_alternative_word_bounded": true,
+   "gap_word_count": 273,
+   "gap_quotable_count": 189,
+   "gap_quotable_samples": [
+    "This specification describes the extensible data model for verifiable credentials , how they can be secured from tampering, and a three-party ecosystem for the exchange of these credentials that is composed of issuers , holders , and verifiers .",
+    "Holders of verifiable credentials can generate verifiable presentations and then share these verifiable presentations with verifiers to prove they possess verifiable credentials with specific characteristics.",
+    "Instead, upon establishing the authenticity and currency of a verifiable credential or verifiable presentation , a verifier validates the included claims using their own business rules before relying on them."
+   ]
+  },
+  {
+   "id": "ai-act-12",
+   "layer": "upstream",
+   "work": "Regulation (EU) 2024/1689, Article 12 (record-keeping, high-risk systems)",
+   "url": "https://artificialintelligenceact.eu/article/12/",
+   "label": "Conceptual",
+   "read_date": "2026-12-03",
+   "verified_by": "us",
+   "anchor": "traceability",
+   "what_they_specify": "that providers of high-risk systems must make the system technically capable of recording events over its lifetime, so the functioning of the system can be traced after the fact",
+   "what_we_lack": "an execution log kept over a system's lifetime: our receipts record one evaluation over a record set handed to us, and no trace is captured while a device actually runs",
+   "quote": "In order to ensure a level of traceability of the functioning of a high-risk AI system",
+   "quote_kind": "run",
+   "quote_supports": "It supports that traceability of the running system is the obligation the article serves; it does not show this repository capturing any runtime event.",
+   "quote_alternative": "High-risk AI systems shall technically allow for the automatic recording of events (logs) over the lifetime of the system.",
+   "quote_choice": "The chosen run names the purpose the logs serve, which is what our receipts cannot do; the passed-over sentence names the logging duty but says nothing about what the logs are for.",
+   "quote_alternative_defect": {
+    "code": "different_subject",
+    "token": "lifetime"
+   },
+   "unsupported_aspect": "no_execution",
+   "gap_link": "traceability",
+   "abstention_reason": "different_subject",
+   "reachable": true,
+   "status": 200,
+   "anchor_found": true,
+   "quote_found": true,
+   "quote_word_bounded": true,
+   "quote_sentence_start": true,
+   "quote_opens_after": "the system. 2.",
+   "quote_alternative_found": true,
+   "quote_alternative_word_bounded": true,
+   "gap_word_count": 1,
+   "gap_quotable_count": 1,
+   "gap_quotable_samples": [
+    "In order to ensure a level of traceability of the functioning of a high-risk AI system AI system means a machine-based system that is designed to operate with varying levels of autonomy and that may exhibit adaptiveness after deployment, and that, for explicit or implicit objectives, infers, from the input it receives, how to generate outputs such as predictions, content, recommendations, or decisions that can influence physical or virtual environments Article 3(1) that is appropriate to the intended purpose intended purpose means the use for which an AI system AI system means a machine-based system that is designed to operate with varying levels of autonomy and that may exhibit adaptiveness after deployment, and that, for explicit or implicit objectives, infers, from the input it receives, how to generate outputs such as predictions, content, recommendations, or decisions that can influence physical or virtual environments Article 3(1) is intended by the provider provider means a natural or legal person, public authority, agency or other body that develops an AI system or a general-purpose AI model or that has an AI system or a general-purpose AI model developed and places it on the market or puts the AI system into service under its own name or trademark, whether for payment or free of charge Article 3(3) , including the specific context and conditions of use, as specified in the information supplied by the provider provider means a natural or legal person, public authority, agency or other body that develops an AI system or a general-purpose AI model or that has an AI system or a general-purpose AI model developed and places it on the market or puts the AI system into service under its own name or trademark, whether for payment or free of charge Article 3(3) in the instructions for use, promotional or sales materials and statements, as well as in the technical documentation Article 3(12) of the system, logging capabilities shall enable the recording of events relevant for: (a) identifying situations that may result in the high-risk AI system AI system means a machine-based system that is designed to operate with varying levels of autonomy and that may exhibit adaptiveness after deployment, and that, for explicit or implicit objectives, infers, from the input it receives, how to generate outputs such as predictions, content, recommendations, or decisions that can influence physical or virtual environments Article 3(1) presenting a risk within the meaning of Article 79 (1) or in a substantial modification substantial modification means a change to an AI system AI system means a machine-based system that is designed to operate with varying levels of autonomy and that may exhibit adaptiveness after deployment, and that, for explicit or implicit objectives, infers, from the input it receives, how to generate outputs such as predictions, content, recommendations, or decisions that can influence physical or virtual environments Article 3(1) after its placing on the market placing on the market means the first making available of an AI system AI system means a machine-based system that is designed to operate with varying levels of autonomy and that may exhibit adaptiveness after deployment, and that, for explicit or implicit objectives, infers, from the input it receives, how to generate outputs such as predictions, content, recommendations, or decisions that can influence physical or virtual environments Article 3(1) or a general-purpose AI model on the Union market Article 3(9) or putting into service putting into service means the supply of an AI system AI system means a machine-based system that is designed to operate with varying levels of autonomy and that may exhibit adaptiveness after deployment, and that, for explicit or implicit objectives, infers, from the input it receives, how to generate outputs such as predictions, content, recommendations, or decisions that can influence physical or virtual environments Article 3(1) for first use directly to the deployer deployer means a natural or legal person, public authority, agency or other body using an AI system under its authority except where the AI system is used in the course of a personal non-professional activity Article 3(4) or for own use in the Union for its intended purpose intended purpose means the use for which an AI system AI system means a machine-based system that is designed to operate with varying levels of autonomy and that may exhibit adaptiveness after deployment, and that, for explicit or implicit objectives, infers, from the input it receives, how to generate outputs such as predictions, content, recommendations, or decisions that can influence physical or virtual environments Article 3(1) is intended by the provider provider means a natural or legal person, public authority, agency or other body that develops an AI system or a general-purpose AI model or that has an AI system or a general-purpose AI model developed and places it on the market or puts the AI system into service under its own name or trademark, whether for payment or free of charge Article 3(3) , including the specific context and conditions of use, as specified in the information supplied by the provider provider means a natural or legal person, public authority, agency or other body that develops an AI system or a general-purpose AI model or that has an AI system or a general-purpose AI model developed and places it on the market or puts the AI system into service under its own name or trademark, whether for payment or free of charge Article 3(3) in the instructions for use, promotional or sales materials and statements, as well as in the technical documentation Article 3(12) Article 3(11) which is not foreseen or planned in the initial conformity assessment conformity assessment means the process of demonstrating whether the requirements set out in Chapter III, Section 2 relating to a high-risk AI system AI system means a machine-based system that is designed to operate with varying levels of autonomy and that may exhibit adaptiveness after deployment, and that, for explicit or implicit objectives, infers, from the input it receives, how to generate outputs such as predictions, content, recommendations, or decisions that can influence physical or virtual environments Article 3(1) have been fulfilled Article 3(20) carried out by the provider provider means a natural or legal person, public authority, agency or other body that develops an AI system or a general-purpose AI model or that has an AI system or a general-purpose AI model developed and places it on the market or puts the AI system into service under its own name or trademark, whether for payment or free of charge Article 3(3) and as a result of which the compliance of the AI system AI system means a machine-based system that is designed to operate with varying levels of autonomy and that may exhibit adaptiveness after deployment, and that, for explicit or implicit objectives, infers, from the input it receives, how to generate outputs such as predictions, content, recommendations, or decisions that can influence physical or virtual environments Article 3(1) with the requirements set out in Chapter III, Section 2 is affected or results in a modification to the intended purpose intended purpose means the use for which an AI system AI system means a machine-based system that is designed to operate with varying levels of autonomy and that may exhibit adaptiveness after deployment, and that, for explicit or implicit objectives, infers, from the input it receives, how to generate outputs such as predictions, content, recommendations, or decisions that can influence physical or virtual environments Article 3(1) is intended by the provider provider means a natural or legal person, public authority, agency or other body that develops an AI system or a general-purpose AI model or that has an AI system or a general-purpose AI model developed and places it on the market or puts the AI system into service under its own name or trademark, whether for payment or free of charge Article 3(3) , including the specific context and conditions of use, as specified in the information supplied by the provider provider means a natural or legal person, public authority, agency or other body that develops an AI system or a general-purpose AI model or that has an AI system or a general-purpose AI model developed and places it on the market or puts the AI system into service under its own name or trademark, whether for payment or free of charge Article 3(3) in the instructions for use, promotional or sales materials and statements, as well as in the technical documentation Article 3(12) for which the AI system AI system means a machine-based system that is designed to operate with varying levels of autonomy and that may exhibit adaptiveness after deployment, and that, for explicit or implicit objectives, infers, from the input it receives, how to generate outputs such as predictions, content, recommendations, or decisions that can influence physical or virtual environments Article 3(1) has been assessed Article 3(23) ; (b) facilitating the post-market monitoring referred to in Article 72 ; and (c) monitoring the operation of high-risk AI systems referred to in Article 26 (5)."
    ]
   }
  ]

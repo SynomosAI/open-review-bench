@@ -1,4 +1,4 @@
-# Acceptance run 2026-12-03T21:40:15+0800
+# Acceptance run 2026-12-03T22:08:06+0800
 
 | # | station | result | detail |
 |---|---|---|---|
@@ -12,19 +12,20 @@
 | 8 | signing self-test | PASS | 4 checks incl. refusal path |
 | 9 | records chain | PASS | 6 records, genesis + 5 chained |
 | 10 | uc30 fixtures | PASS | 66 fixtures (66 expected rows, 66 report rows), digest_stable c86a33859996833d |
-| 11 | plan import | PASS | import self-test 7 checks |
-| 12 | card twins | PASS | 19/19 cards survived a lookalike |
-| 13 | interop table | PASS | 12 rows: 3 covered, 6 analogous, 3 absent -> interop-report.md |
-| 14 | outside worksheet | PASS | worksheet 12 rows, 7 selftests, example dry-run ok, unfilled form refused |
-| 15 | filing channel | PASS | filing channel: 7 selftests, 0 problems, still empty by others |
-| 16 | outreach drafts | PASS | 4 draft(s), clean |
-| 17 | roles and permissions | PASS | 9 contributions, 5 roles -> roles-report.md |
-| 18 | format lock and schemas | PASS | locks 0 problems; formats ok |
-| 19 | tamper and delete drills | PASS | 10 attack cases behaved as claimed |
-| 20 | delegation chains | PASS | 7 chains, seven invariants, plus 3 chains written in AIP field names, all declared findings match; the two-page pdf is exactly what the script builds |
-| 21 | page links | PASS | "broken": 0, |
+| 11 | packet provenance | PASS | 6 checks |
+| 12 | plan import | PASS | import self-test 7 checks |
+| 13 | card twins | PASS | 19/19 cards survived a lookalike |
+| 14 | interop table | PASS | 12 rows: 3 covered, 6 analogous, 3 absent -> interop-report.md |
+| 15 | outside worksheet | PASS | worksheet 12 rows, 7 selftests, example dry-run ok, unfilled form refused |
+| 16 | filing channel | PASS | filing channel: 7 selftests, 0 problems, still empty by others |
+| 17 | outreach drafts | PASS | 4 draft(s), clean |
+| 18 | roles and permissions | PASS | 9 contributions, 5 roles -> roles-report.md |
+| 19 | format lock and schemas | PASS | locks 0 problems; formats ok |
+| 20 | tamper and delete drills | PASS | 10 attack cases behaved as claimed |
+| 21 | delegation chains | PASS | 7 chains, seven invariants, plus 3 chains written in AIP field names, all declared findings match; the two-page pdf is exactly what the script builds |
+| 22 | page links | PASS | "broken": 0, |
 
-21 of 21 stations passed.
+22 of 22 stations passed.
 
 ## What this does not prove
 
