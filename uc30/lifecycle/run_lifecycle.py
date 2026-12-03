@@ -22,15 +22,29 @@ RECORDS = os.path.join(HERE, "records.json")
 def render(stages_doc, verdicts):
     """Write both pages from the same data, so the prose cannot drift from the counts."""
     counts = {k: sum(1 for v in verdicts if v["verdict"] == k) for k in judge.STAGE_VERDICTS}
+    stages = stages_doc["stages"]
+    checks = stages_doc["supplier"]["checks"]
+    as_of = stages_doc["as_of"]
     root = os.path.dirname(os.path.dirname(HERE))
+    table = [
+        "| check | what it refuses |",
+        "|---|---|",
+        "| tier | a record that does not say which tier the supplier sits at |",
+        "| qualification | evidence with no reference, no kind, or no validity date |",
+        "| audit | an audit whose validity ended before %s |" % as_of,
+        "| change notice | a critical component that moved with no notice |",
+        "| flow-down | a tier above one with no list of what was passed down |",
+        "| outsourced process | a process marked outsourced with no process record naming it |",
+        "| flow-down entry | an entry that names neither the supplier below nor a reference |",
+    ]
     en = [
-        "# Eight stages and one supplier layer",
+        "# Thirteen stages and one supplier layer",
         "",
         "This is the first increment towards a lifecycle, and the page is written to be read",
-        "before the numbers: %d stages are named, each with an obligation and two evidence kinds,"
-        % len(stages_doc["stages"]),
-        "and one supplier layer with five checks. %d fixtures judge to %d pass, %d fail and %d"
-        % (len(verdicts), counts["pass"], counts["fail"], counts["cannot-determine"]),
+        "before the numbers: %d stages are named, each with an obligation and evidence kinds,"
+        % len(stages),
+        "and one supplier layer with %d checks. %d fixtures judge to %d pass, %d fail and %d"
+        % (len(checks), len(verdicts), counts["pass"], counts["fail"], counts["cannot-determine"]),
         "cannot-determine. The reason codes are %d, all of them reachable by a fixture." % len(judge.CODES),
         "",
         "## What it asks a record to hold",
@@ -38,9 +52,10 @@ def render(stages_doc, verdicts):
         "| stage | obligation | what the stage asks for | evidence the record must carry | basis named |",
         "|---|---|---|---|---|",
     ]
-    for s in stages_doc["stages"]:
+    for s in stages:
         en.append("| `%s` | %s | %s | %s | %s |" % (
-            s["id"], s["obligation"], s["text"], ", ".join("`%s`" % e for e in s["evidence"]), s["basis"]))
+            s["id"], s["obligation"], s["text"],
+            ", ".join("`%s`" % e for e in s["evidence"]), s["basis"]))
     en += [
         "",
         "The basis column names where the obligation comes from. Naming a document is not implementing",
@@ -49,26 +64,20 @@ def render(stages_doc, verdicts):
         "## The supplier layer",
         "",
         "A supplier record carries the supplier, its tier, qualification evidence with a validity date,",
-        "an audit with a validity date, whether the part is critical, a change notice where it is, and",
-        "a flow-down list when the tier is above one.",
+        "an audit with a validity date, whether the part is critical, a change notice where it is,",
+        "whether a process was outsourced and what was passed down to the tier below.",
         "",
-        "| check | what it refuses |",
-        "|---|---|",
-        "| tier | a record that does not say which tier the supplier sits at |",
-        "| qualification | evidence with no reference, no kind, or no validity date |",
-        "| audit | an audit whose validity ended before %s |" % stages_doc["as_of"],
-        "| change notice | a critical component that moved with no notice |",
-        "| flow-down | a tier above one with no list of what was passed down |",
+    ] + table + [
         "",
         "## What it does not do",
         "",
         "- It does not judge whether an obligation was met in substance. `pass` means the record holds",
         "  the pieces that make the claim decidable; it does not mean the claim is true.",
-        "- Vigilance (incident reporting) is not a stage here. The fixtures carry an unknown-stage",
-        "  record on purpose, so a stage this module has not modelled is refused rather than guessed at.",
+        "- The stage list is a working list, not a regulator's list: a stage this module has not",
+        "  modelled is refused, not guessed at (one fixture carries an unknown stage to show that).",
         "- One device class (IIa) appears in the fixtures. Other classes ship other obligations.",
-        "- The supplier layer is one tier deep. An ecosystem -- subcontractors of subcontractors,",
-        "  outsourced processes, country of origin -- is not modelled.",
+        "- The supplier layer goes two tiers deep at most. An ecosystem -- subcontractors of",
+        "  subcontractors, country of origin, process validation chain -- is not modelled.",
         "- No real supplier record, no real device record and no regulator has been involved.",
         "",
         "## How to run it",
@@ -78,18 +87,29 @@ def render(stages_doc, verdicts):
         "python uc30/lifecycle/run_lifecycle.py --json     # the same, as data",
         "```",
         "",
-        "The receipt line: `lifecycle v1 stages=8 codes=14 records=19 ... result=PASS`.",
+        "The receipt line: `lifecycle v1 stages=%d codes=%d records=%d ... result=PASS`."
+        % (len(stages), len(judge.CODES), len(verdicts)),
     ]
     open(os.path.join(root, "docs", "lifecycle.md"), "w", encoding="utf-8", newline="\n").write(
         "\n".join(en) + "\n")
 
+    zh_table = [
+        "| 检查 | 它拒绝什么 |",
+        "|---|---|",
+        "| 层级 | 不说清供应商在第几层的记录 |",
+        "| 资质 | 没有编号、没有类别、或没有有效期的证据 |",
+        "| 审核 | 有效期早于 %s 的审核 |" % as_of,
+        "| 变更通知 | 关键部件动了却没有通知 |",
+        "| 传导 | 层级高于一层却没有传导清单 |",
+        "| 外包过程 | 标了外包、却没有点名该过程的记录 |",
+        "| 传导条目 | 既没写下一层供应商、也没写编号的条目 |",
+    ]
     zh = [
-        "# 八个阶段与一层供应商",
+        "# 十三个阶段与一层供应商",
         "",
-        "这是走向全生命周期的第一个增量，本页请先读这几句再读数字：命名了 %d 个阶段，"
-        % len(stages_doc["stages"]),
-        "每个阶段一条义务、两类证据；供应商只有一层、五项检查。%d 条夹具判出 %d 通过、%d 不通过、"
-        % (len(verdicts), counts["pass"], counts["fail"]),
+        "这是走向全生命周期的第一个增量，本页请先读这几句再读数字：命名了 %d 个阶段，" % len(stages),
+        "每个阶段一条义务与若干证据；供应商只有一层、%d 项检查。%d 条夹具判出 %d 通过、%d 不通过、"
+        % (len(checks), len(verdicts), counts["pass"], counts["fail"]),
         "%d 判不了。理由码 %d 个，每一个都有夹具能触到。" % (counts["cannot-determine"], len(judge.CODES)),
         "",
         "## 它要记录持有什么",
@@ -97,7 +117,7 @@ def render(stages_doc, verdicts):
         "| 阶段 | 义务 | 该阶段要问什么 | 记录必须带的证据 | 写明的出处 |",
         "|---|---|---|---|---|",
     ]
-    for s in stages_doc["stages"]:
+    for s in stages:
         zh.append("| `%s` | %s | %s | %s | %s |" % (
             s["id"], s["obligation"], s.get("text_zh", s["text"]),
             "、".join("`%s`" % e for e in s["evidence"]), s["basis"]))
@@ -109,23 +129,16 @@ def render(stages_doc, verdicts):
         "## 供应商这一层",
         "",
         "供应商记录写明供应商、层级、带有效期的资质证据、带有效期的审核、部件是否关键、"
-        "有变更时的变更通知，以及层级高于一层时的传导清单。",
+        "有变更时的变更通知、哪个过程外包了，以及向下一层传导了什么。",
         "",
-        "| 检查 | 它拒绝什么 |",
-        "|---|---|",
-        "| 层级 | 不说清供应商在第几层的记录 |",
-        "| 资质 | 没有编号、没有类别、或没有有效期的证据 |",
-        "| 审核 | 有效期早于 %s 的审核 |" % stages_doc["as_of"],
-        "| 变更通知 | 关键部件动了却没有通知 |",
-        "| 传导 | 层级高于一层却没有传导清单 |",
+    ] + zh_table + [
         "",
         "## 它不做什么",
         "",
         "- 不判断义务在实质上是否被满足。`pass` 只表示记录持有让主张可判的部件，不表示主张为真。",
-        "- 警戒（事件报告）不是一个阶段。夹具里故意放了一条未知阶段的记录，"
-        "未建模的阶段被拒，而不是被猜。",
+        "- 阶段表是工作清单，不是监管清单：未建模的阶段被拒，不被猜（夹具里就有一条未知阶段的记录）。",
         "- 夹具里只出现一个器械类别（IIa）。其他类别承担其他义务。",
-        "- 供应商只有一层。供应商的供应商、外包过程、原产国，都没有建模。",
+        "- 供应商最多到两层。供应商的供应商、原产国、过程验证链，都没有建模。",
         "- 没有真实供应商记录、没有真实器械记录、也没有任何监管方参与。",
         "",
         "## 怎么跑",
@@ -135,7 +148,8 @@ def render(stages_doc, verdicts):
         "python uc30/lifecycle/run_lifecycle.py --json     # 同样的内容，给机器读",
         "```",
         "",
-        "回执行：`lifecycle v1 stages=8 codes=14 records=19 ... result=PASS`。",
+        "回执行：`lifecycle v1 stages=%d codes=%d records=%d ... result=PASS`。"
+        % (len(stages), len(judge.CODES), len(verdicts)),
     ]
     open(os.path.join(root, "docs", "lifecycle.zh-CN.md"), "w", encoding="utf-8", newline="\n").write(
         "\n".join(zh) + "\n")

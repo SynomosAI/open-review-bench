@@ -27,6 +27,8 @@ CODES = {
     "S03": ("audit-expired", "the audit's validity ended before the as_of date"),
     "S04": ("change-notice-absent", "a critical component moved without a change notice"),
     "S05": ("flow-down-absent", "a tier above one carries no flow-down list"),
+    "S06": ("outsource-record-absent", "a process was outsourced and no process record names it"),
+    "S07": ("flow-down-incomplete", "a flow-down entry names neither the supplier nor a reference"),
 }
 
 STAGE_VERDICTS = ("pass", "fail", "cannot-determine")
@@ -88,8 +90,15 @@ def judge_supplier(record, stages_doc):
     notice = record.get("change_notice") or {}
     if critical and (not isinstance(notice, dict) or _blank(notice.get("ref"))):
         return "cannot-determine", "S04"
+    if record.get("outsource_process"):
+        proc = record.get("process_record") or {}
+        if not isinstance(proc, dict) or _blank(proc.get("ref")):
+            return "cannot-determine", "S06"
     if record.get("tier") in (2, 3) and not (record.get("flow_down") or []):
         return "cannot-determine", "S05"
+    for entry in record.get("flow_down") or []:
+        if not isinstance(entry, dict) or _blank(entry.get("supplier")) or _blank(entry.get("ref")):
+            return "cannot-determine", "S07"
     return "pass", None
 
 

@@ -1,9 +1,9 @@
-# Eight stages and one supplier layer
+# Thirteen stages and one supplier layer
 
 This is the first increment towards a lifecycle, and the page is written to be read
-before the numbers: 8 stages are named, each with an obligation and two evidence kinds,
-and one supplier layer with five checks. 19 fixtures judge to 5 pass, 3 fail and 11
-cannot-determine. The reason codes are 14, all of them reachable by a fixture.
+before the numbers: 13 stages are named, each with an obligation and evidence kinds,
+and one supplier layer with 7 checks. 33 fixtures judge to 9 pass, 5 fail and 19
+cannot-determine. The reason codes are 16, all of them reachable by a fixture.
 
 ## What it asks a record to hold
 
@@ -17,6 +17,11 @@ cannot-determine. The reason codes are 14, all of them reachable by a fixture.
 | `labelling-udi` | U1 | the label and the unique device identifier match what was registered | `label-proof`, `udi-record` | MDR Article 27 |
 | `post-market-surveillance` | P1 | events after release are collected, and the plan for collecting them is current | `pms-plan`, `event-log` | MDR Article 83-86 |
 | `change-control` | X1 | a change to the device or its process was assessed before it took effect | `change-request`, `impact-assessment` | ISO 13485 clause 7.3.9 |
+| `vigilance` | G1 | a serious incident was reported within the time the regulator allows | `incident-report`, `trend-report` | MDR Article 87 |
+| `software-update` | O1 | a software change was assessed for its effect on the device before release | `change-impact-analysis`, `regression-report` | IEC 62304 clause 6.2 |
+| `periodic-re-evaluation` | E1 | the clinical evaluation was re-examined against what post-market data showed | `ce-update`, `pms-feed` | MDR Article 61(11) and Annex XIV |
+| `packaging-sterility` | K1 | the sterile barrier was validated for the shelf life that is claimed | `sterility-validation`, `shelf-life-study` | MDR Annex I 11.5 / ISO 11607 |
+| `distribution-traceability` | T1 | each unit can be traced from release to the party that received it | `distribution-record`, `udi-carrier-proof` | MDR Article 25 and Article 27 |
 
 The basis column names where the obligation comes from. Naming a document is not implementing
 it: no regulator's text is reproduced here, and no record judged by this module is a submission.
@@ -24,8 +29,8 @@ it: no regulator's text is reproduced here, and no record judged by this module 
 ## The supplier layer
 
 A supplier record carries the supplier, its tier, qualification evidence with a validity date,
-an audit with a validity date, whether the part is critical, a change notice where it is, and
-a flow-down list when the tier is above one.
+an audit with a validity date, whether the part is critical, a change notice where it is,
+whether a process was outsourced and what was passed down to the tier below.
 
 | check | what it refuses |
 |---|---|
@@ -34,16 +39,18 @@ a flow-down list when the tier is above one.
 | audit | an audit whose validity ended before 2026-12-03 |
 | change notice | a critical component that moved with no notice |
 | flow-down | a tier above one with no list of what was passed down |
+| outsourced process | a process marked outsourced with no process record naming it |
+| flow-down entry | an entry that names neither the supplier below nor a reference |
 
 ## What it does not do
 
 - It does not judge whether an obligation was met in substance. `pass` means the record holds
   the pieces that make the claim decidable; it does not mean the claim is true.
-- Vigilance (incident reporting) is not a stage here. The fixtures carry an unknown-stage
-  record on purpose, so a stage this module has not modelled is refused rather than guessed at.
+- The stage list is a working list, not a regulator's list: a stage this module has not
+  modelled is refused, not guessed at (one fixture carries an unknown stage to show that).
 - One device class (IIa) appears in the fixtures. Other classes ship other obligations.
-- The supplier layer is one tier deep. An ecosystem -- subcontractors of subcontractors,
-  outsourced processes, country of origin -- is not modelled.
+- The supplier layer goes two tiers deep at most. An ecosystem -- subcontractors of
+  subcontractors, country of origin, process validation chain -- is not modelled.
 - No real supplier record, no real device record and no regulator has been involved.
 
 ## How to run it
@@ -53,4 +60,4 @@ python uc30/lifecycle/run_lifecycle.py            # judge the fixtures, print on
 python uc30/lifecycle/run_lifecycle.py --json     # the same, as data
 ```
 
-The receipt line: `lifecycle v1 stages=8 codes=14 records=19 ... result=PASS`.
+The receipt line: `lifecycle v1 stages=13 codes=16 records=33 ... result=PASS`.

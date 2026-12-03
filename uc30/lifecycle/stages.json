@@ -95,10 +95,65 @@
     "impact-assessment"
    ],
    "text_zh": "对器械或工艺的变更，在生效之前评估过"
+  },
+  {
+   "id": "vigilance",
+   "obligation": "G1",
+   "text": "a serious incident was reported within the time the regulator allows",
+   "text_zh": "严重事件在监管允许的时限内上报了",
+   "basis": "MDR Article 87",
+   "evidence": [
+    "incident-report",
+    "trend-report"
+   ]
+  },
+  {
+   "id": "software-update",
+   "obligation": "O1",
+   "text": "a software change was assessed for its effect on the device before release",
+   "text_zh": "软件变更在发布之前，评估过它对器械的影响",
+   "basis": "IEC 62304 clause 6.2",
+   "evidence": [
+    "change-impact-analysis",
+    "regression-report"
+   ]
+  },
+  {
+   "id": "periodic-re-evaluation",
+   "obligation": "E1",
+   "text": "the clinical evaluation was re-examined against what post-market data showed",
+   "text_zh": "临床评价对着上市后数据重新看过",
+   "basis": "MDR Article 61(11) and Annex XIV",
+   "evidence": [
+    "ce-update",
+    "pms-feed"
+   ]
+  },
+  {
+   "id": "packaging-sterility",
+   "obligation": "K1",
+   "text": "the sterile barrier was validated for the shelf life that is claimed",
+   "text_zh": "无菌屏障就所声称的货架期做过验证",
+   "basis": "MDR Annex I 11.5 / ISO 11607",
+   "evidence": [
+    "sterility-validation",
+    "shelf-life-study"
+   ]
+  },
+  {
+   "id": "distribution-traceability",
+   "obligation": "T1",
+   "text": "each unit can be traced from release to the party that received it",
+   "text_zh": "每一台从放行到收货方都能追到",
+   "basis": "MDR Article 25 and Article 27",
+   "evidence": [
+    "distribution-record",
+    "udi-carrier-proof"
+   ]
   }
  ],
  "supplier": {
-  "note": "One layer, not an ecosystem: a supplier record carries who supplied what, at which tier, on what qualification, with which audit, and whether a change was notified.",
+  "note": "One layer, not an ecosystem: a supplier record carries who supplied what, at which tier, on what qualification, with which audit, whether a change was notified, whether a process was outsourced and what was passed down to the tier below.",
   "tiers": [
    1,
    2,
@@ -109,9 +164,11 @@
    "qualification evidence with a validity date",
    "audit not expired at the as_of date",
    "critical component carries a change notice",
-   "a tier above one carries a flow-down list"
+   "a tier above one carries a flow-down list",
+   "an outsourced process carries a process record",
+   "every flow-down entry names the supplier and a reference"
   ],
-  "note_zh": "只有一层，不是生态：供应商记录写明谁供了什么、在第几层、凭什么资质、哪次审核、变更是否通知。"
+  "note_zh": "只有一层，不是生态：供应商记录写明谁供了什么、在第几层、凭什么资质、哪次审核、变更是否通知、哪个过程外包了、向下一层传导了什么。"
  },
  "note_zh": "医疗器械符合性工作流的各个阶段、每个阶段承担的义务、以及该阶段记录必须持有的证据。basis 一栏写的是义务出自哪份文件；写出来源不等于实现它：这里不复刻任何监管正文，被本模块判过的记录也不是任何监管提交物。"
 }
