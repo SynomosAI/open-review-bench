@@ -1,5 +1,5 @@
 {
- "commit": "0e6520a6eedf3857038f3f32f55b523d7a335bdf",
+ "commit": "0354d79a4bbcc1d0e7627a4be7e1f84080cf6131",
  "entries": {
   ".gitattributes": "dbd1727fb3aab475b859aa53339bc1eaa8dce0b4",
   ".github/ISSUE_TEMPLATE/review-invitation.md": "e458f93b245240fd0c7e0ffa3cfef2dc4f574555",
@@ -167,7 +167,7 @@
   "panorama/ignored.json": "bd0ebb7969ee3ddb12ce774f8a2dd40b8d51f934",
   "pins_fetch.py": "a8e8720d97622823d6eeb5f6d6cfd34f096d4571",
   "probe.py": "04223da14145ec17c67d8459ad04028a18c50eba",
-  "publish/inventory.json": "e0b80b8417dcce05dcd0c3f7a2235bc583e02e99",
+  "publish/inventory.json": "c49a4f07f5b55c91d39f075ede0fe799abddd1df",
   "publish/tarball_check.py": "337022665f602f53621e42ec6511d76a89a0aca7",
   "publish_parity.py": "0523eebe0da0e1aeb06ad089a44f3d8e1c314156",
   "receive/identity.py": "aed5fbdc4e7599e1cdcd236505ecaae599edc2de",
@@ -179,7 +179,7 @@
   "records/seats.jsonl": "81ace0159e6e56bfe4dbde5b5a9224d5a5f0eaa3",
   "remote-pins.json": "29c82de340287970debab32526917cd0a7a64e5b",
   "requirements.txt": "b809d3295c1cbf9acbe741fee32ea3eac3b70ef4",
-  "requirements/coverage.json": "bc589da2bbc676927615d27b070248254df7ea82",
+  "requirements/coverage.json": "d3a454e0c9dacbe3dffb7c0a90557f9a2bc5a4f3",
   "requirements/requirements.json": "bb580b9177c59868ebdddc75de1561359bac3403",
   "requirements/requirements.py": "0e889eabe33d527af6bf272fc044670e70ebc6dc",
   "risk/single-points.json": "8ecbfcc6bb3cbe31df8093fe367cacaa5dd761ec",
