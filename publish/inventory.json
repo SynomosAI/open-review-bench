@@ -1,7 +1,7 @@
 {
- "commit": "525dc74474543484cb9b21cdb93c0dd07cd9eeb8",
+ "commit": "41fd9cb3ca1a35a10280e97bd110a5cd4a886538",
  "entries": {
-  ".gitattributes": "efb9125ce556678b4a048a2df144c1eef6d94124",
+  ".gitattributes": "dbd1727fb3aab475b859aa53339bc1eaa8dce0b4",
   ".github/ISSUE_TEMPLATE/review-invitation.md": "e458f93b245240fd0c7e0ffa3cfef2dc4f574555",
   ".github/ISSUE_TEMPLATE/review-request.yml": "7d70cfb280faef5bfa22c2f1ff3c79b91277774e",
   ".github/workflows/selftest.yml": "82dc0c75aa06c67d0f481592d00fc2734e9254f0",
@@ -57,7 +57,7 @@
   "docs/delegation.zh-CN.md": "97f5b7d0e7dc34faa8987a45d22b03240ca12477",
   "docs/evidence-levels.md": "7cddf47e9b0dfde985249c7c739ac5dae67e0940",
   "docs/evidence-levels.zh-CN.md": "9835a6728d73f11daf7aca520332692ba7edf41f",
-  "docs/external-anchor.md": "b1dc4cdf94c7b58f1dc54539427ea181a997f213",
+  "docs/external-anchor.md": "9f2dc3e532c6040251a3856e9605062ae9415324",
   "docs/filing-a-worksheet.md": "3d2c88084274525c926a87379a05885733497339",
   "docs/filing-a-worksheet.zh-CN.md": "02ead49392b6e32ba65551fc4f667ffbf9ddf717",
   "docs/finance-trial.md": "3755f41bc4169797119147bd9f82d4747afc5c93",
@@ -165,7 +165,7 @@
   "panorama/ignored.json": "bd0ebb7969ee3ddb12ce774f8a2dd40b8d51f934",
   "pins_fetch.py": "a8e8720d97622823d6eeb5f6d6cfd34f096d4571",
   "probe.py": "04223da14145ec17c67d8459ad04028a18c50eba",
-  "publish/inventory.json": "6cfa09fbbe61a75b2d2665f57b069ab28b2518be",
+  "publish/inventory.json": "97b15932c161ce308751b6b24e24bcf41def536f",
   "publish/tarball_check.py": "337022665f602f53621e42ec6511d76a89a0aca7",
   "publish_parity.py": "0523eebe0da0e1aeb06ad089a44f3d8e1c314156",
   "receive/identity.py": "aed5fbdc4e7599e1cdcd236505ecaae599edc2de",
