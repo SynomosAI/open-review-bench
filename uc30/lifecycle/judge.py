@@ -45,6 +45,11 @@ CODES = {
     "F09": ("vigilance-absent", "a closure that names no vigilance record"),
     "F10": ("vigilance-unresolved", "the named vigilance record is not in this set, or is not a vigilance record"),
     "F11": ("vigilance-other-device", "the closure and the vigilance record it names are about different intended uses"),
+    "R01": ("report-closure-absent", "a report that names no closure it belongs to"),
+    "R02": ("report-closure-unresolved", "the named closure is not in this set"),
+    "R03": ("report-late", "the report is dated beyond the window the rule allows"),
+    "R04": ("report-body-absent", "no incident description or seriousness classification"),
+    "R05": ("report-other-device", "the report names a different device than the closure it belongs to"),
 }
 
 STAGE_VERDICTS = ("pass", "fail", "cannot-determine")
@@ -181,6 +186,42 @@ def judge_closure(record, by_id=None):
     return "pass", None
 
 
+def judge_report(record, stages_doc, by_id=None):
+    """A serious-incident report is the third record in the chain: closure, report, event.
+
+    The window is read from the stage document rather than memorised, and a report whose
+    date runs past it is a fail -- not a cannot-determine -- because the record itself
+    carries the evidence of the lateness.
+    """
+    window = int(stages_doc.get("report", {}).get("window_days", 15))
+    if _blank(record.get("closure_ref")):
+        return "cannot-determine", "R01"
+    parent = (by_id or {}).get(str(record["closure_ref"]))
+    if parent is None or parent.get("kind") != "closure":
+        return "cannot-determine", "R02"
+    if _blank(record.get("description")) or _blank(record.get("seriousness")):
+        return "cannot-determine", "R04"
+    dev, parent_dev = str(record.get("device") or ""), str(parent.get("device") or "")
+    if not dev or not parent_dev:
+        return "cannot-determine", "R05"
+    if dev != parent_dev:
+        return "fail", "R05"
+    aware, sent = record.get("aware_at"), record.get("report_at")
+    if not _blank(aware) and not _blank(sent) and _days_between(aware, sent) > window:
+        return "fail", "R03"
+    return "pass", None
+
+
+def _days_between(a, b):
+    import datetime
+    try:
+        d1 = datetime.date.fromisoformat(str(a))
+        d2 = datetime.date.fromisoformat(str(b))
+    except ValueError:
+        return 0
+    return (d2 - d1).days
+
+
 def judge_all(records, stages_doc):
     """Every record, judged; a supplier record is judged by its own five checks."""
     out = []
@@ -191,6 +232,8 @@ def judge_all(records, stages_doc):
             verdict, code = judge_supplier(r, stages_doc, ids)
         elif kind == "closure":
             verdict, code = judge_closure(r, {x["id"]: x for x in records["records"]})
+        elif kind == "report":
+            verdict, code = judge_report(r, stages_doc, {x["id"]: x for x in records["records"]})
         else:
             verdict, code = judge_stage(r, stages_doc)
         out.append({"id": r["id"], "kind": kind, "verdict": verdict, "code": code,

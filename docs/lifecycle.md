@@ -2,8 +2,8 @@
 
 This is the first increment towards a lifecycle, and the page is written to be read
 before the numbers: 13 stages are named, each with an obligation and evidence kinds,
-and three supplier tiers with 10 checks. 78 fixtures judge to 25 pass, 13 fail and 40
-cannot-determine. The reason codes are 32, all of them reachable by a fixture.
+and three supplier tiers with 10 checks. 85 fixtures judge to 27 pass, 15 fail and 43
+cannot-determine. The reason codes are 37, all of them reachable by a fixture.
 
 ## What the class adds
 
@@ -83,6 +83,9 @@ The record must also name the vigilance record that opened it: `F09` when it nam
 closure and the vigilance record are about different intended uses. That is a resolution
 inside one set, like the supplier chain, not a link across sets.
 
+## Reporting a serious incident
+
+The third record in the chain is the report to the competent authority. It must name theclosure it belongs to (`R01`, `R02`), carry a description and a seriousness classification(`R04`), name the same device as that closure (`R05`), and arrive inside the window the stagedocument states — fifteen days for a serious incident here (`R03`). The window is read fromthe document, not remembered in code; the shorter death and threat windows are not modelled.
 ## What it does not do
 
 - It does not judge whether an obligation was met in substance. `pass` means the record holds
@@ -105,4 +108,4 @@ python uc30/lifecycle/run_lifecycle.py            # judge the fixtures, print on
 python uc30/lifecycle/run_lifecycle.py --json     # the same, as data
 ```
 
-The receipt line: `lifecycle v1 stages=13 codes=32 records=78 ... result=PASS`.
+The receipt line: `lifecycle v1 stages=13 codes=37 records=85 ... result=PASS`.

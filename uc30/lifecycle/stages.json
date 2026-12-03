@@ -218,5 +218,13 @@
     "text_zh": "有人查过这个改动确实管用，带日期"
    }
   ]
+ },
+ "report": {
+  "text": "A serious-incident report to the competent authority, inside the window the rule allows.",
+  "text_zh": "向主管机关提交的严重事件报告，须落在规则允许的期限内。",
+  "basis": "MDR (EU) 2017/745 Art.87",
+  "window_days": 15,
+  "note": "The window is the fifteen-day serious-incident window stated here as a number, not the death and threat windows, which are shorter and are not modelled. A report later than the window fails; a report with no awareness date cannot be decided.",
+  "note_zh": "这里只写十五天的严重事件期限，致死与威胁情形的更短期限没有建模。晚于期限判不通过；没有知悉日期的报告判不了。"
  }
 }

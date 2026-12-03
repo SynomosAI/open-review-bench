@@ -2203,6 +2203,126 @@
     "verdict": "pass",
     "code": null
    }
+  },
+  {
+   "id": "F16-closure-for-report",
+   "kind": "closure",
+   "capa_ref": "capa/2026-074",
+   "intended_use": "triage support for a radiology reading queue",
+   "device": "radio-triage-v2",
+   "steps": {
+    "containment": {
+     "ref": "capa/2026-06-01",
+     "at": "2026-06-01",
+     "by": "a"
+    },
+    "root-cause": {
+     "ref": "capa/2026-06-04",
+     "at": "2026-06-04",
+     "by": "a"
+    },
+    "action": {
+     "ref": "capa/2026-06-10",
+     "at": "2026-06-10",
+     "by": "b"
+    },
+    "effectiveness": {
+     "ref": "capa/2026-07-15",
+     "at": "2026-07-15",
+     "by": "c"
+    }
+   },
+   "closed_at": "2026-07-20",
+   "status": "closed",
+   "vigilance_ref": "C17-iii-vigilance",
+   "expect": {
+    "verdict": "pass",
+    "code": null
+   }
+  },
+  {
+   "id": "R1-report-pass",
+   "kind": "report",
+   "closure_ref": "F16-closure-for-report",
+   "device": "radio-triage-v2",
+   "aware_at": "2026-07-20",
+   "report_at": "2026-07-28",
+   "description": "mis-ordered study on a paediatric patient",
+   "seriousness": "serious",
+   "expect": {
+    "verdict": "pass",
+    "code": null
+   }
+  },
+  {
+   "id": "R2-no-closure-ref",
+   "kind": "report",
+   "closure_ref": "",
+   "device": "radio-triage-v2",
+   "aware_at": "2026-07-20",
+   "report_at": "2026-07-28",
+   "description": "mis-ordered study",
+   "seriousness": "serious",
+   "expect": {
+    "verdict": "cannot-determine",
+    "code": "R01"
+   }
+  },
+  {
+   "id": "R3-ghost-closure",
+   "kind": "report",
+   "closure_ref": "F99-ghost",
+   "device": "radio-triage-v2",
+   "aware_at": "2026-07-20",
+   "report_at": "2026-07-28",
+   "description": "mis-ordered study",
+   "seriousness": "serious",
+   "expect": {
+    "verdict": "cannot-determine",
+    "code": "R02"
+   }
+  },
+  {
+   "id": "R4-late",
+   "kind": "report",
+   "closure_ref": "F16-closure-for-report",
+   "device": "radio-triage-v2",
+   "aware_at": "2026-07-20",
+   "report_at": "2026-09-10",
+   "description": "mis-ordered study",
+   "seriousness": "serious",
+   "expect": {
+    "verdict": "fail",
+    "code": "R03"
+   }
+  },
+  {
+   "id": "R5-no-body",
+   "kind": "report",
+   "closure_ref": "F16-closure-for-report",
+   "device": "radio-triage-v2",
+   "aware_at": "2026-07-20",
+   "report_at": "2026-07-28",
+   "description": "",
+   "seriousness": "",
+   "expect": {
+    "verdict": "cannot-determine",
+    "code": "R04"
+   }
+  },
+  {
+   "id": "R6-other-device",
+   "kind": "report",
+   "closure_ref": "F16-closure-for-report",
+   "device": "path-triage-v1",
+   "aware_at": "2026-07-20",
+   "report_at": "2026-07-28",
+   "description": "mis-ordered study",
+   "seriousness": "serious",
+   "expect": {
+    "verdict": "fail",
+    "code": "R05"
+   }
   }
  ]
 }

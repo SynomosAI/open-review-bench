@@ -111,6 +111,14 @@ def render(stages_doc, verdicts):
         "closure and the vigilance record are about different intended uses. That is a resolution",
         "inside one set, like the supplier chain, not a link across sets.",
         "",
+        "## Reporting a serious incident",
+        "",
+        "The third record in the chain is the report to the competent authority. It must name the"
+        "closure it belongs to (`R01`, `R02`), carry a description and a seriousness classification"
+        "(`R04`), name the same device as that closure (`R05`), and arrive inside the window the stage"
+        "document states — fifteen days for a serious incident here (`R03`). The window is read from"
+        "the document, not remembered in code; the shorter death and threat windows are not modelled."
+        "",
         "## What it does not do",
         "",
         "- It does not judge whether an obligation was met in substance. `pass` means the record holds",
@@ -207,13 +215,19 @@ def render(stages_doc, verdicts):
         "记录还须点名打开它的那条警戒记录：没点名是 `F09`，点名但解析不到本记录集里的警戒记录是 `F10`，"
         "两边讲的是不同预期用途是 `F11`。和供应商链条一样，这是同一记录集内的解析，不是跨集连接。",
         "",
+        "## 严重事件报告",
+        "",
+        "链条上第三件记录是报给主管机关的报告：须点名它所属的闭环（`R01`、`R02`）、带事件描述与"
+        "严重性分类（`R04`）、器械与该闭环一致（`R05`）、并在阶段文件写明的期限内到达——"
+        "这里写的是严重事件的十五天（`R03`）。期限从文件里读，不硬记在代码里；更短的致死与威胁期限没有建模。",
+        "",
         "## 它不做什么",
         "",
         "- 不判断义务在实质上是否被满足。`pass` 只表示记录持有让主张可判的部件，不表示主张为真。",
         "- 阶段表是工作清单，不是监管清单：未建模的阶段被拒，不被猜（夹具里就有一条未知阶段的记录）。",
         "- 夹具里出现四个器械类别；这张类别映射是工作清单，不是 Annex VIII 的转写，集外的类别被拒（`L11`）。",
         "- 供应商到三层，但只在一个记录集内解析：跨记录集的供应商的供应商、原产国、过程验证链，都没有建模。",
-        "- 闭环只按编号连到同一记录集里的警戒记录，不追那条记录自己的证据，也不建模召回。",
+        "- 闭环与报告都只按编号相连，且在同一记录集内：不追被指向记录自身的证据，不建模召回。",
         "- 没有真实供应商记录、没有真实器械记录、也没有任何监管方参与。",
         "",
         "## 怎么跑",
@@ -251,6 +265,7 @@ def main(argv):
         ("records", len(verdicts)),
         ("supplier", sum(1 for v in verdicts if v["kind"] == "supplier")),
         ("closures", sum(1 for v in verdicts if v["kind"] == "closure")),
+        ("reports", sum(1 for v in verdicts if v["kind"] == "report")),
         ("pass", counts["pass"]),
         ("fail", counts["fail"]),
         ("ne", counts["cannot-determine"]),
