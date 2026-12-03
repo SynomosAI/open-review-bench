@@ -11,3 +11,8 @@
 
 # OpenTimestamps proofs are serialised binary: a normalised copy will not verify.
 *.ots -text
+
+# A stamped file is covered byte for byte. A checkout that rewrites its line
+# endings produces a file the proof no longer matches, so these are stored and
+# written verbatim.
+uc30/uc30_anchor_*.txt -text
