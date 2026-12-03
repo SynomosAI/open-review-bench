@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04T04:55:48+0800",
+ "at": "2026-12-04T05:05:33+0800",
  "stations": [
   {
    "station": "environment",
@@ -143,17 +143,17 @@
   {
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "lifecycle v1 stages=13 classes=4 codes=38 records=96 supplier=22 closures=16 reports=17 quotes=3/ok stage_quotes=12/13 p",
+   "detail": "lifecycle v1 stages=13 classes=4 codes=40 records=102 supplier=22 closures=19 reports=20 quotes=3/ok stage_quotes=12/13 ",
    "extra": {}
   },
   {
    "station": "lifecycle field mutation",
    "ok": true,
-   "detail": "mutation v1 blanks=643 moved=421 silent=2 silent_keys=status,supplier / reverse v1 undetermined=44 filled_blanks=12 move",
+   "detail": "mutation v1 blanks=678 moved=455 silent=2 silent_keys=status,supplier / reverse v1 undetermined=45 filled_blanks=12 move",
    "extra": {
-    "mutation": "mutation v1 blanks=643 moved=421 silent=2 silent_keys=status,supplier",
-    "reverse": "reverse v1 undetermined=44 filled_blanks=12 moved=9 stayed=35 stayed_ids=L4-clin,L6-udi,L8-change,L9-unknown-stage,S2-no-tier,S3-no-qual,S5-critical-no-notice,S6-tier2-no-flowdown,L17-re-eval,L18-trace,L19-vigilance-undated,L20-sw-unpinned,S8-tier3-no-chain,S9-outsourced-no-process,S10-flowdown-incomplete,C2-iib-no-rationale,C3-iib-unknown-class,C5-iii-no-opinion,C8-ivd-no-analytical,C9-ivd-undated,S12-t3-chain-absent,S13-t3-chain-unknown,S14-t3-chain-self,S15-t3-outsource-no-verification,S18-t3-critical-no-notice,S19-t3-no-qual,S21-t3-chain-no-ref,F3-no-containment,F4-no-root-cause,F5-no-action,F6-no-effectiveness,F12-ghost-vigilance,F13-wrong-record-type,R3-ghost-closure,R11-class-without-window",
-    "vacuity": "vacuity v1 records=96 differs_from_always_pass=64 differs_from_always_fail=76 by_kind=closure=12/16,report=11/17,stage=25/41,supplier=16/22"
+    "mutation": "mutation v1 blanks=678 moved=455 silent=2 silent_keys=status,supplier",
+    "reverse": "reverse v1 undetermined=45 filled_blanks=12 moved=9 stayed=36 stayed_ids=L4-clin,L6-udi,L8-change,L9-unknown-stage,S2-no-tier,S3-no-qual,S5-critical-no-notice,S6-tier2-no-flowdown,L17-re-eval,L18-trace,L19-vigilance-undated,L20-sw-unpinned,S8-tier3-no-chain,S9-outsourced-no-process,S10-flowdown-incomplete,C2-iib-no-rationale,C3-iib-unknown-class,C5-iii-no-opinion,C8-ivd-no-analytical,C9-ivd-undated,S12-t3-chain-absent,S13-t3-chain-unknown,S14-t3-chain-self,S15-t3-outsource-no-verification,S18-t3-critical-no-notice,S19-t3-no-qual,S21-t3-chain-no-ref,F3-no-containment,F4-no-root-cause,F5-no-action,F6-no-effectiveness,F12-ghost-vigilance,F13-wrong-record-type,R3-ghost-closure,R11-class-without-window,R07-report-date-missing",
+    "vacuity": "vacuity v1 records=102 differs_from_always_pass=70 differs_from_always_fail=77 by_kind=closure=15/19,report=14/20,stage=25/41,supplier=16/22"
    }
   },
   {

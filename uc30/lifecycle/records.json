@@ -1,2470 +1,2616 @@
 {
- "note": "Synthetic fixtures. No patient data, no real supplier, no submission to any regulator. Each record carries the verdict this repository says it should get, and the self-test refuses to pass if a verdict moves.",
- "records": [
-  {
-   "id": "L1-design",
-   "stage": "design-input",
-   "device_class": "IIa",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "D1",
-   "evidence": [
-    {
-     "kind": "intended-use-statement",
-     "ref": "doc/iu-1",
-     "at": "2026-09-01"
-    },
-    {
-     "kind": "design-input-list",
-     "ref": "doc/di-1",
-     "at": "2026-09-04"
-    }
-   ],
-   "rule_version": "iso-13485-2016",
-   "owner": "seat-a",
-   "approver": "human-1",
-   "expect": {
-    "verdict": "pass",
-    "code": null
-   }
-  },
-  {
-   "id": "L2-risk",
-   "stage": "risk-management",
-   "device_class": "IIa",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "R1",
-   "evidence": [
-    {
-     "kind": "hazard-log",
-     "ref": "doc/hz-7",
-     "at": "2026-09-10"
-    },
-    {
-     "kind": "risk-control-record",
-     "ref": "doc/rc-7",
-     "at": "2026-09-12"
-    }
-   ],
-   "rule_version": "iso-14971-2019",
-   "owner": "seat-a",
-   "approver": "human-1",
-   "expect": {
-    "verdict": "pass",
-    "code": null
-   }
-  },
-  {
-   "id": "L3-vv",
-   "stage": "verification-validation",
-   "device_class": "IIa",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "V1",
-   "evidence": [
-    {
-     "kind": "verification-report",
-     "ref": "doc/vr-2",
-     "at": "2026-09-20"
-    },
-    {
-     "kind": "validation-report",
-     "ref": "doc/va-2",
-     "at": "2026-09-22"
-    }
-   ],
-   "rule_version": "iec-62304-2006-a1",
-   "owner": "seat-b",
-   "approver": "human-1",
-   "expect": {
-    "verdict": "pass",
-    "code": null
-   }
-  },
-  {
-   "id": "L4-clin",
-   "stage": "clinical-evaluation",
-   "device_class": "IIa",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "C1",
-   "evidence": [],
-   "rule_version": "mdr-2017-745-r1",
-   "owner": "seat-b",
-   "approver": "human-2",
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "L05"
-   }
-  },
-  {
-   "id": "L5-mfg",
-   "stage": "manufacturing-transfer",
-   "device_class": "IIa",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "M1",
-   "evidence": [
-    {
-     "kind": "process-specification",
-     "ref": "doc/ps-1",
-     "at": "2026-10-01"
-    },
-    {
-     "kind": "transfer-record",
-     "ref": "doc/tx-1",
-     "at": "2026-10-05"
-    }
-   ],
-   "rule_version": "iso-13485-2016",
-   "owner": "seat-c",
-   "approver": "human-2",
-   "expect": {
-    "verdict": "pass",
-    "code": null
-   }
-  },
-  {
-   "id": "L6-udi",
-   "stage": "labelling-udi",
-   "device_class": "IIa",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "U1",
-   "evidence": [
-    {
-     "kind": "label-proof",
-     "ref": "doc/lb-1",
-     "at": ""
-    },
-    {
-     "kind": "udi-record",
-     "ref": "doc/udi-1",
-     "at": "2026-10-10"
-    }
-   ],
-   "rule_version": "mdr-2017-745-r1",
-   "owner": "seat-c",
-   "approver": "human-2",
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "L06"
-   }
-  },
-  {
-   "id": "L7-pms",
-   "stage": "post-market-surveillance",
-   "device_class": "IIa",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "C1",
-   "evidence": [
-    {
-     "kind": "pms-plan",
-     "ref": "doc/pp-1",
-     "at": "2026-11-01"
-    },
-    {
-     "kind": "event-log",
-     "ref": "doc/ev-1",
-     "at": "2026-11-02"
-    }
-   ],
-   "rule_version": "mdr-2017-745-r1",
-   "owner": "seat-c",
-   "approver": "human-2",
-   "expect": {
-    "verdict": "fail",
-    "code": "L04"
-   }
-  },
-  {
-   "id": "L8-change",
-   "stage": "change-control",
-   "device_class": "IIa",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "X1",
-   "evidence": [
-    {
-     "kind": "change-request",
-     "ref": "doc/cr-3",
-     "at": "2026-11-10"
-    },
-    {
-     "kind": "impact-assessment",
-     "ref": "doc/ia-3",
-     "at": "2026-11-11"
-    }
-   ],
-   "rule_version": "mdr-2017-745-v2",
-   "owner": "seat-a",
-   "approver": "human-1",
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "L07"
-   }
-  },
-  {
-   "id": "L9-unknown-stage",
-   "stage": "post-market-vigilance",
-   "device_class": "IIa",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "P1",
-   "evidence": [
-    {
-     "kind": "pms-plan",
-     "ref": "doc/pp-1",
-     "at": "2026-11-01"
-    }
-   ],
-   "rule_version": "mdr-2017-745-r1",
-   "owner": "seat-d",
-   "approver": "human-3",
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "L01"
-   }
-  },
-  {
-   "id": "L10-no-class",
-   "stage": "design-input",
-   "device_class": "",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "D1",
-   "evidence": [
-    {
-     "kind": "design-input-list",
-     "ref": "doc/di-2",
-     "at": "2026-09-05"
-    }
-   ],
-   "rule_version": "iso-13485-2016",
-   "owner": "seat-d",
-   "approver": "human-3",
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "L02"
-   }
-  },
-  {
-   "id": "L11-no-use",
-   "stage": "design-input",
-   "device_class": "IIa",
-   "intended_use": "",
-   "obligation": "D1",
-   "evidence": [
-    {
-     "kind": "design-input-list",
-     "ref": "doc/di-3",
-     "at": "2026-09-06"
-    }
-   ],
-   "rule_version": "iso-13485-2016",
-   "owner": "seat-d",
-   "approver": "human-3",
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "L03"
-   }
-  },
-  {
-   "id": "L12-self-approval",
-   "stage": "risk-management",
-   "device_class": "IIa",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "R1",
-   "evidence": [
-    {
-     "kind": "hazard-log",
-     "ref": "doc/hz-9",
-     "at": "2026-09-11"
-    }
-   ],
-   "rule_version": "iso-14971-2019",
-   "owner": "seat-e",
-   "approver": "seat-e",
-   "expect": {
-    "verdict": "fail",
-    "code": "L09"
-   }
-  },
-  {
-   "id": "L13-no-approver",
-   "stage": "verification-validation",
-   "device_class": "IIa",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "V1",
-   "evidence": [
-    {
-     "kind": "verification-report",
-     "ref": "doc/vr-4",
-     "at": "2026-09-25"
-    }
-   ],
-   "rule_version": "iec-62304-2006-a1",
-   "owner": "seat-e",
-   "approver": "",
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "L08"
-   }
-  },
-  {
-   "id": "S1-qualified",
-   "kind": "supplier",
-   "supplier": "components-ltd",
-   "tier": 1,
-   "qualification": [
-    {
-     "kind": "iso-13485-certificate",
-     "ref": "cert/13485-1",
-     "valid_to": "2027-06-30"
-    }
-   ],
-   "audit": {
-    "ref": "audit/2026-05",
-    "valid_to": "2027-05-31"
-   },
-   "critical_component": true,
-   "change_notice": {
-    "ref": "cn/2026-08",
-    "at": "2026-08-14"
-   },
-   "flow_down": [],
-   "expect": {
-    "verdict": "pass",
-    "code": null
-   }
-  },
-  {
-   "id": "S2-no-tier",
-   "kind": "supplier",
-   "supplier": "boards-inc",
-   "tier": null,
-   "qualification": [
-    {
-     "kind": "iso-13485-certificate",
-     "ref": "cert/13485-2",
-     "valid_to": "2027-01-31"
-    }
-   ],
-   "audit": {
-    "ref": "audit/2026-02",
-    "valid_to": "2027-02-28"
-   },
-   "critical_component": false,
-   "change_notice": {},
-   "flow_down": [],
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "S01"
-   }
-  },
-  {
-   "id": "S3-no-qual",
-   "kind": "supplier",
-   "supplier": "coatings-gmbh",
-   "tier": 1,
-   "qualification": [],
-   "audit": {
-    "ref": "audit/2026-03",
-    "valid_to": "2027-03-31"
-   },
-   "critical_component": false,
-   "change_notice": {},
-   "flow_down": [],
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "S02"
-   }
-  },
-  {
-   "id": "S4-audit-expired",
-   "kind": "supplier",
-   "supplier": "sterilisation-ab",
-   "tier": 1,
-   "qualification": [
-    {
-     "kind": "iso-13485-certificate",
-     "ref": "cert/13485-3",
-     "valid_to": "2026-11-30"
-    }
-   ],
-   "audit": {
-    "ref": "audit/2025-11",
-    "valid_to": "2026-11-15"
-   },
-   "critical_component": false,
-   "change_notice": {},
-   "flow_down": [],
-   "expect": {
-    "verdict": "fail",
-    "code": "S03"
-   }
-  },
-  {
-   "id": "S5-critical-no-notice",
-   "kind": "supplier",
-   "supplier": "optics-oy",
-   "tier": 1,
-   "qualification": [
-    {
-     "kind": "iso-13485-certificate",
-     "ref": "cert/13485-4",
-     "valid_to": "2027-08-31"
-    }
-   ],
-   "audit": {
-    "ref": "audit/2026-06",
-    "valid_to": "2027-06-30"
-   },
-   "critical_component": true,
-   "change_notice": {},
-   "flow_down": [],
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "S04"
-   }
-  },
-  {
-   "id": "S6-tier2-no-flowdown",
-   "kind": "supplier",
-   "supplier": "assemblies-pt",
-   "tier": 2,
-   "qualification": [
-    {
-     "kind": "iso-13485-certificate",
-     "ref": "cert/13485-5",
-     "valid_to": "2027-04-30"
-    }
-   ],
-   "audit": {
-    "ref": "audit/2026-04",
-    "valid_to": "2027-04-30"
-   },
-   "critical_component": false,
-   "change_notice": {},
-   "flow_down": [],
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "S05"
-   }
-  },
-  {
-   "id": "L14-vigilance",
-   "stage": "vigilance",
-   "device_class": "IIa",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "G1",
-   "evidence": [
-    {
-     "kind": "incident-report",
-     "ref": "doc/ir-1",
-     "at": "2026-11-20"
-    },
-    {
-     "kind": "trend-report",
-     "ref": "doc/tr-1",
-     "at": "2026-11-21"
-    }
-   ],
-   "rule_version": "mdr-2017-745-r1",
-   "owner": "seat-a",
-   "approver": "human-1",
-   "expect": {
-    "verdict": "pass",
-    "code": null
-   }
-  },
-  {
-   "id": "L15-sw-update",
-   "stage": "software-update",
-   "device_class": "IIa",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "O1",
-   "evidence": [
-    {
-     "kind": "change-impact-analysis",
-     "ref": "doc/cia-2",
-     "at": "2026-11-22"
-    },
-    {
-     "kind": "regression-report",
-     "ref": "doc/rr-2",
-     "at": "2026-11-23"
-    }
-   ],
-   "rule_version": "iec-62304-2006-a1",
-   "owner": "seat-b",
-   "approver": "human-1",
-   "expect": {
-    "verdict": "pass",
-    "code": null
-   }
-  },
-  {
-   "id": "L16-packaging",
-   "stage": "packaging-sterility",
-   "device_class": "IIa",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "K1",
-   "evidence": [
-    {
-     "kind": "sterility-validation",
-     "ref": "doc/sv-1",
-     "at": "2026-10-20"
-    },
-    {
-     "kind": "shelf-life-study",
-     "ref": "doc/sl-1",
-     "at": "2026-10-21"
-    }
-   ],
-   "rule_version": "iso-13485-2016",
-   "owner": "seat-c",
-   "approver": "human-2",
-   "expect": {
-    "verdict": "pass",
-    "code": null
-   }
-  },
-  {
-   "id": "L17-re-eval",
-   "stage": "periodic-re-evaluation",
-   "device_class": "IIa",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "E1",
-   "evidence": [],
-   "rule_version": "mdr-2017-745-r1",
-   "owner": "seat-b",
-   "approver": "human-2",
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "L05"
-   }
-  },
-  {
-   "id": "L18-trace",
-   "stage": "distribution-traceability",
-   "device_class": "IIa",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "T1",
-   "evidence": [],
-   "rule_version": "mdr-2017-745-r1",
-   "owner": "seat-c",
-   "approver": "human-3",
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "L05"
-   }
-  },
-  {
-   "id": "L19-vigilance-undated",
-   "stage": "vigilance",
-   "device_class": "IIa",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "G1",
-   "evidence": [
-    {
-     "kind": "incident-report",
-     "ref": "doc/ir-2",
-     "at": ""
-    },
-    {
-     "kind": "trend-report",
-     "ref": "doc/tr-2",
-     "at": "2026-11-25"
-    }
-   ],
-   "rule_version": "mdr-2017-745-r1",
-   "owner": "seat-d",
-   "approver": "human-3",
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "L06"
-   }
-  },
-  {
-   "id": "L20-sw-unpinned",
-   "stage": "software-update",
-   "device_class": "IIa",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "O1",
-   "evidence": [
-    {
-     "kind": "regression-report",
-     "ref": "doc/rr-3",
-     "at": "2026-11-26"
-    }
-   ],
-   "rule_version": "iec-62304-2015",
-   "owner": "seat-d",
-   "approver": "human-3",
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "L07"
-   }
-  },
-  {
-   "id": "L21-trace-wrong-obligation",
-   "stage": "distribution-traceability",
-   "device_class": "IIa",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "G1",
-   "evidence": [
-    {
-     "kind": "distribution-record",
-     "ref": "doc/dr-1",
-     "at": "2026-11-27"
-    }
-   ],
-   "rule_version": "mdr-2017-745-r1",
-   "owner": "seat-e",
-   "approver": "human-1",
-   "expect": {
-    "verdict": "fail",
-    "code": "L04"
-   }
-  },
-  {
-   "id": "L22-re-eval-self-approval",
-   "stage": "periodic-re-evaluation",
-   "device_class": "IIa",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "E1",
-   "evidence": [
-    {
-     "kind": "ce-update",
-     "ref": "doc/ce-2",
-     "at": "2026-11-28"
-    },
-    {
-     "kind": "pms-feed",
-     "ref": "doc/pf-2",
-     "at": "2026-11-29"
-    }
-   ],
-   "rule_version": "mdr-2017-745-r1",
-   "owner": "seat-e",
-   "approver": "seat-e",
-   "expect": {
-    "verdict": "fail",
-    "code": "L09"
-   }
-  },
-  {
-   "id": "L23-packaging-no-approver",
-   "stage": "packaging-sterility",
-   "device_class": "IIa",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "K1",
-   "evidence": [
-    {
-     "kind": "sterility-validation",
-     "ref": "doc/sv-2",
-     "at": "2026-10-22"
-    }
-   ],
-   "rule_version": "iso-13485-2016",
-   "owner": "seat-a",
-   "approver": "",
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "L08"
-   }
-  },
-  {
-   "id": "S7-tier2-flowdown",
-   "kind": "supplier",
-   "supplier": "assemblies-pt",
-   "tier": 2,
-   "qualification": [
-    {
-     "kind": "iso-13485-certificate",
-     "ref": "cert/13485-6",
-     "valid_to": "2027-04-30"
-    }
-   ],
-   "audit": {
-    "ref": "audit/2026-04",
-    "valid_to": "2027-04-30"
-   },
-   "critical_component": false,
-   "change_notice": {},
-   "flow_down": [
-    {
-     "supplier": "boards-inc",
-     "ref": "fd/2026-01"
-    },
-    {
-     "supplier": "coatings-gmbh",
-     "ref": "fd/2026-02"
-    }
-   ],
-   "expect": {
-    "verdict": "pass",
-    "code": null
-   }
-  },
-  {
-   "id": "S8-tier3-no-chain",
-   "kind": "supplier",
-   "supplier": "sub-optics-oy",
-   "tier": 3,
-   "qualification": [
-    {
-     "kind": "iso-13485-certificate",
-     "ref": "cert/13485-7",
-     "valid_to": "2027-09-30"
-    }
-   ],
-   "audit": {
-    "ref": "audit/2026-07",
-    "valid_to": "2027-07-31"
-   },
-   "critical_component": false,
-   "change_notice": {},
-   "flow_down": [],
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "S08"
-   }
-  },
-  {
-   "id": "S9-outsourced-no-process",
-   "kind": "supplier",
-   "supplier": "sterilisation-ab",
-   "tier": 1,
-   "qualification": [
-    {
-     "kind": "iso-13485-certificate",
-     "ref": "cert/13485-8",
-     "valid_to": "2027-02-28"
-    }
-   ],
-   "audit": {
-    "ref": "audit/2026-02",
-    "valid_to": "2027-02-28"
-   },
-   "critical_component": true,
-   "change_notice": {
-    "ref": "cn/2026-09",
-    "at": "2026-09-01"
-   },
-   "outsource_process": true,
-   "flow_down": [],
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "S06"
-   }
-  },
-  {
-   "id": "S10-flowdown-incomplete",
-   "kind": "supplier",
-   "supplier": "assemblies-pt",
-   "tier": 2,
-   "qualification": [
-    {
-     "kind": "iso-13485-certificate",
-     "ref": "cert/13485-9",
-     "valid_to": "2027-05-31"
-    }
-   ],
-   "audit": {
-    "ref": "audit/2026-05",
-    "valid_to": "2027-05-31"
-   },
-   "critical_component": false,
-   "change_notice": {},
-   "flow_down": [
-    {
-     "supplier": "",
-     "ref": ""
-    }
-   ],
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "S07"
-   }
-  },
-  {
-   "id": "C1-iib-pass",
-   "stage": "risk-management",
-   "device_class": "IIb",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "R1",
-   "evidence": [
-    {
-     "kind": "hazard-log",
-     "ref": "doc/c1iib-0",
-     "at": "2026-11-10"
-    },
-    {
-     "kind": "risk-control-record",
-     "ref": "doc/c1iib-1",
-     "at": "2026-11-11"
-    },
-    {
-     "kind": "classification-rationale",
-     "ref": "doc/c1iib-2",
-     "at": "2026-11-12"
-    }
-   ],
-   "rule_version": "mdr-2017-745-r1",
-   "owner": "seat-a",
-   "approver": "human-1",
-   "expect": {
-    "verdict": "pass",
-    "code": null
-   }
-  },
-  {
-   "id": "C2-iib-no-rationale",
-   "stage": "risk-management",
-   "device_class": "IIb",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "R1",
-   "evidence": [
-    {
-     "kind": "hazard-log",
-     "ref": "doc/c2iib-0",
-     "at": "2026-11-10"
-    },
-    {
-     "kind": "risk-control-record",
-     "ref": "doc/c2iib-1",
-     "at": "2026-11-11"
-    }
-   ],
-   "rule_version": "mdr-2017-745-r1",
-   "owner": "seat-a",
-   "approver": "human-1",
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "L10"
-   }
-  },
-  {
-   "id": "C3-iib-unknown-class",
-   "stage": "risk-management",
-   "device_class": "IIc",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "R1",
-   "evidence": [
-    {
-     "kind": "hazard-log",
-     "ref": "doc/c3iib-0",
-     "at": "2026-11-10"
-    },
-    {
-     "kind": "risk-control-record",
-     "ref": "doc/c3iib-1",
-     "at": "2026-11-11"
-    },
-    {
-     "kind": "classification-rationale",
-     "ref": "doc/c3iib-2",
-     "at": "2026-11-12"
-    }
-   ],
-   "rule_version": "mdr-2017-745-r1",
-   "owner": "seat-b",
-   "approver": "human-1",
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "L11"
-   }
-  },
-  {
-   "id": "C4-iii-pass",
-   "stage": "clinical-evaluation",
-   "device_class": "III",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "C1",
-   "evidence": [
-    {
-     "kind": "clinical-evaluation-report",
-     "ref": "doc/c4iii-0",
-     "at": "2026-11-10"
-    },
-    {
-     "kind": "literature-review",
-     "ref": "doc/c4iii-1",
-     "at": "2026-11-11"
-    },
-    {
-     "kind": "classification-rationale",
-     "ref": "doc/c4iii-2",
-     "at": "2026-11-12"
-    },
-    {
-     "kind": "notified-body-opinion",
-     "ref": "doc/c4iii-3",
-     "at": "2026-11-13"
-    }
-   ],
-   "rule_version": "mdr-2017-745-r1",
-   "owner": "seat-b",
-   "approver": "human-2",
-   "expect": {
-    "verdict": "pass",
-    "code": null
-   }
-  },
-  {
-   "id": "C5-iii-no-opinion",
-   "stage": "clinical-evaluation",
-   "device_class": "III",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "C1",
-   "evidence": [
-    {
-     "kind": "clinical-evaluation-report",
-     "ref": "doc/c5iii-0",
-     "at": "2026-11-10"
-    },
-    {
-     "kind": "literature-review",
-     "ref": "doc/c5iii-1",
-     "at": "2026-11-11"
-    },
-    {
-     "kind": "classification-rationale",
-     "ref": "doc/c5iii-2",
-     "at": "2026-11-12"
-    }
-   ],
-   "rule_version": "mdr-2017-745-r1",
-   "owner": "seat-b",
-   "approver": "human-2",
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "L10"
-   }
-  },
-  {
-   "id": "C6-iii-wrong-obligation",
-   "stage": "clinical-evaluation",
-   "device_class": "III",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "R1",
-   "evidence": [
-    {
-     "kind": "clinical-evaluation-report",
-     "ref": "doc/c6iii-0",
-     "at": "2026-11-10"
-    },
-    {
-     "kind": "literature-review",
-     "ref": "doc/c6iii-1",
-     "at": "2026-11-11"
-    },
-    {
-     "kind": "classification-rationale",
-     "ref": "doc/c6iii-2",
-     "at": "2026-11-12"
-    },
-    {
-     "kind": "notified-body-opinion",
-     "ref": "doc/c6iii-3",
-     "at": "2026-11-13"
-    }
-   ],
-   "rule_version": "mdr-2017-745-r1",
-   "owner": "seat-c",
-   "approver": "human-2",
-   "expect": {
-    "verdict": "fail",
-    "code": "L04"
-   }
-  },
-  {
-   "id": "C7-ivd-pass",
-   "stage": "verification-validation",
-   "device_class": "IVD",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "V1",
-   "evidence": [
-    {
-     "kind": "verification-report",
-     "ref": "doc/c7ivd-0",
-     "at": "2026-11-10"
-    },
-    {
-     "kind": "validation-report",
-     "ref": "doc/c7ivd-1",
-     "at": "2026-11-11"
-    },
-    {
-     "kind": "analytical-performance-report",
-     "ref": "doc/c7ivd-2",
-     "at": "2026-11-12"
-    },
-    {
-     "kind": "classification-rationale",
-     "ref": "doc/c7ivd-3",
-     "at": "2026-11-13"
-    }
-   ],
-   "rule_version": "mdr-2017-745-r1",
-   "owner": "seat-c",
-   "approver": "human-3",
-   "expect": {
-    "verdict": "pass",
-    "code": null
-   }
-  },
-  {
-   "id": "C8-ivd-no-analytical",
-   "stage": "verification-validation",
-   "device_class": "IVD",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "V1",
-   "evidence": [
-    {
-     "kind": "verification-report",
-     "ref": "doc/c8ivd-0",
-     "at": "2026-11-10"
-    },
-    {
-     "kind": "validation-report",
-     "ref": "doc/c8ivd-1",
-     "at": "2026-11-11"
-    },
-    {
-     "kind": "classification-rationale",
-     "ref": "doc/c8ivd-2",
-     "at": "2026-11-12"
-    }
-   ],
-   "rule_version": "mdr-2017-745-r1",
-   "owner": "seat-c",
-   "approver": "human-3",
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "L10"
-   }
-  },
-  {
-   "id": "C9-ivd-undated",
-   "stage": "verification-validation",
-   "device_class": "IVD",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "V1",
-   "evidence": [
-    {
-     "kind": "verification-report",
-     "ref": "doc/c9ivd-0",
-     "at": "2026-11-10"
-    },
-    {
-     "kind": "validation-report",
-     "ref": "doc/c9ivd-1",
-     "at": ""
-    },
-    {
-     "kind": "analytical-performance-report",
-     "ref": "doc/c9ivd-2",
-     "at": "2026-11-12"
-    },
-    {
-     "kind": "classification-rationale",
-     "ref": "doc/c9ivd-3",
-     "at": "2026-11-13"
-    }
-   ],
-   "rule_version": "mdr-2017-745-r1",
-   "owner": "seat-d",
-   "approver": "human-3",
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "L06"
-   }
-  },
-  {
-   "id": "C10-iib-self-approval",
-   "stage": "vigilance",
-   "device_class": "IIb",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "G1",
-   "evidence": [
-    {
-     "kind": "incident-report",
-     "ref": "doc/c10ii-0",
-     "at": "2026-11-10"
-    },
-    {
-     "kind": "trend-report",
-     "ref": "doc/c10ii-1",
-     "at": "2026-11-11"
-    },
-    {
-     "kind": "classification-rationale",
-     "ref": "doc/c10ii-2",
-     "at": "2026-11-12"
-    }
-   ],
-   "rule_version": "mdr-2017-745-r1",
-   "owner": "seat-e",
-   "approver": "seat-e",
-   "expect": {
-    "verdict": "fail",
-    "code": "L09"
-   }
-  },
-  {
-   "id": "C11-iii-no-approver",
-   "stage": "post-market-surveillance",
-   "device_class": "III",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "P1",
-   "evidence": [
-    {
-     "kind": "pms-plan",
-     "ref": "doc/c11ii-0",
-     "at": "2026-11-10"
-    },
-    {
-     "kind": "event-log",
-     "ref": "doc/c11ii-1",
-     "at": "2026-11-11"
-    },
-    {
-     "kind": "classification-rationale",
-     "ref": "doc/c11ii-2",
-     "at": "2026-11-12"
-    },
-    {
-     "kind": "notified-body-opinion",
-     "ref": "doc/c11ii-3",
-     "at": "2026-11-13"
-    }
-   ],
-   "rule_version": "mdr-2017-745-r1",
-   "owner": "seat-e",
-   "approver": "",
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "L08"
-   }
-  },
-  {
-   "id": "C12-ivd-wrong-obligation",
-   "stage": "distribution-traceability",
-   "device_class": "IVD",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "G1",
-   "evidence": [
-    {
-     "kind": "distribution-record",
-     "ref": "doc/c12iv-0",
-     "at": "2026-11-10"
-    },
-    {
-     "kind": "udi-carrier-proof",
-     "ref": "doc/c12iv-1",
-     "at": "2026-11-11"
-    },
-    {
-     "kind": "analytical-performance-report",
-     "ref": "doc/c12iv-2",
-     "at": "2026-11-12"
-    },
-    {
-     "kind": "classification-rationale",
-     "ref": "doc/c12iv-3",
-     "at": "2026-11-13"
-    }
-   ],
-   "rule_version": "mdr-2017-745-r1",
-   "owner": "seat-a",
-   "approver": "human-1",
-   "expect": {
-    "verdict": "fail",
-    "code": "L04"
-   }
-  },
-  {
-   "id": "C13-iib-packaging",
-   "stage": "packaging-sterility",
-   "device_class": "IIb",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "K1",
-   "evidence": [
-    {
-     "kind": "sterility-validation",
-     "ref": "doc/c13ii-0",
-     "at": "2026-11-10"
-    },
-    {
-     "kind": "shelf-life-study",
-     "ref": "doc/c13ii-1",
-     "at": "2026-11-11"
-    },
-    {
-     "kind": "classification-rationale",
-     "ref": "doc/c13ii-2",
-     "at": "2026-11-12"
-    }
-   ],
-   "rule_version": "mdr-2017-745-r1",
-   "owner": "seat-b",
-   "approver": "human-2",
-   "expect": {
-    "verdict": "pass",
-    "code": null
-   }
-  },
-  {
-   "id": "C14-iii-change",
-   "stage": "change-control",
-   "device_class": "III",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "X1",
-   "evidence": [
-    {
-     "kind": "change-request",
-     "ref": "doc/c14ii-0",
-     "at": "2026-11-10"
-    },
-    {
-     "kind": "impact-assessment",
-     "ref": "doc/c14ii-1",
-     "at": "2026-11-11"
-    },
-    {
-     "kind": "classification-rationale",
-     "ref": "doc/c14ii-2",
-     "at": "2026-11-12"
-    },
-    {
-     "kind": "notified-body-opinion",
-     "ref": "doc/c14ii-3",
-     "at": "2026-11-13"
-    }
-   ],
-   "rule_version": "mdr-2017-745-r1",
-   "owner": "seat-c",
-   "approver": "human-3",
-   "expect": {
-    "verdict": "pass",
-    "code": null
-   }
-  },
-  {
-   "id": "C15-ivd-re-eval",
-   "stage": "periodic-re-evaluation",
-   "device_class": "IVD",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "E1",
-   "evidence": [
-    {
-     "kind": "ce-update",
-     "ref": "doc/c15iv-0",
-     "at": "2026-11-10"
-    },
-    {
-     "kind": "pms-feed",
-     "ref": "doc/c15iv-1",
-     "at": "2026-11-11"
-    },
-    {
-     "kind": "analytical-performance-report",
-     "ref": "doc/c15iv-2",
-     "at": "2026-11-12"
-    },
-    {
-     "kind": "classification-rationale",
-     "ref": "doc/c15iv-3",
-     "at": "2026-11-13"
-    }
-   ],
-   "rule_version": "mdr-2017-745-r1",
-   "owner": "seat-d",
-   "approver": "human-1",
-   "expect": {
-    "verdict": "pass",
-    "code": null
-   }
-  },
-  {
-   "id": "C16-iib-sw-update",
-   "stage": "software-update",
-   "device_class": "IIb",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "O1",
-   "evidence": [
-    {
-     "kind": "change-impact-analysis",
-     "ref": "doc/c16ii-0",
-     "at": "2026-11-10"
-    },
-    {
-     "kind": "regression-report",
-     "ref": "doc/c16ii-1",
-     "at": "2026-11-11"
-    },
-    {
-     "kind": "classification-rationale",
-     "ref": "doc/c16ii-2",
-     "at": "2026-11-12"
-    }
-   ],
-   "rule_version": "mdr-2017-745-r1",
-   "owner": "seat-d",
-   "approver": "human-2",
-   "expect": {
-    "verdict": "pass",
-    "code": null
-   }
-  },
-  {
-   "id": "C17-iii-vigilance",
-   "stage": "vigilance",
-   "device_class": "III",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "G1",
-   "evidence": [
-    {
-     "kind": "incident-report",
-     "ref": "doc/c17ii-0",
-     "at": "2026-11-10"
-    },
-    {
-     "kind": "trend-report",
-     "ref": "doc/c17ii-1",
-     "at": "2026-11-11"
-    },
-    {
-     "kind": "classification-rationale",
-     "ref": "doc/c17ii-2",
-     "at": "2026-11-12"
-    },
-    {
-     "kind": "notified-body-opinion",
-     "ref": "doc/c17ii-3",
-     "at": "2026-11-13"
-    }
-   ],
-   "rule_version": "mdr-2017-745-r1",
-   "owner": "seat-a",
-   "approver": "human-1",
-   "expect": {
-    "verdict": "pass",
-    "code": null
-   }
-  },
-  {
-   "id": "C18-ivd-label",
-   "stage": "labelling-udi",
-   "device_class": "IVD",
-   "intended_use": "triage support for a radiology reading queue",
-   "obligation": "U1",
-   "evidence": [
-    {
-     "kind": "label-proof",
-     "ref": "doc/c18iv-0",
-     "at": "2026-11-10"
-    },
-    {
-     "kind": "udi-record",
-     "ref": "doc/c18iv-1",
-     "at": "2026-11-11"
-    },
-    {
-     "kind": "analytical-performance-report",
-     "ref": "doc/c18iv-2",
-     "at": "2026-11-12"
-    },
-    {
-     "kind": "classification-rationale",
-     "ref": "doc/c18iv-3",
-     "at": "2026-11-13"
-    }
-   ],
-   "rule_version": "mdr-2017-745-r1",
-   "owner": "seat-b",
-   "approver": "human-2",
-   "expect": {
-    "verdict": "pass",
-    "code": null
-   }
-  },
-  {
-   "id": "S11-t3-chain",
-   "kind": "supplier",
-   "tier": 3,
-   "qualification": [
-    {
-     "kind": "iso-13485-cert",
-     "ref": "cert/13485",
-     "valid_to": "2027-06-30"
-    }
-   ],
-   "audit": {
-    "ref": "audit/2026-05",
-    "valid_to": "2027-05-31"
-   },
-   "expect": {
-    "verdict": "pass",
-    "code": null
-   },
-   "chain": [
-    {
-     "supplier": "S7-tier2-flowdown",
-     "ref": "flow/2026-08"
-    }
-   ]
-  },
-  {
-   "id": "S12-t3-chain-absent",
-   "kind": "supplier",
-   "tier": 3,
-   "qualification": [
-    {
-     "kind": "iso-13485-cert",
-     "ref": "cert/13485",
-     "valid_to": "2027-06-30"
-    }
-   ],
-   "audit": {
-    "ref": "audit/2026-05",
-    "valid_to": "2027-05-31"
-   },
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "S08"
-   }
-  },
-  {
-   "id": "S13-t3-chain-unknown",
-   "kind": "supplier",
-   "tier": 3,
-   "qualification": [
-    {
-     "kind": "iso-13485-cert",
-     "ref": "cert/13485",
-     "valid_to": "2027-06-30"
-    }
-   ],
-   "audit": {
-    "ref": "audit/2026-05",
-    "valid_to": "2027-05-31"
-   },
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "S09"
-   },
-   "chain": [
-    {
-     "supplier": "S99-ghost",
-     "ref": "flow/x"
-    }
-   ]
-  },
-  {
-   "id": "S14-t3-chain-self",
-   "kind": "supplier",
-   "tier": 3,
-   "qualification": [
-    {
-     "kind": "iso-13485-cert",
-     "ref": "cert/13485",
-     "valid_to": "2027-06-30"
-    }
-   ],
-   "audit": {
-    "ref": "audit/2026-05",
-    "valid_to": "2027-05-31"
-   },
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "S09"
-   },
-   "chain": [
-    {
-     "supplier": "S14-t3-chain-self",
-     "ref": "flow/y"
-    }
-   ]
-  },
-  {
-   "id": "S15-t3-outsource-no-verification",
-   "kind": "supplier",
-   "tier": 3,
-   "qualification": [
-    {
-     "kind": "iso-13485-cert",
-     "ref": "cert/13485",
-     "valid_to": "2027-06-30"
-    }
-   ],
-   "audit": {
-    "ref": "audit/2026-05",
-    "valid_to": "2027-05-31"
-   },
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "S10"
-   },
-   "chain": [
-    {
-     "supplier": "S7-tier2-flowdown",
-     "ref": "flow/2026-08"
-    }
-   ],
-   "outsource_process": "sterilisation",
-   "process_record": {
-    "ref": "process/sterilisation-2026",
-    "owner": "tier3"
-   }
-  },
-  {
-   "id": "S16-t3-outsource-verified",
-   "kind": "supplier",
-   "tier": 3,
-   "qualification": [
-    {
-     "kind": "iso-13485-cert",
-     "ref": "cert/13485",
-     "valid_to": "2027-06-30"
-    }
-   ],
-   "audit": {
-    "ref": "audit/2026-05",
-    "valid_to": "2027-05-31"
-   },
-   "expect": {
-    "verdict": "pass",
-    "code": null
-   },
-   "chain": [
-    {
-     "supplier": "S7-tier2-flowdown",
-     "ref": "flow/2026-08"
-    }
-   ],
-   "outsource_process": "sterilisation",
-   "verification": {
-    "ref": "verify/2026-07",
-    "valid_to": "2027-01-31"
-   },
-   "process_record": {
-    "ref": "process/sterilisation-2026",
-    "owner": "tier3"
-   }
-  },
-  {
-   "id": "S17-t3-audit-expired",
-   "kind": "supplier",
-   "tier": 3,
-   "qualification": [
-    {
-     "kind": "iso-13485-cert",
-     "ref": "cert/13485",
-     "valid_to": "2027-06-30"
-    }
-   ],
-   "audit": {
-    "ref": "audit/2024-03",
-    "valid_to": "2025-03-31"
-   },
-   "expect": {
-    "verdict": "fail",
-    "code": "S03"
-   },
-   "chain": [
-    {
-     "supplier": "S7-tier2-flowdown",
-     "ref": "flow/2026-08"
-    }
-   ]
-  },
-  {
-   "id": "S18-t3-critical-no-notice",
-   "kind": "supplier",
-   "tier": 3,
-   "qualification": [
-    {
-     "kind": "iso-13485-cert",
-     "ref": "cert/13485",
-     "valid_to": "2027-06-30"
-    }
-   ],
-   "audit": {
-    "ref": "audit/2026-05",
-    "valid_to": "2027-05-31"
-   },
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "S04"
-   },
-   "chain": [
-    {
-     "supplier": "S7-tier2-flowdown",
-     "ref": "flow/2026-08"
-    }
-   ],
-   "critical_component": true
-  },
-  {
-   "id": "S19-t3-no-qual",
-   "kind": "supplier",
-   "tier": 3,
-   "qualification": [],
-   "audit": null,
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "S02"
-   },
-   "chain": [
-    {
-     "supplier": "S7-tier2-flowdown",
-     "ref": "flow/2026-08"
-    }
-   ]
-  },
-  {
-   "id": "S20-t2-no-chain",
-   "kind": "supplier",
-   "tier": 2,
-   "qualification": [
-    {
-     "kind": "iso-13485-cert",
-     "ref": "cert/13485",
-     "valid_to": "2027-06-30"
-    }
-   ],
-   "audit": {
-    "ref": "audit/2026-05",
-    "valid_to": "2027-05-31"
-   },
-   "expect": {
-    "verdict": "pass",
-    "code": null
-   },
-   "flow_down": [
-    {
-     "supplier": "S11-t3-chain",
-     "ref": "flow/2026-09"
-    }
-   ]
-  },
-  {
-   "id": "S21-t3-chain-no-ref",
-   "kind": "supplier",
-   "tier": 3,
-   "qualification": [
-    {
-     "kind": "iso-13485-cert",
-     "ref": "cert/13485",
-     "valid_to": "2027-06-30"
-    }
-   ],
-   "audit": {
-    "ref": "audit/2026-05",
-    "valid_to": "2027-05-31"
-   },
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "S07"
-   },
-   "chain": [
-    {
-     "supplier": "S7-tier2-flowdown"
-    }
-   ]
-  },
-  {
-   "id": "S22-t3-minimal",
-   "kind": "supplier",
-   "tier": 3,
-   "qualification": [
-    {
-     "kind": "iso-13485-cert",
-     "ref": "cert/13485",
-     "valid_to": "2027-06-30"
-    }
-   ],
-   "audit": {
-    "ref": "audit/2026-05",
-    "valid_to": "2027-05-31"
-   },
-   "expect": {
-    "verdict": "pass",
-    "code": null
-   },
-   "chain": [
-    {
-     "supplier": "S7-tier2-flowdown",
-     "ref": "flow/2026-08"
-    }
-   ]
-  },
-  {
-   "id": "F1-closure-pass",
-   "kind": "closure",
-   "capa_ref": "capa/2026-071",
-   "intended_use": "triage support for a radiology reading queue",
-   "steps": {
-    "containment": {
-     "ref": "capa/2026-06-01",
-     "at": "2026-06-01",
-     "by": "a"
-    },
-    "root-cause": {
-     "ref": "capa/2026-06-04",
-     "at": "2026-06-04",
-     "by": "a"
-    },
-    "action": {
-     "ref": "capa/2026-06-10",
-     "at": "2026-06-10",
-     "by": "b"
-    },
-    "effectiveness": {
-     "ref": "capa/2026-07-15",
-     "at": "2026-07-15",
-     "by": "c"
-    }
-   },
-   "closed_at": "2026-07-20",
-   "status": "closed",
-   "expect": {
-    "verdict": "pass",
-    "code": null
-   },
-   "vigilance_ref": "C17-iii-vigilance"
-  },
-  {
-   "id": "F2-no-capa-ref",
-   "kind": "closure",
-   "capa_ref": "",
-   "intended_use": "triage support for a radiology reading queue",
-   "steps": {
-    "containment": {
-     "ref": "capa/2026-06-01",
-     "at": "2026-06-01",
-     "by": "a"
-    },
-    "root-cause": {
-     "ref": "capa/2026-06-04",
-     "at": "2026-06-04",
-     "by": "a"
-    },
-    "action": {
-     "ref": "capa/2026-06-10",
-     "at": "2026-06-10",
-     "by": "b"
-    },
-    "effectiveness": {
-     "ref": "capa/2026-07-15",
-     "at": "2026-07-15",
-     "by": "c"
-    }
-   },
-   "closed_at": "2026-07-20",
-   "status": "closed",
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "F01"
-   }
-  },
-  {
-   "id": "F3-no-containment",
-   "kind": "closure",
-   "capa_ref": "capa/2026-071",
-   "intended_use": "triage support for a radiology reading queue",
-   "steps": {
-    "root-cause": {
-     "ref": "capa/2026-06-04",
-     "at": "2026-06-04",
-     "by": "a"
-    },
-    "action": {
-     "ref": "capa/2026-06-10",
-     "at": "2026-06-10",
-     "by": "b"
-    },
-    "effectiveness": {
-     "ref": "capa/2026-07-15",
-     "at": "2026-07-15",
-     "by": "c"
-    }
-   },
-   "closed_at": "2026-07-20",
-   "status": "closed",
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "F02"
-   }
-  },
-  {
-   "id": "F4-no-root-cause",
-   "kind": "closure",
-   "capa_ref": "capa/2026-071",
-   "intended_use": "triage support for a radiology reading queue",
-   "steps": {
-    "containment": {
-     "ref": "capa/2026-06-01",
-     "at": "2026-06-01",
-     "by": "a"
-    },
-    "action": {
-     "ref": "capa/2026-06-10",
-     "at": "2026-06-10",
-     "by": "b"
-    },
-    "effectiveness": {
-     "ref": "capa/2026-07-15",
-     "at": "2026-07-15",
-     "by": "c"
-    }
-   },
-   "closed_at": "2026-07-20",
-   "status": "closed",
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "F03"
-   }
-  },
-  {
-   "id": "F5-no-action",
-   "kind": "closure",
-   "capa_ref": "capa/2026-071",
-   "intended_use": "triage support for a radiology reading queue",
-   "steps": {
-    "containment": {
-     "ref": "capa/2026-06-01",
-     "at": "2026-06-01",
-     "by": "a"
-    },
-    "root-cause": {
-     "ref": "capa/2026-06-04",
-     "at": "2026-06-04",
-     "by": "a"
-    },
-    "effectiveness": {
-     "ref": "capa/2026-07-15",
-     "at": "2026-07-15",
-     "by": "c"
-    }
-   },
-   "closed_at": "2026-07-20",
-   "status": "closed",
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "F04"
-   }
-  },
-  {
-   "id": "F6-no-effectiveness",
-   "kind": "closure",
-   "capa_ref": "capa/2026-071",
-   "intended_use": "triage support for a radiology reading queue",
-   "steps": {
-    "containment": {
-     "ref": "capa/2026-06-01",
-     "at": "2026-06-01",
-     "by": "a"
-    },
-    "root-cause": {
-     "ref": "capa/2026-06-04",
-     "at": "2026-06-04",
-     "by": "a"
-    },
-    "action": {
-     "ref": "capa/2026-06-10",
-     "at": "2026-06-10",
-     "by": "b"
-    }
-   },
-   "closed_at": "2026-07-20",
-   "status": "closed",
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "F05"
-   }
-  },
-  {
-   "id": "F7-steps-out-of-order",
-   "kind": "closure",
-   "capa_ref": "capa/2026-071",
-   "intended_use": "triage support for a radiology reading queue",
-   "steps": {
-    "containment": {
-     "ref": "capa/2026-06-20",
-     "at": "2026-06-20",
-     "by": "a"
-    },
-    "root-cause": {
-     "ref": "capa/2026-06-04",
-     "at": "2026-06-04",
-     "by": "a"
-    },
-    "action": {
-     "ref": "capa/2026-06-10",
-     "at": "2026-06-10",
-     "by": "b"
-    },
-    "effectiveness": {
-     "ref": "capa/2026-07-15",
-     "at": "2026-07-15",
-     "by": "c"
-    }
-   },
-   "closed_at": "2026-07-20",
-   "status": "closed",
-   "expect": {
-    "verdict": "fail",
-    "code": "F06"
-   }
-  },
-  {
-   "id": "F8-self-verified",
-   "kind": "closure",
-   "capa_ref": "capa/2026-071",
-   "intended_use": "triage support for a radiology reading queue",
-   "steps": {
-    "containment": {
-     "ref": "capa/2026-06-01",
-     "at": "2026-06-01",
-     "by": "a"
-    },
-    "root-cause": {
-     "ref": "capa/2026-06-04",
-     "at": "2026-06-04",
-     "by": "a"
-    },
-    "action": {
-     "ref": "capa/2026-06-10",
-     "at": "2026-06-10",
-     "by": "b"
-    },
-    "effectiveness": {
-     "ref": "capa/2026-07-15",
-     "at": "2026-07-15",
-     "by": "b"
-    }
-   },
-   "closed_at": "2026-07-20",
-   "status": "closed",
-   "expect": {
-    "verdict": "fail",
-    "code": "F07"
-   }
-  },
-  {
-   "id": "F9-closed-before-check",
-   "kind": "closure",
-   "capa_ref": "capa/2026-071",
-   "intended_use": "triage support for a radiology reading queue",
-   "steps": {
-    "containment": {
-     "ref": "capa/2026-06-01",
-     "at": "2026-06-01",
-     "by": "a"
-    },
-    "root-cause": {
-     "ref": "capa/2026-06-04",
-     "at": "2026-06-04",
-     "by": "a"
-    },
-    "action": {
-     "ref": "capa/2026-06-10",
-     "at": "2026-06-10",
-     "by": "b"
-    },
-    "effectiveness": {
-     "ref": "capa/2026-07-15",
-     "at": "2026-07-15",
-     "by": "c"
-    }
-   },
-   "closed_at": "2026-07-01",
-   "status": "closed",
-   "expect": {
-    "verdict": "fail",
-    "code": "F08"
-   }
-  },
-  {
-   "id": "F10-linked-pass",
-   "kind": "closure",
-   "capa_ref": "capa/2026-072",
-   "intended_use": "triage support for a radiology reading queue",
-   "steps": {
-    "containment": {
-     "ref": "capa/2026-06-01",
-     "at": "2026-06-01",
-     "by": "a"
-    },
-    "root-cause": {
-     "ref": "capa/2026-06-04",
-     "at": "2026-06-04",
-     "by": "a"
-    },
-    "action": {
-     "ref": "capa/2026-06-10",
-     "at": "2026-06-10",
-     "by": "b"
-    },
-    "effectiveness": {
-     "ref": "capa/2026-07-15",
-     "at": "2026-07-15",
-     "by": "c"
-    }
-   },
-   "closed_at": "2026-07-20",
-   "status": "closed",
-   "vigilance_ref": "C17-iii-vigilance",
-   "expect": {
-    "verdict": "pass",
-    "code": null
-   }
-  },
-  {
-   "id": "F11-no-vigilance-ref",
-   "kind": "closure",
-   "capa_ref": "capa/2026-072",
-   "intended_use": "triage support for a radiology reading queue",
-   "steps": {
-    "containment": {
-     "ref": "capa/2026-06-01",
-     "at": "2026-06-01",
-     "by": "a"
-    },
-    "root-cause": {
-     "ref": "capa/2026-06-04",
-     "at": "2026-06-04",
-     "by": "a"
-    },
-    "action": {
-     "ref": "capa/2026-06-10",
-     "at": "2026-06-10",
-     "by": "b"
-    },
-    "effectiveness": {
-     "ref": "capa/2026-07-15",
-     "at": "2026-07-15",
-     "by": "c"
-    }
-   },
-   "closed_at": "2026-07-20",
-   "status": "closed",
-   "vigilance_ref": "",
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "F09"
-   }
-  },
-  {
-   "id": "F12-ghost-vigilance",
-   "kind": "closure",
-   "capa_ref": "capa/2026-072",
-   "intended_use": "triage support for a radiology reading queue",
-   "steps": {
-    "containment": {
-     "ref": "capa/2026-06-01",
-     "at": "2026-06-01",
-     "by": "a"
-    },
-    "root-cause": {
-     "ref": "capa/2026-06-04",
-     "at": "2026-06-04",
-     "by": "a"
-    },
-    "action": {
-     "ref": "capa/2026-06-10",
-     "at": "2026-06-10",
-     "by": "b"
-    },
-    "effectiveness": {
-     "ref": "capa/2026-07-15",
-     "at": "2026-07-15",
-     "by": "c"
-    }
-   },
-   "closed_at": "2026-07-20",
-   "status": "closed",
-   "vigilance_ref": "V99-ghost",
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "F10"
-   }
-  },
-  {
-   "id": "F13-wrong-record-type",
-   "kind": "closure",
-   "capa_ref": "capa/2026-072",
-   "intended_use": "triage support for a radiology reading queue",
-   "steps": {
-    "containment": {
-     "ref": "capa/2026-06-01",
-     "at": "2026-06-01",
-     "by": "a"
-    },
-    "root-cause": {
-     "ref": "capa/2026-06-04",
-     "at": "2026-06-04",
-     "by": "a"
-    },
-    "action": {
-     "ref": "capa/2026-06-10",
-     "at": "2026-06-10",
-     "by": "b"
-    },
-    "effectiveness": {
-     "ref": "capa/2026-07-15",
-     "at": "2026-07-15",
-     "by": "c"
-    }
-   },
-   "closed_at": "2026-07-20",
-   "status": "closed",
-   "vigilance_ref": "C1-iib-pass",
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "F10"
-   }
-  },
-  {
-   "id": "F14-other-device",
-   "kind": "closure",
-   "capa_ref": "capa/2026-072",
-   "intended_use": "triage support for a pathology reading queue",
-   "steps": {
-    "containment": {
-     "ref": "capa/2026-06-01",
-     "at": "2026-06-01",
-     "by": "a"
-    },
-    "root-cause": {
-     "ref": "capa/2026-06-04",
-     "at": "2026-06-04",
-     "by": "a"
-    },
-    "action": {
-     "ref": "capa/2026-06-10",
-     "at": "2026-06-10",
-     "by": "b"
-    },
-    "effectiveness": {
-     "ref": "capa/2026-07-15",
-     "at": "2026-07-15",
-     "by": "c"
-    }
-   },
-   "closed_at": "2026-07-20",
-   "status": "closed",
-   "vigilance_ref": "C17-iii-vigilance",
-   "expect": {
-    "verdict": "fail",
-    "code": "F11"
-   }
-  },
-  {
-   "id": "F15-linked-minimal",
-   "kind": "closure",
-   "capa_ref": "capa/2026-073",
-   "intended_use": "triage support for a radiology reading queue",
-   "steps": {
-    "containment": {
-     "ref": "capa/2026-06-01",
-     "at": "2026-06-01",
-     "by": "a"
-    },
-    "root-cause": {
-     "ref": "capa/2026-06-04",
-     "at": "2026-06-04",
-     "by": "a"
-    },
-    "action": {
-     "ref": "capa/2026-06-10",
-     "at": "2026-06-10",
-     "by": "b"
-    },
-    "effectiveness": {
-     "ref": "capa/2026-07-15",
-     "at": "2026-07-15",
-     "by": "c"
-    }
-   },
-   "closed_at": "2026-07-20",
-   "status": "closed",
-   "vigilance_ref": "C17-iii-vigilance",
-   "expect": {
-    "verdict": "pass",
-    "code": null
-   }
-  },
-  {
-   "id": "F16-closure-for-report",
-   "kind": "closure",
-   "capa_ref": "capa/2026-074",
-   "intended_use": "triage support for a radiology reading queue",
-   "device": "radio-triage-v2",
-   "steps": {
-    "containment": {
-     "ref": "capa/2026-06-01",
-     "at": "2026-06-01",
-     "by": "a"
-    },
-    "root-cause": {
-     "ref": "capa/2026-06-04",
-     "at": "2026-06-04",
-     "by": "a"
-    },
-    "action": {
-     "ref": "capa/2026-06-10",
-     "at": "2026-06-10",
-     "by": "b"
-    },
-    "effectiveness": {
-     "ref": "capa/2026-07-15",
-     "at": "2026-07-15",
-     "by": "c"
-    }
-   },
-   "closed_at": "2026-07-20",
-   "status": "closed",
-   "vigilance_ref": "C17-iii-vigilance",
-   "expect": {
-    "verdict": "pass",
-    "code": null
-   }
-  },
-  {
-   "id": "R1-report-pass",
-   "kind": "report",
-   "closure_ref": "F16-closure-for-report",
-   "device": "radio-triage-v2",
-   "aware_at": "2026-07-20",
-   "report_at": "2026-07-28",
-   "description": "mis-ordered study on a paediatric patient",
-   "seriousness": "serious",
-   "expect": {
-    "verdict": "pass",
-    "code": null
-   }
-  },
-  {
-   "id": "R2-no-closure-ref",
-   "kind": "report",
-   "closure_ref": "",
-   "device": "radio-triage-v2",
-   "aware_at": "2026-07-20",
-   "report_at": "2026-07-28",
-   "description": "mis-ordered study",
-   "seriousness": "serious",
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "R01"
-   }
-  },
-  {
-   "id": "R3-ghost-closure",
-   "kind": "report",
-   "closure_ref": "F99-ghost",
-   "device": "radio-triage-v2",
-   "aware_at": "2026-07-20",
-   "report_at": "2026-07-28",
-   "description": "mis-ordered study",
-   "seriousness": "serious",
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "R02"
-   }
-  },
-  {
-   "id": "R4-late",
-   "kind": "report",
-   "closure_ref": "F16-closure-for-report",
-   "device": "radio-triage-v2",
-   "aware_at": "2026-07-20",
-   "report_at": "2026-09-10",
-   "description": "mis-ordered study",
-   "seriousness": "serious",
-   "expect": {
-    "verdict": "fail",
-    "code": "R03"
-   }
-  },
-  {
-   "id": "R5-no-body",
-   "kind": "report",
-   "closure_ref": "F16-closure-for-report",
-   "device": "radio-triage-v2",
-   "aware_at": "2026-07-20",
-   "report_at": "2026-07-28",
-   "description": "",
-   "seriousness": "",
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "R04"
-   }
-  },
-  {
-   "id": "R6-other-device",
-   "kind": "report",
-   "closure_ref": "F16-closure-for-report",
-   "device": "path-triage-v1",
-   "aware_at": "2026-07-20",
-   "report_at": "2026-07-28",
-   "description": "mis-ordered study",
-   "seriousness": "serious",
-   "expect": {
-    "verdict": "fail",
-    "code": "R05"
-   }
-  },
-  {
-   "id": "R7-death-window-ok",
-   "kind": "report",
-   "closure_ref": "F16-closure-for-report",
-   "device": "radio-triage-v2",
-   "aware_at": "2026-07-20",
-   "report_at": "2026-07-22",
-   "description": "mis-ordered study",
-   "seriousness": "death",
-   "expect": {
-    "verdict": "pass",
-    "code": null
-   }
-  },
-  {
-   "id": "R8-death-late",
-   "kind": "report",
-   "closure_ref": "F16-closure-for-report",
-   "device": "radio-triage-v2",
-   "aware_at": "2026-07-20",
-   "report_at": "2026-08-05",
-   "description": "mis-ordered study",
-   "seriousness": "death",
-   "expect": {
-    "verdict": "fail",
-    "code": "R03"
-   }
-  },
-  {
-   "id": "R9-threat-ok",
-   "kind": "report",
-   "closure_ref": "F16-closure-for-report",
-   "device": "radio-triage-v2",
-   "aware_at": "2026-07-20",
-   "report_at": "2026-07-21",
-   "description": "mis-ordered study",
-   "seriousness": "threat",
-   "expect": {
-    "verdict": "pass",
-    "code": null
-   }
-  },
-  {
-   "id": "R10-threat-late",
-   "kind": "report",
-   "closure_ref": "F16-closure-for-report",
-   "device": "radio-triage-v2",
-   "aware_at": "2026-07-20",
-   "report_at": "2026-07-30",
-   "description": "mis-ordered study",
-   "seriousness": "threat",
-   "expect": {
-    "verdict": "fail",
-    "code": "R03"
-   }
-  },
-  {
-   "id": "R11-class-without-window",
-   "kind": "report",
-   "closure_ref": "F16-closure-for-report",
-   "device": "radio-triage-v2",
-   "aware_at": "2026-07-20",
-   "report_at": "2026-07-24",
-   "description": "mis-ordered study",
-   "seriousness": "near-miss-not-defined-here",
-   "expect": {
-    "verdict": "cannot-determine",
-    "code": "R06"
-   }
-  },
-  {
-   "id": "R11-serious-exactly-15",
-   "kind": "report",
-   "closure_ref": "F16-closure-for-report",
-   "device": "radio-triage-v2",
-   "aware_at": "2026-07-20",
-   "report_at": "2026-08-04",
-   "description": "boundary case: serious report at exactly the window edge or one day past it",
-   "seriousness": "serious",
-   "expect": {
-    "verdict": "pass",
-    "code": null
-   }
-  },
-  {
-   "id": "R12-serious-16-days",
-   "kind": "report",
-   "closure_ref": "F16-closure-for-report",
-   "device": "radio-triage-v2",
-   "aware_at": "2026-07-20",
-   "report_at": "2026-08-05",
-   "description": "boundary case: serious report at exactly the window edge or one day past it",
-   "seriousness": "serious",
-   "expect": {
-    "verdict": "fail",
-    "code": "R03"
-   }
-  },
-  {
-   "id": "R13-threat-exactly-2",
-   "kind": "report",
-   "closure_ref": "F16-closure-for-report",
-   "device": "radio-triage-v2",
-   "aware_at": "2026-07-20",
-   "report_at": "2026-07-22",
-   "description": "boundary case: threat report at exactly the window edge or one day past it",
-   "seriousness": "threat",
-   "expect": {
-    "verdict": "pass",
-    "code": null
-   }
-  },
-  {
-   "id": "R14-threat-3-days",
-   "kind": "report",
-   "closure_ref": "F16-closure-for-report",
-   "device": "radio-triage-v2",
-   "aware_at": "2026-07-20",
-   "report_at": "2026-07-23",
-   "description": "boundary case: threat report at exactly the window edge or one day past it",
-   "seriousness": "threat",
-   "expect": {
-    "verdict": "fail",
-    "code": "R03"
-   }
-  },
-  {
-   "id": "R15-death-exactly-10",
-   "kind": "report",
-   "closure_ref": "F16-closure-for-report",
-   "device": "radio-triage-v2",
-   "aware_at": "2026-07-20",
-   "report_at": "2026-07-30",
-   "description": "boundary case: death report at exactly the window edge or one day past it",
-   "seriousness": "death",
-   "expect": {
-    "verdict": "pass",
-    "code": null
-   }
-  },
-  {
-   "id": "R16-death-11-days",
-   "kind": "report",
-   "closure_ref": "F16-closure-for-report",
-   "device": "radio-triage-v2",
-   "aware_at": "2026-07-20",
-   "report_at": "2026-07-31",
-   "description": "boundary case: death report at exactly the window edge or one day past it",
-   "seriousness": "death",
-   "expect": {
-    "verdict": "fail",
-    "code": "R03"
-   }
-  }
- ]
+  "note": "Synthetic fixtures. No patient data, no real supplier, no submission to any regulator. Each record carries the verdict this repository says it should get, and the self-test refuses to pass if a verdict moves.",
+  "records": [
+    {
+      "id": "L1-design",
+      "stage": "design-input",
+      "device_class": "IIa",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "D1",
+      "evidence": [
+        {
+          "kind": "intended-use-statement",
+          "ref": "doc/iu-1",
+          "at": "2026-09-01"
+        },
+        {
+          "kind": "design-input-list",
+          "ref": "doc/di-1",
+          "at": "2026-09-04"
+        }
+      ],
+      "rule_version": "iso-13485-2016",
+      "owner": "seat-a",
+      "approver": "human-1",
+      "expect": {
+        "verdict": "pass",
+        "code": null
+      }
+    },
+    {
+      "id": "L2-risk",
+      "stage": "risk-management",
+      "device_class": "IIa",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "R1",
+      "evidence": [
+        {
+          "kind": "hazard-log",
+          "ref": "doc/hz-7",
+          "at": "2026-09-10"
+        },
+        {
+          "kind": "risk-control-record",
+          "ref": "doc/rc-7",
+          "at": "2026-09-12"
+        }
+      ],
+      "rule_version": "iso-14971-2019",
+      "owner": "seat-a",
+      "approver": "human-1",
+      "expect": {
+        "verdict": "pass",
+        "code": null
+      }
+    },
+    {
+      "id": "L3-vv",
+      "stage": "verification-validation",
+      "device_class": "IIa",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "V1",
+      "evidence": [
+        {
+          "kind": "verification-report",
+          "ref": "doc/vr-2",
+          "at": "2026-09-20"
+        },
+        {
+          "kind": "validation-report",
+          "ref": "doc/va-2",
+          "at": "2026-09-22"
+        }
+      ],
+      "rule_version": "iec-62304-2006-a1",
+      "owner": "seat-b",
+      "approver": "human-1",
+      "expect": {
+        "verdict": "pass",
+        "code": null
+      }
+    },
+    {
+      "id": "L4-clin",
+      "stage": "clinical-evaluation",
+      "device_class": "IIa",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "C1",
+      "evidence": [],
+      "rule_version": "mdr-2017-745-r1",
+      "owner": "seat-b",
+      "approver": "human-2",
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "L05"
+      }
+    },
+    {
+      "id": "L5-mfg",
+      "stage": "manufacturing-transfer",
+      "device_class": "IIa",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "M1",
+      "evidence": [
+        {
+          "kind": "process-specification",
+          "ref": "doc/ps-1",
+          "at": "2026-10-01"
+        },
+        {
+          "kind": "transfer-record",
+          "ref": "doc/tx-1",
+          "at": "2026-10-05"
+        }
+      ],
+      "rule_version": "iso-13485-2016",
+      "owner": "seat-c",
+      "approver": "human-2",
+      "expect": {
+        "verdict": "pass",
+        "code": null
+      }
+    },
+    {
+      "id": "L6-udi",
+      "stage": "labelling-udi",
+      "device_class": "IIa",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "U1",
+      "evidence": [
+        {
+          "kind": "label-proof",
+          "ref": "doc/lb-1",
+          "at": ""
+        },
+        {
+          "kind": "udi-record",
+          "ref": "doc/udi-1",
+          "at": "2026-10-10"
+        }
+      ],
+      "rule_version": "mdr-2017-745-r1",
+      "owner": "seat-c",
+      "approver": "human-2",
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "L06"
+      }
+    },
+    {
+      "id": "L7-pms",
+      "stage": "post-market-surveillance",
+      "device_class": "IIa",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "C1",
+      "evidence": [
+        {
+          "kind": "pms-plan",
+          "ref": "doc/pp-1",
+          "at": "2026-11-01"
+        },
+        {
+          "kind": "event-log",
+          "ref": "doc/ev-1",
+          "at": "2026-11-02"
+        }
+      ],
+      "rule_version": "mdr-2017-745-r1",
+      "owner": "seat-c",
+      "approver": "human-2",
+      "expect": {
+        "verdict": "fail",
+        "code": "L04"
+      }
+    },
+    {
+      "id": "L8-change",
+      "stage": "change-control",
+      "device_class": "IIa",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "X1",
+      "evidence": [
+        {
+          "kind": "change-request",
+          "ref": "doc/cr-3",
+          "at": "2026-11-10"
+        },
+        {
+          "kind": "impact-assessment",
+          "ref": "doc/ia-3",
+          "at": "2026-11-11"
+        }
+      ],
+      "rule_version": "mdr-2017-745-v2",
+      "owner": "seat-a",
+      "approver": "human-1",
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "L07"
+      }
+    },
+    {
+      "id": "L9-unknown-stage",
+      "stage": "post-market-vigilance",
+      "device_class": "IIa",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "P1",
+      "evidence": [
+        {
+          "kind": "pms-plan",
+          "ref": "doc/pp-1",
+          "at": "2026-11-01"
+        }
+      ],
+      "rule_version": "mdr-2017-745-r1",
+      "owner": "seat-d",
+      "approver": "human-3",
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "L01"
+      }
+    },
+    {
+      "id": "L10-no-class",
+      "stage": "design-input",
+      "device_class": "",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "D1",
+      "evidence": [
+        {
+          "kind": "design-input-list",
+          "ref": "doc/di-2",
+          "at": "2026-09-05"
+        }
+      ],
+      "rule_version": "iso-13485-2016",
+      "owner": "seat-d",
+      "approver": "human-3",
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "L02"
+      }
+    },
+    {
+      "id": "L11-no-use",
+      "stage": "design-input",
+      "device_class": "IIa",
+      "intended_use": "",
+      "obligation": "D1",
+      "evidence": [
+        {
+          "kind": "design-input-list",
+          "ref": "doc/di-3",
+          "at": "2026-09-06"
+        }
+      ],
+      "rule_version": "iso-13485-2016",
+      "owner": "seat-d",
+      "approver": "human-3",
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "L03"
+      }
+    },
+    {
+      "id": "L12-self-approval",
+      "stage": "risk-management",
+      "device_class": "IIa",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "R1",
+      "evidence": [
+        {
+          "kind": "hazard-log",
+          "ref": "doc/hz-9",
+          "at": "2026-09-11"
+        }
+      ],
+      "rule_version": "iso-14971-2019",
+      "owner": "seat-e",
+      "approver": "seat-e",
+      "expect": {
+        "verdict": "fail",
+        "code": "L09"
+      }
+    },
+    {
+      "id": "L13-no-approver",
+      "stage": "verification-validation",
+      "device_class": "IIa",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "V1",
+      "evidence": [
+        {
+          "kind": "verification-report",
+          "ref": "doc/vr-4",
+          "at": "2026-09-25"
+        }
+      ],
+      "rule_version": "iec-62304-2006-a1",
+      "owner": "seat-e",
+      "approver": "",
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "L08"
+      }
+    },
+    {
+      "id": "S1-qualified",
+      "kind": "supplier",
+      "supplier": "components-ltd",
+      "tier": 1,
+      "qualification": [
+        {
+          "kind": "iso-13485-certificate",
+          "ref": "cert/13485-1",
+          "valid_to": "2027-06-30"
+        }
+      ],
+      "audit": {
+        "ref": "audit/2026-05",
+        "valid_to": "2027-05-31"
+      },
+      "critical_component": true,
+      "change_notice": {
+        "ref": "cn/2026-08",
+        "at": "2026-08-14"
+      },
+      "flow_down": [],
+      "expect": {
+        "verdict": "pass",
+        "code": null
+      }
+    },
+    {
+      "id": "S2-no-tier",
+      "kind": "supplier",
+      "supplier": "boards-inc",
+      "tier": null,
+      "qualification": [
+        {
+          "kind": "iso-13485-certificate",
+          "ref": "cert/13485-2",
+          "valid_to": "2027-01-31"
+        }
+      ],
+      "audit": {
+        "ref": "audit/2026-02",
+        "valid_to": "2027-02-28"
+      },
+      "critical_component": false,
+      "change_notice": {},
+      "flow_down": [],
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "S01"
+      }
+    },
+    {
+      "id": "S3-no-qual",
+      "kind": "supplier",
+      "supplier": "coatings-gmbh",
+      "tier": 1,
+      "qualification": [],
+      "audit": {
+        "ref": "audit/2026-03",
+        "valid_to": "2027-03-31"
+      },
+      "critical_component": false,
+      "change_notice": {},
+      "flow_down": [],
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "S02"
+      }
+    },
+    {
+      "id": "S4-audit-expired",
+      "kind": "supplier",
+      "supplier": "sterilisation-ab",
+      "tier": 1,
+      "qualification": [
+        {
+          "kind": "iso-13485-certificate",
+          "ref": "cert/13485-3",
+          "valid_to": "2026-11-30"
+        }
+      ],
+      "audit": {
+        "ref": "audit/2025-11",
+        "valid_to": "2026-11-15"
+      },
+      "critical_component": false,
+      "change_notice": {},
+      "flow_down": [],
+      "expect": {
+        "verdict": "fail",
+        "code": "S03"
+      }
+    },
+    {
+      "id": "S5-critical-no-notice",
+      "kind": "supplier",
+      "supplier": "optics-oy",
+      "tier": 1,
+      "qualification": [
+        {
+          "kind": "iso-13485-certificate",
+          "ref": "cert/13485-4",
+          "valid_to": "2027-08-31"
+        }
+      ],
+      "audit": {
+        "ref": "audit/2026-06",
+        "valid_to": "2027-06-30"
+      },
+      "critical_component": true,
+      "change_notice": {},
+      "flow_down": [],
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "S04"
+      }
+    },
+    {
+      "id": "S6-tier2-no-flowdown",
+      "kind": "supplier",
+      "supplier": "assemblies-pt",
+      "tier": 2,
+      "qualification": [
+        {
+          "kind": "iso-13485-certificate",
+          "ref": "cert/13485-5",
+          "valid_to": "2027-04-30"
+        }
+      ],
+      "audit": {
+        "ref": "audit/2026-04",
+        "valid_to": "2027-04-30"
+      },
+      "critical_component": false,
+      "change_notice": {},
+      "flow_down": [],
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "S05"
+      }
+    },
+    {
+      "id": "L14-vigilance",
+      "stage": "vigilance",
+      "device_class": "IIa",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "G1",
+      "evidence": [
+        {
+          "kind": "incident-report",
+          "ref": "doc/ir-1",
+          "at": "2026-11-20"
+        },
+        {
+          "kind": "trend-report",
+          "ref": "doc/tr-1",
+          "at": "2026-11-21"
+        }
+      ],
+      "rule_version": "mdr-2017-745-r1",
+      "owner": "seat-a",
+      "approver": "human-1",
+      "expect": {
+        "verdict": "pass",
+        "code": null
+      }
+    },
+    {
+      "id": "L15-sw-update",
+      "stage": "software-update",
+      "device_class": "IIa",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "O1",
+      "evidence": [
+        {
+          "kind": "change-impact-analysis",
+          "ref": "doc/cia-2",
+          "at": "2026-11-22"
+        },
+        {
+          "kind": "regression-report",
+          "ref": "doc/rr-2",
+          "at": "2026-11-23"
+        }
+      ],
+      "rule_version": "iec-62304-2006-a1",
+      "owner": "seat-b",
+      "approver": "human-1",
+      "expect": {
+        "verdict": "pass",
+        "code": null
+      }
+    },
+    {
+      "id": "L16-packaging",
+      "stage": "packaging-sterility",
+      "device_class": "IIa",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "K1",
+      "evidence": [
+        {
+          "kind": "sterility-validation",
+          "ref": "doc/sv-1",
+          "at": "2026-10-20"
+        },
+        {
+          "kind": "shelf-life-study",
+          "ref": "doc/sl-1",
+          "at": "2026-10-21"
+        }
+      ],
+      "rule_version": "iso-13485-2016",
+      "owner": "seat-c",
+      "approver": "human-2",
+      "expect": {
+        "verdict": "pass",
+        "code": null
+      }
+    },
+    {
+      "id": "L17-re-eval",
+      "stage": "periodic-re-evaluation",
+      "device_class": "IIa",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "E1",
+      "evidence": [],
+      "rule_version": "mdr-2017-745-r1",
+      "owner": "seat-b",
+      "approver": "human-2",
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "L05"
+      }
+    },
+    {
+      "id": "L18-trace",
+      "stage": "distribution-traceability",
+      "device_class": "IIa",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "T1",
+      "evidence": [],
+      "rule_version": "mdr-2017-745-r1",
+      "owner": "seat-c",
+      "approver": "human-3",
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "L05"
+      }
+    },
+    {
+      "id": "L19-vigilance-undated",
+      "stage": "vigilance",
+      "device_class": "IIa",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "G1",
+      "evidence": [
+        {
+          "kind": "incident-report",
+          "ref": "doc/ir-2",
+          "at": ""
+        },
+        {
+          "kind": "trend-report",
+          "ref": "doc/tr-2",
+          "at": "2026-11-25"
+        }
+      ],
+      "rule_version": "mdr-2017-745-r1",
+      "owner": "seat-d",
+      "approver": "human-3",
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "L06"
+      }
+    },
+    {
+      "id": "L20-sw-unpinned",
+      "stage": "software-update",
+      "device_class": "IIa",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "O1",
+      "evidence": [
+        {
+          "kind": "regression-report",
+          "ref": "doc/rr-3",
+          "at": "2026-11-26"
+        }
+      ],
+      "rule_version": "iec-62304-2015",
+      "owner": "seat-d",
+      "approver": "human-3",
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "L07"
+      }
+    },
+    {
+      "id": "L21-trace-wrong-obligation",
+      "stage": "distribution-traceability",
+      "device_class": "IIa",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "G1",
+      "evidence": [
+        {
+          "kind": "distribution-record",
+          "ref": "doc/dr-1",
+          "at": "2026-11-27"
+        }
+      ],
+      "rule_version": "mdr-2017-745-r1",
+      "owner": "seat-e",
+      "approver": "human-1",
+      "expect": {
+        "verdict": "fail",
+        "code": "L04"
+      }
+    },
+    {
+      "id": "L22-re-eval-self-approval",
+      "stage": "periodic-re-evaluation",
+      "device_class": "IIa",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "E1",
+      "evidence": [
+        {
+          "kind": "ce-update",
+          "ref": "doc/ce-2",
+          "at": "2026-11-28"
+        },
+        {
+          "kind": "pms-feed",
+          "ref": "doc/pf-2",
+          "at": "2026-11-29"
+        }
+      ],
+      "rule_version": "mdr-2017-745-r1",
+      "owner": "seat-e",
+      "approver": "seat-e",
+      "expect": {
+        "verdict": "fail",
+        "code": "L09"
+      }
+    },
+    {
+      "id": "L23-packaging-no-approver",
+      "stage": "packaging-sterility",
+      "device_class": "IIa",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "K1",
+      "evidence": [
+        {
+          "kind": "sterility-validation",
+          "ref": "doc/sv-2",
+          "at": "2026-10-22"
+        }
+      ],
+      "rule_version": "iso-13485-2016",
+      "owner": "seat-a",
+      "approver": "",
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "L08"
+      }
+    },
+    {
+      "id": "S7-tier2-flowdown",
+      "kind": "supplier",
+      "supplier": "assemblies-pt",
+      "tier": 2,
+      "qualification": [
+        {
+          "kind": "iso-13485-certificate",
+          "ref": "cert/13485-6",
+          "valid_to": "2027-04-30"
+        }
+      ],
+      "audit": {
+        "ref": "audit/2026-04",
+        "valid_to": "2027-04-30"
+      },
+      "critical_component": false,
+      "change_notice": {},
+      "flow_down": [
+        {
+          "supplier": "boards-inc",
+          "ref": "fd/2026-01"
+        },
+        {
+          "supplier": "coatings-gmbh",
+          "ref": "fd/2026-02"
+        }
+      ],
+      "expect": {
+        "verdict": "pass",
+        "code": null
+      }
+    },
+    {
+      "id": "S8-tier3-no-chain",
+      "kind": "supplier",
+      "supplier": "sub-optics-oy",
+      "tier": 3,
+      "qualification": [
+        {
+          "kind": "iso-13485-certificate",
+          "ref": "cert/13485-7",
+          "valid_to": "2027-09-30"
+        }
+      ],
+      "audit": {
+        "ref": "audit/2026-07",
+        "valid_to": "2027-07-31"
+      },
+      "critical_component": false,
+      "change_notice": {},
+      "flow_down": [],
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "S08"
+      }
+    },
+    {
+      "id": "S9-outsourced-no-process",
+      "kind": "supplier",
+      "supplier": "sterilisation-ab",
+      "tier": 1,
+      "qualification": [
+        {
+          "kind": "iso-13485-certificate",
+          "ref": "cert/13485-8",
+          "valid_to": "2027-02-28"
+        }
+      ],
+      "audit": {
+        "ref": "audit/2026-02",
+        "valid_to": "2027-02-28"
+      },
+      "critical_component": true,
+      "change_notice": {
+        "ref": "cn/2026-09",
+        "at": "2026-09-01"
+      },
+      "outsource_process": true,
+      "flow_down": [],
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "S06"
+      }
+    },
+    {
+      "id": "S10-flowdown-incomplete",
+      "kind": "supplier",
+      "supplier": "assemblies-pt",
+      "tier": 2,
+      "qualification": [
+        {
+          "kind": "iso-13485-certificate",
+          "ref": "cert/13485-9",
+          "valid_to": "2027-05-31"
+        }
+      ],
+      "audit": {
+        "ref": "audit/2026-05",
+        "valid_to": "2027-05-31"
+      },
+      "critical_component": false,
+      "change_notice": {},
+      "flow_down": [
+        {
+          "supplier": "",
+          "ref": ""
+        }
+      ],
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "S07"
+      }
+    },
+    {
+      "id": "C1-iib-pass",
+      "stage": "risk-management",
+      "device_class": "IIb",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "R1",
+      "evidence": [
+        {
+          "kind": "hazard-log",
+          "ref": "doc/c1iib-0",
+          "at": "2026-11-10"
+        },
+        {
+          "kind": "risk-control-record",
+          "ref": "doc/c1iib-1",
+          "at": "2026-11-11"
+        },
+        {
+          "kind": "classification-rationale",
+          "ref": "doc/c1iib-2",
+          "at": "2026-11-12"
+        }
+      ],
+      "rule_version": "mdr-2017-745-r1",
+      "owner": "seat-a",
+      "approver": "human-1",
+      "expect": {
+        "verdict": "pass",
+        "code": null
+      }
+    },
+    {
+      "id": "C2-iib-no-rationale",
+      "stage": "risk-management",
+      "device_class": "IIb",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "R1",
+      "evidence": [
+        {
+          "kind": "hazard-log",
+          "ref": "doc/c2iib-0",
+          "at": "2026-11-10"
+        },
+        {
+          "kind": "risk-control-record",
+          "ref": "doc/c2iib-1",
+          "at": "2026-11-11"
+        }
+      ],
+      "rule_version": "mdr-2017-745-r1",
+      "owner": "seat-a",
+      "approver": "human-1",
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "L10"
+      }
+    },
+    {
+      "id": "C3-iib-unknown-class",
+      "stage": "risk-management",
+      "device_class": "IIc",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "R1",
+      "evidence": [
+        {
+          "kind": "hazard-log",
+          "ref": "doc/c3iib-0",
+          "at": "2026-11-10"
+        },
+        {
+          "kind": "risk-control-record",
+          "ref": "doc/c3iib-1",
+          "at": "2026-11-11"
+        },
+        {
+          "kind": "classification-rationale",
+          "ref": "doc/c3iib-2",
+          "at": "2026-11-12"
+        }
+      ],
+      "rule_version": "mdr-2017-745-r1",
+      "owner": "seat-b",
+      "approver": "human-1",
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "L11"
+      }
+    },
+    {
+      "id": "C4-iii-pass",
+      "stage": "clinical-evaluation",
+      "device_class": "III",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "C1",
+      "evidence": [
+        {
+          "kind": "clinical-evaluation-report",
+          "ref": "doc/c4iii-0",
+          "at": "2026-11-10"
+        },
+        {
+          "kind": "literature-review",
+          "ref": "doc/c4iii-1",
+          "at": "2026-11-11"
+        },
+        {
+          "kind": "classification-rationale",
+          "ref": "doc/c4iii-2",
+          "at": "2026-11-12"
+        },
+        {
+          "kind": "notified-body-opinion",
+          "ref": "doc/c4iii-3",
+          "at": "2026-11-13"
+        }
+      ],
+      "rule_version": "mdr-2017-745-r1",
+      "owner": "seat-b",
+      "approver": "human-2",
+      "expect": {
+        "verdict": "pass",
+        "code": null
+      }
+    },
+    {
+      "id": "C5-iii-no-opinion",
+      "stage": "clinical-evaluation",
+      "device_class": "III",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "C1",
+      "evidence": [
+        {
+          "kind": "clinical-evaluation-report",
+          "ref": "doc/c5iii-0",
+          "at": "2026-11-10"
+        },
+        {
+          "kind": "literature-review",
+          "ref": "doc/c5iii-1",
+          "at": "2026-11-11"
+        },
+        {
+          "kind": "classification-rationale",
+          "ref": "doc/c5iii-2",
+          "at": "2026-11-12"
+        }
+      ],
+      "rule_version": "mdr-2017-745-r1",
+      "owner": "seat-b",
+      "approver": "human-2",
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "L10"
+      }
+    },
+    {
+      "id": "C6-iii-wrong-obligation",
+      "stage": "clinical-evaluation",
+      "device_class": "III",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "R1",
+      "evidence": [
+        {
+          "kind": "clinical-evaluation-report",
+          "ref": "doc/c6iii-0",
+          "at": "2026-11-10"
+        },
+        {
+          "kind": "literature-review",
+          "ref": "doc/c6iii-1",
+          "at": "2026-11-11"
+        },
+        {
+          "kind": "classification-rationale",
+          "ref": "doc/c6iii-2",
+          "at": "2026-11-12"
+        },
+        {
+          "kind": "notified-body-opinion",
+          "ref": "doc/c6iii-3",
+          "at": "2026-11-13"
+        }
+      ],
+      "rule_version": "mdr-2017-745-r1",
+      "owner": "seat-c",
+      "approver": "human-2",
+      "expect": {
+        "verdict": "fail",
+        "code": "L04"
+      }
+    },
+    {
+      "id": "C7-ivd-pass",
+      "stage": "verification-validation",
+      "device_class": "IVD",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "V1",
+      "evidence": [
+        {
+          "kind": "verification-report",
+          "ref": "doc/c7ivd-0",
+          "at": "2026-11-10"
+        },
+        {
+          "kind": "validation-report",
+          "ref": "doc/c7ivd-1",
+          "at": "2026-11-11"
+        },
+        {
+          "kind": "analytical-performance-report",
+          "ref": "doc/c7ivd-2",
+          "at": "2026-11-12"
+        },
+        {
+          "kind": "classification-rationale",
+          "ref": "doc/c7ivd-3",
+          "at": "2026-11-13"
+        }
+      ],
+      "rule_version": "mdr-2017-745-r1",
+      "owner": "seat-c",
+      "approver": "human-3",
+      "expect": {
+        "verdict": "pass",
+        "code": null
+      }
+    },
+    {
+      "id": "C8-ivd-no-analytical",
+      "stage": "verification-validation",
+      "device_class": "IVD",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "V1",
+      "evidence": [
+        {
+          "kind": "verification-report",
+          "ref": "doc/c8ivd-0",
+          "at": "2026-11-10"
+        },
+        {
+          "kind": "validation-report",
+          "ref": "doc/c8ivd-1",
+          "at": "2026-11-11"
+        },
+        {
+          "kind": "classification-rationale",
+          "ref": "doc/c8ivd-2",
+          "at": "2026-11-12"
+        }
+      ],
+      "rule_version": "mdr-2017-745-r1",
+      "owner": "seat-c",
+      "approver": "human-3",
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "L10"
+      }
+    },
+    {
+      "id": "C9-ivd-undated",
+      "stage": "verification-validation",
+      "device_class": "IVD",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "V1",
+      "evidence": [
+        {
+          "kind": "verification-report",
+          "ref": "doc/c9ivd-0",
+          "at": "2026-11-10"
+        },
+        {
+          "kind": "validation-report",
+          "ref": "doc/c9ivd-1",
+          "at": ""
+        },
+        {
+          "kind": "analytical-performance-report",
+          "ref": "doc/c9ivd-2",
+          "at": "2026-11-12"
+        },
+        {
+          "kind": "classification-rationale",
+          "ref": "doc/c9ivd-3",
+          "at": "2026-11-13"
+        }
+      ],
+      "rule_version": "mdr-2017-745-r1",
+      "owner": "seat-d",
+      "approver": "human-3",
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "L06"
+      }
+    },
+    {
+      "id": "C10-iib-self-approval",
+      "stage": "vigilance",
+      "device_class": "IIb",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "G1",
+      "evidence": [
+        {
+          "kind": "incident-report",
+          "ref": "doc/c10ii-0",
+          "at": "2026-11-10"
+        },
+        {
+          "kind": "trend-report",
+          "ref": "doc/c10ii-1",
+          "at": "2026-11-11"
+        },
+        {
+          "kind": "classification-rationale",
+          "ref": "doc/c10ii-2",
+          "at": "2026-11-12"
+        }
+      ],
+      "rule_version": "mdr-2017-745-r1",
+      "owner": "seat-e",
+      "approver": "seat-e",
+      "expect": {
+        "verdict": "fail",
+        "code": "L09"
+      }
+    },
+    {
+      "id": "C11-iii-no-approver",
+      "stage": "post-market-surveillance",
+      "device_class": "III",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "P1",
+      "evidence": [
+        {
+          "kind": "pms-plan",
+          "ref": "doc/c11ii-0",
+          "at": "2026-11-10"
+        },
+        {
+          "kind": "event-log",
+          "ref": "doc/c11ii-1",
+          "at": "2026-11-11"
+        },
+        {
+          "kind": "classification-rationale",
+          "ref": "doc/c11ii-2",
+          "at": "2026-11-12"
+        },
+        {
+          "kind": "notified-body-opinion",
+          "ref": "doc/c11ii-3",
+          "at": "2026-11-13"
+        }
+      ],
+      "rule_version": "mdr-2017-745-r1",
+      "owner": "seat-e",
+      "approver": "",
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "L08"
+      }
+    },
+    {
+      "id": "C12-ivd-wrong-obligation",
+      "stage": "distribution-traceability",
+      "device_class": "IVD",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "G1",
+      "evidence": [
+        {
+          "kind": "distribution-record",
+          "ref": "doc/c12iv-0",
+          "at": "2026-11-10"
+        },
+        {
+          "kind": "udi-carrier-proof",
+          "ref": "doc/c12iv-1",
+          "at": "2026-11-11"
+        },
+        {
+          "kind": "analytical-performance-report",
+          "ref": "doc/c12iv-2",
+          "at": "2026-11-12"
+        },
+        {
+          "kind": "classification-rationale",
+          "ref": "doc/c12iv-3",
+          "at": "2026-11-13"
+        }
+      ],
+      "rule_version": "mdr-2017-745-r1",
+      "owner": "seat-a",
+      "approver": "human-1",
+      "expect": {
+        "verdict": "fail",
+        "code": "L04"
+      }
+    },
+    {
+      "id": "C13-iib-packaging",
+      "stage": "packaging-sterility",
+      "device_class": "IIb",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "K1",
+      "evidence": [
+        {
+          "kind": "sterility-validation",
+          "ref": "doc/c13ii-0",
+          "at": "2026-11-10"
+        },
+        {
+          "kind": "shelf-life-study",
+          "ref": "doc/c13ii-1",
+          "at": "2026-11-11"
+        },
+        {
+          "kind": "classification-rationale",
+          "ref": "doc/c13ii-2",
+          "at": "2026-11-12"
+        }
+      ],
+      "rule_version": "mdr-2017-745-r1",
+      "owner": "seat-b",
+      "approver": "human-2",
+      "expect": {
+        "verdict": "pass",
+        "code": null
+      }
+    },
+    {
+      "id": "C14-iii-change",
+      "stage": "change-control",
+      "device_class": "III",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "X1",
+      "evidence": [
+        {
+          "kind": "change-request",
+          "ref": "doc/c14ii-0",
+          "at": "2026-11-10"
+        },
+        {
+          "kind": "impact-assessment",
+          "ref": "doc/c14ii-1",
+          "at": "2026-11-11"
+        },
+        {
+          "kind": "classification-rationale",
+          "ref": "doc/c14ii-2",
+          "at": "2026-11-12"
+        },
+        {
+          "kind": "notified-body-opinion",
+          "ref": "doc/c14ii-3",
+          "at": "2026-11-13"
+        }
+      ],
+      "rule_version": "mdr-2017-745-r1",
+      "owner": "seat-c",
+      "approver": "human-3",
+      "expect": {
+        "verdict": "pass",
+        "code": null
+      }
+    },
+    {
+      "id": "C15-ivd-re-eval",
+      "stage": "periodic-re-evaluation",
+      "device_class": "IVD",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "E1",
+      "evidence": [
+        {
+          "kind": "ce-update",
+          "ref": "doc/c15iv-0",
+          "at": "2026-11-10"
+        },
+        {
+          "kind": "pms-feed",
+          "ref": "doc/c15iv-1",
+          "at": "2026-11-11"
+        },
+        {
+          "kind": "analytical-performance-report",
+          "ref": "doc/c15iv-2",
+          "at": "2026-11-12"
+        },
+        {
+          "kind": "classification-rationale",
+          "ref": "doc/c15iv-3",
+          "at": "2026-11-13"
+        }
+      ],
+      "rule_version": "mdr-2017-745-r1",
+      "owner": "seat-d",
+      "approver": "human-1",
+      "expect": {
+        "verdict": "pass",
+        "code": null
+      }
+    },
+    {
+      "id": "C16-iib-sw-update",
+      "stage": "software-update",
+      "device_class": "IIb",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "O1",
+      "evidence": [
+        {
+          "kind": "change-impact-analysis",
+          "ref": "doc/c16ii-0",
+          "at": "2026-11-10"
+        },
+        {
+          "kind": "regression-report",
+          "ref": "doc/c16ii-1",
+          "at": "2026-11-11"
+        },
+        {
+          "kind": "classification-rationale",
+          "ref": "doc/c16ii-2",
+          "at": "2026-11-12"
+        }
+      ],
+      "rule_version": "mdr-2017-745-r1",
+      "owner": "seat-d",
+      "approver": "human-2",
+      "expect": {
+        "verdict": "pass",
+        "code": null
+      }
+    },
+    {
+      "id": "C17-iii-vigilance",
+      "stage": "vigilance",
+      "device_class": "III",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "G1",
+      "evidence": [
+        {
+          "kind": "incident-report",
+          "ref": "doc/c17ii-0",
+          "at": "2026-11-10"
+        },
+        {
+          "kind": "trend-report",
+          "ref": "doc/c17ii-1",
+          "at": "2026-11-11"
+        },
+        {
+          "kind": "classification-rationale",
+          "ref": "doc/c17ii-2",
+          "at": "2026-11-12"
+        },
+        {
+          "kind": "notified-body-opinion",
+          "ref": "doc/c17ii-3",
+          "at": "2026-11-13"
+        }
+      ],
+      "rule_version": "mdr-2017-745-r1",
+      "owner": "seat-a",
+      "approver": "human-1",
+      "expect": {
+        "verdict": "pass",
+        "code": null
+      }
+    },
+    {
+      "id": "C18-ivd-label",
+      "stage": "labelling-udi",
+      "device_class": "IVD",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "U1",
+      "evidence": [
+        {
+          "kind": "label-proof",
+          "ref": "doc/c18iv-0",
+          "at": "2026-11-10"
+        },
+        {
+          "kind": "udi-record",
+          "ref": "doc/c18iv-1",
+          "at": "2026-11-11"
+        },
+        {
+          "kind": "analytical-performance-report",
+          "ref": "doc/c18iv-2",
+          "at": "2026-11-12"
+        },
+        {
+          "kind": "classification-rationale",
+          "ref": "doc/c18iv-3",
+          "at": "2026-11-13"
+        }
+      ],
+      "rule_version": "mdr-2017-745-r1",
+      "owner": "seat-b",
+      "approver": "human-2",
+      "expect": {
+        "verdict": "pass",
+        "code": null
+      }
+    },
+    {
+      "id": "S11-t3-chain",
+      "kind": "supplier",
+      "tier": 3,
+      "qualification": [
+        {
+          "kind": "iso-13485-cert",
+          "ref": "cert/13485",
+          "valid_to": "2027-06-30"
+        }
+      ],
+      "audit": {
+        "ref": "audit/2026-05",
+        "valid_to": "2027-05-31"
+      },
+      "expect": {
+        "verdict": "pass",
+        "code": null
+      },
+      "chain": [
+        {
+          "supplier": "S7-tier2-flowdown",
+          "ref": "flow/2026-08"
+        }
+      ]
+    },
+    {
+      "id": "S12-t3-chain-absent",
+      "kind": "supplier",
+      "tier": 3,
+      "qualification": [
+        {
+          "kind": "iso-13485-cert",
+          "ref": "cert/13485",
+          "valid_to": "2027-06-30"
+        }
+      ],
+      "audit": {
+        "ref": "audit/2026-05",
+        "valid_to": "2027-05-31"
+      },
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "S08"
+      }
+    },
+    {
+      "id": "S13-t3-chain-unknown",
+      "kind": "supplier",
+      "tier": 3,
+      "qualification": [
+        {
+          "kind": "iso-13485-cert",
+          "ref": "cert/13485",
+          "valid_to": "2027-06-30"
+        }
+      ],
+      "audit": {
+        "ref": "audit/2026-05",
+        "valid_to": "2027-05-31"
+      },
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "S09"
+      },
+      "chain": [
+        {
+          "supplier": "S99-ghost",
+          "ref": "flow/x"
+        }
+      ]
+    },
+    {
+      "id": "S14-t3-chain-self",
+      "kind": "supplier",
+      "tier": 3,
+      "qualification": [
+        {
+          "kind": "iso-13485-cert",
+          "ref": "cert/13485",
+          "valid_to": "2027-06-30"
+        }
+      ],
+      "audit": {
+        "ref": "audit/2026-05",
+        "valid_to": "2027-05-31"
+      },
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "S09"
+      },
+      "chain": [
+        {
+          "supplier": "S14-t3-chain-self",
+          "ref": "flow/y"
+        }
+      ]
+    },
+    {
+      "id": "S15-t3-outsource-no-verification",
+      "kind": "supplier",
+      "tier": 3,
+      "qualification": [
+        {
+          "kind": "iso-13485-cert",
+          "ref": "cert/13485",
+          "valid_to": "2027-06-30"
+        }
+      ],
+      "audit": {
+        "ref": "audit/2026-05",
+        "valid_to": "2027-05-31"
+      },
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "S10"
+      },
+      "chain": [
+        {
+          "supplier": "S7-tier2-flowdown",
+          "ref": "flow/2026-08"
+        }
+      ],
+      "outsource_process": "sterilisation",
+      "process_record": {
+        "ref": "process/sterilisation-2026",
+        "owner": "tier3"
+      }
+    },
+    {
+      "id": "S16-t3-outsource-verified",
+      "kind": "supplier",
+      "tier": 3,
+      "qualification": [
+        {
+          "kind": "iso-13485-cert",
+          "ref": "cert/13485",
+          "valid_to": "2027-06-30"
+        }
+      ],
+      "audit": {
+        "ref": "audit/2026-05",
+        "valid_to": "2027-05-31"
+      },
+      "expect": {
+        "verdict": "pass",
+        "code": null
+      },
+      "chain": [
+        {
+          "supplier": "S7-tier2-flowdown",
+          "ref": "flow/2026-08"
+        }
+      ],
+      "outsource_process": "sterilisation",
+      "verification": {
+        "ref": "verify/2026-07",
+        "valid_to": "2027-01-31"
+      },
+      "process_record": {
+        "ref": "process/sterilisation-2026",
+        "owner": "tier3"
+      }
+    },
+    {
+      "id": "S17-t3-audit-expired",
+      "kind": "supplier",
+      "tier": 3,
+      "qualification": [
+        {
+          "kind": "iso-13485-cert",
+          "ref": "cert/13485",
+          "valid_to": "2027-06-30"
+        }
+      ],
+      "audit": {
+        "ref": "audit/2024-03",
+        "valid_to": "2025-03-31"
+      },
+      "expect": {
+        "verdict": "fail",
+        "code": "S03"
+      },
+      "chain": [
+        {
+          "supplier": "S7-tier2-flowdown",
+          "ref": "flow/2026-08"
+        }
+      ]
+    },
+    {
+      "id": "S18-t3-critical-no-notice",
+      "kind": "supplier",
+      "tier": 3,
+      "qualification": [
+        {
+          "kind": "iso-13485-cert",
+          "ref": "cert/13485",
+          "valid_to": "2027-06-30"
+        }
+      ],
+      "audit": {
+        "ref": "audit/2026-05",
+        "valid_to": "2027-05-31"
+      },
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "S04"
+      },
+      "chain": [
+        {
+          "supplier": "S7-tier2-flowdown",
+          "ref": "flow/2026-08"
+        }
+      ],
+      "critical_component": true
+    },
+    {
+      "id": "S19-t3-no-qual",
+      "kind": "supplier",
+      "tier": 3,
+      "qualification": [],
+      "audit": null,
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "S02"
+      },
+      "chain": [
+        {
+          "supplier": "S7-tier2-flowdown",
+          "ref": "flow/2026-08"
+        }
+      ]
+    },
+    {
+      "id": "S20-t2-no-chain",
+      "kind": "supplier",
+      "tier": 2,
+      "qualification": [
+        {
+          "kind": "iso-13485-cert",
+          "ref": "cert/13485",
+          "valid_to": "2027-06-30"
+        }
+      ],
+      "audit": {
+        "ref": "audit/2026-05",
+        "valid_to": "2027-05-31"
+      },
+      "expect": {
+        "verdict": "pass",
+        "code": null
+      },
+      "flow_down": [
+        {
+          "supplier": "S11-t3-chain",
+          "ref": "flow/2026-09"
+        }
+      ]
+    },
+    {
+      "id": "S21-t3-chain-no-ref",
+      "kind": "supplier",
+      "tier": 3,
+      "qualification": [
+        {
+          "kind": "iso-13485-cert",
+          "ref": "cert/13485",
+          "valid_to": "2027-06-30"
+        }
+      ],
+      "audit": {
+        "ref": "audit/2026-05",
+        "valid_to": "2027-05-31"
+      },
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "S07"
+      },
+      "chain": [
+        {
+          "supplier": "S7-tier2-flowdown"
+        }
+      ]
+    },
+    {
+      "id": "S22-t3-minimal",
+      "kind": "supplier",
+      "tier": 3,
+      "qualification": [
+        {
+          "kind": "iso-13485-cert",
+          "ref": "cert/13485",
+          "valid_to": "2027-06-30"
+        }
+      ],
+      "audit": {
+        "ref": "audit/2026-05",
+        "valid_to": "2027-05-31"
+      },
+      "expect": {
+        "verdict": "pass",
+        "code": null
+      },
+      "chain": [
+        {
+          "supplier": "S7-tier2-flowdown",
+          "ref": "flow/2026-08"
+        }
+      ]
+    },
+    {
+      "id": "F1-closure-pass",
+      "kind": "closure",
+      "capa_ref": "capa/2026-071",
+      "intended_use": "triage support for a radiology reading queue",
+      "steps": {
+        "containment": {
+          "ref": "capa/2026-06-01",
+          "at": "2026-06-01",
+          "by": "a"
+        },
+        "root-cause": {
+          "ref": "capa/2026-06-04",
+          "at": "2026-06-04",
+          "by": "a"
+        },
+        "action": {
+          "ref": "capa/2026-06-10",
+          "at": "2026-06-10",
+          "by": "b"
+        },
+        "effectiveness": {
+          "ref": "capa/2026-07-15",
+          "at": "2026-07-15",
+          "by": "c"
+        }
+      },
+      "closed_at": "2026-07-20",
+      "status": "closed",
+      "expect": {
+        "verdict": "pass",
+        "code": null
+      },
+      "vigilance_ref": "C17-iii-vigilance"
+    },
+    {
+      "id": "F2-no-capa-ref",
+      "kind": "closure",
+      "capa_ref": "",
+      "intended_use": "triage support for a radiology reading queue",
+      "steps": {
+        "containment": {
+          "ref": "capa/2026-06-01",
+          "at": "2026-06-01",
+          "by": "a"
+        },
+        "root-cause": {
+          "ref": "capa/2026-06-04",
+          "at": "2026-06-04",
+          "by": "a"
+        },
+        "action": {
+          "ref": "capa/2026-06-10",
+          "at": "2026-06-10",
+          "by": "b"
+        },
+        "effectiveness": {
+          "ref": "capa/2026-07-15",
+          "at": "2026-07-15",
+          "by": "c"
+        }
+      },
+      "closed_at": "2026-07-20",
+      "status": "closed",
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "F01"
+      }
+    },
+    {
+      "id": "F3-no-containment",
+      "kind": "closure",
+      "capa_ref": "capa/2026-071",
+      "intended_use": "triage support for a radiology reading queue",
+      "steps": {
+        "root-cause": {
+          "ref": "capa/2026-06-04",
+          "at": "2026-06-04",
+          "by": "a"
+        },
+        "action": {
+          "ref": "capa/2026-06-10",
+          "at": "2026-06-10",
+          "by": "b"
+        },
+        "effectiveness": {
+          "ref": "capa/2026-07-15",
+          "at": "2026-07-15",
+          "by": "c"
+        }
+      },
+      "closed_at": "2026-07-20",
+      "status": "closed",
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "F02"
+      }
+    },
+    {
+      "id": "F4-no-root-cause",
+      "kind": "closure",
+      "capa_ref": "capa/2026-071",
+      "intended_use": "triage support for a radiology reading queue",
+      "steps": {
+        "containment": {
+          "ref": "capa/2026-06-01",
+          "at": "2026-06-01",
+          "by": "a"
+        },
+        "action": {
+          "ref": "capa/2026-06-10",
+          "at": "2026-06-10",
+          "by": "b"
+        },
+        "effectiveness": {
+          "ref": "capa/2026-07-15",
+          "at": "2026-07-15",
+          "by": "c"
+        }
+      },
+      "closed_at": "2026-07-20",
+      "status": "closed",
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "F03"
+      }
+    },
+    {
+      "id": "F5-no-action",
+      "kind": "closure",
+      "capa_ref": "capa/2026-071",
+      "intended_use": "triage support for a radiology reading queue",
+      "steps": {
+        "containment": {
+          "ref": "capa/2026-06-01",
+          "at": "2026-06-01",
+          "by": "a"
+        },
+        "root-cause": {
+          "ref": "capa/2026-06-04",
+          "at": "2026-06-04",
+          "by": "a"
+        },
+        "effectiveness": {
+          "ref": "capa/2026-07-15",
+          "at": "2026-07-15",
+          "by": "c"
+        }
+      },
+      "closed_at": "2026-07-20",
+      "status": "closed",
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "F04"
+      }
+    },
+    {
+      "id": "F6-no-effectiveness",
+      "kind": "closure",
+      "capa_ref": "capa/2026-071",
+      "intended_use": "triage support for a radiology reading queue",
+      "steps": {
+        "containment": {
+          "ref": "capa/2026-06-01",
+          "at": "2026-06-01",
+          "by": "a"
+        },
+        "root-cause": {
+          "ref": "capa/2026-06-04",
+          "at": "2026-06-04",
+          "by": "a"
+        },
+        "action": {
+          "ref": "capa/2026-06-10",
+          "at": "2026-06-10",
+          "by": "b"
+        }
+      },
+      "closed_at": "2026-07-20",
+      "status": "closed",
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "F05"
+      }
+    },
+    {
+      "id": "F7-steps-out-of-order",
+      "kind": "closure",
+      "capa_ref": "capa/2026-071",
+      "intended_use": "triage support for a radiology reading queue",
+      "steps": {
+        "containment": {
+          "ref": "capa/2026-06-20",
+          "at": "2026-06-20",
+          "by": "a"
+        },
+        "root-cause": {
+          "ref": "capa/2026-06-04",
+          "at": "2026-06-04",
+          "by": "a"
+        },
+        "action": {
+          "ref": "capa/2026-06-10",
+          "at": "2026-06-10",
+          "by": "b"
+        },
+        "effectiveness": {
+          "ref": "capa/2026-07-15",
+          "at": "2026-07-15",
+          "by": "c"
+        }
+      },
+      "closed_at": "2026-07-20",
+      "status": "closed",
+      "expect": {
+        "verdict": "fail",
+        "code": "F06"
+      }
+    },
+    {
+      "id": "F8-self-verified",
+      "kind": "closure",
+      "capa_ref": "capa/2026-071",
+      "intended_use": "triage support for a radiology reading queue",
+      "steps": {
+        "containment": {
+          "ref": "capa/2026-06-01",
+          "at": "2026-06-01",
+          "by": "a"
+        },
+        "root-cause": {
+          "ref": "capa/2026-06-04",
+          "at": "2026-06-04",
+          "by": "a"
+        },
+        "action": {
+          "ref": "capa/2026-06-10",
+          "at": "2026-06-10",
+          "by": "b"
+        },
+        "effectiveness": {
+          "ref": "capa/2026-07-15",
+          "at": "2026-07-15",
+          "by": "b"
+        }
+      },
+      "closed_at": "2026-07-20",
+      "status": "closed",
+      "expect": {
+        "verdict": "fail",
+        "code": "F07"
+      }
+    },
+    {
+      "id": "F9-closed-before-check",
+      "kind": "closure",
+      "capa_ref": "capa/2026-071",
+      "intended_use": "triage support for a radiology reading queue",
+      "steps": {
+        "containment": {
+          "ref": "capa/2026-06-01",
+          "at": "2026-06-01",
+          "by": "a"
+        },
+        "root-cause": {
+          "ref": "capa/2026-06-04",
+          "at": "2026-06-04",
+          "by": "a"
+        },
+        "action": {
+          "ref": "capa/2026-06-10",
+          "at": "2026-06-10",
+          "by": "b"
+        },
+        "effectiveness": {
+          "ref": "capa/2026-07-15",
+          "at": "2026-07-15",
+          "by": "c"
+        }
+      },
+      "closed_at": "2026-07-01",
+      "status": "closed",
+      "expect": {
+        "verdict": "fail",
+        "code": "F08"
+      }
+    },
+    {
+      "id": "F10-linked-pass",
+      "kind": "closure",
+      "capa_ref": "capa/2026-072",
+      "intended_use": "triage support for a radiology reading queue",
+      "steps": {
+        "containment": {
+          "ref": "capa/2026-06-01",
+          "at": "2026-06-01",
+          "by": "a"
+        },
+        "root-cause": {
+          "ref": "capa/2026-06-04",
+          "at": "2026-06-04",
+          "by": "a"
+        },
+        "action": {
+          "ref": "capa/2026-06-10",
+          "at": "2026-06-10",
+          "by": "b"
+        },
+        "effectiveness": {
+          "ref": "capa/2026-07-15",
+          "at": "2026-07-15",
+          "by": "c"
+        }
+      },
+      "closed_at": "2026-07-20",
+      "status": "closed",
+      "vigilance_ref": "C17-iii-vigilance",
+      "expect": {
+        "verdict": "pass",
+        "code": null
+      }
+    },
+    {
+      "id": "F11-no-vigilance-ref",
+      "kind": "closure",
+      "capa_ref": "capa/2026-072",
+      "intended_use": "triage support for a radiology reading queue",
+      "steps": {
+        "containment": {
+          "ref": "capa/2026-06-01",
+          "at": "2026-06-01",
+          "by": "a"
+        },
+        "root-cause": {
+          "ref": "capa/2026-06-04",
+          "at": "2026-06-04",
+          "by": "a"
+        },
+        "action": {
+          "ref": "capa/2026-06-10",
+          "at": "2026-06-10",
+          "by": "b"
+        },
+        "effectiveness": {
+          "ref": "capa/2026-07-15",
+          "at": "2026-07-15",
+          "by": "c"
+        }
+      },
+      "closed_at": "2026-07-20",
+      "status": "closed",
+      "vigilance_ref": "",
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "F09"
+      }
+    },
+    {
+      "id": "F12-ghost-vigilance",
+      "kind": "closure",
+      "capa_ref": "capa/2026-072",
+      "intended_use": "triage support for a radiology reading queue",
+      "steps": {
+        "containment": {
+          "ref": "capa/2026-06-01",
+          "at": "2026-06-01",
+          "by": "a"
+        },
+        "root-cause": {
+          "ref": "capa/2026-06-04",
+          "at": "2026-06-04",
+          "by": "a"
+        },
+        "action": {
+          "ref": "capa/2026-06-10",
+          "at": "2026-06-10",
+          "by": "b"
+        },
+        "effectiveness": {
+          "ref": "capa/2026-07-15",
+          "at": "2026-07-15",
+          "by": "c"
+        }
+      },
+      "closed_at": "2026-07-20",
+      "status": "closed",
+      "vigilance_ref": "V99-ghost",
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "F10"
+      }
+    },
+    {
+      "id": "F13-wrong-record-type",
+      "kind": "closure",
+      "capa_ref": "capa/2026-072",
+      "intended_use": "triage support for a radiology reading queue",
+      "steps": {
+        "containment": {
+          "ref": "capa/2026-06-01",
+          "at": "2026-06-01",
+          "by": "a"
+        },
+        "root-cause": {
+          "ref": "capa/2026-06-04",
+          "at": "2026-06-04",
+          "by": "a"
+        },
+        "action": {
+          "ref": "capa/2026-06-10",
+          "at": "2026-06-10",
+          "by": "b"
+        },
+        "effectiveness": {
+          "ref": "capa/2026-07-15",
+          "at": "2026-07-15",
+          "by": "c"
+        }
+      },
+      "closed_at": "2026-07-20",
+      "status": "closed",
+      "vigilance_ref": "C1-iib-pass",
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "F10"
+      }
+    },
+    {
+      "id": "F14-other-device",
+      "kind": "closure",
+      "capa_ref": "capa/2026-072",
+      "intended_use": "triage support for a pathology reading queue",
+      "steps": {
+        "containment": {
+          "ref": "capa/2026-06-01",
+          "at": "2026-06-01",
+          "by": "a"
+        },
+        "root-cause": {
+          "ref": "capa/2026-06-04",
+          "at": "2026-06-04",
+          "by": "a"
+        },
+        "action": {
+          "ref": "capa/2026-06-10",
+          "at": "2026-06-10",
+          "by": "b"
+        },
+        "effectiveness": {
+          "ref": "capa/2026-07-15",
+          "at": "2026-07-15",
+          "by": "c"
+        }
+      },
+      "closed_at": "2026-07-20",
+      "status": "closed",
+      "vigilance_ref": "C17-iii-vigilance",
+      "expect": {
+        "verdict": "fail",
+        "code": "F11"
+      }
+    },
+    {
+      "id": "F15-linked-minimal",
+      "kind": "closure",
+      "capa_ref": "capa/2026-073",
+      "intended_use": "triage support for a radiology reading queue",
+      "steps": {
+        "containment": {
+          "ref": "capa/2026-06-01",
+          "at": "2026-06-01",
+          "by": "a"
+        },
+        "root-cause": {
+          "ref": "capa/2026-06-04",
+          "at": "2026-06-04",
+          "by": "a"
+        },
+        "action": {
+          "ref": "capa/2026-06-10",
+          "at": "2026-06-10",
+          "by": "b"
+        },
+        "effectiveness": {
+          "ref": "capa/2026-07-15",
+          "at": "2026-07-15",
+          "by": "c"
+        }
+      },
+      "closed_at": "2026-07-20",
+      "status": "closed",
+      "vigilance_ref": "C17-iii-vigilance",
+      "expect": {
+        "verdict": "pass",
+        "code": null
+      }
+    },
+    {
+      "id": "F16-closure-for-report",
+      "kind": "closure",
+      "capa_ref": "capa/2026-074",
+      "intended_use": "triage support for a radiology reading queue",
+      "device": "radio-triage-v2",
+      "steps": {
+        "containment": {
+          "ref": "capa/2026-06-01",
+          "at": "2026-06-01",
+          "by": "a"
+        },
+        "root-cause": {
+          "ref": "capa/2026-06-04",
+          "at": "2026-06-04",
+          "by": "a"
+        },
+        "action": {
+          "ref": "capa/2026-06-10",
+          "at": "2026-06-10",
+          "by": "b"
+        },
+        "effectiveness": {
+          "ref": "capa/2026-07-15",
+          "at": "2026-07-15",
+          "by": "c"
+        }
+      },
+      "closed_at": "2026-07-20",
+      "status": "closed",
+      "vigilance_ref": "C17-iii-vigilance",
+      "expect": {
+        "verdict": "pass",
+        "code": null
+      }
+    },
+    {
+      "id": "R1-report-pass",
+      "kind": "report",
+      "closure_ref": "F16-closure-for-report",
+      "device": "radio-triage-v2",
+      "aware_at": "2026-07-20",
+      "report_at": "2026-07-28",
+      "description": "mis-ordered study on a paediatric patient",
+      "seriousness": "serious",
+      "expect": {
+        "verdict": "pass",
+        "code": null
+      }
+    },
+    {
+      "id": "R2-no-closure-ref",
+      "kind": "report",
+      "closure_ref": "",
+      "device": "radio-triage-v2",
+      "aware_at": "2026-07-20",
+      "report_at": "2026-07-28",
+      "description": "mis-ordered study",
+      "seriousness": "serious",
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "R01"
+      }
+    },
+    {
+      "id": "R3-ghost-closure",
+      "kind": "report",
+      "closure_ref": "F99-ghost",
+      "device": "radio-triage-v2",
+      "aware_at": "2026-07-20",
+      "report_at": "2026-07-28",
+      "description": "mis-ordered study",
+      "seriousness": "serious",
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "R02"
+      }
+    },
+    {
+      "id": "R4-late",
+      "kind": "report",
+      "closure_ref": "F16-closure-for-report",
+      "device": "radio-triage-v2",
+      "aware_at": "2026-07-20",
+      "report_at": "2026-09-10",
+      "description": "mis-ordered study",
+      "seriousness": "serious",
+      "expect": {
+        "verdict": "fail",
+        "code": "R03"
+      }
+    },
+    {
+      "id": "R5-no-body",
+      "kind": "report",
+      "closure_ref": "F16-closure-for-report",
+      "device": "radio-triage-v2",
+      "aware_at": "2026-07-20",
+      "report_at": "2026-07-28",
+      "description": "",
+      "seriousness": "",
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "R04"
+      }
+    },
+    {
+      "id": "R6-other-device",
+      "kind": "report",
+      "closure_ref": "F16-closure-for-report",
+      "device": "path-triage-v1",
+      "aware_at": "2026-07-20",
+      "report_at": "2026-07-28",
+      "description": "mis-ordered study",
+      "seriousness": "serious",
+      "expect": {
+        "verdict": "fail",
+        "code": "R05"
+      }
+    },
+    {
+      "id": "R7-death-window-ok",
+      "kind": "report",
+      "closure_ref": "F16-closure-for-report",
+      "device": "radio-triage-v2",
+      "aware_at": "2026-07-20",
+      "report_at": "2026-07-22",
+      "description": "mis-ordered study",
+      "seriousness": "death",
+      "expect": {
+        "verdict": "pass",
+        "code": null
+      }
+    },
+    {
+      "id": "R8-death-late",
+      "kind": "report",
+      "closure_ref": "F16-closure-for-report",
+      "device": "radio-triage-v2",
+      "aware_at": "2026-07-20",
+      "report_at": "2026-08-05",
+      "description": "mis-ordered study",
+      "seriousness": "death",
+      "expect": {
+        "verdict": "fail",
+        "code": "R03"
+      }
+    },
+    {
+      "id": "R9-threat-ok",
+      "kind": "report",
+      "closure_ref": "F16-closure-for-report",
+      "device": "radio-triage-v2",
+      "aware_at": "2026-07-20",
+      "report_at": "2026-07-21",
+      "description": "mis-ordered study",
+      "seriousness": "threat",
+      "expect": {
+        "verdict": "pass",
+        "code": null
+      }
+    },
+    {
+      "id": "R10-threat-late",
+      "kind": "report",
+      "closure_ref": "F16-closure-for-report",
+      "device": "radio-triage-v2",
+      "aware_at": "2026-07-20",
+      "report_at": "2026-07-30",
+      "description": "mis-ordered study",
+      "seriousness": "threat",
+      "expect": {
+        "verdict": "fail",
+        "code": "R03"
+      }
+    },
+    {
+      "id": "R11-class-without-window",
+      "kind": "report",
+      "closure_ref": "F16-closure-for-report",
+      "device": "radio-triage-v2",
+      "aware_at": "2026-07-20",
+      "report_at": "2026-07-24",
+      "description": "mis-ordered study",
+      "seriousness": "near-miss-not-defined-here",
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "R06"
+      }
+    },
+    {
+      "id": "R11-serious-exactly-15",
+      "kind": "report",
+      "closure_ref": "F16-closure-for-report",
+      "device": "radio-triage-v2",
+      "aware_at": "2026-07-20",
+      "report_at": "2026-08-04",
+      "description": "boundary case: serious report at exactly the window edge or one day past it",
+      "seriousness": "serious",
+      "expect": {
+        "verdict": "pass",
+        "code": null
+      }
+    },
+    {
+      "id": "R12-serious-16-days",
+      "kind": "report",
+      "closure_ref": "F16-closure-for-report",
+      "device": "radio-triage-v2",
+      "aware_at": "2026-07-20",
+      "report_at": "2026-08-05",
+      "description": "boundary case: serious report at exactly the window edge or one day past it",
+      "seriousness": "serious",
+      "expect": {
+        "verdict": "fail",
+        "code": "R03"
+      }
+    },
+    {
+      "id": "R13-threat-exactly-2",
+      "kind": "report",
+      "closure_ref": "F16-closure-for-report",
+      "device": "radio-triage-v2",
+      "aware_at": "2026-07-20",
+      "report_at": "2026-07-22",
+      "description": "boundary case: threat report at exactly the window edge or one day past it",
+      "seriousness": "threat",
+      "expect": {
+        "verdict": "pass",
+        "code": null
+      }
+    },
+    {
+      "id": "R14-threat-3-days",
+      "kind": "report",
+      "closure_ref": "F16-closure-for-report",
+      "device": "radio-triage-v2",
+      "aware_at": "2026-07-20",
+      "report_at": "2026-07-23",
+      "description": "boundary case: threat report at exactly the window edge or one day past it",
+      "seriousness": "threat",
+      "expect": {
+        "verdict": "fail",
+        "code": "R03"
+      }
+    },
+    {
+      "id": "R15-death-exactly-10",
+      "kind": "report",
+      "closure_ref": "F16-closure-for-report",
+      "device": "radio-triage-v2",
+      "aware_at": "2026-07-20",
+      "report_at": "2026-07-30",
+      "description": "boundary case: death report at exactly the window edge or one day past it",
+      "seriousness": "death",
+      "expect": {
+        "verdict": "pass",
+        "code": null
+      }
+    },
+    {
+      "id": "R16-death-11-days",
+      "kind": "report",
+      "closure_ref": "F16-closure-for-report",
+      "device": "radio-triage-v2",
+      "aware_at": "2026-07-20",
+      "report_at": "2026-07-31",
+      "description": "boundary case: death report at exactly the window edge or one day past it",
+      "seriousness": "death",
+      "expect": {
+        "verdict": "fail",
+        "code": "R03"
+      }
+    },
+    {
+      "id": "F12-closure-letters",
+      "kind": "closure",
+      "capa_ref": "capa/2026-901",
+      "intended_use": "triage support for a radiology reading queue",
+      "steps": {
+        "containment": {
+          "ref": "capa/2026-06-01",
+          "at": "aaa",
+          "by": "a"
+        },
+        "root-cause": {
+          "ref": "capa/2026-06-04",
+          "at": "bbb",
+          "by": "a"
+        },
+        "action": {
+          "ref": "capa/2026-06-10",
+          "at": "ccc",
+          "by": "b"
+        },
+        "effectiveness": {
+          "ref": "capa/2026-07-15",
+          "at": "ddd",
+          "by": "c"
+        }
+      },
+      "closed_at": "eee",
+      "status": "closed",
+      "expect": {
+        "verdict": "fail",
+        "code": "F12"
+      },
+      "vigilance_ref": "C17-iii-vigilance"
+    },
+    {
+      "id": "F12-closure-feb31",
+      "kind": "closure",
+      "capa_ref": "capa/2026-902",
+      "intended_use": "triage support for a radiology reading queue",
+      "steps": {
+        "containment": {
+          "ref": "capa/2026-06-01",
+          "at": "2026-01-01",
+          "by": "a"
+        },
+        "root-cause": {
+          "ref": "capa/2026-06-04",
+          "at": "2026-02-31",
+          "by": "a"
+        },
+        "action": {
+          "ref": "capa/2026-06-10",
+          "at": "2026-03-31",
+          "by": "b"
+        },
+        "effectiveness": {
+          "ref": "capa/2026-07-15",
+          "at": "2026-04-30",
+          "by": "c"
+        }
+      },
+      "closed_at": "2026-05-31",
+      "status": "closed",
+      "expect": {
+        "verdict": "fail",
+        "code": "F12"
+      },
+      "vigilance_ref": "C17-iii-vigilance"
+    },
+    {
+      "id": "F12-closure-suffix",
+      "kind": "closure",
+      "capa_ref": "capa/2026-903",
+      "intended_use": "triage support for a radiology reading queue",
+      "steps": {
+        "containment": {
+          "ref": "capa/2026-06-01",
+          "at": "2026-01-01",
+          "by": "a"
+        },
+        "root-cause": {
+          "ref": "capa/2026-06-04",
+          "at": "2026-02-02",
+          "by": "a"
+        },
+        "action": {
+          "ref": "capa/2026-06-10",
+          "at": "2026-03-03",
+          "by": "b"
+        },
+        "effectiveness": {
+          "ref": "capa/2026-07-15",
+          "at": "2026-04-04x",
+          "by": "c"
+        }
+      },
+      "closed_at": "2026-05-05",
+      "status": "closed",
+      "expect": {
+        "verdict": "fail",
+        "code": "F12"
+      },
+      "vigilance_ref": "C17-iii-vigilance"
+    },
+    {
+      "id": "R07-report-date-junk",
+      "kind": "report",
+      "closure_ref": "F16-closure-for-report",
+      "device": "radio-triage-v2",
+      "aware_at": "2026-07-20",
+      "report_at": "zzz",
+      "description": "mis-ordered study on a paediatric patient",
+      "seriousness": "serious",
+      "expect": {
+        "verdict": "fail",
+        "code": "R07"
+      }
+    },
+    {
+      "id": "R07-report-date-feb31",
+      "kind": "report",
+      "closure_ref": "F16-closure-for-report",
+      "device": "radio-triage-v2",
+      "aware_at": "2026-02-31",
+      "report_at": "2026-07-28",
+      "description": "mis-ordered study on a paediatric patient",
+      "seriousness": "serious",
+      "expect": {
+        "verdict": "fail",
+        "code": "R07"
+      }
+    },
+    {
+      "id": "R07-report-date-missing",
+      "kind": "report",
+      "closure_ref": "F16-closure-for-report",
+      "device": "radio-triage-v2",
+      "aware_at": "2026-07-20",
+      "description": "mis-ordered study on a paediatric patient",
+      "seriousness": "serious",
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "R07"
+      }
+    }
+  ]
 }

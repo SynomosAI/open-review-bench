@@ -45,12 +45,14 @@ CODES = {
     "F09": ("vigilance-absent", "a closure that names no vigilance record"),
     "F10": ("vigilance-unresolved", "the named vigilance record is not in this set, or is not a vigilance record"),
     "F11": ("vigilance-other-device", "the closure and the vigilance record it names are about different intended uses"),
+    "F12": ("date-not-a-date", "a step or the closure carries a string a calendar cannot produce"),
     "R01": ("report-closure-absent", "a report that names no closure it belongs to"),
     "R02": ("report-closure-unresolved", "the named closure is not in this set"),
     "R03": ("report-late", "the report is dated beyond the window the rule allows"),
     "R04": ("report-body-absent", "no incident description or seriousness classification"),
     "R05": ("report-other-device", "the report names a different device than the closure it belongs to"),
     "R06": ("seriousness-unknown", "a seriousness classification the stage document gives no window for"),
+    "R07": ("report-date-absent-or-unreadable", "no awareness or report date, or one a calendar cannot produce"),
 }
 
 STAGE_VERDICTS = ("pass", "fail", "cannot-determine")
@@ -58,6 +60,24 @@ STAGE_VERDICTS = ("pass", "fail", "cannot-determine")
 
 def _blank(value):
     return value is None or (isinstance(value, str) and not value.strip())
+
+
+def _calendar_date(value):
+    """Return True only for a plain ISO date that exists on a calendar.
+
+    Sorting strings is not reading dates: "aaa" < "bbb" < "ccc" is in order, and so
+    is "2026-02-31". The flow check below compares strings, so this runs first and
+    refuses anything a calendar cannot produce.
+    """
+    import datetime
+    text = str(value)
+    if len(text) != 10 or text[4] != "-" or text[7] != "-":
+        return False
+    try:
+        datetime.date.fromisoformat(text)
+    except ValueError:
+        return False
+    return True
 
 
 def load_stages(path):
@@ -165,6 +185,9 @@ def judge_closure(record, by_id=None):
         if not isinstance(st, dict) or _blank(st.get("ref")) or _blank(st.get("at")):
             return "cannot-determine", code
     dates = [str(steps[n]["at"]) for n in STEP_ORDER]
+    for d in dates:
+        if not _calendar_date(d):
+            return "fail", "F12"
     if dates != sorted(dates):
         return "fail", "F06"
     eff = steps["effectiveness"]
@@ -173,6 +196,8 @@ def judge_closure(record, by_id=None):
     if verifier and actor and verifier == actor:
         return "fail", "F07"
     closed = record.get("closed_at")
+    if not _blank(closed) and not _calendar_date(str(closed)):
+        return "fail", "F12"
     if not _blank(closed) and str(closed) < str(eff["at"]):
         return "fail", "F08"
     if _blank(closed) and record.get("status") == "closed":
@@ -212,18 +237,19 @@ def judge_report(record, stages_doc, by_id=None):
     if dev != parent_dev:
         return "fail", "R05"
     aware, sent = record.get("aware_at"), record.get("report_at")
-    if not _blank(aware) and not _blank(sent) and _days_between(aware, sent) > window:
+    if _blank(aware) or _blank(sent):
+        return "cannot-determine", "R07"
+    if not _calendar_date(str(aware)) or not _calendar_date(str(sent)):
+        return "fail", "R07"
+    if _days_between(aware, sent) > window:
         return "fail", "R03"
     return "pass", None
 
 
 def _days_between(a, b):
     import datetime
-    try:
-        d1 = datetime.date.fromisoformat(str(a))
-        d2 = datetime.date.fromisoformat(str(b))
-    except ValueError:
-        return 0
+    d1 = datetime.date.fromisoformat(str(a))
+    d2 = datetime.date.fromisoformat(str(b))
     return (d2 - d1).days
 
 
