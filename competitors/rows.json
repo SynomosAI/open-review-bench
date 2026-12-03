@@ -1,6 +1,6 @@
 {
  "tool": "competitors/rows.json",
- "read_on": "2026-12-03",
+ "read_on": "2026-12-04",
  "note": "One row per work this repository compares itself to, in four layers, each with the column that decides things: what_we_lack. Every row carries a link, a read date, a label from a fixed six-word vocabulary, a measured reachability and an anchor phrase and an 80-character run of that page's own text, both measured, and a statement of who verified the reading - and only 'us' exists as a possible value today, because no author of these works has read our table.",
  "vocabulary": [
   "Exact",
@@ -645,6 +645,41 @@
     "Claim A digitally signed and tamper-evident data structure that references a set of assertions , concerning an asset , and the information necessary to represent the content binding .",
     "Active Manifest The last manifest in the list of C2PA Manifests inside of a C2PA Manifest Store which is the one with the set of content bindings that are able to be validated."
    ]
+  },
+  {
+   "id": "sigstore-rekor",
+   "layer": "downstream",
+   "work": "Sigstore Rekor transparency log",
+   "url": "https://docs.sigstore.dev/logging/overview/",
+   "label": "Conceptual",
+   "read_date": "2026-12-04",
+   "verified_by": "us",
+   "anchor": "Rekor",
+   "what_they_specify": "an operated transparency log for software supply chain metadata: entries are stored in an append-only structure, and anyone can ask the log for an inclusion proof instead of trusting the publisher",
+   "what_we_lack": "an operated ledger other parties can query: our tree head is signed and anchored with an OpenTimestamps receipt, but no log holds it, so a stranger has no inclusion proof to ask for and has to take the file we hand over",
+   "quote": "immutable, tamper-resistant ledger of metadata generated within a software project’s supply chain",
+   "quote_kind": "run",
+   "quote_supports": "It supports that Rekor's purpose is a shared, tamper-resistant record; it does not show that this repository's tree head sits in any log a third party can query.",
+   "quote_alternative": "The Rekor project provides a restful API-based server for validation, and a transparency log for storage.",
+   "quote_choice": "The chosen run says what a reader gets from Rekor, which is the part we do not have; the passed-over sentence lists the server's parts without saying what a reader gains.",
+   "quote_alternative_defect": {
+    "code": "different_subject",
+    "token": "server"
+   },
+   "unsupported_aspect": "no_transparency_log",
+   "gap_link": "tamper-resistant ledger",
+   "reachable": true,
+   "status": 200,
+   "anchor_found": true,
+   "quote_found": true,
+   "quote_word_bounded": true,
+   "quote_sentence_start": false,
+   "quote_opens_after": "s to provide an",
+   "quote_alternative_found": true,
+   "quote_alternative_word_bounded": true,
+   "gap_word_count": 1,
+   "gap_quotable_count": 0,
+   "gap_quotable_samples": []
   }
  ]
 }

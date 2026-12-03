@@ -72,7 +72,7 @@
   ]
  },
  "urls": {
-  "count": 59,
+  "count": 60,
   "by_domain": {
    "github.com": 19,
    "github-com.translate.goog": 13,
@@ -86,6 +86,7 @@
    "artificialintelligenceact.eu": 1,
    "c2pa.org": 1,
    "codeload.github.com": 1,
+   "docs.sigstore.dev": 1,
    "scorecard.dev": 1,
    "slsa.dev": 1,
    "spiffe.io": 1,
@@ -120,6 +121,9 @@
     "COMPETITORS.zh-CN.md"
    ],
    "https://doc.biscuitsec.org/reference/specifications": [
+    "COMPETITORS.md"
+   ],
+   "https://docs.sigstore.dev/logging/overview/": [
     "COMPETITORS.md"
    ],
    "https://github-com.translate.goog/SynomosAI/open-review-bench/blob/main/COMPETITORS.zh-CN.md?_x_tr_sl=zh-CN&_x_tr_tl=en&_x_tr_hl=en": [

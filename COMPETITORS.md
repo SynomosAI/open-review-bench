@@ -171,6 +171,16 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
   - what that quote does and does not support: It supports that federation relationships live in the server's configuration file and in a Trust Domain API; it does not show a server ever started by us, nor any bundle exchange we have watched.
   - what it cannot be used to support, from the closed list: no_deployment
   - the phrase in that quote which speaks to the gap: "SPIRE Server configuration file" - and the quote itself does mention that capability
+- **Sigstore Rekor transparency log** — Conceptual, read 2026-12-04 — <https://docs.sigstore.dev/logging/overview/> — we lack: an operated ledger other parties can query: our tree head is signed and anchored with an OpenTimestamps receipt, but no log holds it, so a stranger has no inclusion proof to ask for and has to take the file we hand over
+  - what they specify: an operated transparency log for software supply chain metadata: entries are stored in an append-only structure, and anyone can ask the log for an inclusion proof instead of trusting the publisher
+  - in their words (run): "immutable, tamper-resistant ledger of metadata generated within a software project’s supply chain"
+  - the page prints, immediately before it: "s to provide an"
+  - also on that page, and passed over: "The Rekor project provides a restful API-based server for validation, and a transparency log for storage."
+  - what is wrong with it, from the closed list: different_subject (server)
+  - why this one and not that one: The chosen run says what a reader gets from Rekor, which is the part we do not have; the passed-over sentence lists the server's parts without saying what a reader gains.
+  - what that quote does and does not support: It supports that Rekor's purpose is a shared, tamper-resistant record; it does not show that this repository's tree head sits in any log a third party can query.
+  - what it cannot be used to support, from the closed list: no_transparency_log
+  - the phrase in that quote which speaks to the gap: "tamper-resistant ledger" - and the quote itself does mention that capability
 
 ## Adjacent: research lineage, where the ideas came from
 

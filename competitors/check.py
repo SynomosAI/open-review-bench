@@ -77,6 +77,7 @@ ASPECTS = {
     "no_deployment": ("deployment", "server"),
     "no_analysis": ("analysis",),
     "no_binding": ("binding",),
+    "no_transparency_log": ("ledger",),
 }
 
 

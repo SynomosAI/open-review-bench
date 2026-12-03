@@ -79,7 +79,7 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "215a08c306a2618851807dcc4f58bd0dcad510b46fd43c552df2477b11a2a305",
+      "sha256": "1d77e4c047ada95725f492b0df51dba50779d5dd214c2373c12b5ec07fe279b1",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-02",
@@ -181,6 +181,10 @@
         {
           "on": "2026-12-02",
           "why": "the comparison table gained a sixteenth row; the requirement it evidences is unchanged"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "row 17 added: sigstore-rekor transparency log, quote measured verbatim from docs.sigstore.dev on 2026-12-04"
         }
       ]
     },
@@ -408,7 +412,7 @@
       "task": "the four-layer table",
       "outcome": "O5",
       "deliverable": "competitors/check.py",
-      "sha256": "6c983564f48c35ffbff98fc899aea4901e8eaae6423a98e1a2758a2e40c0da17",
+      "sha256": "bd17a372a6090ea576b6f3136e415a877561a7b981a71e49ca427428b7e660e7",
       "command": "python competitors/check.py --selftest",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-02",
@@ -498,6 +502,10 @@
         {
           "on": "2026-12-02",
           "why": "the table's checker learned one more gap word; its guarantee is unchanged"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "new closed aspect no_transparency_log added so the Rekor row can name what its quote cannot support"
         }
       ]
     },
