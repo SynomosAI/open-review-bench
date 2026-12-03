@@ -1,7 +1,7 @@
 {
- "note": "Every script in the tree is either governed by a requirement row or declared out of scope here with a category and a sentence saying why. The ratio is the honest number: 17 of 75 scripts have a requirement behind them. Declaring the rest out of scope is not coverage; it is the absence of coverage made visible.",
+ "note": "Every script in the tree is either governed by a requirement row or declared out of scope here with a category and a sentence saying why. The ratio is the honest number: 17 of 76 scripts have a requirement behind them. Declaring the rest out of scope is not coverage; it is the absence of coverage made visible.",
  "checked_on": "2026-12-03",
- "scripts_counted": 75,
+ "scripts_counted": 76,
  "governed_by_a_requirement": [
   "claims/evidence_levels.py",
   "competitors/check.py",
@@ -369,6 +369,12 @@
    "category": "gate",
    "what": "Which pages have a Chinese counterpart, and which do not.",
    "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
+  },
+  {
+   "path": "uc30/run.py",
+   "category": "runner",
+   "what": "one command that runs the seven governed checks and prints one receipt line",
+   "why_out_of_scope": "it holds no rule of its own: it calls the checks, reads the exit codes, and reports them. Binding it to a requirement would count the checks it calls twice, and a runner that invented its own rules would be a checker, not a runner"
   }
  ],
  "panorama_style_count": 60,

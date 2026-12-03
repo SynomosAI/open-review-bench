@@ -79,7 +79,7 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "058eda14d49e9de5fd30e8a1e12c518934868923b7e5a00c85566e2020bc8360",
+      "sha256": "0de9f2903de05b8be4c6923f78ca561967117c91c6cd7c1464940ff4578bc7e5",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-02",
@@ -169,6 +169,10 @@
         {
           "on": "2026-12-02",
           "why": "aip row now quotes the sentence in which AIP says it cannot require execution-time evidence; the page re-rendered and the hash moved with it"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "two 2026 SCITT standards rows added to the table, and the checker now declines to copy a banned word from a page into rows.json"
         }
       ]
     },
@@ -396,7 +400,7 @@
       "task": "the four-layer table",
       "outcome": "O5",
       "deliverable": "competitors/check.py",
-      "sha256": "204221fb8931cff4f66d9d92d2d10b04a6bce1f9c39b0f8c60bb6d5734b3f338",
+      "sha256": "e5d30f0d42d312fa51db5518b54cd2ab752c71cc860ba73e49c15a243b128985",
       "command": "python competitors/check.py --selftest",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-02",
@@ -478,6 +482,10 @@
         {
           "on": "2026-12-02",
           "why": "new rule: a gap phrase inside a quote that mentions the gap must itself carry the gap word; abstentions beside quotable sentences must name a closed-list reason and print the captured sentences"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "probe retries a slow page once and refuses to store a sample sentence containing a word this repository will not claim"
         }
       ]
     },

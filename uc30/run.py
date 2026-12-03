@@ -60,8 +60,14 @@ def main():
 
     packet = 'skipped'
     if len(sys.argv) > 1:
-        codes['packet'], out['packet'] = run([os.path.join(HERE, 'tools', 'verify_packet.py'), sys.argv[1]])
-        packet = 'verified' if codes['packet'] == 0 else 'failed'
+        if not os.path.isfile(sys.argv[1]):
+            print('packet=failed: no such file: %s' % sys.argv[1], file=sys.stderr)
+            codes['packet'] = 2
+            out['packet'] = ''
+            packet = 'failed(no-such-file)'
+        else:
+            codes['packet'], out['packet'] = run([os.path.join(HERE, 'tools', 'verify_packet.py'), sys.argv[1]])
+            packet = 'verified' if codes['packet'] == 0 else 'failed'
 
     b = js('contract_battery.json')
     c = js('code_coverage.json')

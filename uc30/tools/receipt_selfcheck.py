@@ -40,9 +40,13 @@ def main():
         serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo))
 
     rec = os.path.join(tmp, 'receipt.json')
+    published = os.path.join(ROOT, 'uc30_receipt.json')
+    keep = open(published, 'rb').read() if os.path.exists(published) else None
     run('--receipt')                                   # writes ROOT/uc30_receipt.json
-    data = open(os.path.join(ROOT, 'uc30_receipt.json'), encoding='utf-8').read()
+    data = open(published, encoding='utf-8').read()
     open(rec, 'w', encoding='utf-8').write(data)
+    if keep is not None:                               # a demonstration must not rewrite what we publish
+        open(published, 'wb').write(keep)
 
     checks = []
     r = run('--sign-receipt', rec, priv)
