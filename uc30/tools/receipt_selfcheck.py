@@ -49,6 +49,12 @@ def main():
     r = run('--verify-receipt', bad, pub)
     checks.append(('editing a signed field is caught', r.returncode != 0))
 
+    # Replay needs no key at all: it re-runs the suite and compares four bindings.
+    r = run('--replay', rec)
+    checks.append(('a receipt replays against this suite', r.returncode == 0))
+    r = run('--replay', bad)
+    checks.append(('a receipt whose digest does not match is not replayable', r.returncode != 0))
+
     d = json.load(open(rec, encoding='utf-8'))
     d['note'] = d['note'] + ' (commentary is not covered by the signature)'
     note = os.path.join(tmp, 'note.json')

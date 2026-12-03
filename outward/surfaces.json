@@ -269,7 +269,7 @@
   }
  },
  "commands": {
-  "count": 62,
+  "count": 63,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -503,6 +503,9 @@
     "docs/uc30.md"
    ],
    "uc30/check_uc30.py --receipt": [
+    "docs/uc30.md"
+   ],
+   "uc30/check_uc30.py --replay": [
     "docs/uc30.md"
    ],
    "uc30/check_uc30.py --report": [

@@ -24,12 +24,14 @@
 
 A receipt that claims to be signed and is not would be worse than no receipt. So the file says `signed: false`, carries the warning in plain text, and the checker's docstring says the same: *a verdict here is a computation, not a record.*
 
-The mechanism exists and is tested, though: `--sign-receipt <receipt> <key.pem>` signs the six fields that matter with an **external** Ed25519 key (the checker holds no key of its own), and `--verify-receipt <receipt> <pub.pem>` checks the signature against a key the reader already trusts *and* checks the receipt's `checker.sha256` against the bytes of the checker actually running. `tools/receipt_selfcheck.py` is the negative control — nine checks, 9/9:
+The mechanism exists and is tested, though: `--sign-receipt <receipt> <key.pem>` signs the six fields that matter with an **external** Ed25519 key (the checker holds no key of its own), and `--verify-receipt <receipt> <pub.pem>` checks the signature against a key the reader already trusts *and* checks the receipt's `checker.sha256` against the bytes of the checker actually running. `--replay <receipt>` needs no key at all. `tools/receipt_selfcheck.py` is the negative control — eleven checks, 11/11:
 
 ```
 sign                                              ok
 a real signature verifies                         ok
 editing a signed field is caught                  ok
+a receipt replays against this suite              ok
+a receipt whose digest does not match is not replayable ok
 editing commentary does not break it              ok
 the wrong public key is refused                   ok
 a receipt from another checker build is refused   ok
@@ -50,6 +52,27 @@ a verdict cannot be replayed against a program other than the one that made it
 ```
 
 This closes the one dimension where the field was unambiguously ahead of us. It does not make the receipt an attestation, and it does not help when both parties swapped the file: an attacker who rebuilds the checker and the receipt together is caught only by an external anchor on the root, not by this field.
+
+## Replay: does the receipt still hold here?
+
+A signature says who wrote a receipt. It does not say the receipt is still true on the machine in front of you. `--replay` is the other half, and it needs no key:
+
+```
+$ python check_uc30.py --replay uc30/uc30_receipt.json
+{
+ "ok": true,
+ "checks": {
+  "checker_same_bytes": true,
+  "semantics_same_id": true,
+  "subject_same_size": true,
+  "verdicts_same_digest": true
+ },
+ "receipt": {"checker": "959222e151774ae1", "verdicts_digest": "c86a33859996833d"},
+ "this_run": {"checker": "959222e151774ae1", "verdicts_digest": "c86a33859996833d", "records": 66}
+}
+```
+
+Four bindings, each recomputed from the fixtures in front of the reader: the exact checker bytes, the semantics id, the suite size, and the verdict digest. A receipt that is correctly signed but describes a different suite, a different build, or a different result fails here. That is the difference between "someone signed this" and "this is still true" — and it is the case a reader can settle without trusting the signer's key at all.
 
 ## To become an attestation, three things this repository cannot supply by itself
 

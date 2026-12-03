@@ -65,6 +65,10 @@ What this does not buy: an attacker who rebuilds the checker and the receipt tog
 
 `VERSION` stays `1.1.0`: no record is judged differently, so the record semantics and every fixture expectation are untouched. What changed is what a receipt says about the program that made it — and a receipt produced before this change will fail `--verify-receipt`, which is the intended answer.
 
+## Added: `--replay` (2026-12-03)
+
+A signature answers "who wrote this". It does not answer "is this still true here". `--replay <receipt>` re-runs the suite in front of the reader and compares four bindings — `checker_same_bytes`, `semantics_same_id`, `subject_same_size`, `verdicts_same_digest` — with **no key involved**, so a receipt signed by a stranger can be settled without trusting that stranger's key. `receipt_selfcheck.py` grew 9 → 11: a real receipt replays, and a receipt whose digest was edited does not. The negative control now covers three questions separately: who signed it, is it the same program, and is it still this result.
+
 ## Known, not fixed
 
 - No signature verification: the receipt says `signed: false` and must not be read as an attestation.
