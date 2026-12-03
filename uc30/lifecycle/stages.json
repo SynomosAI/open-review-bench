@@ -223,12 +223,39 @@
   "text": "A serious-incident report to the competent authority, inside the window the rule allows.",
   "text_zh": "向主管机关提交的严重事件报告，须落在规则允许的期限内。",
   "basis": "MDR (EU) 2017/745 Art.87",
-  "note": "The three windows are numbers in this file, read by the judge, not memorised in code: two days for death, ten for a threat to public health, fifteen for a serious incident. A seriousness classification this file gives no window for is refused (`R06`), not defaulted to fifteen.",
-  "note_zh": "三个期限是文件里的数字、由判器读取，不硬记在代码里：致死两天、公共卫生威胁十天、严重事件十五天。文件里没有给期限的严重性分类被拒（`R06`），不默认成十五天。",
+  "note": "Each window is a number in this file, and each is anchored to a sentence quoted below. Paragraph 3: fifteen days. Paragraph 4: two days for a serious public health threat. Paragraph 5: ten days for death or an unanticipated serious deterioration. A class this file gives no window for is refused (`R06`), not defaulted.",
+  "note_zh": "每个期限都是本文件里的一个数字，各自锚定到下面引用的原句：第 3 段十五天；第 4 段公共卫生威胁两天；第 5 段致死或健康状况意外严重恶化十天。文件没给期限的分类被拒（`R06`），不取默认值。",
   "windows": {
-   "death": 2,
-   "threat": 10,
-   "serious": 15
+   "serious": 15,
+   "threat": 2,
+   "death": 10
+  },
+  "quotes": [
+   {
+    "para": "3",
+    "text": "Manufacturers shall report any serious incident as referred to in point (a) of paragraph 1 immediately after they have established the causal relationship between that incident and their device or that such causal relationship is reasonably possible and not later than 15 days after they become aware of the incident.",
+    "supports": "the serious-incident window: 15 days",
+    "class": "serious"
+   },
+   {
+    "para": "4",
+    "text": "Notwithstanding paragraph 3, in the event of a serious public health threat the report referred to in paragraph 1 shall be provided immediately, and not later than 2 days after the manufacturer becomes aware of that threat.",
+    "supports": "the public-health-threat window: 2 days",
+    "class": "threat"
+   },
+   {
+    "para": "5",
+    "text": "Notwithstanding paragraph 3, in the event of death or an unanticipated serious deterioration in a person's state of health the report shall be provided immediately after the manufacturer has established or as soon as it suspects a causal relationship between the device and the serious incident but not later than 10 days after the date on which the manufacturer becomes aware of the serious incident.",
+    "supports": "the death / unanticipated-serious-deterioration window: 10 days",
+    "class": "death"
+   }
+  ],
+  "quote_source": {
+   "url": "https://www.legislation.gov.uk/eur/2017/745/chapter/VII/adopted/data.xht",
+   "title": "Regulation (EU) 2017/745, Chapter VII, Article 87 (adopted text as published on legislation.gov.uk)",
+   "retrieved": "2026-12-04",
+   "caveat": "Read from one mirror of the adopted text. EUR-Lex returned an empty body in this session, so the quotation rests on a single source; the sentences are reproduced verbatim, not paraphrased.",
+   "caveat_zh": "只读了采用文本的一个镜像；本次会话里 EUR-Lex 返回空正文，所以这段只有单一来源。句子逐字照录，不是转述。"
   }
  }
 }

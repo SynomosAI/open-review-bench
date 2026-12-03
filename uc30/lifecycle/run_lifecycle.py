@@ -17,6 +17,32 @@ import judge  # noqa: E402
 
 STAGES = os.path.join(HERE, "stages.json")
 RECORDS = os.path.join(HERE, "records.json")
+CAPTURE = os.path.join(HERE, "captures", "art87.txt")
+
+
+def check_quotes(stages_doc):
+    """Every quoted sentence must appear verbatim in the captured text, and every window must be
+    the number that sentence states. A quote that drifted from its capture, or a number no quote
+    states, is a defect -- not a note."""
+    problems = []
+    quotes = stages_doc.get("report", {}).get("quotes") or []
+    if not quotes:
+        return ["no quote anchors in the stage document"]
+    try:
+        capture = open(CAPTURE, encoding="utf-8").read()
+    except OSError:
+        return ["capture file missing: uc30/lifecycle/captures/art87.txt"]
+    flat = " ".join(capture.split())
+    windows = stages_doc.get("report", {}).get("windows") or {}
+    for q in quotes:
+        text = " ".join(str(q.get("text", "")).split())
+        if not text:
+            problems.append("quote %s is empty" % q.get("para"))
+        elif text not in flat:
+            problems.append("quote %s is not in the capture" % q.get("para"))
+        elif q.get("class") and ("%s days" % windows.get(q["class"])) not in text:
+            problems.append("quote %s does not state the %s window" % (q.get("para"), q["class"]))
+    return problems
 
 
 def render(stages_doc, verdicts):
@@ -121,6 +147,18 @@ def render(stages_doc, verdicts):
         "serious incident. A class the document gives no window for is refused (`R06`), not"
         "defaulted to fifteen.",
         "",
+        "The three numbers are anchored, not transcribed from memory:",
+        "",
+    ]
+    for q in stages_doc.get("report", {}).get("quotes") or []:
+        en.append("> %s" % q["text"])
+        en.append(">")
+        en.append("> — Article 87(%s), Regulation (EU) 2017/745" % q["para"])
+        en.append("")
+    src = stages_doc.get("report", {}).get("quote_source") or {}
+    en += [
+        "Read on %s from <%s>. %s" % (src.get("retrieved"), src.get("url"), src.get("caveat")),
+        "",
         "## What it does not do",
         "",
         "- It does not judge whether an obligation was met in substance. `pass` means the record holds",
@@ -224,6 +262,19 @@ def render(stages_doc, verdicts):
         "严重性分类（`R04`）、器械与该闭环一致（`R05`）、并在阶段文件按它的严重性分类给出的期限内到达（`R03`）。"
         "期限是文件里的数据、不是代码里的常数：致死两天、公共卫生威胁十天、严重事件十五天；"
         "文件没给期限的分类被拒（`R06`），不默认成十五天。"
+        "",
+        "三个数字是有锚的，不是凭记忆写的：",
+        "",
+    ]
+    for qz in stages_doc.get("report", {}).get("quotes") or []:
+        zh.append("> %s" % qz["text"])
+        zh.append(">")
+        zh.append("> ——《欧盟条例 2017/745》第 87 条第 %s 款" % qz["para"])
+        zh.append("")
+    zsrc = stages_doc.get("report", {}).get("quote_source") or {}
+    zh += [
+        "于 %s 读取自 <%s>。%s" % (zsrc.get("retrieved"), zsrc.get("url"), zsrc.get("caveat_zh")),
+        "",
         "## 它不做什么",
         "",
         "- 不判断义务在实质上是否被满足。`pass` 只表示记录持有让主张可判的部件，不表示主张为真。",
@@ -259,8 +310,9 @@ def main(argv):
     used = {v["code"] for v in verdicts if v["code"]}
     unreached = [c for c in judge.CODES if c not in used]
     bad_codes = [c for c in judge.CODES if c not in judge.CODES]  # kept for symmetry; empty by construction
+    quote_problems = check_quotes(stages_doc)
 
-    defects = len(disagreed) + len(unknown) + len(unreached) + len(bad_codes)
+    defects = len(disagreed) + len(unknown) + len(unreached) + len(bad_codes) + len(quote_problems)
     fields = [
         ("stages", len(stages_doc["stages"])),
         ("classes", len([k for k, v in stages_doc.get("classes", {}).items() if isinstance(v, list)])),
@@ -269,6 +321,8 @@ def main(argv):
         ("supplier", sum(1 for v in verdicts if v["kind"] == "supplier")),
         ("closures", sum(1 for v in verdicts if v["kind"] == "closure")),
         ("reports", sum(1 for v in verdicts if v["kind"] == "report")),
+        ("quotes", "%d/%s" % (len(stages_doc.get("report", {}).get("quotes") or []),
+                              "ok" if not quote_problems else "fail")),
         ("pass", counts["pass"]),
         ("fail", counts["fail"]),
         ("ne", counts["cannot-determine"]),
@@ -291,6 +345,8 @@ def main(argv):
         print("# reason code %s is defined and never reached by any fixture" % c, file=sys.stderr)
     for v in unknown:
         print("# %s: code %r is not in the closed list" % (v["id"], v["code"]), file=sys.stderr)
+    for q in quote_problems:
+        print("# quote: %s" % q, file=sys.stderr)
     return 0 if defects == 0 else 1
 
 

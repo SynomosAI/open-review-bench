@@ -87,6 +87,22 @@ inside one set, like the supplier chain, not a link across sets.
 
 The third record in the chain is the report to the competent authority. It must name theclosure it belongs to (`R01`, `R02`), carry a description and a seriousness classification(`R04`), name the same device as that closure (`R05`), and arrive inside the window the stagedocument gives its seriousness class (`R03`). The windows are data in that document, notconstants in code: two days for death, ten for a threat to public health, fifteen for aserious incident. A class the document gives no window for is refused (`R06`), notdefaulted to fifteen.
 
+The three numbers are anchored, not transcribed from memory:
+
+> Manufacturers shall report any serious incident as referred to in point (a) of paragraph 1 immediately after they have established the causal relationship between that incident and their device or that such causal relationship is reasonably possible and not later than 15 days after they become aware of the incident.
+>
+> — Article 87(3), Regulation (EU) 2017/745
+
+> Notwithstanding paragraph 3, in the event of a serious public health threat the report referred to in paragraph 1 shall be provided immediately, and not later than 2 days after the manufacturer becomes aware of that threat.
+>
+> — Article 87(4), Regulation (EU) 2017/745
+
+> Notwithstanding paragraph 3, in the event of death or an unanticipated serious deterioration in a person's state of health the report shall be provided immediately after the manufacturer has established or as soon as it suspects a causal relationship between the device and the serious incident but not later than 10 days after the date on which the manufacturer becomes aware of the serious incident.
+>
+> — Article 87(5), Regulation (EU) 2017/745
+
+Read on 2026-12-04 from <https://www.legislation.gov.uk/eur/2017/745/chapter/VII/adopted/data.xht>. Read from one mirror of the adopted text. EUR-Lex returned an empty body in this session, so the quotation rests on a single source; the sentences are reproduced verbatim, not paraphrased.
+
 ## What it does not do
 
 - It does not judge whether an obligation was met in substance. `pass` means the record holds

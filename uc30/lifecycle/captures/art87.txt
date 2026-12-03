@@ -1,0 +1,10 @@
+# Captured text, not a summary.
+
+Source: Regulation (EU) 2017/745, Chapter VII, Article 87.
+URL: https://www.legislation.gov.uk/eur/2017/745/chapter/VII/adopted/data.xht
+Read: 2026-12-04, by a page fetch in the same session that produced the quotes in stages.json.
+Caveat: one mirror of the adopted text. EUR-Lex returned an empty body in this session.
+
+3. Manufacturers shall report any serious incident as referred to in point (a) of paragraph 1 immediately after they have established the causal relationship between that incident and their device or that such causal relationship is reasonably possible and not later than 15 days after they become aware of the incident.
+4. Notwithstanding paragraph 3, in the event of a serious public health threat the report referred to in paragraph 1 shall be provided immediately, and not later than 2 days after the manufacturer becomes aware of that threat.
+5. Notwithstanding paragraph 3, in the event of death or an unanticipated serious deterioration in a person's state of health the report shall be provided immediately after the manufacturer has established or as soon as it suspects a causal relationship between the device and the serious incident but not later than 10 days after the date on which the manufacturer becomes aware of the serious incident.

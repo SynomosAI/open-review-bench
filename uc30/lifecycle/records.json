@@ -2344,7 +2344,7 @@
    "closure_ref": "F16-closure-for-report",
    "device": "radio-triage-v2",
    "aware_at": "2026-07-20",
-   "report_at": "2026-07-25",
+   "report_at": "2026-08-05",
    "description": "mis-ordered study",
    "seriousness": "death",
    "expect": {
@@ -2358,7 +2358,7 @@
    "closure_ref": "F16-closure-for-report",
    "device": "radio-triage-v2",
    "aware_at": "2026-07-20",
-   "report_at": "2026-07-30",
+   "report_at": "2026-07-21",
    "description": "mis-ordered study",
    "seriousness": "threat",
    "expect": {
@@ -2372,7 +2372,7 @@
    "closure_ref": "F16-closure-for-report",
    "device": "radio-triage-v2",
    "aware_at": "2026-07-20",
-   "report_at": "2026-08-01",
+   "report_at": "2026-07-30",
    "description": "mis-ordered study",
    "seriousness": "threat",
    "expect": {

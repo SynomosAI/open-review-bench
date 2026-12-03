@@ -69,7 +69,24 @@
 
 ## 严重事件报告
 
-链条上第三件记录是报给主管机关的报告：须点名它所属的闭环（`R01`、`R02`）、带事件描述与严重性分类（`R04`）、器械与该闭环一致（`R05`）、并在阶段文件写明的期限内到达——严重性分类（`R04`）、器械与该闭环一致（`R05`）、并在阶段文件按它的严重性分类给出的期限内到达（`R03`）。期限是文件里的数据、不是代码里的常数：致死两天、公共卫生威胁十天、严重事件十五天；文件没给期限的分类被拒（`R06`），不默认成十五天。## 它不做什么
+链条上第三件记录是报给主管机关的报告：须点名它所属的闭环（`R01`、`R02`）、带事件描述与严重性分类（`R04`）、器械与该闭环一致（`R05`）、并在阶段文件写明的期限内到达——严重性分类（`R04`）、器械与该闭环一致（`R05`）、并在阶段文件按它的严重性分类给出的期限内到达（`R03`）。期限是文件里的数据、不是代码里的常数：致死两天、公共卫生威胁十天、严重事件十五天；文件没给期限的分类被拒（`R06`），不默认成十五天。
+三个数字是有锚的，不是凭记忆写的：
+
+> Manufacturers shall report any serious incident as referred to in point (a) of paragraph 1 immediately after they have established the causal relationship between that incident and their device or that such causal relationship is reasonably possible and not later than 15 days after they become aware of the incident.
+>
+> ——《欧盟条例 2017/745》第 87 条第 3 款
+
+> Notwithstanding paragraph 3, in the event of a serious public health threat the report referred to in paragraph 1 shall be provided immediately, and not later than 2 days after the manufacturer becomes aware of that threat.
+>
+> ——《欧盟条例 2017/745》第 87 条第 4 款
+
+> Notwithstanding paragraph 3, in the event of death or an unanticipated serious deterioration in a person's state of health the report shall be provided immediately after the manufacturer has established or as soon as it suspects a causal relationship between the device and the serious incident but not later than 10 days after the date on which the manufacturer becomes aware of the serious incident.
+>
+> ——《欧盟条例 2017/745》第 87 条第 5 款
+
+于 2026-12-04 读取自 <https://www.legislation.gov.uk/eur/2017/745/chapter/VII/adopted/data.xht>。只读了采用文本的一个镜像；本次会话里 EUR-Lex 返回空正文，所以这段只有单一来源。句子逐字照录，不是转述。
+
+## 它不做什么
 
 - 不判断义务在实质上是否被满足。`pass` 只表示记录持有让主张可判的部件，不表示主张为真。
 - 阶段表是工作清单，不是监管清单：未建模的阶段被拒，不被猜（夹具里就有一条未知阶段的记录）。
