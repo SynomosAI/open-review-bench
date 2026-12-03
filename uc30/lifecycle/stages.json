@@ -17,7 +17,12 @@
     "intended-use-statement",
     "design-input-list"
    ],
-   "text_zh": "器械是用来做什么的、必须做到什么，在造之前就写明"
+   "text_zh": "器械是用来做什么的、必须做到什么，在造之前就写明",
+   "quote": {
+    "para": "Annex I 1",
+    "text": "Devices shall achieve the performance intended by their manufacturer and shall be designed and manufactured in such a way that, during normal conditions of use, they are suitable for their intended purpose.",
+    "url": "https://www.legislation.gov.uk/eur/2017/745/annex/I/adopted"
+   }
   },
   {
    "id": "risk-management",
@@ -146,7 +151,12 @@
    "evidence": [
     "change-impact-analysis",
     "regression-report"
-   ]
+   ],
+   "quote": {
+    "para": "Annex I 17.2",
+    "text": "For devices that incorporate software or for software that are devices in themselves, the software shall be developed and manufactured in accordance with the state of the art taking into account the principles of development life cycle, risk management, including information security, verification and validation.",
+    "url": "https://www.legislation.gov.uk/eur/2017/745/annex/I/adopted"
+   }
   },
   {
    "id": "periodic-re-evaluation",
@@ -168,7 +178,12 @@
    "evidence": [
     "sterility-validation",
     "shelf-life-study"
-   ]
+   ],
+   "quote": {
+    "para": "Annex I 11.5",
+    "text": "Devices labelled as sterile shall be processed, manufactured, packaged and, sterilised by means of appropriate, validated methods.",
+    "url": "https://www.legislation.gov.uk/eur/2017/745/annex/I/adopted"
+   }
   },
   {
    "id": "distribution-traceability",

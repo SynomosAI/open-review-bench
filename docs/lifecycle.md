@@ -131,6 +131,10 @@ The receipt line: `lifecycle v1 stages=13 codes=38 records=90 ... result=PASS`.
 
 Six of the thirteen stages carry a sentence quoted from Article 10 of Regulation (EU)2017/745. The other seven are a working list with no sentence behind them, and they arenamed as such below rather than folded into the count.
 
+> Devices shall achieve the performance intended by their manufacturer and shall be designed and manufactured in such a way that, during normal conditions of use, they are suitable for their intended purpose.
+>
+> — Article Annex I 1, for stage `design-input`
+
 > Manufacturers shall establish, document, implement and maintain a system for risk management as described in Section 3 of Annex I.
 >
 > — Article 10(2), for stage `risk-management`
@@ -155,6 +159,16 @@ Six of the thirteen stages carry a sentence quoted from Article 10 of Regulation
 >
 > — Article 10(9), for stage `change-control`
 
-No sentence is quoted for: `design-input`, `verification-validation`, `vigilance`, `software-update`, `periodic-re-evaluation`, `packaging-sterility`, `distribution-traceability`. Those stages are asked for because a reviewer would want
+> For devices that incorporate software or for software that are devices in themselves, the software shall be developed and manufactured in accordance with the state of the art taking into account the principles of development life cycle, risk management, including information security, verification and validation.
+>
+> — Article Annex I 17.2, for stage `software-update`
+
+> Devices labelled as sterile shall be processed, manufactured, packaged and, sterilised by means of appropriate, validated methods.
+>
+> — Article Annex I 11.5, for stage `packaging-sterility`
+
+Quoted sentences come from <https://www.legislation.gov.uk/eur/2017/745/article/10/adopted>and <https://www.legislation.gov.uk/eur/2017/745/annex/I/adopted>, read on 2026-12-04. Onemirror of the adopted text, not two sources.
+
+No sentence is quoted for: `verification-validation`, `vigilance`, `periodic-re-evaluation`, `distribution-traceability`. Those stages are asked for because a reviewer would want
 them checked, not because a sentence names them. The same file, one language on each page.
 

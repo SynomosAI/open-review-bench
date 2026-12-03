@@ -108,6 +108,10 @@ python uc30/lifecycle/run_lifecycle.py --json     # 同样的内容，给机器�
 
 十三个阶段里有六个带一句引自《欧盟条例 2017/745》第 10 条的原文；另外七个没有句子支撑，在这里点名列出，而不是混进计数里。
 
+> Devices shall achieve the performance intended by their manufacturer and shall be designed and manufactured in such a way that, during normal conditions of use, they are suitable for their intended purpose.
+>
+> ——第 Annex I 1 条，对应阶段 `design-input`
+
 > Manufacturers shall establish, document, implement and maintain a system for risk management as described in Section 3 of Annex I.
 >
 > ——第 10(2) 条，对应阶段 `risk-management`
@@ -132,5 +136,15 @@ python uc30/lifecycle/run_lifecycle.py --json     # 同样的内容，给机器�
 >
 > ——第 10(9) 条，对应阶段 `change-control`
 
-没有引文的阶段：`design-input`、`verification-validation`、`vigilance`、`software-update`、`periodic-re-evaluation`、`packaging-sterility`、`distribution-traceability`。这些阶段被要求，是因为审查者会想查它，而不是因为条文里点了它的名。
+> For devices that incorporate software or for software that are devices in themselves, the software shall be developed and manufactured in accordance with the state of the art taking into account the principles of development life cycle, risk management, including information security, verification and validation.
+>
+> ——第 Annex I 17.2 条，对应阶段 `software-update`
+
+> Devices labelled as sterile shall be processed, manufactured, packaged and, sterilised by means of appropriate, validated methods.
+>
+> ——第 Annex I 11.5 条，对应阶段 `packaging-sterility`
+
+引文读自 <https://www.legislation.gov.uk/eur/2017/745/article/10/adopted> 与<https://www.legislation.gov.uk/eur/2017/745/annex/I/adopted>，2026-12-04。采用文本的一个镜像，不是双源。
+
+没有引文的阶段：`verification-validation`、`vigilance`、`periodic-re-evaluation`、`distribution-traceability`。这些阶段被要求，是因为审查者会想查它，而不是因为条文里点了它的名。
 

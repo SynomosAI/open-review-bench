@@ -1,0 +1,10 @@
+# Captured text, not a summary.
+
+Source: Regulation (EU) 2017/745, Annex I (General Safety and Performance Requirements).
+URL: https://www.legislation.gov.uk/eur/2017/745/annex/I/adopted
+Read: 2026-12-04, by a page fetch in the same session that produced the stage quotes in stages.json.
+Caveat: one mirror of the adopted text. EUR-Lex returned an empty body in this session.
+
+I.1 Devices shall achieve the performance intended by their manufacturer and shall be designed and manufactured in such a way that, during normal conditions of use, they are suitable for their intended purpose.
+I.11.5 Devices labelled as sterile shall be processed, manufactured, packaged and, sterilised by means of appropriate, validated methods.
+I.17.2 For devices that incorporate software or for software that are devices in themselves, the software shall be developed and manufactured in accordance with the state of the art taking into account the principles of development life cycle, risk management, including information security, verification and validation.

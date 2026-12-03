@@ -72,11 +72,12 @@
   ]
  },
  "urls": {
-  "count": 55,
+  "count": 57,
   "by_domain": {
    "github.com": 19,
    "github-com.translate.goog": 13,
    "datatracker.ietf.org": 3,
+   "www.legislation.gov.uk": 3,
    "doc.biscuitsec.org": 2,
    "openfga.dev": 2,
    "www.ietf.org": 2,
@@ -90,7 +91,6 @@
    "spiffe.io": 1,
    "w3c-cg.github.io": 1,
    "www.itu.int": 1,
-   "www.legislation.gov.uk": 1,
    "www.ndss-symposium.org": 1
   },
   "items": {
@@ -268,6 +268,14 @@
    ],
    "https://www.itu.int/en/ITU-T/focusgroups/tida/Pages/ToR.aspx": [
     "docs/orgs.md"
+   ],
+   "https://www.legislation.gov.uk/eur/2017/745/annex/I/adopted": [
+    "docs/lifecycle.md",
+    "docs/lifecycle.zh-CN.md"
+   ],
+   "https://www.legislation.gov.uk/eur/2017/745/article/10/adopted": [
+    "docs/lifecycle.md",
+    "docs/lifecycle.zh-CN.md"
    ],
    "https://www.legislation.gov.uk/eur/2017/745/chapter/VII/adopted/data.xht": [
     "docs/lifecycle.md",

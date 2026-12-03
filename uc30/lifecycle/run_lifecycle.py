@@ -228,6 +228,10 @@ def render(stages_doc, verdicts):
             en.append("")
     unquoted_en = [st["id"] for st in stages if not st.get("quote")]
     en += [
+        "Quoted sentences come from <https://www.legislation.gov.uk/eur/2017/745/article/10/adopted>"
+        "and <https://www.legislation.gov.uk/eur/2017/745/annex/I/adopted>, read on 2026-12-04. One"
+        "mirror of the adopted text, not two sources.",
+        "",
         "No sentence is quoted for: %s. Those stages are asked for because a reviewer would want"
         % ", ".join("`%s`" % u for u in unquoted_en),
         "them checked, not because a sentence names them. The same file, one language on each page.",
@@ -360,6 +364,10 @@ def render(stages_doc, verdicts):
             zh.append("")
     unquoted_zh = [zst["id"] for zst in stages if not zst.get("quote")]
     zh += [
+        "引文读自 <https://www.legislation.gov.uk/eur/2017/745/article/10/adopted> 与"
+        "<https://www.legislation.gov.uk/eur/2017/745/annex/I/adopted>，2026-12-04。采用文本的一个镜像，"
+        "不是双源。",
+        "",
         "没有引文的阶段：%s。这些阶段被要求，是因为审查者会想查它，而不是因为条文里点了它的名。"
         % "、".join("`%s`" % u for u in unquoted_zh),
         "",
