@@ -41,7 +41,7 @@ def render(stages_doc, verdicts):
         "| tier-3 controls | an outsourced process at tier 3 with no reference to how the tier below was controlled |",
     ]
     en = [
-        "# Thirteen stages, four device classes and one supplier layer",
+        "# Thirteen stages, four device classes, three supplier tiers and one closure flow",
         "",
         "This is the first increment towards a lifecycle, and the page is written to be read",
         "before the numbers: %d stages are named, each with an obligation and evidence kinds,"
@@ -80,13 +80,32 @@ def render(stages_doc, verdicts):
         "The basis column names where the obligation comes from. Naming a document is not implementing",
         "it: no regulator's text is reproduced here, and no record judged by this module is a submission.",
         "",
-        "## The supplier layer",
+        "## The supplier tiers",
         "",
         "A supplier record carries the supplier, its tier, qualification evidence with a validity date,",
         "an audit with a validity date, whether the part is critical, a change notice where it is,",
-        "whether a process was outsourced and what was passed down to the tier below.",
+        "whether a process was outsourced and what was passed down to the tier below. A tier-3 record",
+        "also names the chain above it, and every link must resolve to a supplier inside this record",
+        "set: that is chain resolution inside one set, not propagation across sets.",
         "",
     ] + table + [
+        "",
+        "## Closing a field safety corrective action",
+        "",
+        "A corrective action is judged as a flow, not a stage: four dated steps in an order a person",
+        "could have run, a closure date that does not precede the effectiveness check, and effectiveness",
+        "verified by somebody other than the party that acted.",
+        "",
+        "| step | what the record must show |",
+        "|---|---|",
+    ]
+    for s in stages_doc.get("closure", {}).get("steps", []):
+        en.append("| `%s` | %s |" % (s["id"], s["text"]))
+    en += [
+        "",
+        "The four names and their order are this module's working shape, not a transcription of any",
+        "regulator's CAPA form. `F06` fires when the dates could not have happened in that order;",
+        "`F07` when the verifier is the actor; `F08` when the closure is dated before the check.",
         "",
         "## What it does not do",
         "",
@@ -94,9 +113,13 @@ def render(stages_doc, verdicts):
         "  the pieces that make the claim decidable; it does not mean the claim is true.",
         "- The stage list is a working list, not a regulator's list: a stage this module has not",
         "  modelled is refused, not guessed at (one fixture carries an unknown stage to show that).",
-        "- One device class (IIa) appears in the fixtures. Other classes ship other obligations.",
-        "- The supplier layer goes two tiers deep at most. An ecosystem -- subcontractors of",
-        "  subcontractors, country of origin, process validation chain -- is not modelled.",
+        "- Four device classes appear in the fixtures, and the class mapping is a working list rather",
+        "  than Annex VIII transcribed; classes outside it are refused (`L11`).",
+        "- The supplier tiers go three deep, and only inside one record set: subcontractors of",
+        "  subcontractors resolved across separate record sets, country of origin, and a validated",
+        "  process chain are not modelled.",
+        "- The closure flow is one record with four steps. It does not link to the vigilance record",
+        "  that opened it, and it does not model a recall.",
         "- No real supplier record, no real device record and no regulator has been involved.",
         "",
         "## How to run it",
@@ -135,7 +158,7 @@ def render(stages_doc, verdicts):
     zh_classes += ["", "这张表是为夹具写的工作清单，不是任何监管分类规则的转写。"
                   "本模块不认识的类别被拒（`L11`），不取默认值。", ""]
     zh = [
-        "# 十三个阶段、四类器械与三级供应商",
+        "# 十三个阶段、四类器械、三级供应商与一条闭环流程",
         "",
         "这是走向全生命周期的第一个增量，本页请先读这几句再读数字：命名了 %d 个阶段，" % len(stages),
         "每个阶段一条义务与若干证据；供应商分三级、%d 项检查。%d 条夹具判出 %d 通过、%d 不通过、"
@@ -157,20 +180,33 @@ def render(stages_doc, verdicts):
         "被本模块判过的记录也不是任何监管提交物。",
         "",
     ] + zh_classes + [
-        "## 供应商这一层",
+        "## 供应商的三层",
         "",
         "供应商记录写明供应商、层级、带有效期的资质证据、带有效期的审核、部件是否关键、"
         "有变更时的变更通知、哪个过程外包了，以及向下一层传导了什么；三级记录还须写出上方的链条，"
-        "每一环必须解析到本记录集内的供应商。不跨集取数，所以这是链条解析，不是逐层传导。",
+        "每一环必须解析到本记录集内的供应商。不跨集取数，所以这是同一记录集内的链条解析，不是跨集逐层传导。",
         "",
     ] + zh_table + [
+        "",
+        "## 现场安全纠正措施怎么算关闭",
+        "",
+        "纠正措施按流程判、不按阶段判：四个带日期的步骤，顺序要是人能真跑出来的；关闭日期不能早于"
+        "有效性验证；有效性要由动手的人以外的人来验。",
+        "",
+        "| 步骤 | 记录必须显示什么 |",
+        "|---|---|",
+    ]
+    for st2 in stages_doc.get("closure", {}).get("steps", []):
+        zh.append("| `%s` | %s |" % (st2["id"], st2.get("text_zh", st2["text"])))
+    zh += [
         "",
         "## 它不做什么",
         "",
         "- 不判断义务在实质上是否被满足。`pass` 只表示记录持有让主张可判的部件，不表示主张为真。",
         "- 阶段表是工作清单，不是监管清单：未建模的阶段被拒，不被猜（夹具里就有一条未知阶段的记录）。",
-        "- 夹具里只出现一个器械类别（IIa）。其他类别承担其他义务。",
-        "- 供应商最多到两层。供应商的供应商、原产国、过程验证链，都没有建模。",
+        "- 夹具里出现四个器械类别；这张类别映射是工作清单，不是 Annex VIII 的转写，集外的类别被拒（`L11`）。",
+        "- 供应商到三层，但只在一个记录集内解析：跨记录集的供应商的供应商、原产国、过程验证链，都没有建模。",
+        "- 闭环流程只覆盖一条记录四个步骤：不与被打开它的警戒记录相连，也不建模召回。",
         "- 没有真实供应商记录、没有真实器械记录、也没有任何监管方参与。",
         "",
         "## 怎么跑",
@@ -207,6 +243,7 @@ def main(argv):
         ("codes", len(judge.CODES)),
         ("records", len(verdicts)),
         ("supplier", sum(1 for v in verdicts if v["kind"] == "supplier")),
+        ("closures", sum(1 for v in verdicts if v["kind"] == "closure")),
         ("pass", counts["pass"]),
         ("fail", counts["fail"]),
         ("ne", counts["cannot-determine"]),

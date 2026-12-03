@@ -1706,6 +1706,292 @@
      "ref": "flow/2026-08"
     }
    ]
+  },
+  {
+   "id": "F1-closure-pass",
+   "kind": "closure",
+   "capa_ref": "capa/2026-071",
+   "intended_use": "triage support for a radiology reading queue",
+   "steps": {
+    "containment": {
+     "ref": "capa/2026-06-01",
+     "at": "2026-06-01",
+     "by": "a"
+    },
+    "root-cause": {
+     "ref": "capa/2026-06-04",
+     "at": "2026-06-04",
+     "by": "a"
+    },
+    "action": {
+     "ref": "capa/2026-06-10",
+     "at": "2026-06-10",
+     "by": "b"
+    },
+    "effectiveness": {
+     "ref": "capa/2026-07-15",
+     "at": "2026-07-15",
+     "by": "c"
+    }
+   },
+   "closed_at": "2026-07-20",
+   "status": "closed",
+   "expect": {
+    "verdict": "pass",
+    "code": null
+   }
+  },
+  {
+   "id": "F2-no-capa-ref",
+   "kind": "closure",
+   "capa_ref": "",
+   "intended_use": "triage support for a radiology reading queue",
+   "steps": {
+    "containment": {
+     "ref": "capa/2026-06-01",
+     "at": "2026-06-01",
+     "by": "a"
+    },
+    "root-cause": {
+     "ref": "capa/2026-06-04",
+     "at": "2026-06-04",
+     "by": "a"
+    },
+    "action": {
+     "ref": "capa/2026-06-10",
+     "at": "2026-06-10",
+     "by": "b"
+    },
+    "effectiveness": {
+     "ref": "capa/2026-07-15",
+     "at": "2026-07-15",
+     "by": "c"
+    }
+   },
+   "closed_at": "2026-07-20",
+   "status": "closed",
+   "expect": {
+    "verdict": "cannot-determine",
+    "code": "F01"
+   }
+  },
+  {
+   "id": "F3-no-containment",
+   "kind": "closure",
+   "capa_ref": "capa/2026-071",
+   "intended_use": "triage support for a radiology reading queue",
+   "steps": {
+    "root-cause": {
+     "ref": "capa/2026-06-04",
+     "at": "2026-06-04",
+     "by": "a"
+    },
+    "action": {
+     "ref": "capa/2026-06-10",
+     "at": "2026-06-10",
+     "by": "b"
+    },
+    "effectiveness": {
+     "ref": "capa/2026-07-15",
+     "at": "2026-07-15",
+     "by": "c"
+    }
+   },
+   "closed_at": "2026-07-20",
+   "status": "closed",
+   "expect": {
+    "verdict": "cannot-determine",
+    "code": "F02"
+   }
+  },
+  {
+   "id": "F4-no-root-cause",
+   "kind": "closure",
+   "capa_ref": "capa/2026-071",
+   "intended_use": "triage support for a radiology reading queue",
+   "steps": {
+    "containment": {
+     "ref": "capa/2026-06-01",
+     "at": "2026-06-01",
+     "by": "a"
+    },
+    "action": {
+     "ref": "capa/2026-06-10",
+     "at": "2026-06-10",
+     "by": "b"
+    },
+    "effectiveness": {
+     "ref": "capa/2026-07-15",
+     "at": "2026-07-15",
+     "by": "c"
+    }
+   },
+   "closed_at": "2026-07-20",
+   "status": "closed",
+   "expect": {
+    "verdict": "cannot-determine",
+    "code": "F03"
+   }
+  },
+  {
+   "id": "F5-no-action",
+   "kind": "closure",
+   "capa_ref": "capa/2026-071",
+   "intended_use": "triage support for a radiology reading queue",
+   "steps": {
+    "containment": {
+     "ref": "capa/2026-06-01",
+     "at": "2026-06-01",
+     "by": "a"
+    },
+    "root-cause": {
+     "ref": "capa/2026-06-04",
+     "at": "2026-06-04",
+     "by": "a"
+    },
+    "effectiveness": {
+     "ref": "capa/2026-07-15",
+     "at": "2026-07-15",
+     "by": "c"
+    }
+   },
+   "closed_at": "2026-07-20",
+   "status": "closed",
+   "expect": {
+    "verdict": "cannot-determine",
+    "code": "F04"
+   }
+  },
+  {
+   "id": "F6-no-effectiveness",
+   "kind": "closure",
+   "capa_ref": "capa/2026-071",
+   "intended_use": "triage support for a radiology reading queue",
+   "steps": {
+    "containment": {
+     "ref": "capa/2026-06-01",
+     "at": "2026-06-01",
+     "by": "a"
+    },
+    "root-cause": {
+     "ref": "capa/2026-06-04",
+     "at": "2026-06-04",
+     "by": "a"
+    },
+    "action": {
+     "ref": "capa/2026-06-10",
+     "at": "2026-06-10",
+     "by": "b"
+    }
+   },
+   "closed_at": "2026-07-20",
+   "status": "closed",
+   "expect": {
+    "verdict": "cannot-determine",
+    "code": "F05"
+   }
+  },
+  {
+   "id": "F7-steps-out-of-order",
+   "kind": "closure",
+   "capa_ref": "capa/2026-071",
+   "intended_use": "triage support for a radiology reading queue",
+   "steps": {
+    "containment": {
+     "ref": "capa/2026-06-20",
+     "at": "2026-06-20",
+     "by": "a"
+    },
+    "root-cause": {
+     "ref": "capa/2026-06-04",
+     "at": "2026-06-04",
+     "by": "a"
+    },
+    "action": {
+     "ref": "capa/2026-06-10",
+     "at": "2026-06-10",
+     "by": "b"
+    },
+    "effectiveness": {
+     "ref": "capa/2026-07-15",
+     "at": "2026-07-15",
+     "by": "c"
+    }
+   },
+   "closed_at": "2026-07-20",
+   "status": "closed",
+   "expect": {
+    "verdict": "fail",
+    "code": "F06"
+   }
+  },
+  {
+   "id": "F8-self-verified",
+   "kind": "closure",
+   "capa_ref": "capa/2026-071",
+   "intended_use": "triage support for a radiology reading queue",
+   "steps": {
+    "containment": {
+     "ref": "capa/2026-06-01",
+     "at": "2026-06-01",
+     "by": "a"
+    },
+    "root-cause": {
+     "ref": "capa/2026-06-04",
+     "at": "2026-06-04",
+     "by": "a"
+    },
+    "action": {
+     "ref": "capa/2026-06-10",
+     "at": "2026-06-10",
+     "by": "b"
+    },
+    "effectiveness": {
+     "ref": "capa/2026-07-15",
+     "at": "2026-07-15",
+     "by": "b"
+    }
+   },
+   "closed_at": "2026-07-20",
+   "status": "closed",
+   "expect": {
+    "verdict": "fail",
+    "code": "F07"
+   }
+  },
+  {
+   "id": "F9-closed-before-check",
+   "kind": "closure",
+   "capa_ref": "capa/2026-071",
+   "intended_use": "triage support for a radiology reading queue",
+   "steps": {
+    "containment": {
+     "ref": "capa/2026-06-01",
+     "at": "2026-06-01",
+     "by": "a"
+    },
+    "root-cause": {
+     "ref": "capa/2026-06-04",
+     "at": "2026-06-04",
+     "by": "a"
+    },
+    "action": {
+     "ref": "capa/2026-06-10",
+     "at": "2026-06-10",
+     "by": "b"
+    },
+    "effectiveness": {
+     "ref": "capa/2026-07-15",
+     "at": "2026-07-15",
+     "by": "c"
+    }
+   },
+   "closed_at": "2026-07-01",
+   "status": "closed",
+   "expect": {
+    "verdict": "fail",
+    "code": "F08"
+   }
   }
  ]
 }

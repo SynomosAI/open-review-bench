@@ -34,6 +34,14 @@ CODES = {
     "S08": ("chain-absent", "a tier-3 supplier names nothing about the tiers above it"),
     "S09": ("chain-unresolved", "a chain link names a supplier this record set does not contain, or itself"),
     "S10": ("controls-unverified", "an outsourced process at tier 3 carries no reference to how the tier below was controlled"),
+    "F01": ("capa-absent", "a closure that names no corrective-action record"),
+    "F02": ("containment-absent", "no containment step with a date"),
+    "F03": ("root-cause-absent", "no root-cause step with a date"),
+    "F04": ("action-absent", "no corrective action step with a date"),
+    "F05": ("effectiveness-absent", "no effectiveness-verification step with a date"),
+    "F06": ("steps-out-of-order", "the steps are dated in an order the flow cannot have had"),
+    "F07": ("closure-self-verified", "the party that verified effectiveness is the party that acted"),
+    "F08": ("closure-date-after-check", "the closure is dated before the effectiveness check it depends on"),
 }
 
 STAGE_VERDICTS = ("pass", "fail", "cannot-determine")
@@ -127,6 +135,42 @@ def judge_supplier(record, stages_doc, known_ids=None):
     return "pass", None
 
 
+STEP_ORDER = ("containment", "root-cause", "action", "effectiveness")
+
+
+def judge_closure(record):
+    """A field safety corrective action is a flow: four dated steps and a closure.
+
+    The judge does not ask whether the action was right; it asks whether the record
+    shows a sequence a person could have actually run, and whether the party that
+    verified effectiveness is somebody other than the party that acted.
+    """
+    if _blank(record.get("capa_ref")):
+        return "cannot-determine", "F01"
+    steps = record.get("steps") or {}
+    if not isinstance(steps, dict):
+        return "cannot-determine", "F02"
+    for name, code in (("containment", "F02"), ("root-cause", "F03"),
+                       ("action", "F04"), ("effectiveness", "F05")):
+        st = steps.get(name)
+        if not isinstance(st, dict) or _blank(st.get("ref")) or _blank(st.get("at")):
+            return "cannot-determine", code
+    dates = [str(steps[n]["at"]) for n in STEP_ORDER]
+    if dates != sorted(dates):
+        return "fail", "F06"
+    eff = steps["effectiveness"]
+    actor = (steps["action"].get("by") or record.get("owner") or "").strip()
+    verifier = (eff.get("by") or "").strip()
+    if verifier and actor and verifier == actor:
+        return "fail", "F07"
+    closed = record.get("closed_at")
+    if not _blank(closed) and str(closed) < str(eff["at"]):
+        return "fail", "F08"
+    if _blank(closed) and record.get("status") == "closed":
+        return "cannot-determine", "F08"
+    return "pass", None
+
+
 def judge_all(records, stages_doc):
     """Every record, judged; a supplier record is judged by its own five checks."""
     out = []
@@ -135,6 +179,8 @@ def judge_all(records, stages_doc):
         if kind == "supplier":
             ids = {x["id"] for x in records["records"] if x.get("kind") == "supplier"}
             verdict, code = judge_supplier(r, stages_doc, ids)
+        elif kind == "closure":
+            verdict, code = judge_closure(r)
         else:
             verdict, code = judge_stage(r, stages_doc)
         out.append({"id": r["id"], "kind": kind, "verdict": verdict, "code": code,

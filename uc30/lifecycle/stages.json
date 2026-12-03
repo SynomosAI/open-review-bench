@@ -189,5 +189,34 @@
    "analytical-performance-report",
    "classification-rationale"
   ]
+ },
+ "closure": {
+  "text": "A field safety corrective action, closed: containment, root cause, action, effectiveness, closure date.",
+  "text_zh": "现场安全纠正措施的闭环：遏制、根因、措施、有效性验证、关闭日期。",
+  "basis": "MDR (EU) 2017/745 Art.83, Art.87",
+  "note": "The four step names and their order are this module's working shape, not a transcription of any regulator's CAPA form. What is judged is that the record shows a sequence a person could have run, and that effectiveness was verified by somebody other than the party that acted.",
+  "note_zh": "四个步骤的名称与顺序是本模块的工作形状，不是任何监管 CAPA 表单的转写。判的是记录里有没有一条真能走通的次序，以及有效性是不是由动手的人以外的人验的。",
+  "steps": [
+   {
+    "id": "containment",
+    "text": "the affected stock is stopped where it is, with a date",
+    "text_zh": "受影响的货就地拦住，带日期"
+   },
+   {
+    "id": "root-cause",
+    "text": "why it happened, with a date",
+    "text_zh": "为什么会发生，带日期"
+   },
+   {
+    "id": "action",
+    "text": "what was changed, by whom, with a date",
+    "text_zh": "改了什么、谁改的，带日期"
+   },
+   {
+    "id": "effectiveness",
+    "text": "somebody checked that the change worked, with a date",
+    "text_zh": "有人查过这个改动确实管用，带日期"
+   }
+  ]
  }
 }

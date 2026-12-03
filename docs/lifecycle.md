@@ -1,9 +1,9 @@
-# Thirteen stages, four device classes and one supplier layer
+# Thirteen stages, four device classes, three supplier tiers and one closure flow
 
 This is the first increment towards a lifecycle, and the page is written to be read
 before the numbers: 13 stages are named, each with an obligation and evidence kinds,
-and three supplier tiers with 10 checks. 63 fixtures judge to 22 pass, 9 fail and 32
-cannot-determine. The reason codes are 21, all of them reachable by a fixture.
+and three supplier tiers with 10 checks. 72 fixtures judge to 23 pass, 12 fail and 37
+cannot-determine. The reason codes are 29, all of them reachable by a fixture.
 
 ## What the class adds
 
@@ -41,11 +41,13 @@ classification rules. A class this module does not know is refused (`L11`), not 
 The basis column names where the obligation comes from. Naming a document is not implementing
 it: no regulator's text is reproduced here, and no record judged by this module is a submission.
 
-## The supplier layer
+## The supplier tiers
 
 A supplier record carries the supplier, its tier, qualification evidence with a validity date,
 an audit with a validity date, whether the part is critical, a change notice where it is,
-whether a process was outsourced and what was passed down to the tier below.
+whether a process was outsourced and what was passed down to the tier below. A tier-3 record
+also names the chain above it, and every link must resolve to a supplier inside this record
+set: that is chain resolution inside one set, not propagation across sets.
 
 | check | what it refuses |
 |---|---|
@@ -60,15 +62,36 @@ whether a process was outsourced and what was passed down to the tier below.
 | chain link | a link naming a supplier this record set does not contain, or itself |
 | tier-3 controls | an outsourced process at tier 3 with no reference to how the tier below was controlled |
 
+## Closing a field safety corrective action
+
+A corrective action is judged as a flow, not a stage: four dated steps in an order a person
+could have run, a closure date that does not precede the effectiveness check, and effectiveness
+verified by somebody other than the party that acted.
+
+| step | what the record must show |
+|---|---|
+| `containment` | the affected stock is stopped where it is, with a date |
+| `root-cause` | why it happened, with a date |
+| `action` | what was changed, by whom, with a date |
+| `effectiveness` | somebody checked that the change worked, with a date |
+
+The four names and their order are this module's working shape, not a transcription of any
+regulator's CAPA form. `F06` fires when the dates could not have happened in that order;
+`F07` when the verifier is the actor; `F08` when the closure is dated before the check.
+
 ## What it does not do
 
 - It does not judge whether an obligation was met in substance. `pass` means the record holds
   the pieces that make the claim decidable; it does not mean the claim is true.
 - The stage list is a working list, not a regulator's list: a stage this module has not
   modelled is refused, not guessed at (one fixture carries an unknown stage to show that).
-- One device class (IIa) appears in the fixtures. Other classes ship other obligations.
-- The supplier layer goes two tiers deep at most. An ecosystem -- subcontractors of
-  subcontractors, country of origin, process validation chain -- is not modelled.
+- Four device classes appear in the fixtures, and the class mapping is a working list rather
+  than Annex VIII transcribed; classes outside it are refused (`L11`).
+- The supplier tiers go three deep, and only inside one record set: subcontractors of
+  subcontractors resolved across separate record sets, country of origin, and a validated
+  process chain are not modelled.
+- The closure flow is one record with four steps. It does not link to the vigilance record
+  that opened it, and it does not model a recall.
 - No real supplier record, no real device record and no regulator has been involved.
 
 ## How to run it
@@ -78,4 +101,4 @@ python uc30/lifecycle/run_lifecycle.py            # judge the fixtures, print on
 python uc30/lifecycle/run_lifecycle.py --json     # the same, as data
 ```
 
-The receipt line: `lifecycle v1 stages=13 codes=21 records=63 ... result=PASS`.
+The receipt line: `lifecycle v1 stages=13 codes=29 records=72 ... result=PASS`.
