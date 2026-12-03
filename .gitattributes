@@ -8,3 +8,6 @@
 #
 # -text means: store and check out exactly the bytes in the blob, never normalise.
 *.pdf -text
+
+# OpenTimestamps proofs are serialised binary: a normalised copy will not verify.
+*.ots -text

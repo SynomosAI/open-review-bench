@@ -1,0 +1,17 @@
+UC30 — verdict fingerprint, anchored
+
+repository: SynomosAI/open-review-bench
+checker version: 1.1.0
+record semantics: uc30-record/1.1
+fixtures: 66 records x 20 fields = 1320 slots
+verdicts: PASS 32 | FAIL 22 | NOT EVALUABLE 12
+digest_stable: c86a33859996833d83d141052b0455467d55742d05176ac21a5bbe29ed1cd380
+mutation score: 92.6% (25 killed / 27 valid)
+reason codes: 38 defined, 38 reached, 0 unreachable
+contract battery: 28/28 refused, 4/4 legal kept, 2 open by design
+receipt: signed=false; checker.sha256 bound in the signed payload
+packet: verify_packet.py runs 7 checks, the 7th replays the receipt inside the packet
+
+This file exists so a public timestamp can be taken over its bytes. What it anchors
+is that this fingerprint existed no later than the timestamp. It does not say the
+verdict is correct, that anyone else reproduced it, or that a regulator accepted it.
