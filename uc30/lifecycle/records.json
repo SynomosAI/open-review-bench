@@ -1739,7 +1739,8 @@
    "expect": {
     "verdict": "pass",
     "code": null
-   }
+   },
+   "vigilance_ref": "C17-iii-vigilance"
   },
   {
    "id": "F2-no-capa-ref",
@@ -1991,6 +1992,216 @@
    "expect": {
     "verdict": "fail",
     "code": "F08"
+   }
+  },
+  {
+   "id": "F10-linked-pass",
+   "kind": "closure",
+   "capa_ref": "capa/2026-072",
+   "intended_use": "triage support for a radiology reading queue",
+   "steps": {
+    "containment": {
+     "ref": "capa/2026-06-01",
+     "at": "2026-06-01",
+     "by": "a"
+    },
+    "root-cause": {
+     "ref": "capa/2026-06-04",
+     "at": "2026-06-04",
+     "by": "a"
+    },
+    "action": {
+     "ref": "capa/2026-06-10",
+     "at": "2026-06-10",
+     "by": "b"
+    },
+    "effectiveness": {
+     "ref": "capa/2026-07-15",
+     "at": "2026-07-15",
+     "by": "c"
+    }
+   },
+   "closed_at": "2026-07-20",
+   "status": "closed",
+   "vigilance_ref": "C17-iii-vigilance",
+   "expect": {
+    "verdict": "pass",
+    "code": null
+   }
+  },
+  {
+   "id": "F11-no-vigilance-ref",
+   "kind": "closure",
+   "capa_ref": "capa/2026-072",
+   "intended_use": "triage support for a radiology reading queue",
+   "steps": {
+    "containment": {
+     "ref": "capa/2026-06-01",
+     "at": "2026-06-01",
+     "by": "a"
+    },
+    "root-cause": {
+     "ref": "capa/2026-06-04",
+     "at": "2026-06-04",
+     "by": "a"
+    },
+    "action": {
+     "ref": "capa/2026-06-10",
+     "at": "2026-06-10",
+     "by": "b"
+    },
+    "effectiveness": {
+     "ref": "capa/2026-07-15",
+     "at": "2026-07-15",
+     "by": "c"
+    }
+   },
+   "closed_at": "2026-07-20",
+   "status": "closed",
+   "vigilance_ref": "",
+   "expect": {
+    "verdict": "cannot-determine",
+    "code": "F09"
+   }
+  },
+  {
+   "id": "F12-ghost-vigilance",
+   "kind": "closure",
+   "capa_ref": "capa/2026-072",
+   "intended_use": "triage support for a radiology reading queue",
+   "steps": {
+    "containment": {
+     "ref": "capa/2026-06-01",
+     "at": "2026-06-01",
+     "by": "a"
+    },
+    "root-cause": {
+     "ref": "capa/2026-06-04",
+     "at": "2026-06-04",
+     "by": "a"
+    },
+    "action": {
+     "ref": "capa/2026-06-10",
+     "at": "2026-06-10",
+     "by": "b"
+    },
+    "effectiveness": {
+     "ref": "capa/2026-07-15",
+     "at": "2026-07-15",
+     "by": "c"
+    }
+   },
+   "closed_at": "2026-07-20",
+   "status": "closed",
+   "vigilance_ref": "V99-ghost",
+   "expect": {
+    "verdict": "cannot-determine",
+    "code": "F10"
+   }
+  },
+  {
+   "id": "F13-wrong-record-type",
+   "kind": "closure",
+   "capa_ref": "capa/2026-072",
+   "intended_use": "triage support for a radiology reading queue",
+   "steps": {
+    "containment": {
+     "ref": "capa/2026-06-01",
+     "at": "2026-06-01",
+     "by": "a"
+    },
+    "root-cause": {
+     "ref": "capa/2026-06-04",
+     "at": "2026-06-04",
+     "by": "a"
+    },
+    "action": {
+     "ref": "capa/2026-06-10",
+     "at": "2026-06-10",
+     "by": "b"
+    },
+    "effectiveness": {
+     "ref": "capa/2026-07-15",
+     "at": "2026-07-15",
+     "by": "c"
+    }
+   },
+   "closed_at": "2026-07-20",
+   "status": "closed",
+   "vigilance_ref": "C1-iib-pass",
+   "expect": {
+    "verdict": "cannot-determine",
+    "code": "F10"
+   }
+  },
+  {
+   "id": "F14-other-device",
+   "kind": "closure",
+   "capa_ref": "capa/2026-072",
+   "intended_use": "triage support for a pathology reading queue",
+   "steps": {
+    "containment": {
+     "ref": "capa/2026-06-01",
+     "at": "2026-06-01",
+     "by": "a"
+    },
+    "root-cause": {
+     "ref": "capa/2026-06-04",
+     "at": "2026-06-04",
+     "by": "a"
+    },
+    "action": {
+     "ref": "capa/2026-06-10",
+     "at": "2026-06-10",
+     "by": "b"
+    },
+    "effectiveness": {
+     "ref": "capa/2026-07-15",
+     "at": "2026-07-15",
+     "by": "c"
+    }
+   },
+   "closed_at": "2026-07-20",
+   "status": "closed",
+   "vigilance_ref": "C17-iii-vigilance",
+   "expect": {
+    "verdict": "fail",
+    "code": "F11"
+   }
+  },
+  {
+   "id": "F15-linked-minimal",
+   "kind": "closure",
+   "capa_ref": "capa/2026-073",
+   "intended_use": "triage support for a radiology reading queue",
+   "steps": {
+    "containment": {
+     "ref": "capa/2026-06-01",
+     "at": "2026-06-01",
+     "by": "a"
+    },
+    "root-cause": {
+     "ref": "capa/2026-06-04",
+     "at": "2026-06-04",
+     "by": "a"
+    },
+    "action": {
+     "ref": "capa/2026-06-10",
+     "at": "2026-06-10",
+     "by": "b"
+    },
+    "effectiveness": {
+     "ref": "capa/2026-07-15",
+     "at": "2026-07-15",
+     "by": "c"
+    }
+   },
+   "closed_at": "2026-07-20",
+   "status": "closed",
+   "vigilance_ref": "C17-iii-vigilance",
+   "expect": {
+    "verdict": "pass",
+    "code": null
    }
   }
  ]

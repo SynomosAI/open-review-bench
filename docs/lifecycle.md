@@ -2,8 +2,8 @@
 
 This is the first increment towards a lifecycle, and the page is written to be read
 before the numbers: 13 stages are named, each with an obligation and evidence kinds,
-and three supplier tiers with 10 checks. 72 fixtures judge to 23 pass, 12 fail and 37
-cannot-determine. The reason codes are 29, all of them reachable by a fixture.
+and three supplier tiers with 10 checks. 78 fixtures judge to 25 pass, 13 fail and 40
+cannot-determine. The reason codes are 32, all of them reachable by a fixture.
 
 ## What the class adds
 
@@ -78,6 +78,10 @@ verified by somebody other than the party that acted.
 The four names and their order are this module's working shape, not a transcription of any
 regulator's CAPA form. `F06` fires when the dates could not have happened in that order;
 `F07` when the verifier is the actor; `F08` when the closure is dated before the check.
+The record must also name the vigilance record that opened it: `F09` when it names none,
+`F10` when the name does not resolve to a vigilance record in this set, and `F11` when the
+closure and the vigilance record are about different intended uses. That is a resolution
+inside one set, like the supplier chain, not a link across sets.
 
 ## What it does not do
 
@@ -90,8 +94,8 @@ regulator's CAPA form. `F06` fires when the dates could not have happened in tha
 - The supplier tiers go three deep, and only inside one record set: subcontractors of
   subcontractors resolved across separate record sets, country of origin, and a validated
   process chain are not modelled.
-- The closure flow is one record with four steps. It does not link to the vigilance record
-  that opened it, and it does not model a recall.
+- The closure links to the vigilance record inside the same set, by identifier only. It does not
+  follow that record's own evidence, and it does not model a recall.
 - No real supplier record, no real device record and no regulator has been involved.
 
 ## How to run it
@@ -101,4 +105,4 @@ python uc30/lifecycle/run_lifecycle.py            # judge the fixtures, print on
 python uc30/lifecycle/run_lifecycle.py --json     # the same, as data
 ```
 
-The receipt line: `lifecycle v1 stages=13 codes=29 records=72 ... result=PASS`.
+The receipt line: `lifecycle v1 stages=13 codes=32 records=78 ... result=PASS`.

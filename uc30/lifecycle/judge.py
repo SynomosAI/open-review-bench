@@ -42,6 +42,9 @@ CODES = {
     "F06": ("steps-out-of-order", "the steps are dated in an order the flow cannot have had"),
     "F07": ("closure-self-verified", "the party that verified effectiveness is the party that acted"),
     "F08": ("closure-date-after-check", "the closure is dated before the effectiveness check it depends on"),
+    "F09": ("vigilance-absent", "a closure that names no vigilance record"),
+    "F10": ("vigilance-unresolved", "the named vigilance record is not in this set, or is not a vigilance record"),
+    "F11": ("vigilance-other-device", "the closure and the vigilance record it names are about different intended uses"),
 }
 
 STAGE_VERDICTS = ("pass", "fail", "cannot-determine")
@@ -138,7 +141,7 @@ def judge_supplier(record, stages_doc, known_ids=None):
 STEP_ORDER = ("containment", "root-cause", "action", "effectiveness")
 
 
-def judge_closure(record):
+def judge_closure(record, by_id=None):
     """A field safety corrective action is a flow: four dated steps and a closure.
 
     The judge does not ask whether the action was right; it asks whether the record
@@ -168,6 +171,13 @@ def judge_closure(record):
         return "fail", "F08"
     if _blank(closed) and record.get("status") == "closed":
         return "cannot-determine", "F08"
+    if _blank(record.get("vigilance_ref")):
+        return "cannot-determine", "F09"
+    opened = (by_id or {}).get(str(record["vigilance_ref"]))
+    if opened is None or opened.get("kind", "stage") != "stage" or opened.get("stage") != "vigilance":
+        return "cannot-determine", "F10"
+    if str(opened.get("intended_use") or "") != str(record.get("intended_use") or ""):
+        return "fail", "F11"
     return "pass", None
 
 
@@ -180,7 +190,7 @@ def judge_all(records, stages_doc):
             ids = {x["id"] for x in records["records"] if x.get("kind") == "supplier"}
             verdict, code = judge_supplier(r, stages_doc, ids)
         elif kind == "closure":
-            verdict, code = judge_closure(r)
+            verdict, code = judge_closure(r, {x["id"]: x for x in records["records"]})
         else:
             verdict, code = judge_stage(r, stages_doc)
         out.append({"id": r["id"], "kind": kind, "verdict": verdict, "code": code,
