@@ -72,7 +72,7 @@
   ]
  },
  "urls": {
-  "count": 60,
+  "count": 61,
   "by_domain": {
    "github.com": 19,
    "github-com.translate.goog": 13,
@@ -87,6 +87,7 @@
    "c2pa.org": 1,
    "codeload.github.com": 1,
    "docs.sigstore.dev": 1,
+   "raw.githubusercontent.com": 1,
    "scorecard.dev": 1,
    "slsa.dev": 1,
    "spiffe.io": 1,
@@ -249,6 +250,9 @@
     "COMPETITORS.zh-CN.md"
    ],
    "https://openfga.dev/docs/concepts": [
+    "COMPETITORS.md"
+   ],
+   "https://raw.githubusercontent.com/in-toto/specification/master/in-toto-spec.md": [
     "COMPETITORS.md"
    ],
    "https://scorecard.dev/": [

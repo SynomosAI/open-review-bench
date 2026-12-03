@@ -680,6 +680,45 @@
    "gap_word_count": 1,
    "gap_quotable_count": 0,
    "gap_quotable_samples": []
+  },
+  {
+   "id": "in-toto-threshold",
+   "layer": "upstream",
+   "work": "in-toto specification, step threshold and link metadata",
+   "url": "https://raw.githubusercontent.com/in-toto/specification/master/in-toto-spec.md",
+   "label": "Conceptual",
+   "read_date": "2026-12-04",
+   "verified_by": "us",
+   "anchor": "THRESHOLD",
+   "what_they_specify": "a threshold on a supply chain step: k independent functionaries must each produce link metadata before the step counts as performed, so one compromised signer cannot carry it alone",
+   "what_we_lack": "a threshold rule of any kind: every receipt here is one operator's, and nothing in the format says a step needs k independent attestations before it is accepted",
+   "quote": "THRESHOLD must contain an integer value indicating how many pieces of link metadata must be provided to verify this step.",
+   "quote_kind": "sentence",
+   "quote_supports": "It supports that a step can require several independent attestations; it does not show that this repository accepts more than one, since a receipt is signed by a single operator.",
+   "quote_alternative": "If only one functionary is expected to perform the step, then THRESHOLD must be set to 1.",
+   "quote_choice": "The chosen sentence defines what the threshold buys, which is the rule we do not have; the passed-over sentence only fixes the minimum value of one.",
+   "quote_alternative_defect": {
+    "code": "no_consequence",
+    "token": "integer value"
+   },
+   "unsupported_aspect": "no_threshold",
+   "gap_link": "THRESHOLD must contain an integer value",
+   "reachable": true,
+   "status": 200,
+   "anchor_found": true,
+   "quote_found": true,
+   "quote_word_bounded": true,
+   "quote_sentence_start": true,
+   "quote_opens_after": "p descriptions.",
+   "quote_alternative_found": true,
+   "quote_alternative_word_bounded": true,
+   "gap_word_count": 28,
+   "gap_quotable_count": 3,
+   "gap_quotable_samples": [
+    "THRESHOLD must contain an integer value indicating how many pieces of link metadata must be provided to verify this step.",
+    "If only one functionary is expected to perform the step, then THRESHOLD must be set to 1.",
+    "The KEYID portion of the name is used to avoid collisions in steps that have thresholds higher than one."
+   ]
   }
  ]
 }

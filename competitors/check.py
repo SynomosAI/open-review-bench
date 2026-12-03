@@ -78,6 +78,7 @@ ASPECTS = {
     "no_analysis": ("analysis",),
     "no_binding": ("binding",),
     "no_transparency_log": ("ledger",),
+    "no_threshold": ("threshold",),
 }
 
 

@@ -99,6 +99,16 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
   - what that quote does and does not support: It supports that traceability of the running system is the obligation the article serves; it does not show this repository capturing any runtime event.
   - what it cannot be used to support, from the closed list: no_execution
   - the phrase in that quote which speaks to the gap: "traceability" - and the quote itself does mention that capability
+- **in-toto specification, step threshold and link metadata** — Conceptual, read 2026-12-04 — <https://raw.githubusercontent.com/in-toto/specification/master/in-toto-spec.md> — we lack: a threshold rule of any kind: every receipt here is one operator's, and nothing in the format says a step needs k independent attestations before it is accepted
+  - what they specify: a threshold on a supply chain step: k independent functionaries must each produce link metadata before the step counts as performed, so one compromised signer cannot carry it alone
+  - in their words (sentence): "THRESHOLD must contain an integer value indicating how many pieces of link metadata must be provided to verify this step."
+  - the page prints, immediately before it: "p descriptions."
+  - also on that page, and passed over: "If only one functionary is expected to perform the step, then THRESHOLD must be set to 1."
+  - what is wrong with it, from the closed list: no_consequence (integer value)
+  - why this one and not that one: The chosen sentence defines what the threshold buys, which is the rule we do not have; the passed-over sentence only fixes the minimum value of one.
+  - what that quote does and does not support: It supports that a step can require several independent attestations; it does not show that this repository accepts more than one, since a receipt is signed by a single operator.
+  - what it cannot be used to support, from the closed list: no_threshold
+  - the phrase in that quote which speaks to the gap: "THRESHOLD must contain an integer value" - and the quote itself does mention that capability
 
 ## Peers: other assurance instruments, the things that would grade us
 

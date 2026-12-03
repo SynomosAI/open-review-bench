@@ -79,7 +79,7 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "1d77e4c047ada95725f492b0df51dba50779d5dd214c2373c12b5ec07fe279b1",
+      "sha256": "5db9fc3bc471824e2e4640ed47e0eac1381bb520c7792f4cf2314276b9b584e5",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-02",
@@ -185,6 +185,10 @@
         {
           "on": "2026-12-02",
           "why": "row 17 added: sigstore-rekor transparency log, quote measured verbatim from docs.sigstore.dev on 2026-12-04"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "row 18 added: in-toto step threshold, quoted verbatim from the specification's own markdown on 2026-12-04"
         }
       ]
     },
@@ -412,7 +416,7 @@
       "task": "the four-layer table",
       "outcome": "O5",
       "deliverable": "competitors/check.py",
-      "sha256": "bd17a372a6090ea576b6f3136e415a877561a7b981a71e49ca427428b7e660e7",
+      "sha256": "0f74c27e5975fc8a1265661e211f175665e9ff0edef27c175cbc6add76047164",
       "command": "python competitors/check.py --selftest",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-02",
@@ -506,6 +510,10 @@
         {
           "on": "2026-12-02",
           "why": "new closed aspect no_transparency_log added so the Rekor row can name what its quote cannot support"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "closed aspect no_threshold added so the in-toto row can name what its quote cannot support"
         }
       ]
     },
