@@ -174,6 +174,15 @@ jobs:
           python3 -c "import json;s=json.load(open('uc30/tools/mutation_score.json',encoding='utf-8'));assert s['msi']>=80.0,'mutation score %.1f%% below the 80%% floor'%s['msi'];print('mutation score %.1f%% (killed %d / valid %d)'%(s['msi'],s['killed'],s['valid']))"
           python3 uc30/check_uc30.py --receipt
           python3 -c "import json;r=json.load(open('uc30/uc30_receipt.json',encoding='utf-8'));assert r['signed'] is False and r['signature'] is None and 'UNSIGNED' in r['note'];print('receipt carries its own warning')"
+
+      # A packet that is built but never verified is an assumption. This builds the
+      # zip from this commit and runs the stranger's command on it, including the
+      # check that the shipped receipt still replays against the shipped checker --
+      # so a receipt left behind by an edit to check_uc30.py turns CI red here.
+      - name: build the packet and verify it the way a stranger would
+        run: |
+          python3 uc30/tools/outward_packet.py
+          python3 -c "import glob,subprocess,sys;z=sorted(glob.glob('dist/uc30-packet-*.zip'))[-1];print('verifying',z);sys.exit(subprocess.run([sys.executable,'uc30/tools/verify_packet.py',z]).returncode)"
       - name: the front page must describe the repository an outsider gets
         run: python3 panorama.py --check
 
