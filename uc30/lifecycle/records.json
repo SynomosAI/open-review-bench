@@ -1388,7 +1388,6 @@
    "id": "S11-t3-chain",
    "kind": "supplier",
    "tier": 3,
-   "supplies": "sterile barrier film",
    "qualification": [
     {
      "kind": "iso-13485-cert",
@@ -1415,7 +1414,6 @@
    "id": "S12-t3-chain-absent",
    "kind": "supplier",
    "tier": 3,
-   "supplies": "sterile barrier film",
    "qualification": [
     {
      "kind": "iso-13485-cert",
@@ -1436,7 +1434,6 @@
    "id": "S13-t3-chain-unknown",
    "kind": "supplier",
    "tier": 3,
-   "supplies": "sterile barrier film",
    "qualification": [
     {
      "kind": "iso-13485-cert",
@@ -1463,7 +1460,6 @@
    "id": "S14-t3-chain-self",
    "kind": "supplier",
    "tier": 3,
-   "supplies": "sterile barrier film",
    "qualification": [
     {
      "kind": "iso-13485-cert",
@@ -1490,7 +1486,6 @@
    "id": "S15-t3-outsource-no-verification",
    "kind": "supplier",
    "tier": 3,
-   "supplies": "sterile barrier film",
    "qualification": [
     {
      "kind": "iso-13485-cert",
@@ -1522,7 +1517,6 @@
    "id": "S16-t3-outsource-verified",
    "kind": "supplier",
    "tier": 3,
-   "supplies": "sterile barrier film",
    "qualification": [
     {
      "kind": "iso-13485-cert",
@@ -1558,7 +1552,6 @@
    "id": "S17-t3-audit-expired",
    "kind": "supplier",
    "tier": 3,
-   "supplies": "sterile barrier film",
    "qualification": [
     {
      "kind": "iso-13485-cert",
@@ -1585,7 +1578,6 @@
    "id": "S18-t3-critical-no-notice",
    "kind": "supplier",
    "tier": 3,
-   "supplies": "sterile barrier film",
    "qualification": [
     {
      "kind": "iso-13485-cert",
@@ -1613,7 +1605,6 @@
    "id": "S19-t3-no-qual",
    "kind": "supplier",
    "tier": 3,
-   "supplies": "sterile barrier film",
    "qualification": [],
    "audit": null,
    "expect": {
@@ -1631,7 +1622,6 @@
    "id": "S20-t2-no-chain",
    "kind": "supplier",
    "tier": 2,
-   "supplies": "sterile barrier film",
    "qualification": [
     {
      "kind": "iso-13485-cert",
@@ -1658,7 +1648,6 @@
    "id": "S21-t3-chain-no-ref",
    "kind": "supplier",
    "tier": 3,
-   "supplies": "sterile barrier film",
    "qualification": [
     {
      "kind": "iso-13485-cert",
@@ -1684,7 +1673,6 @@
    "id": "S22-t3-minimal",
    "kind": "supplier",
    "tier": 3,
-   "supplies": "sterile barrier film",
    "qualification": [
     {
      "kind": "iso-13485-cert",

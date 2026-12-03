@@ -417,9 +417,45 @@ def mutation():
     return 0
 
 
+def reverse():
+    """Fill every blank field with a placeholder and see whether cannot-determine survives.
+
+    A record that leaves cannot-determine once its blanks are filled was undetermined for
+    missing fields. A record that stays undetermined was undetermined for a reason the
+    placeholder cannot supply -- a reference that resolves nowhere, a class with no window.
+    Both are legitimate; the count separates them.
+    """
+    stages_doc = judge.load_stages(STAGES)
+    records = json.load(open(RECORDS, encoding="utf-8"))["records"]
+    base = {v["id"]: (v["verdict"], v["code"]) for v in judge.judge_all({"records": records}, stages_doc)}
+    undetermined = [r for r in records if base[r["id"]][0] == "cannot-determine"]
+    filled = moved = 0
+    stubborn = []
+    for r in undetermined:
+        m = dict(r)
+        for k, val in list(m.items()):
+            if k in ("id", "kind", "expect"):
+                continue
+            if val == "" or val is None:
+                m[k] = "PLACEHOLDER"
+                filled += 1
+        others = [x for x in records if x["id"] != r["id"]]
+        v = judge.judge_all({"records": [m] + others}, stages_doc)
+        got = (v[0]["verdict"], v[0]["code"]) if v else (None, None)
+        if got != base[r["id"]]:
+            moved += 1
+        else:
+            stubborn.append(r["id"])
+    print("reverse v1 undetermined=%d filled_blanks=%d moved=%d stayed=%d stayed_ids=%s"
+          % (len(undetermined), filled, moved, len(stubborn), ",".join(stubborn) or "none"))
+    return 0
+
+
 def main(argv):
     if "--mutation" in argv:
         return mutation()
+    if "--reverse" in argv:
+        return reverse()
 
     stages_doc = judge.load_stages(STAGES)
     records_doc = json.load(open(RECORDS, encoding="utf-8"))
