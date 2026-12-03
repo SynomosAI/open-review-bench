@@ -192,3 +192,7 @@ Quoted sentences come from the capture files, each of which names its source:
 No sentence is quoted for: `verification-validation`. Those stages are asked for because a reviewer would want
 them checked, not because a sentence names them. The same file, one language on each page.
 
+## What this page cannot tell you
+
+It counts 96 records, and every one of them was written by me. It cannot tell you that any real device file has passed through it, how many real files there are (zero), whether anyone outside this machine has run it (nobody has), or that the judge agrees with a regulator. The stage quotes stand on one mirror of the text; 1 of the thirteen stages still have no sentence, and the pages say which. The tree head is signed and time-stamped, and no operated log holds it, so a stranger has no inclusion proof to ask for. A threshold rule -- k independent attestations before a step counts -- is not implemented here, and no field in a receipt expresses it.
+

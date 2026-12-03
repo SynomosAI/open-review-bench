@@ -243,6 +243,18 @@ def render(stages_doc, verdicts):
         % ", ".join("`%s`" % u for u in unquoted_en),
         "them checked, not because a sentence names them. The same file, one language on each page.",
         "",
+        "## What this page cannot tell you",
+        "",
+        "It counts %d records, and every one of them was written by me. It cannot tell you that"
+        " any real device file has passed through it, how many real files there are (zero),"
+        " whether anyone outside this machine has run it (nobody has), or that the judge agrees"
+        " with a regulator. The stage quotes stand on one mirror of the text; %d of the thirteen"
+        " stages still have no sentence, and the pages say which. The tree head is signed and"
+        " time-stamped, and no operated log holds it, so a stranger has no inclusion proof to"
+        " ask for. A threshold rule -- k independent attestations before a step counts -- is not"
+        " implemented here, and no field in a receipt expresses it."
+        % (len(verdicts), len(unquoted_en)),
+        "",
     ]
     open(os.path.join(root, "docs", "lifecycle.md"), "w", encoding="utf-8", newline="\n").write(
         "\n".join(en) + "\n")
@@ -379,6 +391,15 @@ def render(stages_doc, verdicts):
         "",
         "没有引文的阶段：%s。这些阶段被要求，是因为审查者会想查它，而不是因为条文里点了它的名。"
         % "、".join("`%s`" % u for u in unquoted_zh),
+        "",
+        "## 这一页不能告诉你什么",
+        "",
+        "它数到 %d 条记录，每一条都是我写的。它不能证明有真实器械文件经过它、真实文件有几条"
+        "（零条）、这台机器之外有没有人跑过它（没有人跑过），也不能证明判定与监管者一致。"
+        "阶段引文只站在文本的一个镜像上；十三个阶段里还有 %d 个没有对应句子，页面点名说了是哪个。"
+        "树头签了名、打了时间戳，但没有被任何公开运营的账本收录，所以陌生人没有可查的 inclusion"
+        " proof。阈值规则——一步要 k 份独立佐证才成立——这里没有实现，回执里也没有字段能表达它。"
+        % (len(verdicts), len(unquoted_zh)),
         "",
     ]
     open(os.path.join(root, "docs", "lifecycle.zh-CN.md"), "w", encoding="utf-8", newline="\n").write(
