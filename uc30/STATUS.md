@@ -25,17 +25,17 @@ Written 2026-12-02. Every number below is reproducible with the commands in the 
 | receipt signature | sign/verify/envelope/replay mechanism tested 11/11; published receipt unsigned |
 | receipt → checker | receipt carries `checker.sha256`; `--verify-receipt` refuses another build, a missing digest, and altered signature bytes |
 | receipt replay | `--replay <receipt>` re-runs the suite with no key and compares checker bytes, semantics id, suite size, verdicts digest |
-| external anchor | `uc30/uc30_anchor_20261203.txt` + `.ots`: submitted to four public calendars 2026-12-03, **pending Bitcoin confirmation**; the file states the digest and says an anchor proves existence, not correctness |
+| external anchor | `uc30/uc30_anchor_20261203.txt` + `.ots`: **confirmed in block 978575, 2026-12-03 04:42 UTC** (second calendar: block 978577); the file states the digest and says an anchor proves existence, not correctness |
 
 ## Evidence level
 
-**L1 — we ran it.** Nothing here has been confirmed by a second party.
+**L1 — we ran it, with one date now fixed externally.** Nobody has re-run it.
 
-- No external anchor has **confirmed**: a digest of the 2026-12-03 verdicts was submitted to four public OpenTimestamps calendars and the proof is in the repository, but it is pending Bitcoin confirmation. Until it confirms, the permitted wording is "submitted to a public calendar", not "timestamped" and not "anchored to Bitcoin" (`docs/external-anchor.md`).
+- The **fingerprint** carries a confirmed external anchor: block 978575, 2026-12-03 04:42 UTC, via four public calendars and `BitcoinBlockHeaderAttestation(978575)` inside `uc30/uc30_anchor_20261203.txt.ots` (a second calendar committed the same digest in block 978577). That fixes *when* this digest existed. It says nothing about whether the verdicts are right, and it does not move L2 or L3.
 - No outsider has re-derived a single expected value. The contract battery and the fixtures were written by the same author as the checker.
-- No anchor covers the **batch root**, and a root recomputed over a forged leaf set still passes (battery cases C09, C11). The pending stamp is over a digest of the verdicts, which is a different object and does not close those two cases.
+- No anchor covers the **batch root**, and a root recomputed over a forged leaf set still passes (battery cases C09, C11). The confirmed stamp is over a digest of the verdicts, which is a different object and does not close those two cases.
 - The receipt is unsigned by design and says so.
-- Anything stronger — L2 independent re-run, L3 outsider-written cases, L4 external anchor, L5 regulator/standards-body acknowledgement — has not happened and is not claimed.
+- Anything stronger — L2 independent re-run, L3 outsider-written cases, L5 regulator/standards-body acknowledgement — has not happened and is not claimed. L4 is now true only in the narrow sense "a digest of these verdicts existed by 2026-12-03 04:42 UTC".
 
 Being explicit about this is the point. A repository that prints "16/16" without saying who wrote the 16 is selling a number, not an assurance.
 
@@ -55,7 +55,7 @@ Being explicit about this is the point. A repository that prints "16/16" without
 ## Open, in priority order
 
 1. **Outside eyes.** One reviewer who did not write the fixtures, re-deriving expected values from the written defect descriptions only. Until that happens, every "green" here is self-agreement.
-2. **Anchor.** Publish `digest_stable` somewhere the record cannot rewrite, or get a timestamp proof; then C09/C11 stop being open by design.
+2. **Anchor.** Done for the verdict digest: confirmed in block 978575. Still open for the **batch root** — C09/C11 stay open until a root a stranger recomputed is itself stamped.
 3. **Key distribution.** A signed tree head can now be verified, but the key that makes it trustworthy is supplied by whoever runs the check. Nothing here says which key a FG-TIDA reader should hold, and the CLI will not fetch one.
 4. **Signature verification.** The checker judges records; it does not verify who signed them. A record that asserts a signature is currently neither checked nor refused — worth a field.
 5. **Real, de-identified records.** All 66 fixtures are synthetic. A single real record (de-identified, with consent) would test the taxonomy far harder than twelve invented edge cases.
@@ -76,4 +76,4 @@ Expected: `66/66 as expected`, 1320 slots, decided 54 / cannot determine 12, dig
 
 ## Not done here, and why
 
-Packaging and CI are done (`ci_step.yml`, `docs/`). **Publishing is not**: this machine has no GitHub credential (no `gh` login, no token, no vault entry for GitHub), so the commit could not be pushed from here. The S0–S8 pre-publication gates, the AITB strict run and the standing check all live on the home machine and were not run either. What exists is a package that is ready to be pushed, not a published claim.
+Packaging, CI and publication are done (`ci_step.yml`, `docs/`, `publish/inventory.json`); this repository is public and its CI runs the packet build. **Not done**: the S0–S8 pre-publication gates, the AITB strict run and the daily standing check live on another machine and were not run here, so nothing in this repository is presented as having passed them. Publication of artefacts is not the same as an assurance claim.
