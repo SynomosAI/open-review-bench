@@ -1,9 +1,24 @@
-# Thirteen stages and one supplier layer
+# Thirteen stages, four device classes and one supplier layer
 
 This is the first increment towards a lifecycle, and the page is written to be read
 before the numbers: 13 stages are named, each with an obligation and evidence kinds,
-and one supplier layer with 7 checks. 33 fixtures judge to 9 pass, 5 fail and 19
-cannot-determine. The reason codes are 16, all of them reachable by a fixture.
+and one supplier layer with 7 checks. 51 fixtures judge to 18 pass, 8 fail and 25
+cannot-determine. The reason codes are 18, all of them reachable by a fixture.
+
+## What the class adds
+
+A class adds evidence, it does not add stages: whatever the stage asks for, the class asks for
+one or two more pieces, because the obligation is heavier.
+
+| device class | evidence the class adds on top of the stage's |
+|---|---|
+| `IIa` | none |
+| `IIb` | `classification-rationale` |
+| `III` | `classification-rationale`, `notified-body-opinion` |
+| `IVD` | `analytical-performance-report`, `classification-rationale` |
+
+The mapping is a working list written for the fixtures, not a transcription of any regulator's
+classification rules. A class this module does not know is refused (`L11`), not defaulted.
 
 ## What it asks a record to hold
 
@@ -60,4 +75,4 @@ python uc30/lifecycle/run_lifecycle.py            # judge the fixtures, print on
 python uc30/lifecycle/run_lifecycle.py --json     # the same, as data
 ```
 
-The receipt line: `lifecycle v1 stages=13 codes=16 records=33 ... result=PASS`.
+The receipt line: `lifecycle v1 stages=13 codes=18 records=51 ... result=PASS`.

@@ -170,5 +170,21 @@
   ],
   "note_zh": "只有一层，不是生态：供应商记录写明谁供了什么、在第几层、凭什么资质、哪次审核、变更是否通知、哪个过程外包了、向下一层传导了什么。"
  },
- "note_zh": "医疗器械符合性工作流的各个阶段、每个阶段承担的义务、以及该阶段记录必须持有的证据。basis 一栏写的是义务出自哪份文件；写出来源不等于实现它：这里不复刻任何监管正文，被本模块判过的记录也不是任何监管提交物。"
+ "note_zh": "医疗器械符合性工作流的各个阶段、每个阶段承担的义务、以及该阶段记录必须持有的证据。basis 一栏写的是义务出自哪份文件；写出来源不等于实现它：这里不复刻任何监管正文，被本模块判过的记录也不是任何监管提交物。",
+ "classes": {
+  "note": "A class adds evidence, it does not add stages: whatever the stage asks for, the class asks for one or two more pieces, because the obligation is heavier. The mapping below is a working list written for this repository's fixtures, not a transcription of any regulator's classification rules.",
+  "note_zh": "类别只加证据，不加阶段：阶段要求什么，类别再要求一两件，因为义务更重。下表是为本仓夹具写的工作清单，不是任何监管分类规则的转写。",
+  "IIa": [],
+  "IIb": [
+   "classification-rationale"
+  ],
+  "III": [
+   "classification-rationale",
+   "notified-body-opinion"
+  ],
+  "IVD": [
+   "analytical-performance-report",
+   "classification-rationale"
+  ]
+ }
 }

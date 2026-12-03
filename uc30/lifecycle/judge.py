@@ -22,6 +22,8 @@ CODES = {
     "L07": ("rule-version-unpinned", "no known rule version, so the same record may be judged differently later"),
     "L08": ("approver-absent", "no approver, so nobody is answerable for the decision"),
     "L09": ("self-approval", "the owner and the approver are the same party"),
+    "L10": ("class-evidence-absent", "the class asks for evidence this record does not carry"),
+    "L11": ("class-unknown", "the device class is not one this module knows"),
     "S01": ("tier-absent", "the supplier's tier is not named or not known"),
     "S02": ("qualification-absent", "no qualification evidence with a reference and a validity date"),
     "S03": ("audit-expired", "the audit's validity ended before the as_of date"),
@@ -51,6 +53,9 @@ def judge_stage(record, stages_doc):
         return "cannot-determine", "L01"
     if _blank(record.get("device_class")):
         return "cannot-determine", "L02"
+    device_class = str(record["device_class"]).strip()
+    if device_class not in stages_doc.get("classes", {}):
+        return "cannot-determine", "L11"
     if _blank(record.get("intended_use")):
         return "cannot-determine", "L03"
     if str(record.get("obligation") or "").strip() != stage["obligation"]:
@@ -62,6 +67,9 @@ def judge_stage(record, stages_doc):
     for e in evidence:
         if not isinstance(e, dict) or _blank(e.get("ref")) or _blank(e.get("at")):
             return "cannot-determine", "L06"
+    extra = stages_doc["classes"].get(device_class) or []
+    if [k for k in extra if k not in kinds]:
+        return "cannot-determine", "L10"
     if str(record.get("rule_version") or "").strip() not in stages_doc["versions"]:
         return "cannot-determine", "L07"
     if _blank(record.get("approver")):

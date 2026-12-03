@@ -1,5 +1,5 @@
 {
- "at": "2026-12-03T23:58:35+0800",
+ "at": "2026-12-04T00:13:59+0800",
  "stations": [
   {
    "station": "environment",
@@ -143,7 +143,7 @@
   {
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "lifecycle v1 stages=13 codes=16 records=33 supplier=10 pass=9 fail=5 ne=19 unreached_codes=0 disagreed=0 result=PASS",
+   "detail": "lifecycle v1 stages=13 classes=4 codes=18 records=51 supplier=10 pass=18 fail=8 ne=25 unreached_codes=0 disagreed=0 resu",
    "extra": {}
   },
   {

@@ -38,7 +38,7 @@ def render(stages_doc, verdicts):
         "| flow-down entry | an entry that names neither the supplier below nor a reference |",
     ]
     en = [
-        "# Thirteen stages and one supplier layer",
+        "# Thirteen stages, four device classes and one supplier layer",
         "",
         "This is the first increment towards a lifecycle, and the page is written to be read",
         "before the numbers: %d stages are named, each with an obligation and evidence kinds,"
@@ -46,6 +46,22 @@ def render(stages_doc, verdicts):
         "and one supplier layer with %d checks. %d fixtures judge to %d pass, %d fail and %d"
         % (len(checks), len(verdicts), counts["pass"], counts["fail"], counts["cannot-determine"]),
         "cannot-determine. The reason codes are %d, all of them reachable by a fixture." % len(judge.CODES),
+        "",
+        "## What the class adds",
+        "",
+        "A class adds evidence, it does not add stages: whatever the stage asks for, the class asks for",
+        "one or two more pieces, because the obligation is heavier.",
+        "",
+        "| device class | evidence the class adds on top of the stage's |",
+        "|---|---|",
+    ]
+    for k, v in stages_doc.get("classes", {}).items():
+        if isinstance(v, list):
+            en.append("| `%s` | %s |" % (k, ", ".join("`%s`" % x for x in v) if v else "none"))
+    en += [
+        "",
+        "The mapping is a working list written for the fixtures, not a transcription of any regulator's",
+        "classification rules. A class this module does not know is refused (`L11`), not defaulted.",
         "",
         "## What it asks a record to hold",
         "",
@@ -104,8 +120,16 @@ def render(stages_doc, verdicts):
         "| 外包过程 | 标了外包、却没有点名该过程的记录 |",
         "| 传导条目 | 既没写下一层供应商、也没写编号的条目 |",
     ]
+    zh_classes = ["## 类别加什么", "",
+                  "类别只加证据，不加阶段：阶段要求什么，类别再要求一两件，因为义务更重。", "",
+                  "| 器械类别 | 类别额外要求的证据 |", "|---|---|"]
+    for k, v in stages_doc.get("classes", {}).items():
+        if isinstance(v, list):
+            zh_classes.append("| `%s` | %s |" % (k, "、".join("`%s`" % x for x in v) if v else "无"))
+    zh_classes += ["", "这张表是为夹具写的工作清单，不是任何监管分类规则的转写。"
+                  "本模块不认识的类别被拒（`L11`），不取默认值。", ""]
     zh = [
-        "# 十三个阶段与一层供应商",
+        "# 十三个阶段、四类器械与一层供应商",
         "",
         "这是走向全生命周期的第一个增量，本页请先读这几句再读数字：命名了 %d 个阶段，" % len(stages),
         "每个阶段一条义务与若干证据；供应商只有一层、%d 项检查。%d 条夹具判出 %d 通过、%d 不通过、"
@@ -126,6 +150,7 @@ def render(stages_doc, verdicts):
         "出处一栏写的是义务来自哪份文件。写出来源不等于实现它：这里不复刻任何监管正文，"
         "被本模块判过的记录也不是任何监管提交物。",
         "",
+    ] + zh_classes + [
         "## 供应商这一层",
         "",
         "供应商记录写明供应商、层级、带有效期的资质证据、带有效期的审核、部件是否关键、"
@@ -171,6 +196,7 @@ def main(argv):
     defects = len(disagreed) + len(unknown) + len(unreached) + len(bad_codes)
     fields = [
         ("stages", len(stages_doc["stages"])),
+        ("classes", len([k for k, v in stages_doc.get("classes", {}).items() if isinstance(v, list)])),
         ("codes", len(judge.CODES)),
         ("records", len(verdicts)),
         ("supplier", sum(1 for v in verdicts if v["kind"] == "supplier")),

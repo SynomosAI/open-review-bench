@@ -1,8 +1,8 @@
-# 十三个阶段与一层供应商
+# 十三个阶段、四类器械与一层供应商
 
 这是走向全生命周期的第一个增量，本页请先读这几句再读数字：命名了 13 个阶段，
-每个阶段一条义务与若干证据；供应商只有一层、7 项检查。33 条夹具判出 9 通过、5 不通过、
-19 判不了。理由码 16 个，每一个都有夹具能触到。
+每个阶段一条义务与若干证据；供应商只有一层、7 项检查。51 条夹具判出 18 通过、8 不通过、
+25 判不了。理由码 18 个，每一个都有夹具能触到。
 
 ## 它要记录持有什么
 
@@ -23,6 +23,19 @@
 | `distribution-traceability` | T1 | 每一台从放行到收货方都能追到 | `distribution-record`、`udi-carrier-proof` | MDR Article 25 and Article 27 |
 
 出处一栏写的是义务来自哪份文件。写出来源不等于实现它：这里不复刻任何监管正文，被本模块判过的记录也不是任何监管提交物。
+
+## 类别加什么
+
+类别只加证据，不加阶段：阶段要求什么，类别再要求一两件，因为义务更重。
+
+| 器械类别 | 类别额外要求的证据 |
+|---|---|
+| `IIa` | 无 |
+| `IIb` | `classification-rationale` |
+| `III` | `classification-rationale`、`notified-body-opinion` |
+| `IVD` | `analytical-performance-report`、`classification-rationale` |
+
+这张表是为夹具写的工作清单，不是任何监管分类规则的转写。本模块不认识的类别被拒（`L11`），不取默认值。
 
 ## 供应商这一层
 
@@ -53,4 +66,4 @@ python uc30/lifecycle/run_lifecycle.py            # 判夹具，打一行回执
 python uc30/lifecycle/run_lifecycle.py --json     # 同样的内容，给机器读
 ```
 
-回执行：`lifecycle v1 stages=13 codes=16 records=33 ... result=PASS`。
+回执行：`lifecycle v1 stages=13 codes=18 records=51 ... result=PASS`。

@@ -1,4 +1,4 @@
-# Acceptance run 2026-12-03T23:58:35+0800
+# Acceptance run 2026-12-04T00:13:59+0800
 
 | # | station | result | detail |
 |---|---|---|---|
@@ -13,7 +13,7 @@
 | 9 | records chain | PASS | 6 records, genesis + 5 chained |
 | 10 | uc30 fixtures | PASS | 66 fixtures (66 expected rows, 66 report rows), digest_stable c86a33859996833d |
 | 11 | packet provenance | PASS | 6 checks |
-| 12 | lifecycle increment | PASS | lifecycle v1 stages=13 codes=16 records=33 supplier=10 pass=9 fail=5 ne=19 unreached_codes=0 disagreed=0 result=PASS |
+| 12 | lifecycle increment | PASS | lifecycle v1 stages=13 classes=4 codes=18 records=51 supplier=10 pass=18 fail=8 ne=25 unreached_codes=0 disagreed=0 resu |
 | 13 | plan import | PASS | import self-test 7 checks |
 | 14 | card twins | PASS | 19/19 cards survived a lookalike |
 | 15 | interop table | PASS | 12 rows: 3 covered, 6 analogous, 3 absent -> interop-report.md |
