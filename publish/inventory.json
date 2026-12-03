@@ -1,5 +1,5 @@
 {
- "commit": "6feeed75a841df8f0bb462a0a0d1d60cf856579f",
+ "commit": "f9a119e48e2ca9589846effc9ab8783e80d2c1b8",
  "entries": {
   ".gitattributes": "dbd1727fb3aab475b859aa53339bc1eaa8dce0b4",
   ".github/ISSUE_TEMPLATE/review-invitation.md": "e458f93b245240fd0c7e0ffa3cfef2dc4f574555",
@@ -167,7 +167,7 @@
   "panorama/ignored.json": "bd0ebb7969ee3ddb12ce774f8a2dd40b8d51f934",
   "pins_fetch.py": "a8e8720d97622823d6eeb5f6d6cfd34f096d4571",
   "probe.py": "04223da14145ec17c67d8459ad04028a18c50eba",
-  "publish/inventory.json": "35e2509ef3ee887cf37d77478d6b3d8e0c3ff6d9",
+  "publish/inventory.json": "a5103d832f90a6af9baaec73c380b0ef884be0bb",
   "publish/tarball_check.py": "337022665f602f53621e42ec6511d76a89a0aca7",
   "publish_parity.py": "0523eebe0da0e1aeb06ad089a44f3d8e1c314156",
   "receive/identity.py": "aed5fbdc4e7599e1cdcd236505ecaae599edc2de",
