@@ -79,7 +79,7 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "0de9f2903de05b8be4c6923f78ca561967117c91c6cd7c1464940ff4578bc7e5",
+      "sha256": "4f066c3b6fef60ffced1b304a7c3449bfe277044c629b3cbca2d602ffda0a3ee",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-02",
@@ -173,6 +173,10 @@
         {
           "on": "2026-12-02",
           "why": "two 2026 SCITT standards rows added to the table, and the checker now declines to copy a banned word from a page into rows.json"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "the comparison table gained two rows; the requirement it evidences is unchanged"
         }
       ]
     },
