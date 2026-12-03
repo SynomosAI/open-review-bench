@@ -52,6 +52,50 @@ def s_provenance():
     return j["ok"] and len(j["checks"]) == 6, "%d checks" % len(j["checks"]), {"checks": j["checks"]}
 
 
+def s_lifecycle_fields():
+    """Both directions of the three-valued discipline, as invariants rather than counts.
+
+    Blanking one field must move some verdicts and leave some alone; filling every blank must
+    free some undetermined records and leave the structural ones undetermined. The station
+    does not pin the numbers -- those change with every fixture -- it pins that neither
+    direction collapses to zero, and that the keys the judge never reads stay on the known
+    list instead of growing quietly.
+    """
+    m = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py"), "--mutation"])
+    r = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py"), "--reverse"])
+    mtxt, rtxt = m["out"].strip(), r["out"].strip()
+    bad = []
+    if m["rc"] != 0 or "mutation v1" not in mtxt:
+        bad.append("mutation did not run")
+    if r["rc"] != 0 or "reverse v1" not in rtxt:
+        bad.append("reverse did not run")
+    known_silent = {"status", "supplier"}
+    silent = set()
+    if "silent_keys=" in mtxt:
+        raw = mtxt.split("silent_keys=", 1)[1].strip()
+        silent = set(x for x in raw.split(",") if x and x != "none")
+    if silent - known_silent:
+        bad.append("keys the judge never reads grew: %s" % ",".join(sorted(silent - known_silent)))
+    moved = stayed = filled = undet = 0
+    for part in rtxt.split():
+        if part.startswith("undetermined="):
+            undet = int(part.split("=", 1)[1])
+        elif part.startswith("filled_blanks="):
+            filled = int(part.split("=", 1)[1])
+        elif part.startswith("moved="):
+            moved = int(part.split("=", 1)[1])
+        elif part.startswith("stayed="):
+            stayed = int(part.split("=", 1)[1])
+    if filled and moved == 0:
+        bad.append("no record left cannot-determine when its blanks were filled, so blankness is not read")
+    if undet and stayed == 0:
+        bad.append("every undetermined record moved, so nothing structural is being held")
+    if not moved and not stayed:
+        bad.append("reverse produced no usable numbers")
+    detail = "%s / %s" % (mtxt, rtxt)
+    return (not bad), (bad[0] if bad else detail[:120]), {"mutation": mtxt, "reverse": rtxt}
+
+
 def s_lifecycle():
     r = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py")])
     ok = r["rc"] == 0 and "result=PASS" in r["out"] and "disagreed=0" in r["out"]
@@ -317,6 +361,7 @@ def main(argv=None):
     station("uc30 fixtures", s_uc30)
     station("packet provenance", s_provenance)
     station("lifecycle increment", s_lifecycle)
+    station("lifecycle field mutation", s_lifecycle_fields)
     station("plan import", s_import)
     station("card twins", s_twins)
     station("interop table", s_interop)

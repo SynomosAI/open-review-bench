@@ -1,4 +1,4 @@
-# Acceptance run 2026-12-04T04:37:29+0800
+# Acceptance run 2026-12-04T04:43:40+0800
 
 | # | station | result | detail |
 |---|---|---|---|
@@ -14,19 +14,20 @@
 | 10 | uc30 fixtures | PASS | 66 fixtures (66 expected rows, 66 report rows), digest_stable c86a33859996833d |
 | 11 | packet provenance | PASS | 6 checks |
 | 12 | lifecycle increment | PASS | lifecycle v1 stages=13 classes=4 codes=38 records=96 supplier=22 closures=16 reports=17 quotes=3/ok stage_quotes=12/13 p |
-| 13 | plan import | PASS | import self-test 7 checks |
-| 14 | card twins | PASS | 19/19 cards survived a lookalike |
-| 15 | interop table | PASS | 12 rows: 3 covered, 6 analogous, 3 absent -> interop-report.md |
-| 16 | outside worksheet | PASS | worksheet 12 rows, 7 selftests, example dry-run ok, unfilled form refused |
-| 17 | filing channel | PASS | filing channel: 7 selftests, 0 problems, still empty by others |
-| 18 | outreach drafts | PASS | 4 draft(s), clean |
-| 19 | roles and permissions | PASS | 9 contributions, 5 roles -> roles-report.md |
-| 20 | format lock and schemas | PASS | locks 0 problems; formats ok |
-| 21 | tamper and delete drills | PASS | 10 attack cases behaved as claimed |
-| 22 | delegation chains | PASS | 7 chains, seven invariants, plus 3 chains written in AIP field names, all declared findings match; the two-page pdf is exactly what the script builds |
-| 23 | page links | PASS | "broken": 0, |
+| 13 | lifecycle field mutation | PASS | mutation v1 blanks=643 moved=421 silent=2 silent_keys=status,supplier / reverse v1 undetermined=44 filled_blanks=12 move |
+| 14 | plan import | PASS | import self-test 7 checks |
+| 15 | card twins | PASS | 19/19 cards survived a lookalike |
+| 16 | interop table | PASS | 12 rows: 3 covered, 6 analogous, 3 absent -> interop-report.md |
+| 17 | outside worksheet | PASS | worksheet 12 rows, 7 selftests, example dry-run ok, unfilled form refused |
+| 18 | filing channel | PASS | filing channel: 7 selftests, 0 problems, still empty by others |
+| 19 | outreach drafts | PASS | 4 draft(s), clean |
+| 20 | roles and permissions | PASS | 9 contributions, 5 roles -> roles-report.md |
+| 21 | format lock and schemas | PASS | locks 0 problems; formats ok |
+| 22 | tamper and delete drills | PASS | 10 attack cases behaved as claimed |
+| 23 | delegation chains | PASS | 7 chains, seven invariants, plus 3 chains written in AIP field names, all declared findings match; the two-page pdf is exactly what the script builds |
+| 24 | page links | PASS | "broken": 0, |
 
-23 of 23 stations passed.
+24 of 24 stations passed.
 
 ## What this does not prove
 

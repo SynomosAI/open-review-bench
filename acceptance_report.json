@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04T04:37:29+0800",
+ "at": "2026-12-04T04:43:40+0800",
  "stations": [
   {
    "station": "environment",
@@ -147,6 +147,15 @@
    "extra": {}
   },
   {
+   "station": "lifecycle field mutation",
+   "ok": true,
+   "detail": "mutation v1 blanks=643 moved=421 silent=2 silent_keys=status,supplier / reverse v1 undetermined=44 filled_blanks=12 move",
+   "extra": {
+    "mutation": "mutation v1 blanks=643 moved=421 silent=2 silent_keys=status,supplier",
+    "reverse": "reverse v1 undetermined=44 filled_blanks=12 moved=9 stayed=35 stayed_ids=L4-clin,L6-udi,L8-change,L9-unknown-stage,S2-no-tier,S3-no-qual,S5-critical-no-notice,S6-tier2-no-flowdown,L17-re-eval,L18-trace,L19-vigilance-undated,L20-sw-unpinned,S8-tier3-no-chain,S9-outsourced-no-process,S10-flowdown-incomplete,C2-iib-no-rationale,C3-iib-unknown-class,C5-iii-no-opinion,C8-ivd-no-analytical,C9-ivd-undated,S12-t3-chain-absent,S13-t3-chain-unknown,S14-t3-chain-self,S15-t3-outsource-no-verification,S18-t3-critical-no-notice,S19-t3-no-qual,S21-t3-chain-no-ref,F3-no-containment,F4-no-root-cause,F5-no-action,F6-no-effectiveness,F12-ghost-vigilance,F13-wrong-record-type,R3-ghost-closure,R11-class-without-window"
+   }
+  },
+  {
    "station": "plan import",
    "ok": true,
    "detail": "import self-test 7 checks",
@@ -216,8 +225,8 @@
    "extra": {}
   }
  ],
- "passed": 23,
+ "passed": 24,
  "skipped": 0,
  "failed": 0,
- "total": 23
+ "total": 24
 }
