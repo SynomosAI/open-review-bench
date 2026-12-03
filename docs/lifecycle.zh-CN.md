@@ -136,15 +136,33 @@ python uc30/lifecycle/run_lifecycle.py --json     # 同样的内容，给机器�
 >
 > ——第 10(9) 条，对应阶段 `change-control`
 
+> Manufacturers shall report any serious incident as referred to in point (a) of paragraph 1 immediately after they have established the causal relationship between that incident and their device or that such causal relationship is reasonably possible and not later than 15 days after they become aware of the incident.
+>
+> ——第 Art.87(3) 条，对应阶段 `vigilance`
+
 > For devices that incorporate software or for software that are devices in themselves, the software shall be developed and manufactured in accordance with the state of the art taking into account the principles of development life cycle, risk management, including information security, verification and validation.
 >
 > ——第 Annex I 17.2 条，对应阶段 `software-update`
+
+> Manufacturers of class IIa, class IIb and class III devices shall prepare a periodic safety update report ('PSUR') for each device and where relevant for each category or group of devices summarising the results and conclusions of the analyses of the post-market surveillance data gathered as a result of the post-market surveillance plan referred to in Article 84 together with a rationale and description of any preventive and corrective actions taken.
+>
+> ——第 Art.86(1) 条，对应阶段 `periodic-re-evaluation`
 
 > Devices labelled as sterile shall be processed, manufactured, packaged and, sterilised by means of appropriate, validated methods.
 >
 > ——第 Annex I 11.5 条，对应阶段 `packaging-sterility`
 
-引文读自 <https://www.legislation.gov.uk/eur/2017/745/article/10/adopted> 与<https://www.legislation.gov.uk/eur/2017/745/annex/I/adopted>，2026-12-04。采用文本的一个镜像，不是双源。
+> The Unique Device Identification system ('UDI system') described in Part C of Annex VI shall allow the identification and facilitate the traceability of devices, other than custom-made and investigational devices, and shall consist of the following:
+>
+> ——第 Art.27(1) 条，对应阶段 `distribution-traceability`
 
-没有引文的阶段：`verification-validation`、`vigilance`、`periodic-re-evaluation`、`distribution-traceability`。这些阶段被要求，是因为审查者会想查它，而不是因为条文里点了它的名。
+引文读自这些捕获文件，每个文件都写明自己的来源：
+> <https://www.legislation.gov.uk/eur/2017/745/annex/I/adopted>
+> <https://www.legislation.gov.uk/eur/2017/745/article/10/adopted>
+> <https://www.legislation.gov.uk/eur/2017/745/article/27/adopted>
+> <https://www.legislation.gov.uk/eur/2017/745/article/86/adopted>
+> <https://www.legislation.gov.uk/eur/2017/745/chapter/VII/adopted/data.xht>
+
+
+没有引文的阶段：`verification-validation`。这些阶段被要求，是因为审查者会想查它，而不是因为条文里点了它的名。
 

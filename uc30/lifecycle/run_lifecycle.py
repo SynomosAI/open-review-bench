@@ -226,11 +226,12 @@ def render(stages_doc, verdicts):
             en.append(">")
             en.append("> — Article %s, for stage `%s`" % (q["para"], st["id"]))
             en.append("")
+    en += ["Quoted sentences come from the capture files, each of which names its source:"]
+    for _u in sorted(set(st["quote"]["url"] for st in stages if st.get("quote"))):
+        en += ["> <%s>" % _u]
+    en += [""]
     unquoted_en = [st["id"] for st in stages if not st.get("quote")]
     en += [
-        "Quoted sentences come from <https://www.legislation.gov.uk/eur/2017/745/article/10/adopted>"
-        "and <https://www.legislation.gov.uk/eur/2017/745/annex/I/adopted>, read on 2026-12-04. One"
-        "mirror of the adopted text, not two sources.",
         "",
         "No sentence is quoted for: %s. Those stages are asked for because a reviewer would want"
         % ", ".join("`%s`" % u for u in unquoted_en),
@@ -362,11 +363,12 @@ def render(stages_doc, verdicts):
             zh.append(">")
             zh.append("> ——第 %s 条，对应阶段 `%s`" % (zq["para"], zst["id"]))
             zh.append("")
+    zh += ["引文读自这些捕获文件，每个文件都写明自己的来源："]
+    for _u in sorted(set(zst["quote"]["url"] for zst in stages if zst.get("quote"))):
+        zh += ["> <%s>" % _u]
+    zh += [""]
     unquoted_zh = [zst["id"] for zst in stages if not zst.get("quote")]
     zh += [
-        "引文读自 <https://www.legislation.gov.uk/eur/2017/745/article/10/adopted> 与"
-        "<https://www.legislation.gov.uk/eur/2017/745/annex/I/adopted>，2026-12-04。采用文本的一个镜像，"
-        "不是双源。",
         "",
         "没有引文的阶段：%s。这些阶段被要求，是因为审查者会想查它，而不是因为条文里点了它的名。"
         % "、".join("`%s`" % u for u in unquoted_zh),

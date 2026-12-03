@@ -159,16 +159,34 @@ Six of the thirteen stages carry a sentence quoted from Article 10 of Regulation
 >
 > — Article 10(9), for stage `change-control`
 
+> Manufacturers shall report any serious incident as referred to in point (a) of paragraph 1 immediately after they have established the causal relationship between that incident and their device or that such causal relationship is reasonably possible and not later than 15 days after they become aware of the incident.
+>
+> — Article Art.87(3), for stage `vigilance`
+
 > For devices that incorporate software or for software that are devices in themselves, the software shall be developed and manufactured in accordance with the state of the art taking into account the principles of development life cycle, risk management, including information security, verification and validation.
 >
 > — Article Annex I 17.2, for stage `software-update`
+
+> Manufacturers of class IIa, class IIb and class III devices shall prepare a periodic safety update report ('PSUR') for each device and where relevant for each category or group of devices summarising the results and conclusions of the analyses of the post-market surveillance data gathered as a result of the post-market surveillance plan referred to in Article 84 together with a rationale and description of any preventive and corrective actions taken.
+>
+> — Article Art.86(1), for stage `periodic-re-evaluation`
 
 > Devices labelled as sterile shall be processed, manufactured, packaged and, sterilised by means of appropriate, validated methods.
 >
 > — Article Annex I 11.5, for stage `packaging-sterility`
 
-Quoted sentences come from <https://www.legislation.gov.uk/eur/2017/745/article/10/adopted>and <https://www.legislation.gov.uk/eur/2017/745/annex/I/adopted>, read on 2026-12-04. Onemirror of the adopted text, not two sources.
+> The Unique Device Identification system ('UDI system') described in Part C of Annex VI shall allow the identification and facilitate the traceability of devices, other than custom-made and investigational devices, and shall consist of the following:
+>
+> — Article Art.27(1), for stage `distribution-traceability`
 
-No sentence is quoted for: `verification-validation`, `vigilance`, `periodic-re-evaluation`, `distribution-traceability`. Those stages are asked for because a reviewer would want
+Quoted sentences come from the capture files, each of which names its source:
+> <https://www.legislation.gov.uk/eur/2017/745/annex/I/adopted>
+> <https://www.legislation.gov.uk/eur/2017/745/article/10/adopted>
+> <https://www.legislation.gov.uk/eur/2017/745/article/27/adopted>
+> <https://www.legislation.gov.uk/eur/2017/745/article/86/adopted>
+> <https://www.legislation.gov.uk/eur/2017/745/chapter/VII/adopted/data.xht>
+
+
+No sentence is quoted for: `verification-validation`. Those stages are asked for because a reviewer would want
 them checked, not because a sentence names them. The same file, one language on each page.
 

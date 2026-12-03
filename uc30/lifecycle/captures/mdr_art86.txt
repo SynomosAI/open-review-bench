@@ -1,0 +1,10 @@
+# Captured text, not a summary.
+
+Source: Regulation (EU) 2017/745, Article 86 (Periodic safety update report).
+URL: https://www.legislation.gov.uk/eur/2017/745/article/86/adopted
+Read: 2026-12-04, by a page fetch in the same session that produced the stage quotes in stages.json.
+Caveat: one mirror of the adopted text. EUR-Lex returned an empty body in this session.
+
+86(1) Manufacturers of class IIa, class IIb and class III devices shall prepare a periodic safety update report ('PSUR') for each device and where relevant for each category or group of devices summarising the results and conclusions of the analyses of the post-market surveillance data gathered as a result of the post-market surveillance plan referred to in Article 84 together with a rationale and description of any preventive and corrective actions taken.
+86(1) Manufacturers of class IIb and class III devices shall update the PSUR at least annually.
+86(1) Manufacturers of class IIa devices shall update the PSUR when necessary and at least every two years.

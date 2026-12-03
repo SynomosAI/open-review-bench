@@ -72,12 +72,12 @@
   ]
  },
  "urls": {
-  "count": 57,
+  "count": 59,
   "by_domain": {
    "github.com": 19,
    "github-com.translate.goog": 13,
+   "www.legislation.gov.uk": 5,
    "datatracker.ietf.org": 3,
-   "www.legislation.gov.uk": 3,
    "doc.biscuitsec.org": 2,
    "openfga.dev": 2,
    "www.ietf.org": 2,
@@ -274,6 +274,14 @@
     "docs/lifecycle.zh-CN.md"
    ],
    "https://www.legislation.gov.uk/eur/2017/745/article/10/adopted": [
+    "docs/lifecycle.md",
+    "docs/lifecycle.zh-CN.md"
+   ],
+   "https://www.legislation.gov.uk/eur/2017/745/article/27/adopted": [
+    "docs/lifecycle.md",
+    "docs/lifecycle.zh-CN.md"
+   ],
+   "https://www.legislation.gov.uk/eur/2017/745/article/86/adopted": [
     "docs/lifecycle.md",
     "docs/lifecycle.zh-CN.md"
    ],

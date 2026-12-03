@@ -1,0 +1,9 @@
+# Captured text, not a summary.
+
+Source: Regulation (EU) 2017/745, Article 27 (Unique Device Identification system).
+URL: https://www.legislation.gov.uk/eur/2017/745/article/27/adopted
+Read: 2026-12-04, by a page fetch in the same session that produced the stage quotes in stages.json.
+Caveat: one mirror of the adopted text. EUR-Lex returned an empty body in this session.
+
+27(1) The Unique Device Identification system ('UDI system') described in Part C of Annex VI shall allow the identification and facilitate the traceability of devices, other than custom-made and investigational devices, and shall consist of the following:
+27(8) Economic operators shall store and keep, preferably by electronic means, the UDI of the devices which they have supplied or with which they have been supplied, if those devices belong to:

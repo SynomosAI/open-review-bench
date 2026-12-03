@@ -140,7 +140,12 @@
    "evidence": [
     "incident-report",
     "trend-report"
-   ]
+   ],
+   "quote": {
+    "para": "Art.87(3)",
+    "text": "Manufacturers shall report any serious incident as referred to in point (a) of paragraph 1 immediately after they have established the causal relationship between that incident and their device or that such causal relationship is reasonably possible and not later than 15 days after they become aware of the incident.",
+    "url": "https://www.legislation.gov.uk/eur/2017/745/chapter/VII/adopted/data.xht"
+   }
   },
   {
    "id": "software-update",
@@ -167,7 +172,12 @@
    "evidence": [
     "ce-update",
     "pms-feed"
-   ]
+   ],
+   "quote": {
+    "para": "Art.86(1)",
+    "text": "Manufacturers of class IIa, class IIb and class III devices shall prepare a periodic safety update report ('PSUR') for each device and where relevant for each category or group of devices summarising the results and conclusions of the analyses of the post-market surveillance data gathered as a result of the post-market surveillance plan referred to in Article 84 together with a rationale and description of any preventive and corrective actions taken.",
+    "url": "https://www.legislation.gov.uk/eur/2017/745/article/86/adopted"
+   }
   },
   {
    "id": "packaging-sterility",
@@ -194,7 +204,12 @@
    "evidence": [
     "distribution-record",
     "udi-carrier-proof"
-   ]
+   ],
+   "quote": {
+    "para": "Art.27(1)",
+    "text": "The Unique Device Identification system ('UDI system') described in Part C of Annex VI shall allow the identification and facilitate the traceability of devices, other than custom-made and investigational devices, and shall consist of the following:",
+    "url": "https://www.legislation.gov.uk/eur/2017/745/article/27/adopted"
+   }
   }
  ],
  "supplier": {
