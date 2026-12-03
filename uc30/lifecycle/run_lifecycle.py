@@ -451,11 +451,40 @@ def reverse():
     return 0
 
 
+def vacuity():
+    """Compare the judge against two constant judges and count where it differs from each.
+
+    A judge that always says pass and a judge that always says fail are the two ways a
+    three-valued checker can quietly become a one-valued one. The counts say how far the
+    real judge is from each of them; zero against either would mean the fixtures cannot
+    tell the difference, not that the judge is right.
+    """
+    stages_doc = judge.load_stages(STAGES)
+    records = json.load(open(RECORDS, encoding="utf-8"))["records"]
+    verdicts = judge.judge_all({"records": records}, stages_doc)
+    kinds = {}
+    for v in verdicts:
+        k = v["kind"]
+        d = kinds.setdefault(k, {"n": 0, "not_pass": 0, "not_fail": 0})
+        d["n"] += 1
+        d["not_pass"] += 1 if v["verdict"] != "pass" else 0
+        d["not_fail"] += 1 if v["verdict"] != "fail" else 0
+    total = len(verdicts)
+    differs_pass = sum(d["not_pass"] for d in kinds.values())
+    differs_fail = sum(d["not_fail"] for d in kinds.values())
+    parts = ",".join("%s=%d/%d" % (k, d["not_pass"], d["n"]) for k, d in sorted(kinds.items()))
+    print("vacuity v1 records=%d differs_from_always_pass=%d differs_from_always_fail=%d by_kind=%s"
+          % (total, differs_pass, differs_fail, parts))
+    return 0
+
+
 def main(argv):
     if "--mutation" in argv:
         return mutation()
     if "--reverse" in argv:
         return reverse()
+    if "--vacuity" in argv:
+        return vacuity()
 
     stages_doc = judge.load_stages(STAGES)
     records_doc = json.load(open(RECORDS, encoding="utf-8"))

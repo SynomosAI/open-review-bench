@@ -92,8 +92,21 @@ def s_lifecycle_fields():
         bad.append("every undetermined record moved, so nothing structural is being held")
     if not moved and not stayed:
         bad.append("reverse produced no usable numbers")
-    detail = "%s / %s" % (mtxt, rtxt)
-    return (not bad), (bad[0] if bad else detail[:120]), {"mutation": mtxt, "reverse": rtxt}
+    v = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py"), "--vacuity"])
+    vtxt = v["out"].strip()
+    diff_pass = diff_fail = 0
+    for part in vtxt.split():
+        if part.startswith("differs_from_always_pass="):
+            diff_pass = int(part.split("=", 1)[1])
+        elif part.startswith("differs_from_always_fail="):
+            diff_fail = int(part.split("=", 1)[1])
+    if v["rc"] != 0 or "vacuity v1" not in vtxt:
+        bad.append("vacuity did not run")
+    if diff_pass == 0 or diff_fail == 0:
+        bad.append("the judge agrees with a constant judge in one direction, so the fixtures "
+                   "cannot tell the difference")
+    detail = "%s / %s / %s" % (mtxt, rtxt, vtxt)
+    return (not bad), (bad[0] if bad else detail[:120]), {"mutation": mtxt, "reverse": rtxt, "vacuity": vtxt}
 
 
 def s_lifecycle():
