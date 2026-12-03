@@ -1,7 +1,7 @@
 {
- "note": "Every script in the tree is either governed by a requirement row or declared out of scope here with a category and a sentence saying why. The ratio is the honest number: 17 of 77 scripts have a requirement behind them. Declaring the rest out of scope is not coverage; it is the absence of coverage made visible.",
+ "note": "Every script in the tree is either governed by a requirement row or declared out of scope here with a category and a sentence saying why. The ratio is the honest number: 17 of 79 scripts have a requirement behind them. Declaring the rest out of scope is not coverage; it is the absence of coverage made visible.",
  "checked_on": "2026-12-03",
- "scripts_counted": 77,
+ "scripts_counted": 79,
  "governed_by_a_requirement": [
   "claims/evidence_levels.py",
   "competitors/check.py",
@@ -273,6 +273,18 @@
    "category": "gate",
    "what": "UC30 checker: decide field by field, then aggregate to PASS / FAIL / NOT EVALUABLE, with a reason code.",
    "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
+  },
+  {
+   "path": "uc30/lifecycle/judge.py",
+   "category": "judge",
+   "what": "Judge one record at one named stage, and one supplier record at one tier, with three verdicts.",
+   "why_out_of_scope": "a rule set for a fixture family; nothing states what it guarantees to a device maker, so it is not a requirement row"
+  },
+  {
+   "path": "uc30/lifecycle/run_lifecycle.py",
+   "category": "runner",
+   "what": "One command over the lifecycle fixtures, one receipt line, and the two pages rendered from the same data.",
+   "why_out_of_scope": "runs a rule set and writes pages; the guarantees live in the rule set, not in this runner"
   },
   {
    "path": "uc30/run.py",
