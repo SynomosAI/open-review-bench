@@ -70,22 +70,22 @@
   ]
  },
  "urls": {
-  "count": 49,
+  "count": 51,
   "by_domain": {
    "github.com": 19,
    "github-com.translate.goog": 13,
    "datatracker.ietf.org": 3,
    "doc.biscuitsec.org": 2,
    "openfga.dev": 2,
+   "www.ietf.org": 2,
+   "www.rfc-editor.org": 2,
    "codeload.github.com": 1,
    "scorecard.dev": 1,
    "slsa.dev": 1,
    "spiffe.io": 1,
    "w3c-cg.github.io": 1,
-   "www.ietf.org": 1,
    "www.itu.int": 1,
    "www.ndss-symposium.org": 1,
-   "www.rfc-editor.org": 1,
    "www.w3.org": 1
   },
   "items": {
@@ -252,6 +252,9 @@
     "COMPETITORS.md",
     "docs/orgs.md"
    ],
+   "https://www.ietf.org/archive/id/draft-noa-scitt-ai-agent-receipt-01.txt": [
+    "COMPETITORS.md"
+   ],
    "https://www.itu.int/en/ITU-T/focusgroups/tida/Pages/ToR.aspx": [
     "docs/orgs.md"
    ],
@@ -262,6 +265,9 @@
    "https://www.rfc-editor.org/rfc/rfc9396": [
     "COMPETITORS.md",
     "COMPETITORS.zh-CN.md"
+   ],
+   "https://www.rfc-editor.org/rfc/rfc9943.html": [
+    "COMPETITORS.md"
    ],
    "https://www.w3.org/community/aivs/": [
     "docs/orgs.md"

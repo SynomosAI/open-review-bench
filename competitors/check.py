@@ -29,6 +29,7 @@ import os
 import html
 import re
 import sys
+import time
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -423,6 +424,10 @@ def quotable_samples(body, words, limit=3):
         hits = sum(1 for c in SITE_CHROME if c in seg.lower())
         if hits >= 3:
             continue
+        # A sentence we would not be allowed to quote is not offered here either: these
+        # samples are copied into rows.json, and the word scan reads the whole file.
+        if any(b in seg.lower() for b in BANNED):
+            continue
         if any(outside_brackets(seg, w) for w in words):
             out.append(seg)
             if len(out) >= limit:
@@ -435,35 +440,51 @@ def count_quotable(body, words):
     return len(quotable_samples(body, words, limit=10 ** 6))
 
 
+def fetch_once(url, timeout=60):
+    """One GET, decoded to text. A slow CDN is not evidence that a page is gone, so the
+    caller retries once before recording a failure."""
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 orb-probe"})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.status, page_text(resp.read().decode("utf-8", "replace"))
+
+
 def probe():
     """Measure each row's URL and rewrite rows.json with the result."""
     doc = load_rows()
     for r in doc["rows"]:
+        result = None
+        for attempt in (1, 2):
+            try:
+                result = fetch_once(r["url"])
+                break
+            except Exception as e:
+                err = e
+                if attempt == 1:
+                    time.sleep(5)
         try:
-            req = urllib.request.Request(r["url"], headers={"User-Agent": "Mozilla/5.0 orb-probe"})
-            with urllib.request.urlopen(req, timeout=40) as resp:
-                r["reachable"] = 200 <= resp.status < 400
-                r["status"] = resp.status
-                body = page_text(resp.read().decode("utf-8", "replace"))
-                r["anchor_found"] = str(r.get("anchor") or "").lower() in body.lower()
-                q = str(r.get("quote") or "")
-                at = body.find(q) if q else -1
-                r["quote_found"] = at >= 0
-                r["quote_word_bounded"] = bool(q) and at >= 0 and _bounded(body, at, len(q))
-                r["quote_sentence_start"] = bool(q) and at >= 0 and _sentence_start(body, at)
-                r["quote_opens_after"] = ("(page start)" if at == 0 else
-                                          body[max(0, at - 16):at].strip()) if at >= 0 else ""
-                alt = str(r.get("quote_alternative") or "")
-                aat = body.find(alt) if alt else -1
-                r["quote_alternative_found"] = aat >= 0
-                r["quote_alternative_word_bounded"] = bool(alt) and aat >= 0 and _bounded(body, aat, len(alt))
-                words = ASPECTS.get(str(r.get("unsupported_aspect") or ""), ())
-                r["gap_word_count"] = sum(len(re.findall(w, body, re.I)) for w in words)
-                r["gap_quotable_count"] = count_quotable(body, words)
-                r["gap_quotable_samples"] = quotable_samples(body, words)
-        except Exception as e:
+            status, body = result
+        except Exception:
             r["reachable"] = False
-            r["status"] = getattr(e, "code", type(e).__name__)
+            r["status"] = getattr(err, "code", type(err).__name__)
+        else:
+            r["reachable"] = 200 <= status < 400
+            r["status"] = status
+            r["anchor_found"] = str(r.get("anchor") or "").lower() in body.lower()
+            q = str(r.get("quote") or "")
+            at = body.find(q) if q else -1
+            r["quote_found"] = at >= 0
+            r["quote_word_bounded"] = bool(q) and at >= 0 and _bounded(body, at, len(q))
+            r["quote_sentence_start"] = bool(q) and at >= 0 and _sentence_start(body, at)
+            r["quote_opens_after"] = ("(page start)" if at == 0 else
+                                      body[max(0, at - 16):at].strip()) if at >= 0 else ""
+            alt = str(r.get("quote_alternative") or "")
+            aat = body.find(alt) if alt else -1
+            r["quote_alternative_found"] = aat >= 0
+            r["quote_alternative_word_bounded"] = bool(alt) and aat >= 0 and _bounded(body, aat, len(alt))
+            words = ASPECTS.get(str(r.get("unsupported_aspect") or ""), ())
+            r["gap_word_count"] = sum(len(re.findall(w, body, re.I)) for w in words)
+            r["gap_quotable_count"] = count_quotable(body, words)
+            r["gap_quotable_samples"] = quotable_samples(body, words)
         print("%-12s %-5s anchor=%-5s %s" % (r["id"], r["status"], r.get("anchor_found"), r["url"]))
     doc["read_on"] = max(r["read_date"] for r in doc["rows"])
     with open(ROWS, "w", encoding="utf-8") as f:

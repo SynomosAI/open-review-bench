@@ -448,6 +448,86 @@
    "gap_word_count": 0,
    "gap_quotable_count": 0,
    "gap_quotable_samples": []
+  },
+  {
+   "id": "scitt-ai-receipt",
+   "layer": "peer",
+   "work": "draft-noa-scitt-ai-agent-receipt-01",
+   "url": "https://www.ietf.org/archive/id/draft-noa-scitt-ai-agent-receipt-01.txt",
+   "label": "Conceptual",
+   "read_date": "2026-12-03",
+   "verified_by": "us",
+   "anchor": "receipt",
+   "what_they_specify": "one signed receipt per agent action over a canonical JSON payload, hash-chained to its predecessor and carried as a SCITT Signed Statement so a Transparency Service can register it",
+   "what_we_lack": "a transparency service to register against: our receipts are hash-chained and replayed inside the repository, and no third-party log has ever issued a receipt that an outside verifier could check",
+   "quote": "It explicitly does not claim that the agent was correct, safe, or wise, that the recorded inputs were true or complete, that a named approver authorized this exact action before it ran, that a downstream controller succeeded, or that any physical effect occurred.",
+   "quote_kind": "sentence",
+   "quote_supports": "It supports that the profile states in normative language what a receipt does not establish; it does not show a Transparency Service we could register with, nor any receipt of ours an outside verifier has checked.",
+   "quote_alternative": "The profile makes a deliberately narrow, checkable claim: this is an issuer-authenticated, signature-verifiable, tamper-evident record of the action, the recorded principal class, the recorded verdict, and any policy identity the receipt carries.",
+   "quote_choice": "The chosen sentence is the one that limits the claim, which is the discipline we are trying to borrow; the passed-over sentence describes what a receipt does carry, including a policy identity we never record.",
+   "quote_alternative_defect": {
+    "code": "different_subject",
+    "token": "policy identity"
+   },
+   "unsupported_aspect": "no_verifier",
+   "gap_link": "explicitly does not claim",
+   "abstention_reason": "different_subject",
+   "reachable": true,
+   "status": 200,
+   "anchor_found": true,
+   "quote_found": true,
+   "quote_word_bounded": true,
+   "quote_sentence_start": true,
+   "quote_opens_after": "eceipt carries.",
+   "quote_alternative_found": true,
+   "quote_alternative_word_bounded": true,
+   "gap_word_count": 393,
+   "gap_quotable_count": 294,
+   "gap_quotable_samples": [
+    "Section 8 and Section 9 pull them apart and require each to be reported as a result a verifier renders, not a caveat a reader has to remember.",
+    "It does *not* follow that a -00 receipt is accepted by a -01 verifier -- acceptance is a separate question, answered in the next paragraph.",
+    "A receipt carrying an out-of-vocabulary verdict, an unknown member, an impossible instant, an empty or over-long identifier, or contradictory simulation markers would have passed a permissive -00 verifier and is malformed here."
+   ]
+  },
+  {
+   "id": "rfc9943",
+   "layer": "upstream",
+   "work": "RFC 9943 (SCITT architecture)",
+   "url": "https://www.rfc-editor.org/rfc/rfc9943.html",
+   "label": "Conceptual",
+   "read_date": "2026-12-03",
+   "verified_by": "us",
+   "anchor": "receipt",
+   "what_they_specify": "an architecture and message structures for signed statement transparency: a Transparency Service registers statements in a verifiable data structure and returns receipts that prove inclusion",
+   "what_we_lack": "a receipt issued by a transparency service: our inclusion and consistency proofs are recomputed by our own verifier over our own tree, and no log outside the repository has ever endorsed our head",
+   "quote": "Receipt Profiles implemented by a TS MUST support inclusion proofs and MAY support other Proof Types (see Section 3 of [ RFC9942 ] ), such as consistency proofs.",
+   "quote_kind": "sentence",
+   "quote_supports": "It supports that inclusion and consistency proofs are obligations a transparency service's receipt profiles carry; it does not show any service issuing such a receipt over this repository's tree.",
+   "quote_alternative": "The identity of a TS is captured by a public key that must be known by Relying Parties in order to validate Receipts.",
+   "quote_choice": "The chosen sentence names the proofs a receipt must carry, which is the mechanism we reproduce privately; the passed-over sentence is about key distribution to relying parties, a different obligation.",
+   "quote_alternative_defect": {
+    "code": "different_subject",
+    "token": "Relying Parties"
+   },
+   "unsupported_aspect": "no_verifier",
+   "gap_link": "inclusion proofs",
+   "abstention_reason": "different_subject",
+   "reachable": true,
+   "status": 200,
+   "anchor_found": true,
+   "quote_found": true,
+   "quote_word_bounded": true,
+   "quote_sentence_start": true,
+   "quote_opens_after": "VDS properties.",
+   "quote_alternative_found": true,
+   "quote_alternative_word_bounded": true,
+   "gap_word_count": 10,
+   "gap_quotable_count": 6,
+   "gap_quotable_samples": [
+    "A Receipt's verification key, signing algorithm, validity period, header parameters or other claims MAY change each time a Receipt is produced.",
+    "¶ TS Signed Statement Verification and Validation ¶ The TS MUST perform signature verification per Section 4.4 of RFC 9052 [ STD96 ] and MUST verify the signature of the Signed Statement with the signature algorithm and verification key of the Issuer per [ RFC9360 ] .",
+    "¶ A TS MAY accept a Signed Statement with content in its unprotected header and MAY use values from that unprotected header during verification and registration policy evaluation."
+   ]
   }
  ]
 }

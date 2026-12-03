@@ -59,6 +59,21 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
   - what that quote does and does not support: It supports that a version field in the manifest selects the serialization a verifier applies; it does not show the field-to-field correspondence with our chain, nor any walk of their flow by us.
   - what it cannot be used to support, from the closed list: no_mapping
   - the phrase in that quote which speaks to the gap: "the aivs_version field" - and the quote itself does mention that capability
+- **RFC 9943 (SCITT architecture)** — Conceptual, read 2026-12-03 — <https://www.rfc-editor.org/rfc/rfc9943.html> — we lack: a receipt issued by a transparency service: our inclusion and consistency proofs are recomputed by our own verifier over our own tree, and no log outside the repository has ever endorsed our head
+  - what they specify: an architecture and message structures for signed statement transparency: a Transparency Service registers statements in a verifiable data structure and returns receipts that prove inclusion
+  - in their words (sentence): "Receipt Profiles implemented by a TS MUST support inclusion proofs and MAY support other Proof Types (see Section 3 of [ RFC9942 ] ), such as consistency proofs."
+  - the page prints, immediately before it: "VDS properties."
+  - also on that page, and passed over: "The identity of a TS is captured by a public key that must be known by Relying Parties in order to validate Receipts."
+  - what is wrong with it, from the closed list: different_subject (Relying Parties)
+  - why this one and not that one: The chosen sentence names the proofs a receipt must carry, which is the mechanism we reproduce privately; the passed-over sentence is about key distribution to relying parties, a different obligation.
+  - what that quote does and does not support: It supports that inclusion and consistency proofs are obligations a transparency service's receipt profiles carry; it does not show any service issuing such a receipt over this repository's tree.
+  - what it cannot be used to support, from the closed list: no_verifier
+  - the phrase in that quote which speaks to the gap: "inclusion proofs" - and the quote itself does not mention that capability
+    the page names it 10 time(s), in 6 whole sentence(s) that open after a stop - measured, not argued (probe)
+    why none of those is about the gap, from the closed list: different_subject
+    one of them, verbatim: "A Receipt's verification key, signing algorithm, validity period, header parameters or other claims MAY change each time a Receipt is produced."
+    one of them, verbatim: "¶ TS Signed Statement Verification and Validation ¶ The TS MUST perform signature verification per Section 4.4 of RFC 9052 [ STD96 ] and MUST verify the signature of the Signed Statement with the signature algorithm and verification key of the Issuer per [ RFC9360 ] ."
+    one of them, verbatim: "¶ A TS MAY accept a Signed Statement with content in its unprotected header and MAY use values from that unprotected header during verification and registration policy evaluation."
 
 ## Peers: other assurance instruments, the things that would grade us
 
@@ -82,6 +97,21 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
   - what that quote does and does not support: supports that the documentation covers threats, provenance and detailed requirements; it does not show that we produce provenance for our own build - we cannot.
   - what it cannot be used to support, from the closed list: no_provenance
   - the phrase in that quote which speaks to the gap: "provenance and fully detailed requirements" - and the quote itself does mention that capability
+- **draft-noa-scitt-ai-agent-receipt-01** — Conceptual, read 2026-12-03 — <https://www.ietf.org/archive/id/draft-noa-scitt-ai-agent-receipt-01.txt> — we lack: a transparency service to register against: our receipts are hash-chained and replayed inside the repository, and no third-party log has ever issued a receipt that an outside verifier could check
+  - what they specify: one signed receipt per agent action over a canonical JSON payload, hash-chained to its predecessor and carried as a SCITT Signed Statement so a Transparency Service can register it
+  - in their words (sentence): "It explicitly does not claim that the agent was correct, safe, or wise, that the recorded inputs were true or complete, that a named approver authorized this exact action before it ran, that a downstream controller succeeded, or that any physical effect occurred."
+  - the page prints, immediately before it: "eceipt carries."
+  - also on that page, and passed over: "The profile makes a deliberately narrow, checkable claim: this is an issuer-authenticated, signature-verifiable, tamper-evident record of the action, the recorded principal class, the recorded verdict, and any policy identity the receipt carries."
+  - what is wrong with it, from the closed list: different_subject (policy identity)
+  - why this one and not that one: The chosen sentence is the one that limits the claim, which is the discipline we are trying to borrow; the passed-over sentence describes what a receipt does carry, including a policy identity we never record.
+  - what that quote does and does not support: It supports that the profile states in normative language what a receipt does not establish; it does not show a Transparency Service we could register with, nor any receipt of ours an outside verifier has checked.
+  - what it cannot be used to support, from the closed list: no_verifier
+  - the phrase in that quote which speaks to the gap: "explicitly does not claim" - and the quote itself does not mention that capability
+    the page names it 393 time(s), in 294 whole sentence(s) that open after a stop - measured, not argued (probe)
+    why none of those is about the gap, from the closed list: different_subject
+    one of them, verbatim: "Section 8 and Section 9 pull them apart and require each to be reported as a result a verifier renders, not a caveat a reader has to remember."
+    one of them, verbatim: "It does *not* follow that a -00 receipt is accepted by a -01 verifier -- acceptance is a separate question, answered in the next paragraph."
+    one of them, verbatim: "A receipt carrying an out-of-vocabulary verdict, an unknown member, an impossible instant, an empty or over-long identifier, or contradictory simulation markers would have passed a permissive -00 verifier and is malformed here."
 
 ## Downstream: implementations that would consume a finding
 
