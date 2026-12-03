@@ -72,7 +72,7 @@
   ]
  },
  "urls": {
-  "count": 53,
+  "count": 54,
   "by_domain": {
    "github.com": 19,
    "github-com.translate.goog": 13,
@@ -83,6 +83,7 @@
    "www.rfc-editor.org": 2,
    "www.w3.org": 2,
    "artificialintelligenceact.eu": 1,
+   "c2pa.org": 1,
    "codeload.github.com": 1,
    "scorecard.dev": 1,
    "slsa.dev": 1,
@@ -93,6 +94,9 @@
   },
   "items": {
    "https://artificialintelligenceact.eu/article/12/": [
+    "COMPETITORS.md"
+   ],
+   "https://c2pa.org/specifications/specifications/2.2/specs/C2PA_Specification.html": [
     "COMPETITORS.md"
    ],
    "https://codeload.github.com/SynomosAI/open-review-bench/zip/refs/heads/main": [

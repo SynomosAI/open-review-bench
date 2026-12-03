@@ -76,6 +76,7 @@ ASPECTS = {
     "no_runtime": ("runtime",),
     "no_deployment": ("deployment", "server"),
     "no_analysis": ("analysis",),
+    "no_binding": ("binding",),
 }
 
 

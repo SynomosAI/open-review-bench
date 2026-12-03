@@ -185,3 +185,13 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
   - what it cannot be used to support, from the closed list: no_analysis
   - the phrase in that quote which speaks to the gap: "macaroons can flexibly confine" - and the quote itself does not mention that capability
     the page names it 0 time(s), in 0 whole sentence(s) that open after a stop - measured, not argued (probe)
+- **C2PA 2.2 specification (content credentials)** — Conceptual, read 2026-12-03 — <https://c2pa.org/specifications/specifications/2.2/specs/C2PA_Specification.html> — we lack: a binding computed over the artefact and travelling with it: our receipts name a digest in a separate file beside the zip, and no binding sits inside the bytes a third party validates
+  - what they specify: a content credential: a manifest bound to the bytes of an asset, so a validator can tell that the manifest belongs with that asset and that the asset was not modified
+  - in their words (sentence): "A hard binding (also known as a cryptographic binding) enables the validator to ensure that (a) this manifest belongs with this asset and (b) that the asset has not been modified, by determining values that can match only this asset and no other, not even other assets derived from it or renditions produced from it."
+  - the page prints, immediately before it: "soft bindings."
+  - also on that page, and passed over: "One or more cryptographic hashes that uniquely identifies either the entire asset or a portion thereof."
+  - what is wrong with it, from the closed list: missing_anchor
+  - why this one and not that one: The chosen sentence says what the binding buys a validator, which is the part we do not have; the passed-over sentence defines the hash list without saying what it is for.
+  - what that quote does and does not support: It supports that a binding is what lets a validator tie a manifest to one set of bytes; it does not show any binding computed over this repository's artefacts.
+  - what it cannot be used to support, from the closed list: no_binding
+  - the phrase in that quote which speaks to the gap: "hard binding" - and the quote itself does mention that capability
