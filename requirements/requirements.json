@@ -79,7 +79,7 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "4f066c3b6fef60ffced1b304a7c3449bfe277044c629b3cbca2d602ffda0a3ee",
+      "sha256": "215a08c306a2618851807dcc4f58bd0dcad510b46fd43c552df2477b11a2a305",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-02",
@@ -177,6 +177,10 @@
         {
           "on": "2026-12-02",
           "why": "the comparison table gained two rows; the requirement it evidences is unchanged"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "the comparison table gained a sixteenth row; the requirement it evidences is unchanged"
         }
       ]
     },
@@ -404,7 +408,7 @@
       "task": "the four-layer table",
       "outcome": "O5",
       "deliverable": "competitors/check.py",
-      "sha256": "e5d30f0d42d312fa51db5518b54cd2ab752c71cc860ba73e49c15a243b128985",
+      "sha256": "6c983564f48c35ffbff98fc899aea4901e8eaae6423a98e1a2758a2e40c0da17",
       "command": "python competitors/check.py --selftest",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-02",
@@ -490,6 +494,10 @@
         {
           "on": "2026-12-02",
           "why": "probe retries a slow page once and refuses to store a sample sentence containing a word this repository will not claim"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "the table's checker learned one more gap word; its guarantee is unchanged"
         }
       ]
     },
