@@ -1,5 +1,5 @@
 {
- "commit": "c1d520dfe4e93cc0fb8373a16b240f281bacb879",
+ "commit": "f3974e7884fada2891bcaa1b99d3eba9f65dc211",
  "entries": {
   ".gitattributes": "dbd1727fb3aab475b859aa53339bc1eaa8dce0b4",
   ".github/ISSUE_TEMPLATE/review-invitation.md": "e458f93b245240fd0c7e0ffa3cfef2dc4f574555",
@@ -157,7 +157,7 @@
   "outreach/review-request.zh-CN.md": "eafa216874ef6e1db7cda77ca4b85cbfe8a16b57",
   "outreach/tl-database-reading.md": "869d1eb1e0ab22a69c9f463f9d82d4fee97e2d54",
   "outreach_check.py": "6d16e4cf76c2528c97b7fee0d50caab9fee5a505",
-  "outward/last-probe.json": "983700763eab08fd0b27a3a280b49aa91818056f",
+  "outward/last-probe.json": "2f3429677f0b7fca447c53c1c7c0aff3215a7100",
   "outward/surfaces.json": "01a17810c132a6357d8b7679b1ae84f712bee03f",
   "outward_check.py": "6ab3b0c01308a437a463d324acd59b2a6a35db53",
   "outward_probe.py": "ba5ea364d8cf4701c33b877828b7d961f98ae9f8",
@@ -165,7 +165,7 @@
   "panorama/ignored.json": "bd0ebb7969ee3ddb12ce774f8a2dd40b8d51f934",
   "pins_fetch.py": "a8e8720d97622823d6eeb5f6d6cfd34f096d4571",
   "probe.py": "04223da14145ec17c67d8459ad04028a18c50eba",
-  "publish/inventory.json": "8f6d9b4710e9bbee716b7818e4eefcc34fd56f14",
+  "publish/inventory.json": "de37fefd0fb188d2360aa6de6bbaf46c1c02d8c9",
   "publish/tarball_check.py": "337022665f602f53621e42ec6511d76a89a0aca7",
   "publish_parity.py": "0523eebe0da0e1aeb06ad089a44f3d8e1c314156",
   "receive/identity.py": "aed5fbdc4e7599e1cdcd236505ecaae599edc2de",
