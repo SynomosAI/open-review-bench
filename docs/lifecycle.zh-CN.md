@@ -1,7 +1,7 @@
 # 十三个阶段、四类器械、三级供应商与一条闭环流程
 
 这是走向全生命周期的第一个增量，本页请先读这几句再读数字：命名了 13 个阶段，
-每个阶段一条义务与若干证据；供应商分三级、10 项检查。90 条夹具判出 29 通过、17 不通过、
+每个阶段一条义务与若干证据；供应商分三级、10 项检查。96 条夹具判出 32 通过、20 不通过、
 44 判不了。理由码 38 个，每一个都有夹具能触到。
 
 ## 它要记录持有什么
@@ -69,7 +69,8 @@
 
 ## 严重事件报告
 
-链条上第三件记录是报给主管机关的报告：须点名它所属的闭环（`R01`、`R02`）、带事件描述与严重性分类（`R04`）、器械与该闭环一致（`R05`）、并在阶段文件写明的期限内到达——严重性分类（`R04`）、器械与该闭环一致（`R05`）、并在阶段文件按它的严重性分类给出的期限内到达（`R03`）。期限是文件里的数据、不是代码里的常数：致死两天、公共卫生威胁十天、严重事件十五天；文件没给期限的分类被拒（`R06`），不默认成十五天。
+链条上第三件记录是报给主管机关的报告：须点名它所属的闭环（`R01`、`R02`）、带事件描述与严重性分类（`R04`）、器械与该闭环一致（`R05`），并在阶段文件按它的严重性分类给出的期限内到达（`R03`）。期限是文件里的数据、不是代码里的常数：严重事件 15 天、严重公共卫生威胁 2 天、致死或健康状况意外严重恶化 10 天；文件没给期限的分类被拒（`R06`），不默认成严重事件的期限。
+
 三个数字是有锚的，不是凭记忆写的：
 
 > Manufacturers shall report any serious incident as referred to in point (a) of paragraph 1 immediately after they have established the causal relationship between that incident and their device or that such causal relationship is reasonably possible and not later than 15 days after they become aware of the incident.
@@ -102,7 +103,7 @@ python uc30/lifecycle/run_lifecycle.py            # 判夹具，打一行回执
 python uc30/lifecycle/run_lifecycle.py --json     # 同样的内容，给机器读
 ```
 
-回执行：`lifecycle v1 stages=13 codes=38 records=90 ... result=PASS`。
+回执行：`lifecycle v1 stages=13 codes=38 records=96 ... result=PASS`。
 
 ## 哪些义务有引文，哪些是我写的
 

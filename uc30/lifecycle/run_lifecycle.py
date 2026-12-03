@@ -75,6 +75,7 @@ def render(stages_doc, verdicts):
     """Write both pages from the same data, so the prose cannot drift from the counts."""
     counts = {k: sum(1 for v in verdicts if v["verdict"] == k) for k in judge.STAGE_VERDICTS}
     stages = stages_doc["stages"]
+    windows = stages_doc.get("report", {}).get("windows") or {}
     checks = stages_doc["supplier"]["checks"]
     as_of = stages_doc["as_of"]
     root = os.path.dirname(os.path.dirname(HERE))
@@ -165,13 +166,18 @@ def render(stages_doc, verdicts):
         "",
         "## Reporting a serious incident",
         "",
-        "The third record in the chain is the report to the competent authority. It must name the"
-        "closure it belongs to (`R01`, `R02`), carry a description and a seriousness classification"
-        "(`R04`), name the same device as that closure (`R05`), and arrive inside the window the stage"
-        "document gives its seriousness class (`R03`). The windows are data in that document, not"
-        "constants in code: two days for death, ten for a threat to public health, fifteen for a"
-        "serious incident. A class the document gives no window for is refused (`R06`), not"
-        "defaulted to fifteen.",
+        "The third record in the chain is the report to the competent authority. It must name the "
+        "closure it belongs to (`R01`, `R02`), carry a description and a seriousness classification "
+        "(`R04`), name the same device as that closure (`R05`), and arrive inside the window the stage "
+        "document gives its seriousness class (`R03`). The windows are data in that document, not "
+        "constants in code: %d days for a serious incident, %d for a serious public health threat, "
+        "%d for death or an unanticipated serious deterioration. A class the document gives no "
+        "window for is refused (`R06`), not defaulted to the serious-incident window."
+        % (windows.get("serious"), windows.get("threat"), windows.get("death")),
+        "",
+        "The edges are tested, not only the middle: `R11` and `R12` sit at exactly fifteen days and "
+        "one day past it, `R13`/`R14` at two and three, `R15`/`R16` at ten and eleven. The judge "
+        "passes the edge day and fails the day after, which is what \"not later than\" means.",
         "",
         "The three numbers are anchored, not transcribed from memory:",
         "",
@@ -312,10 +318,11 @@ def render(stages_doc, verdicts):
         "## 严重事件报告",
         "",
         "链条上第三件记录是报给主管机关的报告：须点名它所属的闭环（`R01`、`R02`）、带事件描述与"
-        "严重性分类（`R04`）、器械与该闭环一致（`R05`）、并在阶段文件写明的期限内到达——"
-        "严重性分类（`R04`）、器械与该闭环一致（`R05`）、并在阶段文件按它的严重性分类给出的期限内到达（`R03`）。"
-        "期限是文件里的数据、不是代码里的常数：致死两天、公共卫生威胁十天、严重事件十五天；"
-        "文件没给期限的分类被拒（`R06`），不默认成十五天。"
+        "严重性分类（`R04`）、器械与该闭环一致（`R05`），并在阶段文件按它的严重性分类给出的期限内"
+        "到达（`R03`）。"
+        "期限是文件里的数据、不是代码里的常数：严重事件 %d 天、严重公共卫生威胁 %d 天、致死或健康状况"
+        "意外严重恶化 %d 天；文件没给期限的分类被拒（`R06`），不默认成严重事件的期限。"
+        % (windows.get("serious"), windows.get("threat"), windows.get("death")),
         "",
         "三个数字是有锚的，不是凭记忆写的：",
         "",

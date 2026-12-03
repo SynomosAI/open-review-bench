@@ -2,7 +2,7 @@
 
 This is the first increment towards a lifecycle, and the page is written to be read
 before the numbers: 13 stages are named, each with an obligation and evidence kinds,
-and three supplier tiers with 10 checks. 90 fixtures judge to 29 pass, 17 fail and 44
+and three supplier tiers with 10 checks. 96 fixtures judge to 32 pass, 20 fail and 44
 cannot-determine. The reason codes are 38, all of them reachable by a fixture.
 
 ## What the class adds
@@ -85,7 +85,9 @@ inside one set, like the supplier chain, not a link across sets.
 
 ## Reporting a serious incident
 
-The third record in the chain is the report to the competent authority. It must name theclosure it belongs to (`R01`, `R02`), carry a description and a seriousness classification(`R04`), name the same device as that closure (`R05`), and arrive inside the window the stagedocument gives its seriousness class (`R03`). The windows are data in that document, notconstants in code: two days for death, ten for a threat to public health, fifteen for aserious incident. A class the document gives no window for is refused (`R06`), notdefaulted to fifteen.
+The third record in the chain is the report to the competent authority. It must name the closure it belongs to (`R01`, `R02`), carry a description and a seriousness classification (`R04`), name the same device as that closure (`R05`), and arrive inside the window the stage document gives its seriousness class (`R03`). The windows are data in that document, not constants in code: 15 days for a serious incident, 2 for a serious public health threat, 10 for death or an unanticipated serious deterioration. A class the document gives no window for is refused (`R06`), not defaulted to the serious-incident window.
+
+The edges are tested, not only the middle: `R11` and `R12` sit at exactly fifteen days and one day past it, `R13`/`R14` at two and three, `R15`/`R16` at ten and eleven. The judge passes the edge day and fails the day after, which is what "not later than" means.
 
 The three numbers are anchored, not transcribed from memory:
 
@@ -125,7 +127,7 @@ python uc30/lifecycle/run_lifecycle.py            # judge the fixtures, print on
 python uc30/lifecycle/run_lifecycle.py --json     # the same, as data
 ```
 
-The receipt line: `lifecycle v1 stages=13 codes=38 records=90 ... result=PASS`.
+The receipt line: `lifecycle v1 stages=13 codes=38 records=96 ... result=PASS`.
 
 ## Which obligations are quoted, and which are mine
 

@@ -2393,6 +2393,90 @@
     "verdict": "cannot-determine",
     "code": "R06"
    }
+  },
+  {
+   "id": "R11-serious-exactly-15",
+   "kind": "report",
+   "closure_ref": "F16-closure-for-report",
+   "device": "radio-triage-v2",
+   "aware_at": "2026-07-20",
+   "report_at": "2026-08-04",
+   "description": "boundary case: serious report at exactly the window edge or one day past it",
+   "seriousness": "serious",
+   "expect": {
+    "verdict": "pass",
+    "code": null
+   }
+  },
+  {
+   "id": "R12-serious-16-days",
+   "kind": "report",
+   "closure_ref": "F16-closure-for-report",
+   "device": "radio-triage-v2",
+   "aware_at": "2026-07-20",
+   "report_at": "2026-08-05",
+   "description": "boundary case: serious report at exactly the window edge or one day past it",
+   "seriousness": "serious",
+   "expect": {
+    "verdict": "fail",
+    "code": "R03"
+   }
+  },
+  {
+   "id": "R13-threat-exactly-2",
+   "kind": "report",
+   "closure_ref": "F16-closure-for-report",
+   "device": "radio-triage-v2",
+   "aware_at": "2026-07-20",
+   "report_at": "2026-07-22",
+   "description": "boundary case: threat report at exactly the window edge or one day past it",
+   "seriousness": "threat",
+   "expect": {
+    "verdict": "pass",
+    "code": null
+   }
+  },
+  {
+   "id": "R14-threat-3-days",
+   "kind": "report",
+   "closure_ref": "F16-closure-for-report",
+   "device": "radio-triage-v2",
+   "aware_at": "2026-07-20",
+   "report_at": "2026-07-23",
+   "description": "boundary case: threat report at exactly the window edge or one day past it",
+   "seriousness": "threat",
+   "expect": {
+    "verdict": "fail",
+    "code": "R03"
+   }
+  },
+  {
+   "id": "R15-death-exactly-10",
+   "kind": "report",
+   "closure_ref": "F16-closure-for-report",
+   "device": "radio-triage-v2",
+   "aware_at": "2026-07-20",
+   "report_at": "2026-07-30",
+   "description": "boundary case: death report at exactly the window edge or one day past it",
+   "seriousness": "death",
+   "expect": {
+    "verdict": "pass",
+    "code": null
+   }
+  },
+  {
+   "id": "R16-death-11-days",
+   "kind": "report",
+   "closure_ref": "F16-closure-for-report",
+   "device": "radio-triage-v2",
+   "aware_at": "2026-07-20",
+   "report_at": "2026-07-31",
+   "description": "boundary case: death report at exactly the window edge or one day past it",
+   "seriousness": "death",
+   "expect": {
+    "verdict": "fail",
+    "code": "R03"
+   }
   }
  ]
 }
