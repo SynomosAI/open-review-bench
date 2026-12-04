@@ -263,8 +263,36 @@ class DuplicateId(Exception):
     """Two records claim the same id, so a reference can resolve to either twin."""
 
 
+class MalformedRecord(Exception):
+    """A record no reference could ever reach: no id, an id that is not a string,
+    an id with spaces around it, or a kind that is not one of the four."""
+
+
+KINDS = ("stage", "supplier", "closure", "report")
+
+
+def _shape_problems(records):
+    problems = []
+    for i, r in enumerate(records):
+        if not isinstance(r, dict):
+            problems.append("#%d is not an object" % i)
+            continue
+        rid = r.get("id")
+        if not isinstance(rid, str) or not rid.strip():
+            problems.append("#%d has no string id (%r)" % (i, rid))
+        elif rid != rid.strip():
+            problems.append("#%d id %r has spaces around it" % (i, rid))
+        kind = r.get("kind")
+        if kind is not None and (not isinstance(kind, str) or kind not in KINDS):
+            problems.append("#%d kind %r is not one of %s" % (i, kind, ", ".join(KINDS)))
+    return problems
+
+
 def judge_all(records, stages_doc):
     """Every record, judged; a supplier record is judged by its own five checks."""
+    problems = _shape_problems(records["records"])
+    if problems:
+        raise MalformedRecord("; ".join(problems))
     ids = [r["id"] for r in records["records"]]
     dupes = sorted({i for i in ids if ids.count(i) > 1})
     if dupes:

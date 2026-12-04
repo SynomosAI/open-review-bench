@@ -520,6 +520,10 @@ def main(argv):
         print("# two records claim the same id, so a reference may resolve to either one",
               file=sys.stderr)
         return 2
+    except judge.MalformedRecord as exc:
+        print("lifecycle v1 shape=malformed problems=%s result=FAIL" % str(exc))
+        print("# a record that no reference could reach is refused before judging", file=sys.stderr)
+        return 2
 
     disagreed = [v for v in verdicts if v["verdict"] != (v["expect"].get("verdict") or "")
                  or (v["code"] or None) != (v["expect"].get("code") or None)]

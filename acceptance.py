@@ -109,13 +109,34 @@ def s_lifecycle_fields():
     try:
         source = json.load(open(os.path.join(HERE, "uc30", "lifecycle", "records.json"),
                                encoding="utf-8"))
-        source["records"].append(dict(source["records"][0]))
-        with open(dup, "w", encoding="utf-8") as fh:
-            json.dump(source, fh, ensure_ascii=False)
-        d = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py"), "--records", dup])
-        dtxt = d["out"].strip()
-        if d["rc"] == 0 or "ids=duplicate" not in dtxt:
-            bad.append("a record set with two records of one id was judged instead of refused")
+        first = dict(source["records"][0])
+
+        def bad_set(mutate):
+            doc = json.loads(json.dumps(source))
+            mutate(doc["records"])
+            with open(dup, "w", encoding="utf-8") as fh:
+                json.dump(doc, fh, ensure_ascii=False)
+            d = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py"),
+                     "--records", dup])
+            return d["rc"], d["out"].strip() or d["err"].strip()
+
+        cases = [
+            ("two records of one id", lambda rs: rs.append(dict(first)),
+             ("ids=duplicate", "a record set with two records of one id was judged instead of refused")),
+            ("a record with no id", lambda rs: rs.append({k: v for k, v in dict(first).items()
+                                                          if k != "id"}),
+             ("shape=malformed", "a record with no id was judged instead of refused")),
+            ("an id that is a number", lambda rs: rs.append(dict(first, id=7)),
+             ("shape=malformed", "an id that is a number was judged instead of refused")),
+            ("an id with spaces around it", lambda rs: rs.append(dict(first, id=" padded ")),
+             ("shape=malformed", "an id with spaces around it was judged instead of refused")),
+            ("a kind that is a list", lambda rs: rs.append(dict(first, kind=["supplier"])),
+             ("shape=malformed", "a kind that is a list was judged as a stage instead of refused")),
+        ]
+        for label, mutate, (needle, complaint) in cases:
+            rc, text = bad_set(mutate)
+            if rc == 0 or needle not in text:
+                bad.append(complaint)
     finally:
         if os.path.exists(dup):
             os.remove(dup)
