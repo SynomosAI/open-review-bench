@@ -79,7 +79,7 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "ddbb76662152958be5eca7c0e775babc138b7fb82f0d8df9f2894a92aeb939f2",
+      "sha256": "ca686d433cd085383ca06499e06cf27e5f45e2fa7392d8d45b80e94f2400b4ed",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-04",
@@ -193,6 +193,10 @@
         {
           "on": "2026-12-04",
           "why": "four peer rows added from live pages on 2026-12-04 (falsify/PRML, Assay, touchstone, RGE-Bench): each carries an 80-character run of the page, a passed-over sentence with a named defect, and a gap the row itself owns; the pair of pages was re-rendered from the same rows"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "the table grew from 22 to 23 rows: verievals added from its repository README after the PyPI page turned out to be a script shell with 303 characters of body, so the quote comes from the README and not from the package page"
         }
       ]
     },
