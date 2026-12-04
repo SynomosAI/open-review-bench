@@ -113,8 +113,57 @@ def compare(entries, got, served_bytes=None):
     return missing, extra, differ, crlf
 
 
-def check(verbose=True):
+def fetch_git(commit, repo=None):
+    """The same blobs, read through the channel that already works in CI: git.
+
+    CI can check out this repository, so it can fetch one named commit. `git ls-tree`
+    then lists path and blob sha exactly as the tree endpoint does, without an HTTP
+    download that may stop in the middle.
+    """
+    import subprocess
+    repo = repo or ROOT
+    subprocess.run(["git", "-C", repo, "fetch", "-q", "--depth", "1", "origin", commit],
+                   check=True, capture_output=True)
+    out = subprocess.run(["git", "-C", repo, "ls-tree", "-r", "--full-tree", commit],
+                         check=True, capture_output=True, text=True).stdout
+    got = {}
+    for line in out.splitlines():
+        if "\t" not in line:
+            continue
+        left, path = line.split("\t", 1)
+        sha = left.split()[2] if len(left.split()) >= 3 else None
+        if sha:
+            got[path] = sha
+    return got
+
+
+def compare_sets(entries, got, label):
+    missing = sorted(set(entries) - set(got))
+    extra = sorted(set(got) - set(entries))
+    differ = sorted(p for p in set(entries) & set(got) if entries[p] != got[p])
+    for name, items in (("missing from GitHub", missing), ("not in the inventory", extra),
+                        ("differing", differ)):
+        if items:
+            print("  %s: %s" % (name, ", ".join(items[:4])))
+    return missing, extra, differ
+
+
+def check(verbose=True, prefer_git=False):
     commit, entries = inventory()
+    if prefer_git:
+        try:
+            got = fetch_git(commit)
+        except Exception as e:
+            print("NETWORK could not read %s through git: %s:%s" % (commit[:7], type(e).__name__, e))
+            print("NETWORK this is not a statement about the repository; run it again")
+            return 3
+        missing, extra, differ = compare_sets(entries, got, "git")
+        if missing or extra or differ:
+            print("FAIL the inventory is not what the tree holds at the frozen commit")
+            return 2
+        print("SOURCE git: %d files at %s, and the inventory agrees, blob for blob"
+              % (len(got), commit[:7]))
+        return 0
     try:
         tar_bytes = fetch(commit)
     except Exception as e:
@@ -127,13 +176,7 @@ def check(verbose=True):
             print("NETWORK could not reach GitHub at %s: %s,%s" % (commit[:7], type(e).__name__, e2))
             print("NETWORK this is not a statement about the repository; run it again")
             return 3
-        missing = sorted(set(entries) - set(got))
-        extra = sorted(set(got) - set(entries))
-        differ = sorted(p for p in set(entries) & set(got) if entries[p] != got[p])
-        for label, items in (("missing from GitHub", missing), ("not in the inventory", extra),
-                             ("differing", differ)):
-            if items:
-                print("  %s: %s" % (label, ", ".join(items[:4])))
+        missing, extra, differ = compare_sets(entries, got, "api")
         if missing or extra or differ:
             print("FAIL the inventory is not what GitHub's tree says at the frozen commit")
             return 2
@@ -194,7 +237,7 @@ def main(argv=None):
     argv = argv or sys.argv[1:]
     if "--selftest" in argv:
         return selftest()
-    return check()
+    return check(prefer_git="--git" in argv)
 
 
 if __name__ == "__main__":

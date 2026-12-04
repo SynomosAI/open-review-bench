@@ -397,7 +397,7 @@
       "task": "the inventory against GitHub",
       "outcome": "O5",
       "deliverable": "publish/tarball_check.py",
-      "sha256": "c8f6ae45222e573e05c9aa80fd6ded5244f771247a4801bb6b41bdeae8588341",
+      "sha256": "e362e922e21d103c498a756809780d17724b98aaf4bd133a8fa3d83bd4ce114e",
       "command": "python publish/tarball_check.py --selftest",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-04",
@@ -415,6 +415,10 @@
         {
           "on": "2026-12-04",
           "why": "tarball_check.py now retries a short read and falls back to the tree endpoint; the requirement is about third-party bytes, not about one HTTP path"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "the tarball route is not reliably reachable from CI, so the same tree is read through git, the channel CI already uses, and the tarball becomes a second opinion; the comparison logic is unchanged"
         }
       ]
     },

@@ -225,7 +225,8 @@ jobs:
       - name: what GitHub serves must be what we recorded
         run: |
           python3 publish/tarball_check.py --selftest
-          python3 publish/tarball_check.py --check
+          python3 publish/tarball_check.py --check --git
+          python3 publish/tarball_check.py --check || { rc=$?; if [ "$rc" != "3" ]; then exit "$rc"; fi; echo "the tarball route could not be reached from this runner; the git route above is the record"; }
 
       - name: name the phase that failed in the tarball check
         if: failure()
