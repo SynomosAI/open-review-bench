@@ -72,14 +72,16 @@
   ]
  },
  "urls": {
-  "count": 62,
+  "count": 66,
   "by_domain": {
    "github.com": 20,
    "github-com.translate.goog": 13,
    "www.legislation.gov.uk": 5,
    "datatracker.ietf.org": 3,
    "doc.biscuitsec.org": 2,
+   "docs.rs": 2,
    "openfga.dev": 2,
+   "raw.githubusercontent.com": 2,
    "www.ietf.org": 2,
    "www.rfc-editor.org": 2,
    "www.w3.org": 2,
@@ -87,13 +89,13 @@
    "c2pa.org": 1,
    "codeload.github.com": 1,
    "docs.sigstore.dev": 1,
-   "raw.githubusercontent.com": 1,
    "scorecard.dev": 1,
    "slsa.dev": 1,
    "spiffe.io": 1,
    "w3c-cg.github.io": 1,
    "www.itu.int": 1,
-   "www.ndss-symposium.org": 1
+   "www.ndss-symposium.org": 1,
+   "zenodo.org": 1
   },
   "items": {
    "https://artificialintelligenceact.eu/article/12/": [
@@ -122,6 +124,12 @@
     "COMPETITORS.zh-CN.md"
    ],
    "https://doc.biscuitsec.org/reference/specifications": [
+    "COMPETITORS.md"
+   ],
+   "https://docs.rs/crate/assay-metrics/5.1.0": [
+    "COMPETITORS.md"
+   ],
+   "https://docs.rs/crate/touchstone-cli/0.3.0": [
     "COMPETITORS.md"
    ],
    "https://docs.sigstore.dev/logging/overview/": [
@@ -255,6 +263,9 @@
    "https://openfga.dev/docs/concepts": [
     "COMPETITORS.md"
    ],
+   "https://raw.githubusercontent.com/falsify-dev/falsify/main/README.md": [
+    "COMPETITORS.md"
+   ],
    "https://raw.githubusercontent.com/in-toto/specification/master/in-toto-spec.md": [
     "COMPETITORS.md"
    ],
@@ -316,6 +327,9 @@
    ],
    "https://www.w3.org/community/aivs/": [
     "docs/orgs.md"
+   ],
+   "https://zenodo.org/records/21499880": [
+    "COMPETITORS.md"
    ]
   }
  },
