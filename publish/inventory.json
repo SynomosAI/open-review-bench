@@ -1,5 +1,5 @@
 {
- "commit": "18054502870a6943abc7089ce1c7184dc50ec733",
+ "commit": "bfe3e82e88e432179d61deb34b402ef8d4c3d16b",
  "entries": {
   ".gitattributes": "dbd1727fb3aab475b859aa53339bc1eaa8dce0b4",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -174,7 +174,7 @@
   "panorama/ignored.json": "bd0ebb7969ee3ddb12ce774f8a2dd40b8d51f934",
   "pins_fetch.py": "a8e8720d97622823d6eeb5f6d6cfd34f096d4571",
   "probe.py": "0928c124ca0a10dd05456f4c022b753ff67cb174",
-  "publish/inventory.json": "28849f0316c5f23fa199d3c12ab169cb9ec388b5",
+  "publish/inventory.json": "3411d9aff46d119f16a32a404ec2f4070c440129",
   "publish/tarball_check.py": "d762d31100a0e82584d831c9b19b2bba718f387b",
   "publish_parity.py": "46052b1e2d0c6ce8b1d84a1896d706f9bdc76b36",
   "receive/identity.py": "aed5fbdc4e7599e1cdcd236505ecaae599edc2de",
@@ -186,8 +186,8 @@
   "records/seats.jsonl": "81ace0159e6e56bfe4dbde5b5a9224d5a5f0eaa3",
   "remote-pins.json": "29c82de340287970debab32526917cd0a7a64e5b",
   "requirements.txt": "b809d3295c1cbf9acbe741fee32ea3eac3b70ef4",
-  "requirements/coverage.json": "87ff4c015b81c7f749731b4b6c86e7745a00b7b6",
-  "requirements/requirements.json": "9e1ed6afa4e279783db8b121896a4e26c648600e",
+  "requirements/coverage.json": "10307abf346c0e63f1a42950604f6b8c479104e3",
+  "requirements/requirements.json": "70fbd2829ea571ba919ebe29f2bada9079a6aa69",
   "requirements/requirements.py": "b9f2667daedbccaf7a8860c9a008dafc196e6b58",
   "risk/single-points.json": "8ecbfcc6bb3cbe31df8093fe367cacaa5dd761ec",
   "risk/single_points.py": "8b41899dcaf4531c2498c85eb7588b8445aae2b3",
