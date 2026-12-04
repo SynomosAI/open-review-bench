@@ -1,45 +1,21 @@
-name: 评审 / 提一句没覆盖
-description: 指出这个台子没覆盖的场景、用例或判据；我们会判"现有链路是否已覆盖"，没覆盖就开缺口卡并入链
-title: "[review] "
-labels: ["review-request"]
+name: Review request
+description: One claim, one sentence, with a negative control if you have one
+title: "[claim] "
 body:
-  - type: markdown
-    attributes:
-      value: |
-        这不是报名表，是评审入口。你提一句，我们只做两件事：
-        1. 判你指的那件事，现有链路（判器 / 夹具 / 缺口卡）是否已经覆盖；
-        2. 没覆盖就开一张缺口卡，写明"谁判得了、补上后怎么复跑"。
-        我们不替你下判断，也不把你的名字记成见证人——除非你本人签署。
   - type: textarea
-    id: what
+    id: claim
     attributes:
-      label: 要评审的对象
-      description: 标准条款、用例编号、或者一段你认为该被检查的行为
-      placeholder: 例：UC30 的 stage_evidence 字段，我们的记录能不能判
+      label: Claim (one sentence)
+      description: State the claim so a third party can decide it from the evidence.
     validations:
       required: true
   - type: textarea
-    id: why
+    id: evidence
     attributes:
-      label: 为什么现在判不了 / 判错了
-      description: 写出你看到的证据位置（文件、行号、命令输出）
-      placeholder: 例：在 uc30/check_uc30.py:121 只查 produced_by in agents
-    validations:
-      required: true
-  - type: dropdown
-    id: depth
+      label: Evidence
+      description: Links, commands, expected output, sample files with hashes.
+  - type: textarea
+    id: negative
     attributes:
-      label: 你能做到哪一步
-      options:
-        - 只提一句（我们判覆盖）
-        - 我复跑过，附命令与输出
-        - 我愿作第三方见证（需本人签署，AI 不计）
-    validations:
-      required: true
-  - type: checkboxes
-    id: ack
-    attributes:
-      label: 先确认
-      options:
-        - label: 我知道这个台子不发认证、不代表任何组织
-          required: true
+      label: Negative control
+      description: A case that must be rejected, if one exists. Missing evidence is not a pass.
