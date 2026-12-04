@@ -124,7 +124,9 @@ python uc30/lifecycle/run_lifecycle.py --json     # 同样的内容，给机器�
 python uc30/lifecycle/run_lifecycle.py --codes    # 表里每个码都确实有分支产生
 ```
 
-回执行：`lifecycle v1 stages=13 codes=49 records=113 records_sha256=84634ab17efa5375 set_completeness=no-assertion ... result=PASS`。
+回执行：`lifecycle v1 stages=13 codes=49 records=113 graded=113 ungraded=0 records_sha256=84634ab17efa5375 set_completeness=no-assertion ... result=PASS`。
+
+`graded` 是带了答案（`expect`）的记录条数，`ungraded` 是其余。答案是我出的，不是世界给的：别人交来的一批记录没有答案，而本轮之前，缺答案会被读成“期望值是空字符串”，于是每条判词都和它不一致，这个检查器只可能指向自己的夹具。没有答案现在就是没有答案：这些记录照样被判定、照样计数，但不参与评分，也不会让这次运行失败。`unreached_codes` 同理——有答案时，一个没人触到的码是夹具的缺口；没有答案时，它只是“本次能查什么”的说明，照印，但不算在数据头上。
 
 `records_sha256` 是记录文件**按字节**（解析之前）的前 16 位十六进制：对集合的主张，是对**那个文件**的主张；回执只写条数的话，两个都是 105 条的不同文件就能互相顶替。四个诊断回执（`mutation`、`reverse`、`vacuity`、`metamorphic`）也带着它：一个空位数，若不说清楚是在哪一批记录上数出来的，就是一句没有对象的话。五个模式都接受 `--records <路径>`——本轮之前四个诊断在解析该参数之前就去读随仓夹具了，于是在“数字最没法核对”的那些运行里，这个参数被静默忽略。诊断模式还拒收 `--completeness`，因为诊断不是对某个集合的判决。
 

@@ -643,6 +643,47 @@ def s_lifecycle_fields():
             if os.path.exists(p):
                 os.remove(p)
 
+    # The answer key is ours, and a stranger's record set does not come with one. Until this round
+    # a missing key was read as the expectation "", so every verdict disagreed with it: the checker
+    # could only be pointed at its own fixtures, and "no answer" was reported as "wrong answer".
+    nokey = os.path.join(HERE, "uc30", "lifecycle", "_nokey_probe.json")
+    partial = os.path.join(HERE, "uc30", "lifecycle", "_nokey_partial.json")
+    try:
+        with open(os.path.join(HERE, "uc30", "lifecycle", "records.json"), encoding="utf-8") as fh:
+            full = json.load(fh)
+        bare = json.loads(json.dumps(full))
+        for r in bare["records"]:
+            r.pop("expect", None)
+        with open(nokey, "w", encoding="utf-8", newline="\n") as fh:
+            json.dump(bare, fh, ensure_ascii=False)
+        run_bare = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py"),
+                        "--records", nokey])
+        if run_bare["rc"] != 0:
+            bad.append("a record set with no answer key was failed, not just ungraded")
+        if ("graded=0" not in run_bare["out"] or "ungraded=113" not in run_bare["out"]
+                or "disagreed=0" not in run_bare["out"]):
+            bad.append("a record set with no answer key was not reported as ungraded")
+        # With a key, a code nobody reaches is a gap in our fixtures and must still fail the run.
+        # Without one, the same absence is what this run could not check, and must not be laid at
+        # the data's door -- otherwise the checker is unusable on anything but its own answers.
+        only_stage = json.loads(json.dumps(bare))
+        only_stage["records"] = [r for r in only_stage["records"]
+                                 if r.get("kind", "stage") == "stage"]
+        with open(partial, "w", encoding="utf-8", newline="\n") as fh:
+            json.dump(only_stage, fh, ensure_ascii=False)
+        run_part = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py"),
+                        "--records", partial])
+        if "unreached_codes=0" in run_part["out"]:
+            bad.append("a subset that reaches fewer codes claimed every code was reached")
+        if run_part["rc"] != 0:
+            bad.append("an unreached code was charged to a record set with no answer key")
+        if "not counted" not in run_part["err"]:
+            bad.append("an unreached code in a keyless run was not explained")
+    finally:
+        for p in (nokey, partial):
+            if os.path.exists(p):
+                os.remove(p)
+
     dup = os.path.join(HERE, "uc30", "lifecycle", "_dup_probe.json")
     try:
         source = json.load(open(os.path.join(HERE, "uc30", "lifecycle", "records.json"),

@@ -318,9 +318,18 @@ def render(stages_doc, verdicts):
         "python uc30/lifecycle/run_lifecycle.py --codes    # every code in the table is produced",
         "```",
         "",
-        "The receipt line: `lifecycle v1 stages=%d codes=%d records=%d records_sha256=84634ab17efa5375"
-        " set_completeness=no-assertion ... result=PASS`." % (len(stages), len(judge.CODES),
-                                                             len(verdicts)),
+        "The receipt line: `lifecycle v1 stages=%d codes=%d records=%d graded=113 ungraded=0"
+        " records_sha256=84634ab17efa5375 set_completeness=no-assertion ... result=PASS`."
+        % (len(stages), len(judge.CODES), len(verdicts)),
+        "",
+        "`graded` counts the records that carried an answer key (`expect`) and `ungraded` the rest."
+        " The key is ours, not the world's: a record set handed over by someone else has none, and"
+        " until this round a missing key was read as the expectation `\"\"`, so every verdict"
+        " disagreed with it and the checker could only ever be pointed at its own fixtures. Absence"
+        " of an answer is now absence of an answer: such records are judged and counted, not graded,"
+        " and they cannot make the run fail. `unreached_codes` is treated the same way -- with a key"
+        " present an unreached code is a gap in the test set, without one it is a statement about"
+        " what this run could check, and it is printed but not charged to the data.",
         "",
         "`records_sha256` is the first 16 hex digits of the records file as bytes, taken before"
         " parsing: a claim about a set is a claim about *that* file, and a receipt that names only"
@@ -562,9 +571,15 @@ def render(stages_doc, verdicts):
         "python uc30/lifecycle/run_lifecycle.py --codes    # 表里每个码都确实有分支产生",
         "```",
         "",
-        "回执行：`lifecycle v1 stages=%d codes=%d records=%d records_sha256=84634ab17efa5375"
-        " set_completeness=no-assertion ... result=PASS`。" % (len(stages), len(judge.CODES),
-                                                            len(verdicts)),
+        "回执行：`lifecycle v1 stages=%d codes=%d records=%d graded=113 ungraded=0"
+        " records_sha256=84634ab17efa5375 set_completeness=no-assertion ... result=PASS`。"
+        % (len(stages), len(judge.CODES), len(verdicts)),
+        "",
+        "`graded` 是带了答案（`expect`）的记录条数，`ungraded` 是其余。答案是我出的，不是世界给的："
+        "别人交来的一批记录没有答案，而本轮之前，缺答案会被读成“期望值是空字符串”，于是每条判词都和它不一致，"
+        "这个检查器只可能指向自己的夹具。没有答案现在就是没有答案：这些记录照样被判定、照样计数，但不参与评分，"
+        "也不会让这次运行失败。`unreached_codes` 同理——有答案时，一个没人触到的码是夹具的缺口；没有答案时，"
+        "它只是“本次能查什么”的说明，照印，但不算在数据头上。",
         "",
         "`records_sha256` 是记录文件**按字节**（解析之前）的前 16 位十六进制：对集合的主张，是对**那个文件**"
         "的主张；回执只写条数的话，两个都是 105 条的不同文件就能互相顶替。四个诊断回执"
@@ -1280,7 +1295,13 @@ def main(argv):
         print("# a record that no reference could reach is refused before judging", file=sys.stderr)
         return 2
 
-    disagreed = [v for v in verdicts if v["verdict"] != (v["expect"].get("verdict") or "")
+    # `expect` is an answer key, and an answer key is not always there: a record set handed over by
+    # someone else has no key, and the judge has to be usable on it. Until this round a missing key
+    # was read as the expectation "" and every verdict disagreed with it, so the checker could only
+    # ever be pointed at its own fixtures -- and absence of an answer was reported as disagreement.
+    # Now a record is graded only if it carries an expectation, and the receipt says how many were.
+    graded = [v for v in verdicts if v["expect"].get("verdict")]
+    disagreed = [v for v in graded if v["verdict"] != v["expect"]["verdict"]
                  or (v["code"] or None) != (v["expect"].get("code") or None)]
     counts = {k: sum(1 for v in verdicts if v["verdict"] == k) for k in judge.STAGE_VERDICTS}
     unknown = [v for v in verdicts if v["code"] and v["code"] not in judge.CODES]
@@ -1291,13 +1312,18 @@ def main(argv):
     stage_problems, stage_quoted = check_stage_quotes(stages_doc)
     window_problems = judge.check_windows(stages_doc)
 
-    defects = (len(disagreed) + len(unknown) + len(unreached) + len(bad_codes)
+    # A code no record reaches is a gap in *our* test set when the file is ours, and a statement
+    # about what this run could check when the file is someone else's. It is printed either way; it
+    # is counted as a defect only where an answer key exists to show the gap is not the data's.
+    defects = (len(disagreed) + len(unknown) + (len(unreached) if graded else 0) + len(bad_codes)
                + len(quote_problems) + len(stage_problems) + len(window_problems))
     fields = [
         ("stages", len(stages_doc["stages"])),
         ("classes", len([k for k, v in stages_doc.get("classes", {}).items() if isinstance(v, list)])),
         ("codes", len(judge.CODES)),
         ("records", len(verdicts)),
+        ("graded", len(graded)),
+        ("ungraded", len(verdicts) - len(graded)),
         ("records_sha256", records_sha),
         ("set_completeness", completeness),
         # A claim without the text behind it would be a claim the reader cannot follow up: the
@@ -1336,7 +1362,12 @@ def main(argv):
             v["id"], v["verdict"], v["code"], v["expect"].get("verdict"), v["expect"].get("code")),
             file=sys.stderr)
     for c in unreached:
-        print("# reason code %s is defined and never reached by any fixture" % c, file=sys.stderr)
+        if graded:
+            print("# reason code %s is defined and never reached by any fixture" % c,
+                  file=sys.stderr)
+        else:
+            print("# reason code %s is defined and no record in this set reaches it; with no "
+                  "answer key in the file that is reported, not counted" % c, file=sys.stderr)
     for v in unknown:
         print("# %s: code %r is not in the closed list" % (v["id"], v["code"]), file=sys.stderr)
     for q in quote_problems:

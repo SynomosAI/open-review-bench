@@ -149,7 +149,9 @@ python uc30/lifecycle/run_lifecycle.py --json     # the same, as data
 python uc30/lifecycle/run_lifecycle.py --codes    # every code in the table is produced
 ```
 
-The receipt line: `lifecycle v1 stages=13 codes=49 records=113 records_sha256=84634ab17efa5375 set_completeness=no-assertion ... result=PASS`.
+The receipt line: `lifecycle v1 stages=13 codes=49 records=113 graded=113 ungraded=0 records_sha256=84634ab17efa5375 set_completeness=no-assertion ... result=PASS`.
+
+`graded` counts the records that carried an answer key (`expect`) and `ungraded` the rest. The key is ours, not the world's: a record set handed over by someone else has none, and until this round a missing key was read as the expectation `""`, so every verdict disagreed with it and the checker could only ever be pointed at its own fixtures. Absence of an answer is now absence of an answer: such records are judged and counted, not graded, and they cannot make the run fail. `unreached_codes` is treated the same way -- with a key present an unreached code is a gap in the test set, without one it is a statement about what this run could check, and it is printed but not charged to the data.
 
 `records_sha256` is the first 16 hex digits of the records file as bytes, taken before parsing: a claim about a set is a claim about *that* file, and a receipt that names only the count would let two different files of 105 records pass for one another. The four diagnostic receipts (`mutation`, `reverse`, `vacuity`, `metamorphic`) carry it too: a count of blanks without the set it was counted on is a sentence about nothing in particular. All five take `--records <path>`: until this round the four read the shipped fixtures before the flag was parsed, so the flag was silently ignored on exactly the runs whose numbers nobody could check. A diagnostic also refuses `--completeness`, because a diagnostic is not a verdict on a set.
 
