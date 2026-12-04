@@ -93,8 +93,8 @@ def s_lifecycle_fields():
                 nsilent = int(part.split("=", 1)[1])
             elif part.startswith("silent_keys="):
                 nkeys = set(x.split("=", 1)[0] for x in part.split("=", 1)[1].split(",") if x)
-        if nsilent > 312:
-            bad.append("nested wrong values that still pass grew to %d (was 312)" % nsilent)
+        if nsilent > 298:
+            bad.append("nested wrong values that still pass grew to %d (was 298)" % nsilent)
         if nkeys - known_nested:
             bad.append("the judge now also ignores sub-fields inside %s"
                        % ",".join(sorted(nkeys - known_nested)))
@@ -220,6 +220,28 @@ def s_lifecycle_fields():
     except _judge.MalformedRecord as exc:
         bad.append("the shipped fixtures are refused as malformed: %s" % exc)
 
+    import copy
+    # A step is a reference, a date and a party. The party used to be optional, and blanking the
+    # one on effectiveness defeated the self-verification check by leaving nothing to compare.
+    clo = next((r for r in space_doc["records"] if r.get("id") == "F1-closure-pass"), None)
+    if clo is None:
+        bad.append("the closure fixture F1-closure-pass is gone; the actor rule has nothing to test")
+    else:
+        for step in ("containment", "root-cause", "action", "effectiveness"):
+            probe = copy.deepcopy(clo)
+            probe["steps"][step]["by"] = "  "
+            probe["id"] = "probe-anon"
+            verdict, code = _judge.judge_closure(probe, {})
+            if (verdict, code) != ("cannot-determine", "F13"):
+                bad.append("a closure whose %s step names nobody judged %s/%s, not F13"
+                           % (step, verdict, code))
+        probe = copy.deepcopy(clo)
+        probe["id"] = "probe-anon-ok"
+        if _judge.judge_closure(probe, {"C17-iii-vigilance":
+                                         next(r for r in space_doc["records"]
+                                              if r["id"] == "C17-iii-vigilance")})[0] != "pass":
+            bad.append("a closure with four named parties no longer passes")
+
     # A stage's evidence date used to be tested for emptiness only: "not-a-date" is a string, and
     # the stage came back pass. A day no calendar produces must judge the same as no day at all.
     import copy
@@ -286,7 +308,7 @@ def s_lifecycle_fields():
         for part in alt_run["out"].split():
             if part.startswith("records_sha256="):
                 alt_sha = part.split("=", 1)[1]
-        if not alt_sha or alt_sha == want or "records=105" not in alt_run["out"]:
+        if not alt_sha or alt_sha == want or "records=106" not in alt_run["out"]:
             bad.append("a different set of the same size was not told apart from the fixture set")
         # --records must reach the four diagnostics; it used to be parsed after they had already
         # read the shipped fixtures, so the flag was silently ignored on exactly the runs that

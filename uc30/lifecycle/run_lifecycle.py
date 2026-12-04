@@ -120,16 +120,22 @@ def render(stages_doc, verdicts):
         " leaving the field empty and are refused at the point of use, which is a judgement about"
         " the record, not about the spelling of a date.",
         "",
+        "Before the discount, one hole closed this round: a closure step is a reference, a date and"
+        " a party, and the party was optional. Blank the party who verified effectiveness and the"
+        " self-verification check had nothing to compare, so a rule was defeated by saying less."
+        " A step that names nobody is now `F13`, step-unattributed -- not `F05`, because the step is"
+        " there and anonymous, which is a different fact from absent.",
+        "",
         "One number to discount every `pass` by: `--nested` changes values inside list and object"
-        " fields, one sub-field at a time, and 312 of 4,776 such changes still come back pass -- a"
+        " fields, one sub-field at a time, and 298 of 4,872 such changes still come back pass -- a"
         " flow-down naming a supplier in no chain, an evidence reference that is forty x's, a step"
         " performed by nobody. The judge types those sub-fields and then stops looking. The count is"
-        " printed by the tool so it cannot drift unremarked: 150 under `ref`, 108 under `kind`, 48"
+        " printed by the tool so it cannot drift unremarked: 150 under `ref`, 108 under `kind`, 34"
         " under `by`, 6 under `supplier`. Those six are not a hole: a tier-2 flow-down may name a"
         " party this record set holds no record for, because you flow requirements down to parties"
         " you do not audit -- fixture `S7-tier2-flowdown` pins that as a pass. The upward `chain`"
-        " rule is the opposite on purpose, and says so. The other 306 are holes, and they are the"
-        " 306 this page is telling you to discount.",
+        " rule is the opposite on purpose, and says so. The other 292 are holes, and they are the"
+        " 292 this page is telling you to discount.",
         "",
         "## What the class adds",
         "",
@@ -346,13 +352,18 @@ def render(stages_doc, verdicts):
         "同理被拒。空值在这里仍然允许：有三条夹具就是靠留空表示“没日期”，在使用点上被判、"
         "那是对记录的判断，不是对日期写法的判断。",
         "",
+        "它要记录持有什么之前，先说一处本轮补掉的：闭环的每一步是“引用、日期、执行人”三件，"
+        "其中执行人以前可以不写。把核实效性那一步的执行人留空，自核校验就没有可比的对手，"
+        "于是一条规则靠少说一句就被绕过去了。现在不写执行人的步骤判 `F13` step-unattributed——"
+        "不是 `F05`，因为步骤在、只是匿名，这和“步骤不存在”是两件事。",
+        "",
         "还有一个该用来折算每个 `pass` 的数字：`--nested` 逐个改动列表与对象字段内部的值，"
-        "4,776 次里有 312 次仍然判 pass——流转链点名了一个哪条链里都没有的供应商、证据引用是四十个 x、"
+        "4,872 次里有 298 次仍然判 pass——流转链点名了一个哪条链里都没有的供应商、证据引用是四十个 x、"
         "某一步没有任何人执行。这些子字段只被检查了类型，之后就没人再看。这个数由工具自己打印，"
-        "所以它不会无声地变：`ref` 150、`kind` 108、`by` 48、`supplier` 6。"
+        "所以它不会无声地变：`ref` 150、`kind` 108、`by` 34、`supplier` 6。"
         "这 6 个不是漏洞：二级供应商的向下流转可以点名一个本记录集里没有记录的当事方——"
         "你把要求下发给你不审的供应商，夹具 `S7-tier2-flowdown` 就把这钉成 pass。"
-        "向上的 `chain` 规则刻意相反，页面上也写明了。另外 306 个是漏洞，也正是本页让你打折的那 306 个。",
+        "向上的 `chain` 规则刻意相反，页面上也写明了。另外 292 个是漏洞，也正是本页让你打折的那 292 个。",
         "",
         "## 它要记录持有什么",
         "",

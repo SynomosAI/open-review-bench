@@ -2572,6 +2572,41 @@
       "vigilance_ref": "C17-iii-vigilance"
     },
     {
+      "id": "F13-closure-anonymous",
+      "kind": "closure",
+      "capa_ref": "capa/2026-071",
+      "intended_use": "triage support for a radiology reading queue",
+      "steps": {
+        "containment": {
+          "ref": "capa/2026-06-01",
+          "at": "2026-06-01",
+          "by": "a"
+        },
+        "root-cause": {
+          "ref": "capa/2026-06-04",
+          "at": "2026-06-04",
+          "by": "a"
+        },
+        "action": {
+          "ref": "capa/2026-06-10",
+          "at": "2026-06-10",
+          "by": "b"
+        },
+        "effectiveness": {
+          "ref": "capa/2026-07-15",
+          "at": "2026-07-15",
+          "by": ""
+        }
+      },
+      "closed_at": "2026-07-20",
+      "status": "closed",
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "F13"
+      },
+      "vigilance_ref": "C17-iii-vigilance"
+    },
+    {
       "id": "R07-report-date-junk",
       "kind": "report",
       "closure_ref": "F16-closure-for-report",

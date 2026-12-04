@@ -47,7 +47,7 @@ CODES = {
     "F10": ("vigilance-unresolved", "the named vigilance record is not in this set, or is not a vigilance record"),
     "F11": ("vigilance-other-device", "the closure and the vigilance record it names are about different intended uses"),
     "F12": ("date-not-a-date", "a step or the closure carries a string a calendar cannot produce"),
-    "R01": ("report-closure-absent", "a report that names no closure it belongs to"),
+    "F13": ("step-unattributed", "a step names nobody who performed it, so who acted cannot be read"),    "R01": ("report-closure-absent", "a report that names no closure it belongs to"),
     "R02": ("report-closure-unresolved", "the named closure is not in this set"),
     "R03": ("report-late", "the report is dated beyond the window the rule allows"),
     "R04": ("report-body-absent", "no incident description or seriousness classification"),
@@ -235,6 +235,14 @@ def judge_closure(record, by_id=None):
         st = steps.get(name)
         if not isinstance(st, dict) or _blank(st.get("ref")) or _blank(st.get("at")):
             return "cannot-determine", code
+    # A step is a reference, a date and a party. Two of the three were required; the third was
+    # free. Blank the party who verified effectiveness and the self-verification check below found
+    # nothing to compare, so it passed -- a rule defeated by saying less. It is refused now, with
+    # its own code, because "who acted cannot be read" is a different thing from "the step is
+    # missing": the step is there, and it is anonymous.
+    for name in STEP_ORDER:
+        if _blank(steps[name].get("by")):
+            return "cannot-determine", "F13"
     dates = [str(steps[n]["at"]) for n in STEP_ORDER]
     for d in dates:
         if not _calendar_date(d):
