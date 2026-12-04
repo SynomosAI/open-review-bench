@@ -30,6 +30,7 @@ import json
 import os
 import html
 import re
+import subprocess
 import sys
 import time
 import urllib.request
@@ -505,6 +506,9 @@ def problems(doc=None):
             out.append("the last probe recorded %d changed pages and this table marks %d"
                        % (len(last.get("bodies_moved") or ()),
                           sum(1 for r in rows if r.get("body_moved"))))
+    bad = append_only_problem()
+    if bad:
+        out.append(bad)
     text = json.dumps(our_claims_only(doc), ensure_ascii=False).lower()
     for b in BANNED:
         if b.lower() in text:
@@ -748,6 +752,43 @@ def our_claims_only(doc):
         return node
 
     return strip(copy)
+
+
+def history_lines(text):
+    return [ln for ln in (text or "").split("\n") if ln.strip()]
+
+
+def append_only_problem(head_text=None, work_text=None):
+    """Whether this probe file only ever grew.
+
+    Each line names the hash of the line before it, which catches an edit in the middle. It says
+    nothing about the end: deleting the last three lines leaves a chain that still links, and a
+    reader cannot tell the table's history was shortened. Git already holds the previous version, so
+    the check compares against it and refuses a working copy that is not an extension of it.
+    """
+    if work_text is None:
+        try:
+            work_text = open(HISTORY, encoding="utf-8").read()
+        except OSError:
+            return None
+    if head_text is None:
+        try:
+            head_text = subprocess.run(
+                ["git", "-C", ROOT, "show", "HEAD:" + os.path.relpath(HISTORY, ROOT).replace(os.sep, "/")],
+                capture_output=True, check=True).stdout.decode("utf-8", "replace")
+        except (OSError, subprocess.CalledProcessError):
+            return ("the history cannot be compared with the previous commit, so lines removed from "
+                    "its end would go unnoticed")
+    old_lines = history_lines(head_text)
+    now_lines = history_lines(work_text)
+    if len(now_lines) < len(old_lines):
+        return ("the history has %d lines where the last commit had %d: lines were removed from the "
+                "end, which the chain cannot show" % (len(now_lines), len(old_lines)))
+    for i, line in enumerate(old_lines):
+        if now_lines[i].strip() != line.strip():
+            return ("line %d of the history differs from the last commit, so the file was rewritten "
+                    "rather than appended to" % (i + 1))
+    return None
 
 
 def context_change(before, after):
@@ -1089,7 +1130,10 @@ def render(doc=None):
         "read, which of them moved since the line before, and a digest of the readings. Each line "
         "also names the hash of the line before it, so a line edited or removed in the middle breaks "
         "every link after it. The checker refuses this page if its readings disagree with the last "
-        "line, so a row cannot move back to an older reading without a probe recording it.",
+        "line, so a row cannot move back to an older reading without a probe recording it. A chain "
+        "alone says nothing about its end, so the checker also compares the file with the previous "
+        "commit: a working copy that is not an extension of it is refused, and lines cut off the end "
+        "cannot pass as a shorter history.",
         "",
     ]
     for layer in LAYERS:
@@ -1403,6 +1447,12 @@ def selftest():
     claimed_ban["rows"][0]["what_we_lack"] = "conformance with their spec"
     c["claiming_conformance_in_our_own_words_is_still_refused"] = any(
         "refuses to claim" in p for p in problems(claimed_ban))
+    c["an_appended_history_is_accepted"] = append_only_problem(
+        "a\nb\n", "a\nb\nc\n") is None
+    c["lines_cut_from_the_end_are_caught"] = "removed from the" in (
+        append_only_problem("a\nb\nc\n", "a\nb\n") or "")
+    c["a_rewritten_history_line_is_caught"] = "differs from the last commit" in (
+        append_only_problem("a\nb\n", "a\nX\n") or "")
     c["what_changed_is_the_span_between_the_common_ends"] = context_change(
         "abcdef XYZ 123", "abcdef QQQ 123") == {
         "removed": "XYZ", "added": "QQQ", "chars_removed": 3, "chars_added": 3}
