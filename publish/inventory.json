@@ -1,5 +1,5 @@
 {
- "commit": "0e468f4a09770667621510a0765b5a74d76aea92",
+ "commit": "efb410ac6072d2f98af36bb54e50fe73c2def538",
  "entries": {
   ".gitattributes": "dbd1727fb3aab475b859aa53339bc1eaa8dce0b4",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -10,6 +10,7 @@
   ".github/workflows/selftest.yml": "ab11bc7d978e5f0bc5c0630c99f6946647252747",
   ".github/workflows/triage.yml": "61bf23ab99782f6afa90c74fb26e71c70190e1c4",
   ".gitignore": "e2dd09c0ed70c845b4c9b68eee1d1f581f4c0e5a",
+  "AGENTS.md": "0c46dca4fd210ec135289f019d64908d030b0a90",
   "COMPETITORS.md": "ee1772e86c2a033e24381a220d18cb72fa8a41ab",
   "COMPETITORS.zh-CN.md": "1caa4020e5eed0f1de44a226caea69c8cbf71dfa",
   "CONTRIBUTING.md": "9673e7ef3fdd1e00717e2b1c9442c6d2e6bd88bc",
@@ -18,7 +19,7 @@
   "FORMATS.zh-CN.md": "d0212bd2eda5d2881db61097500b60cf91763506",
   "LICENSE": "b9f88e1273be902216a6bf29b4ecc086a03cc244",
   "OUTREACH.md": "417ca61d7187847921947ca75c29d25ffb4ecd0a",
-  "PANORAMA.md": "0614c277fc53f6dc465150bce6a5ae6e460366c2",
+  "PANORAMA.md": "46ac96e7d1cca1ff539c9fbd52955b819b89c3fb",
   "PANORAMA.zh-CN.md": "02f933c4c41eb2f1f2cf74443ff4e4397ac7b92d",
   "PRIVACY.md": "e388a0be29fc7c5f9d5ece17828a4e172fba311e",
   "PRIVACY.zh-CN.md": "6187029754b34c0917a29bf77d1ea2ff49fd6620",
@@ -90,7 +91,7 @@
   "docs/theory-advantage.md": "f81da2fbba90a28daae8188f449453fb65896992",
   "docs/theory-advantage.zh-CN.md": "bc6f58dce55e8e05c982c422a9de077dc9fa18d7",
   "docs/uc30.md": "54b07d4cc11611f538fcf8ce952d395797bfd6c5",
-  "docs/zh-coverage.md": "95bedc2183dbe3114eac99f3b91598dc26cd8c32",
+  "docs/zh-coverage.md": "ee4356ba25afd531fb8d354005d2e411c8e105f3",
   "docs/zh-drift.md": "78b127b640f1798750c6e4ac51c6c0f9dba098e8",
   "dossier/approval_dossier.py": "7bb7d5f31d4c990c32097aaf4982180841ac766b",
   "dossier/out/core/DOSSIER.sha256": "f76cb38ee2e788e0710ed43a65a7051b6af43949",
@@ -156,6 +157,7 @@
   "lessons/lessons.py": "4fc53244f48fb03c3994443a87727146ebd34bd2",
   "lessons/transfer_scan.py": "3a4fc416343211770dae3b91b2e9d3ed76034960",
   "linkcheck.py": "e55d4ee98597c920c88576529d91ff717a034f7a",
+  "llms.txt": "d3bb00df45959de2b1b00804c5a71b2abc22ef6a",
   "locks.py": "c39a2efd6c30e4ad0aab053650893b88593a4f35",
   "merge_records.py": "efe3cca37303d2e313ed35abc231b88395282c5d",
   "outcomes/outcomes.json": "ad777db14a57af5826f07614387a6d71cf169bc4",
@@ -176,7 +178,7 @@
   "panorama/ignored.json": "bd0ebb7969ee3ddb12ce774f8a2dd40b8d51f934",
   "pins_fetch.py": "a8e8720d97622823d6eeb5f6d6cfd34f096d4571",
   "probe.py": "0928c124ca0a10dd05456f4c022b753ff67cb174",
-  "publish/inventory.json": "3e32f84b29a16a722f002d7df68b1ad15d6d887c",
+  "publish/inventory.json": "6c319eade39cb2f2d301c34d4c42e8c4b50e2bb3",
   "publish/tarball_check.py": "d762d31100a0e82584d831c9b19b2bba718f387b",
   "publish_parity.py": "46052b1e2d0c6ce8b1d84a1896d706f9bdc76b36",
   "receive/identity.py": "aed5fbdc4e7599e1cdcd236505ecaae599edc2de",
@@ -329,7 +331,7 @@
   "zh_cover.py": "145fe9bda1af9ba33e8d1531a4565589fc660cc7",
   "zh_drift.py": "d9c0931c3ffcb5042de4c4ef5ec5cb8b6242ba56"
  },
- "files": 327,
+ "files": 329,
  "note": "one fingerprint per published file: the git blob id in the tree of the commit below, which is what GitHub reports in its tree API. Read from the commit, not from a checkout, so a Windows working copy and a Linux one agree. A path that differs only by CRLF is counted and printed as a line-ending census, never as drift",
  "ref": "main",
  "repo": "SynomosAI/open-review-bench"
