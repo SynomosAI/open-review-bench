@@ -531,6 +531,11 @@ def problems(doc=None):
               and not (last.get("rows_added") or last.get("rows_removed"))):
             out.append("the last history line records a different digest from the line before it and "
                        "names no row that moved, so the two counts disagree")
+        elif (last.get("alt_sha") or {}) and last["alt_sha"] != alt_shas(rows):
+            out.append("the last history line carries a different passed-over sentence for %s, so the "
+                       "page cites words the probe never recorded"
+                       % ", ".join(sorted(k for k, v in alt_shas(rows).items()
+                                          if (last.get("alt_sha") or {}).get(k, "absent") != v)))
         elif (last.get("quote_sha") or {}) and last["quote_sha"] != quote_shas(rows):
             drifted = sorted(k for k, v in quote_shas(rows).items()
                              if (last.get("quote_sha") or {}).get(k, "absent") != v)
@@ -570,6 +575,9 @@ def problems(doc=None):
             if line not in page_text:
                 out.append("the English page names a row whose quotation misses its gap but does not "
                            "show what that sentence says: %s" % line[:80])
+        if revision_note() not in page_text:
+            out.append("the English page does not say which rows had their quoted sentence changed, so "
+                       "a reworded quotation on the page is invisible to a reader")
         line = not_mentioning_line(doc)
         if line not in page_text:
             out.append("the English page does not name the rows whose quotation misses its gap, so "
@@ -598,6 +606,8 @@ def problems(doc=None):
             if line not in zh:
                 out.append("the Chinese page names a row whose quotation misses its gap but does not "
                            "show what that sentence says")
+        if revision_note_zh() not in zh:
+            out.append("the Chinese page does not say which rows had their quoted sentence changed")
         if not_mentioning_line_zh(doc) not in zh:
             out.append("the Chinese page does not name the rows whose quotation misses its gap, so "
                        "its count above is not inspectable")
@@ -1082,6 +1092,29 @@ READING_KEYS = ("id", "reachable", "quote_found", "quote_verbatim", "quote_alter
                 "quote_alternative_verbatim", "anchor_found", "unmeasured_reason", "refetch")
 
 
+def revision_note(lines=None):
+    """Say, on the page, which rows have had their quoted sentence changed since it was first read."""
+    if lines is None:
+        with open(HISTORY, encoding="utf-8") as f:
+            lines = [json.loads(x) for x in f.read().splitlines() if x.strip()]
+    counts = (lines[-1].get("quote_revisions") or {}) if lines else {}
+    if not counts:
+        return "No row's quoted sentence has changed since it was first recorded."
+    return ("Rows whose quoted sentence has changed since it was first recorded: %s."
+            % ", ".join("%s (%d)" % (k, int(v)) for k, v in sorted(counts.items())))
+
+
+def revision_note_zh(lines=None):
+    if lines is None:
+        with open(HISTORY, encoding="utf-8") as f:
+            lines = [json.loads(x) for x in f.read().splitlines() if x.strip()]
+    counts = (lines[-1].get("quote_revisions") or {}) if lines else {}
+    if not counts:
+        return "\u81ea\u9996\u6b21\u8bb0\u5f55\u4ee5\u6765\uff0c\u6ca1\u6709\u4efb\u4f55\u4e00\u884c\u7684\u5f15\u6587\u88ab\u6539\u8fc7\u3002"
+    return ("\u81ea\u9996\u6b21\u8bb0\u5f55\u4ee5\u6765\u5f15\u6587\u88ab\u6539\u8fc7\u7684\u884c\uff1a%s\u3002"
+            % "\u3001".join("%s\uff08%d\u6b21\uff09" % (k, int(v)) for k, v in sorted(counts.items())))
+
+
 def summary_lines(doc):
     """What the table adds up to, computed from the rows rather than written by hand.
 
@@ -1291,6 +1324,34 @@ def quote_shas(rows):
     return out
 
 
+def alt_shas(rows):
+    """Same treatment for the sentence the row passed over: it is cited in the page too."""
+    out = {}
+    for r in rows:
+        text = squash(r.get("quote_alternative") or "")
+        out[r["id"]] = hashlib.sha256(text.encode("utf-8", "replace")).hexdigest()[:QUOTE_SHA_CHARS] if text else None
+    return out
+
+
+def alts_reworded(before, rows):
+    was = (before or {}).get("alt_sha") or {}
+    if not was:
+        return []
+    now = alt_shas(rows)
+    return sorted(k for k in now if k in was and was[k] != now[k])
+
+
+def revision_counts(before, rows):
+    """How often each row's quoted sentence has changed since it was first recorded."""
+    counts = dict((before or {}).get("quote_revisions") or {})
+    was = (before or {}).get("quote_sha") or {}
+    now = quote_shas(rows)
+    for k in now:
+        if k in was and was[k] != now[k]:
+            counts[k] = int(counts.get(k, 0)) + 1
+    return counts
+
+
 def quotes_reworded(before, rows):
     """Rows whose quoted sentence differs from the one the previous line carried."""
     was = (before or {}).get("quote_sha") or {}
@@ -1376,7 +1437,10 @@ def record(doc):
         "unmeasured": [r["id"] for r in rows if r.get("unmeasured_reason")],
         "moved_since_previous": moved,
         "quote_sha": quote_shas(rows),
+        "alt_sha": alt_shas(rows),
         "quotes_reworded": quotes_reworded(prev, rows) if prev else [],
+        "alts_reworded": alts_reworded(prev, rows) if prev else [],
+        "quote_revisions": revision_counts(prev, rows) if prev else {},
         "rows_added": sorted(now_ids - prev_ids) if prev else [],
         "rows_removed": sorted(prev_ids - now_ids) if prev else [],
         "readings_schema": schema,
@@ -1446,6 +1510,8 @@ def zh_block(doc=None):
                "\u9875\u9762\u9010\u884c\u4e0e\u6570\u636e\u5bf9\u8d26\uff1a")
     out.append("")
     out.extend(summary_lines_zh(doc))
+    out.append("")
+    out.append(revision_note_zh())
     out.append("")
     out.append(not_mentioning_line_zh(doc))
     out.append("")
@@ -1541,6 +1607,8 @@ def render(doc=None):
     out.append("What the twenty-four rows add up to, recomputed from `competitors/rows.json`:")
     out.append("")
     out.extend(summary_lines(doc))
+    out.append("")
+    out.append(revision_note())
     out.append("")
     out.append(not_mentioning_line(doc))
     out.append("")
@@ -1875,6 +1943,23 @@ def selftest():
     c["a_reworded_sentence_is_seen_as_reworded"] = quotes_reworded(
         {"quote_sha": quote_shas(doc["rows"])}, reworded["rows"]) == [doc["rows"][0]["id"]]
     c["a_quote_edited_without_a_probe_is_refused"] = bool(problems(reworded))
+    alt_edit = json.loads(json.dumps(doc))
+    alt_edit["rows"][0]["quote_alternative"] = "A sentence that was never passed over."
+    c["a_passed_over_sentence_edited_without_a_probe_is_refused"] = bool(problems(alt_edit))
+    c["a_passed_over_sentence_reworded_is_named"] = alts_reworded(
+        {"alt_sha": alt_shas(doc["rows"])}, alt_edit["rows"]) == [doc["rows"][0]["id"]]
+    grown = json.loads(json.dumps(doc))
+    grown["rows"][0]["quote"] = doc["rows"][0]["quote"] + " One more clause."
+    counts = revision_counts({"quote_sha": quote_shas(doc["rows"]),
+                              "quote_revisions": {doc["rows"][0]["id"]: 2}}, grown["rows"])
+    c["a_second_rewording_raises_the_count"] = counts.get(doc["rows"][0]["id"]) == 3
+    c["the_page_says_nothing_changed_when_nothing_has"] = "No row's quoted sentence has changed" in (
+        revision_note([{"quote_revisions": {}}]))
+    c["the_page_names_the_row_that_changed"] = (
+        doc["rows"][0]["id"] in revision_note([{"quote_revisions": {doc["rows"][0]["id"]: 1}}]))
+    c["a_row_that_never_changed_keeps_no_count"] = (
+        revision_counts({"quote_sha": quote_shas(doc["rows"]), "quote_revisions": {}},
+                        doc["rows"]) == {})
     c["an_unchanged_sentence_is_not_called_reworded"] = quotes_reworded(
         {"quote_sha": quote_shas(doc["rows"])}, doc["rows"]) == []
     c["a_new_row_is_not_called_reworded"] = quotes_reworded(
