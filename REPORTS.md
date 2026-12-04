@@ -74,3 +74,11 @@ Only joint receipts go on this wall; names never run ahead of the receipts.
 - Creduent: one line stating the PoP signed-message format closes the last unverified piece (issue #26).
 - Guigui Wang: one public bench issue carrying both November runs.
 - Any project with a runnable corpus: open one issue, get a verdict, leave a receipt.
+
+
+## What this bench is good at, with receipts
+
+- Scoped verdicts: missing evidence is named, never passed (issue #26: INCONCLUSIVE closed only after a negative control arrived).
+- Provenance you can recheck: every verdict links its sample, hashes, and commands (issue #24: 678 canonical bytes recomputed by both sides).
+- Outside records, not self-praise: 4 people, 8 external rerun receipts; first outside record filed by its author (issue #24).
+- Medical-device grounding: UC30 lifecycle cases run on this bench (defects=0, result=PASS).
