@@ -393,7 +393,7 @@ def s_parses():
     a = run([PY, os.path.join("tools", "parses.py"), "--check"])
     b = run([PY, os.path.join("tools", "parses.py"), "--selftest"])
     ok = a["rc"] == 0 and b["rc"] == 0
-    note = "parses: tree clean, 11 self-checks (base64, truncation, non-UTF-8, undeclared prose, tombstones)"
+    note = "parses: tree clean, 17 self-checks (base64 in .py/.json/.md, truncation, non-UTF-8, jsonl per line, undeclared prose, tombstones)"
     if not ok:
         note = (a["out"] or a["err"]).strip()[-160:] or (b["out"] or b["err"]).strip()[-160:]
     return ok, note, {"tree": a["rc"], "selftest": b["rc"]}

@@ -265,8 +265,8 @@
   {
    "path": "tools/parses.py",
    "category": "gate",
-   "what": "Every Python file must compile, or say on its first line that it is a retired script kept as prose.",
-   "why_out_of_scope": "it gates the tree rather than asserting something about the system; the claim it supports -- that nothing here is a file which is byte-exact and still unrunnable -- belongs to the acceptance station, not to a requirement row"
+   "what": "Every file must be readable as the kind its extension claims: .py compiles or declares itself a tombstone, .json loads, .jsonl line by line, text files decode and are not one base64 line.",
+   "why_out_of_scope": "it gates the tree rather than asserting something about the system; the claim it supports -- that nothing here is byte-exact and still unreadable -- belongs to the acceptance station, not to a requirement row"
   },
   {
    "path": "twin_check.py",
