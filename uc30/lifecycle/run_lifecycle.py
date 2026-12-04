@@ -134,8 +134,10 @@ def render(stages_doc, verdicts):
         " named approver, so it passed. Blank owner is now `L12`, owner-absent. Because the same"
         " shape had now appeared three times, it is no longer hunted one at a time: `--guards` reads"
         " the judge's source, finds every comparison between two values read out of a record, and"
-        " refuses any that has no stated reason next to it. There are three such comparisons; each"
-        " has one, and the list cannot grow in silence.",
+        " refuses any that has no stated reason next to it. There are twelve, in two shapes: three"
+        " compare two record values with each other, and nine compare one record value with a named"
+        " literal, where a blank lands in whichever branch it lands in. Each has a reason; the list"
+        " cannot grow in silence.",
         "",
         "One number to discount every `pass` by: `--nested` changes values inside list and object"
         " fields, one sub-field at a time, and 298 of 4,872 such changes still come back pass -- a"
@@ -375,6 +377,8 @@ def render(stages_doc, verdicts):
         "（owner-absent）。同一个形状已经出现三次，所以不再一个一个抓：`--guards` 直接读判器源码，"
         "找出所有“两个都来自记录的值相比”的地方，凡是没有在旁边写明理由的一律拒。现在共三处，"
         "每处都有理由，这个清单不可能悄悄变长。",
+        "现在它一共十二处，两种形状：三处是两个记录值互比，九处是一个记录值与具名字面量相比——"
+        "空值落在哪个分支就落在哪个分支。每一处都有理由。",
         "",
         "还有一个该用来折算每个 `pass` 的数字：`--nested` 逐个改动列表与对象字段内部的值，"
         "4,872 次里有 298 次仍然判 pass——流转链点名了一个哪条链里都没有的供应商、证据引用是四十个 x、"
@@ -856,6 +860,19 @@ GUARD_REASONS = {
         "L08 and L12 refuse a blank on either side before this line runs",
     'str(opened.get("intended_use") or "") != str(record.get("intended_use") or "")':
         "the F11 blank test sits immediately above it",
+    # Compared with a literal. A blank never equals a named literal, so the question is only which
+    # branch the blank takes -- and every one of these takes the refusing branch.
+    'text[4] != "-"': "inside the date parser, on a string whose length was already checked",
+    'text[7] != "-"': "same line, same reason: the shape of an ISO date, not a record value",
+    'record.get("tier") == 2': "S01 refuses a tier that is not one of the known tiers first",
+    'record.get("tier") == 3': "same guard: an unknown or blank tier never gets this far",
+    'record.get("status") == "closed"': "a blank status means the closure does not claim to be"
+                                        " closed, so F08 is not owed a date",
+    'opened.get("kind", "stage") != "stage"': "blank takes the F10 branch, not the pass branch",
+    'opened.get("stage") != "vigilance"': "blank takes the F10 branch, not the pass branch",
+    'parent.get("kind") != "closure"': "blank takes the R02 branch, not the pass branch",
+    'x.get("kind") == "supplier"': "blank is judged as a stage, which then fails L01; it does not"
+                                   " skip judging",
 }
 
 
@@ -891,7 +908,12 @@ def guards(path=None):
             if not any(isinstance(o, (_ast.Eq, _ast.NotEq)) for o in node.ops):
                 continue
             ops = [node.left] + node.comparators
-            if sum(1 for o in ops if reads(o)) >= 2:
+            read = sum(1 for o in ops if reads(o))
+            literal = sum(1 for o in ops if isinstance(o, _ast.Constant))
+            # Two shapes decide by absence: two record values compared with each other, and one
+            # record value compared with a literal. The first can read as "equal"; the second reads
+            # as "different" and takes whichever branch the blank lands in.
+            if read >= 2 or (read == 1 and literal >= 1):
                 seg = " ".join((_ast.get_source_segment(src, node) or "").split())
                 found.add(seg)
     open_ones = sorted(found - set(GUARD_REASONS))

@@ -167,7 +167,7 @@ def s_lifecycle_fields():
     gtxt = g["out"].strip()
     if g["rc"] != 0 or "open=0" not in gtxt:
         bad.append("an unguarded record-to-record comparison appeared: %s" % gtxt[:160])
-    if "comparisons=3" not in gtxt:
+    if "comparisons=12" not in gtxt:
         bad.append("the set of record-to-record comparisons changed shape: %s" % gtxt[:160])
     judge_text = open(os.path.join(HERE, "uc30", "lifecycle", "judge.py"), encoding="utf-8").read()
     loose = os.path.join(HERE, "uc30", "lifecycle", "_guards_probe.py")
