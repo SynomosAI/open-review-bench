@@ -406,6 +406,97 @@ def render(stages_doc, verdicts):
         "\n".join(zh) + "\n")
 
 
+def metamorphic():
+    """Three changes that must not change the verdict, and two that must.
+
+    A shift of every closure date by the same number of days keeps the gaps and the
+    order, so the verdict must hold. A consistent rename of the intended use across
+    the whole set keeps every equality intact, so the verdicts must hold. A report
+    moved to exactly the window is still on time, and one day past it is late.
+    """
+    import datetime
+    stages_doc = judge.load_stages(STAGES)
+    records = json.load(open(RECORDS, encoding="utf-8"))["records"]
+    base = {v["id"]: (v["verdict"], v["code"])
+            for v in judge.judge_all({"records": records}, stages_doc)}
+    windows = stages_doc.get("report", {}).get("windows") or {}
+
+    def judge_one(r):
+        others = [x for x in records if x["id"] != r["id"]]
+        got = judge.judge_all({"records": [r] + others}, stages_doc)
+        return (got[0]["verdict"], got[0]["code"])
+
+    def shift(text, days):
+        d = datetime.date.fromisoformat(text) + datetime.timedelta(days=days)
+        return d.isoformat()
+
+    held, violated = 0, []
+    for r in records:
+        kind = r.get("kind", "stage")
+        if kind == "closure" and base[r["id"]][0] == "pass":
+            m = dict(r)
+            m["steps"] = {k: dict(v) for k, v in r["steps"].items()}
+            for k in m["steps"]:
+                m["steps"][k]["at"] = shift(m["steps"][k]["at"], 30)
+            m["closed_at"] = shift(r["closed_at"], 30)
+            got = judge_one(m)
+            if got == base[r["id"]]:
+                held += 1
+            else:
+                violated.append("%s: dates shifted 30 days" % r["id"])
+        if kind == "report" and base[r["id"]][0] == "pass" and r.get("seriousness") in windows:
+            window = int(windows[r["seriousness"]])
+            m = dict(r)
+            m["report_at"] = shift(r["aware_at"], window)
+            got = judge_one(m)
+            if got == ("pass", None):
+                held += 1
+            else:
+                violated.append("%s: report on the last day of the window judged %s" % (r["id"], got))
+            m2 = dict(r)
+            m2["report_at"] = shift(r["aware_at"], window + 1)
+            got2 = judge_one(m2)
+            if got2 == ("fail", "R03"):
+                held += 1
+            else:
+                violated.append("%s: report one day past the window judged %s" % (r["id"], got2))
+
+    renamed = [dict(r) for r in records]
+    keys = ("intended_use",)
+    for r in renamed:
+        for k in keys:
+            if isinstance(r.get(k), str):
+                r[k] = r[k].upper()
+        if isinstance(r.get("steps"), dict):
+            pass
+    after = {v["id"]: (v["verdict"], v["code"])
+             for v in judge.judge_all({"records": renamed}, stages_doc)}
+    for rid, val in base.items():
+        if after.get(rid) == val:
+            held += 1
+        else:
+            violated.append("%s: consistent rename of intended use changed %s to %s"
+                            % (rid, val, after.get(rid)))
+
+    control = [r for r in records
+               if r.get("kind") == "closure" and base[r["id"]][0] == "pass"]
+    if control:
+        c = dict(control[0])
+        c["steps"] = {k: dict(v) for k, v in control[0]["steps"].items()}
+        c["steps"]["effectiveness"]["at"] = c["steps"]["containment"]["at"]
+        c["closed_at"] = c["steps"]["containment"]["at"]
+        if judge_one(c) == ("fail", "F06"):
+            held += 1
+        else:
+            violated.append("control: %s with effectiveness dated at containment was not called out of order"
+                            % control[0]["id"])
+
+    print("metamorphic v1 cases=%d held=%d violated=%d violated_ids=%s"
+          % (held + len(violated), held, len(violated),
+             ",".join(violated) if violated else "none"))
+    return 0 if not violated else 1
+
+
 def mutation():
     """Blank one field at a time and see whether the verdict moves.
 
@@ -506,6 +597,8 @@ def main(argv):
         return reverse()
     if "--vacuity" in argv:
         return vacuity()
+    if "--metamorphic" in argv:
+        return metamorphic()
 
     path = RECORDS
     if "--records" in argv:

@@ -105,6 +105,19 @@ def s_lifecycle_fields():
     if diff_pass == 0 or diff_fail == 0:
         bad.append("the judge agrees with a constant judge in one direction, so the fixtures "
                    "cannot tell the difference")
+    mf = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py"), "--metamorphic"])
+    mftxt = mf["out"].strip()
+    if mf["rc"] != 0 or "metamorphic v1" not in mftxt:
+        bad.append("metamorphic relations did not run")
+    elif "violated=0" not in mftxt:
+        bad.append("a change that must not move a verdict moved one: %s" % mftxt[:100])
+    held = 0
+    for part in mftxt.split():
+        if part.startswith("held="):
+            held = int(part.split("=", 1)[1])
+    if held == 0:
+        bad.append("metamorphic relations held on nothing, so the run proves nothing")
+
     dup = os.path.join(HERE, "uc30", "lifecycle", "_dup_probe.json")
     try:
         source = json.load(open(os.path.join(HERE, "uc30", "lifecycle", "records.json"),
