@@ -551,6 +551,10 @@ def problems(doc=None):
     except OSError:
         page_text = ""
     if page_text:
+        for line in not_mentioning_block(doc):
+            if line not in page_text:
+                out.append("the English page names a row whose quotation misses its gap but does not "
+                           "show what that sentence says: %s" % line[:80])
         line = not_mentioning_line(doc)
         if line not in page_text:
             out.append("the English page does not name the rows whose quotation misses its gap, so "
@@ -575,6 +579,10 @@ def problems(doc=None):
         out.append("the Chinese page carries no machine-checked quote table, so its quotes are "
                    "unaccounted for")
     else:
+        for line in not_mentioning_block_zh(doc):
+            if line not in zh:
+                out.append("the Chinese page names a row whose quotation misses its gap but does not "
+                           "show what that sentence says")
         if not_mentioning_line_zh(doc) not in zh:
             out.append("the Chinese page does not name the rows whose quotation misses its gap, so "
                        "its count above is not inspectable")
@@ -1103,6 +1111,46 @@ def not_mentioning_line(doc):
             % (len(misses), ", ".join("%s (%s)" % m for m in misses)))
 
 
+NOT_MENTIONING_CUT = 120
+
+
+def _misses(doc):
+    return sorted((r for r in doc["rows"] if not quote_mentions_gap(r)), key=lambda r: r["id"])
+
+
+def _short_quote(row):
+    text = squash(row.get("quote") or "")
+    if not text:
+        return "(no sentence recorded for this row)"
+    text = text.replace(chr(124), chr(92)+chr(124))
+    if len(text) <= NOT_MENTIONING_CUT:
+        return text
+    return text[:NOT_MENTIONING_CUT].rstrip() + "\u2026"
+
+
+def not_mentioning_block(doc):
+    """Show what those quotations actually say, so the reader need not open the link to judge."""
+    rows = _misses(doc)
+    if not rows:
+        return []
+    out = ["| row | gap it is used for | what the quoted sentence actually says |",
+           "| --- | --- | --- |"]
+    for r in rows:
+        out.append("| %s | %s | %s |" % (r["id"], r.get("unsupported_aspect") or "?", _short_quote(r)))
+    return out
+
+
+def not_mentioning_block_zh(doc):
+    rows = _misses(doc)
+    if not rows:
+        return []
+    out = ["| \u884c | \u5b83\u88ab\u7528\u6765\u652f\u6491\u7684\u7f3a\u53e3 | \u6240\u5f15\u53e5\u5b50\u5b9e\u9645\u8bf4\u4e86\u4ec0\u4e48 |",
+           "| --- | --- | --- |"]
+    for r in rows:
+        out.append("| %s | %s | %s |" % (r["id"], r.get("unsupported_aspect") or "?", _short_quote(r)))
+    return out
+
+
 def not_mentioning_line_zh(doc):
     misses = sorted((r["id"], r.get("unsupported_aspect") or "?") for r in doc["rows"]
                     if not quote_mentions_gap(r))
@@ -1343,6 +1391,8 @@ def zh_block(doc=None):
     out.append("")
     out.append(not_mentioning_line_zh(doc))
     out.append("")
+    out.extend(not_mentioning_block_zh(doc))
+    out.append("")
     for r in doc["rows"]:
         d = r.get("quote_alternative_defect") or {}
         out.append("| %s | %s | %s | %d | …%s | “%s” | “%s” | %s%s | %s | %s | %s | “%s” | %s |" % (
@@ -1435,6 +1485,8 @@ def render(doc=None):
     out.extend(summary_lines(doc))
     out.append("")
     out.append(not_mentioning_line(doc))
+    out.append("")
+    out.extend(not_mentioning_block(doc))
     out.append("")
     for layer in LAYERS:
         rows = [r for r in doc["rows"] if r["layer"] == layer]
@@ -1749,6 +1801,14 @@ def selftest():
         not_mentioning_line(named) or "")
     c["the_named_rows_match_the_count"] = (
         str(sum(1 for r in doc["rows"] if not quote_mentions_gap(r))) in not_mentioning_line(doc))
+    shown = [r for r in _misses(doc)]
+    c["every_displayed_sentence_is_the_rows_own"] = bool(shown) and all(
+        squash(_short_quote(r)).rstrip("\u2026") in squash(r.get("quote") or "") for r in shown)
+    edited = json.loads(json.dumps(doc))
+    target = [r for r in edited["rows"] if not quote_mentions_gap(r)][0]
+    target["quote"] = "a sentence that has been replaced entirely"
+    c["a_changed_quote_changes_what_the_block_shows"] = (
+        any("a sentence that has been replaced entirely" in ln for ln in not_mentioning_block(edited)))
     c["the_two_summaries_count_the_same_numbers"] = (
         [ln.split("|")[1].strip() for ln in zh_sum[2:]] ==
         [ln.split("|")[1].strip() for ln in en_sum[2:]])
