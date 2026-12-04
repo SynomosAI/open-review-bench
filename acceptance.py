@@ -182,10 +182,30 @@ def s_lifecycle_fields():
     except _judge.MalformedRecord as exc:
         bad.append("the shipped fixtures are refused as malformed: %s" % exc)
 
+    # A stage's evidence date used to be tested for emptiness only: "not-a-date" is a string, and
+    # the stage came back pass. A day no calendar produces must judge the same as no day at all.
+    import copy
+    base = next((r for r in space_doc["records"] if r.get("id") == "L1-design"), None)
+    if base is None:
+        bad.append("the stage fixture L1-design is gone; the date rule has nothing to test")
+    else:
+        for junk in ("not-a-date", "2026-02-31", "2026-13-01"):
+            probe = copy.deepcopy(base)
+            probe["evidence"][0]["at"] = junk
+            probe["id"] = "probe-date"
+            verdict, code = _judge.judge_stage(probe, stages_doc)
+            if (verdict, code) != ("cannot-determine", "L06"):
+                bad.append("a stage whose evidence is dated %r judged %s/%s, not L06"
+                           % (junk, verdict, code))
+        probe = copy.deepcopy(base)
+        probe["evidence"][0]["at"] = "2026-09-01"
+        probe["id"] = "probe-date-ok"
+        if _judge.judge_stage(probe, stages_doc)[0] != "pass":
+            bad.append("a stage with a real date no longer passes")
+
     # The three day counts the report judge applies are the three sentences it quotes. Nothing
     # compared the two, so a window could be widened to 14 while the quotation still said 15, and
     # every receipt would read pass. Both directions are checked, and both mutations must be caught.
-    import copy
     if _judge.check_windows(stages_doc):
         bad.append("the report windows already disagree with the sentences quoted for them")
     wide = copy.deepcopy(stages_doc)

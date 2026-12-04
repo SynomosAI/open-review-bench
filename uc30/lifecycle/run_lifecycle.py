@@ -113,6 +113,13 @@ def render(stages_doc, verdicts):
         % (len(checks), len(verdicts), counts["pass"], counts["fail"], counts["cannot-determine"]),
         "cannot-determine. The reason codes are %d, all of them reachable by a fixture." % len(judge.CODES),
         "",
+        "One hole closed this round: a stage's evidence date used to be checked for emptiness only,"
+        " so `\"at\": \"not-a-date\"` was a string and passed. A day no calendar can produce is now"
+        " the same defect as no day at all -- `L06`, undated evidence -- and `\"2026-02-31\"` is"
+        " refused for the same reason. Blank stays allowed there: three fixtures say \"undated\" by"
+        " leaving the field empty and are refused at the point of use, which is a judgement about"
+        " the record, not about the spelling of a date.",
+        "",
         "## What the class adds",
         "",
         "A class adds evidence, it does not add stages: whatever the stage asks for, the class asks for",
@@ -322,6 +329,11 @@ def render(stages_doc, verdicts):
         "每个阶段一条义务与若干证据；供应商分三级、%d 项检查。%d 条夹具判出 %d 通过、%d 不通过、"
         % (len(checks), len(verdicts), counts["pass"], counts["fail"]),
         "%d 判不了。理由码 %d 个，每一个都有夹具能触到。" % (counts["cannot-determine"], len(judge.CODES)),
+        "",
+        "本轮补掉一处漏洞：阶段证据的日期以前只查空不空，`\"at\": \"not-a-date\"` 是个字符串，"
+        "于是判 pass。日历产不出的日子现在与没有日子同罪——`L06` 证据无日期——`\"2026-02-31\"` "
+        "同理被拒。空值在这里仍然允许：有三条夹具就是靠留空表示“没日期”，在使用点上被判、"
+        "那是对记录的判断，不是对日期写法的判断。",
         "",
         "## 它要记录持有什么",
         "",

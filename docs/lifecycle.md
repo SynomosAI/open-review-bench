@@ -5,6 +5,8 @@ before the numbers: 13 stages are named, each with an obligation and evidence ki
 and three supplier tiers with 10 checks. 105 fixtures judge to 32 pass, 28 fail and 45
 cannot-determine. The reason codes are 41, all of them reachable by a fixture.
 
+One hole closed this round: a stage's evidence date used to be checked for emptiness only, so `"at": "not-a-date"` was a string and passed. A day no calendar can produce is now the same defect as no day at all -- `L06`, undated evidence -- and `"2026-02-31"` is refused for the same reason. Blank stays allowed there: three fixtures say "undated" by leaving the field empty and are refused at the point of use, which is a judgement about the record, not about the spelling of a date.
+
 ## What the class adds
 
 A class adds evidence, it does not add stages: whatever the stage asks for, the class asks for

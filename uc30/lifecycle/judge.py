@@ -148,6 +148,11 @@ def judge_stage(record, stages_doc):
     for e in evidence:
         if not isinstance(e, dict) or _blank(e.get("ref")) or _blank(e.get("at")):
             return "cannot-determine", "L06"
+        # "not-a-date" is a string, so the blank test above let it through: a stage whose evidence
+        # was produced "yesterday" came back pass. A day the calendar cannot produce is the same
+        # defect as no day at all -- undated evidence -- so it keeps the same code.
+        if _date_problem("evidence", e.get("at")):
+            return "cannot-determine", "L06"
     extra = stages_doc["classes"].get(device_class) or []
     if [k for k in extra if k not in kinds]:
         return "cannot-determine", "L10"
@@ -387,6 +392,21 @@ def _value_problem(path, value, allowed):
         return "%s is a %s, not %s" % (path, type(value).__name__,
                                        " or ".join(t.__name__ for t in allowed))
     return None
+
+
+def _date_problem(path, value):
+    """A field that names a day has to hold a day.
+
+    `SHAPES` says these fields are strings, and a string is what "not-a-date" is: it was accepted,
+    and a stage whose evidence was produced "yesterday" came back pass. Blank stays allowed here --
+    three fixtures say "undated" by leaving the field empty and are refused at the use point with
+    their own code, which is a judgement; an impossible date is not a judgement, it is a typo.
+    """
+    if not isinstance(value, str) or _blank(value):
+        return None
+    if _calendar_date(value):
+        return None
+    return "%s is %r, which no calendar produces (YYYY-MM-DD)" % (path, value)
 
 
 def _nested_problems(path, value, spec):
