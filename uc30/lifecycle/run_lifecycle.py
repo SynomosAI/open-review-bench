@@ -232,7 +232,10 @@ def render(stages_doc, verdicts):
         " the count would let two different files of 105 records pass for one another. The four"
         " diagnostic receipts (`mutation`, `reverse`, `vacuity`, `metamorphic`) carry it too: a"
         " count of blanks without the set it was counted on is a sentence about nothing in"
-        " particular.",
+        " particular. All five take `--records <path>`: until this round the four read the shipped"
+        " fixtures before the flag was parsed, so the flag was silently ignored on exactly the runs"
+        " whose numbers nobody could check. A diagnostic also refuses `--completeness`, because a"
+        " diagnostic is not a verdict on a set.",
         "",
         "`set_completeness` is about the record set, not about any one record, and it is SPDX 3's"
         " vocabulary rather than mine: a set of records is complete, known to be incomplete, or not"
@@ -398,7 +401,9 @@ def render(stages_doc, verdicts):
         "`records_sha256` 是记录文件**按字节**（解析之前）的前 16 位十六进制：对集合的主张，是对**那个文件**"
         "的主张；回执只写条数的话，两个都是 105 条的不同文件就能互相顶替。四个诊断回执"
         "（`mutation`、`reverse`、`vacuity`、`metamorphic`）也带着它：一个空位数，若不说清楚是在哪一批"
-        "记录上数出来的，就是一句没有对象的话。",
+        "记录上数出来的，就是一句没有对象的话。五个模式都接受 `--records <路径>`——本轮之前四个诊断在"
+        "解析该参数之前就去读随仓夹具了，于是在“数字最没法核对”的那些运行里，这个参数被静默忽略。"
+        "诊断模式还拒收 `--completeness`，因为诊断不是对某个集合的判决。",
         "",
         "`set_completeness` 说的是**记录集**，不是某一条记录，词也不是我造的：SPDX 3 里一个集合要么完整、"
         "要么已知不完整、要么两种都不主张。本次取第三种。`--completeness complete`（或 `incomplete`）"
@@ -446,7 +451,7 @@ def render(stages_doc, verdicts):
         "\n".join(zh) + "\n")
 
 
-def metamorphic():
+def metamorphic(path=RECORDS):
     """Three changes that must not change the verdict, and two that must.
 
     A shift of every closure date by the same number of days keeps the gaps and the
@@ -456,7 +461,7 @@ def metamorphic():
     """
     import datetime
     stages_doc = judge.load_stages(STAGES)
-    records = json.load(open(RECORDS, encoding="utf-8"))["records"]
+    records = json.load(open(path, encoding="utf-8"))["records"]
     base = {v["id"]: (v["verdict"], v["code"])
             for v in judge.judge_all({"records": records}, stages_doc)}
     windows = stages_doc.get("report", {}).get("windows") or {}
@@ -575,7 +580,7 @@ def metamorphic():
             held += 1
 
     print("metamorphic v1 records_sha256=%s cases=%d held=%d violated=%d violated_ids=%s"
-          % (records_fingerprint(), held + len(violated), held, len(violated),
+          % (records_fingerprint(path), held + len(violated), held, len(violated),
              ",".join(violated) if violated else "none"))
     return 0 if not violated else 1
 
@@ -605,7 +610,7 @@ def _blank_of(val):
 SKIP = object()
 
 
-def mutation():
+def mutation(path=RECORDS):
     """Blank one field at a time and see whether the verdict moves.
 
     A key that can be emptied on every record carrying it, without a single verdict moving,
@@ -613,7 +618,7 @@ def mutation():
     context -- but it has to be counted, not assumed.
     """
     stages_doc = judge.load_stages(STAGES)
-    records = json.load(open(RECORDS, encoding="utf-8"))["records"]
+    records = json.load(open(path, encoding="utf-8"))["records"]
     base = {v["id"]: (v["verdict"], v["code"]) for v in judge.judge_all({"records": records}, stages_doc)}
     blanks = 0
     moved = {}
@@ -636,12 +641,12 @@ def mutation():
                 moved[k] = moved.get(k, 0) + 1
     silent = [k for k in carried if moved.get(k, 0) == 0]
     print("mutation v1 records_sha256=%s blanks=%d moved=%d silent=%d silent_keys=%s"
-          % (records_fingerprint(), blanks, sum(moved.values()), len(silent),
+          % (records_fingerprint(path), blanks, sum(moved.values()), len(silent),
              ",".join(sorted(silent)) or "none"))
     return 0
 
 
-def reverse():
+def reverse(path=RECORDS):
     """Fill every blank field with a placeholder and see whether cannot-determine survives.
 
     A record that leaves cannot-determine once its blanks are filled was undetermined for
@@ -650,7 +655,7 @@ def reverse():
     Both are legitimate; the count separates them.
     """
     stages_doc = judge.load_stages(STAGES)
-    records = json.load(open(RECORDS, encoding="utf-8"))["records"]
+    records = json.load(open(path, encoding="utf-8"))["records"]
     base = {v["id"]: (v["verdict"], v["code"]) for v in judge.judge_all({"records": records}, stages_doc)}
     undetermined = [r for r in records if base[r["id"]][0] == "cannot-determine"]
     filled = moved = 0
@@ -683,12 +688,12 @@ def reverse():
         else:
             stubborn.append(r["id"])
     print("reverse v1 records_sha256=%s undetermined=%d filled_blanks=%d moved=%d stayed=%d stayed_ids=%s"
-          % (records_fingerprint(), len(undetermined), filled, moved, len(stubborn),
+          % (records_fingerprint(path), len(undetermined), filled, moved, len(stubborn),
              ",".join(stubborn) or "none"))
     return 0
 
 
-def vacuity():
+def vacuity(path=RECORDS):
     """Compare the judge against two constant judges and count where it differs from each.
 
     A judge that always says pass and a judge that always says fail are the two ways a
@@ -697,7 +702,7 @@ def vacuity():
     tell the difference, not that the judge is right.
     """
     stages_doc = judge.load_stages(STAGES)
-    records = json.load(open(RECORDS, encoding="utf-8"))["records"]
+    records = json.load(open(path, encoding="utf-8"))["records"]
     verdicts = judge.judge_all({"records": records}, stages_doc)
     kinds = {}
     for v in verdicts:
@@ -712,23 +717,38 @@ def vacuity():
     parts = ",".join("%s=%d/%d" % (k, d["not_pass"], d["n"]) for k, d in sorted(kinds.items()))
     print("vacuity v1 records_sha256=%s records=%d differs_from_always_pass=%d"
           " differs_from_always_fail=%d by_kind=%s"
-          % (records_fingerprint(), total, differs_pass, differs_fail, parts))
+          % (records_fingerprint(path), total, differs_pass, differs_fail, parts))
     return 0
 
 
 def main(argv):
-    if "--mutation" in argv:
-        return mutation()
-    if "--reverse" in argv:
-        return reverse()
-    if "--vacuity" in argv:
-        return vacuity()
-    if "--metamorphic" in argv:
-        return metamorphic()
-
+    # The four diagnostics used to read RECORDS directly and dispatch before --records was parsed,
+    # so `--records other.json --mutation` silently diagnosed the shipped fixtures and said so in a
+    # line that looked like an answer about the file the caller named. The path is read once, here,
+    # and handed to whichever mode runs.
     path = RECORDS
     if "--records" in argv:
         path = argv[argv.index("--records") + 1]
+    if not os.path.exists(path):
+        print("# no records file at %s" % path, file=sys.stderr)
+        return 2
+
+    # A diagnostic is not a verdict on a set, so there is nothing for a completeness claim to be
+    # about; accepting one here would let a reader think the fixtures had been certified whole.
+    for mode in ("--mutation", "--reverse", "--vacuity", "--metamorphic"):
+        if mode in argv and "--completeness" in argv:
+            print("# %s prints a diagnostic, not a verdict on a set; --completeness belongs to the "
+                  "judging receipt" % mode, file=sys.stderr)
+            return 2
+
+    if "--mutation" in argv:
+        return mutation(path)
+    if "--reverse" in argv:
+        return reverse(path)
+    if "--vacuity" in argv:
+        return vacuity(path)
+    if "--metamorphic" in argv:
+        return metamorphic(path)
 
     # SPDX 3 gives a relationship set three states: complete, known to be incomplete, or no
     # assertion either way. This receipt is the same kind of statement about the records it judged,

@@ -153,6 +153,24 @@ def s_lifecycle_fields():
                 alt_sha = part.split("=", 1)[1]
         if not alt_sha or alt_sha == want or "records=105" not in alt_run["out"]:
             bad.append("a different set of the same size was not told apart from the fixture set")
+        # --records must reach the four diagnostics; it used to be parsed after they had already
+        # read the shipped fixtures, so the flag was silently ignored on exactly the runs that
+        # print counts nobody can check against anything.
+        with open(alt, "rb") as fh:
+            alt_hash = hashlib.sha256(fh.read()).hexdigest()[:16]
+        alt_vac = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py"),
+                       "--records", alt, "--vacuity"])
+        if "records_sha256=" + alt_hash not in alt_vac["out"]:
+            bad.append("--records was ignored by a diagnostic, which then reported the fixtures")
+        gone = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py"),
+                    "--records", alt + ".absent", "--vacuity"])
+        if gone["rc"] != 2 or "no records file" not in gone["err"]:
+            bad.append("a missing records file was diagnosed instead of refused")
+        claimed = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py"),
+                       "--mutation", "--completeness", "complete",
+                       "--basis", "x" * 60])
+        if claimed["rc"] != 2 or "belongs to the judging receipt" not in claimed["err"]:
+            bad.append("a diagnostic accepted a completeness claim")
     finally:
         if os.path.exists(alt):
             os.remove(alt)
