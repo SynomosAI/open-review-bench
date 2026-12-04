@@ -24,6 +24,8 @@ Two families are closed and the page no longer carries their numbers: `ref` (150
 
 `--kinds` is the diagnostic that made this the next step rather than a guess: it blanks one item's kind at a time and splits the result into guarded (a rule refuses the record), shadowed (another item still carries a required kind, so nothing depended on this one) and unguarded (a record passes with the requirement unmet -- the shape of the old defect). That third class came out zero before this round's rule and is asserted zero after it, so the claim is a reading rather than a hope.
 
+Those labels are not free text. `uc30/SCOPE.md` carries a marker for every exclusion and for every pass that is the design, and `python uc30/lifecycle/scope_check.py --check` holds the two lists together in both directions: a label a receipt prints must exist in the statement, a marker declared with a claim must be printed by something, and a marker left unmeasured must say why in the same line. A label with nothing behind it and a statement with nothing citing it are the same drift seen from two sides, so one check refuses both.
+
 ## What the class adds
 
 A class adds evidence, it does not add stages: whatever the stage asks for, the class asks for

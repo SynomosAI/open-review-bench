@@ -158,6 +158,39 @@ def s_lifecycle_fields():
             bad.append("the by-name silence is no longer declared against SCOPE.md E6; either the"
                        " rule changed or the exclusion is stale")
 
+    # The scope statement and the receipts must agree in both directions: a marker cited by a reading
+    # that the statement does not carry, and a marker declared with nothing citing it, are the same
+    # drift seen from two sides. The check is failable on purpose, and both failures are exercised.
+    sc = run([PY, os.path.join("uc30", "lifecycle", "scope_check.py"), "--check"])
+    if sc["rc"] != 0 or "result=PASS" not in sc["out"]:
+        bad.append("the scope markers and the receipts disagree: %s" % sc["err"].strip()[:200])
+    scope_path = os.path.join(HERE, "uc30", "SCOPE.md")
+    with open(scope_path, encoding="utf-8") as fh:
+        scope_text = fh.read()
+    bare = []
+    for line in scope_text.splitlines():
+        if "[E1] claim=-" in line:
+            bare.append("- **Other device classes.** `[E1] claim=-` ok")
+        else:
+            bare.append(line)
+    variants = {
+        "marker dropped from the statement": scope_text.replace("[E6] claim=by", ""),
+        "claim naming nothing": scope_text.replace("[D1] claim=supplier", "[D1] claim=nowhere"),
+        "unmeasured marker with no reason": "\n".join(bare) + "\n",
+    }
+    for label, text in variants.items():
+        probe = os.path.join(HERE, "uc30", "_scope_probe.md")
+        try:
+            with open(probe, "w", encoding="utf-8") as fh:
+                fh.write(text)
+            res = run([PY, os.path.join("uc30", "lifecycle", "scope_check.py"),
+                       "--check", "--scope", probe])
+            if res["rc"] == 0:
+                bad.append("the scope check accepted a statement with %s" % label)
+        finally:
+            if os.path.exists(probe):
+                os.remove(probe)
+
     # The kind split: blanking one item's kind, done item by item, must never leave a record that
     # still passes while nothing else covers the requirement. That is the shape the old judge had.
     kd = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py"), "--kinds"])

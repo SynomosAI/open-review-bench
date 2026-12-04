@@ -196,6 +196,13 @@ def render(stages_doc, verdicts):
         " third class came out zero before this round's rule and is asserted zero after it, so the"
         " claim is a reading rather than a hope.",
         "",
+        "Those labels are not free text. `uc30/SCOPE.md` carries a marker for every exclusion and for"
+        " every pass that is the design, and `python uc30/lifecycle/scope_check.py --check` holds the"
+        " two lists together in both directions: a label a receipt prints must exist in the statement,"
+        " a marker declared with a claim must be printed by something, and a marker left unmeasured"
+        " must say why in the same line. A label with nothing behind it and a statement with nothing"
+        " citing it are the same drift seen from two sides, so one check refuses both.",
+        "",
         "## What the class adds",
         "",
         "A class adds evidence, it does not add stages: whatever the stage asks for, the class asks for",
@@ -466,6 +473,11 @@ def render(stages_doc, verdicts):
         "guarded（有规则拒收这份记录）、shadowed（另有证据仍带着某必需种类，这条并无依赖）、"
         "unguarded（记录仍然 pass 而要求没被满足，也就是旧缺陷的形状）。第三类在本轮规则之前是 0，"
         "之后被断言仍为 0：所以这句话是读数，不是指望。",
+        "",
+        "这些标签不是随手写的字。`uc30/SCOPE.md` 里每一条排除、每一条“设计内”的 pass 都带一个标记，"
+        "`python uc30/lifecycle/scope_check.py --check` 把两张表双向对到一起：回执打印的标签必须在声明里存在，"
+        "声明里带 claim 的标记必须真被某次运行打印，没被测量的标记必须在同一行给出理由。"
+        "“有标签没出处”和“有声明没人引用”是同一处漂移的两个方向，所以一个检查同时拒两种。",
         "",
         "## 它要记录持有什么",
         "",
@@ -813,6 +825,11 @@ NESTED_OPEN = frozenset({"ref", "kind"})
 # and reported under `declared=` rather than `open=`, so that every unit of the discount has a
 # written source. `--nested` prints the marker; `acceptance.py` checks it is really in SCOPE.md.
 NESTED_DECLARED = {"by": "E6"}
+
+# The design-internal keys, named here so that `scope_check.py` can compare them against the scope
+# statement without running the diagnostic: a key printed as `by_design` is a pass this repository
+# means to make, not a hole it failed to close.
+NESTED_BY_DESIGN = frozenset({"supplier"})
 
 
 def nested(path=RECORDS):

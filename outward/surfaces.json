@@ -343,7 +343,7 @@
   }
  },
  "commands": {
-  "count": 66,
+  "count": 67,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -600,6 +600,10 @@
     "docs/lifecycle.zh-CN.md"
    ],
    "uc30/lifecycle/run_lifecycle.py --json": [
+    "docs/lifecycle.md",
+    "docs/lifecycle.zh-CN.md"
+   ],
+   "uc30/lifecycle/scope_check.py --check": [
     "docs/lifecycle.md",
     "docs/lifecycle.zh-CN.md"
    ],
