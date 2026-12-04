@@ -37,6 +37,7 @@ CODES = {
     "S08": ("chain-absent", "a tier-3 supplier names nothing about the tiers above it"),
     "S09": ("chain-unresolved", "a chain link names a supplier this record set does not contain, or itself"),
     "S10": ("controls-unverified", "an outsourced process at tier 3 carries no reference to how the tier below was controlled"),
+    "S23": ("ref-malformed", "a reference in this supplier record is not shaped like a reference this set uses"),
     "S22": ("validity-not-a-date", "a qualification or audit validity string a calendar cannot produce"),
     "F01": ("capa-absent", "a closure that names no corrective-action record"),
     "F02": ("containment-absent", "no containment step with a date"),
@@ -52,6 +53,7 @@ CODES = {
                                       " to be about the same intended use: one names none, or they differ"),
     "F12": ("date-not-a-date", "a step or the closure carries a string a calendar cannot produce"),
     "F13": ("step-unattributed", "a step names nobody who performed it, so who acted cannot be read"),
+    "F14": ("step-ref-malformed", "a step's reference is not shaped like a reference this set uses"),
     "R01": ("report-closure-absent", "a report that names no closure it belongs to"),
     "R02": ("report-closure-unresolved", "the named closure is not in this set"),
     "R03": ("report-late", "the report is dated beyond the window the rule allows"),
@@ -67,7 +69,7 @@ STAGE_VERDICTS = ("pass", "fail", "cannot-determine")
 # against. What can still be required is that it be shaped like the references this set uses:
 # a namespace, a slash, and a term. "forty x's" is not a weaker reference than `doc/xyz`, it is not
 # a reference at all, and it used to be accepted because nobody looked past "not empty".
-REF_NAMESPACES = ("doc", "cert", "audit", "capa", "flow", "cn", "verify", "process")
+REF_NAMESPACES = ("doc", "cert", "audit", "capa", "flow", "cn", "verify", "process", "fd")
 
 
 def _ref_problem(value):
@@ -203,6 +205,12 @@ def judge_supplier(record, stages_doc, known_ids=None):
     if record.get("tier") not in tiers:
         return "cannot-determine", "S01"
     qual = record.get("qualification") or []
+    # Same question as the stage and closure judges now ask: a reference that is not shaped like one
+    # is a string standing where a reference goes. Qualification, audit, change notice, process
+    # record, flow-down and chain references were all accepted on "not empty" alone.
+    for q in qual:
+        if isinstance(q, dict) and not _blank(q.get("ref")) and _ref_problem(q.get("ref")):
+            return "cannot-determine", "S23"
     good = [q for q in qual if isinstance(q, dict) and not _blank(q.get("ref"))
             and not _blank(q.get("kind")) and not _blank(q.get("valid_to"))]
     if not good:
@@ -213,6 +221,8 @@ def judge_supplier(record, stages_doc, known_ids=None):
     audit = record.get("audit") or {}
     if not isinstance(audit, dict) or _blank(audit.get("ref")) or _blank(audit.get("valid_to")):
         return "cannot-determine", "S02"
+    if _ref_problem(audit["ref"]):
+        return "cannot-determine", "S23"
     if not _calendar_date(str(audit["valid_to"])):
         return "fail", "S22"
     if str(audit["valid_to"]) < as_of:
@@ -221,15 +231,21 @@ def judge_supplier(record, stages_doc, known_ids=None):
     notice = record.get("change_notice") or {}
     if critical and (not isinstance(notice, dict) or _blank(notice.get("ref"))):
         return "cannot-determine", "S04"
+    if isinstance(notice, dict) and not _blank(notice.get("ref")) and _ref_problem(notice["ref"]):
+        return "cannot-determine", "S23"
     if record.get("outsource_process"):
         proc = record.get("process_record") or {}
         if not isinstance(proc, dict) or _blank(proc.get("ref")):
             return "cannot-determine", "S06"
+        if _ref_problem(proc["ref"]):
+            return "cannot-determine", "S23"
     if record.get("tier") == 2 and not (record.get("flow_down") or []):
         return "cannot-determine", "S05"
     for entry in record.get("flow_down") or []:
         if not isinstance(entry, dict) or _blank(entry.get("supplier")) or _blank(entry.get("ref")):
             return "cannot-determine", "S07"
+        if _ref_problem(entry["ref"]):
+            return "cannot-determine", "S23"
     if record.get("tier") == 3:
         chain = record.get("chain") or []
         if not isinstance(chain, list) or not chain:
@@ -237,6 +253,8 @@ def judge_supplier(record, stages_doc, known_ids=None):
         for link in chain:
             if not isinstance(link, dict) or _blank(link.get("supplier")) or _blank(link.get("ref")):
                 return "cannot-determine", "S07"
+            if _ref_problem(link["ref"]):
+                return "cannot-determine", "S23"
             name = str(link["supplier"])
             if name == record.get("id") or name not in (known_ids or set()):
                 return "cannot-determine", "S09"
@@ -244,6 +262,8 @@ def judge_supplier(record, stages_doc, known_ids=None):
             ver = record.get("verification") or {}
             if not isinstance(ver, dict) or _blank(ver.get("ref")):
                 return "cannot-determine", "S10"
+            if _ref_problem(ver["ref"]):
+                return "cannot-determine", "S23"
     return "pass", None
 
 
@@ -275,6 +295,12 @@ def judge_closure(record, by_id=None):
     for name in STEP_ORDER:
         if _blank(steps[name].get("by")):
             return "cannot-determine", "F13"
+    # The stage judge asks of a reference what can be asked of one here: is it shaped like a
+    # reference. The same question was never asked of the four closure steps, so a step could point
+    # at forty x's and the flow still read pass.
+    for name in STEP_ORDER:
+        if _ref_problem(steps[name].get("ref")):
+            return "cannot-determine", "F14"
     dates = [str(steps[n]["at"]) for n in STEP_ORDER]
     for d in dates:
         if not _calendar_date(d):

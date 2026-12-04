@@ -134,6 +134,16 @@ def render(stages_doc, verdicts):
         " `process`), a slash, and a term. That is a weaker claim than resolution and it is stated as"
         " such: it says the string is shaped like a reference, not that the reference exists.",
         "",
+        "The same rule, applied where it had not been: the four closure steps and the supplier's"
+        " qualification, audit, change notice, process record, flow-down, chain and verification"
+        " references were all accepted on \"not empty\" alone. They are now `F14`, step-ref-malformed,"
+        " and `S23`, ref-malformed -- a new code rather than a reuse, because \"the step has no"
+        " reference\" and \"the step's reference is not a reference\" are different sentences. That"
+        " closes the reference family: 56 silent reference cases became 0, and the page says so"
+        " instead of leaving the number to drift. A report's closure reference is not in this family:"
+        " it names a record in this set and is resolved by `R02`, not by shape."
+        
+        "",
         "Before the discount, one hole closed this round: a closure step is a reference, a date and"
         " a party, and the party was optional. Blank the party who verified effectiveness and the"
         " self-verification check had nothing to compare, so a rule was defeated by saying less."
@@ -156,14 +166,14 @@ def render(stages_doc, verdicts):
         " cannot grow in silence.",
         "",
         "One number to discount every `pass` by: `--nested` changes values inside list and object"
-        " fields, one sub-field at a time, and 174 of 5,016 such changes still come back pass -- a"
+        " fields, one sub-field at a time, and 118 of 5,136 such changes still come back pass -- a"
         " flow-down naming a supplier in no chain, an evidence reference that is forty x's, a step"
         " performed by nobody. The judge types those sub-fields and then stops looking. The count is"
-        " printed by the tool so it cannot drift unremarked: 78 under `kind`, 56 under `ref`, 34"
+        " printed by the tool so it cannot drift unremarked: 78 under `kind`, 34"
         " under `by`, 6 under `supplier`. Those six are not a hole: a tier-2 flow-down may name a"
         " party this record set holds no record for, because you flow requirements down to parties"
         " you do not audit -- fixture `S7-tier2-flowdown` pins that as a pass. The upward `chain`"
-        " rule is the opposite on purpose, and says so. The other 168 are holes, and they are the"
+        " rule is the opposite on purpose, and says so. The other 112 are holes, and they are the"
         " 262 this page is telling you to discount.",
         "",
         "## What the class adds",
@@ -392,6 +402,13 @@ def render(stages_doc, verdicts):
         "`cert`、`audit`、`capa`、`flow`、`cn`、`verify`、`process`）、一个斜杠和一段词组成。这比“能解析”"
         "弱，而且就这样写明：它只保证长得像引用，不保证引用存在。",
         "",
+        "同一条规则，补到还没查的地方：闭环的四个步骤，以及供应商的资格、审核、变更通知、工序记录、"
+        "下传、上行链条、验证这些引用，过去都只被问“空不空”。现在分别判 `F14`（step-ref-malformed）"
+        "与 `S23`（ref-malformed）——新开码而不是复用，因为“这一步没有引用”和“这一步的引用不是引用”"
+        "是两句话。至此引用这一族关掉了：静默的引用用例从 56 个变成 0，页面就这么写，不留一个数让它自己漂。"
+        "报告的 `closure_ref` 不属这一族：它指向本记录集里的一条记录，由 `R02` 判能不能解析，不靠形态。"
+        
+        "",
         "它要记录持有什么之前，先说一处本轮补掉的：闭环的每一步是“引用、日期、执行人”三件，"
         "其中执行人以前可以不写。把核实效性那一步的执行人留空，自核校验就没有可比的对手，"
         "于是一条规则靠少说一句就被绕过去了。现在不写执行人的步骤判 `F13` step-unattributed——"
@@ -408,12 +425,12 @@ def render(stages_doc, verdicts):
         "空值落在哪个分支就落在哪个分支。每一处都有理由。",
         "",
         "还有一个该用来折算每个 `pass` 的数字：`--nested` 逐个改动列表与对象字段内部的值，"
-        "5,016 次里有 174 次仍然判 pass——流转链点名了一个哪条链里都没有的供应商、证据引用是四十个 x、"
+        "5,136 次里有 118 次仍然判 pass——流转链点名了一个哪条链里都没有的供应商、证据引用是四十个 x、"
         "某一步没有任何人执行。这些子字段只被检查了类型，之后就没人再看。这个数由工具自己打印，"
-        "所以它不会无声地变：`kind` 78、`ref` 56、`by` 34、`supplier` 6。"
+        "所以它不会无声地变：`kind` 78、`by` 34、`supplier` 6。"
         "这 6 个不是漏洞：二级供应商的向下流转可以点名一个本记录集里没有记录的当事方——"
         "你把要求下发给你不审的供应商，夹具 `S7-tier2-flowdown` 就把这钉成 pass。"
-        "向上的 `chain` 规则刻意相反，页面上也写明了。另外 168 个是漏洞，也正是本页让你打折的那 168 个。",
+        "向上的 `chain` 规则刻意相反，页面上也写明了。另外 112 个是漏洞，也正是本页让你打折的那 112 个。",
         "",
         "## 它要记录持有什么",
         "",

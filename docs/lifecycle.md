@@ -2,8 +2,8 @@
 
 This is the first increment towards a lifecycle, and the page is written to be read
 before the numbers: 13 stages are named, each with an obligation and evidence kinds,
-and three supplier tiers with 10 checks. 109 fixtures judge to 32 pass, 28 fail and 49
-cannot-determine. The reason codes are 45, all of them reachable by a fixture.
+and three supplier tiers with 10 checks. 111 fixtures judge to 32 pass, 28 fail and 51
+cannot-determine. The reason codes are 47, all of them reachable by a fixture.
 
 One hole closed this round: a stage's evidence date used to be checked for emptiness only, so `"at": "not-a-date"` was a string and passed. A day no calendar can produce is now the same defect as no day at all -- `L06`, undated evidence -- and `"2026-02-31"` is refused for the same reason. Blank stays allowed there: three fixtures say "undated" by leaving the field empty and are refused at the point of use, which is a judgement about the record, not about the spelling of a date.
 
@@ -11,13 +11,14 @@ And the same three-part question asked of evidence: an evidence item is what it 
 
 And the reference itself. Nothing here can open `doc/c10ii-0` -- there is no document store in this repository, so "resolves nowhere" is not a test anyone can run. What was still true is that the only question asked of a reference was whether it was empty, so forty x's sat in a record as a reference. It is now `L14`, evidence-ref-malformed: the string must name one of the namespaces this set uses (`doc`, `cert`, `audit`, `capa`, `flow`, `cn`, `verify`, `process`), a slash, and a term. That is a weaker claim than resolution and it is stated as such: it says the string is shaped like a reference, not that the reference exists.
 
+The same rule, applied where it had not been: the four closure steps and the supplier's qualification, audit, change notice, process record, flow-down, chain and verification references were all accepted on "not empty" alone. They are now `F14`, step-ref-malformed, and `S23`, ref-malformed -- a new code rather than a reuse, because "the step has no reference" and "the step's reference is not a reference" are different sentences. That closes the reference family: 56 silent reference cases became 0, and the page says so instead of leaving the number to drift. A report's closure reference is not in this family: it names a record in this set and is resolved by `R02`, not by shape.
 Before the discount, one hole closed this round: a closure step is a reference, a date and a party, and the party was optional. Blank the party who verified effectiveness and the self-verification check had nothing to compare, so a rule was defeated by saying less. A step that names nobody is now `F13`, step-unattributed -- not `F05`, because the step is there, only anonymous.
 
  And once more, in the same family: the closure compares its intended use with the one the vigilance record names, and comparing two blanks finds them equal. Both blanked, the check passed. `F11` now covers absent as well as different, which is what `R05` already did on the report side -- the same fact, decided the same way in both places.
 
 A third one, found by looking for the shape instead of waiting for it: the stage judge compares owner with approver to catch self-approval, and a blank owner is not equal to a named approver, so it passed. Blank owner is now `L12`, owner-absent. Because the same shape had now appeared three times, it is no longer hunted one at a time: `--guards` reads the judge's source, finds every comparison between two values read out of a record, and refuses any that has no stated reason next to it. There are twelve, in two shapes: three compare two record values with each other, and nine compare one record value with a named literal, where a blank lands in whichever branch it lands in. Each has a reason; the list cannot grow in silence.
 
-One number to discount every `pass` by: `--nested` changes values inside list and object fields, one sub-field at a time, and 174 of 5,016 such changes still come back pass -- a flow-down naming a supplier in no chain, an evidence reference that is forty x's, a step performed by nobody. The judge types those sub-fields and then stops looking. The count is printed by the tool so it cannot drift unremarked: 78 under `kind`, 56 under `ref`, 34 under `by`, 6 under `supplier`. Those six are not a hole: a tier-2 flow-down may name a party this record set holds no record for, because you flow requirements down to parties you do not audit -- fixture `S7-tier2-flowdown` pins that as a pass. The upward `chain` rule is the opposite on purpose, and says so. The other 168 are holes, and they are the 262 this page is telling you to discount.
+One number to discount every `pass` by: `--nested` changes values inside list and object fields, one sub-field at a time, and 118 of 5,136 such changes still come back pass -- a flow-down naming a supplier in no chain, an evidence reference that is forty x's, a step performed by nobody. The judge types those sub-fields and then stops looking. The count is printed by the tool so it cannot drift unremarked: 78 under `kind`, 34 under `by`, 6 under `supplier`. Those six are not a hole: a tier-2 flow-down may name a party this record set holds no record for, because you flow requirements down to parties you do not audit -- fixture `S7-tier2-flowdown` pins that as a pass. The upward `chain` rule is the opposite on purpose, and says so. The other 112 are holes, and they are the 262 this page is telling you to discount.
 
 ## What the class adds
 
@@ -142,7 +143,7 @@ python uc30/lifecycle/run_lifecycle.py --json     # the same, as data
 python uc30/lifecycle/run_lifecycle.py --codes    # every code in the table is produced
 ```
 
-The receipt line: `lifecycle v1 stages=13 codes=45 records=109 records_sha256=84634ab17efa5375 set_completeness=no-assertion ... result=PASS`.
+The receipt line: `lifecycle v1 stages=13 codes=47 records=111 records_sha256=84634ab17efa5375 set_completeness=no-assertion ... result=PASS`.
 
 `records_sha256` is the first 16 hex digits of the records file as bytes, taken before parsing: a claim about a set is a claim about *that* file, and a receipt that names only the count would let two different files of 105 records pass for one another. The four diagnostic receipts (`mutation`, `reverse`, `vacuity`, `metamorphic`) carry it too: a count of blanks without the set it was counted on is a sentence about nothing in particular. All five take `--records <path>`: until this round the four read the shipped fixtures before the flag was parsed, so the flag was silently ignored on exactly the runs whose numbers nobody could check. A diagnostic also refuses `--completeness`, because a diagnostic is not a verdict on a set.
 
@@ -213,5 +214,5 @@ them checked, not because a sentence names them. The same file, one language on 
 
 ## What this page cannot tell you
 
-It counts 109 records, and every one of them was written by me. It cannot tell you that any real device file has passed through it, how many real files there are (zero), whether anyone outside this machine has run it (nobody has), or that the judge agrees with a regulator. The stage quotes stand on one mirror of the text; 1 of the thirteen stages still have no sentence, and the pages say which. The tree head is signed and time-stamped, and no operated log holds it, so a stranger has no inclusion proof to ask for. A threshold rule -- k independent attestations before a step counts -- is not implemented here, and no field in a receipt expresses it.
+It counts 111 records, and every one of them was written by me. It cannot tell you that any real device file has passed through it, how many real files there are (zero), whether anyone outside this machine has run it (nobody has), or that the judge agrees with a regulator. The stage quotes stand on one mirror of the text; 1 of the thirteen stages still have no sentence, and the pages say which. The tree head is signed and time-stamped, and no operated log holds it, so a stranger has no inclusion proof to ask for. A threshold rule -- k independent attestations before a step counts -- is not implemented here, and no field in a receipt expresses it.
 

@@ -2685,6 +2685,41 @@
       "vigilance_ref": "C17-iii-vigilance"
     },
     {
+      "id": "F14-step-ref-malformed",
+      "kind": "closure",
+      "capa_ref": "capa/2026-071",
+      "intended_use": "triage support for a radiology reading queue",
+      "steps": {
+        "containment": {
+          "ref": "capa/2026-06-01",
+          "at": "2026-06-01",
+          "by": "a"
+        },
+        "root-cause": {
+          "ref": "capa/2026-06-04",
+          "at": "2026-06-04",
+          "by": "a"
+        },
+        "action": {
+          "ref": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "at": "2026-06-10",
+          "by": "b"
+        },
+        "effectiveness": {
+          "ref": "capa/2026-07-15",
+          "at": "2026-07-15",
+          "by": "c"
+        }
+      },
+      "closed_at": "2026-07-20",
+      "status": "closed",
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "F14"
+      },
+      "vigilance_ref": "C17-iii-vigilance"
+    },
+    {
       "id": "R07-report-date-junk",
       "kind": "report",
       "closure_ref": "F16-closure-for-report",
@@ -2804,6 +2839,33 @@
       "expect": {
         "verdict": "fail",
         "code": "S22"
+      }
+    },
+    {
+      "id": "S23-ref-malformed",
+      "kind": "supplier",
+      "supplier": "components-ltd",
+      "tier": 1,
+      "qualification": [
+        {
+          "kind": "iso-13485-certificate",
+          "ref": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "valid_to": "2027-06-30"
+        }
+      ],
+      "audit": {
+        "ref": "audit/2026-05",
+        "valid_to": "2027-05-31"
+      },
+      "critical_component": true,
+      "change_notice": {
+        "ref": "cn/2026-08",
+        "at": "2026-08-14"
+      },
+      "flow_down": [],
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "S23"
       }
     }
   ]
