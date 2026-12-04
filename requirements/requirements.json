@@ -79,10 +79,10 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "5db9fc3bc471824e2e4640ed47e0eac1381bb520c7792f4cf2314276b9b584e5",
+      "sha256": "ddbb76662152958be5eca7c0e775babc138b7fb82f0d8df9f2894a92aeb939f2",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
-      "reviewed_on": "2026-12-02",
+      "reviewed_on": "2026-12-04",
       "review_scope": "eleven rows; the counted reason beside the three abstentions no longer counts site menus as sentences",
       "verification_method": "own run, single operator",
       "history": [
@@ -189,6 +189,10 @@
         {
           "on": "2026-12-02",
           "why": "row 18 added: in-toto step threshold, quoted verbatim from the specification's own markdown on 2026-12-04"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "four peer rows added from live pages on 2026-12-04 (falsify/PRML, Assay, touchstone, RGE-Bench): each carries an 80-character run of the page, a passed-over sentence with a named defect, and a gap the row itself owns; the pair of pages was re-rendered from the same rows"
         }
       ]
     },
