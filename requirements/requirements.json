@@ -397,10 +397,10 @@
       "task": "the inventory against GitHub",
       "outcome": "O5",
       "deliverable": "publish/tarball_check.py",
-      "sha256": "222b80794c47968c01a4409e55e8bfb03a70d52fdf2f952101ffeb725b0041e0",
+      "sha256": "c8f6ae45222e573e05c9aa80fd6ded5244f771247a4801bb6b41bdeae8588341",
       "command": "python publish/tarball_check.py --selftest",
       "verdict": "UNVERIFIED",
-      "reviewed_on": "2026-12-02",
+      "reviewed_on": "2026-12-04",
       "review_scope": "every file served at the frozen commit is hashed and compared with the inventory; line-ending differences are counted separately",
       "verification_method": "own run against GitHub's tarball - a machine agreeing with us about bytes, not a reviewer agreeing about quality",
       "history": [
@@ -411,6 +411,10 @@
         {
           "on": "2026-12-02",
           "why": "the parallel line added a retry and a separate NETWORK exit to tarball_check.py; I read the diff: a short read now ends in exit 3 with the sentence 'this is not a statement about the repository', so a truncated stream can no longer be printed as a byte mismatch; the comparison itself is unchanged"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "tarball_check.py now retries a short read and falls back to the tree endpoint; the requirement is about third-party bytes, not about one HTTP path"
         }
       ]
     },
