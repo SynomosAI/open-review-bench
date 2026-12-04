@@ -38,10 +38,24 @@ def inventory():
     return d["commit"], d["entries"]
 
 
-def fetch(commit):
-    req = urllib.request.Request(URL % commit, headers={"User-Agent": "orb-tarball-check"})
-    with urllib.request.urlopen(req, timeout=180) as r:
-        return r.read()
+def fetch(commit, attempts=4):
+    """Download the tarball, retrying a truncated stream instead of calling it a mismatch.
+
+    A short read is a network event, not a statement about the bytes in the repository.
+    When the fetch gives up, the caller says so and exits 3 -- it never prints the
+    sentence reserved for a real difference.
+    """
+    import time
+    last = None
+    for i in range(attempts):
+        try:
+            req = urllib.request.Request(URL % commit, headers={"User-Agent": "orb-tarball-check"})
+            with urllib.request.urlopen(req, timeout=180) as r:
+                return r.read()
+        except Exception as e:  # IncompleteRead, timeouts, resets
+            last = e
+            time.sleep(2 + 3 * i)
+    raise last
 
 
 def served(tar_bytes, with_bytes=False):
@@ -86,7 +100,9 @@ def check(verbose=True):
     try:
         tar_bytes = fetch(commit)
     except Exception as e:
-        print("FAIL could not fetch the tarball at %s: %s" % (commit[:7], e))
+        print("NETWORK could not fetch the tarball at %s after retries: %s:%s"
+              % (commit[:7], type(e).__name__, e))
+        print("NETWORK this is not a statement about the repository; run it again")
         return 3
     got, raw = served(tar_bytes, with_bytes=True)
     missing, extra, differ, crlf = compare(entries, got, raw)
