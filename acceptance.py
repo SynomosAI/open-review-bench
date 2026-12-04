@@ -98,6 +98,22 @@ def s_lifecycle_fields():
         if nkeys - known_nested:
             bad.append("the judge now also ignores sub-fields inside %s"
                        % ",".join(sorted(nkeys - known_nested)))
+        # 312 is not one number: six of them pass by design -- a tier-2 flow-down may name a party
+        # the set holds no record for -- and the rest are holes. The split has to stay the same
+        # split, or the published discount is no longer the published discount.
+        nopen = nby = 0
+        for part in ntxt.split():
+            if part.startswith("open="):
+                nopen = sum(int(x.split("=", 1)[1]) for x in part.split("=", 1)[1].split(",")
+                            if x and "=" in x)
+            elif part.startswith("by_design="):
+                nby = sum(int(x.split("=", 1)[1]) for x in part.split("=", 1)[1].split(",")
+                          if x and "=" in x)
+        if nby != 6:
+            bad.append("the by-design share of silent nested passes moved off 6 (now %d); either a"
+                       " fixture changed or a rule started reading flow-down names" % nby)
+        if nopen + nby != nsilent:
+            bad.append("the nested split does not add up to the total")
     moved = stayed = filled = undet = 0
     for part in rtxt.split():
         if part.startswith("undetermined="):

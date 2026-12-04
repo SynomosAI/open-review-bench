@@ -125,7 +125,11 @@ def render(stages_doc, verdicts):
         " flow-down naming a supplier in no chain, an evidence reference that is forty x's, a step"
         " performed by nobody. The judge types those sub-fields and then stops looking. The count is"
         " printed by the tool so it cannot drift unremarked: 150 under `ref`, 108 under `kind`, 48"
-        " under `by`, 6 under `supplier`.",
+        " under `by`, 6 under `supplier`. Those six are not a hole: a tier-2 flow-down may name a"
+        " party this record set holds no record for, because you flow requirements down to parties"
+        " you do not audit -- fixture `S7-tier2-flowdown` pins that as a pass. The upward `chain`"
+        " rule is the opposite on purpose, and says so. The other 306 are holes, and they are the"
+        " 306 this page is telling you to discount.",
         "",
         "## What the class adds",
         "",
@@ -345,7 +349,10 @@ def render(stages_doc, verdicts):
         "还有一个该用来折算每个 `pass` 的数字：`--nested` 逐个改动列表与对象字段内部的值，"
         "4,776 次里有 312 次仍然判 pass——流转链点名了一个哪条链里都没有的供应商、证据引用是四十个 x、"
         "某一步没有任何人执行。这些子字段只被检查了类型，之后就没人再看。这个数由工具自己打印，"
-        "所以它不会无声地变：`ref` 150、`kind` 108、`by` 48、`supplier` 6。",
+        "所以它不会无声地变：`ref` 150、`kind` 108、`by` 48、`supplier` 6。"
+        "这 6 个不是漏洞：二级供应商的向下流转可以点名一个本记录集里没有记录的当事方——"
+        "你把要求下发给你不审的供应商，夹具 `S7-tier2-flowdown` 就把这钉成 pass。"
+        "向上的 `chain` 规则刻意相反，页面上也写明了。另外 306 个是漏洞，也正是本页让你打折的那 306 个。",
         "",
         "## 它要记录持有什么",
         "",
@@ -677,6 +684,17 @@ def mutation(path=RECORDS):
     return 0
 
 
+# Two kinds of silent pass, and they are not the same kind of thing.
+# `supplier`: a tier-2 flow-down may name a party this record set holds no record for -- you flow
+# requirements down to parties you do not audit. Fixture S7-tier2-flowdown pins that as a pass, and
+# the upward `chain` rule (S09) is the opposite on purpose: you must have a record of who you bought
+# from. Passing here is the design, not a hole.
+# The other three are holes: an evidence reference that resolves to nothing, an evidence item whose
+# kind is blank and therefore counts toward nothing, a step performed by nobody. They are counted,
+# named and left open rather than quietly fixed with a rule the source documents do not state.
+NESTED_OPEN = frozenset({"ref", "kind", "by"})
+
+
 def nested(path=RECORDS):
     """Change values *inside* list and object fields, where the shape check stops.
 
@@ -713,9 +731,12 @@ def nested(path=RECORDS):
                         if out[i]["verdict"] == "pass":
                             silent += 1
                             keys[sub] = keys.get(sub, 0) + 1
-    print("nested v1 records_sha256=%s cases=%d silent=%d silent_keys=%s"
+    print("nested v1 records_sha256=%s cases=%d silent=%d silent_keys=%s open=%s by_design=%s"
           % (records_fingerprint(path), cases, silent,
-             ",".join("%s=%d" % kv for kv in sorted(keys.items())) or "none"))
+             ",".join("%s=%d" % kv for kv in sorted(keys.items())) or "none",
+             ",".join("%s=%d" % (k, keys[k]) for k in sorted(keys) if k in NESTED_OPEN) or "none",
+             ",".join("%s=%d" % (k, keys[k]) for k in sorted(keys) if k not in NESTED_OPEN)
+             or "none"))
     return 0
 
 
