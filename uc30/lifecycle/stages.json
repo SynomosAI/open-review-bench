@@ -1,11 +1,49 @@
 {
  "as_of": "2026-12-03",
  "note": "The stages of a medical-device conformity workflow, the obligation each stage carries, and the evidence a record at that stage must hold. The basis column names the document the obligation comes from. Naming a document is not implementing it: nothing here reproduces a regulator's text, and no record judged by this module is a submission.",
+ "note_zh": "医疗器械符合性工作流的各个阶段、每个阶段承担的义务、以及该阶段记录必须持有的证据。basis 一栏写的是义务出自哪份文件；写出来源不等于实现它：这里不复刻任何监管正文，被本模块判过的记录也不是任何监管提交物。",
  "versions": [
   "mdr-2017-745-r1",
   "iso-14971-2019",
   "iso-13485-2016",
   "iec-62304-2006-a1"
+ ],
+ "kinds_note": "The kinds a record may claim. Until now any string was a kind, so an item could say its kind was forty x's and count toward nothing while the record still passed: the stage only compared names it recognised, and a name it did not recognise simply never matched.",
+ "kinds_note_zh": "记录可以声明的证据种类。此前任何字符串都算一种，于是一条证据可以把种类写成四十个 x，对任何要求都不作数，记录照样 pass：阶段只比它认识的名字，不认识的名字自然从不匹配。",
+ "evidence_kinds": [
+  "analytical-performance-report",
+  "ce-update",
+  "change-impact-analysis",
+  "change-request",
+  "classification-rationale",
+  "clinical-evaluation-report",
+  "design-input-list",
+  "distribution-record",
+  "event-log",
+  "hazard-log",
+  "impact-assessment",
+  "incident-report",
+  "intended-use-statement",
+  "label-proof",
+  "literature-review",
+  "notified-body-opinion",
+  "pms-feed",
+  "pms-plan",
+  "process-specification",
+  "regression-report",
+  "risk-control-record",
+  "shelf-life-study",
+  "sterility-validation",
+  "transfer-record",
+  "trend-report",
+  "udi-carrier-proof",
+  "udi-record",
+  "validation-report",
+  "verification-report"
+ ],
+ "qualification_kinds": [
+  "iso-13485-cert",
+  "iso-13485-certificate"
  ],
  "stages": [
   {
@@ -212,28 +250,6 @@
    }
   }
  ],
- "supplier": {
-  "note": "Three tiers, but still records, not an ecology: a supplier record carries who supplied what, at which tier, on what qualification, with which audit, whether a change was notified, whether a process was outsourced and what was passed down. A tier-3 record must also name the chain above it, and every link must resolve to a supplier inside the same record set; nothing is fetched across record sets, so this is chain resolution inside one set, not propagation across sets.",
-  "tiers": [
-   1,
-   2,
-   3
-  ],
-  "checks": [
-   "tier named and known",
-   "qualification evidence with a validity date",
-   "audit not expired at the as_of date",
-   "critical component carries a change notice",
-   "a tier-2 supplier carries a flow-down list",
-   "an outsourced process carries a process record",
-   "every flow-down entry names the supplier and a reference",
-   "a tier-3 supplier names the chain above it",
-   "every chain link resolves to a supplier in this record set and not to itself",
-   "an outsourced process at tier 3 carries a reference to how the tier below was controlled"
-  ],
-  "note_zh": "分三层，但仍是记录，不是生态：供应商记录写明谁供了什么、在第几层、凭什么资质、哪次审核、变更是否通知、哪个过程外包了、向下一层传导了什么。三级记录还须写出上方的链条，每一环必须解析到同一记录集内的供应商；不跨记录集取数，所以这是同一记录集内的链条解析，不是跨集逐层传导。"
- },
- "note_zh": "医疗器械符合性工作流的各个阶段、每个阶段承担的义务、以及该阶段记录必须持有的证据。basis 一栏写的是义务出自哪份文件；写出来源不等于实现它：这里不复刻任何监管正文，被本模块判过的记录也不是任何监管提交物。",
  "classes": {
   "note": "A class adds evidence, it does not add stages: whatever the stage asks for, the class asks for one or two more pieces, because the obligation is heavier. The mapping below is a working list written for this repository's fixtures, not a transcription of any regulator's classification rules.",
   "note_zh": "类别只加证据，不加阶段：阶段要求什么，类别再要求一两件，因为义务更重。下表是为本仓夹具写的工作清单，不是任何监管分类规则的转写。",
@@ -317,5 +333,26 @@
    "caveat": "Read from one mirror of the adopted text. EUR-Lex returned an empty body in this session, so the quotation rests on a single source; the sentences are reproduced verbatim, not paraphrased.",
    "caveat_zh": "只读了采用文本的一个镜像；本次会话里 EUR-Lex 返回空正文，所以这段只有单一来源。句子逐字照录，不是转述。"
   }
+ },
+ "supplier": {
+  "note": "Three tiers, but still records, not an ecology: a supplier record carries who supplied what, at which tier, on what qualification, with which audit, whether a change was notified, whether a process was outsourced and what was passed down. A tier-3 record must also name the chain above it, and every link must resolve to a supplier inside the same record set; nothing is fetched across record sets, so this is chain resolution inside one set, not propagation across sets.",
+  "tiers": [
+   1,
+   2,
+   3
+  ],
+  "checks": [
+   "tier named and known",
+   "qualification evidence with a validity date",
+   "audit not expired at the as_of date",
+   "critical component carries a change notice",
+   "a tier-2 supplier carries a flow-down list",
+   "an outsourced process carries a process record",
+   "every flow-down entry names the supplier and a reference",
+   "a tier-3 supplier names the chain above it",
+   "every chain link resolves to a supplier in this record set and not to itself",
+   "an outsourced process at tier 3 carries a reference to how the tier below was controlled"
+  ],
+  "note_zh": "分三层，但仍是记录，不是生态：供应商记录写明谁供了什么、在第几层、凭什么资质、哪次审核、变更是否通知、哪个过程外包了、向下一层传导了什么。三级记录还须写出上方的链条，每一环必须解析到同一记录集内的供应商；不跨记录集取数，所以这是同一记录集内的链条解析，不是跨集逐层传导。"
  }
 }

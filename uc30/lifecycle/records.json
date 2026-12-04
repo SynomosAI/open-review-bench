@@ -1463,6 +1463,32 @@
       }
     },
     {
+      "id": "L15-kind-unknown",
+      "stage": "design-input",
+      "device_class": "IIa",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "D1",
+      "evidence": [
+        {
+          "kind": "intended-use-statement",
+          "ref": "doc/iu-1",
+          "at": "2026-09-01"
+        },
+        {
+          "kind": "not-a-declared-kind",
+          "ref": "doc/di-1",
+          "at": "2026-09-04"
+        }
+      ],
+      "rule_version": "iso-13485-2016",
+      "owner": "seat-a",
+      "approver": "human-1",
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "L15"
+      }
+    },
+    {
       "id": "S11-t3-chain",
       "kind": "supplier",
       "tier": 3,
@@ -2866,6 +2892,33 @@
       "expect": {
         "verdict": "cannot-determine",
         "code": "S23"
+      }
+    },
+    {
+      "id": "S24-qual-kind-unknown",
+      "kind": "supplier",
+      "supplier": "components-ltd",
+      "tier": 1,
+      "qualification": [
+        {
+          "kind": "not-a-declared-kind",
+          "ref": "cert/13485-1",
+          "valid_to": "2027-06-30"
+        }
+      ],
+      "audit": {
+        "ref": "audit/2026-05",
+        "valid_to": "2027-05-31"
+      },
+      "critical_component": true,
+      "change_notice": {
+        "ref": "cn/2026-08",
+        "at": "2026-08-14"
+      },
+      "flow_down": [],
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "S24"
       }
     }
   ]

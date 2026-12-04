@@ -93,8 +93,8 @@ def s_lifecycle_fields():
                 nsilent = int(part.split("=", 1)[1])
             elif part.startswith("silent_keys="):
                 nkeys = set(x.split("=", 1)[0] for x in part.split("=", 1)[1].split(",") if x)
-        if nsilent > 118:
-            bad.append("nested wrong values that still pass grew to %d (was 118)" % nsilent)
+        if nsilent > 40:
+            bad.append("nested wrong values that still pass grew to %d (was 40)" % nsilent)
         # Where the silence sits, not just how much of it there is: the receipt names the sub-field,
         # so a reader can see which judge still does not look at which field.
         nplaces = {}
@@ -113,12 +113,33 @@ def s_lifecycle_fields():
         if ref_places:
             bad.append("references are silent again in %s; the closure claim on the page is false"
                        % ",".join(sorted(ref_places)))
-        if set(nplaces) - {"evidence.kind", "steps.by", "qualification.kind",
-                           "flow_down.supplier"}:
+        kind_places = {k: v for k, v in nplaces.items() if k.endswith(".kind")}
+        if kind_places:
+            bad.append("kinds are silent again in %s; the vocabulary claim on the page is false"
+                       % ",".join(sorted(kind_places)))
+        if set(nplaces) - {"steps.by", "flow_down.supplier"}:
             bad.append("silence moved to a sub-field the page does not name: %s"
-                       % ",".join(sorted(set(nplaces) - {"evidence.kind", "steps.by",
-                                                         "qualification.kind",
-                                                         "flow_down.supplier"})))
+                       % ",".join(sorted(set(nplaces) - {"steps.by", "flow_down.supplier"})))
+
+    # The kind split: blanking one item's kind, done item by item, must never leave a record that
+    # still passes while nothing else covers the requirement. That is the shape the old judge had.
+    kd = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py"), "--kinds"])
+    ktxt = kd["out"]
+    if kd["rc"] != 0 or "kinds v1" not in ktxt:
+        bad.append("the kinds diagnostic did not run")
+    else:
+        kitems = 0
+        for part in ktxt.split():
+            if part.startswith("items="):
+                kitems = int(part.split("=", 1)[1])
+            elif part.startswith("still_pass=") and part.split("=", 1)[1] != "0":
+                bad.append("an item's kind can be blanked with the record still passing")
+            elif part.startswith("sole_unguarded=") and part.split("=", 1)[1] != "0":
+                bad.append("a record passes with no remaining evidence of a required kind")
+            elif part.startswith("result=") and part.split("=", 1)[1] != "PASS":
+                bad.append("the kinds diagnostic reports FAIL")
+        if kitems < 120:
+            bad.append("the kinds diagnostic looked at only %d items" % kitems)
         if nkeys - known_nested:
             bad.append("the judge now also ignores sub-fields inside %s"
                        % ",".join(sorted(nkeys - known_nested)))
@@ -361,6 +382,25 @@ def s_lifecycle_fields():
     if _judge.judge_supplier(probe, stages_doc, set()) != ("cannot-determine", "S02"):
         bad.append("a supplier with no qualification at all should still be S02, not S23")
 
+    # A kind name the stage document never declares is not a weaker kind; it is a name that matches
+    # no requirement, which is why it could sit in a record and change nothing.
+    probe = copy.deepcopy(base)
+    probe["evidence"][1]["kind"] = "not-a-declared-kind"
+    probe["id"] = "probe-kind-name"
+    if _judge.judge_stage(probe, stages_doc) != ("cannot-determine", "L15"):
+        bad.append("an evidence item claiming an undeclared kind was accepted")
+    for bogus in (True, 3.5, []):
+        probe = copy.deepcopy(base)
+        probe["evidence"][1]["kind"] = bogus
+        probe["id"] = "probe-kind-type"
+        if _judge.judge_stage(probe, stages_doc)[1] != "L15":
+            bad.append("a non-string kind (%r) was not refused as unknown" % (bogus,))
+    probe = copy.deepcopy(sup)
+    probe["qualification"][0]["kind"] = "not-a-declared-kind"
+    probe["id"] = "probe-qual-kind"
+    if _judge.judge_supplier(probe, stages_doc, set()) != ("cannot-determine", "S24"):
+        bad.append("a qualification claiming an undeclared kind was accepted")
+
     # Evidence is a kind, a reference and a date. Two of the three were required; an item with no
     # kind counted toward nothing and was discarded in silence.
     base = next((r for r in space_doc["records"] if r.get("id") == "L1-design"), None)
@@ -444,7 +484,7 @@ def s_lifecycle_fields():
         for part in alt_run["out"].split():
             if part.startswith("records_sha256="):
                 alt_sha = part.split("=", 1)[1]
-        if not alt_sha or alt_sha == want or "records=111" not in alt_run["out"]:
+        if not alt_sha or alt_sha == want or "records=113" not in alt_run["out"]:
             bad.append("a different set of the same size was not told apart from the fixture set")
         # --records must reach the four diagnostics; it used to be parsed after they had already
         # read the shipped fixtures, so the flag was silently ignored on exactly the runs that

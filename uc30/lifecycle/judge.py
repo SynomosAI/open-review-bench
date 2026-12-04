@@ -27,6 +27,7 @@ CODES = {
     "L12": ("owner-absent", "no owner, so the approver has nothing to be compared with"),
     "L13": ("evidence-kind-absent", "an evidence item says what it references but not what it is"),
     "L14": ("evidence-ref-malformed", "an evidence reference is not shaped like a reference this set uses"),
+    "L15": ("evidence-kind-unknown", "an evidence item claims a kind the stage document does not name"),
     "S01": ("tier-absent", "the supplier's tier is not named or not known"),
     "S02": ("qualification-absent", "no qualification evidence with a reference and a validity date"),
     "S03": ("audit-expired", "the audit's validity ended before the as_of date"),
@@ -38,6 +39,7 @@ CODES = {
     "S09": ("chain-unresolved", "a chain link names a supplier this record set does not contain, or itself"),
     "S10": ("controls-unverified", "an outsourced process at tier 3 carries no reference to how the tier below was controlled"),
     "S23": ("ref-malformed", "a reference in this supplier record is not shaped like a reference this set uses"),
+    "S24": ("qualification-kind-unknown", "a qualification claims a kind the stage document does not name"),
     "S22": ("validity-not-a-date", "a qualification or audit validity string a calendar cannot produce"),
     "F01": ("capa-absent", "a closure that names no corrective-action record"),
     "F02": ("containment-absent", "no containment step with a date"),
@@ -178,6 +180,12 @@ def judge_stage(record, stages_doc):
         # reference with a weaker guarantee -- it is a string standing where a reference goes.
         if _ref_problem(e.get("ref")):
             return "cannot-determine", "L14"
+        # Any string used to be a kind. A name the stage document never declares therefore matched
+        # no requirement -- and because nothing compared it to anything, the item was neither an
+        # error nor a contribution: it was invisible, and the record could carry a claim whose
+        # subject is nonsense and still read pass.
+        if str(e.get("kind")).strip() not in stages_doc.get("evidence_kinds", ()):
+            return "cannot-determine", "L15"
         # "not-a-date" is a string, so the blank test above let it through: a stage whose evidence
         # was produced "yesterday" came back pass. A day the calendar cannot produce is the same
         # defect as no day at all -- undated evidence -- so it keeps the same code.
@@ -211,6 +219,9 @@ def judge_supplier(record, stages_doc, known_ids=None):
     for q in qual:
         if isinstance(q, dict) and not _blank(q.get("ref")) and _ref_problem(q.get("ref")):
             return "cannot-determine", "S23"
+        if isinstance(q, dict) and not _blank(q.get("kind")) and \
+                str(q.get("kind")).strip() not in stages_doc.get("qualification_kinds", ()):
+            return "cannot-determine", "S24"
     good = [q for q in qual if isinstance(q, dict) and not _blank(q.get("ref"))
             and not _blank(q.get("kind")) and not _blank(q.get("valid_to"))]
     if not good:

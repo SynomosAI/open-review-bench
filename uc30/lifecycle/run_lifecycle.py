@@ -166,15 +166,31 @@ def render(stages_doc, verdicts):
         " cannot grow in silence.",
         "",
         "One number to discount every `pass` by: `--nested` changes values inside list and object"
-        " fields, one sub-field at a time, and 118 of 5,136 such changes still come back pass -- a"
-        " flow-down naming a supplier in no chain, an evidence reference that is forty x's, a step"
-        " performed by nobody. The judge types those sub-fields and then stops looking. The count is"
-        " printed by the tool so it cannot drift unremarked: 78 under `kind`, 34"
-        " under `by`, 6 under `supplier`. Those six are not a hole: a tier-2 flow-down may name a"
-        " party this record set holds no record for, because you flow requirements down to parties"
-        " you do not audit -- fixture `S7-tier2-flowdown` pins that as a pass. The upward `chain`"
-        " rule is the opposite on purpose, and says so. The other 112 are holes, and they are the"
-        " 262 this page is telling you to discount.",
+        " fields, one sub-field at a time, and 40 of 5,208 such changes still come back pass -- a"
+        " flow-down naming a supplier in no chain, a step performed by nobody. The judge types those"
+        " sub-fields and then stops looking. The count is printed by the tool so it cannot drift"
+        " unremarked: 34 under `by`, 6 under `supplier`. Those six are not a hole: a tier-2 flow-down"
+        " may name a party this record set holds no record for, because you flow requirements down to"
+        " parties you do not audit -- fixture `S7-tier2-flowdown` pins that as a pass. The upward"
+        " `chain` rule is the opposite on purpose, and says so. The remaining 34 are holes, and they"
+        " are the number this page is telling you to discount.",
+        "",
+        "Two families are closed and the page no longer carries their numbers: `ref` (150 to 56 to 0,"
+        " across three judges) and `kind` (108 to 78 to 0). A name is now a kind only if the stage"
+        " document declares it -- `L15`, evidence-kind-unknown, and `S24` for qualifications. Before"
+        " this, any string was a kind: an item could say its kind was forty x's, match no requirement,"
+        " and leave the record passing, because nothing compared an unrecognised name to anything."
+        " The declared list holds two spellings of the same certificate (`iso-13485-cert`,"
+        " `iso-13485-certificate`) because the fixtures use both; that duplication is named in the"
+        " stage document rather than smoothed away, since a vocabulary that quietly accepts synonyms"
+        " cannot check anything.",
+        "",
+        "`--kinds` is the diagnostic that made this the next step rather than a guess: it blanks one"
+        " item's kind at a time and splits the result into guarded (a rule refuses the record),"
+        " shadowed (another item still carries a required kind, so nothing depended on this one) and"
+        " unguarded (a record passes with the requirement unmet -- the shape of the old defect). That"
+        " third class came out zero before this round's rule and is asserted zero after it, so the"
+        " claim is a reading rather than a hope.",
         "",
         "## What the class adds",
         "",
@@ -425,12 +441,24 @@ def render(stages_doc, verdicts):
         "空值落在哪个分支就落在哪个分支。每一处都有理由。",
         "",
         "还有一个该用来折算每个 `pass` 的数字：`--nested` 逐个改动列表与对象字段内部的值，"
-        "5,136 次里有 118 次仍然判 pass——流转链点名了一个哪条链里都没有的供应商、证据引用是四十个 x、"
-        "某一步没有任何人执行。这些子字段只被检查了类型，之后就没人再看。这个数由工具自己打印，"
-        "所以它不会无声地变：`kind` 78、`by` 34、`supplier` 6。"
+        "5,208 次里有 40 次仍然判 pass——流转链点名了一个哪条链里都没有的供应商、某一步没有任何人执行。"
+        "这些子字段只被检查了类型，之后就没人再看。这个数由工具自己打印，"
+        "所以它不会无声地变：`by` 34、`supplier` 6。"
         "这 6 个不是漏洞：二级供应商的向下流转可以点名一个本记录集里没有记录的当事方——"
         "你把要求下发给你不审的供应商，夹具 `S7-tier2-flowdown` 就把这钉成 pass。"
-        "向上的 `chain` 规则刻意相反，页面上也写明了。另外 112 个是漏洞，也正是本页让你打折的那 112 个。",
+        "向上的 `chain` 规则刻意相反，页面上也写明了。剩下 34 个是漏洞，也正是本页让你打折的那 34 个。",
+        "",
+        "有两族已经关掉，页面不再带着它们的数：`ref`（150→56→0，跨三个判器）与 `kind`（108→78→0）。"
+        "一个名字现在只有在阶段文件里声明过才算一种证据——`L15`（evidence-kind-unknown），供应商资格是 `S24`。"
+        "在此之前任何字符串都算：一条证据可以把种类写成四十个 x，对任何要求都不匹配，记录照样 pass，"
+        "因为没人拿一个不认识的名字去和任何东西比较。声明的清单里保留了同一张证书的两种写法"
+        "（`iso-13485-cert`、`iso-13485-certificate`），因为夹具里两种都在用；这处重复写在阶段文件里，"
+        "没有抹平——一个悄悄接受同义词的词表，什么也查不了。",
+        "",
+        "把这一步变成读数而不是猜测的是 `--kinds`：它一次清空一条证据的种类，把结果分成三类——"
+        "guarded（有规则拒收这份记录）、shadowed（另有证据仍带着某必需种类，这条并无依赖）、"
+        "unguarded（记录仍然 pass 而要求没被满足，也就是旧缺陷的形状）。第三类在本轮规则之前是 0，"
+        "之后被断言仍为 0：所以这句话是读数，不是指望。",
         "",
         "## 它要记录持有什么",
         "",
@@ -824,6 +852,76 @@ def nested(path=RECORDS):
     return 0
 
 
+def kinds(path=RECORDS):
+    """Blank one item's kind at a time and say what happens to the record.
+
+    `--nested` reported 78 silent `kind` cases and one number cannot be acted on: some of those
+    items are the only evidence of a required kind (so `L05` already refuses the record before the
+    item is looked at -- nothing to fix), some are secondary items whose kind the stage never asked
+    for (removing it changes nothing because nothing depended on it), and some are the only thing
+    standing between a record and a pass (a real hole). Three different facts, one number. This
+    separates them and prints the split, so the next rule is chosen from the split rather than from
+    the total.
+    """
+    stages_doc = judge.load_stages(STAGES)
+    records = json.load(open(path, encoding="utf-8"))["records"]
+    by_id = {s["id"]: s for s in stages_doc["stages"]}
+    items = 0
+    guarded = shadowed = secondary = sole = 0
+    codes = {}
+    for r in records:
+        field = "evidence" if r.get("kind", "stage") == "stage" else "qualification"
+        value = r.get(field)
+        if not isinstance(value, list) or not value:
+            continue
+        for j, item in enumerate(value):
+            if not isinstance(item, dict) or judge._blank(item.get("kind")):
+                continue
+            items += 1
+            doc = {"records": [dict(x) for x in records]}
+            doc["records"][records.index(r)][field] = [
+                dict(e) if k == j else e for k, e in enumerate(value)]
+            doc["records"][records.index(r)][field][j]["kind"] = ""
+            try:
+                out = judge.judge_all(doc, stages_doc)
+            except (judge.MalformedRecord, judge.DuplicateId):
+                guarded += 1
+                codes["shape"] = codes.get("shape", 0) + 1
+                continue
+            verdict, code = out[records.index(r)]["verdict"], out[records.index(r)]["code"]
+            if verdict != "pass":
+                guarded += 1
+                codes[code or "none"] = codes.get(code or "none", 0) + 1
+                continue
+            # The record still passes with this item unnamed. Was anything depending on it?
+            others = [e for k, e in enumerate(value) if k != j and isinstance(e, dict)]
+            if field == "evidence":
+                asked = set(by_id.get(str(r.get("stage") or "").strip(), {}).get("evidence") or [])
+                covered = any(str(e.get("kind") or "").strip() in asked for e in others)
+                mine = str(item.get("kind") or "").strip() in asked
+            else:
+                covered = any(not judge._blank(e.get("kind")) and not judge._blank(e.get("ref"))
+                              and not judge._blank(e.get("valid_to")) for e in others)
+                mine = True
+            if covered:
+                shadowed += 1
+            elif not mine:
+                secondary += 1
+            else:
+                # Nothing else of a required kind is left, so `L05` should have refused this
+                # record. If we are here, a path exists that reaches pass with the requirement
+                # unmet, and that is a hole worth failing the diagnostic over rather than
+                # filing under a label.
+                sole += 1
+    print("kinds v1 records_sha256=%s items=%d guarded=%d still_pass=%d shadowed=%d secondary=%d"
+          " sole_unguarded=%d result=%s"
+          % (records_fingerprint(path), items, guarded, shadowed + secondary + sole,
+             shadowed, secondary, sole, "FAIL" if sole else "PASS"))
+    print("kinds guarded_by=%s"
+          % (",".join("%s=%d" % kv for kv in sorted(codes.items())) or "none"))
+    return 1 if sole else 0
+
+
 def reverse(path=RECORDS):
     """Fill every blank field with a placeholder and see whether cannot-determine survives.
 
@@ -1047,6 +1145,8 @@ def main(argv):
         return mutation(path)
     if "--nested" in argv:
         return nested(path)
+    if "--kinds" in argv:
+        return kinds(path)
     if "--reverse" in argv:
         return reverse(path)
     if "--vacuity" in argv:

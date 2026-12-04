@@ -2,8 +2,8 @@
 
 This is the first increment towards a lifecycle, and the page is written to be read
 before the numbers: 13 stages are named, each with an obligation and evidence kinds,
-and three supplier tiers with 10 checks. 111 fixtures judge to 32 pass, 28 fail and 51
-cannot-determine. The reason codes are 47, all of them reachable by a fixture.
+and three supplier tiers with 10 checks. 113 fixtures judge to 32 pass, 28 fail and 53
+cannot-determine. The reason codes are 49, all of them reachable by a fixture.
 
 One hole closed this round: a stage's evidence date used to be checked for emptiness only, so `"at": "not-a-date"` was a string and passed. A day no calendar can produce is now the same defect as no day at all -- `L06`, undated evidence -- and `"2026-02-31"` is refused for the same reason. Blank stays allowed there: three fixtures say "undated" by leaving the field empty and are refused at the point of use, which is a judgement about the record, not about the spelling of a date.
 
@@ -18,7 +18,11 @@ Before the discount, one hole closed this round: a closure step is a reference, 
 
 A third one, found by looking for the shape instead of waiting for it: the stage judge compares owner with approver to catch self-approval, and a blank owner is not equal to a named approver, so it passed. Blank owner is now `L12`, owner-absent. Because the same shape had now appeared three times, it is no longer hunted one at a time: `--guards` reads the judge's source, finds every comparison between two values read out of a record, and refuses any that has no stated reason next to it. There are twelve, in two shapes: three compare two record values with each other, and nine compare one record value with a named literal, where a blank lands in whichever branch it lands in. Each has a reason; the list cannot grow in silence.
 
-One number to discount every `pass` by: `--nested` changes values inside list and object fields, one sub-field at a time, and 118 of 5,136 such changes still come back pass -- a flow-down naming a supplier in no chain, an evidence reference that is forty x's, a step performed by nobody. The judge types those sub-fields and then stops looking. The count is printed by the tool so it cannot drift unremarked: 78 under `kind`, 34 under `by`, 6 under `supplier`. Those six are not a hole: a tier-2 flow-down may name a party this record set holds no record for, because you flow requirements down to parties you do not audit -- fixture `S7-tier2-flowdown` pins that as a pass. The upward `chain` rule is the opposite on purpose, and says so. The other 112 are holes, and they are the 262 this page is telling you to discount.
+One number to discount every `pass` by: `--nested` changes values inside list and object fields, one sub-field at a time, and 40 of 5,208 such changes still come back pass -- a flow-down naming a supplier in no chain, a step performed by nobody. The judge types those sub-fields and then stops looking. The count is printed by the tool so it cannot drift unremarked: 34 under `by`, 6 under `supplier`. Those six are not a hole: a tier-2 flow-down may name a party this record set holds no record for, because you flow requirements down to parties you do not audit -- fixture `S7-tier2-flowdown` pins that as a pass. The upward `chain` rule is the opposite on purpose, and says so. The remaining 34 are holes, and they are the number this page is telling you to discount.
+
+Two families are closed and the page no longer carries their numbers: `ref` (150 to 56 to 0, across three judges) and `kind` (108 to 78 to 0). A name is now a kind only if the stage document declares it -- `L15`, evidence-kind-unknown, and `S24` for qualifications. Before this, any string was a kind: an item could say its kind was forty x's, match no requirement, and leave the record passing, because nothing compared an unrecognised name to anything. The declared list holds two spellings of the same certificate (`iso-13485-cert`, `iso-13485-certificate`) because the fixtures use both; that duplication is named in the stage document rather than smoothed away, since a vocabulary that quietly accepts synonyms cannot check anything.
+
+`--kinds` is the diagnostic that made this the next step rather than a guess: it blanks one item's kind at a time and splits the result into guarded (a rule refuses the record), shadowed (another item still carries a required kind, so nothing depended on this one) and unguarded (a record passes with the requirement unmet -- the shape of the old defect). That third class came out zero before this round's rule and is asserted zero after it, so the claim is a reading rather than a hope.
 
 ## What the class adds
 
@@ -143,7 +147,7 @@ python uc30/lifecycle/run_lifecycle.py --json     # the same, as data
 python uc30/lifecycle/run_lifecycle.py --codes    # every code in the table is produced
 ```
 
-The receipt line: `lifecycle v1 stages=13 codes=47 records=111 records_sha256=84634ab17efa5375 set_completeness=no-assertion ... result=PASS`.
+The receipt line: `lifecycle v1 stages=13 codes=49 records=113 records_sha256=84634ab17efa5375 set_completeness=no-assertion ... result=PASS`.
 
 `records_sha256` is the first 16 hex digits of the records file as bytes, taken before parsing: a claim about a set is a claim about *that* file, and a receipt that names only the count would let two different files of 105 records pass for one another. The four diagnostic receipts (`mutation`, `reverse`, `vacuity`, `metamorphic`) carry it too: a count of blanks without the set it was counted on is a sentence about nothing in particular. All five take `--records <path>`: until this round the four read the shipped fixtures before the flag was parsed, so the flag was silently ignored on exactly the runs whose numbers nobody could check. A diagnostic also refuses `--completeness`, because a diagnostic is not a verdict on a set.
 
@@ -214,5 +218,5 @@ them checked, not because a sentence names them. The same file, one language on 
 
 ## What this page cannot tell you
 
-It counts 111 records, and every one of them was written by me. It cannot tell you that any real device file has passed through it, how many real files there are (zero), whether anyone outside this machine has run it (nobody has), or that the judge agrees with a regulator. The stage quotes stand on one mirror of the text; 1 of the thirteen stages still have no sentence, and the pages say which. The tree head is signed and time-stamped, and no operated log holds it, so a stranger has no inclusion proof to ask for. A threshold rule -- k independent attestations before a step counts -- is not implemented here, and no field in a receipt expresses it.
+It counts 113 records, and every one of them was written by me. It cannot tell you that any real device file has passed through it, how many real files there are (zero), whether anyone outside this machine has run it (nobody has), or that the judge agrees with a regulator. The stage quotes stand on one mirror of the text; 1 of the thirteen stages still have no sentence, and the pages say which. The tree head is signed and time-stamped, and no operated log holds it, so a stranger has no inclusion proof to ask for. A threshold rule -- k independent attestations before a step counts -- is not implemented here, and no field in a receipt expresses it.
 
