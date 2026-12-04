@@ -187,6 +187,16 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
   - what that quote does and does not support: It supports that reproduction happened once, by a named lab, from the contract text alone; it does not support that reproduction happened for us, since nothing of ours has been rebuilt outside.
   - what it cannot be used to support, from the closed list: no_implementation
   - the phrase in that quote which speaks to the gap: "separate Java implementation" - and the quote itself does mention that capability
+- **verievals (Verifiable Evals)** — Partial, read 2026-12-04 — <https://raw.githubusercontent.com/KaushikKC/verievals/main/README.md> — we lack: a public ledger of our own results: our findings live as files in a repository, and no root hash of ours is published where someone else could anchor a record to it
+  - what they specify: a benchmark runner whose every run emits a canonical, content-addressed, Ed25519-signed record appended to a Merkle log, with an inclusion proof so a stranger can re-run and verify a leaderboard entry
+  - in their words (sentence): "That record is signed and its content hash is appended to an append-only **Merkle ledger**."
+  - the page prints, immediately before it: "regate metrics."
+  - also on that page, and passed over: "The ledger's single root hash commits to every result it contains, and a compact inclusion proof lets anyone confirm a specific record is committed under a published root."
+  - what is wrong with it, from the closed list: missing_anchor
+  - why this one and not that one: The chosen sentence is the one that names the append-only Merkle ledger itself, which is the structure we do not have; the passed-over sentence explains what that ledger buys a reader, and explaining the benefit is not the same as naming the artifact.
+  - what that quote does and does not support: It supports that each run's record is signed and its hash appended to an append-only Merkle ledger; it does not support that the ledger is published, that a root is anchored anywhere, or that any record of theirs was verified by someone other than its author.
+  - what it cannot be used to support, from the closed list: no_transparency_log
+  - the phrase in that quote which speaks to the gap: "append-only **Merkle ledger**" - and the quote itself does mention that capability
 
 ## Downstream: implementations that would consume a finding
 
