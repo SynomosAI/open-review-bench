@@ -26,6 +26,7 @@ CODES = {
     "L11": ("class-unknown", "the device class is not one this module knows"),
     "L12": ("owner-absent", "no owner, so the approver has nothing to be compared with"),
     "L13": ("evidence-kind-absent", "an evidence item says what it references but not what it is"),
+    "L14": ("evidence-ref-malformed", "an evidence reference is not shaped like a reference this set uses"),
     "S01": ("tier-absent", "the supplier's tier is not named or not known"),
     "S02": ("qualification-absent", "no qualification evidence with a reference and a validity date"),
     "S03": ("audit-expired", "the audit's validity ended before the as_of date"),
@@ -50,7 +51,8 @@ CODES = {
     "F11": ("vigilance-other-device", "the closure and the vigilance record it names cannot be shown"
                                       " to be about the same intended use: one names none, or they differ"),
     "F12": ("date-not-a-date", "a step or the closure carries a string a calendar cannot produce"),
-    "F13": ("step-unattributed", "a step names nobody who performed it, so who acted cannot be read"),    "R01": ("report-closure-absent", "a report that names no closure it belongs to"),
+    "F13": ("step-unattributed", "a step names nobody who performed it, so who acted cannot be read"),
+    "R01": ("report-closure-absent", "a report that names no closure it belongs to"),
     "R02": ("report-closure-unresolved", "the named closure is not in this set"),
     "R03": ("report-late", "the report is dated beyond the window the rule allows"),
     "R04": ("report-body-absent", "no incident description or seriousness classification"),
@@ -60,6 +62,20 @@ CODES = {
 }
 
 STAGE_VERDICTS = ("pass", "fail", "cannot-determine")
+
+# A reference here is not a file that can be opened; there is nothing in this repository to open it
+# against. What can still be required is that it be shaped like the references this set uses:
+# a namespace, a slash, and a term. "forty x's" is not a weaker reference than `doc/xyz`, it is not
+# a reference at all, and it used to be accepted because nobody looked past "not empty".
+REF_NAMESPACES = ("doc", "cert", "audit", "capa", "flow", "cn", "verify", "process")
+
+
+def _ref_problem(value):
+    text = str(value).strip()
+    head, _, term = text.partition("/")
+    if head not in REF_NAMESPACES or not term:
+        return True
+    return any(ch not in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789._-" for ch in term)
 
 
 def _blank(value):
@@ -156,6 +172,10 @@ def judge_stage(record, stages_doc):
         # discarded -- so a record could carry a claim with no subject and still read pass.
         if _blank(e.get("kind")):
             return "cannot-determine", "L13"
+        # Nothing can be opened at a reference, but a string that is not shaped like one is not a
+        # reference with a weaker guarantee -- it is a string standing where a reference goes.
+        if _ref_problem(e.get("ref")):
+            return "cannot-determine", "L14"
         # "not-a-date" is a string, so the blank test above let it through: a stage whose evidence
         # was produced "yesterday" came back pass. A day the calendar cannot produce is the same
         # defect as no day at all -- undated evidence -- so it keeps the same code.

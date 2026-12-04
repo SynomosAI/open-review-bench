@@ -93,8 +93,22 @@ def s_lifecycle_fields():
                 nsilent = int(part.split("=", 1)[1])
             elif part.startswith("silent_keys="):
                 nkeys = set(x.split("=", 1)[0] for x in part.split("=", 1)[1].split(",") if x)
-        if nsilent > 268:
-            bad.append("nested wrong values that still pass grew to %d (was 268)" % nsilent)
+        if nsilent > 174:
+            bad.append("nested wrong values that still pass grew to %d (was 174)" % nsilent)
+        # Where the silence sits, not just how much of it there is: the receipt names the sub-field,
+        # so a reader can see which judge still does not look at which reference.
+        nplaces = {}
+        for part in ntxt.split():
+            if part.startswith("places="):
+                for item in part.split("=", 1)[1].split(","):
+                    if "=" in item:
+                        k, v = item.rsplit("=", 1)
+                        nplaces[k] = int(v)
+        if sum(nplaces.values()) != nsilent:
+            bad.append("the nested place breakdown does not add up to the silent total")
+        if nplaces.get("steps.ref", 0) == 0:
+            bad.append("no closure step reference is silent any more; the claim that the closure"
+                       " judge still ignores them is no longer true and must be withdrawn")
         if nkeys - known_nested:
             bad.append("the judge now also ignores sub-fields inside %s"
                        % ",".join(sorted(nkeys - known_nested)))
@@ -297,6 +311,23 @@ def s_lifecycle_fields():
 
     # the stage came back pass. A day no calendar produces must judge the same as no day at all.
     import copy
+    # A reference cannot be opened against anything in this repository, so "unresolved" is not a
+    # test that can be run. What can be run: a string that is not shaped like one of the namespaces
+    # this set uses is not a reference, and it used to pass because the only question asked of it
+    # was whether it was empty.
+    base = next((r for r in space_doc["records"] if r.get("id") == "L1-design"), None)
+    for bad_ref in ("x" * 40, "doc/", "somewhere/else", "doc/two words"):
+        probe = copy.deepcopy(base)
+        probe["evidence"][0]["ref"] = bad_ref
+        probe["id"] = "probe-ref"
+        if _judge.judge_stage(probe, stages_doc) != ("cannot-determine", "L14"):
+            bad.append("the reference %r was accepted" % bad_ref)
+    probe = copy.deepcopy(base)
+    probe["evidence"][0]["ref"] = "doc/xyz-1.2_a"
+    probe["id"] = "probe-ref-good"
+    if _judge.judge_stage(probe, stages_doc)[1] == "L14":
+        bad.append("a well-formed reference was rejected as malformed")
+
     # Evidence is a kind, a reference and a date. Two of the three were required; an item with no
     # kind counted toward nothing and was discarded in silence.
     base = next((r for r in space_doc["records"] if r.get("id") == "L1-design"), None)
@@ -380,7 +411,7 @@ def s_lifecycle_fields():
         for part in alt_run["out"].split():
             if part.startswith("records_sha256="):
                 alt_sha = part.split("=", 1)[1]
-        if not alt_sha or alt_sha == want or "records=108" not in alt_run["out"]:
+        if not alt_sha or alt_sha == want or "records=109" not in alt_run["out"]:
             bad.append("a different set of the same size was not told apart from the fixture set")
         # --records must reach the four diagnostics; it used to be parsed after they had already
         # read the shipped fixtures, so the flag was silently ignored on exactly the runs that

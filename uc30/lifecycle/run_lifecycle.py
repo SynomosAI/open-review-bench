@@ -126,10 +126,20 @@ def render(stages_doc, verdicts):
         " -- unless it was the only evidence of a required kind, in which case the earlier `L05`"
         " fires first, because then the record has no evidence at all rather than one bad item.",
         "",
+        "And the reference itself. Nothing here can open `doc/c10ii-0` -- there is no document store in"
+        " this repository, so \"resolves nowhere\" is not a test anyone can run. What was still true is"
+        " that the only question asked of a reference was whether it was empty, so forty x's sat in a"
+        " record as a reference. It is now `L14`, evidence-ref-malformed: the string must name one of"
+        " the namespaces this set uses (`doc`, `cert`, `audit`, `capa`, `flow`, `cn`, `verify`,"
+        " `process`), a slash, and a term. That is a weaker claim than resolution and it is stated as"
+        " such: it says the string is shaped like a reference, not that the reference exists.",
+        "",
         "Before the discount, one hole closed this round: a closure step is a reference, a date and"
         " a party, and the party was optional. Blank the party who verified effectiveness and the"
         " self-verification check had nothing to compare, so a rule was defeated by saying less."
         " A step that names nobody is now `F13`, step-unattributed -- not `F05`, because the step is"
+        " there, only anonymous.",
+        "",
         " And once more, in the same family: the closure compares its intended use with the one the"
         " vigilance record names, and comparing two blanks finds them equal. Both blanked, the check"
         " passed. `F11` now covers absent as well as different, which is what `R05` already did on"
@@ -146,14 +156,14 @@ def render(stages_doc, verdicts):
         " cannot grow in silence.",
         "",
         "One number to discount every `pass` by: `--nested` changes values inside list and object"
-        " fields, one sub-field at a time, and 268 of 4,968 such changes still come back pass -- a"
+        " fields, one sub-field at a time, and 174 of 5,016 such changes still come back pass -- a"
         " flow-down naming a supplier in no chain, an evidence reference that is forty x's, a step"
         " performed by nobody. The judge types those sub-fields and then stops looking. The count is"
-        " printed by the tool so it cannot drift unremarked: 150 under `ref`, 78 under `kind`, 34"
+        " printed by the tool so it cannot drift unremarked: 78 under `kind`, 56 under `ref`, 34"
         " under `by`, 6 under `supplier`. Those six are not a hole: a tier-2 flow-down may name a"
         " party this record set holds no record for, because you flow requirements down to parties"
         " you do not audit -- fixture `S7-tier2-flowdown` pins that as a pass. The upward `chain`"
-        " rule is the opposite on purpose, and says so. The other 262 are holes, and they are the"
+        " rule is the opposite on purpose, and says so. The other 168 are holes, and they are the"
         " 262 this page is telling you to discount.",
         "",
         "## What the class adds",
@@ -376,6 +386,12 @@ def render(stages_doc, verdicts):
         "除非它正是某项必需种类唯一的证据，那时先触发 `L05`，因为那说明这份记录根本没有证据，"
         "而不是有一条坏证据。",
         "",
+        "还有引用本身。这里没有任何东西能打开 `doc/c10ii-0`——仓库里没有文档库，所以“解析不到”根本不是"
+        "一个能跑的测试。仍然成立的是：过去对引用的唯一问题就是“空不空”，于是一串四十个 x 也能当引用躺在"
+        "记录里。现在判 `L14`（evidence-ref-malformed）：这串字必须由本集使用的一个命名空间（`doc`、"
+        "`cert`、`audit`、`capa`、`flow`、`cn`、`verify`、`process`）、一个斜杠和一段词组成。这比“能解析”"
+        "弱，而且就这样写明：它只保证长得像引用，不保证引用存在。",
+        "",
         "它要记录持有什么之前，先说一处本轮补掉的：闭环的每一步是“引用、日期、执行人”三件，"
         "其中执行人以前可以不写。把核实效性那一步的执行人留空，自核校验就没有可比的对手，"
         "于是一条规则靠少说一句就被绕过去了。现在不写执行人的步骤判 `F13` step-unattributed——"
@@ -392,12 +408,12 @@ def render(stages_doc, verdicts):
         "空值落在哪个分支就落在哪个分支。每一处都有理由。",
         "",
         "还有一个该用来折算每个 `pass` 的数字：`--nested` 逐个改动列表与对象字段内部的值，"
-        "4,968 次里有 268 次仍然判 pass——流转链点名了一个哪条链里都没有的供应商、证据引用是四十个 x、"
+        "5,016 次里有 174 次仍然判 pass——流转链点名了一个哪条链里都没有的供应商、证据引用是四十个 x、"
         "某一步没有任何人执行。这些子字段只被检查了类型，之后就没人再看。这个数由工具自己打印，"
-        "所以它不会无声地变：`ref` 150、`kind` 78、`by` 34、`supplier` 6。"
+        "所以它不会无声地变：`kind` 78、`ref` 56、`by` 34、`supplier` 6。"
         "这 6 个不是漏洞：二级供应商的向下流转可以点名一个本记录集里没有记录的当事方——"
         "你把要求下发给你不审的供应商，夹具 `S7-tier2-flowdown` 就把这钉成 pass。"
-        "向上的 `chain` 规则刻意相反，页面上也写明了。另外 262 个是漏洞，也正是本页让你打折的那 262 个。",
+        "向上的 `chain` 规则刻意相反，页面上也写明了。另外 168 个是漏洞，也正是本页让你打折的那 168 个。",
         "",
         "## 它要记录持有什么",
         "",
@@ -755,6 +771,7 @@ def nested(path=RECORDS):
     bad_values = [True, -1, 3.5, [], {}, "  ", "x" * 40, "2026-02-31"]
     cases = silent = 0
     keys = {}
+    places = {}
     for i, r in enumerate(records):
         for field, value in r.items():
             # `expect` is the answer key, not a field the judge reads.
@@ -776,11 +793,16 @@ def nested(path=RECORDS):
                         if out[i]["verdict"] == "pass":
                             silent += 1
                             keys[sub] = keys.get(sub, 0) + 1
+                            where = "%s.%s" % (field, sub)
+                            places[where] = places.get(where, 0) + 1
     print("nested v1 records_sha256=%s cases=%d silent=%d silent_keys=%s open=%s by_design=%s"
           % (records_fingerprint(path), cases, silent,
              ",".join("%s=%d" % kv for kv in sorted(keys.items())) or "none",
              ",".join("%s=%d" % (k, keys[k]) for k in sorted(keys) if k in NESTED_OPEN) or "none",
              ",".join("%s=%d" % (k, keys[k]) for k in sorted(keys) if k not in NESTED_OPEN)
+             or "none"))
+    print("nested places=%s"
+          % (",".join("%s=%d" % kv for kv in sorted(places.items(), key=lambda kv: (-kv[1], kv[0])))
              or "none"))
     return 0
 
