@@ -16,6 +16,17 @@ import judge  # noqa: E402
 
 STAGES = os.path.join(HERE, "stages.json")
 RECORDS = os.path.join(HERE, "records.json")
+
+
+def records_fingerprint(path=RECORDS):
+    """The first 16 hex digits of the records file as bytes, before any parsing.
+
+    Every receipt this file prints is a statement about one particular set of records, so every
+    receipt carries this. A diagnosis ("mutation v1 blanks=682") that names no set is a sentence
+    about nothing in particular, and there are four such receipts beside the main one.
+    """
+    with open(path, "rb") as fh:
+        return hashlib.sha256(fh.read()).hexdigest()[:16]
 def check_stage_quotes(stages_doc):
     """A stage may carry a quote; if it does, the sentence must appear verbatim in one of the
     captured texts, and the quote must name a paragraph. A stage without a quote is reported as
@@ -218,7 +229,10 @@ def render(stages_doc, verdicts):
         "",
         "`records_sha256` is the first 16 hex digits of the records file as bytes, taken before"
         " parsing: a claim about a set is a claim about *that* file, and a receipt that names only"
-        " the count would let two different files of 105 records pass for one another.",
+        " the count would let two different files of 105 records pass for one another. The four"
+        " diagnostic receipts (`mutation`, `reverse`, `vacuity`, `metamorphic`) carry it too: a"
+        " count of blanks without the set it was counted on is a sentence about nothing in"
+        " particular.",
         "",
         "`set_completeness` is about the record set, not about any one record, and it is SPDX 3's"
         " vocabulary rather than mine: a set of records is complete, known to be incomplete, or not"
@@ -382,7 +396,9 @@ def render(stages_doc, verdicts):
                                                             len(verdicts)),
         "",
         "`records_sha256` 是记录文件**按字节**（解析之前）的前 16 位十六进制：对集合的主张，是对**那个文件**"
-        "的主张；回执只写条数的话，两个都是 105 条的不同文件就能互相顶替。",
+        "的主张；回执只写条数的话，两个都是 105 条的不同文件就能互相顶替。四个诊断回执"
+        "（`mutation`、`reverse`、`vacuity`、`metamorphic`）也带着它：一个空位数，若不说清楚是在哪一批"
+        "记录上数出来的，就是一句没有对象的话。",
         "",
         "`set_completeness` 说的是**记录集**，不是某一条记录，词也不是我造的：SPDX 3 里一个集合要么完整、"
         "要么已知不完整、要么两种都不主张。本次取第三种。`--completeness complete`（或 `incomplete`）"
@@ -558,8 +574,8 @@ def metamorphic():
         else:
             held += 1
 
-    print("metamorphic v1 cases=%d held=%d violated=%d violated_ids=%s"
-          % (held + len(violated), held, len(violated),
+    print("metamorphic v1 records_sha256=%s cases=%d held=%d violated=%d violated_ids=%s"
+          % (records_fingerprint(), held + len(violated), held, len(violated),
              ",".join(violated) if violated else "none"))
     return 0 if not violated else 1
 
@@ -619,8 +635,9 @@ def mutation():
             if got != base[r["id"]]:
                 moved[k] = moved.get(k, 0) + 1
     silent = [k for k in carried if moved.get(k, 0) == 0]
-    print("mutation v1 blanks=%d moved=%d silent=%d silent_keys=%s"
-          % (blanks, sum(moved.values()), len(silent), ",".join(sorted(silent)) or "none"))
+    print("mutation v1 records_sha256=%s blanks=%d moved=%d silent=%d silent_keys=%s"
+          % (records_fingerprint(), blanks, sum(moved.values()), len(silent),
+             ",".join(sorted(silent)) or "none"))
     return 0
 
 
@@ -665,8 +682,9 @@ def reverse():
             moved += 1
         else:
             stubborn.append(r["id"])
-    print("reverse v1 undetermined=%d filled_blanks=%d moved=%d stayed=%d stayed_ids=%s"
-          % (len(undetermined), filled, moved, len(stubborn), ",".join(stubborn) or "none"))
+    print("reverse v1 records_sha256=%s undetermined=%d filled_blanks=%d moved=%d stayed=%d stayed_ids=%s"
+          % (records_fingerprint(), len(undetermined), filled, moved, len(stubborn),
+             ",".join(stubborn) or "none"))
     return 0
 
 
@@ -692,8 +710,9 @@ def vacuity():
     differs_pass = sum(d["not_pass"] for d in kinds.values())
     differs_fail = sum(d["not_fail"] for d in kinds.values())
     parts = ",".join("%s=%d/%d" % (k, d["not_pass"], d["n"]) for k, d in sorted(kinds.items()))
-    print("vacuity v1 records=%d differs_from_always_pass=%d differs_from_always_fail=%d by_kind=%s"
-          % (total, differs_pass, differs_fail, parts))
+    print("vacuity v1 records_sha256=%s records=%d differs_from_always_pass=%d"
+          " differs_from_always_fail=%d by_kind=%s"
+          % (records_fingerprint(), total, differs_pass, differs_fail, parts))
     return 0
 
 

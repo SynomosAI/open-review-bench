@@ -105,7 +105,7 @@ python uc30/lifecycle/run_lifecycle.py --json     # 同样的内容，给机器�
 
 回执行：`lifecycle v1 stages=13 codes=41 records=105 records_sha256=84634ab17efa5375 set_completeness=no-assertion ... result=PASS`。
 
-`records_sha256` 是记录文件**按字节**（解析之前）的前 16 位十六进制：对集合的主张，是对**那个文件**的主张；回执只写条数的话，两个都是 105 条的不同文件就能互相顶替。
+`records_sha256` 是记录文件**按字节**（解析之前）的前 16 位十六进制：对集合的主张，是对**那个文件**的主张；回执只写条数的话，两个都是 105 条的不同文件就能互相顶替。四个诊断回执（`mutation`、`reverse`、`vacuity`、`metamorphic`）也带着它：一个空位数，若不说清楚是在哪一批记录上数出来的，就是一句没有对象的话。
 
 `set_completeness` 说的是**记录集**，不是某一条记录，词也不是我造的：SPDX 3 里一个集合要么完整、要么已知不完整、要么两种都不主张。本次取第三种。`--completeness complete`（或 `incomplete`）必须同时给出 `--basis` 说明理由，否则直接拒跑——文件内部没有任何东西能证明这批记录就是全集，是有人挑的，回执应当这么说。被接受的主张会印出 `basis_chars` 与 `basis_sha256`（依据句的前 16 位十六进制指纹），这样日后能拿出那句话来对上，而不必让回执背着一段话；没有依据的主张，这两项都不出现。
 

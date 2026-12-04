@@ -133,6 +133,9 @@ def s_lifecycle_fields():
     if got != want:
         bad.append("the receipt does not identify the set of records it judged (%r, file hashes %r)"
                    % (got, want))
+    for label, res in (("mutation", m), ("reverse", r), ("vacuity", v), ("metamorphic", mf)):
+        if "records_sha256=" + want not in res["out"]:
+            bad.append("the %s receipt does not name the set it was run on" % label)
     # Two sets with the same count and the same ids are still two sets; the receipt must not let a
     # reader think a claim about one is a claim about the other.
     alt = os.path.join(HERE, "uc30", "lifecycle", "_set_probe.json")
