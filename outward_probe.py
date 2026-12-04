@@ -36,10 +36,21 @@ def declared():
     return sorted(d["urls"]["items"])
 
 
-def one(url, tries=2, timeout=15):
-    rec = {"url": url, "checked_at": dt.datetime.now().astimezone().isoformat(timespec="seconds")}
-    last = None
-    for _ in range(tries):
+def one(url, tries=3, timeout=20, pause=5):
+    """Fetch one URL and say which of three things happened.
+
+    `reached` used to mean "the server answered", 404 included, so a declared page that had been
+    deleted read as reached and the receipt overstated the surface. A server that answers 404 has
+    answered, and what it answered is that the page is not there: that is `answered_error`, not
+    `reached`. A server that never answers is `unreachable_this_run`, and no answer is a claim too,
+    so it takes three looks with a pause between them before it is written down -- on 2026-12-05 a
+    single fetch said a competitor's page had lost a sentence it had never lost, and the same haste
+    here would have written off a page that one retry would have found.
+    """
+    rec = {"url": url, "checked_at": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
+           "looks": 0, "errors": []}
+    for attempt in range(tries):
+        rec["looks"] = attempt + 1
         try:
             req = urllib.request.Request(url, headers=UA)
             with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -48,12 +59,17 @@ def one(url, tries=2, timeout=15):
                            door=bool(DOOR.search(r.geturl() or "")), outcome="reached")
                 return rec
         except urllib.error.HTTPError as e:
+            rec["errors"].append("HTTP %s" % e.code)
             rec.update(status=e.code, final_url=getattr(e, "url", url), bytes=0,
-                       door=bool(DOOR.search(getattr(e, "url", url) or "")), outcome="reached")
+                       door=bool(DOOR.search(getattr(e, "url", url) or "")),
+                       outcome="answered_error")
             return rec
         except Exception as e:  # noqa: BLE001
-            last = type(e).__name__
-    rec.update(status=0, final_url=url, bytes=0, door=False, outcome="unreachable_this_run", error=last)
+            rec["errors"].append(type(e).__name__)
+            if attempt + 1 < tries:
+                time.sleep(pause)
+    rec.update(status=0, final_url=url, bytes=0, door=False, outcome="unreachable_this_run",
+               error=rec["errors"][-1] if rec["errors"] else None)
     return rec
 
 
@@ -67,15 +83,19 @@ def probe():
         "universe": len(urls),
         "counts": {
             "reached": sum(1 for r in rows if r["outcome"] == "reached"),
+            "answered_error": sum(1 for r in rows if r["outcome"] == "answered_error"),
             "unreachable_this_run": sum(1 for r in rows if r["outcome"] == "unreachable_this_run"),
             "login_door": sum(1 for r in rows if r.get("door")),
+            "looked_more_than_once": sum(1 for r in rows if (r.get("looks") or 0) > 1),
         },
         "rows": rows,
     }
     json.dump(doc, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print("%d urls: %d reached, %d unreachable this run, %d login doors -> outward/last-probe.json" % (
-        doc["universe"], doc["counts"]["reached"], doc["counts"]["unreachable_this_run"],
-        doc["counts"]["login_door"]))
+    print("%d urls: %d reached, %d answered with an error, %d unreachable after repeats, "
+          "%d login doors, %d needed more than one look -> outward/last-probe.json" % (
+              doc["universe"], doc["counts"]["reached"], doc["counts"]["answered_error"],
+              doc["counts"]["unreachable_this_run"], doc["counts"]["login_door"],
+              doc["counts"]["looked_more_than_once"]))
     for r in rows:
         if r["outcome"] != "reached" or r.get("door"):
             print("  %-4s %s %s" % (r["status"], "DOOR" if r.get("door") else "----", r["url"][:100]))
@@ -94,6 +114,24 @@ def check(now=None):
     for r in d.get("rows", []):
         if not r.get("checked_at"):
             bad.append("no checked_at: " + r["url"])
+        # A declared page that answers 404 is a declared page that is not there. Reading that as
+        # "reached" made the receipt claim a surface the reader would not find.
+        if r.get("outcome") == "answered_error":
+            bad.append("declared page answered %s, so it is not there: %s"
+                       % (r.get("status"), r["url"]))
+        if r.get("outcome") not in ("reached", "answered_error", "unreachable_this_run"):
+            bad.append("outcome %r is not one of the three this probe can report: %s"
+                       % (r.get("outcome"), r["url"]))
+        if r.get("outcome") == "unreachable_this_run" and (r.get("looks") or 0) < 2:
+            bad.append("written off after %s look, not confirmed: %s"
+                       % (r.get("looks"), r["url"]))
+    counts = d.get("counts") or {}
+    if counts:
+        summed = sum(counts.get(k, 0) for k in ("reached", "answered_error",
+                                                "unreachable_this_run"))
+        if summed != len(d.get("rows", [])):
+            bad.append("the counts add up to %d and there are %d rows"
+                       % (summed, len(d.get("rows", []))))
     probed = dt.datetime.fromisoformat(d["probed_at"])
     now = now or dt.datetime.now().astimezone()
     if now - probed > MAX_AGE:
@@ -118,6 +156,39 @@ def selftest():
     if d.get("probed_at"):
         old = dt.datetime.fromisoformat(d["probed_at"]) + dt.timedelta(days=30)
         checks.append(("a 30-day-old receipt is refused", check(now=old) != []))
+    # The two claims this probe used to make for free: that a 404 is a reach, and that one failed
+    # look is enough to write a page off. Both are asserted here as things check() must refuse.
+    def mutated(change):
+        m = json.loads(json.dumps(d))
+        change(m)
+        p = os.path.join(HERE, "outward", "_tmp_probe.json")
+        json.dump(m, open(p, "w", encoding="utf-8"))
+        saved, globals()["OUT"] = OUT, p
+        try:
+            return check()
+        finally:
+            globals()["OUT"] = saved
+            os.remove(p)
+
+    def as_404(m):
+        m["rows"][0].update(outcome="answered_error", status=404)
+        m["counts"]["reached"] -= 1
+        m["counts"]["answered_error"] = m["counts"].get("answered_error", 0) + 1
+
+    checks.append(("a declared page that answered 404 is refused",
+                   mutated(as_404) != []))
+
+    def one_look(m):
+        m["rows"][-1].update(outcome="unreachable_this_run", looks=1, status=0)
+
+    checks.append(("a page written off after one look is refused",
+                   mutated(one_look) != []))
+
+    def miscount(m):
+        m["counts"]["reached"] += 1
+
+    checks.append(("counts that do not add up are refused", mutated(miscount) != []))
+
     ok = all(v for _, v in checks)
     for n, v in checks:
         print("%s %s" % ("ok  " if v else "FAIL", n))
