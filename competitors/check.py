@@ -434,6 +434,14 @@ def problems(doc=None):
                            "page line does not say which (%s)"
                            % (who, ", ".join(wrap_parts(r)) if wrap_parts(r) else "a quotation",
                               "missing: " + ", ".join(missing) if missing else "no notice"))
+        if r.get("context_moved") and hit:
+            if CTX_NOTICE not in hit[0]:
+                out.append("%s: the words around its quotation were rewritten and the page line does "
+                           "not say so, so the sentence reads as standing where we left it" % who)
+        if r.get("context_moved") and not re.match(
+                r"^[0-9a-f]{16}$", str(r.get("quote_context_sha256") or "")):
+            out.append("%s: says its surroundings moved without a fingerprint of those surroundings"
+                       % who)
         if r.get("body_moved") and hit:
             if BODY_NOTICE not in hit[0]:
                 out.append("%s: its page changed since the last reading and the page line does not "
@@ -694,6 +702,17 @@ def read_page(r, body, raw, route="raw"):
     # read two ways, and comparing them reports a change that happened in our reader, not on their
     # page. Only a reading taken the same way as the last one is allowed to say "moved".
     r["body_route"] = route
+    # A whole-page fingerprint can only say "something moved". The sentence we quote is the claim we
+    # make, so what matters is whether the page rewrote the words immediately around it: the same
+    # claim standing in a rewritten paragraph is a different claim about the same words.
+    if at >= 0 and q:
+        near = squash(body[max(0, at - 300):qend + 300])
+        r["quote_context_sha256"] = hashlib.sha256(
+            near.encode("utf-8", "replace")).hexdigest()[:16]
+        r["quote_context_chars"] = len(near)
+    else:
+        r["quote_context_sha256"] = None
+        r["quote_context_chars"] = 0
     words = ASPECTS.get(str(r.get("unsupported_aspect") or ""), ())
     r["gap_word_count"] = sum(len(re.findall(w, body, re.I)) for w in words)
     r["gap_quotable_count"] = count_quotable(body, words)
@@ -814,9 +833,13 @@ def probe():
             # the reading date is the date this measurement happened, not the date the row was written
             r["read_date"] = time.strftime("%Y-%m-%d", time.localtime())
             r["measured_at"] = time.strftime("%Y-%m-%dT%H:%M:%S%z", time.localtime())
+            was_ctx = r.get("quote_context_sha256")
             moved, basis = body_verdict(was_body, was_route, r)
             r["body_moved"] = moved
             r["body_basis_changed"] = basis
+            same_route = basis is False and was_route is not None and was_route == r.get("body_route")
+            r["context_moved"] = bool(was_ctx) and same_route and bool(
+                r.get("quote_context_sha256")) and r["quote_context_sha256"] != was_ctx
             if r["body_basis_changed"]:
                 r["refetch"] = r.get("refetch") or (
                     "read by a different route than the last time, so the two fingerprints are not "
@@ -826,6 +849,7 @@ def probe():
         print("%-12s %-5s anchor=%-5s %s" % (r["id"], r["status"], r.get("anchor_found"), r["url"]))
     doc["read_on"] = max(r["read_date"] for r in doc["rows"])
     doc["bodies_moved"] = sorted(r["id"] for r in doc["rows"] if r.get("body_moved"))
+    doc["contexts_moved"] = sorted(r["id"] for r in doc["rows"] if r.get("context_moved"))
     with open(ROWS, "w", encoding="utf-8") as f:
         json.dump(doc, f, indent=1, ensure_ascii=False)
         f.write("\n")
@@ -901,6 +925,7 @@ def record(doc):
         "unmeasured": [r["id"] for r in rows if r.get("unmeasured_reason")],
         "moved_since_previous": moved,
         "bodies_moved": sorted(r["id"] for r in rows if r.get("body_moved")),
+        "contexts_moved": sorted(r["id"] for r in rows if r.get("context_moved")),
         "prev": line_hash(prev) if prev else None,
         "readings": [[r["id"], r.get("reachable"), r.get("quote_found"), r.get("quote_verbatim"),
                       r.get("quote_alternative_found"), r.get("quote_alternative_verbatim"),
@@ -908,8 +933,10 @@ def record(doc):
     }
     with open(HISTORY, "a", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(line, ensure_ascii=False, sort_keys=True) + "\n")
-    print("history: %d rows, digest %s, %d readings moved, %d pages changed their bytes"
-          % (line["rows"], line["digest"], len(moved), len(line["bodies_moved"])))
+    print("history: %d rows, digest %s, %d readings moved, %d pages changed their bytes, "
+          "%d quotations now sit in rewritten surroundings"
+          % (line["rows"], line["digest"], len(moved), len(line["bodies_moved"]),
+             len(line["contexts_moved"])))
 
 
 HEADS = {
@@ -923,6 +950,7 @@ HEADS = {
 KIND_ZH = {"sentence": "\u6574\u53e5", "run": "\u7247\u6bb5"}
 
 BODY_NOTICE = "their page changed since the last reading, and the quotation still stands"
+CTX_NOTICE = "the words around our quotation were rewritten since the last reading"
 
 
 def zh_block(doc=None):
@@ -992,10 +1020,14 @@ def render(doc=None):
         "quotation still stands. A fingerprint counts only between readings taken the same way: the "
         "raw file and the api envelope wrapped around it are one page read twice, and comparing them "
         "would report a change in our reader rather than on their page, so a row whose route changed "
-        "is not compared and says so. This reading found %d of %d pages changed since the previous "
-        "one, of which %d still contain our quotation."
-        % (BODY_NOTICE, len(doc.get("bodies_moved") or ()), len(doc["rows"]),
-           sum(1 for r in doc["rows"] if r.get("body_moved") and r.get("quote_found"))),
+        "is not compared and says so. A whole-page fingerprint cannot say which part moved, so the "
+        "words immediately around each quotation are fingerprinted too: a quotation that still stands "
+        "in a rewritten paragraph is a different claim about the same words, and is marked **%s**. "
+        "This reading found %d of %d pages changed since the previous one, of which %d still contain "
+        "our quotation, and %d quotations whose surroundings were rewritten."
+        % (BODY_NOTICE, CTX_NOTICE, len(doc.get("bodies_moved") or ()), len(doc["rows"]),
+           sum(1 for r in doc["rows"] if r.get("body_moved") and r.get("quote_found")),
+           len(doc.get("contexts_moved") or ())),
         "",
         "Each probe appends one line to `competitors/history.jsonl`: the date, how many rows were "
         "read, which of them moved since the line before, and a digest of the readings. Each line "
@@ -1018,6 +1050,8 @@ def render(doc=None):
                 note += " — measured via %s" % _host(via)
             if r.get("body_moved"):
                 note += " — %s" % BODY_NOTICE
+            if r.get("context_moved"):
+                note += " — %s" % CTX_NOTICE
             if r.get("quote_spans_wrap") or r.get("quote_alternative_spans_wrap") or r.get("anchor_spans_wrap"):
                 note += " — %s: %s" % (WRAP_NOTICE, ", ".join(wrap_parts(r)))
             out.append("- **%s** — %s, read %s — <%s> — we lack: %s%s"
@@ -1296,6 +1330,15 @@ def selftest():
         None, None, {"body_sha256": "bbbb", "body_route": "raw"}) == (False, False)
     c["a_reading_from_before_routes_were_recorded_is_a_first_reading"] = body_verdict(
         "aaaa", None, {"body_sha256": "bbbb", "body_route": "raw"}) == (False, False)
+    ctx_row = json.loads(json.dumps(doc))
+    ctx_row["rows"][0]["context_moved"] = True
+    ctx_row["rows"][0]["quote_context_sha256"] = "0123456789abcdef"
+    c["a_quotation_left_standing_in_a_rewritten_paragraph_is_refused_unless_the_page_says_so"] = any(
+        "words around its quotation were rewritten" in p for p in problems(ctx_row))
+    ctx_hash = json.loads(json.dumps(ctx_row))
+    ctx_hash["rows"][0]["quote_context_sha256"] = None
+    c["a_surroundings_change_without_a_fingerprint_is_caught"] = any(
+        "without a fingerprint of those surroundings" in p for p in problems(ctx_hash))
     changed_body = json.loads(json.dumps(doc))
     changed_body["rows"][0]["body_moved"] = True
     c["a_page_that_changed_while_its_quote_stood_is_refused_unless_the_page_says_so"] = any(
