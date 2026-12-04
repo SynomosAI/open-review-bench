@@ -50,6 +50,11 @@ VAGUE = ("everything", "all of the row", "the whole row", "supports all", "entir
 # are different facts and only one of them is about the other work.
 UNMEASURED = ("network", "http")
 NOT_TODAY = "not measured today"
+WRAP_NOTICE = "only after collapsing line breaks"
+
+
+def _host(url):
+    return re.sub(r"^https?://", "", str(url or "")).split("/")[0]
 
 # What can be wrong with a sentence you did not choose, in a way a machine can check.
 # Every code below is verified against the page and the row - a reason that merely sounds
@@ -284,6 +289,14 @@ def problems(doc=None):
         elif r.get("quote_word_bounded") is not True:
             out.append("%s: its quoted run is cut mid-word, so it is not a quotation anyone could check"
                        % who)
+        if q and r.get("quote_found") is True:
+            if r.get("quote_verbatim") is True:
+                pass
+            elif r.get("quote_spans_wrap") is True:
+                pass  # the page-line rule below is where the notice is required
+            else:
+                out.append("%s: its quote is neither verbatim on the page nor recorded as spanning a "
+                           "wrap (re-run --probe)" % who)
         kind = r.get("quote_kind")
         if kind not in ("sentence", "run"):
             out.append("%s: does not say whether its quote is a whole sentence or a run of one"
@@ -393,6 +406,24 @@ def problems(doc=None):
         if r.get("unmeasured_reason") and hit and NOT_TODAY not in hit[0]:
             out.append("%s: its page line does not say it was not measured today, so an old reading "
                        "would read as a fresh one" % who)
+        if r.get("quote_spans_wrap") and hit and WRAP_NOTICE not in hit[0]:
+            out.append("%s: its quote is on the page only after the page's line breaks are collapsed, "
+                       "and the page line does not say so, so a reader would think the page prints it "
+                       "on one line" % who)
+        via = r.get("measured_via")
+        if via and r.get("url") and via != r["url"]:
+            host = _host(via)
+            if r.get("url_mirror") != via:
+                out.append("%s: says it was measured at %r, which is neither the cited url nor the "
+                           "mirror it declares" % (who, via))
+            elif hit and ("via " + host) not in hit[0]:
+                out.append("%s: was measured through %s rather than the url it cites, and the page "
+                           "line does not say so" % (who, host))
+        if r.get("url_mirror") and r.get("measured_via") == r.get("url"):
+            # a declared alternate route that the primary made unnecessary is not an error, but the
+            # row must still account for it: it is a url this repository would read instead
+            if not str(r.get("url_mirror")).startswith("https://"):
+                out.append("%s: its declared mirror is not an https url" % who)
         if r.get("what_we_lack") and hit and "lack" not in hit[0].lower():
             out.append("%s: the page line does not show what we lack" % who)
         for f, lab in (r.get("maps") or {}).items():
@@ -484,10 +515,60 @@ def count_quotable(body, words):
 
 def fetch_once(url, timeout=60):
     """One GET, decoded to text. A slow CDN is not evidence that a page is gone, so the
-    caller retries once before recording a failure."""
+    caller retries once before recording a failure.
+
+    Returns the status, the page as a reader sees it, and the bytes as the server sent them. The
+    second is what quotations are matched against; the third is what decides whether a quotation
+    needed its line breaks ironed out first.
+    """
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 orb-probe"})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.status, page_text(resp.read().decode("utf-8", "replace"))
+        raw = resp.read().decode("utf-8", "replace")
+        return resp.status, page_text(raw), raw
+
+
+def squash(text):
+    """A page wraps its lines where its editor did. A quotation assembled across a wrap is still the
+    page's own words, but it is not found verbatim, and the two cases must not look alike."""
+    return re.sub(r"\s+", " ", text)
+
+
+def find_run(body, phrase):
+    """Where a phrase sits in the body: verbatim, or only after collapsing line wraps.
+
+    Returns (start, end, verbatim). (-1, -1, False) when it is not there at all. The offsets are
+    into the unsquashed body, so the surrounding-text and word-boundary helpers still see the real
+    page. A wrapped match is a real quotation of the page's words, but it is not the same reading
+    as a verbatim one, and the row has to say which it got.
+    """
+    if not phrase:
+        return -1, -1, False
+    at = body.find(phrase)
+    if at >= 0:
+        return at, at + len(phrase), True
+    flat = squash(body)
+    hit = flat.find(squash(phrase))
+    if hit < 0:
+        return -1, -1, False
+    want = len(squash(phrase))
+    # map the squashed span back onto real offsets
+    def real(pos):
+        seen = 0
+        i = 0
+        while i < len(body) and seen < pos:
+            if body[i].isspace():
+                while i < len(body) and body[i].isspace():
+                    i += 1
+                seen += 1
+            else:
+                i += 1
+                seen += 1
+        return min(i, len(body))
+    start = real(hit)
+    end = real(hit + want)
+    while end > start and body[end - 1].isspace():
+        end -= 1
+    return start, end, False
 
 
 def probe():
@@ -495,16 +576,26 @@ def probe():
     doc = load_rows()
     for r in doc["rows"]:
         result = None
-        for attempt in (1, 2):
-            try:
-                result = fetch_once(r["url"])
+        used = None
+        err = None
+        routes = [r["url"]]
+        if r.get("url_mirror"):
+            routes.append(r["url_mirror"])
+        for route in routes:
+            result = None
+            for attempt in (1, 2):
+                try:
+                    result = fetch_once(route)
+                    used = route
+                    break
+                except Exception as e:
+                    err = e
+                    if attempt == 1:
+                        time.sleep(5)
+            if result is not None:
                 break
-            except Exception as e:
-                err = e
-                if attempt == 1:
-                    time.sleep(5)
         try:
-            status, body = result
+            status, body, raw = result
         except Exception:
             r["reachable"] = False
             r["status"] = getattr(err, "code", type(err).__name__)
@@ -514,6 +605,8 @@ def probe():
             r["last_good"] = {"date": r.get("read_date"),
                               "anchor_found": r.get("anchor_found"),
                               "quote_found": r.get("quote_found"),
+                              "quote_verbatim": r.get("quote_verbatim"),
+                              "quote_spans_wrap": r.get("quote_spans_wrap"),
                               "quote_word_bounded": r.get("quote_word_bounded"),
                               "quote_sentence_start": r.get("quote_sentence_start"),
                               "quote_alternative_found": r.get("quote_alternative_found"),
@@ -523,21 +616,28 @@ def probe():
             for k in ("anchor_found", "quote_found", "quote_word_bounded", "quote_sentence_start",
                       "quote_alternative_found", "quote_alternative_word_bounded"):
                 r[k] = None
+            r["measured_via"] = None
         else:
             r["reachable"] = 200 <= status < 400
             r["status"] = status
-            r["anchor_found"] = str(r.get("anchor") or "").lower() in body.lower()
+            r["measured_via"] = used
+            a_at, _, _ = find_run(body.lower(), (r.get("anchor") or "").lower())
+            r["anchor_found"] = a_at >= 0
             q = str(r.get("quote") or "")
-            at = body.find(q) if q else -1
+            at, qend, verbatim = find_run(body, q)
             r["quote_found"] = at >= 0
-            r["quote_word_bounded"] = bool(q) and at >= 0 and _bounded(body, at, len(q))
+            # the page's own bytes, tags and all: a quote that is only there after the reader's
+            # whitespace is collapsed has had its line breaks ironed out for it
+            r["quote_verbatim"] = bool(q) and q in raw
+            r["quote_spans_wrap"] = bool(r["quote_verbatim"]) is False and bool(q) and at >= 0
+            r["quote_word_bounded"] = bool(q) and at >= 0 and _bounded(body, at, qend - at)
             r["quote_sentence_start"] = bool(q) and at >= 0 and _sentence_start(body, at)
             r["quote_opens_after"] = ("(page start)" if at == 0 else
                                       body[max(0, at - 16):at].strip()) if at >= 0 else ""
             alt = str(r.get("quote_alternative") or "")
-            aat = body.find(alt) if alt else -1
+            aat, aend, _ = find_run(body, alt)
             r["quote_alternative_found"] = aat >= 0
-            r["quote_alternative_word_bounded"] = bool(alt) and aat >= 0 and _bounded(body, aat, len(alt))
+            r["quote_alternative_word_bounded"] = bool(alt) and aat >= 0 and _bounded(body, aat, aend - aat)
             words = ASPECTS.get(str(r.get("unsupported_aspect") or ""), ())
             r["gap_word_count"] = sum(len(re.findall(w, body, re.I)) for w in words)
             r["gap_quotable_count"] = count_quotable(body, words)
@@ -637,6 +737,11 @@ def render(doc=None):
             if r.get("unmeasured_reason"):
                 note = (" — %s (%s on %s); every reading below is from that date, not from today"
                         % (NOT_TODAY, r["unmeasured_reason"], r.get("read_date")))
+            via = r.get("measured_via")
+            if via and via != r.get("url"):
+                note += " — measured via %s" % _host(via)
+            if r.get("quote_spans_wrap"):
+                note += " — its quote %s" % WRAP_NOTICE
             out.append("- **%s** — %s, read %s — <%s> — we lack: %s%s"
                        % (r["work"], r["label"], r["read_date"], r["url"], r["what_we_lack"], note))
             out.append("  - what they specify: %s" % r["what_they_specify"])
@@ -868,6 +973,21 @@ def selftest():
     odd_reason["rows"][0]["unmeasured_reason"] = "too busy"
     c["a_reason_outside_the_closed_list_is_caught"] = any(
         "outside the closed list" in p for p in problems(odd_reason))
+    wrapped = json.loads(json.dumps(doc))
+    plain = next(r for r in wrapped["rows"] if r.get("quote_verbatim") is True)
+    plain["quote_spans_wrap"] = True
+    plain["quote_verbatim"] = False
+    c["a_quote_on_the_page_only_after_collapsing_line_breaks_is_refused_unless_the_page_says_so"] = any(
+        "line breaks are collapsed" in p for p in problems(wrapped))
+    mirrored = json.loads(json.dumps(doc))
+    mirrored["rows"][0]["url_mirror"] = "https://api.example.org/contents/x.md?ref=main"
+    mirrored["rows"][0]["measured_via"] = "https://api.example.org/contents/x.md?ref=main"
+    c["a_reading_taken_through_another_host_is_refused_unless_the_page_names_it"] = any(
+        "measured through" in p for p in problems(mirrored))
+    invented_via = json.loads(json.dumps(doc))
+    invented_via["rows"][0]["measured_via"] = "https://somewhere.example/that/row.json"
+    c["a_measurement_site_that_is_neither_the_url_nor_the_mirror_is_refused"] = any(
+        "neither the cited url nor the mirror" in p for p in problems(invented_via))
     c["findings_are_read_from_the_module"] = "scope_widens" in findings()
     ok = all(c.values())
     print(json.dumps({"ok": ok, "checks": c}, ensure_ascii=False, indent=2))
