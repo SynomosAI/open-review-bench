@@ -6,7 +6,7 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
 
 `verified_by` is `us` on every row. No author of these works has read this table, so nothing here is a statement from them about us.
 
-Each probe appends one line to `competitors/history.jsonl`: the date, how many rows were read, which of them moved since the line before, and a digest of the readings. The checker refuses this page if its readings disagree with the last line, so a row cannot move back to an older reading without a probe recording it.
+Each probe appends one line to `competitors/history.jsonl`: the date, how many rows were read, which of them moved since the line before, and a digest of the readings. Each line also names the hash of the line before it, so a line edited or removed in the middle breaks every link after it. The checker refuses this page if its readings disagree with the last line, so a row cannot move back to an older reading without a probe recording it.
 
 ## Upstream: the specifications this repository reviews
 

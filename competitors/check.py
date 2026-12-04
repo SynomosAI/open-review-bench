@@ -247,6 +247,16 @@ def _effective(r):
     return merged
 
 
+def chain_problem(hist):
+    """The first place the history stops being a chain of lines that name their predecessor."""
+    for i, entry in enumerate(hist):
+        want = line_hash(hist[i - 1]) if i else None
+        if entry.get("prev") != want:
+            return ("history line %d names a predecessor that is not the line before it, so the file "
+                    "was edited or an entry was removed" % (i + 1))
+    return None
+
+
 def problems(doc=None):
     doc = load_rows() if doc is None else doc
     vocab = doc["vocabulary"]
@@ -456,6 +466,9 @@ def problems(doc=None):
                    "any of them moved")
     if hist:
         last = hist[-1]
+        bad = chain_problem(hist)
+        if bad:
+            out.append(bad)
         if last.get("rows") != len(rows):
             out.append("the last probe in the history covered %s rows, and this table has %d"
                        % (last.get("rows"), len(rows)))
@@ -708,20 +721,34 @@ def reading_digest(rows):
     return hashlib.sha256(json.dumps(flat, sort_keys=True).encode("utf-8")).hexdigest()[:16]
 
 
+def line_hash(obj):
+    """The hash a history line's successor has to name.
+
+    Canonical over the parsed object, so it survives the file being read back, and computed over
+    every field including `prev` - which is what makes a deletion or an edit in the middle of the
+    file visible instead of silent.
+    """
+    return hashlib.sha256(json.dumps(obj, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+
+
 def record(doc):
     """Append one line to competitors/history.jsonl: what today's probe found, and what moved.
 
     A table that only ever shows its present state cannot be asked "did this change", and a row can
     quietly revert to an older reading without anything going red. Each probe therefore writes a
-    line, and the checker refuses a rows.json whose digest disagrees with the last line.
+    line, and the checker refuses a rows.json whose digest disagrees with the last line. Each line
+    also names the hash of the line before it, so the file is a chain: an entry removed or edited in
+    the middle breaks every link after it.
     """
     rows = doc["rows"]
     prev = None
+    prev_raw = None
     try:
         with open(HISTORY, encoding="utf-8") as f:
             for line in f:
                 if line.strip():
-                    prev = json.loads(line)
+                    prev_raw = line.strip()
+                    prev = json.loads(prev_raw)
     except OSError:
         prev = None
     moved = []
@@ -747,6 +774,7 @@ def record(doc):
         "wrapped": {name: sum(1 for r in rows if r.get(k)) for k, name in WRAP_PARTS},
         "unmeasured": [r["id"] for r in rows if r.get("unmeasured_reason")],
         "moved_since_previous": moved,
+        "prev": line_hash(prev) if prev else None,
         "readings": [[r["id"], r.get("reachable"), r.get("quote_found"), r.get("quote_verbatim"),
                       r.get("quote_alternative_found"), r.get("quote_alternative_verbatim"),
                       r.get("anchor_found")] for r in rows],
@@ -830,9 +858,10 @@ def render(doc=None):
         "here is a statement from them about us.",
         "",
         "Each probe appends one line to `competitors/history.jsonl`: the date, how many rows were "
-        "read, which of them moved since the line before, and a digest of the readings. The checker "
-        "refuses this page if its readings disagree with the last line, so a row cannot move back to "
-        "an older reading without a probe recording it.",
+        "read, which of them moved since the line before, and a digest of the readings. Each line "
+        "also names the hash of the line before it, so a line edited or removed in the middle breaks "
+        "every link after it. The checker refuses this page if its readings disagree with the last "
+        "line, so a row cannot move back to an older reading without a probe recording it.",
         "",
     ]
     for layer in LAYERS:
@@ -1115,6 +1144,13 @@ def selftest():
     moved_row["rows"][0]["quote_found"] = not moved_row["rows"][0]["quote_found"]
     c["a_reading_that_moved_without_a_probe_is_caught"] = any(
         "disagree with the last recorded probe" in p for p in problems(moved_row))
+    a1 = {"date": "2026-12-01", "rows": 1, "prev": None}
+    a2 = {"date": "2026-12-02", "rows": 1, "prev": line_hash(a1)}
+    a3 = {"date": "2026-12-03", "rows": 1, "prev": line_hash(a2)}
+    c["a_history_chain_that_links_is_accepted"] = chain_problem([a1, a2, a3]) is None
+    edited = [a1, dict(a2, rows=2), a3]
+    c["an_edited_history_line_breaks_the_chain"] = chain_problem(edited) is not None
+    c["a_removed_history_line_breaks_the_chain"] = chain_problem([a1, a3]) is not None
     c["findings_are_read_from_the_module"] = "scope_widens" in findings()
     ok = all(c.values())
     print(json.dumps({"ok": ok, "checks": c}, ensure_ascii=False, indent=2))
