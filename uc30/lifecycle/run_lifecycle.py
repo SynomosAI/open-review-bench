@@ -620,11 +620,15 @@ def reverse():
             if k in ("id", "kind", "expect"):
                 continue
             if val == "" or val == [] or val == {} or val is None:
-                # fill with a placeholder of the same kind, so the schema still holds
+                # fill with a placeholder of the same kind, using the sub-shape the
+                # schema declares for this field, so the record stays judgeable
+                spec = getattr(judge, "NESTED_SPEC", {}).get(k)
+                filler = {name: "filler" for name, types in (spec or {}).items()
+                          if isinstance(types, tuple) and str in types}
                 if isinstance(val, list):
-                    m[k] = [{"kind": "filler", "ref": "doc/filler"}]
+                    m[k] = [filler] if filler else [{"ref": "doc/filler"}]
                 elif isinstance(val, dict):
-                    m[k] = {"ref": "doc/filler"}
+                    m[k] = filler or {"ref": "doc/filler"}
                 elif val is None:
                     continue  # a missing tier is not something a placeholder can supply
                 else:

@@ -158,6 +158,12 @@ def s_lifecycle_fields():
              ("shape=malformed", "a fixture with no stated expectation was counted as agreeing")),
             ("an expectation naming a code that does not exist", lambda rs: rs.append(dict(first, expect={"verdict": "fail", "code": "Z99"})),
              ("shape=malformed", "a fixture expecting an unknown code was counted as disagreeing")),
+            ("a closure step whose actor is a boolean", lambda rs: rs.append(dict(first, steps={"containment": {"ref": "r", "at": "2026-01-01", "by": True}})),
+             ("shape=malformed", "steps[...].by=True crashed the judge on .strip() instead of being refused")),
+            ("evidence whose date is a boolean", lambda rs: rs.append(dict(first, evidence=[{"kind": "k", "ref": "r", "at": True}])),
+             ("shape=malformed", "an evidence item dated True was judged as a date")),
+            ("an evidence item with an unknown sub-field", lambda rs: rs.append(dict(first, evidence=[{"kind": "k", "refe": "r"}])),
+             ("shape=malformed", "an evidence item carrying an unknown sub-field was judged instead of refused")),
         ]
         for label, mutate, (needle, complaint) in cases:
             rc, text = bad_set(mutate)

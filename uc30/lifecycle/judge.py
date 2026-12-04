@@ -318,27 +318,67 @@ SHAPES = {
 }
 NESTED_SCALARS = (str, int, float, bool, type(None))
 
+# What the objects inside a field's list or dict are allowed to hold. Without
+# this, a date could be `true` and a name could be `-1` and the record still
+# passed: `steps[...].by` was even called with `.strip()`, so a boolean there
+# raised an AttributeError instead of a refusal. Sub-keys are optional -- one
+# fixture's chain link carries no ref, which is a chain that names no flow
+# evidence -- but a sub-key the judge does not know is refused for the same
+# reason a top-level one is.
+STEP = {"ref": (str,), "at": (str,), "by": (str,)}
+NESTED_SPEC = {
+    "evidence": {"kind": (str,), "ref": (str,), "at": (str,)},
+    "chain": {"supplier": (str,), "ref": (str,)},
+    "flow_down": {"supplier": (str,), "ref": (str,)},
+    "qualification": {"kind": (str,), "ref": (str,), "valid_to": (str,)},
+    "audit": {"ref": (str,), "valid_to": (str,)},
+    "change_notice": {"ref": (str,), "at": (str,)},
+    "process_record": {"ref": (str,), "owner": (str,)},
+    "verification": {"ref": (str,), "valid_to": (str,)},
+    "steps": {"containment": STEP, "root-cause": STEP, "action": STEP, "effectiveness": STEP},
+    "expect": {"verdict": (str,), "code": (str, type(None))},
+}
 
-def _nested_problems(path, value, depth=0):
-    """Values inside a dict or list must be scalars, or containers of them."""
-    if isinstance(value, dict):
-        for k, v in value.items():
-            if not isinstance(k, str):
-                return ["%s has a non-string key %r" % (path, k)]
-            bad = _nested_problems("%s.%s" % (path, k), v, depth + 1)
-            if bad:
-                return bad
-        return []
-    if isinstance(value, list):
-        for n, v in enumerate(value):
-            bad = _nested_problems("%s[%d]" % (path, n), v, depth + 1)
-            if bad:
-                return bad
-        return []
-    if isinstance(value, NESTED_SCALARS):
-        return []
-    return ["%s is a %s, which is not a value a record can hold"
-            % (path, type(value).__name__)]
+
+def _value_problem(path, value, allowed):
+    if isinstance(value, bool) and bool not in allowed:
+        return "%s is a boolean, not %s" % (path, " or ".join(t.__name__ for t in allowed))
+    if not isinstance(value, allowed):
+        return "%s is a %s, not %s" % (path, type(value).__name__,
+                                       " or ".join(t.__name__ for t in allowed))
+    return None
+
+
+def _nested_problems(path, value, spec):
+    """Check one object against a spec: {key: (types,)} or {key: {subspec}}."""
+    if not isinstance(value, dict):
+        return ["%s is a %s where an object belongs" % (path, type(value).__name__)]
+    problems = []
+    for k, v in value.items():
+        if not isinstance(k, str):
+            problems.append("%s has a non-string key %r" % (path, k))
+            continue
+        if k not in spec:
+            problems.append("%s carries %r, which is not a sub-field the judge reads"
+                            % (path, k))
+            continue
+        sub = spec[k]
+        if isinstance(sub, dict):
+            problems.extend(_nested_problems("%s.%s" % (path, k), v, sub))
+        else:
+            p = _value_problem("%s.%s" % (path, k), v, sub)
+            if p:
+                problems.append(p)
+    return problems
+
+
+def _items_problems(path, value, item_spec):
+    problems = []
+    if not isinstance(value, list):
+        return ["%s is a %s where a list belongs" % (path, type(value).__name__)]
+    for n, item in enumerate(value):
+        problems.extend(_nested_problems("%s[%d]" % (path, n), item, item_spec))
+    return problems
 
 
 def _shape_problems(records):
@@ -371,8 +411,16 @@ def _shape_problems(records):
                                 % (i, key, type(value).__name__, " or ".join(t.__name__ for t in allowed)))
                 continue
             if isinstance(value, (dict, list)):
-                for bad in _nested_problems("%s %s" % (rid or "#%d" % i, key), value):
-                    problems.append(bad)
+                spec = NESTED_SPEC.get(key)
+                path = "%s %s" % (rid or "#%d" % i, key)
+                if spec is None:
+                    problems.append("%s holds containers but has no declared sub-shape" % path)
+                elif isinstance(value, list):
+                    for bad in _items_problems(path, value, spec):
+                        problems.append(bad)
+                else:
+                    for bad in _nested_problems(path, value, spec):
+                        problems.append(bad)
         # A fixture whose expectation is empty cannot disagree with anything: it
         # would be counted as agreeing no matter what the judge said. `expect` is
         # the only field whose absence of content is a claim about the test itself.
