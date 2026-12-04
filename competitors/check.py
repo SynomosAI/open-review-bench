@@ -616,6 +616,48 @@ def find_run(body, phrase):
     return start, end, False
 
 
+def read_page(r, body, raw):
+    """Everything one fetched body says about one row, written into the row.
+
+    Kept apart from the fetching so that a second fetch is read by the same code as the first: a
+    re-read that used a different reading would not be a re-read.
+    """
+    a_at, _, _ = find_run(body.lower(), (r.get("anchor") or "").lower())
+    r["anchor_found"] = a_at >= 0
+    r["anchor_verbatim"] = bool(r.get("anchor")) and str(r.get("anchor")) in raw
+    r["anchor_spans_wrap"] = (a_at >= 0 and r.get("anchor") and not r["anchor_verbatim"])
+    q = str(r.get("quote") or "")
+    at, qend, verbatim = find_run(body, q)
+    r["quote_found"] = at >= 0
+    # the page's own bytes, tags and all: a quote that is only there after the reader's whitespace
+    # is collapsed has had its line breaks ironed out for it
+    r["quote_verbatim"] = bool(q) and q in raw
+    r["quote_spans_wrap"] = bool(r["quote_verbatim"]) is False and bool(q) and at >= 0
+    r["quote_word_bounded"] = bool(q) and at >= 0 and _bounded(body, at, qend - at)
+    r["quote_sentence_start"] = bool(q) and at >= 0 and _sentence_start(body, at)
+    r["quote_opens_after"] = ("(page start)" if at == 0 else
+                              body[max(0, at - 16):at].strip()) if at >= 0 else ""
+    alt = str(r.get("quote_alternative") or "")
+    aat, aend, _ = find_run(body, alt)
+    r["quote_alternative_found"] = aat >= 0
+    r["quote_alternative_verbatim"] = bool(alt) and alt in raw
+    r["quote_alternative_spans_wrap"] = (aat >= 0 and bool(alt) and
+                                         not r["quote_alternative_verbatim"])
+    r["quote_alternative_word_bounded"] = (bool(alt) and aat >= 0 and
+                                           _bounded(body, aat, aend - aat))
+    words = ASPECTS.get(str(r.get("unsupported_aspect") or ""), ())
+    r["gap_word_count"] = sum(len(re.findall(w, body, re.I)) for w in words)
+    r["gap_quotable_count"] = count_quotable(body, words)
+    r["gap_quotable_samples"] = quotable_samples(body, words)
+
+
+def lost_since(before, r):
+    """Did something the last reading found disappear in this one?"""
+    return any(before.get(k) is True and r.get(k) is not True
+               for k in ("anchor_found", "quote_found", "quote_alternative_found"))
+
+
+
 def probe():
     """Measure each row's URL and rewrite rows.json with the result."""
     doc = load_rows()
@@ -666,34 +708,41 @@ def probe():
             r["reachable"] = 200 <= status < 400
             r["status"] = status
             r["measured_via"] = used
-            a_at, _, _ = find_run(body.lower(), (r.get("anchor") or "").lower())
-            r["anchor_found"] = a_at >= 0
-            r["anchor_verbatim"] = bool(r.get("anchor")) and str(r.get("anchor")) in raw
-            r["anchor_spans_wrap"] = (a_at >= 0 and r.get("anchor") and
-                                      not r["anchor_verbatim"])
-            q = str(r.get("quote") or "")
-            at, qend, verbatim = find_run(body, q)
-            r["quote_found"] = at >= 0
-            # the page's own bytes, tags and all: a quote that is only there after the reader's
-            # whitespace is collapsed has had its line breaks ironed out for it
-            r["quote_verbatim"] = bool(q) and q in raw
-            r["quote_spans_wrap"] = bool(r["quote_verbatim"]) is False and bool(q) and at >= 0
-            r["quote_word_bounded"] = bool(q) and at >= 0 and _bounded(body, at, qend - at)
-            r["quote_sentence_start"] = bool(q) and at >= 0 and _sentence_start(body, at)
-            r["quote_opens_after"] = ("(page start)" if at == 0 else
-                                      body[max(0, at - 16):at].strip()) if at >= 0 else ""
-            alt = str(r.get("quote_alternative") or "")
-            aat, aend, _ = find_run(body, alt)
-            r["quote_alternative_found"] = aat >= 0
-            r["quote_alternative_verbatim"] = bool(alt) and alt in raw
-            r["quote_alternative_spans_wrap"] = (aat >= 0 and bool(alt) and
-                                                 not r["quote_alternative_verbatim"])
-            r["quote_alternative_word_bounded"] = bool(alt) and aat >= 0 and _bounded(body,
-                                                                                     aat, aend - aat)
-            words = ASPECTS.get(str(r.get("unsupported_aspect") or ""), ())
-            r["gap_word_count"] = sum(len(re.findall(w, body, re.I)) for w in words)
-            r["gap_quotable_count"] = count_quotable(body, words)
-            r["gap_quotable_samples"] = quotable_samples(body, words)
+            before = {k: r.get(k) for k in ("anchor_found", "quote_found",
+                                            "quote_alternative_found")}
+            read_page(r, body, raw)
+            # A phrase that was on the page yesterday and is not there now is a claim that the page
+            # changed. It is also what a half-delivered body looks like: on 2026-12-05 one api fetch
+            # came back without in-toto's THRESHOLD and a re-fetch minutes later found it, so the
+            # table published "their page no longer says it" about a page that had never moved.
+            # Absence is a claim, so absence is what gets a second look before it is written down.
+            if lost_since(before, r):
+                time.sleep(3)
+                again = None
+                try:
+                    again = fetch_once(used)
+                except Exception:
+                    again = None
+                if again and 200 <= again[0] < 400:
+                    second = dict(r)
+                    read_page(second, again[1], again[2])
+                    if not lost_since(before, second):
+                        for k in ("anchor_found", "anchor_verbatim", "anchor_spans_wrap",
+                                  "quote_found", "quote_verbatim", "quote_spans_wrap",
+                                  "quote_word_bounded", "quote_sentence_start",
+                                  "quote_opens_after", "quote_alternative_found",
+                                  "quote_alternative_verbatim",
+                                  "quote_alternative_spans_wrap",
+                                  "quote_alternative_word_bounded", "gap_word_count",
+                                  "gap_quotable_count", "gap_quotable_samples"):
+                            r[k] = second[k]
+                        r["refetch"] = "a second fetch found what the first said was gone"
+                    else:
+                        r["refetch"] = "two fetches agreed the phrase is gone"
+                else:
+                    r["refetch"] = "the phrase is gone and the confirming fetch failed"
+            else:
+                r["refetch"] = None
             # the reading date is the date this measurement happened, not the date the row was written
             r["read_date"] = time.strftime("%Y-%m-%d", time.localtime())
             r["measured_at"] = time.strftime("%Y-%m-%dT%H:%M:%S%z", time.localtime())
@@ -715,7 +764,8 @@ def reading_digest(rows):
     makes it usable as the thing a history line has to agree with.
     """
     keys = ("id", "reachable", "quote_found", "quote_verbatim", "quote_alternative_found",
-            "quote_alternative_verbatim", "anchor_found", "unmeasured_reason")
+            "quote_alternative_verbatim", "anchor_found", "unmeasured_reason",
+            "refetch")
     flat = [[r.get(k) for k in keys] for r in rows]
     flat.sort(key=lambda x: str(x[0]))
     return hashlib.sha256(json.dumps(flat, sort_keys=True).encode("utf-8")).hexdigest()[:16]

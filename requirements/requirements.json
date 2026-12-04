@@ -464,10 +464,10 @@
       "task": "the four-layer table",
       "outcome": "O5",
       "deliverable": "competitors/check.py",
-      "sha256": "bb472350396b52f79bba6021d1c421a1aae8fb681e557197cec98448938decca",
+      "sha256": "c1728929c09f4eb727949054a96ee4c8d784efa2174bf4a6e8e1f2f2913f30eb",
       "command": "python competitors/check.py --selftest",
       "verdict": "UNVERIFIED",
-      "reviewed_on": "2026-12-04",
+      "reviewed_on": "2026-12-05",
       "review_scope": "11 rows in four layers, each with what_we_lack and a probe-measured URL; the page is rendered from the rows; every row also carries an anchor phrase that must appear on the page it cites, measured by --probe; every row also must quote an 80-character run of the page's own text, matched verbatim after whitespace normalisation; each quote must also say whether it is a whole sentence or a run, and a run may not be cut mid-word; and the Chinese page's quote table is regenerated from rows.json and compared byte for byte; each row must also say which half of its sentence the quote supports and which it does not, and 'everything' is refused",
       "verification_method": "own run; no author of these works has read the table, so verified_by is 'us' on every row",
       "history": [
@@ -582,6 +582,10 @@
         {
           "on": "2026-12-04",
           "why": "history.jsonl is now a hash chain: record() names the previous line's canonical hash, chain_problem() verifies every link, and the checker refuses a table whose chain is broken; three selftest cases added"
+        },
+        {
+          "on": "2026-12-05",
+          "why": "the completeness claim now has to point at an artefact, not only at a sentence: a basis file under 200 bytes, a path that cannot be read, and the records file offered as its own basis are refused, and an accepted claim prints the artefact's fingerprint"
         }
       ]
     },
