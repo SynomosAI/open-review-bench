@@ -89,7 +89,7 @@ The third record in the chain is the report to the competent authority. It must 
 
 The edges are tested, not only the middle: `R11` and `R12` sit at exactly fifteen days and one day past it, `R13`/`R14` at two and three, `R15`/`R16` at ten and eleven. The judge passes the edge day and fails the day after, which is what "not later than" means.
 
-The three numbers are anchored, not transcribed from memory:
+The three numbers are anchored, not transcribed from memory. Since this round they are also checked against the anchor in both directions: the day count in each sentence's own description, and the day count inside the sentence itself. Changing `serious` to 14 while the quotation still says 15 is refused (`windows=3/fail`), and so is a class that keeps a window after its sentence is deleted.
 
 > Manufacturers shall report any serious incident as referred to in point (a) of paragraph 1 immediately after they have established the causal relationship between that incident and their device or that such causal relationship is reasonably possible and not later than 15 days after they become aware of the incident.
 >

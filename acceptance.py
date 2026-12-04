@@ -182,6 +182,21 @@ def s_lifecycle_fields():
     except _judge.MalformedRecord as exc:
         bad.append("the shipped fixtures are refused as malformed: %s" % exc)
 
+    # The three day counts the report judge applies are the three sentences it quotes. Nothing
+    # compared the two, so a window could be widened to 14 while the quotation still said 15, and
+    # every receipt would read pass. Both directions are checked, and both mutations must be caught.
+    import copy
+    if _judge.check_windows(stages_doc):
+        bad.append("the report windows already disagree with the sentences quoted for them")
+    wide = copy.deepcopy(stages_doc)
+    wide["report"]["windows"]["serious"] = 14
+    if not _judge.check_windows(wide):
+        bad.append("a window changed to a number no sentence states was accepted")
+    missing = copy.deepcopy(stages_doc)
+    missing["report"]["quotes"] = [q for q in missing["report"]["quotes"] if q.get("class") != "threat"]
+    if not _judge.check_windows(missing):
+        bad.append("a class kept its window after its quoted sentence was removed")
+
 
     plain = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py")])
     if "set_completeness=no-assertion" not in plain["out"]:

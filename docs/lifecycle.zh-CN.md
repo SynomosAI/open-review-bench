@@ -71,7 +71,7 @@
 
 链条上第三件记录是报给主管机关的报告：须点名它所属的闭环（`R01`、`R02`）、带事件描述与严重性分类（`R04`）、器械与该闭环一致（`R05`），并在阶段文件按它的严重性分类给出的期限内到达（`R03`）。期限是文件里的数据、不是代码里的常数：严重事件 15 天、严重公共卫生威胁 2 天、致死或健康状况意外严重恶化 10 天；文件没给期限的分类被拒（`R06`），不默认成严重事件的期限。
 
-三个数字是有锚的，不是凭记忆写的：
+三个数字是有锚的，不是凭记忆写的。从本轮起还双向核对：既核每个引文自己的说明里写的天数，也核引文这句原文里写没写这个天数。把严重事件改成 14 天而引文仍写 15 天会被拒（`windows=3/fail`），删掉某条引文却留着它对应的期限同样被拒。
 
 > Manufacturers shall report any serious incident as referred to in point (a) of paragraph 1 immediately after they have established the causal relationship between that incident and their device or that such causal relationship is reasonably possible and not later than 15 days after they become aware of the incident.
 >

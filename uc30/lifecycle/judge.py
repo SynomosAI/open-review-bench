@@ -81,6 +81,46 @@ def _calendar_date(value):
     return True
 
 
+def check_windows(stages_doc):
+    """The day counts the judge applies have to be the day counts it quotes.
+
+    `windows` holds three numbers; the three sentences below it are the only reason those numbers
+    are not mine. Nothing until now compared the two: a window could be changed to 14 while the
+    quotation still said 15, and every receipt would read pass. This ties each class to its quoted
+    sentence in both directions -- the number in `supports`, and the number in the sentence itself.
+    """
+    import re as _re
+    problems = []
+    report = stages_doc.get("report") or {}
+    windows = report.get("windows") or {}
+    quotes = report.get("quotes") or []
+    quoted = {}
+    for q in quotes:
+        klass = q.get("class")
+        if klass not in windows:
+            problems.append("a sentence is quoted for class %r, which has no window" % klass)
+            continue
+        if klass in quoted:
+            problems.append("class %r has two quoted sentences" % klass)
+            continue
+        quoted[klass] = q
+        days = windows[klass]
+        supports = str(q.get("supports") or "")
+        found = _re.search(r"(\d+)\s*days", supports)
+        if not found:
+            problems.append("the sentence for %r is described without a day count" % klass)
+        elif int(found.group(1)) != days:
+            problems.append("class %r judges on %d days and its description says %s"
+                            % (klass, days, found.group(1)))
+        text = str(q.get("text") or "")
+        if not _re.search(r"\b%d days\b" % days, text):
+            problems.append("the sentence quoted for %r does not contain '%d days'" % (klass, days))
+    for klass in windows:
+        if klass not in quoted:
+            problems.append("class %r has a window and no quoted sentence behind it" % klass)
+    return problems
+
+
 def load_stages(path):
     import json
     return json.load(open(path, encoding="utf-8"))

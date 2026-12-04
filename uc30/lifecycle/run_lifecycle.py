@@ -189,7 +189,11 @@ def render(stages_doc, verdicts):
         "one day past it, `R13`/`R14` at two and three, `R15`/`R16` at ten and eleven. The judge "
         "passes the edge day and fails the day after, which is what \"not later than\" means.",
         "",
-        "The three numbers are anchored, not transcribed from memory:",
+        "The three numbers are anchored, not transcribed from memory. Since this round they are "
+        "also checked against the anchor in both directions: the day count in each sentence's own "
+        "description, and the day count inside the sentence itself. Changing `serious` to 14 while "
+        "the quotation still says 15 is refused (`windows=3/fail`), and so is a class that keeps a "
+        "window after its sentence is deleted.",
         "",
     ]
     for q in stages_doc.get("report", {}).get("quotes") or []:
@@ -238,8 +242,7 @@ def render(stages_doc, verdicts):
         " whose numbers nobody could check. A diagnostic also refuses `--completeness`, because a"
         " diagnostic is not a verdict on a set.",
         "",
-        "`set_completeness` is about the record set, not about any one record, and it is SPDX 3's"
-        " vocabulary rather than mine: a set of records is complete, known to be incomplete, or not"
+        "`set_completeness` is about the record set, not about any one record, and it is SPDX 3's"        " vocabulary rather than mine: a set of records is complete, known to be incomplete, or not"
         " asserted either way. This run takes the third. `--completeness complete` (or `incomplete`)"
         " is refused unless `--basis` carries the reason, because nothing inside the file can show"
         " that the records are the whole set -- someone chose them, and the receipt should say so."
@@ -367,7 +370,9 @@ def render(stages_doc, verdicts):
         "意外严重恶化 %d 天；文件没给期限的分类被拒（`R06`），不默认成严重事件的期限。"
         % (windows.get("serious"), windows.get("threat"), windows.get("death")),
         "",
-        "三个数字是有锚的，不是凭记忆写的：",
+        "三个数字是有锚的，不是凭记忆写的。从本轮起还双向核对：既核每个引文自己的说明里写的天数，"
+        "也核引文这句原文里写没写这个天数。把严重事件改成 14 天而引文仍写 15 天会被拒"
+        "（`windows=3/fail`），删掉某条引文却留着它对应的期限同样被拒。",
         "",
     ]
     for qz in stages_doc.get("report", {}).get("quotes") or []:
@@ -850,9 +855,10 @@ def main(argv):
     bad_codes = [c for c in judge.CODES if c not in judge.CODES]  # kept for symmetry; empty by construction
     quote_problems = check_quotes(stages_doc)
     stage_problems, stage_quoted = check_stage_quotes(stages_doc)
+    window_problems = judge.check_windows(stages_doc)
 
     defects = (len(disagreed) + len(unknown) + len(unreached) + len(bad_codes)
-               + len(quote_problems) + len(stage_problems))
+               + len(quote_problems) + len(stage_problems) + len(window_problems))
     fields = [
         ("stages", len(stages_doc["stages"])),
         ("classes", len([k for k, v in stages_doc.get("classes", {}).items() if isinstance(v, list)])),
@@ -873,6 +879,8 @@ def main(argv):
                               "ok" if not quote_problems else "fail")),
         ("stage_quotes", "%d/%d%s" % (stage_quoted, len(stages_doc["stages"]),
                                       "" if not stage_problems else " fail")),
+        ("windows", "%d/%s" % (len(stages_doc.get("report", {}).get("windows") or {}),
+                               "ok" if not window_problems else "fail")),
         ("pass", counts["pass"]),
         ("fail", counts["fail"]),
         ("ne", counts["cannot-determine"]),
