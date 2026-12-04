@@ -79,7 +79,7 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "81cdc0d56c8a1f73e6f802fd45397e33723f2e1228f3b78bf09343680c0f7fc9",
+      "sha256": "95fdd8faaaa9b74f169d90927d52e8137229859de62e1de04948f22782ede4b3",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-04",
@@ -213,6 +213,10 @@
         {
           "on": "2026-12-04",
           "why": "the page now states that each probe appends a line to history.jsonl and that the checker refuses a table whose readings disagree with the last line"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "the page now says each history line names the hash of the line before it, so an edit or a deletion in the middle of the file breaks every link after it"
         }
       ]
     },
@@ -452,7 +456,7 @@
       "task": "the four-layer table",
       "outcome": "O5",
       "deliverable": "competitors/check.py",
-      "sha256": "3f0ab4b1a60d35af2ccf157b24835732948ce7a6d3ef30943a9347ea8bb1cabb",
+      "sha256": "bb472350396b52f79bba6021d1c421a1aae8fb681e557197cec98448938decca",
       "command": "python competitors/check.py --selftest",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-04",
@@ -566,6 +570,10 @@
         {
           "on": "2026-12-04",
           "why": "probe appends a per-run record to competitors/history.jsonl with the rows read, what moved, and a digest of the readings; the checker refuses a rows.json that disagrees with the last line; two selftest cases added"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "history.jsonl is now a hash chain: record() names the previous line's canonical hash, chain_problem() verifies every link, and the checker refuses a table whose chain is broken; three selftest cases added"
         }
       ]
     },
