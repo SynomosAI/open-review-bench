@@ -139,6 +139,33 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 已记录 20 行，其中 1 行按现行字段表比较，19 行写在该规则之前。
 
+下面的数量从 `competitors/rows.json` 重算，页面逐行与数据对账：
+
+| 数量 | 统计的是什么 |
+|---|---|
+| 24 | 表内作品 |
+| 10 | 上游层 |
+| 8 | 同伴层 |
+| 4 | 下游层 |
+| 2 | 周边层 |
+| 17 | 引文本身提到了它被用来支撑的缺口 |
+| 7 | 引文没有提到 |
+| 18 | 只能在折叠换行后才对得上原文 |
+| 0 | 走了与所引 url 不同的路线 |
+| 1 | 不能用来支持：no_analysis |
+| 2 | 不能用来支持：no_binding |
+| 1 | 不能用来支持：no_deployment |
+| 2 | 不能用来支持：no_execution |
+| 2 | 不能用来支持：no_implementation |
+| 1 | 不能用来支持：no_mapping |
+| 2 | 不能用来支持：no_parser |
+| 1 | 不能用来支持：no_provenance |
+| 1 | 不能用来支持：no_runtime |
+| 2 | 不能用来支持：no_threshold |
+| 2 | 不能用来支持：no_transparency_log |
+| 6 | 不能用来支持：no_verifier |
+| 1 | 不能用来支持：no_weights |
+
 | draft-prakash-aip | upstream | 整句 | 137 | …ation: NOT MET. | “AIP has no way to mark a class of actions as requiring execution-time evidence of a human approval, nor to carry or verify such evidence.” | “In the flows of AIMS Sections 10.4 through 10.6, narrowing is done by an authorization server or a transaction token service, which evaluates its policy and issues a new token, through token exchange [RFC8693], transaction tokens [I-D.ietf-oauth-transaction-tokens], or identity and authorization chaining across domains [I-D.ietf-oauth-identity-chaining].” | different_subject（narrowing） | The chosen sentence is AIP saying it cannot require execution-time evidence, which is the gap we own; the passed-over sentence describes which server narrows in the AIMS flows they cite, a different mechanism. | no_execution | 提到 | “requiring execution-time evidence of a human approval” | It supports that AIP states no way to require execution-time evidence of a human approval; it does not show their 3.4 wildcard semantics being executed, nor any run of theirs by us. |
 | draft-niyikiza-oauth-attenuating-agent-tokens | upstream | 整句 | 181 | …ssible numbers. | “A parser or protocol binding MUST preserve the exact mathematical value until this check is complete; once an input has been reduced to a double, lost precision cannot be recovered.” | “This ordering prevents parser-based denial-of-service attacks on maliciously crafted payloads.” | different_subject（denial-of-service） | The chosen sentence states the precision rule a parser has to keep for the subsumption check; the passed-over sentence only explains why one step is ordered that way against hostile payloads. | no_parser | 提到 | “A parser or protocol binding” | It supports that their typed constraints are carried as JSON whose numeric values a parser must preserve exactly; it does not show the subsumption relation itself, nor any parser of ours that reads their grammar. |
 | draft-asor-wimse-agent-delegation-chain | upstream | 整句 | 124 | …nstraint types. | “A verifier that encounters an unknown constraint type MUST treat the action as denied (fail-closed), never as unconstrained.” | “Offline verification means an enforcement point may honor a token that has been revoked but whose status-list update it has not yet fetched.” | different_subject（revoked） | The chosen sentence is the verifier's own fail-closed rule on an unknown constraint type, which is what a verifier has to implement; the passed-over sentence is about revocation latency instead. | no_verifier | 提到 | “A verifier that encounters” | It supports that the document puts an obligation on the verifier for unknown constraint types, which is the half our records never exercise; it does not show the narrowing algorithm the verifier runs, nor any signature check of ours. |

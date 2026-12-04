@@ -468,7 +468,7 @@
       "task": "the four-layer table",
       "outcome": "O5",
       "deliverable": "competitors/check.py",
-      "sha256": "fa62cb77bc4f3a1301058854afa7910102f63978f3e313554f49abc8c839dedf",
+      "sha256": "f441f4f7067999728dd4614732299e49025e915c046e1f6c90303192047dfa6e",
       "command": "python competitors/check.py --selftest",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-05",
@@ -593,7 +593,7 @@
         },
         {
           "on": "2026-12-05",
-          "why": "the checker now refuses a row whose page changed while its quote stood and whose page line is silent about it, and refuses a body fingerprint that is not 16 hex digits; history lines carry bodies_moved and must agree with the rows; a github api envelope is decoded to the page it wraps; a fingerprint taken through another route is not read as a change; a surroundings change without its own fingerprint is refused; the English page names the route it actually used; a surroundings change that names no words is refused; and the banned-claim scan reads our own words only; and the history file must be an extension of the previous commit; a byte change must be confirmed by a second read whose interval is recorded, a page that differs from itself is marked generated, a quotation present in one read and absent in the next is refused unless the page says so; digest and moved-list are computed over the same fields; a readings list that changed shape is declared not comparable; both pages carry the count of lines written before the rule; and a summary block (per-layer counts, quotations that mention their gap, wrap-only readings, route fallbacks, gap kinds) must appear on the page exactly as rows.json computes it, so a hand-edited figure is refused, so quoting a page that calls itself conformant is no longer treated as our claim"
+          "why": "the checker now refuses a row whose page changed while its quote stood and whose page line is silent about it, and refuses a body fingerprint that is not 16 hex digits; history lines carry bodies_moved and must agree with the rows; a github api envelope is decoded to the page it wraps; a fingerprint taken through another route is not read as a change; a surroundings change without its own fingerprint is refused; the English page names the route it actually used; a surroundings change that names no words is refused; and the banned-claim scan reads our own words only; and the history file must be an extension of the previous commit; a byte change must be confirmed by a second read whose interval is recorded, a page that differs from itself is marked generated, a quotation present in one read and absent in the next is refused unless the page says so; digest and moved-list are computed over the same fields; a readings list that changed shape is declared not comparable; both pages carry the count of lines written before the rule; and a summary block (per-layer counts, quotations that mention their gap, wrap-only readings, route fallbacks, gap kinds) must appear on the English page exactly as rows.json computes it, and the Chinese page carries the same counts with the same numbers, so a hand-edited figure or a page that lost the block is refused, so quoting a page that calls itself conformant is no longer treated as our claim"
         }
       ]
     },

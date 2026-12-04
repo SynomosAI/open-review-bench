@@ -1082,6 +1082,38 @@ def summary_lines(doc):
     return out
 
 
+def summary_lines_zh(doc):
+    """The same counts in the Chinese page's words.
+
+    The two pages are read by different people, and a summary that exists in only one of them is a
+    summary half the readers do not have. The numbers come from the same rows, so the two blocks can
+    be compared line by line.
+    """
+    rows = doc["rows"]
+    out = ["| \u6570\u91cf | \u7edf\u8ba1\u7684\u662f\u4ec0\u4e48 |", "|---|---|"]
+    out.append("| %d | \u8868\u5185\u4f5c\u54c1 |" % len(rows))
+    zh_layer = {"upstream": "\u4e0a\u6e38", "peer": "\u540c\u4f34",
+                "downstream": "\u4e0b\u6e38", "adjacent": "\u5468\u8fb9"}
+    for layer in LAYERS:
+        out.append("| %d | %s\u5c42 |" % (
+            sum(1 for r in rows if r["layer"] == layer), zh_layer[layer]))
+    out.append("| %d | \u5f15\u6587\u672c\u8eab\u63d0\u5230\u4e86\u5b83\u88ab\u7528\u6765\u652f\u6491\u7684\u7f3a\u53e3 |"
+               % sum(1 for r in rows if quote_mentions_gap(r)))
+    out.append("| %d | \u5f15\u6587\u6ca1\u6709\u63d0\u5230 |"
+               % sum(1 for r in rows if not quote_mentions_gap(r)))
+    out.append("| %d | \u53ea\u80fd\u5728\u6298\u53e0\u6362\u884c\u540e\u624d\u5bf9\u5f97\u4e0a\u539f\u6587 |"
+               % sum(1 for r in rows if r.get("quote_spans_wrap")
+                     or r.get("quote_alternative_spans_wrap")))
+    out.append("| %d | \u8d70\u4e86\u4e0e\u6240\u5f15 url \u4e0d\u540c\u7684\u8def\u7ebf |"
+               % sum(1 for r in rows if r.get("measured_via")
+                     and r.get("measured_via") != r.get("url")))
+    for aspect in sorted(ASPECTS):
+        n = sum(1 for r in rows if r.get("unsupported_aspect") == aspect)
+        if n:
+            out.append("| %d | \u4e0d\u80fd\u7528\u6765\u652f\u6301\uff1a%s |" % (n, aspect))
+    return out
+
+
 def history_note(lines=None):
     """How much of the history was written under the present rule.
 
@@ -1274,6 +1306,11 @@ def zh_block(doc=None):
     if note:
         out.append(note)
         out.append("")
+    out.append("\u4e0b\u9762\u7684\u6570\u91cf\u4ece `competitors/rows.json` \u91cd\u7b97\uff0c"
+               "\u9875\u9762\u9010\u884c\u4e0e\u6570\u636e\u5bf9\u8d26\uff1a")
+    out.append("")
+    out.extend(summary_lines_zh(doc))
+    out.append("")
     for r in doc["rows"]:
         d = r.get("quote_alternative_defect") or {}
         out.append("| %s | %s | %s | %d | …%s | “%s” | “%s” | %s%s | %s | %s | %s | “%s” | %s |" % (
@@ -1670,6 +1707,12 @@ def selftest():
         None, None, {"body_sha256": "bbbb", "body_route": "raw"}) == (False, False)
     c["a_reading_from_before_routes_were_recorded_is_a_first_reading"] = body_verdict(
         "aaaa", None, {"body_sha256": "bbbb", "body_route": "raw"}) == (False, False)
+    zh_sum = summary_lines_zh(doc)
+    en_sum = summary_lines(doc)
+    c["the_two_summaries_count_the_same_numbers"] = (
+        [ln.split("|")[1].strip() for ln in zh_sum[2:]] ==
+        [ln.split("|")[1].strip() for ln in en_sum[2:]])
+    c["the_zh_summary_names_every_number"] = all(ln.count("|") == 3 for ln in zh_sum)
     c["the_summary_counts_rows_not_prose"] = (
         "| %d | works in the table |" % len(doc["rows"]) in summary_lines(doc))
     moved_aspect = json.loads(json.dumps(doc))
