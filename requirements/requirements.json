@@ -79,7 +79,7 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "ca686d433cd085383ca06499e06cf27e5f45e2fa7392d8d45b80e94f2400b4ed",
+      "sha256": "c69f9d61508049648c3d5d058c2d1ad8febe625d2ab01d3f85e09fd27ee9b3b9",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-04",
@@ -197,6 +197,10 @@
         {
           "on": "2026-12-04",
           "why": "the table grew from 22 to 23 rows: verievals added from its repository README after the PyPI page turned out to be a script shell with 303 characters of body, so the quote comes from the README and not from the package page"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "the page prints per row the date its reading was taken; all twenty-three rows were measured today rather than dated across two days"
         }
       ]
     },
@@ -436,10 +440,10 @@
       "task": "the four-layer table",
       "outcome": "O5",
       "deliverable": "competitors/check.py",
-      "sha256": "0f74c27e5975fc8a1265661e211f175665e9ff0edef27c175cbc6add76047164",
+      "sha256": "252bde2a506d59fa61ed35db694cf7d71eef273eeffaed1686743df0c0a5568a",
       "command": "python competitors/check.py --selftest",
       "verdict": "UNVERIFIED",
-      "reviewed_on": "2026-12-02",
+      "reviewed_on": "2026-12-04",
       "review_scope": "11 rows in four layers, each with what_we_lack and a probe-measured URL; the page is rendered from the rows; every row also carries an anchor phrase that must appear on the page it cites, measured by --probe; every row also must quote an 80-character run of the page's own text, matched verbatim after whitespace normalisation; each quote must also say whether it is a whole sentence or a run, and a run may not be cut mid-word; and the Chinese page's quote table is regenerated from rows.json and compared byte for byte; each row must also say which half of its sentence the quote supports and which it does not, and 'everything' is refused",
       "verification_method": "own run; no author of these works has read the table, so verified_by is 'us' on every row",
       "history": [
@@ -534,6 +538,10 @@
         {
           "on": "2026-12-02",
           "why": "closed aspect no_threshold added so the in-toto row can name what its quote cannot support"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "check.py stamps read_date at the measurement, moves a failed fetch's readings to last_good with their date, and refuses a page line that hides the carry-over; four selftest cases cover it"
         }
       ]
     },
