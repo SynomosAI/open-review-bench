@@ -79,7 +79,7 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "5fb33434c5b69456bf79e80d73ae05e429f4b2073e3574b5d25bca242333a89a",
+      "sha256": "c974cd2fc57a2f080fc2113755cc10d3ee63ddad595bb2882dfd347dcd9b0185",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-05",
@@ -468,7 +468,7 @@
       "task": "the four-layer table",
       "outcome": "O5",
       "deliverable": "competitors/check.py",
-      "sha256": "17c93a5f6b722dedb553962b69b3ebbeeb8fbc5838a90798aa73147ba8f7d131",
+      "sha256": "1f9b9ee405da5234597ce4ec6bd65ac76858771ab58159884847081c875d42fe",
       "command": "python competitors/check.py --selftest",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-05",
@@ -593,7 +593,7 @@
         },
         {
           "on": "2026-12-05",
-          "why": "the checker now refuses a row whose page changed while its quote stood and whose page line is silent about it, and refuses a body fingerprint that is not 16 hex digits; history lines carry bodies_moved and must agree with the rows; a github api envelope is decoded to the page it wraps; a fingerprint taken through another route is not read as a change; a surroundings change without its own fingerprint is refused; the English page now names the route it actually used"
+          "why": "the checker now refuses a row whose page changed while its quote stood and whose page line is silent about it, and refuses a body fingerprint that is not 16 hex digits; history lines carry bodies_moved and must agree with the rows; a github api envelope is decoded to the page it wraps; a fingerprint taken through another route is not read as a change; a surroundings change without its own fingerprint is refused; the English page names the route it actually used; a surroundings change that names no words is refused; and the banned-claim scan now reads our own words only, so quoting a page that calls itself conformant is no longer treated as our claim"
         }
       ]
     },

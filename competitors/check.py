@@ -438,6 +438,14 @@ def problems(doc=None):
             if CTX_NOTICE not in hit[0]:
                 out.append("%s: the words around its quotation were rewritten and the page line does "
                            "not say so, so the sentence reads as standing where we left it" % who)
+        cc = r.get("context_change") or {}
+        if r.get("context_moved") and not (
+                isinstance(cc.get("removed"), str) and isinstance(cc.get("added"), str)
+                and isinstance(cc.get("chars_removed"), int)
+                and isinstance(cc.get("chars_added"), int)
+                and (cc["chars_removed"] or cc["chars_added"])):
+            out.append("%s: says the words around its quotation were rewritten without saying what "
+                       "was removed or what replaced it" % who)
         if r.get("context_moved") and not re.match(
                 r"^[0-9a-f]{16}$", str(r.get("quote_context_sha256") or "")):
             out.append("%s: says its surroundings moved without a fingerprint of those surroundings"
@@ -497,7 +505,7 @@ def problems(doc=None):
             out.append("the last probe recorded %d changed pages and this table marks %d"
                        % (len(last.get("bodies_moved") or ()),
                           sum(1 for r in rows if r.get("body_moved"))))
-    text = json.dumps(doc, ensure_ascii=False).lower()
+    text = json.dumps(our_claims_only(doc), ensure_ascii=False).lower()
     for b in BANNED:
         if b.lower() in text:
             out.append("contains %r, which this repository refuses to claim" % b)
@@ -710,13 +718,58 @@ def read_page(r, body, raw, route="raw"):
         r["quote_context_sha256"] = hashlib.sha256(
             near.encode("utf-8", "replace")).hexdigest()[:16]
         r["quote_context_chars"] = len(near)
+        r["quote_context_text"] = near
     else:
         r["quote_context_sha256"] = None
         r["quote_context_chars"] = 0
+        r["quote_context_text"] = None
     words = ASPECTS.get(str(r.get("unsupported_aspect") or ""), ())
     r["gap_word_count"] = sum(len(re.findall(w, body, re.I)) for w in words)
     r["gap_quotable_count"] = count_quotable(body, words)
     r["gap_quotable_samples"] = quotable_samples(body, words)
+
+
+# Fields that hold someone else's words: the sentences we quote from a page, the text around them,
+# and what a page prints before the quote. Quoting a page that calls itself conformant is not this
+# repository claiming conformance, and a scan that cannot tell the two apart punishes honest quotation.
+QUOTED_FIELDS = ("quote", "quote_alternative", "quote_opens_after", "anchor",
+                 "gap_quotable_samples", "quote_context_text", "removed", "added")
+
+
+def our_claims_only(doc):
+    """The document with every field that is a quotation of another work removed."""
+    copy = json.loads(json.dumps(doc))
+
+    def strip(node):
+        if isinstance(node, dict):
+            return {k: strip(v) for k, v in node.items() if k not in QUOTED_FIELDS}
+        if isinstance(node, list):
+            return [strip(v) for v in node]
+        return node
+
+    return strip(copy)
+
+
+def context_change(before, after):
+    """What the rewritten span was, and what it is now.
+
+    A fingerprint can only say "this moved". Keeping the words too turns that into a sentence a
+    reader can check against the page: the text that disappeared and the text that replaced it. The
+    common prefix and suffix are dropped, so what is reported is the part that actually differs.
+    """
+    before = before or ""
+    after = after or ""
+    head = 0
+    while head < len(before) and head < len(after) and before[head] == after[head]:
+        head += 1
+    tail = 0
+    while (tail < len(before) - head and tail < len(after) - head
+           and before[len(before) - 1 - tail] == after[len(after) - 1 - tail]):
+        tail += 1
+    gone = before[head:len(before) - tail]
+    came = after[head:len(after) - tail]
+    return {"removed": gone[:200], "added": came[:200],
+            "chars_removed": len(gone), "chars_added": len(came)}
 
 
 def body_verdict(was_body, was_route, r):
@@ -834,12 +887,15 @@ def probe():
             r["read_date"] = time.strftime("%Y-%m-%d", time.localtime())
             r["measured_at"] = time.strftime("%Y-%m-%dT%H:%M:%S%z", time.localtime())
             was_ctx = r.get("quote_context_sha256")
+            was_ctx_text = r.get("quote_context_text")
             moved, basis = body_verdict(was_body, was_route, r)
             r["body_moved"] = moved
             r["body_basis_changed"] = basis
             same_route = basis is False and was_route is not None and was_route == r.get("body_route")
             r["context_moved"] = bool(was_ctx) and same_route and bool(
                 r.get("quote_context_sha256")) and r["quote_context_sha256"] != was_ctx
+            r["context_change"] = (context_change(was_ctx_text, r.get("quote_context_text"))
+                                   if r["context_moved"] else None)
             if r["body_basis_changed"]:
                 r["refetch"] = r.get("refetch") or (
                     "read by a different route than the last time, so the two fingerprints are not "
@@ -1052,6 +1108,10 @@ def render(doc=None):
                 note += " — %s" % BODY_NOTICE
             if r.get("context_moved"):
                 note += " — %s" % CTX_NOTICE
+                cc = r.get("context_change") or {}
+                if cc.get("chars_added") or cc.get("chars_removed"):
+                    note += ("; it now reads \u201c%s\u201d where it read \u201c%s\u201d"
+                             % (cc.get("added") or "(nothing)", cc.get("removed") or "(nothing)"))
             if r.get("quote_spans_wrap") or r.get("quote_alternative_spans_wrap") or r.get("anchor_spans_wrap"):
                 note += " — %s: %s" % (WRAP_NOTICE, ", ".join(wrap_parts(r)))
             out.append("- **%s** — %s, read %s — <%s> — we lack: %s%s"
@@ -1335,6 +1395,23 @@ def selftest():
     ctx_row["rows"][0]["quote_context_sha256"] = "0123456789abcdef"
     c["a_quotation_left_standing_in_a_rewritten_paragraph_is_refused_unless_the_page_says_so"] = any(
         "words around its quotation were rewritten" in p for p in problems(ctx_row))
+    quoted_ban = json.loads(json.dumps(doc))
+    quoted_ban["rows"][0]["quote"] = "we are conformance tested"
+    c["quoting_a_page_that_says_conformance_is_not_our_claim"] = not any(
+        "refuses to claim" in p for p in problems(quoted_ban))
+    claimed_ban = json.loads(json.dumps(doc))
+    claimed_ban["rows"][0]["what_we_lack"] = "conformance with their spec"
+    c["claiming_conformance_in_our_own_words_is_still_refused"] = any(
+        "refuses to claim" in p for p in problems(claimed_ban))
+    c["what_changed_is_the_span_between_the_common_ends"] = context_change(
+        "abcdef XYZ 123", "abcdef QQQ 123") == {
+        "removed": "XYZ", "added": "QQQ", "chars_removed": 3, "chars_added": 3}
+    c["a_grown_paragraph_reports_only_the_new_words"] = context_change(
+        "the record is signed", "the record is signed and anchored")["added"] == " and anchored"
+    ctx_bare = json.loads(json.dumps(ctx_row))
+    ctx_bare["rows"][0].pop("context_change", None)
+    c["a_surroundings_change_that_names_no_words_is_caught"] = any(
+        "without saying what was removed" in p for p in problems(ctx_bare))
     ctx_hash = json.loads(json.dumps(ctx_row))
     ctx_hash["rows"][0]["quote_context_sha256"] = None
     c["a_surroundings_change_without_a_fingerprint_is_caught"] = any(
