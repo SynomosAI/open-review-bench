@@ -50,7 +50,15 @@ VAGUE = ("everything", "all of the row", "the whole row", "supports all", "entir
 # are different facts and only one of them is about the other work.
 UNMEASURED = ("network", "http")
 NOT_TODAY = "not measured today"
-WRAP_NOTICE = "only after collapsing line breaks"
+WRAP_NOTICE = "found only after collapsing line breaks"
+WRAP_PARTS = (("quote_spans_wrap", "quote"),
+              ("quote_alternative_spans_wrap", "passed-over sentence"),
+              ("anchor_spans_wrap", "anchor"))
+
+
+def wrap_parts(r):
+    """Which of the three things a row quotes from a page needed its line breaks collapsed."""
+    return [name for key, name in WRAP_PARTS if r.get(key) is True]
 
 
 def _host(url):
@@ -406,10 +414,17 @@ def problems(doc=None):
         if r.get("unmeasured_reason") and hit and NOT_TODAY not in hit[0]:
             out.append("%s: its page line does not say it was not measured today, so an old reading "
                        "would read as a fresh one" % who)
-        if r.get("quote_spans_wrap") and hit and WRAP_NOTICE not in hit[0]:
-            out.append("%s: its quote is on the page only after the page's line breaks are collapsed, "
-                       "and the page line does not say so, so a reader would think the page prints it "
-                       "on one line" % who)
+        if wrap_parts(r) and hit:
+            missing = [p for p in wrap_parts(r) if p not in hit[0]]
+            if WRAP_NOTICE not in hit[0] or missing:
+                out.append("%s: %s only present on the page after its line breaks are collapsed, and the "
+                           "page line does not say which (%s)"
+                           % (who, ", ".join(wrap_parts(r)) if wrap_parts(r) else "a quotation",
+                              "missing: " + ", ".join(missing) if missing else "no notice"))
+        if q and r.get("quote_found") is True and not r.get("quote_verbatim") and not r.get(
+                "quote_spans_wrap"):
+            out.append("%s: its quote is neither verbatim on the page nor recorded as needing a wrap "
+                       "collapsed (re-run --probe)" % who)
         via = r.get("measured_via")
         if via and r.get("url") and via != r["url"]:
             host = _host(via)
@@ -623,6 +638,9 @@ def probe():
             r["measured_via"] = used
             a_at, _, _ = find_run(body.lower(), (r.get("anchor") or "").lower())
             r["anchor_found"] = a_at >= 0
+            r["anchor_verbatim"] = bool(r.get("anchor")) and str(r.get("anchor")) in raw
+            r["anchor_spans_wrap"] = (a_at >= 0 and r.get("anchor") and
+                                      not r["anchor_verbatim"])
             q = str(r.get("quote") or "")
             at, qend, verbatim = find_run(body, q)
             r["quote_found"] = at >= 0
@@ -637,7 +655,11 @@ def probe():
             alt = str(r.get("quote_alternative") or "")
             aat, aend, _ = find_run(body, alt)
             r["quote_alternative_found"] = aat >= 0
-            r["quote_alternative_word_bounded"] = bool(alt) and aat >= 0 and _bounded(body, aat, aend - aat)
+            r["quote_alternative_verbatim"] = bool(alt) and alt in raw
+            r["quote_alternative_spans_wrap"] = (aat >= 0 and bool(alt) and
+                                                 not r["quote_alternative_verbatim"])
+            r["quote_alternative_word_bounded"] = bool(alt) and aat >= 0 and _bounded(body,
+                                                                                     aat, aend - aat)
             words = ASPECTS.get(str(r.get("unsupported_aspect") or ""), ())
             r["gap_word_count"] = sum(len(re.findall(w, body, re.I)) for w in words)
             r["gap_quotable_count"] = count_quotable(body, words)
@@ -740,8 +762,8 @@ def render(doc=None):
             via = r.get("measured_via")
             if via and via != r.get("url"):
                 note += " — measured via %s" % _host(via)
-            if r.get("quote_spans_wrap"):
-                note += " — its quote %s" % WRAP_NOTICE
+            if r.get("quote_spans_wrap") or r.get("quote_alternative_spans_wrap") or r.get("anchor_spans_wrap"):
+                note += " — %s: %s" % (WRAP_NOTICE, ", ".join(wrap_parts(r)))
             out.append("- **%s** — %s, read %s — <%s> — we lack: %s%s"
                        % (r["work"], r["label"], r["read_date"], r["url"], r["what_we_lack"], note))
             out.append("  - what they specify: %s" % r["what_they_specify"])
@@ -988,6 +1010,20 @@ def selftest():
     invented_via["rows"][0]["measured_via"] = "https://somewhere.example/that/row.json"
     c["a_measurement_site_that_is_neither_the_url_nor_the_mirror_is_refused"] = any(
         "neither the cited url nor the mirror" in p for p in problems(invented_via))
+    alt_wrap = json.loads(json.dumps(doc))
+    clean_row = next(r for r in alt_wrap["rows"]
+                     if r.get("quote_verbatim") and r.get("quote_alternative_verbatim"))
+    clean_row["quote_alternative_spans_wrap"] = True
+    clean_row["quote_alternative_verbatim"] = False
+    c["a_passed_over_sentence_that_needed_a_wrap_collapsed_is_refused_unless_the_page_says_so"] = any(
+        "passed-over sentence" in p for p in problems(alt_wrap))
+    anc_wrap = json.loads(json.dumps(doc))
+    anc_row = next(r for r in anc_wrap["rows"]
+                   if r.get("quote_verbatim") and r.get("quote_alternative_verbatim"))
+    anc_row["anchor_spans_wrap"] = True
+    anc_row["anchor_verbatim"] = False
+    c["an_anchor_that_needed_a_wrap_collapsed_is_refused_unless_the_page_says_so"] = any(
+        "anchor" in p and "broken" not in p for p in problems(anc_wrap))
     c["findings_are_read_from_the_module"] = "scope_widens" in findings()
     ok = all(c.values())
     print(json.dumps({"ok": ok, "checks": c}, ensure_ascii=False, indent=2))
