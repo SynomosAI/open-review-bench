@@ -6,24 +6,24 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
 
 `verified_by` is `us` on every row. No author of these works has read this table, so nothing here is a statement from them about us.
 
-A page can be rewritten around the sentence we quote from it: the words we cite still sit there, and nothing in a readings-based comparison moves. So each fetch also records a fingerprint of the body, and a row whose bytes changed is marked **their page changed since the last reading, and the quotation still stands** even when the quotation still stands. A fingerprint counts only between readings taken the same way: the raw file and the api envelope wrapped around it are one page read twice, and comparing them would report a change in our reader rather than on their page, so a row whose route changed is not compared and says so. A whole-page fingerprint cannot say which part moved, so the words immediately around each quotation are fingerprinted too: a quotation that still stands in a rewritten paragraph is a different claim about the same words, and is marked **the words around our quotation were rewritten since the last reading**. A generated page differs from itself between two reads, so a change to one is not evidence that the other work edited anything: every row whose bytes moved is fetched again 2 seconds later, and is marked either **two reads seconds apart already differ, so its bytes change on their own and a byte difference is not evidence of an edit** or that the change persists. That interval is stated because two reads prove little without it: 2 seconds rules out a build counter, not a page that redraws every minute. This reading found 0 of 24 pages changed since the previous one, of which 0 still contain our quotation, 0 quotations whose surroundings were rewritten, and 0 pages that change on their own.
+A page can be rewritten around the sentence we quote from it: the words we cite still sit there, and nothing in a readings-based comparison moves. So each fetch also records a fingerprint of the body, and a row whose bytes changed is marked **their page changed since the last reading, and the quotation still stands** even when the quotation still stands. A fingerprint counts only between readings taken the same way: the raw file and the api envelope wrapped around it are one page read twice, and comparing them would report a change in our reader rather than on their page, so a row whose route changed is not compared and says so. A whole-page fingerprint cannot say which part moved, so the words immediately around each quotation are fingerprinted too: a quotation that still stands in a rewritten paragraph is a different claim about the same words, and is marked **the words around our quotation were rewritten since the last reading**. A generated page differs from itself between two reads, so a change to one is not evidence that the other work edited anything: every row whose bytes moved is fetched again 2 seconds later, and is marked either **two reads seconds apart already differ, so its bytes change on their own and a byte difference is not evidence of an edit** or that the change persists. That interval is stated because two reads prove little without it: 2 seconds rules out a build counter, not a page that redraws every minute. This reading found 0 of 25 pages changed since the previous one, of which 0 still contain our quotation, 0 quotations whose surroundings were rewritten, and 0 pages that change on their own.
 
 Each probe appends one line to `competitors/history.jsonl`: the date, how many rows were read, which of them moved since the line before, and a digest of the readings. Each line also names the hash of the line before it, so a line edited or removed in the middle breaks every link after it. The checker refuses this page if its readings disagree with the last line, so a row cannot move back to an older reading without a probe recording it. A chain alone says nothing about its end, so the checker also compares the file with the previous commit: a working copy that is not an extension of it is refused, and lines cut off the end cannot pass as a shorter history. The digest and the list of rows that moved are computed over the same fields, so a digest that changes must name at least one row that moved; the checker refuses a line where the two disagree. Lines written before that rule digested a wider field list than they compared; they are left exactly as published, and the rule holds between lines that declare it. When the readings list itself gains a column, the line says the two are not comparable and names no row: comparing a narrower list with a wider one would report the whole table as moved, which is the table inventing a change out of its own bookkeeping.
 
-Of the 20 lines recorded so far, 1 declares that field list and 19 were written before it.
+Of the 22 lines recorded so far, 3 declare that field list and 19 were written before it.
 
 What the twenty-four rows add up to, recomputed from `competitors/rows.json`:
 
 | count | what is counted |
 |---|---|
-| 24 | works in the table |
-| 10 | in the upstream layer |
+| 25 | works in the table |
+| 11 | in the upstream layer |
 | 8 | in the peer layer |
 | 4 | in the downstream layer |
 | 2 | in the adjacent layer |
-| 17 | whose quotation mentions the gap it is used for |
+| 18 | whose quotation mentions the gap it is used for |
 | 7 | whose quotation does not |
-| 18 | measured only after collapsing line breaks (quote or passed-over sentence) |
+| 19 | measured only after collapsing line breaks (quote or passed-over sentence) |
 | 0 | read through a route other than the url cited |
 | 1 | cannot be supported for no_analysis |
 | 2 | cannot be supported for no_binding |
@@ -34,7 +34,7 @@ What the twenty-four rows add up to, recomputed from `competitors/rows.json`:
 | 2 | cannot be supported for no_parser |
 | 1 | cannot be supported for no_provenance |
 | 1 | cannot be supported for no_runtime |
-| 2 | cannot be supported for no_threshold |
+| 3 | cannot be supported for no_threshold |
 | 2 | cannot be supported for no_transparency_log |
 | 6 | cannot be supported for no_verifier |
 | 1 | cannot be supported for no_weights |
@@ -163,6 +163,16 @@ The 7 rows whose quotation does not mention the gap it is used for: macaroons (n
   - what it cannot be used to support, from the closed list: no_binding
   - the phrase in that quote which speaks to the gap: "whether the provided relationships are complete" - and the quote itself does not mention that capability
     the page names it 0 time(s), in 0 whole sentence(s) that open after a stop - measured, not argued (probe)
+- **The Update Framework (TUF) specification** — Unsupported, read 2026-12-05 — <https://theupdateframework.github.io/specification/latest/> — we lack: any locked numeric threshold: every receipt in this repository is one operator's signature, and no stage prints how many independent keys a verdict would need — found only after collapsing line breaks: quote, passed-over sentence
+  - what they specify: a signed-metadata update protocol: each role's metadata carries a list of keys and a threshold, and a client trusts the file only after that many of those keys have signed it
+  - in their words (sentence): "For example, if there is a 1.root.json that has threshold 2 and a 2.root.json that has threshold 3, 2.root.json MUST be signed by at least 2 keys defined in 1.root.json and at least 3 keys defined in 2.root.json."
+  - the page prints, immediately before it: "fied by itself."
+  - also on that page, and passed over: "If a threshold of root keys is compromised, the Root keys should be updated out-of-band, however, the threshold should be chosen so that this is extremely unlikely."
+  - what is wrong with it, from the closed list: different_subject (compromised)
+  - why this one and not that one: The passed-over sentence is about what a repository does once keys are compromised; the chosen sentence states the rule a client applies to a file before trusting it.
+  - what that quote does and does not support: supports that a metadata file is trusted only after a stated number of listed keys sign it, and that the number can change between versions; it says nothing about how many independent operators stand behind any verdict in this repository
+  - what it cannot be used to support, from the closed list: no_threshold
+  - the phrase in that quote which speaks to the gap: "has threshold 2" - and the quote itself does mention that capability
 
 ## Peers: other assurance instruments, the things that would grade us
 

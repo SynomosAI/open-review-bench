@@ -79,7 +79,7 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "9edd88c2fb6743aed5796896fba323f20b00c8fee7659692ec20bd911f9f64cd",
+      "sha256": "bdc6e89ffd8e77a99fd34de8e970f395f2388211d12a1628a0a89248544be338",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-05",
@@ -228,7 +228,7 @@
         },
         {
           "on": "2026-12-05",
-          "why": "the page now states, per row, that a competitor's page can be rewritten around the sentence we quote: each fetch records a fingerprint of the body and rows whose bytes moved are marked even when the quotation still stands, that the rows whose quotation does not mention the gap it is used for are named one by one, and that each of those sentences is printed as the page recorded it, so a reader can judge relevance without following a link; each sentence is printed whole with its character count, and the page is refused if any of them is shortened"
+          "why": "the page now states, per row, that a competitor's page can be rewritten around the sentence we quote: each fetch records a fingerprint of the body and rows whose bytes moved are marked even when the quotation still stands, that the rows whose quotation does not mention the gap it is used for are named one by one, and that each of those sentences is printed as the page recorded it, so a reader can judge relevance without following a link; each sentence is printed whole with its character count, and the page is refused if any of them is shortened; the table also gained a twenty-fifth row, TUF's threshold rule, fetched and quoted verbatim on the same day with the same reader"
         }
       ]
     },

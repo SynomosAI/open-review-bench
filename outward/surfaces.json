@@ -75,7 +75,7 @@
   ]
  },
  "urls": {
-  "count": 68,
+  "count": 69,
   "by_domain": {
    "github.com": 20,
    "github-com.translate.goog": 13,
@@ -95,6 +95,7 @@
    "scorecard.dev": 1,
    "slsa.dev": 1,
    "spiffe.io": 1,
+   "theupdateframework.github.io": 1,
    "w3c-cg.github.io": 1,
    "www.itu.int": 1,
    "www.ndss-symposium.org": 1,
@@ -285,6 +286,9 @@
     "COMPETITORS.md"
    ],
    "https://spiffe.io/docs/latest/deploying/spire_server/": [
+    "COMPETITORS.md"
+   ],
+   "https://theupdateframework.github.io/specification/latest/": [
     "COMPETITORS.md"
    ],
    "https://w3c-cg.github.io/aikr/crosswalks/agenticaivocabs.html": [
