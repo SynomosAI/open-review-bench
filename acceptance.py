@@ -147,9 +147,42 @@ def s_lifecycle_fields():
         if os.path.exists(broken):
             os.remove(broken)
 
-    # A record set has three states under SPDX 3's completeness property: complete, known to be
-    # incomplete, or no assertion. The receipt must say which one it is making, and must not let the
-    # other two be claimed for free.
+    # A string of spaces has to mean exactly what an empty string means. This is not a style
+    # preference: five shipped fixtures use "   " to say "present and blank" -- L6-udi and
+    # L19-vigilance-undated put one where a date belongs -- and a change that started calling those
+    # malformed refused the whole set before judging it. The boundary was already decided; this
+    # pins it so the next person who tightens blanks cannot move it by accident.
+    space_doc = json.loads(json.dumps(json.load(
+        open(os.path.join(HERE, "uc30", "lifecycle", "records.json"), encoding="utf-8"))))
+
+    def despaced(v):
+        if isinstance(v, dict):
+            return {k: despaced(x) for k, x in v.items()}
+        if isinstance(v, list):
+            return [despaced(x) for x in v]
+        if isinstance(v, str) and v and not v.strip():
+            return ""
+        return v
+
+    sys.path.insert(0, os.path.join(HERE, "uc30", "lifecycle"))
+    import judge as _judge
+    stages_doc = _judge.load_stages(os.path.join(HERE, "uc30", "lifecycle", "stages.json"))
+    try:
+        plain_v = {v["id"]: (v["verdict"], v["code"]) for v in _judge.judge_all(space_doc, stages_doc)}
+        despaced_doc = {"records": [despaced(r) for r in space_doc["records"]]}
+        despaced_v = {v["id"]: (v["verdict"], v["code"])
+                      for v in _judge.judge_all(despaced_doc, stages_doc)}
+        moved_by_spaces = [k for k in plain_v if plain_v[k] != despaced_v.get(k)]
+        if moved_by_spaces:
+            bad.append("a string of spaces is not an empty string to the judge: %s"
+                       % ",".join(moved_by_spaces[:5]))
+        if plain_v and json.dumps(space_doc, sort_keys=True) == json.dumps(despaced_doc,
+                                                                         sort_keys=True):
+            bad.append("no fixture uses a string of spaces, so this check proves nothing")
+    except _judge.MalformedRecord as exc:
+        bad.append("the shipped fixtures are refused as malformed: %s" % exc)
+
+
     plain = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py")])
     if "set_completeness=no-assertion" not in plain["out"]:
         bad.append("the receipt does not say what it is asserting about the set it judged")
