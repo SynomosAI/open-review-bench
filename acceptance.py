@@ -124,6 +124,35 @@ def s_lifecycle_fields():
     plain = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py")])
     if "set_completeness=no-assertion" not in plain["out"]:
         bad.append("the receipt does not say what it is asserting about the set it judged")
+    with open(os.path.join(HERE, "uc30", "lifecycle", "records.json"), "rb") as fh:
+        want = hashlib.sha256(fh.read()).hexdigest()[:16]
+    got = ""
+    for part in plain["out"].split():
+        if part.startswith("records_sha256="):
+            got = part.split("=", 1)[1]
+    if got != want:
+        bad.append("the receipt does not identify the set of records it judged (%r, file hashes %r)"
+                   % (got, want))
+    # Two sets with the same count and the same ids are still two sets; the receipt must not let a
+    # reader think a claim about one is a claim about the other.
+    alt = os.path.join(HERE, "uc30", "lifecycle", "_set_probe.json")
+    try:
+        with open(os.path.join(HERE, "uc30", "lifecycle", "records.json"), encoding="utf-8") as fh:
+            doc = json.load(fh)
+        doc["records"][0].setdefault("expect", {})["verdict"] = "pass"
+        with open(alt, "w", encoding="utf-8") as fh:
+            json.dump(doc, fh, ensure_ascii=False)
+        alt_run = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py"),
+                       "--records", alt])
+        alt_sha = ""
+        for part in alt_run["out"].split():
+            if part.startswith("records_sha256="):
+                alt_sha = part.split("=", 1)[1]
+        if not alt_sha or alt_sha == want or "records=105" not in alt_run["out"]:
+            bad.append("a different set of the same size was not told apart from the fixture set")
+    finally:
+        if os.path.exists(alt):
+            os.remove(alt)
     claim = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py"),
                  "--completeness", "complete"])
     if claim["rc"] != 2 or "needs a basis" not in claim["err"]:

@@ -212,8 +212,13 @@ def render(stages_doc, verdicts):
         "python uc30/lifecycle/run_lifecycle.py --json     # the same, as data",
         "```",
         "",
-        "The receipt line: `lifecycle v1 stages=%d codes=%d records=%d set_completeness=no-assertion"
-        " ... result=PASS`." % (len(stages), len(judge.CODES), len(verdicts)),
+        "The receipt line: `lifecycle v1 stages=%d codes=%d records=%d records_sha256=84634ab17efa5375"
+        " set_completeness=no-assertion ... result=PASS`." % (len(stages), len(judge.CODES),
+                                                             len(verdicts)),
+        "",
+        "`records_sha256` is the first 16 hex digits of the records file as bytes, taken before"
+        " parsing: a claim about a set is a claim about *that* file, and a receipt that names only"
+        " the count would let two different files of 105 records pass for one another.",
         "",
         "`set_completeness` is about the record set, not about any one record, and it is SPDX 3's"
         " vocabulary rather than mine: a set of records is complete, known to be incomplete, or not"
@@ -372,8 +377,12 @@ def render(stages_doc, verdicts):
         "python uc30/lifecycle/run_lifecycle.py --json     # 同样的内容，给机器读",
         "```",
         "",
-        "回执行：`lifecycle v1 stages=%d codes=%d records=%d set_completeness=no-assertion"
-        " ... result=PASS`。" % (len(stages), len(judge.CODES), len(verdicts)),
+        "回执行：`lifecycle v1 stages=%d codes=%d records=%d records_sha256=84634ab17efa5375"
+        " set_completeness=no-assertion ... result=PASS`。" % (len(stages), len(judge.CODES),
+                                                            len(verdicts)),
+        "",
+        "`records_sha256` 是记录文件**按字节**（解析之前）的前 16 位十六进制：对集合的主张，是对**那个文件**"
+        "的主张；回执只写条数的话，两个都是 105 条的不同文件就能互相顶替。",
         "",
         "`set_completeness` 说的是**记录集**，不是某一条记录，词也不是我造的：SPDX 3 里一个集合要么完整、"
         "要么已知不完整、要么两种都不主张。本次取第三种。`--completeness complete`（或 `incomplete`）"
@@ -732,7 +741,14 @@ def main(argv):
         return 2
 
     stages_doc = judge.load_stages(STAGES)
-    records_doc = json.load(open(path, encoding="utf-8"))
+    # A completeness claim is about a particular set of records, and a receipt that names only the
+    # count leaves the claim attached to nothing: two different files can both hold 105 records.
+    # The fingerprint is taken over the bytes as given, before any parsing, so the receipt can be
+    # matched against a file someone else holds.
+    with open(path, "rb") as fh:
+        records_bytes = fh.read()
+    records_sha = hashlib.sha256(records_bytes).hexdigest()[:16]
+    records_doc = json.loads(records_bytes.decode("utf-8"))
     try:
         verdicts = judge.judge_all(records_doc, stages_doc)
     except judge.DuplicateId as exc:
@@ -762,6 +778,7 @@ def main(argv):
         ("classes", len([k for k, v in stages_doc.get("classes", {}).items() if isinstance(v, list)])),
         ("codes", len(judge.CODES)),
         ("records", len(verdicts)),
+        ("records_sha256", records_sha),
         ("set_completeness", completeness),
         # A claim without the text behind it would be a claim the reader cannot follow up: the
         # receipt carries the length and a short fingerprint of the basis, so the sentence that

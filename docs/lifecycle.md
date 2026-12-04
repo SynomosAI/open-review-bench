@@ -127,7 +127,9 @@ python uc30/lifecycle/run_lifecycle.py            # judge the fixtures, print on
 python uc30/lifecycle/run_lifecycle.py --json     # the same, as data
 ```
 
-The receipt line: `lifecycle v1 stages=13 codes=41 records=105 set_completeness=no-assertion ... result=PASS`.
+The receipt line: `lifecycle v1 stages=13 codes=41 records=105 records_sha256=84634ab17efa5375 set_completeness=no-assertion ... result=PASS`.
+
+`records_sha256` is the first 16 hex digits of the records file as bytes, taken before parsing: a claim about a set is a claim about *that* file, and a receipt that names only the count would let two different files of 105 records pass for one another.
 
 `set_completeness` is about the record set, not about any one record, and it is SPDX 3's vocabulary rather than mine: a set of records is complete, known to be incomplete, or not asserted either way. This run takes the third. `--completeness complete` (or `incomplete`) is refused unless `--basis` carries the reason, because nothing inside the file can show that the records are the whole set -- someone chose them, and the receipt should say so. A claim that is accepted prints `basis_chars` and `basis_sha256` (the first 16 hex digits of the basis sentence), so the sentence can be produced later and matched without the receipt carrying a paragraph; a claim with no basis prints neither.
 
