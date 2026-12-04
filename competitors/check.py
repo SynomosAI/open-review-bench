@@ -535,6 +535,16 @@ def problems(doc=None):
             out.append("the last probe recorded %d changed pages and this table marks %d"
                        % (len(last.get("bodies_moved") or ()),
                           sum(1 for r in rows if r.get("body_moved"))))
+    note = history_note()
+    if note:
+        page = ""
+        try:
+            page = open(PAGE, encoding="utf-8").read()
+        except OSError:
+            page = ""
+        if page and note not in page:
+            out.append("the page does not say how many history lines predate the present field list, "
+                       "so a reader cannot tell how far back the digest rule reaches")
     bad = append_only_problem()
     if bad:
         out.append(bad)
@@ -1031,6 +1041,48 @@ READING_KEYS = ("id", "reachable", "quote_found", "quote_verbatim", "quote_alter
                 "quote_alternative_verbatim", "anchor_found", "unmeasured_reason", "refetch")
 
 
+def history_note(lines=None):
+    """How much of the history was written under the present rule.
+
+    The page says the digest rule holds "between lines that declare it", which leaves the reader to
+    work out how many such lines there are. Counting them here means the sentence on the page can be
+    checked against the file instead of trusted.
+    """
+    if lines is None:
+        try:
+            lines = [ln for ln in (open(HISTORY, encoding="utf-8").read() or "").split("\n")
+                     if ln.strip()]
+        except OSError:
+            return None
+    parsed = []
+    for ln in lines:
+        try:
+            parsed.append(json.loads(ln))
+        except ValueError:
+            return None
+    total = len(parsed)
+    new = sum(1 for p in parsed if p.get("reading_keys") == READING_KEYS_VERSION)
+    return ("Of the %d lines recorded so far, %d %s that field list and %d %s written before it."
+            % (total, new, "declares" if new == 1 else "declare",
+               total - new, "was" if total - new == 1 else "were"))
+
+
+def history_note_zh(lines=None):
+    """The same count, in the Chinese page's words.
+
+    The two pages are separate documents, and a reader of one should not have to open the other to
+    learn how far back the digest rule reaches.
+    """
+    note = history_note(lines)
+    if not note:
+        return None
+    import re as _re
+    nums = [int(x) for x in _re.findall(r"\d+", note)]
+    total, new, old = nums[0], nums[1], nums[2]
+    return ("\u5df2\u8bb0\u5f55 %d \u884c\uff0c\u5176\u4e2d %d \u884c\u6309\u73b0\u884c\u5b57\u6bb5\u8868\u6bd4\u8f83\uff0c"
+            "%d \u884c\u5199\u5728\u8be5\u89c4\u5219\u4e4b\u524d\u3002" % (total, new, old))
+
+
 def schema_gap(widths, width):
     """Whether an older readings list can be compared with today's, field by field.
 
@@ -1177,6 +1229,10 @@ def zh_block(doc=None):
         "| 工作 | 层 | 引文类型 | 字数 | 引文前面印着什么 | 原话（英文） | 同时放弃的另一句 | 放弃它的理由（机器可查的缺陷码） | 为什么选这句不选那句 | 不能用它来支持什么（缺口码） | 引文是否真的提到该能力 | 引文里指向该缺口的短语 | 这句话支持哪半句、不支持哪半句 |",
         "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
+    note = history_note_zh()
+    if note:
+        out.append(note)
+        out.append("")
     for r in doc["rows"]:
         d = r.get("quote_alternative_defect") or {}
         out.append("| %s | %s | %s | %d | …%s | “%s” | “%s” | %s%s | %s | %s | %s | “%s” | %s |" % (
@@ -1260,6 +1316,10 @@ def render(doc=None):
         "bookkeeping.",
         "",
     ]
+    note = history_note()
+    if note:
+        out.append(note)
+        out.append("")
     for layer in LAYERS:
         rows = [r for r in doc["rows"] if r["layer"] == layer]
         out.append(HEADS[layer])
@@ -1565,6 +1625,10 @@ def selftest():
         None, None, {"body_sha256": "bbbb", "body_route": "raw"}) == (False, False)
     c["a_reading_from_before_routes_were_recorded_is_a_first_reading"] = body_verdict(
         "aaaa", None, {"body_sha256": "bbbb", "body_route": "raw"}) == (False, False)
+    c["the_line_count_says_how_many_predate_the_rule"] = history_note(
+        ['{"reading_keys": 2}', '{"reading_keys": 2}', "{}"]
+    ) == ("Of the 3 lines recorded so far, 2 declare that field list and 1 was written "
+          "before it.")
     c["a_narrower_readings_list_is_not_compared"] = schema_gap({6}, 8) is True
     c["a_readings_list_of_the_same_width_is_compared"] = schema_gap({8}, 8) is False
     c["an_empty_history_is_not_a_schema_gap"] = schema_gap(set(), 8) is False
