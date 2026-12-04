@@ -507,9 +507,19 @@ def main(argv):
     if "--vacuity" in argv:
         return vacuity()
 
+    path = RECORDS
+    if "--records" in argv:
+        path = argv[argv.index("--records") + 1]
+
     stages_doc = judge.load_stages(STAGES)
-    records_doc = json.load(open(RECORDS, encoding="utf-8"))
-    verdicts = judge.judge_all(records_doc, stages_doc)
+    records_doc = json.load(open(path, encoding="utf-8"))
+    try:
+        verdicts = judge.judge_all(records_doc, stages_doc)
+    except judge.DuplicateId as exc:
+        print("lifecycle v1 ids=duplicate duplicate_ids=%s result=FAIL" % str(exc))
+        print("# two records claim the same id, so a reference may resolve to either one",
+              file=sys.stderr)
+        return 2
 
     disagreed = [v for v in verdicts if v["verdict"] != (v["expect"].get("verdict") or "")
                  or (v["code"] or None) != (v["expect"].get("code") or None)]

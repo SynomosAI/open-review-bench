@@ -105,6 +105,20 @@ def s_lifecycle_fields():
     if diff_pass == 0 or diff_fail == 0:
         bad.append("the judge agrees with a constant judge in one direction, so the fixtures "
                    "cannot tell the difference")
+    dup = os.path.join(HERE, "uc30", "lifecycle", "_dup_probe.json")
+    try:
+        source = json.load(open(os.path.join(HERE, "uc30", "lifecycle", "records.json"),
+                               encoding="utf-8"))
+        source["records"].append(dict(source["records"][0]))
+        with open(dup, "w", encoding="utf-8") as fh:
+            json.dump(source, fh, ensure_ascii=False)
+        d = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py"), "--records", dup])
+        dtxt = d["out"].strip()
+        if d["rc"] == 0 or "ids=duplicate" not in dtxt:
+            bad.append("a record set with two records of one id was judged instead of refused")
+    finally:
+        if os.path.exists(dup):
+            os.remove(dup)
     detail = "%s / %s / %s" % (mtxt, rtxt, vtxt)
     return (not bad), (bad[0] if bad else detail[:120]), {"mutation": mtxt, "reverse": rtxt, "vacuity": vtxt}
 

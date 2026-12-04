@@ -259,8 +259,16 @@ def _days_between(a, b):
     return (d2 - d1).days
 
 
+class DuplicateId(Exception):
+    """Two records claim the same id, so a reference can resolve to either twin."""
+
+
 def judge_all(records, stages_doc):
     """Every record, judged; a supplier record is judged by its own five checks."""
+    ids = [r["id"] for r in records["records"]]
+    dupes = sorted({i for i in ids if ids.count(i) > 1})
+    if dupes:
+        raise DuplicateId(", ".join(dupes))
     out = []
     for r in records["records"]:
         kind = r.get("kind", "stage")
