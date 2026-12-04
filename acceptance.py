@@ -132,6 +132,24 @@ def s_lifecycle_fields():
                  "--completeness", "mostly"])
     if other["rc"] != 2 or "one of the three states" not in other["err"]:
         bad.append("a fourth state of completeness was accepted")
+    if "basis_sha256" in plain["out"]:
+        bad.append("the default receipt carries a basis fingerprint for a claim it did not make")
+    basis = ("the 105 fixtures cover all four record kinds and every stage the stages file names,"
+             " checked by census")
+    claimed = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py"),
+                   "--completeness", "complete", "--basis", basis])
+    if "set_completeness=complete" not in claimed["out"] or "basis_sha256=" not in claimed["out"]:
+        bad.append("a claim that was accepted left no trace of what it rested on")
+    again = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py"),
+                 "--completeness", "complete", "--basis", basis + " "])
+    if again["out"].split("basis_sha256=")[-1].split()[0] != \
+            claimed["out"].split("basis_sha256=")[-1].split()[0]:
+        bad.append("the same basis wording produced two fingerprints once trailing space moved")
+    changed = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py"),
+                   "--completeness", "complete", "--basis", basis + " and nothing else"])
+    if changed["out"].split("basis_sha256=")[-1].split()[0] == \
+            claimed["out"].split("basis_sha256=")[-1].split()[0]:
+        bad.append("a materially different basis produced the same fingerprint")
 
     dup = os.path.join(HERE, "uc30", "lifecycle", "_dup_probe.json")
     try:

@@ -9,8 +9,7 @@ The receipt is a different line from the UC30 one on purpose: this module judges
 records at eight named stages plus one supplier layer, and it does not judge whether
 an obligation was met, only whether the record makes the claim decidable.
 """
-import json, os, sys
-
+import hashlib, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import judge  # noqa: E402
@@ -220,7 +219,10 @@ def render(stages_doc, verdicts):
         " vocabulary rather than mine: a set of records is complete, known to be incomplete, or not"
         " asserted either way. This run takes the third. `--completeness complete` (or `incomplete`)"
         " is refused unless `--basis` carries the reason, because nothing inside the file can show"
-        " that the records are the whole set -- someone chose them, and the receipt should say so.",
+        " that the records are the whole set -- someone chose them, and the receipt should say so."
+        " A claim that is accepted prints `basis_chars` and `basis_sha256` (the first 16 hex digits"
+        " of the basis sentence), so the sentence can be produced later and matched without the"
+        " receipt carrying a paragraph; a claim with no basis prints neither.",
     ]
     en += [
         "",
@@ -376,7 +378,9 @@ def render(stages_doc, verdicts):
         "`set_completeness` 说的是**记录集**，不是某一条记录，词也不是我造的：SPDX 3 里一个集合要么完整、"
         "要么已知不完整、要么两种都不主张。本次取第三种。`--completeness complete`（或 `incomplete`）"
         "必须同时给出 `--basis` 说明理由，否则直接拒跑——文件内部没有任何东西能证明这批记录就是全集，"
-        "是有人挑的，回执应当这么说。",
+        "是有人挑的，回执应当这么说。被接受的主张会印出 `basis_chars` 与 `basis_sha256`（依据句的"
+        "前 16 位十六进制指纹），这样日后能拿出那句话来对上，而不必让回执背着一段话；"
+        "没有依据的主张，这两项都不出现。",
     ]
     zh += [
         "",
@@ -759,7 +763,13 @@ def main(argv):
         ("codes", len(judge.CODES)),
         ("records", len(verdicts)),
         ("set_completeness", completeness),
-        ("supplier", sum(1 for v in verdicts if v["kind"] == "supplier")),
+        # A claim without the text behind it would be a claim the reader cannot follow up: the
+        # receipt carries the length and a short fingerprint of the basis, so the sentence that
+        # justified "complete" can be produced later and matched, and so two runs making the same
+        # claim can be told apart from two runs making different ones.
+        *((("basis_chars", len(basis.strip())),
+           ("basis_sha256", hashlib.sha256(basis.strip().encode("utf-8")).hexdigest()[:16]))
+          if completeness != "no-assertion" else ()),        ("supplier", sum(1 for v in verdicts if v["kind"] == "supplier")),
         ("closures", sum(1 for v in verdicts if v["kind"] == "closure")),
         ("reports", sum(1 for v in verdicts if v["kind"] == "report")),
         ("quotes", "%d/%s" % (len(stages_doc.get("report", {}).get("quotes") or []),
