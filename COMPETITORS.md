@@ -10,7 +10,7 @@ Each probe appends one line to `competitors/history.jsonl`: the date, how many r
 
 ## Upstream: the specifications this repository reviews
 
-- **draft-prakash-aip** — Partial, read 2026-12-04 — <https://datatracker.ietf.org/doc/draft-prakash-aip/> — we lack: an execution of their §3.4 wildcard semantics against a running implementation; we read the draft and re-implement its rules in our own files — found only after collapsing line breaks: quote, passed-over sentence
+- **draft-prakash-aip** — Partial, read 2026-12-05 — <https://datatracker.ietf.org/doc/draft-prakash-aip/> — we lack: an execution of their §3.4 wildcard semantics against a running implementation; we read the draft and re-implement its rules in our own files — found only after collapsing line breaks: quote, passed-over sentence
   - what they specify: a normative attenuation walk: at each hop, tools, budget, domains and time may only narrow, with a bound on depth and named failures
   - in their words (sentence): "AIP has no way to mark a class of actions as requiring execution-time evidence of a human approval, nor to carry or verify such evidence."
   - the page prints, immediately before it: "ation: NOT MET."
@@ -20,7 +20,7 @@ Each probe appends one line to `competitors/history.jsonl`: the date, how many r
   - what that quote does and does not support: It supports that AIP states no way to require execution-time evidence of a human approval; it does not show their 3.4 wildcard semantics being executed, nor any run of theirs by us.
   - what it cannot be used to support, from the closed list: no_execution
   - the phrase in that quote which speaks to the gap: "requiring execution-time evidence of a human approval" - and the quote itself does mention that capability
-- **draft-niyikiza-oauth-attenuating-agent-tokens** — Partial, read 2026-12-04 — <https://datatracker.ietf.org/doc/draft-niyikiza-oauth-attenuating-agent-tokens/> — we lack: a parser for their typed constraint grammar; our argument-subsumption check works on our own JSON schema, not on theirs — found only after collapsing line breaks: quote, passed-over sentence
+- **draft-niyikiza-oauth-attenuating-agent-tokens** — Partial, read 2026-12-05 — <https://datatracker.ietf.org/doc/draft-niyikiza-oauth-attenuating-agent-tokens/> — we lack: a parser for their typed constraint grammar; our argument-subsumption check works on our own JSON schema, not on theirs — found only after collapsing line breaks: quote, passed-over sentence
   - what they specify: a typed constraint vocabulary with a normative subsumption relation, so monotonicity is checkable structurally without calling a service
   - in their words (sentence): "A parser or protocol binding MUST preserve the exact mathematical value until this check is complete; once an input has been reduced to a double, lost precision cannot be recovered."
   - the page prints, immediately before it: "ssible numbers."
@@ -30,7 +30,7 @@ Each probe appends one line to `competitors/history.jsonl`: the date, how many r
   - what that quote does and does not support: It supports that their typed constraints are carried as JSON whose numeric values a parser must preserve exactly; it does not show the subsumption relation itself, nor any parser of ours that reads their grammar.
   - what it cannot be used to support, from the closed list: no_parser
   - the phrase in that quote which speaks to the gap: "A parser or protocol binding" - and the quote itself does mention that capability
-- **draft-asor-wimse-agent-delegation-chain** — Partial, read 2026-12-04 — <https://www.ietf.org/archive/id/draft-asor-wimse-agent-delegation-chain-00.html> — we lack: signature verification: our seven adversarial chains (interop/wimse_vectors.py) decide shape only, and interop/proof_gap.py measures why - 0 of 22 hops in our records carry any proof material, and a chain that widens its scope carries a valid MAC under our own construction — found only after collapsing line breaks: quote, passed-over sentence
+- **draft-asor-wimse-agent-delegation-chain** — Partial, read 2026-12-05 — <https://www.ietf.org/archive/id/draft-asor-wimse-agent-delegation-chain-00.html> — we lack: signature verification: our seven adversarial chains (interop/wimse_vectors.py) decide shape only, and interop/proof_gap.py measures why - 0 of 22 hops in our records carry any proof material, and a chain that widens its scope carries a valid MAC under our own construction — found only after collapsing line breaks: quote, passed-over sentence
   - what they specify: a delegation-chain format with one invariant - each hop narrows the last - and Appendix B that names a reference implementation (attenu-guard) plus seven vector categories: widened scope, exceeded ceiling, spliced parent, exceeded depth, non-monotonic expiry, revoked entry, replayed token
   - in their words (sentence): "A verifier that encounters an unknown constraint type MUST treat the action as denied (fail-closed), never as unconstrained."
   - the page prints, immediately before it: "nstraint types."
@@ -40,7 +40,7 @@ Each probe appends one line to `competitors/history.jsonl`: the date, how many r
   - what that quote does and does not support: It supports that the document puts an obligation on the verifier for unknown constraint types, which is the half our records never exercise; it does not show the narrowing algorithm the verifier runs, nor any signature check of ours.
   - what it cannot be used to support, from the closed list: no_verifier
   - the phrase in that quote which speaks to the gap: "A verifier that encounters" - and the quote itself does mention that capability
-- **RFC 9396** — Conceptual, read 2026-12-04 — <https://www.rfc-editor.org/rfc/rfc9396> — we lack: a normative-grammar parser for authorization_details; our checks never touch an OAuth message
+- **RFC 9396** — Conceptual, read 2026-12-05 — <https://www.rfc-editor.org/rfc/rfc9396> — we lack: a normative-grammar parser for authorization_details; our checks never touch an OAuth message
   - what they specify: one request parameter, authorization_details, carrying fine-grained authorization data in OAuth messages
   - in their words (sentence): "Whether enrichment is allowed and specifics of how it works are necessarily part of the definition of the respective authorization details type."
   - the page prints, immediately before it: "details object."
@@ -51,7 +51,7 @@ Each probe appends one line to `competitors/history.jsonl`: the date, how many r
   - what it cannot be used to support, from the closed list: no_parser
   - the phrase in that quote which speaks to the gap: "definition of the respective authorization details type" - and the quote itself does not mention that capability
     the page names it 0 time(s), in 0 whole sentence(s) that open after a stop - measured, not argued (probe)
-- **draft-stone-aivs** — Conceptual, read 2026-12-04 — <https://datatracker.ietf.org/doc/html/draft-stone-aivs> — we lack: a mapping past field names: we compare the field set and have never walked one of their flows end to end — found only after collapsing line breaks: quote, passed-over sentence
+- **draft-stone-aivs** — Conceptual, read 2026-12-05 — <https://datatracker.ietf.org/doc/html/draft-stone-aivs> — we lack: a mapping past field names: we compare the field set and have never walked one of their flows end to end — found only after collapsing line breaks: quote, passed-over sentence
   - what they specify: an audit/attestation vocabulary with issuer, subject and relying-party roles, and a registry of identifiers
   - in their words (sentence): "Implementations MUST check the aivs_version field in manifest.json to determine which serialization to apply during verification."
   - the page prints, immediately before it: "concatenation."
@@ -61,7 +61,7 @@ Each probe appends one line to `competitors/history.jsonl`: the date, how many r
   - what that quote does and does not support: It supports that a version field in the manifest selects the serialization a verifier applies; it does not show the field-to-field correspondence with our chain, nor any walk of their flow by us.
   - what it cannot be used to support, from the closed list: no_mapping
   - the phrase in that quote which speaks to the gap: "the aivs_version field" - and the quote itself does mention that capability
-- **RFC 9943 (SCITT architecture)** — Conceptual, read 2026-12-04 — <https://www.rfc-editor.org/rfc/rfc9943.html> — we lack: a receipt issued by a transparency service: our inclusion and consistency proofs are recomputed by our own verifier over our own tree, and no log outside the repository has ever endorsed our head — found only after collapsing line breaks: quote
+- **RFC 9943 (SCITT architecture)** — Conceptual, read 2026-12-05 — <https://www.rfc-editor.org/rfc/rfc9943.html> — we lack: a receipt issued by a transparency service: our inclusion and consistency proofs are recomputed by our own verifier over our own tree, and no log outside the repository has ever endorsed our head — found only after collapsing line breaks: quote
   - what they specify: an architecture and message structures for signed statement transparency: a Transparency Service registers statements in a verifiable data structure and returns receipts that prove inclusion
   - in their words (sentence): "Receipt Profiles implemented by a TS MUST support inclusion proofs and MAY support other Proof Types (see Section 3 of [ RFC9942 ] ), such as consistency proofs."
   - the page prints, immediately before it: "VDS properties."
@@ -76,7 +76,7 @@ Each probe appends one line to `competitors/history.jsonl`: the date, how many r
     one of them, verbatim: "A Receipt's verification key, signing algorithm, validity period, header parameters or other claims MAY change each time a Receipt is produced."
     one of them, verbatim: "¶ TS Signed Statement Verification and Validation ¶ The TS MUST perform signature verification per Section 4.4 of RFC 9052 [ STD96 ] and MUST verify the signature of the Signed Statement with the signature algorithm and verification key of the Issuer per [ RFC9360 ] ."
     one of them, verbatim: "¶ A TS MAY accept a Signed Statement with content in its unprotected header and MAY use values from that unprotected header during verification and registration policy evaluation."
-- **W3C Verifiable Credentials Data Model 2.0** — Conceptual, read 2026-12-04 — <https://www.w3.org/TR/vc-data-model-2.0/> — we lack: a verifier other parties already run: our receipts are JSON that only our own verifier reads, and no wallet, resolver or independent verifier has ever checked a credential we issued — found only after collapsing line breaks: quote, passed-over sentence
+- **W3C Verifiable Credentials Data Model 2.0** — Conceptual, read 2026-12-05 — <https://www.w3.org/TR/vc-data-model-2.0/> — we lack: a verifier other parties already run: our receipts are JSON that only our own verifier reads, and no wallet, resolver or independent verifier has ever checked a credential we issued — found only after collapsing line breaks: quote, passed-over sentence
   - what they specify: a data model for claims that carry their own proof: an issuer, a subject, the claims, status information, and a proof a holder presents to a party that checks it without calling the issuer
   - in their words (sentence): "A verifiable credential is a set of tamper-evident claims and metadata that cryptographically prove who issued it."
   - the page prints, immediately before it: "ion, and so on."
@@ -91,7 +91,7 @@ Each probe appends one line to `competitors/history.jsonl`: the date, how many r
     one of them, verbatim: "This specification describes the extensible data model for verifiable credentials , how they can be secured from tampering, and a three-party ecosystem for the exchange of these credentials that is composed of issuers , holders , and verifiers ."
     one of them, verbatim: "Holders of verifiable credentials can generate verifiable presentations and then share these verifiable presentations with verifiers to prove they possess verifiable credentials with specific characteristics."
     one of them, verbatim: "Instead, upon establishing the authenticity and currency of a verifiable credential or verifiable presentation , a verifier validates the included claims using their own business rules before relying on them."
-- **Regulation (EU) 2024/1689, Article 12 (record-keeping, high-risk systems)** — Conceptual, read 2026-12-04 — <https://artificialintelligenceact.eu/article/12/> — we lack: an execution log kept over a system's lifetime: our receipts record one evaluation over a record set handed to us, and no trace is captured while a device actually runs — found only after collapsing line breaks: quote
+- **Regulation (EU) 2024/1689, Article 12 (record-keeping, high-risk systems)** — Conceptual, read 2026-12-05 — <https://artificialintelligenceact.eu/article/12/> — we lack: an execution log kept over a system's lifetime: our receipts record one evaluation over a record set handed to us, and no trace is captured while a device actually runs — found only after collapsing line breaks: quote
   - what they specify: that providers of high-risk systems must make the system technically capable of recording events over its lifetime, so the functioning of the system can be traced after the fact
   - in their words (run): "In order to ensure a level of traceability of the functioning of a high-risk AI system"
   - the page prints, immediately before it: "the system. 2."
@@ -101,7 +101,7 @@ Each probe appends one line to `competitors/history.jsonl`: the date, how many r
   - what that quote does and does not support: It supports that traceability of the running system is the obligation the article serves; it does not show this repository capturing any runtime event.
   - what it cannot be used to support, from the closed list: no_execution
   - the phrase in that quote which speaks to the gap: "traceability" - and the quote itself does mention that capability
-- **in-toto specification, step threshold and link metadata** — Conceptual, read 2026-12-04 — <https://raw.githubusercontent.com/in-toto/specification/master/in-toto-spec.md> — we lack: a threshold rule of any kind: every receipt here is one operator's, and nothing in the format says a step needs k independent attestations before it is accepted — found only after collapsing line breaks: quote, passed-over sentence
+- **in-toto specification, step threshold and link metadata** — Conceptual, read 2026-12-05 — <https://raw.githubusercontent.com/in-toto/specification/master/in-toto-spec.md> — we lack: a threshold rule of any kind: every receipt here is one operator's, and nothing in the format says a step needs k independent attestations before it is accepted — found only after collapsing line breaks: quote, passed-over sentence
   - what they specify: a threshold on a supply chain step: k independent functionaries must each produce link metadata before the step counts as performed, so one compromised signer cannot carry it alone
   - in their words (sentence): "THRESHOLD must contain an integer value indicating how many pieces of link metadata must be provided to verify this step."
   - the page prints, immediately before it: "p descriptions."
@@ -111,7 +111,7 @@ Each probe appends one line to `competitors/history.jsonl`: the date, how many r
   - what that quote does and does not support: It supports that a step can require several independent attestations; it does not show that this repository accepts more than one, since a receipt is signed by a single operator.
   - what it cannot be used to support, from the closed list: no_threshold
   - the phrase in that quote which speaks to the gap: "THRESHOLD must contain an integer value" - and the quote itself does mention that capability
-- **SPDX 3.0.1 model, the completeness of relationships** — Unsupported, read 2026-12-04 — <https://raw.githubusercontent.com/spdx/spdx-3-model/develop/model/Core/Properties/completeness.md> — we lack: a completeness assertion binding a verdict to the set of records it was made over: our judge binds a verdict to one record and never says whether the records it was shown are the whole set, so 'all four closure steps present' cannot be told apart from 'the four we were given' — found only after collapsing line breaks: quote
+- **SPDX 3.0.1 model, the completeness of relationships** — Unsupported, read 2026-12-05 — <https://raw.githubusercontent.com/spdx/spdx-3-model/develop/model/Core/Properties/completeness.md> — we lack: a completeness assertion binding a verdict to the set of records it was made over: our judge binds a verdict to one record and never says whether the records it was shown are the whole set, so 'all four closure steps present' cannot be told apart from 'the four we were given' — found only after collapsing line breaks: quote
   - what they specify: three states for a set of relationships - complete, known to be incomplete, or no assertion either way - so that a reader can tell an absence of records apart from an absence of claims about them
   - in their words (run): "Completeness gives information about whether the provided relationships are complete, known to be incomplete or if no assertion is made either way."
   - the page prints, immediately before it: "## Description"
@@ -125,7 +125,7 @@ Each probe appends one line to `competitors/history.jsonl`: the date, how many r
 
 ## Peers: other assurance instruments, the things that would grade us
 
-- **OpenSSF Scorecard** — Unsupported, read 2026-12-04 — <https://scorecard.dev/> — we lack: a score with published weights and any adopter displaying it; our checks report pass/fail, never a number someone else quotes — found only after collapsing line breaks: quote
+- **OpenSSF Scorecard** — Unsupported, read 2026-12-05 — <https://scorecard.dev/> — we lack: a score with published weights and any adopter displaying it; our checks report pass/fail, never a number someone else quotes — found only after collapsing line breaks: quote
   - what they specify: a set of automated repository-hygiene checks with published weights, rolled into one number projects display
   - in their words (sentence): "The risk level adds a weighting to the score, and this weighting is compiled into a single, aggregate score ."
   - the page prints, immediately before it: "a risk level ."
@@ -135,7 +135,7 @@ Each probe appends one line to `competitors/history.jsonl`: the date, how many r
   - what that quote does and does not support: It supports that a weighting exists and is folded into one aggregate score; it does not publish the weight values, nor let us recompute a score from our own inputs.
   - what it cannot be used to support, from the closed list: no_weights
   - the phrase in that quote which speaks to the gap: "a weighting to the score" - and the quote itself does mention that capability
-- **SLSA** — Unsupported, read 2026-12-04 — <https://slsa.dev/> — we lack: provenance a third party verifies: we now emit an in-toto statement in SLSA's field names for the packet, but it is unsigned and single-operator, so no outside builder certifies it
+- **SLSA** — Unsupported, read 2026-12-05 — <https://slsa.dev/> — we lack: provenance a third party verifies: we now emit an in-toto statement in SLSA's field names for the packet, but it is unsigned and single-operator, so no outside builder certifies it
   - what they specify: build levels tied to provenance attestations, so a consumer can check what produced an artifact rather than trusting the producer
   - in their words (sentence): "Here’s the documentation behind the framework, with use cases, specific threats (and their prevention), provenance and fully detailed requirements."
   - the page prints, immediately before it: "ion’s security?"
@@ -145,7 +145,7 @@ Each probe appends one line to `competitors/history.jsonl`: the date, how many r
   - what that quote does and does not support: supports that the documentation covers threats, provenance and detailed requirements; it does not show that we produce provenance for our own build - we cannot.
   - what it cannot be used to support, from the closed list: no_provenance
   - the phrase in that quote which speaks to the gap: "provenance and fully detailed requirements" - and the quote itself does mention that capability
-- **draft-noa-scitt-ai-agent-receipt-01** — Conceptual, read 2026-12-04 — <https://www.ietf.org/archive/id/draft-noa-scitt-ai-agent-receipt-01.txt> — we lack: a transparency service to register against: our receipts are hash-chained and replayed inside the repository, and no third-party log has ever issued a receipt that an outside verifier could check — found only after collapsing line breaks: quote, passed-over sentence
+- **draft-noa-scitt-ai-agent-receipt-01** — Conceptual, read 2026-12-05 — <https://www.ietf.org/archive/id/draft-noa-scitt-ai-agent-receipt-01.txt> — we lack: a transparency service to register against: our receipts are hash-chained and replayed inside the repository, and no third-party log has ever issued a receipt that an outside verifier could check — found only after collapsing line breaks: quote, passed-over sentence
   - what they specify: one signed receipt per agent action over a canonical JSON payload, hash-chained to its predecessor and carried as a SCITT Signed Statement so a Transparency Service can register it
   - in their words (sentence): "It explicitly does not claim that the agent was correct, safe, or wise, that the recorded inputs were true or complete, that a named approver authorized this exact action before it ran, that a downstream controller succeeded, or that any physical effect occurred."
   - the page prints, immediately before it: "eceipt carries."
@@ -160,7 +160,7 @@ Each probe appends one line to `competitors/history.jsonl`: the date, how many r
     one of them, verbatim: "Section 8 and Section 9 pull them apart and require each to be reported as a result a verifier renders, not a caveat a reader has to remember."
     one of them, verbatim: "It does *not* follow that a -00 receipt is accepted by a -01 verifier -- acceptance is a separate question, answered in the next paragraph."
     one of them, verbatim: "A receipt carrying an out-of-vocabulary verdict, an unknown member, an impossible instant, an empty or over-long identifier, or contradictory simulation markers would have passed a permissive -00 verifier and is malformed here."
-- **falsify / PRML** — Partial, read 2026-12-04 — <https://raw.githubusercontent.com/falsify-dev/falsify/main/README.md> — we lack: a locked numeric threshold: our stations print pass or fail on their own checks, and no bar is hashed before a run and re-checked after it
+- **falsify / PRML** — Partial, read 2026-12-05 — <https://raw.githubusercontent.com/falsify-dev/falsify/main/README.md> — we lack: a locked numeric threshold: our stations print pass or fail on their own checks, and no bar is hashed before a run and re-checked after it
   - what they specify: a claim format written before the run - metric, comparator, threshold, dataset hash, seed - locked to a SHA-256 hash, with PASS / FAIL / TAMPERED decided against that hash afterwards
   - in their words (run): "**PRML** is an open format for writing down, before a test runs, what the test has to achieve: metric, comparator, threshold, dataset hash, seed."
   - the page prints, immediately before it: "-text-2026-10/)"
@@ -170,7 +170,7 @@ Each probe appends one line to `competitors/history.jsonl`: the date, how many r
   - what that quote does and does not support: It supports that a threshold is one of the items written down before the run, inside one canonical record; it does not by itself lock the number or decide the verdict, both of which their lock and verify commands do.
   - what it cannot be used to support, from the closed list: no_threshold
   - the phrase in that quote which speaks to the gap: "threshold, dataset hash" - and the quote itself does mention that capability
-- **Assay (assay-metrics)** — Partial, read 2026-12-04 — <https://docs.rs/crate/assay-metrics/5.1.0> — we lack: cryptographic verification of a signature: every receipt in this tree is read as text, and no key signs one and nothing checks a signature that arrives — found only after collapsing line breaks: quote, passed-over sentence
+- **Assay (assay-metrics)** — Partial, read 2026-12-05 — <https://docs.rs/crate/assay-metrics/5.1.0> — we lack: cryptographic verification of a signature: every receipt in this tree is read as text, and no key signs one and nothing checks a signature that arrives — found only after collapsing line breaks: quote, passed-over sentence
   - what they specify: an offline-verifiable evidence bundle per privileged tool call, each claim tagged by basis (verified, self_reported, inferred, absent), with a gate that refuses a claim beyond what was observed
   - in their words (run): "Open profile: privileged-mcp-action/v0 privileged-mcp-action/v0 is a composition and verification contract over evidence records that already exist: what a privileged MCP tool call decided, what was observed of its effect, and what stays unproven."
   - the page prints, immediately before it: "utrality guard."
@@ -180,7 +180,7 @@ Each probe appends one line to `competitors/history.jsonl`: the date, how many r
   - what that quote does and does not support: It supports that their profile defines how existing evidence records are composed and verified, and that the unproven part is kept explicit; it does not say who may verify, with what key, or that a stranger can do it.
   - what it cannot be used to support, from the closed list: no_verifier
   - the phrase in that quote which speaks to the gap: "composition and verification contract" - and the quote itself does mention that capability
-- **touchstone (touchstone-cli)** — Partial, read 2026-12-04 — <https://docs.rs/crate/touchstone-cli/0.3.0> — we lack: cryptographic verification of a signature: no receipt here carries a key, so nothing shows that a signature exists or that anyone checked one — found only after collapsing line breaks: quote, passed-over sentence
+- **touchstone (touchstone-cli)** — Partial, read 2026-12-05 — <https://docs.rs/crate/touchstone-cli/0.3.0> — we lack: cryptographic verification of a signature: no receipt here carries a key, so nothing shows that a signature exists or that anyone checked one — found only after collapsing line breaks: quote, passed-over sentence
   - what they specify: a normative spec plus a language-agnostic battery any subject can be run against, emitting device-signed attestations and a browser explorer that re-derives the verdict before checking the signature
   - in their words (run): "Feature flags and targets touchstone-identity default: Ed25519 signing + verification, all platforms."
   - the page prints, immediately before it: "rror semantics."
@@ -190,7 +190,7 @@ Each probe appends one line to `competitors/history.jsonl`: the date, how many r
   - what that quote does and does not support: It supports that their identity crate signs and verifies on every platform by default; it does not say what the signature covers, so a valid signature over a false verdict is still possible here and only their own verifier rule rules it out.
   - what it cannot be used to support, from the closed list: no_verifier
   - the phrase in that quote which speaks to the gap: "signing + verification" - and the quote itself does mention that capability
-- **RGE-Bench v1.0.0** — Conceptual, read 2026-12-04 — <https://zenodo.org/records/21499880> — we lack: a reproduction by anyone other than us: every implementation of our checks was written here, and no outside group has rebuilt one from our text
+- **RGE-Bench v1.0.0** — Conceptual, read 2026-12-05 — <https://zenodo.org/records/21499880> — we lack: a reproduction by anyone other than us: every implementation of our checks was written here, and no outside group has rebuilt one from our text
   - what they specify: a language-neutral reviewability contract with 71 vectors across 11 axes, per-axis outcomes and no aggregate score, reproduced once by an unrelated lab working from the contract text
   - in their words (sentence): "JM-Lab independently reproduced all 71 vectors from the contract text in a separate Java implementation."
   - the page prints, immediately before it: "d tamper rules."
@@ -200,7 +200,7 @@ Each probe appends one line to `competitors/history.jsonl`: the date, how many r
   - what that quote does and does not support: It supports that reproduction happened once, by a named lab, from the contract text alone; it does not support that reproduction happened for us, since nothing of ours has been rebuilt outside.
   - what it cannot be used to support, from the closed list: no_implementation
   - the phrase in that quote which speaks to the gap: "separate Java implementation" - and the quote itself does mention that capability
-- **verievals (Verifiable Evals)** — Partial, read 2026-12-04 — <https://raw.githubusercontent.com/KaushikKC/verievals/main/README.md> — we lack: a public ledger of our own results: our findings live as files in a repository, and no root hash of ours is published where someone else could anchor a record to it — found only after collapsing line breaks: quote, passed-over sentence
+- **verievals (Verifiable Evals)** — Partial, read 2026-12-05 — <https://raw.githubusercontent.com/KaushikKC/verievals/main/README.md> — we lack: a public ledger of our own results: our findings live as files in a repository, and no root hash of ours is published where someone else could anchor a record to it — found only after collapsing line breaks: quote, passed-over sentence
   - what they specify: a benchmark runner whose every run emits a canonical, content-addressed, Ed25519-signed record appended to a Merkle log, with an inclusion proof so a stranger can re-run and verify a leaderboard entry
   - in their words (sentence): "That record is signed and its content hash is appended to an append-only **Merkle ledger**."
   - the page prints, immediately before it: "regate metrics."
@@ -213,7 +213,7 @@ Each probe appends one line to `competitors/history.jsonl`: the date, how many r
 
 ## Downstream: implementations that would consume a finding
 
-- **Eclipse Biscuit** — Conceptual, read 2026-12-04 — <https://doc.biscuitsec.org/reference/specifications> — we lack: a running implementation to test against: every check in this repository reads files, none calls a verifier — found only after collapsing line breaks: quote
+- **Eclipse Biscuit** — Conceptual, read 2026-12-05 — <https://doc.biscuitsec.org/reference/specifications> — we lack: a running implementation to test against: every check in this repository reads files, none calls a verifier — found only after collapsing line breaks: quote
   - what they specify: decentralized verification with public keys and offline attenuation; policy enforced with a logic language
   - in their words (sentence): "Since a Biscuit implementation at version N can receive a valid token generated at version N-1, new implementations must be able to recognize older formats."
   - the page prints, immediately before it: "was generated."
@@ -223,7 +223,7 @@ Each probe appends one line to `competitors/history.jsonl`: the date, how many r
   - what that quote does and does not support: It supports that version compatibility is a rule implementations must meet, which is one thing we could test; it does not show the signature chain itself, nor any implementation of it running in our repository.
   - what it cannot be used to support, from the closed list: no_implementation
   - the phrase in that quote which speaks to the gap: "Biscuit implementation at version N" - and the quote itself does mention that capability
-- **OpenFGA** — Unsupported, read 2026-12-04 — <https://openfga.dev/docs/concepts> — we lack: any query against a decision engine: we have no runtime component that answers an authorization question — found only after collapsing line breaks: quote, passed-over sentence
+- **OpenFGA** — Unsupported, read 2026-12-05 — <https://openfga.dev/docs/concepts> — we lack: any query against a decision engine: we have no runtime component that answers an authorization question — found only after collapsing line breaks: quote, passed-over sentence
   - what they specify: relation-based fine-grained authorization: a model in a DSL plus relationship tuples, answered at runtime
   - in their words (sentence): "Checks reference your authorization model against your relationship tuples for authorization authority."
   - the page prints, immediately before it: "ct and a user ."
@@ -234,7 +234,7 @@ Each probe appends one line to `competitors/history.jsonl`: the date, how many r
   - what it cannot be used to support, from the closed list: no_runtime
   - the phrase in that quote which speaks to the gap: "your relationship tuples" - and the quote itself does not mention that capability
     the page names it 39 time(s), in 0 whole sentence(s) that open after a stop - measured, not argued (probe)
-- **SPIFFE / SPIRE** — Unsupported, read 2026-12-04 — <https://spiffe.io/docs/latest/deploying/spire_server/> — we lack: a deployment: no SPIRE server has ever run against these checks, so our workload-identity claims are read, not exercised — found only after collapsing line breaks: quote
+- **SPIFFE / SPIRE** — Unsupported, read 2026-12-05 — <https://spiffe.io/docs/latest/deploying/spire_server/> — we lack: a deployment: no SPIRE server has ever run against these checks, so our workload-identity claims are read, not exercised — found only after collapsing line breaks: quote
   - what they specify: workload identity issued at runtime, with short-lived credentials and a registry of workloads
   - in their words (sentence): "SPIRE supports configuring federation relationships in the SPIRE Server configuration file (static relationships) and through the Trust Domain API (dynamic relationships)."
   - the page prints, immediately before it: "trust domains."
@@ -244,7 +244,7 @@ Each probe appends one line to `competitors/history.jsonl`: the date, how many r
   - what that quote does and does not support: It supports that federation relationships live in the server's configuration file and in a Trust Domain API; it does not show a server ever started by us, nor any bundle exchange we have watched.
   - what it cannot be used to support, from the closed list: no_deployment
   - the phrase in that quote which speaks to the gap: "SPIRE Server configuration file" - and the quote itself does mention that capability
-- **Sigstore Rekor transparency log** — Conceptual, read 2026-12-04 — <https://docs.sigstore.dev/logging/overview/> — we lack: an operated ledger other parties can query: our tree head is signed and anchored with an OpenTimestamps receipt, but no log holds it, so a stranger has no inclusion proof to ask for and has to take the file we hand over
+- **Sigstore Rekor transparency log** — Conceptual, read 2026-12-05 — <https://docs.sigstore.dev/logging/overview/> — we lack: an operated ledger other parties can query: our tree head is signed and anchored with an OpenTimestamps receipt, but no log holds it, so a stranger has no inclusion proof to ask for and has to take the file we hand over
   - what they specify: an operated transparency log for software supply chain metadata: entries are stored in an append-only structure, and anyone can ask the log for an inclusion proof instead of trusting the publisher
   - in their words (run): "immutable, tamper-resistant ledger of metadata generated within a software project’s supply chain"
   - the page prints, immediately before it: "s to provide an"
@@ -257,7 +257,7 @@ Each probe appends one line to `competitors/history.jsonl`: the date, how many r
 
 ## Adjacent: research lineage, where the ideas came from
 
-- **Macaroons** — Conceptual, read 2026-12-04 — <https://www.ndss-symposium.org/ndss2014/macaroons-cookies-contextual-caveats-decentralized-authorization-cloud/> — we lack: the paper's security analysis: the chain mechanism is now reproduced mechanically (interop/macaroon_step.py, 7 checks), but not one proof step of their analysis, and nothing runs against an implementation
+- **Macaroons** — Conceptual, read 2026-12-05 — <https://www.ndss-symposium.org/ndss2014/macaroons-cookies-contextual-caveats-decentralized-authorization-cloud/> — we lack: the paper's security analysis: the chain mechanism is now reproduced mechanically (interop/macaroon_step.py, 7 checks), but not one proof step of their analysis, and nothing runs against an implementation
   - what they specify: credentials with nested chained MACs; any holder attenuates by appending a caveat; the service checks every caveat when it is used
   - in their words (sentence): "Thus, macaroons can flexibly confine how, by whom, and in what context, authority can be exercised."
   - the page prints, immediately before it: "like SPKI/SDSI."
@@ -268,7 +268,7 @@ Each probe appends one line to `competitors/history.jsonl`: the date, how many r
   - what it cannot be used to support, from the closed list: no_analysis
   - the phrase in that quote which speaks to the gap: "macaroons can flexibly confine" - and the quote itself does not mention that capability
     the page names it 0 time(s), in 0 whole sentence(s) that open after a stop - measured, not argued (probe)
-- **C2PA 2.2 specification (content credentials)** — Conceptual, read 2026-12-04 — <https://c2pa.org/specifications/specifications/2.2/specs/C2PA_Specification.html> — we lack: a binding computed over the artefact and travelling with it: our receipts name a digest in a separate file beside the zip, and no binding sits inside the bytes a third party validates — found only after collapsing line breaks: passed-over sentence
+- **C2PA 2.2 specification (content credentials)** — Conceptual, read 2026-12-05 — <https://c2pa.org/specifications/specifications/2.2/specs/C2PA_Specification.html> — we lack: a binding computed over the artefact and travelling with it: our receipts name a digest in a separate file beside the zip, and no binding sits inside the bytes a third party validates — found only after collapsing line breaks: passed-over sentence
   - what they specify: a content credential: a manifest bound to the bytes of an asset, so a validator can tell that the manifest belongs with that asset and that the asset was not modified
   - in their words (sentence): "A hard binding (also known as a cryptographic binding) enables the validator to ensure that (a) this manifest belongs with this asset and (b) that the asset has not been modified, by determining values that can match only this asset and no other, not even other assets derived from it or renditions produced from it."
   - the page prints, immediately before it: "soft bindings."
