@@ -79,7 +79,7 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "c69f9d61508049648c3d5d058c2d1ad8febe625d2ab01d3f85e09fd27ee9b3b9",
+      "sha256": "4c0142569582c49aeed9ec3271dbb310bd8716cb7830c36d8b06bee824dadcda",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-04",
@@ -201,6 +201,10 @@
         {
           "on": "2026-12-04",
           "why": "the page prints per row the date its reading was taken; all twenty-three rows were measured today rather than dated across two days"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "each row's page line now says when its quote is on the page only after collapsing line breaks, and when the reading was taken through another host than the one cited; sixteen of twenty-three rows carry the first notice"
         }
       ]
     },
@@ -440,7 +444,7 @@
       "task": "the four-layer table",
       "outcome": "O5",
       "deliverable": "competitors/check.py",
-      "sha256": "252bde2a506d59fa61ed35db694cf7d71eef273eeffaed1686743df0c0a5568a",
+      "sha256": "38567c8265560dd90de2230a90fe6153de11772a8a7c01eba262a9d0e2f593aa",
       "command": "python competitors/check.py --selftest",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-04",
@@ -542,6 +546,10 @@
         {
           "on": "2026-12-04",
           "why": "check.py stamps read_date at the measurement, moves a failed fetch's readings to last_good with their date, and refuses a page line that hides the carry-over; four selftest cases cover it"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "check.py keeps the server's bytes beside the reader's text, so a quote that needed its line breaks collapsed is marked rather than silently matched; a mirror route is declared per row and the host it measured through must appear on the page; three selftest cases cover it"
         }
       ]
     },
