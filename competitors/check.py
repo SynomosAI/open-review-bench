@@ -443,6 +443,12 @@ def problems(doc=None):
             elif r.get("page_is_dynamic") is True and dc.get("same_seconds_apart") is not False:
                 out.append("%s: calls its page generated while its own two reads found the same "
                            "bytes" % who)
+            if r.get("quote_flaps") and hit and FLAP_NOTICE not in hit[0]:
+                out.append("%s: its quotation came and went between two reads and the page line does "
+                           "not say so" % who)
+            if dc.get("wait_seconds") != DYNAMIC_WAIT:
+                out.append("%s: does not record how long the second read waited, so nobody can tell "
+                           "a stable page from a slow one" % who)
             if hit and r.get("page_is_dynamic") is True and DYN_NOTICE not in hit[0]:
                 out.append("%s: its page differs from itself between two reads and the page line does "
                            "not say so" % who)
@@ -956,8 +962,9 @@ def probe():
             # back, which is a build counter, not a rewrite. A byte difference on such a page is not
             # evidence that the other work changed anything, and the row has to say which it is.
             r["dynamic_check"] = None
+            r["quote_flaps"] = False
             if r["body_moved"]:
-                time.sleep(2)
+                time.sleep(DYNAMIC_WAIT)
                 try:
                     again = fetch_once(used)
                 except Exception:
@@ -969,11 +976,19 @@ def probe():
                         "first": r.get("body_sha256"),
                         "second": stable.get("body_sha256"),
                         "same_seconds_apart": stable.get("body_sha256") == r.get("body_sha256"),
+                        "wait_seconds": DYNAMIC_WAIT,
+                        "quote_found_second": stable.get("quote_found"),
                     }
                     r["page_is_dynamic"] = not r["dynamic_check"]["same_seconds_apart"]
+                    # If the sentence we quote is present in one read and gone in the next, neither
+                    # reading may be published as the state of the page.
+                    r["quote_flaps"] = bool(
+                        stable.get("quote_found") != r.get("quote_found"))
                 else:
                     r["dynamic_check"] = {"first": r.get("body_sha256"), "second": None,
-                                          "same_seconds_apart": None}
+                                          "same_seconds_apart": None,
+                                          "wait_seconds": DYNAMIC_WAIT,
+                                          "quote_found_second": None}
                     r["page_is_dynamic"] = None
             else:
                 r["page_is_dynamic"] = False
@@ -1091,6 +1106,11 @@ KIND_ZH = {"sentence": "\u6574\u53e5", "run": "\u7247\u6bb5"}
 BODY_NOTICE = "their page changed since the last reading, and the quotation still stands"
 CTX_NOTICE = "the words around our quotation were rewritten since the last reading"
 DYN_NOTICE = "two reads seconds apart already differ, so its bytes change on their own and a byte difference is not evidence of an edit"
+FLAP_NOTICE = "the quotation itself was there in one read and absent in the next, so its presence cannot be trusted either way"
+# How long the second read waits. It is written into the row and into the page, because "we looked
+# twice" means nothing without the interval: two seconds rules out a build counter, not a page that
+# redraws every minute.
+DYNAMIC_WAIT = 2
 STABLE_NOTICE = "a second read seconds later found the same bytes, so the change persists"
 
 
@@ -1165,11 +1185,14 @@ def render(doc=None):
         "words immediately around each quotation are fingerprinted too: a quotation that still stands "
         "in a rewritten paragraph is a different claim about the same words, and is marked **%s**. "
         "A generated page differs from itself between two reads, so a change to one is not evidence "
-        "that the other work edited anything: every row whose bytes moved is fetched again seconds "
-        "later, and is marked either **%s** or that the change persists. This reading found %d of %d "
+        "that the other work edited anything: every row whose bytes moved is fetched again %d seconds "
+        "later, and is marked either **%s** or that the change persists. That interval is stated "
+        "because two reads prove little without it: %d seconds rules out a build counter, not a page "
+        "that redraws every minute. This reading found %d of %d "
         "pages changed since the previous one, of which %d still contain our quotation, %d quotations "
         "whose surroundings were rewritten, and %d pages that change on their own."
-        % (BODY_NOTICE, CTX_NOTICE, DYN_NOTICE, len(doc.get("bodies_moved") or ()), len(doc["rows"]),
+        % (BODY_NOTICE, CTX_NOTICE, DYNAMIC_WAIT, DYN_NOTICE, DYNAMIC_WAIT,
+           len(doc.get("bodies_moved") or ()), len(doc["rows"]),
            sum(1 for r in doc["rows"] if r.get("body_moved") and r.get("quote_found")),
            len(doc.get("contexts_moved") or ()), len(doc.get("dynamic_pages") or ())),
         "",
@@ -1202,6 +1225,8 @@ def render(doc=None):
                     note += "; %s" % DYN_NOTICE
                 elif dc.get("same_seconds_apart"):
                     note += "; %s" % STABLE_NOTICE
+                if r.get("quote_flaps"):
+                    note += "; %s" % FLAP_NOTICE
             if r.get("context_moved"):
                 note += " — %s" % CTX_NOTICE
                 cc = r.get("context_change") or {}
@@ -1492,6 +1517,14 @@ def selftest():
                                        "page_is_dynamic": None})
     c["a_byte_change_without_a_second_read_is_refused"] = any(
         "without a second read" in p for p in problems(moved_no_second))
+    flap = json.loads(json.dumps(doc))
+    flap["rows"][0].update({"body_moved": True, "quote_flaps": True, "page_is_dynamic": True,
+                            "dynamic_check": {"first": "aaaa", "second": "bbbb",
+                                              "same_seconds_apart": False,
+                                              "wait_seconds": DYNAMIC_WAIT,
+                                              "quote_found_second": False}})
+    c["a_quotation_that_comes_and_goes_is_refused_unless_the_page_says_so"] = any(
+        "came and went" in p for p in problems(flap))
     ctx_row = json.loads(json.dumps(doc))
     ctx_row["rows"][0]["context_moved"] = True
     ctx_row["rows"][0]["quote_context_sha256"] = "0123456789abcdef"
