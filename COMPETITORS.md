@@ -6,6 +6,8 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
 
 `verified_by` is `us` on every row. No author of these works has read this table, so nothing here is a statement from them about us.
 
+Each probe appends one line to `competitors/history.jsonl`: the date, how many rows were read, which of them moved since the line before, and a digest of the readings. The checker refuses this page if its readings disagree with the last line, so a row cannot move back to an older reading without a probe recording it.
+
 ## Upstream: the specifications this repository reviews
 
 - **draft-prakash-aip** — Partial, read 2026-12-04 — <https://datatracker.ietf.org/doc/draft-prakash-aip/> — we lack: an execution of their §3.4 wildcard semantics against a running implementation; we read the draft and re-implement its rules in our own files — found only after collapsing line breaks: quote, passed-over sentence

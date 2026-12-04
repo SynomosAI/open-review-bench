@@ -24,6 +24,7 @@ prose cannot drift from data.
     python competitors/check.py --selftest
 """
 import argparse
+import hashlib
 import json
 import os
 import html
@@ -35,6 +36,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 ROWS = os.path.join(HERE, "rows.json")
+HISTORY = os.path.join(HERE, "history.jsonl")
 PAGE = os.path.join(ROOT, "COMPETITORS.md")
 ZH_PAGE = os.path.join(ROOT, "COMPETITORS.zh-CN.md")
 ZH_BEGIN = "<!-- quotes:begin - written by competitors/check.py --render-zh, do not edit -->"
@@ -446,6 +448,21 @@ def problems(doc=None):
                 out.append("%s: maps names %r, which is not a finding of chain_check.py" % (who, f))
             if lab not in vocab:
                 out.append("%s: maps %s to %r, outside the vocabulary" % (who, f, lab))
+    try:
+        hist = [json.loads(l) for l in open(HISTORY, encoding="utf-8") if l.strip()]
+    except OSError:
+        hist = []
+        out.append("no probe history, so nobody can say when these readings were taken or whether "
+                   "any of them moved")
+    if hist:
+        last = hist[-1]
+        if last.get("rows") != len(rows):
+            out.append("the last probe in the history covered %s rows, and this table has %d"
+                       % (last.get("rows"), len(rows)))
+        elif last.get("digest") != reading_digest(rows):
+            out.append("this table's readings disagree with the last recorded probe (%s), so a row "
+                       "moved without a probe or a probe was never recorded"
+                       % last.get("digest"))
     text = json.dumps(doc, ensure_ascii=False).lower()
     for b in BANNED:
         if b.lower() in text:
@@ -674,7 +691,70 @@ def probe():
     with open(ROWS, "w", encoding="utf-8") as f:
         json.dump(doc, f, indent=1, ensure_ascii=False)
         f.write("\n")
+    record(doc)
     return doc
+
+
+def reading_digest(rows):
+    """A fingerprint of what each row was found to be, not of how it was written.
+
+    The prose can be edited freely; this digest moves only when a measurement moves, which is what
+    makes it usable as the thing a history line has to agree with.
+    """
+    keys = ("id", "reachable", "quote_found", "quote_verbatim", "quote_alternative_found",
+            "quote_alternative_verbatim", "anchor_found", "unmeasured_reason")
+    flat = [[r.get(k) for k in keys] for r in rows]
+    flat.sort(key=lambda x: str(x[0]))
+    return hashlib.sha256(json.dumps(flat, sort_keys=True).encode("utf-8")).hexdigest()[:16]
+
+
+def record(doc):
+    """Append one line to competitors/history.jsonl: what today's probe found, and what moved.
+
+    A table that only ever shows its present state cannot be asked "did this change", and a row can
+    quietly revert to an older reading without anything going red. Each probe therefore writes a
+    line, and the checker refuses a rows.json whose digest disagrees with the last line.
+    """
+    rows = doc["rows"]
+    prev = None
+    try:
+        with open(HISTORY, encoding="utf-8") as f:
+            for line in f:
+                if line.strip():
+                    prev = json.loads(line)
+    except OSError:
+        prev = None
+    moved = []
+    if prev:
+        before = {d[0]: d for d in prev.get("readings", [])}
+        for r in rows:
+            was = before.get(r["id"])
+            now = [r["id"], r.get("reachable"), r.get("quote_found"), r.get("quote_verbatim"),
+                   r.get("quote_alternative_found"), r.get("quote_alternative_verbatim"),
+                   r.get("anchor_found")]
+            if was and [str(x) for x in was] != [str(x) for x in now]:
+                moved.append(r["id"])
+    line = {
+        "at": time.strftime("%Y-%m-%dT%H:%M:%S%z", time.localtime()),
+        "date": time.strftime("%Y-%m-%d", time.localtime()),
+        "rows": len(rows),
+        "digest": reading_digest(rows),
+        "verbatim": {
+            "quote": sum(1 for r in rows if r.get("quote_verbatim")),
+            "passed_over": sum(1 for r in rows if r.get("quote_alternative_verbatim")),
+            "anchor": sum(1 for r in rows if r.get("anchor_verbatim")),
+        },
+        "wrapped": {name: sum(1 for r in rows if r.get(k)) for k, name in WRAP_PARTS},
+        "unmeasured": [r["id"] for r in rows if r.get("unmeasured_reason")],
+        "moved_since_previous": moved,
+        "readings": [[r["id"], r.get("reachable"), r.get("quote_found"), r.get("quote_verbatim"),
+                      r.get("quote_alternative_found"), r.get("quote_alternative_verbatim"),
+                      r.get("anchor_found")] for r in rows],
+    }
+    with open(HISTORY, "a", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(line, ensure_ascii=False, sort_keys=True) + "\n")
+    print("history: %d rows, digest %s, %d moved since the previous line"
+          % (line["rows"], line["digest"], len(moved)))
 
 
 HEADS = {
@@ -748,6 +828,11 @@ def render(doc=None):
         "",
         "`verified_by` is `us` on every row. No author of these works has read this table, so nothing "
         "here is a statement from them about us.",
+        "",
+        "Each probe appends one line to `competitors/history.jsonl`: the date, how many rows were "
+        "read, which of them moved since the line before, and a digest of the readings. The checker "
+        "refuses this page if its readings disagree with the last line, so a row cannot move back to "
+        "an older reading without a probe recording it.",
         "",
     ]
     for layer in LAYERS:
@@ -1024,6 +1109,12 @@ def selftest():
     anc_row["anchor_verbatim"] = False
     c["an_anchor_that_needed_a_wrap_collapsed_is_refused_unless_the_page_says_so"] = any(
         "anchor" in p and "broken" not in p for p in problems(anc_wrap))
+    c["the_readings_agree_with_the_last_recorded_probe"] = not any(
+        "disagree with the last recorded probe" in p for p in problems())
+    moved_row = json.loads(json.dumps(doc))
+    moved_row["rows"][0]["quote_found"] = not moved_row["rows"][0]["quote_found"]
+    c["a_reading_that_moved_without_a_probe_is_caught"] = any(
+        "disagree with the last recorded probe" in p for p in problems(moved_row))
     c["findings_are_read_from_the_module"] = "scope_widens" in findings()
     ok = all(c.values())
     print(json.dumps({"ok": ok, "checks": c}, ensure_ascii=False, indent=2))
