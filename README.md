@@ -202,3 +202,7 @@ If you would rather open the conversation yourself than wait to be asked, the is
 
 No receipt has been filed yet, so nothing here has been verified by anyone but the maintainer. That
 is stated on the page itself and in `outcomes/outcomes.json`.
+
+## Evaluate this bench
+
+This bench is new, and the data it has accumulated so far is limited, so an outside eye is worth a great deal. If anything reads wrong — a verdict that overreaches its evidence, a scope line that is unclear, a case the machine routes badly — say so directly by opening an issue. Every finding is recorded publicly, and defects in the bench count as results, not embarrassments. Outside runs are how this bench improves.
