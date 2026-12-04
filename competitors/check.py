@@ -531,6 +531,15 @@ def problems(doc=None):
               and not (last.get("rows_added") or last.get("rows_removed"))):
             out.append("the last history line records a different digest from the line before it and "
                        "names no row that moved, so the two counts disagree")
+        elif (last.get("quote_sha") or {}) and last["quote_sha"] != quote_shas(rows):
+            drifted = sorted(k for k, v in quote_shas(rows).items()
+                             if (last.get("quote_sha") or {}).get(k, "absent") != v)
+            out.append("the last history line carries a different sentence for %s, so the quote on "
+                       "the page is not the one the probe recorded" % ", ".join(drifted))
+        elif any(r.get("read_date") != last.get("date")
+                 for r in rows if r["id"] in (last.get("quotes_reworded") or ())):
+            out.append("the last history line says a quotation was reworded, but that row was not read "
+                       "on the day the line was written")
         elif sorted(last.get("rows_added") or ()) != sorted(
                 set(r["id"] for r in rows)
                 - set(d[0] for d in (hist[-2].get("readings") or []))):
@@ -1264,6 +1273,33 @@ def reading_tuple(r):
     return tuple(str(r.get(k)) for k in READING_KEYS)
 
 
+QUOTE_SHA_CHARS = 10
+
+
+def quote_shas(rows):
+    """A short fingerprint of the sentence each row claims to quote.
+
+    The readings tuple records whether a sentence was found, not which sentence. A row whose quote
+    was reworded therefore leaves the tuple untouched and the history says nothing moved while the
+    claim on the page changed. Fingerprinting the words is the difference between "still found" and
+    "still the same sentence".
+    """
+    out = {}
+    for r in rows:
+        text = squash(r.get("quote") or "")
+        out[r["id"]] = hashlib.sha256(text.encode("utf-8", "replace")).hexdigest()[:QUOTE_SHA_CHARS] if text else None
+    return out
+
+
+def quotes_reworded(before, rows):
+    """Rows whose quoted sentence differs from the one the previous line carried."""
+    was = (before or {}).get("quote_sha") or {}
+    if not was:
+        return []
+    now = quote_shas(rows)
+    return sorted(k for k in now if k in was and was[k] != now[k])
+
+
 def reading_digest(rows):
     """A fingerprint of what each row was found to be, not of how it was written.
 
@@ -1339,6 +1375,8 @@ def record(doc):
         "wrapped": {name: sum(1 for r in rows if r.get(k)) for k, name in WRAP_PARTS},
         "unmeasured": [r["id"] for r in rows if r.get("unmeasured_reason")],
         "moved_since_previous": moved,
+        "quote_sha": quote_shas(rows),
+        "quotes_reworded": quotes_reworded(prev, rows) if prev else [],
         "rows_added": sorted(now_ids - prev_ids) if prev else [],
         "rows_removed": sorted(prev_ids - now_ids) if prev else [],
         "readings_schema": schema,
@@ -1832,6 +1870,15 @@ def selftest():
     target["quote"] = "a sentence that has been replaced entirely"
     c["a_changed_quote_changes_what_the_block_shows"] = (
         any("a sentence that has been replaced entirely" in ln for ln in not_mentioning_block(edited)))
+    reworded = json.loads(json.dumps(doc))
+    reworded["rows"][0]["quote"] = reworded["rows"][0]["quote"] + " And one clause that was never there."
+    c["a_reworded_sentence_is_seen_as_reworded"] = quotes_reworded(
+        {"quote_sha": quote_shas(doc["rows"])}, reworded["rows"]) == [doc["rows"][0]["id"]]
+    c["a_quote_edited_without_a_probe_is_refused"] = bool(problems(reworded))
+    c["an_unchanged_sentence_is_not_called_reworded"] = quotes_reworded(
+        {"quote_sha": quote_shas(doc["rows"])}, doc["rows"]) == []
+    c["a_new_row_is_not_called_reworded"] = quotes_reworded(
+        {"quote_sha": quote_shas(doc["rows"][:3])}, doc["rows"]) == []
     lines = [json.loads(x) for x in open(HISTORY, encoding="utf-8").read().splitlines() if x.strip()]
     last, before = lines[-1], lines[-2]
     c["the_last_line_names_the_growth_it_saw"] = (
