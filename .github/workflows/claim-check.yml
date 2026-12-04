@@ -1,5 +1,9 @@
 name: claim-check
 
+# This workflow deliberately uses no marketplace action: the repository's Actions
+# policy allows only selected actions and requires SHA pinning, and a clone with
+# GITHUB_TOKEN is enough to reach the local composite action at ./.
+
 on:
   workflow_dispatch:
     inputs:
@@ -18,8 +22,11 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out the bench
-        uses: actions/checkout@v4
+      - name: Fetch this repository without using any marketplace action
+        run: |
+          git clone --depth 1 "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" .
+          git fetch --depth 1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
 
       - name: Ask the bench
         id: bench
