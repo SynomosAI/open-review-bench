@@ -79,7 +79,7 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "97bafbd665e2e3069b7b4720b9cd3ddab522eed28a7a54cb82bba282316173e4",
+      "sha256": "7624f4201ccca4cc93735fc77061cf504522f80a4b64a8e08eaca6f42e89e157",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-05",
@@ -228,7 +228,7 @@
         },
         {
           "on": "2026-12-05",
-          "why": "the page now states, per row, that a competitor's page can be rewritten around the sentence we quote: each fetch records a fingerprint of the body and rows whose bytes moved are marked even when the quotation still stands, that the rows whose quotation does not mention the gap it is used for are named one by one, and that each of those sentences is printed as the page recorded it, so a reader can judge relevance without following a link; each sentence is printed whole with its character count, and the page is refused if any of them is shortened; the table also gained a twenty-fifth row, TUF's threshold rule, fetched and quoted verbatim on the same day with the same reader; the table also names the rows it gained in each history line, so a bigger table is not read as a row that moved"
+          "why": "re-rendered because the history file gained a line, which moves the count the pages quote for how many lines were written before the present field list; no sentence was added or removed this round, and the page still carries the surroundings figure it already stated"
         }
       ]
     },
@@ -468,7 +468,7 @@
       "task": "the four-layer table",
       "outcome": "O5",
       "deliverable": "competitors/check.py",
-      "sha256": "8501a6bf90a9d694872b17884451d2939e36b2302fd6d089a46b5550226c34f9",
+      "sha256": "c5f8bccc7fb7ae1ca3d8a15e295e5aa679e4599373f9e0ca172e5d083715d678",
       "command": "python competitors/check.py --selftest",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-05",
@@ -593,7 +593,7 @@
         },
         {
           "on": "2026-12-05",
-          "why": "the checker now refuses a row whose page changed while its quote stood and whose page line is silent about it, and refuses a body fingerprint that is not 16 hex digits; history lines carry bodies_moved and must agree with the rows; a github api envelope is decoded to the page it wraps; a fingerprint taken through another route is not read as a change; a surroundings change without its own fingerprint is refused; the English page names the route it actually used; a surroundings change that names no words is refused; and the banned-claim scan reads our own words only; and the history file must be an extension of the previous commit; a byte change must be confirmed by a second read whose interval is recorded, a page that differs from itself is marked generated, a quotation present in one read and absent in the next is refused unless the page says so; digest and moved-list are computed over the same fields; a readings list that changed shape is declared not comparable; both pages carry the count of lines written before the rule; and a summary block (per-layer counts, quotations that mention their gap, wrap-only readings, route fallbacks, gap kinds) must appear on the English page exactly as rows.json computes it, and the Chinese page carries the same counts with the same numbers, so a hand-edited figure or a page that lost the block is refused, so quoting a page that calls itself conformant is no longer treated as our claim; and both pages must name the rows whose quotation misses its gap and print each of those sentences as that row recorded it, so a named row whose sentence is missing or belongs to another row is refused, and a page that prints a shortened version of a recorded sentence is refused too, and a history line must name the rows it gained, so growth is checked instead of being taken for movement; each line also fingerprints the sentence every row quotes, so a reworded quotation is either named in the history or refused; the sentence each row passed over is fingerprinted the same way, and both pages say which rows have had a quoted sentence changed since it was first recorded"
+          "why": "the checker now fingerprints the words on either side of every quotation, records that fingerprint in each history line, and refuses a table whose surroundings differ from the recorded ones, and refuses a surroundings change the rows do not mark as moved, so a paragraph rewritten under a standing quotation can no longer pass unnoticed; three selftests cover seen, refused and unchanged"
         }
       ]
     },
