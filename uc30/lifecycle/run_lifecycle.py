@@ -129,6 +129,14 @@ def render(stages_doc, verdicts):
         " passed. `F11` now covers absent as well as different, which is what `R05` already did on"
         " the report side -- the same fact, decided the same way in both places.",
         "",
+        "A third one, found by looking for the shape instead of waiting for it: the stage judge"
+        " compares owner with approver to catch self-approval, and a blank owner is not equal to a"
+        " named approver, so it passed. Blank owner is now `L12`, owner-absent. Because the same"
+        " shape had now appeared three times, it is no longer hunted one at a time: `--guards` reads"
+        " the judge's source, finds every comparison between two values read out of a record, and"
+        " refuses any that has no stated reason next to it. There are three such comparisons; each"
+        " has one, and the list cannot grow in silence.",
+        "",
         "One number to discount every `pass` by: `--nested` changes values inside list and object"
         " fields, one sub-field at a time, and 298 of 4,872 such changes still come back pass -- a"
         " flow-down naming a supplier in no chain, an evidence reference that is forty x's, a step"
@@ -362,6 +370,11 @@ def render(stages_doc, verdicts):
         "同一族里还有一处：闭环拿自己的预期用途和警戒记录里的那一句相比，两个空值相比是相等的。"
         "两边都留空，检查就过了。`F11` 现在同时管“写的是两个不同的用途”和“有一边没写”，"
         "这正是报告侧 `R05` 早就这么做过的——同一件事，两边用同一个判法。",
+        "还有一个是靠“去找这个形状”而不是“等它出现”找到的：阶段判器拿 owner 和 approver 比，"
+        "防的是自己批自己；一个空的 owner 与具名的 approver 不相等，于是过了。空 owner 现在判 `L12`"
+        "（owner-absent）。同一个形状已经出现三次，所以不再一个一个抓：`--guards` 直接读判器源码，"
+        "找出所有“两个都来自记录的值相比”的地方，凡是没有在旁边写明理由的一律拒。现在共三处，"
+        "每处都有理由，这个清单不可能悄悄变长。",
         "",
         "还有一个该用来折算每个 `pass` 的数字：`--nested` 逐个改动列表与对象字段内部的值，"
         "4,872 次里有 298 次仍然判 pass——流转链点名了一个哪条链里都没有的供应商、证据引用是四十个 x、"
@@ -832,6 +845,68 @@ def vacuity(path=RECORDS):
     return 0
 
 
+# Every comparison the judge makes between two values it read out of a record. Each one is a place
+# where "one side is blank" can decide the answer silently -- three times in three rounds it did
+# (F07 by a blank verifier, F11 by two blanks, L09 by a blank owner). The table is not decoration:
+# a comparison that is not in it is printed as `open`, and `--guards` fails.
+GUARD_REASONS = {
+    'str(record.get("obligation") or "").strip() != stage["obligation"]':
+        "blank fails L04, so silence cannot pass this one",
+    'str(record.get("owner") or "").strip() == str(record.get("approver") or "").strip()':
+        "L08 and L12 refuse a blank on either side before this line runs",
+    'str(opened.get("intended_use") or "") != str(record.get("intended_use") or "")':
+        "the F11 blank test sits immediately above it",
+}
+
+
+def guards(path=None):
+    """Find the record-to-record comparisons in the judge and say why each is safe.
+
+    The class of bug this is aimed at: a check whose subject is two values, one of which can be
+    empty, so that "no answer" reads as "equal" or "different" and the check passes by omission.
+    Static, so it also covers branches no fixture reaches; the reasons are prose because only a
+    person can say whether the guard above a comparison actually covers it.
+    """
+    import ast as _ast
+    src_path = path or os.path.join(HERE, "judge.py")
+    src = open(src_path, encoding="utf-8").read()
+    tree = _ast.parse(src)
+
+    def reads(node):
+        if isinstance(node, _ast.Call):
+            f = node.func
+            if isinstance(f, _ast.Name) and f.id == "str":
+                return True
+            if isinstance(f, _ast.Attribute) and f.attr == "get":
+                return True
+            if isinstance(f, _ast.Attribute) and f.attr == "strip":
+                return reads(node.func.value)
+        return isinstance(node, _ast.Subscript)
+
+    found = set()
+    for fn in [n for n in _ast.walk(tree) if isinstance(n, _ast.FunctionDef)]:
+        for node in _ast.walk(fn):
+            if not isinstance(node, _ast.Compare):
+                continue
+            if not any(isinstance(o, (_ast.Eq, _ast.NotEq)) for o in node.ops):
+                continue
+            ops = [node.left] + node.comparators
+            if sum(1 for o in ops if reads(o)) >= 2:
+                seg = " ".join((_ast.get_source_segment(src, node) or "").split())
+                found.add(seg)
+    open_ones = sorted(found - set(GUARD_REASONS))
+    gone = sorted(set(GUARD_REASONS) - found)
+    print("guards v1 comparisons=%d decided=%d open=%d%s"
+          % (len(found), len(found) - len(open_ones), len(open_ones),
+             "" if not open_ones else " open:" + " | ".join(open_ones)))
+    for seg in open_ones:
+        print("# a comparison no one has said is safe: %s" % seg, file=sys.stderr)
+    for seg in gone:
+        print("# a guard reason covers a comparison that no longer exists: %s" % seg,
+              file=sys.stderr)
+    return 0 if not open_ones and not gone else 1
+
+
 def codes_static(path=None):
     """Every reason code is produced somewhere, and nothing that looks like one is a typo.
 
@@ -891,6 +966,11 @@ def main(argv):
         if "--judge" in argv:
             other = argv[argv.index("--judge") + 1]
         return codes_static(other)
+    if "--guards" in argv:
+        other = None
+        if "--judge" in argv:
+            other = argv[argv.index("--judge") + 1]
+        return guards(other)
     if "--mutation" in argv:
         return mutation(path)
     if "--nested" in argv:

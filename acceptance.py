@@ -159,6 +159,34 @@ def s_lifecycle_fields():
     # A code table that agrees with the branches only for the fixtures that exist is a fact about
     # the fixtures. --codes reads the source, so a code no fixture reaches still has to be produced
     # somewhere, and a typo in an unreached branch is still a typo. Both mutations must be caught.
+    # A comparison between two values read out of a record is where "one side is blank" decides the
+    # answer. Three rounds, three of them were deciding it: F07 by a blank verifier, F11 by two
+    # blanks, L09 by a blank owner. --guards lists them and demands a reason for each, and the list
+    # cannot grow without the reason.
+    g = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py"), "--guards"])
+    gtxt = g["out"].strip()
+    if g["rc"] != 0 or "open=0" not in gtxt:
+        bad.append("an unguarded record-to-record comparison appeared: %s" % gtxt[:160])
+    if "comparisons=3" not in gtxt:
+        bad.append("the set of record-to-record comparisons changed shape: %s" % gtxt[:160])
+    judge_text = open(os.path.join(HERE, "uc30", "lifecycle", "judge.py"), encoding="utf-8").read()
+    loose = os.path.join(HERE, "uc30", "lifecycle", "_guards_probe.py")
+    try:
+        extra = judge_text.replace(
+            "def _days_between(a, b):",
+            "def _loose(a, b):\n"
+            "    return str(a.get('ref') or '') == str(b.get('ref') or '')\n\n\n"
+            "def _days_between(a, b):", 1)
+        with open(loose, "w", encoding="utf-8") as fh:
+            fh.write(extra)
+        g2 = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py"),
+                  "--guards", "--judge", loose])
+        if g2["rc"] == 0 or "open=0" in g2["out"]:
+            bad.append("a comparison with no stated reason was accepted by --guards")
+    finally:
+        if os.path.exists(loose):
+            os.remove(loose)
+
     codes_run = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py"), "--codes"])
     if codes_run["rc"] != 0 or "result=PASS" not in codes_run["out"]:
         bad.append("the reason codes do not all come from somewhere in the judge: %s"
@@ -334,7 +362,7 @@ def s_lifecycle_fields():
         for part in alt_run["out"].split():
             if part.startswith("records_sha256="):
                 alt_sha = part.split("=", 1)[1]
-        if not alt_sha or alt_sha == want or "records=106" not in alt_run["out"]:
+        if not alt_sha or alt_sha == want or "records=107" not in alt_run["out"]:
             bad.append("a different set of the same size was not told apart from the fixture set")
         # --records must reach the four diagnostics; it used to be parsed after they had already
         # read the shipped fixtures, so the flag was silently ignored on exactly the runs that

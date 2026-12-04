@@ -1385,6 +1385,32 @@
       }
     },
     {
+      "id": "L12-no-owner",
+      "stage": "design-input",
+      "device_class": "IIa",
+      "intended_use": "triage support for a radiology reading queue",
+      "obligation": "D1",
+      "evidence": [
+        {
+          "kind": "intended-use-statement",
+          "ref": "doc/iu-1",
+          "at": "2026-09-01"
+        },
+        {
+          "kind": "design-input-list",
+          "ref": "doc/di-1",
+          "at": "2026-09-04"
+        }
+      ],
+      "rule_version": "iso-13485-2016",
+      "owner": "",
+      "approver": "human-1",
+      "expect": {
+        "verdict": "cannot-determine",
+        "code": "L12"
+      }
+    },
+    {
       "id": "S11-t3-chain",
       "kind": "supplier",
       "tier": 3,

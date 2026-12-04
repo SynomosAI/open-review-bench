@@ -24,6 +24,7 @@ CODES = {
     "L09": ("self-approval", "the owner and the approver are the same party"),
     "L10": ("class-evidence-absent", "the class asks for evidence this record does not carry"),
     "L11": ("class-unknown", "the device class is not one this module knows"),
+    "L12": ("owner-absent", "no owner, so the approver has nothing to be compared with"),
     "S01": ("tier-absent", "the supplier's tier is not named or not known"),
     "S02": ("qualification-absent", "no qualification evidence with a reference and a validity date"),
     "S03": ("audit-expired", "the audit's validity ended before the as_of date"),
@@ -161,6 +162,10 @@ def judge_stage(record, stages_doc):
         return "cannot-determine", "L07"
     if _blank(record.get("approver")):
         return "cannot-determine", "L08"
+    # The self-approval check compares two names. Blank one and they differ, so the check passed --
+    # the third time this shape appeared: a comparison deciding itself by the absence of an operand.
+    if _blank(record.get("owner")):
+        return "cannot-determine", "L12"
     if str(record.get("owner") or "").strip() == str(record.get("approver") or "").strip():
         return "fail", "L09"
     return "pass", None
