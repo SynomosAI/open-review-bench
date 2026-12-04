@@ -41,15 +41,13 @@ What the twenty-four rows add up to, recomputed from `competitors/rows.json`:
 
 The 7 rows whose quotation does not mention the gap it is used for: macaroons (no_analysis), openfga (no_runtime), rfc9396 (no_parser), rfc9943 (no_verifier), scitt-ai-receipt (no_verifier), spdx-3-completeness (no_binding), vc-dm-2 (no_verifier).
 
-| row | gap it is used for | what the quoted sentence actually says |
-| --- | --- | --- |
-| macaroons | no_analysis | Thus, macaroons can flexibly confine how, by whom, and in what context, authority can be exercised. |
-| openfga | no_runtime | Checks reference your authorization model against your relationship tuples for authorization authority. |
-| rfc9396 | no_parser | Whether enrichment is allowed and specifics of how it works are necessarily part of the definition of the respective aut… |
-| rfc9943 | no_verifier | Receipt Profiles implemented by a TS MUST support inclusion proofs and MAY support other Proof Types (see Section 3 of [… |
-| scitt-ai-receipt | no_verifier | It explicitly does not claim that the agent was correct, safe, or wise, that the recorded inputs were true or complete,… |
-| spdx-3-completeness | no_binding | Completeness gives information about whether the provided relationships are complete, known to be incomplete or if no as… |
-| vc-dm-2 | no_verifier | A verifiable credential is a set of tamper-evident claims and metadata that cryptographically prove who issued it. |
+- **macaroons** (no_analysis), 99 characters — “Thus, macaroons can flexibly confine how, by whom, and in what context, authority can be exercised.”
+- **openfga** (no_runtime), 103 characters — “Checks reference your authorization model against your relationship tuples for authorization authority.”
+- **rfc9396** (no_parser), 144 characters — “Whether enrichment is allowed and specifics of how it works are necessarily part of the definition of the respective authorization details type.”
+- **rfc9943** (no_verifier), 161 characters — “Receipt Profiles implemented by a TS MUST support inclusion proofs and MAY support other Proof Types (see Section 3 of [ RFC9942 ] ), such as consistency proofs.”
+- **scitt-ai-receipt** (no_verifier), 263 characters — “It explicitly does not claim that the agent was correct, safe, or wise, that the recorded inputs were true or complete, that a named approver authorized this exact action before it ran, that a downstream controller succeeded, or that any physical effect occurred.”
+- **spdx-3-completeness** (no_binding), 147 characters — “Completeness gives information about whether the provided relationships are complete, known to be incomplete or if no assertion is made either way.”
+- **vc-dm-2** (no_verifier), 114 characters — “A verifiable credential is a set of tamper-evident claims and metadata that cryptographically prove who issued it.”
 
 ## Upstream: the specifications this repository reviews
 

@@ -1129,14 +1129,19 @@ def _short_quote(row):
 
 
 def not_mentioning_block(doc):
-    """Show what those quotations actually say, so the reader need not open the link to judge."""
+    """Print those sentences whole, so nothing about them has to be taken on trust or fetched."""
     rows = _misses(doc)
     if not rows:
         return []
-    out = ["| row | gap it is used for | what the quoted sentence actually says |",
-           "| --- | --- | --- |"]
+    out = []
     for r in rows:
-        out.append("| %s | %s | %s |" % (r["id"], r.get("unsupported_aspect") or "?", _short_quote(r)))
+        text = squash(r.get("quote") or "")
+        if not text:
+            out.append("- **%s** (%s) \u2014 no sentence was recorded for this row"
+                       % (r["id"], r.get("unsupported_aspect") or "?"))
+            continue
+        out.append("- **%s** (%s), %d characters \u2014 \u201c%s\u201d"
+                   % (r["id"], r.get("unsupported_aspect") or "?", len(text), text))
     return out
 
 
@@ -1144,10 +1149,15 @@ def not_mentioning_block_zh(doc):
     rows = _misses(doc)
     if not rows:
         return []
-    out = ["| \u884c | \u5b83\u88ab\u7528\u6765\u652f\u6491\u7684\u7f3a\u53e3 | \u6240\u5f15\u53e5\u5b50\u5b9e\u9645\u8bf4\u4e86\u4ec0\u4e48 |",
-           "| --- | --- | --- |"]
+    out = []
     for r in rows:
-        out.append("| %s | %s | %s |" % (r["id"], r.get("unsupported_aspect") or "?", _short_quote(r)))
+        text = squash(r.get("quote") or "")
+        if not text:
+            out.append("- **%s**\uff08%s\uff09\u2014 \u8be5\u884c\u6ca1\u6709\u8bb0\u5f55\u5f15\u6587"
+                       % (r["id"], r.get("unsupported_aspect") or "?"))
+            continue
+        out.append("- **%s**\uff08%s\uff09\uff0c%d \u5b57\u2014\u2014\u201c%s\u201d"
+                   % (r["id"], r.get("unsupported_aspect") or "?", len(text), text))
     return out
 
 
@@ -1802,8 +1812,11 @@ def selftest():
     c["the_named_rows_match_the_count"] = (
         str(sum(1 for r in doc["rows"] if not quote_mentions_gap(r))) in not_mentioning_line(doc))
     shown = [r for r in _misses(doc)]
+    printed = "\n".join(not_mentioning_block(doc))
     c["every_displayed_sentence_is_the_rows_own"] = bool(shown) and all(
-        squash(_short_quote(r)).rstrip("\u2026") in squash(r.get("quote") or "") for r in shown)
+        squash(r.get("quote") or "") in printed for r in shown)
+    c["no_sentence_is_cut_short"] = bool(shown) and all(
+        ("%d characters" % len(squash(r.get("quote") or ""))) in printed for r in shown)
     edited = json.loads(json.dumps(doc))
     target = [r for r in edited["rows"] if not quote_mentions_gap(r)][0]
     target["quote"] = "a sentence that has been replaced entirely"

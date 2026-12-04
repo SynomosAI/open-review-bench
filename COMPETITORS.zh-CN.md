@@ -168,15 +168,13 @@
 
 引文提不到它所支撑缺口的 7 行：macaroons（no_analysis）、openfga（no_runtime）、rfc9396（no_parser）、rfc9943（no_verifier）、scitt-ai-receipt（no_verifier）、spdx-3-completeness（no_binding）、vc-dm-2（no_verifier）。
 
-| 行 | 它被用来支撑的缺口 | 所引句子实际说了什么 |
-| --- | --- | --- |
-| macaroons | no_analysis | Thus, macaroons can flexibly confine how, by whom, and in what context, authority can be exercised. |
-| openfga | no_runtime | Checks reference your authorization model against your relationship tuples for authorization authority. |
-| rfc9396 | no_parser | Whether enrichment is allowed and specifics of how it works are necessarily part of the definition of the respective aut… |
-| rfc9943 | no_verifier | Receipt Profiles implemented by a TS MUST support inclusion proofs and MAY support other Proof Types (see Section 3 of [… |
-| scitt-ai-receipt | no_verifier | It explicitly does not claim that the agent was correct, safe, or wise, that the recorded inputs were true or complete,… |
-| spdx-3-completeness | no_binding | Completeness gives information about whether the provided relationships are complete, known to be incomplete or if no as… |
-| vc-dm-2 | no_verifier | A verifiable credential is a set of tamper-evident claims and metadata that cryptographically prove who issued it. |
+- **macaroons**（no_analysis），99 字——“Thus, macaroons can flexibly confine how, by whom, and in what context, authority can be exercised.”
+- **openfga**（no_runtime），103 字——“Checks reference your authorization model against your relationship tuples for authorization authority.”
+- **rfc9396**（no_parser），144 字——“Whether enrichment is allowed and specifics of how it works are necessarily part of the definition of the respective authorization details type.”
+- **rfc9943**（no_verifier），161 字——“Receipt Profiles implemented by a TS MUST support inclusion proofs and MAY support other Proof Types (see Section 3 of [ RFC9942 ] ), such as consistency proofs.”
+- **scitt-ai-receipt**（no_verifier），263 字——“It explicitly does not claim that the agent was correct, safe, or wise, that the recorded inputs were true or complete, that a named approver authorized this exact action before it ran, that a downstream controller succeeded, or that any physical effect occurred.”
+- **spdx-3-completeness**（no_binding），147 字——“Completeness gives information about whether the provided relationships are complete, known to be incomplete or if no assertion is made either way.”
+- **vc-dm-2**（no_verifier），114 字——“A verifiable credential is a set of tamper-evident claims and metadata that cryptographically prove who issued it.”
 
 | draft-prakash-aip | upstream | 整句 | 137 | …ation: NOT MET. | “AIP has no way to mark a class of actions as requiring execution-time evidence of a human approval, nor to carry or verify such evidence.” | “In the flows of AIMS Sections 10.4 through 10.6, narrowing is done by an authorization server or a transaction token service, which evaluates its policy and issues a new token, through token exchange [RFC8693], transaction tokens [I-D.ietf-oauth-transaction-tokens], or identity and authorization chaining across domains [I-D.ietf-oauth-identity-chaining].” | different_subject（narrowing） | The chosen sentence is AIP saying it cannot require execution-time evidence, which is the gap we own; the passed-over sentence describes which server narrows in the AIMS flows they cite, a different mechanism. | no_execution | 提到 | “requiring execution-time evidence of a human approval” | It supports that AIP states no way to require execution-time evidence of a human approval; it does not show their 3.4 wildcard semantics being executed, nor any run of theirs by us. |
 | draft-niyikiza-oauth-attenuating-agent-tokens | upstream | 整句 | 181 | …ssible numbers. | “A parser or protocol binding MUST preserve the exact mathematical value until this check is complete; once an input has been reduced to a double, lost precision cannot be recovered.” | “This ordering prevents parser-based denial-of-service attacks on maliciously crafted payloads.” | different_subject（denial-of-service） | The chosen sentence states the precision rule a parser has to keep for the subsumption check; the passed-over sentence only explains why one step is ordered that way against hostile payloads. | no_parser | 提到 | “A parser or protocol binding” | It supports that their typed constraints are carried as JSON whose numeric values a parser must preserve exactly; it does not show the subsumption relation itself, nor any parser of ours that reads their grammar. |
