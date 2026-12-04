@@ -55,3 +55,22 @@ pie title Finding categories
   "Process handling" : 1
   "Scope wider than evidence" : 1
 ```
+
+## Contributors
+
+Public issues are listed above as they stand. Findings sent privately are named here only with the sender's consent, after any fix window. Thank-you listing is opt-in: say the word on your issue and your name goes on this wall.
+
+## Co-building
+
+Only joint receipts go on this wall; names never run ahead of the receipts.
+
+- NOSAI-Federation — crosswalk merged upstream (PR #280).
+- Guigui Wang (Correctover) — reciprocal verification runs; public bench record in preparation.
+- Konrad Gruszka — public rerun records, bench issue #25.
+- Brennan Zambo — AER-1 sample recompute confirmed by its author, bench issue #24.
+
+## Open invitations
+
+- Creduent: one line stating the PoP signed-message format closes the last unverified piece (issue #26).
+- Guigui Wang: one public bench issue carrying both November runs.
+- Any project with a runnable corpus: open one issue, get a verdict, leave a receipt.
