@@ -120,6 +120,12 @@ def render(stages_doc, verdicts):
         " leaving the field empty and are refused at the point of use, which is a judgement about"
         " the record, not about the spelling of a date.",
         "",
+        "And the same three-part question asked of evidence: an evidence item is what it is, what it"
+        " points at, and when. Kind was the part nobody required, so an item with no kind counted"
+        " toward no requirement and was discarded without a word. It is now `L13`, evidence-kind-absent"
+        " -- unless it was the only evidence of a required kind, in which case the earlier `L05`"
+        " fires first, because then the record has no evidence at all rather than one bad item.",
+        "",
         "Before the discount, one hole closed this round: a closure step is a reference, a date and"
         " a party, and the party was optional. Blank the party who verified effectiveness and the"
         " self-verification check had nothing to compare, so a rule was defeated by saying less."
@@ -140,15 +146,15 @@ def render(stages_doc, verdicts):
         " cannot grow in silence.",
         "",
         "One number to discount every `pass` by: `--nested` changes values inside list and object"
-        " fields, one sub-field at a time, and 298 of 4,872 such changes still come back pass -- a"
+        " fields, one sub-field at a time, and 268 of 4,968 such changes still come back pass -- a"
         " flow-down naming a supplier in no chain, an evidence reference that is forty x's, a step"
         " performed by nobody. The judge types those sub-fields and then stops looking. The count is"
-        " printed by the tool so it cannot drift unremarked: 150 under `ref`, 108 under `kind`, 34"
+        " printed by the tool so it cannot drift unremarked: 150 under `ref`, 78 under `kind`, 34"
         " under `by`, 6 under `supplier`. Those six are not a hole: a tier-2 flow-down may name a"
         " party this record set holds no record for, because you flow requirements down to parties"
         " you do not audit -- fixture `S7-tier2-flowdown` pins that as a pass. The upward `chain`"
-        " rule is the opposite on purpose, and says so. The other 292 are holes, and they are the"
-        " 292 this page is telling you to discount.",
+        " rule is the opposite on purpose, and says so. The other 262 are holes, and they are the"
+        " 262 this page is telling you to discount.",
         "",
         "## What the class adds",
         "",
@@ -365,6 +371,11 @@ def render(stages_doc, verdicts):
         "同理被拒。空值在这里仍然允许：有三条夹具就是靠留空表示“没日期”，在使用点上被判、"
         "那是对记录的判断，不是对日期写法的判断。",
         "",
+        "同样的问题问证据：一条证据是“是什么、指向什么、什么时候”。其中“是什么”从来没人要求，"
+        "于是一条没写种类的证据不支持任何要求、被无声丢掉。现在判 `L13`（evidence-kind-absent）——"
+        "除非它正是某项必需种类唯一的证据，那时先触发 `L05`，因为那说明这份记录根本没有证据，"
+        "而不是有一条坏证据。",
+        "",
         "它要记录持有什么之前，先说一处本轮补掉的：闭环的每一步是“引用、日期、执行人”三件，"
         "其中执行人以前可以不写。把核实效性那一步的执行人留空，自核校验就没有可比的对手，"
         "于是一条规则靠少说一句就被绕过去了。现在不写执行人的步骤判 `F13` step-unattributed——"
@@ -381,12 +392,12 @@ def render(stages_doc, verdicts):
         "空值落在哪个分支就落在哪个分支。每一处都有理由。",
         "",
         "还有一个该用来折算每个 `pass` 的数字：`--nested` 逐个改动列表与对象字段内部的值，"
-        "4,872 次里有 298 次仍然判 pass——流转链点名了一个哪条链里都没有的供应商、证据引用是四十个 x、"
+        "4,968 次里有 268 次仍然判 pass——流转链点名了一个哪条链里都没有的供应商、证据引用是四十个 x、"
         "某一步没有任何人执行。这些子字段只被检查了类型，之后就没人再看。这个数由工具自己打印，"
-        "所以它不会无声地变：`ref` 150、`kind` 108、`by` 34、`supplier` 6。"
+        "所以它不会无声地变：`ref` 150、`kind` 78、`by` 34、`supplier` 6。"
         "这 6 个不是漏洞：二级供应商的向下流转可以点名一个本记录集里没有记录的当事方——"
         "你把要求下发给你不审的供应商，夹具 `S7-tier2-flowdown` 就把这钉成 pass。"
-        "向上的 `chain` 规则刻意相反，页面上也写明了。另外 292 个是漏洞，也正是本页让你打折的那 292 个。",
+        "向上的 `chain` 规则刻意相反，页面上也写明了。另外 262 个是漏洞，也正是本页让你打折的那 262 个。",
         "",
         "## 它要记录持有什么",
         "",

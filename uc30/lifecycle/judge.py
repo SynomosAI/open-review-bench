@@ -25,6 +25,7 @@ CODES = {
     "L10": ("class-evidence-absent", "the class asks for evidence this record does not carry"),
     "L11": ("class-unknown", "the device class is not one this module knows"),
     "L12": ("owner-absent", "no owner, so the approver has nothing to be compared with"),
+    "L13": ("evidence-kind-absent", "an evidence item says what it references but not what it is"),
     "S01": ("tier-absent", "the supplier's tier is not named or not known"),
     "S02": ("qualification-absent", "no qualification evidence with a reference and a validity date"),
     "S03": ("audit-expired", "the audit's validity ended before the as_of date"),
@@ -150,6 +151,11 @@ def judge_stage(record, stages_doc):
     for e in evidence:
         if not isinstance(e, dict) or _blank(e.get("ref")) or _blank(e.get("at")):
             return "cannot-determine", "L06"
+        # Evidence is three things: what it is, what it points at, when. Two were required. An item
+        # with no kind contributed to nothing -- it counted toward no requirement and was silently
+        # discarded -- so a record could carry a claim with no subject and still read pass.
+        if _blank(e.get("kind")):
+            return "cannot-determine", "L13"
         # "not-a-date" is a string, so the blank test above let it through: a stage whose evidence
         # was produced "yesterday" came back pass. A day the calendar cannot produce is the same
         # defect as no day at all -- undated evidence -- so it keeps the same code.

@@ -93,8 +93,8 @@ def s_lifecycle_fields():
                 nsilent = int(part.split("=", 1)[1])
             elif part.startswith("silent_keys="):
                 nkeys = set(x.split("=", 1)[0] for x in part.split("=", 1)[1].split(",") if x)
-        if nsilent > 298:
-            bad.append("nested wrong values that still pass grew to %d (was 298)" % nsilent)
+        if nsilent > 268:
+            bad.append("nested wrong values that still pass grew to %d (was 268)" % nsilent)
         if nkeys - known_nested:
             bad.append("the judge now also ignores sub-fields inside %s"
                        % ",".join(sorted(nkeys - known_nested)))
@@ -297,6 +297,24 @@ def s_lifecycle_fields():
 
     # the stage came back pass. A day no calendar produces must judge the same as no day at all.
     import copy
+    # Evidence is a kind, a reference and a date. Two of the three were required; an item with no
+    # kind counted toward nothing and was discarded in silence.
+    base = next((r for r in space_doc["records"] if r.get("id") == "L1-design"), None)
+    for blank in ("", "  "):
+        probe = copy.deepcopy(base)
+        probe["evidence"][1]["kind"] = blank
+        probe["id"] = "probe-kind"
+        verdict, code = _judge.judge_stage(probe, stages_doc)
+        if (verdict, code) != ("cannot-determine", "L13"):
+            bad.append("an evidence item with no kind (%r) judged %s/%s, not L13"
+                       % (blank, verdict, code))
+    probe = copy.deepcopy(base)
+    probe["evidence"] = [probe["evidence"][0]]
+    probe["evidence"][0]["kind"] = ""
+    probe["id"] = "probe-kind-sole"
+    if _judge.judge_stage(probe, stages_doc) != ("cannot-determine", "L05"):
+        bad.append("with its only evidence unnamed the record should fail L05 first")
+
     # A stage's evidence date used to be tested for emptiness only: "not-a-date" is a string, and
     # the stage came back pass. A day no calendar produces must judge the same as no day at all.
     base = next((r for r in space_doc["records"] if r.get("id") == "L1-design"), None)
@@ -362,7 +380,7 @@ def s_lifecycle_fields():
         for part in alt_run["out"].split():
             if part.startswith("records_sha256="):
                 alt_sha = part.split("=", 1)[1]
-        if not alt_sha or alt_sha == want or "records=107" not in alt_run["out"]:
+        if not alt_sha or alt_sha == want or "records=108" not in alt_run["out"]:
             bad.append("a different set of the same size was not told apart from the fixture set")
         # --records must reach the four diagnostics; it used to be parsed after they had already
         # read the shipped fixtures, so the flag was silently ignored on exactly the runs that
