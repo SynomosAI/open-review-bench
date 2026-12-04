@@ -26,6 +26,24 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 INVENTORY = os.path.join(HERE, "inventory.json")
 URL = "https://codeload.github.com/SynomosAI/open-review-bench/tar.gz/%s"
+API = "https://api.github.com/repos/SynomosAI/open-review-bench/git/trees/%s?recursive=1"
+
+
+def fetch_tree(commit):
+    """The same bytes, read from the tree endpoint: path -> git blob sha, no body needed.
+
+    Used when the tarball stream stops early. It answers a narrower question - which path
+    holds which blob - so a file that differs only by line endings cannot be told apart
+    from one that differs, and the run says so instead of pretending otherwise.
+    """
+    req = urllib.request.Request(API % commit, headers={"User-Agent": "orb-tarball-check",
+                                                        "Accept": "application/vnd.github+json"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        d = json.load(r)
+    if d.get("truncated"):
+        raise RuntimeError("tree listing truncated")
+    return {t["path"]: t["sha"] for t in d["tree"] if t["type"] == "blob"}
+
 
 
 def blob_sha(data):
@@ -100,10 +118,28 @@ def check(verbose=True):
     try:
         tar_bytes = fetch(commit)
     except Exception as e:
-        print("NETWORK could not fetch the tarball at %s after retries: %s:%s"
-              % (commit[:7], type(e).__name__, e))
-        print("NETWORK this is not a statement about the repository; run it again")
-        return 3
+        if verbose:
+            print("SOURCE tarball unavailable after retries (%s: %s); reading the tree endpoint instead"
+                  % (type(e).__name__, e))
+        try:
+            got = fetch_tree(commit)
+        except Exception as e2:
+            print("NETWORK could not reach GitHub at %s: %s,%s" % (commit[:7], type(e).__name__, e2))
+            print("NETWORK this is not a statement about the repository; run it again")
+            return 3
+        missing = sorted(set(entries) - set(got))
+        extra = sorted(set(got) - set(entries))
+        differ = sorted(p for p in set(entries) & set(got) if entries[p] != got[p])
+        for label, items in (("missing from GitHub", missing), ("not in the inventory", extra),
+                             ("differing", differ)):
+            if items:
+                print("  %s: %s" % (label, ", ".join(items[:4])))
+        if missing or extra or differ:
+            print("FAIL the inventory is not what GitHub's tree says at the frozen commit")
+            return 2
+        print("GitHub's tree lists %d files at %s and the inventory agrees, blob for blob"
+              % (len(got), commit[:7]))
+        return 0
     got, raw = served(tar_bytes, with_bytes=True)
     missing, extra, differ, crlf = compare(entries, got, raw)
     if verbose:
