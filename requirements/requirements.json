@@ -79,7 +79,7 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "fc061d20e58f6c050a2f0306f42b3c46d7e772a87f3ed3735c427bc61eb984a1",
+      "sha256": "c8ec481a9c6c2695b68635ce3a2fe8acc71a3920fb7c8e8344814b02f6cacc12",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-05",
@@ -468,7 +468,7 @@
       "task": "the four-layer table",
       "outcome": "O5",
       "deliverable": "competitors/check.py",
-      "sha256": "86e9c2d92bd97447e5591a881ea775bc6950763227e05932d20af9f1b5fe381f",
+      "sha256": "6c0faa0f220b8b2ba137bf0087defe641e7f56c4bdc6133c885c2471cbe357be",
       "command": "python competitors/check.py --selftest",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-05",
@@ -593,7 +593,7 @@
         },
         {
           "on": "2026-12-05",
-          "why": "the checker now refuses a row whose page changed while its quote stood and whose page line is silent about it, and refuses a body fingerprint that is not 16 hex digits; history lines carry bodies_moved and must agree with the rows; a github api envelope is decoded to the page it wraps; a fingerprint taken through another route is not read as a change; a surroundings change without its own fingerprint is refused; the English page names the route it actually used; a surroundings change that names no words is refused; and the banned-claim scan reads our own words only; and the history file must be an extension of the previous commit, not a rewrite or a shortened version, so quoting a page that calls itself conformant is no longer treated as our claim"
+          "why": "the checker now refuses a row whose page changed while its quote stood and whose page line is silent about it, and refuses a body fingerprint that is not 16 hex digits; history lines carry bodies_moved and must agree with the rows; a github api envelope is decoded to the page it wraps; a fingerprint taken through another route is not read as a change; a surroundings change without its own fingerprint is refused; the English page names the route it actually used; a surroundings change that names no words is refused; and the banned-claim scan reads our own words only; and the history file must be an extension of the previous commit; a byte change must be confirmed by a second read seconds later, and a page that differs from itself is marked generated rather than treated as an edit, so quoting a page that calls itself conformant is no longer treated as our claim"
         }
       ]
     },

@@ -435,6 +435,20 @@ def problems(doc=None):
                            "page line does not say which (%s)"
                            % (who, ", ".join(wrap_parts(r)) if wrap_parts(r) else "a quotation",
                               "missing: " + ", ".join(missing) if missing else "no notice"))
+        if r.get("body_moved"):
+            dc = r.get("dynamic_check") or {}
+            if dc.get("same_seconds_apart") is None:
+                out.append("%s: says its page changed without a second read to show the change "
+                           "persists, so a build counter and an edit look alike" % who)
+            elif r.get("page_is_dynamic") is True and dc.get("same_seconds_apart") is not False:
+                out.append("%s: calls its page generated while its own two reads found the same "
+                           "bytes" % who)
+            if hit and r.get("page_is_dynamic") is True and DYN_NOTICE not in hit[0]:
+                out.append("%s: its page differs from itself between two reads and the page line does "
+                           "not say so" % who)
+            if hit and r.get("page_is_dynamic") is False and STABLE_NOTICE not in hit[0]:
+                out.append("%s: claims a lasting change to its page without the page line saying a "
+                           "second read found the same bytes" % who)
         if r.get("context_moved") and hit:
             if CTX_NOTICE not in hit[0]:
                 out.append("%s: the words around its quotation were rewritten and the page line does "
@@ -937,6 +951,32 @@ def probe():
                 r.get("quote_context_sha256")) and r["quote_context_sha256"] != was_ctx
             r["context_change"] = (context_change(was_ctx_text, r.get("quote_context_text"))
                                    if r["context_moved"] else None)
+            # A page that differs from itself two seconds later did not get edited; it is generated.
+            # docs.rs served a crate page whose bytes moved 19 characters between two reads and moved
+            # back, which is a build counter, not a rewrite. A byte difference on such a page is not
+            # evidence that the other work changed anything, and the row has to say which it is.
+            r["dynamic_check"] = None
+            if r["body_moved"]:
+                time.sleep(2)
+                try:
+                    again = fetch_once(used)
+                except Exception:
+                    again = None
+                if again and 200 <= again[0] < 400:
+                    stable = dict(r)
+                    read_page(stable, again[1], again[2], again[3])
+                    r["dynamic_check"] = {
+                        "first": r.get("body_sha256"),
+                        "second": stable.get("body_sha256"),
+                        "same_seconds_apart": stable.get("body_sha256") == r.get("body_sha256"),
+                    }
+                    r["page_is_dynamic"] = not r["dynamic_check"]["same_seconds_apart"]
+                else:
+                    r["dynamic_check"] = {"first": r.get("body_sha256"), "second": None,
+                                          "same_seconds_apart": None}
+                    r["page_is_dynamic"] = None
+            else:
+                r["page_is_dynamic"] = False
             if r["body_basis_changed"]:
                 r["refetch"] = r.get("refetch") or (
                     "read by a different route than the last time, so the two fingerprints are not "
@@ -947,6 +987,7 @@ def probe():
     doc["read_on"] = max(r["read_date"] for r in doc["rows"])
     doc["bodies_moved"] = sorted(r["id"] for r in doc["rows"] if r.get("body_moved"))
     doc["contexts_moved"] = sorted(r["id"] for r in doc["rows"] if r.get("context_moved"))
+    doc["dynamic_pages"] = sorted(r["id"] for r in doc["rows"] if r.get("page_is_dynamic"))
     with open(ROWS, "w", encoding="utf-8") as f:
         json.dump(doc, f, indent=1, ensure_ascii=False)
         f.write("\n")
@@ -1031,9 +1072,10 @@ def record(doc):
     with open(HISTORY, "a", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(line, ensure_ascii=False, sort_keys=True) + "\n")
     print("history: %d rows, digest %s, %d readings moved, %d pages changed their bytes, "
-          "%d quotations now sit in rewritten surroundings"
+          "%d quotations now sit in rewritten surroundings, %d pages change on their own"
           % (line["rows"], line["digest"], len(moved), len(line["bodies_moved"]),
-             len(line["contexts_moved"])))
+             len(line["contexts_moved"]),
+             sum(1 for r in rows if r.get("page_is_dynamic"))))
 
 
 HEADS = {
@@ -1048,6 +1090,8 @@ KIND_ZH = {"sentence": "\u6574\u53e5", "run": "\u7247\u6bb5"}
 
 BODY_NOTICE = "their page changed since the last reading, and the quotation still stands"
 CTX_NOTICE = "the words around our quotation were rewritten since the last reading"
+DYN_NOTICE = "two reads seconds apart already differ, so its bytes change on their own and a byte difference is not evidence of an edit"
+STABLE_NOTICE = "a second read seconds later found the same bytes, so the change persists"
 
 
 def zh_block(doc=None):
@@ -1120,11 +1164,14 @@ def render(doc=None):
         "is not compared and says so. A whole-page fingerprint cannot say which part moved, so the "
         "words immediately around each quotation are fingerprinted too: a quotation that still stands "
         "in a rewritten paragraph is a different claim about the same words, and is marked **%s**. "
-        "This reading found %d of %d pages changed since the previous one, of which %d still contain "
-        "our quotation, and %d quotations whose surroundings were rewritten."
-        % (BODY_NOTICE, CTX_NOTICE, len(doc.get("bodies_moved") or ()), len(doc["rows"]),
+        "A generated page differs from itself between two reads, so a change to one is not evidence "
+        "that the other work edited anything: every row whose bytes moved is fetched again seconds "
+        "later, and is marked either **%s** or that the change persists. This reading found %d of %d "
+        "pages changed since the previous one, of which %d still contain our quotation, %d quotations "
+        "whose surroundings were rewritten, and %d pages that change on their own."
+        % (BODY_NOTICE, CTX_NOTICE, DYN_NOTICE, len(doc.get("bodies_moved") or ()), len(doc["rows"]),
            sum(1 for r in doc["rows"] if r.get("body_moved") and r.get("quote_found")),
-           len(doc.get("contexts_moved") or ())),
+           len(doc.get("contexts_moved") or ()), len(doc.get("dynamic_pages") or ())),
         "",
         "Each probe appends one line to `competitors/history.jsonl`: the date, how many rows were "
         "read, which of them moved since the line before, and a digest of the readings. Each line "
@@ -1150,6 +1197,11 @@ def render(doc=None):
                 note += " — measured via %s" % _host(via)
             if r.get("body_moved"):
                 note += " — %s" % BODY_NOTICE
+                dc = r.get("dynamic_check") or {}
+                if r.get("page_is_dynamic"):
+                    note += "; %s" % DYN_NOTICE
+                elif dc.get("same_seconds_apart"):
+                    note += "; %s" % STABLE_NOTICE
             if r.get("context_moved"):
                 note += " — %s" % CTX_NOTICE
                 cc = r.get("context_change") or {}
@@ -1434,6 +1486,12 @@ def selftest():
         None, None, {"body_sha256": "bbbb", "body_route": "raw"}) == (False, False)
     c["a_reading_from_before_routes_were_recorded_is_a_first_reading"] = body_verdict(
         "aaaa", None, {"body_sha256": "bbbb", "body_route": "raw"}) == (False, False)
+    moved_no_second = json.loads(json.dumps(doc))
+    moved_no_second["rows"][0].update({"body_moved": True,
+                                       "dynamic_check": {"same_seconds_apart": None},
+                                       "page_is_dynamic": None})
+    c["a_byte_change_without_a_second_read_is_refused"] = any(
+        "without a second read" in p for p in problems(moved_no_second))
     ctx_row = json.loads(json.dumps(doc))
     ctx_row["rows"][0]["context_moved"] = True
     ctx_row["rows"][0]["quote_context_sha256"] = "0123456789abcdef"
