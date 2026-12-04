@@ -1,5 +1,5 @@
 # open-review-bench
-> Open review bench: one claim in, one scoped verdict out. Missing evidence is not a pass.
+> AI-driven open review bench: one sentence in, one scoped verdict out. Missing evidence is not a pass.
 
 ## Use it
 - Selftest: python probe.py --selftest (expected: every check true)
