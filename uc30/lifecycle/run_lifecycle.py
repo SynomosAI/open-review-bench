@@ -120,6 +120,13 @@ def render(stages_doc, verdicts):
         " leaving the field empty and are refused at the point of use, which is a judgement about"
         " the record, not about the spelling of a date.",
         "",
+        "One number to discount every `pass` by: `--nested` changes values inside list and object"
+        " fields, one sub-field at a time, and 312 of 4,776 such changes still come back pass -- a"
+        " flow-down naming a supplier in no chain, an evidence reference that is forty x's, a step"
+        " performed by nobody. The judge types those sub-fields and then stops looking. The count is"
+        " printed by the tool so it cannot drift unremarked: 150 under `ref`, 108 under `kind`, 48"
+        " under `by`, 6 under `supplier`.",
+        "",
         "## What the class adds",
         "",
         "A class adds evidence, it does not add stages: whatever the stage asks for, the class asks for",
@@ -334,6 +341,11 @@ def render(stages_doc, verdicts):
         "于是判 pass。日历产不出的日子现在与没有日子同罪——`L06` 证据无日期——`\"2026-02-31\"` "
         "同理被拒。空值在这里仍然允许：有三条夹具就是靠留空表示“没日期”，在使用点上被判、"
         "那是对记录的判断，不是对日期写法的判断。",
+        "",
+        "还有一个该用来折算每个 `pass` 的数字：`--nested` 逐个改动列表与对象字段内部的值，"
+        "4,776 次里有 312 次仍然判 pass——流转链点名了一个哪条链里都没有的供应商、证据引用是四十个 x、"
+        "某一步没有任何人执行。这些子字段只被检查了类型，之后就没人再看。这个数由工具自己打印，"
+        "所以它不会无声地变：`ref` 150、`kind` 108、`by` 48、`supplier` 6。",
         "",
         "## 它要记录持有什么",
         "",
@@ -665,6 +677,48 @@ def mutation(path=RECORDS):
     return 0
 
 
+def nested(path=RECORDS):
+    """Change values *inside* list and object fields, where the shape check stops.
+
+    `SHAPES` types the field and `NESTED_SPEC` types the sub-field; nothing looks at the sub-field
+    beyond that. A flow-down can name a supplier that appears in no chain, an evidence reference can
+    be forty x's, a step can be performed by nobody, and the record still passes. The hole is real
+    and this counts it, rather than leaving the number implicit: it is the number a reader should
+    discount every `pass` by.
+    """
+    stages_doc = judge.load_stages(STAGES)
+    whole = json.load(open(path, encoding="utf-8"))
+    records = whole["records"]
+    bad_values = [True, -1, 3.5, [], {}, "  ", "x" * 40, "2026-02-31"]
+    cases = silent = 0
+    keys = {}
+    for i, r in enumerate(records):
+        for field, value in r.items():
+            # `expect` is the answer key, not a field the judge reads.
+            if field == "expect" or not isinstance(value, (list, dict)):
+                continue
+            items = list(enumerate(value)) if isinstance(value, list) else list(value.items())
+            for pos, item in items:
+                if not isinstance(item, dict):
+                    continue
+                for sub in item:
+                    for bad in bad_values:
+                        doc = json.loads(json.dumps(whole))
+                        doc["records"][i][field][pos][sub] = bad
+                        cases += 1
+                        try:
+                            out = judge.judge_all(doc, stages_doc)
+                        except (judge.MalformedRecord, judge.DuplicateId):
+                            continue
+                        if out[i]["verdict"] == "pass":
+                            silent += 1
+                            keys[sub] = keys.get(sub, 0) + 1
+    print("nested v1 records_sha256=%s cases=%d silent=%d silent_keys=%s"
+          % (records_fingerprint(path), cases, silent,
+             ",".join("%s=%d" % kv for kv in sorted(keys.items())) or "none"))
+    return 0
+
+
 def reverse(path=RECORDS):
     """Fill every blank field with a placeholder and see whether cannot-determine survives.
 
@@ -788,7 +842,7 @@ def main(argv):
 
     # A diagnostic is not a verdict on a set, so there is nothing for a completeness claim to be
     # about; accepting one here would let a reader think the fixtures had been certified whole.
-    for mode in ("--mutation", "--reverse", "--vacuity", "--metamorphic"):
+    for mode in ("--mutation", "--nested", "--reverse", "--vacuity", "--metamorphic"):
         if mode in argv and "--completeness" in argv:
             print("# %s prints a diagnostic, not a verdict on a set; --completeness belongs to the "
                   "judging receipt" % mode, file=sys.stderr)
@@ -801,6 +855,8 @@ def main(argv):
         return codes_static(other)
     if "--mutation" in argv:
         return mutation(path)
+    if "--nested" in argv:
+        return nested(path)
     if "--reverse" in argv:
         return reverse(path)
     if "--vacuity" in argv:

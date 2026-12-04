@@ -76,6 +76,28 @@ def s_lifecycle_fields():
         silent = set(x for x in raw.split(",") if x and x != "none")
     if silent - known_silent:
         bad.append("keys the judge never reads grew: %s" % ",".join(sorted(silent - known_silent)))
+
+    # Values changed *inside* list and object fields, one sub-field at a time. The judge types the
+    # sub-field and then stops looking, so some of these still pass. The number is published, and
+    # the station's job is to notice it growing or the set of blind sub-fields spreading.
+    nst = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py"), "--nested"])
+    ntxt = nst["out"].strip()
+    if nst["rc"] != 0 or "nested v1" not in ntxt:
+        bad.append("the nested diagnostic did not run")
+    else:
+        known_nested = {"by", "kind", "ref", "supplier"}
+        nsilent = 0
+        nkeys = set()
+        for part in ntxt.split():
+            if part.startswith("silent="):
+                nsilent = int(part.split("=", 1)[1])
+            elif part.startswith("silent_keys="):
+                nkeys = set(x.split("=", 1)[0] for x in part.split("=", 1)[1].split(",") if x)
+        if nsilent > 312:
+            bad.append("nested wrong values that still pass grew to %d (was 312)" % nsilent)
+        if nkeys - known_nested:
+            bad.append("the judge now also ignores sub-fields inside %s"
+                       % ",".join(sorted(nkeys - known_nested)))
     moved = stayed = filled = undet = 0
     for part in rtxt.split():
         if part.startswith("undetermined="):

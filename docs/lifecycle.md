@@ -7,6 +7,8 @@ cannot-determine. The reason codes are 41, all of them reachable by a fixture.
 
 One hole closed this round: a stage's evidence date used to be checked for emptiness only, so `"at": "not-a-date"` was a string and passed. A day no calendar can produce is now the same defect as no day at all -- `L06`, undated evidence -- and `"2026-02-31"` is refused for the same reason. Blank stays allowed there: three fixtures say "undated" by leaving the field empty and are refused at the point of use, which is a judgement about the record, not about the spelling of a date.
 
+One number to discount every `pass` by: `--nested` changes values inside list and object fields, one sub-field at a time, and 312 of 4,776 such changes still come back pass -- a flow-down naming a supplier in no chain, an evidence reference that is forty x's, a step performed by nobody. The judge types those sub-fields and then stops looking. The count is printed by the tool so it cannot drift unremarked: 150 under `ref`, 108 under `kind`, 48 under `by`, 6 under `supplier`.
+
 ## What the class adds
 
 A class adds evidence, it does not add stages: whatever the stage asks for, the class asks for
