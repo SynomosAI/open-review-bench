@@ -46,6 +46,11 @@ REFUSED_LACKS = ("", "nothing", "none", "n/a", "无")
 VAGUE = ("everything", "all of the row", "the whole row", "supports all", "entire claim",
          "proves the row", "支持全部")
 
+# Why a row could not be measured today. A closed list, because "the network" and "the page moved"
+# are different facts and only one of them is about the other work.
+UNMEASURED = ("network", "http")
+NOT_TODAY = "not measured today"
+
 # What can be wrong with a sentence you did not choose, in a way a machine can check.
 # Every code below is verified against the page and the row - a reason that merely sounds
 # convincing is refused.
@@ -207,6 +212,26 @@ def findings():
     return list(ns["FINDINGS"])
 
 
+def _effective(r):
+    """The readings a row is checked against.
+
+    Normally its own. When today's fetch failed, the only readings that exist are yesterday's, and
+    they live under `last_good` with the date they were taken. The row is then checked against those
+    - and its page line is required to say it was not measured today, so the carried reading cannot
+    pass as a fresh one.
+    """
+    reason = r.get("unmeasured_reason")
+    if not reason:
+        return r
+    merged = dict(r)
+    for k, v in (r.get("last_good") or {}).items():
+        if k == "date":
+            continue
+        merged[k] = v
+    merged["reachable"] = True  # it was reachable on the carried date; the page line says which
+    return merged
+
+
 def problems(doc=None):
     doc = load_rows() if doc is None else doc
     vocab = doc["vocabulary"]
@@ -222,6 +247,17 @@ def problems(doc=None):
             out.append("no row is in the %s layer, so the table is silent about it" % layer)
     for r in rows:
         who = r.get("id") or "unnamed"
+        reason = r.get("unmeasured_reason")
+        if reason:
+            if reason not in UNMEASURED:
+                out.append("%s: says it was not measured today for reason %r, outside the closed "
+                           "list" % (who, reason))
+            elif not str((r.get("last_good") or {}).get("date") or "").strip():
+                out.append("%s: could not be measured today and carries no earlier reading, so every "
+                           "'found' flag on it is a claim nobody took" % who)
+            elif not str(r.get("read_date") or "").strip():
+                out.append("%s: carries no date for the reading it falls back on" % who)
+        r = _effective(r)
         for k in ("work", "url", "label", "read_date", "verified_by", "what_they_specify",
                   "what_we_lack", "layer"):
             if not str(r.get(k) or "").strip():
@@ -354,6 +390,9 @@ def problems(doc=None):
             out.append("%s: its URL appears on %d page lines" % (who, len(hit)))
         elif r.get("read_date") and r["read_date"] not in hit[0]:
             out.append("%s: the page line does not carry the read date %s" % (who, r.get("read_date")))
+        if r.get("unmeasured_reason") and hit and NOT_TODAY not in hit[0]:
+            out.append("%s: its page line does not say it was not measured today, so an old reading "
+                       "would read as a fresh one" % who)
         if r.get("what_we_lack") and hit and "lack" not in hit[0].lower():
             out.append("%s: the page line does not show what we lack" % who)
         for f, lab in (r.get("maps") or {}).items():
@@ -469,6 +508,21 @@ def probe():
         except Exception:
             r["reachable"] = False
             r["status"] = getattr(err, "code", type(err).__name__)
+            # A failed fetch says nothing about the page. Carrying the old "found" flags over as if
+            # today had looked at the page is the table telling a reader something it did not see.
+            r["unmeasured_reason"] = "http" if getattr(err, "code", None) else "network"
+            r["last_good"] = {"date": r.get("read_date"),
+                              "anchor_found": r.get("anchor_found"),
+                              "quote_found": r.get("quote_found"),
+                              "quote_word_bounded": r.get("quote_word_bounded"),
+                              "quote_sentence_start": r.get("quote_sentence_start"),
+                              "quote_alternative_found": r.get("quote_alternative_found"),
+                              "quote_alternative_word_bounded": r.get("quote_alternative_word_bounded"),
+                              "gap_word_count": r.get("gap_word_count"),
+                              "gap_quotable_count": r.get("gap_quotable_count")}
+            for k in ("anchor_found", "quote_found", "quote_word_bounded", "quote_sentence_start",
+                      "quote_alternative_found", "quote_alternative_word_bounded"):
+                r[k] = None
         else:
             r["reachable"] = 200 <= status < 400
             r["status"] = status
@@ -488,6 +542,11 @@ def probe():
             r["gap_word_count"] = sum(len(re.findall(w, body, re.I)) for w in words)
             r["gap_quotable_count"] = count_quotable(body, words)
             r["gap_quotable_samples"] = quotable_samples(body, words)
+            # the reading date is the date this measurement happened, not the date the row was written
+            r["read_date"] = time.strftime("%Y-%m-%d", time.localtime())
+            r["measured_at"] = time.strftime("%Y-%m-%dT%H:%M:%S%z", time.localtime())
+            r["unmeasured_reason"] = None
+            r["last_good"] = None
         print("%-12s %-5s anchor=%-5s %s" % (r["id"], r["status"], r.get("anchor_found"), r["url"]))
     doc["read_on"] = max(r["read_date"] for r in doc["rows"])
     with open(ROWS, "w", encoding="utf-8") as f:
@@ -574,8 +633,12 @@ def render(doc=None):
         out.append(HEADS[layer])
         out.append("")
         for r in rows:
-            out.append("- **%s** — %s, read %s — <%s> — we lack: %s"
-                       % (r["work"], r["label"], r["read_date"], r["url"], r["what_we_lack"]))
+            note = ""
+            if r.get("unmeasured_reason"):
+                note = (" — %s (%s on %s); every reading below is from that date, not from today"
+                        % (NOT_TODAY, r["unmeasured_reason"], r.get("read_date")))
+            out.append("- **%s** — %s, read %s — <%s> — we lack: %s%s"
+                       % (r["work"], r["label"], r["read_date"], r["url"], r["what_we_lack"], note))
             out.append("  - what they specify: %s" % r["what_they_specify"])
             if r.get("quote"):
                 out.append("  - in their words (%s): \"%s\"" % (r.get("quote_kind"), r["quote"]))
@@ -781,6 +844,30 @@ def selftest():
     boast = json.loads(json.dumps(doc))
     boast["note"] = boast["note"] + " 首创"
     c["a_boast_is_caught"] = bool(problems(boast))
+    stale_fetch = json.loads(json.dumps(doc))
+    failed = stale_fetch["rows"][0]
+    failed["last_good"] = {k: failed.get(k) for k in
+                           ("anchor_found", "quote_found", "quote_word_bounded", "quote_sentence_start",
+                            "quote_alternative_found", "quote_alternative_word_bounded",
+                            "gap_word_count", "gap_quotable_count")}
+    failed["last_good"]["date"] = failed["read_date"]
+    failed["unmeasured_reason"] = "network"
+    failed["reachable"] = False
+    for k in ("anchor_found", "quote_found", "quote_word_bounded", "quote_sentence_start",
+              "quote_alternative_found", "quote_alternative_word_bounded"):
+        failed[k] = None
+    c["a_failed_fetch_is_checked_against_the_reading_it_falls_back_on"] = (
+        _effective(failed).get("quote_found") is True and failed.get("quote_found") is None)
+    c["a_carried_reading_the_page_does_not_declare_is_caught"] = any(
+        NOT_TODAY in p for p in problems(stale_fetch))
+    no_good = json.loads(json.dumps(stale_fetch))
+    no_good["rows"][0]["last_good"] = None
+    c["a_failed_fetch_with_nothing_to_fall_back_on_is_caught"] = any(
+        "claim nobody took" in p for p in problems(no_good))
+    odd_reason = json.loads(json.dumps(stale_fetch))
+    odd_reason["rows"][0]["unmeasured_reason"] = "too busy"
+    c["a_reason_outside_the_closed_list_is_caught"] = any(
+        "outside the closed list" in p for p in problems(odd_reason))
     c["findings_are_read_from_the_module"] = "scope_widens" in findings()
     ok = all(c.values())
     print(json.dumps({"ok": ok, "checks": c}, ensure_ascii=False, indent=2))
