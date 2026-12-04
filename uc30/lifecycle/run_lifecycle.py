@@ -491,6 +491,49 @@ def metamorphic():
             violated.append("control: %s with effectiveness dated at containment was not called out of order"
                             % control[0]["id"])
 
+    # Locality: one record's verdict must not depend on a stranger being in the set.
+    import copy as _copy
+    stranger = _copy.deepcopy([r for r in records if r.get("kind", "stage") == "stage"][0])
+    stranger["id"] = "ZZZ-unreferenced"
+    stranger["expect"] = {"verdict": "pass", "code": None}
+    widened = {v["id"]: (v["verdict"], v["code"])
+               for v in judge.judge_all({"records": records + [stranger]}, stages_doc)}
+    changed = [k for k in base if widened.get(k) != base[k]]
+    if changed:
+        violated.append("adding an unrelated record moved %d verdicts (%s)"
+                        % (len(changed), ", ".join(changed[:3])))
+    else:
+        held += 1
+
+    # Removal is bounded by naming: take a record away and only the records that name it
+    # may change. Anything else moving means the set is coupled through something unseen.
+    def dependents(target):
+        out = set()
+        for r in records:
+            hit = any(isinstance(v, str) and v == target for v in r.values())
+            if not hit:
+                for v in r.values():
+                    if isinstance(v, dict):
+                        hit = hit or any(isinstance(w, str) and w == target for w in v.values())
+            for link in (r.get("chain") or []):
+                if isinstance(link, dict) and link.get("supplier") == target:
+                    hit = True
+            if hit and r["id"] != target:
+                out.add(r["id"])
+        return out
+
+    for r in records:
+        deps = dependents(r["id"])
+        others = [x for x in records if x["id"] != r["id"]]
+        after_one = {v["id"]: (v["verdict"], v["code"])
+                     for v in judge.judge_all({"records": others}, stages_doc)}
+        moved = [k for k in after_one if base[k] != after_one[k]]
+        stray = [k for k in moved if k not in deps]
+        if stray:
+            violated.append("removing %s moved %s, which never names it" % (r["id"], ", ".join(stray[:3])))
+        else:
+            held += 1
+
     print("metamorphic v1 cases=%d held=%d violated=%d violated_ids=%s"
           % (held + len(violated), held, len(violated),
              ",".join(violated) if violated else "none"))
