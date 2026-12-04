@@ -1,1 +1,333 @@
-IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMw0KIiIicHJvYmUucHkgLS0gdGhlIGJlbmNoIGFuc3dlcnMgb25lIGxpbmUsIGJ5IGl0c2VsZiwgd2l0aG91dCBhbiBMTE0uDQoNClNvbWVvbmUgb3BlbnMgYSByZXZpZXctcmVxdWVzdCBpc3N1ZSBhbmQgc2F5cyBvbmUgc2VudGVuY2UuIFRoaXMgc2NyaXB0IHRha2VzIHRoYXQNCnNlbnRlbmNlLCBtYXRjaGVzIGl0IGFnYWluc3QgdGhlIHRoaW5ncyB0aGUgYmVuY2ggYWxyZWFkeSBrbm93cyAodGhlIDE5IGdhcCBjYXJkcywgdGhlDQpyZWNvcmRlZCBzdWJqZWN0cywgdGhlIHNlYXQgbGlzdCksIGFuZCB3cml0ZXMgYSByZXBseSB0aGF0IHNheXMgZXhhY3RseSBvbmUgb2YgdGhyZWUNCnRoaW5nczoNCg0KICBrbm93bi1nYXAgICAgICB3ZSBhbHJlYWR5IGFkbWl0IHdlIGNhbm5vdCBkZWNpZGUgdGhpczsgaGVyZSBpcyB3aG8gY2FuLCBhbmQgdGhlIGNhcmQNCiAga25vd24tc3ViamVjdCAgd2UgaG9sZCByZWNvcmRzIGZvciB0aGlzIHN1YmplY3Q7IGhlcmUgaXMgaG93IHRvIHB1bGwgdGhlIGRvc3NpZXINCiAgdW5rbm93biAgICAgICAgd2UgZG8gbm90IGhvbGQgYW55dGhpbmcgbWF0Y2hpbmc7IGhlcmUgaXMgd2hhdCB0byBwYXN0ZSBzbyBhIHBlcnNvbiBjYW4gYWN0DQoNCkl0IG5ldmVyIGNsYWltcyB0byBoYXZlIHJldmlld2VkIGFueXRoaW5nLCBhbmQgaXQgbmV2ZXIgc2F5cyBhIGZpbmRpbmcgaXMgdmFsaWQuDQpEZXRlcm1pbmlzdGljIHN0cmluZyBtYXRjaGluZyBvbmx5OiBzYW1lIHRleHQgaW4sIHNhbWUgYW5zd2VyIG91dCwgbm8gQVBJIGtleSwgbm8gbmV0d29yay4NCg0KVHdvIHZvY2FidWxhcmllcywgYW5kIHRoZXkgYXJlIG5vdCB0aGUgc2FtZSB3b3Jkcy4gT24gc3Rkb3V0IHRoZSBzdGF0ZSBpcyBvbmUgb2YNCmBrbm93bi1nYXBgLCBga25vd24tc3ViamVjdGAsIGB1bmtub3duYCwgYHVua25vd24tZW1wdHlgLCBgdW5rbm93bi1odW1hbmAg4oCUIGFuIGludGVybmFsIG5hbWUNCmEgc2NyaXB0IGNhbiBicmFuY2ggb24uIEluc2lkZSBgcmVwbHkubWRgIHRoZSBoZWFkaW5nIGlzIG9uZSBvZiBmb3VyIHNoYXBlcywgYEdBUGAsIGBTVUJKRUNUYCwNCmBIVU1BTmAsIGBFTVBUWWAgKGB1bmtub3duLWh1bWFuYCBpcyBgSFVNQU5gOiBhbiBvdmVyc2l6ZWQgcGFzdGUgZmFsbHMgdG8gYSBwZXJzb24pLg0KDQpVc2FnZToNCiAgICBweXRob24gcHJvYmUucHkgLS10ZXh0ICJ0aGUgc3RhZ2VfZXZpZGVuY2UgZmllbGQgaXMgbm90IGNoZWNrZWQiIC0tb3V0IC90bXAveA0KICAgIHB5dGhvbiBwcm9iZS5weSAtLXNlbGZ0ZXN0DQoNCldpdGhvdXQgYC0tb3V0YCB0aGlzIHdyaXRlcyBubyBmaWxlOiBpdCBwcmludHMgdGhlIHN0YXRlIGFuZCBzdG9wcy4gSXQgdXNlZCB0byB3cml0ZQ0KYHJlcGx5Lm1kYCBhbmQgYHByb2JlLmpzb25gIGludG8gdGhlIGN1cnJlbnQgZGlyZWN0b3J5IGJ5IGRlZmF1bHQsIHdoaWNoIHB1dCB0d28gdW50cmFja2VkDQpmaWxlcyBpbnRvIHdoYXRldmVyIHRyZWUgdGhlIHJlYWRlciBoYXBwZW5lZCB0byBydW4gaXQgZnJvbSAoZGF5IDQgb2YgdGhlIHRyaWFsKS4NCiIiIg0KDQppbXBvcnQgYXJncGFyc2UNCmltcG9ydCBqc29uDQppbXBvcnQgb3MNCmltcG9ydCByZQ0KaW1wb3J0IHN5cw0KDQpIRVJFID0gb3MucGF0aC5kaXJuYW1lKG9zLnBhdGguYWJzcGF0aChfX2ZpbGVfXykpDQpNQUNISU5FX1NUQU1QID0gIioqRWNobyoqIMK3IG1hY2hpbmUgcmVwbHkgwrcgbm90IGEgcmV2aWV3LCBub3QgYSB2ZXJkaWN0Ig0KDQpGT09URVIgPSAiIiI8ZGV0YWlscz48c3VtbWFyeT5FY2hvIOKAlCB3aG8gdGhpcyBpcywgYW5kIHdoYXQgaXQgbWF5IGRvPC9zdW1tYXJ5Pg0KDQoqKkVjaG8qKiDigJQgdGhlIGJlbmNoJ3MgZWNoby4gUm91bmQgUjAuIE5vIHNlYXQsIG5vIHBhc3Nwb3J0LCBubyBtb2RlbCwgbm8ga2V5Lg0KDQp8IHwgfA0KfC0tLXwtLS18DQp8ICoqRHV0eSoqIHwgU2F5IHdoaWNoIG9mIHRoZSAxOSBnYXAgY2FyZHMgeW91ciBzZW50ZW5jZSBsYW5kcyBvbiwgd2hpY2ggZG9zc2llciB0byBwdWxsLCBvciB3aGF0IGEgaHVtYW4gbmVlZHMuIE5vdGhpbmcgZWxzZS4gfA0KfCAqKk1heSoqIHwgcmVhZCBpc3N1ZXMgwrcgcG9zdCBleGFjdGx5IG9uZSBjb21tZW50IHBlciBpc3N1ZSDCtyByZWFkIHRoaXMgcmVwb3NpdG9yeSB8DQp8ICoqTWF5IG5vdCoqIHwgYXBwcm92ZSDCtyBtYXJrIGFueXRoaW5nIGNvdmVyZWQgwrcgY3JlYXRlIGEgcmVjb3JkIMK3IGxhYmVsIMK3IGNsb3NlIMK3IG1lcmdlIMK3IHNwZWFrIGFzIGEgcGVyc29uIHwNCnwgKipCZWluZyB3cm9uZyBjb3N0cyoqIHwgaXQgY2FuIG9ubHkgbWlzcGxhY2UgeW91IG9uIGEgY2FyZCDigJQgYW5kIGl0IHByaW50cyB0aGUgY2FyZCwgc28geW91IGNhbiBjaGVjayBieSBoYW5kIHwNCnwgKipSZXByb2R1Y2UqKiB8IGBweXRob24gcHJvYmUucHkgLS10ZXh0ICI8eW91ciBzZW50ZW5jZT4iYCB8DQoNCkEgcGVyc29uLCBpZiBvbmUgYW5zd2Vycywgc3BlYWtzIGluIGEgc2VwYXJhdGUgY29tbWVudC4gT25seSBhIHNpZ25lZCBodW1hbiByZXBseSBjYW4gYmVjb21lIGFuIGFwcHJvdmFsLg0KDQo8L2RldGFpbHM+IiIiDQoNCiMg5Lit5paH5L6n55qE5Y+j6K+t6K+NIC0+IOe8uuWPo+WNoeWtl+auteOAguiLseaWh+S+p+ebtOaOpeaMieWtl+auteWQjeS4juWNoeWGheiLseaWh+ivjeWMuemFjeOAgg0KIyBFbmdsaXNoIHByb3NlIGFuIG91dHNpZGVyIGFjdHVhbGx5IHdyaXRlcyAtPiB0aGUgZmllbGQgaXQgYmVsb25ncyB0by4NCiMgV2hpY2ggcmVjb3JkIHNldCBhbiBvcmRpbmFyeSBzZW50ZW5jZSBpcyBwb2ludGluZyBhdC4gS2V5cyBhcmUgcGhyYXNlcyBhbg0KIyBvdXRzaWRlciB3b3VsZCBhY3R1YWxseSB0eXBlOyB2YWx1ZXMgbXVzdCBiZSBhbiBleGFjdCBzdWJqZWN0IHdlIGhvbGQuDQpTVUJKRUNUX0FMSUFTRVMgPSB7DQogICAgImFwcHJvdmFsIHJlY29yZCI6ICLov5Dovaw6Q0kiLCAicnVuIHJlY29yZCI6ICLov5Dovaw6Q0kiLCAicnVuIGhpc3RvcnkiOiAi6L+Q6L2sOkNJIiwNCiAgICAiY29yZSBpbnZhcmlhbnQiOiAi6aqo5p62OuaguOW/g+S4jeWPmOmHjyIsICJjb3JlIGludmFyaWFudHMiOiAi6aqo5p62OuaguOW/g+S4jeWPmOmHjyIsDQogICAgInRoZSBpbnZhcmlhbnRzIjogIumqqOaetjrmoLjlv4PkuI3lj5jph48iLCAi6aqo5p62IjogIumqqOaetjrmoLjlv4PkuI3lj5jph48iLA0KICAgICJpbnZhcmlhbnQgYmFja2JvbmUiOiAi6aqo5p62OuaguOW/g+S4jeWPmOmHjyIsICJpbnZhcmlhbnRzIGJhY2tib25lIjogIumqqOaetjrmoLjlv4PkuI3lj5jph48iLA0KICAgICJiYWNrYm9uZSI6ICLpqqjmnrY65qC45b+D5LiN5Y+Y6YePIiwgIuaguOW/g+S4jeWPmOmHjyI6ICLpqqjmnrY65qC45b+D5LiN5Y+Y6YePIiwNCiAgICAicGFjZW1ha2VyIjogIkZHLVRJREEtV0cwLTA1NiIsICLotbfmkI/lmagiOiAiRkctVElEQS1XRzAtMDU2IiwNCn0NCg0KRU5fQUxJQVNFUyA9IHsNCiAgICAicGFzc3BvcnQiOiAicGFzc3BvcnRfc3ViamVjdCIsICJpZGVudGl0eSB2ZXJpZmljYXRpb24iOiAicGFzc3BvcnRfc3ViamVjdCIsDQogICAgInZlcmlmaWVyIjogInZlcmlmaWVyX2RlY2xhcmVkIiwgInZlcmlmaWNhdGlvbiBwcm92aWRlciI6ICJ2ZXJpZmllcl9kZWNsYXJlZCIsDQogICAgInNjb3BlIGNvdmVycyI6ICJzY29wZV9jb3ZlcnNfYWN0IiwgImNvdmVyZWQgYnkgdGhlIHNjb3BlIjogInNjb3BlX2NvdmVyc19hY3QiLA0KICAgICJsaWNlbmNlIjogImdyYW50X2N1cnJlbnQiLCAibGljZW5zZSI6ICJncmFudF9jdXJyZW50IiwgInZhbGlkIHVudGlsIjogImdyYW50X2N1cnJlbnQiLA0KICAgICJlbnJvbGxlZCI6ICJncmFudGVlX2Vucm9sbGVkIiwgIm9uYm9hcmRlZCI6ICJncmFudGVlX2Vucm9sbGVkIiwNCiAgICAianVyaXNkaWN0aW9uIjogImp1cmlzZGljdGlvbl9ldmlkZW5jZSIsICJjcm9zcy1ib3JkZXIiOiAianVyaXNkaWN0aW9uX2V2aWRlbmNlIiwNCiAgICAic2FuY3Rpb25zIGxpc3QiOiAiYXV0aG9yaXR5X3JlZiIsICJvZmZpY2lhbCBsaXN0IjogImF1dGhvcml0eV9yZWYiLA0KICAgICJkdXBsaWNhdGUiOiAiZHVwbGljYXRlX2l0ZW0iLCAiZW50cnkgb3JkZXIiOiAib3JkZXIiLCAic2VxdWVuY2UiOiAib3JkZXIiLA0KICAgICJyZWFzb24gY29kZSI6ICJzdGFnZV9ldmlkZW5jZSIsICJkZWNpc2lvbiByZWNvcmQiOiAic3RhZ2VfZXZpZGVuY2UiLA0KICAgICJhc3NlcnRpb24iOiAiY2xhaW0iLCAiYXNzZXJ0cyI6ICJjbGFpbSIsDQogICAgInN0YXRlIHZlcnNpb24iOiAic3RhdGVfdmVyc2lvbiIsICJ2ZXJzaW9uIG9mIHRoZSBzdGF0ZSI6ICJzdGF0ZV92ZXJzaW9uIiwNCiAgICAic2NvcGUgZmllbGQiOiAic2NvcGVfcHJlc2VudCIsDQogICAgImRhdGEgcHJvZHVjZXIiOiAicHJvZHVjZXJfZW5yb2xsZWQiLA0KICAgICJzdGFnZSBldmlkZW5jZSI6ICJzdGFnZV9ldmlkZW5jZSIsICJzdGFnZSB0cmFjZSI6ICJzdGFnZV90cmFjZSIsDQogICAgInN0YWdlIHdhcyBkZWNsYXJlZCI6ICJzdGFnZV9kZWNsYXJlZCIsICJkZWNsYXJlZCBzdGFnZSI6ICJzdGFnZV9kZWNsYXJlZCIsDQp9DQoNClpIX0FMSUFTRVMgPSB7DQogICAgIuWOu+mHjSI6ICJkdXBsaWNhdGVfaXRlbSIsICLph43lpI3lhaXotKYiOiAiZHVwbGljYXRlX2l0ZW0iLCAi6YeN5aSNIjogImR1cGxpY2F0ZV9pdGVtIiwNCiAgICAi5aOw5piOIjogImNsYWltIiwgIui2iueVjCI6ICJjbGFpbSIsDQogICAgIuaOiOadg+adoeasviI6ICJhdXRob3JpdHlfcmVmIiwgIuadoeasviI6ICJhdXRob3JpdHlfcmVmIiwNCiAgICAi5rOV5Z+fIjogImp1cmlzZGljdGlvbl9ldmlkZW5jZSIsICLlj7jms5XovpbljLoiOiAianVyaXNkaWN0aW9uX2V2aWRlbmNlIiwgIui3qOWigyI6ICJqdXJpc2RpY3Rpb25fZXZpZGVuY2UiLA0KICAgICLliKnnm4rnm7jlhbPmlrkiOiAic3Rha2Vob2xkZXJfZXZpZGVuY2UiLCAi6KeB6K+BIjogInN0YWtlaG9sZGVyX2V2aWRlbmNlIiwNCiAgICAi6aG65bqPIjogIm9yZGVyIiwgIuaXtuW6jyI6ICJvcmRlciIsDQogICAgIumYtuauteivgeaNriI6ICJzdGFnZV9ldmlkZW5jZSIsICLpmLbmrrUiOiAic3RhZ2VfdHJhY2UiLA0KICAgICLmiqTnhaciOiAicGFzc3BvcnRfc3ViamVjdCIsDQogICAgIuWIpOWZqCI6ICJ2ZXJpZmllcl9kZWNsYXJlZCIsICJ2ZXJpZmllciI6ICJ2ZXJpZmllcl9kZWNsYXJlZCIsDQogICAgIuWcqOWGjCI6ICJncmFudGVlX2Vucm9sbGVkIiwgIuazqOWGjOacuuaehCI6ICJyZWdpc3RyeV9yb290IiwNCiAgICAi57qz5YWlIjogImluY2x1c2lvbiIsDQogICAgIuaXtuaViCI6ICJncmFudF9jdXJyZW50IiwgIuWIsOacnyI6ICJncmFudF9jdXJyZW50IiwNCiAgICAi54mI5pysIjogInN0YXRlX3ZlcnNpb24iLA0KICAgICJzY29wZSI6ICJzY29wZV9wcmVzZW50IiwgIuiMg+WbtCI6ICJzY29wZV9jb3ZlcnNfYWN0IiwNCiAgICAi55Sf5Lqn6ICFIjogInByb2R1Y2VyX2Vucm9sbGVkIiwNCn0NCg0KDQpkZWYgbG9hZF9qc29uKHBhdGgpOg0KICAgIHdpdGggb3BlbihwYXRoLCBlbmNvZGluZz0idXRmLTgiKSBhcyBmOg0KICAgICAgICByZXR1cm4ganNvbi5sb2FkKGYpDQoNCg0KZGVmIHRva2Vucyh0ZXh0KToNCiAgICB0ID0gdGV4dC5sb3dlcigpDQogICAgd29yZHMgPSBzZXQocmUuZmluZGFsbChyIlthLXpdW2EtejAtOV9cLV17Mix9IiwgdCkpDQogICAgY2prID0gc2V0KHJlLmZpbmRhbGwociJbXHU0ZTAwLVx1OWZmZl17Mix9IiwgdCkpDQogICAgcmV0dXJuIHdvcmRzLCBjamsNCg0KDQojIOazm+ivjeS4jeeul+ivgeaNru+8muS4gOS4qiBpc3N1ZSDph4zlh6DkuY7lv4XnhLblh7rnjrDnmoTor43vvIzkuI3og73nlKjmnaXliKTlrpoi5ZG95LitIg0KU1RPUCA9IHsNCiAgICAiZmllbGQiLCAiZmllbGRzIiwgIm5ldmVyIiwgImNoZWNrIiwgImNoZWNrcyIsICJjaGVja2VkIiwgIndoaWNoIiwgInRoZXJlIiwgInRoaW5nIiwgInRoaW5ncyIsDQogICAgImRvZXMiLCAiaGF2ZSIsICJ3aGF0IiwgIndoZW4iLCAid2l0aCIsICJ0aGlzIiwgInRoYXQiLCAiZnJvbSIsICJ0aGV5IiwgInRoZW0iLCAic2hvdWxkIiwNCiAgICAiY291bGQiLCAid291bGQiLCAiYWJvdXQiLCAiaW50byIsICJuZWVkIiwgIm5lZWRzIiwgIm9ubHkiLCAianVzdCIsICJ0aGVuIiwgInRoYW4iLCAiYmVjYXVzZSIsDQogICAgInJlY29yZCIsICJyZWNvcmRzIiwgInZhbHVlIiwgInZhbHVlcyIsICJtaXNzaW5nIiwgInByZXNlbnQiLCAiY2FzZSIsICJjYXNlcyIsICJ0ZXN0IiwgInRlc3RzIiwNCiAgICAicmV2aWV3IiwgInJldmlld2VyIiwgImlzc3VlIiwgInBsZWFzZSIsICJzdGlsbCIsICJzYW1lIiwgImhlcmUiLCAibWFrZSIsICJtYWRlIiwgInlvdXIiLA0KfQ0KDQoNCmRlZiBfcGhyYXNlKGtleSwgdGV4dCk6DQogICAgIiIiV2hvbGUtd29yZCBtYXRjaCBmb3IgYW4gYWxpYXMga2V5LCBzbyAncGFzc3BvcnRpbmcnIG5ldmVyIGNvdW50cyBhcyAncGFzc3BvcnQnLiIiIg0KICAgIHJldHVybiByZS5zZWFyY2gociIoPzwhW2EtejAtOV0pIiArIHJlLmVzY2FwZShrZXkpICsgciIoPzpzfGVzKT8oPyFbYS16MC05XSkiLCB0ZXh0KSBpcyBub3QgTm9uZQ0KDQoNCmRlZiBtYXRjaCh0ZXh0LCBnYXBzLCBzdWJqZWN0cyk6DQogICAgd29yZHMsIGNqayA9IHRva2Vucyh0ZXh0KQ0KICAgIGhpdHMgPSBbXQ0KICAgIGxvdyA9IHRleHQubG93ZXIoKQ0KICAgIGZvciByb3cgaW4gZ2FwczoNCiAgICAgICAgZmllbGQgPSByb3dbImZpZWxkIl0NCiAgICAgICAgZW4gPSAocm93LmdldCgid2h5X3VuZGVjaWRhYmxlX2VuIiwgIiIpICsgIiAiICsgcm93LmdldCgib3VyX2VxdWl2YWxlbnRfZW4iLCAiIikpLmxvd2VyKCkNCiAgICAgICAgc2NvcmUgPSAwDQogICAgICAgIGlmIHJlLnNlYXJjaChyIig/PCFbYS16MC05X10pIiArIHJlLmVzY2FwZShmaWVsZC5sb3dlcigpKSArIHIiKD8hW2EtejAtOV9dKSIsIGxvdyk6DQogICAgICAgICAgICBzY29yZSArPSAzIGlmIGxlbihmaWVsZCkgPj0gOCBlbHNlIDENCiAgICAgICAgZm9yIGVuX2tleSwgZW5fZmllbGQgaW4gRU5fQUxJQVNFUy5pdGVtcygpOg0KICAgICAgICAgICAgaWYgZW5fZmllbGQgPT0gZmllbGQgYW5kIF9waHJhc2UoZW5fa2V5LCBsb3cpOg0KICAgICAgICAgICAgICAgIHNjb3JlICs9IDINCiAgICAgICAgZm9yIHcgaW4gd29yZHM6DQogICAgICAgICAgICBpZiB3IGluIFNUT1Agb3IgbGVuKHcpIDwgNjoNCiAgICAgICAgICAgICAgICBjb250aW51ZQ0KICAgICAgICAgICAgaWYgdyBpbiBlbjoNCiAgICAgICAgICAgICAgICBzY29yZSArPSAxDQogICAgICAgIGZvciB6aCwgbWFwcGVkIGluIFpIX0FMSUFTRVMuaXRlbXMoKToNCiAgICAgICAgICAgIGlmIG1hcHBlZCA9PSBmaWVsZCBhbmQgYW55KHpoIGluIGMgZm9yIGMgaW4gY2prKToNCiAgICAgICAgICAgICAgICBzY29yZSArPSAyDQogICAgICAgIGlmIHNjb3JlID49IDI6DQogICAgICAgICAgICBoaXRzLmFwcGVuZCgoc2NvcmUsIHJvdykpDQogICAgaGl0cy5zb3J0KGtleT1sYW1iZGEgeDogLXhbMF0pDQogICAgc2VlbiwgY2FyZHMgPSBzZXQoKSwgW10NCiAgICBmb3IgXywgcm93IGluIGhpdHM6DQogICAgICAgIGlmIHJvd1siY2FyZCJdIG5vdCBpbiBzZWVuOg0KICAgICAgICAgICAgc2Vlbi5hZGQocm93WyJjYXJkIl0pDQogICAgICAgICAgICBjYXJkcy5hcHBlbmQocm93KQ0KDQogICAgc3Vial9oaXRzID0gW3MgZm9yIHMgaW4gc3ViamVjdHMgaWYgYW55KHcgaW4gcy5sb3dlcigpIGZvciB3IGluIHdvcmRzKSBvciBhbnkoYyBpbiBzIGZvciBjIGluIGNqayldDQogICAgZm9yIHBocmFzZSwgc3ViamVjdCBpbiBTVUJKRUNUX0FMSUFTRVMuaXRlbXMoKToNCiAgICAgICAgaWYgX3BocmFzZShwaHJhc2UsIGxvdykgYW5kIGFueShzdWJqZWN0IGluIHMgZm9yIHMgaW4gc3ViamVjdHMpIGFuZCBzdWJqZWN0IG5vdCBpbiBzdWJqX2hpdHM6DQogICAgICAgICAgICBzdWJqX2hpdHMuYXBwZW5kKHN1YmplY3QpDQogICAgc3Vial9zZWVuLCBzdWJqID0gc2V0KCksIFtdDQogICAgZm9yIHggaW4gc3Vial9oaXRzOg0KICAgICAgICBpZiB4IG5vdCBpbiBzdWJqX3NlZW46DQogICAgICAgICAgICBzdWJqX3NlZW4uYWRkKHgpDQogICAgICAgICAgICBzdWJqLmFwcGVuZCh4KQ0KICAgIHJldHVybiBjYXJkcywgc3Vial9oaXRzDQoNCg0KTUFYX1RFWFQgPSA4MDAwICAgIyBsb25nZXIgdGhhbiB0aGlzIGdldHMgb25lIGZpeGVkIGFuc3dlciBpbnN0ZWFkIG9mIGEgc2Nhbg0KDQoNCmRlZiByZXBseSh0ZXh0LCBnYXBzLCBzdWJqZWN0cywgcmVjb3Jkc19wYXRoKToNCiAgICAiIiJGb3VyIGZpeGVkIGZvcm1hdHMsIG9uZSBwZXIgb3V0Y29tZS4gU2hhcGUgbmV2ZXIgdmFyaWVzIGluc2lkZSBhIGtpbmQuIiIiDQogICAgaWYgbGVuKHRleHQpID4gTUFYX1RFWFQ6DQogICAgICAgIGJvZHkgPSBbIiMjIyBgSFVNQU5gIOKAlCBJIHJlYWQgdG9vIG11Y2giLCAiIiwNCiAgICAgICAgICAgICAgICAifCBXaGF0IGhhcHBlbmVkIHwgV2hhdCB0byBkbyB8IiwgInwtLS18LS0tfCIsDQogICAgICAgICAgICAgICAgInwgdGhlIHRleHQgaXMgJWQgY2hhcmFjdGVycywgb3ZlciB0aGUgJWQgbGltaXQgfCBzZW5kIG9uZSBzZW50ZW5jZSwgb3Igb25lIGNsYXVzZSwgcGVyIGlzc3VlIHwiICUgKGxlbih0ZXh0KSwgTUFYX1RFWFQpLA0KICAgICAgICAgICAgICAgICIiLCAiKipOZXh0OioqIGN1dCBpdCB0byB0aGUgb25lIGNsYWltIHlvdSB3YW50IGxvb2tlZCBhdC4iLCAiIiwgTUFDSElORV9TVEFNUCwgIiIsIEZPT1RFUl0NCiAgICAgICAgcmV0dXJuICJ1bmtub3duLWh1bWFuIiwgY2hyKDEwKS5qb2luKGJvZHkpDQoNCiAgICBjYXJkcywgc3ViaiA9IG1hdGNoKHRleHQsIGdhcHMsIHN1YmplY3RzKQ0KDQogICAgIyBBIGNsYWltIGNhcnJ5aW5nIHJldHJpZXZhYmxlIGV2aWRlbmNlIChhIGxpbmsgcGx1cyBhIGNvbW1hbmQgb3IgYW4gZXhwZWN0ZWQgb3V0cHV0KQ0KICAgICMgaXMgY2hlY2thYmxlIGZpcnN0OiByb3V0ZSBTVUJKRUNULCBub3QgR0FQLiBCZW5jaCBpc3N1ZSAjMjAsIDIwMjYtMTItMDQuDQogICAgbG93ID0gdGV4dC5sb3dlcigpDQogICAgaWYgcmUuc2VhcmNoKHIiaHR0cHM/Oi8vIiwgbG93KSBhbmQgcmUuc2VhcmNoKHIicHl0aG9ufHJlc3VsdD18ZXhwZWN0ZWQiLCBsb3cpOg0KICAgICAgICBjYXJkcywgc3ViaiA9IFtdLCAoc3ViaiBvciBbImNoZWNrYWJsZS1jbGFpbSJdKQ0KDQogICAgaWYgbm90IHRleHQuc3RyaXAoKToNCiAgICAgICAgYm9keSA9IFsNCiAgICAgICAgICAgICIjIyMgYEVNUFRZYCDigJQgSSByZWFkIG5vdGhpbmciLA0KICAgICAgICAgICAgIiIsDQogICAgICAgICAgICAifCBXaGF0IHRvIHB1dCBpbiB8IEV4YW1wbGUgfCIsDQogICAgICAgICAgICAifC0tLXwtLS18IiwNCiAgICAgICAgICAgICJ8IHRoZSBvYmplY3QgeW91IHdhbnQgbG9va2VkIGF0IHwgYSBjbGF1c2UgKGBCLjMuMmApLCBhIGNhc2UgaWQgKGBmeF9tZF9jbGFzczNfcGFjZW1ha2VyX3ZpZ2lsYW5jZWApLCBvciBvbmUgYmVoYXZpb3VyIHwiLA0KICAgICAgICAgICAgIiIsDQogICAgICAgICAgICAiKipOZXh0OioqIGVkaXQgdGhpcyBpc3N1ZSB3aXRoIG9uZSBvYmplY3QsIHRoZW4gaXQgbGFuZHMgaW4gYEdBUGAsIGBTVUJKRUNUYCwgb3IgYEhVTUFOYC4iLA0KICAgICAgICAgICAgIiIsDQogICAgICAgICAgICBNQUNISU5FX1NUQU1QLCAiIiwgRk9PVEVSLA0KICAgICAgICBdDQogICAgICAgIHJldHVybiAidW5rbm93bi1lbXB0eSIsICJcbiIuam9pbihib2R5KQ0KDQogICAgaWYgY2FyZHM6DQogICAgICAgIHJvd3MgPSBbInwgR2FwIHwgRmllbGQgfCBXaHkgd2UgY2Fubm90IGRlY2lkZSB8IFdobyBjb3VsZCBjbG9zZSBpdCB8IFdoYXQgd2UgaGF2ZSB8IiwNCiAgICAgICAgICAgICAgICAifC0tLXwtLS18LS0tfC0tLXwtLS18Il0NCiAgICAgICAgZm9yIHIgaW4gY2FyZHNbOjNdOg0KICAgICAgICAgICAgcm93cy5hcHBlbmQoInwgYCVzYCB8IGAlc2AgfCAlcyB8ICVzIHwgJXMgfCIgJSAoDQogICAgICAgICAgICAgICAgclsiY2FyZCJdLCByWyJmaWVsZCJdLA0KICAgICAgICAgICAgICAgIChyLmdldCgid2h5X3VuZGVjaWRhYmxlX2VuIikgb3IgIm5vdCB3cml0dGVuIGRvd24iKS5yZXBsYWNlKCJ8IiwgIi8iKSwNCiAgICAgICAgICAgICAgICAoci5nZXQoIndob19jb3VsZF9jbG9zZV9lbiIpIG9yICJub3QgbmFtZWQiKS5yZXBsYWNlKCJ8IiwgIi8iKSwNCiAgICAgICAgICAgICAgICAoci5nZXQoIm91cl9lcXVpdmFsZW50X2VuIikgb3IgIm5vbmUiKS5yZXBsYWNlKCJ8IiwgIi8iKSkpDQogICAgICAgIGJvZHkgPSBbDQogICAgICAgICAgICAiIyMjIGBHQVBgIOKAlCB0aGlzIGxhbmRzIG9uIGEgZ2FwIHdlIGFscmVhZHkgYWRtaXQiLA0KICAgICAgICAgICAgIiIsDQogICAgICAgICAgICAiKipXaGF0IHRoaXMgbWVhbnM6Kiogd2UgYWRtaXQgdGhlIGdhcCwgd2UgY2Fubm90IGNsb3NlIGl0IGhlcmUsIGFuZCB0aGUgcm93IG5hbWVzIHdobyBjYW4uIiwNCiAgICAgICAgICAgICIiLA0KICAgICAgICBdICsgcm93cyArIFsNCiAgICAgICAgICAgICIiLA0KICAgICAgICAgICAgIioqTmV4dDoqKiBbZnVsbCB0YWJsZSBvZiBhbGwgMTkgY2FyZHMg4oaSXSguLi9ibG9iL21haW4vZ2FwLWNhcmRzL2dhcF9jYXJkcy5tZCkgwrcgb3IgcmVydW4gYHB5dGhvbiBnYXAtY2FyZHMvZ2FwX2NhcmRzLnB5IC0tc2VsZnRlc3RgIiwNCiAgICAgICAgICAgICIiLA0KICAgICAgICAgICAgIlRoaXMgaXMgbm90IGEgZmluZGluZyBhYm91dCB5b3VyIHdvcmsuIEl0IGlzIGEgc3RhdGVtZW50IGFib3V0IG91ciBvd24gY292ZXJhZ2UuIiwNCiAgICAgICAgICAgICIiLA0KICAgICAgICAgICAgTUFDSElORV9TVEFNUCwgIiIsIEZPT1RFUiwNCiAgICAgICAgXQ0KICAgICAgICByZXR1cm4gImtub3duLWdhcCIsICJcbiIuam9pbihib2R5KQ0KDQogICAgaWYgc3ViajoNCiAgICAgICAgcm93cyA9IFsifCBTdWJqZWN0IHwgUHVsbCB0aGUgd2hvbGUgaGlzdG9yeSB8IiwgInwtLS18LS0tfCJdDQogICAgICAgIGZvciBzIGluIHN1YmpbOjNdOg0KICAgICAgICAgICAgcm93cy5hcHBlbmQoInwgYCVzYCB8IGBweXRob24gZG9zc2llci9hcHByb3ZhbF9kb3NzaWVyLnB5IC0tcmVjb3JkcyAlcyAtLXN1YmplY3QgJyVzJyAtLW91dCBvdXQveGAgfCINCiAgICAgICAgICAgICAgICAgICAgICAgICUgKHMsIHJlY29yZHNfcGF0aCwgcykpDQogICAgICAgIGJvZHkgPSBbDQogICAgICAgICAgICAiIyMjIGBTVUJKRUNUYCDigJQgd2UgaG9sZCByZWNvcmRzIGZvciB0aGlzIiwNCiAgICAgICAgICAgICIiLA0KICAgICAgICBdICsgcm93cyArIFsNCiAgICAgICAgICAgICIiLA0KICAgICAgICAgICAgIioqTmV4dDoqKiBydW4gdGhlIGNvbW1hbmQgaW4gdGhlIHJvdy4gSXQgcmVidWlsZHMgdGhlIGRvc3NpZXIgZnJvbSB0aGUgcmVjb3JkcyBhbmQgcHJpbnRzIGl0cyBkaWdlc3QsIHNvIHlvdSBjYW4gY29tcGFyZSBiZWZvcmUgYW5kIGFmdGVyLiIsDQogICAgICAgICAgICAiIiwNCiAgICAgICAgICAgICJBIHN1YmplY3QgYXBwZWFyaW5nIGhlcmUgbWVhbnMgcmVjb3JkcyBleGlzdC4gSXQgZG9lcyBub3QgbWVhbiB0aGV5IHdlcmUgcmV2aWV3ZWQgb3Igc2lnbmVkLiIsDQogICAgICAgICAgICAiIiwNCiAgICAgICAgICAgIE1BQ0hJTkVfU1RBTVAsICIiLCBGT09URVIsDQogICAgICAgIF0NCiAgICAgICAgcmV0dXJuICJrbm93bi1zdWJqZWN0IiwgIlxuIi5qb2luKGJvZHkpDQoNCiAgICBib2R5ID0gWw0KICAgICAgICAiIyMjIGBIVU1BTmAg4oCUIG5vdGhpbmcgbWF0Y2hlZCwgYSBwZXJzb24gaGFzIHRvIGxvb2siLA0KICAgICAgICAiIiwNCiAgICAgICAgInwgV2hhdCBhIGh1bWFuIG5lZWRzIHwgV2h5IHwgRXhhbXBsZSB8IiwNCiAgICAgICAgInwtLS18LS0tfC0tLXwiLA0KICAgICAgICAifCB0aGUgb2JqZWN0IHwgd2l0aG91dCBpdCB0aGUgc2VudGVuY2UgY2Fubm90IGJlIGFkZHJlc3NlZCB8IGBCLjMuMmAgLyBgZnhfbWRfY2xhc3MzX3BhY2VtYWtlcl92aWdpbGFuY2VgIC8gb25lIGJlaGF2aW91ciB8IiwNCiAgICAgICAgInwgd2hlcmUgdGhlIGV2aWRlbmNlIHNpdHMgfCBhIGNsYWltIHdpdGggbm8gbG9jYXRpb24gY2Fubm90IGJlIHJlcnVuIHwgYGRvc3NpZXIvb3V0L2NvcmUvZG9zc2llci5qc29uYCBsaW5lIDEyLCBvciBhIGNvbW1hbmQgYW5kIGl0cyBvdXRwdXQgfCIsDQogICAgICAgICJ8IGhvdyBmYXIgeW91IGNhbiBnbyB8IGRlY2lkZXMgd2hldGhlciB0aGlzIGNhbiBldmVyIGJlY29tZSBhIHdpdG5lc3MgcmVjb3JkIHwganVzdCB0aGlzIHNlbnRlbmNlIC8gSSByZXJhbiBpdCAvIEkgd2lsbCB3aXRuZXNzIGluZGVwZW5kZW50bHkgfCIsDQogICAgICAgICIiLA0KICAgICAgICAiKipOZXh0OioqIGVkaXQgdGhpcyBpc3N1ZSB3aXRoIHRob3NlIHRocmVlIGxpbmVzLiBVbnRpbCB0aGVuOiIsDQogICAgICAgICIiLA0KICAgICAgICAiPiBUaGlzIGNyZWF0ZXMgbm8gcmVjb3JkIGFuZCBjb3VudHMgYXMgbm8gY292ZXJhZ2UuIiwNCiAgICAgICAgIiIsDQogICAgICAgIE1BQ0hJTkVfU1RBTVAsICIiLCBGT09URVIsDQogICAgXQ0KICAgIHJldHVybiAidW5rbm93biIsICJcbiIuam9pbihib2R5KQ0KDQoNCmRlZiBzZWxmdGVzdCgpOg0KICAgIGdhcHMgPSBsb2FkX2pzb24ob3MucGF0aC5qb2luKEhFUkUsICJnYXAtY2FyZHMiLCAiZ2FwX2NhcmRzLmpzb24iKSkNCiAgICBzdWJqZWN0cyA9IHNvcnRlZCh7ci5nZXQoInN1YmplY3QiKSBmb3IgciBpbg0KICAgICAgICAgICAgICAgICAgICAgICBbanNvbi5sb2FkcyhsKSBmb3IgbCBpbiBvcGVuKG9zLnBhdGguam9pbihIRVJFLCAicmVjb3JkcyIsICJhbGwuanNvbmwiKSwgZW5jb2Rpbmc9InV0Zi04IikgaWYgbC5zdHJpcCgpXQ0KICAgICAgICAgICAgICAgICAgICAgICBpZiByLmdldCgic3ViamVjdCIpfSkNCiAgICBjaGVja3MgPSB7fQ0KICAgIGsxLCB0MSA9IHJlcGx5KCJ0aGUgc3RhZ2VfZXZpZGVuY2UgZmllbGQgaXMgbmV2ZXIgY2hlY2tlZCIsIGdhcHMsIHN1YmplY3RzLCAicmVjb3Jkcy9hbGwuanNvbmwiKQ0KICAgIGNoZWNrc1siZW5nbGlzaF9nYXBfZmllbGRfaGl0c19jYXJkIl0gPSBrMSA9PSAia25vd24tZ2FwIiBhbmQgInN0YWdlX2V2aWRlbmNlIiBpbiB0MQ0KICAgIGsyLCB0MiA9IHJlcGx5KCLmiJHku6zov5nkuIDmnaHph43lpI3lhaXotKbkuobmsqHmnIkiLCBnYXBzLCBzdWJqZWN0cywgInJlY29yZHMvYWxsLmpzb25sIikNCiAgICBjaGVja3NbImNoaW5lc2VfYWxpYXNfaGl0c19jYXJkIl0gPSBrMiA9PSAia25vd24tZ2FwIiBhbmQgImR1cGxpY2F0ZV9pdGVtIiBpbiB0Mg0KICAgIGszLCB0MyA9IHJlcGx5KCJzb21ldGhpbmcgbm9ib2R5IGhhcyBldmVyIGhlYXJkIG9mOiB6enogcXFxIiwgZ2Fwcywgc3ViamVjdHMsICJyZWNvcmRzL2FsbC5qc29ubCIpDQogICAgY2hlY2tzWyJ1bmtub3duX2dvZXNfdG9fYV9odW1hbiJdID0gazMgPT0gInVua25vd24iIGFuZCAiYEhVTUFOYCIgaW4gdDMNCiAgICBrNCwgdDQgPSByZXBseSgiIiwgZ2Fwcywgc3ViamVjdHMsICJyZWNvcmRzL2FsbC5qc29ubCIpDQogICAgY2hlY2tzWyJlbXB0eV9hc2tzX2Zvcl9vYmplY3QiXSA9IGs0ID09ICJ1bmtub3duLWVtcHR5IiBhbmQgImBFTVBUWWAiIGluIHQ0DQogICAgYWxsdGV4dCA9IHQxICsgdDIgKyB0MyArIHQ0DQogICAgY2hlY2tzWyJuZXZlcl9jbGFpbXNfYV92ZXJkaWN0Il0gPSAibm90IGEgdmVyZGljdCIgaW4gYWxsdGV4dC5sb3dlcigpIGFuZCAibm90IGEgcmV2aWV3IiBpbiBhbGx0ZXh0Lmxvd2VyKCkNCiAgICBjaGVja3NbInN0YXRlc19pdHNfcGVybWlzc2lvbnMiXSA9IGFsbHRleHQuY291bnQoIk1heSBub3QiKSA9PSA0IGFuZCAiYXBwcm92ZSIgaW4gYWxsdGV4dA0KICAgIGNoZWNrc1sib25lX3NoYXBlX3Blcl9vdXRjb21lIl0gPSBhbGwoIiMjIyBgIiBpbiB4IGZvciB4IGluICh0MSwgdDIsIHQzLCB0NCkpDQogICAgY2hlY2tzWyJ0YWJsZV9pbl9ldmVyeV9yZXBseSJdID0gYWxsKCJ8LS0tfCIgaW4geCBmb3IgeCBpbiAodDEsIHQyLCB0MywgdDQpKQ0KICAgIGNoZWNrc1siZGV0ZXJtaW5pc3RpYyJdID0gcmVwbHkoInN0YWdlX2V2aWRlbmNlIiwgZ2Fwcywgc3ViamVjdHMsICJyZWNvcmRzL2FsbC5qc29ubCIpWzFdID09IFwNCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICByZXBseSgic3RhZ2VfZXZpZGVuY2UiLCBnYXBzLCBzdWJqZWN0cywgInJlY29yZHMvYWxsLmpzb25sIilbMV0NCiAgICAjIFRSWS5tZCBwcm9taXNlcyB0aHJlZSBhbnN3ZXJzIGJ5IG5hbWUuIEVhY2ggc2VudGVuY2UgYmVsb3cgaXMgY29waWVkIGZyb20gdGhhdCB0YWJsZSwgc28gYQ0KICAgICMgZG9jdW1lbnQgdGhhdCBkcmlmdHMgZnJvbSB0aGUgbWF0Y2hlciBmYWlscyBoZXJlIGluc3RlYWQgb2YgaW4gYSBzdHJhbmdlcidzIGZpcnN0IG1pbnV0ZS4NCiAgICB0cnk6DQogICAgICAgIHRyeV9tZCA9IG9wZW4ob3MucGF0aC5qb2luKEhFUkUsICJUUlkubWQiKSwgZW5jb2Rpbmc9InV0Zi04IikucmVhZCgpDQogICAgZXhjZXB0IE9TRXJyb3I6DQogICAgICAgIHRyeV9tZCA9ICIiDQogICAgZm9yIHNlbnRlbmNlLCB3YW50LCBsYWJlbCBpbiAoDQogICAgICAgICAgICAoInRoZSBgc3RhZ2VfZXZpZGVuY2VgIGZpZWxkIGlzIG5ldmVyIGNoZWNrZWQgZm9yIGEgcGFjZW1ha2VyIGNhc2UiLCAiYEdBUGAiLCAidHJ5X2dhcF9leGFtcGxlIiksDQogICAgICAgICAgICAoInNob3cgbWUgZXZlcnl0aGluZyB5b3UgaG9sZCBvbiB0aGUgaW52YXJpYW50IGJhY2tib25lIiwgImBTVUJKRUNUYCIsICJ0cnlfc3ViamVjdF9leGFtcGxlIiksDQogICAgICAgICAgICAoIm91ciB2ZW5kb3Igc2VuZHMgdXMgYSBQREYgYW5kIHdlIHRydXN0IGl0IiwgImBIVU1BTmAiLCAidHJ5X2h1bWFuX2V4YW1wbGUiKSk6DQogICAgICAgIGNoZWNrc1tsYWJlbF0gPSAoc2VudGVuY2UgaW4gdHJ5X21kKSBhbmQgKHdhbnQgaW4gcmVwbHkoc2VudGVuY2UsIGdhcHMsIHN1YmplY3RzLCAicmVjb3Jkcy9hbGwuanNvbmwiKVsxXSkNCiAgICBwcmludChqc29uLmR1bXBzKHsib2siOiBhbGwoY2hlY2tzLnZhbHVlcygpKSwgImNoZWNrcyI6IGNoZWNrc30sIGVuc3VyZV9hc2NpaT1GYWxzZSwgaW5kZW50PTIpKQ0KICAgIHJldHVybiAwIGlmIGFsbChjaGVja3MudmFsdWVzKCkpIGVsc2UgMQ0KDQoNCmRlZiBtYWluKGFyZ3Y9Tm9uZSk6DQogICAgYXAgPSBhcmdwYXJzZS5Bcmd1bWVudFBhcnNlcigpDQogICAgYXAuYWRkX2FyZ3VtZW50KCItLXRleHQiLCBkZWZhdWx0PSIiKQ0KICAgIGFwLmFkZF9hcmd1bWVudCgiLS10ZXh0LWZpbGUiLCBkZWZhdWx0PSIiKQ0KICAgIGFwLmFkZF9hcmd1bWVudCgiLS1vdXQiLCBkZWZhdWx0PSIiKQ0KICAgIGFwLmFkZF9hcmd1bWVudCgiLS1zZWxmdGVzdCIsIGFjdGlvbj0ic3RvcmVfdHJ1ZSIpDQogICAgYSA9IGFwLnBhcnNlX2FyZ3MoYXJndikNCiAgICBpZiBhLnNlbGZ0ZXN0Og0KICAgICAgICByZXR1cm4gc2VsZnRlc3QoKQ0KICAgIGlmIGEudGV4dF9maWxlOg0KICAgICAgICB3aXRoIG9wZW4oYS50ZXh0X2ZpbGUsIGVuY29kaW5nPSJ1dGYtOCIsIGVycm9ycz0icmVwbGFjZSIpIGFzIGY6DQogICAgICAgICAgICBhLnRleHQgPSBmLnJlYWQoKQ0KICAgIGdhcHMgPSBsb2FkX2pzb24ob3MucGF0aC5qb2luKEhFUkUsICJnYXAtY2FyZHMiLCAiZ2FwX2NhcmRzLmpzb24iKSkNCiAgICByZWNzID0gW2pzb24ubG9hZHMobCkgZm9yIGwgaW4gb3Blbihvcy5wYXRoLmpvaW4oSEVSRSwgInJlY29yZHMiLCAiYWxsLmpzb25sIiksIGVuY29kaW5nPSJ1dGYtOCIpIGlmIGwuc3RyaXAoKV0NCiAgICBzdWJqZWN0cyA9IHNvcnRlZCh7ci5nZXQoInN1YmplY3QiKSBmb3IgciBpbiByZWNzIGlmIHIuZ2V0KCJzdWJqZWN0Iil9KQ0KICAgIGtpbmQsIGJvZHkgPSByZXBseShhLnRleHQsIGdhcHMsIHN1YmplY3RzLCAicmVjb3Jkcy9hbGwuanNvbmwiKQ0KICAgIGlmIGEub3V0Og0KICAgICAgICBvcy5tYWtlZGlycyhhLm91dCwgZXhpc3Rfb2s9VHJ1ZSkNCiAgICAgICAgb3Blbihvcy5wYXRoLmpvaW4oYS5vdXQsICJyZXBseS5tZCIpLCAidyIsIGVuY29kaW5nPSJ1dGYtOCIpLndyaXRlKGJvZHkgKyAiXG4iKQ0KICAgICAgICBvcGVuKG9zLnBhdGguam9pbihhLm91dCwgInByb2JlLmpzb24iKSwgInciLCBlbmNvZGluZz0idXRmLTgiKS53cml0ZSgNCiAgICAgICAgICAgIGpzb24uZHVtcHMoeyJraW5kIjoga2luZCwgIm1hdGNoZWRfY2FyZHMiOiBbclsiZmllbGQiXSBmb3IgciBpbiBtYXRjaChhLnRleHQsIGdhcHMsIHN1YmplY3RzKVswXV19LA0KICAgICAgICAgICAgICAgICAgICAgICBlbnN1cmVfYXNjaWk9RmFsc2UsIGluZGVudD0yKSArICJcbiIpDQogICAgcHJpbnQoa2luZCkNCiAgICBpZiBub3QgYS5vdXQ6DQogICAgICAgIHByaW50KCIobm8gZmlsZXMgd3JpdHRlbjsgcGFzcyAtLW91dCBESVIgdG8gZ2V0IHJlcGx5Lm1kKSIsIGZpbGU9c3lzLnN0ZGVycikNCiAgICByZXR1cm4gMA0KDQoNCmlmIF9fbmFtZV9fID09ICJfX21haW5fXyI6DQogICAgc3lzLmV4aXQobWFpbigpKQ0K
+#!/usr/bin/env python3
+"""probe.py -- the bench answers one line, by itself, without an LLM.
+
+Someone opens a review-request issue and says one sentence. This script takes that
+sentence, matches it against the things the bench already knows (the 19 gap cards, the
+recorded subjects, the seat list), and writes a reply that says exactly one of three
+things:
+
+  known-gap      we already admit we cannot decide this; here is who can, and the card
+  known-subject  we hold records for this subject; here is how to pull the dossier
+  unknown        we do not hold anything matching; here is what to paste so a person can act
+
+It never claims to have reviewed anything, and it never says a finding is valid.
+Deterministic string matching only: same text in, same answer out, no API key, no network.
+
+Two vocabularies, and they are not the same words. On stdout the state is one of
+`known-gap`, `known-subject`, `unknown`, `unknown-empty`, `unknown-human` — an internal name
+a script can branch on. Inside `reply.md` the heading is one of four shapes, `GAP`, `SUBJECT`,
+`HUMAN`, `EMPTY` (`unknown-human` is `HUMAN`: an oversized paste falls to a person).
+
+Usage:
+    python probe.py --text "the stage_evidence field is not checked" --out /tmp/x
+    python probe.py --selftest
+
+Without `--out` this writes no file: it prints the state and stops. It used to write
+`reply.md` and `probe.json` into the current directory by default, which put two untracked
+files into whatever tree the reader happened to run it from (day 4 of the trial).
+"""
+
+import argparse
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+MACHINE_STAMP = "**Echo** · machine reply · not a review, not a verdict"
+
+FOOTER = """<details><summary>Echo — who this is, and what it may do</summary>
+
+**Echo** — the bench's echo. Round R0. No seat, no passport, no model, no key.
+
+| | |
+|---|---|
+| **Duty** | Say which of the 19 gap cards your sentence lands on, which dossier to pull, or what a human needs. Nothing else. |
+| **May** | read issues · post exactly one comment per issue · read this repository |
+| **May not** | approve · mark anything covered · create a record · label · close · merge · speak as a person |
+| **Being wrong costs** | it can only misplace you on a card — and it prints the card, so you can check by hand |
+| **Reproduce** | `python probe.py --text "<your sentence>"` |
+
+A person, if one answers, speaks in a separate comment. Only a signed human reply can become an approval.
+
+</details>"""
+
+# 中文侧的口语词 -> 缺口卡字段。英文侧直接按字段名与卡内英文词匹配。
+# English prose an outsider actually writes -> the field it belongs to.
+# Which record set an ordinary sentence is pointing at. Keys are phrases an
+# outsider would actually type; values must be an exact subject we hold.
+SUBJECT_ALIASES = {
+    "approval record": "运转:CI", "run record": "运转:CI", "run history": "运转:CI",
+    "core invariant": "骨架:核心不变量", "core invariants": "骨架:核心不变量",
+    "the invariants": "骨架:核心不变量", "骨架": "骨架:核心不变量",
+    "invariant backbone": "骨架:核心不变量", "invariants backbone": "骨架:核心不变量",
+    "backbone": "骨架:核心不变量", "核心不变量": "骨架:核心不变量",
+    "pacemaker": "FG-TIDA-WG0-056", "起搏器": "FG-TIDA-WG0-056",
+}
+
+EN_ALIASES = {
+    "passport": "passport_subject", "identity verification": "passport_subject",
+    "verifier": "verifier_declared", "verification provider": "verifier_declared",
+    "scope covers": "scope_covers_act", "covered by the scope": "scope_covers_act",
+    "licence": "grant_current", "license": "grant_current", "valid until": "grant_current",
+    "enrolled": "grantee_enrolled", "onboarded": "grantee_enrolled",
+    "jurisdiction": "jurisdiction_evidence", "cross-border": "jurisdiction_evidence",
+    "sanctions list": "authority_ref", "official list": "authority_ref",
+    "duplicate": "duplicate_item", "entry order": "order", "sequence": "order",
+    "reason code": "stage_evidence", "decision record": "stage_evidence",
+    "assertion": "claim", "asserts": "claim",
+    "state version": "state_version", "version of the state": "state_version",
+    "scope field": "scope_present",
+    "data producer": "producer_enrolled",
+    "stage evidence": "stage_evidence", "stage trace": "stage_trace",
+    "stage was declared": "stage_declared", "declared stage": "stage_declared",
+}
+
+ZH_ALIASES = {
+    "去重": "duplicate_item", "重复入账": "duplicate_item", "重复": "duplicate_item",
+    "声明": "claim", "越界": "claim",
+    "授权条款": "authority_ref", "条款": "authority_ref",
+    "法域": "jurisdiction_evidence", "司法辖区": "jurisdiction_evidence", "跨境": "jurisdiction_evidence",
+    "利益相关方": "stakeholder_evidence", "见证": "stakeholder_evidence",
+    "顺序": "order", "时序": "order",
+    "阶段证据": "stage_evidence", "阶段": "stage_trace",
+    "护照": "passport_subject",
+    "判器": "verifier_declared", "verifier": "verifier_declared",
+    "在册": "grantee_enrolled", "注册机构": "registry_root",
+    "纳入": "inclusion",
+    "时效": "grant_current", "到期": "grant_current",
+    "版本": "state_version",
+    "scope": "scope_present", "范围": "scope_covers_act",
+    "生产者": "producer_enrolled",
+}
+
+
+def load_json(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def tokens(text):
+    t = text.lower()
+    words = set(re.findall(r"[a-z][a-z0-9_\-]{2,}", t))
+    cjk = set(re.findall(r"[\u4e00-\u9fff]{2,}", t))
+    return words, cjk
+
+
+# 泛词不算证据：一个 issue 里几乎必然出现的词，不能用来判定"命中"
+STOP = {
+    "field", "fields", "never", "check", "checks", "checked", "which", "there", "thing", "things",
+    "does", "have", "what", "when", "with", "this", "that", "from", "they", "them", "should",
+    "could", "would", "about", "into", "need", "needs", "only", "just", "then", "than", "because",
+    "record", "records", "value", "values", "missing", "present", "case", "cases", "test", "tests",
+    "review", "reviewer", "issue", "please", "still", "same", "here", "make", "made", "your",
+}
+
+
+def _phrase(key, text):
+    """Whole-word match for an alias key, so 'passporting' never counts as 'passport'."""
+    return re.search(r"(?<![a-z0-9])" + re.escape(key) + r"(?:s|es)?(?![a-z0-9])", text) is not None
+
+
+def match(text, gaps, subjects):
+    words, cjk = tokens(text)
+    hits = []
+    low = text.lower()
+    for row in gaps:
+        field = row["field"]
+        en = (row.get("why_undecidable_en", "") + " " + row.get("our_equivalent_en", "")).lower()
+        score = 0
+        if re.search(r"(?<![a-z0-9_])" + re.escape(field.lower()) + r"(?![a-z0-9_])", low):
+            score += 3 if len(field) >= 8 else 1
+        for en_key, en_field in EN_ALIASES.items():
+            if en_field == field and _phrase(en_key, low):
+                score += 2
+        for w in words:
+            if w in STOP or len(w) < 6:
+                continue
+            if w in en:
+                score += 1
+        for zh, mapped in ZH_ALIASES.items():
+            if mapped == field and any(zh in c for c in cjk):
+                score += 2
+        if score >= 2:
+            hits.append((score, row))
+    hits.sort(key=lambda x: -x[0])
+    seen, cards = set(), []
+    for _, row in hits:
+        if row["card"] not in seen:
+            seen.add(row["card"])
+            cards.append(row)
+
+    subj_hits = [s for s in subjects if any(w in s.lower() for w in words) or any(c in s for c in cjk)]
+    for phrase, subject in SUBJECT_ALIASES.items():
+        if _phrase(phrase, low) and any(subject in s for s in subjects) and subject not in subj_hits:
+            subj_hits.append(subject)
+    subj_seen, subj = set(), []
+    for x in subj_hits:
+        if x not in subj_seen:
+            subj_seen.add(x)
+            subj.append(x)
+    return cards, subj_hits
+
+
+MAX_TEXT = 8000   # longer than this gets one fixed answer instead of a scan
+
+
+def reply(text, gaps, subjects, records_path):
+    """Four fixed formats, one per outcome. Shape never varies inside a kind."""
+    if len(text) > MAX_TEXT:
+        body = ["### `HUMAN` — I read too much", "",
+                "| What happened | What to do |", "|---|---|",
+                "| the text is %d characters, over the %d limit | send one sentence, or one clause, per issue |" % (len(text), MAX_TEXT),
+                "", "**Next:** cut it to the one claim you want looked at.", "", MACHINE_STAMP, "", FOOTER]
+        return "unknown-human", chr(10).join(body)
+
+    cards, subj = match(text, gaps, subjects)
+
+    # A claim carrying retrievable evidence (a link plus a command or an expected output)
+    # is checkable first: route SUBJECT, not GAP. Bench issue #20, 2026-12-04.
+    low = text.lower()
+    if re.search(r"https?://", low) and re.search(r"python|result=|expected", low):
+        cards, subj = [], (subj or ["checkable-claim"])
+
+    if not text.strip():
+        body = [
+            "### `EMPTY` — I read nothing",
+            "",
+            "| What to put in | Example |",
+            "|---|---|",
+            "| the object you want looked at | a clause (`B.3.2`), a case id (`fx_md_class3_pacemaker_vigilance`), or one behaviour |",
+            "",
+            "**Next:** edit this issue with one object, then it lands in `GAP`, `SUBJECT`, or `HUMAN`.",
+            "",
+            MACHINE_STAMP, "", FOOTER,
+        ]
+        return "unknown-empty", "\n".join(body)
+
+    if cards:
+        rows = ["| Gap | Field | Why we cannot decide | Who could close it | What we have |",
+                "|---|---|---|---|---|"]
+        for r in cards[:3]:
+            rows.append("| `%s` | `%s` | %s | %s | %s |" % (
+                r["card"], r["field"],
+                (r.get("why_undecidable_en") or "not written down").replace("|", "/"),
+                (r.get("who_could_close_en") or "not named").replace("|", "/"),
+                (r.get("our_equivalent_en") or "none").replace("|", "/")))
+        body = [
+            "### `GAP` — this lands on a gap we already admit",
+            "",
+            "**What this means:** we admit the gap, we cannot close it here, and the row names who can.",
+            "",
+        ] + rows + [
+            "",
+            "**Next:** [full table of all 19 cards →](../blob/main/gap-cards/gap_cards.md) · or rerun `python gap-cards/gap_cards.py --selftest`",
+            "",
+            "This is not a finding about your work. It is a statement about our own coverage.",
+            "",
+            MACHINE_STAMP, "", FOOTER,
+        ]
+        return "known-gap", "\n".join(body)
+
+    if subj:
+        rows = ["| Subject | Pull the whole history |", "|---|---|"]
+        for s in subj[:3]:
+            rows.append("| `%s` | `python dossier/approval_dossier.py --records %s --subject '%s' --out out/x` |"
+                        % (s, records_path, s))
+        body = [
+            "### `SUBJECT` — we hold records for this",
+            "",
+        ] + rows + [
+            "",
+            "**Next:** run the command in the row. It rebuilds the dossier from the records and prints its digest, so you can compare before and after.",
+            "",
+            "A subject appearing here means records exist. It does not mean they were reviewed or signed.",
+            "",
+            MACHINE_STAMP, "", FOOTER,
+        ]
+        return "known-subject", "\n".join(body)
+
+    body = [
+        "### `HUMAN` — nothing matched, a person has to look",
+        "",
+        "| What a human needs | Why | Example |",
+        "|---|---|---|",
+        "| the object | without it the sentence cannot be addressed | `B.3.2` / `fx_md_class3_pacemaker_vigilance` / one behaviour |",
+        "| where the evidence sits | a claim with no location cannot be rerun | `dossier/out/core/dossier.json` line 12, or a command and its output |",
+        "| how far you can go | decides whether this can ever become a witness record | just this sentence / I reran it / I will witness independently |",
+        "",
+        "**Next:** edit this issue with those three lines. Until then:",
+        "",
+        "> This creates no record and counts as no coverage.",
+        "",
+        MACHINE_STAMP, "", FOOTER,
+    ]
+    return "unknown", "\n".join(body)
+
+
+def selftest():
+    gaps = load_json(os.path.join(HERE, "gap-cards", "gap_cards.json"))
+    subjects = sorted({r.get("subject") for r in
+                       [json.loads(l) for l in open(os.path.join(HERE, "records", "all.jsonl"), encoding="utf-8") if l.strip()]
+                       if r.get("subject")})
+    checks = {}
+    k1, t1 = reply("the stage_evidence field is never checked", gaps, subjects, "records/all.jsonl")
+    checks["english_gap_field_hits_card"] = k1 == "known-gap" and "stage_evidence" in t1
+    k2, t2 = reply("我们这一条重复入账了没有", gaps, subjects, "records/all.jsonl")
+    checks["chinese_alias_hits_card"] = k2 == "known-gap" and "duplicate_item" in t2
+    k3, t3 = reply("something nobody has ever heard of: zzz qqq", gaps, subjects, "records/all.jsonl")
+    checks["unknown_goes_to_a_human"] = k3 == "unknown" and "`HUMAN`" in t3
+    k4, t4 = reply("", gaps, subjects, "records/all.jsonl")
+    checks["empty_asks_for_object"] = k4 == "unknown-empty" and "`EMPTY`" in t4
+    alltext = t1 + t2 + t3 + t4
+    checks["never_claims_a_verdict"] = "not a verdict" in alltext.lower() and "not a review" in alltext.lower()
+    checks["states_its_permissions"] = alltext.count("May not") == 4 and "approve" in alltext
+    checks["one_shape_per_outcome"] = all("### `" in x for x in (t1, t2, t3, t4))
+    checks["table_in_every_reply"] = all("|---|" in x for x in (t1, t2, t3, t4))
+    checks["deterministic"] = reply("stage_evidence", gaps, subjects, "records/all.jsonl")[1] == \
+                               reply("stage_evidence", gaps, subjects, "records/all.jsonl")[1]
+    # TRY.md promises three answers by name. Each sentence below is copied from that table, so a
+    # document that drifts from the matcher fails here instead of in a stranger's first minute.
+    try:
+        try_md = open(os.path.join(HERE, "TRY.md"), encoding="utf-8").read()
+    except OSError:
+        try_md = ""
+    for sentence, want, label in (
+            ("the `stage_evidence` field is never checked for a pacemaker case", "`GAP`", "try_gap_example"),
+            ("show me everything you hold on the invariant backbone", "`SUBJECT`", "try_subject_example"),
+            ("our vendor sends us a PDF and we trust it", "`HUMAN`", "try_human_example")):
+        checks[label] = (sentence in try_md) and (want in reply(sentence, gaps, subjects, "records/all.jsonl")[1])
+    print(json.dumps({"ok": all(checks.values()), "checks": checks}, ensure_ascii=False, indent=2))
+    return 0 if all(checks.values()) else 1
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--text", default="")
+    ap.add_argument("--text-file", default="")
+    ap.add_argument("--out", default="")
+    ap.add_argument("--selftest", action="store_true")
+    a = ap.parse_args(argv)
+    if a.selftest:
+        return selftest()
+    if a.text_file:
+        with open(a.text_file, encoding="utf-8", errors="replace") as f:
+            a.text = f.read()
+    gaps = load_json(os.path.join(HERE, "gap-cards", "gap_cards.json"))
+    recs = [json.loads(l) for l in open(os.path.join(HERE, "records", "all.jsonl"), encoding="utf-8") if l.strip()]
+    subjects = sorted({r.get("subject") for r in recs if r.get("subject")})
+    kind, body = reply(a.text, gaps, subjects, "records/all.jsonl")
+    if a.out:
+        os.makedirs(a.out, exist_ok=True)
+        open(os.path.join(a.out, "reply.md"), "w", encoding="utf-8").write(body + "\n")
+        open(os.path.join(a.out, "probe.json"), "w", encoding="utf-8").write(
+            json.dumps({"kind": kind, "matched_cards": [r["field"] for r in match(a.text, gaps, subjects)[0]]},
+                       ensure_ascii=False, indent=2) + "\n")
+    print(kind)
+    if not a.out:
+        print("(no files written; pass --out DIR to get reply.md)", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
