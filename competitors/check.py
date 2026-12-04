@@ -521,6 +521,15 @@ def problems(doc=None):
             out.append("this table's readings disagree with the last recorded probe (%s), so a row "
                        "moved without a probe or a probe was never recorded"
                        % last.get("digest"))
+        elif last.get("readings_schema") and (last.get("moved_since_previous") or ()):
+            out.append("the last history line says its readings cannot be compared with the one before "
+                       "and still names rows that moved")
+        elif (last.get("reading_keys") == READING_KEYS_VERSION
+              and hist[-2].get("reading_keys") == READING_KEYS_VERSION
+              and last.get("digest") != hist[-2].get("digest")
+              and not (last.get("moved_since_previous") or ())):
+            out.append("the last history line records a different digest from the line before it and "
+                       "names no row that moved, so the two counts disagree")
         elif sorted(last.get("bodies_moved") or ()) != sorted(
                 r["id"] for r in rows if r.get("body_moved")):
             out.append("the last probe recorded %d changed pages and this table marks %d"
@@ -1010,16 +1019,39 @@ def probe():
     return doc
 
 
+# The fields a "reading" is. The digest is computed over exactly these, and the list of rows that
+# moved is computed over exactly these: if the digest changes, at least one row moved, and a row that
+# moved cannot hide behind an unchanged digest. Before this, the digest covered refetch text that the
+# moved-list did not, so a probe could change the digest while reporting "0 readings moved".
+# Lines written before this version compared a shorter list than they digested, so a digest could
+# move with no row named. Those lines are already published and are not rewritten; the rule is
+# enforced between lines that both declare this version, and the page says from where it holds.
+READING_KEYS_VERSION = 2
+READING_KEYS = ("id", "reachable", "quote_found", "quote_verbatim", "quote_alternative_found",
+                "quote_alternative_verbatim", "anchor_found", "unmeasured_reason", "refetch")
+
+
+def schema_gap(widths, width):
+    """Whether an older readings list can be compared with today's, field by field.
+
+    A list that gained a column compares unequal to every row, so comparing anyway reports the whole
+    table as having moved. That is the table inventing a change out of its own bookkeeping, and it has
+    to say "not comparable" instead.
+    """
+    return bool(widths) and widths != {width}
+
+
+def reading_tuple(r):
+    return tuple(str(r.get(k)) for k in READING_KEYS)
+
+
 def reading_digest(rows):
     """A fingerprint of what each row was found to be, not of how it was written.
 
     The prose can be edited freely; this digest moves only when a measurement moves, which is what
     makes it usable as the thing a history line has to agree with.
     """
-    keys = ("id", "reachable", "quote_found", "quote_verbatim", "quote_alternative_found",
-            "quote_alternative_verbatim", "anchor_found", "unmeasured_reason",
-            "refetch")
-    flat = [[r.get(k) for k in keys] for r in rows]
+    flat = [[r.get(k) for k in READING_KEYS] for r in rows]
     flat.sort(key=lambda x: str(x[0]))
     return hashlib.sha256(json.dumps(flat, sort_keys=True).encode("utf-8")).hexdigest()[:16]
 
@@ -1055,15 +1087,24 @@ def record(doc):
     except OSError:
         prev = None
     moved = []
+    schema = None
     if prev:
-        before = {d[0]: d for d in prev.get("readings", [])}
-        for r in rows:
-            was = before.get(r["id"])
-            now = [r["id"], r.get("reachable"), r.get("quote_found"), r.get("quote_verbatim"),
-                   r.get("quote_alternative_found"), r.get("quote_alternative_verbatim"),
-                   r.get("anchor_found")]
-            if was and [str(x) for x in was] != [str(x) for x in now]:
-                moved.append(r["id"])
+        before = {d[0]: tuple(str(x) for x in d) for d in prev.get("readings", [])}
+        width = len(reading_tuple(rows[0])) - 1 if rows else 0
+        widths = {len(v) - 1 for v in before.values()}
+        if schema_gap(widths, width):
+            # A readings list that gained a column cannot be compared field by field with the older
+            # one. Comparing anyway reports every row as moved, which is the table inventing a change
+            # out of its own bookkeeping.
+            schema = ("the readings list changed shape (%s columns before, %d now), so this line "
+                      "cannot be compared field by field with the one before"
+                      % (", ".join(str(w) for w in sorted(widths)), width))
+        else:
+            for r in rows:
+                was = before.get(r["id"])
+                now = reading_tuple(r)[1:]
+                if was and was[1:] != now:
+                    moved.append(r["id"])
     line = {
         "at": time.strftime("%Y-%m-%dT%H:%M:%S%z", time.localtime()),
         "date": time.strftime("%Y-%m-%d", time.localtime()),
@@ -1077,6 +1118,8 @@ def record(doc):
         "wrapped": {name: sum(1 for r in rows if r.get(k)) for k, name in WRAP_PARTS},
         "unmeasured": [r["id"] for r in rows if r.get("unmeasured_reason")],
         "moved_since_previous": moved,
+        "readings_schema": schema,
+        "reading_keys": READING_KEYS_VERSION,
         "bodies_moved": sorted(r["id"] for r in rows if r.get("body_moved")),
         "contexts_moved": sorted(r["id"] for r in rows if r.get("context_moved")),
         "prev": line_hash(prev) if prev else None,
@@ -1086,6 +1129,10 @@ def record(doc):
     }
     with open(HISTORY, "a", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(line, ensure_ascii=False, sort_keys=True) + "\n")
+    if schema:
+        print("history: %d rows, digest %s, readings not compared (%s)"
+              % (line["rows"], line["digest"], schema))
+        return None
     print("history: %d rows, digest %s, %d readings moved, %d pages changed their bytes, "
           "%d quotations now sit in rewritten surroundings, %d pages change on their own"
           % (line["rows"], line["digest"], len(moved), len(line["bodies_moved"]),
@@ -1203,7 +1250,14 @@ def render(doc=None):
         "line, so a row cannot move back to an older reading without a probe recording it. A chain "
         "alone says nothing about its end, so the checker also compares the file with the previous "
         "commit: a working copy that is not an extension of it is refused, and lines cut off the end "
-        "cannot pass as a shorter history.",
+        "cannot pass as a shorter history. The digest and the list of rows that moved are computed "
+        "over the same fields, so a digest that changes must name at least one row that moved; the "
+        "checker refuses a line where the two disagree. Lines written before that rule digested a "
+        "wider field list than they compared; they are left exactly as published, and the rule holds "
+        "between lines that declare it. When the readings list itself gains a column, the line says "
+        "the two are not comparable and names no row: comparing a narrower list with a wider one "
+        "would report the whole table as moved, which is the table inventing a change out of its own "
+        "bookkeeping.",
         "",
     ]
     for layer in LAYERS:
@@ -1511,6 +1565,9 @@ def selftest():
         None, None, {"body_sha256": "bbbb", "body_route": "raw"}) == (False, False)
     c["a_reading_from_before_routes_were_recorded_is_a_first_reading"] = body_verdict(
         "aaaa", None, {"body_sha256": "bbbb", "body_route": "raw"}) == (False, False)
+    c["a_narrower_readings_list_is_not_compared"] = schema_gap({6}, 8) is True
+    c["a_readings_list_of_the_same_width_is_compared"] = schema_gap({8}, 8) is False
+    c["an_empty_history_is_not_a_schema_gap"] = schema_gap(set(), 8) is False
     moved_no_second = json.loads(json.dumps(doc))
     moved_no_second["rows"][0].update({"body_moved": True,
                                        "dynamic_check": {"same_seconds_apart": None},
@@ -1538,6 +1595,15 @@ def selftest():
     claimed_ban["rows"][0]["what_we_lack"] = "conformance with their spec"
     c["claiming_conformance_in_our_own_words_is_still_refused"] = any(
         "refuses to claim" in p for p in problems(claimed_ban))
+    a_row = dict(doc["rows"][0])
+    b_row = dict(a_row)
+    c["the_digest_ignores_wording_outside_a_reading"] = reading_digest(
+        [dict(a_row)]) == reading_digest([dict(a_row, quote_choice="other words")])
+    c["the_digest_moves_when_a_reading_moves"] = reading_digest(
+        [dict(a_row, refetch=None)]) != reading_digest([dict(a_row, refetch="two fetches agreed")])
+    c["the_moved_list_uses_the_same_fields_as_the_digest"] = (
+        reading_tuple(dict(a_row, refetch=None))[1:] !=
+        reading_tuple(dict(a_row, refetch="two fetches agreed"))[1:])
     c["an_appended_history_is_accepted"] = append_only_problem(
         "a\nb\n", "a\nb\nc\n") is None
     c["lines_cut_from_the_end_are_caught"] = "removed from the" in (

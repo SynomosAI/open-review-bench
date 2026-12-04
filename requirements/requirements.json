@@ -79,7 +79,7 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "adc48dc525f22fc5f10645cad6e28266202e483276fc6db6ba70d5a0b4f8115b",
+      "sha256": "b53a6b4117b1ebae74ef56745b829ea0798ff04ac454658d6f8667e6446dd832",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-05",
@@ -468,7 +468,7 @@
       "task": "the four-layer table",
       "outcome": "O5",
       "deliverable": "competitors/check.py",
-      "sha256": "c57cac9fad613777299142bb7baea3259cc7d542c0c65d7a9a5c918c744ffd82",
+      "sha256": "6133989550afe0f0549c2197e8a2d29f9a895c616b8144e049f6e0945a853c67",
       "command": "python competitors/check.py --selftest",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-05",
@@ -593,7 +593,7 @@
         },
         {
           "on": "2026-12-05",
-          "why": "the checker now refuses a row whose page changed while its quote stood and whose page line is silent about it, and refuses a body fingerprint that is not 16 hex digits; history lines carry bodies_moved and must agree with the rows; a github api envelope is decoded to the page it wraps; a fingerprint taken through another route is not read as a change; a surroundings change without its own fingerprint is refused; the English page names the route it actually used; a surroundings change that names no words is refused; and the banned-claim scan reads our own words only; and the history file must be an extension of the previous commit; a byte change must be confirmed by a second read whose interval is recorded, a page that differs from itself is marked generated, and a quotation present in one read and absent in the next is refused unless the page says so, so quoting a page that calls itself conformant is no longer treated as our claim"
+          "why": "the checker now refuses a row whose page changed while its quote stood and whose page line is silent about it, and refuses a body fingerprint that is not 16 hex digits; history lines carry bodies_moved and must agree with the rows; a github api envelope is decoded to the page it wraps; a fingerprint taken through another route is not read as a change; a surroundings change without its own fingerprint is refused; the English page names the route it actually used; a surroundings change that names no words is refused; and the banned-claim scan reads our own words only; and the history file must be an extension of the previous commit; a byte change must be confirmed by a second read whose interval is recorded, a page that differs from itself is marked generated, a quotation present in one read and absent in the next is refused unless the page says so; digest and moved-list are computed over the same fields; a readings list that changed shape is declared not comparable instead of reporting every row as moved, so quoting a page that calls itself conformant is no longer treated as our claim"
         }
       ]
     },
