@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 66,
+  "count": 69,
   "items": [
    "COMPETITORS.md",
    "COMPETITORS.zh-CN.md",
@@ -24,6 +24,7 @@
    "TRY.md",
    "TRY.zh-CN.md",
    "acceptance_report.md",
+   "docs/agmi-crosswalk.md",
    "docs/coverage.md",
    "docs/delegation.md",
    "docs/delegation.zh-CN.md",
@@ -39,11 +40,13 @@
    "docs/independence-policy.zh-CN.md",
    "docs/lifecycle.md",
    "docs/lifecycle.zh-CN.md",
+   "docs/no-benchmark-scores.md",
    "docs/orgs.md",
    "docs/outward.md",
    "docs/pins.md",
    "docs/pins.zh-CN.md",
    "docs/plain-words.md",
+   "docs/receipt-names.md",
    "docs/reply-playbook.md",
    "docs/runbook-proof-gap.md",
    "docs/seats.md",
@@ -72,15 +75,13 @@
   ]
  },
  "urls": {
-  "count": 67,
+  "count": 62,
   "by_domain": {
    "github.com": 20,
    "github-com.translate.goog": 13,
    "www.legislation.gov.uk": 5,
    "datatracker.ietf.org": 3,
-   "raw.githubusercontent.com": 3,
    "doc.biscuitsec.org": 2,
-   "docs.rs": 2,
    "openfga.dev": 2,
    "www.ietf.org": 2,
    "www.rfc-editor.org": 2,
@@ -89,13 +90,13 @@
    "c2pa.org": 1,
    "codeload.github.com": 1,
    "docs.sigstore.dev": 1,
+   "raw.githubusercontent.com": 1,
    "scorecard.dev": 1,
    "slsa.dev": 1,
    "spiffe.io": 1,
    "w3c-cg.github.io": 1,
    "www.itu.int": 1,
-   "www.ndss-symposium.org": 1,
-   "zenodo.org": 1
+   "www.ndss-symposium.org": 1
   },
   "items": {
    "https://artificialintelligenceact.eu/article/12/": [
@@ -124,12 +125,6 @@
     "COMPETITORS.zh-CN.md"
    ],
    "https://doc.biscuitsec.org/reference/specifications": [
-    "COMPETITORS.md"
-   ],
-   "https://docs.rs/crate/assay-metrics/5.1.0": [
-    "COMPETITORS.md"
-   ],
-   "https://docs.rs/crate/touchstone-cli/0.3.0": [
     "COMPETITORS.md"
    ],
    "https://docs.sigstore.dev/logging/overview/": [
@@ -263,12 +258,6 @@
    "https://openfga.dev/docs/concepts": [
     "COMPETITORS.md"
    ],
-   "https://raw.githubusercontent.com/KaushikKC/verievals/main/README.md": [
-    "COMPETITORS.md"
-   ],
-   "https://raw.githubusercontent.com/falsify-dev/falsify/main/README.md": [
-    "COMPETITORS.md"
-   ],
    "https://raw.githubusercontent.com/in-toto/specification/master/in-toto-spec.md": [
     "COMPETITORS.md"
    ],
@@ -330,9 +319,6 @@
    ],
    "https://www.w3.org/community/aivs/": [
     "docs/orgs.md"
-   ],
-   "https://zenodo.org/records/21499880": [
-    "COMPETITORS.md"
    ]
   }
  },
@@ -505,6 +491,7 @@
    ],
    "pins_fetch.py --fetch": [
     "TRIAL.md",
+    "acceptance_report.md",
     "docs/pins.md",
     "docs/pins.zh-CN.md"
    ],
