@@ -57,12 +57,26 @@ LOCAL_ONLY_ALWAYS = ("_local/", ".git/", "__pycache__/")
 
 
 def blob_sha(data: bytes) -> str:
-    """SHA-1 of a git blob object - the id GitHub reports in its tree API."""
-    norm = data.replace(b"\r\n", b"\n")
-    head = b"blob %d\0" % len(norm)
+    """The id GitHub reports in its tree API: SHA-1 of the blob over the exact bytes.
+
+    It must be the exact bytes. Normalising CRLF first used to make this function
+    disagree with the inventory the repository publishes, so a file committed with
+    CRLF was reported as changed on every machine that checked it out with LF - a
+    false red, produced by this file, about this file's own convention. The
+    line-ending question is answered separately, by `blob_sha_lf` below, and printed
+    as a count rather than as drift."""
+    head = b"blob %d\0" % len(data)
     h = hashlib.sha1(head)
-    h.update(norm)
+    h.update(data)
     return h.hexdigest()
+
+
+def blob_sha_lf(data: bytes) -> str:
+    """The same fingerprint after CRLF is normalised to LF.
+
+    Used only to say how many differing paths differ *solely* by line endings, so
+    that a Windows checkout and a Linux checkout can be told apart from a real edit."""
+    return blob_sha(data.replace(b"\r\n", b"\n"))
 
 
 def ignored_prefixes(root: Path) -> list[str]:
@@ -97,7 +111,8 @@ def is_ignored(rel: str, prefixes: list[str]) -> bool:
     return False
 
 
-def walk_tree(root: Path) -> dict[str, str]:
+def walk_tree(root: Path, line_endings_ignored: bool = False) -> dict[str, str]:
+    fp_sha = blob_sha_lf if line_endings_ignored else blob_sha
     found: dict[str, str] = {}
     prefixes = ignored_prefixes(root)
     for dirpath, dirnames, filenames in os.walk(root):
@@ -113,7 +128,7 @@ def walk_tree(root: Path) -> dict[str, str]:
             if is_ignored(rel, prefixes):
                 continue
             fp = Path(dirpath) / f
-            found[rel] = blob_sha(fp.read_bytes())
+            found[rel] = fp_sha(fp.read_bytes())
     return found
 
 
@@ -148,9 +163,11 @@ def freeze(root: Path, token: str, out: Path) -> dict:
                     raise
                 time.sleep(2 * (attempt + 1))
     inv = {
-        "note": ("one sha256-shaped fingerprint per published file, taken from "
-                 "GitHub's own blobs at the commit below, with CRLF normalised to "
-                 "LF so that Windows edits and Linux CI agree"),
+        "note": ("one fingerprint per published file: the git blob id, taken from "
+                 "GitHub's own blobs at the commit below, computed over the exact "
+                 "bytes, because that is what GitHub reports in its tree API. A path "
+                 "that differs only by CRLF is counted and printed as a line-ending "
+                 "census, never as drift"),
         "repo": REPO,
         "ref": REF,
         "commit": commit,
@@ -177,16 +194,26 @@ EXEMPT = (
 )
 
 
-def compare(local: dict[str, str], inv: dict) -> dict:
+def compare(local: dict[str, str], inv: dict,
+            local_lf: dict[str, str] | None = None) -> dict:
     remote = inv["entries"]
     def keep(d):
         return {k: v for k, v in d.items()
                 if not any(fnmatch.fnmatch(k, pat) for pat in EXEMPT)}
     local, remote = keep(local), keep(remote)
+    lf = keep(local_lf) if local_lf is not None else {}
     unpublished = sorted(set(local) - set(remote))
     missing = sorted(set(remote) - set(local))
-    changed = sorted(p for p in set(local) & set(remote) if local[p] != remote[p])
-    return {"unpublished": unpublished, "missing": missing, "changed": changed}
+    changed, eol_only = [], []
+    for p in set(local) & set(remote):
+        if local[p] == remote[p]:
+            continue
+        if lf.get(p) == remote[p]:
+            eol_only.append(p)
+        else:
+            changed.append(p)
+    return {"unpublished": unpublished, "missing": missing,
+            "changed": sorted(changed), "eol_only": sorted(eol_only)}
 
 
 def report(res: dict, inv: dict) -> int:
@@ -202,6 +229,13 @@ def report(res: dict, inv: dict) -> int:
             print(f"    {p}")
         if len(rows) > 20:
             print(f"    ... and {len(rows) - 20} more")
+    eol = res.get("eol_only") or []
+    print(f"  line-ending only: {len(eol)}"
+          + ("" if eol else " - no path differs solely by CRLF"))
+    for p in eol[:5]:
+        print(f"    {p}")
+    if len(eol) > 5:
+        print(f"    ... and {len(eol) - 5} more")
     print("PARITY OK" if ok else "PARITY FAILED")
     return 0 if ok else 1
 
@@ -227,8 +261,11 @@ def selftest() -> int:
         check("ignored dir out/ is skipped", "out/scratch.txt" not in local)
         check("tooling dir _local/ is skipped", "_local/tool.py" not in local)
         check("published file is seen", "a.md" in local)
-        check("CRLF and LF give the same fingerprint",
-              blob_sha(b"x\r\ny\r\n") == blob_sha(b"x\ny\n"))
+        check("the fingerprint is over the exact bytes, as GitHub reports it",
+              blob_sha(b"x\r\ny\r\n") != blob_sha(b"x\ny\n"))
+        check("normalising CRLF gives the census fingerprint, and it does agree",
+              blob_sha_lf(b"x\r\ny\r\n") == blob_sha_lf(b"x\ny\n")
+              == blob_sha(b"x\ny\n"))
         check("fingerprint changes with content",
               blob_sha(b"x\n") != blob_sha(b"y\n"))
 
@@ -252,10 +289,24 @@ def selftest() -> int:
         check("a file absent here is caught, and the sentence reads at the noun",
               res["missing"] == ["a.md"])
 
-        (root / "a.md").write_bytes(b"line one\nline two\n")
-        res = compare(walk_tree(root), inv)
-        check("a purely CRLF edit is not a difference",
-              not res["changed"] and not res["unpublished"])
+        # The case this census exists for: the blob was committed with LF, and this
+        # machine checked it out with CRLF. Nothing was edited; only the checkout
+        # moved the bytes, so it must be counted, not reported as drift.
+        (root / "a.md").write_bytes(b"line one\r\nline two\r\n")
+        inv_lf = {"repo": "r", "commit": "c" * 40, "files": 2,
+                  "entries": {"a.md": blob_sha(b"line one\nline two\n"),
+                              ".gitignore": blob_sha((root / ".gitignore").read_bytes())}}
+        res = compare(walk_tree(root), inv_lf,
+                      walk_tree(root, line_endings_ignored=True))
+        check("a checkout that only rewrote line endings is the census, not drift",
+              not res["changed"] and res["eol_only"] == ["a.md"]
+              and not res["unpublished"])
+
+        (root / "a.md").write_bytes(b"line one\r\nline changed\r\n")
+        res = compare(walk_tree(root), inv_lf,
+                      walk_tree(root, line_endings_ignored=True))
+        check("an edit that is more than line endings is still drift",
+              res["changed"] == ["a.md"] and not res["eol_only"])
 
     passed = sum(1 for _, c in checks if c)
     for name, c in checks:
@@ -281,7 +332,8 @@ def main(argv: list[str]) -> int:
             print("no publish/inventory.json; run --freeze first", file=sys.stderr)
             return 2
         inv = json.loads(INVENTORY.read_text(encoding="utf-8"))
-        return report(compare(walk_tree(ROOT), inv), inv)
+        res = compare(walk_tree(ROOT), inv, walk_tree(ROOT, line_endings_ignored=True))
+        return report(res, inv)
     print(__doc__)
     return 0
 
