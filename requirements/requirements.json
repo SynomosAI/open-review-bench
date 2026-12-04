@@ -79,7 +79,7 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "8e7ea17869bc1988bfc740dce526e825dd104567f82f7d844e648d9df7c22588",
+      "sha256": "f36d7cf8d3c9e5d2d26745d83dd5ce091e15792de5e41e6d55683d5765e02d00",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-05",
@@ -468,7 +468,7 @@
       "task": "the four-layer table",
       "outcome": "O5",
       "deliverable": "competitors/check.py",
-      "sha256": "6ff73a0bbc61aa7c7bd05932d0f6acaffd81bfcddadac3fd3bbe853743e46e10",
+      "sha256": "624fd1503f6f98e0f25d663d9797c0520b5f43d2d1fa34ad09d67445f2db7b73",
       "command": "python competitors/check.py --selftest",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-05",
@@ -593,7 +593,7 @@
         },
         {
           "on": "2026-12-05",
-          "why": "the checker now refuses a row whose page changed while its quote stood and whose page line is silent about it, and refuses a body fingerprint that is not 16 hex digits; history lines carry bodies_moved and must agree with the rows"
+          "why": "the checker now refuses a row whose page changed while its quote stood and whose page line is silent about it, and refuses a body fingerprint that is not 16 hex digits; history lines carry bodies_moved and must agree with the rows; a github api envelope is decoded to the page it wraps, and a fingerprint taken through another route is not read as a change"
         }
       ]
     },

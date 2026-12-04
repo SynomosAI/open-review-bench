@@ -24,6 +24,7 @@ prose cannot drift from data.
     python competitors/check.py --selftest
 """
 import argparse
+import base64
 import hashlib
 import json
 import os
@@ -570,6 +571,30 @@ def count_quotable(body, words):
     return len(quotable_samples(body, words, limit=10 ** 6))
 
 
+def api_payload(raw):
+    """A github contents-api reply is a JSON envelope whose text sits in a base64 field.
+
+    Read as a page, that envelope is not the page: the words are there in base64, no sentence can
+    be found in it, and every row measured that way reads as if its quotation had been deleted.
+    Decoding it is what makes the mirror and the raw route the same reading of the same page.
+    """
+    head = raw.lstrip()[:1]
+    if head != "{":
+        return None
+    try:
+        obj = json.loads(raw)
+    except ValueError:
+        return None
+    if not isinstance(obj, dict) or obj.get("encoding") != "base64":
+        return None
+    if not isinstance(obj.get("content"), str):
+        return None
+    try:
+        return base64.b64decode(obj["content"]).decode("utf-8", "replace")
+    except (ValueError, TypeError):
+        return None
+
+
 def fetch_once(url, timeout=60):
     """One GET, decoded to text. A slow CDN is not evidence that a page is gone, so the
     caller retries once before recording a failure.
@@ -581,7 +606,10 @@ def fetch_once(url, timeout=60):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 orb-probe"})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         raw = resp.read().decode("utf-8", "replace")
-        return resp.status, page_text(raw), raw
+        text = api_payload(raw)
+        if text is not None:
+            return resp.status, page_text(text), text, "api-json"
+        return resp.status, page_text(raw), raw, "raw"
 
 
 def squash(text):
@@ -628,7 +656,7 @@ def find_run(body, phrase):
     return start, end, False
 
 
-def read_page(r, body, raw):
+def read_page(r, body, raw, route="raw"):
     """Everything one fetched body says about one row, written into the row.
 
     Kept apart from the fetching so that a second fetch is read by the same code as the first: a
@@ -662,10 +690,31 @@ def read_page(r, body, raw):
     # be measuring itself and calling it the other work.
     r["body_sha256"] = hashlib.sha256(body.encode("utf-8", "replace")).hexdigest()[:16]
     r["body_chars"] = len(body)
+    # A fingerprint means nothing across routes: the raw file and the api envelope are the same page
+    # read two ways, and comparing them reports a change that happened in our reader, not on their
+    # page. Only a reading taken the same way as the last one is allowed to say "moved".
+    r["body_route"] = route
     words = ASPECTS.get(str(r.get("unsupported_aspect") or ""), ())
     r["gap_word_count"] = sum(len(re.findall(w, body, re.I)) for w in words)
     r["gap_quotable_count"] = count_quotable(body, words)
     r["gap_quotable_samples"] = quotable_samples(body, words)
+
+
+def body_verdict(was_body, was_route, r):
+    """Whether the page's bytes moved, and whether the two readings can be compared at all.
+
+    Same page, two routes: the raw file and the api envelope that wraps it. A fingerprint taken one
+    way and compared against the other reports a change that happened in the reader. So a move only
+    counts between readings taken the same way; the first reading, and a reading whose route changed,
+    say so instead of claiming movement.
+    """
+    if not was_body:
+        return False, False
+    if was_route is None:
+        return False, False  # a reading from before routes were recorded is a first reading
+    if was_route != r.get("body_route"):
+        return False, True
+    return r.get("body_sha256") != was_body, False
 
 
 def lost_since(before, r):
@@ -699,7 +748,7 @@ def probe():
             if result is not None:
                 break
         try:
-            status, body, raw = result
+            status, body, raw, raw_route = result
         except Exception:
             r["reachable"] = False
             r["status"] = getattr(err, "code", type(err).__name__)
@@ -728,7 +777,8 @@ def probe():
             before = {k: r.get(k) for k in ("anchor_found", "quote_found",
                                             "quote_alternative_found")}
             was_body = r.get("body_sha256")
-            read_page(r, body, raw)
+            was_route = r.get("body_route")
+            read_page(r, body, raw, raw_route)
             # A phrase that was on the page yesterday and is not there now is a claim that the page
             # changed. It is also what a half-delivered body looks like: on 2026-12-05 one api fetch
             # came back without in-toto's THRESHOLD and a re-fetch minutes later found it, so the
@@ -743,7 +793,7 @@ def probe():
                     again = None
                 if again and 200 <= again[0] < 400:
                     second = dict(r)
-                    read_page(second, again[1], again[2])
+                    read_page(second, again[1], again[2], again[3])
                     if not lost_since(before, second):
                         for k in ("anchor_found", "anchor_verbatim", "anchor_spans_wrap",
                                   "quote_found", "quote_verbatim", "quote_spans_wrap",
@@ -764,7 +814,13 @@ def probe():
             # the reading date is the date this measurement happened, not the date the row was written
             r["read_date"] = time.strftime("%Y-%m-%d", time.localtime())
             r["measured_at"] = time.strftime("%Y-%m-%dT%H:%M:%S%z", time.localtime())
-            r["body_moved"] = bool(was_body) and r["body_sha256"] != was_body
+            moved, basis = body_verdict(was_body, was_route, r)
+            r["body_moved"] = moved
+            r["body_basis_changed"] = basis
+            if r["body_basis_changed"]:
+                r["refetch"] = r.get("refetch") or (
+                    "read by a different route than the last time, so the two fingerprints are not "
+                    "compared")
             r["unmeasured_reason"] = None
             r["last_good"] = None
         print("%-12s %-5s anchor=%-5s %s" % (r["id"], r["status"], r.get("anchor_found"), r["url"]))
@@ -933,8 +989,11 @@ def render(doc=None):
         "A page can be rewritten around the sentence we quote from it: the words we cite still sit "
         "there, and nothing in a readings-based comparison moves. So each fetch also records a "
         "fingerprint of the body, and a row whose bytes changed is marked **%s** even when the "
-        "quotation still stands. This reading found %d of %d pages changed since the previous one, "
-        "of which %d still contain our quotation."
+        "quotation still stands. A fingerprint counts only between readings taken the same way: the "
+        "raw file and the api envelope wrapped around it are one page read twice, and comparing them "
+        "would report a change in our reader rather than on their page, so a row whose route changed "
+        "is not compared and says so. This reading found %d of %d pages changed since the previous "
+        "one, of which %d still contain our quotation."
         % (BODY_NOTICE, len(doc.get("bodies_moved") or ()), len(doc["rows"]),
            sum(1 for r in doc["rows"] if r.get("body_moved") and r.get("quote_found"))),
         "",
@@ -1224,6 +1283,19 @@ def selftest():
     # A page can be rewritten around the sentence we quote, and a readings-only comparison would
     # call that unchanged. The row carries a body fingerprint; a page that changed must say so on
     # its own line, and the history line has to agree with the rows about which pages moved.
+    envelope = {"encoding": "base64", "content": base64.b64encode(
+        b"a sentence the page really says").decode("ascii")}
+    c["a_contents_api_envelope_is_read_as_the_page_it_wraps"] = (
+        api_payload(json.dumps(envelope)) == "a sentence the page really says")
+    c["a_plain_page_is_not_mistaken_for_an_envelope"] = api_payload("just a page") is None
+    c["a_fingerprint_from_another_route_is_not_a_change"] = body_verdict(
+        "aaaa", "raw", {"body_sha256": "bbbb", "body_route": "api-json"}) == (False, True)
+    c["the_same_route_with_other_bytes_is_a_change"] = body_verdict(
+        "aaaa", "raw", {"body_sha256": "bbbb", "body_route": "raw"}) == (True, False)
+    c["the_first_fingerprint_is_not_a_change"] = body_verdict(
+        None, None, {"body_sha256": "bbbb", "body_route": "raw"}) == (False, False)
+    c["a_reading_from_before_routes_were_recorded_is_a_first_reading"] = body_verdict(
+        "aaaa", None, {"body_sha256": "bbbb", "body_route": "raw"}) == (False, False)
     changed_body = json.loads(json.dumps(doc))
     changed_body["rows"][0]["body_moved"] = True
     c["a_page_that_changed_while_its_quote_stood_is_refused_unless_the_page_says_so"] = any(
