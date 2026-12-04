@@ -383,6 +383,22 @@ def s_delegation():
                 else (a["out"] + b["out"] + c["out"] or a["err"] + b["err"] + c["err"]).strip()[-120:]), {}
 
 
+def s_parses():
+    """A file can be exactly what the inventory recorded and still not be Python.
+
+    On 2026-12-04 three files were committed as one base64 line each and every
+    hash check passed. This station asks the only question those checks cannot:
+    does it compile, and if not, does it say on its first line that it is not code.
+    """
+    a = run([PY, os.path.join("tools", "parses.py"), "--check"])
+    b = run([PY, os.path.join("tools", "parses.py"), "--selftest"])
+    ok = a["rc"] == 0 and b["rc"] == 0
+    note = "parses: tree clean, 11 self-checks (base64, truncation, non-UTF-8, undeclared prose, tombstones)"
+    if not ok:
+        note = (a["out"] or a["err"]).strip()[-160:] or (b["out"] or b["err"]).strip()[-160:]
+    return ok, note, {"tree": a["rc"], "selftest": b["rc"]}
+
+
 def s_links():
     r = run([PY, "linkcheck.py"])
     return r["rc"] == 0, r["out"].strip().splitlines()[-3].strip() if r["rc"] == 0 else r["out"][:200], {}
@@ -439,6 +455,7 @@ def main(argv=None):
     station("tamper and delete drills", s_attack)
     station("delegation chains", s_delegation)
     station("page links", s_links)
+    station("every python file parses", s_parses)
     if not a.ci:
         station("pinned theory texts", s_pins)
 
