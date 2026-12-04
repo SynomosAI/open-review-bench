@@ -531,6 +531,16 @@ def problems(doc=None):
               and not (last.get("rows_added") or last.get("rows_removed"))):
             out.append("the last history line records a different digest from the line before it and "
                        "names no row that moved, so the two counts disagree")
+        elif (last.get("ctx_sha") or {}) and contexts_rewritten(last, rows) != sorted(
+                r["id"] for r in rows if r.get("context_moved")):
+            moved_ctx = contexts_rewritten(last, rows)
+            marked_ctx = sorted(r["id"] for r in rows if r.get("context_moved"))
+            if not moved_ctx:
+                out.append("the words around %s differ from the recorded ones, though no row marks its "
+                           "surroundings as moved" % ", ".join(marked_ctx) or "(no row)")
+            else:
+                out.append("the words around the quotation moved in %s, but the rows do not say so"
+                           % ", ".join(moved_ctx))
         elif (last.get("alt_sha") or {}) and last["alt_sha"] != alt_shas(rows):
             out.append("the last history line carries a different passed-over sentence for %s, so the "
                        "page cites words the probe never recorded"
@@ -1341,6 +1351,23 @@ def alts_reworded(before, rows):
     return sorted(k for k in now if k in was and was[k] != now[k])
 
 
+def ctx_shas(rows):
+    """The words around the quotation, fingerprinted: a rewritten paragraph is a different claim."""
+    out = {}
+    for r in rows:
+        text = squash(r.get("quote_context_text") or "")
+        out[r["id"]] = hashlib.sha256(text.encode("utf-8", "replace")).hexdigest()[:QUOTE_SHA_CHARS] if text else None
+    return out
+
+
+def contexts_rewritten(before, rows):
+    was = (before or {}).get("ctx_sha") or {}
+    if not was:
+        return []
+    now = ctx_shas(rows)
+    return sorted(k for k in now if k in was and was[k] != now[k])
+
+
 def revision_counts(before, rows):
     """How often each row's quoted sentence has changed since it was first recorded."""
     counts = dict((before or {}).get("quote_revisions") or {})
@@ -1441,6 +1468,8 @@ def record(doc):
         "quotes_reworded": quotes_reworded(prev, rows) if prev else [],
         "alts_reworded": alts_reworded(prev, rows) if prev else [],
         "quote_revisions": revision_counts(prev, rows) if prev else {},
+        "ctx_sha": ctx_shas(rows),
+        "contexts_rewritten": contexts_rewritten(prev, rows) if prev else [],
         "rows_added": sorted(now_ids - prev_ids) if prev else [],
         "rows_removed": sorted(prev_ids - now_ids) if prev else [],
         "readings_schema": schema,
@@ -1946,6 +1975,13 @@ def selftest():
     alt_edit = json.loads(json.dumps(doc))
     alt_edit["rows"][0]["quote_alternative"] = "A sentence that was never passed over."
     c["a_passed_over_sentence_edited_without_a_probe_is_refused"] = bool(problems(alt_edit))
+    ctx_edit = json.loads(json.dumps(doc))
+    ctx_edit["rows"][0]["quote_context_text"] = (ctx_edit["rows"][0].get("quote_context_text") or "") + " rewritten paragraph"
+    c["rewritten_surroundings_are_seen"] = contexts_rewritten(
+        {"ctx_sha": ctx_shas(doc["rows"])}, ctx_edit["rows"]) == [doc["rows"][0]["id"]]
+    c["rewritten_surroundings_without_the_mark_are_refused"] = bool(problems(ctx_edit))
+    c["unchanged_surroundings_are_not_called_rewritten"] = contexts_rewritten(
+        {"ctx_sha": ctx_shas(doc["rows"])}, doc["rows"]) == []
     c["a_passed_over_sentence_reworded_is_named"] = alts_reworded(
         {"alt_sha": alt_shas(doc["rows"])}, alt_edit["rows"]) == [doc["rows"][0]["id"]]
     grown = json.loads(json.dumps(doc))

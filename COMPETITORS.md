@@ -10,7 +10,7 @@ A page can be rewritten around the sentence we quote from it: the words we cite 
 
 Each probe appends one line to `competitors/history.jsonl`: the date, how many rows were read, which of them moved since the line before, and a digest of the readings. Each line also names the hash of the line before it, so a line edited or removed in the middle breaks every link after it. The checker refuses this page if its readings disagree with the last line, so a row cannot move back to an older reading without a probe recording it. A chain alone says nothing about its end, so the checker also compares the file with the previous commit: a working copy that is not an extension of it is refused, and lines cut off the end cannot pass as a shorter history. The digest and the list of rows that moved are computed over the same fields, so a digest that changes must name at least one row that moved; the checker refuses a line where the two disagree. Lines written before that rule digested a wider field list than they compared; they are left exactly as published, and the rule holds between lines that declare it. When the readings list itself gains a column, the line says the two are not comparable and names no row: comparing a narrower list with a wider one would report the whole table as moved, which is the table inventing a change out of its own bookkeeping.
 
-Of the 27 lines recorded so far, 8 declare that field list and 19 were written before it.
+Of the 28 lines recorded so far, 9 declare that field list and 19 were written before it.
 
 What the twenty-four rows add up to, recomputed from `competitors/rows.json`:
 
