@@ -829,9 +829,12 @@
    "quote_opens_after": "rror semantics.",
    "quote_alternative_found": true,
    "quote_alternative_word_bounded": true,
-   "gap_word_count": 0,
-   "gap_quotable_count": 0,
-   "gap_quotable_samples": []
+   "gap_word_count": 5,
+   "gap_quotable_count": 2,
+   "gap_quotable_samples": [
+    "What's inside SPEC.md — the normative standard: required organs, verdict rules, attestation format, adapter protocol crates/touchstone-core — types and verdict rules (no_std-friendly) crates/touchstone-harness — the battery: exec protocol + adapter trait + scoring crates/touchstone-identity — device-bound signing (Secure Enclave on macOS, Ed25519 fallback) crates/touchstone-cli — the touchstone binary crates/touchstone-wasm + web/ — browser verification explorer adapters/badapple — reference adapter for Bad Apple testvectors/ — golden attestations and tamper cases verifiers/ — independent JavaScript verifier attestations/ — the registry.",
+    "Feature flags and targets touchstone-identity default: Ed25519 signing + verification, all platforms."
+   ]
   },
   {
    "id": "rge-bench",
@@ -868,6 +871,45 @@
    "gap_quotable_count": 1,
    "gap_quotable_samples": [
     "JM-Lab independently reproduced all 71 vectors from the contract text in a separate Java implementation."
+   ]
+  },
+  {
+   "id": "verievals",
+   "layer": "peer",
+   "work": "verievals (Verifiable Evals)",
+   "url": "https://raw.githubusercontent.com/KaushikKC/verievals/main/README.md",
+   "label": "Partial",
+   "read_date": "2026-12-04",
+   "verified_by": "us",
+   "reachable": true,
+   "status": 200,
+   "what_they_specify": "a benchmark runner whose every run emits a canonical, content-addressed, Ed25519-signed record appended to a Merkle log, with an inclusion proof so a stranger can re-run and verify a leaderboard entry",
+   "what_we_lack": "a public ledger of our own results: our findings live as files in a repository, and no root hash of ours is published where someone else could anchor a record to it",
+   "maps": {},
+   "anchor": "Merkle ledger",
+   "quote": "That record is signed and its content hash is appended to an append-only **Merkle ledger**.",
+   "quote_kind": "sentence",
+   "quote_supports": "It supports that each run's record is signed and its hash appended to an append-only Merkle ledger; it does not support that the ledger is published, that a root is anchored anywhere, or that any record of theirs was verified by someone other than its author.",
+   "quote_alternative": "The ledger's single root hash commits to every result it contains, and a compact inclusion proof lets anyone confirm a specific record is committed under a published root.",
+   "quote_choice": "The chosen sentence is the one that names the append-only Merkle ledger itself, which is the structure we do not have; the passed-over sentence explains what that ledger buys a reader, and explaining the benefit is not the same as naming the artifact.",
+   "quote_alternative_defect": {
+    "code": "missing_anchor"
+   },
+   "unsupported_aspect": "no_transparency_log",
+   "gap_link": "append-only **Merkle ledger**",
+   "anchor_found": true,
+   "quote_found": true,
+   "quote_word_bounded": true,
+   "quote_sentence_start": true,
+   "quote_opens_after": "regate metrics.",
+   "quote_alternative_found": true,
+   "quote_alternative_word_bounded": true,
+   "gap_word_count": 34,
+   "gap_quotable_count": 7,
+   "gap_quotable_samples": [
+    "That record is signed and its content hash is appended to an append-only **Merkle ledger**.",
+    "The ledger's single root hash commits to every result it contains, and a compact inclusion proof lets anyone confirm a specific record is committed under a published root.",
+    "Append the record to the public Merkle ledger verievals ledger --ledger ./ledger append ./records/ .json # 4."
    ]
   }
  ]
