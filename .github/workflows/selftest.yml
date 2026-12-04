@@ -202,6 +202,9 @@ jobs:
       - name: the tree we tested must be the tree we published (behaviour only)
         run: python3 publish_parity.py --selftest
 
+      - name: the bytes we recorded must be the bytes in this checkout
+        run: python3 publish_parity.py --check
+
       - name: argument subsumption is decided on their fields, not ours
         run: |
           python3 interop/arg_subsumption.py --selftest
