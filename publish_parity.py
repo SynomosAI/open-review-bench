@@ -15,12 +15,18 @@ check time:
                                         # tree, store one sha256 per file
     python publish_parity.py --check    # offline: does this tree still match?
 
-The stored file is `publish/inventory.json`. Every entry is the SHA-1 of the
-file's bytes *after* line endings are normalised to LF, computed from the copy
-GitHub serves at the recorded commit. That normalisation is not cosmetic: this
-repository is edited on Windows and served to Linux CI, so 63 of 66 "differences"
-found on 2026-12-02 were nothing but CRLF, and a checker that reported them
-would have been noise - noise that hides the three real rows.
+The stored file is `publish/inventory.json`. Every entry is the git blob id of a
+published file - SHA-1 over the *exact* bytes, because that is the value GitHub
+reports in its tree API and therefore the only value it is possible to compare
+against without guessing.
+
+Line endings are not ignored, they are *counted*. This repository is edited on
+Windows and served to Linux CI, so a checkout that rewrote CRLF can differ from
+the blob without anyone having edited anything. `--check` prints that count on
+its own line: a path that differs only by line endings is the census, not drift.
+On 2026-12-04 this file reported "41 changed" against a tree that was byte-
+identical, because it normalised before fingerprinting while the inventory does
+not. Counting instead of normalising is the fix.
 
 What it deliberately cannot do
 ------------------------------
