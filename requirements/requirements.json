@@ -79,7 +79,7 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "95fdd8faaaa9b74f169d90927d52e8137229859de62e1de04948f22782ede4b3",
+      "sha256": "f04242bacde20dcddaa9a1d7045806b5b9c7acc6fdccec98467a0ba9a091ec34",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-04",
@@ -217,6 +217,10 @@
         {
           "on": "2026-12-04",
           "why": "the page now says each history line names the hash of the line before it, so an edit or a deletion in the middle of the file breaks every link after it"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "the twenty-fourth row cites SPDX 3.0.1's completeness property and names the field we lack: a completeness assertion over the set of records a verdict was made over"
         }
       ]
     },
