@@ -584,20 +584,64 @@ def s_lifecycle_fields():
         bad.append("the default receipt carries a basis fingerprint for a claim it did not make")
     basis = ("the 105 fixtures cover all four record kinds and every stage the stages file names,"
              " checked by census")
-    claimed = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py"),
-                   "--completeness", "complete", "--basis", basis])
-    if "set_completeness=complete" not in claimed["out"] or "basis_sha256=" not in claimed["out"]:
-        bad.append("a claim that was accepted left no trace of what it rested on")
-    again = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py"),
-                 "--completeness", "complete", "--basis", basis + " "])
-    if again["out"].split("basis_sha256=")[-1].split()[0] != \
-            claimed["out"].split("basis_sha256=")[-1].split()[0]:
-        bad.append("the same basis wording produced two fingerprints once trailing space moved")
-    changed = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py"),
-                   "--completeness", "complete", "--basis", basis + " and nothing else"])
-    if changed["out"].split("basis_sha256=")[-1].split()[0] == \
-            claimed["out"].split("basis_sha256=")[-1].split()[0]:
-        bad.append("a materially different basis produced the same fingerprint")
+    # A sentence is not an artefact. Forty characters take a second to type, and "the set is
+    # complete" is the one claim here that a reader cannot check from inside the data, so the
+    # shortest path to it has to be a file a stranger can open and hash, not a sentence they cannot.
+    sentence_only = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py"),
+                         "--completeness", "complete", "--basis", basis])
+    if sentence_only["rc"] != 2 or "needs --basis-file" not in sentence_only["err"]:
+        bad.append("a completeness claim backed only by a typed sentence was accepted")
+    basis_probe = os.path.join(HERE, "uc30", "lifecycle", "_basis_probe.md")
+    try:
+        with open(basis_probe, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write("# Census behind the completeness claim\n\n")
+            fh.write("Every record kind named in records.json appears at least once, and every\n")
+            fh.write("stage in stages.json carries at least one record that reaches it. Counted by\n")
+            fh.write("listing the records and not by reading the judge's own counters.\n")
+        tiny = os.path.join(HERE, "uc30", "lifecycle", "_basis_tiny.md")
+        with open(tiny, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write("too short\n")
+        thin = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py"),
+                    "--completeness", "complete", "--basis", basis, "--basis-file", tiny])
+        if thin["rc"] != 2 or "cannot be the thing" not in thin["err"]:
+            bad.append("a ten-byte file was accepted as the basis for a claim about a whole set")
+        selfbasis = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py"),
+                         "--completeness", "complete", "--basis", basis, "--basis-file",
+                         os.path.join(HERE, "uc30", "lifecycle", "records.json")])
+        if selfbasis["rc"] != 2 or "cannot be its own basis" not in selfbasis["err"]:
+            bad.append("the records file was accepted as the basis of a claim about itself")
+        ghost = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py"),
+                     "--completeness", "complete", "--basis", basis, "--basis-file",
+                     basis_probe + ".absent"])
+        if ghost["rc"] != 2 or "could not be read" not in ghost["err"]:
+            bad.append("a basis file that does not exist was accepted")
+        claimed = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py"),
+                       "--completeness", "complete", "--basis", basis,
+                       "--basis-file", basis_probe])
+        if ("set_completeness=complete" not in claimed["out"]
+                or "basis_sha256=" not in claimed["out"]
+                or "basis_file_sha256=" not in claimed["out"]):
+            bad.append("a claim that was accepted left no trace of what it rested on")
+        with open(basis_probe, "rb") as fh:
+            basis_hash = hashlib.sha256(fh.read()).hexdigest()[:16]
+        if "basis_file_sha256=" + basis_hash not in claimed["out"]:
+            bad.append("the receipt's basis fingerprint does not match the file it names")
+        again = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py"),
+                     "--completeness", "complete", "--basis", basis + " ",
+                     "--basis-file", basis_probe])
+        if again["out"].split("basis_sha256=")[-1].split()[0] != \
+                claimed["out"].split("basis_sha256=")[-1].split()[0]:
+            bad.append("the same basis wording produced two fingerprints once trailing space moved")
+        changed = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py"),
+                       "--completeness", "complete", "--basis", basis + " and nothing else",
+                       "--basis-file", basis_probe])
+        if changed["out"].split("basis_sha256=")[-1].split()[0] == \
+                claimed["out"].split("basis_sha256=")[-1].split()[0]:
+            bad.append("a materially different basis produced the same fingerprint")
+    finally:
+        for p in (basis_probe, os.path.join(HERE, "uc30", "lifecycle", "_basis_tiny.md")):
+            if os.path.exists(p):
+                os.remove(p)
 
     dup = os.path.join(HERE, "uc30", "lifecycle", "_dup_probe.json")
     try:

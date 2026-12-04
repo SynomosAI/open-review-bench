@@ -332,13 +332,18 @@ def render(stages_doc, verdicts):
         " whose numbers nobody could check. A diagnostic also refuses `--completeness`, because a"
         " diagnostic is not a verdict on a set.",
         "",
-        "`set_completeness` is about the record set, not about any one record, and it is SPDX 3's"        " vocabulary rather than mine: a set of records is complete, known to be incomplete, or not"
+        "`set_completeness` is about the record set, not about any one record, and it is SPDX 3's vocabulary rather than mine: a set of records is complete, known to be incomplete, or not"
         " asserted either way. This run takes the third. `--completeness complete` (or `incomplete`)"
-        " is refused unless `--basis` carries the reason, because nothing inside the file can show"
-        " that the records are the whole set -- someone chose them, and the receipt should say so."
-        " A claim that is accepted prints `basis_chars` and `basis_sha256` (the first 16 hex digits"
-        " of the basis sentence), so the sentence can be produced later and matched without the"
-        " receipt carrying a paragraph; a claim with no basis prints neither.",
+        " is refused unless `--basis` carries the reason and `--basis-file` points at the artefact"
+        " that reason describes, because nothing inside the file can show that the records are the"
+        " whole set -- someone chose them, and the receipt should say so. A sentence on its own is"
+        " not enough: forty characters take a second to type, and this is precisely the claim a"
+        " reader cannot check from inside the data, so it has to point at something openable and"
+        " hashable. A basis file under 200 bytes, a path that cannot be read, and the records file"
+        " offered as its own basis are all refused. A claim that is accepted prints `basis_chars`,"
+        " `basis_sha256` (16 hex digits of the basis sentence), `basis_file` and"
+        " `basis_file_sha256` (16 hex digits of the artefact), so the file can be produced later and"
+        " matched; a claim with no basis prints none of them.",
     ]
     en += [
         "",
@@ -570,10 +575,13 @@ def render(stages_doc, verdicts):
         "",
         "`set_completeness` 说的是**记录集**，不是某一条记录，词也不是我造的：SPDX 3 里一个集合要么完整、"
         "要么已知不完整、要么两种都不主张。本次取第三种。`--completeness complete`（或 `incomplete`）"
-        "必须同时给出 `--basis` 说明理由，否则直接拒跑——文件内部没有任何东西能证明这批记录就是全集，"
-        "是有人挑的，回执应当这么说。被接受的主张会印出 `basis_chars` 与 `basis_sha256`（依据句的"
-        "前 16 位十六进制指纹），这样日后能拿出那句话来对上，而不必让回执背着一段话；"
-        "没有依据的主张，这两项都不出现。",
+        "必须同时给出 `--basis` 说明理由、并给出 `--basis-file` 指向那份理由本身，否则直接拒跑——"
+        "文件内部没有任何东西能证明这批记录就是全集，是有人挑的，回执应当这么说。只给一句话是不够的："
+        "四十个字谁都能在一秒钟里打出来，而这恰好是读者最无法从数据内部核对的那条主张，所以它必须指向"
+        "一份能打开、能算哈希的实物（少于 200 字节的文件、读不出来的路径、以及拿记录文件本身当依据，"
+        "三种都当场拒绝）。被接受的主张会印出 `basis_chars`、`basis_sha256`（依据句的前 16 位指纹）、"
+        "`basis_file` 与 `basis_file_sha256`（实物文件的前 16 位指纹），这样日后能拿出那份文件来对上；"
+        "没有依据的主张，这四项都不出现。",
     ]
     zh += [
         "",
@@ -1217,6 +1225,39 @@ def main(argv):
         print("# a claim that the set is %s needs a basis of 40 characters or more saying what makes "
               "it so; the file cannot show it" % completeness, file=sys.stderr)
         return 2
+    # A sentence is not an artefact. Forty characters can be typed by anyone in a second, and a
+    # claim that the set is complete is the one claim here that no reader can check from inside the
+    # data -- so it has to point at something a reader can open and hash. Until this round the
+    # shortest path to `complete` was to type a sentence; the shortest path is now to produce a file.
+    basis_file = ""
+    basis_file_sha = ""
+    if "--basis-file" in argv:
+        try:
+            basis_file = argv[argv.index("--basis-file") + 1]
+        except IndexError:
+            print("# --basis-file needs a path", file=sys.stderr)
+            return 2
+    if completeness != "no-assertion" and not basis_file:
+        print("# a claim that the set is %s needs --basis-file: the reason has to be an artefact a "
+              "reader can open, not only a sentence they cannot" % completeness, file=sys.stderr)
+        return 2
+    if basis_file:
+        try:
+            with open(basis_file, "rb") as fh:
+                basis_bytes = fh.read()
+        except OSError as exc:
+            print("# the basis file could not be read: %s" % exc, file=sys.stderr)
+            return 2
+        if len(basis_bytes) < 200:
+            print("# a basis file of %d bytes cannot be the thing a claim about a whole set rests on"
+                  % len(basis_bytes), file=sys.stderr)
+            return 2
+        basis_file_sha = hashlib.sha256(basis_bytes).hexdigest()[:16]
+        if os.path.abspath(basis_file) == os.path.abspath(path):
+            print("# the records file cannot be its own basis: the claim would rest on the thing it "
+                  "is a claim about", file=sys.stderr)
+            return 2
+        basis_file = os.path.basename(basis_file)
 
     stages_doc = judge.load_stages(STAGES)
     # A completeness claim is about a particular set of records, and a receipt that names only the
@@ -1264,7 +1305,9 @@ def main(argv):
         # justified "complete" can be produced later and matched, and so two runs making the same
         # claim can be told apart from two runs making different ones.
         *((("basis_chars", len(basis.strip())),
-           ("basis_sha256", hashlib.sha256(basis.strip().encode("utf-8")).hexdigest()[:16]))
+           ("basis_sha256", hashlib.sha256(basis.strip().encode("utf-8")).hexdigest()[:16]),
+           ("basis_file", basis_file),
+           ("basis_file_sha256", basis_file_sha))
           if completeness != "no-assertion" else ()),        ("supplier", sum(1 for v in verdicts if v["kind"] == "supplier")),
         ("closures", sum(1 for v in verdicts if v["kind"] == "closure")),
         ("reports", sum(1 for v in verdicts if v["kind"] == "report")),
