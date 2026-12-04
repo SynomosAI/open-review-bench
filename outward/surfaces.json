@@ -75,13 +75,13 @@
   ]
  },
  "urls": {
-  "count": 67,
+  "count": 68,
   "by_domain": {
    "github.com": 20,
    "github-com.translate.goog": 13,
    "www.legislation.gov.uk": 5,
+   "raw.githubusercontent.com": 4,
    "datatracker.ietf.org": 3,
-   "raw.githubusercontent.com": 3,
    "doc.biscuitsec.org": 2,
    "docs.rs": 2,
    "openfga.dev": 2,
@@ -273,6 +273,9 @@
     "COMPETITORS.md"
    ],
    "https://raw.githubusercontent.com/in-toto/specification/master/in-toto-spec.md": [
+    "COMPETITORS.md"
+   ],
+   "https://raw.githubusercontent.com/spdx/spdx-3-model/develop/model/Core/Properties/completeness.md": [
     "COMPETITORS.md"
    ],
    "https://scorecard.dev/": [

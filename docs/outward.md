@@ -5,15 +5,15 @@ the pages they read, the URLs those pages point at, and the commands the front p
 to type. Neither the file nor this page is maintained by hand - `python outward_check.py`
 derives both from the repository, and `--check` fails when they differ.
 
-Today the declaration is **69 pages, 67 URLs, 65 commands**. Counts by domain:
+Today the declaration is **69 pages, 68 URLs, 65 commands**. Counts by domain:
 
 | domain | URLs |
 |---|---|
 | github.com | 20 |
 | github-com.translate.goog | 13 |
 | www.legislation.gov.uk | 5 |
+| raw.githubusercontent.com | 4 |
 | datatracker.ietf.org | 3 |
-| raw.githubusercontent.com | 3 |
 | doc.biscuitsec.org | 2 |
 | docs.rs | 2 |
 | openfga.dev | 2 |

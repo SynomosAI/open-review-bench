@@ -111,6 +111,17 @@ Each probe appends one line to `competitors/history.jsonl`: the date, how many r
   - what that quote does and does not support: It supports that a step can require several independent attestations; it does not show that this repository accepts more than one, since a receipt is signed by a single operator.
   - what it cannot be used to support, from the closed list: no_threshold
   - the phrase in that quote which speaks to the gap: "THRESHOLD must contain an integer value" - and the quote itself does mention that capability
+- **SPDX 3.0.1 model, the completeness of relationships** — Unsupported, read 2026-12-04 — <https://raw.githubusercontent.com/spdx/spdx-3-model/develop/model/Core/Properties/completeness.md> — we lack: a completeness assertion binding a verdict to the set of records it was made over: our judge binds a verdict to one record and never says whether the records it was shown are the whole set, so 'all four closure steps present' cannot be told apart from 'the four we were given' — found only after collapsing line breaks: quote
+  - what they specify: three states for a set of relationships - complete, known to be incomplete, or no assertion either way - so that a reader can tell an absence of records apart from an absence of claims about them
+  - in their words (run): "Completeness gives information about whether the provided relationships are complete, known to be incomplete or if no assertion is made either way."
+  - the page prints, immediately before it: "## Description"
+  - also on that page, and passed over: "Provides information about the completeness of relationships."
+  - what is wrong with it, from the closed list: no_consequence (assertion)
+  - why this one and not that one: The chosen paragraph says what the three states are and that saying nothing is one of them, which is the rule we lack; the summary only names the property it defines.
+  - what that quote does and does not support: It supports that the model has a way to say a relationship set is complete or known incomplete; it does not support that this repository has any field of the kind, since nothing here binds a verdict to the set it was made over.
+  - what it cannot be used to support, from the closed list: no_binding
+  - the phrase in that quote which speaks to the gap: "whether the provided relationships are complete" - and the quote itself does not mention that capability
+    the page names it 0 time(s), in 0 whole sentence(s) that open after a stop - measured, not argued (probe)
 
 ## Peers: other assurance instruments, the things that would grade us
 
