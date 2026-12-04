@@ -138,7 +138,15 @@ def match(text, gaps, subjects):
         en = (row.get("why_undecidable_en", "") + " " + row.get("our_equivalent_en", "")).lower()
         score = 0
         if re.search(r"(?<![a-z0-9_])" + re.escape(field.lower()) + r"(?![a-z0-9_])", low):
-            score += 3 if len(field) >= 8 else 1
+            # A field name is the most precise word a reader can use, so naming it scores full
+            # weight even when it is short. Two of the nineteen fields are five letters ("claim",
+            # "order") and were previously down-weighted to 1, so "the claim field is never
+            # checked" matched nothing at all. Short field names still need the word "field"
+            # (or 字段) beside them, because "in order to" must never reach GAP-12.
+            if len(field) >= 6 or re.search(r"field|字段", low):
+                score += 3
+            else:
+                score += 1
         for en_key, en_field in EN_ALIASES.items():
             if en_field == field and _phrase(en_key, low):
                 score += 2
@@ -297,9 +305,32 @@ def selftest():
             ("show me everything you hold on the invariant backbone", "`SUBJECT`", "try_subject_example"),
             ("our vendor sends us a PDF and we trust it", "`HUMAN`", "try_human_example")):
         checks[label] = (sentence in try_md) and (want in reply(sentence, gaps, subjects, "records/all.jsonl")[1])
+
+    # Improvement list item 3 (2026-12-04): two wordings of one gap must land on one card, and
+    # two different gaps in one sentence must stay two cards. Every sentence below is built from
+    # the card table itself, never typed by hand, so a field rename fails here rather than in a
+    # stranger's first minute. The two-gap sentence is the negative test: a matcher that merged
+    # near-duplicates by wording alone would print one card where two are due.
+    aliases_by_field = {}
+    for key, field in EN_ALIASES.items():
+        aliases_by_field.setdefault(field, []).append(key)
+    names_field, one_wording = {}, {}
+    for row in gaps:
+        cards_field = [r["card"] for r in match("the %s field is never checked" % row["field"],
+                                                gaps, subjects)[0]]
+        names_field[row["card"]] = row["card"] in cards_field
+        for alias in aliases_by_field.get(row["field"], [])[:1]:
+            cards_alias = [r["card"] for r in match("we never look at %s" % alias, gaps, subjects)[0]]
+            one_wording[row["card"]] = cards_alias == [row["card"]]
+    cross = [r["card"] for r in match("the entry order and the jurisdiction are never checked",
+                                      gaps, subjects)[0]]
+    checks["field_name_reaches_its_card"] = all(names_field.values()) and len(names_field) == len(gaps)
+    checks["near_duplicate_same_card"] = len(one_wording) >= 10 and all(one_wording.values())
+    checks["different_gaps_stay_different_cards"] = cross == ["GAP-12", "GAP-17"]
+    checks["cards_never_repeat_in_one_match"] = cross == list(dict.fromkeys(cross))
+
     print(json.dumps({"ok": all(checks.values()), "checks": checks}, ensure_ascii=False, indent=2))
     return 0 if all(checks.values()) else 1
-
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
