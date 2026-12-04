@@ -39,6 +39,8 @@ What the twenty-four rows add up to, recomputed from `competitors/rows.json`:
 | 6 | cannot be supported for no_verifier |
 | 1 | cannot be supported for no_weights |
 
+The 7 rows whose quotation does not mention the gap it is used for: macaroons (no_analysis), openfga (no_runtime), rfc9396 (no_parser), rfc9943 (no_verifier), scitt-ai-receipt (no_verifier), spdx-3-completeness (no_binding), vc-dm-2 (no_verifier).
+
 ## Upstream: the specifications this repository reviews
 
 - **draft-prakash-aip** — Partial, read 2026-12-05 — <https://datatracker.ietf.org/doc/draft-prakash-aip/> — we lack: an execution of their §3.4 wildcard semantics against a running implementation; we read the draft and re-implement its rules in our own files — found only after collapsing line breaks: quote, passed-over sentence

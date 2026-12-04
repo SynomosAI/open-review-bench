@@ -551,6 +551,10 @@ def problems(doc=None):
     except OSError:
         page_text = ""
     if page_text:
+        line = not_mentioning_line(doc)
+        if line not in page_text:
+            out.append("the English page does not name the rows whose quotation misses its gap, so "
+                       "the count above is not inspectable: %s" % line[:80])
         missing = [ln for ln in summary_lines(doc) if ln not in page_text]
         if missing:
             out.append("the summary block on the page disagrees with rows.json (%d line(s) missing, "
@@ -571,6 +575,9 @@ def problems(doc=None):
         out.append("the Chinese page carries no machine-checked quote table, so its quotes are "
                    "unaccounted for")
     else:
+        if not_mentioning_line_zh(doc) not in zh:
+            out.append("the Chinese page does not name the rows whose quotation misses its gap, so "
+                       "its count above is not inspectable")
         have = zh[zh.index(ZH_BEGIN):zh.index(ZH_END) + len(ZH_END)]
         if have != zh_block(doc):
             out.append("the Chinese page's quote table no longer matches rows.json, so the two "
@@ -1082,6 +1089,29 @@ def summary_lines(doc):
     return out
 
 
+def not_mentioning_line(doc):
+    """Which rows quote a sentence that never names the gap the sentence is used for.
+
+    A count alone lets a reader assume the seven are the obscure ones. Naming them costs one line and
+    makes the claim inspectable: each row can be opened and checked against its own quotation.
+    """
+    misses = sorted((r["id"], r.get("unsupported_aspect") or "?") for r in doc["rows"]
+                    if not quote_mentions_gap(r))
+    if not misses:
+        return "No row quotes a sentence that fails to mention the gap it is used for."
+    return ("The %d rows whose quotation does not mention the gap it is used for: %s."
+            % (len(misses), ", ".join("%s (%s)" % m for m in misses)))
+
+
+def not_mentioning_line_zh(doc):
+    misses = sorted((r["id"], r.get("unsupported_aspect") or "?") for r in doc["rows"]
+                    if not quote_mentions_gap(r))
+    if not misses:
+        return "\u6ca1\u6709\u4efb\u4f55\u4e00\u884c\u7684\u5f15\u6587\u63d0\u4e0d\u5230\u5b83\u88ab\u7528\u6765\u652f\u6491\u7684\u7f3a\u53e3\u3002"
+    return ("\u5f15\u6587\u63d0\u4e0d\u5230\u5b83\u6240\u652f\u6491\u7f3a\u53e3\u7684 %d \u884c\uff1a%s\u3002"
+            % (len(misses), "\u3001".join("%s\uff08%s\uff09" % m for m in misses)))
+
+
 def summary_lines_zh(doc):
     """The same counts in the Chinese page's words.
 
@@ -1311,6 +1341,8 @@ def zh_block(doc=None):
     out.append("")
     out.extend(summary_lines_zh(doc))
     out.append("")
+    out.append(not_mentioning_line_zh(doc))
+    out.append("")
     for r in doc["rows"]:
         d = r.get("quote_alternative_defect") or {}
         out.append("| %s | %s | %s | %d | …%s | “%s” | “%s” | %s%s | %s | %s | %s | “%s” | %s |" % (
@@ -1401,6 +1433,8 @@ def render(doc=None):
     out.append("What the twenty-four rows add up to, recomputed from `competitors/rows.json`:")
     out.append("")
     out.extend(summary_lines(doc))
+    out.append("")
+    out.append(not_mentioning_line(doc))
     out.append("")
     for layer in LAYERS:
         rows = [r for r in doc["rows"] if r["layer"] == layer]
@@ -1709,6 +1743,12 @@ def selftest():
         "aaaa", None, {"body_sha256": "bbbb", "body_route": "raw"}) == (False, False)
     zh_sum = summary_lines_zh(doc)
     en_sum = summary_lines(doc)
+    named = json.loads(json.dumps(doc))
+    named["rows"][0]["quote"] = "a sentence about nothing in particular that names no capability at all"
+    c["a_row_whose_quote_misses_its_gap_is_named"] = named["rows"][0]["id"] in (
+        not_mentioning_line(named) or "")
+    c["the_named_rows_match_the_count"] = (
+        str(sum(1 for r in doc["rows"] if not quote_mentions_gap(r))) in not_mentioning_line(doc))
     c["the_two_summaries_count_the_same_numbers"] = (
         [ln.split("|")[1].strip() for ln in zh_sum[2:]] ==
         [ln.split("|")[1].strip() for ln in en_sum[2:]])
