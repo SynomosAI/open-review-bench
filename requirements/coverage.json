@@ -1,7 +1,7 @@
 {
- "note": "Every script in the tree is either governed by a requirement row or declared out of scope here with a category and a sentence saying why. The ratio is the honest number: 17 of 79 scripts have a requirement behind them. Declaring the rest out of scope is not coverage; it is the absence of coverage made visible.",
- "checked_on": "2026-12-03",
- "scripts_counted": 79,
+ "note": "Every script in the tree is either governed by a requirement row or declared out of scope here with a category and a sentence saying why. The ratio is the honest number: 17 of 80 scripts have a requirement behind them. Declaring the rest out of scope is not coverage; it is the absence of coverage made visible.",
+ "checked_on": "2026-12-04",
+ "scripts_counted": 80,
  "governed_by_a_requirement": [
   "claims/evidence_levels.py",
   "competitors/check.py",
@@ -263,6 +263,12 @@
    "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
   },
   {
+   "path": "tools/parses.py",
+   "category": "gate",
+   "what": "Every Python file must compile, or say on its first line that it is a retired script kept as prose.",
+   "why_out_of_scope": "it gates the tree rather than asserting something about the system; the claim it supports -- that nothing here is a file which is byte-exact and still unrunnable -- belongs to the acceptance station, not to a requirement row"
+  },
+  {
    "path": "twin_check.py",
    "category": "gate",
    "what": "Every card must survive a lookalike.",
@@ -395,6 +401,6 @@
    "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
   }
  ],
- "panorama_style_count": 60,
+ "panorama_style_count": 61,
  "count_disclosure": "PANORAMA.md 报的是 panorama_style_count；本账多算 uc30/ 下的脚本，因为 panorama.py 按名字跳过 uc30。两个数不同是已知口径差，检查器要求差值正好等于被跳过的那几个。"
 }
