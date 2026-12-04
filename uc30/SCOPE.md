@@ -26,6 +26,13 @@ to any regulator.
   a device in use. A passing record says the paperwork is decidable, not that the device is safe.
 - **Real deployments.** No enterprise has run this against its own delivery records. Until one does
   and says so, the only evidence is our own runs on our own fixtures.
+- **Whether a named party exists.** A record names who performed a step, approved it, verified it.
+  This checker reads that a name is present; it cannot read whether the name is real, because a
+  personnel roster is an input from outside this repository and none was supplied. Thirty-four of
+  the forty silent cases in `--nested` are exactly this: a party name that is not empty and not
+  true. That is not a defect waiting to be fixed — it is declared here as out of scope, and the
+  diagnostic prints it under `declared=` with this section's marker `E6` rather than under `open=`.
+  Supplying a roster would move it; inventing one here would only move the fixture.
 
 ## What a verdict means
 

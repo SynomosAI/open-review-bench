@@ -121,6 +121,43 @@ def s_lifecycle_fields():
             bad.append("silence moved to a sub-field the page does not name: %s"
                        % ",".join(sorted(set(nplaces) - {"steps.by", "flow_down.supplier"})))
 
+        # Every unit of the discount must have a written source: `open=` for a hole that is still
+        # ours, `declared=` for one the scope statement excludes, `by_design=` for a pass that is
+        # the design. A silent case that falls into none of the three is exactly the thing this
+        # repository is trying not to ship.
+        nopen = ndeclared = nbydesign = 0
+        nclaims = []
+        for part in ntxt.split():
+            key, _, val = part.partition("=")
+            if key == "open" and val != "none":
+                nopen = sum(int(x.split("=", 1)[1]) for x in val.split(",") if "=" in x)
+            elif key == "declared" and val != "none":
+                for x in val.split(","):
+                    if "=" not in x:
+                        continue
+                    name, rest = x.split("=")
+                    count, _, marker = rest.partition("@")
+                    ndeclared += int(count)
+                    nclaims.append((name, marker))
+            elif key == "by_design" and val != "none":
+                nbydesign = sum(int(x.rsplit("=", 1)[1]) for x in val.split(",") if "=" in x)
+        if nopen:
+            bad.append("%d silent cases are still unaccounted for (open=%d)" % (nopen, nopen))
+        if ndeclared + nbydesign + nopen != nsilent:
+            bad.append("the declared/by-design/open split does not add up to the silent total")
+        scope = ""
+        with open(os.path.join(HERE, "uc30", "SCOPE.md"), encoding="utf-8") as fh:
+            scope = fh.read()
+        for name, marker in nclaims:
+            if not marker:
+                bad.append("the declared silence %r carries no scope marker" % name)
+            elif marker not in scope:
+                bad.append("the declared silence %r points at %s, which is not in SCOPE.md"
+                           % (name, marker))
+        if ("by", "E6") not in nclaims:
+            bad.append("the by-name silence is no longer declared against SCOPE.md E6; either the"
+                       " rule changed or the exclusion is stale")
+
     # The kind split: blanking one item's kind, done item by item, must never leave a record that
     # still passes while nothing else covers the requirement. That is the shape the old judge had.
     kd = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py"), "--kinds"])
@@ -143,22 +180,17 @@ def s_lifecycle_fields():
         if nkeys - known_nested:
             bad.append("the judge now also ignores sub-fields inside %s"
                        % ",".join(sorted(nkeys - known_nested)))
-        # 312 is not one number: six of them pass by design -- a tier-2 flow-down may name a party
-        # the set holds no record for -- and the rest are holes. The split has to stay the same
-        # split, or the published discount is no longer the published discount.
-        nopen = nby = 0
-        for part in ntxt.split():
-            if part.startswith("open="):
-                nopen = sum(int(x.split("=", 1)[1]) for x in part.split("=", 1)[1].split(",")
-                            if x and "=" in x)
-            elif part.startswith("by_design="):
-                nby = sum(int(x.split("=", 1)[1]) for x in part.split("=", 1)[1].split(",")
-                          if x and "=" in x)
+        # Forty is not one number: six pass by design -- a tier-2 flow-down may name a party the set
+        # holds no record for -- thirty-four are a name that cannot be checked without a roster and
+        # are declared out of scope, and none are our own open holes. The split has to stay the split,
+        # or the published discount stops being the published discount.
+        nby = nbydesign
         if nby != 6:
             bad.append("the by-design share of silent nested passes moved off 6 (now %d); either a"
                        " fixture changed or a rule started reading flow-down names" % nby)
-        if nopen + nby != nsilent:
-            bad.append("the nested split does not add up to the total")
+        if nopen:
+            bad.append("%d silent nested cases are in neither the declared nor the by-design set"
+                       % nopen)
     moved = stayed = filled = undet = 0
     for part in rtxt.split():
         if part.startswith("undetermined="):
