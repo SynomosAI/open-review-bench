@@ -79,7 +79,7 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "81258fdd9e29d3901f3c40b72db27d0a85fda8c093f077517e25ce6d8fd56d2a",
+      "sha256": "81cdc0d56c8a1f73e6f802fd45397e33723f2e1228f3b78bf09343680c0f7fc9",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-04",
@@ -209,6 +209,10 @@
         {
           "on": "2026-12-04",
           "why": "each row's page line now names which of the three things it quotes - the quote, the passed-over sentence, the anchor - is on the page only after line breaks are collapsed; sixteen rows name the quote, twelve also name the passed-over sentence"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "the page now states that each probe appends a line to history.jsonl and that the checker refuses a table whose readings disagree with the last line"
         }
       ]
     },
@@ -448,7 +452,7 @@
       "task": "the four-layer table",
       "outcome": "O5",
       "deliverable": "competitors/check.py",
-      "sha256": "192c3cc621d060ff7490c875889bcf54bfb3c3cedcafe9fd8370472a610240fe",
+      "sha256": "3f0ab4b1a60d35af2ccf157b24835732948ce7a6d3ef30943a9347ea8bb1cabb",
       "command": "python competitors/check.py --selftest",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-04",
@@ -558,6 +562,10 @@
         {
           "on": "2026-12-04",
           "why": "the byte-level verbatim test now covers the passed-over sentence and the anchor as well as the quote, and the checker refuses a row whose page line names fewer of them than the probe flagged; two selftest cases added"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "probe appends a per-run record to competitors/history.jsonl with the rows read, what moved, and a digest of the readings; the checker refuses a rows.json that disagrees with the last line; two selftest cases added"
         }
       ]
     },
