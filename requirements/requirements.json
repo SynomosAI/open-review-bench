@@ -79,7 +79,7 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "4c0142569582c49aeed9ec3271dbb310bd8716cb7830c36d8b06bee824dadcda",
+      "sha256": "81258fdd9e29d3901f3c40b72db27d0a85fda8c093f077517e25ce6d8fd56d2a",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-04",
@@ -205,6 +205,10 @@
         {
           "on": "2026-12-04",
           "why": "each row's page line now says when its quote is on the page only after collapsing line breaks, and when the reading was taken through another host than the one cited; sixteen of twenty-three rows carry the first notice"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "each row's page line now names which of the three things it quotes - the quote, the passed-over sentence, the anchor - is on the page only after line breaks are collapsed; sixteen rows name the quote, twelve also name the passed-over sentence"
         }
       ]
     },
@@ -444,7 +448,7 @@
       "task": "the four-layer table",
       "outcome": "O5",
       "deliverable": "competitors/check.py",
-      "sha256": "38567c8265560dd90de2230a90fe6153de11772a8a7c01eba262a9d0e2f593aa",
+      "sha256": "192c3cc621d060ff7490c875889bcf54bfb3c3cedcafe9fd8370472a610240fe",
       "command": "python competitors/check.py --selftest",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-04",
@@ -550,6 +554,10 @@
         {
           "on": "2026-12-04",
           "why": "check.py keeps the server's bytes beside the reader's text, so a quote that needed its line breaks collapsed is marked rather than silently matched; a mirror route is declared per row and the host it measured through must appear on the page; three selftest cases cover it"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "the byte-level verbatim test now covers the passed-over sentence and the anchor as well as the quote, and the checker refuses a row whose page line names fewer of them than the probe flagged; two selftest cases added"
         }
       ]
     },
