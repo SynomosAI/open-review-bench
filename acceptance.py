@@ -145,6 +145,19 @@ def s_lifecycle_fields():
              ("shape=malformed", "an id with spaces around it was judged instead of refused")),
             ("a kind that is a list", lambda rs: rs.append(dict(first, kind=["supplier"])),
              ("shape=malformed", "a kind that is a list was judged as a stage instead of refused")),
+            # Five shapes the judge used to accept without a word: an unknown
+            # field name, a list where a sentence belongs, a boolean where a list
+            # belongs, and two expectations that could not disagree with anything.
+            ("a field the judge does not know", lambda rs: rs.append(dict(first, intended_usee="x")),
+             ("shape=malformed", "a record carrying an unknown field name was judged instead of refused")),
+            ("a sentence field given an empty list", lambda rs: rs.append(dict(first, owner=[])),
+             ("shape=malformed", "owner=[] passed as if it were a name")),
+            ("an evidence list given a boolean", lambda rs: rs.append(dict(first, evidence=True)),
+             ("shape=malformed", "evidence=True crashed the judge instead of being refused")),
+            ("an expectation with no verdict", lambda rs: rs.append(dict(first, expect={"code": None})),
+             ("shape=malformed", "a fixture with no stated expectation was counted as agreeing")),
+            ("an expectation naming a code that does not exist", lambda rs: rs.append(dict(first, expect={"verdict": "fail", "code": "Z99"})),
+             ("shape=malformed", "a fixture expecting an unknown code was counted as disagreeing")),
         ]
         for label, mutate, (needle, complaint) in cases:
             rc, text = bad_set(mutate)

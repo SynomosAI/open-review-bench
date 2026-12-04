@@ -270,6 +270,76 @@ class MalformedRecord(Exception):
 
 KINDS = ("stage", "supplier", "closure", "report")
 
+# What each field is allowed to be. The judge used to read only the fields it
+# knew and ignore the rest, which meant a field with a typo in its name, or a
+# field whose value was [] where a sentence belonged, moved nothing and said
+# nothing. Two readings of the same file -- one with `owner: "a"`, one with
+# `owner: []` -- both passed; so did a record carrying `intended_usee`. The
+# answer is a schema: an unknown key, or a value of the wrong kind, is a record
+# that cannot be judged, not a record that passes.
+#
+# None is allowed only where a fixture legitimately carries it (an absent audit
+# and an absent tier); `bool` is kept apart from `int` because Python would
+# otherwise accept True where a tier number belongs.
+SHAPES = {
+    "id": (str,),
+    "kind": (str,),
+    "stage": (str,),
+    "device": (str,),
+    "device_class": (str,),
+    "intended_use": (str,),
+    "owner": (str,),
+    "approver": (str,),
+    "obligation": (str,),
+    "rule_version": (str,),
+    "description": (str,),
+    "seriousness": (str,),
+    "status": (str,),
+    "supplier": (str,),
+    "closure_ref": (str,),
+    "capa_ref": (str,),
+    "vigilance_ref": (str,),
+    "aware_at": (str,),
+    "closed_at": (str,),
+    "report_at": (str,),
+    "tier": (int, type(None)),
+    "critical_component": (bool,),
+    "outsource_process": (bool, str),
+    "evidence": (list,),
+    "chain": (list,),
+    "flow_down": (list,),
+    "qualification": (list,),
+    "audit": (dict, type(None)),
+    "change_notice": (dict,),
+    "process_record": (dict,),
+    "steps": (dict,),
+    "verification": (dict,),
+    "expect": (dict,),
+}
+NESTED_SCALARS = (str, int, float, bool, type(None))
+
+
+def _nested_problems(path, value, depth=0):
+    """Values inside a dict or list must be scalars, or containers of them."""
+    if isinstance(value, dict):
+        for k, v in value.items():
+            if not isinstance(k, str):
+                return ["%s has a non-string key %r" % (path, k)]
+            bad = _nested_problems("%s.%s" % (path, k), v, depth + 1)
+            if bad:
+                return bad
+        return []
+    if isinstance(value, list):
+        for n, v in enumerate(value):
+            bad = _nested_problems("%s[%d]" % (path, n), v, depth + 1)
+            if bad:
+                return bad
+        return []
+    if isinstance(value, NESTED_SCALARS):
+        return []
+    return ["%s is a %s, which is not a value a record can hold"
+            % (path, type(value).__name__)]
+
 
 def _shape_problems(records):
     problems = []
@@ -285,6 +355,40 @@ def _shape_problems(records):
         kind = r.get("kind")
         if kind is not None and (not isinstance(kind, str) or kind not in KINDS):
             problems.append("#%d kind %r is not one of %s" % (i, kind, ", ".join(KINDS)))
+        for key, value in r.items():
+            if key not in SHAPES:
+                problems.append("#%d carries %r, which is not a field the judge reads; "
+                                "a name the judge does not know is a fact it cannot hold"
+                                % (i, key))
+                continue
+            allowed = SHAPES[key]
+            # bool is a subclass of int; the reverse test keeps True out of a tier
+            if isinstance(value, bool) and bool not in allowed:
+                problems.append("#%d %s is a boolean, not %s" % (i, key, " or ".join(t.__name__ for t in allowed)))
+                continue
+            if not isinstance(value, allowed):
+                problems.append("#%d %s is a %s, not %s"
+                                % (i, key, type(value).__name__, " or ".join(t.__name__ for t in allowed)))
+                continue
+            if isinstance(value, (dict, list)):
+                for bad in _nested_problems("%s %s" % (rid or "#%d" % i, key), value):
+                    problems.append(bad)
+        # A fixture whose expectation is empty cannot disagree with anything: it
+        # would be counted as agreeing no matter what the judge said. `expect` is
+        # the only field whose absence of content is a claim about the test itself.
+        exp = r.get("expect")
+        if isinstance(exp, dict):
+            v = exp.get("verdict")
+            if v not in ("pass", "fail", "cannot-determine"):
+                problems.append("#%d expect.verdict %r is not one of pass, fail, cannot-determine"
+                                % (i, v))
+            if "code" not in exp:
+                problems.append("#%d expect has no code key; a pass states null, not nothing" % i)
+            code = exp.get("code")
+            if v != "pass" and code is None:
+                problems.append("#%d expect.verdict is %r but no code is named" % (i, v))
+            if code is not None and code not in CODES:
+                problems.append("#%d expect.code %r is not one of the %d codes" % (i, code, len(CODES)))
     return problems
 
 

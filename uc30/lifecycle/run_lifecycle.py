@@ -540,6 +540,31 @@ def metamorphic():
     return 0 if not violated else 1
 
 
+def _blank_of(val):
+    """The empty value of the same type, or SKIP when there is no such thing.
+
+    Since the judge now says what kind each field is, blanking has to keep the
+    kind: emptying a list yields [], emptying a dict yields {}, and a tier number
+    yields None (which is how a fixture records an absent one). A boolean has no
+    empty state, and a value that is already blank has nothing to blank, so both
+    are skipped rather than forced into a string that would now be malformed.
+    """
+    if isinstance(val, bool):
+        return SKIP
+    if isinstance(val, str):
+        return ""
+    if isinstance(val, list):
+        return []
+    if isinstance(val, dict):
+        return {}
+    if isinstance(val, int):
+        return None
+    return SKIP
+
+
+SKIP = object()
+
+
 def mutation():
     """Blank one field at a time and see whether the verdict moves.
 
@@ -557,10 +582,13 @@ def mutation():
         for k in list(r.keys()):
             if k in ("id", "kind", "expect"):
                 continue
+            blank = _blank_of(r[k])
+            if blank is SKIP:
+                continue
             blanks += 1
             carried[k] = carried.get(k, 0) + 1
             m = dict(r)
-            m[k] = ""
+            m[k] = blank
             others = [x for x in records if x["id"] != r["id"]]
             v = judge.judge_all({"records": [m] + others}, stages_doc)
             got = (v[0]["verdict"], v[0]["code"]) if v else (None, None)
@@ -591,8 +619,16 @@ def reverse():
         for k, val in list(m.items()):
             if k in ("id", "kind", "expect"):
                 continue
-            if val == "" or val is None:
-                m[k] = "PLACEHOLDER"
+            if val == "" or val == [] or val == {} or val is None:
+                # fill with a placeholder of the same kind, so the schema still holds
+                if isinstance(val, list):
+                    m[k] = [{"kind": "filler", "ref": "doc/filler"}]
+                elif isinstance(val, dict):
+                    m[k] = {"ref": "doc/filler"}
+                elif val is None:
+                    continue  # a missing tier is not something a placeholder can supply
+                else:
+                    m[k] = "PLACEHOLDER"
                 filled += 1
         others = [x for x in records if x["id"] != r["id"]]
         v = judge.judge_all({"records": [m] + others}, stages_doc)
