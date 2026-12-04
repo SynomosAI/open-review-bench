@@ -29,6 +29,19 @@ jobs:
           fi
       - name: install the one dependency
         run: python3 -m pip install --quiet -r requirements.txt
+
+      # This pair runs before anything else can write into the tree. A previous
+      # placement put it after the generators, so it always saw four artifacts
+      # this run had just rewritten (finance_report.json/.md, mutation_score.json,
+      # uc30_receipt.json) and could not pass on any commit. The question it asks
+      # is "were these bytes edited after the last freeze", and that is a question
+      # about the checkout, not about what this run later writes into it.
+      - name: the tree we tested must be the tree we published (behaviour only)
+        run: python3 publish_parity.py --selftest
+
+      - name: the bytes we recorded must be the bytes in this checkout
+        run: python3 publish_parity.py --check
+
       - name: seats, seven checks
         run: python3 seat_voice.py --selftest
       - name: gap cards, seven checks
@@ -198,12 +211,6 @@ jobs:
 
       - name: the Chinese coverage table must be current
         run: python3 zh_cover.py --check
-
-      - name: the tree we tested must be the tree we published (behaviour only)
-        run: python3 publish_parity.py --selftest
-
-      - name: the bytes we recorded must be the bytes in this checkout
-        run: python3 publish_parity.py --check
 
       - name: argument subsumption is decided on their fields, not ours
         run: |
