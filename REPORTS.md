@@ -31,3 +31,27 @@ Clone this repo, run python probe.py --selftest, then open one issue with a clai
 - Verdicts so far: PASS within scope 3, INCONCLUSIVE 1 (later closed by a negative control), scoped prototype claim 1.
 - Finding categories seen: environment assumptions (git HEAD, missing runtime package), process-tree timeout handling, scope stated wider than evidence.
 - Trend: every INCONCLUSIVE so far closed once a negative control arrived; outside records moved from review requests to self-filed run reports within two days.
+
+## Charts
+
+```mermaid
+pie title Verdicts so far
+  "PASS within scope" : 3
+  "INCONCLUSIVE, later closed" : 1
+  "Scoped prototype claim" : 1
+```
+
+```mermaid
+xychart-beta
+  title "Records by week"
+  x-axis [Nov W4, Dec W1]
+  y-axis "Records" 0 --> 10
+  bar [3, 9]
+```
+
+```mermaid
+pie title Finding categories
+  "Environment assumptions" : 2
+  "Process handling" : 1
+  "Scope wider than evidence" : 1
+```
