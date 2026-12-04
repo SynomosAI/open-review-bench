@@ -137,24 +137,24 @@
 
 | 工作 | 层 | 引文类型 | 字数 | 引文前面印着什么 | 原话（英文） | 同时放弃的另一句 | 放弃它的理由（机器可查的缺陷码） | 为什么选这句不选那句 | 不能用它来支持什么（缺口码） | 引文是否真的提到该能力 | 引文里指向该缺口的短语 | 这句话支持哪半句、不支持哪半句 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-已记录 22 行，其中 3 行按现行字段表比较，19 行写在该规则之前。
+已记录 25 行，其中 6 行按现行字段表比较，19 行写在该规则之前。
 
 下面的数量从 `competitors/rows.json` 重算，页面逐行与数据对账：
 
 | 数量 | 统计的是什么 |
 |---|---|
-| 25 | 表内作品 |
+| 26 | 表内作品 |
 | 11 | 上游层 |
 | 8 | 同伴层 |
-| 4 | 下游层 |
+| 5 | 下游层 |
 | 2 | 周边层 |
-| 18 | 引文本身提到了它被用来支撑的缺口 |
+| 19 | 引文本身提到了它被用来支撑的缺口 |
 | 7 | 引文没有提到 |
-| 19 | 只能在折叠换行后才对得上原文 |
+| 20 | 只能在折叠换行后才对得上原文 |
 | 0 | 走了与所引 url 不同的路线 |
 | 1 | 不能用来支持：no_analysis |
 | 2 | 不能用来支持：no_binding |
-| 1 | 不能用来支持：no_deployment |
+| 2 | 不能用来支持：no_deployment |
 | 2 | 不能用来支持：no_execution |
 | 2 | 不能用来支持：no_implementation |
 | 1 | 不能用来支持：no_mapping |
@@ -201,4 +201,5 @@
 | verievals (Verifiable Evals) | peer | 整句 | 91 | …regate metrics. | “That record is signed and its content hash is appended to an append-only **Merkle ledger**.” | “The ledger's single root hash commits to every result it contains, and a compact inclusion proof lets anyone confirm a specific record is committed under a published root.” | missing_anchor | The chosen sentence is the one that names the append-only Merkle ledger itself, which is the structure we do not have; the passed-over sentence explains what that ledger buys a reader, and explaining the benefit is not the same as naming the artifact. | no_transparency_log | 提到 | “append-only **Merkle ledger**” | It supports that each run's record is signed and its hash appended to an append-only Merkle ledger; it does not support that the ledger is published, that a root is anchored anywhere, or that any record of theirs was verified by someone other than its author. |
 | SPDX 3.0.1 model, the completeness of relationships | upstream | 片段 | 147 | …## Description | “Completeness gives information about whether the provided relationships are complete, known to be incomplete or if no assertion is made either way.” | “Provides information about the completeness of relationships.” | no_consequence（assertion） | The chosen paragraph says what the three states are and that saying nothing is one of them, which is the rule we lack; the summary only names the property it defines. | no_binding | 没有提到 | “whether the provided relationships are complete” | It supports that the model has a way to say a relationship set is complete or known incomplete; it does not support that this repository has any field of the kind, since nothing here binds a verdict to the set it was made over. |
 | The Update Framework (TUF) specification | upstream | 整句 | 212 | …fied by itself. | “For example, if there is a 1.root.json that has threshold 2 and a 2.root.json that has threshold 3, 2.root.json MUST be signed by at least 2 keys defined in 1.root.json and at least 3 keys defined in 2.root.json.” | “If a threshold of root keys is compromised, the Root keys should be updated out-of-band, however, the threshold should be chosen so that this is extremely unlikely.” | different_subject（compromised） | The passed-over sentence is about what a repository does once keys are compromised; the chosen sentence states the rule a client applies to a file before trusting it. | no_threshold | 提到 | “has threshold 2” | supports that a metadata file is trusted only after a stated number of listed keys sign it, and that the number can change between versions; it says nothing about how many independent operators stand behind any verdict in this repository |
+| Sigstore policy-controller | downstream | 整句 | 182 | …to be deployed. | “Note that we use Duck typing here, so when we say PodSpec, we enforce these against higher level resources that result in pods, for example, Deployment, StatefulSet, etc. by default.” | “The ClusterImagePolicy supports a new field that defines which type of core resources a policy will enforce against the defined authorities for a given glob pattern.” | different_subject（ClusterImagePolicy） | The passed-over sentence catalogues a field on the policy object; the chosen sentence says where enforcement lands once a workload is deployed, which is the part of their story no record here stands up. | no_deployment | 提到 | “Deployment, StatefulSet” | supports that enforcement is aimed at the resources that produce pods, not only at the pod, which is a statement about where a deployed admission controller acts; it does not show any admission decision, because there is no webhook here to make one |
 <!-- quotes:end -->

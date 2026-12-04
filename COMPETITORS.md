@@ -6,28 +6,28 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
 
 `verified_by` is `us` on every row. No author of these works has read this table, so nothing here is a statement from them about us.
 
-A page can be rewritten around the sentence we quote from it: the words we cite still sit there, and nothing in a readings-based comparison moves. So each fetch also records a fingerprint of the body, and a row whose bytes changed is marked **their page changed since the last reading, and the quotation still stands** even when the quotation still stands. A fingerprint counts only between readings taken the same way: the raw file and the api envelope wrapped around it are one page read twice, and comparing them would report a change in our reader rather than on their page, so a row whose route changed is not compared and says so. A whole-page fingerprint cannot say which part moved, so the words immediately around each quotation are fingerprinted too: a quotation that still stands in a rewritten paragraph is a different claim about the same words, and is marked **the words around our quotation were rewritten since the last reading**. A generated page differs from itself between two reads, so a change to one is not evidence that the other work edited anything: every row whose bytes moved is fetched again 2 seconds later, and is marked either **two reads seconds apart already differ, so its bytes change on their own and a byte difference is not evidence of an edit** or that the change persists. That interval is stated because two reads prove little without it: 2 seconds rules out a build counter, not a page that redraws every minute. This reading found 0 of 25 pages changed since the previous one, of which 0 still contain our quotation, 0 quotations whose surroundings were rewritten, and 0 pages that change on their own.
+A page can be rewritten around the sentence we quote from it: the words we cite still sit there, and nothing in a readings-based comparison moves. So each fetch also records a fingerprint of the body, and a row whose bytes changed is marked **their page changed since the last reading, and the quotation still stands** even when the quotation still stands. A fingerprint counts only between readings taken the same way: the raw file and the api envelope wrapped around it are one page read twice, and comparing them would report a change in our reader rather than on their page, so a row whose route changed is not compared and says so. A whole-page fingerprint cannot say which part moved, so the words immediately around each quotation are fingerprinted too: a quotation that still stands in a rewritten paragraph is a different claim about the same words, and is marked **the words around our quotation were rewritten since the last reading**. A generated page differs from itself between two reads, so a change to one is not evidence that the other work edited anything: every row whose bytes moved is fetched again 2 seconds later, and is marked either **two reads seconds apart already differ, so its bytes change on their own and a byte difference is not evidence of an edit** or that the change persists. That interval is stated because two reads prove little without it: 2 seconds rules out a build counter, not a page that redraws every minute. This reading found 0 of 26 pages changed since the previous one, of which 0 still contain our quotation, 0 quotations whose surroundings were rewritten, and 0 pages that change on their own.
 
 Each probe appends one line to `competitors/history.jsonl`: the date, how many rows were read, which of them moved since the line before, and a digest of the readings. Each line also names the hash of the line before it, so a line edited or removed in the middle breaks every link after it. The checker refuses this page if its readings disagree with the last line, so a row cannot move back to an older reading without a probe recording it. A chain alone says nothing about its end, so the checker also compares the file with the previous commit: a working copy that is not an extension of it is refused, and lines cut off the end cannot pass as a shorter history. The digest and the list of rows that moved are computed over the same fields, so a digest that changes must name at least one row that moved; the checker refuses a line where the two disagree. Lines written before that rule digested a wider field list than they compared; they are left exactly as published, and the rule holds between lines that declare it. When the readings list itself gains a column, the line says the two are not comparable and names no row: comparing a narrower list with a wider one would report the whole table as moved, which is the table inventing a change out of its own bookkeeping.
 
-Of the 22 lines recorded so far, 3 declare that field list and 19 were written before it.
+Of the 25 lines recorded so far, 6 declare that field list and 19 were written before it.
 
 What the twenty-four rows add up to, recomputed from `competitors/rows.json`:
 
 | count | what is counted |
 |---|---|
-| 25 | works in the table |
+| 26 | works in the table |
 | 11 | in the upstream layer |
 | 8 | in the peer layer |
-| 4 | in the downstream layer |
+| 5 | in the downstream layer |
 | 2 | in the adjacent layer |
-| 18 | whose quotation mentions the gap it is used for |
+| 19 | whose quotation mentions the gap it is used for |
 | 7 | whose quotation does not |
-| 19 | measured only after collapsing line breaks (quote or passed-over sentence) |
+| 20 | measured only after collapsing line breaks (quote or passed-over sentence) |
 | 0 | read through a route other than the url cited |
 | 1 | cannot be supported for no_analysis |
 | 2 | cannot be supported for no_binding |
-| 1 | cannot be supported for no_deployment |
+| 2 | cannot be supported for no_deployment |
 | 2 | cannot be supported for no_execution |
 | 2 | cannot be supported for no_implementation |
 | 1 | cannot be supported for no_mapping |
@@ -305,6 +305,16 @@ The 7 rows whose quotation does not mention the gap it is used for: macaroons (n
   - what that quote does and does not support: It supports that Rekor's purpose is a shared, tamper-resistant record; it does not show that this repository's tree head sits in any log a third party can query.
   - what it cannot be used to support, from the closed list: no_transparency_log
   - the phrase in that quote which speaks to the gap: "tamper-resistant ledger" - and the quote itself does mention that capability
+- **Sigstore policy-controller** — Unsupported, read 2026-12-05 — <https://docs.sigstore.dev/policy-controller/overview/> — we lack: a deployment: nothing here runs as a server or a webhook in anyone's cluster, so no decision of ours has ever blocked or admitted a workload — found only after collapsing line breaks: quote, passed-over sentence
+  - what they specify: an admission webhook that refuses images at deploy time: a policy matches an image pattern, and the cluster rejects a workload whose image falls outside it
+  - in their words (sentence): "Note that we use Duck typing here, so when we say PodSpec, we enforce these against higher level resources that result in pods, for example, Deployment, StatefulSet, etc. by default."
+  - the page prints, immediately before it: "to be deployed."
+  - also on that page, and passed over: "The ClusterImagePolicy supports a new field that defines which type of core resources a policy will enforce against the defined authorities for a given glob pattern."
+  - what is wrong with it, from the closed list: different_subject (ClusterImagePolicy)
+  - why this one and not that one: The passed-over sentence catalogues a field on the policy object; the chosen sentence says where enforcement lands once a workload is deployed, which is the part of their story no record here stands up.
+  - what that quote does and does not support: supports that enforcement is aimed at the resources that produce pods, not only at the pod, which is a statement about where a deployed admission controller acts; it does not show any admission decision, because there is no webhook here to make one
+  - what it cannot be used to support, from the closed list: no_deployment
+  - the phrase in that quote which speaks to the gap: "Deployment, StatefulSet" - and the quote itself does mention that capability
 
 ## Adjacent: research lineage, where the ideas came from
 

@@ -527,9 +527,15 @@ def problems(doc=None):
         elif (last.get("reading_keys") == READING_KEYS_VERSION
               and hist[-2].get("reading_keys") == READING_KEYS_VERSION
               and last.get("digest") != hist[-2].get("digest")
-              and not (last.get("moved_since_previous") or ())):
+              and not (last.get("moved_since_previous") or ())
+              and not (last.get("rows_added") or last.get("rows_removed"))):
             out.append("the last history line records a different digest from the line before it and "
                        "names no row that moved, so the two counts disagree")
+        elif sorted(last.get("rows_added") or ()) != sorted(
+                set(r["id"] for r in rows)
+                - set(d[0] for d in (hist[-2].get("readings") or []))):
+            out.append("the last history line names rows as added that do not match the rows this "
+                       "table has")
         elif sorted(last.get("bodies_moved") or ()) != sorted(
                 r["id"] for r in rows if r.get("body_moved")):
             out.append("the last probe recorded %d changed pages and this table marks %d"
@@ -1318,6 +1324,8 @@ def record(doc):
                 now = reading_tuple(r)[1:]
                 if was and was[1:] != now:
                     moved.append(r["id"])
+    prev_ids = set(d[0] for d in (prev or {}).get("readings", []))
+    now_ids = set(r["id"] for r in rows)
     line = {
         "at": time.strftime("%Y-%m-%dT%H:%M:%S%z", time.localtime()),
         "date": time.strftime("%Y-%m-%d", time.localtime()),
@@ -1331,6 +1339,8 @@ def record(doc):
         "wrapped": {name: sum(1 for r in rows if r.get(k)) for k, name in WRAP_PARTS},
         "unmeasured": [r["id"] for r in rows if r.get("unmeasured_reason")],
         "moved_since_previous": moved,
+        "rows_added": sorted(now_ids - prev_ids) if prev else [],
+        "rows_removed": sorted(prev_ids - now_ids) if prev else [],
         "readings_schema": schema,
         "reading_keys": READING_KEYS_VERSION,
         "bodies_moved": sorted(r["id"] for r in rows if r.get("body_moved")),
@@ -1822,6 +1832,12 @@ def selftest():
     target["quote"] = "a sentence that has been replaced entirely"
     c["a_changed_quote_changes_what_the_block_shows"] = (
         any("a sentence that has been replaced entirely" in ln for ln in not_mentioning_block(edited)))
+    lines = [json.loads(x) for x in open(HISTORY, encoding="utf-8").read().splitlines() if x.strip()]
+    last, before = lines[-1], lines[-2]
+    c["the_last_line_names_the_growth_it_saw"] = (
+        "rows_added" in last and sorted(last.get("rows_added") or ()) == sorted(
+            set(r["id"] for r in doc["rows"])
+            - set(d[0] for d in (before.get("readings") or []))))
     c["the_two_summaries_count_the_same_numbers"] = (
         [ln.split("|")[1].strip() for ln in zh_sum[2:]] ==
         [ln.split("|")[1].strip() for ln in en_sum[2:]])
