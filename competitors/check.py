@@ -433,6 +433,13 @@ def problems(doc=None):
                            "page line does not say which (%s)"
                            % (who, ", ".join(wrap_parts(r)) if wrap_parts(r) else "a quotation",
                               "missing: " + ", ".join(missing) if missing else "no notice"))
+        if r.get("body_moved") and hit:
+            if BODY_NOTICE not in hit[0]:
+                out.append("%s: its page changed since the last reading and the page line does not "
+                           "say so, so a rewritten page reads as an unchanged one" % who)
+        if r.get("body_sha256") and not re.match(r"^[0-9a-f]{16}$", str(r.get("body_sha256"))):
+            out.append("%s: its body fingerprint is not 16 hex digits, so two readings cannot be "
+                       "compared" % who)
         if q and r.get("quote_found") is True and not r.get("quote_verbatim") and not r.get(
                 "quote_spans_wrap"):
             out.append("%s: its quote is neither verbatim on the page nor recorded as needing a wrap "
@@ -476,6 +483,11 @@ def problems(doc=None):
             out.append("this table's readings disagree with the last recorded probe (%s), so a row "
                        "moved without a probe or a probe was never recorded"
                        % last.get("digest"))
+        elif sorted(last.get("bodies_moved") or ()) != sorted(
+                r["id"] for r in rows if r.get("body_moved")):
+            out.append("the last probe recorded %d changed pages and this table marks %d"
+                       % (len(last.get("bodies_moved") or ()),
+                          sum(1 for r in rows if r.get("body_moved"))))
     text = json.dumps(doc, ensure_ascii=False).lower()
     for b in BANNED:
         if b.lower() in text:
@@ -645,6 +657,11 @@ def read_page(r, body, raw):
                                          not r["quote_alternative_verbatim"])
     r["quote_alternative_word_bounded"] = (bool(alt) and aat >= 0 and
                                            _bounded(body, aat, aend - aat))
+    # What we quote is one sentence, and a page can be rewritten around it. Without a fingerprint
+    # of the body, a page that changed but kept our sentence reads as "unchanged" -- the table would
+    # be measuring itself and calling it the other work.
+    r["body_sha256"] = hashlib.sha256(body.encode("utf-8", "replace")).hexdigest()[:16]
+    r["body_chars"] = len(body)
     words = ASPECTS.get(str(r.get("unsupported_aspect") or ""), ())
     r["gap_word_count"] = sum(len(re.findall(w, body, re.I)) for w in words)
     r["gap_quotable_count"] = count_quotable(body, words)
@@ -710,6 +727,7 @@ def probe():
             r["measured_via"] = used
             before = {k: r.get(k) for k in ("anchor_found", "quote_found",
                                             "quote_alternative_found")}
+            was_body = r.get("body_sha256")
             read_page(r, body, raw)
             # A phrase that was on the page yesterday and is not there now is a claim that the page
             # changed. It is also what a half-delivered body looks like: on 2026-12-05 one api fetch
@@ -746,10 +764,12 @@ def probe():
             # the reading date is the date this measurement happened, not the date the row was written
             r["read_date"] = time.strftime("%Y-%m-%d", time.localtime())
             r["measured_at"] = time.strftime("%Y-%m-%dT%H:%M:%S%z", time.localtime())
+            r["body_moved"] = bool(was_body) and r["body_sha256"] != was_body
             r["unmeasured_reason"] = None
             r["last_good"] = None
         print("%-12s %-5s anchor=%-5s %s" % (r["id"], r["status"], r.get("anchor_found"), r["url"]))
     doc["read_on"] = max(r["read_date"] for r in doc["rows"])
+    doc["bodies_moved"] = sorted(r["id"] for r in doc["rows"] if r.get("body_moved"))
     with open(ROWS, "w", encoding="utf-8") as f:
         json.dump(doc, f, indent=1, ensure_ascii=False)
         f.write("\n")
@@ -824,6 +844,7 @@ def record(doc):
         "wrapped": {name: sum(1 for r in rows if r.get(k)) for k, name in WRAP_PARTS},
         "unmeasured": [r["id"] for r in rows if r.get("unmeasured_reason")],
         "moved_since_previous": moved,
+        "bodies_moved": sorted(r["id"] for r in rows if r.get("body_moved")),
         "prev": line_hash(prev) if prev else None,
         "readings": [[r["id"], r.get("reachable"), r.get("quote_found"), r.get("quote_verbatim"),
                       r.get("quote_alternative_found"), r.get("quote_alternative_verbatim"),
@@ -831,8 +852,8 @@ def record(doc):
     }
     with open(HISTORY, "a", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(line, ensure_ascii=False, sort_keys=True) + "\n")
-    print("history: %d rows, digest %s, %d moved since the previous line"
-          % (line["rows"], line["digest"], len(moved)))
+    print("history: %d rows, digest %s, %d readings moved, %d pages changed their bytes"
+          % (line["rows"], line["digest"], len(moved), len(line["bodies_moved"])))
 
 
 HEADS = {
@@ -844,6 +865,8 @@ HEADS = {
 
 
 KIND_ZH = {"sentence": "\u6574\u53e5", "run": "\u7247\u6bb5"}
+
+BODY_NOTICE = "their page changed since the last reading, and the quotation still stands"
 
 
 def zh_block(doc=None):
@@ -907,6 +930,14 @@ def render(doc=None):
         "`verified_by` is `us` on every row. No author of these works has read this table, so nothing "
         "here is a statement from them about us.",
         "",
+        "A page can be rewritten around the sentence we quote from it: the words we cite still sit "
+        "there, and nothing in a readings-based comparison moves. So each fetch also records a "
+        "fingerprint of the body, and a row whose bytes changed is marked **%s** even when the "
+        "quotation still stands. This reading found %d of %d pages changed since the previous one, "
+        "of which %d still contain our quotation."
+        % (BODY_NOTICE, len(doc.get("bodies_moved") or ()), len(doc["rows"]),
+           sum(1 for r in doc["rows"] if r.get("body_moved") and r.get("quote_found"))),
+        "",
         "Each probe appends one line to `competitors/history.jsonl`: the date, how many rows were "
         "read, which of them moved since the line before, and a digest of the readings. Each line "
         "also names the hash of the line before it, so a line edited or removed in the middle breaks "
@@ -926,6 +957,8 @@ def render(doc=None):
             via = r.get("measured_via")
             if via and via != r.get("url"):
                 note += " — measured via %s" % _host(via)
+            if r.get("body_moved"):
+                note += " — %s" % BODY_NOTICE
             if r.get("quote_spans_wrap") or r.get("quote_alternative_spans_wrap") or r.get("anchor_spans_wrap"):
                 note += " — %s: %s" % (WRAP_NOTICE, ", ".join(wrap_parts(r)))
             out.append("- **%s** — %s, read %s — <%s> — we lack: %s%s"
@@ -1188,6 +1221,17 @@ def selftest():
     anc_row["anchor_verbatim"] = False
     c["an_anchor_that_needed_a_wrap_collapsed_is_refused_unless_the_page_says_so"] = any(
         "anchor" in p and "broken" not in p for p in problems(anc_wrap))
+    # A page can be rewritten around the sentence we quote, and a readings-only comparison would
+    # call that unchanged. The row carries a body fingerprint; a page that changed must say so on
+    # its own line, and the history line has to agree with the rows about which pages moved.
+    changed_body = json.loads(json.dumps(doc))
+    changed_body["rows"][0]["body_moved"] = True
+    c["a_page_that_changed_while_its_quote_stood_is_refused_unless_the_page_says_so"] = any(
+        "rewritten page reads as an unchanged one" in p for p in problems(changed_body))
+    bad_hash = json.loads(json.dumps(doc))
+    bad_hash["rows"][0]["body_sha256"] = "not-a-hash"
+    c["a_body_fingerprint_that_is_not_16_hex_digits_is_caught"] = any(
+        "cannot be compared" in p for p in problems(bad_hash))
     c["the_readings_agree_with_the_last_recorded_probe"] = not any(
         "disagree with the last recorded probe" in p for p in problems())
     moved_row = json.loads(json.dumps(doc))

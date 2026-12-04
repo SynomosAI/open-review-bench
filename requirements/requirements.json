@@ -79,7 +79,7 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "936725d91604c52081e246c031e645ff9bc1e7ca08a8dcbe41a8d9703b2c0777",
+      "sha256": "8e7ea17869bc1988bfc740dce526e825dd104567f82f7d844e648d9df7c22588",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-05",
@@ -225,6 +225,10 @@
         {
           "on": "2026-12-05",
           "why": "the comparison table was re-rendered after every row was read again on 2026-12-05, and verievals was re-read after it rewrote its README: its quotation now sits across a line break, which the page states instead of hiding"
+        },
+        {
+          "on": "2026-12-05",
+          "why": "the page now states, per row, that a competitor's page can be rewritten around the sentence we quote: each fetch records a fingerprint of the body and rows whose bytes moved are marked even when the quotation still stands"
         }
       ]
     },
@@ -464,7 +468,7 @@
       "task": "the four-layer table",
       "outcome": "O5",
       "deliverable": "competitors/check.py",
-      "sha256": "c1728929c09f4eb727949054a96ee4c8d784efa2174bf4a6e8e1f2f2913f30eb",
+      "sha256": "6ff73a0bbc61aa7c7bd05932d0f6acaffd81bfcddadac3fd3bbe853743e46e10",
       "command": "python competitors/check.py --selftest",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-05",
@@ -586,6 +590,10 @@
         {
           "on": "2026-12-05",
           "why": "the completeness claim now has to point at an artefact, not only at a sentence: a basis file under 200 bytes, a path that cannot be read, and the records file offered as its own basis are refused, and an accepted claim prints the artefact's fingerprint"
+        },
+        {
+          "on": "2026-12-05",
+          "why": "the checker now refuses a row whose page changed while its quote stood and whose page line is silent about it, and refuses a body fingerprint that is not 16 hex digits; history lines carry bodies_moved and must agree with the rows"
         }
       ]
     },
