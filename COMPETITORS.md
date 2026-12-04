@@ -147,6 +147,46 @@ Every row carries a link, a read date measured by `--probe`, a label from a six-
     one of them, verbatim: "Section 8 and Section 9 pull them apart and require each to be reported as a result a verifier renders, not a caveat a reader has to remember."
     one of them, verbatim: "It does *not* follow that a -00 receipt is accepted by a -01 verifier -- acceptance is a separate question, answered in the next paragraph."
     one of them, verbatim: "A receipt carrying an out-of-vocabulary verdict, an unknown member, an impossible instant, an empty or over-long identifier, or contradictory simulation markers would have passed a permissive -00 verifier and is malformed here."
+- **falsify / PRML** — Partial, read 2026-12-04 — <https://raw.githubusercontent.com/falsify-dev/falsify/main/README.md> — we lack: a locked numeric threshold: our stations print pass or fail on their own checks, and no bar is hashed before a run and re-checked after it
+  - what they specify: a claim format written before the run - metric, comparator, threshold, dataset hash, seed - locked to a SHA-256 hash, with PASS / FAIL / TAMPERED decided against that hash afterwards
+  - in their words (run): "**PRML** is an open format for writing down, before a test runs, what the test has to achieve: metric, comparator, threshold, dataset hash, seed."
+  - the page prints, immediately before it: "-text-2026-10/)"
+  - also on that page, and passed over: "That the reported result is true: the observed value is asserted by whoever ran the test"
+  - what is wrong with it, from the closed list: missing_anchor
+  - why this one and not that one: The chosen run is the one place the page names what gets written down before the run - threshold with dataset hash and seed; the passed-over line is from their receipt table, which says what a receipt cannot show but never says what is locked.
+  - what that quote does and does not support: It supports that a threshold is one of the items written down before the run, inside one canonical record; it does not by itself lock the number or decide the verdict, both of which their lock and verify commands do.
+  - what it cannot be used to support, from the closed list: no_threshold
+  - the phrase in that quote which speaks to the gap: "threshold, dataset hash" - and the quote itself does mention that capability
+- **Assay (assay-metrics)** — Partial, read 2026-12-04 — <https://docs.rs/crate/assay-metrics/5.1.0> — we lack: cryptographic verification of a signature: every receipt in this tree is read as text, and no key signs one and nothing checks a signature that arrives
+  - what they specify: an offline-verifiable evidence bundle per privileged tool call, each claim tagged by basis (verified, self_reported, inferred, absent), with a gate that refuses a claim beyond what was observed
+  - in their words (run): "Open profile: privileged-mcp-action/v0 privileged-mcp-action/v0 is a composition and verification contract over evidence records that already exist: what a privileged MCP tool call decided, what was observed of its effect, and what stays unproven."
+  - the page prints, immediately before it: "utrality guard."
+  - also on that page, and passed over: "Offline-first No backend required for core enforcement and bundle verification."
+  - what is wrong with it, from the closed list: missing_anchor
+  - why this one and not that one: The chosen run states the one thing we would have to adopt and have not - a verification contract over records that already exist; the passed-over line is the deployment claim, which says where it runs and nothing about what verification means.
+  - what that quote does and does not support: It supports that their profile defines how existing evidence records are composed and verified, and that the unproven part is kept explicit; it does not say who may verify, with what key, or that a stranger can do it.
+  - what it cannot be used to support, from the closed list: no_verifier
+  - the phrase in that quote which speaks to the gap: "composition and verification contract" - and the quote itself does mention that capability
+- **touchstone (touchstone-cli)** — Partial, read 2026-12-04 — <https://docs.rs/crate/touchstone-cli/0.3.0> — we lack: cryptographic verification of a signature: no receipt here carries a key, so nothing shows that a signature exists or that anyone checked one
+  - what they specify: a normative spec plus a language-agnostic battery any subject can be run against, emitting device-signed attestations and a browser explorer that re-derives the verdict before checking the signature
+  - in their words (run): "Feature flags and targets touchstone-identity default: Ed25519 signing + verification, all platforms."
+  - the page prints, immediately before it: "rror semantics."
+  - also on that page, and passed over: "touchstone The verify-don't-trust toolkit for personal AGI claims."
+  - what is wrong with it, from the closed list: missing_anchor
+  - why this one and not that one: The chosen run names the mechanism - Ed25519 signing plus verification as the default - while the passed-over line is the project's slogan, which names the posture and not the operation.
+  - what that quote does and does not support: It supports that their identity crate signs and verifies on every platform by default; it does not say what the signature covers, so a valid signature over a false verdict is still possible here and only their own verifier rule rules it out.
+  - what it cannot be used to support, from the closed list: no_verifier
+  - the phrase in that quote which speaks to the gap: "signing + verification" - and the quote itself does mention that capability
+- **RGE-Bench v1.0.0** — Conceptual, read 2026-12-04 — <https://zenodo.org/records/21499880> — we lack: a reproduction by anyone other than us: every implementation of our checks was written here, and no outside group has rebuilt one from our text
+  - what they specify: a language-neutral reviewability contract with 71 vectors across 11 axes, per-axis outcomes and no aggregate score, reproduced once by an unrelated lab working from the contract text
+  - in their words (sentence): "JM-Lab independently reproduced all 71 vectors from the contract text in a separate Java implementation."
+  - the page prints, immediately before it: "d tamper rules."
+  - also on that page, and passed over: "RGE-Bench v1.0.0 is the first stable release of the language-neutral reviewability contract."
+  - what is wrong with it, from the closed list: missing_anchor
+  - why this one and not that one: The chosen sentence is the only one on the page that records a reproduction by someone else, which is exactly the artifact we lack; the passed-over sentence introduces the release and says nothing about who ran it.
+  - what that quote does and does not support: It supports that reproduction happened once, by a named lab, from the contract text alone; it does not support that reproduction happened for us, since nothing of ours has been rebuilt outside.
+  - what it cannot be used to support, from the closed list: no_implementation
+  - the phrase in that quote which speaks to the gap: "separate Java implementation" - and the quote itself does mention that capability
 
 ## Downstream: implementations that would consume a finding
 
