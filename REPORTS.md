@@ -22,3 +22,12 @@ Every run on this bench leaves a public record. This page collects them: who ran
 ## Run it yourself
 
 Clone this repo, run python probe.py --selftest, then open one issue with a claim in one sentence. The machine reply comes back immediately. If anything reads wrong, say so on the issue — every finding is recorded here.
+
+## Statistics and trends (2026-12-05)
+
+- Outside records on this bench: 4 (issues #23, #24, #25, #26).
+- External rerun receipts of our material: 4 people, 8 receipts.
+- Our runs of outside material recorded above: 8 projects.
+- Verdicts so far: PASS within scope 3, INCONCLUSIVE 1 (later closed by a negative control), scoped prototype claim 1.
+- Finding categories seen: environment assumptions (git HEAD, missing runtime package), process-tree timeout handling, scope stated wider than evidence.
+- Trend: every INCONCLUSIVE so far closed once a negative control arrived; outside records moved from review requests to self-filed run reports within two days.
