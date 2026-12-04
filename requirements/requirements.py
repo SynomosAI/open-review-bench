@@ -29,7 +29,7 @@ FILE = os.path.join(HERE, "requirements.json")
 OUTCOMES = os.path.join(ROOT, "outcomes", "outcomes.json")
 RECEIPTS = os.path.join(ROOT, "claims", "outside_receipts.jsonl")
 VERDICTS = ("VERIFIED", "UNVERIFIED", "FAILED", "BLOCKED")
-TODAY = "2026-12-02"
+TODAY = datetime.date.today().isoformat()
 TRIAL_START = datetime.date(2026, 6, 1)
 
 

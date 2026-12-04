@@ -37,10 +37,10 @@
       "task": "evidence ladder",
       "outcome": "O2",
       "deliverable": "claims/evidence_levels.py",
-      "sha256": "8ae32bbad2b8a2f7583046102f1870d6e67275cd0ec2c0b99799369f1ca7002c",
+      "sha256": "9bf21adebdacc6570382d0e60fab8acc6aa70a78a212e9e551a9d0c99c755ac3",
       "command": "python claims/evidence_levels.py --check",
       "verdict": "UNVERIFIED",
-      "reviewed_on": "2026-12-02",
+      "reviewed_on": "2026-12-04",
       "review_scope": "six declared claims, two refused entries, receipt schema",
       "verification_method": "own run, single operator",
       "history": [
@@ -51,6 +51,10 @@
         {
           "on": "2026-12-02",
           "why": "a duplicated claim id is now refused before the ladders are read; found by the mutation run, verdict unchanged (UNVERIFIED)"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "sha 9ae6e37 added the ten ES-level gate lines to claims/evidence_levels.py; '--check' re-run on these bytes exits 0 and prints '6 claim(s), every declared level supported'. Verdict stays UNVERIFIED: the change is ours, no outside receipt exists, so the level it supports is still only self-declared."
         }
       ]
     },
@@ -60,16 +64,20 @@
       "task": "single-point register",
       "outcome": "O3",
       "deliverable": "risk/single_points.py",
-      "sha256": "138cc2eb4773605c8e0d51f46efea770522b37c786344312a0aa76209ccda95b",
+      "sha256": "3863996d15a057cbe95925cbf2c5817f8c73f339d15551bcd8da5781b65a95dc",
       "command": "python risk/single_points.py --check",
       "verdict": "UNVERIFIED",
-      "reviewed_on": "2026-12-02",
+      "reviewed_on": "2026-12-04",
       "review_scope": "eleven rows, four without an alternative",
       "verification_method": "own run, single operator",
       "history": [
         {
           "on": "2026-12-02",
           "why": "first binding; the author is one of the risks listed"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "sha 58d30bf wrote the whole single-points module (+134 lines) after the earlier review; '--check' re-run on these bytes exits 0 and prints '11 dependencies, every one described'. Verdict stays UNVERIFIED: our own run, no outsider has read the dependency table."
         }
       ]
     },
@@ -233,16 +241,20 @@
       "task": "outcome ledger",
       "outcome": "O10",
       "deliverable": "outcomes/outcomes.py",
-      "sha256": "4a0631edb5e3979d991aaf306614bdd33f1b5d1163a8c737f05c37c041269af1",
+      "sha256": "b6b744dfe330fa903ef2bec592ff96074b7ff97dc8af2cdc42e7ac87eec6efd9",
       "command": "python outcomes/outcomes.py --check",
       "verdict": "UNVERIFIED",
-      "reviewed_on": "2026-12-02",
+      "reviewed_on": "2026-12-04",
       "review_scope": "ten outcomes, 9 IMPLEMENTED, 1 PLANNED, 0 VERIFIED, 0 ACCEPTED",
       "verification_method": "own run, single operator",
       "history": [
         {
           "on": "2026-12-02",
           "why": "first binding; zero verified outcomes is the finding, not a defect in the ledger"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "sha 2699216 wrote the outcomes ledger module (+187 lines) after the earlier review; '--check' re-run on these bytes exits 0 and prints '10 outcomes: 1 planned, 9 implemented, 0 verified, 0 accepted'. Verdict stays UNVERIFIED, and the count is the reason: nothing in it is verified and nothing is accepted."
         }
       ]
     },
@@ -252,16 +264,20 @@
       "task": "link checker",
       "outcome": "O4",
       "deliverable": "linkcheck.py",
-      "sha256": "27a567189b09329179afc62b827cc2483388aa097bb21c4bd380f2e3388ddd0b",
+      "sha256": "52799671573367499fbd049f850359bcd154a93b9e393f111244a57e614bea8d",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
-      "reviewed_on": "2026-12-02",
+      "reviewed_on": "2026-12-04",
       "review_scope": "all links in the tree, one run; broken count must be zero",
       "verification_method": "own run, single operator",
       "history": [
         {
           "on": "2026-12-02",
           "why": "first binding; the number of links checked is not the same as the number a stranger reached"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "sha 035655f extended linkcheck.py for the four cited texts (+19/-3) after the review; 'python linkcheck.py' re-run on these bytes exits 0 with its report intact. Verdict stays UNVERIFIED: the link targets are checked by us, not confirmed by the cited parties."
         }
       ]
     },
@@ -271,10 +287,10 @@
       "task": "outward surface declaration",
       "outcome": "O4",
       "deliverable": "outward_check.py",
-      "sha256": "0561441200dd8c88bec78deb98da5db9abcc637b2e8f90c23e3eb665cbb57a79",
+      "sha256": "cb452a45ce72b16177a37e3669f24c724c02049a786b456022858a15579afd51",
       "command": "python outward_check.py --check",
       "verdict": "UNVERIFIED",
-      "reviewed_on": "2026-12-02",
+      "reviewed_on": "2026-12-04",
       "review_scope": "60 pages, 43 urls, 51 commands, recomputed against the tree",
       "verification_method": "own run, single operator",
       "history": [
@@ -289,6 +305,10 @@
         {
           "on": "2026-12-02",
           "why": "the page count scope now includes dot-directories other than .git, so the surface listing sees .github/ISSUE_TEMPLATE the way panorama already did"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "sha eae0db3 changed one line of outward_check.py after the review; '--check' re-run on these bytes exits 0 and prints '66 pages, 62 urls, 65 commands'. Verdict stays UNVERIFIED: the declared surface is ours to declare, no outside reader has walked it."
         }
       ]
     },
@@ -317,16 +337,20 @@
       "task": "the receipt door",
       "outcome": "O2",
       "deliverable": "receive/identity.py",
-      "sha256": "bb16a2eb3769f982bb163c3a8dceb0b886075dba95e4664f40d75e58688dc866",
+      "sha256": "61729dad05c8838468de56969438ca87f21217a181b00ac28e4675aeffd16cda",
       "command": "python receive/identity.py --selftest",
       "verdict": "UNVERIFIED",
-      "reviewed_on": "2026-12-03",
+      "reviewed_on": "2026-12-04",
       "review_scope": "the four accepted identity bases and the refused username-only shape; nothing resolved",
       "verification_method": "own run, single operator",
       "history": [
         {
           "on": "2026-12-03",
           "why": "first binding; it checks shape only, so no receipt can be VERIFIED by it"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "sha 5741650 wrote the receive/identity.py module (+122 lines) after the earlier review; '--selftest' re-run on these bytes exits 0 with every check true. Verdict stays UNVERIFIED: the identity rules are exercised by our own fixtures only."
         }
       ]
     },
@@ -336,16 +360,20 @@
       "task": "the contribution record",
       "outcome": "O6",
       "deliverable": "contributions/ledger.py",
-      "sha256": "710bd966db600e3e80fb3c0abf5bded7980c2fcee5b8199428b3b93bc7618835",
+      "sha256": "2ffe36edf5ab22ec955a273d794e3203d53ec44309800410d7dfb154bb33fd3a",
       "command": "python contributions/ledger.py --selftest",
       "verdict": "UNVERIFIED",
-      "reviewed_on": "2026-12-03",
+      "reviewed_on": "2026-12-04",
       "review_scope": "the fixed effect vocabulary, duplicate and split refusal, the empty ledger counting zero",
       "verification_method": "own run, single operator",
       "history": [
         {
           "on": "2026-12-03",
           "why": "first binding; the record is empty, so the rule is exercised and the count is still 0"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "sha 7b96fd7 wrote the contributions ledger module (+206 lines) after the earlier review; '--selftest' re-run on these bytes exits 0 with every check true. Verdict stays UNVERIFIED: no third party has contributed a row through it yet."
         }
       ]
     },
@@ -355,16 +383,20 @@
       "task": "anti-overfitting",
       "outcome": "O3",
       "deliverable": "gaming/mutation.py",
-      "sha256": "1d3f8f011aab5f26e06394c17f43860e211ea086fed2976a80a01a69c63bc6df",
+      "sha256": "ef8dc1d97830ee63163c98390cb0866f1641a81794935237b8389ee6268b67fc",
       "command": "python gaming/mutation.py --selftest",
       "verdict": "UNVERIFIED",
-      "reviewed_on": "2026-12-03",
+      "reviewed_on": "2026-12-04",
       "review_scope": "26 derived mutations over claims and chains, 2 declared equivalent with reasons",
       "verification_method": "own run, single operator",
       "history": [
         {
           "on": "2026-12-03",
           "why": "first binding; it measures two records, not the checkers' code paths"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "sha b8b97df wrote the gaming/mutation module (+187 lines) after the earlier review; '--selftest' re-run on these bytes exits 0 with every check true. Verdict stays UNVERIFIED: our mutants are ours, not an outsider's attempt to game the verdict."
         }
       ]
     },
@@ -397,16 +429,20 @@
       "task": "the inventory against GitHub",
       "outcome": "O5",
       "deliverable": "publish/tarball_check.py",
-      "sha256": "fd78383cb48b8fa226e2d6d05bd1076587a06e551afff6184c46cb208e194996",
+      "sha256": "222b80794c47968c01a4409e55e8bfb03a70d52fdf2f952101ffeb725b0041e0",
       "command": "python publish/tarball_check.py --selftest",
       "verdict": "UNVERIFIED",
-      "reviewed_on": "2026-12-03",
+      "reviewed_on": "2026-12-04",
       "review_scope": "every file served at the frozen commit is hashed and compared with the inventory; line-ending differences are counted separately",
       "verification_method": "own run against GitHub's tarball - a machine agreeing with us about bytes, not a reviewer agreeing about quality",
       "history": [
         {
           "on": "2026-12-03",
           "why": "first binding; the run found 42 files served as CRLF where the inventory said LF"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "sha 3a82de6 changed tarball_check.py so a short read is retried and never called a mismatch (+21/-5); '--selftest' re-run on these bytes exits 0. Verdict stays UNVERIFIED: the retry logic has been exercised only against our own fetch failures."
         }
       ]
     },
@@ -416,10 +452,10 @@
       "task": "the four-layer table",
       "outcome": "O5",
       "deliverable": "competitors/check.py",
-      "sha256": "0f74c27e5975fc8a1265661e211f175665e9ff0edef27c175cbc6add76047164",
+      "sha256": "aeca37f84b5720d49a7e86224ee6bdeac0b7dbf483cdb89093f5eb5dc801fcc0",
       "command": "python competitors/check.py --selftest",
       "verdict": "UNVERIFIED",
-      "reviewed_on": "2026-12-02",
+      "reviewed_on": "2026-12-04",
       "review_scope": "11 rows in four layers, each with what_we_lack and a probe-measured URL; the page is rendered from the rows; every row also carries an anchor phrase that must appear on the page it cites, measured by --probe; every row also must quote an 80-character run of the page's own text, matched verbatim after whitespace normalisation; each quote must also say whether it is a whole sentence or a run, and a run may not be cut mid-word; and the Chinese page's quote table is regenerated from rows.json and compared byte for byte; each row must also say which half of its sentence the quote supports and which it does not, and 'everything' is refused",
       "verification_method": "own run; no author of these works has read the table, so verified_by is 'us' on every row",
       "history": [
@@ -514,6 +550,10 @@
         {
           "on": "2026-12-02",
           "why": "closed aspect no_threshold added so the in-toto row can name what its quote cannot support"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "sha c82dc7c added the eighteenth competitor row (in-toto threshold) to competitors/check.py (+1 line); '--selftest' re-run on these bytes exits 0. Verdict stays UNVERIFIED: the row was read by us from their documents, not confirmed with them."
         }
       ]
     },
@@ -561,10 +601,10 @@
       "task": "what a signature can and cannot do",
       "outcome": "O5",
       "deliverable": "interop/proof_gap.py",
-      "sha256": "ef341f27d8df68f2f50d263728d5130baebedad2302c4ed7103549d35bf2e035",
+      "sha256": "1a0ecc389b4d7be1fc8e2a8688695235ae33af80eaaeb59255b93af8b011555f",
       "command": "python interop/proof_gap.py --check",
       "verdict": "UNVERIFIED",
-      "reviewed_on": "2026-12-03",
+      "reviewed_on": "2026-12-04",
       "review_scope": "counts signature/mac/proof fields over 22 hops of our own chains (zero), and verifies an HMAC the file itself attaches; it does not verify WIMSE signatures and never touches the draft's vectors; and the five stable output lines it prints must equal the block quoted in docs/runbook-proof-gap.md, so a stranger's expected output cannot drift; a reader can provoke five named faults and the gate must report each one, and the fault block quoted in the runbook is compared like the summary block; a stranger can supply their own chain with --fault-file, and a missing field must be named before any judgement is made",
       "verification_method": "own run in CI; no third party has run it, and it establishes nothing about the draft's own test vectors",
       "history": [
@@ -583,6 +623,10 @@
         {
           "on": "2026-12-03",
           "why": "the fault list is no longer ours alone to write"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "sha 7b1e25e extended interop/proof_gap.py (+81/-1) after the earlier review; '--check' re-run on these bytes exits 0 and prints '22 hops, 0 with any proof material'. Verdict stays UNVERIFIED: the gap is measured on our reading of their texts, not on their run."
         }
       ]
     }
