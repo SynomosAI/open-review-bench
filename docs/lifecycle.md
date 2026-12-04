@@ -125,6 +125,7 @@ Read on 2026-12-04 from <https://www.legislation.gov.uk/eur/2017/745/chapter/VII
 ```
 python uc30/lifecycle/run_lifecycle.py            # judge the fixtures, print one receipt line
 python uc30/lifecycle/run_lifecycle.py --json     # the same, as data
+python uc30/lifecycle/run_lifecycle.py --codes    # every code in the table is produced
 ```
 
 The receipt line: `lifecycle v1 stages=13 codes=41 records=105 records_sha256=84634ab17efa5375 set_completeness=no-assertion ... result=PASS`.

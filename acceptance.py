@@ -118,6 +118,35 @@ def s_lifecycle_fields():
     if held == 0:
         bad.append("metamorphic relations held on nothing, so the run proves nothing")
 
+    # A code table that agrees with the branches only for the fixtures that exist is a fact about
+    # the fixtures. --codes reads the source, so a code no fixture reaches still has to be produced
+    # somewhere, and a typo in an unreached branch is still a typo. Both mutations must be caught.
+    codes_run = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py"), "--codes"])
+    if codes_run["rc"] != 0 or "result=PASS" not in codes_run["out"]:
+        bad.append("the reason codes do not all come from somewhere in the judge: %s"
+                   % codes_run["out"].strip()[:120])
+    judge_src = open(os.path.join(HERE, "uc30", "lifecycle", "judge.py"), encoding="utf-8").read()
+    broken = os.path.join(HERE, "uc30", "lifecycle", "_codes_probe.py")
+    try:
+        for label, before, after, sentence in (
+                ("a typo in an unreached branch", 'return "fail", "L04"',
+                 'return "fail", "Z99"', "looks like a reason code"),
+                ("a branch that stopped producing its code", 'return "cannot-determine", "L08"',
+                 'return "cannot-determine", "L09"', "no branch produces it")):
+            mutated = judge_src.replace(before, after)
+            if mutated == judge_src:
+                bad.append("could not build the %s probe" % label)
+                continue
+            with open(broken, "w", encoding="utf-8") as fh:
+                fh.write(mutated)
+            probe = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py"), "--codes",
+                         "--judge", broken])
+            if probe["rc"] != 1 or sentence not in probe["err"]:
+                bad.append("%s was not caught by --codes" % label)
+    finally:
+        if os.path.exists(broken):
+            os.remove(broken)
+
     # A record set has three states under SPDX 3's completeness property: complete, known to be
     # incomplete, or no assertion. The receipt must say which one it is making, and must not let the
     # other two be claimed for free.

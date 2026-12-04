@@ -9,7 +9,7 @@ The receipt is a different line from the UC30 one on purpose: this module judges
 records at eight named stages plus one supplier layer, and it does not judge whether
 an obligation was met, only whether the record makes the claim decidable.
 """
-import hashlib, json, os, sys
+import hashlib, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import judge  # noqa: E402
@@ -221,6 +221,7 @@ def render(stages_doc, verdicts):
         "```",
         "python uc30/lifecycle/run_lifecycle.py            # judge the fixtures, print one receipt line",
         "python uc30/lifecycle/run_lifecycle.py --json     # the same, as data",
+        "python uc30/lifecycle/run_lifecycle.py --codes    # every code in the table is produced",
         "```",
         "",
         "The receipt line: `lifecycle v1 stages=%d codes=%d records=%d records_sha256=84634ab17efa5375"
@@ -392,6 +393,7 @@ def render(stages_doc, verdicts):
         "```",
         "python uc30/lifecycle/run_lifecycle.py            # 判夹具，打一行回执",
         "python uc30/lifecycle/run_lifecycle.py --json     # 同样的内容，给机器读",
+        "python uc30/lifecycle/run_lifecycle.py --codes    # 表里每个码都确实有分支产生",
         "```",
         "",
         "回执行：`lifecycle v1 stages=%d codes=%d records=%d records_sha256=84634ab17efa5375"
@@ -721,6 +723,40 @@ def vacuity(path=RECORDS):
     return 0
 
 
+def codes_static(path=None):
+    """Every reason code is produced somewhere, and nothing that looks like one is a typo.
+
+    `unreached_codes` answers this for the fixtures that exist: a code no fixture reaches shows up
+    as unreached. That is a fact about the fixtures, not about the judge, and a code mistyped in a
+    branch no fixture visits would be invisible on both counts. This reads the source instead: the
+    declaration table is set aside, and every remaining three-character code literal either belongs
+    to the table or is refused. `--judge <path>` reads another copy, which is how the self-test
+    shows the check can fail.
+    """
+    src = open(path or os.path.join(HERE, "judge.py"), encoding="utf-8").read()
+    lines = src.splitlines()
+    start = next(i for i, l in enumerate(lines) if l.startswith("CODES = {"))
+    end = next(i for i in range(start + 1, len(lines)) if lines[i] == "}")
+    outside = "\n".join(lines[:start] + lines[end + 1:])
+
+    produced = set(re.findall(r'"([A-Z]\d{2})"', outside))
+    unknown = sorted(produced - set(judge.CODES))
+    unproduced = sorted(set(judge.CODES) - produced)
+    fields = [
+        ("codes", len(judge.CODES)),
+        ("produced", len(produced & set(judge.CODES))),
+        ("unknown_literals", ",".join(unknown) if unknown else "none"),
+        ("unproduced", ",".join(unproduced) if unproduced else "none"),
+        ("result", "PASS" if not unknown and not unproduced else "FAIL"),
+    ]
+    print("codes v1 " + " ".join("%s=%s" % kv for kv in fields))
+    for c in unknown:
+        print("# %s looks like a reason code and is not in the table" % c, file=sys.stderr)
+    for c in unproduced:
+        print("# %s is in the table and no branch produces it" % c, file=sys.stderr)
+    return 0 if not unknown and not unproduced else 1
+
+
 def main(argv):
     # The four diagnostics used to read RECORDS directly and dispatch before --records was parsed,
     # so `--records other.json --mutation` silently diagnosed the shipped fixtures and said so in a
@@ -741,6 +777,11 @@ def main(argv):
                   "judging receipt" % mode, file=sys.stderr)
             return 2
 
+    if "--codes" in argv:
+        other = None
+        if "--judge" in argv:
+            other = argv[argv.index("--judge") + 1]
+        return codes_static(other)
     if "--mutation" in argv:
         return mutation(path)
     if "--reverse" in argv:

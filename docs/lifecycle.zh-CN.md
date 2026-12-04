@@ -101,6 +101,7 @@
 ```
 python uc30/lifecycle/run_lifecycle.py            # 判夹具，打一行回执
 python uc30/lifecycle/run_lifecycle.py --json     # 同样的内容，给机器读
+python uc30/lifecycle/run_lifecycle.py --codes    # 表里每个码都确实有分支产生
 ```
 
 回执行：`lifecycle v1 stages=13 codes=41 records=105 records_sha256=84634ab17efa5375 set_completeness=no-assertion ... result=PASS`。
