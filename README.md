@@ -18,6 +18,35 @@ model in it answers with the named field that cannot be closed, or says a human 
 
 **Start here / 从这里开始:** [PANORAMA.md](PANORAMA.md) — one page: what this is, the three doors, and the freeze.
 
+### One minute, inside GitHub / 一分钟，就在 GitHub 里
+
+No install, no account beyond the one you already have. Two ways, same answer.
+
+**Way 1 — open an issue.** Pick the "One sentence" template, type one sentence, paste one link. The machine answers on that issue.
+
+**Way 2 — three lines in any workflow.** This returns the machine verdict as outputs and fails closed when the outcome needs a person:
+
+```yaml
+- uses: SynomosAI/open-review-bench@main
+  id: bench
+  with:
+    claim: "our receipt at commit 3065e07 recomputes to result=PASS on a clean machine"
+    evidence: "https://github.com/SynomosAI/open-review-bench/issues/20"
+```
+
+The answer is always one of four headings, never a verdict:
+
+| Heading | What it means |
+|---|---|
+| `SUBJECT` | we hold records for this subject; here is how to pull the dossier |
+| `GAP` | we admit we cannot decide this here, and the row names who can |
+| `HUMAN` | a person must read it; the text was too long or too ambiguous for the matcher |
+| `EMPTY` | nothing readable arrived |
+
+Outputs: `verdict` (`known-subject` / `known-gap` / `unknown` / `unknown-empty` / `unknown-human`), `heading`, `reply_path`.
+不需要安装、不需要额外账号；开一条 issue，或在任何 workflow 里三行调用，都能拿到同一种机器回答——机器只告诉你是 `SUBJECT`/`GAP`/`HUMAN`/`EMPTY`，它不下结论。
+
+
 ---
 
 ## English

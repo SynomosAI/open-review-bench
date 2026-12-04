@@ -1,0 +1,42 @@
+name: claim-check
+
+on:
+  workflow_dispatch:
+    inputs:
+      claim:
+        description: 'One sentence: the thing you want looked at'
+        required: true
+      evidence:
+        description: 'Evidence link (optional)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the bench
+        uses: actions/checkout@v4
+
+      - name: Ask the bench
+        id: bench
+        uses: ./
+        with:
+          claim: ${{ inputs.claim }}
+          evidence: ${{ inputs.evidence }}
+
+      - name: Publish the machine reply
+        if: always()
+        run: |
+          {
+            echo "### verdict: \`${{ steps.bench.outputs.verdict }}\`"
+            echo ""
+            if [ -f "${{ steps.bench.outputs.reply_path }}" ]; then
+              cat "${{ steps.bench.outputs.reply_path }}"
+            else
+              echo "no reply file was produced"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,66 @@
+name: 'Bench claim check'
+description: 'Send one claim to the bench and read back the machine verdict (GAP / SUBJECT / HUMAN / EMPTY). Fail-closed: an outcome that needs a person stops the job.'
+author: 'Open Review Bench'
+
+inputs:
+  claim:
+    description: 'One sentence: the thing you want looked at.'
+    required: true
+  evidence:
+    description: 'Optional link to the evidence (commit, issue, file). Must be a URL if given.'
+    required: false
+    default: ''
+
+outputs:
+  verdict:
+    description: 'Internal state a script can branch on: known-subject / known-gap / unknown / unknown-empty / unknown-human'
+    value: ${{ steps.probe.outputs.verdict }}
+  heading:
+    description: 'The heading of the machine reply: GAP / SUBJECT / HUMAN / EMPTY'
+    value: ${{ steps.probe.outputs.heading }}
+  reply_path:
+    description: 'Path to reply.md on the runner'
+    value: ${{ steps.probe.outputs.reply_path }}
+
+runs:
+  using: 'composite'
+  steps:
+    - id: probe
+      shell: bash
+      env:
+        CLAIM: ${{ inputs.claim }}
+        EVIDENCE: ${{ inputs.evidence }}
+      run: |
+        set -euo pipefail
+        if [ -z "${CLAIM//[[:space:]]/}" ]; then
+          echo "::error::claim is empty; the bench answers one sentence, and an empty box is not one"
+          exit 1
+        fi
+        if [ -n "${EVIDENCE}" ]; then
+          case "${EVIDENCE}" in
+            https://*|http://*) ;;
+            *) echo "::error::evidence must be a link (http:// or https://), got: ${EVIDENCE}"; exit 1 ;;
+          esac
+        fi
+        CLAIM_TEXT="${CLAIM}"
+        if [ -n "${EVIDENCE}" ]; then
+          CLAIM_TEXT="${CLAIM} (evidence: ${EVIDENCE})"
+        fi
+        OUT="${RUNNER_TEMP}/bench-claim"
+        KIND=$(python3 "${GITHUB_ACTION_PATH}/probe.py" --text "${CLAIM_TEXT}" --out "${OUT}")
+        HEADING=$(sed -n 's/^### `\([A-Z]*\)`.*/\1/p' "${OUT}/reply.md" | head -n 1)
+        echo "verdict=${KIND}" >> "${GITHUB_OUTPUT}"
+        echo "heading=${HEADING}" >> "${GITHUB_OUTPUT}"
+        echo "reply_path=${OUT}/reply.md" >> "${GITHUB_OUTPUT}"
+        echo "bench verdict: ${KIND} (${HEADING})"
+        case "${KIND}" in
+          known-subject|known-gap|unknown) ;;
+          *)
+            echo "::error::fail-closed: ${KIND} needs a person; see ${OUT}/reply.md"
+            exit 1
+            ;;
+        esac
+
+branding:
+  icon: 'check-circle'
+  color: 'gray-dark'

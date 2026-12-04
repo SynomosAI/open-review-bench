@@ -1,0 +1,32 @@
+name: One sentence
+description: One sentence about something that should be checkable, and a link to the evidence. The bench answers on this issue; a person reads it after.
+title: "[claim] "
+labels: ["review-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write one sentence. Paste one link. That is the whole form.
+
+        The machine answers on this issue, usually in seconds, with exactly one of:
+        `SUBJECT` (we hold records for this), `GAP` (we admit we cannot decide it, and name who can),
+        `HUMAN` (a person must read it), `EMPTY` (nothing was readable).
+
+        It is not a review and not a verdict. Nobody is recorded as a witness unless they sign.
+        一句话，一条链接，就够了。机器会在这条 issue 上回答；它不是评审，也不是结论。
+  - type: textarea
+    id: claim
+    attributes:
+      label: The claim, in one sentence
+      description: What should be checkable, and where the evidence is
+      placeholder: "Example: our UC30 receipt at commit 3065e07 recomputes to result=PASS on a clean machine. Evidence: https://github.com/.../issues/20"
+    validations:
+      required: true
+  - type: input
+    id: evidence
+    attributes:
+      label: Evidence link
+      description: One URL — commit, issue, file, or run
+      placeholder: https://github.com/owner/repo/commit/...
+      validations:
+        required: false
