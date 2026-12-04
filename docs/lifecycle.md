@@ -127,7 +127,9 @@ python uc30/lifecycle/run_lifecycle.py            # judge the fixtures, print on
 python uc30/lifecycle/run_lifecycle.py --json     # the same, as data
 ```
 
-The receipt line: `lifecycle v1 stages=13 codes=41 records=105 ... result=PASS`.
+The receipt line: `lifecycle v1 stages=13 codes=41 records=105 set_completeness=no-assertion ... result=PASS`.
+
+`set_completeness` is about the record set, not about any one record, and it is SPDX 3's vocabulary rather than mine: a set of records is complete, known to be incomplete, or not asserted either way. This run takes the third. `--completeness complete` (or `incomplete`) is refused unless `--basis` carries the reason, because nothing inside the file can show that the records are the whole set -- someone chose them, and the receipt should say so.
 
 ## Which obligations are quoted, and which are mine
 

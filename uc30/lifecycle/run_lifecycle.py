@@ -213,8 +213,14 @@ def render(stages_doc, verdicts):
         "python uc30/lifecycle/run_lifecycle.py --json     # the same, as data",
         "```",
         "",
-        "The receipt line: `lifecycle v1 stages=%d codes=%d records=%d ... result=PASS`."
-        % (len(stages), len(judge.CODES), len(verdicts)),
+        "The receipt line: `lifecycle v1 stages=%d codes=%d records=%d set_completeness=no-assertion"
+        " ... result=PASS`." % (len(stages), len(judge.CODES), len(verdicts)),
+        "",
+        "`set_completeness` is about the record set, not about any one record, and it is SPDX 3's"
+        " vocabulary rather than mine: a set of records is complete, known to be incomplete, or not"
+        " asserted either way. This run takes the third. `--completeness complete` (or `incomplete`)"
+        " is refused unless `--basis` carries the reason, because nothing inside the file can show"
+        " that the records are the whole set -- someone chose them, and the receipt should say so.",
     ]
     en += [
         "",
@@ -364,8 +370,13 @@ def render(stages_doc, verdicts):
         "python uc30/lifecycle/run_lifecycle.py --json     # 同样的内容，给机器读",
         "```",
         "",
-        "回执行：`lifecycle v1 stages=%d codes=%d records=%d ... result=PASS`。"
-        % (len(stages), len(judge.CODES), len(verdicts)),
+        "回执行：`lifecycle v1 stages=%d codes=%d records=%d set_completeness=no-assertion"
+        " ... result=PASS`。" % (len(stages), len(judge.CODES), len(verdicts)),
+        "",
+        "`set_completeness` 说的是**记录集**，不是某一条记录，词也不是我造的：SPDX 3 里一个集合要么完整、"
+        "要么已知不完整、要么两种都不主张。本次取第三种。`--completeness complete`（或 `incomplete`）"
+        "必须同时给出 `--basis` 说明理由，否则直接拒跑——文件内部没有任何东西能证明这批记录就是全集，"
+        "是有人挑的，回执应当这么说。",
     ]
     zh += [
         "",
@@ -687,6 +698,35 @@ def main(argv):
     if "--records" in argv:
         path = argv[argv.index("--records") + 1]
 
+    # SPDX 3 gives a relationship set three states: complete, known to be incomplete, or no
+    # assertion either way. This receipt is the same kind of statement about the records it judged,
+    # and until now it made none of them: `pass=32` could be read as "the set is in order" when all
+    # it means is "these 32 records, which someone chose, are in order". The default is the honest
+    # third state. Claiming either of the other two needs a basis, because neither is checkable from
+    # inside the file.
+    completeness = "no-assertion"
+    if "--completeness" in argv:
+        try:
+            completeness = argv[argv.index("--completeness") + 1]
+        except IndexError:
+            print("# --completeness needs one of: complete, incomplete, no-assertion",
+                  file=sys.stderr)
+            return 2
+    if completeness not in ("complete", "incomplete", "no-assertion"):
+        print("# %r is not one of the three states a record set can be in" % completeness,
+              file=sys.stderr)
+        return 2
+    basis = ""
+    if "--basis" in argv:
+        try:
+            basis = argv[argv.index("--basis") + 1]
+        except IndexError:
+            basis = ""
+    if completeness != "no-assertion" and len(basis.strip()) < 40:
+        print("# a claim that the set is %s needs a basis of 40 characters or more saying what makes "
+              "it so; the file cannot show it" % completeness, file=sys.stderr)
+        return 2
+
     stages_doc = judge.load_stages(STAGES)
     records_doc = json.load(open(path, encoding="utf-8"))
     try:
@@ -718,6 +758,7 @@ def main(argv):
         ("classes", len([k for k, v in stages_doc.get("classes", {}).items() if isinstance(v, list)])),
         ("codes", len(judge.CODES)),
         ("records", len(verdicts)),
+        ("set_completeness", completeness),
         ("supplier", sum(1 for v in verdicts if v["kind"] == "supplier")),
         ("closures", sum(1 for v in verdicts if v["kind"] == "closure")),
         ("reports", sum(1 for v in verdicts if v["kind"] == "report")),

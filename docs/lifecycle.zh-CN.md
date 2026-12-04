@@ -103,7 +103,9 @@ python uc30/lifecycle/run_lifecycle.py            # 判夹具，打一行回执
 python uc30/lifecycle/run_lifecycle.py --json     # 同样的内容，给机器读
 ```
 
-回执行：`lifecycle v1 stages=13 codes=41 records=105 ... result=PASS`。
+回执行：`lifecycle v1 stages=13 codes=41 records=105 set_completeness=no-assertion ... result=PASS`。
+
+`set_completeness` 说的是**记录集**，不是某一条记录，词也不是我造的：SPDX 3 里一个集合要么完整、要么已知不完整、要么两种都不主张。本次取第三种。`--completeness complete`（或 `incomplete`）必须同时给出 `--basis` 说明理由，否则直接拒跑——文件内部没有任何东西能证明这批记录就是全集，是有人挑的，回执应当这么说。
 
 ## 哪些义务有引文，哪些是我写的
 

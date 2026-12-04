@@ -118,6 +118,21 @@ def s_lifecycle_fields():
     if held == 0:
         bad.append("metamorphic relations held on nothing, so the run proves nothing")
 
+    # A record set has three states under SPDX 3's completeness property: complete, known to be
+    # incomplete, or no assertion. The receipt must say which one it is making, and must not let the
+    # other two be claimed for free.
+    plain = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py")])
+    if "set_completeness=no-assertion" not in plain["out"]:
+        bad.append("the receipt does not say what it is asserting about the set it judged")
+    claim = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py"),
+                 "--completeness", "complete"])
+    if claim["rc"] != 2 or "needs a basis" not in claim["err"]:
+        bad.append("a completeness claim with no basis behind it was not refused")
+    other = run([PY, os.path.join("uc30", "lifecycle", "run_lifecycle.py"),
+                 "--completeness", "mostly"])
+    if other["rc"] != 2 or "one of the three states" not in other["err"]:
+        bad.append("a fourth state of completeness was accepted")
+
     dup = os.path.join(HERE, "uc30", "lifecycle", "_dup_probe.json")
     try:
         source = json.load(open(os.path.join(HERE, "uc30", "lifecycle", "records.json"),
