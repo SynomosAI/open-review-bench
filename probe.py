@@ -183,6 +183,12 @@ def reply(text, gaps, subjects, records_path):
 
     cards, subj = match(text, gaps, subjects)
 
+    # A claim carrying retrievable evidence (a link plus a command or an expected output)
+    # is checkable first: route SUBJECT, not GAP. Bench issue #20, 2026-12-04.
+    low = text.lower()
+    if re.search(r"https?://", low) and re.search(r"python|result=|expected", low):
+        cards, subj = [], (subj or ["checkable-claim"])
+
     if not text.strip():
         body = [
             "### `EMPTY` — I read nothing",
