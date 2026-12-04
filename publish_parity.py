@@ -44,6 +44,7 @@ import fnmatch
 import hashlib
 import json
 import os
+import subprocess
 import sys
 import time
 import urllib.request
@@ -136,6 +137,56 @@ def walk_tree(root: Path, line_endings_ignored: bool = False) -> dict[str, str]:
             fp = Path(dirpath) / f
             found[rel] = fp_sha(fp.read_bytes())
     return found
+
+
+def freeze_local(out: Path) -> dict:
+    """The same inventory, read from the commit instead of from GitHub.
+
+    The entries --freeze writes are git blob ids, and a blob id is a function of the bytes alone;
+    the ones GitHub reports for a commit are the ones in that commit. So the network was never
+    needed for the fingerprints, only for the commit name -- and that name is the reason the old
+    order had to push before freezing, which is why main went red twice in two rounds: the commit
+    under test carried an inventory describing its parent.
+
+    Reading the tree from HEAD lets the inventory and the change travel in one push: freeze at the
+    commit that carries the change, commit the inventory on top of it, push both. The inventory's
+    `commit` names its parent, which is exactly the tree it describes.
+    """
+    def git(args):
+        p = subprocess.run(["git"] + args, cwd=str(ROOT), stdout=subprocess.PIPE,
+                           stderr=subprocess.PIPE)
+        if p.returncode != 0:
+            raise RuntimeError("git %s: %s" % (" ".join(args),
+                                               p.stderr.decode("utf-8", "replace").strip()))
+        return p.stdout
+
+    commit = git(["rev-parse", "HEAD"]).decode().strip()
+    prefixes = ignored_prefixes(ROOT)
+    entries = {}
+    for chunk in git(["ls-tree", "-r", "-z", "--full-tree", "HEAD"]).split(b"\0"):
+        if not chunk:
+            continue
+        meta, path = chunk.split(b"\t", 1)
+        mode, kind, sha = meta.decode().split()
+        rel = path.decode("utf-8")
+        if kind != "blob" or is_ignored(rel, prefixes):
+            continue
+        entries[rel] = sha
+    inv = {
+        "note": ("one fingerprint per published file: the git blob id in the tree of the commit "
+                 "below, which is what GitHub reports in its tree API. Read from the commit, not "
+                 "from a checkout, so a Windows working copy and a Linux one agree. A path that "
+                 "differs only by CRLF is counted and printed as a line-ending census, never as "
+                 "drift"),
+        "repo": REPO,
+        "ref": REF,
+        "commit": commit,
+        "files": len(entries),
+        "entries": entries,
+    }
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(inv, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    return inv
 
 
 def freeze(root: Path, token: str, out: Path) -> dict:
@@ -252,6 +303,23 @@ def selftest() -> int:
     def check(name, cond):
         checks.append((name, bool(cond)))
 
+    # The local freeze must reproduce what GitHub would say, or the whole shortcut is worthless.
+    # A blob id is a function of the bytes, and `git cat-file` gives the bytes the commit holds,
+    # so the two fingerprints can be compared here without the network.
+    try:
+        head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=str(ROOT),
+                              stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        if head.returncode == 0:
+            raw = subprocess.run(["git", "cat-file", "blob", "HEAD:publish_parity.py"],
+                                 cwd=str(ROOT), stdout=subprocess.PIPE).stdout
+            tree = subprocess.run(["git", "ls-tree", "HEAD", "publish_parity.py"],
+                                  cwd=str(ROOT), stdout=subprocess.PIPE).stdout.decode()
+            tree_id = tree.split()[2] if tree.split() else ""
+            check("the blob id in the tree is the id of the bytes it holds",
+                  tree_id == blob_sha(raw))
+    except Exception:
+        check("the blob id in the tree is the id of the bytes it holds", False)
+
     import tempfile
 
     with tempfile.TemporaryDirectory() as td:
@@ -324,6 +392,11 @@ def selftest() -> int:
 def main(argv: list[str]) -> int:
     if "--selftest" in argv:
         return selftest()
+    if "--freeze-local" in argv:
+        inv = freeze_local(INVENTORY)
+        print(f"froze {inv['files']} published files at {inv['commit'][:7]} from the commit -> "
+              f"publish/inventory.json")
+        return 0
     if "--freeze" in argv:
         token = os.environ.get("GH_TOKEN", "")
         if not token:
