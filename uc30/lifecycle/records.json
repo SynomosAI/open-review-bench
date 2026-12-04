@@ -2611,6 +2611,87 @@
         "verdict": "cannot-determine",
         "code": "R07"
       }
+    },
+    {
+      "id": "S22-qual-not-a-date",
+      "kind": "supplier",
+      "supplier": "components-ltd",
+      "tier": 1,
+      "qualification": [
+        {
+          "kind": "iso-13485-certificate",
+          "ref": "cert/13485-1",
+          "valid_to": "zzz"
+        }
+      ],
+      "audit": {
+        "ref": "audit/2026-05",
+        "valid_to": "2027-05-31"
+      },
+      "critical_component": true,
+      "change_notice": {
+        "ref": "cn/2026-08",
+        "at": "2026-08-14"
+      },
+      "flow_down": [],
+      "expect": {
+        "verdict": "fail",
+        "code": "S22"
+      }
+    },
+    {
+      "id": "S22-qual-feb31",
+      "kind": "supplier",
+      "supplier": "components-ltd",
+      "tier": 1,
+      "qualification": [
+        {
+          "kind": "iso-13485-certificate",
+          "ref": "cert/13485-1",
+          "valid_to": "2026-02-31"
+        }
+      ],
+      "audit": {
+        "ref": "audit/2026-05",
+        "valid_to": "2027-05-31"
+      },
+      "critical_component": true,
+      "change_notice": {
+        "ref": "cn/2026-08",
+        "at": "2026-08-14"
+      },
+      "flow_down": [],
+      "expect": {
+        "verdict": "fail",
+        "code": "S22"
+      }
+    },
+    {
+      "id": "S22-audit-not-a-date",
+      "kind": "supplier",
+      "supplier": "components-ltd",
+      "tier": 1,
+      "qualification": [
+        {
+          "kind": "iso-13485-certificate",
+          "ref": "cert/13485-1",
+          "valid_to": "2027-06-30"
+        }
+      ],
+      "audit": {
+        "ref": "audit/2026-05",
+        "valid_to": "zzz"
+      },
+      "critical_component": true,
+      "change_notice": {
+        "ref": "cn/2026-08",
+        "at": "2026-08-14"
+      },
+      "flow_down": [],
+      "expect": {
+        "verdict": "fail",
+        "code": "S22"
+      }
     }
   ]
 }

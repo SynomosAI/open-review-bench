@@ -34,6 +34,7 @@ CODES = {
     "S08": ("chain-absent", "a tier-3 supplier names nothing about the tiers above it"),
     "S09": ("chain-unresolved", "a chain link names a supplier this record set does not contain, or itself"),
     "S10": ("controls-unverified", "an outsourced process at tier 3 carries no reference to how the tier below was controlled"),
+    "S22": ("validity-not-a-date", "a qualification or audit validity string a calendar cannot produce"),
     "F01": ("capa-absent", "a closure that names no corrective-action record"),
     "F02": ("containment-absent", "no containment step with a date"),
     "F03": ("root-cause-absent", "no root-cause step with a date"),
@@ -129,9 +130,14 @@ def judge_supplier(record, stages_doc, known_ids=None):
             and not _blank(q.get("kind")) and not _blank(q.get("valid_to"))]
     if not good:
         return "cannot-determine", "S02"
+    for q in good:
+        if not _calendar_date(str(q["valid_to"])):
+            return "fail", "S22"
     audit = record.get("audit") or {}
     if not isinstance(audit, dict) or _blank(audit.get("ref")) or _blank(audit.get("valid_to")):
         return "cannot-determine", "S02"
+    if not _calendar_date(str(audit["valid_to"])):
+        return "fail", "S22"
     if str(audit["valid_to"]) < as_of:
         return "fail", "S03"
     critical = bool(record.get("critical_component"))

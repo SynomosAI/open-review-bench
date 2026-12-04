@@ -2,8 +2,8 @@
 
 This is the first increment towards a lifecycle, and the page is written to be read
 before the numbers: 13 stages are named, each with an obligation and evidence kinds,
-and three supplier tiers with 10 checks. 102 fixtures judge to 32 pass, 25 fail and 45
-cannot-determine. The reason codes are 40, all of them reachable by a fixture.
+and three supplier tiers with 10 checks. 105 fixtures judge to 32 pass, 28 fail and 45
+cannot-determine. The reason codes are 41, all of them reachable by a fixture.
 
 ## What the class adds
 
@@ -127,7 +127,7 @@ python uc30/lifecycle/run_lifecycle.py            # judge the fixtures, print on
 python uc30/lifecycle/run_lifecycle.py --json     # the same, as data
 ```
 
-The receipt line: `lifecycle v1 stages=13 codes=40 records=102 ... result=PASS`.
+The receipt line: `lifecycle v1 stages=13 codes=41 records=105 ... result=PASS`.
 
 ## Which obligations are quoted, and which are mine
 
@@ -194,5 +194,5 @@ them checked, not because a sentence names them. The same file, one language on 
 
 ## What this page cannot tell you
 
-It counts 102 records, and every one of them was written by me. It cannot tell you that any real device file has passed through it, how many real files there are (zero), whether anyone outside this machine has run it (nobody has), or that the judge agrees with a regulator. The stage quotes stand on one mirror of the text; 1 of the thirteen stages still have no sentence, and the pages say which. The tree head is signed and time-stamped, and no operated log holds it, so a stranger has no inclusion proof to ask for. A threshold rule -- k independent attestations before a step counts -- is not implemented here, and no field in a receipt expresses it.
+It counts 105 records, and every one of them was written by me. It cannot tell you that any real device file has passed through it, how many real files there are (zero), whether anyone outside this machine has run it (nobody has), or that the judge agrees with a regulator. The stage quotes stand on one mirror of the text; 1 of the thirteen stages still have no sentence, and the pages say which. The tree head is signed and time-stamped, and no operated log holds it, so a stranger has no inclusion proof to ask for. A threshold rule -- k independent attestations before a step counts -- is not implemented here, and no field in a receipt expresses it.
 
