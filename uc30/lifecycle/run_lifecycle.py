@@ -124,7 +124,10 @@ def render(stages_doc, verdicts):
         " a party, and the party was optional. Blank the party who verified effectiveness and the"
         " self-verification check had nothing to compare, so a rule was defeated by saying less."
         " A step that names nobody is now `F13`, step-unattributed -- not `F05`, because the step is"
-        " there and anonymous, which is a different fact from absent.",
+        " And once more, in the same family: the closure compares its intended use with the one the"
+        " vigilance record names, and comparing two blanks finds them equal. Both blanked, the check"
+        " passed. `F11` now covers absent as well as different, which is what `R05` already did on"
+        " the report side -- the same fact, decided the same way in both places.",
         "",
         "One number to discount every `pass` by: `--nested` changes values inside list and object"
         " fields, one sub-field at a time, and 298 of 4,872 such changes still come back pass -- a"
@@ -356,6 +359,9 @@ def render(stages_doc, verdicts):
         "其中执行人以前可以不写。把核实效性那一步的执行人留空，自核校验就没有可比的对手，"
         "于是一条规则靠少说一句就被绕过去了。现在不写执行人的步骤判 `F13` step-unattributed——"
         "不是 `F05`，因为步骤在、只是匿名，这和“步骤不存在”是两件事。",
+        "同一族里还有一处：闭环拿自己的预期用途和警戒记录里的那一句相比，两个空值相比是相等的。"
+        "两边都留空，检查就过了。`F11` 现在同时管“写的是两个不同的用途”和“有一边没写”，"
+        "这正是报告侧 `R05` 早就这么做过的——同一件事，两边用同一个判法。",
         "",
         "还有一个该用来折算每个 `pass` 的数字：`--nested` 逐个改动列表与对象字段内部的值，"
         "4,872 次里有 298 次仍然判 pass——流转链点名了一个哪条链里都没有的供应商、证据引用是四十个 x、"

@@ -242,9 +242,35 @@ def s_lifecycle_fields():
                                               if r["id"] == "C17-iii-vigilance")})[0] != "pass":
             bad.append("a closure with four named parties no longer passes")
 
-    # A stage's evidence date used to be tested for emptiness only: "not-a-date" is a string, and
+    # The closure compares its intended use with the vigilance record's. Blank both and they are
+    # equal, so the check passed by omission. The report judge already refused that shape (R05).
+    vig = next((r for r in space_doc["records"] if r.get("id") == "C17-iii-vigilance"), None)
+    if clo is None or vig is None:
+        bad.append("the closure/vigilance pair is gone; the device comparison has nothing to test")
+    else:
+        for blank_side in ("closure", "vigilance", "both"):
+            c2 = copy.deepcopy(clo)
+            v2 = copy.deepcopy(vig)
+            if blank_side in ("closure", "both"):
+                c2["intended_use"] = ""
+            if blank_side in ("vigilance", "both"):
+                v2["intended_use"] = ""
+            c2["id"] = "probe-device"
+            verdict, code = _judge.judge_closure(c2, {"C17-iii-vigilance": v2})
+            if (verdict, code) != ("cannot-determine", "F11"):
+                bad.append("a closure that cannot be tied to a device (%s blank) judged %s/%s, not F11"
+                           % (blank_side, verdict, code))
+        c3 = copy.deepcopy(clo)
+        c3["intended_use"] = "something else entirely"
+        c3["id"] = "probe-device-other"
+        if _judge.judge_closure(c3, {"C17-iii-vigilance": vig}) != ("fail", "F11"):
+            bad.append("two named but different intended uses are no longer a fail")
+
+
     # the stage came back pass. A day no calendar produces must judge the same as no day at all.
     import copy
+    # A stage's evidence date used to be tested for emptiness only: "not-a-date" is a string, and
+    # the stage came back pass. A day no calendar produces must judge the same as no day at all.
     base = next((r for r in space_doc["records"] if r.get("id") == "L1-design"), None)
     if base is None:
         bad.append("the stage fixture L1-design is gone; the date rule has nothing to test")

@@ -45,7 +45,8 @@ CODES = {
     "F08": ("closure-date-after-check", "the closure is dated before the effectiveness check it depends on"),
     "F09": ("vigilance-absent", "a closure that names no vigilance record"),
     "F10": ("vigilance-unresolved", "the named vigilance record is not in this set, or is not a vigilance record"),
-    "F11": ("vigilance-other-device", "the closure and the vigilance record it names are about different intended uses"),
+    "F11": ("vigilance-other-device", "the closure and the vigilance record it names cannot be shown"
+                                      " to be about the same intended use: one names none, or they differ"),
     "F12": ("date-not-a-date", "a step or the closure carries a string a calendar cannot produce"),
     "F13": ("step-unattributed", "a step names nobody who performed it, so who acted cannot be read"),    "R01": ("report-closure-absent", "a report that names no closure it belongs to"),
     "R02": ("report-closure-unresolved", "the named closure is not in this set"),
@@ -266,6 +267,12 @@ def judge_closure(record, by_id=None):
     opened = (by_id or {}).get(str(record["vigilance_ref"]))
     if opened is None or opened.get("kind", "stage") != "stage" or opened.get("stage") != "vigilance":
         return "cannot-determine", "F10"
+    # The comparison below is only a comparison if both sides say which device the action is about.
+    # Blank both and they are equal, so the check passed by omission -- the same bypass as a step
+    # with no party. The report judge already refuses this shape (`R05`: no device on either side is
+    # cannot-determine, not a match); the closure did not.
+    if _blank(record.get("intended_use")) or _blank(opened.get("intended_use")):
+        return "cannot-determine", "F11"
     if str(opened.get("intended_use") or "") != str(record.get("intended_use") or ""):
         return "fail", "F11"
     return "pass", None
