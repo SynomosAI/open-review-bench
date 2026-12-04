@@ -1,7 +1,7 @@
 {
- "note": "Every script in the tree is either governed by a requirement row or declared out of scope here with a category and a sentence saying why. The ratio is the honest number: 17 of 80 scripts have a requirement behind them. Declaring the rest out of scope is not coverage; it is the absence of coverage made visible.",
+ "note": "Every script in the tree is either governed by a requirement row or declared out of scope here with a category and a sentence saying why. The ratio is the honest number: 18 of 81 scripts have a requirement behind them. Declaring the rest out of scope is not coverage; it is the absence of coverage made visible.",
  "checked_on": "2026-12-04",
- "scripts_counted": 80,
+ "scripts_counted": 81,
  "governed_by_a_requirement": [
   "claims/evidence_levels.py",
   "competitors/check.py",
@@ -10,6 +10,7 @@
   "gaming/mutation.py",
   "gaming/vectors.py",
   "interop/macaroon_step.py",
+  "interop/proof_gap.py",
   "interop/wimse_vectors.py",
   "linkcheck.py",
   "outcomes/outcomes.py",
@@ -18,8 +19,8 @@
   "receive/identity.py",
   "receive/stranger_path.py",
   "risk/single_points.py",
-  "zh_drift.py",
-  "interop/proof_gap.py"
+  "uc30/lifecycle/scope_check.py",
+  "zh_drift.py"
  ],
  "out_of_scope": [
   {
