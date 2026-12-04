@@ -545,6 +545,17 @@ def problems(doc=None):
         if page and note not in page:
             out.append("the page does not say how many history lines predate the present field list, "
                        "so a reader cannot tell how far back the digest rule reaches")
+    page_text = ""
+    try:
+        page_text = open(PAGE, encoding="utf-8").read()
+    except OSError:
+        page_text = ""
+    if page_text:
+        missing = [ln for ln in summary_lines(doc) if ln not in page_text]
+        if missing:
+            out.append("the summary block on the page disagrees with rows.json (%d line(s) missing, "
+                       "first: %s), so a figure there is not the one the data gives"
+                       % (len(missing), missing[0][:80]))
     bad = append_only_problem()
     if bad:
         out.append(bad)
@@ -1041,6 +1052,36 @@ READING_KEYS = ("id", "reachable", "quote_found", "quote_verbatim", "quote_alter
                 "quote_alternative_verbatim", "anchor_found", "unmeasured_reason", "refetch")
 
 
+def summary_lines(doc):
+    """What the table adds up to, computed from the rows rather than written by hand.
+
+    Twenty-four prose blocks tell a reader nothing about shape: which layers are crowded, which gap
+    kinds recur, how many quotations actually mention the gap they are used for. This block is
+    recomputed from rows.json on every render, and the checker requires the page to carry it exactly,
+    so a hand-edited figure cannot drift away from the data it summarises.
+    """
+    rows = doc["rows"]
+    out = ["| count | what is counted |", "|---|---|"]
+    out.append("| %d | works in the table |" % len(rows))
+    for layer in LAYERS:
+        out.append("| %d | in the %s layer |" % (sum(1 for r in rows if r["layer"] == layer), layer))
+    out.append("| %d | whose quotation mentions the gap it is used for |"
+               % sum(1 for r in rows if quote_mentions_gap(r)))
+    out.append("| %d | whose quotation does not |"
+               % sum(1 for r in rows if not quote_mentions_gap(r)))
+    out.append("| %d | measured only after collapsing line breaks (quote or passed-over sentence) |"
+               % sum(1 for r in rows if r.get("quote_spans_wrap")
+                     or r.get("quote_alternative_spans_wrap")))
+    out.append("| %d | read through a route other than the url cited |"
+               % sum(1 for r in rows if r.get("measured_via")
+                     and r.get("measured_via") != r.get("url")))
+    for aspect in sorted(ASPECTS):
+        n = sum(1 for r in rows if r.get("unsupported_aspect") == aspect)
+        if n:
+            out.append("| %d | cannot be supported for %s |" % (n, aspect))
+    return out
+
+
 def history_note(lines=None):
     """How much of the history was written under the present rule.
 
@@ -1320,6 +1361,10 @@ def render(doc=None):
     if note:
         out.append(note)
         out.append("")
+    out.append("What the twenty-four rows add up to, recomputed from `competitors/rows.json`:")
+    out.append("")
+    out.extend(summary_lines(doc))
+    out.append("")
     for layer in LAYERS:
         rows = [r for r in doc["rows"] if r["layer"] == layer]
         out.append(HEADS[layer])
@@ -1625,6 +1670,11 @@ def selftest():
         None, None, {"body_sha256": "bbbb", "body_route": "raw"}) == (False, False)
     c["a_reading_from_before_routes_were_recorded_is_a_first_reading"] = body_verdict(
         "aaaa", None, {"body_sha256": "bbbb", "body_route": "raw"}) == (False, False)
+    c["the_summary_counts_rows_not_prose"] = (
+        "| %d | works in the table |" % len(doc["rows"]) in summary_lines(doc))
+    moved_aspect = json.loads(json.dumps(doc))
+    moved_aspect["rows"][0]["unsupported_aspect"] = "no_weights"
+    c["a_changed_aspect_changes_the_summary"] = summary_lines(moved_aspect) != summary_lines(doc)
     c["the_line_count_says_how_many_predate_the_rule"] = history_note(
         ['{"reading_keys": 2}', '{"reading_keys": 2}', "{}"]
     ) == ("Of the 3 lines recorded so far, 2 declare that field list and 1 was written "

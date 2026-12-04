@@ -12,6 +12,33 @@ Each probe appends one line to `competitors/history.jsonl`: the date, how many r
 
 Of the 20 lines recorded so far, 1 declares that field list and 19 were written before it.
 
+What the twenty-four rows add up to, recomputed from `competitors/rows.json`:
+
+| count | what is counted |
+|---|---|
+| 24 | works in the table |
+| 10 | in the upstream layer |
+| 8 | in the peer layer |
+| 4 | in the downstream layer |
+| 2 | in the adjacent layer |
+| 17 | whose quotation mentions the gap it is used for |
+| 7 | whose quotation does not |
+| 18 | measured only after collapsing line breaks (quote or passed-over sentence) |
+| 0 | read through a route other than the url cited |
+| 1 | cannot be supported for no_analysis |
+| 2 | cannot be supported for no_binding |
+| 1 | cannot be supported for no_deployment |
+| 2 | cannot be supported for no_execution |
+| 2 | cannot be supported for no_implementation |
+| 1 | cannot be supported for no_mapping |
+| 2 | cannot be supported for no_parser |
+| 1 | cannot be supported for no_provenance |
+| 1 | cannot be supported for no_runtime |
+| 2 | cannot be supported for no_threshold |
+| 2 | cannot be supported for no_transparency_log |
+| 6 | cannot be supported for no_verifier |
+| 1 | cannot be supported for no_weights |
+
 ## Upstream: the specifications this repository reviews
 
 - **draft-prakash-aip** — Partial, read 2026-12-05 — <https://datatracker.ietf.org/doc/draft-prakash-aip/> — we lack: an execution of their §3.4 wildcard semantics against a running implementation; we read the draft and re-implement its rules in our own files — found only after collapsing line breaks: quote, passed-over sentence
