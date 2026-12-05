@@ -147,7 +147,7 @@
 
 | 工作 | 层 | 引文类型 | 字数 | 引文前面印着什么 | 原话（英文） | 同时放弃的另一句 | 放弃它的理由（机器可查的缺陷码） | 为什么选这句不选那句 | 不能用它来支持什么（缺口码） | 引文是否真的提到该能力 | 引文里指向该缺口的短语 | 这句话支持哪半句、不支持哪半句 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-已记录 36 行，其中 17 行按现行字段表比较，19 行写在该规则之前。
+已记录 37 行，其中 18 行按现行字段表比较，19 行写在该规则之前。
 
 下面的数量从 `competitors/rows.json` 重算，页面逐行与数据对账：
 
@@ -161,7 +161,7 @@
 | 19 | 引文本身提到了它被用来支撑的缺口 |
 | 7 | 引文没有提到 |
 | 20 | 只能在折叠换行后才对得上原文 |
-| 0 | 走了与所引 url 不同的路线 |
+| 1 | 走了与所引 url 不同的路线 |
 | 1 | 不能用来支持：no_analysis |
 | 2 | 不能用来支持：no_binding |
 | 2 | 不能用来支持：no_deployment |
@@ -204,6 +204,8 @@
 引文跨了块边界的 13 行里，收掉那一块的是哪个标签也记下了：h2 在 2 行，未标标签 在 12 行（一行跨几种就各计一次）。收掉的 p 是段落，li 是列表项，br 只是换行，未标标签是指页面正文自己带着这个断点、前面没有闭合标签。其中 2 行跨过的边界是页面收掉一个标题的地方，那样的两边根本不是同一段行文（assay-metrics、touchstone）。
 
 2 行被标题切断，标题原文照印、不作改写：assay-metrics：“Open profile: privileged-mcp-action/v0”；touchstone：“Feature flags and targets”。这些字是页面放在两段之间的；跨过它把两句连起来，是我们做的。
+
+引文被标题切开的地方，两半按读到的顺序照印，好让这个拼接经得起看：assay-metrics 读作：Open profile: privileged-mcp-action/v0 | privileged-mcp-action/v0 | is a composition and verification contract over evidence records that already exist: what a | privileged MCP tool call decided, what was observed of its effect, and what stays unproven.；touchstone 读作：Feature flags and targets | touchstone-identity default: Ed25519 signing + verification, all platforms.。存的引文没有改；这是同一段文字，在页面自己给的边界上切开。
 
 引文提不到它所支撑缺口的 7 行：macaroons（no_analysis）、openfga（no_runtime）、rfc9396（no_parser）、rfc9943（no_verifier）、scitt-ai-receipt（no_verifier）、spdx-3-completeness（no_binding）、vc-dm-2（no_verifier）。
 

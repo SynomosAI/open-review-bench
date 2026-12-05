@@ -10,7 +10,7 @@ A page can be rewritten around the sentence we quote from it: the words we cite 
 
 Each probe appends one line to `competitors/history.jsonl`: the date, how many rows were read, which of them moved since the line before, and a digest of the readings. Each line also names the hash of the line before it, so a line edited or removed in the middle breaks every link after it. The checker refuses this page if its readings disagree with the last line, so a row cannot move back to an older reading without a probe recording it. A chain alone says nothing about its end, so the checker also compares the file with the previous commit: a working copy that is not an extension of it is refused, and lines cut off the end cannot pass as a shorter history. The digest and the list of rows that moved are computed over the same fields, so a digest that changes must name at least one row that moved; the checker refuses a line where the two disagree. Lines written before that rule digested a wider field list than they compared; they are left exactly as published, and the rule holds between lines that declare it. When the readings list itself gains a column, the line says the two are not comparable and names no row: comparing a narrower list with a wider one would report the whole table as moved, which is the table inventing a change out of its own bookkeeping. Each line also records the sentences on either side of every quotation, with a short fingerprint and its first words, so a sentence that leaves is named in the line where it left and not only in a live comparison: a later reader cannot fetch the sentence the page has already dropped. The two pages are compared on those words, not on how many there are: a Chinese page that retranslated or shortened a departed sentence is refused, because the same sentence has to read the same on both.
 
-Of the 36 lines recorded so far, 17 declare that field list and 19 were written before it.
+Of the 37 lines recorded so far, 18 declare that field list and 19 were written before it.
 
 What the twenty-four rows add up to, recomputed from `competitors/rows.json`:
 
@@ -24,7 +24,7 @@ What the twenty-four rows add up to, recomputed from `competitors/rows.json`:
 | 19 | whose quotation mentions the gap it is used for |
 | 7 | whose quotation does not |
 | 20 | measured only after collapsing line breaks (quote or passed-over sentence) |
-| 0 | read through a route other than the url cited |
+| 1 | read through a route other than the url cited |
 | 1 | cannot be supported for no_analysis |
 | 2 | cannot be supported for no_binding |
 | 2 | cannot be supported for no_deployment |
@@ -67,6 +67,8 @@ A quotation is one sentence only if the page wrote it as one: 26 of 26 rows reco
 Of the 13 rows whose quotation crosses a block boundary, what closed the block is on record: h2 in 2, unknown in 12 (a row counts once per kind it crosses). A closed p is a paragraph, a closed li a list item, a br only a line, and unknown means the page's text carried the break with no closing tag in front of it. 2 of those rows cross a boundary where the page closed a heading, and there the words on either side are not one passage of prose at all: assay-metrics, touchstone.
 
 2 rows are cut by a heading, and what the heading said is printed, not summarised: assay-metrics: “Open profile: privileged-mcp-action/v0”; touchstone: “Feature flags and targets”. The page put those words between the two halves; the join across them is ours.
+
+Where a heading cuts a quotation, the halves are printed as they were read, in order, so the join can be judged: assay-metrics reads: Open profile: privileged-mcp-action/v0 | privileged-mcp-action/v0 | is a composition and verification contract over evidence records that already exist: what a | privileged MCP tool call decided, what was observed of its effect, and what stays unproven.; touchstone reads: Feature flags and targets | touchstone-identity default: Ed25519 signing + verification, all platforms.. The stored quotation is unchanged; this is the same text cut at the page's own boundary.
 
 The 7 rows whose quotation does not mention the gap it is used for: macaroons (no_analysis), openfga (no_runtime), rfc9396 (no_parser), rfc9943 (no_verifier), scitt-ai-receipt (no_verifier), spdx-3-completeness (no_binding), vc-dm-2 (no_verifier).
 
@@ -240,7 +242,7 @@ The 7 rows whose quotation does not mention the gap it is used for: macaroons (n
     one of them, verbatim: "Section 8 and Section 9 pull them apart and require each to be reported as a result a verifier renders, not a caveat a reader has to remember."
     one of them, verbatim: "It does *not* follow that a -00 receipt is accepted by a -01 verifier -- acceptance is a separate question, answered in the next paragraph."
     one of them, verbatim: "A receipt carrying an out-of-vocabulary verdict, an unknown member, an impossible instant, an empty or over-long identifier, or contradictory simulation markers would have passed a permissive -00 verifier and is malformed here."
-- **falsify / PRML** — Partial, read 2026-12-05 — <https://raw.githubusercontent.com/falsify-dev/falsify/main/README.md> — we lack: a locked numeric threshold: our stations print pass or fail on their own checks, and no bar is hashed before a run and re-checked after it
+- **falsify / PRML** — Partial, read 2026-12-05 — <https://raw.githubusercontent.com/falsify-dev/falsify/main/README.md> — we lack: a locked numeric threshold: our stations print pass or fail on their own checks, and no bar is hashed before a run and re-checked after it — measured via api.github.com
   - what they specify: a claim format written before the run - metric, comparator, threshold, dataset hash, seed - locked to a SHA-256 hash, with PASS / FAIL / TAMPERED decided against that hash afterwards
   - in their words (run): "**PRML** is an open format for writing down, before a test runs, what the test has to achieve: metric, comparator, threshold, dataset hash, seed."
   - the page prints, immediately before it: "-text-2026-10/)"

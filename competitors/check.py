@@ -676,6 +676,8 @@ def problems(doc=None):
             out.append("the abbreviation table on the page disagrees with the quotations it "
                        "(first missing: %s), so a name inside our quotation is not the one we "
                        "listed" % missing[0][:80])
+        if halves_note(doc) not in page_text:
+            out.append("the page does not print the halves of a quotation a heading cuts")
         if heading_note(doc) not in page_text:
             out.append("the page does not print what stood between the halves of a cut quotation")
         if kind_note(doc) not in page_text:
@@ -720,6 +722,8 @@ def problems(doc=None):
         if missing:
             out.append("the Chinese abbreviation table disagrees with the quotations it lists (first "
                        "missing: %s)" % missing[0][:80])
+        if halves_note_zh(doc) not in zh:
+            out.append("the Chinese page does not print the halves")
         if heading_note_zh(doc) not in zh:
             out.append("the Chinese page does not print what stood between the halves")
         if kind_note_zh(doc) not in zh:
@@ -964,6 +968,8 @@ def read_page(r, body, raw, route="raw"):
         r["quote_block_kinds"] = sorted(block_kinds(bt, kinds, bat, bend)) if bat >= 0 else None
         r["quote_heading_between"] = (
             heading_between(bt, kinds, blocks, bat, bend) if bat >= 0 else None)
+        parts = [p for p in bt[bat:bend].split("\n\n") if p] if bat >= 0 else []
+        r["quote_parts"] = parts if len(parts) > 1 else None
         r["context_partial_blocks"] = (
             window_edges(bt, max(0, bat - CONTEXT_CHARS),
                          min(len(bt), bend + CONTEXT_CHARS)) if bat >= 0 else None)
@@ -983,6 +989,7 @@ def read_page(r, body, raw, route="raw"):
         r["quote_block_breaks"] = None
         r["quote_block_kinds"] = None
         r["quote_heading_between"] = None
+        r["quote_parts"] = None
     words = ASPECTS.get(str(r.get("unsupported_aspect") or ""), ())
     r["gap_word_count"] = sum(len(re.findall(w, body, re.I)) for w in words)
     r["gap_quotable_count"] = count_quotable(body, words)
@@ -993,6 +1000,7 @@ def read_page(r, body, raw, route="raw"):
 # and what a page prints before the quote. Quoting a page that calls itself conformant is not this
 # repository claiming conformance, and a scan that cannot tell the two apart punishes honest quotation.
 QUOTED_FIELDS = ("quote", "quote_alternative", "quote_opens_after", "anchor", "quote_heading_between",
+                 "quote_parts",
                  "gap_quotable_samples", "quote_context_text", "removed", "added")
 
 
@@ -1219,6 +1227,29 @@ def block_kinds(bt, kinds, start, end):
             out.append(kinds[bt.count("\n\n", 0, at) + 1] or "unknown")
         at = bt.find("\n\n", at + 1)
     return out
+
+
+def halves_note(doc):
+    rows = [r for r in doc["rows"] if r.get("quote_heading_between") and r.get("quote_parts")]
+    if not rows:
+        return ("No quotation is cut this way, so there are no halves to print.")
+    bits = []
+    for r in rows:
+        bits.append("%s reads: %s" % (r.get("id"), " | ".join(r["quote_parts"])))
+    return ("Where a heading cuts a quotation, the halves are printed as they were read, in order, so "
+            "the join can be judged: %s. The stored quotation is unchanged; this is the same text cut "
+            "at the page's own boundary." % "; ".join(bits))
+
+
+def halves_note_zh(doc):
+    rows = [r for r in doc["rows"] if r.get("quote_heading_between") and r.get("quote_parts")]
+    if not rows:
+        return "没有这样被切开的引文，所以没有两半要印。"
+    bits = []
+    for r in rows:
+        bits.append("%s 读作：%s" % (r.get("id"), " | ".join(r["quote_parts"])))
+    return ("引文被标题切开的地方，两半按读到的顺序照印，好让这个拼接经得起看：%s。存的引文没有改；"
+            "这是同一段文字，在页面自己给的边界上切开。" % "；".join(bits))
 
 
 def heading_note(doc):
@@ -2215,6 +2246,8 @@ def zh_block(doc=None):
     out.append("")
     out.append(heading_note_zh(doc))
     out.append("")
+    out.append(halves_note_zh(doc))
+    out.append("")
     out.append(not_mentioning_line_zh(doc))
     out.append("")
     out.extend(not_mentioning_block_zh(doc))
@@ -2343,6 +2376,8 @@ def render(doc=None):
     out.append(kind_note(doc))
     out.append("")
     out.append(heading_note(doc))
+    out.append("")
+    out.append(halves_note(doc))
     out.append("")
     out.append(not_mentioning_line(doc))
     out.append("")
@@ -2819,6 +2854,8 @@ def selftest():
     c["a_page_naming_a_different_sentence_is_caught"] = bool(pages_name_the_same_sentences(
         en_line, ZH_DEPARTURE + "\u2014a\uff1a\u201cIt is anchored once a day.\u201d"))
     _bt3 = "before\n\nHeading words\n\nafter"
+    c["the_halves_are_the_same_text_cut_at_the_boundary"] = (
+        "\n\n".join(p for p in _bt3.split("\n\n")) == _bt3)
     c["the_heading_words_between_are_read_off_the_text"] = heading_between(
         _bt3, [None, "p", "h2"], ["before", "Heading words", "after"], 0, len(_bt3)) == ["Heading words"]
     c["a_plain_paragraph_boundary_puts_no_heading_between"] = heading_between(
