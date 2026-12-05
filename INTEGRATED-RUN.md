@@ -45,3 +45,18 @@ Rules:
 - Layer 6: uibc-core 0.5.8 is on PyPI; provenance and lab bundle still open, recorded as such.
 
 Verdicts: provenance PASS; instrument PASS within scope; cases PASS within scope; silent-failure layer registered, pattern run pending; claim layer ready; external rerun partial; release surface FAIL until provenance and lab bundle land. No layer covers another.
+
+
+## Reuse in your own repo
+
+Call the workflow from your own repository; no issue here is required:
+
+```yaml
+jobs:
+  integrated:
+    uses: SynomosAI/open-review-bench/.github/workflows/integrated-run.yml@main
+```
+
+Security: the workflow is public and runs in your repository with your token. It needs no secrets and asks only for contents: read and issues: write. Pin a commit SHA instead of main if you want the code frozen.
+
+Records: a reused run writes its record in your repository. Nothing is sent here automatically. To put the record on the public wall, open a review-request issue here with the run link; the record then stands in both places.
