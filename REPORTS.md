@@ -4,10 +4,29 @@ Every run on this bench leaves a public record. This page collects them: who ran
 
 ## Outside records on this bench
 
-- Brennan Zambo — first outside review request, issue #24.
-- Konrad Gruszka (b7n0de) — rats-verifier-outcome-fixtures v7.6.3 public run record, five Pythons, issue #25.
-- Kashish Kanojia (Creduent) — rotation continuity PASS within scope; delegation-token attenuation PASS within scope after a widening-hop negative control, issue #26.
-- Boseon Jang (DSTE) — rollback claim scoped to a lab-verified prototype result, issue #23.
+Two people with no relationship to this repository ran something we publish and wrote it up in a public
+issue. Each is a run report, not a signed witness: neither account has been verified as the person named,
+and neither ran the bench end to end.
+
+- Brennan Zambo (zambodotdev, author of AER-1) — recomputed the published AER-1 sample receipt with his
+  own canonicalizer: 678 canonical bytes, the same digest, and `declaration_hash` from the same bytes;
+  the envelope signature is out of scope by his own statement. [issue #24](https://github.com/SynomosAI/open-review-bench/issues/24)
+- Konrad Gruszka (b7n0de, COSE receipts and the MMR profile) — fresh clone of
+  rats-verifier-outcome-fixtures at 8140022a, two runs on Linux x86_64 under Python 3.10.12, 3.11.15,
+  3.12.15, 3.13.16 and 3.14.8, all PASS; package 92 entries with an archive digest that matches the
+  Windows record at both ends. His own words: "a run report, not a signed witness record." [issue #25](https://github.com/SynomosAI/open-review-bench/issues/25)
+
+Both lines are in `claims/outside_receipts.jsonl` with the scope each reviewer stated and
+`review_status: public run report, unsigned`. Cite a verdict by its issue link above; the issue is the
+stable record.
+
+## Records about outside material that are ours, not theirs
+
+- Creduent ([issue #26](https://github.com/SynomosAI/open-review-bench/issues/26)) — the claim is theirs;
+  the signature check is ours, and the issue says so in the words "Independent check by the bench
+  operator". No delegation-token run exists yet, so this is not an outside record and is not counted as one.
+- DSTE ([issue #23](https://github.com/SynomosAI/open-review-bench/issues/23)) — the claim itself states
+  that independent external reproduction is pending. Recorded as INCONCLUSIVE, not as an outside record.
 
 ## Our runs of outside material
 
@@ -25,28 +44,32 @@ Clone this repo, run python probe.py --selftest, then open one issue with a clai
 
 ## Statistics and trends (2026-12-05)
 
-- Outside records on this bench: 4 (issues #23, #24, #25, #26).
-- External rerun receipts of our material: 4 people, 8 receipts.
+- Outside records on this bench: 2 (issues #24, #25). Both are run reports written by the reviewer;
+  none is a signed witness, and neither covers the bench end to end.
+- External rerun receipts of our material: 2 people, 2 receipts.
 - Our runs of outside material recorded above: 8 projects.
-- Verdicts so far: PASS within scope 3, INCONCLUSIVE 1 (later closed by a negative control), scoped prototype claim 1.
-- Finding categories seen: environment assumptions (git HEAD, missing runtime package), process-tree timeout handling, scope stated wider than evidence.
-- Trend: every INCONCLUSIVE so far closed once a negative control arrived; outside records moved from review requests to self-filed run reports within two days.
+- Verdicts so far: PASS within scope 1 (#25), INCONCLUSIVE 1 (#23, closed once scope was stated),
+  scoped prototype claim 1 (#24).
+- Finding categories seen: environment assumptions (git HEAD, missing runtime package), process-tree
+  timeout handling, scope stated wider than evidence.
+- Trend: the first two outside run reports arrived two days apart, both for single artefacts rather than
+  for the bench as a whole; the invitation in #12 has still not produced a run.
 
 ## Charts
 
 ```mermaid
 pie title Verdicts so far
-  "PASS within scope" : 3
-  "INCONCLUSIVE, later closed" : 1
+  "PASS within scope" : 1
+  "INCONCLUSIVE, closed once scope was stated" : 1
   "Scoped prototype claim" : 1
 ```
 
 ```mermaid
 xychart-beta
-  title "Records by week"
+  title "Records by week (bench-wide records we can point at)"
   x-axis [Nov W4, Dec W1]
   y-axis "Records" 0 --> 10
-  bar [3, 9]
+  bar [3, 7]
 ```
 
 ```mermaid
@@ -80,7 +103,7 @@ Only joint receipts go on this wall; names never run ahead of the receipts.
 
 - Scoped verdicts: missing evidence is named, never passed (issue #26: INCONCLUSIVE closed only after a negative control arrived).
 - Provenance you can recheck: every verdict links its sample, hashes, and commands (issue #24: 678 canonical bytes recomputed by both sides).
-- Outside records, not self-praise: 4 people, 8 external rerun receipts; first outside record filed by its author (issue #24).
+- Outside records, not self-praise: 2 people, 2 external run reports (#24, #25), both single-artefact and unsigned; the bench's own end-to-end run is still ours.
 - Medical-device grounding: UC30 lifecycle cases run on this bench (defects=0, result=PASS).
 
 ## Environment matrix
@@ -97,11 +120,11 @@ Outside records are growing week over week, and verdicts are closing faster as n
 
 | Record | Verdict | Evidence |
 |---|---|---|
-| #26 Creduent rotation | PASS within scope | signature verified independently |
-| #26 Creduent delegation | PASS within scope | narrowing chain + widening control rejected |
-| #25 rats v7.6.3 | PASS | five Pythons, archive digest |
-| #24 AER-1 sample | recompute matched | first outside record |
-| #23 DSTE rollback | HUMAN | scope named, reproduction pending |
+| [#26](https://github.com/SynomosAI/open-review-bench/issues/26) Creduent rotation | PASS within scope | signature checked by us, not by an outsider; see the issue's own wording |
+| [#26](https://github.com/SynomosAI/open-review-bench/issues/26) Creduent delegation | not decidable yet | no token-chain sample with a widening hop; negative control still missing |
+| [#25](https://github.com/SynomosAI/open-review-bench/issues/25) rats v7.6.3 | PASS | five Pythons on Linux, archive digest; outside run report, unsigned |
+| [#24](https://github.com/SynomosAI/open-review-bench/issues/24) AER-1 sample | recompute matched | 678 canonical bytes by the author's own canonicalizer; unsigned |
+| [#23](https://github.com/SynomosAI/open-review-bench/issues/23) DSTE rollback | HUMAN | scope named, reproduction pending |
 
 ## Failure taxonomy
 

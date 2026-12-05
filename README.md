@@ -13,7 +13,10 @@ exit condition met on paper) and ten that followed it, each one a defect found b
 bench rather than by reading about it. Nothing here is offered to an outsider as a service,
 and this repository takes no review requests on anyone's behalf: the single request for an
 independent run ([#12](https://github.com/SynomosAI/open-review-bench/issues/12)) still has no
-answer from outside.
+answer from outside. Two people did come on their own terms - two unsigned run reports on single
+artefacts ([#24](https://github.com/SynomosAI/open-review-bench/issues/24),
+[#25](https://github.com/SynomosAI/open-review-bench/issues/25)) - and neither is an end-to-end run
+of the bench. 外部来过两份未签名运行报告（#24、#25），各只覆盖一件材料，都不是整台复跑。
 
 **What it is, in one sentence:** You write one sentence about an assurance case; a matcher with no
 model in it answers with the named field that cannot be closed, or says a human must look.

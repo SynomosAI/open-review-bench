@@ -1,16 +1,16 @@
 {
- "at": "2026-12-04T12:40:03+0800",
+ "at": "2026-12-05T23:14:24+0800",
  "stations": [
   {
    "station": "environment",
    "ok": true,
-   "detail": "python 3.13.18, cryptography 45.0.7",
+   "detail": "python 3.13.18, cryptography 51.0.1",
    "extra": {}
   },
   {
    "station": "probe self-test",
    "ok": true,
-   "detail": "9 checks",
+   "detail": "18 checks",
    "extra": {
     "checks": {
      "english_gap_field_hits_card": true,
@@ -21,7 +21,16 @@
      "states_its_permissions": true,
      "one_shape_per_outcome": true,
      "table_in_every_reply": true,
-     "deterministic": true
+     "deterministic": true,
+     "try_gap_example": true,
+     "try_subject_example": true,
+     "try_human_example": true,
+     "field_name_reaches_its_card": true,
+     "near_duplicate_same_card": true,
+     "different_gaps_stay_different_cards": true,
+     "cards_never_repeat_in_one_match": true,
+     "concept_paraphrases_hit_cards": true,
+     "concept_negative_controls": true
     }
    }
   },
@@ -54,10 +63,10 @@
   {
    "station": "gap cards",
    "ok": true,
-   "detail": "19 cards, 2/9/8",
+   "detail": "21 cards, 2/11/8",
    "extra": {
     "checks": {
-     "nineteen": true,
+     "card_count_matches_table": true,
      "every_card_has_owner": true,
      "every_card_has_rerun": true,
      "theory_values_known": true,
@@ -65,7 +74,7 @@
      "no_false_claim": true,
      "bilingual": true,
      "english_first": true,
-     "counts_sum_to_nineteen": true
+     "counts_sum_to_card_count": true
     }
    }
   },
@@ -143,17 +152,17 @@
   {
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "lifecycle v1 stages=13 classes=4 codes=41 records=105 supplier=25 closures=19 reports=20 quotes=3/ok stage_quotes=12/13 ",
+   "detail": "lifecycle v1 stages=13 classes=4 codes=49 records=113 graded=113 ungraded=0 records_sha256=890cccd06f350dd8 set_complete",
    "extra": {}
   },
   {
    "station": "lifecycle field mutation",
    "ok": true,
-   "detail": "mutation v1 blanks=699 moved=462 silent=2 silent_keys=status,supplier / reverse v1 undetermined=45 filled_blanks=12 move",
+   "detail": "mutation v1 records_sha256=890cccd06f350dd8 blanks=738 moved=506 silent=2 silent_keys=status,supplier / reverse v1 recor",
    "extra": {
-    "mutation": "mutation v1 blanks=699 moved=462 silent=2 silent_keys=status,supplier",
-    "reverse": "reverse v1 undetermined=45 filled_blanks=12 moved=9 stayed=36 stayed_ids=L4-clin,L6-udi,L8-change,L9-unknown-stage,S2-no-tier,S3-no-qual,S5-critical-no-notice,S6-tier2-no-flowdown,L17-re-eval,L18-trace,L19-vigilance-undated,L20-sw-unpinned,S8-tier3-no-chain,S9-outsourced-no-process,S10-flowdown-incomplete,C2-iib-no-rationale,C3-iib-unknown-class,C5-iii-no-opinion,C8-ivd-no-analytical,C9-ivd-undated,S12-t3-chain-absent,S13-t3-chain-unknown,S14-t3-chain-self,S15-t3-outsource-no-verification,S18-t3-critical-no-notice,S19-t3-no-qual,S21-t3-chain-no-ref,F3-no-containment,F4-no-root-cause,F5-no-action,F6-no-effectiveness,F12-ghost-vigilance,F13-wrong-record-type,R3-ghost-closure,R11-class-without-window,R07-report-date-missing",
-    "vacuity": "vacuity v1 records=105 differs_from_always_pass=73 differs_from_always_fail=77 by_kind=closure=15/19,report=14/20,stage=25/41,supplier=19/25"
+    "mutation": "mutation v1 records_sha256=890cccd06f350dd8 blanks=738 moved=506 silent=2 silent_keys=status,supplier",
+    "reverse": "reverse v1 records_sha256=890cccd06f350dd8 undetermined=53 filled_blanks=30 moved=16 stayed=37 stayed_ids=L4-clin,L6-udi,L8-change,L9-unknown-stage,S2-no-tier,L17-re-eval,L18-trace,L19-vigilance-undated,L20-sw-unpinned,S9-outsourced-no-process,C2-iib-no-rationale,C3-iib-unknown-class,C5-iii-no-opinion,C8-ivd-no-analytical,C9-ivd-undated,L13-evidence-kind-absent,L14-ref-malformed,L15-kind-unknown,S12-t3-chain-absent,S13-t3-chain-unknown,S14-t3-chain-self,S15-t3-outsource-no-verification,S18-t3-critical-no-notice,S21-t3-chain-no-ref,F3-no-containment,F4-no-root-cause,F5-no-action,F6-no-effectiveness,F12-ghost-vigilance,F13-wrong-record-type,R3-ghost-closure,R11-class-without-window,F13-closure-anonymous,F14-step-ref-malformed,R07-report-date-missing,S23-ref-malformed,S24-qual-kind-unknown",
+    "vacuity": "vacuity v1 records_sha256=890cccd06f350dd8 records=113 differs_from_always_pass=81 differs_from_always_fail=85 by_kind=closure=17/21,report=14/20,stage=29/45,supplier=21/27"
    }
   },
   {
@@ -165,7 +174,7 @@
   {
    "station": "card twins",
    "ok": true,
-   "detail": "19/19 cards survived a lookalike",
+   "detail": "21/21 cards survived their lookalike",
    "extra": {}
   },
   {
@@ -224,10 +233,19 @@
    "ok": true,
    "detail": "\"broken\": 0,",
    "extra": {}
+  },
+  {
+   "station": "every python file parses",
+   "ok": true,
+   "detail": "parses: tree clean, 17 self-checks (base64 in .py/.json/.md, truncation, non-UTF-8, jsonl per line, undeclared prose, tombstones)",
+   "extra": {
+    "tree": 0,
+    "selftest": 0
+   }
   }
  ],
- "passed": 24,
+ "passed": 25,
  "skipped": 0,
  "failed": 0,
- "total": 24
+ "total": 25
 }

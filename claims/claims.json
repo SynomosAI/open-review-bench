@@ -1,5 +1,5 @@
 {
-  "note": "Every positive claim this repository makes about itself, with the weakest honest level and the artefact that decides it. A level above E2 needs an independent receipt in claims/outside_receipts.jsonl, which is empty, so nothing may be written as E3 or E4. The ladder is defined in docs/evidence-levels.md. The `refused` block holds claims we are not making: the checker refuses to let one be asserted while it is unsupported, and complains if it ever becomes supportable.",
+  "note": "Every positive claim this repository makes about itself, with the weakest honest level and the artefact that decides it. A level above E2 needs an independent receipt in claims/outside_receipts.jsonl. Two such receipts exist since 2026-12-04 (#24 and #25, both unsigned run reports on single artefacts), and neither covers this repository as a whole, so no claim here is written above E2. The ladder is defined in docs/evidence-levels.md. The `refused` block holds claims we are not making: the checker refuses to let one be asserted while it is unsupported, and complains if it ever becomes supportable.",
   "checked_on": "2026-12-02",
   "claims": [
     {
@@ -59,7 +59,7 @@
       "evidence": {
         "path": "interop/filed.jsonl",
         "command": "python interop/filed.py --selftest",
-        "note": "the channel exists and its format is tested; the file is 0 bytes, which is the honest count of filings"
+        "note": "the channel exists and its format is tested; interop/filed.jsonl is still 0 bytes, which is the honest count of filings through the pull-request door. The two outside run reports (#24, #25) came in as issues and are recorded in claims/outside_receipts.jsonl, not here"
       }
     }
   ],

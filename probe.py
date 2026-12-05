@@ -11,7 +11,8 @@ things:
   unknown        we do not hold anything matching; here is what to paste so a person can act
 
 It never claims to have reviewed anything, and it never says a finding is valid.
-Deterministic string matching only: same text in, same answer out, no API key, no network.
+Deterministic matching only (field names, aliases, and fixed concept patterns):
+same text in, same answer out, no API key, no network.
 
 Two vocabularies, and they are not the same words. On stdout the state is one of
 `known-gap`, `known-subject`, `unknown`, `unknown-empty`, `unknown-human` — an internal name
@@ -112,6 +113,21 @@ ZH_ALIASES = {
     "外部复跑": "independent_replay", "外部人跑过": "independent_replay", "别人跑过": "independent_replay",
 }
 
+# Fixed concept patterns: ordinary paraphrases that should land on the same card as the
+# field name. Still deterministic and auditable: every pattern is listed here, and the
+# selftest carries positive cases plus negative controls (scoped evidence, "in order to").
+CONCEPT_PATTERNS = [
+    ("claim", r"\b(guarantee|guarantees|guaranteed|never fails?|no mistakes?|always (correct|safe|compliant)|fully compliant|complete compliance|zero risk|foolproof|100%\s*(safe|compliant|correct)|ensures? (full )?compliance|eliminates? all risk)\b", 3),
+    ("duplicate_item", r"\b(booked twice|same item twice|double[- ]counted|counted twice|duplicate booking)\b", 2),
+    ("scope_covers_act", r"\b(inside|outside|beyond|within) (the )?scope\b|\b(scope|permission) covers (this|the) (act|action|operation)\b", 2),
+    ("authority_ref", r"\b(which clause|authori[sz]ing clause|legal basis|clause allows|authority clause)\b", 2),
+    ("stage_evidence", r"\b(evidence|proof) (for|at) (each|this|the) stage\b|\bstage[- ]by[- ]stage evidence\b", 2),
+    ("verifier_declared", r"\b(external verifier|verifier conforms|checker version|verification tool version)\b", 2),
+    ("independent_replay", r"\b(third[- ]party|outside team|someone else) (ran|reran|reproduced|recomputed)\b|\bindependent(ly)? (ran|reran|reproduced|verified)\b", 2),
+    ("order", r"\b(events?|entries|records?) (out of order|in the wrong order|sequence is legal|order is legal)\b|\bwrong event order\b", 2),
+    ("receipt_size_binding", r"\b(tree size|signed root|receipt size) (changed|mismatch|does not match|doesn't match)\b", 2),
+]
+
 
 def load_json(path):
     with open(path, encoding="utf-8") as f:
@@ -169,6 +185,9 @@ def match(text, gaps, subjects):
         for zh, mapped in ZH_ALIASES.items():
             if mapped == field and any(zh in c for c in cjk):
                 score += 2
+        for concept_field, pattern, weight in CONCEPT_PATTERNS:
+            if concept_field == field and re.search(pattern, low):
+                score += weight
         if score >= 2:
             hits.append((score, row))
     hits.sort(key=lambda x: -x[0])
@@ -339,6 +358,21 @@ def selftest():
     checks["near_duplicate_same_card"] = len(one_wording) >= 10 and all(one_wording.values())
     checks["different_gaps_stay_different_cards"] = cross == ["GAP-12", "GAP-17"]
     checks["cards_never_repeat_in_one_match"] = cross == list(dict.fromkeys(cross))
+    concept_cases = (
+        ("our tool guarantees no mistakes", "GAP-04"),
+        ("the same item was booked twice", "GAP-02"),
+        ("is this action inside the scope", "GAP-11"),
+        ("which clause allows this", "GAP-10"),
+        ("we need proof for each stage", "GAP-14"),
+        ("a third party reran it", "GAP-20"),
+    )
+    checks["concept_paraphrases_hit_cards"] = all(
+        card in [r["card"] for r in match(sentence, gaps, subjects)[0]]
+        for sentence, card in concept_cases)
+    checks["concept_negative_controls"] = (
+        match("in order to check the record", gaps, subjects)[0] == []
+        and reply("our tool guarantees no mistakes https://example.com python expected PASS",
+                  gaps, subjects, "records/all.jsonl")[0] == "known-subject")
 
     print(json.dumps({"ok": all(checks.values()), "checks": checks}, ensure_ascii=False, indent=2))
     return 0 if all(checks.values()) else 1

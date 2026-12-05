@@ -34,17 +34,17 @@ Rules:
 - AITB-Bench has no uibc-core preset and is not on PyPI yet.
 - This bench still matches some evidence at string level.
 
-## First integrated record (2026-12-05)
+## First integrated record (2026-12-05, re-measured 2026-12-05 23:1x on DESKTOP-IGJBTUB)
 
-- Layer 0: bench clone df00096; AITB-Bench clone 5802703; silent-failure-catalog main 4026213.
-- Layer 1: `aitb demo` 3/3 PASS, exit 0; `aitb selftest` 1 PASS / 3 FAIL, exit 1. The three failures are the negative controls failing as designed: the instrument turns red.
-- Layer 2: UC30 latest-main receipt 2026-12-04, defects=0, result=PASS, codes 43/43.
+- Layer 0: bench clone db31ef5 (this commit's parent); AITB-Bench at `D:\Workbuddy\00-总控台\bench`; silent-failure-catalog main 4026213.
+- Layer 1: `aitb selftest` 4 PASS / 0 FAIL, exit 0, run `20261205T231221_selftest` (three negative controls turned red as designed, the real pass stayed green). `aitb demo` **does not run**: `demo` is not a preset name (`FileNotFoundError: 找不到 preset 'demo'`), so the command printed on this page was wrong until today and is now recorded as wrong rather than quietly deleted.
+- Layer 2: UC30 run **executed here**, not quoted: `python uc30/run.py` -> `receipt v1 host=windows-amd64 python=3.13.18 commit=db31ef5 self_test=66/66 battery=28/28+4/4+2open coverage=38/38 sth=6/6 consistency=ok replay=true signing=ok defects=0 result=PASS`. The uibc conformance corpus (58 cases) was **not run** in this pass; a local uibc-core tree exists on this machine but was not the tree under record, so it stays not run.
 - Layer 3: catalog entry merged 2026-12-05 (PR #61, all 6 checks passed); per-pattern run pending.
-- Layer 4: `probe.py --selftest` passed its shown checks.
-- Layer 5: external rerun receipts stand at 4 people, 8 receipts (see REPORTS.md).
-- Layer 6: uibc-core 0.5.8 is on PyPI; provenance and lab bundle still open, recorded as such.
+- Layer 4: `probe.py --selftest` 18/18, including six paraphrase cases and two negative controls.
+- Layer 5: outside records stand at 2 people, 2 run reports (#24, #25), both single-artefact and unsigned; 0 end-to-end outside runs (see REPORTS.md).
+- Layer 6: uibc-core 0.5.8 is on PyPI; provenance and lab bundle still open, recorded as such; `publish_parity.py --selftest` 13/13.
 
-Verdicts: provenance PASS; instrument PASS within scope; cases PASS within scope; silent-failure layer registered, pattern run pending; claim layer ready; external rerun partial; release surface FAIL until provenance and lab bundle land. No layer covers another.
+Verdicts: provenance PASS; instrument PASS within scope (`selftest` only, `demo` unavailable); cases PASS for UC30 and NOT RUN for the uibc corpus; silent-failure layer registered, pattern run pending; claim layer ready; external rerun PARTIAL (two artefacts, no whole-bench run); release surface FAIL until provenance and lab bundle land. No layer covers another.
 
 
 ## Reuse in your own repo

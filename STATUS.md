@@ -2,7 +2,8 @@
 
 What works today, where the evidence is, and what it still cannot do. No adjective in this table is an achievement claim; each row points at something a reader can run or open.
 
-Last measured: 2026-12-01. 27 self-test checks pass across four scripts.
+Last measured: 2026-12-05. Acceptance 25 of 25 stations; probe selftest 18 checks; gap cards 2 covered / 11
+analogous / 8 undecidable over 21 cards.
 
 ## Works, with a link
 
@@ -12,6 +13,7 @@ Last measured: 2026-12-01. 27 self-test checks pass across four scripts.
 | The reply shape is fixed per outcome | [FORMATS.md](FORMATS.md), 4 shapes, self-test fails on drift | four shapes only; anything else is not expressible |
 | One issue gets one machine comment, never two | [#3](https://github.com/SynomosAI/open-review-bench/issues/3) shows the second trigger cancelled | relies on `concurrency`, not on the script |
 | 21 named gaps, each with an owner and a rerun command | [docs/coverage.md](docs/coverage.md) · `python gap-cards/gap_cards.py --selftest` | 2 covered / 11 analogous / 8 out of scope (19 are UC30 fields, 2 added for replay claims) — that is a small number |
+| Two people outside ran single artefacts we publish and wrote it up | [#24](https://github.com/SynomosAI/open-review-bench/issues/24) · [#25](https://github.com/SynomosAI/open-review-bench/issues/25) · `python receive/ingest.py --check` | both are unsigned run reports, each covering one artefact; nobody outside has run the bench end to end |
 | Any subject's whole history in one command | `python dossier/approval_dossier.py --records records/all.jsonl --subject '<s>'` | only subjects that already have records |
 | A seat may not sign for a person | `python human_sign.py selftest` (4 checks, refusal path included) | the demo key is labelled non-holder everywhere |
 | Weekly self-test with no human online | `selftest.yml`, Mondays 01:00 UTC | runs checks only; writes nothing |
@@ -27,7 +29,7 @@ Last measured: 2026-12-01. 27 self-test checks pass across four scripts.
 | Cross-issue memory | a near-duplicate sentence is not recognised | adding a deterministic similarity pass |
 | Medical 12-stage preset | only one case is walked through | domain work, not code |
 | Semantic understanding | wild phrasing falls to `HUMAN` | a model fallback, but it must be labelled a guess |
-| Reader statistics | GitHub shows us aggregate counts only, and they are zero | not fixable by us; and never to be described as "someone read it" |
+| Reader statistics | GitHub shows us aggregate counts only: 1 star, 0 watchers, 0 forks on 2026-12-05 | not fixable by us; and never to be described as "someone read it" |
 
 ## The one invitation, and who answered it
 
@@ -36,10 +38,12 @@ commands, one receipt, eight fields. Checked on the same day, the issue is open 
 comment - written by this repository's own echo, a string match against the gap cards that says it is
 not a review and not a verdict.
 
-So the honest reading of the door is: it is open, it is documented, and nobody outside has walked
-through it. Whether that is because nobody saw it or because nobody would is not something this page
-can tell, and the difference matters: watchers and forks are zero, and a zero that comes from silence
-is not evidence that the work was read and rejected.
+So the honest reading of the door, on 2026-12-05, is narrower than "nobody came" and wider than "someone
+verified us". Two people did come - #24 and #25 - and both ran a single artefact and wrote it up in an
+issue, not through #12. Nobody has run the bench end to end, nobody has signed anything, and the
+invitation in #12 still carries no outside comment. The lesson recorded here is about the invitation
+rather than about the visitors: what outsiders actually did was one command against one artefact, so the
+next version of the invitation is one-command and names a single artefact, not a bench-wide run.
 
 ## What this page is not
 

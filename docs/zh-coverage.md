@@ -7,7 +7,7 @@
 可以改；没有对照的页面，中文读者点进去看到的还是英文。这不是缺陷，只是事实，所以要写明。
 
 <!-- zh:start -->
-**23 pages carry a Chinese counterpart; 31 do not** (of 77 English pages).
+**23 pages carry a Chinese counterpart; 33 do not** (of 79 English pages).
 
 | Chinese page | mirrors | counterpart exists |
 |---|---|---|
@@ -35,7 +35,7 @@
 | `outreach/FG-TIDA-input-draft.zh-CN.md` | `outreach/FG-TIDA-input-draft.md` | yes |
 | `outreach/review-request.zh-CN.md` | `outreach/review-request.md` | yes |
 
-Pages with no Chinese counterpart: **31 of 77 English pages**. They are listed in full below, so a Chinese reader is not left guessing.
+Pages with no Chinese counterpart: **33 of 79 English pages**. They are listed in full below, so a Chinese reader is not left guessing.
 
 | page |
 |---|
@@ -47,6 +47,7 @@ Pages with no Chinese counterpart: **31 of 77 English pages**. They are listed i
 | `REPORTS.md` |
 | `TRIAL.md` |
 | `acceptance_report.md` |
+| `docs/adjacent-works.md` |
 | `docs/agmi-crosswalk.md` |
 | `docs/coverage.md` |
 | `docs/external-anchor.md` |
@@ -64,6 +65,7 @@ Pages with no Chinese counterpart: **31 of 77 English pages**. They are listed i
 | `docs/security.md` |
 | `docs/signing.md` |
 | `docs/uc30.md` |
+| `docs/witness-route.md` |
 | `docs/zh-drift.md` |
 | `finance_report.md` |
 | `gap-cards/gap_cards.md` |
