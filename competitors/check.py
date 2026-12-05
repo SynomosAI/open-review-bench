@@ -692,6 +692,8 @@ def problems(doc=None):
             out.append("the page does not say which tag closed the block a quotation crosses")
         if stitch_note(doc) not in page_text:
             out.append("the page does not say whether the quoted sentence crosses a block boundary")
+        if limits_block(doc) not in page_text:
+            out.append("the page does not collect what it cannot say in one place")
         if aspect_note(doc) not in page_text:
             out.append("the page does not say how many rows each gap kind rests on")
         if depth_note(doc) not in page_text:
@@ -746,6 +748,8 @@ def problems(doc=None):
             out.append("the Chinese page does not say which tag closed the block a quotation crosses")
         if stitch_note_zh(doc) not in zh:
             out.append("the Chinese page does not say whether a quoted sentence crosses a block")
+        if limits_block_zh(doc) not in zh:
+            out.append("the Chinese page does not collect what it cannot say")
         if aspect_note_zh(doc) not in zh:
             out.append("the Chinese page does not say how many rows each gap kind rests on")
         if depth_note_zh(doc) not in zh:
@@ -1456,6 +1460,49 @@ def depth_rows(doc, text):
     rows = [r for r in doc["rows"] if r.get("id") in depth]
     once = [r for r in rows if depth[r["id"]] == 1]
     return depth, rows, once
+
+
+def limits_index(doc):
+    """One place that says what this table cannot say, built from the same numbers as the paragraphs.
+
+    Every caveat below already appears further down, next to the count it belongs to. A reader who
+    wants to know what the table cannot support should not have to read six paragraphs to find out,
+    and an index built by hand would drift from them, so this is assembled from the same functions.
+    """
+    rows = doc["rows"]
+    thin = [r for r in rows if isinstance(r.get("page_blocks"), int) and 0 < r["page_blocks"] < 3]
+    tally = aspect_rows(doc)
+    single = sorted(a for a, ids in tally.items() if len(ids) == 1)
+    headed = [r for r in rows if r.get("quote_heading_between")]
+    cut = [r for r in rows if r.get("quote_parts")]
+    bits = [
+        "%d rows sit on a page with fewer than three markup blocks, so block counts say nothing about "
+        "them: %s" % (len(thin), ", ".join(sorted(str(r.get("id")) for r in thin)) or "none"),
+        "%d of %d gap kinds rest on a single row: %s"
+        % (len(single), len(tally), ", ".join(single) or "none"),
+        "%d quotations are cut by a page boundary at all, %d of them by a heading: %s"
+        % (len(cut), len(headed), ", ".join(sorted(str(r.get("id")) for r in headed)) or "none"),
+    ]
+    return bits
+
+
+def limits_block(doc):
+    bits = limits_index(doc)
+    return ("What this table cannot say, in one place: " + "; ".join(bits) + ".")
+
+
+def limits_block_zh(doc):
+    rows = doc["rows"]
+    thin = [r for r in rows if isinstance(r.get("page_blocks"), int) and 0 < r["page_blocks"] < 3]
+    tally = aspect_rows(doc)
+    single = sorted(a for a, ids in tally.items() if len(ids) == 1)
+    headed = [r for r in rows if r.get("quote_heading_between")]
+    cut = [r for r in rows if r.get("quote_parts")]
+    return ("这张表说不出什么，集中写在一处：%d 行的页面整篇不到三个标记块，块数在那些行上没有意义（%s）；"
+            "%d / %d 种缺口只靠一行（%s）；一共只有 %d 句引文被页面边界切开，其中 %d 句被标题切开（%s）。"
+            % (len(thin), "、".join(sorted(str(r.get("id")) for r in thin)) or "无",
+               len(single), len(tally), "、".join(single) or "无",
+               len(cut), len(headed), "、".join(sorted(str(r.get("id")) for r in headed)) or "无"))
 
 
 def aspect_rows(doc):
@@ -2455,6 +2502,8 @@ def zh_block(doc=None):
     out.append("")
     out.append(block_note_zh(doc))
     out.append("")
+    out.append(limits_block_zh(doc))
+    out.append("")
     out.append(aspect_note_zh(doc))
     out.append("")
     out.append(depth_note_zh(doc))
@@ -2593,6 +2642,8 @@ def render(doc=None):
     out.append(window_note(doc))
     out.append("")
     out.append(block_note(doc))
+    out.append("")
+    out.append(limits_block(doc))
     out.append("")
     out.append(aspect_note(doc))
     out.append("")
@@ -3099,6 +3150,13 @@ def selftest():
         "1 cut by a heading are not judged this way" in join_note({"rows": [
             {"id": "x", "quote_parts": ["Feature flags", "body"],
              "quote_heading_between": ["Feature flags"]}]}))
+    _d = {"rows": [{"id": "a", "unsupported_aspect": "k1", "page_blocks": 1},
+                   {"id": "b", "unsupported_aspect": "k2", "page_blocks": 9,
+                    "quote_parts": ["x", "y"], "quote_heading_between": ["h"]}]}
+    c["the_index_counts_the_same_rows_as_the_paragraphs"] = (
+        limits_index(_d)[0].startswith("1 rows sit on a page with fewer than three markup blocks")
+        and "2 of 2 gap kinds rest on a single row: k1, k2" in limits_index(_d)[1]
+        and "1 of them by a heading: b" in limits_index(_d)[2])
     c["a_kind_on_one_row_is_named_as_thin"] = (
         "1 of 2 kinds rest on a single row" in aspect_note({"rows": [
             {"id": "a", "unsupported_aspect": "k1"}, {"id": "b", "unsupported_aspect": "k2"},

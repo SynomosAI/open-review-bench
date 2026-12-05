@@ -197,6 +197,8 @@
 
 窗口是一个宽度，不是一段话：我们比对引文用的那份正文，换行早就被压平了，在上面数段落只能永远数出零，本页早先的版本就是这么数的。现在的数取自同一批字节的第二次读法，保留块边界：26 / 26 行有数，其中 18 行至少跨一个边界，最宽的窗口跨 21 个。这里的边界是标记位置——只在页面收掉某个块级标签的地方切——所以这说的是读的时候合看了几个标记块，不说段落，也不说章节。
 
+这张表说不出什么，集中写在一处：4 行的页面整篇不到三个标记块，块数在那些行上没有意义（in-toto-threshold、scitt-ai-receipt、spdx-3-completeness、verievals）；5 / 13 种缺口只靠一行（no_analysis、no_mapping、no_provenance、no_runtime、no_weights）；一共只有 2 句引文被页面边界切开，其中 2 句被标题切开（assay-metrics、touchstone）。
+
 每种缺口靠几行撑着，记在册上：no_verifier 靠 6 行（assay-metrics、rfc9943、scitt-ai-receipt、touchstone、vc-dm-2、wimse_chain）；no_threshold 靠 3 行（falsify、in-toto-threshold、tuf-threshold）；no_binding 靠 2 行（c2pa-2-2、spdx-3-completeness）；no_deployment 靠 2 行（sigstore-policy-controller、spire）；no_execution 靠 2 行（ai-act-12、aip）；no_implementation 靠 2 行（biscuit、rge-bench）；no_parser 靠 2 行（aat、rfc9396）；no_transparency_log 靠 2 行（sigstore-rekor、verievals）；no_analysis 靠 1 行（macaroons）；no_mapping 靠 1 行（aivs）；no_provenance 靠 1 行（slsa）；no_runtime 靠 1 行（openfga）；no_weights 靠 1 行（scorecard）。5 / 13 种只靠一行（no_analysis、no_mapping、no_provenance、no_runtime、no_weights）；对这些种类说一句关于“这类”的话，其实就是说一个页面。
 
 每行被读过几次也记在册上：26 行全部是 14 次，次数一样多，因为每次读数都覆盖所有行。所以这个数分不开任何两行；印出来是为了让"它分不开"这件事在页面上，而不是靠人假定。
