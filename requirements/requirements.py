@@ -22,6 +22,7 @@ import hashlib
 import json
 import os
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -250,7 +251,19 @@ def selftest():
     checks["a_bad_verdict_fails"] = bad(verdict="DONE")
     checks["no_history_fails"] = bad(history=[])
     checks["an_unknown_outcome_fails"] = bad(outcome="ZZ")
-    checks["verified_without_a_receipt_fails"] = (receipt_count() == 0 and bad(verdict="VERIFIED"))
+    # This check used to read the live ledger and assert that it was empty, so the day the first
+    # outside receipt arrived the selftest turned red for a reason that had nothing to do with the
+    # rule. It now builds the empty case explicitly, and a second check asserts the rule lets a
+    # VERIFIED requirement through when a receipt does exist - a test that could never run while
+    # the ledger was empty.
+    empty_root = tempfile.mkdtemp(prefix="requirements-selftest-")
+    checks["verified_without_a_receipt_fails"] = any(
+        "no outside receipt" in p
+        for p in problems(dict(base, requirements=[dict(ok, verdict="VERIFIED")]), root=empty_root))
+    live_verified = problems(dict(base, requirements=[dict(ok, verdict="VERIFIED")]))
+    checks["verified_with_a_receipt_is_not_refused_for_that_reason"] = (
+        receipt_count() == 0
+        or not any("no outside receipt" in p for p in live_verified))
     checks["missing_scope_fails"] = bad(review_scope="")
     checks["a_malformed_review_date_fails"] = bad(reviewed_on="2026-1-5")
     # fromisoformat refuses an unpadded month, so it is reported as "not a date" rather than
