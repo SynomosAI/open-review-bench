@@ -119,3 +119,24 @@ completeness rather than assert it, and nothing in this repository does that.
 
 So the honest count is now: 29 rows in the table, 5 names left on this page, 0 comparisons. Allowly is
 both on this page and in the table, and the two entries do not say different things about it.
+
+## What happened to the three gaps, one day later
+
+The row named three things we lacked. Two of them changed on 2026-12-06, and the third one changed for a
+reason worth writing down.
+
+1. **A checkpoint that commits a day's decisions as one set** — built: `records/checkpoints.py`, a record
+   per checkpoint carrying the row count, the head digest and the `prefix_sha256` of those rows byte for
+   byte, refusing six kinds of quiet edit, and the first record anchored in a comment outside this
+   repository so a holder does not need our word for it. See [ledger-checkpoint](ledger-checkpoint.md).
+2. **Which engine, over what input** — half built, and the half we were missing was the input. The receipt
+   now carries one root over every fixture file, recomputed by a second implementation that imports nothing
+   from the checker. See [receipt-inputs](receipt-inputs.md). It is a name for the bytes, not a judgement
+   that they are the right bytes.
+3. **An immutable policy edition, issued** — not built, and not buildable here. A version string plus the
+   checker bytes is a self-description; the word that matters in their field is *issued*, and issuing is
+   something a party other than the author does. We record the version and say who computed it. Until
+   someone outside holds a copy, that gap stays open, and it should.
+
+That is the shape of this page's usefulness: the row was not a scoreboard item we could clear by writing
+more code. One gap was ours to close, one was half ours, and one is not ours to close at all.

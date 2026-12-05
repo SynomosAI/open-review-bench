@@ -634,7 +634,9 @@ def self_test():
     print('self-test %d/%d as expected' % (ok, len(exp)))
     b = boundaries()
     print('boundaries %d/%d held' % (b[0], b[1]))
-    return 0 if (ok == len(exp) and b[0] == b[1]) else 1
+    i = input_digest_cases()
+    print('input digest %d/%d held' % (i[0], i[1]))
+    return 0 if (ok == len(exp) and b[0] == b[1] and i[0] == i[1]) else 1
 
 
 def boundaries():
@@ -670,6 +672,61 @@ def boundaries():
     return good, len(cases)
 
 
+def input_digest_cases():
+    """What the inputs root has to react to, built on copies so the real fixtures stay put.
+
+    Four changes that a digest claiming to cover "the inputs" must notice: one byte
+    inside a file, one file removed, one file added, one file renamed with its bytes
+    unchanged. The last one is the interesting one: a root over contents alone would
+    not move, and a reader could swap a fixture's name without the receipt noticing.
+    """
+    import shutil
+    import tempfile
+    tmp = tempfile.mkdtemp(prefix='uc30-inp-')
+    base, n = _inputs_digest()
+    cases = []
+
+    same, n2 = _inputs_digest()
+    cases.append(('the same bytes give the same root', (same == base and n2 == n), True))
+
+    def fresh():
+        d = tempfile.mkdtemp(dir=tmp)
+        for name in os.listdir(FX):
+            src = os.path.join(FX, name)
+            if os.path.isfile(src):
+                shutil.copy2(src, os.path.join(d, name))
+        return d
+
+    d = fresh()
+    victim = os.path.join(d, sorted(os.listdir(d))[0])
+    b = bytearray(open(victim, 'rb').read())
+    b[0] = b[0] ^ 0x01
+    open(victim, 'wb').write(bytes(b))
+    cases.append(('one byte inside one file moves it', _inputs_digest(d)[0] != base, True))
+
+    d = fresh()
+    os.remove(os.path.join(d, sorted(os.listdir(d))[0]))
+    cases.append(('a removed file moves it', _inputs_digest(d)[0] != base, True))
+
+    d = fresh()
+    open(os.path.join(d, 'zz_extra.json'), 'w', encoding='utf-8').write('{}')
+    dd, nn = _inputs_digest(d)
+    cases.append(('an added file moves it, and the count', (dd != base and nn == n + 1), True))
+
+    d = fresh()
+    first = sorted(os.listdir(d))[0]
+    os.rename(os.path.join(d, first), os.path.join(d, 'aa_renamed_' + first))
+    cases.append(('a rename with the same bytes moves it', _inputs_digest(d)[0] != base, True))
+
+    good = 0
+    for name, got, want in cases:
+        if got == want:
+            good += 1
+        else:
+            print('   inputs  %-44s expected %s, got %s' % (name, want, got))
+    return good, len(cases)
+
+
 def metric():
     rows = _rows()
     nd = sum(1 for x in rows if x['verdict'] == 'NOT EVALUABLE')
@@ -694,6 +751,27 @@ def _rows():
 def _stable_digest(rows):
     """Digest over the verdicts only - no timestamp, no path, no run order."""
     return sha256_hex(canon(rows).encode('utf-8'))
+
+
+def _inputs_digest(dirpath=None):
+    """One root over the bytes the run was computed from.
+
+    A receipt that names the checker and the verdict digest still leaves a reader
+    unable to answer "computed from what?" -- two different fixture suites of the
+    same size produce two different verdict digests, but nothing says which bytes
+    the run in front of them used. This closes that: every file under the fixtures
+    directory, sorted by name, one line '<sha256>  <name>', then hashed once.
+
+    The line format is deliberate: `sha256sum` prints exactly this, so a reader can
+    rebuild the list with two shell commands and compare.
+    """
+    d = dirpath or FX
+    lines = []
+    for name in sorted(os.listdir(d)):
+        p = os.path.join(d, name)
+        if os.path.isfile(p):
+            lines.append('%s  %s' % (sha256_hex(open(p, 'rb').read()), name))
+    return sha256_hex('\n'.join(lines).encode('utf-8')), len(lines)
 
 
 def report(out_path=None):
@@ -737,9 +815,15 @@ def _receipt_bytes(rec):
     the note, the signature itself -- is commentary and must not be signed.
 
     `checker` is inside the signature on purpose: a receipt that does not bind
-    the program that produced it can be replayed only against the same bytes."""
+    the program that produced it can be replayed only against the same bytes.
+    `policy` is inside for the same reason, one step further out: a signature over
+    the verdicts of an unnamed input set signs a result without naming what it is
+    a result about. A receipt written before `policy` existed simply has no such
+    field, and the signature over the older field list still verifies."""
     head = {k: rec[k] for k in ('receipt_version', 'semantics', 'issued_at', 'subject',
                                 'verdicts_digest', 'checker')}
+    if 'policy' in rec:
+        head['policy'] = rec['policy']
     return json.dumps(head, sort_keys=True, separators=(',', ':')).encode('utf-8')
 
 
@@ -760,8 +844,9 @@ def sign_receipt(path, key_path):
     rec['signature'] = 'ed25519:' + __import__('base64').b64encode(sig).decode()
     rec['signed'] = True
     rec['note'] = ('Signed by an external key over receipt_version, semantics, issued_at, '
-                   'subject, verdicts_digest and checker. This is still not an attestation: '
-                   'an attestation also needs an external anchor on the batch root.')
+                   'subject, verdicts_digest, checker and (when present) policy. This is still '
+                   'not an attestation: an attestation also needs an external anchor on the '
+                   'batch root.')
     json.dump(rec, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('signed: %s' % os.path.basename(path))
     return 0
@@ -800,17 +885,23 @@ def verify_receipt(path, pub_path):
 def _say(rec, ok, why, rc):
     print(json.dumps({'ok': ok, 'why': why, 'signed': bool(rec.get('signed')),
                       'checker': (rec.get('checker') or {}).get('sha256'),
+                      'inputs': ((rec.get('policy') or {}).get('inputs') or {}).get('tree_sha256'),
                       'verdicts_digest': rec.get('verdicts_digest')}, indent=1))
     return rc
 
 
 def receipt():
     rows = _rows()
+    in_digest, in_count = _inputs_digest()
     out = {'receipt_version': VERSION, 'semantics': SEMANTICS,
            'issued_at': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
            'subject': {'kind': 'fixture-suite', 'count': len(rows)},
            'verdicts_digest': _stable_digest(rows),
            'checker': {'path': CHECKER_PATH, 'sha256': CHECKER_SHA, 'version': VERSION},
+           'policy': {'version': VERSION, 'semantics': SEMANTICS, 'checker_sha256': CHECKER_SHA,
+                      'inputs': {'kind': 'fixtures', 'count': in_count, 'tree_sha256': in_digest,
+                                 'how': 'sha256 over lines "<sha256>  <name>", sorted by name, '
+                                        'as sha256sum prints them'}},
            'signed': False,
            'signature': None,
            'note': 'UNSIGNED. This is a statement about a computation, not a record, and it names '
@@ -836,17 +927,23 @@ def replay(path):
     rec = json.load(open(path, encoding='utf-8'))
     rows = _rows()
     digest = _stable_digest(rows)
+    in_digest, in_count = _inputs_digest()
     ck = rec.get('checker') or {}
+    pol = rec.get('policy') or {}
+    claimed = (pol.get('inputs') or {})
     checks = {
         'checker_same_bytes': ck.get('sha256') == CHECKER_SHA,
         'semantics_same_id': rec.get('semantics') == SEMANTICS,
         'subject_same_size': (rec.get('subject') or {}).get('count') == len(rows),
         'verdicts_same_digest': rec.get('verdicts_digest') == digest,
+        'inputs_same_digest': claimed.get('tree_sha256') == in_digest,
     }
     print(json.dumps({'ok': all(checks.values()), 'checks': checks,
                       'receipt': {'checker': (ck.get('sha256') or '')[:16],
-                                  'verdicts_digest': (rec.get('verdicts_digest') or '')[:16]},
+                                  'verdicts_digest': (rec.get('verdicts_digest') or '')[:16],
+                                  'inputs': (claimed.get('tree_sha256') or '')[:16]},
                       'this_run': {'checker': CHECKER_SHA[:16], 'verdicts_digest': digest[:16],
+                                   'inputs': in_digest[:16],
                                    'records': len(rows)}}, indent=1))
     return 0 if all(checks.values()) else 1
 

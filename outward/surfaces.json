@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 85,
+  "count": 87,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -59,6 +59,8 @@
    "docs/pins.md",
    "docs/pins.zh-CN.md",
    "docs/plain-words.md",
+   "docs/receipt-inputs.md",
+   "docs/receipt-inputs.zh-CN.md",
    "docs/receipt-names.md",
    "docs/reply-playbook.md",
    "docs/runbook-proof-gap.md",
@@ -423,7 +425,7 @@
   }
  },
  "commands": {
-  "count": 74,
+  "count": 75,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -731,6 +733,10 @@
    ],
    "uc30/tools/contract_battery.py": [
     "docs/uc30.md"
+   ],
+   "uc30/tools/inputs_root.py --check": [
+    "docs/receipt-inputs.md",
+    "docs/receipt-inputs.zh-CN.md"
    ],
    "uc30/tools/mutation_score.py": [
     "docs/clean-run.md",
