@@ -426,10 +426,10 @@
       "task": "the stranger path",
       "outcome": "O5",
       "deliverable": "receive/stranger_path.py",
-      "sha256": "d59018d1848e2adc13ffed94f5df19d4c739e6c439d82249969b9a2e6b4e8b0c",
+      "sha256": "dc32da714c3f4921fd511a81419b60c75fbc984de1e6a51c3b39eb0a324706f5",
       "command": "python receive/stranger_path.py --selftest",
       "verdict": "UNVERIFIED",
-      "reviewed_on": "2026-12-05",
+      "reviewed_on": "2026-12-06",
       "review_scope": "the letter's two commands run in a copy without the local-only directories; the receipt it asks for is accepted by our door",
       "verification_method": "own run, single operator - a dry run by us, never a stranger's receipt",
       "history": [
@@ -444,6 +444,10 @@
         {
           "on": "2026-12-05",
           "why": "\\ the invitation is now one command,so the selftest asserts one command and that it is linkcheck.py,instead of asserting two fixed commands\\"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "stranger_path.py selftest now separates two claims the letter makes: that it names the one thing a reader needs (python3), and that the command opens no network connection. The old single check required the word network anywhere in the letter, which passed for a letter asking readers to bring a network - the opposite property. Two checks, both asserted, plus the new line in the letter"
         }
       ]
     },
