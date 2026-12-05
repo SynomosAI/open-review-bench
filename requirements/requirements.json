@@ -79,7 +79,7 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "4557c479fa807bc852e5aed575ce9fb7321d032494cd4db7da7e18746e3e1b00",
+      "sha256": "08a592218df73547f5d1f38d31ae02a80c7b7fc31754bbb033ffee2feac4ab9e",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-05",
@@ -228,7 +228,7 @@
         },
         {
           "on": "2026-12-05",
-          "why": "the English page now says that a fingerprint of a paragraph cannot say which words went, so a changed surroundings has to name the sentences that are gone and a row reporting removed characters without naming one is refused; the Chinese page gained the section that was missing on this subject, so the two pages describe the same discipline"
+          "why": "both pages now print what the last history line recorded about sentences leaving the words around a quotation, in English and in Chinese from the same file, and the history paragraph says a line records the sentences around every quotation so a departed one is named where it left rather than only in a live comparison"
         }
       ]
     },
@@ -468,7 +468,7 @@
       "task": "the four-layer table",
       "outcome": "O5",
       "deliverable": "competitors/check.py",
-      "sha256": "3e5d418e01da7131a540097c4afeb55b1b12e2acd6b86c9da1b08357ddd5bd13",
+      "sha256": "9c739ad5fe74f9f7946760b65a2a3eabc69f357e0d42bf2c9e1b8b7f53b72067",
       "command": "python competitors/check.py --selftest",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-05",
@@ -593,7 +593,7 @@
         },
         {
           "on": "2026-12-05",
-          "why": "the surroundings are now read as sentences: sentence_moves() reports which sentences went and which arrived, context_change() carries them, the page names each departed sentence with its quotation marks, and a row whose surroundings lost characters but names no sentence is refused; three selftests cover a deleted sentence, a reworded one counted as one out and one in, and the refusal"
+          "why": "each history line now records every row's surroundings as sentences with a short fingerprint and its first words, together with the sentences the line before recorded and this one no longer contains; a sentence that leaves without the row marking its surroundings as moved is refused; and the digest rule moved into digest_rule() so it can be driven by two synthetic lines, with the additional condition that a line declaring its readings incomparable is not refused for a digest it says cannot be compared"
         }
       ]
     },

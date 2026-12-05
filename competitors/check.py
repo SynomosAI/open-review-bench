@@ -259,6 +259,25 @@ def chain_problem(hist):
     return None
 
 
+def digest_rule(prev_line, last):
+    """The refusal this file makes when a digest moves and no row is named.
+
+    Held apart so the selftest can drive it with two synthetic lines: the rule reads the two last
+    lines of a file, and a test that has to write a history file to test a sentence is a test that
+    will not be run.
+    """
+    out = []
+    if (last.get("reading_keys") == READING_KEYS_VERSION
+            and prev_line.get("reading_keys") == READING_KEYS_VERSION
+            and last.get("digest") != prev_line.get("digest")
+            and not (last.get("moved_since_previous") or ())
+            and not (last.get("rows_added") or last.get("rows_removed"))
+            and not last.get("readings_schema")):
+        out.append("the last history line records a different digest from the line before it and "
+                   "names no row that moved, so the two counts disagree")
+    return out
+
+
 def problems(doc=None):
     doc = load_rows() if doc is None else doc
     vocab = doc["vocabulary"]
@@ -529,13 +548,8 @@ def problems(doc=None):
         elif last.get("readings_schema") and (last.get("moved_since_previous") or ()):
             out.append("the last history line says its readings cannot be compared with the one before "
                        "and still names rows that moved")
-        elif (last.get("reading_keys") == READING_KEYS_VERSION
-              and hist[-2].get("reading_keys") == READING_KEYS_VERSION
-              and last.get("digest") != hist[-2].get("digest")
-              and not (last.get("moved_since_previous") or ())
-              and not (last.get("rows_added") or last.get("rows_removed"))):
-            out.append("the last history line records a different digest from the line before it and "
-                       "names no row that moved, so the two counts disagree")
+        elif digest_rule(hist[-2], last):
+            out.extend(digest_rule(hist[-2], last))
         elif (last.get("ctx_sha") or {}) and contexts_rewritten(last, rows) != sorted(
                 r["id"] for r in rows if r.get("context_moved")):
             moved_ctx = contexts_rewritten(last, rows)
@@ -546,6 +560,10 @@ def problems(doc=None):
             else:
                 out.append("the words around the quotation moved in %s, but the rows do not say so"
                            % ", ".join(moved_ctx))
+        elif (last.get("ctx_sentences") or {}) and sentences_gone_unmarked(last, rows):
+            out.append("a sentence the last line recorded around %s is not on the page now, though no "
+                       "row marks its surroundings as moved"
+                       % ", ".join(sentences_gone_unmarked(last, rows)))
         elif (last.get("alt_sha") or {}) and last["alt_sha"] != alt_shas(rows):
             out.append("the last history line carries a different passed-over sentence for %s, so the "
                        "page cites words the probe never recorded"
@@ -897,7 +915,42 @@ def append_only_problem(head_text=None, work_text=None):
 
 
 SENTENCE_CUT = 120
+HISTORY_HEAD = 80
 SENTENCE_SPLIT = re.compile(r"(?<=[.!?])\s+")
+
+
+def sentences_note():
+    """What the last history line recorded about sentences leaving, printed as recorded."""
+    try:
+        lines = [json.loads(l) for l in open(HISTORY, encoding="utf-8") if l.strip()]
+    except (OSError, ValueError):
+        lines = []
+    if not lines:
+        return "No history line exists yet, so no sentence around a quotation has been recorded."
+    gone = lines[-1].get("sentences_gone") or {}
+    if not gone:
+        return "The last line records no sentence leaving the words around a quotation."
+    parts = ["%s: %s" % (rid, "; ".join("\u201c%s\u201d" % x for x in heads))
+             for rid, heads in sorted(gone.items())]
+    return "The last line records sentences leaving the words around a quotation - " + " | ".join(parts)
+
+
+def sentences_note_zh():
+    """The Chinese page says the same thing the English one says about departed sentences."""
+    try:
+        lines = [json.loads(l) for l in open(HISTORY, encoding="utf-8") if l.strip()]
+    except (OSError, ValueError):
+        lines = []
+    if not lines:
+        return "\u5c1a\u65e0\u5386\u53f2\u884c\uff0c\u5f15\u6587\u5468\u56f4\u6ca1\u6709\u88ab\u8bb0\u4e0b\u7684\u53e5\u5b50\u3002"
+    gone = lines[-1].get("sentences_gone") or {}
+    if not gone:
+        return ("\u672b\u884c\u672a\u8bb0\u5f55\u4efb\u4f55\u53e5\u5b50\u4ece\u5f15\u6587\u5468\u56f4"
+                "\u6d88\u5931\u3002")
+    parts = ["%s\uff1a%s" % (rid, "\uff1b".join("\u201c%s\u201d" % x for x in heads))
+             for rid, heads in sorted(gone.items())]
+    return ("\u672b\u884c\u8bb0\u4e0b\u4e86\u4ece\u5f15\u6587\u5468\u56f4\u6d88\u5931\u7684"
+            "\u53e5\u5b50\u2014\u2014" + " | ".join(parts))
 
 
 def sentences(text):
@@ -1398,6 +1451,47 @@ def ctx_shas(rows):
     return out
 
 
+def ctx_sentence_index(rows):
+    """Every row's surroundings, kept as sentences with a short fingerprint and a short head.
+
+    A fingerprint of a paragraph can only say "moved", and a fingerprint of a sentence can only say
+    "this one is gone" to someone who can also show which sentence it was. Keeping both means a
+    history line can name the sentence a later reader can no longer fetch.
+    """
+    out = {}
+    for r in rows:
+        pairs = []
+        for x in sentences(r.get("quote_context_text") or ""):
+            pairs.append([hashlib.sha256(x.encode("utf-8", "replace")).hexdigest()[:QUOTE_SHA_CHARS],
+                          x[:HISTORY_HEAD]])
+        out[r["id"]] = pairs
+    return out
+
+
+def sentences_gone(before, rows):
+    """The sentences the last line recorded that the present surroundings no longer contain."""
+    was = (before or {}).get("ctx_sentences") or {}
+    if not was:
+        return {}
+    now = ctx_sentence_index(rows)
+    out = {}
+    for rid, pairs in was.items():
+        if rid not in now:
+            continue
+        have = {p[0] for p in now[rid]}
+        gone = [p[1] for p in pairs if p[0] not in have]
+        if gone:
+            out[rid] = gone
+    return out
+
+
+def sentences_gone_unmarked(last, rows):
+    """Rows that lost a sentence while their line did not record the surroundings as moved."""
+    gone = sentences_gone(last, rows)
+    marked = set((last or {}).get("contexts_rewritten") or ())
+    return sorted(k for k in gone if k not in marked)
+
+
 def contexts_rewritten(before, rows):
     was = (before or {}).get("ctx_sha") or {}
     if not was:
@@ -1507,6 +1601,8 @@ def record(doc):
         "alts_reworded": alts_reworded(prev, rows) if prev else [],
         "quote_revisions": revision_counts(prev, rows) if prev else {},
         "ctx_sha": ctx_shas(rows),
+        "ctx_sentences": ctx_sentence_index(rows),
+        "sentences_gone": sentences_gone(prev, rows) if prev else {},
         "contexts_rewritten": contexts_rewritten(prev, rows) if prev else [],
         "rows_added": sorted(now_ids - prev_ids) if prev else [],
         "rows_removed": sorted(prev_ids - now_ids) if prev else [],
@@ -1579,6 +1675,8 @@ def zh_block(doc=None):
     out.extend(summary_lines_zh(doc))
     out.append("")
     out.append(revision_note_zh())
+    out.append("")
+    out.append(sentences_note_zh())
     out.append("")
     out.append(not_mentioning_line_zh(doc))
     out.append("")
@@ -1668,7 +1766,10 @@ def render(doc=None):
         "between lines that declare it. When the readings list itself gains a column, the line says "
         "the two are not comparable and names no row: comparing a narrower list with a wider one "
         "would report the whole table as moved, which is the table inventing a change out of its own "
-        "bookkeeping.",
+        "bookkeeping. Each line also records the sentences on either side of every quotation, with a "
+        "short fingerprint and its first words, so a sentence that leaves is named in the line where "
+        "it left and not only in a live comparison: a later reader cannot fetch the sentence the page "
+        "has already dropped.",
         "",
     ]
     note = history_note()
@@ -1680,6 +1781,8 @@ def render(doc=None):
     out.extend(summary_lines(doc))
     out.append("")
     out.append(revision_note())
+    out.append("")
+    out.append(sentences_note())
     out.append("")
     out.append(not_mentioning_line(doc))
     out.append("")
@@ -2123,6 +2226,27 @@ def selftest():
     c["a_reworded_sentence_counts_as_one_out_and_one_in"] = sentence_moves(
         "The record is signed.", "The record gets signed.") == (
         ["The record is signed."], ["The record gets signed."])
+    idx_before = {"ctx_sentences": ctx_sentence_index([{
+        "id": "a", "quote_context_text": "The record is signed. It is anchored every hour."}])}
+    c["a_sentence_recorded_and_now_absent_is_named"] = sentences_gone(
+        idx_before, [{"id": "a", "quote_context_text": "The record is signed. The anchor is public."}]
+    ) == {"a": ["It is anchored every hour."]}
+    c["a_sentence_still_present_is_not_reported_gone"] = sentences_gone(
+        idx_before, [{"id": "a", "quote_context_text": "The record is signed. It is anchored every hour."}]
+    ) == {}
+    c["a_sentence_going_while_the_line_says_nothing_is_caught"] = sentences_gone_unmarked(
+        dict(idx_before, contexts_rewritten=[]),
+        [{"id": "a", "quote_context_text": "The record is signed. The anchor is public."}]) == ["a"]
+    c["a_sentence_going_where_the_line_says_so_is_not_refused"] = sentences_gone_unmarked(
+        dict(idx_before, contexts_rewritten=["a"]),
+        [{"id": "a", "quote_context_text": "The record is signed. The anchor is public."}]) == []
+    c["a_line_that_says_its_readings_are_incomparable_is_not_refused_for_its_digest"] = (
+        digest_rule({"reading_keys": READING_KEYS_VERSION, "digest": "a", "readings_schema": "x"},
+                    {"reading_keys": READING_KEYS_VERSION, "digest": "b", "readings_schema": "x"})
+        == [])
+    c["a_digest_moving_with_no_row_named_is_still_refused"] = bool(
+        digest_rule({"reading_keys": READING_KEYS_VERSION, "digest": "a"},
+                    {"reading_keys": READING_KEYS_VERSION, "digest": "b"}))
     c["a_surroundings_change_naming_chars_but_no_sentence_is_refused"] = any(
         "without naming a sentence that went" in p for p in problems(
             dict(json.loads(json.dumps(ctx_row)), rows=[dict(ctx_row["rows"][0],
