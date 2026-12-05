@@ -54,7 +54,7 @@
     "In the flows of AIMS Sections 10.4 through 10.6, narrowing is done by an authorization server or a transaction token service, which evaluates its policy and issues a new token, through token exchange [RFC8693], transaction tokens [I-D.ietf-oauth-transaction-tokens], or identity and authorization chaining across domains [I-D.ietf-oauth-identity-chaining].",
     "AIP has no way to mark a class of actions as requiring execution-time evidence of a human approval, nor to carry or verify such evidence."
    ],
-   "measured_at": "2026-12-05T11:36:05+0800",
+   "measured_at": "2026-12-05T11:48:43+0800",
    "unmeasured_reason": null,
    "last_good": null,
    "measured_via": "https://datatracker.ietf.org/doc/draft-prakash-aip/",
@@ -96,7 +96,8 @@
    "quote_block_breaks": 0,
    "quote_block_kinds": [],
    "quote_heading_between": [],
-   "quote_parts": null
+   "quote_parts": null,
+   "page_blocks": 113
   },
   {
    "id": "aat",
@@ -140,7 +141,7 @@
     "This ordering prevents parser-based denial-of-service attacks on maliciously crafted payloads.",
     "Steps 3b, 4b, 6b, and 7b reject duplicate JSON member names in claims and in arguments, because parsers differ in which duplicate they keep ([RFC8259], Section 4)."
    ],
-   "measured_at": "2026-12-05T11:36:12+0800",
+   "measured_at": "2026-12-05T11:48:45+0800",
    "unmeasured_reason": null,
    "last_good": null,
    "measured_via": "https://datatracker.ietf.org/doc/draft-niyikiza-oauth-attenuating-agent-tokens/",
@@ -182,7 +183,8 @@
    "quote_block_breaks": 0,
    "quote_block_kinds": [],
    "quote_heading_between": [],
-   "quote_parts": null
+   "quote_parts": null,
+   "page_blocks": 116
   },
   {
    "id": "wimse_chain",
@@ -223,7 +225,7 @@
     "¶ This document fills the gap by reusing the JOSE/OAuth stack and adding only the chain linkage and the subsumption-enforcing verification algorithm.",
     "A verifier that encounters an unknown constraint type MUST treat the action as denied (fail-closed), never as unconstrained."
    ],
-   "measured_at": "2026-12-05T11:36:13+0800",
+   "measured_at": "2026-12-05T11:48:46+0800",
    "unmeasured_reason": null,
    "last_good": null,
    "measured_via": "https://www.ietf.org/archive/id/draft-asor-wimse-agent-delegation-chain-00.html",
@@ -265,7 +267,8 @@
    "quote_block_breaks": 0,
    "quote_block_kinds": [],
    "quote_heading_between": [],
-   "quote_parts": null
+   "quote_parts": null,
+   "page_blocks": 198
   },
   {
    "id": "rfc9396",
@@ -304,7 +307,7 @@
    "gap_word_count": 0,
    "gap_quotable_count": 0,
    "gap_quotable_samples": [],
-   "measured_at": "2026-12-05T11:36:17+0800",
+   "measured_at": "2026-12-05T11:48:50+0800",
    "unmeasured_reason": null,
    "last_good": null,
    "measured_via": "https://www.rfc-editor.org/rfc/rfc9396",
@@ -346,7 +349,8 @@
    "quote_block_breaks": 0,
    "quote_block_kinds": [],
    "quote_heading_between": [],
-   "quote_parts": null
+   "quote_parts": null,
+   "page_blocks": 550
   },
   {
    "id": "aivs",
@@ -387,7 +391,7 @@
     "Audit Row A JSON object recording one action with its inputs, outputs, timestamp, cost, and hash chain fields.",
     "AIVS-Micro A minimal 6-field JSON proof (~200 bytes) for a single-URL scan attestation."
    ],
-   "measured_at": "2026-12-05T11:36:19+0800",
+   "measured_at": "2026-12-05T11:48:52+0800",
    "unmeasured_reason": null,
    "last_good": null,
    "measured_via": "https://datatracker.ietf.org/doc/html/draft-stone-aivs",
@@ -429,7 +433,8 @@
    "quote_block_breaks": 0,
    "quote_block_kinds": [],
    "quote_heading_between": [],
-   "quote_parts": null
+   "quote_parts": null,
+   "page_blocks": 730
   },
   {
    "id": "scorecard",
@@ -468,7 +473,7 @@
    "gap_quotable_samples": [
     "The risk level adds a weighting to the score, and this weighting is compiled into a single, aggregate score ."
    ],
-   "measured_at": "2026-12-05T11:36:20+0800",
+   "measured_at": "2026-12-05T11:48:58+0800",
    "unmeasured_reason": null,
    "last_good": null,
    "measured_via": "https://scorecard.dev/",
@@ -510,7 +515,8 @@
    "quote_block_breaks": 0,
    "quote_block_kinds": [],
    "quote_heading_between": [],
-   "quote_parts": null
+   "quote_parts": null,
+   "page_blocks": 152
   },
   {
    "id": "slsa",
@@ -549,7 +555,7 @@
    "gap_quotable_samples": [
     "Here’s the documentation behind the framework, with use cases, specific threats (and their prevention), provenance and fully detailed requirements."
    ],
-   "measured_at": "2026-12-05T11:36:21+0800",
+   "measured_at": "2026-12-05T11:48:58+0800",
    "unmeasured_reason": null,
    "last_good": null,
    "measured_via": "https://slsa.dev/",
@@ -591,7 +597,8 @@
    "quote_block_breaks": 0,
    "quote_block_kinds": [],
    "quote_heading_between": [],
-   "quote_parts": null
+   "quote_parts": null,
+   "page_blocks": 56
   },
   {
    "id": "biscuit",
@@ -635,7 +642,7 @@
     "short circuiting and , defined on booleans, takes a closure () -> boolean, returns a boolean (v3.3+) short circuiting or , defined on booleans, takes a closure () -> boolean, returns a boolean (v3.3+) get , defined on arrays and maps (v3.3+) on arrays, takes an integer and returns the corresponding element (or null , if out of bounds) on maps, takes either an integer or a string and returns the corresponding element (or null , if out of bounds) external call: implementation-defined, allows the datalog engine to call out to a function provided by the host language.",
     "Since a Biscuit implementation at version N can receive a valid token generated at version N-1, new implementations must be able to recognize older formats."
    ],
-   "measured_at": "2026-12-05T11:36:22+0800",
+   "measured_at": "2026-12-05T11:48:59+0800",
    "unmeasured_reason": null,
    "last_good": null,
    "measured_via": "https://doc.biscuitsec.org/reference/specifications",
@@ -677,7 +684,8 @@
    "quote_block_breaks": 0,
    "quote_block_kinds": [],
    "quote_heading_between": [],
-   "quote_parts": null
+   "quote_parts": null,
+   "page_blocks": 514
   },
   {
    "id": "openfga",
@@ -714,7 +722,7 @@
    "gap_word_count": 39,
    "gap_quotable_count": 0,
    "gap_quotable_samples": [],
-   "measured_at": "2026-12-05T11:36:25+0800",
+   "measured_at": "2026-12-05T11:49:01+0800",
    "unmeasured_reason": null,
    "last_good": null,
    "measured_via": "https://openfga.dev/docs/concepts",
@@ -756,7 +764,8 @@
    "quote_block_breaks": 0,
    "quote_block_kinds": [],
    "quote_heading_between": [],
-   "quote_parts": null
+   "quote_parts": null,
+   "page_blocks": 280
   },
   {
    "id": "spire",
@@ -797,7 +806,7 @@
     "KeyManager Implements both signing and key storage logic for the server’s signing operations.",
     "Notified by SPIRE server for certain events that are happening or have happened."
    ],
-   "measured_at": "2026-12-05T11:36:26+0800",
+   "measured_at": "2026-12-05T11:49:02+0800",
    "unmeasured_reason": null,
    "last_good": null,
    "measured_via": "https://spiffe.io/docs/latest/deploying/spire_server/",
@@ -839,7 +848,8 @@
    "quote_block_breaks": 0,
    "quote_block_kinds": [],
    "quote_heading_between": [],
-   "quote_parts": null
+   "quote_parts": null,
+   "page_blocks": 1311
   },
   {
    "id": "macaroons",
@@ -878,7 +888,7 @@
    "gap_word_count": 0,
    "gap_quotable_count": 0,
    "gap_quotable_samples": [],
-   "measured_at": "2026-12-05T11:36:29+0800",
+   "measured_at": "2026-12-05T11:49:07+0800",
    "unmeasured_reason": null,
    "last_good": null,
    "measured_via": "https://www.ndss-symposium.org/ndss2014/macaroons-cookies-contextual-caveats-decentralized-authorization-cloud/",
@@ -920,7 +930,8 @@
    "quote_block_breaks": 0,
    "quote_block_kinds": [],
    "quote_heading_between": [],
-   "quote_parts": null
+   "quote_parts": null,
+   "page_blocks": 55
   },
   {
    "id": "scitt-ai-receipt",
@@ -961,7 +972,7 @@
     "It does *not* follow that a -00 receipt is accepted by a -01 verifier -- acceptance is a separate question, answered in the next paragraph.",
     "A receipt carrying an out-of-vocabulary verdict, an unknown member, an impossible instant, an empty or over-long identifier, or contradictory simulation markers would have passed a permissive -00 verifier and is malformed here."
    ],
-   "measured_at": "2026-12-05T11:36:30+0800",
+   "measured_at": "2026-12-05T11:49:10+0800",
    "unmeasured_reason": null,
    "last_good": null,
    "measured_via": "https://www.ietf.org/archive/id/draft-noa-scitt-ai-agent-receipt-01.txt",
@@ -1003,7 +1014,8 @@
    "quote_block_breaks": 0,
    "quote_block_kinds": [],
    "quote_heading_between": [],
-   "quote_parts": null
+   "quote_parts": null,
+   "page_blocks": 1
   },
   {
    "id": "rfc9943",
@@ -1044,7 +1056,7 @@
     "¶ TS Signed Statement Verification and Validation ¶ The TS MUST perform signature verification per Section 4.4 of RFC 9052 [ STD96 ] and MUST verify the signature of the Signed Statement with the signature algorithm and verification key of the Issuer per [ RFC9360 ] .",
     "¶ A TS MAY accept a Signed Statement with content in its unprotected header and MAY use values from that unprotected header during verification and registration policy evaluation."
    ],
-   "measured_at": "2026-12-05T11:36:32+0800",
+   "measured_at": "2026-12-05T11:49:16+0800",
    "unmeasured_reason": null,
    "last_good": null,
    "measured_via": "https://www.rfc-editor.org/rfc/rfc9943.html",
@@ -1086,7 +1098,8 @@
    "quote_block_breaks": 0,
    "quote_block_kinds": [],
    "quote_heading_between": [],
-   "quote_parts": null
+   "quote_parts": null,
+   "page_blocks": 588
   },
   {
    "id": "vc-dm-2",
@@ -1127,7 +1140,7 @@
     "Holders of verifiable credentials can generate verifiable presentations and then share these verifiable presentations with verifiers to prove they possess verifiable credentials with specific characteristics.",
     "Instead, upon establishing the authenticity and currency of a verifiable credential or verifiable presentation , a verifier validates the included claims using their own business rules before relying on them."
    ],
-   "measured_at": "2026-12-05T11:36:34+0800",
+   "measured_at": "2026-12-05T11:49:18+0800",
    "unmeasured_reason": null,
    "last_good": null,
    "measured_via": "https://www.w3.org/TR/vc-data-model-2.0/",
@@ -1169,7 +1182,8 @@
    "quote_block_breaks": 0,
    "quote_block_kinds": [],
    "quote_heading_between": [],
-   "quote_parts": null
+   "quote_parts": null,
+   "page_blocks": 2816
   },
   {
    "id": "ai-act-12",
@@ -1208,7 +1222,7 @@
    "gap_quotable_samples": [
     "In order to ensure a level of traceability of the functioning of a high-risk AI system AI system means a machine-based system that is designed to operate with varying levels of autonomy and that may exhibit adaptiveness after deployment, and that, for explicit or implicit objectives, infers, from the input it receives, how to generate outputs such as predictions, content, recommendations, or decisions that can influence physical or virtual environments Article 3(1) that is appropriate to the intended purpose intended purpose means the use for which an AI system AI system means a machine-based system that is designed to operate with varying levels of autonomy and that may exhibit adaptiveness after deployment, and that, for explicit or implicit objectives, infers, from the input it receives, how to generate outputs such as predictions, content, recommendations, or decisions that can influence physical or virtual environments Article 3(1) is intended by the provider provider means a natural or legal person, public authority, agency or other body that develops an AI system or a general-purpose AI model or that has an AI system or a general-purpose AI model developed and places it on the market or puts the AI system into service under its own name or trademark, whether for payment or free of charge Article 3(3) , including the specific context and conditions of use, as specified in the information supplied by the provider provider means a natural or legal person, public authority, agency or other body that develops an AI system or a general-purpose AI model or that has an AI system or a general-purpose AI model developed and places it on the market or puts the AI system into service under its own name or trademark, whether for payment or free of charge Article 3(3) in the instructions for use, promotional or sales materials and statements, as well as in the technical documentation Article 3(12) of the system, logging capabilities shall enable the recording of events relevant for: (a) identifying situations that may result in the high-risk AI system AI system means a machine-based system that is designed to operate with varying levels of autonomy and that may exhibit adaptiveness after deployment, and that, for explicit or implicit objectives, infers, from the input it receives, how to generate outputs such as predictions, content, recommendations, or decisions that can influence physical or virtual environments Article 3(1) presenting a risk within the meaning of Article 79 (1) or in a substantial modification substantial modification means a change to an AI system AI system means a machine-based system that is designed to operate with varying levels of autonomy and that may exhibit adaptiveness after deployment, and that, for explicit or implicit objectives, infers, from the input it receives, how to generate outputs such as predictions, content, recommendations, or decisions that can influence physical or virtual environments Article 3(1) after its placing on the market placing on the market means the first making available of an AI system AI system means a machine-based system that is designed to operate with varying levels of autonomy and that may exhibit adaptiveness after deployment, and that, for explicit or implicit objectives, infers, from the input it receives, how to generate outputs such as predictions, content, recommendations, or decisions that can influence physical or virtual environments Article 3(1) or a general-purpose AI model on the Union market Article 3(9) or putting into service putting into service means the supply of an AI system AI system means a machine-based system that is designed to operate with varying levels of autonomy and that may exhibit adaptiveness after deployment, and that, for explicit or implicit objectives, infers, from the input it receives, how to generate outputs such as predictions, content, recommendations, or decisions that can influence physical or virtual environments Article 3(1) for first use directly to the deployer deployer means a natural or legal person, public authority, agency or other body using an AI system under its authority except where the AI system is used in the course of a personal non-professional activity Article 3(4) or for own use in the Union for its intended purpose intended purpose means the use for which an AI system AI system means a machine-based system that is designed to operate with varying levels of autonomy and that may exhibit adaptiveness after deployment, and that, for explicit or implicit objectives, infers, from the input it receives, how to generate outputs such as predictions, content, recommendations, or decisions that can influence physical or virtual environments Article 3(1) is intended by the provider provider means a natural or legal person, public authority, agency or other body that develops an AI system or a general-purpose AI model or that has an AI system or a general-purpose AI model developed and places it on the market or puts the AI system into service under its own name or trademark, whether for payment or free of charge Article 3(3) , including the specific context and conditions of use, as specified in the information supplied by the provider provider means a natural or legal person, public authority, agency or other body that develops an AI system or a general-purpose AI model or that has an AI system or a general-purpose AI model developed and places it on the market or puts the AI system into service under its own name or trademark, whether for payment or free of charge Article 3(3) in the instructions for use, promotional or sales materials and statements, as well as in the technical documentation Article 3(12) Article 3(11) which is not foreseen or planned in the initial conformity assessment conformity assessment means the process of demonstrating whether the requirements set out in Chapter III, Section 2 relating to a high-risk AI system AI system means a machine-based system that is designed to operate with varying levels of autonomy and that may exhibit adaptiveness after deployment, and that, for explicit or implicit objectives, infers, from the input it receives, how to generate outputs such as predictions, content, recommendations, or decisions that can influence physical or virtual environments Article 3(1) have been fulfilled Article 3(20) carried out by the provider provider means a natural or legal person, public authority, agency or other body that develops an AI system or a general-purpose AI model or that has an AI system or a general-purpose AI model developed and places it on the market or puts the AI system into service under its own name or trademark, whether for payment or free of charge Article 3(3) and as a result of which the compliance of the AI system AI system means a machine-based system that is designed to operate with varying levels of autonomy and that may exhibit adaptiveness after deployment, and that, for explicit or implicit objectives, infers, from the input it receives, how to generate outputs such as predictions, content, recommendations, or decisions that can influence physical or virtual environments Article 3(1) with the requirements set out in Chapter III, Section 2 is affected or results in a modification to the intended purpose intended purpose means the use for which an AI system AI system means a machine-based system that is designed to operate with varying levels of autonomy and that may exhibit adaptiveness after deployment, and that, for explicit or implicit objectives, infers, from the input it receives, how to generate outputs such as predictions, content, recommendations, or decisions that can influence physical or virtual environments Article 3(1) is intended by the provider provider means a natural or legal person, public authority, agency or other body that develops an AI system or a general-purpose AI model or that has an AI system or a general-purpose AI model developed and places it on the market or puts the AI system into service under its own name or trademark, whether for payment or free of charge Article 3(3) , including the specific context and conditions of use, as specified in the information supplied by the provider provider means a natural or legal person, public authority, agency or other body that develops an AI system or a general-purpose AI model or that has an AI system or a general-purpose AI model developed and places it on the market or puts the AI system into service under its own name or trademark, whether for payment or free of charge Article 3(3) in the instructions for use, promotional or sales materials and statements, as well as in the technical documentation Article 3(12) for which the AI system AI system means a machine-based system that is designed to operate with varying levels of autonomy and that may exhibit adaptiveness after deployment, and that, for explicit or implicit objectives, infers, from the input it receives, how to generate outputs such as predictions, content, recommendations, or decisions that can influence physical or virtual environments Article 3(1) has been assessed Article 3(23) ; (b) facilitating the post-market monitoring referred to in Article 72 ; and (c) monitoring the operation of high-risk AI systems referred to in Article 26 (5)."
    ],
-   "measured_at": "2026-12-05T11:36:35+0800",
+   "measured_at": "2026-12-05T11:49:19+0800",
    "unmeasured_reason": null,
    "last_good": null,
    "measured_via": "https://artificialintelligenceact.eu/article/12/",
@@ -1250,7 +1264,8 @@
    "quote_block_breaks": 0,
    "quote_block_kinds": [],
    "quote_heading_between": [],
-   "quote_parts": null
+   "quote_parts": null,
+   "page_blocks": 265
   },
   {
    "id": "c2pa-2-2",
@@ -1290,7 +1305,7 @@
     "Claim A digitally signed and tamper-evident data structure that references a set of assertions , concerning an asset , and the information necessary to represent the content binding .",
     "Active Manifest The last manifest in the list of C2PA Manifests inside of a C2PA Manifest Store which is the one with the set of content bindings that are able to be validated."
    ],
-   "measured_at": "2026-12-05T11:36:54+0800",
+   "measured_at": "2026-12-05T11:49:54+0800",
    "unmeasured_reason": null,
    "last_good": null,
    "measured_via": "https://c2pa.org/specifications/specifications/2.2/specs/C2PA_Specification.html",
@@ -1332,7 +1347,8 @@
    "quote_block_breaks": 0,
    "quote_block_kinds": [],
    "quote_heading_between": [],
-   "quote_parts": null
+   "quote_parts": null,
+   "page_blocks": 3660
   },
   {
    "id": "sigstore-rekor",
@@ -1368,7 +1384,7 @@
    "gap_word_count": 1,
    "gap_quotable_count": 0,
    "gap_quotable_samples": [],
-   "measured_at": "2026-12-05T11:36:55+0800",
+   "measured_at": "2026-12-05T11:50:01+0800",
    "unmeasured_reason": null,
    "last_good": null,
    "measured_via": "https://docs.sigstore.dev/logging/overview/",
@@ -1410,7 +1426,8 @@
    "quote_block_breaks": 0,
    "quote_block_kinds": [],
    "quote_heading_between": [],
-   "quote_parts": null
+   "quote_parts": null,
+   "page_blocks": 163
   },
   {
    "id": "in-toto-threshold",
@@ -1450,7 +1467,7 @@
     "If only one functionary is expected to perform the step, then THRESHOLD must be set to 1.",
     "The KEYID portion of the name is used to avoid collisions in steps that have thresholds higher than one."
    ],
-   "measured_at": "2026-12-05T11:37:38+0800",
+   "measured_at": "2026-12-05T11:50:03+0800",
    "unmeasured_reason": null,
    "last_good": null,
    "url_mirror": "https://api.github.com/repos/in-toto/specification/contents/in-toto-spec.md?ref=master",
@@ -1493,7 +1510,8 @@
    "quote_block_breaks": 0,
    "quote_block_kinds": [],
    "quote_heading_between": [],
-   "quote_parts": null
+   "quote_parts": null,
+   "page_blocks": 1
   },
   {
    "id": "falsify",
@@ -1533,7 +1551,7 @@
     "Across the 29 case studies published through Singapore's Global AI Assurance Sandbox — a government programme that asks participants in writing to publish their interpretation thresholds — a reader can recover the rule separating a good result from a bad one in three ([per-document ledger](https://falsify.dev/notes/threshold-disclosure/), so any classification in it can be disputed).",
     "Click for the live version, or watch the [MP4](https://spec.falsify.dev/demo/demo.mp4).* --- ## More Why this matters: who uses it and for what > **Pre-registration + CI for AI-agent claims.** Lock the claim and threshold with SHA-256 *before* running the experiment — or the result doesn't count."
    ],
-   "measured_at": "2026-12-05T11:38:22+0800",
+   "measured_at": "2026-12-05T11:50:04+0800",
    "unmeasured_reason": null,
    "last_good": null,
    "url_mirror": "https://api.github.com/repos/falsify-dev/falsify/contents/README.md?ref=main",
@@ -1544,12 +1562,12 @@
    "anchor_spans_wrap": false,
    "quote_alternative_verbatim": true,
    "quote_alternative_spans_wrap": false,
-   "refetch": "read by a different route than the last time, so the two fingerprints are not compared",
+   "refetch": null,
    "body_sha256": "db5fe62300772197",
    "body_chars": 42875,
    "body_moved": false,
    "body_route": "raw",
-   "body_basis_changed": true,
+   "body_basis_changed": false,
    "quote_context_sha256": "77a4a3395f96ed0b",
    "quote_context_chars": 745,
    "context_moved": false,
@@ -1576,7 +1594,8 @@
    "quote_block_breaks": 0,
    "quote_block_kinds": [],
    "quote_heading_between": [],
-   "quote_parts": null
+   "quote_parts": null,
+   "page_blocks": 3
   },
   {
    "id": "assay-metrics",
@@ -1616,7 +1635,7 @@
     "Open profile: privileged-mcp-action/v0 privileged-mcp-action/v0 is a composition and verification contract over evidence records that already exist: what a privileged MCP tool call decided, what was observed of its effect, and what stays unproven.",
     "The clean-room protocol provides an opaque, attested inputs pack, a one-command scoring action, and an implementation-report template without supplying verifier logic or expected outcomes."
    ],
-   "measured_at": "2026-12-05T11:38:23+0800",
+   "measured_at": "2026-12-05T11:50:05+0800",
    "unmeasured_reason": null,
    "last_good": null,
    "measured_via": "https://docs.rs/crate/assay-metrics/5.1.0",
@@ -1665,7 +1684,8 @@
    "quote_parts": [
     "Open profile: privileged-mcp-action/v0",
     "privileged-mcp-action/v0 is a composition and verification contract over evidence records that already exist: what a privileged MCP tool call decided, what was observed of its effect, and what stays unproven."
-   ]
+   ],
+   "page_blocks": 312
   },
   {
    "id": "touchstone",
@@ -1704,7 +1724,7 @@
     "What's inside SPEC.md — the normative standard: required organs, verdict rules, attestation format, adapter protocol crates/touchstone-core — types and verdict rules (no_std-friendly) crates/touchstone-harness — the battery: exec protocol + adapter trait + scoring crates/touchstone-identity — device-bound signing (Secure Enclave on macOS, Ed25519 fallback) crates/touchstone-cli — the touchstone binary crates/touchstone-wasm + web/ — browser verification explorer adapters/badapple — reference adapter for Bad Apple testvectors/ — golden attestations and tamper cases verifiers/ — independent JavaScript verifier attestations/ — the registry.",
     "Feature flags and targets touchstone-identity default: Ed25519 signing + verification, all platforms."
    ],
-   "measured_at": "2026-12-05T11:38:23+0800",
+   "measured_at": "2026-12-05T11:50:06+0800",
    "unmeasured_reason": null,
    "last_good": null,
    "measured_via": "https://docs.rs/crate/touchstone-cli/0.3.0",
@@ -1753,7 +1773,8 @@
    "quote_parts": [
     "Feature flags and targets",
     "touchstone-identity default: Ed25519 signing + verification, all platforms."
-   ]
+   ],
+   "page_blocks": 77
   },
   {
    "id": "rge-bench",
@@ -1791,7 +1812,7 @@
    "gap_quotable_samples": [
     "JM-Lab independently reproduced all 71 vectors from the contract text in a separate Java implementation."
    ],
-   "measured_at": "2026-12-05T11:38:27+0800",
+   "measured_at": "2026-12-05T11:50:08+0800",
    "unmeasured_reason": null,
    "last_good": null,
    "measured_via": "https://zenodo.org/records/21499880",
@@ -1833,7 +1854,8 @@
    "quote_block_breaks": 0,
    "quote_block_kinds": [],
    "quote_heading_between": [],
-   "quote_parts": null
+   "quote_parts": null,
+   "page_blocks": 121
   },
   {
    "id": "verievals",
@@ -1873,7 +1895,7 @@
     "The ledger's single root hash commits to every result it contains, and a compact inclusion proof lets anyone confirm a specific record is committed under a published root.",
     "Append the record to the public Merkle ledger verievals ledger --ledger ./ledger append ./records/ .json # 4."
    ],
-   "measured_at": "2026-12-05T11:39:10+0800",
+   "measured_at": "2026-12-05T11:50:09+0800",
    "unmeasured_reason": null,
    "last_good": null,
    "url_mirror": "https://api.github.com/repos/KaushikKC/verievals/contents/README.md?ref=main",
@@ -1916,7 +1938,8 @@
    "quote_block_breaks": 0,
    "quote_block_kinds": [],
    "quote_heading_between": [],
-   "quote_parts": null
+   "quote_parts": null,
+   "page_blocks": 1
   },
   {
    "id": "spdx-3-completeness",
@@ -1961,7 +1984,7 @@
    "gap_word_count": 0,
    "gap_quotable_count": 0,
    "gap_quotable_samples": [],
-   "measured_at": "2026-12-05T11:39:18+0800",
+   "measured_at": "2026-12-05T11:50:11+0800",
    "unmeasured_reason": null,
    "last_good": null,
    "refetch": null,
@@ -1996,7 +2019,8 @@
    "quote_block_breaks": 0,
    "quote_block_kinds": [],
    "quote_heading_between": [],
-   "quote_parts": null
+   "quote_parts": null,
+   "page_blocks": 1
   },
   {
    "id": "tuf-threshold",
@@ -2037,7 +2061,7 @@
     "An attacker, who is able to compromise a single key or less than a given threshold of keys, cannot compromise clients.",
     "There are four fundamental top-level roles in the framework: Root role Targets role Snapshot role Timestamp role There is also one optional top-level role: Mirrors role All roles can use one or more keys and require a threshold of signatures of the role’s keys in order to trust a given metadata file."
    ],
-   "measured_at": "2026-12-05T11:39:20+0800",
+   "measured_at": "2026-12-05T11:50:13+0800",
    "unmeasured_reason": null,
    "last_good": null,
    "measured_via": "https://theupdateframework.github.io/specification/latest/",
@@ -2079,7 +2103,8 @@
    "quote_block_breaks": 0,
    "quote_block_kinds": [],
    "quote_heading_between": [],
-   "quote_parts": null
+   "quote_parts": null,
+   "page_blocks": 338
   },
   {
    "id": "sigstore-policy-controller",
@@ -2120,7 +2145,7 @@
     "Reason for this default is that if we only enforce at the Pod level, the user may be confused when their Deployment is accepted, yet later on the Pod s are unable to start due to policies blocking them.",
     "For example, to configure a check that the pod runs as serviceAccount default , you would configure your CIP like this: apiVersion: policy.sigstore.dev/v1alpha1 kind: ClusterImagePolicy metadata: name: image-spec spec: images: - glob: \"ghcr.io/sigstore/timestamp-server**\" authorities: - static: action: pass policy: includeSpec: true type: \"cue\" data: | spec: \"serviceAccount\": \"default\" NOTE For Spec, you may want to use MatchResource to restrict which resources you want to apply the CIP to since the Spec will be different between say a Deployment and a Pod ."
    ],
-   "measured_at": "2026-12-05T11:39:21+0800",
+   "measured_at": "2026-12-05T11:50:14+0800",
    "unmeasured_reason": null,
    "last_good": null,
    "measured_via": "https://docs.sigstore.dev/policy-controller/overview/",
@@ -2162,7 +2187,8 @@
    "quote_block_breaks": 0,
    "quote_block_kinds": [],
    "quote_heading_between": [],
-   "quote_parts": null
+   "quote_parts": null,
+   "page_blocks": 418
   }
  ],
  "bodies_moved": [],

@@ -692,6 +692,8 @@ def problems(doc=None):
             out.append("the page does not say which tag closed the block a quotation crosses")
         if stitch_note(doc) not in page_text:
             out.append("the page does not say whether the quoted sentence crosses a block boundary")
+        if thin_note(doc) not in page_text:
+            out.append("the page does not say which rows come from a page with almost no markup blocks")
         if partial_note(doc) not in page_text:
             out.append("the page does not say whether its windows begin inside a block")
         if block_note(doc) not in page_text:
@@ -740,6 +742,8 @@ def problems(doc=None):
             out.append("the Chinese page does not say which tag closed the block a quotation crosses")
         if stitch_note_zh(doc) not in zh:
             out.append("the Chinese page does not say whether a quoted sentence crosses a block")
+        if thin_note_zh(doc) not in zh:
+            out.append("the Chinese page does not say which rows rest on almost no markup blocks")
         if partial_note_zh(doc) not in zh:
             out.append("the Chinese page does not say whether its windows begin inside a block")
         if block_note_zh(doc) not in zh:
@@ -966,6 +970,7 @@ def read_page(r, body, raw, route="raw"):
         # top of a page it does not, and a row that silently records 240 is a row whose window is not
         # the one the rest of the table states.
         bt, kinds, blocks = block_read(raw)
+        r["page_blocks"] = len(blocks)
         bat, bend, _ = find_run(bt, q)
         r["block_quote_found"] = bat >= 0
         r["context_paragraph_breaks"] = (
@@ -995,6 +1000,7 @@ def read_page(r, body, raw, route="raw"):
         r["context_truncated"] = None
         r["context_paragraph_breaks"] = None
         r["block_quote_found"] = False
+        r["page_blocks"] = 0
         r["context_partial_blocks"] = None
         r["quote_block_breaks"] = None
         r["quote_block_kinds"] = None
@@ -1418,6 +1424,35 @@ def stitch_note_zh(doc):
     return ("引文能算一句话，得是页面自己写成一句：%d / %d 行记下了引用的那句里跨了几个块边界，"
             "其中 %d 行至少跨一个，最多跨 %d 个。跨了的地方，词还是页面自己的，但把它连成一句是我们接的。"
             % (len(known), len(rows), len(stitched), worst))
+
+
+def thin_note(doc):
+    rows = doc["rows"]
+    known = [r for r in rows if isinstance(r.get("page_blocks"), int) and r["page_blocks"] > 0]
+    thin = [r for r in known if r["page_blocks"] < 3]
+    if not known:
+        return "No row records how many blocks its page had, so nothing is claimed here."
+    if not thin:
+        return ("Every page in this table carries at least three markup blocks, so the block counts "
+                "above stand on structure the page actually has.")
+    return ("%d of %d rows come from a page with fewer than three markup blocks in its whole body: %s. "
+            "On those rows the block counts above describe how coarse the markup is, not paragraphs, "
+            "and nothing on this page should be read as a statement about their paragraphs."
+            % (len(thin), len(known), ", ".join("%s (%d)" % (r.get("id"), r["page_blocks"])
+                                                for r in thin)))
+
+
+def thin_note_zh(doc):
+    rows = doc["rows"]
+    known = [r for r in rows if isinstance(r.get("page_blocks"), int) and r["page_blocks"] > 0]
+    thin = [r for r in known if r["page_blocks"] < 3]
+    if not known:
+        return "没有一行记下它的页面有几个块，所以这里不下结论。"
+    if not thin:
+        return "这张表里每个页面整篇至少有三个标记块，上面的块数落在页面真有的结构上。"
+    return ("%d / %d 行的整个页面正文不到三个标记块：%s。这些行上的块数说的是标记有多粗，不是段落，"
+            "本页任何一句都不该被读成对它们段落的判断。"
+            % (len(thin), len(known), "、".join("%s（%d）" % (r.get("id"), r["page_blocks"]) for r in thin)))
 
 
 def partial_note(doc):
@@ -2321,6 +2356,8 @@ def zh_block(doc=None):
     out.append("")
     out.append(block_note_zh(doc))
     out.append("")
+    out.append(thin_note_zh(doc))
+    out.append("")
     out.append(partial_note_zh(doc))
     out.append("")
     out.append(stitch_note_zh(doc))
@@ -2453,6 +2490,8 @@ def render(doc=None):
     out.append(window_note(doc))
     out.append("")
     out.append(block_note(doc))
+    out.append("")
+    out.append(thin_note(doc))
     out.append("")
     out.append(partial_note(doc))
     out.append("")
@@ -2953,6 +2992,11 @@ def selftest():
         "1 cut by a heading are not judged this way" in join_note({"rows": [
             {"id": "x", "quote_parts": ["Feature flags", "body"],
              "quote_heading_between": ["Feature flags"]}]}))
+    c["a_page_with_one_block_is_named"] = (
+        "1 of 2 rows come from a page with fewer than three" in thin_note({"rows": [
+            {"id": "x", "page_blocks": 1}, {"id": "y", "page_blocks": 9}]}))
+    c["a_page_with_structure_is_not_excused"] = (
+        "at least three markup blocks" in thin_note({"rows": [{"id": "y", "page_blocks": 9}]}))
     _bt3 = "before\n\nHeading words\n\nafter"
     c["the_halves_are_the_same_text_cut_at_the_boundary"] = (
         "\n\n".join(p for p in _bt3.split("\n\n")) == _bt3)
