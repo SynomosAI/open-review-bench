@@ -273,16 +273,20 @@
       "task": "outcome ledger",
       "outcome": "O10",
       "deliverable": "outcomes/outcomes.py",
-      "sha256": "4a0631edb5e3979d991aaf306614bdd33f1b5d1163a8c737f05c37c041269af1",
+      "sha256": "c505d13874424eda92769be957ca59c8bcca57561b0d95e2d21704f30bc1043b",
       "command": "python outcomes/outcomes.py --check",
       "verdict": "UNVERIFIED",
-      "reviewed_on": "2026-12-02",
+      "reviewed_on": "2026-12-05",
       "review_scope": "ten outcomes, 9 IMPLEMENTED, 1 PLANNED, 0 VERIFIED, 0 ACCEPTED",
       "verification_method": "own run, single operator",
       "history": [
         {
           "on": "2026-12-02",
           "why": "first binding; zero verified outcomes is the finding, not a defect in the ledger"
+        },
+        {
+          "on": "2026-12-05",
+          "why": "the two checks that needed an empty ledger now build one in a temp root, and nothing_shipped_is_above_implemented now requires a receipt that names the shipped outcome instead of requiring the ledger to be empty; the rule is stricter, and the selftest no longer turns red when a receipt arrives"
         }
       ]
     },

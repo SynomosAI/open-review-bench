@@ -22,6 +22,7 @@ import argparse
 import json
 import os
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -112,13 +113,12 @@ def dashboard(data):
 
 
 def selftest():
+    global RECEIPTS
     ok = {"id": "O", "goal": "g", "success_criteria": "s", "owner": "maintainer",
           "deliverables": ["acceptance.py"],
           "evidence": [{"path": "acceptance.py", "command": "python acceptance.py"}],
           "status": "IMPLEMENTED", "known_limitations": ["l"], "revision_history": ["r"]}
     base = {"statuses": list(STATUSES), "maintainer": "maintainer"}
-    empty = os.path.join(ROOT, "claims", "outside_receipts.jsonl")
-    empty_now = not receipts()
 
     def bad(**kw):
         one = dict(ok)
@@ -132,13 +132,22 @@ def selftest():
     checks["no_revision_history_fails"] = bad(revision_history=[])
     checks["a_bad_status_word_fails"] = bad(status="DONE")
     checks["implemented_without_a_command_fails"] = bad(evidence=[])
-    checks["verified_without_a_receipt_fails"] = (empty_now and bad(status="VERIFIED"))
-    checks["accepted_without_a_receipt_fails"] = (empty_now and bad(status="ACCEPTED"))
+    # The ledger is no longer empty (two outside run reports, #24 and #25), so the two checks that
+    # need an empty ledger build one. Asserting that the live file was empty made the selftest turn
+    # red the day the first receipt arrived, for a reason unrelated to the rule.
+    live_receipts = RECEIPTS
+    RECEIPTS = os.path.join(tempfile.mkdtemp(prefix="outcomes-selftest-"), "outside_receipts.jsonl")
+    try:
+        checks["verified_without_a_receipt_fails"] = bad(status="VERIFIED")
+        checks["accepted_without_a_receipt_fails"] = bad(status="ACCEPTED")
+    finally:
+        RECEIPTS = live_receipts
     checks["planned_needs_no_evidence"] = problems(dict(base, outcomes=[dict(ok, status="PLANNED", evidence=[])])) == []
     here = json.load(open(FILE, encoding="utf-8"))
     checks["the_shipped_file_is_clean"] = problems(here) == []
-    checks["nothing_shipped_is_above_implemented"] = (
-        empty_now and all(r["status"] in ("PLANNED", "IMPLEMENTED") for r in here["outcomes"]))
+    shipped_high = [r for r in here["outcomes"] if r["status"] in ("VERIFIED", "ACCEPTED")]
+    named = {str(x.get("outcome") or x.get("claim") or "") for x in receipts()}
+    checks["nothing_shipped_is_above_implemented"] = all(r["id"] in named for r in shipped_high)
     good = all(checks.values())
     print(json.dumps({"ok": good, "checks": checks}, ensure_ascii=False, indent=2))
     return 0 if good else 1

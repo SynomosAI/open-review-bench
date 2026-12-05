@@ -23,6 +23,7 @@ import datetime
 import json
 import os
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -122,8 +123,12 @@ def selftest():
     checks["an_empty_command_fails"] = bool(problems({"lessons": [dict(ok, evidence_command="")]}))
     checks["an_overdue_review_fails"] = bool(problems({"lessons": [dict(ok, review_by="2026-11-01")]}))
     checks["a_malformed_date_fails"] = bool(problems({"lessons": [dict(ok, review_by="2027-1-1")]}))
+    # The ledger stopped being empty on 2026-12-04, so the empty case is built here instead of being
+    # read off the live file: the old form asked "is the real ledger empty, and if so does the rule
+    # fire", which silently stopped testing the rule the day a receipt arrived.
+    empty_root = tempfile.mkdtemp(prefix="lessons-selftest-")
     checks["e3_without_a_receipt_fails"] = bool(problems(
-        {"lessons": [dict(ok, at_level="E3")]}) if receipt_count() == 0 else False)
+        {"lessons": [dict(ok, at_level="E3")]}, root=empty_root))
     checks["a_missing_lesson_field_fails"] = bool(problems({"lessons": [dict(ok, lesson="")]}))
     here = json.load(open(FILE, encoding="utf-8"))
     checks["the_shipped_file_is_clean"] = problems(here) == []
