@@ -863,7 +863,7 @@ def read_page(r, body, raw, route="raw"):
     # make, so what matters is whether the page rewrote the words immediately around it: the same
     # claim standing in a rewritten paragraph is a different claim about the same words.
     if at >= 0 and q:
-        near = squash(body[max(0, at - 300):qend + 300])
+        near = squash(body[max(0, at - CONTEXT_CHARS):qend + CONTEXT_CHARS])
         r["quote_context_sha256"] = hashlib.sha256(
             near.encode("utf-8", "replace")).hexdigest()[:16]
         r["quote_context_chars"] = len(near)
@@ -983,6 +983,10 @@ def pages_name_the_same_sentences(en_text, zh_text):
     return sorted(en ^ zh)
 
 
+# How many characters on either side of a quotation are kept. Stated as a constant because the
+# glossary's "not expanded" is only true of this window: the number belongs to the claim.
+CONTEXT_CHARS = 300
+
 # Words that look like abbreviations but are grammar, protocol boilerplate, or numbers, not names.
 ABBR_STOP = {"MUST", "SHALL", "SHOULD", "MAY", "NOT", "AND", "OR", "THE", "ALL", "ANY", "NO", "IF",
              "IS", "TO", "OF", "IN", "ON", "FOR", "RFC", "IETF", "HTTP", "HTTPS", "JSON", "API", "AI",
@@ -1057,21 +1061,33 @@ def glossary_note(doc):
     """What the abbreviations add up to, said as a count rather than left to the eye."""
     ab = abbreviations(doc["rows"])
     spelled = [t for t, r in ab.items() if r["expansion"]]
+    with_window = [r for r in doc["rows"] if r.get("context_window") == CONTEXT_CHARS]
+    rows = doc["rows"]
+    window = ("%d of %d rows were read with that window; the rest were read before the window was "
+              "recorded, so their surroundings are not the same record"
+              % (len(with_window), len(rows))) if len(with_window) != len(rows) else \
+             ("every one of the %d rows was read with that window" % len(rows))
     return ("%d all-caps %s appear inside the quotations above; %d %s spelled out somewhere in the "
-            "300 characters we record around the quotation, and %d %s not. An expansion we cannot "
-            "show is one a reader has to take from us, which is why it is printed as missing rather "
-            "than filled in."
+            "%d characters we record around the quotation, and %d %s not. The count is about that "
+            "window and not about the page, and %s. An expansion we cannot show is one a reader has "
+            "to take from us, which is why it is printed as missing rather than filled in."
             % (len(ab), "name" if len(ab) == 1 else "names", len(spelled),
-               "is" if len(spelled) == 1 else "are", len(ab) - len(spelled),
-               "is" if len(ab) - len(spelled) == 1 else "are"))
+               "is" if len(spelled) == 1 else "are", CONTEXT_CHARS, len(ab) - len(spelled),
+               "is" if len(ab) - len(spelled) == 1 else "are", window))
 
 
 def glossary_note_zh(doc):
     ab = abbreviations(doc["rows"])
     spelled = [t for t, r in ab.items() if r["expansion"]]
-    return ("上面引文里出现 %d 个全大写名称，其中 %d 个能在这句话前后 300 字里找到展开，%d 个找不到。"
-            "找不到的，读的人只能相信我们知道它指什么——所以这里印“没有展开”，而不是替它补一个。"
-            % (len(ab), len(spelled), len(ab) - len(spelled)))
+    with_window = [r for r in doc["rows"] if r.get("context_window") == CONTEXT_CHARS]
+    rows = doc["rows"]
+    window = ("其中 %d 行是按这个窗口读的，其余行读的时候窗口还没入档，周边记录不是同一份"
+              % len(with_window)) if len(with_window) != len(rows) else \
+             ("全部 %d 行都按这个窗口读过" % len(rows))
+    return ("上面引文里出现 %d 个全大写名称，其中 %d 个能在这句话前后 %d 字里找到展开，%d 个找不到。"
+            "这个数说的是那个窗口，不是整页，%s。找不到的，读的人只能相信我们知道它指什么——"
+            "所以这里印“没有展开”，而不是替它补一个。"
+            % (len(ab), len(spelled), CONTEXT_CHARS, len(ab) - len(spelled), window))
 
 
 def sentences_note():
@@ -1281,6 +1297,7 @@ def probe():
             same_route = basis is False and was_route is not None and was_route == r.get("body_route")
             r["context_moved"] = bool(was_ctx) and same_route and bool(
                 r.get("quote_context_sha256")) and r["quote_context_sha256"] != was_ctx
+            r["context_window"] = CONTEXT_CHARS if r.get("quote_context_text") else None
             r["context_change"] = (context_change(was_ctx_text, r.get("quote_context_text"))
                                    if r["context_moved"] else None)
             # A page that differs from itself two seconds later did not get edited; it is generated.
@@ -2432,6 +2449,15 @@ def selftest():
                                       ZH_DEPARTURE + "\u2014a\uff1a\u201cIt is anchored every hour.\u201d"))
     c["a_page_naming_a_different_sentence_is_caught"] = bool(pages_name_the_same_sentences(
         en_line, ZH_DEPARTURE + "\u2014a\uff1a\u201cIt is anchored once a day.\u201d"))
+    c["the_glossary_states_the_window_it_is_true_of"] = (
+        str(CONTEXT_CHARS) in glossary_note({"rows": [{"id": "a", "quote": "",
+                                                       "context_window": CONTEXT_CHARS}]})
+        and str(CONTEXT_CHARS) in glossary_note_zh(
+            {"rows": [{"id": "a", "quote": "", "context_window": CONTEXT_CHARS}]}))
+    c["rows_read_before_the_window_was_recorded_are_admitted"] = (
+        "before the window was recorded" in glossary_note(
+            {"rows": [{"id": "a", "quote": "", "context_window": CONTEXT_CHARS},
+                      {"id": "b", "quote": "", "context_window": None}]}))
     c["grammar_is_not_read_as_an_abbreviation"] = abbr_tokens(
         "the receipt MUST be signed and the payload MAY be wrapped") == []
     c["an_abbreviation_inside_a_quotation_is_listed"] = abbr_tokens(

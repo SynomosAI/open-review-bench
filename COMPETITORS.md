@@ -54,7 +54,7 @@ Abbreviations that appear inside our quotations, and what the page itself says t
 | RFC9942 | rfc9943 | not expanded anywhere in the words we read around it |
 | SPIRE | spire | not expanded anywhere in the words we read around it |
 
-6 all-caps names appear inside the quotations above; 0 are spelled out somewhere in the 300 characters we record around the quotation, and 6 are not. An expansion we cannot show is one a reader has to take from us, which is why it is printed as missing rather than filled in.
+6 all-caps names appear inside the quotations above; 0 are spelled out somewhere in the 300 characters we record around the quotation, and 6 are not. The count is about that window and not about the page, and every one of the 26 rows was read with that window. An expansion we cannot show is one a reader has to take from us, which is why it is printed as missing rather than filled in.
 
 The 7 rows whose quotation does not mention the gap it is used for: macaroons (no_analysis), openfga (no_runtime), rfc9396 (no_parser), rfc9943 (no_verifier), scitt-ai-receipt (no_verifier), spdx-3-completeness (no_binding), vc-dm-2 (no_verifier).
 

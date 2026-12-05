@@ -79,7 +79,7 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "e12c3c511b20167ded205a6cac60b703f9215163f5c79822adafc019eb646807",
+      "sha256": "1af8a8bcca25de75a962f9b0ce85faebcf2c0107e0019ea436c4698497692fad",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-05",
@@ -228,7 +228,7 @@
         },
         {
           "on": "2026-12-05",
-          "why": "the page now carries a table of every all-caps name that appears inside a quotation, the rows that quote it, and what the page itself says it stands for - or that the 300 characters we record around the quotation do not spell it out - followed by the count of how many can and cannot be expanded, so a name we never defined is visible instead of assumed"
+          "why": "the abbreviation count on the page now states the window it is true of, that the count is about the window and not about the page, and how many rows were read with that window, so 'not expanded' names its own scope instead of reading as a claim about a whole page"
         }
       ]
     },
@@ -468,7 +468,7 @@
       "task": "the four-layer table",
       "outcome": "O5",
       "deliverable": "competitors/check.py",
-      "sha256": "3e0725124f84394cd52fb548a8dbe55d6faf420e60aaa190d724ebd7334ee4f9",
+      "sha256": "cfc797175b39fb3f85cbc0842b072cb3959d94fedf0467b5f6d6317355fa3877",
       "command": "python competitors/check.py --selftest",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-05",
@@ -593,7 +593,7 @@
         },
         {
           "on": "2026-12-05",
-          "why": "abbreviations are now read out of the quotations themselves: abbr_tokens() drops grammar and protocol boilerplate, abbreviations() records each name with the rows that use it and the expansion the page gives in any of three forms, stripping a leading article so the name and not the sentence is recorded, and reports an explicit absence when the page we read does not spell it out; both pages must carry the table and the count, and four selftests cover the token filter, listing, a found expansion and an absent one"
+          "why": "the 300-character window became CONTEXT_CHARS, the reading records context_window per row, and the glossary note prints the window from that constant together with how many rows were read with it and an explicit note for rows read before the field existed; two selftests hold both the number and the admission"
         }
       ]
     },

@@ -77,7 +77,8 @@
    "context_change": null,
    "dynamic_check": null,
    "page_is_dynamic": false,
-   "quote_flaps": false
+   "quote_flaps": false,
+   "context_window": 300
   },
   {
    "id": "aat",
@@ -144,7 +145,8 @@
    "context_change": null,
    "dynamic_check": null,
    "page_is_dynamic": false,
-   "quote_flaps": false
+   "quote_flaps": false,
+   "context_window": 300
   },
   {
    "id": "wimse_chain",
@@ -208,7 +210,8 @@
    "context_change": null,
    "dynamic_check": null,
    "page_is_dynamic": false,
-   "quote_flaps": false
+   "quote_flaps": false,
+   "context_window": 300
   },
   {
    "id": "rfc9396",
@@ -270,7 +273,8 @@
    "context_change": null,
    "dynamic_check": null,
    "page_is_dynamic": false,
-   "quote_flaps": false
+   "quote_flaps": false,
+   "context_window": 300
   },
   {
    "id": "aivs",
@@ -334,7 +338,8 @@
    "context_change": null,
    "dynamic_check": null,
    "page_is_dynamic": false,
-   "quote_flaps": false
+   "quote_flaps": false,
+   "context_window": 300
   },
   {
    "id": "scorecard",
@@ -396,7 +401,8 @@
    "context_change": null,
    "dynamic_check": null,
    "page_is_dynamic": false,
-   "quote_flaps": false
+   "quote_flaps": false,
+   "context_window": 300
   },
   {
    "id": "slsa",
@@ -458,7 +464,8 @@
    "context_change": null,
    "dynamic_check": null,
    "page_is_dynamic": false,
-   "quote_flaps": false
+   "quote_flaps": false,
+   "context_window": 300
   },
   {
    "id": "biscuit",
@@ -525,7 +532,8 @@
    "context_change": null,
    "dynamic_check": null,
    "page_is_dynamic": false,
-   "quote_flaps": false
+   "quote_flaps": false,
+   "context_window": 300
   },
   {
    "id": "openfga",
@@ -585,7 +593,8 @@
    "context_change": null,
    "dynamic_check": null,
    "page_is_dynamic": false,
-   "quote_flaps": false
+   "quote_flaps": false,
+   "context_window": 300
   },
   {
    "id": "spire",
@@ -649,7 +658,8 @@
    "context_change": null,
    "dynamic_check": null,
    "page_is_dynamic": false,
-   "quote_flaps": false
+   "quote_flaps": false,
+   "context_window": 300
   },
   {
    "id": "macaroons",
@@ -711,7 +721,8 @@
    "context_change": null,
    "dynamic_check": null,
    "page_is_dynamic": false,
-   "quote_flaps": false
+   "quote_flaps": false,
+   "context_window": 300
   },
   {
    "id": "scitt-ai-receipt",
@@ -775,7 +786,8 @@
    "context_change": null,
    "dynamic_check": null,
    "page_is_dynamic": false,
-   "quote_flaps": false
+   "quote_flaps": false,
+   "context_window": 300
   },
   {
    "id": "rfc9943",
@@ -839,7 +851,8 @@
    "context_change": null,
    "dynamic_check": null,
    "page_is_dynamic": false,
-   "quote_flaps": false
+   "quote_flaps": false,
+   "context_window": 300
   },
   {
    "id": "vc-dm-2",
@@ -903,7 +916,8 @@
    "context_change": null,
    "dynamic_check": null,
    "page_is_dynamic": false,
-   "quote_flaps": false
+   "quote_flaps": false,
+   "context_window": 300
   },
   {
    "id": "ai-act-12",
@@ -965,7 +979,8 @@
    "context_change": null,
    "dynamic_check": null,
    "page_is_dynamic": false,
-   "quote_flaps": false
+   "quote_flaps": false,
+   "context_window": 300
   },
   {
    "id": "c2pa-2-2",
@@ -1028,7 +1043,8 @@
    "context_change": null,
    "dynamic_check": null,
    "page_is_dynamic": false,
-   "quote_flaps": false
+   "quote_flaps": false,
+   "context_window": 300
   },
   {
    "id": "sigstore-rekor",
@@ -1087,7 +1103,8 @@
    "context_change": null,
    "dynamic_check": null,
    "page_is_dynamic": false,
-   "quote_flaps": false
+   "quote_flaps": false,
+   "context_window": 300
   },
   {
    "id": "in-toto-threshold",
@@ -1151,7 +1168,8 @@
    "context_change": null,
    "dynamic_check": null,
    "page_is_dynamic": false,
-   "quote_flaps": false
+   "quote_flaps": false,
+   "context_window": 300
   },
   {
    "id": "falsify",
@@ -1215,7 +1233,8 @@
    "context_change": null,
    "dynamic_check": null,
    "page_is_dynamic": false,
-   "quote_flaps": false
+   "quote_flaps": false,
+   "context_window": 300
   },
   {
    "id": "assay-metrics",
@@ -1278,7 +1297,8 @@
    "context_change": null,
    "dynamic_check": null,
    "page_is_dynamic": false,
-   "quote_flaps": false
+   "quote_flaps": false,
+   "context_window": 300
   },
   {
    "id": "touchstone",
@@ -1340,7 +1360,8 @@
    "context_change": null,
    "dynamic_check": null,
    "page_is_dynamic": false,
-   "quote_flaps": false
+   "quote_flaps": false,
+   "context_window": 300
   },
   {
    "id": "rge-bench",
@@ -1401,7 +1422,8 @@
    "context_change": null,
    "dynamic_check": null,
    "page_is_dynamic": false,
-   "quote_flaps": false
+   "quote_flaps": false,
+   "context_window": 300
   },
   {
    "id": "verievals",
@@ -1465,7 +1487,8 @@
    "context_change": null,
    "dynamic_check": null,
    "page_is_dynamic": false,
-   "quote_flaps": false
+   "quote_flaps": false,
+   "context_window": 300
   },
   {
    "id": "spdx-3-completeness",
@@ -1526,7 +1549,8 @@
    "context_change": null,
    "dynamic_check": null,
    "page_is_dynamic": false,
-   "quote_flaps": false
+   "quote_flaps": false,
+   "context_window": 300
   },
   {
    "id": "tuf-threshold",
@@ -1590,7 +1614,8 @@
    "context_change": null,
    "dynamic_check": null,
    "page_is_dynamic": false,
-   "quote_flaps": false
+   "quote_flaps": false,
+   "context_window": 300
   },
   {
    "id": "sigstore-policy-controller",
@@ -1654,7 +1679,8 @@
    "context_change": null,
    "dynamic_check": null,
    "page_is_dynamic": false,
-   "quote_flaps": false
+   "quote_flaps": false,
+   "context_window": 300
   }
  ],
  "bodies_moved": [],
