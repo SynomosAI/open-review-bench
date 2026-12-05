@@ -418,10 +418,10 @@
       "task": "the stranger path",
       "outcome": "O5",
       "deliverable": "receive/stranger_path.py",
-      "sha256": "0e3f5f3585f1e2468cb1d5c4373c11f7a299da1638af546e42808524e97ad870",
+      "sha256": "d59018d1848e2adc13ffed94f5df19d4c739e6c439d82249969b9a2e6b4e8b0c",
       "command": "python receive/stranger_path.py --selftest",
       "verdict": "UNVERIFIED",
-      "reviewed_on": "2026-12-02",
+      "reviewed_on": "2026-12-05",
       "review_scope": "the letter's two commands run in a copy without the local-only directories; the receipt it asks for is accepted by our door",
       "verification_method": "own run, single operator - a dry run by us, never a stranger's receipt",
       "history": [
@@ -432,6 +432,10 @@
         {
           "on": "2026-12-02",
           "why": "the copy is now built from the published inventory and compared file by file; the file changed, the requirement did not"
+        },
+        {
+          "on": "2026-12-05",
+          "why": "\\ the invitation is now one command,so the selftest asserts one command and that it is linkcheck.py,instead of asserting two fixed commands\\"
         }
       ]
     },

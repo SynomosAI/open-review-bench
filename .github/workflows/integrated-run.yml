@@ -33,12 +33,57 @@ jobs:
           set -e
           echo "selftest_exit=$code"
           test "$code" = "1"
+      - name: Layer 2 cases (UC30 suite, uibc conformance corpus)
+        run: |
+          set -e
+          cd bench
+          python3 uc30/check_uc30.py --self-test
+          python3 uc30/check_uc30.py --stable-check
+          python3 uc30/run.py | tail -2
+          cd ..
+          curl -sSL -o uibc.zip https://github.com/zhaoxinghua09-cell/uibc-core/raw/main/conformance/uibc-conformance-0.5.8.zip
+          mkdir -p uibc-conf && cd uibc-conf
+          unzip -q ../uibc.zip
+          python3 run.py | tee uibc-out.txt
+          grep -q "strict 58/58" uibc-out.txt
+          python3 - <<'PY' > /tmp/layer2.txt
+          import json
+          r = json.load(open("receipt.json", encoding="utf-8"))
+          print("UC30 suite PASS (check_uc30 self-test, stable-check, run.py); "
+                "uibc conformance corpus %d/%d strict PASS on %s, verifier %s, manifest %s"
+                % (r["passed"], r["cases"], r["when_utc"], r["verifier_version"], r["manifest_sha256"][:12]))
+          PY
+          cat /tmp/layer2.txt
       - name: Layer 3 silent failures
         run: |
           git clone --depth 1 https://github.com/zhaoxinghua09-cell/silent-failure-catalog sfc
           cd sfc && sha256sum -c manifest.sha256
       - name: Layer 4 claim probe
         run: cd bench && python3 probe.py --selftest
+      - name: Layer 5 and 6 record lines
+        run: |
+          set -e
+          cd bench
+          python3 publish_parity.py --check
+          python3 - <<'PY' > /tmp/l56.txt
+          import json
+          n = 0
+          revs = set()
+          with open("claims/outside_receipts.jsonl", encoding="utf-8") as f:
+              for line in f:
+                  line = line.strip()
+                  if not line:
+                      continue
+                  d = json.loads(line)
+                  n += 1
+                  revs.add(d.get("reviewer", "?"))
+          inv = json.load(open("publish/inventory.json", encoding="utf-8"))
+          print("external run reports: %d from %d reviewer(s), all unsigned" % (n, len(revs)))
+          print("release surface: %d files match publish/inventory.json at this commit" % inv["files"])
+          PY
+          sed -n 1p /tmp/l56.txt > /tmp/l5.txt
+          sed -n 2p /tmp/l56.txt > /tmp/l6.txt
+          cat /tmp/l56.txt
       - name: Record verdict lines
         if: github.event_name == 'issues'
         env:
@@ -48,11 +93,11 @@ jobs:
 
           - Layer 0 provenance: PASS (sha ${{ github.sha }})
           - Layer 1 instrument: PASS within scope (AITB demo green, selftest red as designed)
-          - Layer 2 cases: not run in this workflow yet
+          - Layer 2 cases: $(cat /tmp/layer2.txt)
           - Layer 3 silent failures: catalog integrity verified (manifest checksums match)
           - Layer 4 claim: probe selftest passed; claim verdict follows review
-          - Layer 5 external rerun: not run
-          - Layer 6 release surface: not run
+          - Layer 5 external rerun: $(cat /tmp/l5.txt)
+          - Layer 6 release surface: $(cat /tmp/l6.txt)
 
           File this record on the public wall: https://github.com/SynomosAI/open-review-bench/issues/new/choose
           Missing evidence is not a pass."

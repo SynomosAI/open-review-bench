@@ -208,9 +208,10 @@ def check(verbose=True):
 def selftest():
     checks = {}
     letter = open(LETTER, encoding="utf-8").read()
-    checks["the_letter_names_two_commands"] = len(commands(letter)) == 2
-    checks["the_commands_are_the_two_the_receipt_scope_names"] = (
-        commands(letter) == ["python linkcheck.py", "python outward_check.py --check"])
+    checks["the_letter_names_at_least_one_command"] = len(commands(letter)) >= 1
+    checks["the_first_command_is_linkcheck"] = (
+        commands(letter)[:1] == ["python linkcheck.py"])
+    checks["the_letter_asks_for_one_command_not_a_bench_wide_run"] = len(commands(letter)) == 1
     checks["a_letter_with_no_commands_is_empty"] = commands("no block here") == []
     checks["a_letter_with_no_json_template_is_empty"] = receipt_template("no json") == {}
     t = receipt_template(letter)
@@ -228,8 +229,7 @@ def selftest():
     checks["the_copy_is_built_from_the_published_inventory"] = bool(inventory())
     checks["the_letter_says_what_it_needs"] = all(
         w in open(LETTER, encoding="utf-8").read().lower() for w in ("python3", "network"))
-    checks["the_scope_names_both_commands"] = (
-        "linkcheck.py" in r["scope"] and "outward_check.py" in r["scope"])
+    checks["the_scope_names_the_command"] = "linkcheck.py" in r["scope"]
     ok = all(checks.values())
     print(json.dumps({"ok": ok, "checks": checks}, ensure_ascii=False, indent=2))
     return 0 if ok else 1

@@ -13,10 +13,12 @@ exit condition met on paper) and ten that followed it, each one a defect found b
 bench rather than by reading about it. Nothing here is offered to an outsider as a service,
 and this repository takes no review requests on anyone's behalf: the single request for an
 independent run ([#12](https://github.com/SynomosAI/open-review-bench/issues/12)) still has no
-answer from outside. Two people did come on their own terms - two unsigned run reports on single
-artefacts ([#24](https://github.com/SynomosAI/open-review-bench/issues/24),
-[#25](https://github.com/SynomosAI/open-review-bench/issues/25)) - and neither is an end-to-end run
-of the bench. 外部来过两份未签名运行报告（#24、#25），各只覆盖一件材料，都不是整台复跑。
+answer from outside. Two outsiders did arrive within two days and neither ran this bench:
+[#24](https://github.com/SynomosAI/open-review-bench/issues/24) is a request to judge the
+requester's own standard, and [#25](https://github.com/SynomosAI/open-review-bench/issues/25) is a
+run report about a different repository of ours (`rats-verifier-outcome-fixtures` at 8140022a). The
+count of outside runs of this bench is zero, and an earlier version of this paragraph said two; the
+correction is written out in [REPORTS.md](REPORTS.md). 外部来过两次，都不是跑这个台子：#24 是拿他自己的标准来求评，#25 跑的是我们另一个仓；本台的外部复跑数是零（早前写成两份是错误的，更正见 REPORTS.md）。
 
 **What it is, in one sentence:** You write one sentence about an assurance case; a matcher with no
 model in it answers with the named field that cannot be closed, or says a human must look.

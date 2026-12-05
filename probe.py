@@ -377,15 +377,70 @@ def selftest():
     print(json.dumps({"ok": all(checks.values()), "checks": checks}, ensure_ascii=False, indent=2))
     return 0 if all(checks.values()) else 1
 
+def concept_rate():
+    """False-match rate of the fixed concept patterns, on the case set this file ships with.
+
+    The case set is small and it was labelled by the author of the patterns, so the number below is
+    an upper bound on how good we think we are, not a measurement by anyone else. It exists because
+    "we added semantic matching" without a miss rate is the same as no matching at all.
+    """
+    gaps = load_json(os.path.join(HERE, "gap-cards", "gap_cards.json"))
+    recs = [json.loads(l) for l in open(os.path.join(HERE, "records", "all.jsonl"), encoding="utf-8") if l.strip()]
+    subjects = sorted({r.get("subject") for r in recs if r.get("subject")})
+    positive = [
+        ("our tool guarantees no mistakes", "GAP-04"),
+        ("the same item was booked twice", "GAP-02"),
+        ("is this action inside the scope", "GAP-11"),
+        ("which clause allows this", "GAP-10"),
+        ("we need proof for each stage", "GAP-14"),
+        ("a third party reran it", "GAP-20"),
+    ]
+    negative = [
+        "in order to check the record",
+        "the record was checked in order to confirm it",
+        "we filed the form and waited",
+    ]
+    hits = 0
+    misses = []
+    for sentence, card in positive:
+        got = [r["card"] for r in match(sentence, gaps, subjects)[0]]
+        if card in got:
+            hits += 1
+        else:
+            misses.append({"sentence": sentence, "expected": card, "got": got})
+    false_matches = []
+    for sentence in negative:
+        got = [r["card"] for r in match(sentence, gaps, subjects)[0]]
+        if got:
+            false_matches.append({"sentence": sentence, "matched": got})
+    out = {
+        "case_set": "the fixed set inside probe.py, negatives included",
+        "positive_cases": len(positive),
+        "positive_hits": hits,
+        "negative_controls": len(negative),
+        "false_matches": len(false_matches),
+        "false_match_rate": round(len(false_matches) / len(negative), 3),
+        "misses": misses,
+        "false_match_examples": false_matches,
+        "labelled_by": "the author of the patterns, not by an outsider",
+        "not_claimed": "this is not a benchmark of semantic understanding; the set is small and self-labelled",
+    }
+    print(json.dumps(out, ensure_ascii=False, indent=2))
+    return 0 if hits == len(positive) and not false_matches else 1
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--text", default="")
     ap.add_argument("--text-file", default="")
     ap.add_argument("--out", default="")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--concept-rate", action="store_true")
     a = ap.parse_args(argv)
     if a.selftest:
         return selftest()
+    if a.concept_rate:
+        return concept_rate()
     if a.text_file:
         with open(a.text_file, encoding="utf-8", errors="replace") as f:
             a.text = f.read()

@@ -12,7 +12,7 @@
 | 回复形状按情况固定 | [FORMATS.md](FORMATS.md) 四类，形状漂了自测判失败 | 只有四类，别的情况表达不出来 |
 | 一个 issue 只回一条，绝不两条 | [#3](https://github.com/SynomosAI/open-review-bench/issues/3) 能看到第二次触发被取消 | 靠的是 `concurrency`，不是脚本本身 |
 | 21 张具名缺口卡，每张有主与复跑命令 | [docs/coverage.md](docs/coverage.md) · `python gap-cards/gap_cards.py --selftest` | 2 覆盖 / 11 类似 / 8 范围外——这个数很小 |
-| 外部有两人跑过我们发布的单件材料并写了下来 | [#24](https://github.com/SynomosAI/open-review-bench/issues/24) · [#25](https://github.com/SynomosAI/open-review-bench/issues/25) · `python receive/ingest.py --check` | 两份都是未签名的运行报告，各覆盖一件材料；还没有外人在整台上跑过 |
+| 本台的外部记录：零 | `python receive/ingest.py --check` 输出"0 receipt(s) in the ledger" | 来过两个外人（#24 拿他自己的标准来求评，#25 跑的是我们另一个仓）；两个都没跑这个台子，本页早前把两条都算成外部记录，是错的，见 REPORTS.md |
 | 任意对象的全部历史，一条命令调出 | `python dossier/approval_dossier.py --records records/all.jsonl --subject '<s>'` | 只限已有记录的对象 |
 | 席位不能替人签名 | `python human_sign.py selftest`（4 项，含拒绝路径） | 演示钥处处标注"非持有人" |
 | 每周自检，不需要任何人在线 | `selftest.yml`，每周一 01:00 UTC | 只跑检查，不写任何东西 |
@@ -31,9 +31,9 @@
 
 ## 那一次邀请，和谁来了
 
-2026-12-02，台子在 #12 挂出一份"两条命令、一份回执"的独立跑邀请。到今天，那条 issue 下仍只有我们自己 echo 的一条机器回复，没有外人留话。
+2026-12-02，台子在 #12 挂出一份"两条命令、一份回执"的独立跑邀请；2026-12-05 缩成一条命令（`python linkcheck.py`，要求 R7），理由写在信里。到今天，那条 issue 下仍只有我们自己 echo 的一条机器回复，没有外人留话。
 
-但"没人来"这个说法已经不准了。#24 和 #25 两个人确实来了，各自跑了一件材料、写了公开报告——他们没有走 #12 的路径，而是各跑各的。所以诚实的读法是：门是开的，来的人只肯跑"一件材料、一条命令"，不肯跑"整台"。下一版邀请就按他们实际做的事来写：单件材料、一条命令，不再要求整台复跑。至今仍没有人签过名，也没有外人把台子端到端跑过。
+"没人来"不准，"有人验过我们"也不准。来了两个外人，今天纠正的是他们到底跑了什么：#24 拿他自己的标准（AER-1，他的语料、他的规范化器）来求评，#25 跑的是 `rats-verifier-outcome-fixtures`——我们另一个仓，commit 8140022a。两个都没跑这个台子。所以答案是：来过两个人，跑这个台子的零次，没人签过名，#12 下仍没有外人留言。本页在几个小时内写过相反的话（把邻居的记录算成自己的），这条更正留在正文里而不是删掉：把更正藏起来的页面，比把更正摆出来的页面更不值钱。
 
 ## 这不是什么
 

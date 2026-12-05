@@ -29,7 +29,7 @@ including the case where a seat tries to sign on someone's behalf and is refused
 | What they do | run one command against one artefact, paste what it printed into an issue, and say what they think is wrong |
 | What it becomes | one line in `claims/outside_receipts.jsonl` with the scope they state, plus one line in `filed.jsonl` if they file it themselves |
 | What it is not | not a certificate, not an endorsement, not a verdict on them |
-| Status | **partly arrived, not witnessed.** Two people ran single artefacts on their own initiative (#24, #25). Neither signed, and neither ran the bench end to end |
+| Status | **not arrived.** Two outsiders appeared inside two days and neither ran this bench: #24 is a request to judge the requester's own standard, #25 is a run report about `rats-verifier-outcome-fixtures`, a different repository of ours. Zero outside runs, zero signatures, and `claims/outside_receipts.jsonl` is empty again after an earlier version of this bench wrongly counted both |
 
 ## The first step, landed 2026-12-05
 

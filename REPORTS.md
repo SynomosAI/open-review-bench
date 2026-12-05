@@ -2,23 +2,28 @@
 
 Every run on this bench leaves a public record. This page collects them: who ran what, the verdict, and where the receipt lives. Missing evidence is not a pass; a defect found in the bench counts as a result.
 
-## Outside records on this bench
+## Outside records on this bench: 0
 
-Two people with no relationship to this repository ran something we publish and wrote it up in a public
-issue. Each is a run report, not a signed witness: neither account has been verified as the person named,
-and neither ran the bench end to end.
+As of 2026-12-05 there is no public record of anyone outside this repository running this bench, in whole
+or in part. `claims/outside_receipts.jsonl` is empty, and the count of outside records on this bench is
+zero. That is the number this page reports.
 
-- Brennan Zambo (zambodotdev, author of AER-1) — recomputed the published AER-1 sample receipt with his
-  own canonicalizer: 678 canonical bytes, the same digest, and `declaration_hash` from the same bytes;
-  the envelope signature is out of scope by his own statement. [issue #24](https://github.com/SynomosAI/open-review-bench/issues/24)
-- Konrad Gruszka (b7n0de, COSE receipts and the MMR profile) — fresh clone of
-  rats-verifier-outcome-fixtures at 8140022a, two runs on Linux x86_64 under Python 3.10.12, 3.11.15,
-  3.12.15, 3.13.16 and 3.14.8, all PASS; package 92 entries with an archive digest that matches the
-  Windows record at both ends. His own words: "a run report, not a signed witness record." [issue #25](https://github.com/SynomosAI/open-review-bench/issues/25)
+An earlier version of this page, published the same day, counted issues #24 and #25 as outside records of
+this bench and wrote two lines into the ledger for them. Both counts were wrong. The correction is stated
+here rather than erased, because a page that quietly changes a number teaches a reader to trust it less:
 
-Both lines are in `claims/outside_receipts.jsonl` with the scope each reviewer stated and
-`review_status: public run report, unsigned`. Cite a verdict by its issue link above; the issue is the
-stable record.
+- [#24](https://github.com/SynomosAI/open-review-bench/issues/24) (Brennan Zambo, zambodotdev) is a
+  **review request about his own standard**, AER-1 (`draft-zambo-aer1-26`), with a corpus at
+  `zambo.dev/aer1/corpus.json`. He asks this bench to judge *his* material; his recompute run is on his
+  material, not ours. It is a good record of what this bench was asked, not of what this bench does.
+- [#25](https://github.com/SynomosAI/open-review-bench/issues/25) (b7n0de) is a genuine outside run of a
+  **different repository of ours**, `zhaoxinghua09-cell/rats-verifier-outcome-fixtures` at 8140022a: two
+  runs under each of five Pythons on Linux x86_64, all PASS, package 92 entries. His own words: "a run
+  report, not a signed witness record." It is not a run of this bench and it does not move any verdict here.
+
+Both issues stay open and both are worth reading. Neither is evidence that this bench has been used by
+anyone outside. A reader who wants the shortest true statement: **two outsiders showed up, one brought his
+own material to be judged, one ran a different repository, and nobody has run this one.**
 
 ## Records about outside material that are ours, not theirs
 
@@ -44,24 +49,31 @@ Clone this repo, run python probe.py --selftest, then open one issue with a clai
 
 ## Statistics and trends (2026-12-05)
 
-- Outside records on this bench: 2 (issues #24, #25). Both are run reports written by the reviewer;
-  none is a signed witness, and neither covers the bench end to end.
-- External rerun receipts of our material: 2 people, 2 receipts.
+- Outside records on this bench: **0**. No one outside this repository has run it, in whole or in part,
+  and the ledger `claims/outside_receipts.jsonl` is empty.
+- External rerun receipts of this bench's material: 0.
+- Outside activity that exists and is not a record of this bench: 2 issues (#24 a review request about the
+  requester's own standard, #25 a run report about a different repository), both single-artefact, both
+  unsigned, neither counted here.
 - Our runs of outside material recorded above: 8 projects.
-- Verdicts so far: PASS within scope 1 (#25), INCONCLUSIVE 1 (#23, closed once scope was stated),
-  scoped prototype claim 1 (#24).
+- Verdicts so far: PASS within scope 0, INCONCLUSIVE 1 (#23, closed once scope was stated), scoped
+  prototype claim 1 (#24, a request we answered about their material). #25 carries a PASS and that PASS is
+  about rats-verifier-outcome-fixtures, not about this bench.
 - Finding categories seen: environment assumptions (git HEAD, missing runtime package), process-tree
-  timeout handling, scope stated wider than evidence.
-- Trend: the first two outside run reports arrived two days apart, both for single artefacts rather than
-  for the bench as a whole; the invitation in #12 has still not produced a run.
+  timeout handling, scope stated wider than evidence, and — our own — counting a neighbour's record as
+  ours.
+- Trend: the invitation in #12 has not produced a run. Two outsiders arrived within two days of each
+  other, and neither of them ran this bench; both arrived to have something else judged. That is the shape
+  of the demand, and the honest reading is that this bench is not yet the thing people come to run.
 
 ## Charts
 
 ```mermaid
-pie title Verdicts so far
-  "PASS within scope" : 1
-  "INCONCLUSIVE, closed once scope was stated" : 1
-  "Scoped prototype claim" : 1
+pie title Issues answered, by verdict (not one of these is an outside run of this bench)
+  "PASS within scope, our own check (#26)" : 1
+  "PASS, about a different repository (#25)" : 1
+  "Recompute matched, their material (#24)" : 1
+  "INCONCLUSIVE (#23)" : 1
 ```
 
 ```mermaid
@@ -89,8 +101,10 @@ Only joint receipts go on this wall; names never run ahead of the receipts.
 
 - NOSAI-Federation — crosswalk merged upstream (PR #280).
 - Guigui Wang (Correctover) — reciprocal verification runs; public bench record in preparation.
-- Konrad Gruszka — public rerun records, bench issue #25.
-- Brennan Zambo — AER-1 sample recompute confirmed by its author, bench issue #24.
+- b7n0de — public run report on `rats-verifier-outcome-fixtures`, a different repository of ours;
+  bench issue #25. Not a run of this bench, and not counted as one.
+- Brennan Zambo — brought his own standard (AER-1) here to be judged; bench issue #24. The recompute is on
+  his material.
 
 ## Open invitations
 
@@ -103,7 +117,9 @@ Only joint receipts go on this wall; names never run ahead of the receipts.
 
 - Scoped verdicts: missing evidence is named, never passed (issue #26: INCONCLUSIVE closed only after a negative control arrived).
 - Provenance you can recheck: every verdict links its sample, hashes, and commands (issue #24: 678 canonical bytes recomputed by both sides).
-- Outside records, not self-praise: 2 people, 2 external run reports (#24, #25), both single-artefact and unsigned; the bench's own end-to-end run is still ours.
+- Outside records, not self-praise: **0**. Two outsiders came; one brought his own material to be judged
+  (#24), one ran a different repository of ours (#25), and neither ran this bench. Printing a zero we do not
+  want is the point of this line.
 - Medical-device grounding: UC30 lifecycle cases run on this bench (defects=0, result=PASS).
 
 ## Environment matrix
@@ -113,7 +129,10 @@ Every verdict records its environment; a result without its environment is not a
 
 ## Trends
 
-Outside records are growing week over week, and verdicts are closing faster as negative controls arrive with the claim. The chart above is regenerated from the records, not typed by hand; counts that drift are corrected visibly, never silently.
+Outside records are not growing: the count is zero and has been zero since the bench went public. Activity
+is growing — two outsiders arrived inside two days — and none of that activity is a run of this bench. The
+rule that decides what counts has not changed; what changed is that we stopped counting a neighbour's run
+as ours. Counts that drift are corrected visibly, never silently.
 
 
 ## Verdicts at a glance
@@ -122,8 +141,8 @@ Outside records are growing week over week, and verdicts are closing faster as n
 |---|---|---|
 | [#26](https://github.com/SynomosAI/open-review-bench/issues/26) Creduent rotation | PASS within scope | signature checked by us, not by an outsider; see the issue's own wording |
 | [#26](https://github.com/SynomosAI/open-review-bench/issues/26) Creduent delegation | not decidable yet | no token-chain sample with a widening hop; negative control still missing |
-| [#25](https://github.com/SynomosAI/open-review-bench/issues/25) rats v7.6.3 | PASS | five Pythons on Linux, archive digest; outside run report, unsigned |
-| [#24](https://github.com/SynomosAI/open-review-bench/issues/24) AER-1 sample | recompute matched | 678 canonical bytes by the author's own canonicalizer; unsigned |
+| [#25](https://github.com/SynomosAI/open-review-bench/issues/25) rats v7.6.3 | PASS, not about this bench | five Pythons on Linux, archive digest; outside run report about a different repository of ours, unsigned |
+| [#24](https://github.com/SynomosAI/open-review-bench/issues/24) AER-1 sample | recompute matched, their material | 678 canonical bytes by the author's own canonicalizer; a request to judge his standard, unsigned |
 | [#23](https://github.com/SynomosAI/open-review-bench/issues/23) DSTE rollback | HUMAN | scope named, reproduction pending |
 
 ## Failure taxonomy

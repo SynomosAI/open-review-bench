@@ -38,13 +38,20 @@ Rules:
 
 - Layer 0: bench clone db31ef5 (this commit's parent); AITB-Bench at `D:\Workbuddy\00-总控台\bench`; silent-failure-catalog main 4026213.
 - Layer 1: `aitb selftest` 4 PASS / 0 FAIL, exit 0, run `20261205T231221_selftest` (three negative controls turned red as designed, the real pass stayed green). `aitb demo` **does not run**: `demo` is not a preset name (`FileNotFoundError: 找不到 preset 'demo'`), so the command printed on this page was wrong until today and is now recorded as wrong rather than quietly deleted.
-- Layer 2: UC30 run **executed here**, not quoted: `python uc30/run.py` -> `receipt v1 host=windows-amd64 python=3.13.18 commit=db31ef5 self_test=66/66 battery=28/28+4/4+2open coverage=38/38 sth=6/6 consistency=ok replay=true signing=ok defects=0 result=PASS`. The uibc conformance corpus (58 cases) was **not run** in this pass; a local uibc-core tree exists on this machine but was not the tree under record, so it stays not run.
+- Layer 2: both suites **executed here on 2026-12-05**, not quoted. UC30: `python uc30/run.py` -> `receipt v1 host=windows-amd64 python=3.13.18 commit=db31ef5 self_test=66/66 battery=28/28+4/4+2open coverage=38/38 sth=6/6 meta=6/0 consistency=ok replay=true signing=ok packet=skipped defects=0 result=PASS`. uibc conformance corpus 0.5.8: fetched `conformance/uibc-conformance-0.5.8.zip` (389,203 bytes, 462 entries), ran `python run.py` against the bundled verifier -> `strict 58/58`, cases 58, verifier 0.5.8, manifest `fc2b5782f6ec`, at 2026-12-05T15:41:27Z, Windows-10-10.0.19045, Python 3.13.18; the run wrote `receipt.json`, and that receipt says in its own words that it is a run record, not a certification and not an independent audit. The workflow now runs both suites as steps and fails the build if either `strict 58/58` or the UC30 checks do not hold, so these two numbers can no longer drift away from the code.
 - Layer 3: catalog entry merged 2026-12-05 (PR #61, all 6 checks passed); per-pattern run pending.
-- Layer 4: `probe.py --selftest` 18/18, including six paraphrase cases and two negative controls.
-- Layer 5: outside records stand at 2 people, 2 run reports (#24, #25), both single-artefact and unsigned; 0 end-to-end outside runs (see REPORTS.md).
+- Layer 4: `probe.py --selftest` 18/18, including six paraphrase cases and two negative controls. `probe.py --concept-rate` reports the number the paraphrase cases are for: 6 of 6 paraphrases reach their card, 0 of 3 negative controls are matched, false-match rate 0.000 on that set — and the file states its own limit, that the set is small and was labelled by the author of the patterns, so it bounds optimism rather than measuring understanding.
+- Layer 5: outside records stand at **zero**, and the number on this line is now produced by the workflow from `claims/outside_receipts.jsonl` rather than typed. Two outsiders came inside two days and neither ran this bench (#24 a review request about the requester's own standard, #25 a run report about `rats-verifier-outcome-fixtures`); an earlier record on this page said "2 people, 2 run reports", which was our error and is corrected in REPORTS.md.
 - Layer 6: uibc-core 0.5.8 is on PyPI; provenance and lab bundle still open, recorded as such; `publish_parity.py --selftest` 13/13.
 
-Verdicts: provenance PASS; instrument PASS within scope (`selftest` only, `demo` unavailable); cases PASS for UC30 and NOT RUN for the uibc corpus; silent-failure layer registered, pattern run pending; claim layer ready; external rerun PARTIAL (two artefacts, no whole-bench run); release surface FAIL until provenance and lab bundle land. No layer covers another.
+Verdicts: provenance PASS; instrument PASS within scope (`selftest` only, `demo` unavailable); cases PASS for UC30 (66/66) and PASS for the uibc corpus (strict 58/58, run under the corpus's own bundled verifier); silent-failure layer registered, pattern run pending; claim layer ready; external rerun NONE (zero outside runs of this bench; two visitors, neither ran it); release surface FAIL until provenance and lab bundle land. No layer covers another.
+
+Reproduce layer 2 without an account or a package install:
+
+```bash
+curl -sSLo uibc.zip https://github.com/zhaoxinghua09-cell/uibc-core/raw/main/conformance/uibc-conformance-0.5.8.zip
+mkdir uibc-conf && cd uibc-conf && unzip -q ../uibc.zip && python run.py   # expect: strict 58/58
+```
 
 
 ## Reuse in your own repo

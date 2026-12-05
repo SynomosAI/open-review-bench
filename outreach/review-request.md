@@ -10,11 +10,12 @@ This is the only ask this repository currently makes of anyone outside it, and i
 2026-12-05 to the smallest shape that still yields evidence: **one command, on one file, no clone
 beyond the repository itself.**
 
-The narrowing is not modesty, it is what the record says. Two people outside this repository have
-run material here, and both of them ran a single command on a single piece (#24 recomputed one
-sample receipt, #25 ran the check suite once per interpreter). Nobody has run the whole bench, and
-asking for the whole bench is asking for a thing nobody has done. So the ask is now one third of
-the tree instead of all of it.
+The narrowing is not a concession, it is what the record says. Two outsiders arrived here within two days
+of each other, and neither of them ran this bench: #24 brought his own standard and asked us to judge it,
+#25 ran a different repository of ours. So the truthful count of outside runs of this bench is zero, and the
+ask is now the smallest shape that could turn that zero into a one: one command, one receipt. An earlier
+version of this letter said two people had run material here; that was wrong, and the correction is stated
+rather than quietly replaced.
 
 ## What is being asked
 
@@ -68,9 +69,9 @@ of the first one being accepted.
 - It is **not** an endorsement of the bench, its theory, its authors, or any organisation. The
   receipt records that you ran one command and saw what you saw.
 - We will **not** describe you as a partner, a reviewer of the project as a whole, or an endorser.
-  If we ever do, this paragraph is the contradiction you can quote. As of 2026-12-05, two outside
-  run reports exist (#24, #25) and both are recorded as unsigned run reports, not as reviews of
-  the project.
+  If we ever do, this paragraph is the contradiction you can quote. As of 2026-12-05, no outside run of
+  this bench exists; issues #24 and #25 are both on file, and neither is one, which is why this letter
+  still asks.
 - You may withdraw the receipt at any time and we will record the withdrawal rather than edit
   history.
 

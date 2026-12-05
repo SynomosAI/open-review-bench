@@ -13,7 +13,7 @@ analogous / 8 undecidable over 21 cards.
 | The reply shape is fixed per outcome | [FORMATS.md](FORMATS.md), 4 shapes, self-test fails on drift | four shapes only; anything else is not expressible |
 | One issue gets one machine comment, never two | [#3](https://github.com/SynomosAI/open-review-bench/issues/3) shows the second trigger cancelled | relies on `concurrency`, not on the script |
 | 21 named gaps, each with an owner and a rerun command | [docs/coverage.md](docs/coverage.md) · `python gap-cards/gap_cards.py --selftest` | 2 covered / 11 analogous / 8 out of scope (19 are UC30 fields, 2 added for replay claims) — that is a small number |
-| Two people outside ran single artefacts we publish and wrote it up | [#24](https://github.com/SynomosAI/open-review-bench/issues/24) · [#25](https://github.com/SynomosAI/open-review-bench/issues/25) · `python receive/ingest.py --check` | both are unsigned run reports, each covering one artefact; nobody outside has run the bench end to end |
+| Outside records on this bench: zero | `python receive/ingest.py --check` returns "0 receipt(s) in the ledger" | two outsiders came (#24 brought his own standard to be judged, #25 ran a different repository of ours); neither ran this bench, and an earlier version of this page wrongly counted both — see REPORTS.md |
 | Any subject's whole history in one command | `python dossier/approval_dossier.py --records records/all.jsonl --subject '<s>'` | only subjects that already have records |
 | A seat may not sign for a person | `python human_sign.py selftest` (4 checks, refusal path included) | the demo key is labelled non-holder everywhere |
 | Weekly self-test with no human online | `selftest.yml`, Mondays 01:00 UTC | runs checks only; writes nothing |
@@ -34,16 +34,19 @@ analogous / 8 undecidable over 21 cards.
 ## The one invitation, and who answered it
 
 On 2026-12-02 the bench posted one request for an independent run as issue #12 in this repository: two
-commands, one receipt, eight fields. Checked on the same day, the issue is open and has exactly one
-comment - written by this repository's own echo, a string match against the gap cards that says it is
-not a review and not a verdict.
+commands, one receipt, eight fields. On 2026-12-05 it was narrowed to one command (`python linkcheck.py`,
+requirement R7) and one receipt, with the reason stated in the letter. Checked on the same day, the issue is
+open and has exactly one comment - written by this repository's own echo, a string match against the gap
+cards that says it is not a review and not a verdict.
 
-So the honest reading of the door, on 2026-12-05, is narrower than "nobody came" and wider than "someone
-verified us". Two people did come - #24 and #25 - and both ran a single artefact and wrote it up in an
-issue, not through #12. Nobody has run the bench end to end, nobody has signed anything, and the
-invitation in #12 still carries no outside comment. The lesson recorded here is about the invitation
-rather than about the visitors: what outsiders actually did was one command against one artefact, so the
-next version of the invitation is one-command and names a single artefact, not a bench-wide run.
+So the honest reading of the door, on 2026-12-05, is narrower than "someone verified us" and it is not
+"nobody came" either. Two outsiders did come, and the correction made today is about what they ran: #24 is
+a review request about the requester's own standard (AER-1, his corpus, his canonicalizer), and #25 is a
+run report about `rats-verifier-outcome-fixtures`, a different repository of ours, at 8140022a. Neither ran
+this bench. So: two visitors, zero runs of this bench, nobody signed anything, and #12 still carries no
+outside comment. For a few hours this page said the opposite, having counted a neighbour's record as ours;
+that is written down here because a page that hides its own corrections is worth less than one that shows
+them. The invitation is unchanged in shape — one command, one artefact — and now states the zero plainly.
 
 ## What this page is not
 

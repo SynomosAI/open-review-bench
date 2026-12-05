@@ -24,9 +24,10 @@ h1{font-size:28px;margin:0 0 8px}
 <main>
 <h1>Open Review Bench</h1>
 <p class="sub">One sentence in, one scoped verdict out. Missing evidence is not a pass.</p>
+<p class="sub"><a href="https://github.com/SynomosAI/open-review-bench/actions/workflows/selftest.yml"><img src="https://github.com/SynomosAI/open-review-bench/actions/workflows/selftest.yml/badge.svg" alt="selftest"></a> A live badge, not a typed one: it goes red when the suite goes red, and the link opens the run that produced it. Every verdict card below carries its own permalink for the same reason — a claim you can click back to.</p>
 <div class="stats">
-<div class="stat"><b>4</b>outside records</div>
-<div class="stat"><b>8</b>external rerun receipts</div>
+<div class="stat"><b>0</b>outside records</div>
+<div class="stat"><b>0</b>external rerun receipts</div>
 <div class="stat"><b>8</b>outside projects run</div>
 <div class="stat"><b>7</b>integrated layers</div>
 </div>
@@ -38,8 +39,8 @@ h1{font-size:28px;margin:0 0 8px}
 </div>
 <div id="cards">
 <div class="card" id="verdict-26" data-kind="open"><a href="https://github.com/SynomosAI/open-review-bench/issues/26">Creduent key rotation sample</a><span class="tag">OUR CHECK, NOT OUTSIDE</span> <a href="#verdict-26">permalink</a><p>Rotation sample signature checked by the bench operator, as the issue states; the delegation-token run is still missing, so this is not an outside record.</p></div>
-<div class="card" id="verdict-25" data-kind="pass"><a href="https://github.com/SynomosAI/open-review-bench/issues/25">Konrad Gruszka public run report</a><span class="tag">PASS within scope, unsigned</span> <a href="#verdict-25">permalink</a><p>Fresh clone on Linux, five Python versions, archive digest; the reviewer calls it a run report, not a signed witness.</p></div>
-<div class="card" id="verdict-24" data-kind="prototype"><a href="https://github.com/SynomosAI/open-review-bench/issues/24">AER-1 sample, recomputed by its author</a><span class="tag">Scoped, unsigned</span> <a href="#verdict-24">permalink</a><p>678 canonical bytes and the same digest from the author's own canonicalizer; envelope signature out of scope by his statement.</p></div>
+<div class="card" id="verdict-25" data-kind="pass"><a href="https://github.com/SynomosAI/open-review-bench/issues/25">b7n0de run report on another repo</a><span class="tag">PASS, NOT ABOUT THIS BENCH</span> <a href="#verdict-25">permalink</a><p>Fresh clone of rats-verifier-outcome-fixtures at 8140022a, five Python versions on Linux, archive digest; a genuine outside run, of a different repository, unsigned.</p></div>
+<div class="card" id="verdict-24" data-kind="prototype"><a href="https://github.com/SynomosAI/open-review-bench/issues/24">AER-1 review request, their standard</a><span class="tag">THEIR MATERIAL, UNSIGNED</span> <a href="#verdict-24">permalink</a><p>The author recomputed his own AER-1 sample (678 canonical bytes, same digest); he asked us to judge his standard, not to rerun ours.</p></div>
 <div class="card" id="verdict-23" data-kind="closed"><a href="https://github.com/SynomosAI/open-review-bench/issues/23">DSTE rollback claim</a><span class="tag">INCONCLUSIVE</span> <a href="#verdict-23">permalink</a><p>Scoped to a lab-verified prototype; the claim itself says independent external reproduction is pending.</p></div>
 </div>
 <a class="entry" href="https://github.com/SynomosAI/open-review-bench/issues/new/choose">File a claim</a><a class="entry" href="https://github.com/SynomosAI/open-review-bench" style="background:#12294d;color:#fff;border:1px solid #c9a227;margin-left:10px">Star on GitHub</a>
@@ -48,7 +49,7 @@ h1{font-size:28px;margin:0 0 8px}
 <h2>How it works</h2>
 <p>File a claim here and the integrated run answers with seven verdict lines. Or reuse the workflow in your own repo: uses: SynomosAI/open-review-bench/.github/workflows/integrated-run.yml@main. It runs in your repo with your token, needs no secrets, and can be pinned to a commit. Records from reused runs stay in your repo; file the run link here to put the record on this wall.</p>
 <h2>Why this bench</h2>
-<p>Scoped verdicts: missing evidence is named, never passed. Provenance you can recheck: every verdict links its sample, hashes, and commands. Outside records, not self-praise: 4 people, 8 external rerun receipts. Seven layers in one record, each verdict with its own scope.</p>
+<p>Scoped verdicts: missing evidence is named, never passed. Provenance you can recheck: every verdict links its sample, hashes, and commands. Outside records, not self-praise: 0. Two outsiders came and neither ran this bench (#24 brought his own standard, #25 ran a different repository of ours); an earlier version of this line said four people and eight receipts, which was wrong and is corrected in REPORTS.md. Seven layers in one record, each verdict with its own scope.</p>
 </main>
 <script>
 document.querySelectorAll('.filters button').forEach(function(b){
