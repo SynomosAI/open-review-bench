@@ -50,4 +50,5 @@ jobs:
           - Layer 5 external rerun: not run
           - Layer 6 release surface: not run
 
+          File this record on the public wall: https://github.com/SynomosAI/open-review-bench/issues/new/choose
           Missing evidence is not a pass."
