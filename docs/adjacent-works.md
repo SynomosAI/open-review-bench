@@ -49,6 +49,23 @@ sentence lands on `GAP-07` (scope present) instead of on a PASS — `probe.py --
 positive case, and `probe.py --concept-rate` counts it. The pattern uses a lookahead so a sentence that
 does name what was verified, or names a scope, is not caught.
 
+## What a script can reach, measured 2026-12-06
+
+This is the one column where the comparison is not our opinion: we pointed a reader at each page and wrote
+down what came back.
+
+| Page | Result | Its own words, or the reason there are none |
+|---|---|---|
+| `allowly.ai/spec` | refused: robots.txt disallows automated access | no quotation is possible from that page, so the §7.1 limit above is cited from the npm package README, not from the specification |
+| `softsensor.ai/concord` | fetched | "The journal covers Concord lifecycle operations, not every agent tool call." Their scope sentence, in their own documentation |
+| `microsoft.github.io/agent-governance-toolkit/releases/RELEASE_NOTES_v3.6.0/` | fetched | "Audit and Compliance v1.0 - Merkle-chained logs, retention, evidence export" |
+| every page this repository publishes | fetched by `outward_probe.py` on each run, 81 URLs, receipt in `outward/last-probe.json` | we refuse ourselves the option the first row shows: no page here is closed to a script, so any claim on a page is one a stranger can pull down and diff |
+
+Two of the three are reachable and one is not, and the honest reading is not that the unreachable one has
+something to hide: a specification behind robots.txt may simply be a business decision. What it does mean is
+that a comparison written from that page cannot quote it, and any table claiming to compare against Allowly
+would be quoting a summary. Ours quotes what it could reach, and says which row it could not.
+
 ## What would move a line from this page into the table
 
 One reading with a date, a byte fingerprint, a quotation that survives a re-read, and one sentence
