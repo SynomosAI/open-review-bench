@@ -90,7 +90,7 @@ Governance Toolkit release notes are now rows 27 and 28 of `COMPETITORS.md`, quo
 passed-over sentence each, a reading date and a body fingerprint, and each naming an object we do not
 have — one attestation over a fleet-wide chain head, and a decision record that a tree cannot rebuild.
 
-Allowly did not make it, and the reason is worth stating because it is a fact about its routes rather than
+Allowly did not make it on the first three routes, and the reason is a fact about its routes rather than
 about its work:
 
 | Route tried | What came back |
@@ -98,6 +98,24 @@ about its work:
 | `allowly.ai/spec` | robots.txt disallows automated access, so nothing on that page can be quoted by us |
 | `www.npmjs.com/package/@allowly/verifier` | HTTP 403 to a non-browser reader |
 | `registry.npmjs.org/@allowly/verifier` | fetched, 47,627 bytes, but the README sits inside JSON, so every line break and every quotation mark is escaped; our checker requires a quotation it can find verbatim in the parsed page, and it cannot find one there |
+| `pypi.org/project/allowly-receipt-format/` | HTTP 200 with 3,036 bytes that contain no README — a JavaScript challenge page; the JSON endpoint has the text, but it is the same escaping problem |
 
-So the honest count is now: 28 rows in the table, 5 names left on this page, 0 comparisons. Allowly stays
-on this page with a digest, a date and the sentence its own §7.1 admits — recorded, not tabled.
+A fourth route did: `github.com/Allowly-AI/allowly-receipt-format`, the repository README, 200 and 7,437
+bytes of plain Markdown, body fingerprint `8252cb212bf5a7ec`. It is now row 29. The sentence it carries
+is their own, from the Status section:
+
+> It does not prove final transaction enforcement, input truth, human approval, provider execution or
+> full receipt-history completeness.
+
+That is the strongest thing in the row, and it is not a comparison: it is a neighbour stating, in one
+sentence, which links of the chain its receipts leave unproven. The reason it took a fourth route to
+record is worth keeping — the first three failures were real, and the fourth succeeded only because a
+repository README is a page a reader can be quoted from.
+
+What the row says we lack, in our own language: no immutable policy edition named per verdict, nothing
+recording which engine ran and on what input, and no checkpoint that commits one day's decisions as a
+single signed set. The third one is the interesting gap — their `receipt.checkpoint` lets a holder prove
+completeness rather than assert it, and nothing in this repository does that.
+
+So the honest count is now: 29 rows in the table, 5 names left on this page, 0 comparisons. Allowly is
+both on this page and in the table, and the two entries do not say different things about it.

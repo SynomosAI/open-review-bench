@@ -87,9 +87,9 @@
   ]
  },
  "urls": {
-  "count": 84,
+  "count": 85,
   "by_domain": {
-   "github.com": 32,
+   "github.com": 33,
    "github-com.translate.goog": 13,
    "www.legislation.gov.uk": 5,
    "raw.githubusercontent.com": 4,
@@ -196,6 +196,9 @@
    ],
    "https://github-com.translate.goog/SynomosAI/open-review-bench/blob/main/outreach/FG-TIDA-input-draft.md?_x_tr_sl=en&_x_tr_tl=zh-CN": [
     "outreach/FG-TIDA-input-draft.zh-CN.md"
+   ],
+   "https://github.com/Allowly-AI/allowly-receipt-format": [
+    "COMPETITORS.md"
    ],
    "https://github.com/Cygnux-Labs/Tracekit/issues/1299": [
     "REPORTS.md"

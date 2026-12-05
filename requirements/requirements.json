@@ -79,7 +79,7 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "714e86930620835f944a42a96552058745c397729f37d5558c1ae3474e791da5",
+      "sha256": "f6d193c06a61ed63f0716cab6cfeb89d6c50c230d5740a0137d6dfcd7dfd5dba",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-06",
@@ -233,6 +233,10 @@
         {
           "on": "2026-12-06",
           "why": "COMPETITORS.md now has 28 rows: rows 27-28 admit Concord and the AGT v3.6.0 release notes with verbatim quotes, passed-over sentences and named objects we lack; Allowly remains off the table because its three routes do not yield a verbatim run"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "a 29th row: Allowly Receipt Format, read through its GitHub README because allowly.ai/spec refuses robots, npmjs returns 403 and the npm registry JSON escapes the README so no verbatim run survives. The README route is a 200 with 7437 bytes and the quoted sentence crosses one line break, which the page line now states. The row records their own admission that receipts do not prove final enforcement, input truth, human approval, provider execution or receipt completeness, and names our matching gap: no immutable policy edition and no completeness checkpoint"
         }
       ]
     },
