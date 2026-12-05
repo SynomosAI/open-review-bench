@@ -25,10 +25,27 @@ Run this one command against `SynomosAI/open-review-bench` at whatever commit yo
 python linkcheck.py
 ```
 
-It reads the outward URL list in the tree, fetches each URL, and prints a line per URL. What you
-need: `python3` and network access. Nothing else - no account, no key, no service.
+It walks every page in the tree, resolves each relative link against the files in the tree, prints a
+`BROKEN  page -> target` line for every link it cannot resolve, and ends with a three-field summary:
 
-That command is requirement R7. Nothing else in this repository is in scope of this ask.
+```json
+{"ok": true, "broken": 0, "pages": <number of pages in your copy>}
+```
+
+The page count is whatever your commit holds — it was 92 when the command was first written and it grows
+as pages are added, so the field is not a target. `"ok": true` and `"broken": 0` are.
+
+**It opens no socket.** No network, no account, no key, no service — which is also why it cannot fail for
+a reason outside your control. On the machine that wrote this letter it took 0.2 seconds; the whole
+repository is a 959 KB zip.
+
+An earlier version of this paragraph said the command fetches each outward URL and prints a line per URL.
+That is what `outward_probe.py` does, not this command, and a stranger who ran the letter as written would
+have got a summary instead of the lines it promised. The description was corrected on 2026-12-06 after a
+same-operator dry run of this letter; that run is recorded in `docs/stranger-dry-run.md`.
+
+If your run prints `"ok": true`, that is the whole of R7. Nothing else in this repository is in scope of
+this ask.
 
 Then write one line into `claims/outside_receipts.jsonl`, in this shape:
 

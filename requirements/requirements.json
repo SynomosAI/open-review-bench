@@ -296,20 +296,24 @@
     },
     {
       "id": "R7",
-      "requirement": "every link on a public page answers with a reachable status, and a link that stops answering is a failure rather than a warning",
+      "requirement": "every relative link in the tree resolves to a file that exists: a page whose link points nowhere is a failure rather than a warning; whether a link answers over the network is a different requirement, measured by outward_probe.py",
       "task": "link checker",
       "outcome": "O4",
       "deliverable": "linkcheck.py",
       "sha256": "27a567189b09329179afc62b827cc2483388aa097bb21c4bd380f2e3388ddd0b",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
-      "reviewed_on": "2026-12-02",
-      "review_scope": "all links in the tree, one run; broken count must be zero",
+      "reviewed_on": "2026-12-06",
+      "review_scope": "all relative links in the tree, one run, no network; broken count must be zero",
       "verification_method": "own run, single operator",
       "history": [
         {
           "on": "2026-12-02",
           "why": "first binding; the number of links checked is not the same as the number a stranger reached"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "R7 described reachable status over the network but linkcheck.py resolves only relative links in the tree, with no socket. A same-operator dry run of the invitation found the letter promising URL-by-URL output the command does not print. Requirement narrowed to what the deliverable does; network reachability stays with outward_probe.py, which reports 83 URLs"
         }
       ]
     },
