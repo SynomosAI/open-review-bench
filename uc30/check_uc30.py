@@ -686,7 +686,7 @@ def _stable_digest(rows):
     return sha256_hex(canon(rows).encode('utf-8'))
 
 
-def report():
+def report(out_path=None):
     rows = _rows()
     verdicts = {k: sum(1 for x in rows if x['verdict'] == k)
                 for k in ('PASS', 'FAIL', 'NOT EVALUABLE')}
@@ -700,7 +700,10 @@ def report():
                    'carry what a judgement would need; it is never converted into a pass. '
                    'digest_stable covers verdicts only, so two holders can compare reports.',
            'records': rows}
-    p = os.path.join(HERE, 'uc30_report.json')
+    p = out_path or os.path.join(HERE, 'uc30_report.json')
+    d = os.path.dirname(os.path.abspath(p))
+    if d and not os.path.isdir(d):
+        os.makedirs(d)
     json.dump(out, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     ne = sum(1 for x in rows for k in SEQ if x['fields'][k]['status'] == 'ne')
     na = sum(1 for x in rows for k in SEQ if x['fields'][k]['status'] == 'na')
@@ -858,6 +861,8 @@ if __name__ == '__main__':
         sys.exit(matrix())
     if a == ['--report']:
         sys.exit(report())
+    if len(a) == 2 and a[0] == '--report':
+        sys.exit(report(a[1]))
     if a == ['--stable-check']:
         sys.exit(stable_check())
     if a == ['--receipt']:

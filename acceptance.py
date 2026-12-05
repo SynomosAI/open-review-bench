@@ -882,8 +882,12 @@ def s_uc30():
     ok_exp = n_self == len(exp["expected"])
     r2 = run([PY, "check_uc30.py", "--stable-check"], cwd=src)
     ok_stable = json.loads(r2["out"])["ok"] if r2["rc"] == 0 else False
-    r3 = run([PY, "check_uc30.py", "--report"], cwd=src)
-    rep = json.load(open(os.path.join(src, "uc30_report.json"), encoding="utf-8"))
+    # the report is written outside the tree on purpose: a run that edits the artefact it is checking
+    # leaves the checkout dirty, and the next person cannot tell a real change from a run's leftovers
+    import tempfile
+    rep_path = os.path.join(tempfile.mkdtemp(prefix="uc30rep-"), "uc30_report.json")
+    r3 = run([PY, "check_uc30.py", "--report", rep_path], cwd=src)
+    rep = json.load(open(rep_path, encoding="utf-8"))
     n = len(rep["records"])
     digest = rep["digest_stable"]
     ok = ok_self and ok_exp and n_self == n and ok_stable
@@ -1020,6 +1024,9 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--ci", action="store_true", help="skip stations that need local-only inputs (_remote)")
+    ap.add_argument("--out-dir", default=HERE,
+                    help="where the two report files go; a run in CI writes to a temporary directory so "
+                         "that checking the tree does not edit the tree")
     a = ap.parse_args(argv)
 
     station("environment", s_env)
@@ -1057,7 +1064,7 @@ def main(argv=None):
     out = {"at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
            "stations": results, "passed": ok, "skipped": skipped, "failed": failed,
            "total": len(results)}
-    json.dump(out, open(os.path.join(HERE, "acceptance_report.json"), "w", encoding="utf-8"),
+    json.dump(out, open(os.path.join(a.out_dir, "acceptance_report.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     lines = ["# Acceptance run %s" % out["at"], "",
              "| # | station | result | detail |", "|---|---|---|---|"]
@@ -1072,8 +1079,8 @@ def main(argv=None):
              "- that the run is reproducible on another machine: Python version and OS are printed above, and a green run elsewhere is not this run;",
              "- that a skipped station would pass if run: it needs inputs that are not in this checkout;",
              "- that anything here was reviewed by a second person."]
-    open(os.path.join(HERE, "acceptance_report.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
-    print("\n" + summary + " -> acceptance_report.md")
+    open(os.path.join(a.out_dir, "acceptance_report.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    print("\n" + summary + " -> " + os.path.join(a.out_dir, "acceptance_report.md"))
     return 0 if failed == 0 else 1
 
 

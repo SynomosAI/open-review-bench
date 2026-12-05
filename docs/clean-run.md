@@ -1,0 +1,50 @@
+# A check must not edit what it checks
+
+For several rounds, running the acceptance battery here left two files changed: `uc30/uc30_report.json`
+and `acceptance_report.{json,md}`. Both were written by the run itself. The effect is small and the
+damage is not: after every local run, `git status` was dirty, so a real change and a run’s leftovers
+looked the same, and commits had to start with `git checkout -- uc30/uc30_report.json` to get a clean
+diff. Twice that habit was the difference between noticing a real defect and not.
+
+The root of it is one line in `uc30/check_uc30.py`: the report was always written next to the script.
+That is a reasonable default for a person, and the wrong default for a check.
+
+## What changed
+
+- `python uc30/check_uc30.py --report <path>` writes the report where it is told. With no path it still
+  writes beside the script, so existing habits keep working.
+- `python acceptance.py --ci --out-dir <dir>` writes both report files to `<dir>`. The default is still
+  the repository root, because `acceptance_report.md` is a published artefact someone may want to commit.
+- The acceptance station that used to read `uc30/uc30_report.json` now reads the copy it just wrote to a
+  temporary directory, so the tree’s copy is never touched by a run.
+
+## The assertion that keeps it that way
+
+CI runs the battery into `$RUNNER_TEMP` and then refuses if anything in the checkout changed:
+
+```
+git status --porcelain
+```
+
+Non-empty output fails the step with the list of paths. This is deliberately blunt. A narrower check
+(“these two files may change”) would have passed for seven rounds while the actual problem — a checker
+quietly rewriting its own evidence — went unexamined.
+
+What it catches, beyond the two files above: any future step that writes a cache, a probe file or a
+report into the tree without meaning to. What it does not catch: a script that writes and then restores
+the same bytes, which leaves mtimes changed but no diff. That one is not worth a mechanism; it is not a
+class of failure that has produced a problem here.
+
+## Why this is a rule and not a chore
+
+The sentence to keep is: **a check that rewrites what it checks cannot be relied on to report on it.** A
+report file that the run regenerates is not evidence of what the tree contains — it is evidence of what
+the run computed, and the two are only the same while nothing else has drifted. Making the run write
+elsewhere is what makes the committed copy mean something.
+
+Same reason the checkpoint work in this repository exists, one level up: an artefact that the party being
+checked can silently replace is not a check on that party.
+
+This is now requirement R21, bound to `acceptance.py` at the bytes reviewed today. Like every other row
+here it carries the verdict `UNVERIFIED`: the evidence is our own run, by one operator, and no one outside
+has repeated it.

@@ -2,14 +2,8 @@
  "note": "Every script in the tree is either governed by a requirement row or declared out of scope here with a category and a sentence saying why. The ratio is the honest number: 19 of 83 scripts have a requirement behind them. Declaring the rest out of scope is not coverage; it is the absence of coverage made visible.",
  "checked_on": "2026-12-06",
  "scripts_counted": 83,
- "governed_by_a_requirement": 19,
+ "governed_by_a_requirement": 20,
  "out_of_scope": [
-  {
-   "path": "acceptance.py",
-   "category": "gate",
-   "what": "Whole-platform acceptance run: every station, one report.",
-   "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
-  },
   {
    "path": "ambassador_review.py",
    "category": "voice",
