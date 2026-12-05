@@ -1,26 +1,41 @@
-# Integrated run: four layers, one record
+# Integrated run: every layer, one record
 
-One pass tests a claim from four layers. Each layer keeps its own verdict; no layer's pass covers another layer's gap.
+One pass tests a claim from every layer we have. Each layer keeps its own verdict; no layer's pass covers another layer's gap. A missing layer is recorded as not run, never as pass. Missing evidence is not a pass.
 
 | Layer | Question | Instrument | Verdict scope |
 |---|---|---|---|
-| 1. Instrument | Can the checker turn red? | AITB-Bench (aitb demo / aitb selftest) | The tool itself |
-| 2. Cases | Do the cases pass? | Case suites (UC30 lifecycle, uibc conformance vectors) | The cases run |
-| 3. Silent failures | Does the run fail silently anywhere? | silent-failure-catalog patterns as negative controls | The failure modes checked |
-| 4. Claim | Is the evidence enough for the claim? | This bench (probe + scoped verdict) | The claim as stated |
+| 0. Provenance | Is this the artifact claimed? | Commit SHA, digest, DOI, environment fingerprint | Identity of the artifact |
+| 1. Instrument | Can the checker turn red? | AITB-Bench (`aitb demo`, `aitb selftest`) | The tool itself |
+| 2. Cases | Do the cases pass? | UC30 lifecycle suite; uibc conformance corpus (58 cases); PCCP-Bench when its second annotator lands | The cases run |
+| 3. Silent failures | Does anything fail silently? | silent-failure-catalog patterns SF-001 to SF-016 as negative controls | The failure modes checked |
+| 4. Claim | Is the evidence enough for the claim? | This bench: probe plus scoped verdict, 13-field report | The claim as stated |
+| 5. External rerun | Does it hold on a machine we do not control? | Independent rerunner, public issue record | Reproducibility |
+| 6. Release surface | Does the published surface match? | Registry version, provenance, lab bundle, logged-out link check | The published artifact |
 
 Rules:
-- Layer 1 runs first. An instrument that has never been seen red does not produce a green worth recording.
-- Layer 3 checks the run against the named silent-failure patterns. A pattern match is recorded with its pattern id; a silent pass is a failure, not a pass.
+- Layer 0 runs first: no verdict attaches to an unidentified artifact.
+- Layer 1 runs before any green is recorded: an instrument never seen red does not produce a green worth recording.
+- Layer 3 records a pattern match with its SF id; a silent pass is a failure, not a pass.
 - Every layer records: command, commit, environment, exit code, verdict line.
-- A missing layer is recorded as not run, never as pass.
-- The record ends with four verdict lines, one per layer, plus the claim verdict. Missing evidence is not a pass.
+- The record ends with one verdict line per layer, then the claim verdict. Verdict words stay PASS, FAIL, INCONCLUSIVE, each with its scope.
+
+## Known gaps (recorded, not hidden)
+
+- No second implementation yet: cross-implementation agreement cannot be claimed until Project A lands (target 2027-01-31).
+- No independent witness or external timestamp in the loop yet (bench R2/R3).
+- PCCP-Bench has no second annotator yet; its layer stays not run.
+- silent-failure patterns do not each have a runnable check yet.
+- AITB-Bench has no uibc-core preset and is not on PyPI yet.
+- This bench still matches some evidence at string level.
 
 ## First integrated record (2026-12-05)
 
-- Layer 1, AITB-Bench clone 5802703: `aitb demo` 3/3 PASS, exit 0; `aitb selftest` 1 PASS / 3 FAIL, exit 1. The three failures are the negative controls failing as designed: the instrument turns red.
-- Layer 2, cases: UC30 latest-main receipt 2026-12-04, defects=0, result=PASS, codes 43/43.
-- Layer 3, silent failures: catalog entry merged 2026-12-05 (PR #61, all 6 checks passed); pattern checks join the next integrated record.
-- Layer 4, this bench clone df00096: `probe.py --selftest` passed its shown checks.
+- Layer 0: bench clone df00096; AITB-Bench clone 5802703; silent-failure-catalog main 4026213.
+- Layer 1: `aitb demo` 3/3 PASS, exit 0; `aitb selftest` 1 PASS / 3 FAIL, exit 1. The three failures are the negative controls failing as designed: the instrument turns red.
+- Layer 2: UC30 latest-main receipt 2026-12-04, defects=0, result=PASS, codes 43/43.
+- Layer 3: catalog entry merged 2026-12-05 (PR #61, all 6 checks passed); per-pattern run pending.
+- Layer 4: `probe.py --selftest` passed its shown checks.
+- Layer 5: external rerun receipts stand at 4 people, 8 receipts (see REPORTS.md).
+- Layer 6: uibc-core 0.5.8 is on PyPI; provenance and lab bundle still open, recorded as such.
 
-Verdicts: instrument PASS within scope; cases PASS within scope; silent-failure layer registered, pattern run pending; claim layer ready for outside claims. No layer covers another.
+Verdicts: provenance PASS; instrument PASS within scope; cases PASS within scope; silent-failure layer registered, pattern run pending; claim layer ready; external rerun partial; release surface FAIL until provenance and lab bundle land. No layer covers another.
