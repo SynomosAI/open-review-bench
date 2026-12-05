@@ -115,6 +115,18 @@
    "field": "verifier_declared",
    "positive": "The verifier is declared in the record by the issuer.",
    "negative": "Meter readings are taken by hand every month."
+  },
+  {
+   "card": "GAP-20",
+   "field": "independent_replay",
+   "positive": "An outside person replayed our kit on their own machine and got the same numbers.",
+   "negative": "We watched a recording of the demo twice and both viewings agreed."
+  },
+  {
+   "card": "GAP-21",
+   "field": "receipt_size_binding",
+   "positive": "The receipt keeps the tree size in the unprotected header, so the signature does not bind it.",
+   "negative": "The receipt was filed in folder 12 of the archive for the year."
   }
  ]
 }
