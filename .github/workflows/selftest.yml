@@ -14,13 +14,14 @@ permissions:
 jobs:
   checks:
     runs-on: ubuntu-latest
-    env:
-      # every check writes its own reports here, so running the checks cannot
-      # change what the checks are reading. The last step proves it.
-      ORB_REPORT_DIR: ${{ runner.temp }}/orb-reports
     steps:
       - name: fetch the repository without using any action
-        run: git clone --depth 1 "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" .
+        run: |
+          git clone --depth 1 "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" .
+          # every check writes its own reports here, so running the checks cannot
+          # change what the checks are reading. The last step proves it.
+          # (set here rather than in a job-level env: runner.temp is not resolved there)
+          echo "ORB_REPORT_DIR=$RUNNER_TEMP/orb-reports" >> "$GITHUB_ENV"
       - name: check out the commit under test, and say it when that is a replay
         run: |
           git fetch --depth 1 origin "$GITHUB_SHA"
