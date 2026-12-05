@@ -227,8 +227,12 @@ def selftest():
         and hashlib.sha1(b"blob 0\x00").hexdigest() ==
         "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391")
     checks["the_copy_is_built_from_the_published_inventory"] = bool(inventory())
-    checks["the_letter_says_what_it_needs"] = all(
-        w in open(LETTER, encoding="utf-8").read().lower() for w in ("python3", "network"))
+    letter_text = open(LETTER, encoding="utf-8").read().lower()
+    checks["the_letter_says_what_it_needs"] = "python3" in letter_text
+    # the command this letter asks for opens no socket; a letter that asks for network access is
+    # asking for a run that can fail for reasons outside the reviewer's control, and one that says
+    # nothing about it leaves the reader guessing whether to trust a network error
+    checks["the_letter_says_no_network_is_used"] = "no network" in letter_text or "no socket" in letter_text
     checks["the_scope_names_the_command"] = "linkcheck.py" in r["scope"]
     ok = all(checks.values())
     print(json.dumps({"ok": ok, "checks": checks}, ensure_ascii=False, indent=2))

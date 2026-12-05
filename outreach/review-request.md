@@ -35,9 +35,9 @@ It walks every page in the tree, resolves each relative link against the files i
 The page count is whatever your commit holds — it was 92 when the command was first written and it grows
 as pages are added, so the field is not a target. `"ok": true` and `"broken": 0` are.
 
-**It opens no socket.** No network, no account, no key, no service — which is also why it cannot fail for
-a reason outside your control. On the machine that wrote this letter it took 0.2 seconds; the whole
-repository is a 959 KB zip.
+**It opens no socket.** What you need is `python3` and the repository itself: no network, no account, no
+key, no service — which is also why it cannot fail for a reason outside your control. On the machine that
+wrote this letter it took 0.2 seconds; the whole repository is a 959 KB zip.
 
 An earlier version of this paragraph said the command fetches each outward URL and prints a line per URL.
 That is what `outward_probe.py` does, not this command, and a stranger who ran the letter as written would
