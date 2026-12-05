@@ -209,6 +209,28 @@ def page_text(body):
     return re.sub(r"\s+", " ", html.unescape(body)).strip()
 
 
+BLOCK_CLOSE = re.compile(r"(?i)</(p|div|li|ul|ol|h[1-6]|tr|td|th|section|article|aside|header|footer|"
+                         r"blockquote|pre|dd|dt|figure|figcaption|table|main|nav)\s*>|<br\s*/?>")
+
+
+def block_text(raw):
+    """The same page, read again with its block boundaries kept.
+
+    The text quotations are matched against has had every run of whitespace collapsed, which is what
+    makes a wrapped quotation findable; it also means that text has no paragraph in it at all, so
+    counting paragraphs there can only ever return zero. This second reading of the same bytes keeps
+    one blank line where the page closed a block, and it is the only reading on which "how many
+    blocks does this window span" can have a non-zero answer.
+    """
+    body = re.sub(r"(?is)<(script|style).*?</\1>", " ", raw)
+    body = BLOCK_CLOSE.sub("\n\n", body)
+    body = re.sub(r"(?s)<[^>]+>", " ", body)
+    body = html.unescape(body)
+    lines = [re.sub(r"[ \t\u00a0]+", " ", line).strip() for line in body.split("\n")]
+    blocks = [line for line in lines if line]
+    return "\n\n".join(blocks)
+
+
 def load_rows():
     with open(ROWS, encoding="utf-8") as f:
         return json.load(f)
@@ -885,8 +907,12 @@ def read_page(r, body, raw, route="raw"):
         # "300 characters either side" is only true when the page has 300 characters there. At the
         # top of a page it does not, and a row that silently records 240 is a row whose window is not
         # the one the rest of the table states.
-        r["context_paragraph_breaks"] = paragraph_breaks(
-            body[max(0, at - CONTEXT_CHARS):qend + CONTEXT_CHARS])
+        bt = block_text(raw)
+        bat, bend, _ = find_run(bt, q)
+        r["block_quote_found"] = bat >= 0
+        r["context_paragraph_breaks"] = (
+            paragraph_breaks(bt[max(0, bat - CONTEXT_CHARS):bend + CONTEXT_CHARS])
+            if bat >= 0 else None)
         r["context_truncated"] = {
             "left": at - CONTEXT_CHARS < 0,
             "right": qend + CONTEXT_CHARS > len(body),
@@ -898,6 +924,7 @@ def read_page(r, body, raw, route="raw"):
         r["quote_context_text"] = None
         r["context_truncated"] = None
         r["context_paragraph_breaks"] = None
+        r["block_quote_found"] = False
     words = ASPECTS.get(str(r.get("unsupported_aspect") or ""), ())
     r["gap_word_count"] = sum(len(re.findall(w, body, re.I)) for w in words)
     r["gap_quotable_count"] = count_quotable(body, words)
@@ -1101,14 +1128,17 @@ def block_note(doc):
     known = [r for r in rows if isinstance(r.get("context_paragraph_breaks"), int)]
     spanning = [r for r in known if r["context_paragraph_breaks"] > 0]
     most = max([r["context_paragraph_breaks"] for r in known] or [0])
-    return ("A window is a width, not a paragraph: %d of %d rows record how many paragraph breaks it "
-            "spans, %d of those span at least one, and the widest is %d. A blank line is where the "
-            "page's editor put one, not a section heading, so this says how many blocks were read "
-            "together and nothing about which section they belong to."
+    missing = len(rows) - len(known)
+    return ("A window is a width, not a paragraph: the text we quote from arrives with every line "
+            "break already collapsed, so counting paragraphs on it can only ever give zero, and an "
+            "earlier version of this page did exactly that. This count is taken from a second reading "
+            "of the same bytes that keeps block boundaries: %d of %d rows carry it, %d of those span "
+            "at least one boundary, and the widest window spans %d. A boundary is where the page "
+            "closes a paragraph or a list item, not necessarily a section heading, so this says how "
+            "many blocks were read together and nothing about which section they belong to."
             % (len(known), len(rows), len(spanning), most)
-            + ("" if spanning else
-               " A zero here is also a fact about how these pages were extracted: no blank line came "
-               "through inside any window, so it must not be read as no window crossed a section."))
+            + ((" %d row%s could not be read this way and are not counted."
+                % (missing, "" if missing == 1 else "s")) if missing else ""))
 
 
 def window_note(doc):
@@ -1152,11 +1182,13 @@ def block_note_zh(doc):
     known = [r for r in rows if isinstance(r.get("context_paragraph_breaks"), int)]
     spanning = [r for r in known if r["context_paragraph_breaks"] > 0]
     most = max([r["context_paragraph_breaks"] for r in known] or [0])
-    return ("窗口是一个宽度，不是一段话：%d / %d 行记下了窗口里跨了几个段落分隔，其中 %d 行至少跨了一个，"
-            "最多跨 %d 个。空行是页面的编辑器放上去的，不是章节标题，所以这说的是读的时候合看了几块，"
-            "不说它们属于哪一节。" % (len(known), len(rows), len(spanning), most)
-            + ("" if spanning else
-               "这里的零也是取正文方式的产物：任何窗口里都没有空行透出来，所以不能读成没有窗口跨节。"))
+    missing = len(rows) - len(known)
+    return ("窗口是一个宽度，不是一段话：我们比对引文用的那份正文，换行早就被压平了，在上面数段落只能永远数出零，"
+            "本页早先的版本就是这么数的。现在的数取自同一批字节的第二次读法，保留块边界：%d / %d 行有数，"
+            "其中 %d 行至少跨一个边界，最宽的窗口跨 %d 个。边界是页面收掉一个段落或一个列表项的地方，"
+            "不一定就是章节标题，所以这说的是读的时候合看了几块，不说它们属于哪一节。"
+            % (len(known), len(rows), len(spanning), most)
+            + ("有 %d 行没能这样读，未计入。" % missing if missing else ""))
 
 
 def glossary_note(doc):
@@ -2559,12 +2591,17 @@ def selftest():
                                       ZH_DEPARTURE + "\u2014a\uff1a\u201cIt is anchored every hour.\u201d"))
     c["a_page_naming_a_different_sentence_is_caught"] = bool(pages_name_the_same_sentences(
         en_line, ZH_DEPARTURE + "\u2014a\uff1a\u201cIt is anchored once a day.\u201d"))
+    c["the_quoted_text_has_no_paragraph_in_it_at_all"] = paragraph_breaks(
+        page_text("<p>one</p><p>two</p>")) == 0
+    c["the_block_reading_keeps_the_blocks"] = block_text("<p>one</p><p>two</p>") == "one\n\ntwo"
+    c["an_inline_tag_does_not_make_a_block"] = block_text("<p>one <b>bold</b> line</p>") == "one bold line"
     c["paragraph_breaks_are_counted_where_the_page_put_them"] = paragraph_breaks(
         "one line\n\ntwo line\n \t\nthree") == 2
-    c["a_zero_is_not_read_as_no_section_crossing"] = (
-        "must not be read as no window crossed a section" in block_note({"rows": [
-            {"context_paragraph_breaks": 0}]})
-        and "must not be read" not in block_note({"rows": [{"context_paragraph_breaks": 2}]}))
+    c["the_page_says_the_old_count_could_only_be_zero"] = (
+        "can only ever give zero" in block_note({"rows": [{"context_paragraph_breaks": 0}]}))
+    c["a_row_the_block_read_missed_is_counted_as_missing"] = (
+        "1 row could not be read" in block_note({"rows": [
+            {"context_paragraph_breaks": None}]}))
     c["a_window_without_a_break_counts_zero"] = paragraph_breaks("one line\nwrapped") == 0
     c["a_window_cut_by_the_page_edge_is_counted"] = "1 of 2 rows record a window cut short" in window_note(
         {"rows": [{"id": "a", "quote_context_text": "x" * 400,

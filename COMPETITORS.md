@@ -10,7 +10,7 @@ A page can be rewritten around the sentence we quote from it: the words we cite 
 
 Each probe appends one line to `competitors/history.jsonl`: the date, how many rows were read, which of them moved since the line before, and a digest of the readings. Each line also names the hash of the line before it, so a line edited or removed in the middle breaks every link after it. The checker refuses this page if its readings disagree with the last line, so a row cannot move back to an older reading without a probe recording it. A chain alone says nothing about its end, so the checker also compares the file with the previous commit: a working copy that is not an extension of it is refused, and lines cut off the end cannot pass as a shorter history. The digest and the list of rows that moved are computed over the same fields, so a digest that changes must name at least one row that moved; the checker refuses a line where the two disagree. Lines written before that rule digested a wider field list than they compared; they are left exactly as published, and the rule holds between lines that declare it. When the readings list itself gains a column, the line says the two are not comparable and names no row: comparing a narrower list with a wider one would report the whole table as moved, which is the table inventing a change out of its own bookkeeping. Each line also records the sentences on either side of every quotation, with a short fingerprint and its first words, so a sentence that leaves is named in the line where it left and not only in a live comparison: a later reader cannot fetch the sentence the page has already dropped. The two pages are compared on those words, not on how many there are: a Chinese page that retranslated or shortened a departed sentence is refused, because the same sentence has to read the same on both.
 
-Of the 31 lines recorded so far, 12 declare that field list and 19 were written before it.
+Of the 32 lines recorded so far, 13 declare that field list and 19 were written before it.
 
 What the twenty-four rows add up to, recomputed from `competitors/rows.json`:
 
@@ -24,7 +24,7 @@ What the twenty-four rows add up to, recomputed from `competitors/rows.json`:
 | 19 | whose quotation mentions the gap it is used for |
 | 7 | whose quotation does not |
 | 20 | measured only after collapsing line breaks (quote or passed-over sentence) |
-| 0 | read through a route other than the url cited |
+| 1 | read through a route other than the url cited |
 | 1 | cannot be supported for no_analysis |
 | 2 | cannot be supported for no_binding |
 | 2 | cannot be supported for no_deployment |
@@ -58,7 +58,7 @@ Abbreviations that appear inside our quotations, and what the page itself says t
 
 The width above is what the reader takes, not what every page has: 1 of 26 rows record a window cut short by the page's own edge. Where the page ends sooner, the row says so instead of counting the missing characters as read.
 
-A window is a width, not a paragraph: 25 of 26 rows record how many paragraph breaks it spans, 0 of those span at least one, and the widest is 0. A blank line is where the page's editor put one, not a section heading, so this says how many blocks were read together and nothing about which section they belong to. A zero here is also a fact about how these pages were extracted: no blank line came through inside any window, so it must not be read as no window crossed a section.
+A window is a width, not a paragraph: the text we quote from arrives with every line break already collapsed, so counting paragraphs on it can only ever give zero, and an earlier version of this page did exactly that. This count is taken from a second reading of the same bytes that keeps block boundaries: 26 of 26 rows carry it, 26 of those span at least one boundary, and the widest window spans 23. A boundary is where the page closes a paragraph or a list item, not necessarily a section heading, so this says how many blocks were read together and nothing about which section they belong to.
 
 The 7 rows whose quotation does not mention the gap it is used for: macaroons (no_analysis), openfga (no_runtime), rfc9396 (no_parser), rfc9943 (no_verifier), scitt-ai-receipt (no_verifier), spdx-3-completeness (no_binding), vc-dm-2 (no_verifier).
 
@@ -184,7 +184,7 @@ The 7 rows whose quotation does not mention the gap it is used for: macaroons (n
   - what it cannot be used to support, from the closed list: no_binding
   - the phrase in that quote which speaks to the gap: "whether the provided relationships are complete" - and the quote itself does not mention that capability
     the page names it 0 time(s), in 0 whole sentence(s) that open after a stop - measured, not argued (probe)
-- **The Update Framework (TUF) specification** — Unsupported, read 2026-12-05 — <https://theupdateframework.github.io/specification/latest/> — we lack: any locked numeric threshold: every receipt in this repository is one operator's signature, and no stage prints how many independent keys a verdict would need — not measured today (network on 2026-12-05); every reading below is from that date, not from today — found only after collapsing line breaks: quote, passed-over sentence
+- **The Update Framework (TUF) specification** — Unsupported, read 2026-12-05 — <https://theupdateframework.github.io/specification/latest/> — we lack: any locked numeric threshold: every receipt in this repository is one operator's signature, and no stage prints how many independent keys a verdict would need — found only after collapsing line breaks: quote, passed-over sentence
   - what they specify: a signed-metadata update protocol: each role's metadata carries a list of keys and a threshold, and a client trusts the file only after that many of those keys have signed it
   - in their words (sentence): "For example, if there is a 1.root.json that has threshold 2 and a 2.root.json that has threshold 3, 2.root.json MUST be signed by at least 2 keys defined in 1.root.json and at least 3 keys defined in 2.root.json."
   - the page prints, immediately before it: "fied by itself."
@@ -232,7 +232,7 @@ The 7 rows whose quotation does not mention the gap it is used for: macaroons (n
     one of them, verbatim: "Section 8 and Section 9 pull them apart and require each to be reported as a result a verifier renders, not a caveat a reader has to remember."
     one of them, verbatim: "It does *not* follow that a -00 receipt is accepted by a -01 verifier -- acceptance is a separate question, answered in the next paragraph."
     one of them, verbatim: "A receipt carrying an out-of-vocabulary verdict, an unknown member, an impossible instant, an empty or over-long identifier, or contradictory simulation markers would have passed a permissive -00 verifier and is malformed here."
-- **falsify / PRML** — Partial, read 2026-12-05 — <https://raw.githubusercontent.com/falsify-dev/falsify/main/README.md> — we lack: a locked numeric threshold: our stations print pass or fail on their own checks, and no bar is hashed before a run and re-checked after it
+- **falsify / PRML** — Partial, read 2026-12-05 — <https://raw.githubusercontent.com/falsify-dev/falsify/main/README.md> — we lack: a locked numeric threshold: our stations print pass or fail on their own checks, and no bar is hashed before a run and re-checked after it — measured via api.github.com
   - what they specify: a claim format written before the run - metric, comparator, threshold, dataset hash, seed - locked to a SHA-256 hash, with PASS / FAIL / TAMPERED decided against that hash afterwards
   - in their words (run): "**PRML** is an open format for writing down, before a test runs, what the test has to achieve: metric, comparator, threshold, dataset hash, seed."
   - the page prints, immediately before it: "-text-2026-10/)"
