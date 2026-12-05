@@ -626,6 +626,8 @@ def problems(doc=None):
             out.append("the abbreviation table on the page disagrees with the quotations it "
                        "(first missing: %s), so a name inside our quotation is not the one we "
                        "listed" % missing[0][:80])
+        if block_note(doc) not in page_text:
+            out.append("the page does not say how many paragraph breaks its windows span")
         if window_note(doc) not in page_text:
             out.append("the page does not say how many windows were cut short by a page edge")
         if glossary_note(doc) not in page_text:
@@ -660,6 +662,8 @@ def problems(doc=None):
         if missing:
             out.append("the Chinese abbreviation table disagrees with the quotations it lists (first "
                        "missing: %s)" % missing[0][:80])
+        if block_note_zh(doc) not in zh:
+            out.append("the Chinese page does not say how many paragraph breaks its windows span")
         if window_note_zh(doc) not in zh:
             out.append("the Chinese page does not say how many windows were cut short by a page edge")
         if glossary_note_zh(doc) not in zh:
@@ -881,6 +885,8 @@ def read_page(r, body, raw, route="raw"):
         # "300 characters either side" is only true when the page has 300 characters there. At the
         # top of a page it does not, and a row that silently records 240 is a row whose window is not
         # the one the rest of the table states.
+        r["context_paragraph_breaks"] = paragraph_breaks(
+            body[max(0, at - CONTEXT_CHARS):qend + CONTEXT_CHARS])
         r["context_truncated"] = {
             "left": at - CONTEXT_CHARS < 0,
             "right": qend + CONTEXT_CHARS > len(body),
@@ -891,6 +897,7 @@ def read_page(r, body, raw, route="raw"):
         r["quote_context_chars"] = 0
         r["quote_context_text"] = None
         r["context_truncated"] = None
+        r["context_paragraph_breaks"] = None
     words = ASPECTS.get(str(r.get("unsupported_aspect") or ""), ())
     r["gap_word_count"] = sum(len(re.findall(w, body, re.I)) for w in words)
     r["gap_quotable_count"] = count_quotable(body, words)
@@ -1076,6 +1083,34 @@ def glossary_lines_zh(doc):
     return out
 
 
+BLANK_LINE = re.compile(r"\n[ \t]*\n")
+
+
+def paragraph_breaks(win):
+    """How many paragraph breaks sit inside a window.
+
+    A break is where the page's own text puts a blank line. It is not a section heading, and this
+    record does not claim it is: it says how many blocks were read together, because a window that
+    spans three blocks is not quoting one paragraph even when every character is right.
+    """
+    return len(BLANK_LINE.findall(win or ""))
+
+
+def block_note(doc):
+    rows = doc["rows"]
+    known = [r for r in rows if isinstance(r.get("context_paragraph_breaks"), int)]
+    spanning = [r for r in known if r["context_paragraph_breaks"] > 0]
+    most = max([r["context_paragraph_breaks"] for r in known] or [0])
+    return ("A window is a width, not a paragraph: %d of %d rows record how many paragraph breaks it "
+            "spans, %d of those span at least one, and the widest is %d. A blank line is where the "
+            "page's editor put one, not a section heading, so this says how many blocks were read "
+            "together and nothing about which section they belong to."
+            % (len(known), len(rows), len(spanning), most)
+            + ("" if spanning else
+               " A zero here is also a fact about how these pages were extracted: no blank line came "
+               "through inside any window, so it must not be read as no window crossed a section."))
+
+
 def window_note(doc):
     """How many windows are shorter than the width the table states, and by how much."""
     rows = doc["rows"]
@@ -1110,6 +1145,18 @@ def window_note_zh(doc):
         parts.append("%d 行读的时候还没有记窗口边缘" % len(unknown))
     return ("上面的宽度是读取端取的宽度，不是每张页面都有的宽度：" + "；".join(parts) +
             "。页面到边了就照实记，不把没读到的字算成读到了。")
+
+
+def block_note_zh(doc):
+    rows = doc["rows"]
+    known = [r for r in rows if isinstance(r.get("context_paragraph_breaks"), int)]
+    spanning = [r for r in known if r["context_paragraph_breaks"] > 0]
+    most = max([r["context_paragraph_breaks"] for r in known] or [0])
+    return ("窗口是一个宽度，不是一段话：%d / %d 行记下了窗口里跨了几个段落分隔，其中 %d 行至少跨了一个，"
+            "最多跨 %d 个。空行是页面的编辑器放上去的，不是章节标题，所以这说的是读的时候合看了几块，"
+            "不说它们属于哪一节。" % (len(known), len(rows), len(spanning), most)
+            + ("" if spanning else
+               "这里的零也是取正文方式的产物：任何窗口里都没有空行透出来，所以不能读成没有窗口跨节。"))
 
 
 def glossary_note(doc):
@@ -1915,6 +1962,8 @@ def zh_block(doc=None):
     out.append("")
     out.append(window_note_zh(doc))
     out.append("")
+    out.append(block_note_zh(doc))
+    out.append("")
     out.append(not_mentioning_line_zh(doc))
     out.append("")
     out.extend(not_mentioning_block_zh(doc))
@@ -2033,6 +2082,8 @@ def render(doc=None):
     out.append(glossary_note(doc))
     out.append("")
     out.append(window_note(doc))
+    out.append("")
+    out.append(block_note(doc))
     out.append("")
     out.append(not_mentioning_line(doc))
     out.append("")
@@ -2508,6 +2559,13 @@ def selftest():
                                       ZH_DEPARTURE + "\u2014a\uff1a\u201cIt is anchored every hour.\u201d"))
     c["a_page_naming_a_different_sentence_is_caught"] = bool(pages_name_the_same_sentences(
         en_line, ZH_DEPARTURE + "\u2014a\uff1a\u201cIt is anchored once a day.\u201d"))
+    c["paragraph_breaks_are_counted_where_the_page_put_them"] = paragraph_breaks(
+        "one line\n\ntwo line\n \t\nthree") == 2
+    c["a_zero_is_not_read_as_no_section_crossing"] = (
+        "must not be read as no window crossed a section" in block_note({"rows": [
+            {"context_paragraph_breaks": 0}]})
+        and "must not be read" not in block_note({"rows": [{"context_paragraph_breaks": 2}]}))
+    c["a_window_without_a_break_counts_zero"] = paragraph_breaks("one line\nwrapped") == 0
     c["a_window_cut_by_the_page_edge_is_counted"] = "1 of 2 rows record a window cut short" in window_note(
         {"rows": [{"id": "a", "quote_context_text": "x" * 400,
                    "context_truncated": {"left": True, "right": False}},
