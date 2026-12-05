@@ -5,3 +5,5 @@
 - Selftest: python probe.py --selftest (expected: every check true)
 - Submit: open one GitHub issue with the Review request template
 - Records: REPORTS.md
+Integrated run: seven layers (provenance, instrument, cases, silent failures, claim, external rerun, release surface) in INTEGRATED-RUN.md. Reusable workflow: .github/workflows/integrated-run.yml (workflow_call). Report wall: REPORTS.md. Entry: open a review-request issue with one sentence of claim.
+Search phrases: AI agent evidence review, scoped verdict, missing evidence is not a pass, conformance rerun receipt, silent failure negative control.
