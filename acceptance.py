@@ -1064,6 +1064,7 @@ def main(argv=None):
     out = {"at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
            "stations": results, "passed": ok, "skipped": skipped, "failed": failed,
            "total": len(results)}
+    os.makedirs(a.out_dir, exist_ok=True)
     json.dump(out, open(os.path.join(a.out_dir, "acceptance_report.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     lines = ["# Acceptance run %s" % out["at"], "",

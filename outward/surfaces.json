@@ -475,6 +475,8 @@
     "STATUS.zh-CN.md"
    ],
    "finance_probe.py": [
+    "docs/clean-run.md",
+    "docs/clean-run.zh-CN.md",
     "docs/finance-trial.md",
     "outreach/FG-TIDA-input-draft.md",
     "outreach/FG-TIDA-input-draft.zh-CN.md"
@@ -519,6 +521,8 @@
     "docs/importing.md"
    ],
    "import_plan.py --selftest": [
+    "docs/clean-run.md",
+    "docs/clean-run.zh-CN.md",
     "docs/importing.md"
    ],
    "interop/conformance.py": [
@@ -688,6 +692,8 @@
     "docs/uc30.md"
    ],
    "uc30/check_uc30.py --receipt": [
+    "docs/clean-run.md",
+    "docs/clean-run.zh-CN.md",
     "docs/uc30.md"
    ],
    "uc30/check_uc30.py --replay": [
@@ -727,6 +733,8 @@
     "docs/uc30.md"
    ],
    "uc30/tools/mutation_score.py": [
+    "docs/clean-run.md",
+    "docs/clean-run.zh-CN.md",
     "docs/uc30.md"
    ]
   }

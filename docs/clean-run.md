@@ -35,6 +35,28 @@ report into the tree without meaning to. What it does not catch: a script that w
 the same bytes, which leaves mtimes changed but no diff. That one is not worth a mechanism; it is not a
 class of failure that has produced a problem here.
 
+## The rest of the writing, found by the assertion
+
+Adding the check to the end of the workflow found four more writers that the acceptance battery alone
+never touched, because they run in CI and not in `acceptance.py`:
+
+| what the workflow ran | what it wrote |
+| --- | --- |
+| `python finance_probe.py` | `finance_report.json`, `finance_report.md` |
+| `python uc30/tools/mutation_score.py` | `uc30/tools/mutation_score.json` |
+| `python uc30/check_uc30.py --receipt` | `uc30/uc30_receipt.json` |
+| `python import_plan.py --selftest` | an `import/` directory, and the ledger path |
+
+Each of them now reads `ORB_REPORT_DIR` and, when it is set, writes there instead of beside the script.
+CI sets it once for the whole job, so a fork that runs the workflow gets a tree it can still diff. With
+the variable unset, every script behaves exactly as before — the default is unchanged on purpose, since
+`acceptance_report.md` and `uc30/uc30_receipt.json` are published artefacts that a person may deliberately
+commit.
+
+What this exposed is worth stating plainly: the CI that checks this repository had been quietly editing
+it on every push for as long as those steps existed. Had anyone committed from a CI checkout, they would
+have committed a report as if it were a change.
+
 ## Why this is a rule and not a chore
 
 The sentence to keep is: **a check that rewrites what it checks cannot be relied on to report on it.** A

@@ -177,8 +177,10 @@ def main(argv=None):
         return boundary()
     res = run()
     text, _ = md(res)
-    open(os.path.join(HERE, "finance_report.md"), "w", encoding="utf-8").write(text)
-    json.dump(res, open(os.path.join(HERE, "finance_report.json"), "w", encoding="utf-8"),
+    out = os.environ.get("ORB_REPORT_DIR") or HERE
+    os.makedirs(out, exist_ok=True)
+    open(os.path.join(out, "finance_report.md"), "w", encoding="utf-8").write(text)
+    json.dump(res, open(os.path.join(out, "finance_report.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=2)
     print(text)
     print("shape as expected %d/%d" % (res["shape_as_expected"], res["statements"]))

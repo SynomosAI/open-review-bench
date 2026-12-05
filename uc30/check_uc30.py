@@ -34,6 +34,16 @@ STATE_RE = re.compile(r'psv-[0-9]{1,4}')
 HEX64 = re.compile(r'[0-9a-f]{64}')
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def _out_dir():
+    """Where a run writes its own reports. Default: beside the script, as before.
+
+    ORB_REPORT_DIR exists so that CI can run every check against the tree and
+    leave the tree exactly as it found it: a run that rewrites the artefact it
+    is checking cannot be told apart from a real change in git status.
+    """
+    return os.environ.get('ORB_REPORT_DIR') or HERE
 FX = os.path.join(HERE, 'fixtures')
 SCHEMA = os.path.join(HERE, 'uc30-record.schema.json')
 
@@ -807,7 +817,8 @@ def receipt():
                    'the exact checker bytes that computed it. A relying party must not read it as '
                    'an attestation; adding a signature and a transparency-log receipt is a '
                    'separate step (see docs/RECEIPT.md).'}
-    p = os.path.join(HERE, 'uc30_receipt.json')
+    p = os.path.join(_out_dir(), 'uc30_receipt.json')
+    os.makedirs(os.path.dirname(p) or '.', exist_ok=True)
     json.dump(out, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('receipt written: %s (signed=%s)' % (os.path.basename(p), out['signed']))
     return 0

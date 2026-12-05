@@ -81,7 +81,8 @@ def main():
     json.dump({'version': '1.1.0', 'scope': sorted(DECIDERS), 'mutants': results,
                'killed': killed, 'valid': valid, 'skipped': skipped,
                'msi': round(100.0 * killed / max(1, valid), 1)},
-              open(os.path.join(HERE, 'mutation_score.json'), 'w', encoding='utf-8'), indent=1)
+              open(os.path.join(os.environ.get('ORB_REPORT_DIR') or HERE, 'mutation_score.json'),
+                   'w', encoding='utf-8'), indent=1)
     return 0
 
 

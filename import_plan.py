@@ -63,8 +63,9 @@ def _ledger_path(path):
 
 
 CARDS = os.path.join(HERE, "gap-cards", "gap_cards.json")
-LEDGER = os.path.join(HERE, "imports.jsonl")
-OUTDIR = os.path.join(HERE, "import")
+_REPORTS = os.environ.get("ORB_REPORT_DIR") or HERE
+LEDGER = os.path.join(_REPORTS, "imports.jsonl")
+OUTDIR = os.path.join(_REPORTS, "import")
 MAX_CHECKS = 5000        # a plan bigger than this is a flood, not a plan
 MAX_BYTES = 2 * 1024 * 1024
 

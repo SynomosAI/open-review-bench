@@ -40,7 +40,7 @@ def main():
         serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo))
 
     rec = os.path.join(tmp, 'receipt.json')
-    published = os.path.join(ROOT, 'uc30_receipt.json')
+    published = os.path.join(os.environ.get('ORB_REPORT_DIR') or ROOT, 'uc30_receipt.json')
     keep = open(published, 'rb').read() if os.path.exists(published) else None
     run('--receipt')                                   # writes ROOT/uc30_receipt.json
     data = open(published, encoding='utf-8').read()

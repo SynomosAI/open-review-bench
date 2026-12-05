@@ -22,6 +22,21 @@ git status --porcelain
 
 它顺手还能抓住的：以后任何往树里写缓存、探针文件或报告的步骤。抓不住的：写完之后又还原成同样字节的脚本，那会改 mtime 但没有 diff。这一类不值得为它造机制，它在这里也没造成过问题。
 
+## 断言顺带找出的其余写手
+
+把这条检查放到工作流末尾，立刻找出 acceptance 碰不到的四个写手——它们在 CI 里跑，不在 `acceptance.py` 里：
+
+| CI 跑的东西 | 它写的东西 |
+| --- | --- |
+| `python finance_probe.py` | `finance_report.json`、`finance_report.md` |
+| `python uc30/tools/mutation_score.py` | `uc30/tools/mutation_score.json` |
+| `python uc30/check_uc30.py --receipt` | `uc30/uc30_receipt.json` |
+| `python import_plan.py --selftest` | 一个 `import/` 目录，以及台账路径 |
+
+现在它们都读 `ORB_REPORT_DIR`，设了就写在那里而不是脚本旁边。CI 整个 job 设一次，于是 fork 跑这个工作流拿到的树仍然可 diff。变量不设时每个脚本的行为和以前完全一样——默认值是有意不改的，因为 `acceptance_report.md` 和 `uc30/uc30_receipt.json` 是可能被人有意提交的发布物。
+
+这件事暴露出来的话应该直说：检查这个仓库的 CI，在这几个步骤存在的全部时间里，每次推送都在悄悄改它自己。要是有人从 CI 的检出里提交，他会把一份报告当成一次改动提交上去。
+
 ## 为什么这是规则不是杂务
 
 要记住的那句是：**一个会改写它所检查之物的检查，不能用来对那件事做报告。** 由运行重新生成的报告文件，不是树里有什么的证据，而是这次运行算出了什么的证据；只有在别处都没漂移时，两者才相等。让运行写到别处，提交进仓库的那一份才有意义。
