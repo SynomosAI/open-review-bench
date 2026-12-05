@@ -692,6 +692,8 @@ def problems(doc=None):
             out.append("the page does not say which tag closed the block a quotation crosses")
         if stitch_note(doc) not in page_text:
             out.append("the page does not say whether the quoted sentence crosses a block boundary")
+        if aspect_note(doc) not in page_text:
+            out.append("the page does not say how many rows each gap kind rests on")
         if depth_note(doc) not in page_text:
             out.append("the page does not say how many times each row has been read")
         if thin_note(doc) not in page_text:
@@ -744,6 +746,8 @@ def problems(doc=None):
             out.append("the Chinese page does not say which tag closed the block a quotation crosses")
         if stitch_note_zh(doc) not in zh:
             out.append("the Chinese page does not say whether a quoted sentence crosses a block")
+        if aspect_note_zh(doc) not in zh:
+            out.append("the Chinese page does not say how many rows each gap kind rests on")
         if depth_note_zh(doc) not in zh:
             out.append("the Chinese page does not say how many times each row has been read")
         if thin_note_zh(doc) not in zh:
@@ -1452,6 +1456,39 @@ def depth_rows(doc, text):
     rows = [r for r in doc["rows"] if r.get("id") in depth]
     once = [r for r in rows if depth[r["id"]] == 1]
     return depth, rows, once
+
+
+def aspect_rows(doc):
+    tally = {}
+    for r in doc["rows"]:
+        a = r.get("unsupported_aspect")
+        if a:
+            tally.setdefault(a, []).append(str(r.get("id")))
+    return tally
+
+
+def aspect_note(doc):
+    tally = aspect_rows(doc)
+    if not tally:
+        return "No row names a gap kind, so nothing is said about how thin each kind is."
+    thin = sorted([a for a, ids in tally.items() if len(ids) == 1])
+    parts = "; ".join("%s rests on %d row%s (%s)" % (
+        k, len(v), "" if len(v) == 1 else "s", ", ".join(sorted(v)))
+        for k, v in sorted(tally.items(), key=lambda kv: (-len(kv[1]), kv[0])))
+    return ("How many rows each gap kind rests on is on record: %s. %d of %d kinds rest on a single "
+            "row (%s), and for those a statement about the kind is a statement about one page."
+            % (parts, len(thin), len(tally), ", ".join(thin) or "none"))
+
+
+def aspect_note_zh(doc):
+    tally = aspect_rows(doc)
+    if not tally:
+        return "没有一行指明缺口种类，所以这里不谈每种缺口有多薄。"
+    thin = sorted([a for a, ids in tally.items() if len(ids) == 1])
+    parts = "；".join("%s 靠 %d 行（%s）" % (k, len(v), "、".join(sorted(v)))
+                     for k, v in sorted(tally.items(), key=lambda kv: (-len(kv[1]), kv[0])))
+    return ("每种缺口靠几行撑着，记在册上：%s。%d / %d 种只靠一行（%s）；对这些种类说一句关于\u201c这类\u201d的话，"
+            "其实就是说一个页面。" % (parts, len(thin), len(tally), "、".join(thin) or "无"))
 
 
 def depth_note(doc, text=None):
@@ -2418,6 +2455,8 @@ def zh_block(doc=None):
     out.append("")
     out.append(block_note_zh(doc))
     out.append("")
+    out.append(aspect_note_zh(doc))
+    out.append("")
     out.append(depth_note_zh(doc))
     out.append("")
     out.append(thin_note_zh(doc))
@@ -2554,6 +2593,8 @@ def render(doc=None):
     out.append(window_note(doc))
     out.append("")
     out.append(block_note(doc))
+    out.append("")
+    out.append(aspect_note(doc))
     out.append("")
     out.append(depth_note(doc))
     out.append("")
@@ -3058,6 +3099,14 @@ def selftest():
         "1 cut by a heading are not judged this way" in join_note({"rows": [
             {"id": "x", "quote_parts": ["Feature flags", "body"],
              "quote_heading_between": ["Feature flags"]}]}))
+    c["a_kind_on_one_row_is_named_as_thin"] = (
+        "1 of 2 kinds rest on a single row" in aspect_note({"rows": [
+            {"id": "a", "unsupported_aspect": "k1"}, {"id": "b", "unsupported_aspect": "k2"},
+            {"id": "c", "unsupported_aspect": "k2"}]}))
+    c["a_kind_on_several_rows_is_counted_with_them"] = (
+        "k2 rests on 2 rows (b, c)" in aspect_note({"rows": [
+            {"id": "a", "unsupported_aspect": "k1"}, {"id": "b", "unsupported_aspect": "k2"},
+            {"id": "c", "unsupported_aspect": "k2"}]}))
     _h = chr(10).join([json.dumps({"ctx_sha": {"a": "x", "b": "y"}}),
                        json.dumps({"ctx_sha": {"a": "z"}})])
     c["reading_depth_counts_the_lines_that_name_a_row"] = reading_depth(_h) == {"a": 2, "b": 1}
