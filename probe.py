@@ -2,7 +2,7 @@
 """probe.py -- the bench answers one line, by itself, without an LLM.
 
 Someone opens a review-request issue and says one sentence. This script takes that
-sentence, matches it against the things the bench already knows (the 19 gap cards, the
+sentence, matches it against the things the bench already knows (the 20 gap cards, the
 recorded subjects, the seat list), and writes a reply that says exactly one of three
 things:
 
@@ -42,7 +42,7 @@ FOOTER = """<details><summary>Echo — who this is, and what it may do</summary>
 
 | | |
 |---|---|
-| **Duty** | Say which of the 19 gap cards your sentence lands on, which dossier to pull, or what a human needs. Nothing else. |
+| **Duty** | Say which of the 20 gap cards your sentence lands on, which dossier to pull, or what a human needs. Nothing else. |
 | **May** | read issues · post exactly one comment per issue · read this repository |
 | **May not** | approve · mark anything covered · create a record · label · close · merge · speak as a person |
 | **Being wrong costs** | it can only misplace you on a card — and it prints the card, so you can check by hand |
@@ -81,6 +81,16 @@ EN_ALIASES = {
     "data producer": "producer_enrolled",
     "stage evidence": "stage_evidence", "stage trace": "stage_trace",
     "stage was declared": "stage_declared", "declared stage": "stage_declared",
+    "outside replay": "independent_replay", "outside replayer": "independent_replay",
+    "outside run": "independent_replay", "independent replay": "independent_replay",
+    "independent replayer": "independent_replay", "replayed our kit": "independent_replay",
+    "replayed the kit": "independent_replay", "reproduced our numbers": "independent_replay",
+    "recomputed our numbers": "independent_replay", "reran our kit": "independent_replay",
+    "independent witness": "independent_replay", "no witness": "independent_replay",
+    "witness for the log": "independent_replay",
+    "tree size": "receipt_size_binding", "tree_size": "receipt_size_binding",
+    "size binding": "receipt_size_binding", "unprotected header": "receipt_size_binding",
+    "receipt size": "receipt_size_binding", "signed root": "receipt_size_binding",
 }
 
 ZH_ALIASES = {
@@ -98,7 +108,8 @@ ZH_ALIASES = {
     "时效": "grant_current", "到期": "grant_current",
     "版本": "state_version",
     "scope": "scope_present", "范围": "scope_covers_act",
-    "生产者": "producer_enrolled",
+    "producer": "producer_enrolled",
+    "外部复跑": "independent_replay", "外部人跑过": "independent_replay", "别人跑过": "independent_replay",
 }
 
 
@@ -229,7 +240,7 @@ def reply(text, gaps, subjects, records_path):
             "",
         ] + rows + [
             "",
-            "**Next:** [full table of all 19 cards →](../blob/main/gap-cards/gap_cards.md) · or rerun `python gap-cards/gap_cards.py --selftest`",
+            "**Next:** [full table of all 20 cards →](../blob/main/gap-cards/gap_cards.md) · or rerun `python gap-cards/gap_cards.py --selftest`",
             "",
             "This is not a finding about your work. It is a statement about our own coverage.",
             "",
