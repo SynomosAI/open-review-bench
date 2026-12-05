@@ -85,7 +85,7 @@
   ]
  },
  "urls": {
-  "count": 81,
+  "count": 83,
   "by_domain": {
    "github.com": 31,
    "github-com.translate.goog": 13,
@@ -102,8 +102,10 @@
    "artificialintelligenceact.eu": 1,
    "c2pa.org": 1,
    "codeload.github.com": 1,
+   "microsoft.github.io": 1,
    "scorecard.dev": 1,
    "slsa.dev": 1,
+   "softsensor.ai": 1,
    "spiffe.io": 1,
    "theupdateframework.github.io": 1,
    "w3c-cg.github.io": 1,
@@ -310,6 +312,9 @@
    "https://github.com/zhaoxinghua09-cell/uibc-core/raw/main/conformance/uibc-conformance-0.5.8.zip": [
     "INTEGRATED-RUN.md"
    ],
+   "https://microsoft.github.io/agent-governance-toolkit/releases/RELEASE_NOTES_v3.6.0/": [
+    "COMPETITORS.md"
+   ],
    "https://openfga.dev/": [
     "COMPETITORS.zh-CN.md"
    ],
@@ -332,6 +337,9 @@
     "COMPETITORS.md"
    ],
    "https://slsa.dev/": [
+    "COMPETITORS.md"
+   ],
+   "https://softsensor.ai/concord": [
     "COMPETITORS.md"
    ],
    "https://spiffe.io/docs/latest/deploying/spire_server/": [

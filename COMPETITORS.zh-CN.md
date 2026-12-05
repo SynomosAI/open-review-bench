@@ -147,20 +147,20 @@
 
 | 工作 | 层 | 引文类型 | 字数 | 引文前面印着什么 | 原话（英文） | 同时放弃的另一句 | 放弃它的理由（机器可查的缺陷码） | 为什么选这句不选那句 | 不能用它来支持什么（缺口码） | 引文是否真的提到该能力 | 引文里指向该缺口的短语 | 这句话支持哪半句、不支持哪半句 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-已记录 39 行，其中 20 行按现行字段表比较，19 行写在该规则之前。
+已记录 41 行，其中 22 行按现行字段表比较，19 行写在该规则之前。
 
 下面的数量从 `competitors/rows.json` 重算，页面逐行与数据对账：
 
 | 数量 | 统计的是什么 |
 |---|---|
-| 26 | 表内作品 |
+| 28 | 表内作品 |
 | 11 | 上游层 |
-| 8 | 同伴层 |
+| 10 | 同伴层 |
 | 5 | 下游层 |
 | 2 | 周边层 |
 | 19 | 引文本身提到了它被用来支撑的缺口 |
-| 7 | 引文没有提到 |
-| 20 | 只能在折叠换行后才对得上原文 |
+| 9 | 引文没有提到 |
+| 21 | 只能在折叠换行后才对得上原文 |
 | 0 | 走了与所引 url 不同的路线 |
 | 1 | 不能用来支持：no_analysis |
 | 2 | 不能用来支持：no_binding |
@@ -172,60 +172,64 @@
 | 1 | 不能用来支持：no_provenance |
 | 1 | 不能用来支持：no_runtime |
 | 3 | 不能用来支持：no_threshold |
-| 2 | 不能用来支持：no_transparency_log |
+| 4 | 不能用来支持：no_transparency_log |
 | 6 | 不能用来支持：no_verifier |
 | 1 | 不能用来支持：no_weights |
 
-自首次记录以来，没有任何一行的引文被改过。
+自首次记录以来引文被改过的行：agt-audit-compliance（1次）。
 
-末行未记录任何句子从引文周围消失。
+末行记下了从引文周围消失的句子——agt-audit-compliance：“ent Hypervisor Execution Control v1.0 - privilege rings, resource quotas, isolat”
 
 引文里出现的全大写名称，以及页面自己说它指什么：
 
 | 名称 | 引用它的行 | 页面怎么说 |
 |---|---|---|
+| ADR | agt-audit-compliance | 我们读到的上下文里没有给出展开 |
 | AIP | aip | 我们读到的上下文里没有给出展开 |
+| BOM | agt-audit-compliance | 我们读到的上下文里没有给出展开 |
 | JM | rge-bench | 我们读到的上下文里没有给出展开 |
 | MCP | assay-metrics | 我们读到的上下文里没有给出展开 |
 | PRML | falsify | 我们读到的上下文里没有给出展开 |
 | RFC9942 | rfc9943 | 我们读到的上下文里没有给出展开 |
 | SPIRE | spire | 我们读到的上下文里没有给出展开 |
 
-上面引文里出现 6 个全大写名称，其中 0 个能在这句话前后 300 字里找到展开，6 个找不到。这个数说的是那个窗口，不是整页，全部 26 行都按这个窗口读过。找不到的，读的人只能相信我们知道它指什么——所以这里印“没有展开”，而不是替它补一个。
+上面引文里出现 8 个全大写名称，其中 0 个能在这句话前后 300 字里找到展开，8 个找不到。这个数说的是那个窗口，不是整页，全部 28 行都按这个窗口读过。找不到的，读的人只能相信我们知道它指什么——所以这里印“没有展开”，而不是替它补一个。
 
-上面的宽度是读取端取的宽度，不是每张页面都有的宽度：1 / 26 行记下了窗口被页面自身边缘截短。页面到边了就照实记，不把没读到的字算成读到了。
+上面的宽度是读取端取的宽度，不是每张页面都有的宽度：1 / 28 行记下了窗口被页面自身边缘截短。页面到边了就照实记，不把没读到的字算成读到了。
 
-窗口是一个宽度，不是一段话：我们比对引文用的那份正文，换行早就被压平了，在上面数段落只能永远数出零，本页早先的版本就是这么数的。现在的数取自同一批字节的第二次读法，保留块边界：26 / 26 行有数，其中 18 行至少跨一个边界，最宽的窗口跨 21 个。这里的边界是标记位置——只在页面收掉某个块级标签的地方切——所以这说的是读的时候合看了几个标记块，不说段落，也不说章节。
+窗口是一个宽度，不是一段话：我们比对引文用的那份正文，换行早就被压平了，在上面数段落只能永远数出零，本页早先的版本就是这么数的。现在的数取自同一批字节的第二次读法，保留块边界：28 / 28 行有数，其中 20 行至少跨一个边界，最宽的窗口跨 21 个。这里的边界是标记位置——只在页面收掉某个块级标签的地方切——所以这说的是读的时候合看了几个标记块，不说段落，也不说章节。
 
-这张表说不出什么，集中写在一处：4 行的页面整篇不到三个标记块，块数在那些行上没有意义（in-toto-threshold、scitt-ai-receipt、spdx-3-completeness、verievals）；5 / 13 种缺口只靠一行（no_analysis、no_mapping、no_provenance、no_runtime、no_weights）；一共只有 2 句引文被页面边界切开，其中 2 句被标题切开（assay-metrics、touchstone）。另有三条：24 / 26 行从半段读起、21 行结束在半段，切得最多的一处 109397 字；1 行拿到的上下文不足一个窗口，已在各自那行写明；每行都是 14 次读数，这个数分不开任何两行。
-那一段中英两边印的是同样 12 个数，顺序也一样；比的是数字本身，不是把两句话当彼此的译文来读。
-这 26 行是从 17 个不同的站、26 份不同的文档读来的，没有两行同用一份文档，没有一行被数了两遍；最大的一个站独自撑着 4 行（raw.githubusercontent.com：falsify、in-toto-threshold、spdx-3-completeness、verievals）。同一个站不等于同一个发布者——代码托管站尤其不是——所以这个数说的是读得有多集中，不是那些页面上的话由谁定。
-26 行背后都是同一个答案“us”，这个字段从建表至今只装过这一个值。所以这张表里没有一行是由我们以外的人核过的——这一栏能说的到此为止。
-5 / 26 行带了到对方判据的映射，另外 21 行没有：aat、aip、biscuit、macaroons、rfc9396。10 个映射格里，判读是 Conceptual 5、Partial 5，没有任何一格说我们完整满足某条判据。没有映射的行只说缺什么，不说它没过哪条判据——所以这张表是深浅不一的缺口清单，不是一张矩阵。
-26 行每行只挂一个词，这些词把行分成：Conceptual 12、Partial 7、Unsupported 7。 这几个词本页一个都没定义，也没有公布它们的强弱次序：读者想知道哪个词比哪个词重，只能去看行本身。定义不写在这里，是因为它是对“这张表主张什么”的决定，不是一个计数，不该由页面替人下。
-Conceptual 12 行（带映射 3，引文与缺口句之间隔 0-393 字）；Partial 7 行（带映射 2，引文与缺口句之间隔 3-34 字）；Unsupported 7 行（带映射 0，引文与缺口句之间隔 0-374 字）。各标签的区间互相重叠，说明标签不是这个距离的函数：离缺口句只有几个字的行，和隔了几百字的行，可以挂同一个词；读者无法从一个推出另一个。
-一行是 67 个字段的记录。其中没有任何一个字段写“缺口在什么条件下会关上”：这记录有地方写缺什么、谁读的、什么时候读的、怎么量的，没有地方写“缺到什么程度就不缺了”。读者能看见我们缺什么，从这张表看不见什么能让我们不缺。各行读取日期：2026-12-05（26 行）。所有行都是同一天，所以这张表只有一个时间戳，而不是 26 个：它无法显示任何一行在整表读过之后又被读过。
+这张表说不出什么，集中写在一处：4 行的页面整篇不到三个标记块，块数在那些行上没有意义（in-toto-threshold、scitt-ai-receipt、spdx-3-completeness、verievals）；5 / 13 种缺口只靠一行（no_analysis、no_mapping、no_provenance、no_runtime、no_weights）；一共只有 3 句引文被页面边界切开，其中 2 句被标题切开（assay-metrics、touchstone）。另有三条：26 / 28 行从半段读起、23 行结束在半段，切得最多的一处 109397 字；1 行拿到的上下文不足一个窗口，已在各自那行写明；每行读数从 2 到 16 次，0 行只读过一次。
+那一段中英两边印的是同样 14 个数，顺序也一样；比的是数字本身，不是把两句话当彼此的译文来读。
+这 28 行是从 19 个不同的站、28 份不同的文档读来的，没有两行同用一份文档，没有一行被数了两遍；最大的一个站独自撑着 4 行（raw.githubusercontent.com：falsify、in-toto-threshold、spdx-3-completeness、verievals）。同一个站不等于同一个发布者——代码托管站尤其不是——所以这个数说的是读得有多集中，不是那些页面上的话由谁定。
+28 行背后都是同一个答案“us”，这个字段从建表至今只装过这一个值。所以这张表里没有一行是由我们以外的人核过的——这一栏能说的到此为止。
+5 / 28 行带了到对方判据的映射，另外 23 行没有：aat、aip、biscuit、macaroons、rfc9396。10 个映射格里，判读是 Conceptual 5、Partial 5，没有任何一格说我们完整满足某条判据。没有映射的行只说缺什么，不说它没过哪条判据——所以这张表是深浅不一的缺口清单，不是一张矩阵。
+28 行每行只挂一个词，这些词把行分成：Conceptual 14、Partial 7、Unsupported 7。 这几个词本页一个都没定义，也没有公布它们的强弱次序：读者想知道哪个词比哪个词重，只能去看行本身。定义不写在这里，是因为它是对“这张表主张什么”的决定，不是一个计数，不该由页面替人下。
+Conceptual 14 行（带映射 3，引文与缺口句之间隔 0-393 字）；Partial 7 行（带映射 2，引文与缺口句之间隔 3-34 字）；Unsupported 7 行（带映射 0，引文与缺口句之间隔 0-374 字）。各标签的区间互相重叠，说明标签不是这个距离的函数：离缺口句只有几个字的行，和隔了几百字的行，可以挂同一个词；读者无法从一个推出另一个。
+一行是 68 个字段的记录。其中没有任何一个字段写“缺口在什么条件下会关上”：这记录有地方写缺什么、谁读的、什么时候读的、怎么量的，没有地方写“缺到什么程度就不缺了”。读者能看见我们缺什么，从这张表看不见什么能让我们不缺。各行读取日期：2026-12-06（28 行）。所有行都是同一天，所以这张表只有一个时间戳，而不是 28 个：它无法显示任何一行在整表读过之后又被读过。
 
-每种缺口靠几行撑着，记在册上：no_verifier 靠 6 行（assay-metrics、rfc9943、scitt-ai-receipt、touchstone、vc-dm-2、wimse_chain）；no_threshold 靠 3 行（falsify、in-toto-threshold、tuf-threshold）；no_binding 靠 2 行（c2pa-2-2、spdx-3-completeness）；no_deployment 靠 2 行（sigstore-policy-controller、spire）；no_execution 靠 2 行（ai-act-12、aip）；no_implementation 靠 2 行（biscuit、rge-bench）；no_parser 靠 2 行（aat、rfc9396）；no_transparency_log 靠 2 行（sigstore-rekor、verievals）；no_analysis 靠 1 行（macaroons）；no_mapping 靠 1 行（aivs）；no_provenance 靠 1 行（slsa）；no_runtime 靠 1 行（openfga）；no_weights 靠 1 行（scorecard）。5 / 13 种只靠一行（no_analysis、no_mapping、no_provenance、no_runtime、no_weights）；对这些种类说一句关于“这类”的话，其实就是说一个页面。
+每种缺口靠几行撑着，记在册上：no_verifier 靠 6 行（assay-metrics、rfc9943、scitt-ai-receipt、touchstone、vc-dm-2、wimse_chain）；no_transparency_log 靠 4 行（agt-audit-compliance、concord-journal、sigstore-rekor、verievals）；no_threshold 靠 3 行（falsify、in-toto-threshold、tuf-threshold）；no_binding 靠 2 行（c2pa-2-2、spdx-3-completeness）；no_deployment 靠 2 行（sigstore-policy-controller、spire）；no_execution 靠 2 行（ai-act-12、aip）；no_implementation 靠 2 行（biscuit、rge-bench）；no_parser 靠 2 行（aat、rfc9396）；no_analysis 靠 1 行（macaroons）；no_mapping 靠 1 行（aivs）；no_provenance 靠 1 行（slsa）；no_runtime 靠 1 行（openfga）；no_weights 靠 1 行（scorecard）。5 / 13 种只靠一行（no_analysis、no_mapping、no_provenance、no_runtime、no_weights）；对这些种类说一句关于“这类”的话，其实就是说一个页面。
 
-每行被读过几次也记在册上：26 行全部是 14 次，次数一样多，因为每次读数都覆盖所有行。所以这个数分不开任何两行；印出来是为了让"它分不开"这件事在页面上，而不是靠人假定。
+每行被读过几次也记在册上：28 行里 0 行只读过一次（无）；读得最少的一行 2 次，最多的一行 16 次。只读一次，就是对别人页面的单次一瞥，这张表把是哪几行说出来。
 
-4 / 26 行的整个页面正文不到三个标记块：scitt-ai-receipt（1）、in-toto-threshold（1）、verievals（1）、spdx-3-completeness（1）。这些行上的块数说的是标记有多粗，不是段落，本页任何一句都不该被读成对它们段落的判断。
+4 / 28 行的整个页面正文不到三个标记块：scitt-ai-receipt（1）、in-toto-threshold（1）、verievals（1）、spdx-3-completeness（1）。这些行上的块数说的是标记有多粗，不是段落，本页任何一句都不该被读成对它们段落的判断。
 
-窗口切断了哪一段，就记下来：26 / 26 行记下了窗口两端各把所在的那一段切掉了多少字，24 行是从半段开始的，21 行结束在半段，切得最多的一处 109397 字。半段进来的也算页面自己的话，但它在那一块里前面写了什么，记录里没有。
+窗口切断了哪一段，就记下来：28 / 28 行记下了窗口两端各把所在的那一段切掉了多少字，26 行是从半段开始的，23 行结束在半段，切得最多的一处 109397 字。半段进来的也算页面自己的话，但它在那一块里前面写了什么，记录里没有。
 
-引文能算一句话，得是页面自己写成一句：26 / 26 行记下了引用的那句里跨了几个块边界，其中 2 行至少跨一个，最多跨 1 个。跨了的地方，词还是页面自己的，但把它连成一句是我们接的。
+引文能算一句话，得是页面自己写成一句：28 / 28 行记下了引用的那句里跨了几个块边界，其中 3 行至少跨一个，最多跨 3 个。跨了的地方，词还是页面自己的，但把它连成一句是我们接的。
 
-引文跨了块边界的 2 行里，收掉那一块的是哪个标签也记下了：h2 在 2 行（一行跨几种就各计一次）。收掉的 p 是一个段落标签，li 是列表项标签，br 只是换行，未标标签是指页面正文自己带着这个断点、前面没有闭合标签；这两个名字本身都不等于段落结束。其中 2 行跨过的边界是页面收掉一个标题的地方，那样的两边根本不是同一段行文（assay-metrics、touchstone）。
+引文跨了块边界的 3 行里，收掉那一块的是哪个标签也记下了：h2 在 2 行，列表项 li 在 1 行（一行跨几种就各计一次）。收掉的 p 是一个段落标签，li 是列表项标签，br 只是换行，未标标签是指页面正文自己带着这个断点、前面没有闭合标签；这两个名字本身都不等于段落结束。其中 2 行跨过的边界是页面收掉一个标题的地方，那样的两边根本不是同一段行文（assay-metrics、touchstone）。
 
 2 行被标题切断，标题原文照印、不作改写：assay-metrics：“Open profile: privileged-mcp-action/v0”；touchstone：“Feature flags and targets”。这些字是页面放在两段之间的；跨过它把两句连起来，是我们做的。
 
 引文被标题切开的地方，两半按读到的顺序照印，好让这个拼接经得起看：assay-metrics 读作：Open profile: privileged-mcp-action/v0 | privileged-mcp-action/v0 is a composition and verification contract over evidence records that already exist: what a privileged MCP tool call decided, what was observed of its effect, and what stays unproven.；touchstone 读作：Feature flags and targets | touchstone-identity default: Ed25519 signing + verification, all platforms.。存的引文没有改；这是同一段文字，在页面自己给的边界上切开。
 
-这里没有一行是除标题之外被切开的，所以这条判据没有对象。被标题切开的 2 行不按这条判：标题本就不以句号收尾，它的接缝看上去永远是断的，该看的是上面印出来的标题原文。
+没被标题切开的 1 行里，没有一行出现那种接缝（一边不在句末、另一边也不起句）。被标题切开的 2 行不按这条判：标题本就不以句号收尾，它的接缝看上去永远是断的，该看的是上面印出来的标题原文。
 
-引文提不到它所支撑缺口的 7 行：macaroons（no_analysis）、openfga（no_runtime）、rfc9396（no_parser）、rfc9943（no_verifier）、scitt-ai-receipt（no_verifier）、spdx-3-completeness（no_binding）、vc-dm-2（no_verifier）。
+引文提不到它所支撑缺口的 9 行：agt-audit-compliance（no_transparency_log）、concord-journal（no_transparency_log）、macaroons（no_analysis）、openfga（no_runtime）、rfc9396（no_parser）、rfc9943（no_verifier）、scitt-ai-receipt（no_verifier）、spdx-3-completeness（no_binding）、vc-dm-2（no_verifier）。
 
+- **agt-audit-compliance**（no_transparency_log），137 字——“ADR-0017: Merkle Audit Chain ADR-0018: Reconstructible Decision BOM ADR-0019: OTel Event Sink Pattern ADR-0020: Circuit Breaker for Sinks”
+- **concord-journal**（no_transparency_log），90 字——“Hash-chained journal of lifecycle operations; one ed25519 attestation signs the chain head”
 - **macaroons**（no_analysis），99 字——“Thus, macaroons can flexibly confine how, by whom, and in what context, authority can be exercised.”
 - **openfga**（no_runtime），103 字——“Checks reference your authorization model against your relationship tuples for authorization authority.”
 - **rfc9396**（no_parser），144 字——“Whether enrichment is allowed and specifics of how it works are necessarily part of the definition of the respective authorization details type.”
@@ -260,4 +264,6 @@ Conceptual 12 行（带映射 3，引文与缺口句之间隔 0-393 字）；Par
 | SPDX 3.0.1 model, the completeness of relationships | upstream | 片段 | 147 | …## Description | “Completeness gives information about whether the provided relationships are complete, known to be incomplete or if no assertion is made either way.” | “Provides information about the completeness of relationships.” | no_consequence（assertion） | The chosen paragraph says what the three states are and that saying nothing is one of them, which is the rule we lack; the summary only names the property it defines. | no_binding | 没有提到 | “whether the provided relationships are complete” | It supports that the model has a way to say a relationship set is complete or known incomplete; it does not support that this repository has any field of the kind, since nothing here binds a verdict to the set it was made over. |
 | The Update Framework (TUF) specification | upstream | 整句 | 212 | …fied by itself. | “For example, if there is a 1.root.json that has threshold 2 and a 2.root.json that has threshold 3, 2.root.json MUST be signed by at least 2 keys defined in 1.root.json and at least 3 keys defined in 2.root.json.” | “If a threshold of root keys is compromised, the Root keys should be updated out-of-band, however, the threshold should be chosen so that this is extremely unlikely.” | different_subject（compromised） | The passed-over sentence is about what a repository does once keys are compromised; the chosen sentence states the rule a client applies to a file before trusting it. | no_threshold | 提到 | “has threshold 2” | supports that a metadata file is trusted only after a stated number of listed keys sign it, and that the number can change between versions; it says nothing about how many independent operators stand behind any verdict in this repository |
 | Sigstore policy-controller | downstream | 整句 | 182 | …to be deployed. | “Note that we use Duck typing here, so when we say PodSpec, we enforce these against higher level resources that result in pods, for example, Deployment, StatefulSet, etc. by default.” | “The ClusterImagePolicy supports a new field that defines which type of core resources a policy will enforce against the defined authorities for a given glob pattern.” | different_subject（ClusterImagePolicy） | The passed-over sentence catalogues a field on the policy object; the chosen sentence says where enforcement lands once a workload is deployed, which is the part of their story no record here stands up. | no_deployment | 提到 | “Deployment, StatefulSet” | supports that enforcement is aimed at the resources that produce pods, not only at the pod, which is a statement about where a deployed admission controller acts; it does not show any admission decision, because there is no webhook here to make one |
+| Concord (Softsensor) | peer | 片段 | 90 | …anch at landing | “Hash-chained journal of lifecycle operations; one ed25519 attestation signs the chain head” | “Every lifecycle transition is attributed to a specific agent, under a specific reviewer, in an append-only journal — so multi-agent work can be replayed and audited.” | missing_anchor | The passed-over sentence says who is credited for each transition; the chosen sentence says what is signed, which is the object this row compares. | no_transparency_log | 没有提到 | “one ed25519 attestation signs the chain head” | supports that a single signature covers the head of the chain rather than each entry, and that the provider itself limits the journal to lifecycle operations; it says nothing about how a reader would know the head it was given is the newest one |
+| Microsoft Agent Governance Toolkit, v3.6.0 release notes | peer | 片段 | 137 | …ing Propagation | “ADR-0017: Merkle Audit Chain ADR-0018: Reconstructible Decision BOM ADR-0019: OTel Event Sink Pattern ADR-0020: Circuit Breaker for Sinks” | “Security Hardening Sprint ¶ 319 fixes including: - Path traversal guards across SRE, signing, and spec modules - SSRF blocklist expansion” | missing_anchor | The passed-over run is a hardening changelog with no record shape in it; the chosen run names the records themselves, which is what this row compares. | no_transparency_log | 没有提到 | “Reconstructible Decision BOM” | supports that these four decision records exist as separate published items; it says nothing about whether any of them is implemented, or what a decision bill of materials must contain |
 <!-- quotes:end -->

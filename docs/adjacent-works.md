@@ -85,6 +85,19 @@ November, and the two invocations that can be made without an account.
 ## What would move a line from this page into the table
 
 One reading with a date, a byte fingerprint, a quotation that survives a re-read, and one sentence
-naming what they have and we do not. Four of the seven now have three of those four; the missing piece is
-the full read, not the link. Until then the honest count stays: 26 rows in the table, 7 names on this
-page, 0 comparisons.
+naming what they have and we do not. On 2026-12-06 two of the seven made it: Concord and the Agent
+Governance Toolkit release notes are now rows 27 and 28 of `COMPETITORS.md`, quoted verbatim with a
+passed-over sentence each, a reading date and a body fingerprint, and each naming an object we do not
+have — one attestation over a fleet-wide chain head, and a decision record that a tree cannot rebuild.
+
+Allowly did not make it, and the reason is worth stating because it is a fact about its routes rather than
+about its work:
+
+| Route tried | What came back |
+| --- | --- |
+| `allowly.ai/spec` | robots.txt disallows automated access, so nothing on that page can be quoted by us |
+| `www.npmjs.com/package/@allowly/verifier` | HTTP 403 to a non-browser reader |
+| `registry.npmjs.org/@allowly/verifier` | fetched, 47,627 bytes, but the README sits inside JSON, so every line break and every quotation mark is escaped; our checker requires a quotation it can find verbatim in the parsed page, and it cannot find one there |
+
+So the honest count is now: 28 rows in the table, 5 names left on this page, 0 comparisons. Allowly stays
+on this page with a digest, a date and the sentence its own §7.1 admits — recorded, not tabled.
