@@ -7,10 +7,13 @@
 
 Languages: English first, Chinese after. 本仓文档一律英文在前、中文在后。
 
-**Status, 2026-12-02: in trial, not released.** We use it ourselves for five working days
-before anyone else is invited; days 1-4 are logged in [TRIAL.md](TRIAL.md) and day 5 is
-still blank. Until that row is filled nothing here is offered to an outsider as a
-service: this repository does not yet take review requests on anyone's behalf.
+**Status, 2026-12-05: the trial week is complete; still not a service.** Fifteen days are
+logged in [TRIAL.md](TRIAL.md) - the five of the trial week (day 5 now filled, and the week's
+exit condition met on paper) and ten that followed it, each one a defect found by using the
+bench rather than by reading about it. Nothing here is offered to an outsider as a service,
+and this repository takes no review requests on anyone's behalf: the single request for an
+independent run ([#12](https://github.com/SynomosAI/open-review-bench/issues/12)) still has no
+answer from outside.
 
 **What it is, in one sentence:** You write one sentence about an assurance case; a matcher with no
 model in it answers with the named field that cannot be closed, or says a human must look.
@@ -143,9 +146,10 @@ python dossier/approval_dossier.py --records records/all.jsonl --subject '骨架
 | `dossier/`（审批卷） | 按 subject 汇全部历史，链断即拒，必备记录类缺项点名 | `dossier/approval_dossier.py` |
 | `gap-cards/`（缺口卡） | 判不了的字段逐张开卡：凭什么判不了、谁判得了、补上后怎么复跑 | `gap-cards/gap_cards.py` |
 
-**状态（2026-12-02）：试用中，未发布。** 我们先自己用满五个工作日再请别人进来；第 1–4 天已记在
-[TRIAL.md](TRIAL.md) 里，第 5 天仍是空的。这一行没填之前，这里的任何东西都不是对外提供的服务，
-本仓也不代任何人受理评审请求。
+**状态（2026-12-05）：试用周已满，仍不是对外服务。** [TRIAL.md](TRIAL.md) 已记满十五天——试用周
+五天（第 5 天已填，该周退出条件在纸面上达成），其后十天，每天都是「用」出来的缺陷而不是「读」出来的。
+这里的任何东西仍不对外提供服务，本仓也不代任何人受理评审请求：唯一一次请人独立跑的请求
+（[#12](https://github.com/SynomosAI/open-review-bench/issues/12)）至今没有来自外部的回答。
 
 ### 运行前提
 
