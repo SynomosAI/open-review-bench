@@ -89,9 +89,9 @@
   ]
  },
  "urls": {
-  "count": 85,
+  "count": 86,
   "by_domain": {
-   "github.com": 33,
+   "github.com": 34,
    "github-com.translate.goog": 13,
    "www.legislation.gov.uk": 5,
    "raw.githubusercontent.com": 4,
@@ -265,6 +265,10 @@
     "outreach/review-request.md",
     "outreach/review-request.zh-CN.md"
    ],
+   "https://github.com/SynomosAI/open-review-bench/issues/12#issuecomment-7445136296": [
+    "docs/ledger-checkpoint.md",
+    "docs/ledger-checkpoint.zh-CN.md"
+   ],
    "https://github.com/SynomosAI/open-review-bench/issues/20": [
     "README.md"
    ],
@@ -417,7 +421,7 @@
   }
  },
  "commands": {
-  "count": 72,
+  "count": 73,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -633,6 +637,10 @@
    "receive/ingest.py --check": [
     "STATUS.md",
     "STATUS.zh-CN.md"
+   ],
+   "records/checkpoints.py --anchor": [
+    "docs/ledger-checkpoint.md",
+    "docs/ledger-checkpoint.zh-CN.md"
    ],
    "records/checkpoints.py --verify": [
     "docs/ledger-checkpoint.md",
