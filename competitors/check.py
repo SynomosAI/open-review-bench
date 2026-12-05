@@ -692,6 +692,8 @@ def problems(doc=None):
             out.append("the page does not say which tag closed the block a quotation crosses")
         if stitch_note(doc) not in page_text:
             out.append("the page does not say whether the quoted sentence crosses a block boundary")
+        if limits_agree_note(doc) not in page_text:
+            out.append("the page does not say whether the two languages print the same numbers")
         if limits_block(doc) not in page_text:
             out.append("the page does not collect what it cannot say in one place")
         if aspect_note(doc) not in page_text:
@@ -748,6 +750,8 @@ def problems(doc=None):
             out.append("the Chinese page does not say which tag closed the block a quotation crosses")
         if stitch_note_zh(doc) not in zh:
             out.append("the Chinese page does not say whether a quoted sentence crosses a block")
+        if limits_agree_note_zh(doc) not in zh:
+            out.append("the Chinese page does not compare its numbers with the English one")
         if limits_block_zh(doc) not in zh:
             out.append("the Chinese page does not collect what it cannot say")
         if aspect_note_zh(doc) not in zh:
@@ -1562,6 +1566,43 @@ def limits_block_zh(doc):
                len(single), len(tally), "、".join(single) or "无",
                len(cut), len(headed), "、".join(sorted(str(r.get("id")) for r in headed)) or "无",
                _l, _p, _r, _w, _t, _dzh))
+
+
+def limits_numbers(text):
+    """Every number a limits paragraph prints, in the order it prints them."""
+    return re.findall(r"\d+", text)
+
+
+def limits_agree(doc):
+    """The English and Chinese limits blocks must print the same numbers.
+
+    Both blocks are built from the same variables, but they are two hand-written sentences, and the
+    failure this project keeps finding is not a wrong number - it is one language edited and the
+    other left behind. Comparing the digits catches that without translating anything.
+    """
+    en = limits_numbers(limits_block(doc))
+    zh = limits_numbers(limits_block_zh(doc))
+    if en == zh:
+        return en, zh, []
+    return en, zh, sorted(set(en) ^ set(zh)) or ["same values, different order"]
+
+
+def limits_agree_note(doc):
+    en, zh, diff = limits_agree(doc)
+    if not diff:
+        return ("The two languages print the same %d numbers in that paragraph, in the same order; they "
+                "are compared digit for digit, not read as translations of each other." % len(en))
+    return ("The two languages disagree in that paragraph: %s. English prints %s, Chinese prints %s."
+            % (", ".join(diff), " ".join(en), " ".join(zh)))
+
+
+def limits_agree_note_zh(doc):
+    en, zh, diff = limits_agree(doc)
+    if not diff:
+        return ("那一段中英两边印的是同样 %d 个数，顺序也一样；比的是数字本身，不是把两句话当彼此的译文来读。"
+                % len(en))
+    return ("那一段中英两边对不上：%s。英文印的是 %s，中文印的是 %s。"
+            % ("、".join(diff), " ".join(en), " ".join(zh)))
 
 
 def aspect_rows(doc):
@@ -2562,6 +2603,7 @@ def zh_block(doc=None):
     out.append(block_note_zh(doc))
     out.append("")
     out.append(limits_block_zh(doc))
+    out.append(limits_agree_note_zh(doc))
     out.append("")
     out.append(aspect_note_zh(doc))
     out.append("")
@@ -2703,6 +2745,7 @@ def render(doc=None):
     out.append(block_note(doc))
     out.append("")
     out.append(limits_block(doc))
+    out.append(limits_agree_note(doc))
     out.append("")
     out.append(aspect_note(doc))
     out.append("")
@@ -3216,6 +3259,10 @@ def selftest():
         limits_index(_d)[0].startswith("1 rows sit on a page with fewer than three markup blocks")
         and "2 of 2 gap kinds rest on a single row: k1, k2" in limits_index(_d)[1]
         and "1 of them by a heading: b" in limits_index(_d)[2])
+    c["a_number_dropped_from_one_language_is_caught"] = (
+        limits_agree(_d)[2] == []
+        and limits_numbers("4 rows and 5 kinds") == ["4", "5"]
+        and limits_numbers("4 rows") != limits_numbers("4 rows and 5 kinds"))
     c["the_index_does_not_stop_at_the_first_three"] = (
         len(limits_index(_d)) >= 5 and "the largest cut being" in limits_index(_d)[3])
     c["a_kind_on_one_row_is_named_as_thin"] = (
