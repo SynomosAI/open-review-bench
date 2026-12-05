@@ -24,15 +24,15 @@ Rule that governs all three: **state what the thing does, what it refuses to do,
 >
 > There is no model involved and no key: it is a table match, so you can rerun it yourself with `python probe.py --text "<your sentence>" --out out/x` (writes `out/x/reply.md`; without `--out` it only prints the state). It does not grade work, does not create records, and cannot close anything.
 >
-> What I am not claiming: that this is better than anything else, that it is certified, or that any organisation endorses it. Two of nineteen gap cards are covered, nine are only analogous, eight are out of scope - that is on the page.
+> What I am not claiming: that this is better than anything else, that it is certified, or that any organisation endorses it. Two cards are covered, eleven are only analogous, eight are out of scope - that is on the page.
 >
 > If you have five minutes, the useful test is a sentence you think it *should* catch and probably will not. https://github.com/SynomosAI/open-review-bench/blob/main/TRY.md
 
 ## C. Short post (social, 120 words)
 
-> A bench, not a body. Say one sentence about an assurance case in an issue; a deterministic matcher replies with which of 19 admitted gaps you landed on, or tells you a person has to look. No model, no key, rerun it yourself.
+> A bench, not a body. Say one sentence about an assurance case in an issue; a deterministic matcher replies with which of the gaps we admit you landed on, or tells you a person has to look. No model, no key, rerun it yourself.
 >
-> It refuses to approve, to record, or to close. 2 cards covered, 9 analogous, 8 out of scope - published, because a number nobody can check is marketing.
+> It refuses to approve, to record, or to close. 2 cards covered, 11 analogous, 8 out of scope - published, because a number nobody can check is marketing.
 >
 > Try one sentence: [link]
 
