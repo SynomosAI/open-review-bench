@@ -692,6 +692,8 @@ def problems(doc=None):
             out.append("the page does not say which tag closed the block a quotation crosses")
         if stitch_note(doc) not in page_text:
             out.append("the page does not say whether the quoted sentence crosses a block boundary")
+        if label_evidence_note(doc) not in page_text:
+            out.append("the page does not compare its labels with any measured number")
         if label_note(doc) not in page_text:
             out.append("the page does not count its own labels")
         if map_coverage_note(doc) not in page_text:
@@ -758,6 +760,8 @@ def problems(doc=None):
             out.append("the Chinese page does not say which tag closed the block a quotation crosses")
         if stitch_note_zh(doc) not in zh:
             out.append("the Chinese page does not say whether a quoted sentence crosses a block")
+        if label_evidence_note_zh(doc) not in zh:
+            out.append("the Chinese page does not compare its labels with any measured number")
         if label_note_zh(doc) not in zh:
             out.append("the Chinese page does not count its own labels")
         if map_coverage_note_zh(doc) not in zh:
@@ -1807,6 +1811,61 @@ def label_note_zh(doc):
             "不该由页面替人下。")
 
 
+def label_evidence(doc):
+    """Per label: how many rows, how many carry a mapping, and the span of one measured distance.
+
+    The distance is `gap_word_count` - how many words of the page sit between the quotation and the
+    sentence that names the gap. If the labels were a function of evidence, that number would move
+    with them. Measuring the span is how a reader can tell whether it does.
+    """
+    out = {}
+    for r in doc["rows"]:
+        lab = str(r.get("label") or "").strip() or "(none)"
+        g = r.get("gap_word_count")
+        e = out.setdefault(lab, {"rows": 0, "maps": 0, "gap": []})
+        e["rows"] += 1
+        if r.get("maps"):
+            e["maps"] += 1
+        if isinstance(g, int):
+            e["gap"].append(g)
+    return out
+
+
+def _span(v):
+    return "%d-%d" % (min(v), max(v)) if v else "none"
+
+
+def label_evidence_note(doc):
+    ev = label_evidence(doc)
+    if not ev:
+        return "No row carries a label, so nothing is compared here."
+    parts = ["%s %d rows (map %d, words between the quotation and the gap sentence %s)"
+             % (k, v["rows"], v["maps"], _span(v["gap"])) for k, v in sorted(ev.items())]
+    spans = [v["gap"] for v in ev.values() if v["gap"]]
+    overlap = bool(spans) and max(min(x) for x in spans) < min(max(x) for x in spans) and len(spans) > 1
+    out = "; ".join(parts) + "."
+    if overlap:
+        out += (" The spans overlap, so the label is not a function of that distance: a row a few words "
+                "from its gap sentence and a row hundreds of words from one can carry the same word, and "
+                "no reader can infer one from the other.")
+    return out
+
+
+def label_evidence_note_zh(doc):
+    ev = label_evidence(doc)
+    if not ev:
+        return "没有一行带标签，这里不比。"
+    parts = ["%s %d 行（带映射 %d，引文与缺口句之间隔 %s 字）"
+             % (k, v["rows"], v["maps"], _span(v["gap"])) for k, v in sorted(ev.items())]
+    spans = [v["gap"] for v in ev.values() if v["gap"]]
+    overlap = bool(spans) and max(min(x) for x in spans) < min(max(x) for x in spans) and len(spans) > 1
+    out = "；".join(parts) + "。"
+    if overlap:
+        out += ("各标签的区间互相重叠，说明标签不是这个距离的函数：离缺口句只有几个字的行，和隔了几百字的行，"
+                "可以挂同一个词；读者无法从一个推出另一个。")
+    return out
+
+
 def aspect_rows(doc):
     tally = {}
     for r in doc["rows"]:
@@ -2810,6 +2869,7 @@ def zh_block(doc=None):
     out.append(backing_note_zh(doc))
     out.append(map_coverage_note_zh(doc))
     out.append(label_note_zh(doc))
+    out.append(label_evidence_note_zh(doc))
     out.append("")
     out.append(aspect_note_zh(doc))
     out.append("")
@@ -2956,6 +3016,7 @@ def render(doc=None):
     out.append(backing_note(doc))
     out.append(map_coverage_note(doc))
     out.append(label_note(doc))
+    out.append(label_evidence_note(doc))
     out.append("")
     out.append(aspect_note(doc))
     out.append("")
@@ -3477,6 +3538,15 @@ def selftest():
     _m = {"rows": [{"id": "a", "maps": {"x": "Partial", "y": "Conceptual"}}, {"id": "b"}]}
     _l = {"rows": [{"id": "a", "label": "Partial"}, {"id": "b", "label": "Partial"},
                    {"id": "c", "label": "Unsupported"}, {"id": "d"}]}
+    _le = {"rows": [{"id": "a", "label": "Partial", "gap_word_count": 5},
+                    {"id": "a2", "label": "Partial", "gap_word_count": 50},
+                    {"id": "b", "label": "Unsupported", "gap_word_count": 300, "maps": {"x": "Partial"}},
+                    {"id": "c", "label": "Unsupported", "gap_word_count": 10}]}
+    c["overlapping_spans_are_called_overlapping"] = (
+        "Partial 2 rows (map 0, words between the quotation and the gap sentence 5-50)" in label_evidence_note(_le)
+        and "Unsupported 2 rows (map 1, words between the quotation and the gap sentence 10-300)"
+        in label_evidence_note(_le)
+        and "The spans overlap" in label_evidence_note(_le))
     c["a_row_with_no_label_is_named_as_unlabelled"] = (
         "Partial 2, Unsupported 1" in label_note(_l)
         and "1 row carries no label" in label_note(_l)
