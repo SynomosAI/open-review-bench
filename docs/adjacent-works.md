@@ -66,6 +66,18 @@ something to hide: a specification behind robots.txt may simply be a business de
 that a comparison written from that page cannot quote it, and any table claiming to compare against Allowly
 would be quoting a summary. Ours quotes what it could reach, and says which row it could not.
 
+## One run against their words, 2026-12-06
+
+Reaching a page and judging a sentence from it are different acts, and the second one happened for the
+first time on 2026-12-06. Four sentences from the works above (§7.1's limit, the npm README's binding
+claim, a third-party summary, and Concord's scope line) were passed to `probe.py`. Result: one correct,
+one correct after the matcher was taught to read "does not prove", one wrong card, two missed.
+
+That record is on its own page, including the wrong card and why it is not patched yet:
+[`docs/first-neighbour-run.md`](first-neighbour-run.md). It is here because it changes how the table above
+should be read: the case set on the front page is our own words, and against somebody else's words the
+matcher is not at 7/7. Anyone comparing us to these works should start from that page, not from this one.
+
 ## What would move a line from this page into the table
 
 One reading with a date, a byte fingerprint, a quotation that survives a re-read, and one sentence

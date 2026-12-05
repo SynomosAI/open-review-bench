@@ -130,6 +130,10 @@ CONCEPT_PATTERNS = [
     # the signature covers the decision and the timestamp, not the act, the moment, or the authority.
     # The lookahead keeps the pattern off a sentence that does name what was verified.
     ("scope_present", r"\b(signed and verified|verified and signed|signature verified|fully verified)\b(?!.*\b(scope|against|what was verified|which bytes)\b)", 2),
+    # A document that names its own limit is making a scope statement, and a scope statement is what
+    # GAP-07 exists for. Without this pattern such a sentence fell to HUMAN, which was the wrong answer:
+    # the writer had already told us what the evidence does not cover.
+    ("scope_present", r"\b(does not|doesn't|do not|cannot|can ?not)\b[^.]{0,90}\b(independently )?prove\b", 2),
 ]
 
 
