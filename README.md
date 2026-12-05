@@ -95,7 +95,7 @@ Run these from the repository root, after git clone.
 ``bash
 python -m pip install -r requirements.txt   # once; only human_sign.py needs it
 python seat_voice.py --selftest                 # 7 checks: AI witness not counted, drift named, forbidden words refused
-python gap-cards/gap_cards.py --selftest        # 19 gap cards, 9 checks
+python gap-cards/gap_cards.py --selftest        # 21 gap cards, 9 checks
 python human_sign.py selftest                   # 4 checks: seats cannot sign, tamper refused
 python seat_voice.py --ambassadors ambassadors.json --records records/all.jsonl \
        --core-lock remote-pins.json --base-dir _remote --out out_nine
@@ -108,7 +108,7 @@ python dossier/approval_dossier.py --records records/all.jsonl --subject '骨架
 - **Ledger: 6 records, sealed in a `prev + digest` chain.**
 - **External time anchor: three files** (two dossiers plus the ledger) submitted to OpenTimestamps calendars. They are **pending**, i.e. waiting for Bitcoin confirmation — not "anchored".
 - **Independent witnesses: 0.** No machine can fill this slot.
-- **Coverage: of the 19 UC30 fields, 2 covered / 9 analogous / 8 undecidable.** Every undecidable one says so; see `gap-cards/gap_cards.md`.
+- **Coverage: of the 19 UC30 fields, 2 covered / 9 analogous / 8 undecidable; two further cards (`independent_replay`, `receipt_size_binding`) were added on 2026-12-05 for replay claims and are analogous, so the file holds 21.** Every undecidable one says so; see `gap-cards/gap_cards.md`.
 
 ### Limits
 
@@ -174,7 +174,7 @@ python human_sign.py selftest                   # 4 项自检：席位不能签�
 - 台账：6 条记录已封 `prev + digest` 链；
 - 外部时间锚：三份文件（两卷 + 台账）已提交 OpenTimestamps 日历，**仍在等比特币确认，状态是 pending，不是"已锚定"**；
 - 第三方见证：**0 位**。这条机器永远补不上；
-- 覆盖：UC30 十九字段中 **覆盖 2 / 同构 9 / 判不了 8**（详见缺口卡，判不了的一律写明"我们判不了"）。
+- 覆盖：UC30 十九字段中 **覆盖 2 / 同构 9 / 判不了 8**；另于 2026-12-05 为复跑类说法补两张（`independent_replay`、`receipt_size_binding`，均同构），卡共 21 张（详见缺口卡，判不了的一律写明"我们判不了"）。
 
 ### 边界
 
