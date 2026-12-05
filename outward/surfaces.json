@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 72,
+  "count": 73,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -11,6 +11,7 @@
    "ENVIRONMENTS.md",
    "FORMATS.md",
    "FORMATS.zh-CN.md",
+   "INTEGRATED-RUN.md",
    "OUTREACH.md",
    "PANORAMA.md",
    "PANORAMA.zh-CN.md",
@@ -78,9 +79,9 @@
   ]
  },
  "urls": {
-  "count": 75,
+  "count": 76,
   "by_domain": {
-   "github.com": 25,
+   "github.com": 26,
    "github-com.translate.goog": 13,
    "www.legislation.gov.uk": 5,
    "raw.githubusercontent.com": 4,
@@ -263,6 +264,9 @@
     "FORMATS.md",
     "STATUS.md",
     "STATUS.zh-CN.md"
+   ],
+   "https://github.com/SynomosAI/open-review-bench/issues/new/choose": [
+    "INTEGRATED-RUN.md"
    ],
    "https://github.com/SynomosAI/open-review-bench/issues/new?template=review-request.yml": [
     "CONTRIBUTING.md",
