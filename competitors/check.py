@@ -213,6 +213,40 @@ BLOCK_CLOSE = re.compile(r"(?i)</(p|div|li|ul|ol|h[1-6]|tr|td|th|section|article
                          r"blockquote|pre|dd|dt|figure|figcaption|table|main|nav)\s*>|<br\s*/?>")
 
 
+MARK = "\u0002"
+
+
+def block_read(raw):
+    """The block reading, with the name of the tag that closed each block kept alongside it.
+
+    Which tag a page uses is the page's own statement about what the boundary was: a closed <p> is a
+    paragraph, a closed <li> a list item, a <br> just a line. That is not a section heading either, but
+    it is more than a position, and a quote cut at a boundary reads differently depending on which.
+    """
+    body = re.sub(r"(?is)<(script|style).*?</\1>", " ", raw)
+    marks = []
+
+    def close(m):
+        marks.append((m.group(1) or "br").lower())
+        return "\n\n%s%d%s" % (MARK, len(marks) - 1, MARK)
+
+    body = BLOCK_CLOSE.sub(close, body)
+    body = re.sub(r"(?s)<[^>]+>", " ", body)
+    body = html.unescape(body)
+    blocks, kinds, pending = [], [None], None
+    for line in body.split("\n"):
+        line = re.sub(r"[ \t\u00a0]+", " ", line)
+        for num in re.findall(MARK + r"(\d+)" + MARK, line):
+            pending = marks[int(num)]
+        line = re.sub(MARK + r"\d+" + MARK, "", line).strip()
+        if line:
+            if blocks:
+                kinds.append(pending)
+            blocks.append(line)
+            pending = None
+    return "\n\n".join(blocks), kinds
+
+
 def block_text(raw):
     """The same page, read again with its block boundaries kept.
 
@@ -222,13 +256,7 @@ def block_text(raw):
     one blank line where the page closed a block, and it is the only reading on which "how many
     blocks does this window span" can have a non-zero answer.
     """
-    body = re.sub(r"(?is)<(script|style).*?</\1>", " ", raw)
-    body = BLOCK_CLOSE.sub("\n\n", body)
-    body = re.sub(r"(?s)<[^>]+>", " ", body)
-    body = html.unescape(body)
-    lines = [re.sub(r"[ \t\u00a0]+", " ", line).strip() for line in body.split("\n")]
-    blocks = [line for line in lines if line]
-    return "\n\n".join(blocks)
+    return block_read(raw)[0]
 
 
 def load_rows():
@@ -648,6 +676,8 @@ def problems(doc=None):
             out.append("the abbreviation table on the page disagrees with the quotations it "
                        "(first missing: %s), so a name inside our quotation is not the one we "
                        "listed" % missing[0][:80])
+        if kind_note(doc) not in page_text:
+            out.append("the page does not say which tag closed the block a quotation crosses")
         if stitch_note(doc) not in page_text:
             out.append("the page does not say whether the quoted sentence crosses a block boundary")
         if partial_note(doc) not in page_text:
@@ -688,6 +718,8 @@ def problems(doc=None):
         if missing:
             out.append("the Chinese abbreviation table disagrees with the quotations it lists (first "
                        "missing: %s)" % missing[0][:80])
+        if kind_note_zh(doc) not in zh:
+            out.append("the Chinese page does not say which tag closed the block a quotation crosses")
         if stitch_note_zh(doc) not in zh:
             out.append("the Chinese page does not say whether a quoted sentence crosses a block")
         if partial_note_zh(doc) not in zh:
@@ -915,7 +947,7 @@ def read_page(r, body, raw, route="raw"):
         # "300 characters either side" is only true when the page has 300 characters there. At the
         # top of a page it does not, and a row that silently records 240 is a row whose window is not
         # the one the rest of the table states.
-        bt = block_text(raw)
+        bt, kinds = block_read(raw)
         bat, bend, _ = find_run(bt, q)
         r["block_quote_found"] = bat >= 0
         r["context_paragraph_breaks"] = (
@@ -925,6 +957,7 @@ def read_page(r, body, raw, route="raw"):
         # words are still theirs, but the sentence as one sentence is our join, and the row has to say
         # so rather than let the table imply the page wrote it whole.
         r["quote_block_breaks"] = paragraph_breaks(bt[bat:bend]) if bat >= 0 else None
+        r["quote_block_kinds"] = sorted(block_kinds(bt, kinds, bat, bend)) if bat >= 0 else None
         r["context_partial_blocks"] = (
             window_edges(bt, max(0, bat - CONTEXT_CHARS),
                          min(len(bt), bend + CONTEXT_CHARS)) if bat >= 0 else None)
@@ -942,6 +975,7 @@ def read_page(r, body, raw, route="raw"):
         r["block_quote_found"] = False
         r["context_partial_blocks"] = None
         r["quote_block_breaks"] = None
+        r["quote_block_kinds"] = None
     words = ASPECTS.get(str(r.get("unsupported_aspect") or ""), ())
     r["gap_word_count"] = sum(len(re.findall(w, body, re.I)) for w in words)
     r["gap_quotable_count"] = count_quotable(body, words)
@@ -1153,6 +1187,60 @@ def window_edges(bt, wstart, wend):
     into_right = (right - wend) if right >= 0 else 0
     return {"left_chars": max(0, into_left), "right_chars": max(0, into_right),
             "left_whole": into_left <= 0, "right_whole": right < 0}
+
+
+def block_kinds(bt, kinds, start, end):
+    """The tags whose boundary falls between start and end, read off the block reading."""
+    out, at = [], bt.find("\n\n", start)
+    while 0 <= at < end:
+        if at + 2 <= len(bt):
+            out.append(kinds[bt.count("\n\n", 0, at) + 1] or "unknown")
+        at = bt.find("\n\n", at + 1)
+    return out
+
+
+def kind_note(doc):
+    rows = doc["rows"]
+    cut = [r for r in rows if isinstance(r.get("quote_block_kinds"), list) and r["quote_block_kinds"]]
+    tally, heading = {}, []
+    for r in cut:
+        ks = set(r["quote_block_kinds"])
+        for k in ks:
+            tally[k] = tally.get(k, 0) + 1
+        if any(k in ("h1", "h2", "h3", "h4", "h5", "h6") for k in ks):
+            heading.append(r)
+    def rank(k):
+        return (0 if re.fullmatch(r"h[1-6]", k) else 1, -tally[k], k)
+    parts = ", ".join("%s in %d" % (k, tally[k]) for k in sorted(tally, key=rank))
+    return ("Of the %d rows whose quotation crosses a block boundary, what closed the block is on "
+            "record: %s (a row counts once per kind it crosses). A closed p is a paragraph, a closed li "
+            "a list item, a br only a line, and unknown means the page's text carried the break with no "
+            "closing tag in front of it. %d of those rows cross a boundary where the page closed a "
+            "heading, and there the words on either side are not one passage of prose at all%s."
+            % (len(cut), parts or "nothing", len(heading),
+               (": " + ", ".join(sorted(str(r.get("id")) for r in heading))) if heading else ""))
+
+
+def kind_note_zh(doc):
+    rows = doc["rows"]
+    cut = [r for r in rows if isinstance(r.get("quote_block_kinds"), list) and r["quote_block_kinds"]]
+    tally, heading = {}, []
+    for r in cut:
+        ks = set(r["quote_block_kinds"])
+        for k in ks:
+            tally[k] = tally.get(k, 0) + 1
+        if any(k in ("h1", "h2", "h3", "h4", "h5", "h6") for k in ks):
+            heading.append(r)
+    names = {"p": "段落 p", "li": "列表项 li", "br": "换行 br", "div": "区块 div", "td": "单元格 td",
+             "tr": "表格行 tr", "dd": "定义 dd", "dt": "术语 dt", "unknown": "未标标签"}
+    def rank(k):
+        return (0 if re.fullmatch(r"h[1-6]", k) else 1, -tally[k], k)
+    parts = "，".join("%s 在 %d 行" % (names.get(k, k), tally[k]) for k in sorted(tally, key=rank))
+    return ("引文跨了块边界的 %d 行里，收掉那一块的是哪个标签也记下了：%s（一行跨几种就各计一次）。"
+            "收掉的 p 是段落，li 是列表项，br 只是换行，未标标签是指页面正文自己带着这个断点、前面没有闭合标签。"
+            "其中 %d 行跨过的边界是页面收掉一个标题的地方，那样的两边根本不是同一段行文%s。"
+            % (len(cut), parts or "无", len(heading),
+               ("（" + "、".join(sorted(str(r.get("id")) for r in heading)) + "）") if heading else ""))
 
 
 def stitch_note(doc):
@@ -2081,6 +2169,8 @@ def zh_block(doc=None):
     out.append("")
     out.append(stitch_note_zh(doc))
     out.append("")
+    out.append(kind_note_zh(doc))
+    out.append("")
     out.append(not_mentioning_line_zh(doc))
     out.append("")
     out.extend(not_mentioning_block_zh(doc))
@@ -2205,6 +2295,8 @@ def render(doc=None):
     out.append(partial_note(doc))
     out.append("")
     out.append(stitch_note(doc))
+    out.append("")
+    out.append(kind_note(doc))
     out.append("")
     out.append(not_mentioning_line(doc))
     out.append("")
@@ -2680,6 +2772,14 @@ def selftest():
                                       ZH_DEPARTURE + "\u2014a\uff1a\u201cIt is anchored every hour.\u201d"))
     c["a_page_naming_a_different_sentence_is_caught"] = bool(pages_name_the_same_sentences(
         en_line, ZH_DEPARTURE + "\u2014a\uff1a\u201cIt is anchored once a day.\u201d"))
+    _t, _k = block_read("<ul><li>one</li><li>two</li></ul>")
+    c["a_heading_boundary_is_counted_as_one"] = (
+        "1 of those rows cross a boundary where the page closed a heading"
+        in kind_note({"rows": [{"quote_block_kinds": ["h2"]}]}))
+    c["the_block_reading_names_the_tag_that_closed_the_block"] = _t == "one\n\ntwo" and _k[1] == "li"
+    c["a_br_is_named_as_a_br"] = block_read("<p>one<br>two</p>")[1][1] == "br"
+    c["the_tags_inside_a_quote_are_read_off_the_text"] = block_kinds(
+        "a\n\nb\n\nc", [None, "p", "li"], 0, len("a\n\nb\n\nc")) == ["p", "li"]
     c["a_quote_inside_one_block_crosses_nothing"] = paragraph_breaks("alpha beta gamma") == 0
     c["a_quote_cut_by_a_block_boundary_is_counted"] = paragraph_breaks("alpha\n\nbeta") == 1
     _bt = "alpha beta\n\ngamma delta\n\nepsilon zeta"
