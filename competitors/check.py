@@ -1483,6 +1483,43 @@ def limits_index(doc):
         "%d quotations are cut by a page boundary at all, %d of them by a heading: %s"
         % (len(cut), len(headed), ", ".join(sorted(str(r.get("id")) for r in headed)) or "none"),
     ]
+    bits.extend(limits_further(doc))
+    return bits
+
+
+def limits_further(doc):
+    """The three caveats that were only ever printed inside their own paragraph.
+
+    Round 100 collected three of them here and stopped. A reader who is told the list is "in one
+    place" and then finds three more caveats further down has been told something untrue by
+    omission, so the rest come in on the same terms: computed here, not retyped.
+    """
+    rows = doc["rows"]
+    part = [r for r in rows if isinstance(r.get("context_partial_blocks"), dict)]
+    left = [r for r in part if r["context_partial_blocks"]["left_chars"] > 0]
+    right = [r for r in part if r["context_partial_blocks"]["right_chars"] > 0]
+    worst = max([max(r["context_partial_blocks"]["left_chars"],
+                     r["context_partial_blocks"]["right_chars"]) for r in part] or [0])
+    trunc = [r for r in rows if isinstance(r.get("context_truncated"), dict)
+             and (r["context_truncated"].get("short_left") or r["context_truncated"].get("short_right"))]
+    bits = ["%d of %d rows begin part-way through a block and %d end part-way through one, the largest "
+            "cut being %d characters, so the words before the cut are outside the record"
+            % (len(left), len(part), len(right), worst),
+            "%d row%s had less context than the window asks for, and sa%s so on %s own line"
+            % (len(trunc), "" if len(trunc) == 1 else "s",
+               "ys" if len(trunc) == 1 else "y", "its" if len(trunc) == 1 else "their")]
+    try:
+        depth, drows, once = depth_rows(doc, open(HISTORY, encoding="utf-8").read())
+    except Exception:
+        depth, drows, once = {}, [], []
+    if drows:
+        vals = [depth[r["id"]] for r in drows]
+        if min(vals) == max(vals):
+            bits.append("every row carries the same %d readings, so this number separates none of them"
+                        % vals[0])
+        else:
+            bits.append("readings per row run from %d to %d, with %d row(s) read once"
+                        % (min(vals), max(vals), len(once)))
     return bits
 
 
@@ -1498,11 +1535,33 @@ def limits_block_zh(doc):
     single = sorted(a for a, ids in tally.items() if len(ids) == 1)
     headed = [r for r in rows if r.get("quote_heading_between")]
     cut = [r for r in rows if r.get("quote_parts")]
+    part = [r for r in rows if isinstance(r.get("context_partial_blocks"), dict)]
+    _p = len(part)
+    _l = len([r for r in part if r["context_partial_blocks"]["left_chars"] > 0])
+    _r = len([r for r in part if r["context_partial_blocks"]["right_chars"] > 0])
+    _w = max([max(r["context_partial_blocks"]["left_chars"],
+                  r["context_partial_blocks"]["right_chars"]) for r in part] or [0])
+    _t = len([r for r in rows if isinstance(r.get("context_truncated"), dict)
+              and (r["context_truncated"].get("short_left") or r["context_truncated"].get("short_right"))])
+    try:
+        _dep, _drows, _once = depth_rows(doc, open(HISTORY, encoding="utf-8").read())
+        _vals = [_dep[r["id"]] for r in _drows]
+        if _drows and min(_vals) == max(_vals):
+            _dzh = "每行都是 %d 次读数，这个数分不开任何两行" % _vals[0]
+        elif _drows:
+            _dzh = "每行读数从 %d 到 %d 次，%d 行只读过一次" % (min(_vals), max(_vals), len(_once))
+        else:
+            _dzh = "没有读数记录"
+    except Exception:
+        _dzh = "没有读数记录"
     return ("这张表说不出什么，集中写在一处：%d 行的页面整篇不到三个标记块，块数在那些行上没有意义（%s）；"
             "%d / %d 种缺口只靠一行（%s）；一共只有 %d 句引文被页面边界切开，其中 %d 句被标题切开（%s）。"
+            "另有三条：%d / %d 行从半段读起、%d 行结束在半段，切得最多的一处 %d 字；%d 行拿到的上下文"
+            "不足一个窗口，已在各自那行写明；%s。"
             % (len(thin), "、".join(sorted(str(r.get("id")) for r in thin)) or "无",
                len(single), len(tally), "、".join(single) or "无",
-               len(cut), len(headed), "、".join(sorted(str(r.get("id")) for r in headed)) or "无"))
+               len(cut), len(headed), "、".join(sorted(str(r.get("id")) for r in headed)) or "无",
+               _l, _p, _r, _w, _t, _dzh))
 
 
 def aspect_rows(doc):
@@ -3157,6 +3216,8 @@ def selftest():
         limits_index(_d)[0].startswith("1 rows sit on a page with fewer than three markup blocks")
         and "2 of 2 gap kinds rest on a single row: k1, k2" in limits_index(_d)[1]
         and "1 of them by a heading: b" in limits_index(_d)[2])
+    c["the_index_does_not_stop_at_the_first_three"] = (
+        len(limits_index(_d)) >= 5 and "the largest cut being" in limits_index(_d)[3])
     c["a_kind_on_one_row_is_named_as_thin"] = (
         "1 of 2 kinds rest on a single row" in aspect_note({"rows": [
             {"id": "a", "unsupported_aspect": "k1"}, {"id": "b", "unsupported_aspect": "k2"},
