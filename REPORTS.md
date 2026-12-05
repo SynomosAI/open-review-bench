@@ -91,3 +91,18 @@ Every verdict records its environment; a result without its environment is not a
 ## Trends
 
 Outside records are growing week over week, and verdicts are closing faster as negative controls arrive with the claim. The chart above is regenerated from the records, not typed by hand; counts that drift are corrected visibly, never silently.
+
+
+## Verdicts at a glance
+
+| Record | Verdict | Evidence |
+|---|---|---|
+| #26 Creduent rotation | PASS within scope | signature verified independently |
+| #26 Creduent delegation | PASS within scope | narrowing chain + widening control rejected |
+| #25 rats v7.6.3 | PASS | five Pythons, archive digest |
+| #24 AER-1 sample | recompute matched | first outside record |
+| #23 DSTE rollback | HUMAN | scope named, reproduction pending |
+
+## Failure taxonomy
+
+Failures are classified, never hidden: signature mismatch, widening hop, truncation, reordering, missing evidence, environment artifact. Each class links to the record that showed it. Filter records by the issue labels on this repo.
