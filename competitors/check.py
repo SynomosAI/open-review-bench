@@ -648,6 +648,8 @@ def problems(doc=None):
             out.append("the abbreviation table on the page disagrees with the quotations it "
                        "(first missing: %s), so a name inside our quotation is not the one we "
                        "listed" % missing[0][:80])
+        if stitch_note(doc) not in page_text:
+            out.append("the page does not say whether the quoted sentence crosses a block boundary")
         if partial_note(doc) not in page_text:
             out.append("the page does not say whether its windows begin inside a block")
         if block_note(doc) not in page_text:
@@ -686,6 +688,8 @@ def problems(doc=None):
         if missing:
             out.append("the Chinese abbreviation table disagrees with the quotations it lists (first "
                        "missing: %s)" % missing[0][:80])
+        if stitch_note_zh(doc) not in zh:
+            out.append("the Chinese page does not say whether a quoted sentence crosses a block")
         if partial_note_zh(doc) not in zh:
             out.append("the Chinese page does not say whether its windows begin inside a block")
         if block_note_zh(doc) not in zh:
@@ -917,6 +921,10 @@ def read_page(r, body, raw, route="raw"):
         r["context_paragraph_breaks"] = (
             paragraph_breaks(bt[max(0, bat - CONTEXT_CHARS):bend + CONTEXT_CHARS])
             if bat >= 0 else None)
+        # A sentence is quoted as one sentence. If the page's own block boundary falls inside it, the
+        # words are still theirs, but the sentence as one sentence is our join, and the row has to say
+        # so rather than let the table imply the page wrote it whole.
+        r["quote_block_breaks"] = paragraph_breaks(bt[bat:bend]) if bat >= 0 else None
         r["context_partial_blocks"] = (
             window_edges(bt, max(0, bat - CONTEXT_CHARS),
                          min(len(bt), bend + CONTEXT_CHARS)) if bat >= 0 else None)
@@ -933,6 +941,7 @@ def read_page(r, body, raw, route="raw"):
         r["context_paragraph_breaks"] = None
         r["block_quote_found"] = False
         r["context_partial_blocks"] = None
+        r["quote_block_breaks"] = None
     words = ASPECTS.get(str(r.get("unsupported_aspect") or ""), ())
     r["gap_word_count"] = sum(len(re.findall(w, body, re.I)) for w in words)
     r["gap_quotable_count"] = count_quotable(body, words)
@@ -1144,6 +1153,28 @@ def window_edges(bt, wstart, wend):
     into_right = (right - wend) if right >= 0 else 0
     return {"left_chars": max(0, into_left), "right_chars": max(0, into_right),
             "left_whole": into_left <= 0, "right_whole": right < 0}
+
+
+def stitch_note(doc):
+    rows = doc["rows"]
+    known = [r for r in rows if isinstance(r.get("quote_block_breaks"), int)]
+    stitched = [r for r in known if r["quote_block_breaks"] > 0]
+    worst = max([r["quote_block_breaks"] for r in known] or [0])
+    return ("A quotation is one sentence only if the page wrote it as one: %d of %d rows record how "
+            "many block boundaries fall inside the quoted sentence, %d of those have at least one, and "
+            "the most is %d. Where a boundary falls inside it the words are still the page's, but the "
+            "sentence as a single sentence is our join."
+            % (len(known), len(rows), len(stitched), worst))
+
+
+def stitch_note_zh(doc):
+    rows = doc["rows"]
+    known = [r for r in rows if isinstance(r.get("quote_block_breaks"), int)]
+    stitched = [r for r in known if r["quote_block_breaks"] > 0]
+    worst = max([r["quote_block_breaks"] for r in known] or [0])
+    return ("引文能算一句话，得是页面自己写成一句：%d / %d 行记下了引用的那句里跨了几个块边界，"
+            "其中 %d 行至少跨一个，最多跨 %d 个。跨了的地方，词还是页面自己的，但把它连成一句是我们接的。"
+            % (len(known), len(rows), len(stitched), worst))
 
 
 def partial_note(doc):
@@ -2048,6 +2079,8 @@ def zh_block(doc=None):
     out.append("")
     out.append(partial_note_zh(doc))
     out.append("")
+    out.append(stitch_note_zh(doc))
+    out.append("")
     out.append(not_mentioning_line_zh(doc))
     out.append("")
     out.extend(not_mentioning_block_zh(doc))
@@ -2170,6 +2203,8 @@ def render(doc=None):
     out.append(block_note(doc))
     out.append("")
     out.append(partial_note(doc))
+    out.append("")
+    out.append(stitch_note(doc))
     out.append("")
     out.append(not_mentioning_line(doc))
     out.append("")
@@ -2645,6 +2680,8 @@ def selftest():
                                       ZH_DEPARTURE + "\u2014a\uff1a\u201cIt is anchored every hour.\u201d"))
     c["a_page_naming_a_different_sentence_is_caught"] = bool(pages_name_the_same_sentences(
         en_line, ZH_DEPARTURE + "\u2014a\uff1a\u201cIt is anchored once a day.\u201d"))
+    c["a_quote_inside_one_block_crosses_nothing"] = paragraph_breaks("alpha beta gamma") == 0
+    c["a_quote_cut_by_a_block_boundary_is_counted"] = paragraph_breaks("alpha\n\nbeta") == 1
     _bt = "alpha beta\n\ngamma delta\n\nepsilon zeta"
     c["a_window_in_the_middle_of_a_block_reports_what_it_cut"] = window_edges(_bt, 6, 17)["left_chars"] == 6
     c["a_window_that_starts_a_block_cut_nothing"] = window_edges(_bt, 12, 20)["left_chars"] == 0
