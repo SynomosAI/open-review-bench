@@ -60,3 +60,15 @@ jobs:
 Security: the workflow is public and runs in your repository with your token. It needs no secrets and asks only for contents: read and issues: write. Pin a commit SHA instead of main if you want the code frozen.
 
 Records: a reused run writes its record in your repository. Nothing is sent here automatically. To put the record on the public wall, open a review-request issue here with the run link; the record then stands in both places.
+
+
+## Questions people ask
+
+- Is it safe to run? The workflow is public, runs in your repo with your token, needs no secrets, and asks only for contents: read and issues: write. Pin a commit SHA if you want the code frozen.
+- Does my code leave my repo? No. A reused run stays in your repo; nothing is sent here unless you file the run link on the wall yourself.
+- What does PASS mean? It means the evidence covers the claim as stated, within the named scope. It is not a certificate and not a promise about anything outside that scope.
+- What if it says HUMAN or INCONCLUSIVE? That means the evidence is not enough to decide. Missing evidence is not a pass; add the missing piece and run again.
+- What does it cost? The bench is free. A reused run uses your own GitHub Actions minutes.
+- Can I use it on a private repo? Yes. The record stays private with your repo until you choose to file a public link.
+- Who owns the record? You do. Filing it on the wall lists it publicly with your link; not filing keeps it yours alone.
+- What if the bench is wrong? Say so on the issue. A defect found in the bench counts as a result and is recorded on the wall.
