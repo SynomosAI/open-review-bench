@@ -2,6 +2,7 @@ name: integrated-run
 
 on:
   workflow_dispatch:
+  workflow_call:
   issues:
     types: [opened]
 
@@ -18,7 +19,8 @@ jobs:
           echo "repo=${{ github.repository }}"
           echo "sha=${{ github.sha }}"
           python3 --version
-      - uses: actions/checkout@v4
+      - name: Checkout bench
+        run: git clone --depth 1 https://github.com/SynomosAI/open-review-bench bench
       - name: Layer 1 instrument (AITB-Bench)
         run: |
           python3 -m venv .venv
@@ -32,28 +34,20 @@ jobs:
           echo "selftest_exit=$code"
           test "$code" = "1"
       - name: Layer 4 claim probe
-        run: python3 probe.py --selftest
+        run: cd bench && python3 probe.py --selftest
       - name: Record verdict lines
         if: github.event_name == 'issues'
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const body = [
-              'Integrated run record',
-              '',
-              '- Layer 0 provenance: PASS (sha ' + context.sha + ')',
-              '- Layer 1 instrument: PASS within scope (AITB demo green, selftest red as designed)',
-              '- Layer 2 cases: not run in this workflow yet',
-              '- Layer 3 silent failures: not run in this workflow yet',
-              '- Layer 4 claim: probe selftest passed; claim verdict follows review',
-              '- Layer 5 external rerun: not run',
-              '- Layer 6 release surface: not run',
-              '',
-              'Missing evidence is not a pass.'
-            ].join('\n');
-            await github.rest.issues.createComment({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.issue.number,
-              body
-            });
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue comment ${{ github.event.issue.number }} --repo ${{ github.repository }} --body "Integrated run record
+
+          - Layer 0 provenance: PASS (sha ${{ github.sha }})
+          - Layer 1 instrument: PASS within scope (AITB demo green, selftest red as designed)
+          - Layer 2 cases: not run in this workflow yet
+          - Layer 3 silent failures: not run in this workflow yet
+          - Layer 4 claim: probe selftest passed; claim verdict follows review
+          - Layer 5 external rerun: not run
+          - Layer 6 release surface: not run
+
+          Missing evidence is not a pass."
