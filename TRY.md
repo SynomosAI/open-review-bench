@@ -15,7 +15,7 @@ The comment is one of four shapes, and it says which:
 
 | You get | When | What it tells you |
 |---|---|---|
-| `GAP` | your sentence matches one of the 19 gaps we admit | the card, why we cannot decide, and who could close it |
+| `GAP` | your sentence matches one of the 21 gaps we admit | the card, why we cannot decide, and who could close it |
 | `SUBJECT` | your sentence names something we hold records for | one command that rebuilds that subject's whole history |
 | `HUMAN` | it matched nothing | the three things a person needs from you |
 | `EMPTY` | the body was blank | what to put there |
