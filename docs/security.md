@@ -8,7 +8,7 @@ Written 2026-12-01. Ten attacks are run in `security_check.py`; each one is a cl
 
 | Asset | Why it matters | Where it lives |
 |---|---|---|
-| the 19 gap cards | they are the whole claim: change one status and the bench lies | `gap-cards/gap_cards.json` |
+| the 21 gap cards | they are the whole claim: change one status and the bench lies | `gap-cards/gap_cards.json` |
 | the ledger | six rows of who did what; rewrite one and history is rewritten | `records/all.jsonl` |
 | the pinned theory texts | our fingerprints are only as good as the texts they point at | `remote-pins.json` + `_remote/` |
 | replies | a forged reply that says "covered" would be the cheapest possible lie | `probe.py` output |
