@@ -26,15 +26,32 @@ has not been tested by opening their product.
 
 ## Adjacent open layer
 
-| Work | Why it is close | Status here |
-|---|---|---|
-| ERDL and `erdl-vectors` | frozen cross-implementation vectors with two independent runners; the methodological bar for "two implementations agree byte-for-byte" | repository confirmed to exist (`OpenOBA/erdl-vectors`; an independently maintained 44-vector set also exists); no row, no reading date, no run by us |
-| AGT | adoption work with Merkle-backed logs | no verifiable public artefact located on 2026-12-05; no row |
-| Allowly | signed receipts | no verifiable public artefact located on 2026-12-05; no row |
-| Concord | governed journal | no verifiable public artefact located on 2026-12-05; no row |
+Re-checked on 2026-12-05/06. The earlier version of this table said three of these had "no verifiable
+public artefact located"; that was wrong, and the correction matters more than the table: at least four
+works in this layer have public, installable, fingerprinted artefacts. "The open layer has no competitors"
+is a sentence this repository must not print again.
+
+| Work | Why it is close | Artefact and fingerprint (read 2026-12-06) | What they have that we do not |
+|---|---|---|---|
+| Allowly — `@allowly/verifier`, `allowly-receipt-format` | signed decision receipts (allow / deny / confirm / escalate) with verifiers published to npm and PyPI, offline, Ed25519 + RFC 8785 canonicalization | npm `@allowly/verifier` latest 5.1.0, integrity `sha512-g1ySvrq…WwQaQg==`; PyPI `allowly-receipt-format` 5.1.0, sha256 `a8488f7c…31dfd16`, uploaded 2026-11-03 | a running policy engine in the execution path, a browser verifier, and MCP/n8n/Zapier integrations — they ship the decision, we only judge the claim. Their own spec §7.1 states the receipt does not prove when signing happened, that the action happened, or that authorization was informed; we would call that NOT EVALUABLE and name the missing field, they say it in prose |
+| Concord (Softsensor) — `concord-verify` | governed worktree per task, hash-chained journal, and a verifier whose stated purpose is to check a receipt "without trusting the coordinator that produced it" | npm `concord-verify` 0.1.0, shasum `5ce4a1d292bbc34b061dd3a6813678f676a330ec` | a control plane that gates and locks the work before it runs, and 1,400+ governed changes claimed in production; we have no execution gate and no fleet |
+| AGT — Microsoft Agent Governance Toolkit / AgentMesh | DID identity, Merkle-chained audit logs, `GovernanceVerifier`, published formal specs (identity, trust, hypervisor, SRE, MCP gateway, audit) | formal specs published in v3.6.0 (2026-05-12), release notes v3.7.0 (2026-05-18); npm `@ninelives/agent-governance-sdk` public preview | a vendor's backing, a hypervisor with privilege rings and quotas, and six formal specifications; we have one page of requirements and a matcher |
+| ERDL and `erdl-vectors` | frozen cross-implementation vectors with two independent runners; the methodological bar for "two implementations agree byte-for-byte" | repository confirmed to exist (`OpenOBA/erdl-vectors`; an independently maintained 44-vector set also exists) | two genuinely independent implementations. We have one, and we say so |
+
+Still no row in `COMPETITORS.md` for any of them, and the reason is unchanged: a row there requires that
+we have read the page in full, dated the reading, fingerprinted the bytes and named a gap. What is new is
+that the fingerprints and the gaps now exist for four of them. Reading their pages in full is the next
+step, and it is not a claim that we are better than they are.
+
+One check runs against this list rather than against our own text: a sentence such as "the receipt is
+signed and verified", with nothing named, is the shape Allowly's own §7.1 admits to. As of 2026-12-06 that
+sentence lands on `GAP-07` (scope present) instead of on a PASS — `probe.py --selftest` carries it as a
+positive case, and `probe.py --concept-rate` counts it. The pattern uses a lookahead so a sentence that
+does name what was verified, or names a scope, is not caught.
 
 ## What would move a line from this page into the table
 
 One reading with a date, a byte fingerprint, a quotation that survives a re-read, and one sentence
-naming what they have and we do not. Until then the honest count stays: 26 rows in the table, 7 names
-on this page, 0 comparisons.
+naming what they have and we do not. Four of the seven now have three of those four; the missing piece is
+the full read, not the link. Until then the honest count stays: 26 rows in the table, 7 names on this
+page, 0 comparisons.

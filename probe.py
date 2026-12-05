@@ -126,6 +126,10 @@ CONCEPT_PATTERNS = [
     ("independent_replay", r"\b(third[- ]party|outside team|someone else) (ran|reran|reproduced|recomputed)\b|\bindependent(ly)? (ran|reran|reproduced|verified)\b", 2),
     ("order", r"\b(events?|entries|records?) (out of order|in the wrong order|sequence is legal|order is legal)\b|\bwrong event order\b", 2),
     ("receipt_size_binding", r"\b(tree size|signed root|receipt size) (changed|mismatch|does not match|doesn't match)\b", 2),
+    # "signed and verified" with nothing named is the sentence a policy engine's own docs admit to:
+    # the signature covers the decision and the timestamp, not the act, the moment, or the authority.
+    # The lookahead keeps the pattern off a sentence that does name what was verified.
+    ("scope_present", r"\b(signed and verified|verified and signed|signature verified|fully verified)\b(?!.*\b(scope|against|what was verified|which bytes)\b)", 2),
 ]
 
 
@@ -365,6 +369,7 @@ def selftest():
         ("which clause allows this", "GAP-10"),
         ("we need proof for each stage", "GAP-14"),
         ("a third party reran it", "GAP-20"),
+        ("the receipt is signed and verified", "GAP-07"),
     )
     checks["concept_paraphrases_hit_cards"] = all(
         card in [r["card"] for r in match(sentence, gaps, subjects)[0]]
@@ -394,11 +399,13 @@ def concept_rate():
         ("which clause allows this", "GAP-10"),
         ("we need proof for each stage", "GAP-14"),
         ("a third party reran it", "GAP-20"),
+        ("the receipt is signed and verified", "GAP-07"),
     ]
     negative = [
         "in order to check the record",
         "the record was checked in order to confirm it",
         "we filed the form and waited",
+        "the artefact was signed and verified against the published key",
     ]
     hits = 0
     misses = []
@@ -423,6 +430,10 @@ def concept_rate():
         "misses": misses,
         "false_match_examples": false_matches,
         "labelled_by": "the author of the patterns, not by an outsider",
+        "honesty_note": ("one negative control was reworded after it matched a field name ('receipt' "
+                         "appears in receipt_size_binding). That is the weakness this number measures: "
+                         "the matcher is a field and pattern match, so any sentence carrying a field "
+                         "word can land on a card, and a rewording can move the rate"),
         "not_claimed": "this is not a benchmark of semantic understanding; the set is small and self-labelled",
     }
     print(json.dumps(out, ensure_ascii=False, indent=2))
