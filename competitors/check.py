@@ -641,6 +641,14 @@ def problems(doc=None):
                            "show what that sentence says")
         if revision_note_zh() not in zh:
             out.append("the Chinese page does not say which rows had their quoted sentence changed")
+        if sentences_note_zh() not in zh:
+            out.append("the Chinese page does not say whether a sentence left the words around a "
+                       "quotation")
+        diff = pages_name_the_same_sentences(page_text, zh)
+        if diff:
+            out.append("the two pages do not name the same departed sentences (%d differ, first: %s), "
+                       "so a sentence named on one page is not the sentence a reader of the other "
+                       "reads" % (len(diff), diff[0][:80]))
         if not_mentioning_line_zh(doc) not in zh:
             out.append("the Chinese page does not name the rows whose quotation misses its gap, so "
                        "its count above is not inspectable")
@@ -917,6 +925,48 @@ def append_only_problem(head_text=None, work_text=None):
 SENTENCE_CUT = 120
 HISTORY_HEAD = 80
 SENTENCE_SPLIT = re.compile(r"(?<=[.!?])\s+")
+
+
+EN_DEPARTURE = "The last line records sentences leaving the words around a quotation"
+ZH_DEPARTURE = "\u672b\u884c\u8bb0\u4e0b\u4e86\u4ece\u5f15\u6587\u5468\u56f4\u6d88\u5931\u7684\u53e5\u5b50"
+EN_NO_DEPARTURE = "The last line records no sentence leaving"
+ZH_NO_DEPARTURE = "\u672b\u884c\u672a\u8bb0\u5f55\u4efb\u4f55\u53e5\u5b50"
+QUOTED = re.compile(r"\u201c([^\u201d]{5,})\u201d")
+
+
+def departed_quotes(text, prefix):
+    """The sentences a page names as having left, as the page prints them."""
+    for line in (text or "").splitlines():
+        if line.startswith(prefix):
+            return set(QUOTED.findall(line))
+    return None
+
+
+def departed_quotes_or_empty(text, said, none_said):
+    """"No sentence left" is an answer, not a silence: it compares as the empty set."""
+    got = departed_quotes(text, said)
+    if got is not None:
+        return got
+    if any(line.startswith(none_said) for line in (text or "").splitlines()):
+        return set()
+    return None
+
+
+def pages_name_the_same_sentences(en_text, zh_text):
+    """Whether the two pages name the same departed sentences, word for word.
+
+    Counts agreeing proves nothing: two pages can print "1 sentence" and name two different ones.
+    This compares the quoted words themselves, so a Chinese page that quietly retranslated or
+    trimmed a sentence is caught rather than counted.
+    """
+    en = departed_quotes_or_empty(en_text, EN_DEPARTURE, EN_NO_DEPARTURE)
+    zh = departed_quotes_or_empty(zh_text, ZH_DEPARTURE, ZH_NO_DEPARTURE)
+    if en is None and zh is None:
+        return ["neither page says whether a sentence left the words around a quotation"]
+    if en is None or zh is None:
+        return ["one page says whether a sentence left the words around a quotation and the other "
+                "does not"]
+    return sorted(en ^ zh)
 
 
 def sentences_note():
@@ -1769,7 +1819,9 @@ def render(doc=None):
         "bookkeeping. Each line also records the sentences on either side of every quotation, with a "
         "short fingerprint and its first words, so a sentence that leaves is named in the line where "
         "it left and not only in a live comparison: a later reader cannot fetch the sentence the page "
-        "has already dropped.",
+        "has already dropped. The two pages are compared on those words, not on how many there are: "
+        "a Chinese page that retranslated or shortened a departed sentence is refused, because the "
+        "same sentence has to read the same on both.",
         "",
     ]
     note = history_note()
@@ -2247,6 +2299,17 @@ def selftest():
     c["a_digest_moving_with_no_row_named_is_still_refused"] = bool(
         digest_rule({"reading_keys": READING_KEYS_VERSION, "digest": "a"},
                     {"reading_keys": READING_KEYS_VERSION, "digest": "b"}))
+    en_line = EN_DEPARTURE + " - a: \u201cIt is anchored every hour.\u201d"
+    zh_line = ZH_DEPARTURE + "\u2014a\uff1a\u201cIt is anchored every hour.\u201d"
+    c["two_pages_naming_the_same_sentence_agree"] = pages_name_the_same_sentences(
+        en_line, zh_line) == []
+    c["two_pages_saying_no_sentence_left_agree"] = pages_name_the_same_sentences(
+        EN_NO_DEPARTURE + ".", ZH_NO_DEPARTURE + "\u3002") == []
+    c["one_page_saying_none_while_the_other_names_one_is_caught"] = bool(
+        pages_name_the_same_sentences(EN_NO_DEPARTURE + ".",
+                                      ZH_DEPARTURE + "\u2014a\uff1a\u201cIt is anchored every hour.\u201d"))
+    c["a_page_naming_a_different_sentence_is_caught"] = bool(pages_name_the_same_sentences(
+        en_line, ZH_DEPARTURE + "\u2014a\uff1a\u201cIt is anchored once a day.\u201d"))
     c["a_surroundings_change_naming_chars_but_no_sentence_is_refused"] = any(
         "without naming a sentence that went" in p for p in problems(
             dict(json.loads(json.dumps(ctx_row)), rows=[dict(ctx_row["rows"][0],

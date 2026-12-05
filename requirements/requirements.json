@@ -79,7 +79,7 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "08a592218df73547f5d1f38d31ae02a80c7b7fc31754bbb033ffee2feac4ab9e",
+      "sha256": "488376738daf9ab1e25a124bd2b2c4785de8f5752b8aa580ded59b93d133322f",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-05",
@@ -228,7 +228,7 @@
         },
         {
           "on": "2026-12-05",
-          "why": "both pages now print what the last history line recorded about sentences leaving the words around a quotation, in English and in Chinese from the same file, and the history paragraph says a line records the sentences around every quotation so a departed one is named where it left rather than only in a live comparison"
+          "why": "the English page now says the two pages are compared on the words of the departed sentences and not on how many there are, so a Chinese page that retranslated or shortened one is refused"
         }
       ]
     },
@@ -468,7 +468,7 @@
       "task": "the four-layer table",
       "outcome": "O5",
       "deliverable": "competitors/check.py",
-      "sha256": "9c739ad5fe74f9f7946760b65a2a3eabc69f357e0d42bf2c9e1b8b7f53b72067",
+      "sha256": "626b081495b6767bcd0196b7178686cf13a058373a399ad6a2a61f37388d88bc",
       "command": "python competitors/check.py --selftest",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-05",
@@ -593,7 +593,7 @@
         },
         {
           "on": "2026-12-05",
-          "why": "each history line now records every row's surroundings as sentences with a short fingerprint and its first words, together with the sentences the line before recorded and this one no longer contains; a sentence that leaves without the row marking its surroundings as moved is refused; and the digest rule moved into digest_rule() so it can be driven by two synthetic lines, with the additional condition that a line declaring its readings incomparable is not refused for a digest it says cannot be compared"
+          "why": "the two pages are now compared sentence by sentence on departed quotations: departed_quotes() reads the named sentences off each page, departed_quotes_or_empty() treats 'no sentence left' as the empty set rather than a silence, and pages_name_the_same_sentences() returns the symmetric difference, so a page naming a different sentence - or one page saying none while the other names one - is refused; the Chinese page must also carry the departure line at all; four selftests cover agree, differ, both-none and one-side-none"
         }
       ]
     },
