@@ -648,6 +648,8 @@ def problems(doc=None):
             out.append("the abbreviation table on the page disagrees with the quotations it "
                        "(first missing: %s), so a name inside our quotation is not the one we "
                        "listed" % missing[0][:80])
+        if partial_note(doc) not in page_text:
+            out.append("the page does not say whether its windows begin inside a block")
         if block_note(doc) not in page_text:
             out.append("the page does not say how many paragraph breaks its windows span")
         if window_note(doc) not in page_text:
@@ -684,6 +686,8 @@ def problems(doc=None):
         if missing:
             out.append("the Chinese abbreviation table disagrees with the quotations it lists (first "
                        "missing: %s)" % missing[0][:80])
+        if partial_note_zh(doc) not in zh:
+            out.append("the Chinese page does not say whether its windows begin inside a block")
         if block_note_zh(doc) not in zh:
             out.append("the Chinese page does not say how many paragraph breaks its windows span")
         if window_note_zh(doc) not in zh:
@@ -913,6 +917,9 @@ def read_page(r, body, raw, route="raw"):
         r["context_paragraph_breaks"] = (
             paragraph_breaks(bt[max(0, bat - CONTEXT_CHARS):bend + CONTEXT_CHARS])
             if bat >= 0 else None)
+        r["context_partial_blocks"] = (
+            window_edges(bt, max(0, bat - CONTEXT_CHARS),
+                         min(len(bt), bend + CONTEXT_CHARS)) if bat >= 0 else None)
         r["context_truncated"] = {
             "left": at - CONTEXT_CHARS < 0,
             "right": qend + CONTEXT_CHARS > len(body),
@@ -925,6 +932,7 @@ def read_page(r, body, raw, route="raw"):
         r["context_truncated"] = None
         r["context_paragraph_breaks"] = None
         r["block_quote_found"] = False
+        r["context_partial_blocks"] = None
     words = ASPECTS.get(str(r.get("unsupported_aspect") or ""), ())
     r["gap_word_count"] = sum(len(re.findall(w, body, re.I)) for w in words)
     r["gap_quotable_count"] = count_quotable(body, words)
@@ -1121,6 +1129,48 @@ def paragraph_breaks(win):
     spans three blocks is not quoting one paragraph even when every character is right.
     """
     return len(BLANK_LINE.findall(win or ""))
+
+
+def window_edges(bt, wstart, wend):
+    """How much of the block at each end of the window the window does not show.
+
+    A window is a width, so its first block is usually entered halfway: the reader is shown a block
+    with its beginning cut off and nothing says so. Same at the other end. Counting boundaries says
+    how many blocks were touched; this says whether the first and last of them were shown whole.
+    """
+    left = bt.rfind("\n\n", 0, wstart)
+    into_left = wstart - (left + 2 if left >= 0 else 0)
+    right = bt.find("\n\n", wend)
+    into_right = (right - wend) if right >= 0 else 0
+    return {"left_chars": max(0, into_left), "right_chars": max(0, into_right),
+            "left_whole": into_left <= 0, "right_whole": right < 0}
+
+
+def partial_note(doc):
+    rows = doc["rows"]
+    known = [r for r in rows if isinstance(r.get("context_partial_blocks"), dict)]
+    left = [r for r in known if r["context_partial_blocks"]["left_chars"] > 0]
+    right = [r for r in known if r["context_partial_blocks"]["right_chars"] > 0]
+    worst = max([max(r["context_partial_blocks"]["left_chars"],
+                     r["context_partial_blocks"]["right_chars"]) for r in known] or [0])
+    return ("A window that cuts a block says so: %d of %d rows record how much of the block at each "
+            "end the window leaves out, %d begin part-way through a block, %d end part-way through "
+            "one, and the largest such cut is %d characters. A block entered halfway is still the "
+            "page's own words, but what came before it in that block is not in the record."
+            % (len(known), len(rows), len(left), len(right), worst))
+
+
+def partial_note_zh(doc):
+    rows = doc["rows"]
+    known = [r for r in rows if isinstance(r.get("context_partial_blocks"), dict)]
+    left = [r for r in known if r["context_partial_blocks"]["left_chars"] > 0]
+    right = [r for r in known if r["context_partial_blocks"]["right_chars"] > 0]
+    worst = max([max(r["context_partial_blocks"]["left_chars"],
+                     r["context_partial_blocks"]["right_chars"]) for r in known] or [0])
+    return ("窗口切断了哪一段，就记下来：%d / %d 行记下了窗口两端各把所在的那一段切掉了多少字，"
+            "%d 行是从半段开始的，%d 行结束在半段，切得最多的一处 %d 字。半段进来的也算页面自己的话，"
+            "但它在那一块里前面写了什么，记录里没有。"
+            % (len(known), len(rows), len(left), len(right), worst))
 
 
 def block_note(doc):
@@ -1996,6 +2046,8 @@ def zh_block(doc=None):
     out.append("")
     out.append(block_note_zh(doc))
     out.append("")
+    out.append(partial_note_zh(doc))
+    out.append("")
     out.append(not_mentioning_line_zh(doc))
     out.append("")
     out.extend(not_mentioning_block_zh(doc))
@@ -2116,6 +2168,8 @@ def render(doc=None):
     out.append(window_note(doc))
     out.append("")
     out.append(block_note(doc))
+    out.append("")
+    out.append(partial_note(doc))
     out.append("")
     out.append(not_mentioning_line(doc))
     out.append("")
@@ -2591,6 +2645,10 @@ def selftest():
                                       ZH_DEPARTURE + "\u2014a\uff1a\u201cIt is anchored every hour.\u201d"))
     c["a_page_naming_a_different_sentence_is_caught"] = bool(pages_name_the_same_sentences(
         en_line, ZH_DEPARTURE + "\u2014a\uff1a\u201cIt is anchored once a day.\u201d"))
+    _bt = "alpha beta\n\ngamma delta\n\nepsilon zeta"
+    c["a_window_in_the_middle_of_a_block_reports_what_it_cut"] = window_edges(_bt, 6, 17)["left_chars"] == 6
+    c["a_window_that_starts_a_block_cut_nothing"] = window_edges(_bt, 12, 20)["left_chars"] == 0
+    c["a_window_that_ends_the_text_cuts_nothing_after"] = window_edges(_bt, 12, len(_bt))["right_whole"] is True
     c["the_quoted_text_has_no_paragraph_in_it_at_all"] = paragraph_breaks(
         page_text("<p>one</p><p>two</p>")) == 0
     c["the_block_reading_keeps_the_blocks"] = block_text("<p>one</p><p>two</p>") == "one\n\ntwo"
