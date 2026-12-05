@@ -692,6 +692,8 @@ def problems(doc=None):
             out.append("the page does not say which tag closed the block a quotation crosses")
         if stitch_note(doc) not in page_text:
             out.append("the page does not say whether the quoted sentence crosses a block boundary")
+        if backing_note(doc) not in page_text:
+            out.append("the page does not say who stands behind each row")
         if row_sites_note(doc) not in page_text:
             out.append("the page does not say how many sites the rows come from")
         if limits_agree_note(doc) not in page_text:
@@ -752,6 +754,8 @@ def problems(doc=None):
             out.append("the Chinese page does not say which tag closed the block a quotation crosses")
         if stitch_note_zh(doc) not in zh:
             out.append("the Chinese page does not say whether a quoted sentence crosses a block")
+        if backing_note_zh(doc) not in zh:
+            out.append("the Chinese page does not say who stands behind each row")
         if row_sites_note_zh(doc) not in zh:
             out.append("the Chinese page does not say how many sites the rows come from")
         if limits_agree_note_zh(doc) not in zh:
@@ -1656,6 +1660,59 @@ def row_sites_note_zh(doc):
             "——代码托管站尤其不是——所以这个数说的是读得有多集中，不是那些页面上的话由谁定。"
             % (n, len(sites), len(pages), share, len(top[1]), top[0],
                "、".join(sorted(top[1]))))
+
+
+def backing_rows(doc):
+    """Who stands behind each row's claim that we lack something.
+
+    Every row carries `verified_by`. The field exists so that a reader can see whether a claim was
+    checked by anyone but us, and the number that matters is not how many rows there are but how many
+    distinct answers the field has ever held. A row with no value is a claim about someone else's work
+    with nobody named behind it.
+    """
+    tally, unnamed = {}, []
+    for r in doc["rows"]:
+        v = str(r.get("verified_by") or "").strip()
+        if not v:
+            unnamed.append(r.get("id"))
+            continue
+        tally.setdefault(v, []).append(r.get("id"))
+    return tally, unnamed
+
+
+def backing_note(doc):
+    tally, unnamed = backing_rows(doc)
+    n = len(doc["rows"])
+    if unnamed:
+        return ("%d of %d rows do not say who stands behind the claim: %s. A row that names nobody is a "
+                "statement about someone else's work with no one behind it."
+                % (len(unnamed), n, ", ".join(sorted(unnamed))))
+    parts = ["%s (%d: %s)" % (k, len(v), ", ".join(sorted(v))) for k, v in sorted(tally.items())]
+    if len(tally) == 1:
+        only = list(tally)[0]
+        return ("Every one of the %d rows is backed by the same single answer, %r, and the field has only "
+                "ever held that one value. So the table has no row whose claim was checked by anyone other "
+                "than us, and that is the whole of what this column says."
+                % (n, only))
+    return ("Who stands behind each row: %s. The field holds %d distinct answers, so %d of the %d rows rest "
+            "on someone other than the only answer we give ourselves."
+            % ("; ".join(parts), len(tally), n - len(tally.get("us", [])), n))
+
+
+def backing_note_zh(doc):
+    tally, unnamed = backing_rows(doc)
+    n = len(doc["rows"])
+    if unnamed:
+        return ("%d / %d 行没说这条主张是谁背的书：%s。点名不到人的一行，是在替别人的工作下判断而无人署名。"
+                % (len(unnamed), n, "、".join(sorted(unnamed))))
+    if len(tally) == 1:
+        only = list(tally)[0]
+        return ("%d 行背后都是同一个答案“%s”，这个字段从建表至今只装过这一个值。所以这张表里没有一行是"
+                "由我们以外的人核过的——这一栏能说的到此为止。"
+                % (n, only))
+    parts = ["%s（%d：%s）" % (k, len(v), "、".join(sorted(v))) for k, v in sorted(tally.items())]
+    return ("每行背后是谁：%s。这个字段一共有 %d 个不同答案，所以 %d / %d 行不是只靠我们自己那个答案。"
+            % ("；".join(parts), len(tally), n - len(tally.get("us", [])), n))
 
 
 def aspect_rows(doc):
@@ -2658,6 +2715,7 @@ def zh_block(doc=None):
     out.append(limits_block_zh(doc))
     out.append(limits_agree_note_zh(doc))
     out.append(row_sites_note_zh(doc))
+    out.append(backing_note_zh(doc))
     out.append("")
     out.append(aspect_note_zh(doc))
     out.append("")
@@ -2801,6 +2859,7 @@ def render(doc=None):
     out.append(limits_block(doc))
     out.append(limits_agree_note(doc))
     out.append(row_sites_note(doc))
+    out.append(backing_note(doc))
     out.append("")
     out.append(aspect_note(doc))
     out.append("")
@@ -3316,6 +3375,13 @@ def selftest():
         and "1 of them by a heading: b" in limits_index(_d)[2])
     _s = {"rows": [{"id": "a", "url": "https://x.org/p?q=1"}, {"id": "b", "url": "https://x.org/p?q=2"},
                    {"id": "c", "url": "https://y.net/z"}]}
+    _b1 = {"rows": [{"id": "a", "verified_by": "us"}, {"id": "b", "verified_by": "us"}]}
+    _b2 = {"rows": [{"id": "a", "verified_by": "us"}, {"id": "b", "verified_by": "a reviewer"}]}
+    _b3 = {"rows": [{"id": "a", "verified_by": "us"}, {"id": "b"}]}
+    c["one_answer_is_named_as_one_answer"] = (
+        "has only ever held that one value" in backing_note(_b1)
+        and "2 distinct answers" in backing_note(_b2)
+        and "do not say who stands behind" in backing_note(_b3))
     c["two_rows_from_one_site_are_counted_as_one_site"] = (
         len(row_sites(_s)[0]) == 2 and len(row_sites(_s)[1]) == 3
         and "read from 2 distinct sites and 3 distinct documents" in row_sites_note(_s)
