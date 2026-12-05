@@ -18,7 +18,10 @@ SRC = os.path.join(ROOT, 'check_uc30.py')
 CODE_RE = re.compile(r"'([A-Z][A-Z0-9_]{4,})'")
 
 # Codes that are not verdict reasons and must not be counted as one.
-NOT_A_REASON = {'UTF_8', 'SHA_256'}
+# ORB_REPORT_DIR is the environment variable a run reads to write its reports
+# outside the tree; the pattern above picks up any quoted upper-case name, and
+# an environment variable is not a reason code.
+NOT_A_REASON = {'UTF_8', 'SHA_256', 'ORB_REPORT_DIR'}
 
 
 def main(argv):
@@ -49,9 +52,11 @@ def main(argv):
     if dead:
         print('\nunreachable:', ', '.join(dead))
 
+    out = os.path.join(os.environ.get('ORB_REPORT_DIR') or HERE, 'code_coverage.json')
+    os.makedirs(os.path.dirname(out) or '.', exist_ok=True)
     json.dump({'defined': defined, 'seen': {k: sorted(v) for k, v in seen.items()},
                'unreachable': dead},
-              open(os.path.join(HERE, 'code_coverage.json'), 'w', encoding='utf-8'), indent=1)
+              open(out, 'w', encoding='utf-8'), indent=1)
     return 1 if ('--check' in argv and dead) else 0
 
 
