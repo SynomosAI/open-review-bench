@@ -1,5 +1,11 @@
 # Integrated run: every layer, one record
 
+## Entry
+
+Start here: open a review-request issue with one sentence of claim and its evidence: https://github.com/SynomosAI/open-review-bench/issues/new/choose
+
+The integrated run answers with one record: seven verdict lines, one per layer. To run the layers yourself, start with `aitb demo` and `aitb selftest` (AITB-Bench), then the case suites, then `probe.py --selftest` in this repo.
+
 One pass tests a claim from every layer we have. Each layer keeps its own verdict; no layer's pass covers another layer's gap. A missing layer is recorded as not run, never as pass. Missing evidence is not a pass.
 
 | Layer | Question | Instrument | Verdict scope |
