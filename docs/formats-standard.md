@@ -41,7 +41,7 @@ Four verdict words are refused in a report on sight: `approved`, `passed review`
 
 1. A schema change lands in a commit that says which artifact drifted and why — the same commit, not a later one.
 2. `schema_check.py` runs in CI on every push; a red run is not "cosmetic".
-3. Any change to the 19 cards must run `python locks.py --write cards` in that same commit (and say so). Any new ledger row: `--write records`.
+3. Any change to the 21 cards must run `python locks.py --write cards` in that same commit (and say so). Any new ledger row: `--write records`.
 4. A format may be stricter than its data was yesterday; it may never be looser to make a run pass.
 
 ## Not standardised yet, on purpose

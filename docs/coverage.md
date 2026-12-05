@@ -5,10 +5,10 @@ Twenty-one cards are named in `gap-cards/gap_cards.json`: the nineteen UC30 fiel
 | Bucket | Count | Meaning |
 |---|---|---|
 | **covered** | 2 | we have the thing, and you can rerun the check that produced it |
-| **analogous** | 9 | we have something close, and it does not close the gap — the card says what is missing |
+| **analogous** | 11 | we have something close, and it does not close the gap — the card says what is missing |
 | **out of scope** | 8 | we take the question seriously and will not pretend to answer it |
 
-Total: 19. Earlier numbers (0/9/10) were an older count and are withdrawn.
+Total: 21. Earlier numbers (0/9/10) were an older count and are withdrawn.
 
 ## Why publish the buckets instead of a score
 
@@ -23,4 +23,4 @@ Both are chain-level facts, not judgements: the digest of the invariant text mat
 - No number here implies a level of assurance, accreditation, or conformity.
 - The count moves only when a card moves; the card is the unit, and the number is derived.
 
-Reproduce: `python gap-cards/gap_cards.py --selftest` (9 checks, asserts 19 cards and the 2/9/8 split).
+Reproduce: `python gap-cards/gap_cards.py --selftest` (9 checks, asserts 21 cards and the 2/11/8 split).

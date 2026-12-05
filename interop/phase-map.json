@@ -1,8 +1,32 @@
 {
- "note": "Which of the 19 fields belongs to which phase of ITU-T X.1254 clause 8. A field is in exactly one phase; a card with no phase is a failure, not a default.",
- "phases": {
-  "enrolment": ["GAP-01", "GAP-02", "GAP-03", "GAP-06", "GAP-09", "GAP-16"],
-  "credential management": ["GAP-04", "GAP-05", "GAP-07", "GAP-08", "GAP-10", "GAP-11"],
-  "entity authentication": ["GAP-12", "GAP-13", "GAP-14", "GAP-15", "GAP-17", "GAP-18", "GAP-19"]
- }
+  "note": "Which of the 21 fields belongs to which phase of ITU-T X.1254 clause 8. A field is in exactly one phase; a card with no phase is a failure, not a default. GAP-20 and GAP-21 were placed by the person who noticed they had none, next to GAP-19 (verifier_declared): a replay and a receipt both live on the verifier side of an authentication event. The card author should confirm or move them.",
+  "phases": {
+    "enrolment": [
+      "GAP-01",
+      "GAP-02",
+      "GAP-03",
+      "GAP-06",
+      "GAP-09",
+      "GAP-16"
+    ],
+    "credential management": [
+      "GAP-04",
+      "GAP-05",
+      "GAP-07",
+      "GAP-08",
+      "GAP-10",
+      "GAP-11"
+    ],
+    "entity authentication": [
+      "GAP-12",
+      "GAP-13",
+      "GAP-14",
+      "GAP-15",
+      "GAP-17",
+      "GAP-18",
+      "GAP-19",
+      "GAP-20",
+      "GAP-21"
+    ]
+  }
 }
