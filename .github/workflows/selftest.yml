@@ -48,10 +48,10 @@ jobs:
         run: python3 gap-cards/gap_cards.py --selftest
       - name: signing layer, four checks
         run: python3 human_sign.py selftest
-      - name: counts must stay 19 cards at 2/9/8
+      - name: counts must stay 21 cards at 2/11/8
         run: |
           python3 gap-cards/gap_cards.py --out /tmp/gc
-          python3 -c "import json;r=json.load(open('/tmp/gc/gap_cards.json',encoding='utf-8'));c=[x for x in r if x['status']=='covered'];a=[x for x in r if x['status']=='analogous'];u=[x for x in r if x['status']=='out_of_scope'];assert len(r)==19 and (len(c),len(a),len(u))==(2,9,8),(len(r),len(c),len(a),len(u));print('19 cards, 2/9/8')"
+          python3 -c "import json;r=json.load(open('/tmp/gc/gap_cards.json',encoding='utf-8'));c=[x for x in r if x['status']=='covered'];a=[x for x in r if x['status']=='analogous'];u=[x for x in r if x['status']=='out_of_scope'];assert len(r)==21 and (len(c),len(a),len(u))==(2,11,8),(len(r),len(c),len(a),len(u));print('21 cards, 2/11/8')"
       - name: a broken chain must be refused
         run: |
           python3 dossier/approval_dossier.py --records records/all.jsonl --subject '骨架:核心不变量' --out /tmp/d1
