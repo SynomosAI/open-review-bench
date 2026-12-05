@@ -33,6 +33,10 @@ jobs:
           set -e
           echo "selftest_exit=$code"
           test "$code" = "1"
+      - name: Layer 3 silent failures
+        run: |
+          git clone --depth 1 https://github.com/zhaoxinghua09-cell/silent-failure-catalog sfc
+          cd sfc && sha256sum -c manifest.sha256
       - name: Layer 4 claim probe
         run: cd bench && python3 probe.py --selftest
       - name: Record verdict lines
@@ -45,7 +49,7 @@ jobs:
           - Layer 0 provenance: PASS (sha ${{ github.sha }})
           - Layer 1 instrument: PASS within scope (AITB demo green, selftest red as designed)
           - Layer 2 cases: not run in this workflow yet
-          - Layer 3 silent failures: not run in this workflow yet
+          - Layer 3 silent failures: catalog integrity verified (manifest checksums match)
           - Layer 4 claim: probe selftest passed; claim verdict follows review
           - Layer 5 external rerun: not run
           - Layer 6 release surface: not run
