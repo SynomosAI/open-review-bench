@@ -79,7 +79,7 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "1af8a8bcca25de75a962f9b0ce85faebcf2c0107e0019ea436c4698497692fad",
+      "sha256": "aee6c4b4317355000d072964258a8a7cb64913572722cc889f32a749caf232be",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-05",
@@ -228,7 +228,7 @@
         },
         {
           "on": "2026-12-05",
-          "why": "the abbreviation count on the page now states the window it is true of, that the count is about the window and not about the page, and how many rows were read with that window, so 'not expanded' names its own scope instead of reading as a claim about a whole page"
+          "why": "the page now says that the width is what the reader takes and not what every page has, how many rows record a window cut short by the page's own edge, how many record a shorter window without naming the edge, and how many were read before the edge was recorded"
         }
       ]
     },
@@ -468,7 +468,7 @@
       "task": "the four-layer table",
       "outcome": "O5",
       "deliverable": "competitors/check.py",
-      "sha256": "cfc797175b39fb3f85cbc0842b072cb3959d94fedf0467b5f6d6317355fa3877",
+      "sha256": "adef867d1a43e64891b46de136a8964a9c2388a093d1f79c885127b0e71ec31d",
       "command": "python competitors/check.py --selftest",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-05",
@@ -593,7 +593,7 @@
         },
         {
           "on": "2026-12-05",
-          "why": "the 300-character window became CONTEXT_CHARS, the reading records context_window per row, and the glossary note prints the window from that constant together with how many rows were read with it and an explicit note for rows read before the field existed; two selftests hold both the number and the admission"
+          "why": "the reading now records context_truncated with the edge that cut the window and by how many characters, a row whose window is shorter than the stated width while claiming no edge cut it is refused, window_note(_zh) counts cut, unnamed and pre-field rows on both pages, and two selftests cover the count and the refusal"
         }
       ]
     },

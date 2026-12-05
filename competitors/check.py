@@ -495,6 +495,12 @@ def problems(doc=None):
                 r"^[0-9a-f]{16}$", str(r.get("quote_context_sha256") or "")):
             out.append("%s: says its surroundings moved without a fingerprint of those surroundings"
                        % who)
+        ct = r.get("context_truncated")
+        if (r.get("quote_context_text") and isinstance(ct, dict) and not ct.get("left")
+                and not ct.get("right")
+                and len(r["quote_context_text"]) < 2 * CONTEXT_CHARS - 1):
+            out.append("%s: its recorded window is shorter than the width the table states and the "
+                       "row says no page edge cut it, so a missing edge reads as a full window" % who)
         if r.get("body_moved") and hit:
             if BODY_NOTICE not in hit[0]:
                 out.append("%s: its page changed since the last reading and the page line does not "
@@ -620,6 +626,8 @@ def problems(doc=None):
             out.append("the abbreviation table on the page disagrees with the quotations it "
                        "(first missing: %s), so a name inside our quotation is not the one we "
                        "listed" % missing[0][:80])
+        if window_note(doc) not in page_text:
+            out.append("the page does not say how many windows were cut short by a page edge")
         if glossary_note(doc) not in page_text:
             out.append("the page does not say how many of the quoted abbreviations it can spell out")
         missing = [ln for ln in summary_lines(doc) if ln not in page_text]
@@ -652,6 +660,8 @@ def problems(doc=None):
         if missing:
             out.append("the Chinese abbreviation table disagrees with the quotations it lists (first "
                        "missing: %s)" % missing[0][:80])
+        if window_note_zh(doc) not in zh:
+            out.append("the Chinese page does not say how many windows were cut short by a page edge")
         if glossary_note_zh(doc) not in zh:
             out.append("the Chinese page does not say how many of the quoted abbreviations it can "
                        "spell out")
@@ -868,10 +878,19 @@ def read_page(r, body, raw, route="raw"):
             near.encode("utf-8", "replace")).hexdigest()[:16]
         r["quote_context_chars"] = len(near)
         r["quote_context_text"] = near
+        # "300 characters either side" is only true when the page has 300 characters there. At the
+        # top of a page it does not, and a row that silently records 240 is a row whose window is not
+        # the one the rest of the table states.
+        r["context_truncated"] = {
+            "left": at - CONTEXT_CHARS < 0,
+            "right": qend + CONTEXT_CHARS > len(body),
+            "short_left": max(0, CONTEXT_CHARS - at),
+            "short_right": max(0, qend + CONTEXT_CHARS - len(body))}
     else:
         r["quote_context_sha256"] = None
         r["quote_context_chars"] = 0
         r["quote_context_text"] = None
+        r["context_truncated"] = None
     words = ASPECTS.get(str(r.get("unsupported_aspect") or ""), ())
     r["gap_word_count"] = sum(len(re.findall(w, body, re.I)) for w in words)
     r["gap_quotable_count"] = count_quotable(body, words)
@@ -1055,6 +1074,42 @@ def glossary_lines_zh(doc):
             "我们读到的上下文里没有给出展开"
         out.append("| %s | %s | %s |" % (t, ", ".join(rec["rows"]), where))
     return out
+
+
+def window_note(doc):
+    """How many windows are shorter than the width the table states, and by how much."""
+    rows = doc["rows"]
+    cut = [r for r in rows if isinstance(r.get("context_truncated"), dict)
+           and (r["context_truncated"].get("left") or r["context_truncated"].get("right"))]
+    unknown = [r for r in rows if r.get("quote_context_text") and "context_truncated" not in r]
+    short = [r for r in rows if r.get("quote_context_text")
+             and len(r["quote_context_text"]) < 2 * CONTEXT_CHARS
+             and r not in cut and r not in unknown]
+    parts = ["%d of %d rows record a window cut short by the page's own edge" % (len(cut), len(rows))]
+    if short:
+        parts.append("%d record a shorter window without saying which edge cut it" % len(short))
+    if unknown:
+        parts.append("%d were read before the window's edge was recorded" % len(unknown))
+    return ("The width above is what the reader takes, not what every page has: " + "; ".join(parts) +
+            ". Where the page ends sooner, the row says so instead of counting the missing characters "
+            "as read.")
+
+
+def window_note_zh(doc):
+    rows = doc["rows"]
+    cut = [r for r in rows if isinstance(r.get("context_truncated"), dict)
+           and (r["context_truncated"].get("left") or r["context_truncated"].get("right"))]
+    unknown = [r for r in rows if r.get("quote_context_text") and "context_truncated" not in r]
+    short = [r for r in rows if r.get("quote_context_text")
+             and len(r["quote_context_text"]) < 2 * CONTEXT_CHARS
+             and r not in cut and r not in unknown]
+    parts = ["%d / %d 行记下了窗口被页面自身边缘截短" % (len(cut), len(rows))]
+    if short:
+        parts.append("%d 行窗口偏短但没说被哪一边截的" % len(short))
+    if unknown:
+        parts.append("%d 行读的时候还没有记窗口边缘" % len(unknown))
+    return ("上面的宽度是读取端取的宽度，不是每张页面都有的宽度：" + "；".join(parts) +
+            "。页面到边了就照实记，不把没读到的字算成读到了。")
 
 
 def glossary_note(doc):
@@ -1858,6 +1913,8 @@ def zh_block(doc=None):
     out.append("")
     out.append(glossary_note_zh(doc))
     out.append("")
+    out.append(window_note_zh(doc))
+    out.append("")
     out.append(not_mentioning_line_zh(doc))
     out.append("")
     out.extend(not_mentioning_block_zh(doc))
@@ -1974,6 +2031,8 @@ def render(doc=None):
     out.extend(glossary_lines(doc))
     out.append("")
     out.append(glossary_note(doc))
+    out.append("")
+    out.append(window_note(doc))
     out.append("")
     out.append(not_mentioning_line(doc))
     out.append("")
@@ -2449,6 +2508,16 @@ def selftest():
                                       ZH_DEPARTURE + "\u2014a\uff1a\u201cIt is anchored every hour.\u201d"))
     c["a_page_naming_a_different_sentence_is_caught"] = bool(pages_name_the_same_sentences(
         en_line, ZH_DEPARTURE + "\u2014a\uff1a\u201cIt is anchored once a day.\u201d"))
+    c["a_window_cut_by_the_page_edge_is_counted"] = "1 of 2 rows record a window cut short" in window_note(
+        {"rows": [{"id": "a", "quote_context_text": "x" * 400,
+                   "context_truncated": {"left": True, "right": False}},
+                  {"id": "b", "quote_context_text": "y" * 600,
+                   "context_truncated": {"left": False, "right": False}}]})
+    c["a_short_window_with_no_edge_named_is_refused"] = any(
+        "no page edge cut it" in p for p in problems(
+            dict(json.loads(json.dumps(doc)), rows=[dict(doc["rows"][0], quote_context_text="z" * 200,
+                                                          context_truncated={"left": False,
+                                                                             "right": False})])))
     c["the_glossary_states_the_window_it_is_true_of"] = (
         str(CONTEXT_CHARS) in glossary_note({"rows": [{"id": "a", "quote": "",
                                                        "context_window": CONTEXT_CHARS}]})
