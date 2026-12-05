@@ -180,6 +180,19 @@
 
 末行未记录任何句子从引文周围消失。
 
+引文里出现的全大写名称，以及页面自己说它指什么：
+
+| 名称 | 引用它的行 | 页面怎么说 |
+|---|---|---|
+| AIP | aip | 我们读到的上下文里没有给出展开 |
+| JM | rge-bench | 我们读到的上下文里没有给出展开 |
+| MCP | assay-metrics | 我们读到的上下文里没有给出展开 |
+| PRML | falsify | 我们读到的上下文里没有给出展开 |
+| RFC9942 | rfc9943 | 我们读到的上下文里没有给出展开 |
+| SPIRE | spire | 我们读到的上下文里没有给出展开 |
+
+上面引文里出现 6 个全大写名称，其中 0 个能在这句话前后 300 字里找到展开，6 个找不到。找不到的，读的人只能相信我们知道它指什么——所以这里印“没有展开”，而不是替它补一个。
+
 引文提不到它所支撑缺口的 7 行：macaroons（no_analysis）、openfga（no_runtime）、rfc9396（no_parser）、rfc9943（no_verifier）、scitt-ai-receipt（no_verifier）、spdx-3-completeness（no_binding）、vc-dm-2（no_verifier）。
 
 - **macaroons**（no_analysis），99 字——“Thus, macaroons can flexibly confine how, by whom, and in what context, authority can be exercised.”

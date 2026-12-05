@@ -79,7 +79,7 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "488376738daf9ab1e25a124bd2b2c4785de8f5752b8aa580ded59b93d133322f",
+      "sha256": "e12c3c511b20167ded205a6cac60b703f9215163f5c79822adafc019eb646807",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-05",
@@ -228,7 +228,7 @@
         },
         {
           "on": "2026-12-05",
-          "why": "the English page now says the two pages are compared on the words of the departed sentences and not on how many there are, so a Chinese page that retranslated or shortened one is refused"
+          "why": "the page now carries a table of every all-caps name that appears inside a quotation, the rows that quote it, and what the page itself says it stands for - or that the 300 characters we record around the quotation do not spell it out - followed by the count of how many can and cannot be expanded, so a name we never defined is visible instead of assumed"
         }
       ]
     },
@@ -468,7 +468,7 @@
       "task": "the four-layer table",
       "outcome": "O5",
       "deliverable": "competitors/check.py",
-      "sha256": "626b081495b6767bcd0196b7178686cf13a058373a399ad6a2a61f37388d88bc",
+      "sha256": "3e0725124f84394cd52fb548a8dbe55d6faf420e60aaa190d724ebd7334ee4f9",
       "command": "python competitors/check.py --selftest",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-05",
@@ -593,7 +593,7 @@
         },
         {
           "on": "2026-12-05",
-          "why": "the two pages are now compared sentence by sentence on departed quotations: departed_quotes() reads the named sentences off each page, departed_quotes_or_empty() treats 'no sentence left' as the empty set rather than a silence, and pages_name_the_same_sentences() returns the symmetric difference, so a page naming a different sentence - or one page saying none while the other names one - is refused; the Chinese page must also carry the departure line at all; four selftests cover agree, differ, both-none and one-side-none"
+          "why": "abbreviations are now read out of the quotations themselves: abbr_tokens() drops grammar and protocol boilerplate, abbreviations() records each name with the rows that use it and the expansion the page gives in any of three forms, stripping a leading article so the name and not the sentence is recorded, and reports an explicit absence when the page we read does not spell it out; both pages must carry the table and the count, and four selftests cover the token filter, listing, a found expansion and an absent one"
         }
       ]
     },

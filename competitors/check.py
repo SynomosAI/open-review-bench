@@ -615,6 +615,13 @@ def problems(doc=None):
         if line not in page_text:
             out.append("the English page does not name the rows whose quotation misses its gap, so "
                        "the count above is not inspectable: %s" % line[:80])
+        missing = [ln for ln in glossary_lines(doc) if ln not in page_text]
+        if missing:
+            out.append("the abbreviation table on the page disagrees with the quotations it "
+                       "(first missing: %s), so a name inside our quotation is not the one we "
+                       "listed" % missing[0][:80])
+        if glossary_note(doc) not in page_text:
+            out.append("the page does not say how many of the quoted abbreviations it can spell out")
         missing = [ln for ln in summary_lines(doc) if ln not in page_text]
         if missing:
             out.append("the summary block on the page disagrees with rows.json (%d line(s) missing, "
@@ -641,6 +648,13 @@ def problems(doc=None):
                            "show what that sentence says")
         if revision_note_zh() not in zh:
             out.append("the Chinese page does not say which rows had their quoted sentence changed")
+        missing = [ln for ln in glossary_lines_zh(doc) if ln not in zh]
+        if missing:
+            out.append("the Chinese abbreviation table disagrees with the quotations it lists (first "
+                       "missing: %s)" % missing[0][:80])
+        if glossary_note_zh(doc) not in zh:
+            out.append("the Chinese page does not say how many of the quoted abbreviations it can "
+                       "spell out")
         if sentences_note_zh() not in zh:
             out.append("the Chinese page does not say whether a sentence left the words around a "
                        "quotation")
@@ -967,6 +981,97 @@ def pages_name_the_same_sentences(en_text, zh_text):
         return ["one page says whether a sentence left the words around a quotation and the other "
                 "does not"]
     return sorted(en ^ zh)
+
+
+# Words that look like abbreviations but are grammar, protocol boilerplate, or numbers, not names.
+ABBR_STOP = {"MUST", "SHALL", "SHOULD", "MAY", "NOT", "AND", "OR", "THE", "ALL", "ANY", "NO", "IF",
+             "IS", "TO", "OF", "IN", "ON", "FOR", "RFC", "IETF", "HTTP", "HTTPS", "JSON", "API", "AI",
+             "TS"}
+TOKEN = re.compile(r"\b[A-Z][A-Z0-9]{1,6}\b")
+EXPANDS_AFTER = re.compile(r"\b%s\s*\(([^)]{2,80})\)")
+EXPANDS_BEFORE = re.compile(r"\(([^)]{2,80})\)\s*%s|([A-Z][a-z][^.(]{2,60}),?\s*(?:or|short for)?\s*%s")
+
+
+def abbr_tokens(text):
+    """The all-caps tokens in a sentence that name a thing rather than say MUST."""
+    return sorted({t for t in TOKEN.findall(text or "") if t not in ABBR_STOP})
+
+
+def abbreviations(rows):
+    """Every abbreviation we quote, the rows that quote it, and what the page says it stands for.
+
+    A quotation can carry a name we never spell out. That is the smallest way to be wrong about
+    someone else's words: "AIP" means what we decided it means, and no reader can check. So each
+    token is listed with the rows that use it and with the expansion the page itself gives - or an
+    explicit note that the page we read does not give one.
+    """
+    out = {}
+    for r in rows:
+        text = r.get("quote") or ""
+        for t in abbr_tokens(text):
+            rec = out.setdefault(t, {"rows": [], "expansion": None, "where": None})
+            if r["id"] not in rec["rows"]:
+                rec["rows"].append(r["id"])
+            if rec["expansion"] is None:
+                page = r.get("quote_context_text") or ""
+                # Three ways a page spells a name out: "AIP (Agent Identity Protocol)",
+                # "Agent Identity Protocol (AIP)", and "(Agent Identity Protocol) AIP".
+                for pat in (r"\bTOK\s*\(([^)]{2,80})\)",
+                            r"([A-Z][^(.\n]{2,80})\s*\(TOK\)",
+                            r"\(([^)]{2,80})\)\s*TOK"):
+                    m = re.search(pat.replace("TOK", re.escape(t)), page)
+                    if m:
+                        val = m.group(1).strip()
+                        # "The Agent Identity Protocol (AIP)" names the same thing as
+                        # "Agent Identity Protocol (AIP)"; the article is the sentence's, not the name's.
+                        for art in ("The ", "A ", "An "):
+                            if val.startswith(art):
+                                val = val[len(art):]
+                                break
+                        rec["expansion"] = val
+                        rec["where"] = r["id"]
+                        break
+    return out
+
+
+def glossary_lines(doc):
+    """One line per quoted abbreviation, for the table itself."""
+    out = []
+    for t, rec in sorted(abbreviations(doc["rows"]).items()):
+        where = "the page says: %s" % rec["expansion"] if rec["expansion"] else \
+            "not expanded anywhere in the words we read around it"
+        out.append("| %s | %s | %s |" % (t, ", ".join(rec["rows"]), where))
+    return out
+
+
+def glossary_lines_zh(doc):
+    out = []
+    for t, rec in sorted(abbreviations(doc["rows"]).items()):
+        where = ("页面自己写作：%s" % rec["expansion"]) if rec["expansion"] else \
+            "我们读到的上下文里没有给出展开"
+        out.append("| %s | %s | %s |" % (t, ", ".join(rec["rows"]), where))
+    return out
+
+
+def glossary_note(doc):
+    """What the abbreviations add up to, said as a count rather than left to the eye."""
+    ab = abbreviations(doc["rows"])
+    spelled = [t for t, r in ab.items() if r["expansion"]]
+    return ("%d all-caps %s appear inside the quotations above; %d %s spelled out somewhere in the "
+            "300 characters we record around the quotation, and %d %s not. An expansion we cannot "
+            "show is one a reader has to take from us, which is why it is printed as missing rather "
+            "than filled in."
+            % (len(ab), "name" if len(ab) == 1 else "names", len(spelled),
+               "is" if len(spelled) == 1 else "are", len(ab) - len(spelled),
+               "is" if len(ab) - len(spelled) == 1 else "are"))
+
+
+def glossary_note_zh(doc):
+    ab = abbreviations(doc["rows"])
+    spelled = [t for t, r in ab.items() if r["expansion"]]
+    return ("上面引文里出现 %d 个全大写名称，其中 %d 个能在这句话前后 300 字里找到展开，%d 个找不到。"
+            "找不到的，读的人只能相信我们知道它指什么——所以这里印“没有展开”，而不是替它补一个。"
+            % (len(ab), len(spelled), len(ab) - len(spelled)))
 
 
 def sentences_note():
@@ -1728,6 +1833,14 @@ def zh_block(doc=None):
     out.append("")
     out.append(sentences_note_zh())
     out.append("")
+    out.append("引文里出现的全大写名称，以及页面自己说它指什么：")
+    out.append("")
+    out.append("| 名称 | 引用它的行 | 页面怎么说 |")
+    out.append("|---|---|---|")
+    out.extend(glossary_lines_zh(doc))
+    out.append("")
+    out.append(glossary_note_zh(doc))
+    out.append("")
     out.append(not_mentioning_line_zh(doc))
     out.append("")
     out.extend(not_mentioning_block_zh(doc))
@@ -1835,6 +1948,15 @@ def render(doc=None):
     out.append(revision_note())
     out.append("")
     out.append(sentences_note())
+    out.append("")
+    out.append("Abbreviations that appear inside our quotations, and what the page itself says they "
+               "stand for:")
+    out.append("")
+    out.append("| name | rows that quote it | what the page says it stands for |")
+    out.append("|---|---|---|")
+    out.extend(glossary_lines(doc))
+    out.append("")
+    out.append(glossary_note(doc))
     out.append("")
     out.append(not_mentioning_line(doc))
     out.append("")
@@ -2310,6 +2432,17 @@ def selftest():
                                       ZH_DEPARTURE + "\u2014a\uff1a\u201cIt is anchored every hour.\u201d"))
     c["a_page_naming_a_different_sentence_is_caught"] = bool(pages_name_the_same_sentences(
         en_line, ZH_DEPARTURE + "\u2014a\uff1a\u201cIt is anchored once a day.\u201d"))
+    c["grammar_is_not_read_as_an_abbreviation"] = abbr_tokens(
+        "the receipt MUST be signed and the payload MAY be wrapped") == []
+    c["an_abbreviation_inside_a_quotation_is_listed"] = abbr_tokens(
+        "the AIP binding requires an issuer") == ["AIP"]
+    c["an_expansion_the_page_gives_is_picked_up"] = abbreviations(
+        [{"id": "x", "quote": "the AIP binding", "quote_context_text":
+          "The Agent Identity Protocol (AIP) defines a binding. the AIP binding"}])["AIP"]["expansion"] == \
+        "Agent Identity Protocol"
+    c["an_expansion_the_page_does_not_give_says_so"] = abbreviations(
+        [{"id": "x", "quote": "the AIP binding", "quote_context_text": "the AIP binding"}]
+    )["AIP"]["expansion"] is None
     c["a_surroundings_change_naming_chars_but_no_sentence_is_refused"] = any(
         "without naming a sentence that went" in p for p in problems(
             dict(json.loads(json.dumps(ctx_row)), rows=[dict(ctx_row["rows"][0],

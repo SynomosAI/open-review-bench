@@ -43,6 +43,19 @@ No row's quoted sentence has changed since it was first recorded.
 
 The last line records no sentence leaving the words around a quotation.
 
+Abbreviations that appear inside our quotations, and what the page itself says they stand for:
+
+| name | rows that quote it | what the page says it stands for |
+|---|---|---|
+| AIP | aip | not expanded anywhere in the words we read around it |
+| JM | rge-bench | not expanded anywhere in the words we read around it |
+| MCP | assay-metrics | not expanded anywhere in the words we read around it |
+| PRML | falsify | not expanded anywhere in the words we read around it |
+| RFC9942 | rfc9943 | not expanded anywhere in the words we read around it |
+| SPIRE | spire | not expanded anywhere in the words we read around it |
+
+6 all-caps names appear inside the quotations above; 0 are spelled out somewhere in the 300 characters we record around the quotation, and 6 are not. An expansion we cannot show is one a reader has to take from us, which is why it is printed as missing rather than filled in.
+
 The 7 rows whose quotation does not mention the gap it is used for: macaroons (no_analysis), openfga (no_runtime), rfc9396 (no_parser), rfc9943 (no_verifier), scitt-ai-receipt (no_verifier), spdx-3-completeness (no_binding), vc-dm-2 (no_verifier).
 
 - **macaroons** (no_analysis), 99 characters — “Thus, macaroons can flexibly confine how, by whom, and in what context, authority can be exercised.”
