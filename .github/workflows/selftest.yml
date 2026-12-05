@@ -166,6 +166,11 @@ jobs:
           python3 locks.py --verify
           python3 schema_check.py
 
+      - name: the ledger's completeness can be checked by someone else
+        run: |
+          python3 records/checkpoints.py --selftest
+          python3 records/checkpoints.py --verify
+
       - name: tamper and delete drills
         run: python3 security_check.py
 

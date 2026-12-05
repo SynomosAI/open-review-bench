@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 81,
+  "count": 83,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -45,6 +45,8 @@
    "docs/importing.md",
    "docs/independence-policy.md",
    "docs/independence-policy.zh-CN.md",
+   "docs/ledger-checkpoint.md",
+   "docs/ledger-checkpoint.zh-CN.md",
    "docs/lifecycle.md",
    "docs/lifecycle.zh-CN.md",
    "docs/neighbour-verifier-run.md",
@@ -415,7 +417,7 @@
   }
  },
  "commands": {
-  "count": 71,
+  "count": 72,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -631,6 +633,10 @@
    "receive/ingest.py --check": [
     "STATUS.md",
     "STATUS.zh-CN.md"
+   ],
+   "records/checkpoints.py --verify": [
+    "docs/ledger-checkpoint.md",
+    "docs/ledger-checkpoint.zh-CN.md"
    ],
    "schema_check.py": [
     "docs/formats-standard.md",
