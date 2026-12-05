@@ -73,10 +73,14 @@ first time on 2026-12-06. Four sentences from the works above (§7.1's limit, th
 claim, a third-party summary, and Concord's scope line) were passed to `probe.py`. Result: one correct,
 one correct after the matcher was taught to read "does not prove", one wrong card, two missed.
 
-That record is on its own page, including the wrong card and why it is not patched yet:
+That record is on its own page, including the card that was reached wrongly and the change that stopped it:
 [`docs/first-neighbour-run.md`](first-neighbour-run.md). It is here because it changes how the table above
 should be read: the case set on the front page is our own words, and against somebody else's words the
 matcher is not at 7/7. Anyone comparing us to these works should start from that page, not from this one.
+
+Their code was run next, not only their prose: [`docs/neighbour-verifier-run.md`](neighbour-verifier-run.md)
+records downloading `allowly-receipt-format` 5.1.0 from PyPI, its digest matching the one pinned in
+November, and the two invocations that can be made without an account.
 
 ## What would move a line from this page into the table
 

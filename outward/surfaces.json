@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 77,
+  "count": 79,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -47,6 +47,8 @@
    "docs/independence-policy.zh-CN.md",
    "docs/lifecycle.md",
    "docs/lifecycle.zh-CN.md",
+   "docs/neighbour-verifier-run.md",
+   "docs/neighbour-verifier-run.zh-CN.md",
    "docs/no-benchmark-scores.md",
    "docs/orgs.md",
    "docs/outward.md",
