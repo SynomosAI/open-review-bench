@@ -1,6 +1,6 @@
-# Coverage: 2 covered, 9 analogous, 8 out of scope
+# Coverage: 2 covered, 11 analogous, 8 out of scope
 
-Nineteen gaps are named in `gap-cards/gap_cards.json`. Each one is a question a reviewer of an assurance case would ask. We do not answer all of them, and this page states which.
+Twenty-one cards are named in `gap-cards/gap_cards.json`: the nineteen UC30 fields, plus `independent_replay` and `receipt_size_binding`, added 2026-12-05 so that a sentence about an outside replay, or about the tree size a receipt does not bind, lands on a card instead of on `HUMAN`. Each one is a question a reviewer of an assurance case would ask. We do not answer all of them, and this page states which.
 
 | Bucket | Count | Meaning |
 |---|---|---|
