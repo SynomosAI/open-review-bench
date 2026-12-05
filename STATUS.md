@@ -11,7 +11,7 @@ Last measured: 2026-12-01. 27 self-test checks pass across four scripts.
 | A stranger says one sentence in an issue, a machine answers in about a minute | [#4](https://github.com/SynomosAI/open-review-bench/issues/4) GAP · [#5](https://github.com/SynomosAI/open-review-bench/issues/5) SUBJECT · [#6](https://github.com/SynomosAI/open-review-bench/issues/6) HUMAN · [#10](https://github.com/SynomosAI/open-review-bench/issues/10) EMPTY | string match only; a paraphrase it has not seen lands in `HUMAN` |
 | The reply shape is fixed per outcome | [FORMATS.md](FORMATS.md), 4 shapes, self-test fails on drift | four shapes only; anything else is not expressible |
 | One issue gets one machine comment, never two | [#3](https://github.com/SynomosAI/open-review-bench/issues/3) shows the second trigger cancelled | relies on `concurrency`, not on the script |
-| 19 named gaps, each with an owner and a rerun command | [docs/coverage.md](docs/coverage.md) · `python gap-cards/gap_cards.py --selftest` | 2 covered / 9 analogous / 8 out of scope — that is a small number |
+| 21 named gaps, each with an owner and a rerun command | [docs/coverage.md](docs/coverage.md) · `python gap-cards/gap_cards.py --selftest` | 2 covered / 11 analogous / 8 out of scope (19 are UC30 fields, 2 added for replay claims) — that is a small number |
 | Any subject's whole history in one command | `python dossier/approval_dossier.py --records records/all.jsonl --subject '<s>'` | only subjects that already have records |
 | A seat may not sign for a person | `python human_sign.py selftest` (4 checks, refusal path included) | the demo key is labelled non-holder everywhere |
 | Weekly self-test with no human online | `selftest.yml`, Mondays 01:00 UTC | runs checks only; writes nothing |
