@@ -676,6 +676,8 @@ def problems(doc=None):
             out.append("the abbreviation table on the page disagrees with the quotations it "
                        "(first missing: %s), so a name inside our quotation is not the one we "
                        "listed" % missing[0][:80])
+        if join_note(doc) not in page_text:
+            out.append("the page does not judge the seams where a cut quotation was rejoined")
         if halves_note(doc) not in page_text:
             out.append("the page does not print the halves of a quotation a heading cuts")
         if heading_note(doc) not in page_text:
@@ -722,6 +724,8 @@ def problems(doc=None):
         if missing:
             out.append("the Chinese abbreviation table disagrees with the quotations it lists (first "
                        "missing: %s)" % missing[0][:80])
+        if join_note_zh(doc) not in zh:
+            out.append("the Chinese page does not judge the seams")
         if halves_note_zh(doc) not in zh:
             out.append("the Chinese page does not print the halves")
         if heading_note_zh(doc) not in zh:
@@ -1229,6 +1233,61 @@ def block_kinds(bt, kinds, start, end):
     return out
 
 
+JOIN_FINAL = ".!?:;,)\u201d\u2019\u3002\uff01\uff1f\uff1a\uff0c\uff09\u300d\u300f"
+
+
+def join_looks_broken(parts):
+    """Whether a cut quotation's two sides do not meet like a sentence meeting a sentence.
+
+    Words can be the page's and the join still be ours in the worst way: "…: what a" followed by
+    "privileged MCP tool call…" is a seam no writer left. This says which seams look like that,
+    without claiming the page never wrote those words.
+    """
+    bad = []
+    for before, after in zip(parts, parts[1:]):
+        b, a = before.rstrip(), after.lstrip()
+        if not b or not a:
+            continue
+        if b[-1] in JOIN_FINAL:
+            continue
+        if a[0].isupper() or a[0].isdigit():
+            continue
+        bad.append(b[-24:] + " \u2016 " + a[:24])
+    return bad
+
+
+def join_note(doc):
+    rows = [r for r in doc["rows"] if r.get("quote_parts")]
+    broken = [(r.get("id"), join_looks_broken(r["quote_parts"])) for r in rows]
+    hit = [(i, b) for i, b in broken if b]
+    if not rows:
+        return "No quotation in this table is cut, so there is no seam to judge."
+    detail = "; ".join("%s: %s" % (i, " ; ".join(b)) for i, b in hit)
+    tail = (" Every one of them cuts inside a clause, so the boundaries this table counts are markup "
+            "positions, not paragraph ends, and they must not be read as paragraph ends."
+            if hit and len(hit) == len(rows) else
+            (" %d of %d cut inside a clause, so at least those boundaries are markup positions and not "
+             "paragraph ends." % (len(hit), len(rows)) if hit else ""))
+    return ("%d of %d cut quotations have a seam where one side does not end a clause and the other "
+            "does not start one: %s. Those seams are ours; the words on both sides are the page's.%s"
+            % (len(hit), len(rows), detail or "none", tail))
+
+
+def join_note_zh(doc):
+    rows = [r for r in doc["rows"] if r.get("quote_parts")]
+    hit = [(r.get("id"), join_looks_broken(r["quote_parts"])) for r in rows]
+    hit = [(i, b) for i, b in hit if b]
+    if not rows:
+        return "这张表里没有切开的引文，所以没有接缝要判。"
+    detail = "；".join("%s：%s" % (i, " ； ".join(b)) for i, b in hit)
+    tail = ("每一处都切在句中小句里，所以这张表数的是标记位置，不是段落结束，也不能读成段落结束。"
+            if hit and len(hit) == len(rows) else
+            ("%d / %d 切在句中小句里，至少这些都只是标记位置、不是段落结束。" % (len(hit), len(rows))
+             if hit else ""))
+    return ("%d / %d 行切开的引文里，有一处接缝一边不在句末、另一边也不起句：%s。这些接缝是我们留的；两边的字是页面的。%s"
+            % (len(hit), len(rows), detail or "无", tail))
+
+
 def halves_note(doc):
     rows = [r for r in doc["rows"] if r.get("quote_heading_between") and r.get("quote_parts")]
     if not rows:
@@ -1288,7 +1347,8 @@ def kind_note(doc):
     return ("Of the %d rows whose quotation crosses a block boundary, what closed the block is on "
             "record: %s (a row counts once per kind it crosses). A closed p is a paragraph, a closed li "
             "a list item, a br only a line, and unknown means the page's text carried the break with no "
-            "closing tag in front of it. %d of those rows cross a boundary where the page closed a "
+            "closing tag in front of it. None of these names a paragraph end: the seam count below is "
+            "where that was measured. %d of those rows cross a boundary where the page closed a "
             "heading, and there the words on either side are not one passage of prose at all%s."
             % (len(cut), parts or "nothing", len(heading),
                (": " + ", ".join(sorted(str(r.get("id")) for r in heading))) if heading else ""))
@@ -1310,7 +1370,8 @@ def kind_note_zh(doc):
         return (0 if re.fullmatch(r"h[1-6]", k) else 1, -tally[k], k)
     parts = "，".join("%s 在 %d 行" % (names.get(k, k), tally[k]) for k in sorted(tally, key=rank))
     return ("引文跨了块边界的 %d 行里，收掉那一块的是哪个标签也记下了：%s（一行跨几种就各计一次）。"
-            "收掉的 p 是段落，li 是列表项，br 只是换行，未标标签是指页面正文自己带着这个断点、前面没有闭合标签。"
+            "收掉的 p 是一个段落标签，li 是列表项标签，br 只是换行，未标标签是指页面正文自己带着这个断点、前面没有闭合标签；"
+            "这些都不等于段落结束，下面的接缝数就是量这件事的地方。"
             "其中 %d 行跨过的边界是页面收掉一个标题的地方，那样的两边根本不是同一段行文%s。"
             % (len(cut), parts or "无", len(heading),
                ("（" + "、".join(sorted(str(r.get("id")) for r in heading)) + "）") if heading else ""))
@@ -1375,9 +1436,10 @@ def block_note(doc):
             "break already collapsed, so counting paragraphs on it can only ever give zero, and an "
             "earlier version of this page did exactly that. This count is taken from a second reading "
             "of the same bytes that keeps block boundaries: %d of %d rows carry it, %d of those span "
-            "at least one boundary, and the widest window spans %d. A boundary is where the page "
-            "closes a paragraph or a list item, not necessarily a section heading, so this says how "
-            "many blocks were read together and nothing about which section they belong to."
+            "at least one boundary, and the widest window spans %d. A boundary here is a markup "
+            "position -- where the page closed some block-level tag -- and the seam count below shows "
+            "these are not paragraph ends: this says how many markup blocks were read together, "
+            "nothing about paragraphs and nothing about sections."
             % (len(known), len(rows), len(spanning), most)
             + ((" %d row%s could not be read this way and are not counted."
                 % (missing, "" if missing == 1 else "s")) if missing else ""))
@@ -1427,8 +1489,8 @@ def block_note_zh(doc):
     missing = len(rows) - len(known)
     return ("窗口是一个宽度，不是一段话：我们比对引文用的那份正文，换行早就被压平了，在上面数段落只能永远数出零，"
             "本页早先的版本就是这么数的。现在的数取自同一批字节的第二次读法，保留块边界：%d / %d 行有数，"
-            "其中 %d 行至少跨一个边界，最宽的窗口跨 %d 个。边界是页面收掉一个段落或一个列表项的地方，"
-            "不一定就是章节标题，所以这说的是读的时候合看了几块，不说它们属于哪一节。"
+            "其中 %d 行至少跨一个边界，最宽的窗口跨 %d 个。这里的边界是标记位置——页面收掉某个块级标签的地方——"
+            "下面的接缝数会说明它们并不是段落结束：这说的是读的时候合看了几个标记块，不说段落，也不说章节。"
             % (len(known), len(rows), len(spanning), most)
             + ("有 %d 行没能这样读，未计入。" % missing if missing else ""))
 
@@ -2248,6 +2310,8 @@ def zh_block(doc=None):
     out.append("")
     out.append(halves_note_zh(doc))
     out.append("")
+    out.append(join_note_zh(doc))
+    out.append("")
     out.append(not_mentioning_line_zh(doc))
     out.append("")
     out.extend(not_mentioning_block_zh(doc))
@@ -2378,6 +2442,8 @@ def render(doc=None):
     out.append(heading_note(doc))
     out.append("")
     out.append(halves_note(doc))
+    out.append("")
+    out.append(join_note(doc))
     out.append("")
     out.append(not_mentioning_line(doc))
     out.append("")
@@ -2853,6 +2919,15 @@ def selftest():
                                       ZH_DEPARTURE + "\u2014a\uff1a\u201cIt is anchored every hour.\u201d"))
     c["a_page_naming_a_different_sentence_is_caught"] = bool(pages_name_the_same_sentences(
         en_line, ZH_DEPARTURE + "\u2014a\uff1a\u201cIt is anchored once a day.\u201d"))
+    c["a_seam_that_cuts_a_clause_is_caught"] = bool(
+        join_looks_broken(["records that already exist: what a", "privileged MCP tool call decided"]))
+    c["a_seam_at_a_full_stop_is_not"] = join_looks_broken(["a full stop.", "Next one"]) == []
+    c["a_broken_seam_says_the_boundary_is_markup_not_a_paragraph"] = (
+        "markup positions, not paragraph ends" in join_note({"rows": [
+            {"id": "x", "quote_parts": ["records: what a", "privileged call"]}]}))
+    c["a_clean_seam_makes_no_such_claim"] = (
+        "markup positions" not in join_note({"rows": [
+            {"id": "x", "quote_parts": ["a full stop.", "Next one"]}]}))
     _bt3 = "before\n\nHeading words\n\nafter"
     c["the_halves_are_the_same_text_cut_at_the_boundary"] = (
         "\n\n".join(p for p in _bt3.split("\n\n")) == _bt3)

@@ -195,17 +195,19 @@
 
 上面的宽度是读取端取的宽度，不是每张页面都有的宽度：1 / 26 行记下了窗口被页面自身边缘截短。页面到边了就照实记，不把没读到的字算成读到了。
 
-窗口是一个宽度，不是一段话：我们比对引文用的那份正文，换行早就被压平了，在上面数段落只能永远数出零，本页早先的版本就是这么数的。现在的数取自同一批字节的第二次读法，保留块边界：26 / 26 行有数，其中 26 行至少跨一个边界，最宽的窗口跨 23 个。边界是页面收掉一个段落或一个列表项的地方，不一定就是章节标题，所以这说的是读的时候合看了几块，不说它们属于哪一节。
+窗口是一个宽度，不是一段话：我们比对引文用的那份正文，换行早就被压平了，在上面数段落只能永远数出零，本页早先的版本就是这么数的。现在的数取自同一批字节的第二次读法，保留块边界：26 / 26 行有数，其中 26 行至少跨一个边界，最宽的窗口跨 23 个。这里的边界是标记位置——页面收掉某个块级标签的地方——下面的接缝数会说明它们并不是段落结束：这说的是读的时候合看了几个标记块，不说段落，也不说章节。
 
 窗口切断了哪一段，就记下来：26 / 26 行记下了窗口两端各把所在的那一段切掉了多少字，25 行是从半段开始的，25 行结束在半段，切得最多的一处 1624 字。半段进来的也算页面自己的话，但它在那一块里前面写了什么，记录里没有。
 
 引文能算一句话，得是页面自己写成一句：26 / 26 行记下了引用的那句里跨了几个块边界，其中 13 行至少跨一个，最多跨 4 个。跨了的地方，词还是页面自己的，但把它连成一句是我们接的。
 
-引文跨了块边界的 13 行里，收掉那一块的是哪个标签也记下了：h2 在 2 行，未标标签 在 12 行（一行跨几种就各计一次）。收掉的 p 是段落，li 是列表项，br 只是换行，未标标签是指页面正文自己带着这个断点、前面没有闭合标签。其中 2 行跨过的边界是页面收掉一个标题的地方，那样的两边根本不是同一段行文（assay-metrics、touchstone）。
+引文跨了块边界的 13 行里，收掉那一块的是哪个标签也记下了：h2 在 2 行，未标标签 在 12 行（一行跨几种就各计一次）。收掉的 p 是一个段落标签，li 是列表项标签，br 只是换行，未标标签是指页面正文自己带着这个断点、前面没有闭合标签；这些都不等于段落结束，下面的接缝数就是量这件事的地方。其中 2 行跨过的边界是页面收掉一个标题的地方，那样的两边根本不是同一段行文（assay-metrics、touchstone）。
 
 2 行被标题切断，标题原文照印、不作改写：assay-metrics：“Open profile: privileged-mcp-action/v0”；touchstone：“Feature flags and targets”。这些字是页面放在两段之间的；跨过它把两句连起来，是我们做的。
 
 引文被标题切开的地方，两半按读到的顺序照印，好让这个拼接经得起看：assay-metrics 读作：Open profile: privileged-mcp-action/v0 | privileged-mcp-action/v0 | is a composition and verification contract over evidence records that already exist: what a | privileged MCP tool call decided, what was observed of its effect, and what stays unproven.；touchstone 读作：Feature flags and targets | touchstone-identity default: Ed25519 signing + verification, all platforms.。存的引文没有改；这是同一段文字，在页面自己给的边界上切开。
+
+13 / 13 行切开的引文里，有一处接缝一边不在句末、另一边也不起句：aip：AIP has no way to ‖ mark a class of actions  ； ution-time evidence of a ‖ human approval, nor to c；aat：or protocol binding MUST ‖ preserve the exact mathe ； lost precision cannot be ‖ recovered.；wimse_chain：verifier that encounters ‖ an unknown constraint ty ； ied (fail-closed), never ‖ as unconstrained.；biscuit：on N can receive a valid ‖ token generated at versi ； ust be able to recognize ‖ older formats.；scitt-ai-receipt：It explicitly does not ‖ claim that the agent was ；  wise, that the recorded ‖ inputs were true or comp ； approver authorized this ‖ exact action before it r；vc-dm-2：A ‖ verifiable credential is ； dent claims and metadata ‖ that cryptographically p；in-toto-threshold： how many pieces of link ‖ metadata must be provide；assay-metrics：privileged-mcp-action/v0 ‖ privileged-mcp-action/v0 ； privileged-mcp-action/v0 ‖ is a composition and ver ； at already exist: what a ‖ privileged MCP tool call；touchstone：eature flags and targets ‖ touchstone-identity defa；verievals：pended to an append-only ‖ **Merkle ledger**.；spdx-3-completeness：ovided relationships are ‖ complete, known to be in；tuf-threshold： be signed by at least 2 ‖ keys defined in 1.root.j；sigstore-policy-controller：we enforce these against ‖ higher level resources t。这些接缝是我们留的；两边的字是页面的。每一处都切在句中小句里，所以这张表数的是标记位置，不是段落结束，也不能读成段落结束。
 
 引文提不到它所支撑缺口的 7 行：macaroons（no_analysis）、openfga（no_runtime）、rfc9396（no_parser）、rfc9943（no_verifier）、scitt-ai-receipt（no_verifier）、spdx-3-completeness（no_binding）、vc-dm-2（no_verifier）。
 
