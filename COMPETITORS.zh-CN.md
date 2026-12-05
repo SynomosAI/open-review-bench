@@ -204,6 +204,7 @@
 5 / 26 行带了到对方判据的映射，另外 21 行没有：aat、aip、biscuit、macaroons、rfc9396。10 个映射格里，判读是 Conceptual 5、Partial 5，没有任何一格说我们完整满足某条判据。没有映射的行只说缺什么，不说它没过哪条判据——所以这张表是深浅不一的缺口清单，不是一张矩阵。
 26 行每行只挂一个词，这些词把行分成：Conceptual 12、Partial 7、Unsupported 7。 这几个词本页一个都没定义，也没有公布它们的强弱次序：读者想知道哪个词比哪个词重，只能去看行本身。定义不写在这里，是因为它是对“这张表主张什么”的决定，不是一个计数，不该由页面替人下。
 Conceptual 12 行（带映射 3，引文与缺口句之间隔 0-393 字）；Partial 7 行（带映射 2，引文与缺口句之间隔 3-34 字）；Unsupported 7 行（带映射 0，引文与缺口句之间隔 0-374 字）。各标签的区间互相重叠，说明标签不是这个距离的函数：离缺口句只有几个字的行，和隔了几百字的行，可以挂同一个词；读者无法从一个推出另一个。
+一行是 67 个字段的记录。其中没有任何一个字段写“缺口在什么条件下会关上”：这记录有地方写缺什么、谁读的、什么时候读的、怎么量的，没有地方写“缺到什么程度就不缺了”。读者能看见我们缺什么，从这张表看不见什么能让我们不缺。各行读取日期：2026-12-05（26 行）。所有行都是同一天，所以这张表只有一个时间戳，而不是 26 个：它无法显示任何一行在整表读过之后又被读过。
 
 每种缺口靠几行撑着，记在册上：no_verifier 靠 6 行（assay-metrics、rfc9943、scitt-ai-receipt、touchstone、vc-dm-2、wimse_chain）；no_threshold 靠 3 行（falsify、in-toto-threshold、tuf-threshold）；no_binding 靠 2 行（c2pa-2-2、spdx-3-completeness）；no_deployment 靠 2 行（sigstore-policy-controller、spire）；no_execution 靠 2 行（ai-act-12、aip）；no_implementation 靠 2 行（biscuit、rge-bench）；no_parser 靠 2 行（aat、rfc9396）；no_transparency_log 靠 2 行（sigstore-rekor、verievals）；no_analysis 靠 1 行（macaroons）；no_mapping 靠 1 行（aivs）；no_provenance 靠 1 行（slsa）；no_runtime 靠 1 行（openfga）；no_weights 靠 1 行（scorecard）。5 / 13 种只靠一行（no_analysis、no_mapping、no_provenance、no_runtime、no_weights）；对这些种类说一句关于“这类”的话，其实就是说一个页面。
 

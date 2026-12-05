@@ -692,6 +692,8 @@ def problems(doc=None):
             out.append("the page does not say which tag closed the block a quotation crosses")
         if stitch_note(doc) not in page_text:
             out.append("the page does not say whether the quoted sentence crosses a block boundary")
+        if schema_note(doc) not in page_text:
+            out.append("the page does not say what a row can and cannot record")
         if label_evidence_note(doc) not in page_text:
             out.append("the page does not compare its labels with any measured number")
         if label_note(doc) not in page_text:
@@ -760,6 +762,8 @@ def problems(doc=None):
             out.append("the Chinese page does not say which tag closed the block a quotation crosses")
         if stitch_note_zh(doc) not in zh:
             out.append("the Chinese page does not say whether a quoted sentence crosses a block")
+        if schema_note_zh(doc) not in zh:
+            out.append("the Chinese page does not say what a row can and cannot record")
         if label_evidence_note_zh(doc) not in zh:
             out.append("the Chinese page does not compare its labels with any measured number")
         if label_note_zh(doc) not in zh:
@@ -1866,6 +1870,58 @@ def label_evidence_note_zh(doc):
     return out
 
 
+def row_schema(doc):
+    """Every field name a row carries, and the set of dates the rows were read on.
+
+    A row is a record with a fixed set of columns. Printing the count is how a reader can tell that
+    the schema has no place to write a condition: it records what is missing, who read it, when, and
+    how it was measured, and nothing else.
+    """
+    fields = set()
+    dates = {}
+    for r in doc["rows"]:
+        fields |= set(r.keys())
+        d = str(r.get("read_date") or "")
+        dates[d] = dates.get(d, 0) + 1
+    return sorted(fields), dates
+
+
+def schema_note(doc):
+    fields, dates = row_schema(doc)
+    n = len(doc["rows"])
+    if not fields:
+        return "No row carries a field, so nothing is said about the shape of a row."
+    on = ", ".join("%s (%d rows)" % (k or "no date", v)
+                   for k, v in sorted(dates.items(), key=lambda kv: -kv[1]))
+    one = len([k for k in dates if k]) == 1
+    out = ("A row is a record of %d fields. None of them states the condition under which the gap would "
+           "close: the record has places to write what is missing, who read the page, when, and how it was "
+           "measured, and no place to write what would end the lack. A reader can see that we lack something "
+           "and cannot see, from this table, what would stop us lacking it." % len(fields))
+    out += (" The rows were read on %s." % on)
+    if one:
+        out += (" Every row carries the same date, so the table has one timestamp and not %d: it cannot show "
+                "that any row was read again after the day the whole table was." % n)
+    return out
+
+
+def schema_note_zh(doc):
+    fields, dates = row_schema(doc)
+    n = len(doc["rows"])
+    if not fields:
+        return "没有一行带字段，这里不谈一行的形状。"
+    on = "、".join("%s（%d 行）" % (k or "无日期", v)
+                   for k, v in sorted(dates.items(), key=lambda kv: -kv[1]))
+    out = ("一行是 %d 个字段的记录。其中没有任何一个字段写\u201c缺口在什么条件下会关上\u201d：这记录有地方写缺什么、"
+           "谁读的、什么时候读的、怎么量的，没有地方写\u201c缺到什么程度就不缺了\u201d。读者能看见我们缺什么，"
+           "从这张表看不见什么能让我们不缺。" % len(fields))
+    out += "各行读取日期：%s。" % on
+    if len([k for k in dates if k]) == 1:
+        out += ("所有行都是同一天，所以这张表只有一个时间戳，而不是 %d 个：它无法显示任何一行在整表读过之后又被读过。"
+                % n)
+    return out
+
+
 def aspect_rows(doc):
     tally = {}
     for r in doc["rows"]:
@@ -2870,6 +2926,7 @@ def zh_block(doc=None):
     out.append(map_coverage_note_zh(doc))
     out.append(label_note_zh(doc))
     out.append(label_evidence_note_zh(doc))
+    out.append(schema_note_zh(doc))
     out.append("")
     out.append(aspect_note_zh(doc))
     out.append("")
@@ -3017,6 +3074,7 @@ def render(doc=None):
     out.append(map_coverage_note(doc))
     out.append(label_note(doc))
     out.append(label_evidence_note(doc))
+    out.append(schema_note(doc))
     out.append("")
     out.append(aspect_note(doc))
     out.append("")
@@ -3542,6 +3600,12 @@ def selftest():
                     {"id": "a2", "label": "Partial", "gap_word_count": 50},
                     {"id": "b", "label": "Unsupported", "gap_word_count": 300, "maps": {"x": "Partial"}},
                     {"id": "c", "label": "Unsupported", "gap_word_count": 10}]}
+    _sc = {"rows": [{"id": "a", "read_date": "2026-01-01", "x": 1},
+                    {"id": "b", "read_date": "2026-01-02", "y": 2}]}
+    c["two_dates_are_not_called_one_timestamp"] = (
+        len(row_schema(_sc)[0]) == 4
+        and "2026-01-01 (1 rows), 2026-01-02 (1 rows)" in schema_note(_sc)
+        and "one timestamp" not in schema_note(_sc))
     c["overlapping_spans_are_called_overlapping"] = (
         "Partial 2 rows (map 0, words between the quotation and the gap sentence 5-50)" in label_evidence_note(_le)
         and "Unsupported 2 rows (map 1, words between the quotation and the gap sentence 10-300)"
