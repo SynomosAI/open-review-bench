@@ -57,6 +57,28 @@ What this exposed is worth stating plainly: the CI that checks this repository h
 it on every push for as long as those steps existed. Had anyone committed from a CI checkout, they would
 have committed a report as if it were a change.
 
+## Two more defects the change exposed
+
+Neither was in the report-writing code; both were in what the new variable touched.
+
+**The workflow ran zero jobs.** Putting `ORB_REPORT_DIR` in a job-level `env:` with
+`${{ runner.temp }}` produced a run that started and finished in the same second with no jobs at all —
+PyYAML parses it, GitHub does not. The variable is now appended to `$GITHUB_ENV` by the first step, which
+is where `runner.temp` actually exists. The tell is worth remembering: a run whose name is displayed as the
+file path `.github/workflows/selftest.yml` instead of the workflow's own name failed before any job existed.
+
+**An environment variable was counted as a reason code.** `uc30/tools/code_coverage.py` collects every
+quoted upper-case name in `check_uc30.py` and treats it as a reason code, so `ORB_REPORT_DIR` came out
+`unreachable` and the step went red. It is now listed in `NOT_A_REASON` beside `UTF_8` and `SHA_256`, with
+the reason written down. That check did its job: a string that looks like a code but is never produced by
+a record is exactly the kind of thing it exists to notice.
+
+**And the published receipt had to be regenerated.** The packet check compares the receipt inside the
+archive with the checker that builds it; changing the checker changed its sha256, so
+`uc30/uc30_receipt.json` and `uc30/uc30_report.json` were rebuilt. The digest over the verdicts did not
+move — only the identity of the program that computed them. That is the correct kind of change to make
+deliberately and in the open rather than to leave stale.
+
 ## Why this is a rule and not a chore
 
 The sentence to keep is: **a check that rewrites what it checks cannot be relied on to report on it.** A
