@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 76,
+  "count": 77,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -40,6 +40,7 @@
    "docs/filing-a-worksheet.zh-CN.md",
    "docs/finance-trial.md",
    "docs/first-neighbour-run.md",
+   "docs/first-neighbour-run.zh-CN.md",
    "docs/formats-standard.md",
    "docs/importing.md",
    "docs/independence-policy.md",
@@ -585,7 +586,8 @@
     "TRY.zh-CN.md"
    ],
    "probe.py --out --text-file": [
-    "docs/first-neighbour-run.md"
+    "docs/first-neighbour-run.md",
+    "docs/first-neighbour-run.zh-CN.md"
    ],
    "probe.py --selftest": [
     "AGENTS.md",
@@ -597,7 +599,8 @@
     "TRIAL.md"
    ],
    "probe.py --text-file": [
-    "docs/first-neighbour-run.md"
+    "docs/first-neighbour-run.md",
+    "docs/first-neighbour-run.zh-CN.md"
    ],
    "publish_parity.py --check": [
     "STATUS.md"
