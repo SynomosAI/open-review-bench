@@ -20,7 +20,7 @@ python linkcheck.py
 
 它走遍树里的每一页，把每个相对链接对着树里的文件解析一遍，解析不了的打一行 `BROKEN  页面 -> 目标`，最后给一个三字段摘要：
 
-```json
+```text
 {"ok": true, "broken": 0, "pages": <你的副本里有多少页>}
 ```
 

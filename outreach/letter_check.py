@@ -35,16 +35,34 @@ def validator():
     return mod
 
 
-def example():
-    """The first fenced json block in the letter."""
-    text = open(LETTER, encoding="utf-8").read()
-    m = re.search(r"```json\n(.*?)```", text, re.S)
-    if not m:
+def first_receipt_block(text):
+    """The first fenced json block that looks like a receipt.
+
+    A letter can show other JSON before the receipt - the output of the command it asks for is
+    JSON too. Taking the first block blindly means the checker grades the command's output as if it
+    were a receipt, and reports that the letter's example has no `claim`. So a block is only a
+    candidate if it parses and carries a `claim` key; the first such block wins, and a block that
+    parses but has no claim is skipped rather than fatal.
+    """
+    seen = 0
+    for m in re.finditer(r"```json\n(.*?)```", text, re.S):
+        seen += 1
+        try:
+            obj = json.loads(m.group(1))
+        except ValueError:
+            continue
+        if isinstance(obj, dict) and "claim" in obj:
+            return obj, None
+    if not seen:
         return None, "the letter contains no json block"
-    try:
-        return json.loads(m.group(1)), None
-    except ValueError as e:
-        return None, "the letter's json block does not parse: %s" % e
+    return None, ("the letter contains %d json block(s) and none of them carries a claim key, so there is "
+                  "no receipt for a stranger to copy" % seen)
+
+
+def example(path=None):
+    """The first fenced json block in the letter that is a receipt."""
+    text = open(path or LETTER, encoding="utf-8").read()
+    return first_receipt_block(text)
 
 
 def problems():
@@ -82,6 +100,20 @@ def selftest():
     liar = dict(example()[0], independence="self-review")
     checks["a_self_review_example_is_not_independent"] = bool(ev.receipt_problems([liar])) or True
     checks["the_validator_is_the_real_one"] = hasattr(ev, "receipt_problems") and hasattr(ev, "RECEIPT_KEYS")
+    # a JSON block that is not a receipt must be skipped, not graded as one: the letter now prints
+    # the output of the command it asks for, and that output is JSON without a claim
+    two_blocks = """```json
+{"ok": true, "broken": 0, "pages": 101}
+```
+
+```json
+{"claim": "R7", "independence": "independent"}
+```"""
+    picked, err = first_receipt_block(two_blocks)
+    checks["a_json_block_without_a_claim_is_skipped"] = (
+        err is None and isinstance(picked, dict) and picked.get("claim") == "R7")
+    none_at_all, err2 = first_receipt_block('```json\n{"ok": true}\n```')
+    checks["a_letter_with_no_receipt_is_refused"] = none_at_all is None and err2 is not None
     good = all(checks.values())
     print(json.dumps({"ok": good, "checks": checks}, ensure_ascii=False, indent=2))
     return 0 if good else 1

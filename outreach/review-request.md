@@ -28,7 +28,7 @@ python linkcheck.py
 It walks every page in the tree, resolves each relative link against the files in the tree, prints a
 `BROKEN  page -> target` line for every link it cannot resolve, and ends with a three-field summary:
 
-```json
+```text
 {"ok": true, "broken": 0, "pages": <number of pages in your copy>}
 ```
 
