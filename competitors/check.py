@@ -692,6 +692,8 @@ def problems(doc=None):
             out.append("the page does not say which tag closed the block a quotation crosses")
         if stitch_note(doc) not in page_text:
             out.append("the page does not say whether the quoted sentence crosses a block boundary")
+        if row_sites_note(doc) not in page_text:
+            out.append("the page does not say how many sites the rows come from")
         if limits_agree_note(doc) not in page_text:
             out.append("the page does not say whether the two languages print the same numbers")
         if limits_block(doc) not in page_text:
@@ -750,6 +752,8 @@ def problems(doc=None):
             out.append("the Chinese page does not say which tag closed the block a quotation crosses")
         if stitch_note_zh(doc) not in zh:
             out.append("the Chinese page does not say whether a quoted sentence crosses a block")
+        if row_sites_note_zh(doc) not in zh:
+            out.append("the Chinese page does not say how many sites the rows come from")
         if limits_agree_note_zh(doc) not in zh:
             out.append("the Chinese page does not compare its numbers with the English one")
         if limits_block_zh(doc) not in zh:
@@ -1603,6 +1607,55 @@ def limits_agree_note_zh(doc):
                 % len(en))
     return ("那一段中英两边对不上：%s。英文印的是 %s，中文印的是 %s。"
             % ("、".join(diff), " ".join(en), " ".join(zh)))
+
+
+def row_sites(doc):
+    """Which site, and which page, each row's quotation was read from.
+
+    A table of 26 rows looks like 26 independent readings. It is not: rows that share a site share a
+    publisher, often an author, and always the same editorial decision about what to publish. That
+    number belongs on the page next to the row count, because a reader weighing the table is really
+    weighing how many separate documents agreed.
+    """
+    sites, pages = {}, {}
+    for r in doc["rows"]:
+        u = str(r.get("url") or "")
+        host = u.split("//")[-1].split("/")[0].lower()
+        path = u.split("//")[-1].split("/", 1)[1] if "/" in u.split("//")[-1] else ""
+        sites.setdefault(host, []).append(r.get("id"))
+        pages.setdefault(host + "/" + path, []).append(r.get("id"))
+    return sites, pages
+
+
+def row_sites_note(doc):
+    sites, pages = row_sites(doc)
+    n = len(doc["rows"])
+    if not sites:
+        return "No row records where it was read from, so nothing is said about how many sites are behind the table."
+    top = max(sites.items(), key=lambda kv: (len(kv[1]), kv[0]))
+    share = ("no two rows share a document" if n == len(pages)
+             else "%d rows share a document with another row" % (n - len(pages)))
+    return ("The %d rows were read from %d distinct sites and %d distinct documents, %s; the largest single site "
+            "carries %d rows (%s: %s). A shared host is not always a shared publisher - for a code host "
+            "it usually is not - so this number says how concentrated the reading was, not who decided "
+            "what those pages would say."
+            % (n, len(sites), len(pages), share, len(top[1]), top[0],
+               ", ".join(sorted(top[1]))))
+
+
+def row_sites_note_zh(doc):
+    sites, pages = row_sites(doc)
+    n = len(doc["rows"])
+    if not sites:
+        return "没有一行记下它是从哪儿读的，所以这里不谈表后面站着几个站。"
+    top = max(sites.items(), key=lambda kv: (len(kv[1]), kv[0]))
+    share = ("没有两行同用一份文档" if n == len(pages)
+             else "有 %d 行与别的行同用一份文档" % (n - len(pages)))
+    return ("这 %d 行是从 %d 个不同的站、%d 份不同的文档读来的，%s，没有一行被数了两遍；"
+            "最大的一个站独自撑着 %d 行（%s：%s）。同一个站不等于同一个发布者"
+            "——代码托管站尤其不是——所以这个数说的是读得有多集中，不是那些页面上的话由谁定。"
+            % (n, len(sites), len(pages), share, len(top[1]), top[0],
+               "、".join(sorted(top[1]))))
 
 
 def aspect_rows(doc):
@@ -2604,6 +2657,7 @@ def zh_block(doc=None):
     out.append("")
     out.append(limits_block_zh(doc))
     out.append(limits_agree_note_zh(doc))
+    out.append(row_sites_note_zh(doc))
     out.append("")
     out.append(aspect_note_zh(doc))
     out.append("")
@@ -2746,6 +2800,7 @@ def render(doc=None):
     out.append("")
     out.append(limits_block(doc))
     out.append(limits_agree_note(doc))
+    out.append(row_sites_note(doc))
     out.append("")
     out.append(aspect_note(doc))
     out.append("")
@@ -3259,6 +3314,13 @@ def selftest():
         limits_index(_d)[0].startswith("1 rows sit on a page with fewer than three markup blocks")
         and "2 of 2 gap kinds rest on a single row: k1, k2" in limits_index(_d)[1]
         and "1 of them by a heading: b" in limits_index(_d)[2])
+    _s = {"rows": [{"id": "a", "url": "https://x.org/p?q=1"}, {"id": "b", "url": "https://x.org/p?q=2"},
+                   {"id": "c", "url": "https://y.net/z"}]}
+    c["two_rows_from_one_site_are_counted_as_one_site"] = (
+        len(row_sites(_s)[0]) == 2 and len(row_sites(_s)[1]) == 3
+        and "read from 2 distinct sites and 3 distinct documents" in row_sites_note(_s)
+        and "largest single site carries 2 rows (x.org: a, b)" in row_sites_note(_s)
+        and "no two rows share a document" in row_sites_note(_s))
     c["a_number_dropped_from_one_language_is_caught"] = (
         limits_agree(_d)[2] == []
         and limits_numbers("4 rows and 5 kinds") == ["4", "5"]

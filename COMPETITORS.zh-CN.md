@@ -199,6 +199,7 @@
 
 这张表说不出什么，集中写在一处：4 行的页面整篇不到三个标记块，块数在那些行上没有意义（in-toto-threshold、scitt-ai-receipt、spdx-3-completeness、verievals）；5 / 13 种缺口只靠一行（no_analysis、no_mapping、no_provenance、no_runtime、no_weights）；一共只有 2 句引文被页面边界切开，其中 2 句被标题切开（assay-metrics、touchstone）。另有三条：24 / 26 行从半段读起、21 行结束在半段，切得最多的一处 109397 字；1 行拿到的上下文不足一个窗口，已在各自那行写明；每行都是 14 次读数，这个数分不开任何两行。
 那一段中英两边印的是同样 12 个数，顺序也一样；比的是数字本身，不是把两句话当彼此的译文来读。
+这 26 行是从 17 个不同的站、26 份不同的文档读来的，没有两行同用一份文档，没有一行被数了两遍；最大的一个站独自撑着 4 行（raw.githubusercontent.com：falsify、in-toto-threshold、spdx-3-completeness、verievals）。同一个站不等于同一个发布者——代码托管站尤其不是——所以这个数说的是读得有多集中，不是那些页面上的话由谁定。
 
 每种缺口靠几行撑着，记在册上：no_verifier 靠 6 行（assay-metrics、rfc9943、scitt-ai-receipt、touchstone、vc-dm-2、wimse_chain）；no_threshold 靠 3 行（falsify、in-toto-threshold、tuf-threshold）；no_binding 靠 2 行（c2pa-2-2、spdx-3-completeness）；no_deployment 靠 2 行（sigstore-policy-controller、spire）；no_execution 靠 2 行（ai-act-12、aip）；no_implementation 靠 2 行（biscuit、rge-bench）；no_parser 靠 2 行（aat、rfc9396）；no_transparency_log 靠 2 行（sigstore-rekor、verievals）；no_analysis 靠 1 行（macaroons）；no_mapping 靠 1 行（aivs）；no_provenance 靠 1 行（slsa）；no_runtime 靠 1 行（openfga）；no_weights 靠 1 行（scorecard）。5 / 13 种只靠一行（no_analysis、no_mapping、no_provenance、no_runtime、no_weights）；对这些种类说一句关于“这类”的话，其实就是说一个页面。
 
