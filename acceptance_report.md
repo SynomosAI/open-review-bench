@@ -1,9 +1,9 @@
-# Acceptance run 2026-12-06T00:53:13+0800
+# Acceptance run 2026-12-06T02:02:52+0800
 
 | # | station | result | detail |
 |---|---|---|---|
 | 1 | environment | PASS | python 3.13.18, cryptography 51.0.1 |
-| 2 | probe self-test | PASS | 18 checks |
+| 2 | probe self-test | PASS | 19 checks |
 | 3 | probe four shapes | PASS | 4/4 shapes render with their own header |
 | 4 | seats self-test | PASS | 7 checks, 7 items |
 | 5 | seats table build | PASS | table built, 9 voice files (rc=0) |

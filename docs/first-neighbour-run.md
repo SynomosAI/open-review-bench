@@ -22,30 +22,52 @@ Four sentences, copied verbatim:
 
 ## What came back
 
-| # | Before this page | After the fix below | Card | Right? |
-| - | ---------------- | ------------------- | ---- | ------ |
-| 1 | known-gap | known-gap | `GAP-21` receipt_size_binding | **no** — see below |
+| # | Before this page | On this page | Card | Right? |
+| - | ---------------- | ------------ | ---- | ------ |
+| 1 | known-gap | HUMAN | — | **no match**, but no longer a wrong card |
 | 2 | HUMAN | known-gap | `GAP-07` scope_present | yes |
 | 3 | HUMAN | HUMAN | — | **no**, too thin |
 | 4 | HUMAN | HUMAN | — | **no**, too thin |
 
-So of four real sentences from a neighbour: one wrong card, one fixed, two missed. `--concept-rate` on
-our own case set stays at 7/7 with 0/4 false matches, because our case set is written in our own words.
-That is exactly the weakness this run exposes, and the reason the number on the front page is labelled
-as self-labelled.
+So of four real sentences from a neighbour: one right, two unmatched, and the fourth unmatched instead of
+wrongly carded. `--concept-rate` on our own case set stays at 7/7 with 0/4 false matches, because our case
+set is written in our own words. That is exactly the weakness this run exposes, and the reason the number
+on the front page is labelled as self-labelled.
 
-## The wrong card, and why it is not fixed yet
+## The wrong card, and the change that fixed it
 
 Sentence 1 is about binding a signature to a decision and a timestamp. It landed on `receipt_size_binding`,
 which is about a receipt not binding tree size and leaf index. The cause is mechanical: the matcher also
-scores field names, and the word "receipt" appears in that card's field name. Any sentence containing
-"receipt" therefore gets a fraction of that card for free.
+scores words taken from the card's own prose, and both "receipt" and "signed" sit in that card's text. Two
+ordinary words were enough to reach the threshold, so the card was reached for free.
 
-The honest fix is to require a size or index word before that card can score. It is not done here because
-the same field-name scoring runs across the 26 rows already published, and changing it silently would
-move cards under rows that were quoted and checked against the old behaviour. That change needs its own
-commit, its own before-and-after table, and a re-read of the affected rows — not a patch slipped in while
-pinning a digest.
+The first attempt was to cap the prose score at 1. That fixed sentence 1, and cost more than it bought:
+across the 21 cards' own prose, 16 changed and most of them stopped matching any card at all. A long
+paragraph about a card should still reach that card; that is what the prose words are for.
+
+What shipped is a two-step: one distinct prose word scores 1, three distinct words score 2. Measured on the
+same 21 paragraphs:
+
+| | Count |
+| - | ----- |
+| still reaches its own card | 19 of 21 |
+| loses a spurious extra card | 15 |
+| no longer reaches its own card | 2 — `GAP-07` ("We require scope; this is not a gap") and `GAP-13` ("We have a stage field and can check that it is present") |
+
+Both losses are our own summary lines rather than a stranger's sentence, and neither is a sentence a
+reader would send in. The neighbour's sentence now returns `HUMAN`: it names no size, no index and no
+field, so there is nothing deterministic to decide, and asking for a person is the answer this bench owes
+when it cannot tell.
+
+Two cards lost their own twin sentence under the new rule — `GAP-01` ("the registry root that the registry
+authority signs under") and `GAP-16` ("stakeholder evidence from the notified body") — because each named
+its field in two plain words without the underscore. Rather than loosen the score again, the two phrases
+were added to the alias table, which is the place the repository keeps wording that must reach a card.
+`twin_check.py` is back to 21 of 21, and the lookalikes still land nowhere.
+
+A selftest case pins it: `a_neighbours_binding_sentence_does_not_reach_the_size_card`. Field names still
+reach their cards (`field_name_reaches_its_card`, all 21), which is the guarantee the 26 published rows
+depended on. 19 checks pass.
 
 ## The fix that was made
 

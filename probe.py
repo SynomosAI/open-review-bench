@@ -92,6 +92,11 @@ EN_ALIASES = {
     "tree size": "receipt_size_binding", "tree_size": "receipt_size_binding",
     "size binding": "receipt_size_binding", "unprotected header": "receipt_size_binding",
     "receipt size": "receipt_size_binding", "signed root": "receipt_size_binding",
+    # Added 2026-12-06 with the prose-score change below. These two cards' own twin sentences named
+    # the field in two words without the underscore ("registry root", "stakeholder evidence"); when
+    # two prose words stopped being enough, those two sentences fell out, so the phrases are named here.
+    "registry root": "registry_root", "registry authority": "registry_root",
+    "stakeholder evidence": "stakeholder_evidence", "evidence from stakeholders": "stakeholder_evidence",
 }
 
 ZH_ALIASES = {
@@ -185,11 +190,21 @@ def match(text, gaps, subjects):
         for en_key, en_field in EN_ALIASES.items():
             if en_field == field and _phrase(en_key, low):
                 score += 2
+        # Words from the card's own prose are the weakest signal, and one word decides nothing: three
+        # distinct words score 2, and anything less scores 1. Two ordinary words used to be enough,
+        # which is how a sentence about a signature binding a decision landed on GAP-21 (tree size):
+        # "receipt" and "signed" both sit in that card's text. Naming the field, or a phrase in the
+        # alias table, is still what carries a card.
+        bag = 0
         for w in words:
             if w in STOP or len(w) < 6:
                 continue
             if w in en:
-                score += 1
+                bag += 1
+        if bag >= 3:
+            score += 2
+        elif bag >= 1:
+            score += 1
         for zh, mapped in ZH_ALIASES.items():
             if mapped == field and any(zh in c for c in cjk):
                 score += 2
@@ -382,6 +397,13 @@ def selftest():
         match("in order to check the record", gaps, subjects)[0] == []
         and reply("our tool guarantees no mistakes https://example.com python expected PASS",
                   gaps, subjects, "records/all.jsonl")[0] == "known-subject")
+    # 2026-12-06: the first sentence we ever took from a neighbour. It is about a signature binding a
+    # decision and a timestamp, and it used to land on GAP-21 (tree size) because "receipt" and "signed"
+    # both sit in that card's prose. The bag cap fixed it; this case keeps it fixed.
+    checks["a_neighbours_binding_sentence_does_not_reach_the_size_card"] = "GAP-21" not in [
+        r["card"] for r in match(
+            "A valid receipt proves that the selected private key signed the exact recorded decision "
+            "and timestamp for the recorded subject/action.", gaps, subjects)[0]]
 
     print(json.dumps({"ok": all(checks.values()), "checks": checks}, ensure_ascii=False, indent=2))
     return 0 if all(checks.values()) else 1

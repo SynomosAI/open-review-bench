@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T00:53:13+0800",
+ "at": "2026-12-06T02:02:52+0800",
  "stations": [
   {
    "station": "environment",
@@ -10,7 +10,7 @@
   {
    "station": "probe self-test",
    "ok": true,
-   "detail": "18 checks",
+   "detail": "19 checks",
    "extra": {
     "checks": {
      "english_gap_field_hits_card": true,
@@ -30,7 +30,8 @@
      "different_gaps_stay_different_cards": true,
      "cards_never_repeat_in_one_match": true,
      "concept_paraphrases_hit_cards": true,
-     "concept_negative_controls": true
+     "concept_negative_controls": true,
+     "a_neighbours_binding_sentence_does_not_reach_the_size_card": true
     }
    }
   },
