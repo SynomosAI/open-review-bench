@@ -692,6 +692,8 @@ def problems(doc=None):
             out.append("the page does not say which tag closed the block a quotation crosses")
         if stitch_note(doc) not in page_text:
             out.append("the page does not say whether the quoted sentence crosses a block boundary")
+        if label_note(doc) not in page_text:
+            out.append("the page does not count its own labels")
         if map_coverage_note(doc) not in page_text:
             out.append("the page does not say how many rows carry a mapping")
         if backing_note(doc) not in page_text:
@@ -756,6 +758,8 @@ def problems(doc=None):
             out.append("the Chinese page does not say which tag closed the block a quotation crosses")
         if stitch_note_zh(doc) not in zh:
             out.append("the Chinese page does not say whether a quoted sentence crosses a block")
+        if label_note_zh(doc) not in zh:
+            out.append("the Chinese page does not count its own labels")
         if map_coverage_note_zh(doc) not in zh:
             out.append("the Chinese page does not say how many rows carry a mapping")
         if backing_note_zh(doc) not in zh:
@@ -1763,6 +1767,46 @@ def map_coverage_note_zh(doc):
             % (len(mapped), n, n - len(mapped), "、".join(sorted(mapped)), cells, parts))
 
 
+def label_tally(doc):
+    """Every row carries one word as its label. The tally is the whole of what those words say."""
+    tally = {}
+    for r in doc["rows"]:
+        v = str(r.get("label") or "").strip()
+        tally[v] = tally.get(v, 0) + 1
+    return tally
+
+
+def label_note(doc):
+    tally = label_tally(doc)
+    n = len(doc["rows"])
+    named = {k: v for k, v in tally.items() if k}
+    parts = ", ".join("%s %d" % (k, v) for k, v in sorted(named.items(), key=lambda kv: (-kv[1], kv[0])))
+    unnamed = tally.get("", 0)
+    head = ("Each of the %d rows is labelled with one word, and the labels divide them as: %s."
+            % (n, parts))
+    if unnamed:
+        head += (" %d row%s carr%s no label at all, so %s position in that division is not on the "
+                 "page." % (unnamed, "" if unnamed == 1 else "s", "ies" if unnamed == 1 else "y",
+                            "its" if unnamed == 1 else "their"))
+    return (head + " This page defines none of these words and publishes no order between them: a reader "
+            "who wants to know whether one label is stronger than another has only the rows themselves to "
+            "go by. The definitions are not written here because they are a decision about what this table "
+            "claims, not a count, and that decision is not ours to make on the page's behalf.")
+
+
+def label_note_zh(doc):
+    tally = label_tally(doc)
+    n = len(doc["rows"])
+    named = {k: v for k, v in tally.items() if k}
+    parts = "、".join("%s %d" % (k, v) for k, v in sorted(named.items(), key=lambda kv: (-kv[1], kv[0])))
+    head = "%d 行每行只挂一个词，这些词把行分成：%s。" % (n, parts)
+    if tally.get("", 0):
+        head += "另有 %d 行一个词都没挂，它们在这次划分里的位置页面上没有。" % tally.get("", 0)
+    return (head + " 这几个词本页一个都没定义，也没有公布它们的强弱次序：读者想知道哪个词比哪个词重，"
+            "只能去看行本身。定义不写在这里，是因为它是对\u201c这张表主张什么\u201d的决定，不是一个计数，"
+            "不该由页面替人下。")
+
+
 def aspect_rows(doc):
     tally = {}
     for r in doc["rows"]:
@@ -2765,6 +2809,7 @@ def zh_block(doc=None):
     out.append(row_sites_note_zh(doc))
     out.append(backing_note_zh(doc))
     out.append(map_coverage_note_zh(doc))
+    out.append(label_note_zh(doc))
     out.append("")
     out.append(aspect_note_zh(doc))
     out.append("")
@@ -2910,6 +2955,7 @@ def render(doc=None):
     out.append(row_sites_note(doc))
     out.append(backing_note(doc))
     out.append(map_coverage_note(doc))
+    out.append(label_note(doc))
     out.append("")
     out.append(aspect_note(doc))
     out.append("")
@@ -3429,6 +3475,12 @@ def selftest():
     _b2 = {"rows": [{"id": "a", "verified_by": "us"}, {"id": "b", "verified_by": "a reviewer"}]}
     _b3 = {"rows": [{"id": "a", "verified_by": "us"}, {"id": "b"}]}
     _m = {"rows": [{"id": "a", "maps": {"x": "Partial", "y": "Conceptual"}}, {"id": "b"}]}
+    _l = {"rows": [{"id": "a", "label": "Partial"}, {"id": "b", "label": "Partial"},
+                   {"id": "c", "label": "Unsupported"}, {"id": "d"}]}
+    c["a_row_with_no_label_is_named_as_unlabelled"] = (
+        "Partial 2, Unsupported 1" in label_note(_l)
+        and "1 row carries no label" in label_note(_l)
+        and label_tally(_l).get("") == 1)
     c["an_unmapped_row_is_counted_as_unmapped"] = (
         "1 of the 2 rows carry a mapping" in map_coverage_note(_m)
         and "2 mapped cells" in map_coverage_note(_m)

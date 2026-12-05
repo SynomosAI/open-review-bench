@@ -202,6 +202,7 @@
 这 26 行是从 17 个不同的站、26 份不同的文档读来的，没有两行同用一份文档，没有一行被数了两遍；最大的一个站独自撑着 4 行（raw.githubusercontent.com：falsify、in-toto-threshold、spdx-3-completeness、verievals）。同一个站不等于同一个发布者——代码托管站尤其不是——所以这个数说的是读得有多集中，不是那些页面上的话由谁定。
 26 行背后都是同一个答案“us”，这个字段从建表至今只装过这一个值。所以这张表里没有一行是由我们以外的人核过的——这一栏能说的到此为止。
 5 / 26 行带了到对方判据的映射，另外 21 行没有：aat、aip、biscuit、macaroons、rfc9396。10 个映射格里，判读是 Conceptual 5、Partial 5，没有任何一格说我们完整满足某条判据。没有映射的行只说缺什么，不说它没过哪条判据——所以这张表是深浅不一的缺口清单，不是一张矩阵。
+26 行每行只挂一个词，这些词把行分成：Conceptual 12、Partial 7、Unsupported 7。 这几个词本页一个都没定义，也没有公布它们的强弱次序：读者想知道哪个词比哪个词重，只能去看行本身。定义不写在这里，是因为它是对“这张表主张什么”的决定，不是一个计数，不该由页面替人下。
 
 每种缺口靠几行撑着，记在册上：no_verifier 靠 6 行（assay-metrics、rfc9943、scitt-ai-receipt、touchstone、vc-dm-2、wimse_chain）；no_threshold 靠 3 行（falsify、in-toto-threshold、tuf-threshold）；no_binding 靠 2 行（c2pa-2-2、spdx-3-completeness）；no_deployment 靠 2 行（sigstore-policy-controller、spire）；no_execution 靠 2 行（ai-act-12、aip）；no_implementation 靠 2 行（biscuit、rge-bench）；no_parser 靠 2 行（aat、rfc9396）；no_transparency_log 靠 2 行（sigstore-rekor、verievals）；no_analysis 靠 1 行（macaroons）；no_mapping 靠 1 行（aivs）；no_provenance 靠 1 行（slsa）；no_runtime 靠 1 行（openfga）；no_weights 靠 1 行（scorecard）。5 / 13 种只靠一行（no_analysis、no_mapping、no_provenance、no_runtime、no_weights）；对这些种类说一句关于“这类”的话，其实就是说一个页面。
 
