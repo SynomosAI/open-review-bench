@@ -1,5 +1,5 @@
 {
- "commit": "abc8fd2d5e5fb2c32a9526159ec6a21efda21895",
+ "commit": "b8c1029cf60e7424515ac3782f1e29954297ec42",
  "entries": {
   ".gitattributes": "dbd1727fb3aab475b859aa53339bc1eaa8dce0b4",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -177,7 +177,7 @@
   "outreach/review-request.zh-CN.md": "eafa216874ef6e1db7cda77ca4b85cbfe8a16b57",
   "outreach/tl-database-reading.md": "869d1eb1e0ab22a69c9f463f9d82d4fee97e2d54",
   "outreach_check.py": "6d16e4cf76c2528c97b7fee0d50caab9fee5a505",
-  "outward/last-probe.json": "f13b730b28ac812d6a03988190e57298df28d2fc",
+  "outward/last-probe.json": "ccac7e9c66694d63aa4b4f9dd06915b3673e952e",
   "outward/surfaces.json": "ed6c8fee0773e10ea6a827c475fb2c28e42e0860",
   "outward_check.py": "6ab3b0c01308a437a463d324acd59b2a6a35db53",
   "outward_probe.py": "29712be796d57b226f229d2bd5e64d322222b739",
@@ -185,7 +185,7 @@
   "panorama/ignored.json": "bd0ebb7969ee3ddb12ce774f8a2dd40b8d51f934",
   "pins_fetch.py": "a8e8720d97622823d6eeb5f6d6cfd34f096d4571",
   "probe.py": "a38c635253768465d3bbc62f625469aaabef72d0",
-  "publish/inventory.json": "327719489607127f9f70906f15e91fc33a033e05",
+  "publish/inventory.json": "d7f925c91e57531e17588d7666fa1208e9d386c7",
   "publish/tarball_check.py": "d762d31100a0e82584d831c9b19b2bba718f387b",
   "publish_parity.py": "46052b1e2d0c6ce8b1d84a1896d706f9bdc76b36",
   "receive/identity.py": "aed5fbdc4e7599e1cdcd236505ecaae599edc2de",
