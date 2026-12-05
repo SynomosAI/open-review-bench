@@ -692,6 +692,8 @@ def problems(doc=None):
             out.append("the page does not say which tag closed the block a quotation crosses")
         if stitch_note(doc) not in page_text:
             out.append("the page does not say whether the quoted sentence crosses a block boundary")
+        if depth_note(doc) not in page_text:
+            out.append("the page does not say how many times each row has been read")
         if thin_note(doc) not in page_text:
             out.append("the page does not say which rows come from a page with almost no markup blocks")
         if partial_note(doc) not in page_text:
@@ -742,6 +744,8 @@ def problems(doc=None):
             out.append("the Chinese page does not say which tag closed the block a quotation crosses")
         if stitch_note_zh(doc) not in zh:
             out.append("the Chinese page does not say whether a quoted sentence crosses a block")
+        if depth_note_zh(doc) not in zh:
+            out.append("the Chinese page does not say how many times each row has been read")
         if thin_note_zh(doc) not in zh:
             out.append("the Chinese page does not say which rows rest on almost no markup blocks")
         if partial_note_zh(doc) not in zh:
@@ -1424,6 +1428,64 @@ def stitch_note_zh(doc):
     return ("引文能算一句话，得是页面自己写成一句：%d / %d 行记下了引用的那句里跨了几个块边界，"
             "其中 %d 行至少跨一个，最多跨 %d 个。跨了的地方，词还是页面自己的，但把它连成一句是我们接的。"
             % (len(known), len(rows), len(stitched), worst))
+
+
+def reading_depth(text):
+    """How many separate readings of a row are on record, by row id.
+
+    A row read once and never again is a claim from a single look at someone else's page. The table
+    already keeps every reading; what it never said is which rows have only ever been looked at once.
+    """
+    depth = {}
+    for ln in history_lines(text):
+        try:
+            line = json.loads(ln)
+        except ValueError:
+            continue
+        for rid in (line.get("ctx_sha") or line.get("quote_sha") or {}):
+            depth[rid] = depth.get(rid, 0) + 1
+    return depth
+
+
+def depth_rows(doc, text):
+    depth = reading_depth(text)
+    rows = [r for r in doc["rows"] if r.get("id") in depth]
+    once = [r for r in rows if depth[r["id"]] == 1]
+    return depth, rows, once
+
+
+def depth_note(doc, text=None):
+    depth, rows, once = depth_rows(doc, text if text is not None else
+                                   open(HISTORY, encoding="utf-8").read())
+    if not rows:
+        return "No reading of any row is on record, so nothing is said about depth."
+    vals = [depth[r["id"]] for r in rows]
+    if min(vals) == max(vals):
+        return ("How many times each row has been read is on record: every one of the %d rows has %d "
+                "readings, all equal, because each reading covers every row. This measure therefore "
+                "tells nothing apart between rows, and is printed so that the fact it tells nothing "
+                "apart is on the page and not assumed." % (len(rows), vals[0]))
+    return ("How many times each row has been read is on record: of %d rows, %d have been read once "
+            "only (%s); the shallowest row has %d readings and the deepest %d. A row read once is one "
+            "look at someone else's page, and the table says which rows those are."
+            % (len(rows), len(once), ", ".join(sorted(r["id"] for r in once)) or "none",
+               min(vals), max(vals)))
+
+
+def depth_note_zh(doc, text=None):
+    depth, rows, once = depth_rows(doc, text if text is not None else
+                                   open(HISTORY, encoding="utf-8").read())
+    if not rows:
+        return "没有任何一行的读数在记录里，所以这里不谈读了几次。"
+    vals = [depth[r["id"]] for r in rows]
+    if min(vals) == max(vals):
+        return ("每行被读过几次也记在册上：%d 行全部是 %d 次，次数一样多，因为每次读数都覆盖所有行。"
+                "所以这个数分不开任何两行；印出来是为了让\"它分不开\"这件事在页面上，而不是靠人假定。"
+                % (len(rows), vals[0]))
+    return ("每行被读过几次也记在册上：%d 行里 %d 行只读过一次（%s）；读得最少的一行 %d 次，最多的一行 %d 次。"
+            "只读一次，就是对别人页面的单次一瞥，这张表把是哪几行说出来。"
+            % (len(rows), len(once), "、".join(sorted(r["id"] for r in once)) or "无",
+               min(vals), max(vals)))
 
 
 def thin_note(doc):
@@ -2356,6 +2418,8 @@ def zh_block(doc=None):
     out.append("")
     out.append(block_note_zh(doc))
     out.append("")
+    out.append(depth_note_zh(doc))
+    out.append("")
     out.append(thin_note_zh(doc))
     out.append("")
     out.append(partial_note_zh(doc))
@@ -2490,6 +2554,8 @@ def render(doc=None):
     out.append(window_note(doc))
     out.append("")
     out.append(block_note(doc))
+    out.append("")
+    out.append(depth_note(doc))
     out.append("")
     out.append(thin_note(doc))
     out.append("")
@@ -2992,6 +3058,15 @@ def selftest():
         "1 cut by a heading are not judged this way" in join_note({"rows": [
             {"id": "x", "quote_parts": ["Feature flags", "body"],
              "quote_heading_between": ["Feature flags"]}]}))
+    _h = chr(10).join([json.dumps({"ctx_sha": {"a": "x", "b": "y"}}),
+                       json.dumps({"ctx_sha": {"a": "z"}})])
+    c["reading_depth_counts_the_lines_that_name_a_row"] = reading_depth(_h) == {"a": 2, "b": 1}
+    c["a_row_read_once_is_listed_by_name"] = (
+        "1 have been read once only (b)" in depth_note({"rows": [{"id": "a"}, {"id": "b"}]}, _h))
+    c["an_uniform_depth_says_it_tells_nothing_apart"] = (
+        "tells nothing apart" in depth_note({"rows": [{"id": "a"}, {"id": "b"}]},
+                                            chr(10).join([json.dumps({"ctx_sha": {"a": "x", "b": "y"}}),
+                                                          json.dumps({"ctx_sha": {"a": "x", "b": "y"}})])))
     c["a_page_with_one_block_is_named"] = (
         "1 of 2 rows come from a page with fewer than three" in thin_note({"rows": [
             {"id": "x", "page_blocks": 1}, {"id": "y", "page_blocks": 9}]}))

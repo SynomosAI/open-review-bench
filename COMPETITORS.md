@@ -60,6 +60,8 @@ The width above is what the reader takes, not what every page has: 1 of 26 rows 
 
 A window is a width, not a paragraph: the text we quote from arrives with every line break already collapsed, so counting paragraphs on it can only ever give zero, and an earlier version of this page did exactly that. This count is taken from a second reading of the same bytes that keeps block boundaries: 26 of 26 rows carry it, 18 of those span at least one boundary, and the widest window spans 21. A boundary here is a markup position -- where the page closed some block-level tag, and nowhere else -- so this says how many markup blocks were read together, nothing about paragraphs and nothing about sections.
 
+How many times each row has been read is on record: every one of the 26 rows has 14 readings, all equal, because each reading covers every row. This measure therefore tells nothing apart between rows, and is printed so that the fact it tells nothing apart is on the page and not assumed.
+
 4 of 26 rows come from a page with fewer than three markup blocks in its whole body: scitt-ai-receipt (1), in-toto-threshold (1), verievals (1), spdx-3-completeness (1). On those rows the block counts above describe how coarse the markup is, not paragraphs, and nothing on this page should be read as a statement about their paragraphs.
 
 A window that cuts a block says so: 26 of 26 rows record how much of the block at each end the window leaves out, 24 begin part-way through a block, 21 end part-way through one, and the largest such cut is 109397 characters. A block entered halfway is still the page's own words, but what came before it in that block is not in the record.
