@@ -1,5 +1,5 @@
 {
- "commit": "3fdb0f3e520b62f747ffb610f40a6683ceaec738",
+ "commit": "98d1eb76407c70b2c4b78b84d2824128653a864e",
  "entries": {
   ".gitattributes": "dbd1727fb3aab475b859aa53339bc1eaa8dce0b4",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -195,7 +195,7 @@
   "panorama/ignored.json": "bd0ebb7969ee3ddb12ce774f8a2dd40b8d51f934",
   "pins_fetch.py": "a8e8720d97622823d6eeb5f6d6cfd34f096d4571",
   "probe.py": "cd6de78ac98ef5a0beae634947906bd772392604",
-  "publish/inventory.json": "153befe6ef00c446a9bf5de8638cfc45b4f3efed",
+  "publish/inventory.json": "3d39f4d306b3e9514ac1eb3bcdb18331daf8abf3",
   "publish/tarball_check.py": "d762d31100a0e82584d831c9b19b2bba718f387b",
   "publish_parity.py": "46052b1e2d0c6ce8b1d84a1896d706f9bdc76b36",
   "receive/identity.py": "aed5fbdc4e7599e1cdcd236505ecaae599edc2de",
@@ -322,8 +322,8 @@
   "uc30/run.py": "575471da8294dff70877f9acfe902d92adfad8dd",
   "uc30/tools/add_boundary.py": "90b55da3a619326fac4409c2f329e5f07517868c",
   "uc30/tools/add_boundary2.py": "6b485abe3599026c1e78d43138d74bae64d9564b",
-  "uc30/tools/code_coverage.json": "f1deba96fcc3825e9722dcba09c367b60cc0286c",
-  "uc30/tools/code_coverage.py": "93ee867abc3311c002dac218de1b213b982357e0",
+  "uc30/tools/code_coverage.json": "07f51c156757102c7cea357be06a2606e84212cb",
+  "uc30/tools/code_coverage.py": "5edd2c49c57c2cb9ce90b9e248dab93ad4a0784a",
   "uc30/tools/consistency_selfcheck.py": "677e07ad92b06a0213da91623354b84ae1945277",
   "uc30/tools/contract_battery.json": "ddf5e050838d32e36eac11788cb2ee9eab6762c5",
   "uc30/tools/contract_battery.log": "8032bd1dd0c6732b1beb9c30692397018fdd89fc",
