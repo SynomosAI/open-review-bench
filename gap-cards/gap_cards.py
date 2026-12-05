@@ -48,6 +48,8 @@ THEORY_OF = {
     # unit-of-interop: the card is a field that must be present for two parties to compare at all
     "scope_present": "unit-of-interop",
     "scope_covers_act": "unit-of-interop",
+    "independent_replay": "no-trust",
+    "receipt_size_binding": "no-trust",
 }
 
 # field, status, ours(EN), why(EN), who(EN), ours(ZH), why(ZH), who(ZH)
@@ -128,6 +130,22 @@ CARDS = [
      "S10 verifier declaration", "Analogous: a verifier version can be declared, but whether an external verifier conforms needs external recognition",
      "external reviewer / accreditation body",
      "S10 判器声明", "同构：判器版本可声明，但外部判器是否符合规范需外部认定", "外部评审 / 认可机构"),
+    # GAP-20 is not a UC30 field. Added 2026-12-05 so that a sentence about an
+    # outside replay of an evidence kit lands on a card instead of on HUMAN.
+    ("independent_replay", A,
+     "one outside replay on two environments (r12)",
+     "Analogous: we keep who ran a kit and on what, but whether a run is independent of us is not something we decide - prior contact, the same account or a shared machine all bear on it",
+     "a third party with no prior relationship to us, or an organisation able to attest to the replayer's independence",
+     "一次外部复跑、两台环境（r12）",
+     "同构：我们留有『谁在什么环境跑的』记录，但『该次跑是否独立于我们』我们不判——既往往来、同一账号、同一台机都会影响",
+     "与我们无往来的第三方，或能证明复跑者独立性的机构"),
+    ("receipt_size_binding", A,
+     "checkpoint-bound receipt (our reader refuses a size without a signed head)",
+     "Analogous: a receipt keeps tree size and leaf index in the unprotected header, so the signature does not bind them; we bind them with a signed checkpoint, but a receipt on its own cannot be fixed by a reader",
+     "the SCITT/COSE specification authors, or a transparency service that signs size and index into the protected header",
+     "需签名的 checkpoint 才绑得住（我们的读器拒绝无签名头时的尺寸）",
+     "同构：收据把树尺寸与叶序放在未保护头，签名不覆盖它们；我们靠签名 checkpoint 绑住，但单张收据不是读器能修的",
+     "SCITT/COSE 规范作者，或把尺寸与叶序签进保护头的透明服务"),
 ]
 
 RERUN = "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory"
@@ -156,7 +174,7 @@ def build(outdir):
     ts = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
     n, c, a, f = counts(rows)
     L = [
-        "# Gap cards · UC30, 19 fields",
+        "# Gap cards · %d fields: UC30's 19, plus one for replay claims" % n,
         "",
         "> Generated %s · %d cards · covered %d / analogous %d / undecidable %d" % (ts, n, c, a, f),
         "> 生成于 %s · %d 张卡 · 覆盖 %d / 同构 %d / 判不了 %d" % (ts, n, c, a, f),
@@ -164,6 +182,12 @@ def build(outdir):
         "> This is us naming our own limits, not a finding against UC30. Each card states why we cannot",
         "> decide it, who can, and how to rerun once they do.",
         "> 这是我们的自我点名，不是对 UC30 的缺陷认定。每张卡都写明：凭什么判不了、谁判得了、补上后怎么复跑。",
+        "",
+        "> `independent_replay` (GAP-%02d) is not a UC30 field. It was added on 2026-12-05 so that a" % n,
+        "> sentence about an outside replay lands on a card instead of on `HUMAN`. It states that we",
+        "> cannot decide independence - not that we decided it.",
+        "> `independent_replay`（GAP-%02d）不是 UC30 字段，2026-12-05 补入，只为让『外部复跑』这类句子" % n,
+        "> 落在卡上而不是落在 `HUMAN`。它说的是我们判不了独立性，不是我们判过了。",
         "",
         "| Card | Field | Status | What we have | Why we cannot decide | Who can close it | Theory |",
         "|---|---|---|---|---|---|---|",
@@ -174,7 +198,7 @@ def build(outdir):
             r["why_undecidable_en"], r["who_could_close_en"], THEORY[r["theory"]]))
     L += ["", "## Rerun / 复跑", "", "`" + RERUN + "`", "",
           "---", "",
-          "# 缺口卡 · UC30 十九字段（中文）", "",
+          "# 缺口卡 · %d 个字段：UC30 十九个，加一个 SCITT 复跑" % n, "",
           "| 卡号 | 字段 | 状态 | 我们的对应 | 为什么判不了 | 谁来关门 | 对应理论 |",
           "|---|---|---|---|---|---|---|"]
     for r in rows:
@@ -194,7 +218,7 @@ def selftest():
     md = open(os.path.join(tmp, "gap_cards.md"), encoding="utf-8").read()
     _, c, a, f = counts(rows)
     checks = {
-        "nineteen": n == 19,
+        "card_count_matches_table": n == len(CARDS),
         "every_card_has_owner": all(r["who_could_close"] for r in rows if r["status"] != C),
         "every_card_has_rerun": all(r["rerun"] for r in rows),
         "theory_values_known": all(r["theory"] in THEORY for r in rows),
@@ -202,7 +226,7 @@ def selftest():
         "no_false_claim": all(not r["proves"] for r in rows),
         "bilingual": all(r["why_undecidable_en"] and r["who_could_close_en"] for r in rows),
         "english_first": md.index("| Card |") < md.index("| 卡号 |"),
-        "counts_sum_to_nineteen": c + a + f == 19,
+        "counts_sum_to_card_count": c + a + f == n,
     }
     print(json.dumps({"ok": all(checks.values()), "checks": checks,
                       "counts": {"covered": c, "analogous": a, "undecidable": f}},
