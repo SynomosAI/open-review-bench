@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Review Bench — Report Wall</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#0b1e3a;color:#fff}
+main{max-width:880px;margin:0 auto;padding:32px 20px}
+h1{font-size:28px;margin:0 0 8px}
+.sub{color:#c9a227;margin:0 0 24px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.stat{background:#12294d;border:1px solid #c9a227;border-radius:10px;padding:14px 18px;min-width:140px}
+.stat b{font-size:26px;display:block}
+.filters button{background:#12294d;color:#fff;border:1px solid #c9a227;border-radius:999px;padding:8px 16px;margin:0 8px 16px 0;cursor:pointer}
+.filters button.active{background:#c9a227;color:#0b1e3a}
+.card{background:#12294d;border:1px solid #33507e;border-radius:10px;padding:16px 18px;margin-bottom:12px}
+.card a{color:#c9a227}
+.tag{display:inline-block;border:1px solid #c9a227;border-radius:999px;padding:2px 10px;font-size:12px;margin-left:8px}
+.entry{display:inline-block;background:#c9a227;color:#0b1e3a;font-weight:700;border-radius:10px;padding:12px 20px;text-decoration:none;margin-top:16px}
+</style>
+</head>
+<body>
+<main>
+<h1>Open Review Bench</h1>
+<p class="sub">One sentence in, one scoped verdict out. Missing evidence is not a pass.</p>
+<div class="stats">
+<div class="stat"><b>4</b>outside records</div>
+<div class="stat"><b>8</b>external rerun receipts</div>
+<div class="stat"><b>8</b>outside projects run</div>
+<div class="stat"><b>7</b>integrated layers</div>
+</div>
+<div class="filters">
+<button class="active" data-f="all">All</button>
+<button data-f="pass">PASS within scope</button>
+<button data-f="closed">INCONCLUSIVE, later closed</button>
+<button data-f="prototype">Scoped prototype claim</button>
+</div>
+<div id="cards">
+<div class="card" data-kind="pass"><a href="https://github.com/SynomosAI/open-review-bench/issues/26">Creduent key rotation sample</a><span class="tag">PASS within scope</span><p>Rotation sample verified within its stated scope; delegation token chain verified within scope.</p></div>
+<div class="card" data-kind="pass"><a href="https://github.com/SynomosAI/open-review-bench/issues/25">Konrad Gruszka public rerun record</a><span class="tag">PASS within scope</span><p>Public run record across five Pythons with archive digest.</p></div>
+<div class="card" data-kind="prototype"><a href="https://github.com/SynomosAI/open-review-bench/issues/24">AER-1 first outside record</a><span class="tag">Scoped prototype claim</span><p>First outside review request filed by its author.</p></div>
+<div class="card" data-kind="closed"><a href="https://github.com/SynomosAI/open-review-bench/issues/23">DSTE rollback record</a><span class="tag">INCONCLUSIVE, later closed</span><p>Closed once the negative control arrived.</p></div>
+</div>
+<a class="entry" href="https://github.com/SynomosAI/open-review-bench/issues/new/choose">File a claim</a>
+<p>Integrated run: provenance, instrument, cases, silent failures, claim, external rerun, release surface. <a href="https://github.com/SynomosAI/open-review-bench/blob/main/INTEGRATED-RUN.md">Read the layers</a></p>
+</main>
+<script>
+document.querySelectorAll('.filters button').forEach(function(b){
+b.addEventListener('click',function(){
+document.querySelectorAll('.filters button').forEach(function(x){x.classList.remove('active')});
+b.classList.add('active');
+var f=b.getAttribute('data-f');
+document.querySelectorAll('.card').forEach(function(c){
+c.style.display=(f==='all'||c.getAttribute('data-kind')===f)?'block':'none';
+});
+});
+});
+</script>
+</body>
+</html>
