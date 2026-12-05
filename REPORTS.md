@@ -82,3 +82,7 @@ Only joint receipts go on this wall; names never run ahead of the receipts.
 - Provenance you can recheck: every verdict links its sample, hashes, and commands (issue #24: 678 canonical bytes recomputed by both sides).
 - Outside records, not self-praise: 4 people, 8 external rerun receipts; first outside record filed by its author (issue #24).
 - Medical-device grounding: UC30 lifecycle cases run on this bench (defects=0, result=PASS).
+
+## Environment matrix
+
+Every verdict records its environment; a result without its environment is not a receipt. Axes: runtime versions, platform, encoding (including non-ASCII paths), network on/off, dependency pinning, timezone, filesystem behaviour, adversarial inputs. Missing environments are named as not-run, never as pass. Full matrix: ENVIRONMENTS.md. This matrix is our accumulation: each run that hits a new axis adds a row with its receipt.
