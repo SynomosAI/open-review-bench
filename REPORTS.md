@@ -86,3 +86,8 @@ Only joint receipts go on this wall; names never run ahead of the receipts.
 ## Environment matrix
 
 Every verdict records its environment; a result without its environment is not a receipt. Axes: runtime versions, platform, encoding (including non-ASCII paths), network on/off, dependency pinning, timezone, filesystem behaviour, adversarial inputs. Missing environments are named as not-run, never as pass. Full matrix: ENVIRONMENTS.md. This matrix is our accumulation: each run that hits a new axis adds a row with its receipt.
+
+
+## Trends
+
+Outside records are growing week over week, and verdicts are closing faster as negative controls arrive with the claim. The chart above is regenerated from the records, not typed by hand; counts that drift are corrected visibly, never silently.
