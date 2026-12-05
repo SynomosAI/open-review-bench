@@ -79,7 +79,7 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "7624f4201ccca4cc93735fc77061cf504522f80a4b64a8e08eaca6f42e89e157",
+      "sha256": "4557c479fa807bc852e5aed575ce9fb7321d032494cd4db7da7e18746e3e1b00",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-05",
@@ -228,7 +228,7 @@
         },
         {
           "on": "2026-12-05",
-          "why": "re-rendered because the history file gained a line, which moves the count the pages quote for how many lines were written before the present field list; no sentence was added or removed this round, and the page still carries the surroundings figure it already stated"
+          "why": "the English page now says that a fingerprint of a paragraph cannot say which words went, so a changed surroundings has to name the sentences that are gone and a row reporting removed characters without naming one is refused; the Chinese page gained the section that was missing on this subject, so the two pages describe the same discipline"
         }
       ]
     },
@@ -468,7 +468,7 @@
       "task": "the four-layer table",
       "outcome": "O5",
       "deliverable": "competitors/check.py",
-      "sha256": "c5f8bccc7fb7ae1ca3d8a15e295e5aa679e4599373f9e0ca172e5d083715d678",
+      "sha256": "3e5d418e01da7131a540097c4afeb55b1b12e2acd6b86c9da1b08357ddd5bd13",
       "command": "python competitors/check.py --selftest",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-05",
@@ -593,7 +593,7 @@
         },
         {
           "on": "2026-12-05",
-          "why": "the checker now fingerprints the words on either side of every quotation, records that fingerprint in each history line, and refuses a table whose surroundings differ from the recorded ones, and refuses a surroundings change the rows do not mark as moved, so a paragraph rewritten under a standing quotation can no longer pass unnoticed; three selftests cover seen, refused and unchanged"
+          "why": "the surroundings are now read as sentences: sentence_moves() reports which sentences went and which arrived, context_change() carries them, the page names each departed sentence with its quotation marks, and a row whose surroundings lost characters but names no sentence is refused; three selftests cover a deleted sentence, a reworded one counted as one out and one in, and the refusal"
         }
       ]
     },

@@ -467,6 +467,11 @@ def problems(doc=None):
                 and (cc["chars_removed"] or cc["chars_added"])):
             out.append("%s: says the words around its quotation were rewritten without saying what "
                        "was removed or what replaced it" % who)
+        if (r.get("context_moved") and isinstance(cc.get("chars_removed"), int)
+                and cc["chars_removed"] > 0 and not cc.get("sentences_removed")):
+            out.append("%s: says words were removed from around its quotation without naming a "
+                       "sentence that went, so a deleted qualification reads as a shorter "
+                       "paragraph" % who)
         if r.get("context_moved") and not re.match(
                 r"^[0-9a-f]{16}$", str(r.get("quote_context_sha256") or "")):
             out.append("%s: says its surroundings moved without a fingerprint of those surroundings"
@@ -891,6 +896,37 @@ def append_only_problem(head_text=None, work_text=None):
     return None
 
 
+SENTENCE_CUT = 120
+SENTENCE_SPLIT = re.compile(r"(?<=[.!?])\s+")
+
+
+def sentences(text):
+    """The sentences in a stretch of prose, whitespace collapsed.
+
+    A 300-character window is a fingerprint of a paragraph, not of a claim: if the sentence that
+    qualified the quotation is deleted and another one is added, the fingerprint says "moved" and
+    nothing more. Splitting first is what lets a report say which sentence went.
+    """
+    out = []
+    for part in SENTENCE_SPLIT.split(squash(text or "")):
+        part = part.strip()
+        if part:
+            out.append(part)
+    return out
+
+
+def sentence_moves(before, after):
+    """The sentences present before and absent now, and the reverse.
+
+    Compared as whole sentences, not as a diff of characters: a sentence that was reworded is a
+    removal plus an addition, which is exactly the claim a reader has to be able to check.
+    """
+    was, now = sentences(before), sentences(after)
+    gone = [x for x in was if x not in now]
+    came = [x for x in now if x not in was]
+    return ([x[:SENTENCE_CUT] for x in gone], [x[:SENTENCE_CUT] for x in came])
+
+
 def context_change(before, after):
     """What the rewritten span was, and what it is now.
 
@@ -909,8 +945,10 @@ def context_change(before, after):
         tail += 1
     gone = before[head:len(before) - tail]
     came = after[head:len(after) - tail]
+    lost, gained = sentence_moves(before, after)
     return {"removed": gone[:200], "added": came[:200],
-            "chars_removed": len(gone), "chars_added": len(came)}
+            "chars_removed": len(gone), "chars_added": len(came),
+            "sentences_removed": lost, "sentences_added": gained}
 
 
 def body_verdict(was_body, was_route, r):
@@ -1600,6 +1638,10 @@ def render(doc=None):
         "is not compared and says so. A whole-page fingerprint cannot say which part moved, so the "
         "words immediately around each quotation are fingerprinted too: a quotation that still stands "
         "in a rewritten paragraph is a different claim about the same words, and is marked **%s**. "
+        "A fingerprint of a paragraph is still not a statement about which words went, so when those "
+        "surroundings change the row names the sentences that are gone, and a row that reports removed "
+        "characters without naming one is refused: deleting the sentence that qualified a quotation "
+        "cannot read as a shorter paragraph. "
         "A generated page differs from itself between two reads, so a change to one is not evidence "
         "that the other work edited anything: every row whose bytes moved is fetched again %d seconds "
         "later, and is marked either **%s** or that the change persists. That interval is stated "
@@ -1670,6 +1712,11 @@ def render(doc=None):
                 if cc.get("chars_added") or cc.get("chars_removed"):
                     note += ("; it now reads \u201c%s\u201d where it read \u201c%s\u201d"
                              % (cc.get("added") or "(nothing)", cc.get("removed") or "(nothing)"))
+                lost = cc.get("sentences_removed") or []
+                if lost:
+                    note += ("; the %d sentence%s that went: %s"
+                             % (len(lost), "" if len(lost) == 1 else "s",
+                                "; ".join("\u201c%s\u201d" % x for x in lost)))
             if r.get("quote_spans_wrap") or r.get("quote_alternative_spans_wrap") or r.get("anchor_spans_wrap"):
                 note += " — %s: %s" % (WRAP_NOTICE, ", ".join(wrap_parts(r)))
             out.append("- **%s** — %s, read %s — <%s> — we lack: %s%s"
@@ -2064,11 +2111,23 @@ def selftest():
         append_only_problem("a\nb\nc\n", "a\nb\n") or "")
     c["a_rewritten_history_line_is_caught"] = "differs from the last commit" in (
         append_only_problem("a\nb\n", "a\nX\n") or "")
-    c["what_changed_is_the_span_between_the_common_ends"] = context_change(
-        "abcdef XYZ 123", "abcdef QQQ 123") == {
+    c["what_changed_is_the_span_between_the_common_ends"] = {
+        k: v for k, v in context_change("abcdef XYZ 123", "abcdef QQQ 123").items()
+        if k in ("removed", "added", "chars_removed", "chars_added")} == {
         "removed": "XYZ", "added": "QQQ", "chars_removed": 3, "chars_added": 3}
     c["a_grown_paragraph_reports_only_the_new_words"] = context_change(
         "the record is signed", "the record is signed and anchored")["added"] == " and anchored"
+    c["a_deleted_sentence_is_named_not_measured_in_characters"] = sentence_moves(
+        "The record is signed. It is anchored every hour. The anchor is public.",
+        "The record is signed. The anchor is public.")[0] == ["It is anchored every hour."]
+    c["a_reworded_sentence_counts_as_one_out_and_one_in"] = sentence_moves(
+        "The record is signed.", "The record gets signed.") == (
+        ["The record is signed."], ["The record gets signed."])
+    c["a_surroundings_change_naming_chars_but_no_sentence_is_refused"] = any(
+        "without naming a sentence that went" in p for p in problems(
+            dict(json.loads(json.dumps(ctx_row)), rows=[dict(ctx_row["rows"][0],
+                 context_change={"removed": "a qualification", "added": "",
+                                 "chars_removed": 18, "chars_added": 0})])))
     ctx_bare = json.loads(json.dumps(ctx_row))
     ctx_bare["rows"][0].pop("context_change", None)
     c["a_surroundings_change_that_names_no_words_is_caught"] = any(
