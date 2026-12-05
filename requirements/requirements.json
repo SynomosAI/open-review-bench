@@ -79,10 +79,10 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "b04210eb413e5e9b72178cb4b4fafc3189bb609ad6631b8ae419094c37dc8945",
+      "sha256": "714e86930620835f944a42a96552058745c397729f37d5558c1ae3474e791da5",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
-      "reviewed_on": "2026-12-05",
+      "reviewed_on": "2026-12-06",
       "review_scope": "eleven rows; the counted reason beside the three abstentions no longer counts site menus as sentences",
       "verification_method": "own run, single operator",
       "history": [
@@ -229,6 +229,10 @@
         {
           "on": "2026-12-05",
           "why": "the page now says that the width is what the reader takes and not what every page has, how many rows record a window cut short by the page's own edge, how many record a shorter window without naming the edge, and how many were read before the edge was recorded"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "COMPETITORS.md now has 28 rows: rows 27-28 admit Concord and the AGT v3.6.0 release notes with verbatim quotes, passed-over sentences and named objects we lack; Allowly remains off the table because its three routes do not yield a verbatim run"
         }
       ]
     },
