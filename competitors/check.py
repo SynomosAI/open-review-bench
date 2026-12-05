@@ -692,6 +692,8 @@ def problems(doc=None):
             out.append("the page does not say which tag closed the block a quotation crosses")
         if stitch_note(doc) not in page_text:
             out.append("the page does not say whether the quoted sentence crosses a block boundary")
+        if map_coverage_note(doc) not in page_text:
+            out.append("the page does not say how many rows carry a mapping")
         if backing_note(doc) not in page_text:
             out.append("the page does not say who stands behind each row")
         if row_sites_note(doc) not in page_text:
@@ -754,6 +756,8 @@ def problems(doc=None):
             out.append("the Chinese page does not say which tag closed the block a quotation crosses")
         if stitch_note_zh(doc) not in zh:
             out.append("the Chinese page does not say whether a quoted sentence crosses a block")
+        if map_coverage_note_zh(doc) not in zh:
+            out.append("the Chinese page does not say how many rows carry a mapping")
         if backing_note_zh(doc) not in zh:
             out.append("the Chinese page does not say who stands behind each row")
         if row_sites_note_zh(doc) not in zh:
@@ -1713,6 +1717,50 @@ def backing_note_zh(doc):
     parts = ["%s（%d：%s）" % (k, len(v), "、".join(sorted(v))) for k, v in sorted(tally.items())]
     return ("每行背后是谁：%s。这个字段一共有 %d 个不同答案，所以 %d / %d 行不是只靠我们自己那个答案。"
             % ("；".join(parts), len(tally), n - len(tally.get("us", [])), n))
+
+
+def map_coverage(doc):
+    """How many rows carry a mapping onto criteria, and what those cells say.
+
+    A row can carry a `maps` dict - one verdict per criterion of the other side's scheme. Twenty-six
+    rows beside a list of thirteen gap kinds reads as a matrix; it is not one, and the difference is
+    the number below. Rows without a map say what is missing and do not say which criterion it fails.
+    """
+    mapped, cells, tally = [], 0, {}
+    for r in doc["rows"]:
+        m = r.get("maps") or {}
+        if m:
+            mapped.append(r.get("id"))
+            for v in m.values():
+                cells += 1
+                tally[str(v)] = tally.get(str(v), 0) + 1
+    return mapped, cells, tally
+
+
+def map_coverage_note(doc):
+    mapped, cells, tally = map_coverage(doc)
+    n = len(doc["rows"])
+    if not mapped:
+        return ("No row carries a mapping onto a criterion of the other side's scheme, so no row says "
+                "which criterion it fails.")
+    parts = ", ".join("%s %d" % (k, v) for k, v in sorted(tally.items()))
+    return ("%d of the %d rows carry a mapping onto the other side's criteria and the other %d carry none: "
+            "%s. Across the %d mapped cells the verdicts are %s, and no cell says we meet a criterion in "
+            "full. A row without a mapping names what is missing without saying which criterion it fails, "
+            "so the table is a list of gaps of uneven depth, not a matrix."
+            % (len(mapped), n, n - len(mapped), ", ".join(sorted(mapped)), cells, parts))
+
+
+def map_coverage_note_zh(doc):
+    mapped, cells, tally = map_coverage(doc)
+    n = len(doc["rows"])
+    if not mapped:
+        return "没有一行带映射，所以没有一行说它没过哪条判据。"
+    parts = "、".join("%s %d" % (k, v) for k, v in sorted(tally.items()))
+    return ("%d / %d 行带了到对方判据的映射，另外 %d 行没有：%s。%d 个映射格里，判读是 %s，"
+            "没有任何一格说我们完整满足某条判据。没有映射的行只说缺什么，不说它没过哪条判据——"
+            "所以这张表是深浅不一的缺口清单，不是一张矩阵。"
+            % (len(mapped), n, n - len(mapped), "、".join(sorted(mapped)), cells, parts))
 
 
 def aspect_rows(doc):
@@ -2716,6 +2764,7 @@ def zh_block(doc=None):
     out.append(limits_agree_note_zh(doc))
     out.append(row_sites_note_zh(doc))
     out.append(backing_note_zh(doc))
+    out.append(map_coverage_note_zh(doc))
     out.append("")
     out.append(aspect_note_zh(doc))
     out.append("")
@@ -2860,6 +2909,7 @@ def render(doc=None):
     out.append(limits_agree_note(doc))
     out.append(row_sites_note(doc))
     out.append(backing_note(doc))
+    out.append(map_coverage_note(doc))
     out.append("")
     out.append(aspect_note(doc))
     out.append("")
@@ -3378,6 +3428,12 @@ def selftest():
     _b1 = {"rows": [{"id": "a", "verified_by": "us"}, {"id": "b", "verified_by": "us"}]}
     _b2 = {"rows": [{"id": "a", "verified_by": "us"}, {"id": "b", "verified_by": "a reviewer"}]}
     _b3 = {"rows": [{"id": "a", "verified_by": "us"}, {"id": "b"}]}
+    _m = {"rows": [{"id": "a", "maps": {"x": "Partial", "y": "Conceptual"}}, {"id": "b"}]}
+    c["an_unmapped_row_is_counted_as_unmapped"] = (
+        "1 of the 2 rows carry a mapping" in map_coverage_note(_m)
+        and "2 mapped cells" in map_coverage_note(_m)
+        and "Conceptual 1, Partial 1" in map_coverage_note(_m)
+        and map_coverage(_m)[1] == 2 and map_coverage(_m)[0] == ["a"])
     c["one_answer_is_named_as_one_answer"] = (
         "has only ever held that one value" in backing_note(_b1)
         and "2 distinct answers" in backing_note(_b2)
