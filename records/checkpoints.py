@@ -39,6 +39,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 LEDGER = os.path.join(HERE, "all.jsonl")
 CHAIN = os.path.join(HERE, "checkpoints.jsonl")
+# the copy of checkpoint 1 kept outside this repository: a comment on the public invitation issue
+ANCHOR_URL = "https://api.github.com/repos/SynomosAI/open-review-bench/issues/comments/7445136296"
 
 
 def sha256_bytes(b):
@@ -149,6 +151,64 @@ def problems(chain, ledger_path=None):
     return out
 
 
+def parse_anchor_text(text):
+    """The checkpoint line out of an anchor page's text: the first fenced json block that parses.
+
+    The anchor is a comment on a public issue. It is written in prose around a fenced JSON block, so
+    the block is what has to be compared, not the page. A block that parses to something without a
+    `seq` is skipped, for the same reason the letter checker skips one without a `claim`.
+    """
+    import re
+    for m in re.finditer(r"```json\n(.*?)```", text, re.S):
+        try:
+            obj = json.loads(m.group(1))
+        except ValueError:
+            continue
+        if isinstance(obj, dict) and "seq" in obj:
+            return obj
+    return None
+
+
+def same_checkpoint(a, b):
+    """Whether two checkpoint records commit to the same thing. The `at` string and `signed` flag are
+    part of the record; nothing else is allowed to differ."""
+    keys = ("seq", "rows", "head", "prefix_sha256", "prev", "at", "signed")
+    return all(a.get(k) == b.get(k) for k in keys)
+
+
+def anchor_check(url, chain_path=None):
+    """Compare our first checkpoint with the copy kept outside the repository."""
+    import urllib.request
+    chan = load_chain(chain_path)
+    if not chan:
+        return 3, ["no checkpoints here, so there is nothing the anchor could match"]
+    try:
+        headers = {"User-Agent": "open-review-bench", "Accept": "application/vnd.github+json"}
+        tok = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+        if tok:
+            headers["Authorization"] = "Bearer " + tok.strip()
+        req = urllib.request.Request(url, headers=headers)
+        raw = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "replace")
+    except Exception as e:                                     # network, rate limit, 404
+        return 4, ["the anchor could not be read (%s): this is a network event, not a mismatch" % e]
+    body = raw
+    try:
+        body = json.loads(raw).get("body") or raw              # the API returns JSON around the text
+    except ValueError:
+        pass
+    kept = parse_anchor_text(body)
+    if kept is None:
+        return 3, ["the anchor page carries no checkpoint block, so nothing is anchored"]
+    if not same_checkpoint(kept, chan[0]):
+        return 3, ["the anchored line and checkpoint 1 differ: ours is seq %r rows %r head %r, the "
+                   "anchor says seq %r rows %r head %r" % (chan[0].get("seq"), chan[0].get("rows"),
+                                                          str(chan[0].get("head"))[:20],
+                                                          kept.get("seq"), kept.get("rows"),
+                                                          str(kept.get("head"))[:20])]
+    return 0, ["anchor matches checkpoint %d: rows %d, head %s" % (kept.get("seq"), kept.get("rows"),
+                                                                   str(kept.get("head"))[:24])]
+
+
 def selftest():
     import tempfile
     checks = {}
@@ -203,6 +263,15 @@ def selftest():
     checks["sealing_twice_without_movement_writes_nothing"] = rec2 is None and len(load_chain(cp)) == 1
     checks["a_sealed_chain_verifies"] = problems(load_chain(cp), p) == []
 
+    # the anchor: a comment on a public issue carries the same line, in prose
+    text = ('## Anchor\n\n```json\n%s\n```\n\nKeep this line.' % json.dumps(chain2[0], sort_keys=True))
+    checks["the_anchor_text_is_read_back"] = parse_anchor_text(text) == chain2[0]
+    checks["a_matching_anchor_is_accepted"] = same_checkpoint(parse_anchor_text(text), chain2[0])
+    tampered = text.replace(chain2[0]["prefix_sha256"], "0" * 64)
+    checks["a_rewritten_prefix_in_the_anchor_is_caught"] = not same_checkpoint(
+        parse_anchor_text(tampered) or {}, chain2[0])
+    checks["a_page_without_a_block_yields_nothing"] = parse_anchor_text("no code here") is None
+
     ok = all(checks.values())
     print(json.dumps({"ok": ok, "checks": checks}, ensure_ascii=False, indent=2))
     return 0 if ok else 1
@@ -214,11 +283,18 @@ def main(argv=None):
     ap.add_argument("--verify", action="store_true")
     ap.add_argument("--show", action="store_true")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--anchor", nargs="?", const=ANCHOR_URL, default=None,
+                    help="compare checkpoint 1 with the copy kept outside this repository")
     ap.add_argument("--ledger")
     ap.add_argument("--chain")
     a = ap.parse_args(argv)
     if a.selftest:
         return selftest()
+    if a.anchor:
+        rc, msgs = anchor_check(a.anchor, a.chain)
+        for m in msgs:
+            print(("FAIL " if rc else "") + m)
+        return rc
     if a.seal:
         rec, why = seal(a.ledger, a.chain)
         if rec is None:

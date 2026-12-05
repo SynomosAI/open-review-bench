@@ -49,6 +49,35 @@ exactly how a "complete" list stops being one.
 A holder who kept the line can check it by hand, without our tools: the three numbers are a byte range,
 a hash of that range, and the digest of its last line.
 
+## The first line is anchored outside this repository
+
+A checkpoint that only exists in the repository it describes is still ours to replace. So the first line
+was posted as a comment on the public invitation issue, where the timestamp is GitHub's and the edit
+history is not under our control:
+
+- <https://github.com/SynomosAI/open-review-bench/issues/12#issuecomment-7445136296>
+
+That does not make the checkpoint independent — we wrote the comment, and a comment is not a signature.
+It makes it **expensive to replace quietly**, which is the only property an anchor has. If the line in
+`records/checkpoints.jsonl` ever stops matching the one in that comment, one of the two was rewritten,
+and the comment's timestamp says which direction is the implausible one.
+
+An anchor is only worth having if it is taken before the thing it anchors changes. This one was taken on
+2026-12-06, at `seq` 1, against a ledger of six entries — early enough that every later entry is covered
+by it, and small enough that anyone can re-derive it in a second.
+
+The comparison is a command, not a promise:
+
+```
+python records/checkpoints.py --anchor
+```
+
+It reads the comment through the GitHub API and compares the block it carries with checkpoint 1, field by
+field. Exit 0 means they agree; 3 means one of the two was rewritten; 4 means the page could not be read
+— a rate limit or an outage, which is reported as a network event rather than as drift, because a checker
+that calls a 403 a mismatch teaches people to ignore it. Unauthenticated reads are limited per hour; set
+`GITHUB_TOKEN` to lift that, which is what the run above did.
+
 ## What it does not establish
 
 - **Not a signature.** Whoever can rewrite the ledger can rewrite the checkpoint file. The value is that
