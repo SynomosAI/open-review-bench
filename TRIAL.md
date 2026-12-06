@@ -1468,3 +1468,31 @@ first sentence.
 The same walk turned up one more stale count on the page a Chinese reader lands on: TRY.zh-CN.md said the
 sentence lands on “we admit 19 gaps”, and the guard did not read that page either. Fixed to 23, and the guard
 now carries the fact for it, with a sentinel on the Chinese page in its self-test. That makes 23 retyped facts.
+
+## day 62 - one phrase, one card, and the three cards no plain sentence reaches
+
+Yesterday counted how many cards have words a stranger could say. It did not say what one sentence does to the
+list: whether a phrase that is listed for one card quietly reaches two. It does not. Every one of the 53 listed
+phrases was put through the matcher and matched exactly one card - the one it is listed for, and no other; the
+count of cards per phrase is 1.00, and the list of phrases reaching more than one card is empty. That is the
+narrow half of the trade: nothing spreads, so nothing is found by accident either.
+
+Then the three cards that have no such words were tested the way a stranger would meet them. Six plain sentences
+were written about inclusion, policy evaluation and policy reference - two each - and all six came back
+`HUMAN`, which is to say the entry saw nothing in them at all:
+
+- "we cannot show that our result was included in their ledger"
+- "nothing proves the item was taken into the register"
+- "the rule was checked against the policy in force that day"
+- "we cannot show which policy version judged the request"
+- "the record does not name the policy it was decided under"
+- "we cite a policy but never say which one"
+
+Both pages now say this in one line each, because a reader who has been told the entry answers sentences should
+also be told which three subjects it will not see. A selftest line names the three fields and reads them off the
+tables, so the day an alias is added the guard fails and the page has to be rewritten rather than left claiming
+something the matcher no longer does.
+
+Six sentences written by me are not evidence about how strangers write. They are evidence of a shape: for those
+three cards the matching is a field-name lookup, not a reading, and the page now says so instead of leaving the
+reader to discover it.

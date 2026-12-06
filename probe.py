@@ -434,6 +434,12 @@ def selftest():
     checks["every_listed_alias_lands_on_its_card"] = all(
         field in [r["field"] for r in match("we never look at the " + phrase, gaps, subjects)[0]]
         for field, phrases in vocab.items() for phrase in phrases)
+    # TRY.md and TRY.zh-CN.md now name three cards as reachable only by typing the field name. Naming them
+    # on a page is a claim about the tables, so the tables are what this line reads: add an alias for one of
+    # them and this fails here, before the page says something the matcher no longer does.
+    checks["the_three_named_cards_are_still_the_field_only_ones"] = (
+        sorted(c["field"] for c in gaps if not vocab.get(c["field"]) and c["field"] not in concept_keys)
+        == ["inclusion", "policy_eval", "policy_ref"])
     checks["the_field_only_count_is_the_rest_of_the_table"] = (
         len([c for c in gaps if c["field"] not in plain_fields]) ==
         len([c for c in gaps if not vocab.get(c["field"]) and c["field"] not in concept_keys]))
@@ -524,11 +530,16 @@ def vocab_coverage():
     plain = [r for r in rows if r["plain"]]
     only_field = [r for r in rows if not r["plain"]]
     landings = []
+    wide = []
+    reached = 0
     for r in rows:
         for phrase in r["phrases"]:
             got = [x["card"] for x in match("we never look at the " + phrase, gaps, subjects)[0]]
+            reached += len(got)
             if r["card"] not in got:
                 landings.append({"phrase": phrase, "expected": r["card"], "got": got})
+            if len(set(got)) > 1:
+                wide.append({"phrase": phrase, "listed_for": r["card"], "also": sorted(set(got) - {r["card"]})})
     out = {
         "cards": len(rows),
         "reachable_in_ordinary_words": len(plain),
@@ -537,6 +548,11 @@ def vocab_coverage():
         "alias_phrases_tried": sum(len(r["phrases"]) for r in rows),
         "alias_phrases_that_landed_on_their_card": sum(len(r["phrases"]) for r in rows) - len(landings),
         "alias_phrases_that_did_not": landings,
+        # One phrase carrying several cards is not a failure of the table: a sentence can ask about two
+        # things at once. It is a measure of how much of the list a single sentence can touch, so the
+        # number is printed instead of being kept out of sight.
+        "cards_matched_per_phrase": round(reached / max(1, sum(len(r["phrases"]) for r in rows)), 2),
+        "phrases_that_reach_more_than_one_card": wide,
         "labelled_by": "us - the words are the ones we wrote into the tables, not words a stranger wrote",
         "not_claimed": ("this counts phrases, not people: a card with five listed phrases is not five times "
                         "easier to reach, and a phrase we listed can be one nobody would say"),

@@ -33,11 +33,16 @@ The matcher is a table, and the table has two vocabularies: the field name as we
 (`stage_evidence`), and ordinary phrases mapped onto it ("stage evidence", "reason code"). Measured
 2026-12-06 with `python probe.py --vocab`: **20 of the 23 cards can be reached without typing a field
 name, and 3 cannot** — `inclusion`, `policy_eval`, `policy_ref` — for which the only listed words are the
-field names themselves. All 53 listed phrases were run through the matcher and all 53 landed on the card
-they are listed for.
+field names themselves. All 53 listed phrases were run through the matcher and all 53 landed on the card they are listed
+for, and on no other card: the table is narrow, one phrase to one card, and it never spreads a
+phrase across two.
 
 That is our own count of our own vocabulary, not a measure of how people talk. A phrase we listed can be
 one nobody would say, and three cards sitting behind a field name is three cards a stranger will not find.
+
+We then wrote six plain sentences about those three cards and put them through the matcher
+(`python probe.py --text "..."`): all six came back `HUMAN`. So it is not that the words are missing from
+the page - for those three, we do not match the words at all unless you type the field.
 
 ## Examples that work
 
