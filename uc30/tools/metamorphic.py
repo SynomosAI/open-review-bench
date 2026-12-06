@@ -27,8 +27,11 @@ TS = re.compile(r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?(\.\d+)?([+-]\d{2}:\d{2
 
 
 def fx():
+    # Fixtures are the fx_*.json files. reason-coverage.json sits in the same directory because it
+    # describes the fixture set, but it is a baseline, not a record to be transformed -- taking every
+    # .json made the metamorphic run treat the baseline as a malformed fixture.
     return sorted(f[:-5] for f in os.listdir(FX)
-                  if f.endswith('.json') and f != 'EXPECTED.json')
+                  if f.startswith('fx_') and f.endswith('.json') and f != 'EXPECTED.json')
 
 
 def load(name):
@@ -141,13 +144,38 @@ RELATIONS = [
 ]
 
 
+# Renaming an item id changes its leaf hash, so r_rename_ids must rebuild the root and the proofs to
+# keep the record coherent. That rebuild repairs exactly the defect these fixtures were built to carry
+# (a missing root, a wrong root, a broken proof, a batch that does not extend the one before it), so the
+# relation "the verdict does not change" cannot hold for them -- not because the judge is wrong, but
+# because the transformation removes the thing under test. They are named here and reported, not skipped
+# quietly.
+RENAME_EXEMPT = {'fx_batch_root_absent', 'fx_batch_root_mismatch',
+                 'fx_consistency_invalid', 'fx_inclusion_proof_invalid'}
+
+
 def main():
     bad = []
     names = fx()
+    # A record whose carrier is already broken cannot be transformed meaningfully: renaming ids or
+    # moving timestamps in something that is missing `batch` raises instead of testing a relation.
+    # They are skipped by name and counted, so a growing set of malformed fixtures stays visible
+    # rather than being silently absorbed.
+    valid, skipped = [], []
+    for n in names:
+        try:
+            ok = C.structure(load(n))[0]
+        except Exception:
+            ok = False
+        (valid if ok else skipped).append(n)
     total = 0
+    exempted = []
     for label, fn, strict in RELATIONS:
         misses = []
-        for n in names:
+        for n in valid:
+            if label == 'item ids renamed consistently' and n in RENAME_EXEMPT:
+                exempted.append(n)
+                continue
             doc = load(n)
             before = verdict(copy.deepcopy(doc))
             after = verdict(fn(copy.deepcopy(doc)))
@@ -158,11 +186,16 @@ def main():
                 same = before[0] == after[0]
             if not same and n != 'fx_broken_json':
                 misses.append((n, before, after))
-        print('%-42s %2d fixtures  %s' % (label, len(names),
+        print('%-42s %2d fixtures  %s' % (label, len(valid),
                                          'ok' if not misses else 'VIOLATED %d' % len(misses)))
         bad += [(label,) + m for m in misses]
+    if skipped:
+        print('skipped, carrier invalid: %d (%s)' % (len(skipped), ', '.join(skipped)))
+    if exempted:
+        print('exempt from the rename relation, which rebuilds the tree they test: %d (%s)'
+              % (len(exempted), ', '.join(sorted(set(exempted)))))
     print('\n%d relations over %d fixtures: %d verdict × fixture checks, %d violations'
-          % (len(RELATIONS), len(names), total, len(bad)))
+          % (len(RELATIONS), len(valid), total, len(bad)))
     for label, n, b, a in bad[:10]:
         print('  %-40s %-28s %s -> %s' % (label, n, b, a))
     if '--json' in sys.argv:

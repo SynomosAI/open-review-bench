@@ -45,6 +45,29 @@ Reach went from 19 of 37 to **34 of 37**, and `EXPECTED.json` from 66 rows to 81
 - **STH_INVALID** and **STH_KEY_ID_MISMATCH** need a tree-head key to trust, supplied with `--sth-key`. With no key the judge takes the `STH_UNVERIFIABLE` branch by design — the code is not missing a test, it is unreachable without an input this run does not have. A fixture for them would have to ship a key, which would be a key we generated and then trusted, and that is exactly what a stranger cannot check.
 - **EVIDENCE_TYPE_UNBOUND** is reachable but unbuilt: it needs a record whose stage requirement points at an item declaring no type, and the lifecycle records in the set do not have that shape yet. Building it means writing a new lifecycle record, not editing an existing one — more work than the fifteen above, and honestly not done.
 
+## What the new fixtures broke, and what that showed
+
+The first push failed in `uc30/tools/metamorphic.py`, a check that had been green for weeks. It walks every
+`.json` in `fixtures/` and applies six transformations that must not change the verdict. It assumed every
+record has a `batch`, so `fx_structure_invalid` — a record built precisely because its carrier is broken —
+raised `KeyError` and took the whole run down.
+
+Two defects came out of that, both older than this round:
+
+- The metamorphic run had no notion of a record whose carrier is invalid. It now checks `structure()` first,
+  skips those by name and prints how many it skipped, so a growing set of malformed fixtures stays visible.
+- The relation "renaming item ids does not change the verdict" rebuilds the tree, because the id is part of
+  the leaf hash. That rebuild repairs the four fixtures whose defect *is* the tree — a missing root, a wrong
+  root, a broken proof, a batch that does not extend the one before. The relation cannot hold for them, and
+  they are now listed as exempt with that sentence printed next to the count. Calling this an exemption is
+  the honest word for it: the transformation removes the thing under test.
+
+It also found the baseline file counted as a fixture: `fx()` took every `.json` except `EXPECTED.json`, so
+`reason-coverage.json` was being transformed as a malformed record. It now takes `fx_*.json` only.
+
+None of this was visible before a fixture with a deliberately broken carrier existed. That is the same
+lesson one level up: coverage of rules is not coverage of the tools that inspect them.
+
 ## What this does not prove
 
 A reached code is a branch that runs, nothing more. Fifteen one-edit fixtures prove the guards fire on the input they were built from; they do not prove the boundary is in the right place, and a wrong boundary can be reached as easily as a right one. The count is a measure of exposure, not of correctness — the same sentence that applies to the receipt applies here, one level down.
