@@ -1568,8 +1568,9 @@ longer true - a guard that outlives its fact becomes a lie with a green tick.
 What this does not change: 23 of 23 phrases we chose is not 23 of 23 ways people speak. The table is wider than
 yesterday and still finite, and every phrase in it was written by us.
 
-One defect found in CI and fixed here: the acceptance station reads the last 1200 characters of a command's
-stdout and `json.loads` them. Adding five checks pushed the pretty-printed self-test past that line, so the
-station parsed half a document and reported `JSONDecodeError` while the matcher was correct. Two changes: the
-self-test prints compact JSON (1095 characters), and the cap is 4000 with a note that a station reading the tail
-of a document is a station that breaks when the document grows.
+One defect found in CI and fixed here: the acceptance station keeps the last 1200 characters of a command's
+stdout and parses them as one JSON document. Five more checks pushed the pretty-printed self-test past that line,
+so the station parsed half a document and reported `JSONDecodeError` while the matcher was correct. The self-test
+now prints compact JSON, 1095 characters, inside the budget the station already had. Widening the station's own
+window was tried first and withdrawn: `acceptance.py` is governed by R21 and carries a reviewed hash, so editing
+it turns a display limit into a re-signature, and the cheaper fix was the one that stayed inside the contract.
