@@ -53,12 +53,12 @@ The verification walk above reads their algorithm. This one runs: we built a Mic
 Six fields, and the payload they hash:
 
 ```
-url                  https://example.com
+url                  https://datatracker.ietf.org/doc/html/draft-stone-aivs
 dom_hash             sha256:d2d2dd52e79731014865840ccb47479977554bfe0ea92bbd145a5c26ab9fd188
 timestamp            2026-12-07T09:41:00.000000000Z
 scanner_version_hash sha256:<sha256 of offline_verifier/verify.py>
 scan_origin          local
-payload              url|dom_hash|timestamp|scanner_version_hash|scan_origin   (200 characters)
+payload              url|dom_hash|timestamp|scanner_version_hash|scan_origin   (235 characters)
 signature            ed25519:<base64 over the payload>
 ```
 

@@ -1665,8 +1665,8 @@ page. No closure is recorded.
 
 Yesterday the crosswalk walked their verification algorithm by reading it. Today I built one: six
 fields per section 7.2, the pipe payload per section 7.4, an Ed25519 key generated for the walk, and
-four runs. The payload came to 200 characters, which is the same number their abstract promises in
-bytes, and that is a coincidence I will not dress up as agreement.
+four runs. The payload came to 235 characters, and the URL inside it is the draft's own page, so the
+transcript names nothing the repository does not already point at.
 
 Three things came out that reading did not give me.
 
