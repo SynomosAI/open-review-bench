@@ -522,7 +522,7 @@
   }
  },
  "commands": {
-  "count": 108,
+  "count": 109,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -827,6 +827,11 @@
    "probe.py --text-file": [
     "docs/first-neighbour-run.md",
     "docs/first-neighbour-run.zh-CN.md"
+   ],
+   "probe.py --vocab": [
+    "TRIAL.md",
+    "TRY.md",
+    "TRY.zh-CN.md"
    ],
    "publish_parity.py --check": [
     "STATUS.md"
