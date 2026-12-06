@@ -148,4 +148,6 @@ as ours. Counts that drift are corrected visibly, never silently.
 ## Failure taxonomy
 
 Failures are classified, never hidden: signature mismatch, widening hop, truncation, reordering, missing evidence, environment artifact. Each class links to the record that showed it. Filter records by the issue labels on this repo.
-- 2026-12-06 — issue #29 by zhaoxinghua09-cell: [dry run by the maintainer] the stage_evidence field is never checked for a pacemaker case
+- 2026-12-06 — issue #29 by zhaoxinghua09-cell: **[own dry run, not an outside record]** [dry run by the maintainer] the stage_evidence field is never checked for a pacemaker case
+
+An issue opened by an account that owns or maintains this repository is written here with the marker above, because a line in this file is read as somebody else's record. The first version of this line had no marker: issue #29 was appended the way every outside issue is appended, under a heading about failures found by others, and the only thing distinguishing it was the words the author had put in the title himself.

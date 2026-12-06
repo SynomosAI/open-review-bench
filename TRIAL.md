@@ -1410,3 +1410,33 @@ Result, measured: 8 of 11 rows quote a sentence that mentions the gap capability
 now carry the gap word themselves. Checker selftest 39 -> 41. This still does not say the phrase and the
 gap are the same thing - a word can be present while the capability is not, which is exactly why the counts
 and the reasons are printed beside it instead of being summarised into a score.
+
+
+## day 60 - the entry was walked end to end, and it was counting the wrong number
+
+Every earlier note about the one-sentence entry was a note about the script. This one is about the path a
+stranger actually takes: a GitHub account, a new issue, one sentence, a comment back.
+
+I opened issue #29 myself, titled so nobody mistakes it for an outside receipt, and watched. The triage run
+(47662133981) started at 14:39:21Z and the comment landed at 14:39:25Z - four seconds - and it was the `GAP`
+shape, naming `GAP-14` and the field `stage_evidence`. The sentence I used was the example the page gives.
+
+The reply also said "the 23 gap cards" and "all 23 cards". It said 20 two hours earlier: the number was typed
+into the reply text while the repository held 23. Five published pages had the same number wrong (21), and
+the guard that exists to catch exactly this - `docs/number_check.py` - was reading only README, CONTRIBUTING
+and docs/coverage.md. The Chinese front page was further out: it said 2 covered / 9 analogous / 8 undecidable
+and 21 cards, where the file holds 3 / 11 / 9 and 23.
+
+So the entry works, and it was telling every stranger a smaller table than it has. Both halves are now on
+record: the pages and the reply read the count off the cards, the guard reads five more pages, and its
+self-test puts a sentinel on `TRY.md` rather than on the README, because a guard that reads only the README
+is how this survived.
+
+What this does not change: it is my own dry run. The sentence, the account and the repository are one
+operator's, the reply is a string match, and no outside person has stood behind any row. The `verified_by`
+column still reads `us` on all 29 rows, and this note is not allowed to move it.
+
+Ground left open by the run: the reply says "about a minute" and took four seconds, which I have not put on
+any page - one observation is not a latency claim. The template asks for evidence and a negative control; my
+issue supplied neither, and the reply did not ask for them, which is worth a decision rather than a patch:
+an entry that answers a bare sentence may be teaching people to send bare sentences.
