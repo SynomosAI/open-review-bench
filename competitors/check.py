@@ -365,6 +365,32 @@ CLOSES = {
 CLOSER_ORDER = ("a third party", "the work's authors", "anyone who has run it", "us")
 
 
+def closure_status(doc):
+    """How many closures have actually been observed, and what would count as one.
+
+    The paragraph above used to end with prose - "none of them exists yet as far as this table has read" -
+    which is exactly the kind of sentence that goes stale in silence. A row may now carry
+    `closes_observed: {date, artefact, where}`, and the sentence is computed from those rows instead of
+    written by hand. A claim needs an artefact that exists: a path in this repository or an https url.
+    """
+    rows = doc["rows"]
+    seen = []
+    for r in rows:
+        o = r.get("closes_observed")
+        if isinstance(o, dict):
+            seen.append((str(r.get("id")), o))
+    dates = sorted(str(r.get("read_date") or "") for r in rows if r.get("read_date"))
+    latest = dates[-1] if dates else "unknown"
+    if not seen:
+        return ("0 of %d rows record an observed closure, and the pages were last read %s. Nothing in "
+                "this table says any of them has closed."
+                % (len(rows), latest))
+    return ("%d of %d rows record an observed closure (%s); the other %d still wait. Pages were last read %s."
+            % (len(seen), len(rows),
+               "; ".join("%s on %s, at %s" % (i, o.get("date"), o.get("artefact")) for i, o in seen),
+               len(rows) - len(seen), latest))
+
+
 def closes_note(doc):
     """What would close each gap, and who would have to bring it. Derived, never stored per row.
 
@@ -397,9 +423,9 @@ def closes_note(doc):
                        for k, v in sorted(kinds.items()) if k in CLOSES)
     out = ("What would close each gap: the table had no such column, and now every row names an event a "
            "reader could check for rather than a promise. Of %d rows and %d kinds of gap, %s. The kinds, in "
-           "full: %s. No gap here closes because a roadmap says so; each closes when that artefact exists, "
-           "and none of them exists yet as far as this table has read."
-           % (len(rows), len(kinds), "; ".join(parts) or "none", detail))
+           "full: %s. No gap here closes because a roadmap says so; each closes when that artefact "
+           "exists. %s"
+           % (len(rows), len(kinds), "; ".join(parts) or "none", detail, closure_status(doc)))
     if missing:
         out += " Kinds with no stated closure, which the checker refuses: %s." % ", ".join(missing)
     return out
@@ -429,7 +455,10 @@ def closes_note_zh(doc):
     detail = "；".join("%s（%s）" % (k, "、".join(sorted(v)))
                         for k, v in sorted(kinds.items()) if k in CLOSES)
     return ("缺口什么时候会关上：这张表原来没有一栏能写这件事，现在每一行都写下一个读者可以去看的实物，而不是一句承诺。共 %d 行、%d 类缺口：%s。逐类与它们的行：%s。每一类的具体条件以英文页为准，这一页不译它们——译了就得有人对着原文核对，而我们没有这个人。没有一类会因为“路线图说要做”而关上。"
-            % (len(rows), len(kinds), "；".join(bits), detail))
+            % (len(rows), len(kinds), "；".join(bits), detail)
+            + "页面最后一次读是 %s：%d 行记下了已观察到的关上，其余 %d 行还在等；这张表没有说任何一个已经关上了。"
+            % (max([str(r.get("read_date") or "") for r in rows] or ["未知"]),
+               len([r for r in rows if isinstance(r.get("closes_observed"), dict)]), len(rows)))
 
 
 def problems(doc=None):
@@ -449,6 +478,30 @@ def problems(doc=None):
         if not any(str(r.get("unsupported_aspect") or "") == _k for r in rows):
             out.append("states a closure for the gap %r, which no row names, so the list of "
                        "closures has drifted from the table" % _k)
+    for r in rows:
+        o = r.get("closes_observed")
+        if o is None:
+            continue
+        who = r.get("id") or "unnamed"
+        if not isinstance(o, dict):
+            out.append("%s: records a closure that is not an object with a date, an artefact and "
+                       "where it is" % who)
+            continue
+        d_ = str(o.get("date") or "")
+        a_ = str(o.get("artefact") or "")
+        w_ = str(o.get("where") or "")
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", d_):
+            out.append("%s: says a gap closed without a date, so nobody can tell when it was seen" % who)
+        if not a_:
+            out.append("%s: says a gap closed without naming the artefact that closed it" % who)
+        elif not (a_.startswith("https://") or os.path.exists(os.path.join(ROOT, a_))):
+            out.append("%s: names %r as the artefact that closed its gap, and that is neither a "
+                       "file in this repository nor an https address" % (who, a_))
+        if not w_.strip():
+            out.append("%s: says a gap closed without saying where to look" % who)
+        if str(r.get("unsupported_aspect") or "") in CLOSES and not o.get("replaces"):
+            out.append("%s: records a closure of the very gap it still names, so the row says both "
+                       "that the gap is open and that it has closed" % who)
     for _k, (_when, _who) in CLOSES.items():
         if _who not in CLOSER_ORDER:
             out.append("the closure for %r names %r as the party, outside the closed list"
@@ -4241,6 +4294,18 @@ def selftest():
         "outside the closed list" in p for p in problems())
     del CLOSES["no_such_gap"]
     assert CLOSES == _saved
+    _cl = dict(json.loads(json.dumps(doc)))
+    _r = [r for r in _cl["rows"] if r["id"] == "aivs"][0]
+    _r["closes_observed"] = {"date": "2026-12-07", "artefact": "https://example.org/x",
+                             "where": "a table on that page"}
+    c["a_closure_of_the_gap_the_row_still_names_is_caught"] = any(
+        "says both" in p for p in problems(_cl))
+    _r["closes_observed"]["artefact"] = "no/such/file.md"
+    _r["closes_observed"]["replaces"] = "no_verifier"
+    c["a_closure_without_an_artefact_that_exists_is_caught"] = any(
+        "neither a file in this repository nor an https address" in p for p in problems(_cl))
+    c["the_status_sentence_counts_what_the_rows_carry"] = (
+        "0 of %d rows record an observed closure" % len(doc["rows"]) in closure_status(doc))
     c["findings_are_read_from_the_module"] = "scope_widens" in findings()
     ok = all(c.values())
     print(json.dumps({"ok": ok, "checks": c}, ensure_ascii=False, indent=2))

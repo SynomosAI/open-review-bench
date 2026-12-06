@@ -1618,3 +1618,20 @@ list drifting from the table); a party outside the closed list; and a page that 
 row's line. Three self-tests hold the first three.
 
 No row says 'when their roadmap finishes'. A roadmap is not an artefact, and the paragraph says so.
+
+## day 68 - the closure column stopped being a wish
+
+Yesterday's column said what would close each gap and who could bring it. It ended with a sentence I typed:
+none of these exists yet as far as this table has read. That is the exact sentence that goes stale in silence -
+the same failure as day 66, one day later, in the paragraph I had just written.
+
+So the sentence is computed now. A row may carry `closes_observed: {date, artefact, where}`, and the paragraph
+counts those rows instead of asserting anything: today it reads 0 of 29, pages last read 2026-12-06, and says
+plainly that nothing in the table claims a closure.
+
+Four ways a future claim will be refused: no date; no artefact; an artefact that is neither a file in this
+repository nor an https address; no place to look; and - the one that matters - recording a closure of the very
+gap the row still names, which would have the row say the gap is open and closed at once.
+
+Three self-tests hold it: the contradictory claim, the artefact that does not exist, and the count in the
+sentence matching what the rows carry.
