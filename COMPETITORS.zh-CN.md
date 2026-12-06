@@ -147,7 +147,7 @@
 
 | 工作 | 层 | 引文类型 | 字数 | 引文前面印着什么 | 原话（英文） | 同时放弃的另一句 | 放弃它的理由（机器可查的缺陷码） | 为什么选这句不选那句 | 不能用它来支持什么（缺口码） | 引文是否真的提到该能力 | 引文里指向该缺口的短语 | 这句话支持哪半句、不支持哪半句 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-已记录 42 行，其中 23 行按现行字段表比较，19 行写在该规则之前。
+已记录 43 行，其中 24 行按现行字段表比较，19 行写在该规则之前。
 
 下面的数量从 `competitors/rows.json` 重算，页面逐行与数据对账：
 
@@ -199,7 +199,7 @@
 
 窗口是一个宽度，不是一段话：我们比对引文用的那份正文，换行早就被压平了，在上面数段落只能永远数出零，本页早先的版本就是这么数的。现在的数取自同一批字节的第二次读法，保留块边界：29 / 29 行有数，其中 21 行至少跨一个边界，最宽的窗口跨 21 个。这里的边界是标记位置——只在页面收掉某个块级标签的地方切——所以这说的是读的时候合看了几个标记块，不说段落，也不说章节。
 
-这张表说不出什么，集中写在一处：4 行的页面整篇不到三个标记块，块数在那些行上没有意义（in-toto-threshold、scitt-ai-receipt、spdx-3-completeness、verievals）；5 / 13 种缺口只靠一行（no_analysis、no_mapping、no_provenance、no_runtime、no_weights）；一共只有 3 句引文被页面边界切开，其中 2 句被标题切开（assay-metrics、touchstone）。另有三条：27 / 29 行从半段读起、24 行结束在半段，切得最多的一处 109397 字；1 行拿到的上下文不足一个窗口，已在各自那行写明；每行读数从 1 到 17 次，1 行只读过一次。
+这张表说不出什么，集中写在一处：4 行的页面整篇不到三个标记块，块数在那些行上没有意义（in-toto-threshold、scitt-ai-receipt、spdx-3-completeness、verievals）；5 / 13 种缺口只靠一行（no_analysis、no_mapping、no_provenance、no_runtime、no_weights）；一共只有 3 句引文被页面边界切开，其中 2 句被标题切开（assay-metrics、touchstone）。另有三条：27 / 29 行从半段读起、24 行结束在半段，切得最多的一处 109397 字；1 行拿到的上下文不足一个窗口，已在各自那行写明；每行读数从 2 到 18 次，0 行只读过一次。
 那一段中英两边印的是同样 14 个数，顺序也一样；比的是数字本身，不是把两句话当彼此的译文来读。
 这 29 行是从 20 个不同的站、29 份不同的文档读来的，没有两行同用一份文档，没有一行被数了两遍；最大的一个站独自撑着 4 行（raw.githubusercontent.com：falsify、in-toto-threshold、spdx-3-completeness、verievals）。同一个站不等于同一个发布者——代码托管站尤其不是——所以这个数说的是读得有多集中，不是那些页面上的话由谁定。
 29 行背后都是同一个答案“us”，这个字段从建表至今只装过这一个值。所以这张表里没有一行是由我们以外的人核过的——这一栏能说的到此为止。
@@ -207,10 +207,11 @@
 29 行每行只挂一个词，这些词把行分成：Conceptual 15、Partial 7、Unsupported 7。 这几个词本页一个都没定义，也没有公布它们的强弱次序：读者想知道哪个词比哪个词重，只能去看行本身。定义不写在这里，是因为它是对“这张表主张什么”的决定，不是一个计数，不该由页面替人下。
 Conceptual 15 行（带映射 3，引文与缺口句之间隔 0-393 字）；Partial 7 行（带映射 2，引文与缺口句之间隔 3-34 字）；Unsupported 7 行（带映射 0，引文与缺口句之间隔 0-374 字）。各标签的区间互相重叠，说明标签不是这个距离的函数：离缺口句只有几个字的行，和隔了几百字的行，可以挂同一个词；读者无法从一个推出另一个。
 一行是 68 个字段的记录。其中没有任何一个字段写“缺口在什么条件下会关上”：这记录有地方写缺什么、谁读的、什么时候读的、怎么量的，没有地方写“缺到什么程度就不缺了”。读者能看见我们缺什么，从这张表看不见什么能让我们不缺。各行读取日期：2026-12-06（29 行）。所有行都是同一天，所以这张表只有一个时间戳，而不是 29 个：它无法显示任何一行在整表读过之后又被读过。
+每行背后的引文从 86 字到 316 字，中间那行 137 字。其中 10 / 29 行的引文短于 120 字——也就是短于本检查器判定“一句被截短”的那条线——这几行的主张就落在半句上，而这张表没有说每句引文是按多大的主张挑的（ai-act-12、concord-journal、macaroons、openfga、rge-bench、scorecard、sigstore-rekor、touchstone、vc-dm-2、verievals）。
 
 每种缺口靠几行撑着，记在册上：no_verifier 靠 6 行（assay-metrics、rfc9943、scitt-ai-receipt、touchstone、vc-dm-2、wimse_chain）；no_transparency_log 靠 4 行（agt-audit-compliance、concord-journal、sigstore-rekor、verievals）；no_execution 靠 3 行（ai-act-12、aip、allowly-readme）；no_threshold 靠 3 行（falsify、in-toto-threshold、tuf-threshold）；no_binding 靠 2 行（c2pa-2-2、spdx-3-completeness）；no_deployment 靠 2 行（sigstore-policy-controller、spire）；no_implementation 靠 2 行（biscuit、rge-bench）；no_parser 靠 2 行（aat、rfc9396）；no_analysis 靠 1 行（macaroons）；no_mapping 靠 1 行（aivs）；no_provenance 靠 1 行（slsa）；no_runtime 靠 1 行（openfga）；no_weights 靠 1 行（scorecard）。5 / 13 种只靠一行（no_analysis、no_mapping、no_provenance、no_runtime、no_weights）；对这些种类说一句关于“这类”的话，其实就是说一个页面。
 
-每行被读过几次也记在册上：29 行里 1 行只读过一次（allowly-readme）；读得最少的一行 1 次，最多的一行 17 次。只读一次，就是对别人页面的单次一瞥，这张表把是哪几行说出来。
+每行被读过几次也记在册上：29 行里 0 行只读过一次（无）；读得最少的一行 2 次，最多的一行 18 次。只读一次，就是对别人页面的单次一瞥，这张表把是哪几行说出来。
 
 4 / 29 行的整个页面正文不到三个标记块：scitt-ai-receipt（1）、in-toto-threshold（1）、verievals（1）、spdx-3-completeness（1）。这些行上的块数说的是标记有多粗，不是段落，本页任何一句都不该被读成对它们段落的判断。
 

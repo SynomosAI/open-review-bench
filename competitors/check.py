@@ -692,6 +692,8 @@ def problems(doc=None):
             out.append("the page does not say which tag closed the block a quotation crosses")
         if stitch_note(doc) not in page_text:
             out.append("the page does not say whether the quoted sentence crosses a block boundary")
+        if quote_length_note(doc) not in page_text:
+            out.append("the page does not say how long its quotations are")
         if schema_note(doc) not in page_text:
             out.append("the page does not say what a row can and cannot record")
         if label_evidence_note(doc) not in page_text:
@@ -762,6 +764,8 @@ def problems(doc=None):
             out.append("the Chinese page does not say which tag closed the block a quotation crosses")
         if stitch_note_zh(doc) not in zh:
             out.append("the Chinese page does not say whether a quoted sentence crosses a block")
+        if quote_length_note_zh(doc) not in zh:
+            out.append("the Chinese page does not say how long its quotations are")
         if schema_note_zh(doc) not in zh:
             out.append("the Chinese page does not say what a row can and cannot record")
         if label_evidence_note_zh(doc) not in zh:
@@ -1922,6 +1926,41 @@ def schema_note_zh(doc):
     return out
 
 
+def quote_lengths(doc):
+    """How much text each row's quotation actually is, in characters."""
+    return {r.get("id"): len(str(r.get("quote") or "")) for r in doc["rows"]}
+
+
+def quote_length_note(doc):
+    lens = quote_lengths(doc)
+    vals = sorted(v for v in lens.values() if v)
+    if not vals:
+        return "No row carries a quotation, so nothing is said about how long one is."
+    mid = vals[len(vals) // 2] if len(vals) % 2 else (vals[len(vals) // 2 - 1] + vals[len(vals) // 2]) // 2
+    short = sorted(i for i, v in lens.items() if v and v < SENTENCE_CUT)
+    out = ("The quotation behind each row runs from %d to %d characters, the middle one being %d."
+           % (vals[0], vals[-1], mid))
+    out += (" %d of %d rows quote fewer than %d characters - shorter than the length at which this checker "
+            "will call a sentence cut short - so for those rows the claim rests on a phrase, and the table "
+            "does not say what size of claim each quotation was chosen to carry (%s)."
+            % (len(short), len(doc["rows"]), SENTENCE_CUT, ", ".join(short)))
+    return out
+
+
+def quote_length_note_zh(doc):
+    lens = quote_lengths(doc)
+    vals = sorted(v for v in lens.values() if v)
+    if not vals:
+        return "没有一行带引文，这里不谈一句有多长。"
+    mid = vals[len(vals) // 2] if len(vals) % 2 else (vals[len(vals) // 2 - 1] + vals[len(vals) // 2]) // 2
+    short = sorted(i for i, v in lens.items() if v and v < SENTENCE_CUT)
+    out = "每行背后的引文从 %d 字到 %d 字，中间那行 %d 字。" % (vals[0], vals[-1], mid)
+    out += ("其中 %d / %d 行的引文短于 %d 字——也就是短于本检查器判定\u201c一句被截短\u201d的那条线——"
+            "这几行的主张就落在半句上，而这张表没有说每句引文是按多大的主张挑的（%s）。"
+            % (len(short), len(doc["rows"]), SENTENCE_CUT, "、".join(short)))
+    return out
+
+
 def aspect_rows(doc):
     tally = {}
     for r in doc["rows"]:
@@ -2927,6 +2966,7 @@ def zh_block(doc=None):
     out.append(label_note_zh(doc))
     out.append(label_evidence_note_zh(doc))
     out.append(schema_note_zh(doc))
+    out.append(quote_length_note_zh(doc))
     out.append("")
     out.append(aspect_note_zh(doc))
     out.append("")
@@ -3075,6 +3115,7 @@ def render(doc=None):
     out.append(label_note(doc))
     out.append(label_evidence_note(doc))
     out.append(schema_note(doc))
+    out.append(quote_length_note(doc))
     out.append("")
     out.append(aspect_note(doc))
     out.append("")
@@ -3602,6 +3643,12 @@ def selftest():
                     {"id": "c", "label": "Unsupported", "gap_word_count": 10}]}
     _sc = {"rows": [{"id": "a", "read_date": "2026-01-01", "x": 1},
                     {"id": "b", "read_date": "2026-01-02", "y": 2}]}
+    _q = {"rows": [{"id": "a", "quote": "x" * 50}, {"id": "b", "quote": "y" * 200},
+                   {"id": "c", "quote": "z" * 100}]}
+    c["a_short_quotation_is_counted_as_short"] = (
+        "from 50 to 200 characters, the middle one being 100" in quote_length_note(_q)
+        and "2 of 3 rows quote fewer than 120 characters" in quote_length_note(_q)
+        and "a, c" in quote_length_note(_q))
     c["two_dates_are_not_called_one_timestamp"] = (
         len(row_schema(_sc)[0]) == 4
         and "2026-01-01 (1 rows), 2026-01-02 (1 rows)" in schema_note(_sc)
