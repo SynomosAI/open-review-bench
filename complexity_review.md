@@ -4,9 +4,9 @@ Measured on 2026-12-06, from `python complexity/complexity.py --check`. This pag
 
 | | count |
 |---|---|
-| packages and root scripts on disk | 63 |
+| packages and root scripts on disk | 62 |
 | covered by at least one requirement | 25 |
-| covered by no requirement (in the debt register) | 38 |
+| covered by no requirement (in the debt register) | 37 |
 | core (three or more requirements depend on them) | 2 |
 | requirements | 37 |
 
@@ -34,7 +34,7 @@ A part marked `new` in the register cannot be checked unless it answers eight qu
 | security | "it only reads files" when it also writes |
 | simpler | silence |
 
-Two parts have answered it so far: complexity, trust, architecture_decision_records. The answers are in `modules.json` and are checked, not narrated here.
+Two parts have answered it so far: architecture_decision_records, complexity, trust. The answers are in `modules.json` and are checked, not narrated here.
 
 ## Modules no requirement covers
 
@@ -46,7 +46,6 @@ These are not failures; they are parts that arrived before the requirement regis
 | ats | package |
 | audit | package |
 | core_voice.py | script |
-| dist | package |
 | docs | package |
 | dossier | package |
 | drift | package |

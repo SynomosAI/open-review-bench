@@ -21,7 +21,7 @@ failed" -- 11 states, 18 forbidden transitions and 10 rules, checked before a ve
 capability list may not be larger than the evidence: 11 capabilities and 10 limitations in one registry,
 rendered to two pages, checked for a forbidden word and for a level above what the reproductions support --
 ceiling E2, from zero repository-level outside reproductions, 12 self-checks; and no part may grow without
-saying what it costs: 63 packages and root scripts, 24 covered by a requirement, 38 listed as owed with a
+saying what it costs: 62 packages and root scripts, 25 covered by a requirement, 37 listed as owed with a
 review date, 2 core modules with their command lists frozen by sha256, and a part marked new must answer
 eight questions before it is checked at all. The self-diagnosis passes 9 of
 its 10 checks and names the tenth -- a checkpoint chain with one link, six records, an empty outside-filing
@@ -45,7 +45,7 @@ ledger -- as a P1 gap.
 | The bench reads its own output and finds where it disagrees with itself | [docs/self-diagnosis.md](docs/self-diagnosis.md) · `python diagnose/diagnose.py --check` (10 checks) | it compares documents, not code; a gap nobody wrote a check for stays invisible, and its single open gap needs someone outside this repository |
 | A station may not turn "I cannot test this" into "this failed" | [docs/uncertainty.md](docs/uncertainty.md) · `python uncertainty/uncertainty.py --selftest` (14 checks) | 11 states and 18 forbidden transitions; a state nobody wrote a rule for is still a guess, and the classifier refuses rather than filling in a missing field |
 | The capability list may not be larger than the evidence | `python trust/trust.py --check` (12 self-checks) · [trust_transparency_report.md](trust_transparency_report.md) · [known_limitations.md](known_limitations.md) | ceiling E2, from zero repository-level outside reproductions; the registry is edited by hand and the two pages are rendered from it, so a hand edit to a page fails the check |
-| No part may grow without saying what it costs | [docs/complexity.md](docs/complexity.md) · `python complexity/complexity.py --check` (9 self-checks) · [complexity_review.md](complexity_review.md) · [technical_debt_registry.md](technical_debt_registry.md) | 38 of 63 parts answer no requirement and are listed as owed; the register is built from the requirement file, so a part the requirement does not name cannot be described, only recorded as debt |
+| No part may grow without saying what it costs | [docs/complexity.md](docs/complexity.md) · `python complexity/complexity.py --check` (9 self-checks) · [complexity_review.md](complexity_review.md) · [technical_debt_registry.md](technical_debt_registry.md) | 37 of 62 parts answer no requirement and are listed as owed; the register is built from the requirement file, so a part the requirement does not name cannot be described, only recorded as debt |
 
 ## Does not work yet
 

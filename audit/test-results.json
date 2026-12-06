@@ -1,5 +1,5 @@
 {
- "commit": "8ac1eaee9da48f0d7db6e1d515c07222e47b7596",
+ "commit": "d3e5007428b6e6b5dffdf862019f55a4ee1dc228",
  "commit_source": "publish/inventory.json",
  "total": 39,
  "passed": 38,
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "24 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "25 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -204,7 +204,7 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "24 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "25 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
@@ -234,7 +234,7 @@
    "n": 38,
    "station": "a part may not grow without saying what it costs",
    "ok": true,
-   "detail": "63 modules, 2 core, 38 uncovered, 40 debt; 0 problem; self-test 9/9"
+   "detail": "62 modules, 2 core, 37 uncovered, 39 debt; 0 problem; self-test 9/9"
   },
   {
    "n": 39,

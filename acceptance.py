@@ -1258,6 +1258,9 @@ def s_complexity():
     note = "%s; self-test %s/%s" % (
         m.group(0) if m else "no count: " + (a["out"] or "").strip()[-120:],
         sm.group(1) if sm else "?", sm.group(2) if sm else "?")
+    if a["rc"] != 0:
+        bad = [l.strip() for l in (a["out"] or "").splitlines() if l.strip().startswith("BROKEN")]
+        note += "; " + (" | ".join(bad)[:220] if bad else (a["out"] or a["err"] or "").strip()[-160:])
     try:
         rg = json.load(open(os.path.join("complexity", "modules.json"), encoding="utf-8"))
         deb = json.load(open(os.path.join("complexity", "debt.json"), encoding="utf-8"))["entries"]

@@ -738,7 +738,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "a2ad0ec965a97aded176cd6fbd039092610916a2b1e558b3682be3301ad0ade9",
+      "sha256": "18784bf559d74f0ebb0a5c9b2a3c8c2529ae5901fd22e3e24889e5f8d35c4f85",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-06",
@@ -836,6 +836,10 @@
         {
           "on": "2026-12-06",
           "why": "a thirty-ninth station was registered for the complexity register, and the run now walks it"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the complexity station now prints the broken line when the register check fails, so a red station says why"
         }
       ]
     },
@@ -1167,7 +1171,7 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator",
       "reviewed_on": "2026-12-06",
-      "sha256": "22b71c37fc88c62df21e9cc7ff59eb957d5a151818a30e90cf6c18d3bb168fcb",
+      "sha256": "028dd4603795f3f4e38581a209b58e0af5efab15b61acefa4464862bb0b787a9",
       "history": [
         {
           "on": "2026-12-06",
@@ -1176,6 +1180,10 @@
         {
           "on": "2026-12-06",
           "why": "the register check learned to keep the eight-question gate and the ADR section check"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "build output directories are excluded from the register, because a published tree has none"
         }
       ]
     }

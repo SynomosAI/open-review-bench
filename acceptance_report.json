@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T16:49:16+0800",
+ "at": "2026-12-06T17:00:22+0800",
  "stations": [
   {
    "station": "environment",
@@ -191,9 +191,9 @@
   {
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "25 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "26 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 25,
+    "events": 26,
     "problems": 0
    }
   },
@@ -316,16 +316,16 @@
   {
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "25 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "26 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 25,
+    "events": 26,
     "problems": 0
    }
   },
   {
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit 8ac1eae, 39 stations; 0 problems, 32/38 stations agree",
+   "detail": "6 audit files, commit d3e5007, 39 stations; 0 problems, 32/38 stations agree",
    "extra": {
     "files": 6,
     "stations": 39
@@ -352,7 +352,7 @@
   {
    "station": "a part may not grow without saying what it costs",
    "ok": true,
-   "detail": "63 modules, 2 core, 38 uncovered, 40 debt; 0 problem; self-test 9/9",
+   "detail": "62 modules, 2 core, 37 uncovered, 39 debt; 0 problem; self-test 9/9",
    "extra": {}
   },
   {

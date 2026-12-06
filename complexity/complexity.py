@@ -53,6 +53,7 @@ MIN_REASON = 1       # words -- the task is recorded, not necessarily explained
 GATE = ["need", "existing", "testable", "maintenance", "adoption",
         "credibility", "security", "simpler"]
 GATE_AT = 5          # words per answer
+EXCLUDE = {"dist", "build", "node_modules", "__pycache__"}   # build output, not a part
 
 
 def load(p, default=None):
@@ -82,7 +83,7 @@ def on_disk():
         p = os.path.join(ROOT, name)
         if not os.path.isdir(p):
             continue
-        if name.startswith((".", "_")):
+        if name.startswith((".", "_")) or name in EXCLUDE:
             continue
         out[name] = "package"
     for name in sorted(os.listdir(ROOT)):
@@ -261,6 +262,9 @@ def update_debt(reg):
                             "gaps by --scaffold; the entries below them are written by hand.",
                     "entries": []})
     have = {(x.get("module") or x.get("gap") or x.get("id")) for x in d["entries"]}
+    live = {m["id"] for m in reg["modules"]}
+    d["entries"] = [x for x in d["entries"]
+                    if not (x.get("source") == "module" and x.get("module") not in live)]
     for m in reg["modules"]:
         if not m.get("covered") and m["id"] not in have:
             d["entries"].append({

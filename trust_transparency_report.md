@@ -74,8 +74,9 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 23 | 2026-12-06T16:44:51+0800 | republished | `sha256:be77d032c0a8` | the report is rebuilt from the run that just finished |
 | 24 | 2026-12-06T16:45:54+0800 | republished | `sha256:3f71c2f6ab81` | the second pass closes the gap between the report and the run it describes |
 | 25 | 2026-12-06T16:48:16+0800 | republished | `sha256:712b31e35234` | the run finished at thirty-eight of thirty-nine with no failing station |
+| 26 | 2026-12-06T16:58:37+0800 | republished | `sha256:77c3464ed1a5` | build output is no longer registered as a part |
 
-25 events, 25 of them publications. A publication without a reason is refused by
+26 events, 26 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections

@@ -32,6 +32,37 @@
    "covered": false
   },
   {
+   "id": "architecture_decision_records",
+   "path": "architecture_decision_records",
+   "kind": "package",
+   "manual": true,
+   "requirements": [
+    "R37"
+   ],
+   "outcomes": [
+    "O2"
+   ],
+   "purpose": "a decision that outlives the round that made it, written where the next person will look rather than in a commit message",
+   "why_here": "four decisions were taken across three rounds and none of them was written down as a decision, only as an outcome",
+   "contracts": [
+    "python complexity/complexity.py --check"
+   ],
+   "covered": true,
+   "role": "new",
+   "gate": {
+    "need": "each round reversed a decision the previous one made, and nothing recorded why",
+    "existing": "commit messages carry the change and none of them carries the alternatives that lost",
+    "testable": "the check reads the five sections and the numbering; the reasoning itself is not judged",
+    "maintenance": "four files, six words of structure each, written once and amended rather than rewritten",
+    "adoption": "a newcomer can see why the registry exists before proposing a fifth page",
+    "credibility": "it shows two decisions being reversed by later evidence, which no summary page does",
+    "security": "it is prose in a directory; it grants nothing and runs nothing",
+    "simpler": "a DECISIONS.md was the alternative and it becomes a changelog within a month"
+   },
+   "notes": "added in round 26",
+   "secondary": true
+  },
+  {
    "id": "ats",
    "path": "ats",
    "kind": "package",
@@ -121,6 +152,7 @@
    ],
    "covered": true,
    "role": "new",
+   "notes": "added in round 26",
    "gate": {
     "need": "twenty-five rounds added a part per round and no page said what any part costs",
     "existing": "requirements.json binds a command to a file and never asks whether the part should exist",
@@ -130,8 +162,7 @@
     "credibility": "it makes the repository admit thirty-eight parts with no requirement, which no earlier page did",
     "security": "it reads files and writes two pages; it grants no permission and calls nothing outside",
     "simpler": "a hand-written list was the alternative and it would have been wrong within one round"
-   },
-   "notes": "added in round 26"
+   }
   },
   {
    "id": "contributions",
@@ -194,17 +225,6 @@
     "python diagnose/diagnose.py --check"
    ],
    "covered": true
-  },
-  {
-   "id": "dist",
-   "path": "dist",
-   "kind": "package",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
   },
   {
    "id": "docs",
@@ -771,6 +791,7 @@
    ],
    "covered": true,
    "role": "new",
+   "notes": "added in round 25",
    "gate": {
     "need": "the repository could state capabilities in pages nobody could compare against a registry",
     "existing": "claims/ carried evidence levels but nothing forbade stating a higher one",
@@ -780,8 +801,7 @@
     "credibility": "it caps every claim at E2 by arithmetic rather than by modest wording",
     "security": "a forbidden-wording list and a level ceiling are the only enforcement; it writes two files",
     "simpler": "one hand-written page was rejected because it could be checked against nothing"
-   },
-   "notes": "added in round 25"
+   }
   },
   {
    "id": "twin_check.py",
@@ -878,37 +898,6 @@
     "python zh_drift.py"
    ],
    "covered": true
-  },
-  {
-   "id": "architecture_decision_records",
-   "path": "architecture_decision_records",
-   "kind": "package",
-   "manual": true,
-   "requirements": [
-    "R37"
-   ],
-   "outcomes": [
-    "O2"
-   ],
-   "purpose": "a decision that outlives the round that made it, written where the next person will look rather than in a commit message",
-   "why_here": "four decisions were taken across three rounds and none of them was written down as a decision, only as an outcome",
-   "contracts": [
-    "python complexity/complexity.py --check"
-   ],
-   "covered": true,
-   "role": "new",
-   "gate": {
-    "need": "each round reversed a decision the previous one made, and nothing recorded why",
-    "existing": "commit messages carry the change and none of them carries the alternatives that lost",
-    "testable": "the check reads the five sections and the numbering; the reasoning itself is not judged",
-    "maintenance": "four files, six words of structure each, written once and amended rather than rewritten",
-    "adoption": "a newcomer can see why the registry exists before proposing a fifth page",
-    "credibility": "it shows two decisions being reversed by later evidence, which no summary page does",
-    "security": "it is prose in a directory; it grants nothing and runs nothing",
-    "simpler": "a DECISIONS.md was the alternative and it becomes a changelog within a month"
-   },
-   "notes": "added in round 26",
-   "secondary": true
   }
  ]
 }

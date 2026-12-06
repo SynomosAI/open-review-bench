@@ -28,7 +28,7 @@ description that will disagree with itself.
 
 ## What the numbers say today
 
-Sixty-three modules; twenty-four are covered by a requirement; thirty-eight are not and appear
+Sixty-two modules; twenty-five are covered by a requirement; thirty-seven are not and appear
 in `technical_debt_registry.md` with a review date; two are core (`interop` with three
 requirements, `uc30` with seven). The uncovered parts are the honest part of the page: they do
 work, and the requirement that should name them has not been written.
