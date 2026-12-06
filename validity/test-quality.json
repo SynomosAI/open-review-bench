@@ -1,0 +1,114 @@
+{
+ "format": "orb-test-quality/1.0",
+ "suite": "acceptance",
+ "report_id": "ORB-REPORT-0001",
+ "report_commit": "b1dfd1342a34d0ef934794b3a9d2d98a8ce5123b",
+ "report_summary": "FAIL",
+ "claims": {
+  "ran": {
+   "state": "PROVEN",
+   "basis": "acceptance.py --ci executed 45 stations on this machine and printed the count"
+  },
+  "completed": {
+   "state": "PROVEN",
+   "basis": "45 of 45 stations passed, and the same count came out of a zip with no .git"
+  },
+  "valid": {
+   "state": "NOT_TESTABLE",
+   "why": "validity would need a labelled sample drawn from a defined population; every fixture here was written by the person who wrote the checker, so the samples measure agreement with their author, not with the target"
+  },
+  "credible": {
+   "state": "NOT_REFERENCED",
+   "why": "credibility would need an outside review receipt; claims/outside_receipts.jsonl has zero lines and this file may not invent one"
+  }
+ },
+ "quality": {
+  "coverage": {
+   "value": "44 of 108 scripts governed by a requirement",
+   "kind": "measured",
+   "source": "requirements/coverage.json",
+   "reproduce": "python requirements/requirements.py --check"
+  },
+  "representativeness": {
+   "value": "UNKNOWN",
+   "kind": "unknown",
+   "why": "no population of systems to be tested was defined, so no sample can be shown to represent it"
+  },
+  "stability": {
+   "value": "UNKNOWN",
+   "kind": "unknown",
+   "why": "no repeated sampling was done, so no variance or confidence interval exists to report"
+  },
+  "repeat_consistency": {
+   "value": "36 stations, 36 agree, 0 differ across 2 recorded runs",
+   "kind": "measured",
+   "source": "envmatrix/cross_environment_matrix.json",
+   "reproduce": "python envmatrix/matrix.py --compare"
+  },
+  "false_positive_rate": {
+   "value": "UNKNOWN",
+   "kind": "unknown",
+   "why": "a rate needs a denominator of known-good cases, which this repository does not have"
+  },
+  "false_negative_rate": {
+   "value": "UNKNOWN",
+   "kind": "unknown",
+   "why": "a rate needs a denominator of known-bad cases with ground truth, which this repository does not have"
+  },
+  "cost": {
+   "value": "UNKNOWN",
+   "kind": "unknown",
+   "why": "wall time is printed by the runner but no run records it, so any figure would be remembered rather than measured"
+  },
+  "environment_sensitivity": {
+   "value": "windows and ubuntu compared on 36 stations with 0 disagreement; macOS, ARM, python 3.10 and offline machines unmeasured",
+   "kind": "measured",
+   "source": "envmatrix/cross_environment_matrix.json",
+   "reproduce": "python envmatrix/matrix.py --compare"
+  },
+  "adversarial_robustness": {
+   "value": "UNKNOWN",
+   "kind": "unknown",
+   "why": "fixture counts are printed per script and never aggregated, so a total would be a number typed by hand"
+  },
+  "external_reproduction": {
+   "value": "UNKNOWN",
+   "kind": "unknown",
+   "why": "zero outside parties have run this; the two matrix runs were both the same operator"
+  }
+ },
+ "measured": 3,
+ "unknown": 7,
+ "benchmarks": [
+  {
+   "kind": "normal",
+   "name": "the acceptance run",
+   "version": "9261f34",
+   "source": "acceptance.py",
+   "reproduce": "python acceptance.py --ci"
+  },
+  {
+   "kind": "adversarial",
+   "name": "the refusal fixtures",
+   "version": "9261f34",
+   "source": "interop/merge.py",
+   "reproduce": "python interop/merge.py --selftest"
+  },
+  {
+   "kind": "boundary",
+   "name": "two machines on the same stations",
+   "version": "9261f34",
+   "source": "envmatrix/matrix.py",
+   "reproduce": "python envmatrix/matrix.py --compare"
+  },
+  {
+   "kind": "regression",
+   "name": "numbers retyped on pages",
+   "version": "9261f34",
+   "source": "docs/number_check.py",
+   "reproduce": "python docs/number_check.py --check"
+  }
+ ],
+ "outside_receipts": 0,
+ "problems": []
+}

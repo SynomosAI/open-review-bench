@@ -1737,6 +1737,61 @@ def s_engines():
                       "refused_gone": refused_gone, "left_tree_alone": untouched}
 
 
+def s_validity():
+    """A green run is not a valid test, and part B says which is which.
+
+    v2.3 separates four successes - the program ran, the steps completed, the test measured what it
+    claimed, the conclusion survived an outside look - and forbids passing the first two off as the
+    last two. The declaration behind the B report must state all four; the tool must refuse an
+    unknown dressed as a number, a measured number with no source, and a claim of validity or
+    credibility with no outside receipt behind it.
+    """
+    a = run([PY, os.path.join("validity", "quality.py"), "--check"])
+    b = run([PY, os.path.join("validity", "quality.py"), "--selftest"])
+    tmp = os.path.join(HERE, "_acc", "validity")
+    if os.path.isdir(tmp):
+        shutil.rmtree(tmp)
+    os.makedirs(tmp)
+    base = json.load(open(os.path.join(HERE, "validity", "acceptance.validity.json"), encoding="utf-8"))
+
+    def bad_copy(name, mutate):
+        d = json.loads(json.dumps(base))
+        mutate(d)
+        p = os.path.join(tmp, name + ".json")
+        json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+        r = run([PY, os.path.join("validity", "quality.py"), "--check", "--input", p])
+        return r
+
+    c = bad_copy("unknown_with_a_number", lambda d: d["quality"]["external_reproduction"].update(
+        {"value": "0.0", "kind": "unknown"}))
+    refused_number = c["rc"] != 0 and "fabricated number" in (c["out"] + c["err"])
+    e = bad_copy("credible_without_a_receipt", lambda d: d["claims"]["credible"].update(
+        {"state": "PROVEN", "basis": "it looks right"}))
+    refused_credible = e["rc"] != 0 and "are not the last two" in (e["out"] + e["err"])
+    f = bad_copy("measured_without_source", lambda d: d["quality"]["coverage"].update({"source": ""}))
+    refused_source = f["rc"] != 0 and "no source" in (f["out"] + f["err"])
+    rendered = os.path.join(HERE, "validity", "test-quality.json")
+    aligned = False
+    if os.path.exists(rendered):
+        qd = json.load(open(rendered, encoding="utf-8"))
+        rd = json.load(open(os.path.join(HERE, "reports", "ORB-REPORT-0001.json"), encoding="utf-8"))
+        aligned = (qd.get("report_commit") == rd.get("commit_sha")
+                   and qd.get("measured", 0) + qd.get("unknown", 0) == 10)
+    ok = a["rc"] == 0 and b["rc"] == 0 and refused_number and refused_credible and refused_source and aligned
+    note = ("part B declares 4 layers (ran and completed PROVEN, valid NOT_TESTABLE, credible "
+            "NOT_REFERENCED), 3 of 10 items measured and 7 UNKNOWN, and refuses a number on an unknown, "
+            "a measured item with no source, and credibility with 0 receipts"
+            if ok else "; ".join(x for x in [(a["out"] + a["err"]).strip()[-90:],
+                                             (b["out"] + b["err"]).strip()[-90:],
+                                             "refused_number=%s" % refused_number,
+                                             "refused_credible=%s" % refused_credible,
+                                             "refused_source=%s" % refused_source,
+                                             "b_report_aligned=%s" % aligned] if x))
+    return ok, note, {"check": a["rc"], "selftest": b["rc"], "refused_number": refused_number,
+                      "refused_credible": refused_credible, "refused_source": refused_source,
+                      "b_report_aligned": aligned}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true")
@@ -1792,6 +1847,7 @@ def main(argv=None):
     station("a dependency that is not named is a dependency nobody checked", s_supply)
     station("an exit that only its author can rehearse is not an exit", s_exit)
     station("a shared format is not a shared verdict", s_engines)
+    station("a green run is not a valid test", s_validity)
     if not a.ci:
         station("pinned theory texts", s_pins)
 

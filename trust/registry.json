@@ -31,7 +31,7 @@
    "artifact": "acceptance.py",
    "command": "python acceptance.py",
    "numbers": {
-    "stations": 46
+    "stations": 47
    }
   },
   {
@@ -177,6 +177,22 @@
     "merge_self_checks": 5,
     "refusals": 4
    }
+  },
+  {
+   "id": "CAP-17",
+   "statement": "the report has a second half that can refuse its own confidence: it separates ran and completed from valid and credible, and refuses a rate where no denominator exists",
+   "level": "E2",
+   "station": "a green run is not a valid test",
+   "artifact": "validity/quality.py",
+   "command": "python validity/quality.py --check",
+   "numbers": {
+    "layers": 4,
+    "quality_items": 10,
+    "measured": 3,
+    "unknown": 7,
+    "fixtures": 9,
+    "outside_receipts": 0
+   }
   }
  ],
  "limits": [
@@ -262,6 +278,12 @@
    "id": "LIM-14",
    "owner": "self",
    "statement": "All six v2.2 acceptance targets that need another party stand at zero: no outside engine, no outside verifier, no outside counterexample, no rule dispute, no second maintainer has run this. The format exists and the count says so.",
+   "closes_gap": "GAP-8E750B"
+  },
+  {
+   "id": "LIM-15",
+   "owner": "self",
+   "statement": "Seven of the ten v2.3 quality items are UNKNOWN on purpose: no labelled population, no repeated sampling, no ground-truth bad cases, no recorded cost, no aggregated fixture count, no outside reproduction. The B report prints UNKNOWN where a number would be invented.",
    "closes_gap": "GAP-8E750B"
   }
  ],

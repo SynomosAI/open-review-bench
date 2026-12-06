@@ -742,7 +742,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "4d3b1f7d7cc4a8fa4adc0176b9640c7a3f48a1c5a6f2c453b91d1a5d17962ca3",
+      "sha256": "9c37f273630f917b396c1005bb298f31c97e39bd082cba162b99d4e6cf4a12fd",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-07",
@@ -888,6 +888,10 @@
         {
           "on": "2026-12-07",
           "why": "station 46 now hashes the three merge artifacts before and after the merge, so the runner changed with it"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "station 47 was added, so the runner that hosts every station changed with it"
         }
       ]
     },
@@ -1463,6 +1467,29 @@
         {
           "on": "2026-12-07",
           "why": "the same two engines merging twice was writing a second history line; emit now appends only when the engine set changed, and thirteen duplicate lines were folded into the one they all repeated"
+        }
+      ]
+    },
+    {
+      "id": "R47",
+      "outcome": "O3",
+      "task": "v2.3 separates four successes - the program ran, the steps completed, the test measured what it claimed, the conclusion survived an outside look - and says the first two may not be passed off as the last two; the repository had a report about the target and no statement at all about what the test itself was worth",
+      "requirement": "validity/acceptance.validity.json states the four layers separately and all ten v2.3 quality items, each marked measured (with a source file that exists and a command that reproduces it) or UNKNOWN (with a reason), plus one benchmark of each of the four kinds; validity/quality.py refuses a missing item, an unknown carrying a number, a measured item with no source or no command, a benchmark set missing a kind, and a claim of valid or credible while claims/outside_receipts.jsonl is empty; the rendered B report names the commit of the A report it describes",
+      "deliverable": "validity/quality.py",
+      "command": "python validity/quality.py --check",
+      "review_scope": "9 fixtures broken on purpose (an item deleted, an unknown carrying 0.98, a measured item with no source, a measured item naming a file that is not here, a measured item with no command, the regression benchmark deleted, validity claimed with no receipt, a report id that does not resolve, and the declaration as it stands); station 47 re-runs three of them on disk against the real declaration",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator",
+      "reviewed_on": "2026-12-07",
+      "sha256": "dd3eef061aa14812a440ec22413d5fb53d928d28735c14ffb8695c4c0898fbbb",
+      "history": [
+        {
+          "on": "2026-12-07",
+          "why": "a green run answers two of the four v2.3 successes and the file now says which two"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "seven of ten quality items stay UNKNOWN, because the denominator for a rate does not exist here"
         }
       ]
     }

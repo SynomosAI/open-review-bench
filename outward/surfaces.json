@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 162,
+  "count": 165,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -121,6 +121,8 @@
    "docs/stranger-end-to-end.zh-CN.md",
    "docs/supply-chain.md",
    "docs/supply-chain.zh-CN.md",
+   "docs/test-validity.md",
+   "docs/test-validity.zh-CN.md",
    "docs/theory-advantage.md",
    "docs/theory-advantage.zh-CN.md",
    "docs/trust-root.md",
@@ -164,7 +166,8 @@
    "trademark_usage_policy.md",
    "trust/keys/README.md",
    "trust_root_spec.md",
-   "trust_transparency_report.md"
+   "trust_transparency_report.md",
+   "validity/test-quality-report.md"
   ]
  },
  "urls": {
@@ -527,7 +530,7 @@
   }
  },
  "commands": {
-  "count": 117,
+  "count": 121,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -537,6 +540,11 @@
     "outreach/FG-TIDA-input-draft.zh-CN.md",
     "spec/sources/v1.0.md",
     "trust_transparency_report.md"
+   ],
+   "acceptance.py --ci": [
+    "docs/test-validity.md",
+    "docs/test-validity.zh-CN.md",
+    "validity/test-quality-report.md"
    ],
    "acceptance.py --ci --out-dir": [
     "audit/reproducibility-report.md",
@@ -604,6 +612,11 @@
     "docs/self-diagnosis.md",
     "docs/self-diagnosis.zh-CN.md"
    ],
+   "docs/number_check.py --check": [
+    "docs/test-validity.md",
+    "docs/test-validity.zh-CN.md",
+    "validity/test-quality-report.md"
+   ],
    "dossier/approval_dossier.py --out --records --subject": [
     "README.md"
    ],
@@ -613,6 +626,11 @@
    ],
    "envmatrix/matrix.py --check": [
     "trust_transparency_report.md"
+   ],
+   "envmatrix/matrix.py --compare": [
+    "docs/test-validity.md",
+    "docs/test-validity.zh-CN.md",
+    "validity/test-quality-report.md"
    ],
    "envmatrix/runner_min.py --json": [
     "trust_transparency_report.md"
@@ -732,7 +750,10 @@
    ],
    "interop/merge.py --selftest": [
     "docs/engine-interop.md",
-    "docs/engine-interop.zh-CN.md"
+    "docs/engine-interop.zh-CN.md",
+    "docs/test-validity.md",
+    "docs/test-validity.zh-CN.md",
+    "validity/test-quality-report.md"
    ],
    "interop/parse_probe.py": [
     "docs/orgs.md"
@@ -1037,6 +1058,9 @@
    ],
    "uncertainty/uncertainty.py --selftest": [
     "STATUS.md"
+   ],
+   "validity/quality.py --check": [
+    "trust_transparency_report.md"
    ]
   }
  }

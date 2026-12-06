@@ -1,0 +1,60 @@
+{
+ "format": "orb-test-validity/1.0",
+ "suite": "acceptance",
+ "suite_version": "acceptance.py as committed at the sha named in part A",
+ "report_id": "ORB-REPORT-0001",
+ "target": "whether this bench's own sentences about itself hold when its checks are run",
+ "measured": "forty-five station results, each one a refusal test over a script or a document in this repository",
+ "expected": "a station passes when its script refuses what it should refuse and keeps what it should keep",
+ "samples": {
+  "positive": [
+   {"name": "the emitted engine pair", "where": "interop/engines/foreign-minimal.json, interop/engines/orb-adapter.json", "why": "a run that must merge without complaint"},
+   {"name": "the committed report", "where": "reports/ORB-REPORT-0001.json", "why": "an artifact the verifier must accept"}
+  ],
+  "negative": [
+   {"name": "the written reason removed from a merge", "where": "acceptance.py, station 46", "why": "must be refused, and is"},
+   {"name": "one engine deleted from a merge", "where": "acceptance.py, station 46", "why": "must be refused as a disappearance"}
+  ],
+  "boundary": [
+   {"name": "an engine that reports the same bytes with a different word", "where": "interop/divergence.json", "why": "the case where two answers are both kept"},
+   {"name": "a history file with one line", "where": "interop/merge_history.jsonl", "why": "the smallest history a merge may compare against"}
+  ]
+ },
+ "risks": {
+  "false_alarm": "a station fails on an environment difference that is not a defect, for instance a missing local-only input; those stations are skipped rather than failed, which hides them from the pass count and also from the fail count",
+  "missed": "a station can pass while checking the wrong sentence, because the fixtures are written by the same person who wrote the checker"
+ },
+ "known_limits": [
+  "every fixture in this repository was written by the same maintainer as the code it tests",
+  "no labelled population exists, so no false-positive or false-negative rate can be computed",
+  "the two runs in the environment matrix were both executed by the same operator"
+ ],
+ "environment": {
+  "declared": ["windows, python 3.13.18 (local)", "ubuntu, python 3.12 (CI runner)"],
+  "not_covered": ["macOS", "ARM", "python 3.10", "a machine with no network"]
+ },
+ "benchmarks": [
+  {"kind": "normal", "name": "the acceptance run", "version": "9261f34", "source": "acceptance.py", "reproduce": "python acceptance.py --ci"},
+  {"kind": "adversarial", "name": "the refusal fixtures", "version": "9261f34", "source": "interop/merge.py", "reproduce": "python interop/merge.py --selftest"},
+  {"kind": "boundary", "name": "two machines on the same stations", "version": "9261f34", "source": "envmatrix/matrix.py", "reproduce": "python envmatrix/matrix.py --compare"},
+  {"kind": "regression", "name": "numbers retyped on pages", "version": "9261f34", "source": "docs/number_check.py", "reproduce": "python docs/number_check.py --check"}
+ ],
+ "claims": {
+  "ran": {"state": "PROVEN", "basis": "acceptance.py --ci executed 45 stations on this machine and printed the count"},
+  "completed": {"state": "PROVEN", "basis": "45 of 45 stations passed, and the same count came out of a zip with no .git"},
+  "valid": {"state": "NOT_TESTABLE", "why": "validity would need a labelled sample drawn from a defined population; every fixture here was written by the person who wrote the checker, so the samples measure agreement with their author, not with the target"},
+  "credible": {"state": "NOT_REFERENCED", "why": "credibility would need an outside review receipt; claims/outside_receipts.jsonl has zero lines and this file may not invent one"}
+ },
+ "quality": {
+  "coverage": {"value": "44 of 108 scripts governed by a requirement", "kind": "measured", "source": "requirements/coverage.json", "reproduce": "python requirements/requirements.py --check"},
+  "representativeness": {"value": "UNKNOWN", "kind": "unknown", "why": "no population of systems to be tested was defined, so no sample can be shown to represent it"},
+  "stability": {"value": "UNKNOWN", "kind": "unknown", "why": "no repeated sampling was done, so no variance or confidence interval exists to report"},
+  "repeat_consistency": {"value": "36 stations, 36 agree, 0 differ across 2 recorded runs", "kind": "measured", "source": "envmatrix/cross_environment_matrix.json", "reproduce": "python envmatrix/matrix.py --compare"},
+  "false_positive_rate": {"value": "UNKNOWN", "kind": "unknown", "why": "a rate needs a denominator of known-good cases, which this repository does not have"},
+  "false_negative_rate": {"value": "UNKNOWN", "kind": "unknown", "why": "a rate needs a denominator of known-bad cases with ground truth, which this repository does not have"},
+  "cost": {"value": "UNKNOWN", "kind": "unknown", "why": "wall time is printed by the runner but no run records it, so any figure would be remembered rather than measured"},
+  "environment_sensitivity": {"value": "windows and ubuntu compared on 36 stations with 0 disagreement; macOS, ARM, python 3.10 and offline machines unmeasured", "kind": "measured", "source": "envmatrix/cross_environment_matrix.json", "reproduce": "python envmatrix/matrix.py --compare"},
+  "adversarial_robustness": {"value": "UNKNOWN", "kind": "unknown", "why": "fixture counts are printed per script and never aggregated, so a total would be a number typed by hand"},
+  "external_reproduction": {"value": "UNKNOWN", "kind": "unknown", "why": "zero outside parties have run this; the two matrix runs were both the same operator"}
+ }
+}

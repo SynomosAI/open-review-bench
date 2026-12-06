@@ -1,9 +1,9 @@
-# 中英对照页的漂移读数（2026-12-06 03:01 中国标准时间）
+# 中英对照页的漂移读数（2026-12-07 05:22 中国标准时间）
 
 由 `zh_drift.py` 生成，只读、不设门。中英两边本就各自独立维护，结构不同不算错；
 这份读数存在的唯一目的，是让我们在说「两边说的是同一件事」之前先看一眼数字。
 
-26 对页面里有 23 对标题结构一致，2 对不同，1 对的英文基底页本身双语（不参与结构比较）。
+51 对页面里有 48 对标题结构一致，2 对不同，1 对的英文基底页本身双语（不参与结构比较）。
 
 An earlier version of this table counted 10 same / 7 differ / 2 bilingual. It was wrong in two ways: it counted the `English` / `中文` divider headings as structure, which charged CONTRIBUTING and PRIVACY one heading each that neither page actually lacks; and four pairs were genuinely short one Chinese section (PANORAMA “What this is not”, ROUNDS “R0 has a name: Echo”, theory-advantage “where each claim can be contradicted”, FG-TIDA “7. References”), and interop-report was one line short on the English side. Those five are now written, so the reading is 17 same / 0 differ / 2 bilingual. The script now ignores the two divider headings.
 
@@ -17,21 +17,46 @@ An earlier version of this table counted 10 same / 7 differ / 2 bilingual. It wa
 | `README.md` | 7 / 10 | 21 / 28 | base is bilingual; this separate page is the fuller text |
 | `ROUNDS.md` | 6 / 6 | 18 / 15 | same shape |
 | `STATUS.md` | 5 / 5 | 12 / 12 | same shape |
-| `TRY.md` | 7 / 7 | 18 / 18 | same shape |
+| `TRY.md` | 8 / 8 | 22 / 22 | same shape |
 | `interop-report.md` | 5 / 5 | 12 / 13 | same shape |
 | `ats/ats.md` | 7 / 7 | 19 / 19 | same shape |
 | `ats/pics.md` | 5 / 5 | 12 / 12 | same shape |
+| `docs/audit.md` | 2 / 2 | 8 / 8 | same shape |
+| `docs/clean-run.md` | 6 / 6 | 24 / 24 | same shape |
+| `docs/complexity.md` | 3 / 3 | 10 / 10 | same shape |
+| `docs/cross-environment.md` | 7 / 7 | 24 / 24 | same shape |
 | `docs/delegation.md` | 7 / 7 | 32 / 32 | same shape |
+| `docs/engine-interop.md` | 6 / 6 | 22 / 23 | same shape |
+| `docs/evidence-ledger.md` | 6 / 6 | 17 / 17 | same shape |
 | `docs/evidence-levels.md` | 5 / 5 | 17 / 17 | same shape |
+| `docs/exit-dependency.md` | 5 / 5 | 22 / 23 | same shape |
+| `docs/expect-basis.md` | 6 / 6 | 21 / 21 | same shape |
 | `docs/filing-a-worksheet.md` | 5 / 5 | 15 / 14 | same shape |
 | `docs/first-neighbour-run.md` | 6 / 6 | 24 / 24 | same shape |
 | `docs/independence-policy.md` | 5 / 5 | 13 / 13 | same shape |
+| `docs/intellectual-property.md` | 6 / 6 | 15 / 15 | same shape |
+| `docs/key-revocation.md` | 5 / 5 | 21 / 21 | same shape |
+| `docs/ledger-checkpoint.md` | 6 / 6 | 26 / 26 | same shape |
 | `docs/lifecycle.md` | 10 / 10 | 60 / 57 | same shape |
+| `docs/master-specification.md` | 4 / 4 | 13 / 12 | same shape |
 | `docs/neighbour-verifier-run.md` | 6 / 6 | 29 / 29 | same shape |
 | `docs/pins.md` | 3 / 3 | 12 / 13 | same shape |
+| `docs/reason-coverage.md` | 10 / 10 | 37 / 37 | same shape |
+| `docs/receipt-inputs.md` | 5 / 5 | 18 / 18 | same shape |
+| `docs/remedies.md` | 1 / 1 | 3 / 3 | same shape |
+| `docs/report-correction.md` | 6 / 6 | 17 / 17 | same shape |
+| `docs/reports.md` | 6 / 6 | 17 / 17 | same shape |
+| `docs/robustness.md` | 2 / 2 | 8 / 8 | same shape |
+| `docs/rule-changes.md` | 4 / 4 | 15 / 15 | same shape |
+| `docs/self-diagnosis.md` | 5 / 5 | 17 / 17 | same shape |
 | `docs/stranger-dry-run.md` | 7 / 7 | 27 / 27 | same shape |
+| `docs/stranger-end-to-end.md` | 8 / 8 | 28 / 29 | same shape |
+| `docs/supply-chain.md` | 6 / 6 | 20 / 20 | same shape |
+| `docs/test-validity.md` | 5 / 5 | 17 / 18 | same shape |
 | `docs/theory-advantage.md` | 7 / 7 | 23 / 21 | same shape |
+| `docs/trust-root.md` | 2 / 2 | 9 / 8 | same shape |
+| `docs/uncertainty.md` | 6 / 6 | 20 / 20 | same shape |
 | `interop/FILING.md` | 6 / 6 | 16 / 16 | same shape |
 | `interop/upstream-report.md` | 6 / 6 | 13 / 13 | same shape |
 | `outreach/FG-TIDA-input-draft.md` | 9 / 9 | 29 / 23 | same shape |
-| `outreach/review-request.md` | 10 / 10 | 38 / 37 | same shape |
+| `outreach/review-request.md` | 10 / 10 | 39 / 38 | same shape |

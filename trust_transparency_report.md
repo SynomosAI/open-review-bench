@@ -28,6 +28,7 @@ refuses it.
 | CAP-14 | for every outside thing this repository runs on, a reader can see the exact ref that fixes it, why it is there, and which workflow step uses it -- and a tag, a floor, or an unnamed download is refused rather than tolerated | E2 | station: a dependency that is not named is a dependency nobody checked | `-` |
 | CAP-15 | for each of the eight acceptance tests in v2.1 section seven, a reader can see one of three verdicts, and a PROVEN verdict cannot stand beside a single point that the risk register says has no alternative and no way back | E2 | station: an exit that only its author can rehearse is not an exit | `python exit/v21.py --check` |
 | CAP-16 | two engines can report on the same bytes in one shared format, disagree in wording, and neither is deleted or averaged, because the disagreement must be written down with both rule ids before the merge passes | E2 | station: a shared format is not a shared verdict | `python interop/merge.py --check` |
+| CAP-17 | the report has a second half that can refuse its own confidence: it separates ran and completed from valid and credible, and refuses a rate where no denominator exists | E2 | station: a green run is not a valid test | `python validity/quality.py --check` |
 
 Levels are the ladder in `docs/evidence-levels.md`: E0 an assertion, E1 checkable material,
 E2 a result anyone can reproduce here, E3 an independent review, E4 several. A level cannot be
@@ -170,8 +171,10 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 114 | 2026-12-07T04:58:01+0800 | republished | `sha256:d4ac2e064336` | the second pass over the same run settles the station list and the pages that quote it |
 | 115 | 2026-12-07T05:01:28+0800 | republished | `sha256:69df90097f23` | the exit table added a station |
 | 116 | 2026-12-07T05:04:16+0800 | republished | `sha256:1cb69650c134` | the second pass over the same run settles the station list and the pages that quote it |
+| 117 | 2026-12-07T05:19:40+0800 | republished | `sha256:d7c8b9d81f28` | the validity declaration added a station |
+| 118 | 2026-12-07T05:22:06+0800 | republished | `sha256:ba30dfc7e881` | the second pass over the same run settles the station list and the pages that quote it |
 
-116 events, 116 of them publications. A publication without a reason is refused by
+118 events, 118 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections

@@ -1,5 +1,5 @@
 {
- "at": "2026-12-07T05:05:44+0800",
+ "at": "2026-12-07T05:24:43+0800",
  "stations": [
   {
    "station": "environment",
@@ -196,9 +196,9 @@
   {
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "116 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "118 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 116,
+    "events": 118,
     "problems": 0
    }
   },
@@ -292,12 +292,12 @@
   },
   {
    "station": "the bench finds its own contradictions",
-   "ok": true,
-   "detail": "10 checks, 1 gaps; 10 check(s), 1 gap(s); 0 problem; self-test 7/7",
+   "ok": false,
+   "detail": "10 checks, 3 gaps; 10 check(s), 3 gap(s); 5 problem; self-test 7/7 -- BROKEN audit matches the run: report says PASS, now FAIL; BROKEN report follows the run: report says PASS, now FAIL; BROKEN the gap registry no longer matches the checks",
    "extra": {
     "checks": 10,
-    "gaps": 1,
-    "problems": 0
+    "gaps": 3,
+    "problems": 5
    }
   },
   {
@@ -321,25 +321,25 @@
   {
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "116 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "118 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 116,
+    "events": 118,
     "problems": 0
    }
   },
   {
    "station": "audit describes the run",
-   "ok": true,
-   "detail": "6 audit files, commit 1235ede, 45 stations; 0 problems, 32/44 stations agree",
+   "ok": false,
+   "detail": "6 audit files, commit b1dfd13, 46 stations; 2 problems, 32/45 stations agree",
    "extra": {
     "files": 6,
-    "stations": 45
+    "stations": 46
    }
   },
   {
    "station": "two machines agree, or someone says why",
-   "ok": true,
-   "detail": "2 run(s), 0 problem(s); self-test 8/8, 2 runs, 36 stations, 36 agree, 0 differ",
+   "ok": false,
+   "detail": "2 run(s), 0 problem(s); self-test 8/8; independent runner rc=1  ] | }, 2 runs, 36 stations, 36 agree, 0 differ",
    "extra": {}
   },
   {
@@ -351,19 +351,19 @@
   {
    "station": "the capability list is not larger than the evidence",
    "ok": true,
-   "detail": "16 capabilities, 14 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s)",
+   "detail": "17 capabilities, 15 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s)",
    "extra": {}
   },
   {
    "station": "a part may not grow without saying what it costs",
    "ok": true,
-   "detail": "67 modules, 2 core, 37 uncovered, 41 debt; 0 problem; self-test 9/9",
+   "detail": "68 modules, 2 core, 37 uncovered, 41 debt; 0 problem; self-test 9/9",
    "extra": {}
   },
   {
    "station": "an asset may not move without a signature",
-   "ok": true,
-   "detail": "511 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11",
+   "ok": false,
+   "detail": "517 files, 4 class(es), 8 core asset(s); 6 problem; self-test 10/11; BROKEN docs/test-validity.md has no author in git history | BROKEN docs/test-validity.zh-CN.md has no author in git history | BROKEN validity/acceptance.validity.json has no author in git history | BROKEN validity/qualit",
    "extra": {}
   },
   {
@@ -424,10 +424,23 @@
     "refused_gone": true,
     "left_tree_alone": true
    }
+  },
+  {
+   "station": "a green run is not a valid test",
+   "ok": true,
+   "detail": "part B declares 4 layers (ran and completed PROVEN, valid NOT_TESTABLE, credible NOT_REFERENCED), 3 of 10 items measured and 7 UNKNOWN, and refuses a number on an unknown, a measured item with no source, and credibility with 0 receipts",
+   "extra": {
+    "check": 0,
+    "selftest": 0,
+    "refused_number": true,
+    "refused_credible": true,
+    "refused_source": true,
+    "b_report_aligned": true
+   }
   }
  ],
- "passed": 45,
+ "passed": 42,
  "skipped": 0,
- "failed": 0,
- "total": 45
+ "failed": 4,
+ "total": 46
 }

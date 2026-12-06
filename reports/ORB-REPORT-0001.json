@@ -1,9 +1,9 @@
 {
  "report_id": "ORB-REPORT-0001",
  "project_id": "SynomosAI/open-review-bench",
- "commit_sha": "1235ede3800658ff4fca5e4bd441edb61989d2dd",
+ "commit_sha": "b1dfd1342a34d0ef934794b3a9d2d98a8ce5123b",
  "test_suite": "acceptance",
- "test_engine_version": "acceptance.py as committed at 1235ede",
+ "test_engine_version": "acceptance.py as committed at b1dfd13",
  "rule_version": "uc30-record/1.1",
  "execution_environment": {
   "python": "3.13.18",
@@ -11,7 +11,7 @@
  },
  "evidence_level": "E2",
  "authorization_status": "NOT_GRANTED",
- "timestamp": "2026-12-07T05:04:16+0800",
+ "timestamp": "2026-12-07T05:22:06+0800",
  "limitations": [
   "a maintainer ran this; E3 needs an outside party to repeat it and E4 needs an outside review, and the count of outside records on this bench is 0",
   "a case result says the station held, not that the check is the right check"
@@ -21,7 +21,7 @@
   "independent": false,
   "name": "Steven Zhao"
  },
- "summary": "PASS",
+ "summary": "FAIL",
  "cases": [
   {
    "test_case_id": "environment",
@@ -132,7 +132,7 @@
    "test_case_id": "lifecycle increment",
    "result": "PASS",
    "test_input_hash": "sha256:70b5bc23c0ebf80acfd69e0e936ace4f6b9bc13de1e4a3b5d642e702b117a4e2",
-   "test_output_hash": "sha256:b27ef4e44c9c5e2214da3da7e8f14d89188a9ab32e0cf625881be2e371a40926",
+   "test_output_hash": "sha256:408ab47b092f71076f8818b0330c162e6c7000ff16096ab34b6eb56d96f6234c",
    "limitations": []
   },
   {
@@ -228,10 +228,12 @@
   },
   {
    "test_case_id": "the bench finds its own contradictions",
-   "result": "PASS",
+   "result": "FAIL",
    "test_input_hash": "sha256:d92f70a6ff23681129a44d2aa30d658e9701ca7d4277feafd2153276ca014515",
-   "test_output_hash": "sha256:fe8a0859f5ebc2b876fa24a00582a12961464297d8adaad54b4ed3d81ed10a89",
-   "limitations": []
+   "test_output_hash": "sha256:21c6458e90d089898d77b8c0dee103200dd77c598e0dc880ee09f841c466b6f4",
+   "limitations": [
+    "see the detail text above"
+   ]
   },
   {
    "test_case_id": "evidence survives an edit",
@@ -251,22 +253,26 @@
    "test_case_id": "a report can be corrected without erasing it",
    "result": "PASS",
    "test_input_hash": "sha256:430601302e8bee874ed379a61a1fcec9ec54d0308326b81a33413fb099b107ea",
-   "test_output_hash": "sha256:b27ef4e44c9c5e2214da3da7e8f14d89188a9ab32e0cf625881be2e371a40926",
+   "test_output_hash": "sha256:408ab47b092f71076f8818b0330c162e6c7000ff16096ab34b6eb56d96f6234c",
    "limitations": []
   },
   {
    "test_case_id": "audit describes the run",
-   "result": "PASS",
+   "result": "FAIL",
    "test_input_hash": "sha256:07e66186940241b7b4b3980ceeed81a85773c1bd3e9888e015e511d8cbba6af9",
-   "test_output_hash": "sha256:4f83800d8d3d16fd948f99cb307fcfcf9d2994926dcebcc9a24b2fcc7e7c50c7",
-   "limitations": []
+   "test_output_hash": "sha256:49433562783deba35df57f3ab1dc72124019076dd5340f6888a923fd53e398d2",
+   "limitations": [
+    "see the detail text above"
+   ]
   },
   {
    "test_case_id": "two machines agree, or someone says why",
-   "result": "PASS",
+   "result": "FAIL",
    "test_input_hash": "sha256:99b476246f0030a642e9b8c2452d1dd22b9da3effd324a5514f46efe2a3eb6d2",
-   "test_output_hash": "sha256:a4c0bc62ba29de57e51e9d527d4fdea4a664d8aa62ed71c02ce970495c58b765",
-   "limitations": []
+   "test_output_hash": "sha256:290497928571075d3e194fe50442babc70ad8d2cc9751c77c6cc9782b1d0e23f",
+   "limitations": [
+    "see the detail text above"
+   ]
   },
   {
    "test_case_id": "failing is not the same as not being able to test",
@@ -277,17 +283,21 @@
   },
   {
    "test_case_id": "the capability list is not larger than the evidence",
-   "result": "PASS",
+   "result": "FAIL",
    "test_input_hash": "sha256:45fbf8e163d9e968f2fc9b36cec219677402a1579e2a9130de41e2cdc31f4be7",
-   "test_output_hash": "sha256:d551f7d2927539accbdb652b9fbcdc587bb3cf3342314d742e6cc57b75823030",
-   "limitations": []
+   "test_output_hash": "sha256:14b1f083bcd593992ec9769fd55c95c198901d4810090deadb477411f50de92c",
+   "limitations": [
+    "see the detail text above"
+   ]
   },
   {
    "test_case_id": "a part may not grow without saying what it costs",
-   "result": "PASS",
+   "result": "FAIL",
    "test_input_hash": "sha256:6690c5ab5ca3e4a0a01c8e98cd33ab9200e5c2bdd94fa7e7cff87c1b219d15ab",
-   "test_output_hash": "sha256:1be09f65be479887028166010e80bb20d82c769bdb36893311141b2a52593a00",
-   "limitations": []
+   "test_output_hash": "sha256:428caa6ea0937a14c3e6409ffb6af97fe22c0a98f8696b5ca714c1b836ca4747",
+   "limitations": [
+    "see the detail text above"
+   ]
   },
   {
    "test_case_id": "an asset may not move without a signature",
@@ -336,6 +346,13 @@
    "result": "PASS",
    "test_input_hash": "sha256:bfb5b6bb9186632ead018585d6c862295114aa53e19a02d20da62d478a593a27",
    "test_output_hash": "sha256:54cd64cd7a1931bce078ef1e0a2a71d2ea9c42fcee522dabaf3e0f60060431c1",
+   "limitations": []
+  },
+  {
+   "test_case_id": "a green run is not a valid test",
+   "result": "PASS",
+   "test_input_hash": "sha256:e2f0ae75eba8a1a586615893376a0e26a65dad62079adbd77c6ae30287b8a02d",
+   "test_output_hash": "sha256:73493190a586ebefa54b421132a03e53f626a75e24c61ac561e03668f68752f9",
    "limitations": []
   }
  ],

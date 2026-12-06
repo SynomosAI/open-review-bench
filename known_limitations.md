@@ -21,6 +21,7 @@ history of that decision belongs in the commit, not in this table.
 | LIM-12 | The Python dependency is pinned to a version, not to a digest: pip's hash mode requires every wheel for every platform to be listed, and this machine can only verify the two platforms it runs on. | self |
 | LIM-13 | Three of the eight exit tests cannot be settled without a second person, so they read NOT_TESTABLE rather than PROVEN; the eighth is REFUTED, because the founder holds the signing key, the only token and the only push access. | self |
 | LIM-14 | All six v2.2 acceptance targets that need another party stand at zero: no outside engine, no outside verifier, no outside counterexample, no rule dispute, no second maintainer has run this. The format exists and the count says so. | self |
+| LIM-15 | Seven of the ten v2.3 quality items are UNKNOWN on purpose: no labelled population, no repeated sampling, no ground-truth bad cases, no recorded cost, no aggregated fixture count, no outside reproduction. The B report prints UNKNOWN where a number would be invented. | self |
 
 Two of these are the reason every capability above is capped at E2: no repository-level
 reproduction exists, and no second person has reviewed anything. Those are not project

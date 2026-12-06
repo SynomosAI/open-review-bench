@@ -7,7 +7,7 @@
 可以改；没有对照的页面，中文读者点进去看到的还是英文。这不是缺陷，只是事实，所以要写明。
 
 <!-- zh:start -->
-**50 pages carry a Chinese counterpart; 66 do not** (of 166 English pages).
+**51 pages carry a Chinese counterpart; 67 do not** (of 169 English pages).
 
 | Chinese page | mirrors | counterpart exists |
 |---|---|---|
@@ -53,6 +53,7 @@
 | `docs/stranger-dry-run.zh-CN.md` | `docs/stranger-dry-run.md` | yes |
 | `docs/stranger-end-to-end.zh-CN.md` | `docs/stranger-end-to-end.md` | yes |
 | `docs/supply-chain.zh-CN.md` | `docs/supply-chain.md` | yes |
+| `docs/test-validity.zh-CN.md` | `docs/test-validity.md` | yes |
 | `docs/theory-advantage.zh-CN.md` | `docs/theory-advantage.md` | yes |
 | `docs/trust-root.zh-CN.md` | `docs/trust-root.md` | yes |
 | `docs/uncertainty.zh-CN.md` | `docs/uncertainty.md` | yes |
@@ -62,7 +63,7 @@
 | `outreach/FG-TIDA-input-draft.zh-CN.md` | `outreach/FG-TIDA-input-draft.md` | yes |
 | `outreach/review-request.zh-CN.md` | `outreach/review-request.md` | yes |
 
-Pages with no Chinese counterpart: **66 of 166 English pages**. They are listed in full below, so a Chinese reader is not left guessing.
+Pages with no Chinese counterpart: **67 of 169 English pages**. They are listed in full below, so a Chinese reader is not left guessing.
 
 | page |
 |---|
@@ -132,4 +133,5 @@ Pages with no Chinese counterpart: **66 of 166 English pages**. They are listed 
 | `trust/keys/README.md` |
 | `trust_root_spec.md` |
 | `trust_transparency_report.md` |
+| `validity/test-quality-report.md` |
 <!-- zh:end -->

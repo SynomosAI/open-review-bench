@@ -986,6 +986,23 @@
     "python zh_drift.py"
    ],
    "covered": true
+  },
+  {
+   "id": "validity",
+   "path": "validity",
+   "kind": "package",
+   "requirements": [
+    "R47"
+   ],
+   "outcomes": [
+    "O3"
+   ],
+   "purpose": "a green run says the program ran and the steps completed; this package states what the test is worth, and refuses a number where the denominator does not exist",
+   "why_here": "the v2.3 second half of the report: test quality, not target behaviour",
+   "contracts": [
+    "python validity/quality.py --check"
+   ],
+   "covered": true
   }
  ]
 }
