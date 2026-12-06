@@ -140,3 +140,20 @@ reason worth writing down.
 
 That is the shape of this page's usefulness: the row was not a scoreboard item we could clear by writing
 more code. One gap was ours to close, one was half ours, and one is not ours to close at all.
+
+## Where the two now sit in the card ledger
+
+Writing a page about a gap and leaving the gap out of the register is the same quiet change the register
+exists to prevent, so the two fields are now cards, and the counts moved with them.
+
+- **GAP-22 `policy_eval` — covered.** Not because the field stopped being hard, but because the half a
+  reader can check now exists: the receipt names the engine by the sha256 of the checker that ran, and the
+  inputs by one root over 67 files that a reader rebuilds with `sha256sum` and `sort`. What it still does
+  not name is a policy document separate from the code, because here the checker is the policy.
+- **GAP-23 `policy_ref` — out of scope, deliberately.** A signed policy version needs a signer who is not
+  the author. A version we signed ourselves would carry exactly the defect the card describes, so the card
+  says none rather than showing a self-signature and calling it coverage.
+
+Twenty-three cards, 3 covered / 11 analogous / 9 out of scope; `gap-cards/cards-lock.json` re-locked at
+`21ec4cf7…` in the commit that says why, and both the acceptance station and the CI step now assert the
+new split instead of the old one.

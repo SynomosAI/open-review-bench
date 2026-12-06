@@ -50,6 +50,8 @@ THEORY_OF = {
     "scope_covers_act": "unit-of-interop",
     "independent_replay": "no-trust",
     "receipt_size_binding": "no-trust",
+    "policy_eval": "unit-of-interop",
+    "policy_ref": "no-trust",
 }
 
 # field, status, ours(EN), why(EN), who(EN), ours(ZH), why(ZH), who(ZH)
@@ -146,6 +148,20 @@ CARDS = [
      "需签名的 checkpoint 才绑得住（我们的读器拒绝无签名头时的尺寸）",
      "同构：收据把树尺寸与叶序放在未保护头，签名不覆盖它们；我们靠签名 checkpoint 绑住，但单张收据不是读器能修的",
      "SCITT/COSE 规范作者，或把尺寸与叶序签进保护头的透明服务"),
+    ("policy_eval", C,
+     "receipt policy.inputs: the engine by its own byte hash, the inputs by one recomputable root",
+     "Covered for the half we can compute: the receipt names the engine by the sha256 of the checker that ran and the inputs by one root over the 67 fixture files, which a reader rebuilds with sha256sum and sort; it does not name a separate policy document, because here the checker is the policy",
+     "the policy owner of any table that cites a policy document separate from the code",
+     "回执的 policy.inputs：引擎按自身字节哈希、输入按一个可重算的根",
+     "可算的那半边已覆盖：回执用跑过的检查器的 sha256 指明引擎，用 67 个夹具文件的一个根指明输入，读者可用 sha256sum 与 sort 重建；它不指独立政策文档，因为在这个台子上检查器就是政策",
+     "任何引用与代码分离的政策文档的表的政策所有者"),
+    ("policy_ref", F,
+     "none",
+     "A signed policy version needs a signer who is not the author. Every version we could sign ourselves would carry the defect this card describes, so the field is left open rather than filled with a self-signature",
+     "an issuing body that signs the policy version, or a reader willing to treat our requirement verdicts as its policy",
+     "无对应",
+     "被签发的政策版本需要一个不是作者的签发方；我们自己能签的每个版本都会带上这张卡所描述的那个缺陷，所以留空，而不是用自签填上",
+     "签发政策版本的机构，或愿意把我们要求行的 verdict 当作其政策的读者"),
 ]
 
 RERUN = "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory"

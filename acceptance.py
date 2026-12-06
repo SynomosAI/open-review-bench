@@ -808,7 +808,11 @@ def s_gaps():
     # behind after such a change turns a green repository red for a number nobody re-read. What is
     # pinned is that the split accounts for every card, that nothing was quietly moved out of
     # `covered`, and that the count the twin check prints is the same total.
-    ok = j["ok"] and c["covered"] == 2 and c["undecidable"] == 8 and total > 0
+    # 3/9 since GAP-22 (policy_eval, covered by the receipt's policy.inputs) and GAP-23
+    # (policy_ref, left open deliberately) were added for the two Allowly fields we could
+    # finally place; the covered count rose because a receipt that names its engine and its
+    # inputs now exists, not because a card was reclassified.
+    ok = j["ok"] and c["covered"] == 3 and c["undecidable"] == 9 and total > 0
     return ok, "%d cards, %d/%d/%d" % (total, c["covered"], c["analogous"], c["undecidable"]), {"checks": j["checks"]}
 
 

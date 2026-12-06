@@ -376,5 +376,41 @@
       "that the field is decidable by us",
       "that the defect belongs to UC30"
     ]
+  },
+  {
+    "card": "GAP-22",
+    "field": "policy_eval",
+    "status": "covered",
+    "our_equivalent": "回执的 policy.inputs：引擎按自身字节哈希、输入按一个可重算的根",
+    "why_undecidable": "可算的那半边已覆盖：回执用跑过的检查器的 sha256 指明引擎，用 67 个夹具文件的一个根指明输入，读者可用 sha256sum 与 sort 重建；它不指独立政策文档，因为在这个台子上检查器就是政策",
+    "who_could_close": "任何引用与代码分离的政策文档的表的政策所有者",
+    "our_equivalent_en": "receipt policy.inputs: the engine by its own byte hash, the inputs by one recomputable root",
+    "why_undecidable_en": "Covered for the half we can compute: the receipt names the engine by the sha256 of the checker that ran and the inputs by one root over the 67 fixture files, which a reader rebuilds with sha256sum and sort; it does not name a separate policy document, because here the checker is the policy",
+    "who_could_close_en": "the policy owner of any table that cites a policy document separate from the code",
+    "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
+    "theory": "unit-of-interop",
+    "proves": [],
+    "does_not_prove": [
+      "that the field is decidable by us",
+      "that the defect belongs to UC30"
+    ]
+  },
+  {
+    "card": "GAP-23",
+    "field": "policy_ref",
+    "status": "out_of_scope",
+    "our_equivalent": "无对应",
+    "why_undecidable": "被签发的政策版本需要一个不是作者的签发方；我们自己能签的每个版本都会带上这张卡所描述的那个缺陷，所以留空，而不是用自签填上",
+    "who_could_close": "签发政策版本的机构，或愿意把我们要求行的 verdict 当作其政策的读者",
+    "our_equivalent_en": "none",
+    "why_undecidable_en": "A signed policy version needs a signer who is not the author. Every version we could sign ourselves would carry the defect this card describes, so the field is left open rather than filled with a self-signature",
+    "who_could_close_en": "an issuing body that signs the policy version, or a reader willing to treat our requirement verdicts as its policy",
+    "rerun": "python gap-cards/gap_cards.py --out .  # or, from outside, run uc30/check_uc30.py in its own directory",
+    "theory": "no-trust",
+    "proves": [],
+    "does_not_prove": [
+      "that the field is decidable by us",
+      "that the defect belongs to UC30"
+    ]
   }
 ]

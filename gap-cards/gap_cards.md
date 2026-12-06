@@ -1,16 +1,16 @@
-# Gap cards · 21 fields: UC30's 19, plus one for replay claims
+# Gap cards · 23 fields: UC30's 19, plus one for replay claims
 
-> Generated 2026-12-05T13:06:26+08:00 · 21 cards · covered 2 / analogous 11 / undecidable 8
-> 生成于 2026-12-05T13:06:26+08:00 · 21 张卡 · 覆盖 2 / 同构 11 / 判不了 8
+> Generated 2026-12-06T10:07:13+08:00 · 23 cards · covered 3 / analogous 11 / undecidable 9
+> 生成于 2026-12-06T10:07:13+08:00 · 23 张卡 · 覆盖 3 / 同构 11 / 判不了 9
 
 > This is us naming our own limits, not a finding against UC30. Each card states why we cannot
 > decide it, who can, and how to rerun once they do.
 > 这是我们的自我点名，不是对 UC30 的缺陷认定。每张卡都写明：凭什么判不了、谁判得了、补上后怎么复跑。
 
-> `independent_replay` (GAP-21) is not a UC30 field. It was added on 2026-12-05 so that a
+> `independent_replay` (GAP-23) is not a UC30 field. It was added on 2026-12-05 so that a
 > sentence about an outside replay lands on a card instead of on `HUMAN`. It states that we
 > cannot decide independence - not that we decided it.
-> `independent_replay`（GAP-21）不是 UC30 字段，2026-12-05 补入，只为让『外部复跑』这类句子
+> `independent_replay`（GAP-23）不是 UC30 字段，2026-12-05 补入，只为让『外部复跑』这类句子
 > 落在卡上而不是落在 `HUMAN`。它说的是我们判不了独立性，不是我们判过了。
 
 | Card | Field | Status | What we have | Why we cannot decide | Who can close it | Theory |
@@ -36,6 +36,8 @@
 | GAP-19 | `verifier_declared` | analogous | S10 verifier declaration | Analogous: a verifier version can be declared, but whether an external verifier conforms needs external recognition | external reviewer / accreditation body | §2 nothing in the answer requires trusting us |
 | GAP-20 | `independent_replay` | analogous | one outside replay on two environments (r12) | Analogous: we keep who ran a kit and on what, but whether a run is independent of us is not something we decide - prior contact, the same account or a shared machine all bear on it | a third party with no prior relationship to us, or an organisation able to attest to the replayer's independence | §2 nothing in the answer requires trusting us |
 | GAP-21 | `receipt_size_binding` | analogous | checkpoint-bound receipt (our reader refuses a size without a signed head) | Analogous: a receipt keeps tree size and leaf index in the unprotected header, so the signature does not bind them; we bind them with a signed checkpoint, but a receipt on its own cannot be fixed by a reader | the SCITT/COSE specification authors, or a transparency service that signs size and index into the protected header | §2 nothing in the answer requires trusting us |
+| GAP-22 | `policy_eval` | covered | receipt policy.inputs: the engine by its own byte hash, the inputs by one recomputable root | Covered for the half we can compute: the receipt names the engine by the sha256 of the checker that ran and the inputs by one root over the 67 fixture files, which a reader rebuilds with sha256sum and sort; it does not name a separate policy document, because here the checker is the policy | the policy owner of any table that cites a policy document separate from the code | §3 the unit of interoperability is a gap, not a certificate |
+| GAP-23 | `policy_ref` | out_of_scope | none | A signed policy version needs a signer who is not the author. Every version we could sign ourselves would carry the defect this card describes, so the field is left open rather than filled with a self-signature | an issuing body that signs the policy version, or a reader willing to treat our requirement verdicts as its policy | §2 nothing in the answer requires trusting us |
 
 ## Rerun / 复跑
 
@@ -43,7 +45,7 @@
 
 ---
 
-# 缺口卡 · 21 个字段：UC30 十九个，加一个 SCITT 复跑
+# 缺口卡 · 23 个字段：UC30 十九个，加一个 SCITT 复跑
 
 | 卡号 | 字段 | 状态 | 我们的对应 | 为什么判不了 | 谁来关门 | 对应理论 |
 |---|---|---|---|---|---|---|
@@ -68,5 +70,7 @@
 | GAP-19 | `verifier_declared` | analogous | S10 判器声明 | 同构：判器版本可声明，但外部判器是否符合规范需外部认定 | 外部评审 / 认可机构 | §2 nothing in the answer requires trusting us |
 | GAP-20 | `independent_replay` | analogous | 一次外部复跑、两台环境（r12） | 同构：我们留有『谁在什么环境跑的』记录，但『该次跑是否独立于我们』我们不判——既往往来、同一账号、同一台机都会影响 | 与我们无往来的第三方，或能证明复跑者独立性的机构 | §2 nothing in the answer requires trusting us |
 | GAP-21 | `receipt_size_binding` | analogous | 需签名的 checkpoint 才绑得住（我们的读器拒绝无签名头时的尺寸） | 同构：收据把树尺寸与叶序放在未保护头，签名不覆盖它们；我们靠签名 checkpoint 绑住，但单张收据不是读器能修的 | SCITT/COSE 规范作者，或把尺寸与叶序签进保护头的透明服务 | §2 nothing in the answer requires trusting us |
+| GAP-22 | `policy_eval` | covered | 回执的 policy.inputs：引擎按自身字节哈希、输入按一个可重算的根 | 可算的那半边已覆盖：回执用跑过的检查器的 sha256 指明引擎，用 67 个夹具文件的一个根指明输入，读者可用 sha256sum 与 sort 重建；它不指独立政策文档，因为在这个台子上检查器就是政策 | 任何引用与代码分离的政策文档的表的政策所有者 | §3 the unit of interoperability is a gap, not a certificate |
+| GAP-23 | `policy_ref` | out_of_scope | 无对应 | 被签发的政策版本需要一个不是作者的签发方；我们自己能签的每个版本都会带上这张卡所描述的那个缺陷，所以留空，而不是用自签填上 | 签发政策版本的机构，或愿意把我们要求行的 verdict 当作其政策的读者 | §2 nothing in the answer requires trusting us |
 
 人类签核位：________________（留空，直到持有人亲手签）

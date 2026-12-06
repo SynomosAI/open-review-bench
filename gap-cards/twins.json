@@ -127,6 +127,18 @@
    "field": "receipt_size_binding",
    "positive": "The receipt keeps the tree size in the unprotected header, so the signature does not bind it.",
    "negative": "The receipt was filed in folder 12 of the archive for the year."
+  },
+  {
+   "card": "GAP-22",
+   "field": "policy_eval",
+   "positive": "The receipt names the checker that ran by its byte hash and the input files by one root a reader can rebuild.",
+   "negative": "The receipt says which policy was applied, in prose, without naming the program or the files."
+  },
+  {
+   "card": "GAP-23",
+   "field": "policy_ref",
+   "positive": "The policy version this decision was made under is signed by a signer other than its author, and the issuing body publishes it.",
+   "negative": "Our release notes give each policy a number, and the desk that wrote them stamps the page."
   }
  ]
 }

@@ -738,7 +738,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "a1eac6e987845e136083c73d72bbb1ddeb874f078450fe5b8af04ebe8b1ca78f",
+      "sha256": "d009127b334d1dc3195be1e6f4135b5d89acfb7a73562c88964c42706761274c",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-06",
@@ -760,6 +760,10 @@
         {
           "on": "2026-12-06",
           "why": "the battery gains a twenty-sixth station, 'expectation basis', so every fixture row is tied to the checker line that produces it; 26 of 26 stations, clean tree after the run"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the gap-card station pins the new split, 3 covered and 9 out of scope, because GAP-22 and GAP-23 were added; 26 of 26 stations, clean tree after the run"
         }
       ]
     },

@@ -1,4 +1,4 @@
-# Acceptance run 2026-12-06T09:44:50+0800
+# Acceptance run 2026-12-06T10:12:34+0800
 
 | # | station | result | detail |
 |---|---|---|---|
@@ -7,7 +7,7 @@
 | 3 | probe four shapes | PASS | 4/4 shapes render with their own header |
 | 4 | seats self-test | PASS | 7 checks, 7 items |
 | 5 | seats table build | PASS | table built, 9 voice files (rc=0) |
-| 6 | gap cards | PASS | 21 cards, 2/11/8 |
+| 6 | gap cards | PASS | 23 cards, 3/11/9 |
 | 7 | dossier rebuild + tamper refusal | PASS | core+ops rebuilt twice, byte-identical; tampered record refused |
 | 8 | signing self-test | PASS | 4 checks incl. refusal path |
 | 9 | records chain | PASS | 6 records, genesis + 5 chained |
@@ -17,7 +17,7 @@
 | 13 | lifecycle increment | PASS | lifecycle v1 stages=13 classes=4 codes=49 records=113 graded=113 ungraded=0 records_sha256=890cccd06f350dd8 set_complete |
 | 14 | lifecycle field mutation | PASS | mutation v1 records_sha256=890cccd06f350dd8 blanks=738 moved=506 silent=2 silent_keys=status,supplier / reverse v1 recor |
 | 15 | plan import | PASS | import self-test 7 checks |
-| 16 | card twins | PASS | 21/21 cards survived their lookalike |
+| 16 | card twins | PASS | 23/23 cards survived their lookalike |
 | 17 | interop table | PASS | 12 rows: 3 covered, 6 analogous, 3 absent -> interop-report.md |
 | 18 | outside worksheet | PASS | worksheet 12 rows, 7 selftests, example dry-run ok, unfilled form refused |
 | 19 | filing channel | PASS | filing channel: 7 selftests, 0 problems, still empty by others |

@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T09:44:50+0800",
+ "at": "2026-12-06T10:12:34+0800",
  "stations": [
   {
    "station": "environment",
@@ -64,7 +64,7 @@
   {
    "station": "gap cards",
    "ok": true,
-   "detail": "21 cards, 2/11/8",
+   "detail": "23 cards, 3/11/9",
    "extra": {
     "checks": {
      "card_count_matches_table": true,
@@ -185,7 +185,7 @@
   {
    "station": "card twins",
    "ok": true,
-   "detail": "21/21 cards survived their lookalike",
+   "detail": "23/23 cards survived their lookalike",
    "extra": {}
   },
   {
