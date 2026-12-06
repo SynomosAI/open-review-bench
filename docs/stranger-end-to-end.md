@@ -62,6 +62,23 @@ Same directory, two files replaced, nothing else touched:
 So the path holds end to end: a 998 KB zip, five seconds of installing, forty-one seconds of computing, no
 network during the run, no git anywhere. That is now what the letter's optional second ask can be.
 
+## And then from the published copy
+
+The run above used two files I had edited by hand in an unpacked copy, which proves the fix but not the
+published tree. So after pushing, I downloaded the zip again and did the same five steps from nothing:
+
+| | |
+| --- | --- |
+| zip | 1,003,931 bytes, sha256 `6cf31423ce2a495d…`, 353 files |
+| download and unpack | 11.5 s and 2.7 s |
+| `pip install -r requirements.txt` | quiet, no output |
+| `acceptance.py --ci --out-dir …` | 45.1 s |
+| result | **25 of 25 stations passed** |
+| `.git` present | no |
+
+This is the version of the claim that matters: what a reader downloads today, unpacked, runs to green
+without a git checkout. Nothing in that directory came from this machine's working tree.
+
 ## What this still is not
 
 It is not evidence that someone else can run this. It is evidence that a copy without a git checkout is not
