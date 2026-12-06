@@ -26,11 +26,7 @@ def run(cmd, cwd=None, timeout=180, env=None):
     t0 = time.time()
     p = subprocess.run(cmd, cwd=cwd or HERE, capture_output=True, text=True,
                        timeout=timeout, env=env)
-    # 2026-12-07: 1200 characters used to be enough for every station's stdout, and a station that looks
-    # at the tail of a JSON document is a station that breaks the day the document grows. The cap is now
-    # wide enough that a compact 28-check self-test fits twice over, and a truncation would still be
-    # visible as an unbalanced document rather than as a silent pass.
-    return {"rc": p.returncode, "out": (p.stdout or "")[-4000:], "err": (p.stderr or "")[-600:],
+    return {"rc": p.returncode, "out": (p.stdout or "")[-1200:], "err": (p.stderr or "")[-600:],
             "sec": round(time.time() - t0, 1)}
 
 
