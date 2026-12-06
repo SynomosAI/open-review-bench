@@ -1635,3 +1635,28 @@ gap the row still names, which would have the row say the gap is open and closed
 
 Three self-tests hold it: the contradictory claim, the artefact that does not exist, and the count in the
 sentence matching what the rows carry.
+
+## day 69 - the row that said we never walked their flow
+
+For seventy days the aivs row carried the same sentence: we compare field sets and have never walked
+one of their flows end to end. It was true, and it was the only gap in the table that we, alone,
+could close. So I closed part of it and wrote down the part I did not close.
+
+`docs/aivs-crosswalk.md` maps nine terms of draft-stone-aivs to the objects in this repository, one
+row each, with a column that says no where the answer is no. Then it walks their verification
+algorithm (section 8) beside our offline verifier, step by step, in their order and in ours.
+
+Walking it turned up something the field-set comparison could not: their section 4.3 says only seven
+fields enter the hash, and inputs, outputs and error are 'informational' - so the record of what the
+agent did can be replaced wholesale while every row hash still verifies. Their section 9.2 names
+fabrication at origin instead, which is a different and larger admission. Ours digests the whole
+entry, so the same edit moves the digest. We come out ahead there, and behind on two other counts:
+their `aivs_version` selects which serialization a verifier applies, and we have no selector at all;
+and their signature is optional with a self-asserted key, where ours refuses to run without a
+revocation table.
+
+The row now points at the page, and the page has to carry all nine terms or the check fails. Three
+new refusals hold the coupling: a crosswalk named in a row that is not in the repository; a row that
+does not point at its own crosswalk; a crosswalk that silently drops a term. Two flows - Micro proofs
+and per-bundle chaining - remain only read, and the row says so in the same sentence that names the
+page. No closure is recorded.

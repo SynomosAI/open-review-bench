@@ -461,12 +461,65 @@ def closes_note_zh(doc):
                len([r for r in rows if isinstance(r.get("closes_observed"), dict)]), len(rows)))
 
 
+# A row may point at a published crosswalk instead of only naming a gap. The page is then part of
+# what the table claims, so its existence and its coverage are checked, not trusted.
+CROSSWALKS = {
+    "aivs": {
+        "en": "docs/aivs-crosswalk.md",
+        "zh": "docs/aivs-crosswalk.zh-CN.md",
+        "source": "draft-stone-aivs",
+        "terms": ["session_id", "row_hash", "prev_hash", "chain_hash", "manifest.json",
+                  "session_sig.txt", "verify.py", "AIVS-Micro", "previous_bundle_hash"],
+    },
+}
+
+
+def crosswalk_problems(doc, files=None, here=None):
+    """Pages a row cites must exist; a crosswalk must map every term of the work it claims."""
+    out = []
+    files = CROSSWALKS if files is None else files
+    here = os.path.dirname(HERE) if here is None else here
+    rows = doc.get("rows") or []
+    for work, spec in sorted(files.items()):
+        row = next((r for r in rows if r.get("id") == work), None)
+        if row is None:
+            out.append("a crosswalk is listed for %r, which is not a row of this table" % work)
+            continue
+        en = spec["en"]
+        if en not in str(row.get("what_we_lack") or ""):
+            out.append("%s: a crosswalk is published at %s, and the row does not point at it, so a "
+                       "reader of the table never learns the mapping exists" % (work, en))
+        for key in ("en", "zh"):
+            path = spec[key]
+            full = os.path.join(here, path.replace("/", os.sep))
+            if not os.path.exists(full):
+                out.append("%s: points at %s, which is not in the repository" % (work, path))
+                continue
+            with open(full, encoding="utf-8", errors="replace") as f:
+                text = f.read()
+            if spec["source"] not in text:
+                out.append("%s: %s never names the work it maps (%s), so it cannot be checked "
+                           "against that work's terms" % (work, path, spec["source"]))
+            missing = [t for t in spec["terms"] if t not in text]
+            if missing:
+                out.append("%s: %s maps %d of the %d terms, and never mentions %s"
+                           % (work, path, len(spec["terms"]) - len(missing), len(spec["terms"]),
+                              ", ".join(missing[:3])))
+    for r in rows:
+        for m in re.findall(r"docs/[A-Za-z0-9._-]+\.md", str(r.get("what_we_lack") or "")):
+            if not os.path.exists(os.path.join(here, m.replace("/", os.sep))):
+                out.append("%s: its what_we_lack cites %s, which is not in the repository"
+                           % (r.get("id") or "unnamed", m))
+    return out
+
+
 def problems(doc=None):
     doc = load_rows() if doc is None else doc
     vocab = doc["vocabulary"]
     known = findings()
     lines = page_lines()
     out = []
+    out.extend(crosswalk_problems(doc))
     rows = doc["rows"]
     ids = [r["id"] for r in rows]
     if len(set(ids)) != len(ids):
@@ -4306,6 +4359,28 @@ def selftest():
         "neither a file in this repository nor an https address" in p for p in problems(_cl))
     c["the_status_sentence_counts_what_the_rows_carry"] = (
         "0 of %d rows record an observed closure" % len(doc["rows"]) in closure_status(doc))
+    # A crosswalk page is part of what the table claims, so the guard is exercised three ways:
+    # a page that is gone, a page that silently drops a term, and a row that points nowhere.
+    import tempfile as _tf
+    _d = _tf.mkdtemp()
+    _spec = {"aivs": {"en": "x.md", "zh": "x.md", "source": "draft-stone-aivs",
+                      "terms": ["row_hash", "verify.py"]}}
+    _one = {"rows": [{"id": "aivs", "what_we_lack": "a mapping in x.md"}]}
+    c["a_cited_crosswalk_that_is_missing_is_caught"] = any(
+        "which is not in the repository" in p
+        for p in crosswalk_problems(_one, _spec, _d))
+    with open(os.path.join(_d, "x.md"), "w", encoding="utf-8") as f:
+        f.write("draft-stone-aivs maps row_hash only")
+    c["a_crosswalk_that_drops_a_term_is_caught"] = any(
+        "1 of the 2 terms" in p and "never mentions verify.py" in p
+        for p in crosswalk_problems(_one, _spec, _d))
+    with open(os.path.join(_d, "x.md"), "w", encoding="utf-8") as f:
+        f.write("draft-stone-aivs maps row_hash and verify.py")
+    c["a_complete_crosswalk_passes"] = crosswalk_problems(_one, _spec, _d) == []
+    c["a_row_that_does_not_point_at_its_crosswalk_is_caught"] = any(
+        "does not point at it" in p
+        for p in crosswalk_problems({"rows": [{"id": "aivs", "what_we_lack": "a mapping"}]},
+                                    _spec, _d))
     c["findings_are_read_from_the_module"] = "scope_widens" in findings()
     ok = all(c.values())
     print(json.dumps({"ok": ok, "checks": c}, ensure_ascii=False, indent=2))

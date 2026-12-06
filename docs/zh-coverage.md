@@ -7,7 +7,7 @@
 可以改；没有对照的页面，中文读者点进去看到的还是英文。这不是缺陷，只是事实，所以要写明。
 
 <!-- zh:start -->
-**52 pages carry a Chinese counterpart; 67 do not** (of 171 English pages).
+**53 pages carry a Chinese counterpart; 67 do not** (of 173 English pages).
 
 | Chinese page | mirrors | counterpart exists |
 |---|---|---|
@@ -22,6 +22,7 @@
 | `TRY.zh-CN.md` | `TRY.md` | yes |
 | `ats/ats.zh-CN.md` | `ats/ats.md` | yes |
 | `ats/pics.zh-CN.md` | `ats/pics.md` | yes |
+| `docs/aivs-crosswalk.zh-CN.md` | `docs/aivs-crosswalk.md` | yes |
 | `docs/audit.zh-CN.md` | `docs/audit.md` | yes |
 | `docs/clean-run.zh-CN.md` | `docs/clean-run.md` | yes |
 | `docs/complexity.zh-CN.md` | `docs/complexity.md` | yes |
@@ -64,7 +65,7 @@
 | `outreach/FG-TIDA-input-draft.zh-CN.md` | `outreach/FG-TIDA-input-draft.md` | yes |
 | `outreach/review-request.zh-CN.md` | `outreach/review-request.md` | yes |
 
-Pages with no Chinese counterpart: **67 of 171 English pages**. They are listed in full below, so a Chinese reader is not left guessing.
+Pages with no Chinese counterpart: **67 of 173 English pages**. They are listed in full below, so a Chinese reader is not left guessing.
 
 | page |
 |---|

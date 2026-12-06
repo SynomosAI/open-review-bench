@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 167,
+  "count": 169,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -44,6 +44,8 @@
    "diagnose/self_diagnosis_report.md",
    "docs/adjacent-works.md",
    "docs/agmi-crosswalk.md",
+   "docs/aivs-crosswalk.md",
+   "docs/aivs-crosswalk.zh-CN.md",
    "docs/audit.md",
    "docs/audit.zh-CN.md",
    "docs/clean-run.md",
@@ -895,9 +897,7 @@
     "spec/sources/v1.0.md"
    ],
    "probe.py --text": [
-    "TRIAL.md",
-    "TRY.md",
-    "TRY.zh-CN.md"
+    "TRIAL.md"
    ],
    "probe.py --text-file": [
     "docs/first-neighbour-run.md",
@@ -906,7 +906,9 @@
    "probe.py --vocab": [
     "TRIAL.md",
     "TRY.md",
-    "TRY.zh-CN.md"
+    "TRY.zh-CN.md",
+    "docs/outsider-run.md",
+    "docs/outsider-run.zh-CN.md"
    ],
    "publish_parity.py --check": [
     "STATUS.md"

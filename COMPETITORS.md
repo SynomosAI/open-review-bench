@@ -154,7 +154,7 @@ The 9 rows whose quotation does not mention the gap it is used for: agt-audit-co
   - what it cannot be used to support, from the closed list: no_parser
   - the phrase in that quote which speaks to the gap: "definition of the respective authorization details type" - and the quote itself does not mention that capability
     the page names it 0 time(s), in 0 whole sentence(s) that open after a stop - measured, not argued (probe)
-- **draft-stone-aivs** — Conceptual, read 2026-12-06 — <https://datatracker.ietf.org/doc/html/draft-stone-aivs> — we lack: a mapping past field names: we compare the field set and have never walked one of their flows end to end — found only after collapsing line breaks: quote, passed-over sentence
+- **draft-stone-aivs** — Conceptual, read 2026-12-06 — <https://datatracker.ietf.org/doc/html/draft-stone-aivs> — we lack: a mapping of the two flows we have not walked: docs/aivs-crosswalk.md maps the verification flow term by term, but their Micro proof and per-bundle chaining are still only read — found only after collapsing line breaks: quote, passed-over sentence
   - what they specify: an audit/attestation vocabulary with issuer, subject and relying-party roles, and a registry of identifiers
   - what would close this gap: a crosswalk between their terms and ours, term by term, published (who could bring it: us)
   - in their words (sentence): "Implementations MUST check the aivs_version field in manifest.json to determine which serialization to apply during verification."
@@ -162,7 +162,7 @@ The 9 rows whose quotation does not mention the gap it is used for: agt-audit-co
   - also on that page, and passed over: "Audit Row A JSON object recording one action with its inputs, outputs, timestamp, cost, and hash chain fields."
   - what is wrong with it, from the closed list: different_subject (audit row)
   - why this one and not that one: The chosen sentence says which field decides serialization at verification time, which is the field-level rule we would have to map to; the passed-over sentence only names one row's contents.
-  - what that quote does and does not support: It supports that a version field in the manifest selects the serialization a verifier applies; it does not show the field-to-field correspondence with our chain, nor any walk of their flow by us.
+  - what that quote does and does not support: It supports that a version field in the manifest selects the serialization a verifier applies. The field-to-field correspondence with our chain is not in this sentence; it is in docs/aivs-crosswalk.md, which this sentence neither supports nor contradicts.
   - what it cannot be used to support, from the closed list: no_mapping
   - the phrase in that quote which speaks to the gap: "the aivs_version field" - and the quote itself does mention that capability
 - **RFC 9943 (SCITT architecture)** — Conceptual, read 2026-12-06 — <https://www.rfc-editor.org/rfc/rfc9943.html> — we lack: a receipt issued by a transparency service: our inclusion and consistency proofs are recomputed by our own verifier over our own tree, and no log outside the repository has ever endorsed our head — found only after collapsing line breaks: quote
