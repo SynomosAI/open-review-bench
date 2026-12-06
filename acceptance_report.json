@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T23:36:06+0800",
+ "at": "2026-12-07T00:00:04+0800",
  "stations": [
   {
    "station": "environment",
@@ -10,7 +10,7 @@
   {
    "station": "probe self-test",
    "ok": true,
-   "detail": "21 checks",
+   "detail": "24 checks",
    "extra": {
     "checks": {
      "english_gap_field_hits_card": true,
@@ -33,7 +33,10 @@
      "cards_never_repeat_in_one_match": true,
      "concept_paraphrases_hit_cards": true,
      "concept_negative_controls": true,
-     "a_neighbours_binding_sentence_does_not_reach_the_size_card": true
+     "a_neighbours_binding_sentence_does_not_reach_the_size_card": true,
+     "every_listed_alias_lands_on_its_card": true,
+     "the_three_named_cards_are_still_the_field_only_ones": true,
+     "the_field_only_count_is_the_rest_of_the_table": true
     }
    }
   },
@@ -193,9 +196,9 @@
   {
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "92 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "102 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 92,
+    "events": 102,
     "problems": 0
    }
   },
@@ -318,16 +321,16 @@
   {
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "92 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "102 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 92,
+    "events": 102,
     "problems": 0
    }
   },
   {
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit 9744e86, 44 stations; 0 problems, 32/43 stations agree",
+   "detail": "6 audit files, commit f8cb378, 44 stations; 0 problems, 32/43 stations agree",
    "extra": {
     "files": 6,
     "stations": 44
@@ -360,7 +363,7 @@
   {
    "station": "an asset may not move without a signature",
    "ok": true,
-   "detail": "496 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11",
+   "detail": "500 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11",
    "extra": {}
   },
   {

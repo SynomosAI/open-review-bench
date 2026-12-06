@@ -153,6 +153,20 @@ EXCUSED = {
 # pattern, and `--sweep` prints the list, so a page cannot quietly join it.
 QUOTING_LOGS = {"TRIAL.md"}
 
+# Three pages are written by the checkers themselves, and in them the word gap means "a finding of
+# the last run", not "a gap card". Their numbers move every time a station passes or fails, so a
+# hand-written excuse per number would be an excuse rewritten every run - and the first version of
+# this sweep did exactly that: it read "3 gap(s), 0 of them P0" as a claim about the card table, got
+# refused, wrote that refusal into the report, and then found the refusal in the report on the next
+# run. A sweep that quotes its own output cannot settle. These pages are named, not pattern-filtered,
+# and `--sweep` prints them, so the exemption stays visible.
+FINDING_PAGES = {
+    "acceptance_report.md",
+    "diagnose/self_diagnosis_report.md",
+    "diagnose/improvement_backlog.md",
+    "audit/test-results.md",
+}
+
 
 def _pages(texts=None):
     if texts is not None:
@@ -171,8 +185,11 @@ def sweep(texts=None):
     """Every page, not a list of pages. Returns (statements, problems, excused_used)."""
     n = len(json.load(open(os.path.join(ROOT, "gap-cards", "gap_cards.json"), encoding="utf-8")))
     seen, bad, used = 0, [], []
+    if texts is None:
+        for p in sorted(FINDING_PAGES):
+            used.append((p, "written by a checker: gap there means a finding of the last run, not a card"))
     for rel, text in sorted(_pages(texts).items()):
-        if rel in QUOTING_LOGS:
+        if rel in QUOTING_LOGS or rel in FINDING_PAGES:
             continue
         for pat in CARD_STATEMENTS:
             for m in pat.finditer(text):
@@ -287,8 +304,8 @@ def main(argv=None):
     seen, sweep_bad, used = sweep()
     if a.sweep:
         print(json.dumps({"statements": seen, "problems": sweep_bad,
-                          "pages_not_swept": sorted(QUOTING_LOGS),
-                          "excused": [list(k) + [EXCUSED[k]] for k in sorted(set(used))]},
+                          "pages_not_swept": sorted(QUOTING_LOGS | FINDING_PAGES),
+                          "excused": [list(k) + [EXCUSED.get(k, k[1])] for k in sorted(set(used))]},
                          ensure_ascii=False, indent=2))
         return 0 if not sweep_bad else 2
     bad = problems() + sweep_bad

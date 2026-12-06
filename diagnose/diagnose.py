@@ -328,7 +328,7 @@ def diagnose():
         "checks": checks,
         "results": counts,
         "gaps": gaps,
-        "headline": "%d of %d checks pass; %d gap(s), %d of them P0" % (
+        "headline": "%d of %d checks pass; %d open finding(s), %d of them P0" % (
             counts.get("PASS", 0), len(checks), len(gaps), sum(1 for g in gaps if g["priority"] == "P0")),
         "what_this_cannot_find": [
             "a gap nobody wrote a check for: a missing check is invisible to a checker",

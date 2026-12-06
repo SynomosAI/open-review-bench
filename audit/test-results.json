@@ -1,5 +1,5 @@
 {
- "commit": "9744e86c259bfec63ba5a7f304ed3b961b0983f3",
+ "commit": "f8cb378188d3a3d288ba095572a5f520a3d6b3cb",
  "commit_source": "publish/inventory.json",
  "total": 44,
  "passed": 44,
@@ -18,7 +18,7 @@
    "n": 2,
    "station": "probe self-test",
    "ok": true,
-   "detail": "21 checks"
+   "detail": "24 checks"
   },
   {
    "n": 3,
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "91 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "101 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -204,13 +204,13 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "91 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "101 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit 9744e86, 44 stations; 0 problems, 32/43 stations agree"
+   "detail": "6 audit files, commit f8cb378, 44 stations; 0 problems, 32/43 stations agree"
   },
   {
    "n": 35,
@@ -240,7 +240,7 @@
    "n": 39,
    "station": "an asset may not move without a signature",
    "ok": true,
-   "detail": "496 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11"
+   "detail": "500 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11"
   },
   {
    "n": 40,

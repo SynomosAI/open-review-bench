@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 157,
+  "count": 159,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -59,6 +59,8 @@
    "docs/evidence-ledger.zh-CN.md",
    "docs/evidence-levels.md",
    "docs/evidence-levels.zh-CN.md",
+   "docs/exit-dependency.md",
+   "docs/exit-dependency.zh-CN.md",
    "docs/expect-basis.md",
    "docs/expect-basis.zh-CN.md",
    "docs/external-anchor.md",
@@ -522,7 +524,7 @@
   }
  },
  "commands": {
-  "count": 109,
+  "count": 112,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -611,6 +613,19 @@
    ],
    "envmatrix/runner_min.py --json": [
     "trust_transparency_report.md"
+   ],
+   "exit/exit_test.py": [
+    "docs/exit-dependency.md",
+    "docs/exit-dependency.zh-CN.md"
+   ],
+   "exit/v21.py --check": [
+    "docs/exit-dependency.md",
+    "docs/exit-dependency.zh-CN.md",
+    "trust_transparency_report.md"
+   ],
+   "exit/v21.py --selftest": [
+    "docs/exit-dependency.md",
+    "docs/exit-dependency.zh-CN.md"
    ],
    "finance_probe.py": [
     "docs/clean-run.md",
@@ -788,8 +803,6 @@
    ],
    "pins_fetch.py --fetch": [
     "TRIAL.md",
-    "acceptance_report.md",
-    "audit/test-results.md",
     "docs/pins.md",
     "docs/pins.zh-CN.md"
    ],

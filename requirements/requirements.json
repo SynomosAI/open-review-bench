@@ -1080,7 +1080,7 @@
       "task": "the bench reads its own output and finds where it disagrees with itself",
       "outcome": "O2",
       "deliverable": "diagnose/diagnose.py",
-      "sha256": "8fb4e43b9073e846b4b2739d7621a88ec32f14095bf5781a98e076cc7e47d7cd",
+      "sha256": "60db4a737881362230421aaedd2d30e439af183a02a92c2e52dc66e65b9d638c",
       "command": "python diagnose/diagnose.py --check",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-06",
@@ -1094,6 +1094,10 @@
         {
           "on": "2026-12-06",
           "why": "the diagnosis excludes the cross-environment station for the same reason the audit does"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the diagnosis headline said gap where a reader reads card count, so the sweep refused its own output; the wording moved"
         }
       ]
     },

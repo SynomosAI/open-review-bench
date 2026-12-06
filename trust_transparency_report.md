@@ -145,8 +145,18 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 90 | 2026-12-06T22:59:31+0800 | republished | `sha256:eda1ec19f27b` | the run is now clean |
 | 91 | 2026-12-06T23:33:53+0800 | republished | `sha256:f6b05dd89265` | the exit table added a station and the report was rebuilt from the run that now passes |
 | 92 | 2026-12-06T23:35:00+0800 | republished | `sha256:04cef81bdd2e` | the second pass over the same station list settles the audit and the pages that quote it |
+| 93 | 2026-12-06T23:41:06+0800 | republished | `sha256:5aa309548afd` | the exit table added a station and the report was rebuilt from the run that now passes |
+| 94 | 2026-12-06T23:42:14+0800 | republished | `sha256:df136c110a9a` | the second pass over the same station list settles the audit and the pages that quote it |
+| 95 | 2026-12-06T23:43:20+0800 | republished | `sha256:ab04ad90eb90` | the third pass confirms the digest no longer moves when no station changed its verdict |
+| 96 | 2026-12-06T23:44:28+0800 | republished | `sha256:bed82d47d765` | the fourth pass is the same run as the third and exists to prove the report is stable |
+| 97 | 2026-12-06T23:49:04+0800 | republished | `sha256:0c8e6ef90943` | the exit table added a station and the report was rebuilt from the run that now passes |
+| 98 | 2026-12-06T23:50:11+0800 | republished | `sha256:d5b7bfac43f9` | the second pass over the same station list settles the audit and the pages that quote it |
+| 99 | 2026-12-06T23:51:19+0800 | republished | `sha256:2d049125d90d` | the third pass confirms the digest no longer moves when no station changed its verdict |
+| 100 | 2026-12-06T23:52:27+0800 | republished | `sha256:8325d2455564` | the fourth pass is the same run as the third and exists to prove the report is stable |
+| 101 | 2026-12-06T23:57:50+0800 | republished | `sha256:e61018b17914` | the exit table added a station and the report was rebuilt from the run that now passes |
+| 102 | 2026-12-06T23:58:57+0800 | republished | `sha256:b85871f76079` | the second pass over the same station list settles the audit and the pages that quote it |
 
-92 events, 92 of them publications. A publication without a reason is refused by
+102 events, 102 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections

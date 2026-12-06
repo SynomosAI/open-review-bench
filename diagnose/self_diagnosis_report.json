@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T23:35:02+0800",
+ "generated_at": "2026-12-06T23:58:59+0800",
  "checks": [
   {
    "check": "core modules run",
@@ -105,7 +105,7 @@
    "needs": "outside"
   }
  ],
- "headline": "9 of 10 checks pass; 1 gap(s), 0 of them P0",
+ "headline": "9 of 10 checks pass; 1 open finding(s), 0 of them P0",
  "what_this_cannot_find": [
   "a gap nobody wrote a check for: a missing check is invisible to a checker",
   "whether the checks themselves are the right ones -- they encode one maintainer's view",
