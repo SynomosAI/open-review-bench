@@ -83,8 +83,29 @@ def git(*args):
     return out.stdout
 
 
+SKIP_DIRS = ('.git', '__pycache__', 'dist', 'build', 'node_modules', '.venv', 'venv', '_acc', '_probe')
+
+
+def files_on_disk():
+    """Every file in the tree when there is no git history to ask, as a downloaded archive has none.
+
+    This branch exists because a zip of the repository passed the battery everywhere except here:
+    `git ls-files` in a directory with no .git returns nothing, so the matrix said every one of the
+    460 files had "gone". A register that only works on a machine with the history is not a register
+    a third party can run, and being runnable by a third party is the whole claim.
+    """
+    out = []
+    for root, dirs, names in os.walk('.'):
+        dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
+        for n in names:
+            p = os.path.relpath(os.path.join(root, n), '.').replace(os.sep, '/')
+            out.append(p)
+    return sorted(out)
+
+
 def tracked():
-    return [l for l in git("ls-files").splitlines() if l.strip()]
+    got = [l for l in git("ls-files").splitlines() if l.strip()]
+    return got if got else files_on_disk()
 
 
 def first_authors():
@@ -144,7 +165,7 @@ def matrix(rows=None):
 
 
 def problems(rows=None, unmatched=None, mat=None, core=None, deps=None, con=None,
-             trademark=None, trust_words=None):
+             trademark=None, trust_words=None, assume_history=None):
     rows = rows if rows is not None else classify_all()[0]
     if unmatched is None:
         unmatched = classify_all()[1]
@@ -179,7 +200,11 @@ def problems(rows=None, unmatched=None, mat=None, core=None, deps=None, con=None
         people[c["name"]] = c
         for e in c.get("emails", []):
             people[e] = c
-    for r in rows:
+    # Authorship comes from the git history. A downloaded archive has none, so the column cannot be
+    # filled there -- and demanding it would fail every file of a tree that is otherwise in order.
+    # The check therefore applies only where the question can be answered; the register page says so.
+    have_history = bool(first_authors()) if assume_history is None else assume_history
+    for r in (rows if have_history else []):
         if r.get("author") in (None, "", "uncommitted"):
             out.append("%s has no author in git history" % r["path"])
         elif r["author"] not in people and r.get("author_email") not in people:
@@ -367,7 +392,7 @@ def selftest():
     ghost[0]["author_email"] = "absent@example.com"
     checks["an author with no contributor record is refused"] = any(
         "no contributor record" in p
-        for p in problems(ghost, unmatched, mat, core, deps, con, tm, tw))
+        for p in problems(ghost, unmatched, mat, core, deps, con, tm, tw, assume_history=True))
 
     moved = copy.deepcopy(core)
     moved["frozen"]["acceptance.py"] = "0" * 64
@@ -391,6 +416,10 @@ def selftest():
     after = os.path.getmtime(MATRIX) if os.path.exists(MATRIX) else 0
     checks["rendering twice gives the same bytes"] = same
     checks["rendering in a self-test does not touch the matrix"] = before == after
+
+    disk = files_on_disk()
+    checks["the fallback walk finds files and skips the build directories"] = bool(disk) and not any(
+        p.startswith('.git/') or '/__pycache__/' in p or p.startswith('__pycache__/') for p in disk)
 
     for name, ok in checks.items():
         print("  %s %s" % ("ok  " if ok else "FAIL", name))

@@ -52,3 +52,16 @@ authorship column came out as "uncommitted" and the workflow's dirty-tree check 
 The lesson generalises past this file: a test that shares an output path with the thing it
 tests can pass by repairing its own input. The self-test now asserts that rendering leaves
 the file's modification time untouched, so the property is checked rather than hoped for.
+
+## When there is no history to ask
+
+A downloaded archive has no `.git`. `git ls-files` returns nothing there, and an earlier version
+of this register therefore reported that all 460 files had "gone" -- a failure in the one situation
+that matters most, a third party running the battery on the archive they were given. The mirror of
+this station failed there too, which is how it was found.
+
+The walk now falls back to the filesystem, skipping `.git`, the build output, caches and the
+scratch directories the acceptance run creates. Authorship cannot be recovered without history, so
+the authorship check is applied only where the question can be answered, and this page says which
+column is empty and why. A register that failed every file of a correct tree would be teaching
+readers to ignore it.

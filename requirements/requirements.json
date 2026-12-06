@@ -1210,7 +1210,7 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator",
       "reviewed_on": "2026-12-06",
-      "sha256": "83ff4d01de1f46e558669f6dbee6a64abf1180b14648a9f1b88c330f00ed06a5",
+      "sha256": "c753ee2706d56d417718005c1762f63011a937bdcd9e6f212c70de430c3f5c1a",
       "history": [
         {
           "on": "2026-12-06",
@@ -1223,6 +1223,10 @@
         {
           "on": "2026-12-06",
           "why": "rendering and writing are separate, so a self-test can no longer rewrite the matrix it checks"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the register falls back to a filesystem walk when there is no git history, so an archive can be checked"
         }
       ]
     }

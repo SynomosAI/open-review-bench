@@ -88,8 +88,9 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 36 | 2026-12-06T17:54:38+0800 | republished | `sha256:9a54a630955d` | the core assets were re-frozen after the requirement hashes were re-bound |
 | 37 | 2026-12-06T17:57:53+0800 | republished | `sha256:f2a02c0e4b69` | the report is rebuilt from the latest run before the audit is written |
 | 38 | 2026-12-06T18:01:59+0800 | republished | `sha256:66b5919ceec4` | the report and the audit now describe a run of the battery that did not fail |
+| 39 | 2026-12-06T18:16:08+0800 | republished | `sha256:35ad1dcb6966` | the asset register now works on an archive without git history |
 
-38 events, 38 of them publications. A publication without a reason is refused by
+39 events, 39 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections
