@@ -1,5 +1,5 @@
 {
- "at": "2026-12-07T05:24:43+0800",
+ "at": "2026-12-07T05:32:01+0800",
  "stations": [
   {
    "station": "environment",
@@ -196,9 +196,9 @@
   {
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "118 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "120 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 118,
+    "events": 120,
     "problems": 0
    }
   },
@@ -292,12 +292,12 @@
   },
   {
    "station": "the bench finds its own contradictions",
-   "ok": false,
-   "detail": "10 checks, 3 gaps; 10 check(s), 3 gap(s); 5 problem; self-test 7/7 -- BROKEN audit matches the run: report says PASS, now FAIL; BROKEN report follows the run: report says PASS, now FAIL; BROKEN the gap registry no longer matches the checks",
+   "ok": true,
+   "detail": "10 checks, 1 gaps; 10 check(s), 1 gap(s); 0 problem; self-test 7/7",
    "extra": {
     "checks": 10,
-    "gaps": 3,
-    "problems": 5
+    "gaps": 1,
+    "problems": 0
    }
   },
   {
@@ -321,16 +321,16 @@
   {
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "118 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "120 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 118,
+    "events": 120,
     "problems": 0
    }
   },
   {
    "station": "audit describes the run",
-   "ok": false,
-   "detail": "6 audit files, commit b1dfd13, 46 stations; 2 problems, 32/45 stations agree",
+   "ok": true,
+   "detail": "6 audit files, commit b1dfd13, 46 stations; 0 problems, 32/45 stations agree",
    "extra": {
     "files": 6,
     "stations": 46
@@ -338,8 +338,8 @@
   },
   {
    "station": "two machines agree, or someone says why",
-   "ok": false,
-   "detail": "2 run(s), 0 problem(s); self-test 8/8; independent runner rc=1  ] | }, 2 runs, 36 stations, 36 agree, 0 differ",
+   "ok": true,
+   "detail": "2 run(s), 0 problem(s); self-test 8/8, 2 runs, 36 stations, 36 agree, 0 differ",
    "extra": {}
   },
   {
@@ -362,8 +362,8 @@
   },
   {
    "station": "an asset may not move without a signature",
-   "ok": false,
-   "detail": "517 files, 4 class(es), 8 core asset(s); 6 problem; self-test 10/11; BROKEN docs/test-validity.md has no author in git history | BROKEN docs/test-validity.zh-CN.md has no author in git history | BROKEN validity/acceptance.validity.json has no author in git history | BROKEN validity/qualit",
+   "ok": true,
+   "detail": "517 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11",
    "extra": {}
   },
   {
@@ -439,8 +439,8 @@
    }
   }
  ],
- "passed": 42,
+ "passed": 46,
  "skipped": 0,
- "failed": 4,
+ "failed": 0,
  "total": 46
 }

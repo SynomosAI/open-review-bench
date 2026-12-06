@@ -1189,15 +1189,15 @@
    "path": "docs/test-validity.md",
    "kind": "original",
    "licence": "MIT",
-   "author": "uncommitted",
-   "author_email": ""
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
   },
   {
    "path": "docs/test-validity.zh-CN.md",
    "kind": "original",
    "licence": "MIT",
-   "author": "uncommitted",
-   "author_email": ""
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
   },
   {
    "path": "docs/theory-advantage.md",
@@ -3620,29 +3620,29 @@
    "path": "validity/acceptance.validity.json",
    "kind": "original",
    "licence": "MIT",
-   "author": "uncommitted",
-   "author_email": ""
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
   },
   {
    "path": "validity/quality.py",
    "kind": "original",
    "licence": "MIT",
-   "author": "uncommitted",
-   "author_email": ""
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
   },
   {
    "path": "validity/test-quality-report.md",
    "kind": "original",
    "licence": "MIT",
-   "author": "uncommitted",
-   "author_email": ""
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
   },
   {
    "path": "validity/test-quality.json",
    "kind": "original",
    "licence": "MIT",
-   "author": "uncommitted",
-   "author_email": ""
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
   },
   {
    "path": "voice.py",

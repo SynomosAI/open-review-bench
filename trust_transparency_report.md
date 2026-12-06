@@ -173,8 +173,10 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 116 | 2026-12-07T05:04:16+0800 | republished | `sha256:1cb69650c134` | the second pass over the same run settles the station list and the pages that quote it |
 | 117 | 2026-12-07T05:19:40+0800 | republished | `sha256:d7c8b9d81f28` | the validity declaration added a station |
 | 118 | 2026-12-07T05:22:06+0800 | republished | `sha256:ba30dfc7e881` | the second pass over the same run settles the station list and the pages that quote it |
+| 119 | 2026-12-07T05:27:17+0800 | republished | `sha256:ff35b0b6155f` | the validity declaration added a station |
+| 120 | 2026-12-07T05:29:34+0800 | republished | `sha256:3c84a34ccc0b` | the second pass over the same run settles the station list and the pages that quote it |
 
-118 events, 118 of them publications. A publication without a reason is refused by
+120 events, 120 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections
