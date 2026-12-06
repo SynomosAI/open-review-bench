@@ -1,9 +1,9 @@
 {
  "report_id": "ORB-REPORT-0001",
  "project_id": "SynomosAI/open-review-bench",
- "commit_sha": "d5d73f991c78ce075db135d1956be2d501a56b06",
+ "commit_sha": "049d33dde5e889eb63470671638b9c0c634cc1b1",
  "test_suite": "acceptance",
- "test_engine_version": "acceptance.py as committed at d5d73f9",
+ "test_engine_version": "acceptance.py as committed at 049d33d",
  "rule_version": "uc30-record/1.1",
  "execution_environment": {
   "python": "3.13.18",
@@ -11,7 +11,7 @@
  },
  "evidence_level": "E2",
  "authorization_status": "NOT_GRANTED",
- "timestamp": "2026-12-06T12:42:37+0800",
+ "timestamp": "2026-12-06T12:52:24+0800",
  "limitations": [
   "a maintainer ran this; E3 needs an outside party to repeat it and E4 needs an outside review, and the count of outside records on this bench is 0",
   "a case result says the station held, not that the check is the right check"
@@ -251,7 +251,7 @@
    "test_case_id": "audit describes the run",
    "result": "PASS",
    "test_input_hash": "sha256:07e66186940241b7b4b3980ceeed81a85773c1bd3e9888e015e511d8cbba6af9",
-   "test_output_hash": "sha256:f0c7083c3c57bf92f3032c947da4678a6c1432e74d95130c99a60b0e56eb7c9a",
+   "test_output_hash": "sha256:227125200a40cafa264f6eb6d51a75d8de91ef78b54734872fa6afdcd9eb6057",
    "limitations": []
   },
   {

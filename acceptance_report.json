@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T12:45:07+0800",
+ "at": "2026-12-06T12:52:24+0800",
  "stations": [
   {
    "station": "environment",
@@ -313,7 +313,7 @@
   {
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit d5d73f9, 34 stations; 0 problems, 31/33 stations agree",
+   "detail": "6 audit files, commit 049d33d, 34 stations; 0 problems, 31/33 stations agree",
    "extra": {
     "files": 6,
     "stations": 34

@@ -108,9 +108,25 @@ def c_report_follows():
     rep = load("reports", "ORB-REPORT-0001.json")
     if not acc or not rep:
         return "NOT_RUN", "no acceptance report or no report", {}
-    if len(rep.get("cases", [])) != len(acc["stations"]):
-        return "FAIL", "the report has %d cases, the run had %d stations" % (
-            len(rep["cases"]), len(acc["stations"])), {}
+    # The report may hold more cases than this run reached: it was written by a fuller run, and a CI
+    # checkout cannot reach the pinned-texts station. What it must not do is miss a station this run did
+    # reach, or disagree with it.
+    by_id = {c["test_case_id"]: c["result"] for c in rep.get("cases", [])}
+    want = {"PASS": "PASS", "FAIL": "FAIL"}
+    missed, differ = [], []
+    for s_ in acc["stations"]:
+        got = by_id.get(s_["station"])
+        if got is None:
+            missed.append(s_["station"])
+        else:
+            expected = "NOT_RUN" if s_["ok"] is None else want["PASS" if s_["ok"] else "FAIL"]
+            if got != expected:
+                differ.append("%s: report %s, run %s" % (s_["station"], got, expected))
+    if missed:
+        return "FAIL", "%d station(s) this run reached are missing from the report: %s" % (
+            len(missed), ", ".join(missed[:3])), {}
+    if differ:
+        return "FAIL", "%d case(s) disagree with the run: %s" % (len(differ), "; ".join(differ[:3])), {}
     rc, out = run(["reports/report.py", "--check"])
     if rc != 0:
         return "FAIL", "report.py --check: " + out.strip().splitlines()[-1], {}

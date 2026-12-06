@@ -992,7 +992,7 @@
       "task": "the bench reads its own output and finds where it disagrees with itself",
       "outcome": "O2",
       "deliverable": "diagnose/diagnose.py",
-      "sha256": "a138dc19c4c0f91e0426b5cd5a9b97a5c745f7b728ba5a7e0a620d41ee6af647",
+      "sha256": "24bfc4f0724700ac4f80253465a5fdd55fcc872cf9327ebe5061f356ed27a564",
       "command": "python diagnose/diagnose.py --check",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-06",
