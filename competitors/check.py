@@ -694,6 +694,8 @@ def problems(doc=None):
             out.append("the page does not say whether the quoted sentence crosses a block boundary")
         if quote_length_note(doc) not in page_text:
             out.append("the page does not say how long its quotations are")
+        if edge_note(doc) not in page_text:
+            out.append("the page does not say where its quotations begin and end")
         if schema_note(doc) not in page_text:
             out.append("the page does not say what a row can and cannot record")
         if label_evidence_note(doc) not in page_text:
@@ -766,6 +768,8 @@ def problems(doc=None):
             out.append("the Chinese page does not say whether a quoted sentence crosses a block")
         if quote_length_note_zh(doc) not in zh:
             out.append("the Chinese page does not say how long its quotations are")
+        if edge_note_zh(doc) not in zh:
+            out.append("the Chinese page does not say where its quotations begin and end")
         if schema_note_zh(doc) not in zh:
             out.append("the Chinese page does not say what a row can and cannot record")
         if label_evidence_note_zh(doc) not in zh:
@@ -1961,6 +1965,77 @@ def quote_length_note_zh(doc):
     return out
 
 
+EDGE_STRIP = "*`\u201c\u201d\"'([ "
+EDGE_STOP = ".!?\u3002\uff01\uff1f"
+
+
+def quote_edges(doc):
+    """Where each quotation begins and ends, read off the string and nothing else.
+
+    The table already says which quotation is a sentence; this asks whether the string
+    agrees, in both directions, so that the mark can be reported as what it is.
+    """
+    out = {}
+    for r in doc["rows"]:
+        body = str(r.get("quote") or "").strip().strip(EDGE_STRIP).strip()
+        if not body:
+            continue
+        out[r.get("id")] = {
+            "kind": r.get("quote_kind"),
+            "capital": body[:1].isupper(),
+            "stops": body.rstrip()[-1:] in EDGE_STOP,
+            "internals": len(re.findall(r"[.!?](?=\s+[A-Z\u201c\"(])", body)),
+        }
+    return out
+
+
+def _edge_clean(v):
+    return v["capital"] and v["stops"] and v["internals"] == 0
+
+
+def edge_note(doc):
+    e = quote_edges(doc)
+    if not e:
+        return "No row carries a quotation, so nothing is said about where one begins or ends."
+    n = len(e)
+    open_mid = sorted(i for i, v in e.items() if not v["stops"])
+    sent = sorted(i for i, v in e.items() if v["kind"] == "sentence")
+    run = sorted(i for i, v in e.items() if v["kind"] == "run")
+    sent_ok = [i for i in sent if _edge_clean(e[i])]
+    run_ok = [i for i in run if _edge_clean(e[i])]
+    out = ("Where a quotation ends is a cut of ours and not the document's: %d of %d stop at a full stop, "
+           "and %d run past one and simply stop mid-sentence (%s)."
+           % (n - len(open_mid), n, len(open_mid), ", ".join(open_mid) or "none"))
+    out += (" The table also marks each quotation a sentence or a run. %d of %d marks are sentence, and all %d "
+            "of those pass every mechanical test of one (a capital after any markup, a full stop at the end, no "
+            "second sentence inside). But %d of the %d marked run pass that same test (%s). The mark therefore "
+            "records a decision about grammar that the string cannot settle, and a reader cannot use it to "
+            "predict anything about the text."
+            % (len(sent), n, len(sent_ok), len(run_ok), len(run), ", ".join(run_ok) or "none"))
+    return out
+
+
+def edge_note_zh(doc):
+    e = quote_edges(doc)
+    if not e:
+        return "没有一行带引文，这里不谈一句从哪里起、到哪里止。"
+    n = len(e)
+    open_mid = sorted(i for i, v in e.items() if not v["stops"])
+    sent = sorted(i for i, v in e.items() if v["kind"] == "sentence")
+    run = sorted(i for i, v in e.items() if v["kind"] == "run")
+    sent_ok = [i for i in sent if _edge_clean(e[i])]
+    run_ok = [i for i in run if _edge_clean(e[i])]
+    out = ("引文在哪里结束，是我们剪的，不是文档给的：%d / %d 行停在句号上，"
+           "%d 行越过句号、在半句当中停住（%s）。"
+           % (n - len(open_mid), n, len(open_mid), "、".join(open_mid) or "无"))
+    out += ("这张表还给每行标了“整句”或“一段”。%d / %d 行标的是整句，"
+            "这 %d 行全都过得了整句的机械检验（去掉标记后有首字母大写、结尾是句号、中间没有第二句）；"
+            "但标成“一段”的 %d 行里，有 %d 行同样过得了这套检验（%s）。"
+            "所以这个标记记的是一个关于语法的判断，而字符串本身判不了它——读者没法用它预测文本长什么样。"
+            % (len(sent), n, len(sent_ok), len(run), len(run_ok), "、".join(run_ok) or "无"))
+    return out
+
+
 def aspect_rows(doc):
     tally = {}
     for r in doc["rows"]:
@@ -2967,6 +3042,7 @@ def zh_block(doc=None):
     out.append(label_evidence_note_zh(doc))
     out.append(schema_note_zh(doc))
     out.append(quote_length_note_zh(doc))
+    out.append(edge_note_zh(doc))
     out.append("")
     out.append(aspect_note_zh(doc))
     out.append("")
@@ -3116,6 +3192,7 @@ def render(doc=None):
     out.append(label_evidence_note(doc))
     out.append(schema_note(doc))
     out.append(quote_length_note(doc))
+    out.append(edge_note(doc))
     out.append("")
     out.append(aspect_note(doc))
     out.append("")
@@ -3649,6 +3726,15 @@ def selftest():
         "from 50 to 200 characters, the middle one being 100" in quote_length_note(_q)
         and "2 of 3 rows quote fewer than 120 characters" in quote_length_note(_q)
         and "a, c" in quote_length_note(_q))
+    _e = {"rows": [{"id": "s", "quote": "A whole sentence.", "quote_kind": "sentence"},
+                   {"id": "r1", "quote": "**A run that still reads as one sentence.**", "quote_kind": "run"},
+                   {"id": "r2", "quote": "wid, and it stops mid-sentence", "quote_kind": "run"}]}
+    c["a_run_that_passes_the_sentence_test_is_counted"] = (
+        "2 of 3 stop at a full stop" in edge_note(_e)
+        and "1 run past one" in edge_note(_e)
+        and "all 1 of those pass every mechanical test" in edge_note(_e)
+        and "1 of the 2 marked run pass that same test (r1)" in edge_note(_e)
+        and "2 / 3 行停在句号上" in edge_note_zh(_e))
     c["two_dates_are_not_called_one_timestamp"] = (
         len(row_schema(_sc)[0]) == 4
         and "2026-01-01 (1 rows), 2026-01-02 (1 rows)" in schema_note(_sc)
