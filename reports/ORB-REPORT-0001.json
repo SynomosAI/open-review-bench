@@ -1,9 +1,9 @@
 {
  "report_id": "ORB-REPORT-0001",
  "project_id": "SynomosAI/open-review-bench",
- "commit_sha": "2ab2ef8b3584b32419c4a8d2eb991e74fe983ea7",
+ "commit_sha": "1235ede3800658ff4fca5e4bd441edb61989d2dd",
  "test_suite": "acceptance",
- "test_engine_version": "acceptance.py as committed at 2ab2ef8",
+ "test_engine_version": "acceptance.py as committed at 1235ede",
  "rule_version": "uc30-record/1.1",
  "execution_environment": {
   "python": "3.13.18",
@@ -11,7 +11,7 @@
  },
  "evidence_level": "E2",
  "authorization_status": "NOT_GRANTED",
- "timestamp": "2026-12-07T01:42:57+0800",
+ "timestamp": "2026-12-07T05:04:16+0800",
  "limitations": [
   "a maintainer ran this; E3 needs an outside party to repeat it and E4 needs an outside review, and the count of outside records on this bench is 0",
   "a case result says the station held, not that the check is the right check"
@@ -132,7 +132,7 @@
    "test_case_id": "lifecycle increment",
    "result": "PASS",
    "test_input_hash": "sha256:70b5bc23c0ebf80acfd69e0e936ace4f6b9bc13de1e4a3b5d642e702b117a4e2",
-   "test_output_hash": "sha256:258f938f8dcffda4ffb65622375edc8f1302fbe3f986741043faf0ebaa828971",
+   "test_output_hash": "sha256:b27ef4e44c9c5e2214da3da7e8f14d89188a9ab32e0cf625881be2e371a40926",
    "limitations": []
   },
   {
@@ -251,14 +251,14 @@
    "test_case_id": "a report can be corrected without erasing it",
    "result": "PASS",
    "test_input_hash": "sha256:430601302e8bee874ed379a61a1fcec9ec54d0308326b81a33413fb099b107ea",
-   "test_output_hash": "sha256:258f938f8dcffda4ffb65622375edc8f1302fbe3f986741043faf0ebaa828971",
+   "test_output_hash": "sha256:b27ef4e44c9c5e2214da3da7e8f14d89188a9ab32e0cf625881be2e371a40926",
    "limitations": []
   },
   {
    "test_case_id": "audit describes the run",
    "result": "PASS",
    "test_input_hash": "sha256:07e66186940241b7b4b3980ceeed81a85773c1bd3e9888e015e511d8cbba6af9",
-   "test_output_hash": "sha256:135c0dfca3af9ce73036f2b81dad0ccca27947150b35df16aa4e25143c3b4c7e",
+   "test_output_hash": "sha256:4f83800d8d3d16fd948f99cb307fcfcf9d2994926dcebcc9a24b2fcc7e7c50c7",
    "limitations": []
   },
   {

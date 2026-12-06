@@ -1,5 +1,5 @@
 {
- "at": "2026-12-07T01:44:08+0800",
+ "at": "2026-12-07T05:05:44+0800",
  "stations": [
   {
    "station": "environment",
@@ -196,9 +196,9 @@
   {
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "112 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "116 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 112,
+    "events": 116,
     "problems": 0
    }
   },
@@ -321,16 +321,16 @@
   {
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "112 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "116 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 112,
+    "events": 116,
     "problems": 0
    }
   },
   {
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit 2ab2ef8, 45 stations; 0 problems, 32/44 stations agree",
+   "detail": "6 audit files, commit 1235ede, 45 stations; 0 problems, 32/44 stations agree",
    "extra": {
     "files": 6,
     "stations": 45

@@ -15,7 +15,8 @@ interop/divergence.json - with the two rule ids and a command a reader can run -
 
 A check that writes into the tree it is checking cannot be trusted to report on it, so --check
 renders into a temporary directory and never touches the history file. Only --emit, run on purpose,
-writes the two documents and appends the history line.
+writes the two documents and appends the history line, and it appends only when the engine set has
+actually changed since the last line - a repeated run of the same two engines is not a second merge.
 
 What it refuses:
   * a report that does not answer to the format, if the merge then drops it - an incompatible report
@@ -180,8 +181,12 @@ def run_check(emit=False):
     json.dump(doc, open(MERGED, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     open(MERGED_MD, "w", encoding="utf-8").write(text)
     if emit and not bad:
-        with open(HISTORY, "a", encoding="utf-8") as fh:
-            fh.write(json.dumps({"on": today, "engines": sorted(x for x in seen if x)}) + "\n")
+        same = sorted(x for x in seen if x) == sorted(history_ids() or [])
+        if same:
+            print("history unchanged: the engine set is the one the last line already records")
+        else:
+            with open(HISTORY, "a", encoding="utf-8") as fh:
+                fh.write(json.dumps({"on": today, "engines": sorted(x for x in seen if x)}) + "\n")
     print(text.split("\n")[0])
     print("%d engine report(s), %d outside, %d group(s), %d problem(s)"
           % (len(rs), doc["outside_engines"], len(doc["groups"]), len(bad)))

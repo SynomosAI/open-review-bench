@@ -1446,7 +1446,7 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator",
       "reviewed_on": "2026-12-07",
-      "sha256": "2b261ad0b62b00dba82fa3cc808c8abed743d14318ca5c6018e6d17c4d2293f7",
+      "sha256": "0582324a6cc8882c3fe0a385427e5e2625960801656bec9e13a7cfe418167a71",
       "history": [
         {
           "on": "2026-12-07",
@@ -1459,6 +1459,10 @@
         {
           "on": "2026-12-07",
           "why": "the CI tree-diff gate caught merge.py writing into the tree it checks; check now renders to a temp dir and only --emit writes, and the station hashes the three files across the merge"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "the same two engines merging twice was writing a second history line; emit now appends only when the engine set changed, and thirteen duplicate lines were folded into the one they all repeated"
         }
       ]
     }

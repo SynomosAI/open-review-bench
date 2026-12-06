@@ -166,8 +166,12 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 110 | 2026-12-07T01:37:13+0800 | republished | `sha256:a3cbf0a84f1e` | the fourth pass is the same run as the third and exists to prove the report is stable |
 | 111 | 2026-12-07T01:40:43+0800 | republished | `sha256:4ace70d22dbc` | the exit table added a station |
 | 112 | 2026-12-07T01:42:58+0800 | republished | `sha256:4cb614311227` | the second pass over the same run settles the station list and the pages that quote it |
+| 113 | 2026-12-07T04:55:10+0800 | republished | `sha256:6a457d62841d` | the exit table added a station |
+| 114 | 2026-12-07T04:58:01+0800 | republished | `sha256:d4ac2e064336` | the second pass over the same run settles the station list and the pages that quote it |
+| 115 | 2026-12-07T05:01:28+0800 | republished | `sha256:69df90097f23` | the exit table added a station |
+| 116 | 2026-12-07T05:04:16+0800 | republished | `sha256:1cb69650c134` | the second pass over the same run settles the station list and the pages that quote it |
 
-112 events, 112 of them publications. A publication without a reason is refused by
+116 events, 116 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections
