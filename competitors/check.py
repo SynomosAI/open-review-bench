@@ -2148,7 +2148,7 @@ def place_note_zh(doc):
     sizes = sorted(v["chars"] for v in p.values() if v["chars"])
     inq = sorted(i for i, v in p.items() if v["in_quote"])
     noa = sorted(i for i, v in p.items() if not v["anchor"])
-    out = ("这里的引用指的是一份文档，不是一个位置：%d / %d 个地址带锚点，想要看到那句话，读者得自己在页面里找。"
+    out = ("这里的引用指的是一份文档，不是一个位置：%d / %d 个地址的网址里带 # 指到页内某处，想要看到那句话，读者得自己在页面里找。"
            % (len(frag), n))
     if sizes:
         mid = sizes[len(sizes) // 2] if len(sizes) % 2 else (sizes[len(sizes) // 2 - 1] + sizes[len(sizes) // 2]) // 2
@@ -3883,7 +3883,7 @@ def selftest():
         and "1,200 characters" in place_note(_pl)
         and "for 1 of 3 rows that word already" in place_note(_pl)
         and "1 row carries no such word at all (c)" in place_note(_pl)
-        and "1 / 3 个地址带锚点" in place_note_zh(_pl))
+        and "1 / 3 个地址的网址里带 # 指到页内某处" in place_note_zh(_pl))
     c["two_dates_are_not_called_one_timestamp"] = (
         len(row_schema(_sc)[0]) == 4
         and "2026-01-01 (1 rows), 2026-01-02 (1 rows)" in schema_note(_sc)
