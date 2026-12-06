@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 118,
+  "count": 120,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -113,6 +113,7 @@
    "interop/FILING.zh-CN.md",
    "interop/upstream-report.md",
    "interop/upstream-report.zh-CN.md",
+   "known_limitations.md",
    "ledger/tamper-report.md",
    "outreach/FG-TIDA-input-draft.md",
    "outreach/FG-TIDA-input-draft.zh-CN.md",
@@ -120,7 +121,8 @@
    "outreach/review-request.md",
    "outreach/review-request.zh-CN.md",
    "outreach/tl-database-reading.md",
-   "roles-report.md"
+   "roles-report.md",
+   "trust_transparency_report.md"
   ]
  },
  "urls": {
@@ -456,14 +458,15 @@
   }
  },
  "commands": {
-  "count": 97,
+  "count": 101,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
     "PANORAMA.zh-CN.md",
     "TRIAL.md",
     "outreach/FG-TIDA-input-draft.md",
-    "outreach/FG-TIDA-input-draft.zh-CN.md"
+    "outreach/FG-TIDA-input-draft.zh-CN.md",
+    "trust_transparency_report.md"
    ],
    "acceptance.py --ci --out-dir": [
     "audit/reproducibility-report.md",
@@ -489,11 +492,13 @@
    ],
    "delegation/chain_check.py --aip --check": [
     "docs/delegation.md",
-    "docs/delegation.zh-CN.md"
+    "docs/delegation.zh-CN.md",
+    "trust_transparency_report.md"
    ],
    "delegation/chain_check.py --check": [
     "docs/delegation.md",
-    "docs/delegation.zh-CN.md"
+    "docs/delegation.zh-CN.md",
+    "trust_transparency_report.md"
    ],
    "delegation/chain_check.py --file": [
     "docs/delegation.md",
@@ -528,6 +533,12 @@
    "dossier/approval_dossier.py --records --subject": [
     "STATUS.md",
     "STATUS.zh-CN.md"
+   ],
+   "envmatrix/matrix.py --check": [
+    "trust_transparency_report.md"
+   ],
+   "envmatrix/runner_min.py --json": [
+    "trust_transparency_report.md"
    ],
    "finance_probe.py": [
     "docs/clean-run.md",
@@ -602,7 +613,8 @@
    ],
    "interop/filed.py --check": [
     "interop/FILING.md",
-    "interop/FILING.zh-CN.md"
+    "interop/FILING.zh-CN.md",
+    "trust_transparency_report.md"
    ],
    "interop/filed.py --selftest": [
     "interop/FILING.md",
@@ -651,7 +663,8 @@
    "ledger/ledger.py --verify": [
     "STATUS.md",
     "docs/evidence-ledger.md",
-    "docs/evidence-ledger.zh-CN.md"
+    "docs/evidence-ledger.zh-CN.md",
+    "trust_transparency_report.md"
    ],
    "linkcheck.py": [
     "STATUS.md",
@@ -674,7 +687,8 @@
    "outward_check.py --check": [
     "docs/outward.md",
     "outreach/review-request.md",
-    "outreach/review-request.zh-CN.md"
+    "outreach/review-request.zh-CN.md",
+    "trust_transparency_report.md"
    ],
    "panorama.py --check": [
     "TRIAL.md"
@@ -767,7 +781,8 @@
    "reports/report.py --check": [
     "STATUS.md",
     "docs/reports.md",
-    "docs/reports.zh-CN.md"
+    "docs/reports.zh-CN.md",
+    "trust_transparency_report.md"
    ],
    "reports/report.py --make": [
     "docs/reports.md",
@@ -798,6 +813,10 @@
     "docs/security.md",
     "outreach/FG-TIDA-input-draft.md",
     "outreach/FG-TIDA-input-draft.zh-CN.md"
+   ],
+   "trust/trust.py --check": [
+    "STATUS.md",
+    "trust_transparency_report.md"
    ],
    "twin_check.py": [
     "outreach/FG-TIDA-input-draft.md",
@@ -872,7 +891,11 @@
    ],
    "uncertainty/uncertainty.py --check": [
     "docs/uncertainty.md",
-    "docs/uncertainty.zh-CN.md"
+    "docs/uncertainty.zh-CN.md",
+    "trust_transparency_report.md"
+   ],
+   "uncertainty/uncertainty.py --selftest": [
+    "STATUS.md"
    ]
   }
  }

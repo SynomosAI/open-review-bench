@@ -1,0 +1,99 @@
+# What this bench can do, and the evidence for each line
+
+Rendered from `trust/registry.json` on 2026-12-06. Every row points at an artefact and a command; nothing
+here is a promise about a future version.
+
+**The ceiling is E2.** It is computed, not chosen: 0 repository-level independent reproductions
+on record means nothing on this page may be written above E2. A capability written one letter higher
+than its artefact supports is a defect this file is built to refuse, and `python trust/trust.py --check`
+refuses it.
+
+## Capabilities
+
+| id | what it does | level | evidence | command |
+|---|---|---|---|---|
+| CAP-01 | A single command runs the whole battery and prints one number per station, and the same command exits non-zero on any failure. | E2 | station: the bench finds its own contradictions | `python acceptance.py` |
+| CAP-02 | An observation that did not decide is classified into the kind of non-decision it is, and no such kind can reach a verdict. | E2 | station: failing is not the same as not being able to test | `python uncertainty/uncertainty.py --check` |
+| CAP-03 | The same battery was recorded on Windows and on Linux, and every station that was decided on both machines was decided the same way. | E2 | station: two machines agree, or someone says why | `python envmatrix/matrix.py --check` |
+| CAP-04 | Five of the stations are declared as a command and an exit code in a JSON file, and an independent runner that imports nothing from this repository executes them. | E2 | station: two machines agree, or someone says why | `python envmatrix/runner_min.py --json` |
+| CAP-05 | A report cannot be summarised as a pass while any case is GAP, UNKNOWN or NOT_RUN, and the check that enforces this is recomputed from the cases rather than read. | E2 | c5 | `python reports/report.py --check` |
+| CAP-06 | Seven invariants are decided over seven recorded chains, and the expectations stored with them are recomputed rather than trusted. | E2 | c1 | `python delegation/chain_check.py --check` |
+| CAP-07 | A chain written in AIP field names is accepted, and its expiry, depth and budget are compared. | E2 | c2 | `python delegation/chain_check.py --aip delegation/aip-example.json --check` |
+| CAP-08 | The set of everything this repository shows a stranger equals a declared list, and the receipt saying each URL was reached is checked for staleness. | E2 | c4 | `python outward_check.py --check` |
+| CAP-09 | There is a filing channel an outsider can use, and it reports how many filings it has received. | E1 | c6 | `python interop/filed.py --check` |
+| CAP-10 | Every piece of evidence carries a hash, and an edit to a stored exhibit is detected by re-hashing rather than by trusting the record. | E2 | station: evidence survives an edit | `python ledger/ledger.py --verify` |
+
+Levels are the ladder in `docs/evidence-levels.md`: E0 an assertion, E1 checkable material,
+E2 a result anyone can reproduce here, E3 an independent review, E4 several. A level cannot be
+raised by writing a higher letter, only by someone else's receipt.
+
+## Independent reproductions
+
+| level | count | where |
+|---|---|---|
+| repository | 0 | claims/claims.json |
+| single artefact | 2 | claims/claims.json |
+
+two unsigned run reports on single artefacts by people who do not maintain this repository exist since 2026-12-04; neither covers the repository as a whole, and neither is a review of a claim made here
+
+## Who has reviewed this
+
+| reviewer | relation | independent | covers |
+|---|---|---|---|
+| the maintainer of this repository | author, maintainer, and the only person who has reviewed any of it | no | every claim in this registry |
+
+Funding: none. Declared conflicts: none declared; the maintainer has no commercial relationship with anything the bench has been pointed at.
+
+## Version history
+
+| seq | at | event | report hash | why |
+|---|---|---|---|---|
+| 1 | 2026-12-06T13:12:15+0800 | published | `sha256:87b7f28a79f8` | first publication of the acceptance report generated from the thirty-five station battery |
+| 2 | 2026-12-06T13:14:17+0800 | republished | `sha256:8794331c694f` | the report was regenerated after the lifecycle station began passing |
+| 3 | 2026-12-06T13:15:12+0800 | republished | `sha256:7244991cae2f` | regenerated once more so the summary reflects the run where the diagnosis station already  |
+| 4 | 2026-12-06T13:25:03+0800 | republished | `sha256:3970a23b1595` | the run this report describes now reaches thirty-five stations with none failing |
+| 5 | 2026-12-06T14:21:13+0800 | republished | `sha256:b2cfa751ec80` | the battery gained a station that reads two runs from two machines |
+| 6 | 2026-12-06T14:22:36+0800 | republished | `sha256:9602ac248eab` | the run this report describes now reaches thirty-six stations with none failing |
+| 7 | 2026-12-06T14:26:32+0800 | republished | `sha256:f906b0027087` | the station that compares two machines is on file with one run only |
+| 8 | 2026-12-06T14:30:14+0800 | republished | `sha256:54b9968dd2ad` | the second machine has not recorded yet |
+| 9 | 2026-12-06T14:55:25+0800 | republished | `sha256:8a497485bfe0` | the cross-environment station turns from skipped to passed: 35 of 36 stations |
+| 10 | 2026-12-06T15:15:29+0800 | republished | `sha256:bccc786d0218` | the cross-environment station now passes on two machines; the report is rebuilt from the r |
+| 11 | 2026-12-06T15:46:24+0800 | republished | `sha256:d5097563856c` | a thirty-seventh station was added and the report now carries a case for whether a non-dec |
+| 12 | 2026-12-06T15:47:36+0800 | republished | `sha256:4dcace8bc811` | the run that reached all thirty-seven stations is the one the report now records |
+| 13 | 2026-12-06T16:01:18+0800 | republished | `sha256:e204f6ac6da3` | thirty-eight stations now |
+| 14 | 2026-12-06T16:02:20+0800 | republished | `sha256:8d6dc3121e2b` | the run that reached all thirty-eight stations is the one the report records |
+| 15 | 2026-12-06T16:02:34+0800 | republished | `sha256:8d6dc3121e2b` | the capability list now states the number of stations this run actually reached |
+| 16 | 2026-12-06T16:03:50+0800 | republished | `sha256:79a1d49c8e66` | the trust page stopped copying the acceptance counts |
+| 17 | 2026-12-06T16:08:07+0800 | republished | `sha256:56443fc39e8b` | the report is regenerated from the run that measured it |
+| 18 | 2026-12-06T16:09:34+0800 | republished | `sha256:5b590f69617d` | the run finished with no failing station |
+| 19 | 2026-12-06T16:12:45+0800 | republished | `sha256:7c8a2860ad20` | the run is unchanged at 37 of 38 with no failing station |
+
+19 events, 19 of them publications. A publication without a reason is refused by
+`reports/lifecycle.py --check`, which is why every row above has one.
+
+## Disputes and corrections
+
+None on record. That is a fact about the record, not a claim that the software is beyond
+dispute; it means nobody outside has disputed anything yet, because nobody outside has
+used it.
+
+## Known issues
+
+| id | priority | what | who can close it |
+|---|---|---|---|
+| GAP-8E750B | P1 | the ledgers are growing but the checkpoint chain has never been extended, and no outside filing has ever been received | outside |
+
+The list is not curated here: `--check` requires it to equal the gaps in
+`diagnose/self_diagnosis_report.json`, so an issue cannot be dropped by editing this page.
+
+## What this page does not do
+
+- It does not make the bench's claims true. It makes the size of each claim visible next to the
+  artefact that would have to change for the claim to grow.
+- It does not review anything. The one reviewer named above is the maintainer.
+- It does not stay current by itself. The registry is edited by hand and the pages are rendered,
+  and a page edited by hand fails `--check` on the next run.
+
+Acceptance at the time of rendering lives in `acceptance_report.md`. This page does not copy its
+numbers: a page that copies another page's counts goes stale by itself, and the three pages would
+then disagree with each other instead of with the world.

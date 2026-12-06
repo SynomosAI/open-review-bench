@@ -1,0 +1,196 @@
+{
+ "schema": "orb-capability-registry/1.0",
+ "checked_on": "2026-12-06",
+ "note": "What this bench can do, what it cannot, and the artefact behind each line. Every capability either points at a claim id in claims/claims.json or at a station name that must exist in the last acceptance report. The ceiling is computed from the number of repository-level independent reproductions, which is zero, so nothing here is written above E2 no matter how the sentence sounds.",
+ "ceiling_rule": "repository_level reproductions 0 -> E2; 1 -> E3; 2 or more -> E4",
+ "disclosure": {
+  "reviewers": [
+   {
+    "id": "maintainer",
+    "who": "the maintainer of this repository",
+    "relation": "author, maintainer, and the only person who has reviewed any of it",
+    "independent": false,
+    "covers": "every claim in this registry"
+   }
+  ],
+  "independent_reproductions": {
+   "repository_level": 0,
+   "artefact_level": 2,
+   "source": "claims/claims.json",
+   "note": "two unsigned run reports on single artefacts by people who do not maintain this repository exist since 2026-12-04; neither covers the repository as a whole, and neither is a review of a claim made here"
+  },
+  "funding": "none",
+  "conflicts": "none declared; the maintainer has no commercial relationship with anything the bench has been pointed at"
+ },
+ "capabilities": [
+  {
+   "id": "CAP-01",
+   "statement": "A single command runs the whole battery and prints one number per station, and the same command exits non-zero on any failure.",
+   "level": "E2",
+   "station": "the bench finds its own contradictions",
+   "artifact": "acceptance.py",
+   "command": "python acceptance.py",
+   "numbers": {
+    "stations": 38
+   }
+  },
+  {
+   "id": "CAP-02",
+   "statement": "An observation that did not decide is classified into the kind of non-decision it is, and no such kind can reach a verdict.",
+   "level": "E2",
+   "station": "failing is not the same as not being able to test",
+   "artifact": "uncertainty/state_machine.json",
+   "command": "python uncertainty/uncertainty.py --check",
+   "numbers": {
+    "states": 11
+   }
+  },
+  {
+   "id": "CAP-03",
+   "statement": "The same battery was recorded on Windows and on Linux, and every station that was decided on both machines was decided the same way.",
+   "level": "E2",
+   "station": "two machines agree, or someone says why",
+   "artifact": "envmatrix/cross_environment_matrix.json",
+   "command": "python envmatrix/matrix.py --check"
+  },
+  {
+   "id": "CAP-04",
+   "statement": "Five of the stations are declared as a command and an exit code in a JSON file, and an independent runner that imports nothing from this repository executes them.",
+   "level": "E2",
+   "station": "two machines agree, or someone says why",
+   "artifact": "envmatrix/runner_min.py",
+   "command": "python envmatrix/runner_min.py --json"
+  },
+  {
+   "id": "CAP-05",
+   "statement": "A report cannot be summarised as a pass while any case is GAP, UNKNOWN or NOT_RUN, and the check that enforces this is recomputed from the cases rather than read.",
+   "level": "E2",
+   "claim_id": "c5",
+   "artifact": "reports/report_schema.json",
+   "command": "python reports/report.py --check"
+  },
+  {
+   "id": "CAP-06",
+   "statement": "Seven invariants are decided over seven recorded chains, and the expectations stored with them are recomputed rather than trusted.",
+   "level": "E2",
+   "claim_id": "c1",
+   "artifact": "delegation/chains.json",
+   "command": "python delegation/chain_check.py --check"
+  },
+  {
+   "id": "CAP-07",
+   "statement": "A chain written in AIP field names is accepted, and its expiry, depth and budget are compared.",
+   "level": "E2",
+   "claim_id": "c2",
+   "artifact": "delegation/aip-example.json",
+   "command": "python delegation/chain_check.py --aip delegation/aip-example.json --check"
+  },
+  {
+   "id": "CAP-08",
+   "statement": "The set of everything this repository shows a stranger equals a declared list, and the receipt saying each URL was reached is checked for staleness.",
+   "level": "E2",
+   "claim_id": "c4",
+   "artifact": "outward/surfaces.json",
+   "command": "python outward_check.py --check"
+  },
+  {
+   "id": "CAP-09",
+   "statement": "There is a filing channel an outsider can use, and it reports how many filings it has received.",
+   "level": "E1",
+   "claim_id": "c6",
+   "artifact": "interop/filed.jsonl",
+   "command": "python interop/filed.py --check"
+  },
+  {
+   "id": "CAP-10",
+   "statement": "Every piece of evidence carries a hash, and an edit to a stored exhibit is detected by re-hashing rather than by trusting the record.",
+   "level": "E2",
+   "station": "evidence survives an edit",
+   "artifact": "ledger/evidence.jsonl",
+   "command": "python ledger/ledger.py --verify"
+  }
+ ],
+ "limits": [
+  {
+   "id": "LIM-01",
+   "owner": "outside",
+   "statement": "No one outside this repository has reproduced the battery as a whole, so every statement here is E2 at best and none of them is a review.",
+   "closes_claim": "c7"
+  },
+  {
+   "id": "LIM-02",
+   "owner": "self",
+   "statement": "There is no second implementation of the checkers, so agreement between implementations has not been shown.",
+   "closes_claim": "c8"
+  },
+  {
+   "id": "LIM-03",
+   "owner": "outside",
+   "statement": "One station reads five pinned texts that are not in a checkout, so on a clean clone it is skipped rather than run.",
+   "closes_gap": null
+  },
+  {
+   "id": "LIM-04",
+   "owner": "self",
+   "statement": "Two environments are recorded, Windows and Linux on x86_64; macOS, ARM and older interpreters have never been run.",
+   "closes_gap": null
+  },
+  {
+   "id": "LIM-05",
+   "owner": "self",
+   "statement": "No calibration dataset and no known-answer sample set exist, so whether a threshold is the right threshold is untested.",
+   "closes_gap": null
+  },
+  {
+   "id": "LIM-06",
+   "owner": "self",
+   "statement": "There is no hidden test set, so a submission can be tuned against every input the bench has.",
+   "closes_gap": null
+  },
+  {
+   "id": "LIM-07",
+   "owner": "outside",
+   "statement": "Conflicting evidence is routed to a person, and there is no network of people who have agreed to receive it.",
+   "closes_gap": null
+  },
+  {
+   "id": "LIM-08",
+   "owner": "outside",
+   "statement": "Every review on record was done by the maintainer, so no claim has been read by a second person.",
+   "closes_gap": null
+  },
+  {
+   "id": "LIM-09",
+   "owner": "self",
+   "statement": "The checkpoint chain has one link, and a chain of one proves nothing about continuity.",
+   "closes_gap": "GAP-8E750B"
+  },
+  {
+   "id": "LIM-10",
+   "owner": "self",
+   "statement": "No public benchmark dataset exists, so nothing here can be compared across organisations yet.",
+   "closes_gap": null
+  }
+ ],
+ "issues": [
+  {
+   "id": "GAP-8E750B",
+   "what": "the ledgers are growing but the checkpoint chain has never been extended, and no outside filing has ever been received",
+   "priority": "P1",
+   "who": "outside",
+   "next": "extend a checkpoint after the next real run, and file nothing on the repository's behalf"
+  }
+ ],
+ "forbidden_wording": [
+  "certified",
+  "accredited",
+  "officially",
+  "government-approved",
+  "industry-standard",
+  "independently verified",
+  "guaranteed",
+  "fully compliant",
+  "100%",
+  "proven secure"
+ ]
+}

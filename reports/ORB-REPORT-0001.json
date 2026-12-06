@@ -1,9 +1,9 @@
 {
  "report_id": "ORB-REPORT-0001",
  "project_id": "SynomosAI/open-review-bench",
- "commit_sha": "b103dfadbc852992a562ec08e87cea979dd5d348",
+ "commit_sha": "0ac5566e9e2db49a9dfb0a9955b0cedbbeea6bff",
  "test_suite": "acceptance",
- "test_engine_version": "acceptance.py as committed at b103dfa",
+ "test_engine_version": "acceptance.py as committed at 0ac5566",
  "rule_version": "uc30-record/1.1",
  "execution_environment": {
   "python": "3.13.18",
@@ -11,7 +11,7 @@
  },
  "evidence_level": "E2",
  "authorization_status": "NOT_GRANTED",
- "timestamp": "2026-12-06T15:47:30+0800",
+ "timestamp": "2026-12-06T16:12:35+0800",
  "limitations": [
   "a maintainer ran this; E3 needs an outside party to repeat it and E4 needs an outside review, and the count of outside records on this bench is 0",
   "a case result says the station held, not that the check is the right check"
@@ -132,7 +132,7 @@
    "test_case_id": "lifecycle increment",
    "result": "PASS",
    "test_input_hash": "sha256:70b5bc23c0ebf80acfd69e0e936ace4f6b9bc13de1e4a3b5d642e702b117a4e2",
-   "test_output_hash": "sha256:fc484701294170e389a53f5c1c0221f7540db5d9d55289156b277c998ca819c8",
+   "test_output_hash": "sha256:25e2056212082e8c5c17b5abd9252db3ea0007e32400ad2c05ccbc01a919ba9c",
    "limitations": []
   },
   {
@@ -251,14 +251,14 @@
    "test_case_id": "a report can be corrected without erasing it",
    "result": "PASS",
    "test_input_hash": "sha256:430601302e8bee874ed379a61a1fcec9ec54d0308326b81a33413fb099b107ea",
-   "test_output_hash": "sha256:fc484701294170e389a53f5c1c0221f7540db5d9d55289156b277c998ca819c8",
+   "test_output_hash": "sha256:25e2056212082e8c5c17b5abd9252db3ea0007e32400ad2c05ccbc01a919ba9c",
    "limitations": []
   },
   {
    "test_case_id": "audit describes the run",
    "result": "PASS",
    "test_input_hash": "sha256:07e66186940241b7b4b3980ceeed81a85773c1bd3e9888e015e511d8cbba6af9",
-   "test_output_hash": "sha256:0ff3d7f0d73025daafb7223af580056f2c1aa07a9a2c7bb4412ca10f18f946cd",
+   "test_output_hash": "sha256:d3ccab5d3d33ee5b43ae856888a6b9d4e4c9218b6d39de78e6528e2cc915d97a",
    "limitations": []
   },
   {
@@ -273,6 +273,13 @@
    "result": "PASS",
    "test_input_hash": "sha256:0fd4988feed60f8a27ec7a016e4c071b1cc4313ed70e446b87de07f522838152",
    "test_output_hash": "sha256:6668acacab850a577490c769bd7303725f082e0f13b4e17f51ce1d7f5e72a867",
+   "limitations": []
+  },
+  {
+   "test_case_id": "the capability list is not larger than the evidence",
+   "result": "PASS",
+   "test_input_hash": "sha256:45fbf8e163d9e968f2fc9b36cec219677402a1579e2a9130de41e2cdc31f4be7",
+   "test_output_hash": "sha256:a06116d9d6645f73f1a12816641ae1109209c512ed035fba71df600c962a7655",
    "limitations": []
   },
   {

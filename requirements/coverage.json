@@ -1,8 +1,8 @@
 {
- "note": "Every script in the tree is either governed by a requirement row or declared out of scope here with a category and a sentence saying why. The ratio is the honest number: 34 of 97 scripts have a requirement behind them. Declaring the rest is not coverage; it is the absence of coverage made visible.",
+ "note": "Every script in the tree is either governed by a requirement row or declared out of scope here with a category and a sentence saying why. The ratio is the honest number: 35 of 98 scripts have a requirement behind them. Declaring the rest is not coverage; it is the absence of coverage made visible.",
  "checked_on": "2026-12-06",
- "scripts_counted": 97,
- "governed_by_a_requirement": 34,
+ "scripts_counted": 98,
+ "governed_by_a_requirement": 35,
  "out_of_scope": [
   {
    "path": "ambassador_review.py",
@@ -383,6 +383,6 @@
    "why_out_of_scope": "added by another contributor today and not yet bounded to a requirement row; this entry says that it is ungoverned, not that it is checked"
   }
  ],
- "panorama_style_count": 71,
+ "panorama_style_count": 72,
  "count_disclosure": "PANORAMA.md 报的是 panorama_style_count；本账多算 uc30/ 下的脚本，因为 panorama.py 按名字跳过 uc30。两个数不同是已知口径差，检查器要求差值正好等于被跳过的那几个。"
 }

@@ -738,7 +738,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "2b9e434caed5481432d6fa059c2657c129398966ea8cf4c8cf1742aab1dbeb26",
+      "sha256": "736c0879aec93d25fa3ee4cb46a75e040fb5c4365ea09fcd127714db455c9ae4",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-06",
@@ -828,6 +828,10 @@
         {
           "on": "2026-12-06",
           "why": "a thirty-seventh station now asks whether a non-decision is reported as the kind of non-decision it is"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "a thirty-eighth station now holds the capability list to the evidence ceiling and to the rendered pages"
         }
       ]
     },
@@ -1118,6 +1122,29 @@
         {
           "on": "2026-12-06",
           "why": "the bench had seven report words and no stated precedence, so a harness fault, an absent input and a real failure all arrived as the same kind of red"
+        }
+      ]
+    },
+    {
+      "id": "R36",
+      "requirement": "no capability this repository states about itself is written above the evidence ceiling implied by the repository-level reproductions on record, every gap the diagnosis finds and every claim the repository refuses to make appears as a named limitation with an owner, and both public pages are rendered from the registry rather than typed",
+      "task": "a capability list is the easiest document to inflate and the hardest to be held to",
+      "outcome": "O2",
+      "deliverable": "trust/trust.py",
+      "sha256": "4f4b46a1b8e1d541c3833740f973a7b988c3ae8d00877c4fcde50693d4619a22",
+      "command": "python trust/trust.py --check",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-06",
+      "review_scope": "ten capabilities each pointing at a claim or a station that must exist in the last run, an artefact that must exist and a command; a ceiling computed from repository-level reproductions; ten forbidden phrases; ten limitations that must cover every diagnosis gap and every refused claim; an issue list required to equal the diagnosis; two pages compared byte for byte against a fresh render; eleven self-checks",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "the repository could say what it does in a page nobody could check against a file, and a limitation could be dropped by deleting a paragraph"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the rendered report no longer copies the acceptance counts, which is what made the page go stale between runs"
         }
       ]
     }

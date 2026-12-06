@@ -1,8 +1,8 @@
 {
- "commit": "b103dfadbc852992a562ec08e87cea979dd5d348",
+ "commit": "0ac5566e9e2db49a9dfb0a9955b0cedbbeea6bff",
  "commit_source": "publish/inventory.json",
- "total": 37,
- "passed": 36,
+ "total": 38,
+ "passed": 37,
  "failed": 0,
  "skipped": 1,
  "generated_by": "audit.py --write",
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "12 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "18 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -204,13 +204,13 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "12 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "18 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit b103dfa, 37 stations; 0 problems, 32/36 stations agree"
+   "detail": "6 audit files, commit 0ac5566, 38 stations; 0 problems, 32/37 stations agree"
   },
   {
    "n": 35,
@@ -226,6 +226,12 @@
   },
   {
    "n": 37,
+   "station": "the capability list is not larger than the evidence",
+   "ok": true,
+   "detail": "10 capabilities, 10 limitations, 1 issues, ceiling E2; 0 problem; self-test 11/11, ceiling E2 from 0 reproduction(s)"
+  },
+  {
+   "n": 38,
    "station": "pinned theory texts",
    "ok": false,
    "detail": "SKIP: _remote/ is not in this checkout (it is gitignored). Run `python pins_fetch.py --fetch` first: remote-pins.json records a public URL and a sha256 for each text, so this station is runnable anywhere with network."

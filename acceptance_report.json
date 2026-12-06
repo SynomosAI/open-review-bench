@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T15:49:40+0800",
+ "at": "2026-12-06T16:13:42+0800",
  "stations": [
   {
    "station": "environment",
@@ -191,9 +191,9 @@
   {
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "12 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "19 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 12,
+    "events": 19,
     "problems": 0
    }
   },
@@ -316,19 +316,19 @@
   {
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "12 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "19 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 12,
+    "events": 19,
     "problems": 0
    }
   },
   {
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit b103dfa, 37 stations; 0 problems, 32/36 stations agree",
+   "detail": "6 audit files, commit 0ac5566, 38 stations; 0 problems, 32/37 stations agree",
    "extra": {
     "files": 6,
-    "stations": 37
+    "stations": 38
    }
   },
   {
@@ -344,14 +344,20 @@
    "extra": {}
   },
   {
+   "station": "the capability list is not larger than the evidence",
+   "ok": true,
+   "detail": "10 capabilities, 10 limitations, 1 issues, ceiling E2; 0 problem; self-test 11/11, ceiling E2 from 0 reproduction(s)",
+   "extra": {}
+  },
+  {
    "station": "pinned theory texts",
    "ok": null,
    "detail": "SKIP: _remote/ is not in this checkout (it is gitignored). Run `python pins_fetch.py --fetch` first: remote-pins.json records a public URL and a sha256 for each text, so this station is runnable anywhere with network.",
    "extra": {}
   }
  ],
- "passed": 36,
+ "passed": 37,
  "skipped": 1,
  "failed": 0,
- "total": 37
+ "total": 38
 }

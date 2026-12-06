@@ -1201,6 +1201,44 @@ def s_uncertainty():
     return ok, note, {}
 
 
+def s_trust():
+    """Is the list of what this bench can do smaller than the evidence, or larger?
+
+    Self-description fails in one direction: the sentence grows and the artefact does
+    not. This station runs the registry checker, then reads the registry and requires
+    that the ceiling really is computed from the reproductions on record, that no
+    capability is written above it, and that both public pages exist and were rendered
+    from this file rather than typed.
+    """
+    a = run([PY, os.path.join("trust", "trust.py"), "--check"])
+    b = run([PY, os.path.join("trust", "trust.py"), "--selftest"])
+    m = re.search(r"(\d+) capabilities, (\d+) limitations, (\d+) issues, ceiling (\w+); (\d+) problem",
+                  a["out"] or "")
+    sm = re.search(r"trust self-test (\d+)/(\d+)", b["out"] or "")
+    ok = a["rc"] == 0 and b["rc"] == 0 and bool(m) and m.group(5) == "0" \
+        and bool(sm) and sm.group(1) == sm.group(2)
+    note = "%s; self-test %s/%s" % (
+        m.group(0) if m else "no count: " + (a["out"] or "").strip()[-120:],
+        sm.group(1) if sm else "?", sm.group(2) if sm else "?")
+    try:
+        rg = json.load(open(os.path.join("trust", "registry.json"), encoding="utf-8"))
+        repo = int(rg["disclosure"]["independent_reproductions"]["repository_level"])
+        cap = "E2" if repo <= 0 else ("E3" if repo == 1 else "E4")
+        over = [c["id"] for c in rg["capabilities"]
+                if "E0 E1 E2 E3 E4".split().index(c["level"]) > "E0 E1 E2 E3 E4".split().index(cap)]
+        missing = [p for p in ("trust_transparency_report.md", "known_limitations.md")
+                   if not os.path.exists(p)]
+        if over:
+            ok, note = False, "%s written above the %s ceiling" % (", ".join(over[:3]), cap)
+        elif missing:
+            ok, note = False, "not rendered: %s" % ", ".join(missing)
+        else:
+            note += ", ceiling %s from %d reproduction(s)" % (cap, repo)
+    except Exception as ex:
+        ok, note = False, "cannot read the registry: %s" % ex
+    return ok, note, {}
+
+
 def s_import():
     r = run([PY, "import_plan.py", "--selftest"])
     ok = r["rc"] == 0 and "7 checks passed" in r["out"]
@@ -1372,6 +1410,7 @@ def main(argv=None):
     station("audit describes the run", s_audit)
     station("two machines agree, or someone says why", s_envmatrix)
     station("failing is not the same as not being able to test", s_uncertainty)
+    station("the capability list is not larger than the evidence", s_trust)
     if not a.ci:
         station("pinned theory texts", s_pins)
 

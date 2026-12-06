@@ -1,0 +1,23 @@
+# Known limitations
+
+Rendered from `trust/registry.json` on 2026-12-06. Each line names who can close it: **self** means this
+repository can, **outside** means it needs a person who is not the maintainer, **approval** means it
+needs a governance decision first. A limitation that closes is deleted from the registry, and the
+history of that decision belongs in the commit, not in this table.
+
+| id | limitation | who can close it |
+|---|---|---|
+| LIM-01 | No one outside this repository has reproduced the battery as a whole, so every statement here is E2 at best and none of them is a review. | outside |
+| LIM-02 | There is no second implementation of the checkers, so agreement between implementations has not been shown. | self |
+| LIM-03 | One station reads five pinned texts that are not in a checkout, so on a clean clone it is skipped rather than run. | outside |
+| LIM-04 | Two environments are recorded, Windows and Linux on x86_64; macOS, ARM and older interpreters have never been run. | self |
+| LIM-05 | No calibration dataset and no known-answer sample set exist, so whether a threshold is the right threshold is untested. | self |
+| LIM-06 | There is no hidden test set, so a submission can be tuned against every input the bench has. | self |
+| LIM-07 | Conflicting evidence is routed to a person, and there is no network of people who have agreed to receive it. | outside |
+| LIM-08 | Every review on record was done by the maintainer, so no claim has been read by a second person. | outside |
+| LIM-09 | The checkpoint chain has one link, and a chain of one proves nothing about continuity. | self |
+| LIM-10 | No public benchmark dataset exists, so nothing here can be compared across organisations yet. | self |
+
+Two of these are the reason every capability above is capped at E2: no repository-level
+reproduction exists, and no second person has reviewed anything. Those are not project
+modesty; they are the two facts that would have to change first.
