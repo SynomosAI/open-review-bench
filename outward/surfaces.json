@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 89,
+  "count": 91,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -37,6 +37,8 @@
    "docs/delegation.zh-CN.md",
    "docs/evidence-levels.md",
    "docs/evidence-levels.zh-CN.md",
+   "docs/expect-basis.md",
+   "docs/expect-basis.zh-CN.md",
    "docs/external-anchor.md",
    "docs/filing-a-worksheet.md",
    "docs/filing-a-worksheet.zh-CN.md",
@@ -427,7 +429,7 @@
   }
  },
  "commands": {
-  "count": 75,
+  "count": 76,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -739,6 +741,10 @@
    ],
    "uc30/tools/contract_battery.py": [
     "docs/uc30.md"
+   ],
+   "uc30/tools/expect_basis.py --check": [
+    "docs/expect-basis.md",
+    "docs/expect-basis.zh-CN.md"
    ],
    "uc30/tools/inputs_root.py --check": [
     "docs/receipt-inputs.md",

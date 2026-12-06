@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T07:38:15+0800",
+ "at": "2026-12-06T09:44:50+0800",
  "stations": [
   {
    "station": "environment",
@@ -136,17 +136,27 @@
    }
   },
   {
+   "station": "expectation basis",
+   "ok": true,
+   "detail": "66 of 66 rows bound, selftest 5/5",
+   "extra": {
+    "rows": 66
+   }
+  },
+  {
    "station": "packet provenance",
    "ok": true,
-   "detail": "6 checks",
+   "detail": "8 checks",
    "extra": {
     "checks": {
+     "a_commit_from_the_shipped_file_passes": true,
      "a_fresh_statement_for_a_file_passes": true,
      "a_missing_builder_is_caught": true,
      "a_missing_command_is_caught": true,
      "a_signature_from_this_tool_is_caught": true,
      "a_stale_tool_digest_is_caught": true,
-     "an_edited_digest_is_caught": true
+     "an_edited_digest_is_caught": true,
+     "an_unlisted_commit_source_is_caught": true
     }
    }
   },
@@ -245,8 +255,8 @@
    }
   }
  ],
- "passed": 25,
+ "passed": 26,
  "skipped": 0,
  "failed": 0,
- "total": 25
+ "total": 26
 }

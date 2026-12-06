@@ -895,6 +895,28 @@ def s_uc30():
         n_self, len(exp["expected"]), n, digest[:16]), {"digest": digest}
 
 
+def s_expect_basis():
+    """Every expectation must point at the line of the checker that produces it.
+
+    The fixtures station above proves the checker agrees with EXPECTED.json. That is a
+    closed loop: the file and the program are two of our own artefacts, and agreement
+    between them says nothing about why a row expects what it expects. This station
+    asks the smaller, checkable question -- is each row tied to a specific line, and
+    does that line still say what it said when the tie was written.
+    """
+    tool = os.path.join("uc30", "tools", "expect_basis.py")
+    r = run([PY, tool, "--check"])
+    m = re.search(r"(\d+) of (\d+) rows bound", r["out"] or "")
+    complete = bool(m) and m.group(1) == m.group(2)
+    r2 = run([PY, tool, "--selftest"])
+    s = re.search(r"self-test (\d+)/(\d+)", r2["out"] or "")
+    ok_self = bool(s) and s.group(1) == s.group(2) and r2["rc"] == 0
+    return r["rc"] == 0 and complete and ok_self, "%s, selftest %s" % (
+        m.group(0) if m else "no binding count: " + (r["out"] or r["err"])[-120:],
+        "%s/%s" % (s.group(1), s.group(2)) if s else "missing"), {
+        "rows": int(m.group(2)) if m else 0}
+
+
 def s_import():
     r = run([PY, "import_plan.py", "--selftest"])
     ok = r["rc"] == 0 and "7 checks passed" in r["out"]
@@ -1040,6 +1062,7 @@ def main(argv=None):
     station("signing self-test", s_sign)
     station("records chain", s_records)
     station("uc30 fixtures", s_uc30)
+    station("expectation basis", s_expect_basis)
     station("packet provenance", s_provenance)
     station("lifecycle increment", s_lifecycle)
     station("lifecycle field mutation", s_lifecycle_fields)

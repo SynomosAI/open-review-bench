@@ -87,3 +87,14 @@ still the one nobody has sent: **outside records on this bench remain 0.**
 
 One reader running the same five steps on a machine we have never seen would turn this page from a
 description into a check. That reader is what `outreach/review-request.md` is for.
+
+## After this page was written: a twenty-sixth station
+
+The counts above are what the battery said on the day, 25 stations, and they are left as they were. A
+later round added one station — "expectation basis", which ties each fixture row to the line of the
+checker it is an expectation about (`docs/expect-basis.md`). The battery therefore reports **26**. The
+zip route was walked again the same way to keep this page true: same clean directory, same five steps,
+26 of 26.
+
+That the number is written down twice, and the older number kept, is deliberate. A page that silently
+updates its own history is the defect this bench exists to find.

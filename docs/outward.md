@@ -5,7 +5,7 @@ the pages they read, the URLs those pages point at, and the commands the front p
 to type. Neither the file nor this page is maintained by hand - `python outward_check.py`
 derives both from the repository, and `--check` fails when they differ.
 
-Today the declaration is **89 pages, 86 URLs, 75 commands**. Counts by domain:
+Today the declaration is **91 pages, 86 URLs, 76 commands**. Counts by domain:
 
 | domain | URLs |
 |---|---|

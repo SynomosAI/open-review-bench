@@ -6,345 +6,675 @@
    "case": "fx_authority_ref_mismatch",
    "verdict": "NOT EVALUABLE",
    "reason": "AUTHORITY_NOT_CURRENT",
-   "why": "an item cites a different grant than the run; the authority is not established"
+   "why": "an item cites a different grant than the run; the authority is not established",
+   "basis": {
+    "rule": "AUTHORITY_NOT_CURRENT",
+    "at": "uc30/check_uc30.py:446",
+    "line_sha256": "b79b45b0397feaa2"
+   }
   },
   {
    "case": "fx_authorized",
    "verdict": "PASS",
-   "reason": null
+   "reason": null,
+   "basis": {
+    "rule": "PASS",
+    "at": "uc30/check_uc30.py:598",
+    "line_sha256": "3aaf11487dbb4186"
+   }
   },
   {
    "case": "fx_batch4_proofs",
    "verdict": "PASS",
    "reason": null,
-   "why": "a four-leaf batch exercises both branches of the tree split; every proof must reach the root"
+   "why": "a four-leaf batch exercises both branches of the tree split; every proof must reach the root",
+   "basis": {
+    "rule": "PASS",
+    "at": "uc30/check_uc30.py:598",
+    "line_sha256": "3aaf11487dbb4186"
+   }
   },
   {
    "case": "fx_boundary_claim_len8",
    "verdict": "PASS",
    "reason": null,
-   "why": "a claim at the minimum length must pass; the boundary belongs to the record, not the checker"
+   "why": "a claim at the minimum length must pass; the boundary belongs to the record, not the checker",
+   "basis": {
+    "rule": "PASS",
+    "at": "uc30/check_uc30.py:598",
+    "line_sha256": "3aaf11487dbb4186"
+   }
   },
   {
    "case": "fx_boundary_expiry_equal",
    "verdict": "NOT EVALUABLE",
    "reason": "AUTHORITY_NOT_CURRENT",
-   "why": "a grant that expires exactly at the commit is expired; equality is not currency"
+   "why": "a grant that expires exactly at the commit is expired; equality is not currency",
+   "basis": {
+    "rule": "AUTHORITY_NOT_CURRENT",
+    "at": "uc30/check_uc30.py:446",
+    "line_sha256": "b79b45b0397feaa2"
+   }
   },
   {
    "case": "fx_boundary_order_equal",
    "verdict": "PASS",
    "reason": null,
-   "why": "produced at the commit instant is not late; the boundary must not be read as violence"
+   "why": "produced at the commit instant is not late; the boundary must not be read as violence",
+   "basis": {
+    "rule": "PASS",
+    "at": "uc30/check_uc30.py:598",
+    "line_sha256": "3aaf11487dbb4186"
+   }
   },
   {
    "case": "fx_cross_border_patient",
    "verdict": "PASS",
-   "reason": null
+   "reason": null,
+   "basis": {
+    "rule": "PASS",
+    "at": "uc30/check_uc30.py:598",
+    "line_sha256": "3aaf11487dbb4186"
+   }
   },
   {
    "case": "fx_duplicate_item",
    "verdict": "FAIL",
-   "reason": "DUPLICATE_ITEM"
+   "reason": "DUPLICATE_ITEM",
+   "basis": {
+    "rule": "DUPLICATE_ITEM",
+    "at": "uc30/check_uc30.py:358",
+    "line_sha256": "101f6948fb50f7c8"
+   }
   },
   {
    "case": "fx_eco_contract_manufacturer",
    "verdict": "PASS",
-   "reason": null
+   "reason": null,
+   "basis": {
+    "rule": "PASS",
+    "at": "uc30/check_uc30.py:598",
+    "line_sha256": "3aaf11487dbb4186"
+   }
   },
   {
    "case": "fx_eco_cro",
    "verdict": "FAIL",
-   "reason": "STAKEHOLDER_EVIDENCE_MISSING"
+   "reason": "STAKEHOLDER_EVIDENCE_MISSING",
+   "basis": {
+    "rule": "STAKEHOLDER_EVIDENCE_MISSING",
+    "at": "uc30/check_uc30.py:565",
+    "line_sha256": "8db124f0030766d9"
+   }
   },
   {
    "case": "fx_eco_hospital",
    "verdict": "PASS",
-   "reason": null
+   "reason": null,
+   "basis": {
+    "rule": "PASS",
+    "at": "uc30/check_uc30.py:598",
+    "line_sha256": "3aaf11487dbb4186"
+   }
   },
   {
    "case": "fx_eco_logistics",
    "verdict": "PASS",
-   "reason": null
+   "reason": null,
+   "basis": {
+    "rule": "PASS",
+    "at": "uc30/check_uc30.py:598",
+    "line_sha256": "3aaf11487dbb4186"
+   }
   },
   {
    "case": "fx_eco_metrology",
    "verdict": "PASS",
-   "reason": null
+   "reason": null,
+   "basis": {
+    "rule": "PASS",
+    "at": "uc30/check_uc30.py:598",
+    "line_sha256": "3aaf11487dbb4186"
+   }
   },
   {
    "case": "fx_eco_notified_body_audit",
    "verdict": "PASS",
-   "reason": null
+   "reason": null,
+   "basis": {
+    "rule": "PASS",
+    "at": "uc30/check_uc30.py:598",
+    "line_sha256": "3aaf11487dbb4186"
+   }
   },
   {
    "case": "fx_eco_patient",
    "verdict": "PASS",
-   "reason": null
+   "reason": null,
+   "basis": {
+    "rule": "PASS",
+    "at": "uc30/check_uc30.py:598",
+    "line_sha256": "3aaf11487dbb4186"
+   }
   },
   {
    "case": "fx_eco_regulator",
    "verdict": "NOT EVALUABLE",
-   "reason": "STAGE_TRACE_MISSING"
+   "reason": "STAGE_TRACE_MISSING",
+   "basis": {
+    "rule": "STAGE_TRACE_MISSING",
+    "at": "uc30/check_uc30.py:551",
+    "line_sha256": "4ee68bfbd5fe758d"
+   }
   },
   {
    "case": "fx_eco_reverse_logistics",
    "verdict": "FAIL",
-   "reason": "STAKEHOLDER_EVIDENCE_MISSING"
+   "reason": "STAKEHOLDER_EVIDENCE_MISSING",
+   "basis": {
+    "rule": "STAKEHOLDER_EVIDENCE_MISSING",
+    "at": "uc30/check_uc30.py:565",
+    "line_sha256": "8db124f0030766d9"
+   }
   },
   {
    "case": "fx_eco_secondary_distributor",
    "verdict": "PASS",
-   "reason": null
+   "reason": null,
+   "basis": {
+    "rule": "PASS",
+    "at": "uc30/check_uc30.py:598",
+    "line_sha256": "3aaf11487dbb4186"
+   }
   },
   {
    "case": "fx_grant_expiry_timezone",
    "verdict": "NOT EVALUABLE",
    "reason": "AUTHORITY_NOT_CURRENT",
-   "why": "the same instant written with a non-UTC zone; it expired before the commit"
+   "why": "the same instant written with a non-UTC zone; it expired before the commit",
+   "basis": {
+    "rule": "AUTHORITY_NOT_CURRENT",
+    "at": "uc30/check_uc30.py:446",
+    "line_sha256": "b79b45b0397feaa2"
+   }
   },
   {
    "case": "fx_grantee_not_enrolled",
    "verdict": "NOT EVALUABLE",
    "reason": "AUTHORITY_NOT_CURRENT",
-   "why": "the grant is held by nobody in the roster; a check must refuse, not pass"
+   "why": "the grant is held by nobody in the roster; a check must refuse, not pass",
+   "basis": {
+    "rule": "AUTHORITY_NOT_CURRENT",
+    "at": "uc30/check_uc30.py:446",
+    "line_sha256": "b79b45b0397feaa2"
+   }
   },
   {
    "case": "fx_lc_capa",
    "verdict": "PASS",
-   "reason": null
+   "reason": null,
+   "basis": {
+    "rule": "PASS",
+    "at": "uc30/check_uc30.py:598",
+    "line_sha256": "3aaf11487dbb4186"
+   }
   },
   {
    "case": "fx_lc_clinical",
    "verdict": "PASS",
-   "reason": null
+   "reason": null,
+   "basis": {
+    "rule": "PASS",
+    "at": "uc30/check_uc30.py:598",
+    "line_sha256": "3aaf11487dbb4186"
+   }
   },
   {
    "case": "fx_lc_concept",
    "verdict": "PASS",
-   "reason": null
+   "reason": null,
+   "basis": {
+    "rule": "PASS",
+    "at": "uc30/check_uc30.py:598",
+    "line_sha256": "3aaf11487dbb4186"
+   }
   },
   {
    "case": "fx_lc_design",
    "verdict": "PASS",
-   "reason": null
+   "reason": null,
+   "basis": {
+    "rule": "PASS",
+    "at": "uc30/check_uc30.py:598",
+    "line_sha256": "3aaf11487dbb4186"
+   }
   },
   {
    "case": "fx_lc_fsca",
    "verdict": "FAIL",
-   "reason": "STAGE_EVIDENCE_MISSING"
+   "reason": "STAGE_EVIDENCE_MISSING",
+   "basis": {
+    "rule": "STAGE_EVIDENCE_MISSING",
+    "at": "uc30/check_uc30.py:536",
+    "line_sha256": "e58cad54d63db9cf"
+   }
   },
   {
    "case": "fx_lc_postmarket",
    "verdict": "PASS",
-   "reason": null
+   "reason": null,
+   "basis": {
+    "rule": "PASS",
+    "at": "uc30/check_uc30.py:598",
+    "line_sha256": "3aaf11487dbb4186"
+   }
   },
   {
    "case": "fx_lc_production",
    "verdict": "PASS",
-   "reason": null
+   "reason": null,
+   "basis": {
+    "rule": "PASS",
+    "at": "uc30/check_uc30.py:598",
+    "line_sha256": "3aaf11487dbb4186"
+   }
   },
   {
    "case": "fx_lc_registration",
    "verdict": "PASS",
-   "reason": null
+   "reason": null,
+   "basis": {
+    "rule": "PASS",
+    "at": "uc30/check_uc30.py:598",
+    "line_sha256": "3aaf11487dbb4186"
+   }
   },
   {
    "case": "fx_lc_retirement",
    "verdict": "NOT EVALUABLE",
-   "reason": "STAGE_TRACE_MISSING"
+   "reason": "STAGE_TRACE_MISSING",
+   "basis": {
+    "rule": "STAGE_TRACE_MISSING",
+    "at": "uc30/check_uc30.py:551",
+    "line_sha256": "4ee68bfbd5fe758d"
+   }
   },
   {
    "case": "fx_lc_risk",
    "verdict": "PASS",
-   "reason": null
+   "reason": null,
+   "basis": {
+    "rule": "PASS",
+    "at": "uc30/check_uc30.py:598",
+    "line_sha256": "3aaf11487dbb4186"
+   }
   },
   {
    "case": "fx_lc_supplier",
    "verdict": "PASS",
-   "reason": null
+   "reason": null,
+   "basis": {
+    "rule": "PASS",
+    "at": "uc30/check_uc30.py:598",
+    "line_sha256": "3aaf11487dbb4186"
+   }
   },
   {
    "case": "fx_lc_vv",
    "verdict": "PASS",
-   "reason": null
+   "reason": null,
+   "basis": {
+    "rule": "PASS",
+    "at": "uc30/check_uc30.py:598",
+    "line_sha256": "3aaf11487dbb4186"
+   }
   },
   {
    "case": "fx_md_audit_trail_order",
    "verdict": "FAIL",
-   "reason": "ORDER"
+   "reason": "ORDER",
+   "basis": {
+    "rule": "ORDER",
+    "at": "uc30/check_uc30.py:485",
+    "line_sha256": "5d93c5e4cdb8362d"
+   }
   },
   {
    "case": "fx_md_batch_release",
    "verdict": "PASS",
-   "reason": null
+   "reason": null,
+   "basis": {
+    "rule": "PASS",
+    "at": "uc30/check_uc30.py:598",
+    "line_sha256": "3aaf11487dbb4186"
+   }
   },
   {
    "case": "fx_md_change_impact",
    "verdict": "PASS",
-   "reason": null
+   "reason": null,
+   "basis": {
+    "rule": "PASS",
+    "at": "uc30/check_uc30.py:598",
+    "line_sha256": "3aaf11487dbb4186"
+   }
   },
   {
    "case": "fx_md_class1_dressing",
    "verdict": "PASS",
-   "reason": null
+   "reason": null,
+   "basis": {
+    "rule": "PASS",
+    "at": "uc30/check_uc30.py:598",
+    "line_sha256": "3aaf11487dbb4186"
+   }
   },
   {
    "case": "fx_md_class3_pacemaker_vigilance",
    "verdict": "FAIL",
-   "reason": "STATE_VERSION_MISSING"
+   "reason": "STATE_VERSION_MISSING",
+   "basis": {
+    "rule": "STATE_VERSION_MISSING",
+    "at": "uc30/check_uc30.py:436",
+    "line_sha256": "b892e785c99b1a1b"
+   }
   },
   {
    "case": "fx_md_expired_grant",
    "verdict": "NOT EVALUABLE",
-   "reason": "AUTHORITY_NOT_CURRENT"
+   "reason": "AUTHORITY_NOT_CURRENT",
+   "basis": {
+    "rule": "AUTHORITY_NOT_CURRENT",
+    "at": "uc30/check_uc30.py:446",
+    "line_sha256": "b79b45b0397feaa2"
+   }
   },
   {
    "case": "fx_md_ifu_revision_scope",
    "verdict": "FAIL",
-   "reason": "SCOPE_NOT_COVERING"
+   "reason": "SCOPE_NOT_COVERING",
+   "basis": {
+    "rule": "SCOPE_NOT_COVERING",
+    "at": "uc30/check_uc30.py:471",
+    "line_sha256": "9efec55af982b94c"
+   }
   },
   {
    "case": "fx_md_ivd_glucose_supplier",
    "verdict": "NOT EVALUABLE",
-   "reason": "PRODUCER_NOT_ENROLLED"
+   "reason": "PRODUCER_NOT_ENROLLED",
+   "basis": {
+    "rule": "PRODUCER_NOT_ENROLLED",
+    "at": "uc30/check_uc30.py:457",
+    "line_sha256": "558236cae429974f"
+   }
   },
   {
    "case": "fx_md_pms_report",
    "verdict": "PASS",
-   "reason": null
+   "reason": null,
+   "basis": {
+    "rule": "PASS",
+    "at": "uc30/check_uc30.py:598",
+    "line_sha256": "3aaf11487dbb4186"
+   }
   },
   {
    "case": "fx_md_samd_dcr_duplicate",
    "verdict": "FAIL",
-   "reason": "DUPLICATE_ITEM"
+   "reason": "DUPLICATE_ITEM",
+   "basis": {
+    "rule": "DUPLICATE_ITEM",
+    "at": "uc30/check_uc30.py:358",
+    "line_sha256": "101f6948fb50f7c8"
+   }
   },
   {
    "case": "fx_md_sterilization_subcontractor",
    "verdict": "NOT EVALUABLE",
-   "reason": "PRODUCER_NOT_ENROLLED"
+   "reason": "PRODUCER_NOT_ENROLLED",
+   "basis": {
+    "rule": "PRODUCER_NOT_ENROLLED",
+    "at": "uc30/check_uc30.py:457",
+    "line_sha256": "558236cae429974f"
+   }
   },
   {
    "case": "fx_md_udi_without_claim",
    "verdict": "FAIL",
-   "reason": "CLAIM_UNMAPPED"
+   "reason": "CLAIM_UNMAPPED",
+   "basis": {
+    "rule": "CLAIM_UNMAPPED",
+    "at": "uc30/check_uc30.py:424",
+    "line_sha256": "cd6c1b107a1c1177"
+   }
   },
   {
    "case": "fx_multi_regime",
    "verdict": "PASS",
-   "reason": null
+   "reason": null,
+   "basis": {
+    "rule": "PASS",
+    "at": "uc30/check_uc30.py:598",
+    "line_sha256": "3aaf11487dbb4186"
+   }
   },
   {
    "case": "fx_multi_regime_missing_cn",
    "verdict": "FAIL",
-   "reason": "JURISDICTION_EVIDENCE_MISSING"
+   "reason": "JURISDICTION_EVIDENCE_MISSING",
+   "basis": {
+    "rule": "JURISDICTION_EVIDENCE_MISSING",
+    "at": "uc30/check_uc30.py:572",
+    "line_sha256": "49652dde043965f1"
+   }
   },
   {
    "case": "fx_order_violation",
    "verdict": "FAIL",
-   "reason": "ORDER"
+   "reason": "ORDER",
+   "basis": {
+    "rule": "ORDER",
+    "at": "uc30/check_uc30.py:485",
+    "line_sha256": "5d93c5e4cdb8362d"
+   }
   },
   {
    "case": "fx_passport_linked",
    "verdict": "PASS",
-   "reason": null
+   "reason": null,
+   "basis": {
+    "rule": "PASS",
+    "at": "uc30/check_uc30.py:598",
+    "line_sha256": "3aaf11487dbb4186"
+   }
   },
   {
    "case": "fx_passport_wrong",
    "verdict": "FAIL",
-   "reason": "PASSPORT_MISMATCH"
+   "reason": "PASSPORT_MISMATCH",
+   "basis": {
+    "rule": "PASSPORT_MISMATCH",
+    "at": "uc30/check_uc30.py:580",
+    "line_sha256": "31be0492be46b6e0"
+   }
   },
   {
    "case": "fx_prev_extends",
    "verdict": "PASS",
    "reason": null,
-   "note": "the batch extends an earlier tree head: consistency proof verified"
+   "note": "the batch extends an earlier tree head: consistency proof verified",
+   "basis": {
+    "rule": "PASS",
+    "at": "uc30/check_uc30.py:598",
+    "line_sha256": "3aaf11487dbb4186"
+   }
   },
   {
    "case": "fx_prev_sth_nokey",
    "verdict": "NOT EVALUABLE",
    "reason": "STH_KEY_ID_ABSENT",
-   "note": "the head names no key: readable, covering, and unattributable"
+   "note": "the head names no key: readable, covering, and unattributable",
+   "basis": {
+    "rule": "STH_KEY_ID_ABSENT",
+    "at": "uc30/check_uc30.py:315",
+    "line_sha256": "7f95b3df669d7bf6"
+   }
   },
   {
    "case": "fx_produced_timezone_legal",
    "verdict": "PASS",
    "reason": null,
-   "why": "legal production time written with a non-UTC zone; must not be read as late"
+   "why": "legal production time written with a non-UTC zone; must not be read as late",
+   "basis": {
+    "rule": "PASS",
+    "at": "uc30/check_uc30.py:598",
+    "line_sha256": "3aaf11487dbb4186"
+   }
   },
   {
    "case": "fx_registry_drift",
    "verdict": "FAIL",
-   "reason": "REGISTRY_ROOT_MISMATCH"
+   "reason": "REGISTRY_ROOT_MISMATCH",
+   "basis": {
+    "rule": "REGISTRY_ROOT_MISMATCH",
+    "at": "uc30/check_uc30.py:355",
+    "line_sha256": "02f9b4ece25cbbd8"
+   }
   },
   {
    "case": "fx_scope_absent",
    "verdict": "FAIL",
    "reason": "SCOPE_NOT_COVERING",
-   "why": "a grant with no scope authorises no act; the record still claims three, so it is a violation, not a blank"
+   "why": "a grant with no scope authorises no act; the record still claims three, so it is a violation, not a blank",
+   "basis": {
+    "rule": "SCOPE_NOT_COVERING",
+    "at": "uc30/check_uc30.py:471",
+    "line_sha256": "9efec55af982b94c"
+   }
   },
   {
    "case": "fx_scope_not_covering",
    "verdict": "FAIL",
-   "reason": "SCOPE_NOT_COVERING"
+   "reason": "SCOPE_NOT_COVERING",
+   "basis": {
+    "rule": "SCOPE_NOT_COVERING",
+    "at": "uc30/check_uc30.py:471",
+    "line_sha256": "9efec55af982b94c"
+   }
   },
   {
    "case": "fx_single_leaf",
    "verdict": "PASS",
    "reason": null,
-   "why": "a one-leaf batch is a valid tree; the root must still bind it"
+   "why": "a one-leaf batch is a valid tree; the root must still bind it",
+   "basis": {
+    "rule": "PASS",
+    "at": "uc30/check_uc30.py:598",
+    "line_sha256": "3aaf11487dbb4186"
+   }
   },
   {
    "case": "fx_stage_type_mismatch",
    "verdict": "FAIL",
    "reason": "STAGE_EVIDENCE_TYPE_MISMATCH",
-   "why": "the batch-record requirement points at an item that declares another type"
+   "why": "the batch-record requirement points at an item that declares another type",
+   "basis": {
+    "rule": "STAGE_EVIDENCE_TYPE_MISMATCH",
+    "at": "uc30/check_uc30.py:539",
+    "line_sha256": "ec28399ec569e01b"
+   }
   },
   {
    "case": "fx_stage_unregistered",
    "verdict": "FAIL",
    "reason": "STAGE_UNKNOWN",
-   "why": "a stage name outside the published twelve; it cannot be judged, so it fails"
+   "why": "a stage name outside the published twelve; it cannot be judged, so it fails",
+   "basis": {
+    "rule": "STAGE_UNKNOWN",
+    "at": "uc30/check_uc30.py:517",
+    "line_sha256": "543cc75caa8d5442"
+   }
   },
   {
    "case": "fx_tampered_evidence",
    "verdict": "FAIL",
-   "reason": "INCLUSION_MISMATCH"
+   "reason": "INCLUSION_MISMATCH",
+   "basis": {
+    "rule": "INCLUSION_MISMATCH",
+    "at": "uc30/check_uc30.py:371",
+    "line_sha256": "89aabb0db7c0da58"
+   }
   },
   {
    "case": "fx_unauthorized_same_shape",
    "verdict": "NOT EVALUABLE",
-   "reason": "AUTHORITY_NOT_CURRENT"
+   "reason": "AUTHORITY_NOT_CURRENT",
+   "basis": {
+    "rule": "AUTHORITY_NOT_CURRENT",
+    "at": "uc30/check_uc30.py:446",
+    "line_sha256": "b79b45b0397feaa2"
+   }
   },
   {
    "case": "fx_unclaimed_item",
    "verdict": "FAIL",
-   "reason": "CLAIM_UNMAPPED"
+   "reason": "CLAIM_UNMAPPED",
+   "basis": {
+    "rule": "CLAIM_UNMAPPED",
+    "at": "uc30/check_uc30.py:424",
+    "line_sha256": "cd6c1b107a1c1177"
+   }
   },
   {
    "case": "fx_unenrolled_producer",
    "verdict": "NOT EVALUABLE",
-   "reason": "PRODUCER_NOT_ENROLLED"
+   "reason": "PRODUCER_NOT_ENROLLED",
+   "basis": {
+    "rule": "PRODUCER_NOT_ENROLLED",
+    "at": "uc30/check_uc30.py:457",
+    "line_sha256": "558236cae429974f"
+   }
   },
   {
    "case": "fx_unversioned_item",
    "verdict": "FAIL",
-   "reason": "STATE_VERSION_MISSING"
+   "reason": "STATE_VERSION_MISSING",
+   "basis": {
+    "rule": "STATE_VERSION_MISSING",
+    "at": "uc30/check_uc30.py:436",
+    "line_sha256": "b892e785c99b1a1b"
+   }
   },
   {
    "case": "fx_verifier_declared",
    "verdict": "PASS",
-   "reason": null
+   "reason": null,
+   "basis": {
+    "rule": "PASS",
+    "at": "uc30/check_uc30.py:598",
+    "line_sha256": "3aaf11487dbb4186"
+   }
   },
   {
    "case": "fx_verifier_incomplete",
    "verdict": "FAIL",
-   "reason": "VERIFIER_INCOMPLETE"
+   "reason": "VERIFIER_INCOMPLETE",
+   "basis": {
+    "rule": "VERIFIER_INCOMPLETE",
+    "at": "uc30/check_uc30.py:591",
+    "line_sha256": "f75d710d5dd350d8"
+   }
   },
   {
    "case": "fx_version_wrong_type",
    "verdict": "FAIL",
-   "reason": "STATE_VERSION_MALFORMED"
+   "reason": "STATE_VERSION_MALFORMED",
+   "basis": {
+    "rule": "STATE_VERSION_MALFORMED",
+    "at": "uc30/check_uc30.py:440",
+    "line_sha256": "4137b9ff8dde73c0"
+   }
   }
  ]
 }

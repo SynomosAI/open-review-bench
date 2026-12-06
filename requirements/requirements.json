@@ -738,7 +738,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "6261748993a9b8cd8563247ecaefb7513ea1523c907297681ed66cc15a779e3a",
+      "sha256": "a1eac6e987845e136083c73d72bbb1ddeb874f078450fe5b8af04ebe8b1ca78f",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-06",
@@ -756,6 +756,10 @@
         {
           "on": "2026-12-06",
           "why": "the packet-provenance station now expects eight selftest cases instead of six: a statement whose commit came from the shipped inventory must pass, and a source the validator does not know must be refused"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the battery gains a twenty-sixth station, 'expectation basis', so every fixture row is tied to the checker line that produces it; 26 of 26 stations, clean tree after the run"
         }
       ]
     },
@@ -775,6 +779,25 @@
         {
           "on": "2026-12-06",
           "why": "row 29 of COMPETITORS.md (Allowly) named 'which engine, over what input' as a gap we did not answer; the receipt named the checker but never the inputs"
+        }
+      ]
+    },
+    {
+      "id": "R23",
+      "requirement": "an expectation must name the line of the checker that produces it: every fixture row carries the reason code's line number and a hash of that line's text, so a rule that is moved, renamed or rewritten breaks the row instead of silently passing against a suite that agrees with itself",
+      "task": "the fixtures agree with the rules, and each row says which rule",
+      "outcome": "O3",
+      "deliverable": "uc30/tools/expect_basis.py",
+      "sha256": "ff6a8ed8b71182342ab1224bb65bca48c7fa17d8f311d1db61cad9b630aa54f1",
+      "command": "python uc30/tools/expect_basis.py --check",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-06",
+      "review_scope": "sixty-six rows bound to file:line plus a sixteen-hex prefix of that line; five selftest cases (a freshly written row passes, a rule that disagrees with the row, a line outside the file, an edited line, a missing basis); PASS rows point at def check( instead of pretending to have a rule of their own; runs as the twenty-sixth station of the acceptance battery",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "fifty-four of sixty-six fixture rows had no stated reason, and the rest were prose nobody could check; the fixtures station only proved the checker agreed with EXPECTED.json, which is our file agreeing with our program"
         }
       ]
     }
