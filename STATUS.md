@@ -20,7 +20,7 @@ and agree on all 36, so no attribution file exists; a station may not turn "I ca
 failed" -- 11 states, 18 forbidden transitions and 10 rules, checked before a verdict is written; and the
 capability list may not be larger than the evidence: 10 capabilities and 10 limitations in one registry,
 rendered to two pages, checked for a forbidden word and for a level above what the reproductions support --
-ceiling E2, from zero repository-level outside reproductions, 11 self-checks. The self-diagnosis passes 9 of
+ceiling E2, from zero repository-level outside reproductions, 12 self-checks. The self-diagnosis passes 9 of
 its 10 checks and names the tenth -- a checkpoint chain with one link, six records, an empty outside-filing
 ledger -- as a P1 gap.
 
@@ -41,7 +41,7 @@ ledger -- as a P1 gap.
 | A changed exhibit is caught, and a withdrawn one leaves a record | [docs/evidence-ledger.md](docs/evidence-ledger.md) · `python ledger/ledger.py --verify` (11 self-checks) | the bytes sit under their own hash, apart from the index; a hash proves nothing changed after filing, not that it came from where the index says |
 | The bench reads its own output and finds where it disagrees with itself | [docs/self-diagnosis.md](docs/self-diagnosis.md) · `python diagnose/diagnose.py --check` (10 checks) | it compares documents, not code; a gap nobody wrote a check for stays invisible, and its single open gap needs someone outside this repository |
 | A station may not turn "I cannot test this" into "this failed" | [docs/uncertainty.md](docs/uncertainty.md) · `python uncertainty/uncertainty.py --selftest` (14 checks) | 11 states and 18 forbidden transitions; a state nobody wrote a rule for is still a guess, and the classifier refuses rather than filling in a missing field |
-| The capability list may not be larger than the evidence | `python trust/trust.py --check` (11 self-checks) · [trust_transparency_report.md](trust_transparency_report.md) · [known_limitations.md](known_limitations.md) | ceiling E2, from zero repository-level outside reproductions; the registry is edited by hand and the two pages are rendered from it, so a hand edit to a page fails the check |
+| The capability list may not be larger than the evidence | `python trust/trust.py --check` (12 self-checks) · [trust_transparency_report.md](trust_transparency_report.md) · [known_limitations.md](known_limitations.md) | ceiling E2, from zero repository-level outside reproductions; the registry is edited by hand and the two pages are rendered from it, so a hand edit to a page fails the check |
 
 ## Does not work yet
 

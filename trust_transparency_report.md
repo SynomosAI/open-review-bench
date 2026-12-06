@@ -67,8 +67,9 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 17 | 2026-12-06T16:08:07+0800 | republished | `sha256:56443fc39e8b` | the report is regenerated from the run that measured it |
 | 18 | 2026-12-06T16:09:34+0800 | republished | `sha256:5b590f69617d` | the run finished with no failing station |
 | 19 | 2026-12-06T16:12:45+0800 | republished | `sha256:7c8a2860ad20` | the run is unchanged at 37 of 38 with no failing station |
+| 20 | 2026-12-06T16:24:05+0800 | republished | `sha256:528b6c0786c1` | the station count now comes from the definition |
 
-19 events, 19 of them publications. A publication without a reason is refused by
+20 events, 20 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections

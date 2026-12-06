@@ -62,6 +62,24 @@ def acceptance():
     return load(p) if os.path.exists(p) else {"stations": [], "total": 0}
 
 
+def defined_stations():
+    """How many stations the bench defines, read from the source rather than from a run.
+
+    A run in CI deliberately drops the station that needs local inputs, so a count taken
+    from the last run would say 37 on one machine and 38 on another and the registry
+    would be right on neither. The definition is what the registry is asked to match.
+    """
+    p = os.path.join(ROOT, "acceptance.py")
+    if not os.path.exists(p):
+        return 0
+    n = 0
+    for line in open(p, encoding="utf-8"):
+        s = line.strip()
+        if s.startswith("station(") or s.startswith("a.station("):
+            n += 1
+    return n
+
+
 def ceiling(reg):
     n = int(reg["disclosure"]["independent_reproductions"]["repository_level"])
     return "E2" if n <= 0 else ("E3" if n == 1 else "E4")
@@ -120,9 +138,11 @@ def problems(reg=None):
                 out.append("%s uses %r, which the registry itself forbids" % (cid, w))
         if c.get("numbers"):
             acc = acceptance()
-            if "stations" in c["numbers"] and int(c["numbers"]["stations"]) != int(acc.get("total", 0)):
-                out.append("%s says %s stations, the last run has %s"
-                           % (cid, c["numbers"]["stations"], acc.get("total", 0)))
+            if "stations" in c["numbers"]:
+                defined = defined_stations()
+                if defined and int(c["numbers"]["stations"]) != defined:
+                    out.append("%s says %s stations, acceptance.py defines %d"
+                               % (cid, c["numbers"]["stations"], defined))
             if "states" in c["numbers"]:
                 sm = load(os.path.join(ROOT, "uncertainty", "state_machine.json"))
                 if int(c["numbers"]["states"]) != len(sm["states"]):
@@ -345,6 +365,17 @@ def selftest():
         l.get("owner") in ("self", "outside", "approval") for l in base["limits"])
     checks["every capability points at something that exists"] = all(
         os.path.exists(os.path.join(ROOT, c.get("artifact", ""))) for c in base["capabilities"])
+
+    p = os.path.join(ROOT, "acceptance_report.json")
+    if os.path.exists(p):
+        saved = open(p, "rb").read()
+        try:
+            d = json.loads(saved.decode("utf-8"))
+            d["total"] = int(d.get("total", 0)) - 1
+            open(p, "w", encoding="utf-8", newline="\n").write(json.dumps(d, ensure_ascii=False, indent=1))
+            checks["a run that drops a station does not make the registry wrong"] = problems(base) == []
+        finally:
+            open(p, "wb").write(saved)
 
     for name, ok in checks.items():
         print("  %s %s" % ("ok  " if ok else "FAIL", name))

@@ -1131,7 +1131,7 @@
       "task": "a capability list is the easiest document to inflate and the hardest to be held to",
       "outcome": "O2",
       "deliverable": "trust/trust.py",
-      "sha256": "4f4b46a1b8e1d541c3833740f973a7b988c3ae8d00877c4fcde50693d4619a22",
+      "sha256": "03ee71bf572fda815f816b0576998b1892a570b5dbc3661d27a96e61510d3866",
       "command": "python trust/trust.py --check",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-06",
@@ -1145,6 +1145,10 @@
         {
           "on": "2026-12-06",
           "why": "the rendered report no longer copies the acceptance counts, which is what made the page go stale between runs"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the station count is read from the source instead of the last run, because a CI run deliberately drops one station"
         }
       ]
     }
