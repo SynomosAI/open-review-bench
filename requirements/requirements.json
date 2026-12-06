@@ -1202,11 +1202,15 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator",
       "reviewed_on": "2026-12-06",
-      "sha256": "3584ad2232a892e57da73a73a031d5624d929933bbb4d8d38c480b9562bc013e",
+      "sha256": "ffcab83c86bf54447060ca531c01f12b153ba05972a7b723ae24533cc001a870",
       "history": [
         {
           "on": "2026-12-06",
           "why": "an asset register is the difference between a project that can be adopted and one whose ownership has to be asked about by email"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the register page now says that the matrix describes the published tree and must be rendered after files are added"
         }
       ]
     }

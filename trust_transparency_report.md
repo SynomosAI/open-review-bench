@@ -79,8 +79,9 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 27 | 2026-12-06T17:12:36+0800 | republished | `sha256:3892691f0504` | a fortieth station was added for the asset register |
 | 28 | 2026-12-06T17:13:59+0800 | republished | `sha256:4ac2c713ea7a` | the run finished at thirty-nine of forty with no failing station |
 | 29 | 2026-12-06T17:15:58+0800 | republished | `sha256:7a4ba9f6ba55` | the documentation pages for the asset register were added |
+| 30 | 2026-12-06T17:22:09+0800 | republished | `sha256:acacae7a904b` | the asset matrix is rebuilt from the published tree |
 
-29 events, 29 of them publications. A publication without a reason is refused by
+30 events, 30 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections

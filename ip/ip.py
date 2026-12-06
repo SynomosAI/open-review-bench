@@ -300,6 +300,11 @@ def render(rows=None):
     L.append("")
     L.append("## What this register does not do")
     L.append("")
+    L.append("The matrix is computed from `git ls-files`, so it describes the published tree. "
+             "Render it after the files are added and before the commit that publishes them; a "
+             "matrix rendered on an unadded tree passes locally and fails in CI, which is how "
+             "this page learned to say it.")
+    L.append("")
     L.append("It does not establish copyright; copyright exists because someone wrote the "
              "files, and a register that claimed to create it would be lying. It does not "
              "review whether a dependency's licence is compatible with MIT beyond naming it. "

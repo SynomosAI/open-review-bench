@@ -1,11 +1,11 @@
 {
  "note": "One row per tracked file: what class it is in, what licence it carries, who first committed it, and for generated files the command that wrote it. Rendered by `python ip/ip.py --render`; --check refuses a stale copy.",
- "files": 449,
+ "files": 460,
  "by_kind": {
-  "generated": 34,
+  "generated": 36,
   "licence": 1,
   "manifest": 1,
-  "original": 413
+  "original": 422
  },
  "rows": [
   {
@@ -523,6 +523,13 @@
    "author_email": "zhaoxinghua09@gmail.com"
   },
   {
+   "path": "contributor_rights_policy.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
    "path": "core_voice.py",
    "kind": "original",
    "licence": "MIT",
@@ -802,6 +809,20 @@
   },
   {
    "path": "docs/index.html",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "docs/intellectual-property.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "docs/intellectual-property.zh-CN.md",
    "kind": "original",
    "licence": "MIT",
    "author": "Xinghua Zhao",
@@ -1380,6 +1401,14 @@
    "author_email": "zhaoxinghua09@gmail.com"
   },
   {
+   "path": "intellectual_property_register.md",
+   "kind": "generated",
+   "licence": "MIT",
+   "generated_by": "python ip/ip.py --render",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
    "path": "interop-report.md",
    "kind": "original",
    "licence": "MIT",
@@ -1605,6 +1634,49 @@
   },
   {
    "path": "interop/worksheet.json",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "ip/asset_ownership_matrix.json",
+   "kind": "generated",
+   "licence": "MIT",
+   "generated_by": "python ip/ip.py --render",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "ip/classify.json",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "ip/contributors.json",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "ip/core_assets.json",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "ip/dependencies.json",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "ip/ip.py",
    "kind": "original",
    "licence": "MIT",
    "author": "Xinghua Zhao",
@@ -2128,6 +2200,13 @@
   },
   {
    "path": "tools/parses.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "trademark_usage_policy.md",
    "kind": "original",
    "licence": "MIT",
    "author": "Xinghua Zhao",

@@ -4,11 +4,11 @@ Rendered by `python ip/ip.py --render` from git history, `ip/classify.json` and 
 
 | | |
 |---|---|
-| tracked files | 449 |
-| class: generated | 34 |
+| tracked files | 460 |
+| class: generated | 36 |
 | class: licence | 1 |
 | class: manifest | 1 |
-| class: original | 413 |
+| class: original | 422 |
 | licence | MIT, one licence for the whole tree |
 | copyright holder | Steven Zhao |
 
@@ -45,12 +45,14 @@ These are the files whose change is a decision rather than an edit. Each carries
 |---|---|
 | LICENSE | `f8d6b50453ec0cf5` |
 | acceptance.py | `594540ec3fd63d37` |
-| requirements/requirements.json | `5c5e231ac4ddc2f4` |
+| requirements/requirements.json | `761b0dcf8a260e6f` |
 | trust/registry.json | `f5502759d5a0cd96` |
 | uncertainty/state_machine.json | `de789a7ec4bcbb26` |
 | ip/classify.json | `87bc4cd050beb6af` |
 | trademark_usage_policy.md | `a461d2be7e5dad20` |
 
 ## What this register does not do
+
+The matrix is computed from `git ls-files`, so it describes the published tree. Render it after the files are added and before the commit that publishes them; a matrix rendered on an unadded tree passes locally and fails in CI, which is how this page learned to say it.
 
 It does not establish copyright; copyright exists because someone wrote the files, and a register that claimed to create it would be lying. It does not review whether a dependency's licence is compatible with MIT beyond naming it. It does not detect a copy of this work elsewhere. It records, per file, what a reader would otherwise have to guess.

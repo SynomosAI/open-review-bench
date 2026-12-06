@@ -1,9 +1,9 @@
 {
  "report_id": "ORB-REPORT-0001",
  "project_id": "SynomosAI/open-review-bench",
- "commit_sha": "7126aae0c969be56bf1b928e87a1ca0c8da7e3ff",
+ "commit_sha": "ae4c1f3e2148078d64a285da122a7e4c2a7cc16a",
  "test_suite": "acceptance",
- "test_engine_version": "acceptance.py as committed at 7126aae",
+ "test_engine_version": "acceptance.py as committed at ae4c1f3",
  "rule_version": "uc30-record/1.1",
  "execution_environment": {
   "python": "3.13.18",
@@ -11,7 +11,7 @@
  },
  "evidence_level": "E2",
  "authorization_status": "NOT_GRANTED",
- "timestamp": "2026-12-06T17:15:07+0800",
+ "timestamp": "2026-12-06T17:21:43+0800",
  "limitations": [
   "a maintainer ran this; E3 needs an outside party to repeat it and E4 needs an outside review, and the count of outside records on this bench is 0",
   "a case result says the station held, not that the check is the right check"
@@ -132,7 +132,7 @@
    "test_case_id": "lifecycle increment",
    "result": "PASS",
    "test_input_hash": "sha256:70b5bc23c0ebf80acfd69e0e936ace4f6b9bc13de1e4a3b5d642e702b117a4e2",
-   "test_output_hash": "sha256:25a7f5586ce73026c89001bf7a786a9643f9c397c37e4e20efa25af3444be4bf",
+   "test_output_hash": "sha256:1d256afe35657e5322aacd2d18253f063c9b021c7e62201faebc6ee98e11fa35",
    "limitations": []
   },
   {
@@ -251,7 +251,7 @@
    "test_case_id": "a report can be corrected without erasing it",
    "result": "PASS",
    "test_input_hash": "sha256:430601302e8bee874ed379a61a1fcec9ec54d0308326b81a33413fb099b107ea",
-   "test_output_hash": "sha256:25a7f5586ce73026c89001bf7a786a9643f9c397c37e4e20efa25af3444be4bf",
+   "test_output_hash": "sha256:1d256afe35657e5322aacd2d18253f063c9b021c7e62201faebc6ee98e11fa35",
    "limitations": []
   },
   {
@@ -293,7 +293,7 @@
    "test_case_id": "an asset may not move without a signature",
    "result": "PASS",
    "test_input_hash": "sha256:0b0c03b0da7f41faf89798134a78ed4fbd6761e49f8ce0a1bcc346672618ac19",
-   "test_output_hash": "sha256:c83c88ef49bb99981c69851ca2894b03671b7648812e401790c26d04b7a1fb10",
+   "test_output_hash": "sha256:b42d33077530e7fe52b29f2925b7e236e2bd2594f1364b1cf16a4fac839f2c71",
    "limitations": []
   },
   {
