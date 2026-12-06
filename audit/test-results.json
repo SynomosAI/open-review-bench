@@ -1,10 +1,10 @@
 {
- "commit": "c0e4a5d9d914e5090ad97eec00fb1ca5e1dada11",
+ "commit": "efbaad875e7c9e5e75571b3a41c759bfde9dc3fb",
  "commit_source": "publish/inventory.json",
- "total": 35,
+ "total": 36,
  "passed": 34,
  "failed": 0,
- "skipped": 1,
+ "skipped": 2,
  "generated_by": "audit.py --write",
  "note": "read from acceptance_report.json as written; this file does not re-run the battery",
  "stations": [
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "4 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "8 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -204,16 +204,22 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "4 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "8 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit a001dec, 35 stations; 0 problems, 32/34 stations agree"
+   "detail": "6 audit files, commit efbaad8, 36 stations; 0 problems, 32/35 stations agree"
   },
   {
    "n": 35,
+   "station": "two machines agree, or someone says why",
+   "ok": false,
+   "detail": "one run on file; the second machine has not recorded yet; self-test 8/8"
+  },
+  {
+   "n": 36,
    "station": "pinned theory texts",
    "ok": false,
    "detail": "SKIP: _remote/ is not in this checkout (it is gitignored). Run `python pins_fetch.py --fetch` first: remote-pins.json records a public URL and a sha256 for each text, so this station is runnable anywhere with network."

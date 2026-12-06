@@ -1,8 +1,8 @@
 {
  "schema": "orb-env-run/1.0",
  "label": "windows-3.13",
- "at": "2026-12-06T06:11:41Z",
- "commit": "cee56b3",
+ "at": "2026-12-06T06:23:56Z",
+ "commit": "5e0fc90",
  "operator": "maintainer",
  "collected_by": "the maintainer, on this machine",
  "env": {
@@ -15,8 +15,8 @@
   "ci_mode": false
  },
  "counts": {
-  "PASS": 34,
-  "FAIL": 0,
+  "PASS": 32,
+  "FAIL": 3,
   "SKIP": 1
  },
  "stations": [
@@ -98,7 +98,7 @@
   {
    "station": "lifecycle increment",
    "verdict": "PASS",
-   "detail": "4 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "6 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "station": "lifecycle field mutation",
@@ -167,8 +167,8 @@
   },
   {
    "station": "the bench finds its own contradictions",
-   "verdict": "PASS",
-   "detail": "10 checks, 1 gaps; 10 check(s), 1 gap(s); 0 problem; self-test 7/7"
+   "verdict": "FAIL",
+   "detail": "10 checks, 3 gaps; 10 check(s), 3 gap(s); 5 problem; self-test 7/7 -- BROKEN audit matches the run: report says PASS, now FAIL; BROKEN pages agree with scripts: report says PASS, now FAIL; BROKEN the gap registry no longer matches the checks"
   },
   {
    "station": "evidence survives an edit",
@@ -183,12 +183,17 @@
   {
    "station": "a report can be corrected without erasing it",
    "verdict": "PASS",
-   "detail": "4 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "6 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "station": "audit describes the run",
-   "verdict": "PASS",
-   "detail": "6 audit files, commit c0e4a5d, 35 stations; 0 problems, 32/34 stations agree"
+   "verdict": "FAIL",
+   "detail": "6 audit files, commit efbaad8, 36 stations; 1 problems, 32/35 stations agree"
+  },
+  {
+   "station": "two machines agree, or someone says why",
+   "verdict": "FAIL",
+   "detail": "2 run(s), 0 problem(s); self-test 8/8, 2 runs, 35 stations, 35 agree, 0 differ"
   },
   {
    "station": "pinned theory texts",

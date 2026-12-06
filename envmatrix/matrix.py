@@ -140,7 +140,11 @@ def build(runs):
             m = {s["station"]: s["verdict"] for s in r["stations"]}
             vals[r["label"]] = m.get(name, "ABSENT")
         decided = [v for v in vals.values() if v in ("PASS", "FAIL")]
-        if len(set(decided)) > 1:
+        if len(set(vals.values())) == 1:
+            # Two machines that both could not reach a station agree about that, which is not the same as
+            # agreeing about the system. It is still AGREE: neither produced a verdict that contradicts.
+            agreement = "AGREE"
+        elif len(set(decided)) > 1:
             agreement = "DIFFER"
             disagree += 1
         elif decided and any(v in ("SKIP", "ABSENT") for v in vals.values()):

@@ -738,7 +738,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "27102e3049e5bf953d476f0dd6f80e105f02020af34203cb06fe5947fb041a05",
+      "sha256": "ef0fab495442d64ca080972ad42278d2581c93a06035ba644a10c76e3b2c88a3",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-06",
@@ -812,6 +812,14 @@
         {
           "on": "2026-12-06",
           "why": "the diagnosis station now names the broken checks in its detail line, because a count of four problems without saying which four is the kind of note that gets skipped"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the battery gained a station that reads two runs from two machines and refuses a matrix that names a reference environment, so the file the requirement is bound to has new bytes"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the battery gained a station that compares two runs from two machines, and that station says so plainly when only one machine has recorded, instead of passing on a count of one"
         }
       ]
     },
@@ -1050,7 +1058,7 @@
       "task": "a result that holds only in the maintainer's environment is not a result",
       "outcome": "O2",
       "deliverable": "envmatrix/matrix.py",
-      "sha256": "2b45990bdfa328abf36f6170d3bedf89cd9d9c5d635d4cfd580ec7cc3219e69d",
+      "sha256": "56a51eaf62ddbbf4df3bef916c13f78659347924d996bcbf579ec868869b3291",
       "command": "python envmatrix/matrix.py --check",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-06",
@@ -1060,6 +1068,10 @@
         {
           "on": "2026-12-06",
           "why": "the bench had one environment and called that a result; nothing recorded which machine a verdict came from, so a difference between machines could not be seen, let alone explained"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the comparison now counts two machines that both could not reach a station as agreeing about that, which is not the same as agreeing about the system but is also not a contradiction"
         }
       ]
     },

@@ -2,18 +2,21 @@
 
 What works today, where the evidence is, and what it still cannot do. No adjective in this table is an achievement claim; each row points at something a reader can run or open.
 
-Last measured: 2026-12-06. Acceptance 34 of 35 stations locally, 0 failed, 1 skipped (34 of 34 in CI, where
+Last measured: 2026-12-06. Acceptance 34 of 36 stations locally, 0 failed, 2 skipped (34 of 35 in CI, where
 the pinned-texts station has no inputs); probe selftest 19 checks; gap cards 3 covered / 11 analogous / 9 out
 of scope over 23 cards; 82 of 82 fixture rows tied to a checker line; 34 requirements over 96 scripts, 33
 governed and the rest declared out of scope with a reason; 35 of 37 reason codes reached by at least one
 fixture and the other 2 reached with a throwaway key, so every code has a route that runs it; 37 reason codes
 have 37 sentences saying what would make them a pass; 353 malformed inputs produce a verdict and never an
-exception; the audit in audit/ is generated from the run it describes; one report in reports/ carries 35 cases
+exception; the audit in audit/ is generated from the run it describes; one report in reports/ carries 36 cases
 and a summary recomputed from them, which reads GAP because one station was skipped; that report's history is
 three events in reports/lifecycle.jsonl -- published once, republished twice -- so a correction leaves a trail
 instead of replacing the file, and `python reports/lifecycle.py --check` refuses a report that cites an exhibit
 the ledger has withdrawn; the evidence ledger holds 1 exhibit (9,324 bytes) under its own hash with 1
-citation, and 11 self-checks prove an edit, a deletion and a late citation are each caught; the self-diagnosis
+citation, and 11 self-checks prove an edit, a deletion and a late citation are each caught; a verdict now carries the machine it came from: one run file per environment, compared station by
+station, and the comparison refuses to publish until any disagreement carries a reason naming the
+environment or the rule; a second machine has not recorded yet, so that station is skipped and the
+matrix is not published; the self-diagnosis
 passes 9 of its 10 checks and names the tenth -- a checkpoint chain with one link, six records, an empty
 outside-filing ledger -- as a P1 gap.
 

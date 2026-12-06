@@ -1114,6 +1114,53 @@ def s_audit():
         "files": int(m.group(1)) if m else 0, "stations": int(m.group(3)) if m else 0}
 
 
+def s_envmatrix():
+    """Does a verdict carry the machine it came from, and does a difference have to be explained?
+
+    Two runs on file, one per environment, with the fingerprint beside the verdicts. The station runs the
+    comparison checker, its self-test and the independent runner, then reads the matrix and requires that it
+    says in so many words that no environment is the right answer. A matrix that named a reference machine
+    would pass every count here and mean the opposite of what it claims.
+    """
+    b = run([PY, os.path.join("envmatrix", "matrix.py"), "--selftest"])
+    if not os.path.isdir(os.path.join("envmatrix", "runs")) or \
+            len([n for n in os.listdir(os.path.join("envmatrix", "runs")) if n.endswith(".json")]) < 2:
+        # One machine recorded so far. A comparison of one run against itself is not a comparison, so the
+        # station says so instead of passing on a count of one. The self-test still runs -- the mechanism is
+        # checkable before the data exists, which is the whole reason it was written first.
+        sm0 = re.search(r"envmatrix self-test (\d+)/(\d+)", b["out"] or "")
+        return None, ("one run on file; the second machine has not recorded yet; self-test %s/%s"
+                      % (sm0.group(1) if sm0 else "?", sm0.group(2) if sm0 else "?")), {}
+    a = run([PY, os.path.join("envmatrix", "matrix.py"), "--check"])
+    c = run([PY, os.path.join("envmatrix", "runner_min.py"), "--json"])
+    sm = re.search(r"envmatrix self-test (\d+)/(\d+)", b["out"] or "")
+    last = ((a["out"] or "").strip().splitlines() or [""])[-1][:90]
+    ok = a["rc"] == 0 and b["rc"] == 0 and bool(sm) and sm.group(1) == sm.group(2) and c["rc"] == 0
+    note = "%s; self-test %s/%s" % (last, sm.group(1) if sm else "?", sm.group(2) if sm else "?")
+    try:
+        m = json.load(open(os.path.join("envmatrix", "cross_environment_matrix.json"), encoding="utf-8"))
+        s2 = m["summary"]
+        auth = (m.get("authority") or "").lower()
+        prints = {(e["env"]["os"], e["env"]["python"]) for e in m["environments"]}
+        if "none" not in auth:
+            ok, note = False, "the matrix does not say that no environment is the right answer"
+        elif len(prints) < 2:
+            ok, note = False, "the environments share one fingerprint"
+        else:
+            note += ", %d runs, %d stations, %d agree, %d differ" % (
+                len(m["environments"]), s2["stations"], s2["agree"], s2["differ"])
+    except Exception as e:
+        ok, note = False, "cannot read the matrix: %s" % e
+    try:
+        rj = json.loads(c["out"].strip().splitlines()[-1])
+        note += ", independent runner %d/%d" % (rj["passed"], rj["stations"])
+        if rj["passed"] != rj["stations"]:
+            ok = False
+    except Exception:
+        pass
+    return ok, note, {}
+
+
 def s_import():
     r = run([PY, "import_plan.py", "--selftest"])
     ok = r["rc"] == 0 and "7 checks passed" in r["out"]
@@ -1283,6 +1330,7 @@ def main(argv=None):
     station("report keeps the results apart", s_reports)
     station("a report can be corrected without erasing it", s_lifecycle)
     station("audit describes the run", s_audit)
+    station("two machines agree, or someone says why", s_envmatrix)
     if not a.ci:
         station("pinned theory texts", s_pins)
 
