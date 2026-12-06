@@ -120,3 +120,21 @@ Two things it is still not, and both are the gap:
 - **The counts are not the same kind of number.** We publish 20 field decisions and 1 verdict for one case; they count calls made by an agent. Putting the two side by side would be arithmetic on two different units.
 
 So the residue after this round is narrower and still real: the finest row we publish is one field decision, theirs is one tool call. No closure is recorded for the `aivs` row.
+
+## The two units, made comparable
+
+The previous section left an arithmetic objection: we publish a field decision, they count a call, and the two numbers are not the same kind of thing. Saying so is honest, but it left the relation asserted in prose rather than carried by the files.
+
+`competitors/check.py` now compares the two logs against each other. The run log's rows that state a verdict for this fixture must agree with the evaluation log's verdict and with the exit code the instrument gives that verdict (`PASS` -> 0, `FAIL` -> 1), and the evaluation log must hold exactly one row per field the checker declares plus one verdict row. Change either log alone and step 50 fails.
+
+What that buys is a sentence that a reader can check rather than trust:
+
+- one command decides twenty fields and returns one verdict;
+- one verdict is the joint result of those twenty decisions, thirteen of which were decided for this case and six of which were declared not applicable;
+- calls: zero, because nothing here runs an agent.
+
+So the relation between our unit and theirs is now stated in a form the repository enforces: our finest published unit is one field decision, twenty of which sit inside one command, one of which yields the verdict. Their finest unit is one call by one agent, and a call has no counterpart here at all - not a coarser one, none.
+
+That is the residue after this round, and it is no longer an arithmetic problem. It is an object we do not have. A row claiming closure would have to point at a run in which an agent made calls that our instrument judged, and no such run exists.
+
+Another walk, another honest non-closure for `aivs`.

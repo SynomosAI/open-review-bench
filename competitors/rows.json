@@ -362,7 +362,7 @@
    "verified_by": "us",
    "reachable": true,
    "what_they_specify": "an audit/attestation vocabulary with issuer, subject and relying-party roles, and a registry of identifiers",
-   "what_we_lack": "a mapping at operation level: docs/what-an-action-is.md defines our action as one command with its reads, writes and exit code, and records/actions_one_evaluation.jsonl goes one level in, one field decision per row for one case, checked against the instrument; docs/aivs-crosswalk.md maps their terms; but a field decision is still not a call by an agent, and one row here covers a whole evaluation where their format has one per call",
+   "what_we_lack": "a mapping at operation level: docs/what-an-action-is.md defines our action as one command with its reads, writes and exit code, and records/actions_one_evaluation.jsonl goes one level in, one field decision per row for one case, checked against the instrument; docs/aivs-crosswalk.md maps their terms; one command holds twenty of those decisions and yields one verdict, and the two logs are checked against each other so the arithmetic is the files' rather than a sentence's; but a field decision is still not a call by an agent, and one row here covers a whole evaluation where their format has one per call",
    "maps": {},
    "status": 200,
    "anchor": "attestation",

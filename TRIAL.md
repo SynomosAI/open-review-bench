@@ -1775,3 +1775,33 @@ chain after it recomputed. A log whose reads are not re-checked rots quietly int
 What this still is not: their action is one tool call by one agent inside a session, and ours is
 one field decision inside one evaluation of one case. No session, no ordering across calls, no
 cost, and the two counts are not the same kind of number. The `aivs` row still records no closure.
+
+## Day 74 - the two logs had to agree, and one of them keeps going stale
+
+Yesterday ended with an arithmetic objection I could only state in prose: our finest unit is a
+field decision, theirs is a call, and the numbers do not compare. Prose is where claims go to be
+believed rather than checked.
+
+`competitors/check.py` now compares the two logs. Every row of the run log that states a verdict
+for the fixture must agree with the evaluation log's verdict, and its exit code must be the one
+the instrument gives that verdict (`PASS` -> 0, `FAIL` -> 1). The evaluation log must hold exactly
+one row per field the checker declares, plus the verdict row. Break either file alone and step 50
+fails.
+
+What the files now say without anyone's help: one command decides twenty fields and returns one
+verdict; thirteen of those decisions were made for this case and six were declared not applicable;
+calls, zero. So the relation is arithmetic we can check, and what is left is not arithmetic. It is
+an object we do not have - a call made by an agent, judged by our instrument - and no such run
+exists here.
+
+The friction this round exposed is worth writing down, because it will recur. The run log's third
+row records the digest of `competitors/rows.json` as read. That file changes nearly every round,
+because it is where the table's rows live, so the log goes stale nearly every round, and the check
+that catches it is the check that also proves the log is not fiction. Twice today I had to
+recompute that digest and re-chain. The honest reading is not that the rule is wrong; it is that
+I pointed an immutable log at a mutable file. A log that names what it read should name things
+that do not change under it - a fixture, a checker, a rendered page in a frozen commit - and the
+next time this row needs repair I should ask whether the row should be reading that file at all
+rather than keep re-timing it.
+
+Still no closure for `aivs`. Sixth narrowing, same object missing.

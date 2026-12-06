@@ -667,6 +667,65 @@ def evaluation_log_problems(there=None):
     return out
 
 
+def logs_agree(there=None):
+    """The two logs were written separately; they now have to agree.
+
+    `records/actions_one_run.jsonl` records a command and what it concluded. The evaluation log
+    records one decision per field for one case and then the verdict. If both describe the same run
+    of the same fixture they must say the same thing, and the arithmetic that our unit is coarser
+    than theirs ("one command, twenty decisions") becomes a fact the files carry rather than a
+    sentence in a page.
+    """
+    out = []
+    here = os.path.dirname(HERE)
+    base = there or here
+    ev = os.path.join(base, EVAL_LOG.replace("/", os.sep))
+    run = os.path.join(base, ACTION_LOG.replace("/", os.sep))
+    for path in (ev, run):
+        if not os.path.exists(path):
+            return ["%s is missing, so the two logs cannot be compared"
+                    % os.path.relpath(path, base)]
+    e_rows = [json.loads(l) for l in open(ev, encoding="utf-8") if l.strip()]
+    a_rows = [json.loads(l) for l in open(run, encoding="utf-8") if l.strip()]
+    if not e_rows or not a_rows:
+        return ["one of the two logs is empty, so there is nothing to compare"]
+    fixture = str((e_rows[-1] or {}).get("fixture") or "")
+    if not fixture:
+        return ["%s ends without naming a fixture" % EVAL_LOG]
+    hits = [r for r in a_rows if fixture in str(r.get("command") or "")]
+    if not hits:
+        return ["%s runs %s in no row, so the evaluation log describes a run nobody recorded"
+                % (ACTION_LOG, fixture)]
+    verdict_row = e_rows[-1]
+    want = "%s %s" % (verdict_row.get("status"), verdict_row.get("code"))
+    expect_exit = {"PASS": 0, "FAIL": 1}.get(str(verdict_row.get("status") or ""))
+    verdicts = ("PASS", "FAIL", "NOT EVALUABLE", "SKIP")
+    speaking = [a for a in hits
+                if " ".join(str(a.get("saw") or "").split()[:1]) in verdicts]
+    if not speaking:
+        out.append("no row of %s states a verdict for %s, so nothing ties the evaluation log to it"
+                   % (ACTION_LOG, fixture))
+    for a in speaking:
+        who = "%s row %s" % (ACTION_LOG, a.get("n"))
+        head = " ".join(str(a.get("saw") or "").split()[:2]).rstrip(":").rstrip(",")
+        if head != want:
+            out.append("%s says %r where %s ends with %r" % (who, head, EVAL_LOG, want))
+        if expect_exit is not None and a.get("exit_code") != expect_exit:
+            out.append("%s records exit %r for a verdict of %s; the instrument exits %d on that"
+                       % (who, a.get("exit_code"), verdict_row.get("status"), expect_exit))
+    mod = _instrument(here)
+    if mod is not None:
+        decided = sum(1 for r in e_rows[:-1] if r.get("status") != "na")
+        fields_here = len(mod.SEQ)
+        if len(e_rows) != fields_here + 1:
+            out.append("%s holds %d rows for a checker that declares %d fields"
+                       % (EVAL_LOG, len(e_rows), fields_here))
+        if decided <= 0:
+            out.append("%s records no decided field for a case whose verdict is %s"
+                       % (EVAL_LOG, verdict_row.get("status")))
+    return out
+
+
 def problems(doc=None):
     doc = load_rows() if doc is None else doc
     vocab = doc["vocabulary"]
@@ -676,6 +735,7 @@ def problems(doc=None):
     out.extend(crosswalk_problems(doc))
     out.extend(action_log_problems())
     out.extend(evaluation_log_problems())
+    out.extend(logs_agree())
     rows = doc["rows"]
     ids = [r["id"] for r in rows]
     if len(set(ids)) != len(ids):
@@ -4577,6 +4637,21 @@ def selftest():
         for x in _short_ev:
             f.write(json.dumps(x) + chr(10))
     c["an_evaluation_log_missing_its_verdict_row_is_caught"] = bool(evaluation_log_problems(_t))
+    c["the_two_logs_agree_on_the_run_they_describe"] = logs_agree() == []
+    _a = [json.loads(l) for l in open(os.path.join(os.path.dirname(HERE), ACTION_LOG),
+                                      encoding="utf-8") if l.strip()]
+    _e = [json.loads(l) for l in open(os.path.join(os.path.dirname(HERE), EVAL_LOG),
+                                      encoding="utf-8") if l.strip()]
+    with open(os.path.join(_t, "records", "actions_one_evaluation.jsonl"), "w",
+              encoding="utf-8") as f:
+        for x in _e:
+            f.write(json.dumps(x) + chr(10))
+    _a[0]["exit_code"] = 0
+    with open(os.path.join(_t, "records", "actions_one_run.jsonl"), "w", encoding="utf-8") as f:
+        for x in _a:
+            f.write(json.dumps(x) + chr(10))
+    c["a_run_that_claims_exit_zero_for_a_fail_is_caught"] = any(
+        "the instrument exits" in q for q in logs_agree(_t))
     c["findings_are_read_from_the_module"] = "scope_widens" in findings()
     ok = all(c.values())
     print(json.dumps({"ok": ok, "checks": c}, ensure_ascii=False, indent=2))
