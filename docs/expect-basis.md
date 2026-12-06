@@ -42,3 +42,11 @@ It does not prove the judgement is right. A row bound to a wrong rule is still b
 ## Where it runs
 
 The twenty-sixth station of `acceptance.py`, between "uc30 fixtures" and "packet provenance". Bounded by requirement R23; R21 re-signed because the battery changed. `python uc30/tools/expect_basis.py --check` runs the same comparison alone.
+
+## The first push was red, and the reason is worth keeping
+
+Locally the battery reported 26 of 26. The CI run on that commit failed one step earlier, in `uc30/tools/inputs_root.py --check`: the receipt still named input root `a6bf3095…` while the files hashed to `45219414…`. Thirty rows had gained a `basis` field, so the bytes of `EXPECTED.json` changed, so the root over them changed — and the receipt did not, because nothing told it to follow.
+
+This is the same shape as the defect that page was written about, one level up. A report that names its inputs is exactly as good as the willingness to regenerate it when those inputs move. The battery did not catch it because the battery does not run the receipt's own input check; CI does, in a different step. Two checks, two scopes, and the difference is the point: a green run proves what its stations ask, and nothing more.
+
+The fix was to regenerate the receipt — 67 files, root `45219414…`, verdicts digest unchanged, since no verdict moved — and to let the inventory freeze follow. CI `47595067180` on `fd07ca5` is green. The zip was then downloaded again, 1,012,997 bytes, sha256 `37097af2…`, 356 files, no `.git`: 26 of 26 in 43.0 s, and the input root recomputed equal.
