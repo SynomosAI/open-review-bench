@@ -1,0 +1,11 @@
+{
+ "sha256:fb37f8bc6f8f38db0800664cb6a01f88db59f0759bb34b2d3cf43aeec7a9feb9": {
+  "why": "the two engines answer different questions on the same bytes: foreign-minimal asks whether any station failed and sees none, while orb-adapter reads the run through the repository rule version, where an open evidence gap would also count; this run has neither, so both clear it with different words",
+  "rules": [
+   "foreign-minimal/any-station-fails/1",
+   "uc30-record/1.1"
+  ],
+  "command": "python interop/engine.py --emit && python interop/merge.py --check",
+  "provenance": "foreign-minimal is a two-line reading of acceptance_report.json written for this round and says so in its limitations; uc30-record/1.1 is the rule version the signed report names, on disk at reports/ORB-REPORT-0001.json"
+ }
+}

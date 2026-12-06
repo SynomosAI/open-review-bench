@@ -1,0 +1,86 @@
+# Two engines, one shape, no agreement
+
+v2.2 says ORB may propose rules but may not monopolise evaluation, and section four asks for a shared
+report format with third-party engines able to plug in. Before this round the repository had no such
+format. It had a conformance table mapping *our* behaviour to upstream specs, which is the opposite
+direction: us reading them, not them reading us.
+
+Two files close that, and one station holds the line between them.
+
+## The contract
+
+`interop/engine_format.json` names twelve required fields: `format_version`, `engine_id`,
+`engine_version`, `operator`, `rules_id`, `rules_digest`, `subject`, `subject_digest`, `verdict`,
+`verdict_scale`, `evidence`, `limitations`, `produced_at`, `signature`.
+
+Four of them carry the politics:
+
+- **`operator`** is `self` when the author of ORB ran the engine. It exists so that a self run cannot
+  later be counted as an outside one. The merge prints `outside_engines: 0` and that number is not
+  a formality.
+- **`verdict_scale`** is declared by the engine. There is no master vocabulary. `pass/fail`,
+  `E0–E4`, `GAP` and `inconclusive` are all legal, and the file says explicitly that equal strings
+  across engines are not evidence of equal meaning.
+- **`limitations`** must be non-empty. A report that admits nothing is a claim about the engine.
+- **`signature`** may be `null`, but then a limitation has to say `unsigned`. An unsigned report is
+  still a report; it is just not attributable.
+
+## Two engines that disagree without either being wrong
+
+`interop/engine.py` emits two reports over the same bytes — the acceptance run:
+
+| engine | question it asks | verdict on this run |
+|---|---|---|
+| `foreign-minimal` | did any station fail | `pass` |
+| `orb-adapter` | what does the run summarise as under `uc30-record/1.1` | `PASS` |
+
+Same subject digest, two words. Neither is declared correct: `interop/merge.py` groups by subject,
+keeps both rows, and refuses to merge until the difference is written down by hand in
+`interop/divergence.json` — twelve words of reason minimum, both rule ids, a command a reader can run,
+and where each rule set comes from.
+
+That is deliberate friction. A merge tool that silently picks one, or averages two verdicts into a
+third, is the mechanism by which a project becomes the only correct answer without ever saying so.
+
+## What the merge refuses
+
+1. A report that does not answer to the format **is listed with its missing fields and still counted**.
+   Dropping it would be a quiet correction.
+2. Two verdicts under one subject with no written reason, a reason shorter than twelve words, one rule
+   id instead of two, no command, or no provenance.
+3. Any text containing *consensus*, *authoritative*, *the correct verdict* or *single source of truth*.
+   Those words turn a group of reports into a decision.
+4. An engine that appeared in the previous merge and is absent from this one. Removing a result is a
+   way of deciding it.
+
+## The six v2.2 acceptance targets, honestly
+
+| target | state |
+|---|---|
+| one non-maintainer has run ORB independently | **0**. Nobody outside this account has run it. |
+| one third-party verifier verifies an ORB report | **0** outside. The second implementation lives here, is written here, and says so. |
+| one outside engine plugs into the shared format | **0**. Two engines exist and both carry `operator: self`. |
+| one outside team files and reproduces a counterexample | **0**. `interop/filed.jsonl` is still empty. |
+| one rule dispute has a full handling record | **0** disputes. The mechanism (divergence record + lifecycle) exists, unused. |
+| one governance rule change has a public version record | **1**, and it is ours: `governance/rule_changes.json`. |
+
+None of these are marked done. The format is the part that can be built without a second party, and
+building it does not move a single row of that table from 0 to 1. That is the whole difference between
+"ready for outside engines" and "has outside engines".
+
+## What the nearest practice does
+
+SPDX and CycloneDX share a *format* and are careful never to claim that a shared SBOM implies a shared
+risk judgement; the discipline is in the spec and the ecosystem still argues about scores.
+OpenSSF Scorecard is the counter-example worth naming: one aggregate number with published weights,
+which projects display as if the number settled the question — exactly the shape v2.2 forbids.
+Evaluation harnesses (HELM, Inspect, lm-evaluation-harness) each publish their own result formats and
+cross-framework comparison is largely manual. NIST AI RMF's MEASURE function asks for documented
+measurement without producing an artifact that can fail.
+
+What is narrower here and checkable: a twelve-field contract, two engines that disagree on the same
+bytes without either being deleted, and a merge that fails if the disagreement is not explained.
+
+    python interop/engine.py --emit && python interop/merge.py --check
+    python interop/engine.py --selftest   # 7 reports broken on purpose
+    python interop/merge.py --selftest    # 5 shortcuts refused

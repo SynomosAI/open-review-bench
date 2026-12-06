@@ -1,6 +1,6 @@
 # Known limitations
 
-Rendered from `trust/registry.json` on 2026-12-06. Each line names who can close it: **self** means this
+Rendered from `trust/registry.json` on 2026-12-07. Each line names who can close it: **self** means this
 repository can, **outside** means it needs a person who is not the maintainer, **approval** means it
 needs a governance decision first. A limitation that closes is deleted from the registry, and the
 history of that decision belongs in the commit, not in this table.
@@ -20,6 +20,7 @@ history of that decision belongs in the commit, not in this table.
 | LIM-11 | The rule register starts at 1.1.0: earlier versions of the checker were not kept, so their digests cannot be checked and the history before this row rests on our word. | self |
 | LIM-12 | The Python dependency is pinned to a version, not to a digest: pip's hash mode requires every wheel for every platform to be listed, and this machine can only verify the two platforms it runs on. | self |
 | LIM-13 | Three of the eight exit tests cannot be settled without a second person, so they read NOT_TESTABLE rather than PROVEN; the eighth is REFUTED, because the founder holds the signing key, the only token and the only push access. | self |
+| LIM-14 | All six v2.2 acceptance targets that need another party stand at zero: no outside engine, no outside verifier, no outside counterexample, no rule dispute, no second maintainer has run this. The format exists and the count says so. | self |
 
 Two of these are the reason every capability above is capped at E2: no repository-level
 reproduction exists, and no second person has reviewed anything. Those are not project

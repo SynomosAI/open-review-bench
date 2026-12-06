@@ -1,5 +1,5 @@
 {
- "at": "2026-12-07T00:00:04+0800",
+ "at": "2026-12-07T00:24:05+0800",
  "stations": [
   {
    "station": "environment",
@@ -196,9 +196,9 @@
   {
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "102 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "106 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 102,
+    "events": 106,
     "problems": 0
    }
   },
@@ -321,19 +321,19 @@
   {
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "102 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "106 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 102,
+    "events": 106,
     "problems": 0
    }
   },
   {
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit f8cb378, 44 stations; 0 problems, 32/43 stations agree",
+   "detail": "6 audit files, commit 6f8e86b, 45 stations; 0 problems, 32/44 stations agree",
    "extra": {
     "files": 6,
-    "stations": 44
+    "stations": 45
    }
   },
   {
@@ -351,7 +351,7 @@
   {
    "station": "the capability list is not larger than the evidence",
    "ok": true,
-   "detail": "15 capabilities, 13 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s)",
+   "detail": "16 capabilities, 14 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s)",
    "extra": {}
   },
   {
@@ -410,10 +410,23 @@
     "refused": true,
     "tamper_refused": true
    }
+  },
+  {
+   "station": "a shared format is not a shared verdict",
+   "ok": true,
+   "detail": "2 engines on one shape (0 outside, both self and both saying so), 7 + 5 self-checks, a merge with the written reason removed refused, and a merge that dropped an engine refused",
+   "extra": {
+    "check": 0,
+    "engine_selftest": 0,
+    "merge": 0,
+    "merge_selftest": 0,
+    "refused_reason": true,
+    "refused_gone": true
+   }
   }
  ],
- "passed": 44,
+ "passed": 45,
  "skipped": 0,
  "failed": 0,
- "total": 44
+ "total": 45
 }

@@ -1,6 +1,6 @@
 # What this bench can do, and the evidence for each line
 
-Rendered from `trust/registry.json` on 2026-12-06. Every row points at an artefact and a command; nothing
+Rendered from `trust/registry.json` on 2026-12-07. Every row points at an artefact and a command; nothing
 here is a promise about a future version.
 
 **The ceiling is E2.** It is computed, not chosen: 0 repository-level independent reproductions
@@ -27,6 +27,7 @@ refuses it.
 | CAP-13 | for the rule this project judges by, a reader can see every change, when it happened, the digest of the rule file after the change, why it was made, and which published report it moved - and a rule file that changed without a row is refused | E2 | station: a rule may not change without a version and a reason | `-` |
 | CAP-14 | for every outside thing this repository runs on, a reader can see the exact ref that fixes it, why it is there, and which workflow step uses it -- and a tag, a floor, or an unnamed download is refused rather than tolerated | E2 | station: a dependency that is not named is a dependency nobody checked | `-` |
 | CAP-15 | for each of the eight acceptance tests in v2.1 section seven, a reader can see one of three verdicts, and a PROVEN verdict cannot stand beside a single point that the risk register says has no alternative and no way back | E2 | station: an exit that only its author can rehearse is not an exit | `python exit/v21.py --check` |
+| CAP-16 | two engines can report on the same bytes in one shared format, disagree in wording, and neither is deleted or averaged, because the disagreement must be written down with both rule ids before the merge passes | E2 | station: a shared format is not a shared verdict | `python interop/merge.py --check` |
 
 Levels are the ladder in `docs/evidence-levels.md`: E0 an assertion, E1 checkable material,
 E2 a result anyone can reproduce here, E3 an independent review, E4 several. A level cannot be
@@ -155,8 +156,12 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 100 | 2026-12-06T23:52:27+0800 | republished | `sha256:8325d2455564` | the fourth pass is the same run as the third and exists to prove the report is stable |
 | 101 | 2026-12-06T23:57:50+0800 | republished | `sha256:e61018b17914` | the exit table added a station and the report was rebuilt from the run that now passes |
 | 102 | 2026-12-06T23:58:57+0800 | republished | `sha256:b85871f76079` | the second pass over the same station list settles the audit and the pages that quote it |
+| 103 | 2026-12-07T00:16:28+0800 | republished | `sha256:758b4a2e2802` | the exit table added a station and the report was rebuilt from the run that now passes |
+| 104 | 2026-12-07T00:17:32+0800 | republished | `sha256:fba81b0a8eef` | the second pass over the same station list settles the audit and the pages that quote it |
+| 105 | 2026-12-07T00:18:38+0800 | republished | `sha256:387f82218f1d` | the third pass confirms the digest no longer moves when no station changed its verdict |
+| 106 | 2026-12-07T00:19:43+0800 | republished | `sha256:d62d993a3366` | the fourth pass is the same run as the third and exists to prove the report is stable |
 
-102 events, 102 of them publications. A publication without a reason is refused by
+106 events, 106 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections

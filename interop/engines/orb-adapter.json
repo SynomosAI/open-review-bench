@@ -1,0 +1,30 @@
+{
+ "format_version": "1.0.0",
+ "engine_id": "orb-adapter",
+ "engine_version": "0.1.0",
+ "operator": "self",
+ "rules_id": "uc30-record/1.1",
+ "rules_digest": "sha256:b85871f76079135600457a033065d59f95a5a31eb341a5e50bf5472a60b9a36f",
+ "subject": "the acceptance run written at 2026-12-07T00:00:04+0800, 44 stations",
+ "subject_digest": "sha256:fb37f8bc6f8f38db0800664cb6a01f88db59f0759bb34b2d3cf43aeec7a9feb9",
+ "verdict": "PASS",
+ "verdict_scale": [
+  "PASS",
+  "FAIL",
+  "GAP",
+  "UNKNOWN"
+ ],
+ "evidence": [
+  {
+   "path": "reports/ORB-REPORT-0001.json",
+   "find": "44 cases, summary PASS"
+  }
+ ],
+ "limitations": [
+  "unsigned: the report it reads is signed, this wrapper is not",
+  "it inherits ORB's own rule version, so agreement with it is agreement with the same rules, not an independent reading",
+  "written by the author of ORB; it counts as a self run and never as outside evidence"
+ ],
+ "produced_at": "2026-12-07T00:12:33+0800",
+ "signature": null
+}

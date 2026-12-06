@@ -1682,6 +1682,52 @@ def s_exit():
                       "refused": refused, "tamper_refused": tamper_refused}
 
 
+def s_engines():
+    """A shared format is not a shared verdict.
+
+    v2.2 asks for one report shape, third-party engines, and a rule that ORB's own score is not the
+    answer. The temptation in code is a table with one verdict per subject, which silently decides
+    which engine won. The station reads the two engines this round built - both by the same person,
+    both saying so - and then removes the written reason for their disagreement, and removes one
+    engine outright, and requires both to be refused.
+    """
+    a = run([PY, os.path.join("interop", "engine.py"), "--check"])
+    b = run([PY, os.path.join("interop", "engine.py"), "--selftest"])
+    c = run([PY, os.path.join("interop", "merge.py"), "--check"])
+    d = run([PY, os.path.join("interop", "merge.py"), "--selftest"])
+    tmp = os.path.join(HERE, "_acc", "interop")
+    if os.path.isdir(tmp):
+        shutil.rmtree(tmp)
+    os.makedirs(tmp)
+    src = os.path.join(HERE, "interop", "engines")
+    shutil.copytree(src, os.path.join(tmp, "engines"))
+    shutil.copytree(src, os.path.join(tmp, "engines_gone"))
+    os.remove(os.path.join(tmp, "engines_gone", "orb-adapter.json"))
+    hist = os.path.join(tmp, "history.jsonl")
+    open(hist, "w", encoding="utf-8").write(
+        json.dumps({"on": "2026-12-07", "engines": ["foreign-minimal", "orb-adapter"]}) + "\n")
+    base = [PY, os.path.join("interop", "merge.py"), "--check", "--history", hist, "--out-dir", os.path.join(tmp, "out")]
+    # the written reason is removed: two words, one subject, no explanation
+    e = run(base + ["--engines", os.path.join(tmp, "engines"),
+                    "--divergence", os.path.join(tmp, "nothing.json")])
+    refused_reason = e["rc"] != 0 and "no entry in divergence.json" in (e["out"] + e["err"])
+    # one engine is deleted from the merge: removing a result is a way of deciding it
+    f = run(base + ["--engines", os.path.join(tmp, "engines_gone"),
+                    "--divergence", os.path.join(HERE, "interop", "divergence.json")])
+    refused_gone = f["rc"] != 0 and "were in the last merge and are gone" in (f["out"] + f["err"])
+    ok = a["rc"] == 0 and b["rc"] == 0 and c["rc"] == 0 and d["rc"] == 0 and refused_reason and refused_gone
+    note = ("2 engines on one shape (0 outside, both self and both saying so), 7 + 5 self-checks, "
+            "a merge with the written reason removed refused, and a merge that dropped an engine refused"
+            if ok else "; ".join(x for x in [(a["out"] + a["err"]).strip()[-80:],
+                                             (b["out"] + b["err"]).strip()[-80:],
+                                             (c["out"] + c["err"]).strip()[-80:],
+                                             (d["out"] + d["err"]).strip()[-80:],
+                                             "refused_reason=%s" % refused_reason,
+                                             "refused_gone=%s" % refused_gone] if x))
+    return ok, note, {"check": a["rc"], "engine_selftest": b["rc"], "merge": c["rc"],
+                      "merge_selftest": d["rc"], "refused_reason": refused_reason, "refused_gone": refused_gone}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true")
@@ -1736,6 +1782,7 @@ def main(argv=None):
     station("a rule may not change without a version and a reason", s_rules)
     station("a dependency that is not named is a dependency nobody checked", s_supply)
     station("an exit that only its author can rehearse is not an exit", s_exit)
+    station("a shared format is not a shared verdict", s_engines)
     if not a.ci:
         station("pinned theory texts", s_pins)
 

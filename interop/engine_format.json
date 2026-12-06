@@ -1,0 +1,31 @@
+{
+ "name": "orb-engine-report",
+ "version": "1.0.0",
+ "note": "One shape for what an evaluation engine reports, so that two engines can be read side by side without either being declared the answer. This file is the contract; interop/engine.py is one implementation of it that is deliberately not the only one, and interop/merge.py refuses to turn a shared shape into a shared verdict.",
+ "required": {
+  "format_version": "must equal this file's version; an engine on another version is read as incompatible, not as wrong",
+  "engine_id": "who produced this report; two reports under the same id are the same engine speaking twice, and merge.py treats them as one voice",
+  "engine_version": "the engine's own version, free text",
+  "operator": "'self' when the author of ORB ran the engine, anything else when a different party did; merge.py counts outside operators separately and never upgrades a self run to an outside one",
+  "rules_id": "the identifier of the rule set this engine judged by; free text, because ORB does not own the namespace",
+  "rules_digest": "sha256 over the exact bytes of the rule file the engine used, so a claim about which rules produced a verdict can be checked",
+  "subject": "what was evaluated, in words",
+  "subject_digest": "sha256 over the exact bytes of the artifact evaluated",
+  "verdict": "the engine's own conclusion, in its own words",
+  "verdict_scale": "the set of verdicts this engine can return, stated explicitly; a reader must never have to guess whether two scales mean the same thing",
+  "evidence": "a non-empty list; each entry names a path or a url plus what a reader would find there",
+  "limitations": "a non-empty list; a report that admits nothing is a claim about the engine, not about the subject",
+  "produced_at": "ISO-8601 timestamp with a timezone",
+  "signature": "an object, or null with 'unsigned' in limitations; an unsigned report is still a report, it is just not attributable"
+ },
+ "optional": {
+  "notes": "free text",
+  "divergence_from": "the engine_id this report knowingly disagrees with, when it disagrees on purpose"
+ },
+ "rules": {
+  "no_global_scale": "there is no master verdict vocabulary. pass/fail, E0-E4, GAP and inconclusive are all legal, and equal strings across engines are not evidence of equal meaning",
+  "incompatible_is_marked": "a report missing a required field is listed as incompatible with the fields named, and is still counted and still kept",
+  "verdict_is_not_derived": "merge.py never computes a verdict of verdicts; it groups reports by subject and records disagreements",
+  "deletion_is_overruling": "a report that appeared in one merge and is absent from the next is refused as a deletion, because removing a result is a way of deciding it"
+ }
+}

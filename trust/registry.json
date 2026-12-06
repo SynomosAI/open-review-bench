@@ -1,6 +1,6 @@
 {
  "schema": "orb-capability-registry/1.0",
- "checked_on": "2026-12-06",
+ "checked_on": "2026-12-07",
  "note": "What this bench can do, what it cannot, and the artefact behind each line. Every capability either points at a claim id in claims/claims.json or at a station name that must exist in the last acceptance report. The ceiling is computed from the number of repository-level independent reproductions, which is zero, so nothing here is written above E2 no matter how the sentence sounds.",
  "ceiling_rule": "repository_level reproductions 0 -> E2; 1 -> E3; 2 or more -> E4",
  "disclosure": {
@@ -31,7 +31,7 @@
    "artifact": "acceptance.py",
    "command": "python acceptance.py",
    "numbers": {
-    "stations": 45
+    "stations": 46
    }
   },
   {
@@ -162,6 +162,21 @@
     "refuted": 1,
     "self_checks": 9
    }
+  },
+  {
+   "id": "CAP-16",
+   "statement": "two engines can report on the same bytes in one shared format, disagree in wording, and neither is deleted or averaged, because the disagreement must be written down with both rule ids before the merge passes",
+   "level": "E2",
+   "station": "a shared format is not a shared verdict",
+   "artifact": "interop/merge.py",
+   "command": "python interop/merge.py --check",
+   "numbers": {
+    "engines": 2,
+    "outside_engines": 0,
+    "engine_self_checks": 7,
+    "merge_self_checks": 5,
+    "refusals": 4
+   }
   }
  ],
  "limits": [
@@ -241,6 +256,12 @@
    "id": "LIM-13",
    "owner": "self",
    "statement": "Three of the eight exit tests cannot be settled without a second person, so they read NOT_TESTABLE rather than PROVEN; the eighth is REFUTED, because the founder holds the signing key, the only token and the only push access.",
+   "closes_gap": "GAP-8E750B"
+  },
+  {
+   "id": "LIM-14",
+   "owner": "self",
+   "statement": "All six v2.2 acceptance targets that need another party stand at zero: no outside engine, no outside verifier, no outside counterexample, no rule dispute, no second maintainer has run this. The format exists and the count says so.",
    "closes_gap": "GAP-8E750B"
   }
  ],

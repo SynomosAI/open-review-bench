@@ -1,8 +1,8 @@
 {
- "note": "42 of 121 scripts are governed by a requirement; the rest are declared out of scope with a reason.",
- "checked_on": "2026-12-06",
- "scripts_counted": 106,
- "governed_by_a_requirement": 42,
+ "note": "44 of 108 scripts are governed by a requirement; the rest are declared out of scope with a reason.",
+ "checked_on": "2026-12-07",
+ "scripts_counted": 108,
+ "governed_by_a_requirement": 44,
  "out_of_scope": [
   {
    "path": "ambassador_review.py",
@@ -389,6 +389,6 @@
    "why_out_of_scope": "R44 states what it guarantees and station 45 runs it, but the guarantees live in R44; counting the tool again would count one rule twice"
   }
  ],
- "panorama_style_count": 80,
+ "panorama_style_count": 82,
  "count_disclosure": "PANORAMA.md 报的是 panorama_style_count；本账多算 uc30/ 下的脚本，因为 panorama.py 按名字跳过 uc30。两个数不同是已知口径差，检查器要求差值正好等于被跳过的那几个。"
 }

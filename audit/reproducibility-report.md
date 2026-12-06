@@ -1,13 +1,13 @@
 # Reproducibility
 
-Commit `f8cb378188d3a3d288ba095572a5f520a3d6b3cb`, taken from `publish/inventory.json` rather than from `git rev-parse`, because a download of the tree carries no history and a report has to survive that.
+Commit `6f8e86bde51cb6b938a0e23372119e276d88ce84`, taken from `publish/inventory.json` rather than from `git rev-parse`, because a download of the tree carries no history and a report has to survive that.
 
 | what | value |
 |---|---|
-| published files in the inventory | 496 |
+| published files in the inventory | 500 |
 | fixtures in EXPECTED.json | 82 |
 | reason codes defined | 37 |
-| stations | 44 |
+| stations | 45 |
 
 To repeat: download the commit as a zip, `python -m venv .venv`, install `requirements.txt`, run `python acceptance.py --ci --out-dir <dir>`, then `python audit.py --check`. The zip has no `.git`, so `commit_source` here is `publish/inventory.json`; that is a self-description carried by the package, not a proof of provenance. The proof is the signature on the inventory, when there is one.
 

@@ -1,6 +1,6 @@
 {
   "note": "Six requirements, each traced from a goal to a deliverable to a command to a verdict - and each bound to the exact bytes that were reviewed. The binding is the point: the sha256 recorded here is of the file as it was when the requirement was last looked at, so editing one of these files fails the build until someone re-signs it with a reason. A review that survives the reviewed object changing is not a review.",
-  "checked_on": "2026-12-06",
+  "checked_on": "2026-12-07",
   "verdicts": [
     "VERIFIED",
     "UNVERIFIED",
@@ -742,10 +742,10 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "adf17efefb2afa69cb3c7bcf1762635c9f2f211a6e476887627dad76c72e3d5b",
+      "sha256": "aefb3c49124162e588c4b8cba097060189576812f329d3ab26840afe2d8e1308",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
-      "reviewed_on": "2026-12-06",
+      "reviewed_on": "2026-12-07",
       "review_scope": "two local runs to separate temporary directories, 25 of 25 stations each, with git status showing only the two files edited by hand and neither report file; the uc30 station now reads the copy it just wrote instead of the tracked one; selftest.yml runs the battery into RUNNER_TEMP and its last step refuses a non-empty git status --porcelain",
       "verification_method": "own run, single operator",
       "history": [
@@ -880,6 +880,10 @@
         {
           "on": "2026-12-06",
           "why": "the station that reads the signed report was corrected to tamper the tail of the file instead of a word that may not be there"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "station 46 was added so the runner that hosts every station changed again, and its hash has to follow the file"
         }
       ]
     },
@@ -1401,6 +1405,52 @@
         {
           "on": "2026-12-06",
           "why": "the table reads four proven, three not testable, one refuted, and the refuted one is the founder"
+        }
+      ]
+    },
+    {
+      "id": "R45",
+      "outcome": "O3",
+      "task": "v2.2 says ORB may not define its own score as the only correct answer and asks for a shared report format a third-party engine can plug into; the repository had no such format, only a table mapping our behaviour to upstream specs, which is the opposite direction",
+      "requirement": "interop/engine_format.json names the required fields of an engine report, including operator (self or outside), a self-declared verdict scale, a rule id with a digest over the rule bytes, and non-empty limitations; an engine report missing a required field, returning a verdict off its own declared scale, or unsigned without saying so is refused rather than repaired",
+      "deliverable": "interop/engine.py",
+      "command": "python interop/engine.py --check",
+      "review_scope": "7 report fixtures broken on purpose (no limitations, verdict off scale, malformed digest, unsigned and silent, wrong format version, an engine counting itself outside, the emitted pair); 2 engines emitted over the same bytes with operator: self declared",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator",
+      "reviewed_on": "2026-12-07",
+      "sha256": "2cd040aa4d3f83b56eb3849614538bf2f1e7f42af8308cac1ba03ecb7321f988",
+      "history": [
+        {
+          "on": "2026-12-07",
+          "why": "a format nobody else can plug into is a house style, not an interface"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "both engines say operator: self, so the outside count stays zero by construction, not by modesty"
+        }
+      ]
+    },
+    {
+      "id": "R46",
+      "outcome": "O3",
+      "task": "with two engines on one shape, the natural data structure is one verdict per subject, which silently decides which engine won; that is precisely how a project becomes the only correct answer without ever saying so",
+      "requirement": "interop/merge.py keeps every report, groups by subject, and refuses to merge while two verdicts under one subject lack a hand-written reason of at least twelve words naming both rule ids, a command and a provenance; it also refuses text that decides (consensus, authoritative, the correct verdict, single source of truth), and refuses a merge that drops an engine present in the previous one",
+      "deliverable": "interop/merge.py",
+      "command": "python interop/merge.py --check",
+      "review_scope": "5 shortcuts refused in selftest; 2 station probes on a copy with the divergence file removed and a copy with one engine deleted, both refused on disk; merge history appended only when the merge passes",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator",
+      "reviewed_on": "2026-12-07",
+      "sha256": "2e8f635421c0aedd3fe716fca2aab0c5bc9b2ad89105619fcda62c1dd4bd683c",
+      "history": [
+        {
+          "on": "2026-12-07",
+          "why": "keeping both answers is cheap until the tool averages them; this is the tool refusing to"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "an engine that disappears between merges is a result that was decided, not read"
         }
       ]
     }
