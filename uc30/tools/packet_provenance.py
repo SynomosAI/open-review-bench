@@ -40,11 +40,35 @@ def git(*args):
         return ""
 
 
+def commit_id():
+    """(commit, where it came from).
+
+    A zip downloaded from codeload has no .git, so `git rev-parse HEAD` answers
+    nothing -- and a reader who follows the invitation with a zip, rather than a
+    clone, is exactly the reader this is for. The fallback is the commit frozen in
+    publish/inventory.json, which ships inside the tree. That is a self-description
+    carried by the copy, not a fact read out of the copy's own history, so the
+    statement records which of the two it used instead of presenting them as equal.
+    """
+    c = git("rev-parse", "HEAD")
+    if len(c) >= 7:
+        return c, "git"
+    try:
+        inv = json.load(open(os.path.join(ROOT, "publish", "inventory.json"), encoding="utf-8"))
+        c = str(inv.get("commit") or "")
+        if len(c) >= 7:
+            return c, "publish/inventory.json"
+    except Exception:
+        pass
+    return "", "none"
+
+
 def build(zip_path):
     if not os.path.isfile(zip_path):
         raise SystemExit("no such packet: %s" % zip_path)
     started = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     subject = {"name": os.path.basename(zip_path), "digest": {"sha256": sha256_file(zip_path)}}
+    commit, commit_source = commit_id()
     statement = {
         "_type": STATEMENT_TYPE,
         "subject": [subject],
@@ -54,7 +78,8 @@ def build(zip_path):
                 "buildType": BUILD_TYPE,
                 "externalParameters": {
                     "command": "python uc30/tools/outward_packet.py",
-                    "commit": git("rev-parse", "HEAD"),
+                    "commit": commit,
+                    "commit_source": commit_source,
                     "repository": "https://github.com/SynomosAI/open-review-bench",
                 },
                 "internalParameters": {
@@ -64,8 +89,8 @@ def build(zip_path):
                 },
                 "resolvedDependencies": [
                     {"uri": "git+https://github.com/SynomosAI/open-review-bench@%s"
-                            % git("rev-parse", "HEAD"),
-                     "digest": {"gitCommit": git("rev-parse", "HEAD")}}
+                            % (commit or "unknown"),
+                     "digest": {"gitCommit": commit or "unknown"}}
                 ],
             },
             "runDetails": {
@@ -117,6 +142,10 @@ def problems(statement, zip_path=None):
         out.append("no command is recorded, so the build cannot be repeated")
     if len(str(ext.get("commit") or "")) < 7:
         out.append("no commit is recorded")
+    src = ext.get("commit_source")
+    if src not in ("git", "publish/inventory.json"):
+        out.append("commit_source is %r: the statement does not say whether the commit came "
+                   "from the checkout or from the file shipped inside it" % (src,))
     inn = bd.get("internalParameters") or {}
     if not str(inn.get("python") or "").strip() or not str(inn.get("platform") or "").strip():
         out.append("python or platform is missing, so the machine is not named")
@@ -175,6 +204,12 @@ def selftest():
         wrongtool = json.loads(json.dumps(st))
         wrongtool["predicate"]["buildDefinition"]["internalParameters"]["packet_tool_sha256"] = "1" * 64
         checks["a_stale_tool_digest_is_caught"] = any("packet tool" in b for b in problems(wrongtool))
+        nosrc = json.loads(json.dumps(st))
+        nosrc["predicate"]["buildDefinition"]["externalParameters"]["commit_source"] = "somewhere"
+        checks["an_unlisted_commit_source_is_caught"] = any("commit_source" in b for b in problems(nosrc))
+        stated = json.loads(json.dumps(st))
+        stated["predicate"]["buildDefinition"]["externalParameters"]["commit_source"] = "publish/inventory.json"
+        checks["a_commit_from_the_shipped_file_passes"] = not problems(stated, fake)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print(json.dumps({"ok": all(checks.values()), "checks": checks}, sort_keys=True))

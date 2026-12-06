@@ -49,7 +49,7 @@ def s_provenance():
         j = json.loads(r["out"].strip().splitlines()[-1])
     except Exception:
         return False, "no selftest json: %s" % (r["err"][:120] or r["out"][-120:]), {}
-    return j["ok"] and len(j["checks"]) == 6, "%d checks" % len(j["checks"]), {"checks": j["checks"]}
+    return j["ok"] and len(j["checks"]) == 8, "%d checks" % len(j["checks"]), {"checks": j["checks"]}
 
 
 def s_lifecycle_fields():

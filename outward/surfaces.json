@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 87,
+  "count": 89,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -69,6 +69,8 @@
    "docs/signing.md",
    "docs/stranger-dry-run.md",
    "docs/stranger-dry-run.zh-CN.md",
+   "docs/stranger-end-to-end.md",
+   "docs/stranger-end-to-end.zh-CN.md",
    "docs/theory-advantage.md",
    "docs/theory-advantage.zh-CN.md",
    "docs/uc30.md",
@@ -436,7 +438,11 @@
    ],
    "acceptance.py --ci --out-dir": [
     "docs/clean-run.md",
-    "docs/clean-run.zh-CN.md"
+    "docs/clean-run.zh-CN.md",
+    "docs/stranger-end-to-end.md",
+    "docs/stranger-end-to-end.zh-CN.md",
+    "outreach/review-request.md",
+    "outreach/review-request.zh-CN.md"
    ],
    "ats/build_pdf.py": [
     "outreach/ats-cover-letter.md"

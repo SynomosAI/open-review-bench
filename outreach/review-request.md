@@ -79,6 +79,13 @@ whether you are who you say you are, and says so when it prints.
 reads only files in the tree, and it is optional. Running it is a second receipt, not a condition
 of the first one being accepted.
 
+`python acceptance.py --ci --out-dir tmp-acc` runs all 25 stations instead of one, and it is the
+strongest second thing available: 41 seconds after five seconds of `pip install -r requirements.txt`,
+and it does not need a git checkout — a zip copy works. Until 2026-12-06 it did not: one station
+(`packet provenance`) refused a copy with no `.git`, and the fix is recorded in
+`docs/stranger-end-to-end.md` along with what the run cost on a machine that had never held this
+repository.
+
 ## What this does and does not mean
 
 - It moves R7 from `UNVERIFIED` to `VERIFIED` in `requirements/requirements.json`. It says nothing

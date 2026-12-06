@@ -51,6 +51,8 @@ python linkcheck.py
 
 `python outward_check.py --check` 是这封信原先要的第二条命令。它是 R8，只读树里的文件，是可选的。跑它是第二份回执，不是第一份被接受的前提。
 
+`python acceptance.py --ci --out-dir tmp-acc` 跑的是 25 站而不是一站，是现有最强的第二件事：`pip install -r requirements.txt` 五秒之后，41 秒跑完；而且它不需要 git 检出——zip 副本就能跑。2026-12-06 之前它不能：有一站（`packet provenance`）会拒绝没有 `.git` 的副本。修法与那次在一台从没放过本仓的机器上的实测代价，都记在 `docs/stranger-end-to-end.md`。
+
 ## 这意味着什么，不意味着什么
 
 - 它把 `requirements/requirements.json` 里的 R7 从 `UNVERIFIED` 变成 `VERIFIED`。它对 R8 与其他任何要求什么都不说。
