@@ -1147,15 +1147,15 @@
    "path": "docs/supply-chain.md",
    "kind": "original",
    "licence": "MIT",
-   "author": "uncommitted",
-   "author_email": ""
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
   },
   {
    "path": "docs/supply-chain.zh-CN.md",
    "kind": "original",
    "licence": "MIT",
-   "author": "uncommitted",
-   "author_email": ""
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
   },
   {
    "path": "docs/theory-advantage.md",
@@ -2406,15 +2406,15 @@
    "path": "supply/dependencies.json",
    "kind": "original",
    "licence": "MIT",
-   "author": "uncommitted",
-   "author_email": ""
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
   },
   {
    "path": "supply/supply.py",
    "kind": "original",
    "licence": "MIT",
-   "author": "uncommitted",
-   "author_email": ""
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
   },
   {
    "path": "technical_debt_registry.md",

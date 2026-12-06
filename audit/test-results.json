@@ -1,8 +1,8 @@
 {
- "commit": "2abc4ad7316e96348f3be5b09e6d1b1e4c35b3fa",
+ "commit": "da2bc8f422e18c963daeb8fe025633434089708a",
  "commit_source": "publish/inventory.json",
- "total": 43,
- "passed": 42,
+ "total": 44,
+ "passed": 43,
  "failed": 0,
  "skipped": 1,
  "generated_by": "audit.py --write",
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "79 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "81 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -204,13 +204,13 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "79 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "81 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit 2abc4ad, 43 stations; 0 problems, 32/42 stations agree"
+   "detail": "6 audit files, commit da2bc8f, 44 stations; 0 problems, 32/43 stations agree"
   },
   {
    "n": 35,
@@ -228,19 +228,19 @@
    "n": 37,
    "station": "the capability list is not larger than the evidence",
    "ok": true,
-   "detail": "13 capabilities, 11 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s)"
+   "detail": "14 capabilities, 12 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s)"
   },
   {
    "n": 38,
    "station": "a part may not grow without saying what it costs",
    "ok": true,
-   "detail": "66 modules, 2 core, 38 uncovered, 41 debt; 0 problem; self-test 9/9"
+   "detail": "67 modules, 2 core, 37 uncovered, 41 debt; 0 problem; self-test 9/9"
   },
   {
    "n": 39,
    "station": "an asset may not move without a signature",
    "ok": true,
-   "detail": "492 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11"
+   "detail": "496 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11"
   },
   {
    "n": 40,
@@ -262,6 +262,12 @@
   },
   {
    "n": 43,
+   "station": "a dependency that is not named is a dependency nobody checked",
+   "ok": true,
+   "detail": "3 named dependenc(ies), 3 known-unpinned, 7 self-checks, a tag ref refused on disk, and no floor in requirements.txt"
+  },
+  {
+   "n": 44,
    "station": "pinned theory texts",
    "ok": false,
    "detail": "SKIP: _remote/ is not in this checkout (it is gitignored). Run `python pins_fetch.py --fetch` first: remote-pins.json records a public URL and a sha256 for each text, so this station is runnable anywhere with network."

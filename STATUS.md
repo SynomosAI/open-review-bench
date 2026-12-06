@@ -2,13 +2,13 @@
 
 What works today, where the evidence is, and what it still cannot do. No adjective in this table is an achievement claim; each row points at something a reader can run or open.
 
-Last measured: 2026-12-06. Acceptance 42 of 43 stations locally, 0 failed, 1 skipped (the station that needs
+Last measured: 2026-12-06. Acceptance 43 of 44 stations locally, 0 failed, 1 skipped (the station that needs
 inputs only this machine has); probe selftest 19 checks; gap cards 3 covered / 11 analogous / 9 out of scope
-over 23 cards; 82 of 82 fixture rows tied to a checker line; 42 requirements over 104 scripts, 40 governed and
+over 23 cards; 82 of 82 fixture rows tied to a checker line; 43 requirements over 105 scripts, 41 governed and
 the rest declared out of scope with a reason; 35 of 37 reason codes reached by at least one fixture and the
 other 2 reached with a throwaway key, so every code has a route that runs it; 37 reason codes have 37
 sentences saying what would make them a pass; 353 malformed inputs produce a verdict and never an exception;
-the audit in audit/ is generated from the run it describes; one report in reports/ carries 43 cases and a
+the audit in audit/ is generated from the run it describes; one report in reports/ carries 44 cases and a
 summary recomputed from them, which reads GAP because one station was skipped; every version of that report
 is an event in reports/lifecycle.jsonl -- nothing is replaced in place -- so a correction leaves a trail, and
 `python reports/lifecycle.py --check` refuses a report that cites an exhibit the ledger has withdrawn; the evidence ledger holds 1 exhibit (9,324 bytes) under its own hash with 1
@@ -16,14 +16,14 @@ citation, and 11 self-checks prove an edit, a deletion and a late citation are e
 the machine it came from: two runs (Windows 11 / CPython 3.13 and Ubuntu 22.04 / CPython 3.12) recorded the
 same 36 stations and agree on all 36, so no attribution file exists; a station may not turn "I cannot test
 this" into "this failed" -- 11 states, 13 cases and 10 rules, checked before a verdict is written; and the
-capability list may not be larger than the evidence: 13 capabilities and 11 limitations in one registry,
+capability list may not be larger than the evidence: 14 capabilities and 12 limitations in one registry,
 rendered to two pages, checked for a forbidden word and for a level above what the reproductions support --
 ceiling E2, from zero repository-level outside reproductions; and no part may grow without saying what it
-costs: 66 modules, 38 uncovered and named in the debt register, 41 debt items, 2 core modules with their
+costs: 67 modules, 37 uncovered and named in the debt register, 41 debt items, 2 core modules with their
 command lists frozen by sha256, and a part marked new must answer eight questions before it is checked at
 all; and every tracked file has a class, a licence and an author, with eight core assets frozen by sha256 so
 moving one is a signature; and a rule may not change without a version and a reason: one register entry,
-seven self-checks, and a copy whose digest was moved refused by the station that guards it. The
+seven self-checks, and a copy whose digest was moved refused by the station that guards it; and what it runs on is named and pinned -- three dependencies, three known-unpinned with a reason and a closing condition, and a tag ref refused on disk. The
 self-diagnosis passes 9 of its 10 checks and names the tenth -- a checkpoint chain with one link, six
 records, an empty outside-filing ledger -- as a P1 gap.
 
