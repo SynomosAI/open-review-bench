@@ -31,7 +31,7 @@
    "artifact": "acceptance.py",
    "command": "python acceptance.py",
    "numbers": {
-    "stations": 38
+    "stations": 39
    }
   },
   {
@@ -108,6 +108,14 @@
    "station": "evidence survives an edit",
    "artifact": "ledger/evidence.jsonl",
    "command": "python ledger/ledger.py --verify"
+  },
+  {
+   "id": "CAP-11",
+   "statement": "every package and root script in this repository is named by a requirement that says what problem it solves and gives a command to run, and a part no requirement covers is listed as owed with a review date rather than left out of the page",
+   "level": "E2",
+   "station": "a part may not grow without saying what it costs",
+   "artifact": "complexity/complexity.py",
+   "numbers": {}
   }
  ],
  "limits": [

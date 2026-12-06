@@ -1239,6 +1239,41 @@ def s_trust():
     return ok, note, {}
 
 
+def s_complexity():
+    """Does every part of this bench answer a requirement, and is the answer checked?
+
+    A repository grows by adding a part whenever it wants to say something new, and the
+    cost of the part is paid later by someone who did not choose it. This station runs
+    the register checker and the self-test, then reads the register and requires that
+    the uncovered parts are named in the debt register rather than left out, and that
+    the two rendered pages exist.
+    """
+    a = run([PY, os.path.join("complexity", "complexity.py"), "--check"])
+    b = run([PY, os.path.join("complexity", "complexity.py"), "--selftest"])
+    m = re.search(r"(\d+) modules, (\d+) core, (\d+) uncovered, (\d+) debt; (\d+) problem",
+                  a["out"] or "")
+    sm = re.search(r"complexity self-test (\d+)/(\d+)", b["out"] or "")
+    ok = a["rc"] == 0 and b["rc"] == 0 and bool(m) and m.group(5) == "0" \
+        and bool(sm) and sm.group(1) == sm.group(2)
+    note = "%s; self-test %s/%s" % (
+        m.group(0) if m else "no count: " + (a["out"] or "").strip()[-120:],
+        sm.group(1) if sm else "?", sm.group(2) if sm else "?")
+    try:
+        rg = json.load(open(os.path.join("complexity", "modules.json"), encoding="utf-8"))
+        deb = json.load(open(os.path.join("complexity", "debt.json"), encoding="utf-8"))["entries"]
+        named = {x.get("module") for x in deb}
+        silent = [x["id"] for x in rg["modules"] if not x.get("covered") and x["id"] not in named]
+        pages = [p for p in ("complexity_review.md", "technical_debt_registry.md")
+                 if not os.path.exists(p)]
+        if silent:
+            ok, note = False, "%s uncovered and in no debt entry" % ", ".join(silent[:3])
+        elif pages:
+            ok, note = False, "not rendered: %s" % ", ".join(pages)
+    except Exception as ex:
+        ok, note = False, "cannot read the register: %s" % ex
+    return ok, note, {}
+
+
 def s_import():
     r = run([PY, "import_plan.py", "--selftest"])
     ok = r["rc"] == 0 and "7 checks passed" in r["out"]
@@ -1411,6 +1446,7 @@ def main(argv=None):
     station("two machines agree, or someone says why", s_envmatrix)
     station("failing is not the same as not being able to test", s_uncertainty)
     station("the capability list is not larger than the evidence", s_trust)
+    station("a part may not grow without saying what it costs", s_complexity)
     if not a.ci:
         station("pinned theory texts", s_pins)
 

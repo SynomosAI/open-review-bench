@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 120,
+  "count": 128,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -28,10 +28,15 @@
    "TRY.md",
    "TRY.zh-CN.md",
    "acceptance_report.md",
+   "architecture_decision_records/ADR-0001-one-registry-for-the-capability-list.md",
+   "architecture_decision_records/ADR-0002-no-page-copies-another-pages-counts.md",
+   "architecture_decision_records/ADR-0003-judge-a-number-against-its-definition.md",
+   "architecture_decision_records/ADR-0004-a-non-verdict-may-reach-neither-verdict.md",
    "audit/dependency-report.md",
    "audit/reproducibility-report.md",
    "audit/security-findings.md",
    "audit/test-results.md",
+   "complexity_review.md",
    "diagnose/improvement_backlog.md",
    "diagnose/self_diagnosis_report.md",
    "docs/adjacent-works.md",
@@ -40,6 +45,8 @@
    "docs/audit.zh-CN.md",
    "docs/clean-run.md",
    "docs/clean-run.zh-CN.md",
+   "docs/complexity.md",
+   "docs/complexity.zh-CN.md",
    "docs/coverage.md",
    "docs/cross-environment.md",
    "docs/cross-environment.zh-CN.md",
@@ -122,6 +129,7 @@
    "outreach/review-request.zh-CN.md",
    "outreach/tl-database-reading.md",
    "roles-report.md",
+   "technical_debt_registry.md",
    "trust_transparency_report.md"
   ]
  },
@@ -458,7 +466,7 @@
   }
  },
  "commands": {
-  "count": 101,
+  "count": 102,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -485,6 +493,13 @@
    ],
    "audit.py --check": [
     "audit/reproducibility-report.md"
+   ],
+   "complexity/complexity.py --check": [
+    "STATUS.md",
+    "complexity_review.md",
+    "docs/complexity.md",
+    "docs/complexity.zh-CN.md",
+    "technical_debt_registry.md"
    ],
    "delegation/chain_check.py --aip": [
     "docs/delegation.md",

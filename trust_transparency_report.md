@@ -22,6 +22,7 @@ refuses it.
 | CAP-08 | The set of everything this repository shows a stranger equals a declared list, and the receipt saying each URL was reached is checked for staleness. | E2 | c4 | `python outward_check.py --check` |
 | CAP-09 | There is a filing channel an outsider can use, and it reports how many filings it has received. | E1 | c6 | `python interop/filed.py --check` |
 | CAP-10 | Every piece of evidence carries a hash, and an edit to a stored exhibit is detected by re-hashing rather than by trusting the record. | E2 | station: evidence survives an edit | `python ledger/ledger.py --verify` |
+| CAP-11 | every package and root script in this repository is named by a requirement that says what problem it solves and gives a command to run, and a part no requirement covers is listed as owed with a review date rather than left out of the page | E2 | station: a part may not grow without saying what it costs | `-` |
 
 Levels are the ladder in `docs/evidence-levels.md`: E0 an assertion, E1 checkable material,
 E2 a result anyone can reproduce here, E3 an independent review, E4 several. A level cannot be
@@ -68,8 +69,13 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 18 | 2026-12-06T16:09:34+0800 | republished | `sha256:5b590f69617d` | the run finished with no failing station |
 | 19 | 2026-12-06T16:12:45+0800 | republished | `sha256:7c8a2860ad20` | the run is unchanged at 37 of 38 with no failing station |
 | 20 | 2026-12-06T16:24:05+0800 | republished | `sha256:528b6c0786c1` | the station count now comes from the definition |
+| 21 | 2026-12-06T16:40:58+0800 | republished | `sha256:d9f412e252e6` | a thirty-ninth station was added for the complexity register |
+| 22 | 2026-12-06T16:41:07+0800 | republished | `sha256:d9f412e252e6` | the last gap in the requirement check closed |
+| 23 | 2026-12-06T16:44:51+0800 | republished | `sha256:be77d032c0a8` | the report is rebuilt from the run that just finished |
+| 24 | 2026-12-06T16:45:54+0800 | republished | `sha256:3f71c2f6ab81` | the second pass closes the gap between the report and the run it describes |
+| 25 | 2026-12-06T16:48:16+0800 | republished | `sha256:712b31e35234` | the run finished at thirty-eight of thirty-nine with no failing station |
 
-20 events, 20 of them publications. A publication without a reason is refused by
+25 events, 25 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections

@@ -738,7 +738,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "736c0879aec93d25fa3ee4cb46a75e040fb5c4365ea09fcd127714db455c9ae4",
+      "sha256": "a2ad0ec965a97aded176cd6fbd039092610916a2b1e558b3682be3301ad0ade9",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-06",
@@ -832,6 +832,10 @@
         {
           "on": "2026-12-06",
           "why": "a thirty-eighth station now holds the capability list to the evidence ceiling and to the rendered pages"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "a thirty-ninth station was registered for the complexity register, and the run now walks it"
         }
       ]
     },
@@ -1149,6 +1153,29 @@
         {
           "on": "2026-12-06",
           "why": "the station count is read from the source instead of the last run, because a CI run deliberately drops one station"
+        }
+      ]
+    },
+    {
+      "id": "R37",
+      "outcome": "O2",
+      "task": "a repository that adds a part every round and never says what the part costs",
+      "requirement": "every top-level package and root script appears in one register that names the requirement covering it, states the problem it solves and a command a reader can run, core modules have their command surface frozen by sha256, and a part no requirement covers is named in the debt register with an exit condition and a review date rather than left out of the page",
+      "deliverable": "complexity/complexity.py",
+      "command": "python complexity/complexity.py --check",
+      "review_scope": "one register built from requirements.json rather than typed; 62 modules and 36 requirements on disk; a core threshold of three requirements with frozen contract hashes; the eight-question gate a new part must answer; every open diagnosis gap required to appear as debt; nine self-checks",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator",
+      "reviewed_on": "2026-12-06",
+      "sha256": "22b71c37fc88c62df21e9cc7ff59eb957d5a151818a30e90cf6c18d3bb168fcb",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "thirty-six packages and twenty-six root scripts with no page saying which requirement asked for each one or what it costs to keep"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the register check learned to keep the eight-question gate and the ADR section check"
         }
       ]
     }

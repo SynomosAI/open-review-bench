@@ -7,7 +7,7 @@
 可以改；没有对照的页面，中文读者点进去看到的还是英文。这不是缺陷，只是事实，所以要写明。
 
 <!-- zh:start -->
-**41 pages carry a Chinese counterpart; 42 do not** (of 124 English pages).
+**42 pages carry a Chinese counterpart; 48 do not** (of 132 English pages).
 
 | Chinese page | mirrors | counterpart exists |
 |---|---|---|
@@ -24,6 +24,7 @@
 | `ats/pics.zh-CN.md` | `ats/pics.md` | yes |
 | `docs/audit.zh-CN.md` | `docs/audit.md` | yes |
 | `docs/clean-run.zh-CN.md` | `docs/clean-run.md` | yes |
+| `docs/complexity.zh-CN.md` | `docs/complexity.md` | yes |
 | `docs/cross-environment.zh-CN.md` | `docs/cross-environment.md` | yes |
 | `docs/delegation.zh-CN.md` | `docs/delegation.md` | yes |
 | `docs/evidence-ledger.zh-CN.md` | `docs/evidence-ledger.md` | yes |
@@ -53,7 +54,7 @@
 | `outreach/FG-TIDA-input-draft.zh-CN.md` | `outreach/FG-TIDA-input-draft.md` | yes |
 | `outreach/review-request.zh-CN.md` | `outreach/review-request.md` | yes |
 
-Pages with no Chinese counterpart: **42 of 124 English pages**. They are listed in full below, so a Chinese reader is not left guessing.
+Pages with no Chinese counterpart: **48 of 132 English pages**. They are listed in full below, so a Chinese reader is not left guessing.
 
 | page |
 |---|
@@ -65,10 +66,15 @@ Pages with no Chinese counterpart: **42 of 124 English pages**. They are listed 
 | `REPORTS.md` |
 | `TRIAL.md` |
 | `acceptance_report.md` |
+| `architecture_decision_records/ADR-0001-one-registry-for-the-capability-list.md` |
+| `architecture_decision_records/ADR-0002-no-page-copies-another-pages-counts.md` |
+| `architecture_decision_records/ADR-0003-judge-a-number-against-its-definition.md` |
+| `architecture_decision_records/ADR-0004-a-non-verdict-may-reach-neither-verdict.md` |
 | `audit/dependency-report.md` |
 | `audit/reproducibility-report.md` |
 | `audit/security-findings.md` |
 | `audit/test-results.md` |
+| `complexity_review.md` |
 | `diagnose/improvement_backlog.md` |
 | `diagnose/self_diagnosis_report.md` |
 | `docs/adjacent-works.md` |
@@ -98,5 +104,6 @@ Pages with no Chinese counterpart: **42 of 124 English pages**. They are listed 
 | `outreach/ats-cover-letter.md` |
 | `outreach/tl-database-reading.md` |
 | `roles-report.md` |
+| `technical_debt_registry.md` |
 | `trust_transparency_report.md` |
 <!-- zh:end -->

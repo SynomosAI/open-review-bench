@@ -1,0 +1,914 @@
+{
+ "note": "One line per top-level package and root script. purpose, why_here and contracts are copied from requirements/requirements.json by --scaffold; the three fields are not retyped here, because a description typed twice is a description that will disagree with itself.",
+ "core_at": 3,
+ "built_on": "2026-12-06",
+ "modules": [
+  {
+   "id": "acceptance.py",
+   "path": "acceptance.py",
+   "kind": "script",
+   "requirements": [
+    "R21"
+   ],
+   "outcomes": [
+    "O3"
+   ],
+   "purpose": "running the acceptance battery must leave the checkout unchanged: every report a run produces is written to a directory it is given, so a clean tree after a run means nothing was rewritten and a dirty one is a defect, not a habit",
+   "why_here": "a check must not edit what it checks",
+   "contracts": [
+    "python acceptance.py --ci --out-dir \"$TMPDIR/acc\""
+   ],
+   "covered": true
+  },
+  {
+   "id": "ambassador_review.py",
+   "path": "ambassador_review.py",
+   "kind": "script",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "ats",
+   "path": "ats",
+   "kind": "package",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "audit",
+   "path": "audit",
+   "kind": "package",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "audit.py",
+   "path": "audit.py",
+   "kind": "script",
+   "requirements": [
+    "R28"
+   ],
+   "outcomes": [
+    "O2"
+   ],
+   "purpose": "stage one of the evolution plan is a read-only audit a stranger can repeat: environment, per-station results, reproducibility, dependencies and security findings must be generated from the report that was actually written, and every station name and verdict in them must match it",
+   "why_here": "the audit describes the run instead of sitting beside it",
+   "contracts": [
+    "python audit.py --check"
+   ],
+   "covered": true
+  },
+  {
+   "id": "claims",
+   "path": "claims",
+   "kind": "package",
+   "requirements": [
+    "R2"
+   ],
+   "outcomes": [
+    "O2"
+   ],
+   "purpose": "no claim may sit above the evidence behind it",
+   "why_here": "evidence ladder",
+   "contracts": [
+    "python claims/evidence_levels.py --check"
+   ],
+   "covered": true
+  },
+  {
+   "id": "competitors",
+   "path": "competitors",
+   "kind": "package",
+   "requirements": [
+    "R15"
+   ],
+   "outcomes": [
+    "O5"
+   ],
+   "purpose": "every work the table compares itself to must state what we lack, in a layer, with a measured link - a table that cannot name a gap is not a comparison",
+   "why_here": "the four-layer table",
+   "contracts": [
+    "python competitors/check.py --selftest"
+   ],
+   "covered": true
+  },
+  {
+   "id": "complexity",
+   "path": "complexity",
+   "kind": "package",
+   "requirements": [
+    "R37"
+   ],
+   "outcomes": [
+    "O2"
+   ],
+   "purpose": "every top-level package and root script appears in one register that names the requirement covering it, states the problem it solves and a command a reader can run, core modules have their command surface frozen by sha256, and a part no requirement covers is named in the debt register with an exit condition and a review date rather than left out of the page",
+   "why_here": "a repository that adds a part every round and never says what the part costs",
+   "contracts": [
+    "python complexity/complexity.py --check"
+   ],
+   "covered": true,
+   "role": "new",
+   "gate": {
+    "need": "twenty-five rounds added a part per round and no page said what any part costs",
+    "existing": "requirements.json binds a command to a file and never asks whether the part should exist",
+    "testable": "every rule is a refusal that runs on the tree, and nine self-checks feed it broken registers",
+    "maintenance": "one file with no dependency, rebuilt from the requirements by --scaffold, so it cannot rot into a second register",
+    "adoption": "a newcomer reads one page to see which parts are core and which are merely owed",
+    "credibility": "it makes the repository admit thirty-eight parts with no requirement, which no earlier page did",
+    "security": "it reads files and writes two pages; it grants no permission and calls nothing outside",
+    "simpler": "a hand-written list was the alternative and it would have been wrong within one round"
+   },
+   "notes": "added in round 26"
+  },
+  {
+   "id": "contributions",
+   "path": "contributions",
+   "kind": "package",
+   "requirements": [
+    "R11"
+   ],
+   "outcomes": [
+    "O6"
+   ],
+   "purpose": "a contribution record counts effects, not filings, and cannot be padded by splits or duplicates",
+   "why_here": "the contribution record",
+   "contracts": [
+    "python contributions/ledger.py --selftest"
+   ],
+   "covered": true
+  },
+  {
+   "id": "core_voice.py",
+   "path": "core_voice.py",
+   "kind": "script",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "delegation",
+   "path": "delegation",
+   "kind": "package",
+   "requirements": [
+    "R1"
+   ],
+   "outcomes": [
+    "O1"
+   ],
+   "purpose": "a delegated scope cannot grow between hops, and the checker's expectations are recomputed rather than trusted",
+   "why_here": "delegation chain checker",
+   "contracts": [
+    "python delegation/chain_check.py --selftest"
+   ],
+   "covered": true
+  },
+  {
+   "id": "diagnose",
+   "path": "diagnose",
+   "kind": "package",
+   "requirements": [
+    "R31"
+   ],
+   "outcomes": [
+    "O2"
+   ],
+   "purpose": "the bench must find its own contradictions, not only run its own tests: ten checks compare what the repository already produced (a report, an audit, a ledger, a coverage count, the numbers on its pages) against each other, every result is one of the seven, and every gap carries a remedy and a priority",
+   "why_here": "the bench reads its own output and finds where it disagrees with itself",
+   "contracts": [
+    "python diagnose/diagnose.py --check"
+   ],
+   "covered": true
+  },
+  {
+   "id": "dist",
+   "path": "dist",
+   "kind": "package",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "docs",
+   "path": "docs",
+   "kind": "package",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "dossier",
+   "path": "dossier",
+   "kind": "package",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "drift",
+   "path": "drift",
+   "kind": "package",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "envmatrix",
+   "path": "envmatrix",
+   "kind": "package",
+   "requirements": [
+    "R33",
+    "R34"
+   ],
+   "outcomes": [
+    "O2"
+   ],
+   "purpose": "a station's verdict is recorded per machine with that machine's fingerprint, and no cross-environment matrix is published until every station two machines decided differently carries an attribution naming either the environment or the rule and giving at least eight words of reason",
+   "why_here": "a result that holds only in the maintainer's environment is not a result",
+   "contracts": [
+    "python envmatrix/matrix.py --check",
+    "python envmatrix/runner_min.py --json"
+   ],
+   "covered": true
+  },
+  {
+   "id": "examples",
+   "path": "examples",
+   "kind": "package",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "exit",
+   "path": "exit",
+   "kind": "package",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "finance_probe.py",
+   "path": "finance_probe.py",
+   "kind": "script",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "fitness_check.py",
+   "path": "fitness_check.py",
+   "kind": "script",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "gaming",
+   "path": "gaming",
+   "kind": "package",
+   "requirements": [
+    "R5",
+    "R12"
+   ],
+   "outcomes": [
+    "O3",
+    "O6"
+   ],
+   "purpose": "the attacks that would make this look better than it is are named, including the ones nothing catches",
+   "why_here": "anti-gaming catalogue",
+   "contracts": [
+    "python gaming/mutation.py --selftest",
+    "python gaming/vectors.py --check"
+   ],
+   "covered": true
+  },
+  {
+   "id": "gap-cards",
+   "path": "gap-cards",
+   "kind": "package",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "human_sign.py",
+   "path": "human_sign.py",
+   "kind": "script",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "import_plan.py",
+   "path": "import_plan.py",
+   "kind": "script",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "interop",
+   "path": "interop",
+   "kind": "package",
+   "requirements": [
+    "R16",
+    "R17",
+    "R18"
+   ],
+   "outcomes": [
+    "O5"
+   ],
+   "purpose": "the Macaroons citation must stand on a reproduced construction step, not on a read",
+   "why_here": "one mechanical step",
+   "contracts": [
+    "python interop/macaroon_step.py --selftest",
+    "python interop/proof_gap.py --check",
+    "python interop/wimse_vectors.py --selftest"
+   ],
+   "covered": true
+  },
+  {
+   "id": "ledger",
+   "path": "ledger",
+   "kind": "package",
+   "requirements": [
+    "R30"
+   ],
+   "outcomes": [
+    "O2"
+   ],
+   "purpose": "the supplementary plan (v1.1, task 3) separates the raw exhibit from its summary and forbids three things: an undetected edit, a silent deletion, and reading missing evidence as passing; a report citing evidence must fail when that evidence is missing, changed or withdrawn",
+   "why_here": "the bytes are filed under their own hash and a withdrawal leaves a record",
+   "contracts": [
+    "python ledger/ledger.py --verify"
+   ],
+   "covered": true
+  },
+  {
+   "id": "lessons",
+   "path": "lessons",
+   "kind": "package",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "linkcheck.py",
+   "path": "linkcheck.py",
+   "kind": "script",
+   "requirements": [
+    "R7"
+   ],
+   "outcomes": [
+    "O4"
+   ],
+   "purpose": "every relative link in the tree resolves to a file that exists: a page whose link points nowhere is a failure rather than a warning; whether a link answers over the network is a different requirement, measured by outward_probe.py",
+   "why_here": "link checker",
+   "contracts": [
+    "python linkcheck.py"
+   ],
+   "covered": true
+  },
+  {
+   "id": "locks.py",
+   "path": "locks.py",
+   "kind": "script",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "merge_records.py",
+   "path": "merge_records.py",
+   "kind": "script",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "outcomes",
+   "path": "outcomes",
+   "kind": "package",
+   "requirements": [
+    "R6"
+   ],
+   "outcomes": [
+    "O10"
+   ],
+   "purpose": "four statuses are paid for, and no outcome reaches VERIFIED while the receipt file is empty",
+   "why_here": "outcome ledger",
+   "contracts": [
+    "python outcomes/outcomes.py --check"
+   ],
+   "covered": true
+  },
+  {
+   "id": "outreach",
+   "path": "outreach",
+   "kind": "package",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "outreach_check.py",
+   "path": "outreach_check.py",
+   "kind": "script",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "outward",
+   "path": "outward",
+   "kind": "package",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "outward_check.py",
+   "path": "outward_check.py",
+   "kind": "script",
+   "requirements": [
+    "R8"
+   ],
+   "outcomes": [
+    "O4"
+   ],
+   "purpose": "the public surface a stranger is told about equals the surface the repository actually has, and the difference is computed rather than asserted",
+   "why_here": "outward surface declaration",
+   "contracts": [
+    "python outward_check.py --check"
+   ],
+   "covered": true
+  },
+  {
+   "id": "outward_probe.py",
+   "path": "outward_probe.py",
+   "kind": "script",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "panorama",
+   "path": "panorama",
+   "kind": "package",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "panorama.py",
+   "path": "panorama.py",
+   "kind": "script",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "pins_fetch.py",
+   "path": "pins_fetch.py",
+   "kind": "script",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "probe.py",
+   "path": "probe.py",
+   "kind": "script",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "publish",
+   "path": "publish",
+   "kind": "package",
+   "requirements": [
+    "R14"
+   ],
+   "outcomes": [
+    "O5"
+   ],
+   "purpose": "the published tree must be what GitHub serves at the frozen commit, checked against an endpoint that owes us nothing",
+   "why_here": "the inventory against GitHub",
+   "contracts": [
+    "python publish/tarball_check.py --selftest"
+   ],
+   "covered": true
+  },
+  {
+   "id": "publish_parity.py",
+   "path": "publish_parity.py",
+   "kind": "script",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "receive",
+   "path": "receive",
+   "kind": "package",
+   "requirements": [
+    "R10",
+    "R13"
+   ],
+   "outcomes": [
+    "O2",
+    "O5"
+   ],
+   "purpose": "a receipt must name something a third party could check, not just a name the filer chose",
+   "why_here": "the receipt door",
+   "contracts": [
+    "python receive/identity.py --selftest",
+    "python receive/stranger_path.py --selftest"
+   ],
+   "covered": true
+  },
+  {
+   "id": "records",
+   "path": "records",
+   "kind": "package",
+   "requirements": [
+    "R20"
+   ],
+   "outcomes": [
+    "O3"
+   ],
+   "purpose": "a checkpoint must let a holder outside this repository prove the ledger is complete: each record commits the row count, the head digest and the sha256 of those rows byte for byte, chains to the checkpoint before it, and is refused if the ledger grew without being sealed",
+   "why_here": "ledger completeness provable by a third party holding one line",
+   "contracts": [
+    "python records/checkpoints.py --verify"
+   ],
+   "covered": true
+  },
+  {
+   "id": "reports",
+   "path": "reports",
+   "kind": "package",
+   "requirements": [
+    "R29",
+    "R32"
+   ],
+   "outcomes": [
+    "O2"
+   ],
+   "purpose": "the supplementary plan (v1.1, task 2) names seven results and forbids one upgrade: GAP, UNKNOWN and NOT_RUN must never become PASS; a report written from a run must recompute its summary from the cases, refuse a PASS case with no input or output hash, refuse E4 under the maintainer, and refuse an empty limitations list",
+   "why_here": "a written report keeps the four results apart",
+   "contracts": [
+    "python reports/lifecycle.py --check",
+    "python reports/report.py --check"
+   ],
+   "covered": true
+  },
+  {
+   "id": "requirements",
+   "path": "requirements",
+   "kind": "package",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "risk",
+   "path": "risk",
+   "kind": "package",
+   "requirements": [
+    "R3"
+   ],
+   "outcomes": [
+    "O3"
+   ],
+   "purpose": "eleven dependencies are named, each with whether an alternative exists",
+   "why_here": "single-point register",
+   "contracts": [
+    "python risk/single_points.py --check"
+   ],
+   "covered": true
+  },
+  {
+   "id": "roles",
+   "path": "roles",
+   "kind": "package",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "schema_check.py",
+   "path": "schema_check.py",
+   "kind": "script",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "schemas",
+   "path": "schemas",
+   "kind": "package",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "seat_voice.py",
+   "path": "seat_voice.py",
+   "kind": "script",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "security_check.py",
+   "path": "security_check.py",
+   "kind": "script",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "seed_run_records.py",
+   "path": "seed_run_records.py",
+   "kind": "script",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "tools",
+   "path": "tools",
+   "kind": "package",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "trust",
+   "path": "trust",
+   "kind": "package",
+   "requirements": [
+    "R36"
+   ],
+   "outcomes": [
+    "O2"
+   ],
+   "purpose": "no capability this repository states about itself is written above the evidence ceiling implied by the repository-level reproductions on record, every gap the diagnosis finds and every claim the repository refuses to make appears as a named limitation with an owner, and both public pages are rendered from the registry rather than typed",
+   "why_here": "a capability list is the easiest document to inflate and the hardest to be held to",
+   "contracts": [
+    "python trust/trust.py --check"
+   ],
+   "covered": true,
+   "role": "new",
+   "gate": {
+    "need": "the repository could state capabilities in pages nobody could compare against a registry",
+    "existing": "claims/ carried evidence levels but nothing forbade stating a higher one",
+    "testable": "two pages compared byte for byte against a fresh render, plus twelve self-checks",
+    "maintenance": "one registry and one script; the pages are generated so they cannot drift",
+    "adoption": "a reader opens two pages and finds the limits beside the capabilities",
+    "credibility": "it caps every claim at E2 by arithmetic rather than by modest wording",
+    "security": "a forbidden-wording list and a level ceiling are the only enforcement; it writes two files",
+    "simpler": "one hand-written page was rejected because it could be checked against nothing"
+   },
+   "notes": "added in round 25"
+  },
+  {
+   "id": "twin_check.py",
+   "path": "twin_check.py",
+   "kind": "script",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "uc30",
+   "path": "uc30",
+   "kind": "package",
+   "requirements": [
+    "R19",
+    "R22",
+    "R23",
+    "R24",
+    "R25",
+    "R26",
+    "R27"
+   ],
+   "outcomes": [
+    "O3"
+   ],
+   "purpose": "a label a receipt prints and a line the scope statement declares must name each other: no marker cited by a reading may be missing from the statement, no marker declared with a claim may go uncited, and a marker left unmeasured must give its reason in the same line",
+   "why_here": "scope markers reconciled with receipts in both directions",
+   "contracts": [
+    "python uc30/lifecycle/scope_check.py --check",
+    "python uc30/tools/code_reach.py --check",
+    "python uc30/tools/expect_basis.py --check",
+    "python uc30/tools/inputs_root.py --check",
+    "python uc30/tools/remedies.py",
+    "python uc30/tools/robust.py",
+    "python uc30/tools/sth_cases.py"
+   ],
+   "covered": true
+  },
+  {
+   "id": "uncertainty",
+   "path": "uncertainty",
+   "kind": "package",
+   "requirements": [
+    "R35"
+   ],
+   "outcomes": [
+    "O2"
+   ],
+   "purpose": "an observation that did not decide is reported as the kind of non-decision it is -- absent input, harness fault, rule defect, thin, stale or conflicting evidence, an unverifiable claim, an out-of-scope request, or an incomplete record -- and no such state can reach a verdict without a person acting",
+   "why_here": "a bench that reports everything it could not test as a failure is measuring its own downtime",
+   "contracts": [
+    "python uncertainty/uncertainty.py --check"
+   ],
+   "covered": true
+  },
+  {
+   "id": "voice.py",
+   "path": "voice.py",
+   "kind": "script",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "zh_cover.py",
+   "path": "zh_cover.py",
+   "kind": "script",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "zh_drift.py",
+   "path": "zh_drift.py",
+   "kind": "script",
+   "requirements": [
+    "R9"
+   ],
+   "outcomes": [
+    "O4"
+   ],
+   "purpose": "the Chinese page and the English page say the same thing, and a difference is located rather than rounded off",
+   "why_here": "bilingual drift check",
+   "contracts": [
+    "python zh_drift.py"
+   ],
+   "covered": true
+  },
+  {
+   "id": "architecture_decision_records",
+   "path": "architecture_decision_records",
+   "kind": "package",
+   "manual": true,
+   "requirements": [
+    "R37"
+   ],
+   "outcomes": [
+    "O2"
+   ],
+   "purpose": "a decision that outlives the round that made it, written where the next person will look rather than in a commit message",
+   "why_here": "four decisions were taken across three rounds and none of them was written down as a decision, only as an outcome",
+   "contracts": [
+    "python complexity/complexity.py --check"
+   ],
+   "covered": true,
+   "role": "new",
+   "gate": {
+    "need": "each round reversed a decision the previous one made, and nothing recorded why",
+    "existing": "commit messages carry the change and none of them carries the alternatives that lost",
+    "testable": "the check reads the five sections and the numbering; the reasoning itself is not judged",
+    "maintenance": "four files, six words of structure each, written once and amended rather than rewritten",
+    "adoption": "a newcomer can see why the registry exists before proposing a fifth page",
+    "credibility": "it shows two decisions being reversed by later evidence, which no summary page does",
+    "security": "it is prose in a directory; it grants nothing and runs nothing",
+    "simpler": "a DECISIONS.md was the alternative and it becomes a changelog within a month"
+   },
+   "notes": "added in round 26",
+   "secondary": true
+  }
+ ]
+}
