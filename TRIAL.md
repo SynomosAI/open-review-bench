@@ -1660,3 +1660,29 @@ new refusals hold the coupling: a crosswalk named in a row that is not in the re
 does not point at its own crosswalk; a crosswalk that silently drops a term. Two flows - Micro proofs
 and per-bundle chaining - remain only read, and the row says so in the same sentence that names the
 page. No closure is recorded.
+
+## day 70 - two hundred bytes, and what they cannot carry
+
+Yesterday the crosswalk walked their verification algorithm by reading it. Today I built one: six
+fields per section 7.2, the pipe payload per section 7.4, an Ed25519 key generated for the walk, and
+four runs. The payload came to 200 characters, which is the same number their abstract promises in
+bytes, and that is a coincidence I will not dress up as agreement.
+
+Three things came out that reading did not give me.
+
+A proof that ships `unsigned` verifies as SKIP, and their exit codes are defined only for full
+bundles. Any caller that reads 'not FAIL' as accepted will report an unsigned proof as verified. For
+a badge rendered on demand that is not an edge case; it is the normal case.
+
+A URL containing a literal pipe splits the payload into six parts instead of five. Verification from
+the JSON object is untouched, because the verifier rebuilds the string from the fields - but a DNS
+TXT record or an inline badge carries the string and not the object, and there the split is lost.
+
+And the signature covers the DOM, not the number the badge shows. Their section 7.1 lists a score
+badge as a use case; the six fields bind a URL, a DOM hash, a time, a scanner version and an origin.
+Whatever the badge claims about the score rests on the renderer.
+
+None of that is a defect so much as the arithmetic of a small proof: five facts fit, and it carries
+five. I put the section on the page with the exact payload and the four results, and I still record
+no closure. The row's gap is that we have no short form of our own; building one for a transcript
+does not give us one to ship.

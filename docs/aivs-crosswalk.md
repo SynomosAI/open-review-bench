@@ -16,7 +16,7 @@ The draft is `draft-stone-aivs-01`, published 4 September 2026, an individual su
 | `manifest.json` with `chain_hash`, `action_count`, `aivs_version` (§6.4) | `records/checkpoints.jsonl` - `rows`, `head`, `prefix_sha256`, `prev` | close | their manifest sits inside the bundle being verified and is itself only as good as the chain check; our checkpoint is the thing that catches a truncated ledger, which a valid remaining chain cannot |
 | Ed25519 signature over the chain hash, `session_sig.txt` (§5) | `ORB-REPORT-0001.json.sig` over the report bytes, key `trust/keys/report-signing-2026.pub.pem` | yes in kind | theirs is optional and self-asserted; ours refuses to run without a revocation table beside the key |
 | `verify.py`, stdlib only, inside the bundle (§6.7) | `offline_verifier/verify.py` | yes in kind | both run offline with no install; ours prints one line per fact and exits 0 only when every fact holds, theirs exits 0 on chain-plus-signature |
-| AIVS-Micro - six fields, about 200 bytes, for one URL (§7) | nothing | **no** | we have no short form; this is one of the two flows still unmapped |
+| AIVS-Micro - six fields, about 200 bytes, for one URL (§7) | nothing | **no** | we have no short form. The flow is built and verified below; the object still does not exist here |
 | `previous_bundle_hash` bundle chaining (§6.8) and `merkle_tree.json` (§6.9) | nothing | **no** | the other unmapped flow; our chain has no per-page tree |
 | Exit codes 0 and 1 (§8.3) | 0 and non-zero | close | theirs collapses "signature library missing" and "signature wrong" into pass and fail; ours has a third outcome and says which fact failed |
 
@@ -46,8 +46,43 @@ Walking the two side by side gives three findings, and only the first is in our 
 
 **Their signature is optional and their key is self-asserted.** §5.5 says a bundle may ship without a signature, and §9.2 says the public key is self-asserted with no PKI. We land on the opposite side of the same trade: our verifier will not report ok without a revocation table, and will not report ok if the key has been revoked before the signing time. Neither design is free - ours cannot verify anything from a sender who has not published a revocation table.
 
+## The Micro flow, walked
+
+The verification walk above reads their algorithm. This one runs: we built a Micro proof of the shape section 7.2 defines, signed the payload section 7.4 defines, and verified it, on 2026-12-07.
+
+Six fields, and the payload they hash:
+
+```
+url                  https://example.com
+dom_hash             sha256:d2d2dd52e79731014865840ccb47479977554bfe0ea92bbd145a5c26ab9fd188
+timestamp            2026-12-07T09:41:00.000000000Z
+scanner_version_hash sha256:<sha256 of offline_verifier/verify.py>
+scan_origin          local
+payload              url|dom_hash|timestamp|scanner_version_hash|scan_origin   (200 characters)
+signature            ed25519:<base64 over the payload>
+```
+
+The key was generated for this walk; its public half is 64 hex characters, and anyone holding it can check the signature without our code. Four runs:
+
+| What we did | Result |
+|---|---|
+| the proof as built | PASS |
+| one nibble of `dom_hash` changed, signature untouched | FAIL |
+| `signature` set to `unsigned` | SKIP |
+| a URL containing a `|` | the payload splits into 6 parts instead of 5 |
+
+Three things that only show up when you run it rather than read it.
+
+**A skip is not a failure, and no exit code separates them.** Section 7.5 gives three outcomes - PASS, FAIL, SKIP - and section 8.3 defines exit codes only for full bundles. So a Micro proof that ships `unsigned` returns SKIP, and any caller that treats "not FAIL" as accepted will report an unsigned proof as verified. Their own field description says the value is `unsigned` "if no identity key is available", which is the common case for a badge rendered on demand.
+
+**The pipe payload cannot be parsed back.** Section 7.4 joins five values with `|` and says all fields are used verbatim. A URL containing a literal pipe - rare, legal in a path - yields six parts. Verification from the JSON object is unaffected, because the verifier rebuilds the string from the fields; but anything that transports the string alone, which is what a DNS TXT record or an inline badge does, cannot split it back.
+
+**What the signature covers is the DOM, not the score.** Section 7.1 lists an embedded score badge as a use case. The six fields bind a URL, a DOM hash, a time, a scanner version and an origin. They do not bind the number the badge displays. A reader of the badge is trusting the renderer, not the signature, for the score itself.
+
+None of this is a defect in their design so much as the cost of a two-hundred-byte proof: it can carry five facts, and it carries exactly those five.
+
 ## What this walk did not do
 
 We did not build a bundle with their reference implementation, and we did not run their `verify.py` on their artefacts. We read the draft and traced its algorithm against our own verifier's code. If a reader wants a stronger comparison than reading, the way to get it is to run their verifier on a bundle they produced and publish the output - and that receipt has to come from someone other than us.
 
-No closure is recorded for the `aivs` row on this page. Two of its flows - Micro proofs and per-bundle chaining - are still only read, not walked, and the table says so.
+No closure is recorded for the `aivs` row on this page. One flow, per-bundle chaining, is still only read. The Micro flow is built and verified above, but a transcript is not a shipped object: the row's gap is that we have no short form of our own, and that has not changed.

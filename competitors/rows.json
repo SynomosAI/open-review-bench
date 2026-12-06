@@ -362,7 +362,7 @@
    "verified_by": "us",
    "reachable": true,
    "what_they_specify": "an audit/attestation vocabulary with issuer, subject and relying-party roles, and a registry of identifiers",
-   "what_we_lack": "a mapping of the two flows we have not walked: docs/aivs-crosswalk.md maps the verification flow term by term, but their Micro proof and per-bundle chaining are still only read",
+   "what_we_lack": "a mapping of the one flow we have not walked: docs/aivs-crosswalk.md maps the verification flow term by term and builds their Micro proof, but per-bundle chaining is still only read",
    "maps": {},
    "status": 200,
    "anchor": "attestation",

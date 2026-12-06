@@ -79,7 +79,7 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "d3306785073f90d447f0387b37e9b9c6d3daa2354b846f893ea727953dff0fac",
+      "sha256": "09f2d12414ecb3944c3617ac1478b9333f72d1cc288e6f5b43f7e390cf1179a8",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-06",

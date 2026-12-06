@@ -175,7 +175,7 @@
   ]
  },
  "urls": {
-  "count": 91,
+  "count": 92,
   "by_domain": {
    "github.com": 35,
    "github-com.translate.goog": 13,
@@ -193,6 +193,7 @@
    "blog.sigstore.dev": 1,
    "c2pa.org": 1,
    "codeload.github.com": 1,
+   "example.com": 1,
    "microsoft.github.io": 1,
    "par.nsf.gov": 1,
    "scorecard.dev": 1,
@@ -256,6 +257,10 @@
    ],
    "https://docs.sigstore.dev/policy-controller/overview/": [
     "COMPETITORS.md"
+   ],
+   "https://example.com": [
+    "docs/aivs-crosswalk.md",
+    "docs/aivs-crosswalk.zh-CN.md"
    ],
    "https://github-com.translate.goog/SynomosAI/open-review-bench/blob/main/COMPETITORS.zh-CN.md?_x_tr_sl=zh-CN&_x_tr_tl=en&_x_tr_hl=en": [
     "COMPETITORS.zh-CN.md"
