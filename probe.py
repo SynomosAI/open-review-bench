@@ -514,7 +514,11 @@ def selftest():
         len([c for c in gaps if c["field"] not in plain_fields]) ==
         len([c for c in gaps if not vocab.get(c["field"]) and c["field"] not in concept_keys]))
 
-    print(json.dumps({"ok": all(checks.values()), "checks": checks}, ensure_ascii=False, indent=2))
+    # Compact on purpose: the acceptance station keeps only the last 1200 characters of stdout, and a
+    # pretty-printed object passed that line as checks were added (2026-12-07), which broke the station
+    # in CI while the matcher was fine. The size of this note is not worth a JSONDecodeError.
+    print(json.dumps({"ok": all(checks.values()), "checks": checks}, ensure_ascii=False,
+                     separators=(",", ":")))
     return 0 if all(checks.values()) else 1
 
 def concept_rate():

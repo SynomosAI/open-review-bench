@@ -1567,3 +1567,9 @@ longer true - a guard that outlives its fact becomes a lie with a green tick.
 
 What this does not change: 23 of 23 phrases we chose is not 23 of 23 ways people speak. The table is wider than
 yesterday and still finite, and every phrase in it was written by us.
+
+One defect found in CI and fixed here: the acceptance station reads the last 1200 characters of a command's
+stdout and `json.loads` them. Adding five checks pushed the pretty-printed self-test past that line, so the
+station parsed half a document and reported `JSONDecodeError` while the matcher was correct. Two changes: the
+self-test prints compact JSON (1095 characters), and the cap is 4000 with a note that a station reading the tail
+of a document is a station that breaks when the document grows.
