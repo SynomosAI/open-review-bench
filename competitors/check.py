@@ -519,6 +519,17 @@ def crosswalk_problems(doc, files=None, here=None):
 ACTION_LOG = "records/actions_one_run.jsonl"
 
 
+def _action_bytes(path):
+    """Digests in the action log are taken with CRLF folded to LF.
+
+    A checkout on Windows and a checkout in CI hold different bytes for the same text file, and a
+    digest that disagrees with itself across two checkouts of one commit is not evidence. The fold is
+    declared on the page, and it costs exactly one thing: a change that only flips line endings is
+    invisible to this log."""
+    with open(path, "rb") as f:
+        return f.read().replace(b"\r\n", b"\n")
+
+
 def action_log_problems(here=None):
     out = []
     here = os.path.dirname(HERE) if here is None else here
@@ -557,7 +568,7 @@ def action_log_problems(here=None):
                 if not os.path.exists(full):
                     out.append("%s %s %s, which is not in the repository"
                                % (who, side, item.get("path")))
-                elif "sha256:" + hashlib.sha256(open(full, "rb").read()).hexdigest() != item.get("sha256"):
+                elif "sha256:" + hashlib.sha256(_action_bytes(full)).hexdigest() != item.get("sha256"):
                     out.append("%s says it %s %s with a digest the file no longer has"
                                % (who, "read" if side == "reads" else "wrote", item.get("path")))
     # a repeated command is a determinism claim, so the two runs have to have written the same bytes
@@ -4461,6 +4472,12 @@ def selftest():
         f.write(json.dumps(_al[0]) + chr(10) + json.dumps(_pr) + chr(10))
     c["an_action_row_that_forgets_the_row_before_it_is_caught"] = any(
         "does not name the digest of the row before it" in p for p in action_log_problems(_t))
+    _crlf = os.path.join(_t, "lf.txt")
+    with open(_crlf, "wb") as f:
+        f.write(b"a\r\nb\r\n")
+    c["the_action_log_reads_a_file_the_same_way_on_both_checkouts"] = (
+        hashlib.sha256(_action_bytes(_crlf)).hexdigest()
+        == hashlib.sha256(b"a\nb\n").hexdigest())
     c["findings_are_read_from_the_module"] = "scope_widens" in findings()
     ok = all(c.values())
     print(json.dumps({"ok": ok, "checks": c}, ensure_ascii=False, indent=2))

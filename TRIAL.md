@@ -1729,7 +1729,9 @@ STATE_VERSION_MISSING, the same verdict the record has carried since December.
 
 The part I like is that the definition is now checked, not written. `competitors/check.py` recomputes
 every digest from the row's own fields, re-hashes every file either side names, follows the `prev`
-links, and compares the stdout of the two runs byte for byte. It caught me twice while I built it: once
+links, and compares the stdout of the two runs byte for byte. It caught me three times: twice while I built it, and once in CI, where the digests of the same text
+files came out different because a Windows checkout keeps CRLF and the runner keeps LF. The fold is
+now declared on the page, and so is what it costs. The two times it caught me: once
 when the page and the row drifted apart on the chain's last digest, once when I edited `rows.json`
 after the log was written and row 3's read digest went stale. A definition that cannot drift is worth
 more than a better sentence.

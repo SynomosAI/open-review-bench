@@ -14,7 +14,9 @@ An action is **one command, its exit code, the digests of the files it read and 
 | 2 | the same command again | 1 | the fixture | stdout, stderr | stdout byte-identical to row 1 |
 | 3 | `python competitors/check.py --check` | 0 | `competitors/rows.json` | - | the table agrees with its own rows |
 
-The log ends at `sha256:00c3bae56ec06fdfd…`. Nothing in it is asserted: `competitors/check.py --check` recomputes every digest from the row's own fields, re-hashes every file named on either side, checks the `prev` links, and compares the stdout of rows 1 and 2 byte for byte. Edit a file this log names, and the check fails; delete the log, and it fails.
+The log ends at `sha256:81580b88daf43cf9939…`. Nothing in it is asserted: `competitors/check.py --check` recomputes every digest from the row's own fields, re-hashes every file named on either side, checks the `prev` links, and compares the stdout of rows 1 and 2 byte for byte. Edit a file this log names, and the check fails; delete the log, and it fails.
+
+One convention, because CI taught it to us: digests are taken with CRLF folded to LF. A Windows checkout and a CI checkout hold different bytes for the same text file, and a digest that disagrees with itself across two checkouts of one commit is not evidence. The cost is written down rather than hidden - a change that only flips line endings is invisible to this log.
 
 That last property is the point. A definition of "action" that lives in prose can drift from the tree, and ours would have. This one is read back out of the tree every time the table is checked.
 

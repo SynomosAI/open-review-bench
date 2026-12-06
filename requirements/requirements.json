@@ -496,7 +496,7 @@
       "task": "the four-layer table",
       "outcome": "O5",
       "deliverable": "competitors/check.py",
-      "sha256": "6d9f1e8734509f93e2b5bdd641fc177366415c9bd02931f73fbfd3147dad97c9",
+      "sha256": "50a052162c013eec80ff166de9e61128564438737a775ab9bbe6d204e99b62be",
       "command": "python competitors/check.py --selftest",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-05",
