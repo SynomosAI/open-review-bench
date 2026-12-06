@@ -2056,8 +2056,8 @@ def edge_note(doc):
             "tests, %s are opened by the page after something other than a stop, and %s are cut by the page "
             "at a block boundary, where the capital at the head belongs to a heading. A reader "
             "can now predict the text from the mark in both directions: every row marked sentence is "
-            "one paragraph that passes the test, and every row marked run is either not that or was cut "
-            "by the page where a heading stands."
+            "one paragraph that passes the test, and every row marked run fails that test, was opened by "
+            "the page after something other than a stop, or was cut where a heading stands."
             % (len(sent), n, len(run), ", ".join(fails) or "none", ", ".join(opened) or "none",
                ", ".join(cut) or "none"))
     return out
@@ -2086,7 +2086,7 @@ def edge_note_zh(doc):
             "%s 没通过这三项里的至少一项，%s 是页面在句号之外的地方起的头，"
             "%s 是被页面在两个块之间切开的，开头那个大写属于标题、不属于这句话。"
             "现在读者可以用这个标记反过来预测文字：标为“一句”的每一行都是能通过测试的单段；"
-            "标为“一段”的行，要么不是这样的单段，要么是被页面在标题所在的块边界上切开的。"
+            "标为“一段”的行，要么不是这样的单段，要么是页面在句号之外起的头，要么是被页面在标题那里切开的。"
             % (len(sent), n, len(run), "、".join(fails) or "无", "、".join(opened) or "无",
                "、".join(cut) or "无"))
     return out
