@@ -8,4 +8,4 @@
 # Optional, only for the external time anchor: the OpenTimestamps client
 # (`pip install opentimestamps-client`, binary `ots`). Verifying an existing
 # `.ots` file needs no network.
-cryptography>=42.0
+cryptography==51.0.1

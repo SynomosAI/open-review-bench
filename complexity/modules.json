@@ -357,12 +357,18 @@
    "id": "governance",
    "path": "governance",
    "kind": "package",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
+   "requirements": [
+    "R42"
+   ],
+   "outcomes": [
+    "O3"
+   ],
+   "purpose": "every change to a judging rule is a row: the version climbs, the digest of the rule file as it stood after the change is recorded, the reason is at least eight words, and the row names the reports and the cases it moved; the checker, the register and the report must agree on one semantics id, and a digest that no longer matches the file is refused rather than tolerated",
+   "why_here": "a rule could change quietly: the checker decides what a record means, and a one-line edit to it would put a report signed last month against a bar nobody wrote down, with nothing on disk to notice",
+   "contracts": [
+    "python governance/rule_changes.py --check"
+   ],
+   "covered": true
   },
   {
    "id": "human_sign.py",
@@ -822,6 +828,23 @@
    "why_here": "ten briefs arrived in one day, each restating and adding; 'is it done' had as many answers as there were documents and the convenient answer was the one used",
    "contracts": [
     "python spec/master_spec.py --check"
+   ],
+   "covered": true
+  },
+  {
+   "id": "supply",
+   "path": "supply",
+   "kind": "package",
+   "requirements": [
+    "R43"
+   ],
+   "outcomes": [
+    "O3"
+   ],
+   "purpose": "every outside thing this repository runs on has one row in supply/dependencies.json: an action or a git install names a 40-hex commit, a Python dependency names an exact version that requirements.txt also carries, a downloaded artifact records sha256 and the workflow verifies it where it downloads; anything not pinned is listed as known-unpinned with a reason and a condition under which that stops being true; a dependency a workflow uses with no row, or a row no workflow uses, is refused",
+   "why_here": "the repository ran on things nobody named: a requirement with a floor instead of a version, an action pinned to a tag its owner can move, and one package installed straight off a branch -- so a change upstream would alter what every green run was green about",
+   "contracts": [
+    "python supply/supply.py --check"
    ],
    "covered": true
   },

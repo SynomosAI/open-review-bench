@@ -25,6 +25,7 @@ refuses it.
 | CAP-11 | every package and root script in this repository is named by a requirement that says what problem it solves and gives a command to run, and a part no requirement covers is listed as owed with a review date rather than left out of the page | E2 | station: a part may not grow without saying what it costs | `-` |
 | CAP-12 | for any tracked file a reader can find its class, its licence and the person git records as its first author, and the assets that carry the project's identity fail a check when they move without a signature | E2 | station: an asset may not move without a signature | `-` |
 | CAP-13 | for the rule this project judges by, a reader can see every change, when it happened, the digest of the rule file after the change, why it was made, and which published report it moved - and a rule file that changed without a row is refused | E2 | station: a rule may not change without a version and a reason | `-` |
+| CAP-14 | for every outside thing this repository runs on, a reader can see the exact ref that fixes it, why it is there, and which workflow step uses it -- and a tag, a floor, or an unnamed download is refused rather than tolerated | E2 | station: a dependency that is not named is a dependency nobody checked | `-` |
 
 Levels are the ladder in `docs/evidence-levels.md`: E0 an assertion, E1 checkable material,
 E2 a result anyone can reproduce here, E3 an independent review, E4 several. A level cannot be

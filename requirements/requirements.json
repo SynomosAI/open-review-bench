@@ -738,7 +738,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "219d4dc8612d3ebbe58172890ea464fffad6cd6c1be71ec5b9a034f8777964e4",
+      "sha256": "2f9d01d52453912bf03094df654f137f49dee8ebb2e7a2547b988bb7e475b5b0",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-06",
@@ -864,6 +864,10 @@
         {
           "on": "2026-12-06",
           "why": "a station was added to the acceptance run, which is what this requirement points at"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "a station was added to the acceptance run, which is the thing this requirement points at"
         }
       ]
     },
@@ -1335,6 +1339,29 @@
         {
           "on": "2026-12-06",
           "why": "a rule that can change without a row is a measure that can be moved toward the result"
+        }
+      ]
+    },
+    {
+      "id": "R43",
+      "outcome": "O3",
+      "task": "the repository ran on things nobody named: a requirement with a floor instead of a version, an action pinned to a tag its owner can move, and one package installed straight off a branch -- so a change upstream would alter what every green run was green about",
+      "requirement": "every outside thing this repository runs on has one row in supply/dependencies.json: an action or a git install names a 40-hex commit, a Python dependency names an exact version that requirements.txt also carries, a downloaded artifact records sha256 and the workflow verifies it where it downloads; anything not pinned is listed as known-unpinned with a reason and a condition under which that stops being true; a dependency a workflow uses with no row, or a row no workflow uses, is refused",
+      "deliverable": "supply/supply.py",
+      "command": "python supply/supply.py --check",
+      "review_scope": "7 inventory self-checks (tag ref, Python floor, dependency with no row, row no workflow uses, short reason, artifact digest never checked, known-unpinned without a closing condition); 1 station probe on a copy whose action ref was set to a tag, refused on disk; a scan of requirements.txt that refuses any line without ==",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator",
+      "reviewed_on": "2026-12-06",
+      "sha256": "39be4116940a5e95047e5c519b693ac1c952402b94ce69746d72d40855cb95bf",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "naming what it runs on is the difference between a reproducible run and a run that happened once"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the inventory names what the bench runs on, which is what this requirement is about"
         }
       ]
     }

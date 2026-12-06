@@ -1,0 +1,53 @@
+{
+ "note": "Every outside thing this repository runs on, with the ref that fixes it and the reason it is there. A ref that is a tag or a branch is not a pin: the owner can move it, and then every green run here is green about bytes nobody chose. supply/supply.py refuses the four shapes that let that happen silently.",
+ "items": [
+  {
+   "name": "actions/checkout",
+   "kind": "action",
+   "used_in": ".github/workflows/record-issue.yml",
+   "ref": "11d5960a326750d5838078e36cf38b85af677262",
+   "ref_kind": "commit",
+   "released_as": "v4.4.0",
+   "why": "the only action any workflow uses; everything else is fetched with git and a token, so that a compromised action cannot read the repository the checks are about",
+   "governs": "the single step that puts this repository on the runner before an issue is answered"
+  },
+  {
+   "name": "cryptography",
+   "kind": "python",
+   "used_in": "requirements.txt",
+   "ref": "51.0.1",
+   "ref_kind": "version",
+   "why": "Ed25519 signing and verification, the only thing the standard library does not cover in this tree",
+   "governs": "reports/sign.py, offline_verifier/verify.py, uc30/tools/sth_sign.py and the station that checks a report can be verified without us"
+  },
+  {
+   "name": "AITB-Bench/aitb-bench",
+   "kind": "git",
+   "used_in": ".github/workflows/integrated-run.yml",
+   "ref": "5802703309d8b03d864fa2a66c1e58c866c1dca3",
+   "ref_kind": "commit",
+   "why": "the instrument layer of the integrated run; pinned to a commit because a branch install is a different program every morning",
+   "governs": "layer 1 of .github/workflows/integrated-run.yml, which asserts that the instrument's own selftest is red by design"
+  }
+ ],
+ "known_unpinned": [
+  {
+   "what": "the uibc conformance zip",
+   "url": "https://github.com/zhaoxinghua09-cell/uibc-core/raw/main/conformance/uibc-conformance-0.5.8.zip",
+   "why": "the filename carries a version but the download is not checked against a digest, so a replaced file at the same path would be run as if it were the corpus",
+   "closes_when": "the zip's sha256 is recorded here and integrated-run.yml verifies it with sha256sum before unzipping"
+  },
+  {
+   "what": "three shallow clones in integrated-run.yml",
+   "url": "https://github.com/zhaoxinghua09-cell/silent-failure-catalog",
+   "why": "the clones follow main so that the run describes the repository as it stands today rather than a pinned past, and only the silent-failure catalog is checked afterwards, by its own manifest",
+   "closes_when": "either the clones pin a commit and the run says which, or the page that quotes their result stops calling it a reproduction"
+  },
+  {
+   "what": "the clone of this repository inside its own integrated run",
+   "url": "https://github.com/SynomosAI/open-review-bench",
+   "why": "the run is meant to test what main is at the moment it runs rather than a fixed past, and it says which commit it got before any layer reports anything",
+   "closes_when": "the run pins the commit it tests and prints it, or a reader can no longer tell which bytes the layers describe"
+  }
+ ]
+}

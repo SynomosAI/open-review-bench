@@ -24,7 +24,7 @@ jobs:
       - name: Layer 1 instrument (AITB-Bench)
         run: |
           python3 -m venv .venv
-          .venv/bin/pip install -q git+https://github.com/AITB-Bench/aitb-bench
+          .venv/bin/pip install -q git+https://github.com/AITB-Bench/aitb-bench@5802703309d8b03d864fa2a66c1e58c866c1dca3
           export PATH="$PWD/.venv/bin:$PATH"
           aitb demo
           set +e

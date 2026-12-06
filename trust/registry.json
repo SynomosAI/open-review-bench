@@ -31,7 +31,7 @@
    "artifact": "acceptance.py",
    "command": "python acceptance.py",
    "numbers": {
-    "stations": 43
+    "stations": 44
    }
   },
   {
@@ -135,6 +135,18 @@
     "entries": 1,
     "self_checks": 7
    }
+  },
+  {
+   "id": "CAP-14",
+   "statement": "for every outside thing this repository runs on, a reader can see the exact ref that fixes it, why it is there, and which workflow step uses it -- and a tag, a floor, or an unnamed download is refused rather than tolerated",
+   "level": "E2",
+   "station": "a dependency that is not named is a dependency nobody checked",
+   "artifact": "supply/supply.py",
+   "numbers": {
+    "dependencies": 3,
+    "known_unpinned": 3,
+    "self_checks": 7
+   }
   }
  ],
  "limits": [
@@ -202,6 +214,12 @@
    "id": "LIM-11",
    "owner": "self",
    "statement": "The rule register starts at 1.1.0: earlier versions of the checker were not kept, so their digests cannot be checked and the history before this row rests on our word.",
+   "closes_gap": null
+  },
+  {
+   "id": "LIM-12",
+   "owner": "self",
+   "statement": "The Python dependency is pinned to a version, not to a digest: pip's hash mode requires every wheel for every platform to be listed, and this machine can only verify the two platforms it runs on.",
    "closes_gap": null
   }
  ],

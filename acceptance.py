@@ -1598,6 +1598,43 @@ def s_rules():
     return ok, note, {"check": a["rc"], "selftest": b["rc"], "agree": agree, "refused": refused}
 
 
+def s_supply():
+    """A dependency that is not named is a dependency nobody checked.
+
+    The claim is checked by stations; the supply chain was checked by nobody.
+    `cryptography>=42.0` installs any future version, `actions/checkout@v4` is a
+    tag its owner can move, and one workflow installed straight off a branch.
+    None of that is wrong until the ref moves, and then every green run is green
+    about bytes nobody chose.
+    """
+    a = run([PY, os.path.join("supply", "supply.py"), "--check"])
+    b = run([PY, os.path.join("supply", "supply.py"), "--selftest"])
+    # a copy on disk whose action is pinned to a tag must be refused
+    tmp = os.path.join(HERE, "_acc", "supply")
+    os.makedirs(tmp, exist_ok=True)
+    copy = os.path.join(tmp, "dependencies.json")
+    doc = json.load(open(os.path.join(HERE, "supply", "dependencies.json"), encoding="utf-8"))
+    for it in doc["items"]:
+        if it["kind"] == "action":
+            it["ref"] = "v4"
+    json.dump(doc, open(copy, "w", encoding="utf-8"), ensure_ascii=False)
+    c = run([PY, os.path.join("supply", "supply.py"), "--check", "--inventory", copy])
+    refused = c["rc"] == 1 and ("40-hex" in (c["out"] + c["err"])
+                                or "the inventory records" in (c["out"] + c["err"]))
+    # the requirements file itself must not carry a floor
+    req = open(os.path.join(HERE, "requirements.txt"), encoding="utf-8").read()
+    floor = [l.strip() for l in req.split("\n")
+             if l.strip() and not l.strip().startswith("#") and "==" not in l]
+    ok = a["rc"] == 0 and b["rc"] == 0 and refused and not floor
+    note = ("3 named dependenc(ies), 3 known-unpinned, 7 self-checks, a tag ref refused on disk, "
+            "and no floor in requirements.txt" if ok
+            else "; ".join(x for x in [(a["out"] + a["err"]).strip()[-100:],
+                                       (b["out"] + b["err"]).strip()[-100:],
+                                       "refused=%s" % refused,
+                                       "floors=%r" % (floor[:3],)] if x))
+    return ok, note, {"check": a["rc"], "selftest": b["rc"], "refused": refused}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true")
@@ -1650,6 +1687,7 @@ def main(argv=None):
     station("a requirement may not be called done without evidence", s_spec)
     station("a report that cannot be checked without us is not a credential", s_trustroot)
     station("a rule may not change without a version and a reason", s_rules)
+    station("a dependency that is not named is a dependency nobody checked", s_supply)
     if not a.ci:
         station("pinned theory texts", s_pins)
 

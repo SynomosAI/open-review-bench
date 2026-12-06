@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 155,
+  "count": 157,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -115,6 +115,8 @@
    "docs/stranger-dry-run.zh-CN.md",
    "docs/stranger-end-to-end.md",
    "docs/stranger-end-to-end.zh-CN.md",
+   "docs/supply-chain.md",
+   "docs/supply-chain.zh-CN.md",
    "docs/theory-advantage.md",
    "docs/theory-advantage.zh-CN.md",
    "docs/trust-root.md",
@@ -161,9 +163,9 @@
   ]
  },
  "urls": {
-  "count": 90,
+  "count": 91,
   "by_domain": {
-   "github.com": 34,
+   "github.com": 35,
    "github-com.translate.goog": 13,
    "www.legislation.gov.uk": 5,
    "raw.githubusercontent.com": 4,
@@ -281,6 +283,10 @@
    ],
    "https://github-com.translate.goog/SynomosAI/open-review-bench/blob/main/outreach/FG-TIDA-input-draft.md?_x_tr_sl=en&_x_tr_tl=zh-CN": [
     "outreach/FG-TIDA-input-draft.zh-CN.md"
+   ],
+   "https://github.com/AITB-Bench/aitb-bench": [
+    "docs/supply-chain.md",
+    "docs/supply-chain.zh-CN.md"
    ],
    "https://github.com/Allowly-AI/allowly-receipt-format": [
     "COMPETITORS.md"

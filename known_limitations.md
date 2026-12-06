@@ -18,6 +18,7 @@ history of that decision belongs in the commit, not in this table.
 | LIM-09 | The checkpoint chain has one link, and a chain of one proves nothing about continuity. | self |
 | LIM-10 | No public benchmark dataset exists, so nothing here can be compared across organisations yet. | self |
 | LIM-11 | The rule register starts at 1.1.0: earlier versions of the checker were not kept, so their digests cannot be checked and the history before this row rests on our word. | self |
+| LIM-12 | The Python dependency is pinned to a version, not to a digest: pip's hash mode requires every wheel for every platform to be listed, and this machine can only verify the two platforms it runs on. | self |
 
 Two of these are the reason every capability above is capped at E2: no repository-level
 reproduction exists, and no second person has reviewed anything. Those are not project
