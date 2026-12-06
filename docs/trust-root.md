@@ -16,6 +16,11 @@ not, do not.
 Editing one byte after signing breaks it, and so does changing `summary` from `GAP` to `PASS` -- both
 are in the signing code's self-test, because both are the obvious thing to try.
 
+So is a signature that is cryptographically valid but made with somebody else's key: the self-test
+generates a second key, signs this report's exact bytes with it, and requires the verifier to refuse.
+It refuses because the record names a key that is not the published one -- the case a naive verifier
+passes, since every byte it checks is in order.
+
 ## What it still cannot do
 
 The key is the maintainer's. A signature says this key signed these bytes; it does not say the

@@ -92,8 +92,20 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 40 | 2026-12-06T18:31:50+0800 | republished | `sha256:fd2935b9a4a9` | the forty-first station checks that a requirement is never called done without evidence |
 | 41 | 2026-12-06T18:34:56+0800 | republished | `sha256:a43e7cb2bb9f` | the report is rebuilt from the run that the audit is about to describe |
 | 42 | 2026-12-06T18:37:02+0800 | republished | `sha256:89b3f53b6e86` | the report now describes a run of the battery with no failing station |
+| 43 | 2026-12-06T18:48:07+0800 | republished | `sha256:9740b59cbf67` | the report is now signed and independently verifiable from three files |
+| 44 | 2026-12-06T18:51:33+0800 | republished | `sha256:1fc89aeb397d` | the report's station results moved after the trust root landed |
+| 45 | 2026-12-06T18:54:25+0800 | republished | `sha256:def848ceee6e` | the report now matches the run that includes the trust-root station |
+| 46 | 2026-12-06T18:56:45+0800 | republished | `sha256:9942d2423ab6` | regenerated so the report states exactly what the latest run says |
+| 47 | 2026-12-06T18:59:06+0800 | republished | `sha256:87c7ca103c7c` | the report is regenerated from the run of record after the trust root settled |
+| 48 | 2026-12-06T19:00:25+0800 | republished | `sha256:77c87924e908` | the report is regenerated from the run of record so no station result is stale |
+| 49 | 2026-12-06T19:01:32+0800 | republished | `sha256:7f53d3a359bc` | the report is regenerated from the run of record so no station result is stale |
+| 50 | 2026-12-06T19:02:44+0800 | republished | `sha256:bdb53f5caa7e` | the report is regenerated from the run of record so no station result is stale |
+| 51 | 2026-12-06T19:05:37+0800 | republished | `sha256:cc9a8b3a0aac` | the report is regenerated from the run of record so no station result is stale |
+| 52 | 2026-12-06T19:06:42+0800 | republished | `sha256:8ff80ba7649a` | the report is regenerated from the run of record so no station result is stale |
+| 53 | 2026-12-06T19:09:13+0800 | republished | `sha256:fed1144df611` | the report is regenerated from the run of record so no station result is stale |
+| 54 | 2026-12-06T19:10:18+0800 | republished | `sha256:cb83f9d2b6b6` | the report is regenerated from the run of record so no station result is stale |
 
-42 events, 42 of them publications. A publication without a reason is refused by
+54 events, 54 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections

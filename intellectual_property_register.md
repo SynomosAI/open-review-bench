@@ -44,9 +44,9 @@ These are the files whose change is a decision rather than an edit. Each carries
 | asset | sha256 |
 |---|---|
 | LICENSE | `f8d6b50453ec0cf5` |
-| acceptance.py | `65d3b431cb9d0a8c` |
-| requirements/requirements.json | `cfc6930ed101e23f` |
-| trust/registry.json | `b7fc21037103854e` |
+| acceptance.py | `94d3739709b68d80` |
+| requirements/requirements.json | `b399ca6ce718949a` |
+| trust/registry.json | `28c36cf15be34db2` |
 | uncertainty/state_machine.json | `de789a7ec4bcbb26` |
 | ip/classify.json | `87bc4cd050beb6af` |
 | trademark_usage_policy.md | `a461d2be7e5dad20` |

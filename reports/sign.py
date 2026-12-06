@@ -189,7 +189,23 @@ def selftest():
         e = os.path.join(tmp, "e.json")
         shutil.copyfile(rep, e)
         open(e + ".sig", "w", encoding="utf-8").write(json.dumps(rec2))
-        checks["a signature from another key is refused"] = not all(ok for _, ok, _ in verify(e, quiet=True))
+        checks["a forged signature is refused"] = not all(ok for _, ok, _ in verify(e, quiet=True))
+
+        # A different key, not a corrupted signature: the verifier must notice the name changed
+        # even though the bytes it holds are a perfectly valid Ed25519 signature over this report.
+        from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+        from cryptography.hazmat.primitives import serialization as _s
+        other = Ed25519PrivateKey.generate()
+        other_der = other.public_key().public_bytes(_s.Encoding.Raw, _s.PublicFormat.Raw)
+        f = os.path.join(tmp, "f.json")
+        shutil.copyfile(rep, f)
+        rec3 = copy.deepcopy(rec)
+        rec3["key_id"] = "ed25519:" + other_der.hex()[:16]
+        rec3["signature"] = base64.b64encode(other.sign(raw)).decode("ascii")
+        open(f + ".sig", "w", encoding="utf-8").write(json.dumps(rec3))
+        got3 = verify(f, quiet=True)
+        named = [ok for fact, ok, _ in got3 if "names the published key" in fact]
+        checks["a valid signature from another key is refused"] = bool(named) and not named[0]
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

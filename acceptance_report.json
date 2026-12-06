@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T18:45:41+0800",
+ "at": "2026-12-06T19:11:19+0800",
  "stations": [
   {
    "station": "environment",
@@ -191,9 +191,9 @@
   {
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "42 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "54 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 42,
+    "events": 54,
     "problems": 0
    }
   },
@@ -287,12 +287,12 @@
   },
   {
    "station": "the bench finds its own contradictions",
-   "ok": false,
-   "detail": "10 checks, 3 gaps; 10 check(s), 3 gap(s); 5 problem; self-test 7/7 -- BROKEN coverage is honest: report says PASS, now FAIL; BROKEN pages agree with scripts: report says PASS, now FAIL; BROKEN the gap registry no longer matches the checks",
+   "ok": true,
+   "detail": "10 checks, 1 gaps; 10 check(s), 1 gap(s); 0 problem; self-test 7/7",
    "extra": {
     "checks": 10,
-    "gaps": 3,
-    "problems": 5
+    "gaps": 1,
+    "problems": 0
    }
   },
   {
@@ -316,25 +316,25 @@
   {
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "42 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "54 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 42,
+    "events": 54,
     "problems": 0
    }
   },
   {
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit e3c7586, 41 stations; 0 problems, 32/40 stations agree",
+   "detail": "6 audit files, commit c267127, 42 stations; 0 problems, 32/41 stations agree",
    "extra": {
     "files": 6,
-    "stations": 41
+    "stations": 42
    }
   },
   {
    "station": "two machines agree, or someone says why",
-   "ok": false,
-   "detail": "2 run(s), 0 problem(s); self-test 8/8; independent runner rc=1  ] | }, 2 runs, 36 stations, 36 agree, 0 differ",
+   "ok": true,
+   "detail": "2 run(s), 0 problem(s); self-test 8/8, 2 runs, 36 stations, 36 agree, 0 differ",
    "extra": {}
   },
   {
@@ -345,20 +345,20 @@
   },
   {
    "station": "the capability list is not larger than the evidence",
-   "ok": false,
-   "detail": "12 capabilities, 10 limitations, 1 issues, ceiling E2; 1 problem; self-test 10/12, ceiling E2 from 0 reproduction(s)",
+   "ok": true,
+   "detail": "12 capabilities, 10 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s)",
    "extra": {}
   },
   {
    "station": "a part may not grow without saying what it costs",
-   "ok": false,
-   "detail": "64 modules, 2 core, 37 uncovered, 40 debt; 1 problem; self-test 8/9; BROKEN offline_verifier is on disk and in no register entry",
+   "ok": true,
+   "detail": "65 modules, 2 core, 37 uncovered, 40 debt; 0 problem; self-test 9/9",
    "extra": {}
   },
   {
    "station": "an asset may not move without a signature",
-   "ok": false,
-   "detail": "476 files, 4 class(es), 7 core asset(s); 1 problem; self-test 10/11; BROKEN core asset acceptance.py changed since it was frozen; re-sign or restore it",
+   "ok": true,
+   "detail": "482 files, 4 class(es), 7 core asset(s); 0 problem; self-test 11/11",
    "extra": {}
   },
   {
@@ -370,7 +370,7 @@
   {
    "station": "a report that cannot be checked without us is not a credential",
    "ok": true,
-   "detail": "VERIFIED; signer self-test 6/6; one edited byte refused",
+   "detail": "VERIFIED; signer self-test 7/7; one edited byte refused",
    "extra": {}
   },
   {
@@ -380,8 +380,8 @@
    "extra": {}
   }
  ],
- "passed": 36,
+ "passed": 41,
  "skipped": 1,
- "failed": 5,
+ "failed": 0,
  "total": 42
 }
