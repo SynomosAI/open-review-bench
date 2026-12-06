@@ -9,7 +9,7 @@
 | AIVS（§2） | 本仓最接近的对象 | 是否同一件事 | 差在哪 |
 |---|---|---|---|
 | Session：一个 agent 实例的一段动作序列，以 `session_id` 为键 | `records/all.jsonl` 里的 `subject` 字符串，把关于同一对象的条目归在一起 | 否 | 我们是人写的标签；它是格式定义、验证方能当键用的标识 |
-| Audit Row：一次动作，含输入、输出、时间、费用、哈希链字段（§4，11 个字段） | `records/all.jsonl` 的一行，12 个字段（含 `digest`、`prev`、`proves`、`does_not_prove`） | 接近，不等 | 他们有每动作的美分费用和 `error`；我们有“这条证明了什么、没证明什么”两张清单，干的是另一件事 |
+| Audit Row：一次动作，含输入、输出、时间、费用、哈希链字段（§4，11 个字段） | `records/all.jsonl` 的一行（12 字段），以及动作日志 `records/actions_one_run.jsonl`（定义见 `docs/what-an-action-is.md`） | 接近，不等 | 他们有每动作的美分费用和 `error`；我们有“证明了什么、没证明什么”两张清单。动作日志是更接近的对象，但它是一条命令，不是一次操作 |
 | `row_hash`：对七个具名字段取 SHA-256（§3.1） | `digest`：对整个条目的规范 JSON 取 `sha256:` | **否，而且差异正是要点** | 见下面的走查：他们的七个字段不含 `inputs_json`、`outputs_json`、`error` |
 | `prev_hash` | `prev` | 是 | 都是上一行的哈希，首行为空 |
 | Chain Hash：把所有行哈希拼起来再取一次 SHA-256（§3.4） | `records/ledger-lock.json` 的 `head`，即最后一条的 `digest` | 否 | 他们是把每行哈希合成一个新值；我们用的是最后一条的摘要，强度只等于它背后的那条链 |

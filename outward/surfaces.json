@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 169,
+  "count": 171,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -134,6 +134,8 @@
    "docs/uc30.md",
    "docs/uncertainty.md",
    "docs/uncertainty.zh-CN.md",
+   "docs/what-an-action-is.md",
+   "docs/what-an-action-is.zh-CN.md",
    "docs/witness-route.md",
    "docs/zh-coverage.md",
    "docs/zh-drift.md",
@@ -538,7 +540,7 @@
   }
  },
  "commands": {
-  "count": 122,
+  "count": 123,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -571,6 +573,10 @@
    ],
    "audit.py --check": [
     "audit/reproducibility-report.md"
+   ],
+   "competitors/check.py --check": [
+    "docs/what-an-action-is.md",
+    "docs/what-an-action-is.zh-CN.md"
    ],
    "complexity/complexity.py --check": [
     "STATUS.md",
@@ -1005,7 +1011,9 @@
     "outreach/FG-TIDA-input-draft.zh-CN.md"
    ],
    "uc30/check_uc30.py": [
-    "docs/uc30.md"
+    "docs/uc30.md",
+    "docs/what-an-action-is.md",
+    "docs/what-an-action-is.zh-CN.md"
    ],
    "uc30/check_uc30.py --fields": [
     "docs/uc30.md"

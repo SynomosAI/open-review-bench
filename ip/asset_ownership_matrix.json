@@ -1,11 +1,11 @@
 {
  "note": "One row per tracked file: what class it is in, what licence it carries, who first committed it, and for generated files the command that wrote it. Rendered by `python ip/ip.py --render`; --check refuses a stale copy.",
- "files": 521,
+ "files": 528,
  "by_kind": {
   "generated": 38,
   "licence": 1,
   "manifest": 1,
-  "original": 481
+  "original": 488
  },
  "rows": [
   {
@@ -1277,6 +1277,20 @@
    "author_email": "zhaoxinghua09@gmail.com"
   },
   {
+   "path": "docs/what-an-action-is.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "uncommitted",
+   "author_email": ""
+  },
+  {
+   "path": "docs/what-an-action-is.zh-CN.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "uncommitted",
+   "author_email": ""
+  },
+  {
    "path": "docs/witness-route.md",
    "kind": "original",
    "licence": "MIT",
@@ -2195,6 +2209,41 @@
    "licence": "MIT",
    "author": "Xinghua Zhao",
    "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "records/actions/run1.stderr",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "uncommitted",
+   "author_email": ""
+  },
+  {
+   "path": "records/actions/run1.stdout",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "uncommitted",
+   "author_email": ""
+  },
+  {
+   "path": "records/actions/run2.stderr",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "uncommitted",
+   "author_email": ""
+  },
+  {
+   "path": "records/actions/run2.stdout",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "uncommitted",
+   "author_email": ""
+  },
+  {
+   "path": "records/actions_one_run.jsonl",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "uncommitted",
+   "author_email": ""
   },
   {
    "path": "records/all.jsonl",

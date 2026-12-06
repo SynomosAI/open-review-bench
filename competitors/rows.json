@@ -362,7 +362,7 @@
    "verified_by": "us",
    "reachable": true,
    "what_they_specify": "an audit/attestation vocabulary with issuer, subject and relying-party roles, and a registry of identifiers",
-   "what_we_lack": "a mapping at the unit their log counts in: docs/aivs-crosswalk.md maps their terms and all four of their flows, but their unit is one action inside a session and ours is one instrument run, and nothing in the table says what our action is",
+   "what_we_lack": "a mapping at operation level: docs/what-an-action-is.md defines our action as one command with its reads, writes and exit code, and docs/aivs-crosswalk.md maps their terms, but one row here covers a whole evaluation where their format has one per call",
    "maps": {},
    "status": 200,
    "anchor": "attestation",

@@ -513,6 +513,68 @@ def crosswalk_problems(doc, files=None, here=None):
     return out
 
 
+# `records/actions_one_run.jsonl` is the one place we say what an action is by showing one: a command,
+# its exit code, and the digests of what it read and wrote. Everything in it is recomputed here, so the
+# definition cannot drift from the tree it describes.
+ACTION_LOG = "records/actions_one_run.jsonl"
+
+
+def action_log_problems(here=None):
+    out = []
+    here = os.path.dirname(HERE) if here is None else here
+    path = os.path.join(here, ACTION_LOG.replace("/", os.sep))
+    if not os.path.exists(path):
+        return ["the action log %s is missing, so what an action is has no instance" % ACTION_LOG]
+    rows = []
+    with open(path, encoding="utf-8") as f:
+        for i, line in enumerate(f, 1):
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                rows.append(json.loads(line))
+            except Exception as e:
+                out.append("%s line %d does not parse: %s" % (ACTION_LOG, i, e))
+    if out:
+        return out
+    prev = None
+    for i, r in enumerate(rows, 1):
+        who = "%s row %s" % (ACTION_LOG, r.get("n"))
+        if r.get("n") != i:
+            out.append("%s is out of order; an action log counts from one without gaps" % who)
+        body = {k: v for k, v in r.items() if k != "digest"}
+        want = "sha256:" + hashlib.sha256(
+            json.dumps(body, sort_keys=True, separators=(",", ":"),
+                       ensure_ascii=False).encode("utf-8")).hexdigest()
+        if r.get("digest") != want:
+            out.append("%s carries a digest that its own fields do not produce" % who)
+        if r.get("prev") != prev:
+            out.append("%s does not name the digest of the row before it" % who)
+        prev = r.get("digest")
+        for side in ("reads", "writes"):
+            for item in r.get(side) or []:
+                full = os.path.join(here, str(item.get("path") or "").replace("/", os.sep))
+                if not os.path.exists(full):
+                    out.append("%s %s %s, which is not in the repository"
+                               % (who, side, item.get("path")))
+                elif "sha256:" + hashlib.sha256(open(full, "rb").read()).hexdigest() != item.get("sha256"):
+                    out.append("%s says it %s %s with a digest the file no longer has"
+                               % (who, "read" if side == "reads" else "wrote", item.get("path")))
+    # a repeated command is a determinism claim, so the two runs have to have written the same bytes
+    for a in range(len(rows)):
+        for b in range(a + 1, len(rows)):
+            if rows[a].get("command") != rows[b].get("command"):
+                continue
+            wa = {w["path"]: w["sha256"] for w in rows[a].get("writes") or []}
+            wb = {w["path"]: w["sha256"] for w in rows[b].get("writes") or []}
+            same_suffix = [(x, y) for x in wa for y in wb
+                           if os.path.basename(x).split(".")[-1] == os.path.basename(y).split(".")[-1]]
+            if same_suffix and all(wa[x] != wb[y] for x, y in same_suffix):
+                out.append("%s rows %d and %d ran the same command and wrote different bytes, so "
+                           "the run is not deterministic" % (ACTION_LOG, rows[a]["n"], rows[b]["n"]))
+    return out
+
+
 def problems(doc=None):
     doc = load_rows() if doc is None else doc
     vocab = doc["vocabulary"]
@@ -520,6 +582,7 @@ def problems(doc=None):
     lines = page_lines()
     out = []
     out.extend(crosswalk_problems(doc))
+    out.extend(action_log_problems())
     rows = doc["rows"]
     ids = [r["id"] for r in rows]
     if len(set(ids)) != len(ids):
@@ -4381,6 +4444,23 @@ def selftest():
         "does not point at it" in p
         for p in crosswalk_problems({"rows": [{"id": "aivs", "what_we_lack": "a mapping"}]},
                                     _spec, _d))
+    c["the_action_log_recomputes_from_the_files_it_names"] = action_log_problems() == []
+    _al = [json.loads(l) for l in open(os.path.join(os.path.dirname(HERE), ACTION_LOG),
+                                       encoding="utf-8") if l.strip()]
+    _bad = dict(_al[0])
+    _bad["exit_code"] = 0
+    _t = _tf.mkdtemp()
+    os.makedirs(os.path.join(_t, "records"))
+    with open(os.path.join(_t, "records", "actions_one_run.jsonl"), "w", encoding="utf-8") as f:
+        f.write(json.dumps(_bad) + chr(10))
+    c["a_tampered_action_row_is_caught"] = any(
+        "do not produce" in p for p in action_log_problems(_t))
+    _pr = dict(_al[1])
+    _pr["prev"] = None
+    with open(os.path.join(_t, "records", "actions_one_run.jsonl"), "w", encoding="utf-8") as f:
+        f.write(json.dumps(_al[0]) + chr(10) + json.dumps(_pr) + chr(10))
+    c["an_action_row_that_forgets_the_row_before_it_is_caught"] = any(
+        "does not name the digest of the row before it" in p for p in action_log_problems(_t))
     c["findings_are_read_from_the_module"] = "scope_widens" in findings()
     ok = all(c.values())
     print(json.dumps({"ok": ok, "checks": c}, ensure_ascii=False, indent=2))

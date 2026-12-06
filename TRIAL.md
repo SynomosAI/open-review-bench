@@ -1715,3 +1715,28 @@ I would rather have closed it. But the closure column was built to refuse exactl
 records a closure of the gap it still names has begun lying in a way the reader cannot see. Its first
 honest use is to report that the gap we thought was closable is two gaps, and one of them is not ours
 to close by reading.
+
+## day 72 - the word the table had been using without defining
+
+Six rounds of narrowing ended with the gap reduced to a sentence I could not write: their unit is an
+action and ours is a run. Reading it again, the sentence was not the problem. We had never defined an
+action, so there was nothing for their unit to fail to match.
+
+So `docs/what-an-action-is.md` defines one: a command, its exit code, the digests of what it read and
+wrote, one line of what it saw, chained by `prev`. Three instances sit in
+`records/actions_one_run.jsonl`, taken from a real run of the instrument on one fixture - FAIL,
+STATE_VERSION_MISSING, the same verdict the record has carried since December.
+
+The part I like is that the definition is now checked, not written. `competitors/check.py` recomputes
+every digest from the row's own fields, re-hashes every file either side names, follows the `prev`
+links, and compares the stdout of the two runs byte for byte. It caught me twice while I built it: once
+when the page and the row drifted apart on the chain's last digest, once when I edited `rows.json`
+after the log was written and row 3's read digest went stale. A definition that cannot drift is worth
+more than a better sentence.
+
+And it did not close the gap. One row of ours covers 82 artefacts inside a single evaluation; their
+format would have a row per call. The gap is now named at the right resolution - operation level -
+which is progress of a kind that does not show up in any count.
+
+Four of their eleven fields have no counterpart here, and two of those are things we simply do not
+have: a session object and a cost. I wrote both down instead of finding a near-enough word for them.
