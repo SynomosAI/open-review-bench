@@ -10,7 +10,7 @@
 
 | 类型 | 什么时候 | 第一行 |
 |---|---|---|
-| `GAP` | 你这句话命中 19 张缺口卡之一 | ``### `GAP` — this lands on a gap we already admit`` |
+| `GAP` | 你这句话命中 23 张缺口卡之一 | ``### `GAP` — this lands on a gap we already admit`` |
 | `SUBJECT` | 你这句话点了我们手上有记录的对象 | ``### `SUBJECT` — we hold records for this`` |
 | `HUMAN` | 什么都没命中 | ``### `HUMAN` — nothing matched, a person has to look`` |
 | `EMPTY` | 什么都没写 | ``### `EMPTY` — I read nothing`` |

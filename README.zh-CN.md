@@ -15,7 +15,7 @@
 
 开一个 review-request issue，写一件事。大约一分钟内工作流会回：不调模型、不读密钥。
 
-- 拿你这句话去比对 19 张缺口卡与台账里的 subject；
+- 拿你这句话去比对 23 张缺口卡与台账里的 subject；
 - 命中已知缺口 → 回"我们有什么、为什么判不了、谁能关门"；
 - 命中已知 subject → 回一条能把该 subject 全部历史调出来的命令；
 - 什么都没命中 → 回"请补三样：对象、证据位置、你能做到哪一步"。
@@ -56,7 +56,7 @@ python -m pip install -r requirements.txt   # 仅 human_sign.py 需要 cryptogra
 ```bash
 python -m pip install -r requirements.txt   # 装一次；只有 human_sign.py 需要
 python seat_voice.py --selftest                 # 7 项自检：AI 见证不计、漂移必点名、禁用词拒发
-python gap-cards/gap_cards.py --selftest        # 19 张缺口卡，7 项自检
+python gap-cards/gap_cards.py --selftest        # 23 张缺口卡，9 项自检
 python human_sign.py selftest                   # 4 项自检：席位不能签、改动即拒
 ```
 

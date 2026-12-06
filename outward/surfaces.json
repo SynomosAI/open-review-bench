@@ -822,7 +822,9 @@
     "spec/sources/v1.0.md"
    ],
    "probe.py --text": [
-    "TRIAL.md"
+    "TRIAL.md",
+    "TRY.md",
+    "TRY.zh-CN.md"
    ],
    "probe.py --text-file": [
     "docs/first-neighbour-run.md",

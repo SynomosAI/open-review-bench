@@ -1496,3 +1496,25 @@ something the matcher no longer does.
 Six sentences written by me are not evidence about how strangers write. They are evidence of a shape: for those
 three cards the matching is a field-name lookup, not a reading, and the page now says so instead of leaving the
 reader to discover it.
+
+## day 63 - the guard read a list of pages, and the pages it did not read still said nineteen
+
+Three rounds have been spent fixing a number on the pages named in the guard, and each round found the same
+number on pages the guard does not name. So this round stopped naming pages: `docs/number_check.py --sweep`
+walks every markdown file in the tree, finds every sentence that states a card count in either language, and
+compares it with the table.
+
+Fifty-four such statements exist across 26 pages. The sweep found four pages still saying 19: COMPETITORS.zh-CN
+(three places), CONTRIBUTING.zh-CN, README.zh-CN (two places, one of them a command comment that also said the
+self-test had 7 checks where it now has 9) and FORMATS.zh-CN. All fixed to 23 and 9.
+
+The sweep cannot decide what a number means, so it does not try: "13 gap" on the competitor table is the number
+of gap kinds, "1 gap" is a station's own fixture, "2 cards" is a paragraph about two examples, and TRIAL's own
+dated entries quote the numbers pages used to carry. Each of those is listed in an `EXCUSED` table with a reason
+next to it, and `--sweep` prints the excuse list, so an excuse is a decision a reader can see rather than a filter
+that hides the problem. Two self-test lines hold both ends: a wrong count on a page nobody listed must fail, and a
+dated entry quoting an old number must pass without taking a real stale number with it.
+
+What this does not do: it reads counts, not claims. A page can be wrong about everything else and pass, and a
+count written in words ("two dozen cards") is invisible to it. It closes the particular hole that survived three
+rounds of hand-fixing, and nothing wider.

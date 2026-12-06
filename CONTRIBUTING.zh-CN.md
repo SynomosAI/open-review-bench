@@ -15,7 +15,7 @@
 ```bash
 git clone https://github.com/SynomosAI/open-review-bench && cd open-review-bench
 python seat_voice.py --selftest            # 7 项
-python gap-cards/gap_cards.py --selftest   # 19 张卡，7 项
+python gap-cards/gap_cards.py --selftest   # 23 张卡，9 项
 python human_sign.py selftest              # 4 项
 ots verify dossier/out/core/dossier.json.ots   # 现在应是 pending
 ```

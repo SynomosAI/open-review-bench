@@ -123,6 +123,68 @@ def facts():
     ]
 
 
+CARD_STATEMENTS = [
+    (re.compile(r"(\d+)\s+(?:gap\s+)?cards?\b", re.I)),
+    (re.compile(r"(\d+)\s+gaps?\b", re.I)),
+    (re.compile(r"(\d+)\s*\u5f20(?:\u7f3a\u53e3\u5361|\u5361)")),
+    (re.compile(r"(\d+)\s*\u4e2a\u7f3a\u53e3")),
+]
+
+# A sweep over every page finds more than card counts: "13 gap" is the number of gap kinds,
+# "1 gap" is a test fixture, "2 cards" is a paragraph about two examples. Each wrong-looking
+# statement is excused by hand, with the reason, and the excuse list is printed - so an excuse
+# is a visible decision, not a filter that hides the problem.
+EXCUSED = {
+    ("COMPETITORS.md", "13 gap"): "the number of gap kinds, not the number of cards",
+    ("OUTREACH.md", "2 cards"): "a paragraph about two example cards",
+    ("acceptance_report.md", "1 gap"): "a station's own fixture count",
+    ("acceptance_report.md", "1 gaps"): "a station's own fixture count",
+    ("audit/test-results.md", "1 gap"): "a run's own fixture count",
+    ("audit/test-results.md", "1 gaps"): "a run's own fixture count",
+    ("diagnose/self_diagnosis_report.md", "1 gap"): "a diagnosis fixture",
+    ("STATUS.md", "1 gap"): "one open question, not one card",
+    ("TRIAL.md", "19 cards"): "a dated entry about what a page used to say",
+    ("TRIAL.md", "19 gap cards"): "a dated entry about what a page used to say",
+    ("TRIAL.md", "19 gap"): "a dated entry about what a page used to say",
+    ("TRIAL.md", "19 gaps"): "a dated entry about what a page used to say",
+    ("TRIAL.md", "21 cards"): "a dated entry about what a page used to say",
+    ("docs/first-neighbour-run.md", "21 cards"): "a dated record of a run, deliberately left as it was",
+    ("docs/first-neighbour-run.zh-CN.md", "21 \u5f20\u5361"): "a dated record of a run, deliberately left as it was",
+}
+
+
+def _pages(texts=None):
+    if texts is not None:
+        return texts
+    out = {}
+    for base, dirs, files in os.walk(ROOT):
+        dirs[:] = [d for d in dirs if d not in (".git", "out", "__pycache__")]
+        for fn in files:
+            if fn.endswith(".md"):
+                p = os.path.join(base, fn)
+                out[os.path.relpath(p, ROOT).replace("\\", "/")] = open(p, encoding="utf-8").read()
+    return out
+
+
+def sweep(texts=None):
+    """Every page, not a list of pages. Returns (statements, problems, excused_used)."""
+    n = len(json.load(open(os.path.join(ROOT, "gap-cards", "gap_cards.json"), encoding="utf-8")))
+    seen, bad, used = 0, [], []
+    for rel, text in sorted(_pages(texts).items()):
+        for pat in CARD_STATEMENTS:
+            for m in pat.finditer(text):
+                seen += 1
+                said = int(m.group(1))
+                if said == n:
+                    continue
+                key = (rel, m.group(0).strip())
+                if key in EXCUSED:
+                    used.append(key)
+                    continue
+                bad.append("%s: says %r, the table holds %d" % (rel, m.group(0).strip(), n))
+    return seen, bad, used
+
+
 def problems(rows=None):
     out = []
     for f in (rows if rows is not None else facts()):
@@ -199,6 +261,11 @@ def selftest():
     # TRY.zh-CN.md is the second page outside README that carried a wrong count and was never read.
     zh_sentinel = {"key": "sentinel_try_zh", "value": "999 个缺口", "pages": ["TRY.zh-CN.md"]}
     checks["a_wrong_count_on_the_chinese_entry_page_is_detected"] = bool(problems([zh_sentinel]))
+    # The sweep reads every page, not a list of pages. Its two failure modes are a wrong count on a page
+    # nobody thought to list, and an excuse that quietly absorbs a real stale number - so both are tried.
+    checks["a_wrong_count_on_an_unlisted_page_is_detected"] = len(sweep({"nowhere/x.md": "we hold 999 cards"})[1]) == 1
+    excused_seen, excused_bad, excused_used = sweep({"TRIAL.md": "day 3 said 19 cards"})
+    checks["a_dated_entry_about_an_old_number_is_excused"] = not excused_bad and len(excused_used) == 1
     good = all(checks.values())
     print(json.dumps({"ok": good, "checks": checks}, ensure_ascii=False, indent=2))
     return 0 if good else 1
@@ -209,10 +276,17 @@ def main(argv=None):
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--sweep", action="store_true")
     a = ap.parse_args(argv)
     if a.selftest:
         return selftest()
-    bad = problems()
+    seen, sweep_bad, used = sweep()
+    if a.sweep:
+        print(json.dumps({"statements": seen, "problems": sweep_bad,
+                          "excused": [list(k) + [EXCUSED[k]] for k in sorted(set(used))]},
+                         ensure_ascii=False, indent=2))
+        return 0 if not sweep_bad else 2
+    bad = problems() + sweep_bad
     if a.json:
         print(json.dumps({"tool": "docs/number_check.py", "facts": facts(),
                           "problems": bad}, ensure_ascii=False, indent=2))
