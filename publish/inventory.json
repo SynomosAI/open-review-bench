@@ -1,5 +1,5 @@
 {
- "commit": "1f7200c66b4338cb2c68f596c29de674587fcdf2",
+ "commit": "d11b810cad7e4acd94c4a2d2abf8ac6ba97dc222",
  "entries": {
   ".gitattributes": "dbd1727fb3aab475b859aa53339bc1eaa8dce0b4",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -312,7 +312,7 @@
   "panorama/ignored.json": "6989b59e6b7fdab36e8e61b3ae0ebe228c89ad96",
   "pins_fetch.py": "a8e8720d97622823d6eeb5f6d6cfd34f096d4571",
   "probe.py": "32734b42d8398817fc610a9e8a709452156c7342",
-  "publish/inventory.json": "0f7a52601b2666bb01fc9ca734e8027fdf9b318e",
+  "publish/inventory.json": "efcd7c909bb86928dee450469953f8613f14df67",
   "publish/tarball_check.py": "d762d31100a0e82584d831c9b19b2bba718f387b",
   "publish_parity.py": "46052b1e2d0c6ce8b1d84a1896d706f9bdc76b36",
   "receive/identity.py": "aed5fbdc4e7599e1cdcd236505ecaae599edc2de",
@@ -531,8 +531,8 @@
   "uncertainty/uncertainty.py": "607488c1a559b188de32f8380f42197251fec05d",
   "validity/acceptance.validity.json": "90c30307a3d8d3765f0e93db63e09539c0c2c0d3",
   "validity/quality.py": "089369c2f482fbd1d9b7899b86da56e173c2b99d",
-  "validity/test-quality-report.md": "c579a6d7a7988c87a63e20e553477397b20fbc8b",
-  "validity/test-quality.json": "f39ef731c31a112376604a5cd3c181a6a4db807e",
+  "validity/test-quality-report.md": "eadd3651fd0eb298d00a59e8e320b8ee7aa99667",
+  "validity/test-quality.json": "e593500fd2c964c60c1f40848dc5b9f65738db60",
   "voice.py": "6f607c86656438a78834ca22075be5a77498de6e",
   "zh_cover.py": "145fe9bda1af9ba33e8d1531a4565589fc660cc7",
   "zh_drift.py": "d9c0931c3ffcb5042de4c4ef5ec5cb8b6242ba56"
