@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T12:27:51+0800",
+ "at": "2026-12-06T12:45:07+0800",
  "stations": [
   {
    "station": "environment",
@@ -283,6 +283,16 @@
    }
   },
   {
+   "station": "the bench finds its own contradictions",
+   "ok": true,
+   "detail": "10 checks, 1 gaps; 10 check(s), 1 gap(s); 0 problem; self-test 7/7",
+   "extra": {
+    "checks": 10,
+    "gaps": 1,
+    "problems": 0
+   }
+  },
+  {
    "station": "evidence survives an edit",
    "ok": true,
    "detail": "2 evidence event(s); 0 problem; self-test 11/11 (edited blob, restored blob, retraction, citation after retraction, missing blob, orphan blob)",
@@ -303,10 +313,10 @@
   {
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit df25e46, 33 stations; 0 problems, 31/32 stations agree",
+   "detail": "6 audit files, commit d5d73f9, 34 stations; 0 problems, 31/33 stations agree",
    "extra": {
     "files": 6,
-    "stations": 33
+    "stations": 34
    }
   },
   {
@@ -316,8 +326,8 @@
    "extra": {}
   }
  ],
- "passed": 32,
+ "passed": 33,
  "skipped": 1,
  "failed": 0,
- "total": 33
+ "total": 34
 }

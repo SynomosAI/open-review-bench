@@ -991,6 +991,29 @@ def s_robust():
 
 
 
+
+def s_diagnose():
+    """Does the bench read its own output and find where it disagrees with itself?
+
+    Four consecutive CI runs went red for one reason: a page was rewritten and the numbers describing it were
+    not. Every individual checker passed; nothing compared them. This station runs the diagnosis -- ten
+    checks over the report, the audit, the ledger, the coverage count and the pages -- and requires the
+    report on disk to still follow from those files.
+    """
+    a = run([PY, os.path.join("diagnose", "diagnose.py"), "--check"])
+    b = run([PY, os.path.join("diagnose", "diagnose.py"), "--selftest"])
+    m = re.search(r"(\d+) check\(s\), (\d+) gap\(s\); (\d+) problem", a["out"] or "")
+    sm = re.search(r"diagnosis self-test (\d+)/(\d+)", b["out"] or "")
+    ok = a["rc"] == 0 and b["rc"] == 0 and bool(m) and m.group(3) == "0" and bool(sm) and sm.group(1) == sm.group(2)
+    note = "%s checks, %s gaps; %s; self-test %s/%s" % (
+        m.group(1) if m else "?", m.group(2) if m else "?",
+        m.group(0) if m else "no count: " + (a["out"] or a["err"]).strip()[-120:],
+        sm.group(1) if sm else "?", sm.group(2) if sm else "?")
+    return ok, note, {"checks": int(m.group(1)) if m else 0,
+                      "gaps": int(m.group(2)) if m else -1,
+                      "problems": int(m.group(3)) if m else -1}
+
+
 def s_ledger():
     """Do the raw bytes still hash to their own name, and does a withdrawal leave a record?
 
@@ -1052,12 +1075,15 @@ def s_audit():
         # hold more: it was written by a run that included a station this one cannot reach (the pinned
         # texts need _remote/, which a CI checkout does not have). Holding it to the shorter list would
         # make the audit describe the shorter run instead of the fuller one.
-        same_names = all(x["station"] in aud_by_name for x in results)
+        # The diagnosis station reads the audit file, so its verdict cannot also be evidence about it.
+        # Comparing it here would close a loop: the audit would be judged by the station it fed.
+        reach = [x for x in results if x["station"] != "the bench finds its own contradictions"]
+        same_names = all(x["station"] in aud_by_name for x in reach)
         same_verdicts = all(x["station"] in aud_by_name
                             and bool(aud_by_name[x["station"]]["ok"]) == bool(x["ok"])
-                            for x in results)
+                            for x in reach)
         ok = ok and same_names and same_verdicts
-        note = ", %s/%s stations agree" % (len(results) if same_names and same_verdicts else "0",
+        note = ", %s/%s stations agree" % (len(reach) if same_names and same_verdicts else "0",
                                    len(aud_rows))
     except Exception as e:
         ok, note = False, ", cannot read audit: %s" % e
@@ -1229,6 +1255,7 @@ def main(argv=None):
     station("delegation chains", s_delegation)
     station("page links", s_links)
     station("every python file parses", s_parses)
+    station("the bench finds its own contradictions", s_diagnose)
     station("evidence survives an edit", s_ledger)
     station("report keeps the results apart", s_reports)
     station("audit describes the run", s_audit)

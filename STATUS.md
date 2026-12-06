@@ -2,16 +2,17 @@
 
 What works today, where the evidence is, and what it still cannot do. No adjective in this table is an achievement claim; each row points at something a reader can run or open.
 
-Last measured: 2026-12-06. Acceptance 33 of 33 stations locally (32 of 32 in CI, where the pinned-texts
-station has no inputs); probe selftest 19 checks; gap cards 3 covered / 11 analogous / 9 out of scope over
-23 cards; 82 of 82 fixture rows tied to a checker line; 30 requirements over 92 scripts, 29 governed and the
-rest declared out of scope with a reason; 35 of 37 reason codes reached by at least one fixture and the other
-2 reached with a throwaway key, so every code has a route that runs it; 37 reason codes have 37 sentences
-saying what would make them a pass; 353 malformed inputs produce a verdict and never an exception; the audit
-in audit/ is generated from the run it describes; one report in reports/ carries 32 cases and a summary
-recomputed from them, which reads GAP because one station was skipped; the evidence ledger holds 1 exhibit
-(9,324 bytes) under its own hash with 1 citation, and 11 self-checks prove an edit, a deletion and a late
-citation are each caught.
+Last measured: 2026-12-06. Acceptance 33 of 34 stations locally, 0 failed, 1 skipped (32 of 32 in CI, where
+the pinned-texts station has no inputs); probe selftest 19 checks; gap cards 3 covered / 11 analogous / 9 out
+of scope over 23 cards; 82 of 82 fixture rows tied to a checker line; 31 requirements over 93 scripts, 30
+governed and the rest declared out of scope with a reason; 35 of 37 reason codes reached by at least one
+fixture and the other 2 reached with a throwaway key, so every code has a route that runs it; 37 reason codes
+have 37 sentences saying what would make them a pass; 353 malformed inputs produce a verdict and never an
+exception; the audit in audit/ is generated from the run it describes; one report in reports/ carries 34 cases
+and a summary recomputed from them, which reads GAP because one station was skipped; the evidence ledger holds
+1 exhibit (9,324 bytes) under its own hash with 1 citation, and 11 self-checks prove an edit, a deletion and a
+late citation are each caught; the self-diagnosis passes 9 of its 10 checks and names the tenth -- a
+checkpoint chain with one link, six records, an empty outside-filing ledger -- as a P1 gap.
 
 ## Works, with a link
 
@@ -28,6 +29,7 @@ citation are each caught.
 | The copy we tested is the copy we published | `python publish_parity.py --check` (10 checks, offline; run before each push) | one fingerprint per file against an inventory frozen from the published commit, CRLF normalised; files our own checks rewrite are exempt but must still exist. CI cannot enforce it: enforcing it there needs a fresh freeze per push, which is a treadmill, so CI only runs the self-test and the maintainer runs the check |
 | A written report keeps PASS, GAP, UNKNOWN and NOT_RUN apart | [docs/reports.md](docs/reports.md) · `python reports/report.py --check` (6 refusals) | the summary is recomputed, never typed, and reads GAP while one station is skipped; the level is E2 and the generator has no flag for E3 or E4; `test_input_hash` hashes the station name, not the fixture bytes |
 | A changed exhibit is caught, and a withdrawn one leaves a record | [docs/evidence-ledger.md](docs/evidence-ledger.md) · `python ledger/ledger.py --verify` (11 self-checks) | the bytes sit under their own hash, apart from the index; a hash proves nothing changed after filing, not that it came from where the index says |
+| The bench reads its own output and finds where it disagrees with itself | [docs/self-diagnosis.md](docs/self-diagnosis.md) · `python diagnose/diagnose.py --check` (10 checks) | it compares documents, not code; a gap nobody wrote a check for stays invisible, and its single open gap needs someone outside this repository |
 
 ## Does not work yet
 

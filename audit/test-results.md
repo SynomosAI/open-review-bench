@@ -1,6 +1,6 @@
 # Test results
 
-Read from `acceptance_report.json` at 2026-12-06T12:25:41+0800; commit `df25e46` as frozen in `publish/inventory.json`.
+Read from `acceptance_report.json` at 2026-12-06T12:42:37+0800; commit `d5d73f9` as frozen in `publish/inventory.json`.
 
 | # | station | verdict | detail |
 |---|---|---|---|
@@ -33,9 +33,10 @@ Read from `acceptance_report.json` at 2026-12-06T12:25:41+0800; commit `df25e46`
 | 27 | delegation chains | PASS | 7 chains, seven invariants, plus 3 chains written in AIP field names, all declared findings match; the two-page pdf is exactly what the script builds |
 | 28 | page links | PASS | "broken": 0, |
 | 29 | every python file parses | PASS | parses: tree clean, 17 self-checks (base64 in .py/.json/.md, truncation, non-UTF-8, jsonl per line, undeclared prose, tombstones) |
-| 30 | evidence survives an edit | PASS | 2 evidence event(s); 0 problem; self-test 11/11 (edited blob, restored blob, retraction, citation after retraction, missing blob, orphan blob) |
-| 31 | report keeps the results apart | PASS | 1 report(s) in reports/; 0 problems; self-test 6/6 (GAP under PASS, PASS without hashes, E4 under maintainer, empty limitations, NOT_RUN under GRANTED) |
-| 32 | audit describes the run | FAIL | 6 audit files, commit 8882e20, 33 stations; 2 problems, 0/31 stations agree |
-| 33 | pinned theory texts | FAIL | SKIP: _remote/ is not in this checkout (it is gitignored). Run `python pins_fetch.py --fetch` first: remote-pins.json records a public URL and a sha256 for each text, so this station is runnable anywhere with network. |
+| 30 | the bench finds its own contradictions | PASS | 10 checks, 1 gaps; 10 check(s), 1 gap(s); 0 problem; self-test 7/7 |
+| 31 | evidence survives an edit | PASS | 2 evidence event(s); 0 problem; self-test 11/11 (edited blob, restored blob, retraction, citation after retraction, missing blob, orphan blob) |
+| 32 | report keeps the results apart | PASS | 1 report(s) in reports/; 0 problems; self-test 6/6 (GAP under PASS, PASS without hashes, E4 under maintainer, empty limitations, NOT_RUN under GRANTED) |
+| 33 | audit describes the run | PASS | 6 audit files, commit d5d73f9, 34 stations; 0 problems, 31/33 stations agree |
+| 34 | pinned theory texts | FAIL | SKIP: _remote/ is not in this checkout (it is gitignored). Run `python pins_fetch.py --fetch` first: remote-pins.json records a public URL and a sha256 for each text, so this station is runnable anywhere with network. |
 
-31 of 33 stations passed.
+33 of 34 stations passed.

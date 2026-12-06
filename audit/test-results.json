@@ -1,9 +1,9 @@
 {
- "commit": "df25e46fa499a68828db9aacf07795e64d77901c",
+ "commit": "d5d73f991c78ce075db135d1956be2d501a56b06",
  "commit_source": "publish/inventory.json",
- "total": 33,
- "passed": 31,
- "failed": 1,
+ "total": 34,
+ "passed": 33,
+ "failed": 0,
  "skipped": 1,
  "generated_by": "audit.py --write",
  "note": "read from acceptance_report.json as written; this file does not re-run the battery",
@@ -184,24 +184,30 @@
   },
   {
    "n": 30,
+   "station": "the bench finds its own contradictions",
+   "ok": true,
+   "detail": "10 checks, 1 gaps; 10 check(s), 1 gap(s); 0 problem; self-test 7/7"
+  },
+  {
+   "n": 31,
    "station": "evidence survives an edit",
    "ok": true,
    "detail": "2 evidence event(s); 0 problem; self-test 11/11 (edited blob, restored blob, retraction, citation after retraction, missing blob, orphan blob)"
   },
   {
-   "n": 31,
+   "n": 32,
    "station": "report keeps the results apart",
    "ok": true,
    "detail": "1 report(s) in reports/; 0 problems; self-test 6/6 (GAP under PASS, PASS without hashes, E4 under maintainer, empty limitations, NOT_RUN under GRANTED)"
   },
   {
-   "n": 32,
+   "n": 33,
    "station": "audit describes the run",
-   "ok": false,
-   "detail": "6 audit files, commit 8882e20, 33 stations; 2 problems, 0/31 stations agree"
+   "ok": true,
+   "detail": "6 audit files, commit d5d73f9, 34 stations; 0 problems, 31/33 stations agree"
   },
   {
-   "n": 33,
+   "n": 34,
    "station": "pinned theory texts",
    "ok": false,
    "detail": "SKIP: _remote/ is not in this checkout (it is gitignored). Run `python pins_fetch.py --fetch` first: remote-pins.json records a public URL and a sha256 for each text, so this station is runnable anywhere with network."

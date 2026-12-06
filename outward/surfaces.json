@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 108,
+  "count": 112,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -32,6 +32,8 @@
    "audit/reproducibility-report.md",
    "audit/security-findings.md",
    "audit/test-results.md",
+   "diagnose/improvement_backlog.md",
+   "diagnose/self_diagnosis_report.md",
    "docs/adjacent-works.md",
    "docs/agmi-crosswalk.md",
    "docs/audit.md",
@@ -84,6 +86,8 @@
    "docs/runbook-proof-gap.md",
    "docs/seats.md",
    "docs/security.md",
+   "docs/self-diagnosis.md",
+   "docs/self-diagnosis.zh-CN.md",
    "docs/signing.md",
    "docs/stranger-dry-run.md",
    "docs/stranger-dry-run.zh-CN.md",
@@ -446,7 +450,7 @@
   }
  },
  "commands": {
-  "count": 87,
+  "count": 90,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -497,6 +501,19 @@
    "delegation/chain_check.py --selftest": [
     "docs/delegation.md",
     "docs/delegation.zh-CN.md"
+   ],
+   "diagnose/diagnose.py --check": [
+    "docs/self-diagnosis.md",
+    "docs/self-diagnosis.zh-CN.md"
+   ],
+   "diagnose/diagnose.py --selftest": [
+    "docs/self-diagnosis.md",
+    "docs/self-diagnosis.zh-CN.md"
+   ],
+   "diagnose/diagnose.py --write": [
+    "diagnose/self_diagnosis_report.md",
+    "docs/self-diagnosis.md",
+    "docs/self-diagnosis.zh-CN.md"
    ],
    "dossier/approval_dossier.py --out --records --subject": [
     "README.md"
@@ -625,6 +642,7 @@
     "docs/evidence-ledger.zh-CN.md"
    ],
    "ledger/ledger.py --verify": [
+    "STATUS.md",
     "docs/evidence-ledger.md",
     "docs/evidence-ledger.zh-CN.md"
    ],

@@ -1,0 +1,114 @@
+{
+ "generated_at": "2026-12-06T12:42:40+0800",
+ "checks": [
+  {
+   "check": "core modules run",
+   "question": "do the five modules this design rests on still execute?",
+   "result": "PASS",
+   "detail": "5 core modules present, 2 self-tests exit 0",
+   "evidence": {
+    "modules": 5
+   }
+  },
+  {
+   "check": "audit matches the run",
+   "question": "does audit/ name every station the acceptance run reached, with the same verdict?",
+   "result": "PASS",
+   "detail": "the audit names every station this run reached, with the same verdict",
+   "evidence": {
+    "stations": 32
+   }
+  },
+  {
+   "check": "report follows the run",
+   "question": "is there one case per station, and does the summary follow from them?",
+   "result": "PASS",
+   "detail": "one case per station, summary recomputed, 1 NOT_RUN kept as NOT_RUN",
+   "evidence": {
+    "cases": 34
+   }
+  },
+  {
+   "check": "evidence chain unbroken",
+   "question": "does every citation resolve to a blob that still hashes to its name?",
+   "result": "PASS",
+   "detail": "1 citation(s) resolve to a blob that still hashes to its name",
+   "evidence": {
+    "refs": 1
+   }
+  },
+  {
+   "check": "one rule version",
+   "question": "were all exhibits judged under the rule version the report names?",
+   "result": "PASS",
+   "detail": "every exhibit on file was judged under uc30-record/1.1",
+   "evidence": {
+    "rule_version": "uc30-record/1.1"
+   }
+  },
+  {
+   "check": "schema and report agree",
+   "question": "does the report carry every field its own schema requires?",
+   "result": "PASS",
+   "detail": "schema orb-report/1.0: every required field present",
+   "evidence": {}
+  },
+  {
+   "check": "nothing grants itself",
+   "question": "does any report or record claim an authorisation a test cannot give?",
+   "result": "PASS",
+   "detail": "no report or record claims an authorisation",
+   "evidence": {
+    "granted": 0
+   }
+  },
+  {
+   "check": "coverage is honest",
+   "question": "does coverage.json count the scripts that exist?",
+   "result": "PASS",
+   "detail": "93 scripts, 31 governed, 62 declared out of scope",
+   "evidence": {
+    "ungoverned": 62
+   }
+  },
+  {
+   "check": "pages agree with scripts",
+   "question": "do the numbers on the pages match the scripts that own them?",
+   "result": "PASS",
+   "detail": "retyped numbers and page counts agree with the scripts that own them",
+   "evidence": {}
+  },
+  {
+   "check": "ledgers are growing",
+   "question": "are the ledgers that should accumulate actually accumulating?",
+   "result": "GAP",
+   "detail": "checkpoints.jsonl has 1 row: the checkpoint chain has never been extended; records/all.jsonl has 6 rows: every verdict here is the same afternoon; interop/filed.jsonl is empty: no outside filing has ever been received",
+   "evidence": {
+    "records": 6,
+    "checkpoints": 1,
+    "filed_bytes": 0
+   }
+  }
+ ],
+ "results": {
+  "PASS": 9,
+  "GAP": 1
+ },
+ "gaps": [
+  {
+   "id": "GAP-8E750B",
+   "priority": "P1",
+   "check": "ledgers are growing",
+   "result": "GAP",
+   "evidence": "checkpoints.jsonl has 1 row: the checkpoint chain has never been extended; records/all.jsonl has 6 rows: every verdict here is the same afternoon; interop/filed.jsonl is empty: no outside filing has ever been received",
+   "remedy": "extend a checkpoint after the next real run; the chain has one link and proves nothing yet",
+   "needs": "outside"
+  }
+ ],
+ "headline": "9 of 10 checks pass; 1 gap(s), 0 of them P0",
+ "what_this_cannot_find": [
+  "a gap nobody wrote a check for: a missing check is invisible to a checker",
+  "whether the checks themselves are the right ones -- they encode one maintainer's view",
+  "whether anything outside this repository agrees"
+ ]
+}

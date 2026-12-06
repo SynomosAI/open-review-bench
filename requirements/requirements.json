@@ -738,7 +738,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "79e8c82650dbb79e19783e57a90775d11d63182080953e0533e2f4231ecb12ab",
+      "sha256": "76f8f2e7ae16d43fa0b5ec5a5205a5c1b9f88993ec634b32f751d247c1b2d89b",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-06",
@@ -796,6 +796,14 @@
         {
           "on": "2026-12-06",
           "why": "the audit comparison stopped assuming the station exists in the audit: a station added since the last audit made the lookup raise instead of reporting a mismatch, and a checker that crashes on a legitimate diff is not a checker"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the self-diagnosis station (R31) was added ahead of the ledger station; the battery now reaches 34 stations locally, and no comparison logic changed"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the audit comparison now excludes the diagnosis station, because that station reads the audit file and judging the audit with it would close a loop"
         }
       ]
     },
@@ -975,6 +983,25 @@
         {
           "on": "2026-12-06",
           "why": "records/ held verdicts and digests but not the raw bytes, so an edit to a record file could only be caught if some other page happened to re-hash it; the plan asks for the exhibit and the index to be different things"
+        }
+      ]
+    },
+    {
+      "id": "R31",
+      "requirement": "the bench must find its own contradictions, not only run its own tests: ten checks compare what the repository already produced (a report, an audit, a ledger, a coverage count, the numbers on its pages) against each other, every result is one of the seven, and every gap carries a remedy and a priority",
+      "task": "the bench reads its own output and finds where it disagrees with itself",
+      "outcome": "O2",
+      "deliverable": "diagnose/diagnose.py",
+      "sha256": "a138dc19c4c0f91e0426b5cd5a9b97a5c745f7b728ba5a7e0a620d41ee6af647",
+      "command": "python diagnose/diagnose.py --check",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-06",
+      "review_scope": "ten checks over accepted artefacts; --write produces self_diagnosis_report.{json,md}, capability_gap_registry.json and improvement_backlog.md; --check refuses a stale report or a gap list that no longer follows; --selftest (7 checks) proves a citation of an id never taken is caught; the coverage check calls requirements.py rather than inventing a second count, because its own walk saw 91 where the ledger said 93",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "four consecutive CI runs went red because a page was rewritten and the numbers describing it were not; every individual checker passed and nothing compared them, so the contradiction survived until CI read it"
         }
       ]
     }

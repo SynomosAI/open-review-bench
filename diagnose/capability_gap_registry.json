@@ -1,0 +1,14 @@
+{
+ "generated_at": "2026-12-06T12:42:40+0800",
+ "gaps": [
+  {
+   "id": "GAP-8E750B",
+   "priority": "P1",
+   "check": "ledgers are growing",
+   "result": "GAP",
+   "evidence": "checkpoints.jsonl has 1 row: the checkpoint chain has never been extended; records/all.jsonl has 6 rows: every verdict here is the same afternoon; interop/filed.jsonl is empty: no outside filing has ever been received",
+   "remedy": "extend a checkpoint after the next real run; the chain has one link and proves nothing yet",
+   "needs": "outside"
+  }
+ ]
+}
