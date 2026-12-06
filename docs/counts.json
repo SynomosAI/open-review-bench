@@ -23,17 +23,7 @@
   "ats/ats.md",
   "ats/ats.zh-CN.md",
   "ats/pics.md",
-  "ats/pics.zh-CN.md",
-  "audit/dependency-report.md",
-  "audit/reproducibility-report.md",
-  "audit/security-findings.md",
-  "audit/test-results.md",
-  "docs/audit.md",
-  "docs/audit.zh-CN.md",
-  "docs/remedies.md",
-  "docs/remedies.zh-CN.md",
-  "docs/robustness.md",
-  "docs/robustness.zh-CN.md"
+  "ats/pics.zh-CN.md"
  ],
  "only_in_panorama_and_outward": [
   "docs/zh-coverage.md"
