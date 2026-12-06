@@ -134,8 +134,10 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 80 | 2026-12-06T21:32:37+0800 | republished | `sha256:ba30e6188b28` | the fourth convergence pass rebuilt the same report after the audit |
 | 81 | 2026-12-06T21:58:13+0800 | republished | `sha256:2b73f92dfce6` | the supply chain this bench runs on is now named and pinned |
 | 82 | 2026-12-06T21:59:29+0800 | republished | `sha256:7a1f8e85a6a0` | the fifth convergence pass rebuilt the same report after the audit |
+| 83 | 2026-12-06T22:05:58+0800 | republished | `sha256:44bde797b7ed` | the supply chain this bench runs on is now named and pinned |
+| 84 | 2026-12-06T22:08:00+0800 | republished | `sha256:4c9b7c133e59` | the fifth convergence pass rebuilt the same report after the audit |
 
-82 events, 82 of them publications. A publication without a reason is refused by
+84 events, 84 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections
