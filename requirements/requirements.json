@@ -971,7 +971,7 @@
       "task": "the audit describes the run instead of sitting beside it",
       "outcome": "O2",
       "deliverable": "audit.py",
-      "sha256": "6e0f51b969307b2c333b63e4fb6268b0cbf0ba86543e3140f5c3e30e2282d99f",
+      "sha256": "f7eb30599791294a572a39284f0dffd3402e12e49ae150750b4a25c0a69fbc0f",
       "command": "python audit.py --check",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-06",
@@ -989,6 +989,10 @@
         {
           "on": "2026-12-06",
           "why": "the audit check now accepts a station the audit recorded as SKIP and this run could not reach, because a checkout without the pinned texts reaches thirty-four stations and the audit describes thirty-five; what it still refuses is an audit that claims a verdict for a station the report never mentions"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the audit excludes the cross-environment station from the comparison so the meta stations cannot oscillate"
         }
       ]
     },
@@ -1040,7 +1044,7 @@
       "task": "the bench reads its own output and finds where it disagrees with itself",
       "outcome": "O2",
       "deliverable": "diagnose/diagnose.py",
-      "sha256": "1aa071157d3f5ae96a73a3c45838b84fd1e477627afdccca33e45fafbfaef626",
+      "sha256": "8fb4e43b9073e846b4b2739d7621a88ec32f14095bf5781a98e076cc7e47d7cd",
       "command": "python diagnose/diagnose.py --check",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-06",
@@ -1050,6 +1054,10 @@
         {
           "on": "2026-12-06",
           "why": "four consecutive CI runs went red because a page was rewritten and the numbers describing it were not; every individual checker passed and nothing compared them, so the contradiction survived until CI read it"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the diagnosis excludes the cross-environment station for the same reason the audit does"
         }
       ]
     },
@@ -1202,7 +1210,7 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator",
       "reviewed_on": "2026-12-06",
-      "sha256": "ffcab83c86bf54447060ca531c01f12b153ba05972a7b723ae24533cc001a870",
+      "sha256": "83ff4d01de1f46e558669f6dbee6a64abf1180b14648a9f1b88c330f00ed06a5",
       "history": [
         {
           "on": "2026-12-06",
@@ -1211,6 +1219,10 @@
         {
           "on": "2026-12-06",
           "why": "the register page now says that the matrix describes the published tree and must be rendered after files are added"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "rendering and writing are separate, so a self-test can no longer rewrite the matrix it checks"
         }
       ]
     }

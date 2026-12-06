@@ -80,8 +80,16 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 28 | 2026-12-06T17:13:59+0800 | republished | `sha256:4ac2c713ea7a` | the run finished at thirty-nine of forty with no failing station |
 | 29 | 2026-12-06T17:15:58+0800 | republished | `sha256:7a4ba9f6ba55` | the documentation pages for the asset register were added |
 | 30 | 2026-12-06T17:22:09+0800 | republished | `sha256:acacae7a904b` | the asset matrix is rebuilt from the published tree |
+| 31 | 2026-12-06T17:33:39+0800 | republished | `sha256:d0e504c2478e` | the asset register now separates rendering from writing and the self-test proves it |
+| 32 | 2026-12-06T17:38:53+0800 | republished | `sha256:7eeb53486905` | the asset register separates rendering from writing and the self-test proves the property |
+| 33 | 2026-12-06T17:40:15+0800 | republished | `sha256:da2cdcfada47` | the asset register separates rendering from writing and the self-test proves that property |
+| 34 | 2026-12-06T17:47:36+0800 | republished | `sha256:3033e0361a01` | rendering and writing are separate decisions and the cross-environment station no longer o |
+| 35 | 2026-12-06T17:51:50+0800 | republished | `sha256:90fc6054f338` | the meta stations no longer judge each other |
+| 36 | 2026-12-06T17:54:38+0800 | republished | `sha256:9a54a630955d` | the core assets were re-frozen after the requirement hashes were re-bound |
+| 37 | 2026-12-06T17:57:53+0800 | republished | `sha256:f2a02c0e4b69` | the report is rebuilt from the latest run before the audit is written |
+| 38 | 2026-12-06T18:01:59+0800 | republished | `sha256:66b5919ceec4` | the report and the audit now describe a run of the battery that did not fail |
 
-30 events, 30 of them publications. A publication without a reason is refused by
+38 events, 38 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections

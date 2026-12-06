@@ -29,7 +29,7 @@ and one decoration.
 
 ## What the numbers say
 
-Four hundred and forty-nine tracked files, four classes: original, generated, licence,
+Every tracked file, four classes: original, generated, licence,
 manifest. No third-party file today — and the class exists so the first one cannot arrive
 without a source and a licence. One external dependency (`cryptography`, Apache-2.0 or
 BSD-3-Clause) plus one optional one, each with a stated exit. Two contributor identities
@@ -41,3 +41,14 @@ It does not establish copyright, review licence compatibility beyond naming it, 
 copy of this work elsewhere. A register that claimed any of those would be claiming more
 than a file can hold. It records, per file, what a reader would otherwise have to guess — and
 it fails when a file moves that the project's identity rests on.
+## Why writing is a separate decision
+
+`--render` is the only path that writes the matrix; `--check` and `--selftest` render into
+memory and stop there. This was not always so, and the earlier shape cost a red build: the
+self-test rendered twice to compare the bytes, and because rendering wrote the file, the
+self-test silently rewrote the matrix it was checking. On CI the clone is shallow, so the
+authorship column came out as "uncommitted" and the workflow's dirty-tree check fired.
+
+The lesson generalises past this file: a test that shares an output path with the thing it
+tests can pass by repairing its own input. The self-test now asserts that rendering leaves
+the file's modification time untouched, so the property is checked rather than hoped for.

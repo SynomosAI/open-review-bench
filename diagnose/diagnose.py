@@ -90,8 +90,11 @@ def c_acceptance_vs_audit():
     if not acc or not aud:
         return "NOT_RUN", "no acceptance report or no audit on disk", {}
     # The station reading the audit is excluded on both sides: whether it passed is what this is judging.
-    a = {s["station"]: bool(s["ok"]) for s in acc["stations"]
-         if s["station"] not in ("audit describes the run", "the bench finds its own contradictions")}
+    # The cross-environment station is excluded too: it reads this file's exit code, so judging it here
+    # would make this check's verdict depend on its own subject, one step removed.
+    META = ("audit describes the run", "the bench finds its own contradictions",
+            "two machines agree, or someone says why")
+    a = {s["station"]: bool(s["ok"]) for s in acc["stations"] if s["station"] not in META}
     b = {s["station"]: bool(s["ok"]) for s in aud["stations"] if s["station"] != "audit describes the run"}
     disagree = [k for k in a if k in b and a[k] != b[k]]
     unseen = [k for k in a if k not in b]
@@ -114,10 +117,11 @@ def c_report_follows():
     # The diagnosis station is skipped here for the same reason the audit station skips it: its verdict is
     # this file being run, so using it to test the report closes the triangle report -> run -> diagnosis -> report.
     SELF = "the bench finds its own contradictions"
-    by_id = {c["test_case_id"]: c["result"] for c in rep.get("cases", []) if c["test_case_id"] != SELF}
+    CROSS = "two machines agree, or someone says why"
+    by_id = {c["test_case_id"]: c["result"] for c in rep.get("cases", []) if c["test_case_id"] not in (SELF, CROSS)}
     want = {"PASS": "PASS", "FAIL": "FAIL"}
     missed, differ = [], []
-    for s_ in [x for x in acc["stations"] if x["station"] != SELF]:
+    for s_ in [x for x in acc["stations"] if x["station"] not in (SELF, CROSS)]:
         got = by_id.get(s_["station"])
         if got is None:
             missed.append(s_["station"])

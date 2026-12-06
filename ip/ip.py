@@ -237,10 +237,18 @@ def freeze_core():
     return 0
 
 
-def render(rows=None):
+def render(rows=None, write_files=False):
+    """Return the page text. Writing is a separate decision, taken only by --render.
+
+    An earlier version wrote the matrix inside this function, so the self-test -- which
+    renders twice to compare the bytes -- rewrote the matrix as a side effect. In CI the
+    git history is shallow, so the rewritten matrix carried authors of "uncommitted" and
+    the workflow's own dirty-tree check failed: a check that rewrites what it checks.
+    """
     rows = rows if rows is not None else classify_all()[0]
     m = matrix(rows)
-    save(MATRIX, m)
+    if write_files:
+        save(MATRIX, m)
     deps = load(DEPS, {"dependencies": []})["dependencies"]
     con = load(CON, {"contributors": []})["contributors"]
     core = load(CORE, {"frozen": {}}).get("frozen", {})
@@ -316,7 +324,7 @@ def render(rows=None):
 
 def write():
     rows, unmatched = classify_all()
-    open(REGISTER, "w", encoding="utf-8", newline="\n").write(render(rows))
+    open(REGISTER, "w", encoding="utf-8", newline="\n").write(render(rows, write_files=True))
     print("rendered %s and %s from %d tracked files%s"
           % (os.path.basename(REGISTER), os.path.basename(MATRIX), len(rows),
              "" if not unmatched else " (%d unclassified)" % len(unmatched)))
@@ -378,7 +386,11 @@ def selftest():
         "does not forbid" in p
         for p in problems(rows, unmatched, mat, core, deps, con, thin, tw))
 
-    checks["rendering twice gives the same bytes"] = render(rows) == render(copy.deepcopy(rows))
+    before = os.path.getmtime(MATRIX) if os.path.exists(MATRIX) else 0
+    same = render(rows) == render(copy.deepcopy(rows))
+    after = os.path.getmtime(MATRIX) if os.path.exists(MATRIX) else 0
+    checks["rendering twice gives the same bytes"] = same
+    checks["rendering in a self-test does not touch the matrix"] = before == after
 
     for name, ok in checks.items():
         print("  %s %s" % ("ok  " if ok else "FAIL", name))

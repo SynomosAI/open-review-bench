@@ -1,5 +1,5 @@
 {
- "commit": "ae4c1f3e2148078d64a285da122a7e4c2a7cc16a",
+ "commit": "5ce9b5263cdf53ac5cd052f9ab1747c75dc63636",
  "commit_source": "publish/inventory.json",
  "total": 40,
  "passed": 39,
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "29 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "37 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -204,13 +204,13 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "29 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "37 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit 7126aae, 40 stations; 0 problems, 32/39 stations agree"
+   "detail": "6 audit files, commit 5ce9b52, 40 stations; 0 problems, 32/39 stations agree"
   },
   {
    "n": 35,
@@ -240,7 +240,7 @@
    "n": 39,
    "station": "an asset may not move without a signature",
    "ok": true,
-   "detail": "460 files, 4 class(es), 7 core asset(s); 0 problem; self-test 9/9"
+   "detail": "460 files, 4 class(es), 7 core asset(s); 0 problem; self-test 10/10"
   },
   {
    "n": 40,

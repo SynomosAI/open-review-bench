@@ -38,9 +38,12 @@ REQUIREMENTS = os.path.join(HERE, 'requirements.txt')
 
 SELF_STATION = 'audit describes the run'
 # The diagnosis station's verdict is itself computed from the acceptance report, so it cannot
-# be compared against a report the same run produced. Each of the three meta stations excludes
-# the other two; without that they oscillate, which is what happened while building this.
-NO_COMPARE = (SELF_STATION, 'the bench finds its own contradictions')
+# be compared against a report the same run produced. The cross-environment station reads the
+# diagnosis exit code, so it inherits that dependence one step removed. Each of the meta station
+# excludes the others; without that they oscillate, which is what happened while building this
+# -- and again when the cross-environment station was added and this list was not extended.
+CROSS_STATION = 'two machines agree, or someone says why'
+NO_COMPARE = (SELF_STATION, 'the bench finds its own contradictions', CROSS_STATION)
 
 FILES = ('environment.json', 'test-results.json', 'test-results.md', 'reproducibility-report.md',
          'dependency-report.md', 'security-findings.md')
