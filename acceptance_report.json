@@ -1,5 +1,5 @@
 {
- "at": "2026-12-07T00:24:05+0800",
+ "at": "2026-12-07T00:26:32+0800",
  "stations": [
   {
    "station": "environment",
@@ -363,7 +363,7 @@
   {
    "station": "an asset may not move without a signature",
    "ok": true,
-   "detail": "500 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11",
+   "detail": "511 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11",
    "extra": {}
   },
   {

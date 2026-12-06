@@ -1,4 +1,4 @@
-# Acceptance run 2026-12-07T00:24:05+0800
+# Acceptance run 2026-12-07T00:26:32+0800
 
 | # | station | result | detail |
 |---|---|---|---|
@@ -40,7 +40,7 @@
 | 36 | failing is not the same as not being able to test | PASS | 11 states, 10 rules, 13 cases; 0 problem; self-test 14/14 |
 | 37 | the capability list is not larger than the evidence | PASS | 16 capabilities, 14 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s) |
 | 38 | a part may not grow without saying what it costs | PASS | 67 modules, 2 core, 37 uncovered, 41 debt; 0 problem; self-test 9/9 |
-| 39 | an asset may not move without a signature | PASS | 500 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11 |
+| 39 | an asset may not move without a signature | PASS | 511 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11 |
 | 40 | a requirement may not be called done without evidence | PASS | 81 requirements over 10 briefs; 10 accepted; 0 problem; self-test 8/8, 0 unfrozen |
 | 41 | a report that cannot be checked without us is not a credential | PASS | VERIFIED; signer self-test 10/10; one edited byte refused; a compromised key refused; a retirement dated later still lets the report stand |
 | 42 | a rule may not change without a version and a reason | PASS | rule register, 7 self-checks, one semantics id in checker/register/report, and a moved digest refused |
