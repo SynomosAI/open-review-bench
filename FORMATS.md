@@ -10,7 +10,7 @@ One sentence in, one comment out. The comment has **one of four shapes**, and th
 
 | Kind | When | First line |
 |---|---|---|
-| `GAP` | your sentence matches one of the 21 gap cards | ``### `GAP` — this lands on a gap we already admit`` |
+| `GAP` | your sentence matches one of the 23 gap cards | ``### `GAP` — this lands on a gap we already admit`` |
 | `SUBJECT` | your sentence names something we hold records for | ``### `SUBJECT` — we hold records for this`` |
 | `HUMAN` | nothing matched | ``### `HUMAN` — nothing matched, a person has to look`` |
 | `EMPTY` | nothing was written | ``### `EMPTY` — I read nothing`` |

@@ -88,6 +88,17 @@ def facts():
         {"key": "gap_cards_readme", "value": "%s gap cards" % n, "pages": ["README.md"]},
         {"key": "gap_cards_short", "value": "%s cards" % n,
          "pages": ["CONTRIBUTING.md", "docs/coverage.md"]},
+        # Four published pages counted the cards in their own words and the guard did not read them:
+        # TRY.md told a stranger "one of the 21 gaps" for as long as the table held 23, and FORMATS.md,
+        # docs/security.md and docs/formats-standard.md said 21 too. Each wording is its own retyping.
+        {"key": "gap_cards_try", "value": "%s gaps" % n, "pages": ["TRY.md"]},
+        {"key": "gap_cards_formats", "value": "%s gap cards" % n, "pages": ["FORMATS.md"]},
+        {"key": "gap_cards_security", "value": "the %s gap cards" % n, "pages": ["docs/security.md"]},
+        {"key": "gap_cards_zh_readme", "value": "卡共 %s 张" % n, "pages": ["README.zh-CN.md"]},
+        {"key": "gap_split_zh_readme", "value": "覆盖 %s / 同构 %s / 判不了 %s" % (cov, ana, und),
+         "pages": ["README.zh-CN.md"]},
+        {"key": "gap_cards_standard", "value": "the %s cards" % n,
+         "pages": ["docs/formats-standard.md"]},
         {"key": "gap_cards_zh", "value": "%s 张缺口卡" % n, "pages": ["README.md"]},
         {"key": "gap_split", "value": "%s covered / %s analogous / %s undecidable" % (cov, ana, und),
          "pages": ["README.md"]},
@@ -178,6 +189,11 @@ def selftest():
     checks["a_wrong_number_is_detected"] = bool(problems([sentinel]))
     card_sentinel = {"key": "sentinel_cards", "value": "999 gap cards", "pages": ["README.md"]}
     checks["a_wrong_card_count_is_detected"] = bool(problems([card_sentinel]))
+    # A page outside README.md can carry the same retyping, and did: TRY.md, FORMATS.md,
+    # docs/security.md and docs/formats-standard.md counted the cards in their own words.
+    # The sentinel below sits on one of those pages, so a guard that only reads README fails.
+    try_sentinel = {"key": "sentinel_try", "value": "999 gaps", "pages": ["TRY.md"]}
+    checks["a_wrong_count_outside_the_readme_is_detected"] = bool(problems([try_sentinel]))
     good = all(checks.values())
     print(json.dumps({"ok": good, "checks": checks}, ensure_ascii=False, indent=2))
     return 0 if good else 1
