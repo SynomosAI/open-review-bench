@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 171,
+  "count": 174,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -38,6 +38,7 @@
    "audit/reproducibility-report.md",
    "audit/security-findings.md",
    "audit/test-results.md",
+   "autonomy/scenarios.md",
    "complexity_review.md",
    "contributor_rights_policy.md",
    "diagnose/improvement_backlog.md",
@@ -48,6 +49,8 @@
    "docs/aivs-crosswalk.zh-CN.md",
    "docs/audit.md",
    "docs/audit.zh-CN.md",
+   "docs/autonomy-boundary.md",
+   "docs/autonomy-boundary.zh-CN.md",
    "docs/clean-run.md",
    "docs/clean-run.zh-CN.md",
    "docs/complexity.md",
@@ -540,7 +543,7 @@
   }
  },
  "commands": {
-  "count": 124,
+  "count": 125,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -574,11 +577,14 @@
    "audit.py --check": [
     "audit/reproducibility-report.md"
    ],
-   "competitors/check.py --check": [
-    "docs/what-an-action-is.md",
-    "docs/what-an-action-is.zh-CN.md"
+   "autonomy/scenarios.py --check": [
+    "trust_transparency_report.md"
    ],
-   "competitors/check.py --restamp": [
+   "autonomy/scenarios.py --run": [
+    "docs/autonomy-boundary.md",
+    "docs/autonomy-boundary.zh-CN.md"
+   ],
+   "competitors/check.py --check": [
     "docs/what-an-action-is.md",
     "docs/what-an-action-is.zh-CN.md"
    ],

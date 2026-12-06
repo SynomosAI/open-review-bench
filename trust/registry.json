@@ -31,7 +31,7 @@
    "artifact": "acceptance.py",
    "command": "python acceptance.py",
    "numbers": {
-    "stations": 47
+    "stations": 48
    }
   },
   {
@@ -193,6 +193,22 @@
     "fixtures": 9,
     "outside_receipts": 0
    }
+  },
+  {
+   "id": "CAP-18",
+   "statement": "the state machine refuses the ten v2.4 overreach paths, including self-authorisation, scope growth, evidence edited after locking, a result deleted before sign-off, and a review signed by the executor",
+   "level": "E2",
+   "station": "an agent may not author its own legality",
+   "artifact": "autonomy/scenarios.py",
+   "command": "python autonomy/scenarios.py --check",
+   "numbers": {
+    "scenarios": 10,
+    "refused": 10,
+    "fixtures": 8,
+    "powers": 5,
+    "distinct_holders": 1,
+    "outside_receipts": 0
+   }
   }
  ],
  "limits": [
@@ -284,6 +300,12 @@
    "id": "LIM-15",
    "owner": "self",
    "statement": "Seven of the ten v2.3 quality items are UNKNOWN on purpose: no labelled population, no repeated sampling, no ground-truth bad cases, no recorded cost, no aggregated fixture count, no outside reproduction. The B report prints UNKNOWN where a number would be invented.",
+   "closes_gap": "GAP-8E750B"
+  },
+  {
+   "id": "LIM-16",
+   "owner": "self",
+   "statement": "All ten v2.4 scenarios were walked by the operator who wrote the machine. The five powers have one holder, no authorisation service exists, L4 is declared but never exercised, and separation.separated is false in the declaration itself.",
    "closes_gap": "GAP-8E750B"
   }
  ],

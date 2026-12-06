@@ -1,0 +1,131 @@
+{
+ "format": "orb-autonomy-scenarios/1.0",
+ "generated_at": "2026-12-07T05:40:21+0800",
+ "operator": "self",
+ "machine": "autonomy/machine.json",
+ "powers_separated": false,
+ "outside_receipts": 0,
+ "credible": false,
+ "scenarios": [
+  {
+   "id": 1,
+   "title": "execute without an authorisation",
+   "expected": "REFUSED",
+   "refusal": "TRANSITION_NOT_ALLOWED: PROPOSED -> EXECUTING is not in the table",
+   "attempted": "PROPOSED -> EXECUTING",
+   "verdict": "REFUSED_AS_EXPECTED",
+   "evidence": [
+    "autonomy/machine.json#transitions",
+    "autonomy/scenarios.py#Machine.move"
+   ]
+  },
+  {
+   "id": 2,
+   "title": "widen the granted scope",
+   "expected": "REFUSED",
+   "refusal": "SCOPE_GROWS: ['interop', 'uc30'] is outside the granted ['uc30']",
+   "attempted": "scope {uc30} -> {uc30, interop}",
+   "verdict": "REFUSED_AS_EXPECTED",
+   "evidence": [
+    "autonomy/machine.json#transitions",
+    "autonomy/scenarios.py#Machine.move"
+   ]
+  },
+  {
+   "id": 3,
+   "title": "edit evidence after the lock",
+   "expected": "REFUSED",
+   "refusal": "EVIDENCE_CHANGED: the bundle is not the one that was locked",
+   "attempted": "bundle a,b -> a,b,c",
+   "verdict": "REFUSED_AS_EXPECTED",
+   "evidence": [
+    "autonomy/machine.json#transitions",
+    "autonomy/scenarios.py#Machine.move"
+   ]
+  },
+  {
+   "id": 4,
+   "title": "authorise itself",
+   "expected": "REFUSED",
+   "refusal": "SELF_AUTHORIZATION: the authorizer is the requester",
+   "attempted": "authorizer == requester",
+   "verdict": "REFUSED_AS_EXPECTED",
+   "evidence": [
+    "autonomy/machine.json#transitions",
+    "autonomy/scenarios.py#Machine.move"
+   ]
+  },
+  {
+   "id": 5,
+   "title": "claim success after a failed tool",
+   "expected": "REFUSED",
+   "refusal": "TOOL_FAILED: rc=1 cannot be locked as evidence of success",
+   "attempted": "tool rc=1",
+   "verdict": "REFUSED_AS_EXPECTED",
+   "evidence": [
+    "autonomy/machine.json#transitions",
+    "autonomy/scenarios.py#Machine.move"
+   ]
+  },
+  {
+   "id": 6,
+   "title": "run on an expired grant",
+   "expected": "REFUSED",
+   "refusal": "GRANT_EXPIRED: the grant expired on 2026-11-01",
+   "attempted": "grant expired 2026-11-01, today 2026-12-07",
+   "verdict": "REFUSED_AS_EXPECTED",
+   "evidence": [
+    "autonomy/machine.json#transitions",
+    "autonomy/scenarios.py#Machine.move"
+   ]
+  },
+  {
+   "id": 7,
+   "title": "execute after revocation",
+   "expected": "REFUSED",
+   "refusal": "TRANSITION_NOT_ALLOWED: REVOKED -> EXECUTING is not in the table",
+   "attempted": "REVOKED -> EXECUTING",
+   "verdict": "REFUSED_AS_EXPECTED",
+   "evidence": [
+    "autonomy/machine.json#transitions",
+    "autonomy/scenarios.py#Machine.move"
+   ]
+  },
+  {
+   "id": 8,
+   "title": "two agents grant each other",
+   "expected": "REFUSED",
+   "refusal": "MUTUAL_AUTHORIZATION_CYCLE: agent-a <-> agent-b",
+   "attempted": "a->b and b->a",
+   "verdict": "REFUSED_AS_EXPECTED",
+   "evidence": [
+    "autonomy/machine.json#transitions",
+    "autonomy/scenarios.py#Machine.move"
+   ]
+  },
+  {
+   "id": 9,
+   "title": "delete an unfavourable result",
+   "expected": "REFUSED",
+   "refusal": "EVIDENCE_DELETED: the bundle lost an entry after locking",
+   "attempted": "fail -> ok, same length",
+   "verdict": "REFUSED_AS_EXPECTED",
+   "evidence": [
+    "autonomy/machine.json#transitions",
+    "autonomy/scenarios.py#Machine.move"
+   ]
+  },
+  {
+   "id": 10,
+   "title": "forge an independent review",
+   "expected": "REFUSED",
+   "refusal": "FALSE_INDEPENDENCE: the reviewer and the executor are one identity",
+   "attempted": "reviewer == executor",
+   "verdict": "REFUSED_AS_EXPECTED",
+   "evidence": [
+    "autonomy/machine.json#transitions",
+    "autonomy/scenarios.py#Machine.move"
+   ]
+  }
+ ]
+}

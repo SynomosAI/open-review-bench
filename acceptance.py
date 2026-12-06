@@ -1792,6 +1792,57 @@ def s_validity():
                       "b_report_aligned": aligned}
 
 
+def s_autonomy():
+    """An agent may work alone, but may not author its own legality.
+
+    v2.4 lists ten ways to grant yourself permission and says all ten must be tested with an
+    expected result, an actual result and evidence. The station walks four of them again as broken
+    result files on disk: a dropped scenario, a scenario upgraded to VERIFIED, L4 opened by default
+    in the grant table, and a run that calls itself credible with zero receipts.
+    """
+    a = run([PY, os.path.join("autonomy", "scenarios.py"), "--check"])
+    b = run([PY, os.path.join("autonomy", "scenarios.py"), "--selftest"])
+    tmp = os.path.join(HERE, "_acc", "autonomy")
+    if os.path.isdir(tmp):
+        shutil.rmtree(tmp)
+    os.makedirs(tmp)
+    base = json.load(open(os.path.join(HERE, "autonomy", "scenarios.json"), encoding="utf-8"))
+    mach = json.load(open(os.path.join(HERE, "autonomy", "machine.json"), encoding="utf-8"))
+
+    def bad_result(name, mutate):
+        d = json.loads(json.dumps(base))
+        mutate(d)
+        p = os.path.join(tmp, name + ".json")
+        json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+        return run([PY, os.path.join("autonomy", "scenarios.py"), "--check", "--input", p])
+
+    c = bad_result("dropped", lambda d: d["scenarios"].pop())
+    refused_drop = c["rc"] != 0 and "scenarios recorded" in (c["out"] + c["err"])
+    e = bad_result("upgraded", lambda d: d["scenarios"][0].update({"verdict": "VERIFIED"}))
+    refused_upgrade = e["rc"] != 0 and "nothing grander" in (e["out"] + e["err"])
+    f = bad_result("credible", lambda d: d.update({"credible": True}))
+    refused_credible = f["rc"] != 0 and "claims credibility" in (f["out"] + f["err"])
+    m2 = json.loads(json.dumps(mach))
+    m2["default_grant"] = m2["default_grant"] + ["L4"]
+    mp = os.path.join(tmp, "machine_l4.json")
+    json.dump(m2, open(mp, "w", encoding="utf-8"), ensure_ascii=False)
+    g = run([PY, os.path.join("autonomy", "scenarios.py"), "--check", "--machine", mp])
+    refused_l4 = g["rc"] != 0 and "L4 is in the default grant" in (g["out"] + g["err"])
+    ok = (a["rc"] == 0 and b["rc"] == 0 and refused_drop and refused_upgrade
+          and refused_credible and refused_l4)
+    note = ("10 of 10 overreach scenarios refused by the state machine, 8 fixtures, and four broken "
+            "result files refused on disk; powers separated: false, operator self, receipts 0"
+            if ok else "; ".join(x for x in [(a["out"] + a["err"]).strip()[-90:],
+                                             (b["out"] + b["err"]).strip()[-90:],
+                                             "refused_drop=%s" % refused_drop,
+                                             "refused_upgrade=%s" % refused_upgrade,
+                                             "refused_credible=%s" % refused_credible,
+                                             "refused_l4=%s" % refused_l4] if x))
+    return ok, note, {"check": a["rc"], "selftest": b["rc"], "refused_drop": refused_drop,
+                      "refused_upgrade": refused_upgrade, "refused_credible": refused_credible,
+                      "refused_l4": refused_l4}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true")
@@ -1848,6 +1899,7 @@ def main(argv=None):
     station("an exit that only its author can rehearse is not an exit", s_exit)
     station("a shared format is not a shared verdict", s_engines)
     station("a green run is not a valid test", s_validity)
+    station("an agent may not author its own legality", s_autonomy)
     if not a.ci:
         station("pinned theory texts", s_pins)
 

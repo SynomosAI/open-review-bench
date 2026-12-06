@@ -1,9 +1,9 @@
 {
- "commit": "b1dfd1342a34d0ef934794b3a9d2d98a8ce5123b",
+ "commit": "7be322c7f774d04870d1c3e1d6ccaae0814953af",
  "commit_source": "publish/inventory.json",
- "total": 46,
- "passed": 44,
- "failed": 2,
+ "total": 47,
+ "passed": 46,
+ "failed": 1,
  "skipped": 0,
  "generated_by": "audit.py --write",
  "note": "read from acceptance_report.json as written; this file does not re-run the battery",
@@ -18,7 +18,7 @@
    "n": 2,
    "station": "probe self-test",
    "ok": true,
-   "detail": "24 checks"
+   "detail": "28 checks"
   },
   {
    "n": 3,
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "119 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "144 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -185,8 +185,8 @@
   {
    "n": 30,
    "station": "the bench finds its own contradictions",
-   "ok": false,
-   "detail": "10 checks, 2 gaps; 10 check(s), 2 gap(s); 4 problem; self-test 7/7 -- BROKEN report follows the run: report says PASS, now FAIL; BROKEN the gap registry no longer matches the checks; BROKEN self_diagnosis_report.md is stale"
+   "ok": true,
+   "detail": "10 checks, 1 gaps; 10 check(s), 1 gap(s); 0 problem; self-test 7/7"
   },
   {
    "n": 31,
@@ -204,19 +204,19 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "119 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "144 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit b1dfd13, 46 stations; 0 problems, 32/45 stations agree"
+   "detail": "6 audit files, commit 163044b, 47 stations; 0 problems, 32/46 stations agree"
   },
   {
    "n": 35,
    "station": "two machines agree, or someone says why",
-   "ok": false,
-   "detail": "2 run(s), 0 problem(s); self-test 8/8; independent runner rc=1  ] | }, 2 runs, 36 stations, 36 agree, 0 differ"
+   "ok": true,
+   "detail": "2 run(s), 0 problem(s); self-test 8/8, 2 runs, 36 stations, 36 agree, 0 differ"
   },
   {
    "n": 36,
@@ -228,19 +228,19 @@
    "n": 37,
    "station": "the capability list is not larger than the evidence",
    "ok": true,
-   "detail": "17 capabilities, 15 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s)"
+   "detail": "18 capabilities, 16 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s)"
   },
   {
    "n": 38,
    "station": "a part may not grow without saying what it costs",
    "ok": true,
-   "detail": "68 modules, 2 core, 37 uncovered, 41 debt; 0 problem; self-test 9/9"
+   "detail": "69 modules, 2 core, 37 uncovered, 41 debt; 0 problem; self-test 9/9"
   },
   {
    "n": 39,
    "station": "an asset may not move without a signature",
-   "ok": true,
-   "detail": "517 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11"
+   "ok": false,
+   "detail": "535 files, 4 class(es), 8 core asset(s); 6 problem; self-test 10/11; BROKEN autonomy/machine.json has no author in git history | BROKEN autonomy/scenarios.json has no author in git history | BROKEN autonomy/scenarios.md has no author in git history | BROKEN autonomy/scenarios.py has no au"
   },
   {
    "n": 40,
@@ -283,6 +283,12 @@
    "station": "a green run is not a valid test",
    "ok": true,
    "detail": "part B declares 4 layers (ran and completed PROVEN, valid NOT_TESTABLE, credible NOT_REFERENCED), 3 of 10 items measured and 7 UNKNOWN, and refuses a number on an unknown, a measured item with no source, and credibility with 0 receipts"
+  },
+  {
+   "n": 47,
+   "station": "an agent may not author its own legality",
+   "ok": true,
+   "detail": "10 of 10 overreach scenarios refused by the state machine, 8 fixtures, and four broken result files refused on disk; powers separated: false, operator self, receipts 0"
   }
  ]
 }

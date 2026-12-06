@@ -1,5 +1,5 @@
 {
- "at": "2026-12-07T05:32:01+0800",
+ "at": "2026-12-07T07:48:22+0800",
  "stations": [
   {
    "station": "environment",
@@ -10,13 +10,15 @@
   {
    "station": "probe self-test",
    "ok": true,
-   "detail": "24 checks",
+   "detail": "28 checks",
    "extra": {
     "checks": {
      "english_gap_field_hits_card": true,
      "chinese_alias_hits_card": true,
      "unknown_goes_to_a_human": true,
      "empty_asks_for_object": true,
+     "a_bare_sentence_is_told_what_it_did_not_bring": true,
+     "a_full_issue_is_not_nagged": true,
      "never_claims_a_verdict": true,
      "states_its_permissions": true,
      "one_shape_per_outcome": true,
@@ -35,7 +37,9 @@
      "concept_negative_controls": true,
      "a_neighbours_binding_sentence_does_not_reach_the_size_card": true,
      "every_listed_alias_lands_on_its_card": true,
-     "the_three_named_cards_are_still_the_field_only_ones": true,
+     "every_card_can_be_reached_without_its_field_name": true,
+     "the_six_sentences_that_used_to_fall_through_now_land": true,
+     "the_eight_sentences_that_must_not_match_still_do_not": true,
      "the_field_only_count_is_the_rest_of_the_table": true
     }
    }
@@ -196,9 +200,9 @@
   {
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "120 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "144 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 120,
+    "events": 144,
     "problems": 0
    }
   },
@@ -321,19 +325,19 @@
   {
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "120 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "144 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 120,
+    "events": 144,
     "problems": 0
    }
   },
   {
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit b1dfd13, 46 stations; 0 problems, 32/45 stations agree",
+   "detail": "6 audit files, commit 163044b, 47 stations; 0 problems, 32/46 stations agree",
    "extra": {
     "files": 6,
-    "stations": 46
+    "stations": 47
    }
   },
   {
@@ -351,19 +355,19 @@
   {
    "station": "the capability list is not larger than the evidence",
    "ok": true,
-   "detail": "17 capabilities, 15 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s)",
+   "detail": "18 capabilities, 16 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s)",
    "extra": {}
   },
   {
    "station": "a part may not grow without saying what it costs",
    "ok": true,
-   "detail": "68 modules, 2 core, 37 uncovered, 41 debt; 0 problem; self-test 9/9",
+   "detail": "69 modules, 2 core, 37 uncovered, 41 debt; 0 problem; self-test 9/9",
    "extra": {}
   },
   {
    "station": "an asset may not move without a signature",
-   "ok": true,
-   "detail": "517 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11",
+   "ok": false,
+   "detail": "535 files, 4 class(es), 8 core asset(s); 6 problem; self-test 10/11; BROKEN autonomy/machine.json has no author in git history | BROKEN autonomy/scenarios.json has no author in git history | BROKEN autonomy/scenarios.md has no author in git history | BROKEN autonomy/scenarios.py has no au",
    "extra": {}
   },
   {
@@ -437,10 +441,23 @@
     "refused_source": true,
     "b_report_aligned": true
    }
+  },
+  {
+   "station": "an agent may not author its own legality",
+   "ok": true,
+   "detail": "10 of 10 overreach scenarios refused by the state machine, 8 fixtures, and four broken result files refused on disk; powers separated: false, operator self, receipts 0",
+   "extra": {
+    "check": 0,
+    "selftest": 0,
+    "refused_drop": true,
+    "refused_upgrade": true,
+    "refused_credible": true,
+    "refused_l4": true
+   }
   }
  ],
  "passed": 46,
  "skipped": 0,
- "failed": 0,
- "total": 46
+ "failed": 1,
+ "total": 47
 }

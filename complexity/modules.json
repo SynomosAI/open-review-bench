@@ -1003,6 +1003,23 @@
     "python validity/quality.py --check"
    ],
    "covered": true
+  },
+  {
+   "id": "autonomy",
+   "path": "autonomy",
+   "kind": "package",
+   "requirements": [
+    "R48"
+   ],
+   "outcomes": [
+    "O3"
+   ],
+   "purpose": "an agent may run tests by itself, but the machine it runs them through refuses the ten ways an agent grants itself permission, and says in the same file that the five powers are not actually separated",
+   "why_here": "the v2.4 boundary between autonomy and self-authorisation",
+   "contracts": [
+    "python autonomy/scenarios.py --check"
+   ],
+   "covered": true
   }
  ]
 }

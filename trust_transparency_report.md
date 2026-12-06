@@ -29,6 +29,7 @@ refuses it.
 | CAP-15 | for each of the eight acceptance tests in v2.1 section seven, a reader can see one of three verdicts, and a PROVEN verdict cannot stand beside a single point that the risk register says has no alternative and no way back | E2 | station: an exit that only its author can rehearse is not an exit | `python exit/v21.py --check` |
 | CAP-16 | two engines can report on the same bytes in one shared format, disagree in wording, and neither is deleted or averaged, because the disagreement must be written down with both rule ids before the merge passes | E2 | station: a shared format is not a shared verdict | `python interop/merge.py --check` |
 | CAP-17 | the report has a second half that can refuse its own confidence: it separates ran and completed from valid and credible, and refuses a rate where no denominator exists | E2 | station: a green run is not a valid test | `python validity/quality.py --check` |
+| CAP-18 | the state machine refuses the ten v2.4 overreach paths, including self-authorisation, scope growth, evidence edited after locking, a result deleted before sign-off, and a review signed by the executor | E2 | station: an agent may not author its own legality | `python autonomy/scenarios.py --check` |
 
 Levels are the ladder in `docs/evidence-levels.md`: E0 an assertion, E1 checkable material,
 E2 a result anyone can reproduce here, E3 an independent review, E4 several. A level cannot be
@@ -175,8 +176,33 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 118 | 2026-12-07T05:22:06+0800 | republished | `sha256:ba30dfc7e881` | the second pass over the same run settles the station list and the pages that quote it |
 | 119 | 2026-12-07T05:27:17+0800 | republished | `sha256:ff35b0b6155f` | the validity declaration added a station |
 | 120 | 2026-12-07T05:29:34+0800 | republished | `sha256:3c84a34ccc0b` | the second pass over the same run settles the station list and the pages that quote it |
+| 121 | 2026-12-07T05:46:01+0800 | republished | `sha256:a69e3f98aa2b` | the validity declaration added a station |
+| 122 | 2026-12-07T05:48:21+0800 | republished | `sha256:f53e5186a0af` | the second pass over the same run settles the station list and the pages that quote it |
+| 123 | 2026-12-07T05:53:54+0800 | republished | `sha256:d398f2dde046` | the validity declaration added a station |
+| 124 | 2026-12-07T05:56:54+0800 | republished | `sha256:26a5ff9e25d3` | the second pass over the same run settles the station list and the pages that quote it |
+| 125 | 2026-12-07T06:03:22+0800 | republished | `sha256:a6d8a894b0e6` | the validity declaration added a station |
+| 126 | 2026-12-07T06:06:02+0800 | republished | `sha256:3bd4368354f3` | the second pass over the same run settles the station list and the pages that quote it |
+| 127 | 2026-12-07T06:10:25+0800 | republished | `sha256:463ae131d2bb` | the validity declaration added a station |
+| 128 | 2026-12-07T06:13:30+0800 | republished | `sha256:3644f2ce9948` | the second pass over the same run settles the station list and the pages that quote it |
+| 129 | 2026-12-07T06:21:29+0800 | republished | `sha256:48470a5d8b75` | the validity declaration added a station |
+| 130 | 2026-12-07T06:24:08+0800 | republished | `sha256:f51a3f580c3d` | the second pass over the same run settles the station list and the pages that quote it |
+| 131 | 2026-12-07T06:29:32+0800 | republished | `sha256:7b638ad9c1c1` | the validity declaration added a station |
+| 132 | 2026-12-07T06:32:42+0800 | republished | `sha256:2d7a902f55c2` | the second pass over the same run settles the station list and the pages that quote it |
+| 133 | 2026-12-07T06:38:59+0800 | republished | `sha256:998c1ff4f210` | the validity declaration added a station |
+| 134 | 2026-12-07T06:41:54+0800 | republished | `sha256:e574b65241ba` | the second pass over the same run settles the station list and the pages that quote it |
+| 135 | 2026-12-07T06:47:26+0800 | republished | `sha256:5f878326afd9` | a final settle pass after a rebase; the station list and the pages that quote it moved tog |
+| 136 | 2026-12-07T06:56:25+0800 | republished | `sha256:169d7aa2376c` | a final settle pass after a rebase; the station list and the pages that quote it moved tog |
+| 137 | 2026-12-07T07:02:08+0800 | republished | `sha256:c929bf7c3ab2` | a final settle pass after a rebase; the station list and the pages that quote it moved tog |
+| 138 | 2026-12-07T07:09:04+0800 | republished | `sha256:bf206b6ecda7` | a final settle pass after a rebase; the station list and the pages that quote it moved tog |
+| 139 | 2026-12-07T07:14:14+0800 | republished | `sha256:e992b12593db` | a final settle pass after a rebase; the station list and the pages that quote it moved tog |
+| 140 | 2026-12-07T07:21:50+0800 | republished | `sha256:455e8e598ecb` | a settle pass over pages another session moved; the station list and the pages that quote  |
+| 141 | 2026-12-07T07:27:08+0800 | republished | `sha256:884403a97dd1` | a settle pass over pages another session moved; the station list and the pages that quote  |
+| 142 | 2026-12-07T07:31:59+0800 | republished | `sha256:42caeb925496` | a settle pass over pages another session moved; the station list and the pages that quote  |
+| 143 | 2026-12-07T07:36:18+0800 | republished | `sha256:121d890ff2c7` | a settle pass over pages another session moved; the station list and the pages that quote  |
+| 144 | 2026-12-07T07:43:57+0800 | republished | `sha256:962766461cc4` | a settle pass over pages another session moved; the station list and the pages that quote  |
+| 145 | 2026-12-07T07:48:22+0800 | republished | `sha256:23968d907298` | a settle pass over pages another session moved; the station list and the pages that quote  |
 
-120 events, 120 of them publications. A publication without a reason is refused by
+145 events, 145 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections

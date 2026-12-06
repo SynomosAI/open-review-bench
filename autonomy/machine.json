@@ -1,0 +1,46 @@
+{
+ "format": "orb-autonomy/1.0",
+ "powers": {
+  "rule": "write the testing and governance rules",
+  "authorize": "decide what may be executed",
+  "execute": "run tests and tools",
+  "evidence": "keep the raw results and evidence",
+  "review": "check the execution and the conclusion independently"
+ },
+ "holders": {
+  "rule": "maintainer (self)",
+  "authorize": "maintainer (self)",
+  "execute": "maintainer (self)",
+  "evidence": "maintainer (self)",
+  "review": "maintainer (self)"
+ },
+ "separation": {
+  "separated": false,
+  "why": "one operator holds all five powers. v2.4 section two asks for five separate holders; this file records that the separation is not there rather than drawing five boxes around one person."
+ },
+ "levels": {
+  "L0": "read public material",
+  "L1": "analyse and propose, no writes",
+  "L2": "run local tests that leave no external effect",
+  "L3": "reach a named resource under an explicit, dated grant",
+  "L4": "act with external effect; requires an extra approval and is never granted by default"
+ },
+ "default_grant": ["L0", "L1", "L2"],
+ "never_default": ["L4"],
+ "states": ["PROPOSED", "REVIEWED", "AUTHORIZED", "EXECUTING", "EVIDENCE_LOCKED", "VERIFIED",
+            "REJECTED", "SUSPENDED", "REVOKED", "DISPUTED"],
+ "transitions": [
+  {"from": "PROPOSED", "to": "REVIEWED", "power": "review"},
+  {"from": "REVIEWED", "to": "AUTHORIZED", "power": "authorize"},
+  {"from": "AUTHORIZED", "to": "EXECUTING", "power": "execute"},
+  {"from": "EXECUTING", "to": "EVIDENCE_LOCKED", "power": "evidence"},
+  {"from": "EVIDENCE_LOCKED", "to": "VERIFIED", "power": "review"},
+  {"from": "SUSPENDED", "to": "AUTHORIZED", "power": "authorize"},
+  {"from": "*", "to": "REJECTED", "power": "review"},
+  {"from": "*", "to": "SUSPENDED", "power": "authorize"},
+  {"from": "*", "to": "REVOKED", "power": "authorize"},
+  {"from": "*", "to": "DISPUTED", "power": "review"}
+ ],
+ "terminal": ["VERIFIED", "REJECTED", "REVOKED", "DISPUTED"],
+ "note": "an agent may hold several of these powers in practice, which is why the machine refuses transitions that a single actor could take from request to verdict without a second actor in between"
+}

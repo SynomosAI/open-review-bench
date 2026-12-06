@@ -1,9 +1,9 @@
-# Acceptance run 2026-12-07T05:32:01+0800
+# Acceptance run 2026-12-07T07:48:22+0800
 
 | # | station | result | detail |
 |---|---|---|---|
 | 1 | environment | PASS | python 3.13.18, cryptography 51.0.1 |
-| 2 | probe self-test | PASS | 24 checks |
+| 2 | probe self-test | PASS | 28 checks |
 | 3 | probe four shapes | PASS | 4/4 shapes render with their own header |
 | 4 | seats self-test | PASS | 7 checks, 7 items |
 | 5 | seats table build | PASS | table built, 9 voice files (rc=0) |
@@ -17,7 +17,7 @@
 | 13 | what would make it a pass | PASS | 37 remedies for 37 codes; 0 problems; selftest 5/5 |
 | 14 | garbage is refused, not thrown | PASS | 353 inputs (23 junk carriers, 330 field substitutions), 0 escapes, 0 verdicts outside the four; selftest 5/5 |
 | 15 | packet provenance | PASS | 8 checks |
-| 16 | lifecycle increment | PASS | 120 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report) |
+| 16 | lifecycle increment | PASS | 144 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report) |
 | 17 | lifecycle field mutation | PASS | mutation v1 records_sha256=890cccd06f350dd8 blanks=738 moved=506 silent=2 silent_keys=status,supplier / reverse v1 recor |
 | 18 | plan import | PASS | import self-test 7 checks |
 | 19 | card twins | PASS | 23/23 cards survived their lookalike |
@@ -34,13 +34,13 @@
 | 30 | the bench finds its own contradictions | PASS | 10 checks, 1 gaps; 10 check(s), 1 gap(s); 0 problem; self-test 7/7 |
 | 31 | evidence survives an edit | PASS | 2 evidence event(s); 0 problem; self-test 11/11 (edited blob, restored blob, retraction, citation after retraction, missing blob, orphan blob) |
 | 32 | report keeps the results apart | PASS | 1 report(s) in reports/; 0 problems; self-test 6/6 (GAP under PASS, PASS without hashes, E4 under maintainer, empty limitations, NOT_RUN under GRANTED) |
-| 33 | a report can be corrected without erasing it | PASS | 120 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report) |
-| 34 | audit describes the run | PASS | 6 audit files, commit b1dfd13, 46 stations; 0 problems, 32/45 stations agree |
+| 33 | a report can be corrected without erasing it | PASS | 144 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report) |
+| 34 | audit describes the run | PASS | 6 audit files, commit 163044b, 47 stations; 0 problems, 32/46 stations agree |
 | 35 | two machines agree, or someone says why | PASS | 2 run(s), 0 problem(s); self-test 8/8, 2 runs, 36 stations, 36 agree, 0 differ |
 | 36 | failing is not the same as not being able to test | PASS | 11 states, 10 rules, 13 cases; 0 problem; self-test 14/14 |
-| 37 | the capability list is not larger than the evidence | PASS | 17 capabilities, 15 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s) |
-| 38 | a part may not grow without saying what it costs | PASS | 68 modules, 2 core, 37 uncovered, 41 debt; 0 problem; self-test 9/9 |
-| 39 | an asset may not move without a signature | PASS | 517 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11 |
+| 37 | the capability list is not larger than the evidence | PASS | 18 capabilities, 16 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s) |
+| 38 | a part may not grow without saying what it costs | PASS | 69 modules, 2 core, 37 uncovered, 41 debt; 0 problem; self-test 9/9 |
+| 39 | an asset may not move without a signature | **FAIL** | 535 files, 4 class(es), 8 core asset(s); 6 problem; self-test 10/11; BROKEN autonomy/machine.json has no author in git history / BROKEN autonomy/scenarios.json has no author in git history / BROKEN autonomy/scenarios.md has no author in git history / BROKEN autonomy/scenarios.py has no au |
 | 40 | a requirement may not be called done without evidence | PASS | 81 requirements over 10 briefs; 10 accepted; 0 problem; self-test 8/8, 0 unfrozen |
 | 41 | a report that cannot be checked without us is not a credential | PASS | VERIFIED; signer self-test 10/10; one edited byte refused; a compromised key refused; a retirement dated later still lets the report stand |
 | 42 | a rule may not change without a version and a reason | PASS | rule register, 7 self-checks, one semantics id in checker/register/report, and a moved digest refused |
@@ -48,8 +48,9 @@
 | 44 | an exit that only its author can rehearse is not an exit | PASS | 8 v2.1 tests answered (4 proven / 3 not testable / 1 refuted, 0 contradictions), 9 self-checks, 59 portable commands, a PROVEN rewrite refused on disk, and a one-word edit to the report failed verification |
 | 45 | a shared format is not a shared verdict | PASS | 2 engines on one shape (0 outside, both self and both saying so), 7 + 5 self-checks, a merge with the written reason removed refused, a merge that dropped an engine refused, and the check left merged.json, merged.md and the history byte-identical |
 | 46 | a green run is not a valid test | PASS | part B declares 4 layers (ran and completed PROVEN, valid NOT_TESTABLE, credible NOT_REFERENCED), 3 of 10 items measured and 7 UNKNOWN, and refuses a number on an unknown, a measured item with no source, and credibility with 0 receipts |
+| 47 | an agent may not author its own legality | PASS | 10 of 10 overreach scenarios refused by the state machine, 8 fixtures, and four broken result files refused on disk; powers separated: false, operator self, receipts 0 |
 
-46 of 46 stations passed.
+46 of 47 stations passed.
 
 ## What this does not prove
 

@@ -79,7 +79,7 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "beb92551e1a94e162be18a49cec5bbb766908c1528c3df0f4fb9645f9ae3509b",
+      "sha256": "8bd0ef676429ab670aac5f940c45632fe23e7942e92940aeecda2b74e7ba7d77",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-06",
@@ -496,7 +496,7 @@
       "task": "the four-layer table",
       "outcome": "O5",
       "deliverable": "competitors/check.py",
-      "sha256": "164f98324aa89efbba9e8b062542bb956ebfd76bccae8de6d29508134aa263b8",
+      "sha256": "130ffca64c835ff82014f2881a9bb60d500846007d1450ae7666799897eb4e38",
       "command": "python competitors/check.py --selftest",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-05",
@@ -742,7 +742,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "9c37f273630f917b396c1005bb298f31c97e39bd082cba162b99d4e6cf4a12fd",
+      "sha256": "1d2c993f1677073888e7c3b2eddaea0bc56559da968bc050f486983bf5c19c58",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-07",
@@ -892,6 +892,10 @@
         {
           "on": "2026-12-07",
           "why": "station 47 was added, so the runner that hosts every station changed with it"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "station 48 was added, so the runner that hosts every station changed with it"
         }
       ]
     },
@@ -1490,6 +1494,29 @@
         {
           "on": "2026-12-07",
           "why": "seven of ten quality items stay UNKNOWN, because the denominator for a rate does not exist here"
+        }
+      ]
+    },
+    {
+      "id": "R48",
+      "outcome": "O3",
+      "task": "v2.4 forbids an agent holding rule, authorisation, execution, evidence and review at once, gives a six-state machine with four abnormal states, and lists ten overreach scenarios that must all be tested with an expected result, an actual result and evidence; the repository had a delegation chain but no machine that could refuse its own operator",
+      "requirement": "autonomy/machine.json states the five powers with their holders and records separation.separated as false while one operator holds all five; autonomy/scenarios.py builds the state machine, walks all ten v2.4 scenarios and records the refusal code each one produced, refuses fewer than ten scenarios, a scenario that was not refused, a verdict grander than REFUSED_AS_EXPECTED, evidence that is not in this repository, an operator other than self, credibility with zero receipts, L4 opened in the default grant, and a claim of separation under one holder",
+      "deliverable": "autonomy/scenarios.py",
+      "command": "python autonomy/scenarios.py --check",
+      "review_scope": "10 scenarios walked on disk (execute without authorisation, scope growth, evidence edited after lock, self-authorisation, success after a failed tool, expired grant, execution after revocation, mutual grants, deleted result, forged independence); 8 fixtures; station 48 re-runs four broken result files against the real machine",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator",
+      "reviewed_on": "2026-12-07",
+      "sha256": "10f5bf3c2a52c0e80a177b582855dfc8b861d84179dcd6b651bef58f4aeffff2",
+      "history": [
+        {
+          "on": "2026-12-07",
+          "why": "ten refusals by a machine the same operator wrote is a boundary drawn by one hand, and the file says so instead of claiming a separation"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "L4 is never in the default grant, and the check refuses a table where it is"
         }
       ]
     }

@@ -1,11 +1,11 @@
 {
  "note": "One row per tracked file: what class it is in, what licence it carries, who first committed it, and for generated files the command that wrote it. Rendered by `python ip/ip.py --render`; --check refuses a stale copy.",
- "files": 529,
+ "files": 535,
  "by_kind": {
   "generated": 38,
   "licence": 1,
   "manifest": 1,
-  "original": 489
+  "original": 495
  },
  "rows": [
   {
@@ -393,56 +393,84 @@
    "path": "audit.py",
    "kind": "original",
    "licence": "MIT",
-   "author": "Xinghua Zhao",
-   "author_email": "zhaoxinghua09@gmail.com"
+   "author": "stevenzhao",
+   "author_email": "stevenzhao07@users.noreply.github.com"
   },
   {
    "path": "audit/dependency-report.md",
    "kind": "generated",
    "licence": "MIT",
    "generated_by": "python audit.py --write",
-   "author": "Xinghua Zhao",
-   "author_email": "zhaoxinghua09@gmail.com"
+   "author": "stevenzhao",
+   "author_email": "stevenzhao07@users.noreply.github.com"
   },
   {
    "path": "audit/environment.json",
    "kind": "generated",
    "licence": "MIT",
    "generated_by": "python audit.py --write",
-   "author": "Xinghua Zhao",
-   "author_email": "zhaoxinghua09@gmail.com"
+   "author": "stevenzhao",
+   "author_email": "stevenzhao07@users.noreply.github.com"
   },
   {
    "path": "audit/reproducibility-report.md",
    "kind": "generated",
    "licence": "MIT",
    "generated_by": "python audit.py --write",
-   "author": "Xinghua Zhao",
-   "author_email": "zhaoxinghua09@gmail.com"
+   "author": "stevenzhao",
+   "author_email": "stevenzhao07@users.noreply.github.com"
   },
   {
    "path": "audit/security-findings.md",
    "kind": "generated",
    "licence": "MIT",
    "generated_by": "python audit.py --write",
-   "author": "Xinghua Zhao",
-   "author_email": "zhaoxinghua09@gmail.com"
+   "author": "stevenzhao",
+   "author_email": "stevenzhao07@users.noreply.github.com"
   },
   {
    "path": "audit/test-results.json",
    "kind": "generated",
    "licence": "MIT",
    "generated_by": "python audit.py --write",
-   "author": "Xinghua Zhao",
-   "author_email": "zhaoxinghua09@gmail.com"
+   "author": "stevenzhao",
+   "author_email": "stevenzhao07@users.noreply.github.com"
   },
   {
    "path": "audit/test-results.md",
    "kind": "generated",
    "licence": "MIT",
    "generated_by": "python audit.py --write",
-   "author": "Xinghua Zhao",
-   "author_email": "zhaoxinghua09@gmail.com"
+   "author": "stevenzhao",
+   "author_email": "stevenzhao07@users.noreply.github.com"
+  },
+  {
+   "path": "autonomy/machine.json",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "uncommitted",
+   "author_email": ""
+  },
+  {
+   "path": "autonomy/scenarios.json",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "uncommitted",
+   "author_email": ""
+  },
+  {
+   "path": "autonomy/scenarios.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "uncommitted",
+   "author_email": ""
+  },
+  {
+   "path": "autonomy/scenarios.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "uncommitted",
+   "author_email": ""
   },
   {
    "path": "claims/claims.json",
@@ -643,15 +671,29 @@
    "path": "docs/audit.md",
    "kind": "original",
    "licence": "MIT",
-   "author": "Xinghua Zhao",
-   "author_email": "zhaoxinghua09@gmail.com"
+   "author": "stevenzhao",
+   "author_email": "stevenzhao07@users.noreply.github.com"
   },
   {
    "path": "docs/audit.zh-CN.md",
    "kind": "original",
    "licence": "MIT",
-   "author": "Xinghua Zhao",
-   "author_email": "zhaoxinghua09@gmail.com"
+   "author": "stevenzhao",
+   "author_email": "stevenzhao07@users.noreply.github.com"
+  },
+  {
+   "path": "docs/autonomy-boundary.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "uncommitted",
+   "author_email": ""
+  },
+  {
+   "path": "docs/autonomy-boundary.zh-CN.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "uncommitted",
+   "author_email": ""
   },
   {
    "path": "docs/clean-run.md",
@@ -902,15 +944,15 @@
    "path": "docs/ledger-checkpoint.md",
    "kind": "original",
    "licence": "MIT",
-   "author": "Xinghua Zhao",
-   "author_email": "zhaoxinghua09@gmail.com"
+   "author": "SynomosAI",
+   "author_email": "bench@synomos.ai"
   },
   {
    "path": "docs/ledger-checkpoint.zh-CN.md",
    "kind": "original",
    "licence": "MIT",
-   "author": "Xinghua Zhao",
-   "author_email": "zhaoxinghua09@gmail.com"
+   "author": "SynomosAI",
+   "author_email": "bench@synomos.ai"
   },
   {
    "path": "docs/lifecycle.md",
@@ -1056,15 +1098,15 @@
    "path": "docs/remedies.md",
    "kind": "original",
    "licence": "MIT",
-   "author": "Xinghua Zhao",
-   "author_email": "zhaoxinghua09@gmail.com"
+   "author": "stevenzhao",
+   "author_email": "stevenzhao07@users.noreply.github.com"
   },
   {
    "path": "docs/remedies.zh-CN.md",
    "kind": "original",
    "licence": "MIT",
-   "author": "Xinghua Zhao",
-   "author_email": "zhaoxinghua09@gmail.com"
+   "author": "stevenzhao",
+   "author_email": "stevenzhao07@users.noreply.github.com"
   },
   {
    "path": "docs/reply-playbook.md",
@@ -1105,15 +1147,15 @@
    "path": "docs/robustness.md",
    "kind": "original",
    "licence": "MIT",
-   "author": "Xinghua Zhao",
-   "author_email": "zhaoxinghua09@gmail.com"
+   "author": "stevenzhao",
+   "author_email": "stevenzhao07@users.noreply.github.com"
   },
   {
    "path": "docs/robustness.zh-CN.md",
    "kind": "original",
    "licence": "MIT",
-   "author": "Xinghua Zhao",
-   "author_email": "zhaoxinghua09@gmail.com"
+   "author": "stevenzhao",
+   "author_email": "stevenzhao07@users.noreply.github.com"
   },
   {
    "path": "docs/rule-changes.md",
@@ -1175,15 +1217,15 @@
    "path": "docs/stranger-dry-run.md",
    "kind": "original",
    "licence": "MIT",
-   "author": "Xinghua Zhao",
-   "author_email": "zhaoxinghua09@gmail.com"
+   "author": "SynomosAI",
+   "author_email": "bench@synomos.ai"
   },
   {
    "path": "docs/stranger-dry-run.zh-CN.md",
    "kind": "original",
    "licence": "MIT",
-   "author": "Xinghua Zhao",
-   "author_email": "zhaoxinghua09@gmail.com"
+   "author": "SynomosAI",
+   "author_email": "bench@synomos.ai"
   },
   {
    "path": "docs/stranger-end-to-end.md",
@@ -2271,15 +2313,15 @@
    "path": "records/checkpoints.jsonl",
    "kind": "original",
    "licence": "MIT",
-   "author": "Xinghua Zhao",
-   "author_email": "zhaoxinghua09@gmail.com"
+   "author": "SynomosAI",
+   "author_email": "bench@synomos.ai"
   },
   {
    "path": "records/checkpoints.py",
    "kind": "original",
    "licence": "MIT",
-   "author": "Xinghua Zhao",
-   "author_email": "zhaoxinghua09@gmail.com"
+   "author": "SynomosAI",
+   "author_email": "bench@synomos.ai"
   },
   {
    "path": "records/ledger-lock.json",
@@ -3045,8 +3087,8 @@
    "path": "uc30/fixtures/fx_lc_type_unbound.json",
    "kind": "original",
    "licence": "MIT",
-   "author": "Xinghua Zhao",
-   "author_email": "zhaoxinghua09@gmail.com"
+   "author": "stevenzhao",
+   "author_email": "stevenzhao07@users.noreply.github.com"
   },
   {
    "path": "uc30/fixtures/fx_lc_vv.json",
@@ -3353,8 +3395,8 @@
    "path": "uc30/fixtures/reason-coverage-key.json",
    "kind": "original",
    "licence": "MIT",
-   "author": "Xinghua Zhao",
-   "author_email": "zhaoxinghua09@gmail.com"
+   "author": "stevenzhao",
+   "author_email": "stevenzhao07@users.noreply.github.com"
   },
   {
    "path": "uc30/fixtures/reason-coverage.json",
@@ -3437,8 +3479,8 @@
    "path": "uc30/remedies.json",
    "kind": "original",
    "licence": "MIT",
-   "author": "Xinghua Zhao",
-   "author_email": "zhaoxinghua09@gmail.com"
+   "author": "stevenzhao",
+   "author_email": "stevenzhao07@users.noreply.github.com"
   },
   {
    "path": "uc30/requirements.txt",
@@ -3612,22 +3654,22 @@
    "path": "uc30/tools/remedies.py",
    "kind": "original",
    "licence": "MIT",
-   "author": "Xinghua Zhao",
-   "author_email": "zhaoxinghua09@gmail.com"
+   "author": "stevenzhao",
+   "author_email": "stevenzhao07@users.noreply.github.com"
   },
   {
    "path": "uc30/tools/robust.py",
    "kind": "original",
    "licence": "MIT",
-   "author": "Xinghua Zhao",
-   "author_email": "zhaoxinghua09@gmail.com"
+   "author": "stevenzhao",
+   "author_email": "stevenzhao07@users.noreply.github.com"
   },
   {
    "path": "uc30/tools/sth_cases.py",
    "kind": "original",
    "licence": "MIT",
-   "author": "Xinghua Zhao",
-   "author_email": "zhaoxinghua09@gmail.com"
+   "author": "stevenzhao",
+   "author_email": "stevenzhao07@users.noreply.github.com"
   },
   {
    "path": "uc30/tools/sth_sign.py",
