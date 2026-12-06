@@ -17,7 +17,7 @@ The draft is `draft-stone-aivs-01`, published 4 September 2026, an individual su
 | Ed25519 signature over the chain hash, `session_sig.txt` (§5) | `ORB-REPORT-0001.json.sig` over the report bytes, key `trust/keys/report-signing-2026.pub.pem` | yes in kind | theirs is optional and self-asserted; ours refuses to run without a revocation table beside the key |
 | `verify.py`, stdlib only, inside the bundle (§6.7) | `offline_verifier/verify.py` | yes in kind | both run offline with no install; ours prints one line per fact and exits 0 only when every fact holds, theirs exits 0 on chain-plus-signature |
 | AIVS-Micro - six fields, about 200 bytes, for one URL (§7) | nothing | **no** | we have no short form. The flow is built and verified below; the object still does not exist here |
-| `previous_bundle_hash` bundle chaining (§6.8) and `merkle_tree.json` (§6.9) | nothing | **no** | the other unmapped flow; our chain has no per-page tree |
+| `previous_bundle_hash` bundle chaining (§6.8) and `merkle_tree.json` (§6.9) | nothing | **no** | built and broken below; we have no per-bundle chain and no per-page tree |
 | Exit codes 0 and 1 (§8.3) | 0 and non-zero | close | theirs collapses "signature library missing" and "signature wrong" into pass and fail; ours has a third outcome and says which fact failed |
 
 ## One flow, both sides: §8, verification
@@ -81,8 +81,25 @@ Three things that only show up when you run it rather than read it.
 
 None of this is a defect in their design so much as the cost of a two-hundred-byte proof: it can carry five facts, and it carries exactly those five.
 
+## The bundle chain, walked
+
+Section 6.8 is one sentence of format and one of intent: each bundle may carry `previous_bundle_hash.txt`, the SHA-256 of the prior `.tar.gz`, and the series then forms "a tamper-evident sequence". We built two bundles to the section 6.1 layout, two rows each, chained the second to the first, and ran three things on 2026-12-07.
+
+| What we did | Result |
+|---|---|
+| verify bundle 1 on its own (rows, chain hash, Ed25519) | PASS |
+| verify bundle 2, whose `previous_bundle_hash` equals bundle 1's file hash | PASS, and the link matches |
+| delete bundle 1, verify bundle 2 alone | PASS |
+| re-pack bundle 1's identical contents with a different modification time, re-hash | **different hash** |
+
+Two findings, and the second is the one that matters.
+
+**The series can be truncated without a trace.** Delete the first bundle and the second still verifies: its rows, chain hash and signature are untouched, and `previous_bundle_hash` is a field nobody can check when the predecessor is gone. The draft's completeness claim in section 9.1 - no actions inserted or deleted - holds inside a bundle. Across a series it holds only if someone keeps the series, and the format gives no way to say how long it should have been. This is the same shape as the boundary the memory-integrity bench states about a lock stored beside the data it protects: the check is as good as the copy of the world you are handed.
+
+**The link is a hash of a container, not of content.** `previous_bundle_hash` is the SHA-256 of the `.tar.gz` file. Gzip headers carry a modification time; tar headers carry one per entry. Re-packing the same audit log, the same manifest and the same signature reproduced a different hash in our run, so the link broke with nothing in the record changed. A recipient who re-packs what they were sent cannot recover the chain, and neither can an archive that normalises timestamps. Their section 6.8 is optional, so this costs nothing until someone relies on it - and then it costs the chain.
+
 ## What this walk did not do
 
 We did not build a bundle with their reference implementation, and we did not run their `verify.py` on their artefacts. We read the draft and traced its algorithm against our own verifier's code. If a reader wants a stronger comparison than reading, the way to get it is to run their verifier on a bundle they produced and publish the output - and that receipt has to come from someone other than us.
 
-No closure is recorded for the `aivs` row on this page. One flow, per-bundle chaining, is still only read. The Micro flow is built and verified above, but a transcript is not a shipped object: the row's gap is that we have no short form of our own, and that has not changed.
+All four of their components are now walked, and no closure is recorded for the `aivs` row. What the walk changed is what the gap says. It is no longer that we have not read them; it is that their unit is one action inside a session and ours is one instrument run on one case, and nothing in this table says what our equivalent of an action is. A crosswalk that stops at terms and flows leaves that unmapped, and that is the honest residue.

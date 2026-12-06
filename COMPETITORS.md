@@ -154,7 +154,7 @@ The 9 rows whose quotation does not mention the gap it is used for: agt-audit-co
   - what it cannot be used to support, from the closed list: no_parser
   - the phrase in that quote which speaks to the gap: "definition of the respective authorization details type" - and the quote itself does not mention that capability
     the page names it 0 time(s), in 0 whole sentence(s) that open after a stop - measured, not argued (probe)
-- **draft-stone-aivs** — Conceptual, read 2026-12-06 — <https://datatracker.ietf.org/doc/html/draft-stone-aivs> — we lack: a mapping of the one flow we have not walked: docs/aivs-crosswalk.md maps the verification flow term by term and builds their Micro proof, but per-bundle chaining is still only read — found only after collapsing line breaks: quote, passed-over sentence
+- **draft-stone-aivs** — Conceptual, read 2026-12-06 — <https://datatracker.ietf.org/doc/html/draft-stone-aivs> — we lack: a mapping at the unit their log counts in: docs/aivs-crosswalk.md maps their terms and all four of their flows, but their unit is one action inside a session and ours is one instrument run, and nothing in the table says what our action is — found only after collapsing line breaks: quote, passed-over sentence
   - what they specify: an audit/attestation vocabulary with issuer, subject and relying-party roles, and a registry of identifiers
   - what would close this gap: a crosswalk between their terms and ours, term by term, published (who could bring it: us)
   - in their words (sentence): "Implementations MUST check the aivs_version field in manifest.json to determine which serialization to apply during verification."

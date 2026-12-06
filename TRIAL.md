@@ -1686,3 +1686,32 @@ None of that is a defect so much as the arithmetic of a small proof: five facts 
 five. I put the section on the page with the exact payload and the four results, and I still record
 no closure. The row's gap is that we have no short form of our own; building one for a transcript
 does not give us one to ship.
+
+## day 71 - the last flow, and the gap that turned out to be two
+
+Section 6.8 of their draft is one optional file: each bundle may carry the SHA-256 of the bundle
+before it. I built two bundles to their section 6.1 layout, chained the second to the first, and ran
+four things. All four behaved as the text implies, and two of them behaved worse than the text
+implies.
+
+Deleting the first bundle leaves the second verifying. Rows, chain hash, signature: all intact.
+`previous_bundle_hash` is a field nobody can check when its referent is gone, and the format has no
+way to say how long a series should have been. Their completeness claim is written for one bundle, so
+the draft is not wrong; the reader who takes 'a tamper-evident sequence' at face value is.
+
+The link is the hash of a container, not of content. Gzip and tar headers carry modification times,
+so re-packing the identical audit log, manifest and signature produced a different hash and the link
+broke with the record unchanged. Two readers holding the same bytes cannot agree on the chain unless
+they also hold the same container.
+
+And then the thing this round was supposed to settle. For five rounds I have been closing the aivs
+gap one flow at a time, on the theory that the crosswalk was the only gap in the table we could close
+by ourselves. Walking the fourth flow made the theory false in an interesting way: what is left is not
+a flow we have not read. It is that their log counts actions and ours counts runs, and the table has
+never said what our action is. So the gap is still `no_mapping`, with a different sentence - a mapping
+at their unit, not a reading of their flows - and no closure is recorded.
+
+I would rather have closed it. But the closure column was built to refuse exactly this: a table that
+records a closure of the gap it still names has begun lying in a way the reader cannot see. Its first
+honest use is to report that the gap we thought was closable is two gaps, and one of them is not ours
+to close by reading.
