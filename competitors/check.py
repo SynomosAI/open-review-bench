@@ -698,6 +698,8 @@ def problems(doc=None):
             out.append("the page does not say where its quotations begin and end")
         if pin_note(doc) not in page_text:
             out.append("the page does not say whether its citations name a version")
+        if place_note(doc) not in page_text:
+            out.append("the page does not say whether a citation points at a place")
         if schema_note(doc) not in page_text:
             out.append("the page does not say what a row can and cannot record")
         if label_evidence_note(doc) not in page_text:
@@ -774,6 +776,8 @@ def problems(doc=None):
             out.append("the Chinese page does not say where its quotations begin and end")
         if pin_note_zh(doc) not in zh:
             out.append("the Chinese page does not say whether its citations name a version")
+        if place_note_zh(doc) not in zh:
+            out.append("the Chinese page does not say whether a citation points at a place")
         if schema_note_zh(doc) not in zh:
             out.append("the Chinese page does not say what a row can and cannot record")
         if label_evidence_note_zh(doc) not in zh:
@@ -2089,6 +2093,75 @@ def pin_note_zh(doc):
     return out
 
 
+def link_place(doc):
+    """Whether a citation points at a place, or only at a document.
+
+    A fragment in the URL is the only thing a reader can click that lands on the sentence.
+    Where there is none, what stands in for a location is the anchor word, which a reader can
+    use only by searching the page for it -- and only while the page still contains it.
+    """
+    out = {}
+    for r in doc["rows"]:
+        u = str(r.get("url") or "")
+        a = str(r.get("anchor") or "")
+        q = str(r.get("quote") or "")
+        out[r.get("id")] = {
+            "fragment": "#" in u,
+            "anchor": bool(a),
+            "in_quote": bool(a) and a.lower() in q.lower(),
+            "chars": int(r.get("body_chars") or 0),
+        }
+    return out
+
+
+def place_note(doc):
+    p = link_place(doc)
+    if not p:
+        return "No row carries a citation, so nothing is said about whether it points anywhere."
+    n = len(p)
+    frag = sorted(i for i, v in p.items() if v["fragment"])
+    sizes = sorted(v["chars"] for v in p.values() if v["chars"])
+    inq = sorted(i for i, v in p.items() if v["in_quote"])
+    noa = sorted(i for i, v in p.items() if not v["anchor"])
+    out = ("A citation here names a document and not a place: %d of %d addresses carry a fragment, so a reader "
+           "who wants to see the sentence has to find it in the page himself."
+           % (len(frag), n))
+    if sizes:
+        mid = sizes[len(sizes) // 2] if len(sizes) % 2 else (sizes[len(sizes) // 2 - 1] + sizes[len(sizes) // 2]) // 2
+        out += (" The largest of those pages is %s characters and the middle one %s, which is a search and not a "
+                "link." % (format(sizes[-1], ","), format(mid, ",")))
+    out += (" What stands in for a location is a word to search for, and for %d of %d rows that word already "
+            "appears inside the quotation (%s), so it locates nothing the quotation had not already located."
+            % (len(inq), n, ", ".join(inq) or "none"))
+    if noa:
+        out += " %d row%s carr%s no such word at all (%s)." % (
+            len(noa), "" if len(noa) == 1 else "s", "ies" if len(noa) == 1 else "y", ", ".join(noa))
+    return out
+
+
+def place_note_zh(doc):
+    p = link_place(doc)
+    if not p:
+        return "没有一行带引用，这里不谈它指不指得到一个位置。"
+    n = len(p)
+    frag = sorted(i for i, v in p.items() if v["fragment"])
+    sizes = sorted(v["chars"] for v in p.values() if v["chars"])
+    inq = sorted(i for i, v in p.items() if v["in_quote"])
+    noa = sorted(i for i, v in p.items() if not v["anchor"])
+    out = ("这里的引用指的是一份文档，不是一个位置：%d / %d 个地址带锚点，想要看到那句话，读者得自己在页面里找。"
+           % (len(frag), n))
+    if sizes:
+        mid = sizes[len(sizes) // 2] if len(sizes) % 2 else (sizes[len(sizes) // 2 - 1] + sizes[len(sizes) // 2]) // 2
+        out += "这些页面里最大的一份 %s 字、中间那份 %s 字，那是搜索，不是链接。" % (
+            format(sizes[-1], ","), format(mid, ","))
+    out += ("顶替位置的，是一个拿来搜的词；而 %d / %d 行的这个词本来就出现在引文里（%s），"
+            "所以它没能定位到引文之外任何东西。"
+            % (len(inq), n, "、".join(inq) or "无"))
+    if noa:
+        out += "另有 %d 行连这个词都没有（%s）。" % (len(noa), "、".join(noa))
+    return out
+
+
 def aspect_rows(doc):
     tally = {}
     for r in doc["rows"]:
@@ -3097,6 +3170,7 @@ def zh_block(doc=None):
     out.append(quote_length_note_zh(doc))
     out.append(edge_note_zh(doc))
     out.append(pin_note_zh(doc))
+    out.append(place_note_zh(doc))
     out.append("")
     out.append(aspect_note_zh(doc))
     out.append("")
@@ -3248,6 +3322,7 @@ def render(doc=None):
     out.append(quote_length_note(doc))
     out.append(edge_note(doc))
     out.append(pin_note(doc))
+    out.append(place_note(doc))
     out.append("")
     out.append(aspect_note(doc))
     out.append("")
@@ -3799,6 +3874,16 @@ def selftest():
         and "The other 1 name none (b)" in pin_note(_p)
         and "2 / 3 个网址带着版本号" in pin_note_zh(_p)
         and "still only a string" in pin_note(_p))
+    _pl = {"rows": [{"id": "a", "url": "https://x.org/p", "anchor": "attenuation", "quote": "attenuation is",
+                     "body_chars": 1200},
+                    {"id": "b", "url": "https://x.org/p#s2", "anchor": "narrowing", "body_chars": 50},
+                    {"id": "c", "url": "https://x.org/q", "quote": "nothing"}]}
+    c["a_citation_that_points_at_a_place_is_told_apart"] = (
+        "1 of 3 addresses carry a fragment" in place_note(_pl)
+        and "1,200 characters" in place_note(_pl)
+        and "for 1 of 3 rows that word already" in place_note(_pl)
+        and "1 row carries no such word at all (c)" in place_note(_pl)
+        and "1 / 3 个地址带锚点" in place_note_zh(_pl))
     c["two_dates_are_not_called_one_timestamp"] = (
         len(row_schema(_sc)[0]) == 4
         and "2026-01-01 (1 rows), 2026-01-02 (1 rows)" in schema_note(_sc)
