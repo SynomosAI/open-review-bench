@@ -1222,7 +1222,7 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator",
       "reviewed_on": "2026-12-06",
-      "sha256": "c753ee2706d56d417718005c1762f63011a937bdcd9e6f212c70de430c3f5c1a",
+      "sha256": "6282b8eff5727dfcaf058c069d2f75836295dc628d69fe9013db6e12504234bc",
       "history": [
         {
           "on": "2026-12-06",
@@ -1239,6 +1239,10 @@
         {
           "on": "2026-12-06",
           "why": "the register falls back to a filesystem walk when there is no git history, so an archive can be checked"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the public key joins the core assets, so the tool that decides that has changed"
         }
       ]
     },

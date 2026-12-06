@@ -104,8 +104,12 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 52 | 2026-12-06T19:06:42+0800 | republished | `sha256:8ff80ba7649a` | the report is regenerated from the run of record so no station result is stale |
 | 53 | 2026-12-06T19:09:13+0800 | republished | `sha256:fed1144df611` | the report is regenerated from the run of record so no station result is stale |
 | 54 | 2026-12-06T19:10:18+0800 | republished | `sha256:cb83f9d2b6b6` | the report is regenerated from the run of record so no station result is stale |
+| 55 | 2026-12-06T19:19:35+0800 | republished | `sha256:b766fd7887ac` | the report is regenerated from the run of record so no station result is stale |
+| 56 | 2026-12-06T19:20:40+0800 | republished | `sha256:6c913dc5cbb2` | the report is regenerated from the run of record so no station result is stale |
+| 57 | 2026-12-06T19:22:21+0800 | republished | `sha256:7c4ab851b2eb` | the report is regenerated from the run of record so no station result is stale |
+| 58 | 2026-12-06T19:23:39+0800 | republished | `sha256:ffbe92a92ded` | the report is regenerated from the run of record so no station result is stale |
 
-54 events, 54 of them publications. A publication without a reason is refused by
+58 events, 58 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections

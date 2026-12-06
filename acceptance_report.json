@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T19:18:03+0800",
+ "at": "2026-12-06T19:24:51+0800",
  "stations": [
   {
    "station": "environment",
@@ -191,9 +191,9 @@
   {
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "54 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "58 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 54,
+    "events": 58,
     "problems": 0
    }
   },
@@ -287,12 +287,12 @@
   },
   {
    "station": "the bench finds its own contradictions",
-   "ok": false,
-   "detail": "10 checks, 4 gaps; 10 check(s), 4 gap(s); 6 problem; self-test 7/7 -- BROKEN audit matches the run: report says PASS, now FAIL; BROKEN report follows the run: report says PASS, now FAIL; BROKEN coverage is honest: report says PASS, now FAIL",
+   "ok": true,
+   "detail": "10 checks, 1 gaps; 10 check(s), 1 gap(s); 0 problem; self-test 7/7",
    "extra": {
     "checks": 10,
-    "gaps": 4,
-    "problems": 6
+    "gaps": 1,
+    "problems": 0
    }
   },
   {
@@ -316,16 +316,16 @@
   {
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "54 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "58 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 54,
+    "events": 58,
     "problems": 0
    }
   },
   {
    "station": "audit describes the run",
-   "ok": false,
-   "detail": "6 audit files, commit c267127, 42 stations; 2 problems, 32/41 stations agree",
+   "ok": true,
+   "detail": "6 audit files, commit 89fbb7a, 42 stations; 0 problems, 32/41 stations agree",
    "extra": {
     "files": 6,
     "stations": 42
@@ -333,8 +333,8 @@
   },
   {
    "station": "two machines agree, or someone says why",
-   "ok": false,
-   "detail": "2 run(s), 0 problem(s); self-test 8/8; independent runner rc=1  ] | }, 2 runs, 36 stations, 36 agree, 0 differ",
+   "ok": true,
+   "detail": "2 run(s), 0 problem(s); self-test 8/8, 2 runs, 36 stations, 36 agree, 0 differ",
    "extra": {}
   },
   {
@@ -369,8 +369,8 @@
   },
   {
    "station": "a report that cannot be checked without us is not a credential",
-   "ok": false,
-   "detail": "the public key is not in publish/inventory.json, so a reader who clones this repository does not get it",
+   "ok": true,
+   "detail": "VERIFIED; signer self-test 7/7; one edited byte refused",
    "extra": {}
   },
   {
@@ -380,8 +380,8 @@
    "extra": {}
   }
  ],
- "passed": 37,
+ "passed": 41,
  "skipped": 1,
- "failed": 4,
+ "failed": 0,
  "total": 42
 }
