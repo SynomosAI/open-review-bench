@@ -1,5 +1,5 @@
 {
- "commit": "8b71656ea387c6a1902cb6e1f2eed9f5280a172b",
+ "commit": "9744e86c259bfec63ba5a7f304ed3b961b0983f3",
  "entries": {
   ".gitattributes": "dbd1727fb3aab475b859aa53339bc1eaa8dce0b4",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -282,8 +282,8 @@
   "panorama.py": "a12e0814fb820033570d23da6713c2ad18ee7f33",
   "panorama/ignored.json": "6989b59e6b7fdab36e8e61b3ae0ebe228c89ad96",
   "pins_fetch.py": "a8e8720d97622823d6eeb5f6d6cfd34f096d4571",
-  "probe.py": "cd6de78ac98ef5a0beae634947906bd772392604",
-  "publish/inventory.json": "8a20a7bd0fe66620a987302454571ac134adedbe",
+  "probe.py": "a2c829e7f0bd17f19412005c97d987daff2bdd6c",
+  "publish/inventory.json": "ba6cc5d6345d738d0ca509ae4c26c44987871c7d",
   "publish/tarball_check.py": "d762d31100a0e82584d831c9b19b2bba718f387b",
   "publish_parity.py": "46052b1e2d0c6ce8b1d84a1896d706f9bdc76b36",
   "receive/identity.py": "aed5fbdc4e7599e1cdcd236505ecaae599edc2de",
