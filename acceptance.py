@@ -1166,6 +1166,41 @@ def s_envmatrix():
     return ok, note, {}
 
 
+def s_uncertainty():
+    """Does the bench know the difference between failing and not being able to test?
+
+    The tempting shortcut is to report everything that did not pass as a failure. That
+    inflates the failure rate with absent inputs and blames the object for the harness's
+    own faults. This station runs the classifier's self-test, then reads the state
+    machine and requires three things by name: that no state with a non-decision kind
+    can reach either verdict, that every state names who has to act, and that every
+    report word the machine emits is one the report schema already allows.
+    """
+    a = run([PY, os.path.join("uncertainty", "uncertainty.py"), "--check"])
+    b = run([PY, os.path.join("uncertainty", "uncertainty.py"), "--selftest"])
+    m = re.search(r"(\d+) states, (\d+) rules, (\d+) cases; (\d+) problem", a["out"] or "")
+    sm = re.search(r"uncertainty self-test (\d+)/(\d+)", b["out"] or "")
+    ok = a["rc"] == 0 and b["rc"] == 0 and bool(m) and m.group(4) == "0" \
+        and bool(sm) and sm.group(1) == sm.group(2)
+    note = "%s; self-test %s/%s" % (
+        m.group(0) if m else "no count: " + (a["out"] or "").strip()[-120:],
+        sm.group(1) if sm else "?", sm.group(2) if sm else "?")
+    try:
+        mj = json.load(open(os.path.join("uncertainty", "state_machine.json"), encoding="utf-8"))
+        pairs = {(f["from"], f["to"]) for f in mj["forbidden"]}
+        states = {s["id"]: s for s in mj["states"]}
+        unnamed = [s["id"] for s in mj["states"] if not s.get("who")]
+        leak = [(sid, to) for sid, s in states.items() if s["kind"] != "decision"
+                for to in ("DECIDED_PASS", "DECIDED_FAIL") if (sid, to) not in pairs]
+        if unnamed:
+            ok, note = False, "no one is named to act on %s" % ", ".join(unnamed[:3])
+        elif leak:
+            ok, note = False, "%s can reach %s without a person" % leak[0]
+    except Exception as ex:
+        ok, note = False, "cannot read the state machine: %s" % ex
+    return ok, note, {}
+
+
 def s_import():
     r = run([PY, "import_plan.py", "--selftest"])
     ok = r["rc"] == 0 and "7 checks passed" in r["out"]
@@ -1336,6 +1371,7 @@ def main(argv=None):
     station("a report can be corrected without erasing it", s_lifecycle)
     station("audit describes the run", s_audit)
     station("two machines agree, or someone says why", s_envmatrix)
+    station("failing is not the same as not being able to test", s_uncertainty)
     if not a.ci:
         station("pinned theory texts", s_pins)
 

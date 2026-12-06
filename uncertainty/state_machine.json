@@ -1,0 +1,239 @@
+{
+ "schema": "orb-uncertainty/1.0",
+ "principle": "uncertainty is not disguised as certainty: a test that did not run is not a test that failed, and a tool that broke is not an object that broke",
+ "note": "Every state carries the word that goes into a report, who has to act before it can move, and one sentence a reader can check against the observation. The order below is the precedence: the first state whose condition holds wins, so a scope refusal beats a pass, and a conflict beats a clean observation.",
+ "states": [
+  {
+   "id": "OUT_OF_SCOPE",
+   "kind": "cannot_test",
+   "report_result": "NOT_APPLICABLE",
+   "who": "the requester, who asked for something this bench does not test",
+   "sentence": "the request is outside what this bench can test, and saying so is the answer rather than a weaker attempt at one",
+   "may_retry": false
+  },
+  {
+   "id": "INCOMPLETE_OBSERVATION",
+   "kind": "cannot_test",
+   "report_result": "NOT_RUN",
+   "who": "the party that recorded the observation, who left a required field empty",
+   "sentence": "the observation is missing a field the rule needs, and nothing here fills it in to make the record look complete",
+   "may_retry": true
+  },
+  {
+   "id": "UNVERIFIABLE_CLAIM",
+   "kind": "cannot_test",
+   "report_result": "UNKNOWN",
+   "who": "the party that made the claim, who owes a check that can be run",
+   "sentence": "the claim cannot be checked by anything this bench can execute, so it stays UNKNOWN instead of being agreed with",
+   "may_retry": true
+  },
+  {
+   "id": "EVIDENCE_CONFLICT",
+   "kind": "evidence",
+   "report_result": "HUMAN_REVIEW",
+   "who": "a reviewer who is not the person who produced either exhibit",
+   "sentence": "two pieces of evidence disagree, and choosing between them is a judgement this bench does not make on its own",
+   "may_retry": false
+  },
+  {
+   "id": "EVIDENCE_STALE",
+   "kind": "evidence",
+   "report_result": "GAP",
+   "who": "whoever can re-take the evidence, because the copy on file has aged out",
+   "sentence": "the evidence was taken longer ago than its own validity allows, so it is marked for review rather than counted",
+   "may_retry": true
+  },
+  {
+   "id": "EVIDENCE_THIN",
+   "kind": "evidence",
+   "report_result": "GAP",
+   "who": "whoever can supply a second exhibit, because one is not enough here",
+   "sentence": "the evidence is too thin to carry the verdict, which is not the same as the object failing",
+   "may_retry": true
+  },
+  {
+   "id": "TOOL_FAULT",
+   "kind": "cannot_test",
+   "report_result": "NOT_RUN",
+   "who": "the maintainer of the harness that raised, not the owner of the object under test",
+   "sentence": "the harness raised or timed out, which says nothing about the object it was pointed at",
+   "may_retry": true
+  },
+  {
+   "id": "RULE_DEFECT",
+   "kind": "cannot_test",
+   "report_result": "NOT_RUN",
+   "who": "the author of the rule, who has to change the rule before it can decide anything",
+   "sentence": "the rule could not decide, and a rule that cannot decide is a defect in the rule and not in the object",
+   "may_retry": true
+  },
+  {
+   "id": "NO_INPUT",
+   "kind": "cannot_test",
+   "report_result": "NOT_RUN",
+   "who": "the party that owes the input the test declares it needs",
+   "sentence": "the test never ran because an input it needs is not here, and a test that never ran did not fail",
+   "may_retry": true
+  },
+  {
+   "id": "DECIDED_FAIL",
+   "kind": "decision",
+   "report_result": "FAIL",
+   "who": "the owner of the object under test",
+   "sentence": "the test ran, the harness was sound, the rule was in force, and the object did not meet it",
+   "may_retry": false
+  },
+  {
+   "id": "DECIDED_PASS",
+   "kind": "decision",
+   "report_result": "PASS",
+   "who": "nobody, unless a reviewer disagrees",
+   "sentence": "the test ran, the harness was sound, the rule was in force, and the object met it",
+   "may_retry": false
+  }
+ ],
+ "forbidden": [
+  {
+   "from": "OUT_OF_SCOPE",
+   "to": "DECIDED_PASS",
+   "why": "an untested request cannot be reported as a pass, and the refusal is the result"
+  },
+  {
+   "from": "INCOMPLETE_OBSERVATION",
+   "to": "DECIDED_PASS",
+   "why": "filling a missing field with a guess turns an absent fact into a finding"
+  },
+  {
+   "from": "INCOMPLETE_OBSERVATION",
+   "to": "DECIDED_FAIL",
+   "why": "a half-recorded observation is evidence about the recording, not about the object"
+  },
+  {
+   "from": "UNVERIFIABLE_CLAIM",
+   "to": "DECIDED_PASS",
+   "why": "a claim nobody can check must not become a pass just because it was asserted confidently"
+  },
+  {
+   "from": "EVIDENCE_CONFLICT",
+   "to": "DECIDED_PASS",
+   "why": "when two exhibits disagree, a pass would mean picking the convenient one without saying so"
+  },
+  {
+   "from": "EVIDENCE_CONFLICT",
+   "to": "DECIDED_FAIL",
+   "why": "a conflict is not a failure of the object; it is a question the bench is not entitled to answer"
+  },
+  {
+   "from": "EVIDENCE_STALE",
+   "to": "DECIDED_PASS",
+   "why": "evidence past its validity describes an older object than the one on the table"
+  },
+  {
+   "from": "EVIDENCE_THIN",
+   "to": "DECIDED_PASS",
+   "why": "one exhibit is not enough here, and lowering that bar to reach a pass is how pass rates get bought"
+  },
+  {
+   "from": "TOOL_FAULT",
+   "to": "DECIDED_FAIL",
+   "why": "a harness that broke is a fault in the bench, and blaming the object for it is the classic false negative"
+  },
+  {
+   "from": "RULE_DEFECT",
+   "to": "DECIDED_FAIL",
+   "why": "a rule that cannot decide has not judged the object, so a fail would be the bench's error wearing the object's name"
+  },
+  {
+   "from": "NO_INPUT",
+   "to": "DECIDED_FAIL",
+   "why": "a test that never ran did not fail; counting it as a fail inflates the failure rate with absent inputs"
+  },
+  {
+   "from": "OUT_OF_SCOPE",
+   "to": "DECIDED_FAIL",
+   "why": "a request this bench never tested cannot be reported as a failure of the object"
+  },
+  {
+   "from": "UNVERIFIABLE_CLAIM",
+   "to": "DECIDED_FAIL",
+   "why": "a claim nothing can check is not a failure either, and a bench that calls it one is guessing in the other direction"
+  },
+  {
+   "from": "EVIDENCE_STALE",
+   "to": "DECIDED_FAIL",
+   "why": "an aged exhibit cannot carry a fail any more than it can carry a pass"
+  },
+  {
+   "from": "EVIDENCE_THIN",
+   "to": "DECIDED_FAIL",
+   "why": "thin evidence is a gap in the file, and turning it into a fail blames the object for a missing exhibit"
+  },
+  {
+   "from": "TOOL_FAULT",
+   "to": "DECIDED_PASS",
+   "why": "a harness that broke produces no evidence of success, and a pass from it would be the same mistake pointed the other way"
+  },
+  {
+   "from": "RULE_DEFECT",
+   "to": "DECIDED_PASS",
+   "why": "a rule that could not decide has decided nothing, and a pass from it would be an accident"
+  },
+  {
+   "from": "NO_INPUT",
+   "to": "DECIDED_PASS",
+   "why": "a test that never ran cannot certify the object, so an absent input must not become a pass"
+  }
+ ],
+ "rules": [
+  {
+   "id": "U1",
+   "text": "a test that did not run is reported apart from a test that ran and failed",
+   "observed_in": "tests/cases.json#U1"
+  },
+  {
+   "id": "U2",
+   "text": "evidence too thin to carry a verdict is GAP, not FAIL",
+   "observed_in": "tests/cases.json#U2"
+  },
+  {
+   "id": "U3",
+   "text": "a harness fault is reported as a harness fault and never as an object fault",
+   "observed_in": "tests/cases.json#U3"
+  },
+  {
+   "id": "U4",
+   "text": "a rule that could not decide is reported as a rule defect and never as an object defect",
+   "observed_in": "tests/cases.json#U4"
+  },
+  {
+   "id": "U5",
+   "text": "a request outside the bench's scope is refused in words, not attempted weakly",
+   "observed_in": "tests/cases.json#U5"
+  },
+  {
+   "id": "U6",
+   "text": "a claim nothing here can check is UNKNOWN",
+   "observed_in": "tests/cases.json#U6"
+  },
+  {
+   "id": "U7",
+   "text": "insufficient evidence is GAP",
+   "observed_in": "tests/cases.json#U7"
+  },
+  {
+   "id": "U8",
+   "text": "conflicting evidence opens a human review instead of a verdict",
+   "observed_in": "tests/cases.json#U8"
+  },
+  {
+   "id": "U9",
+   "text": "evidence older than its own validity is marked for review rather than counted",
+   "observed_in": "tests/cases.json#U9"
+  },
+  {
+   "id": "U10",
+   "text": "a missing fact is refused, never filled in by the bench",
+   "observed_in": "tests/cases.json#U10"
+  }
+ ]
+}

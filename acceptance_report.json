@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T15:36:29+0800",
+ "at": "2026-12-06T15:49:40+0800",
  "stations": [
   {
    "station": "environment",
@@ -191,9 +191,9 @@
   {
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "10 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "12 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 10,
+    "events": 12,
     "problems": 0
    }
   },
@@ -316,19 +316,19 @@
   {
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "10 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "12 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 10,
+    "events": 12,
     "problems": 0
    }
   },
   {
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit 5484500, 36 stations; 0 problems, 32/35 stations agree",
+   "detail": "6 audit files, commit b103dfa, 37 stations; 0 problems, 32/36 stations agree",
    "extra": {
     "files": 6,
-    "stations": 36
+    "stations": 37
    }
   },
   {
@@ -338,14 +338,20 @@
    "extra": {}
   },
   {
+   "station": "failing is not the same as not being able to test",
+   "ok": true,
+   "detail": "11 states, 10 rules, 13 cases; 0 problem; self-test 14/14",
+   "extra": {}
+  },
+  {
    "station": "pinned theory texts",
    "ok": null,
    "detail": "SKIP: _remote/ is not in this checkout (it is gitignored). Run `python pins_fetch.py --fetch` first: remote-pins.json records a public URL and a sha256 for each text, so this station is runnable anywhere with network.",
    "extra": {}
   }
  ],
- "passed": 35,
+ "passed": 36,
  "skipped": 1,
  "failed": 0,
- "total": 36
+ "total": 37
 }

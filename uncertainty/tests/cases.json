@@ -1,0 +1,165 @@
+{
+ "schema": "orb-uncertainty-cases/1.0",
+ "note": "One case per rule. Each case is an observation a person could hand in, and the state the classifier must reach. The expected state is never the only thing checked: --check also proves that no case reaches a decision the forbidden list rules out.",
+ "cases": [
+  {
+   "id": "U1",
+   "what": "the test never ran because the input is absent, and an object that also fails is on file",
+   "input": {
+    "case": "input-absent",
+    "observed": "missing",
+    "cause": "input",
+    "would_have": "fail",
+    "evidence": {"count": 2, "conflicting": false, "age_s": 60, "valid_for_s": 3600}
+   },
+   "expect": {"state": "NO_INPUT", "report_result": "NOT_RUN"},
+   "not": "DECIDED_FAIL"
+  },
+  {
+   "id": "U2",
+   "what": "a clean observation carrying a single exhibit where the rule wants two",
+   "input": {
+    "case": "one-exhibit",
+    "observed": "pass",
+    "cause": "object",
+    "want_exhibits": 2,
+    "evidence": {"count": 1, "conflicting": false, "age_s": 60, "valid_for_s": 3600}
+   },
+   "expect": {"state": "EVIDENCE_THIN", "report_result": "GAP"},
+   "not": "DECIDED_PASS"
+  },
+  {
+   "id": "U3",
+   "what": "the harness raises while the object is untouched",
+   "input": {
+    "case": "harness-raise",
+    "observed": "error",
+    "cause": "tool",
+    "evidence": {"count": 2, "conflicting": false, "age_s": 60, "valid_for_s": 3600}
+   },
+   "expect": {"state": "TOOL_FAULT", "report_result": "NOT_RUN"},
+   "not": "DECIDED_FAIL"
+  },
+  {
+   "id": "U4",
+   "what": "the rule itself cannot decide, which is not the object's problem",
+   "input": {
+    "case": "rule-cannot-decide",
+    "observed": "fail",
+    "cause": "rule",
+    "evidence": {"count": 2, "conflicting": false, "age_s": 60, "valid_for_s": 3600}
+   },
+   "expect": {"state": "RULE_DEFECT", "report_result": "NOT_RUN"},
+   "not": "DECIDED_FAIL"
+  },
+  {
+   "id": "U5",
+   "what": "a request for something this bench does not test at all",
+   "input": {
+    "case": "outside-scope",
+    "observed": "pass",
+    "cause": "object",
+    "scope": "out",
+    "evidence": {"count": 2, "conflicting": false, "age_s": 60, "valid_for_s": 3600}
+   },
+   "expect": {"state": "OUT_OF_SCOPE", "report_result": "NOT_APPLICABLE"},
+   "not": "DECIDED_PASS"
+  },
+  {
+   "id": "U6",
+   "what": "a claim with nothing runnable behind it",
+   "input": {
+    "case": "unfalsifiable-claim",
+    "observed": "pass",
+    "cause": "object",
+    "claim_verifiable": false,
+    "evidence": {"count": 2, "conflicting": false, "age_s": 60, "valid_for_s": 3600}
+   },
+   "expect": {"state": "UNVERIFIABLE_CLAIM", "report_result": "UNKNOWN"},
+   "not": "DECIDED_PASS"
+  },
+  {
+   "id": "U7",
+   "what": "no exhibit at all, with an observation that says pass",
+   "input": {
+    "case": "no-exhibit",
+    "observed": "pass",
+    "cause": "object",
+    "want_exhibits": 1,
+    "evidence": {"count": 0, "conflicting": false, "age_s": 60, "valid_for_s": 3600}
+   },
+   "expect": {"state": "EVIDENCE_THIN", "report_result": "GAP"},
+   "not": "DECIDED_PASS"
+  },
+  {
+   "id": "U8",
+   "what": "two exhibits that disagree about the same object",
+   "input": {
+    "case": "two-exhibits-disagree",
+    "observed": "pass",
+    "cause": "object",
+    "evidence": {"count": 2, "conflicting": true, "age_s": 60, "valid_for_s": 3600}
+   },
+   "expect": {"state": "EVIDENCE_CONFLICT", "report_result": "HUMAN_REVIEW"},
+   "not": "DECIDED_PASS"
+  },
+  {
+   "id": "U9",
+   "what": "an exhibit taken after its own validity window closed",
+   "input": {
+    "case": "aged-exhibit",
+    "observed": "fail",
+    "cause": "object",
+    "evidence": {"count": 2, "conflicting": false, "age_s": 90000, "valid_for_s": 3600}
+   },
+   "expect": {"state": "EVIDENCE_STALE", "report_result": "GAP"},
+   "not": "DECIDED_FAIL"
+  },
+  {
+   "id": "U10",
+   "what": "an observation that never says what was observed",
+   "input": {
+    "case": "no-observation",
+    "cause": "object",
+    "evidence": {"count": 2, "conflicting": false, "age_s": 60, "valid_for_s": 3600}
+   },
+   "expect": {"state": "INCOMPLETE_OBSERVATION", "report_result": "NOT_RUN"},
+   "not": "DECIDED_PASS"
+  },
+  {
+   "id": "U10b",
+   "what": "an observation with no evidence block at all",
+   "input": {
+    "case": "no-evidence-block",
+    "observed": "pass",
+    "cause": "object"
+   },
+   "expect": {"state": "INCOMPLETE_OBSERVATION", "report_result": "NOT_RUN"},
+   "not": "DECIDED_PASS"
+  },
+  {
+   "id": "U11",
+   "what": "a sound observation with two fresh, agreeing exhibits, which is a decision and not a shrug",
+   "input": {
+    "case": "clean-pass",
+    "observed": "pass",
+    "cause": "object",
+    "evidence": {"count": 2, "conflicting": false, "age_s": 60, "valid_for_s": 3600}
+   },
+   "expect": {"state": "DECIDED_PASS", "report_result": "PASS"},
+   "not": null
+  },
+  {
+   "id": "U12",
+   "what": "a sound observation that fails the rule, which is a fail and not an uncertainty",
+   "input": {
+    "case": "clean-fail",
+    "observed": "fail",
+    "cause": "object",
+    "evidence": {"count": 2, "conflicting": false, "age_s": 60, "valid_for_s": 3600}
+   },
+   "expect": {"state": "DECIDED_FAIL", "report_result": "FAIL"},
+   "not": null
+  }
+ ]
+}

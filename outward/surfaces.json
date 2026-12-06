@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 116,
+  "count": 118,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -100,6 +100,8 @@
    "docs/theory-advantage.md",
    "docs/theory-advantage.zh-CN.md",
    "docs/uc30.md",
+   "docs/uncertainty.md",
+   "docs/uncertainty.zh-CN.md",
    "docs/witness-route.md",
    "docs/zh-coverage.md",
    "docs/zh-drift.md",
@@ -454,7 +456,7 @@
   }
  },
  "commands": {
-  "count": 96,
+  "count": 97,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -867,6 +869,10 @@
     "docs/clean-run.md",
     "docs/clean-run.zh-CN.md",
     "docs/uc30.md"
+   ],
+   "uncertainty/uncertainty.py --check": [
+    "docs/uncertainty.md",
+    "docs/uncertainty.zh-CN.md"
    ]
   }
  }
