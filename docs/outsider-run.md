@@ -55,5 +55,6 @@ goes into the record beside the row it touches, with your handle on it, or it do
 
 - A green run here says the checks reproduce, not that what they check is the right thing to check.
 - It does not move any row to `verified` on its own: that needs a person to sign, and we cannot sign for you.
-- The matcher is a table. Three of the 23 cards can only be reached by typing the field name as we spell it;
-  the six plain sentences we tried for those three all fell through to `HUMAN`. See `TRY.md`.
+- The matcher is a table. Until 2026-12-06 three of the 23 cards could only be reached by typing the field
+  name as we spell it; the six plain sentences we tried for those three fell through to `HUMAN`, so those
+  words were added and the sentences now land. See `TRY.md` and `python probe.py --vocab`.

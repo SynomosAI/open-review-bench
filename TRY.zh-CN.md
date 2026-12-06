@@ -27,16 +27,27 @@
 ## 说什么能落到某张卡上
 
 匹配器是一张表，表里有两套词：我们写这个字段的样子（`stage_evidence`），和映射到它上面的日常说法
-（"阶段证据"、"去重"、"外部复跑"）。2026-12-06 用 `python probe.py --vocab` 实测：**23 张卡里有 20 张
-不用打字面字段名也够得着，3 张够不着**——`inclusion`、`policy_eval`、`policy_ref`，它们名下列出的词只有
-字段名本身。列出的 53 个说法全部真的跑过匹配器：53 个全都落在它对应的那张卡上，没有一条落到第二张卡——
-这张表很窄，一个说法只对一张卡，不会一个说法摊到两张上。
+（“阶段证据”、“去重”、“外部复跑”）。2026-12-07 用 `python probe.py --vocab` 实测：**23 张卡全部不用打字面
+字段名也够得着**；列出的 70 个说法全部真的跑过匹配器，每条都落在它对应的那张卡上，没有一条落到第二张——
+这张表很窄，一个说法只对一张卡。
 
-这是我们自己数自己的词，不是数人怎么说话。我们列的说法可能是没人会说的说法；三张卡躲在字段名后面，
-就是三张陌生人找不到的卡。
+两天前同一条命令说的是 20/23。那三张只能打字段名的是 `inclusion`、`policy_eval`、`policy_ref`，我们为它们
+写的六句大白话当时全部落到 `HUMAN`。现在这六句本身就进了表，自测盯着它们必须落回原位：
 
-我们又为这三张卡写了六句大白话，逐句丢进匹配器（`python probe.py --text "..."`）：六句全部回到 `HUMAN`。
-所以不是“页面上没列这些词”，而是这三张，只要你不打出字段名，我们根本匹配不上。
+| 句子 | 卡 |
+|---|---|
+| “we cannot show that our result was included in their ledger” | GAP-03 `inclusion` |
+| “nothing proves the item was taken into the register” | GAP-03 `inclusion` |
+| “the rule was checked against the policy in force that day” | GAP-22 `policy_eval` |
+| “we cannot show which policy version judged the request” | GAP-22 `policy_eval` |
+| “the record does not name the policy it was decided under” | GAP-23 `policy_ref` |
+| “we cite a policy but never say which one” | GAP-23 `policy_ref` |
+
+加词的代价是误命中，不是漏命中。所以加词**之前**先写了八句“必须什么都不命中”的句子——政策某年发布、公司登记册、
+域名注册、软件版本号——自测把这八句钉在“零命中”上。
+
+这一切都不等于“人会这么说话”：它数的是我们选的词，列出来的说法可能是没人会说的；一张卡列六个说法，
+不等于它比只列一个的卡好找六倍。
 
 ## 会命中的例句
 

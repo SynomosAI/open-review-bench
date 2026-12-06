@@ -1543,3 +1543,27 @@ a count typed into a string.
 
 What this does not do: it does not make anyone run it. The only thing that changes the `verified_by` column is a
 person with no relation to us pasting their own output, and no amount of page-writing substitutes for that.
+
+## day 65 - the three cards that only answered to our spelling now answer to words
+
+Day 62 left three cards behind their field names - `inclusion`, `policy_eval`, `policy_ref` - and six plain
+sentences that fell through to `HUMAN`. The fix is words in the table, and the risk of the fix is the opposite
+of the hole: a word that is too wide catches sentences that are not about the gap at all.
+
+So eight sentences that must match nothing were written and run **before** anything was added: a policy
+published in a year, a register of companies, a registered domain, a software version, and the four the
+self-test already carried. All eight were clean against the old table, which is the only reason they are worth
+holding now.
+
+Seventeen phrases were then added - six for inclusion, five for policy evaluation, six for policy reference -
+and the measurement is: all 70 listed phrases land on the card they are listed for and on no other; all 23 cards
+are reachable without typing a field name; the six sentences from day 62 land on GAP-03, GAP-22 and GAP-23 as
+intended; and the eight sentences that must match nothing still match nothing.
+
+Two self-test lines carry the change. One holds the six sentences to their cards, so a later edit that strands
+them fails in CI. The other holds the eight negatives to zero matches, so the price of widening the table is
+paid where it can be seen. The line that used to pin *three cards are field-only* is gone, because it is no
+longer true - a guard that outlives its fact becomes a lie with a green tick.
+
+What this does not change: 23 of 23 phrases we chose is not 23 of 23 ways people speak. The table is wider than
+yesterday and still finite, and every phrase in it was written by us.

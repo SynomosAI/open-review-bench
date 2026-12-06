@@ -31,18 +31,29 @@ Each reply prints what the machine may and may not do, and how to rerun it yours
 
 The matcher is a table, and the table has two vocabularies: the field name as we spell it
 (`stage_evidence`), and ordinary phrases mapped onto it ("stage evidence", "reason code"). Measured
-2026-12-06 with `python probe.py --vocab`: **20 of the 23 cards can be reached without typing a field
-name, and 3 cannot** — `inclusion`, `policy_eval`, `policy_ref` — for which the only listed words are the
-field names themselves. All 53 listed phrases were run through the matcher and all 53 landed on the card they are listed
-for, and on no other card: the table is narrow, one phrase to one card, and it never spreads a
-phrase across two.
+2026-12-07 with `python probe.py --vocab`: **all 23 cards can be reached without typing a field name**, and
+all 70 listed phrases were run through the matcher and each landed on the card it is listed for, and on no
+other card: the table is narrow, one phrase to one card.
 
-That is our own count of our own vocabulary, not a measure of how people talk. A phrase we listed can be
-one nobody would say, and three cards sitting behind a field name is three cards a stranger will not find.
+Two days ago the same command said 20 of 23. The three that could only be reached by typing the field were
+`inclusion`, `policy_eval` and `policy_ref`, and the six plain sentences we wrote for them all fell through to
+`HUMAN`. Those six sentences are now three of the phrases the table carries, and a self-test keeps them landing:
 
-We then wrote six plain sentences about those three cards and put them through the matcher
-(`python probe.py --text "..."`): all six came back `HUMAN`. So it is not that the words are missing from
-the page - for those three, we do not match the words at all unless you type the field.
+| Sentence | Card |
+|---|---|
+| "we cannot show that our result was included in their ledger" | GAP-03 `inclusion` |
+| "nothing proves the item was taken into the register" | GAP-03 `inclusion` |
+| "the rule was checked against the policy in force that day" | GAP-22 `policy_eval` |
+| "we cannot show which policy version judged the request" | GAP-22 `policy_eval` |
+| "the record does not name the policy it was decided under" | GAP-23 `policy_ref` |
+| "we cite a policy but never say which one" | GAP-23 `policy_ref` |
+
+The price of adding words is a false hit, not a miss, so eight sentences that must match nothing were written
+**before** the words went in - about a policy being published, a register of companies, a registered domain, a
+software version - and a self-test holds all eight to matching nothing.
+
+None of this measures how people talk. It counts phrases we chose, so a phrase we listed can be one nobody
+would say, and a card with six phrases is not six times easier to find than a card with one.
 
 ## Examples that work
 

@@ -106,6 +106,19 @@ EN_ALIASES = {
     # two prose words stopped being enough, those two sentences fell out, so the phrases are named here.
     "registry root": "registry_root", "registry authority": "registry_root",
     "stakeholder evidence": "stakeholder_evidence", "evidence from stakeholders": "stakeholder_evidence",
+    # 2026-12-07: the three cards that had only the field name as their vocabulary. Six plain sentences about
+    # them fell through to HUMAN (TRIAL day 62), so the words a stranger actually uses are listed here. They
+    # were added only after eight sentences that must NOT match were written and checked clean - the risk of
+    # this change is a false hit, not a miss, and the misses were already measured.
+    "taken into the register": "inclusion", "taken into the registry": "inclusion",
+    "included in their ledger": "inclusion", "included in the ledger": "inclusion",
+    "inclusion in the register": "inclusion", "accepted into the register": "inclusion",
+    "checked against the policy": "policy_eval", "evaluated against the policy": "policy_eval",
+    "policy in force": "policy_eval", "which policy version": "policy_eval",
+    "policy version judged": "policy_eval",
+    "name the policy": "policy_ref", "named the policy": "policy_ref", "names the policy": "policy_ref",
+    "cite a policy": "policy_ref", "policy reference": "policy_ref",
+    "which policy it was decided under": "policy_ref",
 }
 
 ZH_ALIASES = {
@@ -471,12 +484,32 @@ def selftest():
     checks["every_listed_alias_lands_on_its_card"] = all(
         field in [r["field"] for r in match("we never look at the " + phrase, gaps, subjects)[0]]
         for field, phrases in vocab.items() for phrase in phrases)
-    # TRY.md and TRY.zh-CN.md now name three cards as reachable only by typing the field name. Naming them
-    # on a page is a claim about the tables, so the tables are what this line reads: add an alias for one of
-    # them and this fails here, before the page says something the matcher no longer does.
-    checks["the_three_named_cards_are_still_the_field_only_ones"] = (
-        sorted(c["field"] for c in gaps if not vocab.get(c["field"]) and c["field"] not in concept_keys)
-        == ["inclusion", "policy_eval", "policy_ref"])
+    # 2026-12-07: the three cards that were named on the pages as reachable only by field name now have words.
+    # The page carries both facts - the old hole and the fix - so what is pinned here is the state: every card
+    # has at least one phrase that is not its field name, and the sentences we wrote for the three land.
+    checks["every_card_can_be_reached_without_its_field_name"] = all(
+        vocab.get(c["field"]) or c["field"] in concept_keys for c in gaps)
+    checks["the_six_sentences_that_used_to_fall_through_now_land"] = all(
+        card in [r["card"] for r in match(sentence, gaps, subjects)[0]]
+        for sentence, card in [
+            ("we cannot show that our result was included in their ledger", "GAP-03"),
+            ("nothing proves the item was taken into the register", "GAP-03"),
+            ("the rule was checked against the policy in force that day", "GAP-22"),
+            ("we cannot show which policy version judged the request", "GAP-22"),
+            ("the record does not name the policy it was decided under", "GAP-23"),
+            ("we cite a policy but never say which one", "GAP-23")])
+    # The eight sentences written BEFORE the aliases were added, and clean at that time. They are the price of
+    # the change: every word added is a chance to catch a sentence that is not about the gap at all.
+    checks["the_eight_sentences_that_must_not_match_still_do_not"] = all(
+        not match(sentence, gaps, subjects)[0] for sentence in [
+            "in order to check the record",
+            "the record was checked in order to confirm it",
+            "we filed the form and waited",
+            "the artefact was signed and verified against the published key",
+            "the policy was published in 2019",
+            "the register of companies lists our address",
+            "we registered the domain last week",
+            "the version of the software is 2.1"])
     checks["the_field_only_count_is_the_rest_of_the_table"] = (
         len([c for c in gaps if c["field"] not in plain_fields]) ==
         len([c for c in gaps if not vocab.get(c["field"]) and c["field"] not in concept_keys]))
