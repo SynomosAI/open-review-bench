@@ -235,9 +235,11 @@ def problems():
         elif res.get('commit') != env.get('commit'):
             out.append('environment.json and test-results.json name different commits (%r, %r)'
                        % (res.get('commit'), env.get('commit')))
-    if res.get('total') != rep.get('total') or len(res.get('stations') or []) != rep.get('total'):
-        out.append('the audit lists %s stations, the report has %s'
-                   % (len(res.get('stations') or []), rep.get('total')))
+    # The audit may describe more stations than the report, but only stations the audit itself recorded
+    # as SKIP. The full battery runs here; a `--ci` run in a checkout without `_remote/` cannot reach the
+    # pinned-texts station at all, so a report written by that run carries thirty-four rows against an
+    # audit of thirty-five. Counting rows would make the honest copy the failing one. What is not allowed
+    # is a station the audit claims to have decided and the report never mentions.
     by = {s['station']: s for s in rep['stations'] if s['station'] not in NO_COMPARE}
     for s in res.get('stations') or []:
         if s['station'] in NO_COMPARE:
@@ -246,7 +248,10 @@ def problems():
             continue
         r = by.get(s['station'])
         if not r:
-            out.append('station %r is in the audit but not in the report' % s['station'])
+            why = (s.get('detail') or '').strip()
+            if not why.upper().startswith('SKIP'):
+                out.append('station %r is in the audit but not reached in this run, and the audit does not '
+                           'record it as skipped' % s['station'])
             continue
         if bool(r['ok']) != bool(s['ok']):
             out.append('station %r: audit says %s, report says %s'

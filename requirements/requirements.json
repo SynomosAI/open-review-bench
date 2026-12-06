@@ -939,7 +939,7 @@
       "task": "the audit describes the run instead of sitting beside it",
       "outcome": "O2",
       "deliverable": "audit.py",
-      "sha256": "a07c046622bc37de36bcf995739f2152ef0393323b530379e67e3225f6dda976",
+      "sha256": "6e0f51b969307b2c333b63e4fb6268b0cbf0ba86543e3140f5c3e30e2282d99f",
       "command": "python audit.py --check",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-06",
@@ -953,6 +953,10 @@
         {
           "on": "2026-12-06",
           "why": "the audit check now leaves the diagnosis station out of the report comparison, because that station's verdict is computed from the report itself and comparing it produces a loop rather than a finding"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the audit check now accepts a station the audit recorded as SKIP and this run could not reach, because a checkout without the pinned texts reaches thirty-four stations and the audit describes thirty-five; what it still refuses is an audit that claims a verdict for a station the report never mentions"
         }
       ]
     },

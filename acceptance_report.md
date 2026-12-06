@@ -1,4 +1,4 @@
-# Acceptance run 2026-12-06T13:27:06+0800
+# Acceptance run 2026-12-06T13:37:03+0800
 
 | # | station | result | detail |
 |---|---|---|---|
@@ -35,7 +35,7 @@
 | 31 | evidence survives an edit | PASS | 2 evidence event(s); 0 problem; self-test 11/11 (edited blob, restored blob, retraction, citation after retraction, missing blob, orphan blob) |
 | 32 | report keeps the results apart | PASS | 1 report(s) in reports/; 0 problems; self-test 6/6 (GAP under PASS, PASS without hashes, E4 under maintainer, empty limitations, NOT_RUN under GRANTED) |
 | 33 | a report can be corrected without erasing it | PASS | 4 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report) |
-| 34 | audit describes the run | PASS | 6 audit files, commit a001dec, 35 stations; 0 problems, 32/34 stations agree |
+| 34 | audit describes the run | PASS | 6 audit files, commit c0e4a5d, 35 stations; 0 problems, 32/34 stations agree |
 | 35 | pinned theory texts | **SKIP** | SKIP: _remote/ is not in this checkout (it is gitignored). Run `python pins_fetch.py --fetch` first: remote-pins.json records a public URL and a sha256 for each text, so this station is runnable anywhere with network. |
 
 34 of 35 stations passed, 1 skipped (local-only inputs), 0 failed.

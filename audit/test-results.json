@@ -1,9 +1,9 @@
 {
- "commit": "a001dec75a6ae8874114c8603a853e99775f2cfa",
+ "commit": "c0e4a5d9d914e5090ad97eec00fb1ca5e1dada11",
  "commit_source": "publish/inventory.json",
  "total": 35,
- "passed": 33,
- "failed": 1,
+ "passed": 34,
+ "failed": 0,
  "skipped": 1,
  "generated_by": "audit.py --write",
  "note": "read from acceptance_report.json as written; this file does not re-run the battery",
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "3 event(s) over 1 report(s); 0 problem; self-test 9/9 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "4 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -204,13 +204,13 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "3 event(s) over 1 report(s); 0 problem; self-test 9/9 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "4 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
    "station": "audit describes the run",
-   "ok": false,
-   "detail": "6 audit files, commit a001dec, 35 stations; 1 problems, 32/34 stations agree"
+   "ok": true,
+   "detail": "6 audit files, commit a001dec, 35 stations; 0 problems, 32/34 stations agree"
   },
   {
    "n": 35,
