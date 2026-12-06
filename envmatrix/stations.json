@@ -1,0 +1,37 @@
+{
+  "schema": "orb-stations/1.0",
+  "about": "Four stations declared as commands and exit codes, so a third party can run them without importing this repository. Not the full battery: acceptance.py holds thirty-six stations and several of them build fixtures in a temporary directory. This file exists to make 'an independent executor' checkable rather than promised.",
+  "expect": "exit_zero",
+  "stations": [
+    {
+      "id": "ledger",
+      "acceptance_station": "evidence survives an edit",
+      "run": ["python", "ledger/ledger.py", "--verify"],
+      "why": "recomputes every blob hash and refuses a citation that points at a withdrawn exhibit"
+    },
+    {
+      "id": "report",
+      "acceptance_station": "report keeps the results apart",
+      "run": ["python", "reports/report.py", "--check"],
+      "why": "recomputes the summary from the cases and refuses a green line with no hashes behind it"
+    },
+    {
+      "id": "lifecycle",
+      "acceptance_station": "a report can be corrected without erasing it",
+      "run": ["python", "reports/lifecycle.py", "--check"],
+      "why": "refuses bytes that moved without an event, and a report still active over a withdrawn exhibit"
+    },
+    {
+      "id": "diagnose",
+      "acceptance_station": "the bench finds its own contradictions",
+      "run": ["python", "diagnose/diagnose.py", "--check"],
+      "why": "reads the artefacts the other stations wrote and reports where they disagree with each other"
+    },
+    {
+      "id": "requirements",
+      "acceptance_station": "every python file parses",
+      "run": ["python", "requirements/requirements.py", "--check"],
+      "why": "each requirement is bound to the sha256 of the bytes it was reviewed at; a changed file is stale"
+    }
+  ]
+}

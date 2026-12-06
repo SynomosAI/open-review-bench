@@ -1,6 +1,6 @@
 {
   "note": "Six requirements, each traced from a goal to a deliverable to a command to a verdict - and each bound to the exact bytes that were reviewed. The binding is the point: the sha256 recorded here is of the file as it was when the requirement was last looked at, so editing one of these files fails the build until someone re-signs it with a reason. A review that survives the reviewed object changing is not a review.",
-  "checked_on": "2026-12-02",
+  "checked_on": "2026-12-06",
   "verdicts": [
     "VERIFIED",
     "UNVERIFIED",
@@ -1041,6 +1041,44 @@
         {
           "on": "2026-12-06",
           "why": "the tool now refuses a malformed event before it is appended instead of accepting it and reporting it at the next check, because an event log that has to be repaired by hand is not a history; the self-test grew from nine checks to twelve to assert both the write-time refusal and the file-time catch"
+        }
+      ]
+    },
+    {
+      "id": "R33",
+      "requirement": "a station's verdict is recorded per machine with that machine's fingerprint, and no cross-environment matrix is published until every station two machines decided differently carries an attribution naming either the environment or the rule and giving at least eight words of reason",
+      "task": "a result that holds only in the maintainer's environment is not a result",
+      "outcome": "O2",
+      "deliverable": "envmatrix/matrix.py",
+      "sha256": "2b45990bdfa328abf36f6170d3bedf89cd9d9c5d635d4cfd580ec7cc3219e69d",
+      "command": "python envmatrix/matrix.py --check",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-06",
+      "review_scope": "one run file per machine (os, release, machine, python, implementation, remote_pins, ci_mode) with counts recomputed from the rows and never read; DIFFER is a decided PASS against a decided FAIL, MODE is a SKIP or ABSENT against a decided verdict, and both must be attributed or --check fails; a run file may not contain the words canonical, reference or authoritative; two runs count as two environments only when their fingerprints differ; eight self-checks",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "the bench had one environment and called that a result; nothing recorded which machine a verdict came from, so a difference between machines could not be seen, let alone explained"
+        }
+      ]
+    },
+    {
+      "id": "R34",
+      "requirement": "a third party can execute the declared stations with their own harness: each station is a command and an exit code in a JSON file, and the reference runner imports nothing from this repository",
+      "task": "the official runner must not be the only way to run the tests",
+      "outcome": "O2",
+      "deliverable": "envmatrix/runner_min.py",
+      "sha256": "1f1b5863183529107b9610e5e1b189656918cb4f17af93e749c24ecbf4dcbccd",
+      "command": "python envmatrix/runner_min.py --json",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-06",
+      "review_scope": "reads envmatrix/stations.json, runs each declared command, prints one verdict per station and exits non-zero if any fails; stations whose criterion is a sentence rather than an exit code are declared out of its scope instead of being approximated; five stations declared, each naming the acceptance station it stands for",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "every station was defined inside acceptance.py, so 'run our tests' meant 'run our program'; a stranger could repeat the battery but could not check it with anything but the battery"
         }
       ]
     }

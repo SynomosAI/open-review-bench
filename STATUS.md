@@ -4,7 +4,7 @@ What works today, where the evidence is, and what it still cannot do. No adjecti
 
 Last measured: 2026-12-06. Acceptance 34 of 35 stations locally, 0 failed, 1 skipped (34 of 34 in CI, where
 the pinned-texts station has no inputs); probe selftest 19 checks; gap cards 3 covered / 11 analogous / 9 out
-of scope over 23 cards; 82 of 82 fixture rows tied to a checker line; 32 requirements over 94 scripts, 31
+of scope over 23 cards; 82 of 82 fixture rows tied to a checker line; 34 requirements over 96 scripts, 33
 governed and the rest declared out of scope with a reason; 35 of 37 reason codes reached by at least one
 fixture and the other 2 reached with a throwaway key, so every code has a route that runs it; 37 reason codes
 have 37 sentences saying what would make them a pass; 353 malformed inputs produce a verdict and never an

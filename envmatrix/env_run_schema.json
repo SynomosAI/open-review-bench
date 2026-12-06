@@ -1,0 +1,15 @@
+{
+  "schema": "orb-env-run/1.0",
+  "required_run_fields": ["schema", "label", "at", "commit", "operator", "collected_by", "env", "counts", "stations"],
+  "required_env_fields": ["os", "os_release", "machine", "python", "python_implementation", "remote_pins", "ci_mode"],
+  "verdicts": ["PASS", "FAIL", "SKIP"],
+  "attribution_kinds": ["environment", "rule"],
+  "rules": [
+    "R1 -- a run is one observation. No run carries a field naming it canonical, reference or authoritative; the schema forbids those three words anywhere in a run file.",
+    "R2 -- counts are recomputed from the station rows, never read from the run.",
+    "R3 -- a station PASS in one environment and FAIL in another is DIFFER and must be attributed, because silence there means either the environment or the rule changed and somebody has to say which.",
+    "R4 -- SKIP or ABSENT against PASS or FAIL is MODE: a station that could not be reached is not a disagreement, but it is also not agreement.",
+    "R5 -- an attribution names a kind from the enum and gives at least eight words of reason.",
+    "R6 -- two runs count as two environments only when their os or python fingerprints differ; two runs of the same interpreter on the same machine are a repeat, not a cross-environment comparison."
+  ]
+}
