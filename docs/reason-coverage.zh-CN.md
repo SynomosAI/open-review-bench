@@ -1,0 +1,54 @@
+# 一半的规则从没被跑到过
+
+`uc30/check_uc30.py` 定义了三十七个原因码。夹具集六十六行，每一站都绿。数一下"有多少码真有夹具走到过"，答案是十九个。
+
+十八个码——接近规则集的一半——没有任何夹具。一条没人走进去的规则，可以被改名、被反转、被删掉，而所有检查照样绿，因为套件里没有任何东西靠近它。夹具站看不见这件事：它把检查器和 `EXPECTED.json` 比一遍，而一个在两边都不出现的码，在两边都是隐形的。
+
+## 三站，三个问题
+
+| 站 | 问的是 | 没问的是 |
+|---|---|---|
+| uc30 fixtures | 检查器还和那些行一致吗？ | 每个规则有没有一行 |
+| expectation basis | 每行是否绑在产生它的那一行代码上？ | 那一行到底有没有被走到 |
+| reason reach | 有没有夹具真的走进每个码？ | 那一行的判断对不对 |
+
+每一站的盲区正好是下一站的问题。这个次序本身就是这一轮的发现，比任何单个数字都重要。
+
+## 数字，与十五个夹具
+
+`uc30/tools/code_reach.py` 从检查器抽出码集合、从 `EXPECTED.json` 抽出已触达集合，把差集写进 `uc30/fixtures/reason-coverage.json`。`--check` 在"曾有夹具的码丢了夹具"时失败；`--strict` 只要还有码未触达就退出 3——目标说清楚，但不假装达到。
+
+随后派生出十五个夹具，每个都只离一份已有记录一处编辑：
+
+| 夹具 | 编辑 | 码 |
+|---|---|---|
+| fx_batch_root_absent | 删 `batch.root` | BATCH_ROOT_ABSENT |
+| fx_batch_root_mismatch | root 换成 64 个 0 | BATCH_ROOT_MISMATCH |
+| fx_order_unstated | 全部删掉 `produced_at` | ORDER_UNSTATED |
+| fx_lifecycle_absent | 删 `lifecycle` | LIFECYCLE_ABSENT |
+| fx_kind_not_in_taxonomy | 一个 `kind` 改成 `not-a-kind` | KIND_NOT_IN_TAXONOMY |
+| fx_inclusion_proof_invalid | 首个 proof 元素归零 | INCLUSION_PROOF_INVALID |
+| fx_claim_too_thin | 一条 claim 改成 `x` | CLAIM_TOO_THIN |
+| fx_lifecycle_na_unreasoned | `lifecycle.why` 清空 | LIFECYCLE_NOT_APPLICABLE_UNREASONED |
+| fx_consistency_unstated | `batch.prev` 设为 `{}` | CONSISTENCY_UNSTATED |
+| fx_consistency_invalid | prev root 设为 `abc` | CONSISTENCY_INVALID |
+| fx_structure_invalid | 删 `batch` | STRUCTURE_INVALID |
+| fx_sth_unverifiable | prev 里放空 `sth` | STH_UNVERIFIABLE |
+| fx_sth_mismatch | 头部声称多一个叶子 | STH_MISMATCH |
+| fx_predecessor_digest_missing | 删 digest | PREDECESSOR_DIGEST_MISSING |
+| fx_predecessor_digest_malformed | digest 设为 `abc` | PREDECESSOR_DIGEST_MALFORMED |
+
+触达从 37 个里的 19 个变成 **37 个里的 34 个**，`EXPECTED.json` 从 66 行变成 81 行。每个新行都带 `basis`，所以更早那一站也覆盖它们。
+
+## 剩下三个，各有各的原因
+
+- **STH_INVALID** 与 **STH_KEY_ID_MISMATCH** 需要一个用 `--sth-key` 提供的信任密钥。没有密钥时，判定按设计走 `STH_UNVERIFIABLE` 分支——这不是缺了一个测试，而是这次运行没有那个输入就到不了。要给它们造夹具，就得随包发一把我们生成、然后我们又信任的钥匙，而那恰好是外人无法检验的东西。
+- **EVIDENCE_TYPE_UNBOUND** 可达但未构造：需要一份记录，其 stage 要求指向一个"声明了无类型"的条目，现有 lifecycle 记录还没有这个形状。补它不是改一处，而是写一份新的 lifecycle 记录——比上面十五个都费事，且确实没做。
+
+## 这不证明什么
+
+"触达"只是一个分支被跑过，仅此而已。十五个一处编辑的夹具证明守卫会在它们被造出来的那个输入上触发；它们不证明边界放对了地方，而放错的边界和放对的边界一样容易被触达。这个数字衡量的是暴露面，不是正确性——适用于回执的那句话，在这里低一层同样适用。
+
+## 在哪里跑
+
+`acceptance.py` 的第二十七站，位于 "expectation basis" 之后。由要求 R24 约束；因为电池变了，R21 重新签。单独跑：`python uc30/tools/code_reach.py --check`；`--strict` 显示还差什么。

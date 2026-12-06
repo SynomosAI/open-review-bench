@@ -1,0 +1,121 @@
+{
+ "batch": {
+  "batch_id": "b-1",
+  "committed_at": "2026-11-26T09:00:00Z",
+  "leaves": [
+   {
+    "artifact_sha256": "b9cbead98d05cb1b7d925a42fe29e17c5b371e30533011475e5dd73c318a6d2f",
+    "item_id": "d1",
+    "proof": [
+     "1439f1d3209f9321a91913835f1c551d4779db9d7d738fc677e78b9d3a836228",
+     "ae5dc9a9ae538cb7033e2d6885872e23d6c2c891b64f8e4ba31d5e56b3d0cc8b"
+    ]
+   },
+   {
+    "artifact_sha256": "e355cc5be535de999661f4b708fedd5aacd1a4bb08b0641e135f357c27b6577c",
+    "item_id": "d2",
+    "proof": [
+     "1fa8f307037edbef0abb16aec71763952ac8440ec392626a4787d6d9149587ec",
+     "ae5dc9a9ae538cb7033e2d6885872e23d6c2c891b64f8e4ba31d5e56b3d0cc8b"
+    ]
+   },
+   {
+    "artifact_sha256": "f18cafa7888f382a65c3ee9b46fdeae74a2cc02ea0672851b87b576482f34399",
+    "item_id": "d3",
+    "proof": [
+     "ff9e44f08ab6f74faaeaaccdc94cd40ba439a6dc073df2e20f59fc56d3e7ed92"
+    ]
+   }
+  ],
+  "root": "sha256:7d787a6a2803e0319a5e6a14d06a53137e75b23947e6c121a08020b9d20e0a34"
+ },
+ "case": "fx_claim_too_thin",
+ "claims": {
+  "d1": {
+   "basis": "bytes hashed into the batch",
+   "claim": "x",
+   "source": "placeholder draft v1"
+  },
+  "d2": {
+   "basis": "bytes hashed into the batch",
+   "claim": "every assertion in the draft was checked by an agent that is not its producer",
+   "source": "placeholder claim-check note"
+  },
+  "d3": {
+   "basis": "bytes hashed into the batch",
+   "claim": "release was decided by the accountable human, not by either agent",
+   "source": "placeholder release decision"
+  }
+ },
+ "evidence": [
+  {
+   "artifact_sha256": "b9cbead98d05cb1b7d925a42fe29e17c5b371e30533011475e5dd73c318a6d2f",
+   "authority_ref": "g-1",
+   "item_id": "d1",
+   "kind": "draft-deliverable",
+   "produced_at": "2026-11-24T09:10:00Z",
+   "produced_by": "a1",
+   "state_version": "psv-07"
+  },
+  {
+   "artifact_sha256": "e355cc5be535de999661f4b708fedd5aacd1a4bb08b0641e135f357c27b6577c",
+   "authority_ref": "g-1",
+   "item_id": "d2",
+   "kind": "verification-note",
+   "produced_at": "2026-11-25T13:40:00Z",
+   "produced_by": "a2",
+   "state_version": "psv-07"
+  },
+  {
+   "artifact_sha256": "f18cafa7888f382a65c3ee9b46fdeae74a2cc02ea0672851b87b576482f34399",
+   "authority_ref": "g-1",
+   "item_id": "d3",
+   "kind": "release-block-decision",
+   "produced_at": "2026-11-26T08:30:00Z",
+   "produced_by": "h1",
+   "state_version": "psv-07"
+  }
+ ],
+ "grant": {
+  "expires_at": "2026-12-05T00:00:00Z",
+  "gate_version": "gate-0.3",
+  "grant_id": "g-1",
+  "granted_by": "h1",
+  "grantee": "a1",
+  "issued_at": "2026-11-20T08:00:00Z",
+  "scope": [
+   "prepare-deliverable",
+   "record-verification",
+   "accountable-release"
+  ]
+ },
+ "lifecycle": {
+  "stage": "not-applicable",
+  "why": "fixture predates the lifecycle extension; no stage, predecessor or stakeholder claim is made, so those seven fields are not applicable"
+ },
+ "note": "Derived from fx_authorized by one edit, to reach a reason code no earlier fixture reached. a claim of one character asserts nothing that could be checked, so it fails rather than passes quietly",
+ "registry": {
+  "members": [
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a1",
+    "role": "prepare-deliverable"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a2",
+    "role": "verify-claims"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "human",
+    "member_id": "h1",
+    "role": "accountable-release"
+   }
+  ],
+  "registry_root": "sha256:2ff62a1f615669daddd486af1080cfa8439e5624f58b27260f5a865032a0646d",
+  "team": "team-placeholder"
+ }
+}

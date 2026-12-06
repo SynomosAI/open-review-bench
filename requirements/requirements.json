@@ -738,7 +738,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "d009127b334d1dc3195be1e6f4135b5d89acfb7a73562c88964c42706761274c",
+      "sha256": "53e14b8c90ea7b3b6545a2d2614a2b5a5c06aa4a1a25a7e0c9264b13dd539660",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-06",
@@ -764,6 +764,10 @@
         {
           "on": "2026-12-06",
           "why": "the gap-card station pins the new split, 3 covered and 9 out of scope, because GAP-22 and GAP-23 were added; 26 of 26 stations, clean tree after the run"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "a twenty-seventh station, reason reach, sits after expectation basis: it counts how many of the checker's 37 reason codes a fixture has reached and refuses to let one lose its only fixture; 27 of 27"
         }
       ]
     },
@@ -802,6 +806,25 @@
         {
           "on": "2026-12-06",
           "why": "fifty-four of sixty-six fixture rows had no stated reason, and the rest were prose nobody could check; the fixtures station only proved the checker agreed with EXPECTED.json, which is our file agreeing with our program"
+        }
+      ]
+    },
+    {
+      "id": "R24",
+      "requirement": "a reason code with no fixture is a rule no test has run: the bench must count how many of the checker's codes at least one fixture reaches, print the fraction, and refuse to let a code that had a fixture lose it without the baseline being rewritten in a commit that says why",
+      "task": "the fixtures cover the rules, not only the happy paths",
+      "outcome": "O3",
+      "deliverable": "uc30/tools/code_reach.py",
+      "sha256": "bfa34d9ce044078381996cabb29656162e3cb57ac473153cf70a33fdac870db0",
+      "command": "python uc30/tools/code_reach.py --check",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-06",
+      "review_scope": "the first run found 19 of 37 codes reached; fifteen derived fixtures (each one edit away from an existing record) took it to 34; the three still unreached are named in docs/reason-coverage.md, two of them unreachable without a supplied tree-head key; four selftests cover an unchanged run, a newly reached code, a code losing its only fixture, and a shrunken code set",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "the fixtures station proved the checker agrees with EXPECTED.json, and the expectation-basis station tied rows to lines; neither asked whether half the rules had ever been executed, and they had not: 18 of 37 codes had no fixture"
         }
       ]
     }

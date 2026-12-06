@@ -1,0 +1,10 @@
+{
+ "codes": 37,
+ "exercised": 34,
+ "unexercised": [
+  "EVIDENCE_TYPE_UNBOUND",
+  "STH_INVALID",
+  "STH_KEY_ID_MISMATCH"
+ ],
+ "note": "A code here with no fixture is a rule no test has walked into. Rewriting fixtures/reason-coverage.json is part of the change that adds the fixture."
+}

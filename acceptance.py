@@ -921,6 +921,26 @@ def s_expect_basis():
         "rows": int(m.group(2)) if m else 0}
 
 
+def s_reason_reach():
+    """How many reason codes has a fixture ever walked into?
+
+    The checker defines thirty-seven codes. A code no fixture reaches is a rule nobody runs: it can be
+    renamed or inverted and every station stays green. The station does not pin the number -- that moves
+    with every fixture -- it pins that no code which had a fixture has lost it, and prints the reach so
+    the fraction is visible in the report rather than known to the author alone.
+    """
+    tool = os.path.join("uc30", "tools", "code_reach.py")
+    r = run([PY, tool, "--check"])
+    m = re.search(r"(\d+) of (\d+) reason codes", r["out"] or "")
+    r2 = run([PY, tool, "--selftest"])
+    s = re.search(r"self-test (\d+)/(\d+)", r2["out"] or "")
+    ok_self = bool(s) and s.group(1) == s.group(2) and r2["rc"] == 0
+    return r["rc"] == 0 and bool(m) and ok_self, "%s, selftest %s" % (
+        m.group(0) if m else "no reach count: " + (r["out"] or r["err"])[-120:],
+        "%s/%s" % (s.group(1), s.group(2)) if s else "missing"), {
+        "exercised": int(m.group(1)) if m else 0, "codes": int(m.group(2)) if m else 0}
+
+
 def s_import():
     r = run([PY, "import_plan.py", "--selftest"])
     ok = r["rc"] == 0 and "7 checks passed" in r["out"]
@@ -1067,6 +1087,7 @@ def main(argv=None):
     station("records chain", s_records)
     station("uc30 fixtures", s_uc30)
     station("expectation basis", s_expect_basis)
+    station("reason reach", s_reason_reach)
     station("packet provenance", s_provenance)
     station("lifecycle increment", s_lifecycle)
     station("lifecycle field mutation", s_lifecycle_fields)

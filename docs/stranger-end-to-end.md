@@ -94,7 +94,8 @@ The counts above are what the battery said on the day, 25 stations, and they are
 later round added one station — "expectation basis", which ties each fixture row to the line of the
 checker it is an expectation about (`docs/expect-basis.md`). The battery therefore reports **26**. The
 zip route was walked again the same way to keep this page true: same clean directory, same five steps,
-26 of 26.
+26 of 26. A round later one more station was added ("reason reach", docs/reason-coverage.md), so a
+current zip reports 27; this page keeps 26 in the paragraph above and says here that it moved.
 
 That the number is written down twice, and the older number kept, is deliberate. A page that silently
 updates its own history is the defect this bench exists to find.

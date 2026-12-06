@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 91,
+  "count": 93,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -61,6 +61,8 @@
    "docs/pins.md",
    "docs/pins.zh-CN.md",
    "docs/plain-words.md",
+   "docs/reason-coverage.md",
+   "docs/reason-coverage.zh-CN.md",
    "docs/receipt-inputs.md",
    "docs/receipt-inputs.zh-CN.md",
    "docs/receipt-names.md",
@@ -429,7 +431,7 @@
   }
  },
  "commands": {
-  "count": 76,
+  "count": 77,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -738,6 +740,10 @@
    ],
    "uc30/run.py": [
     "INTEGRATED-RUN.md"
+   ],
+   "uc30/tools/code_reach.py --check": [
+    "docs/reason-coverage.md",
+    "docs/reason-coverage.zh-CN.md"
    ],
    "uc30/tools/contract_battery.py": [
     "docs/uc30.md"

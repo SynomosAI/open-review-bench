@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T10:12:34+0800",
+ "at": "2026-12-06T10:31:43+0800",
  "stations": [
   {
    "station": "environment",
@@ -130,17 +130,26 @@
   {
    "station": "uc30 fixtures",
    "ok": true,
-   "detail": "66 fixtures (66 expected rows, 66 report rows), digest_stable c86a33859996833d",
+   "detail": "81 fixtures (81 expected rows, 81 report rows), digest_stable 19cad1b8a125f1ba",
    "extra": {
-    "digest": "c86a33859996833d83d141052b0455467d55742d05176ac21a5bbe29ed1cd380"
+    "digest": "19cad1b8a125f1ba6183e3341998e8da2fdaa0e8cd557f22bbae9817f7a9bf19"
    }
   },
   {
    "station": "expectation basis",
    "ok": true,
-   "detail": "66 of 66 rows bound, selftest 5/5",
+   "detail": "81 of 81 rows bound, selftest 5/5",
    "extra": {
-    "rows": 66
+    "rows": 81
+   }
+  },
+  {
+   "station": "reason reach",
+   "ok": true,
+   "detail": "34 of 37 reason codes, selftest 4/4",
+   "extra": {
+    "exercised": 34,
+    "codes": 37
    }
   },
   {
@@ -255,8 +264,8 @@
    }
   }
  ],
- "passed": 26,
+ "passed": 27,
  "skipped": 0,
  "failed": 0,
- "total": 26
+ "total": 27
 }

@@ -2,8 +2,9 @@
 
 What works today, where the evidence is, and what it still cannot do. No adjective in this table is an achievement claim; each row points at something a reader can run or open.
 
-Last measured: 2026-12-06. Acceptance 26 of 26 stations; probe selftest 18 checks; gap cards 3 covered / 11
-analogous / 9 out of scope over 23 cards; 66 of 66 fixture rows tied to a checker line.
+Last measured: 2026-12-06. Acceptance 27 of 27 stations; probe selftest 18 checks; gap cards 3 covered / 11
+analogous / 9 out of scope over 23 cards; 81 of 81 fixture rows tied to a checker line; 34 of 37 reason
+codes reached by at least one fixture.
 
 ## Works, with a link
 

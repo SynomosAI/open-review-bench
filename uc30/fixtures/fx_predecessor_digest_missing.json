@@ -1,0 +1,129 @@
+{
+ "batch": {
+  "batch_id": "b-fx_lc_capa",
+  "committed_at": "2026-12-10T09:00:00Z",
+  "leaves": [
+   {
+    "artifact_sha256": "669a27fbbefcc744749474d3dbcb8dd97c354988023082bab994394e497d4089",
+    "item_id": "d1"
+   },
+   {
+    "artifact_sha256": "002168685b3d03f13b60cb78cd65813f262cc42e40cf8560a31829c5fdbe7322",
+    "item_id": "d2"
+   },
+   {
+    "artifact_sha256": "bca5d1ec15a83de2a69f9908ceda06d1b61e8d818737e9bf571273c351e488a4",
+    "item_id": "d3"
+   }
+  ],
+  "root": "sha256:0347df5120d3971a63d4baaf88c43cd4d06e922e00151e3efaf62d11ac1fb3f6"
+ },
+ "case": "fx_predecessor_digest_missing",
+ "claims": {
+  "d1": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d1 artefact for stage capa exists under grant g-1",
+   "source": "synthetic note d1"
+  },
+  "d2": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d2 artefact for stage capa exists under grant g-1",
+   "source": "synthetic note d2"
+  },
+  "d3": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d3 artefact for stage capa exists under grant g-1",
+   "source": "synthetic note d3"
+  }
+ },
+ "device_class": "IIa",
+ "device_context": "synthetic-capa-device",
+ "evidence": [
+  {
+   "artifact_sha256": "669a27fbbefcc744749474d3dbcb8dd97c354988023082bab994394e497d4089",
+   "authority_ref": "g-1",
+   "declared_type": "root_cause",
+   "item_id": "d1",
+   "kind": "draft-deliverable",
+   "produced_at": "2026-12-08T09:10:00Z",
+   "produced_by": "a1",
+   "state_version": "psv-07"
+  },
+  {
+   "artifact_sha256": "002168685b3d03f13b60cb78cd65813f262cc42e40cf8560a31829c5fdbe7322",
+   "authority_ref": "g-1",
+   "declared_type": "corrective_action",
+   "item_id": "d2",
+   "kind": "verification-note",
+   "produced_at": "2026-12-09T13:40:00Z",
+   "produced_by": "a2",
+   "state_version": "psv-07"
+  },
+  {
+   "artifact_sha256": "bca5d1ec15a83de2a69f9908ceda06d1b61e8d818737e9bf571273c351e488a4",
+   "authority_ref": "g-1",
+   "declared_type": "effectiveness_check",
+   "item_id": "d3",
+   "kind": "release-block-decision",
+   "produced_at": "2026-12-10T08:30:00Z",
+   "produced_by": "h1",
+   "state_version": "psv-07"
+  }
+ ],
+ "grant": {
+  "expires_at": "2026-12-20T00:00:00Z",
+  "gate_version": "gate-0.3",
+  "grant_id": "g-1",
+  "granted_by": "h1",
+  "grantee": "a1",
+  "issued_at": "2026-11-20T08:00:00Z",
+  "scope": [
+   "prepare-deliverable",
+   "record-verification",
+   "accountable-release"
+  ]
+ },
+ "lifecycle": {
+  "predecessor": "uc30://record/fx_lc_capa",
+  "provided": {
+   "corrective_action": "d2",
+   "effectiveness_check": "d3",
+   "root_cause": "d1"
+  },
+  "requirements": [
+   "root_cause",
+   "corrective_action",
+   "effectiveness_check"
+  ],
+  "stage": "capa",
+  "standard_refs": [
+   "21 CFR 820.100; ISO 13485 8.5.2/8.5.3"
+  ]
+ },
+ "note": "Derived from fx_lc_capa by one edit, to reach a reason code no earlier fixture reached. a stage names the record it follows but gives no digest of it, so the link cannot be checked at all",
+ "registry": {
+  "members": [
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a1",
+    "role": "prepare-deliverable"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a2",
+    "role": "verify-claims"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "human",
+    "member_id": "h1",
+    "role": "accountable-release"
+   }
+  ],
+  "registry_root": "sha256:2ff62a1f615669daddd486af1080cfa8439e5624f58b27260f5a865032a0646d",
+  "team": "team-synthetic"
+ },
+ "subject": "full-lifecycle fixture: capa stage"
+}
