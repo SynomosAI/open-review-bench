@@ -423,6 +423,21 @@ def selftest():
             "A valid receipt proves that the selected private key signed the exact recorded decision "
             "and timestamp for the recorded subject/action.", gaps, subjects)[0]]
 
+    # 2026-12-06: the page now says how many of the cards can be reached by ordinary words. Both numbers
+    # come off the tables, and every listed phrase is run through match(), so a table edit that strands a
+    # phrase fails here instead of on a stranger's first sentence.
+    vocab = {}
+    for phrase, field in EN_ALIASES.items():
+        vocab.setdefault(field, []).append(phrase)
+    concept_keys = {row[0] for row in CONCEPT_PATTERNS}
+    plain_fields = {f for f in vocab} | (concept_keys & {c["field"] for c in gaps})
+    checks["every_listed_alias_lands_on_its_card"] = all(
+        field in [r["field"] for r in match("we never look at the " + phrase, gaps, subjects)[0]]
+        for field, phrases in vocab.items() for phrase in phrases)
+    checks["the_field_only_count_is_the_rest_of_the_table"] = (
+        len([c for c in gaps if c["field"] not in plain_fields]) ==
+        len([c for c in gaps if not vocab.get(c["field"]) and c["field"] not in concept_keys]))
+
     print(json.dumps({"ok": all(checks.values()), "checks": checks}, ensure_ascii=False, indent=2))
     return 0 if all(checks.values()) else 1
 
@@ -484,6 +499,52 @@ def concept_rate():
     return 0 if hits == len(positive) and not false_matches else 1
 
 
+def vocab_coverage():
+    """Which of the cards can be reached by ordinary words, and which only by our spelling of the field.
+
+    The tables above are the vocabulary: EN_ALIASES maps a phrase an outsider would actually type onto a
+    field, CONCEPT_PATTERNS does the same for paraphrases. A card that has neither can only be reached by
+    typing the field name with its underscore - which a stranger does not know. Parsing the tables is not
+    the measurement, so every alias phrase is also run through match() and the landings are counted.
+    """
+    gaps = load_json(os.path.join(HERE, "gap-cards", "gap_cards.json"))
+    recs = [json.loads(l) for l in open(os.path.join(HERE, "records", "all.jsonl"), encoding="utf-8") if l.strip()]
+    subjects = sorted({r.get("subject") for r in recs if r.get("subject")})
+    aliases = {}
+    for phrase, field in EN_ALIASES.items():
+        aliases.setdefault(field, []).append(phrase)
+    concept = {row[0] for row in CONCEPT_PATTERNS}
+    rows = []
+    for c in gaps:
+        field = c["field"]
+        phrases = sorted(aliases.get(field, []))
+        has_concept = field in concept
+        rows.append({"card": c["card"], "field": field, "phrases": phrases,
+                     "concept": has_concept, "plain": bool(phrases) or has_concept})
+    plain = [r for r in rows if r["plain"]]
+    only_field = [r for r in rows if not r["plain"]]
+    landings = []
+    for r in rows:
+        for phrase in r["phrases"]:
+            got = [x["card"] for x in match("we never look at the " + phrase, gaps, subjects)[0]]
+            if r["card"] not in got:
+                landings.append({"phrase": phrase, "expected": r["card"], "got": got})
+    out = {
+        "cards": len(rows),
+        "reachable_in_ordinary_words": len(plain),
+        "reachable_only_by_typing_the_field_name": len(only_field),
+        "field_only_cards": [{"card": r["card"], "field": r["field"]} for r in only_field],
+        "alias_phrases_tried": sum(len(r["phrases"]) for r in rows),
+        "alias_phrases_that_landed_on_their_card": sum(len(r["phrases"]) for r in rows) - len(landings),
+        "alias_phrases_that_did_not": landings,
+        "labelled_by": "us - the words are the ones we wrote into the tables, not words a stranger wrote",
+        "not_claimed": ("this counts phrases, not people: a card with five listed phrases is not five times "
+                        "easier to reach, and a phrase we listed can be one nobody would say"),
+    }
+    print(json.dumps(out, ensure_ascii=False, indent=2))
+    return 0 if not landings else 1
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--text", default="")
@@ -491,11 +552,14 @@ def main(argv=None):
     ap.add_argument("--out", default="")
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--concept-rate", action="store_true")
+    ap.add_argument("--vocab", action="store_true")
     a = ap.parse_args(argv)
     if a.selftest:
         return selftest()
     if a.concept_rate:
         return concept_rate()
+    if a.vocab:
+        return vocab_coverage()
     if a.text_file:
         with open(a.text_file, encoding="utf-8", errors="replace") as f:
             a.text = f.read()

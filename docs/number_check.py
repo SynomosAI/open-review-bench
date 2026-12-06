@@ -95,6 +95,8 @@ def facts():
         {"key": "gap_cards_formats", "value": "%s gap cards" % n, "pages": ["FORMATS.md"]},
         {"key": "gap_cards_security", "value": "the %s gap cards" % n, "pages": ["docs/security.md"]},
         {"key": "gap_cards_zh_readme", "value": "卡共 %s 张" % n, "pages": ["README.zh-CN.md"]},
+        # The Chinese entry page said "19 个缺口" while the table held 23, and no fact read that page.
+        {"key": "gap_cards_try_zh", "value": "%s 个缺口" % n, "pages": ["TRY.zh-CN.md"]},
         {"key": "gap_split_zh_readme", "value": "覆盖 %s / 同构 %s / 判不了 %s" % (cov, ana, und),
          "pages": ["README.zh-CN.md"]},
         {"key": "gap_cards_standard", "value": "the %s cards" % n,
@@ -194,6 +196,9 @@ def selftest():
     # The sentinel below sits on one of those pages, so a guard that only reads README fails.
     try_sentinel = {"key": "sentinel_try", "value": "999 gaps", "pages": ["TRY.md"]}
     checks["a_wrong_count_outside_the_readme_is_detected"] = bool(problems([try_sentinel]))
+    # TRY.zh-CN.md is the second page outside README that carried a wrong count and was never read.
+    zh_sentinel = {"key": "sentinel_try_zh", "value": "999 个缺口", "pages": ["TRY.zh-CN.md"]}
+    checks["a_wrong_count_on_the_chinese_entry_page_is_detected"] = bool(problems([zh_sentinel]))
     good = all(checks.values())
     print(json.dumps({"ok": good, "checks": checks}, ensure_ascii=False, indent=2))
     return 0 if good else 1

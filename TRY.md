@@ -7,7 +7,7 @@ Three minutes, no account beyond the GitHub one you already have, nothing to ins
 1. You need a GitHub account (measured 2026-12-01: an anonymous visit is redirected to `github.com/login`). Any account will do.
 2. Open **[a new review-request issue](https://github.com/SynomosAI/open-review-bench/issues/new?template=review-request.yml)**.
 3. Write **one** sentence in the body — not in the title. Say what you want looked at.
-4. Submit. Wait about a minute. You get one comment back.
+4. Submit. A machine comment comes back. When we timed our own issue on 2026-12-06 it landed in 4 seconds; nobody has timed a stranger's, so we do not print an average.
 
 ## What comes back
 
@@ -26,6 +26,18 @@ changes nothing. No other command in this repository writes outside the director
 it.
 
 Each reply prints what the machine may and may not do, and how to rerun it yourself with `python probe.py --text "<your sentence>" --out out/x` (the reply goes to `out/x/reply.md`).
+
+## What you can say to reach a card
+
+The matcher is a table, and the table has two vocabularies: the field name as we spell it
+(`stage_evidence`), and ordinary phrases mapped onto it ("stage evidence", "reason code"). Measured
+2026-12-06 with `python probe.py --vocab`: **20 of the 23 cards can be reached without typing a field
+name, and 3 cannot** — `inclusion`, `policy_eval`, `policy_ref` — for which the only listed words are the
+field names themselves. All 53 listed phrases were run through the matcher and all 53 landed on the card
+they are listed for.
+
+That is our own count of our own vocabulary, not a measure of how people talk. A phrase we listed can be
+one nobody would say, and three cards sitting behind a field name is three cards a stranger will not find.
 
 ## Examples that work
 

@@ -1440,3 +1440,31 @@ Ground left open by the run: the reply says "about a minute" and took four secon
 any page - one observation is not a latency claim. The template asks for evidence and a negative control; my
 issue supplied neither, and the reply did not ask for them, which is worth a decision rather than a patch:
 an entry that answers a bare sentence may be teaching people to send bare sentences.
+
+
+## day 61 - twenty of the twenty-three cards answer to ordinary words, three answer only to ours
+
+The page says the matcher is a table. It does not say that the table has two vocabularies and that one of
+them is ours alone: the field as we spell it (`inclusion`, `policy_eval`, `policy_ref`) and phrases mapped
+onto it ("stage evidence", "reason code", "outside replay"). A stranger has the second vocabulary. Nothing
+had ever counted how much of the card list exists in it.
+
+`python probe.py --vocab` now does. Of the 23 cards, 20 can be reached without typing a field name. Three
+cannot: `inclusion`, `policy_eval`, `policy_ref` list only the field name itself, so those three are reachable
+only by someone who already knows how we write them - which is the same as not reachable from outside. All 53
+listed phrases were run through the matcher, not only read off the table: 53 of 53 land on the card they are
+listed for, so the table and the matcher agree with each other.
+
+What that number is not: a measure of how people talk. It counts phrases we wrote, so a phrase nobody would
+say counts exactly as much as one everybody says, and a card with five phrases is not five times easier. The
+only honest reading is the narrow one - three cards sit behind our spelling and 20 do not.
+
+Two smaller things, both from the same walk. The page said "Wait about a minute"; the only timing we have is
+our own issue at 4 seconds, and an average over one observation is not an average, so the page now prints the
+observation and says nobody has timed a stranger. And the two selftest lines that keep this number honest run
+every alias through `match()`, so a later table edit that strands a phrase fails in CI instead of on somebody's
+first sentence.
+
+The same walk turned up one more stale count on the page a Chinese reader lands on: TRY.zh-CN.md said the
+sentence lands on “we admit 19 gaps”, and the guard did not read that page either. Fixed to 23, and the guard
+now carries the fact for it, with a sentinel on the Chinese page in its self-test. That makes 23 retyped facts.
