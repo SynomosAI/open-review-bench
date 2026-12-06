@@ -1,5 +1,5 @@
 {
- "commit": "374a422a34e718526fad5454bc72c099cd962b7a",
+ "commit": "3ec31879d5824327a64cff7474b36ec12f8c7bba",
  "entries": {
   ".gitattributes": "dbd1727fb3aab475b859aa53339bc1eaa8dce0b4",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -221,7 +221,7 @@
   "governance/rule_changes.py": "47817322e45b794343ce692fca8cd81932b2a7ec",
   "human_sign.py": "b850a254ebda2255a7504518fb9d71a2ca61cfc2",
   "import_plan.py": "be37930bb0176e744b16d97505db4dccea2bf50b",
-  "intellectual_property_register.md": "387bc0b3abb6b384806f161dedf784683fe95ed3",
+  "intellectual_property_register.md": "aa40064556802f88f8db18c10efbbcba53ec24b6",
   "interop-report.md": "6b7192e2d5372d631d0475cf0a3573b48b565b4c",
   "interop-report.zh-CN.md": "3b1219471079c95f3163b8fc4ee336e742f7039e",
   "interop/FILING.md": "c0563fc4eda4697ab00188fe70a419da27c83f04",
@@ -267,7 +267,7 @@
   "ip/asset_ownership_matrix.json": "ffc8f120428f0db9c7b3b567d64e96b8e5b19121",
   "ip/classify.json": "f0f1e27406763a4788399063d3dd2110458e0dd7",
   "ip/contributors.json": "efb9874719989d0502a0b9e235bddb3620158c52",
-  "ip/core_assets.json": "94650e6c4540f133e35d8ecad9f5fcd4d2a0345a",
+  "ip/core_assets.json": "48a715dc97abf6e9902a8734c53f9b15a7cf6a36",
   "ip/dependencies.json": "fef735b1d116c7cc309eb03f172f368ee3ad83e8",
   "ip/ip.py": "2029ad11145dc9d2032babd9cdfd808e52b3e491",
   "known_limitations.md": "7841f5ddb69363149ab79e2fdf18f26075be41b1",
@@ -302,7 +302,7 @@
   "panorama/ignored.json": "6989b59e6b7fdab36e8e61b3ae0ebe228c89ad96",
   "pins_fetch.py": "a8e8720d97622823d6eeb5f6d6cfd34f096d4571",
   "probe.py": "32734b42d8398817fc610a9e8a709452156c7342",
-  "publish/inventory.json": "5bd86eca390eb922ce9093bea595aaff5c9e079f",
+  "publish/inventory.json": "49a82c1fcc24cb4ff0c43a12e2e26ddcdd853b44",
   "publish/tarball_check.py": "d762d31100a0e82584d831c9b19b2bba718f387b",
   "publish_parity.py": "46052b1e2d0c6ce8b1d84a1896d706f9bdc76b36",
   "receive/identity.py": "aed5fbdc4e7599e1cdcd236505ecaae599edc2de",
