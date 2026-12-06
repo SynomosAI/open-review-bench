@@ -7,7 +7,7 @@
 可以改；没有对照的页面，中文读者点进去看到的还是英文。这不是缺陷，只是事实，所以要写明。
 
 <!-- zh:start -->
-**32 pages carry a Chinese counterpart; 33 do not** (of 97 English pages).
+**35 pages carry a Chinese counterpart; 37 do not** (of 107 English pages).
 
 | Chinese page | mirrors | counterpart exists |
 |---|---|---|
@@ -22,6 +22,7 @@
 | `TRY.zh-CN.md` | `TRY.md` | yes |
 | `ats/ats.zh-CN.md` | `ats/ats.md` | yes |
 | `ats/pics.zh-CN.md` | `ats/pics.md` | yes |
+| `docs/audit.zh-CN.md` | `docs/audit.md` | yes |
 | `docs/clean-run.zh-CN.md` | `docs/clean-run.md` | yes |
 | `docs/delegation.zh-CN.md` | `docs/delegation.md` | yes |
 | `docs/evidence-levels.zh-CN.md` | `docs/evidence-levels.md` | yes |
@@ -35,6 +36,8 @@
 | `docs/pins.zh-CN.md` | `docs/pins.md` | yes |
 | `docs/reason-coverage.zh-CN.md` | `docs/reason-coverage.md` | yes |
 | `docs/receipt-inputs.zh-CN.md` | `docs/receipt-inputs.md` | yes |
+| `docs/remedies.zh-CN.md` | `docs/remedies.md` | yes |
+| `docs/robustness.zh-CN.md` | `docs/robustness.md` | yes |
 | `docs/stranger-dry-run.zh-CN.md` | `docs/stranger-dry-run.md` | yes |
 | `docs/stranger-end-to-end.zh-CN.md` | `docs/stranger-end-to-end.md` | yes |
 | `docs/theory-advantage.zh-CN.md` | `docs/theory-advantage.md` | yes |
@@ -44,7 +47,7 @@
 | `outreach/FG-TIDA-input-draft.zh-CN.md` | `outreach/FG-TIDA-input-draft.md` | yes |
 | `outreach/review-request.zh-CN.md` | `outreach/review-request.md` | yes |
 
-Pages with no Chinese counterpart: **33 of 97 English pages**. They are listed in full below, so a Chinese reader is not left guessing.
+Pages with no Chinese counterpart: **37 of 107 English pages**. They are listed in full below, so a Chinese reader is not left guessing.
 
 | page |
 |---|
@@ -56,6 +59,10 @@ Pages with no Chinese counterpart: **33 of 97 English pages**. They are listed i
 | `REPORTS.md` |
 | `TRIAL.md` |
 | `acceptance_report.md` |
+| `audit/dependency-report.md` |
+| `audit/reproducibility-report.md` |
+| `audit/security-findings.md` |
+| `audit/test-results.md` |
 | `docs/adjacent-works.md` |
 | `docs/agmi-crosswalk.md` |
 | `docs/coverage.md` |

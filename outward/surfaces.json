@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 93,
+  "count": 103,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -28,8 +28,14 @@
    "TRY.md",
    "TRY.zh-CN.md",
    "acceptance_report.md",
+   "audit/dependency-report.md",
+   "audit/reproducibility-report.md",
+   "audit/security-findings.md",
+   "audit/test-results.md",
    "docs/adjacent-works.md",
    "docs/agmi-crosswalk.md",
+   "docs/audit.md",
+   "docs/audit.zh-CN.md",
    "docs/clean-run.md",
    "docs/clean-run.zh-CN.md",
    "docs/coverage.md",
@@ -66,7 +72,11 @@
    "docs/receipt-inputs.md",
    "docs/receipt-inputs.zh-CN.md",
    "docs/receipt-names.md",
+   "docs/remedies.md",
+   "docs/remedies.zh-CN.md",
    "docs/reply-playbook.md",
+   "docs/robustness.md",
+   "docs/robustness.zh-CN.md",
    "docs/runbook-proof-gap.md",
    "docs/seats.md",
    "docs/security.md",
@@ -431,7 +441,7 @@
   }
  },
  "commands": {
-  "count": 77,
+  "count": 78,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -441,6 +451,7 @@
     "outreach/FG-TIDA-input-draft.zh-CN.md"
    ],
    "acceptance.py --ci --out-dir": [
+    "audit/reproducibility-report.md",
     "docs/clean-run.md",
     "docs/clean-run.zh-CN.md",
     "docs/stranger-end-to-end.md",
@@ -453,6 +464,9 @@
    ],
    "ats/build_pdf.py --check": [
     "outreach/ats-cover-letter.md"
+   ],
+   "audit.py --check": [
+    "audit/reproducibility-report.md"
    ],
    "delegation/chain_check.py --aip": [
     "docs/delegation.md",
