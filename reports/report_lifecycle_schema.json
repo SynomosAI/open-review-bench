@@ -1,0 +1,27 @@
+{
+ "schema_version": "orb-report-lifecycle/1.0",
+ "note": "Two fields that must never be the same field: what the tests found, and what has happened to the document. A withdrawn report is not a failed test, and a passing test is not a valid report.",
+ "status_enum": ["ACTIVE", "UNDER_REVIEW", "CORRECTION_PENDING", "SUPERSEDED", "WITHDRAWN", "DISPUTED"],
+ "result_enum": ["PASS", "FAIL", "GAP", "UNKNOWN", "HUMAN_REVIEW", "NOT_RUN", "NOT_APPLICABLE"],
+ "event_enum": ["published", "republished", "correction_requested", "correction_published",
+                "superseded", "withdrawn", "disputed", "review_closed"],
+ "event_required": ["event", "report_id", "at", "by", "why"],
+ "rules": {
+  "R1": "a published report that changed bytes without a republished or correction_published event is ALTERED",
+  "R2": "when an exhibit a report cites is withdrawn, that report must leave ACTIVE for one of UNDER_REVIEW, CORRECTION_PENDING, DISPUTED, SUPERSEDED, WITHDRAWN",
+  "R3": "no status may be written as a result: 'PASS' is not a lifecycle state",
+  "R4": "every event carries a why of at least eight words; 'fix' is not a reason",
+  "R5": "withdrawal appends an event and never removes history",
+  "R6": "a correction names the report it supersedes"
+ },
+ "derived_status": {
+  "published": "ACTIVE",
+  "republished": "ACTIVE",
+  "correction_requested": "CORRECTION_PENDING",
+  "correction_published": "ACTIVE",
+  "superseded": "SUPERSEDED",
+  "withdrawn": "WITHDRAWN",
+  "disputed": "DISPUTED",
+  "review_closed": "ACTIVE"
+ }
+}

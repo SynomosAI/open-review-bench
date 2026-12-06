@@ -111,10 +111,13 @@ def c_report_follows():
     # The report may hold more cases than this run reached: it was written by a fuller run, and a CI
     # checkout cannot reach the pinned-texts station. What it must not do is miss a station this run did
     # reach, or disagree with it.
-    by_id = {c["test_case_id"]: c["result"] for c in rep.get("cases", [])}
+    # The diagnosis station is skipped here for the same reason the audit station skips it: its verdict is
+    # this file being run, so using it to test the report closes the triangle report -> run -> diagnosis -> report.
+    SELF = "the bench finds its own contradictions"
+    by_id = {c["test_case_id"]: c["result"] for c in rep.get("cases", []) if c["test_case_id"] != SELF}
     want = {"PASS": "PASS", "FAIL": "FAIL"}
     missed, differ = [], []
-    for s_ in acc["stations"]:
+    for s_ in [x for x in acc["stations"] if x["station"] != SELF]:
         got = by_id.get(s_["station"])
         if got is None:
             missed.append(s_["station"])

@@ -1005,10 +1005,12 @@ def s_diagnose():
     m = re.search(r"(\d+) check\(s\), (\d+) gap\(s\); (\d+) problem", a["out"] or "")
     sm = re.search(r"diagnosis self-test (\d+)/(\d+)", b["out"] or "")
     ok = a["rc"] == 0 and b["rc"] == 0 and bool(m) and m.group(3) == "0" and bool(sm) and sm.group(1) == sm.group(2)
-    note = "%s checks, %s gaps; %s; self-test %s/%s" % (
+    broken = [x.strip() for x in (a["out"] or "").splitlines() if "BROKEN" in x][:3]
+    note = "%s checks, %s gaps; %s; self-test %s/%s%s" % (
         m.group(1) if m else "?", m.group(2) if m else "?",
         m.group(0) if m else "no count: " + (a["out"] or a["err"]).strip()[-120:],
-        sm.group(1) if sm else "?", sm.group(2) if sm else "?")
+        sm.group(1) if sm else "?", sm.group(2) if sm else "?",
+        (" -- " + "; ".join(broken)) if broken else "")
     return ok, note, {"checks": int(m.group(1)) if m else 0,
                       "gaps": int(m.group(2)) if m else -1,
                       "problems": int(m.group(3)) if m else -1}
@@ -1052,6 +1054,27 @@ def s_reports():
         sm.group(1) if sm else "?", sm.group(2) if sm else "?")
     return ok, note, {"reports": int(m.group(1)) if m else 0,
                       "problems": int(m.group(2)) if m else -1}
+
+
+
+def s_lifecycle():
+    """Is what happened to the document kept apart from what the tests found?
+
+    A report is published, corrected, maybe withdrawn -- none of which is a test result. The lifecycle module
+    records those as events and refuses a silent edit, a status spelled as a result, a reason under eight
+    words, a correction that does not name its predecessor, and -- the rule that makes the ledger useful --
+    a report still ACTIVE while an exhibit it cites has been withdrawn.
+    """
+    a = run([PY, os.path.join("reports", "lifecycle.py"), "--check"])
+    b = run([PY, os.path.join("reports", "lifecycle.py"), "--selftest"])
+    m = re.search(r"(\d+) event\(s\) over (\d+) report\(s\); (\d+) problem", a["out"] or "")
+    sm = re.search(r"lifecycle self-test (\d+)/(\d+)", b["out"] or "")
+    ok = a["rc"] == 0 and b["rc"] == 0 and bool(m) and m.group(3) == "0" and bool(sm) and sm.group(1) == sm.group(2)
+    note = "%s; self-test %s/%s (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)" % (
+        m.group(0) if m else "no count: " + (a["out"] or a["err"]).strip()[-120:],
+        sm.group(1) if sm else "?", sm.group(2) if sm else "?")
+    return ok, note, {"events": int(m.group(1)) if m else 0,
+                      "problems": int(m.group(3)) if m else -1}
 
 
 def s_audit():
@@ -1258,6 +1281,7 @@ def main(argv=None):
     station("the bench finds its own contradictions", s_diagnose)
     station("evidence survives an edit", s_ledger)
     station("report keeps the results apart", s_reports)
+    station("a report can be corrected without erasing it", s_lifecycle)
     station("audit describes the run", s_audit)
     if not a.ci:
         station("pinned theory texts", s_pins)

@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 112,
+  "count": 114,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -79,6 +79,8 @@
    "docs/remedies.md",
    "docs/remedies.zh-CN.md",
    "docs/reply-playbook.md",
+   "docs/report-correction.md",
+   "docs/report-correction.zh-CN.md",
    "docs/reports.md",
    "docs/reports.zh-CN.md",
    "docs/robustness.md",
@@ -450,7 +452,7 @@
   }
  },
  "commands": {
-  "count": 90,
+  "count": 96,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -503,6 +505,7 @@
     "docs/delegation.zh-CN.md"
    ],
    "diagnose/diagnose.py --check": [
+    "STATUS.md",
     "docs/self-diagnosis.md",
     "docs/self-diagnosis.zh-CN.md"
    ],
@@ -731,6 +734,30 @@
    "records/checkpoints.py --verify": [
     "docs/ledger-checkpoint.md",
     "docs/ledger-checkpoint.zh-CN.md"
+   ],
+   "reports/lifecycle.py --check": [
+    "docs/report-correction.md",
+    "docs/report-correction.zh-CN.md"
+   ],
+   "reports/lifecycle.py --publish --report --why": [
+    "docs/report-correction.md",
+    "docs/report-correction.zh-CN.md"
+   ],
+   "reports/lifecycle.py --report --republish --why": [
+    "docs/report-correction.md",
+    "docs/report-correction.zh-CN.md"
+   ],
+   "reports/lifecycle.py --report --why --withdraw": [
+    "docs/report-correction.md",
+    "docs/report-correction.zh-CN.md"
+   ],
+   "reports/lifecycle.py --selftest": [
+    "docs/report-correction.md",
+    "docs/report-correction.zh-CN.md"
+   ],
+   "reports/lifecycle.py --status": [
+    "docs/report-correction.md",
+    "docs/report-correction.zh-CN.md"
    ],
    "reports/report.py --check": [
     "STATUS.md",

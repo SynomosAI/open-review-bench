@@ -738,7 +738,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "76f8f2e7ae16d43fa0b5ec5a5205a5c1b9f88993ec634b32f751d247c1b2d89b",
+      "sha256": "27102e3049e5bf953d476f0dd6f80e105f02020af34203cb06fe5947fb041a05",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-06",
@@ -804,6 +804,14 @@
         {
           "on": "2026-12-06",
           "why": "the audit comparison now excludes the diagnosis station, because that station reads the audit file and judging the audit with it would close a loop"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the report lifecycle station (R32) was added after the report station, growing the battery; no comparison logic changed"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the diagnosis station now names the broken checks in its detail line, because a count of four problems without saying which four is the kind of note that gets skipped"
         }
       ]
     },
@@ -931,7 +939,7 @@
       "task": "the audit describes the run instead of sitting beside it",
       "outcome": "O2",
       "deliverable": "audit.py",
-      "sha256": "b63bd5fe38a085948466a6b4740021733a0efb4d01ee4103f4bc1774c070f8d7",
+      "sha256": "a07c046622bc37de36bcf995739f2152ef0393323b530379e67e3225f6dda976",
       "command": "python audit.py --check",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-06",
@@ -941,6 +949,10 @@
         {
           "on": "2026-12-06",
           "why": "the plan's first stage asks for audit/environment.json, test-results.json, test-results.md, reproducibility-report.md, dependency-report.md and security-findings.md; the battery already produced the numbers, and nothing turned them into the files the plan names"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the audit check now leaves the diagnosis station out of the report comparison, because that station's verdict is computed from the report itself and comparing it produces a loop rather than a finding"
         }
       ]
     },
@@ -992,7 +1004,7 @@
       "task": "the bench reads its own output and finds where it disagrees with itself",
       "outcome": "O2",
       "deliverable": "diagnose/diagnose.py",
-      "sha256": "24bfc4f0724700ac4f80253465a5fdd55fcc872cf9327ebe5061f356ed27a564",
+      "sha256": "1aa071157d3f5ae96a73a3c45838b84fd1e477627afdccca33e45fafbfaef626",
       "command": "python diagnose/diagnose.py --check",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-06",
@@ -1002,6 +1014,29 @@
         {
           "on": "2026-12-06",
           "why": "four consecutive CI runs went red because a page was rewritten and the numbers describing it were not; every individual checker passed and nothing compared them, so the contradiction survived until CI read it"
+        }
+      ]
+    },
+    {
+      "id": "R32",
+      "requirement": "a published report can be corrected or withdrawn without erasing what it said, and the status of the document is never the result of the test: a silent edit is caught by hash, a reason under eight words is refused, a correction must name its predecessor, and a report still ACTIVE while an exhibit it cites has been withdrawn fails",
+      "task": "what happened to the document is kept apart from what the tests found",
+      "outcome": "O2",
+      "deliverable": "reports/lifecycle.py",
+      "sha256": "a712556f442c2e5c5eee75ee50664e05bc152f7aeb5f15fdc986a74e26a8b07f",
+      "command": "python reports/lifecycle.py --check",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-06",
+      "review_scope": "lifecycle.jsonl holds published/republished/correction/withdrawn/disputed events with seq; status is derived from the last event, never stored; --check enforces R1 (hash moved without an event), R2 (withdrawn exhibit under an ACTIVE report), R3 (status spelled as a result), R4 (reason under eight words), R5 (withdrawal appends), R6 (correction names its predecessor); nine self-checks, one of which fabricates a ledger with a retracted exhibit because the real ledger has none",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "the ledger could withdraw an exhibit but nothing consumed that fact: a report citing a withdrawn exhibit stayed ACTIVE and nothing said otherwise"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the tool now refuses a malformed event before it is appended instead of accepting it and reporting it at the next check, because an event log that has to be repaired by hand is not a history; the self-test grew from nine checks to twelve to assert both the write-time refusal and the file-time catch"
         }
       ]
     }

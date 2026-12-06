@@ -1,9 +1,9 @@
 {
- "commit": "049d33dde5e889eb63470671638b9c0c634cc1b1",
+ "commit": "a001dec75a6ae8874114c8603a853e99775f2cfa",
  "commit_source": "publish/inventory.json",
- "total": 34,
+ "total": 35,
  "passed": 33,
- "failed": 0,
+ "failed": 1,
  "skipped": 1,
  "generated_by": "audit.py --write",
  "note": "read from acceptance_report.json as written; this file does not re-run the battery",
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "lifecycle v1 stages=13 classes=4 codes=49 records=113 graded=113 ungraded=0 records_sha256=890cccd06f350dd8 set_complete"
+   "detail": "3 event(s) over 1 report(s); 0 problem; self-test 9/9 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -202,12 +202,18 @@
   },
   {
    "n": 33,
-   "station": "audit describes the run",
+   "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "6 audit files, commit d5d73f9, 34 stations; 0 problems, 31/33 stations agree"
+   "detail": "3 event(s) over 1 report(s); 0 problem; self-test 9/9 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
+   "station": "audit describes the run",
+   "ok": false,
+   "detail": "6 audit files, commit a001dec, 35 stations; 1 problems, 32/34 stations agree"
+  },
+  {
+   "n": 35,
    "station": "pinned theory texts",
    "ok": false,
    "detail": "SKIP: _remote/ is not in this checkout (it is gitignored). Run `python pins_fetch.py --fetch` first: remote-pins.json records a public URL and a sha256 for each text, so this station is runnable anywhere with network."

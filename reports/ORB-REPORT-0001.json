@@ -1,9 +1,9 @@
 {
  "report_id": "ORB-REPORT-0001",
  "project_id": "SynomosAI/open-review-bench",
- "commit_sha": "049d33dde5e889eb63470671638b9c0c634cc1b1",
+ "commit_sha": "a001dec75a6ae8874114c8603a853e99775f2cfa",
  "test_suite": "acceptance",
- "test_engine_version": "acceptance.py as committed at 049d33d",
+ "test_engine_version": "acceptance.py as committed at a001dec",
  "rule_version": "uc30-record/1.1",
  "execution_environment": {
   "python": "3.13.18",
@@ -11,7 +11,7 @@
  },
  "evidence_level": "E2",
  "authorization_status": "NOT_GRANTED",
- "timestamp": "2026-12-06T12:52:24+0800",
+ "timestamp": "2026-12-06T13:23:28+0800",
  "limitations": [
   "a maintainer ran this; E3 needs an outside party to repeat it and E4 needs an outside review, and the count of outside records on this bench is 0",
   "a case result says the station held, not that the check is the right check"
@@ -132,7 +132,7 @@
    "test_case_id": "lifecycle increment",
    "result": "PASS",
    "test_input_hash": "sha256:70b5bc23c0ebf80acfd69e0e936ace4f6b9bc13de1e4a3b5d642e702b117a4e2",
-   "test_output_hash": "sha256:a77f024cd25af1ebd91487acbd75e58326d57b15ffc988cd639027350a09570a",
+   "test_output_hash": "sha256:fcf6d57bb20d94975b90b140769b25bc483b0ac846cba5808629ba7d64a1d619",
    "limitations": []
   },
   {
@@ -248,10 +248,17 @@
    "limitations": []
   },
   {
+   "test_case_id": "a report can be corrected without erasing it",
+   "result": "PASS",
+   "test_input_hash": "sha256:430601302e8bee874ed379a61a1fcec9ec54d0308326b81a33413fb099b107ea",
+   "test_output_hash": "sha256:fcf6d57bb20d94975b90b140769b25bc483b0ac846cba5808629ba7d64a1d619",
+   "limitations": []
+  },
+  {
    "test_case_id": "audit describes the run",
    "result": "PASS",
    "test_input_hash": "sha256:07e66186940241b7b4b3980ceeed81a85773c1bd3e9888e015e511d8cbba6af9",
-   "test_output_hash": "sha256:227125200a40cafa264f6eb6d51a75d8de91ef78b54734872fa6afdcd9eb6057",
+   "test_output_hash": "sha256:5de3f56b76363414f965e42cdd828170f4a13e7a6a15e41c54a31a07cfe67e85",
    "limitations": []
   },
   {

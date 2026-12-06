@@ -1,6 +1,6 @@
 # Test results
 
-Read from `acceptance_report.json` at 2026-12-06T12:51:10+0800; commit `049d33d` as frozen in `publish/inventory.json`.
+Read from `acceptance_report.json` at 2026-12-06T13:20:59+0800; commit `a001dec` as frozen in `publish/inventory.json`.
 
 | # | station | verdict | detail |
 |---|---|---|---|
@@ -19,7 +19,7 @@ Read from `acceptance_report.json` at 2026-12-06T12:51:10+0800; commit `049d33d`
 | 13 | what would make it a pass | PASS | 37 remedies for 37 codes; 0 problems; selftest 5/5 |
 | 14 | garbage is refused, not thrown | PASS | 353 inputs (23 junk carriers, 330 field substitutions), 0 escapes, 0 verdicts outside the four; selftest 5/5 |
 | 15 | packet provenance | PASS | 8 checks |
-| 16 | lifecycle increment | PASS | lifecycle v1 stages=13 classes=4 codes=49 records=113 graded=113 ungraded=0 records_sha256=890cccd06f350dd8 set_complete |
+| 16 | lifecycle increment | PASS | 3 event(s) over 1 report(s); 0 problem; self-test 9/9 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report) |
 | 17 | lifecycle field mutation | PASS | mutation v1 records_sha256=890cccd06f350dd8 blanks=738 moved=506 silent=2 silent_keys=status,supplier / reverse v1 recor |
 | 18 | plan import | PASS | import self-test 7 checks |
 | 19 | card twins | PASS | 23/23 cards survived their lookalike |
@@ -36,7 +36,8 @@ Read from `acceptance_report.json` at 2026-12-06T12:51:10+0800; commit `049d33d`
 | 30 | the bench finds its own contradictions | PASS | 10 checks, 1 gaps; 10 check(s), 1 gap(s); 0 problem; self-test 7/7 |
 | 31 | evidence survives an edit | PASS | 2 evidence event(s); 0 problem; self-test 11/11 (edited blob, restored blob, retraction, citation after retraction, missing blob, orphan blob) |
 | 32 | report keeps the results apart | PASS | 1 report(s) in reports/; 0 problems; self-test 6/6 (GAP under PASS, PASS without hashes, E4 under maintainer, empty limitations, NOT_RUN under GRANTED) |
-| 33 | audit describes the run | PASS | 6 audit files, commit d5d73f9, 34 stations; 0 problems, 31/33 stations agree |
-| 34 | pinned theory texts | FAIL | SKIP: _remote/ is not in this checkout (it is gitignored). Run `python pins_fetch.py --fetch` first: remote-pins.json records a public URL and a sha256 for each text, so this station is runnable anywhere with network. |
+| 33 | a report can be corrected without erasing it | PASS | 3 event(s) over 1 report(s); 0 problem; self-test 9/9 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report) |
+| 34 | audit describes the run | FAIL | 6 audit files, commit a001dec, 35 stations; 1 problems, 32/34 stations agree |
+| 35 | pinned theory texts | FAIL | SKIP: _remote/ is not in this checkout (it is gitignored). Run `python pins_fetch.py --fetch` first: remote-pins.json records a public URL and a sha256 for each text, so this station is runnable anywhere with network. |
 
-33 of 34 stations passed.
+33 of 35 stations passed.
