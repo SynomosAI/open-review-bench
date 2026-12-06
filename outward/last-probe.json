@@ -1,18 +1,18 @@
 {
  "note": "One anonymous GET per declared URL, from one machine on one day. 200 means the server answered; it does not mean the page still says what we cite it for.",
- "probed_at": "2026-12-06T22:28:07+08:00",
+ "probed_at": "2026-12-06T23:07:49+08:00",
  "universe": 91,
  "counts": {
-  "reached": 62,
+  "reached": 60,
   "answered_error": 0,
-  "unreachable_this_run": 29,
+  "unreachable_this_run": 31,
   "login_door": 2,
-  "looked_more_than_once": 35
+  "looked_more_than_once": 41
  },
  "rows": [
   {
    "url": "https://artificialintelligenceact.eu/article/12/",
-   "checked_at": "2026-12-06T22:22:30+08:00",
+   "checked_at": "2026-12-06T23:01:01+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -23,7 +23,7 @@
   },
   {
    "url": "https://blog.sigstore.dev/trusted-time/",
-   "checked_at": "2026-12-06T22:22:30+08:00",
+   "checked_at": "2026-12-06T23:01:01+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -34,7 +34,7 @@
   },
   {
    "url": "https://c2pa.org/specifications/specifications/2.2/specs/C2PA_Specification.html",
-   "checked_at": "2026-12-06T22:22:30+08:00",
+   "checked_at": "2026-12-06T23:01:01+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -45,7 +45,7 @@
   },
   {
    "url": "https://codeload.github.com/SynomosAI/open-review-bench/zip/refs/heads/main",
-   "checked_at": "2026-12-06T22:22:30+08:00",
+   "checked_at": "2026-12-06T23:01:01+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -56,7 +56,7 @@
   },
   {
    "url": "https://datatracker.ietf.org/doc/draft-niyikiza-oauth-attenuating-agent-tokens/",
-   "checked_at": "2026-12-06T22:22:30+08:00",
+   "checked_at": "2026-12-06T23:01:01+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -67,11 +67,9 @@
   },
   {
    "url": "https://datatracker.ietf.org/doc/draft-prakash-aip/",
-   "checked_at": "2026-12-06T22:22:30+08:00",
-   "looks": 2,
-   "errors": [
-    "TimeoutError"
-   ],
+   "checked_at": "2026-12-06T23:01:01+08:00",
+   "looks": 1,
+   "errors": [],
    "status": 200,
    "final_url": "https://datatracker.ietf.org/doc/draft-prakash-aip/",
    "bytes": 133275,
@@ -80,7 +78,7 @@
   },
   {
    "url": "https://datatracker.ietf.org/doc/html/draft-stone-aivs",
-   "checked_at": "2026-12-06T22:22:30+08:00",
+   "checked_at": "2026-12-06T23:01:01+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -91,7 +89,7 @@
   },
   {
    "url": "https://doc.biscuitsec.org/",
-   "checked_at": "2026-12-06T22:22:30+08:00",
+   "checked_at": "2026-12-06T23:01:02+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -102,7 +100,7 @@
   },
   {
    "url": "https://doc.biscuitsec.org/reference/specifications",
-   "checked_at": "2026-12-06T22:22:32+08:00",
+   "checked_at": "2026-12-06T23:01:03+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -113,7 +111,7 @@
   },
   {
    "url": "https://docs.rs/crate/assay-metrics/5.1.0",
-   "checked_at": "2026-12-06T22:22:32+08:00",
+   "checked_at": "2026-12-06T23:01:04+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -124,7 +122,7 @@
   },
   {
    "url": "https://docs.rs/crate/touchstone-cli/0.3.0",
-   "checked_at": "2026-12-06T22:22:33+08:00",
+   "checked_at": "2026-12-06T23:01:05+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -135,7 +133,7 @@
   },
   {
    "url": "https://docs.sigstore.dev/about/security/",
-   "checked_at": "2026-12-06T22:22:33+08:00",
+   "checked_at": "2026-12-06T23:01:05+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -146,7 +144,7 @@
   },
   {
    "url": "https://docs.sigstore.dev/logging/overview/",
-   "checked_at": "2026-12-06T22:22:33+08:00",
+   "checked_at": "2026-12-06T23:01:06+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -157,7 +155,7 @@
   },
   {
    "url": "https://docs.sigstore.dev/policy-controller/overview/",
-   "checked_at": "2026-12-06T22:22:34+08:00",
+   "checked_at": "2026-12-06T23:01:06+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -168,7 +166,7 @@
   },
   {
    "url": "https://github-com.translate.goog/SynomosAI/open-review-bench/blob/main/COMPETITORS.zh-CN.md?_x_tr_sl=zh-CN&_x_tr_tl=en&_x_tr_hl=en",
-   "checked_at": "2026-12-06T22:22:35+08:00",
+   "checked_at": "2026-12-06T23:01:06+08:00",
    "looks": 3,
    "errors": [
     "URLError",
@@ -184,7 +182,7 @@
   },
   {
    "url": "https://github-com.translate.goog/SynomosAI/open-review-bench/blob/main/CONTRIBUTING.md?_x_tr_sl=en&_x_tr_tl=zh-CN&_x_tr_hl=zh-CN",
-   "checked_at": "2026-12-06T22:22:36+08:00",
+   "checked_at": "2026-12-06T23:01:06+08:00",
    "looks": 3,
    "errors": [
     "URLError",
@@ -200,7 +198,7 @@
   },
   {
    "url": "https://github-com.translate.goog/SynomosAI/open-review-bench/blob/main/CONTRIBUTING.zh-CN.md?_x_tr_sl=zh-CN&_x_tr_tl=en&_x_tr_hl=en",
-   "checked_at": "2026-12-06T22:22:36+08:00",
+   "checked_at": "2026-12-06T23:01:06+08:00",
    "looks": 3,
    "errors": [
     "URLError",
@@ -216,7 +214,7 @@
   },
   {
    "url": "https://github-com.translate.goog/SynomosAI/open-review-bench/blob/main/PANORAMA.md?_x_tr_sl=en&_x_tr_tl=zh-CN",
-   "checked_at": "2026-12-06T22:22:36+08:00",
+   "checked_at": "2026-12-06T23:01:07+08:00",
    "looks": 3,
    "errors": [
     "URLError",
@@ -232,7 +230,7 @@
   },
   {
    "url": "https://github-com.translate.goog/SynomosAI/open-review-bench/blob/main/PRIVACY.md?_x_tr_sl=en&_x_tr_tl=zh-CN&_x_tr_hl=zh-CN",
-   "checked_at": "2026-12-06T22:22:37+08:00",
+   "checked_at": "2026-12-06T23:01:07+08:00",
    "looks": 3,
    "errors": [
     "URLError",
@@ -248,7 +246,7 @@
   },
   {
    "url": "https://github-com.translate.goog/SynomosAI/open-review-bench/blob/main/PRIVACY.zh-CN.md?_x_tr_sl=zh-CN&_x_tr_tl=en&_x_tr_hl=en",
-   "checked_at": "2026-12-06T22:22:46+08:00",
+   "checked_at": "2026-12-06T23:01:07+08:00",
    "looks": 3,
    "errors": [
     "URLError",
@@ -264,7 +262,7 @@
   },
   {
    "url": "https://github-com.translate.goog/SynomosAI/open-review-bench/blob/main/README.zh-CN.md?_x_tr_sl=zh-CN&_x_tr_tl=en&_x_tr_hl=en",
-   "checked_at": "2026-12-06T22:23:01+08:00",
+   "checked_at": "2026-12-06T23:01:25+08:00",
    "looks": 3,
    "errors": [
     "URLError",
@@ -280,7 +278,7 @@
   },
   {
    "url": "https://github-com.translate.goog/SynomosAI/open-review-bench/blob/main/ROUNDS.md?_x_tr_sl=en&_x_tr_tl=zh-CN&_x_tr_hl=zh-CN",
-   "checked_at": "2026-12-06T22:23:27+08:00",
+   "checked_at": "2026-12-06T23:02:07+08:00",
    "looks": 3,
    "errors": [
     "URLError",
@@ -296,7 +294,7 @@
   },
   {
    "url": "https://github-com.translate.goog/SynomosAI/open-review-bench/blob/main/ROUNDS.zh-CN.md?_x_tr_sl=zh-CN&_x_tr_tl=en&_x_tr_hl=en",
-   "checked_at": "2026-12-06T22:23:27+08:00",
+   "checked_at": "2026-12-06T23:02:16+08:00",
    "looks": 3,
    "errors": [
     "URLError",
@@ -312,7 +310,7 @@
   },
   {
    "url": "https://github-com.translate.goog/SynomosAI/open-review-bench/blob/main/docs/filing-a-worksheet.md?_x_tr_sl=en&_x_tr_tl=zh-CN",
-   "checked_at": "2026-12-06T22:23:28+08:00",
+   "checked_at": "2026-12-06T23:02:16+08:00",
    "looks": 3,
    "errors": [
     "URLError",
@@ -328,7 +326,7 @@
   },
   {
    "url": "https://github-com.translate.goog/SynomosAI/open-review-bench/blob/main/docs/theory-advantage.md?_x_tr_sl=en&_x_tr_tl=zh-CN",
-   "checked_at": "2026-12-06T22:23:28+08:00",
+   "checked_at": "2026-12-06T23:02:16+08:00",
    "looks": 3,
    "errors": [
     "URLError",
@@ -344,7 +342,7 @@
   },
   {
    "url": "https://github-com.translate.goog/SynomosAI/open-review-bench/blob/main/interop-report.md?_x_tr_sl=en&_x_tr_tl=zh-CN",
-   "checked_at": "2026-12-06T22:23:29+08:00",
+   "checked_at": "2026-12-06T23:02:17+08:00",
    "looks": 3,
    "errors": [
     "URLError",
@@ -360,7 +358,7 @@
   },
   {
    "url": "https://github-com.translate.goog/SynomosAI/open-review-bench/blob/main/outreach/FG-TIDA-input-draft.md?_x_tr_sl=en&_x_tr_tl=zh-CN",
-   "checked_at": "2026-12-06T22:23:30+08:00",
+   "checked_at": "2026-12-06T23:02:17+08:00",
    "looks": 3,
    "errors": [
     "URLError",
@@ -376,10 +374,10 @@
   },
   {
    "url": "https://github.com/AITB-Bench/aitb-bench",
-   "checked_at": "2026-12-06T22:23:47+08:00",
+   "checked_at": "2026-12-06T23:02:17+08:00",
    "looks": 3,
    "errors": [
-    "TimeoutError",
+    "URLError",
     "URLError",
     "URLError"
    ],
@@ -392,7 +390,7 @@
   },
   {
    "url": "https://github.com/Allowly-AI/allowly-receipt-format",
-   "checked_at": "2026-12-06T22:24:02+08:00",
+   "checked_at": "2026-12-06T23:02:35+08:00",
    "looks": 3,
    "errors": [
     "URLError",
@@ -408,7 +406,7 @@
   },
   {
    "url": "https://github.com/Cygnux-Labs/Tracekit/issues/1299",
-   "checked_at": "2026-12-06T22:24:09+08:00",
+   "checked_at": "2026-12-06T23:03:17+08:00",
    "looks": 3,
    "errors": [
     "URLError",
@@ -424,7 +422,7 @@
   },
   {
    "url": "https://github.com/SynomosAI/open-review-bench",
-   "checked_at": "2026-12-06T22:24:11+08:00",
+   "checked_at": "2026-12-06T23:03:26+08:00",
    "looks": 3,
    "errors": [
     "URLError",
@@ -440,7 +438,7 @@
   },
   {
    "url": "https://github.com/SynomosAI/open-review-bench.git",
-   "checked_at": "2026-12-06T22:24:20+08:00",
+   "checked_at": "2026-12-06T23:03:26+08:00",
    "looks": 3,
    "errors": [
     "URLError",
@@ -456,7 +454,7 @@
   },
   {
    "url": "https://github.com/SynomosAI/open-review-bench/blob/main/COMPETITORS.md",
-   "checked_at": "2026-12-06T22:24:22+08:00",
+   "checked_at": "2026-12-06T23:03:27+08:00",
    "looks": 3,
    "errors": [
     "URLError",
@@ -472,7 +470,7 @@
   },
   {
    "url": "https://github.com/SynomosAI/open-review-bench/blob/main/COMPETITORS.zh-CN.md",
-   "checked_at": "2026-12-06T22:24:28+08:00",
+   "checked_at": "2026-12-06T23:03:27+08:00",
    "looks": 3,
    "errors": [
     "URLError",
@@ -488,7 +486,7 @@
   },
   {
    "url": "https://github.com/SynomosAI/open-review-bench/blob/main/CONTRIBUTING.md",
-   "checked_at": "2026-12-06T22:24:40+08:00",
+   "checked_at": "2026-12-06T23:03:27+08:00",
    "looks": 3,
    "errors": [
     "URLError",
@@ -504,7 +502,7 @@
   },
   {
    "url": "https://github.com/SynomosAI/open-review-bench/blob/main/CONTRIBUTING.zh-CN.md",
-   "checked_at": "2026-12-06T22:24:57+08:00",
+   "checked_at": "2026-12-06T23:03:27+08:00",
    "looks": 3,
    "errors": [
     "URLError",
@@ -520,7 +518,7 @@
   },
   {
    "url": "https://github.com/SynomosAI/open-review-bench/blob/main/PRIVACY.md",
-   "checked_at": "2026-12-06T22:25:12+08:00",
+   "checked_at": "2026-12-06T23:03:45+08:00",
    "looks": 3,
    "errors": [
     "URLError",
@@ -536,7 +534,7 @@
   },
   {
    "url": "https://github.com/SynomosAI/open-review-bench/blob/main/PRIVACY.zh-CN.md",
-   "checked_at": "2026-12-06T22:25:19+08:00",
+   "checked_at": "2026-12-06T23:04:27+08:00",
    "looks": 3,
    "errors": [
     "URLError",
@@ -552,7 +550,7 @@
   },
   {
    "url": "https://github.com/SynomosAI/open-review-bench/blob/main/README.md",
-   "checked_at": "2026-12-06T22:25:21+08:00",
+   "checked_at": "2026-12-06T23:04:36+08:00",
    "looks": 3,
    "errors": [
     "URLError",
@@ -568,7 +566,7 @@
   },
   {
    "url": "https://github.com/SynomosAI/open-review-bench/blob/main/README.zh-CN.md",
-   "checked_at": "2026-12-06T22:25:30+08:00",
+   "checked_at": "2026-12-06T23:04:36+08:00",
    "looks": 3,
    "errors": [
     "URLError",
@@ -584,7 +582,7 @@
   },
   {
    "url": "https://github.com/SynomosAI/open-review-bench/blob/main/ROUNDS.md",
-   "checked_at": "2026-12-06T22:25:32+08:00",
+   "checked_at": "2026-12-06T23:04:37+08:00",
    "looks": 3,
    "errors": [
     "URLError",
@@ -600,7 +598,7 @@
   },
   {
    "url": "https://github.com/SynomosAI/open-review-bench/blob/main/ROUNDS.zh-CN.md",
-   "checked_at": "2026-12-06T22:25:38+08:00",
+   "checked_at": "2026-12-06T23:04:37+08:00",
    "looks": 3,
    "errors": [
     "URLError",
@@ -616,50 +614,58 @@
   },
   {
    "url": "https://github.com/SynomosAI/open-review-bench/blob/main/TRY.md",
-   "checked_at": "2026-12-06T22:25:50+08:00",
+   "checked_at": "2026-12-06T23:04:37+08:00",
    "looks": 3,
    "errors": [
     "URLError",
+    "URLError",
     "URLError"
    ],
-   "status": 200,
+   "status": 0,
    "final_url": "https://github.com/SynomosAI/open-review-bench/blob/main/TRY.md",
-   "bytes": 203324,
+   "bytes": 0,
    "door": false,
-   "outcome": "reached"
+   "outcome": "unreachable_this_run",
+   "error": "URLError"
   },
   {
    "url": "https://github.com/SynomosAI/open-review-bench/issues/10",
-   "checked_at": "2026-12-06T22:26:07+08:00",
+   "checked_at": "2026-12-06T23:04:38+08:00",
    "looks": 3,
    "errors": [
     "URLError",
+    "URLError",
     "URLError"
    ],
-   "status": 200,
+   "status": 0,
    "final_url": "https://github.com/SynomosAI/open-review-bench/issues/10",
-   "bytes": 212486,
+   "bytes": 0,
    "door": false,
-   "outcome": "reached"
+   "outcome": "unreachable_this_run",
+   "error": "URLError"
   },
   {
    "url": "https://github.com/SynomosAI/open-review-bench/issues/12",
-   "checked_at": "2026-12-06T22:26:22+08:00",
-   "looks": 2,
+   "checked_at": "2026-12-06T23:04:55+08:00",
+   "looks": 3,
    "errors": [
+    "URLError",
+    "URLError",
     "URLError"
    ],
-   "status": 200,
+   "status": 0,
    "final_url": "https://github.com/SynomosAI/open-review-bench/issues/12",
-   "bytes": 277286,
+   "bytes": 0,
    "door": false,
-   "outcome": "reached"
+   "outcome": "unreachable_this_run",
+   "error": "URLError"
   },
   {
    "url": "https://github.com/SynomosAI/open-review-bench/issues/12#issuecomment-7445136296",
-   "checked_at": "2026-12-06T22:26:29+08:00",
-   "looks": 2,
+   "checked_at": "2026-12-06T23:05:37+08:00",
+   "looks": 3,
    "errors": [
+    "URLError",
     "URLError"
    ],
    "status": 200,
@@ -670,22 +676,24 @@
   },
   {
    "url": "https://github.com/SynomosAI/open-review-bench/issues/20",
-   "checked_at": "2026-12-06T22:26:31+08:00",
+   "checked_at": "2026-12-06T23:05:46+08:00",
    "looks": 2,
    "errors": [
     "URLError"
    ],
    "status": 200,
    "final_url": "https://github.com/SynomosAI/open-review-bench/issues/20",
-   "bytes": 386784,
+   "bytes": 386783,
    "door": false,
    "outcome": "reached"
   },
   {
    "url": "https://github.com/SynomosAI/open-review-bench/issues/23",
-   "checked_at": "2026-12-06T22:26:40+08:00",
-   "looks": 1,
-   "errors": [],
+   "checked_at": "2026-12-06T23:05:46+08:00",
+   "looks": 2,
+   "errors": [
+    "URLError"
+   ],
    "status": 200,
    "final_url": "https://github.com/SynomosAI/open-review-bench/issues/23",
    "bytes": 236175,
@@ -694,25 +702,24 @@
   },
   {
    "url": "https://github.com/SynomosAI/open-review-bench/issues/24",
-   "checked_at": "2026-12-06T22:26:42+08:00",
-   "looks": 3,
+   "checked_at": "2026-12-06T23:05:47+08:00",
+   "looks": 2,
    "errors": [
-    "IncompleteRead",
-    "IncompleteRead",
-    "IncompleteRead"
+    "URLError"
    ],
-   "status": 0,
+   "status": 200,
    "final_url": "https://github.com/SynomosAI/open-review-bench/issues/24",
-   "bytes": 0,
+   "bytes": 373723,
    "door": false,
-   "outcome": "unreachable_this_run",
-   "error": "IncompleteRead"
+   "outcome": "reached"
   },
   {
    "url": "https://github.com/SynomosAI/open-review-bench/issues/25",
-   "checked_at": "2026-12-06T22:26:48+08:00",
-   "looks": 1,
-   "errors": [],
+   "checked_at": "2026-12-06T23:05:47+08:00",
+   "looks": 2,
+   "errors": [
+    "URLError"
+   ],
    "status": 200,
    "final_url": "https://github.com/SynomosAI/open-review-bench/issues/25",
    "bytes": 296106,
@@ -721,9 +728,11 @@
   },
   {
    "url": "https://github.com/SynomosAI/open-review-bench/issues/26",
-   "checked_at": "2026-12-06T22:26:57+08:00",
-   "looks": 1,
-   "errors": [],
+   "checked_at": "2026-12-06T23:05:47+08:00",
+   "looks": 2,
+   "errors": [
+    "URLError"
+   ],
    "status": 200,
    "final_url": "https://github.com/SynomosAI/open-review-bench/issues/26",
    "bytes": 269178,
@@ -732,29 +741,33 @@
   },
   {
    "url": "https://github.com/SynomosAI/open-review-bench/issues/3",
-   "checked_at": "2026-12-06T22:27:04+08:00",
-   "looks": 1,
-   "errors": [],
+   "checked_at": "2026-12-06T23:05:48+08:00",
+   "looks": 2,
+   "errors": [
+    "URLError"
+   ],
    "status": 200,
    "final_url": "https://github.com/SynomosAI/open-review-bench/issues/3",
-   "bytes": 207170,
+   "bytes": 207164,
    "door": false,
    "outcome": "reached"
   },
   {
    "url": "https://github.com/SynomosAI/open-review-bench/issues/4",
-   "checked_at": "2026-12-06T22:27:04+08:00",
-   "looks": 1,
-   "errors": [],
+   "checked_at": "2026-12-06T23:06:05+08:00",
+   "looks": 2,
+   "errors": [
+    "URLError"
+   ],
    "status": 200,
    "final_url": "https://github.com/SynomosAI/open-review-bench/issues/4",
-   "bytes": 215268,
+   "bytes": 215275,
    "door": false,
    "outcome": "reached"
   },
   {
    "url": "https://github.com/SynomosAI/open-review-bench/issues/5",
-   "checked_at": "2026-12-06T22:27:06+08:00",
+   "checked_at": "2026-12-06T23:06:20+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -765,18 +778,18 @@
   },
   {
    "url": "https://github.com/SynomosAI/open-review-bench/issues/6",
-   "checked_at": "2026-12-06T22:27:12+08:00",
+   "checked_at": "2026-12-06T23:06:22+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
    "final_url": "https://github.com/SynomosAI/open-review-bench/issues/6",
-   "bytes": 215403,
+   "bytes": 215402,
    "door": false,
    "outcome": "reached"
   },
   {
    "url": "https://github.com/SynomosAI/open-review-bench/issues/new/choose",
-   "checked_at": "2026-12-06T22:27:14+08:00",
+   "checked_at": "2026-12-06T23:06:29+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -787,7 +800,7 @@
   },
   {
    "url": "https://github.com/SynomosAI/open-review-bench/issues/new?template=review-request.yml",
-   "checked_at": "2026-12-06T22:27:16+08:00",
+   "checked_at": "2026-12-06T23:06:29+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -798,18 +811,20 @@
   },
   {
    "url": "https://github.com/christiaan839-beep/verifiable-receipts/issues/57",
-   "checked_at": "2026-12-06T22:27:16+08:00",
-   "looks": 1,
-   "errors": [],
+   "checked_at": "2026-12-06T23:06:30+08:00",
+   "looks": 2,
+   "errors": [
+    "TimeoutError"
+   ],
    "status": 200,
    "final_url": "https://github.com/christiaan839-beep/verifiable-receipts/issues/57",
-   "bytes": 185363,
+   "bytes": 185370,
    "door": false,
    "outcome": "reached"
   },
   {
    "url": "https://github.com/oneshot2001/aar/issues/2",
-   "checked_at": "2026-12-06T22:27:18+08:00",
+   "checked_at": "2026-12-06T23:06:31+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -820,7 +835,7 @@
   },
   {
    "url": "https://github.com/radotsvetkov/soma/issues/2",
-   "checked_at": "2026-12-06T22:27:18+08:00",
+   "checked_at": "2026-12-06T23:06:34+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -831,20 +846,22 @@
   },
   {
    "url": "https://github.com/vaaraio/vaara/issues/1034",
-   "checked_at": "2026-12-06T22:27:20+08:00",
+   "checked_at": "2026-12-06T23:06:37+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
    "final_url": "https://github.com/vaaraio/vaara/issues/1034",
-   "bytes": 185804,
+   "bytes": 185805,
    "door": false,
    "outcome": "reached"
   },
   {
    "url": "https://github.com/zhaoxinghua09-cell/uibc-core/raw/main/conformance/uibc-conformance-0.5.8.zip",
-   "checked_at": "2026-12-06T22:27:20+08:00",
-   "looks": 1,
-   "errors": [],
+   "checked_at": "2026-12-06T23:06:39+08:00",
+   "looks": 2,
+   "errors": [
+    "TimeoutError"
+   ],
    "status": 200,
    "final_url": "https://raw.githubusercontent.com/UIBC/uibc-core/main/conformance/uibc-conformance-0.5.8.zip",
    "bytes": 389203,
@@ -853,7 +870,7 @@
   },
   {
    "url": "https://microsoft.github.io/agent-governance-toolkit/releases/RELEASE_NOTES_v3.6.0/",
-   "checked_at": "2026-12-06T22:27:21+08:00",
+   "checked_at": "2026-12-06T23:06:40+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -864,7 +881,7 @@
   },
   {
    "url": "https://openfga.dev/",
-   "checked_at": "2026-12-06T22:27:24+08:00",
+   "checked_at": "2026-12-06T23:06:43+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -875,7 +892,7 @@
   },
   {
    "url": "https://openfga.dev/docs/concepts",
-   "checked_at": "2026-12-06T22:27:26+08:00",
+   "checked_at": "2026-12-06T23:06:46+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -886,18 +903,18 @@
   },
   {
    "url": "https://par.nsf.gov/biblio/10470793",
-   "checked_at": "2026-12-06T22:27:28+08:00",
+   "checked_at": "2026-12-06T23:06:47+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
    "final_url": "https://par.nsf.gov/biblio/10470793",
-   "bytes": 232287,
+   "bytes": 230728,
    "door": false,
    "outcome": "reached"
   },
   {
    "url": "https://raw.githubusercontent.com/KaushikKC/verievals/main/README.md",
-   "checked_at": "2026-12-06T22:27:28+08:00",
+   "checked_at": "2026-12-06T23:06:50+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -908,7 +925,7 @@
   },
   {
    "url": "https://raw.githubusercontent.com/falsify-dev/falsify/main/README.md",
-   "checked_at": "2026-12-06T22:27:29+08:00",
+   "checked_at": "2026-12-06T23:06:55+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -919,7 +936,7 @@
   },
   {
    "url": "https://raw.githubusercontent.com/in-toto/specification/master/in-toto-spec.md",
-   "checked_at": "2026-12-06T22:27:29+08:00",
+   "checked_at": "2026-12-06T23:06:56+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -930,7 +947,7 @@
   },
   {
    "url": "https://raw.githubusercontent.com/spdx/spdx-3-model/develop/model/Core/Properties/completeness.md",
-   "checked_at": "2026-12-06T22:27:30+08:00",
+   "checked_at": "2026-12-06T23:06:57+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -941,7 +958,7 @@
   },
   {
    "url": "https://scorecard.dev/",
-   "checked_at": "2026-12-06T22:27:30+08:00",
+   "checked_at": "2026-12-06T23:06:57+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -952,7 +969,7 @@
   },
   {
    "url": "https://slsa.dev/",
-   "checked_at": "2026-12-06T22:27:32+08:00",
+   "checked_at": "2026-12-06T23:06:58+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -963,7 +980,7 @@
   },
   {
    "url": "https://softsensor.ai/concord",
-   "checked_at": "2026-12-06T22:27:33+08:00",
+   "checked_at": "2026-12-06T23:06:58+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -974,7 +991,7 @@
   },
   {
    "url": "https://spiffe.io/docs/latest/deploying/spire_server/",
-   "checked_at": "2026-12-06T22:27:33+08:00",
+   "checked_at": "2026-12-06T23:06:59+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -985,7 +1002,7 @@
   },
   {
    "url": "https://theupdateframework.github.io/specification/latest/",
-   "checked_at": "2026-12-06T22:27:33+08:00",
+   "checked_at": "2026-12-06T23:06:59+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -996,7 +1013,7 @@
   },
   {
    "url": "https://theupdateframework.org/docs/faq/",
-   "checked_at": "2026-12-06T22:27:35+08:00",
+   "checked_at": "2026-12-06T23:06:59+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -1007,7 +1024,7 @@
   },
   {
    "url": "https://w3c-cg.github.io/aikr/crosswalks/agenticaivocabs.html",
-   "checked_at": "2026-12-06T22:27:36+08:00",
+   "checked_at": "2026-12-06T23:07:01+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -1018,7 +1035,7 @@
   },
   {
    "url": "https://www.ietf.org/archive/id/draft-asor-wimse-agent-delegation-chain-00.html",
-   "checked_at": "2026-12-06T22:27:38+08:00",
+   "checked_at": "2026-12-06T23:07:02+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -1029,7 +1046,7 @@
   },
   {
    "url": "https://www.ietf.org/archive/id/draft-noa-scitt-ai-agent-receipt-01.txt",
-   "checked_at": "2026-12-06T22:27:39+08:00",
+   "checked_at": "2026-12-06T23:07:03+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -1040,7 +1057,7 @@
   },
   {
    "url": "https://www.itu.int/en/ITU-T/focusgroups/tida/Pages/ToR.aspx",
-   "checked_at": "2026-12-06T22:27:40+08:00",
+   "checked_at": "2026-12-06T23:07:06+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -1051,7 +1068,7 @@
   },
   {
    "url": "https://www.legislation.gov.uk/eur/2017/745/annex/I/adopted",
-   "checked_at": "2026-12-06T22:27:42+08:00",
+   "checked_at": "2026-12-06T23:07:06+08:00",
    "looks": 1,
    "errors": [],
    "status": 202,
@@ -1062,7 +1079,7 @@
   },
   {
    "url": "https://www.legislation.gov.uk/eur/2017/745/article/10/adopted",
-   "checked_at": "2026-12-06T22:27:42+08:00",
+   "checked_at": "2026-12-06T23:07:08+08:00",
    "looks": 1,
    "errors": [],
    "status": 202,
@@ -1073,7 +1090,7 @@
   },
   {
    "url": "https://www.legislation.gov.uk/eur/2017/745/article/27/adopted",
-   "checked_at": "2026-12-06T22:27:43+08:00",
+   "checked_at": "2026-12-06T23:07:08+08:00",
    "looks": 1,
    "errors": [],
    "status": 202,
@@ -1084,7 +1101,7 @@
   },
   {
    "url": "https://www.legislation.gov.uk/eur/2017/745/article/86/adopted",
-   "checked_at": "2026-12-06T22:27:43+08:00",
+   "checked_at": "2026-12-06T23:07:08+08:00",
    "looks": 1,
    "errors": [],
    "status": 202,
@@ -1095,7 +1112,7 @@
   },
   {
    "url": "https://www.legislation.gov.uk/eur/2017/745/chapter/VII/adopted/data.xht",
-   "checked_at": "2026-12-06T22:27:44+08:00",
+   "checked_at": "2026-12-06T23:07:09+08:00",
    "looks": 1,
    "errors": [],
    "status": 202,
@@ -1106,7 +1123,7 @@
   },
   {
    "url": "https://www.ndss-symposium.org/ndss2014/macaroons-cookies-contextual-caveats-decentralized-authorization-cloud/",
-   "checked_at": "2026-12-06T22:27:45+08:00",
+   "checked_at": "2026-12-06T23:07:10+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -1117,7 +1134,7 @@
   },
   {
    "url": "https://www.rfc-editor.org/rfc/rfc9396",
-   "checked_at": "2026-12-06T22:27:45+08:00",
+   "checked_at": "2026-12-06T23:07:10+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -1128,7 +1145,7 @@
   },
   {
    "url": "https://www.rfc-editor.org/rfc/rfc9943.html",
-   "checked_at": "2026-12-06T22:27:45+08:00",
+   "checked_at": "2026-12-06T23:07:11+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -1139,7 +1156,7 @@
   },
   {
    "url": "https://www.w3.org/TR/vc-data-model-2.0/",
-   "checked_at": "2026-12-06T22:27:47+08:00",
+   "checked_at": "2026-12-06T23:07:11+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -1150,7 +1167,7 @@
   },
   {
    "url": "https://www.w3.org/community/aivs/",
-   "checked_at": "2026-12-06T22:27:47+08:00",
+   "checked_at": "2026-12-06T23:07:13+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,
@@ -1161,7 +1178,7 @@
   },
   {
    "url": "https://zenodo.org/records/21499880",
-   "checked_at": "2026-12-06T22:27:47+08:00",
+   "checked_at": "2026-12-06T23:07:15+08:00",
    "looks": 1,
    "errors": [],
    "status": 200,

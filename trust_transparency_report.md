@@ -26,6 +26,7 @@ refuses it.
 | CAP-12 | for any tracked file a reader can find its class, its licence and the person git records as its first author, and the assets that carry the project's identity fail a check when they move without a signature | E2 | station: an asset may not move without a signature | `-` |
 | CAP-13 | for the rule this project judges by, a reader can see every change, when it happened, the digest of the rule file after the change, why it was made, and which published report it moved - and a rule file that changed without a row is refused | E2 | station: a rule may not change without a version and a reason | `-` |
 | CAP-14 | for every outside thing this repository runs on, a reader can see the exact ref that fixes it, why it is there, and which workflow step uses it -- and a tag, a floor, or an unnamed download is refused rather than tolerated | E2 | station: a dependency that is not named is a dependency nobody checked | `-` |
+| CAP-15 | for each of the eight acceptance tests in v2.1 section seven, a reader can see one of three verdicts, and a PROVEN verdict cannot stand beside a single point that the risk register says has no alternative and no way back | E2 | station: an exit that only its author can rehearse is not an exit | `python exit/v21.py --check` |
 
 Levels are the ladder in `docs/evidence-levels.md`: E0 an assertion, E1 checkable material,
 E2 a result anyone can reproduce here, E3 an independent review, E4 several. A level cannot be
@@ -138,8 +139,14 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 84 | 2026-12-06T22:08:00+0800 | republished | `sha256:4c9b7c133e59` | the fifth convergence pass rebuilt the same report after the audit |
 | 85 | 2026-12-06T22:13:31+0800 | republished | `sha256:588852129af7` | the supply chain this bench runs on is now named and pinned |
 | 86 | 2026-12-06T22:15:03+0800 | republished | `sha256:a76c3002af8a` | the fifth convergence pass rebuilt the same report after the audit |
+| 87 | 2026-12-06T22:50:25+0800 | republished | `sha256:384f390c0484` | the acceptance run grew to forty five stations and the report was rebuilt from it |
+| 88 | 2026-12-06T22:55:30+0800 | republished | `sha256:bf2b79b59d73` | the exit table added a station |
+| 89 | 2026-12-06T22:57:59+0800 | republished | `sha256:a3429dc33b19` | the second pass over the same run settles the station list and the pages that quote it |
+| 90 | 2026-12-06T22:59:31+0800 | republished | `sha256:eda1ec19f27b` | the run is now clean |
+| 91 | 2026-12-06T23:33:53+0800 | republished | `sha256:f6b05dd89265` | the exit table added a station and the report was rebuilt from the run that now passes |
+| 92 | 2026-12-06T23:35:00+0800 | republished | `sha256:04cef81bdd2e` | the second pass over the same station list settles the audit and the pages that quote it |
 
-86 events, 86 of them publications. A publication without a reason is refused by
+92 events, 92 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections

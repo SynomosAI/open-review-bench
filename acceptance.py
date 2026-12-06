@@ -1635,6 +1635,53 @@ def s_supply():
     return ok, note, {"check": a["rc"], "selftest": b["rc"], "refused": refused}
 
 
+def s_exit():
+    """An exit only its author can rehearse is not an exit.
+
+    v2.1 section seven names eight acceptance tests, and the eighth is that no
+    personal account is the only way this runs. A table can answer all eight
+    PROVEN in an afternoon; this station reads the table and the risk register
+    together, tampers one byte of the signed report, and refuses a copy on disk
+    that argues the founder-shaped hole closed.
+    """
+    a = run([PY, os.path.join("exit", "v21.py"), "--check"])
+    b = run([PY, os.path.join("exit", "v21.py"), "--selftest"])
+    c = run([PY, os.path.join("exit", "exit_test.py"), "--check"])
+    tmp = os.path.join(HERE, "_acc", "exit")
+    os.makedirs(tmp, exist_ok=True)
+    copy = os.path.join(tmp, "v21.json")
+    doc = json.load(open(os.path.join(HERE, "exit", "v21.json"), encoding="utf-8"))
+    doc["tests"][7].update({"verdict": "PROVEN",
+                            "scope": "no personal account is load bearing in this tree",
+                            "command": "python exit/v21.py"})
+    doc["tests"][7].pop("why_not", None)
+    doc["tests"][7]["cites"] = []
+    json.dump(doc, open(copy, "w", encoding="utf-8"), ensure_ascii=False)
+    d = run([PY, os.path.join("exit", "v21.py"), "--check", "--table", copy])
+    refused = d["rc"] != 0 and "no alternative" in (d["out"] + d["err"])
+    # the signed report, one word off, must not verify
+    rep = os.path.join(HERE, "reports", "ORB-REPORT-0001.json")
+    raw = open(rep, "rb").read()
+    bad = raw.rstrip()[:-1] + b" \n}" if raw.rstrip().endswith(b"}") else raw + b" "
+    tampered = os.path.join(tmp, "tampered.json")
+    open(tampered, "wb").write(bad)
+    e = run([PY, os.path.join("offline_verifier", "verify.py"),
+             "--report", tampered, "--sig", rep + ".sig",
+             "--key", os.path.join("trust", "keys", "report-signing-2026.pub.pem")])
+    tamper_refused = bad != raw and e["rc"] != 0 and "9 of 9" not in (e["out"] + e["err"])
+    ok = a["rc"] == 0 and b["rc"] == 0 and c["rc"] == 0 and refused and tamper_refused
+    note = ("8 v2.1 tests answered (4 proven / 3 not testable / 1 refuted, 0 contradictions), "
+            "9 self-checks, 59 portable commands, a PROVEN rewrite refused on disk, "
+            "and a one-word edit to the report failed verification" if ok
+            else "; ".join(x for x in [(a["out"] + a["err"]).strip()[-90:],
+                                       (b["out"] + b["err"]).strip()[-90:],
+                                       (c["out"] + c["err"]).strip()[-70:],
+                                       "refused=%s" % refused,
+                                       "tamper_refused=%s" % tamper_refused] if x))
+    return ok, note, {"check": a["rc"], "selftest": b["rc"], "portable": c["rc"],
+                      "refused": refused, "tamper_refused": tamper_refused}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true")
@@ -1688,6 +1735,7 @@ def main(argv=None):
     station("a report that cannot be checked without us is not a credential", s_trustroot)
     station("a rule may not change without a version and a reason", s_rules)
     station("a dependency that is not named is a dependency nobody checked", s_supply)
+    station("an exit that only its author can rehearse is not an exit", s_exit)
     if not a.ci:
         station("pinned theory texts", s_pins)
 

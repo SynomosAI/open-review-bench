@@ -1,0 +1,70 @@
+{
+ "note": "v2.1 section seven names eight acceptance tests. This file answers each one with a verdict a reader can check, and refuses to call anything proven that the risk register already says has no alternative. Written on 2026-12-06, by the only maintainer, which is why the eighth answer is REFUTED rather than argued around.",
+ "source": "the brief 'ORB 补充战略规范 v2.1 创始人退出依赖与生态自治机制', section seven",
+ "tests": [
+  {
+   "id": 1,
+   "statement": "基础 CI 在创始人离线时仍能运行",
+   "verdict": "PROVEN",
+   "scope": "the checks run on a hosted runner triggered by a push or by the weekly schedule; the founder's machine is not in that path",
+   "command": "python acceptance.py --ci",
+   "cites": []
+  },
+  {
+   "id": 2,
+   "statement": "普通贡献者可以完成规范化贡献流程",
+   "verdict": "NOT_TESTABLE",
+   "why_not": "no one outside this account has ever opened an issue, sent a pull request, or filed a worksheet, so the path exists on paper and has never been walked",
+   "cites": ["s1"]
+  },
+  {
+   "id": 3,
+   "statement": "维护者能够接管模块",
+   "verdict": "NOT_TESTABLE",
+   "why_not": "there is one maintainer; a handover to a second one has never happened and cannot be rehearsed by the only person who would hand it over",
+   "cites": ["s1"]
+  },
+  {
+   "id": 4,
+   "statement": "权限撤销后，旧权限不能继续生效",
+   "verdict": "NOT_TESTABLE",
+   "why_not": "this repository issues no roles, and the account's GitHub permissions cannot be read or revoked from inside the tree",
+   "cites": ["s3"]
+  },
+  {
+   "id": 5,
+   "statement": "备份可以恢复",
+   "verdict": "PROVEN",
+   "scope": "the published archive only: unzip it, and 43 stations run with no git history, no key, and no network; the private working copy, the signing key and the ledgers outside the tree are not covered",
+   "command": "python acceptance.py --ci"
+  },
+  {
+   "id": 6,
+   "statement": "关键报告可以独立验证",
+   "verdict": "PROVEN",
+   "scope": "one second implementation, no imports from this tree, no network, nine facts over the exact bytes",
+   "command": "python offline_verifier/verify.py --report reports/ORB-REPORT-0001.json --key trust/keys/report-signing-2026.pub.pem"
+  },
+  {
+   "id": 7,
+   "statement": "项目可以迁移到另一套运行环境",
+   "verdict": "PROVEN",
+   "scope": "two operating systems and two Python versions, recorded by the same operator, which is weaker than a stranger's machine",
+   "command": "python envmatrix/matrix.py --check"
+  },
+  {
+   "id": 8,
+   "statement": "没有任何一个人的个人账户成为唯一运行依赖",
+   "verdict": "REFUTED",
+   "why_not": "the founder holds the signing key, the only personal access token, and the only account that can push to main; two of those are registered as having no alternative at all",
+   "cites": ["s1", "s7"]
+  }
+ ]
+ ,
+ "residual": [
+  {
+   "point": "s10",
+   "effect": "the hosted runner spends free minutes; when they run out the scheduled runs stop until somebody pays, which does not need the founder but does need a payer"
+  }
+ ]
+}

@@ -79,7 +79,7 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "7d6cdd3bd55ed839c7d17d750bd7ca8af19af3f59309505997e7cd10cffc933b",
+      "sha256": "2790fad640b644d7784e091ba4107c6d4bf0fe93c50ad29713fbc22b7f25a0df",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-06",
@@ -237,6 +237,10 @@
         {
           "on": "2026-12-06",
           "why": "a 29th row: Allowly Receipt Format, read through its GitHub README because allowly.ai/spec refuses robots, npmjs returns 403 and the npm registry JSON escapes the README so no verbatim run survives. The README route is a 200 with 7437 bytes and the quoted sentence crosses one line break, which the page line now states. The row records their own admission that receipts do not prove final enforcement, input truth, human approval, provider execution or receipt completeness, and names our matching gap: no immutable policy edition and no completeness checkpoint"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the competitor page was re-rendered after a probe refresh, so the row that binds it needs the new hash"
         }
       ]
     },
@@ -738,7 +742,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "2f9d01d52453912bf03094df654f137f49dee8ebb2e7a2547b988bb7e475b5b0",
+      "sha256": "adf17efefb2afa69cb3c7bcf1762635c9f2f211a6e476887627dad76c72e3d5b",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-06",
@@ -868,6 +872,14 @@
         {
           "on": "2026-12-06",
           "why": "a station was added to the acceptance run, which is the thing this requirement points at"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "station 45 was added for the v2.1 exit tests, so the runner that hosts every station changed and its hash had to be recorded again"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the station that reads the signed report was corrected to tamper the tail of the file instead of a word that may not be there"
         }
       ]
     },
@@ -1362,6 +1374,29 @@
         {
           "on": "2026-12-06",
           "why": "the inventory names what the bench runs on, which is what this requirement is about"
+        }
+      ]
+    },
+    {
+      "id": "R44",
+      "outcome": "O3",
+      "task": "v2.1 lists eight acceptance tests as proof that the project survives its founder, and this repository could recite all eight while answering none of them: the register that names eleven single points had never been read against the list",
+      "requirement": "exit/v21.json answers all eight tests of v2.1 section seven, each one PROVEN, NOT_TESTABLE or REFUTED; PROVEN must name a scope and a command whose script exists in the tree; NOT_TESTABLE must give a reason of at least eight words; REFUTED must cite what refutes it; a PROVEN test may not cite a single point that has no alternative and no way back; and any such point must be cited by a test short of PROVEN or listed as residual, so the register cannot be ignored while the table reads all green",
+      "deliverable": "exit/v21.py",
+      "command": "python exit/v21.py --check",
+      "review_scope": "9 self-checks; 1 station probe on a copy whose eighth test was rewritten to PROVEN and uncited, refused on disk; a one-word edit to the signed report that must fail offline verification; exit/exit_test.py --check for the portable command surface",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator",
+      "reviewed_on": "2026-12-06",
+      "sha256": "b9d29f71e0deb539aa0d1f243854cb70f0b1e4673c0156034790b4ea081324d0",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "eight tests in a brief are a wish until one of them is allowed to say refuted"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the table reads four proven, three not testable, one refuted, and the refuted one is the founder"
         }
       ]
     }

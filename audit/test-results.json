@@ -1,10 +1,10 @@
 {
- "commit": "952ce5f1e441d21f668fe1d74e293be340956b03",
+ "commit": "9744e86c259bfec63ba5a7f304ed3b961b0983f3",
  "commit_source": "publish/inventory.json",
  "total": 44,
- "passed": 43,
+ "passed": 44,
  "failed": 0,
- "skipped": 1,
+ "skipped": 0,
  "generated_by": "audit.py --write",
  "note": "read from acceptance_report.json as written; this file does not re-run the battery",
  "stations": [
@@ -18,7 +18,7 @@
    "n": 2,
    "station": "probe self-test",
    "ok": true,
-   "detail": "19 checks"
+   "detail": "21 checks"
   },
   {
    "n": 3,
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "85 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "91 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -204,13 +204,13 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "85 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "91 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit 952ce5f, 44 stations; 0 problems, 32/43 stations agree"
+   "detail": "6 audit files, commit 9744e86, 44 stations; 0 problems, 32/43 stations agree"
   },
   {
    "n": 35,
@@ -228,7 +228,7 @@
    "n": 37,
    "station": "the capability list is not larger than the evidence",
    "ok": true,
-   "detail": "14 capabilities, 12 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s)"
+   "detail": "15 capabilities, 13 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s)"
   },
   {
    "n": 38,
@@ -268,9 +268,9 @@
   },
   {
    "n": 44,
-   "station": "pinned theory texts",
-   "ok": false,
-   "detail": "SKIP: _remote/ is not in this checkout (it is gitignored). Run `python pins_fetch.py --fetch` first: remote-pins.json records a public URL and a sha256 for each text, so this station is runnable anywhere with network."
+   "station": "an exit that only its author can rehearse is not an exit",
+   "ok": true,
+   "detail": "8 v2.1 tests answered (4 proven / 3 not testable / 1 refuted, 0 contradictions), 9 self-checks, 59 portable commands, a PROVEN rewrite refused on disk, and a one-word edit to the report failed verification"
   }
  ]
 }

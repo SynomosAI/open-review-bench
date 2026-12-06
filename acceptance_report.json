@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T22:29:55+0800",
+ "at": "2026-12-06T23:36:06+0800",
  "stations": [
   {
    "station": "environment",
@@ -10,7 +10,7 @@
   {
    "station": "probe self-test",
    "ok": true,
-   "detail": "19 checks",
+   "detail": "21 checks",
    "extra": {
     "checks": {
      "english_gap_field_hits_card": true,
@@ -20,6 +20,8 @@
      "never_claims_a_verdict": true,
      "states_its_permissions": true,
      "one_shape_per_outcome": true,
+     "the_entry_counts_the_cards_it_holds": true,
+     "a_smaller_table_is_counted_as_smaller": true,
      "table_in_every_reply": true,
      "deterministic": true,
      "try_gap_example": true,
@@ -191,9 +193,9 @@
   {
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "86 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "92 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 86,
+    "events": 92,
     "problems": 0
    }
   },
@@ -316,16 +318,16 @@
   {
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "86 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "92 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 86,
+    "events": 92,
     "problems": 0
    }
   },
   {
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit 952ce5f, 44 stations; 0 problems, 32/43 stations agree",
+   "detail": "6 audit files, commit 9744e86, 44 stations; 0 problems, 32/43 stations agree",
    "extra": {
     "files": 6,
     "stations": 44
@@ -346,7 +348,7 @@
   {
    "station": "the capability list is not larger than the evidence",
    "ok": true,
-   "detail": "14 capabilities, 12 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s)",
+   "detail": "15 capabilities, 13 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s)",
    "extra": {}
   },
   {
@@ -395,14 +397,20 @@
    }
   },
   {
-   "station": "pinned theory texts",
-   "ok": null,
-   "detail": "SKIP: _remote/ is not in this checkout (it is gitignored). Run `python pins_fetch.py --fetch` first: remote-pins.json records a public URL and a sha256 for each text, so this station is runnable anywhere with network.",
-   "extra": {}
+   "station": "an exit that only its author can rehearse is not an exit",
+   "ok": true,
+   "detail": "8 v2.1 tests answered (4 proven / 3 not testable / 1 refuted, 0 contradictions), 9 self-checks, 59 portable commands, a PROVEN rewrite refused on disk, and a one-word edit to the report failed verification",
+   "extra": {
+    "check": 0,
+    "selftest": 0,
+    "portable": 0,
+    "refused": true,
+    "tamper_refused": true
+   }
   }
  ],
- "passed": 43,
- "skipped": 1,
+ "passed": 44,
+ "skipped": 0,
  "failed": 0,
  "total": 44
 }

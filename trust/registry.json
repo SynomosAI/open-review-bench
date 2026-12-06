@@ -31,7 +31,7 @@
    "artifact": "acceptance.py",
    "command": "python acceptance.py",
    "numbers": {
-    "stations": 44
+    "stations": 45
    }
   },
   {
@@ -147,6 +147,21 @@
     "known_unpinned": 3,
     "self_checks": 7
    }
+  },
+  {
+   "id": "CAP-15",
+   "statement": "for each of the eight acceptance tests in v2.1 section seven, a reader can see one of three verdicts, and a PROVEN verdict cannot stand beside a single point that the risk register says has no alternative and no way back",
+   "level": "E2",
+   "station": "an exit that only its author can rehearse is not an exit",
+   "artifact": "exit/v21.py",
+   "command": "python exit/v21.py --check",
+   "numbers": {
+    "tests": 8,
+    "proven": 4,
+    "not_testable": 3,
+    "refuted": 1,
+    "self_checks": 9
+   }
   }
  ],
  "limits": [
@@ -221,6 +236,12 @@
    "owner": "self",
    "statement": "The Python dependency is pinned to a version, not to a digest: pip's hash mode requires every wheel for every platform to be listed, and this machine can only verify the two platforms it runs on.",
    "closes_gap": null
+  },
+  {
+   "id": "LIM-13",
+   "owner": "self",
+   "statement": "Three of the eight exit tests cannot be settled without a second person, so they read NOT_TESTABLE rather than PROVEN; the eighth is REFUTED, because the founder holds the signing key, the only token and the only push access.",
+   "closes_gap": "GAP-8E750B"
   }
  ],
  "issues": [
