@@ -415,6 +415,8 @@ def closes_note_zh(doc):
     tally = {}
     for k, ids in kinds.items():
         tally.setdefault(CLOSES.get(k, ("", ""))[1], []).extend(ids)
+    names = {"a third party": "第三方", "the work's authors": "该工作的作者",
+             "anyone who has run it": "任何跑过它的人", "us": "我们自己"}
     bits = []
     for who in CLOSER_ORDER:
         if not tally.get(who):
@@ -423,7 +425,7 @@ def closes_note_zh(doc):
         if who == "us":
             bits.append("%d 行我们自己就能补" % n_)
         else:
-            bits.append("%d 行要等 %s" % (n_, who))
+            bits.append("%d 行要等%s" % (n_, names.get(who, who)))
     detail = "；".join("%s（%s）" % (k, "、".join(sorted(v)))
                         for k, v in sorted(kinds.items()) if k in CLOSES)
     return ("缺口什么时候会关上：这张表原来没有一栏能写这件事，现在每一行都写下一个读者可以去看的实物，而不是一句承诺。共 %d 行、%d 类缺口：%s。逐类与它们的行：%s。每一类的具体条件以英文页为准，这一页不译它们——译了就得有人对着原文核对，而我们没有这个人。没有一类会因为“路线图说要做”而关上。"
