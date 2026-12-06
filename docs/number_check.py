@@ -143,14 +143,15 @@ EXCUSED = {
     ("audit/test-results.md", "1 gaps"): "a run's own fixture count",
     ("diagnose/self_diagnosis_report.md", "1 gap"): "a diagnosis fixture",
     ("STATUS.md", "1 gap"): "one open question, not one card",
-    ("TRIAL.md", "19 cards"): "a dated entry about what a page used to say",
-    ("TRIAL.md", "19 gap cards"): "a dated entry about what a page used to say",
-    ("TRIAL.md", "19 gap"): "a dated entry about what a page used to say",
-    ("TRIAL.md", "19 gaps"): "a dated entry about what a page used to say",
-    ("TRIAL.md", "21 cards"): "a dated entry about what a page used to say",
     ("docs/first-neighbour-run.md", "21 cards"): "a dated record of a run, deliberately left as it was",
     ("docs/first-neighbour-run.zh-CN.md", "21 \u5f20\u5361"): "a dated record of a run, deliberately left as it was",
 }
+
+
+# TRIAL.md is a dated log: it quotes what pages used to say, so every number in it is a quotation by
+# construction. Sweeping it finds nothing but its own history. It is named here rather than filtered by
+# pattern, and `--sweep` prints the list, so a page cannot quietly join it.
+QUOTING_LOGS = {"TRIAL.md"}
 
 
 def _pages(texts=None):
@@ -171,6 +172,8 @@ def sweep(texts=None):
     n = len(json.load(open(os.path.join(ROOT, "gap-cards", "gap_cards.json"), encoding="utf-8")))
     seen, bad, used = 0, [], []
     for rel, text in sorted(_pages(texts).items()):
+        if rel in QUOTING_LOGS:
+            continue
         for pat in CARD_STATEMENTS:
             for m in pat.finditer(text):
                 seen += 1
@@ -264,8 +267,9 @@ def selftest():
     # The sweep reads every page, not a list of pages. Its two failure modes are a wrong count on a page
     # nobody thought to list, and an excuse that quietly absorbs a real stale number - so both are tried.
     checks["a_wrong_count_on_an_unlisted_page_is_detected"] = len(sweep({"nowhere/x.md": "we hold 999 cards"})[1]) == 1
-    excused_seen, excused_bad, excused_used = sweep({"TRIAL.md": "day 3 said 19 cards"})
-    checks["a_dated_entry_about_an_old_number_is_excused"] = not excused_bad and len(excused_used) == 1
+    checks["the_dated_log_is_skipped_by_name"] = "TRIAL.md" in QUOTING_LOGS
+    excused_seen, excused_bad, excused_used = sweep({"COMPETITORS.md": "13 gap kinds, 23 cards"})
+    checks["a_named_excuse_is_used_and_reported"] = not excused_bad and len(excused_used) == 1
     good = all(checks.values())
     print(json.dumps({"ok": good, "checks": checks}, ensure_ascii=False, indent=2))
     return 0 if good else 1
@@ -283,6 +287,7 @@ def main(argv=None):
     seen, sweep_bad, used = sweep()
     if a.sweep:
         print(json.dumps({"statements": seen, "problems": sweep_bad,
+                          "pages_not_swept": sorted(QUOTING_LOGS),
                           "excused": [list(k) + [EXCUSED[k]] for k in sorted(set(used))]},
                          ensure_ascii=False, indent=2))
         return 0 if not sweep_bad else 2
