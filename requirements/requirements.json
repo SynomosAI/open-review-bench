@@ -738,7 +738,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "65d3b431cb9d0a8c23abd3fdcfb4aa800c590b97095a4f977fddca8e2148b4fc",
+      "sha256": "94d3739709b68d80f119e99e5a6657db465751637f2fcac549804a61076d142d",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-06",
@@ -848,6 +848,10 @@
         {
           "on": "2026-12-06",
           "why": "a forty-first station now checks that a requirement is never called done without evidence"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "a forty-second station checks that a report can be verified without this repository's code or a network"
         }
       ]
     },
@@ -1250,6 +1254,25 @@
         {
           "on": "2026-12-06",
           "why": "a project cannot say where it stands while the answer depends on which brief is open"
+        }
+      ]
+    },
+    {
+      "id": "R40",
+      "outcome": "O3",
+      "task": "a report could only be believed by asking the project that wrote it; there was no signature over the report and no verifier that ran without the repository",
+      "requirement": "a report is signed over its exact bytes with a published Ed25519 key, and a second, independent verifier decides from three files -- report, signature, public key -- on a machine with no network and no copy of this code, naming the fact that failed when one does",
+      "deliverable": "offline_verifier/verify.py",
+      "command": "python offline_verifier/verify.py --report reports/ORB-REPORT-0001.json --key trust/keys/report-signing-2026.pub.pem",
+      "review_scope": "8 facts per report; 6 signer self-checks including an edited byte and a summary edited to PASS; verifier shares no code with the signer; private key outside the repository; key id ed25519:658a2ae150e0cbd5",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator",
+      "reviewed_on": "2026-12-06",
+      "sha256": "8c4a6406ba839cdb96e9166e0f5bcde76e5b0287ccda8c06cdf76f6b4a32019e",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "a signature only the signer can check is a seal on a door nobody else can open"
         }
       ]
     }

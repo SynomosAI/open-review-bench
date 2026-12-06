@@ -481,6 +481,23 @@
    "covered": false
   },
   {
+   "id": "offline_verifier",
+   "path": "offline_verifier",
+   "kind": "package",
+   "requirements": [
+    "R40"
+   ],
+   "outcomes": [
+    "O3"
+   ],
+   "purpose": "a report is signed over its exact bytes with a published Ed25519 key, and a second, independent verifier decides from three files -- report, signature, public key -- on a machine with no network and no copy of this code, naming the fact that failed when one does",
+   "why_here": "a report could only be believed by asking the project that wrote it; there was no signature over the report and no verifier that ran without the repository",
+   "contracts": [
+    "python offline_verifier/verify.py --report reports/ORB-REPORT-0001.json --key trust/keys/report-signing-2026.pub.pem"
+   ],
+   "covered": true
+  },
+  {
    "id": "outcomes",
    "path": "outcomes",
    "kind": "package",

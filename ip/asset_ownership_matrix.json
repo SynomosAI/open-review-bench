@@ -1,11 +1,11 @@
 {
  "note": "One row per tracked file: what class it is in, what licence it carries, who first committed it, and for generated files the command that wrote it. Rendered by `python ip/ip.py --render`; --check refuses a stale copy.",
- "files": 476,
+ "files": 482,
  "by_kind": {
-  "generated": 36,
+  "generated": 38,
   "licence": 1,
   "manifest": 1,
-  "original": 438
+  "original": 442
  },
  "rows": [
   {
@@ -152,8 +152,8 @@
    "path": "MASTER_SPECIFICATION.md",
    "kind": "original",
    "licence": "MIT",
-   "author": "uncommitted",
-   "author_email": ""
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
   },
   {
    "path": "OUTREACH.md",
@@ -867,15 +867,15 @@
    "path": "docs/master-specification.md",
    "kind": "original",
    "licence": "MIT",
-   "author": "uncommitted",
-   "author_email": ""
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
   },
   {
    "path": "docs/master-specification.zh-CN.md",
    "kind": "original",
    "licence": "MIT",
-   "author": "uncommitted",
-   "author_email": ""
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
   },
   {
    "path": "docs/neighbour-verifier-run.md",
@@ -1121,6 +1121,20 @@
    "licence": "MIT",
    "author": "Xinghua Zhao",
    "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "docs/trust-root.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "uncommitted",
+   "author_email": ""
+  },
+  {
+   "path": "docs/trust-root.zh-CN.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "uncommitted",
+   "author_email": ""
   },
   {
    "path": "docs/uc30.md",
@@ -1796,6 +1810,13 @@
    "author_email": "zhaoxinghua09@gmail.com"
   },
   {
+   "path": "offline_verifier/verify.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "uncommitted",
+   "author_email": ""
+  },
+  {
    "path": "outcomes/outcomes.json",
    "kind": "original",
    "licence": "MIT",
@@ -2024,6 +2045,14 @@
    "author_email": "zhaoxinghua09@gmail.com"
   },
   {
+   "path": "reports/ORB-REPORT-0001.json.sig",
+   "kind": "generated",
+   "licence": "MIT",
+   "generated_by": "python reports/report.py --make",
+   "author": "uncommitted",
+   "author_email": ""
+  },
+  {
    "path": "reports/lifecycle.jsonl",
    "kind": "generated",
    "licence": "MIT",
@@ -2062,6 +2091,14 @@
    "generated_by": "python reports/report.py --make",
    "author": "Xinghua Zhao",
    "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "reports/sign.py",
+   "kind": "generated",
+   "licence": "MIT",
+   "generated_by": "python reports/report.py --make",
+   "author": "uncommitted",
+   "author_email": ""
   },
   {
    "path": "requirements.txt",
@@ -2215,92 +2252,92 @@
    "path": "spec/baseline.json",
    "kind": "original",
    "licence": "MIT",
-   "author": "uncommitted",
-   "author_email": ""
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
   },
   {
    "path": "spec/master_spec.py",
    "kind": "original",
    "licence": "MIT",
-   "author": "uncommitted",
-   "author_email": ""
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
   },
   {
    "path": "spec/master_specification.json",
    "kind": "original",
    "licence": "MIT",
-   "author": "uncommitted",
-   "author_email": ""
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
   },
   {
    "path": "spec/sources/v1.0.md",
    "kind": "original",
    "licence": "MIT",
-   "author": "uncommitted",
-   "author_email": ""
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
   },
   {
    "path": "spec/sources/v1.1.md",
    "kind": "original",
    "licence": "MIT",
-   "author": "uncommitted",
-   "author_email": ""
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
   },
   {
    "path": "spec/sources/v1.2.md",
    "kind": "original",
    "licence": "MIT",
-   "author": "uncommitted",
-   "author_email": ""
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
   },
   {
    "path": "spec/sources/v1.3.md",
    "kind": "original",
    "licence": "MIT",
-   "author": "uncommitted",
-   "author_email": ""
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
   },
   {
    "path": "spec/sources/v1.4.md",
    "kind": "original",
    "licence": "MIT",
-   "author": "uncommitted",
-   "author_email": ""
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
   },
   {
    "path": "spec/sources/v1.5.md",
    "kind": "original",
    "licence": "MIT",
-   "author": "uncommitted",
-   "author_email": ""
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
   },
   {
    "path": "spec/sources/v1.6.md",
    "kind": "original",
    "licence": "MIT",
-   "author": "uncommitted",
-   "author_email": ""
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
   },
   {
    "path": "spec/sources/v1.7.md",
    "kind": "original",
    "licence": "MIT",
-   "author": "uncommitted",
-   "author_email": ""
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
   },
   {
    "path": "spec/sources/v1.8.md",
    "kind": "original",
    "licence": "MIT",
-   "author": "uncommitted",
-   "author_email": ""
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
   },
   {
    "path": "spec/sources/v1.9.md",
    "kind": "original",
    "licence": "MIT",
-   "author": "uncommitted",
-   "author_email": ""
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
   },
   {
    "path": "technical_debt_registry.md",
@@ -2337,6 +2374,13 @@
    "licence": "MIT",
    "author": "Xinghua Zhao",
    "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "trust_root_spec.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "uncommitted",
+   "author_email": ""
   },
   {
    "path": "trust_transparency_report.md",

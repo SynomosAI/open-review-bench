@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 146,
+  "count": 150,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -112,6 +112,8 @@
    "docs/stranger-end-to-end.zh-CN.md",
    "docs/theory-advantage.md",
    "docs/theory-advantage.zh-CN.md",
+   "docs/trust-root.md",
+   "docs/trust-root.zh-CN.md",
    "docs/uc30.md",
    "docs/uncertainty.md",
    "docs/uncertainty.zh-CN.md",
@@ -148,6 +150,8 @@
    "spec/sources/v1.9.md",
    "technical_debt_registry.md",
    "trademark_usage_policy.md",
+   "trust/keys/README.md",
+   "trust_root_spec.md",
    "trust_transparency_report.md"
   ]
  },
@@ -486,7 +490,7 @@
   }
  },
  "commands": {
-  "count": 105,
+  "count": 106,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -726,6 +730,9 @@
    ],
    "locks.py --write": [
     "docs/formats-standard.md"
+   ],
+   "offline_verifier/verify.py": [
+    "trust_root_spec.md"
    ],
    "outward_check.py": [
     "docs/outward.md"

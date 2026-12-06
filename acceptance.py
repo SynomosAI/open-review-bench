@@ -1350,6 +1350,53 @@ def s_spec():
     return ok, note, {}
 
 
+def s_trustroot():
+    """Can a stranger check a report without our code, our account or a network?
+
+    A signature that can only be checked by the party that made it is a seal on a door nobody
+    else can open. This station runs the offline verifier against the committed report, runs the
+    signer's self-test (which includes refusing an edited byte and a summary edited to PASS),
+    scans the verifier for the modules that would let it reach the network, then copies the report,
+    changes one byte and requires the verifier to refuse the copy.
+    """
+    import tempfile
+    rep = os.path.join("reports", "ORB-REPORT-0001.json")
+    key = os.path.join("trust", "keys", "report-signing-2026.pub.pem")
+    a = run([PY, os.path.join("offline_verifier", "verify.py"), "--report", rep, "--key", key, "--json"])
+    b = run([PY, os.path.join("reports", "sign.py"), "--selftest"])
+    verdict = "VERIFIED" if '"verdict": "VERIFIED"' in (a["out"] or "") else "NOT_VERIFIED"
+    sm = re.search(r"report signing self-test (\d+)/(\d+)", b["out"] or "")
+    ok = a["rc"] == 0 and verdict == "VERIFIED" and b["rc"] == 0 \
+        and bool(sm) and sm.group(1) == sm.group(2)
+    note = "%s; signer self-test %s/%s" % (
+        verdict, sm.group(1) if sm else "?", sm.group(2) if sm else "?")
+
+    src = open(os.path.join("offline_verifier", "verify.py"), encoding="utf-8").read()
+    net = [m for m in ("urllib", "requests", "socket", "http.client", "ftplib")
+           if re.search(r"^\s*(?:import|from)\s+%s\b" % re.escape(m), src, re.M)]
+    borrowed = [m for m in ("reports", "spec", "trust") if re.search(r"^\s*(?:import|from)\s+%s\b" % m, src, re.M)]
+    if net:
+        ok, note = False, "the offline verifier imports %s" % ", ".join(net)
+    elif borrowed:
+        ok, note = False, "the offline verifier imports this repository's own %s" % ", ".join(borrowed)
+
+    if ok and os.path.exists(rep):
+        tmp = tempfile.mkdtemp()
+        try:
+            bad = os.path.join(tmp, "edited.json")
+            raw = open(rep, "rb").read()
+            open(bad, "wb").write(raw[:-1] + (b" " if raw.endswith(b"}") else b"  }"))
+            shutil.copyfile(rep + ".sig", bad + ".sig")
+            c = run([PY, os.path.join("offline_verifier", "verify.py"), "--report", bad, "--key", key])
+            if c["rc"] == 0:
+                ok, note = False, "the verifier accepted a report with one byte changed"
+            else:
+                note += "; one edited byte refused"
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    return ok, note, {}
+
+
 def s_import():
     r = run([PY, "import_plan.py", "--selftest"])
     ok = r["rc"] == 0 and "7 checks passed" in r["out"]
@@ -1525,6 +1572,7 @@ def main(argv=None):
     station("a part may not grow without saying what it costs", s_complexity)
     station("an asset may not move without a signature", s_ip)
     station("a requirement may not be called done without evidence", s_spec)
+    station("a report that cannot be checked without us is not a credential", s_trustroot)
     if not a.ci:
         station("pinned theory texts", s_pins)
 
