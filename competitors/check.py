@@ -334,6 +334,102 @@ def digest_rule(prev_line, last):
     return out
 
 
+CLOSES = {
+    "no_verifier": ("a verifier that runs on that work's own artefacts, run by someone other than its author, "
+                    "with the output published", "a third party"),
+    "no_transparency_log": ("an append-only log with witnesses outside the project, not a description of one",
+                            "the work's authors"),
+    "no_execution": ("an implementation that runs, whose output someone else can replay from the same inputs",
+                     "the work's authors"),
+    "no_threshold": ("a number on a page that survives two reads, with its unit and its direction stated",
+                     "the work's authors"),
+    "no_parser": ("a grammar or a reference parser that accepts and rejects the same documents",
+                  "the work's authors"),
+    "no_implementation": ("code outside the specification text that produces the artefacts it defines",
+                          "the work's authors"),
+    "no_deployment": ("a running service, and a statement of where it runs and who answers for it",
+                      "a third party"),
+    "no_binding": ("a verdict tied to the immutable edition of the policy it judged",
+                   "the work's authors"),
+    "no_mapping": ("a crosswalk between their terms and ours, term by term, published",
+                   "us"),
+    "no_weights": ("the numbers behind the weighting, not a summary of them",
+                   "the work's authors"),
+    "no_provenance": ("each output naming its inputs and the code version that produced it",
+                      "the work's authors"),
+    "no_runtime": ("a statement of what runs the check - process, timeout, sandbox - not only that it runs",
+                   "the work's authors"),
+    "no_analysis": ("a written analysis of the failures, not only the pass rate",
+                    "anyone who has run it"),
+}
+CLOSER_ORDER = ("a third party", "the work's authors", "anyone who has run it", "us")
+
+
+def closes_note(doc):
+    """What would close each gap, and who would have to bring it. Derived, never stored per row.
+
+    The table had sixty-eight fields per row and none of them said when a gap closes, which is the one
+    thing a reader comparing this repository with another wants to know. A closure is stated here as an
+    artefact somebody could point at, and a party who could produce it, so that "closing" is checkable
+    and a roadmap cannot pass for it.
+    """
+    rows = doc["rows"]
+    kinds = {}
+    for r in rows:
+        k = str(r.get("unsupported_aspect") or "")
+        kinds.setdefault(k, []).append(str(r.get("id")))
+    missing = sorted(k for k in kinds if k not in CLOSES)
+    groups = {}
+    for who in CLOSER_ORDER:
+        groups[who] = sorted(i for k, ids in kinds.items() for i in ids
+                             if CLOSES.get(k, ("", ""))[1] == who)
+    parts = []
+    for who in CLOSER_ORDER:
+        if not groups[who]:
+            continue
+        n_ = len(groups[who])
+        if who == "us":
+            parts.append("%d %s we could close ourselves" % (n_, "row" if n_ == 1 else "rows"))
+        else:
+            parts.append("%d %s %s on %s" % (n_, "row" if n_ == 1 else "rows",
+                                             "waits" if n_ == 1 else "wait", who))
+    detail = "; ".join("%s would close when %s - %s" % (k, CLOSES[k][0], ", ".join(sorted(v)))
+                       for k, v in sorted(kinds.items()) if k in CLOSES)
+    out = ("What would close each gap: the table had no such column, and now every row names an event a "
+           "reader could check for rather than a promise. Of %d rows and %d kinds of gap, %s. The kinds, in "
+           "full: %s. No gap here closes because a roadmap says so; each closes when that artefact exists, "
+           "and none of them exists yet as far as this table has read."
+           % (len(rows), len(kinds), "; ".join(parts) or "none", detail))
+    if missing:
+        out += " Kinds with no stated closure, which the checker refuses: %s." % ", ".join(missing)
+    return out
+
+
+def closes_note_zh(doc):
+    """The same count in Chinese, without translating the conditions: a translation nobody checked is
+    a second claim."""
+    rows = doc["rows"]
+    kinds = {}
+    for r in rows:
+        kinds.setdefault(str(r.get("unsupported_aspect") or ""), []).append(str(r.get("id")))
+    tally = {}
+    for k, ids in kinds.items():
+        tally.setdefault(CLOSES.get(k, ("", ""))[1], []).extend(ids)
+    bits = []
+    for who in CLOSER_ORDER:
+        if not tally.get(who):
+            continue
+        n_ = len(tally[who])
+        if who == "us":
+            bits.append("%d 行我们自己就能补" % n_)
+        else:
+            bits.append("%d 行要等 %s" % (n_, who))
+    detail = "；".join("%s（%s）" % (k, "、".join(sorted(v)))
+                        for k, v in sorted(kinds.items()) if k in CLOSES)
+    return ("缺口什么时候会关上：这张表原来没有一栏能写这件事，现在每一行都写下一个读者可以去看的实物，而不是一句承诺。共 %d 行、%d 类缺口：%s。逐类与它们的行：%s。每一类的具体条件以英文页为准，这一页不译它们——译了就得有人对着原文核对，而我们没有这个人。没有一类会因为“路线图说要做”而关上。"
+            % (len(rows), len(kinds), "；".join(bits), detail))
+
+
 def problems(doc=None):
     doc = load_rows() if doc is None else doc
     vocab = doc["vocabulary"]
@@ -347,8 +443,20 @@ def problems(doc=None):
     for layer in LAYERS:
         if not any(r.get("layer") == layer for r in rows):
             out.append("no row is in the %s layer, so the table is silent about it" % layer)
+    for _k in sorted(CLOSES):
+        if not any(str(r.get("unsupported_aspect") or "") == _k for r in rows):
+            out.append("states a closure for the gap %r, which no row names, so the list of "
+                       "closures has drifted from the table" % _k)
+    for _k, (_when, _who) in CLOSES.items():
+        if _who not in CLOSER_ORDER:
+            out.append("the closure for %r names %r as the party, outside the closed list"
+                       % (_k, _who))
     for r in rows:
         who = r.get("id") or "unnamed"
+        _gap = str(r.get("unsupported_aspect") or "")
+        if _gap and _gap not in CLOSES:
+            out.append("%s: names the gap %r and no event that would close it, so the row cannot "
+                       "say what it is waiting for" % (who, _gap))
         _v = quote_edges({"rows": [r]}).get(who)
         _got, _why = kind_should_be(r, _v)
         if _got is not None and r.get("quote_kind") != _got:
@@ -697,6 +805,9 @@ def problems(doc=None):
             out.append("the page does not say which tag closed the block a quotation crosses")
         if stitch_note(doc) not in page_text:
             out.append("the page does not say whether the quoted sentence crosses a block boundary")
+        if closes_note(doc) not in page_text:
+            out.append("the page does not say what would close each gap, or who would have to "
+                       "bring it")
         if quote_length_note(doc) not in page_text:
             out.append("the page does not say how long its quotations are")
         if edge_note(doc) not in page_text:
@@ -707,6 +818,11 @@ def problems(doc=None):
             out.append("the page does not say whether a citation points at a place")
         if schema_note(doc) not in page_text:
             out.append("the page does not say what a row can and cannot record")
+        for _r in doc["rows"]:
+            _k = str(_r.get("unsupported_aspect") or "")
+            if _k in CLOSES and ("what would close this gap: %s" % CLOSES[_k][0]) not in page_text:
+                out.append("%s: the page prints no closure line for its gap, so the row names a "
+                           "gap without saying what would end it" % _r.get("id"))
         if label_evidence_note(doc) not in page_text:
             out.append("the page does not compare its labels with any measured number")
         if label_note(doc) not in page_text:
@@ -779,6 +895,8 @@ def problems(doc=None):
             out.append("the Chinese page does not say how long its quotations are")
         if edge_note_zh(doc) not in zh:
             out.append("the Chinese page does not say where its quotations begin and end")
+        if closes_note_zh(doc) not in zh:
+            out.append("the Chinese page does not say what would close each gap")
         if pin_note_zh(doc) not in zh:
             out.append("the Chinese page does not say whether its citations name a version")
         if place_note_zh(doc) not in zh:
@@ -3254,6 +3372,8 @@ def zh_block(doc=None):
             "提到" if quote_mentions_gap(r) else "没有提到",
             str(r.get("gap_link") or ""),
             str(r.get("quote_supports") or "")))
+    out.append(closes_note_zh(doc))
+    out.append("")
     out.append(ZH_END)
     return "\n".join(out)
 
@@ -3382,6 +3502,8 @@ def render(doc=None):
     out.append("")
     out.append(stitch_note(doc))
     out.append("")
+    out.append(closes_note(doc))
+    out.append("")
     out.append(kind_note(doc))
     out.append("")
     out.append(heading_note(doc))
@@ -3431,6 +3553,10 @@ def render(doc=None):
             out.append("- **%s** — %s, read %s — <%s> — we lack: %s%s"
                        % (r["work"], r["label"], r["read_date"], r["url"], r["what_we_lack"], note))
             out.append("  - what they specify: %s" % r["what_they_specify"])
+            _kw = str(r.get("unsupported_aspect") or "")
+            if _kw in CLOSES:
+                out.append("  - what would close this gap: %s (who could bring it: %s)"
+                           % (CLOSES[_kw][0], CLOSES[_kw][1]))
             if r.get("quote"):
                 out.append("  - in their words (%s): \"%s\"" % (r.get("quote_kind"), r["quote"]))
                 out.append("  - the page prints, immediately before it: \"%s\"" % r.get("quote_opens_after"))
@@ -4099,6 +4225,20 @@ def selftest():
         kind_should_be([r for r in doc["rows"] if r["id"] == "touchstone"][0])[0] == "run")
     c["every_mark_follows_the_text"] = all(
         kind_should_be(r)[0] == r.get("quote_kind") for r in doc["rows"])
+    c["a_gap_with_no_stated_closure_is_caught"] = any(
+        "no event that would close it" in p for p in problems(
+            dict(json.loads(json.dumps(doc)),
+                 rows=[dict(r, unsupported_aspect="no_such_gap") if r["id"] == "aip" else r
+                       for r in doc["rows"]])))
+    c["a_closure_for_a_gap_no_row_names_is_caught"] = any(
+        "which no row names" in p for p in problems(
+            dict(json.loads(json.dumps(doc)), rows=[])))
+    _saved = dict(CLOSES)
+    CLOSES["no_such_gap"] = ("an event nobody could check", "someone we invented")
+    c["an_invented_party_is_caught"] = any(
+        "outside the closed list" in p for p in problems())
+    del CLOSES["no_such_gap"]
+    assert CLOSES == _saved
     c["findings_are_read_from_the_module"] = "scope_widens" in findings()
     ok = all(c.values())
     print(json.dumps({"ok": ok, "checks": c}, ensure_ascii=False, indent=2))

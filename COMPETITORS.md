@@ -85,6 +85,8 @@ A window that cuts a block says so: 29 of 29 rows record how much of the block a
 
 A quotation is one sentence only if the page wrote it as one: 29 of 29 rows record how many block boundaries fall inside the quoted sentence, 3 of those have at least one, and the most is 3. Where a boundary falls inside it the words are still the page's, but the sentence as a single sentence is our join.
 
+What would close each gap: the table had no such column, and now every row names an event a reader could check for rather than a promise. Of 29 rows and 13 kinds of gap, 8 rows wait on a third party; 19 rows wait on the work's authors; 1 row waits on anyone who has run it; 1 row we could close ourselves. The kinds, in full: no_analysis would close when a written analysis of the failures, not only the pass rate - macaroons; no_binding would close when a verdict tied to the immutable edition of the policy it judged - c2pa-2-2, spdx-3-completeness; no_deployment would close when a running service, and a statement of where it runs and who answers for it - sigstore-policy-controller, spire; no_execution would close when an implementation that runs, whose output someone else can replay from the same inputs - ai-act-12, aip, allowly-readme; no_implementation would close when code outside the specification text that produces the artefacts it defines - biscuit, rge-bench; no_mapping would close when a crosswalk between their terms and ours, term by term, published - aivs; no_parser would close when a grammar or a reference parser that accepts and rejects the same documents - aat, rfc9396; no_provenance would close when each output naming its inputs and the code version that produced it - slsa; no_runtime would close when a statement of what runs the check - process, timeout, sandbox - not only that it runs - openfga; no_threshold would close when a number on a page that survives two reads, with its unit and its direction stated - falsify, in-toto-threshold, tuf-threshold; no_transparency_log would close when an append-only log with witnesses outside the project, not a description of one - agt-audit-compliance, concord-journal, sigstore-rekor, verievals; no_verifier would close when a verifier that runs on that work's own artefacts, run by someone other than its author, with the output published - assay-metrics, rfc9943, scitt-ai-receipt, touchstone, vc-dm-2, wimse_chain; no_weights would close when the numbers behind the weighting, not a summary of them - scorecard. No gap here closes because a roadmap says so; each closes when that artefact exists, and none of them exists yet as far as this table has read.
+
 Of the 3 rows whose quotation crosses a block boundary, what closed the block is on record: h2 in 2, li in 1 (a row counts once per kind it crosses). A closed p is a paragraph, a closed li a list item, a br only a line, and unknown means the page's text carried the break with no closing tag in front of it. Neither of these names a paragraph end on its own. 2 of those rows cross a boundary where the page closed a heading, and there the words on either side are not one passage of prose at all: assay-metrics, touchstone.
 
 2 rows are cut by a heading, and what the heading said is printed, not summarised: assay-metrics: “Open profile: privileged-mcp-action/v0”; touchstone: “Feature flags and targets”. The page put those words between the two halves; the join across them is ours.
@@ -109,6 +111,7 @@ The 9 rows whose quotation does not mention the gap it is used for: agt-audit-co
 
 - **draft-prakash-aip** — Partial, read 2026-12-06 — <https://datatracker.ietf.org/doc/draft-prakash-aip/> — we lack: an execution of their §3.4 wildcard semantics against a running implementation; we read the draft and re-implement its rules in our own files — found only after collapsing line breaks: quote, passed-over sentence
   - what they specify: a normative attenuation walk: at each hop, tools, budget, domains and time may only narrow, with a bound on depth and named failures
+  - what would close this gap: an implementation that runs, whose output someone else can replay from the same inputs (who could bring it: the work's authors)
   - in their words (sentence): "AIP has no way to mark a class of actions as requiring execution-time evidence of a human approval, nor to carry or verify such evidence."
   - the page prints, immediately before it: "ation: NOT MET."
   - also on that page, and passed over: "In the flows of AIMS Sections 10.4 through 10.6, narrowing is done by an authorization server or a transaction token service, which evaluates its policy and issues a new token, through token exchange [RFC8693], transaction tokens [I-D.ietf-oauth-transaction-tokens], or identity and authorization chaining across domains [I-D.ietf-oauth-identity-chaining]."
@@ -119,6 +122,7 @@ The 9 rows whose quotation does not mention the gap it is used for: agt-audit-co
   - the phrase in that quote which speaks to the gap: "requiring execution-time evidence of a human approval" - and the quote itself does mention that capability
 - **draft-niyikiza-oauth-attenuating-agent-tokens** — Partial, read 2026-12-06 — <https://datatracker.ietf.org/doc/draft-niyikiza-oauth-attenuating-agent-tokens/> — we lack: a parser for their typed constraint grammar; our argument-subsumption check works on our own JSON schema, not on theirs — found only after collapsing line breaks: quote, passed-over sentence
   - what they specify: a typed constraint vocabulary with a normative subsumption relation, so monotonicity is checkable structurally without calling a service
+  - what would close this gap: a grammar or a reference parser that accepts and rejects the same documents (who could bring it: the work's authors)
   - in their words (sentence): "A parser or protocol binding MUST preserve the exact mathematical value until this check is complete; once an input has been reduced to a double, lost precision cannot be recovered."
   - the page prints, immediately before it: "ssible numbers."
   - also on that page, and passed over: "This ordering prevents parser-based denial-of-service attacks on maliciously crafted payloads."
@@ -129,6 +133,7 @@ The 9 rows whose quotation does not mention the gap it is used for: agt-audit-co
   - the phrase in that quote which speaks to the gap: "A parser or protocol binding" - and the quote itself does mention that capability
 - **draft-asor-wimse-agent-delegation-chain** — Partial, read 2026-12-06 — <https://www.ietf.org/archive/id/draft-asor-wimse-agent-delegation-chain-00.html> — we lack: signature verification: our seven adversarial chains (interop/wimse_vectors.py) decide shape only, and interop/proof_gap.py measures why - 0 of 22 hops in our records carry any proof material, and a chain that widens its scope carries a valid MAC under our own construction — found only after collapsing line breaks: quote, passed-over sentence
   - what they specify: a delegation-chain format with one invariant - each hop narrows the last - and Appendix B that names a reference implementation (attenu-guard) plus seven vector categories: widened scope, exceeded ceiling, spliced parent, exceeded depth, non-monotonic expiry, revoked entry, replayed token
+  - what would close this gap: a verifier that runs on that work's own artefacts, run by someone other than its author, with the output published (who could bring it: a third party)
   - in their words (sentence): "A verifier that encounters an unknown constraint type MUST treat the action as denied (fail-closed), never as unconstrained."
   - the page prints, immediately before it: "nstraint types."
   - also on that page, and passed over: "Offline verification means an enforcement point may honor a token that has been revoked but whose status-list update it has not yet fetched."
@@ -139,6 +144,7 @@ The 9 rows whose quotation does not mention the gap it is used for: agt-audit-co
   - the phrase in that quote which speaks to the gap: "A verifier that encounters" - and the quote itself does mention that capability
 - **RFC 9396** — Conceptual, read 2026-12-06 — <https://www.rfc-editor.org/rfc/rfc9396> — we lack: a normative-grammar parser for authorization_details; our checks never touch an OAuth message
   - what they specify: one request parameter, authorization_details, carrying fine-grained authorization data in OAuth messages
+  - what would close this gap: a grammar or a reference parser that accepts and rejects the same documents (who could bring it: the work's authors)
   - in their words (sentence): "Whether enrichment is allowed and specifics of how it works are necessarily part of the definition of the respective authorization details type."
   - the page prints, immediately before it: "details object."
   - also on that page, and passed over: "In addition to the user authorizing less than what the client requested, there are some use cases where the AS enriches the data in an authorization details object."
@@ -150,6 +156,7 @@ The 9 rows whose quotation does not mention the gap it is used for: agt-audit-co
     the page names it 0 time(s), in 0 whole sentence(s) that open after a stop - measured, not argued (probe)
 - **draft-stone-aivs** — Conceptual, read 2026-12-06 — <https://datatracker.ietf.org/doc/html/draft-stone-aivs> — we lack: a mapping past field names: we compare the field set and have never walked one of their flows end to end — found only after collapsing line breaks: quote, passed-over sentence
   - what they specify: an audit/attestation vocabulary with issuer, subject and relying-party roles, and a registry of identifiers
+  - what would close this gap: a crosswalk between their terms and ours, term by term, published (who could bring it: us)
   - in their words (sentence): "Implementations MUST check the aivs_version field in manifest.json to determine which serialization to apply during verification."
   - the page prints, immediately before it: "concatenation."
   - also on that page, and passed over: "Audit Row A JSON object recording one action with its inputs, outputs, timestamp, cost, and hash chain fields."
@@ -160,6 +167,7 @@ The 9 rows whose quotation does not mention the gap it is used for: agt-audit-co
   - the phrase in that quote which speaks to the gap: "the aivs_version field" - and the quote itself does mention that capability
 - **RFC 9943 (SCITT architecture)** — Conceptual, read 2026-12-06 — <https://www.rfc-editor.org/rfc/rfc9943.html> — we lack: a receipt issued by a transparency service: our inclusion and consistency proofs are recomputed by our own verifier over our own tree, and no log outside the repository has ever endorsed our head — found only after collapsing line breaks: quote
   - what they specify: an architecture and message structures for signed statement transparency: a Transparency Service registers statements in a verifiable data structure and returns receipts that prove inclusion
+  - what would close this gap: a verifier that runs on that work's own artefacts, run by someone other than its author, with the output published (who could bring it: a third party)
   - in their words (sentence): "Receipt Profiles implemented by a TS MUST support inclusion proofs and MAY support other Proof Types (see Section 3 of [ RFC9942 ] ), such as consistency proofs."
   - the page prints, immediately before it: "VDS properties."
   - also on that page, and passed over: "The identity of a TS is captured by a public key that must be known by Relying Parties in order to validate Receipts."
@@ -175,6 +183,7 @@ The 9 rows whose quotation does not mention the gap it is used for: agt-audit-co
     one of them, verbatim: "¶ A TS MAY accept a Signed Statement with content in its unprotected header and MAY use values from that unprotected header during verification and registration policy evaluation."
 - **W3C Verifiable Credentials Data Model 2.0** — Conceptual, read 2026-12-06 — <https://www.w3.org/TR/vc-data-model-2.0/> — we lack: a verifier other parties already run: our receipts are JSON that only our own verifier reads, and no wallet, resolver or independent verifier has ever checked a credential we issued — found only after collapsing line breaks: quote, passed-over sentence
   - what they specify: a data model for claims that carry their own proof: an issuer, a subject, the claims, status information, and a proof a holder presents to a party that checks it without calling the issuer
+  - what would close this gap: a verifier that runs on that work's own artefacts, run by someone other than its author, with the output published (who could bring it: a third party)
   - in their words (sentence): "A verifiable credential is a set of tamper-evident claims and metadata that cryptographically prove who issued it."
   - the page prints, immediately before it: "ion, and so on."
   - also on that page, and passed over: "Examples of verifiable credentials include, but are not limited to, digital employee identification cards, digital driver's licenses, and digital educational certificates."
@@ -190,6 +199,7 @@ The 9 rows whose quotation does not mention the gap it is used for: agt-audit-co
     one of them, verbatim: "Instead, upon establishing the authenticity and currency of a verifiable credential or verifiable presentation , a verifier validates the included claims using their own business rules before relying on them."
 - **Regulation (EU) 2024/1689, Article 12 (record-keeping, high-risk systems)** — Conceptual, read 2026-12-06 — <https://artificialintelligenceact.eu/article/12/> — we lack: an execution log kept over a system's lifetime: our receipts record one evaluation over a record set handed to us, and no trace is captured while a device actually runs — found only after collapsing line breaks: quote
   - what they specify: that providers of high-risk systems must make the system technically capable of recording events over its lifetime, so the functioning of the system can be traced after the fact
+  - what would close this gap: an implementation that runs, whose output someone else can replay from the same inputs (who could bring it: the work's authors)
   - in their words (run): "In order to ensure a level of traceability of the functioning of a high-risk AI system"
   - the page prints, immediately before it: "the system. 2."
   - also on that page, and passed over: "High-risk AI systems shall technically allow for the automatic recording of events (logs) over the lifetime of the system."
@@ -200,6 +210,7 @@ The 9 rows whose quotation does not mention the gap it is used for: agt-audit-co
   - the phrase in that quote which speaks to the gap: "traceability" - and the quote itself does mention that capability
 - **in-toto specification, step threshold and link metadata** — Conceptual, read 2026-12-06 — <https://raw.githubusercontent.com/in-toto/specification/master/in-toto-spec.md> — we lack: a threshold rule of any kind: every receipt here is one operator's, and nothing in the format says a step needs k independent attestations before it is accepted — found only after collapsing line breaks: quote, passed-over sentence
   - what they specify: a threshold on a supply chain step: k independent functionaries must each produce link metadata before the step counts as performed, so one compromised signer cannot carry it alone
+  - what would close this gap: a number on a page that survives two reads, with its unit and its direction stated (who could bring it: the work's authors)
   - in their words (sentence): "THRESHOLD must contain an integer value indicating how many pieces of link metadata must be provided to verify this step."
   - the page prints, immediately before it: "p descriptions."
   - also on that page, and passed over: "If only one functionary is expected to perform the step, then THRESHOLD must be set to 1."
@@ -210,6 +221,7 @@ The 9 rows whose quotation does not mention the gap it is used for: agt-audit-co
   - the phrase in that quote which speaks to the gap: "THRESHOLD must contain an integer value" - and the quote itself does mention that capability
 - **SPDX 3.0.1 model, the completeness of relationships** — Unsupported, read 2026-12-06 — <https://raw.githubusercontent.com/spdx/spdx-3-model/develop/model/Core/Properties/completeness.md> — we lack: a completeness assertion binding a verdict to the set of records it was made over: our judge binds a verdict to one record and never says whether the records it was shown are the whole set, so 'all four closure steps present' cannot be told apart from 'the four we were given' — measured via api.github.com — found only after collapsing line breaks: quote
   - what they specify: three states for a set of relationships - complete, known to be incomplete, or no assertion either way - so that a reader can tell an absence of records apart from an absence of claims about them
+  - what would close this gap: a verdict tied to the immutable edition of the policy it judged (who could bring it: the work's authors)
   - in their words (run): "Completeness gives information about whether the provided relationships are complete, known to be incomplete or if no assertion is made either way."
   - the page prints, immediately before it: "## Description"
   - also on that page, and passed over: "Provides information about the completeness of relationships."
@@ -221,6 +233,7 @@ The 9 rows whose quotation does not mention the gap it is used for: agt-audit-co
     the page names it 0 time(s), in 0 whole sentence(s) that open after a stop - measured, not argued (probe)
 - **The Update Framework (TUF) specification** — Unsupported, read 2026-12-06 — <https://theupdateframework.github.io/specification/latest/> — we lack: any locked numeric threshold: every receipt in this repository is one operator's signature, and no stage prints how many independent keys a verdict would need — found only after collapsing line breaks: quote, passed-over sentence
   - what they specify: a signed-metadata update protocol: each role's metadata carries a list of keys and a threshold, and a client trusts the file only after that many of those keys have signed it
+  - what would close this gap: a number on a page that survives two reads, with its unit and its direction stated (who could bring it: the work's authors)
   - in their words (sentence): "For example, if there is a 1.root.json that has threshold 2 and a 2.root.json that has threshold 3, 2.root.json MUST be signed by at least 2 keys defined in 1.root.json and at least 3 keys defined in 2.root.json."
   - the page prints, immediately before it: "fied by itself."
   - also on that page, and passed over: "If a threshold of root keys is compromised, the Root keys should be updated out-of-band, however, the threshold should be chosen so that this is extremely unlikely."
@@ -234,6 +247,7 @@ The 9 rows whose quotation does not mention the gap it is used for: agt-audit-co
 
 - **OpenSSF Scorecard** — Unsupported, read 2026-12-06 — <https://scorecard.dev/> — we lack: a score with published weights and any adopter displaying it; our checks report pass/fail, never a number someone else quotes — found only after collapsing line breaks: quote
   - what they specify: a set of automated repository-hygiene checks with published weights, rolled into one number projects display
+  - what would close this gap: the numbers behind the weighting, not a summary of them (who could bring it: the work's authors)
   - in their words (sentence): "The risk level adds a weighting to the score, and this weighting is compiled into a single, aggregate score ."
   - the page prints, immediately before it: "a risk level ."
   - also on that page, and passed over: "Scorecard assesses open source projects for security risks through a series of automated checks."
@@ -244,6 +258,7 @@ The 9 rows whose quotation does not mention the gap it is used for: agt-audit-co
   - the phrase in that quote which speaks to the gap: "a weighting to the score" - and the quote itself does mention that capability
 - **SLSA** — Unsupported, read 2026-12-06 — <https://slsa.dev/> — we lack: provenance a third party verifies: we now emit an in-toto statement in SLSA's field names for the packet, but it is unsigned and single-operator, so no outside builder certifies it
   - what they specify: build levels tied to provenance attestations, so a consumer can check what produced an artifact rather than trusting the producer
+  - what would close this gap: each output naming its inputs and the code version that produced it (who could bring it: the work's authors)
   - in their words (sentence): "Here’s the documentation behind the framework, with use cases, specific threats (and their prevention), provenance and fully detailed requirements."
   - the page prints, immediately before it: "ion’s security?"
   - also on that page, and passed over: "We’ve put together a walkthrough with the steps you’ll need to take and available tools you can use."
@@ -254,6 +269,7 @@ The 9 rows whose quotation does not mention the gap it is used for: agt-audit-co
   - the phrase in that quote which speaks to the gap: "provenance and fully detailed requirements" - and the quote itself does mention that capability
 - **draft-noa-scitt-ai-agent-receipt-01** — Conceptual, read 2026-12-06 — <https://www.ietf.org/archive/id/draft-noa-scitt-ai-agent-receipt-01.txt> — we lack: a transparency service to register against: our receipts are hash-chained and replayed inside the repository, and no third-party log has ever issued a receipt that an outside verifier could check — found only after collapsing line breaks: quote, passed-over sentence
   - what they specify: one signed receipt per agent action over a canonical JSON payload, hash-chained to its predecessor and carried as a SCITT Signed Statement so a Transparency Service can register it
+  - what would close this gap: a verifier that runs on that work's own artefacts, run by someone other than its author, with the output published (who could bring it: a third party)
   - in their words (sentence): "It explicitly does not claim that the agent was correct, safe, or wise, that the recorded inputs were true or complete, that a named approver authorized this exact action before it ran, that a downstream controller succeeded, or that any physical effect occurred."
   - the page prints, immediately before it: "eceipt carries."
   - also on that page, and passed over: "The profile makes a deliberately narrow, checkable claim: this is an issuer-authenticated, signature-verifiable, tamper-evident record of the action, the recorded principal class, the recorded verdict, and any policy identity the receipt carries."
@@ -269,6 +285,7 @@ The 9 rows whose quotation does not mention the gap it is used for: agt-audit-co
     one of them, verbatim: "A receipt carrying an out-of-vocabulary verdict, an unknown member, an impossible instant, an empty or over-long identifier, or contradictory simulation markers would have passed a permissive -00 verifier and is malformed here."
 - **falsify / PRML** — Partial, read 2026-12-06 — <https://raw.githubusercontent.com/falsify-dev/falsify/main/README.md> — we lack: a locked numeric threshold: our stations print pass or fail on their own checks, and no bar is hashed before a run and re-checked after it
   - what they specify: a claim format written before the run - metric, comparator, threshold, dataset hash, seed - locked to a SHA-256 hash, with PASS / FAIL / TAMPERED decided against that hash afterwards
+  - what would close this gap: a number on a page that survives two reads, with its unit and its direction stated (who could bring it: the work's authors)
   - in their words (run): "**PRML** is an open format for writing down, before a test runs, what the test has to achieve: metric, comparator, threshold, dataset hash, seed."
   - the page prints, immediately before it: "-text-2026-10/)"
   - also on that page, and passed over: "That the reported result is true: the observed value is asserted by whoever ran the test"
@@ -279,6 +296,7 @@ The 9 rows whose quotation does not mention the gap it is used for: agt-audit-co
   - the phrase in that quote which speaks to the gap: "threshold, dataset hash" - and the quote itself does mention that capability
 - **Assay (assay-metrics)** — Partial, read 2026-12-06 — <https://docs.rs/crate/assay-metrics/5.1.0> — we lack: cryptographic verification of a signature: every receipt in this tree is read as text, and no key signs one and nothing checks a signature that arrives — found only after collapsing line breaks: quote, passed-over sentence
   - what they specify: an offline-verifiable evidence bundle per privileged tool call, each claim tagged by basis (verified, self_reported, inferred, absent), with a gate that refuses a claim beyond what was observed
+  - what would close this gap: a verifier that runs on that work's own artefacts, run by someone other than its author, with the output published (who could bring it: a third party)
   - in their words (run): "Open profile: privileged-mcp-action/v0 privileged-mcp-action/v0 is a composition and verification contract over evidence records that already exist: what a privileged MCP tool call decided, what was observed of its effect, and what stays unproven."
   - the page prints, immediately before it: "utrality guard."
   - also on that page, and passed over: "Offline-first No backend required for core enforcement and bundle verification."
@@ -289,6 +307,7 @@ The 9 rows whose quotation does not mention the gap it is used for: agt-audit-co
   - the phrase in that quote which speaks to the gap: "composition and verification contract" - and the quote itself does mention that capability
 - **touchstone (touchstone-cli)** — Partial, read 2026-12-06 — <https://docs.rs/crate/touchstone-cli/0.3.0> — we lack: cryptographic verification of a signature: no receipt here carries a key, so nothing shows that a signature exists or that anyone checked one — found only after collapsing line breaks: quote, passed-over sentence
   - what they specify: a normative spec plus a language-agnostic battery any subject can be run against, emitting device-signed attestations and a browser explorer that re-derives the verdict before checking the signature
+  - what would close this gap: a verifier that runs on that work's own artefacts, run by someone other than its author, with the output published (who could bring it: a third party)
   - in their words (run): "Feature flags and targets touchstone-identity default: Ed25519 signing + verification, all platforms."
   - the page prints, immediately before it: "rror semantics."
   - also on that page, and passed over: "touchstone The verify-don't-trust toolkit for personal AGI claims."
@@ -299,6 +318,7 @@ The 9 rows whose quotation does not mention the gap it is used for: agt-audit-co
   - the phrase in that quote which speaks to the gap: "signing + verification" - and the quote itself does mention that capability
 - **RGE-Bench v1.0.0** — Conceptual, read 2026-12-06 — <https://zenodo.org/records/21499880> — we lack: a reproduction by anyone other than us: every implementation of our checks was written here, and no outside group has rebuilt one from our text
   - what they specify: a language-neutral reviewability contract with 71 vectors across 11 axes, per-axis outcomes and no aggregate score, reproduced once by an unrelated lab working from the contract text
+  - what would close this gap: code outside the specification text that produces the artefacts it defines (who could bring it: the work's authors)
   - in their words (sentence): "JM-Lab independently reproduced all 71 vectors from the contract text in a separate Java implementation."
   - the page prints, immediately before it: "d tamper rules."
   - also on that page, and passed over: "RGE-Bench v1.0.0 is the first stable release of the language-neutral reviewability contract."
@@ -309,6 +329,7 @@ The 9 rows whose quotation does not mention the gap it is used for: agt-audit-co
   - the phrase in that quote which speaks to the gap: "separate Java implementation" - and the quote itself does mention that capability
 - **verievals (Verifiable Evals)** — Partial, read 2026-12-06 — <https://raw.githubusercontent.com/KaushikKC/verievals/main/README.md> — we lack: a public ledger of our own results: our findings live as files in a repository, and no root hash of ours is published where someone else could anchor a record to it — measured via api.github.com — found only after collapsing line breaks: quote, passed-over sentence
   - what they specify: a benchmark runner whose every run emits a canonical, content-addressed, Ed25519-signed record appended to a Merkle log, with an inclusion proof so a stranger can re-run and verify a leaderboard entry
+  - what would close this gap: an append-only log with witnesses outside the project, not a description of one (who could bring it: the work's authors)
   - in their words (sentence): "That record is signed and its content hash is appended to an append-only **Merkle ledger**."
   - the page prints, immediately before it: "regate metrics."
   - also on that page, and passed over: "The ledger's single root hash commits to every result it contains, and a compact inclusion proof lets anyone confirm a specific record is committed under a published root."
@@ -319,6 +340,7 @@ The 9 rows whose quotation does not mention the gap it is used for: agt-audit-co
   - the phrase in that quote which speaks to the gap: "append-only **Merkle ledger**" - and the quote itself does mention that capability
 - **Concord (Softsensor)** — Conceptual, read 2026-12-06 — <https://softsensor.ai/concord> — we lack: an attestation over one chain head for a whole fleet: our ledger signs entries and per-run receipts, no single object states that this is the head of everything that happened, and there is no per-ticket lock
   - what they specify: a hash-chained journal of lifecycle operations with per-agent attribution, one ed25519 attestation over the chain head, and a per-ticket lock so a fleet can run in parallel
+  - what would close this gap: an append-only log with witnesses outside the project, not a description of one (who could bring it: the work's authors)
   - in their words (run): "Hash-chained journal of lifecycle operations; one ed25519 attestation signs the chain head"
   - the page prints, immediately before it: "anch at landing"
   - also on that page, and passed over: "Every lifecycle transition is attributed to a specific agent, under a specific reviewer, in an append-only journal — so multi-agent work can be replayed and audited."
@@ -332,6 +354,7 @@ The 9 rows whose quotation does not mention the gap it is used for: agt-audit-co
     one of them, verbatim: "A cost-ledger records spend per change in the same journal that proves the controls — so savings are measured, not estimated."
 - **Microsoft Agent Governance Toolkit, v3.6.0 release notes** — Conceptual, read 2026-12-06 — <https://microsoft.github.io/agent-governance-toolkit/releases/RELEASE_NOTES_v3.6.0/> — we lack: one ledger object that reconstructs a decision: our ledger keeps entries and lets a tree be rebuilt, but nothing here assembles the record of a single decision the way a bill of materials would, and no entry names the sink it was shipped to — found only after collapsing line breaks: quote, passed-over sentence
   - what they specify: a published set of decision records for a governance toolkit, among them a Merkle audit chain, a reconstructible decision bill of materials, an OTel event sink and a circuit breaker for sinks
+  - what would close this gap: an append-only log with witnesses outside the project, not a description of one (who could bring it: the work's authors)
   - in their words (run): "ADR-0017: Merkle Audit Chain ADR-0018: Reconstructible Decision BOM ADR-0019: OTel Event Sink Pattern ADR-0020: Circuit Breaker for Sinks"
   - the page prints, immediately before it: "ing Propagation"
   - also on that page, and passed over: "Security Hardening Sprint ¶ 319 fixes including: - Path traversal guards across SRE, signing, and spec modules - SSRF blocklist expansion"
@@ -343,6 +366,7 @@ The 9 rows whose quotation does not mention the gap it is used for: agt-audit-co
     the page names it 0 time(s), in 0 whole sentence(s) that open after a stop - measured, not argued (probe)
 - **Allowly Receipt Format, README, verifier version 5.1.0** — Conceptual, read 2026-12-06 — <https://github.com/Allowly-AI/allowly-receipt-format> — we lack: nothing ties a verdict to the immutable policy edition it was decided under, and nothing records the execution - which engine, which input - so a reader cannot tell whether the rule that ran is the rule now published. Nor is there a checkpoint that commits one day's decisions as a single signed set, which is what lets a holder prove completeness instead of asserting it. — found only after collapsing line breaks: quote
   - what they specify: an open receipt format: a signed record of one authorisation decision, verifiable offline by anyone holding the issuer's Ed25519 key, with every receipt naming an immutable policy edition and daily checkpoints committing the issuer's registered receipts for one UTC day
+  - what would close this gap: an implementation that runs, whose output someone else can replay from the same inputs (who could bring it: the work's authors)
   - in their words (sentence): "It does not prove final transaction enforcement, input truth, human approval, provider execution or full receipt-history completeness."
   - the page prints, immediately before it: "r not_checked ."
   - also on that page, and passed over: "Package publication and runtime deployment are separate release steps."
@@ -356,6 +380,7 @@ The 9 rows whose quotation does not mention the gap it is used for: agt-audit-co
 
 - **Eclipse Biscuit** — Conceptual, read 2026-12-06 — <https://doc.biscuitsec.org/reference/specifications> — we lack: a running implementation to test against: every check in this repository reads files, none calls a verifier — found only after collapsing line breaks: quote
   - what they specify: decentralized verification with public keys and offline attenuation; policy enforced with a logic language
+  - what would close this gap: code outside the specification text that produces the artefacts it defines (who could bring it: the work's authors)
   - in their words (sentence): "Since a Biscuit implementation at version N can receive a valid token generated at version N-1, new implementations must be able to recognize older formats."
   - the page prints, immediately before it: "was generated."
   - also on that page, and passed over: "An implementation must refuse a token containing blocks with a newer format than the range they know."
@@ -366,6 +391,7 @@ The 9 rows whose quotation does not mention the gap it is used for: agt-audit-co
   - the phrase in that quote which speaks to the gap: "Biscuit implementation at version N" - and the quote itself does mention that capability
 - **OpenFGA** — Unsupported, read 2026-12-06 — <https://openfga.dev/docs/concepts> — we lack: any query against a decision engine: we have no runtime component that answers an authorization question — found only after collapsing line breaks: quote, passed-over sentence
   - what they specify: relation-based fine-grained authorization: a model in a DSL plus relationship tuples, answered at runtime
+  - what would close this gap: a statement of what runs the check - process, timeout, sandbox - not only that it runs (who could bring it: the work's authors)
   - in their words (sentence): "Checks reference your authorization model against your relationship tuples for authorization authority."
   - the page prints, immediately before it: "ct and a user ."
   - also on that page, and passed over: "Below are explanations of basic FGA concepts, like type and authorization model , and a playground to test your knowledge."
@@ -377,6 +403,7 @@ The 9 rows whose quotation does not mention the gap it is used for: agt-audit-co
     the page names it 39 time(s), in 0 whole sentence(s) that open after a stop - measured, not argued (probe)
 - **SPIFFE / SPIRE** — Unsupported, read 2026-12-06 — <https://spiffe.io/docs/latest/deploying/spire_server/> — we lack: a deployment: no SPIRE server has ever run against these checks, so our workload-identity claims are read, not exercised — found only after collapsing line breaks: quote
   - what they specify: workload identity issued at runtime, with short-lived credentials and a registry of workloads
+  - what would close this gap: a running service, and a statement of where it runs and who answers for it (who could bring it: a third party)
   - in their words (sentence): "SPIRE supports configuring federation relationships in the SPIRE Server configuration file (static relationships) and through the Trust Domain API (dynamic relationships)."
   - the page prints, immediately before it: "trust domains."
   - also on that page, and passed over: "The server will not generate JWT keys, sign JWT-SVIDs, or implement JWT-related API calls."
@@ -387,6 +414,7 @@ The 9 rows whose quotation does not mention the gap it is used for: agt-audit-co
   - the phrase in that quote which speaks to the gap: "SPIRE Server configuration file" - and the quote itself does mention that capability
 - **Sigstore Rekor transparency log** — Conceptual, read 2026-12-06 — <https://docs.sigstore.dev/logging/overview/> — we lack: an operated ledger other parties can query: our tree head is signed and anchored with an OpenTimestamps receipt, but no log holds it, so a stranger has no inclusion proof to ask for and has to take the file we hand over
   - what they specify: an operated transparency log for software supply chain metadata: entries are stored in an append-only structure, and anyone can ask the log for an inclusion proof instead of trusting the publisher
+  - what would close this gap: an append-only log with witnesses outside the project, not a description of one (who could bring it: the work's authors)
   - in their words (run): "immutable, tamper-resistant ledger of metadata generated within a software project’s supply chain"
   - the page prints, immediately before it: "s to provide an"
   - also on that page, and passed over: "The Rekor project provides a restful API-based server for validation, and a transparency log for storage."
@@ -397,6 +425,7 @@ The 9 rows whose quotation does not mention the gap it is used for: agt-audit-co
   - the phrase in that quote which speaks to the gap: "tamper-resistant ledger" - and the quote itself does mention that capability
 - **Sigstore policy-controller** — Unsupported, read 2026-12-06 — <https://docs.sigstore.dev/policy-controller/overview/> — we lack: a deployment: nothing here runs as a server or a webhook in anyone's cluster, so no decision of ours has ever blocked or admitted a workload — found only after collapsing line breaks: quote, passed-over sentence
   - what they specify: an admission webhook that refuses images at deploy time: a policy matches an image pattern, and the cluster rejects a workload whose image falls outside it
+  - what would close this gap: a running service, and a statement of where it runs and who answers for it (who could bring it: a third party)
   - in their words (sentence): "Note that we use Duck typing here, so when we say PodSpec, we enforce these against higher level resources that result in pods, for example, Deployment, StatefulSet, etc. by default."
   - the page prints, immediately before it: "to be deployed."
   - also on that page, and passed over: "The ClusterImagePolicy supports a new field that defines which type of core resources a policy will enforce against the defined authorities for a given glob pattern."
@@ -410,6 +439,7 @@ The 9 rows whose quotation does not mention the gap it is used for: agt-audit-co
 
 - **Macaroons** — Conceptual, read 2026-12-06 — <https://www.ndss-symposium.org/ndss2014/macaroons-cookies-contextual-caveats-decentralized-authorization-cloud/> — we lack: the paper's security analysis: the chain mechanism is now reproduced mechanically (interop/macaroon_step.py, 7 checks), but not one proof step of their analysis, and nothing runs against an implementation
   - what they specify: credentials with nested chained MACs; any holder attenuates by appending a caveat; the service checks every caveat when it is used
+  - what would close this gap: a written analysis of the failures, not only the pass rate (who could bring it: anyone who has run it)
   - in their words (sentence): "Thus, macaroons can flexibly confine how, by whom, and in what context, authority can be exercised."
   - the page prints, immediately before it: "like SPKI/SDSI."
   - also on that page, and passed over: "Unlike cookies, macaroons support efficient, widely-applicable forms of decentralized delegation, with expressiveness that rivals public-key-based mechanisms like SPKI/SDSI."
@@ -421,6 +451,7 @@ The 9 rows whose quotation does not mention the gap it is used for: agt-audit-co
     the page names it 0 time(s), in 0 whole sentence(s) that open after a stop - measured, not argued (probe)
 - **C2PA 2.2 specification (content credentials)** — Conceptual, read 2026-12-06 — <https://c2pa.org/specifications/specifications/2.2/specs/C2PA_Specification.html> — we lack: a binding computed over the artefact and travelling with it: our receipts name a digest in a separate file beside the zip, and no binding sits inside the bytes a third party validates — found only after collapsing line breaks: passed-over sentence
   - what they specify: a content credential: a manifest bound to the bytes of an asset, so a validator can tell that the manifest belongs with that asset and that the asset was not modified
+  - what would close this gap: a verdict tied to the immutable edition of the policy it judged (who could bring it: the work's authors)
   - in their words (sentence): "A hard binding (also known as a cryptographic binding) enables the validator to ensure that (a) this manifest belongs with this asset and (b) that the asset has not been modified, by determining values that can match only this asset and no other, not even other assets derived from it or renditions produced from it."
   - the page prints, immediately before it: "soft bindings."
   - also on that page, and passed over: "One or more cryptographic hashes that uniquely identifies either the entire asset or a portion thereof."

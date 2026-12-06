@@ -1598,3 +1598,23 @@ that calls a heading a sentence is caught by the same rule that judged the rows.
 
 The lesson is the one this file keeps relearning: a paragraph that describes a guard goes stale in exactly the
 direction nobody is checking. The guard here was fine; the prose had drifted two criteria behind it.
+
+## day 67 - the column a reader was missing
+
+The table carried sixty-eight fields per row and not one of them answered the question a reader actually has:
+when does this gap close, and who closes it. That was the fourth thing on the list I gave myself, and it is the
+first one that is about the reader rather than about us.
+
+What is in place: `CLOSES` maps each of the 13 gap kinds to two things - an artefact somebody could point at, and
+the party who could bring it, from a closed list (a third party, the work's authors, anyone who has run it, us).
+The English page prints one line per row (`what would close this gap: ... (who could bring it: ...)`) and a
+paragraph with the counts: 8 rows on a third party, 19 on the work's authors, 1 on anyone who has run it, and 1
+that we could close ourselves (`no_mapping` - a published crosswalk). The Chinese page prints the same counts and
+does not translate the conditions, because a translation nobody has checked against the original is a second
+claim.
+
+Four things refuse it: a row naming a gap with no stated closure; a closure stated for a kind no row uses (the
+list drifting from the table); a party outside the closed list; and a page that has lost either the paragraph or a
+row's line. Three self-tests hold the first three.
+
+No row says 'when their roadmap finishes'. A roadmap is not an artefact, and the paragraph says so.
