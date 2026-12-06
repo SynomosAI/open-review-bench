@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T11:52:28+0800",
+ "at": "2026-12-06T12:13:50+0800",
  "stations": [
   {
    "station": "environment",
@@ -283,17 +283,32 @@
    }
   },
   {
+   "station": "report keeps the results apart",
+   "ok": true,
+   "detail": "1 report(s) in reports/; 0 problems; self-test 6/6 (GAP under PASS, PASS without hashes, E4 under maintainer, empty limitations, NOT_RUN under GRANTED)",
+   "extra": {
+    "reports": 1,
+    "problems": 0
+   }
+  },
+  {
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit d795c20, 30 stations; 0 problems, prefix matches/29",
+   "detail": "6 audit files, commit 8882e20, 32 stations; 0 problems, 30/31 stations agree",
    "extra": {
     "files": 6,
-    "stations": 30
+    "stations": 32
    }
+  },
+  {
+   "station": "pinned theory texts",
+   "ok": null,
+   "detail": "SKIP: _remote/ is not in this checkout (it is gitignored). Run `python pins_fetch.py --fetch` first: remote-pins.json records a public URL and a sha256 for each text, so this station is runnable anywhere with network.",
+   "extra": {}
   }
  ],
- "passed": 30,
- "skipped": 0,
+ "passed": 31,
+ "skipped": 1,
  "failed": 0,
- "total": 30
+ "total": 32
 }

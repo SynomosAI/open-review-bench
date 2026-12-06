@@ -1,388 +1,388 @@
 {
- "note": "Every script in the tree is either governed by a requirement row or declared out of scope here with a category and a sentence saying why. The ratio is the honest number: 19 of 83 scripts have a requirement behind them. Declaring the rest out of scope is not coverage; it is the absence of coverage made visible.",
- "checked_on": "2026-12-06",
- "scripts_counted": 90,
- "governed_by_a_requirement": 27,
- "out_of_scope": [
-  {
-   "path": "ambassador_review.py",
-   "category": "voice",
-   "what": "Ambassador auto-review: each ambassador gets a queue for their own domain.",
-   "why_out_of_scope": "models a persona or a voice; not evidence of anything"
-  },
-  {
-   "path": "ats/build_pdf.py",
-   "category": "generator",
-   "what": "Build the two-page attachment as PDF, with no dependency and no font embedded.",
-   "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
-  },
-  {
-   "path": "core_voice.py",
-   "category": "voice",
-   "what": "Core / operations seat: the seat that must speak when the skeleton changes or the bench runs.",
-   "why_out_of_scope": "models a persona or a voice; not evidence of anything"
-  },
-  {
-   "path": "docs/number_check.py",
-   "category": "gate",
-   "what": "number_check.py",
-   "why_out_of_scope": "guards a retyped number; not itself a requirement row yet"
-  },
-  {
-   "path": "dossier/approval_dossier.py",
-   "category": "gate",
-   "what": "Approval dossier: pull every historical record about one subject into one file.",
-   "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
-  },
-  {
-   "path": "drift/drift.py",
-   "category": "gate",
-   "what": "drift.py",
-   "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
-  },
-  {
-   "path": "exit/exit_test.py",
-   "category": "gate",
-   "what": "exit_test.py",
-   "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
-  },
-  {
-   "path": "finance_probe.py",
-   "category": "network",
-   "what": "Finance-domain trial for UIBC / passport wording.",
-   "why_out_of_scope": "reaches a host; never in CI's --check path, and needs a network a fork may not have"
-  },
-  {
-   "path": "gap-cards/gap_cards.py",
-   "category": "generator",
-   "what": "Gap cards: one card per UC30 field the bench cannot decide, written so someone else can close it.",
-   "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
-  },
-  {
-   "path": "human_sign.py",
-   "category": "signing",
-   "what": "Human signature layer: the one thing an agent must never do for you.",
-   "why_out_of_scope": "produces or checks a signature; bound to the key that is single point s7"
-  },
-  {
-   "path": "import_plan.py",
-   "category": "generator",
-   "what": "Import someone else's plan or preset, without adopting it.",
-   "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
-  },
-  {
-   "path": "interop/aivs_probe.py",
-   "category": "probe",
-   "what": "aivs_probe.py",
-   "why_out_of_scope": "compares AIVS's audit-row and micro-proof field lists with one of our ledger rows and our receipt, and refuses to convert; it judges neither format"
-  },
-  {
-   "path": "interop/arg_subsumption.py",
-   "category": "interop",
-   "what": "Decides argument subsumption between two AAT payloads on their own field shapes.",
-   "why_out_of_scope": "it answers a question about their draft, not about what this platform guarantees to a user; no requirement row would be honest about it"
-  },
-  {
-   "path": "interop/conformance.py",
-   "category": "gate",
-   "what": "Render the interoperability table, and refuse to render it dishonestly.",
-   "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
-  },
-  {
-   "path": "interop/file_worksheet.py",
-   "category": "generator",
-   "what": "Accept a filled worksheet and file it. No judgement, no score, no badge.",
-   "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
-  },
-  {
-   "path": "interop/filed.py",
-   "category": "gate",
-   "what": "filed.py",
-   "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
-  },
-  {
-   "path": "interop/make_example.py",
-   "category": "generator",
-   "what": "Write an example filled worksheet, and say in the file that it is an example.",
-   "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
-  },
-  {
-   "path": "interop/make_worksheet.py",
-   "category": "generator",
-   "what": "Build the fillable worksheet from the mapping table, so the two cannot drift.",
-   "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
-  },
-  {
-   "path": "interop/orgs_check.py",
-   "category": "gate",
-   "what": "orgs_check.py",
-   "why_out_of_scope": "checks that each standards row carries a declared link, a real command, and a statement of what we cannot do; it judges no row"
-  },
-  {
-   "path": "interop/parse_probe.py",
-   "category": "probe",
-   "what": "parse_probe.py",
-   "why_out_of_scope": "feeds two published AAT payloads through our own reader and reports which level (tool set, argument constraints) is decidable; it grades nobody's specification"
-  },
-  {
-   "path": "interop/wimse_diff.py",
-   "category": "diff",
-   "what": "wimse_diff.py",
-   "why_out_of_scope": "checks that the seven findings appear once each against WIMSE's rules and that no row claims priority; it grades neither the draft nor our checker"
-  },
-  {
-   "path": "lessons/lessons.py",
-   "category": "gate",
-   "what": "lessons.py",
-   "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
-  },
-  {
-   "path": "lessons/transfer_scan.py",
-   "category": "gate",
-   "what": "transfer_scan.py",
-   "why_out_of_scope": "runs in CI as part of the lessons gate; not itself a requirement row yet"
-  },
-  {
-   "path": "locks.py",
-   "category": "signing",
-   "what": "Two lock files, because two things can be poisoned quietly.",
-   "why_out_of_scope": "produces or checks a signature; bound to the key that is single point s7"
-  },
-  {
-   "path": "merge_records.py",
-   "category": "generator",
-   "what": "Merge the medical demo records and the seat run records into one ledger.",
-   "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
-  },
-  {
-   "path": "outreach/letter_check.py",
-   "category": "gate",
-   "what": "letter_check.py",
-   "why_out_of_scope": "runs as part of the review ask; not itself a requirement row yet"
-  },
-  {
-   "path": "outreach_check.py",
-   "category": "gate",
-   "what": "A gate on outreach drafts: an input document may not pretend to be more than a draft.",
-   "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
-  },
-  {
-   "path": "outward_probe.py",
-   "category": "network",
-   "what": "Fetch every URL the repository declares outward, once, and leave a dated receipt.",
-   "why_out_of_scope": "reaches a host; never in CI's --check path, and needs a network a fork may not have"
-  },
-  {
-   "path": "panorama.py",
-   "category": "generator",
-   "what": "Keep the numbers in PANORAMA.md true, and keep the front page to one page.",
-   "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
-  },
-  {
-   "path": "pins_fetch.py",
-   "category": "network",
-   "what": "The five pinned theory texts: where they live, and how a stranger gets them back.",
-   "why_out_of_scope": "reaches a host; never in CI's --check path, and needs a network a fork may not have"
-  },
-  {
-   "path": "probe.py",
-   "category": "network",
-   "what": "probe.py -- the bench answers one line, by itself, without an LLM.",
-   "why_out_of_scope": "reaches a host; never in CI's --check path, and needs a network a fork may not have"
-  },
-  {
-   "path": "publish_parity.py",
-   "category": "gate",
-   "what": "Compares this working tree to the published tree, one fingerprint per file, with CRLF normalised.",
-   "why_out_of_scope": "it guards the act of publishing, not the behaviour of the platform; and it can only run against an inventory frozen from the published tree, so it has nothing to verify about itself"
-  },
-  {
-   "path": "receive/ingest.py",
-   "category": "gate",
-   "what": "ingest.py",
-   "why_out_of_scope": "refuses a receipt the validator would already refuse, or refuses one that claims independence from a maintainer account"
-  },
-  {
-   "path": "requirements/requirements.py",
-   "category": "ledger",
-   "what": "Requirement integrity: a review is valid for the bytes that were reviewed, and no others.",
-   "why_out_of_scope": "this coverage ledger; it cannot be a requirement about itself"
-  },
-  {
-   "path": "roles/role_map.py",
-   "category": "gate",
-   "what": "Check the role map and render it, so permissions are a file rather than a habit.",
-   "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
-  },
-  {
-   "path": "schema_check.py",
-   "category": "gate",
-   "what": "One checker for every format we claim to keep.",
-   "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
-  },
-  {
-   "path": "seat_voice.py",
-   "category": "voice",
-   "what": "Seat voice: nine-voice ambassadors auto-review their own domain and speak facts only.",
-   "why_out_of_scope": "models a persona or a voice; not evidence of anything"
-  },
-  {
-   "path": "security_check.py",
-   "category": "gate",
-   "what": "What happens if someone rewrites or deletes our data.",
-   "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
-  },
-  {
-   "path": "seed_run_records.py",
-   "category": "generator",
-   "what": "Append two honest operator run records: one for the skeleton, one for the run column.",
-   "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
-  },
-  {
-   "path": "tools/parses.py",
-   "category": "gate",
-   "what": "Every file must be readable as the kind its extension claims: .py compiles or declares itself a tombstone, .json loads, .jsonl line by line, text files decode and are not one base64 line.",
-   "why_out_of_scope": "it gates the tree rather than asserting something about the system; the claim it supports -- that nothing here is byte-exact and still unreadable -- belongs to the acceptance station, not to a requirement row"
-  },
-  {
-   "path": "twin_check.py",
-   "category": "gate",
-   "what": "Every card must survive a lookalike.",
-   "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
-  },
-  {
-   "path": "uc30/check_uc30.py",
-   "category": "gate",
-   "what": "UC30 checker: decide field by field, then aggregate to PASS / FAIL / NOT EVALUABLE, with a reason code.",
-   "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
-  },
-  {
-   "path": "uc30/lifecycle/judge.py",
-   "category": "judge",
-   "what": "Judge one record at one named stage, and one supplier record at one tier, with three verdicts.",
-   "why_out_of_scope": "a rule set for a fixture family; nothing states what it guarantees to a device maker, so it is not a requirement row"
-  },
-  {
-   "path": "uc30/lifecycle/run_lifecycle.py",
-   "category": "runner",
-   "what": "One command over the lifecycle fixtures, one receipt line, and the two pages rendered from the same data.",
-   "why_out_of_scope": "runs a rule set and writes pages; the guarantees live in the rule set, not in this runner"
-  },
-  {
-   "path": "uc30/run.py",
-   "category": "runner",
-   "what": "one command that runs the seven governed checks and prints one receipt line",
-   "why_out_of_scope": "it holds no rule of its own: it calls the checks, reads the exit codes, and reports them. Binding it to a requirement would count the checks it calls twice, and a runner that invented its own rules would be a checker, not a runner"
-  },
-  {
-   "path": "uc30/tools/add_boundary.py",
-   "category": "instrument",
-   "what": "Adds boundary fixtures (first version).",
-   "why_out_of_scope": "one-off fixture authoring script; it edits test data, it promises nothing"
-  },
-  {
-   "path": "uc30/tools/add_boundary2.py",
-   "category": "instrument",
-   "what": "Adds boundary fixtures (second version).",
-   "why_out_of_scope": "one-off fixture authoring script; it edits test data, it promises nothing"
-  },
-  {
-   "path": "uc30/tools/code_coverage.py",
-   "category": "instrument",
-   "what": "Reason-code reachability: which declared codes can actually be produced by a fixture.",
-   "why_out_of_scope": "an instrument for the uc30 checker; a dead code is a defect in the checker, not a promise to a reader"
-  },
-  {
-   "path": "uc30/tools/consistency_selfcheck.py",
-   "category": "instrument",
-   "what": "RFC 9162 consistency proofs replayed over 780 (m, n) pairs and six negative controls.",
-   "why_out_of_scope": "an instrument for the uc30 checker; the tree head it exercises belongs to a record, not to this repository"
-  },
-  {
-   "path": "uc30/tools/contract_battery.py",
-   "category": "instrument",
-   "what": "Contract battery: 28 adversarial records that must be refused, 4 legal ones that must be kept, 2 left open on purpose.",
-   "why_out_of_scope": "an instrument for the uc30 checker; it measures what the checker refuses, it does not itself promise a deliverable"
-  },
-  {
-   "path": "uc30/tools/fix_expect.py",
-   "category": "instrument",
-   "what": "Retired: rewrote EXPECTED expectations. Kept as a tombstone, not run by CI.",
-   "why_out_of_scope": "retired process script, preserved instead of rewritten after publication; it is not part of any gate"
-  },
-  {
-   "path": "uc30/tools/metamorphic.py",
-   "category": "instrument",
-   "what": "Six metamorphic relations over the fixtures: key order, unknown fields, id renaming, time shifts, offsets, reordering.",
-   "why_out_of_scope": "an instrument for the uc30 checker; it asserts invariance, it does not guarantee an outcome"
-  },
-  {
-   "path": "uc30/tools/mutation_score.py",
-   "category": "instrument",
-   "what": "Mutation score over the decision code, with a floor the build enforces.",
-   "why_out_of_scope": "an instrument for the uc30 checker; it grades the grader, it is not a deliverable in its own right"
-  },
-  {
-   "path": "uc30/tools/outward_packet.py",
-   "category": "instrument",
-   "what": "Outward review packet builder: files, per-file sha256, and a Merkle root over path:digest.",
-   "why_out_of_scope": "a packaging instrument; the root covers the bytes of the zip it produces, and the packet is the unit"
-  },
-  {
-   "path": "uc30/tools/packet_provenance.py",
-   "category": "tool",
-   "what": "Write an in-toto statement in SLSA field names for one packet, and check it against that packet.",
-   "why_out_of_scope": "records who built an artifact, not verdicts about a record; the statement it writes is unsigned, so it certifies nothing on its own"
-  },
-  {
-   "path": "uc30/tools/patch_cb.py",
-   "category": "instrument",
-   "what": "Retired: patched contract battery rows. Kept as a tombstone, not run by CI.",
-   "why_out_of_scope": "retired process script, preserved instead of rewritten after publication; it is not part of any gate"
-  },
-  {
-   "path": "uc30/tools/prep_fixtures.py",
-   "category": "instrument",
-   "what": "Fixture preparation helper used while the fixture set was rebuilt.",
-   "why_out_of_scope": "one-off preparation script; kept so the rebuild can be repeated, it gates nothing"
-  },
-  {
-   "path": "uc30/tools/receipt_selfcheck.py",
-   "category": "instrument",
-   "what": "Receipt self-check: the unsigned receipt carries its own warning and the signed path is exercised.",
-   "why_out_of_scope": "an instrument for the uc30 checker; the receipt is a record of a run, not a commitment of the repository"
-  },
-  {
-   "path": "uc30/tools/sth_sign.py",
-   "category": "instrument",
-   "what": "Signed tree head helper and its self-check (RFC 6962 binary structure, key id, signature).",
-   "why_out_of_scope": "a signing helper used by the checker's own tests; it holds no key of its own and makes no promise"
-  },
-  {
-   "path": "uc30/tools/verify_packet.py",
-   "category": "instrument",
-   "what": "Outward packet verifier: recomputes the root and runs six checks, printing a canonical receipt.",
-   "why_out_of_scope": "a verification instrument for the packet; it promises nothing about the checker's judgements"
-  },
-  {
-   "path": "voice.py",
-   "category": "voice",
-   "what": "Ambassador voice: draft a statement for a seat, from records, in that seat's own domain.",
-   "why_out_of_scope": "models a persona or a voice; not evidence of anything"
-  },
-  {
-   "path": "zh_cover.py",
-   "category": "gate",
-   "what": "Which pages have a Chinese counterpart, and which do not.",
-   "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
-  },
-  {
-   "path": "fitness_check.py",
-   "category": "catalog",
-   "what": "A scoped verdict over completeness, timeliness and consistency evidence, with four cases: complete, stale, inconsistent, and one evidence kind absent.",
-   "why_out_of_scope": "added by another contributor today and not yet bounded to a requirement row; this entry says that it is ungoverned, not that it is checked"
-  }
- ],
- "panorama_style_count": 64,
- "count_disclosure": "PANORAMA.md 报的是 panorama_style_count；本账多算 uc30/ 下的脚本，因为 panorama.py 按名字跳过 uc30。两个数不同是已知口径差，检查器要求差值正好等于被跳过的那几个。"
+  "note": "Every script in the tree is either governed by a requirement row or declared out of scope here with a category and a sentence saying why. The ratio is the honest number: 19 of 83 scripts have a requirement behind them. Declaring the rest out of scope is not coverage; it is the absence of coverage made visible.",
+  "checked_on": "2026-12-06",
+  "scripts_counted": 91,
+  "governed_by_a_requirement": 28,
+  "out_of_scope": [
+    {
+      "path": "ambassador_review.py",
+      "category": "voice",
+      "what": "Ambassador auto-review: each ambassador gets a queue for their own domain.",
+      "why_out_of_scope": "models a persona or a voice; not evidence of anything"
+    },
+    {
+      "path": "ats/build_pdf.py",
+      "category": "generator",
+      "what": "Build the two-page attachment as PDF, with no dependency and no font embedded.",
+      "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
+    },
+    {
+      "path": "core_voice.py",
+      "category": "voice",
+      "what": "Core / operations seat: the seat that must speak when the skeleton changes or the bench runs.",
+      "why_out_of_scope": "models a persona or a voice; not evidence of anything"
+    },
+    {
+      "path": "docs/number_check.py",
+      "category": "gate",
+      "what": "number_check.py",
+      "why_out_of_scope": "guards a retyped number; not itself a requirement row yet"
+    },
+    {
+      "path": "dossier/approval_dossier.py",
+      "category": "gate",
+      "what": "Approval dossier: pull every historical record about one subject into one file.",
+      "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
+    },
+    {
+      "path": "drift/drift.py",
+      "category": "gate",
+      "what": "drift.py",
+      "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
+    },
+    {
+      "path": "exit/exit_test.py",
+      "category": "gate",
+      "what": "exit_test.py",
+      "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
+    },
+    {
+      "path": "finance_probe.py",
+      "category": "network",
+      "what": "Finance-domain trial for UIBC / passport wording.",
+      "why_out_of_scope": "reaches a host; never in CI's --check path, and needs a network a fork may not have"
+    },
+    {
+      "path": "gap-cards/gap_cards.py",
+      "category": "generator",
+      "what": "Gap cards: one card per UC30 field the bench cannot decide, written so someone else can close it.",
+      "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
+    },
+    {
+      "path": "human_sign.py",
+      "category": "signing",
+      "what": "Human signature layer: the one thing an agent must never do for you.",
+      "why_out_of_scope": "produces or checks a signature; bound to the key that is single point s7"
+    },
+    {
+      "path": "import_plan.py",
+      "category": "generator",
+      "what": "Import someone else's plan or preset, without adopting it.",
+      "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
+    },
+    {
+      "path": "interop/aivs_probe.py",
+      "category": "probe",
+      "what": "aivs_probe.py",
+      "why_out_of_scope": "compares AIVS's audit-row and micro-proof field lists with one of our ledger rows and our receipt, and refuses to convert; it judges neither format"
+    },
+    {
+      "path": "interop/arg_subsumption.py",
+      "category": "interop",
+      "what": "Decides argument subsumption between two AAT payloads on their own field shapes.",
+      "why_out_of_scope": "it answers a question about their draft, not about what this platform guarantees to a user; no requirement row would be honest about it"
+    },
+    {
+      "path": "interop/conformance.py",
+      "category": "gate",
+      "what": "Render the interoperability table, and refuse to render it dishonestly.",
+      "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
+    },
+    {
+      "path": "interop/file_worksheet.py",
+      "category": "generator",
+      "what": "Accept a filled worksheet and file it. No judgement, no score, no badge.",
+      "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
+    },
+    {
+      "path": "interop/filed.py",
+      "category": "gate",
+      "what": "filed.py",
+      "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
+    },
+    {
+      "path": "interop/make_example.py",
+      "category": "generator",
+      "what": "Write an example filled worksheet, and say in the file that it is an example.",
+      "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
+    },
+    {
+      "path": "interop/make_worksheet.py",
+      "category": "generator",
+      "what": "Build the fillable worksheet from the mapping table, so the two cannot drift.",
+      "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
+    },
+    {
+      "path": "interop/orgs_check.py",
+      "category": "gate",
+      "what": "orgs_check.py",
+      "why_out_of_scope": "checks that each standards row carries a declared link, a real command, and a statement of what we cannot do; it judges no row"
+    },
+    {
+      "path": "interop/parse_probe.py",
+      "category": "probe",
+      "what": "parse_probe.py",
+      "why_out_of_scope": "feeds two published AAT payloads through our own reader and reports which level (tool set, argument constraints) is decidable; it grades nobody's specification"
+    },
+    {
+      "path": "interop/wimse_diff.py",
+      "category": "diff",
+      "what": "wimse_diff.py",
+      "why_out_of_scope": "checks that the seven findings appear once each against WIMSE's rules and that no row claims priority; it grades neither the draft nor our checker"
+    },
+    {
+      "path": "lessons/lessons.py",
+      "category": "gate",
+      "what": "lessons.py",
+      "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
+    },
+    {
+      "path": "lessons/transfer_scan.py",
+      "category": "gate",
+      "what": "transfer_scan.py",
+      "why_out_of_scope": "runs in CI as part of the lessons gate; not itself a requirement row yet"
+    },
+    {
+      "path": "locks.py",
+      "category": "signing",
+      "what": "Two lock files, because two things can be poisoned quietly.",
+      "why_out_of_scope": "produces or checks a signature; bound to the key that is single point s7"
+    },
+    {
+      "path": "merge_records.py",
+      "category": "generator",
+      "what": "Merge the medical demo records and the seat run records into one ledger.",
+      "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
+    },
+    {
+      "path": "outreach/letter_check.py",
+      "category": "gate",
+      "what": "letter_check.py",
+      "why_out_of_scope": "runs as part of the review ask; not itself a requirement row yet"
+    },
+    {
+      "path": "outreach_check.py",
+      "category": "gate",
+      "what": "A gate on outreach drafts: an input document may not pretend to be more than a draft.",
+      "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
+    },
+    {
+      "path": "outward_probe.py",
+      "category": "network",
+      "what": "Fetch every URL the repository declares outward, once, and leave a dated receipt.",
+      "why_out_of_scope": "reaches a host; never in CI's --check path, and needs a network a fork may not have"
+    },
+    {
+      "path": "panorama.py",
+      "category": "generator",
+      "what": "Keep the numbers in PANORAMA.md true, and keep the front page to one page.",
+      "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
+    },
+    {
+      "path": "pins_fetch.py",
+      "category": "network",
+      "what": "The five pinned theory texts: where they live, and how a stranger gets them back.",
+      "why_out_of_scope": "reaches a host; never in CI's --check path, and needs a network a fork may not have"
+    },
+    {
+      "path": "probe.py",
+      "category": "network",
+      "what": "probe.py -- the bench answers one line, by itself, without an LLM.",
+      "why_out_of_scope": "reaches a host; never in CI's --check path, and needs a network a fork may not have"
+    },
+    {
+      "path": "publish_parity.py",
+      "category": "gate",
+      "what": "Compares this working tree to the published tree, one fingerprint per file, with CRLF normalised.",
+      "why_out_of_scope": "it guards the act of publishing, not the behaviour of the platform; and it can only run against an inventory frozen from the published tree, so it has nothing to verify about itself"
+    },
+    {
+      "path": "receive/ingest.py",
+      "category": "gate",
+      "what": "ingest.py",
+      "why_out_of_scope": "refuses a receipt the validator would already refuse, or refuses one that claims independence from a maintainer account"
+    },
+    {
+      "path": "requirements/requirements.py",
+      "category": "ledger",
+      "what": "Requirement integrity: a review is valid for the bytes that were reviewed, and no others.",
+      "why_out_of_scope": "this coverage ledger; it cannot be a requirement about itself"
+    },
+    {
+      "path": "roles/role_map.py",
+      "category": "gate",
+      "what": "Check the role map and render it, so permissions are a file rather than a habit.",
+      "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
+    },
+    {
+      "path": "schema_check.py",
+      "category": "gate",
+      "what": "One checker for every format we claim to keep.",
+      "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
+    },
+    {
+      "path": "seat_voice.py",
+      "category": "voice",
+      "what": "Seat voice: nine-voice ambassadors auto-review their own domain and speak facts only.",
+      "why_out_of_scope": "models a persona or a voice; not evidence of anything"
+    },
+    {
+      "path": "security_check.py",
+      "category": "gate",
+      "what": "What happens if someone rewrites or deletes our data.",
+      "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
+    },
+    {
+      "path": "seed_run_records.py",
+      "category": "generator",
+      "what": "Append two honest operator run records: one for the skeleton, one for the run column.",
+      "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
+    },
+    {
+      "path": "tools/parses.py",
+      "category": "gate",
+      "what": "Every file must be readable as the kind its extension claims: .py compiles or declares itself a tombstone, .json loads, .jsonl line by line, text files decode and are not one base64 line.",
+      "why_out_of_scope": "it gates the tree rather than asserting something about the system; the claim it supports -- that nothing here is byte-exact and still unreadable -- belongs to the acceptance station, not to a requirement row"
+    },
+    {
+      "path": "twin_check.py",
+      "category": "gate",
+      "what": "Every card must survive a lookalike.",
+      "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
+    },
+    {
+      "path": "uc30/check_uc30.py",
+      "category": "gate",
+      "what": "UC30 checker: decide field by field, then aggregate to PASS / FAIL / NOT EVALUABLE, with a reason code.",
+      "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
+    },
+    {
+      "path": "uc30/lifecycle/judge.py",
+      "category": "judge",
+      "what": "Judge one record at one named stage, and one supplier record at one tier, with three verdicts.",
+      "why_out_of_scope": "a rule set for a fixture family; nothing states what it guarantees to a device maker, so it is not a requirement row"
+    },
+    {
+      "path": "uc30/lifecycle/run_lifecycle.py",
+      "category": "runner",
+      "what": "One command over the lifecycle fixtures, one receipt line, and the two pages rendered from the same data.",
+      "why_out_of_scope": "runs a rule set and writes pages; the guarantees live in the rule set, not in this runner"
+    },
+    {
+      "path": "uc30/run.py",
+      "category": "runner",
+      "what": "one command that runs the seven governed checks and prints one receipt line",
+      "why_out_of_scope": "it holds no rule of its own: it calls the checks, reads the exit codes, and reports them. Binding it to a requirement would count the checks it calls twice, and a runner that invented its own rules would be a checker, not a runner"
+    },
+    {
+      "path": "uc30/tools/add_boundary.py",
+      "category": "instrument",
+      "what": "Adds boundary fixtures (first version).",
+      "why_out_of_scope": "one-off fixture authoring script; it edits test data, it promises nothing"
+    },
+    {
+      "path": "uc30/tools/add_boundary2.py",
+      "category": "instrument",
+      "what": "Adds boundary fixtures (second version).",
+      "why_out_of_scope": "one-off fixture authoring script; it edits test data, it promises nothing"
+    },
+    {
+      "path": "uc30/tools/code_coverage.py",
+      "category": "instrument",
+      "what": "Reason-code reachability: which declared codes can actually be produced by a fixture.",
+      "why_out_of_scope": "an instrument for the uc30 checker; a dead code is a defect in the checker, not a promise to a reader"
+    },
+    {
+      "path": "uc30/tools/consistency_selfcheck.py",
+      "category": "instrument",
+      "what": "RFC 9162 consistency proofs replayed over 780 (m, n) pairs and six negative controls.",
+      "why_out_of_scope": "an instrument for the uc30 checker; the tree head it exercises belongs to a record, not to this repository"
+    },
+    {
+      "path": "uc30/tools/contract_battery.py",
+      "category": "instrument",
+      "what": "Contract battery: 28 adversarial records that must be refused, 4 legal ones that must be kept, 2 left open on purpose.",
+      "why_out_of_scope": "an instrument for the uc30 checker; it measures what the checker refuses, it does not itself promise a deliverable"
+    },
+    {
+      "path": "uc30/tools/fix_expect.py",
+      "category": "instrument",
+      "what": "Retired: rewrote EXPECTED expectations. Kept as a tombstone, not run by CI.",
+      "why_out_of_scope": "retired process script, preserved instead of rewritten after publication; it is not part of any gate"
+    },
+    {
+      "path": "uc30/tools/metamorphic.py",
+      "category": "instrument",
+      "what": "Six metamorphic relations over the fixtures: key order, unknown fields, id renaming, time shifts, offsets, reordering.",
+      "why_out_of_scope": "an instrument for the uc30 checker; it asserts invariance, it does not guarantee an outcome"
+    },
+    {
+      "path": "uc30/tools/mutation_score.py",
+      "category": "instrument",
+      "what": "Mutation score over the decision code, with a floor the build enforces.",
+      "why_out_of_scope": "an instrument for the uc30 checker; it grades the grader, it is not a deliverable in its own right"
+    },
+    {
+      "path": "uc30/tools/outward_packet.py",
+      "category": "instrument",
+      "what": "Outward review packet builder: files, per-file sha256, and a Merkle root over path:digest.",
+      "why_out_of_scope": "a packaging instrument; the root covers the bytes of the zip it produces, and the packet is the unit"
+    },
+    {
+      "path": "uc30/tools/packet_provenance.py",
+      "category": "tool",
+      "what": "Write an in-toto statement in SLSA field names for one packet, and check it against that packet.",
+      "why_out_of_scope": "records who built an artifact, not verdicts about a record; the statement it writes is unsigned, so it certifies nothing on its own"
+    },
+    {
+      "path": "uc30/tools/patch_cb.py",
+      "category": "instrument",
+      "what": "Retired: patched contract battery rows. Kept as a tombstone, not run by CI.",
+      "why_out_of_scope": "retired process script, preserved instead of rewritten after publication; it is not part of any gate"
+    },
+    {
+      "path": "uc30/tools/prep_fixtures.py",
+      "category": "instrument",
+      "what": "Fixture preparation helper used while the fixture set was rebuilt.",
+      "why_out_of_scope": "one-off preparation script; kept so the rebuild can be repeated, it gates nothing"
+    },
+    {
+      "path": "uc30/tools/receipt_selfcheck.py",
+      "category": "instrument",
+      "what": "Receipt self-check: the unsigned receipt carries its own warning and the signed path is exercised.",
+      "why_out_of_scope": "an instrument for the uc30 checker; the receipt is a record of a run, not a commitment of the repository"
+    },
+    {
+      "path": "uc30/tools/sth_sign.py",
+      "category": "instrument",
+      "what": "Signed tree head helper and its self-check (RFC 6962 binary structure, key id, signature).",
+      "why_out_of_scope": "a signing helper used by the checker's own tests; it holds no key of its own and makes no promise"
+    },
+    {
+      "path": "uc30/tools/verify_packet.py",
+      "category": "instrument",
+      "what": "Outward packet verifier: recomputes the root and runs six checks, printing a canonical receipt.",
+      "why_out_of_scope": "a verification instrument for the packet; it promises nothing about the checker's judgements"
+    },
+    {
+      "path": "voice.py",
+      "category": "voice",
+      "what": "Ambassador voice: draft a statement for a seat, from records, in that seat's own domain.",
+      "why_out_of_scope": "models a persona or a voice; not evidence of anything"
+    },
+    {
+      "path": "zh_cover.py",
+      "category": "gate",
+      "what": "Which pages have a Chinese counterpart, and which do not.",
+      "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
+    },
+    {
+      "path": "fitness_check.py",
+      "category": "catalog",
+      "what": "A scoped verdict over completeness, timeliness and consistency evidence, with four cases: complete, stale, inconsistent, and one evidence kind absent.",
+      "why_out_of_scope": "added by another contributor today and not yet bounded to a requirement row; this entry says that it is ungoverned, not that it is checked"
+    }
+  ],
+  "panorama_style_count": 65,
+  "count_disclosure": "PANORAMA.md 报的是 panorama_style_count；本账多算 uc30/ 下的脚本，因为 panorama.py 按名字跳过 uc30。两个数不同是已知口径差，检查器要求差值正好等于被跳过的那几个。"
 }

@@ -1,4 +1,4 @@
-# Acceptance run 2026-12-06T11:52:28+0800
+# Acceptance run 2026-12-06T12:13:50+0800
 
 | # | station | result | detail |
 |---|---|---|---|
@@ -31,9 +31,11 @@
 | 27 | delegation chains | PASS | 7 chains, seven invariants, plus 3 chains written in AIP field names, all declared findings match; the two-page pdf is exactly what the script builds |
 | 28 | page links | PASS | "broken": 0, |
 | 29 | every python file parses | PASS | parses: tree clean, 17 self-checks (base64 in .py/.json/.md, truncation, non-UTF-8, jsonl per line, undeclared prose, tombstones) |
-| 30 | audit describes the run | PASS | 6 audit files, commit d795c20, 30 stations; 0 problems, prefix matches/29 |
+| 30 | report keeps the results apart | PASS | 1 report(s) in reports/; 0 problems; self-test 6/6 (GAP under PASS, PASS without hashes, E4 under maintainer, empty limitations, NOT_RUN under GRANTED) |
+| 31 | audit describes the run | PASS | 6 audit files, commit 8882e20, 32 stations; 0 problems, 30/31 stations agree |
+| 32 | pinned theory texts | **SKIP** | SKIP: _remote/ is not in this checkout (it is gitignored). Run `python pins_fetch.py --fetch` first: remote-pins.json records a public URL and a sha256 for each text, so this station is runnable anywhere with network. |
 
-30 of 30 stations passed.
+31 of 32 stations passed, 1 skipped (local-only inputs), 0 failed.
 
 ## What this does not prove
 

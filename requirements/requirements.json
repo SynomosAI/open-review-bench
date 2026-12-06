@@ -738,7 +738,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "8d260333153eab2517039fcc4a2f262f1cdf7e74982f3229519e66e1d1806ab3",
+      "sha256": "d0b116925c1dc5ffa46ae1548386957ab3972b98e43823cfb41c34869c694c5b",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-06",
@@ -780,6 +780,14 @@
         {
           "on": "2026-12-06",
           "why": "two stations added: garbage is refused, and the audit describes the run"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the report station (R29) was added to the battery ahead of the audit station; the audit's prefix comparison now spans 31 stations, and nothing else in the run changed"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the audit station's comparison now requires every station this run reached to exist in the audit with the same verdict, and lets the audit hold more (the pinned-texts station is unreachable in a CI checkout); the strict name-list equality was wrong for the longer run"
         }
       ]
     },
@@ -917,6 +925,25 @@
         {
           "on": "2026-12-06",
           "why": "the plan's first stage asks for audit/environment.json, test-results.json, test-results.md, reproducibility-report.md, dependency-report.md and security-findings.md; the battery already produced the numbers, and nothing turned them into the files the plan names"
+        }
+      ]
+    },
+    {
+      "id": "R29",
+      "requirement": "the supplementary plan (v1.1, task 2) names seven results and forbids one upgrade: GAP, UNKNOWN and NOT_RUN must never become PASS; a report written from a run must recompute its summary from the cases, refuse a PASS case with no input or output hash, refuse E4 under the maintainer, and refuse an empty limitations list",
+      "task": "a written report keeps the four results apart",
+      "outcome": "O2",
+      "deliverable": "reports/report.py",
+      "sha256": "0a26ffbdb25fff8a2592589aa795c1d126be00876ca9d5b59f67ad2faa7c9879",
+      "command": "python reports/report.py --check",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-06",
+      "review_scope": "reports/ORB-REPORT-0001.json is generated from acceptance_report.json (one case per station); --check recomputes the summary and refuses five drift shapes plus a sixth in the self-test; the generator writes E2 only and has no flag for E3 or E4, because this bench's outside record count is 0",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "the plan lists the fourteen fields and the prohibition, and nothing in the repo wrote such a report; the only summary that existed was the prose in STATUS.md and acceptance_report.md, both written by a person"
         }
       ]
     }

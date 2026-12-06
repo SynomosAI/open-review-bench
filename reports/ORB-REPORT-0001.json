@@ -1,0 +1,253 @@
+{
+ "report_id": "ORB-REPORT-0001",
+ "project_id": "SynomosAI/open-review-bench",
+ "commit_sha": "8882e20d62d92ee5e05b6529cc8b1152c5c51e5b",
+ "test_suite": "acceptance",
+ "test_engine_version": "acceptance.py as committed at 8882e20",
+ "rule_version": "uc30-record/1.1",
+ "execution_environment": {
+  "python": "3.13.18",
+  "platform": "win32"
+ },
+ "evidence_level": "E2",
+ "authorization_status": "NOT_GRANTED",
+ "timestamp": "2026-12-06T12:13:50+0800",
+ "limitations": [
+  "a maintainer ran this; E3 needs an outside party to repeat it and E4 needs an outside review, and the count of outside records on this bench is 0",
+  "a case result says the station held, not that the check is the right check"
+ ],
+ "reviewer": {
+  "kind": "maintainer",
+  "independent": false,
+  "name": "Steven Zhao"
+ },
+ "summary": "GAP",
+ "cases": [
+  {
+   "test_case_id": "environment",
+   "result": "PASS",
+   "test_input_hash": "sha256:8b27685fd05ea9a2b6b676469ee954671ce8fb5a2cefea97688db2c9d2efb4f6",
+   "test_output_hash": "sha256:089f743f15a633451915191bef61d6190c91333b7b86d18c575ebed7feeeb00d",
+   "limitations": []
+  },
+  {
+   "test_case_id": "probe self-test",
+   "result": "PASS",
+   "test_input_hash": "sha256:667b110a166ed3684434b7b8235f6885da9a783a8b9ea04a8d734567f47a34c7",
+   "test_output_hash": "sha256:aec2e539e6d0d8d64168548684a3a81011af99209a5dd551b9d68a7a1325f2a1",
+   "limitations": []
+  },
+  {
+   "test_case_id": "probe four shapes",
+   "result": "PASS",
+   "test_input_hash": "sha256:bd51000454c79346b5c2309dba45369abaabc0213b8f7e167bb76034d9235663",
+   "test_output_hash": "sha256:2e4a3515d52d4f48ff7be35fc464c4413d55f40be268d37ebfd026e21f96d52d",
+   "limitations": []
+  },
+  {
+   "test_case_id": "seats self-test",
+   "result": "PASS",
+   "test_input_hash": "sha256:e78c6c64db42a9e9e29f3ffbb6ebf766605848ac13b590f38feb5a9c38a90bde",
+   "test_output_hash": "sha256:f2f337b0593935ca8b6a7be568ea6182c8e3d5f03547ed8f71c4b5b36cf3ba64",
+   "limitations": []
+  },
+  {
+   "test_case_id": "seats table build",
+   "result": "PASS",
+   "test_input_hash": "sha256:144965fee21b9d113b3633845a5ead0862747fe8a2d21186843dd1461e669bc4",
+   "test_output_hash": "sha256:90ac4c7ea3596fa7ccd5f33f29d49eba99410356ffaaabde672977551c299297",
+   "limitations": []
+  },
+  {
+   "test_case_id": "gap cards",
+   "result": "PASS",
+   "test_input_hash": "sha256:6a47df2479747f69ed047b60a46eeb7e9a73e8640ef792460ec531f2e7a19c3b",
+   "test_output_hash": "sha256:51e4a91e45d20e9fae11d7979aad627dbb1e5325c467c89562bfaee09f6780be",
+   "limitations": []
+  },
+  {
+   "test_case_id": "dossier rebuild + tamper refusal",
+   "result": "PASS",
+   "test_input_hash": "sha256:280bebcab2f1772b0c362afc875debd6f451b08d30e94dc1dd40111870201658",
+   "test_output_hash": "sha256:24e2bd555cf73539b4ed2254467e9166b7b6b990f6ecea1fc1727dff86aa11c8",
+   "limitations": []
+  },
+  {
+   "test_case_id": "signing self-test",
+   "result": "PASS",
+   "test_input_hash": "sha256:2228bfa8dfb036f4d22177027a8f4d1e6e9f79cadfb44eb894486e8f45208e4c",
+   "test_output_hash": "sha256:881d0af76fce674c726446214ee393eba735315039bb6772c17b7be0f71268ba",
+   "limitations": []
+  },
+  {
+   "test_case_id": "records chain",
+   "result": "PASS",
+   "test_input_hash": "sha256:69689dd368112d06047d0b5c30ef12767720bb553a59987e5bcc6ebe9821a3dc",
+   "test_output_hash": "sha256:ff9b7a9fb259c9b85d632d349d7dee260d46b29ed30985a9e4f50f547d1de839",
+   "limitations": []
+  },
+  {
+   "test_case_id": "uc30 fixtures",
+   "result": "PASS",
+   "test_input_hash": "sha256:1d20567906820e69a663502cc09e18964b99ab6952a50797dcda9301f806b7f2",
+   "test_output_hash": "sha256:8443e3a7bbeae6dc230203a8987a764a7cbd5d27d5bb534fa7250a677fa9893d",
+   "limitations": []
+  },
+  {
+   "test_case_id": "expectation basis",
+   "result": "PASS",
+   "test_input_hash": "sha256:81913e19eea692fe40e50877a106f477478208ae32d7f46df4dc70679b5bef3d",
+   "test_output_hash": "sha256:8f69dad95bf85c045c323f180307b753ea80d4fc9b981c1e721ef99578af4f3d",
+   "limitations": []
+  },
+  {
+   "test_case_id": "reason reach",
+   "result": "PASS",
+   "test_input_hash": "sha256:a93a27587cb8ec912eee0fb3f11dc19212d33e8f8c7dc067ae6673c368199cda",
+   "test_output_hash": "sha256:8aa254420911409859556dfe8d54240dcef360857ea26ab111ba2172c846303f",
+   "limitations": []
+  },
+  {
+   "test_case_id": "what would make it a pass",
+   "result": "PASS",
+   "test_input_hash": "sha256:9d2d7baa168466878a49effc52052924b794ae3a350fa4a0371afb5609d2cad1",
+   "test_output_hash": "sha256:15ac5c85477ccb96ddde2b589e6e051bdf9feba3450782f7a9f99d3af01699c3",
+   "limitations": []
+  },
+  {
+   "test_case_id": "garbage is refused, not thrown",
+   "result": "PASS",
+   "test_input_hash": "sha256:3d7a5c21c1df051c60882f35609d23ee80d14e065658de491c8af613c90c919f",
+   "test_output_hash": "sha256:054d82209d940958f20226a12cba43d025cf97fc61424d07d5df93064f75965d",
+   "limitations": []
+  },
+  {
+   "test_case_id": "packet provenance",
+   "result": "PASS",
+   "test_input_hash": "sha256:388403a1f35f2e8d50c7a946a91a4e1cbca357596ba1fba14e6959a966d131f9",
+   "test_output_hash": "sha256:67b44930e408c4b0e846caa8a80b65b692b7cfbf8bf7874cd5803adb82f4c721",
+   "limitations": []
+  },
+  {
+   "test_case_id": "lifecycle increment",
+   "result": "PASS",
+   "test_input_hash": "sha256:70b5bc23c0ebf80acfd69e0e936ace4f6b9bc13de1e4a3b5d642e702b117a4e2",
+   "test_output_hash": "sha256:a77f024cd25af1ebd91487acbd75e58326d57b15ffc988cd639027350a09570a",
+   "limitations": []
+  },
+  {
+   "test_case_id": "lifecycle field mutation",
+   "result": "PASS",
+   "test_input_hash": "sha256:22917328882346c84819cf5d5497f087411c4c57778d3632d93c499f1af3d332",
+   "test_output_hash": "sha256:60b4c009dc12c0e3033514824d1ce59f9888970ae40d328cd5a4a18751cae1d5",
+   "limitations": []
+  },
+  {
+   "test_case_id": "plan import",
+   "result": "PASS",
+   "test_input_hash": "sha256:fa91d51ab2090a083d6e4beabb101f038cf8650c59e1eaf4778846f1eaf7f7eb",
+   "test_output_hash": "sha256:21c53a5aba0a7f79f3f0043742ae68885c09121e47f094794361e86ca0563ab1",
+   "limitations": []
+  },
+  {
+   "test_case_id": "card twins",
+   "result": "PASS",
+   "test_input_hash": "sha256:76a940144629af5d9b2b96d1b63796f41e344c7b76bfc8afef1475fd5f39a787",
+   "test_output_hash": "sha256:51f02359786d0c168a634cbb1f2bc4b511a1818aac6de95564447ff61b88953b",
+   "limitations": []
+  },
+  {
+   "test_case_id": "interop table",
+   "result": "PASS",
+   "test_input_hash": "sha256:e818b5fac25a57b69c646ea84405d53c4bd455b1d30574badde48e078059d51a",
+   "test_output_hash": "sha256:20c2b4d01248488598341e50e801c49e2c94aa8cdbb46064c0ccbf0177128bf1",
+   "limitations": []
+  },
+  {
+   "test_case_id": "outside worksheet",
+   "result": "PASS",
+   "test_input_hash": "sha256:8f9ed442a4112498832c49dcd6cb67fde04cb8a6bc24cc2c2c12a77a465d94eb",
+   "test_output_hash": "sha256:a8d275325b3da581421f064bb140b4315f681ddfe441258d9b8366de565d33f9",
+   "limitations": []
+  },
+  {
+   "test_case_id": "filing channel",
+   "result": "PASS",
+   "test_input_hash": "sha256:b05b948a16a67cad24380cc5f43d4bc110f4802e224cf96fea6d559921f13b23",
+   "test_output_hash": "sha256:b046bf0655c2a45bf80f44d416abcdca961f57ebccc05d007897db5b0e4da41f",
+   "limitations": []
+  },
+  {
+   "test_case_id": "outreach drafts",
+   "result": "PASS",
+   "test_input_hash": "sha256:b186257980620994048f2de72e4acb5401116de4578bf973728b05c378a018bb",
+   "test_output_hash": "sha256:c0ab9ace06296f23f1c7efe243e2c47c344acff3d059bb9b05d438d41dbb3d02",
+   "limitations": []
+  },
+  {
+   "test_case_id": "roles and permissions",
+   "result": "PASS",
+   "test_input_hash": "sha256:78ca4c1844b3abaad32c6f34130bda70733fcf5bdc7120590536b33da1d550a8",
+   "test_output_hash": "sha256:58ec7d5a21989986134aab507efb3eb4fd211d6b49a5acfacbae10f1fc39b0a9",
+   "limitations": []
+  },
+  {
+   "test_case_id": "format lock and schemas",
+   "result": "PASS",
+   "test_input_hash": "sha256:dc69a23852f4e19d9761e06237dfed239dd70a1b8b5c4bdd71f0f3254fcb5ee0",
+   "test_output_hash": "sha256:dfcaadaebdb547089f1af4db18c5ec3b8b8caf622809936ae52322e4d1fc5ff5",
+   "limitations": []
+  },
+  {
+   "test_case_id": "tamper and delete drills",
+   "result": "PASS",
+   "test_input_hash": "sha256:36b3f5ba534a6cbb79a571b69aeb71627c460a86bdfc8678a3bf277d7767eb36",
+   "test_output_hash": "sha256:d7150cc844e311a1dd8f461d1964df8412d3fb404c5bf76fd91b6abe95abeccb",
+   "limitations": []
+  },
+  {
+   "test_case_id": "delegation chains",
+   "result": "PASS",
+   "test_input_hash": "sha256:285db438d10112cb5468daca372be0220a9c2de64e649cb7bf1edab879e7a654",
+   "test_output_hash": "sha256:ec70106f27c5b49e9a11830921231d93995539f338ce05563e1b6f0fb83ad87c",
+   "limitations": []
+  },
+  {
+   "test_case_id": "page links",
+   "result": "PASS",
+   "test_input_hash": "sha256:efa40e85e0a82660d21a390410f41c331fc84a7d3c5388fb3b89d2830cdd5cb8",
+   "test_output_hash": "sha256:d5e279ee7a8b43ceea86bc38a56f6eb82d686c5e1652624ec24461549bef9c4d",
+   "limitations": []
+  },
+  {
+   "test_case_id": "every python file parses",
+   "result": "PASS",
+   "test_input_hash": "sha256:7b709a10c71fbccfa864398a2c55fb3f72886d018d38f61dc8bb6ea39d9e6f0b",
+   "test_output_hash": "sha256:ad0d0b6491aebb9867834814d46f37e542f6fe044ab2f46169a7c17863f28703",
+   "limitations": []
+  },
+  {
+   "test_case_id": "report keeps the results apart",
+   "result": "PASS",
+   "test_input_hash": "sha256:07286179215b8e58d887bc31ef5e79084e8afbc3c43a8d1ae4a45e697b449786",
+   "test_output_hash": "sha256:59a721fcf698f95238c685c5b3e15be5d47bb01edf7095c33a456efddc8756c3",
+   "limitations": []
+  },
+  {
+   "test_case_id": "audit describes the run",
+   "result": "PASS",
+   "test_input_hash": "sha256:07e66186940241b7b4b3980ceeed81a85773c1bd3e9888e015e511d8cbba6af9",
+   "test_output_hash": "sha256:81c5656064c77e67c9c4a43a7f13159ec2357b98bbec5d628f327a28f7e29285",
+   "limitations": []
+  },
+  {
+   "test_case_id": "pinned theory texts",
+   "result": "NOT_RUN",
+   "test_input_hash": "sha256:cb93f4a742b3a25e9286054f39c662d2873d53ed482956ac0b8ef5c3a7c2e662",
+   "test_output_hash": "sha256:e802bddca1ad73b66947c8830ed713cada5da7e595badc159bfade97208a2860",
+   "limitations": [
+    "see the detail text above"
+   ]
+  }
+ ]
+}

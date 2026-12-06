@@ -1,10 +1,10 @@
 {
- "commit": "d795c207f17d71620c6f88e1eac41c3cf54304b6",
+ "commit": "8882e20d62d92ee5e05b6529cc8b1152c5c51e5b",
  "commit_source": "publish/inventory.json",
- "total": 30,
- "passed": 30,
+ "total": 32,
+ "passed": 31,
  "failed": 0,
- "skipped": 0,
+ "skipped": 1,
  "generated_by": "audit.py --write",
  "note": "read from acceptance_report.json as written; this file does not re-run the battery",
  "stations": [
@@ -184,9 +184,21 @@
   },
   {
    "n": 30,
+   "station": "report keeps the results apart",
+   "ok": true,
+   "detail": "1 report(s) in reports/; 0 problems; self-test 6/6 (GAP under PASS, PASS without hashes, E4 under maintainer, empty limitations, NOT_RUN under GRANTED)"
+  },
+  {
+   "n": 31,
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit d795c20, 30 stations; 0 problems, prefix matches/29"
+   "detail": "6 audit files, commit 8882e20, 32 stations; 0 problems, 30/31 stations agree"
+  },
+  {
+   "n": 32,
+   "station": "pinned theory texts",
+   "ok": false,
+   "detail": "SKIP: _remote/ is not in this checkout (it is gitignored). Run `python pins_fetch.py --fetch` first: remote-pins.json records a public URL and a sha256 for each text, so this station is runnable anywhere with network."
   }
  ]
 }

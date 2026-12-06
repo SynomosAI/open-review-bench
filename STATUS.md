@@ -2,12 +2,14 @@
 
 What works today, where the evidence is, and what it still cannot do. No adjective in this table is an achievement claim; each row points at something a reader can run or open.
 
-Last measured: 2026-12-06. Acceptance 30 of 30 stations; probe selftest 18 checks; gap cards 3 covered / 11
-analogous / 9 out of scope over 23 cards; 82 of 82 fixture rows tied to a checker line; 28 requirements
-over 90 scripts, 27 governed and the rest declared out of scope with a reason; 35 of 37 reason codes reached
+Last measured: 2026-12-06. Acceptance 32 of 32 stations locally (31 of 31 in CI, where the pinned-texts station has no inputs); probe selftest 19 checks; gap cards 3 covered / 11
+analogous / 9 out of scope over 23 cards; 82 of 82 fixture rows tied to a checker line; 29 requirements
+over 91 scripts, 28 governed and the rest declared out of scope with a reason; 35 of 37 reason codes reached
 by at least one fixture and the other 2 reached with a throwaway key, so every code has a route that runs it;
 37 reason codes have 37 sentences saying what would make them a pass; 353 malformed inputs produce a verdict
-and never an exception; the audit in audit/ is generated from the run it describes.
+and never an exception; the audit in audit/ is generated from the run it describes; one report in reports/
+carries 32 cases and a summary recomputed from them, which reads GAP because one station was skipped, and the checker refuses to let GAP, UNKNOWN or NOT_RUN
+become PASS.
 
 ## Works, with a link
 
@@ -22,6 +24,7 @@ and never an exception; the audit in audit/ is generated from the run it describ
 | A seat may not sign for a person | `python human_sign.py selftest` (4 checks, refusal path included) | the demo key is labelled non-holder everywhere |
 | Weekly self-test with no human online | `selftest.yml`, Mondays 01:00 UTC | runs checks only; writes nothing |
 | The copy we tested is the copy we published | `python publish_parity.py --check` (10 checks, offline; run before each push) | one fingerprint per file against an inventory frozen from the published commit, CRLF normalised; files our own checks rewrite are exempt but must still exist. CI cannot enforce it: enforcing it there needs a fresh freeze per push, which is a treadmill, so CI only runs the self-test and the maintainer runs the check |
+| A written report keeps PASS, GAP, UNKNOWN and NOT_RUN apart | [docs/reports.md](docs/reports.md) · `python reports/report.py --check` (6 refusals) | the summary is recomputed, never typed, and reads GAP while one station is skipped; the level is E2 and the generator has no flag for E3 or E4; `test_input_hash` hashes the station name, not the fixture bytes |
 
 ## Does not work yet
 

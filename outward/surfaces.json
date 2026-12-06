@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 103,
+  "count": 105,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -75,6 +75,8 @@
    "docs/remedies.md",
    "docs/remedies.zh-CN.md",
    "docs/reply-playbook.md",
+   "docs/reports.md",
+   "docs/reports.zh-CN.md",
    "docs/robustness.md",
    "docs/robustness.zh-CN.md",
    "docs/runbook-proof-gap.md",
@@ -441,7 +443,7 @@
   }
  },
  "commands": {
-  "count": 78,
+  "count": 81,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -681,6 +683,19 @@
    "records/checkpoints.py --verify": [
     "docs/ledger-checkpoint.md",
     "docs/ledger-checkpoint.zh-CN.md"
+   ],
+   "reports/report.py --check": [
+    "STATUS.md",
+    "docs/reports.md",
+    "docs/reports.zh-CN.md"
+   ],
+   "reports/report.py --make": [
+    "docs/reports.md",
+    "docs/reports.zh-CN.md"
+   ],
+   "reports/report.py --selftest": [
+    "docs/reports.md",
+    "docs/reports.zh-CN.md"
    ],
    "schema_check.py": [
     "docs/formats-standard.md",

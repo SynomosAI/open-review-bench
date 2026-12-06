@@ -989,6 +989,27 @@ def s_robust():
         "inputs": int(m.group(1)) if m else 0, "escapes": int(m.group(2)) if m else -1}
 
 
+
+def s_reports():
+    """Does the report on disk keep PASS, GAP, UNKNOWN and NOT_RUN apart?
+
+    A bench is most convincing at the moment it summarises. The supplementary plan lists seven results and one
+    prohibition: GAP, UNKNOWN and NOT_RUN must never become PASS. This station runs the report checker, which
+    recomputes the summary from the cases and refuses a green line with no input or output hash behind it, an E4
+    under the maintainer, and an empty limitations list. The self-test proves each refusal fires.
+    """
+    a = run([PY, os.path.join("reports", "report.py"), "--check"])
+    b = run([PY, os.path.join("reports", "report.py"), "--selftest"])
+    m = re.search(r"(\d+) report\(s\) in reports/; (\d+) problems", a["out"] or "")
+    sm = re.search(r"report self-test (\d+)/(\d+)", b["out"] or "")
+    ok = a["rc"] == 0 and b["rc"] == 0 and bool(m) and m.group(2) == "0" and bool(sm) and sm.group(1) == sm.group(2)
+    note = "%s; self-test %s/%s (GAP under PASS, PASS without hashes, E4 under maintainer, empty limitations, NOT_RUN under GRANTED)" % (
+        m.group(0) if m else "no count: " + (a["out"] or a["err"]).strip()[-120:],
+        sm.group(1) if sm else "?", sm.group(2) if sm else "?")
+    return ok, note, {"reports": int(m.group(1)) if m else 0,
+                      "problems": int(m.group(2)) if m else -1}
+
+
 def s_audit():
     """Is the audit in audit/ describing the run that just happened, or a memory of one?
 
@@ -1005,10 +1026,15 @@ def s_audit():
         # The audit was written by a complete run; this one has not finished. Its own line -- the station
         # reading the file -- is skipped on both sides, because whether it passed is what this is deciding.
         aud_rows = [s for s in aud["stations"] if s["station"] != "audit describes the run"]
-        same_names = [s["station"] for s in aud_rows] == [x["station"] for x in results]
-        same_verdicts = all(bool(a["ok"]) == bool(x["ok"]) for a, x in zip(aud_rows, results))
+        aud_by_name = {s["station"]: s for s in aud_rows}
+        # Every station this run has reached must be in the audit, with the same verdict. The audit may
+        # hold more: it was written by a run that included a station this one cannot reach (the pinned
+        # texts need _remote/, which a CI checkout does not have). Holding it to the shorter list would
+        # make the audit describe the shorter run instead of the fuller one.
+        same_names = all(x["station"] in aud_by_name for x in results)
+        same_verdicts = all(bool(aud_by_name[x["station"]]["ok"]) == bool(x["ok"]) for x in results)
         ok = ok and same_names and same_verdicts
-        note = ", prefix %s/%s" % ("matches" if same_names and same_verdicts else "does NOT match",
+        note = ", %s/%s stations agree" % (len(results) if same_names and same_verdicts else "0",
                                    len(aud_rows))
     except Exception as e:
         ok, note = False, ", cannot read audit: %s" % e
@@ -1180,6 +1206,7 @@ def main(argv=None):
     station("delegation chains", s_delegation)
     station("page links", s_links)
     station("every python file parses", s_parses)
+    station("report keeps the results apart", s_reports)
     station("audit describes the run", s_audit)
     if not a.ci:
         station("pinned theory texts", s_pins)

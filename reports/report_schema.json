@@ -1,0 +1,18 @@
+{
+ "schema_version": "orb-report/1.0",
+ "note": "One file per run. The shared fields describe the run; each case carries its own result. A case is never upgraded by the suite: a run with any GAP, UNKNOWN or NOT_RUN cannot be summarised as PASS.",
+ "required": ["report_id", "project_id", "commit_sha", "test_suite", "test_engine_version",
+              "rule_version", "execution_environment", "evidence_level", "authorization_status",
+              "timestamp", "limitations", "reviewer", "summary", "cases"],
+ "result_enum": ["PASS", "FAIL", "GAP", "UNKNOWN", "HUMAN_REVIEW", "NOT_RUN", "NOT_APPLICABLE"],
+ "evidence_enum": ["E0", "E1", "E2", "E3", "E4"],
+ "case_required": ["test_case_id", "result", "test_input_hash", "test_output_hash", "limitations"],
+ "summary_rule": "PASS only when every case is PASS or NOT_APPLICABLE; any FAIL wins over GAP and UNKNOWN; a run that never executed a case is NOT_RUN, not PASS",
+ "level_rule": {
+  "E4": "reviewer.independent must be true and reviewer.kind must not be 'maintainer'",
+  "E3": "needs an outside reproduction on record; the bench cannot mint one from its own run",
+  "E2": "an automated run by the maintainer that anyone can repeat",
+  "E1": "a document or a claim",
+  "E0": "no evidence"
+ }
+}
