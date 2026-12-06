@@ -1,6 +1,6 @@
 {
  "note": "Directories the counts skip, each with a reason. On 2026-12-02 and before, panorama.py skipped every directory whose name began with an underscore, which meant a file moved into `_local/` vanished from the numbers without any check complaining - attack g6 in gaming/vectors.json. That rule is replaced by this list: an underscore directory that is not named here is a failure, not a silent zero. `in_clone` says whether the directory must exist in a fresh checkout: a listing for local scratch (which no one else has) is harmless when absent, but a listing for a directory that is part of the published tree is not, so that one has to be there or the list is lying.",
- "checked_on": "2026-12-03",
+ "checked_on": "2026-12-06",
  "dirs": [
   {
    "path": "_acc",
@@ -46,6 +46,11 @@
    "path": "import",
    "in_clone": false,
    "why": "generated import reports (import/report_*.md) written by the workflow before the count runs; outputs, not pages"
+  },
+  {
+   "path": "ledger/blobs/_retracted",
+   "in_clone": false,
+   "why": "withdrawn exhibits: the same bytes moved aside so a retraction keeps its file. It exists only after the first retraction, and there are none yet; the blobs themselves are evidence, not pages or scripts"
   }
  ]
 }

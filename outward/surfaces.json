@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 105,
+  "count": 108,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -41,6 +41,8 @@
    "docs/coverage.md",
    "docs/delegation.md",
    "docs/delegation.zh-CN.md",
+   "docs/evidence-ledger.md",
+   "docs/evidence-ledger.zh-CN.md",
    "docs/evidence-levels.md",
    "docs/evidence-levels.zh-CN.md",
    "docs/expect-basis.md",
@@ -101,6 +103,7 @@
    "interop/FILING.zh-CN.md",
    "interop/upstream-report.md",
    "interop/upstream-report.zh-CN.md",
+   "ledger/tamper-report.md",
    "outreach/FG-TIDA-input-draft.md",
    "outreach/FG-TIDA-input-draft.zh-CN.md",
    "outreach/ats-cover-letter.md",
@@ -443,7 +446,7 @@
   }
  },
  "commands": {
-  "count": 81,
+  "count": 87,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -600,6 +603,31 @@
    "interop/proof_gap.py --fault-file": [
     "docs/runbook-proof-gap.md"
    ],
+   "ledger/ledger.py --by --rule --source --subject --take": [
+    "docs/evidence-ledger.md",
+    "docs/evidence-ledger.zh-CN.md"
+   ],
+   "ledger/ledger.py --cite --in": [
+    "docs/evidence-ledger.md",
+    "docs/evidence-ledger.zh-CN.md"
+   ],
+   "ledger/ledger.py --report": [
+    "docs/evidence-ledger.md",
+    "docs/evidence-ledger.zh-CN.md",
+    "ledger/tamper-report.md"
+   ],
+   "ledger/ledger.py --retract --why": [
+    "docs/evidence-ledger.md",
+    "docs/evidence-ledger.zh-CN.md"
+   ],
+   "ledger/ledger.py --selftest": [
+    "docs/evidence-ledger.md",
+    "docs/evidence-ledger.zh-CN.md"
+   ],
+   "ledger/ledger.py --verify": [
+    "docs/evidence-ledger.md",
+    "docs/evidence-ledger.zh-CN.md"
+   ],
    "linkcheck.py": [
     "STATUS.md",
     "STATUS.zh-CN.md",
@@ -632,6 +660,8 @@
    ],
    "pins_fetch.py --fetch": [
     "TRIAL.md",
+    "acceptance_report.md",
+    "audit/test-results.md",
     "docs/pins.md",
     "docs/pins.zh-CN.md"
    ],

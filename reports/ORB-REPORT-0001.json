@@ -1,9 +1,9 @@
 {
  "report_id": "ORB-REPORT-0001",
  "project_id": "SynomosAI/open-review-bench",
- "commit_sha": "8882e20d62d92ee5e05b6529cc8b1152c5c51e5b",
+ "commit_sha": "df25e46fa499a68828db9aacf07795e64d77901c",
  "test_suite": "acceptance",
- "test_engine_version": "acceptance.py as committed at 8882e20",
+ "test_engine_version": "acceptance.py as committed at df25e46",
  "rule_version": "uc30-record/1.1",
  "execution_environment": {
   "python": "3.13.18",
@@ -11,7 +11,7 @@
  },
  "evidence_level": "E2",
  "authorization_status": "NOT_GRANTED",
- "timestamp": "2026-12-06T12:13:50+0800",
+ "timestamp": "2026-12-06T12:26:42+0800",
  "limitations": [
   "a maintainer ran this; E3 needs an outside party to repeat it and E4 needs an outside review, and the count of outside records on this bench is 0",
   "a case result says the station held, not that the check is the right check"
@@ -227,6 +227,13 @@
    "limitations": []
   },
   {
+   "test_case_id": "evidence survives an edit",
+   "result": "PASS",
+   "test_input_hash": "sha256:5e28a677b82690f4b2b76fd1f7af1e0757a2d46ecc1cef9971843c1a6a07afc8",
+   "test_output_hash": "sha256:0bf50f4b546a226c0b7794d4ced28fb8b1696ba49b4665eedbd7303b901e538f",
+   "limitations": []
+  },
+  {
    "test_case_id": "report keeps the results apart",
    "result": "PASS",
    "test_input_hash": "sha256:07286179215b8e58d887bc31ef5e79084e8afbc3c43a8d1ae4a45e697b449786",
@@ -237,7 +244,7 @@
    "test_case_id": "audit describes the run",
    "result": "PASS",
    "test_input_hash": "sha256:07e66186940241b7b4b3980ceeed81a85773c1bd3e9888e015e511d8cbba6af9",
-   "test_output_hash": "sha256:81c5656064c77e67c9c4a43a7f13159ec2357b98bbec5d628f327a28f7e29285",
+   "test_output_hash": "sha256:d74147a8d7ff6188efed0138902fcdf57630c8a6a0cb7b152c6556c0c41d17a1",
    "limitations": []
   },
   {
@@ -248,6 +255,13 @@
    "limitations": [
     "see the detail text above"
    ]
+  }
+ ],
+ "evidence_refs": [
+  {
+   "id": "EV-0001",
+   "sha256": "a3b30bc26da2a3b53c2375c0ffda12a6417b3b42b00bfa292e55e05e9cff2da3",
+   "state": "held"
   }
  ]
 }

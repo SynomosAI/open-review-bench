@@ -738,7 +738,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "d0b116925c1dc5ffa46ae1548386957ab3972b98e43823cfb41c34869c694c5b",
+      "sha256": "79e8c82650dbb79e19783e57a90775d11d63182080953e0533e2f4231ecb12ab",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-06",
@@ -788,6 +788,14 @@
         {
           "on": "2026-12-06",
           "why": "the audit station's comparison now requires every station this run reached to exist in the audit with the same verdict, and lets the audit hold more (the pinned-texts station is unreachable in a CI checkout); the strict name-list equality was wrong for the longer run"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the evidence-ledger station (R30) was added ahead of the report station, growing the battery to 33 stations; no comparison logic changed"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the audit comparison stopped assuming the station exists in the audit: a station added since the last audit made the lookup raise instead of reporting a mismatch, and a checker that crashes on a legitimate diff is not a checker"
         }
       ]
     },
@@ -934,7 +942,7 @@
       "task": "a written report keeps the four results apart",
       "outcome": "O2",
       "deliverable": "reports/report.py",
-      "sha256": "0a26ffbdb25fff8a2592589aa795c1d126be00876ca9d5b59f67ad2faa7c9879",
+      "sha256": "3a0fc0577c9796f2184a5f084d46efcd61cae017a04e30109881e8ef30988dc9",
       "command": "python reports/report.py --check",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-06",
@@ -944,6 +952,29 @@
         {
           "on": "2026-12-06",
           "why": "the plan lists the fourteen fields and the prohibition, and nothing in the repo wrote such a report; the only summary that existed was the prose in STATUS.md and acceptance_report.md, both written by a person"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the report now cites the ledger: it carries evidence_refs and --check refuses an id never taken, one withdrawn, or one cited at a hash the ledger does not hold"
+        }
+      ]
+    },
+    {
+      "id": "R30",
+      "requirement": "the supplementary plan (v1.1, task 3) separates the raw exhibit from its summary and forbids three things: an undetected edit, a silent deletion, and reading missing evidence as passing; a report citing evidence must fail when that evidence is missing, changed or withdrawn",
+      "task": "the bytes are filed under their own hash and a withdrawal leaves a record",
+      "outcome": "O2",
+      "deliverable": "ledger/ledger.py",
+      "sha256": "1a6b087bb4614a581b549ac32c361b7014074700f0f3d3bd31224e7364b89462",
+      "command": "python ledger/ledger.py --verify",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-06",
+      "review_scope": "ledger/blobs/<sha256> holds the bytes and ledger/evidence.jsonl holds taken/cited/retracted events with a sequence number; --verify recomputes every blob hash, reports a missing blob, a citation of an id never taken, a citation added after withdrawal, and an unrecorded blob; --report writes tamper-report.{json,md}; eleven self-test checks prove each alarm fires, including restoring the byte and clearing the alarm",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "records/ held verdicts and digests but not the raw bytes, so an edit to a record file could only be caught if some other page happened to re-hash it; the plan asks for the exhibit and the index to be different things"
         }
       ]
     }

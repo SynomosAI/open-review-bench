@@ -1,0 +1,2 @@
+{"at": "2026-12-06T12:21:02+0800", "by": "maintainer", "bytes": 9324, "event": "taken", "id": "EV-0001", "note": "the acceptance run this repository's report was generated from", "original_name": "acceptance_report.json", "rule_version": "uc30-record/1.1", "seq": 1, "sha256": "a3b30bc26da2a3b53c2375c0ffda12a6417b3b42b00bfa292e55e05e9cff2da3", "source": "own run, single operator", "subject_version": "eec98bb"}
+{"at": "2026-12-06T12:21:02+0800", "by": "maintainer", "event": "cited", "id": "EV-0001", "report": "ORB-REPORT-0001", "seq": 2}

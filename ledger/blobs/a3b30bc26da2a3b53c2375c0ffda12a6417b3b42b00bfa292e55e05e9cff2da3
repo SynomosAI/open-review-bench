@@ -1,0 +1,314 @@
+{
+ "at": "2026-12-06T12:13:50+0800",
+ "stations": [
+  {
+   "station": "environment",
+   "ok": true,
+   "detail": "python 3.13.18, cryptography 51.0.1",
+   "extra": {}
+  },
+  {
+   "station": "probe self-test",
+   "ok": true,
+   "detail": "19 checks",
+   "extra": {
+    "checks": {
+     "english_gap_field_hits_card": true,
+     "chinese_alias_hits_card": true,
+     "unknown_goes_to_a_human": true,
+     "empty_asks_for_object": true,
+     "never_claims_a_verdict": true,
+     "states_its_permissions": true,
+     "one_shape_per_outcome": true,
+     "table_in_every_reply": true,
+     "deterministic": true,
+     "try_gap_example": true,
+     "try_subject_example": true,
+     "try_human_example": true,
+     "field_name_reaches_its_card": true,
+     "near_duplicate_same_card": true,
+     "different_gaps_stay_different_cards": true,
+     "cards_never_repeat_in_one_match": true,
+     "concept_paraphrases_hit_cards": true,
+     "concept_negative_controls": true,
+     "a_neighbours_binding_sentence_does_not_reach_the_size_card": true
+    }
+   }
+  },
+  {
+   "station": "probe four shapes",
+   "ok": true,
+   "detail": "4/4 shapes render with their own header",
+   "extra": {
+    "GAP": "### `GAP` — this lands on a gap we already admit",
+    "SUBJECT": "### `SUBJECT` — we hold records for this",
+    "HUMAN": "### `HUMAN` — nothing matched, a person has to look",
+    "EMPTY": "### `EMPTY` — I read nothing"
+   }
+  },
+  {
+   "station": "seats self-test",
+   "ok": true,
+   "detail": "7 checks, 7 items",
+   "extra": {}
+  },
+  {
+   "station": "seats table build",
+   "ok": true,
+   "detail": "table built, 9 voice files (rc=0)",
+   "extra": {
+    "rc": 0,
+    "err": ""
+   }
+  },
+  {
+   "station": "gap cards",
+   "ok": true,
+   "detail": "23 cards, 3/11/9",
+   "extra": {
+    "checks": {
+     "card_count_matches_table": true,
+     "every_card_has_owner": true,
+     "every_card_has_rerun": true,
+     "theory_values_known": true,
+     "theory_is_partial_on_purpose": true,
+     "no_false_claim": true,
+     "bilingual": true,
+     "english_first": true,
+     "counts_sum_to_card_count": true
+    }
+   }
+  },
+  {
+   "station": "dossier rebuild + tamper refusal",
+   "ok": true,
+   "detail": "core+ops rebuilt twice, byte-identical; tampered record refused",
+   "extra": {
+    "core": {
+     "rc": 0,
+     "err": ""
+    },
+    "ops": {
+     "rc": 0,
+     "err": ""
+    },
+    "tamper": {
+     "rc": 2,
+     "out": "90771eb6d5997717e36002c0000425d2157dcd7fe7f9026d82aeb, record says sha256:3a0f0a015c25b747b86915fac2b44900f9867badfd6542a379c07bcf8f472bc8)\nA dossier built on a broken chain is worse than no dossier.\n"
+    },
+    "rebuild": {
+     "identical": true,
+     "differs": []
+    }
+   }
+  },
+  {
+   "station": "signing self-test",
+   "ok": true,
+   "detail": "4 checks incl. refusal path",
+   "extra": {
+    "checks": {
+     "ai_seat_refused": true,
+     "holder_signs": true,
+     "verify_ok": true,
+     "tamper_refused": true
+    }
+   }
+  },
+  {
+   "station": "records chain",
+   "ok": true,
+   "detail": "6 records, genesis + 5 chained",
+   "extra": {
+    "subjects": [
+     "FG-TIDA-WG0-056 / fx_md_class3_pacemaker_vigilance",
+     "运转:CI",
+     "骨架:核心不变量"
+    ]
+   }
+  },
+  {
+   "station": "uc30 fixtures",
+   "ok": true,
+   "detail": "82 fixtures (82 expected rows, 82 report rows), digest_stable 279d5235216ab668",
+   "extra": {
+    "digest": "279d5235216ab668cc6117083252ed145483ecd566c6bb1ee3ad17c5961ed1e8"
+   }
+  },
+  {
+   "station": "expectation basis",
+   "ok": true,
+   "detail": "82 of 82 rows bound, selftest 5/5",
+   "extra": {
+    "rows": 82
+   }
+  },
+  {
+   "station": "reason reach",
+   "ok": true,
+   "detail": "35 of 37 reason codes; 2 keyed, selftest 7/7",
+   "extra": {
+    "exercised": 35,
+    "codes": 37,
+    "with_a_key": 2
+   }
+  },
+  {
+   "station": "what would make it a pass",
+   "ok": true,
+   "detail": "37 remedies for 37 codes; 0 problems; selftest 5/5",
+   "extra": {
+    "remedies": 37,
+    "codes": 37
+   }
+  },
+  {
+   "station": "garbage is refused, not thrown",
+   "ok": true,
+   "detail": "353 inputs (23 junk carriers, 330 field substitutions), 0 escapes, 0 verdicts outside the four; selftest 5/5",
+   "extra": {
+    "inputs": 353,
+    "escapes": 0
+   }
+  },
+  {
+   "station": "packet provenance",
+   "ok": true,
+   "detail": "8 checks",
+   "extra": {
+    "checks": {
+     "a_commit_from_the_shipped_file_passes": true,
+     "a_fresh_statement_for_a_file_passes": true,
+     "a_missing_builder_is_caught": true,
+     "a_missing_command_is_caught": true,
+     "a_signature_from_this_tool_is_caught": true,
+     "a_stale_tool_digest_is_caught": true,
+     "an_edited_digest_is_caught": true,
+     "an_unlisted_commit_source_is_caught": true
+    }
+   }
+  },
+  {
+   "station": "lifecycle increment",
+   "ok": true,
+   "detail": "lifecycle v1 stages=13 classes=4 codes=49 records=113 graded=113 ungraded=0 records_sha256=890cccd06f350dd8 set_complete",
+   "extra": {}
+  },
+  {
+   "station": "lifecycle field mutation",
+   "ok": true,
+   "detail": "mutation v1 records_sha256=890cccd06f350dd8 blanks=738 moved=506 silent=2 silent_keys=status,supplier / reverse v1 recor",
+   "extra": {
+    "mutation": "mutation v1 records_sha256=890cccd06f350dd8 blanks=738 moved=506 silent=2 silent_keys=status,supplier",
+    "reverse": "reverse v1 records_sha256=890cccd06f350dd8 undetermined=53 filled_blanks=30 moved=16 stayed=37 stayed_ids=L4-clin,L6-udi,L8-change,L9-unknown-stage,S2-no-tier,L17-re-eval,L18-trace,L19-vigilance-undated,L20-sw-unpinned,S9-outsourced-no-process,C2-iib-no-rationale,C3-iib-unknown-class,C5-iii-no-opinion,C8-ivd-no-analytical,C9-ivd-undated,L13-evidence-kind-absent,L14-ref-malformed,L15-kind-unknown,S12-t3-chain-absent,S13-t3-chain-unknown,S14-t3-chain-self,S15-t3-outsource-no-verification,S18-t3-critical-no-notice,S21-t3-chain-no-ref,F3-no-containment,F4-no-root-cause,F5-no-action,F6-no-effectiveness,F12-ghost-vigilance,F13-wrong-record-type,R3-ghost-closure,R11-class-without-window,F13-closure-anonymous,F14-step-ref-malformed,R07-report-date-missing,S23-ref-malformed,S24-qual-kind-unknown",
+    "vacuity": "vacuity v1 records_sha256=890cccd06f350dd8 records=113 differs_from_always_pass=81 differs_from_always_fail=85 by_kind=closure=17/21,report=14/20,stage=29/45,supplier=21/27"
+   }
+  },
+  {
+   "station": "plan import",
+   "ok": true,
+   "detail": "import self-test 7 checks",
+   "extra": {}
+  },
+  {
+   "station": "card twins",
+   "ok": true,
+   "detail": "23/23 cards survived their lookalike",
+   "extra": {}
+  },
+  {
+   "station": "interop table",
+   "ok": true,
+   "detail": "12 rows: 3 covered, 6 analogous, 3 absent -> interop-report.md",
+   "extra": {}
+  },
+  {
+   "station": "outside worksheet",
+   "ok": true,
+   "detail": "worksheet 12 rows, 7 selftests, example dry-run ok, unfilled form refused",
+   "extra": {}
+  },
+  {
+   "station": "filing channel",
+   "ok": true,
+   "detail": "filing channel: 7 selftests, 0 problems, still empty by others",
+   "extra": {}
+  },
+  {
+   "station": "outreach drafts",
+   "ok": true,
+   "detail": "4 draft(s), clean",
+   "extra": {}
+  },
+  {
+   "station": "roles and permissions",
+   "ok": true,
+   "detail": "9 contributions, 5 roles -> roles-report.md",
+   "extra": {}
+  },
+  {
+   "station": "format lock and schemas",
+   "ok": true,
+   "detail": "locks 0 problems; formats ok",
+   "extra": {
+    "locks": 0,
+    "formats": 0
+   }
+  },
+  {
+   "station": "tamper and delete drills",
+   "ok": true,
+   "detail": "10 attack cases behaved as claimed",
+   "extra": {}
+  },
+  {
+   "station": "delegation chains",
+   "ok": true,
+   "detail": "7 chains, seven invariants, plus 3 chains written in AIP field names, all declared findings match; the two-page pdf is exactly what the script builds",
+   "extra": {}
+  },
+  {
+   "station": "page links",
+   "ok": true,
+   "detail": "\"broken\": 0,",
+   "extra": {}
+  },
+  {
+   "station": "every python file parses",
+   "ok": true,
+   "detail": "parses: tree clean, 17 self-checks (base64 in .py/.json/.md, truncation, non-UTF-8, jsonl per line, undeclared prose, tombstones)",
+   "extra": {
+    "tree": 0,
+    "selftest": 0
+   }
+  },
+  {
+   "station": "report keeps the results apart",
+   "ok": true,
+   "detail": "1 report(s) in reports/; 0 problems; self-test 6/6 (GAP under PASS, PASS without hashes, E4 under maintainer, empty limitations, NOT_RUN under GRANTED)",
+   "extra": {
+    "reports": 1,
+    "problems": 0
+   }
+  },
+  {
+   "station": "audit describes the run",
+   "ok": true,
+   "detail": "6 audit files, commit 8882e20, 32 stations; 0 problems, 30/31 stations agree",
+   "extra": {
+    "files": 6,
+    "stations": 32
+   }
+  },
+  {
+   "station": "pinned theory texts",
+   "ok": null,
+   "detail": "SKIP: _remote/ is not in this checkout (it is gitignored). Run `python pins_fetch.py --fetch` first: remote-pins.json records a public URL and a sha256 for each text, so this station is runnable anywhere with network.",
+   "extra": {}
+  }
+ ],
+ "passed": 31,
+ "skipped": 1,
+ "failed": 0,
+ "total": 32
+}

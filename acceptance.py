@@ -990,6 +990,27 @@ def s_robust():
 
 
 
+
+def s_ledger():
+    """Do the raw bytes still hash to their own name, and does a withdrawal leave a record?
+
+    The plan's third task separates the exhibit from the index and forbids three things: an undetected
+    edit, a silent deletion, and reading missing evidence as passing. This station runs --verify over the
+    real ledger (one exhibit, one citation) and --selftest, which changes a byte, restores it, retracts,
+    cites after the retraction, and deletes a blob -- and requires each alarm to fire.
+    """
+    a = run([PY, os.path.join("ledger", "ledger.py"), "--verify"])
+    b = run([PY, os.path.join("ledger", "ledger.py"), "--selftest"])
+    m = re.search(r"(\d+) evidence event\(s\); (\d+) problem", a["out"] or "")
+    sm = re.search(r"ledger self-test (\d+)/(\d+)", b["out"] or "")
+    ok = a["rc"] == 0 and b["rc"] == 0 and bool(m) and m.group(2) == "0" and bool(sm) and sm.group(1) == sm.group(2)
+    note = "%s; self-test %s/%s (edited blob, restored blob, retraction, citation after retraction, missing blob, orphan blob)" % (
+        m.group(0) if m else "no count: " + (a["out"] or a["err"]).strip()[-120:],
+        sm.group(1) if sm else "?", sm.group(2) if sm else "?")
+    return ok, note, {"events": int(m.group(1)) if m else 0,
+                      "problems": int(m.group(2)) if m else -1}
+
+
 def s_reports():
     """Does the report on disk keep PASS, GAP, UNKNOWN and NOT_RUN apart?
 
@@ -1032,7 +1053,9 @@ def s_audit():
         # texts need _remote/, which a CI checkout does not have). Holding it to the shorter list would
         # make the audit describe the shorter run instead of the fuller one.
         same_names = all(x["station"] in aud_by_name for x in results)
-        same_verdicts = all(bool(aud_by_name[x["station"]]["ok"]) == bool(x["ok"]) for x in results)
+        same_verdicts = all(x["station"] in aud_by_name
+                            and bool(aud_by_name[x["station"]]["ok"]) == bool(x["ok"])
+                            for x in results)
         ok = ok and same_names and same_verdicts
         note = ", %s/%s stations agree" % (len(results) if same_names and same_verdicts else "0",
                                    len(aud_rows))
@@ -1206,6 +1229,7 @@ def main(argv=None):
     station("delegation chains", s_delegation)
     station("page links", s_links)
     station("every python file parses", s_parses)
+    station("evidence survives an edit", s_ledger)
     station("report keeps the results apart", s_reports)
     station("audit describes the run", s_audit)
     if not a.ci:

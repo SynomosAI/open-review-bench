@@ -7,7 +7,7 @@
 可以改；没有对照的页面，中文读者点进去看到的还是英文。这不是缺陷，只是事实，所以要写明。
 
 <!-- zh:start -->
-**36 pages carry a Chinese counterpart; 37 do not** (of 109 English pages).
+**37 pages carry a Chinese counterpart; 38 do not** (of 112 English pages).
 
 | Chinese page | mirrors | counterpart exists |
 |---|---|---|
@@ -25,6 +25,7 @@
 | `docs/audit.zh-CN.md` | `docs/audit.md` | yes |
 | `docs/clean-run.zh-CN.md` | `docs/clean-run.md` | yes |
 | `docs/delegation.zh-CN.md` | `docs/delegation.md` | yes |
+| `docs/evidence-ledger.zh-CN.md` | `docs/evidence-ledger.md` | yes |
 | `docs/evidence-levels.zh-CN.md` | `docs/evidence-levels.md` | yes |
 | `docs/expect-basis.zh-CN.md` | `docs/expect-basis.md` | yes |
 | `docs/filing-a-worksheet.zh-CN.md` | `docs/filing-a-worksheet.md` | yes |
@@ -48,7 +49,7 @@
 | `outreach/FG-TIDA-input-draft.zh-CN.md` | `outreach/FG-TIDA-input-draft.md` | yes |
 | `outreach/review-request.zh-CN.md` | `outreach/review-request.md` | yes |
 
-Pages with no Chinese counterpart: **37 of 109 English pages**. They are listed in full below, so a Chinese reader is not left guessing.
+Pages with no Chinese counterpart: **38 of 112 English pages**. They are listed in full below, so a Chinese reader is not left guessing.
 
 | page |
 |---|
@@ -86,6 +87,7 @@ Pages with no Chinese counterpart: **37 of 109 English pages**. They are listed 
 | `docs/zh-drift.md` |
 | `finance_report.md` |
 | `gap-cards/gap_cards.md` |
+| `ledger/tamper-report.md` |
 | `outreach/ats-cover-letter.md` |
 | `outreach/tl-database-reading.md` |
 | `roles-report.md` |

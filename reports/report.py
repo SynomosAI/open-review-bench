@@ -63,6 +63,30 @@ def summarise(cases):
     return 'PASS'
 
 
+LEDGER = os.path.join(ROOT, 'ledger', 'evidence.jsonl')
+
+
+def ledger_state():
+    """id -> taken / retracted. A report may cite evidence; the citation has to still point at something."""
+    st = {}
+    if not os.path.exists(LEDGER):
+        return st
+    for line in open(LEDGER, encoding='utf-8'):
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            ev = json.loads(line)
+        except Exception:
+            continue
+        i = ev.get('id')
+        if not i:
+            continue
+        d = st.setdefault(i, {})
+        d[ev.get('event')] = ev
+    return st
+
+
 def make(out):
     rep = json.load(open(ACCEPTANCE, encoding='utf-8'))
     inv = json.load(open(INVENTORY, encoding='utf-8'))
@@ -102,6 +126,11 @@ def make(out):
         'reviewer': {'kind': 'maintainer', 'independent': False, 'name': 'Steven Zhao'},
         'summary': summarise(cases),
         'cases': cases,
+        'evidence_refs': [
+            {'id': i, 'sha256': v.get('taken', {}).get('sha256', ''),
+             'state': 'withdrawn' if v.get('retracted') else 'held'}
+            for i, v in sorted(ledger_state().items()) if v.get('taken') and v.get('cited')
+        ],
     }
     json.dump(doc, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     open(out, 'a', encoding='utf-8').write('\n')
@@ -124,6 +153,15 @@ def problems(doc):
             out.append('E4 with a reviewer who does not declare independence')
         if (rv.get('kind') or '').lower() in ('maintainer', 'author'):
             out.append('E4 with reviewer kind %r: the maintainer cannot review his own bench' % rv.get('kind'))
+    st = ledger_state()
+    for r in doc.get('evidence_refs', []):
+        i = r.get('id')
+        if i not in st or 'taken' not in st[i]:
+            out.append('cites %r, which the ledger has never taken' % i)
+        elif 'retracted' in st[i]:
+            out.append('cites %r, which was withdrawn on %s' % (i, st[i]['retracted'].get('at', '?')))
+        elif r.get('sha256') and r['sha256'] != st[i]['taken'].get('sha256'):
+            out.append('cites %r at a hash the ledger does not hold' % i)
     if not isinstance(doc.get('limitations'), list) or not doc['limitations']:
         out.append('no limitations: a report that admits nothing is a claim')
     cases = doc.get('cases') or []
