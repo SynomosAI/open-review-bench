@@ -1,6 +1,6 @@
 {
  "codes": 37,
- "exercised": 34,
+ "exercised": 35,
  "with_a_key": 2,
  "exercised_codes": [
   "AUTHORITY_NOT_CURRENT",
@@ -11,6 +11,7 @@
   "CONSISTENCY_INVALID",
   "CONSISTENCY_UNSTATED",
   "DUPLICATE_ITEM",
+  "EVIDENCE_TYPE_UNBOUND",
   "INCLUSION_MISMATCH",
   "INCLUSION_PROOF_INVALID",
   "JURISDICTION_EVIDENCE_MISSING",
@@ -38,9 +39,7 @@
   "STRUCTURE_INVALID",
   "VERIFIER_INCOMPLETE"
  ],
- "unexercised": [
-  "EVIDENCE_TYPE_UNBOUND"
- ],
+ "unexercised": [],
  "reached_with_a_key": [
   "STH_INVALID",
   "STH_KEY_ID_MISMATCH"

@@ -31,7 +31,7 @@
 | 该行哈希已不匹配 | 抓住 |
 | 整行没有 `basis` | 抓住 |
 
-对真实文件跑 `--check`：`66 of 66 rows bound`。
+对真实文件跑 `--check`：`82 of 82 rows bound`（写这页时是 `66 of 66`，夹具集后来长过，见 reason-coverage.md）。
 
 ## 它证明什么，不证明什么
 

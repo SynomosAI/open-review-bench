@@ -1,12 +1,12 @@
 {
  "receipt_version": "1.1.0",
  "semantics": "uc30-record/1.1",
- "issued_at": "2026-12-06T02:52:23Z",
+ "issued_at": "2026-12-06T03:05:15Z",
  "subject": {
   "kind": "fixture-suite",
-  "count": 81
+  "count": 82
  },
- "verdicts_digest": "19cad1b8a125f1ba6183e3341998e8da2fdaa0e8cd557f22bbae9817f7a9bf19",
+ "verdicts_digest": "279d5235216ab668cc6117083252ed145483ecd566c6bb1ee3ad17c5961ed1e8",
  "checker": {
   "path": "uc30/check_uc30.py",
   "sha256": "2fb8f183229f82736996db8bdd700588921ed6387b3384bf5b9d5b7cbf2d4c03",
@@ -18,8 +18,8 @@
   "checker_sha256": "2fb8f183229f82736996db8bdd700588921ed6387b3384bf5b9d5b7cbf2d4c03",
   "inputs": {
    "kind": "fixtures",
-   "count": 84,
-   "tree_sha256": "31876d2b2b64a6c795c27fc7ad625121dad17ba24adb41802af63d3e3f46eee8",
+   "count": 85,
+   "tree_sha256": "e65a721c0ab90c1127a201e1c4a864df7c6a8e6c7a22a7ed7cf4343b20d42c6e",
    "how": "sha256 over lines \"<sha256>  <name>\", sorted by name, as sha256sum prints them"
   }
  },

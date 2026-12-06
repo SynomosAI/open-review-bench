@@ -1,4 +1,4 @@
-# Acceptance run 2026-12-06T10:53:21+0800
+# Acceptance run 2026-12-06T11:05:15+0800
 
 | # | station | result | detail |
 |---|---|---|---|
@@ -11,9 +11,9 @@
 | 7 | dossier rebuild + tamper refusal | PASS | core+ops rebuilt twice, byte-identical; tampered record refused |
 | 8 | signing self-test | PASS | 4 checks incl. refusal path |
 | 9 | records chain | PASS | 6 records, genesis + 5 chained |
-| 10 | uc30 fixtures | PASS | 81 fixtures (81 expected rows, 81 report rows), digest_stable 19cad1b8a125f1ba |
-| 11 | expectation basis | PASS | 81 of 81 rows bound, selftest 5/5 |
-| 12 | reason reach | PASS | 34 of 37 reason codes; 2 keyed, selftest 7/7 |
+| 10 | uc30 fixtures | PASS | 82 fixtures (82 expected rows, 82 report rows), digest_stable 279d5235216ab668 |
+| 11 | expectation basis | PASS | 82 of 82 rows bound, selftest 5/5 |
+| 12 | reason reach | PASS | 35 of 37 reason codes; 2 keyed, selftest 7/7 |
 | 13 | packet provenance | PASS | 8 checks |
 | 14 | lifecycle increment | PASS | lifecycle v1 stages=13 classes=4 codes=49 records=113 graded=113 ungraded=0 records_sha256=890cccd06f350dd8 set_complete |
 | 15 | lifecycle field mutation | PASS | mutation v1 records_sha256=890cccd06f350dd8 blanks=738 moved=506 silent=2 silent_keys=status,supplier / reverse v1 recor |

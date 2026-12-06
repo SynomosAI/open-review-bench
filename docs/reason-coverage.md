@@ -38,7 +38,7 @@ Fifteen fixtures were then derived, each one edit away from a record that alread
 | fx_predecessor_digest_missing | digest removed | PREDECESSOR_DIGEST_MISSING |
 | fx_predecessor_digest_malformed | digest set to `abc` | PREDECESSOR_DIGEST_MALFORMED |
 
-Reach went from 19 of 37 to **34 of 37**, and `EXPECTED.json` from 66 rows to 81. Each new row carries a `basis`, so the earlier station covers them too.
+Reach went from 19 of 37 to **34 of 37**, and `EXPECTED.json` from 66 rows to 81 (82 after the next section). Each new row carries a `basis`, so the earlier station covers them too.
 
 ## The three that remain, and why each is different
 
@@ -108,4 +108,20 @@ would hide that difference.
 What is left is `EVIDENCE_TYPE_UNBOUND`. It can be reached by a record, not by a key: the lifecycle would
 have to name an evidence item whose type it declares but which no required act binds. That needs a new
 record rather than a one-line edit to an existing one, and it is not written.
+
+## The last one was one field away
+
+The previous section said `EVIDENCE_TYPE_UNBOUND` "needs a new record rather than a one-line edit". It
+needed one line: `declared_type` is a field of its own. Deleting it from an evidence item keeps `kind`
+intact, so the taxonomy check passes, the scope check passes, and the stage check finds a requirement
+pointing at an item that declares no type. `fx_lc_type_unbound` is that edit.
+
+I had read `kind` and assumed the unbound test looked at it; the taxonomy check looks at `kind`, and the
+stage check looks at `declared_type`. Two fields, two codes, and the guess cost a round. This is the same
+failure the bench is built to catch, one level up: a claim about what the code does, made without running
+it.
+
+The count is now **35 of 37 by fixture and 2 more by key, none by neither**, so `code_reach.py --strict`
+exits zero: every reason code has a route that executes it. That is the end of this line of work, not the
+end of the question -- see "What this does not prove" above.
 

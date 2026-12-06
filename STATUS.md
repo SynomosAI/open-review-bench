@@ -3,10 +3,9 @@
 What works today, where the evidence is, and what it still cannot do. No adjective in this table is an achievement claim; each row points at something a reader can run or open.
 
 Last measured: 2026-12-06. Acceptance 27 of 27 stations; probe selftest 18 checks; gap cards 3 covered / 11
-analogous / 9 out of scope over 23 cards; 81 of 81 fixture rows tied to a checker line; 25 requirements
-over 87 scripts, 24 governed and the rest declared out of scope with a reason; 34 of 37 reason codes reached
-by at least one fixture and 2 more reached only with a throwaway key, leaving one named code that neither
-route reaches.
+analogous / 9 out of scope over 23 cards; 82 of 82 fixture rows tied to a checker line; 25 requirements
+over 87 scripts, 24 governed and the rest declared out of scope with a reason; 35 of 37 reason codes reached
+by at least one fixture and the other 2 reached with a throwaway key, so every code has a route that runs it.
 
 ## Works, with a link
 

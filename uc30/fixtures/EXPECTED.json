@@ -218,6 +218,17 @@
    "verdict": "PASS"
   },
   {
+   "case": "fx_lc_type_unbound",
+   "verdict": "NOT EVALUABLE",
+   "reason": "EVIDENCE_TYPE_UNBOUND",
+   "why": "the item that answers the root-cause requirement carries a kind but declares no type, so nothing ties the requirement to it; the missing declared_type is a separate field from kind, which is why the taxonomy check does not catch it first",
+   "basis": {
+    "rule": "EVIDENCE_TYPE_UNBOUND",
+    "at": "uc30/check_uc30.py:543",
+    "line_sha256": "2a3a95d1e152e45a"
+   }
+  },
+  {
    "basis": {
     "rule": "PASS",
     "at": "uc30/check_uc30.py:598",

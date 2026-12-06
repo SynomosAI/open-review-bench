@@ -31,7 +31,7 @@ Five selftest cases, run on a scratch copy:
 | the line's hash no longer matches | caught |
 | a row with no `basis` at all | caught |
 
-And `--check` over the real file reports `66 of 66 rows bound`.
+And `--check` over the real file reports `82 of 82 rows bound` (it reported `66 of 66` when this page was written; the fixture set has grown since, see reason-coverage.md).
 
 ## What this proves, and what it does not
 
