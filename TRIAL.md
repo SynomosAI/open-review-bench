@@ -1742,3 +1742,36 @@ which is progress of a kind that does not show up in any count.
 
 Four of their eleven fields have no counterpart here, and two of those are things we simply do not
 have: a session object and a cost. I wrote both down instead of finding a near-enough word for them.
+
+## Day 73 - one command is twenty decisions, and the log has to say so
+
+Yesterday's log was three rows, one command each. The gap it left was arithmetic: a single
+`python uc30/check_uc30.py` decides twenty fields and a verdict, so "one action" sat one level
+too high to compare with anything.
+
+`records/actions_one_evaluation.jsonl` moves the unit down one level: 21 rows for one case, one
+per field the instrument decides, then the verdict. Thirteen `ok`, one `fail`
+(`state_version` / `STATE_VERSION_MISSING`), six `na` because the lifecycle extension does not
+apply to that fixture. The `na` rows stay in. A field that did not apply is a decision, and a log
+that keeps only the fields that spoke is a log that hides the ones that did not.
+
+The rows are not a transcription of a report. `competitors/check.py` imports
+`uc30/check_uc30.py`, recomputes `fields()` and `check()` on the fixture, and requires the log to
+match the instrument's answer field for field, in order, with the same status, code and verdict.
+Edit a rule in the instrument and step 50 goes red until the log is regenerated.
+
+Two things went wrong in the process, and both were caught by the checks rather than by reading.
+
+The first: editing the row's `what_we_lack` dropped its pointer to `docs/aivs-crosswalk.md`, and
+`crosswalk_problems` refused the row for publishing a crosswalk that the table then does not
+mention. The pointer is back.
+
+The second: the run log's third row records the digest of `competitors/rows.json` as read. That
+file changed, so the recorded digest stopped matching, and the log said it had read something it
+had not. The fix was not to leave the stale digest and not to pretend: the command was re-run
+(exit 0, same sentence), the digest replaced with the one it now reads, the row re-timed, and the
+chain after it recomputed. A log whose reads are not re-checked rots quietly into fiction.
+
+What this still is not: their action is one tool call by one agent inside a session, and ours is
+one field decision inside one evaluation of one case. No session, no ordering across calls, no
+cost, and the two counts are not the same kind of number. The `aivs` row still records no closure.

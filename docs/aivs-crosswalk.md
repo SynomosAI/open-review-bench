@@ -103,3 +103,20 @@ Two findings, and the second is the one that matters.
 We did not build a bundle with their reference implementation, and we did not run their `verify.py` on their artefacts. We read the draft and traced its algorithm against our own verifier's code. If a reader wants a stronger comparison than reading, the way to get it is to run their verifier on a bundle they produced and publish the output - and that receipt has to come from someone other than us.
 
 All four of their components are now walked, and no closure is recorded for the `aivs` row. What the walk changed is what the gap says. It is no longer that we have not read them; it is that their unit is one action inside a session and ours is one instrument run on one case, and nothing in this table says what our equivalent of an action is. A crosswalk that stops at terms and flows leaves that unmapped, and that is the honest residue.
+
+## The finest unit we can publish today
+
+The previous section ended on a definition: `docs/what-an-action-is.md` says one action is one command, with its reads, its writes, its exit code and one line saying what was seen, chained by `prev`. Its instance, `records/actions_one_run.jsonl`, holds three such rows. One command per row is still coarser than one call: a command here decides twenty things.
+
+`records/actions_one_evaluation.jsonl` is the same idea one level in. It holds 21 rows for the single case `fx_md_class3_pacemaker_vigilance`: one row per field the instrument decides, in the order the checker declares them (20), then one row for the verdict. Each row names the field, the status, the reason code where there is one, and the sentence the instrument gives for that field. Rows are chained by `prev` and each carries its own digest.
+
+For this case the twenty field decisions are 13 `ok`, 1 `fail` (`state_version`, code `STATE_VERSION_MISSING`) and 6 `na` (the lifecycle extension does not apply to this fixture), and the verdict row says `FAIL` / `STATE_VERSION_MISSING`. The `na` rows are kept rather than dropped: a field that did not apply is a decision too, and a log that lists only the fields that spoke is a log that hides the ones that did not.
+
+The log is not a copy of the report. `competitors/check.py` imports `uc30/check_uc30.py`, recomputes `fields()` and `check()` on the fixture, and requires the log to equal what the instrument decides today - same fields in the same order, same status and code, same verdict. Change one rule in the instrument and step 50 fails until the log is regenerated. That is the property that makes the log worth checking: it cannot drift from the thing it claims to show.
+
+Two things it is still not, and both are the gap:
+
+- **Their action is one call by one agent inside a session.** Ours is one decision inside one evaluation of one case. There is no agent, no session, no ordering across calls, and no cost.
+- **The counts are not the same kind of number.** We publish 20 field decisions and 1 verdict for one case; they count calls made by an agent. Putting the two side by side would be arithmetic on two different units.
+
+So the residue after this round is narrower and still real: the finest row we publish is one field decision, theirs is one tool call. No closure is recorded for the `aivs` row.

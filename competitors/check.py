@@ -586,6 +586,87 @@ def action_log_problems(here=None):
     return out
 
 
+# The finest unit we publish: `records/actions_one_evaluation.jsonl` is one field decision per row for
+# one case, plus the verdict row. It is checked against the instrument itself, not against a copy of
+# its output, so a change to the instrument fails this until the log is regenerated.
+EVAL_LOG = "records/actions_one_evaluation.jsonl"
+
+
+def _instrument(root):
+    sys.path.insert(0, os.path.join(root, "uc30"))
+    try:
+        import importlib
+        if "check_uc30" in sys.modules:
+            return importlib.reload(sys.modules["check_uc30"])
+        return importlib.import_module("check_uc30")
+    except Exception:
+        return None
+
+
+def evaluation_log_problems(there=None):
+    # `there` moves only the log; the fixture and the instrument always come from the repository,
+    # so a copy of the log in a scratch tree is still judged against the real decisions.
+    out = []
+    here = os.path.dirname(HERE)
+    path = os.path.join(there or here, EVAL_LOG.replace("/", os.sep))
+    if not os.path.exists(path):
+        return ["%s is missing, so the finest unit we publish has no instance" % EVAL_LOG]
+    rows = []
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            if line.strip():
+                rows.append(json.loads(line))
+    mod = _instrument(here)
+    if mod is None:
+        return ["the instrument uc30/check_uc30.py cannot be imported, so the evaluation log cannot "
+                "be recomputed"]
+    last = rows[-1] if rows else {}
+    fixture = str(last.get("fixture") or "")
+    if not fixture:
+        return ["%s does not end with a row naming the fixture it evaluated" % EVAL_LOG]
+    full = os.path.join(here, fixture.replace("/", os.sep))
+    if not os.path.exists(full):
+        return ["%s names %s, which is not in the repository" % (EVAL_LOG, fixture)]
+    if "sha256:" + hashlib.sha256(_action_bytes(full)).hexdigest() != last.get("fixture_sha256"):
+        out.append("%s says it evaluated %s with a digest the file no longer has"
+                   % (EVAL_LOG, fixture))
+    doc = json.load(open(full, encoding="utf-8"))
+    f = mod.fields(doc)
+    verdict, reason, why = mod.check(doc)
+    seq = list(mod.SEQ)
+    if len(rows) != len(seq) + 1:
+        out.append("%s holds %d rows for %d fields plus a verdict, so it has lost or gained a decision"
+                   % (EVAL_LOG, len(rows), len(seq)))
+    prev = None
+    for i, r in enumerate(rows, 1):
+        body = {k: v for k, v in r.items() if k != "digest"}
+        want = "sha256:" + hashlib.sha256(
+            json.dumps(body, sort_keys=True, separators=(",", ":"),
+                       ensure_ascii=False).encode("utf-8")).hexdigest()
+        if r.get("digest") != want:
+            out.append("%s row %d carries a digest its own fields do not produce" % (EVAL_LOG, i))
+        if r.get("prev") != prev:
+            out.append("%s row %d does not name the digest of the row before it" % (EVAL_LOG, i))
+        prev = r.get("digest")
+    for i, k in enumerate(seq):
+        if i >= len(rows):
+            break
+        r = rows[i]
+        status, code, _why = f[k]
+        if r.get("field") != k:
+            out.append("%s row %d decides %r where the instrument decides %r in that position"
+                       % (EVAL_LOG, i + 1, r.get("field"), k))
+        elif (r.get("status"), r.get("code")) != (status, code):
+            out.append("%s row %d says %s/%s where the instrument now says %s/%s"
+                       % (EVAL_LOG, i + 1, r.get("status"), r.get("code"), status, code))
+    if len(rows) > len(seq):
+        r = rows[len(seq)]
+        if (r.get("status"), r.get("code")) != (verdict, reason):
+            out.append("%s ends with verdict %s/%s where the instrument now returns %s/%s"
+                       % (EVAL_LOG, r.get("status"), r.get("code"), verdict, reason))
+    return out
+
+
 def problems(doc=None):
     doc = load_rows() if doc is None else doc
     vocab = doc["vocabulary"]
@@ -594,6 +675,7 @@ def problems(doc=None):
     out = []
     out.extend(crosswalk_problems(doc))
     out.extend(action_log_problems())
+    out.extend(evaluation_log_problems())
     rows = doc["rows"]
     ids = [r["id"] for r in rows]
     if len(set(ids)) != len(ids):
@@ -4478,6 +4560,23 @@ def selftest():
     c["the_action_log_reads_a_file_the_same_way_on_both_checkouts"] = (
         hashlib.sha256(_action_bytes(_crlf)).hexdigest()
         == hashlib.sha256(b"a\nb\n").hexdigest())
+    c["the_evaluation_log_matches_what_the_instrument_decides_today"] = evaluation_log_problems() == []
+    _ev = [json.loads(l) for l in open(os.path.join(os.path.dirname(HERE), EVAL_LOG),
+                                       encoding="utf-8") if l.strip()]
+    _bad_ev = [dict(x) for x in _ev]
+    _bad_ev[0]["status"] = "fail"
+    with open(os.path.join(_t, "records", "actions_one_evaluation.jsonl"), "w",
+              encoding="utf-8") as f:
+        for x in _bad_ev:
+            f.write(json.dumps(x) + chr(10))
+    c["an_evaluation_row_that_disagrees_with_the_instrument_is_caught"] = any(
+        "where the instrument now says" in p for p in evaluation_log_problems(_t))
+    _short_ev = [dict(x) for x in _ev[:-1]]
+    with open(os.path.join(_t, "records", "actions_one_evaluation.jsonl"), "w",
+              encoding="utf-8") as f:
+        for x in _short_ev:
+            f.write(json.dumps(x) + chr(10))
+    c["an_evaluation_log_missing_its_verdict_row_is_caught"] = bool(evaluation_log_problems(_t))
     c["findings_are_read_from_the_module"] = "scope_widens" in findings()
     ok = all(c.values())
     print(json.dumps({"ok": ok, "checks": c}, ensure_ascii=False, indent=2))
