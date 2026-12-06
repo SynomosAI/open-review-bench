@@ -2,7 +2,7 @@
 """probe.py -- the bench answers one line, by itself, without an LLM.
 
 Someone opens a review-request issue and says one sentence. This script takes that
-sentence, matches it against the things the bench already knows (the 20 gap cards, the
+sentence, matches it against the things the bench already knows (the gap cards, the
 recorded subjects, the seat list), and writes a reply that says exactly one of three
 things:
 
@@ -37,13 +37,22 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 MACHINE_STAMP = "**Echo** · machine reply · not a review, not a verdict"
 
-FOOTER = """<details><summary>Echo — who this is, and what it may do</summary>
+def footer(n):
+    """The standing footer, with the card count it names read from the cards, not typed.
+
+    It used to say 20 while the repository held 23: a stranger reading the reply was told a
+    number no check compared with anything. The count is now passed in by the caller.
+    """
+    return FOOTER_TEMPLATE % n
+
+
+FOOTER_TEMPLATE = """<details><summary>Echo — who this is, and what it may do</summary>
 
 **Echo** — the bench's echo. Round R0. No seat, no passport, no model, no key.
 
 | | |
 |---|---|
-| **Duty** | Say which of the 20 gap cards your sentence lands on, which dossier to pull, or what a human needs. Nothing else. |
+| **Duty** | Say which of the %d gap cards your sentence lands on, which dossier to pull, or what a human needs. Nothing else. |
 | **May** | read issues · post exactly one comment per issue · read this repository |
 | **May not** | approve · mark anything covered · create a record · label · close · merge · speak as a person |
 | **Being wrong costs** | it can only misplace you on a card — and it prints the card, so you can check by hand |
@@ -241,7 +250,7 @@ def reply(text, gaps, subjects, records_path):
         body = ["### `HUMAN` — I read too much", "",
                 "| What happened | What to do |", "|---|---|",
                 "| the text is %d characters, over the %d limit | send one sentence, or one clause, per issue |" % (len(text), MAX_TEXT),
-                "", "**Next:** cut it to the one claim you want looked at.", "", MACHINE_STAMP, "", FOOTER]
+                "", "**Next:** cut it to the one claim you want looked at.", "", MACHINE_STAMP, "", footer(len(gaps))]
         return "unknown-human", chr(10).join(body)
 
     cards, subj = match(text, gaps, subjects)
@@ -262,7 +271,7 @@ def reply(text, gaps, subjects, records_path):
             "",
             "**Next:** edit this issue with one object, then it lands in `GAP`, `SUBJECT`, or `HUMAN`.",
             "",
-            MACHINE_STAMP, "", FOOTER,
+            MACHINE_STAMP, "", footer(len(gaps)),
         ]
         return "unknown-empty", "\n".join(body)
 
@@ -282,11 +291,11 @@ def reply(text, gaps, subjects, records_path):
             "",
         ] + rows + [
             "",
-            "**Next:** [full table of all 20 cards →](../blob/main/gap-cards/gap_cards.md) · or rerun `python gap-cards/gap_cards.py --selftest`",
+            "**Next:** [full table of all %d cards →](../blob/main/gap-cards/gap_cards.md) · or rerun `python gap-cards/gap_cards.py --selftest`" % len(gaps),
             "",
             "This is not a finding about your work. It is a statement about our own coverage.",
             "",
-            MACHINE_STAMP, "", FOOTER,
+            MACHINE_STAMP, "", footer(len(gaps)),
         ]
         return "known-gap", "\n".join(body)
 
@@ -304,7 +313,7 @@ def reply(text, gaps, subjects, records_path):
             "",
             "A subject appearing here means records exist. It does not mean they were reviewed or signed.",
             "",
-            MACHINE_STAMP, "", FOOTER,
+            MACHINE_STAMP, "", footer(len(gaps)),
         ]
         return "known-subject", "\n".join(body)
 
@@ -321,7 +330,7 @@ def reply(text, gaps, subjects, records_path):
         "",
         "> This creates no record and counts as no coverage.",
         "",
-        MACHINE_STAMP, "", FOOTER,
+        MACHINE_STAMP, "", footer(len(gaps)),
     ]
     return "unknown", "\n".join(body)
 
@@ -344,6 +353,15 @@ def selftest():
     checks["never_claims_a_verdict"] = "not a verdict" in alltext.lower() and "not a review" in alltext.lower()
     checks["states_its_permissions"] = alltext.count("May not") == 4 and "approve" in alltext
     checks["one_shape_per_outcome"] = all("### `" in x for x in (t1, t2, t3, t4))
+    # The entry names a count. A count typed into a string drifts; these two lines make the
+    # drift visible -- the real table, and a two-card stand-in that must say two.
+    checks["the_entry_counts_the_cards_it_holds"] = (
+        ("the %d gap cards" % len(gaps)) in t1
+        and ("all %d cards" % len(gaps)) in t1
+        and ("the %d gap cards" % len(gaps)) in t3)
+    _two = [{"card": "GAP-1", "field": "a"}, {"card": "GAP-2", "field": "b"}]
+    _k, _t = reply("a field is never checked", _two, [], "records/all.jsonl")
+    checks["a_smaller_table_is_counted_as_smaller"] = "the 2 gap cards" in _t and "all 2 cards" in _t
     checks["table_in_every_reply"] = all("|---|" in x for x in (t1, t2, t3, t4))
     checks["deterministic"] = reply("stage_evidence", gaps, subjects, "records/all.jsonl")[1] == \
                                reply("stage_evidence", gaps, subjects, "records/all.jsonl")[1]
