@@ -1,0 +1,192 @@
+{
+ "commit": "d795c207f17d71620c6f88e1eac41c3cf54304b6",
+ "commit_source": "publish/inventory.json",
+ "total": 30,
+ "passed": 30,
+ "failed": 0,
+ "skipped": 0,
+ "generated_by": "audit.py --write",
+ "note": "read from acceptance_report.json as written; this file does not re-run the battery",
+ "stations": [
+  {
+   "n": 1,
+   "station": "environment",
+   "ok": true,
+   "detail": "python 3.13.18, cryptography 51.0.1"
+  },
+  {
+   "n": 2,
+   "station": "probe self-test",
+   "ok": true,
+   "detail": "19 checks"
+  },
+  {
+   "n": 3,
+   "station": "probe four shapes",
+   "ok": true,
+   "detail": "4/4 shapes render with their own header"
+  },
+  {
+   "n": 4,
+   "station": "seats self-test",
+   "ok": true,
+   "detail": "7 checks, 7 items"
+  },
+  {
+   "n": 5,
+   "station": "seats table build",
+   "ok": true,
+   "detail": "table built, 9 voice files (rc=0)"
+  },
+  {
+   "n": 6,
+   "station": "gap cards",
+   "ok": true,
+   "detail": "23 cards, 3/11/9"
+  },
+  {
+   "n": 7,
+   "station": "dossier rebuild + tamper refusal",
+   "ok": true,
+   "detail": "core+ops rebuilt twice, byte-identical; tampered record refused"
+  },
+  {
+   "n": 8,
+   "station": "signing self-test",
+   "ok": true,
+   "detail": "4 checks incl. refusal path"
+  },
+  {
+   "n": 9,
+   "station": "records chain",
+   "ok": true,
+   "detail": "6 records, genesis + 5 chained"
+  },
+  {
+   "n": 10,
+   "station": "uc30 fixtures",
+   "ok": true,
+   "detail": "82 fixtures (82 expected rows, 82 report rows), digest_stable 279d5235216ab668"
+  },
+  {
+   "n": 11,
+   "station": "expectation basis",
+   "ok": true,
+   "detail": "82 of 82 rows bound, selftest 5/5"
+  },
+  {
+   "n": 12,
+   "station": "reason reach",
+   "ok": true,
+   "detail": "35 of 37 reason codes; 2 keyed, selftest 7/7"
+  },
+  {
+   "n": 13,
+   "station": "what would make it a pass",
+   "ok": true,
+   "detail": "37 remedies for 37 codes; 0 problems; selftest 5/5"
+  },
+  {
+   "n": 14,
+   "station": "garbage is refused, not thrown",
+   "ok": true,
+   "detail": "353 inputs (23 junk carriers, 330 field substitutions), 0 escapes, 0 verdicts outside the four; selftest 5/5"
+  },
+  {
+   "n": 15,
+   "station": "packet provenance",
+   "ok": true,
+   "detail": "8 checks"
+  },
+  {
+   "n": 16,
+   "station": "lifecycle increment",
+   "ok": true,
+   "detail": "lifecycle v1 stages=13 classes=4 codes=49 records=113 graded=113 ungraded=0 records_sha256=890cccd06f350dd8 set_complete"
+  },
+  {
+   "n": 17,
+   "station": "lifecycle field mutation",
+   "ok": true,
+   "detail": "mutation v1 records_sha256=890cccd06f350dd8 blanks=738 moved=506 silent=2 silent_keys=status,supplier / reverse v1 recor"
+  },
+  {
+   "n": 18,
+   "station": "plan import",
+   "ok": true,
+   "detail": "import self-test 7 checks"
+  },
+  {
+   "n": 19,
+   "station": "card twins",
+   "ok": true,
+   "detail": "23/23 cards survived their lookalike"
+  },
+  {
+   "n": 20,
+   "station": "interop table",
+   "ok": true,
+   "detail": "12 rows: 3 covered, 6 analogous, 3 absent -> interop-report.md"
+  },
+  {
+   "n": 21,
+   "station": "outside worksheet",
+   "ok": true,
+   "detail": "worksheet 12 rows, 7 selftests, example dry-run ok, unfilled form refused"
+  },
+  {
+   "n": 22,
+   "station": "filing channel",
+   "ok": true,
+   "detail": "filing channel: 7 selftests, 0 problems, still empty by others"
+  },
+  {
+   "n": 23,
+   "station": "outreach drafts",
+   "ok": true,
+   "detail": "4 draft(s), clean"
+  },
+  {
+   "n": 24,
+   "station": "roles and permissions",
+   "ok": true,
+   "detail": "9 contributions, 5 roles -> roles-report.md"
+  },
+  {
+   "n": 25,
+   "station": "format lock and schemas",
+   "ok": true,
+   "detail": "locks 0 problems; formats ok"
+  },
+  {
+   "n": 26,
+   "station": "tamper and delete drills",
+   "ok": true,
+   "detail": "10 attack cases behaved as claimed"
+  },
+  {
+   "n": 27,
+   "station": "delegation chains",
+   "ok": true,
+   "detail": "7 chains, seven invariants, plus 3 chains written in AIP field names, all declared findings match; the two-page pdf is exactly what the script builds"
+  },
+  {
+   "n": 28,
+   "station": "page links",
+   "ok": true,
+   "detail": "\"broken\": 0,"
+  },
+  {
+   "n": 29,
+   "station": "every python file parses",
+   "ok": true,
+   "detail": "parses: tree clean, 17 self-checks (base64 in .py/.json/.md, truncation, non-UTF-8, jsonl per line, undeclared prose, tombstones)"
+  },
+  {
+   "n": 30,
+   "station": "audit describes the run",
+   "ok": true,
+   "detail": "6 audit files, commit d795c20, 30 stations; 0 problems, prefix matches/29"
+  }
+ ]
+}

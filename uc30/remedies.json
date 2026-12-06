@@ -1,0 +1,153 @@
+{
+ "note": "One sentence per reason code, saying what to change so the code stops firing. A refusal that does not say what would make it a pass is only a no.",
+ "codes": {
+  "AUTHORITY_NOT_CURRENT": {
+   "en": "Set the item's authority_ref to this run's grant_id, or start a run that cites the grant the item actually used.",
+   "zh": "把该证据项的 authority_ref 改成本次运行的 grant_id；或者重开一次引用它实际所用授权的运行。"
+  },
+  "BATCH_ROOT_ABSENT": {
+   "en": "Write batch.root, computed from the leaves as they stand -- do not type it by hand.",
+   "zh": "写上 batch.root，用现有叶子算出来——不要手填。"
+  },
+  "BATCH_ROOT_MISMATCH": {
+   "en": "Recompute root from the current leaves; if a leaf changed, the root has to change with it.",
+   "zh": "用当前叶子重算 root；叶子改过，root 就必须跟着改。"
+  },
+  "CLAIM_TOO_THIN": {
+   "en": "Give the claim at least three different content words: who did what, to what, on what basis.",
+   "zh": "让主张至少有三个不同的实词：谁、做了什么、对什么、凭什么。"
+  },
+  "CLAIM_UNMAPPED": {
+   "en": "Name an item_id or an evidence item in the claim, so the claim points at something on record.",
+   "zh": "在主张里点名一个 item_id 或证据项，让主张指到记录里的东西上。"
+  },
+  "CONSISTENCY_INVALID": {
+   "en": "Recompute the consistency proof, or point batch.prev at an earlier root that this tree really extends.",
+   "zh": "重算一致性证明，或者把 batch.prev 指向这棵树真正延续的某个更早的根。"
+  },
+  "CONSISTENCY_UNSTATED": {
+   "en": "Write size and root inside batch.prev; if there is no earlier tree, leave prev out entirely rather than empty.",
+   "zh": "在 batch.prev 里写 size 与 root；没有更早的树时，整个 prev 省掉，而不是留空。"
+  },
+  "DUPLICATE_ITEM": {
+   "en": "Merge the two entries that share an item_id, or give one of them an id of its own.",
+   "zh": "把共用同一个 item_id 的两项合并，或者给其中一项新 id。"
+  },
+  "EVIDENCE_TYPE_UNBOUND": {
+   "en": "Write declared_type on the item, equal to the requirement name in lifecycle.requirements that points at it.",
+   "zh": "给该项写 declared_type，值等于 lifecycle.requirements 里指向它的那个要求名。"
+  },
+  "INCLUSION_MISMATCH": {
+   "en": "Recompute the sibling hashes on the proof path from the current leaves.",
+   "zh": "用当前叶子重算证明路径上的兄弟哈希。"
+  },
+  "INCLUSION_PROOF_INVALID": {
+   "en": "Rebuild the inclusion proof: correct path length, siblings in the order the tree gives them.",
+   "zh": "重建包含证明：路径长度要对，兄弟哈希按树的顺序排。"
+  },
+  "JURISDICTION_EVIDENCE_MISSING": {
+   "en": "Add one evidence item per jurisdiction in lifecycle.jurisdictions and point jurisdiction_evidence at each.",
+   "zh": "为 lifecycle.jurisdictions 里每个辖区补一个证据项，并在 jurisdiction_evidence 里各自指到。"
+  },
+  "KIND_NOT_IN_TAXONOMY": {
+   "en": "Change kind to a type the taxonomy already has; the list is in SCOPE.md.",
+   "zh": "把 kind 改成分类型表里已有的类型，表在 SCOPE.md。"
+  },
+  "LIFECYCLE_ABSENT": {
+   "en": "Write lifecycle.stage and a non-empty requirements list; if the stage genuinely does not apply, write stage \"not-applicable\" with a why.",
+   "zh": "写上 lifecycle.stage 与非空的 requirements；确实不适用时，写 stage=\"not-applicable\" 并给出 why。"
+  },
+  "LIFECYCLE_NOT_APPLICABLE_UNREASONED": {
+   "en": "Add a sentence in lifecycle.why saying why this stage does not apply to the work.",
+   "zh": "在 lifecycle.why 里写一句：这个阶段为什么不适用于这份工作。"
+  },
+  "ORDER": {
+   "en": "Move produced_at before batch.committed_at, or commit a later batch that includes the item.",
+   "zh": "把 produced_at 挪到 batch.committed_at 之前，或者提交一个更晚、把该项包含进去的批。"
+  },
+  "ORDER_UNSTATED": {
+   "en": "Write produced_at on every evidence item.",
+   "zh": "给每个证据项写上 produced_at。"
+  },
+  "PASSPORT_MISMATCH": {
+   "en": "Make passport.subject equal this run's subject, or remove the passport.",
+   "zh": "让 passport.subject 等于本次运行的 subject，或者删掉 passport。"
+  },
+  "PREDECESSOR_DIGEST_MALFORMED": {
+   "en": "Write predecessor_digest as sha256:<64 lowercase hex>.",
+   "zh": "把 predecessor_digest 写成 sha256:<64 位小写十六进制>。"
+  },
+  "PREDECESSOR_DIGEST_MISSING": {
+   "en": "Add the sha256 digest of the record that lifecycle.predecessor names.",
+   "zh": "补上 lifecycle.predecessor 所指那份记录的 sha256 摘要。"
+  },
+  "PRODUCER_NOT_ENROLLED": {
+   "en": "Point produced_by at a member id that the registry actually enrols.",
+   "zh": "让 produced_by 指向 registry 里确实登记过的成员 id。"
+  },
+  "REGISTRY_ROOT_MISMATCH": {
+   "en": "Recompute the registry root from the current registry and write that value.",
+   "zh": "用当前 registry 重算注册表根，再把那个值写进去。"
+  },
+  "SCOPE_NOT_COVERING": {
+   "en": "Add the act this item needs to grant.scope, or move the work under a grant that covers it.",
+   "zh": "把该项需要的动作加进 grant.scope，或把这份工作挪到覆盖它的授权下。"
+  },
+  "STAGE_EVIDENCE_MISSING": {
+   "en": "For every name in lifecycle.requirements, point provided at an evidence item that exists.",
+   "zh": "lifecycle.requirements 里每个名字，都要在 provided 里指到一个存在的证据项。"
+  },
+  "STAGE_EVIDENCE_TYPE_MISMATCH": {
+   "en": "Make the item's declared_type equal the requirement name that points at it; if the name is wrong, change the key in provided.",
+   "zh": "让被指项的 declared_type 等于指向它的要求名；名字错的话，改 provided 里的键。"
+  },
+  "STAGE_TRACE_MISSING": {
+   "en": "Write lifecycle.predecessor, naming the record of the stage before this one.",
+   "zh": "写上 lifecycle.predecessor，指向上一阶段那份记录。"
+  },
+  "STAGE_UNKNOWN": {
+   "en": "Set lifecycle.stage to one of the declared stages and give a non-empty requirements list.",
+   "zh": "把 lifecycle.stage 设成已声明的阶段之一，并给非空的 requirements。"
+  },
+  "STAKEHOLDER_EVIDENCE_MISSING": {
+   "en": "For each stakeholder, point stakeholder_evidence at an evidence item that exists.",
+   "zh": "每个 stakeholder 都要在 stakeholder_evidence 里指到一个存在的证据项。"
+  },
+  "STATE_VERSION_MALFORMED": {
+   "en": "Write state_version as v followed by an integer, for example v3.",
+   "zh": "把 state_version 写成 v 加整数，例如 v3。"
+  },
+  "STATE_VERSION_MISSING": {
+   "en": "Write state_version on the record, as v followed by an integer such as v3.",
+   "zh": "在记录上写 state_version。"
+  },
+  "STH_INVALID": {
+   "en": "Re-sign the head with the holder's key; the signature covers version, type, timestamp, size and root as five length-prefixed fields, not the JSON.",
+   "zh": "用持有者的私钥重签树头；签名覆盖版本、类型、时间、大小、根这五段带长度前缀的字节，不是 JSON。"
+  },
+  "STH_KEY_ID_ABSENT": {
+   "en": "Write key_id on the head: the digest of the public key, computed the way key_id_of does.",
+   "zh": "给树头写 key_id：公钥的摘要，算法同 key_id_of。"
+  },
+  "STH_KEY_ID_MISMATCH": {
+   "en": "Make sth.key_id equal the key_id computed from the trusted public key you pass with --sth-key.",
+   "zh": "让 sth.key_id 等于用 --sth-key 传入的受信公钥算出的 key_id。"
+  },
+  "STH_MISMATCH": {
+   "en": "Make the head's size and root equal this batch's size and root.",
+   "zh": "让树头的 size 与 root 等于本批的 size 与 root。"
+  },
+  "STH_UNVERIFIABLE": {
+   "en": "Pass --sth-key with the trusted public key; without one this bench will not pretend it verified a signature.",
+   "zh": "用 --sth-key 传入受信公钥；没有公钥，本台不会假装验过签名。"
+  },
+  "STRUCTURE_INVALID": {
+   "en": "Fill in fields and types as uc30-record.schema.json requires; the message names the first one that fails.",
+   "zh": "按 uc30-record.schema.json 补齐字段与类型；消息里点的是第一个不合格的。"
+  },
+  "VERIFIER_INCOMPLETE": {
+   "en": "Write verifier.name, verifier.version, and at least one address a reader can check.",
+   "zh": "写上 verifier.name、verifier.version，以及至少一个读者能核的地址。"
+  }
+ }
+}

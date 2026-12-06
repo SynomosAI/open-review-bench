@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T11:05:15+0800",
+ "at": "2026-12-06T11:34:25+0800",
  "stations": [
   {
    "station": "environment",
@@ -154,6 +154,24 @@
    }
   },
   {
+   "station": "what would make it a pass",
+   "ok": true,
+   "detail": "37 remedies for 37 codes; 0 problems; selftest 5/5",
+   "extra": {
+    "remedies": 37,
+    "codes": 37
+   }
+  },
+  {
+   "station": "garbage is refused, not thrown",
+   "ok": true,
+   "detail": "353 inputs (23 junk carriers, 330 field substitutions), 0 escapes, 0 verdicts outside the four; selftest 5/5",
+   "extra": {
+    "inputs": 353,
+    "escapes": 0
+   }
+  },
+  {
    "station": "packet provenance",
    "ok": true,
    "detail": "8 checks",
@@ -263,10 +281,19 @@
     "tree": 0,
     "selftest": 0
    }
+  },
+  {
+   "station": "audit describes the run",
+   "ok": true,
+   "detail": "6 audit files, commit d795c20, 30 stations; 0 problems, prefix matches/29",
+   "extra": {
+    "files": 6,
+    "stations": 30
+   }
   }
  ],
- "passed": 27,
+ "passed": 30,
  "skipped": 0,
  "failed": 0,
- "total": 27
+ "total": 30
 }

@@ -738,7 +738,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "b9b4191b9c0ed1acacf84ca6f3586e36f00532ebd7de251c2100c85b380ce60c",
+      "sha256": "8d260333153eab2517039fcc4a2f262f1cdf7e74982f3229519e66e1d1806ab3",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-06",
@@ -772,6 +772,14 @@
         {
           "on": "2026-12-06",
           "why": "station reason reach now also runs the keyed cases and asserts two keyed codes"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "station what would make it a pass added to the battery"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "two stations added: garbage is refused, and the audit describes the run"
         }
       ]
     },
@@ -852,6 +860,63 @@
         {
           "on": "2026-12-06",
           "why": "the reason-reach count stopped at 34 of 37 and two of the three were explained as unreachable by design; that explanation was true but left the guards untested, and an untested guard is a guess"
+        }
+      ]
+    },
+    {
+      "id": "R26",
+      "requirement": "every reason code must say what would make it a pass, in English and Chinese, and the table must fail when a code arrives without its sentence or a sentence outlives its code",
+      "task": "a refusal tells the reader what to change, not only where they failed",
+      "outcome": "O3",
+      "deliverable": "uc30/tools/remedies.py",
+      "sha256": "936a59dc28766a311068bd03adade5a08ed93e32408cebbdcebbcac27330f760",
+      "command": "python uc30/tools/remedies.py",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-06",
+      "review_scope": "37 codes, 37 remedies; the check fails on a code with no sentence, a sentence for a code the checker never raises, a stub under six words or ten characters, and a leftover TODO; five selftests; docs/remedies.md and .zh-CN.md are rendered from the table, not typed twice; a wrong remedy is worse than none, so each names the field to change",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "the reason-reach work made every code executable and none of them explained itself; a stranger reading STH_MISMATCH had to open the checker to learn that the head's size and root must equal the batch's"
+        }
+      ]
+    },
+    {
+      "id": "R27",
+      "requirement": "the judge must refuse a malformed record rather than raise on it: a deterministic run over junk carriers and every field substitution must produce one of the three verdicts with a code the checker defines, and zero exceptions",
+      "task": "invalid input is refused, not crashed on",
+      "outcome": "O3",
+      "deliverable": "uc30/tools/robust.py",
+      "sha256": "0e61f1e7c0b0f22061224c1a41e1e0527c14848d18211e537e67bf3b348f31dc",
+      "command": "python uc30/tools/robust.py",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-06",
+      "review_scope": "23 junk carriers and 330 field substitutions over one real record; before the wrapper in check() 31 of the 330 escaped as TypeError or ValueError; now zero, and every answer is PASS/FAIL/NOT EVALUABLE with a code from the checker's own set; five selftests including one that injects a raising judge",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "the audit asked whether invalid input is rejected and could not answer it; a five-line probe found 31 escapes, which is the difference between a judge that refuses and a judge that stops"
+        }
+      ]
+    },
+    {
+      "id": "R28",
+      "requirement": "stage one of the evolution plan is a read-only audit a stranger can repeat: environment, per-station results, reproducibility, dependencies and security findings must be generated from the report that was actually written, and every station name and verdict in them must match it",
+      "task": "the audit describes the run instead of sitting beside it",
+      "outcome": "O2",
+      "deliverable": "audit.py",
+      "sha256": "b63bd5fe38a085948466a6b4740021733a0efb4d01ee4103f4bc1774c070f8d7",
+      "command": "python audit.py --check",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-06",
+      "review_scope": "six files under audit/ generated from acceptance_report.json; --check refuses a missing file, a station that passes with an empty detail, a station in one and not the other, and a verdict that disagrees; the audit names evidence level E2 and says the outside count is still 0",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "the plan's first stage asks for audit/environment.json, test-results.json, test-results.md, reproducibility-report.md, dependency-report.md and security-findings.md; the battery already produced the numbers, and nothing turned them into the files the plan names"
         }
       ]
     }

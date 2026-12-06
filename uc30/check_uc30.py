@@ -596,6 +596,19 @@ def fields(doc):
 
 
 def check(doc):
+    # A judge that raises on a malformed record has not refused it; it has stopped. A mutation run over
+    # 330 field substitutions found 31 that escaped as TypeError or ValueError -- a proof that was a
+    # string, a null where a list belonged -- because structure() checks the parts it knows about and
+    # cannot anticipate every type. The wrapper is not a substitute for those checks: it is the promise
+    # that whatever they miss, the verdict is still one of the four and never an exception. The message
+    # says "could not be read", so a wrapper that hides a real bug is visible as a wrapper.
+    try:
+        return _check(doc)
+    except Exception as ex:
+        return 'FAIL', 'STRUCTURE_INVALID', 'the record could not be read: %s: %s' % (type(ex).__name__, ex)
+
+
+def _check(doc):
     f = fields(doc)
     for k in SEQ:
         if f[k][0] == 'fail':

@@ -125,3 +125,6 @@ The count is now **35 of 37 by fixture and 2 more by key, none by neither**, so 
 exits zero: every reason code has a route that executes it. That is the end of this line of work, not the
 end of the question -- see "What this does not prove" above.
 
+## What each code asks for
+
+Reaching a code is the first half; the second is that the reader knows what to change. `docs/remedies.md` carries one sentence per code, English and Chinese, rendered from `uc30/remedies.json` by `uc30/tools/remedies.py --render`, and the twenty-eighth station fails when a code arrives without its sentence.

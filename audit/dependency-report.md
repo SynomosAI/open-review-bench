@@ -1,0 +1,9 @@
+# Dependencies
+
+From `requirements.txt`, version as imported on this machine.
+
+| declared | resolves to |
+|---|---|
+| `cryptography>=42.0` | 51.0.1 |
+
+Nothing here is pinned by hash. A pinned hash would say which bytes ran; this table says which version did, which is weaker and is written down rather than implied.

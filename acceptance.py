@@ -949,6 +949,73 @@ def s_reason_reach():
         "with_a_key": keyed}
 
 
+def s_remedies():
+    """Does every refusal say what would make it a pass?
+
+    A code with no sentence behind it tells a stranger where they failed and nothing else. The station runs
+    the table check and the tool's own selftest, and pins the count to the number of codes the checker
+    defines, so a new code that arrives without its answer fails here rather than in a reader's hands.
+    """
+    tool = os.path.join("uc30", "tools", "remedies.py")
+    r = run([PY, tool])
+    m = re.search(r"(\d+) remedies for (\d+) codes; (\d+) problems", r["out"] or "")
+    r2 = run([PY, tool, "--selftest"])
+    s = re.search(r"self-test (\d+)/(\d+)", r2["out"] or "")
+    ok_self = bool(s) and s.group(1) == s.group(2) and r2["rc"] == 0
+    ok = r["rc"] == 0 and bool(m) and m.group(1) == m.group(2) and m.group(3) == "0" and ok_self
+    return ok, "%s; selftest %s" % (
+        m.group(0) if m else "no table count: " + (r["out"] or r["err"])[-120:],
+        "%s/%s" % (s.group(1), s.group(2)) if s else "missing"), {
+        "remedies": int(m.group(1)) if m else 0, "codes": int(m.group(2)) if m else 0}
+
+
+def s_robust():
+    """Does the judge refuse garbage, or fall over on it?
+
+    330 field substitutions over one real record, plus 23 junk carriers, all deterministic. An escape is a
+    verdict that never happened: a traceback instead of a refusal. The station pins zero escapes and that
+    every answer is one of the three verdicts with a code the checker itself defines.
+    """
+    tool = os.path.join("uc30", "tools", "robust.py")
+    r = run([PY, tool])
+    m = re.search(r"(\d+) inputs .*, (\d+) escapes, (\d+) verdicts outside the four", r["out"] or "")
+    r2 = run([PY, tool, "--selftest"])
+    s = re.search(r"self-test (\d+)/(\d+)", r2["out"] or "")
+    ok_self = bool(s) and s.group(1) == s.group(2) and r2["rc"] == 0
+    ok = r["rc"] == 0 and bool(m) and m.group(2) == "0" and m.group(3) == "0" and ok_self
+    return ok, "%s; selftest %s" % (
+        m.group(0) if m else "no count: " + (r["out"] or r["err"])[-120:],
+        "%s/%s" % (s.group(1), s.group(2)) if s else "missing"), {
+        "inputs": int(m.group(1)) if m else 0, "escapes": int(m.group(2)) if m else -1}
+
+
+def s_audit():
+    """Is the audit in audit/ describing the run that just happened, or a memory of one?
+
+    Stage one of the plan asks for a read-only audit a stranger can repeat. The station does not re-run the
+    battery; it checks that the six files exist and that every station name and verdict in them matches
+    acceptance_report.json exactly -- so an audit cannot quietly drop the station that failed.
+    """
+    r = run([PY, "audit.py", "--check"])
+    m = re.search(r"(\d+) audit files, commit (\w+), (\d+) stations; (\d+) problems", r["out"] or "")
+    ok = r["rc"] == 0 and bool(m) and m.group(4) == "0"
+    note = ""
+    try:
+        aud = json.load(open(os.path.join("audit", "test-results.json"), encoding="utf-8"))
+        # The audit was written by a complete run; this one has not finished. Its own line -- the station
+        # reading the file -- is skipped on both sides, because whether it passed is what this is deciding.
+        aud_rows = [s for s in aud["stations"] if s["station"] != "audit describes the run"]
+        same_names = [s["station"] for s in aud_rows] == [x["station"] for x in results]
+        same_verdicts = all(bool(a["ok"]) == bool(x["ok"]) for a, x in zip(aud_rows, results))
+        ok = ok and same_names and same_verdicts
+        note = ", prefix %s/%s" % ("matches" if same_names and same_verdicts else "does NOT match",
+                                   len(aud_rows))
+    except Exception as e:
+        ok, note = False, ", cannot read audit: %s" % e
+    return ok, (m.group(0) if m else (r["out"] or r["err"]).strip()[-140:]) + note, {
+        "files": int(m.group(1)) if m else 0, "stations": int(m.group(3)) if m else 0}
+
+
 def s_import():
     r = run([PY, "import_plan.py", "--selftest"])
     ok = r["rc"] == 0 and "7 checks passed" in r["out"]
@@ -1096,6 +1163,8 @@ def main(argv=None):
     station("uc30 fixtures", s_uc30)
     station("expectation basis", s_expect_basis)
     station("reason reach", s_reason_reach)
+    station("what would make it a pass", s_remedies)
+    station("garbage is refused, not thrown", s_robust)
     station("packet provenance", s_provenance)
     station("lifecycle increment", s_lifecycle)
     station("lifecycle field mutation", s_lifecycle_fields)
@@ -1111,6 +1180,7 @@ def main(argv=None):
     station("delegation chains", s_delegation)
     station("page links", s_links)
     station("every python file parses", s_parses)
+    station("audit describes the run", s_audit)
     if not a.ci:
         station("pinned theory texts", s_pins)
 

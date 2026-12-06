@@ -1,4 +1,4 @@
-# Acceptance run 2026-12-06T11:05:15+0800
+# Acceptance run 2026-12-06T11:34:25+0800
 
 | # | station | result | detail |
 |---|---|---|---|
@@ -14,23 +14,26 @@
 | 10 | uc30 fixtures | PASS | 82 fixtures (82 expected rows, 82 report rows), digest_stable 279d5235216ab668 |
 | 11 | expectation basis | PASS | 82 of 82 rows bound, selftest 5/5 |
 | 12 | reason reach | PASS | 35 of 37 reason codes; 2 keyed, selftest 7/7 |
-| 13 | packet provenance | PASS | 8 checks |
-| 14 | lifecycle increment | PASS | lifecycle v1 stages=13 classes=4 codes=49 records=113 graded=113 ungraded=0 records_sha256=890cccd06f350dd8 set_complete |
-| 15 | lifecycle field mutation | PASS | mutation v1 records_sha256=890cccd06f350dd8 blanks=738 moved=506 silent=2 silent_keys=status,supplier / reverse v1 recor |
-| 16 | plan import | PASS | import self-test 7 checks |
-| 17 | card twins | PASS | 23/23 cards survived their lookalike |
-| 18 | interop table | PASS | 12 rows: 3 covered, 6 analogous, 3 absent -> interop-report.md |
-| 19 | outside worksheet | PASS | worksheet 12 rows, 7 selftests, example dry-run ok, unfilled form refused |
-| 20 | filing channel | PASS | filing channel: 7 selftests, 0 problems, still empty by others |
-| 21 | outreach drafts | PASS | 4 draft(s), clean |
-| 22 | roles and permissions | PASS | 9 contributions, 5 roles -> roles-report.md |
-| 23 | format lock and schemas | PASS | locks 0 problems; formats ok |
-| 24 | tamper and delete drills | PASS | 10 attack cases behaved as claimed |
-| 25 | delegation chains | PASS | 7 chains, seven invariants, plus 3 chains written in AIP field names, all declared findings match; the two-page pdf is exactly what the script builds |
-| 26 | page links | PASS | "broken": 0, |
-| 27 | every python file parses | PASS | parses: tree clean, 17 self-checks (base64 in .py/.json/.md, truncation, non-UTF-8, jsonl per line, undeclared prose, tombstones) |
+| 13 | what would make it a pass | PASS | 37 remedies for 37 codes; 0 problems; selftest 5/5 |
+| 14 | garbage is refused, not thrown | PASS | 353 inputs (23 junk carriers, 330 field substitutions), 0 escapes, 0 verdicts outside the four; selftest 5/5 |
+| 15 | packet provenance | PASS | 8 checks |
+| 16 | lifecycle increment | PASS | lifecycle v1 stages=13 classes=4 codes=49 records=113 graded=113 ungraded=0 records_sha256=890cccd06f350dd8 set_complete |
+| 17 | lifecycle field mutation | PASS | mutation v1 records_sha256=890cccd06f350dd8 blanks=738 moved=506 silent=2 silent_keys=status,supplier / reverse v1 recor |
+| 18 | plan import | PASS | import self-test 7 checks |
+| 19 | card twins | PASS | 23/23 cards survived their lookalike |
+| 20 | interop table | PASS | 12 rows: 3 covered, 6 analogous, 3 absent -> interop-report.md |
+| 21 | outside worksheet | PASS | worksheet 12 rows, 7 selftests, example dry-run ok, unfilled form refused |
+| 22 | filing channel | PASS | filing channel: 7 selftests, 0 problems, still empty by others |
+| 23 | outreach drafts | PASS | 4 draft(s), clean |
+| 24 | roles and permissions | PASS | 9 contributions, 5 roles -> roles-report.md |
+| 25 | format lock and schemas | PASS | locks 0 problems; formats ok |
+| 26 | tamper and delete drills | PASS | 10 attack cases behaved as claimed |
+| 27 | delegation chains | PASS | 7 chains, seven invariants, plus 3 chains written in AIP field names, all declared findings match; the two-page pdf is exactly what the script builds |
+| 28 | page links | PASS | "broken": 0, |
+| 29 | every python file parses | PASS | parses: tree clean, 17 self-checks (base64 in .py/.json/.md, truncation, non-UTF-8, jsonl per line, undeclared prose, tombstones) |
+| 30 | audit describes the run | PASS | 6 audit files, commit d795c20, 30 stations; 0 problems, prefix matches/29 |
 
-27 of 27 stations passed.
+30 of 30 stations passed.
 
 ## What this does not prove
 
