@@ -60,9 +60,21 @@ def one(url, tries=3, timeout=20, pause=5):
                 return rec
         except urllib.error.HTTPError as e:
             rec["errors"].append("HTTP %s" % e.code)
-            rec.update(status=e.code, final_url=getattr(e, "url", url), bytes=0,
-                       door=bool(DOOR.search(getattr(e, "url", url) or "")),
-                       outcome="answered_error")
+            # A 404 says the page is not there. A 500 says the server is having a bad minute, and
+            # one bad minute is not evidence about a page. Treating them alike wrote a declared
+            # page off after a single 500 on 2026-12-06, while the same URL answered 200 to curl
+            # seconds later. 4xx (outside 429) is an answer; 5xx and 429 are not, and are looked at
+            # again with the same patience as a connection that never opens.
+            if e.code < 500 and e.code != 429:
+                rec.update(status=e.code, final_url=getattr(e, "url", url), bytes=0,
+                           door=bool(DOOR.search(getattr(e, "url", url) or "")),
+                           outcome="answered_error")
+                return rec
+            if attempt + 1 < tries:
+                time.sleep(pause)
+                continue
+            rec.update(status=e.code, final_url=getattr(e, "url", url), bytes=0, door=False,
+                       outcome="unreachable_this_run", error=rec["errors"][-1])
             return rec
         except Exception as e:  # noqa: BLE001
             rec["errors"].append(type(e).__name__)
@@ -188,6 +200,43 @@ def selftest():
         m["counts"]["reached"] += 1
 
     checks.append(("counts that do not add up are refused", mutated(miscount) != []))
+
+    # What a status code means, tested against a server that gives one on purpose.
+    import threading
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+    def server(code):
+        class H(BaseHTTPRequestHandler):
+            def do_GET(self):
+                self.send_response(code)
+                self.send_header("Content-Length", "1")
+                self.end_headers()
+                self.wfile.write(b"x")
+
+            def log_message(self, *a):
+                pass
+
+        srv = ThreadingHTTPServer(("127.0.0.1", 0), H)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        return srv, "http://127.0.0.1:%d/page" % srv.server_port
+
+    srv, u = server(500)
+    try:
+        r = one(u, tries=2, timeout=5, pause=0)
+        checks.append(("a 500 is looked at twice and recorded as no answer, not as a missing page",
+                       r["outcome"] == "unreachable_this_run" and r["status"] == 500 and r["looks"] == 2))
+    finally:
+        srv.shutdown()
+        srv.server_close()
+
+    srv, u = server(404)
+    try:
+        r = one(u, tries=3, timeout=5, pause=0)
+        checks.append(("a 404 is an answer, taken once, and called missing",
+                       r["outcome"] == "answered_error" and r["status"] == 404 and r["looks"] == 1))
+    finally:
+        srv.shutdown()
+        srv.server_close()
 
     ok = all(v for _, v in checks)
     for n, v in checks:

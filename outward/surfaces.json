@@ -176,8 +176,8 @@
    "blog.sigstore.dev": 1,
    "c2pa.org": 1,
    "codeload.github.com": 1,
-   "dl.acm.org": 1,
    "microsoft.github.io": 1,
+   "par.nsf.gov": 1,
    "scorecard.dev": 1,
    "slsa.dev": 1,
    "softsensor.ai": 1,
@@ -217,10 +217,6 @@
    "https://datatracker.ietf.org/doc/html/draft-stone-aivs": [
     "COMPETITORS.md",
     "docs/orgs.md"
-   ],
-   "https://dl.acm.org/doi/pdf/10.1145/3548606.3560596": [
-    "docs/key-revocation.md",
-    "docs/key-revocation.zh-CN.md"
    ],
    "https://doc.biscuitsec.org/": [
     "COMPETITORS.zh-CN.md"
@@ -423,6 +419,10 @@
    ],
    "https://openfga.dev/docs/concepts": [
     "COMPETITORS.md"
+   ],
+   "https://par.nsf.gov/biblio/10470793": [
+    "docs/key-revocation.md",
+    "docs/key-revocation.zh-CN.md"
    ],
    "https://raw.githubusercontent.com/KaushikKC/verievals/main/README.md": [
     "COMPETITORS.md"

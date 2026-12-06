@@ -25,8 +25,8 @@ Today the declaration is **152 pages, 90 URLs, 108 commands**. Counts by domain:
 | blog.sigstore.dev | 1 |
 | c2pa.org | 1 |
 | codeload.github.com | 1 |
-| dl.acm.org | 1 |
 | microsoft.github.io | 1 |
+| par.nsf.gov | 1 |
 | scorecard.dev | 1 |
 | slsa.dev | 1 |
 | softsensor.ai | 1 |

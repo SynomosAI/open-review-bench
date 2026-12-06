@@ -51,4 +51,4 @@ python offline_verifier/verify.py --report reports/ORB-REPORT-0001.json \
 - TUF 常见问题"服务器和密钥被攻破会怎样"—— https://theupdateframework.org/docs/faq/
 - Sigstore 安全模型（短寿命证书与透明日志）—— https://docs.sigstore.dev/about/security/
 - Sigstore 可信时间与十分钟证书 —— https://blog.sigstore.dev/trusted-time/
-- 《Sigstore: Software Signing for Everybody》（以 TUF 为信任根、无需撤销列表）—— https://dl.acm.org/doi/pdf/10.1145/3548606.3560596
+- 《Sigstore: Software Signing for Everybody》（CCS '22；以 TUF 为信任根、无需撤销列表）—— DOI 10.1145/3548606.3560596，公开副本见 NSF 存档：https://par.nsf.gov/biblio/10470793

@@ -87,5 +87,6 @@ signing is a key whose retirement was not real.
 - Sigstore security model, short-lived certificates and the transparency log --
   https://docs.sigstore.dev/about/security/
 - Sigstore, trusted time and ten-minute certificates -- https://blog.sigstore.dev/trusted-time/
-- "Sigstore: Software Signing for Everybody", TUF as root of trust and revocations without lists --
-  https://dl.acm.org/doi/pdf/10.1145/3548606.3560596
+- "Sigstore: Software Signing for Everybody", CCS '22 -- TUF as root of trust, revocations without
+  lists -- DOI 10.1145/3548606.3560596, public copy in the NSF archive:
+  https://par.nsf.gov/biblio/10470793
