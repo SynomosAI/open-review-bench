@@ -244,6 +244,37 @@ def match(text, gaps, subjects):
 MAX_TEXT = 8000   # longer than this gets one fixed answer instead of a scan
 
 
+def missing_inputs(text):
+    """What the issue did not bring, said in the reply instead of only in the template.
+
+    The template asks for evidence and a negative control and nobody has to fill either in; the reply used
+    to answer a bare sentence and never say that half of what a human needs was absent. Asking for it in a
+    template nobody is held to is not asking.
+    """
+    t = (text or "").lower()
+    out = []
+    if not (re.search(r"https?://", t) or re.search(r"evidence\s*:", t) or "evidence line" in t
+            or re.search(r"hash\b", t) or "expected output" in t or "result=" in t):
+        out.append("an evidence line - a link, a command, an expected output, or a hash")
+    if not ("negative control" in t or "must be rejected" in t or "should be rejected" in t
+            or "control:" in t):
+        out.append("a negative control - a case that must be rejected")
+    return out
+
+
+def _finish(kind, body, text):
+    """Every reply goes through here, so the missing-parts line cannot be forgotten in one branch."""
+    miss = missing_inputs(text)
+    if miss and kind != "unknown-empty":
+        body = list(body)
+        i = body.index(MACHINE_STAMP) if MACHINE_STAMP in body else len(body)
+        both = len(miss) == 2
+        body[i:i] = ["", "**What this issue did not bring:** " + "; ".join(miss) + ". " +
+                     ("This reply judges neither, and cannot: a person needs them." if both else
+                      "This reply does not judge it, and cannot: a person needs it."), ""]
+    return kind, (chr(10) if kind == "unknown-human" else "\n").join(body)
+
+
 def reply(text, gaps, subjects, records_path):
     """Four fixed formats, one per outcome. Shape never varies inside a kind."""
     if len(text) > MAX_TEXT:
@@ -251,7 +282,7 @@ def reply(text, gaps, subjects, records_path):
                 "| What happened | What to do |", "|---|---|",
                 "| the text is %d characters, over the %d limit | send one sentence, or one clause, per issue |" % (len(text), MAX_TEXT),
                 "", "**Next:** cut it to the one claim you want looked at.", "", MACHINE_STAMP, "", footer(len(gaps))]
-        return "unknown-human", chr(10).join(body)
+        return _finish("unknown-human", body, text)
 
     cards, subj = match(text, gaps, subjects)
 
@@ -273,7 +304,7 @@ def reply(text, gaps, subjects, records_path):
             "",
             MACHINE_STAMP, "", footer(len(gaps)),
         ]
-        return "unknown-empty", "\n".join(body)
+        return _finish("unknown-empty", body, text)
 
     if cards:
         rows = ["| Gap | Field | Why we cannot decide | Who could close it | What we have |",
@@ -297,7 +328,7 @@ def reply(text, gaps, subjects, records_path):
             "",
             MACHINE_STAMP, "", footer(len(gaps)),
         ]
-        return "known-gap", "\n".join(body)
+        return _finish("known-gap", body, text)
 
     if subj:
         rows = ["| Subject | Pull the whole history |", "|---|---|"]
@@ -315,7 +346,7 @@ def reply(text, gaps, subjects, records_path):
             "",
             MACHINE_STAMP, "", footer(len(gaps)),
         ]
-        return "known-subject", "\n".join(body)
+        return _finish("known-subject", body, text)
 
     body = [
         "### `HUMAN` — nothing matched, a person has to look",
@@ -332,7 +363,7 @@ def reply(text, gaps, subjects, records_path):
         "",
         MACHINE_STAMP, "", footer(len(gaps)),
     ]
-    return "unknown", "\n".join(body)
+    return _finish("unknown", body, text)
 
 
 def selftest():
@@ -350,6 +381,12 @@ def selftest():
     k4, t4 = reply("", gaps, subjects, "records/all.jsonl")
     checks["empty_asks_for_object"] = k4 == "unknown-empty" and "`EMPTY`" in t4
     alltext = t1 + t2 + t3 + t4
+    k5, t5 = reply("the stage_evidence field is never checked\n\nEvidence: https://example.org/x "
+                   "python probe.py --selftest result=PASS\nNegative control: a forged receipt must be rejected",
+                   gaps, subjects, "records/all.jsonl")
+    checks["a_bare_sentence_is_told_what_it_did_not_bring"] = (
+        "did not bring" in t1 and "evidence line" in t1 and "negative control" in t1)
+    checks["a_full_issue_is_not_nagged"] = "did not bring" not in t5
     checks["never_claims_a_verdict"] = "not a verdict" in alltext.lower() and "not a review" in alltext.lower()
     checks["states_its_permissions"] = alltext.count("May not") == 4 and "approve" in alltext
     checks["one_shape_per_outcome"] = all("### `" in x for x in (t1, t2, t3, t4))

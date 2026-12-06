@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 165,
+  "count": 167,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -89,6 +89,8 @@
    "docs/neighbour-verifier-run.zh-CN.md",
    "docs/no-benchmark-scores.md",
    "docs/orgs.md",
+   "docs/outsider-run.md",
+   "docs/outsider-run.zh-CN.md",
    "docs/outward.md",
    "docs/pins.md",
    "docs/pins.zh-CN.md",
@@ -310,6 +312,8 @@
     "spec/sources/v1.0.md"
    ],
    "https://github.com/SynomosAI/open-review-bench.git": [
+    "docs/outsider-run.md",
+    "docs/outsider-run.zh-CN.md",
     "docs/stranger-dry-run.md",
     "docs/stranger-dry-run.zh-CN.md",
     "spec/sources/v1.0.md"
@@ -530,7 +534,7 @@
   }
  },
  "commands": {
-  "count": 121,
+  "count": 122,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -613,9 +617,15 @@
     "docs/self-diagnosis.zh-CN.md"
    ],
    "docs/number_check.py --check": [
+    "docs/outsider-run.md",
+    "docs/outsider-run.zh-CN.md",
     "docs/test-validity.md",
     "docs/test-validity.zh-CN.md",
     "validity/test-quality-report.md"
+   ],
+   "docs/number_check.py --sweep": [
+    "docs/outsider-run.md",
+    "docs/outsider-run.zh-CN.md"
    ],
    "dossier/approval_dossier.py --out --records --subject": [
     "README.md"
@@ -668,7 +678,9 @@
     "README.zh-CN.md",
     "STATUS.md",
     "STATUS.zh-CN.md",
-    "docs/coverage.md"
+    "docs/coverage.md",
+    "docs/outsider-run.md",
+    "docs/outsider-run.zh-CN.md"
    ],
    "human_sign.py": [
     "CONTRIBUTING.md",
@@ -865,7 +877,9 @@
     "PANORAMA.md",
     "PANORAMA.zh-CN.md",
     "TRY.md",
-    "TRY.zh-CN.md"
+    "TRY.zh-CN.md",
+    "docs/outsider-run.md",
+    "docs/outsider-run.zh-CN.md"
    ],
    "probe.py --out --text-file": [
     "docs/first-neighbour-run.md",
@@ -876,6 +890,8 @@
     "FORMATS.md",
     "FORMATS.zh-CN.md",
     "REPORTS.md",
+    "docs/outsider-run.md",
+    "docs/outsider-run.zh-CN.md",
     "spec/sources/v1.0.md"
    ],
    "probe.py --text": [

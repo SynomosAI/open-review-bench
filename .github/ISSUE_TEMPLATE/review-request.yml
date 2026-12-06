@@ -1,5 +1,5 @@
 name: Review request
-description: One claim, one sentence, with a negative control if you have one
+description: One claim, one sentence. Evidence and a negative control are optional - the reply says which parts are missing
 title: "[claim] "
 body:
   - type: textarea
@@ -13,9 +13,9 @@ body:
     id: evidence
     attributes:
       label: Evidence
-      description: Links, commands, expected output, sample files with hashes.
+      description: Links, commands, expected output, sample files with hashes. Optional - if you leave it out the reply says so, and says it cannot judge the claim.
   - type: textarea
     id: negative
     attributes:
       label: Negative control
-      description: A case that must be rejected, if one exists. Missing evidence is not a pass.
+      description: A case that must be rejected. Optional - if you leave it out the reply says so. Missing evidence is not a pass.

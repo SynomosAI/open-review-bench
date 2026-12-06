@@ -68,7 +68,7 @@ That is the most useful thing you can send us. Open the issue and say "this shou
 | Level | What it costs you | What it produces |
 |---|---|---|
 | Say one sentence | a minute | a machine reply |
-| Rerun a check | ten minutes, `pip install cryptography` | your own output, which you can paste back |
+| Rerun a check | ten minutes, `git` and Python only | your own output, which you can paste back - the three commands, the outputs, and what counts as a receipt are on [docs/outsider-run.md](docs/outsider-run.md) |
 | Witness independently | nothing, but only you can do it | the only thing that can turn a record into a verified one |
 
 Contact: post in the repo. We do not run a mailing list, and we do not claim endorsements from any organisation.

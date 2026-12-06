@@ -1518,3 +1518,28 @@ dated entry quoting an old number must pass without taking a real stale number w
 What this does not do: it reads counts, not claims. A page can be wrong about everything else and pass, and a
 count written in words ("two dozen cards") is invisible to it. It closes the particular hole that survived three
 rounds of hand-fixing, and nothing wider.
+
+## day 64 - the invitation was a sentence, and its reply never said what was missing
+
+Four rounds of counting our own table produced four numbers and no outside receipt. The reason is not only that
+nobody came: the door asked for things nobody had to bring, and answered as if they had. The issue template
+asks for evidence and a negative control, both optional, and the reply answered a bare sentence without noting
+that half of what a person needs was absent. Asking in a template nobody is held to is not asking.
+
+So the reply now names it: a sentence with no evidence line and no negative control is answered as before, and
+then told, in one line before the machine stamp, which of the two it did not bring and that this reply judges
+neither. Two self-test lines keep it from becoming noise in the other direction: a bare sentence must be told,
+and a full issue must not be nagged. The template now says both fields are optional and that the reply will say
+so, which is the same fact from the other side.
+
+There is also a page for the run itself, `docs/outsider-run.md` (and its Chinese twin): three steps, the exact
+commands, the expected output, and what counts as a receipt - the commands, the exit codes and the output
+including the parts that failed. It says what we will not do with a paste: not edit it, not summarise it into a
+PASS, not quote it as an endorsement.
+
+The page opens by saying that it has produced zero outside receipts so far, and that the one end-to-end walk on
+file is mine. A page that invited strangers while implying somebody had already come would be the same error as
+a count typed into a string.
+
+What this does not do: it does not make anyone run it. The only thing that changes the `verified_by` column is a
+person with no relation to us pasting their own output, and no amount of page-writing substitutes for that.
