@@ -540,7 +540,7 @@
   }
  },
  "commands": {
-  "count": 123,
+  "count": 124,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -575,6 +575,10 @@
     "audit/reproducibility-report.md"
    ],
    "competitors/check.py --check": [
+    "docs/what-an-action-is.md",
+    "docs/what-an-action-is.zh-CN.md"
+   ],
+   "competitors/check.py --restamp": [
     "docs/what-an-action-is.md",
     "docs/what-an-action-is.zh-CN.md"
    ],
@@ -1011,6 +1015,7 @@
     "outreach/FG-TIDA-input-draft.zh-CN.md"
    ],
    "uc30/check_uc30.py": [
+    "TRIAL.md",
     "docs/uc30.md",
     "docs/what-an-action-is.md",
     "docs/what-an-action-is.zh-CN.md"

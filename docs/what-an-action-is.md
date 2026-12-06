@@ -45,3 +45,25 @@ Four of eleven have no counterpart, and two of those - the session and the cost 
 **A row here can cover a whole evaluation.** Their format would write one row per tool call; ours writes one per command, and `uc30/check_uc30.py` on one fixture decides 82 artefacts inside a single row. So the granularity gap from the crosswalk page is now named precisely and still open: we have commands, they have operations, and nothing here counts operations inside a run.
 
 **The two rows that look identical are the weakest evidence in the log.** Rows 1 and 2 are the same command run twice by the same operator, which shows determinism and nothing about correctness. The row that carries the verdict - FAIL, STATE_VERSION_MISSING - is the instrument's word, and the instrument has no outside reader.
+
+## Repairing a log has a name
+
+An action log records what it read. Some of what it reads is edited every round - the table of
+competitors is the obvious case - so the log goes stale on purpose, not by accident. For three
+rounds I repaired that by hand: recompute a digest, re-time a row, re-chain the file. It worked,
+and it was the wrong shape. A repair done inside a fix-up cannot be told apart from a forgery by
+anyone reading the result, and the act that should be declared ends up hidden inside the act that
+fixes a failure.
+
+`python competitors/check.py --restamp` is that repair with a name. It re-reads the files the logs
+name, rewrites only the digests that moved, re-times only the rows it touched, re-chains both logs,
+and prints what it replaced: log, row, path, old digest prefix, new digest prefix. It does not
+touch what a row says it saw, and it refuses to invent - a file that is not on disk is reported as
+missing and exits 2 rather than being skipped. Two self-checks hold it: with one digest corrupted
+in a scratch copy it reports exactly that one path and nothing else; run twice it changes nothing
+and leaves the file byte-identical.
+
+What it still does not do: decide whether a read *should* have been made. That is the day-74
+question and this round does not answer it; it only stops the answer being delivered by
+hand-editing. The row that reads the competitor table will go stale again next round, and the
+record of that will now be a command anyone can re-run rather than an edit nobody can audit.

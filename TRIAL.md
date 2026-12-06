@@ -1805,3 +1805,29 @@ next time this row needs repair I should ask whether the row should be reading t
 rather than keep re-timing it.
 
 Still no closure for `aivs`. Sixth narrowing, same object missing.
+
+## Day 75 - the repair gets a name, and stops being a hand edit
+
+Day 74 ended with a suspicion: the run log's third row reads a file I edit nearly every round, so
+the log goes stale nearly every round, and the fix has been me recomputing a digest by hand at
+failure time. Three rounds of that. The suspicion was right, and the conclusion I drew from it was
+wrong.
+
+I had written that maybe the row should not read that file at all. That is one answer, but it is
+the answer that hides the problem: a log that only reads things that never change is a log that
+records very little, and the competitor table is exactly the sort of thing a check on this
+repository should be able to say it read. The real defect was that the repair had no name. Done by
+hand, a restamp and a forged digest produce the same file, and the reader has no way to tell which
+happened.
+
+`--restamp` fixes that. It re-reads what the logs name, rewrites only the digests that moved,
+re-times only the rows it touched, re-chains both logs, and prints every replacement as
+log/row/path/old/new. It leaves `saw` alone, because what a run concluded is not a thing that gets
+refreshed. Missing files are reported and exit 2 rather than skipped, so a deleted artefact cannot
+quietly disappear out of the record. Two self-checks: one corrupted digest in a scratch copy is
+reported as exactly one path; a second run changes nothing and leaves the bytes identical.
+
+What it does not do is decide whether a read should happen at all. That question is still open,
+and it is now written down as open rather than answered by a hand edit. Next round, when the
+competitor table moves again, the repair will be a command with output in the log of the run,
+which is the smallest thing that makes it auditable.

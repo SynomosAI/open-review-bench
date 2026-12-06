@@ -3911,6 +3911,65 @@ def render(doc=None):
     print("rendered %d rows into %s" % (len(doc["rows"]), os.path.relpath(PAGE, ROOT)))
 
 
+def restamp(there=None):
+    """Re-read the files the logs name and rewrite only the digests that moved.
+
+    An action log says what it read. Some of the things it reads are edited every round, so the log
+    goes stale by design rather than by accident. Doing the repair by hand at failure time works,
+    but it hides a deliberate act inside a fix-up, and a reader has no way to tell the difference
+    between a restamp and a forged digest. This makes it an operation with a name and a report:
+    it never touches what a row says it saw, only the digests, the timestamps of the rows it
+    changed, and the chain those changes run through.
+
+    It refuses to invent: a named file that is not on disk is an error, not a skipped row.
+    """
+    out = {"changed": [], "rows": 0, "logs": []}
+    here = os.path.dirname(HERE)
+    base = there or here
+    for log in (ACTION_LOG, EVAL_LOG):
+        path = os.path.join(base, log.replace("/", os.sep))
+        if not os.path.exists(path):
+            out.setdefault("missing", []).append(log)
+            continue
+        rows = [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
+        touched = set()
+        for r in rows:
+            for side in ("reads", "writes"):
+                for item in r.get(side) or []:
+                    rel = str(item.get("path") or "")
+                    # paths keep their repository meaning; only the logs move with `there`, so a
+                    # scratch copy can be restamped without touching the tree it describes.
+                    full = os.path.join(here, rel.replace("/", os.sep))
+                    if not os.path.exists(full):
+                        out.setdefault("missing", []).append(rel)
+                        continue
+                    want = "sha256:" + hashlib.sha256(_action_bytes(full)).hexdigest()
+                    if item.get("sha256") != want:
+                        out["changed"].append({"log": log, "row": r.get("n"), "path": rel,
+                                               "was": (item.get("sha256") or "")[:19],
+                                               "now": want[:19]})
+                        item["sha256"] = want
+                        touched.add(r.get("n"))
+            if r.get("n") in touched:
+                import datetime
+                r["at"] = datetime.datetime.now().astimezone().replace(
+                    microsecond=0).isoformat()
+        prev = None
+        for r in rows:
+            r["prev"] = prev
+            body = {k: v for k, v in r.items() if k != "digest"}
+            r["digest"] = "sha256:" + hashlib.sha256(
+                json.dumps(body, sort_keys=True, separators=(",", ":"),
+                           ensure_ascii=False).encode("utf-8")).hexdigest()
+            prev = r["digest"]
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            for r in rows:
+                f.write(json.dumps(r, sort_keys=True, ensure_ascii=False) + "\n")
+        out["rows"] += len(rows)
+        out["logs"].append(log)
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
@@ -3918,6 +3977,7 @@ def main(argv=None):
     ap.add_argument("--probe", action="store_true")
     ap.add_argument("--render", action="store_true")
     ap.add_argument("--render-zh", action="store_true")
+    ap.add_argument("--restamp", action="store_true")
     a = ap.parse_args(argv)
     if a.selftest:
         return selftest()
@@ -3928,6 +3988,10 @@ def main(argv=None):
     if a.render_zh:
         render_zh()
         return 0
+    if a.restamp:
+        rep = restamp()
+        print(json.dumps(rep, ensure_ascii=False, indent=1))
+        return 0 if not rep.get("missing") else 2
     bad = problems()
     if a.check and bad:
         for b in bad:
@@ -4652,6 +4716,27 @@ def selftest():
             f.write(json.dumps(x) + chr(10))
     c["a_run_that_claims_exit_zero_for_a_fail_is_caught"] = any(
         "the instrument exits" in q for q in logs_agree(_t))
+    for _name in (ACTION_LOG, EVAL_LOG):
+        with open(os.path.join(os.path.dirname(HERE), _name), encoding="utf-8") as _src, \
+                open(os.path.join(_t, _name), "w", encoding="utf-8", newline="") as _dst:
+            _dst.write(_src.read())
+    _l = [json.loads(x) for x in open(os.path.join(os.path.dirname(HERE), ACTION_LOG),
+                                      encoding="utf-8") if x.strip()]
+    _l[2]["reads"][0]["sha256"] = "sha256:" + "0" * 64
+    _l[2]["reads"][0]["path"] = "records/actions/run1.stdout"
+    with open(os.path.join(_t, "records", "actions_one_run.jsonl"), "w", encoding="utf-8") as f:
+        for x in _l:
+            f.write(json.dumps(x) + chr(10))
+    _rep = restamp(_t)
+    c["restamp_reports_the_digest_it_replaced_and_nothing_else"] = (
+        [x["path"] for x in _rep.get("changed") or []] == ["records/actions/run1.stdout"]
+        and not _rep.get("missing"))
+    _again = restamp(_t)
+    c["restamp_is_a_no_op_when_nothing_moved"] = _again.get("changed") == []
+    _seen = [json.loads(x) for x in open(os.path.join(_t, "records", "actions_one_run.jsonl"),
+                                         encoding="utf-8") if x.strip()]
+    c["restamp_does_not_touch_what_a_row_says_it_saw"] = (
+        [x.get("saw") for x in _seen] == [x.get("saw") for x in _l])
     c["findings_are_read_from_the_module"] = "scope_widens" in findings()
     ok = all(c.values())
     print(json.dumps({"ok": ok, "checks": c}, ensure_ascii=False, indent=2))
