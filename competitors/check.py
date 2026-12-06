@@ -696,6 +696,8 @@ def problems(doc=None):
             out.append("the page does not say how long its quotations are")
         if edge_note(doc) not in page_text:
             out.append("the page does not say where its quotations begin and end")
+        if pin_note(doc) not in page_text:
+            out.append("the page does not say whether its citations name a version")
         if schema_note(doc) not in page_text:
             out.append("the page does not say what a row can and cannot record")
         if label_evidence_note(doc) not in page_text:
@@ -770,6 +772,8 @@ def problems(doc=None):
             out.append("the Chinese page does not say how long its quotations are")
         if edge_note_zh(doc) not in zh:
             out.append("the Chinese page does not say where its quotations begin and end")
+        if pin_note_zh(doc) not in zh:
+            out.append("the Chinese page does not say whether its citations name a version")
         if schema_note_zh(doc) not in zh:
             out.append("the Chinese page does not say what a row can and cannot record")
         if label_evidence_note_zh(doc) not in zh:
@@ -2036,6 +2040,55 @@ def edge_note_zh(doc):
     return out
 
 
+PIN_PATTERNS = [r"/rfc/rfc\d+", r"-[0-9]{2}(\.txt|\.html|/|$)", r"v\d+\.\d+(\.\d+)?",
+                r"(?<!\d)\d+\.\d+(\.\d+)?(?!\d)", r"/records/\d+", r"/TR/\d{4}/"]
+
+
+def url_pins(doc):
+    """Whether the address of a citation names a version, read off the string only.
+
+    A version in the URL is a string, not a promise: nothing here asks the server what it
+    serves today. Saying so is the point -- a reader can check what we read, not what is there.
+    """
+    out = {}
+    for r in doc["rows"]:
+        u = str(r.get("url") or "")
+        out[r.get("id")] = bool(u) and any(re.search(p, u) for p in PIN_PATTERNS)
+    return out
+
+
+def pin_note(doc):
+    p = url_pins(doc)
+    if not p:
+        return "No row carries an address, so nothing is said about whether one is pinned."
+    n = len(p)
+    pinned = sorted(i for i, v in p.items() if v)
+    floating = sorted(i for i, v in p.items() if not v)
+    out = ("Whether a citation can change under a reader depends on its address: %d of %d URLs name a version "
+           "- an RFC number, a draft revision, a release tag, a version number or a record number (%s). The other "
+           "%d name none (%s), so the page a reader opens tomorrow may be different text from the page we hashed, "
+           "and on that day the table can tell them only what we read."
+           % (len(pinned), n, ", ".join(pinned) or "none", len(floating), ", ".join(floating) or "none"))
+    out += (" A version in a URL is still only a string: nothing here asks the server whether it serves today what "
+            "it served when we read it.")
+    return out
+
+
+def pin_note_zh(doc):
+    p = url_pins(doc)
+    if not p:
+        return "没有一行带地址，这里不谈地址有没有钉住。"
+    n = len(p)
+    pinned = sorted(i for i, v in p.items() if v)
+    floating = sorted(i for i, v in p.items() if not v)
+    out = ("一条引用会不会在读者手里变，看它的地址：%d / %d 个网址带着版本号——RFC 编号、草案修订号、发布标签、"
+           "版本号或记录号（%s）；另外 %d 个网址什么版本都没带（%s），读者明天打开看到的可能是另一段文本，"
+           "而这张表在那天只能告诉他我们读到的是什么。"
+           % (len(pinned), n, "、".join(pinned) or "无", len(floating), "、".join(floating) or "无"))
+    out += "而网址里带版本号也只是一个字符串：这里没有任何一步去问服务器，它今天给的还是不是那天给的那一份。"
+    return out
+
+
 def aspect_rows(doc):
     tally = {}
     for r in doc["rows"]:
@@ -3043,6 +3096,7 @@ def zh_block(doc=None):
     out.append(schema_note_zh(doc))
     out.append(quote_length_note_zh(doc))
     out.append(edge_note_zh(doc))
+    out.append(pin_note_zh(doc))
     out.append("")
     out.append(aspect_note_zh(doc))
     out.append("")
@@ -3193,6 +3247,7 @@ def render(doc=None):
     out.append(schema_note(doc))
     out.append(quote_length_note(doc))
     out.append(edge_note(doc))
+    out.append(pin_note(doc))
     out.append("")
     out.append(aspect_note(doc))
     out.append("")
@@ -3735,6 +3790,15 @@ def selftest():
         and "all 1 of those pass every mechanical test" in edge_note(_e)
         and "1 of the 2 marked run pass that same test (r1)" in edge_note(_e)
         and "2 / 3 行停在句号上" in edge_note_zh(_e))
+    _p = {"rows": [{"id": "a", "url": "https://www.rfc-editor.org/rfc/rfc9396"},
+                   {"id": "b", "url": "https://slsa.dev/"},
+                   {"id": "c", "url": "https://docs.rs/crate/touchstone-cli/0.3.0"}]}
+    c["a_version_in_a_url_is_counted_and_named_as_a_string"] = (
+        "2 of 3 URLs name a version" in pin_note(_p)
+        and "a, c" in pin_note(_p)
+        and "The other 1 name none (b)" in pin_note(_p)
+        and "2 / 3 个网址带着版本号" in pin_note_zh(_p)
+        and "still only a string" in pin_note(_p))
     c["two_dates_are_not_called_one_timestamp"] = (
         len(row_schema(_sc)[0]) == 4
         and "2026-01-01 (1 rows), 2026-01-02 (1 rows)" in schema_note(_sc)
