@@ -349,6 +349,11 @@ def problems(doc=None):
             out.append("no row is in the %s layer, so the table is silent about it" % layer)
     for r in rows:
         who = r.get("id") or "unnamed"
+        _v = quote_edges({"rows": [r]}).get(who)
+        _got, _why = kind_should_be(r, _v)
+        if _got is not None and r.get("quote_kind") != _got:
+            out.append("%s: is marked %r while the text is %r - %s"
+                       % (who, r.get("quote_kind"), _got, _why))
         reason = r.get("unmeasured_reason")
         if reason:
             if reason not in UNMEASURED:
@@ -2001,25 +2006,60 @@ def _edge_clean(v):
     return v["capital"] and v["stops"] and v["internals"] == 0
 
 
+def kind_should_be(r, v=None):
+    """What the mark has to be, derived from the string and the blocks around it.
+
+    The mark used to be a judgement: four rows disagreed with the mechanical test of a sentence, so a
+    reader could not use the mark to predict anything about the text. It is now that test plus one
+    fact about the page's own layout - a quotation is a sentence only if the page wrote it as one
+    paragraph. A quotation the page cut with a heading opens at the heading's capital, and that
+    capital is not the sentence's.
+    """
+    v = v if v is not None else quote_edges({"rows": [r]}).get(r.get("id"))
+    if v is None:
+        return None, "no quotation to judge"
+    if not _edge_clean(v):
+        return "run", "it fails the mechanical test of one sentence"
+    if r.get("quote_sentence_start") is False:
+        return "run", ("the page opens it after something other than a stop (%r), so the sentence as "
+                       "quoted is not the page's own sentence" % (r.get("quote_opens_after") or ""))
+    if isinstance(r.get("quote_block_breaks"), int) and r["quote_block_breaks"] > 0:
+        return "run", ("the page cut it at %d block boundar%s, so the capital at its head may belong to a "
+                       "heading" % (r["quote_block_breaks"],
+                                    "y" if r["quote_block_breaks"] == 1 else "ies"))
+    return "sentence", ("one paragraph, a capital at its head, a stop at its end, no second sentence "
+                        "inside")
+
+
 def edge_note(doc):
     e = quote_edges(doc)
     if not e:
         return "No row carries a quotation, so nothing is said about where one begins or ends."
     n = len(e)
+    rows = {str(r.get("id")): r for r in doc["rows"]}
     open_mid = sorted(i for i, v in e.items() if not v["stops"])
     sent = sorted(i for i, v in e.items() if v["kind"] == "sentence")
     run = sorted(i for i, v in e.items() if v["kind"] == "run")
-    sent_ok = [i for i in sent if _edge_clean(e[i])]
-    run_ok = [i for i in run if _edge_clean(e[i])]
+    fails = [i for i in run if not _edge_clean(e[i])]
+    opened = [i for i in run if i not in fails
+              and (rows.get(str(i)) or {}).get("quote_sentence_start") is False]
+    cut = [i for i in run if i not in fails and i not in opened
+           and isinstance((rows.get(str(i)) or {}).get("quote_block_breaks"), int)
+           and rows[str(i)]["quote_block_breaks"] > 0]
     out = ("Where a quotation ends is a cut of ours and not the document's: %d of %d stop at a full stop, "
            "and %d run past one and simply stop mid-sentence (%s)."
            % (n - len(open_mid), n, len(open_mid), ", ".join(open_mid) or "none"))
-    out += (" The table also marks each quotation a sentence or a run. %d of %d marks are sentence, and all %d "
-            "of those pass every mechanical test of one (a capital after any markup, a full stop at the end, no "
-            "second sentence inside). But %d of the %d marked run pass that same test (%s). The mark therefore "
-            "records a decision about grammar that the string cannot settle, and a reader cannot use it to "
-            "predict anything about the text."
-            % (len(sent), n, len(sent_ok), len(run_ok), len(run), ", ".join(run_ok) or "none"))
+    out += (" The table also marks each quotation a sentence or a run, and the mark is now derived rather "
+            "than judged: a quotation counts as a sentence here only if it is one paragraph that opens at "
+            "a capital, ends at a stop and holds no second sentence. %d of %d are marked sentence and every "
+            "one of them is that. The %d marked run are the rest, and each says why: %s fail one of those "
+            "tests, %s are opened by the page after something other than a stop, and %s are cut by the page "
+            "at a block boundary, where the capital at the head belongs to a heading. A reader "
+            "can now predict the text from the mark in both directions: every row marked sentence is "
+            "one paragraph that passes the test, and every row marked run is either not that or was cut "
+            "by the page where a heading stands."
+            % (len(sent), n, len(run), ", ".join(fails) or "none", ", ".join(opened) or "none",
+               ", ".join(cut) or "none"))
     return out
 
 
@@ -2028,19 +2068,27 @@ def edge_note_zh(doc):
     if not e:
         return "没有一行带引文，这里不谈一句从哪里起、到哪里止。"
     n = len(e)
+    rows = {str(r.get("id")): r for r in doc["rows"]}
     open_mid = sorted(i for i, v in e.items() if not v["stops"])
     sent = sorted(i for i, v in e.items() if v["kind"] == "sentence")
     run = sorted(i for i, v in e.items() if v["kind"] == "run")
-    sent_ok = [i for i in sent if _edge_clean(e[i])]
-    run_ok = [i for i in run if _edge_clean(e[i])]
-    out = ("引文在哪里结束，是我们剪的，不是文档给的：%d / %d 行停在句号上，"
-           "%d 行越过句号、在半句当中停住（%s）。"
+    fails = [i for i in run if not _edge_clean(e[i])]
+    opened = [i for i in run if i not in fails
+              and (rows.get(str(i)) or {}).get("quote_sentence_start") is False]
+    cut = [i for i in run if i not in fails and i not in opened
+           and isinstance((rows.get(str(i)) or {}).get("quote_block_breaks"), int)
+           and rows[str(i)]["quote_block_breaks"] > 0]
+    out = ("引文在哪里结束，是我们剪的，不是文档给的：%d / %d 行停在句号上，%d 行越过句号、在半句上就停了（%s）。"
            % (n - len(open_mid), n, len(open_mid), "、".join(open_mid) or "无"))
-    out += ("这张表还给每行标了“整句”或“一段”。%d / %d 行标的是整句，"
-            "这 %d 行全都过得了整句的机械检验（去掉标记后有首字母大写、结尾是句号、中间没有第二句）；"
-            "但标成“一段”的 %d 行里，有 %d 行同样过得了这套检验（%s）。"
-            "所以这个标记记的是一个关于语法的判断，而字符串本身判不了它——读者没法用它预测文本长什么样。"
-            % (len(sent), n, len(sent_ok), len(run), len(run_ok), "、".join(run_ok) or "无"))
+    out += (" 表还给每句引文标了“一句”或“一段”：这个标记现在是从文字里算出来的，不是判出来的——"
+            "只有页面自己写成一段、开头是大写、结尾是句号、里面不含第二句，才算“一句”。"
+            "%d / %d 行标为一句，它们每一行都是这样。标为“一段”的 %d 行是其余那些，各行都注明了理由："
+            "%s 没通过这三项里的至少一项，%s 是页面在句号之外的地方起的头，"
+            "%s 是被页面在两个块之间切开的，开头那个大写属于标题、不属于这句话。"
+            "现在读者可以用这个标记反过来预测文字：标为“一句”的每一行都是能通过测试的单段；"
+            "标为“一段”的行，要么不是这样的单段，要么是被页面在标题所在的块边界上切开的。"
+            % (len(sent), n, len(run), "、".join(fails) or "无", "、".join(opened) or "无",
+               "、".join(cut) or "无"))
     return out
 
 
@@ -3856,15 +3904,21 @@ def selftest():
         "from 50 to 200 characters, the middle one being 100" in quote_length_note(_q)
         and "2 of 3 rows quote fewer than 120 characters" in quote_length_note(_q)
         and "a, c" in quote_length_note(_q))
-    _e = {"rows": [{"id": "s", "quote": "A whole sentence.", "quote_kind": "sentence"},
-                   {"id": "r1", "quote": "**A run that still reads as one sentence.**", "quote_kind": "run"},
+    _e = {"rows": [{"id": "s", "quote": "A whole sentence.", "quote_kind": "sentence",
+                     "quote_sentence_start": True, "quote_block_breaks": 0},
+                   {"id": "r1", "quote": "**A run that still reads as one sentence.**", "quote_kind": "run",
+                    "quote_sentence_start": False, "quote_opens_after": "## Description",
+                    "quote_block_breaks": 0},
                    {"id": "r2", "quote": "wid, and it stops mid-sentence", "quote_kind": "run"}]}
-    c["a_run_that_passes_the_sentence_test_is_counted"] = (
+    c["the_three_reasons_a_mark_says_run_are_all_counted"] = (
         "2 of 3 stop at a full stop" in edge_note(_e)
         and "1 run past one" in edge_note(_e)
-        and "all 1 of those pass every mechanical test" in edge_note(_e)
-        and "1 of the 2 marked run pass that same test (r1)" in edge_note(_e)
+        and "r2 fail one of those tests" in edge_note(_e)
+        and "r1 are opened by the page after something other than a stop" in edge_note(_e)
         and "2 / 3 行停在句号上" in edge_note_zh(_e))
+    c["a_mark_that_calls_a_heading_a_sentence_is_caught_by_the_same_rule"] = (
+        kind_should_be(_e["rows"][1])[0] == "run"
+        and "## Description" not in str(kind_should_be(_e["rows"][0])[1]))
     _p = {"rows": [{"id": "a", "url": "https://www.rfc-editor.org/rfc/rfc9396"},
                    {"id": "b", "url": "https://slsa.dev/"},
                    {"id": "c", "url": "https://docs.rs/crate/touchstone-cli/0.3.0"}]}
@@ -4037,6 +4091,14 @@ def selftest():
     edited = [a1, dict(a2, rows=2), a3]
     c["an_edited_history_line_breaks_the_chain"] = chain_problem(edited) is not None
     c["a_removed_history_line_breaks_the_chain"] = chain_problem([a1, a3]) is not None
+    c["a_mark_the_text_does_not_support_is_caught"] = any(
+        "is marked" in p for p in problems(
+            dict(json.loads(json.dumps(doc)),
+                 rows=[dict(r, quote_kind="run") if r["id"] == "aip" else r for r in doc["rows"]])))
+    c["a_quotation_cut_by_a_heading_is_not_a_sentence"] = (
+        kind_should_be([r for r in doc["rows"] if r["id"] == "touchstone"][0])[0] == "run")
+    c["every_mark_follows_the_text"] = all(
+        kind_should_be(r)[0] == r.get("quote_kind") for r in doc["rows"])
     c["findings_are_read_from_the_module"] = "scope_widens" in findings()
     ok = all(c.values())
     print(json.dumps({"ok": ok, "checks": c}, ensure_ascii=False, indent=2))

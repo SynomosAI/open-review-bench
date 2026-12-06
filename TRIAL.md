@@ -1574,3 +1574,27 @@ so the station parsed half a document and reported `JSONDecodeError` while the m
 now prints compact JSON, 1095 characters, inside the budget the station already had. Widening the station's own
 window was tried first and withdrawn: `acceptance.py` is governed by R21 and carries a reviewed hash, so editing
 it turns a display limit into a re-signature, and the cheaper fix was the one that stayed inside the contract.
+
+## day 66 - the mark stopped being a judgement
+
+The table marks every quotation a sentence or a run, and the paragraph beside it said the mark was a decision
+about grammar that the string cannot settle: 21 of 29 were marked sentence and all passed the mechanical test,
+but 4 of the 8 marked run passed it too. That paragraph was wrong in a way worth naming. The checker already
+refused a quotation marked sentence when the page opened it after anything other than a full stop, and already
+counted the block boundaries inside it - so the marks were following a rule of three parts, and only the
+paragraph describing them had forgotten two of the three.
+
+The first attempt at a fix relabelled two rows as sentence because their text passes the mechanical test
+(`falsify`, `spdx-3-completeness`). The checker refused both within a minute, and it was right: `falsify` opens
+after a url tail and `spdx-3-completeness` opens after the markdown heading `## Description`. The labels were
+not the defect; the sentence describing them was.
+
+What is in place now: `kind_should_be()` derives the mark from three measured facts - the mechanical test of one
+sentence, whether the page opened the quotation after a stop, and whether a block boundary falls inside it -
+and `problems()` refuses a mark the text does not support in either direction. The note beside the table counts
+the three reasons separately (4 fail the test, 2 open after something else, 2 are cut by a heading), so the mark
+can be used to predict the text again. Two self-tests hold it: the three reasons are each counted, and a mark
+that calls a heading a sentence is caught by the same rule that judged the rows.
+
+The lesson is the one this file keeps relearning: a paragraph that describes a guard goes stale in exactly the
+direction nobody is checking. The guard here was fine; the prose had drifted two criteria behind it.
