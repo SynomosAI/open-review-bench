@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T20:23:48+0800",
+ "at": "2026-12-06T20:57:48+0800",
  "stations": [
   {
    "station": "environment",
@@ -191,9 +191,9 @@
   {
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "68 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "74 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 68,
+    "events": 74,
     "problems": 0
    }
   },
@@ -316,19 +316,19 @@
   {
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "68 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "74 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 68,
+    "events": 74,
     "problems": 0
    }
   },
   {
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit 0edce9c, 42 stations; 0 problems, 32/41 stations agree",
+   "detail": "6 audit files, commit 0713793, 43 stations; 0 problems, 32/42 stations agree",
    "extra": {
     "files": 6,
-    "stations": 42
+    "stations": 43
    }
   },
   {
@@ -346,13 +346,13 @@
   {
    "station": "the capability list is not larger than the evidence",
    "ok": true,
-   "detail": "12 capabilities, 10 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s)",
+   "detail": "13 capabilities, 11 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s)",
    "extra": {}
   },
   {
    "station": "a part may not grow without saying what it costs",
    "ok": true,
-   "detail": "65 modules, 2 core, 37 uncovered, 40 debt; 0 problem; self-test 9/9",
+   "detail": "66 modules, 2 core, 38 uncovered, 41 debt; 0 problem; self-test 9/9",
    "extra": {}
   },
   {
@@ -374,14 +374,25 @@
    "extra": {}
   },
   {
+   "station": "a rule may not change without a version and a reason",
+   "ok": true,
+   "detail": "rule register, 7 self-checks, one semantics id in checker/register/report, and a moved digest refused",
+   "extra": {
+    "check": 0,
+    "selftest": 0,
+    "agree": "uc30-record/1.1",
+    "refused": true
+   }
+  },
+  {
    "station": "pinned theory texts",
    "ok": null,
    "detail": "SKIP: _remote/ is not in this checkout (it is gitignored). Run `python pins_fetch.py --fetch` first: remote-pins.json records a public URL and a sha256 for each text, so this station is runnable anywhere with network.",
    "extra": {}
   }
  ],
- "passed": 41,
+ "passed": 42,
  "skipped": 1,
  "failed": 0,
- "total": 42
+ "total": 43
 }

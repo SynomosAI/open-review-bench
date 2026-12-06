@@ -1,0 +1,27 @@
+{
+ "note": "Every change to a rule this project judges by, with the digest of the rule file as it stood after the change. A rule is code: uc30/check_uc30.py decides what a record means, and reports/report.py copies its semantics id into every report. If the file can change without an entry here, a report signed last month is being compared against a bar nobody wrote down. The register starts at 1.1.0 because earlier versions were not kept; saying that is more useful than inventing a history for them.",
+ "rules": {
+  "uc30": {
+   "path": "uc30/check_uc30.py",
+   "semantics": "uc30-record/1.1",
+   "version": "1.1.0",
+   "decides": "what counts as a pass for a uc30 record: structure, registry root, duplicate items, inclusion proof, claim mapping, state version, ordering"
+  }
+ },
+ "entries": [
+  {
+   "id": "RC-0001",
+   "on": "2026-12-06",
+   "rule": "uc30",
+   "from": null,
+   "to": "1.1.0",
+   "semantics": "uc30-record/1.1",
+   "rules_sha256": "08218a73b67b05944807f88c6403bfb9d07f0d1f80c6f8807e84d743a22b29c8",
+   "why": "first entry: the register begins here, and earlier versions of this checker were not kept, so their digests cannot be recovered and will not be guessed",
+   "affects": ["ORB-REPORT-0001"],
+   "verdict_changes": [],
+   "approved_by": "maintainer, single signer",
+   "basis": "the checker and the report already carried uc30-record/1.1 before this register existed; this entry records what was already true rather than changing it"
+  }
+ ]
+}

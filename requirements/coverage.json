@@ -1,7 +1,7 @@
 {
- "note": "39 of 103 scripts are governed by a requirement; the rest are declared out of scope with a reason.",
+ "note": "40 of 104 scripts are governed by a requirement; the rest are declared out of scope with a reason.",
  "checked_on": "2026-12-06",
- "scripts_counted": 103,
+ "scripts_counted": 104,
  "governed_by_a_requirement": 39,
  "out_of_scope": [
   {
@@ -389,6 +389,6 @@
    "why_out_of_scope": "the signer produces the object under test; R40 governs the verifier that must judge it without sharing code with it"
   }
  ],
- "panorama_style_count": 77,
+ "panorama_style_count": 78,
  "count_disclosure": "PANORAMA.md 报的是 panorama_style_count；本账多算 uc30/ 下的脚本，因为 panorama.py 按名字跳过 uc30。两个数不同是已知口径差，检查器要求差值正好等于被跳过的那几个。"
 }

@@ -354,6 +354,17 @@
    "covered": false
   },
   {
+   "id": "governance",
+   "path": "governance",
+   "kind": "package",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
    "id": "human_sign.py",
    "path": "human_sign.py",
    "kind": "script",

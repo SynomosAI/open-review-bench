@@ -31,7 +31,7 @@
    "artifact": "acceptance.py",
    "command": "python acceptance.py",
    "numbers": {
-    "stations": 42
+    "stations": 43
    }
   },
   {
@@ -124,6 +124,17 @@
    "station": "an asset may not move without a signature",
    "artifact": "ip/ip.py",
    "numbers": {}
+  },
+  {
+   "id": "CAP-13",
+   "statement": "for the rule this project judges by, a reader can see every change, when it happened, the digest of the rule file after the change, why it was made, and which published report it moved - and a rule file that changed without a row is refused",
+   "level": "E2",
+   "station": "a rule may not change without a version and a reason",
+   "artifact": "governance/rule_changes.py",
+   "numbers": {
+    "entries": 1,
+    "self_checks": 7
+   }
   }
  ],
  "limits": [
@@ -185,6 +196,12 @@
    "id": "LIM-10",
    "owner": "self",
    "statement": "No public benchmark dataset exists, so nothing here can be compared across organisations yet.",
+   "closes_gap": null
+  },
+  {
+   "id": "LIM-11",
+   "owner": "self",
+   "statement": "The rule register starts at 1.1.0: earlier versions of the checker were not kept, so their digests cannot be checked and the history before this row rests on our word.",
    "closes_gap": null
   }
  ],

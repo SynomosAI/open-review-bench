@@ -24,6 +24,7 @@ refuses it.
 | CAP-10 | Every piece of evidence carries a hash, and an edit to a stored exhibit is detected by re-hashing rather than by trusting the record. | E2 | station: evidence survives an edit | `python ledger/ledger.py --verify` |
 | CAP-11 | every package and root script in this repository is named by a requirement that says what problem it solves and gives a command to run, and a part no requirement covers is listed as owed with a review date rather than left out of the page | E2 | station: a part may not grow without saying what it costs | `-` |
 | CAP-12 | for any tracked file a reader can find its class, its licence and the person git records as its first author, and the assets that carry the project's identity fail a check when they move without a signature | E2 | station: an asset may not move without a signature | `-` |
+| CAP-13 | for the rule this project judges by, a reader can see every change, when it happened, the digest of the rule file after the change, why it was made, and which published report it moved - and a rule file that changed without a row is refused | E2 | station: a rule may not change without a version and a reason | `-` |
 
 Levels are the ladder in `docs/evidence-levels.md`: E0 an assertion, E1 checkable material,
 E2 a result anyone can reproduce here, E3 an independent review, E4 several. A level cannot be
@@ -118,8 +119,14 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 66 | 2026-12-06T20:17:34+0800 | republished | `sha256:3bee2272543c` | the report is regenerated from the run of record so no station result is stale |
 | 67 | 2026-12-06T20:20:59+0800 | republished | `sha256:958925661b18` | the report is regenerated from the run of record so no station result is stale |
 | 68 | 2026-12-06T20:22:24+0800 | republished | `sha256:971903050002` | the report is regenerated from the run of record so no station result is stale |
+| 69 | 2026-12-06T20:40:38+0800 | republished | `sha256:f7d50c64303f` | the acceptance run gained a station for rule changes and the report was rebuilt from the s |
+| 70 | 2026-12-06T20:43:49+0800 | republished | `sha256:7759319c6601` | the acceptance run gained a station for rule changes and the report was rebuilt from the s |
+| 71 | 2026-12-06T20:48:05+0800 | republished | `sha256:8df335645b7a` | the acceptance run gained a station for rule changes and the report was rebuilt from the s |
+| 72 | 2026-12-06T20:49:30+0800 | republished | `sha256:bb3cea4efd74` | the second convergence pass rebuilt the same report after the audit |
+| 73 | 2026-12-06T20:54:08+0800 | republished | `sha256:926b626779bc` | the status page was brought up to the numbers this run measures and the report was rebuilt |
+| 74 | 2026-12-06T20:56:03+0800 | republished | `sha256:dc52d1094a3e` | the third convergence pass rebuilt the same report after the audit |
 
-68 events, 68 of them publications. A publication without a reason is refused by
+74 events, 74 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections

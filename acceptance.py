@@ -1565,6 +1565,39 @@ def s_pins():
     return (not bad), "%d public texts checked, %d problems" % (checked, len(bad)), {"bad": bad}
 
 
+def s_rules():
+    """A rule may not change without a version, a reason, and a statement of what it moved.
+
+    Three files have to agree on what rule a report was judged by: the checker
+    that decides it, the register that records when it changed, and the report
+    that carries the semantics id. Any two agreeing is a coincidence.
+    """
+    a = run([PY, os.path.join("governance", "rule_changes.py"), "--check"])
+    b = run([PY, os.path.join("governance", "rule_changes.py"), "--selftest"])
+    probe = run([PY, "-c",
+                 "import json,sys;sys.path.insert(0,'uc30');import check_uc30 as c;"
+                 "r=json.load(open('governance/rule_changes.json',encoding='utf-8'));"
+                 "rep=json.load(open('reports/ORB-REPORT-0001.json',encoding='utf-8'));"
+                 "print('%s|%s|%s'%(c.SEMANTICS,r['rules']['uc30']['semantics'],rep['rule_version']))"])
+    ids = (probe["out"].strip().splitlines() or [""])[-1].split("|")
+    agree = len(ids) == 3 and len(set(ids)) == 1 and ids[0]
+    # a copy of the register with the digest moved must be refused
+    tmp = os.path.join(HERE, "_acc", "rulereg")
+    os.makedirs(tmp, exist_ok=True)
+    copy = os.path.join(tmp, "rule_changes.json")
+    doc = json.load(open(os.path.join(HERE, "governance", "rule_changes.json"), encoding="utf-8"))
+    doc["entries"][-1]["rules_sha256"] = "1" * 64
+    json.dump(doc, open(copy, "w", encoding="utf-8"), ensure_ascii=False)
+    c = run([PY, os.path.join("governance", "rule_changes.py"), "--check", "--register", copy])
+    refused = c["rc"] == 1 and "nobody wrote it down" in (c["out"] + c["err"])
+    ok = a["rc"] == 0 and b["rc"] == 0 and agree and refused
+    note = ("rule register, 7 self-checks, one semantics id in checker/register/report, "
+            "and a moved digest refused" if ok else "; ".join(
+                x for x in [(a["out"] + a["err"]).strip()[-90:], (b["out"] + b["err"]).strip()[-90:],
+                            "ids %r" % (ids,), "refused=%s" % refused] if x))
+    return ok, note, {"check": a["rc"], "selftest": b["rc"], "agree": agree, "refused": refused}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true")
@@ -1616,6 +1649,7 @@ def main(argv=None):
     station("an asset may not move without a signature", s_ip)
     station("a requirement may not be called done without evidence", s_spec)
     station("a report that cannot be checked without us is not a credential", s_trustroot)
+    station("a rule may not change without a version and a reason", s_rules)
     if not a.ci:
         station("pinned theory texts", s_pins)
 
