@@ -3,6 +3,11 @@
 /out_demo/
 _remote/
 keys/
+# a rule written to keep private keys out of the repository also kept the published one out:
+# for a round the trust root existed only on the machine that made it. The published half is
+# the half a reader needs, so it is named back in.
+!trust/keys/
+!trust/keys/**
 demo_sign_index.json
 __pycache__/
 _acc/

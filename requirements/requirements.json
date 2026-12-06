@@ -1,1280 +1,1284 @@
 {
- "note": "Six requirements, each traced from a goal to a deliverable to a command to a verdict - and each bound to the exact bytes that were reviewed. The binding is the point: the sha256 recorded here is of the file as it was when the requirement was last looked at, so editing one of these files fails the build until someone re-signs it with a reason. A review that survives the reviewed object changing is not a review.",
- "checked_on": "2026-12-06",
- "verdicts": [
-  "VERIFIED",
-  "UNVERIFIED",
-  "FAILED",
-  "BLOCKED"
- ],
- "requirements": [
-  {
-   "id": "R1",
-   "requirement": "a delegated scope cannot grow between hops, and the checker's expectations are recomputed rather than trusted",
-   "task": "delegation chain checker",
-   "outcome": "O1",
-   "deliverable": "delegation/chain_check.py",
-   "sha256": "16167802eb28c09fd599bd02264749f55b24301a0bf54aa469fcac1900460322",
-   "command": "python delegation/chain_check.py --selftest",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-02",
-   "review_scope": "the seven invariants and the 48 self-checks, run locally",
-   "verification_method": "own run, single operator",
-   "history": [
+  "note": "Six requirements, each traced from a goal to a deliverable to a command to a verdict - and each bound to the exact bytes that were reviewed. The binding is the point: the sha256 recorded here is of the file as it was when the requirement was last looked at, so editing one of these files fails the build until someone re-signs it with a reason. A review that survives the reviewed object changing is not a review.",
+  "checked_on": "2026-12-06",
+  "verdicts": [
+    "VERIFIED",
+    "UNVERIFIED",
+    "FAILED",
+    "BLOCKED"
+  ],
+  "requirements": [
     {
-     "on": "2026-12-02",
-     "why": "first binding; verdict left UNVERIFIED because no outside reviewer has seen it"
+      "id": "R1",
+      "requirement": "a delegated scope cannot grow between hops, and the checker's expectations are recomputed rather than trusted",
+      "task": "delegation chain checker",
+      "outcome": "O1",
+      "deliverable": "delegation/chain_check.py",
+      "sha256": "16167802eb28c09fd599bd02264749f55b24301a0bf54aa469fcac1900460322",
+      "command": "python delegation/chain_check.py --selftest",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-02",
+      "review_scope": "the seven invariants and the 48 self-checks, run locally",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-02",
+          "why": "first binding; verdict left UNVERIFIED because no outside reviewer has seen it"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "wildcard prefix rule added to scope comparison after the AIP probe showed us reporting a false scope_widens on the narrowing their section 3.4 permits; the verdict does not change (still UNVERIFIED, still no outside run)"
+        }
+      ]
     },
     {
-     "on": "2026-12-02",
-     "why": "wildcard prefix rule added to scope comparison after the AIP probe showed us reporting a false scope_widens on the narrowing their section 3.4 permits; the verdict does not change (still UNVERIFIED, still no outside run)"
+      "id": "R2",
+      "requirement": "no claim may sit above the evidence behind it",
+      "task": "evidence ladder",
+      "outcome": "O2",
+      "deliverable": "claims/evidence_levels.py",
+      "sha256": "8ae32bbad2b8a2f7583046102f1870d6e67275cd0ec2c0b99799369f1ca7002c",
+      "command": "python claims/evidence_levels.py --check",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-02",
+      "review_scope": "six declared claims, two refused entries, receipt schema",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-02",
+          "why": "first binding; E3 still rests on a username test, so the requirement is not met"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "a duplicated claim id is now refused before the ladders are read; found by the mutation run, verdict unchanged (UNVERIFIED)"
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "requirement": "eleven dependencies are named, each with whether an alternative exists",
+      "task": "single-point register",
+      "outcome": "O3",
+      "deliverable": "risk/single_points.py",
+      "sha256": "138cc2eb4773605c8e0d51f46efea770522b37c786344312a0aa76209ccda95b",
+      "command": "python risk/single_points.py --check",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-02",
+      "review_scope": "eleven rows, four without an alternative",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-02",
+          "why": "first binding; the author is one of the risks listed"
+        }
+      ]
+    },
+    {
+      "id": "R4",
+      "requirement": "a stranger can see how far behind this bench is, on one page, with reachable citations",
+      "task": "competitors page",
+      "outcome": "O4",
+      "deliverable": "COMPETITORS.md",
+      "sha256": "f6d193c06a61ed63f0716cab6cfeb89d6c50c230d5740a0137d6dfcd7dfd5dba",
+      "command": "python linkcheck.py",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-06",
+      "review_scope": "eleven rows; the counted reason beside the three abstentions no longer counts site menus as sentences",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-02",
+          "why": "first binding; markers are our reading of their documents"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "day28: AIP and AAT rows gained links and moved to the 2026-12-02 read date; the empty column was removed and the header now matches the body. The verdict is unchanged: still Partial for both, still our reading only."
+        },
+        {
+          "on": "2026-12-02",
+          "why": "the page is now rendered from eleven rows in four layers with a mandated 'what we lack' column; the requirement is unchanged"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "Scorecard's link moved from github.com/ossf/scorecard (rate-limited to a 0) to scorecard.dev, which answers 200"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "the macaroons row narrowed after interop/macaroon_step.py reproduced the chain mechanism"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "the WIMSE row stopped claiming vectors inside Appendix B, which the appendix does not contain"
+        },
+        {
+          "on": "2026-12-03",
+          "why": "the page now carries the quoted sentences, so the recorded hash moved"
+        },
+        {
+          "on": "2026-12-03",
+          "why": "the page now prints what each quote does and does not support"
+        },
+        {
+          "on": "2026-12-03",
+          "why": "the WIMSE row now cites the measured count instead of an adjective"
+        },
+        {
+          "on": "2026-12-03",
+          "why": "five fragment quotes were replaced by whole sentences"
+        },
+        {
+          "on": "2026-12-03",
+          "why": "the label 'whole sentence' is now checked against the page, not trusted"
+        },
+        {
+          "on": "2026-12-03",
+          "why": "a quote now has to show what it passed over, not only what it says"
+        },
+        {
+          "on": "2026-12-03",
+          "why": "a reason now has to name a defect the page shows, not one it sounds like"
+        },
+        {
+          "on": "2026-12-03",
+          "why": "'does not support' is now a closed code tied to what_we_lack"
+        },
+        {
+          "on": "2026-12-03",
+          "why": "measured: 1 of 11 quotes touch the capability their gap is about"
+        },
+        {
+          "on": "2026-12-03",
+          "why": "aat, wimse_chain and aivs re-quoted; mentions 1 of 11 -> 4 of 11"
+        },
+        {
+          "on": "2026-12-03",
+          "why": "scorecard, spire, biscuit re-quoted; mentions 4 of 11 -> 7 of 11"
+        },
+        {
+          "on": "2026-12-03",
+          "why": "aip re-quoted; mentions 7 of 11 -> 8 of 11; rfc9396, openfga and macaroons stopped at 0 occurrences for other reasons"
+        },
+        {
+          "on": "2026-12-03",
+          "why": "abstention on three rows is now backed by a counted fact (0 words, or 0 quotable sentences), not by my word"
+        },
+        {
+          "on": "2026-12-03",
+          "why": "the counter's second false positive (a 2061-character menu dump) was found and excluded; aivs 21->17, spire 103->100"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "aip row now quotes the sentence in which AIP says it cannot require execution-time evidence; the page re-rendered and the hash moved with it"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "two 2026 SCITT standards rows added to the table, and the checker now declines to copy a banned word from a page into rows.json"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "the comparison table gained two rows; the requirement it evidences is unchanged"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "the comparison table gained a sixteenth row; the requirement it evidences is unchanged"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "row 17 added: sigstore-rekor transparency log, quote measured verbatim from docs.sigstore.dev on 2026-12-04"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "row 18 added: in-toto step threshold, quoted verbatim from the specification's own markdown on 2026-12-04"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "four peer rows added from live pages on 2026-12-04 (falsify/PRML, Assay, touchstone, RGE-Bench): each carries an 80-character run of the page, a passed-over sentence with a named defect, and a gap the row itself owns; the pair of pages was re-rendered from the same rows"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "the table grew from 22 to 23 rows: verievals added from its repository README after the PyPI page turned out to be a script shell with 303 characters of body, so the quote comes from the README and not from the package page"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "the page prints per row the date its reading was taken; all twenty-three rows were measured today rather than dated across two days"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "each row's page line now says when its quote is on the page only after collapsing line breaks, and when the reading was taken through another host than the one cited; sixteen of twenty-three rows carry the first notice"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "each row's page line now names which of the three things it quotes - the quote, the passed-over sentence, the anchor - is on the page only after line breaks are collapsed; sixteen rows name the quote, twelve also name the passed-over sentence"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "the page now states that each probe appends a line to history.jsonl and that the checker refuses a table whose readings disagree with the last line"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "the page now says each history line names the hash of the line before it, so an edit or a deletion in the middle of the file breaks every link after it"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "the twenty-fourth row cites SPDX 3.0.1's completeness property and names the field we lack: a completeness assertion over the set of records a verdict was made over"
+        },
+        {
+          "on": "2026-12-05",
+          "why": "the comparison table was re-rendered after every row was read again on 2026-12-05, and verievals was re-read after it rewrote its README: its quotation now sits across a line break, which the page states instead of hiding"
+        },
+        {
+          "on": "2026-12-05",
+          "why": "the page now says that the width is what the reader takes and not what every page has, how many rows record a window cut short by the page's own edge, how many record a shorter window without naming the edge, and how many were read before the edge was recorded"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "COMPETITORS.md now has 28 rows: rows 27-28 admit Concord and the AGT v3.6.0 release notes with verbatim quotes, passed-over sentences and named objects we lack; Allowly remains off the table because its three routes do not yield a verbatim run"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "a 29th row: Allowly Receipt Format, read through its GitHub README because allowly.ai/spec refuses robots, npmjs returns 403 and the npm registry JSON escapes the README so no verbatim run survives. The README route is a 200 with 7437 bytes and the quoted sentence crosses one line break, which the page line now states. The row records their own admission that receipts do not prove final enforcement, input truth, human approval, provider execution or receipt completeness, and names our matching gap: no immutable policy edition and no completeness checkpoint"
+        }
+      ]
+    },
+    {
+      "id": "R5",
+      "requirement": "the attacks that would make this look better than it is are named, including the ones nothing catches",
+      "task": "anti-gaming catalogue",
+      "outcome": "O6",
+      "deliverable": "gaming/vectors.py",
+      "sha256": "7fec1e2a0f55ad535b377f2db1044dc806d2eeaac85656bda60d9f4abdf66d83",
+      "command": "python gaming/vectors.py --check",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-02",
+      "review_scope": "ten attacks, six detectors, four open with costs stated",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-02",
+          "why": "first binding; four gaps remain open by name"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "g6's check now exists: the selftest names the open gaps by id (g7,g8,g9) instead of counting four, so the hash moved and the verdict has to be re-stated; the verdict itself is unchanged, still UNVERIFIED"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "g7 is closed today, so the selftest now names the two remaining open gaps (g8, g9) instead of three; same rule, new bytes"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "g8 is closed today, so the selftest now names the one remaining open gap (g9); same rule, new bytes"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "g9 is closed, so the selftest no longer expects any open gap; same rule, new bytes"
+        }
+      ]
+    },
+    {
+      "id": "R6",
+      "requirement": "four statuses are paid for, and no outcome reaches VERIFIED while the receipt file is empty",
+      "task": "outcome ledger",
+      "outcome": "O10",
+      "deliverable": "outcomes/outcomes.py",
+      "sha256": "c505d13874424eda92769be957ca59c8bcca57561b0d95e2d21704f30bc1043b",
+      "command": "python outcomes/outcomes.py --check",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-05",
+      "review_scope": "ten outcomes, 9 IMPLEMENTED, 1 PLANNED, 0 VERIFIED, 0 ACCEPTED",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-02",
+          "why": "first binding; zero verified outcomes is the finding, not a defect in the ledger"
+        },
+        {
+          "on": "2026-12-05",
+          "why": "the two checks that needed an empty ledger now build one in a temp root, and nothing_shipped_is_above_implemented now requires a receipt that names the shipped outcome instead of requiring the ledger to be empty; the rule is stricter, and the selftest no longer turns red when a receipt arrives"
+        }
+      ]
+    },
+    {
+      "id": "R7",
+      "requirement": "every relative link in the tree resolves to a file that exists: a page whose link points nowhere is a failure rather than a warning; whether a link answers over the network is a different requirement, measured by outward_probe.py",
+      "task": "link checker",
+      "outcome": "O4",
+      "deliverable": "linkcheck.py",
+      "sha256": "27a567189b09329179afc62b827cc2483388aa097bb21c4bd380f2e3388ddd0b",
+      "command": "python linkcheck.py",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-06",
+      "review_scope": "all relative links in the tree, one run, no network; broken count must be zero",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-02",
+          "why": "first binding; the number of links checked is not the same as the number a stranger reached"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "R7 described reachable status over the network but linkcheck.py resolves only relative links in the tree, with no socket. A same-operator dry run of the invitation found the letter promising URL-by-URL output the command does not print. Requirement narrowed to what the deliverable does; network reachability stays with outward_probe.py, which reports 83 URLs"
+        }
+      ]
+    },
+    {
+      "id": "R8",
+      "requirement": "the public surface a stranger is told about equals the surface the repository actually has, and the difference is computed rather than asserted",
+      "task": "outward surface declaration",
+      "outcome": "O4",
+      "deliverable": "outward_check.py",
+      "sha256": "0561441200dd8c88bec78deb98da5db9abcc637b2e8f90c23e3eb665cbb57a79",
+      "command": "python outward_check.py --check",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-02",
+      "review_scope": "60 pages, 43 urls, 51 commands, recomputed against the tree",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-02",
+          "why": "first binding; the probe receipt expires after 14 days and is not refreshed by this check"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "the page docs/outward.md is now generated from the same derived surface the check verifies, because the hand-typed version said 54 pages while the surface was 62"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "the page count scope now includes dot-directories other than .git, so the surface listing sees .github/ISSUE_TEMPLATE the way panorama already did"
+        }
+      ]
+    },
+    {
+      "id": "R9",
+      "requirement": "the Chinese page and the English page say the same thing, and a difference is located rather than rounded off",
+      "task": "bilingual drift check",
+      "outcome": "O4",
+      "deliverable": "zh_drift.py",
+      "sha256": "2f3a6e74142aead1b414b5a17f8e64e6caa3ebc5478a093556eab3a4397d144b",
+      "command": "python zh_drift.py",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-02",
+      "review_scope": "21 mirrored pairs, same shape, 0 differing; two bilingual bases excluded",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-02",
+          "why": "first binding; shape equality is not meaning equality, and a machine check cannot read"
+        }
+      ]
+    },
+    {
+      "id": "R10",
+      "requirement": "a receipt must name something a third party could check, not just a name the filer chose",
+      "task": "the receipt door",
+      "outcome": "O2",
+      "deliverable": "receive/identity.py",
+      "sha256": "bb16a2eb3769f982bb163c3a8dceb0b886075dba95e4664f40d75e58688dc866",
+      "command": "python receive/identity.py --selftest",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-03",
+      "review_scope": "the four accepted identity bases and the refused username-only shape; nothing resolved",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-03",
+          "why": "first binding; it checks shape only, so no receipt can be VERIFIED by it"
+        }
+      ]
+    },
+    {
+      "id": "R11",
+      "requirement": "a contribution record counts effects, not filings, and cannot be padded by splits or duplicates",
+      "task": "the contribution record",
+      "outcome": "O6",
+      "deliverable": "contributions/ledger.py",
+      "sha256": "710bd966db600e3e80fb3c0abf5bded7980c2fcee5b8199428b3b93bc7618835",
+      "command": "python contributions/ledger.py --selftest",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-03",
+      "review_scope": "the fixed effect vocabulary, duplicate and split refusal, the empty ledger counting zero",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-03",
+          "why": "first binding; the record is empty, so the rule is exercised and the count is still 0"
+        }
+      ]
+    },
+    {
+      "id": "R12",
+      "requirement": "the checks must catch changes they were never shown, not recognise the fixtures they were written on",
+      "task": "anti-overfitting",
+      "outcome": "O3",
+      "deliverable": "gaming/mutation.py",
+      "sha256": "1d3f8f011aab5f26e06394c17f43860e211ea086fed2976a80a01a69c63bc6df",
+      "command": "python gaming/mutation.py --selftest",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-03",
+      "review_scope": "26 derived mutations over claims and chains, 2 declared equivalent with reasons",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-03",
+          "why": "first binding; it measures two records, not the checkers' code paths"
+        }
+      ]
+    },
+    {
+      "id": "R13",
+      "requirement": "the invitation must be executable by someone who is not us, with nothing but python3, in a clean copy",
+      "task": "the stranger path",
+      "outcome": "O5",
+      "deliverable": "receive/stranger_path.py",
+      "sha256": "dc32da714c3f4921fd511a81419b60c75fbc984de1e6a51c3b39eb0a324706f5",
+      "command": "python receive/stranger_path.py --selftest",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-06",
+      "review_scope": "the letter's two commands run in a copy without the local-only directories; the receipt it asks for is accepted by our door",
+      "verification_method": "own run, single operator - a dry run by us, never a stranger's receipt",
+      "history": [
+        {
+          "on": "2026-12-03",
+          "why": "first binding; it shows the ask is executable, it cannot show a stranger executed it"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "the copy is now built from the published inventory and compared file by file; the file changed, the requirement did not"
+        },
+        {
+          "on": "2026-12-05",
+          "why": "\\ the invitation is now one command,so the selftest asserts one command and that it is linkcheck.py,instead of asserting two fixed commands\\"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "stranger_path.py selftest now separates two claims the letter makes: that it names the one thing a reader needs (python3), and that the command opens no network connection. The old single check required the word network anywhere in the letter, which passed for a letter asking readers to bring a network - the opposite property. Two checks, both asserted, plus the new line in the letter"
+        }
+      ]
+    },
+    {
+      "id": "R14",
+      "requirement": "the published tree must be what GitHub serves at the frozen commit, checked against an endpoint that owes us nothing",
+      "task": "the inventory against GitHub",
+      "outcome": "O5",
+      "deliverable": "publish/tarball_check.py",
+      "sha256": "e362e922e21d103c498a756809780d17724b98aaf4bd133a8fa3d83bd4ce114e",
+      "command": "python publish/tarball_check.py --selftest",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-04",
+      "review_scope": "every file served at the frozen commit is hashed and compared with the inventory; line-ending differences are counted separately",
+      "verification_method": "own run against GitHub's tarball - a machine agreeing with us about bytes, not a reviewer agreeing about quality",
+      "history": [
+        {
+          "on": "2026-12-03",
+          "why": "first binding; the run found 42 files served as CRLF where the inventory said LF"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "the parallel line added a retry and a separate NETWORK exit to tarball_check.py; I read the diff: a short read now ends in exit 3 with the sentence 'this is not a statement about the repository', so a truncated stream can no longer be printed as a byte mismatch; the comparison itself is unchanged"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "tarball_check.py now retries a short read and falls back to the tree endpoint; the requirement is about third-party bytes, not about one HTTP path"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "the tarball route is not reliably reachable from CI, so the same tree is read through git, the channel CI already uses, and the tarball becomes a second opinion; the comparison logic is unchanged"
+        }
+      ]
+    },
+    {
+      "id": "R15",
+      "requirement": "every work the table compares itself to must state what we lack, in a layer, with a measured link - a table that cannot name a gap is not a comparison",
+      "task": "the four-layer table",
+      "outcome": "O5",
+      "deliverable": "competitors/check.py",
+      "sha256": "4637c0849db657b742712117634144105a53515cfce7246898e772f1101cf5ca",
+      "command": "python competitors/check.py --selftest",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-05",
+      "review_scope": "11 rows in four layers, each with what_we_lack and a probe-measured URL; the page is rendered from the rows; every row also carries an anchor phrase that must appear on the page it cites, measured by --probe; every row also must quote an 80-character run of the page's own text, matched verbatim after whitespace normalisation; each quote must also say whether it is a whole sentence or a run, and a run may not be cut mid-word; and the Chinese page's quote table is regenerated from rows.json and compared byte for byte; each row must also say which half of its sentence the quote supports and which it does not, and 'everything' is refused",
+      "verification_method": "own run; no author of these works has read the table, so verified_by is 'us' on every row",
+      "history": [
+        {
+          "on": "2026-12-03",
+          "why": "first binding; six rows became eleven and gained the only column that decides anything"
+        },
+        {
+          "on": "2026-12-03",
+          "why": "an anchor was added after a row spent a month claiming vectors the appendix does not contain"
+        },
+        {
+          "on": "2026-12-03",
+          "why": "one word proves too little, so a literal run of the page was added as a floor"
+        },
+        {
+          "on": "2026-12-03",
+          "why": "eight characters is a floor, not speech: quotes now say what they are"
+        },
+        {
+          "on": "2026-12-03",
+          "why": "the quotes now exist on both pages, or the check says they do not"
+        },
+        {
+          "on": "2026-12-03",
+          "why": "a quote doing a claim's work is the failure this table exists to prevent"
+        },
+        {
+          "on": "2026-12-03",
+          "why": "each quote now carries the text printed before it, and a row that hides that text is refused"
+        },
+        {
+          "on": "2026-12-03",
+          "why": "a quote that calls itself a sentence now has to open after a stop, or the row fails"
+        },
+        {
+          "on": "2026-12-03",
+          "why": "naming a second sentence is required, and it is checked against the page"
+        },
+        {
+          "on": "2026-12-03",
+          "why": "seven closed defect codes, each verified; three rows failed the first version of this rule"
+        },
+        {
+          "on": "2026-12-03",
+          "why": "a consequence word now counts only outside brackets, so a parenthetical cannot stand in for the assertion"
+        },
+        {
+          "on": "2026-12-03",
+          "why": "ten unsupported-aspect codes, each checked against the gap the row already states"
+        },
+        {
+          "on": "2026-12-03",
+          "why": "the quote-to-gap link is now a phrase inside the quote, and the mention of the capability is counted, not asserted"
+        },
+        {
+          "on": "2026-12-03",
+          "why": "the same checks now run over the re-quoted rows; nothing was relaxed"
+        },
+        {
+          "on": "2026-12-03",
+          "why": "same checks, three more rows; one candidate sentence was rejected by the sentence-start rule and replaced on the same page"
+        },
+        {
+          "on": "2026-12-03",
+          "why": "no rule changed; a 356-character quote with bracketed references was accepted verbatim by the same checks"
+        },
+        {
+          "on": "2026-12-03",
+          "why": "probe now counts the gap word and the quotable sentences per page; the checker reddens an abstention the page did not force"
+        },
+        {
+          "on": "2026-12-03",
+          "why": "a candidate sentence with three or more site-chrome words is not an offer; selftest 37 -> 39"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "new rule: a gap phrase inside a quote that mentions the gap must itself carry the gap word; abstentions beside quotable sentences must name a closed-list reason and print the captured sentences"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "probe retries a slow page once and refuses to store a sample sentence containing a word this repository will not claim"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "the table's checker learned one more gap word; its guarantee is unchanged"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "new closed aspect no_transparency_log added so the Rekor row can name what its quote cannot support"
+        },
+        {
+          "on": "2026-12-02",
+          "why": "closed aspect no_threshold added so the in-toto row can name what its quote cannot support"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "check.py stamps read_date at the measurement, moves a failed fetch's readings to last_good with their date, and refuses a page line that hides the carry-over; four selftest cases cover it"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "check.py keeps the server's bytes beside the reader's text, so a quote that needed its line breaks collapsed is marked rather than silently matched; a mirror route is declared per row and the host it measured through must appear on the page; three selftest cases cover it"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "the byte-level verbatim test now covers the passed-over sentence and the anchor as well as the quote, and the checker refuses a row whose page line names fewer of them than the probe flagged; two selftest cases added"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "probe appends a per-run record to competitors/history.jsonl with the rows read, what moved, and a digest of the readings; the checker refuses a rows.json that disagrees with the last line; two selftest cases added"
+        },
+        {
+          "on": "2026-12-04",
+          "why": "history.jsonl is now a hash chain: record() names the previous line's canonical hash, chain_problem() verifies every link, and the checker refuses a table whose chain is broken; three selftest cases added"
+        },
+        {
+          "on": "2026-12-05",
+          "why": "the completeness claim now has to point at an artefact, not only at a sentence: a basis file under 200 bytes, a path that cannot be read, and the records file offered as its own basis are refused, and an accepted claim prints the artefact's fingerprint"
+        },
+        {
+          "on": "2026-12-05",
+          "why": "the reading now records context_truncated with the edge that cut the window and by how many characters, a row whose window is shorter than the stated width while claiming no edge cut it is refused, window_note(_zh) counts cut, unnamed and pre-field rows on both pages, and two selftests cover the count and the refusal"
+        }
+      ]
+    },
+    {
+      "id": "R16",
+      "requirement": "the Macaroons citation must stand on a reproduced construction step, not on a read",
+      "task": "one mechanical step",
+      "outcome": "O5",
+      "deliverable": "interop/macaroon_step.py",
+      "sha256": "43f52b61296f2514045454448864d76acdbbfe671c3a9803218f1974d48e2519",
+      "command": "python interop/macaroon_step.py --selftest",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-03",
+      "review_scope": "HMAC chain: attenuation verifies, widened caveat does not verify against the old MAC, dropped caveat and reordering fail, foreign root key fails",
+      "verification_method": "own run over our own construction; the paper's security analysis is not reproduced",
+      "history": [
+        {
+          "on": "2026-12-03",
+          "why": "first binding; the first attempt's 'tampered caveat' case was itself wrong - it compared a value with itself"
+        }
+      ]
+    },
+    {
+      "id": "R17",
+      "requirement": "the seven failure categories WIMSE names must each be rejected by our shape rules, and the baseline must pass",
+      "task": "the WIMSE vector categories",
+      "outcome": "O5",
+      "deliverable": "interop/wimse_vectors.py",
+      "sha256": "120cfdfd6963ef587966b5c0a657d015e0b15c99ad50c84c4404e667a50c6580",
+      "command": "python interop/wimse_vectors.py --selftest",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-03",
+      "review_scope": "seven chains built here in the draft's field names, one per named category, each rejected for that reason; baseline passes",
+      "verification_method": "own run; no signature verification, and attenu-guard's own vectors were never fetched",
+      "history": [
+        {
+          "on": "2026-12-03",
+          "why": "first binding; the draft's Appendix B names categories but carries no vectors, so the fixtures are ours"
+        }
+      ]
+    },
+    {
+      "id": "R18",
+      "requirement": "the count of proof material in our own vectors must be derived from those vectors, and a verifier built here must catch a changed byte, a stale proof and a wrong key while still accepting a chain that widens its scope",
+      "task": "what a signature can and cannot do",
+      "outcome": "O5",
+      "deliverable": "interop/proof_gap.py",
+      "sha256": "ef341f27d8df68f2f50d263728d5130baebedad2302c4ed7103549d35bf2e035",
+      "command": "python interop/proof_gap.py --check",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-03",
+      "review_scope": "counts signature/mac/proof fields over 22 hops of our own chains (zero), and verifies an HMAC the file itself attaches; it does not verify WIMSE signatures and never touches the draft's vectors; and the five stable output lines it prints must equal the block quoted in docs/runbook-proof-gap.md, so a stranger's expected output cannot drift; a reader can provoke five named faults and the gate must report each one, and the fault block quoted in the runbook is compared like the summary block; a stranger can supply their own chain with --fault-file, and a missing field must be named before any judgement is made",
+      "verification_method": "own run in CI; no third party has run it, and it establishes nothing about the draft's own test vectors",
+      "history": [
+        {
+          "on": "2026-12-03",
+          "why": "first binding; until now CI ran this file with no requirement behind it"
+        },
+        {
+          "on": "2026-12-03",
+          "why": "the runbook is now part of the promise: numbers a stranger reads are checked"
+        },
+        {
+          "on": "2026-12-03",
+          "why": "the runbook now shows how it fails, not only how it passes"
+        },
+        {
+          "on": "2026-12-03",
+          "why": "the fault list is no longer ours alone to write"
+        }
+      ]
+    },
+    {
+      "id": "R19",
+      "requirement": "a label a receipt prints and a line the scope statement declares must name each other: no marker cited by a reading may be missing from the statement, no marker declared with a claim may go uncited, and a marker left unmeasured must give its reason in the same line",
+      "task": "scope markers reconciled with receipts in both directions",
+      "outcome": "O3",
+      "deliverable": "uc30/lifecycle/scope_check.py",
+      "sha256": "e12d0c3e43974b5eca2f653ccedbaddea1c29fd7819fe30677730ab7519e86c7",
+      "command": "python uc30/lifecycle/scope_check.py --check",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-04",
+      "review_scope": "seven markers (E1-E6, D1) and two claim keys read out of the statement and out of the diagnostics; a marker dropped from the statement, a claim naming no key, and an unmeasured marker with no reason each make it fail, and the acceptance battery exercises all three",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-04",
+          "why": "first binding: the checker and the statement are now read against each other"
+        }
+      ]
+    },
+    {
+      "id": "R20",
+      "requirement": "a checkpoint must let a holder outside this repository prove the ledger is complete: each record commits the row count, the head digest and the sha256 of those rows byte for byte, chains to the checkpoint before it, and is refused if the ledger grew without being sealed",
+      "task": "ledger completeness provable by a third party holding one line",
+      "outcome": "O3",
+      "deliverable": "records/checkpoints.py",
+      "sha256": "ed9547d88d00f0c69f58cb63f63c81dfa81d74871b90a87bbcf1c50e4f7b1d32",
+      "command": "python records/checkpoints.py --verify",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-06",
+      "review_scope": "six quiet edits refused - deleted entry, rewritten entry, swapped pair, unsealed growth, removed checkpoint, forged prev - each built in --selftest from a ledger the test writes and then damages; twelve assertions; the file says signed: false in every record",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "first binding: row 29 of COMPETITORS.md showed that completeness here rested on a lock file we write ourselves, which cannot answer whether a prefix was removed"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the checkpoint now compares itself with the copy kept outside this repository: --anchor reads the comment on the invitation issue through the API and compares the block it carries with checkpoint 1, field by field. A rate-limited or unreachable page exits 4 and is reported as a network event, never as drift, because a checker that calls a 403 a mismatch teaches people to ignore it. Four more selftest assertions cover reading a block back out of prose, a matching one, a rewritten prefix, and a page with no block"
+        }
+      ]
+    },
+    {
+      "id": "R21",
+      "requirement": "running the acceptance battery must leave the checkout unchanged: every report a run produces is written to a directory it is given, so a clean tree after a run means nothing was rewritten and a dirty one is a defect, not a habit",
+      "task": "a check must not edit what it checks",
+      "outcome": "O3",
+      "deliverable": "acceptance.py",
+      "sha256": "2cfe5e33977a4c4f31284fd3a32abf593fb4fb1c9c1a6287aaab9a9af93453d9",
+      "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-06",
+      "review_scope": "two local runs to separate temporary directories, 25 of 25 stations each, with git status showing only the two files edited by hand and neither report file; the uc30 station now reads the copy it just wrote instead of the tracked one; selftest.yml runs the battery into RUNNER_TEMP and its last step refuses a non-empty git status --porcelain",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "first binding: seven rounds of local runs left uc30_report.json and acceptance_report.* dirty, so a real change and a run's leftovers looked the same in git status"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the battery now creates its output directory before writing, so --out-dir works on a path that does not exist yet; unchanged result, 25 of 25"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the packet-provenance station now expects eight selftest cases instead of six: a statement whose commit came from the shipped inventory must pass, and a source the validator does not know must be refused"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the battery gains a twenty-sixth station, 'expectation basis', so every fixture row is tied to the checker line that produces it; 26 of 26 stations, clean tree after the run"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the gap-card station pins the new split, 3 covered and 9 out of scope, because GAP-22 and GAP-23 were added; 26 of 26 stations, clean tree after the run"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "a twenty-seventh station, reason reach, sits after expectation basis: it counts how many of the checker's 37 reason codes a fixture has reached and refuses to let one lose its only fixture; 27 of 27"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "station reason reach now also runs the keyed cases and asserts two keyed codes"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "station what would make it a pass added to the battery"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "two stations added: garbage is refused, and the audit describes the run"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the report station (R29) was added to the battery ahead of the audit station; the audit's prefix comparison now spans 31 stations, and nothing else in the run changed"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the audit station's comparison now requires every station this run reached to exist in the audit with the same verdict, and lets the audit hold more (the pinned-texts station is unreachable in a CI checkout); the strict name-list equality was wrong for the longer run"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the evidence-ledger station (R30) was added ahead of the report station, growing the battery to 33 stations; no comparison logic changed"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the audit comparison stopped assuming the station exists in the audit: a station added since the last audit made the lookup raise instead of reporting a mismatch, and a checker that crashes on a legitimate diff is not a checker"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the self-diagnosis station (R31) was added ahead of the ledger station; the battery now reaches 34 stations locally, and no comparison logic changed"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the audit comparison now excludes the diagnosis station, because that station reads the audit file and judging the audit with it would close a loop"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the report lifecycle station (R32) was added after the report station, growing the battery; no comparison logic changed"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the diagnosis station now names the broken checks in its detail line, because a count of four problems without saying which four is the kind of note that gets skipped"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the battery gained a station that reads two runs from two machines and refuses a matrix that names a reference environment, so the file the requirement is bound to has new bytes"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the battery gained a station that compares two runs from two machines, and that station says so plainly when only one machine has recorded, instead of passing on a count of one"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the cross-environment station now prints which of its four checks failed instead of returning a bare FAIL"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "a thirty-seventh station now asks whether a non-decision is reported as the kind of non-decision it is"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "a thirty-eighth station now holds the capability list to the evidence ceiling and to the rendered pages"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "a thirty-ninth station was registered for the complexity register, and the run now walks it"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the complexity station now prints the broken line when the register check fails, so a red station says why"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "a fortieth station was registered for the asset register, and the run now walks it"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "a forty-first station now checks that a requirement is never called done without evidence"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "a forty-second station checks that a report can be verified without this repository's code or a network"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "station forty-two now refuses a published key that is missing from the published inventory"
+        }
+      ]
+    },
+    {
+      "id": "R22",
+      "requirement": "a receipt must name the bytes it was computed from, not only the verdicts and the program: one root over every fixture file, recomputable by a reader with sha256sum and sort and not only by the checker that wrote it",
+      "task": "policy_eval: which engine, over which inputs",
+      "outcome": "O3",
+      "deliverable": "uc30/tools/inputs_root.py",
+      "sha256": "adf60c4ee901ddd14a3e0118026b49697db91bff8e8b15992200b80d199eff98",
+      "command": "python uc30/tools/inputs_root.py --check",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-06",
+      "review_scope": "the root is recomputed by a second implementation that imports nothing from the checker, over '<sha256>  <name>' lines sorted by name; five selftest cases: same bytes, one byte flipped, a file removed, a file added with the count moving, and a rename with the bytes unchanged; the receipt carries it inside the signed field list",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "row 29 of COMPETITORS.md (Allowly) named 'which engine, over what input' as a gap we did not answer; the receipt named the checker but never the inputs"
+        }
+      ]
+    },
+    {
+      "id": "R23",
+      "requirement": "an expectation must name the line of the checker that produces it: every fixture row carries the reason code's line number and a hash of that line's text, so a rule that is moved, renamed or rewritten breaks the row instead of silently passing against a suite that agrees with itself",
+      "task": "the fixtures agree with the rules, and each row says which rule",
+      "outcome": "O3",
+      "deliverable": "uc30/tools/expect_basis.py",
+      "sha256": "ff6a8ed8b71182342ab1224bb65bca48c7fa17d8f311d1db61cad9b630aa54f1",
+      "command": "python uc30/tools/expect_basis.py --check",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-06",
+      "review_scope": "sixty-six rows bound to file:line plus a sixteen-hex prefix of that line; five selftest cases (a freshly written row passes, a rule that disagrees with the row, a line outside the file, an edited line, a missing basis); PASS rows point at def check( instead of pretending to have a rule of their own; runs as the twenty-sixth station of the acceptance battery",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "fifty-four of sixty-six fixture rows had no stated reason, and the rest were prose nobody could check; the fixtures station only proved the checker agreed with EXPECTED.json, which is our file agreeing with our program"
+        }
+      ]
+    },
+    {
+      "id": "R24",
+      "requirement": "a reason code with no fixture is a rule no test has run: the bench must count how many of the checker's codes at least one fixture reaches, print the fraction, and refuse to let a code that had a fixture lose it without the baseline being rewritten in a commit that says why",
+      "task": "the fixtures cover the rules, not only the happy paths",
+      "outcome": "O3",
+      "deliverable": "uc30/tools/code_reach.py",
+      "sha256": "568a129f45f77b6b1fb431d242aa206d266210c533660e2d087cd773045738f5",
+      "command": "python uc30/tools/code_reach.py --check",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-06",
+      "review_scope": "the first run found 19 of 37 codes reached; fifteen derived fixtures (each one edit away from an existing record) took it to 34; the three still unreached are named in docs/reason-coverage.md, two of them unreachable without a supplied tree-head key; four selftests cover an unchanged run, a newly reached code, a code losing its only fixture, and a shrunken code set",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "the fixtures station proved the checker agrees with EXPECTED.json, and the expectation-basis station tied rows to lines; neither asked whether half the rules had ever been executed, and they had not: 18 of 37 codes had no fixture"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "code_reach counts keyed codes apart and refuses to let one drop out"
+        }
+      ]
+    },
+    {
+      "id": "R25",
+      "requirement": "a reason code that can only be reached with a supplied key must be proven reachable without shipping a key: the bench must generate a throwaway key, sign a head over a real fixture, and show four answers from the same judge -- a correct head passes, one changed signature character gives STH_INVALID, a valid signature under another key_id gives STH_KEY_ID_MISMATCH, and no key at all gives STH_UNVERIFIABLE",
+      "task": "the codes behind a key are tested, not merely declared unreachable",
+      "outcome": "O3",
+      "deliverable": "uc30/tools/sth_cases.py",
+      "sha256": "912c24da2519c97972a9fcba7b9046e037934aa10774f963935995b298204f1d",
+      "command": "python uc30/tools/sth_cases.py",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-06",
+      "review_scope": "earlier rounds left STH_INVALID and STH_KEY_ID_MISMATCH counted as unreachable because reaching them needs --sth-key; a fixture would have had to ship a key this bench generated and then trusted, which a reader cannot check; this tool generates the key in a temporary directory, never commits it, and asserts the failure codes as well as the passing case",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "the reason-reach count stopped at 34 of 37 and two of the three were explained as unreachable by design; that explanation was true but left the guards untested, and an untested guard is a guess"
+        }
+      ]
+    },
+    {
+      "id": "R26",
+      "requirement": "every reason code must say what would make it a pass, in English and Chinese, and the table must fail when a code arrives without its sentence or a sentence outlives its code",
+      "task": "a refusal tells the reader what to change, not only where they failed",
+      "outcome": "O3",
+      "deliverable": "uc30/tools/remedies.py",
+      "sha256": "936a59dc28766a311068bd03adade5a08ed93e32408cebbdcebbcac27330f760",
+      "command": "python uc30/tools/remedies.py",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-06",
+      "review_scope": "37 codes, 37 remedies; the check fails on a code with no sentence, a sentence for a code the checker never raises, a stub under six words or ten characters, and a leftover TODO; five selftests; docs/remedies.md and .zh-CN.md are rendered from the table, not typed twice; a wrong remedy is worse than none, so each names the field to change",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "the reason-reach work made every code executable and none of them explained itself; a stranger reading STH_MISMATCH had to open the checker to learn that the head's size and root must equal the batch's"
+        }
+      ]
+    },
+    {
+      "id": "R27",
+      "requirement": "the judge must refuse a malformed record rather than raise on it: a deterministic run over junk carriers and every field substitution must produce one of the three verdicts with a code the checker defines, and zero exceptions",
+      "task": "invalid input is refused, not crashed on",
+      "outcome": "O3",
+      "deliverable": "uc30/tools/robust.py",
+      "sha256": "0e61f1e7c0b0f22061224c1a41e1e0527c14848d18211e537e67bf3b348f31dc",
+      "command": "python uc30/tools/robust.py",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-06",
+      "review_scope": "23 junk carriers and 330 field substitutions over one real record; before the wrapper in check() 31 of the 330 escaped as TypeError or ValueError; now zero, and every answer is PASS/FAIL/NOT EVALUABLE with a code from the checker's own set; five selftests including one that injects a raising judge",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "the audit asked whether invalid input is rejected and could not answer it; a five-line probe found 31 escapes, which is the difference between a judge that refuses and a judge that stops"
+        }
+      ]
+    },
+    {
+      "id": "R28",
+      "requirement": "stage one of the evolution plan is a read-only audit a stranger can repeat: environment, per-station results, reproducibility, dependencies and security findings must be generated from the report that was actually written, and every station name and verdict in them must match it",
+      "task": "the audit describes the run instead of sitting beside it",
+      "outcome": "O2",
+      "deliverable": "audit.py",
+      "sha256": "f7eb30599791294a572a39284f0dffd3402e12e49ae150750b4a25c0a69fbc0f",
+      "command": "python audit.py --check",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-06",
+      "review_scope": "six files under audit/ generated from acceptance_report.json; --check refuses a missing file, a station that passes with an empty detail, a station in one and not the other, and a verdict that disagrees; the audit names evidence level E2 and says the outside count is still 0",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "the plan's first stage asks for audit/environment.json, test-results.json, test-results.md, reproducibility-report.md, dependency-report.md and security-findings.md; the battery already produced the numbers, and nothing turned them into the files the plan names"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the audit check now leaves the diagnosis station out of the report comparison, because that station's verdict is computed from the report itself and comparing it produces a loop rather than a finding"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the audit check now accepts a station the audit recorded as SKIP and this run could not reach, because a checkout without the pinned texts reaches thirty-four stations and the audit describes thirty-five; what it still refuses is an audit that claims a verdict for a station the report never mentions"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the audit excludes the cross-environment station from the comparison so the meta stations cannot oscillate"
+        }
+      ]
+    },
+    {
+      "id": "R29",
+      "requirement": "the supplementary plan (v1.1, task 2) names seven results and forbids one upgrade: GAP, UNKNOWN and NOT_RUN must never become PASS; a report written from a run must recompute its summary from the cases, refuse a PASS case with no input or output hash, refuse E4 under the maintainer, and refuse an empty limitations list",
+      "task": "a written report keeps the four results apart",
+      "outcome": "O2",
+      "deliverable": "reports/report.py",
+      "sha256": "3a0fc0577c9796f2184a5f084d46efcd61cae017a04e30109881e8ef30988dc9",
+      "command": "python reports/report.py --check",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-06",
+      "review_scope": "reports/ORB-REPORT-0001.json is generated from acceptance_report.json (one case per station); --check recomputes the summary and refuses five drift shapes plus a sixth in the self-test; the generator writes E2 only and has no flag for E3 or E4, because this bench's outside record count is 0",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "the plan lists the fourteen fields and the prohibition, and nothing in the repo wrote such a report; the only summary that existed was the prose in STATUS.md and acceptance_report.md, both written by a person"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the report now cites the ledger: it carries evidence_refs and --check refuses an id never taken, one withdrawn, or one cited at a hash the ledger does not hold"
+        }
+      ]
+    },
+    {
+      "id": "R30",
+      "requirement": "the supplementary plan (v1.1, task 3) separates the raw exhibit from its summary and forbids three things: an undetected edit, a silent deletion, and reading missing evidence as passing; a report citing evidence must fail when that evidence is missing, changed or withdrawn",
+      "task": "the bytes are filed under their own hash and a withdrawal leaves a record",
+      "outcome": "O2",
+      "deliverable": "ledger/ledger.py",
+      "sha256": "1a6b087bb4614a581b549ac32c361b7014074700f0f3d3bd31224e7364b89462",
+      "command": "python ledger/ledger.py --verify",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-06",
+      "review_scope": "ledger/blobs/<sha256> holds the bytes and ledger/evidence.jsonl holds taken/cited/retracted events with a sequence number; --verify recomputes every blob hash, reports a missing blob, a citation of an id never taken, a citation added after withdrawal, and an unrecorded blob; --report writes tamper-report.{json,md}; eleven self-test checks prove each alarm fires, including restoring the byte and clearing the alarm",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "records/ held verdicts and digests but not the raw bytes, so an edit to a record file could only be caught if some other page happened to re-hash it; the plan asks for the exhibit and the index to be different things"
+        }
+      ]
+    },
+    {
+      "id": "R31",
+      "requirement": "the bench must find its own contradictions, not only run its own tests: ten checks compare what the repository already produced (a report, an audit, a ledger, a coverage count, the numbers on its pages) against each other, every result is one of the seven, and every gap carries a remedy and a priority",
+      "task": "the bench reads its own output and finds where it disagrees with itself",
+      "outcome": "O2",
+      "deliverable": "diagnose/diagnose.py",
+      "sha256": "8fb4e43b9073e846b4b2739d7621a88ec32f14095bf5781a98e076cc7e47d7cd",
+      "command": "python diagnose/diagnose.py --check",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-06",
+      "review_scope": "ten checks over accepted artefacts; --write produces self_diagnosis_report.{json,md}, capability_gap_registry.json and improvement_backlog.md; --check refuses a stale report or a gap list that no longer follows; --selftest (7 checks) proves a citation of an id never taken is caught; the coverage check calls requirements.py rather than inventing a second count, because its own walk saw 91 where the ledger said 93",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "four consecutive CI runs went red because a page was rewritten and the numbers describing it were not; every individual checker passed and nothing compared them, so the contradiction survived until CI read it"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the diagnosis excludes the cross-environment station for the same reason the audit does"
+        }
+      ]
+    },
+    {
+      "id": "R32",
+      "requirement": "a published report can be corrected or withdrawn without erasing what it said, and the status of the document is never the result of the test: a silent edit is caught by hash, a reason under eight words is refused, a correction must name its predecessor, and a report still ACTIVE while an exhibit it cites has been withdrawn fails",
+      "task": "what happened to the document is kept apart from what the tests found",
+      "outcome": "O2",
+      "deliverable": "reports/lifecycle.py",
+      "sha256": "a712556f442c2e5c5eee75ee50664e05bc152f7aeb5f15fdc986a74e26a8b07f",
+      "command": "python reports/lifecycle.py --check",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-06",
+      "review_scope": "lifecycle.jsonl holds published/republished/correction/withdrawn/disputed events with seq; status is derived from the last event, never stored; --check enforces R1 (hash moved without an event), R2 (withdrawn exhibit under an ACTIVE report), R3 (status spelled as a result), R4 (reason under eight words), R5 (withdrawal appends), R6 (correction names its predecessor); nine self-checks, one of which fabricates a ledger with a retracted exhibit because the real ledger has none",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "the ledger could withdraw an exhibit but nothing consumed that fact: a report citing a withdrawn exhibit stayed ACTIVE and nothing said otherwise"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the tool now refuses a malformed event before it is appended instead of accepting it and reporting it at the next check, because an event log that has to be repaired by hand is not a history; the self-test grew from nine checks to twelve to assert both the write-time refusal and the file-time catch"
+        }
+      ]
+    },
+    {
+      "id": "R33",
+      "requirement": "a station's verdict is recorded per machine with that machine's fingerprint, and no cross-environment matrix is published until every station two machines decided differently carries an attribution naming either the environment or the rule and giving at least eight words of reason",
+      "task": "a result that holds only in the maintainer's environment is not a result",
+      "outcome": "O2",
+      "deliverable": "envmatrix/matrix.py",
+      "sha256": "56a51eaf62ddbbf4df3bef916c13f78659347924d996bcbf579ec868869b3291",
+      "command": "python envmatrix/matrix.py --check",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-06",
+      "review_scope": "one run file per machine (os, release, machine, python, implementation, remote_pins, ci_mode) with counts recomputed from the rows and never read; DIFFER is a decided PASS against a decided FAIL, MODE is a SKIP or ABSENT against a decided verdict, and both must be attributed or --check fails; a run file may not contain the words canonical, reference or authoritative; two runs count as two environments only when their fingerprints differ; eight self-checks",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "the bench had one environment and called that a result; nothing recorded which machine a verdict came from, so a difference between machines could not be seen, let alone explained"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the comparison now counts two machines that both could not reach a station as agreeing about that, which is not the same as agreeing about the system but is also not a contradiction"
+        }
+      ]
+    },
+    {
+      "id": "R34",
+      "requirement": "a third party can execute the declared stations with their own harness: each station is a command and an exit code in a JSON file, and the reference runner imports nothing from this repository",
+      "task": "the official runner must not be the only way to run the tests",
+      "outcome": "O2",
+      "deliverable": "envmatrix/runner_min.py",
+      "sha256": "1f1b5863183529107b9610e5e1b189656918cb4f17af93e749c24ecbf4dcbccd",
+      "command": "python envmatrix/runner_min.py --json",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-06",
+      "review_scope": "reads envmatrix/stations.json, runs each declared command, prints one verdict per station and exits non-zero if any fails; stations whose criterion is a sentence rather than an exit code are declared out of its scope instead of being approximated; five stations declared, each naming the acceptance station it stands for",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "every station was defined inside acceptance.py, so 'run our tests' meant 'run our program'; a stranger could repeat the battery but could not check it with anything but the battery"
+        }
+      ]
+    },
+    {
+      "id": "R35",
+      "requirement": "an observation that did not decide is reported as the kind of non-decision it is -- absent input, harness fault, rule defect, thin, stale or conflicting evidence, an unverifiable claim, an out-of-scope request, or an incomplete record -- and no such state can reach a verdict without a person acting",
+      "task": "a bench that reports everything it could not test as a failure is measuring its own downtime",
+      "outcome": "O2",
+      "deliverable": "uncertainty/uncertainty.py",
+      "sha256": "5ab636c0cbc543ce2d74b608222a224551cfd595bffa45e35255f4491c512057",
+      "command": "python uncertainty/uncertainty.py --check",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-06",
+      "review_scope": "eleven states, each with a report word taken from the report schema, a named owner and a sentence a reader can check; eighteen forbidden transitions, of which every non-decision state is barred from both verdicts; ten rules each reached by a case; thirteen cases; fourteen self-checks",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "the bench had seven report words and no stated precedence, so a harness fault, an absent input and a real failure all arrived as the same kind of red"
+        }
+      ]
+    },
+    {
+      "id": "R36",
+      "requirement": "no capability this repository states about itself is written above the evidence ceiling implied by the repository-level reproductions on record, every gap the diagnosis finds and every claim the repository refuses to make appears as a named limitation with an owner, and both public pages are rendered from the registry rather than typed",
+      "task": "a capability list is the easiest document to inflate and the hardest to be held to",
+      "outcome": "O2",
+      "deliverable": "trust/trust.py",
+      "sha256": "03ee71bf572fda815f816b0576998b1892a570b5dbc3661d27a96e61510d3866",
+      "command": "python trust/trust.py --check",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-06",
+      "review_scope": "ten capabilities each pointing at a claim or a station that must exist in the last run, an artefact that must exist and a command; a ceiling computed from repository-level reproductions; ten forbidden phrases; ten limitations that must cover every diagnosis gap and every refused claim; an issue list required to equal the diagnosis; two pages compared byte for byte against a fresh render; eleven self-checks",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "the repository could say what it does in a page nobody could check against a file, and a limitation could be dropped by deleting a paragraph"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the rendered report no longer copies the acceptance counts, which is what made the page go stale between runs"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the station count is read from the source instead of the last run, because a CI run deliberately drops one station"
+        }
+      ]
+    },
+    {
+      "id": "R37",
+      "outcome": "O2",
+      "task": "a repository that adds a part every round and never says what the part costs",
+      "requirement": "every top-level package and root script appears in one register that names the requirement covering it, states the problem it solves and a command a reader can run, core modules have their command surface frozen by sha256, and a part no requirement covers is named in the debt register with an exit condition and a review date rather than left out of the page",
+      "deliverable": "complexity/complexity.py",
+      "command": "python complexity/complexity.py --check",
+      "review_scope": "one register built from requirements.json rather than typed; 62 modules and 36 requirements on disk; a core threshold of three requirements with frozen contract hashes; the eight-question gate a new part must answer; every open diagnosis gap required to appear as debt; nine self-checks",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator",
+      "reviewed_on": "2026-12-06",
+      "sha256": "028dd4603795f3f4e38581a209b58e0af5efab15b61acefa4464862bb0b787a9",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "thirty-six packages and twenty-six root scripts with no page saying which requirement asked for each one or what it costs to keep"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the register check learned to keep the eight-question gate and the ADR section check"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "build output directories are excluded from the register, because a published tree has none"
+        }
+      ]
+    },
+    {
+      "id": "R38",
+      "outcome": "O3",
+      "task": "the repository could not say, for any single file, who wrote it, what licence it carries or who is owed credit",
+      "requirement": "every tracked file falls in a class that carries a licence and an author from git history, third-party code cannot enter without a source and a licence, generated files name the command that wrote them, the declared dependencies cover the manifest and each has an exit, and the assets that carry the project's identity are frozen by sha256 so moving one is a signature",
+      "deliverable": "ip/ip.py",
+      "command": "python ip/ip.py --check",
+      "review_scope": "449 tracked files classified by rule with no default; 4 classes; 1 external dependency plus 1 optional; 2 contributor identities for one person; 7 frozen core assets; the trademark page required to forbid the same words the capability registry forbids; 9 self-checks",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator",
+      "reviewed_on": "2026-12-06",
+      "sha256": "c753ee2706d56d417718005c1762f63011a937bdcd9e6f212c70de430c3f5c1a",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "an asset register is the difference between a project that can be adopted and one whose ownership has to be asked about by email"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the register page now says that the matrix describes the published tree and must be rendered after files are added"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "rendering and writing are separate, so a self-test can no longer rewrite the matrix it checks"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the register falls back to a filesystem walk when there is no git history, so an archive can be checked"
+        }
+      ]
+    },
+    {
+      "id": "R39",
+      "outcome": "O3",
+      "task": "ten briefs arrived in one day, each restating and adding; 'is it done' had as many answers as there were documents and the convenient answer was the one used",
+      "requirement": "every numbered section of v1.0 through v1.9 is either one requirement with a unique identifier, a priority, an owner, an acceptance condition and one of seven statuses, or an exclusion with a written reason; ACCEPTED is only allowed where the evidence resolves to a file in this tree or a station that runs; a new or upgraded requirement needs an amendment carrying the eight answers",
+      "deliverable": "spec/master_spec.py",
+      "command": "python spec/master_spec.py --check",
+      "review_scope": "81 requirements over 10 briefs; 10 accepted; 3 blocked on people outside the repository; 39 partial; 28 not implemented; 1 not tested; 8 self-checks including a dropped section, a duplicate identifier and an upgrade without an amendment",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator",
+      "reviewed_on": "2026-12-06",
+      "sha256": "3ba7bc8276ca05e345b875b480446b582b9caeed359425ce6d90edf949c8c371",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "a project cannot say where it stands while the answer depends on which brief is open"
+        }
+      ]
+    },
+    {
+      "id": "R40",
+      "outcome": "O3",
+      "task": "a report could only be believed by asking the project that wrote it; there was no signature over the report and no verifier that ran without the repository",
+      "requirement": "a report is signed over its exact bytes with a published Ed25519 key, and a second, independent verifier decides from three files -- report, signature, public key -- on a machine with no network and no copy of this code, naming the fact that failed when one does",
+      "deliverable": "offline_verifier/verify.py",
+      "command": "python offline_verifier/verify.py --report reports/ORB-REPORT-0001.json --key trust/keys/report-signing-2026.pub.pem",
+      "review_scope": "8 facts per report; 7 signer self-checks -- an edited byte, a summary edited to PASS, a forged signature, and a valid signature made with a different key, which must be refused because the name does not match; verifier shares no code with the signer; private key outside the repository; key id ed25519:658a2ae150e0cbd5",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator",
+      "reviewed_on": "2026-12-06",
+      "sha256": "8c4a6406ba839cdb96e9166e0f5bcde76e5b0287ccda8c06cdf76f6b4a32019e",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "a signature only the signer can check is a seal on a door nobody else can open"
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "R2",
-   "requirement": "no claim may sit above the evidence behind it",
-   "task": "evidence ladder",
-   "outcome": "O2",
-   "deliverable": "claims/evidence_levels.py",
-   "sha256": "8ae32bbad2b8a2f7583046102f1870d6e67275cd0ec2c0b99799369f1ca7002c",
-   "command": "python claims/evidence_levels.py --check",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-02",
-   "review_scope": "six declared claims, two refused entries, receipt schema",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-02",
-     "why": "first binding; E3 still rests on a username test, so the requirement is not met"
-    },
-    {
-     "on": "2026-12-02",
-     "why": "a duplicated claim id is now refused before the ladders are read; found by the mutation run, verdict unchanged (UNVERIFIED)"
-    }
-   ]
-  },
-  {
-   "id": "R3",
-   "requirement": "eleven dependencies are named, each with whether an alternative exists",
-   "task": "single-point register",
-   "outcome": "O3",
-   "deliverable": "risk/single_points.py",
-   "sha256": "138cc2eb4773605c8e0d51f46efea770522b37c786344312a0aa76209ccda95b",
-   "command": "python risk/single_points.py --check",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-02",
-   "review_scope": "eleven rows, four without an alternative",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-02",
-     "why": "first binding; the author is one of the risks listed"
-    }
-   ]
-  },
-  {
-   "id": "R4",
-   "requirement": "a stranger can see how far behind this bench is, on one page, with reachable citations",
-   "task": "competitors page",
-   "outcome": "O4",
-   "deliverable": "COMPETITORS.md",
-   "sha256": "f6d193c06a61ed63f0716cab6cfeb89d6c50c230d5740a0137d6dfcd7dfd5dba",
-   "command": "python linkcheck.py",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-06",
-   "review_scope": "eleven rows; the counted reason beside the three abstentions no longer counts site menus as sentences",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-02",
-     "why": "first binding; markers are our reading of their documents"
-    },
-    {
-     "on": "2026-12-02",
-     "why": "day28: AIP and AAT rows gained links and moved to the 2026-12-02 read date; the empty column was removed and the header now matches the body. The verdict is unchanged: still Partial for both, still our reading only."
-    },
-    {
-     "on": "2026-12-02",
-     "why": "the page is now rendered from eleven rows in four layers with a mandated 'what we lack' column; the requirement is unchanged"
-    },
-    {
-     "on": "2026-12-02",
-     "why": "Scorecard's link moved from github.com/ossf/scorecard (rate-limited to a 0) to scorecard.dev, which answers 200"
-    },
-    {
-     "on": "2026-12-02",
-     "why": "the macaroons row narrowed after interop/macaroon_step.py reproduced the chain mechanism"
-    },
-    {
-     "on": "2026-12-02",
-     "why": "the WIMSE row stopped claiming vectors inside Appendix B, which the appendix does not contain"
-    },
-    {
-     "on": "2026-12-03",
-     "why": "the page now carries the quoted sentences, so the recorded hash moved"
-    },
-    {
-     "on": "2026-12-03",
-     "why": "the page now prints what each quote does and does not support"
-    },
-    {
-     "on": "2026-12-03",
-     "why": "the WIMSE row now cites the measured count instead of an adjective"
-    },
-    {
-     "on": "2026-12-03",
-     "why": "five fragment quotes were replaced by whole sentences"
-    },
-    {
-     "on": "2026-12-03",
-     "why": "the label 'whole sentence' is now checked against the page, not trusted"
-    },
-    {
-     "on": "2026-12-03",
-     "why": "a quote now has to show what it passed over, not only what it says"
-    },
-    {
-     "on": "2026-12-03",
-     "why": "a reason now has to name a defect the page shows, not one it sounds like"
-    },
-    {
-     "on": "2026-12-03",
-     "why": "'does not support' is now a closed code tied to what_we_lack"
-    },
-    {
-     "on": "2026-12-03",
-     "why": "measured: 1 of 11 quotes touch the capability their gap is about"
-    },
-    {
-     "on": "2026-12-03",
-     "why": "aat, wimse_chain and aivs re-quoted; mentions 1 of 11 -> 4 of 11"
-    },
-    {
-     "on": "2026-12-03",
-     "why": "scorecard, spire, biscuit re-quoted; mentions 4 of 11 -> 7 of 11"
-    },
-    {
-     "on": "2026-12-03",
-     "why": "aip re-quoted; mentions 7 of 11 -> 8 of 11; rfc9396, openfga and macaroons stopped at 0 occurrences for other reasons"
-    },
-    {
-     "on": "2026-12-03",
-     "why": "abstention on three rows is now backed by a counted fact (0 words, or 0 quotable sentences), not by my word"
-    },
-    {
-     "on": "2026-12-03",
-     "why": "the counter's second false positive (a 2061-character menu dump) was found and excluded; aivs 21->17, spire 103->100"
-    },
-    {
-     "on": "2026-12-02",
-     "why": "aip row now quotes the sentence in which AIP says it cannot require execution-time evidence; the page re-rendered and the hash moved with it"
-    },
-    {
-     "on": "2026-12-02",
-     "why": "two 2026 SCITT standards rows added to the table, and the checker now declines to copy a banned word from a page into rows.json"
-    },
-    {
-     "on": "2026-12-02",
-     "why": "the comparison table gained two rows; the requirement it evidences is unchanged"
-    },
-    {
-     "on": "2026-12-02",
-     "why": "the comparison table gained a sixteenth row; the requirement it evidences is unchanged"
-    },
-    {
-     "on": "2026-12-02",
-     "why": "row 17 added: sigstore-rekor transparency log, quote measured verbatim from docs.sigstore.dev on 2026-12-04"
-    },
-    {
-     "on": "2026-12-02",
-     "why": "row 18 added: in-toto step threshold, quoted verbatim from the specification's own markdown on 2026-12-04"
-    },
-    {
-     "on": "2026-12-04",
-     "why": "four peer rows added from live pages on 2026-12-04 (falsify/PRML, Assay, touchstone, RGE-Bench): each carries an 80-character run of the page, a passed-over sentence with a named defect, and a gap the row itself owns; the pair of pages was re-rendered from the same rows"
-    },
-    {
-     "on": "2026-12-04",
-     "why": "the table grew from 22 to 23 rows: verievals added from its repository README after the PyPI page turned out to be a script shell with 303 characters of body, so the quote comes from the README and not from the package page"
-    },
-    {
-     "on": "2026-12-04",
-     "why": "the page prints per row the date its reading was taken; all twenty-three rows were measured today rather than dated across two days"
-    },
-    {
-     "on": "2026-12-04",
-     "why": "each row's page line now says when its quote is on the page only after collapsing line breaks, and when the reading was taken through another host than the one cited; sixteen of twenty-three rows carry the first notice"
-    },
-    {
-     "on": "2026-12-04",
-     "why": "each row's page line now names which of the three things it quotes - the quote, the passed-over sentence, the anchor - is on the page only after line breaks are collapsed; sixteen rows name the quote, twelve also name the passed-over sentence"
-    },
-    {
-     "on": "2026-12-04",
-     "why": "the page now states that each probe appends a line to history.jsonl and that the checker refuses a table whose readings disagree with the last line"
-    },
-    {
-     "on": "2026-12-04",
-     "why": "the page now says each history line names the hash of the line before it, so an edit or a deletion in the middle of the file breaks every link after it"
-    },
-    {
-     "on": "2026-12-04",
-     "why": "the twenty-fourth row cites SPDX 3.0.1's completeness property and names the field we lack: a completeness assertion over the set of records a verdict was made over"
-    },
-    {
-     "on": "2026-12-05",
-     "why": "the comparison table was re-rendered after every row was read again on 2026-12-05, and verievals was re-read after it rewrote its README: its quotation now sits across a line break, which the page states instead of hiding"
-    },
-    {
-     "on": "2026-12-05",
-     "why": "the page now says that the width is what the reader takes and not what every page has, how many rows record a window cut short by the page's own edge, how many record a shorter window without naming the edge, and how many were read before the edge was recorded"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "COMPETITORS.md now has 28 rows: rows 27-28 admit Concord and the AGT v3.6.0 release notes with verbatim quotes, passed-over sentences and named objects we lack; Allowly remains off the table because its three routes do not yield a verbatim run"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "a 29th row: Allowly Receipt Format, read through its GitHub README because allowly.ai/spec refuses robots, npmjs returns 403 and the npm registry JSON escapes the README so no verbatim run survives. The README route is a 200 with 7437 bytes and the quoted sentence crosses one line break, which the page line now states. The row records their own admission that receipts do not prove final enforcement, input truth, human approval, provider execution or receipt completeness, and names our matching gap: no immutable policy edition and no completeness checkpoint"
-    }
-   ]
-  },
-  {
-   "id": "R5",
-   "requirement": "the attacks that would make this look better than it is are named, including the ones nothing catches",
-   "task": "anti-gaming catalogue",
-   "outcome": "O6",
-   "deliverable": "gaming/vectors.py",
-   "sha256": "7fec1e2a0f55ad535b377f2db1044dc806d2eeaac85656bda60d9f4abdf66d83",
-   "command": "python gaming/vectors.py --check",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-02",
-   "review_scope": "ten attacks, six detectors, four open with costs stated",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-02",
-     "why": "first binding; four gaps remain open by name"
-    },
-    {
-     "on": "2026-12-02",
-     "why": "g6's check now exists: the selftest names the open gaps by id (g7,g8,g9) instead of counting four, so the hash moved and the verdict has to be re-stated; the verdict itself is unchanged, still UNVERIFIED"
-    },
-    {
-     "on": "2026-12-02",
-     "why": "g7 is closed today, so the selftest now names the two remaining open gaps (g8, g9) instead of three; same rule, new bytes"
-    },
-    {
-     "on": "2026-12-02",
-     "why": "g8 is closed today, so the selftest now names the one remaining open gap (g9); same rule, new bytes"
-    },
-    {
-     "on": "2026-12-02",
-     "why": "g9 is closed, so the selftest no longer expects any open gap; same rule, new bytes"
-    }
-   ]
-  },
-  {
-   "id": "R6",
-   "requirement": "four statuses are paid for, and no outcome reaches VERIFIED while the receipt file is empty",
-   "task": "outcome ledger",
-   "outcome": "O10",
-   "deliverable": "outcomes/outcomes.py",
-   "sha256": "c505d13874424eda92769be957ca59c8bcca57561b0d95e2d21704f30bc1043b",
-   "command": "python outcomes/outcomes.py --check",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-05",
-   "review_scope": "ten outcomes, 9 IMPLEMENTED, 1 PLANNED, 0 VERIFIED, 0 ACCEPTED",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-02",
-     "why": "first binding; zero verified outcomes is the finding, not a defect in the ledger"
-    },
-    {
-     "on": "2026-12-05",
-     "why": "the two checks that needed an empty ledger now build one in a temp root, and nothing_shipped_is_above_implemented now requires a receipt that names the shipped outcome instead of requiring the ledger to be empty; the rule is stricter, and the selftest no longer turns red when a receipt arrives"
-    }
-   ]
-  },
-  {
-   "id": "R7",
-   "requirement": "every relative link in the tree resolves to a file that exists: a page whose link points nowhere is a failure rather than a warning; whether a link answers over the network is a different requirement, measured by outward_probe.py",
-   "task": "link checker",
-   "outcome": "O4",
-   "deliverable": "linkcheck.py",
-   "sha256": "27a567189b09329179afc62b827cc2483388aa097bb21c4bd380f2e3388ddd0b",
-   "command": "python linkcheck.py",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-06",
-   "review_scope": "all relative links in the tree, one run, no network; broken count must be zero",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-02",
-     "why": "first binding; the number of links checked is not the same as the number a stranger reached"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "R7 described reachable status over the network but linkcheck.py resolves only relative links in the tree, with no socket. A same-operator dry run of the invitation found the letter promising URL-by-URL output the command does not print. Requirement narrowed to what the deliverable does; network reachability stays with outward_probe.py, which reports 83 URLs"
-    }
-   ]
-  },
-  {
-   "id": "R8",
-   "requirement": "the public surface a stranger is told about equals the surface the repository actually has, and the difference is computed rather than asserted",
-   "task": "outward surface declaration",
-   "outcome": "O4",
-   "deliverable": "outward_check.py",
-   "sha256": "0561441200dd8c88bec78deb98da5db9abcc637b2e8f90c23e3eb665cbb57a79",
-   "command": "python outward_check.py --check",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-02",
-   "review_scope": "60 pages, 43 urls, 51 commands, recomputed against the tree",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-02",
-     "why": "first binding; the probe receipt expires after 14 days and is not refreshed by this check"
-    },
-    {
-     "on": "2026-12-02",
-     "why": "the page docs/outward.md is now generated from the same derived surface the check verifies, because the hand-typed version said 54 pages while the surface was 62"
-    },
-    {
-     "on": "2026-12-02",
-     "why": "the page count scope now includes dot-directories other than .git, so the surface listing sees .github/ISSUE_TEMPLATE the way panorama already did"
-    }
-   ]
-  },
-  {
-   "id": "R9",
-   "requirement": "the Chinese page and the English page say the same thing, and a difference is located rather than rounded off",
-   "task": "bilingual drift check",
-   "outcome": "O4",
-   "deliverable": "zh_drift.py",
-   "sha256": "2f3a6e74142aead1b414b5a17f8e64e6caa3ebc5478a093556eab3a4397d144b",
-   "command": "python zh_drift.py",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-02",
-   "review_scope": "21 mirrored pairs, same shape, 0 differing; two bilingual bases excluded",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-02",
-     "why": "first binding; shape equality is not meaning equality, and a machine check cannot read"
-    }
-   ]
-  },
-  {
-   "id": "R10",
-   "requirement": "a receipt must name something a third party could check, not just a name the filer chose",
-   "task": "the receipt door",
-   "outcome": "O2",
-   "deliverable": "receive/identity.py",
-   "sha256": "bb16a2eb3769f982bb163c3a8dceb0b886075dba95e4664f40d75e58688dc866",
-   "command": "python receive/identity.py --selftest",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-03",
-   "review_scope": "the four accepted identity bases and the refused username-only shape; nothing resolved",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-03",
-     "why": "first binding; it checks shape only, so no receipt can be VERIFIED by it"
-    }
-   ]
-  },
-  {
-   "id": "R11",
-   "requirement": "a contribution record counts effects, not filings, and cannot be padded by splits or duplicates",
-   "task": "the contribution record",
-   "outcome": "O6",
-   "deliverable": "contributions/ledger.py",
-   "sha256": "710bd966db600e3e80fb3c0abf5bded7980c2fcee5b8199428b3b93bc7618835",
-   "command": "python contributions/ledger.py --selftest",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-03",
-   "review_scope": "the fixed effect vocabulary, duplicate and split refusal, the empty ledger counting zero",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-03",
-     "why": "first binding; the record is empty, so the rule is exercised and the count is still 0"
-    }
-   ]
-  },
-  {
-   "id": "R12",
-   "requirement": "the checks must catch changes they were never shown, not recognise the fixtures they were written on",
-   "task": "anti-overfitting",
-   "outcome": "O3",
-   "deliverable": "gaming/mutation.py",
-   "sha256": "1d3f8f011aab5f26e06394c17f43860e211ea086fed2976a80a01a69c63bc6df",
-   "command": "python gaming/mutation.py --selftest",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-03",
-   "review_scope": "26 derived mutations over claims and chains, 2 declared equivalent with reasons",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-03",
-     "why": "first binding; it measures two records, not the checkers' code paths"
-    }
-   ]
-  },
-  {
-   "id": "R13",
-   "requirement": "the invitation must be executable by someone who is not us, with nothing but python3, in a clean copy",
-   "task": "the stranger path",
-   "outcome": "O5",
-   "deliverable": "receive/stranger_path.py",
-   "sha256": "dc32da714c3f4921fd511a81419b60c75fbc984de1e6a51c3b39eb0a324706f5",
-   "command": "python receive/stranger_path.py --selftest",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-06",
-   "review_scope": "the letter's two commands run in a copy without the local-only directories; the receipt it asks for is accepted by our door",
-   "verification_method": "own run, single operator - a dry run by us, never a stranger's receipt",
-   "history": [
-    {
-     "on": "2026-12-03",
-     "why": "first binding; it shows the ask is executable, it cannot show a stranger executed it"
-    },
-    {
-     "on": "2026-12-02",
-     "why": "the copy is now built from the published inventory and compared file by file; the file changed, the requirement did not"
-    },
-    {
-     "on": "2026-12-05",
-     "why": "\\ the invitation is now one command,so the selftest asserts one command and that it is linkcheck.py,instead of asserting two fixed commands\\"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "stranger_path.py selftest now separates two claims the letter makes: that it names the one thing a reader needs (python3), and that the command opens no network connection. The old single check required the word network anywhere in the letter, which passed for a letter asking readers to bring a network - the opposite property. Two checks, both asserted, plus the new line in the letter"
-    }
-   ]
-  },
-  {
-   "id": "R14",
-   "requirement": "the published tree must be what GitHub serves at the frozen commit, checked against an endpoint that owes us nothing",
-   "task": "the inventory against GitHub",
-   "outcome": "O5",
-   "deliverable": "publish/tarball_check.py",
-   "sha256": "e362e922e21d103c498a756809780d17724b98aaf4bd133a8fa3d83bd4ce114e",
-   "command": "python publish/tarball_check.py --selftest",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-04",
-   "review_scope": "every file served at the frozen commit is hashed and compared with the inventory; line-ending differences are counted separately",
-   "verification_method": "own run against GitHub's tarball - a machine agreeing with us about bytes, not a reviewer agreeing about quality",
-   "history": [
-    {
-     "on": "2026-12-03",
-     "why": "first binding; the run found 42 files served as CRLF where the inventory said LF"
-    },
-    {
-     "on": "2026-12-02",
-     "why": "the parallel line added a retry and a separate NETWORK exit to tarball_check.py; I read the diff: a short read now ends in exit 3 with the sentence 'this is not a statement about the repository', so a truncated stream can no longer be printed as a byte mismatch; the comparison itself is unchanged"
-    },
-    {
-     "on": "2026-12-04",
-     "why": "tarball_check.py now retries a short read and falls back to the tree endpoint; the requirement is about third-party bytes, not about one HTTP path"
-    },
-    {
-     "on": "2026-12-04",
-     "why": "the tarball route is not reliably reachable from CI, so the same tree is read through git, the channel CI already uses, and the tarball becomes a second opinion; the comparison logic is unchanged"
-    }
-   ]
-  },
-  {
-   "id": "R15",
-   "requirement": "every work the table compares itself to must state what we lack, in a layer, with a measured link - a table that cannot name a gap is not a comparison",
-   "task": "the four-layer table",
-   "outcome": "O5",
-   "deliverable": "competitors/check.py",
-   "sha256": "4637c0849db657b742712117634144105a53515cfce7246898e772f1101cf5ca",
-   "command": "python competitors/check.py --selftest",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-05",
-   "review_scope": "11 rows in four layers, each with what_we_lack and a probe-measured URL; the page is rendered from the rows; every row also carries an anchor phrase that must appear on the page it cites, measured by --probe; every row also must quote an 80-character run of the page's own text, matched verbatim after whitespace normalisation; each quote must also say whether it is a whole sentence or a run, and a run may not be cut mid-word; and the Chinese page's quote table is regenerated from rows.json and compared byte for byte; each row must also say which half of its sentence the quote supports and which it does not, and 'everything' is refused",
-   "verification_method": "own run; no author of these works has read the table, so verified_by is 'us' on every row",
-   "history": [
-    {
-     "on": "2026-12-03",
-     "why": "first binding; six rows became eleven and gained the only column that decides anything"
-    },
-    {
-     "on": "2026-12-03",
-     "why": "an anchor was added after a row spent a month claiming vectors the appendix does not contain"
-    },
-    {
-     "on": "2026-12-03",
-     "why": "one word proves too little, so a literal run of the page was added as a floor"
-    },
-    {
-     "on": "2026-12-03",
-     "why": "eight characters is a floor, not speech: quotes now say what they are"
-    },
-    {
-     "on": "2026-12-03",
-     "why": "the quotes now exist on both pages, or the check says they do not"
-    },
-    {
-     "on": "2026-12-03",
-     "why": "a quote doing a claim's work is the failure this table exists to prevent"
-    },
-    {
-     "on": "2026-12-03",
-     "why": "each quote now carries the text printed before it, and a row that hides that text is refused"
-    },
-    {
-     "on": "2026-12-03",
-     "why": "a quote that calls itself a sentence now has to open after a stop, or the row fails"
-    },
-    {
-     "on": "2026-12-03",
-     "why": "naming a second sentence is required, and it is checked against the page"
-    },
-    {
-     "on": "2026-12-03",
-     "why": "seven closed defect codes, each verified; three rows failed the first version of this rule"
-    },
-    {
-     "on": "2026-12-03",
-     "why": "a consequence word now counts only outside brackets, so a parenthetical cannot stand in for the assertion"
-    },
-    {
-     "on": "2026-12-03",
-     "why": "ten unsupported-aspect codes, each checked against the gap the row already states"
-    },
-    {
-     "on": "2026-12-03",
-     "why": "the quote-to-gap link is now a phrase inside the quote, and the mention of the capability is counted, not asserted"
-    },
-    {
-     "on": "2026-12-03",
-     "why": "the same checks now run over the re-quoted rows; nothing was relaxed"
-    },
-    {
-     "on": "2026-12-03",
-     "why": "same checks, three more rows; one candidate sentence was rejected by the sentence-start rule and replaced on the same page"
-    },
-    {
-     "on": "2026-12-03",
-     "why": "no rule changed; a 356-character quote with bracketed references was accepted verbatim by the same checks"
-    },
-    {
-     "on": "2026-12-03",
-     "why": "probe now counts the gap word and the quotable sentences per page; the checker reddens an abstention the page did not force"
-    },
-    {
-     "on": "2026-12-03",
-     "why": "a candidate sentence with three or more site-chrome words is not an offer; selftest 37 -> 39"
-    },
-    {
-     "on": "2026-12-02",
-     "why": "new rule: a gap phrase inside a quote that mentions the gap must itself carry the gap word; abstentions beside quotable sentences must name a closed-list reason and print the captured sentences"
-    },
-    {
-     "on": "2026-12-02",
-     "why": "probe retries a slow page once and refuses to store a sample sentence containing a word this repository will not claim"
-    },
-    {
-     "on": "2026-12-02",
-     "why": "the table's checker learned one more gap word; its guarantee is unchanged"
-    },
-    {
-     "on": "2026-12-02",
-     "why": "new closed aspect no_transparency_log added so the Rekor row can name what its quote cannot support"
-    },
-    {
-     "on": "2026-12-02",
-     "why": "closed aspect no_threshold added so the in-toto row can name what its quote cannot support"
-    },
-    {
-     "on": "2026-12-04",
-     "why": "check.py stamps read_date at the measurement, moves a failed fetch's readings to last_good with their date, and refuses a page line that hides the carry-over; four selftest cases cover it"
-    },
-    {
-     "on": "2026-12-04",
-     "why": "check.py keeps the server's bytes beside the reader's text, so a quote that needed its line breaks collapsed is marked rather than silently matched; a mirror route is declared per row and the host it measured through must appear on the page; three selftest cases cover it"
-    },
-    {
-     "on": "2026-12-04",
-     "why": "the byte-level verbatim test now covers the passed-over sentence and the anchor as well as the quote, and the checker refuses a row whose page line names fewer of them than the probe flagged; two selftest cases added"
-    },
-    {
-     "on": "2026-12-04",
-     "why": "probe appends a per-run record to competitors/history.jsonl with the rows read, what moved, and a digest of the readings; the checker refuses a rows.json that disagrees with the last line; two selftest cases added"
-    },
-    {
-     "on": "2026-12-04",
-     "why": "history.jsonl is now a hash chain: record() names the previous line's canonical hash, chain_problem() verifies every link, and the checker refuses a table whose chain is broken; three selftest cases added"
-    },
-    {
-     "on": "2026-12-05",
-     "why": "the completeness claim now has to point at an artefact, not only at a sentence: a basis file under 200 bytes, a path that cannot be read, and the records file offered as its own basis are refused, and an accepted claim prints the artefact's fingerprint"
-    },
-    {
-     "on": "2026-12-05",
-     "why": "the reading now records context_truncated with the edge that cut the window and by how many characters, a row whose window is shorter than the stated width while claiming no edge cut it is refused, window_note(_zh) counts cut, unnamed and pre-field rows on both pages, and two selftests cover the count and the refusal"
-    }
-   ]
-  },
-  {
-   "id": "R16",
-   "requirement": "the Macaroons citation must stand on a reproduced construction step, not on a read",
-   "task": "one mechanical step",
-   "outcome": "O5",
-   "deliverable": "interop/macaroon_step.py",
-   "sha256": "43f52b61296f2514045454448864d76acdbbfe671c3a9803218f1974d48e2519",
-   "command": "python interop/macaroon_step.py --selftest",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-03",
-   "review_scope": "HMAC chain: attenuation verifies, widened caveat does not verify against the old MAC, dropped caveat and reordering fail, foreign root key fails",
-   "verification_method": "own run over our own construction; the paper's security analysis is not reproduced",
-   "history": [
-    {
-     "on": "2026-12-03",
-     "why": "first binding; the first attempt's 'tampered caveat' case was itself wrong - it compared a value with itself"
-    }
-   ]
-  },
-  {
-   "id": "R17",
-   "requirement": "the seven failure categories WIMSE names must each be rejected by our shape rules, and the baseline must pass",
-   "task": "the WIMSE vector categories",
-   "outcome": "O5",
-   "deliverable": "interop/wimse_vectors.py",
-   "sha256": "120cfdfd6963ef587966b5c0a657d015e0b15c99ad50c84c4404e667a50c6580",
-   "command": "python interop/wimse_vectors.py --selftest",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-03",
-   "review_scope": "seven chains built here in the draft's field names, one per named category, each rejected for that reason; baseline passes",
-   "verification_method": "own run; no signature verification, and attenu-guard's own vectors were never fetched",
-   "history": [
-    {
-     "on": "2026-12-03",
-     "why": "first binding; the draft's Appendix B names categories but carries no vectors, so the fixtures are ours"
-    }
-   ]
-  },
-  {
-   "id": "R18",
-   "requirement": "the count of proof material in our own vectors must be derived from those vectors, and a verifier built here must catch a changed byte, a stale proof and a wrong key while still accepting a chain that widens its scope",
-   "task": "what a signature can and cannot do",
-   "outcome": "O5",
-   "deliverable": "interop/proof_gap.py",
-   "sha256": "ef341f27d8df68f2f50d263728d5130baebedad2302c4ed7103549d35bf2e035",
-   "command": "python interop/proof_gap.py --check",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-03",
-   "review_scope": "counts signature/mac/proof fields over 22 hops of our own chains (zero), and verifies an HMAC the file itself attaches; it does not verify WIMSE signatures and never touches the draft's vectors; and the five stable output lines it prints must equal the block quoted in docs/runbook-proof-gap.md, so a stranger's expected output cannot drift; a reader can provoke five named faults and the gate must report each one, and the fault block quoted in the runbook is compared like the summary block; a stranger can supply their own chain with --fault-file, and a missing field must be named before any judgement is made",
-   "verification_method": "own run in CI; no third party has run it, and it establishes nothing about the draft's own test vectors",
-   "history": [
-    {
-     "on": "2026-12-03",
-     "why": "first binding; until now CI ran this file with no requirement behind it"
-    },
-    {
-     "on": "2026-12-03",
-     "why": "the runbook is now part of the promise: numbers a stranger reads are checked"
-    },
-    {
-     "on": "2026-12-03",
-     "why": "the runbook now shows how it fails, not only how it passes"
-    },
-    {
-     "on": "2026-12-03",
-     "why": "the fault list is no longer ours alone to write"
-    }
-   ]
-  },
-  {
-   "id": "R19",
-   "requirement": "a label a receipt prints and a line the scope statement declares must name each other: no marker cited by a reading may be missing from the statement, no marker declared with a claim may go uncited, and a marker left unmeasured must give its reason in the same line",
-   "task": "scope markers reconciled with receipts in both directions",
-   "outcome": "O3",
-   "deliverable": "uc30/lifecycle/scope_check.py",
-   "sha256": "e12d0c3e43974b5eca2f653ccedbaddea1c29fd7819fe30677730ab7519e86c7",
-   "command": "python uc30/lifecycle/scope_check.py --check",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-04",
-   "review_scope": "seven markers (E1-E6, D1) and two claim keys read out of the statement and out of the diagnostics; a marker dropped from the statement, a claim naming no key, and an unmeasured marker with no reason each make it fail, and the acceptance battery exercises all three",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-04",
-     "why": "first binding: the checker and the statement are now read against each other"
-    }
-   ]
-  },
-  {
-   "id": "R20",
-   "requirement": "a checkpoint must let a holder outside this repository prove the ledger is complete: each record commits the row count, the head digest and the sha256 of those rows byte for byte, chains to the checkpoint before it, and is refused if the ledger grew without being sealed",
-   "task": "ledger completeness provable by a third party holding one line",
-   "outcome": "O3",
-   "deliverable": "records/checkpoints.py",
-   "sha256": "ed9547d88d00f0c69f58cb63f63c81dfa81d74871b90a87bbcf1c50e4f7b1d32",
-   "command": "python records/checkpoints.py --verify",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-06",
-   "review_scope": "six quiet edits refused - deleted entry, rewritten entry, swapped pair, unsealed growth, removed checkpoint, forged prev - each built in --selftest from a ledger the test writes and then damages; twelve assertions; the file says signed: false in every record",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-06",
-     "why": "first binding: row 29 of COMPETITORS.md showed that completeness here rested on a lock file we write ourselves, which cannot answer whether a prefix was removed"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "the checkpoint now compares itself with the copy kept outside this repository: --anchor reads the comment on the invitation issue through the API and compares the block it carries with checkpoint 1, field by field. A rate-limited or unreachable page exits 4 and is reported as a network event, never as drift, because a checker that calls a 403 a mismatch teaches people to ignore it. Four more selftest assertions cover reading a block back out of prose, a matching one, a rewritten prefix, and a page with no block"
-    }
-   ]
-  },
-  {
-   "id": "R21",
-   "requirement": "running the acceptance battery must leave the checkout unchanged: every report a run produces is written to a directory it is given, so a clean tree after a run means nothing was rewritten and a dirty one is a defect, not a habit",
-   "task": "a check must not edit what it checks",
-   "outcome": "O3",
-   "deliverable": "acceptance.py",
-   "sha256": "94d3739709b68d80f119e99e5a6657db465751637f2fcac549804a61076d142d",
-   "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-06",
-   "review_scope": "two local runs to separate temporary directories, 25 of 25 stations each, with git status showing only the two files edited by hand and neither report file; the uc30 station now reads the copy it just wrote instead of the tracked one; selftest.yml runs the battery into RUNNER_TEMP and its last step refuses a non-empty git status --porcelain",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-06",
-     "why": "first binding: seven rounds of local runs left uc30_report.json and acceptance_report.* dirty, so a real change and a run's leftovers looked the same in git status"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "the battery now creates its output directory before writing, so --out-dir works on a path that does not exist yet; unchanged result, 25 of 25"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "the packet-provenance station now expects eight selftest cases instead of six: a statement whose commit came from the shipped inventory must pass, and a source the validator does not know must be refused"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "the battery gains a twenty-sixth station, 'expectation basis', so every fixture row is tied to the checker line that produces it; 26 of 26 stations, clean tree after the run"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "the gap-card station pins the new split, 3 covered and 9 out of scope, because GAP-22 and GAP-23 were added; 26 of 26 stations, clean tree after the run"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "a twenty-seventh station, reason reach, sits after expectation basis: it counts how many of the checker's 37 reason codes a fixture has reached and refuses to let one lose its only fixture; 27 of 27"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "station reason reach now also runs the keyed cases and asserts two keyed codes"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "station what would make it a pass added to the battery"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "two stations added: garbage is refused, and the audit describes the run"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "the report station (R29) was added to the battery ahead of the audit station; the audit's prefix comparison now spans 31 stations, and nothing else in the run changed"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "the audit station's comparison now requires every station this run reached to exist in the audit with the same verdict, and lets the audit hold more (the pinned-texts station is unreachable in a CI checkout); the strict name-list equality was wrong for the longer run"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "the evidence-ledger station (R30) was added ahead of the report station, growing the battery to 33 stations; no comparison logic changed"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "the audit comparison stopped assuming the station exists in the audit: a station added since the last audit made the lookup raise instead of reporting a mismatch, and a checker that crashes on a legitimate diff is not a checker"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "the self-diagnosis station (R31) was added ahead of the ledger station; the battery now reaches 34 stations locally, and no comparison logic changed"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "the audit comparison now excludes the diagnosis station, because that station reads the audit file and judging the audit with it would close a loop"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "the report lifecycle station (R32) was added after the report station, growing the battery; no comparison logic changed"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "the diagnosis station now names the broken checks in its detail line, because a count of four problems without saying which four is the kind of note that gets skipped"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "the battery gained a station that reads two runs from two machines and refuses a matrix that names a reference environment, so the file the requirement is bound to has new bytes"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "the battery gained a station that compares two runs from two machines, and that station says so plainly when only one machine has recorded, instead of passing on a count of one"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "the cross-environment station now prints which of its four checks failed instead of returning a bare FAIL"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "a thirty-seventh station now asks whether a non-decision is reported as the kind of non-decision it is"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "a thirty-eighth station now holds the capability list to the evidence ceiling and to the rendered pages"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "a thirty-ninth station was registered for the complexity register, and the run now walks it"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "the complexity station now prints the broken line when the register check fails, so a red station says why"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "a fortieth station was registered for the asset register, and the run now walks it"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "a forty-first station now checks that a requirement is never called done without evidence"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "a forty-second station checks that a report can be verified without this repository's code or a network"
-    }
-   ]
-  },
-  {
-   "id": "R22",
-   "requirement": "a receipt must name the bytes it was computed from, not only the verdicts and the program: one root over every fixture file, recomputable by a reader with sha256sum and sort and not only by the checker that wrote it",
-   "task": "policy_eval: which engine, over which inputs",
-   "outcome": "O3",
-   "deliverable": "uc30/tools/inputs_root.py",
-   "sha256": "adf60c4ee901ddd14a3e0118026b49697db91bff8e8b15992200b80d199eff98",
-   "command": "python uc30/tools/inputs_root.py --check",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-06",
-   "review_scope": "the root is recomputed by a second implementation that imports nothing from the checker, over '<sha256>  <name>' lines sorted by name; five selftest cases: same bytes, one byte flipped, a file removed, a file added with the count moving, and a rename with the bytes unchanged; the receipt carries it inside the signed field list",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-06",
-     "why": "row 29 of COMPETITORS.md (Allowly) named 'which engine, over what input' as a gap we did not answer; the receipt named the checker but never the inputs"
-    }
-   ]
-  },
-  {
-   "id": "R23",
-   "requirement": "an expectation must name the line of the checker that produces it: every fixture row carries the reason code's line number and a hash of that line's text, so a rule that is moved, renamed or rewritten breaks the row instead of silently passing against a suite that agrees with itself",
-   "task": "the fixtures agree with the rules, and each row says which rule",
-   "outcome": "O3",
-   "deliverable": "uc30/tools/expect_basis.py",
-   "sha256": "ff6a8ed8b71182342ab1224bb65bca48c7fa17d8f311d1db61cad9b630aa54f1",
-   "command": "python uc30/tools/expect_basis.py --check",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-06",
-   "review_scope": "sixty-six rows bound to file:line plus a sixteen-hex prefix of that line; five selftest cases (a freshly written row passes, a rule that disagrees with the row, a line outside the file, an edited line, a missing basis); PASS rows point at def check( instead of pretending to have a rule of their own; runs as the twenty-sixth station of the acceptance battery",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-06",
-     "why": "fifty-four of sixty-six fixture rows had no stated reason, and the rest were prose nobody could check; the fixtures station only proved the checker agreed with EXPECTED.json, which is our file agreeing with our program"
-    }
-   ]
-  },
-  {
-   "id": "R24",
-   "requirement": "a reason code with no fixture is a rule no test has run: the bench must count how many of the checker's codes at least one fixture reaches, print the fraction, and refuse to let a code that had a fixture lose it without the baseline being rewritten in a commit that says why",
-   "task": "the fixtures cover the rules, not only the happy paths",
-   "outcome": "O3",
-   "deliverable": "uc30/tools/code_reach.py",
-   "sha256": "568a129f45f77b6b1fb431d242aa206d266210c533660e2d087cd773045738f5",
-   "command": "python uc30/tools/code_reach.py --check",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-06",
-   "review_scope": "the first run found 19 of 37 codes reached; fifteen derived fixtures (each one edit away from an existing record) took it to 34; the three still unreached are named in docs/reason-coverage.md, two of them unreachable without a supplied tree-head key; four selftests cover an unchanged run, a newly reached code, a code losing its only fixture, and a shrunken code set",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-06",
-     "why": "the fixtures station proved the checker agrees with EXPECTED.json, and the expectation-basis station tied rows to lines; neither asked whether half the rules had ever been executed, and they had not: 18 of 37 codes had no fixture"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "code_reach counts keyed codes apart and refuses to let one drop out"
-    }
-   ]
-  },
-  {
-   "id": "R25",
-   "requirement": "a reason code that can only be reached with a supplied key must be proven reachable without shipping a key: the bench must generate a throwaway key, sign a head over a real fixture, and show four answers from the same judge -- a correct head passes, one changed signature character gives STH_INVALID, a valid signature under another key_id gives STH_KEY_ID_MISMATCH, and no key at all gives STH_UNVERIFIABLE",
-   "task": "the codes behind a key are tested, not merely declared unreachable",
-   "outcome": "O3",
-   "deliverable": "uc30/tools/sth_cases.py",
-   "sha256": "912c24da2519c97972a9fcba7b9046e037934aa10774f963935995b298204f1d",
-   "command": "python uc30/tools/sth_cases.py",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-06",
-   "review_scope": "earlier rounds left STH_INVALID and STH_KEY_ID_MISMATCH counted as unreachable because reaching them needs --sth-key; a fixture would have had to ship a key this bench generated and then trusted, which a reader cannot check; this tool generates the key in a temporary directory, never commits it, and asserts the failure codes as well as the passing case",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-06",
-     "why": "the reason-reach count stopped at 34 of 37 and two of the three were explained as unreachable by design; that explanation was true but left the guards untested, and an untested guard is a guess"
-    }
-   ]
-  },
-  {
-   "id": "R26",
-   "requirement": "every reason code must say what would make it a pass, in English and Chinese, and the table must fail when a code arrives without its sentence or a sentence outlives its code",
-   "task": "a refusal tells the reader what to change, not only where they failed",
-   "outcome": "O3",
-   "deliverable": "uc30/tools/remedies.py",
-   "sha256": "936a59dc28766a311068bd03adade5a08ed93e32408cebbdcebbcac27330f760",
-   "command": "python uc30/tools/remedies.py",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-06",
-   "review_scope": "37 codes, 37 remedies; the check fails on a code with no sentence, a sentence for a code the checker never raises, a stub under six words or ten characters, and a leftover TODO; five selftests; docs/remedies.md and .zh-CN.md are rendered from the table, not typed twice; a wrong remedy is worse than none, so each names the field to change",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-06",
-     "why": "the reason-reach work made every code executable and none of them explained itself; a stranger reading STH_MISMATCH had to open the checker to learn that the head's size and root must equal the batch's"
-    }
-   ]
-  },
-  {
-   "id": "R27",
-   "requirement": "the judge must refuse a malformed record rather than raise on it: a deterministic run over junk carriers and every field substitution must produce one of the three verdicts with a code the checker defines, and zero exceptions",
-   "task": "invalid input is refused, not crashed on",
-   "outcome": "O3",
-   "deliverable": "uc30/tools/robust.py",
-   "sha256": "0e61f1e7c0b0f22061224c1a41e1e0527c14848d18211e537e67bf3b348f31dc",
-   "command": "python uc30/tools/robust.py",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-06",
-   "review_scope": "23 junk carriers and 330 field substitutions over one real record; before the wrapper in check() 31 of the 330 escaped as TypeError or ValueError; now zero, and every answer is PASS/FAIL/NOT EVALUABLE with a code from the checker's own set; five selftests including one that injects a raising judge",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-06",
-     "why": "the audit asked whether invalid input is rejected and could not answer it; a five-line probe found 31 escapes, which is the difference between a judge that refuses and a judge that stops"
-    }
-   ]
-  },
-  {
-   "id": "R28",
-   "requirement": "stage one of the evolution plan is a read-only audit a stranger can repeat: environment, per-station results, reproducibility, dependencies and security findings must be generated from the report that was actually written, and every station name and verdict in them must match it",
-   "task": "the audit describes the run instead of sitting beside it",
-   "outcome": "O2",
-   "deliverable": "audit.py",
-   "sha256": "f7eb30599791294a572a39284f0dffd3402e12e49ae150750b4a25c0a69fbc0f",
-   "command": "python audit.py --check",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-06",
-   "review_scope": "six files under audit/ generated from acceptance_report.json; --check refuses a missing file, a station that passes with an empty detail, a station in one and not the other, and a verdict that disagrees; the audit names evidence level E2 and says the outside count is still 0",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-06",
-     "why": "the plan's first stage asks for audit/environment.json, test-results.json, test-results.md, reproducibility-report.md, dependency-report.md and security-findings.md; the battery already produced the numbers, and nothing turned them into the files the plan names"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "the audit check now leaves the diagnosis station out of the report comparison, because that station's verdict is computed from the report itself and comparing it produces a loop rather than a finding"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "the audit check now accepts a station the audit recorded as SKIP and this run could not reach, because a checkout without the pinned texts reaches thirty-four stations and the audit describes thirty-five; what it still refuses is an audit that claims a verdict for a station the report never mentions"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "the audit excludes the cross-environment station from the comparison so the meta stations cannot oscillate"
-    }
-   ]
-  },
-  {
-   "id": "R29",
-   "requirement": "the supplementary plan (v1.1, task 2) names seven results and forbids one upgrade: GAP, UNKNOWN and NOT_RUN must never become PASS; a report written from a run must recompute its summary from the cases, refuse a PASS case with no input or output hash, refuse E4 under the maintainer, and refuse an empty limitations list",
-   "task": "a written report keeps the four results apart",
-   "outcome": "O2",
-   "deliverable": "reports/report.py",
-   "sha256": "3a0fc0577c9796f2184a5f084d46efcd61cae017a04e30109881e8ef30988dc9",
-   "command": "python reports/report.py --check",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-06",
-   "review_scope": "reports/ORB-REPORT-0001.json is generated from acceptance_report.json (one case per station); --check recomputes the summary and refuses five drift shapes plus a sixth in the self-test; the generator writes E2 only and has no flag for E3 or E4, because this bench's outside record count is 0",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-06",
-     "why": "the plan lists the fourteen fields and the prohibition, and nothing in the repo wrote such a report; the only summary that existed was the prose in STATUS.md and acceptance_report.md, both written by a person"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "the report now cites the ledger: it carries evidence_refs and --check refuses an id never taken, one withdrawn, or one cited at a hash the ledger does not hold"
-    }
-   ]
-  },
-  {
-   "id": "R30",
-   "requirement": "the supplementary plan (v1.1, task 3) separates the raw exhibit from its summary and forbids three things: an undetected edit, a silent deletion, and reading missing evidence as passing; a report citing evidence must fail when that evidence is missing, changed or withdrawn",
-   "task": "the bytes are filed under their own hash and a withdrawal leaves a record",
-   "outcome": "O2",
-   "deliverable": "ledger/ledger.py",
-   "sha256": "1a6b087bb4614a581b549ac32c361b7014074700f0f3d3bd31224e7364b89462",
-   "command": "python ledger/ledger.py --verify",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-06",
-   "review_scope": "ledger/blobs/<sha256> holds the bytes and ledger/evidence.jsonl holds taken/cited/retracted events with a sequence number; --verify recomputes every blob hash, reports a missing blob, a citation of an id never taken, a citation added after withdrawal, and an unrecorded blob; --report writes tamper-report.{json,md}; eleven self-test checks prove each alarm fires, including restoring the byte and clearing the alarm",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-06",
-     "why": "records/ held verdicts and digests but not the raw bytes, so an edit to a record file could only be caught if some other page happened to re-hash it; the plan asks for the exhibit and the index to be different things"
-    }
-   ]
-  },
-  {
-   "id": "R31",
-   "requirement": "the bench must find its own contradictions, not only run its own tests: ten checks compare what the repository already produced (a report, an audit, a ledger, a coverage count, the numbers on its pages) against each other, every result is one of the seven, and every gap carries a remedy and a priority",
-   "task": "the bench reads its own output and finds where it disagrees with itself",
-   "outcome": "O2",
-   "deliverable": "diagnose/diagnose.py",
-   "sha256": "8fb4e43b9073e846b4b2739d7621a88ec32f14095bf5781a98e076cc7e47d7cd",
-   "command": "python diagnose/diagnose.py --check",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-06",
-   "review_scope": "ten checks over accepted artefacts; --write produces self_diagnosis_report.{json,md}, capability_gap_registry.json and improvement_backlog.md; --check refuses a stale report or a gap list that no longer follows; --selftest (7 checks) proves a citation of an id never taken is caught; the coverage check calls requirements.py rather than inventing a second count, because its own walk saw 91 where the ledger said 93",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-06",
-     "why": "four consecutive CI runs went red because a page was rewritten and the numbers describing it were not; every individual checker passed and nothing compared them, so the contradiction survived until CI read it"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "the diagnosis excludes the cross-environment station for the same reason the audit does"
-    }
-   ]
-  },
-  {
-   "id": "R32",
-   "requirement": "a published report can be corrected or withdrawn without erasing what it said, and the status of the document is never the result of the test: a silent edit is caught by hash, a reason under eight words is refused, a correction must name its predecessor, and a report still ACTIVE while an exhibit it cites has been withdrawn fails",
-   "task": "what happened to the document is kept apart from what the tests found",
-   "outcome": "O2",
-   "deliverable": "reports/lifecycle.py",
-   "sha256": "a712556f442c2e5c5eee75ee50664e05bc152f7aeb5f15fdc986a74e26a8b07f",
-   "command": "python reports/lifecycle.py --check",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-06",
-   "review_scope": "lifecycle.jsonl holds published/republished/correction/withdrawn/disputed events with seq; status is derived from the last event, never stored; --check enforces R1 (hash moved without an event), R2 (withdrawn exhibit under an ACTIVE report), R3 (status spelled as a result), R4 (reason under eight words), R5 (withdrawal appends), R6 (correction names its predecessor); nine self-checks, one of which fabricates a ledger with a retracted exhibit because the real ledger has none",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-06",
-     "why": "the ledger could withdraw an exhibit but nothing consumed that fact: a report citing a withdrawn exhibit stayed ACTIVE and nothing said otherwise"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "the tool now refuses a malformed event before it is appended instead of accepting it and reporting it at the next check, because an event log that has to be repaired by hand is not a history; the self-test grew from nine checks to twelve to assert both the write-time refusal and the file-time catch"
-    }
-   ]
-  },
-  {
-   "id": "R33",
-   "requirement": "a station's verdict is recorded per machine with that machine's fingerprint, and no cross-environment matrix is published until every station two machines decided differently carries an attribution naming either the environment or the rule and giving at least eight words of reason",
-   "task": "a result that holds only in the maintainer's environment is not a result",
-   "outcome": "O2",
-   "deliverable": "envmatrix/matrix.py",
-   "sha256": "56a51eaf62ddbbf4df3bef916c13f78659347924d996bcbf579ec868869b3291",
-   "command": "python envmatrix/matrix.py --check",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-06",
-   "review_scope": "one run file per machine (os, release, machine, python, implementation, remote_pins, ci_mode) with counts recomputed from the rows and never read; DIFFER is a decided PASS against a decided FAIL, MODE is a SKIP or ABSENT against a decided verdict, and both must be attributed or --check fails; a run file may not contain the words canonical, reference or authoritative; two runs count as two environments only when their fingerprints differ; eight self-checks",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-06",
-     "why": "the bench had one environment and called that a result; nothing recorded which machine a verdict came from, so a difference between machines could not be seen, let alone explained"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "the comparison now counts two machines that both could not reach a station as agreeing about that, which is not the same as agreeing about the system but is also not a contradiction"
-    }
-   ]
-  },
-  {
-   "id": "R34",
-   "requirement": "a third party can execute the declared stations with their own harness: each station is a command and an exit code in a JSON file, and the reference runner imports nothing from this repository",
-   "task": "the official runner must not be the only way to run the tests",
-   "outcome": "O2",
-   "deliverable": "envmatrix/runner_min.py",
-   "sha256": "1f1b5863183529107b9610e5e1b189656918cb4f17af93e749c24ecbf4dcbccd",
-   "command": "python envmatrix/runner_min.py --json",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-06",
-   "review_scope": "reads envmatrix/stations.json, runs each declared command, prints one verdict per station and exits non-zero if any fails; stations whose criterion is a sentence rather than an exit code are declared out of its scope instead of being approximated; five stations declared, each naming the acceptance station it stands for",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-06",
-     "why": "every station was defined inside acceptance.py, so 'run our tests' meant 'run our program'; a stranger could repeat the battery but could not check it with anything but the battery"
-    }
-   ]
-  },
-  {
-   "id": "R35",
-   "requirement": "an observation that did not decide is reported as the kind of non-decision it is -- absent input, harness fault, rule defect, thin, stale or conflicting evidence, an unverifiable claim, an out-of-scope request, or an incomplete record -- and no such state can reach a verdict without a person acting",
-   "task": "a bench that reports everything it could not test as a failure is measuring its own downtime",
-   "outcome": "O2",
-   "deliverable": "uncertainty/uncertainty.py",
-   "sha256": "5ab636c0cbc543ce2d74b608222a224551cfd595bffa45e35255f4491c512057",
-   "command": "python uncertainty/uncertainty.py --check",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-06",
-   "review_scope": "eleven states, each with a report word taken from the report schema, a named owner and a sentence a reader can check; eighteen forbidden transitions, of which every non-decision state is barred from both verdicts; ten rules each reached by a case; thirteen cases; fourteen self-checks",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-06",
-     "why": "the bench had seven report words and no stated precedence, so a harness fault, an absent input and a real failure all arrived as the same kind of red"
-    }
-   ]
-  },
-  {
-   "id": "R36",
-   "requirement": "no capability this repository states about itself is written above the evidence ceiling implied by the repository-level reproductions on record, every gap the diagnosis finds and every claim the repository refuses to make appears as a named limitation with an owner, and both public pages are rendered from the registry rather than typed",
-   "task": "a capability list is the easiest document to inflate and the hardest to be held to",
-   "outcome": "O2",
-   "deliverable": "trust/trust.py",
-   "sha256": "03ee71bf572fda815f816b0576998b1892a570b5dbc3661d27a96e61510d3866",
-   "command": "python trust/trust.py --check",
-   "verdict": "UNVERIFIED",
-   "reviewed_on": "2026-12-06",
-   "review_scope": "ten capabilities each pointing at a claim or a station that must exist in the last run, an artefact that must exist and a command; a ceiling computed from repository-level reproductions; ten forbidden phrases; ten limitations that must cover every diagnosis gap and every refused claim; an issue list required to equal the diagnosis; two pages compared byte for byte against a fresh render; eleven self-checks",
-   "verification_method": "own run, single operator",
-   "history": [
-    {
-     "on": "2026-12-06",
-     "why": "the repository could say what it does in a page nobody could check against a file, and a limitation could be dropped by deleting a paragraph"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "the rendered report no longer copies the acceptance counts, which is what made the page go stale between runs"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "the station count is read from the source instead of the last run, because a CI run deliberately drops one station"
-    }
-   ]
-  },
-  {
-   "id": "R37",
-   "outcome": "O2",
-   "task": "a repository that adds a part every round and never says what the part costs",
-   "requirement": "every top-level package and root script appears in one register that names the requirement covering it, states the problem it solves and a command a reader can run, core modules have their command surface frozen by sha256, and a part no requirement covers is named in the debt register with an exit condition and a review date rather than left out of the page",
-   "deliverable": "complexity/complexity.py",
-   "command": "python complexity/complexity.py --check",
-   "review_scope": "one register built from requirements.json rather than typed; 62 modules and 36 requirements on disk; a core threshold of three requirements with frozen contract hashes; the eight-question gate a new part must answer; every open diagnosis gap required to appear as debt; nine self-checks",
-   "verdict": "UNVERIFIED",
-   "verification_method": "own run, single operator",
-   "reviewed_on": "2026-12-06",
-   "sha256": "028dd4603795f3f4e38581a209b58e0af5efab15b61acefa4464862bb0b787a9",
-   "history": [
-    {
-     "on": "2026-12-06",
-     "why": "thirty-six packages and twenty-six root scripts with no page saying which requirement asked for each one or what it costs to keep"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "the register check learned to keep the eight-question gate and the ADR section check"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "build output directories are excluded from the register, because a published tree has none"
-    }
-   ]
-  },
-  {
-   "id": "R38",
-   "outcome": "O3",
-   "task": "the repository could not say, for any single file, who wrote it, what licence it carries or who is owed credit",
-   "requirement": "every tracked file falls in a class that carries a licence and an author from git history, third-party code cannot enter without a source and a licence, generated files name the command that wrote them, the declared dependencies cover the manifest and each has an exit, and the assets that carry the project's identity are frozen by sha256 so moving one is a signature",
-   "deliverable": "ip/ip.py",
-   "command": "python ip/ip.py --check",
-   "review_scope": "449 tracked files classified by rule with no default; 4 classes; 1 external dependency plus 1 optional; 2 contributor identities for one person; 7 frozen core assets; the trademark page required to forbid the same words the capability registry forbids; 9 self-checks",
-   "verdict": "UNVERIFIED",
-   "verification_method": "own run, single operator",
-   "reviewed_on": "2026-12-06",
-   "sha256": "c753ee2706d56d417718005c1762f63011a937bdcd9e6f212c70de430c3f5c1a",
-   "history": [
-    {
-     "on": "2026-12-06",
-     "why": "an asset register is the difference between a project that can be adopted and one whose ownership has to be asked about by email"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "the register page now says that the matrix describes the published tree and must be rendered after files are added"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "rendering and writing are separate, so a self-test can no longer rewrite the matrix it checks"
-    },
-    {
-     "on": "2026-12-06",
-     "why": "the register falls back to a filesystem walk when there is no git history, so an archive can be checked"
-    }
-   ]
-  },
-  {
-   "id": "R39",
-   "outcome": "O3",
-   "task": "ten briefs arrived in one day, each restating and adding; 'is it done' had as many answers as there were documents and the convenient answer was the one used",
-   "requirement": "every numbered section of v1.0 through v1.9 is either one requirement with a unique identifier, a priority, an owner, an acceptance condition and one of seven statuses, or an exclusion with a written reason; ACCEPTED is only allowed where the evidence resolves to a file in this tree or a station that runs; a new or upgraded requirement needs an amendment carrying the eight answers",
-   "deliverable": "spec/master_spec.py",
-   "command": "python spec/master_spec.py --check",
-   "review_scope": "81 requirements over 10 briefs; 10 accepted; 3 blocked on people outside the repository; 39 partial; 28 not implemented; 1 not tested; 8 self-checks including a dropped section, a duplicate identifier and an upgrade without an amendment",
-   "verdict": "UNVERIFIED",
-   "verification_method": "own run, single operator",
-   "reviewed_on": "2026-12-06",
-   "sha256": "3ba7bc8276ca05e345b875b480446b582b9caeed359425ce6d90edf949c8c371",
-   "history": [
-    {
-     "on": "2026-12-06",
-     "why": "a project cannot say where it stands while the answer depends on which brief is open"
-    }
-   ]
-  },
-  {
-   "id": "R40",
-   "outcome": "O3",
-   "task": "a report could only be believed by asking the project that wrote it; there was no signature over the report and no verifier that ran without the repository",
-   "requirement": "a report is signed over its exact bytes with a published Ed25519 key, and a second, independent verifier decides from three files -- report, signature, public key -- on a machine with no network and no copy of this code, naming the fact that failed when one does",
-   "deliverable": "offline_verifier/verify.py",
-   "command": "python offline_verifier/verify.py --report reports/ORB-REPORT-0001.json --key trust/keys/report-signing-2026.pub.pem",
-   "review_scope": "8 facts per report; 7 signer self-checks -- an edited byte, a summary edited to PASS, a forged signature, and a valid signature made with a different key, which must be refused because the name does not match; verifier shares no code with the signer; private key outside the repository; key id ed25519:658a2ae150e0cbd5",
-   "verdict": "UNVERIFIED",
-   "verification_method": "own run, single operator",
-   "reviewed_on": "2026-12-06",
-   "sha256": "8c4a6406ba839cdb96e9166e0f5bcde76e5b0287ccda8c06cdf76f6b4a32019e",
-   "history": [
-    {
-     "on": "2026-12-06",
-     "why": "a signature only the signer can check is a seal on a door nobody else can open"
-    }
-   ]
-  }
- ]
+  ]
 }

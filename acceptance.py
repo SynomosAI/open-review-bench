@@ -1371,6 +1371,18 @@ def s_trustroot():
     note = "%s; signer self-test %s/%s" % (
         verdict, sm.group(1) if sm else "?", sm.group(2) if sm else "?")
 
+    # A key that is not in the published inventory is a key only the signer has. The rule that
+    # keeps private keys out of the repository kept this one out too for a round, and the station
+    # stayed green because everything it ran was on the machine that already had the file.
+    pub_rel = "trust/keys/report-signing-2026.pub.pem"
+    try:
+        inv = json.load(open(os.path.join("publish", "inventory.json"), encoding="utf-8"))
+        published = pub_rel in (inv.get("entries") or {})
+    except Exception:
+        published = False
+    if not published:
+        ok, note = False, "the public key is not in publish/inventory.json, so a reader who clones this repository does not get it"
+
     src = open(os.path.join("offline_verifier", "verify.py"), encoding="utf-8").read()
     net = [m for m in ("urllib", "requests", "socket", "http.client", "ftplib")
            if re.search(r"^\s*(?:import|from)\s+%s\b" % re.escape(m), src, re.M)]

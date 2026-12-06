@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T19:11:19+0800",
+ "at": "2026-12-06T19:16:22+0800",
  "stations": [
   {
    "station": "environment",
@@ -287,12 +287,12 @@
   },
   {
    "station": "the bench finds its own contradictions",
-   "ok": true,
-   "detail": "10 checks, 1 gaps; 10 check(s), 1 gap(s); 0 problem; self-test 7/7",
+   "ok": false,
+   "detail": "10 checks, 2 gaps; 10 check(s), 2 gap(s); 4 problem; self-test 7/7 -- BROKEN coverage is honest: report says PASS, now FAIL; BROKEN the gap registry no longer matches the checks; BROKEN self_diagnosis_report.md is stale",
    "extra": {
     "checks": 10,
-    "gaps": 1,
-    "problems": 0
+    "gaps": 2,
+    "problems": 4
    }
   },
   {
@@ -333,8 +333,8 @@
   },
   {
    "station": "two machines agree, or someone says why",
-   "ok": true,
-   "detail": "2 run(s), 0 problem(s); self-test 8/8, 2 runs, 36 stations, 36 agree, 0 differ",
+   "ok": false,
+   "detail": "2 run(s), 0 problem(s); self-test 8/8; independent runner rc=1  ] | }, 2 runs, 36 stations, 36 agree, 0 differ",
    "extra": {}
   },
   {
@@ -357,8 +357,8 @@
   },
   {
    "station": "an asset may not move without a signature",
-   "ok": true,
-   "detail": "482 files, 4 class(es), 7 core asset(s); 0 problem; self-test 11/11",
+   "ok": false,
+   "detail": "482 files, 4 class(es), 7 core asset(s); 4 problem; self-test 10/11; BROKEN the matrix on disk is stale: 2 file(s) new (trust/keys/README.md, trust/keys/report-signing-2026.pub.pem), 0 gone (-); run --render | BROKEN trust/keys/README.md has no author in git history | BROKEN trust/keys/re",
    "extra": {}
   },
   {
@@ -369,8 +369,8 @@
   },
   {
    "station": "a report that cannot be checked without us is not a credential",
-   "ok": true,
-   "detail": "VERIFIED; signer self-test 7/7; one edited byte refused",
+   "ok": false,
+   "detail": "the public key is not in publish/inventory.json, so a reader who clones this repository does not get it",
    "extra": {}
   },
   {
@@ -380,8 +380,8 @@
    "extra": {}
   }
  ],
- "passed": 41,
+ "passed": 37,
  "skipped": 1,
- "failed": 0,
+ "failed": 4,
  "total": 42
 }

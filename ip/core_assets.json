@@ -2,9 +2,10 @@
  "note": "sha256 of the assets that carry the project's identity and its checked promises. Moving one is a decision: --freeze-core with a reason, so the change is signed rather than merely saved.",
  "frozen": {
   "LICENSE": "f8d6b50453ec0cf5cc662a50c1a2dd3b0192a31ee0b3601fa9ecc0e7aef2e73a",
-  "acceptance.py": "94d3739709b68d80f119e99e5a6657db465751637f2fcac549804a61076d142d",
-  "requirements/requirements.json": "7ea7888a06cf4f3361c5684ba60c55a3170241b218fae855f1a33c2940760717",
+  "acceptance.py": "2cfe5e33977a4c4f31284fd3a32abf593fb4fb1c9c1a6287aaab9a9af93453d9",
+  "requirements/requirements.json": "2eda4020221e3b68274a8297233b75c5d79403850249e58af425843e07b402e4",
   "trust/registry.json": "28c36cf15be34db2ee5097db8e9c875566bc854b6389ed668b76484efb75577d",
+  "trust/keys/report-signing-2026.pub.pem": "b24e8cce3cf4923a2e3737141bbf1b8514063bebbcc40ce05d920393ae9b7d50",
   "uncertainty/state_machine.json": "de789a7ec4bcbb2612e5b9e773b820fdd81f1413b6e552fa65022a9bdd8c2bfe",
   "ip/classify.json": "87bc4cd050beb6af49184a90f02712aca0cb1565c0bd7b5629e6c767ab264e78",
   "trademark_usage_policy.md": "a461d2be7e5dad20d98ebe4e4f481b2eaaa1e7f7d67d3547f7727b47ae111f04"

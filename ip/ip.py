@@ -53,7 +53,8 @@ TRADEMARK = os.path.join(ROOT, "trademark_usage_policy.md")
 TRUSTREG = os.path.join(ROOT, "trust", "registry.json")
 
 CORE_ASSETS = ["LICENSE", "acceptance.py", "requirements/requirements.json",
-               "trust/registry.json", "uncertainty/state_machine.json",
+               "trust/registry.json", "trust/keys/report-signing-2026.pub.pem",
+               "uncertainty/state_machine.json",
                "ip/classify.json", "trademark_usage_policy.md"]
 TRADEMARK_FORBIDDEN = ["certified", "accredited", "officially endorsed",
                        "government-approved", "partnership"]

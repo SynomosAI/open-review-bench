@@ -1,4 +1,4 @@
-# Acceptance run 2026-12-06T19:11:19+0800
+# Acceptance run 2026-12-06T19:16:22+0800
 
 | # | station | result | detail |
 |---|---|---|---|
@@ -31,21 +31,21 @@
 | 27 | delegation chains | PASS | 7 chains, seven invariants, plus 3 chains written in AIP field names, all declared findings match; the two-page pdf is exactly what the script builds |
 | 28 | page links | PASS | "broken": 0, |
 | 29 | every python file parses | PASS | parses: tree clean, 17 self-checks (base64 in .py/.json/.md, truncation, non-UTF-8, jsonl per line, undeclared prose, tombstones) |
-| 30 | the bench finds its own contradictions | PASS | 10 checks, 1 gaps; 10 check(s), 1 gap(s); 0 problem; self-test 7/7 |
+| 30 | the bench finds its own contradictions | **FAIL** | 10 checks, 2 gaps; 10 check(s), 2 gap(s); 4 problem; self-test 7/7 -- BROKEN coverage is honest: report says PASS, now FAIL; BROKEN the gap registry no longer matches the checks; BROKEN self_diagnosis_report.md is stale |
 | 31 | evidence survives an edit | PASS | 2 evidence event(s); 0 problem; self-test 11/11 (edited blob, restored blob, retraction, citation after retraction, missing blob, orphan blob) |
 | 32 | report keeps the results apart | PASS | 1 report(s) in reports/; 0 problems; self-test 6/6 (GAP under PASS, PASS without hashes, E4 under maintainer, empty limitations, NOT_RUN under GRANTED) |
 | 33 | a report can be corrected without erasing it | PASS | 54 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report) |
 | 34 | audit describes the run | PASS | 6 audit files, commit c267127, 42 stations; 0 problems, 32/41 stations agree |
-| 35 | two machines agree, or someone says why | PASS | 2 run(s), 0 problem(s); self-test 8/8, 2 runs, 36 stations, 36 agree, 0 differ |
+| 35 | two machines agree, or someone says why | **FAIL** | 2 run(s), 0 problem(s); self-test 8/8; independent runner rc=1  ] / }, 2 runs, 36 stations, 36 agree, 0 differ |
 | 36 | failing is not the same as not being able to test | PASS | 11 states, 10 rules, 13 cases; 0 problem; self-test 14/14 |
 | 37 | the capability list is not larger than the evidence | PASS | 12 capabilities, 10 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s) |
 | 38 | a part may not grow without saying what it costs | PASS | 65 modules, 2 core, 37 uncovered, 40 debt; 0 problem; self-test 9/9 |
-| 39 | an asset may not move without a signature | PASS | 482 files, 4 class(es), 7 core asset(s); 0 problem; self-test 11/11 |
+| 39 | an asset may not move without a signature | **FAIL** | 482 files, 4 class(es), 7 core asset(s); 4 problem; self-test 10/11; BROKEN the matrix on disk is stale: 2 file(s) new (trust/keys/README.md, trust/keys/report-signing-2026.pub.pem), 0 gone (-); run --render / BROKEN trust/keys/README.md has no author in git history / BROKEN trust/keys/re |
 | 40 | a requirement may not be called done without evidence | PASS | 81 requirements over 10 briefs; 10 accepted; 0 problem; self-test 8/8, 0 unfrozen |
-| 41 | a report that cannot be checked without us is not a credential | PASS | VERIFIED; signer self-test 7/7; one edited byte refused |
+| 41 | a report that cannot be checked without us is not a credential | **FAIL** | the public key is not in publish/inventory.json, so a reader who clones this repository does not get it |
 | 42 | pinned theory texts | **SKIP** | SKIP: _remote/ is not in this checkout (it is gitignored). Run `python pins_fetch.py --fetch` first: remote-pins.json records a public URL and a sha256 for each text, so this station is runnable anywhere with network. |
 
-41 of 42 stations passed, 1 skipped (local-only inputs), 0 failed.
+37 of 42 stations passed, 1 skipped (local-only inputs), 4 failed.
 
 ## What this does not prove
 
