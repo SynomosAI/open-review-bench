@@ -1,4 +1,4 @@
-# Acceptance run 2026-12-06T20:19:18+0800
+# Acceptance run 2026-12-06T20:23:48+0800
 
 | # | station | result | detail |
 |---|---|---|---|
@@ -17,7 +17,7 @@
 | 13 | what would make it a pass | PASS | 37 remedies for 37 codes; 0 problems; selftest 5/5 |
 | 14 | garbage is refused, not thrown | PASS | 353 inputs (23 junk carriers, 330 field substitutions), 0 escapes, 0 verdicts outside the four; selftest 5/5 |
 | 15 | packet provenance | PASS | 8 checks |
-| 16 | lifecycle increment | PASS | 66 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report) |
+| 16 | lifecycle increment | PASS | 68 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report) |
 | 17 | lifecycle field mutation | PASS | mutation v1 records_sha256=890cccd06f350dd8 blanks=738 moved=506 silent=2 silent_keys=status,supplier / reverse v1 recor |
 | 18 | plan import | PASS | import self-test 7 checks |
 | 19 | card twins | PASS | 23/23 cards survived their lookalike |
@@ -34,13 +34,13 @@
 | 30 | the bench finds its own contradictions | PASS | 10 checks, 1 gaps; 10 check(s), 1 gap(s); 0 problem; self-test 7/7 |
 | 31 | evidence survives an edit | PASS | 2 evidence event(s); 0 problem; self-test 11/11 (edited blob, restored blob, retraction, citation after retraction, missing blob, orphan blob) |
 | 32 | report keeps the results apart | PASS | 1 report(s) in reports/; 0 problems; self-test 6/6 (GAP under PASS, PASS without hashes, E4 under maintainer, empty limitations, NOT_RUN under GRANTED) |
-| 33 | a report can be corrected without erasing it | PASS | 66 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report) |
-| 34 | audit describes the run | PASS | 6 audit files, commit f541046, 42 stations; 0 problems, 32/41 stations agree |
+| 33 | a report can be corrected without erasing it | PASS | 68 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report) |
+| 34 | audit describes the run | PASS | 6 audit files, commit 0edce9c, 42 stations; 0 problems, 32/41 stations agree |
 | 35 | two machines agree, or someone says why | PASS | 2 run(s), 0 problem(s); self-test 8/8, 2 runs, 36 stations, 36 agree, 0 differ |
 | 36 | failing is not the same as not being able to test | PASS | 11 states, 10 rules, 13 cases; 0 problem; self-test 14/14 |
 | 37 | the capability list is not larger than the evidence | PASS | 12 capabilities, 10 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s) |
 | 38 | a part may not grow without saying what it costs | PASS | 65 modules, 2 core, 37 uncovered, 40 debt; 0 problem; self-test 9/9 |
-| 39 | an asset may not move without a signature | PASS | 487 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11 |
+| 39 | an asset may not move without a signature | PASS | 488 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11 |
 | 40 | a requirement may not be called done without evidence | PASS | 81 requirements over 10 briefs; 10 accepted; 0 problem; self-test 8/8, 0 unfrozen |
 | 41 | a report that cannot be checked without us is not a credential | PASS | VERIFIED; signer self-test 10/10; one edited byte refused; a compromised key refused; a retirement dated later still lets the report stand |
 | 42 | pinned theory texts | **SKIP** | SKIP: _remote/ is not in this checkout (it is gitignored). Run `python pins_fetch.py --fetch` first: remote-pins.json records a public URL and a sha256 for each text, so this station is runnable anywhere with network. |
