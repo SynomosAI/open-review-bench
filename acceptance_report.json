@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T19:42:47+0800",
+ "at": "2026-12-06T19:47:27+0800",
  "stations": [
   {
    "station": "environment",
@@ -191,9 +191,9 @@
   {
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "60 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "62 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 60,
+    "events": 62,
     "problems": 0
    }
   },
@@ -316,9 +316,9 @@
   {
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "60 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "62 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 60,
+    "events": 62,
     "problems": 0
    }
   },
@@ -357,8 +357,8 @@
   },
   {
    "station": "an asset may not move without a signature",
-   "ok": false,
-   "detail": "487 files, 4 class(es), 8 core asset(s); 3 problem; self-test 10/11; BROKEN docs/key-revocation.md has no author in git history | BROKEN docs/key-revocation.zh-CN.md has no author in git history | BROKEN trust/keys/revocations.json has no author in git history",
+   "ok": true,
+   "detail": "487 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11",
    "extra": {}
   },
   {
@@ -380,8 +380,8 @@
    "extra": {}
   }
  ],
- "passed": 40,
+ "passed": 41,
  "skipped": 1,
- "failed": 1,
+ "failed": 0,
  "total": 42
 }

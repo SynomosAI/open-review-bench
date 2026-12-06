@@ -11,7 +11,7 @@
  },
  "evidence_level": "E2",
  "authorization_status": "NOT_GRANTED",
- "timestamp": "2026-12-06T19:41:20+0800",
+ "timestamp": "2026-12-06T19:46:14+0800",
  "limitations": [
   "a maintainer ran this; E3 needs an outside party to repeat it and E4 needs an outside review, and the count of outside records on this bench is 0",
   "a case result says the station held, not that the check is the right check"
@@ -21,7 +21,7 @@
   "independent": false,
   "name": "Steven Zhao"
  },
- "summary": "FAIL",
+ "summary": "GAP",
  "cases": [
   {
    "test_case_id": "environment",
@@ -132,7 +132,7 @@
    "test_case_id": "lifecycle increment",
    "result": "PASS",
    "test_input_hash": "sha256:70b5bc23c0ebf80acfd69e0e936ace4f6b9bc13de1e4a3b5d642e702b117a4e2",
-   "test_output_hash": "sha256:8e41b583352103b4f81a7d4e12c0f36ab366f29407323af4a5d6ee6ca662ca7a",
+   "test_output_hash": "sha256:5f257f24e406d01b56e874e3e6c292458e86e9115f793e1730b283582ab87b9d",
    "limitations": []
   },
   {
@@ -251,7 +251,7 @@
    "test_case_id": "a report can be corrected without erasing it",
    "result": "PASS",
    "test_input_hash": "sha256:430601302e8bee874ed379a61a1fcec9ec54d0308326b81a33413fb099b107ea",
-   "test_output_hash": "sha256:8e41b583352103b4f81a7d4e12c0f36ab366f29407323af4a5d6ee6ca662ca7a",
+   "test_output_hash": "sha256:5f257f24e406d01b56e874e3e6c292458e86e9115f793e1730b283582ab87b9d",
    "limitations": []
   },
   {
@@ -291,12 +291,10 @@
   },
   {
    "test_case_id": "an asset may not move without a signature",
-   "result": "FAIL",
+   "result": "PASS",
    "test_input_hash": "sha256:0b0c03b0da7f41faf89798134a78ed4fbd6761e49f8ce0a1bcc346672618ac19",
-   "test_output_hash": "sha256:94c00ea44d8d63f048d959baea4ee8376eaf87f07c5fa9eff8269b4dc08565ce",
-   "limitations": [
-    "see the detail text above"
-   ]
+   "test_output_hash": "sha256:dbb920a188419279f8766abc5b654ca683f33e5371f226e6c8f15c4cb3968290",
+   "limitations": []
   },
   {
    "test_case_id": "a requirement may not be called done without evidence",
