@@ -1,0 +1,10 @@
+{
+ "codes": [
+  "STH_INVALID",
+  "STH_KEY_ID_MISMATCH",
+  "STH_UNVERIFIABLE"
+ ],
+ "by": "uc30/tools/sth_cases.py",
+ "how": "a throwaway Ed25519 key generated in a temporary directory; the key is not committed",
+ "note": "these codes need --sth-key; without one the judge takes STH_UNVERIFIABLE by design"
+}

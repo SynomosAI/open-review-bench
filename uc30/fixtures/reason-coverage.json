@@ -1,10 +1,49 @@
 {
  "codes": 37,
  "exercised": 34,
+ "with_a_key": 2,
+ "exercised_codes": [
+  "AUTHORITY_NOT_CURRENT",
+  "BATCH_ROOT_ABSENT",
+  "BATCH_ROOT_MISMATCH",
+  "CLAIM_TOO_THIN",
+  "CLAIM_UNMAPPED",
+  "CONSISTENCY_INVALID",
+  "CONSISTENCY_UNSTATED",
+  "DUPLICATE_ITEM",
+  "INCLUSION_MISMATCH",
+  "INCLUSION_PROOF_INVALID",
+  "JURISDICTION_EVIDENCE_MISSING",
+  "KIND_NOT_IN_TAXONOMY",
+  "LIFECYCLE_ABSENT",
+  "LIFECYCLE_NOT_APPLICABLE_UNREASONED",
+  "ORDER",
+  "ORDER_UNSTATED",
+  "PASSPORT_MISMATCH",
+  "PREDECESSOR_DIGEST_MALFORMED",
+  "PREDECESSOR_DIGEST_MISSING",
+  "PRODUCER_NOT_ENROLLED",
+  "REGISTRY_ROOT_MISMATCH",
+  "SCOPE_NOT_COVERING",
+  "STAGE_EVIDENCE_MISSING",
+  "STAGE_EVIDENCE_TYPE_MISMATCH",
+  "STAGE_TRACE_MISSING",
+  "STAGE_UNKNOWN",
+  "STAKEHOLDER_EVIDENCE_MISSING",
+  "STATE_VERSION_MALFORMED",
+  "STATE_VERSION_MISSING",
+  "STH_KEY_ID_ABSENT",
+  "STH_MISMATCH",
+  "STH_UNVERIFIABLE",
+  "STRUCTURE_INVALID",
+  "VERIFIER_INCOMPLETE"
+ ],
  "unexercised": [
-  "EVIDENCE_TYPE_UNBOUND",
+  "EVIDENCE_TYPE_UNBOUND"
+ ],
+ "reached_with_a_key": [
   "STH_INVALID",
   "STH_KEY_ID_MISMATCH"
  ],
- "note": "A code here with no fixture is a rule no test has walked into. Rewriting fixtures/reason-coverage.json is part of the change that adds the fixture."
+ "note": "A code here with no fixture is a rule no test has walked into. Codes in reached_with_a_key are reached only by a tool that generates a throwaway key (uc30/tools/sth_cases.py); they are counted apart from fixtures on purpose. Rewriting fixtures/reason-coverage.json is part of the change that adds the fixture."
 }

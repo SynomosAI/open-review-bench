@@ -738,7 +738,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "53e14b8c90ea7b3b6545a2d2614a2b5a5c06aa4a1a25a7e0c9264b13dd539660",
+      "sha256": "b9b4191b9c0ed1acacf84ca6f3586e36f00532ebd7de251c2100c85b380ce60c",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-06",
@@ -768,6 +768,10 @@
         {
           "on": "2026-12-06",
           "why": "a twenty-seventh station, reason reach, sits after expectation basis: it counts how many of the checker's 37 reason codes a fixture has reached and refuses to let one lose its only fixture; 27 of 27"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "station reason reach now also runs the keyed cases and asserts two keyed codes"
         }
       ]
     },
@@ -815,7 +819,7 @@
       "task": "the fixtures cover the rules, not only the happy paths",
       "outcome": "O3",
       "deliverable": "uc30/tools/code_reach.py",
-      "sha256": "bfa34d9ce044078381996cabb29656162e3cb57ac473153cf70a33fdac870db0",
+      "sha256": "568a129f45f77b6b1fb431d242aa206d266210c533660e2d087cd773045738f5",
       "command": "python uc30/tools/code_reach.py --check",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-06",
@@ -825,6 +829,29 @@
         {
           "on": "2026-12-06",
           "why": "the fixtures station proved the checker agrees with EXPECTED.json, and the expectation-basis station tied rows to lines; neither asked whether half the rules had ever been executed, and they had not: 18 of 37 codes had no fixture"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "code_reach counts keyed codes apart and refuses to let one drop out"
+        }
+      ]
+    },
+    {
+      "id": "R25",
+      "requirement": "a reason code that can only be reached with a supplied key must be proven reachable without shipping a key: the bench must generate a throwaway key, sign a head over a real fixture, and show four answers from the same judge -- a correct head passes, one changed signature character gives STH_INVALID, a valid signature under another key_id gives STH_KEY_ID_MISMATCH, and no key at all gives STH_UNVERIFIABLE",
+      "task": "the codes behind a key are tested, not merely declared unreachable",
+      "outcome": "O3",
+      "deliverable": "uc30/tools/sth_cases.py",
+      "sha256": "912c24da2519c97972a9fcba7b9046e037934aa10774f963935995b298204f1d",
+      "command": "python uc30/tools/sth_cases.py",
+      "verdict": "UNVERIFIED",
+      "reviewed_on": "2026-12-06",
+      "review_scope": "earlier rounds left STH_INVALID and STH_KEY_ID_MISMATCH counted as unreachable because reaching them needs --sth-key; a fixture would have had to ship a key this bench generated and then trusted, which a reader cannot check; this tool generates the key in a temporary directory, never commits it, and asserts the failure codes as well as the passing case",
+      "verification_method": "own run, single operator",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "the reason-reach count stopped at 34 of 37 and two of the three were explained as unreachable by design; that explanation was true but left the guards untested, and an untested guard is a guess"
         }
       ]
     }

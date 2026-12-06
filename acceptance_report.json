@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T10:41:55+0800",
+ "at": "2026-12-06T10:53:21+0800",
  "stations": [
   {
    "station": "environment",
@@ -146,10 +146,11 @@
   {
    "station": "reason reach",
    "ok": true,
-   "detail": "34 of 37 reason codes, selftest 4/4",
+   "detail": "34 of 37 reason codes; 2 keyed, selftest 7/7",
    "extra": {
     "exercised": 34,
-    "codes": 37
+    "codes": 37,
+    "with_a_key": 2
    }
   },
   {

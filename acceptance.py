@@ -932,13 +932,21 @@ def s_reason_reach():
     tool = os.path.join("uc30", "tools", "code_reach.py")
     r = run([PY, tool, "--check"])
     m = re.search(r"(\d+) of (\d+) reason codes", r["out"] or "")
+    mk = re.search(r"(\d+) more are reached only with a key", r["out"] or "")
     r2 = run([PY, tool, "--selftest"])
     s = re.search(r"self-test (\d+)/(\d+)", r2["out"] or "")
     ok_self = bool(s) and s.group(1) == s.group(2) and r2["rc"] == 0
-    return r["rc"] == 0 and bool(m) and ok_self, "%s, selftest %s" % (
+    # Two codes sit behind --sth-key and no fixture can reach them without shipping a key we made. A
+    # separate tool reaches them with a throwaway key; if that tool stops proving them, the keyed count
+    # drops and this station notices even though the fixture count is unchanged.
+    rk = run([PY, os.path.join("uc30", "tools", "sth_cases.py")])
+    keyed = int(mk.group(1)) if mk else 0
+    ok_key = rk["rc"] == 0 and keyed == 2
+    return r["rc"] == 0 and bool(m) and ok_self and ok_key, "%s; %s keyed, selftest %s" % (
         m.group(0) if m else "no reach count: " + (r["out"] or r["err"])[-120:],
-        "%s/%s" % (s.group(1), s.group(2)) if s else "missing"), {
-        "exercised": int(m.group(1)) if m else 0, "codes": int(m.group(2)) if m else 0}
+        keyed, "%s/%s" % (s.group(1), s.group(2)) if s else "missing"), {
+        "exercised": int(m.group(1)) if m else 0, "codes": int(m.group(2)) if m else 0,
+        "with_a_key": keyed}
 
 
 def s_import():

@@ -75,3 +75,37 @@ A reached code is a branch that runs, nothing more. Fifteen one-edit fixtures pr
 ## Where it runs
 
 The twenty-seventh station of `acceptance.py`, after "expectation basis". Bounded by R24; R21 re-signed because the battery changed. `python uc30/tools/code_reach.py --check` runs it alone; `--strict` shows what is left.
+
+## The two behind a key, reached on purpose
+
+The previous count stopped at 34, and the note left for the remaining three said two of them need
+`--sth-key` and are unreachable without one. That was true and it was also an excuse: with no key the judge
+takes `STH_UNVERIFIABLE` and never touches the two guards that matter, so `STH_INVALID` and
+`STH_KEY_ID_MISMATCH` had never been executed. An unexecuted guard is a guess with a name.
+
+The obstacle was real. A fixture would have to ship a key, and a key this bench generated and then trusted
+is one a reader cannot check — the same defect the bench objects to elsewhere.
+
+`uc30/tools/sth_cases.py` gets around it without pretending: it generates a throwaway Ed25519 key in a
+temporary directory, signs a head over a real fixture, and asks the same judge four questions.
+
+| input | verdict | reason |
+|---|---|---|
+| correctly signed head over the right tree | PASS | — |
+| one signature character changed | FAIL | `STH_INVALID` |
+| valid signature, `key_id` naming another key | FAIL | `STH_KEY_ID_MISMATCH` |
+| no trusted key supplied | NOT EVALUABLE | `STH_UNVERIFIABLE` |
+
+The key is never written to the tree. What is committed is the tool and the claim that these four answers
+came out of it, so anyone can regenerate a key and watch the same four lines. The first row matters as
+much as the other three: a guard that rejects everything is as wrong as one that accepts everything.
+
+`code_reach.py` now counts these apart from fixtures — `34 exercised`, `2 with a key`, `1 by neither` — and
+the baseline refuses to let a keyed code drop out silently. The two are counted separately on purpose: a
+fixture runs in every check, a keyed tool runs only where a key is made, and adding them into one number
+would hide that difference.
+
+What is left is `EVIDENCE_TYPE_UNBOUND`. It can be reached by a record, not by a key: the lifecycle would
+have to name an evidence item whose type it declares but which no required act binds. That needs a new
+record rather than a one-line edit to an existing one, and it is not written.
+
