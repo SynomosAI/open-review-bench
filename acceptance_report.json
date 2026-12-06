@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T19:16:22+0800",
+ "at": "2026-12-06T19:18:03+0800",
  "stations": [
   {
    "station": "environment",
@@ -288,11 +288,11 @@
   {
    "station": "the bench finds its own contradictions",
    "ok": false,
-   "detail": "10 checks, 2 gaps; 10 check(s), 2 gap(s); 4 problem; self-test 7/7 -- BROKEN coverage is honest: report says PASS, now FAIL; BROKEN the gap registry no longer matches the checks; BROKEN self_diagnosis_report.md is stale",
+   "detail": "10 checks, 4 gaps; 10 check(s), 4 gap(s); 6 problem; self-test 7/7 -- BROKEN audit matches the run: report says PASS, now FAIL; BROKEN report follows the run: report says PASS, now FAIL; BROKEN coverage is honest: report says PASS, now FAIL",
    "extra": {
     "checks": 10,
-    "gaps": 2,
-    "problems": 4
+    "gaps": 4,
+    "problems": 6
    }
   },
   {
@@ -324,8 +324,8 @@
   },
   {
    "station": "audit describes the run",
-   "ok": true,
-   "detail": "6 audit files, commit c267127, 42 stations; 0 problems, 32/41 stations agree",
+   "ok": false,
+   "detail": "6 audit files, commit c267127, 42 stations; 2 problems, 32/41 stations agree",
    "extra": {
     "files": 6,
     "stations": 42
@@ -357,8 +357,8 @@
   },
   {
    "station": "an asset may not move without a signature",
-   "ok": false,
-   "detail": "482 files, 4 class(es), 7 core asset(s); 4 problem; self-test 10/11; BROKEN the matrix on disk is stale: 2 file(s) new (trust/keys/README.md, trust/keys/report-signing-2026.pub.pem), 0 gone (-); run --render | BROKEN trust/keys/README.md has no author in git history | BROKEN trust/keys/re",
+   "ok": true,
+   "detail": "484 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11",
    "extra": {}
   },
   {
