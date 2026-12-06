@@ -1,7 +1,7 @@
 {
  "receipt_version": "1.1.0",
  "semantics": "uc30-record/1.1",
- "issued_at": "2026-12-05T23:48:48Z",
+ "issued_at": "2026-12-06T01:49:28Z",
  "subject": {
   "kind": "fixture-suite",
   "count": 66
@@ -19,7 +19,7 @@
   "inputs": {
    "kind": "fixtures",
    "count": 67,
-   "tree_sha256": "a6bf30952992a4390ac05d4a41ba945e03b498379b914717b67aad6af4aa5904",
+   "tree_sha256": "452194144950f668df0b037109f4c0f07f5163951aa0e15b884f71d70c148caa",
    "how": "sha256 over lines \"<sha256>  <name>\", sorted by name, as sha256sum prints them"
   }
  },
