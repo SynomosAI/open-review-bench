@@ -1,0 +1,1141 @@
+{
+ "schema": "orb-master-spec/1.0",
+ "note": "One requirement per numbered section of v1.0 through v1.9, in the words of the section they came from. A section that repeats an earlier one is merged with a trace in merged_from rather than deleted. ACCEPTED means the acceptance condition is met by evidence that resolves -- a file that exists or a station that runs; it never means a build went green.",
+ "versions": [
+  "v1.0",
+  "v1.1",
+  "v1.2",
+  "v1.3",
+  "v1.4",
+  "v1.5",
+  "v1.6",
+  "v1.7",
+  "v1.8",
+  "v1.9"
+ ],
+ "statuses": {
+  "EXISTING": "an implementation exists",
+  "PARTIAL": "some of it exists",
+  "NOT_IMPLEMENTED": "none of it exists",
+  "NOT_TESTED": "it exists but has not been verified",
+  "FAILED": "verification failed",
+  "BLOCKED": "something outside this repository blocks it",
+  "ACCEPTED": "the acceptance condition is met by evidence that resolves"
+ },
+ "exclusions": [
+  {
+   "source": "v1.0",
+   "section": "最终目标",
+   "why": "a statement of purpose rather than a testable requirement; the eight stages below it carry it"
+  },
+  {
+   "source": "v1.3",
+   "section": "最终目标",
+   "why": "a restatement of the closing state, not a requirement"
+  },
+  {
+   "source": "v1.4",
+   "section": "最终验收原则",
+   "why": "a principle already carried by the sections above it"
+  },
+  {
+   "source": "v1.5",
+   "section": "最终验收标准",
+   "why": "a summary of the sections above, not a separate requirement"
+  },
+  {
+   "source": "v1.6",
+   "section": "最终战略目标",
+   "why": "a statement of direction, not a testable requirement"
+  },
+  {
+   "source": "v1.7",
+   "section": "ORB 最终竞争力目标",
+   "why": "a target statement, not a requirement with an acceptance condition"
+  },
+  {
+   "source": "v1.8",
+   "section": "最终战略验收",
+   "why": "ten closing conditions, recorded under v1.9's closing requirement instead"
+  },
+  {
+   "source": "v1.1",
+   "section": "P0：建立真实可复现的测试闭环",
+   "why": "a section heading over two tasks that are requirements in their own right; counting the heading as well would double them"
+  }
+ ],
+ "requirements": [
+  {
+   "id": "ORB-REQ-001",
+   "source": "v1.0",
+   "section": "第一阶段：全面复现与只读审计",
+   "priority": "P0",
+   "status": "ACCEPTED",
+   "owner": "Steven Zhao",
+   "acceptance": "a clean machine reproduces the run, records the environment and every exit code, and publishes both machine-readable and human-readable results without hiding failures",
+   "evidence": [
+    "audit/test-results.json",
+    "audit/environment.json",
+    "station:audit describes the run"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-002",
+   "source": "v1.0",
+   "section": "第二阶段：建立独立第三方验证体系",
+   "priority": "P0",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "E0 to E4 can be told apart, E4 cannot arise from maintainer self-testing, and a report with insufficient evidence is never PASS",
+   "evidence": [
+    "reports/ORB-REPORT-0001.json",
+    "trust/registry.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-003",
+   "source": "v1.0",
+   "section": "第三阶段：建立 ORB 自主测试引擎",
+   "priority": "P1",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "one request produces a comparable test plan and report under the same version, environment and input",
+   "evidence": [
+    "acceptance.py",
+    "uncertainty/state_machine.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-004",
+   "source": "v1.0",
+   "section": "第四阶段：构建 ORB × LGD 治理闭环",
+   "priority": "P1",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "evaluation and authorisation stay separate, a pass is not an approval, and an identity record is not a grant",
+   "evidence": [
+    "uncertainty/state_machine.json",
+    "trust/registry.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-005",
+   "source": "v1.0",
+   "section": "第五阶段：建立开放贡献者生态",
+   "priority": "P1",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "a contributor can take a small task with stated inputs, outputs and acceptance without holding a core credential",
+   "evidence": [
+    "intellectual_property_register.md"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-006",
+   "source": "v1.0",
+   "section": "第六阶段：建立 ORB × UIBC × LGD-Eval 生态协同",
+   "priority": "P1",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "each component has a stated boundary, a shared version and a shared evidence reference, and no component's pass substitutes for another's",
+   "evidence": [
+    "outward/surfaces.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-007",
+   "source": "v1.0",
+   "section": "第七阶段：标准研究与证据归档",
+   "priority": "P2",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "every standard mapping records organisation, document, version, clause, source link, test, result and review state",
+   "evidence": [
+    "outward/surfaces.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-008",
+   "source": "v1.0",
+   "section": "第八阶段：外部用户验证",
+   "priority": "P2",
+   "status": "BLOCKED",
+   "owner": "Steven Zhao",
+   "acceptance": "at least one reproducible report comes from a participant with no relationship to the maintainer",
+   "evidence": [
+    "claims/outside_receipts.jsonl"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-009",
+   "source": "v1.0",
+   "section": "最终验收标准",
+   "priority": "P0",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "each of the ten closing criteria is either backed by evidence or named as unmet, with none asserted from planning",
+   "evidence": [
+    "acceptance_report.md"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-010",
+   "source": "v1.0",
+   "section": "执行管理要求",
+   "priority": "P0",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "every change carries a test, every test carries evidence, and no failed case is deleted to make the line green",
+   "evidence": [
+    "requirements/requirements.json",
+    "audit/test-results.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-011",
+   "source": "v1.1",
+   "section": "建立独立环境复现机制",
+   "priority": "P0",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "a new environment follows the document to a run, and the same input gives the same result with failures, skips and untested items kept apart",
+   "evidence": [
+    "acceptance.py",
+    "envmatrix/cross_environment_matrix.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-012",
+   "source": "v1.1",
+   "section": "测试报告统一标准",
+   "priority": "P0",
+   "status": "ACCEPTED",
+   "owner": "Steven Zhao",
+   "acceptance": "every report carries the sixteen named fields, and GAP, UNKNOWN or NOT_RUN is never converted into PASS",
+   "evidence": [
+    "reports/report.py",
+    "station:report keeps the results apart"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-013",
+   "source": "v1.1",
+   "section": "建立 AI 自主测试工作流",
+   "priority": "P0",
+   "status": "NOT_IMPLEMENTED",
+   "owner": "Steven Zhao",
+   "acceptance": "a natural-language task becomes a structured plan, the plan is reviewable, and an out-of-scope action stops before it runs",
+   "evidence": [
+    "requirements/requirements.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-014",
+   "source": "v1.1",
+   "section": "建立真正的证据账本",
+   "priority": "P0",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "raw evidence is kept apart from its digest, an edit is detected, and a deletion leaves an audit record",
+   "evidence": [
+    "ledger/ledger.py",
+    "station:evidence survives an edit"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-015",
+   "source": "v1.1",
+   "section": "建设第三方独立评审机制",
+   "priority": "P1",
+   "status": "NOT_IMPLEMENTED",
+   "owner": "Steven Zhao",
+   "acceptance": "a reviewer declares their relation, self-review and independent review are stored apart, and independence cannot be claimed without it",
+   "evidence": [
+    "trust/registry.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-016",
+   "source": "v1.1",
+   "section": "建立开放贡献者生态",
+   "priority": "P1",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "each contribution task states its inputs, outputs and acceptance, and a contributor never needs a core key to take part",
+   "evidence": [
+    "intellectual_property_register.md"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-017",
+   "source": "v1.1",
+   "section": "建立 ORB × UIBC × LGD-Eval × SynomosAI 联动",
+   "priority": "P1",
+   "status": "NOT_IMPLEMENTED",
+   "owner": "Steven Zhao",
+   "acceptance": "each cross-module call records the protocol, rule or tool version it used, and one module's pass never replaces another's",
+   "evidence": [
+    "outward/surfaces.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-018",
+   "source": "v1.1",
+   "section": "建立 ITU / W3C 工作支撑能力",
+   "priority": "P1",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "original text, researcher interpretation, test result and submission material are kept visibly apart",
+   "evidence": [
+    "outward/surfaces.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-019",
+   "source": "v1.1",
+   "section": "建立外部测试参与机制",
+   "priority": "P2",
+   "status": "NOT_IMPLEMENTED",
+   "owner": "Steven Zhao",
+   "acceptance": "an outside request states its authorised scope, runs only within it, and its report keeps source and version",
+   "evidence": [
+    "claims/outside_receipts.jsonl"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-020",
+   "source": "v1.1",
+   "section": "最终验收指标",
+   "priority": "P1",
+   "status": "NOT_TESTED",
+   "owner": "Steven Zhao",
+   "acceptance": "each of the eleven target indicators is measured from real data or reported as not measured",
+   "evidence": [
+    "requirements/coverage.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-021",
+   "source": "v1.1",
+   "section": "执行纪律",
+   "priority": "P0",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "the agent audits before changing, states a reason for each change, and never merges, publishes or contacts an outside body unasked",
+   "evidence": [
+    "requirements/requirements.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-022",
+   "source": "v1.2",
+   "section": "建立 ORB 自我诊断系统",
+   "priority": "P0",
+   "status": "ACCEPTED",
+   "owner": "Steven Zhao",
+   "acceptance": "the bench checks its own modules, coverage, report fields, evidence chain and rule versions, and ranks what it finds",
+   "evidence": [
+    "diagnose/self_diagnosis_report.json",
+    "station:the bench finds its own contradictions"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-023",
+   "source": "v1.2",
+   "section": "建立测试质量评估体系",
+   "priority": "P0",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "test quality is judged on risk coverage, negative paths and assertion strength, not on a pass rate",
+   "evidence": [
+    "requirements/coverage.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-024",
+   "source": "v1.2",
+   "section": "建立对抗性测试能力",
+   "priority": "P0",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "each attack simulation has a stated scope and boundary, restores the environment, and keeps its input and output",
+   "evidence": [
+    "uncertainty/tests/cases.json",
+    "station:failing is not the same as not being able to test"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-025",
+   "source": "v1.2",
+   "section": "建立测试资产复用机制",
+   "priority": "P1",
+   "status": "NOT_IMPLEMENTED",
+   "owner": "Steven Zhao",
+   "acceptance": "every test asset carries an identifier, contributor, licence, scope, version and verification state",
+   "evidence": [
+    "requirements/requirements.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-026",
+   "source": "v1.2",
+   "section": "建立模块兼容性治理",
+   "priority": "P1",
+   "status": "NOT_IMPLEMENTED",
+   "owner": "Steven Zhao",
+   "acceptance": "each interface change ships with a compatibility test, and a claim of compatibility is not accepted on the project's word",
+   "evidence": [
+    "requirements/requirements.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-027",
+   "source": "v1.2",
+   "section": "建立治理与技术分离机制",
+   "priority": "P1",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "execution, evaluation, authorisation and governance are separate acts, and no engine may amend a governance rule",
+   "evidence": [
+    "uncertainty/state_machine.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-028",
+   "source": "v1.2",
+   "section": "建立长期自治运营模式",
+   "priority": "P1",
+   "status": "NOT_IMPLEMENTED",
+   "owner": "Steven Zhao",
+   "acceptance": "routine classification, summarising and checking run automatically while nothing is merged, published or deployed without approval",
+   "evidence": [
+    "complexity/debt.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-029",
+   "source": "v1.2",
+   "section": "建立开放标准化接口",
+   "priority": "P2",
+   "status": "NOT_IMPLEMENTED",
+   "owner": "Steven Zhao",
+   "acceptance": "a third party can implement an adapter from public input and output formats in any language",
+   "evidence": [
+    "outward/surfaces.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-030",
+   "source": "v1.2",
+   "section": "商业化准备与开放边界",
+   "priority": "P2",
+   "status": "NOT_IMPLEMENTED",
+   "owner": "Steven Zhao",
+   "acceptance": "the open and commercial boundary is reviewed by counsel before any licence or scope change",
+   "evidence": [
+    "trademark_usage_policy.md"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-031",
+   "source": "v1.2",
+   "section": "建立 ORB 长期发展指标",
+   "priority": "P2",
+   "status": "NOT_IMPLEMENTED",
+   "owner": "Steven Zhao",
+   "acceptance": "each long-term indicator has a real data source, and no acceptance standard is lowered to improve one",
+   "evidence": [
+    "requirements/coverage.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-032",
+   "source": "v1.2",
+   "section": "执行优先级",
+   "priority": "P0",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "the three stages run in the stated order, and each stage ends with code, a record, a gap list and an approval question",
+   "evidence": [
+    "spec/master_specification.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-033",
+   "source": "v1.3",
+   "section": "建立报告撤回与纠错机制",
+   "priority": "P0",
+   "status": "ACCEPTED",
+   "owner": "Steven Zhao",
+   "acceptance": "a published report cannot be edited silently, a correction names the original, and withdrawal is not a test failure",
+   "evidence": [
+    "reports/lifecycle.jsonl",
+    "station:a report can be corrected without erasing it"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-034",
+   "source": "v1.3",
+   "section": "建立证据争议处理机制",
+   "priority": "P0",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "a dispute attaches to a report, case or piece of evidence, allows counter-evidence, and never silently turns into a pass",
+   "evidence": [
+    "reports/lifecycle.py"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-035",
+   "source": "v1.3",
+   "section": "建立 AI 自主权限分级",
+   "priority": "P0",
+   "status": "BLOCKED",
+   "owner": "Steven Zhao",
+   "acceptance": "the boundary of what counts as exceeding authority is fixed in writing by the project owner before any level is granted",
+   "evidence": [
+    "uncertainty/state_machine.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-036",
+   "source": "v1.3",
+   "section": "建立生态公平机制",
+   "priority": "P1",
+   "status": "NOT_IMPLEMENTED",
+   "owner": "Steven Zhao",
+   "acceptance": "a small contributor is judged by the same stated criteria as a large one, and the criteria are published",
+   "evidence": [
+    "intellectual_property_register.md"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-037",
+   "source": "v1.3",
+   "section": "建立反利益冲突机制",
+   "priority": "P1",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "a reviewer's relation is declared and recorded beside the verdict, and a conflict excludes that reviewer from deciding",
+   "evidence": [
+    "ip/contributors.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-038",
+   "source": "v1.3",
+   "section": "建立安全事件响应机制",
+   "priority": "P1",
+   "status": "NOT_IMPLEMENTED",
+   "owner": "Steven Zhao",
+   "acceptance": "a security event has a named handler, a containment step and a record that survives the incident",
+   "evidence": [
+    "audit/security-findings.md"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-039",
+   "source": "v1.3",
+   "section": "建立维护者接管机制",
+   "priority": "P1",
+   "status": "NOT_IMPLEMENTED",
+   "owner": "Steven Zhao",
+   "acceptance": "a second maintainer can take over from the documents alone, without the founder in the loop",
+   "evidence": [
+    "docs/lifecycle.md"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-040",
+   "source": "v1.3",
+   "section": "建立生态退出与数据可迁移机制",
+   "priority": "P2",
+   "status": "NOT_IMPLEMENTED",
+   "owner": "Steven Zhao",
+   "acceptance": "a participant can leave with their data in a documented format, and the exit is recorded",
+   "evidence": [
+    "publish/inventory.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-041",
+   "source": "v1.3",
+   "section": "建立系统性风险评估",
+   "priority": "P2",
+   "status": "NOT_IMPLEMENTED",
+   "owner": "Steven Zhao",
+   "acceptance": "systemic risk is assessed on a stated model with named inputs, not on impression",
+   "evidence": [
+    "diagnose/self_diagnosis_report.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-042",
+   "source": "v1.4",
+   "section": "建立跨环境、跨实现验证体系",
+   "priority": "P0",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "results are shown to hold across operating systems and interpreters, and a difference is attributed to environment or rule",
+   "evidence": [
+    "envmatrix/cross_environment_matrix.json",
+    "station:two machines agree, or someone says why"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-043",
+   "source": "v1.4",
+   "section": "建立测试结果的科学有效性机制",
+   "priority": "P0",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "each test states a hypothesis, a decision rule, a negative control and its scope, and a limited sample is not generalised",
+   "evidence": [
+    "reports/ORB-REPORT-0001.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-044",
+   "source": "v1.4",
+   "section": "建立跨组织协作机制",
+   "priority": "P1",
+   "status": "NOT_IMPLEMENTED",
+   "owner": "Steven Zhao",
+   "acceptance": "a university, laboratory, company or individual can join on stated terms with a stated contribution",
+   "evidence": [
+    "intellectual_property_register.md"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-045",
+   "source": "v1.4",
+   "section": "建立全球化与可访问性能力",
+   "priority": "P1",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "every public page exists in English and Chinese, and the reading order is stated rather than left to chance",
+   "evidence": [
+    "docs/intellectual-property.zh-CN.md"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-046",
+   "source": "v1.4",
+   "section": "建立 ORB 生态网络效应",
+   "priority": "P1",
+   "status": "NOT_IMPLEMENTED",
+   "owner": "Steven Zhao",
+   "acceptance": "each additional participant makes the bench more useful to the next one, measured rather than assumed",
+   "evidence": [
+    "outward/surfaces.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-047",
+   "source": "v1.4",
+   "section": "建立 ORB 长期竞争壁垒",
+   "priority": "P2",
+   "status": "NOT_IMPLEMENTED",
+   "owner": "Steven Zhao",
+   "acceptance": "the durable advantage is named and tested against a real alternative, not asserted",
+   "evidence": [
+    "PANORAMA.md"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-048",
+   "source": "v1.5",
+   "section": "建立不确定性管理机制",
+   "priority": "P0",
+   "status": "ACCEPTED",
+   "owner": "Steven Zhao",
+   "acceptance": "a state that cannot decide can reach neither verdict, and every state names who has to act next",
+   "evidence": [
+    "uncertainty/state_machine.json",
+    "station:failing is not the same as not being able to test"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-049",
+   "source": "v1.5",
+   "section": "建立失败安全机制",
+   "priority": "P0",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "a failing check stops the line it guards, and a stop is reported as a stop rather than as a result",
+   "evidence": [
+    "uncertainty/uncertainty.py"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-050",
+   "source": "v1.5",
+   "section": "建立 AI 模型独立性机制",
+   "priority": "P1",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "where a model is used, the model, parameters, input and output are recorded, and a model cannot raise its own evidence level",
+   "evidence": [
+    "reports/ORB-REPORT-0001.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-051",
+   "source": "v1.5",
+   "section": "建立评分校准机制",
+   "priority": "P1",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "a score states what it measures and against which reference, and calibration examples are kept",
+   "evidence": [
+    "reports/report.py"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-052",
+   "source": "v1.5",
+   "section": "建立隐私与数据最小化机制",
+   "priority": "P1",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "only the data a test needs is retained, and a report that would carry personal data says so",
+   "evidence": [
+    "audit/security-findings.md"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-053",
+   "source": "v1.5",
+   "section": "建立可验证的发布体系",
+   "priority": "P1",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "the published tree is the tree that was frozen, and the inventory can be recomputed by a reader",
+   "evidence": [
+    "publish/inventory.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-054",
+   "source": "v1.5",
+   "section": "建立研究者与标准工作组使用接口",
+   "priority": "P2",
+   "status": "NOT_IMPLEMENTED",
+   "owner": "Steven Zhao",
+   "acceptance": "a researcher can take a result into a standards discussion with its provenance intact",
+   "evidence": [
+    "outward/surfaces.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-055",
+   "source": "v1.6",
+   "section": "建立公开可信度体系",
+   "priority": "P0",
+   "status": "ACCEPTED",
+   "owner": "Steven Zhao",
+   "acceptance": "every capability on the public page points at evidence, and the page is never longer than the evidence behind it",
+   "evidence": [
+    "trust/registry.json",
+    "station:the capability list is not larger than the evidence"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-056",
+   "source": "v1.6",
+   "section": "建立公共基准测试体系",
+   "priority": "P0",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "a public benchmark states its cases, its scoring and its known blind spots before anyone quotes a number",
+   "evidence": [
+    "reports/ORB-REPORT-0001.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-057",
+   "source": "v1.6",
+   "section": "建立独立验证者网络",
+   "priority": "P1",
+   "status": "BLOCKED",
+   "owner": "Steven Zhao",
+   "acceptance": "an independent verifier exists who was not introduced by the maintainer and whose result can be checked",
+   "evidence": [
+    "claims/outside_receipts.jsonl"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-058",
+   "source": "v1.6",
+   "section": "建立机构采用路径",
+   "priority": "P1",
+   "status": "NOT_IMPLEMENTED",
+   "owner": "Steven Zhao",
+   "acceptance": "an institution can adopt the bench with a stated owner, scope and exit",
+   "evidence": [
+    "docs/intellectual-property.md"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-059",
+   "source": "v1.6",
+   "section": "建立 ORB 兼容性标识体系",
+   "priority": "P1",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "a compatibility mark may only be used where the compatibility test was run, and the words that overclaim are forbidden",
+   "evidence": [
+    "trademark_usage_policy.md"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-060",
+   "source": "v1.6",
+   "section": "建立社区治理成熟度路线",
+   "priority": "P1",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "governance maturity is described by what exists, not by what is planned",
+   "evidence": [
+    "intellectual_property_register.md"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-061",
+   "source": "v1.6",
+   "section": "建立国际合作与标准研究策略",
+   "priority": "P2",
+   "status": "NOT_IMPLEMENTED",
+   "owner": "Steven Zhao",
+   "acceptance": "international work has a named counterpart and a record of what was actually exchanged",
+   "evidence": [
+    "outward/surfaces.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-062",
+   "source": "v1.6",
+   "section": "建立公共价值与商业价值双轨机制",
+   "priority": "P2",
+   "status": "NOT_IMPLEMENTED",
+   "owner": "Steven Zhao",
+   "acceptance": "the public and commercial tracks are described separately, and neither borrows the other's credibility",
+   "evidence": [
+    "trademark_usage_policy.md"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-063",
+   "source": "v1.7",
+   "section": "建立复杂度控制机制",
+   "priority": "P0",
+   "status": "ACCEPTED",
+   "owner": "Steven Zhao",
+   "acceptance": "a part cannot grow without stating what it costs, and every module is either governed or owed with a reason",
+   "evidence": [
+    "complexity/modules.json",
+    "station:a part may not grow without saying what it costs"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-064",
+   "source": "v1.7",
+   "section": "建立真实竞争力对照体系",
+   "priority": "P0",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "each claimed advantage is compared against a named alternative on a stated dimension",
+   "evidence": [
+    "PANORAMA.md"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-065",
+   "source": "v1.7",
+   "section": "建立成本与性能评估",
+   "priority": "P1",
+   "status": "NOT_IMPLEMENTED",
+   "owner": "Steven Zhao",
+   "acceptance": "the cost of a full run and its wall-clock time are measured and published with the machine named",
+   "evidence": [
+    "audit/environment.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-066",
+   "source": "v1.7",
+   "section": "建立模块故障隔离机制",
+   "priority": "P1",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "one module failing does not silently take the battery with it, and the failure is attributed to the module",
+   "evidence": [
+    "complexity/core_contracts.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-067",
+   "source": "v1.7",
+   "section": "建立用户采用与体验验证",
+   "priority": "P1",
+   "status": "NOT_IMPLEMENTED",
+   "owner": "Steven Zhao",
+   "acceptance": "a first-time user can go from clone to a report without asking the maintainer a question",
+   "evidence": [
+    "README.md"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-068",
+   "source": "v1.7",
+   "section": "建立项目长期生存机制",
+   "priority": "P2",
+   "status": "NOT_IMPLEMENTED",
+   "owner": "Steven Zhao",
+   "acceptance": "the project states who continues it if the founder stops, and what they would need",
+   "evidence": [
+    "docs/lifecycle.md"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-069",
+   "source": "v1.7",
+   "section": "增加一个关键战略判断机制",
+   "priority": "P0",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "a strategic decision records the question, the alternatives and the reason, before the work starts",
+   "evidence": [
+    "complexity_review.md"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-070",
+   "source": "v1.8",
+   "section": "建立核心资产保护机制",
+   "priority": "P0",
+   "status": "ACCEPTED",
+   "owner": "Steven Zhao",
+   "acceptance": "every file is classified with a licence and an author, a third-party file cannot enter without a source, and the identity-bearing assets are frozen by digest",
+   "evidence": [
+    "ip/core_assets.json",
+    "station:an asset may not move without a signature"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-071",
+   "source": "v1.8",
+   "section": "建立公共治理宪章",
+   "priority": "P0",
+   "status": "NOT_IMPLEMENTED",
+   "owner": "Steven Zhao",
+   "acceptance": "a charter states the principles, how it is amended and who decides, in a document a stranger can read",
+   "evidence": [
+    "requirements/requirements.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-072",
+   "source": "v1.8",
+   "section": "建立独立学术研究支持机制",
+   "priority": "P1",
+   "status": "NOT_IMPLEMENTED",
+   "owner": "Steven Zhao",
+   "acceptance": "a researcher can run a reproducible experiment from a published protocol and cite the bench without asking permission",
+   "evidence": [
+    "reports/ORB-REPORT-0001.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-073",
+   "source": "v1.8",
+   "section": "建立公共基础设施合作模式",
+   "priority": "P1",
+   "status": "NOT_IMPLEMENTED",
+   "owner": "Steven Zhao",
+   "acceptance": "a partner can host or federate the bench under stated terms without the founder in the loop",
+   "evidence": [
+    "envmatrix/cross_environment_matrix.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-074",
+   "source": "v1.8",
+   "section": "建立跨平台长期运行机制",
+   "priority": "P2",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "the bench runs on more than one platform, and what breaks when it moves is written down",
+   "evidence": [
+    "envmatrix/cross_environment_matrix.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-075",
+   "source": "v1.9",
+   "section": "建立唯一需求基线",
+   "priority": "P0",
+   "status": "ACCEPTED",
+   "owner": "Steven Zhao",
+   "acceptance": "every requirement from v1.0 to v1.9 has one identifier, one source line and one status, and a duplicate is merged with a trace",
+   "evidence": [
+    "spec/master_specification.json",
+    "station:a requirement may not be called done without evidence"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-076",
+   "source": "v1.9",
+   "section": "建立真实进度状态",
+   "priority": "P0",
+   "status": "ACCEPTED",
+   "owner": "Steven Zhao",
+   "acceptance": "a requirement is ACCEPTED only with evidence that resolves, and a green build is never itself the evidence",
+   "evidence": [
+    "spec/master_spec.py",
+    "station:a requirement may not be called done without evidence"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-077",
+   "source": "v1.9",
+   "section": "建立需求变更门禁",
+   "priority": "P0",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "a new large requirement carries the eight answers and an owner's approval before it enters the baseline",
+   "evidence": [
+    "spec/amendments.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-078",
+   "source": "v1.9",
+   "section": "建立阶段交付制度",
+   "priority": "P0",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "a stage ships code, tests, raw results, evidence, a gap report, known limits, risks and the next step",
+   "evidence": [
+    "acceptance_report.md"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-079",
+   "source": "v1.9",
+   "section": "建立资源优先级",
+   "priority": "P0",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "P0 work is never delayed to raise a count, and the ordering is visible in the baseline",
+   "evidence": [
+    "spec/master_specification.json"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-080",
+   "source": "v1.9",
+   "section": "建立创始人审批边界",
+   "priority": "P0",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "merging, releasing, deploying, deleting assets, changing the licence or contacting an outside body each require explicit approval",
+   "evidence": [
+    "docs/master-specification.md"
+   ],
+   "merged_from": []
+  },
+  {
+   "id": "ORB-REQ-081",
+   "source": "v1.9",
+   "section": "最终验收",
+   "priority": "P0",
+   "status": "PARTIAL",
+   "owner": "Steven Zhao",
+   "acceptance": "each of the eight closing conditions is backed by evidence or named as unmet, with the outside ones left open",
+   "evidence": [
+    "reports/ORB-REPORT-0001.json"
+   ],
+   "merged_from": []
+  }
+ ]
+}

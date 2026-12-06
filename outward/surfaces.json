@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 133,
+  "count": 146,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -12,6 +12,7 @@
    "FORMATS.md",
    "FORMATS.zh-CN.md",
    "INTEGRATED-RUN.md",
+   "MASTER_SPECIFICATION.md",
    "OUTREACH.md",
    "PANORAMA.md",
    "PANORAMA.zh-CN.md",
@@ -75,6 +76,8 @@
    "docs/ledger-checkpoint.zh-CN.md",
    "docs/lifecycle.md",
    "docs/lifecycle.zh-CN.md",
+   "docs/master-specification.md",
+   "docs/master-specification.zh-CN.md",
    "docs/neighbour-verifier-run.md",
    "docs/neighbour-verifier-run.zh-CN.md",
    "docs/no-benchmark-scores.md",
@@ -133,6 +136,16 @@
    "outreach/review-request.zh-CN.md",
    "outreach/tl-database-reading.md",
    "roles-report.md",
+   "spec/sources/v1.0.md",
+   "spec/sources/v1.1.md",
+   "spec/sources/v1.2.md",
+   "spec/sources/v1.3.md",
+   "spec/sources/v1.4.md",
+   "spec/sources/v1.5.md",
+   "spec/sources/v1.6.md",
+   "spec/sources/v1.7.md",
+   "spec/sources/v1.8.md",
+   "spec/sources/v1.9.md",
    "technical_debt_registry.md",
    "trademark_usage_policy.md",
    "trust_transparency_report.md"
@@ -259,11 +272,13 @@
     "CONTRIBUTING.md",
     "CONTRIBUTING.zh-CN.md",
     "outreach/FG-TIDA-input-draft.md",
-    "outreach/FG-TIDA-input-draft.zh-CN.md"
+    "outreach/FG-TIDA-input-draft.zh-CN.md",
+    "spec/sources/v1.0.md"
    ],
    "https://github.com/SynomosAI/open-review-bench.git": [
     "docs/stranger-dry-run.md",
-    "docs/stranger-dry-run.zh-CN.md"
+    "docs/stranger-dry-run.zh-CN.md",
+    "spec/sources/v1.0.md"
    ],
    "https://github.com/SynomosAI/open-review-bench/blob/main/COMPETITORS.md": [
     "COMPETITORS.zh-CN.md"
@@ -471,7 +486,7 @@
   }
  },
  "commands": {
-  "count": 104,
+  "count": 105,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -479,6 +494,7 @@
     "TRIAL.md",
     "outreach/FG-TIDA-input-draft.md",
     "outreach/FG-TIDA-input-draft.zh-CN.md",
+    "spec/sources/v1.0.md",
     "trust_transparency_report.md"
    ],
    "acceptance.py --ci --out-dir": [
@@ -759,7 +775,8 @@
     "AGENTS.md",
     "FORMATS.md",
     "FORMATS.zh-CN.md",
-    "REPORTS.md"
+    "REPORTS.md",
+    "spec/sources/v1.0.md"
    ],
    "probe.py --text": [
     "TRIAL.md"
@@ -843,6 +860,9 @@
     "docs/security.md",
     "outreach/FG-TIDA-input-draft.md",
     "outreach/FG-TIDA-input-draft.zh-CN.md"
+   ],
+   "spec/master_spec.py --render": [
+    "MASTER_SPECIFICATION.md"
    ],
    "trust/trust.py --check": [
     "STATUS.md",

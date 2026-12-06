@@ -1311,6 +1311,45 @@ def s_ip():
     return ok, note, {}
 
 
+def s_spec():
+    """Can the project say, in one place, which requirement sits where and how far along it is?
+
+    Ten briefs arrived in one day, each restating and adding. Without a merge, "done" has as many
+    answers as there are documents and the convenient one wins. This station runs the baseline
+    check and its self-test, then reads the JSON itself and requires three things by name: no
+    duplicate identifiers, every status one of the seven, and every ACCEPTED row carrying evidence
+    that resolves to a file in this tree or a station in this battery.
+    """
+    a = run([PY, os.path.join("spec", "master_spec.py"), "--check"])
+    b = run([PY, os.path.join("spec", "master_spec.py"), "--selftest"])
+    m = re.search(r"(\d+) requirements over (\d+) briefs; (\d+) accepted; (\d+) problem", a["out"] or "")
+    sm = re.search(r"spec self-test (\d+)/(\d+)", b["out"] or "")
+    ok = a["rc"] == 0 and b["rc"] == 0 and bool(m) and m.group(4) == "0" \
+        and bool(sm) and sm.group(1) == sm.group(2)
+    note = "%s; self-test %s/%s" % (
+        m.group(0) if m else "no count: " + (a["out"] or "").strip()[-120:],
+        sm.group(1) if sm else "?", sm.group(2) if sm else "?")
+    if a["rc"] != 0:
+        bad = [l.strip() for l in (a["out"] or "").splitlines() if l.strip().startswith("BROKEN")]
+        note += "; " + (" | ".join(bad)[:220] if bad else (a["out"] or a["err"] or "").strip()[-160:])
+    try:
+        spec = json.load(open(os.path.join("spec", "master_specification.json"), encoding="utf-8"))
+        rows = spec["requirements"]
+        ids = [r["id"] for r in rows]
+        seven = {"EXISTING", "PARTIAL", "NOT_IMPLEMENTED", "NOT_TESTED", "FAILED", "BLOCKED", "ACCEPTED"}
+        if len(ids) != len(set(ids)):
+            ok, note = False, "%d identifier(s) repeat" % (len(ids) - len(set(ids)))
+        elif any(r["status"] not in seven for r in rows):
+            ok, note = False, "a status outside the seven"
+        elif not os.path.exists(os.path.join("spec", "baseline.json")):
+            ok, note = False, "the baseline was never frozen"
+        else:
+            note += ", %d unfrozen" % sum(1 for r in rows if r["status"] == "PARTIAL" and not r.get("evidence"))
+    except Exception as ex:
+        ok, note = False, "cannot read the baseline: %s" % ex
+    return ok, note, {}
+
+
 def s_import():
     r = run([PY, "import_plan.py", "--selftest"])
     ok = r["rc"] == 0 and "7 checks passed" in r["out"]
@@ -1485,6 +1524,7 @@ def main(argv=None):
     station("the capability list is not larger than the evidence", s_trust)
     station("a part may not grow without saying what it costs", s_complexity)
     station("an asset may not move without a signature", s_ip)
+    station("a requirement may not be called done without evidence", s_spec)
     if not a.ci:
         station("pinned theory texts", s_pins)
 

@@ -781,6 +781,23 @@
    "covered": false
   },
   {
+   "id": "spec",
+   "path": "spec",
+   "kind": "package",
+   "requirements": [
+    "R39"
+   ],
+   "outcomes": [
+    "O3"
+   ],
+   "purpose": "every numbered section of v1.0 through v1.9 is either one requirement with a unique identifier, a priority, an owner, an acceptance condition and one of seven statuses, or an exclusion with a written reason; ACCEPTED is only allowed where the evidence resolves to a file in this tree or a station that runs; a new or upgraded requirement needs an amendment carrying the eight answers",
+   "why_here": "ten briefs arrived in one day, each restating and adding; 'is it done' had as many answers as there were documents and the convenient answer was the one used",
+   "contracts": [
+    "python spec/master_spec.py --check"
+   ],
+   "covered": true
+  },
+  {
    "id": "tools",
    "path": "tools",
    "kind": "package",

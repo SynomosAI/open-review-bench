@@ -7,7 +7,7 @@
 可以改；没有对照的页面，中文读者点进去看到的还是英文。这不是缺陷，只是事实，所以要写明。
 
 <!-- zh:start -->
-**43 pages carry a Chinese counterpart; 51 do not** (of 137 English pages).
+**44 pages carry a Chinese counterpart; 62 do not** (of 150 English pages).
 
 | Chinese page | mirrors | counterpart exists |
 |---|---|---|
@@ -36,6 +36,7 @@
 | `docs/intellectual-property.zh-CN.md` | `docs/intellectual-property.md` | yes |
 | `docs/ledger-checkpoint.zh-CN.md` | `docs/ledger-checkpoint.md` | yes |
 | `docs/lifecycle.zh-CN.md` | `docs/lifecycle.md` | yes |
+| `docs/master-specification.zh-CN.md` | `docs/master-specification.md` | yes |
 | `docs/neighbour-verifier-run.zh-CN.md` | `docs/neighbour-verifier-run.md` | yes |
 | `docs/pins.zh-CN.md` | `docs/pins.md` | yes |
 | `docs/reason-coverage.zh-CN.md` | `docs/reason-coverage.md` | yes |
@@ -55,7 +56,7 @@
 | `outreach/FG-TIDA-input-draft.zh-CN.md` | `outreach/FG-TIDA-input-draft.md` | yes |
 | `outreach/review-request.zh-CN.md` | `outreach/review-request.md` | yes |
 
-Pages with no Chinese counterpart: **51 of 137 English pages**. They are listed in full below, so a Chinese reader is not left guessing.
+Pages with no Chinese counterpart: **62 of 150 English pages**. They are listed in full below, so a Chinese reader is not left guessing.
 
 | page |
 |---|
@@ -63,6 +64,7 @@ Pages with no Chinese counterpart: **51 of 137 English pages**. They are listed 
 | `AGENTS.md` |
 | `ENVIRONMENTS.md` |
 | `INTEGRATED-RUN.md` |
+| `MASTER_SPECIFICATION.md` |
 | `OUTREACH.md` |
 | `REPORTS.md` |
 | `TRIAL.md` |
@@ -107,6 +109,16 @@ Pages with no Chinese counterpart: **51 of 137 English pages**. They are listed 
 | `outreach/ats-cover-letter.md` |
 | `outreach/tl-database-reading.md` |
 | `roles-report.md` |
+| `spec/sources/v1.0.md` |
+| `spec/sources/v1.1.md` |
+| `spec/sources/v1.2.md` |
+| `spec/sources/v1.3.md` |
+| `spec/sources/v1.4.md` |
+| `spec/sources/v1.5.md` |
+| `spec/sources/v1.6.md` |
+| `spec/sources/v1.7.md` |
+| `spec/sources/v1.8.md` |
+| `spec/sources/v1.9.md` |
 | `technical_debt_registry.md` |
 | `trademark_usage_policy.md` |
 | `trust_transparency_report.md` |

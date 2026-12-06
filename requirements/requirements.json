@@ -738,7 +738,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "594540ec3fd63d370b780d729a1a6d114503544575d7a1aac1e77a86220fddec",
+      "sha256": "65d3b431cb9d0a8c23abd3fdcfb4aa800c590b97095a4f977fddca8e2148b4fc",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-06",
@@ -844,6 +844,10 @@
         {
           "on": "2026-12-06",
           "why": "a fortieth station was registered for the asset register, and the run now walks it"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "a forty-first station now checks that a requirement is never called done without evidence"
         }
       ]
     },
@@ -1227,6 +1231,25 @@
         {
           "on": "2026-12-06",
           "why": "the register falls back to a filesystem walk when there is no git history, so an archive can be checked"
+        }
+      ]
+    },
+    {
+      "id": "R39",
+      "outcome": "O3",
+      "task": "ten briefs arrived in one day, each restating and adding; 'is it done' had as many answers as there were documents and the convenient answer was the one used",
+      "requirement": "every numbered section of v1.0 through v1.9 is either one requirement with a unique identifier, a priority, an owner, an acceptance condition and one of seven statuses, or an exclusion with a written reason; ACCEPTED is only allowed where the evidence resolves to a file in this tree or a station that runs; a new or upgraded requirement needs an amendment carrying the eight answers",
+      "deliverable": "spec/master_spec.py",
+      "command": "python spec/master_spec.py --check",
+      "review_scope": "81 requirements over 10 briefs; 10 accepted; 3 blocked on people outside the repository; 39 partial; 28 not implemented; 1 not tested; 8 self-checks including a dropped section, a duplicate identifier and an upgrade without an amendment",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator",
+      "reviewed_on": "2026-12-06",
+      "sha256": "3ba7bc8276ca05e345b875b480446b582b9caeed359425ce6d90edf949c8c371",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "a project cannot say where it stands while the answer depends on which brief is open"
         }
       ]
     }

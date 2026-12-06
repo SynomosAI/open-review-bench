@@ -351,6 +351,15 @@
    "exit": "extend a checkpoint after the next real run; the chain has one link and proves nothing yet",
    "review_by": "2027-03-01",
    "source": "diagnose"
+  },
+  {
+   "id": "DEBT-MOD-SPEC",
+   "module": "spec",
+   "what": "no requirement names this part; it is in the tree and in no promise",
+   "cost": "a part nobody asked for is a part nobody will notice breaking",
+   "exit": "write the requirement that names it, or fold it into a module that has one",
+   "review_by": "2027-03-01",
+   "source": "module"
   }
  ]
 }
