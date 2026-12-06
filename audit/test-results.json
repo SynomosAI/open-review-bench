@@ -1,5 +1,5 @@
 {
- "commit": "6f8e86bde51cb6b938a0e23372119e276d88ce84",
+ "commit": "2ab2ef8b3584b32419c4a8d2eb991e74fe983ea7",
  "commit_source": "publish/inventory.json",
  "total": 45,
  "passed": 45,
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "105 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "111 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -204,13 +204,13 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "105 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "111 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit 6f8e86b, 45 stations; 0 problems, 32/44 stations agree"
+   "detail": "6 audit files, commit 2ab2ef8, 45 stations; 0 problems, 32/44 stations agree"
   },
   {
    "n": 35,
@@ -240,7 +240,7 @@
    "n": 39,
    "station": "an asset may not move without a signature",
    "ok": true,
-   "detail": "500 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11"
+   "detail": "511 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11"
   },
   {
    "n": 40,
@@ -276,7 +276,7 @@
    "n": 45,
    "station": "a shared format is not a shared verdict",
    "ok": true,
-   "detail": "2 engines on one shape (0 outside, both self and both saying so), 7 + 5 self-checks, a merge with the written reason removed refused, and a merge that dropped an engine refused"
+   "detail": "2 engines on one shape (0 outside, both self and both saying so), 7 + 5 self-checks, a merge with the written reason removed refused, a merge that dropped an engine refused, and the check left merged.json, merged.md and the history byte-identical"
   }
  ]
 }

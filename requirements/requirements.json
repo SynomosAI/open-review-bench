@@ -742,7 +742,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "aefb3c49124162e588c4b8cba097060189576812f329d3ab26840afe2d8e1308",
+      "sha256": "4d3b1f7d7cc4a8fa4adc0176b9640c7a3f48a1c5a6f2c453b91d1a5d17962ca3",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-07",
@@ -884,6 +884,10 @@
         {
           "on": "2026-12-07",
           "why": "station 46 was added so the runner that hosts every station changed again, and its hash has to follow the file"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "station 46 now hashes the three merge artifacts before and after the merge, so the runner changed with it"
         }
       ]
     },
@@ -1442,7 +1446,7 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator",
       "reviewed_on": "2026-12-07",
-      "sha256": "2e8f635421c0aedd3fe716fca2aab0c5bc9b2ad89105619fcda62c1dd4bd683c",
+      "sha256": "2b261ad0b62b00dba82fa3cc808c8abed743d14318ca5c6018e6d17c4d2293f7",
       "history": [
         {
           "on": "2026-12-07",
@@ -1451,6 +1455,10 @@
         {
           "on": "2026-12-07",
           "why": "an engine that disappears between merges is a result that was decided, not read"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "the CI tree-diff gate caught merge.py writing into the tree it checks; check now renders to a temp dir and only --emit writes, and the station hashes the three files across the merge"
         }
       ]
     }

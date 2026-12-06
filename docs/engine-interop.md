@@ -84,3 +84,11 @@ bytes without either being deleted, and a merge that fails if the disagreement i
     python interop/engine.py --emit && python interop/merge.py --check
     python interop/engine.py --selftest   # 7 reports broken on purpose
     python interop/merge.py --selftest    # 5 shortcuts refused
+    python interop/merge.py --emit        # write merged.json, merged.md and one history line
+
+`--check` renders into a temporary directory and touches nothing in the repository, including the
+history file; only `--emit`, run on purpose, writes the two documents and appends the history line.
+This was not true in the first draft of this round, and the CI job that compares the tree before and
+after the checks caught it: the check was quietly rewriting the very files it reported on. Station 46
+now hashes `merged.json`, `merged.md` and the history before and after the merge and fails if any byte
+moved.

@@ -160,8 +160,14 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 104 | 2026-12-07T00:17:32+0800 | republished | `sha256:fba81b0a8eef` | the second pass over the same station list settles the audit and the pages that quote it |
 | 105 | 2026-12-07T00:18:38+0800 | republished | `sha256:387f82218f1d` | the third pass confirms the digest no longer moves when no station changed its verdict |
 | 106 | 2026-12-07T00:19:43+0800 | republished | `sha256:d62d993a3366` | the fourth pass is the same run as the third and exists to prove the report is stable |
+| 107 | 2026-12-07T01:34:04+0800 | republished | `sha256:bef260e0e1b9` | the exit table added a station and the report was rebuilt from the run that now passes |
+| 108 | 2026-12-07T01:35:07+0800 | republished | `sha256:3dabd04f590f` | the second pass over the same station list settles the audit and the pages that quote it |
+| 109 | 2026-12-07T01:36:11+0800 | republished | `sha256:00b11800233c` | the third pass confirms the digest no longer moves when no station changed its verdict |
+| 110 | 2026-12-07T01:37:13+0800 | republished | `sha256:a3cbf0a84f1e` | the fourth pass is the same run as the third and exists to prove the report is stable |
+| 111 | 2026-12-07T01:40:43+0800 | republished | `sha256:4ace70d22dbc` | the exit table added a station |
+| 112 | 2026-12-07T01:42:58+0800 | republished | `sha256:4cb614311227` | the second pass over the same run settles the station list and the pages that quote it |
 
-106 events, 106 of them publications. A publication without a reason is refused by
+112 events, 112 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections

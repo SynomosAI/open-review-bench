@@ -9,9 +9,13 @@ So this file does the unnatural thing instead: it groups reports by subject and 
 the group. Where two engines used different words, the disagreement must be written down by hand in
 interop/divergence.json - with the two rule ids and a command a reader can run - or the merge fails.
 
-    python interop/merge.py --check     # merge, and refuse the shortcuts
-    python interop/merge.py --selftest  # six shortcuts, each refused
-    python interop/merge.py --json
+    python interop/merge.py --check     # merge, and refuse the shortcuts; writes nothing in the repo
+    python interop/merge.py --selftest  # five shortcuts, each refused
+    python interop/merge.py --emit      # write interop/merged.json, merged.md and one history line
+
+A check that writes into the tree it is checking cannot be trusted to report on it, so --check
+renders into a temporary directory and never touches the history file. Only --emit, run on purpose,
+writes the two documents and appends the history line.
 
 What it refuses:
   * a report that does not answer to the format, if the merge then drops it - an incompatible report
@@ -28,6 +32,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 import time
 
 import engine
@@ -146,7 +151,7 @@ def render(rs, div):
     return "\n".join(lines)
 
 
-def run_check():
+def run_check(emit=False):
     rs = reports()
     if not rs:
         print("no engine reports; run engine.py --emit")
@@ -174,7 +179,7 @@ def run_check():
            "problems": bad}
     json.dump(doc, open(MERGED, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     open(MERGED_MD, "w", encoding="utf-8").write(text)
-    if not bad:
+    if emit and not bad:
         with open(HISTORY, "a", encoding="utf-8") as fh:
             fh.write(json.dumps({"on": today, "engines": sorted(x for x in seen if x)}) + "\n")
     print(text.split("\n")[0])
@@ -220,6 +225,9 @@ def main():
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--emit", action="store_true",
+                    help="write interop/merged.json and merged.md and append one line to the history; "
+                         "a plain --check renders into a temporary directory instead")
     ap.add_argument("--engines", help="read engine reports from this directory instead")
     ap.add_argument("--divergence", help="read the written reasons from this file instead")
     ap.add_argument("--history", help="read and append the merge history here instead")
@@ -237,7 +245,11 @@ def main():
         MERGED = os.path.join(a.out_dir, "merged.json")
         MERGED_MD = os.path.join(a.out_dir, "merged.md")
         os.makedirs(a.out_dir, exist_ok=True)
-    return run_check()
+    elif not a.emit:
+        tmp = tempfile.mkdtemp(prefix="orb-merge-")
+        MERGED = os.path.join(tmp, "merged.json")
+        MERGED_MD = os.path.join(tmp, "merged.md")
+    return run_check(emit=a.emit)
 
 
 if __name__ == "__main__":

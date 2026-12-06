@@ -1693,7 +1693,13 @@ def s_engines():
     """
     a = run([PY, os.path.join("interop", "engine.py"), "--check"])
     b = run([PY, os.path.join("interop", "engine.py"), "--selftest"])
+    touched = [os.path.join("interop", n) for n in ("merged.json", "merged.md", "merge_history.jsonl")]
+    def _sum(paths):
+        return {p: hashlib.sha256(open(os.path.join(HERE, p), "rb").read()).hexdigest()
+                for p in paths if os.path.exists(os.path.join(HERE, p))}
+    before = _sum(touched)
     c = run([PY, os.path.join("interop", "merge.py"), "--check"])
+    untouched = _sum(touched) == before
     d = run([PY, os.path.join("interop", "merge.py"), "--selftest"])
     tmp = os.path.join(HERE, "_acc", "interop")
     if os.path.isdir(tmp):
@@ -1715,17 +1721,20 @@ def s_engines():
     f = run(base + ["--engines", os.path.join(tmp, "engines_gone"),
                     "--divergence", os.path.join(HERE, "interop", "divergence.json")])
     refused_gone = f["rc"] != 0 and "were in the last merge and are gone" in (f["out"] + f["err"])
-    ok = a["rc"] == 0 and b["rc"] == 0 and c["rc"] == 0 and d["rc"] == 0 and refused_reason and refused_gone
+    ok = a["rc"] == 0 and b["rc"] == 0 and c["rc"] == 0 and d["rc"] == 0 and refused_reason and refused_gone and untouched
     note = ("2 engines on one shape (0 outside, both self and both saying so), 7 + 5 self-checks, "
-            "a merge with the written reason removed refused, and a merge that dropped an engine refused"
+            "a merge with the written reason removed refused, a merge that dropped an engine refused, "
+            "and the check left merged.json, merged.md and the history byte-identical"
             if ok else "; ".join(x for x in [(a["out"] + a["err"]).strip()[-80:],
                                              (b["out"] + b["err"]).strip()[-80:],
                                              (c["out"] + c["err"]).strip()[-80:],
                                              (d["out"] + d["err"]).strip()[-80:],
                                              "refused_reason=%s" % refused_reason,
-                                             "refused_gone=%s" % refused_gone] if x))
+                                             "refused_gone=%s" % refused_gone,
+                                             "left_tree_alone=%s" % untouched] if x))
     return ok, note, {"check": a["rc"], "engine_selftest": b["rc"], "merge": c["rc"],
-                      "merge_selftest": d["rc"], "refused_reason": refused_reason, "refused_gone": refused_gone}
+                      "merge_selftest": d["rc"], "refused_reason": refused_reason,
+                      "refused_gone": refused_gone, "left_tree_alone": untouched}
 
 
 def main(argv=None):

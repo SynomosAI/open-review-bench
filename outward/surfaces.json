@@ -527,7 +527,7 @@
   }
  },
  "commands": {
-  "count": 116,
+  "count": 117,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -725,6 +725,10 @@
    ],
    "interop/merge.py --check": [
     "trust_transparency_report.md"
+   ],
+   "interop/merge.py --emit": [
+    "docs/engine-interop.md",
+    "docs/engine-interop.zh-CN.md"
    ],
    "interop/merge.py --selftest": [
     "docs/engine-interop.md",
