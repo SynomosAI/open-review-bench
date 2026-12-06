@@ -1362,9 +1362,11 @@ def s_trustroot():
     import tempfile
     rep = os.path.join("reports", "ORB-REPORT-0001.json")
     key = os.path.join("trust", "keys", "report-signing-2026.pub.pem")
-    a = run([PY, os.path.join("offline_verifier", "verify.py"), "--report", rep, "--key", key, "--json"])
+    a = run([PY, os.path.join("offline_verifier", "verify.py"), "--report", rep, "--key", key])
     b = run([PY, os.path.join("reports", "sign.py"), "--selftest"])
-    verdict = "VERIFIED" if '"verdict": "VERIFIED"' in (a["out"] or "") else "NOT_VERIFIED"
+    # The exit code is the verdict; reading a substring out of a --json body failed once the
+    # body grew past the tail kept by run(), and reported NOT_VERIFIED for a run that verified.
+    verdict = "VERIFIED" if a["rc"] == 0 else "NOT_VERIFIED"
     sm = re.search(r"report signing self-test (\d+)/(\d+)", b["out"] or "")
     ok = a["rc"] == 0 and verdict == "VERIFIED" and b["rc"] == 0 \
         and bool(sm) and sm.group(1) == sm.group(2)
@@ -1404,6 +1406,35 @@ def s_trustroot():
                 ok, note = False, "the verifier accepted a report with one byte changed"
             else:
                 note += "; one edited byte refused"
+
+            # Revocation must be a fact the reader can check offline, not a sentence in a README.
+            # A key marked compromised must stop every report it signed, however the report reads.
+            sig = json.load(open(rep + ".sig", encoding="utf-8"))
+            rv = os.path.join(tmp, "revocation.json")
+            json.dump({"entries": [{"key_id": sig.get("key_id"), "revoked_on": sig.get("signed_at"),
+                                    "kind": "compromised",
+                                    "reason": "a station wrote this entry to see whether the verifier reads it",
+                                    "superseded_by": None}]},
+                      open(rv, "w", encoding="utf-8"), ensure_ascii=False)
+            d = run([PY, os.path.join("offline_verifier", "verify.py"), "--report", rep,
+                     "--key", key, "--revocations", rv])
+            if d["rc"] == 0:
+                ok, note = False, "the verifier accepted a report signed by a key marked compromised"
+            else:
+                note += "; a compromised key refused"
+
+            rv2 = os.path.join(tmp, "retired_later.json")
+            json.dump({"entries": [{"key_id": sig.get("key_id"), "revoked_on": "2999-01-01",
+                                    "kind": "retired",
+                                    "reason": "a station retired the key in the far future to see the boundary",
+                                    "superseded_by": None}]},
+                      open(rv2, "w", encoding="utf-8"), ensure_ascii=False)
+            e = run([PY, os.path.join("offline_verifier", "verify.py"), "--report", rep,
+                     "--key", key, "--revocations", rv2])
+            if e["rc"] != 0:
+                ok, note = False, "the verifier refused a report signed before a retirement date"
+            else:
+                note += "; a retirement dated later still lets the report stand"
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
     return ok, note, {}

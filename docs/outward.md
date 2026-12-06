@@ -5,7 +5,7 @@ the pages they read, the URLs those pages point at, and the commands the front p
 to type. Neither the file nor this page is maintained by hand - `python outward_check.py`
 derives both from the repository, and `--check` fails when they differ.
 
-Today the declaration is **150 pages, 86 URLs, 106 commands**. Counts by domain:
+Today the declaration is **152 pages, 90 URLs, 108 commands**. Counts by domain:
 
 | domain | URLs |
 |---|---|
@@ -14,22 +14,25 @@ Today the declaration is **150 pages, 86 URLs, 106 commands**. Counts by domain:
 | www.legislation.gov.uk | 5 |
 | raw.githubusercontent.com | 4 |
 | datatracker.ietf.org | 3 |
+| docs.sigstore.dev | 3 |
 | doc.biscuitsec.org | 2 |
 | docs.rs | 2 |
-| docs.sigstore.dev | 2 |
 | openfga.dev | 2 |
 | www.ietf.org | 2 |
 | www.rfc-editor.org | 2 |
 | www.w3.org | 2 |
 | artificialintelligenceact.eu | 1 |
+| blog.sigstore.dev | 1 |
 | c2pa.org | 1 |
 | codeload.github.com | 1 |
+| dl.acm.org | 1 |
 | microsoft.github.io | 1 |
 | scorecard.dev | 1 |
 | slsa.dev | 1 |
 | softsensor.ai | 1 |
 | spiffe.io | 1 |
 | theupdateframework.github.io | 1 |
+| theupdateframework.org | 1 |
 | w3c-cg.github.io | 1 |
 | www.itu.int | 1 |
 | www.ndss-symposium.org | 1 |

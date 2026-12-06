@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 150,
+  "count": 152,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -72,6 +72,8 @@
    "docs/independence-policy.zh-CN.md",
    "docs/intellectual-property.md",
    "docs/intellectual-property.zh-CN.md",
+   "docs/key-revocation.md",
+   "docs/key-revocation.zh-CN.md",
    "docs/ledger-checkpoint.md",
    "docs/ledger-checkpoint.zh-CN.md",
    "docs/lifecycle.md",
@@ -156,29 +158,32 @@
   ]
  },
  "urls": {
-  "count": 86,
+  "count": 90,
   "by_domain": {
    "github.com": 34,
    "github-com.translate.goog": 13,
    "www.legislation.gov.uk": 5,
    "raw.githubusercontent.com": 4,
    "datatracker.ietf.org": 3,
+   "docs.sigstore.dev": 3,
    "doc.biscuitsec.org": 2,
    "docs.rs": 2,
-   "docs.sigstore.dev": 2,
    "openfga.dev": 2,
    "www.ietf.org": 2,
    "www.rfc-editor.org": 2,
    "www.w3.org": 2,
    "artificialintelligenceact.eu": 1,
+   "blog.sigstore.dev": 1,
    "c2pa.org": 1,
    "codeload.github.com": 1,
+   "dl.acm.org": 1,
    "microsoft.github.io": 1,
    "scorecard.dev": 1,
    "slsa.dev": 1,
    "softsensor.ai": 1,
    "spiffe.io": 1,
    "theupdateframework.github.io": 1,
+   "theupdateframework.org": 1,
    "w3c-cg.github.io": 1,
    "www.itu.int": 1,
    "www.ndss-symposium.org": 1,
@@ -187,6 +192,10 @@
   "items": {
    "https://artificialintelligenceact.eu/article/12/": [
     "COMPETITORS.md"
+   ],
+   "https://blog.sigstore.dev/trusted-time/": [
+    "docs/key-revocation.md",
+    "docs/key-revocation.zh-CN.md"
    ],
    "https://c2pa.org/specifications/specifications/2.2/specs/C2PA_Specification.html": [
     "COMPETITORS.md"
@@ -209,6 +218,10 @@
     "COMPETITORS.md",
     "docs/orgs.md"
    ],
+   "https://dl.acm.org/doi/pdf/10.1145/3548606.3560596": [
+    "docs/key-revocation.md",
+    "docs/key-revocation.zh-CN.md"
+   ],
    "https://doc.biscuitsec.org/": [
     "COMPETITORS.zh-CN.md"
    ],
@@ -220,6 +233,10 @@
    ],
    "https://docs.rs/crate/touchstone-cli/0.3.0": [
     "COMPETITORS.md"
+   ],
+   "https://docs.sigstore.dev/about/security/": [
+    "docs/key-revocation.md",
+    "docs/key-revocation.zh-CN.md"
    ],
    "https://docs.sigstore.dev/logging/overview/": [
     "COMPETITORS.md"
@@ -432,7 +449,13 @@
     "COMPETITORS.md"
    ],
    "https://theupdateframework.github.io/specification/latest/": [
-    "COMPETITORS.md"
+    "COMPETITORS.md",
+    "docs/key-revocation.md",
+    "docs/key-revocation.zh-CN.md"
+   ],
+   "https://theupdateframework.org/docs/faq/": [
+    "docs/key-revocation.md",
+    "docs/key-revocation.zh-CN.md"
    ],
    "https://w3c-cg.github.io/aikr/crosswalks/agenticaivocabs.html": [
     "docs/orgs.md"
@@ -490,7 +513,7 @@
   }
  },
  "commands": {
-  "count": 106,
+  "count": 108,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -734,6 +757,10 @@
    "offline_verifier/verify.py": [
     "trust_root_spec.md"
    ],
+   "offline_verifier/verify.py --report": [
+    "docs/key-revocation.md",
+    "docs/key-revocation.zh-CN.md"
+   ],
    "outward_check.py": [
     "docs/outward.md"
    ],
@@ -845,6 +872,11 @@
    "reports/report.py --selftest": [
     "docs/reports.md",
     "docs/reports.zh-CN.md"
+   ],
+   "reports/sign.py --kind --revoke": [
+    "docs/key-revocation.md",
+    "docs/key-revocation.zh-CN.md",
+    "trust/keys/README.md"
    ],
    "schema_check.py": [
     "docs/formats-standard.md",

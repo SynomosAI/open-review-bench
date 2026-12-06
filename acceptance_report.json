@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T19:26:41+0800",
+ "at": "2026-12-06T19:42:47+0800",
  "stations": [
   {
    "station": "environment",
@@ -191,9 +191,9 @@
   {
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "58 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "60 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 58,
+    "events": 60,
     "problems": 0
    }
   },
@@ -316,16 +316,16 @@
   {
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "58 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "60 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 58,
+    "events": 60,
     "problems": 0
    }
   },
   {
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit 89fbb7a, 42 stations; 0 problems, 32/41 stations agree",
+   "detail": "6 audit files, commit d208bd0, 42 stations; 0 problems, 32/41 stations agree",
    "extra": {
     "files": 6,
     "stations": 42
@@ -357,8 +357,8 @@
   },
   {
    "station": "an asset may not move without a signature",
-   "ok": true,
-   "detail": "484 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11",
+   "ok": false,
+   "detail": "487 files, 4 class(es), 8 core asset(s); 3 problem; self-test 10/11; BROKEN docs/key-revocation.md has no author in git history | BROKEN docs/key-revocation.zh-CN.md has no author in git history | BROKEN trust/keys/revocations.json has no author in git history",
    "extra": {}
   },
   {
@@ -370,7 +370,7 @@
   {
    "station": "a report that cannot be checked without us is not a credential",
    "ok": true,
-   "detail": "VERIFIED; signer self-test 7/7; one edited byte refused",
+   "detail": "VERIFIED; signer self-test 10/10; one edited byte refused; a compromised key refused; a retirement dated later still lets the report stand",
    "extra": {}
   },
   {
@@ -380,8 +380,8 @@
    "extra": {}
   }
  ],
- "passed": 41,
+ "passed": 40,
  "skipped": 1,
- "failed": 0,
+ "failed": 1,
  "total": 42
 }

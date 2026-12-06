@@ -1,9 +1,9 @@
 {
- "commit": "89fbb7ac36ca2c3c53ec0a0f22b0c5a2f3a01361",
+ "commit": "d208bd06d89afc08dfaccf96f512a39446a5f38a",
  "commit_source": "publish/inventory.json",
  "total": 42,
- "passed": 41,
- "failed": 0,
+ "passed": 40,
+ "failed": 1,
  "skipped": 1,
  "generated_by": "audit.py --write",
  "note": "read from acceptance_report.json as written; this file does not re-run the battery",
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "57 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "59 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -204,13 +204,13 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "57 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "59 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit 89fbb7a, 42 stations; 0 problems, 32/41 stations agree"
+   "detail": "6 audit files, commit d208bd0, 42 stations; 0 problems, 32/41 stations agree"
   },
   {
    "n": 35,
@@ -239,8 +239,8 @@
   {
    "n": 39,
    "station": "an asset may not move without a signature",
-   "ok": true,
-   "detail": "484 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11"
+   "ok": false,
+   "detail": "487 files, 4 class(es), 8 core asset(s); 3 problem; self-test 10/11; BROKEN docs/key-revocation.md has no author in git history | BROKEN docs/key-revocation.zh-CN.md has no author in git history | BROKEN trust/keys/revocations.json has no author in git history"
   },
   {
    "n": 40,
@@ -252,7 +252,7 @@
    "n": 41,
    "station": "a report that cannot be checked without us is not a credential",
    "ok": true,
-   "detail": "VERIFIED; signer self-test 7/7; one edited byte refused"
+   "detail": "VERIFIED; signer self-test 10/10; one edited byte refused; a compromised key refused; a retirement dated later still lets the report stand"
   },
   {
    "n": 42,

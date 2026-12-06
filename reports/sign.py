@@ -17,6 +17,7 @@ that a human approved anything. It means one person held one key and signed thes
 """
 import argparse
 import base64
+import datetime
 import hashlib
 import json
 import os
@@ -27,6 +28,14 @@ ROOT = os.path.dirname(HERE)
 KEYS = os.path.join(ROOT, "trust", "keys")
 DEFAULT_KEY = os.path.join(os.path.expanduser("~"), ".orb_report_key.pem")
 PUBLISHED = "report-signing-2026.pub.pem"
+REVOCATIONS = os.path.join(KEYS, "revocations.json")
+
+KINDS = {
+    "compromised": ("nothing this key signed counts, including reports signed before the entry was "
+                    "written; the entry says when we learned, not what the key did"),
+    "retired": ("signatures dated on or before the revocation date still count; anything later does "
+                "not. A retirement closes the key without retracting the record"),
+}
 
 FIELDS = ("report_id", "project_id", "commit_sha", "test_engine_version", "rule_version",
           "evidence_level", "authorization_status", "timestamp", "cases", "evidence_refs")
@@ -53,6 +62,73 @@ def load_public():
     der = pub.public_bytes(serialization.Encoding.DER,
                            serialization.PublicFormat.SubjectPublicKeyInfo)
     return pub, key_id(der)
+
+
+def load_revocations(path=None):
+    """The revocation entries, newest last. A missing file means no entries, not a clean bill."""
+    p = path or REVOCATIONS
+    if not os.path.exists(p):
+        return []
+    d = json.loads(open(p, encoding="utf-8").read())
+    return d.get("entries") or []
+
+
+def revocation_for(kid, path=None):
+    """The last entry naming this key, or None. Later entries win: a key may be retired after
+    an earlier entry was written by mistake, and the newest statement is the one that stands."""
+    hit = None
+    for e in load_revocations(path):
+        if e.get("key_id") == kid:
+            hit = e
+    return hit
+
+
+def revocation_verdict(kid, signed_at, path=None):
+    """(ok, why). Two kinds, because one kind would either retract history or protect a leak."""
+    e = revocation_for(kid, path)
+    if not e:
+        return True, "no revocation entry names this key"
+    kind = e.get("kind")
+    if kind == "compromised":
+        return False, ("revoked as compromised on %s: %s. Nothing this key signed counts, whenever "
+                       "it was signed" % (e.get("revoked_on"), e.get("reason")))
+    if kind == "retired":
+        later = str(signed_at or "") > str(e.get("revoked_on") or "")
+        if later:
+            return False, ("retired on %s: this report is dated %s, after the key stopped being used"
+                           % (e.get("revoked_on"), signed_at))
+        return True, ("retired on %s: this report is dated %s, before the retirement, so it still "
+                      "counts" % (e.get("revoked_on"), signed_at))
+    return False, "an entry names this key with a kind this verifier does not know: %r" % kind
+
+
+def revoke(kid, kind, why, superseded_by=None, path=None):
+    import datetime
+    p = path or REVOCATIONS
+    if kind not in KINDS:
+        print("kind must be one of: %s" % ", ".join(sorted(KINDS)))
+        return 1
+    if len((why or "").split()) < 8:
+        print("R4 the reason must be at least eight words, got %r" % why)
+        return 1
+    d = {"entries": []}
+    if os.path.exists(p):
+        d = json.loads(open(p, encoding="utf-8").read())
+    d.setdefault("entries", [])
+    d["entries"].append({
+        "key_id": kid,
+        "revoked_on": datetime.date.today().isoformat(),
+        "kind": kind,
+        "reason": why,
+        "superseded_by": superseded_by,
+        "means": KINDS[kind],
+    })
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(d, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    print("revoked %s as %s; %d entr(ies) now" % (kid, kind, len(d["entries"])))
+    return 0
 
 
 def keygen(path):
@@ -85,19 +161,25 @@ def sign(report_path, key_path, out_path=None):
     body = open(report_path, "rb").read()
     with open(key_path, "rb") as f:
         priv = load_pem_private_key(f.read(), password=None)
-    sig = priv.sign(body)
     pub = priv.public_key()
     der = pub.public_bytes(serialization.Encoding.DER,
                            serialization.PublicFormat.SubjectPublicKeyInfo)
+    kid = key_id(der)
+    e = revocation_for(kid)
+    if e:
+        print("refusing to sign with %s: it was revoked as %s on %s -- %s"
+              % (kid, e.get("kind"), e.get("revoked_on"), e.get("reason")))
+        return 1
+    sig = priv.sign(body)
     rec = {
         "schema": "orb-report-signature/1.0",
         "report_file": os.path.basename(report_path),
         "digest_alg": "sha256",
         "digest": hashlib.sha256(body).hexdigest(),
         "sig_alg": "ed25519",
-        "key_id": key_id(der),
+        "key_id": kid,
         "public_key_file": "trust/keys/" + PUBLISHED,
-        "signed_at": "2026-12-06",
+        "signed_at": datetime.date.today().isoformat(),
         "signature": base64.b64encode(sig).decode("ascii"),
         "meaning": ("these exact bytes, signed by the holder of this key; not a statement that the "
                     "result is true or that anyone approved it"),
@@ -110,7 +192,7 @@ def sign(report_path, key_path, out_path=None):
     return 0
 
 
-def verify(report_path, sig_path=None, quiet=False):
+def verify(report_path, sig_path=None, quiet=False, rev_path=None):
     """Return a list of (fact, ok, why). The same list the offline verifier prints."""
     from cryptography.exceptions import InvalidSignature
     pub, kid = load_public()
@@ -144,6 +226,8 @@ def verify(report_path, sig_path=None, quiet=False):
         out.append(("the report names a commit", len(sha) >= 12, "commit_sha=%r" % sha))
         out.append(("the report names its rule version", bool(rep.get("rule_version")),
                     "rule_version=%r" % rep.get("rule_version")))
+        ok, why = revocation_verdict(rec.get("key_id"), rec.get("signed_at"), rev_path)
+        out.append(("the key that signed it is not revoked in a way that covers this report", ok, why))
     except Exception as e:
         out.append(("the report parses as JSON", False, str(e)))
     if not quiet:
@@ -206,6 +290,34 @@ def selftest():
         got3 = verify(f, quiet=True)
         named = [ok for fact, ok, _ in got3 if "names the published key" in fact]
         checks["a valid signature from another key is refused"] = bool(named) and not named[0]
+
+        # Revocation, three ways. Written to a temporary file so the committed table stays empty
+        # and a mistake here cannot retire the real key.
+        signed_at = rec.get("signed_at") or "2026-12-06"
+        kid = rec.get("key_id")
+
+        def entry(kind, on, why):
+            p = os.path.join(tmp, "rev_%s.json" % kind + on)
+            json.dump({"entries": [{"key_id": kid, "revoked_on": on, "kind": kind,
+                                    "reason": why, "superseded_by": None}]},
+                      open(p, "w", encoding="utf-8"), ensure_ascii=False)
+            return p
+
+        def fact_ok(facts, needle):
+            got = [ok for fact, ok, _ in facts if needle in fact]
+            return bool(got) and got[0]
+
+        p1 = entry("compromised", signed_at, "the private half was copied off the machine in a backup")
+        checks["a compromised key makes every report it signed count for nothing"] = \
+            not fact_ok(verify(rep, quiet=True, rev_path=p1), "not revoked")
+
+        p2 = entry("retired", "2999-01-01", "the key was replaced at the end of the year on purpose")
+        checks["a retirement dated after the signature does not retract the report"] = \
+            all(ok for _, ok, _ in verify(rep, quiet=True, rev_path=p2))
+
+        p3 = entry("retired", "2000-01-01", "the key was replaced before this report was ever signed")
+        checks["a retirement dated before the signature does refuse it"] = \
+            not fact_ok(verify(rep, quiet=True, rev_path=p3), "not revoked")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -225,14 +337,24 @@ def main(argv):
     ap.add_argument("--sign")
     ap.add_argument("--verify")
     ap.add_argument("--key", default=DEFAULT_KEY)
+    ap.add_argument("--revoke", help="key id to revoke, e.g. ed25519:658a2ae150e0cbd5")
+    ap.add_argument("--kind", choices=sorted(KINDS))
+    ap.add_argument("--why", help="at least eight words; it is the whole record of the decision")
+    ap.add_argument("--superseded-by", help="the key id that signs from now on, or omit and say so")
+    ap.add_argument("--revocations", help="read a revocation table from this path instead")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args(argv)
     if a.keygen:
         return keygen(a.keygen)
+    if a.revoke:
+        if not a.kind or not a.why:
+            print("--revoke needs --kind and --why")
+            return 2
+        return revoke(a.revoke, a.kind, a.why, a.superseded_by)
     if a.sign:
         return sign(a.sign, a.key)
     if a.verify:
-        got = verify(a.verify)
+        got = verify(a.verify, rev_path=a.revocations)
         return 0 if all(ok for _, ok, _ in got) else 1
     if a.selftest:
         return selftest()

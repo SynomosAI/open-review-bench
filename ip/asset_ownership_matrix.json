@@ -1,11 +1,11 @@
 {
  "note": "One row per tracked file: what class it is in, what licence it carries, who first committed it, and for generated files the command that wrote it. Rendered by `python ip/ip.py --render`; --check refuses a stale copy.",
- "files": 484,
+ "files": 487,
  "by_kind": {
   "generated": 38,
   "licence": 1,
   "manifest": 1,
-  "original": 444
+  "original": 447
  },
  "rows": [
   {
@@ -834,6 +834,20 @@
    "licence": "MIT",
    "author": "Xinghua Zhao",
    "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "docs/key-revocation.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "uncommitted",
+   "author_email": ""
+  },
+  {
+   "path": "docs/key-revocation.zh-CN.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "uncommitted",
+   "author_email": ""
   },
   {
    "path": "docs/ledger-checkpoint.md",
@@ -2365,11 +2379,18 @@
    "path": "trust/keys/README.md",
    "kind": "original",
    "licence": "MIT",
-   "author": "uncommitted",
-   "author_email": ""
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
   },
   {
    "path": "trust/keys/report-signing-2026.pub.pem",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "trust/keys/revocations.json",
    "kind": "original",
    "licence": "MIT",
    "author": "uncommitted",

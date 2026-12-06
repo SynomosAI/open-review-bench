@@ -1,0 +1,8 @@
+{
+ "note": "Revocations for the keys under trust/keys/. One entry per statement, newest last. A key id is sixteen hex digits of the sha256 of its DER public half, the same string a signature carries. This file has no signature of its own: see 'what this file cannot do' in docs/key-revocation.md, and the station that checks the entry is published rather than merely present.",
+ "semantics": {
+  "compromised": "Nothing this key signed counts, including reports signed before the entry was written. The entry records when we learned, not what the key did.",
+  "retired": "Signatures dated on or before revoked_on still count; anything dated later does not. A retirement closes a key without retracting the record."
+ },
+ "entries": []
+}

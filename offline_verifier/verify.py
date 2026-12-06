@@ -1,9 +1,9 @@
 """Check a signed ORB report without trusting ORB, and without a network.
 
 This is deliberately a second implementation. It does not import anything from the repository, it
-does not read any file except the three you name, and it opens no socket. If it shared code with
-`reports/sign.py`, a bug in the signer would agree with the same bug in the checker and the
-agreement would mean nothing.
+does not read any file except the ones you name and the revocation table beside the key, and it
+opens no socket. If it shared code with `reports/sign.py`, a bug in the signer would agree with the
+same bug in the checker and the agreement would mean nothing.
 
 Three inputs, and that is all:
 
@@ -22,6 +22,7 @@ import argparse
 import base64
 import hashlib
 import json
+import os
 import sys
 
 REQUIRED = ("report_id", "project_id", "commit_sha", "test_engine_version", "rule_version",
@@ -35,7 +36,40 @@ def key_id_of(pub):
     return "ed25519:" + hashlib.sha256(der).hexdigest()[:16]
 
 
-def check(report_path, sig_path, key_path):
+def revoked(kid, signed_at, path):
+    """(ok, why) from the revocation table beside the key, written again here rather than imported.
+
+    Two kinds, because one kind would either retract history or protect a leak. This function does
+    not import anything from reports/sign.py on purpose: a second opinion that borrows the first
+    one's reasoning is not a second opinion.
+    """
+    if not os.path.exists(path):
+        return False, ("no revocation table at %s: you cannot tell whether this key still counts. "
+                       "Ask for trust/keys/revocations.json" % path)
+    try:
+        d = json.loads(open(path, encoding="utf-8").read())
+    except Exception as e:
+        return False, "the revocation table does not parse: %s" % e
+    hit = None
+    for e in d.get("entries") or []:
+        if e.get("key_id") == kid:
+            hit = e          # latest statement wins; an earlier entry may have been a mistake
+    if not hit:
+        return True, "no entry in the table names this key"
+    kind = hit.get("kind")
+    if kind == "compromised":
+        return False, ("revoked as compromised on %s: %s -- nothing it signed counts, whenever it "
+                       "was signed" % (hit.get("revoked_on"), hit.get("reason")))
+    if kind == "retired":
+        if str(signed_at or "") > str(hit.get("revoked_on") or ""):
+            return False, ("retired on %s, this report is dated %s: signed after the key was closed"
+                           % (hit.get("revoked_on"), signed_at))
+        return True, ("retired on %s, this report is dated %s: before the retirement, so it stands"
+                      % (hit.get("revoked_on"), signed_at))
+    return False, "an entry names this key with a kind this verifier does not know: %r" % kind
+
+
+def check(report_path, sig_path, key_path, rev_path=None):
     from cryptography.exceptions import InvalidSignature
     from cryptography.hazmat.primitives import serialization
 
@@ -93,6 +127,11 @@ def check(report_path, sig_path, key_path):
                   "ok": str(rep.get("authorization_status") or "").upper() in
                         ("NOT_GRANTED", "GRANTED", "UNKNOWN", ""),
                   "why": "authorization_status=%r" % rep.get("authorization_status")})
+
+    table = rev_path or os.path.join(os.path.dirname(os.path.abspath(key_path)), "revocations.json")
+    ok, why = revoked(sig.get("key_id"), sig.get("signed_at"), table)
+    facts.append({"fact": "the key that signed it is not revoked in a way that covers this report",
+                  "ok": ok, "why": why})
     return facts
 
 
@@ -101,10 +140,11 @@ def main(argv):
     ap.add_argument("--report", required=True)
     ap.add_argument("--sig")
     ap.add_argument("--key", required=True)
+    ap.add_argument("--revocations", help="path to the revocation table; default: beside the key")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
     sig = a.sig or (a.report + ".sig")
-    facts = check(a.report, sig, a.key)
+    facts = check(a.report, sig, a.key, a.revocations)
     good = all(f["ok"] for f in facts)
     if a.json:
         print(json.dumps({"report": a.report, "verdict": "VERIFIED" if good else "NOT_VERIFIED",

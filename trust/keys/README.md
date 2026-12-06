@@ -27,9 +27,28 @@ retracting them without saying so.
 
 ## Revoking a key
 
-A revocation is an entry in `revocations.json` naming the key id, the date and the reason. The
-verifier reads it when it is present and refuses a signature from a revoked key. Revoking does not
-delete history: the signatures stay, the verifier says why they no longer count.
+`revocations.json` sits here, beside the key, and is read offline by both the signer and the
+independent verifier. An entry names the key id, a date, a kind and a reason; the newest entry for a
+key wins.
+
+Two kinds, because one would have to fail at something:
+
+| kind | counts as | what it is for |
+|---|---|---|
+| `compromised` | nothing this key signed, at any date | a stolen key must not protect its own past |
+| `retired` | signatures dated on or before the entry; nothing after | an old key must not retract a year of reports |
+
+```
+python reports/sign.py --revoke ed25519:658a2ae150e0cbd5 --kind retired \
+    --why "replaced at the end of the year; the new key signs from January"
+```
+
+A reader without the table gets a failed fact, not a silent pass: not seeing the table means not
+being able to tell whether the key still counts, and "probably" is not a verdict. The signer refuses
+any key that has an entry at all.
+
+The table carries no signature of its own, because the key that would sign it may be the key it
+revokes. That gap, and what would close it, is written out on `docs/key-revocation.md`.
 
 ## What a signature here means
 
