@@ -129,8 +129,10 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 76 | 2026-12-06T21:03:14+0800 | republished | `sha256:502e9b565140` | the third convergence pass rebuilt the same report after the audit |
 | 77 | 2026-12-06T21:12:43+0800 | republished | `sha256:16b9eb1f2dfe` | the status page was brought up to the numbers this run measures and the report was rebuilt |
 | 78 | 2026-12-06T21:14:00+0800 | republished | `sha256:d67fdc127a82` | the third convergence pass rebuilt the same report after the audit |
+| 79 | 2026-12-06T21:31:18+0800 | republished | `sha256:4c2e307347c6` | the upstream commits landed on top of the same fixtures and the report was rebuilt from th |
+| 80 | 2026-12-06T21:32:37+0800 | republished | `sha256:ba30e6188b28` | the fourth convergence pass rebuilt the same report after the audit |
 
-78 events, 78 of them publications. A publication without a reason is refused by
+80 events, 80 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections
