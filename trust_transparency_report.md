@@ -23,6 +23,7 @@ refuses it.
 | CAP-09 | There is a filing channel an outsider can use, and it reports how many filings it has received. | E1 | c6 | `python interop/filed.py --check` |
 | CAP-10 | Every piece of evidence carries a hash, and an edit to a stored exhibit is detected by re-hashing rather than by trusting the record. | E2 | station: evidence survives an edit | `python ledger/ledger.py --verify` |
 | CAP-11 | every package and root script in this repository is named by a requirement that says what problem it solves and gives a command to run, and a part no requirement covers is listed as owed with a review date rather than left out of the page | E2 | station: a part may not grow without saying what it costs | `-` |
+| CAP-12 | for any tracked file a reader can find its class, its licence and the person git records as its first author, and the assets that carry the project's identity fail a check when they move without a signature | E2 | station: an asset may not move without a signature | `-` |
 
 Levels are the ladder in `docs/evidence-levels.md`: E0 an assertion, E1 checkable material,
 E2 a result anyone can reproduce here, E3 an independent review, E4 several. A level cannot be
@@ -75,8 +76,11 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 24 | 2026-12-06T16:45:54+0800 | republished | `sha256:3f71c2f6ab81` | the second pass closes the gap between the report and the run it describes |
 | 25 | 2026-12-06T16:48:16+0800 | republished | `sha256:712b31e35234` | the run finished at thirty-eight of thirty-nine with no failing station |
 | 26 | 2026-12-06T16:58:37+0800 | republished | `sha256:77c3464ed1a5` | build output is no longer registered as a part |
+| 27 | 2026-12-06T17:12:36+0800 | republished | `sha256:3892691f0504` | a fortieth station was added for the asset register |
+| 28 | 2026-12-06T17:13:59+0800 | republished | `sha256:4ac2c713ea7a` | the run finished at thirty-nine of forty with no failing station |
+| 29 | 2026-12-06T17:15:58+0800 | republished | `sha256:7a4ba9f6ba55` | the documentation pages for the asset register were added |
 
-26 events, 26 of them publications. A publication without a reason is refused by
+29 events, 29 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections

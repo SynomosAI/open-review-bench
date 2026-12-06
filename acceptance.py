@@ -1277,6 +1277,40 @@ def s_complexity():
     return ok, note, {}
 
 
+def s_ip():
+    """Can a reader find out who owns a file, before having to ask anybody?
+
+    An asset register is the unglamorous half of being adoptable: an institution will not
+    deploy something whose ownership it has to establish by email. This station runs the
+    register check and its self-test, then requires that every class carries a licence and
+    that the asset matrix on disk was rendered rather than typed.
+    """
+    a = run([PY, os.path.join("ip", "ip.py"), "--check"])
+    b = run([PY, os.path.join("ip", "ip.py"), "--selftest"])
+    m = re.search(r"(\d+) files, (\d+) class\(es\), (\d+) core asset\(s\); (\d+) problem", a["out"] or "")
+    sm = re.search(r"ip self-test (\d+)/(\d+)", b["out"] or "")
+    ok = a["rc"] == 0 and b["rc"] == 0 and bool(m) and m.group(4) == "0" \
+        and bool(sm) and sm.group(1) == sm.group(2)
+    note = "%s; self-test %s/%s" % (
+        m.group(0) if m else "no count: " + (a["out"] or "").strip()[-120:],
+        sm.group(1) if sm else "?", sm.group(2) if sm else "?")
+    if a["rc"] != 0:
+        bad = [l.strip() for l in (a["out"] or "").splitlines() if l.strip().startswith("BROKEN")]
+        note += "; " + (" | ".join(bad)[:220] if bad else (a["out"] or a["err"] or "").strip()[-160:])
+    try:
+        mx = json.load(open(os.path.join("ip", "asset_ownership_matrix.json"), encoding="utf-8"))
+        nolic = [r["path"] for r in mx["rows"] if not r.get("licence")]
+        pages = [p for p in ("intellectual_property_register.md", "trademark_usage_policy.md")
+                 if not os.path.exists(p)]
+        if nolic:
+            ok, note = False, "%d file(s) with no licence, e.g. %s" % (len(nolic), nolic[0])
+        elif pages:
+            ok, note = False, "missing: %s" % ", ".join(pages)
+    except Exception as ex:
+        ok, note = False, "cannot read the matrix: %s" % ex
+    return ok, note, {}
+
+
 def s_import():
     r = run([PY, "import_plan.py", "--selftest"])
     ok = r["rc"] == 0 and "7 checks passed" in r["out"]
@@ -1450,6 +1484,7 @@ def main(argv=None):
     station("failing is not the same as not being able to test", s_uncertainty)
     station("the capability list is not larger than the evidence", s_trust)
     station("a part may not grow without saying what it costs", s_complexity)
+    station("an asset may not move without a signature", s_ip)
     if not a.ci:
         station("pinned theory texts", s_pins)
 

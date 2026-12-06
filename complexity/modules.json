@@ -397,6 +397,23 @@
    "covered": true
   },
   {
+   "id": "ip",
+   "path": "ip",
+   "kind": "package",
+   "requirements": [
+    "R38"
+   ],
+   "outcomes": [
+    "O3"
+   ],
+   "purpose": "every tracked file falls in a class that carries a licence and an author from git history, third-party code cannot enter without a source and a licence, generated files name the command that wrote them, the declared dependencies cover the manifest and each has an exit, and the assets that carry the project's identity are frozen by sha256 so moving one is a signature",
+   "why_here": "the repository could not say, for any single file, who wrote it, what licence it carries or who is owed credit",
+   "contracts": [
+    "python ip/ip.py --check"
+   ],
+   "covered": true
+  },
+  {
    "id": "ledger",
    "path": "ledger",
    "kind": "package",

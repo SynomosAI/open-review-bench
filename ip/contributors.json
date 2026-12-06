@@ -1,0 +1,21 @@
+{
+ "note": "Everyone whose name is on a commit here, what they were doing, and what they agreed to. The three identities on this repository's history belong to one person; the register says so rather than implying three contributors.",
+ "contributors": [
+  {
+   "name": "Steven Zhao",
+   "emails": ["stevenzhao07@users.noreply.github.com", "zhaoxinghua09@gmail.com"],
+   "role": "author and maintainer",
+   "assignment": "signed-off-by on every commit; the licence grants the project MIT terms and the author keeps copyright",
+   "terms": "DCO 1.1 style sign-off",
+   "since": "2026-11-22"
+  },
+  {
+   "name": "SynomosAI",
+   "emails": ["bench@synomos.ai"],
+   "role": "commit identity used by automation under the same holder",
+   "assignment": "no separate authorship; recorded so that an identity in git history is never unexplained",
+   "terms": "same holder as Steven Zhao",
+   "since": "2026-11-27"
+  }
+ ]
+}

@@ -7,7 +7,7 @@
 可以改；没有对照的页面，中文读者点进去看到的还是英文。这不是缺陷，只是事实，所以要写明。
 
 <!-- zh:start -->
-**42 pages carry a Chinese counterpart; 48 do not** (of 132 English pages).
+**43 pages carry a Chinese counterpart; 51 do not** (of 137 English pages).
 
 | Chinese page | mirrors | counterpart exists |
 |---|---|---|
@@ -33,6 +33,7 @@
 | `docs/filing-a-worksheet.zh-CN.md` | `docs/filing-a-worksheet.md` | yes |
 | `docs/first-neighbour-run.zh-CN.md` | `docs/first-neighbour-run.md` | yes |
 | `docs/independence-policy.zh-CN.md` | `docs/independence-policy.md` | yes |
+| `docs/intellectual-property.zh-CN.md` | `docs/intellectual-property.md` | yes |
 | `docs/ledger-checkpoint.zh-CN.md` | `docs/ledger-checkpoint.md` | yes |
 | `docs/lifecycle.zh-CN.md` | `docs/lifecycle.md` | yes |
 | `docs/neighbour-verifier-run.zh-CN.md` | `docs/neighbour-verifier-run.md` | yes |
@@ -54,7 +55,7 @@
 | `outreach/FG-TIDA-input-draft.zh-CN.md` | `outreach/FG-TIDA-input-draft.md` | yes |
 | `outreach/review-request.zh-CN.md` | `outreach/review-request.md` | yes |
 
-Pages with no Chinese counterpart: **48 of 132 English pages**. They are listed in full below, so a Chinese reader is not left guessing.
+Pages with no Chinese counterpart: **51 of 137 English pages**. They are listed in full below, so a Chinese reader is not left guessing.
 
 | page |
 |---|
@@ -75,6 +76,7 @@ Pages with no Chinese counterpart: **48 of 132 English pages**. They are listed 
 | `audit/security-findings.md` |
 | `audit/test-results.md` |
 | `complexity_review.md` |
+| `contributor_rights_policy.md` |
 | `diagnose/improvement_backlog.md` |
 | `diagnose/self_diagnosis_report.md` |
 | `docs/adjacent-works.md` |
@@ -99,11 +101,13 @@ Pages with no Chinese counterpart: **48 of 132 English pages**. They are listed 
 | `docs/zh-drift.md` |
 | `finance_report.md` |
 | `gap-cards/gap_cards.md` |
+| `intellectual_property_register.md` |
 | `known_limitations.md` |
 | `ledger/tamper-report.md` |
 | `outreach/ats-cover-letter.md` |
 | `outreach/tl-database-reading.md` |
 | `roles-report.md` |
 | `technical_debt_registry.md` |
+| `trademark_usage_policy.md` |
 | `trust_transparency_report.md` |
 <!-- zh:end -->

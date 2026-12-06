@@ -24,13 +24,13 @@ Nothing else is needed to start. The other sixty-odd scripts exist for the day s
 <!-- counts:start -->
 | thing | count |
 | --- | --- |
-| python scripts in the repository | 73 |
-| markdown pages | 133 |
+| python scripts in the repository | 74 |
+| markdown pages | 138 |
 | gap cards, each with a lookalike pair | 23 / 23 pairs |
 | sealed records | 6 |
 | rows in the interoperability table | 12 (3 covered, 6 analogous, 3 absent) |
 | outside filings (someone who is not us) | **0** |
-| acceptance stations defined (last run: `acceptance_report.md`) | 39 |
+| acceptance stations defined (last run: `acceptance_report.md`) | 40 |
 | cards that illustrate a claim on the theory page | 15 of 23 (5 on §1 phase, 7 on §2 no-trust, 3 on §3 unit-of-interop; 8 on no claim) |
 | contribution packages, assigned | 9, 8 assigned |
 | directories the counts skip, declared with reasons in `panorama/ignored.json` | 10 |

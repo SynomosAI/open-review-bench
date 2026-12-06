@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 128,
+  "count": 133,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -37,6 +37,7 @@
    "audit/security-findings.md",
    "audit/test-results.md",
    "complexity_review.md",
+   "contributor_rights_policy.md",
    "diagnose/improvement_backlog.md",
    "diagnose/self_diagnosis_report.md",
    "docs/adjacent-works.md",
@@ -68,6 +69,8 @@
    "docs/importing.md",
    "docs/independence-policy.md",
    "docs/independence-policy.zh-CN.md",
+   "docs/intellectual-property.md",
+   "docs/intellectual-property.zh-CN.md",
    "docs/ledger-checkpoint.md",
    "docs/ledger-checkpoint.zh-CN.md",
    "docs/lifecycle.md",
@@ -114,6 +117,7 @@
    "docs/zh-drift.md",
    "finance_report.md",
    "gap-cards/gap_cards.md",
+   "intellectual_property_register.md",
    "interop-report.md",
    "interop-report.zh-CN.md",
    "interop/FILING.md",
@@ -130,6 +134,7 @@
    "outreach/tl-database-reading.md",
    "roles-report.md",
    "technical_debt_registry.md",
+   "trademark_usage_policy.md",
    "trust_transparency_report.md"
   ]
  },
@@ -466,7 +471,7 @@
   }
  },
  "commands": {
-  "count": 102,
+  "count": 104,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -653,6 +658,16 @@
    ],
    "interop/proof_gap.py --fault-file": [
     "docs/runbook-proof-gap.md"
+   ],
+   "ip/ip.py --check": [
+    "STATUS.md",
+    "contributor_rights_policy.md",
+    "docs/intellectual-property.md",
+    "docs/intellectual-property.zh-CN.md",
+    "trademark_usage_policy.md"
+   ],
+   "ip/ip.py --render": [
+    "intellectual_property_register.md"
    ],
    "ledger/ledger.py --by --rule --source --subject --take": [
     "docs/evidence-ledger.md",

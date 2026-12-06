@@ -1,0 +1,411 @@
+"""What this repository owns, who wrote each part, and what may not be moved without a decision.
+
+A repository like this one accumulates assets quietly: prose, fixtures, generated pages,
+one external dependency, a name that starts to stand for something. None of that is
+interesting until someone needs to know who may copy it, who is owed credit, or whether
+the generated pages are original work or output. At that point the answer has to exist in
+a file, not in the maintainer's head.
+
+The register is computed, not typed. Every tracked file is classified by a rule in
+`ip/classify.json`; a file that matches no rule is refused rather than defaulted, because
+a default is how a third-party copy enters a repository without anyone noticing. Authors
+come from git history. Licences come from the rules and from `ip/dependencies.json`.
+
+    python ip/ip.py --check        rules below, against the tree
+    python ip/ip.py --render       write the register page and the ownership matrix
+    python ip/ip.py --freeze-core  re-sign the hashes of the assets that may not move
+    python ip/ip.py --selftest     prove each rule refuses something
+
+The rules, checked rather than described:
+
+  1. every tracked file matches a classification rule, and no file is guessed at;
+  2. the matrix on disk equals the matrix recomputed now, so a stale page fails;
+  3. every class carries a licence, and a third-party class carries a source URL --
+     "somebody else's code" without a source is exactly the state this register exists
+     to prevent;
+  4. every author named in the matrix is a recorded contributor, with the terms they
+     agreed to;
+  5. the declared dependencies cover what requirements.txt asks for, each with a licence
+     and an exit;
+  6. the core assets -- licence, checks, registry, state machine, acceptance run -- carry
+     the sha256 recorded in ip/core_assets.json, so moving one is a decision with a
+     signature rather than an edit;
+  7. the trademark page forbids the same words the capability registry forbids, so the
+     two cannot drift into two different lists.
+"""
+
+import argparse
+import fnmatch
+import hashlib
+import json
+import os
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CLS = os.path.join(ROOT, "ip", "classify.json")
+CON = os.path.join(ROOT, "ip", "contributors.json")
+DEPS = os.path.join(ROOT, "ip", "dependencies.json")
+CORE = os.path.join(ROOT, "ip", "core_assets.json")
+MATRIX = os.path.join(ROOT, "ip", "asset_ownership_matrix.json")
+REGISTER = os.path.join(ROOT, "intellectual_property_register.md")
+TRADEMARK = os.path.join(ROOT, "trademark_usage_policy.md")
+TRUSTREG = os.path.join(ROOT, "trust", "registry.json")
+
+CORE_ASSETS = ["LICENSE", "acceptance.py", "requirements/requirements.json",
+               "trust/registry.json", "uncertainty/state_machine.json",
+               "ip/classify.json", "trademark_usage_policy.md"]
+TRADEMARK_FORBIDDEN = ["certified", "accredited", "officially endorsed",
+                       "government-approved", "partnership"]
+
+
+def load(p, default=None):
+    if not os.path.exists(p):
+        return default
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def save(p, obj):
+    with open(p, "w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(obj, ensure_ascii=False, indent=1) + "\n")
+
+
+def sha_file(rel):
+    p = os.path.join(ROOT, rel)
+    if not os.path.exists(p):
+        return None
+    return hashlib.sha256(open(p, "rb").read()).hexdigest()
+
+
+def git(*args):
+    out = subprocess.run(["git"] + list(args), cwd=ROOT, capture_output=True, text=True)
+    return out.stdout
+
+
+def tracked():
+    return [l for l in git("ls-files").splitlines() if l.strip()]
+
+
+def first_authors():
+    """The first person to commit each path. Oldest commit first, so the first sighting wins."""
+    who = {}
+    for line in git("log", "--reverse", "--format=C|%an|%ae", "--name-only").splitlines():
+        if line.startswith("C|"):
+            _, name, email = line.split("|", 2)
+            cur = (name, email)
+            continue
+        p = line.strip()
+        if p and p not in who:
+            who[p] = cur
+    return who
+
+
+def rule_for(path, rules):
+    for r in rules:
+        if fnmatch.fnmatchcase(path, r["glob"]):
+            return r
+    return None
+
+
+def classify_all():
+    rules = load(CLS)["rules"]
+    who = first_authors()
+    rows = []
+    unmatched = []
+    for p in tracked():
+        r = rule_for(p, rules)
+        if r is None:
+            unmatched.append(p)
+            continue
+        name, email = who.get(p, ("uncommitted", ""))
+        row = {"path": p, "kind": r["kind"], "licence": r.get("license")}
+        if r.get("source"):
+            row["source"] = r["source"]
+        if r.get("generated_by"):
+            row["generated_by"] = r["generated_by"]
+        row["author"] = name
+        row["author_email"] = email
+        rows.append(row)
+    return rows, unmatched
+
+
+def matrix(rows=None):
+    rows = rows if rows is not None else classify_all()[0]
+    counts = {}
+    for r in rows:
+        counts[r["kind"]] = counts.get(r["kind"], 0) + 1
+    return {"note": "One row per tracked file: what class it is in, what licence it carries, "
+                    "who first committed it, and for generated files the command that wrote it. "
+                    "Rendered by `python ip/ip.py --render`; --check refuses a stale copy.",
+            "files": len(rows),
+            "by_kind": dict(sorted(counts.items())),
+            "rows": rows}
+
+
+def problems(rows=None, unmatched=None, mat=None, core=None, deps=None, con=None,
+             trademark=None, trust_words=None):
+    rows = rows if rows is not None else classify_all()[0]
+    if unmatched is None:
+        unmatched = classify_all()[1]
+    mat = mat if mat is not None else load(MATRIX, {"rows": []})
+    core = core if core is not None else (load(CORE, {"frozen": {}}) or {"frozen": {}})
+    deps = deps if deps is not None else (load(DEPS, {"dependencies": []}) or {"dependencies": []})
+    con = con if con is not None else (load(CON, {"contributors": []}) or {"contributors": []})
+    trademark = trademark if trademark is not None else (
+        open(TRADEMARK, encoding="utf-8").read() if os.path.exists(TRADEMARK) else "")
+    if trust_words is None:
+        t = load(TRUSTREG, {"forbidden_wording": []})
+        trust_words = [w.lower() for w in t.get("forbidden_wording", [])]
+    out = []
+    for p in unmatched:
+        out.append("%s is tracked and matches no classification rule; a file nobody "
+                   "classified cannot be owned" % p)
+    known = {(r["path"], r["kind"], r.get("licence")) for r in mat.get("rows", [])}
+    now = {(r["path"], r["kind"], r.get("licence")) for r in rows}
+    if known != now:
+        added = sorted(x[0] for x in now - known)[:3]
+        gone = sorted(x[0] for x in known - now)[:3]
+        out.append("the matrix on disk is stale: %d file(s) new (%s), %d gone (%s); "
+                   "run --render" % (len(now - known), ", ".join(added) or "-",
+                                     len(known - now), ", ".join(gone) or "-"))
+    for r in rows:
+        if not r.get("licence"):
+            out.append("%s is %s with no licence" % (r["path"], r["kind"]))
+        if r["kind"] == "third_party" and not r.get("source"):
+            out.append("%s is somebody else's code with no source recorded" % r["path"])
+    people = {}
+    for c in con["contributors"]:
+        people[c["name"]] = c
+        for e in c.get("emails", []):
+            people[e] = c
+    for r in rows:
+        if r.get("author") in (None, "", "uncommitted"):
+            out.append("%s has no author in git history" % r["path"])
+        elif r["author"] not in people and r.get("author_email") not in people:
+            out.append("%s is authored by %r, who has no contributor record"
+                       % (r["path"], r["author"]))
+        elif not (people.get(r["author"]) or people.get(r.get("author_email") or "")).get("terms"):
+            out.append("the contributor record for %r names no terms" % r["author"])
+    for rel in CORE_ASSETS:
+        want = core.get("frozen", {}).get(rel)
+        got = sha_file(rel)
+        if got is None:
+            out.append("core asset %s is missing" % rel)
+        elif want is None:
+            out.append("core asset %s is not frozen; run --freeze-core" % rel)
+        elif want != got:
+            out.append("core asset %s changed since it was frozen; re-sign or restore it" % rel)
+    declared = {}
+    p = os.path.join(ROOT, "requirements.txt")
+    if os.path.exists(p):
+        for line in open(p, encoding="utf-8"):
+            s = line.split("#")[0].strip()
+            if s and not s.startswith("-"):
+                declared[s.split("=")[0].split(">")[0].split("<")[0].strip().lower()] = s
+    named = {d["name"].lower(): d for d in deps["dependencies"]}
+    for name in declared:
+        if name not in named:
+            out.append("requirements.txt asks for %s and no dependency record names it" % name)
+    for d in deps["dependencies"]:
+        for k in ("licence", "exit", "used_by"):
+            if not d.get(k):
+                out.append("dependency %s has no %s recorded" % (d["name"], k))
+    low = trademark.lower()
+    missing = [w for w in TRADEMARK_FORBIDDEN if w not in low]
+    if missing:
+        out.append("the trademark page does not forbid: %s" % ", ".join(missing))
+    if trust_words and not any(w in low for w in trust_words):
+        out.append("the trademark page shares no forbidden wording with the capability "
+                   "registry, so the two lists have already drifted")
+    return out
+
+
+def freeze_core():
+    frozen = {}
+    for rel in CORE_ASSETS:
+        h = sha_file(rel)
+        if h:
+            frozen[rel] = h
+    save(CORE, {"note": "sha256 of the assets that carry the project's identity and its "
+                        "checked promises. Moving one is a decision: --freeze-core with a "
+                        "reason, so the change is signed rather than merely saved.",
+                "frozen": frozen})
+    print("froze %d core asset(s)" % len(frozen))
+    for rel, h in frozen.items():
+        print("  %-40s %s" % (rel, h[:12]))
+    return 0
+
+
+def render(rows=None):
+    rows = rows if rows is not None else classify_all()[0]
+    m = matrix(rows)
+    save(MATRIX, m)
+    deps = load(DEPS, {"dependencies": []})["dependencies"]
+    con = load(CON, {"contributors": []})["contributors"]
+    core = load(CORE, {"frozen": {}}).get("frozen", {})
+    L = []
+    L.append("# Intellectual property register")
+    L.append("")
+    L.append("Rendered by `python ip/ip.py --render` from git history, `ip/classify.json` and "
+             "`ip/dependencies.json`. The machine-readable form is "
+             "`asset_ownership_matrix.json`; this page is the same facts for a reader.")
+    L.append("")
+    L.append("| | |")
+    L.append("|---|---|")
+    L.append("| tracked files | %d |" % m["files"])
+    for k, v in m["by_kind"].items():
+        L.append("| class: %s | %d |" % (k, v))
+    L.append("| licence | MIT, one licence for the whole tree |")
+    L.append("| copyright holder | Steven Zhao |")
+    L.append("")
+    L.append("## What is original, what is generated, what is someone else's")
+    L.append("")
+    L.append("Every file is in one class, and the class decides what a reader may assume:")
+    L.append("")
+    L.append("- **original** -- written for this repository, MIT, no third-party claim on it;")
+    L.append("- **generated** -- written by a command in this repository; the matrix names the "
+             "command, so a reader can regenerate rather than trust the copy;")
+    L.append("- **licence** and **manifest** -- the licence text and the dependency manifest;")
+    L.append("- **third_party** -- none today. The class exists so that the first one cannot "
+             "arrive without a source and a licence recorded.")
+    L.append("")
+    L.append("## Contributors")
+    L.append("")
+    L.append("| name | role | terms |")
+    L.append("|---|---|---|")
+    for c in con:
+        L.append("| %s | %s | %s |" % (c["name"], c["role"], c["terms"]))
+    L.append("")
+    L.append("Two of the three git identities on this repository belong to one person; the "
+             "register says so rather than implying a team.")
+    L.append("")
+    L.append("## External dependencies")
+    L.append("")
+    L.append("| package | constraint | licence | used by | exit |")
+    L.append("|---|---|---|---|---|")
+    for d in deps:
+        L.append("| %s | %s | %s | %s | %s |"
+                 % (d["name"], d.get("constraint", "-"), d["licence"], d["used_by"], d["exit"]))
+    L.append("")
+    L.append("## Core assets, frozen")
+    L.append("")
+    L.append("These are the files whose change is a decision rather than an edit. Each carries "
+             "a sha256 in `ip/core_assets.json`; `--check` fails when one moves.")
+    L.append("")
+    L.append("| asset | sha256 |")
+    L.append("|---|---|")
+    for rel, h in core.items():
+        L.append("| %s | `%s` |" % (rel, h[:16]))
+    L.append("")
+    L.append("## What this register does not do")
+    L.append("")
+    L.append("It does not establish copyright; copyright exists because someone wrote the "
+             "files, and a register that claimed to create it would be lying. It does not "
+             "review whether a dependency's licence is compatible with MIT beyond naming it. "
+             "It does not detect a copy of this work elsewhere. It records, per file, what a "
+             "reader would otherwise have to guess.")
+    L.append("")
+    return "\n".join(L)
+
+
+def write():
+    rows, unmatched = classify_all()
+    open(REGISTER, "w", encoding="utf-8", newline="\n").write(render(rows))
+    print("rendered %s and %s from %d tracked files%s"
+          % (os.path.basename(REGISTER), os.path.basename(MATRIX), len(rows),
+             "" if not unmatched else " (%d unclassified)" % len(unmatched)))
+    return 0
+
+
+def selftest():
+    import copy
+    rows, unmatched = classify_all()
+    mat = load(MATRIX, {"rows": []})
+    core = load(CORE, {"frozen": {}})
+    deps = load(DEPS, {"dependencies": []})
+    con = load(CON, {"contributors": []})
+    tm = open(TRADEMARK, encoding="utf-8").read() if os.path.exists(TRADEMARK) else ""
+    tw = [w.lower() for w in (load(TRUSTREG, {}) or {}).get("forbidden_wording", [])]
+    checks = {}
+
+    checks["the register as committed passes"] = problems(rows, unmatched, mat, core, deps, con, tm, tw) == []
+
+    checks["a tracked file with no rule is refused"] = any(
+        "matches no classification rule" in p
+        for p in problems(rows, unmatched + ["mystery/vendor.min.js"], mat, core, deps, con, tm, tw))
+
+    stale = copy.deepcopy(mat)
+    stale["rows"] = stale["rows"][:-1]
+    checks["a stale matrix is refused"] = any(
+        "stale" in p for p in problems(rows, unmatched, stale, core, deps, con, tm, tw))
+
+    leak = copy.deepcopy(rows)
+    for r in leak:
+        if r["kind"] == "original":
+            r["kind"] = "third_party"
+            r.pop("source", None)
+            break
+    checks["third-party code with no source is refused"] = any(
+        "no source recorded" in p for p in problems(leak, unmatched, mat, core, deps, con, tm, tw))
+
+    ghost = copy.deepcopy(rows)
+    ghost[0]["author"] = "somebody absent"
+    ghost[0]["author_email"] = "absent@example.com"
+    checks["an author with no contributor record is refused"] = any(
+        "no contributor record" in p
+        for p in problems(ghost, unmatched, mat, core, deps, con, tm, tw))
+
+    moved = copy.deepcopy(core)
+    moved["frozen"]["acceptance.py"] = "0" * 64
+    checks["a core asset that moved is refused"] = any(
+        "changed since it was frozen" in p
+        for p in problems(rows, unmatched, mat, moved, deps, con, tm, tw))
+
+    fewer = copy.deepcopy(deps)
+    fewer["dependencies"] = []
+    checks["a dependency in requirements.txt and in no record is refused"] = any(
+        "no dependency record" in p
+        for p in problems(rows, unmatched, mat, core, fewer, con, tm, tw))
+
+    thin = tm.replace("certified", "trusted")
+    checks["a trademark page missing a forbidden word is refused"] = any(
+        "does not forbid" in p
+        for p in problems(rows, unmatched, mat, core, deps, con, thin, tw))
+
+    checks["rendering twice gives the same bytes"] = render(rows) == render(copy.deepcopy(rows))
+
+    for name, ok in checks.items():
+        print("  %s %s" % ("ok  " if ok else "FAIL", name))
+    print("ip self-test %d/%d" % (sum(checks.values()), len(checks)))
+    return 0 if all(checks.values()) else 1
+
+
+def main(argv):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--render", action="store_true")
+    ap.add_argument("--freeze-core", dest="freeze", action="store_true")
+    ap.add_argument("--selftest", action="store_true")
+    a = ap.parse_args(argv)
+    if a.freeze:
+        return freeze_core()
+    if a.render:
+        return write()
+    if a.selftest:
+        return selftest()
+    if a.check:
+        bad = problems()
+        for b in bad:
+            print("  BROKEN " + b)
+        m = load(MATRIX, {"files": 0, "by_kind": {}})
+        print("%d files, %d class(es), %d core asset(s); %d problem(s)"
+              % (m.get("files", 0), len(m.get("by_kind", {})), len(load(CORE, {}) and
+                 (load(CORE, {}) or {}).get("frozen", {})), len(bad)))
+        return 0 if not bad else 1
+    ap.print_help()
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T17:00:22+0800",
+ "at": "2026-12-06T17:17:03+0800",
  "stations": [
   {
    "station": "environment",
@@ -191,9 +191,9 @@
   {
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "26 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "29 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 26,
+    "events": 29,
     "problems": 0
    }
   },
@@ -316,19 +316,19 @@
   {
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "26 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "29 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 26,
+    "events": 29,
     "problems": 0
    }
   },
   {
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit d3e5007, 39 stations; 0 problems, 32/38 stations agree",
+   "detail": "6 audit files, commit 7126aae, 40 stations; 0 problems, 32/39 stations agree",
    "extra": {
     "files": 6,
-    "stations": 39
+    "stations": 40
    }
   },
   {
@@ -346,13 +346,19 @@
   {
    "station": "the capability list is not larger than the evidence",
    "ok": true,
-   "detail": "11 capabilities, 10 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s)",
+   "detail": "12 capabilities, 10 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s)",
    "extra": {}
   },
   {
    "station": "a part may not grow without saying what it costs",
    "ok": true,
-   "detail": "62 modules, 2 core, 37 uncovered, 39 debt; 0 problem; self-test 9/9",
+   "detail": "63 modules, 2 core, 37 uncovered, 39 debt; 0 problem; self-test 9/9",
+   "extra": {}
+  },
+  {
+   "station": "an asset may not move without a signature",
+   "ok": true,
+   "detail": "449 files, 4 class(es), 7 core asset(s); 0 problem; self-test 9/9",
    "extra": {}
   },
   {
@@ -362,8 +368,8 @@
    "extra": {}
   }
  ],
- "passed": 38,
+ "passed": 39,
  "skipped": 1,
  "failed": 0,
- "total": 39
+ "total": 40
 }

@@ -31,7 +31,7 @@
    "artifact": "acceptance.py",
    "command": "python acceptance.py",
    "numbers": {
-    "stations": 39
+    "stations": 40
    }
   },
   {
@@ -115,6 +115,14 @@
    "level": "E2",
    "station": "a part may not grow without saying what it costs",
    "artifact": "complexity/complexity.py",
+   "numbers": {}
+  },
+  {
+   "id": "CAP-12",
+   "statement": "for any tracked file a reader can find its class, its licence and the person git records as its first author, and the assets that carry the project's identity fail a check when they move without a signature",
+   "level": "E2",
+   "station": "an asset may not move without a signature",
+   "artifact": "ip/ip.py",
    "numbers": {}
   }
  ],

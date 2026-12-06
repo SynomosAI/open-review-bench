@@ -2,13 +2,13 @@
 
 What works today, where the evidence is, and what it still cannot do. No adjective in this table is an achievement claim; each row points at something a reader can run or open.
 
-Last measured: 2026-12-06. Acceptance 38 of 39 stations locally, 0 failed, 1 skipped (the station that needs
+Last measured: 2026-12-06. Acceptance 39 of 40 stations locally, 0 failed, 1 skipped (the station that needs
 inputs only this machine has); probe selftest 19 checks; gap cards 3 covered / 11 analogous / 9 out of scope
-over 23 cards; 82 of 82 fixture rows tied to a checker line; 37 requirements over 99 scripts, 36 governed and
+over 23 cards; 82 of 82 fixture rows tied to a checker line; 38 requirements over 100 scripts, 37 governed and
 the rest declared out of scope with a reason; 35 of 37 reason codes reached by at least one fixture and the
 other 2 reached with a throwaway key, so every code has a route that runs it; 37 reason codes have 37
 sentences saying what would make them a pass; 353 malformed inputs produce a verdict and never an exception;
-the audit in audit/ is generated from the run it describes; one report in reports/ carries 39 cases and a
+the audit in audit/ is generated from the run it describes; one report in reports/ carries 40 cases and a
 summary recomputed from them, which reads GAP because one station was skipped; every version of that report
 is an event in reports/lifecycle.jsonl -- nothing is replaced in place -- so a correction leaves a trail, and
 `python reports/lifecycle.py --check` refuses a report that cites an exhibit the ledger has withdrawn; the evidence ledger holds 1 exhibit (9,324 bytes) under its own hash with 1
@@ -18,12 +18,12 @@ comparison refuses to publish until any disagreement carries a reason naming the
 two machines (Windows 11 / CPython 3.13 and Ubuntu 22.04 / CPython 3.12) have recorded the same 36 stations
 and agree on all 36, so no attribution file exists; a station may not turn "I cannot test this" into "this
 failed" -- 11 states, 18 forbidden transitions and 10 rules, checked before a verdict is written; and the
-capability list may not be larger than the evidence: 11 capabilities and 10 limitations in one registry,
+capability list may not be larger than the evidence: 12 capabilities and 10 limitations in one registry,
 rendered to two pages, checked for a forbidden word and for a level above what the reproductions support --
 ceiling E2, from zero repository-level outside reproductions, 12 self-checks; and no part may grow without
-saying what it costs: 62 packages and root scripts, 25 covered by a requirement, 37 listed as owed with a
+saying what it costs: 63 packages and root scripts, 26 covered by a requirement, 37 listed as owed with a
 review date, 2 core modules with their command lists frozen by sha256, and a part marked new must answer
-eight questions before it is checked at all. The self-diagnosis passes 9 of
+eight questions before it is checked at all; and every tracked file has a class, a licence and an author, with seven core assets frozen by sha256 so moving one is a signature. The self-diagnosis passes 9 of
 its 10 checks and names the tenth -- a checkpoint chain with one link, six records, an empty outside-filing
 ledger -- as a P1 gap.
 
@@ -45,7 +45,8 @@ ledger -- as a P1 gap.
 | The bench reads its own output and finds where it disagrees with itself | [docs/self-diagnosis.md](docs/self-diagnosis.md) · `python diagnose/diagnose.py --check` (10 checks) | it compares documents, not code; a gap nobody wrote a check for stays invisible, and its single open gap needs someone outside this repository |
 | A station may not turn "I cannot test this" into "this failed" | [docs/uncertainty.md](docs/uncertainty.md) · `python uncertainty/uncertainty.py --selftest` (14 checks) | 11 states and 18 forbidden transitions; a state nobody wrote a rule for is still a guess, and the classifier refuses rather than filling in a missing field |
 | The capability list may not be larger than the evidence | `python trust/trust.py --check` (12 self-checks) · [trust_transparency_report.md](trust_transparency_report.md) · [known_limitations.md](known_limitations.md) | ceiling E2, from zero repository-level outside reproductions; the registry is edited by hand and the two pages are rendered from it, so a hand edit to a page fails the check |
-| No part may grow without saying what it costs | [docs/complexity.md](docs/complexity.md) · `python complexity/complexity.py --check` (9 self-checks) · [complexity_review.md](complexity_review.md) · [technical_debt_registry.md](technical_debt_registry.md) | 37 of 62 parts answer no requirement and are listed as owed; the register is built from the requirement file, so a part the requirement does not name cannot be described, only recorded as debt |
+| Every file is owned, and some may not move quietly | [docs/intellectual-property.md](docs/intellectual-property.md) · `python ip/ip.py --check` (9 self-checks) · [intellectual_property_register.md](intellectual_property_register.md) | no third-party file today, so the class that would catch one is untested against a real copy; the register records authorship, not entitlement |
+| No part may grow without saying what it costs | [docs/complexity.md](docs/complexity.md) · `python complexity/complexity.py --check` (9 self-checks) · [complexity_review.md](complexity_review.md) · [technical_debt_registry.md](technical_debt_registry.md) | 37 of 63 parts answer no requirement and are listed as owed; the register is built from the requirement file, so a part the requirement does not name cannot be described, only recorded as debt |
 
 ## Does not work yet
 

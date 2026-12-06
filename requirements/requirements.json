@@ -738,7 +738,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "18784bf559d74f0ebb0a5c9b2a3c8c2529ae5901fd22e3e24889e5f8d35c4f85",
+      "sha256": "594540ec3fd63d370b780d729a1a6d114503544575d7a1aac1e77a86220fddec",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-06",
@@ -840,6 +840,10 @@
         {
           "on": "2026-12-06",
           "why": "the complexity station now prints the broken line when the register check fails, so a red station says why"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "a fortieth station was registered for the asset register, and the run now walks it"
         }
       ]
     },
@@ -1184,6 +1188,25 @@
         {
           "on": "2026-12-06",
           "why": "build output directories are excluded from the register, because a published tree has none"
+        }
+      ]
+    },
+    {
+      "id": "R38",
+      "outcome": "O3",
+      "task": "the repository could not say, for any single file, who wrote it, what licence it carries or who is owed credit",
+      "requirement": "every tracked file falls in a class that carries a licence and an author from git history, third-party code cannot enter without a source and a licence, generated files name the command that wrote them, the declared dependencies cover the manifest and each has an exit, and the assets that carry the project's identity are frozen by sha256 so moving one is a signature",
+      "deliverable": "ip/ip.py",
+      "command": "python ip/ip.py --check",
+      "review_scope": "449 tracked files classified by rule with no default; 4 classes; 1 external dependency plus 1 optional; 2 contributor identities for one person; 7 frozen core assets; the trademark page required to forbid the same words the capability registry forbids; 9 self-checks",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator",
+      "reviewed_on": "2026-12-06",
+      "sha256": "3584ad2232a892e57da73a73a031d5624d929933bbb4d8d38c480b9562bc013e",
+      "history": [
+        {
+          "on": "2026-12-06",
+          "why": "an asset register is the difference between a project that can be adopted and one whose ownership has to be asked about by email"
         }
       ]
     }
