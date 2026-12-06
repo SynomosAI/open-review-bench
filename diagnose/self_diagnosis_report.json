@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T14:28:40+0800",
+ "generated_at": "2026-12-06T15:15:31+0800",
  "checks": [
   {
    "check": "core modules run",
@@ -23,7 +23,7 @@
    "check": "report follows the run",
    "question": "is there one case per station, and does the summary follow from them?",
    "result": "PASS",
-   "detail": "one case per station, summary recomputed, 2 NOT_RUN kept as NOT_RUN",
+   "detail": "one case per station, summary recomputed, 1 NOT_RUN kept as NOT_RUN",
    "evidence": {
     "cases": 36
    }

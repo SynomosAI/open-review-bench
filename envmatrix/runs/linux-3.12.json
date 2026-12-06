@@ -1,0 +1,204 @@
+{
+ "schema": "orb-env-run/1.0",
+ "label": "linux-3.12",
+ "at": "2026-12-06T06:38:06Z",
+ "commit": "4cf6d65cb13792f9f1ef5b8048dc02446df9bf9d",
+ "operator": "maintainer",
+ "collected_by": "the maintainer, on this machine",
+ "env": {
+  "os": "Linux",
+  "os_release": "6.6.95.bck.4-rc6-amd64",
+  "machine": "x86_64",
+  "python": "3.12.11",
+  "python_implementation": "CPython",
+  "remote_pins": false,
+  "ci_mode": false
+ },
+ "counts": {
+  "PASS": 34,
+  "FAIL": 0,
+  "SKIP": 2
+ },
+ "stations": [
+  {
+   "station": "environment",
+   "verdict": "PASS",
+   "detail": "python 3.12.11, cryptography 45.0.7"
+  },
+  {
+   "station": "probe self-test",
+   "verdict": "PASS",
+   "detail": "19 checks"
+  },
+  {
+   "station": "probe four shapes",
+   "verdict": "PASS",
+   "detail": "4/4 shapes render with their own header"
+  },
+  {
+   "station": "seats self-test",
+   "verdict": "PASS",
+   "detail": "7 checks, 7 items"
+  },
+  {
+   "station": "seats table build",
+   "verdict": "PASS",
+   "detail": "table built, 9 voice files (rc=0)"
+  },
+  {
+   "station": "gap cards",
+   "verdict": "PASS",
+   "detail": "23 cards, 3/11/9"
+  },
+  {
+   "station": "dossier rebuild + tamper refusal",
+   "verdict": "PASS",
+   "detail": "core+ops rebuilt twice, byte-identical; tampered record refused"
+  },
+  {
+   "station": "signing self-test",
+   "verdict": "PASS",
+   "detail": "4 checks incl. refusal path"
+  },
+  {
+   "station": "records chain",
+   "verdict": "PASS",
+   "detail": "6 records, genesis + 5 chained"
+  },
+  {
+   "station": "uc30 fixtures",
+   "verdict": "PASS",
+   "detail": "82 fixtures (82 expected rows, 82 report rows), digest_stable 279d5235216ab668"
+  },
+  {
+   "station": "expectation basis",
+   "verdict": "PASS",
+   "detail": "82 of 82 rows bound, selftest 5/5"
+  },
+  {
+   "station": "reason reach",
+   "verdict": "PASS",
+   "detail": "35 of 37 reason codes; 2 keyed, selftest 7/7"
+  },
+  {
+   "station": "what would make it a pass",
+   "verdict": "PASS",
+   "detail": "37 remedies for 37 codes; 0 problems; selftest 5/5"
+  },
+  {
+   "station": "garbage is refused, not thrown",
+   "verdict": "PASS",
+   "detail": "353 inputs (23 junk carriers, 330 field substitutions), 0 escapes, 0 verdicts outside the four; selftest 5/5"
+  },
+  {
+   "station": "packet provenance",
+   "verdict": "PASS",
+   "detail": "8 checks"
+  },
+  {
+   "station": "lifecycle increment",
+   "verdict": "PASS",
+   "detail": "8 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+  },
+  {
+   "station": "lifecycle field mutation",
+   "verdict": "PASS",
+   "detail": "mutation v1 records_sha256=890cccd06f350dd8 blanks=738 moved=506 silent=2 silent_keys=status,supplier / reverse v1 recor"
+  },
+  {
+   "station": "plan import",
+   "verdict": "PASS",
+   "detail": "import self-test 7 checks"
+  },
+  {
+   "station": "card twins",
+   "verdict": "PASS",
+   "detail": "23/23 cards survived their lookalike"
+  },
+  {
+   "station": "interop table",
+   "verdict": "PASS",
+   "detail": "12 rows: 3 covered, 6 analogous, 3 absent -> interop-report.md"
+  },
+  {
+   "station": "outside worksheet",
+   "verdict": "PASS",
+   "detail": "worksheet 12 rows, 7 selftests, example dry-run ok, unfilled form refused"
+  },
+  {
+   "station": "filing channel",
+   "verdict": "PASS",
+   "detail": "filing channel: 7 selftests, 0 problems, still empty by others"
+  },
+  {
+   "station": "outreach drafts",
+   "verdict": "PASS",
+   "detail": "4 draft(s), clean"
+  },
+  {
+   "station": "roles and permissions",
+   "verdict": "PASS",
+   "detail": "9 contributions, 5 roles -> roles-report.md"
+  },
+  {
+   "station": "format lock and schemas",
+   "verdict": "PASS",
+   "detail": "locks 0 problems; formats ok"
+  },
+  {
+   "station": "tamper and delete drills",
+   "verdict": "PASS",
+   "detail": "10 attack cases behaved as claimed"
+  },
+  {
+   "station": "delegation chains",
+   "verdict": "PASS",
+   "detail": "7 chains, seven invariants, plus 3 chains written in AIP field names, all declared findings match; the two-page pdf is exactly what the script builds"
+  },
+  {
+   "station": "page links",
+   "verdict": "PASS",
+   "detail": "\"broken\": 0,"
+  },
+  {
+   "station": "every python file parses",
+   "verdict": "PASS",
+   "detail": "parses: tree clean, 17 self-checks (base64 in .py/.json/.md, truncation, non-UTF-8, jsonl per line, undeclared prose, tombstones)"
+  },
+  {
+   "station": "the bench finds its own contradictions",
+   "verdict": "PASS",
+   "detail": "10 checks, 1 gaps; 10 check(s), 1 gap(s); 0 problem; self-test 7/7"
+  },
+  {
+   "station": "evidence survives an edit",
+   "verdict": "PASS",
+   "detail": "2 evidence event(s); 0 problem; self-test 11/11 (edited blob, restored blob, retraction, citation after retraction, missing blob, orphan blob)"
+  },
+  {
+   "station": "report keeps the results apart",
+   "verdict": "PASS",
+   "detail": "1 report(s) in reports/; 0 problems; self-test 6/6 (GAP under PASS, PASS without hashes, E4 under maintainer, empty limitations, NOT_RUN under GRANTED)"
+  },
+  {
+   "station": "a report can be corrected without erasing it",
+   "verdict": "PASS",
+   "detail": "8 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+  },
+  {
+   "station": "audit describes the run",
+   "verdict": "PASS",
+   "detail": "6 audit files, commit efbaad8, 36 stations; 0 problems, 32/35 stations agree"
+  },
+  {
+   "station": "two machines agree, or someone says why",
+   "verdict": "SKIP",
+   "detail": "one run on file; the second machine has not recorded yet; self-test 8/8"
+  },
+  {
+   "station": "pinned theory texts",
+   "verdict": "SKIP",
+   "detail": "SKIP: _remote/ is not in this checkout (it is gitignored). Run `python pins_fetch.py --fetch` first: remote-pins.json records a public URL and a sha256 for each text, so this station is runnable anywhere with network."
+  }
+ ]
+}

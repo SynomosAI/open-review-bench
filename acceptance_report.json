@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T14:36:51+0800",
+ "at": "2026-12-06T15:20:55+0800",
  "stations": [
   {
    "station": "environment",
@@ -191,9 +191,9 @@
   {
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "8 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "10 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 8,
+    "events": 10,
     "problems": 0
    }
   },
@@ -316,16 +316,16 @@
   {
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "8 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "10 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 8,
+    "events": 10,
     "problems": 0
    }
   },
   {
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit efbaad8, 36 stations; 0 problems, 32/35 stations agree",
+   "detail": "6 audit files, commit 4cf6d65, 36 stations; 0 problems, 32/35 stations agree",
    "extra": {
     "files": 6,
     "stations": 36
@@ -333,8 +333,8 @@
   },
   {
    "station": "two machines agree, or someone says why",
-   "ok": null,
-   "detail": "one run on file; the second machine has not recorded yet; self-test 8/8",
+   "ok": true,
+   "detail": "2 run(s), 0 problem(s); self-test 8/8, 2 runs, 36 stations, 36 agree, 0 differ",
    "extra": {}
   },
   {
@@ -344,8 +344,8 @@
    "extra": {}
   }
  ],
- "passed": 34,
- "skipped": 2,
+ "passed": 35,
+ "skipped": 1,
  "failed": 0,
  "total": 36
 }

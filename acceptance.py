@@ -1137,6 +1137,11 @@ def s_envmatrix():
     last = ((a["out"] or "").strip().splitlines() or [""])[-1][:90]
     ok = a["rc"] == 0 and b["rc"] == 0 and bool(sm) and sm.group(1) == sm.group(2) and c["rc"] == 0
     note = "%s; self-test %s/%s" % (last, sm.group(1) if sm else "?", sm.group(2) if sm else "?")
+    if c["rc"] != 0:
+        # A station that reports FAIL without saying which of its four checks failed is a station you have
+        # to debug by hand. Say it here instead.
+        tails = (c["out"] or "").strip().splitlines()[-2:]
+        note += "; independent runner rc=%d %s" % (c["rc"], " | ".join(tails)[:200] or "(no output)")
     try:
         m = json.load(open(os.path.join("envmatrix", "cross_environment_matrix.json"), encoding="utf-8"))
         s2 = m["summary"]

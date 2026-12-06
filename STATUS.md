@@ -2,7 +2,7 @@
 
 What works today, where the evidence is, and what it still cannot do. No adjective in this table is an achievement claim; each row points at something a reader can run or open.
 
-Last measured: 2026-12-06. Acceptance 34 of 36 stations locally, 0 failed, 2 skipped (34 of 35 in CI, where
+Last measured: 2026-12-06. Acceptance 35 of 36 stations locally, 0 failed, 1 skipped (34 of 35 in CI, where
 the pinned-texts station has no inputs); probe selftest 19 checks; gap cards 3 covered / 11 analogous / 9 out
 of scope over 23 cards; 82 of 82 fixture rows tied to a checker line; 34 requirements over 96 scripts, 33
 governed and the rest declared out of scope with a reason; 35 of 37 reason codes reached by at least one

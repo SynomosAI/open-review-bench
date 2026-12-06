@@ -738,7 +738,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "ef0fab495442d64ca080972ad42278d2581c93a06035ba644a10c76e3b2c88a3",
+      "sha256": "1eda04c17cf7f6ba381af64da8f35e5d65b1988f4be3095554b3ce68c0865a37",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-06",
@@ -820,6 +820,10 @@
         {
           "on": "2026-12-06",
           "why": "the battery gained a station that compares two runs from two machines, and that station says so plainly when only one machine has recorded, instead of passing on a count of one"
+        },
+        {
+          "on": "2026-12-06",
+          "why": "the cross-environment station now prints which of its four checks failed instead of returning a bare FAIL"
         }
       ]
     },

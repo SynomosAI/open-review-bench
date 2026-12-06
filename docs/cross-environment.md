@@ -8,14 +8,35 @@ that will not publish a comparison they disagree about without a reason.
 
 | run | machine | interpreter | commit | stations | result |
 |---|---|---|---|---|
-| `envmatrix/runs/windows-3.13.json` | Windows 11, AMD64 | CPython 3.13.18 | `5e0fc90` | 36 | 34 passed, 2 skipped, 0 failed |
-| `envmatrix/runs/linux-3.12.json` | Ubuntu 22.04, x86_64 | CPython 3.12.11 | pending | -- | not recorded yet against this commit |
+| `envmatrix/runs/windows-3.13.json` | Windows 11, AMD64 | CPython 3.13.18 | `258bef3` | 36 | 34 passed, 2 skipped, 0 failed |
+| `envmatrix/runs/linux-3.12.json` | Ubuntu 22.04.5, x86_64 | CPython 3.12.11 | `4cf6d65` | 36 | 34 passed, 2 skipped, 0 failed |
 
-Different operating system, different Python minor version, same code. The Linux run is not on file yet: the
-first attempt was made against a tree that predated the new requirement rows, and it produced one failing
-station that would have been published as an environment difference. It was discarded. The comparison in
-`envmatrix/cross_environment_matrix.json` is therefore **not published**, and the acceptance station that
-reads it reports SKIP rather than a pass on a sample of one.
+**36 of 36 stations came out the same on both machines.** Not one station is DIFFER, and not one is MODE,
+so there is nothing for an attribution file to explain: every station either passed on both machines or was
+skipped on both for the same reason.
+
+Different operating system, different Python minor version, same code, same result. The Linux run was
+made from a clean zip of the branch, unpacked with no git history, so the run file names the commit from
+`publish/inventory.json` rather than from `git rev-parse`: the tree is the published tree, and the record
+says which published tree that is.
+
+Both files were produced by `envmatrix/matrix.py --record` on the machine they describe, then compared by
+`--compare`, and the comparison was recomputed again on the other machine: the summary is 36 stations, 36
+agree, 0 mode, 0 differ, 0 with one run, and `--check` reports 0 problems on both sides. Agreement that
+survives being recomputed somewhere else is worth more than agreement printed once.
+
+**The order matters, and it is written down because it cost an afternoon.** A new run changes one line in
+the report; the report changing makes the lifecycle ledger call it an unrecorded edit; the ledger failing makes
+the independent runner fail one station; that failure moves the cross-environment station back to FAIL; and the
+report is now different again. Five files each correctly refusing to trust the other four. The way out is a
+fixed order -- record, compare, rewrite the report, republish with a reason, rewrite the audit, rewrite the
+diagnosis, then run acceptance twice and require the same answer both times. A file that is satisfied only when
+it is the last one written is not evidence; the second run is what makes it one.
+
+**What this does not show.** Both runs were made by the same operator, on machines he controls, within the
+same hour. That is a cross-environment record, not a third-party reproduction: the outside count is still
+zero, and `envmatrix/attribution.json` does not exist because there is nothing to attribute. A second run
+by someone else, on a machine neither of us provisioned, is the only thing that moves that number.
 
 The skipped station is the same on both: `pinned theory texts` needs `_remote/`, which neither checkout has.
 A station two machines both could not reach is not agreement about the system, and the matrix says so by

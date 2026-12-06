@@ -1,0 +1,18 @@
+{
+ "schema": "orb-reproducibility/1.0",
+ "generated_at": "2026-12-06T06:40:14Z",
+ "about": "Every station two machines did not decide the same way, with the reason someone gave for the difference. An unexplained difference is a gap, not a footnote.",
+ "only_differences": true,
+ "environments": [
+  "linux-3.12",
+  "windows-3.13"
+ ],
+ "stations": [],
+ "summary": {
+  "stations": 36,
+  "agree": 36,
+  "mode": 0,
+  "differ": 0,
+  "one_run": 0
+ }
+}

@@ -1,0 +1,344 @@
+{
+ "schema": "orb-cross-environment/1.0",
+ "generated_at": "2026-12-06T06:40:14Z",
+ "authority": "none -- every run is one observation by one operator; no environment is the right answer",
+ "environments": [
+  {
+   "label": "linux-3.12",
+   "at": "2026-12-06T06:38:06Z",
+   "commit": "4cf6d65cb13792f9f1ef5b8048dc02446df9bf9d",
+   "operator": "maintainer",
+   "env": {
+    "os": "Linux",
+    "os_release": "6.6.95.bck.4-rc6-amd64",
+    "machine": "x86_64",
+    "python": "3.12.11",
+    "python_implementation": "CPython",
+    "remote_pins": false,
+    "ci_mode": false
+   },
+   "counts": {
+    "PASS": 34,
+    "FAIL": 0,
+    "SKIP": 2
+   }
+  },
+  {
+   "label": "windows-3.13",
+   "at": "2026-12-06T06:39:44Z",
+   "commit": "258bef3",
+   "operator": "maintainer",
+   "env": {
+    "os": "Windows",
+    "os_release": "10",
+    "machine": "AMD64",
+    "python": "3.13.18",
+    "python_implementation": "CPython",
+    "remote_pins": false,
+    "ci_mode": false
+   },
+   "counts": {
+    "PASS": 34,
+    "FAIL": 0,
+    "SKIP": 2
+   }
+  }
+ ],
+ "stations": [
+  {
+   "station": "environment",
+   "verdicts": {
+    "linux-3.12": "PASS",
+    "windows-3.13": "PASS"
+   },
+   "agreement": "AGREE"
+  },
+  {
+   "station": "probe self-test",
+   "verdicts": {
+    "linux-3.12": "PASS",
+    "windows-3.13": "PASS"
+   },
+   "agreement": "AGREE"
+  },
+  {
+   "station": "probe four shapes",
+   "verdicts": {
+    "linux-3.12": "PASS",
+    "windows-3.13": "PASS"
+   },
+   "agreement": "AGREE"
+  },
+  {
+   "station": "seats self-test",
+   "verdicts": {
+    "linux-3.12": "PASS",
+    "windows-3.13": "PASS"
+   },
+   "agreement": "AGREE"
+  },
+  {
+   "station": "seats table build",
+   "verdicts": {
+    "linux-3.12": "PASS",
+    "windows-3.13": "PASS"
+   },
+   "agreement": "AGREE"
+  },
+  {
+   "station": "gap cards",
+   "verdicts": {
+    "linux-3.12": "PASS",
+    "windows-3.13": "PASS"
+   },
+   "agreement": "AGREE"
+  },
+  {
+   "station": "dossier rebuild + tamper refusal",
+   "verdicts": {
+    "linux-3.12": "PASS",
+    "windows-3.13": "PASS"
+   },
+   "agreement": "AGREE"
+  },
+  {
+   "station": "signing self-test",
+   "verdicts": {
+    "linux-3.12": "PASS",
+    "windows-3.13": "PASS"
+   },
+   "agreement": "AGREE"
+  },
+  {
+   "station": "records chain",
+   "verdicts": {
+    "linux-3.12": "PASS",
+    "windows-3.13": "PASS"
+   },
+   "agreement": "AGREE"
+  },
+  {
+   "station": "uc30 fixtures",
+   "verdicts": {
+    "linux-3.12": "PASS",
+    "windows-3.13": "PASS"
+   },
+   "agreement": "AGREE"
+  },
+  {
+   "station": "expectation basis",
+   "verdicts": {
+    "linux-3.12": "PASS",
+    "windows-3.13": "PASS"
+   },
+   "agreement": "AGREE"
+  },
+  {
+   "station": "reason reach",
+   "verdicts": {
+    "linux-3.12": "PASS",
+    "windows-3.13": "PASS"
+   },
+   "agreement": "AGREE"
+  },
+  {
+   "station": "what would make it a pass",
+   "verdicts": {
+    "linux-3.12": "PASS",
+    "windows-3.13": "PASS"
+   },
+   "agreement": "AGREE"
+  },
+  {
+   "station": "garbage is refused, not thrown",
+   "verdicts": {
+    "linux-3.12": "PASS",
+    "windows-3.13": "PASS"
+   },
+   "agreement": "AGREE"
+  },
+  {
+   "station": "packet provenance",
+   "verdicts": {
+    "linux-3.12": "PASS",
+    "windows-3.13": "PASS"
+   },
+   "agreement": "AGREE"
+  },
+  {
+   "station": "lifecycle increment",
+   "verdicts": {
+    "linux-3.12": "PASS",
+    "windows-3.13": "PASS"
+   },
+   "agreement": "AGREE"
+  },
+  {
+   "station": "lifecycle field mutation",
+   "verdicts": {
+    "linux-3.12": "PASS",
+    "windows-3.13": "PASS"
+   },
+   "agreement": "AGREE"
+  },
+  {
+   "station": "plan import",
+   "verdicts": {
+    "linux-3.12": "PASS",
+    "windows-3.13": "PASS"
+   },
+   "agreement": "AGREE"
+  },
+  {
+   "station": "card twins",
+   "verdicts": {
+    "linux-3.12": "PASS",
+    "windows-3.13": "PASS"
+   },
+   "agreement": "AGREE"
+  },
+  {
+   "station": "interop table",
+   "verdicts": {
+    "linux-3.12": "PASS",
+    "windows-3.13": "PASS"
+   },
+   "agreement": "AGREE"
+  },
+  {
+   "station": "outside worksheet",
+   "verdicts": {
+    "linux-3.12": "PASS",
+    "windows-3.13": "PASS"
+   },
+   "agreement": "AGREE"
+  },
+  {
+   "station": "filing channel",
+   "verdicts": {
+    "linux-3.12": "PASS",
+    "windows-3.13": "PASS"
+   },
+   "agreement": "AGREE"
+  },
+  {
+   "station": "outreach drafts",
+   "verdicts": {
+    "linux-3.12": "PASS",
+    "windows-3.13": "PASS"
+   },
+   "agreement": "AGREE"
+  },
+  {
+   "station": "roles and permissions",
+   "verdicts": {
+    "linux-3.12": "PASS",
+    "windows-3.13": "PASS"
+   },
+   "agreement": "AGREE"
+  },
+  {
+   "station": "format lock and schemas",
+   "verdicts": {
+    "linux-3.12": "PASS",
+    "windows-3.13": "PASS"
+   },
+   "agreement": "AGREE"
+  },
+  {
+   "station": "tamper and delete drills",
+   "verdicts": {
+    "linux-3.12": "PASS",
+    "windows-3.13": "PASS"
+   },
+   "agreement": "AGREE"
+  },
+  {
+   "station": "delegation chains",
+   "verdicts": {
+    "linux-3.12": "PASS",
+    "windows-3.13": "PASS"
+   },
+   "agreement": "AGREE"
+  },
+  {
+   "station": "page links",
+   "verdicts": {
+    "linux-3.12": "PASS",
+    "windows-3.13": "PASS"
+   },
+   "agreement": "AGREE"
+  },
+  {
+   "station": "every python file parses",
+   "verdicts": {
+    "linux-3.12": "PASS",
+    "windows-3.13": "PASS"
+   },
+   "agreement": "AGREE"
+  },
+  {
+   "station": "the bench finds its own contradictions",
+   "verdicts": {
+    "linux-3.12": "PASS",
+    "windows-3.13": "PASS"
+   },
+   "agreement": "AGREE"
+  },
+  {
+   "station": "evidence survives an edit",
+   "verdicts": {
+    "linux-3.12": "PASS",
+    "windows-3.13": "PASS"
+   },
+   "agreement": "AGREE"
+  },
+  {
+   "station": "report keeps the results apart",
+   "verdicts": {
+    "linux-3.12": "PASS",
+    "windows-3.13": "PASS"
+   },
+   "agreement": "AGREE"
+  },
+  {
+   "station": "a report can be corrected without erasing it",
+   "verdicts": {
+    "linux-3.12": "PASS",
+    "windows-3.13": "PASS"
+   },
+   "agreement": "AGREE"
+  },
+  {
+   "station": "audit describes the run",
+   "verdicts": {
+    "linux-3.12": "PASS",
+    "windows-3.13": "PASS"
+   },
+   "agreement": "AGREE"
+  },
+  {
+   "station": "two machines agree, or someone says why",
+   "verdicts": {
+    "linux-3.12": "SKIP",
+    "windows-3.13": "SKIP"
+   },
+   "agreement": "AGREE"
+  },
+  {
+   "station": "pinned theory texts",
+   "verdicts": {
+    "linux-3.12": "SKIP",
+    "windows-3.13": "SKIP"
+   },
+   "agreement": "AGREE"
+  }
+ ],
+ "summary": {
+  "stations": 36,
+  "agree": 36,
+  "mode": 0,
+  "differ": 0,
+  "one_run": 0
+ }
+}
