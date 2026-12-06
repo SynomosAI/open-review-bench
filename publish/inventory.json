@@ -1,5 +1,5 @@
 {
- "commit": "7d889e3dd97713029dc263b9ea92206f5352e7cc",
+ "commit": "059aae233922483efee66f90ef8c45ec25363288",
  "entries": {
   ".gitattributes": "dbd1727fb3aab475b859aa53339bc1eaa8dce0b4",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -105,8 +105,8 @@
   "docs/signing.md": "7f736273a71140891f1e24a3c8a5d7e6e0f2d828",
   "docs/stranger-dry-run.md": "9fb3ba9179f44879154b9da6b0cfe163d0e47c13",
   "docs/stranger-dry-run.zh-CN.md": "53ce5a3ed9bcfcfc6fd3fc64f460ea28cfe7ea94",
-  "docs/stranger-end-to-end.md": "3ee1c71b75ba0d47373f441f376370e685d457e1",
-  "docs/stranger-end-to-end.zh-CN.md": "58031fb1e40b7b673694cd3ffe20fb4f77db65c5",
+  "docs/stranger-end-to-end.md": "b3302cbd44d9b8b3bda9fe3f2884795d43c23799",
+  "docs/stranger-end-to-end.zh-CN.md": "13ae091f39d1e88316a53393ec55fcc2f87cc7fb",
   "docs/theory-advantage.md": "f81da2fbba90a28daae8188f449453fb65896992",
   "docs/theory-advantage.zh-CN.md": "bc6f58dce55e8e05c982c422a9de077dc9fa18d7",
   "docs/uc30.md": "54b07d4cc11611f538fcf8ce952d395797bfd6c5",
@@ -199,7 +199,7 @@
   "panorama/ignored.json": "bd0ebb7969ee3ddb12ce774f8a2dd40b8d51f934",
   "pins_fetch.py": "a8e8720d97622823d6eeb5f6d6cfd34f096d4571",
   "probe.py": "cd6de78ac98ef5a0beae634947906bd772392604",
-  "publish/inventory.json": "52fbe30de3206a3410d57ef1477f3aa61a5e03b6",
+  "publish/inventory.json": "8f1d8e12387cde7251e990d82ecf3fdad089ed58",
   "publish/tarball_check.py": "d762d31100a0e82584d831c9b19b2bba718f387b",
   "publish_parity.py": "46052b1e2d0c6ce8b1d84a1896d706f9bdc76b36",
   "receive/identity.py": "aed5fbdc4e7599e1cdcd236505ecaae599edc2de",
