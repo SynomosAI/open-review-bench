@@ -1,20 +1,20 @@
 {
  "schema": "orb.acceptance/2",
- "at": "2026-12-07T12:37:52+0800",
+ "at": "2026-12-07T12:46:29+0800",
  "binding": {
-  "tested_commit_sha": "3722cf405bb6fe4806eb3af5c1ef812ccf8fc998",
+  "tested_commit_sha": "08810a7f86422c0b7d3eb3f7287b4cf1c7e57146",
   "tree_dirty": true,
-  "run_id": "local-2026-12-07T12:36:29+0800",
+  "run_id": "local-2026-12-07T12:44:29+0800",
   "workflow": null,
   "ref": null,
   "python": "3.13.18",
   "platform": "win32",
-  "started_at": "2026-12-07T12:36:29+0800",
-  "finished_at": "2026-12-07T12:37:52+0800"
+  "started_at": "2026-12-07T12:44:29+0800",
+  "finished_at": "2026-12-07T12:46:29+0800"
  },
  "status_counts": {
-  "PASS": 50,
-  "FAIL": 1,
+  "PASS": 49,
+  "FAIL": 2,
   "NOT_APPLICABLE": 0,
   "UNKNOWN": 0,
   "BLOCKED": 0
@@ -235,9 +235,9 @@
    "station": "lifecycle increment",
    "status": "PASS",
    "ok": true,
-   "detail": "164 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "165 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 164,
+    "events": 165,
     "problems": 0
    }
   },
@@ -344,13 +344,13 @@
   },
   {
    "station": "the bench finds its own contradictions",
-   "status": "PASS",
-   "ok": true,
-   "detail": "10 checks, 1 gaps; 10 check(s), 1 gap(s); 0 problem; self-test 7/7",
+   "status": "FAIL",
+   "ok": false,
+   "detail": "10 checks, 2 gaps; 10 check(s), 2 gap(s); 4 problem; self-test 7/7 -- BROKEN coverage is honest: report says PASS, now FAIL; BROKEN the gap registry no longer matches the checks; BROKEN self_diagnosis_report.md is stale",
    "extra": {
     "checks": 10,
-    "gaps": 1,
-    "problems": 0
+    "gaps": 2,
+    "problems": 4
    }
   },
   {
@@ -377,9 +377,9 @@
    "station": "a report can be corrected without erasing it",
    "status": "PASS",
    "ok": true,
-   "detail": "164 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "165 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 164,
+    "events": 165,
     "problems": 0
    }
   },
@@ -395,9 +395,9 @@
   },
   {
    "station": "two machines agree, or someone says why",
-   "status": "PASS",
-   "ok": true,
-   "detail": "2 run(s), 0 problem(s); self-test 8/8, 2 runs, 36 stations, 36 agree, 0 differ",
+   "status": "FAIL",
+   "ok": false,
+   "detail": "2 run(s), 0 problem(s); self-test 8/8; independent runner rc=1  ] | }, 2 runs, 36 stations, 36 agree, 0 differ",
    "extra": {}
   },
   {
@@ -540,12 +540,12 @@
   },
   {
    "station": "a claim of being better must run",
-   "status": "FAIL",
-   "ok": false,
-   "detail": " 'an asset may not move without a signature', which is not passing in the last run (False); sing_its_verdict_row_is_caught\": true,\n    \"findings_are_read_from_the_module\": true\n  }\n}; dropped=True; invented=True; notpassing=True",
+   "status": "PASS",
+   "ok": true,
+   "detail": "every one of the 11 peer rows names a check this bench runs, and three broken tables were refused on disk; 29 rows, 11 peer, 0 rows claiming to lack nothing",
    "extra": {
-    "check": 2,
-    "selftest": 1,
+    "check": 0,
+    "selftest": 0,
     "claims": 11,
     "refused_drop": true,
     "refused_invented": true,
@@ -569,7 +569,7 @@
    "station": "a report must name the commit it ran on",
    "status": "PASS",
    "ok": true,
-   "detail": "the report names 86e552ac98f2, tree dirty, run local-2026-12-07T12:31:51+0800; five status words and four broken copies refused",
+   "detail": "the report names 3722cf405bb6, tree dirty, run local-2026-12-07T12:36:29+0800; five status words and four broken copies refused",
    "extra": {
     "selftest": 0,
     "structure": 0,
@@ -579,9 +579,9 @@
    }
   }
  ],
- "passed": 50,
+ "passed": 49,
  "skipped": 0,
- "failed": 1,
+ "failed": 2,
  "not_applicable": 0,
  "total": 51
 }

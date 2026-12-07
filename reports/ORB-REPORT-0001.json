@@ -1,9 +1,9 @@
 {
  "report_id": "ORB-REPORT-0001",
  "project_id": "SynomosAI/open-review-bench",
- "commit_sha": "32ae0f04f227a2d2b7ff2fa0f639b23854ba19b3",
+ "commit_sha": "03d5727aac759bd26a7a0f9ec9e1c17d94af1481",
  "test_suite": "acceptance",
- "test_engine_version": "acceptance.py as committed at 32ae0f0",
+ "test_engine_version": "acceptance.py as committed at 03d5727",
  "rule_version": "uc30-record/1.1",
  "execution_environment": {
   "python": "3.13.18",
@@ -11,7 +11,7 @@
  },
  "evidence_level": "E2",
  "authorization_status": "NOT_GRANTED",
- "timestamp": "2026-12-07T12:37:52+0800",
+ "timestamp": "2026-12-07T12:46:29+0800",
  "limitations": [
   "a maintainer ran this; E3 needs an outside party to repeat it and E4 needs an outside review, and the count of outside records on this bench is 0",
   "a case result says the station held, not that the check is the right check"
@@ -132,7 +132,7 @@
    "test_case_id": "lifecycle increment",
    "result": "PASS",
    "test_input_hash": "sha256:70b5bc23c0ebf80acfd69e0e936ace4f6b9bc13de1e4a3b5d642e702b117a4e2",
-   "test_output_hash": "sha256:5c8b297f6d69ef6e156b4c5b4d2d67ec5c86792c22bc14e930dfc96d12372a48",
+   "test_output_hash": "sha256:07e98f54dd3fed8c3bb2e633008d16d3650717b7489bc3d39058fb2ce567a48e",
    "limitations": []
   },
   {
@@ -228,10 +228,12 @@
   },
   {
    "test_case_id": "the bench finds its own contradictions",
-   "result": "PASS",
+   "result": "FAIL",
    "test_input_hash": "sha256:d92f70a6ff23681129a44d2aa30d658e9701ca7d4277feafd2153276ca014515",
-   "test_output_hash": "sha256:fe8a0859f5ebc2b876fa24a00582a12961464297d8adaad54b4ed3d81ed10a89",
-   "limitations": []
+   "test_output_hash": "sha256:cd99d3544a54879014e967673dffe5eb3f1c87268b37497bc6e98472088cf46c",
+   "limitations": [
+    "see the detail text above"
+   ]
   },
   {
    "test_case_id": "evidence survives an edit",
@@ -251,7 +253,7 @@
    "test_case_id": "a report can be corrected without erasing it",
    "result": "PASS",
    "test_input_hash": "sha256:430601302e8bee874ed379a61a1fcec9ec54d0308326b81a33413fb099b107ea",
-   "test_output_hash": "sha256:5c8b297f6d69ef6e156b4c5b4d2d67ec5c86792c22bc14e930dfc96d12372a48",
+   "test_output_hash": "sha256:07e98f54dd3fed8c3bb2e633008d16d3650717b7489bc3d39058fb2ce567a48e",
    "limitations": []
   },
   {
@@ -263,10 +265,12 @@
   },
   {
    "test_case_id": "two machines agree, or someone says why",
-   "result": "PASS",
+   "result": "FAIL",
    "test_input_hash": "sha256:99b476246f0030a642e9b8c2452d1dd22b9da3effd324a5514f46efe2a3eb6d2",
-   "test_output_hash": "sha256:a4c0bc62ba29de57e51e9d527d4fdea4a664d8aa62ed71c02ce970495c58b765",
-   "limitations": []
+   "test_output_hash": "sha256:290497928571075d3e194fe50442babc70ad8d2cc9751c77c6cc9782b1d0e23f",
+   "limitations": [
+    "see the detail text above"
+   ]
   },
   {
    "test_case_id": "failing is not the same as not being able to test",
@@ -361,12 +365,10 @@
   },
   {
    "test_case_id": "a claim of being better must run",
-   "result": "FAIL",
+   "result": "PASS",
    "test_input_hash": "sha256:e00a4d9432becc56ba13c8eebc0c6507379529c40b4c6a892dadd39227eb4aa6",
-   "test_output_hash": "sha256:1f39bd1664e410cb2d03e25ccf9305e0aeaceaf2ee3438f5fd7c38c356dcde0f",
-   "limitations": [
-    "see the detail text above"
-   ]
+   "test_output_hash": "sha256:1d885b62b674d19cbb1875c087b1870a43f1b621ae60b3b8ffb4445d58de4518",
+   "limitations": []
   },
   {
    "test_case_id": "a module is where its record says",
@@ -379,7 +381,7 @@
    "test_case_id": "a report must name the commit it ran on",
    "result": "PASS",
    "test_input_hash": "sha256:c46d7e0fd0649f535e4d7f4730820d5e35c4891d6ac9efa0b04feb161ce99863",
-   "test_output_hash": "sha256:1e3ba3ca82f209a1280a0839a4b321e6ea2900212a330fddf8ccbb94801bb25b",
+   "test_output_hash": "sha256:c5801a144fce61c658bd94633c5259cf911344d777bc5081592dbc27253162aa",
    "limitations": []
   }
  ],

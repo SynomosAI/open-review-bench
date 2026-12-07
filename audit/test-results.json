@@ -1,9 +1,9 @@
 {
- "commit": "32ae0f04f227a2d2b7ff2fa0f639b23854ba19b3",
+ "commit": "03d5727aac759bd26a7a0f9ec9e1c17d94af1481",
  "commit_source": "publish/inventory.json",
  "total": 51,
- "passed": 50,
- "failed": 1,
+ "passed": 49,
+ "failed": 2,
  "skipped": 0,
  "generated_by": "audit.py --write",
  "note": "read from acceptance_report.json as written; this file does not re-run the battery",
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "164 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "165 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -185,8 +185,8 @@
   {
    "n": 30,
    "station": "the bench finds its own contradictions",
-   "ok": true,
-   "detail": "10 checks, 1 gaps; 10 check(s), 1 gap(s); 0 problem; self-test 7/7"
+   "ok": false,
+   "detail": "10 checks, 2 gaps; 10 check(s), 2 gap(s); 4 problem; self-test 7/7 -- BROKEN coverage is honest: report says PASS, now FAIL; BROKEN the gap registry no longer matches the checks; BROKEN self_diagnosis_report.md is stale"
   },
   {
    "n": 31,
@@ -204,7 +204,7 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "164 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "165 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
@@ -215,8 +215,8 @@
   {
    "n": 35,
    "station": "two machines agree, or someone says why",
-   "ok": true,
-   "detail": "2 run(s), 0 problem(s); self-test 8/8, 2 runs, 36 stations, 36 agree, 0 differ"
+   "ok": false,
+   "detail": "2 run(s), 0 problem(s); self-test 8/8; independent runner rc=1  ] | }, 2 runs, 36 stations, 36 agree, 0 differ"
   },
   {
    "n": 36,
@@ -299,8 +299,8 @@
   {
    "n": 49,
    "station": "a claim of being better must run",
-   "ok": false,
-   "detail": " 'an asset may not move without a signature', which is not passing in the last run (False); sing_its_verdict_row_is_caught\": true,\n    \"findings_are_read_from_the_module\": true\n  }\n}; dropped=True; invented=True; notpassing=True"
+   "ok": true,
+   "detail": "every one of the 11 peer rows names a check this bench runs, and three broken tables were refused on disk; 29 rows, 11 peer, 0 rows claiming to lack nothing"
   },
   {
    "n": 50,
@@ -312,7 +312,7 @@
    "n": 51,
    "station": "a report must name the commit it ran on",
    "ok": true,
-   "detail": "the report names 86e552ac98f2, tree dirty, run local-2026-12-07T12:31:51+0800; five status words and four broken copies refused"
+   "detail": "the report names 3722cf405bb6, tree dirty, run local-2026-12-07T12:36:29+0800; five status words and four broken copies refused"
   }
  ]
 }

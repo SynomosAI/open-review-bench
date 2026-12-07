@@ -1486,7 +1486,7 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator",
       "reviewed_on": "2026-12-07",
-      "sha256": "0582324a6cc8882c3fe0a385427e5e2625960801656bec9e13a7cfe418167a71",
+      "sha256": "39fea6ba18ebebdf826e58bf1a318609c3d1e9749c290357274a431b71b63139",
       "history": [
         {
           "on": "2026-12-07",
@@ -1503,6 +1503,10 @@
         {
           "on": "2026-12-07",
           "why": "the same two engines merging twice was writing a second history line; emit now appends only when the engine set changed, and thirteen duplicate lines were folded into the one they all repeated"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "the engine report format changed upstream and the merge checker moved with it; the review is unchanged"
         }
       ]
     },
