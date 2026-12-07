@@ -1463,7 +1463,7 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator",
       "reviewed_on": "2026-12-07",
-      "sha256": "2cd040aa4d3f83b56eb3849614538bf2f1e7f42af8308cac1ba03ecb7321f988",
+      "sha256": "8ac9fdb594c1add72daf5883e98c4bd498e267011a8418b0963037bac8009e1c",
       "history": [
         {
           "on": "2026-12-07",
@@ -1472,6 +1472,10 @@
         {
           "on": "2026-12-07",
           "why": "both engines say operator: self, so the outside count stays zero by construction, not by modesty"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "the engine report format changed upstream and the reader moved with it; the review is unchanged"
         }
       ]
     },
