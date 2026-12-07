@@ -469,7 +469,7 @@
       "task": "the inventory against GitHub",
       "outcome": "O5",
       "deliverable": "publish/tarball_check.py",
-      "sha256": "dd60be15b9d66f1528ab56f13f9b57a70e8912b5e33670ca78d097b3735091f5",
+      "sha256": "6c8de43fbbe50ae260b9a6fa929563c21b0bb7972462fb47147a0e9ffdec4c30",
       "command": "python publish/tarball_check.py --selftest",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-07",
@@ -503,6 +503,10 @@
         {
           "on": "2026-12-07",
           "why": "the chain now compares one row per version, so a re-pointing commit is one step rather than a lost era, and two self-tests say so; this is the last edit to the file in this round"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "the file is stored as LF, which is what every other script here is stored as; the earlier binding recorded a CRLF copy that only this checkout held"
         }
       ]
     },
