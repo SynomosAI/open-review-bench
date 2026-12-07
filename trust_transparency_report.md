@@ -208,8 +208,9 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 149 | 2026-12-07T10:17:52+0800 | republished | `sha256:a6a41d05fc1f` | a settle pass over pages another session moved; the station list and the pages that quote  |
 | 150 | 2026-12-07T10:22:38+0800 | republished | `sha256:fa2dc4b766b8` | a settle pass: the adoption and survival pages were added and every number that quotes the |
 | 151 | 2026-12-07T10:24:54+0800 | republished | `sha256:163456a2d46a` | a settle pass: the adoption and survival pages were added and every number that quotes the |
+| 152 | 2026-12-07T10:35:29+0800 | republished | `sha256:fb4bb3d21da7` | a settle pass: the adoption and survival pages were added and every number that quotes the |
 
-151 events, 151 of them publications. A publication without a reason is refused by
+152 events, 152 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections

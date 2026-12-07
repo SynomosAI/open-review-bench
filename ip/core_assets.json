@@ -3,7 +3,7 @@
  "frozen": {
   "LICENSE": "f8d6b50453ec0cf5cc662a50c1a2dd3b0192a31ee0b3601fa9ecc0e7aef2e73a",
   "acceptance.py": "717305d4c93eee811493909fbd3ba14375d2ca77c522dd8bba93e8e6915ba33e",
-  "requirements/requirements.json": "da8f2ab56bcebe581875a9774059cc64222d3aa77b8b0b01c8fa2fea419a391f",
+  "requirements/requirements.json": "c3dcb810d501137c856ef530ee11328f5b24815798487b86926e0dfe28cd535c",
   "trust/registry.json": "ece0f40e5cd8ddaa50cd746708fd1c0adaf980c947d7dc476d52bc5edc819443",
   "trust/keys/report-signing-2026.pub.pem": "b24e8cce3cf4923a2e3737141bbf1b8514063bebbcc40ce05d920393ae9b7d50",
   "uncertainty/state_machine.json": "de789a7ec4bcbb2612e5b9e773b820fdd81f1413b6e552fa65022a9bdd8c2bfe",

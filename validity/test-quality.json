@@ -2,7 +2,7 @@
  "format": "orb-test-quality/1.0",
  "suite": "acceptance",
  "report_id": "ORB-REPORT-0001",
- "report_commit": "a79b4eaaaf1585bd50d5653361a6d69ad41cab63",
+ "report_commit": "7f8ff1156fe7d8c3ccc1097163548b1072e561bb",
  "report_summary": "PASS",
  "claims": {
   "ran": {

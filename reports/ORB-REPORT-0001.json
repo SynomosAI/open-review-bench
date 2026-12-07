@@ -1,9 +1,9 @@
 {
  "report_id": "ORB-REPORT-0001",
  "project_id": "SynomosAI/open-review-bench",
- "commit_sha": "a79b4eaaaf1585bd50d5653361a6d69ad41cab63",
+ "commit_sha": "7f8ff1156fe7d8c3ccc1097163548b1072e561bb",
  "test_suite": "acceptance",
- "test_engine_version": "acceptance.py as committed at a79b4ea",
+ "test_engine_version": "acceptance.py as committed at 7f8ff11",
  "rule_version": "uc30-record/1.1",
  "execution_environment": {
   "python": "3.13.18",
@@ -11,7 +11,7 @@
  },
  "evidence_level": "E2",
  "authorization_status": "NOT_GRANTED",
- "timestamp": "2026-12-07T10:24:53+0800",
+ "timestamp": "2026-12-07T10:35:28+0800",
  "limitations": [
   "a maintainer ran this; E3 needs an outside party to repeat it and E4 needs an outside review, and the count of outside records on this bench is 0",
   "a case result says the station held, not that the check is the right check"
@@ -132,7 +132,7 @@
    "test_case_id": "lifecycle increment",
    "result": "PASS",
    "test_input_hash": "sha256:70b5bc23c0ebf80acfd69e0e936ace4f6b9bc13de1e4a3b5d642e702b117a4e2",
-   "test_output_hash": "sha256:49a5581ea0511baeded47e1bb88c5a4cc25c7570df8c44d83ed41c84ad9fca36",
+   "test_output_hash": "sha256:4b4fecfc7aec4afb3775317738dd8e0a66a522b54c96fb4a1538caaab4eb70e6",
    "limitations": []
   },
   {
@@ -251,7 +251,7 @@
    "test_case_id": "a report can be corrected without erasing it",
    "result": "PASS",
    "test_input_hash": "sha256:430601302e8bee874ed379a61a1fcec9ec54d0308326b81a33413fb099b107ea",
-   "test_output_hash": "sha256:49a5581ea0511baeded47e1bb88c5a4cc25c7570df8c44d83ed41c84ad9fca36",
+   "test_output_hash": "sha256:4b4fecfc7aec4afb3775317738dd8e0a66a522b54c96fb4a1538caaab4eb70e6",
    "limitations": []
   },
   {
