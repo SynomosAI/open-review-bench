@@ -1,11 +1,11 @@
 {
  "note": "One row per tracked file: what class it is in, what licence it carries, who first committed it, and for generated files the command that wrote it. Rendered by `python ip/ip.py --render`; --check refuses a stale copy.",
- "files": 544,
+ "files": 548,
  "by_kind": {
   "generated": 38,
   "licence": 1,
   "manifest": 1,
-  "original": 504
+  "original": 508
  },
  "rows": [
   {
@@ -1033,6 +1033,20 @@
   },
   {
    "path": "docs/master-specification.zh-CN.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "docs/module-lifecycle.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "docs/module-lifecycle.zh-CN.md",
    "kind": "original",
    "licence": "MIT",
    "author": "Xinghua Zhao",
@@ -2126,6 +2140,20 @@
   },
   {
    "path": "merge_records.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "modulelife/modulelife.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "modulelife/stages.json",
    "kind": "original",
    "licence": "MIT",
    "author": "Xinghua Zhao",
