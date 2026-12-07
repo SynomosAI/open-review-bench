@@ -495,6 +495,10 @@
         {
           "on": "2026-12-07",
           "why": "publish/tarball_check.py gained the self-reference rule, --fill-self and the version chain with ten new fixtures; R14 still claims that what GitHub serves is what the inventory records, and the claim is now checked harder"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "the chain now judges a previous pointer by its blob, not by the commit id a publishing host happens to use, and prints the differing id as a note; two self-tests were replaced to say so, because an id that only the pusher holds cannot be the one a reader checks"
         }
       ]
     },

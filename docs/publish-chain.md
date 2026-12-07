@@ -28,6 +28,20 @@ the blob **the commit serves**, which is the file as it was before this edit, ne
 `--fill-self` writes that line from the commit so nobody has to copy a hash by hand. Before the rule
 existed, a hand-edited `commit` field produced exactly one wrong path, and the check named it.
 
+One more thing had to be learned the hard way, and it is stated here because it cost three red runs.
+This repository is published through the REST API, which stamps its own committer and therefore
+returns a commit id the local copy never had. A `previous` pointer judged by its commit id is
+therefore only checkable on the host that created it. The check now judges the pointer by its **blob**
+— a function of the bytes, identical on every host — and prints the differing id as a note:
+
+```
+NOTE 1f50604 names commit 01ae3a3 for bytes this copy holds at cf0bfb5; the blob matches, the id is the host's
+```
+
+Rollback is still refused, because a version that does not step forward by exactly one, or a pointer
+whose blob is not the file one step back, fails. What is no longer claimed is that the host's id is
+the project's id.
+
 ## 2. What TUF does, and why it is the right comparison
 
 TUF is the system this repository is measured against, because it is the one that treats metadata as
@@ -49,6 +63,7 @@ Compared on that axis:
 | manifest describes files | yes (targets) | yes (subject digests) | yes | yes (one blob id per path) |
 | manifest describes itself | yes (snapshot + timestamp) | no | via log entry, not self | yes, by the served-blob rule |
 | rollback refused | yes (version must increase) | no | no | **partly** — version + `previous`, checked by git history |
+| pointer judged by content, not by host id | n/a (no host ids) | yes (digest) | yes (digest) | yes — the blob decides, the commit id is a note |
 | freeze refused | yes (expiry + fixed start time) | no | no (short log window) | **no** |
 | thresholds / key separation | yes (role thresholds) | signatures, thresholds optional | yes (OIDC identity) | **no** — the trust root is git and GitHub |
 

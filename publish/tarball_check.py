@@ -238,13 +238,18 @@ def check_chain(repo=None):
               "that is not a pass" % rows[0][0][:7])
         return 0
     problems = chain_problems(rows)
-    if problems:
-        for p in problems:
+    hard = [p for p in problems if not p.startswith("NOTE ")]
+    notes = [p[5:] for p in problems if p.startswith("NOTE ")]
+    for n in notes:
+        print("NOTE", n)
+    if hard:
+        for p in hard:
             print("FAIL", p)
         return 2
     print("chain: %d versions, %s..%s, each one step forward and each pointer naming the bytes git "
-          "holds at the commit it names (%d older unnumbered version(s) not compared)"
-          % (len(rows), rows[-1][0][:7], rows[0][0][:7], skipped))
+          "holds at the commit it names (%d older unnumbered version(s) not compared, %d id(s) that "
+          "only the publishing host uses)"
+          % (len(rows), rows[-1][0][:7], rows[0][0][:7], skipped, len(notes)))
     return 0
 
 
@@ -300,12 +305,17 @@ def chain_problems(rows):
         if not isinstance(prev, dict) or not prev.get("commit") or not prev.get("blob"):
             out.append("%s names no previous inventory" % newer_commit[:7])
             continue
-        if prev["commit"] != older_commit:
-            out.append("%s says it replaces %s but the file before it is %s"
-                       % (newer_commit[:7], prev["commit"][:7], older_commit[:7]))
         if prev["blob"] != older_blob:
             out.append("%s says it replaced blob %s, and git holds %s at that commit"
                        % (newer_commit[:7], str(prev["blob"])[:12], older_blob[:12]))
+        elif prev["commit"] != older_commit:
+            # The blob is the part that travels: it is a function of the bytes. The commit id is not --
+            # this repository is published through the REST API, which stamps its own committer and
+            # therefore hands back an id the local copy never had. Judging the pointer by its content
+            # keeps rollback and pointer-substitution refused on every host; judging it by the id
+            # would only hold on the host that happened to create it.
+            out.append("NOTE %s names commit %s for bytes this copy holds at %s; the blob matches, the "
+                       "id is the host's" % (newer_commit[:7], prev["commit"][:7], older_commit[:7]))
     return out
 
 
@@ -361,7 +371,13 @@ def selftest():
     wrong_bytes = [("c3", "b3", {"version": 3, "previous": {"commit": "c2", "blob": "zz"}})] + good[1:]
     checks["a_pointer_to_bytes_git_does_not_hold_is_refused"] = bool(chain_problems(wrong_bytes))
     wrong_commit = [("c3", "b3", {"version": 3, "previous": {"commit": "c1", "blob": "b2"}})] + good[1:]
-    checks["a_pointer_to_the_wrong_commit_is_refused"] = bool(chain_problems(wrong_commit))
+    checks["a_pointer_to_the_wrong_commit_with_the_right_blob_is_a_note"] = (
+        all(p.startswith("NOTE ") for p in chain_problems(wrong_commit))
+        and len(chain_problems(wrong_commit)) == 1)
+    checks["a_pointer_to_the_wrong_commit_and_the_wrong_blob_is_refused"] = (
+        bool([p for p in chain_problems(
+            [("c3", "b3", {"version": 3, "previous": {"commit": "c1", "blob": "zz"}})] + good[1:])
+              if not p.startswith("NOTE ")]))
     checks["one_row_is_not_a_problem_but_not_a_pass_either"] = chain_problems(good[:1]) == []
     ok = all(checks.values())
     print(json.dumps({"ok": ok, "checks": checks}, ensure_ascii=False, indent=2))

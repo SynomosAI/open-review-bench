@@ -1,5 +1,14 @@
 {
- "commit": "1fc8f7aa8f3154288be7409163ff25c6c65ea5a7",
+ "note": "one fingerprint per published file: the git blob id in the tree of the commit below, which is what GitHub reports in its tree API. Read from the commit, not from a checkout, so a Windows working copy and a Linux one agree. A path that differs only by CRLF is counted and printed as a line-ending census, never as drift",
+ "repo": "SynomosAI/open-review-bench",
+ "ref": "main",
+ "commit": "41f77c75a77f4546543a0ca580f00db08d9b1f72",
+ "version": 3,
+ "previous": {
+  "commit": "01ae3a34968749be7dad30ca83288abb655608ca",
+  "blob": "b7a2aa29fca70e3ce35d07b4e4698868a4de916b"
+ },
+ "files": 551,
  "entries": {
   ".gitattributes": "dbd1727fb3aab475b859aa53339bc1eaa8dce0b4",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -156,7 +165,7 @@
   "docs/orgs.md": "8ec47d1fbb85cfc97e176f6429410e1cf56fec45",
   "docs/outsider-run.md": "b29cce0107f91a4cc173efcd5d9e461ce923ff09",
   "docs/outsider-run.zh-CN.md": "34ada94f4429ddc588db6227397c59b9faa1c266",
-  "docs/outward.md": "075dfed61db641ab63e33be73c8d2370414587ab",
+  "docs/outward.md": "b6f7c05d9bc91487dbd948abd2fe3886d699f899",
   "docs/pins.md": "63aeb25e4f828c97c0da5a5d3c2a620b5cea44a0",
   "docs/pins.zh-CN.md": "70f51ed7e4c635811200fc226b5e5dabf4b45749",
   "docs/plain-words.md": "4452b21c93ae66e184a02c635be8e6c8109548de",
@@ -320,14 +329,14 @@
   "outreach/tl-database-reading.md": "869d1eb1e0ab22a69c9f463f9d82d4fee97e2d54",
   "outreach_check.py": "6d16e4cf76c2528c97b7fee0d50caab9fee5a505",
   "outward/last-probe.json": "2a2a3797966b3098412d9f4f2a1f077427f913e8",
-  "outward/surfaces.json": "cfa39472f78df244cbe7705f65570e2624b6e941",
+  "outward/surfaces.json": "8b9e2f7e82c90d7e9087c800baddd3251dae8517",
   "outward_check.py": "6ab3b0c01308a437a463d324acd59b2a6a35db53",
   "outward_probe.py": "b261515c3b204225e0512708c7adf46c99e09f48",
   "panorama.py": "a12e0814fb820033570d23da6713c2ad18ee7f33",
   "panorama/ignored.json": "6989b59e6b7fdab36e8e61b3ae0ebe228c89ad96",
   "pins_fetch.py": "a8e8720d97622823d6eeb5f6d6cfd34f096d4571",
   "probe.py": "32734b42d8398817fc610a9e8a709452156c7342",
-  "publish/inventory.json": "ea503967f8f75af6d9d9bfe843e58bbac00db9de",
+  "publish/inventory.json": "b7a2aa29fca70e3ce35d07b4e4698868a4de916b",
   "publish/tarball_check.py": "df614eada04eed2f2b7578b8c8fb3028fafc3d25",
   "publish_parity.py": "75de974387b9eab85a94fe02117ed0df9d8b6a2d",
   "receive/identity.py": "aed5fbdc4e7599e1cdcd236505ecaae599edc2de",
@@ -552,14 +561,5 @@
   "voice.py": "6f607c86656438a78834ca22075be5a77498de6e",
   "zh_cover.py": "145fe9bda1af9ba33e8d1531a4565589fc660cc7",
   "zh_drift.py": "d9c0931c3ffcb5042de4c4ef5ec5cb8b6242ba56"
- },
- "files": 551,
- "note": "one fingerprint per published file: the git blob id in the tree of the commit below, which is what GitHub reports in its tree API. Read from the commit, not from a checkout, so a Windows working copy and a Linux one agree. A path that differs only by CRLF is counted and printed as a line-ending census, never as drift",
- "previous": {
-  "blob": "ea503967f8f75af6d9d9bfe843e58bbac00db9de",
-  "commit": "565290c163754bde17c87db7e7940440e2658e91"
- },
- "ref": "main",
- "repo": "SynomosAI/open-review-bench",
- "version": 2
+ }
 }
