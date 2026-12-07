@@ -834,7 +834,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "5d63019b77ddfe684c9a24233ea882d01e0f7e71778280b379409a8a24dab709",
+      "sha256": "89b8011c72b1d156433eeae94f95afa6b33b000a1af649b9cbe81079946e7fed",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-08",
@@ -1080,6 +1080,10 @@
         {
           "on": "2026-12-08",
           "why": "acceptance.py gained station 55, so R21 is re-bound to the bytes that carry it"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "acceptance.py carrying station 55 is now committed, so R21 is bound to that blob"
         }
       ]
     },
@@ -1929,6 +1933,10 @@
         {
           "on": "2026-12-08",
           "why": "a new requirement for the claim ledger, so the bytes are taken after the row exists"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "the row was written before the bytes existed in a commit; now it is bound to them"
         }
       ],
       "sha256": "bcf89052c98d418225c4f430e5d5461e00ffe8db49dc6e3edf7e6bbc0c02ecd0"
