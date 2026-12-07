@@ -1,5 +1,5 @@
 {
- "commit": "e6e0aa96d6ce87c77ee608c5aaf260aff08abf4d",
+ "commit": "407c06ea11c86d650f2cb52079e3f4a3e40d4850",
  "commit_source": "publish/inventory.json",
  "total": 51,
  "passed": 51,
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "244 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "243 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -204,13 +204,13 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "244 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "243 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit e6e0aa9, 51 stations; 0 problems, 32/50 stations agree"
+   "detail": "6 audit files, commit 8928342, 51 stations; 0 problems, 32/50 stations agree"
   },
   {
    "n": 35,
@@ -312,7 +312,7 @@
    "n": 51,
    "station": "a report must name the commit it ran on",
    "ok": true,
-   "detail": "the report names c0935b570901, tree dirty, run local-2026-12-08T04:07:58+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
+   "detail": "the report names c0935b570901, tree dirty, run local-2026-12-08T04:05:58+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
   }
  ]
 }
