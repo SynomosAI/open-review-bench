@@ -1,16 +1,16 @@
 {
  "schema": "orb.acceptance/2",
- "at": "2026-12-08T03:38:37+0800",
+ "at": "2026-12-08T03:51:02+0800",
  "binding": {
-  "rule_version": "rules-24d3845e",
+  "rule_version": "rules-d6c0edf6",
   "rules": [
    {
     "path": "acceptance.py",
-    "sha256": "cb3a942d59b4cb12b9c52f0972fde7e3d090bd5e584c89e7d19e04c2ddedd3b7"
+    "sha256": "a1119798b64a2ea59d399285cf08bd0ec24ed8e20fa03971a922d600af96558f"
    },
    {
     "path": "requirements/requirements.json",
-    "sha256": "59272be23b28b216bb2c7f8621cfc0b4d552e77feb6776d14c61dd2d71f71f41"
+    "sha256": "f1335a8827a0e63c8190c512e2fec249308d4a3c86db36aca82e532b6c2b76a9"
    },
    {
     "path": "governance/rule_changes.json",
@@ -26,19 +26,19 @@
   },
   "environment_fingerprint": "env-2f033377",
   "plan_hash": "sha256:8c30604ab03cfd21",
-  "tested_commit_sha": "9c50e5a6de366ac33f740cdb4432a2ce61d42402",
+  "tested_commit_sha": "986bdd86b722fcc274a35fff7d8e2033d9c071d6",
   "tree_dirty": true,
-  "run_id": "local-2026-12-08T03:36:52+0800",
+  "run_id": "local-2026-12-08T03:48:59+0800",
   "workflow": null,
   "ref": null,
   "python": "3.12.10",
   "platform": "win32",
-  "started_at": "2026-12-08T03:36:52+0800",
-  "finished_at": "2026-12-08T03:38:37+0800"
+  "started_at": "2026-12-08T03:48:59+0800",
+  "finished_at": "2026-12-08T03:51:02+0800"
  },
  "status_counts": {
-  "PASS": 51,
-  "FAIL": 0,
+  "PASS": 49,
+  "FAIL": 2,
   "NOT_APPLICABLE": 0,
   "UNKNOWN": 0,
   "BLOCKED": 0
@@ -275,9 +275,9 @@
    "station": "lifecycle increment",
    "status": "PASS",
    "ok": true,
-   "detail": "235 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "237 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 235,
+    "events": 237,
     "problems": 0
    }
   },
@@ -434,9 +434,9 @@
    "station": "a report can be corrected without erasing it",
    "status": "PASS",
    "ok": true,
-   "detail": "235 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "237 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 235,
+    "events": 237,
     "problems": 0
    }
   },
@@ -486,9 +486,9 @@
   {
    "id": "st-f38411",
    "station": "an asset may not move without a signature",
-   "status": "PASS",
-   "ok": true,
-   "detail": "557 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11",
+   "status": "FAIL",
+   "ok": false,
+   "detail": "557 files, 4 class(es), 8 core asset(s); 1 problem; self-test 10/11; BROKEN core asset requirements/requirements.json changed since it was frozen; re-sign or restore it",
    "extra": {}
   },
   {
@@ -613,11 +613,11 @@
   {
    "id": "st-b8b786",
    "station": "a claim of being better must run",
-   "status": "PASS",
-   "ok": true,
-   "detail": "every one of the 11 peer rows names a check this bench runs, and three broken tables were refused on disk; 29 rows, 11 peer, 0 rows claiming to lack nothing",
+   "status": "FAIL",
+   "ok": false,
+   "detail": " 'an asset may not move without a signature', which is not passing in the last run (False); sing_its_verdict_row_is_caught\": true,\n    \"findings_are_read_from_the_module\": true\n  }\n}; dropped=True; invented=True; notpassing=True",
    "extra": {
-    "check": 0,
+    "check": 2,
     "selftest": 0,
     "claims": 11,
     "refused_drop": true,
@@ -644,7 +644,7 @@
    "station": "a report must name the commit it ran on",
    "status": "PASS",
    "ok": true,
-   "detail": "the report names 9c50e5a6de36, tree dirty, run local-2026-12-08T03:34:45+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
+   "detail": "the report names 986bdd86b722, tree dirty, run local-2026-12-08T03:46:46+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
    "extra": {
     "selftest": 0,
     "structure": 0,
@@ -656,9 +656,9 @@
    }
   }
  ],
- "passed": 51,
+ "passed": 49,
  "skipped": 0,
- "failed": 0,
+ "failed": 2,
  "not_applicable": 0,
  "answered_not_a_boolean": [],
  "total": 51

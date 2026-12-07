@@ -11,7 +11,7 @@
  },
  "evidence_level": "E2",
  "authorization_status": "NOT_GRANTED",
- "timestamp": "2026-12-08T03:36:42+0800",
+ "timestamp": "2026-12-08T03:48:50+0800",
  "limitations": [
   "a maintainer ran this; E3 needs an outside party to repeat it and E4 needs an outside review, and the count of outside records on this bench is 0",
   "a case result says the station held, not that the check is the right check"
@@ -21,7 +21,7 @@
   "independent": false,
   "name": "Steven Zhao"
  },
- "summary": "PASS",
+ "summary": "FAIL",
  "cases": [
   {
    "test_case_id": "environment",
@@ -132,7 +132,7 @@
    "test_case_id": "lifecycle increment",
    "result": "PASS",
    "test_input_hash": "sha256:70b5bc23c0ebf80acfd69e0e936ace4f6b9bc13de1e4a3b5d642e702b117a4e2",
-   "test_output_hash": "sha256:2768b3c444e1099d79caf3365b54e5ad03dc46d25f22d76e3d9794dde4360877",
+   "test_output_hash": "sha256:d65b672689f8c678ca9e79ab7b8d48cf9a2fa1767a3eae820097524fb5deba77",
    "limitations": []
   },
   {
@@ -251,7 +251,7 @@
    "test_case_id": "a report can be corrected without erasing it",
    "result": "PASS",
    "test_input_hash": "sha256:430601302e8bee874ed379a61a1fcec9ec54d0308326b81a33413fb099b107ea",
-   "test_output_hash": "sha256:2768b3c444e1099d79caf3365b54e5ad03dc46d25f22d76e3d9794dde4360877",
+   "test_output_hash": "sha256:d65b672689f8c678ca9e79ab7b8d48cf9a2fa1767a3eae820097524fb5deba77",
    "limitations": []
   },
   {
@@ -291,10 +291,12 @@
   },
   {
    "test_case_id": "an asset may not move without a signature",
-   "result": "PASS",
+   "result": "FAIL",
    "test_input_hash": "sha256:0b0c03b0da7f41faf89798134a78ed4fbd6761e49f8ce0a1bcc346672618ac19",
-   "test_output_hash": "sha256:9c5225038cc045d6538d6cd401a066e134d5934baf857b7299e4638d2c33e93f",
-   "limitations": []
+   "test_output_hash": "sha256:fe620f7b213043e3e5d5cefb35df1d816946a0db6df8ca50f5ebf3631fd653d3",
+   "limitations": [
+    "see the detail text above"
+   ]
   },
   {
    "test_case_id": "a requirement may not be called done without evidence",
@@ -361,10 +363,12 @@
   },
   {
    "test_case_id": "a claim of being better must run",
-   "result": "PASS",
+   "result": "FAIL",
    "test_input_hash": "sha256:e00a4d9432becc56ba13c8eebc0c6507379529c40b4c6a892dadd39227eb4aa6",
-   "test_output_hash": "sha256:1d885b62b674d19cbb1875c087b1870a43f1b621ae60b3b8ffb4445d58de4518",
-   "limitations": []
+   "test_output_hash": "sha256:1f39bd1664e410cb2d03e25ccf9305e0aeaceaf2ee3438f5fd7c38c356dcde0f",
+   "limitations": [
+    "see the detail text above"
+   ]
   },
   {
    "test_case_id": "a module is where its record says",
@@ -377,7 +381,7 @@
    "test_case_id": "a report must name the commit it ran on",
    "result": "PASS",
    "test_input_hash": "sha256:c46d7e0fd0649f535e4d7f4730820d5e35c4891d6ac9efa0b04feb161ce99863",
-   "test_output_hash": "sha256:7d38d7003965d240be95a9b3737a27eea89c1e614526380601f5227d69688922",
+   "test_output_hash": "sha256:b8cf42eb0d89610a6225891434c2eb1af98018d08272d4521ae58bb3993c1fdf",
    "limitations": []
   }
  ],
