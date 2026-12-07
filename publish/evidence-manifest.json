@@ -15,8 +15,8 @@
   {
    "role": "input",
    "path": "acceptance.py",
-   "sha256": "5d63019b77ddfe684c9a24233ea882d01e0f7e71778280b379409a8a24dab709",
-   "bytes": 156649
+   "sha256": "89b8011c72b1d156433eeae94f95afa6b33b000a1af649b9cbe81079946e7fed",
+   "bytes": 160993
   },
   {
    "role": "input",
@@ -27,8 +27,8 @@
   {
    "role": "input",
    "path": "requirements/requirements.json",
-   "sha256": "1732cfc097e9388221dbb09749297f0d63f2c6a9bc463686fd758e1631f703e5",
-   "bytes": 119020
+   "sha256": "2574a3d88eff72c9d327ce59f5014d7b345d525971b34deacc1e8afcfb18d6a4",
+   "bytes": 121862
   },
   {
    "role": "input",
@@ -141,7 +141,7 @@
   {
    "role": "output",
    "path": "trust/registry.json",
-   "sha256": "cbf98aebac0db355c9bbef525e8a5bd515a0fa8e90cbf70de7eaf24c3977d221",
+   "sha256": "a8949957453d9c4819ca3c334e2442592fd732de05e15dcf303713687343803e",
    "bytes": 18001
   },
   {
@@ -187,5 +187,5 @@
    "bytes": 1735
   }
  ],
- "manifest_digest": "sha256:62467913170bb835"
+ "manifest_digest": "sha256:bde6f88d0dad82e3"
 }
