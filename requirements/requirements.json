@@ -766,7 +766,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "2798df8c08ed69035c5bb104e7aa8a3012455e73372afc792553d4684ebf8143",
+      "sha256": "f33f6e9420fc1819e316bdffa74477707e73942acd60cfd210216b3237360936",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-07",
@@ -944,6 +944,10 @@
         {
           "on": "2026-12-07",
           "why": "the battery writes its own running results where a station that asks about other stations can read them"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "station 52 judges the doctored copies against the report beside them when the reader has no checkout"
         }
       ]
     },
