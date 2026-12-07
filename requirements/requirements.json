@@ -1459,7 +1459,7 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator",
       "reviewed_on": "2026-12-07",
-      "sha256": "2cd040aa4d3f83b56eb3849614538bf2f1e7f42af8308cac1ba03ecb7321f988",
+      "sha256": "8ac9fdb594c1add72daf5883e98c4bd498e267011a8418b0963037bac8009e1c",
       "history": [
         {
           "on": "2026-12-07",
@@ -1468,6 +1468,10 @@
         {
           "on": "2026-12-07",
           "why": "both engines say operator: self, so the outside count stays zero by construction, not by modesty"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "interop 1.1.0 adds format_uri, invocation and subjects to the engine report format; the deliverable gained the checks for all three (18 self-test fixtures) and is re-bound to these bytes"
         }
       ]
     },
@@ -1482,7 +1486,7 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator",
       "reviewed_on": "2026-12-07",
-      "sha256": "0582324a6cc8882c3fe0a385427e5e2625960801656bec9e13a7cfe418167a71",
+      "sha256": "39fea6ba18ebebdf826e58bf1a318609c3d1e9749c290357274a431b71b63139",
       "history": [
         {
           "on": "2026-12-07",
@@ -1499,6 +1503,10 @@
         {
           "on": "2026-12-07",
           "why": "the same two engines merging twice was writing a second history line; emit now appends only when the engine set changed, and thirteen duplicate lines were folded into the one they all repeated"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "merge.py gained one rule: a divergence entry pinned to a subject no report here is about is refused, because a stale explanation is a correction that was never re-read; six self-test fixtures"
         }
       ]
     },
