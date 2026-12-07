@@ -834,7 +834,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "a1119798b64a2ea59d399285cf08bd0ec24ed8e20fa03971a922d600af96558f",
+      "sha256": "afc8a9426d88f698e66bc3f6cadaf40b29a495fd7349b2123806342edeb68481",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-08",
@@ -1052,6 +1052,10 @@
         {
           "on": "2026-12-08",
           "why": "the reader distinguishes a copy unpacked without .git from a report that lost a field, so an archive run is not failed for having no history"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "the verifier self-test's good report derives plan, rules and environment from its own three stations, so the good case is accepted again"
         }
       ]
     },
