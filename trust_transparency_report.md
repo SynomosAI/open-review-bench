@@ -270,8 +270,10 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 208 | 2026-12-07T21:42:03+0800 | republished | `sha256:50a269c05b13` | the asset freeze and the run beside it are taken again on the same commit |
 | 209 | 2026-12-07T21:47:28+0800 | republished | `sha256:1b251df8b6ad` | pass 1: the run |
 | 210 | 2026-12-07T21:50:20+0800 | republished | `sha256:9b587e834ac7` | pass 1: the run |
+| 211 | 2026-12-07T22:15:28+0800 | republished | `sha256:ccde4dcbadb1` | rebuilt from the run just written |
+| 212 | 2026-12-07T22:17:26+0800 | republished | `sha256:e24895a88270` | rebuilt from the run just written |
 
-210 events, 210 of them publications. A publication without a reason is refused by
+212 events, 212 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections

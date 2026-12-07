@@ -22,6 +22,7 @@ import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import TimeoutError as FuturesTimeout
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SURF = os.path.join(HERE, "outward", "surfaces.json")
@@ -46,7 +47,27 @@ def one(url, tries=3, timeout=20, pause=5):
     so it takes three looks with a pause between them before it is written down -- on 2026-12-05 a
     single fetch said a competitor's page had lost a sentence it had never lost, and the same haste
     here would have written off a page that one retry would have found.
+
+    The whole attempt has a wall-clock bound of its own. `timeout=` bounds a socket, not a name
+    lookup: a resolver that never answers made a one-minute probe of 91 URLs run for an hour and
+    never write its receipt, which is the worst outcome available -- no receipt, no failure, and a
+    green-looking file from the day before. A probe that cannot finish is `unreachable_this_run`
+    like any other, and says so.
     """
+    budget = timeout * tries + pause * tries + 30
+    with ThreadPoolExecutor(max_workers=1) as ex:
+        fut = ex.submit(_one, url, tries, timeout, pause)
+        try:
+            return fut.result(timeout=budget)
+        except FuturesTimeout:
+            rec = {"url": url, "checked_at": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
+                   "looks": tries, "errors": ["no return within %ds" % budget], "status": 0,
+                   "final_url": url, "bytes": 0, "door": False,
+                   "outcome": "unreachable_this_run", "error": "no return within %ds" % budget}
+            return rec
+
+
+def _one(url, tries=3, timeout=20, pause=5):
     rec = {"url": url, "checked_at": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
            "looks": 0, "errors": []}
     for attempt in range(tries):

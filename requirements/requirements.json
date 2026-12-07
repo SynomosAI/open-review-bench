@@ -1582,7 +1582,7 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator",
       "reviewed_on": "2026-12-07",
-      "sha256": "341740e57225291447573d57d0c3f516cb93be0ced6d9de64221529fa900ab1f",
+      "sha256": "33ae49d19f038a89c8f6725ea983f5d01a0a228873c522ed12e87177be02b62d",
       "history": [
         {
           "on": "2026-12-07",
@@ -1607,6 +1607,10 @@
         {
           "on": "2026-12-07",
           "why": "merge.py gained two refusals: one digest of one named artifact with two values, and one fingerprint claimed by reports carrying two verdicts; nine self-test fixtures"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "merge --emit may now move an explanation it wrote itself onto the bytes the run produced, and refuses to move one a person wrote; bound over the code that carries that rule"
         }
       ]
     },

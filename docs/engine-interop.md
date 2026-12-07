@@ -165,8 +165,17 @@ the difference between them is not explained.
 
     python interop/engine.py --emit && python interop/merge.py --check
     python interop/engine.py --selftest   # 30 reports broken on purpose, every one refused
-    python interop/merge.py --selftest    # 9 shortcuts refused
+    python interop/merge.py --selftest    # 11 shortcuts refused
     python interop/merge.py --emit        # write merged.json, merged.md and one history line
+
+An explanation is pinned to the digest of the subject it explains, and that digest is taken over the
+acceptance run, which carries the minute it started. So every regeneration moves the digest, and an
+entry keyed to yesterday's bytes is a correction nobody reads. `--check` keeps refusing that, on
+purpose. `--emit` is allowed to move an entry **it wrote itself** — one that already names what it
+replaced — onto the current bytes and to record the move; an entry a person wrote, with no
+`replaces`, is never moved and stays red until a person looks again. Two failure modes are thereby
+kept apart: the tool drifting off its own subject, which it can repair, and a human's correction
+attached to bytes that are gone, which only a human can re-read.
 
 `--check` renders into a temporary directory and touches nothing in the repository, including the
 history file; only `--emit`, run on purpose, writes the two documents and appends the history line.

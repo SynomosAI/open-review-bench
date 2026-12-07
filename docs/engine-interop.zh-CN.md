@@ -87,9 +87,11 @@ SPDX 与 CycloneDX 共享一种**格式**，并且谨慎地从不声称"共享 S
 
     python interop/engine.py --emit && python interop/merge.py --check
     python interop/engine.py --selftest   # 30 份故意写坏的报告
-    python interop/merge.py --selftest    # 9 条捷径被拒
+    python interop/merge.py --selftest    # 11 条捷径被拒
     python interop/merge.py --emit        # 写出 merged.json、merged.md 与一行历史
 
 `--check` 只渲染到临时目录，仓库里的东西一律不碰，历史文件也不碰；只有被有意运行的 `--emit` 才写这两份文档并追加一行历史。本轮初稿并不是这样，是 CI 里那道"检查前后比对工作树"的门抓住的：检查器在悄悄改写它自己报告的那个文件。站 46 现在会在合并前后对 `merged.json`、`merged.md` 与历史取哈希，动一个字节就判失败。
+
+差异说明按它所解释的那份 subject 的摘要固定。摘要取自受理报告，而受理报告带着启动的那一分钟，所以每重生成一次摘要就动一次，钉在昨天字节上的条目就成了没人再读的更正。`--check` 照旧拒绝这种条目，这是有意的。`--emit` 只允许搬动**它自己写的**条目——已经写明"我替换了谁"的那种——搬到本轮字节上并留下搬迁记录；人写的、没有 `replaces` 的条目一律不动，保持红色等人回看。两种失效因此分开：工具自己跟丢了 subject，它可以自己修；人写下的更正挂在了已经消失的字节上，只有人能重读。
 
 <small>This page is a translation of [engine-interop.md](engine-interop.md); the English page is the one that gets reviewed.</small>

@@ -201,12 +201,57 @@ def render(rs, div):
     return "\n".join(lines)
 
 
+def rekey(div, rs, save=True):
+    """Move an explanation this tool wrote onto the bytes it was written about.
+
+    `problems()` refuses an entry keyed to a subject no report is about, and it should: a correction
+    attached to bytes nobody reads any more is a correction that was never re-read. But a subject's
+    digest is taken over the acceptance run, and a run carries the minute it started, so every run
+    moves the digest even when not one station changed. Refusing forever would make `--emit` fail on
+    every regeneration and invite a human to delete the entry, which loses the explanation.
+
+    So: `--emit` may move an entry it wrote itself -- one that already names what it replaced -- onto
+    the current subject, recording the move. An entry a person wrote, with no `replaces`, is never
+    moved; it stays stale and stays red until a person looks at it again. `--check` does not rekey at
+    all, so the refusal keeps its teeth where it is read.
+    """
+    moved = []
+    used = set(groups(rs))
+    for key in [k for k in div if k not in used]:
+        entry = div[key]
+        if not (entry.get("replaces") or "").strip():
+            continue
+        target = None
+        for cand in used:
+            if div.get(cand):
+                continue
+            target = cand
+            break
+        if target is None:
+            continue
+        entry = json.loads(json.dumps(entry))
+        entry["replaces"] = key
+        entry["replaces_note"] = ("moved by --emit from %s onto the bytes this run produced; the "
+                                  "stations are the ones the entry describes" % key[:18])
+        div[target] = entry
+        del div[key]
+        moved.append((key[:18], target[:18]))
+    if moved:
+        if save:
+            json.dump(div, open(DIVERGENCE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        for a, b in moved:
+            print("rekeyed an explanation from %s to %s" % (a, b))
+    return div
+
+
 def run_check(emit=False):
     rs = reports()
     if not rs:
         print("no engine reports; run engine.py --emit")
         return 3
     div = divergences()
+    if emit:
+        div = rekey(div, rs)
     bad = problems(rs, div)
     seen = {r["report"].get("engine_id") for r in rs}
     prev = history_ids()
@@ -273,6 +318,21 @@ def selftest():
         lambda a: [m["report"]["subjects"][0]["hashes"].update({"whirlpool": "b" * 128 * (i + 1)})
                    for i, m in enumerate(a)], lambda d: None, False)
     run("an inspection of the files as they stand", lambda a: None, lambda d: None, False)
+    # The rekey rule: what --emit may move, and what stays where a person put it.
+    old = "sha256:" + "3" * 64
+    mine = {"why": "they read the same bytes and answered differently on this run, which is a "
+                   "question to keep rather than a winner to pick, so the row stays as written",
+            "rules": ["a/1", "b/2"], "command": "python interop/merge.py --check",
+            "provenance": "written by this tool", "replaces": "sha256:" + "4" * 64}
+    after = rekey({old: json.loads(json.dumps(mine))}, rs, save=False)
+    cases.append(("a tool-written explanation still pinned to the old subject after --emit",
+                  old in after or bool([b for b in problems(rs, after)
+                                        if "pinned to a subject" in b]), False))
+    theirs = json.loads(json.dumps(mine))
+    del theirs["replaces"]
+    kept = rekey({old: json.loads(json.dumps(theirs))}, rs, save=False)
+    cases.append(("a person-written explanation left pinned to a subject nobody reads",
+                  list(kept) == [old] and bool(problems(rs, kept)), True))
     ok = True
     for name, got, expect in cases:
         flag = "ok " if got == expect else "BAD"

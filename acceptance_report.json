@@ -1,16 +1,16 @@
 {
  "schema": "orb.acceptance/2",
- "at": "2026-12-07T21:50:10+0800",
+ "at": "2026-12-07T22:17:25+0800",
  "binding": {
-  "tested_commit_sha": "d5a4468960171dfb61d5dada576d6f977d64af6f",
+  "tested_commit_sha": "f25dcae183de137048faa16c219d0f05465a785b",
   "tree_dirty": true,
-  "run_id": "local-2026-12-07T21:47:39+0800",
+  "run_id": "local-2026-12-07T22:15:37+0800",
   "workflow": null,
   "ref": null,
-  "python": "3.12.10",
+  "python": "3.13.18",
   "platform": "win32",
-  "started_at": "2026-12-07T21:47:39+0800",
-  "finished_at": "2026-12-07T21:50:10+0800"
+  "started_at": "2026-12-07T22:15:37+0800",
+  "finished_at": "2026-12-07T22:17:25+0800"
  },
  "status_counts": {
   "PASS": 51,
@@ -25,7 +25,7 @@
    "station": "environment",
    "status": "PASS",
    "ok": true,
-   "detail": "python 3.12.10, cryptography 49.0.0",
+   "detail": "python 3.13.18, cryptography 51.0.1",
    "extra": {}
   },
   {
@@ -251,9 +251,9 @@
    "station": "lifecycle increment",
    "status": "PASS",
    "ok": true,
-   "detail": "209 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "211 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 209,
+    "events": 211,
     "problems": 0
    }
   },
@@ -410,9 +410,9 @@
    "station": "a report can be corrected without erasing it",
    "status": "PASS",
    "ok": true,
-   "detail": "209 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "211 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 209,
+    "events": 211,
     "problems": 0
    }
   },
@@ -421,7 +421,7 @@
    "station": "audit describes the run",
    "status": "PASS",
    "ok": true,
-   "detail": "6 audit files, commit d5a4468, 51 stations; 0 problems, 32/50 stations agree",
+   "detail": "6 audit files, commit 85569b4, 51 stations; 0 problems, 32/50 stations agree",
    "extra": {
     "files": 6,
     "stations": 51
@@ -620,7 +620,7 @@
    "station": "a report must name the commit it ran on",
    "status": "PASS",
    "ok": true,
-   "detail": "the report names d5a446896017, tree dirty, run local-2026-12-07T21:44:48+0800, judged against a checkout; five status words and four broken copies refused",
+   "detail": "the report names f25dcae183de, tree dirty, run local-2026-12-07T22:13:48+0800, judged against a checkout; five status words and four broken copies refused",
    "extra": {
     "selftest": 0,
     "structure": 0,
