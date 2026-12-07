@@ -469,10 +469,10 @@
       "task": "the inventory against GitHub",
       "outcome": "O5",
       "deliverable": "publish/tarball_check.py",
-      "sha256": "e362e922e21d103c498a756809780d17724b98aaf4bd133a8fa3d83bd4ce114e",
+      "sha256": "cd0d5947e9d34557559edd495e3c19690911f332cb85e1961db0dec2f5bbb587",
       "command": "python publish/tarball_check.py --selftest",
       "verdict": "UNVERIFIED",
-      "reviewed_on": "2026-12-04",
+      "reviewed_on": "2026-12-07",
       "review_scope": "every file served at the frozen commit is hashed and compared with the inventory; line-ending differences are counted separately",
       "verification_method": "own run against GitHub's tarball - a machine agreeing with us about bytes, not a reviewer agreeing about quality",
       "history": [
@@ -491,6 +491,10 @@
         {
           "on": "2026-12-04",
           "why": "the tarball route is not reliably reachable from CI, so the same tree is read through git, the channel CI already uses, and the tarball becomes a second opinion; the comparison logic is unchanged"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "publish/tarball_check.py gained the self-reference rule, --fill-self and the version chain with ten new fixtures; R14 still claims that what GitHub serves is what the inventory records, and the claim is now checked harder"
         }
       ]
     },

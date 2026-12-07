@@ -184,6 +184,23 @@ def freeze_local(out: Path) -> dict:
         "files": len(entries),
         "entries": entries,
     }
+    # A version number and a pointer to the file this one replaces. TUF stops a rollback attack by
+    # requiring a higher version than the trusted one; here the same rule is cheap: a reader who
+    # kept yesterday's inventory can see whether the one in front of them is later, and a check can
+    # refuse a file whose pointer does not name the bytes git holds one commit back.
+    previous, version = None, 0
+    try:
+        older_commit = git(["log", "-1", "--format=%H", "HEAD~1", "--", "publish/inventory.json"]).decode().strip()
+        older_blob = git(["rev-parse", "HEAD~1:publish/inventory.json"]).decode().strip()
+        older = json.loads(git(["show", "HEAD~1:publish/inventory.json"]).decode("utf-8"))
+        version = int(older.get("version") or 0)
+        previous = {"commit": older_commit, "blob": older_blob}
+    except Exception:
+        # First freeze, or a history this checkout does not carry. Said, not guessed.
+        previous, version = None, 0
+    inv["version"] = version + 1
+    inv["previous"] = previous
+
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(inv, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     return inv

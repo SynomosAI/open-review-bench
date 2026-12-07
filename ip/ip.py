@@ -73,6 +73,20 @@ def save(p, obj):
 
 
 def sha_file(rel):
+    """The digest of the bytes the repository publishes, not of the bytes this checkout holds.
+
+    A Windows checkout with `core.autocrlf` writes CRLF while the blob in the commit is LF, so
+    freezing the working tree recorded a hash that only that machine could reproduce; the same freeze
+    then read as "the asset moved" on Linux, and that false red cost three runs. The committed blob
+    is the same bytes on every platform, so it is what is hashed; a file that is not committed yet
+    falls back to the working tree.
+    """
+    try:
+        blob = subprocess.run(["git", "-C", ROOT, "cat-file", "blob", "HEAD:%s" % rel],
+                              capture_output=True, check=True).stdout
+        return hashlib.sha256(blob).hexdigest()
+    except Exception:
+        pass
     p = os.path.join(ROOT, rel)
     if not os.path.exists(p):
         return None

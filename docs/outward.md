@@ -5,7 +5,7 @@ the pages they read, the URLs those pages point at, and the commands the front p
 to type. Neither the file nor this page is maintained by hand - `python outward_check.py`
 derives both from the repository, and `--check` fails when they differ.
 
-Today the declaration is **180 pages, 91 URLs, 131 commands**. Counts by domain:
+Today the declaration is **182 pages, 93 URLs, 135 commands**. Counts by domain:
 
 | domain | URLs |
 |---|---|
@@ -32,7 +32,9 @@ Today the declaration is **180 pages, 91 URLs, 131 commands**. Counts by domain:
 | softsensor.ai | 1 |
 | spiffe.io | 1 |
 | theupdateframework.github.io | 1 |
+| theupdateframework.io | 1 |
 | theupdateframework.org | 1 |
+| uptane.org | 1 |
 | w3c-cg.github.io | 1 |
 | www.itu.int | 1 |
 | www.ndss-symposium.org | 1 |

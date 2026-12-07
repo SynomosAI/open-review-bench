@@ -21,6 +21,7 @@ import datetime
 import hashlib
 import json
 import os
+import subprocess
 import sys
 import tempfile
 
@@ -42,7 +43,24 @@ def parse_date(s):
 
 
 def sha(path):
+    """The digest of the bytes the repository publishes, not of the bytes this checkout holds.
+
+    A Windows checkout with `core.autocrlf` writes CRLF into the working tree while the blob in the
+    commit is LF. Hashing the working tree therefore records a value only the machine that signed it
+    can reproduce, and the same binding goes red on Linux the moment it is pushed -- which is how
+    three separate runs were lost before anyone read the message. `git cat-file blob HEAD:<path>` is
+    the same bytes everywhere, so that is hashed when the file is committed; a file that is not
+    committed yet falls back to the working tree, and that fallback is the caller's business.
+    """
     h = hashlib.sha256()
+    rel = os.path.relpath(os.path.abspath(path), os.path.abspath(ROOT))
+    try:
+        blob = subprocess.run(["git", "-C", ROOT, "cat-file", "blob", "HEAD:%s" % rel.replace(os.sep, "/")],
+                              capture_output=True, check=True).stdout
+        h.update(blob)
+        return h.hexdigest()
+    except Exception:
+        pass
     try:
         with open(path, "rb") as f:
             for chunk in iter(lambda: f.read(65536), b""):

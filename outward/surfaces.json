@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 180,
+  "count": 182,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -105,6 +105,8 @@
    "docs/pins.md",
    "docs/pins.zh-CN.md",
    "docs/plain-words.md",
+   "docs/publish-chain.md",
+   "docs/publish-chain.zh-CN.md",
    "docs/reason-coverage.md",
    "docs/reason-coverage.zh-CN.md",
    "docs/receipt-inputs.md",
@@ -186,7 +188,7 @@
   ]
  },
  "urls": {
-  "count": 91,
+  "count": 93,
   "by_domain": {
    "github.com": 35,
    "github-com.translate.goog": 13,
@@ -211,7 +213,9 @@
    "softsensor.ai": 1,
    "spiffe.io": 1,
    "theupdateframework.github.io": 1,
+   "theupdateframework.io": 1,
    "theupdateframework.org": 1,
+   "uptane.org": 1,
    "w3c-cg.github.io": 1,
    "www.itu.int": 1,
    "www.ndss-symposium.org": 1,
@@ -489,9 +493,17 @@
     "docs/key-revocation.md",
     "docs/key-revocation.zh-CN.md"
    ],
+   "https://theupdateframework.io/specification/v1.0.32/": [
+    "docs/publish-chain.md",
+    "docs/publish-chain.zh-CN.md"
+   ],
    "https://theupdateframework.org/docs/faq/": [
     "docs/key-revocation.md",
     "docs/key-revocation.zh-CN.md"
+   ],
+   "https://uptane.org/docs/1.2.0/standard/uptane-standard": [
+    "docs/publish-chain.md",
+    "docs/publish-chain.zh-CN.md"
    ],
    "https://w3c-cg.github.io/aikr/crosswalks/agenticaivocabs.html": [
     "docs/orgs.md"
@@ -549,7 +561,7 @@
   }
  },
  "commands": {
-  "count": 131,
+  "count": 135,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -767,8 +779,7 @@
    ],
    "interop/engine.py --check --emit": [
     "docs/engine-interop.md",
-    "docs/engine-interop.zh-CN.md",
-    "interop/merged.md"
+    "docs/engine-interop.zh-CN.md"
    ],
    "interop/engine.py --selftest": [
     "docs/engine-interop.md",
@@ -959,8 +970,22 @@
     "docs/outsider-run.md",
     "docs/outsider-run.zh-CN.md"
    ],
+   "publish/tarball_check.py --check --git": [
+    "docs/publish-chain.md",
+    "docs/publish-chain.zh-CN.md"
+   ],
+   "publish/tarball_check.py --check-chain": [
+    "docs/publish-chain.md",
+    "docs/publish-chain.zh-CN.md"
+   ],
+   "publish/tarball_check.py --selftest": [
+    "docs/publish-chain.md",
+    "docs/publish-chain.zh-CN.md"
+   ],
    "publish_parity.py --check": [
-    "STATUS.md"
+    "STATUS.md",
+    "docs/publish-chain.md",
+    "docs/publish-chain.zh-CN.md"
    ],
    "receive/ingest.py --check": [
     "STATUS.md",
@@ -1018,6 +1043,9 @@
     "docs/key-revocation.md",
     "docs/key-revocation.zh-CN.md",
     "trust/keys/README.md"
+   ],
+   "requirements/requirements.py --check": [
+    "diagnose/improvement_backlog.md"
    ],
    "schema_check.py": [
     "docs/formats-standard.md",

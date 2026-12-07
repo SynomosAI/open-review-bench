@@ -194,10 +194,134 @@ def check(verbose=True, prefer_git=False):
             if items:
                 print("  %s: %s" % (label, ", ".join(items[:4])))
     if missing or extra or differ:
+        if differ == ["publish/inventory.json"]:
+            print("REMEDY the only difference is the inventory's line about itself; "
+                  "run `python3 publish/tarball_check.py --fill-self` and commit the result")
         print("FAIL the inventory is not what GitHub serves at the frozen commit")
         return 2
     print("the inventory and what GitHub serves agree, file for file, at %s" % commit[:7])
     return 0
+
+
+def history(repo=None, limit=20):
+    """Every version of publish/inventory.json git still carries, newest first."""
+    import subprocess
+    repo = repo or ROOT
+    shas = subprocess.run(["git", "-C", repo, "log", "--format=%H", "-n", str(limit), "--",
+                           "publish/inventory.json"],
+                          check=True, capture_output=True, text=True).stdout.split()
+    rows = []
+    for c in shas:
+        blob = subprocess.run(["git", "-C", repo, "rev-parse", "%s:publish/inventory.json" % c],
+                              check=True, capture_output=True, text=True).stdout.strip()
+        doc = json.loads(subprocess.run(["git", "-C", repo, "show", "%s:publish/inventory.json" % c],
+                                        check=True, capture_output=True, text=True).stdout)
+        rows.append((c, blob, doc))
+    return rows
+
+
+def check_chain(repo=None):
+    """Does the file in this checkout continue the one before it, by one step, honestly?"""
+    rows = history(repo)
+    # The versions written before this rule existed carry no number. They are not compared -- the
+    # chain starts at the first numbered one -- and the run says how many it skipped, so a shorter
+    # chain is visible rather than implied.
+    numbered = [i for i, (_c, _b, d) in enumerate(rows) if isinstance(d.get("version"), int)]
+    skipped = len(rows) - (len(numbered) and max(numbered) + 1 or 0)
+    if not numbered:
+        print("chain: no versioned inventory in this checkout's history yet; nothing is compared "
+              "here, and that is not a pass")
+        return 0
+    rows = rows[:max(numbered) + 1]
+    if len(rows) < 2:
+        print("chain: one versioned inventory (%s); there is nothing before it to continue, and "
+              "that is not a pass" % rows[0][0][:7])
+        return 0
+    problems = chain_problems(rows)
+    if problems:
+        for p in problems:
+            print("FAIL", p)
+        return 2
+    print("chain: %d versions, %s..%s, each one step forward and each pointer naming the bytes git "
+          "holds at the commit it names (%d older unnumbered version(s) not compared)"
+          % (len(rows), rows[-1][0][:7], rows[0][0][:7], skipped))
+    return 0
+
+
+def fill_self_file(prefer_git=False):
+    """Write the inventory's own line from the commit, so nobody has to copy a blob by hand."""
+    doc = json.load(open(INVENTORY, encoding="utf-8"))
+    commit = doc["commit"]
+    try:
+        got = fetch_git(commit) if prefer_git else fetch_tree(commit)
+    except Exception as e:
+        print("NETWORK could not read %s: %s: %s" % (commit[:7], type(e).__name__, e))
+        return 3
+    fixed = fill_self(doc["entries"], got)
+    if fixed == doc["entries"]:
+        print("the inventory's own line already names the blob %s serves" % commit[:7])
+        return 0
+    before = doc["entries"].get("publish/inventory.json", "")[:12]
+    doc["entries"] = fixed
+    with open(INVENTORY, "w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
+    print("self line: %s -> %s, the blob %s serves"
+          % (before, fixed["publish/inventory.json"][:12], commit[:7]))
+    return 0
+
+
+def chain_problems(rows):
+    """Is this inventory the next one, and does its pointer name the bytes it replaced?
+
+    `rows` is the history of `publish/inventory.json`, newest first, as
+    `[(commit, blob, inventory_dict), ...]`. Three things are refused, and each of them is a way a
+    served manifest can lie while every hash inside it is correct:
+
+      * a version that does not step forward by exactly one -- a re-published older file would show
+        a smaller number than the one a reader already holds (TUF's rollback attack, spec §1.5, and
+        the reason its timestamp metadata rejects an older version rather than accepting it);
+      * a `previous` pointer that names bytes git does not hold at the commit it names;
+      * a `previous` pointer that names the wrong commit -- the file one step back, not any file.
+
+    An empty or one-row history is not a problem: it is a checkout that does not carry the past,
+    and the caller prints that instead of a pass.
+    """
+    out = []
+    for i in range(len(rows) - 1):
+        newer_commit, newer_blob, newer = rows[i]
+        older_commit, older_blob, older = rows[i + 1]
+        if not isinstance(newer.get("version"), int):
+            out.append("%s carries no integer version" % newer_commit[:7])
+            continue
+        if newer["version"] != int(older.get("version") or 0) + 1:
+            out.append("%s is version %s on top of version %s: not one step"
+                       % (newer_commit[:7], newer["version"], older.get("version")))
+        prev = newer.get("previous") or {}
+        if not isinstance(prev, dict) or not prev.get("commit") or not prev.get("blob"):
+            out.append("%s names no previous inventory" % newer_commit[:7])
+            continue
+        if prev["commit"] != older_commit:
+            out.append("%s says it replaces %s but the file before it is %s"
+                       % (newer_commit[:7], prev["commit"][:7], older_commit[:7]))
+        if prev["blob"] != older_blob:
+            out.append("%s says it replaced blob %s, and git holds %s at that commit"
+                       % (newer_commit[:7], str(prev["blob"])[:12], older_blob[:12]))
+    return out
+
+
+def fill_self(entries, got):
+    """The inventory's line about itself must be the blob *that commit* serves, not the file on disk.
+
+    The two can never be the same: the entry is written inside the file it describes, so writing the
+    file changes the blob the entry would have to name. The only consistent choice is the version the
+    commit serves -- which is the file as it was before this edit. A person who edits `commit` by hand
+    and leaves that line alone produces a file that is wrong in exactly one path, and this function
+    exists so that person does not have to be careful.
+    """
+    fixed = dict(entries)
+    if "publish/inventory.json" in got:
+        fixed["publish/inventory.json"] = got["publish/inventory.json"]
+    return fixed
 
 
 def selftest():
@@ -218,9 +342,31 @@ def selftest():
         {"x.txt": blob_sha(b"a\nb")}, {"x.txt": blob_sha(b"a\r\nb")},
         {"x.txt": b"a\r\nb"}) == ([], [], [], ["x.txt"])
     checks["the_inventory_names_a_full_commit"] = len(inventory()[0]) == 40
+    # The self-reference case, which cost one red run: the entry written from the file on disk.
+    disk_side = {"publish/inventory.json": "beef", "x.txt": "2"}
+    served_side = {"publish/inventory.json": "cafe", "x.txt": "2"}
+    checks["an_inventory_that_names_the_file_on_disk_is_caught"] = (
+        compare(disk_side, served_side)[2] == ["publish/inventory.json"])
+    checks["fill_self_takes_the_blob_the_commit_serves"] = (
+        fill_self(disk_side, served_side)["publish/inventory.json"] == "cafe"
+        and compare(fill_self(disk_side, served_side), served_side)[2] == [])
+    # Rollback: a version that steps backwards, a pointer to the wrong bytes, a pointer to the
+    # wrong commit. Each is refused on its own.
+    good = [("c3", "b3", {"version": 3, "previous": {"commit": "c2", "blob": "b2"}}),
+            ("c2", "b2", {"version": 2, "previous": {"commit": "c1", "blob": "b1"}}),
+            ("c1", "b1", {"version": 1, "previous": None})]
+    checks["a_chain_that_steps_forward_is_accepted"] = chain_problems(good) == []
+    backward = [("c3", "b3", {"version": 1, "previous": {"commit": "c2", "blob": "b2"}})] + good[1:]
+    checks["a_version_that_steps_backwards_is_refused"] = bool(chain_problems(backward))
+    wrong_bytes = [("c3", "b3", {"version": 3, "previous": {"commit": "c2", "blob": "zz"}})] + good[1:]
+    checks["a_pointer_to_bytes_git_does_not_hold_is_refused"] = bool(chain_problems(wrong_bytes))
+    wrong_commit = [("c3", "b3", {"version": 3, "previous": {"commit": "c1", "blob": "b2"}})] + good[1:]
+    checks["a_pointer_to_the_wrong_commit_is_refused"] = bool(chain_problems(wrong_commit))
+    checks["one_row_is_not_a_problem_but_not_a_pass_either"] = chain_problems(good[:1]) == []
     ok = all(checks.values())
     print(json.dumps({"ok": ok, "checks": checks}, ensure_ascii=False, indent=2))
     return 0 if ok else 1
+
 
 
 def _tar(files):
@@ -237,6 +383,10 @@ def main(argv=None):
     argv = argv or sys.argv[1:]
     if "--selftest" in argv:
         return selftest()
+    if "--check-chain" in argv:
+        return check_chain()
+    if "--fill-self" in argv:
+        return fill_self_file(prefer_git="--git" in argv)
     return check(prefer_git="--git" in argv)
 
 
