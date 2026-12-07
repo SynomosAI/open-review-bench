@@ -834,7 +834,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "d2a7a842ecfc62c9917a5a424a899bc44aec6c0dd983e039a4b4828b9bfc94bc",
+      "sha256": "a8f712f9ccbaa5f0b9c44f74892948668ace93becc9a0dc5746b9d20d65ae915",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-08",
@@ -1035,7 +1035,15 @@
         },
         {
           "on": "2026-12-08",
-          "why": "the run now writes plan_hash, the rule digests and the environment fingerprint into the binding block; reviewed against the file that writes them"
+          "why": "acceptance.py gained --render-report and the one writer for the page, so a report carried from CI renders exactly as its own run would have; the digest of the file is the one this round pushed"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "acceptance.py gained --render-report over the one render_md, so a report carried from CI renders exactly as its run would have; this round pushed the file whose digest this records"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "acceptance.py gained --render-report over the one render_md, so a report carried from CI renders exactly as its run would have"
         }
       ]
     },
@@ -1784,7 +1792,7 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator",
       "reviewed_on": "2026-12-08",
-      "sha256": "50b583add7c1adf2c1b690f970f97a6a3e3fc06c0bd4d264ade35cd3f916638a",
+      "sha256": "b1cdc2a72d3086d95fd026b77eae0676419c281308e0d8542299dfd04f6ddd3b",
       "history": [
         {
           "on": "2026-12-07",
@@ -1801,10 +1809,6 @@
         {
           "on": "2026-12-08",
           "why": "binding.py gained --archived and archived_problems(): a report kept in the tree is now judged on a clean tree, a named workflow run, and a commit this repo carries as an ancestor of HEAD, with the shallow-clone case stated rather than passed"
-        },
-        {
-          "on": "2026-12-08",
-          "why": "the checker recomputes the three new fields and refuses four more lies, including a plan that does not describe its stations"
         }
       ]
     }

@@ -2311,6 +2311,52 @@ def s_competitor_claims():
                       "refused_notpassing": refused_notpassing}
 
 
+def summary_of(out):
+    s = "%d of %d stations passed" % (out["passed"], len(out["stations"]))
+    if out.get("skipped"):
+        s += ", %d skipped (local-only inputs), %d failed" % (out["skipped"], out["failed"])
+    return s
+
+
+def render_md(out):
+    """The markdown for a finished report. One writer, so a report carried from elsewhere renders
+    exactly as the run that made it would have rendered it."""
+    ok, skipped, failed = out["passed"], out["skipped"], out["failed"]
+    summary = summary_of(out)
+    lines = ["# Acceptance run %s" % out["at"], "",
+             "tested commit `%s`, tree %s, run `%s`, python %s on %s."
+             % (out["binding"]["tested_commit_sha"] or "unknown (no checkout)",
+                "dirty" if out["binding"]["tree_dirty"] else ("clean" if out["binding"]["tree_dirty"] is False else "unknown"),
+                out["binding"]["run_id"], out["binding"]["python"], out["binding"]["platform"]),
+             "",
+             "plan `%s`, rules `%s`, environment `%s`."
+             % (out["binding"].get("plan_hash"), out["binding"].get("rule_version"),
+                out["binding"].get("environment_fingerprint")),
+             "",
+             "| # | id | station | status | detail |", "|---|---|---|---|---|"]
+    for i, r in enumerate(out["stations"], 1):
+        mark = "**SKIP**" if r["ok"] is None else ("PASS" if r["ok"] else "**FAIL**")
+        lines.append("| %d | `%s` | %s | %s | %s |"
+                     % (i, r["id"], r["station"], mark, r["detail"].replace("|", "/")))
+    lines += ["", summary + ".", "", "## What this does not prove", "",
+             "- that a passing station is a good station: most of these check that a script still refuses what it should, not that the design is right;",
+             "- that the run is reproducible on another machine: the fingerprint above names this "
+             "one, and an equal fingerprint elsewhere would be a coincidence of strings rather than "
+             "a re-run;",
+             "- that a skipped station would pass if run: it needs inputs that are not in this checkout;",
+             "- that anything here was reviewed by a second person."]
+    if out.get("answered_not_a_boolean"):
+        lines += ["", "## Stations that answered something other than yes, no, or nothing", ""]
+        for e in out["answered_not_a_boolean"]:
+            lines.append("- %s answered `%s` (%s), counted as %s"
+                         % (e["station"], e["answered"], e["type"],
+                            "pass" if e["answered"] not in ("0", "False") else "fail"))
+        lines += ["", "Each of these is a station that should return True, False or None and returned"
+                   " something else; the run said so rather than letting one count disagree with its"
+                   " own table."]
+    return "\n".join(lines) + "\n"
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true")
@@ -2318,7 +2364,22 @@ def main(argv=None):
     ap.add_argument("--out-dir", default=HERE,
                     help="where the two report files go; a run in CI writes to a temporary directory so "
                          "that checking the tree does not edit the tree")
+    ap.add_argument("--render-report", default=None,
+                    help="re-render the markdown for an existing report and leave the tree alone; used "
+                         "when a report written elsewhere is carried into the tree, so its page is made "
+                         "by the same writer that made the run, not by hand")
     a = ap.parse_args(argv)
+    if a.render_report:
+        out = json.load(open(a.render_report, encoding="utf-8"))
+        md = render_md(out)
+        os.makedirs(a.out_dir, exist_ok=True)
+        p = os.path.join(a.out_dir, "acceptance_report.md")
+        open(p, "w", encoding="utf-8").write(md)
+        bad = verify_report(out, md, None)
+        for b in bad:
+            print("  - " + b)
+        print("%s -> %s" % (summary_of(out), p))
+        return 1 if bad else 0
     started = time.strftime("%Y-%m-%dT%H:%M:%S%z")
 
     station("environment", s_env)
@@ -2394,40 +2455,10 @@ def main(argv=None):
     os.makedirs(a.out_dir, exist_ok=True)
     json.dump(out, open(os.path.join(a.out_dir, "acceptance_report.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
-    lines = ["# Acceptance run %s" % out["at"], "",
-             "tested commit `%s`, tree %s, run `%s`, python %s on %s."
-             % (out["binding"]["tested_commit_sha"] or "unknown (no checkout)",
-                "dirty" if out["binding"]["tree_dirty"] else ("clean" if out["binding"]["tree_dirty"] is False else "unknown"),
-                out["binding"]["run_id"], out["binding"]["python"], out["binding"]["platform"]),
-             "",
-             "plan `%s`, rules `%s`, environment `%s`."
-             % (out["binding"]["plan_hash"], out["binding"]["rule_version"],
-                out["binding"]["environment_fingerprint"]),
-             "",
-             "| # | id | station | status | detail |", "|---|---|---|---|---|"]
-    for i, r in enumerate(results, 1):
-        mark = "**SKIP**" if r["ok"] is None else ("PASS" if r["ok"] else "**FAIL**")
-        lines.append("| %d | `%s` | %s | %s | %s |"
-                     % (i, r["id"], r["station"], mark, r["detail"].replace("|", "/")))
-    summary = "%d of %d stations passed" % (ok, len(results))
-    if skipped:
-        summary += ", %d skipped (local-only inputs), %d failed" % (skipped, failed)
-    lines += ["", summary + ".", "", "## What this does not prove", "",
-             "- that a passing station is a good station: most of these check that a script still refuses what it should, not that the design is right;",
-             "- that the run is reproducible on another machine: the fingerprint above names this "
-             "one, and an equal fingerprint elsewhere would be a coincidence of strings rather than "
-             "a re-run;",
-             "- that a skipped station would pass if run: it needs inputs that are not in this checkout;",
-             "- that anything here was reviewed by a second person."]
-    if answered:
-        lines += ["", "## Stations that answered something other than yes, no, or nothing", ""]
-        for n, v, t in answered:
-            lines.append("- %s answered `%s` (%s), counted as %s" % (n, v, t, "pass" if v not in ("0", "False") else "fail"))
-        lines += ["", "Each of these is a station that should return True, False or None and returned"
-                   " something else; the run said so rather than letting one count disagree with its"
-                   " own table."]
-    open(os.path.join(a.out_dir, "acceptance_report.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
-    bad = verify_report(out, "\n".join(lines) + "\n", a.out_dir)
+    md = render_md(out)
+    open(os.path.join(a.out_dir, "acceptance_report.md"), "w", encoding="utf-8").write(md)
+    bad = verify_report(out, md, a.out_dir)
+    summary = summary_of(out)
     print("\n" + summary + " -> " + os.path.join(a.out_dir, "acceptance_report.md"))
     if bad:
         print("the report this run just wrote does not survive its own reader:")
@@ -2455,18 +2486,20 @@ def verify_report(out, md_text, out_dir):
     and the file it points at the same claim.
     """
     bad = []
-    p = os.path.join(out_dir, "acceptance_report.json")
-    try:
-        on_disk = json.load(open(p, encoding="utf-8"))
-    except (OSError, ValueError) as e:
-        return ["the report cannot be read back from %s: %s" % (p, e)]
-    r = run([PY, os.path.join("binding", "binding.py"), "--check", "--structure-only", "--report", p])
-    if r["rc"] != 0:
-        for line in (r["out"] or "").splitlines():
-            t = line.strip()
-            if not t or re.match(r"^\d+ station\(s\) on ", t):
-                continue
-            bad.append("binding refuses the file this run wrote: " + t)
+    on_disk = out
+    if out_dir is not None:
+        p = os.path.join(out_dir, "acceptance_report.json")
+        try:
+            on_disk = json.load(open(p, encoding="utf-8"))
+        except (OSError, ValueError) as e:
+            return ["the report cannot be read back from %s: %s" % (p, e)]
+        r = run([PY, os.path.join("binding", "binding.py"), "--check", "--structure-only", "--report", p])
+        if r["rc"] != 0:
+            for line in (r["out"] or "").splitlines():
+                t = line.strip()
+                if not t or re.match(r"^\d+ station\(s\) on ", t):
+                    continue
+                bad.append("binding refuses the file this run wrote: " + t)
     rows, summary = [], None
     for line in md_text.splitlines():
         if line.startswith("| ") and not line.startswith("| #"):
