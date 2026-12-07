@@ -1,5 +1,5 @@
 {
- "commit": "841783b2085b191947bcfe2876c722f634cda456",
+ "commit": "4f1c36db2ec1d0285c34a7cddac15348ff068b1d",
  "commit_source": "publish/inventory.json",
  "total": 51,
  "passed": 51,
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "217 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "219 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -204,13 +204,13 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "217 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "219 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit 841783b, 51 stations; 0 problems, 32/50 stations agree"
+   "detail": "6 audit files, commit 655d1c4, 51 stations; 0 problems, 32/50 stations agree"
   },
   {
    "n": 35,
@@ -312,7 +312,7 @@
    "n": 51,
    "station": "a report must name the commit it ran on",
    "ok": true,
-   "detail": "the report names 841783b2085b, tree dirty, run local-2026-12-07T23:12:05+0800, judged against a checkout; five status words and four broken copies refused"
+   "detail": "the report names 4f1c36db2ec1, tree dirty, run local-2026-12-07T23:23:48+0800, judged against a checkout; five status words and four broken copies refused"
   }
  ]
 }

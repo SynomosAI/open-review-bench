@@ -7,13 +7,14 @@
 可以改；没有对照的页面，中文读者点进去看到的还是英文。这不是缺陷，只是事实，所以要写明。
 
 <!-- zh:start -->
-**58 pages carry a Chinese counterpart; 70 do not** (of 186 English pages).
+**60 pages carry a Chinese counterpart; 70 do not** (of 190 English pages).
 
 | Chinese page | mirrors | counterpart exists |
 |---|---|---|
 | `COMPETITORS.zh-CN.md` | `COMPETITORS.md` | yes |
 | `CONTRIBUTING.zh-CN.md` | `CONTRIBUTING.md` | yes |
 | `FORMATS.zh-CN.md` | `FORMATS.md` | yes |
+| `GLOBAL.zh-CN.md` | `GLOBAL.md` | yes |
 | `PANORAMA.zh-CN.md` | `PANORAMA.md` | yes |
 | `PRIVACY.zh-CN.md` | `PRIVACY.md` | yes |
 | `README.zh-CN.md` | `README.md` | yes |
@@ -56,6 +57,7 @@
 | `docs/robustness.zh-CN.md` | `docs/robustness.md` | yes |
 | `docs/rule-changes.zh-CN.md` | `docs/rule-changes.md` | yes |
 | `docs/self-diagnosis.zh-CN.md` | `docs/self-diagnosis.md` | yes |
+| `docs/station-ids.zh-CN.md` | `docs/station-ids.md` | yes |
 | `docs/stranger-dry-run.zh-CN.md` | `docs/stranger-dry-run.md` | yes |
 | `docs/stranger-end-to-end.zh-CN.md` | `docs/stranger-end-to-end.md` | yes |
 | `docs/supply-chain.zh-CN.md` | `docs/supply-chain.md` | yes |
@@ -70,7 +72,7 @@
 | `outreach/FG-TIDA-input-draft.zh-CN.md` | `outreach/FG-TIDA-input-draft.md` | yes |
 | `outreach/review-request.zh-CN.md` | `outreach/review-request.md` | yes |
 
-Pages with no Chinese counterpart: **70 of 186 English pages**. They are listed in full below, so a Chinese reader is not left guessing.
+Pages with no Chinese counterpart: **70 of 190 English pages**. They are listed in full below, so a Chinese reader is not left guessing.
 
 | page |
 |---|
