@@ -112,3 +112,25 @@ The point is not that markdown can be parsed. It is that a writer which never re
 way to notice that its two halves describe different runs — and any reader who does notice has to choose
 which half to believe. Four fixtures check the reader: a finished pair accepted, a summary number left
 behind refused, a flipped mark refused, a row missing from the table refused.
+
+## The report in the tree is the one a workflow wrote
+
+For most of this repository's life the report at the root was whatever the last run on somebody's
+laptop had produced. It named a commit no workflow had tested, it said the tree was dirty, and it
+named no workflow at all. Two stations quoted it as evidence, and neither could tell.
+
+Adding a station that reads it would have deadlocked: a station that requires this report to be
+clean cannot pass until a clean run writes it, and writing it makes the tree dirty, so the next run
+that writes it is not clean. A report from a laptop can never satisfy the condition, and a report
+from CI cannot be produced on the machine that has to commit it.
+
+So the report is now the bytes of a workflow's own run. CI prints them with their digest at the end
+of the acceptance step; a later commit carries them and re-renders the page with
+``acceptance.py --render-report``, which uses the same writer the run used rather than a second
+implementation. The digest is printed beside the bytes so the transcription can be checked rather
+than trusted: it was, and the carried file hashes to the value in the log.
+
+``binding/binding.py --archived`` asks the three questions a stranger could ask of a file: a clean
+tree, a workflow run, and a commit this repository carries. The last one needs history, so the
+workflow deepens its clone before asking. A shallow clone cannot answer it and says so instead of
+passing.

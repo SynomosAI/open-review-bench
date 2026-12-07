@@ -318,6 +318,16 @@ jobs:
           python3 interop/proof_gap.py --selftest
           python3 interop/proof_gap.py --check
 
+      # Until now the report kept at the root was one a laptop wrote: it named a commit no run had
+      # tested, said the tree was dirty, and named no workflow. The station that quotes it could not
+      # tell. This one can: the file must be from a run that had a workflow, a clean tree, and a
+      # commit this repository carries. The history is deepened first, because a shallow clone
+      # genuinely cannot answer the third question and would say so rather than pass it.
+      - name: the report kept in the tree must be one a workflow wrote
+        run: |
+          git fetch --deepen=200 origin main
+          python3 binding/binding.py --archived
+
       - name: no step may leave the checkout changed
         run: |
           git status --porcelain > /tmp/dirty.txt
