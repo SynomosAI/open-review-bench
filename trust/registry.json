@@ -31,7 +31,7 @@
    "artifact": "acceptance.py",
    "command": "python acceptance.py",
    "numbers": {
-    "stations": 49
+    "stations": 50
    }
   },
   {
@@ -229,6 +229,21 @@
     "survival_questions": 8,
     "third_party_implementations": 0
    }
+  },
+  {
+   "id": "CAP-20",
+   "statement": "A peer row may claim an advantage only by naming a station this bench actually runs and that is passing in the last recorded run; a claim with no station, a station nobody wrote, or a station that did not pass is refused",
+   "level": "E2",
+   "station": "a claim of being better must run",
+   "artifact": "competitors/check.py",
+   "command": "python competitors/check.py --check",
+   "numbers": {
+    "rows": 29,
+    "peer_rows": 11,
+    "peer_rows_with_a_station": 11,
+    "broken_tables_refused": 3,
+    "rows_claiming_to_lack_nothing": 0
+   }
   }
  ],
  "limits": [
@@ -332,6 +347,12 @@
    "id": "LIM-17",
    "owner": "self",
    "statement": "There are no external users, no independent contributors, no third-party implementations, no repeated use and no research output with a doi or an external anchor. The survival assessment therefore prints one yes of eight and the verdict 'partly demonstrated, not sustainable'. This module makes the zero visible and refuses fakes; it does not produce a user.",
+   "closes_gap": "GAP-8E750B"
+  },
+  {
+   "id": "LIM-18",
+   "owner": "self",
+   "statement": "Each peer advantage is bound to a station of this bench, not to a head-to-head run of their tool and ours. No competitor was installed, and nothing here shows that our station would fail their case or that theirs would pass ours; the claim is only that we run a check they do not.",
    "closes_gap": "GAP-8E750B"
   }
  ],

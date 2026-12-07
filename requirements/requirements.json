@@ -79,10 +79,10 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "8bd0ef676429ab670aac5f940c45632fe23e7942e92940aeecda2b74e7ba7d77",
+      "sha256": "d663a3c228bc4793babaa6f17a89b83e6bb1e81f897c4676581f07e31b88c63b",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
-      "reviewed_on": "2026-12-06",
+      "reviewed_on": "2026-12-07",
       "review_scope": "eleven rows; the counted reason beside the three abstentions no longer counts site menus as sentences",
       "verification_method": "own run, single operator",
       "history": [
@@ -241,6 +241,10 @@
         {
           "on": "2026-12-06",
           "why": "the competitor page was re-rendered after a probe refresh, so the row that binds it needs the new hash"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "every peer row now prints the station it rests on, so the page grew a line per peer row and nothing else"
         }
       ]
     },
@@ -496,7 +500,7 @@
       "task": "the four-layer table",
       "outcome": "O5",
       "deliverable": "competitors/check.py",
-      "sha256": "130ffca64c835ff82014f2881a9bb60d500846007d1450ae7666799897eb4e38",
+      "sha256": "460806bd8226c66138f4d25e11466b1433dc90cde26baa560e32d4738c012d6c",
       "command": "python competitors/check.py --selftest",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-05",
@@ -622,6 +626,10 @@
         {
           "on": "2026-12-05",
           "why": "the reading now records context_truncated with the edge that cut the window and by how many characters, a row whose window is shorter than the stated width while claiming no edge cut it is refused, window_note(_zh) counts cut, unnamed and pre-field rows on both pages, and two selftests cover the count and the refusal"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "a peer row may now claim an advantage only by naming a station this bench runs and that is passing, so being better is something a reader can run rather than a word on a page"
         }
       ]
     },
@@ -742,7 +750,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "717305d4c93eee811493909fbd3ba14375d2ca77c522dd8bba93e8e6915ba33e",
+      "sha256": "234ec60601b52ed6f92ea04cfa4e4d764f01149f3997640074ed5a1c4644b5f0",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-07",
@@ -904,6 +912,10 @@
         {
           "on": "2026-12-07",
           "why": "the new station reads the survival verdict from its new home under adoption/"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "a new station was added; the requirement it satisfies is unchanged"
         }
       ]
     },

@@ -1936,6 +1936,60 @@ def s_adoption():
                       "refused_insider": refused_insider, "raised_verdict": raised}
 
 
+def s_competitor_claims():
+    """Being better is a station, not an adjective.
+
+    The comparison table already refuses to say a row lacks nothing. What it could not do was
+    let a row claim an advantage, because "we do that too" is prose. So every peer row now names
+    a station this bench runs, and the claim stands only while that station exists and passes.
+    The station here hands the checker three broken tables: one with the claim deleted, one that
+    names a check nobody wrote, and one that rests on a check that did not pass.
+    """
+    a = run([PY, os.path.join("competitors", "check.py"), "--check"])
+    b = run([PY, os.path.join("competitors", "check.py"), "--selftest"])
+    tmp = os.path.join(HERE, "_acc", "competitors")
+    if os.path.isdir(tmp):
+        shutil.rmtree(tmp)
+    os.makedirs(tmp)
+    base = json.load(open(os.path.join(HERE, "competitors", "rows.json"), encoding="utf-8"))
+
+    def broken(name, mutate):
+        d = json.loads(json.dumps(base))
+        peer = [r for r in d["rows"] if r.get("layer") == "peer"]
+        mutate(peer[0])
+        p = os.path.join(tmp, name + ".json")
+        json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        return run([PY, os.path.join("competitors", "check.py"), "--check", "--rows", p])
+
+    c = broken("dropped", lambda r: r.pop("what_we_add", None))
+    refused_drop = c["rc"] != 0 and "does not say what this bench runs that it does not" in (c["out"] + c["err"])
+    e = broken("invented", lambda r: r["what_we_add"].update(
+        {"station": "a station that nobody wrote"}))
+    refused_invented = e["rc"] != 0 and "which this bench does not run" in (e["out"] + e["err"])
+    f = broken("notpassing", lambda r: r["what_we_add"].update(
+        {"station": "pinned theory texts"}))
+    refused_notpassing = f["rc"] != 0 and "which is not passing in the last run" in (f["out"] + f["err"])
+
+    claims = 0
+    try:
+        claims = sum(1 for r in base["rows"]
+                     if r.get("layer") == "peer" and isinstance(r.get("what_we_add"), dict))
+    except Exception:
+        claims = 0
+    ok = (a["rc"] == 0 and b["rc"] == 0 and refused_drop and refused_invented
+          and refused_notpassing)
+    note = ("every one of the %d peer rows names a check this bench runs, and three broken tables "
+            "were refused on disk; 29 rows, 11 peer, 0 rows claiming to lack nothing" % claims
+            if ok else "; ".join(x for x in [(a["out"] + a["err"]).strip()[-90:],
+                                             (b["out"] + b["err"]).strip()[-90:],
+                                             "dropped=%s" % refused_drop,
+                                             "invented=%s" % refused_invented,
+                                             "notpassing=%s" % refused_notpassing] if x))
+    return ok, note, {"check": a["rc"], "selftest": b["rc"], "claims": claims,
+                      "refused_drop": refused_drop, "refused_invented": refused_invented,
+                      "refused_notpassing": refused_notpassing}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true")
@@ -1994,6 +2048,7 @@ def main(argv=None):
     station("a green run is not a valid test", s_validity)
     station("an agent may not author its own legality", s_autonomy)
     station("attention is not adoption", s_adoption)
+    station("a claim of being better must run", s_competitor_claims)
     if not a.ci:
         station("pinned theory texts", s_pins)
 

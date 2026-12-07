@@ -265,8 +265,12 @@ def block_text(raw):
     return block_read(raw)[0]
 
 
+ROWS_OVERRIDE = None
+
+
 def load_rows():
-    with open(ROWS, encoding="utf-8") as f:
+    path = ROWS_OVERRIDE or ROWS
+    with open(path, encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -667,6 +671,82 @@ def evaluation_log_problems(there=None):
     return out
 
 
+ACCEPTANCE = os.path.join(ROOT, "acceptance.py")
+REPORT = os.path.join(ROOT, "acceptance_report.json")
+ADD_MIN_WORDS = 8
+
+
+def bench_stations():
+    """The station names this bench actually runs, read from the file that runs them."""
+    try:
+        with open(ACCEPTANCE, encoding="utf-8") as f:
+            src = f.read()
+    except OSError:
+        return {}
+    return {m.group(1): m.group(2)
+            for m in re.finditer(r'station\("([^"]+)",\s*(s_\w+)\)', src)}
+
+
+def station_results():
+    try:
+        with open(REPORT, encoding="utf-8") as f:
+            d = json.load(f)
+    except (OSError, ValueError):
+        return {}
+    return {s.get("station"): s.get("ok") for s in d.get("stations", [])}
+
+
+def add_problems(doc):
+    """What a peer has that we do not is one column; what we run that it does not is the other.
+
+    Without the second column the table can only be a list of our shortcomings, or worse, a
+    page where "we do that too" is prose. So the claim is a station: a check this bench really
+    runs, passing in the last recorded run, reachable by a command in this tree. If the station
+    does not exist, or is not passing, the row may not keep the claim -- because a claim of
+    being better that cannot be run is the one thing this page exists to avoid.
+    """
+    out = []
+    have = bench_stations()
+    seen = station_results()
+    for r in doc.get("rows", []):
+        if r.get("layer") != "peer":
+            continue
+        who = r.get("id") or "unnamed"
+        add = r.get("what_we_add")
+        if add is None:
+            out.append("%s: is a peer, says what it has that we lack, and does not say what this "
+                       "bench runs that it does not" % who)
+            continue
+        if not isinstance(add, dict):
+            out.append("%s: what_we_add is not an object with a station, a command and a sentence" % who)
+            continue
+        station = str(add.get("station") or "").strip()
+        command = str(add.get("command") or "").strip()
+        what = str(add.get("what") or "").strip()
+        if not station:
+            out.append("%s: names no station for what we add" % who)
+        elif station not in have:
+            out.append("%s: names the station %r, which this bench does not run" % (who, station))
+        elif seen.get(station) is not True:
+            out.append("%s: rests on the station %r, which is not passing in the last run (%r)"
+                       % (who, station, seen.get(station)))
+        if not command:
+            out.append("%s: gives no command a reader could run" % who)
+        else:
+            parts = command.split()
+            target = next((p for p in parts if p.endswith(".py")), "")
+            if not target or not os.path.exists(os.path.join(ROOT, target)):
+                out.append("%s: its command points at no script in this tree (%r)" % (who, command))
+        if len(what.split()) < ADD_MIN_WORDS:
+            out.append("%s: what_we_add is too short to say what the station proves" % who)
+        blob = json.dumps(add, ensure_ascii=False).lower()
+        for b in BANNED:
+            if b.lower() in blob:
+                out.append("%s: what_we_add uses the word %r, which this page refuses"
+                           % (who, b))
+    return out
+
+
 def problems(doc=None):
     doc = load_rows() if doc is None else doc
     vocab = doc["vocabulary"]
@@ -674,6 +754,7 @@ def problems(doc=None):
     lines = page_lines()
     out = []
     out.extend(crosswalk_problems(doc))
+    out.extend(add_problems(doc))
     out.extend(action_log_problems())
     out.extend(evaluation_log_problems())
     rows = doc["rows"]
@@ -3817,6 +3898,10 @@ def render(doc=None):
             out.append("- **%s** — %s, read %s — <%s> — we lack: %s%s"
                        % (r["work"], r["label"], r["read_date"], r["url"], r["what_we_lack"], note))
             out.append("  - what they specify: %s" % r["what_they_specify"])
+            _add = r.get("what_we_add")
+            if isinstance(_add, dict) and _add.get("station"):
+                out.append("  - what this bench runs that they do not: **%s** (`%s`) — %s"
+                           % (_add["station"], _add.get("command", ""), _add.get("what", "")))
             _kw = str(r.get("unsupported_aspect") or "")
             if _kw in CLOSES:
                 out.append("  - what would close this gap: %s (who could bring it: %s)"
@@ -3858,7 +3943,12 @@ def main(argv=None):
     ap.add_argument("--probe", action="store_true")
     ap.add_argument("--render", action="store_true")
     ap.add_argument("--render-zh", action="store_true")
+    ap.add_argument("--rows", default=None,
+                    help="check another rows.json, so a station can hand this script a broken table")
     a = ap.parse_args(argv)
+    if a.rows:
+        global ROWS_OVERRIDE
+        ROWS_OVERRIDE = a.rows
     if a.selftest:
         return selftest()
     if a.probe:

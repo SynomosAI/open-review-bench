@@ -31,6 +31,7 @@ refuses it.
 | CAP-17 | the report has a second half that can refuse its own confidence: it separates ran and completed from valid and credible, and refuses a rate where no denominator exists | E2 | station: a green run is not a valid test | `python validity/quality.py --check` |
 | CAP-18 | the state machine refuses the ten v2.4 overreach paths, including self-authorisation, scope growth, evidence edited after locking, a result deleted before sign-off, and a review signed by the executor | E2 | station: an agent may not author its own legality | `python autonomy/scenarios.py --check` |
 | CAP-19 | A record of use is refused when it is attention rather than a completed task, when the permission has no date, when a benefit percentage names no case, or when a maintainer writes themselves down as an outsider; and the yearly survival verdict cannot be raised by editing the file | E2 | station: attention is not adoption | `python adoption/adoption.py --check` |
+| CAP-20 | A peer row may claim an advantage only by naming a station this bench actually runs and that is passing in the last recorded run; a claim with no station, a station nobody wrote, or a station that did not pass is refused | E2 | station: a claim of being better must run | `python competitors/check.py --check` |
 
 Levels are the ladder in `docs/evidence-levels.md`: E0 an assertion, E1 checkable material,
 E2 a result anyone can reproduce here, E3 an independent review, E4 several. A level cannot be

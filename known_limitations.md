@@ -24,6 +24,7 @@ history of that decision belongs in the commit, not in this table.
 | LIM-15 | Seven of the ten v2.3 quality items are UNKNOWN on purpose: no labelled population, no repeated sampling, no ground-truth bad cases, no recorded cost, no aggregated fixture count, no outside reproduction. The B report prints UNKNOWN where a number would be invented. | self |
 | LIM-16 | All ten v2.4 scenarios were walked by the operator who wrote the machine. The five powers have one holder, no authorisation service exists, L4 is declared but never exercised, and separation.separated is false in the declaration itself. | self |
 | LIM-17 | There are no external users, no independent contributors, no third-party implementations, no repeated use and no research output with a doi or an external anchor. The survival assessment therefore prints one yes of eight and the verdict 'partly demonstrated, not sustainable'. This module makes the zero visible and refuses fakes; it does not produce a user. | self |
+| LIM-18 | Each peer advantage is bound to a station of this bench, not to a head-to-head run of their tool and ours. No competitor was installed, and nothing here shows that our station would fail their case or that theirs would pass ours; the claim is only that we run a check they do not. | self |
 
 Two of these are the reason every capability above is capped at E2: no repository-level
 reproduction exists, and no second person has reviewed anything. Those are not project

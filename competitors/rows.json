@@ -516,7 +516,12 @@
    "quote_block_kinds": [],
    "quote_heading_between": [],
    "quote_parts": null,
-   "page_blocks": 152
+   "page_blocks": 152,
+   "what_we_add": {
+    "station": "a part may not grow without saying what it costs",
+    "command": "python complexity/complexity.py --check",
+    "what": "every part of this bench carries a purpose, a named requirement that called it into being, a contract a reader can run, and a debt entry with a review date; a part that belongs to no requirement fails the build"
+   }
   },
   {
    "id": "slsa",
@@ -598,7 +603,12 @@
    "quote_block_kinds": [],
    "quote_heading_between": [],
    "quote_parts": null,
-   "page_blocks": 56
+   "page_blocks": 56,
+   "what_we_add": {
+    "station": "tamper and delete drills",
+    "command": "python acceptance.py --ci",
+    "what": "the bench runs destructive drills against its own records and requires each edit, deletion and reordering to be detected, rather than asserting that the chain would notice"
+   }
   },
   {
    "id": "biscuit",
@@ -1015,7 +1025,12 @@
    "quote_block_kinds": [],
    "quote_heading_between": [],
    "quote_parts": null,
-   "page_blocks": 1
+   "page_blocks": 1,
+   "what_we_add": {
+    "station": "a shared format is not a shared verdict",
+    "command": "python interop/engine.py --check",
+    "what": "two engines reading one format are merged by subject, and the merge refuses to let one engine's pass erase another's fail, or to let an engine disappear from the record"
+   }
   },
   {
    "id": "rfc9943",
@@ -1595,7 +1610,12 @@
    "quote_block_kinds": [],
    "quote_heading_between": [],
    "quote_parts": null,
-   "page_blocks": 3
+   "page_blocks": 3,
+   "what_we_add": {
+    "station": "a green run is not a valid test",
+    "command": "python validity/quality.py --check",
+    "what": "ten quality items are reported as measured or unknown, a measured item needs a source file and a reproduce command, and the words valid and credible are refused while there are zero outside receipts"
+   }
   },
   {
    "id": "assay-metrics",
@@ -1685,7 +1705,12 @@
     "Open profile: privileged-mcp-action/v0",
     "privileged-mcp-action/v0 is a composition and verification contract over evidence records that already exist: what a privileged MCP tool call decided, what was observed of its effect, and what stays unproven."
    ],
-   "page_blocks": 312
+   "page_blocks": 312,
+   "what_we_add": {
+    "station": "the capability list is not larger than the evidence",
+    "command": "python trust/trust.py --check",
+    "what": "every capability statement is capped by the number of independent reproductions behind it, and the ceiling drops to E2 while that number is zero"
+   }
   },
   {
    "id": "touchstone",
@@ -1774,7 +1799,12 @@
     "Feature flags and targets",
     "touchstone-identity default: Ed25519 signing + verification, all platforms."
    ],
-   "page_blocks": 77
+   "page_blocks": 77,
+   "what_we_add": {
+    "station": "an asset may not move without a signature",
+    "command": "python ip/ip.py --check",
+    "what": "core assets are frozen by digest, and a change to one of them fails the run until someone re-signs it with a stated reason that lands in the history"
+   }
   },
   {
    "id": "rge-bench",
@@ -1855,7 +1885,12 @@
    "quote_block_kinds": [],
    "quote_heading_between": [],
    "quote_parts": null,
-   "page_blocks": 121
+   "page_blocks": 121,
+   "what_we_add": {
+    "station": "two machines agree, or someone says why",
+    "command": "python envmatrix/matrix.py --check",
+    "what": "each verdict carries the machine it came from, a difference between two runs must be explained, and the matrix states in the file that no environment is the reference one"
+   }
   },
   {
    "id": "verievals",
@@ -1939,7 +1974,12 @@
    "quote_block_kinds": [],
    "quote_heading_between": [],
    "quote_parts": null,
-   "page_blocks": 1
+   "page_blocks": 1,
+   "what_we_add": {
+    "station": "evidence survives an edit",
+    "command": "python acceptance.py --ci",
+    "what": "the record chain is walked from the first entry, and an entry whose bytes no longer hash to the digest recorded with it breaks the walk rather than being skipped"
+   }
   },
   {
    "id": "spdx-3-completeness",
@@ -2271,7 +2311,12 @@
    },
    "quote_choice": "The passed-over sentence says who is credited for each transition; the chosen sentence says what is signed, which is the object this row compares.",
    "abstention_reason": "different_subject",
-   "abstention_why": "the one sentence on the page that uses the word is about a cost ledger for spend per change, which is a different object from the chain head this row cites"
+   "abstention_why": "the one sentence on the page that uses the word is about a cost ledger for spend per change, which is a different object from the chain head this row cites",
+   "what_we_add": {
+    "station": "a report can be corrected without erasing it",
+    "command": "python reports/lifecycle.py --check",
+    "what": "a republished report keeps its earlier editions, says why it was republished, and a reader can see every edition rather than only the newest one"
+   }
   },
   {
    "id": "agt-audit-compliance",
@@ -2361,7 +2406,12 @@
    },
    "quote_choice": "The passed-over run is a hardening changelog with no record shape in it; the chosen run names the records themselves, which is what this row compares.",
    "abstention_reason": "different_subject",
-   "abstention_why": "the page's uses of the word sit in a product menu and in a changelog line about hardening, neither of which describes a record object"
+   "abstention_why": "the page's uses of the word sit in a product menu and in a changelog line about hardening, neither of which describes a record object",
+   "what_we_add": {
+    "station": "delegation chains",
+    "command": "python delegation/chain_check.py --check",
+    "what": "a chain of delegated authority may only narrow, and widening scope, extending expiry, raising budget or exceeding depth is refused with a named code at each hop"
+   }
   },
   {
    "id": "allowly-readme",
@@ -2446,7 +2496,12 @@
    "quote_flaps": false,
    "page_is_dynamic": false,
    "unmeasured_reason": null,
-   "last_good": null
+   "last_good": null,
+   "what_we_add": {
+    "station": "an agent may not author its own legality",
+    "command": "python autonomy/scenarios.py --check",
+    "what": "ten ways of granting yourself permission are walked against a state machine that refuses each one, including self-review, self-authorisation and a forged claim of independence"
+   }
   }
  ],
  "bodies_moved": [],
