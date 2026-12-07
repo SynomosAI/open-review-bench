@@ -2084,12 +2084,19 @@ def s_report_binding():
     os.makedirs(tmp)
     base = json.load(open(os.path.join(HERE, "acceptance_report.json"), encoding="utf-8"))
 
+    # A released archive has no .git, so a reader there cannot ask which commit holds the tree.
+    # The station then judges each copy against the report it came from, which keeps the two
+    # refusals working and does not pretend a checkout exists.
+    checkout = run(["git", "-C", HERE, "rev-parse", "HEAD"])["rc"] == 0
+    ref = os.path.join(HERE, "acceptance_report.json")
+    extra = [] if checkout else ["--against", ref]
+
     def broken(name, mutate):
         d = json.loads(json.dumps(base))
         mutate(d)
         p = os.path.join(tmp, name + ".json")
         json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-        return run([PY, os.path.join("binding", "binding.py"), "--check", "--report", p])
+        return run([PY, os.path.join("binding", "binding.py"), "--check", "--report", p] + extra)
 
     def another_commit(d):
         d["binding"]["tested_commit_sha"] = "0" * 40
@@ -2108,12 +2115,16 @@ def s_report_binding():
     refused_dirty = e["rc"] != 0 and "it is" in (e["out"] + e["err"])
     refused_word = f["rc"] != 0 and "not one of" in (f["out"] + f["err"])
 
+    # The honest report itself is not asked to match this checkout: it is the report of the
+    # previous run, and this run's report is written after every station has spoken. That question
+    # is the structure check above, which the report of today can answer.
     ok = (a["rc"] == 0 and b["rc"] == 0 and refused_sha and refused_dirty and refused_word)
     bd = base.get("binding") or {}
-    note = ("the report names %s, tree %s, run %s; five status words and four broken copies "
-            "refused" % ((bd.get("tested_commit_sha") or "no commit")[:12],
-                         "dirty" if bd.get("tree_dirty") else "clean",
-                         bd.get("run_id") or "no run id")
+    where = "a checkout" if checkout else "the report beside it"
+    note = ("the report names %s, tree %s, run %s, judged against %s; five status words and "
+            "four broken copies refused" % ((bd.get("tested_commit_sha") or "no commit")[:12],
+                                            "dirty" if bd.get("tree_dirty") else "clean",
+                                            bd.get("run_id") or "no run id", where)
             if ok else "; ".join(x for x in [(a["out"] + a["err"]).strip()[-100:],
                                              (b["out"] + b["err"]).strip()[-100:],
                                              "sha=%s" % refused_sha, "dirty=%s" % refused_dirty,

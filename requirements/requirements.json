@@ -642,6 +642,10 @@
         {
           "on": "2026-12-07",
           "why": "the self-test now reads a stub in which every station passed, so a red run cannot make a well-formed table look malformed"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "the limitation list gained LIM-21 and the binding checker gained a path for readers without a checkout"
         }
       ]
     },

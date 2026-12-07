@@ -396,6 +396,12 @@
    "owner": "self",
    "statement": "The binding block is written by the same process that ran the battery, so anyone with write access can edit the report and the block together: it shows diligence, not honesty. What resists that is the report signature and the publish parity check, not this block. And no outside reader has yet checked a binding end to end; every one of these reports was produced by one operator on one machine.",
    "closes_gap": "GAP-8E750B"
+  },
+  {
+   "id": "LIM-21",
+   "owner": "self",
+   "statement": "A released archive has no .git, so a reader who unpacks the zip cannot ask which commit holds the tree. There the binding is judged against the report beside it: a copy that names another commit or the wrong dirtiness is refused, but two files can be wrong together. Confirming the commit independently needs a checkout or a signature verified against a published fingerprint, and the archive carries only the second.",
+   "closes_gap": null
   }
  ],
  "issues": [

@@ -12,9 +12,17 @@ that is not one of the five words.
 
     python binding/binding.py --check                        read acceptance_report.json
     python binding/binding.py --check --report <path>        read another copy
+    python binding/binding.py --check --against <path>       judge the copy against another report
+                                                             when there is no checkout to compare with
     python binding/binding.py --check --require-clean        also refuse a dirty tree and a run
                                                              that did not come from CI
     python binding/binding.py --selftest                     five broken reports, all refused
+
+--against exists because a released archive has no .git. A reader who unpacks the zip cannot ask
+which commit holds the tree, so the cheap lies about the commit and about dirtiness would go
+unrefused and the station that sends doctored copies back would fail for the wrong reason. Judging
+a copy against the report beside it keeps those two refusals working without a checkout. It is
+weaker than a checkout and says so: two files that agree can both be wrong together.
 
 What this does not do: it does not prove the report is the one CI produced. Anyone can edit a
 report and its binding block together. What makes that hard is the signature in reports/ and the
@@ -168,14 +176,49 @@ def selftest():
     checks["counts_that_disagree_with_the_list"] = any("status_counts says 3 PASS" in p
                                                        for p in problems(skewed, "a" * 40, False))
 
+    # The same two refusals have to work where a reader has no checkout: judge the copy against the
+    # report beside it. A release archive is exactly that reader, so this path is exercised by
+    # writing the two files out and running the command the reader would run.
+    import contextlib
+    import io
+    import tempfile
+
+    d = tempfile.mkdtemp(prefix="orb-binding-")
+    ref = os.path.join(d, "reference.json")
+    # The reference is the same report on a tree that was dirty, which is the ordinary case: a
+    # station's copies are written into _acc/ before anything is committed.
+    dirty_ref = mutate(lambda x: x["binding"].update({"tree_dirty": True}))
+    json.dump(dirty_ref, open(ref, "w", encoding="utf-8"), ensure_ascii=False)
+
+    def against(doc, name):
+        p = os.path.join(d, name + ".json")
+        json.dump(doc, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            r = main(["--check", "--report", p, "--against", ref])
+        return r, buf.getvalue()
+
+    r1, o1 = against(dirty_ref, "same")
+    checks["a_copy_that_agrees_with_the_report_beside_it"] = r1 == 0
+    r2, o2 = against(stale, "stale")
+    checks["a_copy_that_disagrees_with_the_report_beside_it"] = (
+        r2 != 0 and "stale or belongs to another tree" in o2)
+    r3, o3 = against(lie, "lie")
+    checks["a_copy_whose_dirtiness_disagrees_with_the_report_beside_it"] = (
+        r3 != 0 and "it is dirty" in o3)
+
     ok = all(checks.values())
     for k, v in checks.items():
-        if k == "a_clean_report_is_accepted":
-            print("%-46s %s" % (k, "accepted" if v else "NOT ACCEPTED"))
+        if k in ("a_clean_report_is_accepted", "a_copy_that_agrees_with_the_report_beside_it"):
+            print("%-48s %s" % (k, "accepted" if v else "NOT ACCEPTED"))
         else:
-            print("%-46s %s" % (k, "refused" if v else "NOT REFUSED"))
-    refused = sum(1 for k, v in checks.items() if v and k != "a_clean_report_is_accepted")
-    print("%d of %d refusals, and the clean one accepted" % (refused, len(checks) - 1))
+            print("%-48s %s" % (k, "refused" if v else "NOT REFUSED"))
+    agreed = sum(1 for k, v in checks.items()
+                 if k in ("a_clean_report_is_accepted", "a_copy_that_agrees_with_the_report_beside_it") and v)
+    refused = sum(1 for k, v in checks.items() if v and k not in (
+        "a_clean_report_is_accepted", "a_copy_that_agrees_with_the_report_beside_it"))
+    print("%d of %d refusals, and %d of 2 agreements accepted"
+          % (refused, len(checks) - 2, agreed))
     return 0 if ok else 1
 
 
@@ -189,6 +232,9 @@ def main(argv=None):
                     help="check the report's own fields and not the tree; a station uses this so "
                          "that a report written before a commit is not called stale by the very run "
                          "that wrote it")
+    ap.add_argument("--against", default=None,
+                    help="judge the commit and the dirtiness against another report rather than a "
+                         "checkout; for a released archive, where there is no .git to ask")
     a = ap.parse_args(argv)
     if a.selftest:
         return selftest()
@@ -200,6 +246,14 @@ def main(argv=None):
     if a.structure_only:
         bad = problems(doc, None, None)
         bad = [p for p in bad if "no checkout here" not in p]
+    elif a.against:
+        try:
+            ref = json.load(open(a.against, encoding="utf-8")).get("binding") or {}
+        except OSError:
+            print("no reference report at %s" % a.against)
+            return 2
+        bad = problems(doc, ref.get("tested_commit_sha"), ref.get("tree_dirty"),
+                       require_clean=a.require_clean)
     else:
         sha, dirty = truth()
         bad = problems(doc, sha, dirty, require_clean=a.require_clean)
