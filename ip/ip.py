@@ -72,19 +72,27 @@ def save(p, obj):
         f.write(json.dumps(obj, ensure_ascii=False, indent=1) + "\n")
 
 
-def sha_file(rel):
-    """The digest of the bytes the repository publishes, not of the bytes this checkout holds.
+def _portable(data):
+    """The bytes as the repository means them: a text file is its LF form, on every host.
 
-    A Windows checkout with `core.autocrlf` writes CRLF while the blob in the commit is LF, so
-    freezing the working tree recorded a hash that only that machine could reproduce; the same freeze
-    then read as "the asset moved" on Linux, and that false red cost three runs. The committed blob
-    is the same bytes on every platform, so it is what is hashed; a file that is not committed yet
-    falls back to the working tree.
+    The working tree, the committed blob and a clean-room copy with no `.git` are three copies of one
+    file, and they differ by line endings depending on who wrote them. Hashing any one of them
+    byte-for-byte freezes a value that only that copy reproduces -- which is how a correct freeze read
+    as "the asset moved" on Linux. Text is normalised to LF; anything that is not UTF-8 is left alone.
     """
+    try:
+        data.decode("utf-8")
+    except UnicodeDecodeError:
+        return data
+    return data.replace(b"\r\n", b"\n")
+
+
+def sha_file(rel):
+    """The digest of the bytes the repository publishes, not of the bytes this checkout holds."""
     try:
         blob = subprocess.run(["git", "-C", ROOT, "cat-file", "blob", "HEAD:%s" % rel],
                               capture_output=True, check=True).stdout
-        return hashlib.sha256(blob).hexdigest()
+        return hashlib.sha256(_portable(blob)).hexdigest()
     except Exception:
         pass
     p = os.path.join(ROOT, rel)

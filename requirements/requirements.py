@@ -42,29 +42,38 @@ def parse_date(s):
         return None
 
 
-def sha(path):
-    """The digest of the bytes the repository publishes, not of the bytes this checkout holds.
+def _portable(data):
+    """The bytes as the repository means them: a text file is its LF form, on every host.
 
-    A Windows checkout with `core.autocrlf` writes CRLF into the working tree while the blob in the
-    commit is LF. Hashing the working tree therefore records a value only the machine that signed it
-    can reproduce, and the same binding goes red on Linux the moment it is pushed -- which is how
-    three separate runs were lost before anyone read the message. `git cat-file blob HEAD:<path>` is
-    the same bytes everywhere, so that is hashed when the file is committed; a file that is not
-    committed yet falls back to the working tree, and that fallback is the caller's business.
+    Three copies of the same file exist and only one of them is the file: the working tree (CRLF on
+    Windows with autocrlf), the blob (LF), and a clean-room copy with no `.git` at all (whichever the
+    copier wrote). Hashing any one of them byte-for-byte makes the binding true on one machine and
+    false on the next -- which is how a signature that was correct went red on Linux, and how the same
+    signature went red again in the clean-room runner. Normalising text to LF is the only rule all
+    three copies satisfy. A file that is not UTF-8 text is left exactly as it is.
     """
+    try:
+        data.decode("utf-8")
+    except UnicodeDecodeError:
+        return data
+    return data.replace(b"\r\n", b"\n")
+
+
+def sha(path):
+    """The digest of the bytes the repository publishes, not of the bytes this checkout holds."""
     h = hashlib.sha256()
     rel = os.path.relpath(os.path.abspath(path), os.path.abspath(ROOT))
     try:
         blob = subprocess.run(["git", "-C", ROOT, "cat-file", "blob", "HEAD:%s" % rel.replace(os.sep, "/")],
                               capture_output=True, check=True).stdout
-        h.update(blob)
+        h.update(_portable(blob))
         return h.hexdigest()
     except Exception:
         pass
     try:
         with open(path, "rb") as f:
             for chunk in iter(lambda: f.read(65536), b""):
-                h.update(chunk)
+                h.update(_portable(chunk))
         return h.hexdigest()
     except OSError:
         return ""

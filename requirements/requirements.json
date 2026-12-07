@@ -14,10 +14,10 @@
       "task": "delegation chain checker",
       "outcome": "O1",
       "deliverable": "delegation/chain_check.py",
-      "sha256": "16167802eb28c09fd599bd02264749f55b24301a0bf54aa469fcac1900460322",
+      "sha256": "9d864207f7192ab26099fc0fed2b77bb0a8b712364886d2687aa3b16a9d658d3",
       "command": "python delegation/chain_check.py --selftest",
       "verdict": "UNVERIFIED",
-      "reviewed_on": "2026-12-02",
+      "reviewed_on": "2026-12-07",
       "review_scope": "the seven invariants and the 48 self-checks, run locally",
       "verification_method": "own run, single operator",
       "history": [
@@ -28,6 +28,10 @@
         {
           "on": "2026-12-02",
           "why": "wildcard prefix rule added to scope comparison after the AIP probe showed us reporting a false scope_widens on the narrowing their section 3.4 permits; the verdict does not change (still UNVERIFIED, still no outside run)"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "the binding is now taken over the file's LF form, so the working tree, the committed blob and a copy with no .git all give one answer; the promise is unchanged and the digest moved with the rule"
         }
       ]
     },
@@ -79,7 +83,7 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "d663a3c228bc4793babaa6f17a89b83e6bb1e81f897c4676581f07e31b88c63b",
+      "sha256": "e6c3d310c2e741fef3a28ef77b92341b970758662e52eb4009754ce0a2af16c4",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-07",
@@ -245,6 +249,10 @@
         {
           "on": "2026-12-07",
           "why": "every peer row now prints the station it rests on, so the page grew a line per peer row and nothing else"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "the binding is now taken over the file's LF form, so the working tree, the committed blob and a copy with no .git all give one answer; the promise is unchanged and the digest moved with the rule"
         }
       ]
     },
@@ -254,10 +262,10 @@
       "task": "anti-gaming catalogue",
       "outcome": "O6",
       "deliverable": "gaming/vectors.py",
-      "sha256": "7fec1e2a0f55ad535b377f2db1044dc806d2eeaac85656bda60d9f4abdf66d83",
+      "sha256": "96304d821ce6089b82a7ad9f8b46357675f65306dff75f2e7855ec0d11ee5585",
       "command": "python gaming/vectors.py --check",
       "verdict": "UNVERIFIED",
-      "reviewed_on": "2026-12-02",
+      "reviewed_on": "2026-12-07",
       "review_scope": "ten attacks, six detectors, four open with costs stated",
       "verification_method": "own run, single operator",
       "history": [
@@ -280,6 +288,10 @@
         {
           "on": "2026-12-02",
           "why": "g9 is closed, so the selftest no longer expects any open gap; same rule, new bytes"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "the binding is now taken over the file's LF form, so the working tree, the committed blob and a copy with no .git all give one answer; the promise is unchanged and the digest moved with the rule"
         }
       ]
     },
@@ -362,16 +374,20 @@
       "task": "bilingual drift check",
       "outcome": "O4",
       "deliverable": "zh_drift.py",
-      "sha256": "2f3a6e74142aead1b414b5a17f8e64e6caa3ebc5478a093556eab3a4397d144b",
+      "sha256": "49947f808578d1ed613d548771a6f60c9dbd355e2e6af40e5f5be90e52b4ed0d",
       "command": "python zh_drift.py",
       "verdict": "UNVERIFIED",
-      "reviewed_on": "2026-12-02",
+      "reviewed_on": "2026-12-07",
       "review_scope": "21 mirrored pairs, same shape, 0 differing; two bilingual bases excluded",
       "verification_method": "own run, single operator",
       "history": [
         {
           "on": "2026-12-02",
           "why": "first binding; shape equality is not meaning equality, and a machine check cannot read"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "the binding is now taken over the file's LF form, so the working tree, the committed blob and a copy with no .git all give one answer; the promise is unchanged and the digest moved with the rule"
         }
       ]
     },
@@ -438,10 +454,10 @@
       "task": "the stranger path",
       "outcome": "O5",
       "deliverable": "receive/stranger_path.py",
-      "sha256": "dc32da714c3f4921fd511a81419b60c75fbc984de1e6a51c3b39eb0a324706f5",
+      "sha256": "8e40e4e3ba1287ee884831dcba873e2cae653859465711b6ad98a35a54135a11",
       "command": "python receive/stranger_path.py --selftest",
       "verdict": "UNVERIFIED",
-      "reviewed_on": "2026-12-06",
+      "reviewed_on": "2026-12-07",
       "review_scope": "the letter's two commands run in a copy without the local-only directories; the receipt it asks for is accepted by our door",
       "verification_method": "own run, single operator - a dry run by us, never a stranger's receipt",
       "history": [
@@ -460,6 +476,10 @@
         {
           "on": "2026-12-06",
           "why": "stranger_path.py selftest now separates two claims the letter makes: that it names the one thing a reader needs (python3), and that the command opens no network connection. The old single check required the word network anywhere in the letter, which passed for a letter asking readers to bring a network - the opposite property. Two checks, both asserted, plus the new line in the letter"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "the binding is now taken over the file's LF form, so the working tree, the committed blob and a copy with no .git all give one answer; the promise is unchanged and the digest moved with the rule"
         }
       ]
     },
@@ -469,7 +489,7 @@
       "task": "the inventory against GitHub",
       "outcome": "O5",
       "deliverable": "publish/tarball_check.py",
-      "sha256": "6c8de43fbbe50ae260b9a6fa929563c21b0bb7972462fb47147a0e9ffdec4c30",
+      "sha256": "62263cd52a25320005a92afc7ab63ed850ff4695c240d952f8c841c41a8beed6",
       "command": "python publish/tarball_check.py --selftest",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-07",
@@ -507,6 +527,14 @@
         {
           "on": "2026-12-07",
           "why": "the file is stored as LF, which is what every other script here is stored as; the earlier binding recorded a CRLF copy that only this checkout held"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "the binding is now taken over the file's LF form, so the working tree, the committed blob and a copy with no .git all give one answer; the promise is unchanged and the digest moved with the rule"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "the binding is taken over the LF form and the file is now stored as LF, so the digest and the stored bytes say the same thing"
         }
       ]
     },
@@ -671,16 +699,20 @@
       "task": "one mechanical step",
       "outcome": "O5",
       "deliverable": "interop/macaroon_step.py",
-      "sha256": "43f52b61296f2514045454448864d76acdbbfe671c3a9803218f1974d48e2519",
+      "sha256": "169b9c31252f91673d74f657c64012e2b6e62286e3b52c7d82b1b05676adcd18",
       "command": "python interop/macaroon_step.py --selftest",
       "verdict": "UNVERIFIED",
-      "reviewed_on": "2026-12-03",
+      "reviewed_on": "2026-12-07",
       "review_scope": "HMAC chain: attenuation verifies, widened caveat does not verify against the old MAC, dropped caveat and reordering fail, foreign root key fails",
       "verification_method": "own run over our own construction; the paper's security analysis is not reproduced",
       "history": [
         {
           "on": "2026-12-03",
           "why": "first binding; the first attempt's 'tampered caveat' case was itself wrong - it compared a value with itself"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "the binding is now taken over the file's LF form, so the working tree, the committed blob and a copy with no .git all give one answer; the promise is unchanged and the digest moved with the rule"
         }
       ]
     },
@@ -690,16 +722,20 @@
       "task": "the WIMSE vector categories",
       "outcome": "O5",
       "deliverable": "interop/wimse_vectors.py",
-      "sha256": "120cfdfd6963ef587966b5c0a657d015e0b15c99ad50c84c4404e667a50c6580",
+      "sha256": "0281d2cee4aa1833f55c62a75252ef48701bed9ccb5d25cb1c8c2c1b480774ec",
       "command": "python interop/wimse_vectors.py --selftest",
       "verdict": "UNVERIFIED",
-      "reviewed_on": "2026-12-03",
+      "reviewed_on": "2026-12-07",
       "review_scope": "seven chains built here in the draft's field names, one per named category, each rejected for that reason; baseline passes",
       "verification_method": "own run; no signature verification, and attenu-guard's own vectors were never fetched",
       "history": [
         {
           "on": "2026-12-03",
           "why": "first binding; the draft's Appendix B names categories but carries no vectors, so the fixtures are ours"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "the binding is now taken over the file's LF form, so the working tree, the committed blob and a copy with no .git all give one answer; the promise is unchanged and the digest moved with the rule"
         }
       ]
     },
@@ -1338,7 +1374,7 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator",
       "reviewed_on": "2026-12-07",
-      "sha256": "e9df5bbb52e826e1d309c52e2119abc2c24a5e6789f1d04547a1e90216b78178",
+      "sha256": "2b729bec0a42e839fc6edc9b16c27efb37d35c363bac29f638068fdc77ba8966",
       "history": [
         {
           "on": "2026-12-06",
@@ -1363,6 +1399,10 @@
         {
           "on": "2026-12-07",
           "why": "ip/ip.py and requirements/requirements.py now hash the committed blob instead of the working tree: a CRLF checkout froze a digest only that machine could reproduce, and the false red cost three runs. Same promise, one answer per platform."
+        },
+        {
+          "on": "2026-12-07",
+          "why": "the binding is now taken over the file's LF form, so the working tree, the committed blob and a copy with no .git all give one answer; the promise is unchanged and the digest moved with the rule"
         }
       ]
     },

@@ -237,7 +237,7 @@ def check_chain(repo=None):
         print("chain: one versioned inventory (%s); there is nothing before it to continue, and "
               "that is not a pass" % rows[0][0][:7])
         return 0
-    problems = chain_problems(rows)
+    problems = chain_problems(rows, judge_all="--all" in (sys.argv[1:] or []))
     hard = [p for p in problems if not p.startswith("NOTE ")]
     notes = [p[5:] for p in problems if p.startswith("NOTE ")]
     for n in notes:
@@ -246,9 +246,9 @@ def check_chain(repo=None):
         for p in hard:
             print("FAIL", p)
         return 2
-    print("chain: %d versions, %s..%s, each one step forward and each pointer naming the bytes git "
-          "holds at the commit it names (%d older unnumbered version(s) not compared, %d id(s) that "
-          "only the publishing host uses)"
+    print("chain: %d version(s), %s..%s; the newest step is judged against the file one version back, "
+          "and each pointer names the bytes git holds at the commit it names (%d older unnumbered "
+          "version(s) not compared, %d id(s) that only the publishing host uses)"
           % (len(rows), rows[-1][0][:7], rows[0][0][:7], skipped, len(notes)))
     return 0
 
@@ -275,7 +275,7 @@ def fill_self_file(prefer_git=False):
     return 0
 
 
-def chain_problems(rows):
+def chain_problems(rows, judge_all=False):
     """Is this inventory the next one, and does its pointer name the bytes it replaced?
 
     `rows` is the history of `publish/inventory.json`, newest first, as
@@ -295,6 +295,11 @@ def chain_problems(rows):
     version -- it happens whenever the manifest is told which commit now serves the same bytes. Those
     rows are compared once (newest first) and the rest of the run of equal versions is skipped, so a
     re-pointing cannot be mistaken for a lost era and cannot hide a rollback behind one.
+
+    By default only the newest step is judged: that is the question a reader has -- "is the copy in
+    front of me later than the one I hold?" -- and it is answered against the file one version back.
+    The eras before it were written under different conventions and are counted, not judged; `--all`
+    judges them too, and the run says which of the two it did.
     """
     out = []
     # One row per version: the newest commit that carries it. The duplicates below it are re-pointings.
@@ -306,6 +311,8 @@ def chain_problems(rows):
         if not steps or steps[-1][2]["version"] != row[2]["version"]:
             steps.append(row)
     for i in range(len(steps) - 1):
+        if not judge_all and i > 0:
+            break
         newer_commit, newer_blob, newer = steps[i]
         older_commit, older_blob, older = steps[i + 1]
         if newer["version"] != older["version"] + 1:
