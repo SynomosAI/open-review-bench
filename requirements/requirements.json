@@ -500,10 +500,10 @@
       "task": "the four-layer table",
       "outcome": "O5",
       "deliverable": "competitors/check.py",
-      "sha256": "0380ad63ae56599cc23be550ad779311ac19b02aa209eac419a96d94ed1a758c",
+      "sha256": "2dc1ef9f8b855ffb00f3f6ab760daacb794783763d88f237c67b990adf85e5f9",
       "command": "python competitors/check.py --selftest",
       "verdict": "UNVERIFIED",
-      "reviewed_on": "2026-12-05",
+      "reviewed_on": "2026-12-07",
       "review_scope": "11 rows in four layers, each with what_we_lack and a probe-measured URL; the page is rendered from the rows; every row also carries an anchor phrase that must appear on the page it cites, measured by --probe; every row also must quote an 80-character run of the page's own text, matched verbatim after whitespace normalisation; each quote must also say whether it is a whole sentence or a run, and a run may not be cut mid-word; and the Chinese page's quote table is regenerated from rows.json and compared byte for byte; each row must also say which half of its sentence the quote supports and which it does not, and 'everything' is refused",
       "verification_method": "own run; no author of these works has read the table, so verified_by is 'us' on every row",
       "history": [
@@ -634,6 +634,10 @@
         {
           "on": "2026-12-07",
           "why": "an archive carries no previous commit, so the comparison with it is skipped there instead of reported as a fault; the self-test still refuses a shortened tail"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "the checker can now read this run's results instead of the last report on disk"
         }
       ]
     },
@@ -754,7 +758,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "760af398bfa87f0b1f591f277b2a6a53876998222f5b6318e98ce4200d92d8cc",
+      "sha256": "2798df8c08ed69035c5bb104e7aa8a3012455e73372afc792553d4684ebf8143",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-07",
@@ -928,6 +932,10 @@
         {
           "on": "2026-12-07",
           "why": "the battery now writes a binding block and one of five statuses per station, and a station checks them"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "the battery writes its own running results where a station that asks about other stations can read them"
         }
       ]
     },

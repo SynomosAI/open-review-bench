@@ -1,20 +1,20 @@
 {
  "schema": "orb.acceptance/2",
- "at": "2026-12-07T13:28:42+0800",
+ "at": "2026-12-07T13:45:06+0800",
  "binding": {
-  "tested_commit_sha": "81fcdc40c8f1dcef5f456a3d6865191e85c6a7de",
+  "tested_commit_sha": "e2b35b4f61307497d371deebfab1c474b8cde5ab",
   "tree_dirty": true,
-  "run_id": "local-2026-12-07T13:27:18+0800",
+  "run_id": "local-2026-12-07T13:43:35+0800",
   "workflow": null,
   "ref": null,
   "python": "3.13.18",
   "platform": "win32",
-  "started_at": "2026-12-07T13:27:18+0800",
-  "finished_at": "2026-12-07T13:28:42+0800"
+  "started_at": "2026-12-07T13:43:35+0800",
+  "finished_at": "2026-12-07T13:45:06+0800"
  },
  "status_counts": {
-  "PASS": 49,
-  "FAIL": 2,
+  "PASS": 47,
+  "FAIL": 4,
   "NOT_APPLICABLE": 0,
   "UNKNOWN": 0,
   "BLOCKED": 0
@@ -235,9 +235,9 @@
    "station": "lifecycle increment",
    "status": "PASS",
    "ok": true,
-   "detail": "169 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "170 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 169,
+    "events": 170,
     "problems": 0
    }
   },
@@ -346,10 +346,10 @@
    "station": "the bench finds its own contradictions",
    "status": "PASS",
    "ok": true,
-   "detail": "10 checks, 2 gaps; 10 check(s), 2 gap(s); 0 problem; self-test 7/7",
+   "detail": "10 checks, 3 gaps; 10 check(s), 3 gap(s); 0 problem; self-test 7/7",
    "extra": {
     "checks": 10,
-    "gaps": 2,
+    "gaps": 3,
     "problems": 0
    }
   },
@@ -377,9 +377,9 @@
    "station": "a report can be corrected without erasing it",
    "status": "PASS",
    "ok": true,
-   "detail": "169 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "170 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 169,
+    "events": 170,
     "problems": 0
    }
   },
@@ -395,9 +395,9 @@
   },
   {
    "station": "two machines agree, or someone says why",
-   "status": "PASS",
-   "ok": true,
-   "detail": "2 run(s), 0 problem(s); self-test 8/8, 2 runs, 36 stations, 36 agree, 0 differ",
+   "status": "FAIL",
+   "ok": false,
+   "detail": "2 run(s), 0 problem(s); self-test 8/8; independent runner rc=1  ] | }, 2 runs, 36 stations, 36 agree, 0 differ",
    "extra": {}
   },
   {
@@ -411,14 +411,14 @@
    "station": "the capability list is not larger than the evidence",
    "status": "FAIL",
    "ok": false,
-   "detail": "22 capabilities, 20 limitations, 1 issues, ceiling E2; 2 problem; self-test 10/12, ceiling E2 from 0 reproduction(s)",
+   "detail": "22 capabilities, 20 limitations, 1 issues, ceiling E2; 3 problem; self-test 10/12, ceiling E2 from 0 reproduction(s)",
    "extra": {}
   },
   {
    "station": "a part may not grow without saying what it costs",
    "status": "FAIL",
    "ok": false,
-   "detail": "72 modules, 2 core, 37 uncovered, 41 debt; 1 problem; self-test 8/9; BROKEN GAP-423BC7 is an open diagnosis gap and is not in the debt register",
+   "detail": "72 modules, 2 core, 37 uncovered, 41 debt; 2 problem; self-test 8/9; BROKEN GAP-423BC7 is an open diagnosis gap and is not in the debt register | BROKEN GAP-5ED1BD is an open diagnosis gap and is not in the debt register",
    "extra": {}
   },
   {
@@ -540,12 +540,12 @@
   },
   {
    "station": "a claim of being better must run",
-   "status": "PASS",
-   "ok": true,
-   "detail": "every one of the 11 peer rows names a check this bench runs, and three broken tables were refused on disk; 29 rows, 11 peer, 0 rows claiming to lack nothing",
+   "status": "FAIL",
+   "ok": false,
+   "detail": "on 'two machines agree, or someone says why', which is not passing in the last run (False); sing_its_verdict_row_is_caught\": true,\n    \"findings_are_read_from_the_module\": true\n  }\n}; dropped=True; invented=True; notpassing=True",
    "extra": {
-    "check": 0,
-    "selftest": 0,
+    "check": 2,
+    "selftest": 1,
     "claims": 11,
     "refused_drop": true,
     "refused_invented": true,
@@ -569,7 +569,7 @@
    "station": "a report must name the commit it ran on",
    "status": "PASS",
    "ok": true,
-   "detail": "the report names 81fcdc40c8f1, tree dirty, run local-2026-12-07T13:25:52+0800; five status words and four broken copies refused",
+   "detail": "the report names e2b35b4f6130, tree dirty, run local-2026-12-07T13:42:06+0800; five status words and four broken copies refused",
    "extra": {
     "selftest": 0,
     "structure": 0,
@@ -579,9 +579,9 @@
    }
   }
  ],
- "passed": 49,
+ "passed": 47,
  "skipped": 0,
- "failed": 2,
+ "failed": 4,
  "not_applicable": 0,
  "total": 51
 }

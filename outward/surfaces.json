@@ -549,7 +549,7 @@
   }
  },
  "commands": {
-  "count": 131,
+  "count": 132,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -1007,6 +1007,7 @@
     "trust_transparency_report.md"
    ],
    "reports/report.py --make": [
+    "diagnose/improvement_backlog.md",
     "docs/reports.md",
     "docs/reports.zh-CN.md"
    ],
@@ -1018,6 +1019,9 @@
     "docs/key-revocation.md",
     "docs/key-revocation.zh-CN.md",
     "trust/keys/README.md"
+   ],
+   "requirements/requirements.py --check": [
+    "diagnose/improvement_backlog.md"
    ],
    "schema_check.py": [
     "docs/formats-standard.md",
