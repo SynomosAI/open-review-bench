@@ -1,20 +1,20 @@
 {
  "schema": "orb.acceptance/2",
- "at": "2026-12-07T14:26:49+0800",
+ "at": "2026-12-07T14:31:24+0800",
  "binding": {
-  "tested_commit_sha": "1612eb5c19a2c24d5a25c3786e39d299c2cc1fc7",
+  "tested_commit_sha": "76dab4f09ba8f6243a169f38236259bb5f86245a",
   "tree_dirty": true,
-  "run_id": "local-2026-12-07T14:25:27+0800",
+  "run_id": "local-2026-12-07T14:30:02+0800",
   "workflow": null,
   "ref": null,
   "python": "3.13.18",
   "platform": "win32",
-  "started_at": "2026-12-07T14:25:27+0800",
-  "finished_at": "2026-12-07T14:26:49+0800"
+  "started_at": "2026-12-07T14:30:02+0800",
+  "finished_at": "2026-12-07T14:31:24+0800"
  },
  "status_counts": {
-  "PASS": 46,
-  "FAIL": 5,
+  "PASS": 47,
+  "FAIL": 4,
   "NOT_APPLICABLE": 0,
   "UNKNOWN": 0,
   "BLOCKED": 0
@@ -344,13 +344,13 @@
   },
   {
    "station": "the bench finds its own contradictions",
-   "status": "FAIL",
-   "ok": false,
-   "detail": "10 checks, 2 gaps; 10 check(s), 2 gap(s); 4 problem; self-test 7/7 -- BROKEN coverage is honest: report says PASS, now FAIL; BROKEN the gap registry no longer matches the checks; BROKEN self_diagnosis_report.md is stale",
+   "status": "PASS",
+   "ok": true,
+   "detail": "10 checks, 3 gaps; 10 check(s), 3 gap(s); 0 problem; self-test 7/7",
    "extra": {
     "checks": 10,
-    "gaps": 2,
-    "problems": 4
+    "gaps": 3,
+    "problems": 0
    }
   },
   {
@@ -387,7 +387,7 @@
    "station": "audit describes the run",
    "status": "PASS",
    "ok": true,
-   "detail": "6 audit files, commit aa3ce27, 51 stations; 0 problems, 32/50 stations agree",
+   "detail": "6 audit files, commit 57e7dfc, 51 stations; 0 problems, 32/50 stations agree",
    "extra": {
     "files": 6,
     "stations": 51
@@ -409,23 +409,23 @@
   },
   {
    "station": "the capability list is not larger than the evidence",
-   "status": "PASS",
-   "ok": true,
-   "detail": "22 capabilities, 21 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s)",
+   "status": "FAIL",
+   "ok": false,
+   "detail": "22 capabilities, 21 limitations, 1 issues, ceiling E2; 3 problem; self-test 10/12, ceiling E2 from 0 reproduction(s)",
    "extra": {}
   },
   {
    "station": "a part may not grow without saying what it costs",
-   "status": "PASS",
-   "ok": true,
-   "detail": "72 modules, 2 core, 37 uncovered, 41 debt; 0 problem; self-test 9/9",
+   "status": "FAIL",
+   "ok": false,
+   "detail": "72 modules, 2 core, 37 uncovered, 41 debt; 2 problem; self-test 8/9; BROKEN GAP-423BC7 is an open diagnosis gap and is not in the debt register | BROKEN GAP-5ED1BD is an open diagnosis gap and is not in the debt register",
    "extra": {}
   },
   {
    "station": "an asset may not move without a signature",
-   "status": "FAIL",
-   "ok": false,
-   "detail": "549 files, 4 class(es), 8 core asset(s); 3 problem; self-test 10/11; BROKEN core asset acceptance.py changed since it was frozen; re-sign or restore it | BROKEN core asset requirements/requirements.json changed since it was frozen; re-sign or restore it | BROKEN core asset trust/registry.",
+   "status": "PASS",
+   "ok": true,
+   "detail": "549 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11",
    "extra": {}
   },
   {
@@ -567,9 +567,9 @@
   },
   {
    "station": "a report must name the commit it ran on",
-   "status": "FAIL",
-   "ok": false,
-   "detail": "irtiness_disagrees_with_the_report_beside_it refused\n7 of 7 refusals, and 2 of 2 agreements accepted; 51 station(s) on c331e3ff25a8, tree dirty, run local-2026-12-07T14:12:42+0800; 0 problem(s); sha=True; dirty=True; word=True",
+   "status": "PASS",
+   "ok": true,
+   "detail": "the report names 76dab4f09ba8, tree dirty, run local-2026-12-07T14:28:37+0800, judged against a checkout; five status words and four broken copies refused",
    "extra": {
     "selftest": 0,
     "structure": 0,
@@ -579,9 +579,9 @@
    }
   }
  ],
- "passed": 46,
+ "passed": 47,
  "skipped": 0,
- "failed": 5,
+ "failed": 4,
  "not_applicable": 0,
  "total": 51
 }

@@ -1,6 +1,6 @@
-# Acceptance run 2026-12-07T14:26:49+0800
+# Acceptance run 2026-12-07T14:31:24+0800
 
-tested commit `1612eb5c19a2c24d5a25c3786e39d299c2cc1fc7`, tree dirty, run `local-2026-12-07T14:25:27+0800`, python 3.13.18 on win32.
+tested commit `76dab4f09ba8f6243a169f38236259bb5f86245a`, tree dirty, run `local-2026-12-07T14:30:02+0800`, python 3.13.18 on win32.
 
 | # | station | status | detail |
 |---|---|---|---|
@@ -33,16 +33,16 @@ tested commit `1612eb5c19a2c24d5a25c3786e39d299c2cc1fc7`, tree dirty, run `local
 | 27 | delegation chains | PASS | 7 chains, seven invariants, plus 3 chains written in AIP field names, all declared findings match; the two-page pdf is exactly what the script builds |
 | 28 | page links | PASS | "broken": 0, |
 | 29 | every python file parses | PASS | parses: tree clean, 17 self-checks (base64 in .py/.json/.md, truncation, non-UTF-8, jsonl per line, undeclared prose, tombstones) |
-| 30 | the bench finds its own contradictions | **FAIL** | 10 checks, 2 gaps; 10 check(s), 2 gap(s); 4 problem; self-test 7/7 -- BROKEN coverage is honest: report says PASS, now FAIL; BROKEN the gap registry no longer matches the checks; BROKEN self_diagnosis_report.md is stale |
+| 30 | the bench finds its own contradictions | PASS | 10 checks, 3 gaps; 10 check(s), 3 gap(s); 0 problem; self-test 7/7 |
 | 31 | evidence survives an edit | PASS | 2 evidence event(s); 0 problem; self-test 11/11 (edited blob, restored blob, retraction, citation after retraction, missing blob, orphan blob) |
 | 32 | report keeps the results apart | PASS | 1 report(s) in reports/; 0 problems; self-test 6/6 (GAP under PASS, PASS without hashes, E4 under maintainer, empty limitations, NOT_RUN under GRANTED) |
 | 33 | a report can be corrected without erasing it | PASS | 174 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report) |
-| 34 | audit describes the run | PASS | 6 audit files, commit aa3ce27, 51 stations; 0 problems, 32/50 stations agree |
+| 34 | audit describes the run | PASS | 6 audit files, commit 57e7dfc, 51 stations; 0 problems, 32/50 stations agree |
 | 35 | two machines agree, or someone says why | **FAIL** | 2 run(s), 0 problem(s); self-test 8/8; independent runner rc=1  ] / }, 2 runs, 36 stations, 36 agree, 0 differ |
 | 36 | failing is not the same as not being able to test | PASS | 11 states, 10 rules, 13 cases; 0 problem; self-test 14/14 |
-| 37 | the capability list is not larger than the evidence | PASS | 22 capabilities, 21 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s) |
-| 38 | a part may not grow without saying what it costs | PASS | 72 modules, 2 core, 37 uncovered, 41 debt; 0 problem; self-test 9/9 |
-| 39 | an asset may not move without a signature | **FAIL** | 549 files, 4 class(es), 8 core asset(s); 3 problem; self-test 10/11; BROKEN core asset acceptance.py changed since it was frozen; re-sign or restore it / BROKEN core asset requirements/requirements.json changed since it was frozen; re-sign or restore it / BROKEN core asset trust/registry. |
+| 37 | the capability list is not larger than the evidence | **FAIL** | 22 capabilities, 21 limitations, 1 issues, ceiling E2; 3 problem; self-test 10/12, ceiling E2 from 0 reproduction(s) |
+| 38 | a part may not grow without saying what it costs | **FAIL** | 72 modules, 2 core, 37 uncovered, 41 debt; 2 problem; self-test 8/9; BROKEN GAP-423BC7 is an open diagnosis gap and is not in the debt register / BROKEN GAP-5ED1BD is an open diagnosis gap and is not in the debt register |
+| 39 | an asset may not move without a signature | PASS | 549 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11 |
 | 40 | a requirement may not be called done without evidence | PASS | 81 requirements over 10 briefs; 10 accepted; 0 problem; self-test 8/8, 0 unfrozen |
 | 41 | a report that cannot be checked without us is not a credential | PASS | VERIFIED; signer self-test 10/10; one edited byte refused; a compromised key refused; a retirement dated later still lets the report stand |
 | 42 | a rule may not change without a version and a reason | PASS | rule register, 7 self-checks, one semantics id in checker/register/report, and a moved digest refused |
@@ -57,10 +57,9 @@ tested commit `1612eb5c19a2c24d5a25c3786e39d299c2cc1fc7`, tree dirty, run `local
   }
 }; dropped=True; invented=True; notpassing=True |
 | 50 | a module is where its record says | PASS | 72 entries, 35 STABLE and 37 EXPERIMENTAL, and three broken records were refused on disk; 6 of 6 fixtures refused |
-| 51 | a report must name the commit it ran on | **FAIL** | irtiness_disagrees_with_the_report_beside_it refused
-7 of 7 refusals, and 2 of 2 agreements accepted; 51 station(s) on c331e3ff25a8, tree dirty, run local-2026-12-07T14:12:42+0800; 0 problem(s); sha=True; dirty=True; word=True |
+| 51 | a report must name the commit it ran on | PASS | the report names 76dab4f09ba8, tree dirty, run local-2026-12-07T14:28:37+0800, judged against a checkout; five status words and four broken copies refused |
 
-46 of 51 stations passed.
+47 of 51 stations passed.
 
 ## What this does not prove
 

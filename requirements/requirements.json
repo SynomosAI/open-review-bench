@@ -1664,11 +1664,15 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator",
       "reviewed_on": "2026-12-07",
-      "sha256": "3333c194796385601e7c0ebeb6d6278432faf2b5acd8a89d535997c4324e790a",
+      "sha256": "cf58e045ab8d20f000c7dcd0b578cc9bd220ea48fa6265188fc96324b0f8f95f",
       "history": [
         {
           "on": "2026-12-07",
           "why": "a report that does not name its commit cannot be distinguished from one written about a different tree, and a skipped station read the same as a passing one"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "the binding checker gained the --against path and a ninth self-test"
         }
       ]
     }
