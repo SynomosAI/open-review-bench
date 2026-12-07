@@ -347,10 +347,10 @@
       "task": "outward surface declaration",
       "outcome": "O4",
       "deliverable": "outward_check.py",
-      "sha256": "0561441200dd8c88bec78deb98da5db9abcc637b2e8f90c23e3eb665cbb57a79",
+      "sha256": "fba1b5340ae1135add646f407f4e0dff64e658ef993b820a99883befaf9b2e5c",
       "command": "python outward_check.py --check",
       "verdict": "UNVERIFIED",
-      "reviewed_on": "2026-12-02",
+      "reviewed_on": "2026-12-07",
       "review_scope": "60 pages, 43 urls, 51 commands, recomputed against the tree",
       "verification_method": "own run, single operator",
       "history": [
@@ -365,6 +365,10 @@
         {
           "on": "2026-12-02",
           "why": "the page count scope now includes dot-directories other than .git, so the surface listing sees .github/ISSUE_TEMPLATE the way panorama already did"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "the paragraph about a probe that never finishes moved into the generator, so the page it renders carries it and the next regeneration keeps it; bound over the generator that now holds the words"
         }
       ]
     },
