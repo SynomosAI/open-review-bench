@@ -92,3 +92,23 @@ checked can silently replace is not a check on that party.
 This is now requirement R21, bound to `acceptance.py` at the bytes reviewed today. Like every other row
 here it carries the verdict `UNVERIFIED`: the evidence is our own run, by one operator, and no one outside
 has repeated it.
+
+## The run now reads back what it wrote
+
+Writing the report elsewhere settled what a committed copy means. It did not settle whether the report
+is *internally true*: one run printed a table of fifty-one PASS rows and, underneath it, the sentence
+"1 of 51 stations passed". Both came from the same list and disagreed, because the table asked a
+station's answer whether it was truthy and the count asked whether it was `True`. Nothing noticed,
+because the run never read its own output.
+
+`verify_report()` now does, twice. The JSON goes back through `binding/binding.py --structure-only` — an
+independent reader with its own fixtures — and the markdown is compared with the JSON cell by cell: every
+row's mark against that station's status, the row count against the station list, and the `N of M` in the
+summary against `passed` and `total`. A disagreement fails the run after the summary is printed, with the
+reader's own words quoted, so the contradiction lands in the log rather than in a file somebody quotes six
+weeks later.
+
+The point is not that markdown can be parsed. It is that a writer which never reads its own output has no
+way to notice that its two halves describe different runs — and any reader who does notice has to choose
+which half to believe. Four fixtures check the reader: a finished pair accepted, a summary number left
+behind refused, a flipped mark refused, a row missing from the table refused.
