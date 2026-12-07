@@ -113,6 +113,49 @@ def problems(rs, div):
             continue
         bad.append("divergence entry %s is pinned to a subject no report here is about; a stale explanation is a correction that was never re-read"
                    % key[:18])
+    bad.extend(digest_disagreements(rs))
+    bad.extend(fingerprint_contradictions(rs))
+    return bad
+
+
+def digest_disagreements(rs):
+    """The same named artifact, the same algorithm, two values: someone digested different bytes."""
+    bad = []
+    for key, members in groups(rs).items():
+        seen = {}
+        for m in members:
+            for s in (m["report"].get("subjects") or []):
+                if not isinstance(s, dict):
+                    continue
+                name = str(s.get("name") or "")
+                h = s.get("hashes") if isinstance(s.get("hashes"), dict) else {}
+                for algo, val in h.items():
+                    if algo not in engine.ALGOS:
+                        continue  # kept in the report, never counted as evidence here
+                    seen.setdefault((name, algo), {}).setdefault(val, []).append(m["file"])
+        for (name, algo), vals in seen.items():
+            if len(vals) > 1:
+                who = sorted({f for fs in vals.values() for f in fs})
+                bad.append("subject %s: %s has more than one %s (%s); the values are not opinions and there is "
+                           "nothing to weigh, so the reports are refused rather than merged"
+                           % (key[:18], name or "an unnamed subject", algo, ", ".join(who)))
+    return bad
+
+
+def fingerprint_contradictions(rs):
+    """verdict is inside the fingerprint's preimage, so equal fingerprints cannot carry different verdicts."""
+    bad = []
+    by_fp = {}
+    for r in rs:
+        fp = (r["report"].get("result_fingerprint") or {}).get(engine.FINGERPRINT_KEY)
+        if fp:
+            by_fp.setdefault(fp, []).append(r)
+    for fp, members in by_fp.items():
+        verdicts = {m["report"].get("verdict") for m in members}
+        if len(verdicts) > 1:
+            bad.append("fingerprint %s is claimed by %s, which carry verdicts %s; a fingerprint that covers the "
+                       "verdict cannot be equal across different ones, so one of them is over facts it does not hold"
+                       % (str(fp)[:12], ", ".join(m["file"] for m in members), sorted(verdicts)))
     return bad
 
 
@@ -221,6 +264,14 @@ def selftest():
     run("a reason with no command", lambda a: None, lambda d: [d[k].update({"command": ""}) for k in d], True)
     run("an explanation pinned to a subject no report is about",
         lambda a: None, lambda d: d.update({"sha256:" + "2" * 64: dict(list(d.values())[0])}), True)
+    run("two reports giving different sha512 for the same named subject",
+        lambda a: a[-1]["report"]["subjects"][0]["hashes"].update({"sha512": "a" * 128}), lambda d: None, True)
+    run("two reports claiming one fingerprint while carrying different verdicts",
+        lambda a: a[-1]["report"].update({
+            "result_fingerprint": dict(a[0]["report"]["result_fingerprint"])}), lambda d: None, True)
+    run("an algorithm nobody here can compute, disagreeing and still not counted",
+        lambda a: [m["report"]["subjects"][0]["hashes"].update({"whirlpool": "b" * 128 * (i + 1)})
+                   for i, m in enumerate(a)], lambda d: None, False)
     run("an inspection of the files as they stand", lambda a: None, lambda d: None, False)
     ok = True
     for name, got, expect in cases:

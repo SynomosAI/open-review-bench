@@ -1,7 +1,7 @@
 {
  "name": "orb-engine-report",
- "version": "1.1.0",
- "note": "One shape for what an evaluation engine reports, so that two engines can be read side by side without either being declared the answer. This file is the contract; interop/engine.py is one implementation of it that is deliberately not the only one, and interop/merge.py refuses to turn a shared shape into a shared verdict. 1.1.0 adds the three fields a consumer needs before it can attach a report to anything: a resolvable format identifier, an execution record, and a list of subjects.",
+ "version": "1.2.0",
+ "note": "One shape for what an evaluation engine reports, so that two engines can be read side by side without either being declared the answer. This file is the contract; interop/engine.py is one implementation of it that is deliberately not the only one, and interop/merge.py refuses to turn a shared shape into a shared verdict. 1.1.0 adds the three fields a consumer needs before it can attach a report to anything: a resolvable format identifier, an execution record, and a list of subjects. 1.2.0 makes the binding checkable rather than merely stated: a subject carries several digests of one set of bytes, and the report carries one fingerprint whose preimage is written here, so a reader recomputes it instead of trusting it.",
  "required": {
   "format_version": "must equal this file's version; an engine on another version is read as incompatible, not as wrong",
   "format_uri": "the resolvable identifier of this contract; an https url a reader can fetch without asking us, so the schema is found by string rather than by conversation",
@@ -12,7 +12,8 @@
   "rules_digest": "sha256 over the exact bytes of the rule file the engine used, so a claim about which rules produced a verdict can be checked",
   "subject": "what was evaluated, in words",
   "subject_digest": "sha256 over the exact bytes of the artifact evaluated; must equal the first entry of subjects, so the same digest cannot drift between two places",
-  "subjects": "a non-empty list of {\"name\": ..., \"sha256\": ...}; the first entry is the primary subject. One report may bind several artifacts, and a consumer that needs to match by digest does not have to parse prose",
+  "subjects": "a non-empty list of {\"name\": ..., \"sha256\": ..., \"hashes\": {...}}; the first entry is the primary subject. One report may bind several artifacts, and a consumer that needs to match by digest does not have to parse prose. hashes maps algorithm name to lowercase hex over the same bytes; it must contain sha256 equal to the entry's sha256, and a report carrying only one algorithm must say in limitations that a collision in that algorithm would go undetected",
+  "result_fingerprint": "an object whose single key is versioned of the form orb/verdict/vN and whose value is lowercase sha256 hex. It is not opaque: the preimage is fixed here as the bytes of \"orb/result-fingerprint/v1\" + newline, then the lines \"subject_digest=<value>\", \"rules_digest=<value>\", \"verdict=<value>\", \"verdict_scale=<the scale joined by commas in declared order>\", sorted by field name and joined by newline. A reader recomputes it; equal fingerprints mean two reports are alike in exactly those four facts, never that they are the same report",
   "verdict": "the engine's own conclusion, in its own words",
   "verdict_scale": "the set of verdicts this engine can return, stated explicitly; a reader must never have to guess whether two scales mean the same thing",
   "evidence": "a non-empty list; each entry names a path or a url plus what a reader would find there",
@@ -30,7 +31,11 @@
   "incompatible_is_marked": "a report missing a required field is listed as incompatible with the fields named, and is still counted and still kept",
   "verdict_is_not_derived": "merge.py never computes a verdict of verdicts; it groups reports by subject and records disagreements",
   "deletion_is_overruling": "a report that appeared in one merge and is absent from the next is refused as a deletion, because removing a result is a way of deciding it",
-  "two_places_one_digest": "subject_digest and subjects[0].sha256 are the same fact written twice; a report where they disagree is refused rather than resolved in favour of one of them",
-  "a_failed_execution_is_not_a_verdict": "exit_code null and execution_successful false describe how the engine ran, not what the subject is worth; a report may still carry a verdict, and merge.py still keeps it, but the run's status travels with it"
+  "two_places_one_digest": "subject_digest, subjects[0].sha256 and subjects[0].hashes.sha256 are the same fact written three times; a report where they disagree is refused rather than resolved in favour of one of them",
+  "a_failed_execution_is_not_a_verdict": "exit_code null and execution_successful false describe how the engine ran, not what the subject is worth; a report may still carry a verdict, and merge.py still keeps it, but the run's status travels with it",
+  "digests_of_one_subject_must_agree": "every algorithm under one subject is a claim about the same bytes. Where the bytes are reachable the reader recomputes each algorithm and refuses a report where any of them disagrees; the set is never resolved toward the stronger algorithm, because the two values are not opinions and there is nothing to weigh",
+  "an_unknown_algorithm_is_kept_and_not_counted": "an algorithm this build does not implement stays in the report and is never dropped from it, and is also never evidence: two artifacts are not called the same on the strength of an algorithm the reader cannot compute, and a subject whose only digests are unknown travels as unverified",
+  "a_fingerprint_is_recomputed_not_trusted": "the fingerprint exists so that a reader can recompute it from the report and the four facts named above. A value that does not reproduce is refused. Two reports with equal fingerprints are alike in those four facts and in nothing else; merge.py groups by subject digest and never by fingerprint",
+  "a_fingerprint_cannot_contradict_its_own_verdict": "verdict is inside the preimage, so two reports with equal fingerprints must carry equal verdicts. When they do not, one of them stated a fingerprint over facts it does not contain, and merge.py refuses the pair rather than picking whichever looks consistent"
  }
 }

@@ -44,9 +44,35 @@ REPORT = os.path.join(ROOT, "reports", "ORB-REPORT-0001.json")
 
 DIGEST = re.compile(r"^sha256:[0-9a-f]{64}$")
 
+# algorithm name -> hex length. The names in-toto's DigestSet uses, and what this build can compute.
+ALGOS = {"sha1": 40, "md5": 32, "sha256": 64, "sha384": 96, "sha512": 128,
+         "sha3_256": 64, "sha3_512": 128, "blake2s": 64, "blake2b": 128}
+FINGERPRINT_PREFIX = b"orb/result-fingerprint/v1\n"
+FINGERPRINT_KEY = "orb/verdict/v1"
+FINGERPRINT_FIELDS = ("subject_digest", "rules_digest", "verdict", "verdict_scale")
+
 
 def sha(path):
     return "sha256:" + hashlib.sha256(open(path, "rb").read()).hexdigest()
+
+
+def digest_of(path, algo):
+    return hashlib.new(algo, open(path, "rb").read()).hexdigest()
+
+
+def hashes_of(path, algos=("sha256", "sha512")):
+    """Every algorithm over one read of the bytes, so the values cannot describe two different files."""
+    b = open(path, "rb").read()
+    return {a: hashlib.new(a, b).hexdigest() for a in algos}
+
+
+def fingerprint_of(subject_digest, rules_digest, verdict, scale):
+    """The preimage this format fixes, in one place, so a reader does not need our code to recompute it."""
+    facts = {"subject_digest": subject_digest, "rules_digest": rules_digest,
+             "verdict": verdict, "verdict_scale": ",".join(str(x) for x in (scale or []))}
+    body = "\n".join("%s=%s" % (k, facts[k]) for k in sorted(FINGERPRINT_FIELDS))
+    return hashlib.sha256(FINGERPRINT_PREFIX + body.encode("utf-8")).hexdigest()
+
 
 
 def load_format():
@@ -85,10 +111,11 @@ def invocation_problems(inv, limitations=None):
     return bad
 
 
-def subjects_problems(sub, subject_digest):
+def subjects_problems(sub, subject_digest, root=None, limitations=None):
+    root = root or ROOT
     bad = []
     if not isinstance(sub, list) or not sub:
-        return ["subjects must be a non-empty list of {name, sha256}"]
+        return ["subjects must be a non-empty list of {name, sha256, hashes}"]
     for i, s in enumerate(sub):
         if not isinstance(s, dict):
             bad.append("subjects[%d] is not an object" % i)
@@ -97,10 +124,79 @@ def subjects_problems(sub, subject_digest):
             bad.append("subjects[%d].name is empty" % i)
         if not DIGEST.match(str(s.get("sha256") or "")):
             bad.append("subjects[%d].sha256 is not sha256:<64 hex>" % i)
+        bad.extend(hashes_problems(s, i, root, limitations))
     first = sub[0] if isinstance(sub[0], dict) else {}
     if subject_digest is not None and first.get("sha256") != subject_digest:
         bad.append("subject_digest and subjects[0].sha256 are the same fact written twice and disagree here")
+    if subject_digest is not None:
+        h = (first.get("hashes") or {}) if isinstance(first.get("hashes"), dict) else {}
+        if h.get("sha256") and ("sha256:" + str(h["sha256"])) != subject_digest:
+            bad.append("subject_digest and subjects[0].hashes.sha256 are the same fact written twice and disagree here")
     return bad
+
+
+def hashes_problems(entry, i, root, limitations=None):
+    """Several algorithms over one set of bytes: checked for agreement, not weighed for strength."""
+    bad = []
+    h = entry.get("hashes")
+    if not isinstance(h, dict) or not h:
+        return ["subjects[%d].hashes must be a non-empty object mapping algorithm to lowercase hex" % i]
+    known = 0
+    for algo, val in h.items():
+        if algo != algo.lower():
+            bad.append("subjects[%d].hashes names %r; algorithm names are lowercase" % (i, algo))
+        if not isinstance(val, str) or not re.match(r"^[0-9a-f]+$", val):
+            bad.append("subjects[%d].hashes[%r] is not lowercase hex" % (i, algo))
+            continue
+        if algo in ALGOS:
+            known += 1
+            if len(val) != ALGOS[algo]:
+                bad.append("subjects[%d].hashes[%r] is %d hex chars, %s produces %d"
+                           % (i, algo, len(val), algo, ALGOS[algo]))
+    if "sha256" not in h:
+        bad.append("subjects[%d].hashes must contain sha256; a set without it is not comparable here" % i)
+    if known < 2:
+        text = " ".join(str(x).lower() for x in (limitations or []))
+        if "algorithm" not in text:
+            bad.append("subjects[%d] carries %d computable algorithm(s); a report with one must say in "
+                       "limitations that a collision in it would go undetected" % (i, known))
+    name = str(entry.get("name") or "")
+    path = name if os.path.isabs(name) else os.path.join(root, name)
+    if name and os.path.isfile(path):
+        for algo, val in h.items():
+            if algo in ALGOS:
+                try:
+                    if digest_of(path, algo) != val:
+                        bad.append("subjects[%d].hashes[%r] does not describe %s; the bytes disagree with "
+                                   "the claim, and the set is not resolved toward the stronger algorithm"
+                                   % (i, algo, name))
+                except (ValueError, TypeError) as exc:
+                    bad.append("subjects[%d].hashes[%r] cannot be computed here: %s" % (i, algo, exc))
+    return bad
+
+
+def fingerprint_problems(rep):
+    """Recomputed, not trusted. A value that does not reproduce is refused."""
+    fp = rep.get("result_fingerprint")
+    if not isinstance(fp, dict) or not fp:
+        return ["result_fingerprint must be a non-empty object keyed orb/verdict/vN"]
+    bad = []
+    for k, v in fp.items():
+        if not re.match(r"^[a-z0-9_.-]+(/[a-z0-9_.-]+)*/v[0-9]+$", str(k)):
+            bad.append("result_fingerprint key %r is not a versioned name of the form name/vN" % k)
+        if not isinstance(v, str) or not re.match(r"^[0-9a-f]{64}$", v):
+            bad.append("result_fingerprint[%r] is not lowercase sha256 hex" % k)
+    if FINGERPRINT_KEY not in fp:
+        bad.append("result_fingerprint must carry %s, the version this format defines; newer names may be "
+                   "added beside it but do not replace it" % FINGERPRINT_KEY)
+        return bad
+    want = fingerprint_of(rep.get("subject_digest"), rep.get("rules_digest"), rep.get("verdict"),
+                          rep.get("verdict_scale"))
+    if fp.get(FINGERPRINT_KEY) != want:
+        bad.append("result_fingerprint[%s] does not reproduce from the four facts it covers; a fingerprint "
+                   "is recomputed, not believed" % FINGERPRINT_KEY)
+    return bad
+
 
 
 def problems(rep, fmt):
@@ -119,7 +215,9 @@ def problems(rep, fmt):
     if "invocation" in rep:
         bad.extend(invocation_problems(rep.get("invocation"), rep.get("limitations")))
     if "subjects" in rep:
-        bad.extend(subjects_problems(rep.get("subjects"), rep.get("subject_digest")))
+        bad.extend(subjects_problems(rep.get("subjects"), rep.get("subject_digest"), limitations=rep.get("limitations")))
+    if "result_fingerprint" in rep:
+        bad.extend(fingerprint_problems(rep))
     for k in ("engine_id", "engine_version", "operator", "rules_id", "subject", "verdict", "produced_at"):
         if k in rep and not str(rep.get(k) or "").strip():
             bad.append("%s is empty" % k)
@@ -150,13 +248,14 @@ def problems(rep, fmt):
     return bad
 
 
-def emit_foreign(acc, acc_digest, now, inv):
+def emit_foreign(acc, acc_digest, now, inv, acc_hashes=None):
     failed = acc.get("failed", 0)
-    return {
+    acc_hashes = acc_hashes or {"sha256": acc_digest.split(":", 1)[1]}
+    rep = {
         "format_version": load_format()["version"],
         "format_uri": FORMAT_URI,
         "engine_id": "foreign-minimal",
-        "engine_version": "0.2.0",
+        "engine_version": "0.3.0",
         "operator": "self",
         "rules_id": "foreign-minimal/any-station-fails/1",
         "rules_digest": "sha256:" + hashlib.sha256(
@@ -164,7 +263,7 @@ def emit_foreign(acc, acc_digest, now, inv):
         ).hexdigest(),
         "subject": "the acceptance run written at %s, %s stations" % (acc.get("at"), acc.get("total")),
         "subject_digest": acc_digest,
-        "subjects": [{"name": "acceptance_report.json", "sha256": acc_digest}],
+        "subjects": [{"name": "acceptance_report.json", "sha256": acc_digest, "hashes": acc_hashes}],
         "invocation": inv,
         "verdict": "fail" if failed else "pass",
         "verdict_scale": ["pass", "fail", "inconclusive"],
@@ -181,26 +280,30 @@ def emit_foreign(acc, acc_digest, now, inv):
         "produced_at": now,
         "signature": None,
     }
+    rep["result_fingerprint"] = {FINGERPRINT_KEY: fingerprint_of(
+        rep["subject_digest"], rep["rules_digest"], rep["verdict"], rep["verdict_scale"])}
+    return rep
 
 
-def emit_orb_adapter(acc, acc_digest, now, inv):
+def emit_orb_adapter(acc, acc_digest, now, inv, acc_hashes=None):
     """The same run, read through the rule set the repository already judges by."""
     rep = json.load(open(REPORT, encoding="utf-8"))
     summary = rep.get("summary") or "UNKNOWN"
     rules_digest = sha(REPORT)
-    return {
+    acc_hashes = acc_hashes or {"sha256": acc_digest.split(":", 1)[1]}
+    out = {
         "format_version": load_format()["version"],
         "format_uri": FORMAT_URI,
         "engine_id": "orb-adapter",
-        "engine_version": "0.2.0",
+        "engine_version": "0.3.0",
         "operator": "self",
         "rules_id": "%s" % (rep.get("rule_version") or "uc30-record/1.1"),
         "rules_digest": rules_digest,
         "subject": "the acceptance run written at %s, %s stations" % (acc.get("at"), acc.get("total")),
         "subject_digest": acc_digest,
         "subjects": [
-            {"name": "acceptance_report.json", "sha256": acc_digest},
-            {"name": "reports/ORB-REPORT-0001.json", "sha256": rules_digest},
+            {"name": "acceptance_report.json", "sha256": acc_digest, "hashes": acc_hashes},
+            {"name": "reports/ORB-REPORT-0001.json", "sha256": rules_digest, "hashes": hashes_of(REPORT)},
         ],
         "invocation": inv,
         "verdict": summary,
@@ -218,18 +321,22 @@ def emit_orb_adapter(acc, acc_digest, now, inv):
         "produced_at": now,
         "signature": None,
     }
+    out["result_fingerprint"] = {FINGERPRINT_KEY: fingerprint_of(
+        out["subject_digest"], out["rules_digest"], out["verdict"], out["verdict_scale"])}
+    return out
 
 
 def emit():
     acc = json.load(open(ACCEPT, encoding="utf-8"))
     dig = sha(ACCEPT)
+    acc_hashes = hashes_of(ACCEPT)
     started = time.strftime("%Y-%m-%dT%H:%M:%S%z")
     now = time.strftime("%Y-%m-%dT%H:%M:%S%z")
     inv = invocation_of(["python"] + sys.argv, started, started, None, True)
     os.makedirs(OUT, exist_ok=True)
     made = {}
-    for name, doc in (("foreign-minimal", emit_foreign(acc, dig, now, inv)),
-                      ("orb-adapter", emit_orb_adapter(acc, dig, now, inv))):
+    for name, doc in (("foreign-minimal", emit_foreign(acc, dig, now, inv, acc_hashes)),
+                      ("orb-adapter", emit_orb_adapter(acc, dig, now, inv, acc_hashes))):
         p = os.path.join(OUT, name + ".json")
         json.dump(doc, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         made[name] = doc["verdict"]
@@ -270,7 +377,8 @@ def selftest():
     acc = json.load(open(ACCEPT, encoding="utf-8"))
     dig = sha(ACCEPT)
     now = time.strftime("%Y-%m-%dT%H:%M:%S%z")
-    base = emit_foreign(acc, dig, now, invocation_of(["python", "interop/engine.py", "--emit"], now, now, None, True))
+    base = emit_foreign(acc, dig, now, invocation_of(["python", "interop/engine.py", "--emit"], now, now, None, True),
+                        hashes_of(ACCEPT))
     cases = []
 
     def run(name, mutate, expect):
@@ -298,6 +406,31 @@ def selftest():
         lambda r: r.update({"subject_digest": "sha256:" + "1" * 64}), True)
     run("a report from another format version", lambda r: r.update({"format_version": "0.9.0"}), True)
     run("an engine that counts itself as outside", lambda r: r.update({"operator": "outside"}), False)
+    run("a subject with no digest set", lambda r: r["subjects"][0].pop("hashes"), True)
+    run("a digest set without sha256",
+        lambda r: r["subjects"][0]["hashes"].pop("sha256"), True)
+    run("a digest set whose sha256 is not hex",
+        lambda r: r["subjects"][0]["hashes"].update({"sha256": "z" * 64}), True)
+    run("a digest set whose sha256 disagrees with the entry's sha256",
+        lambda r: r["subjects"][0]["hashes"].update({"sha256": "0" * 64}), True)
+    run("a digest set of the wrong length for its algorithm",
+        lambda r: r["subjects"][0]["hashes"].update({"sha512": "a" * 64}), True)
+    run("a second algorithm that describes different bytes",
+        lambda r: r["subjects"][0]["hashes"].update({"sha512": "a" * 128}), True)
+    run("one algorithm and no limitation saying what that costs",
+        lambda r: r["subjects"][0].update({"hashes": {"sha256": r["subjects"][0]["sha256"].split(":", 1)[1]}}), True)
+    run("a fingerprint that does not reproduce",
+        lambda r: r["result_fingerprint"].update({FINGERPRINT_KEY: "b" * 64}), True)
+    run("a fingerprint naming only a version this file does not define",
+        lambda r: r.update({"result_fingerprint": {"orb/verdict/v9": "c" * 64}}), True)
+    run("a fingerprint left over from another verdict",
+        lambda r: r.update({"verdict": "inconclusive"}), True)
+    run("an unknown algorithm kept beside the known ones",
+        lambda r: r["subjects"][0]["hashes"].update({"whirlpool": "d" * 128}), False)
+    run("the same report written a second later",
+        lambda r: (r.update({"produced_at": "2026-12-07T00:00:01+0000"}),
+                   r["invocation"].update({"started_at": "2026-12-07T00:00:01+0000",
+                                           "finished_at": "2026-12-07T00:00:02+0000"})), False)
     run("the report as emitted", lambda r: None, False)
     ok = True
     for name, got, expect in cases:

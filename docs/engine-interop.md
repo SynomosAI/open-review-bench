@@ -9,10 +9,10 @@ Two files close that, and one station holds the line between them.
 
 ## The contract
 
-`interop/engine_format.json` — version 1.1.0 — names seventeen required fields: `format_version`,
+`interop/engine_format.json` — version 1.2.0 — names eighteen required fields: `format_version`,
 `format_uri`, `engine_id`, `engine_version`, `operator`, `rules_id`, `rules_digest`, `subject`,
-`subject_digest`, `subjects`, `invocation`, `verdict`, `verdict_scale`, `evidence`, `limitations`,
-`produced_at`, `signature`.
+`subject_digest`, `subjects`, `result_fingerprint`, `invocation`, `verdict`, `verdict_scale`,
+`evidence`, `limitations`, `produced_at`, `signature`.
 
 Four of them carry the politics:
 
@@ -46,6 +46,45 @@ SARIF 2.1.0, the in-toto Statement and SLSA Provenance, those were the three str
 None of this moves the outside count. A format that a machine can attach is still a format nobody
 outside has attached anything to.
 
+## What 1.2.0 adds, and what it does not
+
+1.1.0 made the binding *stated*. 1.2.0 makes it *checkable*, in two places where the three reference
+formats had run ahead of us.
+
+**Several digests of one subject.** in-toto's `subject[].digest` is a map from algorithm to hex, and
+SARIF's `artifactLocation.hashes` is a list of `{algorithm, value}` — both let one artifact be bound
+by more than one function. Ours bound it by one, which is a single point of quiet failure. So
+`subjects[].hashes` is now required, `sha256` must be in it, and each value is recomputed from the
+bytes when the bytes are reachable. The disagreement rule is the point: where two algorithms describe
+one file and one of them does not match, the report is **refused**. The set is never resolved toward
+the stronger algorithm, because these are not opinions and there is nothing to weigh. An algorithm
+this build cannot compute — `whirlpool`, say — is kept in the report and never counted as evidence:
+a subject whose only digests are unknown travels as unverified, not as verified.
+
+Two places where we are deliberately stricter than in-toto: `sha256` is required, and a report
+carrying only one computable algorithm must say in `limitations` that a collision in it would go
+undetected. in-toto requires neither. Being stricter is allowed; being silent about it is not.
+
+**A fingerprint that is recomputed, not trusted.** SARIF §3.27.16 requires each fingerprint to be a
+*stable identifier*: "the same for all results that are logically identical", and "resistant to
+changes that do not affect the logical identity of the result, such as ... the line number". The
+property names must be versioned hierarchical strings. Our `result_fingerprint` follows that shape —
+key `orb/verdict/v1`, value lowercase sha256 — and, unlike SARIF's, its preimage is written into the
+contract rather than left to the producer: the bytes of `orb/result-fingerprint/v1` then a newline,
+then `subject_digest=`, `rules_digest=`, `verdict=`, `verdict_scale=` joined by newlines in sorted
+field order. A reader recomputes it; a value that does not reproduce is refused.
+
+The difference from SARIF is worth naming rather than glossing. SARIF's fingerprint identifies *a
+finding*; ours identifies *a claim*. `verdict` is inside our preimage, so two equal fingerprints
+must carry equal verdicts — that is what lets `merge.py` refuse a pair that claims one fingerprint
+while carrying two verdicts. It also means our fingerprint cannot be used to match the same defect
+seen by two different tools with different rule ids, and we do not pretend otherwise: the merge
+groups by subject digest and never by fingerprint.
+
+What 1.2.0 does **not** add: `partialFingerprints`, per-result fingerprints (this harness reports one
+verdict per run, not a list of results), or any notion that two engines agreeing on a fingerprint
+agree on a meaning. There is still no master verdict vocabulary, and the new fields do not create one.
+
 ## The station that was not in the workflow
 
 Until this round, `interop/engine.py` and `interop/merge.py` were published, documented, and **not
@@ -64,11 +103,15 @@ and the four commands below run in `selftest.yml` on every push.
 | `foreign-minimal` | did any station fail | `pass` |
 | `orb-adapter` | what does the run summarise as under `uc30-record/1.1` | `FAIL` |
 
-Same subject digest, two words, and on this run they disagree in the sharpest available way: no
-station failed, and the signed report still summarises as FAIL. Neither is declared correct:
-`interop/merge.py` groups by subject, keeps both rows, and refuses to merge until the difference is
-written down by hand in `interop/divergence.json` — twelve words of reason minimum, both rule ids, a
-command a reader can run, and where each rule set comes from.
+Same subject digest, two vocabularies, and on this run they reach the same conclusion in different
+words: `pass` from the engine that asks whether any station failed, `PASS` from the engine that reads
+the signed report's summary. A round earlier the same pair read `pass` against `FAIL`. Neither reading
+is declared correct, and the two words are not declared equivalent either: `interop/merge.py` groups
+by subject, keeps both rows, counts two spellings as two verdicts, and refuses to merge until the
+difference is written down by hand in `interop/divergence.json` — twelve words of reason minimum, both
+rule ids, a command a reader can run, and where each rule set comes from. The entry now on disk says
+both things: what this run shows, and what the previous run showed, so the next difference is compared
+against a written account rather than against a memory.
 
 That is deliberate friction. A merge tool that silently picks one, or averages two verdicts into a
 third, is the mechanism by which a project becomes the only correct answer without ever saying so.
@@ -83,6 +126,12 @@ third, is the mechanism by which a project becomes the only correct answer witho
    Those words turn a group of reports into a decision.
 4. An engine that appeared in the previous merge and is absent from this one. Removing a result is a
    way of deciding it.
+5. The same named artifact, the same algorithm, two values. Someone digested different bytes, so the
+   two reports are refused rather than reconciled — a digest is not an opinion.
+6. Two reports claiming one `result_fingerprint` while carrying different verdicts. The verdict is in
+   the preimage, so at most one of them holds the facts it claims.
+7. A `result_fingerprint` value that does not reproduce from the four facts it covers, or a subject
+   whose several digests disagree with the bytes on disk.
 
 ## The six v2.2 acceptance targets, honestly
 
@@ -109,12 +158,14 @@ Evaluation harnesses (HELM, Inspect, lm-evaluation-harness) each publish their o
 cross-framework comparison is largely manual. NIST AI RMF's MEASURE function asks for documented
 measurement without producing an artifact that can fail.
 
-What is narrower here and checkable: a twelve-field contract, two engines that disagree on the same
-bytes without either being deleted, and a merge that fails if the disagreement is not explained.
+What is narrower here and checkable: an eighteen-field contract, several digests of one subject that
+are recomputed rather than believed, one fingerprint whose preimage is printed in the contract, two
+engines kept side by side on the same bytes without either being deleted, and a merge that fails if
+the difference between them is not explained.
 
     python interop/engine.py --emit && python interop/merge.py --check
-    python interop/engine.py --selftest   # 18 reports broken on purpose, every one refused
-    python interop/merge.py --selftest    # 6 shortcuts refused
+    python interop/engine.py --selftest   # 30 reports broken on purpose, every one refused
+    python interop/merge.py --selftest    # 9 shortcuts refused
     python interop/merge.py --emit        # write merged.json, merged.md and one history line
 
 `--check` renders into a temporary directory and touches nothing in the repository, including the
