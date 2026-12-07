@@ -1,0 +1,106 @@
+# Module lifecycle
+
+Every module this repository registers is in one of five stages, and each stage says what has to be true for a module to be in it. The record is `modulelife/stages.json`; the rules that refuse a broken record are in `modulelife/modulelife.py`, and the acceptance battery runs them as a station.
+
+`since` is the day the record was written, not the day the module began. The repository has no record of when each module began, and a page that invents one is worse than a page that says it does not know.
+
+| stage | what it means | what it has to prove |
+| --- | --- | --- |
+| PROPOSED | wanted, not written | an owner and an exit condition |
+| EXPERIMENTAL | exists, no one depends on it yet | an owner, an exit condition, a file on disk |
+| STABLE | a requirement names it | a requirement, a file on disk |
+| DEPRECATED | on the way out | a replacement that exists and is not itself leaving |
+| RETIRED | gone | not on disk, and a reason |
+
+## Where things stand
+
+| stage | modules |
+| --- | --- |
+| PROPOSED | 0 |
+| EXPERIMENTAL | 37 |
+| STABLE | 33 |
+| DEPRECATED | 0 |
+| RETIRED | 0 |
+
+70 modules registered, 70 entries, 33 at STABLE and covered by a requirement. The rest are EXPERIMENTAL, and the exit condition on each one is the same sentence, which is honest: nothing needs them yet.
+
+## The record, module by module
+
+| module | stage | since | owner | exit condition or replacement |
+| --- | --- | --- | --- | --- |
+| `ambassador_review.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `ats` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `audit` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `core_voice.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `docs` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `dossier` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `drift` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `examples` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `exit` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `finance_probe.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `fitness_check.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `gap-cards` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `human_sign.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `import_plan.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `lessons` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `locks.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `merge_records.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `outreach` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `outreach_check.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `outward` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `outward_probe.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `panorama` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `panorama.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `pins_fetch.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `probe.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `publish_parity.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `requirements` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `roles` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `schema_check.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `schemas` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `seat_voice.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `security_check.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `seed_run_records.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `tools` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `twin_check.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `voice.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `zh_cover.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `acceptance.py` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `adoption` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `architecture_decision_records` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `audit.py` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `autonomy` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `claims` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `competitors` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `complexity` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `contributions` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `delegation` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `diagnose` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `envmatrix` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `gaming` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `governance` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `interop` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `ip` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `ledger` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `linkcheck.py` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `offline_verifier` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `outcomes` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `outward_check.py` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `publish` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `receive` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `records` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `reports` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `risk` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `spec` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `supply` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `trust` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `uc30` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `uncertainty` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `validity` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `zh_drift.py` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+
+## What this page cannot say
+
+It cannot say a module is used in the sense that matters -- that somebody outside this repository depends on it. It says a requirement names it, which is a claim a reader can check against `requirements/requirements.json`, and nothing more.
+
+It also cannot say who owns a module in the sense of a second person. There is one maintainer, so every owner field says the same thing, and the stage rules pass for a reason that has nothing to do with the module.

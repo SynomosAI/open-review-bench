@@ -2,9 +2,9 @@
  "note": "sha256 of the assets that carry the project's identity and its checked promises. Moving one is a decision: --freeze-core with a reason, so the change is signed rather than merely saved.",
  "frozen": {
   "LICENSE": "f8d6b50453ec0cf5cc662a50c1a2dd3b0192a31ee0b3601fa9ecc0e7aef2e73a",
-  "acceptance.py": "234ec60601b52ed6f92ea04cfa4e4d764f01149f3997640074ed5a1c4644b5f0",
-  "requirements/requirements.json": "0043dc045174c124b18d4e7eb0a44757a54a8c17629111384ed1916b78297623",
-  "trust/registry.json": "7a877e77d883ca96e6201e7e50431f5335c78926115de54fad56f07c39689289",
+  "acceptance.py": "03df6f9decc204c59a98094d94bb37e6da22bbb7ce304fb3243db56a7af765da",
+  "requirements/requirements.json": "f09796c0c0fed98df104204d9ecaa89ce13babed2ff62ccfad103b710b5e9e1d",
+  "trust/registry.json": "04f4586c6890283f1655161e963938f0262ea5ddabdc35db77e19cdf95d2a1fe",
   "trust/keys/report-signing-2026.pub.pem": "b24e8cce3cf4923a2e3737141bbf1b8514063bebbcc40ce05d920393ae9b7d50",
   "uncertainty/state_machine.json": "de789a7ec4bcbb2612e5b9e773b820fdd81f1413b6e552fa65022a9bdd8c2bfe",
   "ip/classify.json": "87bc4cd050beb6af49184a90f02712aca0cb1565c0bd7b5629e6c767ab264e78",

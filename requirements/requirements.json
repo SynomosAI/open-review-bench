@@ -1601,6 +1601,25 @@
      "why": "an unpacked archive has no git history, so Q4 is reported as unanswerable there instead of as a disagreement"
     }
    ]
+  },
+  {
+   "id": "R51",
+   "outcome": "O3",
+   "task": "The strategy's module section asks for five stages with an entry and an exit condition for each, a module map and a handover template; the repository registered 70 modules and no line said which stage any of them was in, so a module nobody needed and a module a requirement depends on read the same",
+   "requirement": "modulelife/modulelife.py keeps one record per registered module, and refuses: a registered module with no record, a record for a module nobody registered, a stage that is not one of the five, PROPOSED or EXPERIMENTAL without an owner and an exit condition, STABLE for a module no requirement names, DEPRECATED with no replacement or with a replacement that is itself leaving, RETIRED while the file is still on disk or with no reason, a history that leaves a stage it was not at, goes backwards, or disagrees with the stage and the date the entry claims; and it renders the record as a page in English and one in Chinese that says it is a translation",
+   "deliverable": "modulelife/modulelife.py",
+   "command": "python modulelife/modulelife.py --check",
+   "review_scope": "70 entries, 33 STABLE and 37 EXPERIMENTAL, 0 DEPRECATED and 0 RETIRED on this tree; 6 fixtures, all refused; station 51 hands the checker three broken records written to disk and requires each to be refused",
+   "verdict": "UNVERIFIED",
+   "verification_method": "own run, single operator",
+   "reviewed_on": "2026-12-07",
+   "sha256": "b3e2f9f30d7da965a113c30c9adc2532513440c6a535a3f446976b94b0d9e8a7",
+   "history": [
+    {
+     "on": "2026-12-07",
+     "why": "the module map existed as a register of files and said nothing about whether any of them was still wanted"
+    }
+   ]
   }
  ]
 }

@@ -534,6 +534,23 @@
    "covered": false
   },
   {
+   "id": "modulelife",
+   "path": "modulelife",
+   "kind": "package",
+   "requirements": [
+    "R51"
+   ],
+   "outcomes": [
+    "O3"
+   ],
+   "purpose": "one record per module saying which of five stages it is in and what that stage has to prove, refused when the record does not hold together",
+   "why_here": "the register listed 70 modules and could not tell one nobody needed from one a requirement depends on",
+   "contracts": [
+    "python modulelife/modulelife.py --check"
+   ],
+   "covered": true
+  },
+  {
    "id": "offline_verifier",
    "path": "offline_verifier",
    "kind": "package",

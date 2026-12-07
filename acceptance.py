@@ -1936,6 +1936,78 @@ def s_adoption():
                       "refused_insider": refused_insider, "raised_verdict": raised}
 
 
+def s_module_lifecycle():
+    """A module is where its record says it is, or the record is refused.
+
+    complexity/modules.json says what each file is for. It could not say whether anybody still
+    wanted the file, so a module a requirement depends on and a module nobody has opened read the
+    same. modulelife/ adds the five stages and refuses a record whose history, stage and file on
+    disk disagree. The station hands the checker three broken records written to disk: one that
+    walks a stage backwards, one that deprecates with no destination, and one that calls a module
+    STABLE when no requirement names it.
+    """
+    a = run([PY, os.path.join("modulelife", "modulelife.py"), "--check"])
+    b = run([PY, os.path.join("modulelife", "modulelife.py"), "--selftest"])
+    tmp = os.path.join(HERE, "_acc", "modulelife")
+    if os.path.isdir(tmp):
+        shutil.rmtree(tmp)
+    os.makedirs(tmp)
+    base = json.load(open(os.path.join(HERE, "modulelife", "stages.json"), encoding="utf-8"))
+    reg = json.load(open(os.path.join(HERE, "complexity", "modules.json"), encoding="utf-8"))
+    by_id = {m["id"]: m for m in reg["modules"]}
+
+    def broken(name, mutate):
+        d = json.loads(json.dumps(base))
+        mutate(d["modules"])
+        p = os.path.join(tmp, name + ".json")
+        json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        return run([PY, os.path.join("modulelife", "modulelife.py"), "--check", "--state", p])
+
+    def backwards(entries):
+        e = next(x for x in entries if x["stage"] == "STABLE")
+        e["stage"] = "EXPERIMENTAL"
+        e["history"].append({"on": "2026-12-07", "from": "STABLE", "to": "EXPERIMENTAL",
+                             "why": "a station wrote this to see whether walking back is caught"})
+
+    def deprecated(entries):
+        e = next(x for x in entries if x["stage"] == "STABLE")
+        e["stage"] = "DEPRECATED"
+        e["history"].append({"on": "2026-12-07", "from": "STABLE", "to": "DEPRECATED",
+                             "why": "a station wrote this with no replacement named on purpose"})
+        e.pop("superseded_by", None)
+
+    def unstable(entries):
+        e = next(x for x in entries if x["stage"] == "EXPERIMENTAL"
+                 and not (by_id.get(x["id"], {}) or {}).get("requirements"))
+        e["stage"] = "STABLE"
+        e["history"].append({"on": "2026-12-07", "from": "EXPERIMENTAL", "to": "STABLE",
+                             "why": "a station wrote this to see whether an empty claim is caught"})
+
+    c = broken("backwards", backwards)
+    d = broken("deprecated", deprecated)
+    e = broken("unstable", unstable)
+    refused_back = c["rc"] != 0 and "goes back" in (c["out"] + c["err"])
+    refused_dep = d["rc"] != 0 and "names no replacement" in (d["out"] + d["err"])
+    refused_stable = e["rc"] != 0 and "no requirement names it" in (e["out"] + e["err"])
+
+    doc = base
+    stages = {}
+    for x in doc["modules"]:
+        stages[x["stage"]] = stages.get(x["stage"], 0) + 1
+    ok = (a["rc"] == 0 and b["rc"] == 0 and refused_back and refused_dep and refused_stable)
+    note = ("%d entries, %d STABLE and %d EXPERIMENTAL, and three broken records were refused on "
+            "disk; %d of %d fixtures refused"
+            % (len(doc["modules"]), stages.get("STABLE", 0), stages.get("EXPERIMENTAL", 0),
+               6 if b["rc"] == 0 else 0, 6)
+            if ok else "; ".join(x for x in [(a["out"] + a["err"]).strip()[-100:],
+                                             (b["out"] + b["err"]).strip()[-100:],
+                                             "backwards=%s" % refused_back,
+                                             "deprecated=%s" % refused_dep,
+                                             "unstable=%s" % refused_stable] if x))
+    return ok, note, {"check": a["rc"], "selftest": b["rc"], "refused_backwards": refused_back,
+                      "refused_deprecated": refused_dep, "refused_unstable": refused_stable}
+
+
 def s_competitor_claims():
     """Being better is a station, not an adjective.
 
@@ -2049,6 +2121,7 @@ def main(argv=None):
     station("an agent may not author its own legality", s_autonomy)
     station("attention is not adoption", s_adoption)
     station("a claim of being better must run", s_competitor_claims)
+    station("a module is where its record says", s_module_lifecycle)
     if not a.ci:
         station("pinned theory texts", s_pins)
 

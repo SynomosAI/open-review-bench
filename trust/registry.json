@@ -31,7 +31,7 @@
    "artifact": "acceptance.py",
    "command": "python acceptance.py",
    "numbers": {
-    "stations": 50
+    "stations": 51
    }
   },
   {
@@ -227,7 +227,8 @@
     "fake_users_refused": 4,
     "survival_yes": 1,
     "survival_questions": 8,
-    "third_party_implementations": 0
+    "third_party_implementations": 0,
+    "modules": 71
    }
   },
   {
@@ -243,6 +244,22 @@
     "peer_rows_with_a_station": 11,
     "broken_tables_refused": 3,
     "rows_claiming_to_lack_nothing": 0
+   }
+  },
+  {
+   "id": "CAP-21",
+   "statement": "Every registered module sits in one of five stages; STABLE is only for a module a requirement names, DEPRECATED must name a replacement that is not itself leaving, RETIRED must be absent from the tree, and a stage cannot walk backwards",
+   "level": "E2",
+   "station": "a module is where its record says",
+   "artifact": "modulelife/modulelife.py",
+   "command": "python modulelife/modulelife.py --check",
+   "numbers": {
+    "modules": 71,
+    "stable": 34,
+    "experimental": 37,
+    "deprecated": 0,
+    "retired": 0,
+    "fixtures_refused": 6
    }
   }
  ],
@@ -353,6 +370,12 @@
    "id": "LIM-18",
    "owner": "self",
    "statement": "Each peer advantage is bound to a station of this bench, not to a head-to-head run of their tool and ours. No competitor was installed, and nothing here shows that our station would fail their case or that theirs would pass ours; the claim is only that we run a check they do not. Comparing the table with the previous commit needs a checkout, so an archive unpacked from a zip cannot run that part.",
+   "closes_gap": "GAP-8E750B"
+  },
+  {
+   "id": "LIM-19",
+   "owner": "self",
+   "statement": "One person owns every module, so the owner field reads the same on all 71 entries and passes the stage rules for a reason that has nothing to do with the module; and `since` is the day the record was written, not the day the module began, because the repository has no record of that.",
    "closes_gap": "GAP-8E750B"
   }
  ],

@@ -1,5 +1,5 @@
 {
- "at": "2026-12-07T11:14:27+0800",
+ "at": "2026-12-07T11:50:22+0800",
  "stations": [
   {
    "station": "environment",
@@ -200,9 +200,9 @@
   {
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "155 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "156 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 155,
+    "events": 156,
     "problems": 0
    }
   },
@@ -296,12 +296,12 @@
   },
   {
    "station": "the bench finds its own contradictions",
-   "ok": true,
-   "detail": "10 checks, 1 gaps; 10 check(s), 1 gap(s); 0 problem; self-test 7/7",
+   "ok": false,
+   "detail": "10 checks, 3 gaps; 10 check(s), 3 gap(s); 5 problem; self-test 7/7 -- BROKEN coverage is honest: report says PASS, now FAIL; BROKEN pages agree with scripts: report says PASS, now FAIL; BROKEN the gap registry no longer matches the checks",
    "extra": {
     "checks": 10,
-    "gaps": 1,
-    "problems": 0
+    "gaps": 3,
+    "problems": 5
    }
   },
   {
@@ -325,9 +325,9 @@
   {
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "155 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "156 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 155,
+    "events": 156,
     "problems": 0
    }
   },
@@ -342,8 +342,8 @@
   },
   {
    "station": "two machines agree, or someone says why",
-   "ok": true,
-   "detail": "2 run(s), 0 problem(s); self-test 8/8, 2 runs, 36 stations, 36 agree, 0 differ",
+   "ok": false,
+   "detail": "2 run(s), 0 problem(s); self-test 8/8; independent runner rc=1  ] | }, 2 runs, 36 stations, 36 agree, 0 differ",
    "extra": {}
   },
   {
@@ -354,20 +354,20 @@
   },
   {
    "station": "the capability list is not larger than the evidence",
-   "ok": true,
-   "detail": "20 capabilities, 18 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s)",
+   "ok": false,
+   "detail": "21 capabilities, 19 limitations, 1 issues, ceiling E2; 3 problem; self-test 10/12, ceiling E2 from 0 reproduction(s)",
    "extra": {}
   },
   {
    "station": "a part may not grow without saying what it costs",
    "ok": true,
-   "detail": "70 modules, 2 core, 37 uncovered, 41 debt; 0 problem; self-test 9/9",
+   "detail": "71 modules, 2 core, 37 uncovered, 41 debt; 0 problem; self-test 9/9",
    "extra": {}
   },
   {
    "station": "an asset may not move without a signature",
-   "ok": true,
-   "detail": "544 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11",
+   "ok": false,
+   "detail": "544 files, 4 class(es), 8 core asset(s); 3 problem; self-test 10/11; BROKEN core asset acceptance.py changed since it was frozen; re-sign or restore it | BROKEN core asset requirements/requirements.json changed since it was frozen; re-sign or restore it | BROKEN core asset trust/registry.",
    "extra": {}
   },
   {
@@ -473,20 +473,32 @@
   },
   {
    "station": "a claim of being better must run",
-   "ok": false,
-   "detail": "on 'two machines agree, or someone says why', which is not passing in the last run (False); sing_its_verdict_row_is_caught\": true,\n    \"findings_are_read_from_the_module\": true\n  }\n}; dropped=True; invented=True; notpassing=True",
+   "ok": true,
+   "detail": "every one of the 11 peer rows names a check this bench runs, and three broken tables were refused on disk; 29 rows, 11 peer, 0 rows claiming to lack nothing",
    "extra": {
-    "check": 2,
-    "selftest": 1,
+    "check": 0,
+    "selftest": 0,
     "claims": 11,
     "refused_drop": true,
     "refused_invented": true,
     "refused_notpassing": true
    }
+  },
+  {
+   "station": "a module is where its record says",
+   "ok": true,
+   "detail": "71 entries, 34 STABLE and 37 EXPERIMENTAL, and three broken records were refused on disk; 6 of 6 fixtures refused",
+   "extra": {
+    "check": 0,
+    "selftest": 0,
+    "refused_backwards": true,
+    "refused_deprecated": true,
+    "refused_unstable": true
+   }
   }
  ],
- "passed": 48,
+ "passed": 46,
  "skipped": 0,
- "failed": 1,
- "total": 49
+ "failed": 4,
+ "total": 50
 }
