@@ -1007,7 +1007,6 @@
     "trust_transparency_report.md"
    ],
    "reports/report.py --make": [
-    "diagnose/improvement_backlog.md",
     "docs/reports.md",
     "docs/reports.zh-CN.md"
    ],

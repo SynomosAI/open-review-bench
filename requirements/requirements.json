@@ -500,7 +500,7 @@
       "task": "the four-layer table",
       "outcome": "O5",
       "deliverable": "competitors/check.py",
-      "sha256": "2dc1ef9f8b855ffb00f3f6ab760daacb794783763d88f237c67b990adf85e5f9",
+      "sha256": "ac11f84dcdc4ffa8a9c94ec4ca67cf5987d41c8c25c5571bde00d88b8fe41e7a",
       "command": "python competitors/check.py --selftest",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-07",
@@ -638,6 +638,10 @@
         {
           "on": "2026-12-07",
           "why": "the checker can now read this run's results instead of the last report on disk"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "the self-test now reads a stub in which every station passed, so a red run cannot make a well-formed table look malformed"
         }
       ]
     },
