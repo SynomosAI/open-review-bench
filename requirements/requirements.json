@@ -834,10 +834,10 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "d9a1c4d1ee9dc77f73ccf7ea5f905cf34aa1361a586cad280e5dbf8c32da3be0",
+      "sha256": "3abab13bb8c8c8eeea55225aa2394c69de5a64916d00a11b65595547026d15e2",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
-      "reviewed_on": "2026-12-07",
+      "reviewed_on": "2026-12-08",
       "review_scope": "two local runs to separate temporary directories, 25 of 25 stations each, with git status showing only the two files edited by hand and neither report file; the uc30 station now reads the copy it just wrote instead of the tracked one; selftest.yml runs the battery into RUNNER_TEMP and its last step refuses a non-empty git status --porcelain",
       "verification_method": "own run, single operator",
       "history": [
@@ -1024,6 +1024,10 @@
         {
           "on": "2026-12-07",
           "why": "the runner now prints an id beside each station and hands the checker a borrowed-id copy, so the recorded bytes are taken again"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "acceptance.py now funnels every station's answer through answer(): a value that is not True, False or None is coerced to bool, recorded in answered_not_a_boolean, printed, and listed in the report, because passed counted only is True while the table counted truthiness"
         }
       ]
     },

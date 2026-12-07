@@ -41,6 +41,28 @@ def status_of(ok):
     return {True: "PASS", False: "FAIL", None: "NOT_APPLICABLE"}[ok]
 
 
+answered = []   # (station, value, type) for stations that answered something other than yes/no/nothing
+
+
+def answer(name, ok):
+    """One station's answer, reduced to True, False or None — and said out loud when it was not.
+
+    `True` is written as `is True` in one place and read as truthiness in another: a station that
+    returned `1` used to print PASS in the table, count as PASS through the dict alias, and then
+    vanish from `passed`, which asks `is True`. One run then reported "1 of 51 stations passed" over
+    a table of 51 PASS rows — the same field, two questions, two answers, and no line anywhere
+    saying which stations were the odd ones. `1` is here coerced to True because a station that
+    returned a count meant to say yes; but the coercion is recorded and printed, not silent, so the
+    next reader can delete the 1 instead of trusting the apology.
+    """
+    if ok is True or ok is False or ok is None:
+        return ok
+    answered.append((name, repr(ok), type(ok).__name__))
+    print("  note: %s answered %r (%s), not a yes, a no, or nothing; counted as %s"
+          % (name, ok, type(ok).__name__, "pass" if bool(ok) else "fail"))
+    return bool(ok)
+
+
 def binding(started, finished):
     """What this run has to say about itself before anyone may quote it.
 
@@ -88,6 +110,7 @@ def station(name, fn):
     except Exception as e:
         ok, detail, extra = False, "%s: %s" % (type(e).__name__, e), {}
     mark = "SKIP" if ok is None else ("PASS" if ok else "FAIL")
+    ok = answer(name, ok)
     results.append({"id": station_id(name), "station": name, "status": status_of(ok), "ok": ok,
                     "detail": detail, "extra": extra})
     print(mark + " " + name + " - " + detail)
@@ -2292,6 +2315,7 @@ def main(argv=None):
            "status_counts": counts,
            "stations": results, "passed": ok, "skipped": skipped, "failed": failed,
            "not_applicable": skipped,
+           "answered_not_a_boolean": [{"station": n, "answered": v, "type": t} for n, v, t in answered],
            "total": len(results)}
     os.makedirs(a.out_dir, exist_ok=True)
     json.dump(out, open(os.path.join(a.out_dir, "acceptance_report.json"), "w", encoding="utf-8"),
@@ -2315,6 +2339,13 @@ def main(argv=None):
              "- that the run is reproducible on another machine: Python version and OS are printed above, and a green run elsewhere is not this run;",
              "- that a skipped station would pass if run: it needs inputs that are not in this checkout;",
              "- that anything here was reviewed by a second person."]
+    if answered:
+        lines += ["", "## Stations that answered something other than yes, no, or nothing", ""]
+        for n, v, t in answered:
+            lines.append("- %s answered `%s` (%s), counted as %s" % (n, v, t, "pass" if v not in ("0", "False") else "fail"))
+        lines += ["", "Each of these is a station that should return True, False or None and returned"
+                   " something else; the run said so rather than letting one count disagree with its"
+                   " own table."]
     open(os.path.join(a.out_dir, "acceptance_report.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
     print("\n" + summary + " -> " + os.path.join(a.out_dir, "acceptance_report.md"))
     return 0 if failed == 0 else 1
