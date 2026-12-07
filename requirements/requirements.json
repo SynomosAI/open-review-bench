@@ -834,7 +834,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "cb3a942d59b4cb12b9c52f0972fde7e3d090bd5e584c89e7d19e04c2ddedd3b7",
+      "sha256": "a1119798b64a2ea59d399285cf08bd0ec24ed8e20fa03971a922d600af96558f",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-08",
@@ -1048,6 +1048,10 @@
         {
           "on": "2026-12-08",
           "why": "the run writes plan_hash, the rule digests and the environment fingerprint into the binding block, and the page renders them"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "the reader distinguishes a copy unpacked without .git from a report that lost a field, so an archive run is not failed for having no history"
         }
       ]
     },
