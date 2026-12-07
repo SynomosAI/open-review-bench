@@ -83,7 +83,7 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "7c59936a5dea489c28e9b1c0841b2903602361cd1cab46f95fadd564c4284ea7",
+      "sha256": "d79e4b16a44f77a942139f377e4be5e36257fc7443c5d5c9c3618709edf3a5d8",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-08",
@@ -257,6 +257,10 @@
         {
           "on": "2026-12-08",
           "why": "the table was rewritten from a new reading on 2026-12-08: 29 rows read, 2 bodies moved (openfga, rge-bench), both quotations still in place, 0 surroundings rewritten, 0 pages that change on their own; the page is generated, so the change is the reading and not an edit of the prose"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "the competitor pages were re-rendered from the rows they quote, which they had drifted from; no competitor row's verdict moved in this sweep (moved_since_previous is empty), only the page that lists them was rewritten from the data"
         }
       ]
     },
