@@ -2,8 +2,8 @@
  "commit": "03d5727aac759bd26a7a0f9ec9e1c17d94af1481",
  "commit_source": "publish/inventory.json",
  "total": 51,
- "passed": 48,
- "failed": 3,
+ "passed": 51,
+ "failed": 0,
  "skipped": 0,
  "generated_by": "audit.py --write",
  "note": "read from acceptance_report.json as written; this file does not re-run the battery",
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "171 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "172 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -186,7 +186,7 @@
    "n": 30,
    "station": "the bench finds its own contradictions",
    "ok": true,
-   "detail": "10 checks, 2 gaps; 10 check(s), 2 gap(s); 0 problem; self-test 7/7"
+   "detail": "10 checks, 1 gaps; 10 check(s), 1 gap(s); 0 problem; self-test 7/7"
   },
   {
    "n": 31,
@@ -204,7 +204,7 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "171 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "172 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
@@ -227,14 +227,14 @@
   {
    "n": 37,
    "station": "the capability list is not larger than the evidence",
-   "ok": false,
-   "detail": "22 capabilities, 20 limitations, 1 issues, ceiling E2; 2 problem; self-test 10/12, ceiling E2 from 0 reproduction(s)"
+   "ok": true,
+   "detail": "22 capabilities, 20 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s)"
   },
   {
    "n": 38,
    "station": "a part may not grow without saying what it costs",
-   "ok": false,
-   "detail": "72 modules, 2 core, 37 uncovered, 41 debt; 1 problem; self-test 8/9; BROKEN GAP-423BC7 is an open diagnosis gap and is not in the debt register"
+   "ok": true,
+   "detail": "72 modules, 2 core, 37 uncovered, 41 debt; 0 problem; self-test 9/9"
   },
   {
    "n": 39,
@@ -299,8 +299,8 @@
   {
    "n": 49,
    "station": "a claim of being better must run",
-   "ok": false,
-   "detail": "bility list is not larger than the evidence', which is not passing in the last run (False); sing_its_verdict_row_is_caught\": true,\n    \"findings_are_read_from_the_module\": true\n  }\n}; dropped=True; invented=True; notpassing=True"
+   "ok": true,
+   "detail": "every one of the 11 peer rows names a check this bench runs, and three broken tables were refused on disk; 29 rows, 11 peer, 0 rows claiming to lack nothing"
   },
   {
    "n": 50,
@@ -312,7 +312,7 @@
    "n": 51,
    "station": "a report must name the commit it ran on",
    "ok": true,
-   "detail": "the report names 2517ad98d866, tree dirty, run local-2026-12-07T13:50:23+0800; five status words and four broken copies refused"
+   "detail": "the report names cd255c6ce5fb, tree dirty, run local-2026-12-07T14:03:29+0800; five status words and four broken copies refused"
   }
  ]
 }
