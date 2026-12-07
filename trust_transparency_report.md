@@ -33,6 +33,7 @@ refuses it.
 | CAP-19 | A record of use is refused when it is attention rather than a completed task, when the permission has no date, when a benefit percentage names no case, or when a maintainer writes themselves down as an outsider; and the yearly survival verdict cannot be raised by editing the file | E2 | station: attention is not adoption | `python adoption/adoption.py --check` |
 | CAP-20 | A peer row may claim an advantage only by naming a station this bench actually runs and that is passing in the last recorded run; a claim with no station, a station nobody wrote, or a station that did not pass is refused | E2 | station: a claim of being better must run | `python competitors/check.py --check` |
 | CAP-21 | Every registered module sits in one of five stages; STABLE is only for a module a requirement names, DEPRECATED must name a replacement that is not itself leaving, RETIRED must be absent from the tree, and a stage cannot walk backwards | E2 | station: a module is where its record says | `python modulelife/modulelife.py --check` |
+| CAP-22 | Every acceptance report names the commit, the run, the interpreter and the platform it came from, says whether the tree was dirty, and gives every station one of five statuses; a report that names another commit, or calls a dirty tree clean, is refused | E2 | station: a report must name the commit it ran on | `python binding/binding.py --check` |
 
 Levels are the ladder in `docs/evidence-levels.md`: E0 an assertion, E1 checkable material,
 E2 a result anyone can reproduce here, E3 an independent review, E4 several. A level cannot be
@@ -221,8 +222,11 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 160 | 2026-12-07T12:04:43+0800 | republished | `sha256:1bb8f82610b1` | a settle pass: the adoption and survival pages were added and every number that quotes the |
 | 161 | 2026-12-07T12:10:10+0800 | republished | `sha256:fcbc0ca95263` | a settle pass: the adoption and survival pages were added and every number that quotes the |
 | 162 | 2026-12-07T12:12:51+0800 | republished | `sha256:f053f5721c98` | a settle pass: the adoption and survival pages were added and every number that quotes the |
+| 163 | 2026-12-07T12:30:18+0800 | republished | `sha256:71d661330ce7` | a settle pass: the adoption and survival pages were added and every number that quotes the |
+| 164 | 2026-12-07T12:33:16+0800 | republished | `sha256:6b7717edd78e` | a settle pass: the adoption and survival pages were added and every number that quotes the |
+| 165 | 2026-12-07T12:37:53+0800 | republished | `sha256:042fbd98fdcc` | a settle pass: the adoption and survival pages were added and every number that quotes the |
 
-162 events, 162 of them publications. A publication without a reason is refused by
+165 events, 165 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections

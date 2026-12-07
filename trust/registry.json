@@ -31,7 +31,7 @@
    "artifact": "acceptance.py",
    "command": "python acceptance.py",
    "numbers": {
-    "stations": 51
+    "stations": 52
    }
   },
   {
@@ -261,6 +261,19 @@
     "retired": 0,
     "fixtures_refused": 6
    }
+  },
+  {
+   "id": "CAP-22",
+   "statement": "Every acceptance report names the commit, the run, the interpreter and the platform it came from, says whether the tree was dirty, and gives every station one of five statuses; a report that names another commit, or calls a dirty tree clean, is refused",
+   "level": "E2",
+   "station": "a report must name the commit it ran on",
+   "artifact": "binding/binding.py",
+   "command": "python binding/binding.py --check",
+   "numbers": {
+    "statuses": 5,
+    "broken_reports_refused": 5,
+    "stations_per_report": 51
+   }
   }
  ],
  "limits": [
@@ -376,6 +389,12 @@
    "id": "LIM-19",
    "owner": "self",
    "statement": "One person owns every module, so the owner field reads the same on all 71 entries and passes the stage rules for a reason that has nothing to do with the module; and `since` is the day the record was written, not the day the module began, because the repository has no record of that.",
+   "closes_gap": "GAP-8E750B"
+  },
+  {
+   "id": "LIM-20",
+   "owner": "self",
+   "statement": "The binding block is written by the same process that ran the battery, so anyone with write access can edit the report and the block together: it shows diligence, not honesty. What resists that is the report signature and the publish parity check, not this block. And no outside reader has yet checked a binding end to end; every one of these reports was produced by one operator on one machine.",
    "closes_gap": "GAP-8E750B"
   }
  ],

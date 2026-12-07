@@ -18,11 +18,11 @@ Every module this repository registers is in one of five stages, and each stage 
 | --- | --- |
 | PROPOSED | 0 |
 | EXPERIMENTAL | 37 |
-| STABLE | 33 |
+| STABLE | 35 |
 | DEPRECATED | 0 |
 | RETIRED | 0 |
 
-70 modules registered, 70 entries, 33 at STABLE and covered by a requirement. The rest are EXPERIMENTAL, and the exit condition on each one is the same sentence, which is honest: nothing needs them yet.
+72 modules registered, 72 entries, 35 at STABLE and covered by a requirement. The rest are EXPERIMENTAL, and the exit condition on each one is the same sentence, which is honest: nothing needs them yet.
 
 ## The record, module by module
 
@@ -70,6 +70,7 @@ Every module this repository registers is in one of five stages, and each stage 
 | `architecture_decision_records` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `audit.py` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `autonomy` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `binding` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `claims` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `competitors` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `complexity` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
@@ -83,6 +84,7 @@ Every module this repository registers is in one of five stages, and each stage 
 | `ip` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `ledger` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `linkcheck.py` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `modulelife` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `offline_verifier` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `outcomes` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `outward_check.py` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |

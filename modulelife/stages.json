@@ -122,6 +122,21 @@
    ]
   },
   {
+   "id": "binding",
+   "stage": "STABLE",
+   "since": "2026-12-07",
+   "owner": "the maintainer",
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "on": "2026-12-07",
+     "from": null,
+     "to": "STABLE",
+     "why": "names a requirement already, so it is recorded where it stands"
+    }
+   ]
+  },
+  {
    "id": "claims",
    "stage": "STABLE",
    "since": "2026-12-07",

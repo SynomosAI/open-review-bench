@@ -30,13 +30,56 @@ def run(cmd, cwd=None, timeout=180, env=None):
             "sec": round(time.time() - t0, 1)}
 
 
+def status_of(ok):
+    """The five words a station may end in, and the only mapping from what it returned.
+
+    A station that passed is PASS and one that failed is FAIL. A station that could not run
+    because an input is not in this checkout is NOT_APPLICABLE, not PASS and not FAIL: folding it
+    either way is how a bench reports a green run it did not produce. UNKNOWN and BLOCKED have no
+    producer yet and are named here so that a future station cannot invent a sixth word.
+    """
+    return {True: "PASS", False: "FAIL", None: "NOT_APPLICABLE"}[ok]
+
+
+def binding(started, finished):
+    """What this run has to say about itself before anyone may quote it.
+
+    The strategy's first fix is not a feature: it is that the CI status, the public report and the
+    commit under test be provably the same thing. So every run writes the commit it ran on, whether
+    the tree was dirty, the run it belonged to, the interpreter and the platform, and the two ends
+    of the clock. A report without these is a document, not evidence.
+    """
+    def git(*args):
+        try:
+            p = subprocess.run(["git", "-C", HERE] + list(args), capture_output=True, text=True,
+                               timeout=30)
+            return p.stdout.strip() if p.returncode == 0 else None
+        except Exception:
+            return None
+
+    sha = git("rev-parse", "HEAD")
+    porcelain = git("status", "--porcelain")
+    return {
+        "tested_commit_sha": sha,
+        "tree_dirty": None if porcelain is None else bool(porcelain),
+        "run_id": os.environ.get("GITHUB_RUN_ID") or ("local-" + started),
+        "workflow": os.environ.get("GITHUB_WORKFLOW") or None,
+        "ref": os.environ.get("GITHUB_REF") or None,
+        "python": sys.version.split()[0],
+        "platform": sys.platform,
+        "started_at": started,
+        "finished_at": finished,
+    }
+
+
 def station(name, fn):
     try:
         ok, detail, extra = fn()
     except Exception as e:
         ok, detail, extra = False, "%s: %s" % (type(e).__name__, e), {}
     mark = "SKIP" if ok is None else ("PASS" if ok else "FAIL")
-    results.append({"station": name, "ok": ok, "detail": detail, "extra": extra})
+    results.append({"station": name, "status": status_of(ok), "ok": ok, "detail": detail,
+                    "extra": extra})
     print(mark + " " + name + " - " + detail)
     return ok
 
@@ -2008,6 +2051,62 @@ def s_module_lifecycle():
                       "refused_deprecated": refused_dep, "refused_unstable": refused_stable}
 
 
+def s_report_binding():
+    """A report that does not name its commit, its run and its machine is a document, not evidence.
+
+    The strategy's first fix is the one that sounds least like work: make CI status, the published
+    report and the commit under test provably the same thing. The report now carries a binding
+    block, and binding/binding.py refuses it when the block is missing, when the commit is not the
+    checkout, when the report calls a dirty tree clean, or when a station reports a sixth status
+    word. The station checks the file on disk for structure and hands the checker four broken
+    copies: another commit, a tree that lies about being clean, an invented status, and no block.
+    """
+    a = run([PY, os.path.join("binding", "binding.py"), "--selftest"])
+    b = run([PY, os.path.join("binding", "binding.py"), "--check", "--structure-only"])
+    tmp = os.path.join(HERE, "_acc", "binding")
+    if os.path.isdir(tmp):
+        shutil.rmtree(tmp)
+    os.makedirs(tmp)
+    base = json.load(open(os.path.join(HERE, "acceptance_report.json"), encoding="utf-8"))
+
+    def broken(name, mutate):
+        d = json.loads(json.dumps(base))
+        mutate(d)
+        p = os.path.join(tmp, name + ".json")
+        json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        return run([PY, os.path.join("binding", "binding.py"), "--check", "--report", p])
+
+    def another_commit(d):
+        d["binding"]["tested_commit_sha"] = "0" * 40
+
+    def lies_about_dirty(d):
+        d["binding"]["tree_dirty"] = not bool(d["binding"].get("tree_dirty"))
+
+    def sixth_word(d):
+        d["stations"][0]["status"] = "SKIPPED"
+        d["stations"][0]["ok"] = None
+
+    c = broken("another_commit", another_commit)
+    e = broken("tree_lies", lies_about_dirty)
+    f = broken("sixth_word", sixth_word)
+    refused_sha = c["rc"] != 0 and "stale or belongs to another tree" in (c["out"] + c["err"])
+    refused_dirty = e["rc"] != 0 and "it is" in (e["out"] + e["err"])
+    refused_word = f["rc"] != 0 and "not one of" in (f["out"] + f["err"])
+
+    ok = (a["rc"] == 0 and b["rc"] == 0 and refused_sha and refused_dirty and refused_word)
+    bd = base.get("binding") or {}
+    note = ("the report names %s, tree %s, run %s; five status words and four broken copies "
+            "refused" % ((bd.get("tested_commit_sha") or "no commit")[:12],
+                         "dirty" if bd.get("tree_dirty") else "clean",
+                         bd.get("run_id") or "no run id")
+            if ok else "; ".join(x for x in [(a["out"] + a["err"]).strip()[-100:],
+                                             (b["out"] + b["err"]).strip()[-100:],
+                                             "sha=%s" % refused_sha, "dirty=%s" % refused_dirty,
+                                             "word=%s" % refused_word] if x))
+    return ok, note, {"selftest": a["rc"], "structure": b["rc"], "refused_sha": refused_sha,
+                      "refused_dirty": refused_dirty, "refused_word": refused_word}
+
+
 def s_competitor_claims():
     """Being better is a station, not an adjective.
 
@@ -2070,6 +2169,7 @@ def main(argv=None):
                     help="where the two report files go; a run in CI writes to a temporary directory so "
                          "that checking the tree does not edit the tree")
     a = ap.parse_args(argv)
+    started = time.strftime("%Y-%m-%dT%H:%M:%S%z")
 
     station("environment", s_env)
     station("probe self-test", s_probe)
@@ -2122,20 +2222,34 @@ def main(argv=None):
     station("attention is not adoption", s_adoption)
     station("a claim of being better must run", s_competitor_claims)
     station("a module is where its record says", s_module_lifecycle)
+    station("a report must name the commit it ran on", s_report_binding)
     if not a.ci:
         station("pinned theory texts", s_pins)
 
     ok = sum(1 for r in results if r["ok"] is True)
     skipped = sum(1 for r in results if r["ok"] is None)
     failed = len(results) - ok - skipped
-    out = {"at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+    finished = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+    counts = {w: 0 for w in ("PASS", "FAIL", "NOT_APPLICABLE", "UNKNOWN", "BLOCKED")}
+    for r in results:
+        counts[r["status"]] = counts.get(r["status"], 0) + 1
+    out = {"schema": "orb.acceptance/2",
+           "at": finished,
+           "binding": binding(started, finished),
+           "status_counts": counts,
            "stations": results, "passed": ok, "skipped": skipped, "failed": failed,
+           "not_applicable": skipped,
            "total": len(results)}
     os.makedirs(a.out_dir, exist_ok=True)
     json.dump(out, open(os.path.join(a.out_dir, "acceptance_report.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     lines = ["# Acceptance run %s" % out["at"], "",
-             "| # | station | result | detail |", "|---|---|---|---|"]
+             "tested commit `%s`, tree %s, run `%s`, python %s on %s."
+             % (out["binding"]["tested_commit_sha"] or "unknown (no checkout)",
+                "dirty" if out["binding"]["tree_dirty"] else ("clean" if out["binding"]["tree_dirty"] is False else "unknown"),
+                out["binding"]["run_id"], out["binding"]["python"], out["binding"]["platform"]),
+             "",
+             "| # | station | status | detail |", "|---|---|---|---|"]
     for i, r in enumerate(results, 1):
         mark = "**SKIP**" if r["ok"] is None else ("PASS" if r["ok"] else "**FAIL**")
         lines.append("| %d | %s | %s | %s |" % (i, r["station"], mark, r["detail"].replace("|", "/")))

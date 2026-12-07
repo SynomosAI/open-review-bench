@@ -549,7 +549,7 @@
   }
  },
  "commands": {
-  "count": 130,
+  "count": 131,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -600,6 +600,9 @@
    "autonomy/scenarios.py --run": [
     "docs/autonomy-boundary.md",
     "docs/autonomy-boundary.zh-CN.md"
+   ],
+   "binding/binding.py --check": [
+    "trust_transparency_report.md"
    ],
    "competitors/check.py --check": [
     "docs/what-an-action-is.md",

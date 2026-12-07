@@ -138,6 +138,23 @@
    "covered": true
   },
   {
+   "id": "binding",
+   "path": "binding",
+   "kind": "package",
+   "requirements": [
+    "R52"
+   ],
+   "outcomes": [
+    "O3"
+   ],
+   "purpose": "reads an acceptance report and refuses it unless it names the commit, the run and the machine it came from, and unless every station is one of five words",
+   "why_here": "a green CI run and a published report that disagree are worse than no report, and a reader could not tell which one was lying",
+   "contracts": [
+    "python binding/binding.py --check"
+   ],
+   "covered": true
+  },
+  {
    "id": "claims",
    "path": "claims",
    "kind": "package",

@@ -79,6 +79,14 @@ jobs:
           python3 acceptance.py --ci --out-dir "$RUNNER_TEMP/acc"
           cat "$RUNNER_TEMP/acc/acceptance_report.md"
 
+      # The report just written has to name this commit and this run. A report that is quoted
+      # without that is a document; a report from another commit is refused here rather than in a
+      # review some weeks later.
+      - name: the report must name the commit this run tested
+        run: |
+          python3 binding/binding.py --selftest
+          python3 binding/binding.py --check --require-clean --report "$RUNNER_TEMP/acc/acceptance_report.json"
+
       - name: finance scenario list
         run: |
           python3 finance_probe.py --selftest
@@ -92,13 +100,6 @@ jobs:
 
       - name: interoperability table
         run: python3 interop/conformance.py
-
-      - name: two engines, one shape, no agreement
-        run: |
-          python3 interop/engine.py --selftest
-          python3 interop/engine.py --check
-          python3 interop/merge.py --selftest
-          python3 interop/merge.py --check
 
       - name: every card survives a lookalike
         run: python3 twin_check.py

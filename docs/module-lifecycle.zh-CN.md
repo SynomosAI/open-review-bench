@@ -18,11 +18,11 @@
 | --- | --- |
 | PROPOSED | 0 |
 | EXPERIMENTAL | 37 |
-| STABLE | 33 |
+| STABLE | 35 |
 | DEPRECATED | 0 |
 | RETIRED | 0 |
 
-共登记 70 个模块，70 条记录，其中 33 个处于 STABLE 且有需求覆盖。其余为 EXPERIMENTAL，它们的退出条件都是同一句话，这一点是诚实的：目前没有东西需要它们。
+共登记 72 个模块，72 条记录，其中 35 个处于 STABLE 且有需求覆盖。其余为 EXPERIMENTAL，它们的退出条件都是同一句话，这一点是诚实的：目前没有东西需要它们。
 
 ## 逐模块记录
 
@@ -70,6 +70,7 @@
 | `architecture_decision_records` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `audit.py` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `autonomy` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `binding` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `claims` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `competitors` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `complexity` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
@@ -83,6 +84,7 @@
 | `ip` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `ledger` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `linkcheck.py` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `modulelife` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `offline_verifier` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `outcomes` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `outward_check.py` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |

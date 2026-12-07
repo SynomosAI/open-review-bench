@@ -1,0 +1,217 @@
+"""Whether an acceptance report can be quoted, and whether it names the commit it ran on.
+
+The strategy's first fix is not a feature. It is that the CI status, the public report and the
+commit under test be provably the same thing -- because a green run and a published report that
+disagree are worse than no report, and a reader cannot tell which one is lying.
+
+So every run writes a binding block: the commit, whether the tree was dirty, the run it belonged
+to, the interpreter, the platform and the two ends of the clock. This file reads a report and
+refuses it when the block is missing, when the commit is not the checkout it is being read in, when
+the report says the tree was clean and the tree says otherwise, or when a station reports a status
+that is not one of the five words.
+
+    python binding/binding.py --check                        read acceptance_report.json
+    python binding/binding.py --check --report <path>        read another copy
+    python binding/binding.py --check --require-clean        also refuse a dirty tree and a run
+                                                             that did not come from CI
+    python binding/binding.py --selftest                     five broken reports, all refused
+
+What this does not do: it does not prove the report is the one CI produced. Anyone can edit a
+report and its binding block together. What makes that hard is the signature in reports/ and the
+publish parity check, not this file; this file only refuses the cheap lies.
+"""
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPORT = os.path.join(ROOT, "acceptance_report.json")
+SCHEMA = "orb.acceptance/2"
+STATUSES = ("PASS", "FAIL", "NOT_APPLICABLE", "UNKNOWN", "BLOCKED")
+FIELDS = ("tested_commit_sha", "tree_dirty", "run_id", "python", "platform",
+          "started_at", "finished_at")
+
+
+def git(*args):
+    try:
+        p = subprocess.run(["git", "-C", ROOT] + list(args), capture_output=True, text=True,
+                           timeout=30)
+        return p.stdout.strip() if p.returncode == 0 else None
+    except Exception:
+        return None
+
+
+def truth():
+    """The commit and the dirtiness of the tree this report is being read in."""
+    sha = git("rev-parse", "HEAD")
+    porcelain = git("status", "--porcelain")
+    return sha, (None if porcelain is None else bool(porcelain))
+
+
+def problems(doc, actual_sha=None, actual_dirty=None, require_clean=False):
+    out = []
+    if doc.get("schema") != SCHEMA:
+        out.append("the report says schema %r and this checker reads %r, so the fields below may "
+                   "mean something else" % (doc.get("schema"), SCHEMA))
+    b = doc.get("binding")
+    if not isinstance(b, dict):
+        return out + ["the report carries no binding block, so nothing ties it to a commit, a run "
+                      "or a machine"]
+    for f in FIELDS:
+        if b.get(f) in (None, ""):
+            out.append("the binding block has no %s" % f)
+    sha = b.get("tested_commit_sha")
+    if sha is not None and not re.fullmatch(r"[0-9a-f]{40}", str(sha)):
+        out.append("tested_commit_sha is %r, which is not a commit id" % sha)
+    if not isinstance(b.get("tree_dirty"), bool) and b.get("tree_dirty") is not None:
+        out.append("tree_dirty is %r, which is neither true nor false" % b.get("tree_dirty"))
+    try:
+        if b.get("finished_at") and b.get("started_at") and b["finished_at"] < b["started_at"]:
+            out.append("the run finished before it started")
+    except TypeError:
+        out.append("the binding times are not comparable, so the report has no duration")
+
+    stations = doc.get("stations") or []
+    if not stations:
+        out.append("the report has no stations")
+    seen = {w: 0 for w in STATUSES}
+    for s in stations:
+        st = s.get("status")
+        if st not in STATUSES:
+            out.append("station %r reports status %r, which is not one of %s"
+                       % (s.get("station"), st, ", ".join(STATUSES)))
+            continue
+        seen[st] += 1
+        ok = s.get("ok")
+        expected = "PASS" if ok is True else ("FAIL" if ok is False else ("NOT_APPLICABLE" if ok is None else "?"))
+        if st != expected:
+            out.append("station %r says %s and its ok field says %r"
+                       % (s.get("station"), st, ok))
+    counts = doc.get("status_counts") or {}
+    for w in STATUSES:
+        if counts.get(w, 0) != seen[w]:
+            out.append("status_counts says %d %s and the stations say %d"
+                       % (counts.get(w, 0), w, seen[w]))
+    if doc.get("passed") != seen["PASS"]:
+        out.append("passed is %r and %d stations are PASS" % (doc.get("passed"), seen["PASS"]))
+    if doc.get("failed") != seen["FAIL"]:
+        out.append("failed is %r and %d stations are FAIL" % (doc.get("failed"), seen["FAIL"]))
+    if doc.get("total") != len(stations):
+        out.append("total is %r and there are %d stations" % (doc.get("total"), len(stations)))
+
+    if actual_sha:
+        if sha != actual_sha:
+            out.append("the report ran on %s and this checkout is %s, so it is stale or belongs to "
+                       "another tree" % ((sha or "nothing")[:12], actual_sha[:12]))
+        if actual_dirty is not None and b.get("tree_dirty") is not None and b["tree_dirty"] != actual_dirty:
+            out.append("the report says the tree was %s and it is %s"
+                       % ("dirty" if b["tree_dirty"] else "clean",
+                          "dirty" if actual_dirty else "clean"))
+    else:
+        out.append("there is no checkout here, so the commit cannot be confirmed; the report says "
+                   "%s" % (sha or "nothing"))
+
+    if require_clean:
+        if actual_dirty:
+            out.append("this tree is dirty: a report written here is evidence of a run, not of a "
+                       "commit")
+        if not b.get("workflow"):
+            out.append("the report did not come from a workflow run, and --require-clean asks for "
+                       "one")
+    return out
+
+
+def selftest():
+    good = {
+        "schema": SCHEMA,
+        "binding": {"tested_commit_sha": "a" * 40, "tree_dirty": False, "run_id": "1",
+                    "workflow": "selftest", "ref": "refs/heads/main", "python": "3.13.0",
+                    "platform": "linux", "started_at": "2026-12-07T10:00:00+0000",
+                    "finished_at": "2026-12-07T10:05:00+0000"},
+        "status_counts": {"PASS": 2, "FAIL": 0, "NOT_APPLICABLE": 1, "UNKNOWN": 0, "BLOCKED": 0},
+        "stations": [
+            {"station": "a", "status": "PASS", "ok": True},
+            {"station": "b", "status": "PASS", "ok": True},
+            {"station": "c", "status": "NOT_APPLICABLE", "ok": None},
+        ],
+        "passed": 2, "failed": 0, "not_applicable": 1, "skipped": 1, "total": 3,
+    }
+    checks = {}
+    checks["a_clean_report_is_accepted"] = not problems(good, "a" * 40, False)
+
+    def mutate(fn):
+        d = json.loads(json.dumps(good))
+        fn(d)
+        return d
+
+    stale = mutate(lambda d: d["binding"].update({"tested_commit_sha": "b" * 40}))
+    checks["a_report_from_another_commit"] = any("stale or belongs to another tree" in p
+                                                 for p in problems(stale, "a" * 40, False))
+
+    lie = mutate(lambda d: d["binding"].update({"tree_dirty": False}))
+    checks["a_report_that_calls_a_dirty_tree_clean"] = any("it is dirty" in p
+                                                           for p in problems(lie, "a" * 40, True))
+
+    sixth = mutate(lambda d: d["stations"].append({"station": "d", "status": "SKIPPED", "ok": None}))
+    checks["a_sixth_status_word"] = any("not one of" in p for p in problems(sixth, "a" * 40, False))
+
+    noblock = mutate(lambda d: d.pop("binding"))
+    checks["a_report_with_no_binding_block"] = any("no binding block" in p
+                                                   for p in problems(noblock, "a" * 40, False))
+
+    skewed = mutate(lambda d: d["status_counts"].update({"PASS": 3}))
+    checks["counts_that_disagree_with_the_list"] = any("status_counts says 3 PASS" in p
+                                                       for p in problems(skewed, "a" * 40, False))
+
+    ok = all(checks.values())
+    for k, v in checks.items():
+        if k == "a_clean_report_is_accepted":
+            print("%-46s %s" % (k, "accepted" if v else "NOT ACCEPTED"))
+        else:
+            print("%-46s %s" % (k, "refused" if v else "NOT REFUSED"))
+    refused = sum(1 for k, v in checks.items() if v and k != "a_clean_report_is_accepted")
+    print("%d of %d refusals, and the clean one accepted" % (refused, len(checks) - 1))
+    return 0 if ok else 1
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--report", default=REPORT)
+    ap.add_argument("--require-clean", action="store_true")
+    ap.add_argument("--structure-only", action="store_true",
+                    help="check the report's own fields and not the tree; a station uses this so "
+                         "that a report written before a commit is not called stale by the very run "
+                         "that wrote it")
+    a = ap.parse_args(argv)
+    if a.selftest:
+        return selftest()
+    try:
+        doc = json.load(open(a.report, encoding="utf-8"))
+    except OSError:
+        print("no report at %s" % a.report)
+        return 2
+    if a.structure_only:
+        bad = problems(doc, None, None)
+        bad = [p for p in bad if "no checkout here" not in p]
+    else:
+        sha, dirty = truth()
+        bad = problems(doc, sha, dirty, require_clean=a.require_clean)
+    for b in bad:
+        print("  " + b)
+    b = doc.get("binding") or {}
+    print("%d station(s) on %s, tree %s, run %s; %d problem(s)"
+          % (doc.get("total", 0), (b.get("tested_commit_sha") or "no commit")[:12],
+             "dirty" if b.get("tree_dirty") else ("clean" if b.get("tree_dirty") is False else "unknown"),
+             b.get("run_id") or "no run id", len(bad)))
+    return 0 if not bad else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
