@@ -3,7 +3,7 @@
  "suite": "acceptance",
  "report_id": "ORB-REPORT-0001",
  "report_commit": "00449cb754171e94d031e60ed139806df3e9c863",
- "report_summary": "FAIL",
+ "report_summary": "PASS",
  "claims": {
   "ran": {
    "state": "PROVEN",
