@@ -69,7 +69,11 @@ def divergences():
 def groups(rs):
     g = {}
     for r in rs:
-        key = r["report"].get("subject_digest") or "unknown"
+        # Grouped by what the run decided, not by when it said it: subject_digest carries the clock,
+        # so grouping by it made every re-render a new subject and every explanation a thing to be
+        # moved. A report that predates the canonical digest is still grouped by its bytes and named
+        # as such, rather than being dropped or silently folded in.
+        key = r["report"].get("subject_canonical") or r["report"].get("subject_digest") or "unknown"
         g.setdefault(key, []).append(r)
     return g
 
@@ -284,6 +288,14 @@ def run_check(emit=False):
     print(text.split("\n")[0])
     print("%d engine report(s), %d outside, %d group(s), %d problem(s)"
           % (len(rs), doc["outside_engines"], len(doc["groups"]), len(bad)))
+    # which fact the groups were built on, printed rather than inferred: a report written before
+    # 1.3.0 is grouped by its bytes, and a reader has to be able to see that the key changed meaning
+    by_bytes = [r["file"] for r in rs if not r["report"].get("subject_canonical")]
+    if by_bytes:
+        print("  grouped by subject bytes for %d report(s) written before the canonical digest: %s"
+              % (len(by_bytes), ", ".join(by_bytes)))
+    else:
+        print("  every group is keyed on subject_canonical/1")
     for b in bad:
         print("  -", b)
     return 0 if not bad else 2

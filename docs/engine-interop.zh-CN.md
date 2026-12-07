@@ -6,7 +6,7 @@ v2.2 说 ORB 可以提出规则但不能垄断评价，第四节要求有一套�
 
 ## 契约
 
-`interop/engine_format.json`——版本 1.2.0——规定十八个必需字段：`format_version`、`format_uri`、`engine_id`、`engine_version`、`operator`、`rules_id`、`rules_digest`、`subject`、`subject_digest`、`subjects`、`result_fingerprint`、`invocation`、`verdict`、`verdict_scale`、`evidence`、`limitations`、`produced_at`、`signature`。
+`interop/engine_format.json`——版本 1.3.0——规定十九个必需字段：`format_version`、`format_uri`、`engine_id`、`engine_version`、`operator`、`rules_id`、`rules_digest`、`subject`、`subject_digest`、`subject_canonical`、`subjects`、`result_fingerprint`、`invocation`、`verdict`、`verdict_scale`、`evidence`、`limitations`、`produced_at`、`signature`。
 
 其中四个字段带政治性：
 
@@ -38,6 +38,20 @@ v2.2 说 ORB 可以提出规则但不能垄断评价，第四节要求有一套�
 与 SARIF 的区别值得点名，而不是含糊过去。SARIF 的 fingerprint 标识**一个发现**；我们的标识**一个主张**。`verdict` 在我们原像里，所以两个相同的指纹必须带相同的判定——这正是 `merge.py` 能拒绝"同一个指纹、两个判定"那一对报告的依据。代价也要说清：我们的指纹不能用来把两个不同规则 id 的工具看到的同一个缺陷对上，我们也不假装可以——合并按 subject 摘要分组，从不按指纹分组。
 
 1.2.0 **没有**加的：`partialFingerprints`、逐结果的指纹（本台一次运行给一个判定，不是一张结果表）、以及"两个引擎指纹相同就等于意思相同"这种想法。主判定词表仍然不存在，新字段也没有造出一个。
+
+## 1.3.0 加的：一段解释钉在哪个主体上
+
+`subject_digest` 取的是主体的**字节**，而一次验收运行的字节里带着它跑的那一秒。于是每重渲染一次就多一个主体，每重渲染一次解释就过期一次，而机制给出的回答是"把旧的那条搬过去"——一段**不用重读就能自动续期**的解释。一份关于分歧的记录最不能做的事正是这个：句子还在，它解释的东西被悄悄换掉了，读的人看不出来。
+
+1.3.0 加 `subject_canonical`：取**这次运行判了什么**，把运行无法负责的东西排除在外。原像写进契约——`schema`、`binding.tested_commit_sha`、按原序的 `stations`（`[id, status]`）、以及 `status_counts` 的规范 JSON。明确排除：`at`、`binding.run_id`、`binding.started_at`、`binding.python`、`binding.platform`（读者在何时何地看），以及 `binding.tree_dirty`（那是工作副本的状态，不是发现的结论）。站点的 `detail` 也排除：规范摘要管判定，不管散文。
+
+三个后果，都是故意的：
+
+- **同一个提交上两次运行，判定相同，就是同一个主体**，不管它在何时何地跑。这正是"两台机器是否同意"要做的比较，时钟从来不是其中一部分。
+- **某个站点判定变了的报告，是另一个主体**：解释随之过期、被拒绝、必须由人重写。按这个键归档的条目会一直不动，直到真出了变化——然后它就**故意**过期。
+- **值是被重算的，不是被相信的**。`interop/engine.py` 打开 `subjects[0]` 点名的对象，从它的站点重算规范摘要，算不出来的报告被拒绝。一个谁都重算不出的规范摘要，不过是一个更讲礼貌的时间戳。
+
+`merge.py` 改为按 `subject_canonical` 分组（对 1.3.0 之前写的报告退回按 `subject_digest`，并说明用了哪一个）。`interop/divergence.json` 里唯一那条，是**由人**搬到规范键上的，不是 `--emit` 搬的：`key_note` 写明这一点，`moved_by_hand_from` 记下它原来的键；它也不再带 `replaces`，所以工具日后不会再搬它一次——**工具搬一次和人改一次是两种行为，现在按两种行为分别记账**。
 
 ## 这个站点，此前不在工作流里
 

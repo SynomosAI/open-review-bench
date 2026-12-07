@@ -1566,8 +1566,8 @@
       "review_scope": "7 report fixtures broken on purpose (no limitations, verdict off scale, malformed digest, unsigned and silent, wrong format version, an engine counting itself outside, the emitted pair); 2 engines emitted over the same bytes with operator: self declared",
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator",
-      "reviewed_on": "2026-12-07",
-      "sha256": "ed193e94e714b11ce60988a7a9d846c55189ec36076b6157ba6e53713911fe18",
+      "reviewed_on": "2026-12-08",
+      "sha256": "f2ad6bf25c58ee452f311112c6fec3511569632c20d4b53a16459547c94ba104",
       "history": [
         {
           "on": "2026-12-07",
@@ -1584,6 +1584,10 @@
         {
           "on": "2026-12-07",
           "why": "interop 1.2.0 requires several digests per subject and a fingerprint a reader can reproduce; engine.py recomputes both and refuses a set that disagrees with the bytes (30 self-test fixtures)"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "engine.py grew canonical_subject_digest and canonical_problems: the subject a divergence is pinned to is now recomputed from the stations rather than trusted from the bytes, and the report carries subject_canonical"
         }
       ]
     },
@@ -1597,8 +1601,8 @@
       "review_scope": "5 shortcuts refused in selftest; 2 station probes on a copy with the divergence file removed and a copy with one engine deleted, both refused on disk; merge history appended only when the merge passes",
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator",
-      "reviewed_on": "2026-12-07",
-      "sha256": "33ae49d19f038a89c8f6725ea983f5d01a0a228873c522ed12e87177be02b62d",
+      "reviewed_on": "2026-12-08",
+      "sha256": "145b3915768be30581c5eb415dc6a4080dc58b8828e9077b677a5908ec8ed50a",
       "history": [
         {
           "on": "2026-12-07",
@@ -1627,6 +1631,10 @@
         {
           "on": "2026-12-07",
           "why": "merge --emit may now move an explanation it wrote itself onto the bytes the run produced, and refuses to move one a person wrote; bound over the code that carries that rule"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "merge.py groups on subject_canonical and prints which key each group rests on, so a reader can see a pre-1.3.0 report was grouped by bytes"
         }
       ]
     },

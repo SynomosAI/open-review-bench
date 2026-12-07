@@ -1,5 +1,5 @@
 {
- "format_version": "1.2.0",
+ "format_version": "1.3.0",
  "format_uri": "https://raw.githubusercontent.com/SynomosAI/open-review-bench/main/interop/engine_format.json",
  "engine_id": "orb-adapter",
  "engine_version": "0.3.0",
@@ -8,6 +8,7 @@
  "rules_digest": "sha256:dafcc862422475a4e7f599a5409103d9f3ab1fa513f9f3589bb78c7d562f66c5",
  "subject": "the acceptance run written at 2026-12-08T00:56:37+0800, 51 stations",
  "subject_digest": "sha256:3c404b6b896be9594892ebf96eeb8dddcfce3dd7bc00523ae69c47dfcdc8729e",
+ "subject_canonical": "sha256:7cd4d9bdc8be16470963c33b072f27fa607dd5d0f8b7ab8d0c5879961a27bafc",
  "subjects": [
   {
    "name": "acceptance_report.json",
@@ -32,8 +33,8 @@
    "interop/engine.py",
    "--emit"
   ],
-  "started_at": "2026-12-08T00:56:40+0800",
-  "finished_at": "2026-12-08T00:56:40+0800",
+  "started_at": "2026-12-08T01:30:01+0800",
+  "finished_at": "2026-12-08T01:30:01+0800",
   "exit_code": null,
   "execution_successful": true
  },
@@ -57,7 +58,7 @@
   "the second subject is the report whose rules produced the verdict, not a second thing evaluated",
   "this report is written by the process it describes, so its own exit status is not observable from inside"
  ],
- "produced_at": "2026-12-08T00:56:40+0800",
+ "produced_at": "2026-12-08T01:30:01+0800",
  "signature": null,
  "result_fingerprint": {
   "orb/verdict/v1": "13eaf0e068902e8c4e3cda0a309d93dc9275c48bad0b2e134e8d4464ce8f68df"

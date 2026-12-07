@@ -9,10 +9,10 @@ Two files close that, and one station holds the line between them.
 
 ## The contract
 
-`interop/engine_format.json` — version 1.2.0 — names eighteen required fields: `format_version`,
+`interop/engine_format.json` — version 1.3.0 — names nineteen required fields: `format_version`,
 `format_uri`, `engine_id`, `engine_version`, `operator`, `rules_id`, `rules_digest`, `subject`,
-`subject_digest`, `subjects`, `result_fingerprint`, `invocation`, `verdict`, `verdict_scale`,
-`evidence`, `limitations`, `produced_at`, `signature`.
+`subject_digest`, `subject_canonical`, `subjects`, `result_fingerprint`, `invocation`, `verdict`,
+`verdict_scale`, `evidence`, `limitations`, `produced_at`, `signature`.
 
 Four of them carry the politics:
 
@@ -84,6 +84,38 @@ groups by subject digest and never by fingerprint.
 What 1.2.0 does **not** add: `partialFingerprints`, per-result fingerprints (this harness reports one
 verdict per run, not a list of results), or any notion that two engines agreeing on a fingerprint
 agree on a meaning. There is still no master verdict vocabulary, and the new fields do not create one.
+
+## What 1.3.0 adds: the subject an explanation is pinned to
+
+`subject_digest` digests the subject's **bytes**, and the bytes of an acceptance run carry the second
+it ran. So every re-render produced a new subject, every re-render therefore produced a stale
+explanation, and the machinery answered by moving the old one onto the new key — an explanation that
+renewed itself without ever being re-read. That is the one thing a record of a disagreement must not
+do: the sentence stays, the thing it explains is quietly replaced, and the reader cannot tell.
+
+1.3.0 adds `subject_canonical`: a digest over **what the run decided**, with what the run cannot be
+held to left out. The preimage is written into the contract — canonical JSON of `schema`,
+`binding.tested_commit_sha`, `stations` as `[id, status]` in order, and `status_counts`. Excluded on
+purpose: `at`, `binding.run_id`, `binding.started_at`, `binding.python`, `binding.platform` (when and
+where a reader looked) and `binding.tree_dirty` (a fact about the working copy, not about the finding).
+Station `detail` is excluded too: the canonical covers verdicts, not prose.
+
+Three consequences, all of them intended:
+
+- **Two runs of one commit that reach the same verdicts are one subject**, wherever and whenever they
+  ran. That is the comparison "two machines agree" is trying to make; the clock was never part of it.
+- **A report whose station decides differently is a different subject**, so the explanation goes
+  stale, is refused, and has to be rewritten by a person. The entry keyed this way sits still until
+  something actually changes, and then it is stale on purpose.
+- **The value is recomputed, not believed.** `interop/engine.py` loads the subject named in
+  `subjects[0]`, recomputes the canonical digest from its stations, and refuses a report that does
+  not reproduce. A canonical digest nobody can recompute would be a timestamp with better manners.
+
+`merge.py` groups by `subject_canonical` (falling back to `subject_digest` for a report written before
+1.3.0, and saying which it used). The one published entry in `interop/divergence.json` was moved onto
+the canonical key **by hand**, not by `--emit`, and it says so in `key_note` with the key it came from
+in `moved_by_hand_from`; it no longer carries `replaces`, so the tooling will not move it again — a
+tool move and a person's correction are different acts and are now recorded as different acts.
 
 ## The station that was not in the workflow
 

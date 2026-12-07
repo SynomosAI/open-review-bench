@@ -199,7 +199,64 @@ def fingerprint_problems(rep):
 
 
 
-def problems(rep, fmt):
+def canonical_subject_digest(acc):
+    """The digest of what a run decided, with the clock and the machine left out.
+
+    `subject_digest` is the digest of the report's bytes, and those bytes carry the moment the run
+    happened. So every re-render of a report produces a new subject, and an explanation pinned to it
+    has to be moved every time - which makes the explanation permanent without being re-read, the one
+    thing a record of a disagreement must not do. Two runs of one tree that reach the same verdicts
+    are the same subject for the purpose of a disagreement; the hour they ran is not part of it.
+
+    Left out, and why: `at`, `binding.run_id`, `binding.started_at`, `binding.python`, `binding.platform`
+    are facts about when and where a reader looked. `binding.tree_dirty` is left out because it
+    describes the working copy the run was taken in, not what the run found - a local run over a dirty
+    tree and a CI run over the same commit at the same verdicts are one subject, and that is exactly
+    the comparison "two machines agree" is trying to make. Station `detail` is left out too: the
+    canonical covers verdicts, not prose.
+    """
+    body = {
+        "schema": acc.get("schema"),
+        "tested_commit_sha": (acc.get("binding") or {}).get("tested_commit_sha"),
+        "stations": [[s.get("id"), s.get("status")] for s in (acc.get("stations") or [])
+                     if isinstance(s, dict)],
+        "status_counts": acc.get("status_counts"),
+    }
+    text = json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return "sha256:" + hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def canonical_problems(rep, root=None):
+    """The canonical digest is recomputed from the subject on disk, never believed."""
+    root = root or ROOT
+    bad = []
+    want = rep.get("subject_canonical")
+    if want is None:
+        return bad
+    if not DIGEST.match(str(want)):
+        return ["subject_canonical is not sha256:<64 hex>"]
+    subjects = rep.get("subjects") or []
+    first = subjects[0] if subjects and isinstance(subjects[0], dict) else {}
+    name = str(first.get("name") or "")
+    if not name:
+        return bad
+    path = os.path.join(root, name.replace("/", os.sep))
+    if not os.path.exists(path):
+        return ["subject_canonical cannot be recomputed: %r is not in this tree" % name]
+    try:
+        doc = json.load(open(path, encoding="utf-8"))
+    except ValueError:
+        return ["subject_canonical cannot be recomputed: %r does not parse" % name]
+    if "stations" not in doc:
+        return ["subject_canonical cannot be recomputed: %r is not a run with stations" % name]
+    got = canonical_subject_digest(doc)
+    if got != want:
+        bad.append("subject_canonical does not reproduce from the subject's decisions; a reader "
+                   "recomputes this one instead of taking our word for which run it is")
+    return bad
+
+
+def problems(rep, fmt, root=None):
     """Every field the contract names, and the rules that a shared shape makes tempting to skip."""
     bad = []
     req = fmt["required"]
@@ -218,6 +275,8 @@ def problems(rep, fmt):
         bad.extend(subjects_problems(rep.get("subjects"), rep.get("subject_digest"), limitations=rep.get("limitations")))
     if "result_fingerprint" in rep:
         bad.extend(fingerprint_problems(rep))
+    if "subject_canonical" in rep:
+        bad.extend(canonical_problems(rep, root))
     for k in ("engine_id", "engine_version", "operator", "rules_id", "subject", "verdict", "produced_at"):
         if k in rep and not str(rep.get(k) or "").strip():
             bad.append("%s is empty" % k)
@@ -263,6 +322,7 @@ def emit_foreign(acc, acc_digest, now, inv, acc_hashes=None):
         ).hexdigest(),
         "subject": "the acceptance run written at %s, %s stations" % (acc.get("at"), acc.get("total")),
         "subject_digest": acc_digest,
+        "subject_canonical": canonical_subject_digest(acc),
         "subjects": [{"name": "acceptance_report.json", "sha256": acc_digest, "hashes": acc_hashes}],
         "invocation": inv,
         "verdict": "fail" if failed else "pass",
@@ -301,6 +361,7 @@ def emit_orb_adapter(acc, acc_digest, now, inv, acc_hashes=None):
         "rules_digest": rules_digest,
         "subject": "the acceptance run written at %s, %s stations" % (acc.get("at"), acc.get("total")),
         "subject_digest": acc_digest,
+        "subject_canonical": canonical_subject_digest(acc),
         "subjects": [
             {"name": "acceptance_report.json", "sha256": acc_digest, "hashes": acc_hashes},
             {"name": "reports/ORB-REPORT-0001.json", "sha256": rules_digest, "hashes": hashes_of(REPORT)},
@@ -432,6 +493,25 @@ def selftest():
                    r["invocation"].update({"started_at": "2026-12-07T00:00:01+0000",
                                            "finished_at": "2026-12-07T00:00:02+0000"})), False)
     run("the report as emitted", lambda r: None, False)
+    # The canonical digest is the one an explanation is pinned to, so its fixtures decide whether an
+    # explanation survives a re-render for the right reason and not by being moved.
+    acc_two = json.loads(json.dumps(acc))
+    acc_two["at"] = "2026-12-09T09:00:00+0800"
+    acc_two["binding"]["run_id"] = "local-2026-12-09T09:00:00+0800"
+    acc_two["binding"]["started_at"] = "2026-12-09T09:00:00+0800"
+    acc_two["binding"]["tree_dirty"] = not acc_two["binding"].get("tree_dirty")
+    acc_two["binding"]["platform"] = "somewhere else"
+    acc_two["binding"]["python"] = "9.9.9"
+    cases.append(("a second run of the same tree an hour later, on another machine, keeps the same canonical digest",
+                  not canonical_subject_digest(acc_two) == canonical_subject_digest(acc), False))
+    acc_three = json.loads(json.dumps(acc))
+    acc_three["stations"][0]["status"] = ("FAIL", "PASS")[acc_three["stations"][0]["status"] == "FAIL"]
+    cases.append(("a run that decides one station differently gets a different canonical digest",
+                  not canonical_subject_digest(acc_three) != canonical_subject_digest(acc), False))
+    run("a canonical digest that does not reproduce from the subject",
+        lambda r: r.update({"subject_canonical": "sha256:" + "e" * 64}), True)
+    run("a canonical digest that is not a digest",
+        lambda r: r.update({"subject_canonical": "canonical"}), True)
     ok = True
     for name, got, expect in cases:
         flag = "ok " if got == expect else "BAD"
