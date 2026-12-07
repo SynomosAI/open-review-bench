@@ -1,6 +1,6 @@
-# Acceptance run 2026-12-08T03:15:49+0800
+# Acceptance run 2026-12-08T03:20:03+0800
 
-tested commit `e43ae81941d9782b6e6093776015da8639c80ff3`, tree dirty, run `local-2026-12-08T03:14:02+0800`, python 3.12.10 on win32.
+tested commit `0e2eec6a10f117a2655e0823f3f52b0f4d61e57c`, tree dirty, run `local-2026-12-08T03:18:12+0800`, python 3.12.10 on win32.
 
 plan `sha256:8c30604ab03cfd21`, rules `rules-24d3845e`, environment `env-2f033377`.
 
@@ -21,7 +21,7 @@ plan `sha256:8c30604ab03cfd21`, rules `rules-24d3845e`, environment `env-2f03337
 | 13 | `st-11df5b` | what would make it a pass | PASS | 37 remedies for 37 codes; 0 problems; selftest 5/5 |
 | 14 | `st-0056db` | garbage is refused, not thrown | PASS | 353 inputs (23 junk carriers, 330 field substitutions), 0 escapes, 0 verdicts outside the four; selftest 5/5 |
 | 15 | `st-3ed506` | packet provenance | PASS | 8 checks |
-| 16 | `st-521dd3` | lifecycle increment | PASS | 231 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report) |
+| 16 | `st-521dd3` | lifecycle increment | PASS | 233 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report) |
 | 17 | `st-2756c0` | lifecycle field mutation | PASS | mutation v1 records_sha256=890cccd06f350dd8 blanks=738 moved=506 silent=2 silent_keys=status,supplier / reverse v1 recor |
 | 18 | `st-8cb322` | plan import | PASS | import self-test 7 checks |
 | 19 | `st-56d91f` | card twins | PASS | 23/23 cards survived their lookalike |
@@ -38,7 +38,7 @@ plan `sha256:8c30604ab03cfd21`, rules `rules-24d3845e`, environment `env-2f03337
 | 30 | `st-935533` | the bench finds its own contradictions | PASS | 10 checks, 1 gaps; 10 check(s), 1 gap(s); 0 problem; self-test 7/7 |
 | 31 | `st-410127` | evidence survives an edit | PASS | 2 evidence event(s); 0 problem; self-test 11/11 (edited blob, restored blob, retraction, citation after retraction, missing blob, orphan blob) |
 | 32 | `st-ffda5b` | report keeps the results apart | PASS | 1 report(s) in reports/; 0 problems; self-test 6/6 (GAP under PASS, PASS without hashes, E4 under maintainer, empty limitations, NOT_RUN under GRANTED) |
-| 33 | `st-0654b9` | a report can be corrected without erasing it | PASS | 231 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report) |
+| 33 | `st-0654b9` | a report can be corrected without erasing it | PASS | 233 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report) |
 | 34 | `st-b7e103` | audit describes the run | PASS | 6 audit files, commit 667471c, 51 stations; 0 problems, 32/50 stations agree |
 | 35 | `st-75ec34` | two machines agree, or someone says why | PASS | 2 run(s), 0 problem(s); self-test 8/8, 2 runs, 36 stations, 36 agree, 0 differ |
 | 36 | `st-77d5f2` | failing is not the same as not being able to test | PASS | 11 states, 10 rules, 13 cases; 0 problem; self-test 14/14 |
@@ -50,21 +50,15 @@ plan `sha256:8c30604ab03cfd21`, rules `rules-24d3845e`, environment `env-2f03337
 | 42 | `st-1f1ebf` | a rule may not change without a version and a reason | PASS | rule register, 7 self-checks, one semantics id in checker/register/report, and a moved digest refused |
 | 43 | `st-7194bf` | a dependency that is not named is a dependency nobody checked | PASS | 3 named dependenc(ies), 3 known-unpinned, 7 self-checks, a tag ref refused on disk, and no floor in requirements.txt |
 | 44 | `st-a62198` | an exit that only its author can rehearse is not an exit | PASS | 8 v2.1 tests answered (4 proven / 3 not testable / 1 refuted, 0 contradictions), 9 self-checks, 59 portable commands, a PROVEN rewrite refused on disk, and a one-word edit to the report failed verification |
-| 45 | `st-26d859` | a shared format is not a shared verdict | **FAIL** | (s) answer to format 1.3.0: foreign-minimal(self, pass), orb-adapter(self, PASS); ical digest that is not a digest: refused
-selftest: 34 fixtures, all as expected;  outside, 1 group(s), 0 problem(s)
-  every group is keyed on subject_canonical/1; pinned to a subject nobody reads: refused
-selftest: 11 fixtures, all as expected; refused_reason=True; refused_gone=True; left_tree_alone=True |
+| 45 | `st-26d859` | a shared format is not a shared verdict | PASS | 2 engines on one shape (0 outside, both self and both saying so), 7 + 5 self-checks, a merge with the written reason removed refused, a merge that dropped an engine refused, and the check left merged.json, merged.md and the history byte-identical |
 | 46 | `st-a1be44` | a green run is not a valid test | PASS | part B declares 4 layers (ran and completed PROVEN, valid NOT_TESTABLE, credible NOT_REFERENCED), 3 of 10 items measured and 7 UNKNOWN, and refuses a number on an unknown, a measured item with no source, and credibility with 0 receipts |
 | 47 | `st-aad411` | an agent may not author its own legality | PASS | 10 of 10 overreach scenarios refused by the state machine, 8 fixtures, and four broken result files refused on disk; powers separated: false, operator self, receipts 0 |
 | 48 | `st-95281d` | attention is not adoption | PASS | four fake users refused on disk, a raised verdict refused, twelve ledger rules and six survival rules self-tested; verdict partly demonstrated, not sustainable, 1 yes of 8; external users 0, third-party implementations 0, reuse 0 |
-| 49 | `st-b8b786` | a claim of being better must run | **FAIL** | on 'a shared format is not a shared verdict', which is not passing in the last run (False); sing_its_verdict_row_is_caught": true,
-    "findings_are_read_from_the_module": true
-  }
-}; dropped=True; invented=True; notpassing=True |
+| 49 | `st-b8b786` | a claim of being better must run | PASS | every one of the 11 peer rows names a check this bench runs, and three broken tables were refused on disk; 29 rows, 11 peer, 0 rows claiming to lack nothing |
 | 50 | `st-ea8b87` | a module is where its record says | PASS | 72 entries, 35 STABLE and 37 EXPERIMENTAL, and three broken records were refused on disk; 6 of 6 fixtures refused |
-| 51 | `st-512acf` | a report must name the commit it ran on | PASS | the report names 7edc615b48ad, tree dirty, run local-2026-12-08T03:09:17+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused |
+| 51 | `st-512acf` | a report must name the commit it ran on | PASS | the report names 0e2eec6a10f1, tree dirty, run local-2026-12-08T03:16:11+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused |
 
-49 of 51 stations passed.
+51 of 51 stations passed.
 
 ## What this does not prove
 
