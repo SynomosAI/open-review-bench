@@ -6,15 +6,15 @@
  "operator": "self",
  "rules_id": "foreign-minimal/any-station-fails/1",
  "rules_digest": "sha256:be7c1597deb53aea36ededc7032697fd24b5d5c1644ee756c1eac1638e9aa8f9",
- "subject": "the acceptance run written at 2026-12-07T14:39:55+0800, 51 stations",
- "subject_digest": "sha256:cebb80f39704b212b45145be16dc1635abd8770e48233426118f4d75c9fe8c40",
+ "subject": "the acceptance run written at 2026-12-07T15:41:54+0800, 51 stations",
+ "subject_digest": "sha256:940899d7b05886d0cb6373943ed60577bd5c9d1c069e61cd06ae68c0f4f740c5",
  "subjects": [
   {
    "name": "acceptance_report.json",
-   "sha256": "sha256:cebb80f39704b212b45145be16dc1635abd8770e48233426118f4d75c9fe8c40",
+   "sha256": "sha256:940899d7b05886d0cb6373943ed60577bd5c9d1c069e61cd06ae68c0f4f740c5",
    "hashes": {
-    "sha256": "cebb80f39704b212b45145be16dc1635abd8770e48233426118f4d75c9fe8c40",
-    "sha512": "b36d23a589206532a163fb9038e4ec98def71884965a3549ef44af0e7c31a7e6ee32af3223f5a950a513618eedec2b0a5fcf1f6eee658c385a61a0004a071031"
+    "sha256": "940899d7b05886d0cb6373943ed60577bd5c9d1c069e61cd06ae68c0f4f740c5",
+    "sha512": "caa67a1b8ca866b16fdcb5b23c4f46ee51270fd3ccfe5eac3f7155fd403830c8b15eb64027cd6d941eed136be237f4627e0b2019d1c3e0ddb6c5aad537831737"
    }
   }
  ],
@@ -24,12 +24,12 @@
    "interop\\engine.py",
    "--emit"
   ],
-  "started_at": "2026-12-07T15:11:54+0800",
-  "finished_at": "2026-12-07T15:11:54+0800",
+  "started_at": "2026-12-07T15:42:02+0800",
+  "finished_at": "2026-12-07T15:42:02+0800",
   "exit_code": null,
   "execution_successful": true
  },
- "verdict": "fail",
+ "verdict": "pass",
  "verdict_scale": [
   "pass",
   "fail",
@@ -38,7 +38,7 @@
  "evidence": [
   {
    "path": "acceptance_report.json",
-   "find": "47 passed, 0 skipped, 4 failed"
+   "find": "51 passed, 0 skipped, 0 failed"
   }
  ],
  "limitations": [
@@ -47,9 +47,9 @@
   "written by the author of ORB, so it is a second opinion from the same desk, not an outside one",
   "this report is written by the process it describes, so its own exit status is not observable from inside; that is why invocation.exit_code is null"
  ],
- "produced_at": "2026-12-07T15:11:54+0800",
+ "produced_at": "2026-12-07T15:42:02+0800",
  "signature": null,
  "result_fingerprint": {
-  "orb/verdict/v1": "f08e3f24c20fabcb8f9bf83cf0721561ef64a1e98dd81d94e331b044b74b5875"
+  "orb/verdict/v1": "036379a25d0af5aaaaeb799238c03903f3952561765ef2d55dfa3dcae66580ff"
  }
 }
