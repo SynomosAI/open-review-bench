@@ -1,6 +1,6 @@
-# Acceptance run 2026-12-08T03:11:00+0800
+# Acceptance run 2026-12-08T03:15:49+0800
 
-tested commit `7edc615b48ada5cf61603e76a53aa273114310b4`, tree dirty, run `local-2026-12-08T03:09:17+0800`, python 3.12.10 on win32.
+tested commit `e43ae81941d9782b6e6093776015da8639c80ff3`, tree dirty, run `local-2026-12-08T03:14:02+0800`, python 3.12.10 on win32.
 
 plan `sha256:8c30604ab03cfd21`, rules `rules-24d3845e`, environment `env-2f033377`.
 
@@ -50,15 +50,21 @@ plan `sha256:8c30604ab03cfd21`, rules `rules-24d3845e`, environment `env-2f03337
 | 42 | `st-1f1ebf` | a rule may not change without a version and a reason | PASS | rule register, 7 self-checks, one semantics id in checker/register/report, and a moved digest refused |
 | 43 | `st-7194bf` | a dependency that is not named is a dependency nobody checked | PASS | 3 named dependenc(ies), 3 known-unpinned, 7 self-checks, a tag ref refused on disk, and no floor in requirements.txt |
 | 44 | `st-a62198` | an exit that only its author can rehearse is not an exit | PASS | 8 v2.1 tests answered (4 proven / 3 not testable / 1 refuted, 0 contradictions), 9 self-checks, 59 portable commands, a PROVEN rewrite refused on disk, and a one-word edit to the report failed verification |
-| 45 | `st-26d859` | a shared format is not a shared verdict | PASS | 2 engines on one shape (0 outside, both self and both saying so), 7 + 5 self-checks, a merge with the written reason removed refused, a merge that dropped an engine refused, and the check left merged.json, merged.md and the history byte-identical |
+| 45 | `st-26d859` | a shared format is not a shared verdict | **FAIL** | (s) answer to format 1.3.0: foreign-minimal(self, pass), orb-adapter(self, PASS); ical digest that is not a digest: refused
+selftest: 34 fixtures, all as expected;  outside, 1 group(s), 0 problem(s)
+  every group is keyed on subject_canonical/1; pinned to a subject nobody reads: refused
+selftest: 11 fixtures, all as expected; refused_reason=True; refused_gone=True; left_tree_alone=True |
 | 46 | `st-a1be44` | a green run is not a valid test | PASS | part B declares 4 layers (ran and completed PROVEN, valid NOT_TESTABLE, credible NOT_REFERENCED), 3 of 10 items measured and 7 UNKNOWN, and refuses a number on an unknown, a measured item with no source, and credibility with 0 receipts |
 | 47 | `st-aad411` | an agent may not author its own legality | PASS | 10 of 10 overreach scenarios refused by the state machine, 8 fixtures, and four broken result files refused on disk; powers separated: false, operator self, receipts 0 |
 | 48 | `st-95281d` | attention is not adoption | PASS | four fake users refused on disk, a raised verdict refused, twelve ledger rules and six survival rules self-tested; verdict partly demonstrated, not sustainable, 1 yes of 8; external users 0, third-party implementations 0, reuse 0 |
-| 49 | `st-b8b786` | a claim of being better must run | PASS | every one of the 11 peer rows names a check this bench runs, and three broken tables were refused on disk; 29 rows, 11 peer, 0 rows claiming to lack nothing |
+| 49 | `st-b8b786` | a claim of being better must run | **FAIL** | on 'a shared format is not a shared verdict', which is not passing in the last run (False); sing_its_verdict_row_is_caught": true,
+    "findings_are_read_from_the_module": true
+  }
+}; dropped=True; invented=True; notpassing=True |
 | 50 | `st-ea8b87` | a module is where its record says | PASS | 72 entries, 35 STABLE and 37 EXPERIMENTAL, and three broken records were refused on disk; 6 of 6 fixtures refused |
-| 51 | `st-512acf` | a report must name the commit it ran on | PASS | the report names c46243824a53, tree dirty, run local-2026-12-08T03:05:38+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused |
+| 51 | `st-512acf` | a report must name the commit it ran on | PASS | the report names 7edc615b48ad, tree dirty, run local-2026-12-08T03:09:17+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused |
 
-51 of 51 stations passed.
+49 of 51 stations passed.
 
 ## What this does not prove
 
