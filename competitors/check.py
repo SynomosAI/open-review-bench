@@ -1576,6 +1576,14 @@ def append_only_problem(head_text=None, work_text=None):
         except OSError:
             return None
     if head_text is None:
+        if not os.path.isdir(os.path.join(ROOT, ".git")):
+            # An archive unpacked from a zip has no previous version in it. The chain still shows an
+            # edit in the middle, and the self-test below still refuses a shortened tail when it is
+            # handed the old text by hand; only the comparison with the last commit is unavailable,
+            # and a reader without .git should not be shown a failure for a check they cannot run.
+            # The self-test below covers the shortened tail, and the limits page says a comparison
+            # with the last commit needs a checkout.
+            return None
         try:
             head_text = subprocess.run(
                 ["git", "-C", ROOT, "show", "HEAD:" + os.path.relpath(HISTORY, ROOT).replace(os.sep, "/")],

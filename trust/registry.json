@@ -352,7 +352,7 @@
   {
    "id": "LIM-18",
    "owner": "self",
-   "statement": "Each peer advantage is bound to a station of this bench, not to a head-to-head run of their tool and ours. No competitor was installed, and nothing here shows that our station would fail their case or that theirs would pass ours; the claim is only that we run a check they do not.",
+   "statement": "Each peer advantage is bound to a station of this bench, not to a head-to-head run of their tool and ours. No competitor was installed, and nothing here shows that our station would fail their case or that theirs would pass ours; the claim is only that we run a check they do not. Comparing the table with the previous commit needs a checkout, so an archive unpacked from a zip cannot run that part.",
    "closes_gap": "GAP-8E750B"
   }
  ],
