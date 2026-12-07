@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 188,
+  "count": 190,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -71,6 +71,8 @@
    "docs/evidence-ledger.zh-CN.md",
    "docs/evidence-levels.md",
    "docs/evidence-levels.zh-CN.md",
+   "docs/evidence-manifest.md",
+   "docs/evidence-manifest.zh-CN.md",
    "docs/exit-dependency.md",
    "docs/exit-dependency.zh-CN.md",
    "docs/expect-basis.md",
@@ -567,7 +569,7 @@
   }
  },
  "commands": {
-  "count": 136,
+  "count": 137,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -984,6 +986,10 @@
     "TRY.zh-CN.md",
     "docs/outsider-run.md",
     "docs/outsider-run.zh-CN.md"
+   ],
+   "publish/manifest.py --check": [
+    "docs/evidence-manifest.md",
+    "docs/evidence-manifest.zh-CN.md"
    ],
    "publish/tarball_check.py --check --git": [
     "docs/publish-chain.md",
