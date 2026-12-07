@@ -233,8 +233,9 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 171 | 2026-12-07T13:45:07+0800 | republished | `sha256:f2059b7a9216` | a settle pass: the acceptance report now names the commit |
 | 172 | 2026-12-07T13:53:27+0800 | republished | `sha256:633dad52b817` | a settle pass: the acceptance report now names the commit |
 | 173 | 2026-12-07T14:06:16+0800 | republished | `sha256:192de200cbed` | a settle pass: the acceptance report now names the commit |
+| 174 | 2026-12-07T14:14:05+0800 | republished | `sha256:e72a1be88942` | a settle pass: the acceptance report now names the commit |
 
-173 events, 173 of them publications. A publication without a reason is refused by
+174 events, 174 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections

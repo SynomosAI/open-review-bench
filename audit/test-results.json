@@ -1,5 +1,5 @@
 {
- "commit": "03d5727aac759bd26a7a0f9ec9e1c17d94af1481",
+ "commit": "aa3ce2734c9e46961d104d6dbf12b28bda2c1b4c",
  "commit_source": "publish/inventory.json",
  "total": 51,
  "passed": 51,
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "172 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "173 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -204,13 +204,13 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "172 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "173 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit 03d5727, 51 stations; 0 problems, 32/50 stations agree"
+   "detail": "6 audit files, commit aa3ce27, 51 stations; 0 problems, 32/50 stations agree"
   },
   {
    "n": 35,
@@ -312,7 +312,7 @@
    "n": 51,
    "station": "a report must name the commit it ran on",
    "ok": true,
-   "detail": "the report names cd255c6ce5fb, tree dirty, run local-2026-12-07T14:03:29+0800; five status words and four broken copies refused"
+   "detail": "the report names c331e3ff25a8, tree dirty, run local-2026-12-07T14:11:17+0800; five status words and four broken copies refused"
   }
  ]
 }

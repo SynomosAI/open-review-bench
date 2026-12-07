@@ -1,5 +1,5 @@
 {
- "commit": "aa3ce2734c9e46961d104d6dbf12b28bda2c1b4c",
+ "commit": "c331e3ff25a8f4c954ff14aaa009d9a93ec89f0e",
  "entries": {
   ".gitattributes": "dbd1727fb3aab475b859aa53339bc1eaa8dce0b4",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -285,7 +285,7 @@
   "interop/wimse_diff.py": "33f259606d9a193debe975daa8c2f68de0ac2eb6",
   "interop/wimse_vectors.py": "a9187c51d19f5dac23cd6cc4dbefce0e5f5562b8",
   "interop/worksheet.json": "890bb4cac94cb304cc4552f16c6808021f6e3e60",
-  "ip/asset_ownership_matrix.json": "533540d1911105d8ee7a971062b25a0d40bb0066",
+  "ip/asset_ownership_matrix.json": "e764849683185dc9da300925edf0fe219e363969",
   "ip/classify.json": "f0f1e27406763a4788399063d3dd2110458e0dd7",
   "ip/contributors.json": "c26adf2cbd367546fb57437ea2a91687a4e606b3",
   "ip/core_assets.json": "7b66094c103003d1656672e3d5dc908c3a4bbd43",
@@ -325,7 +325,7 @@
   "panorama/ignored.json": "6989b59e6b7fdab36e8e61b3ae0ebe228c89ad96",
   "pins_fetch.py": "a8e8720d97622823d6eeb5f6d6cfd34f096d4571",
   "probe.py": "32734b42d8398817fc610a9e8a709452156c7342",
-  "publish/inventory.json": "b75c81ad77a249f90f5a24845838164f52dd5890",
+  "publish/inventory.json": "c322ffd025a5dd4747a2bc2e80c80ea5327ff17f",
   "publish/tarball_check.py": "d762d31100a0e82584d831c9b19b2bba718f387b",
   "publish_parity.py": "46052b1e2d0c6ce8b1d84a1896d706f9bdc76b36",
   "receive/identity.py": "aed5fbdc4e7599e1cdcd236505ecaae599edc2de",
