@@ -2,11 +2,11 @@
  "note": "one fingerprint per published file: the git blob id in the tree of the commit below, which is what GitHub reports in its tree API. Read from the commit, not from a checkout, so a Windows working copy and a Linux one agree. A path that differs only by CRLF is counted and printed as a line-ending census, never as drift",
  "repo": "SynomosAI/open-review-bench",
  "ref": "main",
- "commit": "667471ccbc79e761bcc78026764134208dfb9980",
- "version": 27,
+ "commit": "7a87b4e59f84305abba31e9fdb9186eb59520451",
+ "version": 28,
  "previous": {
-  "commit": "25fe4f50d5d074e64767f41f3f9abec07fb8b904",
-  "blob": "12e0a11dda5819a556387cbab0e8f574777e8790"
+  "commit": "551b711d98f2b591068cd33713b15d2252018d62",
+  "blob": "6c90d369af39d3442c8c325eba089e4f5ebe3704"
  },
  "files": 555,
  "entries": {
@@ -303,7 +303,7 @@
   "ip/asset_ownership_matrix.json": "9a8fdcbfcb8e97a815f0c6eda71bfb201580eeab",
   "ip/classify.json": "f0f1e27406763a4788399063d3dd2110458e0dd7",
   "ip/contributors.json": "c26adf2cbd367546fb57437ea2a91687a4e606b3",
-  "ip/core_assets.json": "2416068badceafd5c699a4d60fb3d0bf819afe6d",
+  "ip/core_assets.json": "fb4746ea0b924d35f62df3c8cded84981c672a04",
   "ip/dependencies.json": "fef735b1d116c7cc309eb03f172f368ee3ad83e8",
   "ip/ip.py": "fb93cf7dfc7d88dc541c6744762380673b87571b",
   "known_limitations.md": "2d5bff6276ef0289fd031fd640cbede3c65ec2d3",
@@ -340,7 +340,7 @@
   "panorama/ignored.json": "6989b59e6b7fdab36e8e61b3ae0ebe228c89ad96",
   "pins_fetch.py": "a8e8720d97622823d6eeb5f6d6cfd34f096d4571",
   "probe.py": "32734b42d8398817fc610a9e8a709452156c7342",
-  "publish/inventory.json": "d5cbba36c65aba5d4e2b76fd302a1e98c862b3b0",
+  "publish/inventory.json": "6c90d369af39d3442c8c325eba089e4f5ebe3704",
   "publish/tarball_check.py": "8c6c74c266bcb3c35eb61621648f64063c1cabbd",
   "publish_parity.py": "75de974387b9eab85a94fe02117ed0df9d8b6a2d",
   "receive/identity.py": "aed5fbdc4e7599e1cdcd236505ecaae599edc2de",
