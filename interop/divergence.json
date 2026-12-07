@@ -1,6 +1,6 @@
 {
- "sha256:0e55a8108c60bbdefb36c4cfb0016a1317fad44439a6b0a6ba0318877fd56ad9": {
-  "why": "on this run the two engines reach the same conclusion in vocabularies that are not interchangeable: foreign-minimal asks whether any acceptance station failed and says pass under its own three-word scale, while orb-adapter reads the signed report through uc30-record/1.1 and says PASS; a round earlier the same pair read pass against FAIL, so the entry is kept as something the next difference is compared with rather than as a claim that two vocabularies mean one thing",
+ "sha256:cebb80f39704b212b45145be16dc1635abd8770e48233426118f4d75c9fe8c40": {
+  "why": "the two engines read the same bytes and this run answers fail and FAIL: foreign-minimal asks whether any acceptance station failed under its own three-word scale, orb-adapter reads the signed report through uc30-record/1.1, and a round earlier the same pair answered pass against FAIL, so the entry is kept as the account the next difference is compared with rather than as a claim that two vocabularies are one",
   "rules": [
    "foreign-minimal/any-station-fails/1",
    "uc30-record/1.1"
@@ -8,8 +8,8 @@
   "command": "python interop/engine.py --emit && python interop/merge.py --check",
   "provenance": "foreign-minimal is a two-line reading of acceptance_report.json written for this round and says so in its limitations; uc30-record/1.1 is the rule version the signed report names, on disk at reports/ORB-REPORT-0001.json",
   "recorded_at": "2026-12-07",
-  "replaces": "sha256:c3215daf5cdd24ed261ec3ce843997f68670f4edf2d4624e767f1c951abeede4",
-  "replaces_note": "that entry was pinned to the acceptance run of the previous round; the acceptance report was rebuilt from the tree and 1.2.0 changed the reports' shape, so the explanation is re-anchored to the bytes it is about rather than left pointing at a subject nobody here is discussing",
-  "observed": "pass vs PASS on this run; pass vs FAIL on the previous run"
+  "replaces": "sha256:0e55a8108c60bbdefb36c4cfb0016a1317fad44439a6b0a6ba0318877fd56ad9",
+  "replaces_note": "pinned to the acceptance run before the tree was reconciled with the other seat's binding work; re-anchored to the bytes this entry is about",
+  "observed": "fail vs FAIL on this run"
  }
 }

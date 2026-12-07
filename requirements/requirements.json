@@ -1483,7 +1483,7 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator",
       "reviewed_on": "2026-12-07",
-      "sha256": "8ac9fdb594c1add72daf5883e98c4bd498e267011a8418b0963037bac8009e1c",
+      "sha256": "ed193e94e714b11ce60988a7a9d846c55189ec36076b6157ba6e53713911fe18",
       "history": [
         {
           "on": "2026-12-07",
@@ -1496,6 +1496,10 @@
         {
           "on": "2026-12-07",
           "why": "the engine report format changed upstream and the reader moved with it; the review is unchanged"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "interop 1.2.0 requires several digests per subject and a fingerprint a reader can reproduce; engine.py recomputes both and refuses a set that disagrees with the bytes (30 self-test fixtures)"
         }
       ]
     },
@@ -1510,7 +1514,7 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator",
       "reviewed_on": "2026-12-07",
-      "sha256": "39fea6ba18ebebdf826e58bf1a318609c3d1e9749c290357274a431b71b63139",
+      "sha256": "341740e57225291447573d57d0c3f516cb93be0ced6d9de64221529fa900ab1f",
       "history": [
         {
           "on": "2026-12-07",
@@ -1531,6 +1535,10 @@
         {
           "on": "2026-12-07",
           "why": "the engine report format changed upstream and the merge checker moved with it; the review is unchanged"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "merge.py gained two refusals: one digest of one named artifact with two values, and one fingerprint claimed by reports carrying two verdicts; nine self-test fixtures"
         }
       ]
     },
