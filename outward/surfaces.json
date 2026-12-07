@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 174,
+  "count": 178,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -30,6 +30,7 @@
    "TRY.md",
    "TRY.zh-CN.md",
    "acceptance_report.md",
+   "adoption_ledger.md",
    "architecture_decision_records/ADR-0001-one-registry-for-the-capability-list.md",
    "architecture_decision_records/ADR-0002-no-page-copies-another-pages-counts.md",
    "architecture_decision_records/ADR-0003-judge-a-number-against-its-definition.md",
@@ -44,6 +45,8 @@
    "diagnose/improvement_backlog.md",
    "diagnose/self_diagnosis_report.md",
    "docs/adjacent-works.md",
+   "docs/adoption-and-survival.md",
+   "docs/adoption-and-survival.zh-CN.md",
    "docs/agmi-crosswalk.md",
    "docs/aivs-crosswalk.md",
    "docs/aivs-crosswalk.zh-CN.md",
@@ -171,6 +174,7 @@
    "spec/sources/v1.7.md",
    "spec/sources/v1.8.md",
    "spec/sources/v1.9.md",
+   "survival_report.md",
    "technical_debt_registry.md",
    "trademark_usage_policy.md",
    "trust/keys/README.md",
@@ -543,7 +547,7 @@
   }
  },
  "commands": {
-  "count": 125,
+  "count": 128,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -567,6 +571,15 @@
     "docs/stranger-end-to-end.zh-CN.md",
     "outreach/review-request.md",
     "outreach/review-request.zh-CN.md"
+   ],
+   "adoption/adoption.py --check": [
+    "trust_transparency_report.md"
+   ],
+   "adoption/adoption.py --render": [
+    "adoption_ledger.md"
+   ],
+   "adoption/survival.py --render": [
+    "survival_report.md"
    ],
    "ats/build_pdf.py": [
     "outreach/ats-cover-letter.md"

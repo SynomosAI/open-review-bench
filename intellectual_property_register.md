@@ -4,11 +4,11 @@ Rendered by `python ip/ip.py --render` from git history, `ip/classify.json` and 
 
 | | |
 |---|---|
-| tracked files | 535 |
+| tracked files | 544 |
 | class: generated | 38 |
 | class: licence | 1 |
 | class: manifest | 1 |
-| class: original | 495 |
+| class: original | 504 |
 | licence | MIT, one licence for the whole tree |
 | copyright holder | Steven Zhao |
 
@@ -27,6 +27,7 @@ Every file is in one class, and the class decides what a reader may assume:
 |---|---|---|
 | Steven Zhao | author and maintainer | DCO 1.1 style sign-off |
 | SynomosAI | commit identity used by automation under the same holder | same holder as Steven Zhao |
+| bench-record | commit identity used for records written by the bench itself | same holder as Steven Zhao |
 
 Two of the three git identities on this repository belong to one person; the register says so rather than implying a team.
 
@@ -44,9 +45,9 @@ These are the files whose change is a decision rather than an edit. Each carries
 | asset | sha256 |
 |---|---|
 | LICENSE | `f8d6b50453ec0cf5` |
-| acceptance.py | `1d2c993f16770738` |
-| requirements/requirements.json | `515235ff9edc48d6` |
-| trust/registry.json | `4a7938a039a5a419` |
+| acceptance.py | `717305d4c93eee81` |
+| requirements/requirements.json | `60970f35072679d6` |
+| trust/registry.json | `ece0f40e5cd8ddaa` |
 | trust/keys/report-signing-2026.pub.pem | `b24e8cce3cf4923a` |
 | uncertainty/state_machine.json | `de789a7ec4bcbb26` |
 | ip/classify.json | `87bc4cd050beb6af` |

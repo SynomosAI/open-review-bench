@@ -30,6 +30,7 @@ refuses it.
 | CAP-16 | two engines can report on the same bytes in one shared format, disagree in wording, and neither is deleted or averaged, because the disagreement must be written down with both rule ids before the merge passes | E2 | station: a shared format is not a shared verdict | `python interop/merge.py --check` |
 | CAP-17 | the report has a second half that can refuse its own confidence: it separates ran and completed from valid and credible, and refuses a rate where no denominator exists | E2 | station: a green run is not a valid test | `python validity/quality.py --check` |
 | CAP-18 | the state machine refuses the ten v2.4 overreach paths, including self-authorisation, scope growth, evidence edited after locking, a result deleted before sign-off, and a review signed by the executor | E2 | station: an agent may not author its own legality | `python autonomy/scenarios.py --check` |
+| CAP-19 | A record of use is refused when it is attention rather than a completed task, when the permission has no date, when a benefit percentage names no case, or when a maintainer writes themselves down as an outsider; and the yearly survival verdict cannot be raised by editing the file | E2 | station: attention is not adoption | `python adoption/adoption.py --check` |
 
 Levels are the ladder in `docs/evidence-levels.md`: E0 an assertion, E1 checkable material,
 E2 a result anyone can reproduce here, E3 an independent review, E4 several. A level cannot be
@@ -201,8 +202,10 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 143 | 2026-12-07T07:36:18+0800 | republished | `sha256:121d890ff2c7` | a settle pass over pages another session moved; the station list and the pages that quote  |
 | 144 | 2026-12-07T07:43:57+0800 | republished | `sha256:962766461cc4` | a settle pass over pages another session moved; the station list and the pages that quote  |
 | 145 | 2026-12-07T07:48:22+0800 | republished | `sha256:23968d907298` | a settle pass over pages another session moved; the station list and the pages that quote  |
+| 146 | 2026-12-07T09:03:45+0800 | republished | `sha256:e735106c7afc` | a settle pass over pages another session moved; the station list and the pages that quote  |
+| 147 | 2026-12-07T09:06:56+0800 | republished | `sha256:ca2cc9c96c14` | a settle pass over pages another session moved; the station list and the pages that quote  |
 
-145 events, 145 of them publications. A publication without a reason is refused by
+147 events, 147 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections

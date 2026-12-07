@@ -1,5 +1,5 @@
 {
- "at": "2026-12-07T07:48:22+0800",
+ "at": "2026-12-07T09:08:01+0800",
  "stations": [
   {
    "station": "environment",
@@ -200,9 +200,9 @@
   {
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "144 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "147 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 144,
+    "events": 147,
     "problems": 0
    }
   },
@@ -325,19 +325,19 @@
   {
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "144 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "147 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 144,
+    "events": 147,
     "problems": 0
    }
   },
   {
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit 163044b, 47 stations; 0 problems, 32/46 stations agree",
+   "detail": "6 audit files, commit d11b810, 48 stations; 0 problems, 32/47 stations agree",
    "extra": {
     "files": 6,
-    "stations": 47
+    "stations": 48
    }
   },
   {
@@ -355,19 +355,19 @@
   {
    "station": "the capability list is not larger than the evidence",
    "ok": true,
-   "detail": "18 capabilities, 16 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s)",
+   "detail": "19 capabilities, 17 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s)",
    "extra": {}
   },
   {
    "station": "a part may not grow without saying what it costs",
    "ok": true,
-   "detail": "69 modules, 2 core, 37 uncovered, 41 debt; 0 problem; self-test 9/9",
+   "detail": "70 modules, 2 core, 37 uncovered, 41 debt; 0 problem; self-test 9/9",
    "extra": {}
   },
   {
    "station": "an asset may not move without a signature",
-   "ok": false,
-   "detail": "535 files, 4 class(es), 8 core asset(s); 6 problem; self-test 10/11; BROKEN autonomy/machine.json has no author in git history | BROKEN autonomy/scenarios.json has no author in git history | BROKEN autonomy/scenarios.md has no author in git history | BROKEN autonomy/scenarios.py has no au",
+   "ok": true,
+   "detail": "544 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11",
    "extra": {}
   },
   {
@@ -454,10 +454,26 @@
     "refused_credible": true,
     "refused_l4": true
    }
+  },
+  {
+   "station": "attention is not adoption",
+   "ok": true,
+   "detail": "four fake users refused on disk, a raised verdict refused, twelve ledger rules and six survival rules self-tested; verdict partly demonstrated, not sustainable, 1 yes of 8; external users 0, third-party implementations 0, reuse 0",
+   "extra": {
+    "check": 0,
+    "ledger_selftest": 0,
+    "survival_selftest": 0,
+    "survival_check": 0,
+    "refused_attention": true,
+    "refused_undated": true,
+    "refused_benefit": true,
+    "refused_insider": true,
+    "raised_verdict": true
+   }
   }
  ],
- "passed": 46,
+ "passed": 48,
  "skipped": 0,
- "failed": 1,
- "total": 47
+ "failed": 0,
+ "total": 48
 }

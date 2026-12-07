@@ -1,9 +1,9 @@
 {
  "report_id": "ORB-REPORT-0001",
  "project_id": "SynomosAI/open-review-bench",
- "commit_sha": "7be322c7f774d04870d1c3e1d6ccaae0814953af",
+ "commit_sha": "d11b810cad7e4acd94c4a2d2abf8ac6ba97dc222",
  "test_suite": "acceptance",
- "test_engine_version": "acceptance.py as committed at 7be322c",
+ "test_engine_version": "acceptance.py as committed at d11b810",
  "rule_version": "uc30-record/1.1",
  "execution_environment": {
   "python": "3.13.18",
@@ -11,7 +11,7 @@
  },
  "evidence_level": "E2",
  "authorization_status": "NOT_GRANTED",
- "timestamp": "2026-12-07T07:48:22+0800",
+ "timestamp": "2026-12-07T09:06:55+0800",
  "limitations": [
   "a maintainer ran this; E3 needs an outside party to repeat it and E4 needs an outside review, and the count of outside records on this bench is 0",
   "a case result says the station held, not that the check is the right check"
@@ -132,7 +132,7 @@
    "test_case_id": "lifecycle increment",
    "result": "PASS",
    "test_input_hash": "sha256:70b5bc23c0ebf80acfd69e0e936ace4f6b9bc13de1e4a3b5d642e702b117a4e2",
-   "test_output_hash": "sha256:a948387499ca57ca5a6393934366c6d738019c7376f853a7847e8f42f9624de2",
+   "test_output_hash": "sha256:43fb328a34b9801781986a58406b292c2d6a976930907f38f2bef5165064dae5",
    "limitations": []
   },
   {
@@ -228,10 +228,12 @@
   },
   {
    "test_case_id": "the bench finds its own contradictions",
-   "result": "PASS",
+   "result": "FAIL",
    "test_input_hash": "sha256:d92f70a6ff23681129a44d2aa30d658e9701ca7d4277feafd2153276ca014515",
-   "test_output_hash": "sha256:fe8a0859f5ebc2b876fa24a00582a12961464297d8adaad54b4ed3d81ed10a89",
-   "limitations": []
+   "test_output_hash": "sha256:db64e9a094d5519d10b2c9c1b0d44e4109d4f8b4841eba082dac5c3c04a566ce",
+   "limitations": [
+    "see the detail text above"
+   ]
   },
   {
    "test_case_id": "evidence survives an edit",
@@ -251,22 +253,26 @@
    "test_case_id": "a report can be corrected without erasing it",
    "result": "PASS",
    "test_input_hash": "sha256:430601302e8bee874ed379a61a1fcec9ec54d0308326b81a33413fb099b107ea",
-   "test_output_hash": "sha256:a948387499ca57ca5a6393934366c6d738019c7376f853a7847e8f42f9624de2",
+   "test_output_hash": "sha256:43fb328a34b9801781986a58406b292c2d6a976930907f38f2bef5165064dae5",
    "limitations": []
   },
   {
    "test_case_id": "audit describes the run",
-   "result": "PASS",
+   "result": "FAIL",
    "test_input_hash": "sha256:07e66186940241b7b4b3980ceeed81a85773c1bd3e9888e015e511d8cbba6af9",
-   "test_output_hash": "sha256:8a1ea5f7869b1826c4e324901bc687c7a72f0e40da6b5d6f376ac2a101594515",
-   "limitations": []
+   "test_output_hash": "sha256:87a2e04ed535cfd9f343341c95cdbd82dab40ee0129789eff37731520f2ca102",
+   "limitations": [
+    "see the detail text above"
+   ]
   },
   {
    "test_case_id": "two machines agree, or someone says why",
-   "result": "PASS",
+   "result": "FAIL",
    "test_input_hash": "sha256:99b476246f0030a642e9b8c2452d1dd22b9da3effd324a5514f46efe2a3eb6d2",
-   "test_output_hash": "sha256:a4c0bc62ba29de57e51e9d527d4fdea4a664d8aa62ed71c02ce970495c58b765",
-   "limitations": []
+   "test_output_hash": "sha256:290497928571075d3e194fe50442babc70ad8d2cc9751c77c6cc9782b1d0e23f",
+   "limitations": [
+    "see the detail text above"
+   ]
   },
   {
    "test_case_id": "failing is not the same as not being able to test",
@@ -279,24 +285,22 @@
    "test_case_id": "the capability list is not larger than the evidence",
    "result": "PASS",
    "test_input_hash": "sha256:45fbf8e163d9e968f2fc9b36cec219677402a1579e2a9130de41e2cdc31f4be7",
-   "test_output_hash": "sha256:994fd2988211f7caeaabaf07b385d634d99c2db662fc77bf69eec27f28655fed",
+   "test_output_hash": "sha256:25ea87375460475eca1d984bbad30748c3476298b0b215570c11c8d5eed74bf2",
    "limitations": []
   },
   {
    "test_case_id": "a part may not grow without saying what it costs",
    "result": "PASS",
    "test_input_hash": "sha256:6690c5ab5ca3e4a0a01c8e98cd33ab9200e5c2bdd94fa7e7cff87c1b219d15ab",
-   "test_output_hash": "sha256:254348530adc52a9d12e5b97ffb6c010ed51ff9b2fd950e6d9720f7d71ebf016",
+   "test_output_hash": "sha256:ea83092fa774d75d9a9ec5722f0bde9069892d4497e6541b6ce3182268139b5a",
    "limitations": []
   },
   {
    "test_case_id": "an asset may not move without a signature",
-   "result": "FAIL",
+   "result": "PASS",
    "test_input_hash": "sha256:0b0c03b0da7f41faf89798134a78ed4fbd6761e49f8ce0a1bcc346672618ac19",
-   "test_output_hash": "sha256:2a405141ce6d8594659135f2dde841b1db25ef62f7c8d2edadabdff6f26be574",
-   "limitations": [
-    "see the detail text above"
-   ]
+   "test_output_hash": "sha256:6e30d2b81df01dfdd19a264263ccd5b19119ad53a5587c61bf66bd10f0a8760a",
+   "limitations": []
   },
   {
    "test_case_id": "a requirement may not be called done without evidence",
@@ -352,6 +356,13 @@
    "result": "PASS",
    "test_input_hash": "sha256:07756d841645b25d8adcb96679658ecb4a40a4378b5f08ddde251e2e557c5194",
    "test_output_hash": "sha256:94d32cf27d4dd6a4b82fb499a10ae01d2e19d78374b46710e4ac38ac09f9a5e3",
+   "limitations": []
+  },
+  {
+   "test_case_id": "attention is not adoption",
+   "result": "PASS",
+   "test_input_hash": "sha256:bed5784b504d21b707309920bf080809654e3a371b0fb970f28fa23d0a242928",
+   "test_output_hash": "sha256:bd2700016c91d7e900e554b1078b27476a297778c965ca454b38545869738fb1",
    "limitations": []
   }
  ],

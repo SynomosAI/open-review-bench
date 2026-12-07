@@ -7,7 +7,7 @@
 可以改；没有对照的页面，中文读者点进去看到的还是英文。这不是缺陷，只是事实，所以要写明。
 
 <!-- zh:start -->
-**55 pages carry a Chinese counterpart; 68 do not** (of 178 English pages).
+**56 pages carry a Chinese counterpart; 70 do not** (of 182 English pages).
 
 | Chinese page | mirrors | counterpart exists |
 |---|---|---|
@@ -22,6 +22,7 @@
 | `TRY.zh-CN.md` | `TRY.md` | yes |
 | `ats/ats.zh-CN.md` | `ats/ats.md` | yes |
 | `ats/pics.zh-CN.md` | `ats/pics.md` | yes |
+| `docs/adoption-and-survival.zh-CN.md` | `docs/adoption-and-survival.md` | yes |
 | `docs/aivs-crosswalk.zh-CN.md` | `docs/aivs-crosswalk.md` | yes |
 | `docs/audit.zh-CN.md` | `docs/audit.md` | yes |
 | `docs/autonomy-boundary.zh-CN.md` | `docs/autonomy-boundary.md` | yes |
@@ -67,7 +68,7 @@
 | `outreach/FG-TIDA-input-draft.zh-CN.md` | `outreach/FG-TIDA-input-draft.md` | yes |
 | `outreach/review-request.zh-CN.md` | `outreach/review-request.md` | yes |
 
-Pages with no Chinese counterpart: **68 of 178 English pages**. They are listed in full below, so a Chinese reader is not left guessing.
+Pages with no Chinese counterpart: **70 of 182 English pages**. They are listed in full below, so a Chinese reader is not left guessing.
 
 | page |
 |---|
@@ -81,6 +82,7 @@ Pages with no Chinese counterpart: **68 of 178 English pages**. They are listed 
 | `SECURITY.md` |
 | `TRIAL.md` |
 | `acceptance_report.md` |
+| `adoption_ledger.md` |
 | `architecture_decision_records/ADR-0001-one-registry-for-the-capability-list.md` |
 | `architecture_decision_records/ADR-0002-no-page-copies-another-pages-counts.md` |
 | `architecture_decision_records/ADR-0003-judge-a-number-against-its-definition.md` |
@@ -133,6 +135,7 @@ Pages with no Chinese counterpart: **68 of 178 English pages**. They are listed 
 | `spec/sources/v1.7.md` |
 | `spec/sources/v1.8.md` |
 | `spec/sources/v1.9.md` |
+| `survival_report.md` |
 | `technical_debt_registry.md` |
 | `trademark_usage_policy.md` |
 | `trust/keys/README.md` |
