@@ -1040,6 +1040,10 @@
         {
           "on": "2026-12-08",
           "why": "acceptance.py gained --render-report over the one render_md, so a report carried from CI renders exactly as its run would have; this round pushed the file whose digest this records"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "acceptance.py gained --render-report over the one render_md, so a report carried from CI renders exactly as its run would have"
         }
       ]
     },
