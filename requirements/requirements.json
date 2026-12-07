@@ -818,7 +818,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "66edde17b6f1a7536df0bc9f6bbb96970d09b2ee1da927f0a2b4eec64978ec3c",
+      "sha256": "d9a1c4d1ee9dc77f73ccf7ea5f905cf34aa1361a586cad280e5dbf8c32da3be0",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-07",
@@ -1004,6 +1004,10 @@
         {
           "on": "2026-12-07",
           "why": "the reconcile kept both binding implementations; the battery now also runs the interop binding contract"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "the runner now prints an id beside each station and hands the checker a borrowed-id copy, so the recorded bytes are taken again"
         }
       ]
     },
@@ -1740,7 +1744,7 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator",
       "reviewed_on": "2026-12-07",
-      "sha256": "cf58e045ab8d20f000c7dcd0b578cc9bd220ea48fa6265188fc96324b0f8f95f",
+      "sha256": "d5d566d90c134fe9b59aa89faf1b12883828c0097b208380573b9e54c00b7a20",
       "history": [
         {
           "on": "2026-12-07",
@@ -1749,6 +1753,10 @@
         {
           "on": "2026-12-07",
           "why": "the binding checker gained the --against path and a ninth self-test"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "the checker now re-derives a station id from the title and refuses three new shapes, so the signed bytes and the verdict must be taken again"
         }
       ]
     }

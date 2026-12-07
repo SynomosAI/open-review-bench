@@ -1,5 +1,5 @@
 {
- "commit": "4454670ebf7943fbe8752d18a431660515980561",
+ "commit": "d934bceb30ef5fee095a8d70ce4ba9904bac5f60",
  "commit_source": "publish/inventory.json",
  "total": 51,
  "passed": 51,
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "204 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "206 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -204,13 +204,13 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "204 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "206 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit 4454670, 51 stations; 0 problems, 32/50 stations agree"
+   "detail": "6 audit files, commit d934bce, 51 stations; 0 problems, 32/50 stations agree"
   },
   {
    "n": 35,
@@ -240,7 +240,7 @@
    "n": 39,
    "station": "an asset may not move without a signature",
    "ok": true,
-   "detail": "551 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11"
+   "detail": "555 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11"
   },
   {
    "n": 40,
@@ -312,7 +312,7 @@
    "n": 51,
    "station": "a report must name the commit it ran on",
    "ok": true,
-   "detail": "the report names 4454670ebf79, tree dirty, run local-2026-12-07T20:58:46+0800, judged against a checkout; five status words and four broken copies refused"
+   "detail": "the report names 7f0aa27484d9, tree dirty, run local-2026-12-07T21:11:23+0800, judged against a checkout; five status words and four broken copies refused"
   }
  ]
 }

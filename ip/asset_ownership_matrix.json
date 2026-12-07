@@ -1,11 +1,11 @@
 {
  "note": "One row per tracked file: what class it is in, what licence it carries, who first committed it, and for generated files the command that wrote it. Rendered by `python ip/ip.py --render`; --check refuses a stale copy.",
- "files": 551,
+ "files": 555,
  "by_kind": {
   "generated": 38,
   "licence": 1,
   "manifest": 1,
-  "original": 511
+  "original": 515
  },
  "rows": [
   {
@@ -129,6 +129,20 @@
   },
   {
    "path": "FORMATS.zh-CN.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "GLOBAL.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "GLOBAL.zh-CN.md",
    "kind": "original",
    "licence": "MIT",
    "author": "Xinghua Zhao",
@@ -1299,6 +1313,20 @@
   },
   {
    "path": "docs/signing.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "docs/station-ids.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "docs/station-ids.zh-CN.md",
    "kind": "original",
    "licence": "MIT",
    "author": "Xinghua Zhao",
