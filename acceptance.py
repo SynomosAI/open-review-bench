@@ -11,6 +11,7 @@ import argparse
 import hashlib
 import json
 import os
+import platform
 import re
 import shutil
 import subprocess
@@ -63,6 +64,60 @@ def answer(name, ok):
     return bool(ok)
 
 
+RULE_FILES = ("acceptance.py", "requirements/requirements.json", "governance/rule_changes.json")
+ENV_KEYS = ("implementation", "version", "platform", "machine", "encoding")
+
+
+def plan_hash(stations):
+    """A fingerprint of which stations ran, in the order they ran.
+
+    A report that lists 51 stations but ran a different 51 is not the run CI passed, and comparing
+    counts does not catch that: dropping one station and adding another keeps the total. The hash
+    is over the ids and the titles, so it moves when a station is added, removed, renamed or
+    reordered, and a reader holding only the report can re-derive it.
+    """
+    payload = "".join("%s\t%s\n" % (s.get("id"), s.get("station")) for s in stations)
+    return "sha256:" + hashlib.sha256(payload.encode("utf-8")).hexdigest()[:16]
+
+
+def environment():
+    """The machine as the run saw it, and one string that stands for the whole of it.
+
+    Python version and platform were already printed; a fingerprint is what makes "same
+    environment" checkable instead of eyeballed. It is not a claim of reproducibility: two runs
+    with the same fingerprint can still disagree, and the report says so where it lists what it
+    does not prove.
+    """
+    env = {"implementation": platform.python_implementation(),
+           "version": platform.python_version(),
+           "platform": sys.platform,
+           "machine": platform.machine() or "unknown",
+           "encoding": (sys.stdout.encoding or "unknown").lower()}
+    payload = ";".join("%s=%s" % (k, env[k]) for k in ENV_KEYS)
+    return env, "env-" + hashlib.sha256(payload.encode("utf-8")).hexdigest()[:8]
+
+
+def rules_block():
+    """The rules this run applied, by content rather than by a number someone has to remember.
+
+    There is no hand-kept rule version in this repository, and adding one would create a second
+    thing to forget: the requirements file, the governance log and the station code are edited by
+    different commits. Hashing the three files names the rules exactly, and moving any of them
+    changes the version on purpose -- which is the audit trail a hand-written number is supposed
+    to provide and usually does not.
+    """
+    rows = []
+    for p in RULE_FILES:
+        try:
+            with open(os.path.join(HERE, p), "rb") as f:
+                rows.append({"path": p, "sha256": hashlib.sha256(f.read()).hexdigest()})
+        except OSError:
+            rows.append({"path": p, "sha256": None})
+    payload = "".join("%s:%s\n" % (r["path"], r["sha256"]) for r in rows)
+    return {"rule_version": "rules-" + hashlib.sha256(payload.encode("utf-8")).hexdigest()[:8],
+            "rules": rows}
+
+
 def binding(started, finished):
     """What this run has to say about itself before anyone may quote it.
 
@@ -70,7 +125,16 @@ def binding(started, finished):
     commit under test be provably the same thing. So every run writes the commit it ran on, whether
     the tree was dirty, the run it belonged to, the interpreter and the platform, and the two ends
     of the clock. A report without these is a document, not evidence.
+
+    The commit says which tree, but not which stations or which rules: two runs on one commit can
+    differ in both, because the plan is chosen at run time and the rules live in files the commit
+    also holds. So the block also carries the plan hash, the rules by content and the environment
+    fingerprint, each of which a reader holding only the report can recompute.
     """
+    env, env_fp = environment()
+    out = rules_block()
+    out.update({"environment": env, "environment_fingerprint": env_fp,
+                "plan_hash": plan_hash(results)})
     def git(*args):
         try:
             p = subprocess.run(["git", "-C", HERE] + list(args), capture_output=True, text=True,
@@ -81,7 +145,7 @@ def binding(started, finished):
 
     sha = git("rev-parse", "HEAD")
     porcelain = git("status", "--porcelain")
-    return {
+    out.update({
         "tested_commit_sha": sha,
         "tree_dirty": None if porcelain is None else bool(porcelain),
         "run_id": os.environ.get("GITHUB_RUN_ID") or ("local-" + started),
@@ -91,7 +155,8 @@ def binding(started, finished):
         "platform": sys.platform,
         "started_at": started,
         "finished_at": finished,
-    }
+    })
+    return out
 
 
 def station_id(name):
@@ -2153,34 +2218,43 @@ def s_report_binding():
         # test behind a failed line
         d["stations"][1]["id"] = d["stations"][0]["id"]
 
+    def wrong_plan(d):
+        # same station count, a different plan. The hash is the only field that notices, which is
+        # the whole reason it is there.
+        d["binding"]["plan_hash"] = "sha256:" + "0" * 16
+
     c = broken("another_commit", another_commit)
     e = broken("tree_lies", lies_about_dirty)
     f = broken("sixth_word", sixth_word)
     g = broken("borrowed_id", borrowed_id)
+    h = broken("wrong_plan", wrong_plan)
     refused_id = g["rc"] != 0 and ("share the id" in (g["out"] + g["err"])
                                    or "hashes to" in (g["out"] + g["err"]))
     refused_sha = c["rc"] != 0 and "stale or belongs to another tree" in (c["out"] + c["err"])
     refused_dirty = e["rc"] != 0 and "it is" in (e["out"] + e["err"])
     refused_word = f["rc"] != 0 and "not one of" in (f["out"] + f["err"])
+    refused_plan = h["rc"] != 0 and "shows a plan it did not run" in (h["out"] + h["err"])
 
     # The honest report itself is not asked to match this checkout: it is the report of the
     # previous run, and this run's report is written after every station has spoken. That question
     # is the structure check above, which the report of today can answer.
     ok = (a["rc"] == 0 and b["rc"] == 0 and refused_sha and refused_dirty and refused_word
-          and refused_id)
+          and refused_id and refused_plan)
     bd = base.get("binding") or {}
     where = "a checkout" if checkout else "the report beside it"
-    note = ("the report names %s, tree %s, run %s, judged against %s; five status words and "
-            "four broken copies refused" % ((bd.get("tested_commit_sha") or "no commit")[:12],
-                                            "dirty" if bd.get("tree_dirty") else "clean",
-                                            bd.get("run_id") or "no run id", where)
+    note = ("the report names %s, tree %s, run %s, judged against %s; five status words, "
+            "five broken copies and a plan that does not describe its stations refused"
+            % ((bd.get("tested_commit_sha") or "no commit")[:12],
+               "dirty" if bd.get("tree_dirty") else "clean",
+               bd.get("run_id") or "no run id", where)
             if ok else "; ".join(x for x in [(a["out"] + a["err"]).strip()[-100:],
                                              (b["out"] + b["err"]).strip()[-100:],
                                              "sha=%s" % refused_sha, "dirty=%s" % refused_dirty,
-                                             "word=%s" % refused_word, "id=%s" % refused_id] if x))
+                                             "word=%s" % refused_word, "id=%s" % refused_id,
+                                             "plan=%s" % refused_plan] if x))
     return ok, note, {"selftest": a["rc"], "structure": b["rc"], "refused_sha": refused_sha,
                       "refused_dirty": refused_dirty, "refused_word": refused_word,
-                      "refused_id": refused_id}
+                      "refused_id": refused_id, "refused_plan": refused_plan}
 
 
 def s_competitor_claims():
@@ -2326,6 +2400,10 @@ def main(argv=None):
                 "dirty" if out["binding"]["tree_dirty"] else ("clean" if out["binding"]["tree_dirty"] is False else "unknown"),
                 out["binding"]["run_id"], out["binding"]["python"], out["binding"]["platform"]),
              "",
+             "plan `%s`, rules `%s`, environment `%s`."
+             % (out["binding"]["plan_hash"], out["binding"]["rule_version"],
+                out["binding"]["environment_fingerprint"]),
+             "",
              "| # | id | station | status | detail |", "|---|---|---|---|---|"]
     for i, r in enumerate(results, 1):
         mark = "**SKIP**" if r["ok"] is None else ("PASS" if r["ok"] else "**FAIL**")
@@ -2336,7 +2414,9 @@ def main(argv=None):
         summary += ", %d skipped (local-only inputs), %d failed" % (skipped, failed)
     lines += ["", summary + ".", "", "## What this does not prove", "",
              "- that a passing station is a good station: most of these check that a script still refuses what it should, not that the design is right;",
-             "- that the run is reproducible on another machine: Python version and OS are printed above, and a green run elsewhere is not this run;",
+             "- that the run is reproducible on another machine: the fingerprint above names this "
+             "one, and an equal fingerprint elsewhere would be a coincidence of strings rather than "
+             "a re-run;",
              "- that a skipped station would pass if run: it needs inputs that are not in this checkout;",
              "- that anything here was reviewed by a second person."]
     if answered:

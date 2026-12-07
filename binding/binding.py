@@ -43,7 +43,8 @@ REPORT = os.path.join(ROOT, "acceptance_report.json")
 SCHEMA = "orb.acceptance/2"
 STATUSES = ("PASS", "FAIL", "NOT_APPLICABLE", "UNKNOWN", "BLOCKED")
 FIELDS = ("tested_commit_sha", "tree_dirty", "run_id", "python", "platform",
-          "started_at", "finished_at")
+          "started_at", "finished_at", "plan_hash", "rule_version", "environment_fingerprint")
+ENV_KEYS = ("implementation", "version", "platform", "machine", "encoding")
 
 
 def git(*args):
@@ -72,6 +73,27 @@ def station_id(name):
     return "st-" + hashlib.sha1((name or "").encode("utf-8")).hexdigest()[:6]
 
 
+def plan_hash(stations):
+    """Recomputed from the report alone: which stations ran, in which order.
+
+    The writer's arithmetic, repeated so that a reader does not have to trust the number. A
+    report whose plan hash does not match its own station list ran a different plan from the one
+    it is showing, and the total would not have caught it.
+    """
+    payload = "".join("%s\t%s\n" % (s.get("id"), s.get("station")) for s in stations)
+    return "sha256:" + hashlib.sha256(payload.encode("utf-8")).hexdigest()[:16]
+
+
+def env_fingerprint(env):
+    payload = ";".join("%s=%s" % (k, env.get(k)) for k in ENV_KEYS)
+    return "env-" + hashlib.sha256(payload.encode("utf-8")).hexdigest()[:8]
+
+
+def rule_version(rows):
+    payload = "".join("%s:%s\n" % (r.get("path"), r.get("sha256")) for r in rows)
+    return "rules-" + hashlib.sha256(payload.encode("utf-8")).hexdigest()[:8]
+
+
 def problems(doc, actual_sha=None, actual_dirty=None, require_clean=False):
     out = []
     if doc.get("schema") != SCHEMA:
@@ -98,6 +120,49 @@ def problems(doc, actual_sha=None, actual_dirty=None, require_clean=False):
     stations = doc.get("stations") or []
     if not stations:
         out.append("the report has no stations")
+
+    # The commit names the tree; these three name what happened inside it. Each is recomputed from
+    # the report rather than trusted, because a report that shows one plan, one set of rules and one
+    # machine while having run another is the same failure as a report from another commit.
+    ph = b.get("plan_hash")
+    if ph != plan_hash(stations):
+        out.append("plan_hash is %r and the stations in this report hash to %r, so the report "
+                   "shows a plan it did not run" % (ph, plan_hash(stations)))
+
+    env = b.get("environment")
+    if not isinstance(env, dict):
+        out.append("the binding block carries no environment block, so the machine is a string "
+                   "no one can recompute")
+    else:
+        missing = [k for k in ENV_KEYS if env.get(k) in (None, "")]
+        if missing:
+            out.append("the environment block has no %s" % ", ".join(missing))
+        elif b.get("environment_fingerprint") != env_fingerprint(env):
+            out.append("environment_fingerprint is %r and the environment it carries hashes to "
+                       "%r, so the fingerprint belongs to a machine the block does not describe"
+                       % (b.get("environment_fingerprint"), env_fingerprint(env)))
+
+    rows = b.get("rules")
+    if not isinstance(rows, list) or not rows:
+        out.append("the binding block names no rule files, so the rules that judged the run are "
+                   "unknown")
+    else:
+        if b.get("rule_version") != rule_version(rows):
+            out.append("rule_version is %r and the rule digests it carries hash to %r"
+                       % (b.get("rule_version"), rule_version(rows)))
+        for r in rows:
+            p = (r or {}).get("path") or ""
+            if not p or os.path.isabs(p) or ".." in p.replace("\\", "/").split("/"):
+                out.append("a rule file is named %r, which is not a path inside the repository" % p)
+                continue
+            full = os.path.join(ROOT, p)
+            if actual_sha and os.path.exists(full):
+                with open(full, "rb") as f:
+                    here = hashlib.sha256(f.read()).hexdigest()
+                if here != r.get("sha256"):
+                    out.append("the rules changed since this report ran: %s is %s here and %s in "
+                               "the report, so the report was judged by other rules than the ones "
+                               "this checkout holds" % (p, here[:12], (r.get("sha256") or "")[:12]))
     seen = {w: 0 for w in STATUSES}
     ids = {}
     for s in stations:
@@ -211,6 +276,17 @@ def selftest():
         ],
         "passed": 2, "failed": 0, "not_applicable": 1, "skipped": 1, "total": 3,
     }
+    # The three extra fields are derived, not typed, so that the good report is internally
+    # consistent by construction and the mutations below break exactly one thing each.
+    good["binding"]["plan_hash"] = plan_hash(good["stations"])
+    good["binding"]["environment"] = {"implementation": "CPython", "version": "3.13.0",
+                                      "platform": "linux", "machine": "x86_64",
+                                      "encoding": "utf-8"}
+    good["binding"]["environment_fingerprint"] = env_fingerprint(good["binding"]["environment"])
+    with open(os.path.join(ROOT, "binding", "binding.py"), "rb") as f:
+        real = hashlib.sha256(f.read()).hexdigest()
+    good["binding"]["rules"] = [{"path": "binding/binding.py", "sha256": real}]
+    good["binding"]["rule_version"] = rule_version(good["binding"]["rules"])
     checks = {}
     checks["a_clean_report_is_accepted"] = not problems(good, "a" * 40, False)
 
@@ -241,6 +317,25 @@ def selftest():
     renamed = mutate(lambda d: d["stations"][0].update({"id": "st-000000"}))
     checks["an_id_that_does_not_match_its_title"] = any("hashes to" in p
                                                         for p in problems(renamed, "a" * 40, False))
+
+    # Same total, different plan: one station swapped for another. Counting stations would pass
+    # this; the plan hash must not.
+    swapped = mutate(lambda d: d["stations"][2].update({"station": "c2", "id": station_id("c2")}))
+    checks["a_plan_hash_that_does_not_describe_the_stations"] = any(
+        "shows a plan it did not run" in p for p in problems(swapped, "a" * 40, False))
+
+    remachine = mutate(lambda d: d["binding"]["environment"].update({"machine": "arm64"}))
+    checks["a_fingerprint_from_another_machine"] = any(
+        "belongs to a machine the block does not describe" in p
+        for p in problems(remachine, "a" * 40, False))
+
+    reversioned = mutate(lambda d: d["binding"].update({"rule_version": "rules-00000000"}))
+    checks["a_rule_version_that_does_not_describe_its_digests"] = any(
+        "rule digests it carries hash to" in p for p in problems(reversioned, "a" * 40, False))
+
+    rewritten = mutate(lambda d: d["binding"]["rules"][0].update({"sha256": "0" * 64}))
+    checks["rules_that_changed_since_the_report_ran"] = any(
+        "the rules changed since this report ran" in p for p in problems(rewritten, "a" * 40, False))
 
     skewed = mutate(lambda d: d["status_counts"].update({"PASS": 3}))
     checks["counts_that_disagree_with_the_list"] = any("status_counts says 3 PASS" in p
