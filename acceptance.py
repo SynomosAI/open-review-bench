@@ -2494,10 +2494,24 @@ def verify_report(out, md_text, out_dir):
         except (OSError, ValueError) as e:
             return ["the report cannot be read back from %s: %s" % (p, e)]
         r = run([PY, os.path.join("binding", "binding.py"), "--check", "--structure-only", "--report", p])
+        # An unpacked archive has no .git, so the run cannot name the commit it is nor whether the
+        # tree it was unpacked from was dirty: both fields are written as null, and the reader is
+        # right to refuse them in a checkout. "This copy has no history" and "the block lost a
+        # field" are different sentences, so they are kept apart - the first is printed as a note
+        # that says what it is true of, the second stays a refusal.
+        no_history = not os.path.exists(os.path.join(HERE, ".git"))
+        unprovable = ("the binding block has no tested_commit_sha",
+                      "the binding block has no tree_dirty",
+                      "there is no checkout here")
         if r["rc"] != 0:
             for line in (r["out"] or "").splitlines():
                 t = line.strip()
                 if not t or re.match(r"^\d+ station\(s\) on ", t):
+                    continue
+                if no_history and any(t.startswith(u) for u in unprovable):
+                    print("note: " + t + " - true of this copy and not of the run: it was unpacked "
+                          "from an archive and carries no .git, so the commit and the dirtiness "
+                          "stay unknown here; every station above still ran")
                     continue
                 bad.append("binding refuses the file this run wrote: " + t)
     rows, summary = [], None
