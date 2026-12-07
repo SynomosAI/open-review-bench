@@ -35,37 +35,23 @@ import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-
-
-def _shown_path(path):
-    """A path for a human, which must not fail because the temp dir is on another drive.
-
-    On Windows tempfile defaults to the system drive; os.path.relpath raises ValueError when
-    the two paths sit on different drives, and a report that cannot print its own location
-    fails a station for the operating system's layout rather than for anything it proved.
-    """
-    try:
-        return os.path.relpath(path, HERE)
-    except ValueError:
-        return os.path.abspath(path)
-
-
-def _ledger_path(path):
-    """What the ledger records: never an absolute path, so a row stays portable.
-
-    A report written outside the repository (a temp dir on another drive) is recorded by
-    basename in that case, and the printed line above still carries the full path.
-    """
-    try:
-        return os.path.relpath(path, HERE)
-    except ValueError:
-        return os.path.basename(path)
-
-
 CARDS = os.path.join(HERE, "gap-cards", "gap_cards.json")
-_REPORTS = os.environ.get("ORB_REPORT_DIR") or HERE
-LEDGER = os.path.join(_REPORTS, "imports.jsonl")
-OUTDIR = os.path.join(_REPORTS, "import")
+LEDGER = os.path.join(HERE, "imports.jsonl")
+OUTDIR = os.path.join(HERE, "import")
+
+
+def _shown(path):
+    """Path relative to the repo when possible, absolute when not.
+
+    On Windows a relative path cannot cross drives: if the checkout sits on D:
+    and %TEMP% on C: (the normal case), os.path.relpath raises ValueError and
+    the run dies after the report was already written. Print the absolute path
+    instead of failing.
+    """
+    try:
+        return os.path.relpath(path, HERE)
+    except ValueError:
+        return path
 MAX_CHECKS = 5000        # a plan bigger than this is a flood, not a plan
 MAX_BYTES = 2 * 1024 * 1024
 
@@ -176,7 +162,7 @@ def run(path, dry_run=False):
     os.makedirs(OUTDIR, exist_ok=True)
     report = os.path.join(OUTDIR, "report_%s.md" % plan_sha[:8])
     write_report(plan, plan_sha, rows, counts, report)
-    print("report: %s" % _shown_path(report))
+    print("report: %s" % _shown(report))
     print("mapped %d / proposal %d / unreadable %d" % (
         counts["mapped"], counts["proposal"], counts["unreadable"]))
 
@@ -190,7 +176,7 @@ def run(path, dry_run=False):
         "author": plan.get("author"),
         "source": plan.get("source"),
         "counts": counts,
-        "report": _ledger_path(report),
+        "report": _shown(report),
         "kind": "import",
         "proves": ["that this plan existed in this form on the import date"],
         "does_not_prove": ["that any imported check is a card",
