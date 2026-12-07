@@ -307,8 +307,9 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 245 | 2026-12-08T04:23:01+0800 | republished | `sha256:682d5d68ab0f` | settle 2: report |
 | 246 | 2026-12-08T04:55:00+0800 | republished | `sha256:75eb975fb6a2` | settle 1: report |
 | 247 | 2026-12-08T04:57:17+0800 | republished | `sha256:f385887fe150` | settle 2: report |
+| 248 | 2026-12-08T05:33:43+0800 | republished | `sha256:3c01d2867852` | settle: the report is taken again against the 51 stations this tree's audit was written fr |
 
-247 events, 247 of them publications. A publication without a reason is refused by
+248 events, 248 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections

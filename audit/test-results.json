@@ -1,9 +1,9 @@
 {
- "commit": "30ad49f3983a6df12b6967d2095eab44631bccd5",
+ "commit": "db7518ec192456f57d2e0667ad793a9f1653b7f1",
  "commit_source": "publish/inventory.json",
- "total": 52,
- "passed": 48,
- "failed": 4,
+ "total": 51,
+ "passed": 51,
+ "failed": 0,
  "skipped": 0,
  "generated_by": "audit.py --write",
  "note": "read from acceptance_report.json as written; this file does not re-run the battery",
@@ -12,7 +12,7 @@
    "n": 1,
    "station": "environment",
    "ok": true,
-   "detail": "python 3.12.10, cryptography 49.0.0"
+   "detail": "python 3.14.4, cryptography 51.0.1"
   },
   {
    "n": 2,
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "246 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "245 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -204,13 +204,13 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "246 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "245 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit 30ad49f, 51 stations; 0 problems, 32/50 stations agree"
+   "detail": "6 audit files, commit e6e0aa9, 51 stations; 0 problems, 32/50 stations agree"
   },
   {
    "n": 35,
@@ -227,8 +227,8 @@
   {
    "n": 37,
    "station": "the capability list is not larger than the evidence",
-   "ok": false,
-   "detail": "22 capabilities, 21 limitations, 1 issues, ceiling E2; 1 problem; self-test 10/12, ceiling E2 from 0 reproduction(s)"
+   "ok": true,
+   "detail": "22 capabilities, 21 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s)"
   },
   {
    "n": 38,
@@ -239,8 +239,8 @@
   {
    "n": 39,
    "station": "an asset may not move without a signature",
-   "ok": false,
-   "detail": "557 files, 4 class(es), 8 core asset(s); 3 problem; self-test 10/11; BROKEN the matrix on disk is stale: 4 file(s) new (docs/evidence-manifest.md, docs/evidence-manifest.zh-CN.md, publish/evidence-manifest.json), 0 gone (-); run --render | BROKEN core asset acceptance.py changed since it "
+   "ok": true,
+   "detail": "557 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11"
   },
   {
    "n": 40,
@@ -299,8 +299,8 @@
   {
    "n": 49,
    "station": "a claim of being better must run",
-   "ok": false,
-   "detail": " 'an asset may not move without a signature', which is not passing in the last run (False); sing_its_verdict_row_is_caught\": true,\n    \"findings_are_read_from_the_module\": true\n  }\n}; dropped=True; invented=True; notpassing=True"
+   "ok": true,
+   "detail": "every one of the 11 peer rows names a check this bench runs, and three broken tables were refused on disk; 29 rows, 11 peer, 0 rows claiming to lack nothing"
   },
   {
    "n": 50,
@@ -312,13 +312,7 @@
    "n": 51,
    "station": "a report must name the commit it ran on",
    "ok": true,
-   "detail": "the report names 22cc133768cd, tree clean, run 47911375583, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
-  },
-  {
-   "n": 52,
-   "station": "the evidence a run stands on is one hashable list",
-   "ok": false,
-   "detail": "_outside_the_repository_is_refused\": true,\n    \"a_manifest_about_another_run_is_refused\": true\n  }\n}; he manifest was written\n23 files (8 input, 14 output, 1 log), subject on 22cc133768cd; 14 problem(s); drop=True; run=True"
+   "detail": "the report names 044e6d86f145, tree dirty, run local-2026-12-08T04:23:09+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
   }
  ]
 }

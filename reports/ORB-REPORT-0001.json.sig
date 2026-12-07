@@ -2,11 +2,11 @@
  "schema": "orb-report-signature/1.0",
  "report_file": "ORB-REPORT-0001.json",
  "digest_alg": "sha256",
- "digest": "f385887fe1503bb871d93fc074bff1e81da3f22be4391c47322fcc048ae7f32c",
+ "digest": "3c01d28678524cfa17e26bec8928931692801fd612a3f64de13a6a88a3129c30",
  "sig_alg": "ed25519",
  "key_id": "ed25519:658a2ae150e0cbd5",
  "public_key_file": "trust/keys/report-signing-2026.pub.pem",
  "signed_at": "2026-12-08",
- "signature": "b2J8pTODiMJ8+JY6PsKJYEbSHYK8y79uugHA71oJP+FFK1UG3o7Jn1u2cayixlsFDgsC45CUwXqfeWfvOkGcAQ==",
+ "signature": "J5/Lykl/ZZz+64dxbP1D4YyeaqUyiqIC+te0jgC50RTvV8nm/b+ZhM7tjdX2EJaT8f+JSKE97Q7ua4IPcdRYCw==",
  "meaning": "these exact bytes, signed by the holder of this key; not a statement that the result is true or that anyone approved it"
 }
