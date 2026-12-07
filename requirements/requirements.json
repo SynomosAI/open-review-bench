@@ -834,7 +834,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "14e8b5c255cba79e111bb6da9bb89cd9174e27b45a6ba5993299c9ef7d224eb2",
+      "sha256": "5d63019b77ddfe684c9a24233ea882d01e0f7e71778280b379409a8a24dab709",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-08",
@@ -1072,6 +1072,10 @@
         {
           "on": "2026-12-08",
           "why": "station 54 landed, so acceptance.py is re-signed against the bytes in this commit"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "the battery grew the three-marks station, so the file that lists stations is signed again"
         }
       ]
     },
@@ -1878,7 +1882,7 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator",
       "reviewed_on": "2026-12-08",
-      "sha256": "e161b83908bd6ee812b6be7df73f90fea7b8681b203e58e2be47f7535328e7a4",
+      "sha256": "531069b89dba197aa6cbe6d78e8edc9106645ff71a41357ceb8204d416a9e23c",
       "history": [
         {
           "on": "2026-12-08",
@@ -1887,6 +1891,10 @@
         {
           "on": "2026-12-08",
           "why": "a new requirement for the three marks, so the reviewed bytes are taken after the row was added"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "the ladder gained the re-verification case and the lenient mode, so the row is signed against the bytes that carry them"
         }
       ]
     }
