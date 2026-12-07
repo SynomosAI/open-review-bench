@@ -1,5 +1,5 @@
 {
- "commit": "8ea34c1139678331b77ae79862f0c0f8afbcb081",
+ "commit": "415d7455b71474765cd93a395c3e84e0f161c7a0",
  "entries": {
   ".gitattributes": "dbd1727fb3aab475b859aa53339bc1eaa8dce0b4",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -29,7 +29,7 @@
   "PANORAMA.zh-CN.md": "02f933c4c41eb2f1f2cf74443ff4e4397ac7b92d",
   "PRIVACY.md": "e388a0be29fc7c5f9d5ece17828a4e172fba311e",
   "PRIVACY.zh-CN.md": "6187029754b34c0917a29bf77d1ea2ff49fd6620",
-  "README.md": "92e90ab770bbf37add0ba61202560143f2d901ff",
+  "README.md": "3c757ce7ff8c8fc1bf65879ca5f42e844dfe797a",
   "README.zh-CN.md": "19dfe0cf620885eac99456a7ba7376dbdd372f64",
   "REPORTS.md": "0a6df124343619a90c535890f125cd8849a545bd",
   "ROUNDS.md": "fc2cba87d26d2d409f6fc712d8a6d47c715f158c",
@@ -40,7 +40,7 @@
   "TRIAL.md": "ef66a5da61e0904fc13a8fd940d078809922105c",
   "TRY.md": "c326da9004f0d0e58baa9b5058fd0aea9a8c30b9",
   "TRY.zh-CN.md": "3847c4ad6051164111eca0266e0614870a07fc6e",
-  "acceptance.py": "ed4842762df14740d327320d66809254f4e4dd20",
+  "acceptance.py": "771388c8b7f0d43eb965ad1d52eed2cb8f114149",
   "acceptance_report.json": "df53420b6a448ab657aa50adc0a9821801bed0ad",
   "acceptance_report.md": "0a02c9e365d398d2332a698431b460af4c890e8e",
   "action.yml": "728035f01074a0240c6821930fdb3b4c1eca7613",
@@ -75,7 +75,9 @@
   "autonomy/scenarios.md": "61221282774bab204e3b70ff234adf397e2b6a65",
   "autonomy/scenarios.py": "64ed0e0382daf84fbe894d00e897d73b9e938bdb",
   "binding/binding.py": "461dd6798a1ee9f5167209fdd9ad4cd726083806",
-  "claims/claims.json": "cc8e572b9e178f99e1c7ed98b48dfabb11d2d46e",
+  "claims/CLAIMS.md": "c11921933aec1cdddf98470130bde374ecc59a9d",
+  "claims/claims.json": "87112cb6460d6ac0499f5dcce6b7432995f7c2c0",
+  "claims/claims.py": "9959f3615a781fdcdb12a2eac1bdb0e3b277f33e",
   "claims/evidence_levels.py": "b115bd052d4cc0709d36df57a582e185fa85dea2",
   "claims/outside_receipts.jsonl": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
   "competitors/check.py": "e1061cfe3b911b82d05ace9ec5a495d957b091b9",
@@ -108,6 +110,8 @@
   "docs/audit.zh-CN.md": "426c08e46d6cc3bdf8f00ae783f1b99d234d1ce5",
   "docs/autonomy-boundary.md": "9aa5357899da1139a7c94246ccbb82f252d54a47",
   "docs/autonomy-boundary.zh-CN.md": "229702dcf31f61c72e5c6055d01f2a5ab3f4d9ce",
+  "docs/claim-ledger.md": "99e3408fa9f36d669a5c2d2fa480816746b84013",
+  "docs/claim-ledger.zh-CN.md": "119b07e2618a1e2f2030a96f7865dde05952e46f",
   "docs/clean-run.md": "1aae5bb6d6c58d182dabefc9f598927d271ff4b1",
   "docs/clean-run.zh-CN.md": "923243ce981a7df050cf243be187086b908bbdc2",
   "docs/complexity.md": "d3d3588ddd6869cc208ac148515dc9ddcdecf82d",
@@ -338,7 +342,7 @@
   "pins_fetch.py": "a8e8720d97622823d6eeb5f6d6cfd34f096d4571",
   "probe.py": "32734b42d8398817fc610a9e8a709452156c7342",
   "publish/evidence-manifest.json": "5b4e985d6f0c1d55ebb63c570059135a31ff6a36",
-  "publish/inventory.json": "16b99325617053787f95c48c6944d03c76661b12",
+  "publish/inventory.json": "097cab75e9fd41da02cc046ab014e866c3518476",
   "publish/manifest.py": "8ce57850831eb156004f00263d031fa593545aee",
   "publish/stages.py": "1cbc9fa85f31cd69bb9acba07adb15a44de30b4b",
   "publish/tarball_check.py": "8c6c74c266bcb3c35eb61621648f64063c1cabbd",
@@ -370,8 +374,8 @@
   "reports/sign.py": "9bf56f3de7148bb87818c69c05140a4c5879a9ab",
   "reports/stage_steps.jsonl": "4c094df611b97837842a2b7db1843c14084bb5e0",
   "requirements.txt": "0e6218d20f01400b9b18fc3524d4dc1b6adef35d",
-  "requirements/coverage.json": "089f80d39084f706317a5beb8188fbda1237d63f",
-  "requirements/requirements.json": "b7572a08f55d6c2f1ea85fc4f1950d39114c5694",
+  "requirements/coverage.json": "11b8adc4458fa3d7d6e425589fec592c7d86d4b6",
+  "requirements/requirements.json": "d449f4b81226db170b479420b15ff4a926e25292",
   "requirements/requirements.py": "5aa6f1d0efaf3413a93f17082380389e552bb957",
   "risk/single-points.json": "8ecbfcc6bb3cbe31df8093fe367cacaa5dd761ec",
   "risk/single_points.py": "8b41899dcaf4531c2498c85eb7588b8445aae2b3",
@@ -412,7 +416,7 @@
   "trust/keys/README.md": "521ede2b2681eb6ed1c732c49d9634546ffa093c",
   "trust/keys/report-signing-2026.pub.pem": "c244e31736182edc1a92e03b947dcd650a1dd9e8",
   "trust/keys/revocations.json": "67826b6f83e2ba8b641739858c2dc34da7e38872",
-  "trust/registry.json": "deea19bfd876ed5c6813b62a1770966c686cdac0",
+  "trust/registry.json": "63ae59ad290f82de73a5f84d24a13da346d20e21",
   "trust/trust.py": "483e31d19266c27b1516e4157f42b77ea41f5c58",
   "trust_root_spec.md": "7adf545ab794b7180c0dc858d0fa7ba3fd2c178a",
   "trust_transparency_report.md": "a83e373ab59528bfce607048665967424a0f453c",
@@ -568,13 +572,13 @@
   "zh_cover.py": "145fe9bda1af9ba33e8d1531a4565589fc660cc7",
   "zh_drift.py": "d9c0931c3ffcb5042de4c4ef5ec5cb8b6242ba56"
  },
- "files": 566,
+ "files": 570,
  "note": "one fingerprint per published file: the git blob id in the tree of the commit below, which is what GitHub reports in its tree API. Read from the commit, not from a checkout, so a Windows working copy and a Linux one agree. A path that differs only by CRLF is counted and printed as a line-ending census, never as drift",
  "previous": {
-  "blob": "16b99325617053787f95c48c6944d03c76661b12",
-  "commit": "972951d22070b42b90e934dedb9358d8ffd898f8"
+  "blob": "097cab75e9fd41da02cc046ab014e866c3518476",
+  "commit": "44ea2858c3bc4fbcf12b36542bdcf2d1187d6653"
  },
  "ref": "main",
  "repo": "SynomosAI/open-review-bench",
- "version": 50
+ "version": 51
 }
