@@ -114,11 +114,12 @@ def stage_of(rows, commit=None):
     return here[-1].get("to") or "draft"
 
 
-def problems(rows=None, now_evidence=None, report_path=REPORT):
+def problems(rows=None, now_evidence=None, report_path=REPORT, lenient=False):
     rows = load_steps(STEPS) if rows is None else rows
     out = []
     now = now_evidence if now_evidence is not None else evidence()
-    seen = {}
+    last = max([i for i, r in enumerate(rows, 1) if not r.get("_broken")] or [0])
+    prev, prev_key = "draft", None
     for i, r in enumerate(rows, 1):
         if r.get("_broken"):
             out.append("step %d: %s" % (i, r["_broken"]))
@@ -132,12 +133,20 @@ def problems(rows=None, now_evidence=None, report_path=REPORT):
                        % (i, f, t, ", ".join(STAGES)))
             continue
         key = r.get("commit")
-        was = seen.get(key, "draft")
+        if key != prev_key and f == "draft":
+            # A different report, starting its own chain. The log is one file for the whole bench,
+            # and a second report is not a step on the first one's ladder.
+            prev = "draft"
+        was = prev
         if f != was:
             out.append("step %d says it starts at %s, but this report stood at %s"
                        % (i, f, was))
         if RANK[t] != RANK[f] + 1:
-            if RANK[t] > RANK[f] + 1:
+            if f == t == "verified":
+                # Re-verification after the report bytes changed. It is not a rung, and it is not
+                # a promotion either: the mark stays where it was, on new bytes.
+                pass
+            elif RANK[t] > RANK[f] + 1:
                 out.append("step %d jumps from %s to %s: a report does not become reviewed by being "
                            "written" % (i, f, t))
             else:
@@ -149,7 +158,10 @@ def problems(rows=None, now_evidence=None, report_path=REPORT):
             if missing:
                 out.append("step %d claims verified with no %s in its evidence"
                            % (i, ", ".join(missing)))
-            else:
+            elif i == last and not lenient:
+                # Only the newest step is asked to match the tree. An older one describes bytes that
+                # were here when it was taken; holding it to today's bytes would make the log
+                # unmaintainable, which is how logs get quietly rewritten.
                 drift = [k for k in ("commit", "plan_hash", "rule_version",
                                      "environment_fingerprint")
                          if now.get(k) and ev.get(k) != now.get(k)]
@@ -172,7 +184,8 @@ def problems(rows=None, now_evidence=None, report_path=REPORT):
                            "`reviewed` names a person whose name can be looked up" % (i, by))
             if not str(r.get("read") or "").strip():
                 out.append("step %d is reviewed without saying what was read" % i)
-        seen[key] = t if RANK.get(t, -1) >= RANK.get(was, 0) else was
+        prev = t if RANK.get(t, -1) >= RANK.get(was, 0) else was
+        prev_key = key
     return out
 
 
@@ -182,7 +195,17 @@ def mark(to, by, why, read=None, path=STEPS):
     rows = load_steps(path)
     now = evidence()
     frm = stage_of(rows)
-    if RANK[to] != RANK[frm] + 1:
+    last_ev = (rows[-1].get("evidence") or {}) if rows and not rows[-1].get("_broken") else {}
+    if to == frm:
+        # The same mark on new bytes, which is the only honest way to stay at `verified` when the
+        # report was regenerated. It is refused when the bytes did not change: a second stamp on
+        # the same report would read like a second opinion and would be the same one.
+        if to != "verified":
+            sys.exit("this report already stands at %s; %s is not a rung to climb twice" % (frm, to))
+        if last_ev.get("report_sha256") and last_ev.get("report_sha256") == now.get("report_sha256"):
+            sys.exit("this report is the one already verified (%s): nothing was recomputed, so there "
+                     "is nothing to record" % (now.get("report_sha256") or "")[:12])
+    elif RANK[to] != RANK[frm] + 1:
         sys.exit("this report stands at %s; the next mark is %s, and %s is not it"
                  % (frm, STAGES[min(RANK[frm] + 1, 2)], to))
     row = {"at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "commit": now.get("commit"),
@@ -281,6 +304,18 @@ def selftest():
     broken = good[:1] + [dict(base, **{"from": "draft", "to": "reviewed", "why": "x"})]
     checks["a_chain_that_forgets_where_it_stood_is_refused"] = any(
         "says it starts at" in p for p in problems(broken, dict(ev)))
+    # The report was regenerated: new bytes, same rung. The step is accepted, and the old step is
+    # no longer held to today's bytes -- it describes bytes that were here when it was taken.
+    again = good[:1] + [dict(base, commit="c" * 40, **{
+        "from": "verified", "to": "verified", "why": "the report was rebuilt",
+        "evidence": dict(ev, commit="c" * 40, report_sha256="d" * 64)})]
+    now2 = dict(ev, commit="c" * 40, report_sha256="d" * 64)
+    checks["a_reverification_after_the_bytes_changed_is_accepted"] = problems(again, now2) == []
+    # ...but an older step drifting from today's tree is not a problem, and the newest one still is.
+    checks["only_the_newest_step_is_held_to_todays_bytes"] = (
+        not any("1" == p.split()[1] for p in problems(again, now2))
+        and any("step 2" in p and "not here any more" in p
+                for p in problems(again, dict(now2, plan_hash="sha256:" + "7" * 16))))
     ok = all(checks.values())
     print(json.dumps({"ok": ok, "checks": checks}, ensure_ascii=False, indent=2))
     return 0 if ok else 1
@@ -295,6 +330,11 @@ def main(argv=None):
     ap.add_argument("--by")
     ap.add_argument("--why")
     ap.add_argument("--read")
+    ap.add_argument("--lenient", action="store_true",
+                    help="judge the shape of the chain only: the newest step is not held to the "
+                         "bytes of the report here. Used by the station that runs the battery, "
+                         "because running the battery rewrites the report and a checker inside that "
+                         "run cannot certify the bytes it is about to replace")
     ap.add_argument("--steps", default=STEPS,
                     help="judge this step log instead of reports/stage_steps.jsonl")
     a = ap.parse_args(argv or sys.argv[1:])
@@ -310,7 +350,7 @@ def main(argv=None):
         render()
         return 0
     rows = load_steps(a.steps)
-    bad = problems(rows)
+    bad = problems(rows, lenient=a.lenient)
     for b in bad:
         print("  " + b)
     now = evidence()

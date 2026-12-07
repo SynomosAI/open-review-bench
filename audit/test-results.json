@@ -1,9 +1,9 @@
 {
- "commit": "f6917e9ddc895a51b27dc38833a7737ebf21c1ac",
+ "commit": "076624706205f2ea65468090717bdaff7cd46b80",
  "commit_source": "publish/inventory.json",
- "total": 52,
- "passed": 52,
- "failed": 0,
+ "total": 53,
+ "passed": 49,
+ "failed": 4,
  "skipped": 0,
  "generated_by": "audit.py --write",
  "note": "read from acceptance_report.json as written; this file does not re-run the battery",
@@ -12,7 +12,7 @@
    "n": 1,
    "station": "environment",
    "ok": true,
-   "detail": "python 3.14.4, cryptography 51.0.1"
+   "detail": "python 3.12.10, cryptography 49.0.0"
   },
   {
    "n": 2,
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "248 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "252 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -186,7 +186,7 @@
    "n": 30,
    "station": "the bench finds its own contradictions",
    "ok": true,
-   "detail": "10 checks, 1 gaps; 10 check(s), 1 gap(s); 0 problem; self-test 7/7"
+   "detail": "10 checks, 2 gaps; 10 check(s), 2 gap(s); 0 problem; self-test 7/7"
   },
   {
    "n": 31,
@@ -204,13 +204,13 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "248 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "252 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit db7518e, 51 stations; 0 problems, 32/50 stations agree"
+   "detail": "6 audit files, commit 0766247, 53 stations; 0 problems, 32/52 stations agree"
   },
   {
    "n": 35,
@@ -227,20 +227,20 @@
   {
    "n": 37,
    "station": "the capability list is not larger than the evidence",
-   "ok": true,
-   "detail": "22 capabilities, 21 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s)"
+   "ok": false,
+   "detail": "22 capabilities, 21 limitations, 1 issues, ceiling E2; 2 problem; self-test 10/12, ceiling E2 from 0 reproduction(s)"
   },
   {
    "n": 38,
    "station": "a part may not grow without saying what it costs",
-   "ok": true,
-   "detail": "72 modules, 2 core, 37 uncovered, 41 debt; 0 problem; self-test 9/9"
+   "ok": false,
+   "detail": "72 modules, 2 core, 37 uncovered, 41 debt; 1 problem; self-test 8/9; BROKEN GAP-423BC7 is an open diagnosis gap and is not in the debt register"
   },
   {
    "n": 39,
    "station": "an asset may not move without a signature",
    "ok": true,
-   "detail": "561 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11"
+   "detail": "566 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11"
   },
   {
    "n": 40,
@@ -275,8 +275,8 @@
   {
    "n": 45,
    "station": "a shared format is not a shared verdict",
-   "ok": true,
-   "detail": "2 engines on one shape (0 outside, both self and both saying so), 7 + 5 self-checks, a merge with the written reason removed refused, a merge that dropped an engine refused, and the check left merged.json, merged.md and the history byte-identical"
+   "ok": false,
+   "detail": "(s) answer to format 1.3.0: foreign-minimal(self, fail), orb-adapter(self, FAIL); ical digest that is not a digest: refused\nselftest: 34 fixtures, all as expected;  outside, 1 group(s), 0 problem(s)\n  every group is keyed on subject_canonical/1; pinned to a subject nobody reads: refused\nselftest: 11 fixtures, all as expected; refused_reason=True; refused_gone=True; left_tree_alone=True"
   },
   {
    "n": 46,
@@ -299,8 +299,8 @@
   {
    "n": 49,
    "station": "a claim of being better must run",
-   "ok": true,
-   "detail": "every one of the 11 peer rows names a check this bench runs, and three broken tables were refused on disk; 29 rows, 11 peer, 0 rows claiming to lack nothing"
+   "ok": false,
+   "detail": "bility list is not larger than the evidence', which is not passing in the last run (False); sing_its_verdict_row_is_caught\": true,\n    \"findings_are_read_from_the_module\": true\n  }\n}; dropped=True; invented=True; notpassing=True"
   },
   {
    "n": 50,
@@ -312,13 +312,19 @@
    "n": 51,
    "station": "a report must name the commit it ran on",
    "ok": true,
-   "detail": "the report names 22cc133768cd, tree clean, run 47911375583, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
+   "detail": "the report names 3252135c3f6c, tree dirty, run local-2026-12-08T06:20:42+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
   },
   {
    "n": 52,
    "station": "the evidence a run stands on is one hashable list",
    "ok": true,
-   "detail": "23 files (8 input, 14 output, 1 log) hashed as one list, the list hashed in turn; a dropped row and a manifest about another plan refused on disk; 7 cases in the selftest; the tree's own manifest is compared to the tree before the battery, not after it, because the battery rewrites what it lists"
+   "detail": "29 files (8 input, 19 output, 2 log) hashed as one list, the list hashed in turn; a dropped row and a manifest about another plan refused on disk; 7 cases in the selftest; the tree's own manifest is compared to the tree before the battery, not after it, because the battery rewrites what it lists"
+  },
+  {
+   "n": 53,
+   "station": "a report does not become reviewed by being written",
+   "ok": true,
+   "detail": "1 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 10 cases in the selftest"
   }
  ]
 }

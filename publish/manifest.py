@@ -65,10 +65,15 @@ OUTPUTS = (
     "interop/merged.json",
     "interop/merged.md",
     "trust/registry.json",
+    "trust_transparency_report.md",
+    "known_limitations.md",
+    "validity/test-quality-report.md",
+    "reports/ORB-REPORT-0001.json.sig",
+    "reports/STAGES.md",
 )
 
-# The record of how the report got to be what it is. One file, appended to, never rewritten.
-LOGS = ("reports/lifecycle.jsonl",)
+# The record of how the report got to be what it is. Appended to, never rewritten.
+LOGS = ("reports/lifecycle.jsonl", "reports/stage_steps.jsonl")
 
 SUBJECT_FIELDS = ("tested_commit_sha", "plan_hash", "rule_version", "environment_fingerprint")
 

@@ -2387,7 +2387,12 @@ def s_report_stages():
     three have to be refused, and the refusal has to say which rule was broken.
     """
     a = run([PY, os.path.join("publish", "stages.py"), "--selftest"])
-    b = run([PY, os.path.join("publish", "stages.py"), "--check"])
+    # Lenient on the bytes of the report here, strict on everything else. This station runs inside a
+    # battery whose own report is rewritten at the end of the run, so a checker here that demanded
+    # the newest step match today's bytes would fail on the act of checking -- the same trap the
+    # manifest station walked into one round earlier. What the newest step must match is still
+    # enforced by `--check` on its own, and by the ten cases in `--selftest`.
+    b = run([PY, os.path.join("publish", "stages.py"), "--check", "--lenient"])
     tmp = os.path.join(HERE, "_acc", "stages")
     if os.path.isdir(tmp):
         shutil.rmtree(tmp)

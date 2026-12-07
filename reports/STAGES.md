@@ -6,7 +6,7 @@ Three marks, in order: `draft`, `verified`, `reviewed`. Each names different wor
 |---|---|---|---|---|---|
 | 2026-12-08T05:51:19+0800 | `bad34439515a` | draft | verified | maintainer | the checker recomputed the four binding fields, the manifest hashed the list of files this run stood on, and the signatu |
 
-Now: **verified** on `bad34439515a`.
+Now: **verified** on `3252135c3f6c`.
 
 ## What the next mark would cost
 

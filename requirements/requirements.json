@@ -834,7 +834,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "6ff7254b9a43d5b7d2d13d3c3858b2b08cb016483b32bd0444af994d1d874b9d",
+      "sha256": "14e8b5c255cba79e111bb6da9bb89cd9174e27b45a6ba5993299c9ef7d224eb2",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-08",
@@ -1068,6 +1068,10 @@
         {
           "on": "2026-12-08",
           "why": "station 54 added: the battery now runs the stage ladder, so the file that lists stations changed again"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "station 54 landed, so acceptance.py is re-signed against the bytes in this commit"
         }
       ]
     },

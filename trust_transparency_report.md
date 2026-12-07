@@ -309,8 +309,12 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 247 | 2026-12-08T04:57:17+0800 | republished | `sha256:f385887fe150` | settle 2: report |
 | 248 | 2026-12-08T05:33:43+0800 | republished | `sha256:3c01d2867852` | settle: the report is taken again against the 51 stations this tree's audit was written fr |
 | 249 | 2026-12-08T05:42:52+0800 | republished | `sha256:e7e328b3c9cb` | settle: the report is taken again against the 52 stations the workflow wrote |
+| 250 | 2026-12-08T05:56:50+0800 | republished | `sha256:959345012d22` | the battery grew a station for the three marks |
+| 251 | 2026-12-08T06:12:30+0800 | republished | `sha256:32bc3a47aaf2` | the battery grew a station for the three marks |
+| 252 | 2026-12-08T06:18:45+0800 | republished | `sha256:f2d88e0a18c8` | the battery grew a station for the three marks and the run that carries it is the one this |
+| 253 | 2026-12-08T06:24:34+0800 | republished | `sha256:8694fb25af66` | the report is rebuilt over the run that carries the three-marks station |
 
-249 events, 249 of them publications. A publication without a reason is refused by
+253 events, 253 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections

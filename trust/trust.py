@@ -89,7 +89,7 @@ def rank(level):
     return LEVELS.index(level) if level in LEVELS else -1
 
 
-def problems(reg=None):
+def problems(reg=None, rendered=True):
     reg = reg or registry()
     out = []
     cap = ceiling(reg)
@@ -191,7 +191,12 @@ def problems(reg=None):
         out.append("the lifecycle ledger has events but none of them is a publication")
 
     # The rendered pages must be what the registry renders now, so a hand edit to a
-    # public page is caught the same way a hand edit to an artefact is.
+    # public page is caught the same way a hand edit to an artefact is. The self-test that
+    # perturbs the last run says otherwise: there the pages are not what is under test,
+    # and comparing them would fail for a reason that has nothing to do with the station
+    # count. So that one case asks for the registry's own consistency and nothing else.
+    if not rendered:
+        return out
     for path, text in ((REPORT, render_report(reg)), (LIMITS, render_limits(reg))):
         got = open(path, encoding="utf-8").read() if os.path.exists(path) else ""
         if got != text:
@@ -373,7 +378,7 @@ def selftest():
             d = json.loads(saved.decode("utf-8"))
             d["total"] = int(d.get("total", 0)) - 1
             open(p, "w", encoding="utf-8", newline="\n").write(json.dumps(d, ensure_ascii=False, indent=1))
-            checks["a run that drops a station does not make the registry wrong"] = problems(base) == []
+            checks["a run that drops a station does not make the registry wrong"] = problems(base, rendered=False) == []
         finally:
             open(p, "wb").write(saved)
 

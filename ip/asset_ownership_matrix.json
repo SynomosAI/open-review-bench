@@ -1,11 +1,11 @@
 {
  "note": "One row per tracked file: what class it is in, what licence it carries, who first committed it, and for generated files the command that wrote it. Rendered by `python ip/ip.py --render`; --check refuses a stale copy.",
- "files": 561,
+ "files": 566,
  "by_kind": {
-  "generated": 38,
+  "generated": 40,
   "licence": 1,
   "manifest": 1,
-  "original": 521
+  "original": 524
  },
  "rows": [
   {
@@ -1263,6 +1263,20 @@
    "author_email": "zhaoxinghua09@gmail.com"
   },
   {
+   "path": "docs/report-stages.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "docs/report-stages.zh-CN.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
    "path": "docs/reports.md",
    "kind": "original",
    "licence": "MIT",
@@ -2393,6 +2407,13 @@
    "author_email": "zhaoxinghua09@gmail.com"
   },
   {
+   "path": "publish/stages.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
    "path": "publish/tarball_check.py",
    "kind": "original",
    "licence": "MIT",
@@ -2536,6 +2557,14 @@
    "author_email": "zhaoxinghua09@gmail.com"
   },
   {
+   "path": "reports/STAGES.md",
+   "kind": "generated",
+   "licence": "MIT",
+   "generated_by": "python reports/report.py --make",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
    "path": "reports/lifecycle.jsonl",
    "kind": "generated",
    "licence": "MIT",
@@ -2577,6 +2606,14 @@
   },
   {
    "path": "reports/sign.py",
+   "kind": "generated",
+   "licence": "MIT",
+   "generated_by": "python reports/report.py --make",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "reports/stage_steps.jsonl",
    "kind": "generated",
    "licence": "MIT",
    "generated_by": "python reports/report.py --make",
