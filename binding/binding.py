@@ -30,6 +30,7 @@ publish parity check, not this file; this file only refuses the cheap lies.
 """
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -61,6 +62,16 @@ def truth():
     return sha, (None if porcelain is None else bool(porcelain))
 
 
+def station_id(name):
+    """The handle a station keeps when the file around it is rewritten.
+
+    Six hex from the station's own title. The same arithmetic lives in acceptance.py; this copy
+    exists so that a reader holding only a report can re-derive every id without trusting the
+    writer.
+    """
+    return "st-" + hashlib.sha1((name or "").encode("utf-8")).hexdigest()[:6]
+
+
 def problems(doc, actual_sha=None, actual_dirty=None, require_clean=False):
     out = []
     if doc.get("schema") != SCHEMA:
@@ -88,6 +99,17 @@ def problems(doc, actual_sha=None, actual_dirty=None, require_clean=False):
     if not stations:
         out.append("the report has no stations")
     seen = {w: 0 for w in STATUSES}
+    ids = {}
+    for s in stations:
+        name = s.get("station") or ""
+        want = station_id(name)
+        if s.get("id") != want:
+            out.append("station %r carries id %r and its title hashes to %r"
+                       % (name[:60], s.get("id"), want))
+        if want in ids:
+            out.append("two stations share the id %r (%r and %r)"
+                       % (want, ids[want][:40], name[:40]))
+        ids[want] = name
     for s in stations:
         st = s.get("status")
         if st not in STATUSES:
@@ -143,9 +165,9 @@ def selftest():
                     "finished_at": "2026-12-07T10:05:00+0000"},
         "status_counts": {"PASS": 2, "FAIL": 0, "NOT_APPLICABLE": 1, "UNKNOWN": 0, "BLOCKED": 0},
         "stations": [
-            {"station": "a", "status": "PASS", "ok": True},
-            {"station": "b", "status": "PASS", "ok": True},
-            {"station": "c", "status": "NOT_APPLICABLE", "ok": None},
+            {"id": station_id("a"), "station": "a", "status": "PASS", "ok": True},
+            {"id": station_id("b"), "station": "b", "status": "PASS", "ok": True},
+            {"id": station_id("c"), "station": "c", "status": "NOT_APPLICABLE", "ok": None},
         ],
         "passed": 2, "failed": 0, "not_applicable": 1, "skipped": 1, "total": 3,
     }
@@ -171,6 +193,14 @@ def selftest():
     noblock = mutate(lambda d: d.pop("binding"))
     checks["a_report_with_no_binding_block"] = any("no binding block" in p
                                                    for p in problems(noblock, "a" * 40, False))
+
+    same_id = mutate(lambda d: d["stations"].append(dict(d["stations"][0])))
+    checks["two_stations_sharing_an_id"] = any("share the id" in p
+                                               for p in problems(same_id, "a" * 40, False))
+
+    renamed = mutate(lambda d: d["stations"][0].update({"id": "st-000000"}))
+    checks["an_id_that_does_not_match_its_title"] = any("hashes to" in p
+                                                        for p in problems(renamed, "a" * 40, False))
 
     skewed = mutate(lambda d: d["status_counts"].update({"PASS": 3}))
     checks["counts_that_disagree_with_the_list"] = any("status_counts says 3 PASS" in p

@@ -72,14 +72,24 @@ def binding(started, finished):
     }
 
 
+def station_id(name):
+    """The handle a station keeps when the file around it is rewritten.
+
+    Six hex from the station's own title. Position in this file is an accident of editing; the
+    title is what the station means. A rename gets a new id on purpose: keeping the old one would
+    let a different test inherit the old test's record.
+    """
+    return "st-" + hashlib.sha1((name or "").encode("utf-8")).hexdigest()[:6]
+
+
 def station(name, fn):
     try:
         ok, detail, extra = fn()
     except Exception as e:
         ok, detail, extra = False, "%s: %s" % (type(e).__name__, e), {}
     mark = "SKIP" if ok is None else ("PASS" if ok else "FAIL")
-    results.append({"station": name, "status": status_of(ok), "ok": ok, "detail": detail,
-                    "extra": extra})
+    results.append({"id": station_id(name), "station": name, "status": status_of(ok), "ok": ok,
+                    "detail": detail, "extra": extra})
     print(mark + " " + name + " - " + detail)
     return ok
 
@@ -2088,6 +2098,13 @@ def s_report_binding():
     # The station then judges each copy against the report it came from, which keeps the two
     # refusals working and does not pretend a checkout exists.
     checkout = run(["git", "-C", HERE, "rev-parse", "HEAD"])["rc"] == 0
+    # Whether the tree is dirty right now, not what the previous report said. A run writes into
+    # _acc/ as it goes, so by the time this station speaks the tree is already dirty; a copy that
+    # merely repeats that fact is honest and must be accepted, and only its opposite is a lie.
+    if checkout:
+        dirty_now = bool(run(["git", "-C", HERE, "status", "--porcelain"])["out"].strip())
+    else:
+        dirty_now = bool((base.get("binding") or {}).get("tree_dirty"))
     ref = os.path.join(HERE, "acceptance_report.json")
     extra = [] if checkout else ["--against", ref]
 
@@ -2102,15 +2119,23 @@ def s_report_binding():
         d["binding"]["tested_commit_sha"] = "0" * 40
 
     def lies_about_dirty(d):
-        d["binding"]["tree_dirty"] = not bool(d["binding"].get("tree_dirty"))
+        d["binding"]["tree_dirty"] = not dirty_now
 
     def sixth_word(d):
         d["stations"][0]["status"] = "SKIPPED"
         d["stations"][0]["ok"] = None
 
+    def borrowed_id(d):
+        # two stations cannot share a handle: a report that does would let a reader find the wrong
+        # test behind a failed line
+        d["stations"][1]["id"] = d["stations"][0]["id"]
+
     c = broken("another_commit", another_commit)
     e = broken("tree_lies", lies_about_dirty)
     f = broken("sixth_word", sixth_word)
+    g = broken("borrowed_id", borrowed_id)
+    refused_id = g["rc"] != 0 and ("share the id" in (g["out"] + g["err"])
+                                   or "hashes to" in (g["out"] + g["err"]))
     refused_sha = c["rc"] != 0 and "stale or belongs to another tree" in (c["out"] + c["err"])
     refused_dirty = e["rc"] != 0 and "it is" in (e["out"] + e["err"])
     refused_word = f["rc"] != 0 and "not one of" in (f["out"] + f["err"])
@@ -2118,7 +2143,8 @@ def s_report_binding():
     # The honest report itself is not asked to match this checkout: it is the report of the
     # previous run, and this run's report is written after every station has spoken. That question
     # is the structure check above, which the report of today can answer.
-    ok = (a["rc"] == 0 and b["rc"] == 0 and refused_sha and refused_dirty and refused_word)
+    ok = (a["rc"] == 0 and b["rc"] == 0 and refused_sha and refused_dirty and refused_word
+          and refused_id)
     bd = base.get("binding") or {}
     where = "a checkout" if checkout else "the report beside it"
     note = ("the report names %s, tree %s, run %s, judged against %s; five status words and "
@@ -2128,9 +2154,10 @@ def s_report_binding():
             if ok else "; ".join(x for x in [(a["out"] + a["err"]).strip()[-100:],
                                              (b["out"] + b["err"]).strip()[-100:],
                                              "sha=%s" % refused_sha, "dirty=%s" % refused_dirty,
-                                             "word=%s" % refused_word] if x))
+                                             "word=%s" % refused_word, "id=%s" % refused_id] if x))
     return ok, note, {"selftest": a["rc"], "structure": b["rc"], "refused_sha": refused_sha,
-                      "refused_dirty": refused_dirty, "refused_word": refused_word}
+                      "refused_dirty": refused_dirty, "refused_word": refused_word,
+                      "refused_id": refused_id}
 
 
 def s_competitor_claims():
@@ -2275,10 +2302,11 @@ def main(argv=None):
                 "dirty" if out["binding"]["tree_dirty"] else ("clean" if out["binding"]["tree_dirty"] is False else "unknown"),
                 out["binding"]["run_id"], out["binding"]["python"], out["binding"]["platform"]),
              "",
-             "| # | station | status | detail |", "|---|---|---|---|"]
+             "| # | id | station | status | detail |", "|---|---|---|---|---|"]
     for i, r in enumerate(results, 1):
         mark = "**SKIP**" if r["ok"] is None else ("PASS" if r["ok"] else "**FAIL**")
-        lines.append("| %d | %s | %s | %s |" % (i, r["station"], mark, r["detail"].replace("|", "/")))
+        lines.append("| %d | `%s` | %s | %s | %s |"
+                     % (i, r["id"], r["station"], mark, r["detail"].replace("|", "/")))
     summary = "%d of %d stations passed" % (ok, len(results))
     if skipped:
         summary += ", %d skipped (local-only inputs), %d failed" % (skipped, failed)

@@ -1,16 +1,16 @@
 {
  "schema": "orb.acceptance/2",
- "at": "2026-12-07T18:37:25+0800",
+ "at": "2026-12-07T21:04:50+0800",
  "binding": {
-  "tested_commit_sha": "0e1aff33217ab96689509cb17e553883f1232204",
+  "tested_commit_sha": "4454670ebf7943fbe8752d18a431660515980561",
   "tree_dirty": true,
-  "run_id": "local-2026-12-07T18:35:59+0800",
+  "run_id": "local-2026-12-07T21:02:59+0800",
   "workflow": null,
   "ref": null,
-  "python": "3.13.18",
+  "python": "3.12.10",
   "platform": "win32",
-  "started_at": "2026-12-07T18:35:59+0800",
-  "finished_at": "2026-12-07T18:37:25+0800"
+  "started_at": "2026-12-07T21:02:59+0800",
+  "finished_at": "2026-12-07T21:04:50+0800"
  },
  "status_counts": {
   "PASS": 51,
@@ -21,13 +21,15 @@
  },
  "stations": [
   {
+   "id": "st-c6e454",
    "station": "environment",
    "status": "PASS",
    "ok": true,
-   "detail": "python 3.13.18, cryptography 51.0.1",
+   "detail": "python 3.12.10, cryptography 49.0.0",
    "extra": {}
   },
   {
+   "id": "st-990201",
    "station": "probe self-test",
    "status": "PASS",
    "ok": true,
@@ -66,6 +68,7 @@
    }
   },
   {
+   "id": "st-a79c73",
    "station": "probe four shapes",
    "status": "PASS",
    "ok": true,
@@ -78,6 +81,7 @@
    }
   },
   {
+   "id": "st-8bbb62",
    "station": "seats self-test",
    "status": "PASS",
    "ok": true,
@@ -85,6 +89,7 @@
    "extra": {}
   },
   {
+   "id": "st-c391c6",
    "station": "seats table build",
    "status": "PASS",
    "ok": true,
@@ -95,6 +100,7 @@
    }
   },
   {
+   "id": "st-5c765d",
    "station": "gap cards",
    "status": "PASS",
    "ok": true,
@@ -114,6 +120,7 @@
    }
   },
   {
+   "id": "st-7b2e27",
    "station": "dossier rebuild + tamper refusal",
    "status": "PASS",
    "ok": true,
@@ -138,6 +145,7 @@
    }
   },
   {
+   "id": "st-b096f3",
    "station": "signing self-test",
    "status": "PASS",
    "ok": true,
@@ -152,6 +160,7 @@
    }
   },
   {
+   "id": "st-946983",
    "station": "records chain",
    "status": "PASS",
    "ok": true,
@@ -165,6 +174,7 @@
    }
   },
   {
+   "id": "st-a705e8",
    "station": "uc30 fixtures",
    "status": "PASS",
    "ok": true,
@@ -174,6 +184,7 @@
    }
   },
   {
+   "id": "st-b31277",
    "station": "expectation basis",
    "status": "PASS",
    "ok": true,
@@ -183,6 +194,7 @@
    }
   },
   {
+   "id": "st-d71f44",
    "station": "reason reach",
    "status": "PASS",
    "ok": true,
@@ -194,6 +206,7 @@
    }
   },
   {
+   "id": "st-11df5b",
    "station": "what would make it a pass",
    "status": "PASS",
    "ok": true,
@@ -204,6 +217,7 @@
    }
   },
   {
+   "id": "st-0056db",
    "station": "garbage is refused, not thrown",
    "status": "PASS",
    "ok": true,
@@ -214,6 +228,7 @@
    }
   },
   {
+   "id": "st-3ed506",
    "station": "packet provenance",
    "status": "PASS",
    "ok": true,
@@ -232,16 +247,18 @@
    }
   },
   {
+   "id": "st-521dd3",
    "station": "lifecycle increment",
    "status": "PASS",
    "ok": true,
-   "detail": "200 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "205 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 200,
+    "events": 205,
     "problems": 0
    }
   },
   {
+   "id": "st-2756c0",
    "station": "lifecycle field mutation",
    "status": "PASS",
    "ok": true,
@@ -253,6 +270,7 @@
    }
   },
   {
+   "id": "st-8cb322",
    "station": "plan import",
    "status": "PASS",
    "ok": true,
@@ -260,6 +278,7 @@
    "extra": {}
   },
   {
+   "id": "st-56d91f",
    "station": "card twins",
    "status": "PASS",
    "ok": true,
@@ -267,6 +286,7 @@
    "extra": {}
   },
   {
+   "id": "st-d447d6",
    "station": "interop table",
    "status": "PASS",
    "ok": true,
@@ -274,6 +294,7 @@
    "extra": {}
   },
   {
+   "id": "st-381cbf",
    "station": "outside worksheet",
    "status": "PASS",
    "ok": true,
@@ -281,6 +302,7 @@
    "extra": {}
   },
   {
+   "id": "st-31a6c7",
    "station": "filing channel",
    "status": "PASS",
    "ok": true,
@@ -288,6 +310,7 @@
    "extra": {}
   },
   {
+   "id": "st-f75b2d",
    "station": "outreach drafts",
    "status": "PASS",
    "ok": true,
@@ -295,6 +318,7 @@
    "extra": {}
   },
   {
+   "id": "st-4a7e2e",
    "station": "roles and permissions",
    "status": "PASS",
    "ok": true,
@@ -302,6 +326,7 @@
    "extra": {}
   },
   {
+   "id": "st-ed8dc7",
    "station": "format lock and schemas",
    "status": "PASS",
    "ok": true,
@@ -312,6 +337,7 @@
    }
   },
   {
+   "id": "st-f81448",
    "station": "tamper and delete drills",
    "status": "PASS",
    "ok": true,
@@ -319,6 +345,7 @@
    "extra": {}
   },
   {
+   "id": "st-b68fe1",
    "station": "delegation chains",
    "status": "PASS",
    "ok": true,
@@ -326,6 +353,7 @@
    "extra": {}
   },
   {
+   "id": "st-476d3f",
    "station": "page links",
    "status": "PASS",
    "ok": true,
@@ -333,6 +361,7 @@
    "extra": {}
   },
   {
+   "id": "st-f569a3",
    "station": "every python file parses",
    "status": "PASS",
    "ok": true,
@@ -343,6 +372,7 @@
    }
   },
   {
+   "id": "st-935533",
    "station": "the bench finds its own contradictions",
    "status": "PASS",
    "ok": true,
@@ -354,6 +384,7 @@
    }
   },
   {
+   "id": "st-410127",
    "station": "evidence survives an edit",
    "status": "PASS",
    "ok": true,
@@ -364,6 +395,7 @@
    }
   },
   {
+   "id": "st-ffda5b",
    "station": "report keeps the results apart",
    "status": "PASS",
    "ok": true,
@@ -374,26 +406,29 @@
    }
   },
   {
+   "id": "st-0654b9",
    "station": "a report can be corrected without erasing it",
    "status": "PASS",
    "ok": true,
-   "detail": "200 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "205 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 200,
+    "events": 205,
     "problems": 0
    }
   },
   {
+   "id": "st-b7e103",
    "station": "audit describes the run",
    "status": "PASS",
    "ok": true,
-   "detail": "6 audit files, commit 17d22cc, 51 stations; 0 problems, 32/50 stations agree",
+   "detail": "6 audit files, commit 4454670, 51 stations; 0 problems, 32/50 stations agree",
    "extra": {
     "files": 6,
     "stations": 51
    }
   },
   {
+   "id": "st-75ec34",
    "station": "two machines agree, or someone says why",
    "status": "PASS",
    "ok": true,
@@ -401,6 +436,7 @@
    "extra": {}
   },
   {
+   "id": "st-77d5f2",
    "station": "failing is not the same as not being able to test",
    "status": "PASS",
    "ok": true,
@@ -408,6 +444,7 @@
    "extra": {}
   },
   {
+   "id": "st-018ab7",
    "station": "the capability list is not larger than the evidence",
    "status": "PASS",
    "ok": true,
@@ -415,6 +452,7 @@
    "extra": {}
   },
   {
+   "id": "st-9ba000",
    "station": "a part may not grow without saying what it costs",
    "status": "PASS",
    "ok": true,
@@ -422,6 +460,7 @@
    "extra": {}
   },
   {
+   "id": "st-f38411",
    "station": "an asset may not move without a signature",
    "status": "PASS",
    "ok": true,
@@ -429,6 +468,7 @@
    "extra": {}
   },
   {
+   "id": "st-e67a9c",
    "station": "a requirement may not be called done without evidence",
    "status": "PASS",
    "ok": true,
@@ -436,6 +476,7 @@
    "extra": {}
   },
   {
+   "id": "st-0608e3",
    "station": "a report that cannot be checked without us is not a credential",
    "status": "PASS",
    "ok": true,
@@ -443,6 +484,7 @@
    "extra": {}
   },
   {
+   "id": "st-1f1ebf",
    "station": "a rule may not change without a version and a reason",
    "status": "PASS",
    "ok": true,
@@ -455,6 +497,7 @@
    }
   },
   {
+   "id": "st-7194bf",
    "station": "a dependency that is not named is a dependency nobody checked",
    "status": "PASS",
    "ok": true,
@@ -466,6 +509,7 @@
    }
   },
   {
+   "id": "st-a62198",
    "station": "an exit that only its author can rehearse is not an exit",
    "status": "PASS",
    "ok": true,
@@ -479,6 +523,7 @@
    }
   },
   {
+   "id": "st-26d859",
    "station": "a shared format is not a shared verdict",
    "status": "PASS",
    "ok": true,
@@ -494,6 +539,7 @@
    }
   },
   {
+   "id": "st-a1be44",
    "station": "a green run is not a valid test",
    "status": "PASS",
    "ok": true,
@@ -508,6 +554,7 @@
    }
   },
   {
+   "id": "st-aad411",
    "station": "an agent may not author its own legality",
    "status": "PASS",
    "ok": true,
@@ -522,6 +569,7 @@
    }
   },
   {
+   "id": "st-95281d",
    "station": "attention is not adoption",
    "status": "PASS",
    "ok": true,
@@ -539,6 +587,7 @@
    }
   },
   {
+   "id": "st-b8b786",
    "station": "a claim of being better must run",
    "status": "PASS",
    "ok": true,
@@ -553,6 +602,7 @@
    }
   },
   {
+   "id": "st-ea8b87",
    "station": "a module is where its record says",
    "status": "PASS",
    "ok": true,
@@ -566,16 +616,18 @@
    }
   },
   {
+   "id": "st-512acf",
    "station": "a report must name the commit it ran on",
    "status": "PASS",
    "ok": true,
-   "detail": "the report names 0e1aff33217a, tree dirty, run local-2026-12-07T18:34:27+0800, judged against a checkout; five status words and four broken copies refused",
+   "detail": "the report names 4454670ebf79, tree dirty, run local-2026-12-07T21:00:59+0800, judged against a checkout; five status words and four broken copies refused",
    "extra": {
     "selftest": 0,
     "structure": 0,
     "refused_sha": true,
     "refused_dirty": true,
-    "refused_word": true
+    "refused_word": true,
+    "refused_id": true
    }
   }
  ],

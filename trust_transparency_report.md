@@ -261,8 +261,12 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 199 | 2026-12-07T18:19:00+0800 | republished | `sha256:44568c446c9d` | rebuilt from the run just written |
 | 200 | 2026-12-07T18:35:53+0800 | republished | `sha256:738944c08499` | rebuilt from the run just written |
 | 201 | 2026-12-07T18:37:26+0800 | republished | `sha256:a1a190957415` | rebuilt from the run just written |
+| 202 | 2026-12-07T20:44:08+0800 | republished | `sha256:37773942af12` | v2.7 answered row by row |
+| 203 | 2026-12-07T20:58:46+0800 | republished | `sha256:95dca761d672` | the report is regenerated against the run that now neighbours it |
+| 204 | 2026-12-07T21:00:46+0800 | republished | `sha256:2c8be6d022b5` | the inventory names the commit this run stands on |
+| 205 | 2026-12-07T21:02:48+0800 | republished | `sha256:7010158f3833` | the run this report cites now stands at 51 of 51 with every station carrying its id |
 
-201 events, 201 of them publications. A publication without a reason is refused by
+205 events, 205 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections

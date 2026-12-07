@@ -1,0 +1,113 @@
+# Global posture and cross-organisation trust
+
+v2.7 asks for thirty commitments in five groups, seven acceptance targets and one closing
+principle. This page answers each of the thirty with one of three words, and the word is the
+whole answer:
+
+- **have** — a mechanism exists in this tree, and a reader can open the file that carries it.
+- **part** — something exists, but it does not reach the claim being made.
+- **not yet** — nothing exists. Saying so costs less than the appearance of progress.
+
+Nothing below is a promise about a future release. It is a reading of the tree at the commit
+that holds this page. A row that reads **not yet** is not a gap in the plan; it is a fact about
+today, and `known_limitations.md` is where the ones that matter are argued at length.
+
+## 1. A global base
+
+| # | commitment | standing | where it lives, or why it does not |
+|---|---|---|---|
+| 1 | language-independent core data structures | have | `schemas/` — every record is JSON with a named schema and a version |
+| 2 | Chinese, English and international characters | have | every root page has a `.zh-CN.md` sibling; all files are UTF-8 |
+| 3 | dates, times and numbers in machine-readable form | have | ISO 8601 with an explicit UTC offset; numbers are bare in JSON, formatted only in prose |
+| 4 | one time-zone rule, uniformly applied | part | the offset is recorded per run, but every run so far came from one machine in one zone (`LIM-04`) |
+| 5 | reports shown in more than one language | not yet | the pages are bilingual; the report body is English only |
+| 6 | core rules that do not depend on the meaning of one language | part | stations are code and fixtures, not prose, but the sentence a station prints is English |
+| 7 | regional extensions of the rule set | not yet | there is one rule set and no extension mechanism |
+| 8 | local rules marked with source and scope | not yet | nothing to mark yet, because 7 is empty |
+| 9 | original-language evidence kept | have | a Chinese page is a file of its own, not a translation layer over the English one |
+| 10 | translation never overwrites the record | have | each `.zh-CN.md` names the page it translates and links to the machine-translation entry |
+
+## 2. Evidence recognised across organisations
+
+| # | commitment | standing | where it lives, or why it does not |
+|---|---|---|---|
+| 1 | other organisations may use their own engine | part | `interop/` accepts a foreign engine report in format 1.2.0; no outside engine has filed one (`LIM-14`) |
+| 2 | one metadata shape for evidence | have | the binding block: tested commit, run id, plan hash, rule and engine versions, environment, start and end |
+| 3 | the organisation that produced the report is named | not yet | the signature names a key, not an institution |
+| 4 | the source of the rules is named | part | `rule_version` plus the signed entries in `requirements/` |
+| 5 | the verifying organisation is named | not yet | there is no verifier field; a verifier would have to be a person, not a row |
+| 6 | technical verification kept apart from institutional recognition | have | every verdict is capped at E2, and `known_limitations.md` says what that cap means |
+| 7 | format compatibility kept apart from agreed results | have | `FORMATS.md` states the difference and `interop-report.md` prints both sides without merging them |
+| 8 | an institution can re-check on its own | part | `offline_verifier/` re-checks a report without this repository; no outsider has used it (`LIM-20`) |
+| 9 | disagreement is kept on record | part | `claims/` and `outward/` hold dissent; the outside receipt log is empty |
+| 10 | no participant is forced to accept the verdict | have | a foreign verdict is stored as given, and `interop/merged.json` does not average the two |
+
+## 3. Privacy and data sovereignty
+
+| # | commitment | standing | where it lives, or why it does not |
+|---|---|---|---|
+| 1 | collect the minimum | have | the bench reads what a reader hands it; it has no account, no telemetry and no upload |
+| 2 | local deployment | have | the whole battery runs from a checkout with no server |
+| 3 | private data stays where it is | part | a station that needs private texts is skipped rather than fed (`LIM-03`), and the skip is printed |
+| 4 | redacted evidence | not yet | there is no redaction tool; deleting a line changes the hash the report was signed over |
+| 5 | a stated retention period | not yet | retention is the repository's own history, which is not a policy |
+| 6 | stated access rights | part | `PRIVACY.md` says who may read what; it is a statement, not an enforcement |
+| 7 | export | have | an archive carries the report, the binding and the pages with no `.git` (`LIM-21`) |
+| 8 | deletion, and where deletion stops | not yet | a signed report that can be deleted proves nothing, and the boundary has not been written |
+| 9 | commercial secrets are not a default input | have | nothing commercial is in the tree; the public surface is enumerated in `outward/surfaces.json` |
+| 10 | configured and audited cross-border flow | not yet | nothing leaves the machine, so there is no flow to configure |
+
+## 4. Different legal environments
+
+| # | commitment | standing | where it lives, or why it does not |
+|---|---|---|---|
+| 1 | where the test ran, and under what environment | part | platform and interpreter are recorded; the jurisdiction is not a field |
+| 2 | technical conclusions kept apart from legal ones | have | the E2 ceiling is the mechanism: a green run is a claim about a checker, never about a law |
+| 3 | no automatic claim of meeting a country's law | have | nothing in this tree maps a station to a statute |
+| 4 | a test result is not a regulatory approval | have | stated in `REPORTS.md` and enforced by the ceiling |
+| 5 | rules managed per jurisdiction | not yet | there is one rule set, with no per-jurisdiction layer |
+| 6 | local compliance mappings citing basis and version | not yet | no mapping exists to cite |
+| 7 | rule changes leave a history | part | every rule version is signed and old digests stay in `requirements/`; earlier than 1.1.0 was not kept (`LIM-11`) |
+| 8 | an institution may add local controls | not yet | no extension point |
+| 9 | one region's rules are not imposed on all | have | this tree asserts no jurisdiction's requirement |
+| 10 | on dispute, original evidence and applicable rules are kept | part | the evidence is kept; the applicable rule per row is not yet a field |
+
+## 5. International research collaboration
+
+| # | commitment | standing | where it lives, or why it does not |
+|---|---|---|---|
+| 1 | a public research dataset | not yet | `LIM-10`: there is no dataset, and a bench that judges other people's data is not one |
+| 2 | a reproducible experiment configuration | part | `examples/` and `TRIAL.md` describe a run; no one outside has followed them |
+| 3 | one report format for research use | have | the report schema, versioned, with a signed instance |
+| 4 | citation details | not yet | no DOI and no external anchor (`LIM-17`) |
+| 5 | open problems and counterexamples registered | part | `gap-cards/` and `claims/` register open problems; no outside counterexample has arrived |
+| 6 | universities and independent researchers can contribute | part | `CONTRIBUTING.md` is open and the licence is permissive; there are no contributors (`LIM-17`) |
+| 7 | multi-institution testing | not yet | one operator, one machine, two platforms |
+| 8 | research that disagrees may be published | have | nothing here can prevent it, and `claims/` is where it would land |
+| 9 | limitations and conflicts of interest made public | part | `known_limitations.md` is the conflict-of-interest page; the founder's roles are in `roles-report.md` |
+| 10 | research participation, proposals and adopted standards kept apart | have | `CONTRIBUTING.md` separates the three, and adoption is an empty ledger, not a claim |
+
+## 6. The seven acceptance targets
+
+| target | standing | reading |
+|---|---|---|
+| different language environments can read one report | part | the pages are bilingual and the report is UTF-8 JSON; the human-readable report body is English |
+| different organisations can verify a signature independently | have | `offline_verifier/` plus `trust_root_spec.md`; the key fingerprint is published, and no outsider has run it |
+| a private deployment can complete the whole battery | part | it can, minus the station that needs pinned texts it does not have (`LIM-03`) |
+| evidence can be exported and re-checked elsewhere | have | an archive without `.git` re-checks against the binding beside it; the commit needs a checkout (`LIM-21`) |
+| local rules never override the global core | not yet | there is no local layer, so the question is open rather than answered |
+| cross-organisation reports keep provenance and responsibility | part | the binding names a commit and a run, not an institution |
+| compliance conclusions from different jurisdictions are not conflated | have | no compliance conclusion is produced at all |
+
+## The closing principle, read against the tree
+
+Global openness does not mean one rule set: this repository publishes one rule set and does not
+claim it for anyone else. Cross-organisation work does not mean agreed conclusions:
+`interop/merged.json` prints two verdicts side by side and refuses to average them. Evidence
+travels: the binding, the signature and the archive are built to leave this machine. The power to
+judge stays spread: nothing here asks a reader to accept a verdict, and the two facts that cap
+every claim at E2 — no outside reproduction, no second reviewer — are printed on the same page as
+the claims they cap.
+
+A translation of this page is at [GLOBAL.zh-CN.md](GLOBAL.zh-CN.md). It is a translation, not a
+second source; where the two differ, this page is the one the commit holds.
