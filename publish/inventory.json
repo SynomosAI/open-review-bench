@@ -1,5 +1,5 @@
 {
- "commit": "72097e02bebd2a1b2b56eae28ab8b3c703e357ff",
+ "commit": "db7518ec192456f57d2e0667ad793a9f1653b7f1",
  "entries": {
   ".gitattributes": "dbd1727fb3aab475b859aa53339bc1eaa8dce0b4",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -160,7 +160,7 @@
   "docs/orgs.md": "8ec47d1fbb85cfc97e176f6429410e1cf56fec45",
   "docs/outsider-run.md": "b29cce0107f91a4cc173efcd5d9e461ce923ff09",
   "docs/outsider-run.zh-CN.md": "34ada94f4429ddc588db6227397c59b9faa1c266",
-  "docs/outward.md": "b9962e7bbfe4ee3d111156ab814a1e0f5a31d141",
+  "docs/outward.md": "ed0b90c2618aae23bc78478e30b75a923c060fc9",
   "docs/pins.md": "63aeb25e4f828c97c0da5a5d3c2a620b5cea44a0",
   "docs/pins.zh-CN.md": "70f51ed7e4c635811200fc226b5e5dabf4b45749",
   "docs/plain-words.md": "4452b21c93ae66e184a02c635be8e6c8109548de",
@@ -328,7 +328,7 @@
   "outreach/tl-database-reading.md": "869d1eb1e0ab22a69c9f463f9d82d4fee97e2d54",
   "outreach_check.py": "6d16e4cf76c2528c97b7fee0d50caab9fee5a505",
   "outward/last-probe.json": "881444d99dad3fd263854f2f73381b7902452e01",
-  "outward/surfaces.json": "92ce73c85a42735e139b7b46de020c674a1fd934",
+  "outward/surfaces.json": "dd74277201aed42c7c2d573a27e4508dc6190749",
   "outward_check.py": "5a78fb1308ef02f42b17d822c6f54bbbefbfc924",
   "outward_probe.py": "2e8d4a3b66f532f7d47e00b20f8ab7e4859778d0",
   "panorama.py": "a12e0814fb820033570d23da6713c2ad18ee7f33",
@@ -336,7 +336,7 @@
   "pins_fetch.py": "a8e8720d97622823d6eeb5f6d6cfd34f096d4571",
   "probe.py": "32734b42d8398817fc610a9e8a709452156c7342",
   "publish/evidence-manifest.json": "da33b659ef3c2f470d76208d386afd207353c42d",
-  "publish/inventory.json": "1b529d5cf682a6a3952c49b243bcb0e5d3757af9",
+  "publish/inventory.json": "206457ce870b9d3887247bc17e12205218b4a27d",
   "publish/manifest.py": "d15a13e08e5853c5c743a7b62629a3fa0cbe55b2",
   "publish/tarball_check.py": "8c6c74c266bcb3c35eb61621648f64063c1cabbd",
   "publish_parity.py": "fb77b49c313c89f657326f34bb1636c23ba30fbc",
@@ -566,10 +566,10 @@
  "files": 561,
  "note": "one fingerprint per published file: the git blob id in the tree of the commit below, which is what GitHub reports in its tree API. Read from the commit, not from a checkout, so a Windows working copy and a Linux one agree. A path that differs only by CRLF is counted and printed as a line-ending census, never as drift",
  "previous": {
-  "blob": "685935c6017a2c95b98e183070f2a902ccfbc24a",
-  "commit": "de2c980762023fbd3ce977018c7620fd929a9081"
+  "blob": "206457ce870b9d3887247bc17e12205218b4a27d",
+  "commit": "c5d872b9d31c0a27d784bf635d814ec2af940d28"
  },
  "ref": "main",
  "repo": "SynomosAI/open-review-bench",
- "version": 39
+ "version": 40
 }
