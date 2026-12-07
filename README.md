@@ -87,6 +87,8 @@ When a standard or a test case goes up for review, there are usually only two op
 `docs/evidence-manifest.md` names what those hashes still do not cover: the files the run stood on, listed by role with a digest and a size each, and hashed as a list so one row cannot be swapped quietly. The Chinese page is [docs/evidence-manifest.zh-CN.md](docs/evidence-manifest.zh-CN.md).
 
 `docs/report-stages.md` names the three marks a report carries between being written and being finished — draft, verified, reviewed — who may write each, and why an agent stops at the second. The Chinese page is [docs/report-stages.zh-CN.md](docs/report-stages.zh-CN.md).
+
+`docs/claim-ledger.md` is the list of what this repository claims about itself and what would let a claim be stronger: a claim above E2 has to name an outside receipt, a receipt has to be from a person, and a count of receipts written into the prose has to agree with the file. The page is rendered from the data; [claims/CLAIMS.md](claims/CLAIMS.md) is the ledger as it stands. The Chinese page is [docs/claim-ledger.zh-CN.md](docs/claim-ledger.zh-CN.md).
 A citation there is a reference, not an endorsement — none of those bodies has seen this repo.
 
 If you disagree with a row, interop/worksheet.json has a box for your verdict: fill it and file it with python interop/file_worksheet.py. See [docs/filing-a-worksheet.md](docs/filing-a-worksheet.md). Filing records that you said it; it does not record that we checked it. interop/filed.jsonl is currently empty.

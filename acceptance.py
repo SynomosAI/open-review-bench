@@ -2442,6 +2442,80 @@ def s_report_stages():
                       "refused_agent": refused_agent}
 
 
+def s_claim_ledger():
+    """A claim is only as strong as the receipt it names.
+
+    `claims/claims.json` was written in the first round and read by nothing since. It drifted in the
+    one way a ledger drifts: its prose said two outside receipts existed while
+    `claims/outside_receipts.jsonl` was an empty file, and one claim's own note pointed at receipts
+    that were not there. The file was right and the words were wrong, which is the failure a reader
+    catches and a hand-written count does not.
+
+    The station reads the ledger as it stands, then hands the checker four ledgers that are wrong in
+    the four ways that matter: a claim above E2 with nothing behind it, a count written into the
+    prose that disagrees with the file, a receipt filed by an agent, and a receipt no claim points
+    at. Each refusal has to say which rule it broke.
+    """
+    a = run([PY, os.path.join("claims", "claims.py"), "--selftest"])
+    b = run([PY, os.path.join("claims", "claims.py"), "--check"])
+    tmp = os.path.join(HERE, "_acc", "claims")
+    if os.path.isdir(tmp):
+        shutil.rmtree(tmp)
+    os.makedirs(tmp)
+
+    good = {"id": "c1", "claim": "Something holds.",
+            "level": "E2",
+            "evidence": {"path": "README.md",
+                         "command": "python delegation/chain_check.py --check",
+                         "note": "the file decides it"}}
+    row = {"id": "r1", "who": "Li Wei", "where": "issue 24", "when": "2026-12-04",
+           "artefact": "README.md", "sha256": "a" * 64, "verdict": "pass"}
+
+    def ledger(name, doc, rows=()):
+        c = os.path.join(tmp, name + ".json")
+        with open(c, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(doc, f, ensure_ascii=False, indent=2)
+        r = os.path.join(tmp, name + ".jsonl")
+        with open(r, "w", encoding="utf-8", newline="\n") as f:
+            for x in rows:
+                f.write(json.dumps(x, ensure_ascii=False, sort_keys=True) + "\n")
+        return run([PY, os.path.join("claims", "claims.py"), "--check",
+                    "--claims", c, "--receipts", r])
+
+    base = {"note": "A fixture ledger, kept for the station.", "checked_on": "2026-12-08",
+            "claims": [good], "refused": []}
+    over = ledger("overclaimed", dict(base, claims=[dict(good, level="E3")]))
+    drift = ledger("drifted_count", dict(base, note="Two such receipts exist since December."))
+    agent = ledger("agent_receipt", base, [dict(row, who="agents/run_all",
+                                               unused_reason="filed by the run")])
+    orphan = ledger("orphan_receipt", base, [row])
+
+    refused_over = over["rc"] != 0 and "names no outside receipt" in (over["out"] + over["err"])
+    refused_drift = drift["rc"] != 0 and "holds 0 line(s)" in (drift["out"] + drift["err"])
+    refused_agent = agent["rc"] != 0 and "not a person" in (agent["out"] + agent["err"])
+    refused_orphan = orphan["rc"] != 0 and "supports no claim" in (orphan["out"] + orphan["err"])
+    cases = 0
+    try:
+        txt = a["out"]
+        cases = len(json.loads(txt[txt.index("{"):txt.rindex("}") + 1])["checks"])
+    except Exception:
+        cases = 0
+          and refused_agent and refused_orphan)
+    note = ("%s; a claim above E2 with no receipt, a hand-written count that disagrees with the "
+            "file, a receipt signed by an agent and a receipt no claim points at all refused on "
+            "disk; %d cases in the selftest"
+            % ((b["out"] + b["err"]).strip().splitlines()[0] if (b["out"] + b["err"]).strip()
+               else "no output", cases)
+            if ok else "; ".join(x for x in [(a["out"] + a["err"]).strip()[-100:],
+                                             (b["out"] + b["err"]).strip()[-160:],
+                                             "over=%s" % refused_over, "drift=%s" % refused_drift,
+                                             "agent=%s" % refused_agent,
+                                             "orphan=%s" % refused_orphan] if x))
+    return ok, note, {"selftest": a["rc"], "check": b["rc"], "cases": cases,
+                      "refused_overclaim": refused_over, "refused_count": refused_drift,
+                      "refused_agent": refused_agent, "refused_orphan": refused_orphan}
+
+
 def summary_of(out):
     s = "%d of %d stations passed" % (out["passed"], len(out["stations"]))
     if out.get("skipped"):
@@ -2567,6 +2641,7 @@ def main(argv=None):
     station("a report must name the commit it ran on", s_report_binding)
     station("the evidence a run stands on is one hashable list", s_evidence_manifest)
     station("a report does not become reviewed by being written", s_report_stages)
+    station("a claim is only as strong as the receipt it names", s_claim_ledger)
     if not a.ci:
         station("pinned theory texts", s_pins)
 

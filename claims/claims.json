@@ -1,6 +1,6 @@
 {
-  "note": "Every positive claim this repository makes about itself, with the weakest honest level and the artefact that decides it. A level above E2 needs an independent receipt in claims/outside_receipts.jsonl. Two such receipts exist since 2026-12-04 (#24 and #25, both unsigned run reports on single artefacts), and neither covers this repository as a whole, so no claim here is written above E2. The ladder is defined in docs/evidence-levels.md. The `refused` block holds claims we are not making: the checker refuses to let one be asserted while it is unsupported, and complains if it ever becomes supportable.",
-  "checked_on": "2026-12-02",
+  "note": "Every positive claim this repository makes about itself, with the weakest honest level and the artefact that decides it. A level above E2 needs an independent receipt in claims/outside_receipts.jsonl, and `python claims/claims.py --check` reads both files: it refuses a claim above E2 with no receipt named, a receipt no claim points at, a receipt signed by something that is not a person, and any count of receipts written by hand into this prose that disagrees with the file. How many receipts are on file is not stated here; claims/CLAIMS.md is rendered from the data and says it. Two earlier notes in this file claimed receipts that were not there -- #24 and #25 came in as issues and were never runs of this bench -- and the file was right while the prose was wrong, which is the failure this checker exists to catch. The ladder is defined in docs/evidence-levels.md.",
+  "checked_on": "2026-12-08",
   "claims": [
     {
       "id": "c1",
@@ -59,7 +59,7 @@
       "evidence": {
         "path": "interop/filed.jsonl",
         "command": "python interop/filed.py --selftest",
-        "note": "the channel exists and its format is tested; interop/filed.jsonl is still 0 bytes, which is the honest count of filings through the pull-request door. The two outside run reports (#24, #25) came in as issues and are recorded in claims/outside_receipts.jsonl, not here"
+        "note": "the channel exists and its format is tested; interop/filed.jsonl is still 0 bytes, which is the honest count of filings through the pull-request door. The two issue threads (#24, #25) are not recorded there: #24 asked this bench to judge the requester's own standard and #25 was a run report about a different repository of ours, so neither is a filing through this door nor a receipt for it"
       }
     }
   ],

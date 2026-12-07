@@ -1076,6 +1076,10 @@
         {
           "on": "2026-12-08",
           "why": "the battery grew the three-marks station, so the file that lists stations is signed again"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "acceptance.py gained station 55, so R21 is re-bound to the bytes that carry it"
         }
       ]
     },
@@ -1905,6 +1909,29 @@
           "why": "the ladder gained the re-verification case and the lenient mode, so the row is signed against the bytes that carry them"
         }
       ]
+    },
+    {
+      "id": "R55",
+      "outcome": "O3",
+      "task": "The repository has kept a list of the claims it makes about itself since the first round, and nothing read it. It drifted in the one way an unread ledger drifts: the opening note said two outside receipts existed while claims/outside_receipts.jsonl was an empty file, and one claim's own note pointed at receipts that were not in it. The file was right and the prose was wrong, which no reader caught for two days",
+      "requirement": "claims/claims.py reads claims/claims.json and claims/outside_receipts.jsonl together and refuses a claim above E2 with no receipt named, a claim that cites a receipt not on file, a receipt no claim points at and that does not say why it is unused, a receipt with no name, place, date, artefact or hash, a receipt filed by an agent, a claim whose artefact or script is not in the tree, an id filed twice or filed both as claimed and as refused, and any count of receipts written by hand into the prose that disagrees with the file; --render writes claims/CLAIMS.md from the data so that no count on the page is typed",
+      "deliverable": "claims/claims.py",
+      "command": "python claims/claims.py --check",
+      "review_scope": "16 cases in --selftest, one accepting a ledger whose prose count agrees with the file and fifteen refusing an over-claim, an uncited receipt, an agent-signed receipt, a receipt with no hash, a drifted count in English and in Chinese, an artefact that is not in the tree, a duplicate id and an id that is both claimed and refused; station 55 hands the checker four broken ledgers on disk; the ledger in this tree holds zero outside receipts, which is what one operator with two instruments can honestly reach",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator",
+      "reviewed_on": "2026-12-08",
+      "history": [
+        {
+          "on": "2026-12-08",
+          "why": "the ledger was read for the first time and two of its sentences were false; a checker that reads it is the only thing that would have caught them, so the checker is the requirement"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "a new requirement for the claim ledger, so the bytes are taken after the row exists"
+        }
+      ],
+      "sha256": "bcf89052c98d418225c4f430e5d5461e00ffe8db49dc6e3edf7e6bbc0c02ecd0"
     }
   ]
 }
