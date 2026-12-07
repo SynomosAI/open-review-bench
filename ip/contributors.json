@@ -3,19 +3,37 @@
  "contributors": [
   {
    "name": "Steven Zhao",
-   "emails": ["stevenzhao07@users.noreply.github.com", "zhaoxinghua09@gmail.com"],
+   "emails": [
+    "stevenzhao07@users.noreply.github.com",
+    "zhaoxinghua09@gmail.com"
+   ],
    "role": "author and maintainer",
    "assignment": "signed-off-by on every commit; the licence grants the project MIT terms and the author keeps copyright",
    "terms": "DCO 1.1 style sign-off",
-   "since": "2026-11-22"
+   "since": "2026-11-22",
+   "holder": "steven-zhao"
   },
   {
    "name": "SynomosAI",
-   "emails": ["bench@synomos.ai"],
+   "emails": [
+    "bench@synomos.ai"
+   ],
    "role": "commit identity used by automation under the same holder",
    "assignment": "no separate authorship; recorded so that an identity in git history is never unexplained",
    "terms": "same holder as Steven Zhao",
-   "since": "2026-11-27"
+   "since": "2026-11-27",
+   "holder": "steven-zhao"
+  },
+  {
+   "name": "bench-record",
+   "emails": [
+    "bench-record@users.noreply.github.com"
+   ],
+   "role": "commit identity used for records written by the bench itself",
+   "assignment": "no separate authorship; its only commit is a record entry (issue #29) written by the same holder",
+   "terms": "same holder as Steven Zhao",
+   "since": "2026-12-06",
+   "holder": "steven-zhao"
   }
  ]
 }

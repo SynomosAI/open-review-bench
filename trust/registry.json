@@ -31,7 +31,7 @@
    "artifact": "acceptance.py",
    "command": "python acceptance.py",
    "numbers": {
-    "stations": 48
+    "stations": 49
    }
   },
   {
@@ -209,6 +209,26 @@
     "distinct_holders": 1,
     "outside_receipts": 0
    }
+  },
+  {
+   "id": "CAP-19",
+   "statement": "A record of use is refused when it is attention rather than a completed task, when the permission has no date, when a benefit percentage names no case, or when a maintainer writes themselves down as an outsider; and the yearly survival verdict cannot be raised by editing the file",
+   "level": "E2",
+   "station": "attention is not adoption",
+   "artifact": "adoption/adoption.py",
+   "command": "python adoption/adoption.py --check",
+   "numbers": {
+    "records": 0,
+    "accepted": 0,
+    "external": 0,
+    "reused": 0,
+    "ledger_rules": 12,
+    "survival_rules": 6,
+    "fake_users_refused": 4,
+    "survival_yes": 1,
+    "survival_questions": 8,
+    "third_party_implementations": 0
+   }
   }
  ],
  "limits": [
@@ -306,6 +326,12 @@
    "id": "LIM-16",
    "owner": "self",
    "statement": "All ten v2.4 scenarios were walked by the operator who wrote the machine. The five powers have one holder, no authorisation service exists, L4 is declared but never exercised, and separation.separated is false in the declaration itself.",
+   "closes_gap": "GAP-8E750B"
+  },
+  {
+   "id": "LIM-17",
+   "owner": "self",
+   "statement": "There are no external users, no independent contributors, no third-party implementations, no repeated use and no research output with a doi or an external anchor. The survival assessment therefore prints one yes of eight and the verdict 'partly demonstrated, not sustainable'. This module makes the zero visible and refuses fakes; it does not produce a user.",
    "closes_gap": "GAP-8E750B"
   }
  ],

@@ -21,6 +21,25 @@
    "covered": true
   },
   {
+   "id": "adoption",
+   "path": "adoption",
+   "kind": "package",
+   "requirements": [
+    "R49",
+    "R50"
+   ],
+   "outcomes": [
+    "O3"
+   ],
+   "purpose": "the record of who actually used this bench, which refuses attention counted as a user and refuses a survival verdict raised by one word",
+   "why_here": "the closing strategy asks for real users and a yearly survival test; the honest answer today is zero, and it is checked",
+   "contracts": [
+    "python adoption/adoption.py --check",
+    "python adoption/survival.py --check"
+   ],
+   "covered": true
+  },
+  {
    "id": "ambassador_review.py",
    "path": "ambassador_review.py",
    "kind": "script",
@@ -98,6 +117,23 @@
    "why_here": "the audit describes the run instead of sitting beside it",
    "contracts": [
     "python audit.py --check"
+   ],
+   "covered": true
+  },
+  {
+   "id": "autonomy",
+   "path": "autonomy",
+   "kind": "package",
+   "requirements": [
+    "R48"
+   ],
+   "outcomes": [
+    "O3"
+   ],
+   "purpose": "an agent may run tests by itself, but the machine it runs them through refuses the ten ways an agent grants itself permission, and says in the same file that the five powers are not actually separated",
+   "why_here": "the v2.4 boundary between autonomy and self-authorisation",
+   "contracts": [
+    "python autonomy/scenarios.py --check"
    ],
    "covered": true
   },
@@ -949,6 +985,23 @@
    "covered": true
   },
   {
+   "id": "validity",
+   "path": "validity",
+   "kind": "package",
+   "requirements": [
+    "R47"
+   ],
+   "outcomes": [
+    "O3"
+   ],
+   "purpose": "a green run says the program ran and the steps completed; this package states what the test is worth, and refuses a number where the denominator does not exist",
+   "why_here": "the v2.3 second half of the report: test quality, not target behaviour",
+   "contracts": [
+    "python validity/quality.py --check"
+   ],
+   "covered": true
+  },
+  {
    "id": "voice.py",
    "path": "voice.py",
    "kind": "script",
@@ -984,40 +1037,6 @@
    "why_here": "bilingual drift check",
    "contracts": [
     "python zh_drift.py"
-   ],
-   "covered": true
-  },
-  {
-   "id": "validity",
-   "path": "validity",
-   "kind": "package",
-   "requirements": [
-    "R47"
-   ],
-   "outcomes": [
-    "O3"
-   ],
-   "purpose": "a green run says the program ran and the steps completed; this package states what the test is worth, and refuses a number where the denominator does not exist",
-   "why_here": "the v2.3 second half of the report: test quality, not target behaviour",
-   "contracts": [
-    "python validity/quality.py --check"
-   ],
-   "covered": true
-  },
-  {
-   "id": "autonomy",
-   "path": "autonomy",
-   "kind": "package",
-   "requirements": [
-    "R48"
-   ],
-   "outcomes": [
-    "O3"
-   ],
-   "purpose": "an agent may run tests by itself, but the machine it runs them through refuses the ten ways an agent grants itself permission, and says in the same file that the five powers are not actually separated",
-   "why_here": "the v2.4 boundary between autonomy and self-authorisation",
-   "contracts": [
-    "python autonomy/scenarios.py --check"
    ],
    "covered": true
   }

@@ -1,0 +1,23 @@
+{
+ "note": "Where the money comes from, if any, and what the money is allowed to buy. The strategy says the protocol stays open, that advanced services may be sold, and that revenue may not purchase a verdict. This file is the record that the last clause is checked rather than promised. Today there is no funding and no stated annual cost, which is why survival question Q7 answers NO rather than UNKNOWN.",
+ "sources": [],
+ "revenue": {
+  "total": 0,
+  "currency": "CNY",
+  "from_services": 0,
+  "from_grants": 0
+ },
+ "cost_per_year": null,
+ "cost_note": "No annual maintenance cost has been estimated. Until it is, question Q7 cannot become YES even if money appears.",
+ "protocol_open": {
+  "licence": "MIT",
+  "core_reading": "anyone may read, run and re-implement the acceptance chain without asking",
+  "what_may_be_sold": "hosted runs, integration work, and support around the protocol",
+  "what_may_not_be_sold": "a pass, a station verdict, or the removal of a station"
+ },
+ "rules": {
+  "paid_verdicts": false,
+  "single_source_limit": 0.6,
+  "strings_attached": []
+ }
+}

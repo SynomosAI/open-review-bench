@@ -1843,6 +1843,99 @@ def s_autonomy():
                       "refused_l4": refused_l4}
 
 
+def s_adoption():
+    """An audience is not an ecosystem.
+
+    The strategy's last section asks a project to prove real users, real benefit and a way to
+    pay for next year. The only honest answer this repository can give today is that there are
+    none, and the thing worth building is the machinery that refuses to turn attention into a
+    user. So the station does not count users: it checks that four ways of faking one are
+    refused on disk, and that a survival verdict cannot be raised by editing the file.
+    """
+    a = run([PY, os.path.join("adoption", "adoption.py"), "--check"])
+    b = run([PY, os.path.join("adoption", "adoption.py"), "--selftest"])
+    c = run([PY, os.path.join("adoption", "survival.py"), "--selftest"])
+    d = run([PY, os.path.join("adoption", "survival.py"), "--check"])
+    tmp = os.path.join(HERE, "_acc", "adoption")
+    if os.path.isdir(tmp):
+        shutil.rmtree(tmp)
+    os.makedirs(tmp)
+    readme = os.path.join(HERE, "README.md")
+    digest = hashlib.sha256(open(readme, "rb").read()).hexdigest()
+    base = {
+        "id": "AD-STATION",
+        "kind": "oss_project",
+        "who": "someone else",
+        "operator": "someone else",
+        "external": True,
+        "authorisation": {"by": "someone else", "dated": "2026-11-01",
+                          "scope": "run the bench on their own repository"},
+        "task_completed": "ran the acceptance chain against their own project and sent the report",
+        "evidence": [{"path": "README.md", "sha256": digest}],
+    }
+
+    def bad_ledger(name, mutate):
+        rec = json.loads(json.dumps(base))
+        mutate(rec)
+        p = os.path.join(tmp, name + ".jsonl")
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        return run([PY, os.path.join("adoption", "adoption.py"), "--check", "--ledger", p])
+
+    r1 = bad_ledger("attention", lambda r: r.update(
+        {"task_completed": "got 42 stars and 3000 views on the announcement post"}))
+    refused_attention = r1["rc"] != 0 and "ATTENTION_IS_NOT_ADOPTION" in (r1["out"] + r1["err"])
+    r2 = bad_ledger("undated", lambda r: r.update(
+        {"authorisation": {"by": "someone", "scope": "try it"}}))
+    refused_undated = r2["rc"] != 0 and "UNDATED_AUTHORISATION" in (r2["out"] + r2["err"])
+    r3 = bad_ledger("benefit", lambda r: r.update(
+        {"benefit": [{"metric": "hours_saved", "value": 4}]}))
+    refused_benefit = r3["rc"] != 0 and "BENEFIT_WITHOUT_CASE" in (r3["out"] + r3["err"])
+    r4 = bad_ledger("insider", lambda r: r.update({"operator": "Xinghua Zhao"}))
+    refused_insider = r4["rc"] != 0 and "SELF_REPORTED_AS_EXTERNAL" in (r4["out"] + r4["err"])
+
+    surv = os.path.join(HERE, "adoption", "survival.json")
+    raised = False
+    if os.path.exists(surv):
+        d2 = json.load(open(surv, encoding="utf-8"))
+        for item in d2.get("questions", []):
+            if item.get("answer") == "NO":
+                item["answer"] = "YES"
+                break
+        d2["verdict"] = "sustainable"
+        d2["yes"] = d2.get("yes", 0) + 1
+        sp = os.path.join(tmp, "raised.json")
+        json.dump(d2, open(sp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        r5 = run([PY, os.path.join("adoption", "survival.py"), "--check", "--input", sp])
+        raised = r5["rc"] != 0
+
+    ok = (a["rc"] == 0 and b["rc"] == 0 and c["rc"] == 0 and d["rc"] == 0
+          and refused_attention and refused_undated and refused_benefit
+          and refused_insider and raised)
+    facts = ""
+    try:
+        spec = json.load(open(os.path.join(HERE, "adoption", "survival.json"), encoding="utf-8"))
+        facts = ("verdict %s, %d yes of 8; external users 0, third-party implementations 0, "
+                 "reuse 0" % (spec.get("verdict"), spec.get("yes", 0)))
+    except Exception:
+        facts = "survival/survival.json unreadable"
+    note = ("four fake users refused on disk, a raised verdict refused, twelve ledger rules and six "
+            "survival rules self-tested; " + facts
+            if ok else "; ".join(x for x in [(a["out"] + a["err"]).strip()[-90:],
+                                             (b["out"] + b["err"]).strip()[-90:],
+                                             (c["out"] + c["err"]).strip()[-90:],
+                                             (d["out"] + d["err"]).strip()[-90:],
+                                             "attention=%s" % refused_attention,
+                                             "undated=%s" % refused_undated,
+                                             "benefit=%s" % refused_benefit,
+                                             "insider=%s" % refused_insider,
+                                             "raised=%s" % raised] if x))
+    return ok, note, {"check": a["rc"], "ledger_selftest": b["rc"], "survival_selftest": c["rc"],
+                      "survival_check": d["rc"], "refused_attention": refused_attention,
+                      "refused_undated": refused_undated, "refused_benefit": refused_benefit,
+                      "refused_insider": refused_insider, "raised_verdict": raised}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true")
@@ -1900,6 +1993,7 @@ def main(argv=None):
     station("a shared format is not a shared verdict", s_engines)
     station("a green run is not a valid test", s_validity)
     station("an agent may not author its own legality", s_autonomy)
+    station("attention is not adoption", s_adoption)
     if not a.ci:
         station("pinned theory texts", s_pins)
 

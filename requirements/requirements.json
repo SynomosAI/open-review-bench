@@ -742,7 +742,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "1d2c993f1677073888e7c3b2eddaea0bc56559da968bc050f486983bf5c19c58",
+      "sha256": "717305d4c93eee811493909fbd3ba14375d2ca77c522dd8bba93e8e6915ba33e",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-07",
@@ -896,6 +896,14 @@
         {
           "on": "2026-12-07",
           "why": "station 48 was added, so the runner that hosts every station changed with it"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "a new station was added to acceptance.py; the requirement it satisfies is unchanged and the station is counted on the page"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "the new station reads the survival verdict from its new home under adoption/"
         }
       ]
     },
@@ -1517,6 +1525,56 @@
         {
           "on": "2026-12-07",
           "why": "L4 is never in the default grant, and the check refuses a table where it is"
+        }
+      ]
+    },
+    {
+      "id": "R49",
+      "outcome": "O3",
+      "task": "The closing strategy asks the project to prove real users rather than attention, verified benefit rather than claimed percentages, five kinds of adoption case with authorisation and evidence, a funding model that cannot buy a verdict, and an annual eight-question survival test; the repository had no place to record a user and no way to tell a reader from a user",
+      "requirement": "adoption/adoption.py refuses a record with an unknown kind, no named authoriser, an undated or future-dated authorisation, no scope, no completed task, interest recorded as a task, no evidence, evidence that is missing or has changed, evidence without a digest, attention offered as a use, a benefit with no case behind it, a maintainer recording themselves as external, reuse counts that disagree with reuse dates, one use called retention, and retention with no reuse at all; adoption/survival.py answers the eight survival questions from named files in three values only, refuses to count UNKNOWN as YES, and refuses funding that attaches strings to a verdict, closes the protocol, or puts one source above sixty percent",
+      "deliverable": "adoption/adoption.py",
+      "command": "python adoption/adoption.py --check",
+      "review_scope": "0 records on file (the true count of external users); 12 ledger rules self-tested against 12 fixtures; 6 survival rules; station 49 writes four fake users to disk and requires each to be refused, and raises a survival verdict by one word and requires the check to catch it",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator",
+      "reviewed_on": "2026-12-07",
+      "sha256": "d5dff4e84981d7a92196ee2d632ddced10115d54b07ef963274ea376250173aa",
+      "history": [
+        {
+          "on": "2026-12-07",
+          "why": "zero external users is the answer, and it is checked rather than omitted; a page that counts stars would be a different page"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "survival Q4 counts holders, not names: four commit identities behind one person is one maintainer, and the register now says which identity belongs to which holder"
+        }
+      ]
+    },
+    {
+      "id": "R50",
+      "outcome": "O3",
+      "task": "The closing strategy asks for an annual survival test with eight named questions and forbids a project to answer them in prose; the repository had no yearly assessment and no rule against counting UNKNOWN as YES",
+      "requirement": "adoption/survival.py answers eight questions from named files -- external users from adoption/ledger.jsonl, independent contributors and continuing maintainers from ip/contributors.json and git log collapsed to holders, third-party implementations from the operator field of interop/engines, research output from claims carrying a doi or an external anchor, repeated use from reuse counts, next year's cost from adoption/funding.json, and whether it still solves a real problem from the conjunction of a user and a second use; every answer is YES, NO or UNKNOWN, UNKNOWN is never counted as YES, sustainable requires all eight, and the saved file may not disagree with a fresh run",
+      "deliverable": "adoption/survival.py",
+      "command": "python adoption/survival.py --check",
+      "review_scope": "8 questions, 1 yes and 7 no on this tree; 6 fixtures including a raised verdict and a donor that writes the result; station 49 edits one NO to YES and requires the check to catch it",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator",
+      "reviewed_on": "2026-12-07",
+      "sha256": "60b0ac0446cf576d52a35cdd5da2fb13b905e140a73ecbdd968439cac2528c64",
+      "history": [
+        {
+          "on": "2026-12-07",
+          "why": "the answer is 'partly demonstrated, not sustainable', and the page prints it"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "the verdict file moved under adoption/ so one module owns one contract"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "the printed path was corrected to point at the file the script actually writes"
         }
       ]
     }

@@ -1,0 +1,80 @@
+{
+ "generated": "2026-12-07T09:00:54+08:00",
+ "verdict": "partly demonstrated, not sustainable",
+ "yes": 1,
+ "no": 7,
+ "unknown": 0,
+ "questions": [
+  {
+   "id": "Q1",
+   "question": "Are there real external users?",
+   "source": "adoption/ledger.jsonl, records that passed every rule",
+   "answer": "NO",
+   "detail": "0 accepted record(s), 0 of them external"
+  },
+  {
+   "id": "Q2",
+   "question": "Are there independent contributors?",
+   "source": "ip/contributors.json, roles that are not the maintainer",
+   "answer": "NO",
+   "detail": "3 contributor(s) recorded; 0 outside the maintainer role: none"
+  },
+  {
+   "id": "Q3",
+   "question": "Is there a third-party implementation?",
+   "source": "interop/engines/*.json, the operator field",
+   "answer": "NO",
+   "detail": "2 engine(s) on file, 0 written by someone other than the maintainer"
+  },
+  {
+   "id": "Q4",
+   "question": "Is there a continuing maintainer?",
+   "source": "git log, authors with a commit in the last 90 days (2026-09-08..), collapsed to the holders in ip/contributors.json",
+   "answer": "YES",
+   "detail": "1 holder(s) behind 4 commit email(s) in the window; unregistered: none"
+  },
+  {
+   "id": "Q5",
+   "question": "Is there actual research output?",
+   "source": "claims/claims.json, entries carrying a doi or an external anchor",
+   "answer": "NO",
+   "detail": "0 claim(s) with a doi or an external anchor"
+  },
+  {
+   "id": "Q6",
+   "question": "Is there a case of repeated use?",
+   "source": "adoption/ledger.jsonl, records with reuse.count > 1",
+   "answer": "NO",
+   "detail": "0 accepted record(s) show more than one use"
+  },
+  {
+   "id": "Q7",
+   "question": "Can next year's maintenance cost be carried?",
+   "source": "adoption/funding.json plus the stated annual cost",
+   "answer": "NO",
+   "detail": "no funding is recorded at all, and the annual cost is not stated; an unfunded project does not carry next year's cost"
+  },
+  {
+   "id": "Q8",
+   "question": "Does it still solve a real problem?",
+   "source": "the conjunction of Q1 and Q6 -- a user and a second use",
+   "answer": "NO",
+   "detail": "a real problem is proven by someone coming back, not by a document saying so"
+  }
+ ],
+ "adoption": {
+  "records": 0,
+  "accepted": 0,
+  "refused": 0,
+  "external": 0,
+  "reused": 0,
+  "kinds": {},
+  "tasks": 0,
+  "benefits": 0
+ },
+ "funding": {
+  "sources": 0,
+  "annual_cost": null
+ },
+ "note": "UNKNOWN is not counted as YES. A verdict of sustainable needs eight yes."
+}
