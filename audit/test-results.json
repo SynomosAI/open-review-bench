@@ -1,9 +1,9 @@
 {
- "commit": "4dde22ca530c9f6670de682d52608b9e0ed58a47",
+ "commit": "00449cb754171e94d031e60ed139806df3e9c863",
  "commit_source": "publish/inventory.json",
- "total": 49,
+ "total": 50,
  "passed": 48,
- "failed": 1,
+ "failed": 2,
  "skipped": 0,
  "generated_by": "audit.py --write",
  "note": "read from acceptance_report.json as written; this file does not re-run the battery",
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "155 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "159 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -204,13 +204,13 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "155 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "159 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit 4dde22c, 49 stations; 0 problems, 32/48 stations agree"
+   "detail": "6 audit files, commit 00449cb, 50 stations; 0 problems, 32/49 stations agree"
   },
   {
    "n": 35,
@@ -228,19 +228,19 @@
    "n": 37,
    "station": "the capability list is not larger than the evidence",
    "ok": true,
-   "detail": "20 capabilities, 18 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s)"
+   "detail": "21 capabilities, 19 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s)"
   },
   {
    "n": 38,
    "station": "a part may not grow without saying what it costs",
    "ok": true,
-   "detail": "70 modules, 2 core, 37 uncovered, 41 debt; 0 problem; self-test 9/9"
+   "detail": "71 modules, 2 core, 37 uncovered, 41 debt; 0 problem; self-test 9/9"
   },
   {
    "n": 39,
    "station": "an asset may not move without a signature",
-   "ok": true,
-   "detail": "544 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11"
+   "ok": false,
+   "detail": "548 files, 4 class(es), 8 core asset(s); 1 problem; self-test 10/11; BROKEN core asset requirements/requirements.json changed since it was frozen; re-sign or restore it"
   },
   {
    "n": 40,
@@ -301,6 +301,12 @@
    "station": "a claim of being better must run",
    "ok": false,
    "detail": "on 'two machines agree, or someone says why', which is not passing in the last run (False); sing_its_verdict_row_is_caught\": true,\n    \"findings_are_read_from_the_module\": true\n  }\n}; dropped=True; invented=True; notpassing=True"
+  },
+  {
+   "n": 50,
+   "station": "a module is where its record says",
+   "ok": true,
+   "detail": "71 entries, 34 STABLE and 37 EXPERIMENTAL, and three broken records were refused on disk; 6 of 6 fixtures refused"
   }
  ]
 }

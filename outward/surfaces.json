@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 178,
+  "count": 180,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -93,6 +93,8 @@
    "docs/lifecycle.zh-CN.md",
    "docs/master-specification.md",
    "docs/master-specification.zh-CN.md",
+   "docs/module-lifecycle.md",
+   "docs/module-lifecycle.zh-CN.md",
    "docs/neighbour-verifier-run.md",
    "docs/neighbour-verifier-run.zh-CN.md",
    "docs/no-benchmark-scores.md",
@@ -547,7 +549,7 @@
   }
  },
  "commands": {
-  "count": 129,
+  "count": 130,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -876,6 +878,9 @@
    ],
    "locks.py --write": [
     "docs/formats-standard.md"
+   ],
+   "modulelife/modulelife.py --check": [
+    "trust_transparency_report.md"
    ],
    "offline_verifier/verify.py": [
     "trust_root_spec.md"
