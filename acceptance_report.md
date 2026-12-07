@@ -1,12 +1,12 @@
-# Acceptance run 2026-12-08T04:25:13+0800
+# Acceptance run 2026-12-07T20:26:41+0000
 
-tested commit `044e6d86f1458ff8ee64e46f693badc6d01b8b3f`, tree dirty, run `local-2026-12-08T04:23:09+0800`, python 3.12.10 on win32.
+tested commit `22cc133768cd1ba299c52b4e809ece4bd028ad47`, tree clean, run `47911375583`, python 3.14.4 on linux.
 
-plan `sha256:8c30604ab03cfd21`, rules `rules-b27709a7`, environment `env-2f033377`.
+plan `sha256:8c30604ab03cfd21`, rules `rules-b27709a7`, environment `env-d4de7712`.
 
 | # | id | station | status | detail |
 |---|---|---|---|---|
-| 1 | `st-c6e454` | environment | PASS | python 3.12.10, cryptography 49.0.0 |
+| 1 | `st-c6e454` | environment | PASS | python 3.14.4, cryptography 51.0.1 |
 | 2 | `st-990201` | probe self-test | PASS | 28 checks |
 | 3 | `st-a79c73` | probe four shapes | PASS | 4/4 shapes render with their own header |
 | 4 | `st-8bbb62` | seats self-test | PASS | 7 checks, 7 items |
@@ -56,7 +56,7 @@ plan `sha256:8c30604ab03cfd21`, rules `rules-b27709a7`, environment `env-2f03337
 | 48 | `st-95281d` | attention is not adoption | PASS | four fake users refused on disk, a raised verdict refused, twelve ledger rules and six survival rules self-tested; verdict partly demonstrated, not sustainable, 1 yes of 8; external users 0, third-party implementations 0, reuse 0 |
 | 49 | `st-b8b786` | a claim of being better must run | PASS | every one of the 11 peer rows names a check this bench runs, and three broken tables were refused on disk; 29 rows, 11 peer, 0 rows claiming to lack nothing |
 | 50 | `st-ea8b87` | a module is where its record says | PASS | 72 entries, 35 STABLE and 37 EXPERIMENTAL, and three broken records were refused on disk; 6 of 6 fixtures refused |
-| 51 | `st-512acf` | a report must name the commit it ran on | PASS | the report names 044e6d86f145, tree dirty, run local-2026-12-08T04:21:13+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused |
+| 51 | `st-512acf` | a report must name the commit it ran on | PASS | the report names 044e6d86f145, tree dirty, run local-2026-12-08T04:23:09+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused |
 
 51 of 51 stations passed.
 

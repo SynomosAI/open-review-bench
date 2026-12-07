@@ -1,6 +1,6 @@
 {
  "schema": "orb.acceptance/2",
- "at": "2026-12-08T04:25:13+0800",
+ "at": "2026-12-07T20:26:41+0000",
  "binding": {
   "rule_version": "rules-b27709a7",
   "rules": [
@@ -19,22 +19,22 @@
   ],
   "environment": {
    "implementation": "CPython",
-   "version": "3.12.10",
-   "platform": "win32",
-   "machine": "AMD64",
+   "version": "3.14.4",
+   "platform": "linux",
+   "machine": "x86_64",
    "encoding": "utf-8"
   },
-  "environment_fingerprint": "env-2f033377",
+  "environment_fingerprint": "env-d4de7712",
   "plan_hash": "sha256:8c30604ab03cfd21",
-  "tested_commit_sha": "044e6d86f1458ff8ee64e46f693badc6d01b8b3f",
-  "tree_dirty": true,
-  "run_id": "local-2026-12-08T04:23:09+0800",
-  "workflow": null,
-  "ref": null,
-  "python": "3.12.10",
-  "platform": "win32",
-  "started_at": "2026-12-08T04:23:09+0800",
-  "finished_at": "2026-12-08T04:25:13+0800"
+  "tested_commit_sha": "22cc133768cd1ba299c52b4e809ece4bd028ad47",
+  "tree_dirty": false,
+  "run_id": "47911375583",
+  "workflow": "selftest",
+  "ref": "refs/heads/main",
+  "python": "3.14.4",
+  "platform": "linux",
+  "started_at": "2026-12-07T20:26:22+0000",
+  "finished_at": "2026-12-07T20:26:41+0000"
  },
  "status_counts": {
   "PASS": 51,
@@ -49,7 +49,7 @@
    "station": "environment",
    "status": "PASS",
    "ok": true,
-   "detail": "python 3.12.10, cryptography 49.0.0",
+   "detail": "python 3.14.4, cryptography 51.0.1",
    "extra": {}
   },
   {
@@ -644,7 +644,7 @@
    "station": "a report must name the commit it ran on",
    "status": "PASS",
    "ok": true,
-   "detail": "the report names 044e6d86f145, tree dirty, run local-2026-12-08T04:21:13+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
+   "detail": "the report names 044e6d86f145, tree dirty, run local-2026-12-08T04:23:09+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
    "extra": {
     "selftest": 0,
     "structure": 0,
