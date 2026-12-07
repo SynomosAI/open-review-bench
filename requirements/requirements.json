@@ -834,7 +834,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "3abab13bb8c8c8eeea55225aa2394c69de5a64916d00a11b65595547026d15e2",
+      "sha256": "cea71fadcbb37da43569d647c3b970dabd70dab54b3b21858e68ecccf390c3c5",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-08",
@@ -1028,6 +1028,10 @@
         {
           "on": "2026-12-08",
           "why": "acceptance.py now funnels every station's answer through answer(): a value that is not True, False or None is coerced to bool, recorded in answered_not_a_boolean, printed, and listed in the report, because passed counted only is True while the table counted truthiness"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "acceptance.py now re-reads its own output: verify_report() puts the JSON back through binding --structure-only and checks every markdown row and the N of M summary against it, with four fixtures under --verifier-selftest, so a writer and a reader that disagree fail the run"
         }
       ]
     },

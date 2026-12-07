@@ -76,6 +76,7 @@ jobs:
       - name: whole-bench acceptance
         run: |
           mkdir -p "$RUNNER_TEMP/acc"
+          python3 acceptance.py --verifier-selftest
           python3 acceptance.py --ci --out-dir "$RUNNER_TEMP/acc"
           cat "$RUNNER_TEMP/acc/acceptance_report.md"
 

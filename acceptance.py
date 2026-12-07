@@ -2347,9 +2347,132 @@ def main(argv=None):
                    " something else; the run said so rather than letting one count disagree with its"
                    " own table."]
     open(os.path.join(a.out_dir, "acceptance_report.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    bad = verify_report(out, "\n".join(lines) + "\n", a.out_dir)
     print("\n" + summary + " -> " + os.path.join(a.out_dir, "acceptance_report.md"))
+    if bad:
+        print("the report this run just wrote does not survive its own reader:")
+        for b in bad:
+            print("  - " + b)
+        print("  51 of 51 is a sentence; the file has to agree with it. Nothing above is withdrawn,"
+              " but this run is red until the writer and the reader say the same thing.")
+        return 1
     return 0 if failed == 0 else 1
 
 
+def verify_report(out, md_text, out_dir):
+    """The run's own output, read back the way a stranger reads it.
+
+    Last round's disagreement was one field asked two questions: the table read a station's answer
+    as truthiness, the count read it as `is True`, and a report appeared with a table of 51 PASS
+    rows over the words "1 of 51 stations passed". The writer was right in each line and wrong as a
+    whole, and nothing in the run noticed, because the run never read what it wrote.
+
+    So it reads it now, twice, from disk: the JSON through `binding/binding.py --structure-only`
+    (an independent reader with its own fixtures), and the markdown against the JSON cell by cell.
+    The kinds of edit this catches are the ones a person would make by hand at the end of a long
+    day: a flipped mark, a summary number left behind after a station was added, a row for a
+    station that is not in the report. It costs one subprocess and it makes the printed sentence
+    and the file it points at the same claim.
+    """
+    bad = []
+    p = os.path.join(out_dir, "acceptance_report.json")
+    try:
+        on_disk = json.load(open(p, encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        return ["the report cannot be read back from %s: %s" % (p, e)]
+    r = run([PY, os.path.join("binding", "binding.py"), "--check", "--structure-only", "--report", p])
+    if r["rc"] != 0:
+        for line in (r["out"] or "").splitlines():
+            t = line.strip()
+            if not t or re.match(r"^\d+ station\(s\) on ", t):
+                continue
+            bad.append("binding refuses the file this run wrote: " + t)
+    rows, summary = [], None
+    for line in md_text.splitlines():
+        if line.startswith("| ") and not line.startswith("| #"):
+            parts = [x.strip() for x in line.strip("|").split("|")]
+            if len(parts) >= 4 and parts[0].isdigit():
+                rows.append((int(parts[0]), parts[1].strip("`"), parts[3]))
+        m = re.match(r"^(\d+) of (\d+) stations passed", line)
+        if m:
+            summary = (int(m.group(1)), int(m.group(2)))
+    if not rows:
+        bad.append("the markdown has no station rows, so a reader cannot check any verdict in it")
+    by_id = {s.get("id"): s for s in on_disk.get("stations") or []}
+    if len(rows) != len(by_id):
+        bad.append("the table has %d rows and the report has %d stations" % (len(rows), len(by_id)))
+    for n, sid, mark in rows:
+        s = by_id.get(sid)
+        if not s:
+            bad.append("row %d names %s, which is not a station in the report" % (n, sid))
+            continue
+        want = {"PASS": "PASS", "FAIL": "**FAIL**", "NOT_APPLICABLE": "**SKIP**"}.get(s.get("status"))
+        if mark != want:
+            bad.append("row %d (%s) is written %r and the report says %r"
+                       % (n, sid, mark, s.get("status")))
+    if summary is None:
+        bad.append("the markdown has no 'N of M stations passed' line")
+    else:
+        if summary[1] != len(by_id):
+            bad.append("the summary says %d stations and the report has %d" % (summary[1], len(by_id)))
+        if summary[0] != on_disk.get("passed"):
+            bad.append("the summary says %d passed and the report says %r"
+                       % (summary[0], on_disk.get("passed")))
+    return bad
+
+
+def verifier_selftest():
+    """Three broken pairs and one good one: the reader has to refuse what a hand would write."""
+    good_out = {"schema": "orb.acceptance/2",
+                "at": "2026-12-08T00:00:00+0800",
+                "binding": {"tested_commit_sha": "a" * 40, "tree_dirty": False, "run_id": "1",
+                            "workflow": "selftest", "ref": "refs/heads/main", "python": "3.13.0",
+                            "platform": "linux", "started_at": "2026-12-08T00:00:00+0800",
+                            "finished_at": "2026-12-08T00:01:00+0800"},
+                "status_counts": {"PASS": 1, "FAIL": 1, "NOT_APPLICABLE": 1, "UNKNOWN": 0, "BLOCKED": 0},
+                "stations": [{"id": station_id("a"), "station": "a", "status": "PASS", "ok": True, "detail": "d"},
+                              {"id": station_id("b"), "station": "b", "status": "FAIL", "ok": False, "detail": "d"},
+                              {"id": station_id("c"), "station": "c", "status": "NOT_APPLICABLE", "ok": None, "detail": "d"}],
+                "passed": 1, "skipped": 1, "failed": 1, "not_applicable": 1, "total": 3,
+                "answered_not_a_boolean": []}
+    good_md = "\n".join([
+        "# Acceptance run 2026-12-08T00:00:00+0800", "",
+        "tested commit `%s`, tree clean, run `1`, python 3.13.0 on linux." % ("a" * 40), "",
+        "| # | id | station | status | detail |", "|---|---|---|---|---|",
+        "| 1 | `%s` | a | PASS | d |" % station_id("a"),
+        "| 2 | `%s` | b | **FAIL** | d |" % station_id("b"),
+        "| 3 | `%s` | c | **SKIP** | d |" % station_id("c"), "",
+        "3 of 3 stations passed", ""])   # the summary lies: passed is 1
+    cases = {}
+    tmp = os.path.join(HERE, "_acc", "verifier")
+    if os.path.isdir(tmp):
+        shutil.rmtree(tmp)
+    os.makedirs(tmp)
+
+    def put(out, md):
+        json.dump(out, open(os.path.join(tmp, "acceptance_report.json"), "w", encoding="utf-8"),
+                  ensure_ascii=False, indent=1)
+        return verify_report(out, md, tmp)
+
+    fixed_md = good_md.replace("3 of 3 stations passed", "1 of 3 stations passed")
+    cases["a_finished_report_is_accepted"] = put(good_out, fixed_md) == []
+    cases["a_summary_number_left_behind_is_refused"] = any("says 3 passed" in b for b in put(good_out, good_md))
+    flip = dict(good_out, stations=[dict(s) for s in good_out["stations"]])
+    flip["stations"][0] = dict(flip["stations"][0], status="FAIL", ok=False)
+    flip["status_counts"] = dict(flip["status_counts"], PASS=0, FAIL=2)
+    flip["passed"], flip["failed"] = 0, 2
+    cases["a_row_whose_mark_disagrees_with_its_status_is_refused"] = any(
+        "written 'PASS'" in b for b in put(flip, fixed_md))
+    short = "\n".join([l for l in fixed_md.splitlines() if station_id("b") not in l])
+    cases["a_table_missing_a_row_is_refused"] = any("rows and the report has" in b for b in put(good_out, short))
+    ok = all(cases.values())
+    for k, v in cases.items():
+        print("%-52s %s" % (k, "accepted" if v and k.endswith("accepted") else ("refused" if v else "NOT REFUSED")))
+    print("%d of %d expected" % (sum(1 for k, v in cases.items() if v and not k.endswith("accepted")), 3))
+    return 0 if ok else 1
+
+
 if __name__ == "__main__":
+    if "--verifier-selftest" in sys.argv:
+        sys.exit(verifier_selftest())
     sys.exit(main())
