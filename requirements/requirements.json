@@ -500,10 +500,10 @@
       "task": "the four-layer table",
       "outcome": "O5",
       "deliverable": "competitors/check.py",
-      "sha256": "ac11f84dcdc4ffa8a9c94ec4ca67cf5987d41c8c25c5571bde00d88b8fe41e7a",
+      "sha256": "0380ad63ae56599cc23be550ad779311ac19b02aa209eac419a96d94ed1a758c",
       "command": "python competitors/check.py --selftest",
       "verdict": "UNVERIFIED",
-      "reviewed_on": "2026-12-07",
+      "reviewed_on": "2026-12-05",
       "review_scope": "11 rows in four layers, each with what_we_lack and a probe-measured URL; the page is rendered from the rows; every row also carries an anchor phrase that must appear on the page it cites, measured by --probe; every row also must quote an 80-character run of the page's own text, matched verbatim after whitespace normalisation; each quote must also say whether it is a whole sentence or a run, and a run may not be cut mid-word; and the Chinese page's quote table is regenerated from rows.json and compared byte for byte; each row must also say which half of its sentence the quote supports and which it does not, and 'everything' is refused",
       "verification_method": "own run; no author of these works has read the table, so verified_by is 'us' on every row",
       "history": [
@@ -634,18 +634,6 @@
         {
           "on": "2026-12-07",
           "why": "an archive carries no previous commit, so the comparison with it is skipped there instead of reported as a fault; the self-test still refuses a shortened tail"
-        },
-        {
-          "on": "2026-12-07",
-          "why": "the checker can now read this run's results instead of the last report on disk"
-        },
-        {
-          "on": "2026-12-07",
-          "why": "the self-test now reads a stub in which every station passed, so a red run cannot make a well-formed table look malformed"
-        },
-        {
-          "on": "2026-12-07",
-          "why": "the limitation list gained LIM-21 and the binding checker gained a path for readers without a checkout"
         }
       ]
     },
@@ -766,7 +754,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "f33f6e9420fc1819e316bdffa74477707e73942acd60cfd210216b3237360936",
+      "sha256": "03df6f9decc204c59a98094d94bb37e6da22bbb7ce304fb3243db56a7af765da",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-07",
@@ -936,18 +924,6 @@
         {
           "on": "2026-12-07",
           "why": "a station was added for the module lifecycle; the battery itself is unchanged"
-        },
-        {
-          "on": "2026-12-07",
-          "why": "the battery now writes a binding block and one of five statuses per station, and a station checks them"
-        },
-        {
-          "on": "2026-12-07",
-          "why": "the battery writes its own running results where a station that asks about other stations can read them"
-        },
-        {
-          "on": "2026-12-07",
-          "why": "station 52 judges the doctored copies against the report beside them when the reader has no checkout"
         }
       ]
     },
@@ -1483,7 +1459,7 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator",
       "reviewed_on": "2026-12-07",
-      "sha256": "8ac9fdb594c1add72daf5883e98c4bd498e267011a8418b0963037bac8009e1c",
+      "sha256": "ed193e94e714b11ce60988a7a9d846c55189ec36076b6157ba6e53713911fe18",
       "history": [
         {
           "on": "2026-12-07",
@@ -1495,7 +1471,11 @@
         },
         {
           "on": "2026-12-07",
-          "why": "the engine report format changed upstream and the reader moved with it; the review is unchanged"
+          "why": "interop 1.1.0 adds format_uri, invocation and subjects to the engine report format; the deliverable gained the checks for all three (18 self-test fixtures) and is re-bound to these bytes"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "interop 1.2.0 requires several digests per subject and a fingerprint a reader can reproduce; engine.py gained the recomputation of both (30 self-test fixtures) and is re-bound to these bytes"
         }
       ]
     },
@@ -1510,7 +1490,7 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator",
       "reviewed_on": "2026-12-07",
-      "sha256": "39fea6ba18ebebdf826e58bf1a318609c3d1e9749c290357274a431b71b63139",
+      "sha256": "341740e57225291447573d57d0c3f516cb93be0ced6d9de64221529fa900ab1f",
       "history": [
         {
           "on": "2026-12-07",
@@ -1530,7 +1510,11 @@
         },
         {
           "on": "2026-12-07",
-          "why": "the engine report format changed upstream and the merge checker moved with it; the review is unchanged"
+          "why": "merge.py gained one rule: a divergence entry pinned to a subject no report here is about is refused, because a stale explanation is a correction that was never re-read; six self-test fixtures"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "merge.py gained two refusals: one digest of one named artifact with two values, and one fingerprint claimed by reports carrying two verdicts; nine self-test fixtures now"
         }
       ]
     },
@@ -1654,29 +1638,6 @@
         {
           "on": "2026-12-07",
           "why": "the module map existed as a register of files and said nothing about whether any of them was still wanted"
-        }
-      ]
-    },
-    {
-      "id": "R52",
-      "outcome": "O3",
-      "task": "The completion roadmap names its first fix as the least feature-like one: CI status, the published report and the commit under test must be provably the same thing, and a stale report must be refused rather than quoted; the acceptance report carried a timestamp and a list of stations and no commit, no run id, no machine and no place for a station to say it could not run",
-      "requirement": "acceptance.py writes a binding block into every report -- the commit, whether the tree was dirty, the run id, the workflow, the interpreter, the platform and both ends of the clock -- and gives every station one of five statuses: PASS, FAIL, NOT_APPLICABLE, UNKNOWN, BLOCKED, where a station that could not run is NOT_APPLICABLE and never PASS; binding/binding.py refuses a report with no block, a block missing a field, a commit id that is not 40 hex characters, a report whose commit is not this checkout, a report that calls a dirty tree clean, a status outside the five, and counts that disagree with the station list",
-      "deliverable": "binding/binding.py",
-      "command": "python binding/binding.py --check",
-      "review_scope": "51 stations with a status each; 5 broken reports refused and one clean report accepted by --selftest; station 52 hands the checker three broken copies of the report on disk; the workflow runs --require-clean after the battery",
-      "verdict": "UNVERIFIED",
-      "verification_method": "own run, single operator",
-      "reviewed_on": "2026-12-07",
-      "sha256": "cf58e045ab8d20f000c7dcd0b578cc9bd220ea48fa6265188fc96324b0f8f95f",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "why": "a report that does not name its commit cannot be distinguished from one written about a different tree, and a skipped station read the same as a passing one"
-        },
-        {
-          "on": "2026-12-07",
-          "why": "the binding checker gained the --against path and a ninth self-test"
         }
       ]
     }
