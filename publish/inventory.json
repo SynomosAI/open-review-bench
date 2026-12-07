@@ -1,5 +1,5 @@
 {
- "commit": "8dd4b1e97ee5801838226f714c1d8a29a2a4d1b1",
+ "commit": "1b6c69282c5ddb318a9b2bb90f0474d9723d997c",
  "entries": {
   ".gitattributes": "dbd1727fb3aab475b859aa53339bc1eaa8dce0b4",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -47,7 +47,7 @@
   "adoption/adoption.py": "e0cfd653af25876764e885ec47a4cbeca4b2ec14",
   "adoption/funding.json": "498ee2c47154127500041eff33a5bc27220cb815",
   "adoption/ledger.jsonl": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
-  "adoption/survival.json": "da34ed195ff9da274ff0577349c9a11e5821bd46",
+  "adoption/survival.json": "4694a78acbb740a61b99f72cb60199812519dca9",
   "adoption/survival.py": "9fda954a0feaa3fdfefad8ec6d175a32970b196a",
   "adoption_ledger.md": "124a551be509346ea4898e4d97fd5d366701142e",
   "ambassador_review.py": "defc1bd9f1a886c23fbd526415d5ff320c935de2",
@@ -261,11 +261,11 @@
   "interop/arg_subsumption.py": "5a527fb18a17ef18807969cb536eb7a0159602df",
   "interop/conformance.json": "2ff9d0a0e45aafc5a1143d30ed0505e837ff2c22",
   "interop/conformance.py": "110692931fd5830c5457db85eb9bb730eaf304ca",
-  "interop/divergence.json": "bdce305f7e5d0a9927749728bddb533c986b2b8b",
+  "interop/divergence.json": "55968891e25cf022c03f36bca27a1b99e45c6c31",
   "interop/engine.py": "13a5a9a2b3b40a26b0106e59117aacb9d165efe6",
   "interop/engine_format.json": "63b1bf8d4940505cd4a1420103c253d29e906022",
-  "interop/engines/foreign-minimal.json": "2e593fb68e774757b7f8caa8eec382f822f754fc",
-  "interop/engines/orb-adapter.json": "a7d28ce71592c4d1bf4c7cd7539e293968540c68",
+  "interop/engines/foreign-minimal.json": "74ba9df8d743cc7ed74e2a809b02a2134c748230",
+  "interop/engines/orb-adapter.json": "d0071e64cca4842f77c8b0f7d529434da5a639cf",
   "interop/file_worksheet.py": "80bb99d713fb1621cc45460926d5a45c373a170e",
   "interop/filed.jsonl": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
   "interop/filed.py": "79772f376ccb3504e1143a2ead0db52a638b7389",
@@ -333,7 +333,7 @@
   "panorama/ignored.json": "6989b59e6b7fdab36e8e61b3ae0ebe228c89ad96",
   "pins_fetch.py": "a8e8720d97622823d6eeb5f6d6cfd34f096d4571",
   "probe.py": "32734b42d8398817fc610a9e8a709452156c7342",
-  "publish/inventory.json": "c30b47b1e2d0034e1a0e102b3434253cd6b723db",
+  "publish/inventory.json": "8d6b3d6477cb1bcfce64c49063571ee65d4c53bb",
   "publish/tarball_check.py": "8c6c74c266bcb3c35eb61621648f64063c1cabbd",
   "publish_parity.py": "75de974387b9eab85a94fe02117ed0df9d8b6a2d",
   "receive/identity.py": "aed5fbdc4e7599e1cdcd236505ecaae599edc2de",
@@ -396,7 +396,7 @@
   "spec/sources/v1.9.md": "a893d8e2f49e24e14ea5bd5d279a8ecf0631a70b",
   "supply/dependencies.json": "57bc841b8a3918c8e61f22e286c059ba44da6440",
   "supply/supply.py": "0d8c285d23a4eb6a9430537636e733af072667ac",
-  "survival_report.md": "a5020913bb213d4a61afcc823d4853e2406ff0eb",
+  "survival_report.md": "875ec871b82b73983064f3aa73ea2e559e5a4407",
   "technical_debt_registry.md": "cbbfaf9cd7eb5134844c4a5a9aef16588f4720ee",
   "tools/parses.py": "8f114a5e81e9773978c74d635ef1426ed2fb41cf",
   "trademark_usage_policy.md": "7eac80120f50cb4fcc3c5ed6d8d9a83ff115a5f4",
@@ -562,10 +562,10 @@
  "files": 557,
  "note": "one fingerprint per published file: the git blob id in the tree of the commit below, which is what GitHub reports in its tree API. Read from the commit, not from a checkout, so a Windows working copy and a Linux one agree. A path that differs only by CRLF is counted and printed as a line-ending census, never as drift",
  "previous": {
-  "blob": "c30b47b1e2d0034e1a0e102b3434253cd6b723db",
-  "commit": "44410594b3b066fc5be90b2f8f12fa86be934ff0"
+  "blob": "8d6b3d6477cb1bcfce64c49063571ee65d4c53bb",
+  "commit": "6b2f9bc1e2dfbb7a7ce222a8a09fe7ed6ac6cfc4"
  },
  "ref": "main",
  "repo": "SynomosAI/open-review-bench",
- "version": 34
+ "version": 35
 }
