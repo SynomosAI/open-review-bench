@@ -2,8 +2,8 @@
  "commit": "b1d45e3e29f9c00e7c7d458274c46d9c3972a193",
  "commit_source": "publish/inventory.json",
  "total": 51,
- "passed": 46,
- "failed": 5,
+ "passed": 51,
+ "failed": 0,
  "skipped": 0,
  "generated_by": "audit.py --write",
  "note": "read from acceptance_report.json as written; this file does not re-run the battery",
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "223 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "225 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -186,7 +186,7 @@
    "n": 30,
    "station": "the bench finds its own contradictions",
    "ok": true,
-   "detail": "10 checks, 2 gaps; 10 check(s), 2 gap(s); 0 problem; self-test 7/7"
+   "detail": "10 checks, 1 gaps; 10 check(s), 1 gap(s); 0 problem; self-test 7/7"
   },
   {
    "n": 31,
@@ -204,7 +204,7 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "223 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "225 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
@@ -215,8 +215,8 @@
   {
    "n": 35,
    "station": "two machines agree, or someone says why",
-   "ok": false,
-   "detail": "2 run(s), 0 problem(s); self-test 8/8; independent runner rc=1  ] | }, 2 runs, 36 stations, 36 agree, 0 differ"
+   "ok": true,
+   "detail": "2 run(s), 0 problem(s); self-test 8/8, 2 runs, 36 stations, 36 agree, 0 differ"
   },
   {
    "n": 36,
@@ -227,14 +227,14 @@
   {
    "n": 37,
    "station": "the capability list is not larger than the evidence",
-   "ok": false,
-   "detail": "22 capabilities, 21 limitations, 1 issues, ceiling E2; 2 problem; self-test 10/12, ceiling E2 from 0 reproduction(s)"
+   "ok": true,
+   "detail": "22 capabilities, 21 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s)"
   },
   {
    "n": 38,
    "station": "a part may not grow without saying what it costs",
-   "ok": false,
-   "detail": "72 modules, 2 core, 37 uncovered, 41 debt; 1 problem; self-test 8/9; BROKEN GAP-5ED1BD is an open diagnosis gap and is not in the debt register"
+   "ok": true,
+   "detail": "72 modules, 2 core, 37 uncovered, 41 debt; 0 problem; self-test 9/9"
   },
   {
    "n": 39,
@@ -299,8 +299,8 @@
   {
    "n": 49,
    "station": "a claim of being better must run",
-   "ok": false,
-   "detail": "on 'two machines agree, or someone says why', which is not passing in the last run (False); sing_its_verdict_row_is_caught\": true,\n    \"findings_are_read_from_the_module\": true\n  }\n}; dropped=True; invented=True; notpassing=True"
+   "ok": true,
+   "detail": "every one of the 11 peer rows names a check this bench runs, and three broken tables were refused on disk; 29 rows, 11 peer, 0 rows claiming to lack nothing"
   },
   {
    "n": 50,
@@ -311,8 +311,8 @@
   {
    "n": 51,
    "station": "a report must name the commit it ran on",
-   "ok": false,
-   "detail": "s_clone_does_not_have_is_stated_not_passed refused\n16 of 16 refusals, and 3 of 3 agreements accepted;  unknown\n51 station(s) on 62d6a16496c4, tree dirty, run local-2026-12-08T00:54:59+0800; 6 problem(s); sha=True; dirty=True; word=True; id=True; plan=True"
+   "ok": true,
+   "detail": "the report names b7f6fc876c7f, tree dirty, run local-2026-12-08T02:53:32+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
   }
  ]
 }
