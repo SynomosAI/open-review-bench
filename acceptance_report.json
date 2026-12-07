@@ -1,16 +1,16 @@
 {
  "schema": "orb.acceptance/2",
- "at": "2026-12-07T18:09:14+0800",
+ "at": "2026-12-07T18:18:59+0800",
  "binding": {
-  "tested_commit_sha": "1f50604b573b1ae6f1fb04efece6d8b6ad8ff70f",
+  "tested_commit_sha": "43181f85228c343b0a4c8246803148c1835912f7",
   "tree_dirty": true,
-  "run_id": "local-2026-12-07T18:07:48+0800",
+  "run_id": "local-2026-12-07T18:17:35+0800",
   "workflow": null,
   "ref": null,
   "python": "3.13.18",
   "platform": "win32",
-  "started_at": "2026-12-07T18:07:48+0800",
-  "finished_at": "2026-12-07T18:09:14+0800"
+  "started_at": "2026-12-07T18:17:35+0800",
+  "finished_at": "2026-12-07T18:18:59+0800"
  },
  "status_counts": {
   "PASS": 51,
@@ -235,9 +235,9 @@
    "station": "lifecycle increment",
    "status": "PASS",
    "ok": true,
-   "detail": "193 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "198 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 193,
+    "events": 198,
     "problems": 0
    }
   },
@@ -377,9 +377,9 @@
    "station": "a report can be corrected without erasing it",
    "status": "PASS",
    "ok": true,
-   "detail": "193 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "198 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 193,
+    "events": 198,
     "problems": 0
    }
   },
@@ -387,7 +387,7 @@
    "station": "audit describes the run",
    "status": "PASS",
    "ok": true,
-   "detail": "6 audit files, commit 41f77c7, 51 stations; 0 problems, 32/50 stations agree",
+   "detail": "6 audit files, commit 43181f8, 51 stations; 0 problems, 32/50 stations agree",
    "extra": {
     "files": 6,
     "stations": 51
@@ -569,7 +569,7 @@
    "station": "a report must name the commit it ran on",
    "status": "PASS",
    "ok": true,
-   "detail": "the report names 1f50604b573b, tree dirty, run local-2026-12-07T18:06:15+0800, judged against a checkout; five status words and four broken copies refused",
+   "detail": "the report names 43181f85228c, tree dirty, run local-2026-12-07T18:16:00+0800, judged against a checkout; five status words and four broken copies refused",
    "extra": {
     "selftest": 0,
     "structure": 0,

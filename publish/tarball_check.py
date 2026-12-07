@@ -290,17 +290,27 @@ def chain_problems(rows):
 
     An empty or one-row history is not a problem: it is a checkout that does not carry the past,
     and the caller prints that instead of a pass.
+
+    A commit that rewrites the inventory without changing its `version` is a re-pointing, not a new
+    version -- it happens whenever the manifest is told which commit now serves the same bytes. Those
+    rows are compared once (newest first) and the rest of the run of equal versions is skipped, so a
+    re-pointing cannot be mistaken for a lost era and cannot hide a rollback behind one.
     """
     out = []
-    for i in range(len(rows) - 1):
-        newer_commit, newer_blob, newer = rows[i]
-        older_commit, older_blob, older = rows[i + 1]
-        if not isinstance(newer.get("version"), int):
-            out.append("%s carries no integer version" % newer_commit[:7])
+    # One row per version: the newest commit that carries it. The duplicates below it are re-pointings.
+    steps = []
+    for row in rows:
+        if not isinstance(row[2].get("version"), int):
+            out.append("%s carries no integer version" % row[0][:7])
             continue
-        if newer["version"] != int(older.get("version") or 0) + 1:
+        if not steps or steps[-1][2]["version"] != row[2]["version"]:
+            steps.append(row)
+    for i in range(len(steps) - 1):
+        newer_commit, newer_blob, newer = steps[i]
+        older_commit, older_blob, older = steps[i + 1]
+        if newer["version"] != older["version"] + 1:
             out.append("%s is version %s on top of version %s: not one step"
-                       % (newer_commit[:7], newer["version"], older.get("version")))
+                       % (newer_commit[:7], newer["version"], older["version"]))
         prev = newer.get("previous") or {}
         if not isinstance(prev, dict) or not prev.get("commit") or not prev.get("blob"):
             out.append("%s names no previous inventory" % newer_commit[:7])
@@ -379,6 +389,12 @@ def selftest():
             [("c3", "b3", {"version": 3, "previous": {"commit": "c1", "blob": "zz"}})] + good[1:])
               if not p.startswith("NOTE ")]))
     checks["one_row_is_not_a_problem_but_not_a_pass_either"] = chain_problems(good[:1]) == []
+    # Re-pointing: the same version written again to name the commit that now serves those bytes.
+    # Two rows with one version are one step, not a lost era -- and a rollback cannot hide behind it.
+    repointed = [("c3b", "b3", {"version": 3, "previous": {"commit": "c2", "blob": "b2"}})] + good
+    checks["a_re_pointing_commit_that_keeps_the_version_is_one_step"] = chain_problems(repointed) == []
+    repointed_back = [("c3b", "b3", {"version": 2, "previous": {"commit": "c2", "blob": "b2"}})] + good
+    checks["a_rollback_cannot_hide_behind_a_re_pointing"] = bool(chain_problems(repointed_back))
     ok = all(checks.values())
     print(json.dumps({"ok": ok, "checks": checks}, ensure_ascii=False, indent=2))
     return 0 if ok else 1
