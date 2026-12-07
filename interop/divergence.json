@@ -1,5 +1,5 @@
 {
- "sha256:95a685ff57071ca176489857dbfefaf5615b44677f9e6bc0739216a9dbabd88e": {
+ "sha256:3c404b6b896be9594892ebf96eeb8dddcfce3dd7bc00523ae69c47dfcdc8729e": {
   "why": "the two engines read the same bytes and this run answers pass and PASS: foreign-minimal asks whether any acceptance station failed under its own three-word scale, orb-adapter reads the signed report through uc30-record/1.1, and a round earlier the same pair answered pass against FAIL, so the entry is kept as the account the next difference is compared with rather than as a claim that two vocabularies are one",
   "rules": [
    "foreign-minimal/any-station-fails/1",
@@ -8,8 +8,8 @@
   "command": "python interop/engine.py --emit && python interop/merge.py --check",
   "provenance": "foreign-minimal is a two-line reading of acceptance_report.json written for this round and says so in its limitations; uc30-record/1.1 is the rule version the signed report names, on disk at reports/ORB-REPORT-0001.json",
   "recorded_at": "2026-12-07",
-  "replaces": "sha256:013b82ddfbda2979cf36ae13ecf7668b8a893074eb40ee01a134c2f885de7add",
-  "replaces_note": "moved by --emit from sha256:013b82ddfbd onto the bytes this run produced; the stations are the ones the entry describes",
+  "replaces": "sha256:f5c672f69bfb934c5ada83de9e6b2a5733a85655b792605c57cdb00ff22945b3",
+  "replaces_note": "moved by --emit from sha256:f5c672f69bf onto the bytes this run produced; the stations are the ones the entry describes",
   "observed": "pass vs PASS on this run"
  }
 }

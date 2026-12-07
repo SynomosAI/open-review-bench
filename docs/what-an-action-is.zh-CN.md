@@ -6,15 +6,19 @@
 
 一次动作 = **一条命令、它的退出码、它读了哪些文件的摘要、写了哪些文件的摘要，以及一行“它看到了什么”**。动作之间成链：每一条带着前一条的摘要，自己的摘要覆盖除自己以外的全部字段。
 
-`records/actions_one_run.jsonl` 里放着三条，来自 2026-12-07 的一次真实运行：
+`records/actions_one_run.jsonl` 里放着五行：三行来自 2026-12-07 的一次真实运行，另两行是 2026-12-08 的竞品读取写下的——那一次重写了 `competitors/rows.json`，随后又用重写后的行渲染了页面：
 
 | n | 命令 | 退出 | 读 | 写 | 看到 |
 |---|---|---|---|---|---|
 | 1 | `python uc30/check_uc30.py uc30/fixtures/fx_md_class3_pacemaker_vigilance.json` | 1 | 该 fixture | stdout、stderr | FAIL STATE_VERSION_MISSING |
 | 2 | 同一条命令再跑一次 | 1 | 该 fixture | stdout、stderr | stdout 与第 1 行逐字节相同 |
 | 3 | `python competitors/check.py --check` | 0 | `competitors/rows.json` | — | 表与自己的行一致 |
+| 4 | `python competitors/check.py --probe` | 0 | 改写之前的 `competitors/rows.json` | `competitors/rows.json`、`competitors/history.jsonl` | 读了 29 行；2 个页面的字节变了，两处引文仍在原位 |
+| 5 | `python competitors/check.py --render` | 0 | 第 4 行留下的 `competitors/rows.json` | `COMPETITORS.md`、`COMPETITORS.zh-CN.md` | 页面按它读到的行重写 |
 
-日志收在 `sha256:81580b88daf43cf9939…`。里面没有一条是“声称”的：`competitors/check.py --check` 会从每行自身字段重算摘要、把两侧点名的文件重新哈希、核 `prev` 链接，并把第 1、2 行的 stdout 逐字节比较。改掉日志点名的任一文件，检查失败；删掉日志，检查失败。
+日志收在 `sha256:eca8b95af83a80d3c25…`。里面没有一条是“声称”的：`competitors/check.py --check` 会从每行自身字段重算摘要、把两侧点名的文件重新哈希、核 `prev` 链接，并把第 1、2 行的 stdout 逐字节比较。改掉日志点名的文件而在改动之后不留一行，检查失败；删掉日志，检查失败。
+
+**第 4、5 行为什么存在，代价是什么。** 第 3 行读的是 `competitors/rows.json`，第 4 行把这个文件重写了——一个页面的读取结果，表本身留不住。如果每一行的读取摘要都必须等于今天的字节，这份日志就活不过它所读之物的第一次正当改动；出路只剩两条：就地改一行（链断），或者冻住整张表（读取停止）。所以允许一行的读取摘要被超越，但只有一个条件：**后面必须有一行记下这个文件现在的字节**。最后读某个路径的那一行，就是锚住它的那一行，因此“改了却没有新行”仍然被拒；而后一行也不能替一次没有点名的改动背书——它只能记下新字节，不能为旧字节担保。检查拒绝第一种，接受第二种，并拒绝“后一行重复旧摘要”这种假接替；三种都在夹具里。代价说清楚：这份日志现在说的是“我读的时候字节是这样”，不再是“现在是这些字节”——第二句话属于链尾那一行，读者要看链的末端，而不是随便某一行。
 
 一条约定，是 CI 教会我们的：摘要按 CRLF 折成 LF 之后取。Windows 上的检出与 CI 上的检出，同一份文本文件字节不同，而一个与自己都不一致的摘要不算证据。代价写出来而不是藏起来——只改行尾的改动，这份日志看不见。
 

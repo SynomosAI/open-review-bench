@@ -106,7 +106,7 @@ All four of their components are now walked, and no closure is recorded for the 
 
 ## The finest unit we can publish today
 
-The previous section ended on a definition: `docs/what-an-action-is.md` says one action is one command, with its reads, its writes, its exit code and one line saying what was seen, chained by `prev`. Its instance, `records/actions_one_run.jsonl`, holds three such rows. One command per row is still coarser than one call: a command here decides twenty things.
+The previous section ended on a definition: `docs/what-an-action-is.md` says one action is one command, with its reads, its writes, its exit code and one line saying what was seen, chained by `prev`. Its instance, `records/actions_one_run.jsonl`, holds five such rows: three from the December run, and the two the 2026-12-08 competitor reading wrote. One command per row is still coarser than one call: a command here decides twenty things.
 
 `records/actions_one_evaluation.jsonl` is the same idea one level in. It holds 21 rows for the single case `fx_md_class3_pacemaker_vigilance`: one row per field the instrument decides, in the order the checker declares them (20), then one row for the verdict. Each row names the field, the status, the reason code where there is one, and the sentence the instrument gives for that field. Rows are chained by `prev` and each carries its own digest.
 

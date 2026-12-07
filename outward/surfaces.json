@@ -565,7 +565,7 @@
   }
  },
  "commands": {
-  "count": 134,
+  "count": 136,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -624,6 +624,14 @@
     "docs/what-an-action-is.md",
     "docs/what-an-action-is.zh-CN.md",
     "trust_transparency_report.md"
+   ],
+   "competitors/check.py --probe": [
+    "docs/what-an-action-is.md",
+    "docs/what-an-action-is.zh-CN.md"
+   ],
+   "competitors/check.py --render": [
+    "docs/what-an-action-is.md",
+    "docs/what-an-action-is.zh-CN.md"
    ],
    "complexity/complexity.py --check": [
     "COMPETITORS.md",

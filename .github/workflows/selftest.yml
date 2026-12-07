@@ -280,10 +280,18 @@ jobs:
       - name: name the phase that failed in the tarball check
         if: failure()
         run: |
-          python3 publish/tarball_check.py --selftest && echo "selftest: pass"
+          # `bash -e` stops the script at the first non-zero command, so `cmd; rc=$?` never reached
+          # `rc=$?`: this step could print nothing but its own failure. The exit code is captured
+          # before `set -e` comes back, and the phase name is printed for both outcomes.
+          set +e
+          python3 publish/tarball_check.py --selftest; self_rc=$?
           python3 publish/tarball_check.py --check; rc=$?
+          set -e
+          echo "selftest rc=$self_rc"
           echo "check rc=$rc"
+          if [ "$self_rc" != "0" ]; then echo "::error::the tarball check fails its own self-test, so its reading is not usable"; fi
           if [ "$rc" = "3" ]; then echo "::error::the tarball could not be fetched - this is a network event, not a byte mismatch"; fi
+          if [ "$rc" != "0" ] && [ "$rc" != "3" ]; then echo "::error::the bytes GitHub serves differ from the inventory (rc=$rc)"; fi
 
       - name: the Macaroons citation must stand on a reproduced step
         run: |

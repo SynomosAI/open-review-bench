@@ -83,10 +83,10 @@
       "task": "competitors page",
       "outcome": "O4",
       "deliverable": "COMPETITORS.md",
-      "sha256": "e6c3d310c2e741fef3a28ef77b92341b970758662e52eb4009754ce0a2af16c4",
+      "sha256": "7c59936a5dea489c28e9b1c0841b2903602361cd1cab46f95fadd564c4284ea7",
       "command": "python linkcheck.py",
       "verdict": "UNVERIFIED",
-      "reviewed_on": "2026-12-07",
+      "reviewed_on": "2026-12-08",
       "review_scope": "eleven rows; the counted reason beside the three abstentions no longer counts site menus as sentences",
       "verification_method": "own run, single operator",
       "history": [
@@ -253,6 +253,10 @@
         {
           "on": "2026-12-07",
           "why": "the binding is now taken over the file's LF form, so the working tree, the committed blob and a copy with no .git all give one answer; the promise is unchanged and the digest moved with the rule"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "the table was rewritten from a new reading on 2026-12-08: 29 rows read, 2 bodies moved (openfga, rge-bench), both quotations still in place, 0 surroundings rewritten, 0 pages that change on their own; the page is generated, so the change is the reading and not an edit of the prose"
         }
       ]
     },
@@ -548,10 +552,10 @@
       "task": "the four-layer table",
       "outcome": "O5",
       "deliverable": "competitors/check.py",
-      "sha256": "ac11f84dcdc4ffa8a9c94ec4ca67cf5987d41c8c25c5571bde00d88b8fe41e7a",
+      "sha256": "1c9717b735e1685ecd61b6135adab939b698eabe2f75e874d9e48e8dacfbc8cd",
       "command": "python competitors/check.py --selftest",
       "verdict": "UNVERIFIED",
-      "reviewed_on": "2026-12-07",
+      "reviewed_on": "2026-12-08",
       "review_scope": "11 rows in four layers, each with what_we_lack and a probe-measured URL; the page is rendered from the rows; every row also carries an anchor phrase that must appear on the page it cites, measured by --probe; every row also must quote an 80-character run of the page's own text, matched verbatim after whitespace normalisation; each quote must also say whether it is a whole sentence or a run, and a run may not be cut mid-word; and the Chinese page's quote table is regenerated from rows.json and compared byte for byte; each row must also say which half of its sentence the quote supports and which it does not, and 'everything' is refused",
       "verification_method": "own run; no author of these works has read the table, so verified_by is 'us' on every row",
       "history": [
@@ -694,6 +698,10 @@
         {
           "on": "2026-12-07",
           "why": "the limitation list gained LIM-21 and the binding checker gained a path for readers without a checkout"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "the action log may now be superseded by a later row: a read digest is accepted when the last row to read that path names the bytes the file has now, refused otherwise, and a later row repeating the old digest is refused - three fixtures cover the three cases, and today's probe and render rows 4-5 are what made the rule necessary"
         }
       ]
     },

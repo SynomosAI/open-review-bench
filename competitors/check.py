@@ -552,6 +552,16 @@ def action_log_problems(here=None):
                 out.append("%s line %d does not parse: %s" % (ACTION_LOG, i, e))
     if out:
         return out
+    # A log that had to keep every read matching today's bytes could not outlive one legitimate edit
+    # of the file it read: the probe rewrites `rows.json` on every reading, so row 3 would go stale on
+    # the next reading and the only ways out would be editing a row (breaking the chain) or freezing
+    # the table. So a read digest may be outlived, on one condition: a LATER row has to record the
+    # bytes the file has now. The last row to read a path is the one that anchors it, so an edit with
+    # no row after it is still caught, and a later row cannot launder an edit it does not name.
+    last_read = {}
+    for r in rows:
+        for item in r.get("reads") or []:
+            last_read[str(item.get("path"))] = item.get("sha256")
     prev = None
     for i, r in enumerate(rows, 1):
         who = "%s row %s" % (ACTION_LOG, r.get("n"))
@@ -572,9 +582,21 @@ def action_log_problems(here=None):
                 if not os.path.exists(full):
                     out.append("%s %s %s, which is not in the repository"
                                % (who, side, item.get("path")))
-                elif "sha256:" + hashlib.sha256(_action_bytes(full)).hexdigest() != item.get("sha256"):
-                    out.append("%s says it %s %s with a digest the file no longer has"
-                               % (who, "read" if side == "reads" else "wrote", item.get("path")))
+                    continue
+                now = "sha256:" + hashlib.sha256(_action_bytes(full)).hexdigest()
+                if now == item.get("sha256"):
+                    continue
+                if side == "reads" and last_read.get(str(item.get("path"))) == now:
+                    # a later row names the bytes the file has now, so this read was superseded,
+                    # not silently invalidated
+                    continue
+                if side == "reads":
+                    out.append("%s says it read %s with a digest the file no longer has, and no later "
+                               "row records the bytes it has now"
+                               % (who, item.get("path")))
+                else:
+                    out.append("%s says it wrote %s with a digest the file no longer has"
+                               % (who, item.get("path")))
     # a repeated command is a determinism claim, so the two runs have to have written the same bytes
     for a in range(len(rows)):
         for b in range(a + 1, len(rows)):
@@ -4677,6 +4699,37 @@ def selftest():
         f.write(json.dumps(_al[0]) + chr(10) + json.dumps(_pr) + chr(10))
     c["an_action_row_that_forgets_the_row_before_it_is_caught"] = any(
         "does not name the digest of the row before it" in p for p in action_log_problems(_t))
+    # A read digest may be outlived only by a later row that records the bytes the file has now.
+    # Three cases, because the rule is only worth having if both halves of it are enforced.
+    def _chain(pairs):
+        d = _tf.mkdtemp()
+        os.makedirs(os.path.join(d, "records"))
+        prev, out = None, []
+        for i, dig in enumerate(pairs, 1):
+            r = {"at": "2026-12-08T00:00:0%d+08:00" % i, "command": "python x.py", "exit_code": 0,
+                 "n": i, "prev": prev, "reads": [{"path": "t.txt", "sha256": dig}],
+                 "saw": "one line", "writes": []}
+            body = {k: v for k, v in r.items() if k != "digest"}
+            r["digest"] = "sha256:" + hashlib.sha256(
+                json.dumps(body, sort_keys=True, separators=(",", ":"),
+                           ensure_ascii=False).encode()).hexdigest()
+            prev = r["digest"]
+            out.append(r)
+        with open(os.path.join(d, "t.txt"), "w", encoding="utf-8") as f:
+            f.write("second\n")
+        with open(os.path.join(d, "records", "actions_one_run.jsonl"), "w", encoding="utf-8") as f:
+            for r in out:
+                f.write(json.dumps(r) + chr(10))
+        return d
+    _first = "sha256:" + hashlib.sha256(b"first\n").hexdigest()
+    _second = "sha256:" + hashlib.sha256(b"second\n").hexdigest()
+    c["a_read_a_later_row_supersedes_is_accepted"] = action_log_problems(_chain([_first, _second])) == []
+    _stale = action_log_problems(_chain([_first]))
+    c["a_read_no_later_row_supersedes_is_caught"] = any(
+        "no later row records the bytes it has now" in p for p in _stale)
+    c["a_later_row_that_repeats_the_old_digest_is_caught"] = any(
+        "no later row records the bytes it has now" in p
+        for p in action_log_problems(_chain([_first, _first])))
     _crlf = os.path.join(_t, "lf.txt")
     with open(_crlf, "wb") as f:
         f.write(b"a\r\nb\r\n")

@@ -6,15 +6,19 @@ The competitor table has said for months that our records and their audit rows a
 
 An action is **one command, its exit code, the digests of the files it read and the files it wrote, and one line saying what it saw**. Actions are chained: each carries the digest of the one before it, and its own digest covers every field except itself.
 
-`records/actions_one_run.jsonl` holds three of them, taken from a real run on 2026-12-07:
+`records/actions_one_run.jsonl` holds five of them: three from a real run on 2026-12-07, and the two the competitor reading on 2026-12-08 wrote when it rewrote `competitors/rows.json` and then rendered the page from it:
 
 | n | command | exit | read | wrote | saw |
 |---|---|---|---|---|---|
 | 1 | `python uc30/check_uc30.py uc30/fixtures/fx_md_class3_pacemaker_vigilance.json` | 1 | the fixture | stdout, stderr | FAIL STATE_VERSION_MISSING |
 | 2 | the same command again | 1 | the fixture | stdout, stderr | stdout byte-identical to row 1 |
 | 3 | `python competitors/check.py --check` | 0 | `competitors/rows.json` | - | the table agrees with its own rows |
+| 4 | `python competitors/check.py --probe` | 0 | `competitors/rows.json`, as it was before | `competitors/rows.json`, `competitors/history.jsonl` | 29 rows read; 2 bodies moved, both quotations still stand |
+| 5 | `python competitors/check.py --render` | 0 | `competitors/rows.json`, as row 4 left it | `COMPETITORS.md`, `COMPETITORS.zh-CN.md` | the page was rewritten from the rows |
 
-The log ends at `sha256:81580b88daf43cf9939…`. Nothing in it is asserted: `competitors/check.py --check` recomputes every digest from the row's own fields, re-hashes every file named on either side, checks the `prev` links, and compares the stdout of rows 1 and 2 byte for byte. Edit a file this log names, and the check fails; delete the log, and it fails.
+The log ends at `sha256:eca8b95af83a80d3c25…`. Nothing in it is asserted: `competitors/check.py --check` recomputes every digest from the row's own fields, re-hashes every file named on either side, checks the `prev` links, and compares the stdout of rows 1 and 2 byte for byte. Edit a file this log names without leaving a row after the edit, and the check fails; delete the log, and it fails.
+
+**Why rows 4 and 5 exist, and what it cost.** Row 3 read `competitors/rows.json`, and row 4 rewrote that file - the reading of a page is not something the table can hold still. A log whose every read had to match today's bytes could not outlive one legitimate edit of what it read; the only ways out would have been editing a row in place, which breaks the chain, or freezing the table, which stops the readings. So a read digest may be outlived, on one condition: **a later row has to record the bytes the file has now**. The last row to read a path is the one that anchors it, so an edit with no row after it is still refused, and a later row cannot launder a change it does not name: it can only record the new bytes, not vouch for the old ones. The check refuses the first case, accepts the second, and refuses a later row that repeats the old digest; all three are fixtures. What this costs: the log now says "these were the bytes when I read" and no longer says "these are the bytes now" - the second sentence belongs to whichever row is last, and a reader has to look at the end of the chain rather than at any row.
 
 One convention, because CI taught it to us: digests are taken with CRLF folded to LF. A Windows checkout and a CI checkout hold different bytes for the same text file, and a digest that disagrees with itself across two checkouts of one commit is not evidence. The cost is written down rather than hidden - a change that only flips line endings is invisible to this log.
 

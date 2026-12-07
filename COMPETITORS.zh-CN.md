@@ -147,7 +147,7 @@
 
 | 工作 | 层 | 引文类型 | 字数 | 引文前面印着什么 | 原话（英文） | 同时放弃的另一句 | 放弃它的理由（机器可查的缺陷码） | 为什么选这句不选那句 | 不能用它来支持什么（缺口码） | 引文是否真的提到该能力 | 引文里指向该缺口的短语 | 这句话支持哪半句、不支持哪半句 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-已记录 45 行，其中 26 行按现行字段表比较，19 行写在该规则之前。
+已记录 46 行，其中 27 行按现行字段表比较，19 行写在该规则之前。
 
 下面的数量从 `competitors/rows.json` 重算，页面逐行与数据对账：
 
@@ -161,7 +161,7 @@
 | 20 | 引文本身提到了它被用来支撑的缺口 |
 | 9 | 引文没有提到 |
 | 22 | 只能在折叠换行后才对得上原文 |
-| 2 | 走了与所引 url 不同的路线 |
+| 0 | 走了与所引 url 不同的路线 |
 | 1 | 不能用来支持：no_analysis |
 | 2 | 不能用来支持：no_binding |
 | 2 | 不能用来支持：no_deployment |
@@ -199,14 +199,14 @@
 
 窗口是一个宽度，不是一段话：我们比对引文用的那份正文，换行早就被压平了，在上面数段落只能永远数出零，本页早先的版本就是这么数的。现在的数取自同一批字节的第二次读法，保留块边界：29 / 29 行有数，其中 21 行至少跨一个边界，最宽的窗口跨 21 个。这里的边界是标记位置——只在页面收掉某个块级标签的地方切——所以这说的是读的时候合看了几个标记块，不说段落，也不说章节。
 
-这张表说不出什么，集中写在一处：4 行的页面整篇不到三个标记块，块数在那些行上没有意义（in-toto-threshold、scitt-ai-receipt、spdx-3-completeness、verievals）；5 / 13 种缺口只靠一行（no_analysis、no_mapping、no_provenance、no_runtime、no_weights）；一共只有 3 句引文被页面边界切开，其中 2 句被标题切开（assay-metrics、touchstone）。另有三条：27 / 29 行从半段读起、24 行结束在半段，切得最多的一处 109397 字；1 行拿到的上下文不足一个窗口，已在各自那行写明；每行读数从 4 到 20 次，0 行只读过一次。
+这张表说不出什么，集中写在一处：4 行的页面整篇不到三个标记块，块数在那些行上没有意义（in-toto-threshold、scitt-ai-receipt、spdx-3-completeness、verievals）；5 / 13 种缺口只靠一行（no_analysis、no_mapping、no_provenance、no_runtime、no_weights）；一共只有 3 句引文被页面边界切开，其中 2 句被标题切开（assay-metrics、touchstone）。另有三条：27 / 29 行从半段读起、24 行结束在半段，切得最多的一处 109397 字；1 行拿到的上下文不足一个窗口，已在各自那行写明；每行读数从 5 到 21 次，0 行只读过一次。
 那一段中英两边印的是同样 14 个数，顺序也一样；比的是数字本身，不是把两句话当彼此的译文来读。
 这 29 行是从 20 个不同的站、29 份不同的文档读来的，没有两行同用一份文档，没有一行被数了两遍；最大的一个站独自撑着 4 行（raw.githubusercontent.com：falsify、in-toto-threshold、spdx-3-completeness、verievals）。同一个站不等于同一个发布者——代码托管站尤其不是——所以这个数说的是读得有多集中，不是那些页面上的话由谁定。
 29 行背后都是同一个答案“us”，这个字段从建表至今只装过这一个值。所以这张表里没有一行是由我们以外的人核过的——这一栏能说的到此为止。
 5 / 29 行带了到对方判据的映射，另外 24 行没有：aat、aip、biscuit、macaroons、rfc9396。10 个映射格里，判读是 Conceptual 5、Partial 5，没有任何一格说我们完整满足某条判据。没有映射的行只说缺什么，不说它没过哪条判据——所以这张表是深浅不一的缺口清单，不是一张矩阵。
 29 行每行只挂一个词，这些词把行分成：Conceptual 15、Partial 7、Unsupported 7。 这几个词本页一个都没定义，也没有公布它们的强弱次序：读者想知道哪个词比哪个词重，只能去看行本身。定义不写在这里，是因为它是对“这张表主张什么”的决定，不是一个计数，不该由页面替人下。
 Conceptual 15 行（带映射 3，引文与缺口句之间隔 0-393 字）；Partial 7 行（带映射 2，引文与缺口句之间隔 3-34 字）；Unsupported 7 行（带映射 0，引文与缺口句之间隔 0-374 字）。各标签的区间互相重叠，说明标签不是这个距离的函数：离缺口句只有几个字的行，和隔了几百字的行，可以挂同一个词；读者无法从一个推出另一个。
-一行是 69 个字段的记录。其中没有任何一个字段写“缺口在什么条件下会关上”：这记录有地方写缺什么、谁读的、什么时候读的、怎么量的，没有地方写“缺到什么程度就不缺了”。读者能看见我们缺什么，从这张表看不见什么能让我们不缺。各行读取日期：2026-12-06（29 行）。所有行都是同一天，所以这张表只有一个时间戳，而不是 29 个：它无法显示任何一行在整表读过之后又被读过。
+一行是 69 个字段的记录。其中没有任何一个字段写“缺口在什么条件下会关上”：这记录有地方写缺什么、谁读的、什么时候读的、怎么量的，没有地方写“缺到什么程度就不缺了”。读者能看见我们缺什么，从这张表看不见什么能让我们不缺。各行读取日期：2026-12-08（29 行）。所有行都是同一天，所以这张表只有一个时间戳，而不是 29 个：它无法显示任何一行在整表读过之后又被读过。
 每行背后的引文从 86 字到 316 字，中间那行 137 字。其中 10 / 29 行的引文短于 120 字——也就是短于本检查器判定“一句被截短”的那条线——这几行的主张就落在半句上，而这张表没有说每句引文是按多大的主张挑的（ai-act-12、concord-journal、macaroons、openfga、rge-bench、scorecard、sigstore-rekor、touchstone、vc-dm-2、verievals）。
 引文在哪里结束，是我们剪的，不是文档给的：25 / 29 行停在句号上，4 行越过句号、在半句上就停了（agt-audit-compliance、ai-act-12、concord-journal、sigstore-rekor）。 表还给每句引文标了“一句”或“一段”：这个标记现在是从文字里算出来的，不是判出来的——只有页面自己写成一段、开头是大写、结尾是句号、里面不含第二句，才算“一句”。21 / 29 行标为一句，它们每一行都是这样。标为“一段”的 8 行是其余那些，各行都注明了理由：agt-audit-compliance、ai-act-12、concord-journal、sigstore-rekor 没通过这三项里的至少一项，falsify、spdx-3-completeness 是页面在句号之外的地方起的头，assay-metrics、touchstone 是被页面在两个块之间切开的，开头那个大写属于标题、不属于这句话。现在读者可以用这个标记反过来预测文字：标为“一句”的每一行都是能通过测试的单段；标为“一段”的行，要么不是这样的单段，要么是页面在句号之外起的头，要么是被页面在标题那里切开的。
 一条引用会不会在读者手里变，看它的地址：10 / 29 个网址带着版本号——RFC 编号、草案修订号、发布标签、版本号或记录号（agt-audit-compliance、assay-metrics、c2pa-2-2、rfc9396、rfc9943、rge-bench、scitt-ai-receipt、touchstone、vc-dm-2、wimse_chain）；另外 19 个网址什么版本都没带（aat、ai-act-12、aip、aivs、allowly-readme、biscuit、concord-journal、falsify、in-toto-threshold、macaroons、openfga、scorecard、sigstore-policy-controller、sigstore-rekor、slsa、spdx-3-completeness、spire、tuf-threshold、verievals），读者明天打开看到的可能是另一段文本，而这张表在那天只能告诉他我们读到的是什么。而网址里带版本号也只是一个字符串：这里没有任何一步去问服务器，它今天给的还是不是那天给的那一份。
@@ -214,7 +214,7 @@ Conceptual 15 行（带映射 3，引文与缺口句之间隔 0-393 字）；Par
 
 每种缺口靠几行撑着，记在册上：no_verifier 靠 6 行（assay-metrics、rfc9943、scitt-ai-receipt、touchstone、vc-dm-2、wimse_chain）；no_transparency_log 靠 4 行（agt-audit-compliance、concord-journal、sigstore-rekor、verievals）；no_execution 靠 3 行（ai-act-12、aip、allowly-readme）；no_threshold 靠 3 行（falsify、in-toto-threshold、tuf-threshold）；no_binding 靠 2 行（c2pa-2-2、spdx-3-completeness）；no_deployment 靠 2 行（sigstore-policy-controller、spire）；no_implementation 靠 2 行（biscuit、rge-bench）；no_parser 靠 2 行（aat、rfc9396）；no_analysis 靠 1 行（macaroons）；no_mapping 靠 1 行（aivs）；no_provenance 靠 1 行（slsa）；no_runtime 靠 1 行（openfga）；no_weights 靠 1 行（scorecard）。5 / 13 种只靠一行（no_analysis、no_mapping、no_provenance、no_runtime、no_weights）；对这些种类说一句关于“这类”的话，其实就是说一个页面。
 
-每行被读过几次也记在册上：29 行里 0 行只读过一次（无）；读得最少的一行 4 次，最多的一行 20 次。只读一次，就是对别人页面的单次一瞥，这张表把是哪几行说出来。
+每行被读过几次也记在册上：29 行里 0 行只读过一次（无）；读得最少的一行 5 次，最多的一行 21 次。只读一次，就是对别人页面的单次一瞥，这张表把是哪几行说出来。
 
 4 / 29 行的整个页面正文不到三个标记块：scitt-ai-receipt（1）、in-toto-threshold（1）、verievals（1）、spdx-3-completeness（1）。这些行上的块数说的是标记有多粗，不是段落，本页任何一句都不该被读成对它们段落的判断。
 
@@ -271,6 +271,6 @@ Conceptual 15 行（带映射 3，引文与缺口句之间隔 0-393 字）；Par
 | Concord (Softsensor) | peer | 片段 | 90 | …anch at landing | “Hash-chained journal of lifecycle operations; one ed25519 attestation signs the chain head” | “Every lifecycle transition is attributed to a specific agent, under a specific reviewer, in an append-only journal — so multi-agent work can be replayed and audited.” | missing_anchor | The passed-over sentence says who is credited for each transition; the chosen sentence says what is signed, which is the object this row compares. | no_transparency_log | 没有提到 | “one ed25519 attestation signs the chain head” | supports that a single signature covers the head of the chain rather than each entry, and that the provider itself limits the journal to lifecycle operations; it says nothing about how a reader would know the head it was given is the newest one |
 | Microsoft Agent Governance Toolkit, v3.6.0 release notes | peer | 片段 | 137 | …ing Propagation | “ADR-0017: Merkle Audit Chain ADR-0018: Reconstructible Decision BOM ADR-0019: OTel Event Sink Pattern ADR-0020: Circuit Breaker for Sinks” | “Security Hardening Sprint ¶ 319 fixes including: - Path traversal guards across SRE, signing, and spec modules - SSRF blocklist expansion” | missing_anchor | The passed-over run is a hardening changelog with no record shape in it; the chosen run names the records themselves, which is what this row compares. | no_transparency_log | 没有提到 | “Reconstructible Decision BOM” | supports that these four decision records exist as separate published items; it says nothing about whether any of them is implemented, or what a decision bill of materials must contain |
 | Allowly Receipt Format, README, verifier version 5.1.0 | peer | 整句 | 134 | …r not_checked . | “It does not prove final transaction enforcement, input truth, human approval, provider execution or full receipt-history completeness.” | “Package publication and runtime deployment are separate release steps.” | different_subject（publication） | The passed-over sentence is about release engineering for their own package - true, checkable, and about nothing this bench compares. The chosen one names the unproven links themselves, which is the only reason this row exists. | no_execution | 提到 | “provider execution” | supports that the neighbour states, in one sentence and in its own words, exactly which links of the chain its receipts leave unproven; it says nothing about whether our ledger closes any of them |
-缺口什么时候会关上：这张表原来没有一栏能写这件事，现在每一行都写下一个读者可以去看的实物，而不是一句承诺。共 29 行、13 类缺口：8 行要等第三方；19 行要等该工作的作者；1 行要等任何跑过它的人；1 行我们自己就能补。逐类与它们的行：no_analysis（macaroons）；no_binding（c2pa-2-2、spdx-3-completeness）；no_deployment（sigstore-policy-controller、spire）；no_execution（ai-act-12、aip、allowly-readme）；no_implementation（biscuit、rge-bench）；no_mapping（aivs）；no_parser（aat、rfc9396）；no_provenance（slsa）；no_runtime（openfga）；no_threshold（falsify、in-toto-threshold、tuf-threshold）；no_transparency_log（agt-audit-compliance、concord-journal、sigstore-rekor、verievals）；no_verifier（assay-metrics、rfc9943、scitt-ai-receipt、touchstone、vc-dm-2、wimse_chain）；no_weights（scorecard）。每一类的具体条件以英文页为准，这一页不译它们——译了就得有人对着原文核对，而我们没有这个人。没有一类会因为“路线图说要做”而关上。页面最后一次读是 2026-12-06：0 行记下了已观察到的关上，其余 29 行还在等；这张表没有说任何一个已经关上了。
+缺口什么时候会关上：这张表原来没有一栏能写这件事，现在每一行都写下一个读者可以去看的实物，而不是一句承诺。共 29 行、13 类缺口：8 行要等第三方；19 行要等该工作的作者；1 行要等任何跑过它的人；1 行我们自己就能补。逐类与它们的行：no_analysis（macaroons）；no_binding（c2pa-2-2、spdx-3-completeness）；no_deployment（sigstore-policy-controller、spire）；no_execution（ai-act-12、aip、allowly-readme）；no_implementation（biscuit、rge-bench）；no_mapping（aivs）；no_parser（aat、rfc9396）；no_provenance（slsa）；no_runtime（openfga）；no_threshold（falsify、in-toto-threshold、tuf-threshold）；no_transparency_log（agt-audit-compliance、concord-journal、sigstore-rekor、verievals）；no_verifier（assay-metrics、rfc9943、scitt-ai-receipt、touchstone、vc-dm-2、wimse_chain）；no_weights（scorecard）。每一类的具体条件以英文页为准，这一页不译它们——译了就得有人对着原文核对，而我们没有这个人。没有一类会因为“路线图说要做”而关上。页面最后一次读是 2026-12-08：0 行记下了已观察到的关上，其余 29 行还在等；这张表没有说任何一个已经关上了。
 
 <!-- quotes:end -->
