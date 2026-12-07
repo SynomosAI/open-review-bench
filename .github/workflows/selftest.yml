@@ -101,6 +101,13 @@ jobs:
       - name: interoperability table
         run: python3 interop/conformance.py
 
+      - name: two engines, one shape, no agreement
+        run: |
+          python3 interop/engine.py --selftest
+          python3 interop/engine.py --check
+          python3 interop/merge.py --selftest
+          python3 interop/merge.py --check
+
       - name: every card survives a lookalike
         run: python3 twin_check.py
 

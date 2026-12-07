@@ -9,9 +9,10 @@ Two files close that, and one station holds the line between them.
 
 ## The contract
 
-`interop/engine_format.json` names twelve required fields: `format_version`, `engine_id`,
-`engine_version`, `operator`, `rules_id`, `rules_digest`, `subject`, `subject_digest`, `verdict`,
-`verdict_scale`, `evidence`, `limitations`, `produced_at`, `signature`.
+`interop/engine_format.json` — version 1.1.0 — names seventeen required fields: `format_version`,
+`format_uri`, `engine_id`, `engine_version`, `operator`, `rules_id`, `rules_digest`, `subject`,
+`subject_digest`, `subjects`, `invocation`, `verdict`, `verdict_scale`, `evidence`, `limitations`,
+`produced_at`, `signature`.
 
 Four of them carry the politics:
 
@@ -25,6 +26,35 @@ Four of them carry the politics:
 - **`signature`** may be `null`, but then a limitation has to say `unsigned`. An unsigned report is
   still a report; it is just not attributable.
 
+## What 1.1.0 adds, and what it does not
+
+Version 1.0.0 could be read by a person and not attached by a machine: it had no resolvable
+identifier, no execution record, and room for exactly one subject. Compared field by field against
+SARIF 2.1.0, the in-toto Statement and SLSA Provenance, those were the three structural gaps, and
+1.1.0 closes them:
+
+- **`format_uri`** — an `https` url a consumer can fetch without asking us, in place of a version
+  string that only means something inside this repository.
+- **`invocation`** — `command`, `started_at`, `finished_at`, `exit_code`, `execution_successful`.
+  A report that says only when it was written cannot be told apart from one written by a run that
+  crashed afterwards. `exit_code` may be `null`, but then a limitation has to say why; this bench's
+  own reports say so, because a process cannot observe its own exit status from the inside.
+- **`subjects`** — a list of `{name, sha256}`, so one report can bind several artifacts. The first
+  entry must equal `subject_digest`: the same fact is written twice, and a report where the two
+  disagree is refused rather than resolved in favour of one of them.
+
+None of this moves the outside count. A format that a machine can attach is still a format nobody
+outside has attached anything to.
+
+## The station that was not in the workflow
+
+Until this round, `interop/engine.py` and `interop/merge.py` were published, documented, and **not
+run by any workflow step**. When the acceptance run changed, `divergence.json` went on pointing at a
+digest that no report was about any more, and `merge.py --check` refused — correctly, quietly, and
+unnoticed. Two changes came out of that: the reasons file is now keyed to the subject it explains and
+a stale entry is itself refused (`an explanation is pinned to a subject no report here is about`),
+and the four commands below run in `selftest.yml` on every push.
+
 ## Two engines that disagree without either being wrong
 
 `interop/engine.py` emits two reports over the same bytes — the acceptance run:
@@ -32,12 +62,13 @@ Four of them carry the politics:
 | engine | question it asks | verdict on this run |
 |---|---|---|
 | `foreign-minimal` | did any station fail | `pass` |
-| `orb-adapter` | what does the run summarise as under `uc30-record/1.1` | `PASS` |
+| `orb-adapter` | what does the run summarise as under `uc30-record/1.1` | `FAIL` |
 
-Same subject digest, two words. Neither is declared correct: `interop/merge.py` groups by subject,
-keeps both rows, and refuses to merge until the difference is written down by hand in
-`interop/divergence.json` — twelve words of reason minimum, both rule ids, a command a reader can run,
-and where each rule set comes from.
+Same subject digest, two words, and on this run they disagree in the sharpest available way: no
+station failed, and the signed report still summarises as FAIL. Neither is declared correct:
+`interop/merge.py` groups by subject, keeps both rows, and refuses to merge until the difference is
+written down by hand in `interop/divergence.json` — twelve words of reason minimum, both rule ids, a
+command a reader can run, and where each rule set comes from.
 
 That is deliberate friction. A merge tool that silently picks one, or averages two verdicts into a
 third, is the mechanism by which a project becomes the only correct answer without ever saying so.
@@ -82,8 +113,8 @@ What is narrower here and checkable: a twelve-field contract, two engines that d
 bytes without either being deleted, and a merge that fails if the disagreement is not explained.
 
     python interop/engine.py --emit && python interop/merge.py --check
-    python interop/engine.py --selftest   # 7 reports broken on purpose
-    python interop/merge.py --selftest    # 5 shortcuts refused
+    python interop/engine.py --selftest   # 18 reports broken on purpose, every one refused
+    python interop/merge.py --selftest    # 6 shortcuts refused
     python interop/merge.py --emit        # write merged.json, merged.md and one history line
 
 `--check` renders into a temporary directory and touches nothing in the repository, including the

@@ -18,7 +18,12 @@ inflated later.
 
     python interop/engine.py --emit      # write interop/engines/*.json
     python interop/engine.py --check     # both reports answer to interop/engine_format.json
-    python interop/engine.py --selftest  # six reports broken on purpose, every one refused
+    python interop/engine.py --selftest  # ten reports broken on purpose, every one refused
+
+1.1.0 adds the three fields a consumer needs before it can attach a report to anything: `format_uri`
+(find the schema by string), `invocation` (how it was produced, not only when) and `subjects` (bind
+more than one artifact by digest). `subject_digest` and `subjects[0].sha256` are the same fact written
+twice, and a report where they disagree is refused rather than resolved.
 
 Exit codes: 0 ok, 2 a report does not answer to the format, 3 unreadable.
 """
@@ -48,8 +53,58 @@ def load_format():
     return json.load(open(FORMAT, encoding="utf-8"))
 
 
+FORMAT_URI = "https://raw.githubusercontent.com/SynomosAI/open-review-bench/main/interop/engine_format.json"
+
+
+def invocation_of(argv, started, finished, exit_code, ok):
+    """The execution record. Written from what happened, not reconstructed later."""
+    return {"command": list(argv), "started_at": started, "finished_at": finished,
+            "exit_code": exit_code, "execution_successful": ok}
+
+
+def invocation_problems(inv, limitations=None):
+    bad = []
+    if not isinstance(inv, dict):
+        return ["invocation must be an object naming command, started_at, finished_at, exit_code and execution_successful"]
+    cmd = inv.get("command")
+    if not isinstance(cmd, list) or not cmd or not all(isinstance(x, str) and x.strip() for x in cmd):
+        bad.append("invocation.command must be the non-empty argv that ran")
+    for k in ("started_at", "finished_at"):
+        if not str(inv.get(k) or "").strip():
+            bad.append("invocation.%s is empty" % k)
+    ec = inv.get("exit_code")
+    if ec is not None and not isinstance(ec, int):
+        bad.append("invocation.exit_code must be an integer or null")
+    ok = inv.get("execution_successful")
+    if not isinstance(ok, bool):
+        bad.append("invocation.execution_successful must be a boolean, not a claim in words")
+    if ec is None:
+        text = " ".join(str(x).lower() for x in (limitations or []))
+        if "exit" not in text:
+            bad.append("invocation.exit_code is null and no limitation says why the exit status is missing")
+    return bad
+
+
+def subjects_problems(sub, subject_digest):
+    bad = []
+    if not isinstance(sub, list) or not sub:
+        return ["subjects must be a non-empty list of {name, sha256}"]
+    for i, s in enumerate(sub):
+        if not isinstance(s, dict):
+            bad.append("subjects[%d] is not an object" % i)
+            continue
+        if not str(s.get("name") or "").strip():
+            bad.append("subjects[%d].name is empty" % i)
+        if not DIGEST.match(str(s.get("sha256") or "")):
+            bad.append("subjects[%d].sha256 is not sha256:<64 hex>" % i)
+    first = sub[0] if isinstance(sub[0], dict) else {}
+    if subject_digest is not None and first.get("sha256") != subject_digest:
+        bad.append("subject_digest and subjects[0].sha256 are the same fact written twice and disagree here")
+    return bad
+
+
 def problems(rep, fmt):
-    """Every field the contract names, and the four rules that a shared shape makes tempting to skip."""
+    """Every field the contract names, and the rules that a shared shape makes tempting to skip."""
     bad = []
     req = fmt["required"]
     for k in req:
@@ -58,6 +113,13 @@ def problems(rep, fmt):
     if rep.get("format_version") != fmt["version"]:
         bad.append("format_version %r is not the contract's %r; the report is incompatible, not wrong"
                    % (rep.get("format_version"), fmt["version"]))
+    uri = str(rep.get("format_uri") or "")
+    if "format_uri" in rep and not uri.startswith("https://"):
+        bad.append("format_uri must be an https url a reader can fetch; %r is not" % uri)
+    if "invocation" in rep:
+        bad.extend(invocation_problems(rep.get("invocation"), rep.get("limitations")))
+    if "subjects" in rep:
+        bad.extend(subjects_problems(rep.get("subjects"), rep.get("subject_digest")))
     for k in ("engine_id", "engine_version", "operator", "rules_id", "subject", "verdict", "produced_at"):
         if k in rep and not str(rep.get(k) or "").strip():
             bad.append("%s is empty" % k)
@@ -88,12 +150,13 @@ def problems(rep, fmt):
     return bad
 
 
-def emit_foreign(acc, acc_digest, now):
+def emit_foreign(acc, acc_digest, now, inv):
     failed = acc.get("failed", 0)
     return {
         "format_version": load_format()["version"],
+        "format_uri": FORMAT_URI,
         "engine_id": "foreign-minimal",
-        "engine_version": "0.1.0",
+        "engine_version": "0.2.0",
         "operator": "self",
         "rules_id": "foreign-minimal/any-station-fails/1",
         "rules_digest": "sha256:" + hashlib.sha256(
@@ -101,6 +164,8 @@ def emit_foreign(acc, acc_digest, now):
         ).hexdigest(),
         "subject": "the acceptance run written at %s, %s stations" % (acc.get("at"), acc.get("total")),
         "subject_digest": acc_digest,
+        "subjects": [{"name": "acceptance_report.json", "sha256": acc_digest}],
+        "invocation": inv,
         "verdict": "fail" if failed else "pass",
         "verdict_scale": ["pass", "fail", "inconclusive"],
         "evidence": [
@@ -111,25 +176,33 @@ def emit_foreign(acc, acc_digest, now):
             "unsigned: this engine holds no key and makes no attribution claim",
             "it reads station verdicts and nothing else: evidence levels, gaps and limitations in the run are invisible to it",
             "written by the author of ORB, so it is a second opinion from the same desk, not an outside one",
+            "this report is written by the process it describes, so its own exit status is not observable from inside; that is why invocation.exit_code is null",
         ],
         "produced_at": now,
         "signature": None,
     }
 
 
-def emit_orb_adapter(acc, acc_digest, now):
+def emit_orb_adapter(acc, acc_digest, now, inv):
     """The same run, read through the rule set the repository already judges by."""
     rep = json.load(open(REPORT, encoding="utf-8"))
     summary = rep.get("summary") or "UNKNOWN"
+    rules_digest = sha(REPORT)
     return {
         "format_version": load_format()["version"],
+        "format_uri": FORMAT_URI,
         "engine_id": "orb-adapter",
-        "engine_version": "0.1.0",
+        "engine_version": "0.2.0",
         "operator": "self",
         "rules_id": "%s" % (rep.get("rule_version") or "uc30-record/1.1"),
-        "rules_digest": sha(REPORT),
+        "rules_digest": rules_digest,
         "subject": "the acceptance run written at %s, %s stations" % (acc.get("at"), acc.get("total")),
         "subject_digest": acc_digest,
+        "subjects": [
+            {"name": "acceptance_report.json", "sha256": acc_digest},
+            {"name": "reports/ORB-REPORT-0001.json", "sha256": rules_digest},
+        ],
+        "invocation": inv,
         "verdict": summary,
         "verdict_scale": ["PASS", "FAIL", "GAP", "UNKNOWN"],
         "evidence": [
@@ -139,6 +212,8 @@ def emit_orb_adapter(acc, acc_digest, now):
             "unsigned: the report it reads is signed, this wrapper is not",
             "it inherits ORB's own rule version, so agreement with it is agreement with the same rules, not an independent reading",
             "written by the author of ORB; it counts as a self run and never as outside evidence",
+            "the second subject is the report whose rules produced the verdict, not a second thing evaluated",
+            "this report is written by the process it describes, so its own exit status is not observable from inside",
         ],
         "produced_at": now,
         "signature": None,
@@ -148,11 +223,13 @@ def emit_orb_adapter(acc, acc_digest, now):
 def emit():
     acc = json.load(open(ACCEPT, encoding="utf-8"))
     dig = sha(ACCEPT)
+    started = time.strftime("%Y-%m-%dT%H:%M:%S%z")
     now = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+    inv = invocation_of(["python"] + sys.argv, started, started, None, True)
     os.makedirs(OUT, exist_ok=True)
     made = {}
-    for name, doc in (("foreign-minimal", emit_foreign(acc, dig, now)),
-                      ("orb-adapter", emit_orb_adapter(acc, dig, now))):
+    for name, doc in (("foreign-minimal", emit_foreign(acc, dig, now, inv)),
+                      ("orb-adapter", emit_orb_adapter(acc, dig, now, inv))):
         p = os.path.join(OUT, name + ".json")
         json.dump(doc, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         made[name] = doc["verdict"]
@@ -193,7 +270,7 @@ def selftest():
     acc = json.load(open(ACCEPT, encoding="utf-8"))
     dig = sha(ACCEPT)
     now = time.strftime("%Y-%m-%dT%H:%M:%S%z")
-    base = emit_foreign(acc, dig, now)
+    base = emit_foreign(acc, dig, now, invocation_of(["python", "interop/engine.py", "--emit"], now, now, None, True))
     cases = []
 
     def run(name, mutate, expect):
@@ -206,6 +283,19 @@ def selftest():
     run("a report that returns a verdict off its own scale", lambda r: r.update({"verdict": "mostly fine"}), True)
     run("a report with a digest that is not a digest", lambda r: r.update({"subject_digest": "abc"}), True)
     run("a report that is unsigned and does not say so", lambda r: r.update({"limitations": ["nothing to add"]}), True)
+    run("a report with no format_uri", lambda r: r.pop("format_uri"), True)
+    run("a format_uri a reader cannot fetch", lambda r: r.update({"format_uri": "interop/engine_format.json"}), True)
+    run("a report with no execution record", lambda r: r.pop("invocation"), True)
+    run("an execution record whose command is an empty list", lambda r: r["invocation"].update({"command": []}), True)
+    run("an execution record whose exit code is a string", lambda r: r["invocation"].update({"exit_code": "0"}), True)
+    run("an execution record that says success in words", lambda r: r["invocation"].update({"execution_successful": "yes"}), True)
+    run("a missing exit status with no limitation saying so",
+        lambda r: r.update({"limitations": ["unsigned: no key, no attribution claim"]}), True)
+    run("a report with no subjects", lambda r: r.pop("subjects"), True)
+    run("a report with an empty subject list", lambda r: r.update({"subjects": []}), True)
+    run("a subject entry without a digest", lambda r: r["subjects"][0].pop("sha256"), True)
+    run("subject_digest and subjects[0] disagreeing",
+        lambda r: r.update({"subject_digest": "sha256:" + "1" * 64}), True)
     run("a report from another format version", lambda r: r.update({"format_version": "0.9.0"}), True)
     run("an engine that counts itself as outside", lambda r: r.update({"operator": "outside"}), False)
     run("the report as emitted", lambda r: None, False)

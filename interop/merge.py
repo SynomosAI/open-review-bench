@@ -107,6 +107,12 @@ def problems(rs, div):
             bad.append("subject %s: divergence must name a command a reader can run" % key[:18])
         if not (entry.get("provenance") or "").strip():
             bad.append("subject %s: divergence must say where the two rule sets come from" % key[:18])
+    used = set(groups(rs))
+    for key, entry in div.items():
+        if key in used:
+            continue
+        bad.append("divergence entry %s is pinned to a subject no report here is about; a stale explanation is a correction that was never re-read"
+                   % key[:18])
     return bad
 
 
@@ -213,6 +219,8 @@ def selftest():
     run("a reason of five words", lambda a: None, lambda d: [d[k].update({"why": "they read it differently"}) for k in d], True)
     run("a reason with one rule id", lambda a: None, lambda d: [d[k].update({"rules": d[k]["rules"][:1]}) for k in d], True)
     run("a reason with no command", lambda a: None, lambda d: [d[k].update({"command": ""}) for k in d], True)
+    run("an explanation pinned to a subject no report is about",
+        lambda a: None, lambda d: d.update({"sha256:" + "2" * 64: dict(list(d.values())[0])}), True)
     run("an inspection of the files as they stand", lambda a: None, lambda d: None, False)
     ok = True
     for name, got, expect in cases:
