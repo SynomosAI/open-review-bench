@@ -2550,16 +2550,25 @@ def verify_report(out, md_text, out_dir):
 
 def verifier_selftest():
     """Three broken pairs and one good one: the reader has to refuse what a hand would write."""
+    st = [{"id": station_id("a"), "station": "a", "status": "PASS", "ok": True, "detail": "d"},
+          {"id": station_id("b"), "station": "b", "status": "FAIL", "ok": False, "detail": "d"},
+          {"id": station_id("c"), "station": "c", "status": "NOT_APPLICABLE", "ok": None, "detail": "d"}]
+    # A fixture has to carry what a real report carries. It cannot borrow the run's hashes - those
+    # name the run's own stations and rules - so the three are derived here from the three stations
+    # above and from the rule files on disk, the same way a run derives them. Without that, the
+    # reader refuses the good case for a true reason and the test reads as if the reader were broken.
+    env, env_fp = environment()
+    b = rules_block()
+    b.update({"tested_commit_sha": "a" * 40, "tree_dirty": False, "run_id": "1",
+              "workflow": "selftest", "ref": "refs/heads/main", "python": "3.13.0",
+              "platform": "linux", "started_at": "2026-12-08T00:00:00+0800",
+              "finished_at": "2026-12-08T00:01:00+0800", "plan_hash": plan_hash(st),
+              "environment": env, "environment_fingerprint": env_fp})
     good_out = {"schema": "orb.acceptance/2",
                 "at": "2026-12-08T00:00:00+0800",
-                "binding": {"tested_commit_sha": "a" * 40, "tree_dirty": False, "run_id": "1",
-                            "workflow": "selftest", "ref": "refs/heads/main", "python": "3.13.0",
-                            "platform": "linux", "started_at": "2026-12-08T00:00:00+0800",
-                            "finished_at": "2026-12-08T00:01:00+0800"},
+                "binding": b,
                 "status_counts": {"PASS": 1, "FAIL": 1, "NOT_APPLICABLE": 1, "UNKNOWN": 0, "BLOCKED": 0},
-                "stations": [{"id": station_id("a"), "station": "a", "status": "PASS", "ok": True, "detail": "d"},
-                              {"id": station_id("b"), "station": "b", "status": "FAIL", "ok": False, "detail": "d"},
-                              {"id": station_id("c"), "station": "c", "status": "NOT_APPLICABLE", "ok": None, "detail": "d"}],
+                "stations": st,
                 "passed": 1, "skipped": 1, "failed": 1, "not_applicable": 1, "total": 3,
                 "answered_not_a_boolean": []}
     good_md = "\n".join([
