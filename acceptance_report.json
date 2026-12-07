@@ -1,16 +1,16 @@
 {
  "schema": "orb.acceptance/2",
- "at": "2026-12-08T03:55:50+0800",
+ "at": "2026-12-08T04:04:52+0800",
  "binding": {
-  "rule_version": "rules-d6c0edf6",
+  "rule_version": "rules-b27709a7",
   "rules": [
    {
     "path": "acceptance.py",
-    "sha256": "a1119798b64a2ea59d399285cf08bd0ec24ed8e20fa03971a922d600af96558f"
+    "sha256": "afc8a9426d88f698e66bc3f6cadaf40b29a495fd7349b2123806342edeb68481"
    },
    {
     "path": "requirements/requirements.json",
-    "sha256": "f1335a8827a0e63c8190c512e2fec249308d4a3c86db36aca82e532b6c2b76a9"
+    "sha256": "1032920b2da1be1db7a090099c9e05b2788a750be5a2c84dbc0832f431e80503"
    },
    {
     "path": "governance/rule_changes.json",
@@ -26,15 +26,15 @@
   },
   "environment_fingerprint": "env-2f033377",
   "plan_hash": "sha256:8c30604ab03cfd21",
-  "tested_commit_sha": "79692e91b02968a6ae1b85bb7917cb230e62e62e",
+  "tested_commit_sha": "b80944713e4c73eee229d18ae07b7c0fcd5388a6",
   "tree_dirty": true,
-  "run_id": "local-2026-12-08T03:53:56+0800",
+  "run_id": "local-2026-12-08T04:03:05+0800",
   "workflow": null,
   "ref": null,
   "python": "3.12.10",
   "platform": "win32",
-  "started_at": "2026-12-08T03:53:56+0800",
-  "finished_at": "2026-12-08T03:55:50+0800"
+  "started_at": "2026-12-08T04:03:05+0800",
+  "finished_at": "2026-12-08T04:04:52+0800"
  },
  "status_counts": {
   "PASS": 51,
@@ -275,9 +275,9 @@
    "station": "lifecycle increment",
    "status": "PASS",
    "ok": true,
-   "detail": "239 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "241 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 239,
+    "events": 241,
     "problems": 0
    }
   },
@@ -434,9 +434,9 @@
    "station": "a report can be corrected without erasing it",
    "status": "PASS",
    "ok": true,
-   "detail": "239 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "241 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 239,
+    "events": 241,
     "problems": 0
    }
   },
@@ -445,7 +445,7 @@
    "station": "audit describes the run",
    "status": "PASS",
    "ok": true,
-   "detail": "6 audit files, commit 7a87b4e, 51 stations; 0 problems, 32/50 stations agree",
+   "detail": "6 audit files, commit 8928342, 51 stations; 0 problems, 32/50 stations agree",
    "extra": {
     "files": 6,
     "stations": 51
@@ -644,7 +644,7 @@
    "station": "a report must name the commit it ran on",
    "status": "PASS",
    "ok": true,
-   "detail": "the report names 79692e91b029, tree dirty, run local-2026-12-08T03:51:44+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
+   "detail": "the report names b80944713e4c, tree dirty, run local-2026-12-08T04:01:14+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
    "extra": {
     "selftest": 0,
     "structure": 0,
