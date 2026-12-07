@@ -766,7 +766,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "f33f6e9420fc1819e316bdffa74477707e73942acd60cfd210216b3237360936",
+      "sha256": "66edde17b6f1a7536df0bc9f6bbb96970d09b2ee1da927f0a2b4eec64978ec3c",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-07",
@@ -948,6 +948,10 @@
         {
           "on": "2026-12-07",
           "why": "station 52 judges the doctored copies against the report beside them when the reader has no checkout"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "the reconcile kept both binding implementations; the battery now also runs the interop binding contract"
         }
       ]
     },
