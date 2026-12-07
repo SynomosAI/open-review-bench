@@ -1,9 +1,9 @@
 {
  "report_id": "ORB-REPORT-0001",
  "project_id": "SynomosAI/open-review-bench",
- "commit_sha": "7f8ff1156fe7d8c3ccc1097163548b1072e561bb",
+ "commit_sha": "37a1a03587236074eb5d9513ef03ef2fb2ea14e5",
  "test_suite": "acceptance",
- "test_engine_version": "acceptance.py as committed at 7f8ff11",
+ "test_engine_version": "acceptance.py as committed at 37a1a03",
  "rule_version": "uc30-record/1.1",
  "execution_environment": {
   "python": "3.13.18",
@@ -11,7 +11,7 @@
  },
  "evidence_level": "E2",
  "authorization_status": "NOT_GRANTED",
- "timestamp": "2026-12-07T10:35:28+0800",
+ "timestamp": "2026-12-07T10:56:51+0800",
  "limitations": [
   "a maintainer ran this; E3 needs an outside party to repeat it and E4 needs an outside review, and the count of outside records on this bench is 0",
   "a case result says the station held, not that the check is the right check"
@@ -21,7 +21,7 @@
   "independent": false,
   "name": "Steven Zhao"
  },
- "summary": "PASS",
+ "summary": "FAIL",
  "cases": [
   {
    "test_case_id": "environment",
@@ -132,7 +132,7 @@
    "test_case_id": "lifecycle increment",
    "result": "PASS",
    "test_input_hash": "sha256:70b5bc23c0ebf80acfd69e0e936ace4f6b9bc13de1e4a3b5d642e702b117a4e2",
-   "test_output_hash": "sha256:4b4fecfc7aec4afb3775317738dd8e0a66a522b54c96fb4a1538caaab4eb70e6",
+   "test_output_hash": "sha256:02b385fc6d7299c4daa7e59bccf1b3f25f5aac9b6c0c0c797085802132951d65",
    "limitations": []
   },
   {
@@ -251,14 +251,14 @@
    "test_case_id": "a report can be corrected without erasing it",
    "result": "PASS",
    "test_input_hash": "sha256:430601302e8bee874ed379a61a1fcec9ec54d0308326b81a33413fb099b107ea",
-   "test_output_hash": "sha256:4b4fecfc7aec4afb3775317738dd8e0a66a522b54c96fb4a1538caaab4eb70e6",
+   "test_output_hash": "sha256:02b385fc6d7299c4daa7e59bccf1b3f25f5aac9b6c0c0c797085802132951d65",
    "limitations": []
   },
   {
    "test_case_id": "audit describes the run",
    "result": "PASS",
    "test_input_hash": "sha256:07e66186940241b7b4b3980ceeed81a85773c1bd3e9888e015e511d8cbba6af9",
-   "test_output_hash": "sha256:9d627a4c28179eec3f006ef0af564c0e2c44d322d735fe078a5d38752492b2d2",
+   "test_output_hash": "sha256:5a9f3328d18ae239112101deb65fb5a81323d72d8fc6b32942d9d1dc60ddbaee",
    "limitations": []
   },
   {
@@ -279,7 +279,7 @@
    "test_case_id": "the capability list is not larger than the evidence",
    "result": "PASS",
    "test_input_hash": "sha256:45fbf8e163d9e968f2fc9b36cec219677402a1579e2a9130de41e2cdc31f4be7",
-   "test_output_hash": "sha256:25ea87375460475eca1d984bbad30748c3476298b0b215570c11c8d5eed74bf2",
+   "test_output_hash": "sha256:840c412641e4d886a7098e266f97447eede152746dbc9efdc46ffd98b226e236",
    "limitations": []
   },
   {
@@ -358,6 +358,15 @@
    "test_input_hash": "sha256:bed5784b504d21b707309920bf080809654e3a371b0fb970f28fa23d0a242928",
    "test_output_hash": "sha256:bd2700016c91d7e900e554b1078b27476a297778c965ca454b38545869738fb1",
    "limitations": []
+  },
+  {
+   "test_case_id": "a claim of being better must run",
+   "result": "FAIL",
+   "test_input_hash": "sha256:e00a4d9432becc56ba13c8eebc0c6507379529c40b4c6a892dadd39227eb4aa6",
+   "test_output_hash": "sha256:80520b17c09ca5539adb5f04a2bcccd604a4efcbe54f1c62f5ebd292e1d5c146",
+   "limitations": [
+    "see the detail text above"
+   ]
   }
  ],
  "evidence_refs": [

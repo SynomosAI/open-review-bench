@@ -547,7 +547,7 @@
   }
  },
  "commands": {
-  "count": 128,
+  "count": 129,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -559,6 +559,7 @@
     "trust_transparency_report.md"
    ],
    "acceptance.py --ci": [
+    "COMPETITORS.md",
     "docs/test-validity.md",
     "docs/test-validity.zh-CN.md",
     "validity/test-quality-report.md"
@@ -591,6 +592,7 @@
     "audit/reproducibility-report.md"
    ],
    "autonomy/scenarios.py --check": [
+    "COMPETITORS.md",
     "trust_transparency_report.md"
    ],
    "autonomy/scenarios.py --run": [
@@ -599,9 +601,11 @@
    ],
    "competitors/check.py --check": [
     "docs/what-an-action-is.md",
-    "docs/what-an-action-is.zh-CN.md"
+    "docs/what-an-action-is.zh-CN.md",
+    "trust_transparency_report.md"
    ],
    "complexity/complexity.py --check": [
+    "COMPETITORS.md",
     "STATUS.md",
     "complexity_review.md",
     "docs/complexity.md",
@@ -618,6 +622,7 @@
     "trust_transparency_report.md"
    ],
    "delegation/chain_check.py --check": [
+    "COMPETITORS.md",
     "docs/delegation.md",
     "docs/delegation.zh-CN.md",
     "trust_transparency_report.md"
@@ -668,6 +673,7 @@
     "STATUS.zh-CN.md"
    ],
    "envmatrix/matrix.py --check": [
+    "COMPETITORS.md",
     "trust_transparency_report.md"
    ],
    "envmatrix/matrix.py --compare": [
@@ -751,6 +757,9 @@
     "outreach/FG-TIDA-input-draft.md",
     "outreach/FG-TIDA-input-draft.zh-CN.md"
    ],
+   "interop/engine.py --check": [
+    "COMPETITORS.md"
+   ],
    "interop/engine.py --check --emit": [
     "docs/engine-interop.md",
     "docs/engine-interop.zh-CN.md",
@@ -816,6 +825,7 @@
     "docs/runbook-proof-gap.md"
    ],
    "ip/ip.py --check": [
+    "COMPETITORS.md",
     "STATUS.md",
     "contributor_rights_policy.md",
     "docs/intellectual-property.md",
@@ -957,6 +967,7 @@
     "docs/ledger-checkpoint.zh-CN.md"
    ],
    "reports/lifecycle.py --check": [
+    "COMPETITORS.md",
     "STATUS.md",
     "docs/report-correction.md",
     "docs/report-correction.zh-CN.md"
@@ -1026,6 +1037,7 @@
     "MASTER_SPECIFICATION.md"
    ],
    "trust/trust.py --check": [
+    "COMPETITORS.md",
     "STATUS.md",
     "trust_transparency_report.md"
    ],
@@ -1112,6 +1124,7 @@
     "STATUS.md"
    ],
    "validity/quality.py --check": [
+    "COMPETITORS.md",
     "trust_transparency_report.md"
    ]
   }
