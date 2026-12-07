@@ -1,20 +1,44 @@
 {
  "schema": "orb.acceptance/2",
- "at": "2026-12-08T00:56:37+0800",
+ "at": "2026-12-08T02:55:25+0800",
  "binding": {
-  "tested_commit_sha": "62d6a16496c42070987643c4bee791e9a30ca448",
+  "rule_version": "rules-7e3776cd",
+  "rules": [
+   {
+    "path": "acceptance.py",
+    "sha256": "d2a7a842ecfc62c9917a5a424a899bc44aec6c0dd983e039a4b4828b9bfc94bc"
+   },
+   {
+    "path": "requirements/requirements.json",
+    "sha256": "7ff2ecb62424b55c53f48acd54b8c3489ce0e858e9ba9a9867e3e4a1f87b4f14"
+   },
+   {
+    "path": "governance/rule_changes.json",
+    "sha256": "c82d5d1eac45c8a0436722af0c78aac04724634af493bea1975d88d9b5d78487"
+   }
+  ],
+  "environment": {
+   "implementation": "CPython",
+   "version": "3.12.10",
+   "platform": "win32",
+   "machine": "AMD64",
+   "encoding": "utf-8"
+  },
+  "environment_fingerprint": "env-2f033377",
+  "plan_hash": "sha256:8c30604ab03cfd21",
+  "tested_commit_sha": "b7f6fc876c7f0e33fde6ce558a9fd006aae792ad",
   "tree_dirty": true,
-  "run_id": "local-2026-12-08T00:54:59+0800",
+  "run_id": "local-2026-12-08T02:53:32+0800",
   "workflow": null,
   "ref": null,
-  "python": "3.13.18",
+  "python": "3.12.10",
   "platform": "win32",
-  "started_at": "2026-12-08T00:54:59+0800",
-  "finished_at": "2026-12-08T00:56:37+0800"
+  "started_at": "2026-12-08T02:53:32+0800",
+  "finished_at": "2026-12-08T02:55:25+0800"
  },
  "status_counts": {
-  "PASS": 51,
-  "FAIL": 0,
+  "PASS": 47,
+  "FAIL": 4,
   "NOT_APPLICABLE": 0,
   "UNKNOWN": 0,
   "BLOCKED": 0
@@ -25,7 +49,7 @@
    "station": "environment",
    "status": "PASS",
    "ok": true,
-   "detail": "python 3.13.18, cryptography 51.0.1",
+   "detail": "python 3.12.10, cryptography 49.0.0",
    "extra": {}
   },
   {
@@ -251,9 +275,9 @@
    "station": "lifecycle increment",
    "status": "PASS",
    "ok": true,
-   "detail": "221 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "224 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 221,
+    "events": 224,
     "problems": 0
    }
   },
@@ -376,10 +400,10 @@
    "station": "the bench finds its own contradictions",
    "status": "PASS",
    "ok": true,
-   "detail": "10 checks, 1 gaps; 10 check(s), 1 gap(s); 0 problem; self-test 7/7",
+   "detail": "10 checks, 2 gaps; 10 check(s), 2 gap(s); 0 problem; self-test 7/7",
    "extra": {
     "checks": 10,
-    "gaps": 1,
+    "gaps": 2,
     "problems": 0
    }
   },
@@ -410,9 +434,9 @@
    "station": "a report can be corrected without erasing it",
    "status": "PASS",
    "ok": true,
-   "detail": "221 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "224 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 221,
+    "events": 224,
     "problems": 0
    }
   },
@@ -421,7 +445,7 @@
    "station": "audit describes the run",
    "status": "PASS",
    "ok": true,
-   "detail": "6 audit files, commit 786cff4, 51 stations; 0 problems, 32/50 stations agree",
+   "detail": "6 audit files, commit b1d45e3, 51 stations; 0 problems, 32/50 stations agree",
    "extra": {
     "files": 6,
     "stations": 51
@@ -430,9 +454,9 @@
   {
    "id": "st-75ec34",
    "station": "two machines agree, or someone says why",
-   "status": "PASS",
-   "ok": true,
-   "detail": "2 run(s), 0 problem(s); self-test 8/8, 2 runs, 36 stations, 36 agree, 0 differ",
+   "status": "FAIL",
+   "ok": false,
+   "detail": "2 run(s), 0 problem(s); self-test 8/8; independent runner rc=1  ] | }, 2 runs, 36 stations, 36 agree, 0 differ",
    "extra": {}
   },
   {
@@ -446,17 +470,17 @@
   {
    "id": "st-018ab7",
    "station": "the capability list is not larger than the evidence",
-   "status": "PASS",
-   "ok": true,
-   "detail": "22 capabilities, 21 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s)",
+   "status": "FAIL",
+   "ok": false,
+   "detail": "22 capabilities, 21 limitations, 1 issues, ceiling E2; 2 problem; self-test 10/12, ceiling E2 from 0 reproduction(s)",
    "extra": {}
   },
   {
    "id": "st-9ba000",
    "station": "a part may not grow without saying what it costs",
-   "status": "PASS",
-   "ok": true,
-   "detail": "72 modules, 2 core, 37 uncovered, 41 debt; 0 problem; self-test 9/9",
+   "status": "FAIL",
+   "ok": false,
+   "detail": "72 modules, 2 core, 37 uncovered, 41 debt; 1 problem; self-test 8/9; BROKEN GAP-5ED1BD is an open diagnosis gap and is not in the debt register",
    "extra": {}
   },
   {
@@ -464,7 +488,7 @@
    "station": "an asset may not move without a signature",
    "status": "PASS",
    "ok": true,
-   "detail": "555 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11",
+   "detail": "557 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11",
    "extra": {}
   },
   {
@@ -589,11 +613,11 @@
   {
    "id": "st-b8b786",
    "station": "a claim of being better must run",
-   "status": "PASS",
-   "ok": true,
-   "detail": "every one of the 11 peer rows names a check this bench runs, and three broken tables were refused on disk; 29 rows, 11 peer, 0 rows claiming to lack nothing",
+   "status": "FAIL",
+   "ok": false,
+   "detail": "on 'two machines agree, or someone says why', which is not passing in the last run (False); sing_its_verdict_row_is_caught\": true,\n    \"findings_are_read_from_the_module\": true\n  }\n}; dropped=True; invented=True; notpassing=True",
    "extra": {
-    "check": 0,
+    "check": 2,
     "selftest": 0,
     "claims": 11,
     "refused_drop": true,
@@ -620,20 +644,22 @@
    "station": "a report must name the commit it ran on",
    "status": "PASS",
    "ok": true,
-   "detail": "the report names 62d6a16496c4, tree dirty, run local-2026-12-08T00:53:14+0800, judged against a checkout; five status words and four broken copies refused",
+   "detail": "the report names b7f6fc876c7f, tree dirty, run local-2026-12-08T02:51:30+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
    "extra": {
     "selftest": 0,
     "structure": 0,
     "refused_sha": true,
     "refused_dirty": true,
     "refused_word": true,
-    "refused_id": true
+    "refused_id": true,
+    "refused_plan": true
    }
   }
  ],
- "passed": 51,
+ "passed": 47,
  "skipped": 0,
- "failed": 0,
+ "failed": 4,
  "not_applicable": 0,
+ "answered_not_a_boolean": [],
  "total": 51
 }

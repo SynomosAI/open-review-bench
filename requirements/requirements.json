@@ -834,7 +834,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "cea71fadcbb37da43569d647c3b970dabd70dab54b3b21858e68ecccf390c3c5",
+      "sha256": "d2a7a842ecfc62c9917a5a424a899bc44aec6c0dd983e039a4b4828b9bfc94bc",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-08",
@@ -1032,6 +1032,10 @@
         {
           "on": "2026-12-08",
           "why": "acceptance.py now re-reads its own output: verify_report() puts the JSON back through binding --structure-only and checks every markdown row and the N of M summary against it, with four fixtures under --verifier-selftest, so a writer and a reader that disagree fail the run"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "the run now writes plan_hash, the rule digests and the environment fingerprint into the binding block; reviewed against the file that writes them"
         }
       ]
     },
@@ -1780,7 +1784,7 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator",
       "reviewed_on": "2026-12-08",
-      "sha256": "b1cdc2a72d3086d95fd026b77eae0676419c281308e0d8542299dfd04f6ddd3b",
+      "sha256": "50b583add7c1adf2c1b690f970f97a6a3e3fc06c0bd4d264ade35cd3f916638a",
       "history": [
         {
           "on": "2026-12-07",
@@ -1797,6 +1801,10 @@
         {
           "on": "2026-12-08",
           "why": "binding.py gained --archived and archived_problems(): a report kept in the tree is now judged on a clean tree, a named workflow run, and a commit this repo carries as an ancestor of HEAD, with the shallow-clone case stated rather than passed"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "the checker recomputes the three new fields and refuses four more lies, including a plan that does not describe its stations"
         }
       ]
     }
