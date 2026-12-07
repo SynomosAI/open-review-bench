@@ -2051,6 +2051,21 @@ def s_module_lifecycle():
                       "refused_deprecated": refused_dep, "refused_unstable": refused_stable}
 
 
+def self_report():
+    """This run's results so far, written where a checker can read them.
+
+    A station that asks whether another station passed used to read the report on disk, which is
+    yesterday's run: it could be green while the very run asking the question was red. Writing the
+    results of this run and handing them over means the answer is about now. A station still to
+    come is simply absent, and absent is not passing.
+    """
+    p = os.path.join(HERE, "_acc", "current_run.json")
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    json.dump({"stations": [{"station": r["station"], "ok": r["ok"]} for r in results]},
+              open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return p
+
+
 def s_report_binding():
     """A report that does not name its commit, its run and its machine is a document, not evidence.
 
@@ -2116,7 +2131,7 @@ def s_competitor_claims():
     The station here hands the checker three broken tables: one with the claim deleted, one that
     names a check nobody wrote, and one that rests on a check that did not pass.
     """
-    a = run([PY, os.path.join("competitors", "check.py"), "--check"])
+    a = run([PY, os.path.join("competitors", "check.py"), "--check", "--report", self_report()])
     b = run([PY, os.path.join("competitors", "check.py"), "--selftest"])
     tmp = os.path.join(HERE, "_acc", "competitors")
     if os.path.isdir(tmp):

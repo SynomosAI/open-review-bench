@@ -673,6 +673,7 @@ def evaluation_log_problems(there=None):
 
 ACCEPTANCE = os.path.join(ROOT, "acceptance.py")
 REPORT = os.path.join(ROOT, "acceptance_report.json")
+REPORT_OVERRIDE = None
 ADD_MIN_WORDS = 8
 
 
@@ -687,9 +688,16 @@ def bench_stations():
             for m in re.finditer(r'station\("([^"]+)",\s*(s_\w+)\)', src)}
 
 
-def station_results():
+def station_results(path=None):
+    """What each station returned in the run this table is checked against.
+
+    The default is the report on disk. A battery that is still running can hand in its own results
+    so that a row does not have to wait a whole run to find out that the station it names just
+    passed -- and, more importantly, so that a station failing later in the same run cannot be
+    hidden behind a green report from yesterday.
+    """
     try:
-        with open(REPORT, encoding="utf-8") as f:
+        with open(path or REPORT, encoding="utf-8") as f:
             d = json.load(f)
     except (OSError, ValueError):
         return {}
@@ -707,7 +715,7 @@ def add_problems(doc):
     """
     out = []
     have = bench_stations()
-    seen = station_results()
+    seen = station_results(REPORT_OVERRIDE)
     for r in doc.get("rows", []):
         if r.get("layer") != "peer":
             continue
@@ -3953,7 +3961,14 @@ def main(argv=None):
     ap.add_argument("--render-zh", action="store_true")
     ap.add_argument("--rows", default=None,
                     help="check another rows.json, so a station can hand this script a broken table")
+    ap.add_argument("--report", default=None,
+                    help="read station results from this file instead of acceptance_report.json; a "
+                         "battery that is still running passes its own results, so a row cannot "
+                         "rest on a green report from an earlier run")
     a = ap.parse_args(argv)
+    if a.report:
+        global REPORT_OVERRIDE
+        REPORT_OVERRIDE = a.report
     if a.rows:
         global ROWS_OVERRIDE
         ROWS_OVERRIDE = a.rows
