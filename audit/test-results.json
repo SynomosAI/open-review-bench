@@ -1,9 +1,9 @@
 {
- "commit": "eb2dc6dc1d0037a4e18b4d5a8556f30b0ce97638",
+ "commit": "667471ccbc79e761bcc78026764134208dfb9980",
  "commit_source": "publish/inventory.json",
  "total": 51,
- "passed": 50,
- "failed": 1,
+ "passed": 51,
+ "failed": 0,
  "skipped": 0,
  "generated_by": "audit.py --write",
  "note": "read from acceptance_report.json as written; this file does not re-run the battery",
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "229 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "230 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -204,7 +204,7 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "229 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "230 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
@@ -311,8 +311,8 @@
   {
    "n": 51,
    "station": "a report must name the commit it ran on",
-   "ok": false,
-   "detail": "s_clone_does_not_have_is_stated_not_passed refused\n16 of 16 refusals, and 3 of 3 agreements accepted;  judged the run are unknown\n51 station(s) on 74faaacfe8d8, tree clean, run 47891117669; 6 problem(s); sha=True; dirty=True; word=True; id=True; plan=True"
+   "ok": true,
+   "detail": "the report names c46243824a53, tree dirty, run local-2026-12-08T03:03:45+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
   }
  ]
 }

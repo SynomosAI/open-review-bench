@@ -1,9 +1,9 @@
 {
  "report_id": "ORB-REPORT-0001",
  "project_id": "SynomosAI/open-review-bench",
- "commit_sha": "eb2dc6dc1d0037a4e18b4d5a8556f30b0ce97638",
+ "commit_sha": "667471ccbc79e761bcc78026764134208dfb9980",
  "test_suite": "acceptance",
- "test_engine_version": "acceptance.py as committed at eb2dc6d",
+ "test_engine_version": "acceptance.py as committed at 667471c",
  "rule_version": "uc30-record/1.1",
  "execution_environment": {
   "python": "3.12.10",
@@ -11,7 +11,7 @@
  },
  "evidence_level": "E2",
  "authorization_status": "NOT_GRANTED",
- "timestamp": "2026-12-08T03:05:30+0800",
+ "timestamp": "2026-12-08T03:07:26+0800",
  "limitations": [
   "a maintainer ran this; E3 needs an outside party to repeat it and E4 needs an outside review, and the count of outside records on this bench is 0",
   "a case result says the station held, not that the check is the right check"
@@ -21,7 +21,7 @@
   "independent": false,
   "name": "Steven Zhao"
  },
- "summary": "FAIL",
+ "summary": "PASS",
  "cases": [
   {
    "test_case_id": "environment",
@@ -132,7 +132,7 @@
    "test_case_id": "lifecycle increment",
    "result": "PASS",
    "test_input_hash": "sha256:70b5bc23c0ebf80acfd69e0e936ace4f6b9bc13de1e4a3b5d642e702b117a4e2",
-   "test_output_hash": "sha256:fab035ce954855451b44b0be7636e972321e961366d59f9cb9bb50a88f91d705",
+   "test_output_hash": "sha256:3757e114208f1a236ec91400fc1260bd38a5469697125f791062200c1794a8a6",
    "limitations": []
   },
   {
@@ -251,7 +251,7 @@
    "test_case_id": "a report can be corrected without erasing it",
    "result": "PASS",
    "test_input_hash": "sha256:430601302e8bee874ed379a61a1fcec9ec54d0308326b81a33413fb099b107ea",
-   "test_output_hash": "sha256:fab035ce954855451b44b0be7636e972321e961366d59f9cb9bb50a88f91d705",
+   "test_output_hash": "sha256:3757e114208f1a236ec91400fc1260bd38a5469697125f791062200c1794a8a6",
    "limitations": []
   },
   {
@@ -375,12 +375,10 @@
   },
   {
    "test_case_id": "a report must name the commit it ran on",
-   "result": "FAIL",
+   "result": "PASS",
    "test_input_hash": "sha256:c46d7e0fd0649f535e4d7f4730820d5e35c4891d6ac9efa0b04feb161ce99863",
-   "test_output_hash": "sha256:f9b67b8f9d6541051a423b8cf0b67e2c2231e1634942f9b813d5d55c3cd784b5",
-   "limitations": [
-    "see the detail text above"
-   ]
+   "test_output_hash": "sha256:3652d0fec7dd69e53459362a1420f64533caebabbee5a5f6c5ef5f9c1b1f4650",
+   "limitations": []
   }
  ],
  "evidence_refs": [

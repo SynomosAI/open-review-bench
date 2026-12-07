@@ -1,6 +1,6 @@
 # Test results
 
-Read from `acceptance_report.json` at 2026-12-08T03:05:30+0800; commit `eb2dc6d` as frozen in `publish/inventory.json`.
+Read from `acceptance_report.json` at 2026-12-08T03:07:26+0800; commit `667471c` as frozen in `publish/inventory.json`.
 
 | # | station | verdict | detail |
 |---|---|---|---|
@@ -19,7 +19,7 @@ Read from `acceptance_report.json` at 2026-12-08T03:05:30+0800; commit `eb2dc6d`
 | 13 | what would make it a pass | PASS | 37 remedies for 37 codes; 0 problems; selftest 5/5 |
 | 14 | garbage is refused, not thrown | PASS | 353 inputs (23 junk carriers, 330 field substitutions), 0 escapes, 0 verdicts outside the four; selftest 5/5 |
 | 15 | packet provenance | PASS | 8 checks |
-| 16 | lifecycle increment | PASS | 229 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report) |
+| 16 | lifecycle increment | PASS | 230 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report) |
 | 17 | lifecycle field mutation | PASS | mutation v1 records_sha256=890cccd06f350dd8 blanks=738 moved=506 silent=2 silent_keys=status,supplier / reverse v1 recor |
 | 18 | plan import | PASS | import self-test 7 checks |
 | 19 | card twins | PASS | 23/23 cards survived their lookalike |
@@ -36,7 +36,7 @@ Read from `acceptance_report.json` at 2026-12-08T03:05:30+0800; commit `eb2dc6d`
 | 30 | the bench finds its own contradictions | PASS | 10 checks, 1 gaps; 10 check(s), 1 gap(s); 0 problem; self-test 7/7 |
 | 31 | evidence survives an edit | PASS | 2 evidence event(s); 0 problem; self-test 11/11 (edited blob, restored blob, retraction, citation after retraction, missing blob, orphan blob) |
 | 32 | report keeps the results apart | PASS | 1 report(s) in reports/; 0 problems; self-test 6/6 (GAP under PASS, PASS without hashes, E4 under maintainer, empty limitations, NOT_RUN under GRANTED) |
-| 33 | a report can be corrected without erasing it | PASS | 229 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report) |
+| 33 | a report can be corrected without erasing it | PASS | 230 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report) |
 | 34 | audit describes the run | PASS | 6 audit files, commit eb2dc6d, 51 stations; 0 problems, 32/50 stations agree |
 | 35 | two machines agree, or someone says why | PASS | 2 run(s), 0 problem(s); self-test 8/8, 2 runs, 36 stations, 36 agree, 0 differ |
 | 36 | failing is not the same as not being able to test | PASS | 11 states, 10 rules, 13 cases; 0 problem; self-test 14/14 |
@@ -54,8 +54,6 @@ Read from `acceptance_report.json` at 2026-12-08T03:05:30+0800; commit `eb2dc6d`
 | 48 | attention is not adoption | PASS | four fake users refused on disk, a raised verdict refused, twelve ledger rules and six survival rules self-tested; verdict partly demonstrated, not sustainable, 1 yes of 8; external users 0, third-party implementations 0, reuse 0 |
 | 49 | a claim of being better must run | PASS | every one of the 11 peer rows names a check this bench runs, and three broken tables were refused on disk; 29 rows, 11 peer, 0 rows claiming to lack nothing |
 | 50 | a module is where its record says | PASS | 72 entries, 35 STABLE and 37 EXPERIMENTAL, and three broken records were refused on disk; 6 of 6 fixtures refused |
-| 51 | a report must name the commit it ran on | FAIL | s_clone_does_not_have_is_stated_not_passed refused
-16 of 16 refusals, and 3 of 3 agreements accepted;  judged the run are unknown
-51 station(s) on 74faaacfe8d8, tree clean, run 47891117669; 6 problem(s); sha=True; dirty=True; word=True; id=True; plan=True |
+| 51 | a report must name the commit it ran on | PASS | the report names c46243824a53, tree dirty, run local-2026-12-08T03:03:45+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused |
 
-50 of 51 stations passed.
+51 of 51 stations passed.

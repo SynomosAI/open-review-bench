@@ -5,7 +5,7 @@
  "engine_version": "0.3.0",
  "operator": "self",
  "rules_id": "uc30-record/1.1",
- "rules_digest": "sha256:01f3c3f2aca5db66ba493c88e7f7e8d696e7ac4bc7009dc60952b80e33dd9bca",
+ "rules_digest": "sha256:6ef2bc9f94b3c28c278c0636b392be243b928ca23951ee7fee4f81bf07852b51",
  "subject": "the acceptance run written at 2026-12-08T03:07:26+0800, 51 stations",
  "subject_digest": "sha256:fed3f3757b50115ba0fe8d3a0b4d0a777d6ae10ece9c5e5d555302d3add411b3",
  "subject_canonical": "sha256:3c37dde68ffb897a6b552bc90085ccdecc00b0f9639eb44433c69f6c63d97b62",
@@ -20,25 +20,25 @@
   },
   {
    "name": "reports/ORB-REPORT-0001.json",
-   "sha256": "sha256:01f3c3f2aca5db66ba493c88e7f7e8d696e7ac4bc7009dc60952b80e33dd9bca",
+   "sha256": "sha256:6ef2bc9f94b3c28c278c0636b392be243b928ca23951ee7fee4f81bf07852b51",
    "hashes": {
-    "sha256": "01f3c3f2aca5db66ba493c88e7f7e8d696e7ac4bc7009dc60952b80e33dd9bca",
-    "sha512": "c01bc97df2a8713a5c1683ea7067b89b92e83441fc9d1103680c09fb3224fc96560b26c51eb1ac22f03151da2eb13a2808c9a7a261c148d35aa4bac54157e81f"
+    "sha256": "6ef2bc9f94b3c28c278c0636b392be243b928ca23951ee7fee4f81bf07852b51",
+    "sha512": "a867d7785fef864888bffb3fe8b20d2300a8adb492904001e4cb0a9169e613131b63c3b9ecbda01160d3b62673e2ff5ea7bcbbfcf7c1de93ef45ec4cb77a6712"
    }
   }
  ],
  "invocation": {
   "command": [
    "python",
-   "interop\\engine.py",
+   "interop/engine.py",
    "--emit"
   ],
-  "started_at": "2026-12-08T03:08:39+0800",
-  "finished_at": "2026-12-08T03:08:39+0800",
+  "started_at": "2026-12-08T03:09:17+0800",
+  "finished_at": "2026-12-08T03:09:17+0800",
   "exit_code": null,
   "execution_successful": true
  },
- "verdict": "FAIL",
+ "verdict": "PASS",
  "verdict_scale": [
   "PASS",
   "FAIL",
@@ -48,7 +48,7 @@
  "evidence": [
   {
    "path": "reports/ORB-REPORT-0001.json",
-   "find": "51 cases, summary FAIL"
+   "find": "51 cases, summary PASS"
   }
  ],
  "limitations": [
@@ -58,9 +58,9 @@
   "the second subject is the report whose rules produced the verdict, not a second thing evaluated",
   "this report is written by the process it describes, so its own exit status is not observable from inside"
  ],
- "produced_at": "2026-12-08T03:08:39+0800",
+ "produced_at": "2026-12-08T03:09:17+0800",
  "signature": null,
  "result_fingerprint": {
-  "orb/verdict/v1": "f26a5b5c8ab41098e9543055f6769de252f387f1bbe1a0e60cb145fc7b63cc4f"
+  "orb/verdict/v1": "9eb50e9525269ca929cbaf127afa163589b2d7b7bd8fb82fc955affa98fc4c86"
  }
 }
