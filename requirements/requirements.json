@@ -1064,6 +1064,10 @@
         {
           "on": "2026-12-08",
           "why": "station 53 no longer compares the tree's manifest during the battery: the comparison moved to a CI step before it, which is a change to the file these bytes were reviewed in"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "station 54 added: the battery now runs the stage ladder, so the file that lists stations changed again"
         }
       ]
     },
@@ -1856,6 +1860,29 @@
         {
           "on": "2026-12-08",
           "why": "a new requirement for the manifest, so the reviewed bytes are taken after the row was added"
+        }
+      ]
+    },
+    {
+      "id": "R54",
+      "outcome": "O3",
+      "task": "A report is written, and it is finished, and the bench had no word for the steps between: a report the machine wrote an hour ago and one two independent readers had gone through looked the same in the tree, both a JSON file with a signature. The roadmap asks for three marks -- draft, verified, reviewed -- and the request is only worth answering if each mark names different work and a different person",
+      "requirement": "publish/stages.py keeps a report's mark in reports/stage_steps.jsonl, one appended line per step with the report's commit, from, to, who, why and -- for verified -- the evidence as it stood; and it refuses a step that jumps a rung (a report does not become reviewed by being written), a step that goes backwards, a chain whose from is not where the report already stood, a verified mark with no evidence in it, a verified mark whose bytes are no longer in the tree, a manifest that does not name the report's commit, a reviewed mark signed by an agent, and a reviewed mark that does not say what was read",
+      "deliverable": "publish/stages.py",
+      "command": "python publish/stages.py --check",
+      "review_scope": "8 cases in --selftest, one accepting a report that climbed one rung at a time and seven refusing a jump, missing evidence, evidence about other bytes, an agent signature, a review that names nothing read, a step backwards and a chain that forgets where it stood; station 54 hands the checker three broken step logs on disk; the report in this tree stands at verified on the commit a workflow wrote it about, and not at reviewed, because the same operator ran both instruments",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator",
+      "reviewed_on": "2026-12-08",
+      "sha256": "e161b83908bd6ee812b6be7df73f90fea7b8681b203e58e2be47f7535328e7a4",
+      "history": [
+        {
+          "on": "2026-12-08",
+          "why": "the three marks the roadmap asked for are a ladder with a doorman now: each step costs a named person and the one below it, and an agent cannot write the last line for its own report"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "a new requirement for the three marks, so the reviewed bytes are taken after the row was added"
         }
       ]
     }

@@ -2377,6 +2377,66 @@ def s_evidence_manifest():
                       "tree_problems_at_this_moment": (state["out"] + state["err"]).strip()[-120:]}
 
 
+def s_report_stages():
+    """A report does not become reviewed by being written.
+
+    The completion roadmap asks for three marks on a report -- draft, verified, reviewed -- and the
+    useful part is that each names different work and a different person. The station runs the
+    ladder's own cases and then hands it three broken step logs on disk: a report that jumped
+    straight to reviewed, a `verified` step with no evidence, and a review signed by an agent. All
+    three have to be refused, and the refusal has to say which rule was broken.
+    """
+    a = run([PY, os.path.join("publish", "stages.py"), "--selftest"])
+    b = run([PY, os.path.join("publish", "stages.py"), "--check"])
+    tmp = os.path.join(HERE, "_acc", "stages")
+    if os.path.isdir(tmp):
+        shutil.rmtree(tmp)
+    os.makedirs(tmp)
+    try:
+        rows = [json.loads(l) for l in open(os.path.join(HERE, "reports", "stage_steps.jsonl"),
+                                            encoding="utf-8") if l.strip()]
+    except (OSError, ValueError):
+        rows = []
+    commit = (rows[-1].get("commit") if rows else None) or "0" * 40
+    ev = (rows[-1].get("evidence") if rows else None) or {}
+
+    def broken(name, steps):
+        p = os.path.join(tmp, name + ".jsonl")
+        with open(p, "w", encoding="utf-8", newline="\n") as f:
+            for s in steps:
+                f.write(json.dumps(s, ensure_ascii=False, sort_keys=True) + "\n")
+        return run([PY, os.path.join("publish", "stages.py"), "--check", "--steps", p])
+
+    base = {"at": "2026-12-08T00:00:00+0800", "commit": commit, "run": 1, "by": "someone",
+            "why": "a fixture"}
+    c = broken("jumped", [dict(base, **{"from": "draft", "to": "reviewed", "by": "Li Wei",
+                                        "read": "the report"})])
+    e = broken("no_evidence", [dict(base, **{"from": "draft", "to": "verified"})])
+    f = broken("agent_signed", [dict(base, **{"from": "draft", "to": "verified", "why": "x",
+                                              "evidence": ev}),
+                                dict(base, **{"from": "verified", "to": "reviewed",
+                                              "by": "agents/run_all", "read": "the report"})])
+    refused_jump = c["rc"] != 0 and "does not become reviewed by being written" in (c["out"] + c["err"])
+    refused_ev = e["rc"] != 0 and "with no" in (e["out"] + e["err"])
+    refused_agent = f["rc"] != 0 and "may not certify its own report" in (f["out"] + f["err"])
+    cases = 0
+    try:
+        cases = len(json.loads(a["out"])["checks"])
+    except Exception:
+        cases = 0
+    now = (b["out"] + b["err"]).strip().splitlines()[-1] if (b["out"] + b["err"]).strip() else ""
+    ok = a["rc"] == 0 and b["rc"] == 0 and refused_jump and refused_ev and refused_agent
+    note = ("%d step(s) on file, the report at %s; a jump to reviewed, a verified mark with no "
+            "evidence and a review signed by an agent all refused on disk; %d cases in the selftest"
+            % (len(rows), (rows[-1].get("to") if rows else "draft"), cases)
+            if ok else "; ".join(x for x in [(a["out"] + a["err"]).strip()[-100:], now[-160:],
+                                             "jump=%s" % refused_jump, "ev=%s" % refused_ev,
+                                             "agent=%s" % refused_agent] if x))
+    return ok, note, {"selftest": a["rc"], "check": b["rc"], "steps": len(rows),
+                      "refused_jump": refused_jump, "refused_evidence": refused_ev,
+                      "refused_agent": refused_agent}
+
+
 def summary_of(out):
     s = "%d of %d stations passed" % (out["passed"], len(out["stations"]))
     if out.get("skipped"):
@@ -2501,6 +2561,7 @@ def main(argv=None):
     station("a module is where its record says", s_module_lifecycle)
     station("a report must name the commit it ran on", s_report_binding)
     station("the evidence a run stands on is one hashable list", s_evidence_manifest)
+    station("a report does not become reviewed by being written", s_report_stages)
     if not a.ci:
         station("pinned theory texts", s_pins)
 
