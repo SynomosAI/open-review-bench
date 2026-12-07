@@ -6,7 +6,7 @@ v2.2 说 ORB 可以提出规则但不能垄断评价，第四节要求有一套�
 
 ## 契约
 
-`interop/engine_format.json` 规定十二个必需字段：`format_version`、`engine_id`、`engine_version`、`operator`、`rules_id`、`rules_digest`、`subject`、`subject_digest`、`verdict`、`verdict_scale`、`evidence`、`limitations`、`produced_at`、`signature`。
+`interop/engine_format.json`——版本 1.1.0——规定十七个必需字段：`format_version`、`format_uri`、`engine_id`、`engine_version`、`operator`、`rules_id`、`rules_digest`、`subject`、`subject_digest`、`subjects`、`invocation`、`verdict`、`verdict_scale`、`evidence`、`limitations`、`produced_at`、`signature`。
 
 其中四个字段带政治性：
 
@@ -15,6 +15,20 @@ v2.2 说 ORB 可以提出规则但不能垄断评价，第四节要求有一套�
 - **`limitations`**：必须非空。什么都不承认的报告，是对引擎的主张，不是对被测对象的主张。
 - **`signature`**：可以是 `null`，但那时某条限制里必须写 `unsigned`。未签名的报告仍是报告，只是不可归因。
 
+## 1.1.0 加了什么，没加什么
+
+1.0.0 能被人读，不能被机器接：没有可解析的标识、没有执行记录、只容得下一个主体。逐字段对照 SARIF 2.1.0、in-toto Statement 与 SLSA Provenance 之后，这就是三处结构性缺口，1.1.0 把它们补上：
+
+- **`format_uri`**：一个 `https` 地址，消费方不问我们就能取回格式本身，替代只在本仓里有意义的版本串。
+- **`invocation`**：`command`、`started_at`、`finished_at`、`exit_code`、`execution_successful`。只写"何时写成"的报告，与"写完之后崩了"的报告分不开。`exit_code` 允许为 `null`，但那时必须有一条限制说明原因；本台自己的报告就是这么写的——进程没法从内部观察自己的退出状态。
+- **`subjects`**：`{name, sha256}` 的列表，一份报告可以绑定多个产物。第一项必须等于 `subject_digest`：同一个事实写了两处，两处不一致的报告被拒绝，而不是从中挑一个信。
+
+这些都没有改变外部计数。机器能接的格式，仍然是一个没有任何外部方往里接过东西的格式。
+
+## 这个站点，此前不在工作流里
+
+到本轮为止，`interop/engine.py` 与 `interop/merge.py` 是发布了、写了文档、**却没有任何工作流步骤在跑**的。验收运行一变，`divergence.json` 就仍然指着没有报告认领的摘要，`merge.py --check` 于是拒绝——拒绝是对的，安静地拒绝，没人发现。由此改了两件事：理由文件现在按它解释的 subject 归档，且过期的条目本身就会被判红（`an explanation is pinned to a subject no report here is about`）；下面四条命令现在每次推送都在 `selftest.yml` 里跑。
+
 ## 两个引擎，不一致，但谁都没错
 
 `interop/engine.py` 对同一份字节（验收运行）产出两份报告：
@@ -22,9 +36,9 @@ v2.2 说 ORB 可以提出规则但不能垄断评价，第四节要求有一套�
 | 引擎 | 它问的问题 | 这次运行的判定 |
 |---|---|---|
 | `foreign-minimal` | 有没有站点失败 | `pass` |
-| `orb-adapter` | 按 `uc30-record/1.1` 这次运行汇总成什么 | `PASS` |
+| `orb-adapter` | 按 `uc30-record/1.1` 这次运行汇总成什么 | `FAIL` |
 
-同一个 subject 摘要，两个词。谁都没被宣布为正确：`interop/merge.py` 按 subject 分组，两行都保留，并且在 `interop/divergence.json` 里手写出差异之前拒绝合并——至少十二个词的理由、两个规则 id、一条读者能跑的命令、以及两套规则各自的来处。
+同一个 subject 摘要，两个词，而且这次是能出现的最尖锐的分歧：没有一个站点失败，签名报告却仍汇总成 FAIL。谁都没被宣布为正确：`interop/merge.py` 按 subject 分组，两行都保留，并且在 `interop/divergence.json` 里手写出差异之前拒绝合并——至少十二个词的理由、两个规则 id、一条读者能跑的命令、以及两套规则各自的来处。
 
 这是刻意的摩擦。一个悄悄挑一个、或把两个判定平均成第三个的合并工具，正是一个项目在不声不响中成为"唯一正确答案"的机制。
 
@@ -52,11 +66,11 @@ v2.2 说 ORB 可以提出规则但不能垄断评价，第四节要求有一套�
 
 SPDX 与 CycloneDX 共享一种**格式**，并且谨慎地从不声称"共享 SBOM 就等于共享风险判断"；纪律写在规范里，生态仍为评分争论。OpenSSF Scorecard 是值得点名的反面：一个带公开权重的聚合数字，项目把它摆出来，像是这个数字把问题定论了——正是 v2.2 禁止的形状。评估框架（HELM、Inspect、lm-evaluation-harness）各发各的结果格式，跨框架比较基本靠人。NIST AI RMF 的 MEASURE 要求记录测量，却不产出一个会失败的物件。
 
-这里更窄、但可核的部分是：十二个字段的契约，两个在同一份字节上不一致、却谁都不会被删掉的引擎，以及一个"分歧没被解释就失败"的合并。
+这里更窄、但可核的部分是：十七个字段的契约，两个在同一份字节上不一致、却谁都不会被删掉的引擎，以及一个"分歧没被解释就失败"的合并。
 
     python interop/engine.py --emit && python interop/merge.py --check
-    python interop/engine.py --selftest   # 7 份故意写坏的报告
-    python interop/merge.py --selftest    # 5 条捷径被拒
+    python interop/engine.py --selftest   # 18 份故意写坏的报告
+    python interop/merge.py --selftest    # 6 条捷径被拒
     python interop/merge.py --emit        # 写出 merged.json、merged.md 与一行历史
 
 `--check` 只渲染到临时目录，仓库里的东西一律不碰，历史文件也不碰；只有被有意运行的 `--emit` 才写这两份文档并追加一行历史。本轮初稿并不是这样，是 CI 里那道"检查前后比对工作树"的门抓住的：检查器在悄悄改写它自己报告的那个文件。站 46 现在会在合并前后对 `merged.json`、`merged.md` 与历史取哈希，动一个字节就判失败。
