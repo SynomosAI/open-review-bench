@@ -1859,7 +1859,7 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator",
       "reviewed_on": "2026-12-08",
-      "sha256": "cb30080a7a6aedeb3bf466bfdd9cfa326107d50c2a238a8821f014d4c9739929",
+      "sha256": "75f502b69cdee61a6f8b7681aa96d8d467b4efc92a36cf464542e24751882a01",
       "history": [
         {
           "on": "2026-12-08",
@@ -1868,6 +1868,10 @@
         {
           "on": "2026-12-08",
           "why": "a new requirement for the manifest, so the reviewed bytes are taken after the row was added"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "the manifest now lists the pages and the signature it stands beside, so the row is signed against the wider list"
         }
       ]
     },

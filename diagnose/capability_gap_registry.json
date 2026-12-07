@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-08T06:34:47+0800",
+ "generated_at": "2026-12-08T06:37:11+0800",
  "gaps": [
   {
    "id": "GAP-5ED1BD",
    "priority": "P1",
    "check": "coverage is honest",
    "result": "FAIL",
-   "evidence": "requirements --check rc=2: FAIL R21: acceptance.py has changed since the review recorded its hash - re-sign with a reason or withdraw the verdict",
+   "evidence": "requirements --check rc=2: FAIL R36: trust/trust.py has changed since the review recorded its hash - re-sign with a reason or withdraw the verdict",
    "remedy": "recount with `python requirements/requirements.py --check` and update coverage.json to the number the tree has",
    "needs": "self"
   },
