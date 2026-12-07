@@ -159,16 +159,22 @@ def run(path, dry_run=False):
         print("already imported: %s (no change)" % plan_sha[:16])
         return 0
 
+    if dry_run:
+        # A dry run that writes a report into the tree is not dry. It used to: makedirs(OUTDIR) sat
+        # above this branch, so `--dry-run` created import/ and left it behind, and the CI step that
+        # compares the tree before and after the whole job found it there on 2026-12-07. The counts
+        # are printed either way; nothing is written until the run is real.
+        print("mapped %d / proposal %d / unreadable %d" % (
+            counts["mapped"], counts["proposal"], counts["unreadable"]))
+        print("dry run: no report written, ledger untouched")
+        return 0
+
     os.makedirs(OUTDIR, exist_ok=True)
     report = os.path.join(OUTDIR, "report_%s.md" % plan_sha[:8])
     write_report(plan, plan_sha, rows, counts, report)
     print("report: %s" % _shown(report))
     print("mapped %d / proposal %d / unreadable %d" % (
         counts["mapped"], counts["proposal"], counts["unreadable"]))
-
-    if dry_run:
-        print("dry run: ledger untouched")
-        return 0
 
     entry = {
         "plan_sha256": plan_sha,
