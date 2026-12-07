@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 182,
+  "count": 186,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -11,6 +11,8 @@
    "ENVIRONMENTS.md",
    "FORMATS.md",
    "FORMATS.zh-CN.md",
+   "GLOBAL.md",
+   "GLOBAL.zh-CN.md",
    "INTEGRATED-RUN.md",
    "MASTER_SPECIFICATION.md",
    "OUTREACH.md",
@@ -129,6 +131,8 @@
    "docs/self-diagnosis.md",
    "docs/self-diagnosis.zh-CN.md",
    "docs/signing.md",
+   "docs/station-ids.md",
+   "docs/station-ids.zh-CN.md",
    "docs/stranger-dry-run.md",
    "docs/stranger-dry-run.zh-CN.md",
    "docs/stranger-end-to-end.md",
@@ -779,7 +783,8 @@
    ],
    "interop/engine.py --check --emit": [
     "docs/engine-interop.md",
-    "docs/engine-interop.zh-CN.md"
+    "docs/engine-interop.zh-CN.md",
+    "interop/merged.md"
    ],
    "interop/engine.py --selftest": [
     "docs/engine-interop.md",

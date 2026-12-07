@@ -55,6 +55,14 @@ def render_doc(d):
         "\"we cover all of it\" can be checked instead of asserted.\n\n"
         "It does **not** buy coverage. A probe receipt records what was fetched and when; it expires,\n"
         "and an expired receipt is not a live link. It also does not say the pages are worth reading.\n\n"
+        "One more thing it does not buy, learned the hard way: a probe that never finishes. On\n"
+        "2026-12-07 a one-minute probe of the surface ran for over an hour and wrote nothing, because\n"
+        "`timeout=` bounds a socket and not a name lookup, so one resolver that never answered held the\n"
+        "whole run. The receipt left on disk was the previous day's, and the surface looked green while\n"
+        "being older than two citations that had just been added to it. Every URL now carries a\n"
+        "wall-clock budget of its own; a lookup that misses it is recorded as `unreachable_this_run`\n"
+        "with the reason, so the receipt is always complete about what was asked and honest about what\n"
+        "was not answered.\n\n"
         "This page is generated. Editing it by hand fails the check on the next run.\n"
         % (d["pages"]["count"], d["urls"]["count"], d["commands"]["count"], rows)
     )

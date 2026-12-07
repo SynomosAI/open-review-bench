@@ -1,5 +1,5 @@
 {
- "note": "Three scripts count pages, and they do not count the same set. This file makes each scope explicit so the differences are a declared fact rather than an accident. Every entry below is a file that genuinely differs between two scopes; a new page entering or leaving a scope without this file being updated makes docs/number_check.py fail. The four entries added on 2026-12-07 (GLOBAL.md, GLOBAL.zh-CN.md, docs/station-ids.md and its Chinese twin) are declared, not endorsed: they are markdown pages no outward surface lists yet, which is why they sit here. Putting them on the surface list is a different decision and is not made by writing them into this file.",
+ "note": "Three scripts count pages, and they do not count the same set. This file makes each scope explicit so the differences are a declared fact rather than an accident. Every entry below is a file that genuinely differs between two scopes; a new page entering or leaving a scope without this file being updated makes docs/number_check.py fail.",
  "scopes": {
   "outward": {
    "tool": "outward_check.py",
@@ -20,14 +20,10 @@
  },
  "only_in_panorama": [
   ".github/ISSUE_TEMPLATE/review-invitation.md",
-  "GLOBAL.md",
-  "GLOBAL.zh-CN.md",
   "ats/ats.md",
   "ats/ats.zh-CN.md",
   "ats/pics.md",
-  "ats/pics.zh-CN.md",
-  "docs/station-ids.md",
-  "docs/station-ids.zh-CN.md"
+  "ats/pics.zh-CN.md"
  ],
  "only_in_panorama_and_outward": [
   "docs/zh-coverage.md"

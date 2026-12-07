@@ -5,7 +5,7 @@ the pages they read, the URLs those pages point at, and the commands the front p
 to type. Neither the file nor this page is maintained by hand - `python outward_check.py`
 derives both from the repository, and `--check` fails when they differ.
 
-Today the declaration is **182 pages, 93 URLs, 134 commands**. Counts by domain:
+Today the declaration is **186 pages, 93 URLs, 134 commands**. Counts by domain:
 
 | domain | URLs |
 |---|---|
@@ -51,12 +51,13 @@ It buys a way to be wrong out loud: `python outward_check.py --check` is a CI st
 It does **not** buy coverage. A probe receipt records what was fetched and when; it expires,
 and an expired receipt is not a live link. It also does not say the pages are worth reading.
 
-One more thing it does not buy, learned the hard way: a probe that never finishes. On 2026-12-07
-a one-minute probe of the surface ran for over an hour and wrote nothing, because `timeout=` bounds
-a socket and not a name lookup, so one resolver that never answered held the whole run. The receipt
-that stayed on disk was the previous day's — the surface looked green and was simply older than the
-citations in it. Each URL now carries a wall-clock budget of its own; a lookup that does not return
-inside it is recorded as `unreachable_this_run` with the reason, so the receipt is always complete
-about what was asked and honest about what was not answered.
+One more thing it does not buy, learned the hard way: a probe that never finishes. On
+2026-12-07 a one-minute probe of the surface ran for over an hour and wrote nothing, because
+`timeout=` bounds a socket and not a name lookup, so one resolver that never answered held the
+whole run. The receipt left on disk was the previous day's, and the surface looked green while
+being older than two citations that had just been added to it. Every URL now carries a
+wall-clock budget of its own; a lookup that misses it is recorded as `unreachable_this_run`
+with the reason, so the receipt is always complete about what was asked and honest about what
+was not answered.
 
 This page is generated. Editing it by hand fails the check on the next run.
