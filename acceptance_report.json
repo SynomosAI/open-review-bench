@@ -1,14 +1,35 @@
 {
- "at": "2026-12-07T14:45:25+0800",
+ "schema": "orb.acceptance/2",
+ "at": "2026-12-07T14:39:55+0800",
+ "binding": {
+  "tested_commit_sha": "4c401f13453872ef4c9753c44e344d49d2c569f5",
+  "tree_dirty": true,
+  "run_id": "local-2026-12-07T14:38:18+0800",
+  "workflow": null,
+  "ref": null,
+  "python": "3.13.18",
+  "platform": "win32",
+  "started_at": "2026-12-07T14:38:18+0800",
+  "finished_at": "2026-12-07T14:39:55+0800"
+ },
+ "status_counts": {
+  "PASS": 47,
+  "FAIL": 4,
+  "NOT_APPLICABLE": 0,
+  "UNKNOWN": 0,
+  "BLOCKED": 0
+ },
  "stations": [
   {
    "station": "environment",
+   "status": "PASS",
    "ok": true,
    "detail": "python 3.13.18, cryptography 51.0.1",
    "extra": {}
   },
   {
    "station": "probe self-test",
+   "status": "PASS",
    "ok": true,
    "detail": "28 checks",
    "extra": {
@@ -46,6 +67,7 @@
   },
   {
    "station": "probe four shapes",
+   "status": "PASS",
    "ok": true,
    "detail": "4/4 shapes render with their own header",
    "extra": {
@@ -57,12 +79,14 @@
   },
   {
    "station": "seats self-test",
+   "status": "PASS",
    "ok": true,
    "detail": "7 checks, 7 items",
    "extra": {}
   },
   {
    "station": "seats table build",
+   "status": "PASS",
    "ok": true,
    "detail": "table built, 9 voice files (rc=0)",
    "extra": {
@@ -72,6 +96,7 @@
   },
   {
    "station": "gap cards",
+   "status": "PASS",
    "ok": true,
    "detail": "23 cards, 3/11/9",
    "extra": {
@@ -90,6 +115,7 @@
   },
   {
    "station": "dossier rebuild + tamper refusal",
+   "status": "PASS",
    "ok": true,
    "detail": "core+ops rebuilt twice, byte-identical; tampered record refused",
    "extra": {
@@ -113,6 +139,7 @@
   },
   {
    "station": "signing self-test",
+   "status": "PASS",
    "ok": true,
    "detail": "4 checks incl. refusal path",
    "extra": {
@@ -126,6 +153,7 @@
   },
   {
    "station": "records chain",
+   "status": "PASS",
    "ok": true,
    "detail": "6 records, genesis + 5 chained",
    "extra": {
@@ -138,6 +166,7 @@
   },
   {
    "station": "uc30 fixtures",
+   "status": "PASS",
    "ok": true,
    "detail": "82 fixtures (82 expected rows, 82 report rows), digest_stable 279d5235216ab668",
    "extra": {
@@ -146,6 +175,7 @@
   },
   {
    "station": "expectation basis",
+   "status": "PASS",
    "ok": true,
    "detail": "82 of 82 rows bound, selftest 5/5",
    "extra": {
@@ -154,6 +184,7 @@
   },
   {
    "station": "reason reach",
+   "status": "PASS",
    "ok": true,
    "detail": "35 of 37 reason codes; 2 keyed, selftest 7/7",
    "extra": {
@@ -164,6 +195,7 @@
   },
   {
    "station": "what would make it a pass",
+   "status": "PASS",
    "ok": true,
    "detail": "37 remedies for 37 codes; 0 problems; selftest 5/5",
    "extra": {
@@ -173,6 +205,7 @@
   },
   {
    "station": "garbage is refused, not thrown",
+   "status": "PASS",
    "ok": true,
    "detail": "353 inputs (23 junk carriers, 330 field substitutions), 0 escapes, 0 verdicts outside the four; selftest 5/5",
    "extra": {
@@ -182,6 +215,7 @@
   },
   {
    "station": "packet provenance",
+   "status": "PASS",
    "ok": true,
    "detail": "8 checks",
    "extra": {
@@ -199,15 +233,17 @@
   },
   {
    "station": "lifecycle increment",
+   "status": "PASS",
    "ok": true,
-   "detail": "162 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "175 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 162,
+    "events": 175,
     "problems": 0
    }
   },
   {
    "station": "lifecycle field mutation",
+   "status": "PASS",
    "ok": true,
    "detail": "mutation v1 records_sha256=890cccd06f350dd8 blanks=738 moved=506 silent=2 silent_keys=status,supplier / reverse v1 recor",
    "extra": {
@@ -218,48 +254,56 @@
   },
   {
    "station": "plan import",
+   "status": "PASS",
    "ok": true,
    "detail": "import self-test 7 checks",
    "extra": {}
   },
   {
    "station": "card twins",
+   "status": "PASS",
    "ok": true,
    "detail": "23/23 cards survived their lookalike",
    "extra": {}
   },
   {
    "station": "interop table",
+   "status": "PASS",
    "ok": true,
    "detail": "12 rows: 3 covered, 6 analogous, 3 absent -> interop-report.md",
    "extra": {}
   },
   {
    "station": "outside worksheet",
+   "status": "PASS",
    "ok": true,
    "detail": "worksheet 12 rows, 7 selftests, example dry-run ok, unfilled form refused",
    "extra": {}
   },
   {
    "station": "filing channel",
+   "status": "PASS",
    "ok": true,
    "detail": "filing channel: 7 selftests, 0 problems, still empty by others",
    "extra": {}
   },
   {
    "station": "outreach drafts",
+   "status": "PASS",
    "ok": true,
    "detail": "4 draft(s), clean",
    "extra": {}
   },
   {
    "station": "roles and permissions",
+   "status": "PASS",
    "ok": true,
    "detail": "9 contributions, 5 roles -> roles-report.md",
    "extra": {}
   },
   {
    "station": "format lock and schemas",
+   "status": "PASS",
    "ok": true,
    "detail": "locks 0 problems; formats ok",
    "extra": {
@@ -269,24 +313,28 @@
   },
   {
    "station": "tamper and delete drills",
+   "status": "PASS",
    "ok": true,
    "detail": "10 attack cases behaved as claimed",
    "extra": {}
   },
   {
    "station": "delegation chains",
+   "status": "PASS",
    "ok": true,
    "detail": "7 chains, seven invariants, plus 3 chains written in AIP field names, all declared findings match; the two-page pdf is exactly what the script builds",
    "extra": {}
   },
   {
    "station": "page links",
+   "status": "PASS",
    "ok": true,
    "detail": "\"broken\": 0,",
    "extra": {}
   },
   {
    "station": "every python file parses",
+   "status": "PASS",
    "ok": true,
    "detail": "parses: tree clean, 17 self-checks (base64 in .py/.json/.md, truncation, non-UTF-8, jsonl per line, undeclared prose, tombstones)",
    "extra": {
@@ -296,16 +344,18 @@
   },
   {
    "station": "the bench finds its own contradictions",
-   "ok": true,
-   "detail": "10 checks, 1 gaps; 10 check(s), 1 gap(s); 0 problem; self-test 7/7",
+   "status": "FAIL",
+   "ok": false,
+   "detail": "10 checks, 3 gaps; 10 check(s), 3 gap(s); 5 problem; self-test 7/7 -- BROKEN audit matches the run: report says PASS, now FAIL; BROKEN report follows the run: report says PASS, now FAIL; BROKEN the gap registry no longer matches the checks",
    "extra": {
     "checks": 10,
-    "gaps": 1,
-    "problems": 0
+    "gaps": 3,
+    "problems": 5
    }
   },
   {
    "station": "evidence survives an edit",
+   "status": "PASS",
    "ok": true,
    "detail": "2 evidence event(s); 0 problem; self-test 11/11 (edited blob, restored blob, retraction, citation after retraction, missing blob, orphan blob)",
    "extra": {
@@ -315,6 +365,7 @@
   },
   {
    "station": "report keeps the results apart",
+   "status": "PASS",
    "ok": true,
    "detail": "1 report(s) in reports/; 0 problems; self-test 6/6 (GAP under PASS, PASS without hashes, E4 under maintainer, empty limitations, NOT_RUN under GRANTED)",
    "extra": {
@@ -324,66 +375,76 @@
   },
   {
    "station": "a report can be corrected without erasing it",
+   "status": "PASS",
    "ok": true,
-   "detail": "162 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "175 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 162,
+    "events": 175,
     "problems": 0
    }
   },
   {
    "station": "audit describes the run",
-   "ok": true,
-   "detail": "6 audit files, commit 00449cb, 50 stations; 0 problems, 32/49 stations agree",
+   "status": "FAIL",
+   "ok": false,
+   "detail": "6 audit files, commit 57e7dfc, 51 stations; 3 problems, 32/50 stations agree",
    "extra": {
     "files": 6,
-    "stations": 50
+    "stations": 51
    }
   },
   {
    "station": "two machines agree, or someone says why",
-   "ok": true,
-   "detail": "2 run(s), 0 problem(s); self-test 8/8, 2 runs, 36 stations, 36 agree, 0 differ",
+   "status": "FAIL",
+   "ok": false,
+   "detail": "2 run(s), 0 problem(s); self-test 8/8; independent runner rc=1  ] | }, 2 runs, 36 stations, 36 agree, 0 differ",
    "extra": {}
   },
   {
    "station": "failing is not the same as not being able to test",
+   "status": "PASS",
    "ok": true,
    "detail": "11 states, 10 rules, 13 cases; 0 problem; self-test 14/14",
    "extra": {}
   },
   {
    "station": "the capability list is not larger than the evidence",
+   "status": "PASS",
    "ok": true,
-   "detail": "21 capabilities, 19 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s)",
+   "detail": "22 capabilities, 21 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s)",
    "extra": {}
   },
   {
    "station": "a part may not grow without saying what it costs",
+   "status": "PASS",
    "ok": true,
-   "detail": "71 modules, 2 core, 37 uncovered, 41 debt; 0 problem; self-test 9/9",
+   "detail": "72 modules, 2 core, 37 uncovered, 41 debt; 0 problem; self-test 9/9",
    "extra": {}
   },
   {
    "station": "an asset may not move without a signature",
+   "status": "PASS",
    "ok": true,
-   "detail": "548 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11",
+   "detail": "549 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11",
    "extra": {}
   },
   {
    "station": "a requirement may not be called done without evidence",
+   "status": "PASS",
    "ok": true,
    "detail": "81 requirements over 10 briefs; 10 accepted; 0 problem; self-test 8/8, 0 unfrozen",
    "extra": {}
   },
   {
    "station": "a report that cannot be checked without us is not a credential",
+   "status": "PASS",
    "ok": true,
    "detail": "VERIFIED; signer self-test 10/10; one edited byte refused; a compromised key refused; a retirement dated later still lets the report stand",
    "extra": {}
   },
   {
    "station": "a rule may not change without a version and a reason",
+   "status": "PASS",
    "ok": true,
    "detail": "rule register, 7 self-checks, one semantics id in checker/register/report, and a moved digest refused",
    "extra": {
@@ -395,6 +456,7 @@
   },
   {
    "station": "a dependency that is not named is a dependency nobody checked",
+   "status": "PASS",
    "ok": true,
    "detail": "3 named dependenc(ies), 3 known-unpinned, 7 self-checks, a tag ref refused on disk, and no floor in requirements.txt",
    "extra": {
@@ -405,6 +467,7 @@
   },
   {
    "station": "an exit that only its author can rehearse is not an exit",
+   "status": "PASS",
    "ok": true,
    "detail": "8 v2.1 tests answered (4 proven / 3 not testable / 1 refuted, 0 contradictions), 9 self-checks, 59 portable commands, a PROVEN rewrite refused on disk, and a one-word edit to the report failed verification",
    "extra": {
@@ -417,6 +480,7 @@
   },
   {
    "station": "a shared format is not a shared verdict",
+   "status": "PASS",
    "ok": true,
    "detail": "2 engines on one shape (0 outside, both self and both saying so), 7 + 5 self-checks, a merge with the written reason removed refused, a merge that dropped an engine refused, and the check left merged.json, merged.md and the history byte-identical",
    "extra": {
@@ -431,6 +495,7 @@
   },
   {
    "station": "a green run is not a valid test",
+   "status": "PASS",
    "ok": true,
    "detail": "part B declares 4 layers (ran and completed PROVEN, valid NOT_TESTABLE, credible NOT_REFERENCED), 3 of 10 items measured and 7 UNKNOWN, and refuses a number on an unknown, a measured item with no source, and credibility with 0 receipts",
    "extra": {
@@ -444,6 +509,7 @@
   },
   {
    "station": "an agent may not author its own legality",
+   "status": "PASS",
    "ok": true,
    "detail": "10 of 10 overreach scenarios refused by the state machine, 8 fixtures, and four broken result files refused on disk; powers separated: false, operator self, receipts 0",
    "extra": {
@@ -457,6 +523,7 @@
   },
   {
    "station": "attention is not adoption",
+   "status": "PASS",
    "ok": true,
    "detail": "four fake users refused on disk, a raised verdict refused, twelve ledger rules and six survival rules self-tested; verdict partly demonstrated, not sustainable, 1 yes of 8; external users 0, third-party implementations 0, reuse 0",
    "extra": {
@@ -473,10 +540,11 @@
   },
   {
    "station": "a claim of being better must run",
-   "ok": true,
-   "detail": "every one of the 11 peer rows names a check this bench runs, and three broken tables were refused on disk; 29 rows, 11 peer, 0 rows claiming to lack nothing",
+   "status": "FAIL",
+   "ok": false,
+   "detail": "on 'two machines agree, or someone says why', which is not passing in the last run (False); sing_its_verdict_row_is_caught\": true,\n    \"findings_are_read_from_the_module\": true\n  }\n}; dropped=True; invented=True; notpassing=True",
    "extra": {
-    "check": 0,
+    "check": 2,
     "selftest": 0,
     "claims": 11,
     "refused_drop": true,
@@ -486,8 +554,9 @@
   },
   {
    "station": "a module is where its record says",
+   "status": "PASS",
    "ok": true,
-   "detail": "71 entries, 34 STABLE and 37 EXPERIMENTAL, and three broken records were refused on disk; 6 of 6 fixtures refused",
+   "detail": "72 entries, 35 STABLE and 37 EXPERIMENTAL, and three broken records were refused on disk; 6 of 6 fixtures refused",
    "extra": {
     "check": 0,
     "selftest": 0,
@@ -495,10 +564,24 @@
     "refused_deprecated": true,
     "refused_unstable": true
    }
+  },
+  {
+   "station": "a report must name the commit it ran on",
+   "status": "PASS",
+   "ok": true,
+   "detail": "the report names 4c401f134538, tree dirty, run local-2026-12-07T14:35:18+0800, judged against a checkout; five status words and four broken copies refused",
+   "extra": {
+    "selftest": 0,
+    "structure": 0,
+    "refused_sha": true,
+    "refused_dirty": true,
+    "refused_word": true
+   }
   }
  ],
- "passed": 50,
+ "passed": 47,
  "skipped": 0,
- "failed": 0,
- "total": 50
+ "failed": 4,
+ "not_applicable": 0,
+ "total": 51
 }
