@@ -288,8 +288,10 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 226 | 2026-12-08T02:46:05+0800 | republished | `sha256:39639e4d3f13` | described from the report CI wrote |
 | 227 | 2026-12-08T02:49:10+0800 | republished | `sha256:39639e4d3f13` | described from the report CI wrote |
 | 228 | 2026-12-08T02:49:18+0800 | republished | `sha256:39639e4d3f13` | described from the report CI wrote |
+| 229 | 2026-12-08T03:03:38+0800 | republished | `sha256:06275a67b785` | settle 1: report |
+| 230 | 2026-12-08T03:05:31+0800 | republished | `sha256:01f3c3f2aca5` | settle 2: report |
 
-228 events, 228 of them publications. A publication without a reason is refused by
+230 events, 230 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections
