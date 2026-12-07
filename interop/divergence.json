@@ -1,6 +1,6 @@
 {
- "sha256:940899d7b05886d0cb6373943ed60577bd5c9d1c069e61cd06ae68c0f4f740c5": {
-  "why": "the two engines read the same bytes and this run answers fail and FAIL: foreign-minimal asks whether any acceptance station failed under its own three-word scale, orb-adapter reads the signed report through uc30-record/1.1, and a round earlier the same pair answered pass against FAIL, so the entry is kept as the account the next difference is compared with rather than as a claim that two vocabularies are one",
+ "sha256:36c3771b54633814c8dfb494e63e82fae4d70d9f9fa3ece3983cd7a0d1d2fdbf": {
+  "why": "the two engines read the same bytes and this run answers pass and PASS: foreign-minimal asks whether any acceptance station failed under its own three-word scale, orb-adapter reads the signed report through uc30-record/1.1, and a round earlier the same pair answered pass against FAIL, so the entry is kept as the account the next difference is compared with rather than as a claim that two vocabularies are one",
   "rules": [
    "foreign-minimal/any-station-fails/1",
    "uc30-record/1.1"
@@ -8,8 +8,8 @@
   "command": "python interop/engine.py --emit && python interop/merge.py --check",
   "provenance": "foreign-minimal is a two-line reading of acceptance_report.json written for this round and says so in its limitations; uc30-record/1.1 is the rule version the signed report names, on disk at reports/ORB-REPORT-0001.json",
   "recorded_at": "2026-12-07",
-  "replaces": "sha256:b5522b89943a1459a17a6851e489e5266fa9080cb946909d36df0157b2e62e0d",
-  "replaces_note": "pinned to the acceptance run before the reconciled tree was settled; re-anchored to the bytes this entry is about",
-  "observed": "fail vs FAIL on this run"
+  "replaces": "sha256:01c6df13f12ecde8869ca6597b92fd1a7806366fb542c3dfe8739290fa6c5f72",
+  "replaces_note": "pinned to the acceptance run before the tree was reconciled with the other seat's binding work; re-anchored to the bytes this entry is about",
+  "observed": "pass vs PASS on this run"
  }
 }

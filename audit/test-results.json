@@ -1,9 +1,9 @@
 {
- "commit": "e3064f1918a9d717b172edec7eed725a661754f4",
+ "commit": "db0e68a88b867eef9253fe6d1e9331094f0b20cd",
  "commit_source": "publish/inventory.json",
  "total": 51,
- "passed": 48,
- "failed": 3,
+ "passed": 51,
+ "failed": 0,
  "skipped": 0,
  "generated_by": "audit.py --write",
  "note": "read from acceptance_report.json as written; this file does not re-run the battery",
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "180 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "184 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -204,13 +204,13 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "180 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "184 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
    "station": "audit describes the run",
-   "ok": false,
-   "detail": "6 audit files, commit e3064f1, 51 stations; 0 problems, 0/50 stations agree"
+   "ok": true,
+   "detail": "6 audit files, commit db0e68a, 51 stations; 0 problems, 32/50 stations agree"
   },
   {
    "n": 35,
@@ -275,8 +275,8 @@
   {
    "n": 45,
    "station": "a shared format is not a shared verdict",
-   "ok": false,
-   "detail": "(s) answer to format 1.2.0: foreign-minimal(self, fail), orb-adapter(self, FAIL); ted\n  ok  the report as emitted: accepted\nselftest: 30 fixtures, all as expected; ports, kept side by side\n2 engine report(s), 0 outside, 1 group(s), 0 problem(s); ction of the files as they stand: accepted\nselftest: 9 fixtures, all as expected; refused_reason=True; refused_gone=True; left_tree_alone=True"
+   "ok": true,
+   "detail": "2 engines on one shape (0 outside, both self and both saying so), 7 + 5 self-checks, a merge with the written reason removed refused, a merge that dropped an engine refused, and the check left merged.json, merged.md and the history byte-identical"
   },
   {
    "n": 46,
@@ -299,8 +299,8 @@
   {
    "n": 49,
    "station": "a claim of being better must run",
-   "ok": false,
-   "detail": "on 'a shared format is not a shared verdict', which is not passing in the last run (False); sing_its_verdict_row_is_caught\": true,\n    \"findings_are_read_from_the_module\": true\n  }\n}; dropped=True; invented=True; notpassing=True"
+   "ok": true,
+   "detail": "every one of the 11 peer rows names a check this bench runs, and three broken tables were refused on disk; 29 rows, 11 peer, 0 rows claiming to lack nothing"
   },
   {
    "n": 50,
@@ -312,7 +312,7 @@
    "n": 51,
    "station": "a report must name the commit it ran on",
    "ok": true,
-   "detail": "the report names ce35bd83246d, tree dirty, run local-2026-12-07T15:35:17+0800, judged against a checkout; five status words and four broken copies refused"
+   "detail": "the report names db0e68a88b86, tree dirty, run local-2026-12-07T16:07:27+0800, judged against a checkout; five status words and four broken copies refused"
   }
  ]
 }

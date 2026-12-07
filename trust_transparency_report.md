@@ -241,8 +241,12 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 179 | 2026-12-07T15:28:46+0800 | republished | `sha256:4dc3e694cdc6` | the reconciled tree changed R21 and the interop format |
 | 180 | 2026-12-07T15:36:33+0800 | republished | `sha256:fe9b65100a6d` | a settle pass: the adoption and survival pages were added and every number that quotes the |
 | 181 | 2026-12-07T15:39:12+0800 | republished | `sha256:b6d3677ddbb0` | a settle pass: the adoption and survival pages were added and every number that quotes the |
+| 182 | 2026-12-07T16:05:51+0800 | republished | `sha256:60f432b94970` | the report was rebuilt from a complete run on the tree the remote head carries |
+| 183 | 2026-12-07T16:07:22+0800 | republished | `sha256:a3ca35c4140e` | rebuilt from the run just written |
+| 184 | 2026-12-07T16:08:44+0800 | republished | `sha256:969a0603bc1f` | rebuilt from the run just written |
+| 185 | 2026-12-07T16:10:06+0800 | republished | `sha256:ec6e39714bd6` | rebuilt from the run just written |
 
-181 events, 181 of them publications. A publication without a reason is refused by
+185 events, 185 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections

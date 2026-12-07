@@ -951,7 +951,7 @@
         },
         {
           "on": "2026-12-07",
-          "why": "acceptance.py gained the twelve-gate line and the station list that CI now checks; the verdict is unchanged, and R21 remains the claim that the battery is the thing an outside reader can re-run"
+          "why": "the reconcile kept both binding implementations; the battery now also runs the interop binding contract"
         }
       ]
     },
