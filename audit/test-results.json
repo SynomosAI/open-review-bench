@@ -1,8 +1,8 @@
 {
- "commit": "db7518ec192456f57d2e0667ad793a9f1653b7f1",
+ "commit": "f6917e9ddc895a51b27dc38833a7737ebf21c1ac",
  "commit_source": "publish/inventory.json",
- "total": 51,
- "passed": 51,
+ "total": 52,
+ "passed": 52,
  "failed": 0,
  "skipped": 0,
  "generated_by": "audit.py --write",
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "245 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "248 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -204,13 +204,13 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "245 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "248 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit e6e0aa9, 51 stations; 0 problems, 32/50 stations agree"
+   "detail": "6 audit files, commit db7518e, 51 stations; 0 problems, 32/50 stations agree"
   },
   {
    "n": 35,
@@ -240,7 +240,7 @@
    "n": 39,
    "station": "an asset may not move without a signature",
    "ok": true,
-   "detail": "557 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11"
+   "detail": "561 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11"
   },
   {
    "n": 40,
@@ -312,7 +312,13 @@
    "n": 51,
    "station": "a report must name the commit it ran on",
    "ok": true,
-   "detail": "the report names 044e6d86f145, tree dirty, run local-2026-12-08T04:23:09+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
+   "detail": "the report names 22cc133768cd, tree clean, run 47911375583, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
+  },
+  {
+   "n": 52,
+   "station": "the evidence a run stands on is one hashable list",
+   "ok": true,
+   "detail": "23 files (8 input, 14 output, 1 log) hashed as one list, the list hashed in turn; a dropped row and a manifest about another plan refused on disk; 7 cases in the selftest; the tree's own manifest is compared to the tree before the battery, not after it, because the battery rewrites what it lists"
   }
  ]
 }
