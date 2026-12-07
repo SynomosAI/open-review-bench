@@ -1779,8 +1779,8 @@
       "review_scope": "51 stations with a status each; 5 broken reports refused and one clean report accepted by --selftest; station 52 hands the checker three broken copies of the report on disk; the workflow runs --require-clean after the battery",
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator",
-      "reviewed_on": "2026-12-07",
-      "sha256": "d5d566d90c134fe9b59aa89faf1b12883828c0097b208380573b9e54c00b7a20",
+      "reviewed_on": "2026-12-08",
+      "sha256": "b1cdc2a72d3086d95fd026b77eae0676419c281308e0d8542299dfd04f6ddd3b",
       "history": [
         {
           "on": "2026-12-07",
@@ -1793,6 +1793,10 @@
         {
           "on": "2026-12-07",
           "why": "the checker now re-derives a station id from the title and refuses three new shapes, so the signed bytes and the verdict must be taken again"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "binding.py gained --archived and archived_problems(): a report kept in the tree is now judged on a clean tree, a named workflow run, and a commit this repo carries as an ancestor of HEAD, with the shallow-clone case stated rather than passed"
         }
       ]
     }

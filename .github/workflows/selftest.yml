@@ -79,6 +79,17 @@ jobs:
           python3 acceptance.py --verifier-selftest
           python3 acceptance.py --ci --out-dir "$RUNNER_TEMP/acc"
           cat "$RUNNER_TEMP/acc/acceptance_report.md"
+          # The report this run wrote is the only one that can honestly be kept in the tree: it
+          # names a commit this repository carries, it says the tree was clean, and it names the
+          # workflow that wrote it. A laptop can claim two of those three. So the bytes are printed
+          # here with their digest, and a later commit can carry them without retyping anything: a
+          # transcription that can be checked against the digest it printed is not a transcription.
+          python3 - "$RUNNER_TEMP/acc/acceptance_report.json" <<'PY'
+          import base64, hashlib, pathlib, sys
+          b = pathlib.Path(sys.argv[1]).read_bytes()
+          print("ORB-REPORT sha256=" + hashlib.sha256(b).hexdigest())
+          print("ORB-REPORT base64=" + base64.b64encode(b).decode())
+          PY
 
       # The report just written has to name this commit and this run. A report that is quoted
       # without that is a document; a report from another commit is refused here rather than in a

@@ -156,6 +156,46 @@ def problems(doc, actual_sha=None, actual_dirty=None, require_clean=False):
     return out
 
 
+def archived_problems(doc):
+    """A report kept in the tree is evidence of a run, or it is a souvenir.
+
+    `--check` asks whether a report describes *this* checkout, which is the right question for a
+    fresh run and the wrong one for a file that was written by a run of an earlier commit and
+    committed after it. The question here is: could a stranger reproduce what this file claims?
+
+    Three things have to hold. The tree has to have been clean when the run happened: a dirty run
+    is a run of somebody's afternoon, not of a commit. The run has to have been a workflow run,
+    because a report a laptop wrote can say it was clean while the laptop had three files open. And
+    the commit it names has to be one this repository carries, as an ancestor of HEAD — otherwise
+    the file names a tree nobody can fetch, which is how a report ends up citing a commit that
+    exists only on the machine that wrote it. A shallow clone cannot answer the third question, and
+    then the answer is "not answered here", said out loud, not a pass.
+    """
+    bad = []
+    for p in problems(doc, None, None):
+        if "no checkout here" not in p:
+            bad.append(p)
+    b = doc.get("binding") or {}
+    if b.get("tree_dirty") is not False:
+        bad.append("the report says the tree was %s, and a run of a dirty tree is not a run of a "
+                   "commit" % ("dirty" if b.get("tree_dirty") else "not checked"))
+    if not (b.get("workflow") or "").strip():
+        bad.append("the report does not name the workflow run that wrote it, so the only word for "
+                   "how clean that tree was is the report's own")
+    sha = b.get("tested_commit_sha") or ""
+    if not re.fullmatch(r"[0-9a-f]{40}", sha):
+        bad.append("the report names %r as the commit, which is not a full sha" % sha)
+    else:
+        if git("cat-file", "-e", sha + "^{commit}") is None:
+            bad.append("this checkout has no object %s, so whether it is an ancestor of HEAD is not "
+                       "answered here (a shallow clone cannot ask); the file is accepted on the "
+                       "other counts and this one is stated" % sha[:12])
+        elif git("merge-base", "--is-ancestor", sha, "HEAD") is None:
+            bad.append("the report names %s, which is not an ancestor of HEAD: it is about a tree "
+                       "this repository no longer carries" % sha[:12])
+    return bad
+
+
 def selftest():
     good = {
         "schema": SCHEMA,
@@ -237,18 +277,36 @@ def selftest():
     checks["a_copy_whose_dirtiness_disagrees_with_the_report_beside_it"] = (
         r3 != 0 and "it is dirty" in o3)
 
+    # The archived question is a different question, so it gets its own fixtures: a report of a
+    # clean workflow run on a commit this checkout carries is accepted; one that says the tree was
+    # dirty, or does not name a workflow, is refused; and a commit this clone does not have is
+    # stated rather than silently passed.
+    head = git("rev-parse", "HEAD")
+    def arch(**kw):
+        d = json.loads(json.dumps(good))
+        d["binding"].update(kw)
+        return d
+    checks["a_report_of_a_clean_workflow_run_is_accepted"] = (
+        head is not None and archived_problems(arch(tested_commit_sha=head)) == [])
+    checks["a_report_that_says_the_tree_was_dirty_is_refused"] = any(
+        "dirty tree" in p for p in archived_problems(arch(tree_dirty=True)))
+    checks["a_report_with_no_workflow_run_is_refused"] = any(
+        "workflow run" in p for p in archived_problems(arch(workflow="")))
+    checks["a_commit_this_clone_does_not_have_is_stated_not_passed"] = any(
+        "shallow" in p for p in archived_problems(arch(tested_commit_sha="b" * 40)))
+
     ok = all(checks.values())
+    ACCEPTED = ("a_clean_report_is_accepted", "a_copy_that_agrees_with_the_report_beside_it",
+                "a_report_of_a_clean_workflow_run_is_accepted")
     for k, v in checks.items():
-        if k in ("a_clean_report_is_accepted", "a_copy_that_agrees_with_the_report_beside_it"):
+        if k in ACCEPTED:
             print("%-48s %s" % (k, "accepted" if v else "NOT ACCEPTED"))
         else:
             print("%-48s %s" % (k, "refused" if v else "NOT REFUSED"))
-    agreed = sum(1 for k, v in checks.items()
-                 if k in ("a_clean_report_is_accepted", "a_copy_that_agrees_with_the_report_beside_it") and v)
-    refused = sum(1 for k, v in checks.items() if v and k not in (
-        "a_clean_report_is_accepted", "a_copy_that_agrees_with_the_report_beside_it"))
-    print("%d of %d refusals, and %d of 2 agreements accepted"
-          % (refused, len(checks) - 2, agreed))
+    agreed = sum(1 for k, v in checks.items() if k in ACCEPTED and v)
+    refused = sum(1 for k, v in checks.items() if k not in ACCEPTED and v)
+    print("%d of %d refusals, and %d of %d agreements accepted"
+          % (refused, len(checks) - len(ACCEPTED), agreed, len(ACCEPTED)))
     return 0 if ok else 1
 
 
@@ -265,6 +323,10 @@ def main(argv=None):
     ap.add_argument("--against", default=None,
                     help="judge the commit and the dirtiness against another report rather than a "
                          "checkout; for a released archive, where there is no .git to ask")
+    ap.add_argument("--archived", action="store_true",
+                    help="judge a report kept in the tree: clean tree, a workflow run, and a commit "
+                         "this repository carries; asks what a stranger could reproduce, not whether "
+                         "the file matches this checkout")
     a = ap.parse_args(argv)
     if a.selftest:
         return selftest()
@@ -276,6 +338,8 @@ def main(argv=None):
     if a.structure_only:
         bad = problems(doc, None, None)
         bad = [p for p in bad if "no checkout here" not in p]
+    elif a.archived:
+        bad = archived_problems(doc)
     elif a.against:
         try:
             ref = json.load(open(a.against, encoding="utf-8")).get("binding") or {}
