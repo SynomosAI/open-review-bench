@@ -834,7 +834,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "1bd3f41e5cf15737d30461e3d6bec8b86b89182f6ba0958e37f5626ee12c88e6",
+      "sha256": "6ff7254b9a43d5b7d2d13d3c3858b2b08cb016483b32bd0444af994d1d874b9d",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-08",
@@ -1060,6 +1060,10 @@
         {
           "on": "2026-12-08",
           "why": "station 53 added: the manifest is run as part of the battery, so the checker that lists stations changed"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "station 53 no longer compares the tree's manifest during the battery: the comparison moved to a CI step before it, which is a change to the file these bytes were reviewed in"
         }
       ]
     },
