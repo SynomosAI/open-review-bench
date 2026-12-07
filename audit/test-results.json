@@ -1,5 +1,5 @@
 {
- "commit": "f3d92140d46631e4fd774f29a4138e00d830bd43",
+ "commit": "99dba2dcfa731b4895886c040b920744079187a1",
  "commit_source": "publish/inventory.json",
  "total": 53,
  "passed": 53,
@@ -12,7 +12,7 @@
    "n": 1,
    "station": "environment",
    "ok": true,
-   "detail": "python 3.12.10, cryptography 49.0.0"
+   "detail": "python 3.14.4, cryptography 51.0.1"
   },
   {
    "n": 2,
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "253 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "254 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -204,13 +204,13 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "253 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "254 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit 43dd8d8, 53 stations; 0 problems, 32/52 stations agree"
+   "detail": "6 audit files, commit f3d9214, 53 stations; 0 problems, 32/52 stations agree"
   },
   {
    "n": 35,
@@ -312,7 +312,7 @@
    "n": 51,
    "station": "a report must name the commit it ran on",
    "ok": true,
-   "detail": "the report names 3252135c3f6c, tree dirty, run local-2026-12-08T06:22:38+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
+   "detail": "the report names 095713e00bea, tree clean, run local-2026-12-08T06:59:35+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
   },
   {
    "n": 52,

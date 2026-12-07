@@ -5,7 +5,7 @@ This is part B of the v2.3 double report. Part A is `reports/ORB-REPORT-0001.jso
 | what | value |
 |---|---|
 | suite version | acceptance.py as committed at the sha named in part A |
-| part A, run at | f3d9214 (PASS) |
+| part A, run at | 99dba2d (PASS) |
 | target | whether this bench's own sentences about itself hold when its checks are run |
 | measured | forty-five station results, each one a refusal test over a script or a document in this repository |
 | expected | a station passes when its script refuses what it should refuse and keeps what it should keep |
