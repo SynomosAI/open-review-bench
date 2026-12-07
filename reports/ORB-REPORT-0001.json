@@ -11,7 +11,7 @@
  },
  "evidence_level": "E2",
  "authorization_status": "NOT_GRANTED",
- "timestamp": "2026-12-08T04:02:57+0800",
+ "timestamp": "2026-12-08T04:07:49+0800",
  "limitations": [
   "a maintainer ran this; E3 needs an outside party to repeat it and E4 needs an outside review, and the count of outside records on this bench is 0",
   "a case result says the station held, not that the check is the right check"
@@ -132,7 +132,7 @@
    "test_case_id": "lifecycle increment",
    "result": "PASS",
    "test_input_hash": "sha256:70b5bc23c0ebf80acfd69e0e936ace4f6b9bc13de1e4a3b5d642e702b117a4e2",
-   "test_output_hash": "sha256:550cd70bc98f6c0888468a16f33e560ed7d077ed29c2b12ea85103245b8039bb",
+   "test_output_hash": "sha256:818e44e6ed2677314ef87d478cd6f90f4cfe1c2b1263e161dc798f31cd2b5648",
    "limitations": []
   },
   {
@@ -251,7 +251,7 @@
    "test_case_id": "a report can be corrected without erasing it",
    "result": "PASS",
    "test_input_hash": "sha256:430601302e8bee874ed379a61a1fcec9ec54d0308326b81a33413fb099b107ea",
-   "test_output_hash": "sha256:550cd70bc98f6c0888468a16f33e560ed7d077ed29c2b12ea85103245b8039bb",
+   "test_output_hash": "sha256:818e44e6ed2677314ef87d478cd6f90f4cfe1c2b1263e161dc798f31cd2b5648",
    "limitations": []
   },
   {
@@ -377,7 +377,7 @@
    "test_case_id": "a report must name the commit it ran on",
    "result": "PASS",
    "test_input_hash": "sha256:c46d7e0fd0649f535e4d7f4730820d5e35c4891d6ac9efa0b04feb161ce99863",
-   "test_output_hash": "sha256:68f8583a7cac1ffb5f484755c722fb98141c9e0d713cb165ccf3a1ac5696a86a",
+   "test_output_hash": "sha256:0ba39a6367d30a709d2bec2203321c33b94c951366de431705b48611172e20b4",
    "limitations": []
   }
  ],
