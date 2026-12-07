@@ -313,8 +313,9 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 251 | 2026-12-08T06:12:30+0800 | republished | `sha256:32bc3a47aaf2` | the battery grew a station for the three marks |
 | 252 | 2026-12-08T06:18:45+0800 | republished | `sha256:f2d88e0a18c8` | the battery grew a station for the three marks and the run that carries it is the one this |
 | 253 | 2026-12-08T06:24:34+0800 | republished | `sha256:8694fb25af66` | the report is rebuilt over the run that carries the three-marks station |
+| 254 | 2026-12-08T07:01:15+0800 | republished | `sha256:c4361808abc1` | the run that carries the three-marks station is now the one this report describes |
 
-253 events, 253 of them publications. A publication without a reason is refused by
+254 events, 254 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections
