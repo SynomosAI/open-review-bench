@@ -118,6 +118,66 @@ def is_ignored(rel: str, prefixes: list[str]) -> bool:
     return False
 
 
+def tree_of_commit(commit: str, root: Path | None = None) -> dict[str, str] | None:
+    """The blob ids of the commit the inventory names, or None when this checkout cannot see it.
+
+    None is said rather than guessed: a shallow clone, an archive, or a commit that has not been
+    fetched yet all mean "this copy cannot answer", and a reader should be told that instead of
+    being shown a pass for a question nobody asked.
+    """
+    here = root or ROOT
+    p = subprocess.run(["git", "cat-file", "-e", commit + "^{commit}"], cwd=str(here),
+                       capture_output=True)
+    if p.returncode != 0:
+        return None
+    out = subprocess.run(["git", "ls-tree", "-r", "-z", "--full-tree", commit], cwd=str(here),
+                         capture_output=True)
+    if out.returncode != 0:
+        return None
+    prefixes = ignored_prefixes(here)
+    found: dict[str, str] = {}
+    for chunk in out.stdout.split(b"\0"):
+        if not chunk:
+            continue
+        meta, path = chunk.split(b"\t", 1)
+        mode, kind, sha = meta.decode().split()
+        rel = path.decode("utf-8")
+        if kind != "blob" or is_ignored(rel, prefixes):
+            continue
+        found[rel] = sha
+    return found
+
+
+def reproduces_the_named_commit(inv: dict, root: Path | None = None) -> list[str] | None:
+    """Whether the entries are the tree of the commit the inventory names - not of a tree in hand.
+
+    The failure this answers happened twice: a push lands on another commit, because two seats are
+    writing to one branch at once, and the inventory was frozen from the tree the pusher had. Every
+    entry then names bytes that the commit does not contain, and the worktree check cannot see it --
+    the worktree is the tree the entries were frozen from, so it agrees with itself. The commit is
+    the only thing that can disagree, and once it is in this history its blob ids are here.
+    """
+    want = tree_of_commit(str(inv.get("commit") or ""), root)
+    if want is None:
+        return None
+    entries = {str(k): str(v) for k, v in (inv.get("entries") or {}).items()}
+    # The inventory cannot contain its own bytes: it names the commit whose tree it describes,
+    # which is the commit before the one that carries it. So this file is compared by neither side.
+    own = os.path.relpath(str(INVENTORY), str(root or ROOT)).replace(os.sep, "/")
+    entries.pop(own, None)
+    want.pop(own, None)
+    out = []
+    for path, sha in sorted(entries.items()):
+        if path not in want:
+            out.append("%s is in the inventory and not in the commit it names" % path)
+        elif want[path] != sha:
+            out.append("%s is %s in the commit and %s in the inventory"
+                       % (path, want[path][:12], sha[:12]))
+    for path in sorted(set(want) - set(entries)):
+        out.append("%s is in the commit it names and not in the inventory" % path)
+    return out
+
+
 def walk_tree(root: Path, line_endings_ignored: bool = False) -> dict[str, str]:
     fp_sha = blob_sha_lf if line_endings_ignored else blob_sha
     found: dict[str, str] = {}
@@ -310,6 +370,21 @@ def report(res: dict, inv: dict) -> int:
         print(f"    {p}")
     if len(eol) > 5:
         print(f"    ... and {len(eol) - 5} more")
+    # The check above compares the inventory with the working tree, and the working tree is the tree
+    # the inventory was frozen from: it agrees with itself even when the commit it names is another.
+    # So the commit is asked separately, and it is the only witness that can contradict the freeze.
+    named = reproduces_the_named_commit(inv)
+    if named is None:
+        print(f"  the commit {inv['commit'][:7]} is not in this history, so whether the entries "
+              "reproduce it cannot be checked here")
+    else:
+        print(f"  the entries reproduce that commit: {'no' if named else 'yes'}")
+        for line in named[:20]:
+            print(f"    {line}")
+        if len(named) > 20:
+            print(f"    ... and {len(named) - 20} more")
+        if named:
+            ok = False
     print("PARITY OK" if ok else "PARITY FAILED")
     return 0 if ok else 1
 
@@ -338,6 +413,37 @@ def selftest() -> int:
         check("the blob id in the tree is the id of the bytes it holds", False)
 
     import tempfile
+
+    # The inventory can disagree with the commit it names while agreeing with the checkout, because
+    # the checkout is the tree it was frozen from. This case builds two commits in a scratch repo
+    # and asks the entries of one against the other: the disagreement has to be visible, or the
+    # check that a push landed where it meant to land is the push's own opinion of itself.
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        git = lambda *a: subprocess.run(["git", "-C", str(root)] + list(a), capture_output=True)
+        git("init", "-q")
+        git("config", "user.name", "selftest")
+        git("config", "user.email", "selftest@example.invalid")
+        (root / "a.md").write_bytes(b"one\n")
+        git("add", "-A")
+        git("commit", "-q", "-m", "first")
+        first = git("rev-parse", "HEAD").stdout.decode().strip()
+        first_entries = tree_of_commit(first, root)
+        (root / "a.md").write_bytes(b"two\n")
+        git("add", "-A")
+        git("commit", "-q", "-m", "second")
+        second = git("rev-parse", "HEAD").stdout.decode().strip()
+        check("the entries of the first commit reproduce the first commit",
+              reproduces_the_named_commit({"commit": first, "entries": first_entries}, root) == [])
+        problems = reproduces_the_named_commit(
+            {"commit": first, "entries": {"a.md": (tree_of_commit(second, root) or {})["a.md"]}},
+            root)
+        check("the bytes of a later commit do not pass as the commit named",
+              problems == ["a.md is %s in the commit and %s in the inventory"
+                           % ((first_entries or {})["a.md"][:12],
+                              ((tree_of_commit(second, root) or {})["a.md"])[:12])])
+        check("a commit this checkout cannot see is said, not passed",
+              reproduces_the_named_commit({"commit": "0" * 40, "entries": first_entries}, root) is None)
 
     with tempfile.TemporaryDirectory() as td:
         root = Path(td)
