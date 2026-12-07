@@ -552,16 +552,21 @@ def action_log_problems(here=None):
                 out.append("%s line %d does not parse: %s" % (ACTION_LOG, i, e))
     if out:
         return out
-    # A log that had to keep every read matching today's bytes could not outlive one legitimate edit
-    # of the file it read: the probe rewrites `rows.json` on every reading, so row 3 would go stale on
-    # the next reading and the only ways out would be editing a row (breaking the chain) or freezing
-    # the table. So a read digest may be outlived, on one condition: a LATER row has to record the
-    # bytes the file has now. The last row to read a path is the one that anchors it, so an edit with
-    # no row after it is still caught, and a later row cannot launder an edit it does not name.
-    last_read = {}
+    # A log that had to keep every digest matching today's bytes could not outlive one legitimate edit
+    # of what it names: the probe rewrites `rows.json` on every reading, and the render rewrites the
+    # two pages, so rows 4 and 5 would go stale on the next round and the only ways out would be
+    # editing a row (breaking the chain) or freezing the table. So a digest may be outlived, on one
+    # condition: a LATER row has to record the bytes the file has now. The last row naming a path is
+    # the one that anchors it, so an edit with no row after it is still caught, and a later row cannot
+    # launder an edit it does not name - it can record the new bytes, not vouch for the old ones.
+    # This is the same rule on both sides. It was read-only for one round, which was a mistake: a
+    # write digest has exactly the same life as a read digest, and a rule that only half covers the
+    # log convicts the next honest render.
+    last = {"reads": {}, "writes": {}}
     for r in rows:
-        for item in r.get("reads") or []:
-            last_read[str(item.get("path"))] = item.get("sha256")
+        for side in ("reads", "writes"):
+            for item in r.get(side) or []:
+                last[side][str(item.get("path"))] = item.get("sha256")
     prev = None
     for i, r in enumerate(rows, 1):
         who = "%s row %s" % (ACTION_LOG, r.get("n"))
@@ -577,17 +582,18 @@ def action_log_problems(here=None):
             out.append("%s does not name the digest of the row before it" % who)
         prev = r.get("digest")
         for side in ("reads", "writes"):
+            verb = "read" if side == "reads" else "wrote"
             for item in r.get(side) or []:
                 full = os.path.join(here, str(item.get("path") or "").replace("/", os.sep))
                 if not os.path.exists(full):
                     out.append("%s %s %s, which is not in the repository"
-                               % (who, side, item.get("path")))
+                               % (who, verb, item.get("path")))
                     continue
                 now = "sha256:" + hashlib.sha256(_action_bytes(full)).hexdigest()
                 if now == item.get("sha256"):
                     continue
-                if side == "reads" and last_read.get(str(item.get("path"))) == now:
-                    # a later row names the bytes the file has now, so this read was superseded,
+                if last[side].get(str(item.get("path"))) == now:
+                    # a later row names the bytes the file has now, so this one was superseded,
                     # not silently invalidated
                     continue
                 if side == "reads":
@@ -595,12 +601,35 @@ def action_log_problems(here=None):
                                "row records the bytes it has now"
                                % (who, item.get("path")))
                 else:
-                    out.append("%s says it wrote %s with a digest the file no longer has"
+                    out.append("%s says it wrote %s with a digest the file no longer has, and no later "
+                               "row records the bytes it has now"
                                % (who, item.get("path")))
-    # a repeated command is a determinism claim, so the two runs have to have written the same bytes
+    # A repeated command is a determinism claim: run twice, write the same bytes. But that claim only
+    # holds for a run that consumed nothing an earlier run of the same command produced. `--probe`
+    # reads the table and rewrites it, so a second probe cannot write the same bytes as the first
+    # without having read something else - the two are not the same experiment, and comparing them
+    # convicts the command for doing its job. So a pair whose later run read a file an earlier run of
+    # the same command wrote is not compared, and the page says which pairs were skipped rather than
+    # letting a silent skip look like a pass.
+    same_command = {}
+    for r in rows:
+        same_command.setdefault(r.get("command"), []).append(r)
+    skipped = []
+    for cmd, group in same_command.items():
+        if len(group) < 2:
+            continue
+        written_before = set()
+        for r in group:
+            reads = {str(i.get("path")) for i in r.get("reads") or []}
+            if reads & written_before:
+                skipped.append((r["n"], cmd))
+            for w in r.get("writes") or []:
+                written_before.add(str(w.get("path")))
     for a in range(len(rows)):
         for b in range(a + 1, len(rows)):
             if rows[a].get("command") != rows[b].get("command"):
+                continue
+            if (rows[b]["n"], rows[b].get("command")) in skipped:
                 continue
             wa = {w["path"]: w["sha256"] for w in rows[a].get("writes") or []}
             wb = {w["path"]: w["sha256"] for w in rows[b].get("writes") or []}
@@ -609,7 +638,14 @@ def action_log_problems(here=None):
             if same_suffix and all(wa[x] != wb[y] for x, y in same_suffix):
                 out.append("%s rows %d and %d ran the same command and wrote different bytes, so "
                            "the run is not deterministic" % (ACTION_LOG, rows[a]["n"], rows[b]["n"]))
+    action_log_skipped.clear()
+    action_log_skipped.extend(skipped)
     return out
+
+
+# Pairs the determinism rule set aside, and why: read by the page so a skip is printed rather than
+# inferred. Keyed by (row n, command).
+action_log_skipped = []
 
 
 # The finest unit we publish: `records/actions_one_evaluation.jsonl` is one field decision per row for
@@ -4004,6 +4040,12 @@ def main(argv=None):
         render_zh()
         return 0
     bad = problems()
+    if action_log_skipped:
+        # A pair the determinism rule set aside is printed, not silently treated as a pass: a reader
+        # has to be able to see that the comparison did not happen and why.
+        for n, cmd in action_log_skipped:
+            print("skip row %s of %r: the run read a file an earlier run of the same command wrote, "
+                  "so the two are not the same experiment" % (n, cmd))
     if a.check and bad:
         for b in bad:
             print("FAIL " + b)
@@ -4730,6 +4772,51 @@ def selftest():
     c["a_later_row_that_repeats_the_old_digest_is_caught"] = any(
         "no later row records the bytes it has now" in p
         for p in action_log_problems(_chain([_first, _first])))
+
+    # The same rule on the write side, and the determinism rule's one exclusion. A rule that covered
+    # reads only would have convicted the first honest render after it was written, which is exactly
+    # how this repository has failed before: the check was right and the thing it checked was newer.
+    def _rows(pairs):
+        d = _tf.mkdtemp()
+        os.makedirs(os.path.join(d, "records"))
+        prev, out = None, []
+        for i, (reads, writes, cmd) in enumerate(pairs, 1):
+            r = {"at": "2026-12-08T00:00:0%d+08:00" % i, "command": cmd, "exit_code": 0, "n": i,
+                 "prev": prev, "reads": [{"path": p, "sha256": s} for p, s in reads],
+                 "saw": "one line", "writes": [{"path": p, "sha256": s} for p, s in writes]}
+            body = {k: v for k, v in r.items() if k != "digest"}
+            r["digest"] = "sha256:" + hashlib.sha256(
+                json.dumps(body, sort_keys=True, separators=(",", ":"),
+                           ensure_ascii=False).encode()).hexdigest()
+            prev = r["digest"]
+            out.append(r)
+        with open(os.path.join(d, "t.txt"), "w", encoding="utf-8") as f:
+            f.write("second\n")
+        with open(os.path.join(d, "records", "actions_one_run.jsonl"), "w", encoding="utf-8") as f:
+            for r in out:
+                f.write(json.dumps(r) + chr(10))
+        return d
+
+    T = "t.txt"
+    # different commands, so the pair is not also a determinism claim: one rule per fixture
+    c["a_write_a_later_row_supersedes_is_accepted"] = action_log_problems(_rows(
+        [([], [(T, _first)], "python a.py"), ([], [(T, _second)], "python b.py")])) == []
+    c["a_write_no_later_row_supersedes_is_caught"] = any(
+        "no later row records the bytes it has now" in p for p in action_log_problems(_rows(
+            [([], [(T, _first)], "python a.py")])))
+    c["a_later_row_that_repeats_the_old_write_digest_is_caught"] = any(
+        "no later row records the bytes it has now" in p for p in action_log_problems(_rows(
+            [([], [(T, _first)], "python a.py"), ([], [(T, _first)], "python a.py")])))
+    # the determinism rule: skipped when the later run read what the earlier run wrote
+    c["determinism_is_set_aside_when_the_run_consumes_its_own_output"] = action_log_problems(_rows(
+        [([], [(T, _first)], "python probe.py"),
+         ([(T, _second)], [(T, _second)], "python probe.py")])) == []
+    # and still enforced when it did not - the control, so the exclusion is not a blanket amnesty
+    c["determinism_still_fires_for_a_run_that_read_nothing_of_its_own"] = any(
+        "not deterministic" in p for p in action_log_problems(_rows(
+            [([], [("out1.txt", _first)], "python pure.py"),
+             ([("in.txt", _first)], [("out2.txt", _second)], "python pure.py")])))
+    c["the_page_can_name_which_pairs_it_set_aside"] = isinstance(action_log_skipped, list)
     _crlf = os.path.join(_t, "lf.txt")
     with open(_crlf, "wb") as f:
         f.write(b"a\r\nb\r\n")

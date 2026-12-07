@@ -552,7 +552,7 @@
       "task": "the four-layer table",
       "outcome": "O5",
       "deliverable": "competitors/check.py",
-      "sha256": "1c9717b735e1685ecd61b6135adab939b698eabe2f75e874d9e48e8dacfbc8cd",
+      "sha256": "5bd198bce147249e17bce9b91c743324ce7aee4114543edfd3d5783ef52bdc9e",
       "command": "python competitors/check.py --selftest",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-08",
@@ -702,6 +702,10 @@
         {
           "on": "2026-12-08",
           "why": "the action log may now be superseded by a later row: a read digest is accepted when the last row to read that path names the bytes the file has now, refused otherwise, and a later row repeating the old digest is refused - three fixtures cover the three cases, and today's probe and render rows 4-5 are what made the rule necessary"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "the action log's supersede rule now covers writes as well as reads, and the determinism comparison now sets aside a pair whose later run read a file an earlier run of the same command wrote, printing every skip; without this the log would have refused its own next honest round, since the probe and the render both rewrite files that rows 4 and 5 claim to have written. five new fixtures: three for the write side and two for the determinism exclusion, including a control that still fires"
         }
       ]
     },
