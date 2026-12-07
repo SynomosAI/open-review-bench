@@ -1325,8 +1325,8 @@
       "review_scope": "449 tracked files classified by rule with no default; 4 classes; 1 external dependency plus 1 optional; 2 contributor identities for one person; 7 frozen core assets; the trademark page required to forbid the same words the capability registry forbids; 9 self-checks",
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator",
-      "reviewed_on": "2026-12-06",
-      "sha256": "6282b8eff5727dfcaf058c069d2f75836295dc628d69fe9013db6e12504234bc",
+      "reviewed_on": "2026-12-07",
+      "sha256": "e9df5bbb52e826e1d309c52e2119abc2c24a5e6789f1d04547a1e90216b78178",
       "history": [
         {
           "on": "2026-12-06",
@@ -1347,6 +1347,10 @@
         {
           "on": "2026-12-06",
           "why": "the public key joins the core assets, so the tool that decides that has changed"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "ip/ip.py and requirements/requirements.py now hash the committed blob instead of the working tree: a CRLF checkout froze a digest only that machine could reproduce, and the false red cost three runs. Same promise, one answer per platform."
         }
       ]
     },

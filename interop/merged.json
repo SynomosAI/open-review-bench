@@ -1,5 +1,5 @@
 {
- "merged_at": "2026-12-07T16:50:09+0800",
+ "merged_at": "2026-12-07T17:40:18+0800",
  "engines": [
   "foreign-minimal",
   "orb-adapter"
@@ -8,7 +8,7 @@
  "incompatible": [],
  "groups": [
   {
-   "subject_digest": "sha256:faef997cba87bae571de82289fc8cc5ba63230df1c080a59d3b5fe7fb25ed8af",
+   "subject_digest": "sha256:269d39b290086cbba7ac9f98fa5adc9eb8b287bfdca1ce2b4d11ab070cdda4b5",
    "verdicts": [
     "pass",
     "PASS"
@@ -16,7 +16,7 @@
   }
  ],
  "problems": [
-  "subject sha256:faef997cba8 has 2 verdicts ['PASS', 'pass'] and no entry in divergence.json; different words are a question, not an answer",
-  "divergence entry sha256:49783cfa272 is pinned to a subject no report here is about; a stale explanation is a correction that was never re-read"
+  "subject sha256:269d39b2900 has 2 verdicts ['PASS', 'pass'] and no entry in divergence.json; different words are a question, not an answer",
+  "divergence entry sha256:cd3b51e5011 is pinned to a subject no report here is about; a stale explanation is a correction that was never re-read"
  ]
 }
