@@ -1,11 +1,11 @@
 {
  "note": "One row per tracked file: what class it is in, what licence it carries, who first committed it, and for generated files the command that wrote it. Rendered by `python ip/ip.py --render`; --check refuses a stale copy.",
- "files": 557,
+ "files": 561,
  "by_kind": {
   "generated": 38,
   "licence": 1,
   "manifest": 1,
-  "original": 517
+  "original": 521
  },
  "rows": [
   {
@@ -879,6 +879,20 @@
   },
   {
    "path": "docs/evidence-levels.zh-CN.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "docs/evidence-manifest.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "docs/evidence-manifest.zh-CN.md",
    "kind": "original",
    "licence": "MIT",
    "author": "Xinghua Zhao",
@@ -2357,10 +2371,24 @@
    "author_email": "zhaoxinghua09@gmail.com"
   },
   {
+   "path": "publish/evidence-manifest.json",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
    "path": "publish/inventory.json",
    "kind": "generated",
    "licence": "MIT",
    "generated_by": "python publish_parity.py --freeze-local",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "publish/manifest.py",
+   "kind": "original",
+   "licence": "MIT",
    "author": "Xinghua Zhao",
    "author_email": "zhaoxinghua09@gmail.com"
   },

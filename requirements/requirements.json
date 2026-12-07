@@ -834,7 +834,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "afc8a9426d88f698e66bc3f6cadaf40b29a495fd7349b2123806342edeb68481",
+      "sha256": "1bd3f41e5cf15737d30461e3d6bec8b86b89182f6ba0958e37f5626ee12c88e6",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-08",
@@ -1056,6 +1056,10 @@
         {
           "on": "2026-12-08",
           "why": "the verifier self-test's good report derives plan, rules and environment from its own three stations, so the good case is accepted again"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "station 53 added: the manifest is run as part of the battery, so the checker that lists stations changed"
         }
       ]
     },
@@ -1839,11 +1843,15 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator",
       "reviewed_on": "2026-12-08",
-      "sha256": "",
+      "sha256": "cb30080a7a6aedeb3bf466bfdd9cfa326107d50c2a238a8821f014d4c9739929",
       "history": [
         {
           "on": "2026-12-08",
           "why": "a report can name its commit and still stand on bytes nobody listed, so the files a run reads, writes and logs are now one hashed list with a declared membership that makes a quiet omission visible"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "a new requirement for the manifest, so the reviewed bytes are taken after the row was added"
         }
       ]
     }

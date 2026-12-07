@@ -1,16 +1,16 @@
 {
  "schema": "orb.acceptance/2",
- "at": "2026-12-07T20:26:41+0000",
+ "at": "2026-12-08T04:59:29+0800",
  "binding": {
-  "rule_version": "rules-b27709a7",
+  "rule_version": "rules-5bc3a99d",
   "rules": [
    {
     "path": "acceptance.py",
-    "sha256": "afc8a9426d88f698e66bc3f6cadaf40b29a495fd7349b2123806342edeb68481"
+    "sha256": "1bd3f41e5cf15737d30461e3d6bec8b86b89182f6ba0958e37f5626ee12c88e6"
    },
    {
     "path": "requirements/requirements.json",
-    "sha256": "1032920b2da1be1db7a090099c9e05b2788a750be5a2c84dbc0832f431e80503"
+    "sha256": "6cd73b01c26fcf8033da881d1372634728c1f70d7e552596e35f2679cfb2c41e"
    },
    {
     "path": "governance/rule_changes.json",
@@ -19,26 +19,26 @@
   ],
   "environment": {
    "implementation": "CPython",
-   "version": "3.14.4",
-   "platform": "linux",
-   "machine": "x86_64",
+   "version": "3.12.10",
+   "platform": "win32",
+   "machine": "AMD64",
    "encoding": "utf-8"
   },
-  "environment_fingerprint": "env-d4de7712",
-  "plan_hash": "sha256:8c30604ab03cfd21",
-  "tested_commit_sha": "22cc133768cd1ba299c52b4e809ece4bd028ad47",
-  "tree_dirty": false,
-  "run_id": "47911375583",
-  "workflow": "selftest",
-  "ref": "refs/heads/main",
-  "python": "3.14.4",
-  "platform": "linux",
-  "started_at": "2026-12-07T20:26:22+0000",
-  "finished_at": "2026-12-07T20:26:41+0000"
+  "environment_fingerprint": "env-2f033377",
+  "plan_hash": "sha256:0ff5c9d192109bea",
+  "tested_commit_sha": "3fee2c7c205ebe39439b15285c4511a98b7a1a24",
+  "tree_dirty": true,
+  "run_id": "local-2026-12-08T04:57:26+0800",
+  "workflow": null,
+  "ref": null,
+  "python": "3.12.10",
+  "platform": "win32",
+  "started_at": "2026-12-08T04:57:26+0800",
+  "finished_at": "2026-12-08T04:59:29+0800"
  },
  "status_counts": {
-  "PASS": 51,
-  "FAIL": 0,
+  "PASS": 48,
+  "FAIL": 4,
   "NOT_APPLICABLE": 0,
   "UNKNOWN": 0,
   "BLOCKED": 0
@@ -49,7 +49,7 @@
    "station": "environment",
    "status": "PASS",
    "ok": true,
-   "detail": "python 3.14.4, cryptography 51.0.1",
+   "detail": "python 3.12.10, cryptography 49.0.0",
    "extra": {}
   },
   {
@@ -275,9 +275,9 @@
    "station": "lifecycle increment",
    "status": "PASS",
    "ok": true,
-   "detail": "245 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "247 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 245,
+    "events": 247,
     "problems": 0
    }
   },
@@ -434,9 +434,9 @@
    "station": "a report can be corrected without erasing it",
    "status": "PASS",
    "ok": true,
-   "detail": "245 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "247 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 245,
+    "events": 247,
     "problems": 0
    }
   },
@@ -445,10 +445,10 @@
    "station": "audit describes the run",
    "status": "PASS",
    "ok": true,
-   "detail": "6 audit files, commit e6e0aa9, 51 stations; 0 problems, 32/50 stations agree",
+   "detail": "6 audit files, commit 30ad49f, 52 stations; 0 problems, 32/51 stations agree",
    "extra": {
     "files": 6,
-    "stations": 51
+    "stations": 52
    }
   },
   {
@@ -470,9 +470,9 @@
   {
    "id": "st-018ab7",
    "station": "the capability list is not larger than the evidence",
-   "status": "PASS",
-   "ok": true,
-   "detail": "22 capabilities, 21 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s)",
+   "status": "FAIL",
+   "ok": false,
+   "detail": "22 capabilities, 21 limitations, 1 issues, ceiling E2; 1 problem; self-test 10/12, ceiling E2 from 0 reproduction(s)",
    "extra": {}
   },
   {
@@ -486,9 +486,9 @@
   {
    "id": "st-f38411",
    "station": "an asset may not move without a signature",
-   "status": "PASS",
-   "ok": true,
-   "detail": "557 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11",
+   "status": "FAIL",
+   "ok": false,
+   "detail": "557 files, 4 class(es), 8 core asset(s); 3 problem; self-test 10/11; BROKEN the matrix on disk is stale: 4 file(s) new (docs/evidence-manifest.md, docs/evidence-manifest.zh-CN.md, publish/evidence-manifest.json), 0 gone (-); run --render | BROKEN core asset acceptance.py changed since it ",
    "extra": {}
   },
   {
@@ -613,11 +613,11 @@
   {
    "id": "st-b8b786",
    "station": "a claim of being better must run",
-   "status": "PASS",
-   "ok": true,
-   "detail": "every one of the 11 peer rows names a check this bench runs, and three broken tables were refused on disk; 29 rows, 11 peer, 0 rows claiming to lack nothing",
+   "status": "FAIL",
+   "ok": false,
+   "detail": " 'an asset may not move without a signature', which is not passing in the last run (False); sing_its_verdict_row_is_caught\": true,\n    \"findings_are_read_from_the_module\": true\n  }\n}; dropped=True; invented=True; notpassing=True",
    "extra": {
-    "check": 0,
+    "check": 2,
     "selftest": 0,
     "claims": 11,
     "refused_drop": true,
@@ -644,7 +644,7 @@
    "station": "a report must name the commit it ran on",
    "status": "PASS",
    "ok": true,
-   "detail": "the report names 044e6d86f145, tree dirty, run local-2026-12-08T04:23:09+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
+   "detail": "the report names 3fee2c7c205e, tree dirty, run local-2026-12-08T04:55:10+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
    "extra": {
     "selftest": 0,
     "structure": 0,
@@ -654,12 +654,26 @@
     "refused_id": true,
     "refused_plan": true
    }
+  },
+  {
+   "id": "st-e5a069",
+   "station": "the evidence a run stands on is one hashable list",
+   "status": "FAIL",
+   "ok": false,
+   "detail": "_outside_the_repository_is_refused\": true,\n    \"a_manifest_about_another_run_is_refused\": true\n  }\n};  belongs to another run\n23 files (8 input, 14 output, 1 log), subject on 22cc133768cd; 18 problem(s); drop=True; run=True",
+   "extra": {
+    "selftest": 0,
+    "check": 1,
+    "files": 23,
+    "refused_drop": true,
+    "refused_run": true
+   }
   }
  ],
- "passed": 51,
+ "passed": 48,
  "skipped": 0,
- "failed": 0,
+ "failed": 4,
  "not_applicable": 0,
  "answered_not_a_boolean": [],
- "total": 51
+ "total": 52
 }

@@ -73,6 +73,9 @@ jobs:
           python3 linkcheck.py --selftest
           python3 linkcheck.py
 
+      - name: the files the last run stood on are the files here
+        run: python3 publish/manifest.py --check
+
       - name: whole-bench acceptance
         run: |
           mkdir -p "$RUNNER_TEMP/acc"

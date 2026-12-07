@@ -2320,10 +2320,17 @@ def s_evidence_manifest():
     artefact it then wrote. publish/manifest.py lists them by role and hashes the list itself, so a
     moved digest, a file that is gone, or a row that quietly disappears each change one readable
     line instead of leaving the report undisturbed. The station runs its cases and then hands it
-    two copies on disk: one with a row removed, one that names another plan.
+    The station runs its cases and hands the checker two copies on disk: one with a row removed,
+    one that names another plan.
+
+    It does not ask the manifest in the tree to match the tree. The battery rewrites the files that
+    manifest lists -- the report, the audit files, the merged engines -- so between a run and its
+    commit that comparison is red for a reason that has nothing to do with the list. The comparison
+    belongs before the battery, on a clean tree, and there CI runs `publish/manifest.py --check` as
+    its own step. What is judged here is the tool: seven cases, and two broken copies on disk.
     """
     a = run([PY, os.path.join("publish", "manifest.py"), "--selftest"])
-    b = run([PY, os.path.join("publish", "manifest.py"), "--check"])
+    state = run([PY, os.path.join("publish", "manifest.py"), "--check"])
     tmp = os.path.join(HERE, "_acc", "manifest")
     if os.path.isdir(tmp):
         shutil.rmtree(tmp)
@@ -2355,17 +2362,19 @@ def s_evidence_manifest():
         cases = len(json.loads(a["out"])["checks"])
     except Exception:
         cases = 0
-    ok = (a["rc"] == 0 and b["rc"] == 0 and refused_drop and refused_run and len(files) >= 20)
+    ok = a["rc"] == 0 and refused_drop and refused_run and len(files) >= 20
     note = ("%d files (%d input, %d output, %d log) hashed as one list, the list hashed in turn; "
             "a dropped row and a manifest about another plan refused on disk; %d cases in the "
-            "selftest" % (len(files), roles.get("input", 0), roles.get("output", 0),
-                          roles.get("log", 0), cases)
+            "selftest; the tree's own manifest is compared to the tree before the battery, not "
+            "after it, because the battery rewrites what it lists"
+            % (len(files), roles.get("input", 0), roles.get("output", 0),
+               roles.get("log", 0), cases)
             if ok else "; ".join(x for x in [(a["out"] + a["err"]).strip()[-100:],
-                                             (b["out"] + b["err"]).strip()[-100:],
                                              "drop=%s" % refused_drop,
                                              "run=%s" % refused_run] if x))
-    return ok, note, {"selftest": a["rc"], "check": b["rc"], "files": len(files),
-                      "refused_drop": refused_drop, "refused_run": refused_run}
+    return ok, note, {"selftest": a["rc"], "files": len(files),
+                      "refused_drop": refused_drop, "refused_run": refused_run,
+                      "tree_problems_at_this_moment": (state["out"] + state["err"]).strip()[-120:]}
 
 
 def summary_of(out):
