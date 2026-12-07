@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "174 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "175 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -185,8 +185,8 @@
   {
    "n": 30,
    "station": "the bench finds its own contradictions",
-   "ok": true,
-   "detail": "10 checks, 3 gaps; 10 check(s), 3 gap(s); 0 problem; self-test 7/7"
+   "ok": false,
+   "detail": "10 checks, 3 gaps; 10 check(s), 3 gap(s); 5 problem; self-test 7/7 -- BROKEN audit matches the run: report says PASS, now FAIL; BROKEN report follows the run: report says PASS, now FAIL; BROKEN the gap registry no longer matches the checks"
   },
   {
    "n": 31,
@@ -204,13 +204,13 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "174 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "175 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
    "station": "audit describes the run",
-   "ok": true,
-   "detail": "6 audit files, commit 57e7dfc, 51 stations; 0 problems, 32/50 stations agree"
+   "ok": false,
+   "detail": "6 audit files, commit 57e7dfc, 51 stations; 3 problems, 32/50 stations agree"
   },
   {
    "n": 35,
@@ -227,14 +227,14 @@
   {
    "n": 37,
    "station": "the capability list is not larger than the evidence",
-   "ok": false,
-   "detail": "22 capabilities, 21 limitations, 1 issues, ceiling E2; 3 problem; self-test 10/12, ceiling E2 from 0 reproduction(s)"
+   "ok": true,
+   "detail": "22 capabilities, 21 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s)"
   },
   {
    "n": 38,
    "station": "a part may not grow without saying what it costs",
-   "ok": false,
-   "detail": "72 modules, 2 core, 37 uncovered, 41 debt; 2 problem; self-test 8/9; BROKEN GAP-423BC7 is an open diagnosis gap and is not in the debt register | BROKEN GAP-5ED1BD is an open diagnosis gap and is not in the debt register"
+   "ok": true,
+   "detail": "72 modules, 2 core, 37 uncovered, 41 debt; 0 problem; self-test 9/9"
   },
   {
    "n": 39,
@@ -312,7 +312,7 @@
    "n": 51,
    "station": "a report must name the commit it ran on",
    "ok": true,
-   "detail": "the report names 76dab4f09ba8, tree dirty, run local-2026-12-07T14:28:37+0800, judged against a checkout; five status words and four broken copies refused"
+   "detail": "the report names 4c401f134538, tree dirty, run local-2026-12-07T14:35:18+0800, judged against a checkout; five status words and four broken copies refused"
   }
  ]
 }
