@@ -1827,6 +1827,25 @@
           "why": "the checker recomputes the three fields and refuses four more lies, including a plan that does not describe its stations"
         }
       ]
+    },
+    {
+      "id": "R53",
+      "outcome": "O3",
+      "task": "The binding block says which commit, plan, rules and machine produced a report and still says nothing about the bytes that had to be present for the sentence to be true: the checker that decided, the requirement table it was measured against, the two engine files it merged, and every artefact it then wrote. A single output could be edited afterwards and the report kept its old wording, because no list of files and no hash over such a list existed anywhere",
+      "requirement": "publish/manifest.py lists every file a run stands on, by role -- 8 inputs it read, 14 outputs it wrote, 1 log of how the report came to say what it says -- with the sha256 and the size of each, and hashes the list itself as sha256 over 'role<TAB>path<TAB>sha256' in sorted order, so reordering is not an edit and one added, dropped or changed row is; --check refuses a row whose digest moved, a listed file that is gone, a declared file that is missing from the list, a path that is absolute or leaves the repository, a manifest_digest that does not hash its own rows, and a subject block that disagrees with the report on disk about commit, plan, rules or machine",
+      "deliverable": "publish/manifest.py",
+      "command": "python publish/manifest.py --check",
+      "review_scope": "23 files by role (8 input, 14 output, 1 log), one digest over the list and each row's digest and size; 7 cases in --selftest, one accepting a manifest over this tree and six refusing a changed row, a missing file, a dropped row, a digest that does not hash its rows, a path outside the repository and a manifest about another run; station 53 hands the checker two broken copies on disk, one with a row removed and one naming another plan",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator",
+      "reviewed_on": "2026-12-08",
+      "sha256": "",
+      "history": [
+        {
+          "on": "2026-12-08",
+          "why": "a report can name its commit and still stand on bytes nobody listed, so the files a run reads, writes and logs are now one hashed list with a declared membership that makes a quiet omission visible"
+        }
+      ]
     }
   ]
 }

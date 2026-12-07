@@ -2311,6 +2311,63 @@ def s_competitor_claims():
                       "refused_notpassing": refused_notpassing}
 
 
+def s_evidence_manifest():
+    """A list of the files a run stands on, hashed as a list, so one row cannot be swapped quietly.
+
+    Since the binding block a report names its commit, its plan, its rules and its machine. None of
+    that says which bytes had to be present for the sentence to be true: the checker that decided,
+    the requirement table it was measured against, the two engine files it merged, and every
+    artefact it then wrote. publish/manifest.py lists them by role and hashes the list itself, so a
+    moved digest, a file that is gone, or a row that quietly disappears each change one readable
+    line instead of leaving the report undisturbed. The station runs its cases and then hands it
+    two copies on disk: one with a row removed, one that names another plan.
+    """
+    a = run([PY, os.path.join("publish", "manifest.py"), "--selftest"])
+    b = run([PY, os.path.join("publish", "manifest.py"), "--check"])
+    tmp = os.path.join(HERE, "_acc", "manifest")
+    if os.path.isdir(tmp):
+        shutil.rmtree(tmp)
+    os.makedirs(tmp)
+    src = os.path.join(HERE, "publish", "evidence-manifest.json")
+    base = json.load(open(src, encoding="utf-8"))
+
+    def broken(name, mutate):
+        d = json.loads(json.dumps(base))
+        mutate(d)
+        p = os.path.join(tmp, name + ".json")
+        json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        return run([PY, os.path.join("publish", "manifest.py"), "--check", "--manifest", p])
+
+    def drop_row(d):
+        d["files"].pop(5)
+
+    def another_plan(d):
+        d["subject"]["plan_hash"] = "sha256:" + "0" * 16
+
+    c = broken("dropped_row", drop_row)
+    e = broken("another_plan", another_plan)
+    refused_drop = c["rc"] != 0 and "is not in the manifest" in (c["out"] + c["err"])
+    refused_run = e["rc"] != 0 and "belongs to another run" in (e["out"] + e["err"])
+    files = base.get("files") or []
+    roles = base.get("roles") or {}
+    cases = 0
+    try:
+        cases = len(json.loads(a["out"])["checks"])
+    except Exception:
+        cases = 0
+    ok = (a["rc"] == 0 and b["rc"] == 0 and refused_drop and refused_run and len(files) >= 20)
+    note = ("%d files (%d input, %d output, %d log) hashed as one list, the list hashed in turn; "
+            "a dropped row and a manifest about another plan refused on disk; %d cases in the "
+            "selftest" % (len(files), roles.get("input", 0), roles.get("output", 0),
+                          roles.get("log", 0), cases)
+            if ok else "; ".join(x for x in [(a["out"] + a["err"]).strip()[-100:],
+                                             (b["out"] + b["err"]).strip()[-100:],
+                                             "drop=%s" % refused_drop,
+                                             "run=%s" % refused_run] if x))
+    return ok, note, {"selftest": a["rc"], "check": b["rc"], "files": len(files),
+                      "refused_drop": refused_drop, "refused_run": refused_run}
+
+
 def summary_of(out):
     s = "%d of %d stations passed" % (out["passed"], len(out["stations"]))
     if out.get("skipped"):
@@ -2434,6 +2491,7 @@ def main(argv=None):
     station("a claim of being better must run", s_competitor_claims)
     station("a module is where its record says", s_module_lifecycle)
     station("a report must name the commit it ran on", s_report_binding)
+    station("the evidence a run stands on is one hashable list", s_evidence_manifest)
     if not a.ci:
         station("pinned theory texts", s_pins)
 

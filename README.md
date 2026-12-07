@@ -83,6 +83,8 @@ When a standard or a test case goes up for review, there are usually only two op
 `interop-report.md` is the table: three rows `covered`, six `analogous`, three `absent`.
 `docs/theory-advantage.md` is the one-page argument, and it ends with what is not claimed.
 `docs/report-fields.md` names the three hashes a report carries besides its commit — the plan it ran, the rule files it ran under, and the machine that ran it — with the recomputation a stranger can paste, and the four ways the checker now refuses a report that names a hash it cannot stand behind. The Chinese page is [docs/report-fields.zh-CN.md](docs/report-fields.zh-CN.md).
+
+`docs/evidence-manifest.md` names what those hashes still do not cover: the files the run stood on, listed by role with a digest and a size each, and hashed as a list so one row cannot be swapped quietly. The Chinese page is [docs/evidence-manifest.zh-CN.md](docs/evidence-manifest.zh-CN.md).
 A citation there is a reference, not an endorsement — none of those bodies has seen this repo.
 
 If you disagree with a row, interop/worksheet.json has a box for your verdict: fill it and file it with python interop/file_worksheet.py. See [docs/filing-a-worksheet.md](docs/filing-a-worksheet.md). Filing records that you said it; it does not record that we checked it. interop/filed.jsonl is currently empty.
