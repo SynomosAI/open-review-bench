@@ -43,6 +43,8 @@ What this bench owes, who would pay it, and when someone will look again. Every 
 | DEBT-MOD-VOICE-PY | no requirement names this part; it is in the tree and in no promise | a part nobody asked for is a part nobody will notice breaking | write the requirement that names it, or fold it into a module that has one | 2027-03-01 | module |
 | DEBT-MOD-ZH_COVER-PY | no requirement names this part; it is in the tree and in no promise | a part nobody asked for is a part nobody will notice breaking | write the requirement that names it, or fold it into a module that has one | 2027-03-01 | module |
 | DEBT-GAP-8E750B | ledgers are growing | checkpoints.jsonl has 1 row: the checkpoint chain has never been extended; records/all.jsonl has 6 rows: every verdict here is the same afternoon; interop/filed.jsonl is empty: no outside filing has e | extend a checkpoint after the next real run; the chain has one link and proves nothing yet | 2027-03-01 | diagnose |
+| DEBT-MOD-SPEC | no requirement names this part; it is in the tree and in no promise | a part nobody asked for is a part nobody will notice breaking | write the requirement that names it, or fold it into a module that has one | 2027-03-01 | module |
+| DEBT-MOD-GOVERNANCE | no requirement names this part; it is in the tree and in no promise | a part nobody asked for is a part nobody will notice breaking | write the requirement that names it, or fold it into a module that has one | 2027-03-01 | module |
 
 ## Why the uncovered modules are on this page rather than absent from it
 
