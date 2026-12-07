@@ -1,6 +1,6 @@
 {
  "schema": "orb.acceptance/2",
- "at": "2026-12-08T03:51:02+0800",
+ "at": "2026-12-08T03:55:50+0800",
  "binding": {
   "rule_version": "rules-d6c0edf6",
   "rules": [
@@ -26,19 +26,19 @@
   },
   "environment_fingerprint": "env-2f033377",
   "plan_hash": "sha256:8c30604ab03cfd21",
-  "tested_commit_sha": "986bdd86b722fcc274a35fff7d8e2033d9c071d6",
+  "tested_commit_sha": "79692e91b02968a6ae1b85bb7917cb230e62e62e",
   "tree_dirty": true,
-  "run_id": "local-2026-12-08T03:48:59+0800",
+  "run_id": "local-2026-12-08T03:53:56+0800",
   "workflow": null,
   "ref": null,
   "python": "3.12.10",
   "platform": "win32",
-  "started_at": "2026-12-08T03:48:59+0800",
-  "finished_at": "2026-12-08T03:51:02+0800"
+  "started_at": "2026-12-08T03:53:56+0800",
+  "finished_at": "2026-12-08T03:55:50+0800"
  },
  "status_counts": {
-  "PASS": 49,
-  "FAIL": 2,
+  "PASS": 51,
+  "FAIL": 0,
   "NOT_APPLICABLE": 0,
   "UNKNOWN": 0,
   "BLOCKED": 0
@@ -275,9 +275,9 @@
    "station": "lifecycle increment",
    "status": "PASS",
    "ok": true,
-   "detail": "237 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "239 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 237,
+    "events": 239,
     "problems": 0
    }
   },
@@ -434,9 +434,9 @@
    "station": "a report can be corrected without erasing it",
    "status": "PASS",
    "ok": true,
-   "detail": "237 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "239 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 237,
+    "events": 239,
     "problems": 0
    }
   },
@@ -486,9 +486,9 @@
   {
    "id": "st-f38411",
    "station": "an asset may not move without a signature",
-   "status": "FAIL",
-   "ok": false,
-   "detail": "557 files, 4 class(es), 8 core asset(s); 1 problem; self-test 10/11; BROKEN core asset requirements/requirements.json changed since it was frozen; re-sign or restore it",
+   "status": "PASS",
+   "ok": true,
+   "detail": "557 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11",
    "extra": {}
   },
   {
@@ -613,11 +613,11 @@
   {
    "id": "st-b8b786",
    "station": "a claim of being better must run",
-   "status": "FAIL",
-   "ok": false,
-   "detail": " 'an asset may not move without a signature', which is not passing in the last run (False); sing_its_verdict_row_is_caught\": true,\n    \"findings_are_read_from_the_module\": true\n  }\n}; dropped=True; invented=True; notpassing=True",
+   "status": "PASS",
+   "ok": true,
+   "detail": "every one of the 11 peer rows names a check this bench runs, and three broken tables were refused on disk; 29 rows, 11 peer, 0 rows claiming to lack nothing",
    "extra": {
-    "check": 2,
+    "check": 0,
     "selftest": 0,
     "claims": 11,
     "refused_drop": true,
@@ -644,7 +644,7 @@
    "station": "a report must name the commit it ran on",
    "status": "PASS",
    "ok": true,
-   "detail": "the report names 986bdd86b722, tree dirty, run local-2026-12-08T03:46:46+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
+   "detail": "the report names 79692e91b029, tree dirty, run local-2026-12-08T03:51:44+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
    "extra": {
     "selftest": 0,
     "structure": 0,
@@ -656,9 +656,9 @@
    }
   }
  ],
- "passed": 49,
+ "passed": 51,
  "skipped": 0,
- "failed": 2,
+ "failed": 0,
  "not_applicable": 0,
  "answered_not_a_boolean": [],
  "total": 51

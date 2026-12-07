@@ -5,25 +5,25 @@
  "engine_version": "0.3.0",
  "operator": "self",
  "rules_id": "uc30-record/1.1",
- "rules_digest": "sha256:e0cb4e786d39d90ec904ef4a1b917abde1aaefba4c41360fef5f033a78ca3009",
- "subject": "the acceptance run written at 2026-12-08T03:48:50+0800, 51 stations",
- "subject_digest": "sha256:d78deecedb29f94eb2f29e1bc541805fde54d316597665847dfe99bca5dcd2e6",
- "subject_canonical": "sha256:91ed1cf9522c2cda9343b02d93d649004c13dc3b869418c452b964046aabda0b",
+ "rules_digest": "sha256:7c2aac56f6b550bda3b3be953fb74fcaf6512ab8de88cd6f0acbb0850a190f20",
+ "subject": "the acceptance run written at 2026-12-08T03:53:47+0800, 51 stations",
+ "subject_digest": "sha256:1d6d2cd2d56217f55a60e45e477f845bca3c44e5dea6945ac7d9efcf03f9dcc5",
+ "subject_canonical": "sha256:acb0ad15995750abace707c8f145d6bfee92a5beb9773a5a0a9474768a80e1d6",
  "subjects": [
   {
    "name": "acceptance_report.json",
-   "sha256": "sha256:d78deecedb29f94eb2f29e1bc541805fde54d316597665847dfe99bca5dcd2e6",
+   "sha256": "sha256:1d6d2cd2d56217f55a60e45e477f845bca3c44e5dea6945ac7d9efcf03f9dcc5",
    "hashes": {
-    "sha256": "d78deecedb29f94eb2f29e1bc541805fde54d316597665847dfe99bca5dcd2e6",
-    "sha512": "419bdfaf5c8d15cf55ae7418eae72737564c7e9d9967216e82b2df9818a936eff1a73228b57547eac60deabbed97c57420c105441c54be343ee24748233b58ec"
+    "sha256": "1d6d2cd2d56217f55a60e45e477f845bca3c44e5dea6945ac7d9efcf03f9dcc5",
+    "sha512": "32a5ec93f15af711417b1d18fa3cd2a73ce7c86b1aecc207b2b10fddd31a85e7a218ece44f2e0b9e067b9d973373e8acb909dfb7b7c8ad0cfd918e54c68bae3a"
    }
   },
   {
    "name": "reports/ORB-REPORT-0001.json",
-   "sha256": "sha256:e0cb4e786d39d90ec904ef4a1b917abde1aaefba4c41360fef5f033a78ca3009",
+   "sha256": "sha256:7c2aac56f6b550bda3b3be953fb74fcaf6512ab8de88cd6f0acbb0850a190f20",
    "hashes": {
-    "sha256": "e0cb4e786d39d90ec904ef4a1b917abde1aaefba4c41360fef5f033a78ca3009",
-    "sha512": "1ba63836911ced9bf6b5cf6e5150467597b80587b4781a13c9f655e9d98c12040eb663873e67264323452870df23cb2c4d73c7b23e10f0228cbe1cf011b809c5"
+    "sha256": "7c2aac56f6b550bda3b3be953fb74fcaf6512ab8de88cd6f0acbb0850a190f20",
+    "sha512": "7b3e2476a24a79bd8f3e74e0632b26d60d4bd05c441940142acffcc12059767f09aab4dfb8831783a3d7e5be29ddd81b5466b2777d702da0eebb02730a3e1994"
    }
   }
  ],
@@ -33,12 +33,12 @@
    "interop/engine.py",
    "--emit"
   ],
-  "started_at": "2026-12-08T03:48:59+0800",
-  "finished_at": "2026-12-08T03:48:59+0800",
+  "started_at": "2026-12-08T03:53:56+0800",
+  "finished_at": "2026-12-08T03:53:56+0800",
   "exit_code": null,
   "execution_successful": true
  },
- "verdict": "FAIL",
+ "verdict": "PASS",
  "verdict_scale": [
   "PASS",
   "FAIL",
@@ -48,7 +48,7 @@
  "evidence": [
   {
    "path": "reports/ORB-REPORT-0001.json",
-   "find": "51 cases, summary FAIL"
+   "find": "51 cases, summary PASS"
   }
  ],
  "limitations": [
@@ -58,9 +58,9 @@
   "the second subject is the report whose rules produced the verdict, not a second thing evaluated",
   "this report is written by the process it describes, so its own exit status is not observable from inside"
  ],
- "produced_at": "2026-12-08T03:48:59+0800",
+ "produced_at": "2026-12-08T03:53:56+0800",
  "signature": null,
  "result_fingerprint": {
-  "orb/verdict/v1": "72e9f245fefbb1a9287a2c9db8591cffc0bebcb4e26ee566496c1cfdb18bde2c"
+  "orb/verdict/v1": "79b84f2651ec2e2b92d6a3c6019cd9e4b32773a804fa5e4eea35f8bd48de2bab"
  }
 }
