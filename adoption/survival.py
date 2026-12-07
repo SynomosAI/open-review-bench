@@ -297,8 +297,15 @@ def main(argv=None):
         return 1
     with open(path, encoding="utf-8") as f:
         saved = json.load(f)
+    # Compare verdicts, not prose. The detail column quotes counts that depend on the machine
+    # (a shallow clone has one commit, a full one has four), so text drift is not evidence of a
+    # stale file -- but a question that changed its answer is, and that is what is checked.
     drift = [r["id"] for r, old in zip(rows, saved.get("questions", []))
-             if r["answer"] != old.get("answer") or r["detail"] != old.get("detail")]
+             if r["answer"] != old.get("answer")]
+    if len(saved.get("questions", [])) != len(rows):
+        print("adoption/survival.json records %d questions, this run has %d"
+              % (len(saved.get("questions", [])), len(rows)))
+        return 1
     if drift:
         print("adoption/survival.json is stale at %s; rerun --render" % ", ".join(drift))
         return 1

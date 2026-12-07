@@ -1562,7 +1562,7 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator",
       "reviewed_on": "2026-12-07",
-      "sha256": "60b0ac0446cf576d52a35cdd5da2fb13b905e140a73ecbdd968439cac2528c64",
+      "sha256": "adec7c38b20f1d4e04a5ef73a54d2df1fee65dbfd5e7cd3c01df3309ec00aa6b",
       "history": [
         {
           "on": "2026-12-07",
@@ -1575,6 +1575,10 @@
         {
           "on": "2026-12-07",
           "why": "the printed path was corrected to point at the file the script actually writes"
+        },
+        {
+          "on": "2026-12-07",
+          "why": "the check compares verdicts rather than prose, because a shallow clone changes the counts a detail line quotes"
         }
       ]
     }
