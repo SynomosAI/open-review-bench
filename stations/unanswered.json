@@ -1,0 +1,10 @@
+{
+ "note": "Stations this tree asks that the report kept in the tree has not answered yet, each with the date it was added and a reason a stranger can weigh. This register exists so that the gap between the battery and the last workflow run is written down instead of hidden: without it, `preflight.py` refuses the tree, and with it a reader can see exactly which questions have no answer on file and since when. An entry for a station the report now answers is refused as stale, so an excuse cannot outlive the gap it describes.",
+ "waiting": [
+  {
+   "station": "one entry can be proved to a stranger who does not hold the ledger",
+   "since": "2026-12-09",
+   "why": "added in round 21 with the Merkle inclusion layer, after the last workflow run (48131657513, commit 8a24ae6) had already written the report kept in the tree; it passed in CI run 48146913464 (70 of 70) but that report has not been carried into the tree yet"
+  }
+ ]
+}

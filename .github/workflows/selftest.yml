@@ -93,6 +93,15 @@ jobs:
       - name: the files the last run stood on are the files here
         run: python3 publish/manifest.py --check
 
+      - name: the report in the tree answers the stations this tree asks
+        # This runs before the battery, on purpose. Every other report check compares the archived
+        # report with another report, and takes the archived one as the description of the battery --
+        # so a station added in this commit can be missing from the tree and nothing says so. Round 21
+        # did exactly that: 70 stations in the code, 69 in the archived report, a green run.
+        run: |
+          python3 preflight.py --selftest
+          python3 preflight.py --check
+
       - name: whole-bench acceptance
         run: |
           mkdir -p "$RUNNER_TEMP/acc"

@@ -107,6 +107,21 @@
    ]
   },
   {
+   "id": "auto_record.py",
+   "stage": "EXPERIMENTAL",
+   "since": "2026-12-08",
+   "owner": "unassigned",
+   "exit_criteria": "either a requirement names it and it gets an owner, or it is removed with a line saying what it was for",
+   "history": [
+    {
+     "on": "2026-12-08",
+     "from": null,
+     "to": "EXPERIMENTAL",
+     "why": "it arrived with commit 296e116 from another seat and with no lifecycle entry; it is recorded here as EXPERIMENTAL because nobody has decided where it belongs, and saying nothing would be worse"
+    }
+   ]
+  },
+  {
    "id": "autonomy",
    "stage": "STABLE",
    "since": "2026-12-07",
@@ -133,6 +148,21 @@
      "from": null,
      "to": "STABLE",
      "why": "names a requirement already, so it is recorded where it stands"
+    }
+   ]
+  },
+  {
+   "id": "cite",
+   "stage": "EXPERIMENTAL",
+   "since": "2026-12-09",
+   "owner": "the maintainer",
+   "exit_criteria": "somebody with openssl walks the authority's signature over the token and records the verifier and the command, or a registration is made and a real DOI replaces the empty field",
+   "history": [
+    {
+     "on": "2026-12-09",
+     "from": null,
+     "to": "EXPERIMENTAL",
+     "why": "a citation file and an outside timestamp exist and are checked against each other; the signature over the token has not been walked"
     }
    ]
   },
@@ -223,6 +253,36 @@
      "from": null,
      "to": "EXPERIMENTAL",
      "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ]
+  },
+  {
+   "id": "crossborder",
+   "stage": "EXPERIMENTAL",
+   "since": "2026-12-08",
+   "owner": "the maintainer",
+   "exit_criteria": "a second jurisdiction's recipient is named with a receipt from that party, or a flow is removed because the scan finds it unnecessary",
+   "history": [
+    {
+     "on": "2026-12-08",
+     "from": null,
+     "to": "EXPERIMENTAL",
+     "why": "the register exists and is checked against a scan of the tree; the rows describe flows this bench actually makes"
+    }
+   ]
+  },
+  {
+   "id": "dataset",
+   "stage": "EXPERIMENTAL",
+   "since": "2026-12-08",
+   "owner": "the maintainer",
+   "exit_criteria": "somebody outside this repository loads the tables without asking a question first, and says what they used them for, or says which column made the dataset useless to them",
+   "history": [
+    {
+     "on": "2026-12-08",
+     "from": null,
+     "to": "EXPERIMENTAL",
+     "why": "three tables and a card exist; no outside reader has opened them"
     }
    ]
   },
@@ -478,6 +538,21 @@
      "from": null,
      "to": "EXPERIMENTAL",
      "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ]
+  },
+  {
+   "id": "institutions",
+   "stage": "EXPERIMENTAL",
+   "since": "2026-12-08",
+   "owner": "the maintainer",
+   "exit_criteria": "a second institution writes one row into institutions/institutions.json after running the full battery on its own machine, or says which station it could not run and why",
+   "history": [
+    {
+     "on": "2026-12-08",
+     "from": null,
+     "to": "EXPERIMENTAL",
+     "why": "the register exists and holds no rows; the row it would move is the one about multi-institution testing"
     }
    ]
   },
@@ -797,6 +872,21 @@
    ]
   },
   {
+   "id": "preflight.py",
+   "stage": "EXPERIMENTAL",
+   "since": "2026-12-09",
+   "owner": "the maintainer",
+   "exit_criteria": "a workflow run whose report answers the stations this tree asks without an entry in stations/unanswered.json, on two consecutive pushes",
+   "history": [
+    {
+     "on": "2026-12-09",
+     "from": null,
+     "to": "EXPERIMENTAL",
+     "why": "written in round 22 and wired into the workflow, but the tree still carries an older report and the register still excuses one station; stable when that register has been empty across two runs"
+    }
+   ]
+  },
+  {
    "id": "probe.py",
    "stage": "EXPERIMENTAL",
    "since": "2026-12-07",
@@ -808,6 +898,21 @@
      "from": null,
      "to": "EXPERIMENTAL",
      "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ]
+  },
+  {
+   "id": "project-a",
+   "stage": "EXPERIMENTAL",
+   "since": "2026-12-09",
+   "owner": "unrecorded: the folder arrived from another hand with no author line",
+   "exit_criteria": "a requirement keeps the mapping true against the vocabularies it names, or the folder is dropped; a table nobody maintains reads as an endorsement of the tools it lists",
+   "history": [
+    {
+     "on": "2026-12-09",
+     "from": null,
+     "to": "EXPERIMENTAL",
+     "why": "in the tree from another hand and in no promise; recorded here rather than left to be discovered"
     }
    ]
   },
@@ -1228,96 +1333,6 @@
      "from": null,
      "to": "STABLE",
      "why": "names a requirement already, so it is recorded where it stands"
-    }
-   ]
-  },
-  {
-   "id": "dataset",
-   "stage": "EXPERIMENTAL",
-   "since": "2026-12-08",
-   "owner": "the maintainer",
-   "exit_criteria": "somebody outside this repository loads the tables without asking a question first, and says what they used them for, or says which column made the dataset useless to them",
-   "history": [
-    {
-     "on": "2026-12-08",
-     "from": null,
-     "to": "EXPERIMENTAL",
-     "why": "three tables and a card exist; no outside reader has opened them"
-    }
-   ]
-  },
-  {
-   "id": "institutions",
-   "stage": "EXPERIMENTAL",
-   "since": "2026-12-08",
-   "owner": "the maintainer",
-   "exit_criteria": "a second institution writes one row into institutions/institutions.json after running the full battery on its own machine, or says which station it could not run and why",
-   "history": [
-    {
-     "on": "2026-12-08",
-     "from": null,
-     "to": "EXPERIMENTAL",
-     "why": "the register exists and holds no rows; the row it would move is the one about multi-institution testing"
-    }
-   ]
-  },
-  {
-   "id": "auto_record.py",
-   "stage": "EXPERIMENTAL",
-   "since": "2026-12-08",
-   "owner": "unassigned",
-   "exit_criteria": "either a requirement names it and it gets an owner, or it is removed with a line saying what it was for",
-   "history": [
-    {
-     "on": "2026-12-08",
-     "from": null,
-     "to": "EXPERIMENTAL",
-     "why": "it arrived with commit 296e116 from another seat and with no lifecycle entry; it is recorded here as EXPERIMENTAL because nobody has decided where it belongs, and saying nothing would be worse"
-    }
-   ]
-  },
-  {
-   "id": "crossborder",
-   "stage": "EXPERIMENTAL",
-   "since": "2026-12-08",
-   "owner": "the maintainer",
-   "exit_criteria": "a second jurisdiction's recipient is named with a receipt from that party, or a flow is removed because the scan finds it unnecessary",
-   "history": [
-    {
-     "on": "2026-12-08",
-     "from": null,
-     "to": "EXPERIMENTAL",
-     "why": "the register exists and is checked against a scan of the tree; the rows describe flows this bench actually makes"
-    }
-   ]
-  },
-  {
-   "id": "cite",
-   "stage": "EXPERIMENTAL",
-   "since": "2026-12-09",
-   "owner": "the maintainer",
-   "exit_criteria": "somebody with openssl walks the authority's signature over the token and records the verifier and the command, or a registration is made and a real DOI replaces the empty field",
-   "history": [
-    {
-     "on": "2026-12-09",
-     "from": null,
-     "to": "EXPERIMENTAL",
-     "why": "a citation file and an outside timestamp exist and are checked against each other; the signature over the token has not been walked"
-    }
-   ]
-  },
-  {
-   "id": "project-a",
-   "stage": "EXPERIMENTAL",
-   "since": "2026-12-09",
-   "owner": "unrecorded: the folder arrived from another hand with no author line",
-   "exit_criteria": "a requirement keeps the mapping true against the vocabularies it names, or the folder is dropped; a table nobody maintains reads as an endorsement of the tools it lists",
-   "history": [
-    {
-     "on": "2026-12-09",
-     "from": null,
-     "to": "EXPERIMENTAL",
-     "why": "in the tree from another hand and in no promise; recorded here rather than left to be discovered"
     }
    ]
   }

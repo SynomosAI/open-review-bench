@@ -4,11 +4,11 @@ Measured on 2026-12-08, from `python complexity/complexity.py --check`. This pag
 
 | | count |
 |---|---|
-| packages and root scripts on disk | 88 |
-| covered by at least one requirement | 49 |
+| packages and root scripts on disk | 89 |
+| covered by at least one requirement | 50 |
 | covered by no requirement (in the debt register) | 39 |
 | core (three or more requirements depend on them) | 4 |
-| requirements | 72 |
+| requirements | 73 |
 
 ## Core modules, and the interface that may not drift
 
@@ -70,6 +70,7 @@ These are not failures; they are parts that arrived before the requirement regis
 | panorama.py | script |
 | pins_fetch.py | script |
 | probe.py | script |
+| project-a | docs |
 | publish_parity.py | script |
 | requirements | package |
 | roles | package |
@@ -82,7 +83,6 @@ These are not failures; they are parts that arrived before the requirement regis
 | twin_check.py | script |
 | voice.py | script |
 | zh_cover.py | script |
-| project-a | docs |
 
 ## What this review does not do
 

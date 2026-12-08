@@ -166,6 +166,23 @@
    "covered": true
   },
   {
+   "id": "cite",
+   "path": "cite",
+   "kind": "package",
+   "requirements": [
+    "R70"
+   ],
+   "outcomes": [
+    "O4"
+   ],
+   "purpose": "cite/cite.json names the version, the release date, the licence, the commit the report was tested at and the digest of that report; cite/anchor/ holds an RFC 3161 token from the DigiCert Timestamp Authority over the report digest, and cite/cite.py --check refuses a citation without title, author, version, date, licence, repository or commit, a licence that is not LICENSE, a commit the report does not name, a report that moved after the anchor, a token missing or mis-hashed or over other bytes, a timestamp that is not in the token or is in the future, signature_verified with no verifier, a DOI with no registration, a how-to-cite line without the version or the digest, and a CITATION.cff that was not re-rendered",
+   "why_here": "GLOBAL row 4 of the research table read not yet with four words beside it: no DOI and no external anchor. A DOI needs a registration this bench has no account for; an anchor needs only a third party willing to say these bytes existed at a time",
+   "contracts": [
+    "python cite/cite.py --check"
+   ],
+   "covered": true
+  },
+  {
    "id": "claims",
    "path": "claims",
    "kind": "package",
@@ -275,6 +292,23 @@
    "why_here": "",
    "contracts": [],
    "covered": false
+  },
+  {
+   "id": "crossborder",
+   "path": "crossborder",
+   "kind": "package",
+   "requirements": [
+    "R69"
+   ],
+   "outcomes": [
+    "O4"
+   ],
+   "purpose": "crossborder/flows.json holds one row per network flow out of this tree, and crossborder/crossborder.py --scan finds every file that can reach the network so that a new call cannot arrive without a row to own it",
+   "contracts": [
+    "python crossborder/crossborder.py --check"
+   ],
+   "why_here": "GLOBAL row 10 of the privacy table read not yet with the reason 'nothing leaves the machine, so there is no flow to configure'. Eleven files in this tree can reach the network, so the first half was a belief and the second half was false, and neither was written where a reader could count it",
+   "covered": true
   },
   {
    "id": "dataset",
@@ -853,9 +887,38 @@
    "covered": false
   },
   {
+   "id": "preflight.py",
+   "path": "preflight.py",
+   "kind": "script",
+   "requirements": [
+    "R73"
+   ],
+   "outcomes": [
+    "O4"
+   ],
+   "purpose": "the report kept in the tree must answer every station this tree asks: every other report check takes that report as the description of the battery, so none of them can see a station join it, and round 21 shipped 70 stations against a 69-station report with the run green",
+   "why_here": "a battery cannot report that it grew past its own report, because the station list is what the battery is made of",
+   "contracts": [
+    "python preflight.py --check",
+    "python preflight.py --selftest"
+   ],
+   "covered": true
+  },
+  {
    "id": "probe.py",
    "path": "probe.py",
    "kind": "script",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "project-a",
+   "path": "project-a",
+   "kind": "docs",
    "requirements": [],
    "outcomes": [],
    "purpose": "",
@@ -1306,51 +1369,6 @@
     "python zh_drift.py"
    ],
    "covered": true
-  },
-  {
-   "id": "crossborder",
-   "path": "crossborder",
-   "kind": "package",
-   "requirements": [
-    "R69"
-   ],
-   "outcomes": [
-    "O4"
-   ],
-   "purpose": "crossborder/flows.json holds one row per network flow out of this tree, and crossborder/crossborder.py --scan finds every file that can reach the network so that a new call cannot arrive without a row to own it",
-   "contracts": [
-    "python crossborder/crossborder.py --check"
-   ],
-   "why_here": "GLOBAL row 10 of the privacy table read not yet with the reason 'nothing leaves the machine, so there is no flow to configure'. Eleven files in this tree can reach the network, so the first half was a belief and the second half was false, and neither was written where a reader could count it",
-   "covered": true
-  },
-  {
-   "id": "cite",
-   "path": "cite",
-   "kind": "package",
-   "requirements": [
-    "R70"
-   ],
-   "outcomes": [
-    "O4"
-   ],
-   "purpose": "cite/cite.json names the version, the release date, the licence, the commit the report was tested at and the digest of that report; cite/anchor/ holds an RFC 3161 token from the DigiCert Timestamp Authority over the report digest, and cite/cite.py --check refuses a citation without title, author, version, date, licence, repository or commit, a licence that is not LICENSE, a commit the report does not name, a report that moved after the anchor, a token missing or mis-hashed or over other bytes, a timestamp that is not in the token or is in the future, signature_verified with no verifier, a DOI with no registration, a how-to-cite line without the version or the digest, and a CITATION.cff that was not re-rendered",
-   "why_here": "GLOBAL row 4 of the research table read not yet with four words beside it: no DOI and no external anchor. A DOI needs a registration this bench has no account for; an anchor needs only a third party willing to say these bytes existed at a time",
-   "contracts": [
-    "python cite/cite.py --check"
-   ],
-   "covered": true
-  },
-  {
-   "id": "project-a",
-   "path": "project-a",
-   "kind": "docs",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
   }
  ]
 }
