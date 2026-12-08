@@ -38,6 +38,7 @@ Three marks, in order: `draft`, `verified`, `reviewed`. Each names different wor
 | 2026-12-08T22:13:12+0800 | `beebc6b28a3f` | verified | verified | Steven Zhao | round 15 chain re-run, station 64 passing |
 | 2026-12-08T22:45:06+0800 | `beebc6b28a3f` | verified | verified | Steven Zhao | round 16 chain re-run, station 65 passing |
 | 2026-12-08T22:51:26+0800 | `b724f9a48ac6` | verified | verified | Steven Zhao | round 16 chain re-run, station 65 passing |
+| 2026-12-08T23:12:43+0800 | `b724f9a48ac6` | verified | verified | Steven Zhao | round 17 chain re-run, station 66 passing |
 
 Now: **verified** on `b724f9a48ac6`.
 
