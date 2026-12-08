@@ -633,6 +633,52 @@ def freeze_carried_content(root: Path | None = None,
     return {"commit": last, "files": files, "carried": carried, "problems": problems}
 
 
+def core_frozen_problems(root: Path | None = None) -> dict | None:
+    """Whether the tree's core assets are the ones `ip/core_assets.json` says were frozen.
+
+    `ip/ip.py --check` already asks this, but it asks it from station 39 of 58, after the battery has
+    spent a minute building the run it is about to judge. Twice now the answer was `no` - once when a
+    re-sign had been committed and the freeze had not, once when another seat replaced the bytes
+    after I had frozen - and twice the run was red before the four hundredth line of output said
+    which sentence was false. The bytes are a hash of the file and nothing else, so the same
+    question costs a millisecond here, at the step that runs first, and the battery is left to say
+    what it alone can say.
+
+    The answer is three-valued. If this checkout cannot read the tree, nothing is said, because
+    silence from a machine that cannot see is not a ruling. Frozen with a CRLF checkout is not a
+    different file: both the raw bytes and the line-ending-normalised bytes are tried against the
+    frozen digest, which is the same tolerance `is_ignored` gives the ledger.
+    """
+    root = root or ROOT
+    try:
+        raw = subprocess.run(["git", "-C", str(root), "cat-file", "blob",
+                              "HEAD:ip/core_assets.json"], stdout=subprocess.PIPE,
+                             stderr=subprocess.DEVNULL, check=True).stdout
+        core = json.loads(raw.decode("utf-8"))
+    except (subprocess.CalledProcessError, OSError, ValueError):
+        return None
+    frozen = (core or {}).get("frozen") or {}
+    if not frozen:
+        return {"checked": True, "problems": ["ip/core_assets.json freezes nothing, so no asset is "
+                                              "held still and a change to one would be unsigned"]}
+    problems = []
+    for rel, want in sorted(frozen.items()):
+        try:
+            body = subprocess.run(["git", "-C", str(root), "cat-file", "blob", "HEAD:%s" % rel],
+                                  stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                                  check=True).stdout
+        except (subprocess.CalledProcessError, OSError):
+            problems.append("core asset %s is frozen in the record and absent from the tree" % rel)
+            continue
+        got_raw = hashlib.sha256(body).hexdigest()
+        got_lf = hashlib.sha256(body.replace(b"\r\n", b"\n")).hexdigest()
+        if want not in (got_raw, got_lf):
+            problems.append("core asset %s changed since it was frozen: the record holds %s, the "
+                            "tree holds %s - re-sign it and freeze again in the same round"
+                            % (rel, str(want)[:12], got_raw[:12]))
+    return {"checked": True, "problems": problems, "assets": len(frozen)}
+
+
 def tree_problems(inv: dict, root: Path | None = None) -> dict | None:
     """Whether the tree the inventory names is the tree of the commit it names.
 
@@ -766,6 +812,16 @@ def report(res: dict, inv: dict, root: Path | None = None,
         for line in fc["problems"][:10]:
             print("    " + line)
         if fc["problems"]:
+            ok = False
+    cf = core_frozen_problems(root)
+    if cf is None:
+        print("  this checkout cannot read its own core-asset record, so the freeze is not asked about")
+    else:
+        print("  the core assets are the ones the record froze: "
+              + ("no" if cf["problems"] else "yes (%d asset(s))" % cf["assets"]))
+        for line in cf["problems"][:10]:
+            print("    " + line)
+        if cf["problems"]:
             ok = False
     tp = tree_problems(inv, root)
     if tp is None:
@@ -1030,6 +1086,33 @@ def selftest() -> int:
                      "a tree that is not its commit's tree is refused",
                      "an inventory with no tree is said rather than passed"):
             check(name, False)
+    # Station 39 asks whether a core asset moved after it was frozen, and it asks it from inside the
+    # battery, after a minute of work. The same question is a hash, so it is asked here too, on a
+    # throwaway repository so the answer does not depend on what this one happens to be carrying.
+    croot = Path(tempfile.mkdtemp())
+    (croot / "ip").mkdir()
+    (croot / "held.txt").write_bytes(b"one\n")
+    frozen = hashlib.sha256(b"one\n").hexdigest()
+    (croot / "ip" / "core_assets.json").write_text(
+        json.dumps({"frozen": {"held.txt": frozen}}), encoding="utf-8")
+    ginit = ["git", "-C", str(croot), "init", "-q"]
+    subprocess.run(ginit, check=False)
+    subprocess.run(["git", "-C", str(croot), "-c", "user.email=e@e", "-c", "user.name=n",
+                    "add", "-A"], check=False)
+    subprocess.run(["git", "-C", str(croot), "-c", "user.email=e@e", "-c", "user.name=n",
+                    "commit", "-q", "-m", "one"], check=False)
+    check("a core asset frozen over the tree's bytes is accepted",
+          (core_frozen_problems(croot) or {}).get("problems") == [])
+    (croot / "held.txt").write_bytes(b"two\n")
+    subprocess.run(["git", "-C", str(croot), "-c", "user.email=e@e", "-c", "user.name=n",
+                    "commit", "-qam", "two"], check=False)
+    check("a core asset that moved after it was frozen is refused",
+          bool((core_frozen_problems(croot) or {}).get("problems")))
+    (croot / "ip" / "core_assets.json").write_text(json.dumps({"frozen": {}}), encoding="utf-8")
+    subprocess.run(["git", "-C", str(croot), "-c", "user.email=e@e", "-c", "user.name=n",
+                    "commit", "-qam", "empty"], check=False)
+    check("a record that freezes nothing is refused rather than passed",
+          bool((core_frozen_problems(croot) or {}).get("problems")))
     passed = sum(1 for _, c in checks if c)
     for name, c in checks:
         print(("  ok   " if c else "  FAIL ") + name)
