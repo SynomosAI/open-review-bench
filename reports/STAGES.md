@@ -31,6 +31,8 @@ Three marks, in order: `draft`, `verified`, `reviewed`. Each names different wor
 | 2026-12-08T19:36:44+0800 | `cf06017628e3` | verified | verified | Steven Zhao | the CI run on cf06017 passed every station; the report in the tree is the one that run wrote |
 | 2026-12-08T21:03:51+0800 | `cf06017628e3` | verified | verified | Steven Zhao | round 14 chain run on the working tree, station 63 included |
 | 2026-12-08T21:36:46+0800 | `e3efdac3178f` | verified | verified | Steven Zhao | the CI run on e3efdac passed every station; the report in the tree is the one that run wrote |
+| 2026-12-08T21:57:30+0800 | `e3efdac3178f` | verified | verified | Steven Zhao | round 15 chain re-run, station 64 passing |
+| 2026-12-08T21:58:13+0800 | `e3efdac3178f` | verified | verified | Steven Zhao | round 15 chain re-run, station 64 passing |
 
 Now: **verified** on `e3efdac3178f`.
 

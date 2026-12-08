@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T21:36:45+0800",
+ "generated_at": "2026-12-08T21:58:12+0800",
  "gaps": [
   {
    "id": "GAP-8E750B",
@@ -9,6 +9,15 @@
    "evidence": "checkpoints.jsonl has 1 row: the checkpoint chain has never been extended; records/all.jsonl has 6 rows: every verdict here is the same afternoon; interop/filed.jsonl is empty: no outside filing has ever been received",
    "remedy": "extend a checkpoint after the next real run; the chain has one link and proves nothing yet",
    "needs": "outside"
+  },
+  {
+   "id": "GAP-928C92",
+   "priority": "P1",
+   "check": "pages agree with scripts",
+   "result": "FAIL",
+   "evidence": "repo: | markdown pages | 231 |",
+   "remedy": "rerun `panorama.py`, `zh_cover.py --write`, `outward_check.py`, `docs/number_check.py`, then re-check",
+   "needs": "self"
   }
  ]
 }
