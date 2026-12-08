@@ -336,6 +336,19 @@ def chain_problems(rows, judge_all=False):
             continue
         if not steps or steps[-1][2]["version"] != row[2]["version"]:
             steps.append(row)
+            continue
+        # A second row with the version already at the top: a re-pointing. It is allowed to say which
+        # commit now serves the version and to note why; it is not allowed to change what the version
+        # froze. Without this, a re-point could swap `entries` while keeping the number, and every
+        # check that compares versions would see one continuous era with nothing to object to.
+        kept = steps[-1][2]
+        if kept.get("entries") != row[2].get("entries"):
+            a, b = kept.get("entries") or {}, row[2].get("entries") or {}
+            changed = sorted(p for p in set(a) | set(b) if a.get(p) != b.get(p))
+            out.append("%s re-points version %s and changes what it froze: %d entry path(s) differ "
+                       "(%s) - a re-pointing may change the pointer and the note, not the entries"
+                       % (row[0][:7], row[2]["version"], len(changed),
+                          ", ".join(changed[:6]) + (" ..." if len(changed) > 6 else "")))
     for i in range(len(steps) - 1):
         if not judge_all and i > 0:
             break
@@ -441,6 +454,20 @@ def selftest():
     checks["a_re_pointing_commit_that_keeps_the_version_is_one_step"] = chain_problems(repointed) == []
     repointed_back = [("c3b", "b3", {"version": 2, "previous": {"commit": "c2", "blob": "b2"}})] + good
     checks["a_rollback_cannot_hide_behind_a_re_pointing"] = bool(chain_problems(repointed_back))
+    # A re-pointing may say which commit serves the version; it may not change what the version
+    # froze. Two rows of one number, entries apart, is the seam where a number stays put while its
+    # contents move.
+    with_entries = [("c3", "b3", {"version": 3, "previous": {"commit": "c2", "blob": "b2"},
+                                  "entries": {"a": "1"}})] + good[1:]
+    repointed_ok = [("c3b", "b3", {"version": 3, "previous": {"commit": "c2", "blob": "b2"},
+                                   "entries": {"a": "1"}, "note": "served by another commit"})] \
+        + with_entries
+    repointed_entries = [("c3b", "b3", {"version": 3, "previous": {"commit": "c2", "blob": "b2"},
+                                        "entries": {"a": "2"}})] + with_entries
+    checks["a_re_pointing_that_keeps_the_entries_is_still_one_step"] = (
+        chain_problems(repointed_ok) == [])
+    checks["a_re_pointing_that_changes_the_entries_is_refused"] = bool(
+        [p for p in chain_problems(repointed_entries) if not p.startswith("NOTE ")])
     ok = all(checks.values())
     print(json.dumps({"ok": ok, "checks": checks}, ensure_ascii=False, indent=2))
     return 0 if ok else 1

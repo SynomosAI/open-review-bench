@@ -525,7 +525,7 @@
       "task": "the inventory against GitHub",
       "outcome": "O5",
       "deliverable": "publish/tarball_check.py",
-      "sha256": "c1762b372090e28d0ceb4c0b3d49f3faed975032bc001cb20aaf2151d924ee6d",
+      "sha256": "748603ab36a931d54b14a64574148854fd8070a215b20846c36848c5ba7a4bfa",
       "command": "python publish/tarball_check.py --selftest",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-08",
@@ -575,6 +575,10 @@
         {
           "on": "2026-12-08",
           "why": "the checker now says out loud which two files cannot be inside the list they are checked against; before this it called its own design a lie every run, and the ledger made that certain rather than occasional"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "the chain grew a rule: a version written twice must freeze the same entries, so the file that checks the chain changed and its signature follows the code"
         }
       ]
     },

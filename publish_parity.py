@@ -774,7 +774,8 @@ def report(res: dict, inv: dict, root: Path | None = None,
         if tp["problems"] and tp.get("missing"):
             print("  the inventory names no tree, so what it froze cannot be cross-checked")
         elif not tp["checked"]:
-            print("  the inventory names tree %s, and this checkout cannot see commit %s to confirm it"
+            print("  the inventory names tree %s, and this checkout cannot see commit %s to compare "
+                  "the two: unconfirmed here, which is not the same as agreeing"
                   % (str(inv.get("tree"))[:10], str(inv.get("commit"))[:7]))
         else:
             print("  the tree the inventory names is the tree of its commit: "
