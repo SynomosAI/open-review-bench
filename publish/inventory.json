@@ -1,5 +1,5 @@
 {
- "commit": "b52d6bc377a59cf49a7c371ed2ef9fbea4775261",
+ "commit": "4c0eaa27349489e7cb3fa91fe935233c9325da23",
  "entries": {
   ".gitattributes": "62d74cb529f59049527238f3fc0ea69139a48a7e",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -332,7 +332,7 @@
   "ip/ip.py": "fb93cf7dfc7d88dc541c6744762380673b87571b",
   "kit/RUN_STRANGER.md": "d459bf51ef699d2677a73f974ea8345d67d0a328",
   "kit/RUN_STRANGER.zh-CN.md": "1e35e0bf50bf6f1876fb225d4c8e849cbfa6491c",
-  "kit/stranger_check.py": "c279c313363d4f0eb080cb74d11b5076dac2192f",
+  "kit/stranger_check.py": "9d36d5171a991db0aeba076bd1ce73290ff56cd4",
   "known_limitations.md": "2d5bff6276ef0289fd031fd640cbede3c65ec2d3",
   "ledger/blobs/a3b30bc26da2a3b53c2375c0ffda12a6417b3b42b00bfa292e55e05e9cff2da3": "99d7d8898d1c25e549f46ebc757ef228956091b4",
   "ledger/evidence.jsonl": "5d3418143dfd98e36268034456f33a446f5958b3",
@@ -373,8 +373,6 @@
   "pins_fetch.py": "a8e8720d97622823d6eeb5f6d6cfd34f096d4571",
   "probe.py": "32734b42d8398817fc610a9e8a709452156c7342",
   "publish/evidence-manifest.json": "02cb0017847fe0f618f4a32d5fe32f50e91a7264",
-  "publish/inventory.json": "a65f324837e24a755993f1f847ee3c911fd01526",
-  "publish/ledger.jsonl": "300af9c097068f4264fe76faaac2664c7c925fa7",
   "publish/manifest.py": "12114a8fe52d36451dd6e730ea85e01b28201b3e",
   "publish/ownership.json": "192d38936bd61356f6385ef8975dbe9f4c2b8a51",
   "publish/stages.py": "badd41491d0deb35ff63fb5a94134a0089e9822f",
@@ -615,14 +613,14 @@
   "zh_cover.py": "145fe9bda1af9ba33e8d1531a4565589fc660cc7",
   "zh_drift.py": "d9c0931c3ffcb5042de4c4ef5ec5cb8b6242ba56"
  },
- "files": 613,
- "note": "one fingerprint per published file: the git blob id in the tree of the commit below, which is what GitHub reports in its tree API. Read from the commit, not from a checkout, so a Windows working copy and a Linux one agree. A path that differs only by CRLF is counted and printed as a line-ending census, never as drift",
+ "files": 611,
+ "note": "one fingerprint per published file: the git blob id, taken from the tree at the commit below and computed over the exact bytes, because that is what the tree API reports. A path that differs only by CRLF is counted and printed as a line-ending census, never as drift. The inventory and the ledger are not in their own list: neither can describe bytes the other depends on",
  "previous": {
-  "blob": "a65f324837e24a755993f1f847ee3c911fd01526",
-  "commit": "b52d6bc377a59cf49a7c371ed2ef9fbea4775261"
+  "blob": "2ec5524716a638509bb823b70f5659354f615730",
+  "commit": "f765021c690fc86591cdb743a06fb2f57d5328d9"
  },
  "ref": "main",
  "repo": "SynomosAI/open-review-bench",
- "tree": "6aa20b976bdb29a9f11b6ddb74a05ae267948417",
- "version": 112
+ "tree": "18ced1325da889f2f66985e34bac93ef2747f8e5",
+ "version": 113
 }
