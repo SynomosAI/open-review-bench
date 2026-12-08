@@ -343,8 +343,9 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 281 | 2026-12-08T17:10:01+0800 | republished | `sha256:38b0ae66399a` | station 59 added: a mapping says which clause |
 | 282 | 2026-12-08T17:24:29+0800 | republished | `sha256:da8cea1611f3` | the tree now holds the CI report for 59 stations on f1ccbaf |
 | 283 | 2026-12-08T17:54:15+0800 | republished | `sha256:26b5caa2e252` | the tree now holds the CI report for 60 stations on a855ab3 |
+| 284 | 2026-12-08T18:14:58+0800 | republished | `sha256:727b763d17ce` | the tree now holds the CI report for 61 stations on 82641f1 |
 
-283 events, 283 of them publications. A publication without a reason is refused by
+284 events, 284 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections

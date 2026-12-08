@@ -1,16 +1,16 @@
 {
  "schema": "orb.acceptance/2",
- "at": "2026-12-08T09:53:06+0000",
+ "at": "2026-12-08T10:14:04+0000",
  "binding": {
-  "rule_version": "rules-cee30227",
+  "rule_version": "rules-c48316ce",
   "rules": [
    {
     "path": "acceptance.py",
-    "sha256": "87430a673a13b7354832effb4f6e7e9c062dec8f33453d51eda8e3c5eb39a3f1"
+    "sha256": "a77b496a786d5e1ca717c38fd4a37d7d6013acde194075460f565c4f47cc6d17"
    },
    {
     "path": "requirements/requirements.json",
-    "sha256": "9af4c0e190b6dd5a95939d56008e5eeb3f56a4048bfd95310ae6d3879c18a02e"
+    "sha256": "bf3914017cb1f2a5d7d18856cb66a662f330062a7780b1ee64fa9343f54b39f7"
    },
    {
     "path": "governance/rule_changes.json",
@@ -25,19 +25,19 @@
    "encoding": "utf-8"
   },
   "environment_fingerprint": "env-d4de7712",
-  "plan_hash": "sha256:a44d505dfbb1cd07",
-  "tested_commit_sha": "a855ab364ee9032384abcd217091d253766d0f14",
+  "plan_hash": "sha256:3f32724ec65ce6d0",
+  "tested_commit_sha": "82641f1c46a619733c06878bf08d3cce6c0412a8",
   "tree_dirty": false,
-  "run_id": "48033870220",
+  "run_id": "48037457608",
   "workflow": "selftest",
   "ref": "refs/heads/main",
   "python": "3.14.4",
   "platform": "linux",
-  "started_at": "2026-12-08T09:52:44+0000",
-  "finished_at": "2026-12-08T09:53:06+0000"
+  "started_at": "2026-12-08T10:13:38+0000",
+  "finished_at": "2026-12-08T10:14:04+0000"
  },
  "status_counts": {
-  "PASS": 60,
+  "PASS": 61,
   "FAIL": 0,
   "NOT_APPLICABLE": 0,
   "UNKNOWN": 0,
@@ -275,9 +275,9 @@
    "station": "lifecycle increment",
    "status": "PASS",
    "ok": true,
-   "detail": "282 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "283 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 282,
+    "events": 283,
     "problems": 0
    }
   },
@@ -434,9 +434,9 @@
    "station": "a report can be corrected without erasing it",
    "status": "PASS",
    "ok": true,
-   "detail": "282 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "283 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 282,
+    "events": 283,
     "problems": 0
    }
   },
@@ -445,10 +445,10 @@
    "station": "audit describes the run",
    "status": "PASS",
    "ok": true,
-   "detail": "6 audit files, commit 54075b6, 59 stations; 0 problems, 32/58 stations agree",
+   "detail": "6 audit files, commit b52d6bc, 60 stations; 0 problems, 32/59 stations agree",
    "extra": {
     "files": 6,
-    "stations": 59
+    "stations": 60
    }
   },
   {
@@ -480,7 +480,7 @@
    "station": "a part may not grow without saying what it costs",
    "status": "PASS",
    "ok": true,
-   "detail": "80 modules, 3 core, 37 uncovered, 44 debt; 0 problem; self-test 9/9",
+   "detail": "81 modules, 3 core, 37 uncovered, 44 debt; 0 problem; self-test 9/9",
    "extra": {}
   },
   {
@@ -488,7 +488,7 @@
    "station": "an asset may not move without a signature",
    "status": "PASS",
    "ok": true,
-   "detail": "613 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11",
+   "detail": "619 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11",
    "extra": {}
   },
   {
@@ -630,7 +630,7 @@
    "station": "a module is where its record says",
    "status": "PASS",
    "ok": true,
-   "detail": "80 entries, 35 STABLE and 45 EXPERIMENTAL, and three broken records were refused on disk; 6 of 6 fixtures refused",
+   "detail": "81 entries, 35 STABLE and 46 EXPERIMENTAL, and three broken records were refused on disk; 6 of 6 fixtures refused",
    "extra": {
     "check": 0,
     "selftest": 0,
@@ -644,7 +644,7 @@
    "station": "a report must name the commit it ran on",
    "status": "PASS",
    "ok": true,
-   "detail": "the report names f1ccbaf9a02c, tree clean, run 48028722844, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
+   "detail": "the report names a855ab364ee9, tree clean, run 48033870220, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
    "extra": {
     "selftest": 0,
     "structure": 0,
@@ -666,7 +666,7 @@
     "files": 30,
     "refused_drop": true,
     "refused_run": true,
-    "tree_problems_at_this_moment": "30 files (9 input, 19 output, 2 log), subject on f1ccbaf9a02c; 0 problem(s)"
+    "tree_problems_at_this_moment": "30 files (9 input, 19 output, 2 log), subject on a855ab364ee9; 0 problem(s)"
    }
   },
   {
@@ -674,11 +674,11 @@
    "station": "a report does not become reviewed by being written",
    "status": "PASS",
    "ok": true,
-   "detail": "22 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 11 cases in the selftest",
+   "detail": "23 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 11 cases in the selftest",
    "extra": {
     "selftest": 0,
     "check": 0,
-    "steps": 22,
+    "steps": 23,
     "refused_jump": true,
     "refused_evidence": true,
     "refused_agent": true
@@ -815,12 +815,34 @@
     "check": 0,
     "cases": 14
    }
+  },
+  {
+   "id": "st-e4794b",
+   "station": "a verifier is a person, and not the author",
+   "status": "PASS",
+   "ok": true,
+   "detail": "0 verification(s), 0 problem(s); a report whose bytes moved, an unpublished key, a signature over other words, no affiliation, no name, a verdict outside the three, no day, a scope too short and the same key twice all refused on disk, and one control accepted; the key that signs reports is refused by fingerprint inside the selftest; 12 cases",
+   "extra": {
+    "moved": true,
+    "unknown_key": true,
+    "signature": true,
+    "affiliation": true,
+    "name": true,
+    "verdict": true,
+    "day": true,
+    "scope": true,
+    "duplicate": true,
+    "accepted": true,
+    "selftest": 0,
+    "check": 0,
+    "cases": 12
+   }
   }
  ],
- "passed": 60,
+ "passed": 61,
  "skipped": 0,
  "failed": 0,
  "not_applicable": 0,
  "answered_not_a_boolean": [],
- "total": 60
+ "total": 61
 }
