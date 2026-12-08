@@ -93,8 +93,6 @@ A citation there is a reference, not an endorsement — none of those bodies has
 
 `docs/deletion.md` writes the boundary the roadmap had left open: four files — the report, its signature, the evidence manifest and the claim ledger — may never be deleted, everything else may go once a tombstone names the path, the hash, the day, the person, the reason and the decision, and a file that was published once and is simply gone is refused, because vanishing is not an operation this bench recognises. [deletion/DELETION.md](deletion/DELETION.md) is the record as it stands. The Chinese page is [docs/deletion.zh-CN.md](docs/deletion.zh-CN.md).
 
-`docs/retention.md` is the other half: sixteen classes of evidence, each with how long it is kept and why; the four floor files kept forever; a class that states a period without a reason refused, a match string that protects nothing refused, the floor on a clock refused, a file no class covers refused, and a class past its date refused until a renewal or a tombstone says what happened. `retention/RETENTION.md` is the policy as it stands — 16 classes, no renewal, the clock starting 2026-12-08, nothing due before 2027-12-08. The Chinese page is [docs/retention.zh-CN.md](docs/retention.zh-CN.md).
-
 If you disagree with a row, interop/worksheet.json has a box for your verdict: fill it and file it with python interop/file_worksheet.py. See [docs/filing-a-worksheet.md](docs/filing-a-worksheet.md). Filing records that you said it; it does not record that we checked it. interop/filed.jsonl is currently empty.
 
 ### Prerequisites

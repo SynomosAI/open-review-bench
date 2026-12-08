@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T12:27:59+0800",
+ "generated_at": "2026-12-08T12:41:58+0800",
  "checks": [
   {
    "check": "core modules run",
@@ -16,7 +16,7 @@
    "result": "PASS",
    "detail": "the audit names every station this run reached, with the same verdict",
    "evidence": {
-    "stations": 53
+    "stations": 52
    }
   },
   {
@@ -25,7 +25,7 @@
    "result": "PASS",
    "detail": "one case per station, summary recomputed",
    "evidence": {
-    "cases": 56
+    "cases": 55
    }
   },
   {
@@ -66,9 +66,9 @@
    "check": "coverage is honest",
    "question": "does coverage.json count the scripts that exist?",
    "result": "PASS",
-   "detail": "120 scripts, 56 governed, 64 declared out of scope",
+   "detail": "119 scripts, 54 governed, 65 declared out of scope",
    "evidence": {
-    "ungoverned": 64
+    "ungoverned": 65
    }
   },
   {

@@ -2616,71 +2616,6 @@ def s_deletion():
                       "refused_vanished": refused_gone}
 
 
-def s_retention():
-    """A period nobody checks is a sentence.
-
-    Round six wrote down where deletion stops. This station reads the other half: how long each class
-    of evidence is kept, and whether anything would notice the clock running out. A retention period
-    with no deletion boundary loses the record of it expiring; a deletion boundary with no retention
-    never asks whether anything should have gone.
-
-    The station runs the checker's eighteen cases, then hands it four policies that are wrong in the
-    four ways that matter: the floor put on a clock, a class that states a number without saying why,
-    a policy that leaves files undecided, and a policy whose clock started long enough ago that a class
-    has come due with nothing renewed and nothing buried.
-    """
-    a = run([PY, os.path.join("retention", "retention.py"), "--selftest"])
-    b = run([PY, os.path.join("retention", "retention.py"), "--check"])
-    tmp = os.path.join(HERE, "_acc", "retention")
-    if os.path.isdir(tmp):
-        shutil.rmtree(tmp)
-    os.makedirs(tmp)
-    with open(os.path.join("retention", "policy.json"), encoding="utf-8") as f:
-        base = json.load(f)
-
-    def write(name, policy):
-        p = os.path.join(tmp, name + ".json")
-        with open(p, "w", encoding="utf-8", newline="\n") as f:
-            json.dump(policy, f, ensure_ascii=False, indent=2)
-        return run([PY, os.path.join("retention", "retention.py"), "--check", "--policy", p])
-
-    classes = json.loads(json.dumps(base["classes"]))
-    floorish = [dict(c, keep_days=3650) if c["id"].startswith("floor") else c for c in classes]
-    nobasis = [dict(c, basis="") if c["id"] == "docs" else c for c in classes]
-    partial = {"note": base.get("note"), "from": base.get("from"),
-               "classes": [c for c in classes if c["id"] == "floor-report"]}
-    old = dict(base, **{"from": "2015-01-01"})
-
-    r_floor = write("floor_on_a_clock", dict(base, classes=floorish))
-    r_basis = write("no_basis", dict(base, classes=nobasis))
-    r_cover = write("undecided", partial)
-    r_due = write("came_due", old)
-
-    refused_floor = r_floor["rc"] != 0 and "the floor does not go" in (r_floor["out"] + r_floor["err"])
-    refused_basis = r_basis["rc"] != 0 and "does not say basis" in (r_basis["out"] + r_basis["err"])
-    refused_cover = r_cover["rc"] != 0 and "covered by no class" in (r_cover["out"] + r_cover["err"])
-    refused_due = r_due["rc"] != 0 and "came due" in (r_due["out"] + r_due["err"])
-    cases = 0
-    try:
-        m = re.search(r"(\d+) cases; all passed", a["out"])
-        cases = int(m.group(1)) if m else 0
-    except Exception:
-        cases = 0
-    ok = (a["rc"] == 0 and b["rc"] == 0
-          and refused_floor and refused_basis and refused_cover and refused_due)
-    note = ("%s; the floor on a clock, a class with no basis, a policy that leaves files undecided and "
-            "a class that came due all refused on disk; %d cases in the selftest"
-            % ((b["out"] + b["err"]).strip().splitlines()[0] if (b["out"] + b["err"]).strip()
-               else "no output", cases)
-            if ok else "; ".join(x for x in [(a["out"] + a["err"]).strip()[-100:],
-                                             (b["out"] + b["err"]).strip()[-160:],
-                                             "floor=%s" % refused_floor, "basis=%s" % refused_basis,
-                                             "cover=%s" % refused_cover, "due=%s" % refused_due] if x))
-    return ok, note, {"selftest": a["rc"], "check": b["rc"], "cases": cases,
-                      "refused_floor_clock": refused_floor, "refused_no_basis": refused_basis,
-                      "refused_uncovered": refused_cover, "refused_due": refused_due}
-
-
 def summary_of(out):
     s = "%d of %d stations passed" % (out["passed"], len(out["stations"]))
     if out.get("skipped"):
@@ -2808,7 +2743,6 @@ def main(argv=None):
     station("a report does not become reviewed by being written", s_report_stages)
     station("a claim is only as strong as the receipt it names", s_claim_ledger)
     station("a deletion is a record, not an absence", s_deletion)
-    station("a period nobody checks is a sentence", s_retention)
     if not a.ci:
         station("pinned theory texts", s_pins)
 

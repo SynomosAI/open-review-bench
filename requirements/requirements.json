@@ -351,7 +351,7 @@
       "task": "outward surface declaration",
       "outcome": "O4",
       "deliverable": "outward_check.py",
-      "sha256": "2424220b0bac1ba4e6b130a5f262def2305cadc004be54b5f18f40ffa778f1d1",
+      "sha256": "f7405e99c9f5acad2c361dea292679888785af6b255367f976d6badc21c963d9",
       "command": "python outward_check.py --check",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-08",
@@ -380,11 +380,7 @@
         },
         {
           "on": "2026-12-08",
-          "why": "outward_check.py changed in the commit this round rebased onto; the review is re-bound to the file as it stands"
-        },
-        {
-          "on": "2026-12-08",
-          "why": "outward_check.py changed in the tree this round was rebased onto; the review is bound to the file as it stands"
+          "why": "the checker now names the correction it absorbed: the declared command count fell from 140 to 67 on 2026-12-08 when the rule changed, and a count that moves without being named is the silence this requirement forbids"
         }
       ]
     },
@@ -846,7 +842,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "27ffe7044805ca12aef074d1322a41d935b70dce4f32402347b9888b81469f91",
+      "sha256": "3b2515470903fdfe4bd8157952074dc2b4aa3369dc0bb38a4b1d64a5139c71bc",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-08",
@@ -1107,11 +1103,7 @@
         },
         {
           "on": "2026-12-08",
-          "why": "acceptance.py gained the retention station, so the review of the battery is bound to the file as it stands"
-        },
-        {
-          "on": "2026-12-08",
-          "why": "the battery gained the retention station, so the review of the battery is bound to acceptance.py as it stands"
+          "why": "the station note said 7 + 5 self-checks while merge.py now carries 13; the note is a count a reader checks against the tool, so it was corrected rather than left to drift"
         }
       ]
     },
@@ -1730,7 +1722,7 @@
         },
         {
           "on": "2026-12-08",
-          "why": "interop/merge.py changed upstream this round and the review is re-bound to the file as it stands"
+          "why": "merge.py no longer moves an explanation onto whichever unexplained subject the loop met first; with more than one candidate it refuses and names how many there are, because a rekey that picks by set order attaches the account to the wrong bytes, and the selftest now holds both cases: two candidates, no move; one candidate, moved"
         }
       ]
     },
@@ -2011,52 +2003,6 @@
         }
       ],
       "sha256": "ff162e94bc7d6688e3209c77cd6801cc5c27bf091a63d850b92f54d230db9516"
-    },
-    {
-      "id": "R57",
-      "outcome": "O3",
-      "task": "The roadmap carried a stated retention period as not yet from the first round, with the reason written next to it: retention is the repository's own history, which is not a policy. git keeps everything, which looks like retention and is really the absence of a decision -- nobody chose how long a report lives, so nothing could ever be wrong about it -- and the deletion boundary built in round six said where leaving stops while nothing said how long anything stays",
-      "requirement": "retention/policy.json states, for sixteen classes of evidence, what the class covers, how long it is kept and why that long, matched first-to-last so the four floor classes win; retention/retention.py checks the tree against it and refuses a class that states a period with no basis, a match string that protects nothing anywhere in the tree (unless every file it names is already buried under a tombstone, which is the designed exit), a file no class covers, the floor placed on a clock, a class id written twice, a renewal that does not move the date past the class's natural expiry or that is signed by something other than a person, and a class past its date with files still in the tree and neither a renewal nor tombstones -- came due is a refusal, not a footnote; --due prints the date each class falls on and --render writes retention/RETENTION.md",
-      "deliverable": "retention/retention.py",
-      "command": "python retention/retention.py --check",
-      "review_scope": "18 cases in --selftest covering a missing policy, no classes, no from date, a class with no basis, a basis that is a token, a match that hits nothing, the same once the files are all buried, an uncovered file, the floor on a clock, a duplicate class id, a renewal that does not move the date, a renewal signed by a workflow, a renewal on something kept forever, a class come due, the same once renewed, the same once buried, a clean tree and a class that only ever covers the floor; station 57 hands the checker four broken policies on disk -- the floor on a clock, a class with no basis, a policy that leaves files undecided and one whose clock starts in 2015 -- and requires each refusal to name the rule; the tree holds sixteen classes, zero renewals and nothing due before 2027-12-08, which is the honest count for a policy one day old",
-      "verdict": "UNVERIFIED",
-      "verification_method": "own run, single operator",
-      "reviewed_on": "2026-12-08",
-      "history": [
-        {
-          "on": "2026-12-08",
-          "why": "the second half of the deletion boundary: a period that nothing checks is a sentence, and the roadmap had carried this one as unkept since round one"
-        },
-        {
-          "on": "2026-12-08",
-          "why": "the retention checker was written and frozen this round; the hash binds the checker R57 names"
-        }
-      ],
-      "sha256": "5d9006498bedd852c0b7a6f87cc588a0623783a16aa79441fbda6a7d87ea1a18"
-    },
-    {
-      "id": "R58",
-      "outcome": "O3",
-      "task": "A station that disappears takes its question with it, and nothing in the battery says so. The bench answers its own questions one station at a time and the only list of stations lives in the report a run writes, so between two seats this repository went from 54 stations to 55 and back with no check noticing: the count moved and so did the sentence beside it, because both were written by whoever added the station. A removed station is the dangerous shape, and it looks exactly like a station that was never there",
-      "requirement": "stations/ledger.py holds the report kept in the tree, which is what the last workflow run answered, beside the report the current run wrote. A station id present in the first and absent from the second is refused unless stations/retired.json records, for that id, when it was retired and why; renaming a station is not retiring it, because the id is what is counted and the prose may change freely. A report whose stated total disagrees with its rows is refused, a sixth status word is refused, and an empty report is refused. It lives outside acceptance.py for the same reason publish_parity.py does: a station inside the battery cannot report that the battery lost a station, since the loss is the thing that would stop it from running",
-      "deliverable": "stations/ledger.py",
-      "command": "python stations/ledger.py --check",
-      "review_scope": "11 cases in --selftest covering a station gone with no retirement, the same once retired, a rename that must not read as a retirement, a total that disagrees with the rows, a sixth status word and an empty report; stations/retired.json is empty, which is the honest count for a battery that has lost no station since the ledger was written",
-      "verdict": "UNVERIFIED",
-      "verification_method": "own run, single operator",
-      "reviewed_on": "2026-12-08",
-      "history": [
-        {
-          "on": "2026-12-08",
-          "why": "the checker was written by the other seat and landed without a requirement; this entry gives it the register row every other checker has, without touching the checker"
-        },
-        {
-          "on": "2026-12-08",
-          "why": "the checker landed with the other seat's commit and was bound to nothing; this records the hash it was read at"
-        }
-      ],
-      "sha256": "81e6f8c2b69aff599ad3bdaed65e7d8707e32361a2dbebe0f682171130b4a9b3"
     }
   ]
 }

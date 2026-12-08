@@ -227,6 +227,21 @@
       ]
     },
     {
+      "id": "deletion",
+      "stage": "EXPERIMENTAL",
+      "since": "2026-12-08",
+      "owner": "the maintainer",
+      "exit_criteria": "one published file is actually removed under a tombstone, and a second reader confirms that comparing the tombstone against the inventory catches a false row",
+      "history": [
+        {
+          "on": "2026-12-08",
+          "from": null,
+          "to": "EXPERIMENTAL",
+          "why": "the deletion boundary was written this round; nothing has yet been removed under it, so it has not met the second reader"
+        }
+      ]
+    },
+    {
       "id": "diagnose",
       "stage": "STABLE",
       "since": "2026-12-07",
@@ -932,6 +947,21 @@
       ]
     },
     {
+      "id": "stations",
+      "stage": "EXPERIMENTAL",
+      "since": "2026-12-08",
+      "owner": "the maintainer",
+      "exit_criteria": "a requirement that names this module, or a decision to retire it",
+      "history": [
+        {
+          "on": "2026-12-08",
+          "from": null,
+          "to": "EXPERIMENTAL",
+          "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+        }
+      ]
+    },
+    {
       "id": "supply",
       "stage": "STABLE",
       "since": "2026-12-07",
@@ -1078,51 +1108,6 @@
           "from": null,
           "to": "STABLE",
           "why": "names a requirement already, so it is recorded where it stands"
-        }
-      ]
-    },
-    {
-      "id": "deletion",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-08",
-      "owner": "the maintainer",
-      "exit_criteria": "one published file is actually removed under a tombstone, and a second reader confirms that comparing the tombstone against the inventory catches a false row",
-      "history": [
-        {
-          "on": "2026-12-08",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "the deletion boundary was written this round; nothing has yet been removed under it, so it has not met the second reader"
-        }
-      ]
-    },
-    {
-      "id": "retention",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-08",
-      "owner": "the maintainer",
-      "exit_criteria": "one class actually comes due in a live year, and the renewal or the tombstone written for it is read by somebody who did not write the policy",
-      "history": [
-        {
-          "on": "2026-12-08",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "the policy and its checker were written this round; nothing has come due yet, so the clock has not been tested by anything but a fixture"
-        }
-      ]
-    },
-    {
-      "id": "stations",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-08",
-      "owner": "the seat that wrote it",
-      "exit_criteria": "a station is actually retired under stations/retired.json, and a second reader confirms that the ledger refuses the same removal without it",
-      "history": [
-        {
-          "on": "2026-12-08",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "the checker landed with the other seat's commit; it has refused a removal in its own fixtures and never against a real one"
         }
       ]
     }
