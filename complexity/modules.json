@@ -1362,6 +1362,23 @@
    "covered": false
   },
   {
+   "id": "workflows",
+   "path": "workflows/",
+   "kind": "package",
+   "requirements": [
+    "R78"
+   ],
+   "outcomes": [
+    "O3"
+   ],
+   "purpose": "a workflow file is a program whose argument is whatever a stranger typed into an issue; the forms that hand that text to a shell, or that hold a writing token without saying why, are invisible while they work, so they are read as a rule rather than noticed by whoever happens to open the file",
+   "why_here": "round 27 read the five workflows and found four event expressions pasted into a run block, one of them the issue title a stranger fills in",
+   "contracts": [
+    "python workflows/audit.py --check"
+   ],
+   "covered": true
+  },
+  {
    "id": "zh_cover.py",
    "path": "zh_cover.py",
    "kind": "script",

@@ -19,7 +19,7 @@ R17,interop/wimse_vectors.py,0281d2cee4aa1833f55c62a75252ef48701bed9ccb5d25cb1c8
 R18,interop/proof_gap.py,ef341f27d8df68f2f50d263728d5130baebedad2302c4ed7103549d35bf2e035,UNVERIFIED,python interop/proof_gap.py --check
 R19,uc30/lifecycle/scope_check.py,e12d0c3e43974b5eca2f653ccedbaddea1c29fd7819fe30677730ab7519e86c7,UNVERIFIED,python uc30/lifecycle/scope_check.py --check
 R20,records/checkpoints.py,d99f14670acda7ad893c20a82ddc1d4f1571cb4aa66c721276d7ac0c7e58d248,UNVERIFIED,python records/checkpoints.py --verify
-R21,acceptance.py,3df894aa1bb9e0896a4b44d69f512dc07eb61cc15cd36648a17ac0548a1ea6b1,UNVERIFIED,"python acceptance.py --ci --out-dir ""$TMPDIR/acc"""
+R21,acceptance.py,6d6b92b17627ce67dbd5472523d9494aaea8af8d8ae432bf8f1d972682ac733f,UNVERIFIED,"python acceptance.py --ci --out-dir ""$TMPDIR/acc"""
 R22,uc30/tools/inputs_root.py,adf60c4ee901ddd14a3e0118026b49697db91bff8e8b15992200b80d199eff98,UNVERIFIED,python uc30/tools/inputs_root.py --check
 R23,uc30/tools/expect_basis.py,ff6a8ed8b71182342ab1224bb65bca48c7fa17d8f311d1db61cad9b630aa54f1,UNVERIFIED,python uc30/tools/expect_basis.py --check
 R24,uc30/tools/code_reach.py,568a129f45f77b6b1fb431d242aa206d266210c533660e2d087cd773045738f5,UNVERIFIED,python uc30/tools/code_reach.py --check
@@ -76,3 +76,4 @@ R74,converge.py,4ecdc0d02b0c51f2804f5804635c336b67721ec602d3f95a8c76a745371bb5d1
 R75,cite/cite.py,6f251b29cb1de5033abb618540a584bbb1a5376c79128075bab5fcbd196c3726,UNVERIFIED,python cite/cite.py --selftest
 R76,converge.py,4ecdc0d02b0c51f2804f5804635c336b67721ec602d3f95a8c76a745371bb5d1,UNVERIFIED,python converge.py --selftest
 R77,reports/sign.py,0e46ef736fd343ce1fc5c60d399bd830abfa05ba053c7835ee574f8597879078,UNVERIFIED,python reports/sign.py --verify reports/ORB-REPORT-0001.json
+R78,workflows/audit.py,d57fde1822feff504b89216423d1e883e70812398c3b95427ae2408b02e958b7,UNVERIFIED,python workflows/audit.py --selftest
