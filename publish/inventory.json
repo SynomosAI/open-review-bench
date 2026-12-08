@@ -1,5 +1,5 @@
 {
- "commit": "cb7ba44cda7390b9ba1f5c92838d0cc7e7df242a",
+ "commit": "8db6383d58b6a7322998730a47b2640d554c8404",
  "entries": {
   ".gitattributes": "62d74cb529f59049527238f3fc0ea69139a48a7e",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -315,7 +315,7 @@
   "import_plan.py": "926d52f903c3f32648f4652ed9e03319a56f763d",
   "institutions/institutions.json": "4a029d79d9426eedb869ae5e66c82a1391eb2a36",
   "institutions/institutions.py": "5069e49e3d9b0f64c716ceee060c3daa25f21a6a",
-  "intellectual_property_register.md": "6896920a93aa84e930f88109550a5f4abb26d684",
+  "intellectual_property_register.md": "02ba2164a2b7bb09c57758fe26963de675d8d063",
   "interop-report.md": "6b7192e2d5372d631d0475cf0a3573b48b565b4c",
   "interop-report.zh-CN.md": "3b1219471079c95f3163b8fc4ee336e742f7039e",
   "interop/FILING.md": "c0563fc4eda4697ab00188fe70a419da27c83f04",
@@ -358,10 +358,10 @@
   "interop/wimse_diff.py": "33f259606d9a193debe975daa8c2f68de0ac2eb6",
   "interop/wimse_vectors.py": "a9187c51d19f5dac23cd6cc4dbefce0e5f5562b8",
   "interop/worksheet.json": "890bb4cac94cb304cc4552f16c6808021f6e3e60",
-  "ip/asset_ownership_matrix.json": "27a6af174edeac6743c77c88704381ad9e5a8737",
+  "ip/asset_ownership_matrix.json": "ce99e117feb18e7dce1cb9a86db8183e51565e86",
   "ip/classify.json": "f0f1e27406763a4788399063d3dd2110458e0dd7",
   "ip/contributors.json": "c26adf2cbd367546fb57437ea2a91687a4e606b3",
-  "ip/core_assets.json": "546bdf6858d112fe2269f8b18177d1b4ceb5675c",
+  "ip/core_assets.json": "f4707c082e1c1ce8d7c933599a504f07887d15fe",
   "ip/dependencies.json": "fef735b1d116c7cc309eb03f172f368ee3ad83e8",
   "ip/ip.py": "fb93cf7dfc7d88dc541c6744762380673b87571b",
   "issuer/issuer.json": "50f02f70af2cc9ba78822e8428ab51fb51ba3363",
@@ -408,9 +408,11 @@
   "panorama/ignored.json": "6989b59e6b7fdab36e8e61b3ae0ebe228c89ad96",
   "pins_fetch.py": "a8e8720d97622823d6eeb5f6d6cfd34f096d4571",
   "probe.py": "32734b42d8398817fc610a9e8a709452156c7342",
+  "project-a/MAPPING.md": "853a261be3d824c87beec4dfa0cfee71dda3c5c5",
+  "project-a/README.md": "236963f50dbd54d61e4deabdb7f8f16d099a295c",
   "publish/evidence-manifest.json": "a4d4eb1b3bb55fc38b1ce9a3fb4a255fb1d22a6d",
-  "publish/inventory.json": "13535de0dae62017c9094b41c4345fac9cb4c9d8",
-  "publish/ledger.jsonl": "fc7891b88ff57fd62b68d541ae2205bb0ccc3aeb",
+  "publish/inventory.json": "27f525deea94ccbf970801288093a9f7e1e67866",
+  "publish/ledger.jsonl": "0a03e86a10192476935ea7ef20d45503059d8896",
   "publish/manifest.py": "12114a8fe52d36451dd6e730ea85e01b28201b3e",
   "publish/ownership.json": "192d38936bd61356f6385ef8975dbe9f4c2b8a51",
   "publish/stages.py": "badd41491d0deb35ff63fb5a94134a0089e9822f",
@@ -657,14 +659,14 @@
   "zh_cover.py": "145fe9bda1af9ba33e8d1531a4565589fc660cc7",
   "zh_drift.py": "d9c0931c3ffcb5042de4c4ef5ec5cb8b6242ba56"
  },
- "files": 655,
+ "files": 657,
  "note": "one fingerprint per published file: the git blob id in the tree of the commit below, which is what GitHub reports in its tree API. Read from the commit, not from a checkout, so a Windows working copy and a Linux one agree. A path that differs only by CRLF is counted and printed as a line-ending census, never as drift",
  "previous": {
-  "blob": "13535de0dae62017c9094b41c4345fac9cb4c9d8",
-  "commit": "cb7ba44cda7390b9ba1f5c92838d0cc7e7df242a"
+  "blob": "27f525deea94ccbf970801288093a9f7e1e67866",
+  "commit": "8db6383d58b6a7322998730a47b2640d554c8404"
  },
  "ref": "main",
  "repo": "SynomosAI/open-review-bench",
- "tree": "fe04ced0279d396aa86c0692fc3a06bac0ed66fc",
- "version": 137
+ "tree": "ea21395056ac4d4f44f236269a8f0d97d1466b35",
+ "version": 138
 }
