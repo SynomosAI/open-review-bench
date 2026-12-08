@@ -22,7 +22,10 @@ bytes git stores, not over the bytes a Windows checkout rewrites; with the defau
 tree looks like fourteen changed files, and that is a line ending, not a lie. If you cloned before
 reading this, run `git config core.autocrlf false` inside the clone before the check.
 
-It takes under a minute, uses no network after the clone, and writes one file: `receipt.json`.
+It takes under a minute, and it makes one network call you did not ask for: if your clone is one
+commit deep and the commit the inventory names is the one before it, it asks `origin` for two more
+commits, because otherwise the tree check would fail for a reason that is about your clone and not
+about the repository. It prints that it did so. After that it writes one file: `receipt.json`.
 
 ## What it checks
 
