@@ -1185,6 +1185,23 @@
    "covered": true
   },
   {
+   "id": "verify",
+   "path": "verify",
+   "kind": "package",
+   "requirements": [
+    "R63"
+   ],
+   "outcomes": [
+    "O2"
+   ],
+   "purpose": "verify/verifications.jsonl carries one line per verification: the report and its sha256, the verifier's name, an affiliation that may be the word unaffiliated but may not be blank, a key fingerprint listed in verify/keys.json with a name and a pem path, a verdict from confirms, finds a problem or cannot decide, a scope of at least thirty characters saying what was checked, the day, and an Ed25519 signature over the canonical statement with the domain tag orb-verification/1. The checker recomputes the report digest, re-derives the fingerprint from the published pem, verifies the signature, and refuses any fingerprint equal to the key that signed the report, because a verifier who is the author is a row pretending to be a person",
+   "why_here": "GLOBAL row 2.5 read not yet with the reason beside it: there is no verifier field, and a verifier would have to be a person, not a row. The evidence discipline behind that sentence is older than this bench: a run performed by the author's own script is a dry run by the same operator, and only an unrelated party can verify",
+   "contracts": [
+    "python verify/verify.py --check"
+   ],
+   "covered": true
+  },
+  {
    "id": "voice.py",
    "path": "voice.py",
    "kind": "script",

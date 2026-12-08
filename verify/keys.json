@@ -1,0 +1,4 @@
+{
+ "note": "Verifier keys this repository will accept a verification from. A key is listed only after the person holding it sent the public half. The key that signs reports is refused by fingerprint in verify/verify.py, so it is not listed here and listing it would not help.",
+ "keys": []
+}

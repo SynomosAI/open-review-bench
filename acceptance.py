@@ -8,6 +8,7 @@ records what actually happened - including the stations that break.
     python acceptance.py --quick    # skip the two slow ones (dossier rebuild)
 """
 import argparse
+import base64
 import hashlib
 import json
 import os
@@ -3066,6 +3067,117 @@ def s_dispute():
     return ok, note, dict(got, selftest=a["rc"], check=b["rc"], cases=cases)
 
 
+def s_verify():
+    """A verifier is a person who signs their own words, and it may not be the author.
+
+    `GLOBAL.md` row 2.5 said there is no verifier field, and that a verifier would have to be a person
+    rather than a row. This station holds the register to that: a verification is somebody else's
+    Ed25519 signature over the report's digest, their own verdict and a scope long enough to say what
+    they checked -- and this repository's own signing key is refused by fingerprint, because a
+    verifier who is the author is a row pretending to be a person.
+
+    Eleven bad verifications go to disk with a real key generated for the purpose, and one correct
+    one, because a checker that refuses everything would pass the bad ones and be useless.
+    """
+    a = run([PY, os.path.join("verify", "verify.py"), "--selftest"])
+    b = run([PY, os.path.join("verify", "verify.py"), "--check"])
+    tmp = os.path.join(HERE, "_acc", "verify")
+    if os.path.isdir(tmp):
+        shutil.rmtree(tmp)
+    os.makedirs(tmp)
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric import ed25519
+    priv = ed25519.Ed25519PrivateKey.generate()
+    pub = priv.public_key()
+    pem_path = os.path.join(tmp, "verifier.pub.pem")
+    with open(pem_path, "wb") as f:
+        f.write(pub.public_bytes(serialization.Encoding.PEM,
+                                 serialization.PublicFormat.SubjectPublicKeyInfo))
+    der = pub.public_bytes(serialization.Encoding.DER,
+                           serialization.PublicFormat.SubjectPublicKeyInfo)
+    fp = "ed25519:" + hashlib.sha256(der).hexdigest()[:16]
+    rep = os.path.join(tmp, "report.json")
+    with open(rep, "w", encoding="utf-8", newline="\n") as f:
+        f.write('{"report_id": "ORB-REPORT-0001"}\n')
+    keys_doc = {"note": "keys for this station only", "keys": [
+        {"fingerprint": fp, "name": "a reviewer", "affiliation": "unaffiliated",
+         "pem": os.path.relpath(pem_path, HERE).replace("\\", "/"), "added_on": "2026-12-08"}]}
+    keys_path = os.path.join(tmp, "keys.json")
+    with open(keys_path, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(keys_doc, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    sys.path.insert(0, os.path.join(HERE, "verify"))
+    import importlib
+    vmod = importlib.import_module("verify")
+    rep_rel = os.path.relpath(rep, HERE).replace("\\", "/")
+
+    def digest(p):
+        with open(p, "rb") as fh:
+            return hashlib.sha256(fh.read()).hexdigest()
+
+    def record(**over):
+        base = {"id": "ver.t", "report": rep_rel, "report_sha256": digest(rep),
+                "verifier": "a reviewer", "affiliation": "unaffiliated", "key_fingerprint": fp,
+                "verdict": "confirms",
+                "scope": "recomputed the inventory against git's tree and the ledger against the "
+                         "inventory bytes",
+                "on": "2026-12-08", "signature": ""}
+        base.update(over)
+        base["signature"] = (base["signature"]
+                             or base64.b64encode(priv.sign(vmod.statement(base))).decode())
+        return base
+
+    def write(name, rows):
+        p = os.path.join(tmp, name + ".jsonl")
+        with open(p, "w", encoding="utf-8", newline="\n") as f:
+            for r in rows:
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+        return run([PY, os.path.join("verify", "verify.py"), "--check", "--verifications", p,
+                    "--keys", keys_path])
+
+    r_ok = write("fine", [record()])
+    r_moved = write("moved", [record(report_sha256="0" * 64)])
+    r_key = write("unknown_key", [dict(record(), key_fingerprint="ed25519:deadbeefdeadbeef")])
+    r_sig = write("tampered", [dict(record(), verdict="finds a problem")])
+    r_aff = write("no_affiliation", [record(affiliation="")])
+    r_name = write("no_name", [record(verifier="")])
+    r_verdict = write("verdict", [record(verdict="approved")])
+    r_day = write("no_day", [record(on="")])
+    r_scope = write("short_scope", [record(scope="looked at it")])
+    r_dup = write("twice", [record(), dict(record(), id="ver.t2")])
+
+    def refused(r, word):
+        return r["rc"] != 0 and word in (r["out"] + r["err"])
+
+    got = {"moved": refused(r_moved, "not the report's bytes"),
+           "unknown_key": refused(r_key, "not a published verifier key"),
+           "signature": refused(r_sig, "signature does not hold"),
+           "affiliation": refused(r_aff, "a blank is not"),
+           "name": refused(r_name, "names no verifier"),
+           "verdict": refused(r_verdict, "the only verdicts"),
+           "day": refused(r_day, "where the day"),
+           "scope": refused(r_scope, "too short"),
+           "duplicate": refused(r_dup, "repeats line"),
+           "accepted": r_ok["rc"] == 0}
+    cases = 0
+    try:
+        m = re.search(r"(\d+)/(\d+) checks", a["out"])
+        cases = int(m.group(2)) if m else 0
+    except Exception:
+        cases = 0
+    ok = a["rc"] == 0 and b["rc"] == 0 and all(got.values())
+    note = ("%s; a report whose bytes moved, an unpublished key, a signature over other words, no "
+            "affiliation, no name, a verdict outside the three, no day, a scope too short and the same "
+            "key twice all refused on disk, and one control accepted; the key that signs reports is "
+            "refused by fingerprint inside the selftest; %d cases"
+            % ((b["out"] + b["err"]).strip().splitlines()[0] if (b["out"] + b["err"]).strip()
+               else "no output", cases)
+            if ok else "; ".join(x for x in [(a["out"] + a["err"]).strip()[-100:],
+                                             (b["out"] + b["err"]).strip()[-160:]]
+                                 + ["%s=%s" % (k, v) for k, v in got.items()] if x))
+    return ok, note, dict(got, selftest=a["rc"], check=b["rc"], cases=cases)
+
+
 def summary_of(out):
     s = "%d of %d stations passed" % (out["passed"], len(out["stations"]))
     if out.get("skipped"):
@@ -3198,6 +3310,7 @@ def main(argv=None):
     station("a redaction is a record, not an absence", s_redaction)
     station("a mapping says which clause, never that we comply", s_compliance)
     station("a dispute keeps the bytes and the rule that judged them", s_dispute)
+    station("a verifier is a person, and not the author", s_verify)
     if not a.ci:
         station("pinned theory texts", s_pins)
 

@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 216,
+  "count": 219,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -172,6 +172,8 @@
    "docs/uc30.md",
    "docs/uncertainty.md",
    "docs/uncertainty.zh-CN.md",
+   "docs/verify.md",
+   "docs/verify.zh-CN.md",
    "docs/what-an-action-is.md",
    "docs/what-an-action-is.zh-CN.md",
    "docs/witness-route.md",
@@ -218,7 +220,8 @@
    "trust/keys/README.md",
    "trust_root_spec.md",
    "trust_transparency_report.md",
-   "validity/test-quality-report.md"
+   "validity/test-quality-report.md",
+   "verify/VERIFICATIONS.md"
   ]
  },
  "urls": {
@@ -597,7 +600,7 @@
   }
  },
  "commands": {
-  "count": 81,
+  "count": 82,
   "items": {
    "compliance/compliance.py --check": [
     "docs/compliance.md",
@@ -920,6 +923,10 @@
    ],
    "uc30/tools/mutation_score.py": [
     "docs/uc30.md"
+   ],
+   "verify/verify.py --report --sign": [
+    "docs/verify.md",
+    "docs/verify.zh-CN.md"
    ]
   }
  }

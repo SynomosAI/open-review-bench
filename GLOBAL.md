@@ -35,7 +35,7 @@ today, and `known_limitations.md` is where the ones that matter are argued at le
 | 2 | one metadata shape for evidence | have | the binding block: tested commit, run id, plan hash, rule and engine versions, environment, start and end |
 | 3 | the organisation that produced the report is named | not yet | the signature names a key, not an institution |
 | 4 | the source of the rules is named | part | `rule_version` plus the signed entries in `requirements/` |
-| 5 | the verifying organisation is named | not yet | there is no verifier field; a verifier would have to be a person, not a row |
+| 5 | the verifying organisation is named | part | `verify/` takes a verification only as a named person's own Ed25519 signature over the report digest, their verdict and a scope saying what they checked; the fingerprint must be published in `verify/keys.json`, and the key that signs reports is refused by fingerprint. The register and the key list are both empty: no outside person holds a key here, so nothing has been verified (`LIM-20`) |
 | 6 | technical verification kept apart from institutional recognition | have | every verdict is capped at E2, and `known_limitations.md` says what that cap means |
 | 7 | format compatibility kept apart from agreed results | have | `FORMATS.md` states the difference and `interop-report.md` prints both sides without merging them |
 | 8 | an institution can re-check on its own | part | `offline_verifier/` re-checks a report without this repository; no outsider has used it (`LIM-20`) |

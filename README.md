@@ -103,6 +103,8 @@ A citation there is a reference, not an endorsement — none of those bodies has
 
 `docs/dispute.md` fixes the one thing row 4.10 of `GLOBAL.md` had been missing: a disagreement now has somewhere to go that keeps the bytes it is about and the rule that judged them. A dispute names every file with its sha256, recomputed on each check, names each rule at the digest in force — and if a rule has moved, the day it moved — keeps the report and its signature, and can only be answered `open`, `answered` or `cannot be answered`. An answer may not say the evidence was deleted or withdrawn. The register is empty; the mechanism is fourteen cases, twelve of them refusals on disk, and one station. Chinese page: [docs/dispute.zh-CN.md](docs/dispute.zh-CN.md).
 
+`docs/verify.md` is the register row 2.5 needed: a verification is a named person's own Ed25519 signature over the report's digest, their verdict out of three, and a scope of at least thirty characters saying what they checked. The key that signs reports is refused by fingerprint — a verifier who is the author is a row pretending to be a person. Both `verify/verifications.jsonl` and `verify/keys.json` are empty, because nobody outside holds a key here. Chinese page: [docs/verify.zh-CN.md](docs/verify.zh-CN.md).
+
 If you disagree with a row, interop/worksheet.json has a box for your verdict: fill it and file it with python interop/file_worksheet.py. See [docs/filing-a-worksheet.md](docs/filing-a-worksheet.md). Filing records that you said it; it does not record that we checked it. interop/filed.jsonl is currently empty.
 
 ### Prerequisites

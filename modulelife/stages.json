@@ -1157,6 +1157,21 @@
    ]
   },
   {
+   "id": "verify",
+   "stage": "EXPERIMENTAL",
+   "since": "2026-12-08",
+   "owner": "the maintainer",
+   "exit_criteria": "a verification signed by a key this repository does not hold is filed on record with a scope that says what was checked, and that person's key appears in verify/keys.json with a name and an affiliation",
+   "history": [
+    {
+     "on": "2026-12-08",
+     "from": null,
+     "to": "EXPERIMENTAL",
+     "why": "the register, the key list and the checker were written this round with no verification in the file; the mechanism is exercised by twelve cases and one station, and no key but the author's exists yet"
+    }
+   ]
+  },
+  {
    "id": "voice.py",
    "stage": "EXPERIMENTAL",
    "since": "2026-12-07",
