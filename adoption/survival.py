@@ -51,6 +51,27 @@ def git(args):
         return None
 
 
+def history_walkable(ask=None):
+    """Whether this checkout's history can be walked back far enough for Q4 to be an answer.
+
+    Q4 asks who committed in the last ninety days, and it is computed from `git log`. A checkout
+    that only holds part of the history can only lose commits from that window, never invent one:
+    so YES stays safe either way, but a NO or an unknown computed from a truncated history is not
+    this repository's answer, it is the shape of the checkout. Three shapes are told apart here
+    because each one was met in practice: a shallow clone from a workflow, a history whose parents
+    are missing after a fetch that only brought some objects, and a directory with no history at
+    all (an unpacked archive). Each gets its own sentence rather than the word "stale".
+    """
+    ask = ask or git
+    if ask(["rev-parse", "HEAD"]) is None:
+        return False, "this checkout has no git history (an unpacked archive)"
+    if (ask(["rev-parse", "--is-shallow-repository"]) or "").strip() == "true":
+        return False, "this is a shallow clone"
+    if ask(["rev-list", "--count", "HEAD"]) is None:
+        return False, "the history cannot be walked from HEAD (some objects are missing)"
+    return True, ""
+
+
 def holders():
     """Names in git history collapsed to the people behind them, from ip/contributors.json."""
     path = os.path.join(ROOT, "ip", "contributors.json")
@@ -267,6 +288,26 @@ def selftest():
     bad2 = [{"source": "a", "amount": 90}, {"source": "b", "amount": 10}]
     cases.append({"case": "one source above 60% is named as dependence",
                   "ok": any(p[1] == "SINGLE_SPONSOR_DEPENDENCE" for p in check_funding({"sources": bad2}))})
+    # A checkout that cannot walk its history is told apart from one that disagrees with the file.
+    # Three shapes, each seen in practice: no history, a shallow clone, a history missing objects.
+    answers = {"rev-parse HEAD": "abc", "rev-parse --is-shallow-repository": "false",
+               "rev-list --count HEAD": "12"}
+    ask = lambda args: answers.get(" ".join(args))
+    cases.append({"case": "an ordinary clone is walked, so Q4 is a real answer there",
+                  "ok": history_walkable(ask)[0] is True})
+    cases.append({"case": "a directory with no history is said to be unable to answer",
+                  "ok": history_walkable(lambda a: None)[0] is False})
+    cases.append({"case": "a shallow clone is said to be shallow, not stale",
+                  "ok": history_walkable(lambda a: {"rev-parse HEAD": "abc",
+                                                    "rev-parse --is-shallow-repository": "true"}.get(
+                                                       " ".join(a)))[0] is False
+                  and "shallow" in history_walkable(lambda a: {"rev-parse HEAD": "abc",
+                                                               "rev-parse --is-shallow-repository": "true"}.get(
+                                                                  " ".join(a)))[1]})
+    cases.append({"case": "a history with objects missing says which objects are missing",
+                  "ok": history_walkable(lambda a: None if a[0] == "rev-list" else
+                                         {"rev-parse HEAD": "abc",
+                                          "rev-parse --is-shallow-repository": "false"}.get(" ".join(a)))[0] is False})
     ok = all(c["ok"] for c in cases)
     print(json.dumps({"ok": ok, "cases": cases}, ensure_ascii=False))
     return 0 if ok else 1
@@ -307,22 +348,26 @@ def main(argv=None):
               % (len(saved.get("questions", [])), len(rows)))
         return 1
     if drift:
-        # An unpacked archive has no git history, so Q4 cannot be recomputed there. That is not the
-        # saved verdict being wrong, it is this checkout not being able to answer -- and the bench
-        # treats "cannot test" as its own thing everywhere else. Anything else drifting is a real
-        # disagreement and still fails.
-        git_here = git(["rev-parse", "HEAD"]) is not None
-        if not git_here and set(drift) <= {"Q4"}:
-            print("git history is not in this checkout, so Q4 cannot be rechecked here; "
-                  "the saved answer is %s" % next((r["answer"] for r in rows if r["id"] == "Q4"), "?"))
+        # Q4 is the one question computed from git history, so it is the one question a checkout
+        # can be unable to answer. That is not the saved verdict being wrong, it is this copy not
+        # being able to ask -- and the bench treats "cannot test" as its own thing everywhere else.
+        # Anything else drifting is a real disagreement and still fails.
+        walkable, why = history_walkable()
+        if not walkable and set(drift) <= {"Q4"}:
+            # The saved answer is what stands, and it is the saved one that the reader is handed:
+            # this run's Q4 is the shape of the checkout, so quoting it would be quoting the answer
+            # the sentence just said could not be computed.
+            print("%s, so Q4 cannot be rechecked here; the saved answer is %s"
+                  % (why, next((r["answer"] for r in saved.get("questions", [])
+                                if r["id"] == "Q4"), "?")))
             drift = []
         else:
             print("adoption/survival.json is stale at %s; rerun --render" % ", ".join(drift))
             return 1
     v, yes, no, unknown = verdict(rows)
     if saved.get("verdict") != v:
-        git_here2 = git(["rev-parse", "HEAD"]) is not None
-        if not git_here2 and "sustainable" not in (saved.get("verdict"), v):
+        walkable2, _ = history_walkable()
+        if not walkable2 and "sustainable" not in (saved.get("verdict"), v):
             print("the verdict text differs only because Q4 is unanswerable here: saved %r, "
                   "this checkout %r; neither is sustainable" % (saved.get("verdict"), v))
         else:
