@@ -16,7 +16,7 @@ this repository published before that day is still there. What changed is the co
 count that falls between two visits with nothing said between them is exactly the silence
 this page exists to break.
 
-Today the declaration is **237 pages, 95 URLs, 102 commands**. Counts by domain:
+Today the declaration is **238 pages, 96 URLs, 102 commands**. Counts by domain:
 
 | domain | URLs |
 |---|---|
@@ -35,6 +35,7 @@ Today the declaration is **237 pages, 95 URLs, 102 commands**. Counts by domain:
 | artificialintelligenceact.eu | 1 |
 | blog.sigstore.dev | 1 |
 | c2pa.org | 1 |
+| cacerts.digicert.com | 1 |
 | codeload.github.com | 1 |
 | microsoft.github.io | 1 |
 | par.nsf.gov | 1 |

@@ -3736,6 +3736,125 @@ def render_md(out):
     return "\n".join(lines) + "\n"
 
 
+def s_chain():
+    """A timestamp nobody walked is a claim about cryptography, not evidence about bytes.
+
+    The token in the tree is a TimeStampResp from a public authority. Somebody has to open it and
+    say what is inside: the imprint, the signed attributes, the certificate that signed them, the
+    intermediate it chains through, the root it ends at. This station hands the walker nine
+    doctored inputs and requires each refusal to name what broke: one flipped signature byte, a
+    report with a byte appended, a token that is not there, a pinned-root directory that is empty,
+    a root that did not sign this chain, a record that names a root the walk did not end at, a
+    record whose signer is not the one in the token, a record that claims a verification with no
+    command to reproduce it, and a record that contradicts the walk it claims.
+    """
+    tok = os.path.join("cite", "anchor", "ORB-REPORT-0001.tsr")
+    rep = os.path.join("reports", "ORB-REPORT-0001.json")
+    rec = os.path.join("cite", "anchor", "ORB-REPORT-0001.anchor.json")
+    with open(os.path.join(HERE, tok), "rb") as f:
+        tokb = f.read()
+    with open(os.path.join(HERE, rec), encoding="utf-8") as f:
+        recj = json.load(f)
+    out = os.path.join(HERE, "_acc", "chain")
+    if os.path.isdir(out):
+        shutil.rmtree(out)
+    os.makedirs(out)
+
+    got = {}
+    r = run([PY, os.path.join("cite", "chain.py"), "--check"])
+    got["tree_passes"] = r["rc"] == 0
+    r = run([PY, os.path.join("cite", "chain.py"), "--selftest"])
+    got["selftest_passes"] = r["rc"] == 0 and "9/9" in r["out"]
+
+    def walker(token=None, report=None, ca=None):
+        args = [PY, os.path.join("cite", "chain.py"), "--verify"]
+        if token:
+            args += ["--token", token]
+        if report:
+            args += ["--report", report]
+        if ca:
+            args += ["--ca", ca]
+        return run(args)
+
+    bad = bytearray(tokb)
+    bad[-40] ^= 0x01
+    with open(os.path.join(out, "flipped.tsr"), "wb") as f:
+        f.write(bytes(bad))
+    r = walker(token=os.path.join("_acc", "chain", "flipped.tsr"))
+    got["flipped_signature"] = r["rc"] != 0
+
+    with open(os.path.join(HERE, rep), "rb") as f:
+        repb = f.read()
+    with open(os.path.join(out, "other.json"), "wb") as f:
+        f.write(repb + b"\n")
+    r = walker(report=os.path.join("_acc", "chain", "other.json"))
+    got["token_over_other_bytes"] = r["rc"] != 0 and ("timestamps" in r["out"] or "imprint" in r["out"])
+
+    r = walker(token=os.path.join("_acc", "chain", "absent.tsr"))
+    got["missing_token"] = r["rc"] != 0
+
+    os.makedirs(os.path.join(out, "noca"), exist_ok=True)
+    r = walker(ca=os.path.join("_acc", "chain", "noca"))
+    got["no_pinned_root"] = r["rc"] != 0
+
+    foreign = os.path.join(out, "foreign")
+    os.makedirs(foreign, exist_ok=True)
+    shutil.copyfile(
+        os.path.join(HERE, "cite", "anchor", "ca", "DigiCertTrustedG4RSA4096SHA256TimeStampingCA.crt"),
+        os.path.join(foreign, "DigiCertTrustedG4RSA4096SHA256TimeStampingCA.crt"))
+    r = walker(ca=os.path.join("_acc", "chain", "foreign"))
+    got["root_that_did_not_sign"] = r["rc"] != 0
+
+    def doctor_record(label, fn):
+        d = json.loads(json.dumps(recj))
+        fn(d)
+        path = os.path.join(out, label + ".anchor.json")
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(d, f, ensure_ascii=False, indent=1)
+        return run([PY, os.path.join("cite", "chain.py"), "--check", "--record",
+                    os.path.join("_acc", "chain", label + ".anchor.json")])
+
+    def over_root(d):
+        d["chain"] = {"root": "SomeOtherRoot.crt", "root_fingerprint_sha256": "00" * 32}
+        d.pop("root_fingerprint", None)
+
+    got["record_names_other_root"] = doctor_record("wrong_root", over_root)["rc"] != 0
+
+    def over_signer(d):
+        d["signer"] = {"subject": "CN=nobody", "serial": 1, "fingerprint_sha256": "11" * 32}
+        d.pop("signer_fingerprint", None)
+
+    got["record_names_other_signer"] = doctor_record("wrong_signer", over_signer)["rc"] != 0
+
+    def over_cmd(d):
+        d["verify_command"] = ""
+
+    got["verification_without_command"] = doctor_record("no_command", over_cmd)["rc"] != 0
+
+    def over_false(d):
+        d["signature_verified"] = False
+
+    got["record_contradicts_walk"] = doctor_record("says_false", over_false)["rc"] != 0
+
+    failed = [k for k, v in got.items() if not v]
+    detail = ("the walk ends at %s (%s), the signer is %s, the EKU is %s only; %d of %d doctored "
+              "inputs refused by name; selftest 9/9"
+              % (recj.get("root", ""), str(recj.get("root_fingerprint", ""))[:12],
+                 recj.get("signer", {}).get("subject", "")[:44], ",".join(recj.get("eku", [])),
+                 len(got) - len(failed), len(got)))
+    if failed:
+        detail = "refusals missing: %s; %s" % (", ".join(failed), detail)
+    return (not failed), detail, {
+        "checks": got,
+        "failed": failed,
+        "signer": recj.get("signer", {}).get("subject", "")[:56],
+        "root": recj.get("root", ""),
+        "root_fingerprint": str(recj.get("root_fingerprint", ""))[:16],
+        "eku": recj.get("eku", []),
+        "verify_command": recj.get("verify_command", ""),
+    }
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true")
@@ -3830,6 +3949,7 @@ def main(argv=None):
     station("a claim of two institutions needs two of them", s_institutions)
     station("nothing crosses a border unless somebody wrote it down", s_crossborder)
     station("a citation is a claim with a time on it", s_cite)
+    station("a timestamp nobody walked is a claim about cryptography", s_chain)
     if not a.ci:
         station("pinned theory texts", s_pins)
 

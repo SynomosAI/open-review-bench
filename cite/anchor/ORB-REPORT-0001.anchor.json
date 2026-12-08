@@ -14,9 +14,47 @@
  "token_sha256": "0f0136ed3b9c33ad6ec8c52dd9c3f2d9e116639cdb253075be71833ef6ab194c",
  "token_bytes": 5995,
  "imprint_matches_report": true,
- "signature_verified": false,
- "verification_note": "the imprint was compared byte for byte against the report, and the timestamp the token carries was read out of it; the authority's own signature over the token was not walked, because this machine has no openssl and this round did not build chain validation. The token is kept as bytes so that somebody with openssl can run `openssl ts -verify` on it",
+ "signature_verified": true,
+ "verification_note": "walked by cite/chain.py: the TSTInfo's messageImprint equals the report's sha256, the signed attributes carry a messageDigest over the encapsulated TSTInfo, the signature over those attributes verifies under a certificate in the token, and that certificate chains through one intermediate to the root pinned in cite/anchor/ca/. The certificate's EKU is timestamping only. What is still not established: that the root is the one the world trusts (it is the one pinned here, and its fingerprint is recorded), and that the authority's clock is right.",
  "times_seen_in_token": [
   "20261208172941Z"
- ]
+ ],
+ "verifier": "cite/chain.py, run on this machine",
+ "verify_command": "python cite/chain.py --verify",
+ "verified_on": "2026-12-08",
+ "signer": {
+  "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1,O=DigiCert\\, Inc.,C=US",
+  "serial": "84fdc334f7e454edbc30f8ff9921835",
+  "fingerprint_sha256": "2da09da7f4131f9fe72db6c5e6e9c9656755af043f1ea742cc0d2120e141ebfc"
+ },
+ "eku": [
+  "1.3.6.1.5.5.7.3.8"
+ ],
+ "chain": {
+  "root": "DigiCertTrustedRootG4.crt",
+  "root_fingerprint_sha256": "552f7bdcf1a7af9e6ce672017f4f12abf77240c78e761ac203d1d9d20ac89988",
+  "links": [
+   {
+    "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1,O=DigiCert\\, Inc.,C=US",
+    "issuer": "(from the token)",
+    "pinned": false
+   },
+   {
+    "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1,O=DigiCert\\, Inc.,C=US",
+    "issuer": "DigiCertTrustedRootG4.crt",
+    "pinned": true
+   }
+  ]
+ },
+ "pinned_roots": [
+  "DigiCertTrustedG4RSA4096SHA256TimeStampingCA.crt",
+  "DigiCertTrustedRootG4.crt"
+ ],
+ "openssl_cross_check": {
+  "ran": false,
+  "why": "openssl is not on PATH here"
+ },
+ "root": "DigiCertTrustedRootG4.crt",
+ "root_fingerprint": "552f7bdcf1a7af9e6ce672017f4f12abf77240c78e761ac203d1d9d20ac89988",
+ "signer_fingerprint": "2da09da7f4131f9fe72db6c5e6e9c9656755af043f1ea742cc0d2120e141ebfc"
 }

@@ -18,9 +18,13 @@ An external anchor needs nothing but a third party willing to say *these bytes e
 What was checked, and what was not, is written in `cite/anchor/ORB-REPORT-0001.anchor.json` rather than implied:
 
 - **checked:** the digest appears inside the token, the stated timestamp appears inside the token, and the token on disk hashes to the digest the record claims. So the token is over *these* bytes and carries *that* time.
-- **not checked:** the authority's own signature over the token. Walking that chain needs `openssl ts -verify`, which the machine that took the timestamp does not have. The record says `signature_verified: false`, and the checker refuses a `true` there unless a verifier and a command are named.
+- **checked, and this is new in 0.20.0:** the authority's signature itself. `cite/chain.py` reads the token as a `TimeStampResp`, extracts the `TSTInfo`, checks the `messageImprint` against the report, checks that the signed attributes carry a `contentType` of `TSTInfo` and a `messageDigest` over the encapsulated `TSTInfo`, verifies the signature over those attributes re-tagged as a `SET` with their original length octets, and walks the certificate chain through the intermediate inside the token to a root pinned in `cite/anchor/ca/`, checking every link's signature and validity at the token's `genTime` and requiring the leaf's extended key usage to be `timeStamping` and nothing else. The record now says `signature_verified: true`, with the verifier, the command, the signer fingerprint, the EKU and the root fingerprint written beside it.
 
-That distinction is the whole point. A timestamp whose signature nobody walked is still a record that an outside party answered; it is not a proof, and the file does not call it one.
+The machine that took the timestamp has no `openssl`, so the walk is this tree's own DER and RSA work rather than a call to a library. `python cite/chain.py --verify` re-does it; `--write` refuses to record anything unless it passes; `--check` refuses a record that names a root the walk did not end at, a signer the token did not sign with, a verification with no command, or a contradiction with the walk it claims.
+
+What is still not established: that this root is the one the world trusts (it is the one pinned here, and its fingerprint is written down, so a reader can disagree with a full stop), and that the authority's clock is right.
+
+A timestamp whose signature nobody walked is a record that an outside party answered. One whose signature is walked, against a root you can see, is evidence — of a time, not of a truth.
 
 ## The citation
 

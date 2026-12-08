@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 237,
+  "count": 238,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -43,6 +43,7 @@
    "audit/security-findings.md",
    "audit/test-results.md",
    "autonomy/scenarios.md",
+   "cite/anchor/ca/README.md",
    "claims/CLAIMS.md",
    "complexity_review.md",
    "compliance/MAPPINGS.md",
@@ -243,7 +244,7 @@
   ]
  },
  "urls": {
-  "count": 95,
+  "count": 96,
   "by_domain": {
    "github.com": 36,
    "github-com.translate.goog": 13,
@@ -260,6 +261,7 @@
    "artificialintelligenceact.eu": 1,
    "blog.sigstore.dev": 1,
    "c2pa.org": 1,
+   "cacerts.digicert.com": 1,
    "codeload.github.com": 1,
    "microsoft.github.io": 1,
    "par.nsf.gov": 1,
@@ -291,6 +293,9 @@
    ],
    "https://c2pa.org/specifications/specifications/2.2/specs/C2PA_Specification.html": [
     "COMPETITORS.md"
+   ],
+   "https://cacerts.digicert.com/": [
+    "cite/anchor/ca/README.md"
    ],
    "https://codeload.github.com/SynomosAI/open-review-bench/zip/refs/heads/main": [
     "docs/pins.md",
