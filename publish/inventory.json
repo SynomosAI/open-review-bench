@@ -1,5 +1,5 @@
 {
- "commit": "b4ffb88ec1b80412d1e16163d24ff3bfb1e341d5",
+ "commit": "25684987d8f30c2505aa20bc519245723ec6b61a",
  "entries": {
   ".gitattributes": "dbd1727fb3aab475b859aa53339bc1eaa8dce0b4",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -8,7 +8,7 @@
   ".github/workflows/claim-check.yml": "82afd54825981907906778a142b8c442c7ce3017",
   ".github/workflows/integrated-run.yml": "bb4d8e3a8f4f7c56674b1818643f85ed2b95f75a",
   ".github/workflows/record-issue.yml": "b0dda5a9ce72a2f4f5727e99ef064d29d50c3378",
-  ".github/workflows/selftest.yml": "e63578ff6b1d5b11fa22c1ddc1002fe24cb11c7b",
+  ".github/workflows/selftest.yml": "843c895c09fdf97d0775668e779b2b69b9d253d5",
   ".github/workflows/triage.yml": "61bf23ab99782f6afa90c74fb26e71c70190e1c4",
   ".gitignore": "f01969e841dc0cfc25cbdd5d29053faa8450df3b",
   "AGENTS.md": "0c46dca4fd210ec135289f019d64908d030b0a90",
@@ -342,11 +342,11 @@
   "pins_fetch.py": "a8e8720d97622823d6eeb5f6d6cfd34f096d4571",
   "probe.py": "32734b42d8398817fc610a9e8a709452156c7342",
   "publish/evidence-manifest.json": "dcd11dffd6b52a2d94e75a9775c8b24dba4ac2b5",
-  "publish/inventory.json": "6edec54bb58e8a7c03859890d872e52581cf2643",
+  "publish/inventory.json": "dad3d8db67436b198422fdc66e208ddc68f91ebb",
   "publish/manifest.py": "8ce57850831eb156004f00263d031fa593545aee",
   "publish/stages.py": "badd41491d0deb35ff63fb5a94134a0089e9822f",
   "publish/tarball_check.py": "8c6c74c266bcb3c35eb61621648f64063c1cabbd",
-  "publish_parity.py": "c243c95b975de28202b5b422575bc633ec96bbe6",
+  "publish_parity.py": "91fe9b8b7076fa629ec5083f677b1db150173ffa",
   "receive/identity.py": "aed5fbdc4e7599e1cdcd236505ecaae599edc2de",
   "receive/ingest.py": "430711ee3da3429e1eff70ae9edf352c639c73d7",
   "receive/stranger_path.py": "7df261873c0823591ca6a5ca8785abb40e02049d",
@@ -575,10 +575,10 @@
  "files": 570,
  "note": "one fingerprint per published file: the git blob id in the tree of the commit below, which is what GitHub reports in its tree API. Read from the commit, not from a checkout, so a Windows working copy and a Linux one agree. A path that differs only by CRLF is counted and printed as a line-ending census, never as drift",
  "previous": {
-  "blob": "6edec54bb58e8a7c03859890d872e52581cf2643",
-  "commit": "0704af67f6977df69449bd1061c29dfa2cec59b8"
+  "blob": "dad3d8db67436b198422fdc66e208ddc68f91ebb",
+  "commit": "ec842f9cfb839bbc3d476249a35d00c8a6d8f43c"
  },
  "ref": "main",
  "repo": "SynomosAI/open-review-bench",
- "version": 60
+ "version": 61
 }
