@@ -1,5 +1,5 @@
 {
- "commit": "bc09f03a5917475dcf55c0a06e4d9e5e5e4ba8fc",
+ "commit": "9c926fa7f56f4e1f967578313a691865db00723d",
  "entries": {
   ".gitattributes": "62d74cb529f59049527238f3fc0ea69139a48a7e",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -40,7 +40,7 @@
   "TRIAL.md": "ef66a5da61e0904fc13a8fd940d078809922105c",
   "TRY.md": "c326da9004f0d0e58baa9b5058fd0aea9a8c30b9",
   "TRY.zh-CN.md": "3847c4ad6051164111eca0266e0614870a07fc6e",
-  "acceptance.py": "76a961f6283983f6826a49e3e2f55758dbe84ebe",
+  "acceptance.py": "868c31023b2481e7a260f9c95527223610de4d8b",
   "acceptance_report.json": "b1968d48580a7af9f5a9a559da4b59098beffe18",
   "acceptance_report.md": "30e3990214d79f6ad48fe95d84dc9f76698a6cd7",
   "action.yml": "728035f01074a0240c6821930fdb3b4c1eca7613",
@@ -65,11 +65,11 @@
   "ats/purposes.json": "aa495555f42325eeff2399c4473f38ddf9c53644",
   "audit.py": "169f62c4d4485607dd782de9e62de9ad6ac2f6a1",
   "audit/dependency-report.md": "c41931414763a2f183d9a3d7f1533f1f931e52cf",
-  "audit/environment.json": "7fc9e296e61c04aa50561cd9a830d7cc6304c7ff",
-  "audit/reproducibility-report.md": "757b629610986ab621577b8424e0f1afa87e69c7",
+  "audit/environment.json": "e3298f0d37556ba643e5ab41288e17eed8ac9775",
+  "audit/reproducibility-report.md": "c93eb38ff7f33b916b51e168edecaeb5814071e7",
   "audit/security-findings.md": "c95e2c77fe94a3fb745365f11489aaff4087e34e",
-  "audit/test-results.json": "1a4d397277da52dab60d59390145db5997a4526e",
-  "audit/test-results.md": "9482228e63931d4c4974261641722949c6cbf5c4",
+  "audit/test-results.json": "78397203f0ad9fa263ed7faa4e7b726f83aab0cf",
+  "audit/test-results.md": "4731cdb8851e90503404ff2655ee2e9deb9cf07e",
   "autonomy/machine.json": "47a45888c4ced6191eb712ef9474cd23554379ef",
   "autonomy/scenarios.json": "5de8e92fe2644ad6b9dc9b079e948c423b8d3796",
   "autonomy/scenarios.md": "61221282774bab204e3b70ff234adf397e2b6a65",
@@ -267,7 +267,7 @@
   "governance/rule_changes.py": "47817322e45b794343ce692fca8cd81932b2a7ec",
   "human_sign.py": "b850a254ebda2255a7504518fb9d71a2ca61cfc2",
   "import_plan.py": "926d52f903c3f32648f4652ed9e03319a56f763d",
-  "intellectual_property_register.md": "27307dee791ce999991ad1e982dfcb780ba9306d",
+  "intellectual_property_register.md": "57e9c710c4977121983600b5aad238548137c6ce",
   "interop-report.md": "6b7192e2d5372d631d0475cf0a3573b48b565b4c",
   "interop-report.zh-CN.md": "3b1219471079c95f3163b8fc4ee336e742f7039e",
   "interop/FILING.md": "c0563fc4eda4697ab00188fe70a419da27c83f04",
@@ -313,7 +313,7 @@
   "ip/asset_ownership_matrix.json": "7b731c233850ede2c3140fd44f491aaa111175b3",
   "ip/classify.json": "f0f1e27406763a4788399063d3dd2110458e0dd7",
   "ip/contributors.json": "c26adf2cbd367546fb57437ea2a91687a4e606b3",
-  "ip/core_assets.json": "d8d8783bef65425d1f4247a8a4cf2d36af4245e6",
+  "ip/core_assets.json": "32ce59d305096f337283b9b2236a3b0649b03673",
   "ip/dependencies.json": "fef735b1d116c7cc309eb03f172f368ee3ad83e8",
   "ip/ip.py": "fb93cf7dfc7d88dc541c6744762380673b87571b",
   "known_limitations.md": "2d5bff6276ef0289fd031fd640cbede3c65ec2d3",
@@ -350,7 +350,7 @@
   "panorama/ignored.json": "6989b59e6b7fdab36e8e61b3ae0ebe228c89ad96",
   "pins_fetch.py": "a8e8720d97622823d6eeb5f6d6cfd34f096d4571",
   "probe.py": "32734b42d8398817fc610a9e8a709452156c7342",
-  "publish/evidence-manifest.json": "adafd82a3c9a8249b98a67c0b2279494a2f65a65",
+  "publish/evidence-manifest.json": "0b37e7460752fb644ff7bfab6ffb89f4d44aa759",
   "publish/manifest.py": "8ce57850831eb156004f00263d031fa593545aee",
   "publish/stages.py": "badd41491d0deb35ff63fb5a94134a0089e9822f",
   "publish/tarball_check.py": "7a1b9dab6c0ff802c6fbdfc51b06155ff0b3cee2",
@@ -383,7 +383,7 @@
   "reports/stage_steps.jsonl": "3ea05f40f24cb020987229974eb88f7faca58ee5",
   "requirements.txt": "0e6218d20f01400b9b18fc3524d4dc1b6adef35d",
   "requirements/coverage.json": "f2e199bb0ebddbde68f8c30ce9aeed746e4d2af9",
-  "requirements/requirements.json": "329da26cd399e9e0eca124fa59983b64439e3ee7",
+  "requirements/requirements.json": "f60bc8d5e1347f26e27d0470154c38d72098128c",
   "requirements/requirements.py": "5aa6f1d0efaf3413a93f17082380389e552bb957",
   "retention/RETENTION.md": "b07e451a0a4fc3c28d1f5f98dd84f43d36f2c00e",
   "retention/policy.json": "5d1dc9a75e12d37030ed9316b7ae5907811452bb",
@@ -590,9 +590,9 @@
  "note": "one fingerprint per published file: the git blob id, taken from the tree at the commit below and computed over the exact bytes, because that is what the tree API reports. A path that differs only by CRLF is counted and printed as a line-ending census, never as drift. The inventory and the ledger are not in their own list: neither can describe bytes the other depends on",
  "previous": {
   "blob": "637ea02fd206b1fbc58880cf0e113d5bcfc1c3cd",
-  "commit": "83ac8ccb48037a7a0a2d23e34d27e7fcf8fb8af2"
+  "commit": "bc09f03a5917475dcf55c0a06e4d9e5e5e4ba8fc"
  },
  "ref": "main",
  "repo": "SynomosAI/open-review-bench",
- "version": 82
+ "version": 83
 }
