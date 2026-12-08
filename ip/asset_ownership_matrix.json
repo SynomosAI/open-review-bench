@@ -1,11 +1,11 @@
 {
  "note": "One row per tracked file: what class it is in, what licence it carries, who first committed it, and for generated files the command that wrote it. Rendered by `python ip/ip.py --render`; --check refuses a stale copy.",
- "files": 669,
+ "files": 672,
  "by_kind": {
   "generated": 42,
   "licence": 1,
   "manifest": 1,
-  "original": 625
+  "original": 628
  },
  "rows": [
   {
@@ -744,6 +744,13 @@
    "kind": "original",
    "licence": "MIT",
    "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "converge.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven Zhao",
    "author_email": "zhaoxinghua09@gmail.com"
   },
   {
@@ -1639,6 +1646,20 @@
    "licence": "MIT",
    "author": "stevenzhao",
    "author_email": "stevenzhao07@users.noreply.github.com"
+  },
+  {
+   "path": "docs/render-order.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "docs/render-order.zh-CN.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
   },
   {
    "path": "docs/reply-playbook.md",
