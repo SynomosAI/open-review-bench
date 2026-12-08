@@ -1,5 +1,5 @@
 {
- "commit": "e400190b7fa152b7df37794660fc7c56cbcf3f68",
+ "commit": "901d27f7f2cd724c35301e689f701b3e4e58473d",
  "entries": {
   ".gitattributes": "62d74cb529f59049527238f3fc0ea69139a48a7e",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -412,11 +412,12 @@
   "panorama/ignored.json": "6989b59e6b7fdab36e8e61b3ae0ebe228c89ad96",
   "pins_fetch.py": "a8e8720d97622823d6eeb5f6d6cfd34f096d4571",
   "probe.py": "32734b42d8398817fc610a9e8a709452156c7342",
+  "project-a/CASES.md": "f18576202b101ef416cbe8d6640fbd7dec6a9a0c",
   "project-a/MAPPING.md": "853a261be3d824c87beec4dfa0cfee71dda3c5c5",
   "project-a/README.md": "236963f50dbd54d61e4deabdb7f8f16d099a295c",
   "publish/evidence-manifest.json": "3c2723eef1dd80ac05400b46eaa5605b95c9ffaf",
-  "publish/inventory.json": "75ec63a9374ea1b26df590b36528becd1980ae76",
-  "publish/ledger.jsonl": "98d9d56a7d7f20cebab18f42a2de21360f3a39df",
+  "publish/inventory.json": "56797e91144447998732a23fdfc21ac6ceab634d",
+  "publish/ledger.jsonl": "25395b0d34947c4b7cd9f5567e27b8a3c6750218",
   "publish/manifest.py": "12114a8fe52d36451dd6e730ea85e01b28201b3e",
   "publish/ownership.json": "192d38936bd61356f6385ef8975dbe9f4c2b8a51",
   "publish/stages.py": "badd41491d0deb35ff63fb5a94134a0089e9822f",
@@ -663,14 +664,14 @@
   "zh_cover.py": "145fe9bda1af9ba33e8d1531a4565589fc660cc7",
   "zh_drift.py": "d9c0931c3ffcb5042de4c4ef5ec5cb8b6242ba56"
  },
- "files": 661,
+ "files": 662,
  "note": "one fingerprint per published file: the git blob id in the tree of the commit below, which is what GitHub reports in its tree API. Read from the commit, not from a checkout, so a Windows working copy and a Linux one agree. A path that differs only by CRLF is counted and printed as a line-ending census, never as drift",
  "previous": {
-  "blob": "75ec63a9374ea1b26df590b36528becd1980ae76",
-  "commit": "e400190b7fa152b7df37794660fc7c56cbcf3f68"
+  "blob": "56797e91144447998732a23fdfc21ac6ceab634d",
+  "commit": "901d27f7f2cd724c35301e689f701b3e4e58473d"
  },
  "ref": "main",
  "repo": "SynomosAI/open-review-bench",
- "tree": "eb236262ac50a1caebe588602c59efbeb882b6d8",
- "version": 145
+ "tree": "3c7e04aec0731ed7a5d08875f8e01b916f69f5a8",
+ "version": 146
 }
