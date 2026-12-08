@@ -1,8 +1,8 @@
 {
  "schema": "orb.acceptance/2",
- "at": "2026-12-08T10:47:05+0800",
+ "at": "2026-12-08T10:57:13+0800",
  "binding": {
-  "rule_version": "rules-b3a1f8d7",
+  "rule_version": "rules-a52854cd",
   "rules": [
    {
     "path": "acceptance.py",
@@ -10,7 +10,7 @@
    },
    {
     "path": "requirements/requirements.json",
-    "sha256": "6777996593f2c571fbdb2b7839b10674b72eded4512ce378637ee88f0b93d0c2"
+    "sha256": "1c18568139716701a73c2ef10d4ff224676d76fcb1ad275dc0348473ac5985d6"
    },
    {
     "path": "governance/rule_changes.json",
@@ -26,19 +26,19 @@
   },
   "environment_fingerprint": "env-2f033377",
   "plan_hash": "sha256:46f2b6b46820f7b3",
-  "tested_commit_sha": "7df0e6fa2d2725deb025001c96fd34780c6d258e",
+  "tested_commit_sha": "b7e511ff242c3c8ed5a90c455882883e99fea57f",
   "tree_dirty": true,
-  "run_id": "local-2026-12-08T10:45:25+0800",
+  "run_id": "local-2026-12-08T10:55:34+0800",
   "workflow": null,
   "ref": null,
   "python": "3.12.10",
   "platform": "win32",
-  "started_at": "2026-12-08T10:45:25+0800",
-  "finished_at": "2026-12-08T10:47:05+0800"
+  "started_at": "2026-12-08T10:55:34+0800",
+  "finished_at": "2026-12-08T10:57:13+0800"
  },
  "status_counts": {
-  "PASS": 56,
-  "FAIL": 0,
+  "PASS": 52,
+  "FAIL": 4,
   "NOT_APPLICABLE": 0,
   "UNKNOWN": 0,
   "BLOCKED": 0
@@ -275,9 +275,9 @@
    "station": "lifecycle increment",
    "status": "PASS",
    "ok": true,
-   "detail": "268 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "269 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 268,
+    "events": 269,
     "problems": 0
    }
   },
@@ -398,13 +398,13 @@
   {
    "id": "st-935533",
    "station": "the bench finds its own contradictions",
-   "status": "PASS",
-   "ok": true,
-   "detail": "10 checks, 1 gaps; 10 check(s), 1 gap(s); 0 problem; self-test 7/7",
+   "status": "FAIL",
+   "ok": false,
+   "detail": "10 checks, 1 gaps; 10 check(s), 1 gap(s); 1 problem; self-test 7/7 -- BROKEN self_diagnosis_report.md is stale",
    "extra": {
     "checks": 10,
     "gaps": 1,
-    "problems": 0
+    "problems": 1
    }
   },
   {
@@ -434,9 +434,9 @@
    "station": "a report can be corrected without erasing it",
    "status": "PASS",
    "ok": true,
-   "detail": "268 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "269 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 268,
+    "events": 269,
     "problems": 0
    }
   },
@@ -454,9 +454,9 @@
   {
    "id": "st-75ec34",
    "station": "two machines agree, or someone says why",
-   "status": "PASS",
-   "ok": true,
-   "detail": "2 run(s), 0 problem(s); self-test 8/8, 2 runs, 36 stations, 36 agree, 0 differ",
+   "status": "FAIL",
+   "ok": false,
+   "detail": "2 run(s), 0 problem(s); self-test 8/8; independent runner rc=1  ] | }, 2 runs, 36 stations, 36 agree, 0 differ",
    "extra": {}
   },
   {
@@ -480,15 +480,15 @@
    "station": "a part may not grow without saying what it costs",
    "status": "PASS",
    "ok": true,
-   "detail": "74 modules, 3 core, 36 uncovered, 42 debt; 0 problem; self-test 9/9",
+   "detail": "75 modules, 3 core, 36 uncovered, 43 debt; 0 problem; self-test 9/9",
    "extra": {}
   },
   {
    "id": "st-f38411",
    "station": "an asset may not move without a signature",
-   "status": "PASS",
-   "ok": true,
-   "detail": "577 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11",
+   "status": "FAIL",
+   "ok": false,
+   "detail": "579 files, 4 class(es), 8 core asset(s); 4 problem; self-test 10/11; BROKEN the matrix on disk is stale: 6 file(s) new (docs/retention.md, docs/retention.zh-CN.md, retention/RETENTION.md), 0 gone (-); run --render | BROKEN core asset acceptance.py changed since it was frozen; re-sign or r",
    "extra": {}
   },
   {
@@ -613,11 +613,11 @@
   {
    "id": "st-b8b786",
    "station": "a claim of being better must run",
-   "status": "PASS",
-   "ok": true,
-   "detail": "every one of the 11 peer rows names a check this bench runs, and three broken tables were refused on disk; 29 rows, 11 peer, 0 rows claiming to lack nothing",
+   "status": "FAIL",
+   "ok": false,
+   "detail": "on 'two machines agree, or someone says why', which is not passing in the last run (False); sing_its_verdict_row_is_caught\": true,\n    \"findings_are_read_from_the_module\": true\n  }\n}; dropped=True; invented=True; notpassing=True",
    "extra": {
-    "check": 0,
+    "check": 2,
     "selftest": 0,
     "claims": 11,
     "refused_drop": true,
@@ -630,7 +630,7 @@
    "station": "a module is where its record says",
    "status": "PASS",
    "ok": true,
-   "detail": "74 entries, 35 STABLE and 39 EXPERIMENTAL, and three broken records were refused on disk; 6 of 6 fixtures refused",
+   "detail": "75 entries, 35 STABLE and 40 EXPERIMENTAL, and three broken records were refused on disk; 6 of 6 fixtures refused",
    "extra": {
     "check": 0,
     "selftest": 0,
@@ -644,7 +644,7 @@
    "station": "a report must name the commit it ran on",
    "status": "PASS",
    "ok": true,
-   "detail": "the report names 7df0e6fa2d27, tree dirty, run local-2026-12-08T10:42:01+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
+   "detail": "the report names 7df0e6fa2d27, tree dirty, run local-2026-12-08T10:45:25+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
    "extra": {
     "selftest": 0,
     "structure": 0,
@@ -666,7 +666,7 @@
     "files": 29,
     "refused_drop": true,
     "refused_run": true,
-    "tree_problems_at_this_moment": "int, so the manifest belongs to another run\n29 files (8 input, 19 output, 2 log), subject on 873f36c3d669; 23 problem(s)"
+    "tree_problems_at_this_moment": "t: it changed since the manifest was written\n29 files (8 input, 19 output, 2 log), subject on 7df0e6fa2d27; 6 problem(s)"
    }
   },
   {
@@ -674,11 +674,11 @@
    "station": "a report does not become reviewed by being written",
    "status": "PASS",
    "ok": true,
-   "detail": "10 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 11 cases in the selftest",
+   "detail": "11 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 11 cases in the selftest",
    "extra": {
     "selftest": 0,
     "check": 0,
-    "steps": 10,
+    "steps": 11,
     "refused_jump": true,
     "refused_evidence": true,
     "refused_agent": true
@@ -734,9 +734,9 @@
    }
   }
  ],
- "passed": 56,
+ "passed": 52,
  "skipped": 0,
- "failed": 0,
+ "failed": 4,
  "not_applicable": 0,
  "answered_not_a_boolean": [],
  "total": 56

@@ -24,7 +24,7 @@ Nothing else is needed to start. The other sixty-odd scripts exist for the day s
 <!-- counts:start -->
 | thing | count |
 | --- | --- |
-| python scripts in the repository | 93 |
+| python scripts in the repository | 94 |
 | markdown pages | 207 |
 | gap cards, each with a lookalike pair | 23 / 23 pairs |
 | sealed records | 6 |

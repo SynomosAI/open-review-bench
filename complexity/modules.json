@@ -955,6 +955,23 @@
    "covered": true
   },
   {
+   "id": "stations",
+   "path": "stations",
+   "kind": "package",
+   "requirements": [
+    "R58"
+   ],
+   "outcomes": [
+    "O3"
+   ],
+   "purpose": "stations/ledger.py holds the report kept in the tree, which is what the last workflow run answered, beside the report the current run wrote. A station id present in the first and absent from the second is refused unless stations/retired.json records, for that id, when it was retired and why; renaming a station is not retiring it, because the id is what is counted and the prose may change freely. A report whose stated total disagrees with its rows is refused, a sixth status word is refused, and an empty report is refused. It lives outside acceptance.py for the same reason publish_parity.py does: a station inside the battery cannot report that the battery lost a station, since the loss is the thing that would stop it from running",
+   "why_here": "A station that disappears takes its question with it, and nothing in the battery says so. The bench answers its own questions one station at a time and the only list of stations lives in the report a run writes, so between two seats this repository went from 54 stations to 55 and back with no check noticing: the count moved and so did the sentence beside it, because both were written by whoever added the station. A removed station is the dangerous shape, and it looks exactly like a station that was never there",
+   "contracts": [
+    "python stations/ledger.py --check"
+   ],
+   "covered": true
+  },
+  {
    "id": "supply",
    "path": "supply",
    "kind": "package",

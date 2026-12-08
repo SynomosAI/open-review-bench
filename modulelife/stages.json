@@ -1110,6 +1110,21 @@
           "why": "the policy and its checker were written this round; nothing has come due yet, so the clock has not been tested by anything but a fixture"
         }
       ]
+    },
+    {
+      "id": "stations",
+      "stage": "EXPERIMENTAL",
+      "since": "2026-12-08",
+      "owner": "the seat that wrote it",
+      "exit_criteria": "a station is actually retired under stations/retired.json, and a second reader confirms that the ledger refuses the same removal without it",
+      "history": [
+        {
+          "on": "2026-12-08",
+          "from": null,
+          "to": "EXPERIMENTAL",
+          "why": "the checker landed with the other seat's commit; it has refused a removal in its own fixtures and never against a real one"
+        }
+      ]
     }
   ]
 }
