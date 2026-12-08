@@ -591,10 +591,10 @@
  "files": 586,
  "note": "one fingerprint per published file: the git blob id in the tree of the commit below, which is what GitHub reports in its tree API. Read from the commit, not from a checkout, so a Windows working copy and a Linux one agree. A path that differs only by CRLF is counted and printed as a line-ending census, never as drift",
  "previous": {
-  "blob": "bf167d5fcf1900a23f0c2b2d4c20a6b2794e7cec",
-  "commit": "9a666ac29521d3ff6f16fe48de6ece1a7af271c4"
+  "blob": "5e65d33899ac159d52d61d00b8ccdbde3b6f6e2d",
+  "commit": "b9d8e96bcd59f867a02b6f19e10b441c37d207c8"
  },
  "ref": "main",
  "repo": "SynomosAI/open-review-bench",
- "version": 74
+ "version": 77
 }
