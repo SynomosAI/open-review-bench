@@ -77,23 +77,21 @@ def main(argv):
         "the inventory names version %s at commit %s, %s files"
         % (inv.get("version"), named[:10], inv.get("files")))
 
+    # A clone a stranger makes is usually one commit deep, and the inventory names the commit the
+    # version sits on top of, so asking whether that commit is here has to come after a chance to
+    # fetch it. One `fetch --deepen` is tried, and what it did is printed: a check that silently
+    # changes the thing it is checking is not a check.
     rc, out = run(["git", "-C", repo, "cat-file", "-t", named], repo)
-    say(rc == 0 and out.strip() == "commit",
-        "that commit is in this clone" if rc == 0 else "this clone cannot see %s: %s"
-        % (named[:10], out.strip().splitlines()[:1]))
-
-    # The clone a stranger makes is usually one commit deep, and the inventory names the commit the
-    # version sits on top of, so the two checks below would fail for a reason that is about the
-    # clone and not about the repository. Two more commits are asked for, and what that did is
-    # printed: a check that silently changes the thing it is checking is not a check.
-    prior, _ = run(["git", "-C", repo, "rev-parse", named + "^{commit}"], repo)
-    if prior == 0:
-        pass
-    else:
+    deepened = ""
+    if rc != 0:
         rc2, out2 = run(["git", "-C", repo, "fetch", "-q", "--deepen=2", "origin"], repo)
-        say(rc2 == 0,
-            "the commit the inventory names is not in this clone; asked origin for two more "
-            "commits, exit %d%s" % (rc2, "" if rc2 == 0 else ": " + (out2 or "").strip()[:120]))
+        deepened = ("; the clone was shallow, asked origin for two more commits, exit %d%s"
+                    % (rc2, "" if rc2 == 0 else ": " + (out2 or "").strip()[:120]))
+        rc, out = run(["git", "-C", repo, "cat-file", "-t", named], repo)
+    say(rc == 0 and out.strip() == "commit",
+        ("that commit is in this clone" if rc == 0 else "this clone cannot see %s: %s"
+         % (named[:10], out.strip().splitlines()[:1])) + deepened)
+
     # The inventory names a tree as well as a commit, and a commit id is a hash over its tree:
     # two numbers that must agree, so an inventory with a typo or a spliced commit is caught even
     # by a reader who trusts neither.
