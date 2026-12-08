@@ -99,6 +99,8 @@ A citation there is a reference, not an endorsement — none of those bodies has
 
 `docs/redaction.md` answers the other half of the row that said there is no redaction tooling: a redaction is a *pair* — the redacted file and a record that names it — and the record has to survive being wrong in seven ways. A marker still present in the file, a hash that matches nothing, a signature still over the old bytes, an empty removed list, a `kept` list that drops the verdict, counts, commit or reason, a basis that resolves to nothing, and a record that redacts the report itself are each refused by name. `redaction/REDACTION.md` is the register as it stands — no record, which is the honest state: nothing in this tree has been redacted. The Chinese page is [docs/redaction.zh-CN.md](docs/redaction.zh-CN.md).
 
+`docs/compliance.md` writes the mapping the roadmap had no file for: a row says which clause of an outside instrument one of our rules answers, quotes the clause verbatim, pins the sha256 of that quote, and answers `answers`, `partly answers` or `does not answer`. The words comply, conform, certify, satisfy and meet are refused by the checker rather than printed, because this bench is not a lawyer. `compliance/MAPPINGS.md` is the table as it stands — one row, Article 12(1) of Regulation (EU) 2024/1689, answered partly. The Chinese page is [docs/compliance.zh-CN.md](docs/compliance.zh-CN.md).
+
 If you disagree with a row, interop/worksheet.json has a box for your verdict: fill it and file it with python interop/file_worksheet.py. See [docs/filing-a-worksheet.md](docs/filing-a-worksheet.md). Filing records that you said it; it does not record that we checked it. interop/filed.jsonl is currently empty.
 
 ### Prerequisites

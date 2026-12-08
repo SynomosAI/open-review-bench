@@ -221,6 +221,23 @@
    }
   },
   {
+   "id": "compliance",
+   "path": "compliance",
+   "kind": "package",
+   "requirements": [
+    "R61"
+   ],
+   "outcomes": [
+    "O3"
+   ],
+   "purpose": "compliance/mappings.jsonl carries one line per mapping: the instrument, its version, the clause, the clause quoted verbatim, the sha256 of exactly those quoted bytes, the core rule it maps to, one of three answers (answers, partly answers, does not answer), a basis line saying how the clause was read, a note, and the day somebody read it. The checker refuses a mapping with no version, no pin, a pin that is not the digest of the quote, an empty quote, a control that is not an id in local/core.json, an answer outside the three, any of the words comply / conform / certify / satisfy / meet in the answer, basis, clause or note, no basis, no clause, no day, and the same clause mapped to the same control twice. --render writes compliance/MAPPINGS.md",
+   "why_here": "The roadmap carried 'local compliance mappings citing basis and version' as not yet since the first round, with the reason beside it: no mapping exists to cite; local/ carries a citation field, not a mapping. The distinction matters because a citation says where a rule came from, while a mapping says which clause of somebody else's instrument a rule answers -- and the space between those sentences is where compliance claims get made that nobody can check",
+   "contracts": [
+    "python compliance/compliance.py --check"
+   ],
+   "covered": true
+  },
+  {
    "id": "contributions",
    "path": "contributions",
    "kind": "package",

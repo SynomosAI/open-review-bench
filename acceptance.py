@@ -2852,6 +2852,98 @@ def s_redaction():
                       "control_accepted": ok_control}
 
 
+def s_compliance():
+    """A mapping says which clause we answer with which rule. It never says we comply.
+
+    The roadmap row said there is no mapping to cite, and that `local/` carries a citation field
+    rather than a mapping. This station is the mapping, held to three conditions that can be checked
+    without a lawyer: the clause is quoted and the pin is the sha256 of that quote, the control it
+    names is a rule this repository can answer about itself, and the words "comply", "conform",
+    "certify", "satisfy" and "meet" are refused rather than printed.
+
+    Nine bad mappings go to disk, and two correct ones -- an `answers` row and a `does not answer`
+    row -- because a checker that refuses everything would pass the nine and be useless.
+    """
+    a = run([PY, os.path.join("compliance", "compliance.py"), "--selftest"])
+    b = run([PY, os.path.join("compliance", "compliance.py"), "--check"])
+    tmp = os.path.join(HERE, "_acc", "compliance")
+    if os.path.isdir(tmp):
+        shutil.rmtree(tmp)
+    os.makedirs(tmp)
+    quote = "the system shall keep a record of its own operation"
+    pin = hashlib.sha256(quote.encode("utf-8")).hexdigest()
+
+    def mapping(**over):
+        base = {"id": "map.t", "instrument": "an instrument", "version": "v1",
+                "pin_sha256": pin, "clause": "Article 1(1)", "quote": quote,
+                "control": "core.report.signed", "answers": "answers",
+                "basis": "the clause asks for a record; a signed report is one",
+                "checked_on": "2026-12-08"}
+        base.update(over)
+        return base
+
+    def write(name, rows):
+        p = os.path.join(tmp, name + ".jsonl")
+        with open(p, "w", encoding="utf-8", newline="\n") as f:
+            for r in rows:
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+        return run([PY, os.path.join("compliance", "compliance.py"), "--check", "--mappings", p])
+
+    r_version = write("no_version", [mapping(version="")])
+    r_pin = write("wrong_pin", [dict(mapping(), pin_sha256="0" * 64)])
+    r_control = write("unknown_control", [mapping(control="core.nothing")])
+    r_comply = write("complies", [mapping(answers="complies")])
+    r_satisfies = write("satisfies", [mapping(basis="this satisfies the article")])
+    r_basis = write("no_basis", [mapping(basis="")])
+    r_clause = write("no_clause", [mapping(clause="")])
+    r_day = write("no_day", [mapping(checked_on="")])
+    r_twice = write("twice", [mapping(), dict(mapping(), id="map.t2")])
+    r_ok = write("fine", [mapping(), dict(mapping(), id="map.t3", clause="Article 2(1)",
+                                         answers="does not answer",
+                                         basis="nothing here answers a clause about training data")])
+
+    def refused(r, word):
+        return r["rc"] != 0 and word in (r["out"] + r["err"])
+
+    ok_version = refused(r_version, "no version")
+    ok_pin = refused(r_pin, "the arithmetic is checkable")
+    ok_control = refused(r_control, "not a rule")
+    ok_comply = refused(r_comply, "complies")
+    ok_satisfies = refused(r_satisfies, "satisfies")
+    ok_basis = refused(r_basis, "no basis")
+    ok_clause = refused(r_clause, "no clause")
+    ok_day = refused(r_day, "where the day")
+    ok_twice = refused(r_twice, "repeats line")
+    ok_control_row = r_ok["rc"] == 0
+    cases = 0
+    try:
+        m = re.search(r"(\d+)/(\d+) checks", a["out"])
+        cases = int(m.group(2)) if m else 0
+    except Exception:
+        cases = 0
+    ok = (a["rc"] == 0 and b["rc"] == 0 and ok_version and ok_pin and ok_control and ok_comply
+          and ok_satisfies and ok_basis and ok_clause and ok_day and ok_twice and ok_control_row)
+    note = ("%s; no version, a pin that is not the quote's digest, a rule we do not have, 'complies', "
+            "'satisfies', no basis, no clause, no day and the same clause twice all refused on disk, "
+            "and both controls accepted; %d cases in the selftest"
+            % ((b["out"] + b["err"]).strip().splitlines()[0] if (b["out"] + b["err"]).strip()
+               else "no output", cases)
+            if ok else "; ".join(x for x in [(a["out"] + a["err"]).strip()[-100:],
+                                             (b["out"] + b["err"]).strip()[-160:],
+                                             "version=%s" % ok_version, "pin=%s" % ok_pin,
+                                             "control=%s" % ok_control, "comply=%s" % ok_comply,
+                                             "satisfies=%s" % ok_satisfies, "basis=%s" % ok_basis,
+                                             "clause=%s" % ok_clause, "day=%s" % ok_day,
+                                             "twice=%s" % ok_twice, "accepted=%s" % ok_control_row]
+                                            if x))
+    return ok, note, {"selftest": a["rc"], "check": b["rc"], "cases": cases,
+                      "refused_no_version": ok_version, "refused_pin_arithmetic": ok_pin,
+                      "refused_unknown_control": ok_control, "refused_comply": ok_comply,
+                      "refused_satisfies": ok_satisfies, "refused_no_basis": ok_basis,
+                      "refused_no_clause": ok_clause, "refused_no_day": ok_day,
+                      "refused_duplicate": ok_twice, "controls_accepted": ok_control_row}
+
+
 def summary_of(out):
     s = "%d of %d stations passed" % (out["passed"], len(out["stations"]))
     if out.get("skipped"):
@@ -2982,6 +3074,7 @@ def main(argv=None):
     station("a period nobody checks is a sentence", s_retention)
     station("a local rule may tighten the core, never loosen it", s_local)
     station("a redaction is a record, not an absence", s_redaction)
+    station("a mapping says which clause, never that we comply", s_compliance)
     if not a.ci:
         station("pinned theory texts", s_pins)
 

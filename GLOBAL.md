@@ -66,7 +66,7 @@ today, and `known_limitations.md` is where the ones that matter are argued at le
 | 3 | no automatic claim of meeting a country's law | have | nothing in this tree maps a station to a statute |
 | 4 | a test result is not a regulatory approval | have | stated in `REPORTS.md` and enforced by the ceiling |
 | 5 | rules managed per jurisdiction | part | one file per jurisdiction, resolved with `local.py --resolve <name>`; nothing in the tree imports a country's law |
-| 6 | local compliance mappings citing basis and version | not yet | no mapping exists to cite; `local/` carries a citation field, not a mapping |
+| 6 | local compliance mappings citing basis and version | part | `compliance/` maps a clause to one of our rules, quoting it and pinning the digest of the quote; the words comply, conform, certify, satisfy and meet are refused. One row so far, answered partly, and no second reader has checked the quote against the consolidated text |
 | 7 | rule changes leave a history | part | every rule version is signed and old digests stay in `requirements/`; earlier than 1.1.0 was not kept (`LIM-11`) |
 | 8 | an institution may add local controls | part | the `add` effect is the extension point; two worked files exercise it, and neither has been adopted by anyone |
 | 9 | one region's rules are not imposed on all | have | this tree asserts no jurisdiction's requirement |

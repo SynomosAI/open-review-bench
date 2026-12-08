@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 210,
+  "count": 213,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -44,6 +44,7 @@
    "autonomy/scenarios.md",
    "claims/CLAIMS.md",
    "complexity_review.md",
+   "compliance/MAPPINGS.md",
    "contributor_rights_policy.md",
    "deletion/DELETION.md",
    "diagnose/improvement_backlog.md",
@@ -64,6 +65,8 @@
    "docs/clean-run.zh-CN.md",
    "docs/complexity.md",
    "docs/complexity.zh-CN.md",
+   "docs/compliance.md",
+   "docs/compliance.zh-CN.md",
    "docs/coverage.md",
    "docs/cross-environment.md",
    "docs/cross-environment.zh-CN.md",
@@ -591,8 +594,20 @@
   }
  },
  "commands": {
-  "count": 75,
+  "count": 78,
   "items": {
+   "compliance/compliance.py --check": [
+    "docs/compliance.md",
+    "docs/compliance.zh-CN.md"
+   ],
+   "compliance/compliance.py --render": [
+    "docs/compliance.md",
+    "docs/compliance.zh-CN.md"
+   ],
+   "compliance/compliance.py --selftest": [
+    "docs/compliance.md",
+    "docs/compliance.zh-CN.md"
+   ],
    "delegation/chain_check.py --aip": [
     "docs/delegation.md",
     "docs/delegation.zh-CN.md"

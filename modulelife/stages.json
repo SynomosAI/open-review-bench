@@ -182,6 +182,21 @@
    ]
   },
   {
+   "id": "compliance",
+   "stage": "EXPERIMENTAL",
+   "since": "2026-12-08",
+   "owner": "the maintainer",
+   "exit_criteria": "somebody who reads the instrument for a living checks one row's quote against the consolidated text and says whether the clause means what the basis line says it means, and the table covers at least one instrument this repository is not the author of",
+   "history": [
+    {
+     "on": "2026-12-08",
+     "from": null,
+     "to": "EXPERIMENTAL",
+     "why": "the mapping format and its checker were written this round with one row in the table; that row's quote is the maintainer's own transcription and no second reader has compared it to the consolidated text, so the reading half of every mapping is still one person's"
+    }
+   ]
+  },
+  {
    "id": "contributions",
    "stage": "STABLE",
    "since": "2026-12-07",

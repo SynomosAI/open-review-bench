@@ -7,7 +7,7 @@
 可以改；没有对照的页面，中文读者点进去看到的还是英文。这不是缺陷，只是事实，所以要写明。
 
 <!-- zh:start -->
-**69 pages carry a Chinese counterpart; 76 do not** (of 214 English pages).
+**70 pages carry a Chinese counterpart; 77 do not** (of 217 English pages).
 
 | Chinese page | mirrors | counterpart exists |
 |---|---|---|
@@ -30,6 +30,7 @@
 | `docs/claim-ledger.zh-CN.md` | `docs/claim-ledger.md` | yes |
 | `docs/clean-run.zh-CN.md` | `docs/clean-run.md` | yes |
 | `docs/complexity.zh-CN.md` | `docs/complexity.md` | yes |
+| `docs/compliance.zh-CN.md` | `docs/compliance.md` | yes |
 | `docs/cross-environment.zh-CN.md` | `docs/cross-environment.md` | yes |
 | `docs/delegation.zh-CN.md` | `docs/delegation.md` | yes |
 | `docs/deletion.zh-CN.md` | `docs/deletion.md` | yes |
@@ -81,7 +82,7 @@
 | `outreach/FG-TIDA-input-draft.zh-CN.md` | `outreach/FG-TIDA-input-draft.md` | yes |
 | `outreach/review-request.zh-CN.md` | `outreach/review-request.md` | yes |
 
-Pages with no Chinese counterpart: **76 of 214 English pages**. They are listed in full below, so a Chinese reader is not left guessing.
+Pages with no Chinese counterpart: **77 of 217 English pages**. They are listed in full below, so a Chinese reader is not left guessing.
 
 | page |
 |---|
@@ -107,6 +108,7 @@ Pages with no Chinese counterpart: **76 of 214 English pages**. They are listed 
 | `autonomy/scenarios.md` |
 | `claims/CLAIMS.md` |
 | `complexity_review.md` |
+| `compliance/MAPPINGS.md` |
 | `contributor_rights_policy.md` |
 | `deletion/DELETION.md` |
 | `diagnose/improvement_backlog.md` |
