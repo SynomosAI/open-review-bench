@@ -37,6 +37,7 @@ import json
 import os
 import re
 import sys
+from datetime import date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -72,6 +73,11 @@ def read_rows(path):
             except ValueError:
                 out.append((i, None))
     return out
+
+
+def _day(value):
+    """A day is parsed before it is compared. L1 in lessons/ exists because one did not, once."""
+    return date.fromisoformat(str(value))
 
 
 def sha256_of(path):
@@ -158,7 +164,7 @@ def problems(floor=None, tombstones=None, retractions=None, exists=None, hashes=
         if not ISO_DAY.match(str(t.get("deleted_on"))):
             out.append("tombstone for %r is dated %r, which is not a day"
                        % (path, t.get("deleted_on")))
-        elif str(t["deleted_on"]) > today:
+        elif _day(t["deleted_on"]) > _day(today):
             out.append("tombstone for %r is dated %s, which has not happened yet"
                        % (path, t.get("deleted_on")))
         who = str(t.get("by") or "")
@@ -208,7 +214,7 @@ def problems(floor=None, tombstones=None, retractions=None, exists=None, hashes=
         if not ISO_DAY.match(str(r.get("retracted_on"))):
             out.append("retraction of %r is dated %r, which is not a day"
                        % (rep, r.get("retracted_on")))
-        elif str(r["retracted_on"]) > today:
+        elif _day(r["retracted_on"]) > _day(today):
             out.append("retraction of %r is dated %s, which has not happened yet"
                        % (rep, r.get("retracted_on")))
         # A retraction is not a deletion. If the report file is gone, what happened is a deletion

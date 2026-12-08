@@ -1976,6 +1976,10 @@
         {
           "on": "2026-12-08",
           "why": "a new requirement for the deletion boundary; the bytes are taken after the row exists and the selftest passes"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "the lessons scan caught a text comparison of days in this file; the dates are parsed now, and the bytes are taken after that fix"
         }
       ],
       "sha256": "703a825f45095fa8bae1790a9b18800598f01d4bbfdc31cf2d7b473c87168686"

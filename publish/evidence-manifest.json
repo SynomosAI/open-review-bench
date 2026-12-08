@@ -1,9 +1,9 @@
 {
  "note": "one row per file a run stands on: what it read (input), what it wrote (output), and the record of how the report came to say what it says (log). Recompute a row with sha256sum; recompute the list with publish/manifest.py --check, which hashes 'role<TAB>path<TAB>sha256' in sorted order and compares it with manifest_digest.",
  "subject": {
-  "tested_commit_sha": "c968fe94397b3733aae7c3b3a2c97d4e5748b264",
+  "tested_commit_sha": "a3f79c2988a502a1de45b2af1297020a5755cd0b",
   "plan_hash": "sha256:91ae7bd172ba8b8a",
-  "rule_version": "rules-3e2a062c",
+  "rule_version": "rules-113173cc",
   "environment_fingerprint": "env-2f033377"
  },
  "roles": {
@@ -27,8 +27,8 @@
   {
    "role": "input",
    "path": "requirements/requirements.json",
-   "sha256": "cc69db54d9296c6d00c8280fac4940277498da25a14974f8ad281f650a54a3fc",
-   "bytes": 125976
+   "sha256": "f25c634aedb1fd56a9ad39c12503ee4f163d25a0993550a60e61c96b6930027e",
+   "bytes": 126175
   },
   {
    "role": "input",
@@ -39,55 +39,55 @@
   {
    "role": "input",
    "path": "reports/ORB-REPORT-0001.json",
-   "sha256": "e95ec5186fa80baf0568632ac3a3d89ec70a68366424a1abbc701991e91f9b2f",
+   "sha256": "17c396c72f6c8e52a3d24d96d975086cbf74971397eb6d99640f6790f6e20a42",
    "bytes": 17798
   },
   {
    "role": "input",
    "path": "interop/engines/foreign-minimal.json",
-   "sha256": "5b4af3189ab021931217b872afb50d5333e6341c6b9ec73b763d40c42c06ad99",
+   "sha256": "8b2df160871b3aee93bfca2f621489fba8b3be4276e5c420bc3191ba924eeffe",
    "bytes": 2159
   },
   {
    "role": "input",
    "path": "interop/engines/orb-adapter.json",
-   "sha256": "f7846944e68512008b1157c11a0122279c2502a5469a1dbd32e10e9f9da37487",
+   "sha256": "b59a69bf77def22d87c5c1072d4094c9a0ea6a475a674822ce4823bfa3a5ed60",
    "bytes": 2582
   },
   {
    "role": "input",
    "path": "interop/divergence.json",
-   "sha256": "86a87a3db4ad882326bbb066cbf0fd939c67ea19e45837c379043e9d9512a7f5",
+   "sha256": "0fc2f0c1ce4cc6d2431fb356f39095c13d7e268e57eb301e7ebbf19d25aee5a7",
    "bytes": 1966
   },
   {
    "role": "output",
    "path": "acceptance_report.json",
-   "sha256": "ff72f60107eabcd9206d7a3af100086606b00ff7fe6a34e385a36f0c0e8881a8",
+   "sha256": "fa442aad9d979aa69fed737c81c3d9212b21c0af8ba542a5e5d769e60e49f7b8",
    "bytes": 21755
   },
   {
    "role": "output",
    "path": "acceptance_report.md",
-   "sha256": "87e083eac5b536dfd4810b8b2e73c83735971a6bdeb0c99ba51bc825691b4855",
+   "sha256": "87d0bc9e68cb4394222b71e089cb01842a06e23b0facbf43559f30fda352dd8d",
    "bytes": 9864
   },
   {
    "role": "output",
    "path": "audit/test-results.json",
-   "sha256": "0b760741bb8bda6d2126c475ff38e6fa0f60a448a0f6fb8ffff4eb3575210339",
+   "sha256": "c66bc350e1006f9bdcc07af9fad0193d95a8d96b0e0efdfe26d56f48a031180b",
    "bytes": 11653
   },
   {
    "role": "output",
    "path": "audit/test-results.md",
-   "sha256": "0b7b7141d439d7944c77448ae578a6017b06a1eef4b775b72f6b21e007e49819",
+   "sha256": "402c83b98db192afa3ddd458ae6cf9814bb19a6f0c68b97c526139a1a28363dd",
    "bytes": 8468
   },
   {
    "role": "output",
    "path": "audit/environment.json",
-   "sha256": "b6952740f2af195f960b3b69eb2a7220a023b2e60e515f65279361ef34ad61ce",
+   "sha256": "65c343003998c9993e4931c0b75f5822963ecdaf0ab4e1bb78557c920671976b",
    "bytes": 326
   },
   {
@@ -99,7 +99,7 @@
   {
    "role": "output",
    "path": "audit/reproducibility-report.md",
-   "sha256": "e26f9f5902ae0f0e181a7f002595cb9ef5a1bf3033695bb864a92ad0bb8c9298",
+   "sha256": "09d780aeffcf867f4e4af0a8a073a5823af7d37e4cc19ba38938a37a3acc76ad",
    "bytes": 1000
   },
   {
@@ -111,31 +111,31 @@
   {
    "role": "output",
    "path": "diagnose/self_diagnosis_report.json",
-   "sha256": "6d8cfaed53ccec0484def4553778ac99dcbc0870125b364cc4ce3b4a339c14df",
+   "sha256": "718ae2c8e93f25ef539b7a4cfd0046c712468cedabbdb6aec16971382f8a0ee1",
    "bytes": 3796
   },
   {
    "role": "output",
    "path": "diagnose/self_diagnosis_report.md",
-   "sha256": "e9f06f004b517536d1830b53486d997ac284b2340d643a6ad52ab6ee7bc28ea3",
+   "sha256": "2e45558be028682f92618c5d879259b0ab0586a872e2d9f1b3e539001f3fc53c",
    "bytes": 1499
   },
   {
    "role": "output",
    "path": "diagnose/capability_gap_registry.json",
-   "sha256": "6947b3182b923e1713090ee89b0664eb58639432ef4abdfb6924efcd2ca2d678",
+   "sha256": "163aff598a830e3cb9b72832f4dde12da4d1f3384fffdf92d2b70885808660fb",
    "bytes": 549
   },
   {
    "role": "output",
    "path": "interop/merged.json",
-   "sha256": "d7d5f748b9fed250b8930d4295d96be475baa3a31876117ae006222aebbef38e",
+   "sha256": "446180502972bc7ebbaec3299c6804dadde9191814fa8ba74547dc6908dfa322",
    "bytes": 344
   },
   {
    "role": "output",
    "path": "interop/merged.md",
-   "sha256": "ce6e6e86c1c0be4a65f2d99959046c39f3fa248ed79644ca8ed9a924ed3e5b81",
+   "sha256": "4b3bda0cd0a7f3ddb12359e5f006440532cbbad58af36bf1bdd8b1c461c0a823",
    "bytes": 1434
   },
   {
@@ -147,8 +147,8 @@
   {
    "role": "output",
    "path": "trust_transparency_report.md",
-   "sha256": "570ba677061678b653dad988c39f97a0dbf065745a19a188262b028cd1761941",
-   "bytes": 45673
+   "sha256": "ec1c7d6b18b8d96f124ef4527f177b3a829ffdca209be52b27bec2812678d13f",
+   "bytes": 45793
   },
   {
    "role": "output",
@@ -159,33 +159,33 @@
   {
    "role": "output",
    "path": "validity/test-quality-report.md",
-   "sha256": "0862fbbb381c9a631b47459428deb359e8feebce4d7d7116492e9dbb44292172",
+   "sha256": "c423f973672ff3ecd4c7f6aa40c39f7501740a4c105876580ce31588e8934942",
    "bytes": 3318
   },
   {
    "role": "output",
    "path": "reports/ORB-REPORT-0001.json.sig",
-   "sha256": "92610bdd9551eec7edf8c17e7e4fef9096c1f437af857e53fe9e6b5e8168b9e1",
+   "sha256": "82a68866ab603c3a8efadfa428de9f6bd82b8ad4200c07cb2503039310c76f75",
    "bytes": 579
   },
   {
    "role": "output",
    "path": "reports/STAGES.md",
-   "sha256": "998d39481d479d40badc8f042e04cc097537aadfb43fa9da8bdc62905806d04d",
-   "bytes": 2251
+   "sha256": "57ca38c2d51e0ca59be8f2b27e98df5e634549c6a8267c3faa86a469e1da1fae",
+   "bytes": 2455
   },
   {
    "role": "log",
    "path": "reports/lifecycle.jsonl",
-   "sha256": "806530c3fb6a5ded08a7f82fe778f2c437b6f87376676f8a54e7732443eed7b1",
-   "bytes": 82563
+   "sha256": "c28bd81dd3dd9bcf27f21d1c040fca8e325aea1ab1c28c74de9144fcae0b844d",
+   "bytes": 82869
   },
   {
    "role": "log",
    "path": "reports/stage_steps.jsonl",
-   "sha256": "355877fd6a3e1c029bdd936bf792dff5efd24ed5790775a351d3a73f75e92c0f",
-   "bytes": 6002
+   "sha256": "d33176676b31bec9a4ad8dc2d40e587f11c42fc01e8628bebf7fc148f0793661",
+   "bytes": 6803
   }
  ],
- "manifest_digest": "sha256:4fb6d5adda5d7d52"
+ "manifest_digest": "sha256:f3d0ce3ad109e25a"
 }
