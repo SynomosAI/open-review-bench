@@ -74,3 +74,4 @@ R72,records/merkle.py,715b713e4a78b87da616da54629b025973b6b8a75ee30bc50011dd9b1d
 R73,preflight.py,f763bb9a8539bc1a9839db26916ca690a61e915b47399ad5720eaea63dfb1772,UNVERIFIED,python preflight.py --selftest
 R74,converge.py,54413af50ab61e7a492448365a23ef337cabc18d683ec00ab37598207eb7a084,UNVERIFIED,python converge.py --selftest
 R75,cite/cite.py,6f251b29cb1de5033abb618540a584bbb1a5376c79128075bab5fcbd196c3726,UNVERIFIED,python cite/cite.py --selftest
+R76,converge.py,4ecdc0d02b0c51f2804f5804635c336b67721ec602d3f95a8c76a745371bb5d1,UNVERIFIED,python converge.py --selftest

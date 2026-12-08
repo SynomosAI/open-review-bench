@@ -3880,8 +3880,9 @@ def s_converge():
     before = run(order)
     selftest = run([PY, "converge.py", "--selftest"])
     # run() keeps the tail of a command's output, and the printed plan is longer than that tail, so
-    # the whole stdout is read here. The first draft of this station counted 9 steps of 11 that way,
-    # and passed while it did so, because it only asserted that the last line said manifest.
+    # the whole stdout is read here. The first draft of this station counted the steps out of that
+    # tail and passed with fewer than the plan held, because it only asserted that the last line said
+    # manifest.
     p = subprocess.run([PY, "converge.py", "--plan"], cwd=HERE, capture_output=True, text=True,
                        timeout=180)
     plan = {"rc": p.returncode, "out": p.stdout, "err": p.stderr}
@@ -3914,10 +3915,22 @@ def s_converge():
         sys.path.insert(0, HERE)
         import converge as _converge
         declared = [s[0] for s in _converge.STEPS]
+        # The plan says what is rendered; this says whether a writer that reads the report was left
+        # out of it. Round 24 lost two CI runs to exactly that and every step here still passed.
+        facts["uncovered"] = _converge.uncovered()
+        left_out = _converge.uncovered([s for s in _converge.STEPS if s[0] != "dataset"])
     except Exception as e:
         declared = []
+        facts["uncovered"] = None
+        left_out = []
         problems.append("the plan cannot be read out of converge.py itself: %s: %s"
                         % (type(e).__name__, e))
+    if declared and facts["uncovered"]:
+        problems.append("these scripts read the report and write, and the plan neither renders them "
+                        "nor says why: %r" % (facts["uncovered"],))
+    if declared and "dataset/build.py" not in left_out:
+        problems.append("taking a step out of the plan did not make its reader visible, so the "
+                        "coverage gate is not reading the plan it claims to read")
     if declared and names != declared:
         problems.append("the printed plan is not the plan in the source: printed %r, declared %r"
                         % (names, declared))

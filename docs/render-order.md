@@ -13,10 +13,13 @@ Three rounds running, that order was carried in a head and got it wrong. Round 2
 
 ## The plan
 
-Eleven steps, ten of them with a writer:
+Round 24 added three steps that were being run by hand and went stale on the tree while every step here passed: `engines`, `merge` and `quality`. Each cost one red CI run to find, which is exactly the failure this file exists to make cheaper.
+
+Fourteen steps, thirteen of them with a writer:
 
     audit → panorama → zh_cover → outward → diagnose → complexity
-          → trust → ip → dataset → number_check (no writer) → manifest
+          → trust → ip → dataset → engines → merge → quality
+          → number_check (no writer) → manifest
 
 `--plan` prints the same list with the reason attached to each line, which is the part that matters: a step whose reason is not written down is a step nobody can move safely. `problems()` refuses the plan outright when the manifest is anywhere but last, when a name appears twice, or when a step carries no reason.
 
@@ -27,7 +30,8 @@ The position of `diagnose` is the one that was wrong in the first revision of th
 - A plan that does not end with the manifest: the last step records the bytes of everything above it.
 - A step named twice. This is not hypothetical — it happened while moving `outward` forward, and `--run` refused to start rather than run one of the two copies.
 - A step with no reason.
-- A step whose writer is not a writer: the render form must end in `--write`, `--render`, or be a script that writes with no flag.
+- A step whose writer is not a writer: the render form must end in `--write`, `--render`, `--emit`, or be a script that writes with no flag.
+- **A script that reads the report and writes, and that the plan neither renders nor accounts for.** `NOT_A_RENDER` is the list of the ones that are deliberately not steps, each with a reason (`reports/sign.py` signs an act, not a page; `cite/cite.py` needs the network; the event-driven tools write when something happens, not when a page is rendered). An entry in that list which says `step: quality` counts only while that step really is in the plan.
 
 And during a run, the **first failure stops the plan**. Every step after it is printed as `not run`. A report cannot be assembled out of a plan that got halfway.
 
@@ -35,13 +39,13 @@ And during a run, the **first failure stops the plan**. Every step after it is p
 
 - **It does not commit, freeze the census, or re-freeze core assets.** Those act on a commit, and a command that renders and commits at once leaves no moment where a reader can see the tree in between. `--plan` prints them as the after-run steps instead.
 - **It does not decide that a failure is tolerable.** There is no `--force`.
-- **It does not know about a script that is not in the list.** A new render step is registered here by hand, with its reason; the list is the register.
+- **It only sees a reader that names the report's path literally.** `validity/quality.py` and `interop/merge.py` build that path from pieces, so the scan could not have found them; they are steps because a person put them there after two CI runs asked why their outputs were stale. The scan catches the ordinary case and the reason list carries the rest — it is not a proof that no writer is missing.
 
 ## The station
 
-`the order the derived files are rendered in is written down, not remembered` runs `--selftest`, `--plan` and `--check`, parses the printed plan (eleven steps, manifest last, every step with a reason), and takes a `git status --porcelain` snapshot either side of the read-only pass. A check form that writes is caught as a changed tree, which is the only way to notice that "read-only" was a claim rather than a property.
+`the order the derived files are rendered in is written down, not remembered` runs `--selftest`, `--plan` and `--check`, parses the printed plan (fourteen steps, manifest last, every step with a reason), and takes a `git status --porcelain` snapshot either side of the read-only pass. A check form that writes is caught as a changed tree, which is the only way to notice that "read-only" was a claim rather than a property.
 
-Its self-test injects a failing step and a step with no writer: the run stops, the later step never prints, it is reported as not run, and the writer-less step is skipped out loud.
+Its self-test injects a failing step and a step with no writer: the run stops, the later step never prints, it is reported as not run, and the writer-less step is skipped out loud. It also takes a reader out of the plan in memory and requires the coverage gate to name it.
 
 ## Running it
 

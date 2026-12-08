@@ -30,11 +30,11 @@
  "invocation": {
   "command": [
    "python",
-   "interop\\engine.py",
+   "interop/engine.py",
    "--emit"
   ],
-  "started_at": "2026-12-09T05:30:21+0800",
-  "finished_at": "2026-12-09T05:30:21+0800",
+  "started_at": "2026-12-09T05:49:26+0800",
+  "finished_at": "2026-12-09T05:49:26+0800",
   "exit_code": null,
   "execution_successful": true
  },
@@ -58,7 +58,7 @@
   "the second subject is the report whose rules produced the verdict, not a second thing evaluated",
   "this report is written by the process it describes, so its own exit status is not observable from inside"
  ],
- "produced_at": "2026-12-09T05:30:21+0800",
+ "produced_at": "2026-12-09T05:49:26+0800",
  "signature": null,
  "result_fingerprint": {
   "orb/verdict/v1": "97aef2bd06565c6a047e32d9f4d86379f7bf9e179c41ad298728f93ab17ef288"

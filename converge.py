@@ -53,6 +53,16 @@ STEPS = [
      "commit, and run `ip --freeze-core` after the next commit, never inside this plan"),
     ("dataset", ["dataset/build.py", "--check"], ["dataset/build.py", "--render"],
      "reads the acceptance report and the requirement table, and is read by nothing above it"),
+    ("engines", ["interop/engine.py", "--check"], ["interop/engine.py", "--emit"],
+     "reads the acceptance run and the signed report and writes the two engine records; round 24 "
+     "left it out and CI asked 'does the engine record describe the report in the tree', which is "
+     "the question it answers"),
+    ("merge", ["interop/merge.py", "--check"], ["interop/merge.py", "--emit"],
+     "reads the engine records the step above just wrote and appends to interop/history.jsonl, so it "
+     "cannot run before them and must run after"),
+    ("quality", ["validity/quality.py", "--check"], ["validity/quality.py", "--render"],
+     "reads the report and names the commit it ran on; round 24 left it out and CI compared a "
+     "report_commit from the round before with the report in the tree"),
     ("number_check", ["docs/number_check.py", "--check"], None,
      "has no writer: it reads the numbers the steps above left and refuses a page that retypes one"),
     ("manifest", ["publish/manifest.py", "--check"], ["publish/manifest.py", "--render"],
@@ -61,9 +71,87 @@ STEPS = [
 ]
 NAMES = [s[0] for s in STEPS]
 
+# A script that reads the report and writes a file is a step this plan has to have, or the plan is
+# a promise kept by whoever remembers it. Round 24 shipped two such scripts outside the plan
+# (validity/quality.py, interop/engine.py) and both went stale on the tree while every step here
+# passed; CI caught them, one red run each.
+REPORT_TEXTS = ("reports/ORB-REPORT-0001.json", "acceptance_report.json")
+WRITE_MARKS = ('"w"', "'w'", "--emit", "--render", "--write")
 
-def problems(steps=None):
-    """The plan is wrong if the manifest is anywhere but last, or a name repeats."""
+# Scripts that read the report, write something, and are deliberately not a render step.
+NOT_A_RENDER = {
+    "acceptance.py": "it produces the run the report is built from; a battery is not a page",
+    "reports/report.py": "it builds the report out of a workflow's run, by hand, once per round",
+    "reports/report_zh.py": "it lays the report out in Chinese, in the same act as report.py",
+    "reports/sign.py": "it signs the bytes it read with a key; a signature is an act, not a page",
+    "cite/cite.py": "it asks an outside authority for a timestamp, so it needs the network and stays "
+                    "out of a plan that has to run on a machine with none",
+    "publish/stages.py": "it marks one report, on the day that report is published",
+    "publish_parity.py": "it asks what a past commit carried; it runs in CI against a clone, not "
+                         "against this tree",
+    "interop/engine.py": "step: engines",
+    "interop/merge.py": "step: merge",
+    "binding/binding.py": "it binds one run's report, on demand, and refuses a report that has moved",
+    "competitors/check.py": "it re-reads twenty-nine outside pages, so it needs the network",
+    "deletion/deletion.py": "it writes a deletion record when a deletion happens",
+    "dispute/from_note.py": "it turns a note into a dispute when someone disagrees",
+    "envmatrix/matrix.py": "it compares two runs, when there are two",
+    "local/local.py": "it reads a local rule file, not the report; the match is a path in a comment",
+    "redaction/redaction.py": "it writes a redaction record when something is redacted",
+    "retention/retention.py": "it acts on a schedule; a retention period is not a render",
+    "audit.py": "step: audit",
+    "diagnose/diagnose.py": "step: diagnose",
+    "trust/trust.py": "step: trust",
+    "dataset/build.py": "step: dataset",
+    "publish/manifest.py": "step: manifest",
+    "validity/quality.py": "step: quality",
+    "converge.py": "the plan is not a step in itself; it names the report only to look for readers "
+                   "like this one",
+}
+
+
+def readers_in_the_tree(root=HERE):
+    """Tracked python files that name the report and carry a write. The scan is on the literal path,
+    so a reader that builds the path from pieces is invisible here — this catches the ordinary case,
+    which is the one that shipped stale twice."""
+    import io
+    try:
+        listing = subprocess.run(["git", "ls-files", "*.py"], cwd=root, capture_output=True,
+                                 text=True).stdout
+    except OSError:
+        return []
+    found = []
+    for rel in listing.split():
+        try:
+            text = io.open(os.path.join(root, rel), encoding="utf-8", errors="ignore").read()
+        except OSError:
+            continue
+        if not any(t in text for t in REPORT_TEXTS):
+            continue
+        if any(m in text for m in WRITE_MARKS):
+            found.append(rel.replace("\\", "/"))
+    return found
+
+
+def uncovered(steps=None, root=HERE):
+    """Readers that write and that neither the plan nor NOT_A_RENDER accounts for. An entry that
+    says `step: quality` is only an account while that step is really in the plan."""
+    steps = STEPS if steps is None else steps
+    covered = {s[2][0].replace("\\", "/") for s in steps if s[2]}
+    out = []
+    for rel in readers_in_the_tree(root):
+        if rel in covered:
+            continue
+        why = NOT_A_RENDER.get(rel)
+        if why is None or why.startswith("step:"):
+            out.append(rel)
+    return out
+
+
+def problems(steps=None, root=HERE):
+    """The plan is wrong if the manifest is anywhere but last, or a name repeats, or a script that
+    reads the report and writes is missing from it with no reason."""
+    shipped = steps is None
     steps = STEPS if steps is None else steps
     names = [s[0] for s in steps]
     out = []
@@ -77,10 +165,14 @@ def problems(steps=None):
         if not why.strip():
             out.append("%s sits in the plan with no reason, so nobody can tell whether moving it is safe"
                        % name)
-        if render is not None and render[-1] not in ("--write", "--render", "panorama.py"):
+        if render is not None and render[-1] not in ("--write", "--render", "--emit", "panorama.py"):
             if not (len(render) == 1):
                 out.append("%s renders with %r, which is neither a writer nor a no-flag command"
                            % (name, render[-1]))
+    if shipped:
+        for rel in uncovered(steps, root):
+            out.append("%s reads the report and writes, and the plan neither renders it nor says why "
+                       "it does not: add a step, or an entry in NOT_A_RENDER" % rel)
     return out
 
 
@@ -118,6 +210,11 @@ def selftest():
     checks.append(("the shipped plan ends with the manifest", NAMES[-1] == "manifest"))
     checks.append(("the shipped plan has no repeated step", len(NAMES) == len(set(NAMES))))
     checks.append(("the shipped plan has no problems", problems() == []))
+    checks.append(("every script that reads the report and writes is a step, or says why not",
+                   uncovered() == []))
+    without_dataset = [s for s in STEPS if s[0] != "dataset"]
+    checks.append(("a reader taken out of the plan is named as uncovered",
+                   "dataset/build.py" in uncovered(without_dataset)))
     bad = STEPS[-1:] + STEPS[:-1]
     checks.append(("a plan that ends with something else is refused",
                    any("not manifest" in p for p in problems(bad))))
