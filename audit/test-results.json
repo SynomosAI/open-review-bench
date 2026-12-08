@@ -1,8 +1,8 @@
 {
- "commit": "6d347ff32fbc11ae36e3bcbd5dbed36e0d247c14",
+ "commit": "54075b6f1dbf3fa38b3885913e0cd2e0e3f76c6d",
  "commit_source": "publish/inventory.json",
- "total": 58,
- "passed": 58,
+ "total": 59,
+ "passed": 59,
  "failed": 0,
  "skipped": 0,
  "generated_by": "audit.py --write",
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "279 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "281 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -204,13 +204,13 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "279 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "281 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit 846f85b, 57 stations; 0 problems, 32/56 stations agree"
+   "detail": "6 audit files, commit 6d347ff, 58 stations; 0 problems, 32/57 stations agree"
   },
   {
    "n": 35,
@@ -234,13 +234,13 @@
    "n": 38,
    "station": "a part may not grow without saying what it costs",
    "ok": true,
-   "detail": "78 modules, 3 core, 37 uncovered, 44 debt; 0 problem; self-test 9/9"
+   "detail": "79 modules, 3 core, 37 uncovered, 44 debt; 0 problem; self-test 9/9"
   },
   {
    "n": 39,
    "station": "an asset may not move without a signature",
    "ok": true,
-   "detail": "603 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11"
+   "detail": "608 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11"
   },
   {
    "n": 40,
@@ -306,13 +306,13 @@
    "n": 50,
    "station": "a module is where its record says",
    "ok": true,
-   "detail": "78 entries, 35 STABLE and 43 EXPERIMENTAL, and three broken records were refused on disk; 6 of 6 fixtures refused"
+   "detail": "79 entries, 35 STABLE and 44 EXPERIMENTAL, and three broken records were refused on disk; 6 of 6 fixtures refused"
   },
   {
    "n": 51,
    "station": "a report must name the commit it ran on",
    "ok": true,
-   "detail": "the report names feb31983b4dc, tree clean, run 48018927857, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
+   "detail": "the report names e46d2d11094e, tree clean, run 48023346288, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
   },
   {
    "n": 52,
@@ -324,7 +324,7 @@
    "n": 53,
    "station": "a report does not become reviewed by being written",
    "ok": true,
-   "detail": "18 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 11 cases in the selftest"
+   "detail": "21 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 11 cases in the selftest"
   },
   {
    "n": 54,
@@ -355,6 +355,12 @@
    "station": "a redaction is a record, not an absence",
    "ok": true,
    "detail": "0 record(s), 0 problem(s); a marker still present, a hash that matches nothing, a signature over the old bytes, a kept list missing the reason, a citation not in this tree and a redacted report all refused on disk, and the control accepted; 12 cases in the selftest"
+  },
+  {
+   "n": 59,
+   "station": "a mapping says which clause, never that we comply",
+   "ok": true,
+   "detail": "1 mapping(s), 0 problem(s); no version, a pin that is not the quote's digest, a rule we do not have, 'complies', 'satisfies', no basis, no clause, no day and the same clause twice all refused on disk, and both controls accepted; 13 cases in the selftest"
   }
  ]
 }
