@@ -515,6 +515,17 @@
    "covered": true
   },
   {
+   "id": "kit",
+   "path": "kit",
+   "kind": "package",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
    "id": "ledger",
    "path": "ledger",
    "kind": "package",

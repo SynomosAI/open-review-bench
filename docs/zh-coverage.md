@@ -7,7 +7,7 @@
 可以改；没有对照的页面，中文读者点进去看到的还是英文。这不是缺陷，只是事实，所以要写明。
 
 <!-- zh:start -->
-**66 pages carry a Chinese counterpart; 74 do not** (of 206 English pages).
+**67 pages carry a Chinese counterpart; 74 do not** (of 208 English pages).
 
 | Chinese page | mirrors | counterpart exists |
 |---|---|---|
@@ -75,10 +75,11 @@
 | `interop-report.zh-CN.md` | `interop-report.md` | yes |
 | `interop/FILING.zh-CN.md` | `interop/FILING.md` | yes |
 | `interop/upstream-report.zh-CN.md` | `interop/upstream-report.md` | yes |
+| `kit/RUN_STRANGER.zh-CN.md` | `kit/RUN_STRANGER.md` | yes |
 | `outreach/FG-TIDA-input-draft.zh-CN.md` | `outreach/FG-TIDA-input-draft.md` | yes |
 | `outreach/review-request.zh-CN.md` | `outreach/review-request.md` | yes |
 
-Pages with no Chinese counterpart: **74 of 206 English pages**. They are listed in full below, so a Chinese reader is not left guessing.
+Pages with no Chinese counterpart: **74 of 208 English pages**. They are listed in full below, so a Chinese reader is not left guessing.
 
 | page |
 |---|

@@ -47,6 +47,7 @@ What this bench owes, who would pay it, and when someone will look again. Every 
 | DEBT-MOD-GOVERNANCE | no requirement names this part; it is in the tree and in no promise | a part nobody asked for is a part nobody will notice breaking | write the requirement that names it, or fold it into a module that has one | 2027-03-01 | module |
 | GAP-8E750B | the ledgers are growing but the checkpoint chain has never been extended, every verdict on file is from the same afternoon, and no outside filing has ever been received | a chain with one link is a chain that proves nothing, and three ledgers that have never been added to are three claims of a practice that has not happened | extend a checkpoint after the next real run, and receive one filing from outside | 2027-03-01 | diagnosis |
 | DEBT-MOD-STATIONS | no requirement names this part; it is in the tree and in no promise | a part nobody asked for is a part nobody will notice breaking | write the requirement that names it, or fold it into a module that has one | 2027-03-01 | module |
+| DEBT-MOD-KIT | no requirement names this part; it is in the tree and in no promise | a part nobody asked for is a part nobody will notice breaking | write the requirement that names it, or fold it into a module that has one | 2027-03-01 | module |
 
 ## Why the uncovered modules are on this page rather than absent from it
 

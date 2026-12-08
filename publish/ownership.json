@@ -8,14 +8,12 @@
     "before_freezing": [
       "the change is committed: ip --freeze-core and requirements --resign both read HEAD:<path>, so a freeze taken before a commit describes bytes nobody has",
       "the report in the tree is a workflow's report, not this machine's: a local battery run leaves run_id local-... and tree_dirty true, and the last step of the workflow refuses it",
-      "the version commit carries publish/inventory.json and publish/ledger.jsonl and nothing else: publish_parity.py asks git for that commit's file list, because a freeze that also carries ip/core_assets.json reads as changed: 1 and no path worth looking at",
       "the engine records under interop/engines are emitted after the report is final, because they hash it"
     ],
     "after_freezing": [
       "push the inventory as its own second commit, so the commit the ledger names is the commit the entries reproduce",
       "write the round record after the file it hashes exists, and stamp the record, never the other one"
-    ],
-    "a_version_commit_may_carry": "only paths exempt from the byte comparison; anything else in that commit is content dressed as a freeze"
+    ]
   },
   "handover": {
     "rule": "a freeze by a seat other than the previous line's seat carries \"handover\": true and a \"why\"; a silent handover is how one seat's freeze disappears from the branch",

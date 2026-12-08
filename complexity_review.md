@@ -4,9 +4,9 @@ Measured on 2026-12-08, from `python complexity/complexity.py --check`. This pag
 
 | | count |
 |---|---|
-| packages and root scripts on disk | 75 |
+| packages and root scripts on disk | 76 |
 | covered by at least one requirement | 39 |
-| covered by no requirement (in the debt register) | 36 |
+| covered by no requirement (in the debt register) | 37 |
 | core (three or more requirements depend on them) | 3 |
 | requirements | 58 |
 
@@ -56,6 +56,7 @@ These are not failures; they are parts that arrived before the requirement regis
 | gap-cards | package |
 | human_sign.py | script |
 | import_plan.py | script |
+| kit | package |
 | lessons | package |
 | locks.py | script |
 | merge_records.py | script |

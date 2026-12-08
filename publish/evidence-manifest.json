@@ -63,8 +63,8 @@
   {
    "role": "input",
    "path": "publish/ownership.json",
-   "sha256": "bc650e8f81df66d52b9fe01a709a098b678e07e4e3cac8534f28765dbbde86b5",
-   "bytes": 2202
+   "sha256": "e5ffa522263059ca48eafff7325b815f31347cc4addce9d52b3f89a8ccc2fd1c",
+   "bytes": 1799
   },
   {
    "role": "output",
@@ -81,19 +81,19 @@
   {
    "role": "output",
    "path": "audit/test-results.json",
-   "sha256": "f00defe315f2ac2f19973f9d648d192fb76426a7b19244a9f03ed5b85fa2a5a9",
+   "sha256": "63ce2264a8de4d09a87b962a09cfba404b51bc1d8795197062355fc178d5cd18",
    "bytes": 12073
   },
   {
    "role": "output",
    "path": "audit/test-results.md",
-   "sha256": "92db5d7da72de18247b70e57c51013e526853fcc8980b651e67277b92af87ce5",
+   "sha256": "57a2d9df255c0455177cd604d6593b29e47898f16ded431c13d21d7d91d7bf27",
    "bytes": 8832
   },
   {
    "role": "output",
    "path": "audit/environment.json",
-   "sha256": "38774d938b40d3534b9e884bdaf456e3e423027f115714158cd300d2c6edc3c7",
+   "sha256": "8118048e24936c97b7783f79aa3f1c4bfebe343709f0c050f55d99bbaa220fcf",
    "bytes": 326
   },
   {
@@ -105,7 +105,7 @@
   {
    "role": "output",
    "path": "audit/reproducibility-report.md",
-   "sha256": "af3af0cdf5198057f64ab1f66402d631873860b1ddde2fed1b76fae85418ee57",
+   "sha256": "9c29dadd1782ae6c68e0f0fe339c67801bb13e0f03a6a9d2a89bea12c7aa5ad3",
    "bytes": 1000
   },
   {
@@ -117,19 +117,19 @@
   {
    "role": "output",
    "path": "diagnose/self_diagnosis_report.json",
-   "sha256": "cca3920fa69eb3b57cd91e5056cc7604c7f489010752cba07586c9c748c10b82",
+   "sha256": "4a3ad48d4b7e7c2e787bc876532d453761f7e5f0194b9d7ca49bccb62c1f8603",
    "bytes": 3796
   },
   {
    "role": "output",
    "path": "diagnose/self_diagnosis_report.md",
-   "sha256": "a8e8ea75281731675a8b893c519db706f401cca36240d848cb847f9104139041",
+   "sha256": "a73d1428ed43c00ed7ce08a5e1073aacb8be9808ffea66397ace9c4300b5378b",
    "bytes": 1499
   },
   {
    "role": "output",
    "path": "diagnose/capability_gap_registry.json",
-   "sha256": "36830f52b8f866a0f9abce2ea755c6dbcf56abdca11846dbe4fc20cc78c2ca3f",
+   "sha256": "71d806a23bf3251b1024c2be088b74e1fbd92667150864d6dde4937a72d46b5f",
    "bytes": 549
   },
   {
@@ -193,5 +193,5 @@
    "bytes": 11522
   }
  ],
- "manifest_digest": "sha256:bbb239a9696a2cfd"
+ "manifest_digest": "sha256:ff12bc9836c90425"
 }

@@ -1,7 +1,7 @@
 {
-  "note": "56 of 120 scripts are governed by a requirement; the rest are declared out of scope with a reason.",
+  "note": "56 of 121 scripts are governed by a requirement; the rest are declared out of scope with a reason.",
   "checked_on": "2026-12-08",
-  "scripts_counted": 120,
+  "scripts_counted": 121,
   "governed_by_a_requirement": 56,
   "out_of_scope": [
     {
@@ -387,8 +387,14 @@
       "category": "gate",
       "what": "measures data portability, dependency surface, credential-freedom and re-licensability, and refuses to estimate exit success rate or replacement time",
       "why_out_of_scope": "R44 states what it guarantees and station 45 runs it, but the guarantees live in R44; counting the tool again would count one rule twice"
+    },
+    {
+      "path": "kit/stranger_check.py",
+      "category": "evidence-tool",
+      "what": "The one command a stranger runs: it recomputes the inventory against git's own tree, the ledger against the inventory bytes, and writes a receipt.",
+      "why_out_of_scope": "a tool handed to someone outside this repository; what it produces is a receipt, filed in claims/outside_receipts.jsonl, and the receipt is what gets judged. Governing the generator with a verdict of our own would be the instrument certifying itself"
     }
   ],
-  "panorama_style_count": 94,
+  "panorama_style_count": 95,
   "count_disclosure": "PANORAMA.md 报的是 panorama_style_count；本账多算 uc30/ 下的脚本，因为 panorama.py 按名字跳过 uc30。两个数不同是已知口径差，检查器要求差值正好等于被跳过的那几个。"
 }

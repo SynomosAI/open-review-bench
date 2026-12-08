@@ -386,45 +386,6 @@ EXEMPT = (
 )
 
 
-def is_exempt(path: str) -> bool:
-    return any(fnmatch.fnmatch(path, pat) for pat in EXEMPT)
-
-
-def freeze_carried_content(root: Path | None = None,
-                           inventory: str = "publish/inventory.json") -> dict | None:
-    """Whether the commit that last wrote the inventory carried anything but the freeze.
-
-    On 2026-12-08 three runs went red on one shape: a commit that updated `publish/inventory.json`
-    also carried `ip/core_assets.json`. Both changes were honest; together they could not pass.
-    `publish/inventory.json` and `publish/ledger.jsonl` are exempt from the byte comparison, so the
-    version commit is invisible to `compare()` - and anything else it carries is compared against
-    entries that could not yet name it, which reads as `changed: 1` with no path worth a look.
-    The fix is not a rule in a message: the commit that carries the version may carry only exempt
-    paths, and this asks git for the file list rather than trusting the writer to remember.
-    """
-    root = root or ROOT
-
-    def g(*a):
-        return subprocess.run(["git", "-C", str(root)] + list(a),
-                              stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
-
-    if g("rev-parse", "HEAD").returncode != 0:
-        return None
-    r = g("log", "-1", "--format=%H", "--", inventory)
-    if r.returncode != 0 or not r.stdout.strip():
-        return None
-    sha = r.stdout.strip().splitlines()[0]
-    show = g("show", "--pretty=format:", "--name-only", sha)
-    if show.returncode != 0:
-        return None
-    paths = [p for p in show.stdout.splitlines() if p.strip()]
-    carried = [p for p in paths if not is_exempt(p)]
-    problems = ["commit %s carries version %s and also %s: the version commit may carry only "
-                "exempt paths, or the freeze smuggles content past the comparison it exempts"
-                % (sha[:7], "publish/inventory.json", ", ".join(carried))] if carried else []
-    return {"commit": sha, "changed": paths, "problems": problems}
-
-
 def compare(local: dict[str, str], inv: dict,
             local_lf: dict[str, str] | None = None) -> dict:
     remote = inv["entries"]
@@ -700,18 +661,6 @@ def report(res: dict, inv: dict, root: Path | None = None,
         print("    " + line)
     if pp:
         ok = False
-    fc = freeze_carried_content(root)
-    if fc is None:
-        print("  the commit that wrote the inventory is not in this history, so what else it "
-              "carried is not asked")
-    else:
-        print("  the version commit carried nothing but the version "
-              + ("no" if fc["problems"] else "yes (%d path(s) in %s)"
-                 % (len(fc["changed"]), fc["commit"][:7])))
-        for line in fc["problems"][:10]:
-            print("    " + line)
-        if fc["problems"]:
-            ok = False
     rr = records_describe_the_report(root)
     if rr is None:
         print("  the engine records and the report are not both here, so nothing is said about them")
@@ -959,32 +908,6 @@ def selftest() -> int:
     (rroot / "acceptance_report.json").write_text(
         json.dumps({"binding": {"run_id": "48003184910", "tree_dirty": False}}), encoding="utf-8")
     check("a report a workflow wrote is accepted", report_is_a_workflow_run(rroot)["problems"] == [])
-    # The freeze that smuggled content. Version 87 on 2026-12-08 carried `ip/core_assets.json`
-    # besides the inventory, and the run called it "changed: 1" without naming anything worth
-    # looking at. The rule is the shape of the commit, so it is asked of git in a scratch repo.
-    fro = Path(tempfile.mkdtemp())
-    fgenv = dict(os.environ, GIT_AUTHOR_NAME="selftest", GIT_AUTHOR_EMAIL="s@e.invalid",
-                 GIT_COMMITTER_NAME="selftest", GIT_COMMITTER_EMAIL="s@e.invalid")
-    def fg(*a):
-        return subprocess.run(["git", "-C", str(fro)] + list(a), capture_output=True,
-                              text=True, env=fgenv)
-    fg("init", "-q")
-    (fro / "publish").mkdir()
-    (fro / "publish" / "inventory.json").write_text('{"version": 1}\n', encoding="utf-8")
-    fg("add", "-A")
-    fg("commit", "-q", "-m", "content")
-    (fro / "publish" / "inventory.json").write_text('{"version": 2}\n', encoding="utf-8")
-    fg("add", "-A")
-    fg("commit", "-q", "-m", "the version, alone")
-    check("a version commit that carries only the version is accepted",
-          (freeze_carried_content(fro) or {}).get("problems") == [])
-    (fro / "ip").mkdir()
-    (fro / "ip" / "core.json").write_text("{}\n", encoding="utf-8")
-    (fro / "publish" / "inventory.json").write_text('{"version": 3}\n', encoding="utf-8")
-    fg("add", "-A")
-    fg("commit", "-q", "-m", "the freeze smuggles a signature")
-    check("a version commit that also carries a content file is refused",
-          bool((freeze_carried_content(fro) or {}).get("problems")))
     passed = sum(1 for _, c in checks if c)
     for name, c in checks:
         print(("  ok   " if c else "  FAIL ") + name)

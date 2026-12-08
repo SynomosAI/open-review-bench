@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 202,
+  "count": 204,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -177,6 +177,8 @@
    "interop/merged.md",
    "interop/upstream-report.md",
    "interop/upstream-report.zh-CN.md",
+   "kit/RUN_STRANGER.md",
+   "kit/RUN_STRANGER.zh-CN.md",
    "known_limitations.md",
    "ledger/tamper-report.md",
    "outreach/FG-TIDA-input-draft.md",
@@ -355,6 +357,8 @@
     "docs/outsider-run.zh-CN.md",
     "docs/stranger-dry-run.md",
     "docs/stranger-dry-run.zh-CN.md",
+    "kit/RUN_STRANGER.md",
+    "kit/RUN_STRANGER.zh-CN.md",
     "spec/sources/v1.0.md"
    ],
    "https://github.com/SynomosAI/open-review-bench/blob/main/COMPETITORS.md": [
@@ -581,7 +585,7 @@
   }
  },
  "commands": {
-  "count": 67,
+  "count": 68,
   "items": {
    "delegation/chain_check.py --aip": [
     "docs/delegation.md",
@@ -655,6 +659,10 @@
    ],
    "interop/file_worksheet.py --file": [
     "docs/filing-a-worksheet.md"
+   ],
+   "kit/stranger_check.py --repo": [
+    "kit/RUN_STRANGER.md",
+    "kit/RUN_STRANGER.zh-CN.md"
    ],
    "ledger/ledger.py --by --rule --source --subject --take": [
     "docs/evidence-ledger.md",
