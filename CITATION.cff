@@ -11,7 +11,7 @@ date-released: 2026-12-09
 license: MIT
 repository-code: "https://github.com/SynomosAI/open-review-bench"
 url: "https://github.com/SynomosAI/open-review-bench"
-abstract: "A bench that runs a battery of stations against its own claims: 69 stations, 71 requirements, a signed report, a timestamp over that report's digest from an outside authority whose signature is walked by this tree's own DER code to a pinned root, a frozen census of every file, and a register for the things it cannot do. It is meant to be re-run by someone who is not its author, and every page says what has not been done yet."
+abstract: "A bench that runs a battery of stations against its own claims: 70 stations, 73 requirements, a signed report, a timestamp over that report's digest from an outside authority whose signature is walked by this tree's own DER code to a pinned root, a frozen census of every file, and a register for the things it cannot do. It is meant to be re-run by someone who is not its author, and every page says what has not been done yet."
 keywords:
   - benchmark
   - evaluation
