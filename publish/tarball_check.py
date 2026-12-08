@@ -113,6 +113,19 @@ def compare(entries, got, served_bytes=None):
     return missing, extra, differ, crlf
 
 
+# Two files cannot be inside the fingerprint list they are checked against: the inventory
+# cannot name its own bytes, and the ledger records the inventory's sha, so it changes
+# whenever the inventory does. Their absence from the list is the design, and saying so
+# here is what keeps the check from calling the design a lie every run.
+SELF_REFERENTIAL = ("publish/inventory.json", "publish/ledger.jsonl")
+
+
+def only_self_referential(missing, extra, differ):
+    """True when the whole difference is the pair that cannot be in the list, and nothing else."""
+    return (not missing and set(extra) <= set(SELF_REFERENTIAL)
+            and set(differ) <= {"publish/inventory.json"})
+
+
 def fetch_git(commit, repo=None):
     """The same blobs, read through the channel that already works in CI: git.
 
@@ -158,6 +171,10 @@ def check(verbose=True, prefer_git=False):
             print("NETWORK this is not a statement about the repository; run it again")
             return 3
         missing, extra, differ = compare_sets(entries, got, "git")
+        if only_self_referential(missing, extra, differ):
+            print("REASON %s stay outside the list they are checked against, and nothing else differs"
+                  % " and ".join(SELF_REFERENTIAL))
+            return 0
         if missing or extra or differ:
             print("FAIL the inventory is not what the tree holds at the frozen commit")
             return 2
@@ -177,6 +194,10 @@ def check(verbose=True, prefer_git=False):
             print("NETWORK this is not a statement about the repository; run it again")
             return 3
         missing, extra, differ = compare_sets(entries, got, "api")
+        if only_self_referential(missing, extra, differ):
+            print("REASON %s stay outside the list they are checked against, and nothing else differs"
+                  % " and ".join(SELF_REFERENTIAL))
+            return 0
         if missing or extra or differ:
             print("FAIL the inventory is not what GitHub's tree says at the frozen commit")
             return 2
@@ -193,6 +214,11 @@ def check(verbose=True, prefer_git=False):
                              ("differing", differ)):
             if items:
                 print("  %s: %s" % (label, ", ".join(items[:4])))
+    if only_self_referential(missing, extra, differ):
+        if verbose:
+            print("REASON %s stay outside the list they are checked against, and nothing else differs"
+                  % " and ".join(SELF_REFERENTIAL))
+        return 0
     if missing or extra or differ:
         if differ == ["publish/inventory.json"]:
             print("REMEDY the only difference is the inventory's line about itself; "
@@ -377,6 +403,19 @@ def selftest():
     checks["fill_self_takes_the_blob_the_commit_serves"] = (
         fill_self(disk_side, served_side)["publish/inventory.json"] == "cafe"
         and compare(fill_self(disk_side, served_side), served_side)[2] == [])
+    # The ledger names the inventory's sha, so it cannot sit inside the list either. The pair
+    # being absent is the design; anything else absent is still a failure.
+    pair_absent = only_self_referential([], list(SELF_REFERENTIAL), ["publish/inventory.json"])
+    stranger_absent = only_self_referential([], ["publish/ledger.jsonl", "x.txt"],
+                                            ["publish/inventory.json"])
+    real_drift = only_self_referential([], ["publish/ledger.jsonl"], ["publish/inventory.json",
+                                                                    "x.txt"])
+    missing_one = only_self_referential(["missing.txt"], ["publish/ledger.jsonl"],
+                                        ["publish/inventory.json"])
+    checks["the_two_files_that_name_each_other_are_not_called_drift"] = pair_absent
+    checks["a_file_that_has_nothing_to_do_with_the_pair_is_still_called_drift"] = not stranger_absent
+    checks["a_real_difference_beside_the_pair_is_still_refused"] = not real_drift
+    checks["a_file_missing_beside_the_pair_is_still_refused"] = not missing_one
     # Rollback: a version that steps backwards, a pointer to the wrong bytes, a pointer to the
     # wrong commit. Each is refused on its own.
     good = [("c3", "b3", {"version": 3, "previous": {"commit": "c2", "blob": "b2"}}),
