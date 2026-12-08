@@ -1,6 +1,6 @@
 {
  "schema": "orb.acceptance/2",
- "at": "2026-12-08T18:34:19+0000",
+ "at": "2026-12-09T03:20:39+0800",
  "binding": {
   "rule_version": "rules-cfc0b87f",
   "rules": [
@@ -19,22 +19,22 @@
   ],
   "environment": {
    "implementation": "CPython",
-   "version": "3.14.4",
-   "platform": "linux",
-   "machine": "x86_64",
+   "version": "3.12.10",
+   "platform": "win32",
+   "machine": "AMD64",
    "encoding": "utf-8"
   },
-  "environment_fingerprint": "env-d4de7712",
+  "environment_fingerprint": "env-2f033377",
   "plan_hash": "sha256:3eba0147c4b0ac87",
-  "tested_commit_sha": "8a24ae6ae4894dd7f513cfe70650a26fac964315",
+  "tested_commit_sha": "c1cd8bcdf432d63b51961f83b876c4e0196692b6",
   "tree_dirty": false,
-  "run_id": "48131657513",
-  "workflow": "selftest",
-  "ref": "refs/heads/main",
-  "python": "3.14.4",
-  "platform": "linux",
-  "started_at": "2026-12-08T18:33:49+0000",
-  "finished_at": "2026-12-08T18:34:19+0000"
+  "run_id": "local-2026-12-09T03:17:48+0800",
+  "workflow": null,
+  "ref": null,
+  "python": "3.12.10",
+  "platform": "win32",
+  "started_at": "2026-12-09T03:17:48+0800",
+  "finished_at": "2026-12-09T03:20:39+0800"
  },
  "status_counts": {
   "PASS": 69,
@@ -49,7 +49,7 @@
    "station": "environment",
    "status": "PASS",
    "ok": true,
-   "detail": "python 3.14.4, cryptography 51.0.1",
+   "detail": "python 3.12.10, cryptography 49.0.0",
    "extra": {}
   },
   {
@@ -275,9 +275,9 @@
    "station": "lifecycle increment",
    "status": "PASS",
    "ok": true,
-   "detail": "302 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "303 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 302,
+    "events": 303,
     "problems": 0
    }
   },
@@ -434,9 +434,9 @@
    "station": "a report can be corrected without erasing it",
    "status": "PASS",
    "ok": true,
-   "detail": "302 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "303 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 302,
+    "events": 303,
     "problems": 0
    }
   },
@@ -445,10 +445,10 @@
    "station": "audit describes the run",
    "status": "PASS",
    "ok": true,
-   "detail": "6 audit files, commit f4d6cf3, 68 stations; 0 problems, 32/67 stations agree",
+   "detail": "6 audit files, commit 87ff4f4, 69 stations; 0 problems, 32/68 stations agree",
    "extra": {
     "files": 6,
-    "stations": 68
+    "stations": 69
    }
   },
   {
@@ -488,7 +488,7 @@
    "station": "an asset may not move without a signature",
    "status": "PASS",
    "ok": true,
-   "detail": "661 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11",
+   "detail": "662 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11",
    "extra": {}
   },
   {
@@ -644,7 +644,7 @@
    "station": "a report must name the commit it ran on",
    "status": "PASS",
    "ok": true,
-   "detail": "the report names ca7af072e5cd, tree clean, run 48118574560, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
+   "detail": "the report names 8a24ae6ae489, tree clean, run 48131657513, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
    "extra": {
     "selftest": 0,
     "structure": 0,
@@ -666,7 +666,7 @@
     "files": 30,
     "refused_drop": true,
     "refused_run": true,
-    "tree_problems_at_this_moment": "30 files (9 input, 19 output, 2 log), subject on ca7af072e5cd; 0 problem(s)"
+    "tree_problems_at_this_moment": ": it changed since the manifest was written\n30 files (9 input, 19 output, 2 log), subject on 8a24ae6ae489; 17 problem(s)"
    }
   },
   {
@@ -863,7 +863,7 @@
    "station": "the report body speaks a second language and carries the same facts",
    "status": "PASS",
    "ok": true,
-   "detail": "9 self-test cases; the page in the tree agrees with the JSON on all 68 stations; a dropped station, an invented one, a flipped result, a digest in no field and a page that does not say which document wins are each refused by name",
+   "detail": "9 self-test cases; the page in the tree agrees with the JSON on all 69 stations; a dropped station, an invented one, a flipped result, a digest in no field and a page that does not say which document wins are each refused by name",
    "extra": {
     "selftest": true,
     "tree_page_agrees": true,
@@ -872,7 +872,7 @@
     "flipped": true,
     "fakehash": true,
     "nowinner": true,
-    "stations": 68
+    "stations": 69
    }
   },
   {
@@ -965,7 +965,7 @@
    "station": "a citation is a claim with a time on it",
    "status": "PASS",
    "ok": true,
-   "detail": "version 0.19.0, report digest 18e002d8b4e2, anchored by DigiCert Timestamp Authority at 2026-12-08T17:29:41Z (imprint checked, signature walked); DOI: none claimed; fourteen doctored citations are each refused by name; selftest 15/15",
+   "detail": "version 0.19.0, report digest 78d84c424e3f, anchored by DigiCert Timestamp Authority at 2026-12-08T19:05:25Z (imprint checked, signature walked); DOI: none claimed; fourteen doctored citations are each refused by name; selftest 15/15",
    "extra": {
     "tree_passes": true,
     "status_names_anchor": true,

@@ -12,7 +12,7 @@
    "n": 1,
    "station": "environment",
    "ok": true,
-   "detail": "python 3.14.4, cryptography 51.0.1"
+   "detail": "python 3.12.10, cryptography 49.0.0"
   },
   {
    "n": 2,
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "302 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "303 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -204,13 +204,13 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "302 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "303 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit f4d6cf3, 68 stations; 0 problems, 32/67 stations agree"
+   "detail": "6 audit files, commit 87ff4f4, 69 stations; 0 problems, 32/68 stations agree"
   },
   {
    "n": 35,
@@ -240,7 +240,7 @@
    "n": 39,
    "station": "an asset may not move without a signature",
    "ok": true,
-   "detail": "661 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11"
+   "detail": "662 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11"
   },
   {
    "n": 40,
@@ -312,7 +312,7 @@
    "n": 51,
    "station": "a report must name the commit it ran on",
    "ok": true,
-   "detail": "the report names ca7af072e5cd, tree clean, run 48118574560, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
+   "detail": "the report names 8a24ae6ae489, tree clean, run 48131657513, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
   },
   {
    "n": 52,
@@ -384,7 +384,7 @@
    "n": 63,
    "station": "the report body speaks a second language and carries the same facts",
    "ok": true,
-   "detail": "9 self-test cases; the page in the tree agrees with the JSON on all 68 stations; a dropped station, an invented one, a flipped result, a digest in no field and a page that does not say which document wins are each refused by name"
+   "detail": "9 self-test cases; the page in the tree agrees with the JSON on all 69 stations; a dropped station, an invented one, a flipped result, a digest in no field and a page that does not say which document wins are each refused by name"
   },
   {
    "n": 64,
@@ -414,7 +414,7 @@
    "n": 68,
    "station": "a citation is a claim with a time on it",
    "ok": true,
-   "detail": "version 0.19.0, report digest 18e002d8b4e2, anchored by DigiCert Timestamp Authority at 2026-12-08T17:29:41Z (imprint checked, signature walked); DOI: none claimed; fourteen doctored citations are each refused by name; selftest 15/15"
+   "detail": "version 0.19.0, report digest 78d84c424e3f, anchored by DigiCert Timestamp Authority at 2026-12-08T19:05:25Z (imprint checked, signature walked); DOI: none claimed; fourteen doctored citations are each refused by name; selftest 15/15"
   },
   {
    "n": 69,

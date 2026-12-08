@@ -363,8 +363,9 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 301 | 2026-12-09T01:29:19+0800 | republished | `sha256:18e002d8b4e2` | station 68 added; the report now counts the citation anchor |
 | 302 | 2026-12-09T01:29:55+0800 | republished | `sha256:18e002d8b4e2` | station 68 added; the report now counts the citation anchor |
 | 303 | 2026-12-09T03:10:44+0800 | republished | `sha256:78d84c424e3f` | the report was regenerated with the sixty-ninth station in it |
+| 304 | 2026-12-09T03:20:58+0800 | republished | `sha256:233b9cb60b85` | republished again because the report was rebuilt from the sixty-nine station run of commit |
 
-303 events, 303 of them publications. A publication without a reason is refused by
+304 events, 304 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections

@@ -6,6 +6,6 @@
  "commit": "87ff4f4ed83f5b19ee9a5fe91f57ed92d4885fe5",
  "commit_source": "publish/inventory.json",
  "generated_by": "audit.py --write",
- "acceptance_at": "2026-12-08T18:34:19+0000",
+ "acceptance_at": "2026-12-09T03:20:39+0800",
  "stations": 69
 }

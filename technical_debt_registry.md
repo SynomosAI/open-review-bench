@@ -49,6 +49,8 @@ What this bench owes, who would pay it, and when someone will look again. Every 
 | DEBT-MOD-STATIONS | no requirement names this part; it is in the tree and in no promise | a part nobody asked for is a part nobody will notice breaking | write the requirement that names it, or fold it into a module that has one | 2027-03-01 | module |
 | DEBT-MOD-KIT | no requirement names this part; it is in the tree and in no promise | a part nobody asked for is a part nobody will notice breaking | write the requirement that names it, or fold it into a module that has one | 2027-03-01 | module |
 | DEBT-MOD-ISSUER | no requirement names this part; it is in the tree and in no promise | a part nobody asked for is a part nobody will notice breaking | write the requirement that names it, or fold it into a module that has one | 2027-03-01 | module |
+| DEBT-MOD-AUTO_RECORD-PY | no requirement names this part; it is in the tree and in no promise | a part nobody asked for is a part nobody will notice breaking | write the requirement that names it, or fold it into a module that has one | 2027-03-01 | module |
+| DEBT-MOD-PROJECT-A | a vocabulary mapping between this bench's verdict words and three other tools' words arrived on 2026-12-09 from another hand; it is in the tree and in no promise | a mapping nobody maintains drifts silently, and a reader takes it for an endorsement by the tools it names | write the requirement that keeps the table true against those tools' own vocabularies, or drop the folder | 2027-03-01 | module |
 
 ## Why the uncovered modules are on this page rather than absent from it
 
