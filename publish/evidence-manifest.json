@@ -57,8 +57,8 @@
   {
    "role": "input",
    "path": "interop/divergence.json",
-   "sha256": "97c959516b784fdbad445edf70d4d6ea2fefdf2daca48586973a0c3bcbcbb03a",
-   "bytes": 2113
+   "sha256": "cb30d400d5fc33e020058413f2470b372b65f9001f03ad76f0ead40cbf3ca9f7",
+   "bytes": 2332
   },
   {
    "role": "input",
@@ -81,19 +81,19 @@
   {
    "role": "output",
    "path": "audit/test-results.json",
-   "sha256": "06d72ee7a6ebc3d15ec0935d35f4d1a44160560bd7647afe30eb826f865646f3",
+   "sha256": "7ee1da81920820fe170225f42a592f069813dca5a7ce3fc1179ecea540fe1e29",
    "bytes": 18280
   },
   {
    "role": "output",
    "path": "audit/test-results.md",
-   "sha256": "0eb71f549afb38facf8333fcbb50b50e4f8f39cdc114dc1abb474eb45e5f2920",
+   "sha256": "fc8c347103359d5fb315d0280a1db201c2121a76ad4c4a26d4d880b2d3e33fe5",
    "bytes": 14199
   },
   {
    "role": "output",
    "path": "audit/environment.json",
-   "sha256": "617d8b8f379c77a85d88e5baf88211c388eeba8b3707ca8965d44fd23f905d2b",
+   "sha256": "f4f75757027cda6c9cf895c9bc0e7b9a1b882b2d0eb745ef61d42ccd973028be",
    "bytes": 326
   },
   {
@@ -105,7 +105,7 @@
   {
    "role": "output",
    "path": "audit/reproducibility-report.md",
-   "sha256": "a0b4f1de086773a1763c208db125b4674070842fadd7cb8f03df6169892e6ec4",
+   "sha256": "0ebd079e2317fb8b148ad2f1048136f5ea8e666a65897436395378b678addd39",
    "bytes": 1000
   },
   {
@@ -117,19 +117,19 @@
   {
    "role": "output",
    "path": "diagnose/self_diagnosis_report.json",
-   "sha256": "0944b3e0d2435e102dd3392dd8c26e9f08a12f17d4d0d0ada0ef73be6d56acc6",
+   "sha256": "8f991c6d0ed33e0362d4da68d0ae70d05d12d29115c69966c0bb2844e1deb4ca",
    "bytes": 3678
   },
   {
    "role": "output",
    "path": "diagnose/self_diagnosis_report.md",
-   "sha256": "b23e15940979b9c9289aab08e7024a418c6ac410dece6fcc4d7ec37955c22381",
+   "sha256": "36e5288269808120c1a15b53466886e0cbc205c96d8ea6b0decc0a5e988ba297",
    "bytes": 1456
   },
   {
    "role": "output",
    "path": "diagnose/capability_gap_registry.json",
-   "sha256": "751d315345d93b51ac715153e067912be81466db3313e822a0dde05e4ab76283",
+   "sha256": "77696da5f0bf26089b378046e131f5921830f2c312d6cffaf0a44de37cfe2a91",
    "bytes": 474
   },
   {
@@ -165,7 +165,7 @@
   {
    "role": "output",
    "path": "validity/test-quality-report.md",
-   "sha256": "471185752032f74f270a2d1381524250d649adfe0dff7f2c2c902570d93c39d6",
+   "sha256": "dbe640b9b85d57240ea5bbf19f404c2bbf94e4243e5b48909ae163fdb36cfd35",
    "bytes": 3318
   },
   {
@@ -193,5 +193,5 @@
    "bytes": 30008
   }
  ],
- "manifest_digest": "sha256:34ae66bbc0e33ec8"
+ "manifest_digest": "sha256:d9a75577b38b8e66"
 }
