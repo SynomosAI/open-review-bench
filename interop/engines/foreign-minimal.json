@@ -25,8 +25,8 @@
    "interop\\engine.py",
    "--emit"
   ],
-  "started_at": "2026-12-08T23:44:56+0800",
-  "finished_at": "2026-12-08T23:44:56+0800",
+  "started_at": "2026-12-09T00:05:30+0800",
+  "finished_at": "2026-12-09T00:05:30+0800",
   "exit_code": null,
   "execution_successful": true
  },
@@ -48,7 +48,7 @@
   "written by the author of ORB, so it is a second opinion from the same desk, not an outside one",
   "this report is written by the process it describes, so its own exit status is not observable from inside; that is why invocation.exit_code is null"
  ],
- "produced_at": "2026-12-08T23:44:56+0800",
+ "produced_at": "2026-12-09T00:05:30+0800",
  "signature": null,
  "result_fingerprint": {
   "orb/verdict/v1": "438697740cd23422dfcb8287b8ca6c2a376bbc3bc3a9caefd1961ed21b9c06c3"

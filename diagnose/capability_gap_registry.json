@@ -1,15 +1,6 @@
 {
- "generated_at": "2026-12-09T00:04:26+0800",
+ "generated_at": "2026-12-09T00:06:26+0800",
  "gaps": [
-  {
-   "id": "GAP-5ED1BD",
-   "priority": "P1",
-   "check": "coverage is honest",
-   "result": "FAIL",
-   "evidence": "requirements --check rc=2: FAIL R21: acceptance.py has changed since the review recorded its hash - re-sign with a reason or withdraw the verdict",
-   "remedy": "recount with `python requirements/requirements.py --check` and update coverage.json to the number the tree has",
-   "needs": "self"
-  },
   {
    "id": "GAP-8E750B",
    "priority": "P1",
@@ -18,15 +9,6 @@
    "evidence": "checkpoints.jsonl has 1 row: the checkpoint chain has never been extended; records/all.jsonl has 6 rows: every verdict here is the same afternoon; interop/filed.jsonl is empty: no outside filing has ever been received",
    "remedy": "extend a checkpoint after the next real run; the chain has one link and proves nothing yet",
    "needs": "outside"
-  },
-  {
-   "id": "GAP-928C92",
-   "priority": "P1",
-   "check": "pages agree with scripts",
-   "result": "FAIL",
-   "evidence": "repo: | acceptance stations defined (last run: `acceptance_report.md`) | 68 |",
-   "remedy": "rerun `panorama.py`, `zh_cover.py --write`, `outward_check.py`, `docs/number_check.py`, then re-check",
-   "needs": "self"
   }
  ]
 }
