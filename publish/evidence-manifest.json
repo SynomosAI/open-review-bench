@@ -45,13 +45,13 @@
   {
    "role": "input",
    "path": "interop/engines/foreign-minimal.json",
-   "sha256": "efbda9c67ba1f742995000ffdbc1da409e907f4c826181ce78a38ebb41e5510f",
+   "sha256": "afbacb211ee274f47eb06d23460da5a85c728b3ae834fa384c3e7b7d8ec9e3ec",
    "bytes": 2159
   },
   {
    "role": "input",
    "path": "interop/engines/orb-adapter.json",
-   "sha256": "512545f2c853197f350f44e53aaf7b321be51fc3b135eb0e2c182bfb91e64aa7",
+   "sha256": "16abe27123afe485350b1ec74bccde8c26a729b09db4279cad29072e60d54c6b",
    "bytes": 2582
   },
   {
@@ -193,5 +193,5 @@
    "bytes": 30008
   }
  ],
- "manifest_digest": "sha256:707e3e0f15027ce2"
+ "manifest_digest": "sha256:c8ea4973cb1fdc85"
 }
