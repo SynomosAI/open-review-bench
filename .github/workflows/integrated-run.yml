@@ -88,10 +88,15 @@ jobs:
         if: github.event_name == 'issues'
         env:
           GH_TOKEN: ${{ github.token }}
+          # The issue number and the repository name arrive through env: for the same reason the
+          # recorder does: an expression inside a run block is replaced before bash sees it.
+          ISSUE: ${{ github.event.issue.number }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
         run: |
-          gh issue comment ${{ github.event.issue.number }} --repo ${{ github.repository }} --body "Integrated run record
+          gh issue comment "$ISSUE" --repo "$REPO" --body "Integrated run record
 
-          - Layer 0 provenance: PASS (sha ${{ github.sha }})
+          - Layer 0 provenance: PASS (sha $SHA)
           - Layer 1 instrument: PASS within scope (AITB demo green, selftest red as designed)
           - Layer 2 cases: $(cat /tmp/layer2.txt)
           - Layer 3 silent failures: catalog integrity verified (manifest checksums match)

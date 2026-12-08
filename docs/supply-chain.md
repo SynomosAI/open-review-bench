@@ -89,3 +89,41 @@ done nothing wrong except write `@v45` instead of a sha.
 - **No protection against a maintainer who is the attacker.** Rules 1–3 assume the people behind the
   refs are honest and the refs are what moves. xz is the counter-example, and no file in this
   repository fixes it.
+
+## The rest of the chain: what a workflow does with what it is handed
+
+A pinned action is a statement about which code runs. It says nothing about the values that code is
+given, and a workflow file is a program whose argument is whatever a stranger typed into an issue.
+
+Round 27 read the five workflows and found four expressions substituted straight into a `run:` block,
+one of them `github.event.issue.title` — the field a stranger fills in. GitHub replaces that expression
+**before** bash parses the script, so a title containing `"; curl … | sh; #` is not a title. The
+recorder now passes every event value through `env:` and reads it quoted, and flattens newlines so one
+issue cannot become three lines on the report wall that look like separate records.
+
+`workflows/audit.py --check` makes that a rule instead of a habit. It refuses:
+
+- an expression that can carry text chosen outside this repository, inside a `run:` block — including
+  the one-line `run: echo ${{ … }}` form, which is the shape that gets past people who know better;
+- `contents: write` in a file with no `# write-reason:` line saying what the token is for;
+- a `git push` in a file with no `# write-back:` line saying what the push changes and how the census
+  catches up with it;
+- `pull_request_target` in a file that also holds write permission, which is the pattern where a
+  fork's code runs with the base repository's token.
+
+The audit reads the YAML as text and tracks indentation, because there is no YAML parser in
+`requirements.txt` and adding a dependency to read five files would be a dependency bought to avoid a
+loop. That is a limitation with a shape: a `run:` value built by a YAML anchor, or a workflow generated
+at run time, is outside what it can see. The eight self-checks in the audit are all doctored copies —
+each refusal is proven on a file that is not in this repository, and one case proves the *allowed*
+shape passes, because a rule that refuses everything proves nothing.
+
+## The one workflow that writes, and why it is allowed to
+
+`record-issue.yml` appends one line to `REPORTS.md` when an issue is opened, with `contents: write` and
+a `git push`. That makes HEAD a commit the census does not describe — `publish_parity` compares the
+inventory against the commit the inventory *names*, not against HEAD, so the gap is reported rather
+than hidden, and the next census freeze covers it. The file says both of those things in a
+`# write-reason:` and a `# write-back:` line, because a robot with a write token has to explain itself
+where the next reader will be standing.
+

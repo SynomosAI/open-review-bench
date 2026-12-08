@@ -2668,6 +2668,27 @@
           "why": "first binding, on the commit that puts census_commit and run_id inside the signed field list"
         }
       ]
+    },
+    {
+      "id": "R78",
+      "outcome": "O3",
+      "task": "a workflow's argument is whatever a stranger typed",
+      "requirement": "workflows/audit.py refuses, in the five workflow files, an expression that can carry text chosen outside this repository written inside a run block (the substitution happens before the shell parses, so the value is code); contents: write with no `# write-reason:` line; a git push with no `# write-back:` line; and pull_request_target in a file that also holds write permission. Each refusal is proven on a doctored copy, and one case proves the env: shape passes, because a rule that refuses everything proves nothing",
+      "deliverable": "workflows/audit.py",
+      "command": "python workflows/audit.py --selftest",
+      "review_scope": "eight self-checks, one per refusal plus two allowed shapes; the acceptance station runs --check and --selftest on the real tree and requires both to pass, so the rule is applied to the workflows this repository ships and not only to fixtures",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine: the workflows and the audit are both in this repository, and the audit reads text, so the result does not depend on a parser's version. Not an outside review and not a security audit",
+      "verified_on": "2026-12-09",
+      "sha256": "d57fde1822feff504b89216423d1e883e70812398c3b95427ae2408b02e958b7",
+      "status": "EXPERIMENTAL",
+      "reviewed_on": "2026-12-09",
+      "history": [
+        {
+          "on": "2026-12-09",
+          "why": "written in round 27 after reading the only workflow that writes back and finding four event expressions pasted into its run block, one of them the issue title"
+        }
+      ]
     }
   ]
 }

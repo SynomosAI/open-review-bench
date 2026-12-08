@@ -1755,6 +1755,11 @@ def s_supply():
     """
     a = run([PY, os.path.join("supply", "supply.py"), "--check"])
     b = run([PY, os.path.join("supply", "supply.py"), "--selftest"])
+    # A pinned action is only half the chain: what the workflow does with the values it is handed
+    # decides whether an issue title is a string or a command. Round 27 found four expressions
+    # pasted into run blocks, one of them a stranger's title.
+    w = run([PY, os.path.join("workflows", "audit.py"), "--check"])
+    ws = run([PY, os.path.join("workflows", "audit.py"), "--selftest"])
     # a copy on disk whose action is pinned to a tag must be refused
     tmp = os.path.join(HERE, "_acc", "supply")
     os.makedirs(tmp, exist_ok=True)
@@ -1771,14 +1776,19 @@ def s_supply():
     req = open(os.path.join(HERE, "requirements.txt"), encoding="utf-8").read()
     floor = [l.strip() for l in req.split("\n")
              if l.strip() and not l.strip().startswith("#") and "==" not in l]
-    ok = a["rc"] == 0 and b["rc"] == 0 and refused and not floor
+    ok = a["rc"] == 0 and b["rc"] == 0 and refused and not floor and w["rc"] == 0 and ws["rc"] == 0
     note = ("3 named dependenc(ies), 3 known-unpinned, 7 self-checks, a tag ref refused on disk, "
-            "and no floor in requirements.txt" if ok
+            "no floor in requirements.txt, and 5 workflow(s) with no untrusted expression in a run "
+            "block, no writing token without a written reason and no push without a write-back note"
+            if ok
             else "; ".join(x for x in [(a["out"] + a["err"]).strip()[-100:],
                                        (b["out"] + b["err"]).strip()[-100:],
+                                       (w["out"] + w["err"]).strip()[-160:],
+                                       (ws["out"] + ws["err"]).strip()[-100:],
                                        "refused=%s" % refused,
                                        "floors=%r" % (floor[:3],)] if x))
-    return ok, note, {"check": a["rc"], "selftest": b["rc"], "refused": refused}
+    return ok, note, {"check": a["rc"], "selftest": b["rc"], "refused": refused,
+                      "workflows": w["rc"], "workflow_selftest": ws["rc"]}
 
 
 def s_exit():
