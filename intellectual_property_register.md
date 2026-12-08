@@ -45,9 +45,9 @@ These are the files whose change is a decision rather than an edit. Each carries
 | asset | sha256 |
 |---|---|
 | LICENSE | `f8d6b50453ec0cf5` |
-| acceptance.py | `d97b01a27b2de903` |
-| requirements/requirements.json | `5e8464818393c5e6` |
-| trust/registry.json | `29ff5f78361b1263` |
+| acceptance.py | `0a95555d391fd11a` |
+| requirements/requirements.json | `bce63f983e64ff54` |
+| trust/registry.json | `0a4f5d8ee38356b3` |
 | trust/keys/report-signing-2026.pub.pem | `b24e8cce3cf4923a` |
 | uncertainty/state_machine.json | `de789a7ec4bcbb26` |
 | ip/classify.json | `87bc4cd050beb6af` |
