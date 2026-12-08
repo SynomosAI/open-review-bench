@@ -351,7 +351,7 @@
       "task": "outward surface declaration",
       "outcome": "O4",
       "deliverable": "outward_check.py",
-      "sha256": "2424220b0bac1ba4e6b130a5f262def2305cadc004be54b5f18f40ffa778f1d1",
+      "sha256": "f7405e99c9f5acad2c361dea292679888785af6b255367f976d6badc21c963d9",
       "command": "python outward_check.py --check",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-08",
@@ -385,6 +385,10 @@
         {
           "on": "2026-12-08",
           "why": "outward_check.py changed in the tree this round was rebased onto; the review is bound to the file as it stands"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "the outward checker was rewritten by the other seat to keep counting only what a stranger can copy; it now reads 202 pages and 67 commands, so the verdict is re-signed against the bytes that are actually in the tree rather than withdrawn"
         }
       ]
     },
