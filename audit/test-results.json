@@ -1,5 +1,5 @@
 {
- "commit": "bc49a5ff6b96f9120ab392df84907680f807dbad",
+ "commit": "674970bdfe8af2205322792f4b07166c8d04c3eb",
  "commit_source": "publish/inventory.json",
  "total": 56,
  "passed": 56,
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "279 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "280 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -204,7 +204,7 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "279 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "280 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
@@ -312,7 +312,7 @@
    "n": 51,
    "station": "a report must name the commit it ran on",
    "ok": true,
-   "detail": "the report names 9a666ac29521, tree dirty, run local-2026-12-08T12:55:50+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
+   "detail": "the report names 9a666ac29521, tree dirty, run local-2026-12-08T12:59:03+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
   },
   {
    "n": 52,
@@ -324,7 +324,7 @@
    "n": 53,
    "station": "a report does not become reviewed by being written",
    "ok": true,
-   "detail": "15 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 11 cases in the selftest"
+   "detail": "16 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 11 cases in the selftest"
   },
   {
    "n": 54,

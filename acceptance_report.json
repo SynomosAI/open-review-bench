@@ -1,6 +1,6 @@
 {
  "schema": "orb.acceptance/2",
- "at": "2026-12-08T13:01:28+0800",
+ "at": "2026-12-08T13:10:57+0800",
  "binding": {
   "rule_version": "rules-18240750",
   "rules": [
@@ -26,15 +26,15 @@
   },
   "environment_fingerprint": "env-2f033377",
   "plan_hash": "sha256:46f2b6b46820f7b3",
-  "tested_commit_sha": "9a666ac29521d3ff6f16fe48de6ece1a7af271c4",
-  "tree_dirty": true,
-  "run_id": "local-2026-12-08T12:59:03+0800",
+  "tested_commit_sha": "14e9d9d7c4fb684c1f53e320cb4478094ea0a9e1",
+  "tree_dirty": false,
+  "run_id": "local-2026-12-08T13:09:16+0800",
   "workflow": null,
   "ref": null,
   "python": "3.12.10",
   "platform": "win32",
-  "started_at": "2026-12-08T12:59:03+0800",
-  "finished_at": "2026-12-08T13:01:28+0800"
+  "started_at": "2026-12-08T13:09:16+0800",
+  "finished_at": "2026-12-08T13:10:57+0800"
  },
  "status_counts": {
   "PASS": 56,
@@ -275,9 +275,9 @@
    "station": "lifecycle increment",
    "status": "PASS",
    "ok": true,
-   "detail": "279 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "280 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 279,
+    "events": 280,
     "problems": 0
    }
   },
@@ -434,9 +434,9 @@
    "station": "a report can be corrected without erasing it",
    "status": "PASS",
    "ok": true,
-   "detail": "279 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "280 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 279,
+    "events": 280,
     "problems": 0
    }
   },
@@ -644,7 +644,7 @@
    "station": "a report must name the commit it ran on",
    "status": "PASS",
    "ok": true,
-   "detail": "the report names 9a666ac29521, tree dirty, run local-2026-12-08T12:55:50+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
+   "detail": "the report names 9a666ac29521, tree dirty, run local-2026-12-08T12:59:03+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
    "extra": {
     "selftest": 0,
     "structure": 0,
@@ -666,7 +666,7 @@
     "files": 29,
     "refused_drop": true,
     "refused_run": true,
-    "tree_problems_at_this_moment": "sha, so the manifest belongs to another run\n29 files (8 input, 19 output, 2 log), subject on a422caa22867; 20 problem(s)"
+    "tree_problems_at_this_moment": "29 files (8 input, 19 output, 2 log), subject on 9a666ac29521; 0 problem(s)"
    }
   },
   {
@@ -674,11 +674,11 @@
    "station": "a report does not become reviewed by being written",
    "status": "PASS",
    "ok": true,
-   "detail": "15 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 11 cases in the selftest",
+   "detail": "16 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 11 cases in the selftest",
    "extra": {
     "selftest": 0,
     "check": 0,
-    "steps": 15,
+    "steps": 16,
     "refused_jump": true,
     "refused_evidence": true,
     "refused_agent": true
