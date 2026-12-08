@@ -26,6 +26,11 @@ SKIP_DIRS = ("_remote", "_acc", "_local", "out", "out_nine", "imports", "import"
 URL_RE = re.compile(r"https?://[^\s<>)\]\|`\"']+")
 CMD_RE = re.compile(r"python3? ([a-z0-9_./-]+\.py)((?: [^\n`|]*)?)")
 
+# What this page declared until 2026-12-08, kept as a named constant rather than a sentence:
+# the correction is about a specific number that moved, and a correction that has been edited
+# into its own new number is not a correction any more.
+DECLARED_COMMANDS_UNTIL_20261208 = 140
+
 
 def docs():
     for base, dirs, files in os.walk(HERE):
@@ -40,6 +45,21 @@ def render_doc(d):
     it said 54 pages while the surface was 62 - the page about the surface understated the surface."""
     urls = d["urls"]["by_domain"]
     rows = "\n".join("| %s | %d |" % (k, v) for k, v in sorted(urls.items(), key=lambda kv: -kv[1]))
+    # The command count read 140 until 2026-12-08, when the rule changed: a command counts only
+    # inside a code block. It has not read 140 since. A reader who saw that number is owed the
+    # correction, not a smaller number arriving without one.
+    correction = (
+        "A correction, named rather than absorbed: on 2026-12-08 this page declared **%d commands**\n"
+        "and it declares **%d** today. The gap is not %d commands that went away. It is %d sentences\n"
+        "about commands that stopped being counted as commands, because a command now counts only\n"
+        "where a reader can copy it. Nothing a stranger could type changed that day, and every page\n"
+        "this repository published before that day is still there. What changed is the count, and a\n"
+        "count that falls between two visits with nothing said between them is exactly the silence\n"
+        "this page exists to break.\n\n"
+        % (DECLARED_COMMANDS_UNTIL_20261208, d["commands"]["count"],
+           DECLARED_COMMANDS_UNTIL_20261208 - d["commands"]["count"],
+           DECLARED_COMMANDS_UNTIL_20261208 - d["commands"]["count"])
+    )
     return (
         "# The outward surface, as a list\n\n"
         "`outward/surfaces.json` is the declared set of everything this repository shows a stranger:\n"
@@ -49,6 +69,7 @@ def render_doc(d):
         "without anything a stranger could type changing. Neither the file nor this page is\n"
         "maintained by hand - `python outward_check.py` derives both from the repository, and `--check`\n"
         "fails when they differ.\n\n"
+        "%s"
         "Today the declaration is **%d pages, %d URLs, %d commands**. Counts by domain:\n\n"
         "| domain | URLs |\n|---|---|\n%s\n\n"
         "The `translate.goog` entries are the machine-translation entry points listed on each\n"
@@ -67,7 +88,7 @@ def render_doc(d):
         "with the reason, so the receipt is always complete about what was asked and honest about what\n"
         "was not answered.\n\n"
         "This page is generated. Editing it by hand fails the check on the next run.\n"
-        % (d["pages"]["count"], d["urls"]["count"], d["commands"]["count"], rows)
+        % (correction, d["pages"]["count"], d["urls"]["count"], d["commands"]["count"], rows)
     )
 
 

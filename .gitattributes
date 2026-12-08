@@ -16,3 +16,20 @@
 # endings produces a file the proof no longer matches, so these are stored and
 # written verbatim.
 uc30/uc30_anchor_*.txt -text
+
+# The same failure, one class of file further on: everything this repository hashes.
+#
+# Found on 2026-12-08 by cloning this repository fresh on Windows with
+# core.autocrlf=true and running acceptance.py --ci: 52 of 55 stations passed, and
+# all three of the reds were a hash. uc30/check_uc30.py checked out with CRLF
+# hashes to 72761237a5f4 while the rule register records 08218a73b67b, so the
+# station that guards rule versions read a file nobody had edited as an edit of a
+# rule, and the two stations built on that verdict followed it. Every Linux CI run
+# is green, because nothing on Linux rewrites a line ending: the stranger who
+# clones on Windows was the only person who could have seen it.
+#
+# -text on every path means: store and check out exactly the bytes in the blob.
+# A file whose bytes are hashed somewhere in this repository cannot be a file whose
+# checkout depends on a client setting. The per-file rules above are kept because
+# they say why each was found; this rule is what makes the next one not happen.
+* -text
