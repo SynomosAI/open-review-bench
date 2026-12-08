@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T02:20:52+0800",
+ "generated_at": "2026-12-09T02:21:24+0800",
  "checks": [
   {
    "check": "core modules run",
@@ -74,8 +74,8 @@
   {
    "check": "pages agree with scripts",
    "question": "do the numbers on the pages match the scripts that own them?",
-   "result": "FAIL",
-   "detail": "repo: | acceptance stations defined (last run: `acceptance_report.md`) | 70 |",
+   "result": "PASS",
+   "detail": "retyped numbers and page counts agree with the scripts that own them",
    "evidence": {}
   },
   {
@@ -91,8 +91,7 @@
   }
  ],
  "results": {
-  "PASS": 8,
-  "FAIL": 1,
+  "PASS": 9,
   "GAP": 1
  },
  "gaps": [
@@ -104,18 +103,9 @@
    "evidence": "checkpoints.jsonl has 1 row: the checkpoint chain has never been extended; records/all.jsonl has 6 rows: every verdict here is the same afternoon; interop/filed.jsonl is empty: no outside filing has ever been received",
    "remedy": "extend a checkpoint after the next real run; the chain has one link and proves nothing yet",
    "needs": "outside"
-  },
-  {
-   "id": "GAP-928C92",
-   "priority": "P1",
-   "check": "pages agree with scripts",
-   "result": "FAIL",
-   "evidence": "repo: | acceptance stations defined (last run: `acceptance_report.md`) | 70 |",
-   "remedy": "rerun `panorama.py`, `zh_cover.py --write`, `outward_check.py`, `docs/number_check.py`, then re-check",
-   "needs": "self"
   }
  ],
- "headline": "8 of 10 checks pass; 2 open finding(s), 0 of them P0",
+ "headline": "9 of 10 checks pass; 1 open finding(s), 0 of them P0",
  "what_this_cannot_find": [
   "a gap nobody wrote a check for: a missing check is invisible to a checker",
   "whether the checks themselves are the right ones -- they encode one maintainer's view",

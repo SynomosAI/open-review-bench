@@ -1,11 +1,11 @@
 {
  "note": "One row per tracked file: what class it is in, what licence it carries, who first committed it, and for generated files the command that wrote it. Rendered by `python ip/ip.py --render`; --check refuses a stale copy.",
- "files": 657,
+ "files": 661,
  "by_kind": {
   "generated": 42,
   "licence": 1,
   "manifest": 1,
-  "original": 613
+  "original": 617
  },
  "rows": [
   {
@@ -565,6 +565,34 @@
   },
   {
    "path": "cite/anchor/ORB-REPORT-0001.tsr",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "cite/anchor/ca/DigiCertTrustedG4RSA4096SHA256TimeStampingCA.crt",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "cite/anchor/ca/DigiCertTrustedRootG4.crt",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "cite/anchor/ca/README.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "cite/chain.py",
    "kind": "original",
    "licence": "MIT",
    "author": "Steven Zhao",

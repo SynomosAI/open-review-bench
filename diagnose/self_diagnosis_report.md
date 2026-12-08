@@ -1,8 +1,8 @@
 # Self-diagnosis
 
-Generated at 2026-12-09T02:20:52+0800 by `python diagnose/diagnose.py --write`.
+Generated at 2026-12-09T02:21:24+0800 by `python diagnose/diagnose.py --write`.
 
-**8 of 10 checks pass; 2 open finding(s), 0 of them P0**
+**9 of 10 checks pass; 1 open finding(s), 0 of them P0**
 
 | check | result | what it found |
 |---|---|---|
@@ -14,7 +14,7 @@ Generated at 2026-12-09T02:20:52+0800 by `python diagnose/diagnose.py --write`.
 | schema and report agree | PASS | schema orb-report/1.0: every required field present; 1 extra field(s) declared here |
 | nothing grants itself | PASS | no report or record claims an authorisation |
 | coverage is honest | PASS | 135 scripts, 69 governed, 66 declared out of scope |
-| pages agree with scripts | **FAIL** | repo: / acceptance stations defined (last run: `acceptance_report.md`) / 70 / |
+| pages agree with scripts | PASS | retyped numbers and page counts agree with the scripts that own them |
 | ledgers are growing | **GAP** | checkpoints.jsonl has 1 row: the checkpoint chain has never been extended; records/all.jsonl has 6 rows: every verdict here is the same afternoon; interop/filed.jsonl is empty: no outside filing has ever been received |
 
 ## What this cannot find
