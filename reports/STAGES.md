@@ -24,6 +24,7 @@ Three marks, in order: `draft`, `verified`, `reviewed`. Each names different wor
 | 2026-12-08T13:20:49+0800 | `43a1fb41bf1a` | verified | verified | the maintainer | the battery grew the retention station and the report was rebuilt, republished and signed over the tree this round rebas |
 | 2026-12-08T13:25:01+0800 | `6baa564c6abc` | verified | verified | the maintainer | the battery grew the retention station and the report was rebuilt, republished and signed over the tree this round rebas |
 | 2026-12-08T15:09:11+0800 | `08191ef92d72` | verified | verified | the maintainer | the tree keeps the report the workflow wrote at 08191ef, and the manifest is re-stated over those bytes |
+| 2026-12-08T15:13:11+0800 | `08191ef92d72` | verified | verified | the maintainer | the tree keeps the report the workflow wrote at 08191ef, and the manifest is re-stated over those bytes |
 
 Now: **verified** on `08191ef92d72`.
 

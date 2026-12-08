@@ -5,7 +5,7 @@
  "engine_version": "0.3.0",
  "operator": "self",
  "rules_id": "uc30-record/1.1",
- "rules_digest": "sha256:513453b21a9e3b76d95af94ae192b9837fae138a260c1395ee2e4f4420af7e6b",
+ "rules_digest": "sha256:5c5de307b1af0243b5177b695f8740f509bf4d8c47f492167dc3a8e7d2c11208",
  "subject": "the acceptance run written at 2026-12-08T05:25:52+0000, 56 stations",
  "subject_digest": "sha256:5f0be495acfadb24fb467604bc2d1e336c2d956de6afaa9aeeaf2efd4bdd3ec1",
  "subject_canonical": "sha256:e1b25a75c82f9e993a2d9030a7f04391840ffba9ea4e100dde9f5c4960c44d60",
@@ -20,21 +20,21 @@
   },
   {
    "name": "reports/ORB-REPORT-0001.json",
-   "sha256": "sha256:513453b21a9e3b76d95af94ae192b9837fae138a260c1395ee2e4f4420af7e6b",
+   "sha256": "sha256:5c5de307b1af0243b5177b695f8740f509bf4d8c47f492167dc3a8e7d2c11208",
    "hashes": {
-    "sha256": "513453b21a9e3b76d95af94ae192b9837fae138a260c1395ee2e4f4420af7e6b",
-    "sha512": "9cd230e2be4de0f7234e114e1e6c42eb9642c8fac5f7a42d44406cbecbefe29c410ca1692b0e197ec84e656876ada981de5db507a73642aa6472a8371f5e4c3a"
+    "sha256": "5c5de307b1af0243b5177b695f8740f509bf4d8c47f492167dc3a8e7d2c11208",
+    "sha512": "4d73d5b750e1e1fc7c1c6e6cac4029eaf04a7b4c32989fe010419d483323045b8277006180c2fa4c16d4aed3f938f0243a8ab454111966fb932a5714a354e2ff"
    }
   }
  ],
  "invocation": {
   "command": [
    "python",
-   "interop\\engine.py",
+   "interop/engine.py",
    "--emit"
   ],
-  "started_at": "2026-12-08T15:09:10+0800",
-  "finished_at": "2026-12-08T15:09:10+0800",
+  "started_at": "2026-12-08T15:13:11+0800",
+  "finished_at": "2026-12-08T15:13:11+0800",
   "exit_code": null,
   "execution_successful": true
  },
@@ -58,9 +58,9 @@
   "the second subject is the report whose rules produced the verdict, not a second thing evaluated",
   "this report is written by the process it describes, so its own exit status is not observable from inside"
  ],
- "produced_at": "2026-12-08T15:09:10+0800",
+ "produced_at": "2026-12-08T15:13:11+0800",
  "signature": null,
  "result_fingerprint": {
-  "orb/verdict/v1": "0522f4495ca338abb50cef1a30e6a3724de8339455d5061e990d497bb8f70def"
+  "orb/verdict/v1": "63cf0f03b0be7c868b97507c33e0e93e652d069bce9bb44894f938bb18060225"
  }
 }

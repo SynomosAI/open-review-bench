@@ -344,8 +344,9 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 282 | 2026-12-08T13:20:36+0800 | republished | `sha256:68194c972545` | the battery grew a retention station and the report is re-stated over the tree this round  |
 | 283 | 2026-12-08T13:24:55+0800 | republished | `sha256:ffa2ecc69f09` | the battery grew a retention station and the report is re-stated over the tree this round  |
 | 284 | 2026-12-08T15:08:56+0800 | republished | `sha256:513453b21a9e` | the tree now keeps the report the workflow wrote at 08191ef |
+| 285 | 2026-12-08T15:13:05+0800 | republished | `sha256:5c5de307b1af` | the tree keeps the report the workflow wrote |
 
-284 events, 284 of them publications. A publication without a reason is refused by
+285 events, 285 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections
