@@ -2,7 +2,7 @@
  "note": "sha256 of the assets that carry the project's identity and its checked promises. Moving one is a decision: --freeze-core with a reason, so the change is signed rather than merely saved.",
  "frozen": {
   "LICENSE": "f8d6b50453ec0cf5cc662a50c1a2dd3b0192a31ee0b3601fa9ecc0e7aef2e73a",
-  "acceptance.py": "73ca4cadc716f2862a79f487ed5f31eab998da4f1ba52747d6623b32eea47c87",
+  "acceptance.py": "bd56b44be20ca3824b15fd2f9d64261459ad6f6d18d9cd7c97b3a5eb6a80891f",
   "requirements/requirements.json": "316a1d90c4f1cbec8133c08e945824241c4a820772aa99392940106e4531763f",
   "trust/registry.json": "1cae3e6767b260c7f4ac68ec6cd70a44f584515f24b8a949ff109eab4690d6f1",
   "trust/keys/report-signing-2026.pub.pem": "b24e8cce3cf4923a2e3737141bbf1b8514063bebbcc40ce05d920393ae9b7d50",

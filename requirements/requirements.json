@@ -870,7 +870,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "73ca4cadc716f2862a79f487ed5f31eab998da4f1ba52747d6623b32eea47c87",
+      "sha256": "bd56b44be20ca3824b15fd2f9d64261459ad6f6d18d9cd7c97b3a5eb6a80891f",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-08",
@@ -1184,6 +1184,10 @@
         {
           "on": "2026-12-08",
           "why": "station 65 added: the dataset export is judged on nine mutated tables and a card that overclaims"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "station 65 loads the exporter by path; the station list is unchanged and the bytes moved"
         }
       ]
     },
