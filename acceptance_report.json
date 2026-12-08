@@ -1,16 +1,16 @@
 {
  "schema": "orb.acceptance/2",
- "at": "2026-12-08T02:07:51+0000",
+ "at": "2026-12-08T10:47:05+0800",
  "binding": {
-  "rule_version": "rules-59e3273b",
+  "rule_version": "rules-b3a1f8d7",
   "rules": [
    {
     "path": "acceptance.py",
-    "sha256": "169111089bbe8bc2c070d1eca3fa06189a05b89deb14bc5b5aa66945a5cf5bb5"
+    "sha256": "67cfabf2dfcf082b20bb21af8166cba3fec5ef831e0a9dbb7b99dc6df4ed7cc8"
    },
    {
     "path": "requirements/requirements.json",
-    "sha256": "9fe0af9f9d6ba6f1e3f82b6e51bfecb549e51e6818630858fecf3b6b6ad0987d"
+    "sha256": "6777996593f2c571fbdb2b7839b10674b72eded4512ce378637ee88f0b93d0c2"
    },
    {
     "path": "governance/rule_changes.json",
@@ -19,25 +19,25 @@
   ],
   "environment": {
    "implementation": "CPython",
-   "version": "3.14.4",
-   "platform": "linux",
-   "machine": "x86_64",
+   "version": "3.12.10",
+   "platform": "win32",
+   "machine": "AMD64",
    "encoding": "utf-8"
   },
-  "environment_fingerprint": "env-d4de7712",
-  "plan_hash": "sha256:91ae7bd172ba8b8a",
-  "tested_commit_sha": "873f36c3d669008c49c122ee3a7505a77c3b4eb3",
-  "tree_dirty": false,
-  "run_id": "47968229477",
-  "workflow": "selftest",
-  "ref": "refs/heads/main",
-  "python": "3.14.4",
-  "platform": "linux",
-  "started_at": "2026-12-08T02:07:32+0000",
-  "finished_at": "2026-12-08T02:07:51+0000"
+  "environment_fingerprint": "env-2f033377",
+  "plan_hash": "sha256:46f2b6b46820f7b3",
+  "tested_commit_sha": "7df0e6fa2d2725deb025001c96fd34780c6d258e",
+  "tree_dirty": true,
+  "run_id": "local-2026-12-08T10:45:25+0800",
+  "workflow": null,
+  "ref": null,
+  "python": "3.12.10",
+  "platform": "win32",
+  "started_at": "2026-12-08T10:45:25+0800",
+  "finished_at": "2026-12-08T10:47:05+0800"
  },
  "status_counts": {
-  "PASS": 55,
+  "PASS": 56,
   "FAIL": 0,
   "NOT_APPLICABLE": 0,
   "UNKNOWN": 0,
@@ -49,7 +49,7 @@
    "station": "environment",
    "status": "PASS",
    "ok": true,
-   "detail": "python 3.14.4, cryptography 51.0.1",
+   "detail": "python 3.12.10, cryptography 49.0.0",
    "extra": {}
   },
   {
@@ -275,9 +275,9 @@
    "station": "lifecycle increment",
    "status": "PASS",
    "ok": true,
-   "detail": "265 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "268 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 265,
+    "events": 268,
     "problems": 0
    }
   },
@@ -434,9 +434,9 @@
    "station": "a report can be corrected without erasing it",
    "status": "PASS",
    "ok": true,
-   "detail": "265 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "268 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 265,
+    "events": 268,
     "problems": 0
    }
   },
@@ -445,10 +445,10 @@
    "station": "audit describes the run",
    "status": "PASS",
    "ok": true,
-   "detail": "6 audit files, commit 74e97a2, 55 stations; 0 problems, 32/54 stations agree",
+   "detail": "6 audit files, commit 4ab8a49, 56 stations; 0 problems, 32/55 stations agree",
    "extra": {
     "files": 6,
-    "stations": 55
+    "stations": 56
    }
   },
   {
@@ -480,7 +480,7 @@
    "station": "a part may not grow without saying what it costs",
    "status": "PASS",
    "ok": true,
-   "detail": "73 modules, 3 core, 36 uncovered, 42 debt; 0 problem; self-test 9/9",
+   "detail": "74 modules, 3 core, 36 uncovered, 42 debt; 0 problem; self-test 9/9",
    "extra": {}
   },
   {
@@ -630,7 +630,7 @@
    "station": "a module is where its record says",
    "status": "PASS",
    "ok": true,
-   "detail": "73 entries, 35 STABLE and 38 EXPERIMENTAL, and three broken records were refused on disk; 6 of 6 fixtures refused",
+   "detail": "74 entries, 35 STABLE and 39 EXPERIMENTAL, and three broken records were refused on disk; 6 of 6 fixtures refused",
    "extra": {
     "check": 0,
     "selftest": 0,
@@ -644,7 +644,7 @@
    "station": "a report must name the commit it ran on",
    "status": "PASS",
    "ok": true,
-   "detail": "the report names c4f36f6c7ccf, tree dirty, run local-2026-12-08T10:04:37+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
+   "detail": "the report names 7df0e6fa2d27, tree dirty, run local-2026-12-08T10:42:01+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
    "extra": {
     "selftest": 0,
     "structure": 0,
@@ -666,7 +666,7 @@
     "files": 29,
     "refused_drop": true,
     "refused_run": true,
-    "tree_problems_at_this_moment": "29 files (8 input, 19 output, 2 log), subject on c4f36f6c7ccf; 0 problem(s)"
+    "tree_problems_at_this_moment": "int, so the manifest belongs to another run\n29 files (8 input, 19 output, 2 log), subject on 873f36c3d669; 23 problem(s)"
    }
   },
   {
@@ -674,11 +674,11 @@
    "station": "a report does not become reviewed by being written",
    "status": "PASS",
    "ok": true,
-   "detail": "9 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 11 cases in the selftest",
+   "detail": "10 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 11 cases in the selftest",
    "extra": {
     "selftest": 0,
     "check": 0,
-    "steps": 9,
+    "steps": 10,
     "refused_jump": true,
     "refused_evidence": true,
     "refused_agent": true
@@ -716,12 +716,28 @@
     "refused_agent": true,
     "refused_vanished": true
    }
+  },
+  {
+   "id": "st-5b3a3b",
+   "station": "a period nobody checks is a sentence",
+   "status": "PASS",
+   "ok": true,
+   "detail": "16 class(es), 0 renewal(s); every file in the tree is covered; 0 problem(s); the floor on a clock, a class with no basis, a policy that leaves files undecided and a class that came due all refused on disk; 18 cases in the selftest",
+   "extra": {
+    "selftest": 0,
+    "check": 0,
+    "cases": 18,
+    "refused_floor_clock": true,
+    "refused_no_basis": true,
+    "refused_uncovered": true,
+    "refused_due": true
+   }
   }
  ],
- "passed": 55,
+ "passed": 56,
  "skipped": 0,
  "failed": 0,
  "not_applicable": 0,
  "answered_not_a_boolean": [],
- "total": 55
+ "total": 56
 }

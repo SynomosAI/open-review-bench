@@ -1,9 +1,9 @@
 {
  "report_id": "ORB-REPORT-0001",
  "project_id": "SynomosAI/open-review-bench",
- "commit_sha": "485e728de11fbb760a78d192ccc5ccf51262ddd7",
+ "commit_sha": "4ab8a4969c419b70a4df18cb990fcc22988efd07",
  "test_suite": "acceptance",
- "test_engine_version": "acceptance.py as committed at 485e728",
+ "test_engine_version": "acceptance.py as committed at 4ab8a49",
  "rule_version": "uc30-record/1.1",
  "execution_environment": {
   "python": "3.12.10",
@@ -11,7 +11,7 @@
  },
  "evidence_level": "E2",
  "authorization_status": "NOT_GRANTED",
- "timestamp": "2026-12-08T02:07:51+0000",
+ "timestamp": "2026-12-08T10:47:05+0800",
  "limitations": [
   "a maintainer ran this; E3 needs an outside party to repeat it and E4 needs an outside review, and the count of outside records on this bench is 0",
   "a case result says the station held, not that the check is the right check"
@@ -27,7 +27,7 @@
    "test_case_id": "environment",
    "result": "PASS",
    "test_input_hash": "sha256:8b27685fd05ea9a2b6b676469ee954671ce8fb5a2cefea97688db2c9d2efb4f6",
-   "test_output_hash": "sha256:cef76b414bd3dbaaa82b6c034582f2d3d9bc26d944c7200dd9a63c62f2077daf",
+   "test_output_hash": "sha256:06cf12eafdfcef61ad6524c8f346783b20f49076a5a910742c76425eb3d983ff",
    "limitations": []
   },
   {
@@ -132,7 +132,7 @@
    "test_case_id": "lifecycle increment",
    "result": "PASS",
    "test_input_hash": "sha256:70b5bc23c0ebf80acfd69e0e936ace4f6b9bc13de1e4a3b5d642e702b117a4e2",
-   "test_output_hash": "sha256:e8c69c15f5f3c2de368a7807baf570df0c8162554fb801cb0bea3cd4b69ab51d",
+   "test_output_hash": "sha256:eb588e7a796add8964c5e7fb798d3eec71e7fd0a73bb50ce841e6c824eac9484",
    "limitations": []
   },
   {
@@ -251,14 +251,14 @@
    "test_case_id": "a report can be corrected without erasing it",
    "result": "PASS",
    "test_input_hash": "sha256:430601302e8bee874ed379a61a1fcec9ec54d0308326b81a33413fb099b107ea",
-   "test_output_hash": "sha256:e8c69c15f5f3c2de368a7807baf570df0c8162554fb801cb0bea3cd4b69ab51d",
+   "test_output_hash": "sha256:eb588e7a796add8964c5e7fb798d3eec71e7fd0a73bb50ce841e6c824eac9484",
    "limitations": []
   },
   {
    "test_case_id": "audit describes the run",
    "result": "PASS",
    "test_input_hash": "sha256:07e66186940241b7b4b3980ceeed81a85773c1bd3e9888e015e511d8cbba6af9",
-   "test_output_hash": "sha256:52f3d0e49de8e375a40dd41d808d98de1892c3d13ab1b1323fe0fc32c39691bb",
+   "test_output_hash": "sha256:c42d5667e6c789c527002cbfcb32fc4f165b96d6f23fd5eef1542e199d57a124",
    "limitations": []
   },
   {
@@ -286,7 +286,7 @@
    "test_case_id": "a part may not grow without saying what it costs",
    "result": "PASS",
    "test_input_hash": "sha256:6690c5ab5ca3e4a0a01c8e98cd33ab9200e5c2bdd94fa7e7cff87c1b219d15ab",
-   "test_output_hash": "sha256:2310d76e7ef05a980ae1e3bfd53b22a5e444ec2b30e9c0915fd48c3b1cfe6b41",
+   "test_output_hash": "sha256:c63fa94116c5ed5fea78d2b667ee80b8aa284a19e34a38ddc3ac32d9ecb86ec1",
    "limitations": []
   },
   {
@@ -370,14 +370,14 @@
    "test_case_id": "a module is where its record says",
    "result": "PASS",
    "test_input_hash": "sha256:8d6e97de9c175eb521cc8c37b8824a406e906db10d785ee9d2b1fcb75cb1b1d1",
-   "test_output_hash": "sha256:7a27a3b1b81c595d6cba406a4d24e2167f4807e9e637b587b152ced66865fc84",
+   "test_output_hash": "sha256:22ec7a7f0f03445b91e76c23c41efdc20436aa4e34f8bdd976697a36aae59459",
    "limitations": []
   },
   {
    "test_case_id": "a report must name the commit it ran on",
    "result": "PASS",
    "test_input_hash": "sha256:c46d7e0fd0649f535e4d7f4730820d5e35c4891d6ac9efa0b04feb161ce99863",
-   "test_output_hash": "sha256:0069c23adc4213c6c22c943f3d57af42a36100b60cf3e382d29c8a1641bb0934",
+   "test_output_hash": "sha256:3fddd73eb28551ff7441da4e79538a72afd5c3b2f05a1b75028dc84069e8802b",
    "limitations": []
   },
   {
@@ -391,7 +391,7 @@
    "test_case_id": "a report does not become reviewed by being written",
    "result": "PASS",
    "test_input_hash": "sha256:9454769a61936d7c2c32a6273573b74405d7a1dc8305a0f584fe0722c97b2ca6",
-   "test_output_hash": "sha256:485728692f642b3b5304b6b8ca921b7cfd286940ac9bb261c678fac65ca8caff",
+   "test_output_hash": "sha256:1a944835acd2c34507133347e929c57dd3e50715e03172d13e4e5e6cdaf19522",
    "limitations": []
   },
   {
@@ -406,6 +406,13 @@
    "result": "PASS",
    "test_input_hash": "sha256:6f5197a9729289bbf16462a36169fab5093e7278ed47030613886e4ac2009a6f",
    "test_output_hash": "sha256:df55ad0197bf80a6b13555539f5c1ecd9c22898a67daf87f07491af5b6af954b",
+   "limitations": []
+  },
+  {
+   "test_case_id": "a period nobody checks is a sentence",
+   "result": "PASS",
+   "test_input_hash": "sha256:fa30049529d15ebd148171dde552e3f72bfb81bdae65b06a01cc6a50eda63708",
+   "test_output_hash": "sha256:a05b9a846de4e654d57ee64890227b4da4cdd7b831a2c4617d67486b57cc9451",
    "limitations": []
   }
  ],

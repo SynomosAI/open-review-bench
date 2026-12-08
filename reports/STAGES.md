@@ -14,8 +14,9 @@ Three marks, in order: `draft`, `verified`, `reviewed`. Each names different wor
 | 2026-12-08T09:54:48+0800 | `a3f79c2988a5` | verified | verified | maintainer | 55 of 55 pass; the deletion checker's dates are parsed after the lessons scan caught them; one operator ran both instrum |
 | 2026-12-08T10:06:39+0800 | `c4f36f6c7ccf` | verified | verified | maintainer | 55 of 55 pass and the requirement governing the deletion checker is bound to the committed bytes; one operator ran both  |
 | 2026-12-08T10:16:34+0800 | `873f36c3d669` | verified | verified | maintainer | the workflow wrote this report for 873f36c and 55 of 55 passed; the checker recomputed the binding fields, the manifest  |
+| 2026-12-08T10:49:33+0800 | `7df0e6fa2d27` | verified | verified | the maintainer | the retention station joined the battery and the report was rebuilt and republished; seven steps are recorded against th |
 
-Now: **verified** on `873f36c3d669`.
+Now: **verified** on `7df0e6fa2d27`.
 
 ## What the next mark would cost
 

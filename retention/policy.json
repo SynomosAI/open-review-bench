@@ -1,0 +1,102 @@
+{
+  "note": "How long each class of evidence is kept, and why that long. First match wins, top to bottom: the four floor classes come first because they are the most specific promises in this file, and a report that expires on a schedule is a deletion wearing a calendar.",
+  "from": "2026-12-08",
+  "classes": [
+    {
+      "id": "floor-report",
+      "match": "reports/ORB-REPORT-0001.json*",
+      "keep_days": "never",
+      "basis": "the signed report and its signature are what this bench exists to produce; deletion/floor.json already says they do not go, and a period here would contradict it"
+    },
+    {
+      "id": "floor-manifest",
+      "match": "publish/evidence-manifest.json",
+      "keep_days": "never",
+      "basis": "the manifest names the hashes the report was computed over; without it the report is a sentence about nothing in particular"
+    },
+    {
+      "id": "floor-claims",
+      "match": "claims/claims.json",
+      "keep_days": "never",
+      "basis": "the claim ledger is the report's own account of what it does and does not claim; a claim that expires becomes a claim nobody made"
+    },
+    {
+      "id": "floor-design",
+      "match": "deletion/floor.json",
+      "keep_days": "never",
+      "basis": "the floor list itself is the boundary; if the list can expire, the boundary it describes expires with it"
+    },
+    {
+      "id": "claims",
+      "match": "claims/*",
+      "keep_days": "never",
+      "basis": "a receipt is evidence that somebody outside looked, and evidence of an outside look does not stop being true with age; both files are kept whole"
+    },
+    {
+      "id": "deletion-records",
+      "match": "deletion/*.jsonl",
+      "keep_days": "never",
+      "basis": "a tombstone and a retraction are the only record that something left; a record with an expiry is how a deletion becomes an absence again"
+    },
+    {
+      "id": "reports",
+      "match": "reports/*",
+      "keep_days": 3650,
+      "basis": "ten years matches how long a supervisory file is kept in the jurisdictions this bench cites, and there is no reason for a signed artefact to live less long than the file it sits in"
+    },
+    {
+      "id": "ledger",
+      "match": "ledger/*",
+      "keep_days": 1095,
+      "basis": "three years covers a supervisory cycle and then some; beyond that the blobs are recoverable from the commit the report names"
+    },
+    {
+      "id": "audit",
+      "match": "audit/*",
+      "keep_days": 1095,
+      "basis": "the audit describes one run of one commit, and that commit is recoverable; three years is longer than any dispute over a run has lasted here"
+    },
+    {
+      "id": "diagnose",
+      "match": "diagnose/*",
+      "keep_days": 1095,
+      "basis": "the self-diagnosis is a snapshot of what the bench could not see about itself on a day; keeping it three years keeps the honest record of that blindness"
+    },
+    {
+      "id": "interop",
+      "match": "interop/*",
+      "keep_days": 1095,
+      "basis": "engine reports and merges are derived from the run's own report, so they are reproducible; three years is generous for a derived artefact"
+    },
+    {
+      "id": "publish",
+      "match": "publish/*",
+      "keep_days": 1095,
+      "basis": "the inventory and the stage ledger say what was published when; three years covers the window in which anyone asks, and the commits outlive it"
+    },
+    {
+      "id": "retention",
+      "match": "retention/*",
+      "keep_days": 1095,
+      "basis": "the policy is rewritten in place rather than accumulated, so its history belongs to git and only the current text needs keeping"
+    },
+    {
+      "id": "deletion-code",
+      "match": "deletion/*",
+      "keep_days": 1095,
+      "basis": "the checker and its pages are code, and code is kept as long as the thing it checks; the records beside it are the ones kept forever"
+    },
+    {
+      "id": "docs",
+      "match": "docs/*",
+      "keep_days": 365,
+      "basis": "documents describe the design as it stands and are rewritten rather than accumulated; a year is long enough for a reader to have read them"
+    },
+    {
+      "id": "default",
+      "match": "*",
+      "keep_days": 365,
+      "basis": "everything else is code, schema or test fixture that the commit holds; a year is long enough for the tree to be reproducible without this class, and the catch-all exists so that no file is left undecided"
+    }
+  ]
+}

@@ -326,8 +326,11 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 264 | 2026-12-08T09:54:42+0800 | republished | `sha256:17c396c72f6c` | the dates in the deletion checker are parsed |
 | 265 | 2026-12-08T10:06:33+0800 | republished | `sha256:f80dba61d555` | the requirement that governs the deletion checker names the committed bytes |
 | 266 | 2026-12-08T10:16:26+0800 | republished | `sha256:315ac6729deb` | the workflow wrote this run; the tree carries the report the CI produced for 873f36c |
+| 267 | 2026-12-08T10:39:00+0800 | republished | `sha256:1f052a0670d4` | the report was rebuilt after the retention station joined the battery |
+| 268 | 2026-12-08T10:45:05+0800 | republished | `sha256:ff0ff3892c2a` | the report was rebuilt after the retention station joined the battery |
+| 269 | 2026-12-08T10:47:15+0800 | republished | `sha256:255de9379652` | the report was rebuilt after the retention station joined the battery |
 
-266 events, 266 of them publications. A publication without a reason is refused by
+269 events, 269 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections

@@ -5,10 +5,10 @@ Measured on 2026-12-08, from `python complexity/complexity.py --check`. This pag
 | | count |
 |---|---|
 | packages and root scripts on disk | 74 |
-| covered by at least one requirement | 37 |
-| covered by no requirement (in the debt register) | 37 |
+| covered by at least one requirement | 38 |
+| covered by no requirement (in the debt register) | 36 |
 | core (three or more requirements depend on them) | 3 |
-| requirements | 56 |
+| requirements | 57 |
 
 ## Core modules, and the interface that may not drift
 
@@ -75,7 +75,6 @@ These are not failures; they are parts that arrived before the requirement regis
 | seat_voice.py | script |
 | security_check.py | script |
 | seed_run_records.py | script |
-| stations | package |
 | tools | package |
 | twin_check.py | script |
 | voice.py | script |

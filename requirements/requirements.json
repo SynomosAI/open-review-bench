@@ -2003,6 +2003,29 @@
         }
       ],
       "sha256": "ff162e94bc7d6688e3209c77cd6801cc5c27bf091a63d850b92f54d230db9516"
+    },
+    {
+      "id": "R57",
+      "outcome": "O3",
+      "task": "The roadmap carried a stated retention period as not yet from the first round, with the reason written next to it: retention is the repository's own history, which is not a policy. git keeps everything, which looks like retention and is really the absence of a decision -- nobody chose how long a report lives, so nothing could ever be wrong about it -- and the deletion boundary built in round six said where leaving stops while nothing said how long anything stays",
+      "requirement": "retention/policy.json states, for sixteen classes of evidence, what the class covers, how long it is kept and why that long, matched first-to-last so the four floor classes win; retention/retention.py checks the tree against it and refuses a class that states a period with no basis, a match string that protects nothing anywhere in the tree (unless every file it names is already buried under a tombstone, which is the designed exit), a file no class covers, the floor placed on a clock, a class id written twice, a renewal that does not move the date past the class's natural expiry or that is signed by something other than a person, and a class past its date with files still in the tree and neither a renewal nor tombstones -- came due is a refusal, not a footnote; --due prints the date each class falls on and --render writes retention/RETENTION.md",
+      "deliverable": "retention/retention.py",
+      "command": "python retention/retention.py --check",
+      "review_scope": "18 cases in --selftest covering a missing policy, no classes, no from date, a class with no basis, a basis that is a token, a match that hits nothing, the same once the files are all buried, an uncovered file, the floor on a clock, a duplicate class id, a renewal that does not move the date, a renewal signed by a workflow, a renewal on something kept forever, a class come due, the same once renewed, the same once buried, a clean tree and a class that only ever covers the floor; station 57 hands the checker four broken policies on disk -- the floor on a clock, a class with no basis, a policy that leaves files undecided and one whose clock starts in 2015 -- and requires each refusal to name the rule; the tree holds sixteen classes, zero renewals and nothing due before 2027-12-08, which is the honest count for a policy one day old",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator",
+      "reviewed_on": "2026-12-08",
+      "history": [
+        {
+          "on": "2026-12-08",
+          "why": "the second half of the deletion boundary: a period that nothing checks is a sentence, and the roadmap had carried this one as unkept since round one"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "the retention checker was written and frozen this round; the hash binds the checker R57 names"
+        }
+      ],
+      "sha256": "5d9006498bedd852c0b7a6f87cc588a0623783a16aa79441fbda6a7d87ea1a18"
     }
   ]
 }

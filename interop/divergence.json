@@ -1,5 +1,5 @@
 {
- "sha256:8db5ba85ed2cc09dcf47a9ee9db9a090986c9d2524e64f2ad6d5161bdf4c72fa": {
+ "sha256:8704065a0892acb74f4cf035989143a24dda982139ace7a5c6dc5c3b69b6de28": {
   "why": "the two engines read the same bytes and answer in two vocabularies: foreign-minimal asks whether any acceptance station failed under its own three-word scale, orb-adapter reads the signed report through the rule version the report names. The words differ because the scales differ, not because the runs disagree; this entry is the account the next difference is compared with, not a claim that two vocabularies are one.",
   "rules": [
    "foreign-minimal/any-station-fails/1",
@@ -12,7 +12,7 @@
   "key_note": "moved here by hand when the contract reached 1.3.0. Entries used to be keyed on the subject's bytes, and those bytes carry the run's timestamp, so every re-render asked for a new entry and the old machinery answered by moving the old one - an explanation that renews itself without being re-read. Keyed on what the run decided, it now sits still until a station decides differently, and then it is stale on purpose. This move was made by hand and is not made by --emit; the entry therefore no longer carries `replaces`, so --emit will not move it again either.",
   "moved_by_hand_from": "sha256:3c404b6b896be9594892ebf96eeb8dddcfce3dd7bc00523ae69c47dfcdc8729e",
   "observed": "pass vs PASS on this run, no station failed",
-  "replaces": "sha256:77cc50e41eac38fa440e6c40c00e2780f769b5e087c85bf3c2ab6d781788443c",
+  "replaces": "sha256:8f1ad852cdf76af12414a1ecec40da7e9afdf7aca05f54d6a38d03f0cfc1c497",
   "replaces_note": "the run's decisions moved, so the entry moved with them; written by hand rather than by --emit, which does not re-key explanations"
  }
 }

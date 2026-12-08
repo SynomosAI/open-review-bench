@@ -838,6 +838,23 @@
    "covered": false
   },
   {
+   "id": "retention",
+   "path": "retention",
+   "kind": "package",
+   "requirements": [
+    "R57"
+   ],
+   "outcomes": [
+    "O3"
+   ],
+   "purpose": "retention/policy.json states, for sixteen classes of evidence, what the class covers, how long it is kept and why that long, matched first-to-last so the four floor classes win; retention/retention.py checks the tree against it and refuses a class that states a period with no basis, a match string that protects nothing anywhere in the tree (unless every file it names is already buried under a tombstone, which is the designed exit), a file no class covers, the floor placed on a clock, a class id written twice, a renewal that does not move the date past the class's natural expiry or that is signed by something other than a person, and a class past its date with files still in the tree and neither a renewal nor tombstones -- came due is a refusal, not a footnote; --due prints the date each class falls on and --render writes retention/RETENTION.md",
+   "why_here": "The roadmap carried a stated retention period as not yet from the first round, with the reason written next to it: retention is the repository's own history, which is not a policy. git keeps everything, which looks like retention and is really the absence of a decision -- nobody chose how long a report lives, so nothing could ever be wrong about it -- and the deletion boundary built in round six said where leaving stops while nothing said how long anything stays",
+   "contracts": [
+    "python retention/retention.py --check"
+   ],
+   "covered": true
+  },
+  {
    "id": "risk",
    "path": "risk",
    "kind": "package",
@@ -936,17 +953,6 @@
     "python spec/master_spec.py --check"
    ],
    "covered": true
-  },
-  {
-   "id": "stations",
-   "path": "stations",
-   "kind": "package",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
   },
   {
    "id": "supply",
