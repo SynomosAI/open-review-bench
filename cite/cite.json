@@ -2,7 +2,7 @@
  "schema": "orb-citation/1",
  "title": "Open Review Bench: a bench that checks its own claims",
  "type": "software",
- "abstract": "A bench that runs a battery of stations against its own claims: 68 stations, 70 requirements, a signed report, a timestamp over that report's digest from an outside authority, a frozen census of every file, and a register for the things it cannot do. It is meant to be re-run by someone who is not its author, and every page says what has not been done yet.",
+ "abstract": "A bench that runs a battery of stations against its own claims: 69 stations, 71 requirements, a signed report, a timestamp over that report's digest from an outside authority whose signature is walked by this tree's own DER code to a pinned root, a frozen census of every file, and a register for the things it cannot do. It is meant to be re-run by someone who is not its author, and every page says what has not been done yet.",
  "message": "If you cite this bench, cite the version, the commit the report names, and the timestamp on the report digest. All three are in this file and each one can be checked against the tree.",
  "authors": [
   {
@@ -25,13 +25,13 @@
   "self-assessment"
  ],
  "report": "reports/ORB-REPORT-0001.json",
- "commit": "8a24ae6ae4894dd7f513cfe70650a26fac964315",
+ "commit": "87ff4f4ed83f5b19ee9a5fe91f57ed92d4885fe5",
  "anchor": {
   "record": "cite/anchor/ORB-REPORT-0001.anchor.json",
-  "gen_time": "2026-12-08T18:41:44Z",
+  "gen_time": "2026-12-08T19:05:25Z",
   "authority": "DigiCert Timestamp Authority"
  },
  "doi": null,
  "doi_note": "No DOI is claimed and none has been registered: the bench has no Zenodo or DataCite account behind it, and a DOI-shaped string that resolves to nothing would be worse than an empty field. What exists instead is an independent timestamp over the report digest (cite/anchor/), which proves the bytes existed at a time without proving anyone read them.",
- "how_to_cite": "Zhao, Steven (2026). Open Review Bench: a bench that checks its own claims (version 0.19.0), commit 9e8e53e, report digest sha256:18e002d8b4e2bbec, timestamped by the DigiCert Timestamp Authority at 2026-12-08T18:41:44Z. https://github.com/SynomosAI/open-review-bench"
+ "how_to_cite": "Zhao, Steven (2026). Open Review Bench: a bench that checks its own claims (version 0.19.0), commit 87ff4f4, report digest sha256:78d84c424e3fbbec, timestamped by the DigiCert Timestamp Authority at 2026-12-08T19:05:25Z. https://github.com/SynomosAI/open-review-bench"
 }

@@ -1,24 +1,6 @@
 {
- "generated_at": "2026-12-09T02:42:16+0800",
+ "generated_at": "2026-12-09T03:04:27+0800",
  "gaps": [
-  {
-   "id": "GAP-41FC6F",
-   "priority": "P0",
-   "check": "audit matches the run",
-   "result": "GAP",
-   "evidence": "1 station(s) this run reached are not in the audit: a timestamp nobody walked is a claim about cryptography",
-   "remedy": "run `python audit.py --write` after a complete run, then re-run the battery",
-   "needs": "self"
-  },
-  {
-   "id": "GAP-423BC7",
-   "priority": "P0",
-   "check": "report follows the run",
-   "result": "FAIL",
-   "evidence": "1 station(s) this run reached are missing from the report: a timestamp nobody walked is a claim about cryptography",
-   "remedy": "regenerate with `python reports/report.py --make`; never hand-edit the summary",
-   "needs": "self"
-  },
   {
    "id": "GAP-8E750B",
    "priority": "P1",

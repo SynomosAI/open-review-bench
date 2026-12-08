@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T02:42:16+0800",
+ "generated_at": "2026-12-09T03:04:27+0800",
  "checks": [
   {
    "check": "core modules run",
@@ -13,20 +13,20 @@
   {
    "check": "audit matches the run",
    "question": "does audit/ name every station the acceptance run reached, with the same verdict?",
-   "result": "GAP",
-   "detail": "1 station(s) this run reached are not in the audit: a timestamp nobody walked is a claim about cryptography",
+   "result": "PASS",
+   "detail": "the audit names every station this run reached, with the same verdict",
    "evidence": {
-    "unseen": [
-     "a timestamp nobody walked is a claim about cryptography"
-    ]
+    "stations": 66
    }
   },
   {
    "check": "report follows the run",
    "question": "is there one case per station, and does the summary follow from them?",
-   "result": "FAIL",
-   "detail": "1 station(s) this run reached are missing from the report: a timestamp nobody walked is a claim about cryptography",
-   "evidence": {}
+   "result": "PASS",
+   "detail": "one case per station, summary recomputed",
+   "evidence": {
+    "cases": 69
+   }
   },
   {
    "check": "evidence chain unbroken",
@@ -91,29 +91,10 @@
   }
  ],
  "results": {
-  "PASS": 7,
-  "GAP": 2,
-  "FAIL": 1
+  "PASS": 9,
+  "GAP": 1
  },
  "gaps": [
-  {
-   "id": "GAP-41FC6F",
-   "priority": "P0",
-   "check": "audit matches the run",
-   "result": "GAP",
-   "evidence": "1 station(s) this run reached are not in the audit: a timestamp nobody walked is a claim about cryptography",
-   "remedy": "run `python audit.py --write` after a complete run, then re-run the battery",
-   "needs": "self"
-  },
-  {
-   "id": "GAP-423BC7",
-   "priority": "P0",
-   "check": "report follows the run",
-   "result": "FAIL",
-   "evidence": "1 station(s) this run reached are missing from the report: a timestamp nobody walked is a claim about cryptography",
-   "remedy": "regenerate with `python reports/report.py --make`; never hand-edit the summary",
-   "needs": "self"
-  },
   {
    "id": "GAP-8E750B",
    "priority": "P1",
@@ -124,7 +105,7 @@
    "needs": "outside"
   }
  ],
- "headline": "7 of 10 checks pass; 3 open finding(s), 2 of them P0",
+ "headline": "9 of 10 checks pass; 1 open finding(s), 0 of them P0",
  "what_this_cannot_find": [
   "a gap nobody wrote a check for: a missing check is invisible to a checker",
   "whether the checks themselves are the right ones -- they encode one maintainer's view",

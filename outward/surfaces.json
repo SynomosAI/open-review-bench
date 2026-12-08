@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 238,
+  "count": 239,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -216,6 +216,7 @@
    "outreach/review-request.md",
    "outreach/review-request.zh-CN.md",
    "outreach/tl-database-reading.md",
+   "project-a/CASES.md",
    "project-a/MAPPING.md",
    "project-a/README.md",
    "redaction/REDACTION.md",

@@ -1,5 +1,5 @@
 {
- "sha256:cf6652afdf829ebef5abe8c4d7912cd55de41d95b7acbd965e0be728cb082687": {
+ "sha256:bfc74635d377b9feafbea3bf3e31c6120e16950d19b381409a1a7ae096d1a53d": {
   "why": "the two engines read the same bytes and answer in two vocabularies: foreign-minimal asks whether any acceptance station failed under its own three-word scale, orb-adapter reads the signed report through the rule version the report names. The words differ because the scales differ, not because the runs disagree; this entry is the account the next difference is compared with, not a claim that two vocabularies are one.",
   "rules": [
    "foreign-minimal/any-station-fails/1",
@@ -9,8 +9,8 @@
   "provenance": "foreign-minimal is a two-line reading of acceptance_report.json written for this round and says so in its limitations; uc30-record/1.1 is the rule version the signed report names, on disk at reports/ORB-REPORT-0001.json",
   "recorded_at": "2026-12-08",
   "keyed_on": "subject_canonical/1",
-  "key_note": "moved here by hand when the contract reached 1.3.0. Entries used to be keyed on the subject's bytes, and those bytes carry the run's timestamp, so every re-render asked for a new entry and the old machinery answered by moving the old one - an explanation that renews itself without being re-read. Keyed on what the run decided, it now sits still until a station decides differently, and then it is stale on purpose. This move was made by hand and is not made by --emit; the entry therefore no longer carries `replaces`, so --emit will not move it again either.",
-  "moved_by_hand_from": "sha256:3c404b6b896be9594892ebf96eeb8dddcfce3dd7bc00523ae69c47dfcdc8729e",
+  "key_note": "moved here by hand when the contract reached 1.3.0. Entries used to be keyed on the subject's bytes, and those bytes carry the run's timestamp, so every re-render asked for a new entry and the old machinery answered by moving the old one - an explanation that renews itself without being re-read. Keyed on what the run decided, it now sits still until a station decides differently, and then it is stale on purpose. This move was made by hand and is not made by --emit; the entry therefore no longer carries `replaces`, so --emit will not move it again either. Moved again on 2026-12-09 after the report was regenerated with the sixty-ninth station in it; the words are the same and the subject moved.",
+  "moved_by_hand_from": "sha256:cf6652afdf829ebef5abe8c4d7912cd55de41d95b7acbd965e0be728cb082687",
   "observed": "pass vs PASS on this run, no station failed",
   "replaces": "sha256:23118d54f16fc202c9295031bd4f22d3383ac8f2e61f5e9b2801d34f8f044833",
   "replaces_note": "moved by --emit from sha256:23118d54f16 onto the bytes this run produced; the stations are the ones the entry describes"

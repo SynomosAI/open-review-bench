@@ -5,7 +5,7 @@
  "engine_version": "0.3.0",
  "operator": "self",
  "rules_id": "uc30-record/1.1",
- "rules_digest": "sha256:18e002d8b4e2091d96880a4f8b018bb4bf5e0f5d319493e9721def1e138fe34f",
+ "rules_digest": "sha256:78d84c424e3f6fc82eb9b780d0ddd989434a9f8744ff361b561960dc02835bb0",
  "subject": "the acceptance run written at 2026-12-08T18:34:19+0000, 69 stations",
  "subject_digest": "sha256:278dcc27b0724c3756ebcb5d85ee5201575a8593046e8ac806fc080dd0a5fad3",
  "subject_canonical": "sha256:bfc74635d377b9feafbea3bf3e31c6120e16950d19b381409a1a7ae096d1a53d",
@@ -20,10 +20,10 @@
   },
   {
    "name": "reports/ORB-REPORT-0001.json",
-   "sha256": "sha256:18e002d8b4e2091d96880a4f8b018bb4bf5e0f5d319493e9721def1e138fe34f",
+   "sha256": "sha256:78d84c424e3f6fc82eb9b780d0ddd989434a9f8744ff361b561960dc02835bb0",
    "hashes": {
-    "sha256": "18e002d8b4e2091d96880a4f8b018bb4bf5e0f5d319493e9721def1e138fe34f",
-    "sha512": "aa56b78bac0e1ea5d4d3a6f656f4255edffa309e1cc253d44bd7e35ede3b797e1c45935b0f60f23556f1cd03eb3f3c6a96bcc0339943bb6b51aa245d75d26aa4"
+    "sha256": "78d84c424e3f6fc82eb9b780d0ddd989434a9f8744ff361b561960dc02835bb0",
+    "sha512": "3efd95c871e5c35be13059942bae70432614ded3c88a302bc5b7376f1bd54224dc1ac89e2d06429f52b396e3ba2787be7805728f4635ff347c39b7db3cd3d1aa"
    }
   }
  ],
@@ -33,8 +33,8 @@
    "interop\\engine.py",
    "--emit"
   ],
-  "started_at": "2026-12-09T02:52:59+0800",
-  "finished_at": "2026-12-09T02:52:59+0800",
+  "started_at": "2026-12-09T03:05:15+0800",
+  "finished_at": "2026-12-09T03:05:15+0800",
   "exit_code": null,
   "execution_successful": true
  },
@@ -48,7 +48,7 @@
  "evidence": [
   {
    "path": "reports/ORB-REPORT-0001.json",
-   "find": "68 cases, summary PASS"
+   "find": "69 cases, summary PASS"
   }
  ],
  "limitations": [
@@ -58,9 +58,9 @@
   "the second subject is the report whose rules produced the verdict, not a second thing evaluated",
   "this report is written by the process it describes, so its own exit status is not observable from inside"
  ],
- "produced_at": "2026-12-09T02:52:59+0800",
+ "produced_at": "2026-12-09T03:05:15+0800",
  "signature": null,
  "result_fingerprint": {
-  "orb/verdict/v1": "1d9bed7df00314fc5ff3e197dd04795b2a85bb33e0977954f33fafb65f2a0c2d"
+  "orb/verdict/v1": "8bcc63d3de24ca87f4595fa044a54d556968ba84d5955be5364b81ecaec24ac0"
  }
 }

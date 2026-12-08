@@ -1,9 +1,9 @@
 {
  "report_id": "ORB-REPORT-0001",
  "project_id": "SynomosAI/open-review-bench",
- "commit_sha": "f4d6cf39017ebab10a00ee7a1c2305ebd8b7373a",
+ "commit_sha": "87ff4f4ed83f5b19ee9a5fe91f57ed92d4885fe5",
  "test_suite": "acceptance",
- "test_engine_version": "acceptance.py as committed at f4d6cf3",
+ "test_engine_version": "acceptance.py as committed at 87ff4f4",
  "rule_version": "uc30-record/1.1",
  "execution_environment": {
   "python": "3.12.10",
@@ -11,7 +11,7 @@
  },
  "evidence_level": "E2",
  "authorization_status": "NOT_GRANTED",
- "timestamp": "2026-12-08T17:28:24+0000",
+ "timestamp": "2026-12-08T18:34:19+0000",
  "limitations": [
   "a maintainer ran this; E3 needs an outside party to repeat it and E4 needs an outside review, and the count of outside records on this bench is 0",
   "a case result says the station held, not that the check is the right check"
@@ -141,7 +141,7 @@
    "test_case_id": "lifecycle increment",
    "result": "PASS",
    "test_input_hash": "sha256:70b5bc23c0ebf80acfd69e0e936ace4f6b9bc13de1e4a3b5d642e702b117a4e2",
-   "test_output_hash": "sha256:444f299f03ffa0abbcab10c4b80e666eb5f339b8b59d5d900e9af64baa59eade",
+   "test_output_hash": "sha256:da767cd8fa651d095ede6372e0b363795a62813f5a298051fbbad70cea88f10f",
    "limitations": []
   },
   {
@@ -260,14 +260,14 @@
    "test_case_id": "a report can be corrected without erasing it",
    "result": "PASS",
    "test_input_hash": "sha256:430601302e8bee874ed379a61a1fcec9ec54d0308326b81a33413fb099b107ea",
-   "test_output_hash": "sha256:444f299f03ffa0abbcab10c4b80e666eb5f339b8b59d5d900e9af64baa59eade",
+   "test_output_hash": "sha256:da767cd8fa651d095ede6372e0b363795a62813f5a298051fbbad70cea88f10f",
    "limitations": []
   },
   {
    "test_case_id": "audit describes the run",
    "result": "PASS",
    "test_input_hash": "sha256:07e66186940241b7b4b3980ceeed81a85773c1bd3e9888e015e511d8cbba6af9",
-   "test_output_hash": "sha256:697e9147191aa9734a9ee4bcfc82951bd814d4bb2903cae24771d45f53f294a1",
+   "test_output_hash": "sha256:54f66a67207ee06c35257346776a367f33183aefb5370a216a116731b58f695c",
    "limitations": []
   },
   {
@@ -302,7 +302,7 @@
    "test_case_id": "an asset may not move without a signature",
    "result": "PASS",
    "test_input_hash": "sha256:0b0c03b0da7f41faf89798134a78ed4fbd6761e49f8ce0a1bcc346672618ac19",
-   "test_output_hash": "sha256:654850bc5d11c2bc5a1dce49e4d1f541bb50d0faa7d1bafddd2a881f7ad28038",
+   "test_output_hash": "sha256:4d4e1cc1a08045deef4157d0898055786998f56d360d05d06eacadc1e8a3b4f8",
    "limitations": []
   },
   {
@@ -386,7 +386,7 @@
    "test_case_id": "a report must name the commit it ran on",
    "result": "PASS",
    "test_input_hash": "sha256:c46d7e0fd0649f535e4d7f4730820d5e35c4891d6ac9efa0b04feb161ce99863",
-   "test_output_hash": "sha256:08a296854faa9890715a2c5171e0768e8263916499316ab3a9c471d0c6cfa996",
+   "test_output_hash": "sha256:7b936b8196553b3f92921bdf1a10b50ccc711e4b7d8149704bd656b2b8a4174f",
    "limitations": []
   },
   {
@@ -400,7 +400,7 @@
    "test_case_id": "a report does not become reviewed by being written",
    "result": "PASS",
    "test_input_hash": "sha256:9454769a61936d7c2c32a6273573b74405d7a1dc8305a0f584fe0722c97b2ca6",
-   "test_output_hash": "sha256:8447c1d156c16bff7970df15e1506857dcc149fac4afdfa3e3df46c0c56f362f",
+   "test_output_hash": "sha256:7424f2522c7d16f7abf12bd9430ba94dfe11cf2b6ea87fc6b4302d8a7f8b87cc",
    "limitations": []
   },
   {
@@ -470,7 +470,7 @@
    "test_case_id": "the report body speaks a second language and carries the same facts",
    "result": "PASS",
    "test_input_hash": "sha256:58986a625dcae0ac542cc361f627bee6dab3b388bc47d79c58146a9fdcc2e391",
-   "test_output_hash": "sha256:eb7a2b33356d62a1ef1cbcf9e18bdb4bcaf8bcfaf0e392149eef24a221816748",
+   "test_output_hash": "sha256:72bccd10050473d724d3f7dd39ba0e00127e94cce3fe7deac43aecd7ea840601",
    "limitations": []
   },
   {
@@ -505,7 +505,14 @@
    "test_case_id": "a citation is a claim with a time on it",
    "result": "PASS",
    "test_input_hash": "sha256:e0af7948529436b56a86786675705782dd55fcf31f9c10ae6f4c594c6da7db2b",
-   "test_output_hash": "sha256:d0e44091cebf47b0ebb4f543d6559bfc76ddd1187cbe62440755f75417a6d2d2",
+   "test_output_hash": "sha256:ed04da9811a60beada7de7828454fd610dfbcc55a662015c8c1f31670b4f9330",
+   "limitations": []
+  },
+  {
+   "test_case_id": "a timestamp nobody walked is a claim about cryptography",
+   "result": "PASS",
+   "test_input_hash": "sha256:d29707c84d84babc601a768f55c8a34d7774c2ed6c8c224c70eacee35618fef3",
+   "test_output_hash": "sha256:e8ce603de41d6cd006c6f8bccf96e3442533043bbbac2023e05485c0365d599b",
    "limitations": []
   }
  ],
