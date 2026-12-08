@@ -1,5 +1,5 @@
 {
- "commit": "575ede7abf58527534ba3c5baebdab18b020fe23",
+ "commit": "2a2cbda9b31c73656cff84cfd17a835b837a5b6b",
  "entries": {
   ".gitattributes": "62d74cb529f59049527238f3fc0ea69139a48a7e",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -350,7 +350,9 @@
   "panorama/ignored.json": "6989b59e6b7fdab36e8e61b3ae0ebe228c89ad96",
   "pins_fetch.py": "a8e8720d97622823d6eeb5f6d6cfd34f096d4571",
   "probe.py": "32734b42d8398817fc610a9e8a709452156c7342",
-  "publish/evidence-manifest.json": "2b1922a17aba87238bd87616735cb348b7a12f06",
+  "publish/evidence-manifest.json": "43891a02fbc296c9d8c0041e055549bff44901ea",
+  "publish/inventory.json": "d7b13ddeafa4bf486236189506cf10834596d76a",
+  "publish/ledger.jsonl": "a4287f48c208758d94755cdf306fbd5b6eee028f",
   "publish/manifest.py": "8ce57850831eb156004f00263d031fa593545aee",
   "publish/stages.py": "badd41491d0deb35ff63fb5a94134a0089e9822f",
   "publish/tarball_check.py": "7a1b9dab6c0ff802c6fbdfc51b06155ff0b3cee2",
@@ -586,13 +588,13 @@
   "zh_cover.py": "145fe9bda1af9ba33e8d1531a4565589fc660cc7",
   "zh_drift.py": "d9c0931c3ffcb5042de4c4ef5ec5cb8b6242ba56"
  },
- "files": 584,
+ "files": 586,
  "note": "one fingerprint per published file: the git blob id, taken from the tree at the commit below and computed over the exact bytes, because that is what the tree API reports. A path that differs only by CRLF is counted and printed as a line-ending census, never as drift. The inventory and the ledger are not in their own list: neither can describe bytes the other depends on",
  "previous": {
-  "blob": "637ea02fd206b1fbc58880cf0e113d5bcfc1c3cd",
-  "commit": "b17d85c73498a88d332aee550f1c5bee7dc030c4"
+  "blob": "d7b13ddeafa4bf486236189506cf10834596d76a",
+  "commit": "2a2cbda9b31c73656cff84cfd17a835b837a5b6b"
  },
  "ref": "main",
  "repo": "SynomosAI/open-review-bench",
- "version": 78
+ "version": 79
 }
