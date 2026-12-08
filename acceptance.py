@@ -3378,8 +3378,10 @@ def s_dataset():
     sentence about outside use. Each is written here as a mutated copy of the real tables, and each
     must come back refused with a sentence that names it.
     """
-    sys.path.insert(0, HERE)
-    import dataset.build as db
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("dsbuild", os.path.join(HERE, "dataset", "build.py"))
+    db = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(db)
 
     tables, manifest = db.build(HERE)
     card = open(os.path.join(HERE, "dataset", "CARD.md"), encoding="utf-8").read()
