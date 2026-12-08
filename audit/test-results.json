@@ -1,8 +1,8 @@
 {
- "commit": "b1a94b347204dd57c2e9a03bb6f8f377b05a7dd6",
+ "commit": "9682e6c163891393c3699acd9d6f9d8e6f40f6f2",
  "commit_source": "publish/inventory.json",
- "total": 62,
- "passed": 62,
+ "total": 63,
+ "passed": 63,
  "failed": 0,
  "skipped": 0,
  "generated_by": "audit.py --write",
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "285 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "287 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -204,13 +204,13 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "285 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "287 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit cd70963, 61 stations; 0 problems, 32/60 stations agree"
+   "detail": "6 audit files, commit b1a94b3, 62 stations; 0 problems, 32/61 stations agree"
   },
   {
    "n": 35,
@@ -240,7 +240,7 @@
    "n": 39,
    "station": "an asset may not move without a signature",
    "ok": true,
-   "detail": "623 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11"
+   "detail": "627 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11"
   },
   {
    "n": 40,
@@ -312,7 +312,7 @@
    "n": 51,
    "station": "a report must name the commit it ran on",
    "ok": true,
-   "detail": "the report names 82641f1c46a6, tree clean, run 48037457608, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
+   "detail": "the report names cf06017628e3, tree clean, run 48051013310, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
   },
   {
    "n": 52,
@@ -324,7 +324,7 @@
    "n": 53,
    "station": "a report does not become reviewed by being written",
    "ok": true,
-   "detail": "24 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 11 cases in the selftest"
+   "detail": "26 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 11 cases in the selftest"
   },
   {
    "n": 54,
@@ -379,6 +379,12 @@
    "station": "a plain note becomes a dispute, and the rules do not move",
    "ok": true,
    "detail": "10/10 checks; a note with no row, an unknown rule, a file that is not in the tree, no report beside a signature and a claim too short all refused before anything is written; an answer saying 'deleted' refused; one note converted with its digests filled in; the shipped template still holds its placeholders and writes nothing; 10 cases"
+  },
+  {
+   "n": 63,
+   "station": "the report body speaks a second language and carries the same facts",
+   "ok": true,
+   "detail": "9 self-test cases; the page in the tree agrees with the JSON on all 62 stations; a dropped station, an invented one, a flipped result, a digest in no field and a page that does not say which document wins are each refused by name"
   }
  ]
 }

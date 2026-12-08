@@ -1,5 +1,5 @@
 {
- "merged_at": "2026-12-08T21:03:50+0800",
+ "merged_at": "2026-12-08T21:36:46+0800",
  "engines": [
   "foreign-minimal",
   "orb-adapter"
@@ -8,7 +8,7 @@
  "incompatible": [],
  "groups": [
   {
-   "subject_digest": "sha256:7f750639e49d9cf456b4c039b488453a602f834f9d64d7c764eaca264835a9f5",
+   "subject_digest": "sha256:6382599df6b3110ad03cd818e58d4f30fdacceeca2152477a37a9cc266e684db",
    "verdicts": [
     "pass",
     "PASS"
