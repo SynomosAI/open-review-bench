@@ -1,6 +1,6 @@
 {
  "schema": "orb.acceptance/2",
- "at": "2026-12-08T10:06:24+0800",
+ "at": "2026-12-08T02:07:51+0000",
  "binding": {
   "rule_version": "rules-59e3273b",
   "rules": [
@@ -19,22 +19,22 @@
   ],
   "environment": {
    "implementation": "CPython",
-   "version": "3.12.10",
-   "platform": "win32",
-   "machine": "AMD64",
+   "version": "3.14.4",
+   "platform": "linux",
+   "machine": "x86_64",
    "encoding": "utf-8"
   },
-  "environment_fingerprint": "env-2f033377",
+  "environment_fingerprint": "env-d4de7712",
   "plan_hash": "sha256:91ae7bd172ba8b8a",
-  "tested_commit_sha": "c4f36f6c7ccf4def97ea16a64a4100219ed3f03b",
-  "tree_dirty": true,
-  "run_id": "local-2026-12-08T10:04:37+0800",
-  "workflow": null,
-  "ref": null,
-  "python": "3.12.10",
-  "platform": "win32",
-  "started_at": "2026-12-08T10:04:37+0800",
-  "finished_at": "2026-12-08T10:06:24+0800"
+  "tested_commit_sha": "873f36c3d669008c49c122ee3a7505a77c3b4eb3",
+  "tree_dirty": false,
+  "run_id": "47968229477",
+  "workflow": "selftest",
+  "ref": "refs/heads/main",
+  "python": "3.14.4",
+  "platform": "linux",
+  "started_at": "2026-12-08T02:07:32+0000",
+  "finished_at": "2026-12-08T02:07:51+0000"
  },
  "status_counts": {
   "PASS": 55,
@@ -49,7 +49,7 @@
    "station": "environment",
    "status": "PASS",
    "ok": true,
-   "detail": "python 3.12.10, cryptography 49.0.0",
+   "detail": "python 3.14.4, cryptography 51.0.1",
    "extra": {}
   },
   {
@@ -275,9 +275,9 @@
    "station": "lifecycle increment",
    "status": "PASS",
    "ok": true,
-   "detail": "264 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "265 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 264,
+    "events": 265,
     "problems": 0
    }
   },
@@ -434,9 +434,9 @@
    "station": "a report can be corrected without erasing it",
    "status": "PASS",
    "ok": true,
-   "detail": "264 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "265 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 264,
+    "events": 265,
     "problems": 0
    }
   },
@@ -445,7 +445,7 @@
    "station": "audit describes the run",
    "status": "PASS",
    "ok": true,
-   "detail": "6 audit files, commit c3d148b, 55 stations; 0 problems, 32/54 stations agree",
+   "detail": "6 audit files, commit 74e97a2, 55 stations; 0 problems, 32/54 stations agree",
    "extra": {
     "files": 6,
     "stations": 55
@@ -644,7 +644,7 @@
    "station": "a report must name the commit it ran on",
    "status": "PASS",
    "ok": true,
-   "detail": "the report names a3f79c2988a5, tree dirty, run local-2026-12-08T09:53:00+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
+   "detail": "the report names c4f36f6c7ccf, tree dirty, run local-2026-12-08T10:04:37+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
    "extra": {
     "selftest": 0,
     "structure": 0,
@@ -666,7 +666,7 @@
     "files": 29,
     "refused_drop": true,
     "refused_run": true,
-    "tree_problems_at_this_moment": "t: it changed since the manifest was written\n29 files (8 input, 19 output, 2 log), subject on a3f79c2988a5; 4 problem(s)"
+    "tree_problems_at_this_moment": "29 files (8 input, 19 output, 2 log), subject on c4f36f6c7ccf; 0 problem(s)"
    }
   },
   {
@@ -674,11 +674,11 @@
    "station": "a report does not become reviewed by being written",
    "status": "PASS",
    "ok": true,
-   "detail": "8 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 11 cases in the selftest",
+   "detail": "9 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 11 cases in the selftest",
    "extra": {
     "selftest": 0,
     "check": 0,
-    "steps": 8,
+    "steps": 9,
     "refused_jump": true,
     "refused_evidence": true,
     "refused_agent": true

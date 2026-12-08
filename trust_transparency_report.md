@@ -325,8 +325,9 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 263 | 2026-12-08T09:43:14+0800 | republished | `sha256:e95ec5186fa8` | 55 of 55 after the merge |
 | 264 | 2026-12-08T09:54:42+0800 | republished | `sha256:17c396c72f6c` | the dates in the deletion checker are parsed |
 | 265 | 2026-12-08T10:06:33+0800 | republished | `sha256:f80dba61d555` | the requirement that governs the deletion checker names the committed bytes |
+| 266 | 2026-12-08T10:16:26+0800 | republished | `sha256:315ac6729deb` | the workflow wrote this run; the tree carries the report the CI produced for 873f36c |
 
-265 events, 265 of them publications. A publication without a reason is refused by
+266 events, 266 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections
