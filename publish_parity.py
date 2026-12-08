@@ -175,6 +175,12 @@ def reproduces_the_named_commit(inv: dict, root: Path | None = None) -> list[str
     own = os.path.relpath(str(INVENTORY), str(root or ROOT)).replace(os.sep, "/")
     entries.pop(own, None)
     want.pop(own, None)
+    # The ledger cannot be in the list either: it records the inventory's sha, so it changes
+    # whenever the inventory does, and a list that named it could never be checked against
+    # itself. It is excluded on both sides for the same reason the inventory is.
+    lg = os.path.relpath(str(LEDGER), str(root or ROOT)).replace(os.sep, "/")
+    entries.pop(lg, None)
+    want.pop(lg, None)
     out = []
     for path, sha in sorted(entries.items()):
         if path not in want:
@@ -592,6 +598,18 @@ def selftest() -> int:
                               ((tree_of_commit(second, root) or {})["a.md"])[:12])])
         check("a commit this checkout cannot see is said, not passed",
               reproduces_the_named_commit({"commit": "0" * 40, "entries": first_entries}, root) is None)
+        # The ledger is in the tree and cannot be in the list: it records the inventory's sha.
+        # If that were counted as "in the commit, not in the inventory", every freeze would fail.
+        lg = os.path.relpath(str(LEDGER), str(root)).replace(os.sep, "/")
+        lonely = dict(first_entries or {})
+        lonely[lg] = "0" * 40
+        check("a ledger in the tree is not called a path the inventory forgot",
+              reproduces_the_named_commit({"commit": first, "entries": lonely}, root) == [])
+        strange = dict(lonely)
+        strange["stranger.txt"] = "0" * 40
+        check("a stranger in the list is still called a path the commit does not have",
+              reproduces_the_named_commit({"commit": first, "entries": strange}, root)
+              == ["stranger.txt is in the inventory and not in the commit it names"])
         # The sentence above is honest and useless if it is the only answer that ever comes back:
         # a check that always says "cannot see it" has never asked the question. Two cases keep the
         # caller in charge of which answer is allowed here.

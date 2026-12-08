@@ -18,13 +18,8 @@ Three marks, in order: `draft`, `verified`, `reviewed`. Each names different wor
 | 2026-12-08T12:07:57+0800 | `f13d286f1e64` | verified | verified | the maintainer | the retention station joined the battery and the report was rebuilt, republished and re-bound in the tree this round reb |
 | 2026-12-08T12:08:12+0800 | `f13d286f1e64` | verified | verified | the maintainer | the manifest was re-rendered after the ip freeze, so the verified step names the bytes it now stands on |
 | 2026-12-08T12:28:01+0800 | `0f5e951e6f9a` | verified | verified | the maintainer | the retention station joined the battery and the report was rebuilt, republished and re-bound in the tree this round reb |
-| 2026-12-08T12:48:04+0800 | `a422caa22867` | verified | verified | the maintainer | the battery grew the retention station and the report was rebuilt, republished and signed over the tree this round |
-| 2026-12-08T13:01:48+0800 | `9a666ac29521` | verified | verified | the maintainer | the battery grew the retention station and the report was rebuilt, republished and signed over the tree this round rebas |
-| 2026-12-08T13:11:16+0800 | `14e9d9d7c4fb` | verified | verified | the maintainer | the battery grew the retention station and the report was rebuilt, republished and signed over the tree this round rebas |
-| 2026-12-08T13:20:49+0800 | `43a1fb41bf1a` | verified | verified | the maintainer | the battery grew the retention station and the report was rebuilt, republished and signed over the tree this round rebas |
-| 2026-12-08T13:25:01+0800 | `6baa564c6abc` | verified | verified | the maintainer | the battery grew the retention station and the report was rebuilt, republished and signed over the tree this round rebas |
 
-Now: **verified** on `6baa564c6abc`.
+Now: **verified** on `0f5e951e6f9a`.
 
 ## What the next mark would cost
 
