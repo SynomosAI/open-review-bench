@@ -1,5 +1,5 @@
 {
- "commit": "9d8e29cc09be47e2834ba960ca03e832bb31ced3",
+ "commit": "83ac8ccb48037a7a0a2d23e34d27e7fcf8fb8af2",
  "entries": {
   ".gitattributes": "62d74cb529f59049527238f3fc0ea69139a48a7e",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -41,8 +41,8 @@
   "TRY.md": "c326da9004f0d0e58baa9b5058fd0aea9a8c30b9",
   "TRY.zh-CN.md": "3847c4ad6051164111eca0266e0614870a07fc6e",
   "acceptance.py": "3eec8ad2d895c519bfced8e304d3edceffc12641",
-  "acceptance_report.json": "57c158059d04b56d46b9dd4a6a5034d70ee9f184",
-  "acceptance_report.md": "2604981287da5733bd88058f76a79067d8ca71aa",
+  "acceptance_report.json": "b1968d48580a7af9f5a9a559da4b59098beffe18",
+  "acceptance_report.md": "30e3990214d79f6ad48fe95d84dc9f76698a6cd7",
   "action.yml": "728035f01074a0240c6821930fdb3b4c1eca7613",
   "adoption/adoption.py": "e0cfd653af25876764e885ec47a4cbeca4b2ec14",
   "adoption/funding.json": "498ee2c47154127500041eff33a5bc27220cb815",
@@ -65,11 +65,11 @@
   "ats/purposes.json": "aa495555f42325eeff2399c4473f38ddf9c53644",
   "audit.py": "169f62c4d4485607dd782de9e62de9ad6ac2f6a1",
   "audit/dependency-report.md": "c41931414763a2f183d9a3d7f1533f1f931e52cf",
-  "audit/environment.json": "da5619b12846044d79e7f297b584fd4436dac442",
-  "audit/reproducibility-report.md": "038572c8629f843ffc9b4d30bdfaa582150f3f58",
+  "audit/environment.json": "5145d4a9198536e5d38a1abb8fd66f223b271f43",
+  "audit/reproducibility-report.md": "247427f5e8ac6a9e16468e886d52686e8b484270",
   "audit/security-findings.md": "c95e2c77fe94a3fb745365f11489aaff4087e34e",
-  "audit/test-results.json": "b745e4fe5c0b705651fad74a5c9df31ed8c4e2ba",
-  "audit/test-results.md": "47286a2ef051be8da697ffd9980f5c91c6e34d66",
+  "audit/test-results.json": "8069a28099484cc89901ef6bbc82fedaf0f26ba2",
+  "audit/test-results.md": "e02a8ff40d6d8e52b37f1ea1f15b29f703b9073c",
   "autonomy/machine.json": "47a45888c4ced6191eb712ef9474cd23554379ef",
   "autonomy/scenarios.json": "5de8e92fe2644ad6b9dc9b079e948c423b8d3796",
   "autonomy/scenarios.md": "61221282774bab204e3b70ff234adf397e2b6a65",
@@ -100,11 +100,11 @@
   "deletion/floor.json": "6850f06eba89526c026342c8e188c29445f07d7e",
   "deletion/retractions.jsonl": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
   "deletion/tombstones.jsonl": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
-  "diagnose/capability_gap_registry.json": "9598fd02a70ee925d768973a3eb73d7fc999483a",
+  "diagnose/capability_gap_registry.json": "7d2872830b8f4f88233c7a3b9aa3d930171ffb79",
   "diagnose/diagnose.py": "f8814e5138fc4613376d80f864abb87003879a8d",
   "diagnose/improvement_backlog.md": "03840771dec06f9f849e32f17c9d1229da5ab3c9",
-  "diagnose/self_diagnosis_report.json": "5ae6f7f5e73f887e63edc97d95c321852d42f583",
-  "diagnose/self_diagnosis_report.md": "482569cf21d9881e6f700de1b23d5412187b34d2",
+  "diagnose/self_diagnosis_report.json": "ca652b448fd6ef6970817ffe7db77b920509b791",
+  "diagnose/self_diagnosis_report.md": "aa4861f14b26ae29ea91c5f3dde394a896701905",
   "docs/adjacent-works.md": "0c050e8a70bb3f522bbda2cab8b45e1927368be8",
   "docs/adoption-and-survival.md": "1ed487146a62fb120a1ba9da237fc17841d7d119",
   "docs/adoption-and-survival.zh-CN.md": "afa4d50e36d4cf37a0d769fb3b3390d85aefc906",
@@ -350,7 +350,7 @@
   "panorama/ignored.json": "6989b59e6b7fdab36e8e61b3ae0ebe228c89ad96",
   "pins_fetch.py": "a8e8720d97622823d6eeb5f6d6cfd34f096d4571",
   "probe.py": "32734b42d8398817fc610a9e8a709452156c7342",
-  "publish/evidence-manifest.json": "ef15eee31d8c5fc4e16ecbd01d62b19c25c8f6d7",
+  "publish/evidence-manifest.json": "a4be6b213dba7ca14687f4ffd85b87f68dfe30c4",
   "publish/manifest.py": "8ce57850831eb156004f00263d031fa593545aee",
   "publish/stages.py": "badd41491d0deb35ff63fb5a94134a0089e9822f",
   "publish/tarball_check.py": "7a1b9dab6c0ff802c6fbdfc51b06155ff0b3cee2",
@@ -590,9 +590,9 @@
  "note": "one fingerprint per published file: the git blob id, taken from the tree at the commit below and computed over the exact bytes, because that is what the tree API reports. A path that differs only by CRLF is counted and printed as a line-ending census, never as drift. The inventory and the ledger are not in their own list: neither can describe bytes the other depends on",
  "previous": {
   "blob": "637ea02fd206b1fbc58880cf0e113d5bcfc1c3cd",
-  "commit": "99c41031c4694b3687d84f7da3227b4399196450"
+  "commit": "9d8e29cc09be47e2834ba960ca03e832bb31ced3"
  },
  "ref": "main",
  "repo": "SynomosAI/open-review-bench",
- "version": 80
+ "version": 81
 }
