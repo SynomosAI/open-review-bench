@@ -1,6 +1,6 @@
 # Self-diagnosis
 
-Generated at 2026-12-08T22:13:11+0800 by `python diagnose/diagnose.py --write`.
+Generated at 2026-12-08T22:25:17+0800 by `python diagnose/diagnose.py --write`.
 
 **9 of 10 checks pass; 1 open finding(s), 0 of them P0**
 
@@ -13,7 +13,7 @@ Generated at 2026-12-08T22:13:11+0800 by `python diagnose/diagnose.py --write`.
 | one rule version | PASS | every exhibit on file was judged under uc30-record/1.1 |
 | schema and report agree | PASS | schema orb-report/1.0: every required field present; 1 extra field(s) declared here |
 | nothing grants itself | PASS | no report or record claims an authorisation |
-| coverage is honest | PASS | 129 scripts, 64 governed, 65 declared out of scope |
+| coverage is honest | PASS | 130 scripts, 65 governed, 65 declared out of scope |
 | pages agree with scripts | PASS | retyped numbers and page counts agree with the scripts that own them |
 | ledgers are growing | **GAP** | checkpoints.jsonl has 1 row: the checkpoint chain has never been extended; records/all.jsonl has 6 rows: every verdict here is the same afternoon; interop/filed.jsonl is empty: no outside filing has ever been received |
 

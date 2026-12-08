@@ -19,7 +19,7 @@ R17,interop/wimse_vectors.py,0281d2cee4aa1833f55c62a75252ef48701bed9ccb5d25cb1c8
 R18,interop/proof_gap.py,ef341f27d8df68f2f50d263728d5130baebedad2302c4ed7103549d35bf2e035,UNVERIFIED,python interop/proof_gap.py --check
 R19,uc30/lifecycle/scope_check.py,e12d0c3e43974b5eca2f653ccedbaddea1c29fd7819fe30677730ab7519e86c7,UNVERIFIED,python uc30/lifecycle/scope_check.py --check
 R20,records/checkpoints.py,ed9547d88d00f0c69f58cb63f63c81dfa81d74871b90a87bbcf1c50e4f7b1d32,UNVERIFIED,python records/checkpoints.py --verify
-R21,acceptance.py,85509a3c0a87b3622ce9302be779ee854ffa421e08559b76dbf75926af30af45,UNVERIFIED,"python acceptance.py --ci --out-dir ""$TMPDIR/acc"""
+R21,acceptance.py,73ca4cadc716f2862a79f487ed5f31eab998da4f1ba52747d6623b32eea47c87,UNVERIFIED,"python acceptance.py --ci --out-dir ""$TMPDIR/acc"""
 R22,uc30/tools/inputs_root.py,adf60c4ee901ddd14a3e0118026b49697db91bff8e8b15992200b80d199eff98,UNVERIFIED,python uc30/tools/inputs_root.py --check
 R23,uc30/tools/expect_basis.py,ff6a8ed8b71182342ab1224bb65bca48c7fa17d8f311d1db61cad9b630aa54f1,UNVERIFIED,python uc30/tools/expect_basis.py --check
 R24,uc30/tools/code_reach.py,568a129f45f77b6b1fb431d242aa206d266210c533660e2d087cd773045738f5,UNVERIFIED,python uc30/tools/code_reach.py --check

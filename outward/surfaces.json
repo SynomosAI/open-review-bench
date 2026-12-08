@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 226,
+  "count": 228,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -46,6 +46,8 @@
    "complexity_review.md",
    "compliance/MAPPINGS.md",
    "contributor_rights_policy.md",
+   "dataset/CARD.md",
+   "dataset/CARD.zh-CN.md",
    "deletion/DELETION.md",
    "diagnose/improvement_backlog.md",
    "diagnose/self_diagnosis_report.md",
@@ -607,7 +609,7 @@
   }
  },
  "commands": {
-  "count": 87,
+  "count": 90,
   "items": {
    "compliance/compliance.py --check": [
     "docs/compliance.md",
@@ -620,6 +622,18 @@
    "compliance/compliance.py --selftest": [
     "docs/compliance.md",
     "docs/compliance.zh-CN.md"
+   ],
+   "dataset/build.py --check": [
+    "dataset/CARD.md",
+    "dataset/CARD.zh-CN.md"
+   ],
+   "dataset/build.py --render": [
+    "dataset/CARD.md",
+    "dataset/CARD.zh-CN.md"
+   ],
+   "dataset/build.py --selftest": [
+    "dataset/CARD.md",
+    "dataset/CARD.zh-CN.md"
    ],
    "delegation/chain_check.py --aip": [
     "docs/delegation.md",

@@ -1,428 +1,428 @@
 {
-  "schema": "orb-capability-registry/1.0",
-  "checked_on": "2026-12-07",
-  "note": "What this bench can do, what it cannot, and the artefact behind each line. Every capability either points at a claim id in claims/claims.json or at a station name that must exist in the last acceptance report. The ceiling is computed from the number of repository-level independent reproductions, which is zero, so nothing here is written above E2 no matter how the sentence sounds.",
-  "ceiling_rule": "repository_level reproductions 0 -> E2; 1 -> E3; 2 or more -> E4",
-  "disclosure": {
-    "reviewers": [
-      {
-        "id": "maintainer",
-        "who": "the maintainer of this repository",
-        "relation": "author, maintainer, and the only person who has reviewed any of it",
-        "independent": false,
-        "covers": "every claim in this registry"
-      }
-    ],
-    "independent_reproductions": {
-      "repository_level": 0,
-      "artefact_level": 2,
-      "source": "claims/claims.json",
-      "note": "two unsigned run reports on single artefacts by people who do not maintain this repository exist since 2026-12-04; neither covers the repository as a whole, and neither is a review of a claim made here"
-    },
-    "funding": "none",
-    "conflicts": "none declared; the maintainer has no commercial relationship with anything the bench has been pointed at"
+ "schema": "orb-capability-registry/1.0",
+ "checked_on": "2026-12-07",
+ "note": "What this bench can do, what it cannot, and the artefact behind each line. Every capability either points at a claim id in claims/claims.json or at a station name that must exist in the last acceptance report. The ceiling is computed from the number of repository-level independent reproductions, which is zero, so nothing here is written above E2 no matter how the sentence sounds.",
+ "ceiling_rule": "repository_level reproductions 0 -> E2; 1 -> E3; 2 or more -> E4",
+ "disclosure": {
+  "reviewers": [
+   {
+    "id": "maintainer",
+    "who": "the maintainer of this repository",
+    "relation": "author, maintainer, and the only person who has reviewed any of it",
+    "independent": false,
+    "covers": "every claim in this registry"
+   }
+  ],
+  "independent_reproductions": {
+   "repository_level": 0,
+   "artefact_level": 2,
+   "source": "claims/claims.json",
+   "note": "two unsigned run reports on single artefacts by people who do not maintain this repository exist since 2026-12-04; neither covers the repository as a whole, and neither is a review of a claim made here"
   },
-  "capabilities": [
-    {
-      "id": "CAP-01",
-      "statement": "A single command runs the whole battery and prints one number per station, and the same command exits non-zero on any failure.",
-      "level": "E2",
-      "station": "the bench finds its own contradictions",
-      "artifact": "acceptance.py",
-      "command": "python acceptance.py",
-      "numbers": {
-        "stations": 65
-      }
-    },
-    {
-      "id": "CAP-02",
-      "statement": "An observation that did not decide is classified into the kind of non-decision it is, and no such kind can reach a verdict.",
-      "level": "E2",
-      "station": "failing is not the same as not being able to test",
-      "artifact": "uncertainty/state_machine.json",
-      "command": "python uncertainty/uncertainty.py --check",
-      "numbers": {
-        "states": 11
-      }
-    },
-    {
-      "id": "CAP-03",
-      "statement": "The same battery was recorded on Windows and on Linux, and every station that was decided on both machines was decided the same way.",
-      "level": "E2",
-      "station": "two machines agree, or someone says why",
-      "artifact": "envmatrix/cross_environment_matrix.json",
-      "command": "python envmatrix/matrix.py --check"
-    },
-    {
-      "id": "CAP-04",
-      "statement": "Five of the stations are declared as a command and an exit code in a JSON file, and an independent runner that imports nothing from this repository executes them.",
-      "level": "E2",
-      "station": "two machines agree, or someone says why",
-      "artifact": "envmatrix/runner_min.py",
-      "command": "python envmatrix/runner_min.py --json"
-    },
-    {
-      "id": "CAP-05",
-      "statement": "A report cannot be summarised as a pass while any case is GAP, UNKNOWN or NOT_RUN, and the check that enforces this is recomputed from the cases rather than read.",
-      "level": "E2",
-      "claim_id": "c5",
-      "artifact": "reports/report_schema.json",
-      "command": "python reports/report.py --check"
-    },
-    {
-      "id": "CAP-06",
-      "statement": "Seven invariants are decided over seven recorded chains, and the expectations stored with them are recomputed rather than trusted.",
-      "level": "E2",
-      "claim_id": "c1",
-      "artifact": "delegation/chains.json",
-      "command": "python delegation/chain_check.py --check"
-    },
-    {
-      "id": "CAP-07",
-      "statement": "A chain written in AIP field names is accepted, and its expiry, depth and budget are compared.",
-      "level": "E2",
-      "claim_id": "c2",
-      "artifact": "delegation/aip-example.json",
-      "command": "python delegation/chain_check.py --aip delegation/aip-example.json --check"
-    },
-    {
-      "id": "CAP-08",
-      "statement": "The set of everything this repository shows a stranger equals a declared list, and the receipt saying each URL was reached is checked for staleness.",
-      "level": "E2",
-      "claim_id": "c4",
-      "artifact": "outward/surfaces.json",
-      "command": "python outward_check.py --check"
-    },
-    {
-      "id": "CAP-09",
-      "statement": "There is a filing channel an outsider can use, and it reports how many filings it has received.",
-      "level": "E1",
-      "claim_id": "c6",
-      "artifact": "interop/filed.jsonl",
-      "command": "python interop/filed.py --check"
-    },
-    {
-      "id": "CAP-10",
-      "statement": "Every piece of evidence carries a hash, and an edit to a stored exhibit is detected by re-hashing rather than by trusting the record.",
-      "level": "E2",
-      "station": "evidence survives an edit",
-      "artifact": "ledger/evidence.jsonl",
-      "command": "python ledger/ledger.py --verify"
-    },
-    {
-      "id": "CAP-11",
-      "statement": "every package and root script in this repository is named by a requirement that says what problem it solves and gives a command to run, and a part no requirement covers is listed as owed with a review date rather than left out of the page",
-      "level": "E2",
-      "station": "a part may not grow without saying what it costs",
-      "artifact": "complexity/complexity.py",
-      "numbers": {}
-    },
-    {
-      "id": "CAP-12",
-      "statement": "for any tracked file a reader can find its class, its licence and the person git records as its first author, and the assets that carry the project's identity fail a check when they move without a signature",
-      "level": "E2",
-      "station": "an asset may not move without a signature",
-      "artifact": "ip/ip.py",
-      "numbers": {}
-    },
-    {
-      "id": "CAP-13",
-      "statement": "for the rule this project judges by, a reader can see every change, when it happened, the digest of the rule file after the change, why it was made, and which published report it moved - and a rule file that changed without a row is refused",
-      "level": "E2",
-      "station": "a rule may not change without a version and a reason",
-      "artifact": "governance/rule_changes.py",
-      "numbers": {
-        "entries": 1,
-        "self_checks": 7
-      }
-    },
-    {
-      "id": "CAP-14",
-      "statement": "for every outside thing this repository runs on, a reader can see the exact ref that fixes it, why it is there, and which workflow step uses it -- and a tag, a floor, or an unnamed download is refused rather than tolerated",
-      "level": "E2",
-      "station": "a dependency that is not named is a dependency nobody checked",
-      "artifact": "supply/supply.py",
-      "numbers": {
-        "dependencies": 3,
-        "known_unpinned": 3,
-        "self_checks": 7
-      }
-    },
-    {
-      "id": "CAP-15",
-      "statement": "for each of the eight acceptance tests in v2.1 section seven, a reader can see one of three verdicts, and a PROVEN verdict cannot stand beside a single point that the risk register says has no alternative and no way back",
-      "level": "E2",
-      "station": "an exit that only its author can rehearse is not an exit",
-      "artifact": "exit/v21.py",
-      "command": "python exit/v21.py --check",
-      "numbers": {
-        "tests": 8,
-        "proven": 4,
-        "not_testable": 3,
-        "refuted": 1,
-        "self_checks": 9
-      }
-    },
-    {
-      "id": "CAP-16",
-      "statement": "two engines can report on the same bytes in one shared format, disagree in wording, and neither is deleted or averaged, because the disagreement must be written down with both rule ids before the merge passes",
-      "level": "E2",
-      "station": "a shared format is not a shared verdict",
-      "artifact": "interop/merge.py",
-      "command": "python interop/merge.py --check",
-      "numbers": {
-        "engines": 2,
-        "outside_engines": 0,
-        "engine_self_checks": 7,
-        "merge_self_checks": 5,
-        "refusals": 4
-      }
-    },
-    {
-      "id": "CAP-17",
-      "statement": "the report has a second half that can refuse its own confidence: it separates ran and completed from valid and credible, and refuses a rate where no denominator exists",
-      "level": "E2",
-      "station": "a green run is not a valid test",
-      "artifact": "validity/quality.py",
-      "command": "python validity/quality.py --check",
-      "numbers": {
-        "layers": 4,
-        "quality_items": 10,
-        "measured": 3,
-        "unknown": 7,
-        "fixtures": 9,
-        "outside_receipts": 0
-      }
-    },
-    {
-      "id": "CAP-18",
-      "statement": "the state machine refuses the ten v2.4 overreach paths, including self-authorisation, scope growth, evidence edited after locking, a result deleted before sign-off, and a review signed by the executor",
-      "level": "E2",
-      "station": "an agent may not author its own legality",
-      "artifact": "autonomy/scenarios.py",
-      "command": "python autonomy/scenarios.py --check",
-      "numbers": {
-        "scenarios": 10,
-        "refused": 10,
-        "fixtures": 8,
-        "powers": 5,
-        "distinct_holders": 1,
-        "outside_receipts": 0
-      }
-    },
-    {
-      "id": "CAP-19",
-      "statement": "A record of use is refused when it is attention rather than a completed task, when the permission has no date, when a benefit percentage names no case, or when a maintainer writes themselves down as an outsider; and the yearly survival verdict cannot be raised by editing the file",
-      "level": "E2",
-      "station": "attention is not adoption",
-      "artifact": "adoption/adoption.py",
-      "command": "python adoption/adoption.py --check",
-      "numbers": {
-        "records": 0,
-        "accepted": 0,
-        "external": 0,
-        "reused": 0,
-        "ledger_rules": 12,
-        "survival_rules": 6,
-        "fake_users_refused": 4,
-        "survival_yes": 1,
-        "survival_questions": 8,
-        "third_party_implementations": 0,
-        "modules": 71
-      }
-    },
-    {
-      "id": "CAP-20",
-      "statement": "A peer row may claim an advantage only by naming a station this bench actually runs and that is passing in the last recorded run; a claim with no station, a station nobody wrote, or a station that did not pass is refused",
-      "level": "E2",
-      "station": "a claim of being better must run",
-      "artifact": "competitors/check.py",
-      "command": "python competitors/check.py --check",
-      "numbers": {
-        "rows": 29,
-        "peer_rows": 11,
-        "peer_rows_with_a_station": 11,
-        "broken_tables_refused": 3,
-        "rows_claiming_to_lack_nothing": 0
-      }
-    },
-    {
-      "id": "CAP-21",
-      "statement": "Every registered module sits in one of five stages; STABLE is only for a module a requirement names, DEPRECATED must name a replacement that is not itself leaving, RETIRED must be absent from the tree, and a stage cannot walk backwards",
-      "level": "E2",
-      "station": "a module is where its record says",
-      "artifact": "modulelife/modulelife.py",
-      "command": "python modulelife/modulelife.py --check",
-      "numbers": {
-        "modules": 71,
-        "stable": 34,
-        "experimental": 37,
-        "deprecated": 0,
-        "retired": 0,
-        "fixtures_refused": 6
-      }
-    },
-    {
-      "id": "CAP-22",
-      "statement": "Every acceptance report names the commit, the run, the interpreter and the platform it came from, says whether the tree was dirty, and gives every station one of five statuses; a report that names another commit, or calls a dirty tree clean, is refused",
-      "level": "E2",
-      "station": "a report must name the commit it ran on",
-      "artifact": "binding/binding.py",
-      "command": "python binding/binding.py --check",
-      "numbers": {
-        "statuses": 5,
-        "broken_reports_refused": 5,
-        "stations_per_report": 51
-      }
-    }
-  ],
-  "limits": [
-    {
-      "id": "LIM-01",
-      "owner": "outside",
-      "statement": "No one outside this repository has reproduced the battery as a whole, so every statement here is E2 at best and none of them is a review.",
-      "closes_claim": "c7"
-    },
-    {
-      "id": "LIM-02",
-      "owner": "self",
-      "statement": "There is no second implementation of the checkers, so agreement between implementations has not been shown.",
-      "closes_claim": "c8"
-    },
-    {
-      "id": "LIM-03",
-      "owner": "outside",
-      "statement": "One station reads five pinned texts that are not in a checkout, so on a clean clone it is skipped rather than run.",
-      "closes_gap": null
-    },
-    {
-      "id": "LIM-04",
-      "owner": "self",
-      "statement": "Two environments are recorded, Windows and Linux on x86_64; macOS, ARM and older interpreters have never been run.",
-      "closes_gap": null
-    },
-    {
-      "id": "LIM-05",
-      "owner": "self",
-      "statement": "No calibration dataset and no known-answer sample set exist, so whether a threshold is the right threshold is untested.",
-      "closes_gap": null
-    },
-    {
-      "id": "LIM-06",
-      "owner": "self",
-      "statement": "There is no hidden test set, so a submission can be tuned against every input the bench has.",
-      "closes_gap": null
-    },
-    {
-      "id": "LIM-07",
-      "owner": "outside",
-      "statement": "Conflicting evidence is routed to a person, and there is no network of people who have agreed to receive it.",
-      "closes_gap": null
-    },
-    {
-      "id": "LIM-08",
-      "owner": "outside",
-      "statement": "Every review on record was done by the maintainer, so no claim has been read by a second person.",
-      "closes_gap": null
-    },
-    {
-      "id": "LIM-09",
-      "owner": "self",
-      "statement": "The checkpoint chain has one link, and a chain of one proves nothing about continuity.",
-      "closes_gap": "GAP-8E750B"
-    },
-    {
-      "id": "LIM-10",
-      "owner": "self",
-      "statement": "No public benchmark dataset exists, so nothing here can be compared across organisations yet.",
-      "closes_gap": null
-    },
-    {
-      "id": "LIM-11",
-      "owner": "self",
-      "statement": "The rule register starts at 1.1.0: earlier versions of the checker were not kept, so their digests cannot be checked and the history before this row rests on our word.",
-      "closes_gap": null
-    },
-    {
-      "id": "LIM-12",
-      "owner": "self",
-      "statement": "The Python dependency is pinned to a version, not to a digest: pip's hash mode requires every wheel for every platform to be listed, and this machine can only verify the two platforms it runs on.",
-      "closes_gap": null
-    },
-    {
-      "id": "LIM-13",
-      "owner": "self",
-      "statement": "Three of the eight exit tests cannot be settled without a second person, so they read NOT_TESTABLE rather than PROVEN; the eighth is REFUTED, because the founder holds the signing key, the only token and the only push access.",
-      "closes_gap": "GAP-8E750B"
-    },
-    {
-      "id": "LIM-14",
-      "owner": "self",
-      "statement": "All six v2.2 acceptance targets that need another party stand at zero: no outside engine, no outside verifier, no outside counterexample, no rule dispute, no second maintainer has run this. The format exists and the count says so.",
-      "closes_gap": "GAP-8E750B"
-    },
-    {
-      "id": "LIM-15",
-      "owner": "self",
-      "statement": "Seven of the ten v2.3 quality items are UNKNOWN on purpose: no labelled population, no repeated sampling, no ground-truth bad cases, no recorded cost, no aggregated fixture count, no outside reproduction. The B report prints UNKNOWN where a number would be invented.",
-      "closes_gap": "GAP-8E750B"
-    },
-    {
-      "id": "LIM-16",
-      "owner": "self",
-      "statement": "All ten v2.4 scenarios were walked by the operator who wrote the machine. The five powers have one holder, no authorisation service exists, L4 is declared but never exercised, and separation.separated is false in the declaration itself.",
-      "closes_gap": "GAP-8E750B"
-    },
-    {
-      "id": "LIM-17",
-      "owner": "self",
-      "statement": "There are no external users, no independent contributors, no third-party implementations, no repeated use and no research output with a doi or an external anchor. The survival assessment therefore prints one yes of eight and the verdict 'partly demonstrated, not sustainable'. This module makes the zero visible and refuses fakes; it does not produce a user.",
-      "closes_gap": "GAP-8E750B"
-    },
-    {
-      "id": "LIM-18",
-      "owner": "self",
-      "statement": "Each peer advantage is bound to a station of this bench, not to a head-to-head run of their tool and ours. No competitor was installed, and nothing here shows that our station would fail their case or that theirs would pass ours; the claim is only that we run a check they do not. Comparing the table with the previous commit needs a checkout, so an archive unpacked from a zip cannot run that part.",
-      "closes_gap": "GAP-8E750B"
-    },
-    {
-      "id": "LIM-19",
-      "owner": "self",
-      "statement": "One person owns every module, so the owner field reads the same on all 71 entries and passes the stage rules for a reason that has nothing to do with the module; and `since` is the day the record was written, not the day the module began, because the repository has no record of that.",
-      "closes_gap": "GAP-8E750B"
-    },
-    {
-      "id": "LIM-20",
-      "owner": "self",
-      "statement": "The binding block is written by the same process that ran the battery, so anyone with write access can edit the report and the block together: it shows diligence, not honesty. What resists that is the report signature and the publish parity check, not this block. And no outside reader has yet checked a binding end to end; every one of these reports was produced by one operator on one machine.",
-      "closes_gap": "GAP-8E750B"
-    },
-    {
-      "id": "LIM-21",
-      "owner": "self",
-      "statement": "A released archive has no .git, so a reader who unpacks the zip cannot ask which commit holds the tree. There the binding is judged against the report beside it: a copy that names another commit or the wrong dirtiness is refused, but two files can be wrong together. Confirming the commit independently needs a checkout or a signature verified against a published fingerprint, and the archive carries only the second.",
-      "closes_gap": null
-    }
-  ],
-  "issues": [
-    {
-      "id": "GAP-8E750B",
-      "what": "the ledgers are growing but the checkpoint chain has never been extended, and no outside filing has ever been received",
-      "priority": "P1",
-      "who": "outside",
-      "next": "extend a checkpoint after the next real run, and file nothing on the repository's behalf"
-    }
-  ],
-  "forbidden_wording": [
-    "certified",
-    "accredited",
-    "officially",
-    "government-approved",
-    "industry-standard",
-    "independently verified",
-    "guaranteed",
-    "fully compliant",
-    "100%",
-    "proven secure"
-  ]
+  "funding": "none",
+  "conflicts": "none declared; the maintainer has no commercial relationship with anything the bench has been pointed at"
+ },
+ "capabilities": [
+  {
+   "id": "CAP-01",
+   "statement": "A single command runs the whole battery and prints one number per station, and the same command exits non-zero on any failure.",
+   "level": "E2",
+   "station": "the bench finds its own contradictions",
+   "artifact": "acceptance.py",
+   "command": "python acceptance.py",
+   "numbers": {
+    "stations": 66
+   }
+  },
+  {
+   "id": "CAP-02",
+   "statement": "An observation that did not decide is classified into the kind of non-decision it is, and no such kind can reach a verdict.",
+   "level": "E2",
+   "station": "failing is not the same as not being able to test",
+   "artifact": "uncertainty/state_machine.json",
+   "command": "python uncertainty/uncertainty.py --check",
+   "numbers": {
+    "states": 11
+   }
+  },
+  {
+   "id": "CAP-03",
+   "statement": "The same battery was recorded on Windows and on Linux, and every station that was decided on both machines was decided the same way.",
+   "level": "E2",
+   "station": "two machines agree, or someone says why",
+   "artifact": "envmatrix/cross_environment_matrix.json",
+   "command": "python envmatrix/matrix.py --check"
+  },
+  {
+   "id": "CAP-04",
+   "statement": "Five of the stations are declared as a command and an exit code in a JSON file, and an independent runner that imports nothing from this repository executes them.",
+   "level": "E2",
+   "station": "two machines agree, or someone says why",
+   "artifact": "envmatrix/runner_min.py",
+   "command": "python envmatrix/runner_min.py --json"
+  },
+  {
+   "id": "CAP-05",
+   "statement": "A report cannot be summarised as a pass while any case is GAP, UNKNOWN or NOT_RUN, and the check that enforces this is recomputed from the cases rather than read.",
+   "level": "E2",
+   "claim_id": "c5",
+   "artifact": "reports/report_schema.json",
+   "command": "python reports/report.py --check"
+  },
+  {
+   "id": "CAP-06",
+   "statement": "Seven invariants are decided over seven recorded chains, and the expectations stored with them are recomputed rather than trusted.",
+   "level": "E2",
+   "claim_id": "c1",
+   "artifact": "delegation/chains.json",
+   "command": "python delegation/chain_check.py --check"
+  },
+  {
+   "id": "CAP-07",
+   "statement": "A chain written in AIP field names is accepted, and its expiry, depth and budget are compared.",
+   "level": "E2",
+   "claim_id": "c2",
+   "artifact": "delegation/aip-example.json",
+   "command": "python delegation/chain_check.py --aip delegation/aip-example.json --check"
+  },
+  {
+   "id": "CAP-08",
+   "statement": "The set of everything this repository shows a stranger equals a declared list, and the receipt saying each URL was reached is checked for staleness.",
+   "level": "E2",
+   "claim_id": "c4",
+   "artifact": "outward/surfaces.json",
+   "command": "python outward_check.py --check"
+  },
+  {
+   "id": "CAP-09",
+   "statement": "There is a filing channel an outsider can use, and it reports how many filings it has received.",
+   "level": "E1",
+   "claim_id": "c6",
+   "artifact": "interop/filed.jsonl",
+   "command": "python interop/filed.py --check"
+  },
+  {
+   "id": "CAP-10",
+   "statement": "Every piece of evidence carries a hash, and an edit to a stored exhibit is detected by re-hashing rather than by trusting the record.",
+   "level": "E2",
+   "station": "evidence survives an edit",
+   "artifact": "ledger/evidence.jsonl",
+   "command": "python ledger/ledger.py --verify"
+  },
+  {
+   "id": "CAP-11",
+   "statement": "every package and root script in this repository is named by a requirement that says what problem it solves and gives a command to run, and a part no requirement covers is listed as owed with a review date rather than left out of the page",
+   "level": "E2",
+   "station": "a part may not grow without saying what it costs",
+   "artifact": "complexity/complexity.py",
+   "numbers": {}
+  },
+  {
+   "id": "CAP-12",
+   "statement": "for any tracked file a reader can find its class, its licence and the person git records as its first author, and the assets that carry the project's identity fail a check when they move without a signature",
+   "level": "E2",
+   "station": "an asset may not move without a signature",
+   "artifact": "ip/ip.py",
+   "numbers": {}
+  },
+  {
+   "id": "CAP-13",
+   "statement": "for the rule this project judges by, a reader can see every change, when it happened, the digest of the rule file after the change, why it was made, and which published report it moved - and a rule file that changed without a row is refused",
+   "level": "E2",
+   "station": "a rule may not change without a version and a reason",
+   "artifact": "governance/rule_changes.py",
+   "numbers": {
+    "entries": 1,
+    "self_checks": 7
+   }
+  },
+  {
+   "id": "CAP-14",
+   "statement": "for every outside thing this repository runs on, a reader can see the exact ref that fixes it, why it is there, and which workflow step uses it -- and a tag, a floor, or an unnamed download is refused rather than tolerated",
+   "level": "E2",
+   "station": "a dependency that is not named is a dependency nobody checked",
+   "artifact": "supply/supply.py",
+   "numbers": {
+    "dependencies": 3,
+    "known_unpinned": 3,
+    "self_checks": 7
+   }
+  },
+  {
+   "id": "CAP-15",
+   "statement": "for each of the eight acceptance tests in v2.1 section seven, a reader can see one of three verdicts, and a PROVEN verdict cannot stand beside a single point that the risk register says has no alternative and no way back",
+   "level": "E2",
+   "station": "an exit that only its author can rehearse is not an exit",
+   "artifact": "exit/v21.py",
+   "command": "python exit/v21.py --check",
+   "numbers": {
+    "tests": 8,
+    "proven": 4,
+    "not_testable": 3,
+    "refuted": 1,
+    "self_checks": 9
+   }
+  },
+  {
+   "id": "CAP-16",
+   "statement": "two engines can report on the same bytes in one shared format, disagree in wording, and neither is deleted or averaged, because the disagreement must be written down with both rule ids before the merge passes",
+   "level": "E2",
+   "station": "a shared format is not a shared verdict",
+   "artifact": "interop/merge.py",
+   "command": "python interop/merge.py --check",
+   "numbers": {
+    "engines": 2,
+    "outside_engines": 0,
+    "engine_self_checks": 7,
+    "merge_self_checks": 5,
+    "refusals": 4
+   }
+  },
+  {
+   "id": "CAP-17",
+   "statement": "the report has a second half that can refuse its own confidence: it separates ran and completed from valid and credible, and refuses a rate where no denominator exists",
+   "level": "E2",
+   "station": "a green run is not a valid test",
+   "artifact": "validity/quality.py",
+   "command": "python validity/quality.py --check",
+   "numbers": {
+    "layers": 4,
+    "quality_items": 10,
+    "measured": 3,
+    "unknown": 7,
+    "fixtures": 9,
+    "outside_receipts": 0
+   }
+  },
+  {
+   "id": "CAP-18",
+   "statement": "the state machine refuses the ten v2.4 overreach paths, including self-authorisation, scope growth, evidence edited after locking, a result deleted before sign-off, and a review signed by the executor",
+   "level": "E2",
+   "station": "an agent may not author its own legality",
+   "artifact": "autonomy/scenarios.py",
+   "command": "python autonomy/scenarios.py --check",
+   "numbers": {
+    "scenarios": 10,
+    "refused": 10,
+    "fixtures": 8,
+    "powers": 5,
+    "distinct_holders": 1,
+    "outside_receipts": 0
+   }
+  },
+  {
+   "id": "CAP-19",
+   "statement": "A record of use is refused when it is attention rather than a completed task, when the permission has no date, when a benefit percentage names no case, or when a maintainer writes themselves down as an outsider; and the yearly survival verdict cannot be raised by editing the file",
+   "level": "E2",
+   "station": "attention is not adoption",
+   "artifact": "adoption/adoption.py",
+   "command": "python adoption/adoption.py --check",
+   "numbers": {
+    "records": 0,
+    "accepted": 0,
+    "external": 0,
+    "reused": 0,
+    "ledger_rules": 12,
+    "survival_rules": 6,
+    "fake_users_refused": 4,
+    "survival_yes": 1,
+    "survival_questions": 8,
+    "third_party_implementations": 0,
+    "modules": 71
+   }
+  },
+  {
+   "id": "CAP-20",
+   "statement": "A peer row may claim an advantage only by naming a station this bench actually runs and that is passing in the last recorded run; a claim with no station, a station nobody wrote, or a station that did not pass is refused",
+   "level": "E2",
+   "station": "a claim of being better must run",
+   "artifact": "competitors/check.py",
+   "command": "python competitors/check.py --check",
+   "numbers": {
+    "rows": 29,
+    "peer_rows": 11,
+    "peer_rows_with_a_station": 11,
+    "broken_tables_refused": 3,
+    "rows_claiming_to_lack_nothing": 0
+   }
+  },
+  {
+   "id": "CAP-21",
+   "statement": "Every registered module sits in one of five stages; STABLE is only for a module a requirement names, DEPRECATED must name a replacement that is not itself leaving, RETIRED must be absent from the tree, and a stage cannot walk backwards",
+   "level": "E2",
+   "station": "a module is where its record says",
+   "artifact": "modulelife/modulelife.py",
+   "command": "python modulelife/modulelife.py --check",
+   "numbers": {
+    "modules": 71,
+    "stable": 34,
+    "experimental": 37,
+    "deprecated": 0,
+    "retired": 0,
+    "fixtures_refused": 6
+   }
+  },
+  {
+   "id": "CAP-22",
+   "statement": "Every acceptance report names the commit, the run, the interpreter and the platform it came from, says whether the tree was dirty, and gives every station one of five statuses; a report that names another commit, or calls a dirty tree clean, is refused",
+   "level": "E2",
+   "station": "a report must name the commit it ran on",
+   "artifact": "binding/binding.py",
+   "command": "python binding/binding.py --check",
+   "numbers": {
+    "statuses": 5,
+    "broken_reports_refused": 5,
+    "stations_per_report": 51
+   }
+  }
+ ],
+ "limits": [
+  {
+   "id": "LIM-01",
+   "owner": "outside",
+   "statement": "No one outside this repository has reproduced the battery as a whole, so every statement here is E2 at best and none of them is a review.",
+   "closes_claim": "c7"
+  },
+  {
+   "id": "LIM-02",
+   "owner": "self",
+   "statement": "There is no second implementation of the checkers, so agreement between implementations has not been shown.",
+   "closes_claim": "c8"
+  },
+  {
+   "id": "LIM-03",
+   "owner": "outside",
+   "statement": "One station reads five pinned texts that are not in a checkout, so on a clean clone it is skipped rather than run.",
+   "closes_gap": null
+  },
+  {
+   "id": "LIM-04",
+   "owner": "self",
+   "statement": "Two environments are recorded, Windows and Linux on x86_64; macOS, ARM and older interpreters have never been run.",
+   "closes_gap": null
+  },
+  {
+   "id": "LIM-05",
+   "owner": "self",
+   "statement": "No calibration dataset and no known-answer sample set exist, so whether a threshold is the right threshold is untested.",
+   "closes_gap": null
+  },
+  {
+   "id": "LIM-06",
+   "owner": "self",
+   "statement": "There is no hidden test set, so a submission can be tuned against every input the bench has.",
+   "closes_gap": null
+  },
+  {
+   "id": "LIM-07",
+   "owner": "outside",
+   "statement": "Conflicting evidence is routed to a person, and there is no network of people who have agreed to receive it.",
+   "closes_gap": null
+  },
+  {
+   "id": "LIM-08",
+   "owner": "outside",
+   "statement": "Every review on record was done by the maintainer, so no claim has been read by a second person.",
+   "closes_gap": null
+  },
+  {
+   "id": "LIM-09",
+   "owner": "self",
+   "statement": "The checkpoint chain has one link, and a chain of one proves nothing about continuity.",
+   "closes_gap": "GAP-8E750B"
+  },
+  {
+   "id": "LIM-10",
+   "owner": "self",
+   "statement": "No public benchmark dataset exists, so nothing here can be compared across organisations yet.",
+   "closes_gap": null
+  },
+  {
+   "id": "LIM-11",
+   "owner": "self",
+   "statement": "The rule register starts at 1.1.0: earlier versions of the checker were not kept, so their digests cannot be checked and the history before this row rests on our word.",
+   "closes_gap": null
+  },
+  {
+   "id": "LIM-12",
+   "owner": "self",
+   "statement": "The Python dependency is pinned to a version, not to a digest: pip's hash mode requires every wheel for every platform to be listed, and this machine can only verify the two platforms it runs on.",
+   "closes_gap": null
+  },
+  {
+   "id": "LIM-13",
+   "owner": "self",
+   "statement": "Three of the eight exit tests cannot be settled without a second person, so they read NOT_TESTABLE rather than PROVEN; the eighth is REFUTED, because the founder holds the signing key, the only token and the only push access.",
+   "closes_gap": "GAP-8E750B"
+  },
+  {
+   "id": "LIM-14",
+   "owner": "self",
+   "statement": "All six v2.2 acceptance targets that need another party stand at zero: no outside engine, no outside verifier, no outside counterexample, no rule dispute, no second maintainer has run this. The format exists and the count says so.",
+   "closes_gap": "GAP-8E750B"
+  },
+  {
+   "id": "LIM-15",
+   "owner": "self",
+   "statement": "Seven of the ten v2.3 quality items are UNKNOWN on purpose: no labelled population, no repeated sampling, no ground-truth bad cases, no recorded cost, no aggregated fixture count, no outside reproduction. The B report prints UNKNOWN where a number would be invented.",
+   "closes_gap": "GAP-8E750B"
+  },
+  {
+   "id": "LIM-16",
+   "owner": "self",
+   "statement": "All ten v2.4 scenarios were walked by the operator who wrote the machine. The five powers have one holder, no authorisation service exists, L4 is declared but never exercised, and separation.separated is false in the declaration itself.",
+   "closes_gap": "GAP-8E750B"
+  },
+  {
+   "id": "LIM-17",
+   "owner": "self",
+   "statement": "There are no external users, no independent contributors, no third-party implementations, no repeated use and no research output with a doi or an external anchor. The survival assessment therefore prints one yes of eight and the verdict 'partly demonstrated, not sustainable'. This module makes the zero visible and refuses fakes; it does not produce a user.",
+   "closes_gap": "GAP-8E750B"
+  },
+  {
+   "id": "LIM-18",
+   "owner": "self",
+   "statement": "Each peer advantage is bound to a station of this bench, not to a head-to-head run of their tool and ours. No competitor was installed, and nothing here shows that our station would fail their case or that theirs would pass ours; the claim is only that we run a check they do not. Comparing the table with the previous commit needs a checkout, so an archive unpacked from a zip cannot run that part.",
+   "closes_gap": "GAP-8E750B"
+  },
+  {
+   "id": "LIM-19",
+   "owner": "self",
+   "statement": "One person owns every module, so the owner field reads the same on all 71 entries and passes the stage rules for a reason that has nothing to do with the module; and `since` is the day the record was written, not the day the module began, because the repository has no record of that.",
+   "closes_gap": "GAP-8E750B"
+  },
+  {
+   "id": "LIM-20",
+   "owner": "self",
+   "statement": "The binding block is written by the same process that ran the battery, so anyone with write access can edit the report and the block together: it shows diligence, not honesty. What resists that is the report signature and the publish parity check, not this block. And no outside reader has yet checked a binding end to end; every one of these reports was produced by one operator on one machine.",
+   "closes_gap": "GAP-8E750B"
+  },
+  {
+   "id": "LIM-21",
+   "owner": "self",
+   "statement": "A released archive has no .git, so a reader who unpacks the zip cannot ask which commit holds the tree. There the binding is judged against the report beside it: a copy that names another commit or the wrong dirtiness is refused, but two files can be wrong together. Confirming the commit independently needs a checkout or a signature verified against a published fingerprint, and the archive carries only the second.",
+   "closes_gap": null
+  }
+ ],
+ "issues": [
+  {
+   "id": "GAP-8E750B",
+   "what": "the ledgers are growing but the checkpoint chain has never been extended, and no outside filing has ever been received",
+   "priority": "P1",
+   "who": "outside",
+   "next": "extend a checkpoint after the next real run, and file nothing on the repository's behalf"
+  }
+ ],
+ "forbidden_wording": [
+  "certified",
+  "accredited",
+  "officially",
+  "government-approved",
+  "industry-standard",
+  "independently verified",
+  "guaranteed",
+  "fully compliant",
+  "100%",
+  "proven secure"
+ ]
 }
