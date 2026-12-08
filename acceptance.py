@@ -2518,6 +2518,103 @@ def s_claim_ledger():
                       "refused_agent": refused_agent, "refused_orphan": refused_orphan}
 
 
+def s_deletion():
+    """A deletion is a record, not an absence.
+
+    The roadmap has carried `deletion, and where deletion stops` as **not yet** since the first round,
+    on the grounds that a signed report which can be deleted proves nothing and the boundary had not
+    been written. `deletion/deletion.py` writes it: four files are the floor and never go; everything
+    else may go once a tombstone names the path, the hash, the day, the person, the reason and the
+    decision; a published file that is simply gone is refused, because vanishing is not an operation.
+
+    The station reads the real tree, then hands the checker four records that break the boundary in
+    the four ways that matter: a floor file buried, a tombstone with no authorising decision, one
+    signed by a workflow, and a published path that disappeared with nothing said.
+    """
+    a = run([PY, os.path.join("deletion", "deletion.py"), "--selftest"])
+    b = run([PY, os.path.join("deletion", "deletion.py"), "--check"])
+    tmp = os.path.join(HERE, "_acc", "deletion")
+    if os.path.isdir(tmp):
+        shutil.rmtree(tmp)
+    os.makedirs(tmp)
+    empty_floor = os.path.join(tmp, "empty_floor.json")
+    with open(empty_floor, "w", encoding="utf-8", newline="\n") as f:
+        json.dump({"files": [], "why": "a fixture floor with nothing on it"}, f)
+
+    def write(name, rows):
+        p = os.path.join(tmp, name + ".jsonl")
+        with open(p, "w", encoding="utf-8", newline="\n") as f:
+            for r in rows:
+                f.write(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n")
+        return p
+
+    def check(tomb, retr, floor=None, root=None):
+        args = [PY, os.path.join("deletion", "deletion.py"), "--check",
+                "--tombstones", tomb, "--retractions", retr]
+        if floor:
+            args += ["--floor", floor]
+        if root:
+            args += ["--root", root]
+        return run(args)
+
+    row = {"path": "docs/old.md", "sha256": "a" * 64, "deleted_on": "2026-12-07",
+           "by": "Zhao Xinghua", "why": "superseded", "auth": "ADR-0009"}
+    floor_doc = os.path.join(HERE, "deletion", "floor.json")
+    with open(floor_doc, encoding="utf-8") as f:
+        floor_paths = json.load(f)["files"]
+
+    good_t = write("good", [])
+    good_r = write("good_r", [])
+    buried = write("buried", [dict(row, path=floor_paths[0])])
+    noauth = write("noauth", [dict(row, auth="")])
+    agent = write("agent", [dict(row, by="workflow/cleanup")])
+
+    # A tree where one published path is gone: an inventory that names it, and no file behind it.
+    tree = os.path.join(tmp, "tree")
+    os.makedirs(os.path.join(tree, "publish"))
+    with open(os.path.join(tree, "publish", "inventory.json"), "w", encoding="utf-8",
+              newline="\n") as f:
+        json.dump({"version": 1, "files": 1, "entries": {"gone.md": "b" * 40}}, f)
+
+    r_good = check(good_t, good_r)
+    r_buried = check(buried, good_r)
+    r_noauth = check(noauth, good_r)
+    r_agent = check(agent, good_r)
+    r_gone = check(good_t, good_r, floor=empty_floor, root=tree)
+
+    refused_buried = r_buried["rc"] != 0 and "cannot be deleted at all" in (r_buried["out"] + r_buried["err"])
+    refused_noauth = r_noauth["rc"] != 0 and "does not say auth" in (r_noauth["out"] + r_noauth["err"])
+    refused_agent = r_agent["rc"] != 0 and "not a person" in (r_agent["out"] + r_agent["err"])
+    refused_gone = r_gone["rc"] != 0 and "was published and is gone" in (r_gone["out"] + r_gone["err"])
+    cases = 0
+    try:
+        txt = a["out"]
+        m = re.search(r"(\d+) cases; all passed", txt)
+        if m:
+            cases = int(m.group(1))
+        else:
+            cases = len(json.loads(txt[txt.index("{"):txt.rindex("}") + 1])["checks"])
+    except Exception:
+        cases = 0
+    ok = (a["rc"] == 0 and b["rc"] == 0 and r_good["rc"] == 0
+          and refused_buried and refused_noauth and refused_agent and refused_gone)
+    note = ("%s; a floor file buried, a tombstone with no authorising decision, one signed by a "
+            "workflow and a published path gone with nothing said all refused on disk; %d cases in "
+            "the selftest"
+            % ((b["out"] + b["err"]).strip().splitlines()[0] if (b["out"] + b["err"]).strip()
+               else "no output", cases)
+            if ok else "; ".join(x for x in [(a["out"] + a["err"]).strip()[-100:],
+                                             (b["out"] + b["err"]).strip()[-160:],
+                                             (r_good["out"] + r_good["err"]).strip()[-120:],
+                                             "buried=%s" % refused_buried, "auth=%s" % refused_noauth,
+                                             "agent=%s" % refused_agent,
+                                             "gone=%s" % refused_gone] if x))
+    return ok, note, {"selftest": a["rc"], "check": b["rc"], "cases": cases,
+                      "good": r_good["rc"], "refused_floor": refused_buried,
+                      "refused_auth": refused_noauth, "refused_agent": refused_agent,
+                      "refused_vanished": refused_gone}
+
+
 def summary_of(out):
     s = "%d of %d stations passed" % (out["passed"], len(out["stations"]))
     if out.get("skipped"):
@@ -2644,6 +2741,7 @@ def main(argv=None):
     station("the evidence a run stands on is one hashable list", s_evidence_manifest)
     station("a report does not become reviewed by being written", s_report_stages)
     station("a claim is only as strong as the receipt it names", s_claim_ledger)
+    station("a deletion is a record, not an absence", s_deletion)
     if not a.ci:
         station("pinned theory texts", s_pins)
 

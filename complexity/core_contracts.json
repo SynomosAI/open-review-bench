@@ -2,7 +2,8 @@
  "note": "The contract list of each core module, under sha256. A core module is one that three or more requirements depend on; if its command surface changes, the hash changes and --check stops.",
  "core_at": 3,
  "frozen": {
-  "interop": "a1b131c24b1100d0dea010b8764b98c14a93db3b33de1388e612e12f30b171f6",
+  "interop": "9f31498ae75bb0b7368d859f2e4cbf09e28ee709674f11b4fe642edc7fe18ad8",
+  "publish": "6a9dac464ac219aa6e094a1044a8a1d105926b1aea42afb8ba43ea7c9b17a1b4",
   "uc30": "8f2cbdf85620e422aeb95cc9978cba60cbcfbf2be69feeaefeccdf5c20f46ce0"
  }
 }

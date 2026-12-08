@@ -53,7 +53,7 @@ today, and `known_limitations.md` is where the ones that matter are argued at le
 | 5 | a stated retention period | not yet | retention is the repository's own history, which is not a policy |
 | 6 | stated access rights | part | `PRIVACY.md` says who may read what; it is a statement, not an enforcement |
 | 7 | export | have | an archive carries the report, the binding and the pages with no `.git` (`LIM-21`) |
-| 8 | deletion, and where deletion stops | not yet | a signed report that can be deleted proves nothing, and the boundary has not been written |
+| 8 | deletion, and where deletion stops | part | the boundary is written and checked (`deletion/deletion.py`, station 56): four files are the floor and never go, every other deletion leaves a tombstone naming the hash, the day, the person, the reason and the decision, and a published path that is simply gone is refused. What is still open is the other direction — nothing yet proves a tombstone true beyond the inventory and the history it can be compared to |
 | 9 | commercial secrets are not a default input | have | nothing commercial is in the tree; the public surface is enumerated in `outward/surfaces.json` |
 | 10 | configured and audited cross-border flow | not yet | nothing leaves the machine, so there is no flow to configure |
 

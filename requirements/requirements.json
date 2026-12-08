@@ -1952,6 +1952,29 @@
         }
       ],
       "sha256": "bcf89052c98d418225c4f430e5d5461e00ffe8db49dc6e3edf7e6bbc0c02ecd0"
+    },
+    {
+      "id": "R56",
+      "outcome": "O3",
+      "task": "The roadmap has carried one row marked not yet since the first round -- deletion, and where deletion stops -- with the reason written next to it: a signed report that can be deleted proves nothing, and the boundary has not been written. Nothing in the tree said which files may never go, nothing recorded a file that did go, and a path named by publish/inventory.json could disappear with no trace but a diff",
+      "requirement": "deletion/deletion.py judges the tree against a written boundary. deletion/floor.json names the four files that are the report -- body, signature, evidence manifest, claim ledger -- and deleting any of them is refused; every other deletion leaves a row in deletion/tombstones.jsonl naming the path, the sha256 it had when it went, the day, the person, the reason and the decision that authorised it, and a row missing any of those is refused; a tombstone signed by an agent, model, workflow, bot, script, pipeline or runner is refused; a path that appears in publish/inventory.json or in ledger/evidence.jsonl and is no longer in the tree, with no tombstone, is refused as vanished rather than deleted; a tombstone for a file still in the tree is refused unless it also says what replaced it; and a withdrawal is a retraction in deletion/retractions.jsonl naming the report, the day, the person, the reason and the replacement, refused if the report it points at is gone, because a retraction that removes the original is a deletion wearing the word retracted; --render writes deletion/DELETION.md from the data",
+      "deliverable": "deletion/deletion.py",
+      "command": "python deletion/deletion.py --check",
+      "review_scope": "20 cases in --selftest covering a missing floor file, a buried floor file, a tombstone with no reason, no authorising decision, no hash, a sha256 that is not one, a day written as a word, a day in the future, an agent signature, a file buried twice, a tombstone for a file still present, the same once a replacement is named, a published path gone, the same once buried, a ledgered path gone, a retraction of a report that is gone, a retraction signed by an agent, a retraction with no replacement, a proper retraction and an empty floor; station 56 hands the checker four broken records on disk; the tree holds four floor files, zero tombstones and zero retractions, which is the honest count for a tree that has published one report and removed nothing",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator",
+      "reviewed_on": "2026-12-08",
+      "history": [
+        {
+          "on": "2026-12-08",
+          "why": "the boundary the roadmap asked for since round one was written, and a checker that reads it is the only thing that keeps it from being prose"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "a new requirement for the deletion boundary; the bytes are taken after the row exists and the selftest passes"
+        }
+      ],
+      "sha256": "703a825f45095fa8bae1790a9b18800598f01d4bbfdc31cf2d7b473c87168686"
     }
   ]
 }

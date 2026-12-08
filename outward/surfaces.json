@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 196,
+  "count": 199,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -45,6 +45,7 @@
    "claims/CLAIMS.md",
    "complexity_review.md",
    "contributor_rights_policy.md",
+   "deletion/DELETION.md",
    "diagnose/improvement_backlog.md",
    "diagnose/self_diagnosis_report.md",
    "docs/adjacent-works.md",
@@ -68,6 +69,8 @@
    "docs/cross-environment.zh-CN.md",
    "docs/delegation.md",
    "docs/delegation.zh-CN.md",
+   "docs/deletion.md",
+   "docs/deletion.zh-CN.md",
    "docs/engine-interop.md",
    "docs/engine-interop.zh-CN.md",
    "docs/evidence-ledger.md",
@@ -575,7 +578,7 @@
   }
  },
  "commands": {
-  "count": 138,
+  "count": 139,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -685,6 +688,9 @@
     "claims/CLAIMS.md",
     "docs/delegation.md",
     "docs/delegation.zh-CN.md"
+   ],
+   "deletion/deletion.py --render": [
+    "deletion/DELETION.md"
    ],
    "diagnose/diagnose.py --check": [
     "STATUS.md",

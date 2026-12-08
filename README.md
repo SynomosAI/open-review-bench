@@ -91,6 +91,8 @@ When a standard or a test case goes up for review, there are usually only two op
 `docs/claim-ledger.md` is the list of what this repository claims about itself and what would let a claim be stronger: a claim above E2 has to name an outside receipt, a receipt has to be from a person, and a count of receipts written into the prose has to agree with the file. The page is rendered from the data; [claims/CLAIMS.md](claims/CLAIMS.md) is the ledger as it stands. The Chinese page is [docs/claim-ledger.zh-CN.md](docs/claim-ledger.zh-CN.md).
 A citation there is a reference, not an endorsement — none of those bodies has seen this repo.
 
+`docs/deletion.md` writes the boundary the roadmap had left open: four files — the report, its signature, the evidence manifest and the claim ledger — may never be deleted, everything else may go once a tombstone names the path, the hash, the day, the person, the reason and the decision, and a file that was published once and is simply gone is refused, because vanishing is not an operation this bench recognises. [deletion/DELETION.md](deletion/DELETION.md) is the record as it stands. The Chinese page is [docs/deletion.zh-CN.md](docs/deletion.zh-CN.md).
+
 If you disagree with a row, interop/worksheet.json has a box for your verdict: fill it and file it with python interop/file_worksheet.py. See [docs/filing-a-worksheet.md](docs/filing-a-worksheet.md). Filing records that you said it; it does not record that we checked it. interop/filed.jsonl is currently empty.
 
 ### Prerequisites

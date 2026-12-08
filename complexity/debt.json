@@ -1,374 +1,383 @@
 {
- "note": "What this bench owes. Generated for uncovered modules and diagnosis gaps by --scaffold; the entries below them are written by hand.",
- "entries": [
-  {
-   "id": "DEBT-MOD-AMBASSADOR_REVIEW-PY",
-   "module": "ambassador_review.py",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-ATS",
-   "module": "ats",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-AUDIT",
-   "module": "audit",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-COMPLEXITY",
-   "module": "complexity",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-CORE_VOICE-PY",
-   "module": "core_voice.py",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-DOCS",
-   "module": "docs",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-DOSSIER",
-   "module": "dossier",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-DRIFT",
-   "module": "drift",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-EXAMPLES",
-   "module": "examples",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-EXIT",
-   "module": "exit",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-FINANCE_PROBE-PY",
-   "module": "finance_probe.py",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-FITNESS_CHECK-PY",
-   "module": "fitness_check.py",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-GAP-CARDS",
-   "module": "gap-cards",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-HUMAN_SIGN-PY",
-   "module": "human_sign.py",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-IMPORT_PLAN-PY",
-   "module": "import_plan.py",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-LESSONS",
-   "module": "lessons",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-LOCKS-PY",
-   "module": "locks.py",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-MERGE_RECORDS-PY",
-   "module": "merge_records.py",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-OUTREACH",
-   "module": "outreach",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-OUTREACH_CHECK-PY",
-   "module": "outreach_check.py",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-OUTWARD",
-   "module": "outward",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-OUTWARD_PROBE-PY",
-   "module": "outward_probe.py",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-PANORAMA",
-   "module": "panorama",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-PANORAMA-PY",
-   "module": "panorama.py",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-PINS_FETCH-PY",
-   "module": "pins_fetch.py",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-PROBE-PY",
-   "module": "probe.py",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-PUBLISH_PARITY-PY",
-   "module": "publish_parity.py",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-REQUIREMENTS",
-   "module": "requirements",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-ROLES",
-   "module": "roles",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-SCHEMA_CHECK-PY",
-   "module": "schema_check.py",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-SCHEMAS",
-   "module": "schemas",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-SEAT_VOICE-PY",
-   "module": "seat_voice.py",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-SECURITY_CHECK-PY",
-   "module": "security_check.py",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-SEED_RUN_RECORDS-PY",
-   "module": "seed_run_records.py",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-TOOLS",
-   "module": "tools",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-TWIN_CHECK-PY",
-   "module": "twin_check.py",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-VOICE-PY",
-   "module": "voice.py",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-ZH_COVER-PY",
-   "module": "zh_cover.py",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-GAP-8E750B",
-   "gap": "GAP-8E750B",
-   "what": "ledgers are growing",
-   "cost": "checkpoints.jsonl has 1 row: the checkpoint chain has never been extended; records/all.jsonl has 6 rows: every verdict here is the same afternoon; interop/filed.jsonl is empty: no outside filing has e",
-   "exit": "extend a checkpoint after the next real run; the chain has one link and proves nothing yet",
-   "review_by": "2027-03-01",
-   "source": "diagnose"
-  },
-  {
-   "id": "DEBT-MOD-SPEC",
-   "module": "spec",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-GOVERNANCE",
-   "module": "governance",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  }
- ]
+  "note": "What this bench owes. Generated for uncovered modules and diagnosis gaps by --scaffold; the entries below them are written by hand.",
+  "entries": [
+    {
+      "id": "DEBT-MOD-AMBASSADOR_REVIEW-PY",
+      "module": "ambassador_review.py",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-MOD-ATS",
+      "module": "ats",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-MOD-AUDIT",
+      "module": "audit",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-MOD-COMPLEXITY",
+      "module": "complexity",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-MOD-CORE_VOICE-PY",
+      "module": "core_voice.py",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-MOD-DOCS",
+      "module": "docs",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-MOD-DOSSIER",
+      "module": "dossier",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-MOD-DRIFT",
+      "module": "drift",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-MOD-EXAMPLES",
+      "module": "examples",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-MOD-EXIT",
+      "module": "exit",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-MOD-FINANCE_PROBE-PY",
+      "module": "finance_probe.py",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-MOD-FITNESS_CHECK-PY",
+      "module": "fitness_check.py",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-MOD-GAP-CARDS",
+      "module": "gap-cards",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-MOD-HUMAN_SIGN-PY",
+      "module": "human_sign.py",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-MOD-IMPORT_PLAN-PY",
+      "module": "import_plan.py",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-MOD-LESSONS",
+      "module": "lessons",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-MOD-LOCKS-PY",
+      "module": "locks.py",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-MOD-MERGE_RECORDS-PY",
+      "module": "merge_records.py",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-MOD-OUTREACH",
+      "module": "outreach",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-MOD-OUTREACH_CHECK-PY",
+      "module": "outreach_check.py",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-MOD-OUTWARD",
+      "module": "outward",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-MOD-OUTWARD_PROBE-PY",
+      "module": "outward_probe.py",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-MOD-PANORAMA",
+      "module": "panorama",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-MOD-PANORAMA-PY",
+      "module": "panorama.py",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-MOD-PINS_FETCH-PY",
+      "module": "pins_fetch.py",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-MOD-PROBE-PY",
+      "module": "probe.py",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-MOD-PUBLISH_PARITY-PY",
+      "module": "publish_parity.py",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-MOD-REQUIREMENTS",
+      "module": "requirements",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-MOD-ROLES",
+      "module": "roles",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-MOD-SCHEMA_CHECK-PY",
+      "module": "schema_check.py",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-MOD-SCHEMAS",
+      "module": "schemas",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-MOD-SEAT_VOICE-PY",
+      "module": "seat_voice.py",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-MOD-SECURITY_CHECK-PY",
+      "module": "security_check.py",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-MOD-SEED_RUN_RECORDS-PY",
+      "module": "seed_run_records.py",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-MOD-TOOLS",
+      "module": "tools",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-MOD-TWIN_CHECK-PY",
+      "module": "twin_check.py",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-MOD-VOICE-PY",
+      "module": "voice.py",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-MOD-ZH_COVER-PY",
+      "module": "zh_cover.py",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-GAP-8E750B",
+      "gap": "GAP-8E750B",
+      "what": "ledgers are growing",
+      "cost": "checkpoints.jsonl has 1 row: the checkpoint chain has never been extended; records/all.jsonl has 6 rows: every verdict here is the same afternoon; interop/filed.jsonl is empty: no outside filing has e",
+      "exit": "extend a checkpoint after the next real run; the chain has one link and proves nothing yet",
+      "review_by": "2027-03-01",
+      "source": "diagnose"
+    },
+    {
+      "id": "DEBT-MOD-SPEC",
+      "module": "spec",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "DEBT-MOD-GOVERNANCE",
+      "module": "governance",
+      "what": "no requirement names this part; it is in the tree and in no promise",
+      "cost": "a part nobody asked for is a part nobody will notice breaking",
+      "exit": "write the requirement that names it, or fold it into a module that has one",
+      "review_by": "2027-03-01",
+      "source": "module"
+    },
+    {
+      "id": "GAP-8E750B",
+      "module": "records",
+      "what": "the ledgers are growing but the checkpoint chain has never been extended, every verdict on file is from the same afternoon, and no outside filing has ever been received",
+      "cost": "a chain with one link is a chain that proves nothing, and three ledgers that have never been added to are three claims of a practice that has not happened",
+      "exit": "extend a checkpoint after the next real run, and receive one filing from outside",
+      "review_by": "2027-03-01",
+      "source": "diagnosis"
+    }
+  ]
 }

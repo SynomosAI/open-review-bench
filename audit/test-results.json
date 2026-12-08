@@ -1,8 +1,8 @@
 {
- "commit": "5179f6a8ed3e750147e94d26d47c68362a2fc73f",
+ "commit": "0ac92bcbae10472f9066940d57f0bc9dd60d6d6b",
  "commit_source": "publish/inventory.json",
- "total": 54,
- "passed": 54,
+ "total": 55,
+ "passed": 55,
  "failed": 0,
  "skipped": 0,
  "generated_by": "audit.py --write",
@@ -12,7 +12,7 @@
    "n": 1,
    "station": "environment",
    "ok": true,
-   "detail": "python 3.14.4, cryptography 51.0.1"
+   "detail": "python 3.12.10, cryptography 49.0.0"
   },
   {
    "n": 2,
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "258 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "261 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -204,13 +204,13 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "258 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "261 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit 0e28a0a, 54 stations; 0 problems, 32/53 stations agree"
+   "detail": "6 audit files, commit 0ac92bc, 55 stations; 0 problems, 32/54 stations agree"
   },
   {
    "n": 35,
@@ -234,7 +234,7 @@
    "n": 38,
    "station": "a part may not grow without saying what it costs",
    "ok": true,
-   "detail": "72 modules, 2 core, 37 uncovered, 41 debt; 0 problem; self-test 9/9"
+   "detail": "73 modules, 3 core, 36 uncovered, 42 debt; 0 problem; self-test 9/9"
   },
   {
    "n": 39,
@@ -306,13 +306,13 @@
    "n": 50,
    "station": "a module is where its record says",
    "ok": true,
-   "detail": "72 entries, 35 STABLE and 37 EXPERIMENTAL, and three broken records were refused on disk; 6 of 6 fixtures refused"
+   "detail": "73 entries, 35 STABLE and 38 EXPERIMENTAL, and three broken records were refused on disk; 6 of 6 fixtures refused"
   },
   {
    "n": 51,
    "station": "a report must name the commit it ran on",
    "ok": true,
-   "detail": "the report names 0435e144b290, tree dirty, run local-2026-12-08T08:48:11+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
+   "detail": "the report names 99833889a1bf, tree dirty, run local-2026-12-08T09:33:15+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
   },
   {
    "n": 52,
@@ -324,13 +324,19 @@
    "n": 53,
    "station": "a report does not become reviewed by being written",
    "ok": true,
-   "detail": "4 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 11 cases in the selftest"
+   "detail": "5 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 11 cases in the selftest"
   },
   {
    "n": 54,
    "station": "a claim is only as strong as the receipt it names",
    "ok": true,
    "detail": "6 claim(s), 2 refused, 0 receipt(s); 0 problem(s); a claim above E2 with no receipt, a hand-written count that disagrees with the file, a receipt signed by an agent and a receipt no claim points at all refused on disk; 16 cases in the selftest"
+  },
+  {
+   "n": 55,
+   "station": "a deletion is a record, not an absence",
+   "ok": true,
+   "detail": "4 on the floor, 0 tombstone(s), 0 retraction(s); 0 problem(s); a floor file buried, a tombstone with no authorising decision, one signed by a workflow and a published path gone with nothing said all refused on disk; 20 cases in the selftest"
   }
  ]
 }

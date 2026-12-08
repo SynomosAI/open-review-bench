@@ -1,0 +1,9 @@
+{
+  "why": "A report is four things: the body, the signature over it, the manifest that names the hashes it was computed over, and the claim ledger it answers to. Any one of them can be removed, and the report stops being evidence while still looking like a file. So none of them is deletable. A report that turns out to be wrong is retracted, not deleted: the original stays, and a row in retractions.jsonl says what replaced it.",
+  "files": [
+    "reports/ORB-REPORT-0001.json",
+    "reports/ORB-REPORT-0001.json.sig",
+    "publish/evidence-manifest.json",
+    "claims/claims.json"
+  ]
+}

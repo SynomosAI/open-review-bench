@@ -1,7 +1,7 @@
 {
  "note": "One line per top-level package and root script. purpose, why_here and contracts are copied from requirements/requirements.json by --scaffold; the three fields are not retyped here, because a description typed twice is a description that will disagree with itself.",
  "core_at": 3,
- "built_on": "2026-12-06",
+ "built_on": "2026-12-08",
  "modules": [
   {
    "id": "acceptance.py",
@@ -31,8 +31,8 @@
    "outcomes": [
     "O3"
    ],
-   "purpose": "the record of who actually used this bench, which refuses attention counted as a user and refuses a survival verdict raised by one word",
-   "why_here": "the closing strategy asks for real users and a yearly survival test; the honest answer today is zero, and it is checked",
+   "purpose": "adoption/adoption.py refuses a record with an unknown kind, no named authoriser, an undated or future-dated authorisation, no scope, no completed task, interest recorded as a task, no evidence, evidence that is missing or has changed, evidence without a digest, attention offered as a use, a benefit with no case behind it, a maintainer recording themselves as external, reuse counts that disagree with reuse dates, one use called retention, and retention with no reuse at all; adoption/survival.py answers the eight survival questions from named files in three values only, refuses to count UNKNOWN as YES, and refuses funding that attaches strings to a verdict, closes the protocol, or puts one source above sixty percent",
+   "why_here": "The closing strategy asks the project to prove real users rather than attention, verified benefit rather than claimed percentages, five kinds of adoption case with authorisation and evidence, a funding model that cannot buy a verdict, and an annual eight-question survival test; the repository had no place to record a user and no way to tell a reader from a user",
    "contracts": [
     "python adoption/adoption.py --check",
     "python adoption/survival.py --check"
@@ -130,8 +130,8 @@
    "outcomes": [
     "O3"
    ],
-   "purpose": "an agent may run tests by itself, but the machine it runs them through refuses the ten ways an agent grants itself permission, and says in the same file that the five powers are not actually separated",
-   "why_here": "the v2.4 boundary between autonomy and self-authorisation",
+   "purpose": "autonomy/machine.json states the five powers with their holders and records separation.separated as false while one operator holds all five; autonomy/scenarios.py builds the state machine, walks all ten v2.4 scenarios and records the refusal code each one produced, refuses fewer than ten scenarios, a scenario that was not refused, a verdict grander than REFUSED_AS_EXPECTED, evidence that is not in this repository, an operator other than self, credibility with zero receipts, L4 opened in the default grant, and a claim of separation under one holder",
+   "why_here": "v2.4 forbids an agent holding rule, authorisation, execution, evidence and review at once, gives a six-state machine with four abnormal states, and lists ten overreach scenarios that must all be tested with an expected result, an actual result and evidence; the repository had a delegation chain but no machine that could refuse its own operator",
    "contracts": [
     "python autonomy/scenarios.py --check"
    ],
@@ -147,8 +147,8 @@
    "outcomes": [
     "O3"
    ],
-   "purpose": "reads an acceptance report and refuses it unless it names the commit, the run and the machine it came from, and unless every station is one of five words",
-   "why_here": "a green CI run and a published report that disagree are worse than no report, and a reader could not tell which one was lying",
+   "purpose": "acceptance.py writes a binding block into every report -- the commit, whether the tree was dirty, the run id, the workflow, the interpreter, the platform and both ends of the clock -- and gives every station one of five statuses: PASS, FAIL, NOT_APPLICABLE, UNKNOWN, BLOCKED, where a station that could not run is NOT_APPLICABLE and never PASS; binding/binding.py refuses a report with no block, a block missing a field, a commit id that is not 40 hex characters, a report whose commit is not this checkout, a report that calls a dirty tree clean, a status outside the five, and counts that disagree with the station list",
+   "why_here": "The completion roadmap names its first fix as the least feature-like one: CI status, the published report and the commit under test must be provably the same thing, and a stale report must be refused rather than quoted; the acceptance report carried a timestamp and a list of stations and no commit, no run id, no machine and no place for a station to say it could not run",
    "contracts": [
     "python binding/binding.py --check"
    ],
@@ -159,14 +159,17 @@
    "path": "claims",
    "kind": "package",
    "requirements": [
-    "R2"
+    "R2",
+    "R55"
    ],
    "outcomes": [
-    "O2"
+    "O2",
+    "O3"
    ],
    "purpose": "no claim may sit above the evidence behind it",
    "why_here": "evidence ladder",
    "contracts": [
+    "python claims/claims.py --check",
     "python claims/evidence_levels.py --check"
    ],
    "covered": true
@@ -263,6 +266,23 @@
    "covered": true
   },
   {
+   "id": "deletion",
+   "path": "deletion",
+   "kind": "package",
+   "requirements": [
+    "R56"
+   ],
+   "outcomes": [
+    "O3"
+   ],
+   "purpose": "deletion/deletion.py judges the tree against a written boundary. deletion/floor.json names the four files that are the report -- body, signature, evidence manifest, claim ledger -- and deleting any of them is refused; every other deletion leaves a row in deletion/tombstones.jsonl naming the path, the sha256 it had when it went, the day, the person, the reason and the decision that authorised it, and a row missing any of those is refused; a tombstone signed by an agent, model, workflow, bot, script, pipeline or runner is refused; a path that appears in publish/inventory.json or in ledger/evidence.jsonl and is no longer in the tree, with no tombstone, is refused as vanished rather than deleted; a tombstone for a file still in the tree is refused unless it also says what replaced it; and a withdrawal is a retraction in deletion/retractions.jsonl naming the report, the day, the person, the reason and the replacement, refused if the report it points at is gone, because a retraction that removes the original is a deletion wearing the word retracted; --render writes deletion/DELETION.md from the data",
+   "why_here": "The roadmap has carried one row marked not yet since the first round -- deletion, and where deletion stops -- with the reason written next to it: a signed report that can be deleted proves nothing, and the boundary has not been written. Nothing in the tree said which files may never go, nothing recorded a file that did go, and a path named by publish/inventory.json could disappear with no trace but a diff",
+   "contracts": [
+    "python deletion/deletion.py --check"
+   ],
+   "covered": true
+  },
+  {
    "id": "diagnose",
    "path": "diagnose",
    "kind": "package",
@@ -346,12 +366,18 @@
    "id": "exit",
    "path": "exit",
    "kind": "package",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
+   "requirements": [
+    "R44"
+   ],
+   "outcomes": [
+    "O3"
+   ],
+   "purpose": "exit/v21.json answers all eight tests of v2.1 section seven, each one PROVEN, NOT_TESTABLE or REFUTED; PROVEN must name a scope and a command whose script exists in the tree; NOT_TESTABLE must give a reason of at least eight words; REFUTED must cite what refutes it; a PROVEN test may not cite a single point that has no alternative and no way back; and any such point must be cited by a test short of PROVEN or listed as residual, so the register cannot be ignored while the table reads all green",
+   "why_here": "v2.1 lists eight acceptance tests as proof that the project survives its founder, and this repository could recite all eight while answering none of them: the register that names eleven single points had never been read against the list",
+   "contracts": [
+    "python exit/v21.py --check"
+   ],
+   "covered": true
   },
   {
    "id": "finance_probe.py",
@@ -452,15 +478,20 @@
    "requirements": [
     "R16",
     "R17",
-    "R18"
+    "R18",
+    "R45",
+    "R46"
    ],
    "outcomes": [
+    "O3",
     "O5"
    ],
    "purpose": "the Macaroons citation must stand on a reproduced construction step, not on a read",
    "why_here": "one mechanical step",
    "contracts": [
+    "python interop/engine.py --check",
     "python interop/macaroon_step.py --selftest",
+    "python interop/merge.py --check",
     "python interop/proof_gap.py --check",
     "python interop/wimse_vectors.py --selftest"
    ],
@@ -560,8 +591,8 @@
    "outcomes": [
     "O3"
    ],
-   "purpose": "one record per module saying which of five stages it is in and what that stage has to prove, refused when the record does not hold together",
-   "why_here": "the register listed 70 modules and could not tell one nobody needed from one a requirement depends on",
+   "purpose": "modulelife/modulelife.py keeps one record per registered module, and refuses: a registered module with no record, a record for a module nobody registered, a stage that is not one of the five, PROPOSED or EXPERIMENTAL without an owner and an exit condition, STABLE for a module no requirement names, DEPRECATED with no replacement or with a replacement that is itself leaving, RETIRED while the file is still on disk or with no reason, a history that leaves a stage it was not at, goes backwards, or disagrees with the stage and the date the entry claims; and it renders the record as a page in English and one in Chinese that says it is a translation",
+   "why_here": "The strategy's module section asks for five stages with an entry and an exit condition for each, a module map and a handover template; the repository registered 70 modules and no line said which stage any of them was in, so a module nobody needed and a module a requirement depends on read the same",
    "contracts": [
     "python modulelife/modulelife.py --check"
    ],
@@ -711,14 +742,19 @@
    "path": "publish",
    "kind": "package",
    "requirements": [
-    "R14"
+    "R14",
+    "R53",
+    "R54"
    ],
    "outcomes": [
+    "O3",
     "O5"
    ],
    "purpose": "the published tree must be what GitHub serves at the frozen commit, checked against an endpoint that owes us nothing",
    "why_here": "the inventory against GitHub",
    "contracts": [
+    "python publish/manifest.py --check",
+    "python publish/stages.py --check",
     "python publish/tarball_check.py --selftest"
    ],
    "covered": true
@@ -1028,8 +1064,8 @@
    "outcomes": [
     "O3"
    ],
-   "purpose": "a green run says the program ran and the steps completed; this package states what the test is worth, and refuses a number where the denominator does not exist",
-   "why_here": "the v2.3 second half of the report: test quality, not target behaviour",
+   "purpose": "validity/acceptance.validity.json states the four layers separately and all ten v2.3 quality items, each marked measured (with a source file that exists and a command that reproduces it) or UNKNOWN (with a reason), plus one benchmark of each of the four kinds; validity/quality.py refuses a missing item, an unknown carrying a number, a measured item with no source or no command, a benchmark set missing a kind, and a claim of valid or credible while claims/outside_receipts.jsonl is empty; the rendered B report names the commit of the A report it describes",
+   "why_here": "v2.3 separates four successes - the program ran, the steps completed, the test measured what it claimed, the conclusion survived an outside look - and says the first two may not be passed off as the last two; the repository had a report about the target and no statement at all about what the test itself was worth",
    "contracts": [
     "python validity/quality.py --check"
    ],
