@@ -2569,7 +2569,7 @@
         "sha256": "54413af50ab61e7a492448365a23ef337cabc18d683ec00ab37598207eb7a084"
       },
       "status": "EXPERIMENTAL",
-      "sha256": "4ecdc0d02b0c51f2804f5804635c336b67721ec602d3f95a8c76a745371bb5d1",
+      "sha256": "0c02edbf2b0f387f04470019883057c76160ddc5b0cd4d473b62454bbd1e194b",
       "reviewed_on": "2026-12-09",
       "history": [
         {
@@ -2583,6 +2583,10 @@
         {
           "on": "2026-12-09",
           "why": "round 25 added engines, merge and quality to the plan and added the coverage gate; the file the commit holds now is larger than the one R74 was bound to"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 28: converge.py gained the loop step, so the plan this requirement reviews has fifteen steps and the hash must move with it"
         }
       ]
     },
@@ -2635,7 +2639,7 @@
         "sha256": "4ecdc0d02b0c51f2804f5804635c336b67721ec602d3f95a8c76a745371bb5d1"
       },
       "status": "EXPERIMENTAL",
-      "sha256": "4ecdc0d02b0c51f2804f5804635c336b67721ec602d3f95a8c76a745371bb5d1",
+      "sha256": "0c02edbf2b0f387f04470019883057c76160ddc5b0cd4d473b62454bbd1e194b",
       "reviewed_on": "2026-12-09",
       "history": [
         {
@@ -2645,6 +2649,10 @@
         {
           "on": "2026-12-09",
           "why": "bound on the commit that carries the coverage gate it describes"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 28: converge.py gained the loop step; the render plan this requirement names now counts the round's own overhead"
         }
       ]
     },
