@@ -338,8 +338,10 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 276 | 2026-12-08T12:18:48+0800 | republished | `sha256:e3b0b963da71` | the report was rebuilt after the retention station joined the battery |
 | 277 | 2026-12-08T12:26:06+0800 | republished | `sha256:b1b77eac6be0` | the report was rebuilt after the retention station joined the battery |
 | 278 | 2026-12-08T12:47:49+0800 | republished | `sha256:5a4123ed3b77` | the battery grew a retention station and the report is re-stated over the tree this round  |
+| 279 | 2026-12-08T12:58:33+0800 | republished | `sha256:fb7da8e20c5e` | the battery grew a retention station and the report is re-stated over the tree this round  |
+| 280 | 2026-12-08T13:01:36+0800 | republished | `sha256:cc0356228903` | the battery grew a retention station and the report is re-stated over the tree this round  |
 
-278 events, 278 of them publications. A publication without a reason is refused by
+280 events, 280 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections
