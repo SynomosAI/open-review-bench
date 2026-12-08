@@ -1,8 +1,8 @@
 {
  "schema": "orb.acceptance/2",
- "at": "2026-12-08T13:10:57+0800",
+ "at": "2026-12-08T13:20:36+0800",
  "binding": {
-  "rule_version": "rules-18240750",
+  "rule_version": "rules-6a2700f5",
   "rules": [
    {
     "path": "acceptance.py",
@@ -10,7 +10,7 @@
    },
    {
     "path": "requirements/requirements.json",
-    "sha256": "9f3c9739bfae721285e00397d7042c09afdab6990f75019928b754d0e4c01228"
+    "sha256": "7c463006776a71c5abed9211dc954b163caceb57f1c3f5d913572966b2b910db"
    },
    {
     "path": "governance/rule_changes.json",
@@ -26,15 +26,15 @@
   },
   "environment_fingerprint": "env-2f033377",
   "plan_hash": "sha256:46f2b6b46820f7b3",
-  "tested_commit_sha": "14e9d9d7c4fb684c1f53e320cb4478094ea0a9e1",
-  "tree_dirty": false,
-  "run_id": "local-2026-12-08T13:09:16+0800",
+  "tested_commit_sha": "43a1fb41bf1a7d8069643d1858df596405630c12",
+  "tree_dirty": true,
+  "run_id": "local-2026-12-08T13:18:42+0800",
   "workflow": null,
   "ref": null,
   "python": "3.12.10",
   "platform": "win32",
-  "started_at": "2026-12-08T13:09:16+0800",
-  "finished_at": "2026-12-08T13:10:57+0800"
+  "started_at": "2026-12-08T13:18:42+0800",
+  "finished_at": "2026-12-08T13:20:36+0800"
  },
  "status_counts": {
   "PASS": 56,
@@ -275,9 +275,9 @@
    "station": "lifecycle increment",
    "status": "PASS",
    "ok": true,
-   "detail": "280 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "281 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 280,
+    "events": 281,
     "problems": 0
    }
   },
@@ -434,9 +434,9 @@
    "station": "a report can be corrected without erasing it",
    "status": "PASS",
    "ok": true,
-   "detail": "280 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "281 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 280,
+    "events": 281,
     "problems": 0
    }
   },
@@ -445,7 +445,7 @@
    "station": "audit describes the run",
    "status": "PASS",
    "ok": true,
-   "detail": "6 audit files, commit bc49a5f, 56 stations; 0 problems, 32/55 stations agree",
+   "detail": "6 audit files, commit 674970b, 56 stations; 0 problems, 32/55 stations agree",
    "extra": {
     "files": 6,
     "stations": 56
@@ -644,7 +644,7 @@
    "station": "a report must name the commit it ran on",
    "status": "PASS",
    "ok": true,
-   "detail": "the report names 9a666ac29521, tree dirty, run local-2026-12-08T12:59:03+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
+   "detail": "the report names 14e9d9d7c4fb, tree clean, run local-2026-12-08T13:09:16+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
    "extra": {
     "selftest": 0,
     "structure": 0,
@@ -666,7 +666,7 @@
     "files": 29,
     "refused_drop": true,
     "refused_run": true,
-    "tree_problems_at_this_moment": "29 files (8 input, 19 output, 2 log), subject on 9a666ac29521; 0 problem(s)"
+    "tree_problems_at_this_moment": "t: it changed since the manifest was written\n29 files (8 input, 19 output, 2 log), subject on 14e9d9d7c4fb; 2 problem(s)"
    }
   },
   {
@@ -674,11 +674,11 @@
    "station": "a report does not become reviewed by being written",
    "status": "PASS",
    "ok": true,
-   "detail": "16 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 11 cases in the selftest",
+   "detail": "17 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 11 cases in the selftest",
    "extra": {
     "selftest": 0,
     "check": 0,
-    "steps": 16,
+    "steps": 17,
     "refused_jump": true,
     "refused_evidence": true,
     "refused_agent": true

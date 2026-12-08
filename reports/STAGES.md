@@ -21,8 +21,9 @@ Three marks, in order: `draft`, `verified`, `reviewed`. Each names different wor
 | 2026-12-08T12:48:04+0800 | `a422caa22867` | verified | verified | the maintainer | the battery grew the retention station and the report was rebuilt, republished and signed over the tree this round |
 | 2026-12-08T13:01:48+0800 | `9a666ac29521` | verified | verified | the maintainer | the battery grew the retention station and the report was rebuilt, republished and signed over the tree this round rebas |
 | 2026-12-08T13:11:16+0800 | `14e9d9d7c4fb` | verified | verified | the maintainer | the battery grew the retention station and the report was rebuilt, republished and signed over the tree this round rebas |
+| 2026-12-08T13:20:49+0800 | `43a1fb41bf1a` | verified | verified | the maintainer | the battery grew the retention station and the report was rebuilt, republished and signed over the tree this round rebas |
 
-Now: **verified** on `14e9d9d7c4fb`.
+Now: **verified** on `43a1fb41bf1a`.
 
 ## What the next mark would cost
 
