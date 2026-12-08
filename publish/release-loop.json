@@ -1,9 +1,9 @@
 {
  "schema": "orb.release-loop/1",
  "measured_from": "git log --pretty=%H\\t%ct\\t%s",
- "commits": 623,
- "overhead_commits": 220,
- "overhead_share": 35.3,
+ "commits": 627,
+ "overhead_commits": 221,
+ "overhead_share": 35.2,
  "rounds": [
   {
    "round": 34,
@@ -259,6 +259,21 @@
    },
    "seconds": 257,
    "overhead": 5
+  },
+  {
+   "round": 28,
+   "commits": 4,
+   "first": 1796768389,
+   "last": 1796768479,
+   "kinds": {
+    "work": 3,
+    "bind": 1,
+    "freeze": 0,
+    "census": 0,
+    "render": 0
+   },
+   "seconds": 90,
+   "overhead": 1
   }
  ]
 }
