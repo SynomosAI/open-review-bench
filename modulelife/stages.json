@@ -1322,6 +1322,21 @@
    ]
   },
   {
+   "id": "workflows",
+   "stage": "EXPERIMENTAL",
+   "since": "2026-12-09",
+   "owner": "the maintainer",
+   "exit_criteria": "a round of issues filed by someone other than the maintainer goes onto the report wall through the recorder without a hand editing REPORTS.md, and the audit has run on every workflow for a second round unchanged",
+   "history": [
+    {
+     "on": "2026-12-09",
+     "from": null,
+     "to": "EXPERIMENTAL",
+     "why": "written in round 27 with one checker and one fixed workflow; no outside issue has come through it yet, so it sits where it is rather than where it is hoped to be"
+    }
+   ]
+  },
+  {
    "id": "zh_cover.py",
    "stage": "EXPERIMENTAL",
    "since": "2026-12-07",
