@@ -6,7 +6,7 @@
 
 ```
 python crossborder/crossborder.py --status
-7 flow(s) over 11 site(s); 5 cross a border, 1 go to a country nobody here can name,
+8 flow(s) over 12 site(s); 6 cross a border, 1 go to a country nobody here can name,
 0 stay domestic, 1 never leave the machine; 2 of them write, and each says where the write is logged
 ```
 

@@ -1340,6 +1340,17 @@
     "python cite/cite.py --check"
    ],
    "covered": true
+  },
+  {
+   "id": "project-a",
+   "path": "project-a",
+   "kind": "docs",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
   }
  ]
 }

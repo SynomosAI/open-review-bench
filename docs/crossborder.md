@@ -6,7 +6,7 @@ A register that lists nothing cannot be told apart from a register nobody kept. 
 
 ```
 python crossborder/crossborder.py --status
-7 flow(s) over 11 site(s); 5 cross a border, 1 go to a country nobody here can name,
+8 flow(s) over 12 site(s); 6 cross a border, 1 go to a country nobody here can name,
 0 stay domestic, 1 never leave the machine; 2 of them write, and each says where the write is logged
 ```
 
@@ -17,6 +17,8 @@ Not by reciting a policy. `--scan` walks the tree and reports every file that ca
 `--check` then refuses any detected site that no row claims. A new network call cannot arrive quietly: it arrives with a red check, and the fix is either to declare it or to delete it.
 
 ## What a row carries
+
+The eighth row is this round's: `cite/cite.py` asks the DigiCert Timestamp Authority for a token over the report digest, which is the one outbound call in the tree that carries a hash and nothing else. It was added the same day the checker started refusing it, which is the mechanism working rather than a formality.
 
 Each row has `id`, `what`, `direction` (`read` or `write`), `sites`, `destinations` (host, country, and the party when it is a company), `data`, `purpose`, `basis`, `frequency`, `log`, `retention_at_recipient`, and `border`.
 
@@ -47,7 +49,7 @@ Five rows cross a border, one crosses into a country nobody here can name, one s
 
 It cannot stop a flow. It cannot see a request made by a tool this tree does not contain — a browser, an editor, a package manager run by hand. It cannot know what the receiving party does with its own logs; the row says what the tree sends, not what the far end keeps. It cannot tell whether a stated country is the country the bytes actually traversed.
 
-What it can do is make the question countable: **eleven sites, seven rows, zero undeclared**, and a checker that turns a new one red before it ships.
+What it can do is make the question countable: **twelve sites, eight rows, zero undeclared**, and a checker that turns a new one red before it ships.
 
 ## Reproducing it
 

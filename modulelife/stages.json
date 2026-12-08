@@ -1305,6 +1305,21 @@
      "why": "a citation file and an outside timestamp exist and are checked against each other; the signature over the token has not been walked"
     }
    ]
+  },
+  {
+   "id": "project-a",
+   "stage": "EXPERIMENTAL",
+   "since": "2026-12-09",
+   "owner": "unrecorded: the folder arrived from another hand with no author line",
+   "exit_criteria": "a requirement keeps the mapping true against the vocabularies it names, or the folder is dropped; a table nobody maintains reads as an endorsement of the tools it lists",
+   "history": [
+    {
+     "on": "2026-12-09",
+     "from": null,
+     "to": "EXPERIMENTAL",
+     "why": "in the tree from another hand and in no promise; recorded here rather than left to be discovered"
+    }
+   ]
   }
  ]
 }

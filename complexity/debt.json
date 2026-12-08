@@ -414,6 +414,15 @@
    "exit": "write the requirement that names it, or fold it into a module that has one",
    "review_by": "2027-03-01",
    "source": "module"
+  },
+  {
+   "id": "DEBT-MOD-PROJECT-A",
+   "module": "project-a",
+   "what": "a vocabulary mapping between this bench's verdict words and three other tools' words arrived on 2026-12-09 from another hand; it is in the tree and in no promise",
+   "cost": "a mapping nobody maintains drifts silently, and a reader takes it for an endorsement by the tools it names",
+   "exit": "write the requirement that keeps the table true against those tools' own vocabularies, or drop the folder",
+   "review_by": "2027-03-01",
+   "source": "module"
   }
  ]
 }
