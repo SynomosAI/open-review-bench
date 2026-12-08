@@ -1,5 +1,5 @@
 {
- "commit": "b17d85c73498a88d332aee550f1c5bee7dc030c4",
+ "commit": "5447d195b5ac32e6ce6d750ec0bbcccca627ee04",
  "entries": {
   ".gitattributes": "62d74cb529f59049527238f3fc0ea69139a48a7e",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -64,7 +64,7 @@
   "ats/pics.zh-CN.md": "94d267f1282a214dba20bd3655eb77bc43317420",
   "ats/purposes.json": "aa495555f42325eeff2399c4473f38ddf9c53644",
   "audit.py": "169f62c4d4485607dd782de9e62de9ad6ac2f6a1",
-  "audit/dependency-report.md": "c41931414763a2f183d9a3d7f1533f1f931e52cf",
+  "audit/dependency-report.md": "23e356c87a0378579cbc66d912b2c56198defcda",
   "audit/environment.json": "8cb6ea69f3d058e04b57fa37a4cf12fb958085be",
   "audit/reproducibility-report.md": "0ffa0f3e51b0ab8ff6112bddf311c38ec538bc91",
   "audit/security-findings.md": "c95e2c77fe94a3fb745365f11489aaff4087e34e",
@@ -351,6 +351,8 @@
   "pins_fetch.py": "a8e8720d97622823d6eeb5f6d6cfd34f096d4571",
   "probe.py": "32734b42d8398817fc610a9e8a709452156c7342",
   "publish/evidence-manifest.json": "ef88561454a5ec723c4657b2f1205a37ca52ab7a",
+  "publish/inventory.json": "15d14ccc88ef48d5bebc13a731fb1be836de3530",
+  "publish/ledger.jsonl": "472c96c22875806cf47560f4e3d0fb374543fbba",
   "publish/manifest.py": "8ce57850831eb156004f00263d031fa593545aee",
   "publish/stages.py": "badd41491d0deb35ff63fb5a94134a0089e9822f",
   "publish/tarball_check.py": "8c6c74c266bcb3c35eb61621648f64063c1cabbd",
@@ -586,13 +588,13 @@
   "zh_cover.py": "145fe9bda1af9ba33e8d1531a4565589fc660cc7",
   "zh_drift.py": "d9c0931c3ffcb5042de4c4ef5ec5cb8b6242ba56"
  },
- "files": 584,
+ "files": 586,
  "note": "one fingerprint per published file: the git blob id, taken from the tree at the commit below and computed over the exact bytes, because that is what the tree API reports. A path that differs only by CRLF is counted and printed as a line-ending census, never as drift. The inventory and the ledger are not in their own list: neither can describe bytes the other depends on",
  "previous": {
-  "blob": "637ea02fd206b1fbc58880cf0e113d5bcfc1c3cd",
-  "commit": "b9d8e96bcd59f867a02b6f19e10b441c37d207c8"
+  "blob": "15d14ccc88ef48d5bebc13a731fb1be836de3530",
+  "commit": "5447d195b5ac32e6ce6d750ec0bbcccca627ee04"
  },
  "ref": "main",
  "repo": "SynomosAI/open-review-bench",
- "version": 77
+ "version": 78
 }
