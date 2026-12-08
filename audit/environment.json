@@ -1,5 +1,5 @@
 {
- "python": "3.13.18",
+ "python": "3.12.10",
  "implementation": "CPython",
  "platform": "Windows-10-10.0.19045-SP0",
  "machine": "AMD64",

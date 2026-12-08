@@ -95,6 +95,8 @@ A citation there is a reference, not an endorsement — none of those bodies has
 
 `docs/retention.md` is the other half: sixteen classes of evidence, each with how long it is kept and why; the four floor files kept forever; a class that states a period without a reason refused, a match string that protects nothing refused, the floor on a clock refused, a file no class covers refused, and a class past its date refused until a renewal or a tombstone says what happened. `retention/RETENTION.md` is the policy as it stands — 16 classes, no renewal, the clock starting 2026-12-08, nothing due before 2027-12-08. The Chinese page is [docs/retention.zh-CN.md](docs/retention.zh-CN.md).
 
+`docs/local.md` writes the layer the roadmap had left open: a core of seven rules, six of them floors, and one file per jurisdiction whose rules may only tighten a core rule or add one under its own name. `loosen`, `waive`, `override`, `replace` and `exempt` are refused by name, a floor may be kept longer and never shorter, and a rule with no citation or a scope that matches no file is refused before it is read. `local/LOCAL.md` is the layer as it stands — 7 core rules, 2 jurisdictions, 3 local rules, nothing refused. The Chinese page is [docs/local.zh-CN.md](docs/local.zh-CN.md).
+
 If you disagree with a row, interop/worksheet.json has a box for your verdict: fill it and file it with python interop/file_worksheet.py. See [docs/filing-a-worksheet.md](docs/filing-a-worksheet.md). Filing records that you said it; it does not record that we checked it. interop/filed.jsonl is currently empty.
 
 ### Prerequisites

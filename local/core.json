@@ -1,0 +1,58 @@
+{
+ "schema": "orb-core-rules/1.0",
+ "about": "The rules a jurisdiction may tighten and may not loosen. Every rule here is a probe this repository answers about itself: a file that must be present, or a field that must say something. The list is short on purpose. A core that listed everything would leave a jurisdiction nothing to add but decoration, and a core that listed nothing would make 'the local layer never overrides it' a sentence about an empty set.",
+ "rules": [
+  {
+   "id": "core.report.signed",
+   "says": "every report in reports/ has a signature beside it, and the signature is over the bytes the report has",
+   "floor": true,
+   "why_floor": "a report nobody can check is a document, and a jurisdiction that may drop the signature is a jurisdiction that may drop the check",
+   "keep_days": 3650,
+   "may_tighten": ["keep_days"],
+   "probe": {"kind": "file_exists", "match": "reports/*.json.sig", "min": 1}
+  },
+  {
+   "id": "core.report.names_commit",
+   "says": "the acceptance report names the workflow that wrote it, so a reader can tell a run of a commit from a run of a dirty tree",
+   "floor": true,
+   "why_floor": "the count means nothing without the commit it counted, and this is the field that carries it",
+   "keep_days": 3650,
+   "may_tighten": ["keep_days"],
+   "probe": {"kind": "json_field", "file": "acceptance_report.json", "path": "binding.workflow", "nonempty": true}
+  },
+  {
+   "id": "core.census.present",
+   "says": "the census exists and names a commit, so 'the file changed' is a sentence someone can check",
+   "floor": true,
+   "why_floor": "without the census every claim about drift is an opinion about bytes",
+   "probe": {"kind": "file_exists", "match": "publish/inventory.json", "min": 1}
+  },
+  {
+   "id": "core.ledger.kept",
+   "says": "every freeze writes a line, so a version number cannot be reused or walked backwards",
+   "floor": true,
+   "why_floor": "a version nobody keeps is decoration, and the ledger is what keeps it",
+   "probe": {"kind": "file_exists", "match": "publish/ledger.jsonl", "min": 1}
+  },
+  {
+   "id": "core.deletion.floor_written",
+   "says": "the deletion boundary is written down as a file, not as a habit",
+   "floor": true,
+   "why_floor": "a boundary that exists only in someone's memory is the state the deletion round ended",
+   "probe": {"kind": "file_exists", "match": "deletion/floor.json", "min": 1}
+  },
+  {
+   "id": "core.retention.policy",
+   "says": "every class of file has a stated period and a basis, checked by a program",
+   "floor": true,
+   "why_floor": "retention that no program reads is the absence of a decision with a date on it",
+   "probe": {"kind": "file_exists", "match": "retention/policy.json", "min": 1}
+  },
+  {
+   "id": "core.pages.bilingual",
+   "says": "each public page that has a Chinese reader has a Chinese mirror, and the mirror names the page it translates",
+   "floor": false,
+   "probe": {"kind": "file_exists", "match": "docs/*.zh-CN.md", "min": 1}
+  }
+ ]
+}

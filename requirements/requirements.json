@@ -866,7 +866,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "653edf4a85eb3e994ddca85505b63294e21fee9f44937ffa665fe17a2c3df72d",
+      "sha256": "1d8584877b4e7cea5cb38c29ae8e3f7faf1d2166eeb27a51fcf155582c72e707",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-08",
@@ -1144,6 +1144,10 @@
         {
           "on": "2026-12-08",
           "why": "the verdict bound to acceptance.py was re-signed against the bytes before they were committed, which is the same file one edit earlier; signed again now that the commit is the thing being judged"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "station 57 was added to acceptance.py: the battery grew one question, no existing one changed"
         }
       ]
     },
@@ -2097,6 +2101,25 @@
         }
       ],
       "sha256": "81e6f8c2b69aff599ad3bdaed65e7d8707e32361a2dbebe0f682171130b4a9b3"
+    },
+    {
+      "id": "R59",
+      "outcome": "O3",
+      "task": "The roadmap carried 'local rules never override the global core' as not yet since the first round, with the reason beside it: there is no local layer, so the question is open rather than answered. Three other rows -- regional extensions, local rules marked with source and scope, and an institution adding local controls -- waited on the same missing thing. A rule set that cannot be extended is a rule set nobody can adopt, and a layer that can extend it any way it likes is worse than none: it is a header that says the core holds while the file underneath says it does not",
+      "requirement": "local/core.json states seven rules this repository can answer about itself, six of them floors, each with a probe (a file that must exist, or a JSON field that must say something) and, for a floor, a sentence saying why it is one. local/jurisdictions/*.json carries one file per jurisdiction whose rules may only tighten a core rule or add one under the jurisdiction's own name prefix; the checker refuses, by name, an effect of loosen, waive, override, replace or exempt; refuses a rule that changes a field the floor did not open, or shortens a floor's period; refuses a rule with no source, no scope or no basis; refuses a scope that matches no file in the tree; refuses a rule added under another jurisdiction's name; refuses a tighten whose target is not a core rule; and refuses a core rule whose probe is false of the tree. --resolve prints the rules in force in one jurisdiction, --render writes local/LOCAL.md",
+      "deliverable": "local/local.py",
+      "command": "python local/local.py --check",
+      "review_scope": "14 cases in --selftest covering a tightening accepted, loosen/override/waive refused by name, a floor shortened rather than lengthened, a floor field the floor did not open, a rule with no source, a scope matching no file, a rule added under another name, a tighten aimed at a rule the core does not have, one jurisdiction's rules not in force in another, a core rule false of the tree, a floor with no sentence saying why, and the core in this tree passing its own probes; station 58 hands the checker four broken jurisdiction files on disk -- loosen, a shortened floor, no citation, an empty scope -- plus one correct control, and requires each refusal to name the rule; the tree holds seven core rules and two jurisdictions carrying three local rules, both files our own worked examples",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator",
+      "reviewed_on": "2026-12-08",
+      "history": [
+        {
+          "on": "2026-12-08",
+          "why": "the layer that four roadmap rows were waiting on: a core a jurisdiction may tighten and may never loosen, with the refusal stated in the checker rather than in a paragraph"
+        }
+      ],
+      "sha256": "d1515aa148fcb537682c3f463501b2ddfd4a21bc08fc2e03ed27a179b1471450"
     }
   ]
 }

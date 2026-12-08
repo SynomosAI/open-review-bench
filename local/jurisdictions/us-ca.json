@@ -1,0 +1,14 @@
+{
+ "jurisdiction": "us-ca",
+ "about": "A second worked example, deliberately narrow: it adds one rule and tightens nothing. A layer that only ever tightens cannot show whether 'add' is a real effect or a synonym for 'tighten with extra steps'.",
+ "rules": [
+  {
+   "id": "us-ca.redaction_record",
+   "effect": "add",
+   "says": "a page that describes redaction must say what was removed and on whose authority",
+   "source": "internal decision of 2026-12-08, recorded in docs/local.md",
+   "scope": ["docs/*.md"],
+   "basis": "the core has no redaction record; the retention and deletion rounds both note that redaction changes the hash a report was signed over, so a record is added here rather than written into the core's floors"
+  }
+ ]
+}

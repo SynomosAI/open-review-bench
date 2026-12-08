@@ -22,8 +22,8 @@ today, and `known_limitations.md` is where the ones that matter are argued at le
 | 4 | one time-zone rule, uniformly applied | part | the offset is recorded per run, but every run so far came from one machine in one zone (`LIM-04`) |
 | 5 | reports shown in more than one language | not yet | the pages are bilingual; the report body is English only |
 | 6 | core rules that do not depend on the meaning of one language | part | stations are code and fixtures, not prose, but the sentence a station prints is English |
-| 7 | regional extensions of the rule set | not yet | there is one rule set and no extension mechanism |
-| 8 | local rules marked with source and scope | not yet | nothing to mark yet, because 7 is empty |
+| 7 | regional extensions of the rule set | part | `local/` carries a jurisdiction layer of two effects, tighten and add, over a core of seven rules; the rule set itself is not partitioned by region |
+| 8 | local rules marked with source and scope | have | every local rule must carry `source`, `scope` and `basis`; one that does not is refused, and a scope matching no file in the tree is refused too |
 | 9 | original-language evidence kept | have | a Chinese page is a file of its own, not a translation layer over the English one |
 | 10 | translation never overwrites the record | have | each `.zh-CN.md` names the page it translates and links to the machine-translation entry |
 
@@ -65,10 +65,10 @@ today, and `known_limitations.md` is where the ones that matter are argued at le
 | 2 | technical conclusions kept apart from legal ones | have | the E2 ceiling is the mechanism: a green run is a claim about a checker, never about a law |
 | 3 | no automatic claim of meeting a country's law | have | nothing in this tree maps a station to a statute |
 | 4 | a test result is not a regulatory approval | have | stated in `REPORTS.md` and enforced by the ceiling |
-| 5 | rules managed per jurisdiction | not yet | there is one rule set, with no per-jurisdiction layer |
-| 6 | local compliance mappings citing basis and version | not yet | no mapping exists to cite |
+| 5 | rules managed per jurisdiction | part | one file per jurisdiction, resolved with `local.py --resolve <name>`; nothing in the tree imports a country's law |
+| 6 | local compliance mappings citing basis and version | not yet | no mapping exists to cite; `local/` carries a citation field, not a mapping |
 | 7 | rule changes leave a history | part | every rule version is signed and old digests stay in `requirements/`; earlier than 1.1.0 was not kept (`LIM-11`) |
-| 8 | an institution may add local controls | not yet | no extension point |
+| 8 | an institution may add local controls | part | the `add` effect is the extension point; two worked files exercise it, and neither has been adopted by anyone |
 | 9 | one region's rules are not imposed on all | have | this tree asserts no jurisdiction's requirement |
 | 10 | on dispute, original evidence and applicable rules are kept | part | the evidence is kept; the applicable rule per row is not yet a field |
 
@@ -95,7 +95,7 @@ today, and `known_limitations.md` is where the ones that matter are argued at le
 | different organisations can verify a signature independently | have | `offline_verifier/` plus `trust_root_spec.md`; the key fingerprint is published, and no outsider has run it |
 | a private deployment can complete the whole battery | part | it can, minus the station that needs pinned texts it does not have (`LIM-03`) |
 | evidence can be exported and re-checked elsewhere | have | an archive without `.git` re-checks against the binding beside it; the commit needs a checkout (`LIM-21`) |
-| local rules never override the global core | not yet | there is no local layer, so the question is open rather than answered |
+| local rules never override the global core | have | `local/local.py` refuses `loosen`, `waive`, `override`, `replace` and `exempt` by name, and no rule may move a floor downwards or change a field the floor did not open |
 | cross-organisation reports keep provenance and responsibility | part | the binding names a commit and a run, not an institution |
 | compliance conclusions from different jurisdictions are not conflated | have | no compliance conclusion is produced at all |
 

@@ -1,0 +1,24 @@
+{
+ "jurisdiction": "eu",
+ "about": "One worked example, not a legal opinion. The rules below are here to exercise the layer: a citation is present, the scope is real, and each rule tightens or adds. Whether the citation says what the rule claims is a question this tree does not answer.",
+ "rules": [
+  {
+   "id": "eu.keep_report_ten_years",
+   "effect": "tighten",
+   "target": "core.report.signed",
+   "says": "keep the signed report for ten years rather than the core's ten",
+   "source": "Regulation (EU) No 910/2014, art. 25 (qualified electronic signatures), read with art. 34 on validity",
+   "scope": ["reports/*.json", "reports/*.json.sig"],
+   "basis": "ten years is what the citation states for a qualified signature's evidentiary use; the core already keeps ten, so this rule re-states the floor rather than moving it",
+   "set": {"keep_days": 3650}
+  },
+  {
+   "id": "eu.audit_trail_named",
+   "effect": "add",
+   "says": "the audit the bench writes must name the commit and the machine it read, which the core does not require",
+   "source": "internal decision of 2026-12-08, recorded in docs/local.md",
+   "scope": ["audit/*.json"],
+   "basis": "a reader outside this repository asked which machine produced an audit; the core has no field for it, so this is added rather than tightened"
+  }
+ ]
+}

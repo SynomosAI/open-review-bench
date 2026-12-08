@@ -571,6 +571,23 @@
    "covered": true
   },
   {
+   "id": "local",
+   "path": "local",
+   "kind": "package",
+   "requirements": [
+    "R59"
+   ],
+   "outcomes": [
+    "O3"
+   ],
+   "purpose": "local/core.json states seven rules this repository can answer about itself, six of them floors, each with a probe (a file that must exist, or a JSON field that must say something) and, for a floor, a sentence saying why it is one. local/jurisdictions/*.json carries one file per jurisdiction whose rules may only tighten a core rule or add one under the jurisdiction's own name prefix; the checker refuses, by name, an effect of loosen, waive, override, replace or exempt; refuses a rule that changes a field the floor did not open, or shortens a floor's period; refuses a rule with no source, no scope or no basis; refuses a scope that matches no file in the tree; refuses a rule added under another jurisdiction's name; refuses a tighten whose target is not a core rule; and refuses a core rule whose probe is false of the tree. --resolve prints the rules in force in one jurisdiction, --render writes local/LOCAL.md",
+   "why_here": "The roadmap carried 'local rules never override the global core' as not yet since the first round, with the reason beside it: there is no local layer, so the question is open rather than answered. Three other rows -- regional extensions, local rules marked with source and scope, and an institution adding local controls -- waited on the same missing thing. A rule set that cannot be extended is a rule set nobody can adopt, and a layer that can extend it any way it likes is worse than none: it is a header that says the core holds while the file underneath says it does not",
+   "contracts": [
+    "python local/local.py --check"
+   ],
+   "covered": true
+  },
+  {
    "id": "locks.py",
    "path": "locks.py",
    "kind": "script",

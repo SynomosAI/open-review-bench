@@ -542,6 +542,21 @@
    ]
   },
   {
+   "id": "local",
+   "stage": "EXPERIMENTAL",
+   "since": "2026-12-08",
+   "owner": "the maintainer",
+   "exit_criteria": "a jurisdiction file written by somebody outside this repository is read by the checker and either refused for a stated reason or carried in force, and the citation in it is checked by a reader who can read the law it names",
+   "history": [
+    {
+     "on": "2026-12-08",
+     "from": null,
+     "to": "EXPERIMENTAL",
+     "why": "the layer and its checker were written this round; both jurisdiction files are our own worked examples, so nothing outside this repository has yet tried to tighten or add anything"
+    }
+   ]
+  },
+  {
    "id": "locks.py",
    "stage": "EXPERIMENTAL",
    "since": "2026-12-07",

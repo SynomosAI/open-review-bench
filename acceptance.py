@@ -2687,6 +2687,73 @@ def s_retention():
                       "refused_uncovered": refused_cover, "refused_due": refused_due}
 
 
+def s_local():
+    """A local rule may tighten the core and may never loosen it.
+
+    Four roadmap rows have waited on one missing thing: a local layer. This station reads it, and the
+    only question it asks is the one the roadmap wrote down as an open sentence -- whether a local rule
+    can reach past the core. The checker answers no, and the station proves it by handing the checker
+    four files that try: a rule that says `loosen` in so many words, a floor shortened rather than
+    lengthened, a rule with no citation, and a scope that covers no file in this tree.
+    """
+    a = run([PY, os.path.join("local", "local.py"), "--selftest"])
+    b = run([PY, os.path.join("local", "local.py"), "--check"])
+    tmp = os.path.join(HERE, "_acc", "local")
+    if os.path.isdir(tmp):
+        shutil.rmtree(tmp)
+    os.makedirs(os.path.join(tmp, "j"))
+    with open(os.path.join("local", "core.json"), encoding="utf-8") as f:
+        base = json.load(f)
+    with open(os.path.join("local", "jurisdictions", "eu.json"), encoding="utf-8") as f:
+        eu = json.load(f)
+
+    def write(name, rules, jurisdiction="eu"):
+        d = os.path.join(tmp, name)
+        os.makedirs(d, exist_ok=True)
+        p = os.path.join(d, "one.json")
+        with open(p, "w", encoding="utf-8", newline="\n") as f:
+            json.dump({"jurisdiction": jurisdiction, "rules": rules}, f, ensure_ascii=False, indent=1)
+        return run([PY, os.path.join("local", "local.py"), "--check", "--jurisdictions", d])
+
+    good = eu["rules"][0]
+    r_loosen = write("loosen", [dict(good, effect="loosen")])
+    r_short = write("shorten", [dict(good, set={"keep_days": 30})])
+    r_source = write("no_source", [dict(good, source="")])
+    r_scope = write("empty_scope", [dict(good, scope=[])])
+    # Nothing wrong with this one: it is the control, so a station that refuses everything fails too.
+    r_ok = write("fine", [good])
+
+    def refused(r, word):
+        return r["rc"] != 0 and word in (r["out"] + r["err"])
+
+    ok_loosen = refused(r_loosen, "loosen")
+    ok_short = refused(r_short, "shortens")
+    ok_source = refused(r_source, "no source")
+    ok_scope = refused(r_scope, "covers no file")
+    ok_control = r_ok["rc"] == 0
+    cases = 0
+    try:
+        m = re.search(r"(\d+)/(\d+) checks", a["out"])
+        cases = int(m.group(2)) if m else 0
+    except Exception:
+        cases = 0
+    ok = (a["rc"] == 0 and b["rc"] == 0
+          and ok_loosen and ok_short and ok_source and ok_scope and ok_control)
+    note = ("%s; a rule that says loosen, a floor shortened, a rule with no citation and a scope that "
+            "covers nothing all refused on disk, and the control accepted; %d cases in the selftest"
+            % ((b["out"] + b["err"]).strip().splitlines()[0] if (b["out"] + b["err"]).strip()
+               else "no output", cases)
+            if ok else "; ".join(x for x in [(a["out"] + a["err"]).strip()[-100:],
+                                             (b["out"] + b["err"]).strip()[-160:],
+                                             "loosen=%s" % ok_loosen, "short=%s" % ok_short,
+                                             "source=%s" % ok_source, "scope=%s" % ok_scope,
+                                             "control=%s" % ok_control] if x))
+    return ok, note, {"selftest": a["rc"], "check": b["rc"], "cases": cases,
+                      "refused_loosen": ok_loosen, "refused_shortened_floor": ok_short,
+                      "refused_no_source": ok_source, "refused_empty_scope": ok_scope,
+                      "control_accepted": ok_control}
+
+
 def summary_of(out):
     s = "%d of %d stations passed" % (out["passed"], len(out["stations"]))
     if out.get("skipped"):
@@ -2815,6 +2882,7 @@ def main(argv=None):
     station("a claim is only as strong as the receipt it names", s_claim_ledger)
     station("a deletion is a record, not an absence", s_deletion)
     station("a period nobody checks is a sentence", s_retention)
+    station("a local rule may tighten the core, never loosen it", s_local)
     if not a.ci:
         station("pinned theory texts", s_pins)
 
