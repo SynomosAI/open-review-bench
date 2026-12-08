@@ -1,0 +1,4 @@
+{
+ "note": "Every station this project has retired, with the date and the reason. A station is a question the bench asks; a station that disappears without a line here is a question nobody decided to stop asking. Retiring is not renaming: the id in this file is the id in the report, so prose can change freely and nothing here needs editing for that. An entry here for a station that a run still answers is refused as stale, so exemptions cannot quietly accumulate.",
+ "retired": []
+}

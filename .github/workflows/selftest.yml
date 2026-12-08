@@ -125,6 +125,22 @@ jobs:
           fi
           exit $rc
 
+      # A station that disappears takes its question with it, and the count that falls is the only
+      # trace: this repository went from 54 stations to 55 between two seats without a check saying
+      # so, because the number and the sentence about it were written by whoever made the change.
+      # The report kept in the tree is what the last workflow answered; the report just written is
+      # this one. Neither can see the other, so they are held side by side here -- and the check runs
+      # even when the battery went red, since a red run is where a station is most likely to vanish.
+      - name: no station may disappear without a reason
+        if: always()
+        run: |
+          python3 stations/ledger.py --selftest
+          if [ -s "$RUNNER_TEMP/acc/acceptance_report.json" ]; then
+            python3 stations/ledger.py --check --archived acceptance_report.json --current "$RUNNER_TEMP/acc/acceptance_report.json"
+          else
+            echo "this run wrote no report, so there is nothing to compare; the ledger is not asked"
+          fi
+
       # The report just written has to name this commit and this run. A report that is quoted
       # without that is a document; a report from another commit is refused here rather than in a
       # review some weeks later.
