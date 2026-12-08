@@ -73,6 +73,14 @@ def main(argv):
     inv_bytes = open(inv_path, "rb").read()
     inv = json.loads(inv_bytes)
     named = a.commit or inv.get("commit") or ""
+    # `--commit` is meant for a reader who has a tag or a commit of their own in mind. What it is
+    # not is a way to check a different commit's tree against the tree this inventory declares: the
+    # two numbers in the inventory are about each other. Passing one that differs therefore still
+    # checks what was asked, and says out loud that it is no longer the inventory's own question.
+    if a.commit and str(inv.get("commit") or "") != a.commit:
+        print("NOTE the check is pointed at %s; the inventory names %s. The tree question below is "
+              "about %s, not about the commit the inventory is describing."
+              % (a.commit[:10], str(inv.get("commit"))[:10], a.commit[:10]))
     say(bool(inv.get("version")) and len(named) == 40,
         "the inventory names version %s at commit %s, %s files"
         % (inv.get("version"), named[:10], inv.get("files")))
@@ -100,7 +108,8 @@ def main(argv):
     if not declared:
         say(False, "the inventory names no tree; only its commit id says what was frozen")
     elif rc != 0:
-        say(False, "the tree of that commit cannot be read here")
+        say(False, "the tree of that commit cannot be read here: unconfirmed, which is not the "
+                   "same as agreeing")
     else:
         say(out.strip() == declared,
             "the tree the inventory names is the tree of its commit (%s)" % declared[:10])
