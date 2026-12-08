@@ -1,5 +1,5 @@
 {
- "commit": "91036e76665455998baf188504daf280dbc50119",
+ "commit": "37870e0adc32ee16f4e75d2b0f6645565f26e105",
  "entries": {
   ".gitattributes": "62d74cb529f59049527238f3fc0ea69139a48a7e",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -318,7 +318,7 @@
   "ip/ip.py": "fb93cf7dfc7d88dc541c6744762380673b87571b",
   "kit/RUN_STRANGER.md": "7222ea55f3c32ce2882996e8bb366105a4c24c7e",
   "kit/RUN_STRANGER.zh-CN.md": "5d67fd326b843ab2b96b2aefdb2fe2252f581fba",
-  "kit/stranger_check.py": "1646a40d1d8b3b2f3ced74d54afe15b99a0797ae",
+  "kit/stranger_check.py": "7a4af582761f439b7fb18e88f0094e6cc5f7dbdf",
   "known_limitations.md": "2d5bff6276ef0289fd031fd640cbede3c65ec2d3",
   "ledger/blobs/a3b30bc26da2a3b53c2375c0ffda12a6417b3b42b00bfa292e55e05e9cff2da3": "99d7d8898d1c25e549f46ebc757ef228956091b4",
   "ledger/evidence.jsonl": "5d3418143dfd98e36268034456f33a446f5958b3",
@@ -358,7 +358,7 @@
   "publish/ownership.json": "a4bbaba6070aba150c496531e1f476961858949f",
   "publish/stages.py": "badd41491d0deb35ff63fb5a94134a0089e9822f",
   "publish/tarball_check.py": "7a1b9dab6c0ff802c6fbdfc51b06155ff0b3cee2",
-  "publish_parity.py": "7d0503f90b775185cdd1c818f557be981f61c109",
+  "publish_parity.py": "ca3bc2bfe9b15b80ab94adfb61583534a76a83eb",
   "receive/identity.py": "aed5fbdc4e7599e1cdcd236505ecaae599edc2de",
   "receive/ingest.py": "430711ee3da3429e1eff70ae9edf352c639c73d7",
   "receive/stranger_path.py": "7df261873c0823591ca6a5ca8785abb40e02049d",
@@ -594,9 +594,10 @@
  "note": "one fingerprint per published file: the git blob id, taken from the tree at the commit below and computed over the exact bytes, because that is what the tree API reports. A path that differs only by CRLF is counted and printed as a line-ending census, never as drift. The inventory and the ledger are not in their own list: neither can describe bytes the other depends on",
  "previous": {
   "blob": "6a45ae2c11db46019182b04828d547f6a84f81cb",
-  "commit": "7e5a42e2c574b5f9c8a07a36ff7315d5c5900e06"
+  "commit": "91036e76665455998baf188504daf280dbc50119"
  },
  "ref": "main",
  "repo": "SynomosAI/open-review-bench",
- "version": 89
+ "tree": "6b072fb9a0fb5a5e045d1bd3bc25ee494124596d",
+ "version": 90
 }
