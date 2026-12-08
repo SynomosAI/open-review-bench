@@ -102,10 +102,33 @@ def ledger_state():
     return st
 
 
-def make(out):
+def commits():
+    """The commit the cases were measured at, and the commit the report is a census of.
+
+    These are two facts and for two rounds the report carried one field for both of them. The cases
+    come out of a CI run, and a run happens on one commit; the census in publish/inventory.json is
+    frozen on another, because freezing it is a commit of its own. Round 24 noticed that
+    `commit_sha` (36a2ee7) and the acceptance report's `tested_commit_sha` (fe296ec) disagreed, and
+    nothing in the repository said which one the cases belonged to. They belong to the run: a case
+    result is a statement about the tree the station ran on, not about the tree that was afterwards
+    counted. So `commit_sha` is now the measured commit, taken from the acceptance report rather
+    than from the inventory, and the census commit is written beside it instead of standing in for
+    it. A report that cannot name the commit its cases ran on is not written at all.
+    """
     rep = json.load(open(ACCEPTANCE, encoding='utf-8'))
     inv = json.load(open(INVENTORY, encoding='utf-8'))
-    commit = inv.get('commit') or ''
+    b = rep.get('binding') or {}
+    measured = str(b.get('tested_commit_sha') or '').strip()
+    if not measured:
+        raise SystemExit('the acceptance report names no tested_commit_sha, so no case in it can be '
+                         'tied to a tree; refusing to write a report that would have to guess')
+    return measured, str(inv.get('commit') or '').strip(), str(b.get('run_id') or '')
+
+
+def make(out):
+    rep = json.load(open(ACCEPTANCE, encoding='utf-8'))
+    measured, census, run = commits()
+    commit = measured
     cases = []
     for s in rep['stations']:
         if s['ok'] is True:
@@ -126,6 +149,8 @@ def make(out):
         'report_id': 'ORB-REPORT-%04d' % 1,
         'project_id': 'SynomosAI/open-review-bench',
         'commit_sha': commit,
+        'census_commit': census,
+        'run_id': run,
         'test_suite': 'acceptance',
         'test_engine_version': 'acceptance.py as committed at %s' % commit[:7],
         'rule_version': 'uc30-record/1.1',
@@ -195,6 +220,24 @@ def problems(doc):
     if cases and doc.get('summary') != summarise(cases):
         out.append('summary %r does not follow from the cases (%r)'
                    % (doc.get('summary'), summarise(cases)))
+    try:
+        measured, census_now, run_now = commits()
+    except (OSError, ValueError, SystemExit):
+        measured, census_now, run_now = '', '', ''
+    if measured and doc.get('commit_sha') != measured:
+        out.append('the report names commit %r, and the acceptance report on disk was measured at %r: '
+                   'a case result belongs to the tree the station ran on'
+                   % (doc.get('commit_sha'), measured))
+    if run_now and str(doc.get('run_id') or '') != run_now:
+        out.append('the report names run %r, and the acceptance report on disk is run %r: the cases '
+                   'in this document were not the ones that run produced'
+                   % (doc.get('run_id'), run_now))
+    cc = str(doc.get('census_commit') or '')
+    if not cc:
+        out.append('no census_commit: the commit the report counts is not the commit it measured, '
+                   'and one field for both is how a reader comes to believe they are the same')
+    elif len(cc) != 40 or any(c not in '0123456789abcdef' for c in cc):
+        out.append('census_commit %r is not a commit id' % cc)
     for c in cases:
         if c.get('result') in ('GAP', 'UNKNOWN', 'NOT_RUN') and doc.get('authorization_status') == 'GRANTED':
             out.append('%s: %s cannot sit under an authorised report'
@@ -245,6 +288,17 @@ def selftest():
     d['cases'][0]['result'] = 'NOT_RUN'
     d['summary'] = 'NOT_RUN'
     checks['a NOT_RUN case under an authorised report is refused'] = any('cannot sit under' in x for x in problems(d))
+    d = json.loads(json.dumps(base))
+    d['commit_sha'] = d.get('census_commit')
+    checks['a report naming the census commit as the measured one is refused'] = any(
+        'belongs to the tree the station ran on' in x for x in problems(d))
+    d = json.loads(json.dumps(base))
+    d['census_commit'] = ''
+    checks['a report with no census_commit is refused'] = any('no census_commit' in x for x in problems(d))
+    d = json.loads(json.dumps(base))
+    d['run_id'] = '0'
+    checks['a report naming a different run from the acceptance report is refused'] = any(
+        'were not the ones that run produced' in x for x in problems(d))
     for name, ok in checks.items():
         print('  %s %s' % ('ok  ' if ok else 'FAIL', name))
     print('report self-test %d/%d' % (sum(checks.values()), len(checks)))

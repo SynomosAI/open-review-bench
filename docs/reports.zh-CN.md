@@ -13,13 +13,24 @@ NOT_APPLICABLE，并且明令禁止一件事——**GAP、UNKNOWN、NOT_RUN 不�
 ```
 python reports/report.py --make     # 每站一条用例，汇总重算
 python reports/report.py --check    # 盘上每份报告都必须成立
-python reports/report.py --selftest # 六种拒绝，证明真的会触发
+python reports/report.py --selftest # 九种拒绝，证明真的会触发
 ```
 
-共享字段描述这次运行：`report_id`、`project_id`、`commit_sha`、`test_suite`、`test_engine_version`、
+共享字段描述这次运行：`report_id`、`project_id`、`commit_sha`、`census_commit`、`run_id`、`test_suite`、`test_engine_version`、
 `rule_version`、`execution_environment`、`evidence_level`、`authorization_status`、`timestamp`、
 `limitations`、`reviewer`、`summary`。`cases` 里每条带 `test_case_id`、`result`、`test_input_hash`、
 `test_output_hash`、`limitations`。
+
+## 两个 commit，而报告此前只写了一个
+
+`commit_sha` 是用例被实测的那个 commit。`census_commit` 是这份报告所清点（census）的那个 commit。
+它们永远不是同一个：用例出自某次 CI 运行，运行落在 A；盘存清单冻结在 B，因为冻结本身是一次提交。
+连续两轮，报告只有一个字段，填的是 B——于是把 `commit_sha` 和运行记录的 `tested_commit_sha` 一起看的
+读者，会得到两句都真实、却互不相符的话，而任何一页都没解释为什么。
+
+`--make` 现在从 `acceptance_report.json` 里读实测 commit，读不到就根本不出报告：一条用例的结果是关于
+「站跑在哪棵树上」的陈述，报告说不出那棵树，结果就没有可挂靠的地方。`run_id` 一并写进去，读者可以自己
+去那条运行里看，而不必采信文档的说法。
 
 ## `--check` 拒绝什么
 
@@ -28,7 +39,10 @@ python reports/report.py --selftest # 六种拒绝，证明真的会触发
 - PASS 用例的输入或输出哈希为空，也就是一行背后没有东西的绿；
 - 证据等级 E4 却挂在 `maintainer` 名下、或没声明独立——维护者不能评审自己的台子；
 - `limitations` 是空表，因为什么都不承认的报告只是披了报告外衣的主张；
-- 在已授权（`GRANTED`）的报告下出现 GAP、UNKNOWN 或 NOT_RUN。
+- 在已授权（`GRANTED`）的报告下出现 GAP、UNKNOWN 或 NOT_RUN；
+- `commit_sha` 不是盘上那份验收报告被实测的 commit；
+- `run_id` 不是那份验收报告的运行号——重建一次报告，仍要指着它真正装载的那次运行；
+- `census_commit` 缺失，或不是 commit 号。
 
 ## 等级为什么不能手填
 

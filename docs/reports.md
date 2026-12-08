@@ -15,13 +15,26 @@ went. That line is where a bench that is 26 of 30 reports "30 stations, all gree
 ```
 python reports/report.py --make     # one case per station, summary recomputed
 python reports/report.py --check    # every report on disk must hold
-python reports/report.py --selftest # six refusals, proven to fire
+python reports/report.py --selftest # nine refusals, proven to fire
 ```
 
 Shared fields describe the run — `report_id`, `project_id`, `commit_sha`, `test_suite`,
 `test_engine_version`, `rule_version`, `execution_environment`, `evidence_level`, `authorization_status`,
 `timestamp`, `limitations`, `reviewer`, `summary`. Each object in `cases` carries `test_case_id`,
 `result`, `test_input_hash`, `test_output_hash`, `limitations`.
+
+## Two commits, and the report used to name only one
+
+`commit_sha` is the commit the cases were measured at. `census_commit` is the commit the report is a
+census of. They are never the same commit, and for two rounds the report carried a single field for
+both and filled it with the census: the cases came out of a CI run on one commit, the inventory was
+frozen on another, and a reader comparing `commit_sha` against the run's `tested_commit_sha` found two
+true statements that did not agree, with nothing on any page to say why.
+
+`--make` now reads the measured commit out of `acceptance_report.json` and refuses to write a report at
+all when that file names no commit — a case result is a statement about the tree the station ran on, so
+a report that cannot name that tree has nothing to attach its results to. `run_id` goes in beside it, so
+a reader can go and look at the run rather than take the document's word for it.
 
 ## What `--check` refuses
 
@@ -31,7 +44,11 @@ Shared fields describe the run — `report_id`, `project_id`, `commit_sha`, `tes
 - evidence level E4 under a reviewer of kind `maintainer`, or one that does not declare independence —
   the maintainer cannot review his own bench;
 - an empty `limitations` list, because a report that admits nothing is a claim wearing a report's clothes;
-- a GAP, UNKNOWN or NOT_RUN case under an authorised (`GRANTED`) report.
+- a GAP, UNKNOWN or NOT_RUN case under an authorised (`GRANTED`) report;
+- a `commit_sha` that is not the commit the acceptance report on disk was measured at;
+- a `run_id` that is not the acceptance report's run, which is how a rebuilt report keeps pointing
+  at the run whose cases it carries;
+- a missing `census_commit`, or one that is not a commit id.
 
 ## Why the level cannot be typed
 

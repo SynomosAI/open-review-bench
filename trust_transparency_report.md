@@ -367,8 +367,9 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 305 | 2026-12-09T03:25:56+0800 | republished | `sha256:0677cd9239fb` | republished because the report was rebuilt from the workflow report that the CI run 481316 |
 | 306 | 2026-12-09T04:28:40+0800 | republished | `sha256:5aca79e8ece4` | round 22 regenerated the report from a workflow run that answers 70 stations |
 | 307 | 2026-12-09T05:17:55+0800 | republished | `sha256:6bb55c160b47` | round 24 carried the workflow run 48162944039 report into the tree: 71 stations answered |
+| 308 | 2026-12-09T05:56:36+0800 | republished | `sha256:7f239e5a5299` | round 26 rebuilt the report from CI run 48169989875 on commit 0d7407c and split the measur |
 
-307 events, 307 of them publications. A publication without a reason is refused by
+308 events, 308 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections

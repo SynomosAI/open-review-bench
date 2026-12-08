@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T05:50:50+0800",
+ "generated_at": "2026-12-09T05:57:30+0800",
  "checks": [
   {
    "check": "core modules run",
@@ -50,7 +50,7 @@
    "check": "schema and report agree",
    "question": "does the report carry every field its own schema requires?",
    "result": "PASS",
-   "detail": "schema orb-report/1.0: every required field present; 1 extra field(s) declared here",
+   "detail": "schema orb-report/1.0: every required field present; 3 extra field(s) declared here",
    "evidence": {}
   },
   {

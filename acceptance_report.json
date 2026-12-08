@@ -1,16 +1,16 @@
 {
  "schema": "orb.acceptance/2",
- "at": "2026-12-08T21:15:13+0000",
+ "at": "2026-12-08T21:52:36+0000",
  "binding": {
-  "rule_version": "rules-e7cec068",
+  "rule_version": "rules-ccc27d2f",
   "rules": [
    {
     "path": "acceptance.py",
-    "sha256": "2cb039e728e373dafffb248ab2b4bd47699771bbe292d0dd479ef5aebdfd59df"
+    "sha256": "7056ba5173915d4878ef9ab134fd09b5b96ca1dcedc4176b83472ab8583b5c72"
    },
    {
     "path": "requirements/requirements.json",
-    "sha256": "27326741255211fad60f1564997bdbfbb2d78e4109718f03d659b7fb41bdcfb3"
+    "sha256": "5a4a5c586eaa836fca2425e1b5310d8830ef8de0693d9e061b52ba1a38310023"
    },
    {
     "path": "governance/rule_changes.json",
@@ -26,15 +26,15 @@
   },
   "environment_fingerprint": "env-d4de7712",
   "plan_hash": "sha256:4c28e727a5dce0bd",
-  "tested_commit_sha": "fe296eceff5af194b127a34f061a066ec8d9260d",
+  "tested_commit_sha": "0d7407c6df364972e7782083fc9ae491ed3bfc53",
   "tree_dirty": false,
-  "run_id": "48162944039",
+  "run_id": "48169989875",
   "workflow": "selftest",
   "ref": "refs/heads/main",
   "python": "3.14.4",
   "platform": "linux",
-  "started_at": "2026-12-08T21:14:47+0000",
-  "finished_at": "2026-12-08T21:15:13+0000"
+  "started_at": "2026-12-08T21:52:11+0000",
+  "finished_at": "2026-12-08T21:52:36+0000"
  },
  "status_counts": {
   "PASS": 71,
@@ -275,9 +275,9 @@
    "station": "lifecycle increment",
    "status": "PASS",
    "ok": true,
-   "detail": "306 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "307 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 306,
+    "events": 307,
     "problems": 0
    }
   },
@@ -434,9 +434,9 @@
    "station": "a report can be corrected without erasing it",
    "status": "PASS",
    "ok": true,
-   "detail": "306 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "307 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 306,
+    "events": 307,
     "problems": 0
    }
   },
@@ -445,10 +445,10 @@
    "station": "audit describes the run",
    "status": "PASS",
    "ok": true,
-   "detail": "6 audit files, commit 3d0213c, 70 stations; 0 problems, 32/69 stations agree",
+   "detail": "6 audit files, commit c9a38e2, 71 stations; 0 problems, 32/70 stations agree",
    "extra": {
     "files": 6,
-    "stations": 70
+    "stations": 71
    }
   },
   {
@@ -644,7 +644,7 @@
    "station": "a report must name the commit it ran on",
    "status": "PASS",
    "ok": true,
-   "detail": "the report names ec6730dbee44, tree clean, run 48151711964, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
+   "detail": "the report names fe296eceff5a, tree clean, run 48162944039, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
    "extra": {
     "selftest": 0,
     "structure": 0,
@@ -666,7 +666,7 @@
     "files": 30,
     "refused_drop": true,
     "refused_run": true,
-    "tree_problems_at_this_moment": "30 files (9 input, 19 output, 2 log), subject on ec6730dbee44; 0 problem(s)"
+    "tree_problems_at_this_moment": "30 files (9 input, 19 output, 2 log), subject on fe296eceff5a; 0 problem(s)"
    }
   },
   {
@@ -863,7 +863,7 @@
    "station": "the report body speaks a second language and carries the same facts",
    "status": "PASS",
    "ok": true,
-   "detail": "9 self-test cases; the page in the tree agrees with the JSON on all 70 stations; a dropped station, an invented one, a flipped result, a digest in no field and a page that does not say which document wins are each refused by name",
+   "detail": "9 self-test cases; the page in the tree agrees with the JSON on all 71 stations; a dropped station, an invented one, a flipped result, a digest in no field and a page that does not say which document wins are each refused by name",
    "extra": {
     "selftest": true,
     "tree_page_agrees": true,
@@ -872,7 +872,7 @@
     "flipped": true,
     "fakehash": true,
     "nowinner": true,
-    "stations": 70
+    "stations": 71
    }
   },
   {
@@ -965,7 +965,7 @@
    "station": "a citation is a claim with a time on it",
    "status": "PASS",
    "ok": true,
-   "detail": "version 0.19.0, report digest 5aca79e8ece4, anchored by DigiCert Timestamp Authority at 2026-12-08T20:24:27Z (imprint checked, signature walked); DOI: none claimed; fourteen doctored citations are each refused by name; selftest 15/15",
+   "detail": "version 0.19.0, report digest 6bb55c160b47, anchored by DigiCert Timestamp Authority at 2026-12-08T21:18:50Z (imprint checked, signature walked); DOI: none claimed; fourteen doctored citations are each refused by name; selftest 22/22; the three pages that quote the anchor already carry its numbers",
    "extra": {
     "tree_passes": true,
     "status_names_anchor": true,
@@ -983,7 +983,8 @@
     "moved_report": true,
     "anchor_gone": true,
     "unrendered": true,
-    "selftest": true
+    "selftest": true,
+    "pages_already_agreed": true
    }
   },
   {
@@ -1046,13 +1047,14 @@
    "station": "the order the derived files are rendered in is written down, not remembered",
    "status": "PASS",
    "ok": true,
-   "detail": "11 steps in dependency order, manifest last, read-only pass leaves the tree alone",
+   "detail": "14 steps in dependency order, manifest last, read-only pass leaves the tree alone",
    "extra": {
-    "selftest": "10 of 10 self-checks passed",
+    "selftest": "12 of 12 self-checks passed",
     "plan_rc": 0,
     "check_rc": 0,
-    "check_last": "the plan agrees with the tree; 11 steps, 10 with a writer",
-    "steps": 11,
+    "check_last": "the plan agrees with the tree; 14 steps, 13 with a writer",
+    "steps": 14,
+    "uncovered": [],
     "changed": false
    }
   }

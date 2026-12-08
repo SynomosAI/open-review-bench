@@ -1,5 +1,5 @@
 {
- "commit": "c9a38e2751de5f06f297afa59a56cbb7d84822d1",
+ "commit": "15b18c99a20170d2ced1fde0de24190f41542c89",
  "commit_source": "publish/inventory.json",
  "total": 71,
  "passed": 71,
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "306 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "307 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -204,13 +204,13 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "306 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "307 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit 3d0213c, 70 stations; 0 problems, 32/69 stations agree"
+   "detail": "6 audit files, commit c9a38e2, 71 stations; 0 problems, 32/70 stations agree"
   },
   {
    "n": 35,
@@ -312,7 +312,7 @@
    "n": 51,
    "station": "a report must name the commit it ran on",
    "ok": true,
-   "detail": "the report names ec6730dbee44, tree clean, run 48151711964, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
+   "detail": "the report names fe296eceff5a, tree clean, run 48162944039, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
   },
   {
    "n": 52,
@@ -384,7 +384,7 @@
    "n": 63,
    "station": "the report body speaks a second language and carries the same facts",
    "ok": true,
-   "detail": "9 self-test cases; the page in the tree agrees with the JSON on all 70 stations; a dropped station, an invented one, a flipped result, a digest in no field and a page that does not say which document wins are each refused by name"
+   "detail": "9 self-test cases; the page in the tree agrees with the JSON on all 71 stations; a dropped station, an invented one, a flipped result, a digest in no field and a page that does not say which document wins are each refused by name"
   },
   {
    "n": 64,
@@ -414,7 +414,7 @@
    "n": 68,
    "station": "a citation is a claim with a time on it",
    "ok": true,
-   "detail": "version 0.19.0, report digest 5aca79e8ece4, anchored by DigiCert Timestamp Authority at 2026-12-08T20:24:27Z (imprint checked, signature walked); DOI: none claimed; fourteen doctored citations are each refused by name; selftest 15/15"
+   "detail": "version 0.19.0, report digest 6bb55c160b47, anchored by DigiCert Timestamp Authority at 2026-12-08T21:18:50Z (imprint checked, signature walked); DOI: none claimed; fourteen doctored citations are each refused by name; selftest 22/22; the three pages that quote the anchor already carry its numbers"
   },
   {
    "n": 69,
@@ -432,7 +432,7 @@
    "n": 71,
    "station": "the order the derived files are rendered in is written down, not remembered",
    "ok": true,
-   "detail": "11 steps in dependency order, manifest last, read-only pass leaves the tree alone"
+   "detail": "14 steps in dependency order, manifest last, read-only pass leaves the tree alone"
   }
  ]
 }

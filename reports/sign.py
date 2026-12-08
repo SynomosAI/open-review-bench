@@ -37,8 +37,9 @@ KINDS = {
                 "not. A retirement closes the key without retracting the record"),
 }
 
-FIELDS = ("report_id", "project_id", "commit_sha", "test_engine_version", "rule_version",
-          "evidence_level", "authorization_status", "timestamp", "cases", "evidence_refs")
+FIELDS = ("report_id", "project_id", "commit_sha", "census_commit", "run_id", "test_engine_version",
+          "rule_version", "evidence_level", "authorization_status", "timestamp", "cases",
+          "evidence_refs")
 
 
 def keys():
@@ -216,7 +217,8 @@ def verify(report_path, sig_path=None, quiet=False, rev_path=None):
         rep = json.loads(body.decode("utf-8"))
         missing = [k for k in FIELDS if k not in rep]
         out.append(("the report carries the fields a reader needs", not missing,
-                    "missing: " + ", ".join(missing) if missing else "all ten present"))
+                    "missing: " + ", ".join(missing) if missing else
+                    "all %d present" % len(FIELDS)))
         refs = rep.get("evidence_refs") or []
         shaped = all(isinstance(r, dict) and r.get("id") and len(str(r.get("sha256") or "")) == 64
                      for r in refs)
@@ -224,6 +226,11 @@ def verify(report_path, sig_path=None, quiet=False, rev_path=None):
                     "%d reference(s)" % len(refs) if refs else "no evidence references"))
         sha = rep.get("commit_sha") or ""
         out.append(("the report names a commit", len(sha) >= 12, "commit_sha=%r" % sha))
+        # The report says which commit its cases ran on and which commit it is a census of.
+        # For two rounds it said one commit for both, and that one was the census.
+        cen = rep.get("census_commit") or ""
+        out.append(("the report also says which commit it counts", len(cen) == 40,
+                    "census_commit=%r" % cen))
         out.append(("the report names its rule version", bool(rep.get("rule_version")),
                     "rule_version=%r" % rep.get("rule_version")))
         ok, why = revocation_verdict(rec.get("key_id"), rec.get("signed_at"), rev_path)

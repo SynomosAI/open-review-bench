@@ -1,6 +1,6 @@
 # Three fields a commit cannot say
 
-A report already names the commit it ran on. That answers "which tree", and it leaves three questions a commit cannot answer, because two runs of the same commit can differ in all three:
+A report names the commit its cases ran on (`commit_sha`, taken from the run) and the commit it is a census of (`census_commit`, taken from the inventory) — two fields since round 26, because one field for both of them meant the census stood in for the measured commit. A commit answers "which tree", and it leaves three questions a commit cannot answer, because two runs of the same commit can differ in all three:
 
     plan_hash                which stations ran, in which order
     rule_version             which rules judged them

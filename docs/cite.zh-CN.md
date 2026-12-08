@@ -10,9 +10,9 @@ DOI 需要一个这个台架没有账号的注册。写一个 `doi: 10.5281/zeno
 
 `cite/anchor/ORB-REPORT-0001.tsr` 是 **DigiCert 时间戳机构** 对 `reports/ORB-REPORT-0001.json` 的 sha256 签发的 RFC 3161 时间戳令牌：
 
-- 摘要 `6bb55c160b47…`，报告 23,606 字节
-- 机构应答时间 **2026-12-08T21:18:50Z**
-- 令牌 5,995 字节，按字节保存，sha256 `3aa228559d47…`
+- 摘要 `7f239e5a5299…`，报告 23,696 字节
+- 机构应答时间 **2026-12-08T21:56:51Z**
+- 令牌 5,996 字节，按字节保存，sha256 `57363d1252a5…`
 - 请求是在本机手写的——版本 1、报告的 sha256 messageImprint、`certReq` 为真——POST 到 `http://timestamp.digicert.com`
 
 校验了什么、没校验什么，写在 `cite/anchor/ORB-REPORT-0001.anchor.json` 里，而不是靠暗示：
@@ -31,7 +31,7 @@ DOI 需要一个这个台架没有账号的注册。写一个 `doi: 10.5281/zeno
 
 读者真正会复制的那一行：
 
-> Zhao, Steven (2026). Open Review Bench: a bench that checks its own claims (version 0.19.0), commit fe296ec, report digest sha256:6bb55c160b479a06, timestamped by the DigiCert Timestamp Authority at 2026-12-08T21:18:50Z. https://github.com/SynomosAI/open-review-bench
+> Zhao, Steven (2026). Open Review Bench: a bench that checks its own claims (version 0.19.0), commit 0d7407c, report digest sha256:7f239e5a5299d49f, timestamped by the DigiCert Timestamp Authority at 2026-12-08T21:56:51Z. https://github.com/SynomosAI/open-review-bench
 
 里面有一样东西，拿到归档的人都能核：commit 是报告被测试的那个 commit，摘要就是报告自己的摘要，时间就在令牌里。
 
