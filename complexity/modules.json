@@ -121,6 +121,17 @@
    "covered": true
   },
   {
+   "id": "auto_record.py",
+   "path": "auto_record.py",
+   "kind": "script",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
    "id": "autonomy",
    "path": "autonomy",
    "kind": "package",
@@ -523,6 +534,23 @@
    "why_here": "",
    "contracts": [],
    "covered": false
+  },
+  {
+   "id": "institutions",
+   "path": "institutions",
+   "kind": "package",
+   "requirements": [
+    "R68"
+   ],
+   "outcomes": [
+    "O1"
+   ],
+   "purpose": "institutions/institutions.json records one row per institution that ran the full battery on its own machine, and institutions/institutions.py --status states in one line how many institutions that is. --check refuses a row filing the maintainer key, the same key twice, the same institution and key twice, a row that ran no stations, a row with no jurisdiction or scope, a maintainer under a second hat, VERIFIED with no receipt, a receipt the ledger does not hold, and a register claiming two institutions while holding fewer than two",
+   "why_here": "GLOBAL row 7 of the testing table read not yet with seven words beside it: one operator, one machine, two platforms. That is a fact about who ran the bench, and prose cannot move it",
+   "contracts": [
+    "python institutions/institutions.py --check"
+   ],
+   "covered": true
   },
   {
    "id": "interop",
@@ -1032,24 +1060,6 @@
    "why_here": "",
    "contracts": [],
    "covered": false
-  },
-  {
-   "id": "institutions",
-   "path": "institutions",
-   "kind": "package",
-   "requirements": [
-    "R68"
-   ],
-   "outcomes": [
-    "O1"
-   ],
-   "purpose": "institutions/institutions.json records one row per institution that ran the full battery on its own machine, and --status states in one line how many that is; --check refuses the maintainer key, one key twice, a seat that ran nothing, a seat with no jurisdiction or scope, VERIFIED with no receipt, and a register claiming two institutions while holding fewer than two",
-   "why_here": "GLOBAL row 7 of the testing table read not yet with seven words beside it: one operator, one machine, two platforms. That is a fact about who ran the bench, and prose cannot move it",
-   "contracts": [
-    "python institutions/institutions.py --check",
-    "python institutions/institutions.py --selftest"
-   ],
-   "covered": true
   },
   {
    "id": "security_check.py",

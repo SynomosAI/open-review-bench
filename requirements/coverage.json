@@ -1,7 +1,7 @@
 {
-  "note": "66 of 131 scripts are governed by a requirement; the rest are declared out of scope with a reason.",
+  "note": "66 of 132 scripts are governed by a requirement; the rest are declared out of scope with a reason.",
   "checked_on": "2026-12-08",
-  "scripts_counted": 131,
+  "scripts_counted": 132,
   "governed_by_a_requirement": 66,
   "out_of_scope": [
     {
@@ -15,6 +15,12 @@
       "category": "generator",
       "what": "Build the two-page attachment as PDF, with no dependency and no font embedded.",
       "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
+    },
+    {
+      "path": "auto_record.py",
+      "category": "outside-seat",
+      "what": "seven lines added by another seat in commit 296e116, recorded here rather than adopted",
+      "why_out_of_scope": "it arrived with no requirement and no owner; declaring it out of scope says in one place that nothing checks it, which is true, and is better than a requirement invented to cover code nobody has read"
     },
     {
       "path": "core_voice.py",
@@ -41,10 +47,22 @@
       "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
     },
     {
+      "path": "exit/exit_test.py",
+      "category": "gate",
+      "what": "measures data portability, dependency surface, credential-freedom and re-licensability, and refuses to estimate exit success rate or replacement time",
+      "why_out_of_scope": "R44 states what it guarantees and station 45 runs it, but the guarantees live in R44; counting the tool again would count one rule twice"
+    },
+    {
       "path": "finance_probe.py",
       "category": "network",
       "what": "Finance-domain trial for UIBC / passport wording.",
       "why_out_of_scope": "reaches a host; never in CI's --check path, and needs a network a fork may not have"
+    },
+    {
+      "path": "fitness_check.py",
+      "category": "catalog",
+      "what": "A scoped verdict over completeness, timeliness and consistency evidence, with four cases: complete, stale, inconsistent, and one evidence kind absent.",
+      "why_out_of_scope": "added by another contributor today and not yet bounded to a requirement row; this entry says that it is ungoverned, not that it is checked"
     },
     {
       "path": "gap-cards/gap_cards.py",
@@ -125,6 +143,12 @@
       "why_out_of_scope": "checks that the seven findings appear once each against WIMSE's rules and that no row claims priority; it grades neither the draft nor our checker"
     },
     {
+      "path": "kit/stranger_check.py",
+      "category": "evidence-tool",
+      "what": "The one command a stranger runs: it recomputes the inventory against git's own tree, the ledger against the inventory bytes, and writes a receipt.",
+      "why_out_of_scope": "a tool handed to someone outside this repository; what it produces is a receipt, filed in claims/outside_receipts.jsonl, and the receipt is what gets judged. Governing the generator with a verdict of our own would be the instrument certifying itself"
+    },
+    {
       "path": "lessons/lessons.py",
       "category": "gate",
       "what": "lessons.py",
@@ -195,6 +219,12 @@
       "category": "gate",
       "what": "ingest.py",
       "why_out_of_scope": "refuses a receipt the validator would already refuse, or refuses one that claims independence from a maintainer account"
+    },
+    {
+      "path": "reports/sign.py",
+      "category": "verification",
+      "what": "Signs a report over its exact bytes and writes the detached signature beside it.",
+      "why_out_of_scope": "the signer produces the object under test; R40 governs the verifier that must judge it without sharing code with it"
     },
     {
       "path": "requirements/requirements.py",
@@ -369,32 +399,8 @@
       "category": "gate",
       "what": "Which pages have a Chinese counterpart, and which do not.",
       "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
-    },
-    {
-      "path": "fitness_check.py",
-      "category": "catalog",
-      "what": "A scoped verdict over completeness, timeliness and consistency evidence, with four cases: complete, stale, inconsistent, and one evidence kind absent.",
-      "why_out_of_scope": "added by another contributor today and not yet bounded to a requirement row; this entry says that it is ungoverned, not that it is checked"
-    },
-    {
-      "path": "reports/sign.py",
-      "category": "verification",
-      "what": "Signs a report over its exact bytes and writes the detached signature beside it.",
-      "why_out_of_scope": "the signer produces the object under test; R40 governs the verifier that must judge it without sharing code with it"
-    },
-    {
-      "path": "exit/exit_test.py",
-      "category": "gate",
-      "what": "measures data portability, dependency surface, credential-freedom and re-licensability, and refuses to estimate exit success rate or replacement time",
-      "why_out_of_scope": "R44 states what it guarantees and station 45 runs it, but the guarantees live in R44; counting the tool again would count one rule twice"
-    },
-    {
-      "path": "kit/stranger_check.py",
-      "category": "evidence-tool",
-      "what": "The one command a stranger runs: it recomputes the inventory against git's own tree, the ledger against the inventory bytes, and writes a receipt.",
-      "why_out_of_scope": "a tool handed to someone outside this repository; what it produces is a receipt, filed in claims/outside_receipts.jsonl, and the receipt is what gets judged. Governing the generator with a verdict of our own would be the instrument certifying itself"
     }
   ],
-  "panorama_style_count": 105,
+  "panorama_style_count": 106,
   "count_disclosure": "PANORAMA.md 报的是 panorama_style_count；本账多算 uc30/ 下的脚本，因为 panorama.py 按名字跳过 uc30。两个数不同是已知口径差，检查器要求差值正好等于被跳过的那几个。"
 }

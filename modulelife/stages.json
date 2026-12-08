@@ -1260,6 +1260,21 @@
      "why": "the register exists and holds no rows; the row it would move is the one about multi-institution testing"
     }
    ]
+  },
+  {
+   "id": "auto_record.py",
+   "stage": "EXPERIMENTAL",
+   "since": "2026-12-08",
+   "owner": "unassigned",
+   "exit_criteria": "either a requirement names it and it gets an owner, or it is removed with a line saying what it was for",
+   "history": [
+    {
+     "on": "2026-12-08",
+     "from": null,
+     "to": "EXPERIMENTAL",
+     "why": "it arrived with commit 296e116 from another seat and with no lifecycle entry; it is recorded here as EXPERIMENTAL because nobody has decided where it belongs, and saying nothing would be worse"
+    }
+   ]
   }
  ]
 }
