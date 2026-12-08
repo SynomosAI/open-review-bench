@@ -351,7 +351,7 @@
       "task": "outward surface declaration",
       "outcome": "O4",
       "deliverable": "outward_check.py",
-      "sha256": "f7405e99c9f5acad2c361dea292679888785af6b255367f976d6badc21c963d9",
+      "sha256": "fba1b5340ae1135add646f407f4e0dff64e658ef993b820a99883befaf9b2e5c",
       "command": "python outward_check.py --check",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-08",
@@ -380,7 +380,7 @@
         },
         {
           "on": "2026-12-08",
-          "why": "the checker now names the correction it absorbed: the declared command count fell from 140 to 67 on 2026-12-08 when the rule changed, and a count that moves without being named is the silence this requirement forbids"
+          "why": "outward_check.py changed in the commit this round rebased onto; the review is re-bound to the file as it stands"
         }
       ]
     },
