@@ -643,7 +643,15 @@ def tree_problems(inv: dict, root: Path | None = None) -> dict | None:
     over its tree, so an inventory whose commit and tree disagree is either a typo or a splice.
     """
     if not str(inv.get("tree") or "").strip():
-        return None
+        # From v91 on, the field exists, so its absence is no longer "a question I would rather not
+        # ask" but a version that names one number where two are needed to cross-check it. The
+        # stranger tool already refuses such an inventory; this is the same refusal at home, where
+        # it is cheaper to find.
+        return {"checked": True, "missing": True,
+                "problems": ["the inventory names no tree: a commit id is a hash over its tree, "
+                             "so naming only the commit cannot be cross-checked against the "
+                             "bytes, and only a clone that happens to hold the commit can say "
+                             "what was frozen"]}
     root = root or ROOT
     got = subprocess.run(["git", "-C", str(root), "rev-parse", "%s^{tree}" % inv["commit"]],
                          stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
@@ -763,7 +771,9 @@ def report(res: dict, inv: dict, root: Path | None = None,
     if tp is None:
         print("  the inventory names no tree, so how its commit is corroborated is not asked about")
     else:
-        if not tp["checked"]:
+        if tp["problems"] and tp.get("missing"):
+            print("  the inventory names no tree, so what it froze cannot be cross-checked")
+        elif not tp["checked"]:
             print("  the inventory names tree %s, and this checkout cannot see commit %s to confirm it"
                   % (str(inv.get("tree"))[:10], str(inv.get("commit"))[:7]))
         else:
@@ -1013,7 +1023,7 @@ def selftest() -> int:
         check("a tree that is not its commit's tree is refused",
               bool(tree_problems({"commit": head, "tree": "0" * 40})["problems"]))
         check("an inventory with no tree is said rather than passed",
-              tree_problems({"commit": head}) is None)
+              bool((tree_problems({"commit": head}) or {}).get("problems")))
     else:
         for name in ("a tree that is its commit's tree is accepted",
                      "a tree that is not its commit's tree is refused",
