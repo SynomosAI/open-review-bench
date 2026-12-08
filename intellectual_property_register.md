@@ -46,7 +46,7 @@ These are the files whose change is a decision rather than an edit. Each carries
 |---|---|
 | LICENSE | `f8d6b50453ec0cf5` |
 | acceptance.py | `bd56b44be20ca382` |
-| requirements/requirements.json | `316a1d90c4f1cbec` |
+| requirements/requirements.json | `4856fdc5fef73e88` |
 | trust/registry.json | `1cae3e6767b260c7` |
 | trust/keys/report-signing-2026.pub.pem | `b24e8cce3cf4923a` |
 | uncertainty/state_machine.json | `de789a7ec4bcbb26` |
