@@ -1902,7 +1902,7 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator",
       "reviewed_on": "2026-12-08",
-      "sha256": "531069b89dba197aa6cbe6d78e8edc9106645ff71a41357ceb8204d416a9e23c",
+      "sha256": "1dcf9bfa38ba45ef073318db9fed461108e056919a968b4088af6ce8533091b4",
       "history": [
         {
           "on": "2026-12-08",
@@ -1915,6 +1915,10 @@
         {
           "on": "2026-12-08",
           "why": "the ladder gained the re-verification case and the lenient mode, so the row is signed against the bytes that carry them"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "the ladder gained the case where the manifest arrives after the mark, so R54 is bound to the bytes that carry it"
         }
       ]
     },
