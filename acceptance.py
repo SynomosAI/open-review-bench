@@ -1193,7 +1193,9 @@ def s_reports():
     m = re.search(r"(\d+) report\(s\) in reports/; (\d+) problems", a["out"] or "")
     sm = re.search(r"report self-test (\d+)/(\d+)", b["out"] or "")
     ok = a["rc"] == 0 and b["rc"] == 0 and bool(m) and m.group(2) == "0" and bool(sm) and sm.group(1) == sm.group(2)
-    note = "%s; self-test %s/%s (GAP under PASS, PASS without hashes, E4 under maintainer, empty limitations, NOT_RUN under GRANTED)" % (
+    note = ("%s; self-test %s/%s (GAP under PASS, PASS without hashes, E4 under maintainer, empty "
+            "limitations, NOT_RUN under GRANTED, the census commit offered as the measured one, no "
+            "census_commit at all, a run the acceptance report never produced)" % (
         m.group(0) if m else "no count: " + (a["out"] or a["err"]).strip()[-120:],
         sm.group(1) if sm else "?", sm.group(2) if sm else "?")
     return ok, note, {"reports": int(m.group(1)) if m else 0,
