@@ -62,6 +62,14 @@ DEFAULT_IGNORED = ("out/", "out_nine/", "out_demo/", "_remote/", "keys/",
 # Files that are local tooling, not part of the published tree.
 LOCAL_ONLY_ALWAYS = ("_local/", ".git/", "__pycache__/")
 
+# Notes that were given a .py name in an early round and never were python: nothing imports them,
+# nothing runs them, and they are quoted prose with fragments of code in it. They are named here,
+# one reason each, so that the exemption is printed by every check rather than implied by silence.
+NOT_PYTHON = {
+    "uc30/tools/fix_expect.py": "a note with a .py name; nothing imports it",
+    "uc30/tools/patch_cb.py": "a note with a .py name; nothing imports it",
+}
+
 
 def blob_sha(data: bytes) -> str:
     """The id GitHub reports in its tree API: SHA-1 of the blob over the exact bytes.
@@ -176,6 +184,47 @@ def reproduces_the_named_commit(inv: dict, root: Path | None = None) -> list[str
     for path in sorted(set(want) - set(entries)):
         out.append("%s is in the commit it names and not in the inventory" % path)
     return out
+
+
+def every_python_file_compiles(root: Path | None = None, commit: str = "HEAD") -> dict | None:
+    """Which python files in this commit cannot be parsed, and which are notes wearing a .py name.
+
+    A commit once added a station to `acceptance.py` and, in the same edit, left one line of it
+    behind: the file stopped parsing, so the whole battery could not start, and forty-five stations
+    were reported as failing when the truth was that one file would not load. The battery cannot
+    report that about itself - it is the file that will not load - so the question has to be asked
+    from outside it, and this checker is outside it. The question is cheap (a parse, no execution),
+    which is why there is no reason not to ask it on every commit.
+    """
+    here = root or ROOT
+    out = subprocess.run(["git", "ls-tree", "-r", "-z", "--full-tree", commit], cwd=str(here),
+                         capture_output=True)
+    if out.returncode != 0:
+        return None
+    files, notes = [], []
+    for chunk in out.stdout.split(b"\0"):
+        if not chunk:
+            continue
+        meta, path = chunk.split(b"\t", 1)
+        mode, kind, sha = meta.decode().split()
+        rel = path.decode("utf-8")
+        if kind != "blob" or not rel.endswith(".py"):
+            continue
+        if rel in NOT_PYTHON:
+            notes.append(rel)
+            continue
+        files.append((rel, sha))
+    problems = []
+    for rel, sha in files:
+        raw = subprocess.run(["git", "cat-file", "blob", sha], cwd=str(here),
+                             stdout=subprocess.PIPE).stdout
+        try:
+            compile(raw.decode("utf-8", "replace"), rel, "exec")
+        except SyntaxError as e:
+            problems.append("%s line %s: %s" % (rel, e.lineno, e.msg))
+        except ValueError as e:
+            problems.append("%s: %s" % (rel, e))
+    return {"files": len(files), "notes": notes, "problems": problems}
 
 
 def walk_tree(root: Path, line_endings_ignored: bool = False) -> dict[str, str]:
@@ -350,7 +399,7 @@ def compare(local: dict[str, str], inv: dict,
             "changed": sorted(changed), "eol_only": sorted(eol_only)}
 
 
-def report(res: dict, inv: dict) -> int:
+def report(res: dict, inv: dict, root: Path | None = None) -> int:
     ok = not (res["unpublished"] or res["missing"] or res["changed"])
     print(f"publish parity against {inv['repo']}@{inv['commit'][:7]} "
           f"({inv.get('files')} published files)")
@@ -373,7 +422,7 @@ def report(res: dict, inv: dict) -> int:
     # The check above compares the inventory with the working tree, and the working tree is the tree
     # the inventory was frozen from: it agrees with itself even when the commit it names is another.
     # So the commit is asked separately, and it is the only witness that can contradict the freeze.
-    named = reproduces_the_named_commit(inv)
+    named = reproduces_the_named_commit(inv, root)
     if named is None:
         print(f"  the commit {inv['commit'][:7]} is not in this history, so whether the entries "
               "reproduce it cannot be checked here")
@@ -384,6 +433,22 @@ def report(res: dict, inv: dict) -> int:
         if len(named) > 20:
             print(f"    ... and {len(named) - 20} more")
         if named:
+            ok = False
+    # The battery asks about the tree it stands on, so a file that will not load has to be asked
+    # from here: a station inside `acceptance.py` cannot report `acceptance.py`. A parse is not an
+    # execution, so this costs a second and is allowed to run before anything else does.
+    par = every_python_file_compiles(root)
+    if par is None:
+        print("  this checkout cannot see its own commit, so the python files are not read")
+    else:
+        notes = par["notes"]
+        print(f"  every python file in the commit compiles: "
+              f"{'no' if par['problems'] else 'yes'} ({par['files']} files"
+              + (f"; {len(notes)} note(s) with a .py name not compiled" if notes else "")
+              + ")")
+        for line in par["problems"][:20]:
+            print(f"    {line}")
+        if par["problems"]:
             ok = False
     print("PARITY OK" if ok else "PARITY FAILED")
     return 0 if ok else 1
@@ -444,6 +509,29 @@ def selftest() -> int:
                               ((tree_of_commit(second, root) or {})["a.md"])[:12])])
         check("a commit this checkout cannot see is said, not passed",
               reproduces_the_named_commit({"commit": "0" * 40, "entries": first_entries}, root) is None)
+
+        # The commit that broke main on 2026-12-08 left one line behind in `acceptance.py`, and the
+        # file stopped parsing: forty-five stations were reported as failing when the truth was that
+        # one file would not load. Three cases here, all on a scratch repo, keep that from recurring
+        # silently: a file that will not parse, the same file once it parses, and a note with a .py
+        # name, which is exempt only because it is named.
+        (root / "good.py").write_bytes(b"def f():\n    return 1\n")
+        (root / "bad.py").write_bytes(b"x = 1\n  y = 2\n")
+        (root / "uc30").mkdir(exist_ok=True)
+        (root / "uc30" / "tools").mkdir(exist_ok=True)
+        (root / "uc30" / "tools" / "patch_cb.py").write_bytes(b"This file patched things by hand.\n")
+        git("add", "-A")
+        git("commit", "-q", "-m", "python files, one of them broken")
+        par = every_python_file_compiles(root)
+        check("a python file that does not parse is refused, and the sentence names the line",
+              par["problems"] == ["bad.py line 2: unexpected indent"])
+        check("a note with a .py name is exempt, and it is exempt by name, not by silence",
+              par["notes"] == ["uc30/tools/patch_cb.py"] and par["files"] == 2)
+        (root / "bad.py").write_bytes(b"x = 1\ny = 2\n")
+        git("add", "-A")
+        git("commit", "-q", "-m", "the broken file parses")
+        check("a tree whose python files all parse is not refused",
+              every_python_file_compiles(root)["problems"] == [])
 
     with tempfile.TemporaryDirectory() as td:
         root = Path(td)
@@ -535,7 +623,7 @@ def main(argv: list[str]) -> int:
             return 2
         inv = json.loads(INVENTORY.read_text(encoding="utf-8"))
         res = compare(walk_tree(ROOT), inv, walk_tree(ROOT, line_endings_ignored=True))
-        return report(res, inv)
+        return report(res, inv, ROOT)
     print(__doc__)
     return 0
 

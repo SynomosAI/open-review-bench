@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-08T04:38:29+08:00",
- "verdict": "partly demonstrated, not sustainable",
- "yes": 1,
- "no": 7,
+ "generated": "2026-12-08T08:46:44+08:00",
+ "verdict": "not yet demonstrated",
+ "yes": 0,
+ "no": 8,
  "unknown": 0,
  "questions": [
   {
@@ -30,8 +30,8 @@
    "id": "Q4",
    "question": "Is there a continuing maintainer?",
    "source": "git log, authors with a commit in the last 90 days (2026-09-09..), collapsed to the holders in ip/contributors.json",
-   "answer": "YES",
-   "detail": "2 holder(s) behind 5 commit email(s) in the window; unregistered: orb@local"
+   "answer": "NO",
+   "detail": "0 holder(s) behind 0 commit email(s) in the window; unregistered: none"
   },
   {
    "id": "Q5",

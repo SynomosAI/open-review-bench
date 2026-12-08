@@ -2500,6 +2500,8 @@ def s_claim_ledger():
         cases = len(json.loads(txt[txt.index("{"):txt.rindex("}") + 1])["checks"])
     except Exception:
         cases = 0
+    ok = (a["rc"] == 0 and b["rc"] == 0
+          and refused_over and refused_drift
           and refused_agent and refused_orphan)
     note = ("%s; a claim above E2 with no receipt, a hand-written count that disagrees with the "
             "file, a receipt signed by an agent and a receipt no claim points at all refused on "

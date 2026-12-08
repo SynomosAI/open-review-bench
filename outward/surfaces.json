@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 193,
+  "count": 196,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -42,6 +42,7 @@
    "audit/security-findings.md",
    "audit/test-results.md",
    "autonomy/scenarios.md",
+   "claims/CLAIMS.md",
    "complexity_review.md",
    "contributor_rights_policy.md",
    "diagnose/improvement_backlog.md",
@@ -56,6 +57,8 @@
    "docs/audit.zh-CN.md",
    "docs/autonomy-boundary.md",
    "docs/autonomy-boundary.zh-CN.md",
+   "docs/claim-ledger.md",
+   "docs/claim-ledger.zh-CN.md",
    "docs/clean-run.md",
    "docs/clean-run.zh-CN.md",
    "docs/complexity.md",
@@ -572,7 +575,7 @@
   }
  },
  "commands": {
-  "count": 137,
+  "count": 138,
   "items": {
    "acceptance.py": [
     "PANORAMA.md",
@@ -611,6 +614,7 @@
     "outreach/ats-cover-letter.md"
    ],
    "ats/build_pdf.py --check": [
+    "claims/CLAIMS.md",
     "outreach/ats-cover-letter.md"
    ],
    "audit.py --check": [
@@ -626,6 +630,9 @@
    ],
    "binding/binding.py --check": [
     "trust_transparency_report.md"
+   ],
+   "claims/claims.py --render": [
+    "claims/CLAIMS.md"
    ],
    "competitors/check.py --check": [
     "docs/what-an-action-is.md",
@@ -653,12 +660,14 @@
     "docs/delegation.zh-CN.md"
    ],
    "delegation/chain_check.py --aip --check": [
+    "claims/CLAIMS.md",
     "docs/delegation.md",
     "docs/delegation.zh-CN.md",
     "trust_transparency_report.md"
    ],
    "delegation/chain_check.py --check": [
     "COMPETITORS.md",
+    "claims/CLAIMS.md",
     "docs/delegation.md",
     "docs/delegation.zh-CN.md",
     "trust_transparency_report.md"
@@ -673,6 +682,7 @@
     "docs/delegation.zh-CN.md"
    ],
    "delegation/chain_check.py --selftest": [
+    "claims/CLAIMS.md",
     "docs/delegation.md",
     "docs/delegation.zh-CN.md"
    ],
@@ -824,6 +834,7 @@
     "trust_transparency_report.md"
    ],
    "interop/filed.py --selftest": [
+    "claims/CLAIMS.md",
     "interop/FILING.md",
     "interop/FILING.zh-CN.md"
    ],
@@ -927,6 +938,7 @@
     "docs/outward.md"
    ],
    "outward_check.py --check": [
+    "claims/CLAIMS.md",
     "docs/outward.md",
     "outreach/review-request.md",
     "outreach/review-request.zh-CN.md",
