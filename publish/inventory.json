@@ -1,5 +1,5 @@
 {
- "commit": "2a996b301ec3381113d26cd3dcba471158ee3b21",
+ "commit": "9136ec89dea6b0db4ffb4c371bd1dc0682555d18",
  "entries": {
   ".gitattributes": "62d74cb529f59049527238f3fc0ea69139a48a7e",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -363,8 +363,6 @@
   "pins_fetch.py": "a8e8720d97622823d6eeb5f6d6cfd34f096d4571",
   "probe.py": "32734b42d8398817fc610a9e8a709452156c7342",
   "publish/evidence-manifest.json": "856664fa969e01603e245e922157e93b8baebe0d",
-  "publish/inventory.json": "d29dd7a25f30fe0f92d0f9de6cc2ab4e5dba2cef",
-  "publish/ledger.jsonl": "53c132f60fea7c7b02787df0f58588acff245a34",
   "publish/manifest.py": "12114a8fe52d36451dd6e730ea85e01b28201b3e",
   "publish/ownership.json": "192d38936bd61356f6385ef8975dbe9f4c2b8a51",
   "publish/stages.py": "badd41491d0deb35ff63fb5a94134a0089e9822f",
@@ -605,11 +603,14 @@
   "zh_cover.py": "145fe9bda1af9ba33e8d1531a4565589fc660cc7",
   "zh_drift.py": "d9c0931c3ffcb5042de4c4ef5ec5cb8b6242ba56"
  },
- "files": 603,
- "note": "one fingerprint per published file: the git blob id in the tree of the commit below, which is what GitHub reports in its tree API. Read from the commit, not from a checkout, so a Windows working copy and a Linux one agree. A path that differs only by CRLF is counted and printed as a line-ending census, never as drift",
- "previous": "d29dd7a25f30fe0f92d0f9de6cc2ab4e5dba2cef",
+ "files": 601,
+ "note": "one fingerprint per published file: the git blob id, taken from the tree at the commit below and computed over the exact bytes, because that is what the tree API reports. A path that differs only by CRLF is counted and printed as a line-ending census, never as drift. The inventory and the ledger are not in their own list: neither can describe bytes the other depends on",
+ "previous": {
+  "blob": "c2c6c65417386dc40f1c01607d326d5c7527d141",
+  "commit": "eaa89059600e203fbac75822e81fd1a3b9ad0623"
+ },
  "ref": "main",
  "repo": "SynomosAI/open-review-bench",
- "tree": "6e6db87e7b0502a9e0195ad5c466b187db5fd0b9",
- "version": 101
+ "tree": "00912e2741b471f7a0fa5922d614a0804c4cae6c",
+ "version": 102
 }
