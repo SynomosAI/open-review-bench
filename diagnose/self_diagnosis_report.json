@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T00:06:26+0800",
+ "generated_at": "2026-12-09T00:22:34+0800",
  "checks": [
   {
    "check": "core modules run",
@@ -16,7 +16,7 @@
    "result": "PASS",
    "detail": "the audit names every station this run reached, with the same verdict",
    "evidence": {
-    "stations": 63
+    "stations": 64
    }
   },
   {
@@ -25,7 +25,7 @@
    "result": "PASS",
    "detail": "one case per station, summary recomputed",
    "evidence": {
-    "cases": 66
+    "cases": 67
    }
   },
   {

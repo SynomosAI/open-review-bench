@@ -1,9 +1,9 @@
 {
  "report_id": "ORB-REPORT-0001",
  "project_id": "SynomosAI/open-review-bench",
- "commit_sha": "8c11cfe38cea0f0c228b2c8a8216a59246d3907f",
+ "commit_sha": "4d88d88bb449bd3c6fbef0cfe1df27e3196ad4ba",
  "test_suite": "acceptance",
- "test_engine_version": "acceptance.py as committed at 8c11cfe",
+ "test_engine_version": "acceptance.py as committed at 4d88d88",
  "rule_version": "uc30-record/1.1",
  "execution_environment": {
   "python": "3.12.10",
@@ -11,7 +11,7 @@
  },
  "evidence_level": "E2",
  "authorization_status": "NOT_GRANTED",
- "timestamp": "2026-12-08T15:36:31+0000",
+ "timestamp": "2026-12-08T16:20:50+0000",
  "limitations": [
   "a maintainer ran this; E3 needs an outside party to repeat it and E4 needs an outside review, and the count of outside records on this bench is 0",
   "a case result says the station held, not that the check is the right check"
@@ -141,7 +141,7 @@
    "test_case_id": "lifecycle increment",
    "result": "PASS",
    "test_input_hash": "sha256:70b5bc23c0ebf80acfd69e0e936ace4f6b9bc13de1e4a3b5d642e702b117a4e2",
-   "test_output_hash": "sha256:6ead06b1454a67a8040c9a513c2e45c5430593c8a9dda2eacd7b50d36415a416",
+   "test_output_hash": "sha256:5c7012ba78d72dd1f9f9a05671ca69c175c571893f71d8732f6d09464467af79",
    "limitations": []
   },
   {
@@ -260,14 +260,14 @@
    "test_case_id": "a report can be corrected without erasing it",
    "result": "PASS",
    "test_input_hash": "sha256:430601302e8bee874ed379a61a1fcec9ec54d0308326b81a33413fb099b107ea",
-   "test_output_hash": "sha256:6ead06b1454a67a8040c9a513c2e45c5430593c8a9dda2eacd7b50d36415a416",
+   "test_output_hash": "sha256:5c7012ba78d72dd1f9f9a05671ca69c175c571893f71d8732f6d09464467af79",
    "limitations": []
   },
   {
    "test_case_id": "audit describes the run",
    "result": "PASS",
    "test_input_hash": "sha256:07e66186940241b7b4b3980ceeed81a85773c1bd3e9888e015e511d8cbba6af9",
-   "test_output_hash": "sha256:ec16f7768d8f3f30313630d04d605e802aec0c1428f19e5d936496ec797af36f",
+   "test_output_hash": "sha256:71ba7e4c2b42ed7863b1d027a274001ba2bf8c1038e15bf6520c959fe4d7b1ed",
    "limitations": []
   },
   {
@@ -295,14 +295,14 @@
    "test_case_id": "a part may not grow without saying what it costs",
    "result": "PASS",
    "test_input_hash": "sha256:6690c5ab5ca3e4a0a01c8e98cd33ab9200e5c2bdd94fa7e7cff87c1b219d15ab",
-   "test_output_hash": "sha256:9772db125adcd8e1f29fffde69ff50c389ea5de895bb4bbd4958fab0d911abdd",
+   "test_output_hash": "sha256:fea590df0b83e0d9844a2893fa0c4a70ee8207db028afce4064846733ef066ae",
    "limitations": []
   },
   {
    "test_case_id": "an asset may not move without a signature",
    "result": "PASS",
    "test_input_hash": "sha256:0b0c03b0da7f41faf89798134a78ed4fbd6761e49f8ce0a1bcc346672618ac19",
-   "test_output_hash": "sha256:0aa3a1afe7afc8ba293a1f37bf8f6c0fb7f02e50109000132c63ab842e334b7c",
+   "test_output_hash": "sha256:051e839881e2893be850828ea34be98acfaf8dadde1f25c9c7be32114b5fbccf",
    "limitations": []
   },
   {
@@ -379,14 +379,14 @@
    "test_case_id": "a module is where its record says",
    "result": "PASS",
    "test_input_hash": "sha256:8d6e97de9c175eb521cc8c37b8824a406e906db10d785ee9d2b1fcb75cb1b1d1",
-   "test_output_hash": "sha256:dc994385b4f9423afe4832c7f0c4e578f1b0f3158832fca9e31c88769b1cbf3e",
+   "test_output_hash": "sha256:805a17024929300376c2d26f8f493dc5468853035ed6c595b8c850177211a525",
    "limitations": []
   },
   {
    "test_case_id": "a report must name the commit it ran on",
    "result": "PASS",
    "test_input_hash": "sha256:c46d7e0fd0649f535e4d7f4730820d5e35c4891d6ac9efa0b04feb161ce99863",
-   "test_output_hash": "sha256:f9c79314c91737a13d6850dba12e6c5c3f40152beb3adb0832b25371fc1b8ef4",
+   "test_output_hash": "sha256:e59b1a851c00fae8120a237682d60739d650bed8dc619c33e4a313b4e250a5a4",
    "limitations": []
   },
   {
@@ -400,7 +400,7 @@
    "test_case_id": "a report does not become reviewed by being written",
    "result": "PASS",
    "test_input_hash": "sha256:9454769a61936d7c2c32a6273573b74405d7a1dc8305a0f584fe0722c97b2ca6",
-   "test_output_hash": "sha256:6dd70c831d472601e53ae18e0542c30a0a127b642fee41b3ee39453891f0727a",
+   "test_output_hash": "sha256:1ce676082de92d0260aeb03196d8862279630d0aed1fa3fe292c45f2d4fb11f8",
    "limitations": []
   },
   {
@@ -470,7 +470,7 @@
    "test_case_id": "the report body speaks a second language and carries the same facts",
    "result": "PASS",
    "test_input_hash": "sha256:58986a625dcae0ac542cc361f627bee6dab3b388bc47d79c58146a9fdcc2e391",
-   "test_output_hash": "sha256:05188462ccdac1404dc512c066867c09eca17de3bc687e419e1f6cd9f2f83de8",
+   "test_output_hash": "sha256:09c9695490b20c500080d3b01ae51a5130ef47f1ee4a150e524b4fc95f1f1fe5",
    "limitations": []
   },
   {
@@ -492,6 +492,13 @@
    "result": "PASS",
    "test_input_hash": "sha256:af8cc7a2b5fb97d3d84b590d110d7e8168e435947720b0d37bf63b83a2d508de",
    "test_output_hash": "sha256:7841eb7f0602ac6739f1a6a8a48c55afd42942315bf25c97cd540aa05d33955d",
+   "limitations": []
+  },
+  {
+   "test_case_id": "nothing crosses a border unless somebody wrote it down",
+   "result": "PASS",
+   "test_input_hash": "sha256:31bf9f1b029fccfa48fee20c9dcf9e345856d4a8b3396b24cdd1e7ecf55c3eba",
+   "test_output_hash": "sha256:976b94532f62f338794700d9d0dc02567e7e746fc9fb1f065a48a0ecaee379be",
    "limitations": []
   }
  ],
