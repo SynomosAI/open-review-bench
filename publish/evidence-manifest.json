@@ -153,8 +153,8 @@
   {
    "role": "output",
    "path": "trust_transparency_report.md",
-   "sha256": "36839a124c139cc848c9766d6bcd81d3fc7f391030b3925e74e6bfa63c930007",
-   "bytes": 48601
+   "sha256": "b75d84e64e159ef6b4a240abb9ba0ce0f1b9fda695f5a968de06fe5326a71c4b",
+   "bytes": 48747
   },
   {
    "role": "output",
@@ -193,5 +193,5 @@
    "bytes": 18169
   }
  ],
- "manifest_digest": "sha256:5d8f282870da5ee2"
+ "manifest_digest": "sha256:a1e28c0ba31c887d"
 }
