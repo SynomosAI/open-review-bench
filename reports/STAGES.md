@@ -39,11 +39,9 @@ Three marks, in order: `draft`, `verified`, `reviewed`. Each names different wor
 | 2026-12-08T22:45:06+0800 | `beebc6b28a3f` | verified | verified | Steven Zhao | round 16 chain re-run, station 65 passing |
 | 2026-12-08T22:51:26+0800 | `b724f9a48ac6` | verified | verified | Steven Zhao | round 16 chain re-run, station 65 passing |
 | 2026-12-08T23:12:43+0800 | `b724f9a48ac6` | verified | verified | Steven Zhao | round 17 chain re-run, station 66 passing |
-| 2026-12-08T23:29:42+0800 | `b724f9a48ac6` | verified | verified | Steven Zhao | round 17 chain re-run, station 66 passing |
-| 2026-12-08T23:30:49+0800 | `80aeb075d91e` | verified | verified | Steven Zhao | round 17 chain re-run, station 66 passing |
-| 2026-12-08T23:30:56+0800 | `80aeb075d91e` | verified | verified | Steven Zhao | round 17 chain re-run, station 66 passing |
+| 2026-12-08T23:34:21+0800 | `b724f9a48ac6` | verified | verified | Steven Zhao | round 17 chain re-run, station 66 passing |
 
-Now: **verified** on `80aeb075d91e`.
+Now: **verified** on `b724f9a48ac6`.
 
 ## What the next mark would cost
 
