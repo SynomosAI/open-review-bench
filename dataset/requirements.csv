@@ -19,7 +19,7 @@ R17,interop/wimse_vectors.py,0281d2cee4aa1833f55c62a75252ef48701bed9ccb5d25cb1c8
 R18,interop/proof_gap.py,ef341f27d8df68f2f50d263728d5130baebedad2302c4ed7103549d35bf2e035,UNVERIFIED,python interop/proof_gap.py --check
 R19,uc30/lifecycle/scope_check.py,e12d0c3e43974b5eca2f653ccedbaddea1c29fd7819fe30677730ab7519e86c7,UNVERIFIED,python uc30/lifecycle/scope_check.py --check
 R20,records/checkpoints.py,ed9547d88d00f0c69f58cb63f63c81dfa81d74871b90a87bbcf1c50e4f7b1d32,UNVERIFIED,python records/checkpoints.py --verify
-R21,acceptance.py,aa8fdc0238d4323b8f51b9d631a9595a6b566e79e028901284b35e010fc4c8a0,UNVERIFIED,"python acceptance.py --ci --out-dir ""$TMPDIR/acc"""
+R21,acceptance.py,5d684b67c551217c342e999e9874ac38db8918556c5e6c7143e4964a425ee59b,UNVERIFIED,"python acceptance.py --ci --out-dir ""$TMPDIR/acc"""
 R22,uc30/tools/inputs_root.py,adf60c4ee901ddd14a3e0118026b49697db91bff8e8b15992200b80d199eff98,UNVERIFIED,python uc30/tools/inputs_root.py --check
 R23,uc30/tools/expect_basis.py,ff6a8ed8b71182342ab1224bb65bca48c7fa17d8f311d1db61cad9b630aa54f1,UNVERIFIED,python uc30/tools/expect_basis.py --check
 R24,uc30/tools/code_reach.py,568a129f45f77b6b1fb431d242aa206d266210c533660e2d087cd773045738f5,UNVERIFIED,python uc30/tools/code_reach.py --check
@@ -68,4 +68,4 @@ R66,issuer/issuer.py,c00d8ef7defda52b320e2300bd6a1153ca51b3739e7c40230b01164798a
 R67,dataset/build.py,a3eb0584f78200b97d6a9b57e5d028d6ca8dcf09f23b4d5475e122d206787eef,UNVERIFIED,python dataset/build.py --check
 R68,institutions/institutions.py,b802843354d27d29b459272aefdef287d79d80a6ebd1855cb4587f4deaf6dde8,UNVERIFIED,python institutions/institutions.py --check
 R69,crossborder/crossborder.py,20345b3d17417b3e805fd291afe5663b0194d49b98371886c7ed5bd669b7a4b8,UNVERIFIED,python crossborder/crossborder.py --check
-R70,cite/cite.py,09ac69092d41975cb4095d27a48d302890ec6ccccbd2c6646be3ea0ea2f9d0f1,UNVERIFIED,python cite/cite.py --check
+R70,cite/cite.py,f5b2d40cb6a1650e6d5111aa7b4c5ac237a6ee9b0b9ba883455af033e0667386,UNVERIFIED,python cite/cite.py --check

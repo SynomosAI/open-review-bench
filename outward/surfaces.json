@@ -623,8 +623,12 @@
   }
  },
  "commands": {
-  "count": 101,
+  "count": 102,
   "items": {
+   "cite/cite.py --anchor": [
+    "docs/cite.md",
+    "docs/cite.zh-CN.md"
+   ],
    "cite/cite.py --check": [
     "docs/cite.md",
     "docs/cite.zh-CN.md"
