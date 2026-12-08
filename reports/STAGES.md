@@ -19,8 +19,10 @@ Three marks, in order: `draft`, `verified`, `reviewed`. Each names different wor
 | 2026-12-08T12:08:12+0800 | `f13d286f1e64` | verified | verified | the maintainer | the manifest was re-rendered after the ip freeze, so the verified step names the bytes it now stands on |
 | 2026-12-08T12:28:01+0800 | `0f5e951e6f9a` | verified | verified | the maintainer | the retention station joined the battery and the report was rebuilt, republished and re-bound in the tree this round reb |
 | 2026-12-08T15:53:32+0800 | `08191ef92d72` | verified | verified | seat:maintainer-0900 | the local layer landed and the battery is green at 57 stations |
+| 2026-12-08T16:24:49+0800 | `feb31983b4dc` | verified | verified | seat:maintainer-0900 | CI run 48018927857 on feb3198 is green at 57 stations |
+| 2026-12-08T16:25:34+0800 | `feb31983b4dc` | verified | verified | seat:maintainer-0900 | the manifest now names the run this report quotes |
 
-Now: **verified** on `08191ef92d72`.
+Now: **verified** on `feb31983b4dc`.
 
 ## What the next mark would cost
 

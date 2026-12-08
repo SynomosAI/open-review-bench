@@ -1,8 +1,8 @@
 {
- "commit": "7e5a42e2c574b5f9c8a07a36ff7315d5c5900e06",
+ "commit": "846f85befe2306e8670110fb66872f92b6c0b157",
  "commit_source": "publish/inventory.json",
- "total": 56,
- "passed": 56,
+ "total": 57,
+ "passed": 57,
  "failed": 0,
  "skipped": 0,
  "generated_by": "audit.py --write",
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "283 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "278 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -204,13 +204,13 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "283 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "278 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit c7a02f7, 56 stations; 0 problems, 32/55 stations agree"
+   "detail": "6 audit files, commit 7e5a42e, 56 stations; 0 problems, 32/55 stations agree"
   },
   {
    "n": 35,
@@ -234,13 +234,13 @@
    "n": 38,
    "station": "a part may not grow without saying what it costs",
    "ok": true,
-   "detail": "75 modules, 3 core, 36 uncovered, 43 debt; 0 problem; self-test 9/9"
+   "detail": "77 modules, 3 core, 37 uncovered, 44 debt; 0 problem; self-test 9/9"
   },
   {
    "n": 39,
    "station": "an asset may not move without a signature",
    "ok": true,
-   "detail": "586 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11"
+   "detail": "597 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11"
   },
   {
    "n": 40,
@@ -306,25 +306,25 @@
    "n": 50,
    "station": "a module is where its record says",
    "ok": true,
-   "detail": "75 entries, 35 STABLE and 40 EXPERIMENTAL, and three broken records were refused on disk; 6 of 6 fixtures refused"
+   "detail": "77 entries, 35 STABLE and 42 EXPERIMENTAL, and three broken records were refused on disk; 6 of 6 fixtures refused"
   },
   {
    "n": 51,
    "station": "a report must name the commit it ran on",
    "ok": true,
-   "detail": "the report names 6baa564c6abc, tree dirty, run local-2026-12-08T13:23:17+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
+   "detail": "the report names 08191ef92d72, tree clean, run 47994121241, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
   },
   {
    "n": 52,
    "station": "the evidence a run stands on is one hashable list",
    "ok": true,
-   "detail": "29 files (8 input, 19 output, 2 log) hashed as one list, the list hashed in turn; a dropped row and a manifest about another plan refused on disk; 7 cases in the selftest; the tree's own manifest is compared to the tree before the battery, not after it, because the battery rewrites what it lists"
+   "detail": "30 files (9 input, 19 output, 2 log) hashed as one list, the list hashed in turn; a dropped row and a manifest about another plan refused on disk; 7 cases in the selftest; the tree's own manifest is compared to the tree before the battery, not after it, because the battery rewrites what it lists"
   },
   {
    "n": 53,
    "station": "a report does not become reviewed by being written",
    "ok": true,
-   "detail": "19 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 11 cases in the selftest"
+   "detail": "15 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 11 cases in the selftest"
   },
   {
    "n": 54,
@@ -343,6 +343,12 @@
    "station": "a period nobody checks is a sentence",
    "ok": true,
    "detail": "16 class(es), 0 renewal(s); every file in the tree is covered; 0 problem(s); the floor on a clock, a class with no basis, a policy that leaves files undecided and a class that came due all refused on disk; 18 cases in the selftest"
+  },
+  {
+   "n": 57,
+   "station": "a local rule may tighten the core, never loosen it",
+   "ok": true,
+   "detail": "7 core rule(s), 6 of them floors; 2 jurisdiction(s), 3 local rule(s); 0 problem(s); a rule that says loosen, a floor shortened, a rule with no citation and a scope that covers nothing all refused on disk, and the control accepted; 14 cases in the selftest"
   }
  ]
 }
