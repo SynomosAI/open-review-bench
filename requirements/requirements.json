@@ -1409,7 +1409,7 @@
       "sha256": "6859e42cfa7d822ccd1923a46546b82a321e8d1bdb6cd33a56dd004ff27c78ae",
       "command": "python reports/report.py --check",
       "verdict": "UNVERIFIED",
-      "reviewed_on": "2026-12-08",
+      "reviewed_on": "2026-12-09",
       "review_scope": "reports/ORB-REPORT-0001.json is generated from acceptance_report.json (one case per station); --check recomputes the summary and refuses five drift shapes in the shipped report plus four more in the self-test — including a report that names the census commit as the measured one, one with no census_commit, and one naming a run the acceptance report on disk did not produce. The generator writes E2 only and has no flag for E3 or E4, because this bench's outside record count is 0",
       "verification_method": "own run, single operator",
       "history": [
@@ -1428,6 +1428,10 @@
         {
           "on": "2026-12-09",
           "why": "round 26 split one field into two: commit_sha was being filled from the census and read as the commit the cases ran on. It now comes from the run, census_commit comes from the inventory, run_id goes in beside them, and --make refuses to write a report at all when the acceptance report names no measured commit"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "report.py now takes the measured commit from the run and writes the census commit beside it; four refusals on the same surface are new"
         }
       ]
     },
@@ -2650,6 +2654,10 @@
         {
           "on": "2026-12-09",
           "why": "written in round 26, the round that found the report naming its census as the commit it ran on: the fields that carry that distinction were outside the signature, so a report could be re-pointed at another commit without the signature noticing"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "first binding, on the commit that puts census_commit and run_id inside the signed field list"
         }
       ]
     }

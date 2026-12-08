@@ -27,7 +27,7 @@ R25,uc30/tools/sth_cases.py,912c24da2519c97972a9fcba7b9046e037934aa10774f9639359
 R26,uc30/tools/remedies.py,936a59dc28766a311068bd03adade5a08ed93e32408cebbdcebbcac27330f760,UNVERIFIED,python uc30/tools/remedies.py
 R27,uc30/tools/robust.py,0e61f1e7c0b0f22061224c1a41e1e0527c14848d18211e537e67bf3b348f31dc,UNVERIFIED,python uc30/tools/robust.py
 R28,audit.py,f7eb30599791294a572a39284f0dffd3402e12e49ae150750b4a25c0a69fbc0f,UNVERIFIED,python audit.py --check
-R29,reports/report.py,6a00230c3cced26bb71b0373bb82368e2a7c637f5780d77b3e5c96d11a9f7a2d,UNVERIFIED,python reports/report.py --check
+R29,reports/report.py,6859e42cfa7d822ccd1923a46546b82a321e8d1bdb6cd33a56dd004ff27c78ae,UNVERIFIED,python reports/report.py --check
 R30,ledger/ledger.py,1a6b087bb4614a581b549ac32c361b7014074700f0f3d3bd31224e7364b89462,UNVERIFIED,python ledger/ledger.py --verify
 R31,diagnose/diagnose.py,60db4a737881362230421aaedd2d30e439af183a02a92c2e52dc66e65b9d638c,UNVERIFIED,python diagnose/diagnose.py --check
 R32,reports/lifecycle.py,a712556f442c2e5c5eee75ee50664e05bc152f7aeb5f15fdc986a74e26a8b07f,UNVERIFIED,python reports/lifecycle.py --check
@@ -75,3 +75,4 @@ R73,preflight.py,f763bb9a8539bc1a9839db26916ca690a61e915b47399ad5720eaea63dfb177
 R74,converge.py,4ecdc0d02b0c51f2804f5804635c336b67721ec602d3f95a8c76a745371bb5d1,UNVERIFIED,python converge.py --selftest
 R75,cite/cite.py,6f251b29cb1de5033abb618540a584bbb1a5376c79128075bab5fcbd196c3726,UNVERIFIED,python cite/cite.py --selftest
 R76,converge.py,4ecdc0d02b0c51f2804f5804635c336b67721ec602d3f95a8c76a745371bb5d1,UNVERIFIED,python converge.py --selftest
+R77,reports/sign.py,0e46ef736fd343ce1fc5c60d399bd830abfa05ba053c7835ee574f8597879078,UNVERIFIED,python reports/sign.py --verify reports/ORB-REPORT-0001.json
