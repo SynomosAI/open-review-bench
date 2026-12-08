@@ -17,12 +17,12 @@ Every module this repository registers is in one of five stages, and each stage 
 | stage | modules |
 | --- | --- |
 | PROPOSED | 0 |
-| EXPERIMENTAL | 41 |
+| EXPERIMENTAL | 46 |
 | STABLE | 35 |
 | DEPRECATED | 0 |
 | RETIRED | 0 |
 
-76 modules registered, 76 entries, 35 at STABLE and covered by a requirement. The rest are EXPERIMENTAL, and the exit condition on each one is the same sentence, which is honest: nothing needs them yet.
+81 modules registered, 81 entries, 35 at STABLE and covered by a requirement. The rest are EXPERIMENTAL, and the exit condition on each one is the same sentence, which is honest: nothing needs them yet.
 
 ## The record, module by module
 
@@ -31,8 +31,10 @@ Every module this repository registers is in one of five stages, and each stage 
 | `ambassador_review.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `ats` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `audit` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `compliance` | EXPERIMENTAL | 2026-12-08 | the maintainer | somebody who reads the instrument for a living checks one row's quote against the consolidated text and says whether the clause means what the basis line says it means, and the table covers at least one instrument this repository is not the author of |
 | `core_voice.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `deletion` | EXPERIMENTAL | 2026-12-08 | the maintainer | one published file is actually removed under a tombstone, and a second reader confirms that comparing the tombstone against the inventory catches a false row |
+| `dispute` | EXPERIMENTAL | 2026-12-08 | the maintainer | a disagreement raised by somebody who is not the author is filed here, answered or left open in writing, and the row it is about can still be re-checked from the kept bytes and the rule digest the record names |
 | `docs` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `dossier` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `drift` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
@@ -45,6 +47,7 @@ Every module this repository registers is in one of five stages, and each stage 
 | `import_plan.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `kit` | EXPERIMENTAL | 2026-12-08 | the maintainer | one outside receipt filed from a stranger's run of kit/stranger_check.py, or a decision that the kit is not the way |
 | `lessons` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `local` | EXPERIMENTAL | 2026-12-08 | the maintainer | a jurisdiction file written by somebody outside this repository is read by the checker and either refused for a stated reason or carried in force, and the citation in it is checked by a reader who can read the law it names |
 | `locks.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `merge_records.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `outreach` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
@@ -56,6 +59,7 @@ Every module this repository registers is in one of five stages, and each stage 
 | `pins_fetch.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `probe.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `publish_parity.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `redaction` | EXPERIMENTAL | 2026-12-08 | the maintainer | somebody outside this repository hands the checker a redaction record produced against a file they actually redacted, and the record either carries in force or is refused for a reason they agree is the right one |
 | `requirements` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `retention` | EXPERIMENTAL | 2026-12-08 | the maintainer | one class actually comes due in a live year, and the renewal or the tombstone written for it is read by somebody who did not write the policy |
 | `roles` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
@@ -67,6 +71,7 @@ Every module this repository registers is in one of five stages, and each stage 
 | `stations` | EXPERIMENTAL | 2026-12-08 | the seat that wrote it | a station is actually retired under stations/retired.json, and a second reader confirms that the ledger refuses the same removal without it |
 | `tools` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `twin_check.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `verify` | EXPERIMENTAL | 2026-12-08 | the maintainer | a verification signed by a key this repository does not hold is filed on record with a scope that says what was checked, and that person's key appears in verify/keys.json with a name and an affiliation |
 | `voice.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `zh_cover.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `acceptance.py` | STABLE | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |

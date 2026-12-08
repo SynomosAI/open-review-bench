@@ -1,0 +1,24 @@
+# Copy this file, fill in the lines, do not delete the labels.
+# Lines starting with # are ignored. A line that starts with a label starts a field;
+# an indented line continues the field above it.
+#
+# row:       the station id from acceptance_report.md, e.g. st-c6e454
+# raised by: your name -- a person, not a project
+# on:        the day, YYYY-MM-DD
+# rules:     one or more requirement ids, comma separated, e.g. R21, R44
+# claim:     what you think is wrong, in your own words. Forty characters minimum.
+# evidence:  a file in this tree, one per line. Point at the report first, if you can --
+#            it must have a .sig beside it, because a dispute keeps the kept copy.
+# answer:    open | answered | cannot be answered
+# why:       one sentence. If open, what has not been done yet.
+
+row: st-c6e454
+raised by: your name here
+on: 2026-12-08
+rules: R21
+claim: here is what I think is wrong with this row, in my own words, at enough length that
+  somebody could actually answer it rather than agree with it
+evidence: acceptance_report.json
+evidence: reports/ORB-REPORT-0001.json
+answer: open
+why: nobody has looked at it yet

@@ -105,6 +105,8 @@ A citation there is a reference, not an endorsement — none of those bodies has
 
 `docs/verify.md` is the register row 2.5 needed: a verification is a named person's own Ed25519 signature over the report's digest, their verdict out of three, and a scope of at least thirty characters saying what they checked. The key that signs reports is refused by fingerprint — a verifier who is the author is a row pretending to be a person. Both `verify/verifications.jsonl` and `verify/keys.json` are empty, because nobody outside holds a key here. Chinese page: [docs/verify.zh-CN.md](docs/verify.zh-CN.md).
 
+`docs/first-turn.md` is the page for the one person this repository has never had: somebody outside it. Three doors, five minutes each — file a dispute from a plain-text note that `dispute/from_note.py` hashes and converts for you, sign your own verification with `verify/verify.py --sign`, or re-check a report offline with no trust at all. The page also says what the bench will not do to make it easier: it will not sign for you, will not pre-fill a dispute, and will not call a dry run a verification. Chinese page: [docs/first-turn.zh-CN.md](docs/first-turn.zh-CN.md).
+
 If you disagree with a row, interop/worksheet.json has a box for your verdict: fill it and file it with python interop/file_worksheet.py. See [docs/filing-a-worksheet.md](docs/filing-a-worksheet.md). Filing records that you said it; it does not record that we checked it. interop/filed.jsonl is currently empty.
 
 ### Prerequisites

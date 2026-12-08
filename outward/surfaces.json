@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 219,
+  "count": 221,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -95,6 +95,8 @@
    "docs/finance-trial.md",
    "docs/first-neighbour-run.md",
    "docs/first-neighbour-run.zh-CN.md",
+   "docs/first-turn.md",
+   "docs/first-turn.zh-CN.md",
    "docs/formats-standard.md",
    "docs/importing.md",
    "docs/independence-policy.md",
@@ -600,7 +602,7 @@
   }
  },
  "commands": {
-  "count": 82,
+  "count": 85,
   "items": {
    "compliance/compliance.py --check": [
     "docs/compliance.md",
@@ -661,6 +663,14 @@
    "dispute/dispute.py --selftest": [
     "docs/dispute.md",
     "docs/dispute.zh-CN.md"
+   ],
+   "dispute/from_note.py": [
+    "docs/first-turn.md",
+    "docs/first-turn.zh-CN.md"
+   ],
+   "dispute/from_note.py --append": [
+    "docs/first-turn.md",
+    "docs/first-turn.zh-CN.md"
    ],
    "docs/number_check.py --check": [
     "docs/outsider-run.md",
@@ -753,6 +763,8 @@
     "trust_root_spec.md"
    ],
    "offline_verifier/verify.py --report": [
+    "docs/first-turn.md",
+    "docs/first-turn.zh-CN.md",
     "docs/key-revocation.md",
     "docs/key-revocation.zh-CN.md"
    ],
@@ -927,6 +939,10 @@
    "verify/verify.py --report --sign": [
     "docs/verify.md",
     "docs/verify.zh-CN.md"
+   ],
+   "verify/verify.py --sign": [
+    "docs/first-turn.md",
+    "docs/first-turn.zh-CN.md"
    ]
   }
  }

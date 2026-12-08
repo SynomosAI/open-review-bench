@@ -3178,6 +3178,81 @@ def s_verify():
     return ok, note, dict(got, selftest=a["rc"], check=b["rc"], cases=cases)
 
 
+def s_note():
+    """A plain note becomes a dispute line, and the strictness does not move.
+
+    The register from round 11 was correct and almost unusable: filing one meant producing JSON, a
+    digest of your own bytes and a rule digest looked up in another file. That is the cost of somebody
+    who already agrees. This station holds the converter that removes the cost and keeps the rules: a
+    five-line note is hashed, looked up and paired automatically, then handed to the same checker --
+    and a note that the register would refuse is refused before anything is written.
+    """
+    a = run([PY, os.path.join("dispute", "from_note.py"), "--selftest"])
+    b = run([PY, os.path.join("dispute", "from_note.py"), os.path.join("dispute", "TEMPLATE.txt")])
+    tmp = os.path.join(HERE, "_acc", "note")
+    if os.path.isdir(tmp):
+        shutil.rmtree(tmp)
+    os.makedirs(tmp)
+
+    def note(**over):
+        base = {"row": "st-c6e454", "raised by": "a reviewer", "on": "2026-12-08", "rules": "R21",
+                "claim": ["this row passes on a machine whose zone is not the zone the report names, "
+                          "and the report says nothing about it"],
+                "evidence": ["reports/ORB-REPORT-0001.json", "acceptance_report.json"],
+                "answer": "open", "why": "nobody has looked at it yet"}
+        base.update(over)
+        lines = []
+        for k, v in base.items():
+            if isinstance(v, list):
+                for i, item in enumerate(v):
+                    lines.append("%s: %s" % (k, item) if i == 0 else "  " + item)
+            else:
+                lines.append("%s: %s" % (k, v))
+        p = os.path.join(tmp, "note_%d.txt" % (len(os.listdir(tmp))))
+        with open(p, "w", encoding="utf-8", newline="\n") as f:
+            f.write("\n".join(lines) + "\n")
+        return run([PY, os.path.join("dispute", "from_note.py"), p])
+
+    r_ok = note()
+    r_row = note(row="")
+    r_rule = note(rules="R99")
+    r_ev = note(evidence=["dispute/nowhere.json"])
+    r_sig = note(evidence=["dispute/from_note.py"])
+    r_claim = note(claim=["wrong"])
+    r_answer = note(answer="answered", why="the evidence was deleted after the call")
+    r_dup = note(row="st-c6e454")
+
+    def refused(r, word):
+        return r["rc"] != 0 and word in (r["out"] + r["err"])
+
+    got = {"no_row": refused(r_row, "names no row"),
+           "unknown_rule": refused(r_rule, "not in the requirement register"),
+           "not_in_tree": refused(r_ev, "not in the tree"),
+           "no_kept_copy": refused(r_sig, "kept copy"),
+           "short_claim": refused(r_claim, "too short"),
+           "deleted": refused(r_answer, "deleted"),
+           "converted": r_ok["rc"] == 0,
+           "template_holds_place": "your name here" in b["out"] + b["err"],
+           "template_not_written": "not written" in b["out"]}
+    cases = 0
+    try:
+        m = re.search(r"(\d+)/(\d+) checks", a["out"])
+        cases = int(m.group(2)) if m else 0
+    except Exception:
+        cases = 0
+    ok = a["rc"] == 0 and all(got.values()) and "appended" not in b["out"]
+    note_text = ("%s; a note with no row, an unknown rule, a file that is not in the tree, no report "
+                 "beside a signature and a claim too short all refused before anything is written; "
+                 "an answer saying 'deleted' refused; one note converted with its digests filled in; "
+                 "the shipped template still holds its placeholders and writes nothing; %d cases"
+                 % ((a["out"] + a["err"]).strip().splitlines()[-1] if (a["out"] + a["err"]).strip()
+                    else "no output", cases)
+                 if ok else "; ".join(x for x in [(a["out"] + a["err"]).strip()[-100:],
+                                                  (b["out"] + b["err"]).strip()[-160:]]
+                                      + ["%s=%s" % (k, v) for k, v in got.items()] if x))
+    return ok, note_text, dict(got, selftest=a["rc"], cases=cases)
+
+
 def summary_of(out):
     s = "%d of %d stations passed" % (out["passed"], len(out["stations"]))
     if out.get("skipped"):
@@ -3311,6 +3386,7 @@ def main(argv=None):
     station("a mapping says which clause, never that we comply", s_compliance)
     station("a dispute keeps the bytes and the rule that judged them", s_dispute)
     station("a verifier is a person, and not the author", s_verify)
+    station("a plain note becomes a dispute, and the rules do not move", s_note)
     if not a.ci:
         station("pinned theory texts", s_pins)
 
