@@ -1,8 +1,8 @@
 {
- "commit": "54075b6f1dbf3fa38b3885913e0cd2e0e3f76c6d",
+ "commit": "31a7465e34f2f6bff27b1bd745bdaf3387113c8c",
  "commit_source": "publish/inventory.json",
- "total": 59,
- "passed": 59,
+ "total": 60,
+ "passed": 60,
  "failed": 0,
  "skipped": 0,
  "generated_by": "audit.py --write",
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "281 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "282 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -204,13 +204,13 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "281 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "282 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit 6d347ff, 58 stations; 0 problems, 32/57 stations agree"
+   "detail": "6 audit files, commit 54075b6, 59 stations; 0 problems, 32/58 stations agree"
   },
   {
    "n": 35,
@@ -234,13 +234,13 @@
    "n": 38,
    "station": "a part may not grow without saying what it costs",
    "ok": true,
-   "detail": "79 modules, 3 core, 37 uncovered, 44 debt; 0 problem; self-test 9/9"
+   "detail": "80 modules, 3 core, 37 uncovered, 44 debt; 0 problem; self-test 9/9"
   },
   {
    "n": 39,
    "station": "an asset may not move without a signature",
    "ok": true,
-   "detail": "608 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11"
+   "detail": "613 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11"
   },
   {
    "n": 40,
@@ -306,13 +306,13 @@
    "n": 50,
    "station": "a module is where its record says",
    "ok": true,
-   "detail": "79 entries, 35 STABLE and 44 EXPERIMENTAL, and three broken records were refused on disk; 6 of 6 fixtures refused"
+   "detail": "80 entries, 35 STABLE and 45 EXPERIMENTAL, and three broken records were refused on disk; 6 of 6 fixtures refused"
   },
   {
    "n": 51,
    "station": "a report must name the commit it ran on",
    "ok": true,
-   "detail": "the report names e46d2d11094e, tree clean, run 48023346288, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
+   "detail": "the report names f1ccbaf9a02c, tree clean, run 48028722844, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
   },
   {
    "n": 52,
@@ -324,7 +324,7 @@
    "n": 53,
    "station": "a report does not become reviewed by being written",
    "ok": true,
-   "detail": "21 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 11 cases in the selftest"
+   "detail": "22 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 11 cases in the selftest"
   },
   {
    "n": 54,
@@ -361,6 +361,12 @@
    "station": "a mapping says which clause, never that we comply",
    "ok": true,
    "detail": "1 mapping(s), 0 problem(s); no version, a pin that is not the quote's digest, a rule we do not have, 'complies', 'satisfies', no basis, no clause, no day and the same clause twice all refused on disk, and both controls accepted; 13 cases in the selftest"
+  },
+  {
+   "n": 60,
+   "station": "a dispute keeps the bytes and the rule that judged them",
+   "ok": true,
+   "detail": "0 dispute(s), 0 problem(s); no evidence, evidence that moved, evidence not in the tree, a rule the register does not have, a stale digest with no day and with the wrong day, a claim too short, no day, an answer that says 'deleted', a report digest that is not the report, a missing signature and the same claim twice all refused on disk, and both controls accepted; 14 cases in the selftest"
   }
  ]
 }
