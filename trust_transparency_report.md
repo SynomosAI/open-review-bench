@@ -322,8 +322,9 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 260 | 2026-12-08T09:30:06+0800 | republished | `sha256:669cc8d227c7` | the sixth round adds the deletion boundary: a station |
 | 261 | 2026-12-08T09:35:10+0800 | republished | `sha256:70e733d7d4cb` | the sixth round adds the deletion boundary and every page is derived from the run that car |
 | 262 | 2026-12-08T09:37:03+0800 | republished | `sha256:28f0fd187435` | 55 of 55 stations |
+| 263 | 2026-12-08T09:43:14+0800 | republished | `sha256:e95ec5186fa8` | 55 of 55 after the merge |
 
-262 events, 262 of them publications. A publication without a reason is refused by
+263 events, 263 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections

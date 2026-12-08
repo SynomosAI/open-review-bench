@@ -834,7 +834,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "ea8417874c3786218d0157cde066d1e698694f81774e17df45ba42f372fe1eb9",
+      "sha256": "169111089bbe8bc2c070d1eca3fa06189a05b89deb14bc5b5aa66945a5cf5bb5",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-08",
@@ -1088,6 +1088,10 @@
         {
           "on": "2026-12-08",
           "why": "the file did not parse: one line of the claim-ledger station was left behind in 90fb6e212, so the half that decides was not there. The paragraph reviewed is unchanged; the line that made it readable again is a restoration, and a checker outside the battery now asks whether every file parses."
+        },
+        {
+          "on": "2026-12-08",
+          "why": "acceptance.py gained the deletion station; the bytes are taken after the battery passes with it"
         }
       ]
     },
