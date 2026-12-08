@@ -882,7 +882,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "3df894aa1bb9e0896a4b44d69f512dc07eb61cc15cd36648a17ac0548a1ea6b1",
+      "sha256": "6d6b92b17627ce67dbd5472523d9494aaea8af8d8ae432bf8f1d972682ac733f",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-09",
@@ -1248,6 +1248,10 @@
         {
           "on": "2026-12-09",
           "why": "the parenthesis the previous binding shipped is closed; the file now compiles and the station runs"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "the supply chain station now also runs the workflow audit on the shipped tree, so the file it binds is larger"
         }
       ]
     },
