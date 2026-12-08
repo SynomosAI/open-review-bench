@@ -44,8 +44,11 @@ def render_doc(d):
         "# The outward surface, as a list\n\n"
         "`outward/surfaces.json` is the declared set of everything this repository shows a stranger:\n"
         "the pages they read, the URLs those pages point at, and the commands the front page tells them\n"
-        "to type. Neither the file nor this page is maintained by hand - `python outward_check.py`\n"
-        "derives both from the repository, and `--check` fails when they differ.\n\n"
+        "to type. A command counts only inside a code block, where a reader can copy it; a command\n"
+        "quoted inside a sentence is prose about a command, and counting it moved this surface once\n"
+        "without anything a stranger could type changing. Neither the file nor this page is\n"
+        "maintained by hand - `python outward_check.py` derives both from the repository, and `--check`\n"
+        "fails when they differ.\n\n"
         "Today the declaration is **%d pages, %d URLs, %d commands**. Counts by domain:\n\n"
         "| domain | URLs |\n|---|---|\n%s\n\n"
         "The `translate.goog` entries are the machine-translation entry points listed on each\n"
@@ -68,6 +71,40 @@ def render_doc(d):
     )
 
 
+FENCE_RE = re.compile(r"^\s*```", re.M)
+
+
+def fenced(text):
+    """The spans of a page that sit inside a code block, where a reader can copy a command."""
+    spans, inside, start = [], False, 0
+    for m in FENCE_RE.finditer(text):
+        if not inside:
+            inside, start = True, m.end()
+        else:
+            inside = False
+            spans.append((start, m.start()))
+    return spans
+
+
+def commands_in(text):
+    """The commands a page gives a reader, counted only inside a code block.
+
+    A command quoted inside a sentence is prose about a command, not a command anyone can run. The
+    difference is not academic: on 2026-12-08 a closed backlog item removed one such sentence and
+    the surface count fell by one while nothing a stranger could type had changed."""
+    spans = fenced(text)
+    out = []
+    for m in CMD_RE.finditer(text):
+        if not any(s <= m.start() < e for s, e in spans):
+            continue
+        script = m.group(1)
+        if not os.path.exists(os.path.join(HERE, script)):
+            continue  # a command a stranger cannot run is not a surface we have
+        flags = " ".join(sorted(set(re.findall(r"--[a-z-]+", m.group(2) or ""))))
+        out.append(script + (" " + flags if flags else ""))
+    return out
+
+
 def derive():
     urls, cmds, pages = {}, {}, []
     for p in docs():
@@ -77,12 +114,7 @@ def derive():
         for u in URL_RE.findall(text):
             u = u.rstrip(".,;:)")
             urls.setdefault(u, []).append(rel)
-        for m in CMD_RE.finditer(text):
-            script = m.group(1)
-            if not os.path.exists(os.path.join(HERE, script)):
-                continue  # a command a stranger cannot run is not a surface we have
-            flags = " ".join(sorted(set(re.findall(r"--[a-z-]+", m.group(2) or ""))))
-            key = script + (" " + flags if flags else "")
+        for key in commands_in(text):
             cmds.setdefault(key, []).append(rel)
     return {
         "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
@@ -135,6 +167,11 @@ def selftest():
     d = json.loads(json.dumps(a))
     d["pages"]["count"] = a["pages"]["count"] + 1
     checks.append(("a changed page count is refused", any(m.startswith("pages:") for m in compare(a, d))))
+    prose = "changing it failed `python acceptance.py --check` immediately, quoting the hash"
+    checks.append(("a command quoted in a sentence is not a surface", commands_in(prose) == []))
+    block = "Run this:\n\n```\npython acceptance.py --check\n```\n\nand nothing else."
+    checks.append(("a command in a code block is a surface",
+                   commands_in(block) == ["acceptance.py --check"]))
     ok = all(v for _, v in checks)
     for name, v in checks:
         print("%s %s" % ("ok  " if v else "FAIL", name))

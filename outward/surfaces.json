@@ -578,122 +578,33 @@
   }
  },
  "commands": {
-  "count": 140,
+  "count": 67,
   "items": {
-   "acceptance.py": [
-    "PANORAMA.md",
-    "PANORAMA.zh-CN.md",
-    "TRIAL.md",
-    "outreach/FG-TIDA-input-draft.md",
-    "outreach/FG-TIDA-input-draft.zh-CN.md",
-    "spec/sources/v1.0.md",
-    "trust_transparency_report.md"
-   ],
-   "acceptance.py --ci": [
-    "COMPETITORS.md",
-    "docs/test-validity.md",
-    "docs/test-validity.zh-CN.md",
-    "validity/test-quality-report.md"
-   ],
-   "acceptance.py --ci --out-dir": [
-    "audit/reproducibility-report.md",
-    "docs/clean-run.md",
-    "docs/clean-run.zh-CN.md",
-    "docs/stranger-end-to-end.md",
-    "docs/stranger-end-to-end.zh-CN.md",
-    "outreach/review-request.md",
-    "outreach/review-request.zh-CN.md"
-   ],
-   "adoption/adoption.py --check": [
-    "trust_transparency_report.md"
-   ],
-   "adoption/adoption.py --render": [
-    "adoption_ledger.md"
-   ],
-   "adoption/survival.py --render": [
-    "survival_report.md"
-   ],
-   "ats/build_pdf.py": [
-    "outreach/ats-cover-letter.md"
-   ],
-   "ats/build_pdf.py --check": [
-    "claims/CLAIMS.md",
-    "outreach/ats-cover-letter.md"
-   ],
-   "audit.py --check": [
-    "audit/reproducibility-report.md"
-   ],
-   "autonomy/scenarios.py --check": [
-    "COMPETITORS.md",
-    "trust_transparency_report.md"
-   ],
-   "autonomy/scenarios.py --run": [
-    "docs/autonomy-boundary.md",
-    "docs/autonomy-boundary.zh-CN.md"
-   ],
-   "binding/binding.py --check": [
-    "trust_transparency_report.md"
-   ],
-   "claims/claims.py --render": [
-    "claims/CLAIMS.md"
-   ],
-   "competitors/check.py --check": [
-    "docs/what-an-action-is.md",
-    "docs/what-an-action-is.zh-CN.md",
-    "trust_transparency_report.md"
-   ],
-   "competitors/check.py --probe": [
-    "docs/what-an-action-is.md",
-    "docs/what-an-action-is.zh-CN.md"
-   ],
-   "competitors/check.py --render": [
-    "docs/what-an-action-is.md",
-    "docs/what-an-action-is.zh-CN.md"
-   ],
-   "complexity/complexity.py --check": [
-    "COMPETITORS.md",
-    "STATUS.md",
-    "complexity_review.md",
-    "docs/complexity.md",
-    "docs/complexity.zh-CN.md",
-    "technical_debt_registry.md"
-   ],
    "delegation/chain_check.py --aip": [
     "docs/delegation.md",
     "docs/delegation.zh-CN.md"
    ],
    "delegation/chain_check.py --aip --check": [
-    "claims/CLAIMS.md",
     "docs/delegation.md",
-    "docs/delegation.zh-CN.md",
-    "trust_transparency_report.md"
+    "docs/delegation.zh-CN.md"
    ],
    "delegation/chain_check.py --check": [
-    "COMPETITORS.md",
-    "claims/CLAIMS.md",
     "docs/delegation.md",
-    "docs/delegation.zh-CN.md",
-    "trust_transparency_report.md"
+    "docs/delegation.zh-CN.md"
    ],
    "delegation/chain_check.py --file": [
     "docs/delegation.md",
-    "docs/delegation.zh-CN.md",
-    "outreach/ats-cover-letter.md"
+    "docs/delegation.zh-CN.md"
    ],
    "delegation/chain_check.py --file --json": [
     "docs/delegation.md",
     "docs/delegation.zh-CN.md"
    ],
    "delegation/chain_check.py --selftest": [
-    "claims/CLAIMS.md",
     "docs/delegation.md",
     "docs/delegation.zh-CN.md"
    ],
-   "deletion/deletion.py --render": [
-    "deletion/DELETION.md"
-   ],
    "diagnose/diagnose.py --check": [
-    "STATUS.md",
     "docs/self-diagnosis.md",
     "docs/self-diagnosis.zh-CN.md"
    ],
@@ -702,86 +613,28 @@
     "docs/self-diagnosis.zh-CN.md"
    ],
    "diagnose/diagnose.py --write": [
-    "diagnose/self_diagnosis_report.md",
     "docs/self-diagnosis.md",
     "docs/self-diagnosis.zh-CN.md"
    ],
    "docs/number_check.py --check": [
     "docs/outsider-run.md",
-    "docs/outsider-run.zh-CN.md",
-    "docs/test-validity.md",
-    "docs/test-validity.zh-CN.md",
-    "validity/test-quality-report.md"
+    "docs/outsider-run.zh-CN.md"
    ],
    "docs/number_check.py --sweep": [
     "docs/outsider-run.md",
     "docs/outsider-run.zh-CN.md"
    ],
-   "dossier/approval_dossier.py --out --records --subject": [
-    "README.md"
-   ],
-   "dossier/approval_dossier.py --records --subject": [
-    "STATUS.md",
-    "STATUS.zh-CN.md"
-   ],
-   "envmatrix/matrix.py --check": [
-    "COMPETITORS.md",
-    "trust_transparency_report.md"
-   ],
-   "envmatrix/matrix.py --compare": [
-    "docs/test-validity.md",
-    "docs/test-validity.zh-CN.md",
-    "validity/test-quality-report.md"
-   ],
-   "envmatrix/runner_min.py --json": [
-    "trust_transparency_report.md"
-   ],
-   "exit/exit_test.py": [
-    "docs/exit-dependency.md",
-    "docs/exit-dependency.zh-CN.md"
-   ],
-   "exit/v21.py --check": [
-    "docs/exit-dependency.md",
-    "docs/exit-dependency.zh-CN.md",
-    "trust_transparency_report.md"
-   ],
-   "exit/v21.py --selftest": [
-    "docs/exit-dependency.md",
-    "docs/exit-dependency.zh-CN.md"
-   ],
-   "finance_probe.py": [
-    "docs/clean-run.md",
-    "docs/clean-run.zh-CN.md",
-    "docs/finance-trial.md",
-    "outreach/FG-TIDA-input-draft.md",
-    "outreach/FG-TIDA-input-draft.zh-CN.md"
-   ],
-   "finance_probe.py --boundary": [
-    "docs/finance-trial.md"
-   ],
-   "gap-cards/gap_cards.py --out": [
-    "gap-cards/gap_cards.md"
-   ],
    "gap-cards/gap_cards.py --selftest": [
     "CONTRIBUTING.md",
     "CONTRIBUTING.zh-CN.md",
-    "README.md",
     "README.zh-CN.md",
-    "STATUS.md",
-    "STATUS.zh-CN.md",
-    "docs/coverage.md",
     "docs/outsider-run.md",
     "docs/outsider-run.zh-CN.md"
    ],
    "human_sign.py": [
     "CONTRIBUTING.md",
     "CONTRIBUTING.zh-CN.md",
-    "README.md",
-    "README.zh-CN.md",
-    "STATUS.md",
-    "STATUS.zh-CN.md",
-    "docs/signing.md",
-    "docs/witness-route.md"
+    "README.zh-CN.md"
    ],
    "human_sign.py --key --target": [
     "CONTRIBUTING.md",
@@ -791,102 +644,14 @@
     "CONTRIBUTING.md",
     "CONTRIBUTING.zh-CN.md"
    ],
-   "import_plan.py --dry-run --file": [
-    "docs/importing.md"
-   ],
-   "import_plan.py --file": [
-    "docs/importing.md"
-   ],
-   "import_plan.py --selftest": [
-    "docs/clean-run.md",
-    "docs/clean-run.zh-CN.md",
-    "docs/importing.md"
-   ],
    "interop/conformance.py": [
-    "docs/theory-advantage.md",
-    "docs/theory-advantage.zh-CN.md",
-    "interop-report.md",
-    "outreach/FG-TIDA-input-draft.md",
-    "outreach/FG-TIDA-input-draft.zh-CN.md"
-   ],
-   "interop/engine.py --check": [
-    "COMPETITORS.md"
-   ],
-   "interop/engine.py --check --emit": [
-    "docs/engine-interop.md",
-    "docs/engine-interop.zh-CN.md",
-    "interop/merged.md"
-   ],
-   "interop/engine.py --selftest": [
-    "docs/engine-interop.md",
-    "docs/engine-interop.zh-CN.md"
-   ],
-   "interop/file_worksheet.py": [
-    "README.md",
-    "README.zh-CN.md",
-    "outreach/ats-cover-letter.md"
+    "interop-report.md"
    ],
    "interop/file_worksheet.py --dry-run --file": [
     "docs/filing-a-worksheet.md"
    ],
    "interop/file_worksheet.py --file": [
-    "PANORAMA.md",
-    "PANORAMA.zh-CN.md",
     "docs/filing-a-worksheet.md"
-   ],
-   "interop/filed.py --check": [
-    "interop/FILING.md",
-    "interop/FILING.zh-CN.md",
-    "trust_transparency_report.md"
-   ],
-   "interop/filed.py --selftest": [
-    "claims/CLAIMS.md",
-    "interop/FILING.md",
-    "interop/FILING.zh-CN.md"
-   ],
-   "interop/filed.py --template": [
-    "interop/FILING.md",
-    "interop/FILING.zh-CN.md"
-   ],
-   "interop/merge.py --check": [
-    "trust_transparency_report.md"
-   ],
-   "interop/merge.py --emit": [
-    "docs/engine-interop.md",
-    "docs/engine-interop.zh-CN.md"
-   ],
-   "interop/merge.py --selftest": [
-    "docs/engine-interop.md",
-    "docs/engine-interop.zh-CN.md",
-    "docs/test-validity.md",
-    "docs/test-validity.zh-CN.md",
-    "validity/test-quality-report.md"
-   ],
-   "interop/parse_probe.py": [
-    "docs/orgs.md"
-   ],
-   "interop/proof_gap.py --check": [
-    "docs/runbook-proof-gap.md"
-   ],
-   "interop/proof_gap.py --example-fault": [
-    "docs/runbook-proof-gap.md"
-   ],
-   "interop/proof_gap.py --fault": [
-    "docs/runbook-proof-gap.md"
-   ],
-   "interop/proof_gap.py --fault-file": [
-    "docs/runbook-proof-gap.md"
-   ],
-   "ip/ip.py --check": [
-    "COMPETITORS.md",
-    "STATUS.md",
-    "contributor_rights_policy.md",
-    "docs/intellectual-property.md",
-    "docs/intellectual-property.zh-CN.md",
-    "trademark_usage_policy.md"
-   ],
-   "ip/ip.py --render": [
-    "intellectual_property_register.md"
    ],
    "ledger/ledger.py --by --rule --source --subject --take": [
     "docs/evidence-ledger.md",
@@ -898,8 +663,7 @@
    ],
    "ledger/ledger.py --report": [
     "docs/evidence-ledger.md",
-    "docs/evidence-ledger.zh-CN.md",
-    "ledger/tamper-report.md"
+    "docs/evidence-ledger.zh-CN.md"
    ],
    "ledger/ledger.py --retract --why": [
     "docs/evidence-ledger.md",
@@ -910,28 +674,14 @@
     "docs/evidence-ledger.zh-CN.md"
    ],
    "ledger/ledger.py --verify": [
-    "STATUS.md",
     "docs/evidence-ledger.md",
-    "docs/evidence-ledger.zh-CN.md",
-    "trust_transparency_report.md"
+    "docs/evidence-ledger.zh-CN.md"
    ],
    "linkcheck.py": [
-    "STATUS.md",
-    "STATUS.zh-CN.md",
     "docs/stranger-dry-run.md",
     "docs/stranger-dry-run.zh-CN.md",
     "outreach/review-request.md",
     "outreach/review-request.zh-CN.md"
-   ],
-   "locks.py --verify": [
-    "outreach/FG-TIDA-input-draft.md",
-    "outreach/FG-TIDA-input-draft.zh-CN.md"
-   ],
-   "locks.py --write": [
-    "docs/formats-standard.md"
-   ],
-   "modulelife/modulelife.py --check": [
-    "trust_transparency_report.md"
    ],
    "offline_verifier/verify.py": [
     "trust_root_spec.md"
@@ -940,25 +690,11 @@
     "docs/key-revocation.md",
     "docs/key-revocation.zh-CN.md"
    ],
-   "outward_check.py": [
-    "docs/outward.md"
-   ],
-   "outward_check.py --check": [
-    "claims/CLAIMS.md",
-    "docs/outward.md",
-    "outreach/review-request.md",
-    "outreach/review-request.zh-CN.md",
-    "trust_transparency_report.md"
-   ],
-   "panorama.py --check": [
-    "TRIAL.md"
-   ],
    "pins_fetch.py --check": [
     "docs/pins.md",
     "docs/pins.zh-CN.md"
    ],
    "pins_fetch.py --fetch": [
-    "TRIAL.md",
     "docs/pins.md",
     "docs/pins.zh-CN.md"
    ],
@@ -973,11 +709,6 @@
    "probe.py --out --text": [
     "FORMATS.md",
     "FORMATS.zh-CN.md",
-    "OUTREACH.md",
-    "PANORAMA.md",
-    "PANORAMA.zh-CN.md",
-    "TRY.md",
-    "TRY.zh-CN.md",
     "docs/outsider-run.md",
     "docs/outsider-run.zh-CN.md"
    ],
@@ -986,27 +717,14 @@
     "docs/first-neighbour-run.zh-CN.md"
    ],
    "probe.py --selftest": [
-    "AGENTS.md",
     "FORMATS.md",
     "FORMATS.zh-CN.md",
-    "REPORTS.md",
     "docs/outsider-run.md",
-    "docs/outsider-run.zh-CN.md",
-    "spec/sources/v1.0.md"
-   ],
-   "probe.py --text": [
-    "TRIAL.md"
+    "docs/outsider-run.zh-CN.md"
    ],
    "probe.py --text-file": [
     "docs/first-neighbour-run.md",
     "docs/first-neighbour-run.zh-CN.md"
-   ],
-   "probe.py --vocab": [
-    "TRIAL.md",
-    "TRY.md",
-    "TRY.zh-CN.md",
-    "docs/outsider-run.md",
-    "docs/outsider-run.zh-CN.md"
    ],
    "publish/manifest.py --check": [
     "docs/evidence-manifest.md",
@@ -1025,13 +743,8 @@
     "docs/publish-chain.zh-CN.md"
    ],
    "publish_parity.py --check": [
-    "STATUS.md",
     "docs/publish-chain.md",
     "docs/publish-chain.zh-CN.md"
-   ],
-   "receive/ingest.py --check": [
-    "STATUS.md",
-    "STATUS.zh-CN.md"
    ],
    "records/checkpoints.py --anchor": [
     "docs/ledger-checkpoint.md",
@@ -1042,8 +755,6 @@
     "docs/ledger-checkpoint.zh-CN.md"
    ],
    "reports/lifecycle.py --check": [
-    "COMPETITORS.md",
-    "STATUS.md",
     "docs/report-correction.md",
     "docs/report-correction.zh-CN.md"
    ],
@@ -1068,10 +779,8 @@
     "docs/report-correction.zh-CN.md"
    ],
    "reports/report.py --check": [
-    "STATUS.md",
     "docs/reports.md",
-    "docs/reports.zh-CN.md",
-    "trust_transparency_report.md"
+    "docs/reports.zh-CN.md"
    ],
    "reports/report.py --make": [
     "docs/reports.md",
@@ -1086,48 +795,13 @@
     "docs/key-revocation.zh-CN.md",
     "trust/keys/README.md"
    ],
-   "requirements/requirements.py --check": [
-    "diagnose/improvement_backlog.md"
-   ],
-   "schema_check.py": [
-    "docs/formats-standard.md",
-    "outreach/FG-TIDA-input-draft.md",
-    "outreach/FG-TIDA-input-draft.zh-CN.md"
-   ],
-   "seat_voice.py --ambassadors --base-dir --core-lock --out --records": [
-    "docs/seats.md"
-   ],
-   "seat_voice.py --ambassadors --records": [
-    "README.md"
-   ],
    "seat_voice.py --selftest": [
     "CONTRIBUTING.md",
     "CONTRIBUTING.zh-CN.md",
-    "README.md",
     "README.zh-CN.md"
    ],
-   "security_check.py": [
-    "docs/security.md",
-    "outreach/FG-TIDA-input-draft.md",
-    "outreach/FG-TIDA-input-draft.zh-CN.md"
-   ],
-   "spec/master_spec.py --render": [
-    "MASTER_SPECIFICATION.md"
-   ],
-   "trust/trust.py --check": [
-    "COMPETITORS.md",
-    "STATUS.md",
-    "trust_transparency_report.md"
-   ],
-   "twin_check.py": [
-    "outreach/FG-TIDA-input-draft.md",
-    "outreach/FG-TIDA-input-draft.zh-CN.md"
-   ],
    "uc30/check_uc30.py": [
-    "TRIAL.md",
-    "docs/uc30.md",
-    "docs/what-an-action-is.md",
-    "docs/what-an-action-is.zh-CN.md"
+    "docs/uc30.md"
    ],
    "uc30/check_uc30.py --fields": [
     "docs/uc30.md"
@@ -1136,16 +810,12 @@
     "docs/uc30.md"
    ],
    "uc30/check_uc30.py --receipt": [
-    "docs/clean-run.md",
-    "docs/clean-run.zh-CN.md",
     "docs/uc30.md"
    ],
    "uc30/check_uc30.py --replay": [
     "docs/uc30.md"
    ],
    "uc30/check_uc30.py --report": [
-    "docs/clean-run.md",
-    "docs/clean-run.zh-CN.md",
     "docs/uc30.md"
    ],
    "uc30/check_uc30.py --self-test": [
@@ -1166,44 +836,15 @@
     "docs/lifecycle.md",
     "docs/lifecycle.zh-CN.md"
    ],
-   "uc30/lifecycle/scope_check.py --check": [
-    "docs/lifecycle.md",
-    "docs/lifecycle.zh-CN.md"
-   ],
-   "uc30/run.py": [
-    "INTEGRATED-RUN.md"
-   ],
-   "uc30/tools/code_reach.py --check": [
-    "docs/reason-coverage.md",
-    "docs/reason-coverage.zh-CN.md"
-   ],
    "uc30/tools/contract_battery.py": [
     "docs/uc30.md"
-   ],
-   "uc30/tools/expect_basis.py --check": [
-    "docs/expect-basis.md",
-    "docs/expect-basis.zh-CN.md"
    ],
    "uc30/tools/inputs_root.py --check": [
     "docs/receipt-inputs.md",
     "docs/receipt-inputs.zh-CN.md"
    ],
    "uc30/tools/mutation_score.py": [
-    "docs/clean-run.md",
-    "docs/clean-run.zh-CN.md",
     "docs/uc30.md"
-   ],
-   "uncertainty/uncertainty.py --check": [
-    "docs/uncertainty.md",
-    "docs/uncertainty.zh-CN.md",
-    "trust_transparency_report.md"
-   ],
-   "uncertainty/uncertainty.py --selftest": [
-    "STATUS.md"
-   ],
-   "validity/quality.py --check": [
-    "COMPETITORS.md",
-    "trust_transparency_report.md"
    ]
   }
  }

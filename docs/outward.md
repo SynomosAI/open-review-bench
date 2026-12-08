@@ -2,10 +2,13 @@
 
 `outward/surfaces.json` is the declared set of everything this repository shows a stranger:
 the pages they read, the URLs those pages point at, and the commands the front page tells them
-to type. Neither the file nor this page is maintained by hand - `python outward_check.py`
-derives both from the repository, and `--check` fails when they differ.
+to type. A command counts only inside a code block, where a reader can copy it; a command
+quoted inside a sentence is prose about a command, and counting it moved this surface once
+without anything a stranger could type changing. Neither the file nor this page is
+maintained by hand - `python outward_check.py` derives both from the repository, and `--check`
+fails when they differ.
 
-Today the declaration is **199 pages, 93 URLs, 140 commands**. Counts by domain:
+Today the declaration is **199 pages, 93 URLs, 67 commands**. Counts by domain:
 
 | domain | URLs |
 |---|---|
