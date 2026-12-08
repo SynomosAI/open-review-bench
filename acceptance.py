@@ -1869,7 +1869,11 @@ def s_engines():
             "and the check left merged.json, merged.md and the history byte-identical"
             if ok else "; ".join(x for x in ["check rc=%s, engine selftest rc=%s, merge rc=%s, "
                                              "merge selftest rc=%s" % (a["rc"], b["rc"], c["rc"], d["rc"]),
-                                             (a["out"] + a["err"]).strip()[-80:],
+                                             # The problem lines engine.py prints are the only
+                                             # thing that says which field it objected to, and a
+                                             # tail of eighty characters cut them all off.
+                                             " ".join([l.strip() for l in (a["out"] or "").splitlines()
+                                                       if l.startswith("  ")][:2]),
                                              (b["out"] + b["err"]).strip()[-80:],
                                              (c["out"] + c["err"]).strip()[-80:],
                                              (d["out"] + d["err"]).strip()[-80:],

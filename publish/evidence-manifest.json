@@ -15,8 +15,8 @@
   {
    "role": "input",
    "path": "acceptance.py",
-   "sha256": "bfd490939687f9353b44ebcd3e0352bcfc5a3fae21cd1617984cbe3ce911887e",
-   "bytes": 170333
+   "sha256": "653edf4a85eb3e994ddca85505b63294e21fee9f44937ffa665fe17a2c3df72d",
+   "bytes": 170722
   },
   {
    "role": "input",
@@ -27,8 +27,8 @@
   {
    "role": "input",
    "path": "requirements/requirements.json",
-   "sha256": "e8d9f04beff7f6d0c0da3d963a75f6dd4bcc789f335bfdf5ee229555f5beb9dc",
-   "bytes": 133869
+   "sha256": "8408a168a7856d0b57edad69829b16f513fb7e6289e4988051736e04ce10f3ad",
+   "bytes": 134102
   },
   {
    "role": "input",
@@ -75,19 +75,19 @@
   {
    "role": "output",
    "path": "audit/test-results.json",
-   "sha256": "7514404264a187e2dd7f25ed48b4830b41a04dfd2292cab90b085e9041720e26",
+   "sha256": "87aaee9f67f8dada12dcd02a78775a462927151b2528943f860dbfb308852714",
    "bytes": 12073
   },
   {
    "role": "output",
    "path": "audit/test-results.md",
-   "sha256": "271a3f2f3b483800925dc1330f2f109441b6cc5c459eac77c66e086175d00faa",
+   "sha256": "5d332dbf07faa4c875443cbd0370353e0db1317c3e71268c0ad49144ce1ce4d7",
    "bytes": 8832
   },
   {
    "role": "output",
    "path": "audit/environment.json",
-   "sha256": "e49db2332b22413d62fcfadc7a921af914373ff7e0f4e123be6b8093037fc57a",
+   "sha256": "3ce76ef104ac79e939a8e4fd1566d070f19a636b998d13341b8c28d79dc76e68",
    "bytes": 326
   },
   {
@@ -99,7 +99,7 @@
   {
    "role": "output",
    "path": "audit/reproducibility-report.md",
-   "sha256": "553cb6a4190090f13a6b39f1c2207996e98dda017f6b8c81099b3766aac7e5ed",
+   "sha256": "515841547d9496f8336ce7f1cc4a7ac0da3b83a9b4fe0b930f0190244707b89c",
    "bytes": 1000
   },
   {
@@ -187,5 +187,5 @@
    "bytes": 11522
   }
  ],
- "manifest_digest": "sha256:d08b2c58bc41570c"
+ "manifest_digest": "sha256:9db594edf64b3c1e"
 }

@@ -854,7 +854,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "27ffe7044805ca12aef074d1322a41d935b70dce4f32402347b9888b81469f91",
+      "sha256": "bfd490939687f9353b44ebcd3e0352bcfc5a3fae21cd1617984cbe3ce911887e",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-08",
@@ -1124,6 +1124,10 @@
         {
           "on": "2026-12-08",
           "why": "the station that reads the two engines now prints the four exit codes when it fails, because a red run that says only two output tails cannot tell which of the four commands refused"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "the station now quotes the problem lines the engine check printed, instead of eighty characters of its summary, so the next red run names the field it objected to"
         }
       ]
     },
