@@ -882,7 +882,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "7056ba5173915d4878ef9ab134fd09b5b96ca1dcedc4176b83472ab8583b5c72",
+      "sha256": "4c8ecc0dd335d4e12e435c9f2d607c2b266a54c924c951dc8ce60c51e76d8c7f",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-09",
@@ -1240,6 +1240,10 @@
         {
           "on": "2026-12-09",
           "why": "s_converge now reads the coverage gate out of converge.py and asserts a step taken out of the plan makes its reader visible"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "the report station's line now names the three refusals round 26 added, so the sentence a reader sees matches what the self-test proves"
         }
       ]
     },
