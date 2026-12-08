@@ -7,7 +7,7 @@
 可以改；没有对照的页面，中文读者点进去看到的还是英文。这不是缺陷，只是事实，所以要写明。
 
 <!-- zh:start -->
-**70 pages carry a Chinese counterpart; 77 do not** (of 217 English pages).
+**71 pages carry a Chinese counterpart; 78 do not** (of 220 English pages).
 
 | Chinese page | mirrors | counterpart exists |
 |---|---|---|
@@ -34,6 +34,7 @@
 | `docs/cross-environment.zh-CN.md` | `docs/cross-environment.md` | yes |
 | `docs/delegation.zh-CN.md` | `docs/delegation.md` | yes |
 | `docs/deletion.zh-CN.md` | `docs/deletion.md` | yes |
+| `docs/dispute.zh-CN.md` | `docs/dispute.md` | yes |
 | `docs/engine-interop.zh-CN.md` | `docs/engine-interop.md` | yes |
 | `docs/evidence-ledger.zh-CN.md` | `docs/evidence-ledger.md` | yes |
 | `docs/evidence-levels.zh-CN.md` | `docs/evidence-levels.md` | yes |
@@ -82,7 +83,7 @@
 | `outreach/FG-TIDA-input-draft.zh-CN.md` | `outreach/FG-TIDA-input-draft.md` | yes |
 | `outreach/review-request.zh-CN.md` | `outreach/review-request.md` | yes |
 
-Pages with no Chinese counterpart: **77 of 217 English pages**. They are listed in full below, so a Chinese reader is not left guessing.
+Pages with no Chinese counterpart: **78 of 220 English pages**. They are listed in full below, so a Chinese reader is not left guessing.
 
 | page |
 |---|
@@ -113,6 +114,7 @@ Pages with no Chinese counterpart: **77 of 217 English pages**. They are listed 
 | `deletion/DELETION.md` |
 | `diagnose/improvement_backlog.md` |
 | `diagnose/self_diagnosis_report.md` |
+| `dispute/DISPUTES.md` |
 | `docs/adjacent-works.md` |
 | `docs/agmi-crosswalk.md` |
 | `docs/coverage.md` |

@@ -70,7 +70,7 @@ today, and `known_limitations.md` is where the ones that matter are argued at le
 | 7 | rule changes leave a history | part | every rule version is signed and old digests stay in `requirements/`; earlier than 1.1.0 was not kept (`LIM-11`) |
 | 8 | an institution may add local controls | part | the `add` effect is the extension point; two worked files exercise it, and neither has been adopted by anyone |
 | 9 | one region's rules are not imposed on all | have | this tree asserts no jurisdiction's requirement |
-| 10 | on dispute, original evidence and applicable rules are kept | part | the evidence is kept; the applicable rule per row is not yet a field |
+| 10 | on dispute, original evidence and applicable rules are kept | have | `dispute/` keeps both: every file the disputant names with the sha256 of its bytes, recomputed on every check, and every rule with the digest in force — a digest that is no longer in force must say the day it moved. An answer may be open, answered or cannot be answered, and may not say the evidence was deleted or withdrawn. The register is empty: nobody outside has disagreed in writing |
 
 ## 5. International research collaboration
 

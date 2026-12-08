@@ -272,6 +272,21 @@
    ]
   },
   {
+   "id": "dispute",
+   "stage": "EXPERIMENTAL",
+   "since": "2026-12-08",
+   "owner": "the maintainer",
+   "exit_criteria": "a disagreement raised by somebody who is not the author is filed here, answered or left open in writing, and the row it is about can still be re-checked from the kept bytes and the rule digest the record names",
+   "history": [
+    {
+     "on": "2026-12-08",
+     "from": null,
+     "to": "EXPERIMENTAL",
+     "why": "the register and its checker were written this round with no dispute in the file; the mechanism is exercised by thirteen cases and one station, and no third party has used it to disagree with anything"
+    }
+   ]
+  },
+  {
    "id": "docs",
    "stage": "EXPERIMENTAL",
    "since": "2026-12-07",

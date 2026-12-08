@@ -317,6 +317,23 @@
    "covered": true
   },
   {
+   "id": "dispute",
+   "path": "dispute",
+   "kind": "package",
+   "requirements": [
+    "R62"
+   ],
+   "outcomes": [
+    "O2"
+   ],
+   "purpose": "dispute/disputes.jsonl carries one line per dispute: the day, who raised it, the row it is about, the claim verbatim, the evidence as path plus sha256 of the bytes, the rules as id plus digest, the kept copy of the report with its digest and signature, and an answer from open, answered or cannot be answered. The checker recomputes every evidence hash against the file on disk, refuses a rule id the requirement register does not have, refuses a digest that is not the one in force unless the record names superseded with the day and both digests, refuses a claim shorter than forty characters, and refuses an answer containing delete, discard, withdraw, remove or erase",
+   "why_here": "GLOBAL row 4.10 read part with the reason beside it: the evidence is kept, but the rule that judged a given row is not a field. A report that says PASS and cannot say which requirement, at which digest, judged the row cannot be argued with -- the other side has to argue against a document whose rule has moved underneath it",
+   "contracts": [
+    "python dispute/dispute.py --check"
+   ],
+   "covered": true
+  },
+  {
    "id": "docs",
    "path": "docs",
    "kind": "package",

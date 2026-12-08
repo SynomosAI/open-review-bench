@@ -101,6 +101,8 @@ A citation there is a reference, not an endorsement — none of those bodies has
 
 `docs/compliance.md` writes the mapping the roadmap had no file for: a row says which clause of an outside instrument one of our rules answers, quotes the clause verbatim, pins the sha256 of that quote, and answers `answers`, `partly answers` or `does not answer`. The words comply, conform, certify, satisfy and meet are refused by the checker rather than printed, because this bench is not a lawyer. `compliance/MAPPINGS.md` is the table as it stands — one row, Article 12(1) of Regulation (EU) 2024/1689, answered partly. The Chinese page is [docs/compliance.zh-CN.md](docs/compliance.zh-CN.md).
 
+`docs/dispute.md` fixes the one thing row 4.10 of `GLOBAL.md` had been missing: a disagreement now has somewhere to go that keeps the bytes it is about and the rule that judged them. A dispute names every file with its sha256, recomputed on each check, names each rule at the digest in force — and if a rule has moved, the day it moved — keeps the report and its signature, and can only be answered `open`, `answered` or `cannot be answered`. An answer may not say the evidence was deleted or withdrawn. The register is empty; the mechanism is fourteen cases, twelve of them refusals on disk, and one station. Chinese page: [docs/dispute.zh-CN.md](docs/dispute.zh-CN.md).
+
 If you disagree with a row, interop/worksheet.json has a box for your verdict: fill it and file it with python interop/file_worksheet.py. See [docs/filing-a-worksheet.md](docs/filing-a-worksheet.md). Filing records that you said it; it does not record that we checked it. interop/filed.jsonl is currently empty.
 
 ### Prerequisites

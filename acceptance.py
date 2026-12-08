@@ -2944,6 +2944,128 @@ def s_compliance():
                       "refused_duplicate": ok_twice, "controls_accepted": ok_control_row}
 
 
+def s_dispute():
+    """On dispute, the original evidence stays and the rules that applied stay with it.
+
+    `GLOBAL.md` row 4.10 read **part** with the reason beside it: the evidence is kept, but the rule
+    that judged a given row is not a field. This station holds the register that fixes that: a
+    dispute names the bytes it is about and recomputes their hashes, names the rules at the digest
+    they were in force at (and the day a rule moved, if it has), keeps the report and its signature,
+    and is refused when its answer makes the record smaller.
+
+    Eleven bad disputes go to disk plus one that answers `cannot be answered`, and two correct ones,
+    because a checker that refuses everything would pass the bad ones and be useless.
+    """
+    a = run([PY, os.path.join("dispute", "dispute.py"), "--selftest"])
+    b = run([PY, os.path.join("dispute", "dispute.py"), "--check"])
+    tmp = os.path.join(HERE, "_acc", "dispute")
+    if os.path.isdir(tmp):
+        shutil.rmtree(tmp)
+    os.makedirs(tmp)
+    ev = os.path.join(tmp, "evidence.txt")
+    with open(ev, "w", encoding="utf-8", newline="\n") as f:
+        f.write("the row this dispute is about\n")
+    rep = os.path.join(tmp, "report.json")
+    with open(rep, "w", encoding="utf-8", newline="\n") as f:
+        f.write("{}\n")
+    sig = os.path.join(tmp, "report.json.sig")
+    with open(sig, "w", encoding="utf-8", newline="\n") as f:
+        f.write("sig\n")
+
+    def rel(p):
+        return os.path.relpath(p, HERE).replace("\\", "/")
+
+    def digest(p):
+        with open(p, "rb") as fh:
+            return hashlib.sha256(fh.read()).hexdigest()
+
+    req = json.loads(open(os.path.join(HERE, "requirements", "requirements.json"),
+                          encoding="utf-8").read())
+    r1 = req["requirements"][0]
+    r1_id, r1_sha = r1["id"], r1["sha256"]
+
+    def dispute(**over):
+        base = {"id": "disp.t", "on": "2026-12-08", "raised_by": "a reviewer", "row": "st-c6e454",
+                "claim": "the row passes on a machine whose zone is not the zone the report names",
+                "evidence": [{"path": rel(ev), "sha256": digest(ev), "what": "the log line"}],
+                "rules": [{"id": r1_id, "sha256": r1_sha}],
+                "keeps": {"report": rel(rep), "sha256": digest(rep), "signature": rel(sig)},
+                "answer": {"status": "open", "text": "nobody has looked at it yet"}}
+        base.update(over)
+        return base
+
+    def write(name, rows):
+        p = os.path.join(tmp, name + ".jsonl")
+        with open(p, "w", encoding="utf-8", newline="\n") as f:
+            for r in rows:
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+        return run([PY, os.path.join("dispute", "dispute.py"), "--check", "--disputes", p])
+
+    r_ev = write("no_evidence", [dispute(evidence=[])])
+    r_moved = write("moved", [dispute(evidence=[{"path": rel(ev), "sha256": "0" * 64}])])
+    r_gone = write("nowhere", [dispute(evidence=[{"path": "dispute/nowhere.txt",
+                                                  "sha256": "0" * 64}])])
+    r_rule = write("unknown_rule", [dispute(rules=[{"id": "R99", "sha256": r1_sha}])])
+    r_stale = write("stale_rule", [dispute(rules=[{"id": r1_id, "sha256": "c" * 64}])])
+    r_stale_bad = write("stale_wrong_day", [dispute(rules=[{"id": r1_id, "sha256": "c" * 64,
+                                                           "superseded": {"on": "2026-12-01",
+                                                                          "was": "c" * 64,
+                                                                          "now": "b" * 64}}])])
+    r_claim = write("short_claim", [dispute(claim="wrong")])
+    r_day = write("no_day", [dispute(on="")])
+    r_deleted = write("deleted", [dispute(answer={"status": "answered",
+                                                  "text": "the evidence was deleted after the call"})])
+    r_rep = write("report_digest", [dispute(keeps={"report": rel(rep), "sha256": "0" * 64,
+                                                    "signature": rel(sig)})])
+    r_sig = write("no_sig", [dispute(keeps={"report": rel(rep), "sha256": digest(rep),
+                                            "signature": "dispute/nowhere.sig"})])
+    r_twice = write("twice", [dispute(), dict(dispute(), id="disp.t2")])
+    r_ok = write("fine", [dispute(),
+                          dict(dispute(), id="disp.t3", row="st-75ec34",
+                               claim="the second machine was the same machine, and the report does "
+                                     "not say so anywhere a reader can see",
+                               answer={"status": "cannot be answered",
+                                       "text": "the machine was rebuilt and nobody wrote the host "
+                                               "down"})])
+
+    def refused(r, word):
+        return r["rc"] != 0 and word in (r["out"] + r["err"])
+
+    got = {
+        "no_evidence": refused(r_ev, "no evidence"),
+        "moved": refused(r_moved, "the bytes moved"),
+        "not_in_tree": refused(r_gone, "not in the tree"),
+        "unknown_rule": refused(r_rule, "not in the requirement register"),
+        "stale_no_day": refused(r_stale, "needs the day it moved"),
+        "stale_wrong_day": refused(r_stale_bad, "the register says"),
+        "short_claim": refused(r_claim, "too short"),
+        "no_day": refused(r_day, "where the day"),
+        "deleted": refused(r_deleted, "deleted"),
+        "report_digest": refused(r_rep, "not the report's bytes"),
+        "no_sig": refused(r_sig, "not the kept copy"),
+        "duplicate": refused(r_twice, "repeats line"),
+        "accepted": r_ok["rc"] == 0,
+    }
+    cases = 0
+    try:
+        m = re.search(r"(\d+)/(\d+) checks", a["out"])
+        cases = int(m.group(2)) if m else 0
+    except Exception:
+        cases = 0
+    ok = a["rc"] == 0 and b["rc"] == 0 and all(got.values())
+    note = ("%s; no evidence, evidence that moved, evidence not in the tree, a rule the register does "
+            "not have, a stale digest with no day and with the wrong day, a claim too short, no day, "
+            "an answer that says 'deleted', a report digest that is not the report, a missing "
+            "signature and the same claim twice all refused on disk, and both controls accepted; "
+            "%d cases in the selftest"
+            % ((b["out"] + b["err"]).strip().splitlines()[0] if (b["out"] + b["err"]).strip()
+               else "no output", cases)
+            if ok else "; ".join(x for x in [(a["out"] + a["err"]).strip()[-100:],
+                                             (b["out"] + b["err"]).strip()[-160:]]
+                                 + ["%s=%s" % (k, v) for k, v in got.items()] if x))
+    return ok, note, dict(got, selftest=a["rc"], check=b["rc"], cases=cases)
+
+
 def summary_of(out):
     s = "%d of %d stations passed" % (out["passed"], len(out["stations"]))
     if out.get("skipped"):
@@ -3075,6 +3197,7 @@ def main(argv=None):
     station("a local rule may tighten the core, never loosen it", s_local)
     station("a redaction is a record, not an absence", s_redaction)
     station("a mapping says which clause, never that we comply", s_compliance)
+    station("a dispute keeps the bytes and the rule that judged them", s_dispute)
     if not a.ci:
         station("pinned theory texts", s_pins)
 

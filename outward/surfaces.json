@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 213,
+  "count": 216,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -49,6 +49,7 @@
    "deletion/DELETION.md",
    "diagnose/improvement_backlog.md",
    "diagnose/self_diagnosis_report.md",
+   "dispute/DISPUTES.md",
    "docs/adjacent-works.md",
    "docs/adoption-and-survival.md",
    "docs/adoption-and-survival.zh-CN.md",
@@ -74,6 +75,8 @@
    "docs/delegation.zh-CN.md",
    "docs/deletion.md",
    "docs/deletion.zh-CN.md",
+   "docs/dispute.md",
+   "docs/dispute.zh-CN.md",
    "docs/engine-interop.md",
    "docs/engine-interop.zh-CN.md",
    "docs/evidence-ledger.md",
@@ -594,7 +597,7 @@
   }
  },
  "commands": {
-  "count": 78,
+  "count": 81,
   "items": {
    "compliance/compliance.py --check": [
     "docs/compliance.md",
@@ -643,6 +646,18 @@
    "diagnose/diagnose.py --write": [
     "docs/self-diagnosis.md",
     "docs/self-diagnosis.zh-CN.md"
+   ],
+   "dispute/dispute.py --check": [
+    "docs/dispute.md",
+    "docs/dispute.zh-CN.md"
+   ],
+   "dispute/dispute.py --render": [
+    "docs/dispute.md",
+    "docs/dispute.zh-CN.md"
+   ],
+   "dispute/dispute.py --selftest": [
+    "docs/dispute.md",
+    "docs/dispute.zh-CN.md"
    ],
    "docs/number_check.py --check": [
     "docs/outsider-run.md",
