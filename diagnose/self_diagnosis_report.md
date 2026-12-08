@@ -1,6 +1,6 @@
 # Self-diagnosis
 
-Generated at 2026-12-08T13:20:48+0800 by `python diagnose/diagnose.py --write`.
+Generated at 2026-12-08T13:25:00+0800 by `python diagnose/diagnose.py --write`.
 
 **9 of 10 checks pass; 1 open finding(s), 0 of them P0**
 

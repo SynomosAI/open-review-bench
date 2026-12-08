@@ -6,27 +6,27 @@
  "operator": "self",
  "rules_id": "foreign-minimal/any-station-fails/1",
  "rules_digest": "sha256:be7c1597deb53aea36ededc7032697fd24b5d5c1644ee756c1eac1638e9aa8f9",
- "subject": "the acceptance run written at 2026-12-08T13:20:36+0800, 56 stations",
- "subject_digest": "sha256:02452532ace51175f3b48c810b11cf196f5050ea7cf3535b967eaea981d8d9e3",
- "subject_canonical": "sha256:8d1a36690371a25a917bff642655ec6030403bde0df64f4523dba0d2de5d7c35",
+ "subject": "the acceptance run written at 2026-12-08T13:24:54+0800, 56 stations",
+ "subject_digest": "sha256:eb7a2683d0e91ac0cdd25fe1d4a8c8b1f76627d5ba521eb255599318fd2723dc",
+ "subject_canonical": "sha256:f5ef76e98c0a94fc3a45fbb1c4aa0c18029a693098f99780c217d8370ed35fe0",
  "subjects": [
   {
    "name": "acceptance_report.json",
-   "sha256": "sha256:02452532ace51175f3b48c810b11cf196f5050ea7cf3535b967eaea981d8d9e3",
+   "sha256": "sha256:eb7a2683d0e91ac0cdd25fe1d4a8c8b1f76627d5ba521eb255599318fd2723dc",
    "hashes": {
-    "sha256": "02452532ace51175f3b48c810b11cf196f5050ea7cf3535b967eaea981d8d9e3",
-    "sha512": "ad5daf622f27b631d30856b29ed7467ced1dc9e5cddc9d4d1730a50b1a17acbe3a54df9a50b89228fac3dc544be4a168ee016a3e745667de9ae318080be390eb"
+    "sha256": "eb7a2683d0e91ac0cdd25fe1d4a8c8b1f76627d5ba521eb255599318fd2723dc",
+    "sha512": "682b0a83ce0f8e04efc7cf69ebad3c67b7ce61ac69f5bb4610693c99933cae730d21fd110c00c67375e38140f9664ea9369fa279b2a414f0fa3891f20b5505e4"
    }
   }
  ],
  "invocation": {
   "command": [
    "python",
-   "interop\\engine.py",
+   "interop/engine.py",
    "--emit"
   ],
-  "started_at": "2026-12-08T13:20:48+0800",
-  "finished_at": "2026-12-08T13:20:48+0800",
+  "started_at": "2026-12-08T13:25:00+0800",
+  "finished_at": "2026-12-08T13:25:00+0800",
   "exit_code": null,
   "execution_successful": true
  },
@@ -48,9 +48,9 @@
   "written by the author of ORB, so it is a second opinion from the same desk, not an outside one",
   "this report is written by the process it describes, so its own exit status is not observable from inside; that is why invocation.exit_code is null"
  ],
- "produced_at": "2026-12-08T13:20:48+0800",
+ "produced_at": "2026-12-08T13:25:00+0800",
  "signature": null,
  "result_fingerprint": {
-  "orb/verdict/v1": "662ee5e0a03561ef628d1ee8b591aebef6ef8a47086abfa3def9c55c1d4175a0"
+  "orb/verdict/v1": "195a76c1fa3dcb374bb64d5fd84eb34bc29454f16e23b1c06127b1f54156bca3"
  }
 }

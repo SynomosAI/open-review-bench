@@ -5,12 +5,12 @@ used different words for one subject, the disagreement is a row, not a rounding.
 
 | subject | engine | operator | verdict | rules | status |
 |---|---|---|---|---|---|
-| sha256:8d1a3 | foreign-minimal 0.3.0 | self | pass | foreign-minimal/any-station-fails/1 | compatible |
-| sha256:8d1a3 | orb-adapter 0.3.0 | self | PASS | uc30-record/1.1 | compatible |
+| sha256:f5ef7 | foreign-minimal 0.3.0 | self | pass | foreign-minimal/any-station-fails/1 | compatible |
+| sha256:f5ef7 | orb-adapter 0.3.0 | self | PASS | uc30-record/1.1 | compatible |
 
 Outside engines: 0. A self run, however many engines it uses, is still one desk.
 
-## Two words for one subject: sha256:8d1a3669037
+## Two words for one subject: sha256:f5ef76e98c0
 
 Verdicts in this group: PASS, pass.
 
