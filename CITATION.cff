@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you cite this bench, cite the version, the commit the report names, and the timestamp on the report digest. All three are in this file and each one can be checked against the tree."
+title: "Open Review Bench: a bench that checks its own claims"
+authors:
+  - family-names: "Zhao"
+    given-names: "Steven"
+    affiliation: "SynomosAI (an individual maintainer account, see issuer/issuer.json)"
+type: software
+version: "0.19.0"
+date-released: 2026-12-09
+license: MIT
+repository-code: "https://github.com/SynomosAI/open-review-bench"
+url: "https://github.com/SynomosAI/open-review-bench"
+abstract: "A bench that runs a battery of stations against its own claims: 68 stations, 70 requirements, a signed report, a timestamp over that report's digest from an outside authority, a frozen census of every file, and a register for the things it cannot do. It is meant to be re-run by someone who is not its author, and every page says what has not been done yet."
+keywords:
+  - benchmark
+  - evaluation
+  - audit
+  - provenance
+  - self-assessment

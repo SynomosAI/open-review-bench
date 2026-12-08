@@ -8,7 +8,7 @@
 ## 结论
 
 - 项目：`SynomosAI/open-review-bench`
-- 提交：`4d88d88bb449bd3c6fbef0cfe1df27e3196ad4ba`
+- 提交：`f33773ace9f2cdb3f82427b5da6dc08daddedaf0`
 - 站数：67
 - 通过：67
 - 未通过：0

@@ -38,7 +38,8 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SKIP = {".git", "_acc", "_remote", "dist", "__pycache__", ".venv"}
-BINARY = {".ots", ".pdf", ".zip", ".png", ".jpg", ".jpeg", ".gif", ".woff", ".woff2", ".ttf"}
+BINARY = {".ots", ".pdf", ".zip", ".png", ".jpg", ".jpeg", ".gif", ".woff", ".woff2", ".ttf",
+          ".tsr", ".tsq"}
 TEXT_EXTRA = {"", ".md", ".txt", ".yml", ".yaml", ".log", ".sha256", ".csv", ".html", ".css",
               ".js", ".hbs", ".xht", ".gitignore", ".gitattributes", ".mjs"}
 B64 = re.compile(r"[A-Za-z0-9+/=]{80,}")

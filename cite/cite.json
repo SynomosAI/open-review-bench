@@ -1,0 +1,37 @@
+{
+ "schema": "orb-citation/1",
+ "title": "Open Review Bench: a bench that checks its own claims",
+ "type": "software",
+ "abstract": "A bench that runs a battery of stations against its own claims: 68 stations, 70 requirements, a signed report, a timestamp over that report's digest from an outside authority, a frozen census of every file, and a register for the things it cannot do. It is meant to be re-run by someone who is not its author, and every page says what has not been done yet.",
+ "message": "If you cite this bench, cite the version, the commit the report names, and the timestamp on the report digest. All three are in this file and each one can be checked against the tree.",
+ "authors": [
+  {
+   "family-names": "Zhao",
+   "given-names": "Steven",
+   "affiliation": "SynomosAI (an individual maintainer account, see issuer/issuer.json)",
+   "orcid": null
+  }
+ ],
+ "version": "0.19.0",
+ "date_released": "2026-12-09",
+ "license": "MIT",
+ "repository_code": "https://github.com/SynomosAI/open-review-bench",
+ "url": "https://github.com/SynomosAI/open-review-bench",
+ "keywords": [
+  "benchmark",
+  "evaluation",
+  "audit",
+  "provenance",
+  "self-assessment"
+ ],
+ "report": "reports/ORB-REPORT-0001.json",
+ "commit": "9e8e53ebc1f448088f2bdf23ef28ed8cb545e453",
+ "anchor": {
+  "record": "cite/anchor/ORB-REPORT-0001.anchor.json",
+  "gen_time": "2026-12-08T16:42:11Z",
+  "authority": "DigiCert Timestamp Authority"
+ },
+ "doi": null,
+ "doi_note": "No DOI is claimed and none has been registered: the bench has no Zenodo or DataCite account behind it, and a DOI-shaped string that resolves to nothing would be worse than an empty field. What exists instead is an independent timestamp over the report digest (cite/anchor/), which proves the bytes existed at a time without proving anyone read them.",
+ "how_to_cite": "Zhao, Steven (2026). Open Review Bench: a bench that checks its own claims (version 0.19.0), commit 9e8e53e, report digest sha256:0dc47cb31cffbbec, timestamped by the DigiCert Timestamp Authority at 2026-12-08T16:42:11Z. https://github.com/SynomosAI/open-review-bench"
+}

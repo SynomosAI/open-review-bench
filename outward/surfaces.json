@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 233,
+  "count": 235,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -63,6 +63,8 @@
    "docs/audit.zh-CN.md",
    "docs/autonomy-boundary.md",
    "docs/autonomy-boundary.zh-CN.md",
+   "docs/cite.md",
+   "docs/cite.zh-CN.md",
    "docs/claim-ledger.md",
    "docs/claim-ledger.zh-CN.md",
    "docs/clean-run.md",
@@ -239,7 +241,7 @@
   ]
  },
  "urls": {
-  "count": 93,
+  "count": 94,
   "by_domain": {
    "github.com": 35,
    "github-com.translate.goog": 13,
@@ -266,6 +268,7 @@
    "theupdateframework.github.io": 1,
    "theupdateframework.io": 1,
    "theupdateframework.org": 1,
+   "timestamp.digicert.com": 1,
    "uptane.org": 1,
    "w3c-cg.github.io": 1,
    "www.itu.int": 1,
@@ -273,6 +276,10 @@
    "zenodo.org": 1
   },
   "items": {
+   "http://timestamp.digicert.com": [
+    "docs/cite.md",
+    "docs/cite.zh-CN.md"
+   ],
    "https://artificialintelligenceact.eu/article/12/": [
     "COMPETITORS.md"
    ],
@@ -377,6 +384,8 @@
    "https://github.com/SynomosAI/open-review-bench": [
     "CONTRIBUTING.md",
     "CONTRIBUTING.zh-CN.md",
+    "docs/cite.md",
+    "docs/cite.zh-CN.md",
     "outreach/FG-TIDA-input-draft.md",
     "outreach/FG-TIDA-input-draft.zh-CN.md",
     "spec/sources/v1.0.md"
@@ -614,8 +623,24 @@
   }
  },
  "commands": {
-  "count": 97,
+  "count": 101,
   "items": {
+   "cite/cite.py --check": [
+    "docs/cite.md",
+    "docs/cite.zh-CN.md"
+   ],
+   "cite/cite.py --render": [
+    "docs/cite.md",
+    "docs/cite.zh-CN.md"
+   ],
+   "cite/cite.py --selftest": [
+    "docs/cite.md",
+    "docs/cite.zh-CN.md"
+   ],
+   "cite/cite.py --status": [
+    "docs/cite.md",
+    "docs/cite.zh-CN.md"
+   ],
    "compliance/compliance.py --check": [
     "docs/compliance.md",
     "docs/compliance.zh-CN.md"

@@ -68,3 +68,4 @@ R66,issuer/issuer.py,c00d8ef7defda52b320e2300bd6a1153ca51b3739e7c40230b01164798a
 R67,dataset/build.py,a3eb0584f78200b97d6a9b57e5d028d6ca8dcf09f23b4d5475e122d206787eef,UNVERIFIED,python dataset/build.py --check
 R68,institutions/institutions.py,b802843354d27d29b459272aefdef287d79d80a6ebd1855cb4587f4deaf6dde8,UNVERIFIED,python institutions/institutions.py --check
 R69,crossborder/crossborder.py,20345b3d17417b3e805fd291afe5663b0194d49b98371886c7ed5bd669b7a4b8,UNVERIFIED,python crossborder/crossborder.py --check
+R70,cite/cite.py,09ac69092d41975cb4095d27a48d302890ec6ccccbd2c6646be3ea0ea2f9d0f1,UNVERIFIED,python cite/cite.py --check

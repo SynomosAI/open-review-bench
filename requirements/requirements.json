@@ -2378,6 +2378,25 @@
     }
    ],
    "sha256": "20345b3d17417b3e805fd291afe5663b0194d49b98371886c7ed5bd669b7a4b8"
+  },
+  {
+   "id": "R70",
+   "outcome": "O4",
+   "task": "GLOBAL row 4 of the research table read not yet with four words beside it: no DOI and no external anchor. A DOI needs a registration this bench has no account for; an anchor needs only a third party willing to say these bytes existed at a time",
+   "requirement": "cite/cite.json names the version, the release date, the licence, the commit the report was tested at and the digest of that report; cite/anchor/ holds an RFC 3161 token from the DigiCert Timestamp Authority over the report digest, and cite/cite.py --check refuses a citation without title, author, version, date, licence, repository or commit, a licence that is not LICENSE, a commit the report does not name, a report that moved after the anchor, a token missing or mis-hashed or over other bytes, a timestamp that is not in the token or is in the future, signature_verified with no verifier, a DOI with no registration, a how-to-cite line without the version or the digest, and a CITATION.cff that was not re-rendered",
+   "deliverable": "cite/cite.py",
+   "command": "python cite/cite.py --check",
+   "review_scope": "15 cases in --selftest, one per refusal plus the citation as it stands; the anchor is verified for imprint only, and the record says so rather than saying 'verified'",
+   "verdict": "UNVERIFIED",
+   "verification_method": "own run, single operator; the timestamp was issued by an outside authority, the rest was checked here",
+   "reviewed_on": "2026-12-09",
+   "history": [
+    {
+     "on": "2026-12-09",
+     "why": "the citation now carries an independent timestamp over the report digest, taken at 2026-12-08T16:28:02Z, with the imprint checked and the signature explicitly not walked; no DOI is claimed and the field says why"
+    }
+   ],
+   "sha256": "09ac69092d41975cb4095d27a48d302890ec6ccccbd2c6646be3ea0ea2f9d0f1"
   }
  ]
 }

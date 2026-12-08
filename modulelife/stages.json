@@ -1290,6 +1290,21 @@
      "why": "the register exists and is checked against a scan of the tree; the rows describe flows this bench actually makes"
     }
    ]
+  },
+  {
+   "id": "cite",
+   "stage": "EXPERIMENTAL",
+   "since": "2026-12-09",
+   "owner": "the maintainer",
+   "exit_criteria": "somebody with openssl walks the authority's signature over the token and records the verifier and the command, or a registration is made and a real DOI replaces the empty field",
+   "history": [
+    {
+     "on": "2026-12-09",
+     "from": null,
+     "to": "EXPERIMENTAL",
+     "why": "a citation file and an outside timestamp exist and are checked against each other; the signature over the token has not been walked"
+    }
+   ]
   }
  ]
 }

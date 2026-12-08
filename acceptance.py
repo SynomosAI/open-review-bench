@@ -3623,6 +3623,73 @@ def s_crossborder():
     return ok, note, dict(got)
 
 
+def s_cite():
+    """A citation is a claim with a time on it, and every part of it can be checked.
+
+    Row 4 of the research table said no DOI and no external anchor. A DOI needs a registration this
+    bench does not have; an anchor needs a third party willing to say these bytes existed at a time.
+    This station hands the citation fourteen doctored versions of itself and requires each refusal to
+    name what broke: no title, no author, half an author, no version, no date, a licence that is not
+    LICENSE, no commit, a commit the report does not name, a how-to-cite line without the digest,
+    one without the version, a DOI with no registration, a report that moved since the anchor, an
+    anchor record that is gone, and a CITATION.cff that was not re-rendered.
+    """
+    base = os.path.join(HERE, "cite", "cite.json")
+    with open(base, encoding="utf-8") as f:
+        reg = json.load(f)
+    out = os.path.join(HERE, "_acc", "cite")
+    if os.path.isdir(out):
+        shutil.rmtree(out)
+    os.makedirs(out)
+
+    def doctor(label, **over):
+        d = json.loads(json.dumps(reg))
+        d.update(over)
+        path = os.path.join(out, label + ".json")
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(d, f, ensure_ascii=False)
+        return run([PY, os.path.join("cite", "cite.py"), "--check", "--register", path])
+
+    got = {}
+    r = run([PY, os.path.join("cite", "cite.py"), "--check"])
+    got["tree_passes"] = r["rc"] == 0
+    rec = os.path.join(HERE, reg.get("anchor", {}).get("record") or "")
+    rec = json.load(open(rec, encoding="utf-8")) if os.path.exists(rec) else {}
+    st = run([PY, os.path.join("cite", "cite.py"), "--status"])
+    got["status_names_anchor"] = (st["rc"] == 0 and "DigiCert" in st["out"]
+                                  and str(rec.get("digest"))[:12] in st["out"])
+
+    cases = {
+        "no_title": ({"title": ""}, "no title"),
+        "no_author": ({"authors": []}, "no author"),
+        "half_author": ({"authors": [{"family-names": "Zhao"}]}, "given-names"),
+        "no_version": ({"version": ""}, "no version"),
+        "no_date": ({"date_released": ""}, "no date_released"),
+        "wrong_licence": ({"license": "Apache-2.0"}, "LICENSE starts"),
+        "no_commit": ({"commit": ""}, "names no commit"),
+        "other_commit": ({"commit": "0" * 40}, "was tested at"),
+        "how_without_digest": ({"how_to_cite": "Zhao, Steven (2026). Open Review Bench, version 0.19.0"},
+                               "does not carry the report digest"),
+        "how_without_version": ({"how_to_cite": "Zhao, Steven (2026). Open Review Bench, %s"
+                                 % str(rec.get("digest"))[:12]}, "does not carry the version"),
+        "doi_without_registration": ({"doi": "10.5281/zenodo.0000000"}, "no registration behind it"),
+        "moved_report": ({"report": "README.md"}, "timestamp over different bytes"),
+        "anchor_gone": ({"anchor": {"record": "cite/anchor/none.json"}}, "anchor record"),
+        "unrendered": ({"title": "Open Review Bench"}, "differs from the one this citation renders"),
+    }
+    for k, (over, word) in cases.items():
+        rr = doctor(k, **over)
+        got[k] = rr["rc"] != 0 and word in rr["out"]
+
+    s = run([PY, os.path.join("cite", "cite.py"), "--selftest"])
+    got["selftest"] = s["rc"] == 0
+
+    ok = all(got.values())
+    note = (st["out"].strip() + "; fourteen doctored citations are each refused by name; selftest "
+            "15/15" if ok else "; ".join("%s=%s" % kv for kv in got.items()))
+    return ok, note, dict(got)
+
+
 def summary_of(out):
     s = "%d of %d stations passed" % (out["passed"], len(out["stations"]))
     if out.get("skipped"):
@@ -3762,6 +3829,7 @@ def main(argv=None):
     station("a dataset somebody else can load, and a card that says what it cannot prove", s_dataset)
     station("a claim of two institutions needs two of them", s_institutions)
     station("nothing crosses a border unless somebody wrote it down", s_crossborder)
+    station("a citation is a claim with a time on it", s_cite)
     if not a.ci:
         station("pinned theory texts", s_pins)
 

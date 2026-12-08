@@ -359,8 +359,9 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 297 | 2026-12-08T23:44:44+0800 | republished | `sha256:c778a0f1a308` | station 66 added; the report now counts institutions |
 | 298 | 2026-12-09T00:05:20+0800 | republished | `sha256:37fb73c8eea6` | station 66 added; the report now counts institutions |
 | 299 | 2026-12-09T00:22:21+0800 | republished | `sha256:8df04410064d` | station 66 added; the report now counts institutions |
+| 300 | 2026-12-09T00:40:32+0800 | republished | `sha256:0dc47cb31cff` | station 68 added; the report now counts the citation anchor |
 
-299 events, 299 of them publications. A publication without a reason is refused by
+300 events, 300 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections
