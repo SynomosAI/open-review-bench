@@ -399,7 +399,21 @@ def compare(local: dict[str, str], inv: dict,
             "changed": sorted(changed), "eol_only": sorted(eol_only)}
 
 
-def report(res: dict, inv: dict, root: Path | None = None) -> int:
+def cannot_see_the_commit_is_a_refusal(named: list[str] | None, required: bool) -> bool:
+    """Whether a checkout that cannot see the commit it names should be refused.
+
+    There are two honest answers and one dishonest one. Reproduce it: fine. List what disagrees:
+    fine, and it is the answer that contradicts the inventory. Cannot see it: honest about this
+    checkout, but it says nothing about the inventory, and a check that always lands there has
+    never asked the question. So the caller says whether this checkout was supposed to see it; a
+    CI job can fetch the commit it needs and then hold this to "reproduce", while a laptop that
+    cannot reach the network still gets the sentence rather than an invented verdict.
+    """
+    return bool(required and named is None)
+
+
+def report(res: dict, inv: dict, root: Path | None = None,
+           require_reproduce: bool = False) -> int:
     ok = not (res["unpublished"] or res["missing"] or res["changed"])
     print(f"publish parity against {inv['repo']}@{inv['commit'][:7]} "
           f"({inv.get('files')} published files)")
@@ -423,7 +437,11 @@ def report(res: dict, inv: dict, root: Path | None = None) -> int:
     # the inventory was frozen from: it agrees with itself even when the commit it names is another.
     # So the commit is asked separately, and it is the only witness that can contradict the freeze.
     named = reproduces_the_named_commit(inv, root)
-    if named is None:
+    if cannot_see_the_commit_is_a_refusal(named, require_reproduce):
+        print(f"  the commit {inv['commit'][:7]} is not in this history, and this run was asked to "
+              "prove the entries reproduce it: fetch that commit and ask again")
+        ok = False
+    elif named is None:
         print(f"  the commit {inv['commit'][:7]} is not in this history, so whether the entries "
               "reproduce it cannot be checked here")
     else:
@@ -509,6 +527,14 @@ def selftest() -> int:
                               ((tree_of_commit(second, root) or {})["a.md"])[:12])])
         check("a commit this checkout cannot see is said, not passed",
               reproduces_the_named_commit({"commit": "0" * 40, "entries": first_entries}, root) is None)
+        # The sentence above is honest and useless if it is the only answer that ever comes back:
+        # a check that always says "cannot see it" has never asked the question. Two cases keep the
+        # caller in charge of which answer is allowed here.
+        check("a checkout asked to prove the commit is refused when it cannot see it",
+              cannot_see_the_commit_is_a_refusal(None, True))
+        check("a checkout not asked that is not refused, and the sentence stands",
+              not cannot_see_the_commit_is_a_refusal(None, False)
+              and not cannot_see_the_commit_is_a_refusal([], True))
 
         # The commit that broke main on 2026-12-08 left one line behind in `acceptance.py`, and the
         # file stopped parsing: forty-five stations were reported as failing when the truth was that
@@ -623,7 +649,7 @@ def main(argv: list[str]) -> int:
             return 2
         inv = json.loads(INVENTORY.read_text(encoding="utf-8"))
         res = compare(walk_tree(ROOT), inv, walk_tree(ROOT, line_endings_ignored=True))
-        return report(res, inv, ROOT)
+        return report(res, inv, ROOT, require_reproduce="--require-reproduce" in argv)
     print(__doc__)
     return 0
 
