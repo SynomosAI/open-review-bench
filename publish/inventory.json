@@ -1,5 +1,5 @@
 {
- "commit": "c977bfc4c23ec85aa846f223e21277deb719ae0b",
+ "commit": "34bdb03db80bd67b4788b09bb98a8d8c9b6d655b",
  "entries": {
   ".gitattributes": "62d74cb529f59049527238f3fc0ea69139a48a7e",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -327,7 +327,7 @@
   "ip/ip.py": "fb93cf7dfc7d88dc541c6744762380673b87571b",
   "kit/RUN_STRANGER.md": "d459bf51ef699d2677a73f974ea8345d67d0a328",
   "kit/RUN_STRANGER.zh-CN.md": "1e35e0bf50bf6f1876fb225d4c8e849cbfa6491c",
-  "kit/stranger_check.py": "a111a419f4b9ff3d3052ac4511f566db880db01c",
+  "kit/stranger_check.py": "c279c313363d4f0eb080cb74d11b5076dac2192f",
   "known_limitations.md": "2d5bff6276ef0289fd031fd640cbede3c65ec2d3",
   "ledger/blobs/a3b30bc26da2a3b53c2375c0ffda12a6417b3b42b00bfa292e55e05e9cff2da3": "99d7d8898d1c25e549f46ebc757ef228956091b4",
   "ledger/evidence.jsonl": "5d3418143dfd98e36268034456f33a446f5958b3",
@@ -611,11 +611,11 @@
  "files": 606,
  "note": "one fingerprint per published file: the git blob id, taken from the tree at the commit below and computed over the exact bytes, because that is what the tree API reports. A path that differs only by CRLF is counted and printed as a line-ending census, never as drift. The inventory and the ledger are not in their own list: neither can describe bytes the other depends on",
  "previous": {
-  "blob": "fbb6b223614fef9d07a0d923865080edb33c48f4",
-  "commit": "a3172ac3ed884b1d77122db2ba5a95b6f9eae614"
+  "blob": "68e1dd8ac98e61f4a141df3a87be8c8f5f3bcfdf",
+  "commit": "226c0ffad1395bdeca4882b9a0bab53fb9404287"
  },
  "ref": "main",
  "repo": "SynomosAI/open-review-bench",
- "tree": "0abe52b39d85ea84c518b7ad121df288de928ed1",
- "version": 109
+ "tree": "38cf9b7ed813008162cd3bcc908e4b13034c11b3",
+ "version": 110
 }
