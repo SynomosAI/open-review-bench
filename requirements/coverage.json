@@ -1,8 +1,8 @@
 {
-  "note": "72 of 138 scripts are governed by a requirement (74 requirements, two of which name a script another requirement already names); the rest are declared out of scope with a reason.",
+  "note": "75 of 140 scripts are governed by a requirement (79 requirements, four of which name a script another requirement already names); the rest are declared out of scope with a reason.",
   "checked_on": "2026-12-09",
-  "scripts_counted": 139,
-  "governed_by_a_requirement": 74,
+  "scripts_counted": 140,
+  "governed_by_a_requirement": 75,
   "out_of_scope": [
     {
       "path": "ambassador_review.py",
@@ -395,6 +395,6 @@
       "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
     }
   ],
-  "panorama_style_count": 113,
-  "count_disclosure": "139 scripts counted; 74 governed by a requirement; 65 declared out of scope; 113 counted by panorama.py's skip list, which drops uc30 by name"
+  "panorama_style_count": 114,
+  "count_disclosure": "140 scripts counted; 74 governed by a requirement; 65 declared out of scope; 113 counted by panorama.py's skip list, which drops uc30 by name"
 }
