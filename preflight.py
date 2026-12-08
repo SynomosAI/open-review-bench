@@ -197,9 +197,12 @@ def main(argv=None):
         for p in bad:
             print(" - " + p)
         return 1
-    print("%s answers all %d station(s) a CI run asks, in a report written by run %s; %d local-only "
-          "station(s) are outside the comparison; 0 problem(s)"
-          % (report_path.name, ci_count, (report.get("binding") or {}).get("run_id"), local_count))
+    answered = max(0, ci_count - len(waiting))
+    print("%s answers %d of the %d station(s) a CI run asks, in a report written by run %s; "
+          "%d registered as waiting on the next run; %d local-only station(s) are outside the "
+          "comparison; 0 problem(s)"
+          % (report_path.name, answered, ci_count,
+             (report.get("binding") or {}).get("run_id"), len(waiting), local_count))
     return 0
 
 
