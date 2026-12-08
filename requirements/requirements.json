@@ -1980,9 +1980,13 @@
         {
           "on": "2026-12-08",
           "why": "the lessons scan caught a text comparison of days in this file; the dates are parsed now, and the bytes are taken after that fix"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "the parsed-date fix is now the committed version; the hash is taken from the tree that carries it"
         }
       ],
-      "sha256": "703a825f45095fa8bae1790a9b18800598f01d4bbfdc31cf2d7b473c87168686"
+      "sha256": "ff162e94bc7d6688e3209c77cd6801cc5c27bf091a63d850b92f54d230db9516"
     }
   ]
 }

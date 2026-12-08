@@ -324,8 +324,9 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 262 | 2026-12-08T09:37:03+0800 | republished | `sha256:28f0fd187435` | 55 of 55 stations |
 | 263 | 2026-12-08T09:43:14+0800 | republished | `sha256:e95ec5186fa8` | 55 of 55 after the merge |
 | 264 | 2026-12-08T09:54:42+0800 | republished | `sha256:17c396c72f6c` | the dates in the deletion checker are parsed |
+| 265 | 2026-12-08T10:06:33+0800 | republished | `sha256:f80dba61d555` | the requirement that governs the deletion checker names the committed bytes |
 
-264 events, 264 of them publications. A publication without a reason is refused by
+265 events, 265 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections

@@ -12,8 +12,9 @@ Three marks, in order: `draft`, `verified`, `reviewed`. Each names different wor
 | 2026-12-08T09:37:14+0800 | `99833889a1bf` | verified | verified | maintainer | 55 of 55 stations pass on this tree, including the deletion boundary; the report is the one this run wrote, the manifest |
 | 2026-12-08T09:43:20+0800 | `c968fe94397b` | verified | verified | maintainer | 55 of 55 pass after the merge; the report is the one this run wrote, the manifest names its commit, the signature verifi |
 | 2026-12-08T09:54:48+0800 | `a3f79c2988a5` | verified | verified | maintainer | 55 of 55 pass; the deletion checker's dates are parsed after the lessons scan caught them; one operator ran both instrum |
+| 2026-12-08T10:06:39+0800 | `c4f36f6c7ccf` | verified | verified | maintainer | 55 of 55 pass and the requirement governing the deletion checker is bound to the committed bytes; one operator ran both  |
 
-Now: **verified** on `a3f79c2988a5`.
+Now: **verified** on `c4f36f6c7ccf`.
 
 ## What the next mark would cost
 
