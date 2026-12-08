@@ -4,19 +4,19 @@
  "authority": "DigiCert Timestamp Authority",
  "url": "http://timestamp.digicert.com",
  "request": "a TimeStampReq built here: version 1, sha256 messageImprint of the report, certReq true",
- "obtained_at": "2026-12-08T16:42:12Z",
- "gen_time": "2026-12-08T16:42:11Z",
+ "obtained_at": "2026-12-08T17:29:41Z",
+ "gen_time": "2026-12-08T17:29:41Z",
  "digest_algorithm": "sha256",
- "digest": "0dc47cb31cffa2fcf4440750acf18ca492ec2cb9c0f64cdd74afc0024f34f342",
+ "digest": "18e002d8b4e2091d96880a4f8b018bb4bf5e0f5d319493e9721def1e138fe34f",
  "subject": "reports/ORB-REPORT-0001.json",
- "subject_bytes": 22267,
+ "subject_bytes": 22582,
  "token": "cite/anchor/ORB-REPORT-0001.tsr",
- "token_sha256": "2fd245253c0e3226c989f8ede6cc2398be1ac3980f4e2c564cd306cc0192e4c5",
+ "token_sha256": "0f0136ed3b9c33ad6ec8c52dd9c3f2d9e116639cdb253075be71833ef6ab194c",
  "token_bytes": 5995,
  "imprint_matches_report": true,
  "signature_verified": false,
  "verification_note": "the imprint was compared byte for byte against the report, and the timestamp the token carries was read out of it; the authority's own signature over the token was not walked, because this machine has no openssl and this round did not build chain validation. The token is kept as bytes so that somebody with openssl can run `openssl ts -verify` on it",
  "times_seen_in_token": [
-  "20261208164211Z"
+  "20261208172941Z"
  ]
 }

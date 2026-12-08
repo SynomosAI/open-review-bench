@@ -10,9 +10,9 @@ An external anchor needs nothing but a third party willing to say *these bytes e
 
 `cite/anchor/ORB-REPORT-0001.tsr` is an RFC 3161 timestamp token from the **DigiCert Timestamp Authority** over the sha256 of `reports/ORB-REPORT-0001.json`:
 
-- digest `0dc47cb31cffa2fc…`, 22,267 bytes of report
-- the authority answered at **2026-12-08T16:42:11Z**
-- 5,995 bytes of token, kept as bytes, sha256 `2fd245253c0e…`
+- digest `18e002d8b4e2091d…`, 22,582 bytes of report
+- the authority answered at **2026-12-08T17:29:41Z**
+- 5,995 bytes of token, kept as bytes, sha256 `0f0136ed3b9c…`
 - the request was built here by hand — version 1, a sha256 messageImprint of the report, `certReq` true — and posted to `http://timestamp.digicert.com`
 
 What was checked, and what was not, is written in `cite/anchor/ORB-REPORT-0001.anchor.json` rather than implied:
@@ -28,7 +28,7 @@ That distinction is the whole point. A timestamp whose signature nobody walked i
 
 The line a reader actually copies:
 
-> Zhao, Steven (2026). Open Review Bench: a bench that checks its own claims (version 0.19.0), commit 9e8e53e, report digest sha256:0dc47cb31cffbbec, timestamped by the DigiCert Timestamp Authority at 2026-12-08T16:42:11Z. https://github.com/SynomosAI/open-review-bench
+> Zhao, Steven (2026). Open Review Bench: a bench that checks its own claims (version 0.19.0), commit 9e8e53e, report digest sha256:18e002d8b4e2bbb4, timestamped by the DigiCert Timestamp Authority at 2026-12-08T17:29:41Z. https://github.com/SynomosAI/open-review-bench
 
 Three things in it can be checked by anyone with the archive: the commit is the commit the report was tested at, the digest is the report's own digest, and the timestamp is in the token.
 

@@ -1,6 +1,6 @@
 # Test results
 
-Read from `acceptance_report.json` at 2026-12-08T16:20:50+0000; commit `f33773a` as frozen in `publish/inventory.json`.
+Read from `acceptance_report.json` at 2026-12-08T17:28:24+0000; commit `f4d6cf3` as frozen in `publish/inventory.json`.
 
 | # | station | verdict | detail |
 |---|---|---|---|
@@ -19,7 +19,7 @@ Read from `acceptance_report.json` at 2026-12-08T16:20:50+0000; commit `f33773a`
 | 13 | what would make it a pass | PASS | 37 remedies for 37 codes; 0 problems; selftest 5/5 |
 | 14 | garbage is refused, not thrown | PASS | 353 inputs (23 junk carriers, 330 field substitutions), 0 escapes, 0 verdicts outside the four; selftest 5/5 |
 | 15 | packet provenance | PASS | 8 checks |
-| 16 | lifecycle increment | PASS | 298 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report) |
+| 16 | lifecycle increment | PASS | 300 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report) |
 | 17 | lifecycle field mutation | PASS | mutation v1 records_sha256=890cccd06f350dd8 blanks=738 moved=506 silent=2 silent_keys=status,supplier / reverse v1 recor |
 | 18 | plan import | PASS | import self-test 7 checks |
 | 19 | card twins | PASS | 23/23 cards survived their lookalike |
@@ -36,13 +36,13 @@ Read from `acceptance_report.json` at 2026-12-08T16:20:50+0000; commit `f33773a`
 | 30 | the bench finds its own contradictions | PASS | 10 checks, 1 gaps; 10 check(s), 1 gap(s); 0 problem; self-test 7/7 |
 | 31 | evidence survives an edit | PASS | 2 evidence event(s); 0 problem; self-test 11/11 (edited blob, restored blob, retraction, citation after retraction, missing blob, orphan blob) |
 | 32 | report keeps the results apart | PASS | 1 report(s) in reports/; 0 problems; self-test 6/6 (GAP under PASS, PASS without hashes, E4 under maintainer, empty limitations, NOT_RUN under GRANTED) |
-| 33 | a report can be corrected without erasing it | PASS | 298 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report) |
-| 34 | audit describes the run | PASS | 6 audit files, commit 8c11cfe, 66 stations; 0 problems, 32/65 stations agree |
+| 33 | a report can be corrected without erasing it | PASS | 300 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report) |
+| 34 | audit describes the run | PASS | 6 audit files, commit f33773a, 67 stations; 0 problems, 32/66 stations agree |
 | 35 | two machines agree, or someone says why | PASS | 2 run(s), 0 problem(s); self-test 8/8, 2 runs, 36 stations, 36 agree, 0 differ |
 | 36 | failing is not the same as not being able to test | PASS | 11 states, 10 rules, 13 cases; 0 problem; self-test 14/14 |
 | 37 | the capability list is not larger than the evidence | PASS | 22 capabilities, 21 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s) |
-| 38 | a part may not grow without saying what it costs | PASS | 86 modules, 4 core, 38 uncovered, 46 debt; 0 problem; self-test 9/9 |
-| 39 | an asset may not move without a signature | PASS | 648 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11 |
+| 38 | a part may not grow without saying what it costs | PASS | 88 modules, 4 core, 39 uncovered, 47 debt; 0 problem; self-test 9/9 |
+| 39 | an asset may not move without a signature | PASS | 657 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11 |
 | 40 | a requirement may not be called done without evidence | PASS | 81 requirements over 10 briefs; 10 accepted; 0 problem; self-test 8/8, 0 unfrozen |
 | 41 | a report that cannot be checked without us is not a credential | PASS | VERIFIED; signer self-test 10/10; one edited byte refused; a compromised key refused; a retirement dated later still lets the report stand |
 | 42 | a rule may not change without a version and a reason | PASS | rule register, 7 self-checks, one semantics id in checker/register/report, and a moved digest refused |
@@ -53,10 +53,10 @@ Read from `acceptance_report.json` at 2026-12-08T16:20:50+0000; commit `f33773a`
 | 47 | an agent may not author its own legality | PASS | 10 of 10 overreach scenarios refused by the state machine, 8 fixtures, and four broken result files refused on disk; powers separated: false, operator self, receipts 0 |
 | 48 | attention is not adoption | PASS | four fake users refused on disk, a raised verdict refused, twelve ledger rules and six survival rules self-tested; verdict partly demonstrated, not sustainable, 1 yes of 8; external users 0, third-party implementations 0, reuse 0 |
 | 49 | a claim of being better must run | PASS | every one of the 11 peer rows names a check this bench runs, and three broken tables were refused on disk; 29 rows, 11 peer, 0 rows claiming to lack nothing |
-| 50 | a module is where its record says | PASS | 86 entries, 35 STABLE and 51 EXPERIMENTAL, and three broken records were refused on disk; 6 of 6 fixtures refused |
-| 51 | a report must name the commit it ran on | PASS | the report names 5f8e612cdd39, tree clean, run 48095485136, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused |
+| 50 | a module is where its record says | PASS | 88 entries, 35 STABLE and 53 EXPERIMENTAL, and three broken records were refused on disk; 6 of 6 fixtures refused |
+| 51 | a report must name the commit it ran on | PASS | the report names 9e8e53ebc1f4, tree clean, run 48104596549, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused |
 | 52 | the evidence a run stands on is one hashable list | PASS | 30 files (9 input, 19 output, 2 log) hashed as one list, the list hashed in turn; a dropped row and a manifest about another plan refused on disk; 7 cases in the selftest; the tree's own manifest is compared to the tree before the battery, not after it, because the battery rewrites what it lists |
-| 53 | a report does not become reviewed by being written | PASS | 38 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 11 cases in the selftest |
+| 53 | a report does not become reviewed by being written | PASS | 40 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 11 cases in the selftest |
 | 54 | a claim is only as strong as the receipt it names | PASS | 6 claim(s), 2 refused, 0 receipt(s); 0 problem(s); a claim above E2 with no receipt, a hand-written count that disagrees with the file, a receipt signed by an agent and a receipt no claim points at all refused on disk; 16 cases in the selftest |
 | 55 | a deletion is a record, not an absence | PASS | 4 on the floor, 0 tombstone(s), 0 retraction(s); 0 problem(s); a floor file buried, a tombstone with no authorising decision, one signed by a workflow and a published path gone with nothing said all refused on disk; 20 cases in the selftest |
 | 56 | a period nobody checks is a sentence | PASS | 16 class(es), 0 renewal(s); every file in the tree is covered; 0 problem(s); the floor on a clock, a class with no basis, a policy that leaves files undecided and a class that came due all refused on disk; 18 cases in the selftest |
@@ -66,10 +66,11 @@ Read from `acceptance_report.json` at 2026-12-08T16:20:50+0000; commit `f33773a`
 | 60 | a dispute keeps the bytes and the rule that judged them | PASS | 0 dispute(s), 0 problem(s); no evidence, evidence that moved, evidence not in the tree, a rule the register does not have, a stale digest with no day and with the wrong day, a claim too short, no day, an answer that says 'deleted', a report digest that is not the report, a missing signature and the same claim twice all refused on disk, and both controls accepted; 14 cases in the selftest |
 | 61 | a verifier is a person, and not the author | PASS | 0 verification(s), 0 problem(s); a report whose bytes moved, an unpublished key, a signature over other words, no affiliation, no name, a verdict outside the three, no day, a scope too short and the same key twice all refused on disk, and one control accepted; the key that signs reports is refused by fingerprint inside the selftest; 12 cases |
 | 62 | a plain note becomes a dispute, and the rules do not move | PASS | 10/10 checks; a note with no row, an unknown rule, a file that is not in the tree, no report beside a signature and a claim too short all refused before anything is written; an answer saying 'deleted' refused; one note converted with its digests filled in; the shipped template still holds its placeholders and writes nothing; 10 cases |
-| 63 | the report body speaks a second language and carries the same facts | PASS | 9 self-test cases; the page in the tree agrees with the JSON on all 66 stations; a dropped station, an invented one, a flipped result, a digest in no field and a page that does not say which document wins are each refused by name |
+| 63 | the report body speaks a second language and carries the same facts | PASS | 9 self-test cases; the page in the tree agrees with the JSON on all 67 stations; a dropped station, an invented one, a flipped result, a digest in no field and a page that does not say which document wins are each refused by name |
 | 64 | a report names who issued it, and says nobody checked that | PASS | 13 self-test cases; the declaration in the tree agrees with the report; a blank name, a name that could be a person, a basis other than self-declared, a statement that does not admit it, an accredited word with no receipt, a registration number with no registry and a report that disagrees with the register are each refused by name |
 | 65 | a dataset somebody else can load, and a card that says what it cannot prove | PASS | 13 self-test cases; the tables in the tree pass their own check; a sixth status word, a dropped row, a stale hash, a renamed column, a manifest with no commit, a drifting count, a card without its limits section, a card that claims a use and a receipt with no entry are each refused by name |
 | 66 | a claim of two institutions needs two of them | PASS | 0 seats in the register and --status says so in one line; the maintainer key filed as a seat, one key filed twice, a seat that ran nothing, a seat with no jurisdiction, a seat with no scope, the maintainer under a second hat, VERIFIED with no receipt and a register that claims two institutions while holding one are each refused by name; two distinct institutions pass; selftest 13/13 |
 | 67 | nothing crosses a border unless somebody wrote it down | PASS | 7 rows over 11 scanned sites, 5 cross a border, 1 into an unknown country, 1 loopback; an undeclared site, a row with no site, a site claimed twice, a site not in the tree, a destination with no country, an unknown country with no reason, a border typed instead of computed, a conclusion in the basis, a read row whose site can write, a write row with no log and a register with no source jurisdiction are each refused by name; an unknown country with a written reason passes; selftest 15/15 |
+| 68 | a citation is a claim with a time on it | PASS | version 0.19.0, report digest 0dc47cb31cff, anchored by DigiCert Timestamp Authority at 2026-12-08T16:42:11Z (imprint checked, signature not walked); DOI: none claimed; fourteen doctored citations are each refused by name; selftest 15/15 |
 
-67 of 67 stations passed.
+68 of 68 stations passed.
