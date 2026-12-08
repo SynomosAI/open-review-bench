@@ -27,6 +27,13 @@ Kinds, decided by the subject line and nothing else:
 The classifier is a reading of commit subjects, which is a weak instrument and says so: a commit
 whose subject lies is counted wrong. What it does not do is guess from dates or from file paths, both
 of which need the whole tree of a commit that may not be in the clone.
+
+A round is counted once it is closed — once a later round has a commit. The round this file is
+written in is still moving, and the commit that carries the file is one more line in the log, so a
+number that includes that round can never be checked: recording it changes it. That is not a
+concession to CI, it is the same shape as the report's two commits in round 26, one field doing two
+jobs. The open round is written down and not checked, and it becomes checkable the moment the next
+round commits.
 """
 
 import io
@@ -105,15 +112,24 @@ def measure(root=ROOT):
     rounds = parse(git_log(root))
     if not rounds:
         raise SystemExit("no round seen in the log: the measurement would be an empty table")
-    commits = sum(r["commits"] for r in rounds)
-    overhead = sum(r["overhead"] for r in rounds)
+    # A round is counted only once it is closed, i.e. once a later round has a commit. The round the
+    # file is written in is still moving: its census and its render commits come after the write, and
+    # the commit that carries this file is itself one more line in the log. A number that includes
+    # them can never be checked, because the act of recording it changes it. So the open round is
+    # reported and not checked, and it becomes checkable the moment the next round commits.
+    closed = rounds[:-1]
+    open_round = rounds[-1]
+    commits = sum(r["commits"] for r in closed)
+    overhead = sum(r["overhead"] for r in closed)
     doc = {
         "schema": "orb.release-loop/1",
         "measured_from": "git log --pretty=%H\\t%ct\\t%s",
+        "closed_rounds": len(closed),
         "commits": commits,
         "overhead_commits": overhead,
         "overhead_share": round(100.0 * overhead / commits, 1) if commits else 0.0,
-        "rounds": rounds,
+        "rounds": closed,
+        "open_round": {k: open_round[k] for k in ("round", "commits", "overhead", "seconds", "first", "last")},
     }
     return doc
 
@@ -133,6 +149,12 @@ def check(root=ROOT, path=None):
                    % (have.get("commits"), want["commits"]))
     hr = {r["round"]: r for r in have.get("rounds") or []}
     wr = {r["round"]: r for r in want["rounds"]}
+    if have.get("closed_rounds") != want["closed_rounds"]:
+        out.append("the file counts %r closed rounds, the log has %d"
+                   % (have.get("closed_rounds"), want["closed_rounds"]))
+    if (have.get("open_round") or {}).get("round") != want["open_round"]["round"]:
+        out.append("the file's open round is %r, the log's newest round is %r"
+                   % ((have.get("open_round") or {}).get("round"), want["open_round"]["round"]))
     for n in sorted(set(hr) | set(wr)):
         h, w = hr.get(n), wr.get(n)
         if h is None:
@@ -192,17 +214,33 @@ def selftest():
             subprocess.run(["git", "-c", "commit.gpgsign=false", "commit", "-q", "--allow-empty",
                             "-m", subj], cwd=repo, env=env2, check=True)
         doc = measure(repo)
-        c("a real three-commit history measures to one round of three", len(doc["rounds"]) == 1
-          and doc["rounds"][0]["commits"] == 3)
-        c("the share is a percentage of commits", doc["overhead_share"] == round(100.0 * 2 / 3, 1))
+        c("a real three-commit history measures to zero closed rounds", len(doc["rounds"]) == 0
+          and doc["open_round"]["commits"] == 3)
+        # One more commit inside the open round: the file written a moment ago must still pass, or
+        # the measurement can never survive the commit that carries it. This is the failure the
+        # station reported in CI, one commit later than the local tree.
+        env3 = dict(env, GIT_AUTHOR_DATE="2026-12-09T10:09:00+00:00",
+                    GIT_COMMITTER_DATE="2026-12-09T10:09:00+00:00")
+        subprocess.run(["git", "-c", "commit.gpgsign=false", "commit", "-q", "--allow-empty",
+                        "-m", "round 1: render after the census"], cwd=repo, env=env3, check=True)
         path = os.path.join(repo, "loop.json")
         io.open(path, "w", encoding="utf-8", newline="\n").write(json.dumps(doc) + "\n")
-        c("a file that matches the log is accepted", check(repo, path) == [])
+        c("a commit inside the open round does not invalidate the file", check(repo, path) == [])
+        subprocess.run(["git", "-c", "commit.gpgsign=false", "commit", "-q", "--allow-empty",
+                        "-m", "round 2: the next round opens"], cwd=repo, env=env3, check=True)
+        c("the round that closed is in the log and not in the file",
+          any("round 1 is in the log" in x for x in check(repo, path)))
+        doc = measure(repo)
+        c("a closed round becomes checkable", doc["closed_rounds"] == 1
+          and doc["rounds"][0]["round"] == 1 and doc["rounds"][0]["commits"] == 4)
+        c("the share counts the closed rounds only", doc["commits"] == 4)
+        io.open(path, "w", encoding="utf-8", newline="\n").write(json.dumps(doc) + "\n")
+        c("a file that matches the closed rounds is accepted", check(repo, path) == [])
         doc2 = json.loads(json.dumps(doc))
         doc2["rounds"][0]["overhead"] = 0
         io.open(path, "w", encoding="utf-8", newline="\n").write(json.dumps(doc2) + "\n")
-        c("a file whose overhead was edited is refused", any("overhead" in x
-                                                             for x in check(repo, path)))
+        c("a file whose closed round was edited is refused", any("overhead" in x
+                                                                 for x in check(repo, path)))
         os.remove(path)
         c("a missing file is refused, not measured", any("missing" in x for x in check(repo, path)))
     finally:
@@ -219,10 +257,11 @@ def main(argv):
         return selftest()
     if "--measure" in argv or "--emit" in argv:
         doc = write()
-        last = doc["rounds"][-1]
-        print("round %d: %d commits, %d of them the loop, %d seconds; %d rounds, %.1f%% overhead"
+        last = doc["open_round"]
+        print("open round %d: %d commits so far, %d of them the loop, %d seconds; %d closed rounds: "
+              "%d commits, %d the loop, %.1f%% overhead"
               % (last["round"], last["commits"], last["overhead"], last["seconds"],
-                 len(doc["rounds"]), doc["overhead_share"]))
+                 doc["closed_rounds"], doc["commits"], doc["overhead_commits"], doc["overhead_share"]))
         return 0
     bad = check()
     for b in bad:

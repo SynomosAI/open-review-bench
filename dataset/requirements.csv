@@ -77,4 +77,4 @@ R75,cite/cite.py,6f251b29cb1de5033abb618540a584bbb1a5376c79128075bab5fcbd196c372
 R76,converge.py,0c02edbf2b0f387f04470019883057c76160ddc5b0cd4d473b62454bbd1e194b,UNVERIFIED,python converge.py --selftest
 R77,reports/sign.py,0e46ef736fd343ce1fc5c60d399bd830abfa05ba053c7835ee574f8597879078,UNVERIFIED,python reports/sign.py --verify reports/ORB-REPORT-0001.json
 R78,workflows/audit.py,d57fde1822feff504b89216423d1e883e70812398c3b95427ae2408b02e958b7,UNVERIFIED,python workflows/audit.py --selftest
-R79,release/loop.py,394f7a3ebec17f9abac4e8c800e8e1ade0b26a510500d86dc0457eb9e9574db0,UNVERIFIED,python release/loop.py --selftest
+R79,release/loop.py,f1ee871a64b72f43c10079fc766308427ca98bed8055e257d12d5a097686795d,UNVERIFIED,python release/loop.py --selftest
