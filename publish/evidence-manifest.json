@@ -57,7 +57,7 @@
   {
    "role": "input",
    "path": "interop/divergence.json",
-   "sha256": "ebacdcd10eaf18f4e6826fa3fd6664266295450aa201297a3c93678cda0c80f0",
+   "sha256": "ccb2f0b71076ae9aa1de8706a7056df3f8d7201ffedecb962a0f603ee7771d14",
    "bytes": 2113
   },
   {
@@ -117,31 +117,31 @@
   {
    "role": "output",
    "path": "diagnose/self_diagnosis_report.json",
-   "sha256": "b1582be322d28674f31b6cb166ed9e6e7488d3ed9c3a5d7735a7b660c05bbd31",
+   "sha256": "0a4e247f1568a679c85c7281fbb4ca1f874a1c955f9e62418ff5c7b004e15188",
    "bytes": 3828
   },
   {
    "role": "output",
    "path": "diagnose/self_diagnosis_report.md",
-   "sha256": "39307d0139e361e724bedefd929bb5a40f5420cdd1880eb99131a58880f4e574",
+   "sha256": "3b57dd7d8356eb0b5f930e9a486616e6f0e6215956cc195a3e9278e2ea6101e1",
    "bytes": 1531
   },
   {
    "role": "output",
    "path": "diagnose/capability_gap_registry.json",
-   "sha256": "60858f1823f57b31809d143e1ce9949755107744685ab61593d19bd228ff4c07",
+   "sha256": "2a2424d54684ca5f21298268fa8a1738722105e875010d10b68590365c8134bc",
    "bytes": 549
   },
   {
    "role": "output",
    "path": "interop/merged.json",
-   "sha256": "d53dba9ce4fc30487c991a2886c9e0fbe6815f80f1dfa20bc7ed5eec6981dcb8",
+   "sha256": "d404c7b882c8d0648f09de3e402ac74f6ef5b23186b83288a4474a4aab36ca29",
    "bytes": 344
   },
   {
    "role": "output",
    "path": "interop/merged.md",
-   "sha256": "13f64ffbd67a7a1280f804003497ac2d57352817e182d3a0d4392da2a36eb45d",
+   "sha256": "041a2d30f4d4ceec31c2ad03fb8faddb76c8fa62a0296c28fff8c9bc10767fdc",
    "bytes": 1434
   },
   {
@@ -153,8 +153,8 @@
   {
    "role": "output",
    "path": "trust_transparency_report.md",
-   "sha256": "66f5613a11438131b9aed4fe592587929a85f6a33c4db13449a1302abc6e765c",
-   "bytes": 51294
+   "sha256": "00ac4a0c0d8a1fd98b2514fa8ed7483c135645a6ef6401a43273ec25e0384fe9",
+   "bytes": 51460
   },
   {
    "role": "output",
@@ -193,5 +193,5 @@
    "bytes": 30008
   }
  ],
- "manifest_digest": "sha256:4337e04e7aacd291"
+ "manifest_digest": "sha256:d10e48eaca59532f"
 }
