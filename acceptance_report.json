@@ -1,8 +1,8 @@
 {
  "schema": "orb.acceptance/2",
- "at": "2026-12-08T12:25:56+0800",
+ "at": "2026-12-08T12:47:43+0800",
  "binding": {
-  "rule_version": "rules-cb7b1d38",
+  "rule_version": "rules-18240750",
   "rules": [
    {
     "path": "acceptance.py",
@@ -10,7 +10,7 @@
    },
    {
     "path": "requirements/requirements.json",
-    "sha256": "e898c1368907abcfc7fb2322fcebefc2f785f1d75db7e10120aefe68df4a5fc2"
+    "sha256": "9f3c9739bfae721285e00397d7042c09afdab6990f75019928b754d0e4c01228"
    },
    {
     "path": "governance/rule_changes.json",
@@ -26,15 +26,15 @@
   },
   "environment_fingerprint": "env-2f033377",
   "plan_hash": "sha256:46f2b6b46820f7b3",
-  "tested_commit_sha": "0f5e951e6f9a5a6176e82b604653f93f1349006e",
+  "tested_commit_sha": "a422caa22867085eaaa72ed41d760cc2c7c1af2b",
   "tree_dirty": true,
-  "run_id": "local-2026-12-08T12:22:19+0800",
+  "run_id": "local-2026-12-08T12:45:30+0800",
   "workflow": null,
   "ref": null,
   "python": "3.12.10",
   "platform": "win32",
-  "started_at": "2026-12-08T12:22:19+0800",
-  "finished_at": "2026-12-08T12:25:56+0800"
+  "started_at": "2026-12-08T12:45:30+0800",
+  "finished_at": "2026-12-08T12:47:43+0800"
  },
  "status_counts": {
   "PASS": 56,
@@ -275,9 +275,9 @@
    "station": "lifecycle increment",
    "status": "PASS",
    "ok": true,
-   "detail": "276 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "277 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 276,
+    "events": 277,
     "problems": 0
    }
   },
@@ -434,9 +434,9 @@
    "station": "a report can be corrected without erasing it",
    "status": "PASS",
    "ok": true,
-   "detail": "276 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "277 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 276,
+    "events": 277,
     "problems": 0
    }
   },
@@ -644,7 +644,7 @@
    "station": "a report must name the commit it ran on",
    "status": "PASS",
    "ok": true,
-   "detail": "the report names 0f5e951e6f9a, tree clean, run local-2026-12-08T12:15:28+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
+   "detail": "the report names 0f5e951e6f9a, tree dirty, run local-2026-12-08T12:22:19+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
    "extra": {
     "selftest": 0,
     "structure": 0,
@@ -666,7 +666,7 @@
     "files": 29,
     "refused_drop": true,
     "refused_run": true,
-    "tree_problems_at_this_moment": "sha, so the manifest belongs to another run\n29 files (8 input, 19 output, 2 log), subject on f13d286f1e64; 20 problem(s)"
+    "tree_problems_at_this_moment": "t: it changed since the manifest was written\n29 files (8 input, 19 output, 2 log), subject on 0f5e951e6f9a; 1 problem(s)"
    }
   },
   {
@@ -674,11 +674,11 @@
    "station": "a report does not become reviewed by being written",
    "status": "PASS",
    "ok": true,
-   "detail": "13 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 11 cases in the selftest",
+   "detail": "14 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 11 cases in the selftest",
    "extra": {
     "selftest": 0,
     "check": 0,
-    "steps": 13,
+    "steps": 14,
     "refused_jump": true,
     "refused_evidence": true,
     "refused_agent": true

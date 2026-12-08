@@ -1,11 +1,11 @@
 {
- "python": "3.13.18",
+ "python": "3.12.10",
  "implementation": "CPython",
  "platform": "Windows-10-10.0.19045-SP0",
  "machine": "AMD64",
- "commit": "575ede7abf58527534ba3c5baebdab18b020fe23",
+ "commit": "4436430a07f30de59850e48d7e5c29278199985b",
  "commit_source": "publish/inventory.json",
  "generated_by": "audit.py --write",
- "acceptance_at": "2026-12-08T12:25:56+0800",
+ "acceptance_at": "2026-12-08T12:47:43+0800",
  "stations": 56
 }
