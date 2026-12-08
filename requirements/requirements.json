@@ -882,7 +882,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "3c43cbcf027ccba20d4fd662d356c35814370c8fd84c554599154cac660019fc",
+      "sha256": "248728112de3f086cc79f1a1d8a718243b22facd7abe9d4cd0f6df5d70b52c72",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-09",
@@ -1232,6 +1232,10 @@
         {
           "on": "2026-12-09",
           "why": "the citation station it runs grew a page-rewrite assertion, so the file's bytes moved while the station's own contract did not"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "the citation station prints the page-rewrite assertion now, which moves the bytes of the file that runs it"
         }
       ]
     },
@@ -2438,9 +2442,13 @@
         {
           "on": "2026-12-09",
           "why": "the anchor rewrites the three pages that quote it now, and walks the token before returning instead of one command short"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "the citation refuses an abstract that counts stations, so the file differs from the one last reviewed"
         }
       ],
-      "sha256": "de1fb7c9ef9c81d8ac58b415835dbaeb9c13d959241aa89464bc612f7ff02859"
+      "sha256": "6f251b29cb1de5033abb618540a584bbb1a5376c79128075bab5fcbd196c3726"
     },
     {
       "id": "R71",
@@ -2562,7 +2570,7 @@
         "sha256": "de1fb7c9ef9c81d8ac58b415835dbaeb9c13d959241aa89464bc612f7ff02859"
       },
       "status": "EXPERIMENTAL",
-      "sha256": "de1fb7c9ef9c81d8ac58b415835dbaeb9c13d959241aa89464bc612f7ff02859",
+      "sha256": "6f251b29cb1de5033abb618540a584bbb1a5376c79128075bab5fcbd196c3726",
       "reviewed_on": "2026-12-09",
       "history": [
         {
@@ -2572,6 +2580,10 @@
         {
           "on": "2026-12-09",
           "why": "written this round and bound after the commit that carries cite.py's page rewrite; the sha256 it had before the commit was not the file the commit holds"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "the page rewrite grew an abstract rule, so the checked surface of the same file is larger than when it was first bound"
         }
       ]
     }
