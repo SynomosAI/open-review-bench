@@ -4,11 +4,11 @@ Rendered by `python ip/ip.py --render` from git history, `ip/classify.json` and 
 
 | | |
 |---|---|
-| tracked files | 648 |
+| tracked files | 657 |
 | class: generated | 42 |
 | class: licence | 1 |
 | class: manifest | 1 |
-| class: original | 604 |
+| class: original | 613 |
 | licence | MIT, one licence for the whole tree |
 | copyright holder | Steven Zhao |
 
@@ -45,9 +45,9 @@ These are the files whose change is a decision rather than an edit. Each carries
 | asset | sha256 |
 |---|---|
 | LICENSE | `f8d6b50453ec0cf5` |
-| acceptance.py | `aa8fdc0238d4323b` |
-| requirements/requirements.json | `c0cee19682688034` |
-| trust/registry.json | `c2b68c2e441402ae` |
+| acceptance.py | `5d684b67c551217c` |
+| requirements/requirements.json | `eb65eab498e34239` |
+| trust/registry.json | `b4e936f5efa58dac` |
 | trust/keys/report-signing-2026.pub.pem | `b24e8cce3cf4923a` |
 | uncertainty/state_machine.json | `de789a7ec4bcbb26` |
 | ip/classify.json | `87bc4cd050beb6af` |

@@ -1,11 +1,11 @@
 {
  "note": "One row per tracked file: what class it is in, what licence it carries, who first committed it, and for generated files the command that wrote it. Rendered by `python ip/ip.py --render`; --check refuses a stale copy.",
- "files": 648,
+ "files": 657,
  "by_kind": {
   "generated": 42,
   "licence": 1,
   "manifest": 1,
-  "original": 604
+  "original": 613
  },
  "rows": [
   {
@@ -83,6 +83,13 @@
    "kind": "original",
    "licence": "MIT",
    "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "CITATION.cff",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven Zhao",
    "author_email": "zhaoxinghua09@gmail.com"
   },
   {
@@ -550,6 +557,34 @@
    "author_email": "zhaoxinghua09@gmail.com"
   },
   {
+   "path": "cite/anchor/ORB-REPORT-0001.anchor.json",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "cite/anchor/ORB-REPORT-0001.tsr",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "cite/cite.json",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "cite/cite.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
    "path": "claims/CLAIMS.md",
    "kind": "original",
    "licence": "MIT",
@@ -952,6 +987,20 @@
    "kind": "original",
    "licence": "MIT",
    "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "docs/cite.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "docs/cite.zh-CN.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven Zhao",
    "author_email": "zhaoxinghua09@gmail.com"
   },
   {
@@ -2827,6 +2876,20 @@
   },
   {
    "path": "probe.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "project-a/MAPPING.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "project-a/README.md",
    "kind": "original",
    "licence": "MIT",
    "author": "Xinghua Zhao",
