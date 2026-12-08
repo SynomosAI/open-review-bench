@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 221,
+  "count": 224,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -141,6 +141,8 @@
    "docs/report-correction.zh-CN.md",
    "docs/report-fields.md",
    "docs/report-fields.zh-CN.md",
+   "docs/report-language.md",
+   "docs/report-language.zh-CN.md",
    "docs/report-stages.md",
    "docs/report-stages.zh-CN.md",
    "docs/reports.md",
@@ -203,6 +205,7 @@
    "outreach/review-request.zh-CN.md",
    "outreach/tl-database-reading.md",
    "redaction/REDACTION.md",
+   "reports/ORB-REPORT-0001.zh-CN.md",
    "reports/STAGES.md",
    "retention/RETENTION.md",
    "roles-report.md",
@@ -602,7 +605,7 @@
   }
  },
  "commands": {
-  "count": 85,
+  "count": 87,
   "items": {
    "compliance/compliance.py --check": [
     "docs/compliance.md",
@@ -879,6 +882,14 @@
    "reports/report.py --selftest": [
     "docs/reports.md",
     "docs/reports.zh-CN.md"
+   ],
+   "reports/report_zh.py --check": [
+    "docs/report-language.md",
+    "docs/report-language.zh-CN.md"
+   ],
+   "reports/report_zh.py --render": [
+    "docs/report-language.md",
+    "docs/report-language.zh-CN.md"
    ],
    "reports/sign.py --kind --revoke": [
     "docs/key-revocation.md",
