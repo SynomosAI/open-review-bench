@@ -641,7 +641,7 @@
   }
  },
  "commands": {
-  "count": 102,
+  "count": 103,
   "items": {
    "cite/cite.py --anchor": [
     "docs/cite.md",
@@ -660,6 +660,10 @@
     "docs/cite.zh-CN.md"
    ],
    "cite/cite.py --status": [
+    "docs/cite.md",
+    "docs/cite.zh-CN.md"
+   ],
+   "cite/cite.py --sync": [
     "docs/cite.md",
     "docs/cite.zh-CN.md"
    ],

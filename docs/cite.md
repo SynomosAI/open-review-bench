@@ -10,9 +10,9 @@ An external anchor needs nothing but a third party willing to say *these bytes e
 
 `cite/anchor/ORB-REPORT-0001.tsr` is an RFC 3161 timestamp token from the **DigiCert Timestamp Authority** over the sha256 of `reports/ORB-REPORT-0001.json`:
 
-- digest `5aca79e8ece4…`, 23,255 bytes of report
-- the authority answered at **2026-12-08T20:24:27Z**
-- 5,996 bytes of token, kept as bytes, sha256 `0402a3ee4850…`
+- digest `6bb55c160b47…`, 23,606 bytes of report
+- the authority answered at **2026-12-08T21:18:50Z**
+- 5,995 bytes of token, kept as bytes, sha256 `3aa228559d47…`
 - the request was built here by hand — version 1, a sha256 messageImprint of the report, `certReq` true — and posted to `http://timestamp.digicert.com`
 
 What was checked, and what was not, is written in `cite/anchor/ORB-REPORT-0001.anchor.json` rather than implied:
@@ -32,9 +32,17 @@ A timestamp whose signature nobody walked is a record that an outside party answ
 
 The line a reader actually copies:
 
-> Zhao, Steven (2026). Open Review Bench: a bench that checks its own claims (version 0.19.0), commit ec6730d, report digest sha256:5aca79e8ece43f9c, timestamped by the DigiCert Timestamp Authority at 2026-12-08T20:24:27Z. https://github.com/SynomosAI/open-review-bench
+> Zhao, Steven (2026). Open Review Bench: a bench that checks its own claims (version 0.19.0), commit fe296ec, report digest sha256:6bb55c160b479a06, timestamped by the DigiCert Timestamp Authority at 2026-12-08T21:18:50Z. https://github.com/SynomosAI/open-review-bench
 
 Three things in it can be checked by anyone with the archive: the commit is the commit the report was tested at, the digest is the report's own digest, and the timestamp is in the token.
+
+## The numbers are written, not retyped
+
+This page, its Chinese twin and row 4 of the research table in `GLOBAL.md` all quote the same five numbers: the digest prefix, the report's size in bytes, the time the authority answered, the token's size and its sha256, and the commit. Until this round they were retyped by hand each time the report was rebuilt. They were also wrong: all three pages still named `5aca79e8ece4` and 23,255 bytes and the time of the previous round's token, while the report on disk hashed to `6bb55c160b47` and the token taken over it said something else — and `--check` passed, because the checker compared the citation with the record and never looked at the pages that quote it.
+
+So the record is now the only place those numbers are written. `python cite/cite.py --sync` rewrites the three pages from it, anchored on the words around each number rather than on the number itself, so a second run changes nothing. `--anchor` runs it after the walk, which means a fresh timestamp cannot leave three pages saying yesterday's digest. And `--check` compares the pages with what `--sync` would write: a page carrying a number the record does not have is refused, a page that has lost one of the sentences it promised to quote is refused (a reader of it would check less than the record says was checked), and a page that says the signature was walked while the record says it was not is refused — which is the same contradiction with the digits taken out.
+
+`--anchor` also walks the token itself now, through `cite/chain.py`, before it returns. It used to stop one command short: the record it wrote said `signature_verified: false`, and the page said "the signature walked", and the only thing that noticed was `cite/chain.py --check` in the next shell.
 
 ## What the checker refuses
 
@@ -50,8 +58,10 @@ Three things in it can be checked by anyone with the archive: the commit is the 
 - A DOI with no registration behind it.
 - A how-to-cite line that omits the version or the digest prefix, so a copy of it cannot be checked.
 - A `CITATION.cff` on disk that differs from the one `cite.json` renders.
+- A page that quotes the anchor with numbers the record does not have, or that dropped one of the numbers it used to quote.
+- A page that says the signature was walked when the record says it was not.
 
-`--selftest` is 15/15: one case per refusal, plus the citation as it stands and a commit the report does not name.
+`--selftest` is 21/21: one case per refusal, plus the citation as it stands, a commit the report does not name, the three pages as they stand, a page with a retyped digest, a page that lost its timestamp, a page that lost the token's sha256, and the walked-claim contradiction proved in both directions — refused against a record set back to unverified, accepted against the record in the tree.
 
 ## What this cannot do
 
@@ -63,6 +73,7 @@ It cannot make anyone cite the bench. It cannot prove the timestamp authority is
 python cite/cite.py --status
 python cite/cite.py --anchor      # the one step that needs the network
 python cite/cite.py --render
+python cite/cite.py --sync        # the pages that quote the anchor, written from the record
 python cite/cite.py --check
 python cite/cite.py --selftest
 openssl ts -verify -in cite/anchor/ORB-REPORT-0001.tsr -data reports/ORB-REPORT-0001.json -CAfile <digicert-tsa-chain.pem>

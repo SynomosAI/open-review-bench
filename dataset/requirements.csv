@@ -73,3 +73,4 @@ R71,cite/chain.py,000b772f211b567cf925f2e4af28c88eaf96bbff0c60fdbb552fdd0f6d5b06
 R72,records/merkle.py,715b713e4a78b87da616da54629b025973b6b8a75ee30bc50011dd9b1d36f5b0,UNVERIFIED,python records/merkle.py --selftest
 R73,preflight.py,f763bb9a8539bc1a9839db26916ca690a61e915b47399ad5720eaea63dfb1772,UNVERIFIED,python preflight.py --selftest
 R74,converge.py,54413af50ab61e7a492448365a23ef337cabc18d683ec00ab37598207eb7a084,UNVERIFIED,python converge.py --selftest
+R75,cite/cite.py,de1fb7c9ef9c81d8ac58b415835dbaeb9c13d959241aa89464bc612f7ff02859,UNVERIFIED,python cite/cite.py --selftest

@@ -10,9 +10,9 @@ DOI 需要一个这个台架没有账号的注册。写一个 `doi: 10.5281/zeno
 
 `cite/anchor/ORB-REPORT-0001.tsr` 是 **DigiCert 时间戳机构** 对 `reports/ORB-REPORT-0001.json` 的 sha256 签发的 RFC 3161 时间戳令牌：
 
-- 摘要 `5aca79e8ece4…`，报告 23,255 字节
-- 机构应答时间 **2026-12-08T20:24:27Z**
-- 令牌 5,996 字节，按字节保存，sha256 `0402a3ee4850…`
+- 摘要 `6bb55c160b47…`，报告 23,606 字节
+- 机构应答时间 **2026-12-08T21:18:50Z**
+- 令牌 5,995 字节，按字节保存，sha256 `3aa228559d47…`
 - 请求是在本机手写的——版本 1、报告的 sha256 messageImprint、`certReq` 为真——POST 到 `http://timestamp.digicert.com`
 
 校验了什么、没校验什么，写在 `cite/anchor/ORB-REPORT-0001.anchor.json` 里，而不是靠暗示：
@@ -31,9 +31,17 @@ DOI 需要一个这个台架没有账号的注册。写一个 `doi: 10.5281/zeno
 
 读者真正会复制的那一行：
 
-> Zhao, Steven (2026). Open Review Bench: a bench that checks its own claims (version 0.19.0), commit ec6730d, report digest sha256:5aca79e8ece43f9c, timestamped by the DigiCert Timestamp Authority at 2026-12-08T20:24:27Z. https://github.com/SynomosAI/open-review-bench
+> Zhao, Steven (2026). Open Review Bench: a bench that checks its own claims (version 0.19.0), commit fe296ec, report digest sha256:6bb55c160b479a06, timestamped by the DigiCert Timestamp Authority at 2026-12-08T21:18:50Z. https://github.com/SynomosAI/open-review-bench
 
 里面有一样东西，拿到归档的人都能核：commit 是报告被测试的那个 commit，摘要就是报告自己的摘要，时间就在令牌里。
+
+## 这些数字是被写进去的，不是抄进去的
+
+这一页、它的英文孪生页，以及 `GLOBAL.md` 研究表第 4 行，引的是同样五个数字：摘要前缀、报告字节数、机构应答时间、令牌字节数与它的 sha256、以及 commit。在这轮之前，它们每轮由人手抄一遍。它们也确实抄错了：三页都还写着 `5aca79e8ece4`、23,255 字节和上一轮那个时间，而磁盘上的报告已经是 `6bb55c160b47`，对它取的令牌说的又是另一个时间——`--check` 却照样通过，因为检查器只把引用和记录对了一遍，从没看过引用这些数字的页面。
+
+所以现在这些数字只写在一个地方：记录。`python cite/cite.py --sync` 从记录重写这三页，锚定在数字前后的词上而不是数字本身，因此跑第二遍不会有任何变化。`--anchor` 在走完链之后会调用它，一个新的时间戳就不可能留下三页在说昨天的摘要。`--check` 则把页面和 `--sync` 会写出的内容对比：页面带着记录里没有的数字，拒收；页面把它承诺要引的某句话弄丢了，拒收（读者照它核对，能核的就比记录说的少了）；页面说签名走过了而记录说没走过，也拒收——这是同一个矛盾，只是把数字拿掉了。
+
+`--anchor` 现在自己也会走一遍令牌签名（走 `cite/chain.py`）再返回。以前它少走一步：写下的记录说 `signature_verified: false`，而页面说"签名已走"，唯一发现这件事的是下一层 shell 里的 `cite/chain.py --check`。
 
 ## 检查器拒绝什么
 
@@ -49,8 +57,10 @@ DOI 需要一个这个台架没有账号的注册。写一个 `doi: 10.5281/zeno
 - 带 DOI 却没有注册信息。
 - "如何引用"那一行没带版本或摘要前缀，复制出去就无法核对。
 - 磁盘上的 `CITATION.cff` 与 `cite.json` 渲染出来的不一致。
+- 页面引用的锚点数字与记录不符，或把原本要引的某个数字弄丢了。
+- 页面说签名走过，而记录说没走过。
 
-`--selftest` 15/15：每条拒收一个用例，另加树里现在这一份，以及一个报告并不认的 commit。
+`--selftest` 21/21：每条拒收一个用例，另加树里现在这一份、一个报告并不认的 commit、三页现状、一页被改回旧摘要、一页丢了时间、一页丢了令牌 sha256，以及"签名已走"这个矛盾的两面——把记录改回未校验时拒收，对树里的记录则放行。
 
 ## 做不到什么
 
@@ -62,6 +72,7 @@ DOI 需要一个这个台架没有账号的注册。写一个 `doi: 10.5281/zeno
 python cite/cite.py --status
 python cite/cite.py --anchor      # 唯一需要联网的一步
 python cite/cite.py --render
+python cite/cite.py --sync        # 把引用锚点的三页从记录重写一遍
 python cite/cite.py --check
 python cite/cite.py --selftest
 openssl ts -verify -in cite/anchor/ORB-REPORT-0001.tsr -data reports/ORB-REPORT-0001.json -CAfile <digicert-tsa-chain.pem>

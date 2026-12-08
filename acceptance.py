@@ -3634,7 +3634,9 @@ def s_cite():
     name what broke: no title, no author, half an author, no version, no date, a licence that is not
     LICENSE, no commit, a commit the report does not name, a how-to-cite line without the digest,
     one without the version, a DOI with no registration, a report that moved since the anchor, an
-    anchor record that is gone, and a CITATION.cff that was not re-rendered.
+    anchor record that is gone, and a CITATION.cff that was not re-rendered. It then runs the page
+    rewrite, which must find nothing to change: the two cite pages and the row in GLOBAL.md are
+    written from the record, and a stale number is a diff this station refuses.
     """
     base = os.path.join(HERE, "cite", "cite.json")
     with open(base, encoding="utf-8") as f:
@@ -3685,10 +3687,16 @@ def s_cite():
 
     s = run([PY, os.path.join("cite", "cite.py"), "--selftest"])
     got["selftest"] = s["rc"] == 0
+    # The three pages that quote the anchor are rewritten from the record, not retyped. Run that
+    # rewrite here: a page carrying a number the record does not have would be written, and this
+    # station would then fail on the diff rather than pass on prose nobody re-reads.
+    sy = run([PY, os.path.join("cite", "cite.py"), "--sync"])
+    got["pages_already_agreed"] = sy["rc"] == 0 and "already agreed" in sy["out"]
 
     ok = all(got.values())
     note = (st["out"].strip() + "; fourteen doctored citations are each refused by name; selftest "
-            "15/15" if ok else "; ".join("%s=%s" % kv for kv in got.items()))
+            "21/21; the three pages that quote the anchor already carry its numbers" if ok else
+            "; ".join("%s=%s" % kv for kv in got.items()))
     return ok, note, dict(got)
 
 

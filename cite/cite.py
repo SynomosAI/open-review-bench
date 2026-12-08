@@ -29,7 +29,15 @@ What the checker refuses:
   - a DOI with no registration behind it;
   - a "how to cite" line that does not carry the version and the digest prefix, so a reader copying
     it gets something they can check;
-  - a `CITATION.cff` on disk that differs from the one this file renders.
+  - a `CITATION.cff` on disk that differs from the one this file renders;
+  - a page that quotes the anchor with numbers the record does not have, or that dropped one of the
+    numbers it used to quote, so a reader of that page checks less than the record says;
+  - a page that says the signature was walked when the record says it was not, which is the same
+    contradiction as the previous refusal with the number taken out.
+
+The numbers live in one place, `cite/anchor/ORB-REPORT-0001.anchor.json`, and the pages that quote
+them are rewritten from it by `--sync` rather than retyped; `--anchor` runs that after the walk, so a
+new timestamp cannot leave three pages saying yesterday's digest.
 
     python cite/cite.py --status     # one line: version, commit, digest, anchor
     python cite/cite.py --render     # write CITATION.cff from cite.json
@@ -50,7 +58,10 @@ import hashlib
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 from datetime import datetime, timezone
 import urllib.request
 
@@ -102,6 +113,108 @@ def cff_text(doc):
     if doc.get("doi"):
         lines.append('doi: "%s"' % doc["doi"])
     return "\n".join(lines) + "\n"
+
+
+PAGES = ("docs/cite.md", "docs/cite.zh-CN.md", "GLOBAL.md")
+
+# What each page promises to quote. A page that drops one of these still renders, and a reader of
+# it then checks less than the record says was checked, so a missing number is a refusal and not a
+# quieter page.
+PAGE_QUOTES = {
+    "docs/cite.md": ("the digest prefix", "report size", "the time", "token size", "token sha",
+                     "the commit"),
+    "docs/cite.zh-CN.md": ("the digest prefix (zh)", "report size (zh)", "the time", "token size (zh)",
+                           "token sha", "the commit"),
+    "GLOBAL.md": ("the time",),
+}
+
+
+def page_facts(rec, doc):
+    """The numbers the three pages quote, read from the record rather than from the pages."""
+    return {
+        "digest": str(rec.get("digest") or ""),
+        "report_bytes": int(rec.get("subject_bytes") or 0),
+        "gen_time": str(rec.get("gen_time") or ""),
+        "token_sha256": str(rec.get("token_sha256") or ""),
+        "token_bytes": int(rec.get("token_bytes") or 0),
+        "commit": str(doc.get("commit") or ""),
+    }
+
+
+def rewrite_page(text, f):
+    """One page, with every anchor number it quotes replaced by the record's value.
+
+    Every rule is anchored on the words around the number and runs whether or not the number is
+    already right, so applying this twice changes nothing the first pass left — and a rule that
+    matches nothing is reported, because that sentence has gone.
+    """
+    rules = [
+        ("the digest prefix", r"(?<=digest `)[0-9a-f]{8,16}(?=…`)", f["digest"][:12]),
+        ("the digest prefix (zh)", r"(?<=摘要 `)[0-9a-f]{8,16}(?=…`)", f["digest"][:12]),
+        ("report size", r"\d[\d,]* bytes of report", "{:,} bytes of report".format(f["report_bytes"])),
+        ("report size (zh)", r"(?<=报告 )\d[\d,]*(?= 字节)", "{:,}".format(f["report_bytes"])),
+        ("token size", r"\d[\d,]* bytes of token", "{:,} bytes of token".format(f["token_bytes"])),
+        ("token size (zh)", r"(?<=令牌 )\d[\d,]*(?= 字节)", "{:,}".format(f["token_bytes"])),
+        ("token sha", r"(?<=sha256 `)[0-9a-f]{8,16}(?=…`)", f["token_sha256"][:12]),
+        ("the time", r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", f["gen_time"]),
+        ("the commit", r"(?<=commit )[0-9a-f]{7,40}", f["commit"][:7]),
+        ("the digest in the quote", r"(?<=sha256:)[0-9a-f]{8,64}", f["digest"][:16]),
+    ]
+    missing = []
+    for name, pat, val in rules:
+        text, n = re.subn(pat, val, text)
+        if not n:
+            missing.append(name)
+    return text, missing
+
+
+def page_problems(rec, doc, root=ROOT):
+    out = []
+    f = page_facts(rec, doc)
+    if not f["digest"] or not f["gen_time"] or not f["commit"]:
+        return ["the record carries no digest, time or commit, so the pages that quote it cannot be "
+                "checked"]
+    for rel in PAGES:
+        p = os.path.join(root, rel)
+        if not os.path.exists(p):
+            out.append("%s is not in the tree" % rel)
+            continue
+        text = open(p, encoding="utf-8").read()
+        want, missing = rewrite_page(text, f)
+        gone = [m for m in missing if m in PAGE_QUOTES[rel]]
+        if gone:
+            out.append("%s no longer quotes %s; a reader of that page would check less than the "
+                       "record says" % (rel, ", ".join(gone)))
+        elif want != text:
+            out.append("%s quotes the anchor with numbers the record does not have; run --sync" % rel)
+        if not rec.get("signature_verified") and re.search(r"signature (?:is )?walked", text):
+            out.append("%s says the signature was walked and the record says it was not" % rel)
+    return out
+
+
+def sync_pages(doc, root=ROOT):
+    """Rewrite the three pages from the record; refuse if a page stopped saying what it promised."""
+    path = os.path.join(root, doc.get("anchor", {}).get("record") or "")
+    if not os.path.exists(path):
+        raise SystemExit("REFUSED: the anchor record is not in the tree, so there are no numbers to "
+                         "write")
+    rec = json.load(open(path, encoding="utf-8"))
+    f = page_facts(rec, doc)
+    written = []
+    for rel in PAGES:
+        p = os.path.join(root, rel)
+        if not os.path.exists(p):
+            raise SystemExit("REFUSED: %s is not in the tree" % rel)
+        text = open(p, encoding="utf-8").read()
+        want, missing = rewrite_page(text, f)
+        gone = [m for m in missing if m in PAGE_QUOTES[rel]]
+        if gone:
+            raise SystemExit("REFUSED: %s no longer quotes %s; the page has to say it before this "
+                             "tool can keep it true" % (rel, ", ".join(gone)))
+        if want != text:
+            open(p, "w", encoding="utf-8", newline="\n").write(want)
+            written.append(rel)
+    return written
 
 
 def problems(doc, root=ROOT):
@@ -185,6 +298,7 @@ def problems(doc, root=ROOT):
     if rec.get("signature_verified") and not (rec.get("verifier") and rec.get("verify_command")):
         out.append("the record says the signature was verified and names neither the verifier nor "
                    "the command, which is a claim about cryptography nobody ran")
+    out.extend(page_problems(rec, doc, root))
     if doc.get("doi"):
         reg = doc.get("registration") or {}
         if not reg.get("registry") or not reg.get("resolver"):
@@ -221,6 +335,19 @@ def timestamp_request(digest_hex):
     alg = _tlv(0x30, sha256_oid + b"\x05\x00")
     imprint = _tlv(0x30, alg + _tlv(0x04, bytes.fromhex(digest_hex)))
     return _tlv(0x30, b"\x02\x01\x01" + imprint + b"\x01\x01\xff")
+
+
+def walk_record():
+    """Walk the token with this tree's own DER code and let `cite/chain.py` record the result.
+
+    `--anchor` used to stop at a record that said `signature_verified: false`, and the next command
+    that noticed was `cite/chain.py --check`, one shell away. The walk is cheap and local, so a fresh
+    anchor is walked here instead of being described as unwalked in prose that nobody re-reads.
+    """
+    p = subprocess.run([sys.executable, os.path.join(ROOT, "cite", "chain.py"), "--verify", "--write"],
+                       cwd=ROOT, capture_output=True, text=True)
+    tail = (p.stdout + p.stderr).strip().splitlines()
+    return p.returncode == 0, (tail[-1] if tail else "cite/chain.py printed nothing")
 
 
 def anchor(doc, url=TSA_URL):
@@ -272,29 +399,30 @@ def anchor(doc, url=TSA_URL):
         json.dump(rec, f, ensure_ascii=False, indent=1)
         f.write("\n")
 
-    doc = json.loads(json.dumps(doc))
     doc = json.load(open(REGISTER, encoding="utf-8"))
-    old = re.findall(r"[0-9a-f]{12}", str(doc.get("how_to_cite") or ""))
-    how = str(doc.get("how_to_cite") or "")
-    for o in old:
-        if o != digest[:12]:
-            how = how.replace(o, digest[:12])
-            break
-    new_how = str(doc.get("how_to_cite") or "")
-    new_how = re.sub(r"at 20\d\d-\d\d-\d\dT\d\d:\d\d:\d\dZ", "at " + gen, how)
-    doc["how_to_cite"] = new_how
-    doc["anchor"] = {"record": "cite/anchor/ORB-REPORT-0001.anchor.json", "gen_time": gen,
-                     "authority": "DigiCert Timestamp Authority"}
+    commit = str(doc.get("commit") or "")
     if os.path.exists(BINDING):
         b = json.load(open(BINDING, encoding="utf-8")).get("binding") or {}
         if b.get("tested_commit_sha"):
-            doc["commit"] = b["tested_commit_sha"]
+            commit = b["tested_commit_sha"]
+            doc["commit"] = commit
+    how = str(doc.get("how_to_cite") or "")
+    how = re.sub(r"(?<=commit )[0-9a-f]{6,40}", commit[:7] if commit else "unknown", how)
+    how = re.sub(r"(?<=sha256:)[0-9a-f]{8,64}", digest[:16], how)
+    how = re.sub(r"at 20\d\d-\d\d-\d\dT\d\d:\d\d:\d\dZ", "at " + gen, how)
+    doc["how_to_cite"] = how
+    doc["anchor"] = {"record": "cite/anchor/ORB-REPORT-0001.anchor.json", "gen_time": gen,
+                     "authority": "DigiCert Timestamp Authority"}
     with open(REGISTER, "w", encoding="utf-8", newline="\n") as f:
         json.dump(doc, f, ensure_ascii=False, indent=1)
         f.write("\n")
-    return ("anchored %s (%d bytes) by %s at %s; token %d bytes, sha256 %s"
+    walked, note = walk_record()
+    written = sync_pages(doc)
+    return ("anchored %s (%d bytes) by %s at %s; token %d bytes, sha256 %s; %s; %s"
             % (digest[:12], len(raw), "DigiCert", gen, len(tok),
-               hashlib.sha256(tok).hexdigest()[:12]))
+               hashlib.sha256(tok).hexdigest()[:12],
+               ("walked: " + note) if walked else ("WALK NOT RECORDED: " + note),
+               ("rewrote " + ", ".join(written)) if written else "pages already agreed"))
 
 
 def status(doc):
@@ -342,6 +470,42 @@ def selftest():
         anchor={"record": "cite/anchor/none.json"})
     checks["a citation whose CFF was not re-rendered is refused"] = (
         "differs from the one this citation renders" in broken(title="Open Review Bench"))
+
+    rec = json.load(open(ANCHOR, encoding="utf-8"))
+    tmp = tempfile.mkdtemp(prefix="orb-cite-")
+    try:
+        def page_case(rel, mutate):
+            for name in PAGES:
+                dst = os.path.join(tmp, name)
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                shutil.copyfile(os.path.join(ROOT, name), dst)
+            src = os.path.join(tmp, rel)
+            before = open(src, encoding="utf-8").read()
+            open(src, "w", encoding="utf-8", newline="\n").write(mutate(before))
+            return " ".join(page_problems(rec, base, tmp))
+
+        for name in PAGES:
+            dst = os.path.join(tmp, name)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copyfile(os.path.join(ROOT, name), dst)
+
+        checks["pages that agree with the record pass"] = not page_problems(rec, base, tmp)
+        checks["a page that retyped an old digest is refused"] = "numbers the record does not have" in (
+            page_case("docs/cite.md", lambda t: re.sub(r"(?<=digest `)[0-9a-f]{12}", "0" * 12, t, 1)))
+        checks["a page that dropped the time is refused"] = "no longer quotes the time" in (
+            page_case("docs/cite.zh-CN.md",
+                      lambda t: re.sub(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", "some time ago", t)))
+        unwalked = json.loads(json.dumps(rec))
+        unwalked["signature_verified"] = False
+        checks["a page that says the signature was walked is refused when the record says it was "
+               "not"] = "says the signature was walked" in " ".join(
+            page_problems(unwalked, base, tmp))
+        checks["the walked claim is compared with the record, not assumed"] = (
+            "says the signature was walked" not in " ".join(page_problems(rec, base, tmp)))
+        checks["a page that lost the token sha is refused"] = "no longer quotes token sha" in (
+            page_case("docs/cite.md", lambda t: re.sub(r"(?<=sha256 `)[0-9a-f]{12}", "x", t, 1)))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
     ok = sum(1 for v in checks.values() if v)
     for k, v in checks.items():
         print(("  ok   " if v else "  FAIL ") + k)
@@ -356,6 +520,7 @@ def main():
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--anchor", action="store_true")
+    ap.add_argument("--sync", action="store_true")
     ap.add_argument("--register", default=REGISTER)
     a = ap.parse_args()
     if a.selftest:
@@ -367,6 +532,11 @@ def main():
         return
     if a.anchor:
         print(anchor(doc))
+        return
+    if a.sync:
+        written = sync_pages(doc)
+        print("rewrote %s from the anchor record" % (", ".join(written) if written
+                                                     else "nothing; the pages already agreed"))
         return
     if a.status:
         print(status(doc))

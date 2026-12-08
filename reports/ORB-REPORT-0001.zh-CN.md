@@ -8,12 +8,12 @@
 ## 结论
 
 - 项目：`SynomosAI/open-review-bench`
-- 提交：`ea23dff5179ef9aab614632ce039363660be93d2`
-- 站数：70
-- 通过：70
+- 提交：`36a2ee789ecfa5ccad1dda637b88a2cb35cb03a6`
+- 站数：71
+- 通过：71
 - 未通过：0
 - 证据等级：E2
-- 报告时间：2026-12-08T20:16:38+0000
+- 报告时间：2026-12-08T21:15:13+0000
 
 ## 逐站
 
@@ -34,7 +34,7 @@
 | `what would make it a pass` | 通过 | `sha256:15ac5c85477ccb96ddde2b589e6e051bdf9feba3450782f7a9f99d3af01699c3` |
 | `garbage is refused, not thrown` | 通过 | `sha256:054d82209d940958f20226a12cba43d025cf97fc61424d07d5df93064f75965d` |
 | `packet provenance` | 通过 | `sha256:67b44930e408c4b0e846caa8a80b65b692b7cfbf8bf7874cd5803adb82f4c721` |
-| `lifecycle increment` | 通过 | `sha256:a6e2dc1d4061b72147fff98966d7d412e90b40bbb648b1635a817e584db4ad1f` |
+| `lifecycle increment` | 通过 | `sha256:a17f272506649ae656ec353e5066ac1f3e66388c2137a10f4fe148b38c040a67` |
 | `lifecycle field mutation` | 通过 | `sha256:60b4c009dc12c0e3033514824d1ce59f9888970ae40d328cd5a4a18751cae1d5` |
 | `plan import` | 通过 | `sha256:21c53a5aba0a7f79f3f0043742ae68885c09121e47f094794361e86ca0563ab1` |
 | `card twins` | 通过 | `sha256:51f02359786d0c168a634cbb1f2bc4b511a1818aac6de95564447ff61b88953b` |
@@ -51,13 +51,13 @@
 | `the bench finds its own contradictions` | 通过 | `sha256:fe8a0859f5ebc2b876fa24a00582a12961464297d8adaad54b4ed3d81ed10a89` |
 | `evidence survives an edit` | 通过 | `sha256:0bf50f4b546a226c0b7794d4ced28fb8b1696ba49b4665eedbd7303b901e538f` |
 | `report keeps the results apart` | 通过 | `sha256:59a721fcf698f95238c685c5b3e15be5d47bb01edf7095c33a456efddc8756c3` |
-| `a report can be corrected without erasing it` | 通过 | `sha256:a6e2dc1d4061b72147fff98966d7d412e90b40bbb648b1635a817e584db4ad1f` |
-| `audit describes the run` | 通过 | `sha256:a2f870e4f82e8e222c14fb02c84bb4eb1668fb345e0f389af80dfaed5508322d` |
+| `a report can be corrected without erasing it` | 通过 | `sha256:a17f272506649ae656ec353e5066ac1f3e66388c2137a10f4fe148b38c040a67` |
+| `audit describes the run` | 通过 | `sha256:6c5df9ae4cdd51cc3216881c8b161c126abd241b3a7dcd3028131e878d85ea51` |
 | `two machines agree, or someone says why` | 通过 | `sha256:a4c0bc62ba29de57e51e9d527d4fdea4a664d8aa62ed71c02ce970495c58b765` |
 | `failing is not the same as not being able to test` | 通过 | `sha256:6668acacab850a577490c769bd7303725f082e0f13b4e17f51ce1d7f5e72a867` |
 | `the capability list is not larger than the evidence` | 通过 | `sha256:508495f844b50b1dd4b9a4c844759fbd8b5aaac14c2a71b1b590e1f71155de3f` |
-| `a part may not grow without saying what it costs` | 通过 | `sha256:544fe60d839e303077b49aafb80618d4fbc672f825e6d17720904606531638e3` |
-| `an asset may not move without a signature` | 通过 | `sha256:8b23e60c4fe25a5b214d2238f8b8ca62cc76b8d286ad9339dfb97bdf7e4e151f` |
+| `a part may not grow without saying what it costs` | 通过 | `sha256:ed399b3bf4250285b840bdcac18a65b68d09f590beac43304e491fa884682d3e` |
+| `an asset may not move without a signature` | 通过 | `sha256:cd5f0b058c6daa17021256af0b5a6b2321c61a8805f112a90e136550255e4635` |
 | `a requirement may not be called done without evidence` | 通过 | `sha256:3e761d5e88280048311a0d54f92696396af28787a84e4f629ad27f1dd52b528a` |
 | `a report that cannot be checked without us is not a credential` | 通过 | `sha256:6f3e1fd53d5e7b785331ea45fb8e5fcadafd4d8f94e97040169f462db3323da5` |
 | `a rule may not change without a version and a reason` | 通过 | `sha256:856314a03051987f98c962db031e829c5a790e9d5694784b6e91c837f13554ca` |
@@ -68,8 +68,8 @@
 | `an agent may not author its own legality` | 通过 | `sha256:94d32cf27d4dd6a4b82fb499a10ae01d2e19d78374b46710e4ac38ac09f9a5e3` |
 | `attention is not adoption` | 通过 | `sha256:bd2700016c91d7e900e554b1078b27476a297778c965ca454b38545869738fb1` |
 | `a claim of being better must run` | 通过 | `sha256:1d885b62b674d19cbb1875c087b1870a43f1b621ae60b3b8ffb4445d58de4518` |
-| `a module is where its record says` | 通过 | `sha256:2269abcd274ddf9c9f96d4fbe2045447098a32fd15fa5f95c5349aae80cf87da` |
-| `a report must name the commit it ran on` | 通过 | `sha256:0c686f5860c26006cd7c79bc94ae38b7f94127d91d6ab0c8329ca497cceef7b1` |
+| `a module is where its record says` | 通过 | `sha256:e15db0863e1bdf6c15f844093e76bb2eea79266bb1756a26b35021d158b92386` |
+| `a report must name the commit it ran on` | 通过 | `sha256:788ef406d8fc1e08e7d655d4f29cc17fb9870f33dbee37fc7f7e919857c3b65d` |
 | `the evidence a run stands on is one hashable list` | 通过 | `sha256:d789e71e041c5472af8fdf06279bc66ccf5f035f5feaa5017396d2beafae0cd7` |
 | `a report does not become reviewed by being written` | 通过 | `sha256:7424f2522c7d16f7abf12bd9430ba94dfe11cf2b6ea87fc6b4302d8a7f8b87cc` |
 | `a claim is only as strong as the receipt it names` | 通过 | `sha256:1b8b137abe865516315a1abe705f222dc5ddb1cf0b6457818f477d94395e4b16` |
@@ -81,14 +81,15 @@
 | `a dispute keeps the bytes and the rule that judged them` | 通过 | `sha256:de28f2918c07f80a43a3a6d83fbc1c65ddb0a3e417ab08c291de0165a67e5b9f` |
 | `a verifier is a person, and not the author` | 通过 | `sha256:f3eae2a78975b4446099bd0a4382a18d37a5484e6b646c0243ca9fdc2fab16c4` |
 | `a plain note becomes a dispute, and the rules do not move` | 通过 | `sha256:70687575bec3bfb6bccdca20964682cd63bba272072b00f23478b13c6d841616` |
-| `the report body speaks a second language and carries the same facts` | 通过 | `sha256:d597dc3051513c6343ea70fa0edcd9d986373fa9616fe4cb690c44f4e8e16c32` |
+| `the report body speaks a second language and carries the same facts` | 通过 | `sha256:ba27a51cfe1229997816e8b89d5c268534cff6dfb51c10cfc4c3087311c1ef83` |
 | `a report names who issued it, and says nobody checked that` | 通过 | `sha256:34f8d94dce62fdf670a80ca6213a9ebe7d6082d1a54fd3e70afa2be86e95ba39` |
 | `a dataset somebody else can load, and a card that says what it cannot prove` | 通过 | `sha256:684068aab063828dc3963f934b0ac44d59ac05d0cd5e4e8b2e1fea76a59f5990` |
 | `a claim of two institutions needs two of them` | 通过 | `sha256:7841eb7f0602ac6739f1a6a8a48c55afd42942315bf25c97cd540aa05d33955d` |
 | `nothing crosses a border unless somebody wrote it down` | 通过 | `sha256:976b94532f62f338794700d9d0dc02567e7e746fc9fb1f065a48a0ecaee379be` |
-| `a citation is a claim with a time on it` | 通过 | `sha256:aa6d5553ef674b24abd2e6cf4ee4498415469c309bd4e80a1c843922e4f11a7b` |
+| `a citation is a claim with a time on it` | 通过 | `sha256:c3aa1c2f9ca7a0f66b9aa62662149e34c39301c89c18528aaefbb965b7c3682f` |
 | `a timestamp nobody walked is a claim about cryptography` | 通过 | `sha256:e8ce603de41d6cd006c6f8bccf96e3442533043bbbac2023e05485c0365d599b` |
 | `one entry can be proved to a stranger who does not hold the ledger` | 通过 | `sha256:98174cc58f53e3059d175ea08eb01f54b56306a970ac4103ae65f81534963d47` |
+| `the order the derived files are rendered in is written down, not remembered` | 通过 | `sha256:bbc7320bc8094033a201f1569ff180123c7927cbeac72b8217aa0be9d3e85799` |
 
 ## 局限
 
