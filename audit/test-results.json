@@ -1,5 +1,5 @@
 {
- "commit": "99c41031c4694b3687d84f7da3227b4399196450",
+ "commit": "9d8e29cc09be47e2834ba960ca03e832bb31ced3",
  "commit_source": "publish/inventory.json",
  "total": 56,
  "passed": 56,
@@ -12,7 +12,7 @@
    "n": 1,
    "station": "environment",
    "ok": true,
-   "detail": "python 3.12.10, cryptography 49.0.0"
+   "detail": "python 3.14.4, cryptography 51.0.1"
   },
   {
    "n": 2,
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "276 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "283 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -204,13 +204,13 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "276 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "283 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit 1896181, 56 stations; 0 problems, 32/55 stations agree"
+   "detail": "6 audit files, commit c7a02f7, 56 stations; 0 problems, 32/55 stations agree"
   },
   {
    "n": 35,
@@ -240,7 +240,7 @@
    "n": 39,
    "station": "an asset may not move without a signature",
    "ok": true,
-   "detail": "585 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11"
+   "detail": "586 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11"
   },
   {
    "n": 40,
@@ -312,7 +312,7 @@
    "n": 51,
    "station": "a report must name the commit it ran on",
    "ok": true,
-   "detail": "the report names 0f5e951e6f9a, tree clean, run local-2026-12-08T12:15:28+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
+   "detail": "the report names 6baa564c6abc, tree dirty, run local-2026-12-08T13:23:17+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
   },
   {
    "n": 52,
@@ -324,7 +324,7 @@
    "n": 53,
    "station": "a report does not become reviewed by being written",
    "ok": true,
-   "detail": "13 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 11 cases in the selftest"
+   "detail": "19 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 11 cases in the selftest"
   },
   {
    "n": 54,

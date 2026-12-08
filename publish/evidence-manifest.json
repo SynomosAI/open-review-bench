@@ -1,10 +1,10 @@
 {
  "note": "one row per file a run stands on: what it read (input), what it wrote (output), and the record of how the report came to say what it says (log). Recompute a row with sha256sum; recompute the list with publish/manifest.py --check, which hashes 'role<TAB>path<TAB>sha256' in sorted order and compares it with manifest_digest.",
  "subject": {
-  "tested_commit_sha": "0f5e951e6f9a5a6176e82b604653f93f1349006e",
+  "tested_commit_sha": "08191ef92d72c93db2fb52c2bc7622cd39843d78",
   "plan_hash": "sha256:46f2b6b46820f7b3",
-  "rule_version": "rules-cb7b1d38",
-  "environment_fingerprint": "env-2f033377"
+  "rule_version": "rules-6a2700f5",
+  "environment_fingerprint": "env-d4de7712"
  },
  "roles": {
   "input": 8,
@@ -63,31 +63,31 @@
   {
    "role": "output",
    "path": "acceptance_report.json",
-   "sha256": "bb2970c0b11b8cf3455ac6fccd2926d9b210d7bb51ef750cb44b40d14510c748",
-   "bytes": 23134
+   "sha256": "5f0be495acfadb24fb467604bc2d1e336c2d956de6afaa9aeeaf2efd4bdd3ec1",
+   "bytes": 22345
   },
   {
    "role": "output",
    "path": "acceptance_report.md",
-   "sha256": "08e12455aed33910848e7be97cbabd497de27f4574dbbc47b68f9c7fe2c96333",
-   "bytes": 10316
+   "sha256": "5cf99684a9dd5ac6382110f239338fb1ee950c375e85e3bec328e5bbfbd51169",
+   "bytes": 10222
   },
   {
    "role": "output",
    "path": "audit/test-results.json",
-   "sha256": "4956ee71cea0bc3b22cf648077f9fed11cb923f7024bf61a782ce63c1bc6ffb4",
-   "bytes": 12074
+   "sha256": "c54ebf46ff22a755e4a7eb0a16e9612dff9bf775e90068aa2e1de18918646cf6",
+   "bytes": 12073
   },
   {
    "role": "output",
    "path": "audit/test-results.md",
-   "sha256": "b55991f0d8afc80b51b719099f7ac68791b14a93478eef3ae6b169fede4c578e",
-   "bytes": 8833
+   "sha256": "215f322e357c83ae5ef2123b701394b4cf1d87e6ec9b3123d4f9a3c02f552f27",
+   "bytes": 8832
   },
   {
    "role": "output",
    "path": "audit/environment.json",
-   "sha256": "653415cf43d31e4a7a237cdd61ecdcec2f02cf9472c888abfc2ab254d7b36100",
+   "sha256": "50bcb1d69b907de3a723401597718c3f4614d7359eb6a3738fa91048c9b7f1b7",
    "bytes": 326
   },
   {
@@ -99,7 +99,7 @@
   {
    "role": "output",
    "path": "audit/reproducibility-report.md",
-   "sha256": "726e0a4e39bfa4c356e6a52f032e32325595f653377ec486ceaff3b6bf02501a",
+   "sha256": "97f327d5b97ee0c158b134d1161fa52d7432ce74af480155d2526488ced85447",
    "bytes": 1000
   },
   {
@@ -111,19 +111,19 @@
   {
    "role": "output",
    "path": "diagnose/self_diagnosis_report.json",
-   "sha256": "a892cdea889471bb58f5d0058bbefd16a3e5f9bdd1d9165ee2a40e1222bc2fc7",
+   "sha256": "d0b122d94383e45fcbbd53c1731aad19cb6318f805dd4f095ec3612e08483d77",
    "bytes": 3796
   },
   {
    "role": "output",
    "path": "diagnose/self_diagnosis_report.md",
-   "sha256": "cb901c96d6dabd44fd4e12ed2af43391c45e482654ceaca4bd12dbb3c2a63073",
+   "sha256": "a4d62081174c2e3d66f5ff4cae998d194c74441bdaf28f47b769e43f8c28be16",
    "bytes": 1499
   },
   {
    "role": "output",
    "path": "diagnose/capability_gap_registry.json",
-   "sha256": "70741b5d2545783c9106fc3c21c362a885714bfb14a56cd913c1d271ae1131a9",
+   "sha256": "d4e86ed64f03dc22a299de16e458ca6c39d65119cb51969e41c7363bf7628615",
    "bytes": 549
   },
   {
@@ -187,5 +187,5 @@
    "bytes": 11522
   }
  ],
- "manifest_digest": "sha256:dc1bf9a5e514214d"
+ "manifest_digest": "sha256:38cf89266fedac53"
 }
