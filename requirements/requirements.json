@@ -1785,8 +1785,8 @@
       "review_scope": "8 questions, 1 yes and 7 no on this tree; 6 fixtures including a raised verdict and a donor that writes the result; station 49 edits one NO to YES and requires the check to catch it",
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator",
-      "reviewed_on": "2026-12-07",
-      "sha256": "4f970b4ee67649ce7bd3cfb9d36e82a46a2faa41f24d492cec825ff80637849b",
+      "reviewed_on": "2026-12-08",
+      "sha256": "5d0986387cacc48456c4aad7d70808dc47d854899c8b2afa6275fa3a2061cf0d",
       "history": [
         {
           "on": "2026-12-07",
@@ -1807,6 +1807,10 @@
         {
           "on": "2026-12-07",
           "why": "an unpacked archive has no git history, so Q4 is reported as unanswerable there instead of as a disagreement"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "Q4's rule learned to name three checkouts it cannot walk (shallow, missing objects, no history) instead of calling them stale; the reviewed paragraph is unchanged, the new lines only say which checkout this is."
         }
       ]
     },
