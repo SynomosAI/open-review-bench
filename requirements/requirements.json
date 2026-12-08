@@ -874,7 +874,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "0ff3d76562396d1faf87aa3149d04d43c507420cdf81a5e27613313908dec878",
+      "sha256": "56f685d28ad0e869b0aefe48c9ae397c8ea8f61187a574d80c44302376ec12c6",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-09",
@@ -1208,6 +1208,10 @@
         {
           "on": "2026-12-09",
           "why": "round 20 adds station 69 (s_chain) to acceptance.py, so the row is re-signed to the committed bytes"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "acceptance.py gained station 70 and a records station that reads the count off the file instead of retyping six, so the row is signed over the new bytes"
         }
       ]
     },
