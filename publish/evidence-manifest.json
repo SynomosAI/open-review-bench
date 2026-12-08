@@ -15,8 +15,8 @@
   {
    "role": "input",
    "path": "acceptance.py",
-   "sha256": "169111089bbe8bc2c070d1eca3fa06189a05b89deb14bc5b5aa66945a5cf5bb5",
-   "bytes": 166239
+   "sha256": "3b2515470903fdfe4bd8157952074dc2b4aa3369dc0bb38a4b1d64a5139c71bc",
+   "bytes": 166332
   },
   {
    "role": "input",
@@ -27,8 +27,8 @@
   {
    "role": "input",
    "path": "requirements/requirements.json",
-   "sha256": "8e8c7f7e7b293b06cea218cee3d08ed8c787315e015bb65c9c9676bbfecdc7a1",
-   "bytes": 126676
+   "sha256": "2efa2fd5c320329198141823f6b64e6adb159dd33e9aa492bfef322d20116a25",
+   "bytes": 127318
   },
   {
    "role": "input",
@@ -75,19 +75,19 @@
   {
    "role": "output",
    "path": "audit/test-results.json",
-   "sha256": "f069bbb7e751f7847a6d970d3779ef92d995eb9bc4f2d6efa99167327b4f778f",
+   "sha256": "dc6c1d206b8fef22042a8e0be2447eccbc3118cae07ed768add902b29d092b95",
    "bytes": 11652
   },
   {
    "role": "output",
    "path": "audit/test-results.md",
-   "sha256": "3436a3ca2061d01ca82a4254abf0a397bc111a9b1d5674e372e5a0fb19770dd5",
+   "sha256": "ba52be131ee6a9436086d8d24c13834d829d5ec2aca57ba426e581517787a93f",
    "bytes": 8467
   },
   {
    "role": "output",
    "path": "audit/environment.json",
-   "sha256": "4cb9686e90e8f8c9b50b99a835d695af74d084d655d477dcbff999c7183ad487",
+   "sha256": "2357a3a2b71ae2eec246efc2a5004f19810798842c09f10079a72e64c2626b85",
    "bytes": 326
   },
   {
@@ -99,7 +99,7 @@
   {
    "role": "output",
    "path": "audit/reproducibility-report.md",
-   "sha256": "39a8652a28f6fd7e56bf538b437ac2866c9bb14a1bc462c47bb425cfe551b536",
+   "sha256": "0160378aba7750d21e1e23f8f41517793bd1b429cd43728f1a667b6171c15b63",
    "bytes": 1000
   },
   {
@@ -111,19 +111,19 @@
   {
    "role": "output",
    "path": "diagnose/self_diagnosis_report.json",
-   "sha256": "59bce4efccc3dc1fae60985ac6c3391e9d7629b6e06f57edb1f1a752a3627d9d",
+   "sha256": "813693b71de2e9ef238fe29c790bf89cf55a38112ab51c7e89a0c2a92b469381",
    "bytes": 3796
   },
   {
    "role": "output",
    "path": "diagnose/self_diagnosis_report.md",
-   "sha256": "f3732927e4570c55d1148fc25ac7a0635ca1f744e60036095bd48925d341a394",
+   "sha256": "c0f9dca34e5ca5b8305ad9eeb67f98714165ee17d9b29aa90e37f7dd50ddf170",
    "bytes": 1499
   },
   {
    "role": "output",
    "path": "diagnose/capability_gap_registry.json",
-   "sha256": "91ce547dc22827a9354968c54df63453fadb39d98c519debf5d2c15a2af0d42c",
+   "sha256": "81d70c4fda9ced28331a63c24d5ed50096c66790ec632caef120e6b138c6d993",
    "bytes": 549
   },
   {
@@ -187,5 +187,5 @@
    "bytes": 8425
   }
  ],
- "manifest_digest": "sha256:06b333e06889ec65"
+ "manifest_digest": "sha256:11a0aaa231c721ef"
 }

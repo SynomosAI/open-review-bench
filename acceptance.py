@@ -1863,8 +1863,9 @@ def s_engines():
                     "--divergence", os.path.join(HERE, "interop", "divergence.json")])
     refused_gone = f["rc"] != 0 and "were in the last merge and are gone" in (f["out"] + f["err"])
     ok = a["rc"] == 0 and b["rc"] == 0 and c["rc"] == 0 and d["rc"] == 0 and refused_reason and refused_gone and untouched
-    note = ("2 engines on one shape (0 outside, both self and both saying so), 7 + 5 self-checks, "
+    note = ("2 engines on one shape (0 outside, both self and both saying so), 7 + 13 self-checks, "
             "a merge with the written reason removed refused, a merge that dropped an engine refused, "
+            "an explanation with two possible subjects not moved to whichever came first, "
             "and the check left merged.json, merged.md and the history byte-identical"
             if ok else "; ".join(x for x in [(a["out"] + a["err"]).strip()[-80:],
                                              (b["out"] + b["err"]).strip()[-80:],

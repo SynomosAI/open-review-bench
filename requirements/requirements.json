@@ -838,7 +838,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "169111089bbe8bc2c070d1eca3fa06189a05b89deb14bc5b5aa66945a5cf5bb5",
+      "sha256": "3b2515470903fdfe4bd8157952074dc2b4aa3369dc0bb38a4b1d64a5139c71bc",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-08",
@@ -1096,6 +1096,10 @@
         {
           "on": "2026-12-08",
           "why": "acceptance.py gained the deletion station; the bytes are taken after the battery passes with it"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "the station note said 7 + 5 self-checks while merge.py now carries 13; the note is a count a reader checks against the tool, so it was corrected rather than left to drift"
         }
       ]
     },
@@ -1678,7 +1682,7 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator",
       "reviewed_on": "2026-12-08",
-      "sha256": "145b3915768be30581c5eb415dc6a4080dc58b8828e9077b677a5908ec8ed50a",
+      "sha256": "92d44088f5e90034b79b560c8ae14921edff953b4a16dae04c7b3bc889c501ba",
       "history": [
         {
           "on": "2026-12-07",
@@ -1711,6 +1715,10 @@
         {
           "on": "2026-12-08",
           "why": "merge.py groups on subject_canonical and prints which key each group rests on, so a reader can see a pre-1.3.0 report was grouped by bytes"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "merge.py no longer moves an explanation onto whichever unexplained subject the loop met first; with more than one candidate it refuses and names how many there are, because a rekey that picks by set order attaches the account to the wrong bytes, and the selftest now holds both cases: two candidates, no move; one candidate, moved"
         }
       ]
     },

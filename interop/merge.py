@@ -220,19 +220,20 @@ def rekey(div, rs, save=True):
     all, so the refusal keeps its teeth where it is read.
     """
     moved = []
-    used = set(groups(rs))
+    used = sorted(groups(rs))
     for key in [k for k in div if k not in used]:
         entry = div[key]
         if not (entry.get("replaces") or "").strip():
             continue
-        target = None
-        for cand in used:
-            if div.get(cand):
-                continue
-            target = cand
-            break
-        if target is None:
+        candidates = [c for c in used if not div.get(c)]
+        if not candidates:
             continue
+        if len(candidates) > 1:
+            print("an explanation at %s could be about %d subjects (%s); not moved to whichever "
+                  "came first - say which subject it is about" % (
+                      key[:18], len(candidates), ", ".join(c[:18] for c in candidates)))
+            continue
+        target = candidates[0]
         entry = json.loads(json.dumps(entry))
         entry["replaces"] = key
         entry["replaces_note"] = ("moved by --emit from %s onto the bytes this run produced; the "
@@ -345,6 +346,20 @@ def selftest():
     kept = rekey({old: json.loads(json.dumps(theirs))}, rs, save=False)
     cases.append(("a person-written explanation left pinned to a subject nobody reads",
                   list(kept) == [old] and bool(problems(rs, kept)), True))
+    # Two unexplained subjects and one explanation: the loop must not choose between them.
+    def two():
+        return [{"file": "%s.json" % n, "problems": [],
+                 "report": {"subject_canonical": "sha256:" + d * 64, "verdict": v}}
+                for n, d, v in (("one", "5", "pass"), ("two", "6", "FAIL"))]
+    ambiguous = rekey({old: json.loads(json.dumps(mine))}, two(), save=False)
+    cases.append(("an explanation and two possible subjects: not moved to whichever came first",
+                  list(ambiguous) == [old], True))
+    def one():
+        return [{"file": "one.json", "problems": [],
+                 "report": {"subject_canonical": "sha256:" + "7" * 64, "verdict": "pass"}}]
+    moved = rekey({old: json.loads(json.dumps(mine))}, one(), save=False)
+    cases.append(("an explanation and exactly one possible subject: moved onto it",
+                  old not in moved and ("sha256:" + "7" * 64) in moved, True))
     ok = True
     for name, got, expect in cases:
         flag = "ok " if got == expect else "BAD"
