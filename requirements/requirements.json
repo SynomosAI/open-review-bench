@@ -513,10 +513,10 @@
       "task": "the inventory against GitHub",
       "outcome": "O5",
       "deliverable": "publish/tarball_check.py",
-      "sha256": "62263cd52a25320005a92afc7ab63ed850ff4695c240d952f8c841c41a8beed6",
+      "sha256": "c1762b372090e28d0ceb4c0b3d49f3faed975032bc001cb20aaf2151d924ee6d",
       "command": "python publish/tarball_check.py --selftest",
       "verdict": "UNVERIFIED",
-      "reviewed_on": "2026-12-07",
+      "reviewed_on": "2026-12-08",
       "review_scope": "every file served at the frozen commit is hashed and compared with the inventory; line-ending differences are counted separately",
       "verification_method": "own run against GitHub's tarball - a machine agreeing with us about bytes, not a reviewer agreeing about quality",
       "history": [
@@ -559,6 +559,10 @@
         {
           "on": "2026-12-07",
           "why": "the binding is taken over the LF form and the file is now stored as LF, so the digest and the stored bytes say the same thing"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "the checker now says out loud which two files cannot be inside the list they are checked against; before this it called its own design a lie every run, and the ledger made that certain rather than occasional"
         }
       ]
     },

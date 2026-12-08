@@ -3,7 +3,7 @@
  "implementation": "CPython",
  "platform": "Windows-10-10.0.19045-SP0",
  "machine": "AMD64",
- "commit": "b9d8e96bcd59f867a02b6f19e10b441c37d207c8",
+ "commit": "b17d85c73498a88d332aee550f1c5bee7dc030c4",
  "commit_source": "publish/inventory.json",
  "generated_by": "audit.py --write",
  "acceptance_at": "2026-12-08T12:25:56+0800",

@@ -27,8 +27,8 @@
   {
    "role": "input",
    "path": "requirements/requirements.json",
-   "sha256": "b9f729568ad69f12ee5c0f0fa44bd8a8c0c28fec1247db47b8a906a11c663a3f",
-   "bytes": 133339
+   "sha256": "68151ac11e2a1e31509537db50dae32b418a8ecc45c0b8185ecfab554e63a31e",
+   "bytes": 133617
   },
   {
    "role": "input",
@@ -75,19 +75,19 @@
   {
    "role": "output",
    "path": "audit/test-results.json",
-   "sha256": "8d5b35b0646cc558126655f834e97daa59d4bef1cc57e94e3a90b8c55661a16f",
+   "sha256": "795d0fa517b40376737dd24fa7649159df1fadbbf190def3a93e65d68be92b48",
    "bytes": 12074
   },
   {
    "role": "output",
    "path": "audit/test-results.md",
-   "sha256": "f8cf99df589193e49d38f03f5fb26231db2e42f459d39e3cd2b744e5b547ac67",
+   "sha256": "b8cc446eaaa686f5eb4a05f14edb814af96b57042e58e1399df0ab9105a52aeb",
    "bytes": 8833
   },
   {
    "role": "output",
    "path": "audit/environment.json",
-   "sha256": "5d0a641173622cda2f04584e960f42c4cbf811cf741e490a10e4ad90eeb4ccb2",
+   "sha256": "7bad856e0145d2b7a41d1369539c3ffdcef9bdb149efe8a4d782854d59d5e42d",
    "bytes": 326
   },
   {
@@ -99,7 +99,7 @@
   {
    "role": "output",
    "path": "audit/reproducibility-report.md",
-   "sha256": "c9aa9d9e3788611db448de6e868cff0d5ce3f8c0f571db34857e6de71eb090cf",
+   "sha256": "ca93df5cbee75014bf888bf94730da868d4ccae4b301e21a267b33ccfdb8a06b",
    "bytes": 1000
   },
   {
@@ -187,5 +187,5 @@
    "bytes": 11522
   }
  ],
- "manifest_digest": "sha256:9a06527cc58a0ace"
+ "manifest_digest": "sha256:75860b8eb98f5cb3"
 }
