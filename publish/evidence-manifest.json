@@ -15,8 +15,8 @@
   {
    "role": "input",
    "path": "acceptance.py",
-   "sha256": "0a95555d391fd11a9d81629fe52eab1479f710ecb51db135bba18c6fe30cfa2e",
-   "bytes": 185214
+   "sha256": "87430a673a13b7354832effb4f6e7e9c062dec8f33453d51eda8e3c5eb39a3f1",
+   "bytes": 192109
   },
   {
    "role": "input",
@@ -27,8 +27,8 @@
   {
    "role": "input",
    "path": "requirements/requirements.json",
-   "sha256": "06bc13347ac036b81fa7b3d0cc5dbe847f2771ae6bca0266452004f6d42293df",
-   "bytes": 144539
+   "sha256": "9af4c0e190b6dd5a95939d56008e5eeb3f56a4048bfd95310ae6d3879c18a02e",
+   "bytes": 146892
   },
   {
    "role": "input",
@@ -45,13 +45,13 @@
   {
    "role": "input",
    "path": "interop/engines/foreign-minimal.json",
-   "sha256": "0f71491779cf005022aab1be99d6d6ede0fc3ad4ffeabc292e541cbebc7b5b7d",
+   "sha256": "3f14c786340ef4c1ae9bc792f3f6be8f1bccbecc414e5c03672dc926db6216b2",
    "bytes": 2159
   },
   {
    "role": "input",
    "path": "interop/engines/orb-adapter.json",
-   "sha256": "c2d10be03889e2b6d42cba421b4dc65debab03f7c6322d60d6804ed08a5f1ae9",
+   "sha256": "704979cf03393f26e93c58c8007a69d42542570db73fee15f8b676d4c2affb38",
    "bytes": 2582
   },
   {
@@ -117,25 +117,25 @@
   {
    "role": "output",
    "path": "diagnose/self_diagnosis_report.json",
-   "sha256": "98f023131d6e6a96f17c011d1236ca8fc75169ef95f649addd8076cb5c79d4a2",
+   "sha256": "9b20888b3ad074ff8d97dd26934513aa06574b078eefeab1a774b72dc05895f9",
    "bytes": 3796
   },
   {
    "role": "output",
    "path": "diagnose/self_diagnosis_report.md",
-   "sha256": "7ba6693daec2d39dfe39226636c950623488276f8d9e6a700255fcce62ba2371",
+   "sha256": "589eccafe30e358af2de0cf2edb02462ac33fa289273ebf3fb8b3ca9758f00e9",
    "bytes": 1499
   },
   {
    "role": "output",
    "path": "diagnose/capability_gap_registry.json",
-   "sha256": "99c9d716c32ad190c2d9466cbd8678900b04a6f7ff8a468f62b2d0721b27284e",
+   "sha256": "7223bfb34e9d223df9e80b48fc1853791354fbb8900fab552ddc4cd7c90ee36c",
    "bytes": 549
   },
   {
    "role": "output",
    "path": "interop/merged.json",
-   "sha256": "2ae6adc5fd5e35f7b8bcf28f059a7645ff01ad92981c7218b0e87645db0093ee",
+   "sha256": "b0daaacf39265fbe19de9f57d3d7a3b9f3c51a029ffa87711518611d802587e8",
    "bytes": 344
   },
   {
@@ -147,7 +147,7 @@
   {
    "role": "output",
    "path": "trust/registry.json",
-   "sha256": "0a4f5d8ee38356b3b0c7fa19a191ff569d751abb7054725983f18a9e0af8a110",
+   "sha256": "edfcde9720aacaaa2ce7f0df01b6f17c7333ecdbad51b798af8a9ab09a14a460",
    "bytes": 19207
   },
   {
@@ -177,8 +177,8 @@
   {
    "role": "output",
    "path": "reports/STAGES.md",
-   "sha256": "ad2a24a3e2c63aa850a570c5dd4edf09e3b6e6157658a63c902b3a52a6576e41",
-   "bytes": 4696
+   "sha256": "c7f57a8c590514ca01538b4d7d2b05cd324d926403afefb42fd8551a6bde21ad",
+   "bytes": 4818
   },
   {
    "role": "log",
@@ -189,9 +189,9 @@
   {
    "role": "log",
    "path": "reports/stage_steps.jsonl",
-   "sha256": "15bc9d512e0affdf8eeb1230526c7ed3609d3623bde36ed1ab4cf4ac529594d0",
-   "bytes": 16209
+   "sha256": "6270397962dfd15955be93350c191725ed46c8d613f41393fac231c1ce992be4",
+   "bytes": 16855
   }
  ],
- "manifest_digest": "sha256:b95b82141efa641b"
+ "manifest_digest": "sha256:8e0b4ec174f3d463"
 }
