@@ -1197,7 +1197,7 @@ def s_reports():
             "limitations, NOT_RUN under GRANTED, the census commit offered as the measured one, no "
             "census_commit at all, a run the acceptance report never produced)" % (
         m.group(0) if m else "no count: " + (a["out"] or a["err"]).strip()[-120:],
-        sm.group(1) if sm else "?", sm.group(2) if sm else "?")
+        sm.group(1) if sm else "?", sm.group(2) if sm else "?"))
     return ok, note, {"reports": int(m.group(1)) if m else 0,
                       "problems": int(m.group(2)) if m else -1}
 
