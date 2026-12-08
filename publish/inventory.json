@@ -593,8 +593,8 @@
  "files": 588,
  "note": "one fingerprint per published file: the git blob id, taken from the tree at the commit below and computed over the exact bytes, because that is what the tree API reports. A path that differs only by CRLF is counted and printed as a line-ending census, never as drift. The inventory and the ledger are not in their own list: neither can describe bytes the other depends on",
  "previous": {
-  "blob": "ee3128d5bc4fd4fe180f900956b1058e664e3ff5",
-  "commit": "9e94e37db190885bd8ffc3fa2254c84fedfa33eb"
+  "blob": "551766ae3a5ff3b9d04c48cac48e60e9fc445eaa",
+  "commit": "b432572b7604d2e18fbae9a72bf3bf5814a9e93e"
  },
  "ref": "main",
  "repo": "SynomosAI/open-review-bench",
