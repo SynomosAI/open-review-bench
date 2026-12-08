@@ -882,7 +882,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "2cb039e728e373dafffb248ab2b4bd47699771bbe292d0dd479ef5aebdfd59df",
+      "sha256": "3c43cbcf027ccba20d4fd662d356c35814370c8fd84c554599154cac660019fc",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-09",
@@ -1228,6 +1228,10 @@
         {
           "on": "2026-12-09",
           "why": "round 23: the converge station now reads the whole printed plan (run() kept only its tail, so 9 of 11 steps were counted and the station passed anyway) and compares the printed order with converge.STEPS in the source"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "the citation station it runs grew a page-rewrite assertion, so the file's bytes moved while the station's own contract did not"
         }
       ]
     },
@@ -2430,9 +2434,13 @@
         {
           "on": "2026-12-09",
           "why": "cite.py gained --anchor on 2026-12-09 so the timestamp can be re-taken when the report moves; the row is re-sealed to the committed file and no other field changed"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "the anchor rewrites the three pages that quote it now, and walks the token before returning instead of one command short"
         }
       ],
-      "sha256": "f5b2d40cb6a1650e6d5111aa7b4c5ac237a6ee9b0b9ba883455af033e0667386"
+      "sha256": "de1fb7c9ef9c81d8ac58b415835dbaeb9c13d959241aa89464bc612f7ff02859"
     },
     {
       "id": "R71",
@@ -2560,6 +2568,10 @@
         {
           "on": "2026-12-09",
           "why": "written in round 24, after the three pages were found stale in the same round that re-anchored the report; the first version of the page rules missed the Chinese page's '摘要' line and the self-test said so under its own failure, which is why the rules are listed per page rather than once for all three"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "written this round and bound after the commit that carries cite.py's page rewrite; the sha256 it had before the commit was not the file the commit holds"
         }
       ]
     }
