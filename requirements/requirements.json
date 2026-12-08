@@ -882,7 +882,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "4c8ecc0dd335d4e12e435c9f2d607c2b266a54c924c951dc8ce60c51e76d8c7f",
+      "sha256": "3df894aa1bb9e0896a4b44d69f512dc07eb61cc15cd36648a17ac0548a1ea6b1",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-09",
@@ -1244,6 +1244,10 @@
         {
           "on": "2026-12-09",
           "why": "the report station's line now names the three refusals round 26 added, so the sentence a reader sees matches what the self-test proves"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "the parenthesis the previous binding shipped is closed; the file now compiles and the station runs"
         }
       ]
     },
