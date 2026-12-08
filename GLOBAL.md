@@ -33,7 +33,7 @@ today, and `known_limitations.md` is where the ones that matter are argued at le
 |---|---|---|---|
 | 1 | other organisations may use their own engine | part | `interop/` accepts a foreign engine report in format 1.2.0; no outside engine has filed one (`LIM-14`) |
 | 2 | one metadata shape for evidence | have | the binding block: tested commit, run id, plan hash, rule and engine versions, environment, start and end |
-| 3 | the organisation that produced the report is named | not yet | the signature names a key, not an institution |
+| 3 | the organisation that produced the report is named | part | `issuer/issuer.json` names SynomosAI as an individual maintainer account and the signed report carries the block; the block says it is a self-declaration, and nothing has checked the entity against a register |
 | 4 | the source of the rules is named | part | `rule_version` plus the signed entries in `requirements/` |
 | 5 | the verifying organisation is named | part | `verify/` takes a verification only as a named person's own Ed25519 signature over the report digest, their verdict and a scope saying what they checked; the fingerprint must be published in `verify/keys.json`, and the key that signs reports is refused by fingerprint. The register and the key list are both empty: no outside person holds a key here, so nothing has been verified (`LIM-20`) |
 | 6 | technical verification kept apart from institutional recognition | have | every verdict is capped at E2, and `known_limitations.md` says what that cap means |

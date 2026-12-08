@@ -321,7 +321,8 @@
    "path": "dispute",
    "kind": "package",
    "requirements": [
-    "R62"
+    "R62",
+    "R64"
    ],
    "outcomes": [
     "O2"
@@ -329,7 +330,8 @@
    "purpose": "dispute/disputes.jsonl carries one line per dispute: the day, who raised it, the row it is about, the claim verbatim, the evidence as path plus sha256 of the bytes, the rules as id plus digest, the kept copy of the report with its digest and signature, and an answer from open, answered or cannot be answered. The checker recomputes every evidence hash against the file on disk, refuses a rule id the requirement register does not have, refuses a digest that is not the one in force unless the record names superseded with the day and both digests, refuses a claim shorter than forty characters, and refuses an answer containing delete, discard, withdraw, remove or erase",
    "why_here": "GLOBAL row 4.10 read part with the reason beside it: the evidence is kept, but the rule that judged a given row is not a field. A report that says PASS and cannot say which requirement, at which digest, judged the row cannot be argued with -- the other side has to argue against a document whose rule has moved underneath it",
    "contracts": [
-    "python dispute/dispute.py --check"
+    "python dispute/dispute.py --check",
+    "python dispute/from_note.py --selftest"
    ],
    "covered": true
   },
@@ -547,6 +549,17 @@
     "python ip/ip.py --check"
    ],
    "covered": true
+  },
+  {
+   "id": "issuer",
+   "path": "issuer",
+   "kind": "package",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
   },
   {
    "id": "kit",
@@ -892,16 +905,19 @@
    "kind": "package",
    "requirements": [
     "R29",
-    "R32"
+    "R32",
+    "R65"
    ],
    "outcomes": [
-    "O2"
+    "O2",
+    "O3"
    ],
    "purpose": "the supplementary plan (v1.1, task 2) names seven results and forbids one upgrade: GAP, UNKNOWN and NOT_RUN must never become PASS; a report written from a run must recompute its summary from the cases, refuse a PASS case with no input or output hash, refuse E4 under the maintainer, and refuse an empty limitations list",
    "why_here": "a written report keeps the four results apart",
    "contracts": [
     "python reports/lifecycle.py --check",
-    "python reports/report.py --check"
+    "python reports/report.py --check",
+    "python reports/report_zh.py --check"
    ],
    "covered": true
   },

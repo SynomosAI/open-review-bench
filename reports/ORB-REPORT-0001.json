@@ -1,9 +1,9 @@
 {
  "report_id": "ORB-REPORT-0001",
  "project_id": "SynomosAI/open-review-bench",
- "commit_sha": "9682e6c163891393c3699acd9d6f9d8e6f40f6f2",
+ "commit_sha": "602892e1c7da244a22aa82c222f5f9a3fe68b9b4",
  "test_suite": "acceptance",
- "test_engine_version": "acceptance.py as committed at 9682e6c",
+ "test_engine_version": "acceptance.py as committed at 602892e",
  "rule_version": "uc30-record/1.1",
  "execution_environment": {
   "python": "3.12.10",
@@ -20,6 +20,15 @@
   "kind": "maintainer",
   "independent": false,
   "name": "Steven Zhao"
+ },
+ "issuer": {
+  "name": "SynomosAI",
+  "kind": "individual maintainer account",
+  "jurisdiction": "CN",
+  "registration": "none declared",
+  "basis": "self-declared",
+  "statement": "This block is a self-declaration. Nothing in this repository has checked it against a company register, a tax register or a certification body, and a reader who needs a legal entity with standing should not treat it as one. It exists so that a report names who produced it instead of naming only a key.",
+  "declared_on": "2026-12-08"
  },
  "summary": "PASS",
  "cases": [

@@ -109,6 +109,8 @@ A citation there is a reference, not an endorsement — none of those bodies has
 
 `docs/report-language.md` gives the report body a second language the only way it can be given honestly: `reports/ORB-REPORT-0001.zh-CN.md` is rendered from the same JSON, so station ids, results, counts and every digest are copied rather than translated, and the page says in itself that the JSON wins when the two disagree. `reports/report_zh.py --check` refuses a page that drops a station, invents one, flips a result, carries a digest in no field, or names the wrong winner. Chinese page: [docs/report-language.zh-CN.md](docs/report-language.zh-CN.md).
 
+`docs/issuer.md` answers the row that said the signature names a key and not an institution: `issuer/issuer.json` declares the entity a report is issued by — SynomosAI, an individual maintainer account, no registration — and the signed report carries the same block, so the two cannot drift apart unseen. The block has to say `self-declared` and say what was not checked, and `issuer/issuer.py --check` refuses certified, accredited or licensed wording with no outside receipt, and a registration number with no registry named. Chinese page: [docs/issuer.zh-CN.md](docs/issuer.zh-CN.md).
+
 If you disagree with a row, interop/worksheet.json has a box for your verdict: fill it and file it with python interop/file_worksheet.py. See [docs/filing-a-worksheet.md](docs/filing-a-worksheet.md). Filing records that you said it; it does not record that we checked it. interop/filed.jsonl is currently empty.
 
 ### Prerequisites

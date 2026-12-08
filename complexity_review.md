@@ -4,10 +4,10 @@ Measured on 2026-12-08, from `python complexity/complexity.py --check`. This pag
 
 | | count |
 |---|---|
-| packages and root scripts on disk | 81 |
+| packages and root scripts on disk | 82 |
 | covered by at least one requirement | 44 |
-| covered by no requirement (in the debt register) | 37 |
-| core (three or more requirements depend on them) | 3 |
+| covered by no requirement (in the debt register) | 38 |
+| core (three or more requirements depend on them) | 4 |
 | requirements | 65 |
 
 ## Core modules, and the interface that may not drift
@@ -18,6 +18,7 @@ A module is core when three or more requirements run through it, so a change to 
 |---|---|---|
 | interop | R16, R17, R18, R45, R46 | 5 |
 | publish | R14, R53, R54 | 3 |
+| reports | R29, R32, R65 | 3 |
 | uc30 | R19, R22, R23, R24, R25, R26, R27 | 7 |
 
 ## The gate a new part must pass
@@ -56,6 +57,7 @@ These are not failures; they are parts that arrived before the requirement regis
 | gap-cards | package |
 | human_sign.py | script |
 | import_plan.py | script |
+| issuer | package |
 | kit | package |
 | lessons | package |
 | locks.py | script |

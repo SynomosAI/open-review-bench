@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 224,
+  "count": 226,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -103,6 +103,8 @@
    "docs/independence-policy.zh-CN.md",
    "docs/intellectual-property.md",
    "docs/intellectual-property.zh-CN.md",
+   "docs/issuer.md",
+   "docs/issuer.zh-CN.md",
    "docs/key-revocation.md",
    "docs/key-revocation.zh-CN.md",
    "docs/ledger-checkpoint.md",

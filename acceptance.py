@@ -3312,6 +3312,62 @@ def s_note_zh():
     return ok, note, dict(got, stations=len(doc["cases"]))
 
 
+def s_issuer():
+    """A report names who issued it, and says plainly that nobody checked that.
+
+    Row 3 was `not yet` because the signature names a key: an id that is a fact about arithmetic, not a
+    person a reader can ask. The fix is not to invent a legal entity but to write down the claim, mark
+    it self-declared in a field, and refuse the words that would make a self-declaration look like an
+    accreditation. This station writes seven blocks that fail in seven ways and one that should pass.
+    """
+    a = run([PY, os.path.join("issuer", "issuer.py"), "--selftest"])
+    b = run([PY, os.path.join("issuer", "issuer.py"), "--check"])
+    out = os.path.join(HERE, "_acc", "issuer")
+    if os.path.isdir(out):
+        shutil.rmtree(out)
+    os.makedirs(out)
+    with open(os.path.join(HERE, "issuer", "issuer.json"), encoding="utf-8") as f:
+        base = json.load(f)
+
+    def doctor(label, **over):
+        d = dict(base)
+        d.update(over)
+        decl = os.path.join(out, label + ".json")
+        with open(decl, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(d, f, ensure_ascii=False)
+        rep = os.path.join(out, label + ".report.json")
+        with open(rep, "w", encoding="utf-8", newline="\n") as f:
+            json.dump({"issuer": d}, f, ensure_ascii=False)
+        return run([PY, os.path.join("issuer", "issuer.py"), "--check",
+                    "--decl", decl, "--report", rep])
+
+    got = {"selftest": a["rc"] == 0, "tree_agrees": b["rc"] == 0}
+    cases = {
+        "no_name": (doctor("no_name", name=""), "no name"),
+        "person": (doctor("person", name="Steven"), "single word"),
+        "basis": (doctor("basis", basis="registered"), "self-declared"),
+        "no_admission": (doctor("no_admission", statement="Produced by SynomosAI."), "self-declaration"),
+        "accredited": (doctor("accredited", kind="accredited laboratory"), "outside receipt"),
+        "reg": (doctor("reg", registration="91310000MA1FL1234X"), "registry"),
+    }
+    for k, (r, word) in cases.items():
+        got[k] = r["rc"] != 0 and word in r["out"]
+    # a report whose block differs from the register is two claims
+    decl = os.path.join(HERE, "issuer", "issuer.json")
+    split = os.path.join(out, "split.report.json")
+    with open(split, "w", encoding="utf-8", newline="\n") as f:
+        json.dump({"issuer": dict(base, name="Someone Else Ltd")}, f, ensure_ascii=False)
+    r = run([PY, os.path.join("issuer", "issuer.py"), "--check", "--decl", decl, "--report", split])
+    got["split"] = r["rc"] != 0 and "not the declaration on disk" in r["out"]
+    ok = all(got.values())
+    note = ("13 self-test cases; the declaration in the tree agrees with the report; a blank name, a name "
+            "that could be a person, a basis other than self-declared, a statement that does not admit "
+            "it, an accredited word with no receipt, a registration number with no registry and a report "
+            "that disagrees with the register are each refused by name"
+            if ok else "; ".join("%s=%s" % kv for kv in got.items()))
+    return ok, note, dict(got)
+
+
 def summary_of(out):
     s = "%d of %d stations passed" % (out["passed"], len(out["stations"]))
     if out.get("skipped"):
@@ -3447,6 +3503,7 @@ def main(argv=None):
     station("a verifier is a person, and not the author", s_verify)
     station("a plain note becomes a dispute, and the rules do not move", s_note)
     station("the report body speaks a second language and carries the same facts", s_note_zh)
+    station("a report names who issued it, and says nobody checked that", s_issuer)
     if not a.ci:
         station("pinned theory texts", s_pins)
 

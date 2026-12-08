@@ -17,12 +17,12 @@ Every module this repository registers is in one of five stages, and each stage 
 | stage | modules |
 | --- | --- |
 | PROPOSED | 0 |
-| EXPERIMENTAL | 46 |
+| EXPERIMENTAL | 47 |
 | STABLE | 35 |
 | DEPRECATED | 0 |
 | RETIRED | 0 |
 
-81 modules registered, 81 entries, 35 at STABLE and covered by a requirement. The rest are EXPERIMENTAL, and the exit condition on each one is the same sentence, which is honest: nothing needs them yet.
+82 modules registered, 82 entries, 35 at STABLE and covered by a requirement. The rest are EXPERIMENTAL, and the exit condition on each one is the same sentence, which is honest: nothing needs them yet.
 
 ## The record, module by module
 
@@ -45,6 +45,7 @@ Every module this repository registers is in one of five stages, and each stage 
 | `gap-cards` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `human_sign.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `import_plan.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `issuer` | EXPERIMENTAL | 2026-12-08 | the maintainer | somebody who is not the maintainer reads the issuer block and accepts it as naming an entity that could answer for the report, or names the register in which that entity was found |
 | `kit` | EXPERIMENTAL | 2026-12-08 | the maintainer | one outside receipt filed from a stranger's run of kit/stranger_check.py, or a decision that the kit is not the way |
 | `lessons` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `local` | EXPERIMENTAL | 2026-12-08 | the maintainer | a jurisdiction file written by somebody outside this repository is read by the checker and either refused for a stated reason or carried in force, and the citation in it is checked by a reader who can read the law it names |

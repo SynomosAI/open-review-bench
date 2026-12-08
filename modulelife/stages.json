@@ -512,6 +512,21 @@
    ]
   },
   {
+   "id": "issuer",
+   "stage": "EXPERIMENTAL",
+   "since": "2026-12-08",
+   "owner": "the maintainer",
+   "exit_criteria": "somebody who is not the maintainer reads the issuer block and accepts it as naming an entity that could answer for the report, or names the register in which that entity was found",
+   "history": [
+    {
+     "on": "2026-12-08",
+     "from": null,
+     "to": "EXPERIMENTAL",
+     "why": "the declaration and its checker were written this round; the block is a self-declaration of a repository account and nobody has checked it against a register, which is exactly what the block says about itself"
+    }
+   ]
+  },
+  {
    "id": "kit",
    "stage": "EXPERIMENTAL",
    "since": "2026-12-08",

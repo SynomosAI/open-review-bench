@@ -31,6 +31,21 @@ ROOT = os.path.dirname(HERE)
 SCHEMA = os.path.join(HERE, 'report_schema.json')
 ACCEPTANCE = os.path.join(ROOT, 'acceptance_report.json')
 INVENTORY = os.path.join(ROOT, 'publish', 'inventory.json')
+ISSUER = os.path.join(ROOT, 'issuer', 'issuer.json')
+
+
+def issuer():
+    """The entity the report is issued by, as declared in issuer/issuer.json.
+
+    A key id says which arithmetic signed the report. It does not say who is answerable for it, and a
+    report whose only author is a fingerprint leaves a reader with nobody to ask. The block is copied
+    rather than derived, and issuer/issuer.py refuses one that is not honest about being a
+    self-declaration.
+    """
+    try:
+        return json.load(open(ISSUER, encoding='utf-8'))
+    except (OSError, ValueError):
+        return None
 
 
 def schema():
@@ -124,6 +139,7 @@ def make(out):
             'a case result says the station held, not that the check is the right check',
         ],
         'reviewer': {'kind': 'maintainer', 'independent': False, 'name': 'Steven Zhao'},
+        'issuer': issuer(),
         'summary': summarise(cases),
         'cases': cases,
         'evidence_refs': [

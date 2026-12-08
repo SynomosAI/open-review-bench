@@ -17,12 +17,12 @@
 | 阶段 | 模块数 |
 | --- | --- |
 | PROPOSED | 0 |
-| EXPERIMENTAL | 46 |
+| EXPERIMENTAL | 47 |
 | STABLE | 35 |
 | DEPRECATED | 0 |
 | RETIRED | 0 |
 
-共登记 81 个模块，81 条记录，其中 35 个处于 STABLE 且有需求覆盖。其余为 EXPERIMENTAL，它们的退出条件都是同一句话，这一点是诚实的：目前没有东西需要它们。
+共登记 82 个模块，82 条记录，其中 35 个处于 STABLE 且有需求覆盖。其余为 EXPERIMENTAL，它们的退出条件都是同一句话，这一点是诚实的：目前没有东西需要它们。
 
 ## 逐模块记录
 
@@ -45,6 +45,7 @@
 | `gap-cards` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `human_sign.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `import_plan.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `issuer` | EXPERIMENTAL | 2026-12-08 | the maintainer | somebody who is not the maintainer reads the issuer block and accepts it as naming an entity that could answer for the report, or names the register in which that entity was found |
 | `kit` | EXPERIMENTAL | 2026-12-08 | the maintainer | one outside receipt filed from a stranger's run of kit/stranger_check.py, or a decision that the kit is not the way |
 | `lessons` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `local` | EXPERIMENTAL | 2026-12-08 | the maintainer | a jurisdiction file written by somebody outside this repository is read by the checker and either refused for a stated reason or carried in force, and the citation in it is checked by a reader who can read the law it names |

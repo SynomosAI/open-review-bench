@@ -396,6 +396,15 @@
    "exit": "write the requirement that names it, or fold it into a module that has one",
    "review_by": "2027-03-01",
    "source": "module"
+  },
+  {
+   "id": "DEBT-MOD-ISSUER",
+   "module": "issuer",
+   "what": "no requirement names this part; it is in the tree and in no promise",
+   "cost": "a part nobody asked for is a part nobody will notice breaking",
+   "exit": "write the requirement that names it, or fold it into a module that has one",
+   "review_by": "2027-03-01",
+   "source": "module"
   }
  ]
 }
