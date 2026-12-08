@@ -4,20 +4,20 @@
  "authority": "DigiCert Timestamp Authority",
  "url": "http://timestamp.digicert.com",
  "request": "a TimeStampReq built here: version 1, sha256 messageImprint of the report, certReq true",
- "obtained_at": "2026-12-08T17:29:41Z",
- "gen_time": "2026-12-08T17:29:41Z",
+ "obtained_at": "2026-12-08T18:41:44Z",
+ "gen_time": "2026-12-08T18:41:44Z",
  "digest_algorithm": "sha256",
  "digest": "18e002d8b4e2091d96880a4f8b018bb4bf5e0f5d319493e9721def1e138fe34f",
  "subject": "reports/ORB-REPORT-0001.json",
  "subject_bytes": 22582,
  "token": "cite/anchor/ORB-REPORT-0001.tsr",
- "token_sha256": "0f0136ed3b9c33ad6ec8c52dd9c3f2d9e116639cdb253075be71833ef6ab194c",
+ "token_sha256": "6c1f3b0ecc23441e35c892370d2781c7efbb1c5946dd7bf789147863e235e4ba",
  "token_bytes": 5995,
  "imprint_matches_report": true,
  "signature_verified": true,
  "verification_note": "walked by cite/chain.py: the TSTInfo's messageImprint equals the report's sha256, the signed attributes carry a messageDigest over the encapsulated TSTInfo, the signature over those attributes verifies under a certificate in the token, and that certificate chains through one intermediate to the root pinned in cite/anchor/ca/. The certificate's EKU is timestamping only. What is still not established: that the root is the one the world trusts (it is the one pinned here, and its fingerprint is recorded), and that the authority's clock is right.",
  "times_seen_in_token": [
-  "20261208172941Z"
+  "20261208184144Z"
  ],
  "verifier": "cite/chain.py, run on this machine",
  "verify_command": "python cite/chain.py --verify",
@@ -30,6 +30,9 @@
  "eku": [
   "1.3.6.1.5.5.7.3.8"
  ],
+ "root": "DigiCertTrustedRootG4.crt",
+ "root_fingerprint": "552f7bdcf1a7af9e6ce672017f4f12abf77240c78e761ac203d1d9d20ac89988",
+ "signer_fingerprint": "2da09da7f4131f9fe72db6c5e6e9c9656755af043f1ea742cc0d2120e141ebfc",
  "chain": {
   "root": "DigiCertTrustedRootG4.crt",
   "root_fingerprint_sha256": "552f7bdcf1a7af9e6ce672017f4f12abf77240c78e761ac203d1d9d20ac89988",
@@ -53,8 +56,5 @@
  "openssl_cross_check": {
   "ran": false,
   "why": "openssl is not on PATH here"
- },
- "root": "DigiCertTrustedRootG4.crt",
- "root_fingerprint": "552f7bdcf1a7af9e6ce672017f4f12abf77240c78e761ac203d1d9d20ac89988",
- "signer_fingerprint": "2da09da7f4131f9fe72db6c5e6e9c9656755af043f1ea742cc0d2120e141ebfc"
+ }
 }

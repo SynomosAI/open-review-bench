@@ -1,9 +1,9 @@
 {
  "note": "one row per file a run stands on: what it read (input), what it wrote (output), and the record of how the report came to say what it says (log). Recompute a row with sha256sum; recompute the list with publish/manifest.py --check, which hashes 'role<TAB>path<TAB>sha256' in sorted order and compares it with manifest_digest.",
  "subject": {
-  "tested_commit_sha": "ca7af072e5cdf488bb3220e05ffe0ff7953594fd",
-  "plan_hash": "sha256:0f64c2eedf407118",
-  "rule_version": "rules-7f0343bd",
+  "tested_commit_sha": "8a24ae6ae4894dd7f513cfe70650a26fac964315",
+  "plan_hash": "sha256:3eba0147c4b0ac87",
+  "rule_version": "rules-cfc0b87f",
   "environment_fingerprint": "env-d4de7712"
  },
  "roles": {
@@ -69,14 +69,14 @@
   {
    "role": "output",
    "path": "acceptance_report.json",
-   "sha256": "b7da44e6c99c3652c2891cc271dd516e0f1a118834a3a38379686352040f6b50",
-   "bytes": 31859
+   "sha256": "278dcc27b0724c3756ebcb5d85ee5201575a8593046e8ac806fc080dd0a5fad3",
+   "bytes": 32915
   },
   {
    "role": "output",
    "path": "acceptance_report.md",
-   "sha256": "910aff1353066222bca093e3f1c3b2d2b39e243a874e76b8bb640c0d165f75ed",
-   "bytes": 15046
+   "sha256": "d91004f0ecce849b8ed76428c4ae0e94a73a9a00b835dc60916f39f1a804ff53",
+   "bytes": 15339
   },
   {
    "role": "output",
@@ -117,20 +117,20 @@
   {
    "role": "output",
    "path": "diagnose/self_diagnosis_report.json",
-   "sha256": "24e5c4d8b7cee4e38e8aa864c5177928055324593cde375ffaf29cc840982b8c",
-   "bytes": 3828
+   "sha256": "5d23d7e669c4289355a8cb3ea7740f2242b18b7581ed64191a63f3e58a795678",
+   "bytes": 4723
   },
   {
    "role": "output",
    "path": "diagnose/self_diagnosis_report.md",
-   "sha256": "cf10a3a06e1aa43a45e6259e834bef003bf81e19a61ef4eec0f70f2180bcb5d9",
-   "bytes": 1531
+   "sha256": "517d08f7002bf67121a10716d025b9ed47d4896b48539a296d39e58a45be7018",
+   "bytes": 1650
   },
   {
    "role": "output",
    "path": "diagnose/capability_gap_registry.json",
-   "sha256": "15c3b0ffef49e8233a5c158979cff61974e4bd5a6c4e18f2557558e31334124e",
-   "bytes": 549
+   "sha256": "ceeb045cb0ef7c5b992d52f362b53814a33a9be10f500ccce949ce90b2bcbab0",
+   "bytes": 1273
   },
   {
    "role": "output",
@@ -193,5 +193,5 @@
    "bytes": 30008
   }
  ],
- "manifest_digest": "sha256:d85b6883a8603583"
+ "manifest_digest": "sha256:707e3e0f15027ce2"
 }
