@@ -351,7 +351,7 @@
       "task": "outward surface declaration",
       "outcome": "O4",
       "deliverable": "outward_check.py",
-      "sha256": "2424220b0bac1ba4e6b130a5f262def2305cadc004be54b5f18f40ffa778f1d1",
+      "sha256": "f7405e99c9f5acad2c361dea292679888785af6b255367f976d6badc21c963d9",
       "command": "python outward_check.py --check",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-08",
@@ -377,6 +377,10 @@
         {
           "on": "2026-12-08",
           "why": "outward_check.py now counts a command only inside a code block, so 72 sentences that mentioned a command stop being declared as something a stranger can type; the selftest holds two synthetic cases so the rule is tested without the repository containing the case"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "the checker now names the correction it absorbed: the declared command count fell from 140 to 67 on 2026-12-08 when the rule changed, and a count that moves without being named is the silence this requirement forbids"
         }
       ]
     },
