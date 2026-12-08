@@ -21,6 +21,7 @@ Three marks, in order: `draft`, `verified`, `reviewed`. Each names different wor
 | 2026-12-08T15:53:32+0800 | `08191ef92d72` | verified | verified | seat:maintainer-0900 | the local layer landed and the battery is green at 57 stations |
 | 2026-12-08T16:24:49+0800 | `feb31983b4dc` | verified | verified | seat:maintainer-0900 | CI run 48018927857 on feb3198 is green at 57 stations |
 | 2026-12-08T16:25:34+0800 | `feb31983b4dc` | verified | verified | seat:maintainer-0900 | the manifest now names the run this report quotes |
+| 2026-12-08T16:45:39+0800 | `feb31983b4dc` | verified | verified | seat:maintainer-0900 | the redaction layer landed and the battery is green at 58 stations |
 
 Now: **verified** on `feb31983b4dc`.
 

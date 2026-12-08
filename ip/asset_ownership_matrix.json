@@ -1,11 +1,11 @@
 {
  "note": "One row per tracked file: what class it is in, what licence it carries, who first committed it, and for generated files the command that wrote it. Rendered by `python ip/ip.py --render`; --check refuses a stale copy.",
- "files": 597,
+ "files": 603,
  "by_kind": {
   "generated": 40,
   "licence": 1,
   "manifest": 1,
-  "original": 555
+  "original": 561
  },
  "rows": [
   {
@@ -1303,6 +1303,20 @@
    "licence": "MIT",
    "author": "Xinghua Zhao",
    "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "docs/redaction.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven",
+   "author_email": "zhaoxinghao09@gmail.com"
+  },
+  {
+   "path": "docs/redaction.zh-CN.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven",
+   "author_email": "zhaoxinghao09@gmail.com"
   },
   {
    "path": "docs/remedies.md",
@@ -2707,6 +2721,34 @@
    "licence": "MIT",
    "author": "Xinghua Zhao",
    "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "redaction/REDACTION.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven",
+   "author_email": "zhaoxinghao09@gmail.com"
+  },
+  {
+   "path": "redaction/policy.json",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven",
+   "author_email": "zhaoxinghao09@gmail.com"
+  },
+  {
+   "path": "redaction/records.jsonl",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven",
+   "author_email": "zhaoxinghao09@gmail.com"
+  },
+  {
+   "path": "redaction/redaction.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven",
+   "author_email": "zhaoxinghao09@gmail.com"
   },
   {
    "path": "remote-pins.json",
