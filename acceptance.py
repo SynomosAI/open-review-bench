@@ -1011,8 +1011,10 @@ def s_records():
     p = os.path.join(HERE, "records", "all.jsonl")
     rows = [json.loads(l) for l in open(p, encoding="utf-8") if l.strip()]
     prevs = [r.get("prev") for r in rows]
-    ok = len(rows) == 6 and sum(1 for x in prevs if x) == 5  # row 1 is the genesis, it has no prev
-    return ok, "%d records, genesis + 5 chained" % len(rows), {"subjects": sorted({r.get("subject") for r in rows})}
+    # The count is read off the file, not retyped: what this station asserts is the shape (one genesis,
+    # every other row pointing at the digest before it), not that the ledger still holds six entries.
+    ok = bool(rows) and prevs[0] is None and all(prevs[i] for i in range(1, len(rows)))
+    return ok, "%d records, genesis + %d chained" % (len(rows), len(rows) - 1), {"subjects": sorted({r.get("subject") for r in rows})}
 
 
 def s_uc30():
@@ -3855,6 +3857,101 @@ def s_chain():
     }
 
 
+def s_merkle_ledger():
+    """Can one entry be proved to someone who does not hold the ledger?
+
+    A prefix hash asks the reader to keep every line, which is a strange thing to ask of a stranger.
+    `records/merkle.py` builds an RFC 6962 tree over the ledger lines and `records/checkpoints.py`
+    commits the root beside the prefix hash; a proof is a leaf, a path of siblings and a root. This
+    station runs both self-tests, verifies the real chain, takes a real proof for the last sealed
+    entry, and then feeds the verifier seven doctored proofs and one doctored checkpoint, each of
+    which must be refused by name rather than accepted as arithmetic.
+    """
+    selftest = run([PY, os.path.join("records", "merkle.py"), "--selftest"])
+    cpself = run([PY, os.path.join("records", "checkpoints.py"), "--selftest"])
+    ver = run([PY, os.path.join("records", "checkpoints.py"), "--verify"])
+    chain = [json.loads(l) for l in open(os.path.join(HERE, "records", "checkpoints.jsonl"),
+                                         encoding="utf-8") if l.strip()]
+    last = chain[-1] if chain else {}
+    rows = int(last.get("rows") or 0)
+    root = str(last.get("merkle_root") or "")
+    if not rows or not root:
+        return False, "the last checkpoint carries no merkle root, so there is nothing to prove against", \
+            {"checkpoints": len(chain)}
+    pr = run([PY, os.path.join("records", "checkpoints.py"), "--prove", str(rows)])
+    tmp = os.path.join(HERE, "_acc", "merkle")
+    os.makedirs(tmp, exist_ok=True)
+    got = {}
+    proof = None
+    try:
+        proof = json.loads(pr["out"][pr["out"].index("{"):])
+    except Exception:
+        proof = None
+
+    def write(name, obj):
+        p = os.path.join(tmp, name)
+        json.dump(obj, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+        return p
+
+    def check(name, obj):
+        r = run([PY, os.path.join("records", "merkle.py"), "--check-proof", write(name + ".json", obj)])
+        return r["rc"] != 0
+
+    h = json.loads(json.dumps(proof)) if proof else {}
+    got["proof_taken"] = pr["rc"] == 0 and bool(proof)
+    good = run([PY, os.path.join("records", "merkle.py"), "--check-proof",
+                write("good.json", proof or {})]) if proof else {"rc": 9}
+    got["proof_verifies"] = good["rc"] == 0
+    if proof:
+        import copy as _copy
+        d = _copy.deepcopy(proof)
+        d["path"][0] = "00" * 32
+        got["doctored_sibling_refused"] = check("sib", d)
+        d = _copy.deepcopy(proof)
+        d["leaf"] = "sha256:" + "11" * 32
+        got["another_leaf_refused"] = check("leaf", d)
+        d = _copy.deepcopy(proof)
+        d["index"] = len(proof["path"]) + 99
+        got["index_past_size_refused"] = check("idx", d)
+        d = _copy.deepcopy(proof)
+        d["root"] = "sha256:" + "22" * 32
+        got["wrong_root_refused"] = check("root", d)
+        d = _copy.deepcopy(proof)
+        d["path"] = d["path"][:-1]
+        got["short_path_refused"] = check("short", d)
+        d = _copy.deepcopy(proof)
+        d["path"] = d["path"] + ["33" * 32]
+        got["long_path_refused"] = check("long", d)
+    # a checkpoint that carries a root the ledger does not hash to must fail --verify
+    bad = json.loads(json.dumps(chain))
+    bad[-1]["merkle_root"] = "44" * 32
+    bp = os.path.join(tmp, "chain_bad.jsonl")
+    with open(bp, "w", encoding="utf-8") as fh:
+        for c in bad:
+            fh.write(json.dumps(c, sort_keys=True, ensure_ascii=False) + "\n")
+    r = run([PY, os.path.join("records", "checkpoints.py"), "--verify", "--chain", bp])
+    got["wrong_root_chain_refused"] = r["rc"] != 0 and "merkle root" in (r["out"] + r["err"])
+    # a checkpoint without a root cannot prove anything, and must say so instead of proving zeros
+    nr = json.loads(json.dumps(chain))
+    nr[-1].pop("merkle_root", None)
+    np_ = os.path.join(tmp, "chain_noroot.jsonl")
+    with open(np_, "w", encoding="utf-8") as fh:
+        for c in nr:
+            fh.write(json.dumps(c, sort_keys=True, ensure_ascii=False) + "\n")
+    r = run([PY, os.path.join("records", "checkpoints.py"), "--prove", "1", "--chain", np_])
+    got["rootless_checkpoint_refuses_to_prove"] = r["rc"] != 0 and "merkle root" in (r["out"] + r["err"])
+    failed = [k for k, v in got.items() if not v]
+    ok = not failed and selftest["rc"] == 0 and cpself["rc"] == 0 and ver["rc"] == 0
+    note = "%d checkpoint(s), root %s, %d ledger entries; merkle self-test %s, checkpoint self-test %s, chain %s; %s" % (
+        len(chain), root[:16], rows,
+        "0" if selftest["rc"] == 0 else "rc=%d" % selftest["rc"],
+        "0" if cpself["rc"] == 0 else "rc=%d" % cpself["rc"],
+        "0 problem" if ver["rc"] == 0 else "FAILED",
+        "every doctored proof and checkpoint refused by name" if not failed else "ACCEPTED: " + ", ".join(failed))
+    return ok, note, {"checks": got, "failed": failed, "rows": rows, "root": root[:16],
+                      "checkpoints": len(chain)}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true")
@@ -3950,6 +4047,7 @@ def main(argv=None):
     station("nothing crosses a border unless somebody wrote it down", s_crossborder)
     station("a citation is a claim with a time on it", s_cite)
     station("a timestamp nobody walked is a claim about cryptography", s_chain)
+    station("one entry can be proved to a stranger who does not hold the ledger", s_merkle_ledger)
     if not a.ci:
         station("pinned theory texts", s_pins)
 

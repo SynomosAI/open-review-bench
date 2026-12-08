@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T03:26:08+0800",
+ "generated_at": "2026-12-09T03:42:02+0800",
  "checks": [
   {
    "check": "core modules run",
@@ -66,7 +66,7 @@
    "check": "coverage is honest",
    "question": "does coverage.json count the scripts that exist?",
    "result": "PASS",
-   "detail": "135 scripts, 69 governed, 66 declared out of scope",
+   "detail": "136 scripts, 70 governed, 66 declared out of scope",
    "evidence": {
     "ungoverned": 66
    }
@@ -82,10 +82,10 @@
    "check": "ledgers are growing",
    "question": "are the ledgers that should accumulate actually accumulating?",
    "result": "GAP",
-   "detail": "checkpoints.jsonl has 1 row: the checkpoint chain has never been extended; records/all.jsonl has 6 rows: every verdict here is the same afternoon; interop/filed.jsonl is empty: no outside filing has ever been received",
+   "detail": "records/all.jsonl has 7 rows: every verdict here is the same afternoon; interop/filed.jsonl is empty: no outside filing has ever been received",
    "evidence": {
-    "records": 6,
-    "checkpoints": 1,
+    "records": 7,
+    "checkpoints": 2,
     "filed_bytes": 0
    }
   }
@@ -100,7 +100,7 @@
    "priority": "P1",
    "check": "ledgers are growing",
    "result": "GAP",
-   "evidence": "checkpoints.jsonl has 1 row: the checkpoint chain has never been extended; records/all.jsonl has 6 rows: every verdict here is the same afternoon; interop/filed.jsonl is empty: no outside filing has ever been received",
+   "evidence": "records/all.jsonl has 7 rows: every verdict here is the same afternoon; interop/filed.jsonl is empty: no outside filing has ever been received",
    "remedy": "extend a checkpoint after the next real run; the chain has one link and proves nothing yet",
    "needs": "outside"
   }

@@ -70,3 +70,4 @@ R68,institutions/institutions.py,b802843354d27d29b459272aefdef287d79d80a6ebd1855
 R69,crossborder/crossborder.py,20345b3d17417b3e805fd291afe5663b0194d49b98371886c7ed5bd669b7a4b8,UNVERIFIED,python crossborder/crossborder.py --check
 R70,cite/cite.py,f5b2d40cb6a1650e6d5111aa7b4c5ac237a6ee9b0b9ba883455af033e0667386,UNVERIFIED,python cite/cite.py --check
 R71,cite/chain.py,000b772f211b567cf925f2e4af28c88eaf96bbff0c60fdbb552fdd0f6d5b0698,UNVERIFIED,python cite/chain.py --check
+R72,records/merkle.py,715b713e4a78b87da616da54629b025973b6b8a75ee30bc50011dd9b1d36f5b0,UNVERIFIED,python records/merkle.py --selftest

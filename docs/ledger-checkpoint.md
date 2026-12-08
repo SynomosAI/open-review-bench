@@ -30,6 +30,10 @@ rested on a lock file we write ourselves.
   deletion inside the range: the remaining chain still verifies, but the bytes changed.
 - `prev` — the canonical sha256 of the checkpoint before it. Remove a checkpoint and the chain breaks;
   reorder two and it breaks at the same place.
+- `merkle_root` — since round 21, the RFC 6962 root of the same `rows` lines, so one entry can be proved
+  to a reader who does not hold the ledger. `python records/checkpoints.py --prove N` prints that proof;
+  [ledger-inclusion.md](ledger-inclusion.md) says what it does and does not establish. The first
+  checkpoint predates the field, and `--verify` says nothing about a root it was never given.
 - `signed: false` — every record says it. It is not a signature and claims nothing a signature would.
 
 ## What a holder can do with it

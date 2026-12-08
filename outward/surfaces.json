@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 239,
+  "count": 241,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -119,6 +119,8 @@
    "docs/key-revocation.zh-CN.md",
    "docs/ledger-checkpoint.md",
    "docs/ledger-checkpoint.zh-CN.md",
+   "docs/ledger-inclusion.md",
+   "docs/ledger-inclusion.zh-CN.md",
    "docs/lifecycle.md",
    "docs/lifecycle.zh-CN.md",
    "docs/local.md",

@@ -35,6 +35,8 @@ import os
 import sys
 import time
 
+import merkle
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 LEDGER = os.path.join(HERE, "all.jsonl")
@@ -52,7 +54,12 @@ def canonical(obj):
 
 
 def state(ledger_path=None, rows=None):
-    """The three numbers a checkpoint commits to, computed from the ledger bytes."""
+    """The numbers a checkpoint commits to, computed from the ledger bytes.
+
+    `merkle_root` is over the same `rows` lines the prefix hash covers, so the two commitments are
+    about one range: the prefix hash catches an edit for someone holding the lines, the root lets
+    someone holding one line prove it was inside without receiving the rest (see records/merkle.py).
+    """
     raw = open(ledger_path or LEDGER, "rb").read()
     lines = [l for l in raw.split(b"\n") if l.strip()]
     if rows is None:
@@ -66,7 +73,8 @@ def state(ledger_path=None, rows=None):
             head = json.loads(lines[rows - 1].decode("utf-8")).get("digest")
         except ValueError:
             head = None
-    return {"rows": rows, "head": head, "prefix_sha256": sha256_bytes(prefix)}
+    return {"rows": rows, "head": head, "prefix_sha256": sha256_bytes(prefix),
+            "merkle_root": merkle.root_of(merkle.leaves_from_bytes(prefix))}
 
 
 def load_chain(path=None):
@@ -81,9 +89,12 @@ def load_chain(path=None):
 
 
 def make(prev, s, at=None):
-    return {"seq": (prev["seq"] + 1) if prev else 1, "at": at or time.strftime("%Y-%m-%dT%H:%M:%S%z"),
-            "rows": s["rows"], "head": s["head"], "prefix_sha256": s["prefix_sha256"],
-            "prev": sha256_bytes(canonical(prev)) if prev else None, "signed": False}
+    rec = {"seq": (prev["seq"] + 1) if prev else 1, "at": at or time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+           "rows": s["rows"], "head": s["head"], "prefix_sha256": s["prefix_sha256"],
+           "prev": sha256_bytes(canonical(prev)) if prev else None, "signed": False}
+    if s.get("merkle_root"):
+        rec["merkle_root"] = s["merkle_root"]
+    return rec
 
 
 def seal(ledger_path=None, chain_path=None, at=None):
@@ -140,6 +151,11 @@ def problems(chain, ledger_path=None):
             if got["head"] != c.get("head"):
                 out.append("%s: the last of those %d entries has digest %r, recorded %r"
                            % (who, c["rows"], got["head"], c.get("head")))
+            if c.get("merkle_root") and got.get("merkle_root") != c.get("merkle_root"):
+                out.append("%s: its merkle root is %s and the first %d entries hash to a tree rooted "
+                           "at %s - a proof against this checkpoint would verify nothing"
+                           % (who, str(c.get("merkle_root"))[:16], c["rows"],
+                              str(got.get("merkle_root"))[:16]))
         prev = c
     last = chain[-1]
     if last.get("rows") == s["rows"] and last.get("prefix_sha256") != s["prefix_sha256"]:
@@ -209,6 +225,40 @@ def anchor_check(url, chain_path=None):
                                                                    str(kept.get("head"))[:24])]
 
 
+def prove(index, ledger_path=None, chain_path=None):
+    """An inclusion proof for one ledger entry, against the root the last checkpoint carries.
+
+    1-based `index`. Refuses when the checkpoint carries no root, or when the root it carries is not
+    the root of the range it says it covered: a proof against a wrong root is a proof of nothing.
+    """
+    chain = load_chain(chain_path)
+    if not chain:
+        return 3, "no checkpoints, so no root to prove against", None
+    last = chain[-1]
+    if not last.get("merkle_root"):
+        return 3, ("checkpoint %d carries no merkle root (it predates records/merkle.py): seal a new "
+                   "one, and prove against that" % last.get("seq")), None
+    s = state(ledger_path, last["rows"])
+    if s["merkle_root"] != last["merkle_root"]:
+        return 3, ("checkpoint %d says the tree rooted at %s, the first %d entries hash to %s"
+                   % (last.get("seq"), last["merkle_root"][:16], last["rows"], s["merkle_root"][:16])), None
+    lv = merkle.ledger(ledger_path)[:last["rows"]]
+    if not (1 <= index <= len(lv)):
+        return 3, ("entry %d is outside the range this checkpoint covers (1..%d)" % (index, len(lv))), None
+    i = index - 1
+    proof = {"checkpoint_seq": last.get("seq"), "rows": last["rows"],
+             "index": i, "size": last["rows"],
+             "leaf": "sha256:" + lv[i].hex(),
+             "root": "sha256:" + last["merkle_root"],
+             "path": merkle.audit_path(lv, i),
+             "how": "python -c \"import sys;sys.path.insert(0,'records');import merkle,json;"
+                    "d=json.load(open('PROOF'));print(merkle.verify_inclusion("
+                    "d['leaf'].split(':')[-1],d['index'],d['size'],d['path'],d['root'].split(':')[-1]))\"",
+             "does_not_prove": ["that this checkpoint is the one anyone else saw",
+                                "that the entry says something true"]}
+    return 0, "entry %d of %d is provable under checkpoint %d" % (index, last["rows"], last.get("seq")), proof
+
+
 def selftest():
     import tempfile
     checks = {}
@@ -272,6 +322,34 @@ def selftest():
         parse_anchor_text(tampered) or {}, chain2[0])
     checks["a_page_without_a_block_yields_nothing"] = parse_anchor_text("no code here") is None
 
+    # the merkle root: a checkpoint that carries one is checked against the tree the ledger builds,
+    # and a proof taken against it verifies only for the entry it was taken for
+    d2 = tempfile.mkdtemp()
+    cp2 = os.path.join(d2, "checkpoints.jsonl")
+    rec_ok, _ = seal(p, cp2, "2026-01-04T00:00:00+0000")
+    checks["a_new_checkpoint_carries_a_merkle_root"] = bool(rec_ok and rec_ok.get("merkle_root"))
+    lv = merkle.ledger(p)
+    pr = merkle.audit_path(lv, 2)
+    root = merkle.root_of(lv)
+    checks["a_proof_verifies_against_its_own_root"] = merkle.verify_inclusion(
+        lv[2].hex(), 2, len(lv), pr, root)[0]
+    checks["a_proof_does_not_verify_for_another_entry"] = not merkle.verify_inclusion(
+        lv[2].hex(), 3, len(lv), pr, root)[0]
+    bad_root_chain = json.loads(json.dumps([rec_ok]))
+    bad_root_chain[0]["merkle_root"] = "0" * 64
+    checks["a_checkpoint_with_a_wrong_root_is_refused"] = any(
+        "merkle root" in x for x in problems(bad_root_chain, p))
+    rc, why, proof = prove(3, p, cp2)
+    checks["prove_returns_a_proof_for_an_entry_inside_the_range"] = rc == 0 and proof is not None
+    rc2, why2, _ = prove(99, p, cp2)
+    checks["prove_refuses_an_entry_past_the_range"] = rc2 == 3
+    old = json.loads(json.dumps([rec_ok]))
+    old[0].pop("merkle_root", None)
+    with open(os.path.join(d2, "old.jsonl"), "w", encoding="utf-8") as fh:
+        fh.write(json.dumps(old[0], sort_keys=True) + "\n")
+    checks["prove_refuses_a_checkpoint_with_no_root"] = prove(1, p, os.path.join(d2, "old.jsonl"))[0] == 3
+    checks["a_rootless_checkpoint_still_verifies"] = problems(old, p) == []
+
     ok = all(checks.values())
     print(json.dumps({"ok": ok, "checks": checks}, ensure_ascii=False, indent=2))
     return 0 if ok else 1
@@ -283,6 +361,7 @@ def main(argv=None):
     ap.add_argument("--verify", action="store_true")
     ap.add_argument("--show", action="store_true")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--prove", type=int, help="print an inclusion proof for one ledger entry (1-based)")
     ap.add_argument("--anchor", nargs="?", const=ANCHOR_URL, default=None,
                     help="compare checkpoint 1 with the copy kept outside this repository")
     ap.add_argument("--ledger")
@@ -290,6 +369,13 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.selftest:
         return selftest()
+    if a.prove:
+        rc, why, proof = prove(a.prove, a.ledger, a.chain)
+        if proof is None:
+            print("FAIL " + why)
+            return rc
+        print(json.dumps(proof, ensure_ascii=False, indent=1))
+        return 0
     if a.anchor:
         rc, msgs = anchor_check(a.anchor, a.chain)
         for m in msgs:

@@ -19,6 +19,7 @@
 - `head`：这些条目里最后一条的 `digest`。
 - `prefix_sha256`：前 `rows` 行**逐字节**的 sha256。抓"范围内被删一条"靠的就是它——剩下的链照样验得过，但字节变了。
 - `prev`：上一枚 checkpoint 的规范哈希。删掉一枚，链在这里断；把两枚对调，也断在同一处。
+- `merkle_root`：第 21 轮起，对同一段 `rows` 行算出的 RFC 6962 根，让只拿着一条记录的人也能证明它在里面，不必收下整本账。`python records/checkpoints.py --prove N` 打印这份证明；它能证明什么、不能证明什么，见 [ledger-inclusion.zh-CN.md](ledger-inclusion.zh-CN.md)。第一枚 checkpoint 早于这个字段，`--verify` 对没给过的根不作断言。
 - `signed: false`：每条都这样写。它不是签名，也不主张任何签名才有的东西。
 
 ## 持有者能拿它做什么
