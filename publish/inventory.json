@@ -1,5 +1,5 @@
 {
- "commit": "f75862191ac46503c9909cf8f17bd91dd4048801",
+ "commit": "8c1ccb349208958b7fd3fdff02449b9f2c7bf048",
  "entries": {
   ".gitattributes": "62d74cb529f59049527238f3fc0ea69139a48a7e",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -350,14 +350,12 @@
   "panorama/ignored.json": "6989b59e6b7fdab36e8e61b3ae0ebe228c89ad96",
   "pins_fetch.py": "a8e8720d97622823d6eeb5f6d6cfd34f096d4571",
   "probe.py": "32734b42d8398817fc610a9e8a709452156c7342",
-  "publish/evidence-manifest.json": "bfb929187a825ade47212933510585c8cad0f72c",
-  "publish/inventory.json": "f671d62f4c373e087909469c891a47085d9561ee",
-  "publish/ledger.jsonl": "5fe5b200a591998d0c3b669de0d834018f4b8f05",
+  "publish/evidence-manifest.json": "b2854f245fa8445864ed83272bec157e4d9486e9",
   "publish/manifest.py": "12114a8fe52d36451dd6e730ea85e01b28201b3e",
-  "publish/ownership.json": "a4bbaba6070aba150c496531e1f476961858949f",
+  "publish/ownership.json": "607d090434f20477612b8a04c564df1894b2b1c0",
   "publish/stages.py": "badd41491d0deb35ff63fb5a94134a0089e9822f",
   "publish/tarball_check.py": "7a1b9dab6c0ff802c6fbdfc51b06155ff0b3cee2",
-  "publish_parity.py": "7d0503f90b775185cdd1c818f557be981f61c109",
+  "publish_parity.py": "ee17c8b40987cbdcd13af43b11ce35337a0cf56b",
   "receive/identity.py": "aed5fbdc4e7599e1cdcd236505ecaae599edc2de",
   "receive/ingest.py": "430711ee3da3429e1eff70ae9edf352c639c73d7",
   "receive/stranger_path.py": "7df261873c0823591ca6a5ca8785abb40e02049d",
@@ -589,13 +587,13 @@
   "zh_cover.py": "145fe9bda1af9ba33e8d1531a4565589fc660cc7",
   "zh_drift.py": "d9c0931c3ffcb5042de4c4ef5ec5cb8b6242ba56"
  },
- "files": 587,
+ "files": 585,
  "note": "one fingerprint per published file: the git blob id in the tree of the commit below, which is what GitHub reports in its tree API. Read from the commit, not from a checkout, so a Windows working copy and a Linux one agree. A path that differs only by CRLF is counted and printed as a line-ending census, never as drift",
  "previous": {
-  "blob": "f671d62f4c373e087909469c891a47085d9561ee",
-  "commit": "1cd950b6f30142a9aee09007f50eb0530611c7de"
+  "blob": "400b2c0ea8c3186a0d231dd1a66c32aa9a89dc52",
+  "commit": "d0e223e223cca28e9bafcebf5ffc05d4048cd72a"
  },
  "ref": "main",
  "repo": "SynomosAI/open-review-bench",
- "version": 83
+ "version": 84
 }
