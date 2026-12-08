@@ -4647,10 +4647,18 @@ def selftest():
     ctx_hash["rows"][0]["quote_context_sha256"] = None
     c["a_surroundings_change_without_a_fingerprint_is_caught"] = any(
         "without a fingerprint of those surroundings" in p for p in problems(ctx_hash))
+    # The fixture used to flip the first row, which only proves something while that row happens to
+    # read body_moved False. On 2026-12-09 the first row's page moved and the flag was already true,
+    # so flipping it changed nothing and the check went quietly false. Pick a row that is currently
+    # false, and say so out loud when there is none.
+    still = next((i for i, r in enumerate(doc["rows"]) if not r.get("body_moved")), None)
     changed_body = json.loads(json.dumps(doc))
-    changed_body["rows"][0]["body_moved"] = True
-    c["a_page_that_changed_while_its_quote_stood_is_refused_unless_the_page_says_so"] = any(
-        "rewritten page reads as an unchanged one" in p for p in problems(changed_body))
+    if still is None:
+        c["a_page_that_changed_while_its_quote_stood_is_refused_unless_the_page_says_so"] = False
+    else:
+        changed_body["rows"][still]["body_moved"] = True
+        c["a_page_that_changed_while_its_quote_stood_is_refused_unless_the_page_says_so"] = any(
+            "rewritten page reads as an unchanged one" in p for p in problems(changed_body))
     bad_hash = json.loads(json.dumps(doc))
     bad_hash["rows"][0]["body_sha256"] = "not-a-hash"
     c["a_body_fingerprint_that_is_not_16_hex_digits_is_caught"] = any(

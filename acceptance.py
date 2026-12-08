@@ -3871,7 +3871,12 @@ def s_converge():
     order = ["git", "status", "--porcelain"]
     before = run(order)
     selftest = run([PY, "converge.py", "--selftest"])
-    plan = run([PY, "converge.py", "--plan"])
+    # run() keeps the tail of a command's output, and the printed plan is longer than that tail, so
+    # the whole stdout is read here. The first draft of this station counted 9 steps of 11 that way,
+    # and passed while it did so, because it only asserted that the last line said manifest.
+    p = subprocess.run([PY, "converge.py", "--plan"], cwd=HERE, capture_output=True, text=True,
+                       timeout=180)
+    plan = {"rc": p.returncode, "out": p.stdout, "err": p.stderr}
     check = run([PY, "converge.py", "--check"], timeout=1800)
     after = run(order)
     facts = {"selftest": (selftest["out"].strip().splitlines() or [""])[-1],
@@ -3897,6 +3902,17 @@ def s_converge():
     names = [n for n, _w in steps]
     if len(names) != len(set(names)):
         problems.append("a step appears twice: %r" % names)
+    try:
+        sys.path.insert(0, HERE)
+        import converge as _converge
+        declared = [s[0] for s in _converge.STEPS]
+    except Exception as e:
+        declared = []
+        problems.append("the plan cannot be read out of converge.py itself: %s: %s"
+                        % (type(e).__name__, e))
+    if declared and names != declared:
+        problems.append("the printed plan is not the plan in the source: printed %r, declared %r"
+                        % (names, declared))
     if any(not why for _n, why in steps):
         problems.append("a step sits in the plan with no reason")
     if check["rc"] != 0:
