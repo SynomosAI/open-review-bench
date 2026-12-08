@@ -20,7 +20,7 @@ today, and `known_limitations.md` is where the ones that matter are argued at le
 | 2 | Chinese, English and international characters | have | every root page has a `.zh-CN.md` sibling; all files are UTF-8 |
 | 3 | dates, times and numbers in machine-readable form | have | ISO 8601 with an explicit UTC offset; numbers are bare in JSON, formatted only in prose |
 | 4 | one time-zone rule, uniformly applied | part | the offset is recorded per run, but every run so far came from one machine in one zone (`LIM-04`) |
-| 5 | reports shown in more than one language | not yet | the pages are bilingual; the report body is English only |
+| 5 | reports shown in more than one language | part | `reports/ORB-REPORT-0001.zh-CN.md` is the same JSON rendered in Chinese and checked against it station by station; the prose is rendered, not translated, and no second reader has compared either language to the run |
 | 6 | core rules that do not depend on the meaning of one language | part | stations are code and fixtures, not prose, but the sentence a station prints is English |
 | 7 | regional extensions of the rule set | part | `local/` carries a jurisdiction layer of two effects, tighten and add, over a core of seven rules; the rule set itself is not partitioned by region |
 | 8 | local rules marked with source and scope | have | every local rule must carry `source`, `scope` and `basis`; one that does not is refused, and a scope matching no file in the tree is refused too |

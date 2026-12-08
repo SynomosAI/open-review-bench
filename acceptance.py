@@ -3253,6 +3253,65 @@ def s_note():
     return ok, note_text, dict(got, selftest=a["rc"], cases=cases)
 
 
+def s_note_zh():
+    """The report body in a second language, without translating anything.
+
+    The row said the pages are bilingual and the report body is English only. Translating prose would
+    be a machine's opinion about my own sentences; rendering the same JSON into Chinese gives a
+    property a translation cannot have and this station can test: the two documents must carry the same
+    facts, and if they ever disagree the JSON is the record. So the Chinese page is generated from the
+    JSON, and this station writes five wrong pages to disk and requires each one to be refused by name.
+    """
+    out = os.path.join(HERE, "_acc", "rzh")
+    if os.path.isdir(out):
+        shutil.rmtree(out)
+    os.makedirs(out)
+    a = run([PY, os.path.join("reports", "report_zh.py"), "--selftest"])
+    b = run([PY, os.path.join("reports", "report_zh.py"), "--check"])
+    doc_path = os.path.join(HERE, "reports", "ORB-REPORT-0001.json")
+    page_path = os.path.join(HERE, "reports", "ORB-REPORT-0001.zh-CN.md")
+    with open(doc_path, encoding="utf-8") as f:
+        doc = json.load(f)
+    with open(page_path, encoding="utf-8") as f:
+        page = f.read()
+    sid = doc["cases"][0]["test_case_id"]
+
+    def probe(name, text):
+        p = os.path.join(out, name + ".md")
+        with open(p, "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
+        return run([PY, os.path.join("reports", "report_zh.py"), "--check", "--page", p])
+
+    # the checker reads the page it is told to read, so a doctored page can be judged without
+    # touching the one in the tree
+    ok_check = b["rc"] == 0
+    dropped = "\n".join(l for l in page.splitlines()
+                        if not l.startswith("| `" + doc["cases"][1]["test_case_id"]))
+    invented = page.replace("| `", "| `made-up-", 1)
+    flipped = page.replace("| `%s` | 通过 |" % sid, "| `%s` | 未通过 |" % sid, 1)
+    sha_fake = page + "\n- `%s`\n" % ("a" * 64)
+    no_winner = page.replace("以 JSON 为准", "以英文版为准")
+    cases = []
+    for nm, txt in (("dropped", dropped), ("invented", invented), ("flipped", flipped),
+                    ("fakehash", sha_fake), ("nowinner", no_winner)):
+        cases.append(probe(nm, txt))
+    got = {
+        "selftest": a["rc"] == 0,
+        "tree_page_agrees": ok_check,
+        "dropped": cases[0]["rc"] != 0 and "missing from the page" in cases[0]["out"],
+        "invented": cases[1]["rc"] != 0 and "does not have" in cases[1]["out"],
+        "flipped": cases[2]["rc"] != 0 and "in the JSON" in cases[2]["out"],
+        "fakehash": cases[3]["rc"] != 0 and "in no field" in cases[3]["out"],
+        "nowinner": cases[4]["rc"] != 0 and "which document wins" in cases[4]["out"],
+    }
+    ok = all(got.values())
+    note = ("9 self-test cases; the page in the tree agrees with the JSON on all %d stations; a dropped "
+            "station, an invented one, a flipped result, a digest in no field and a page that does not "
+            "say which document wins are each refused by name" % len(doc["cases"])
+            if ok else "; ".join("%s=%s" % kv for kv in got.items()))
+    return ok, note, dict(got, stations=len(doc["cases"]))
+
+
 def summary_of(out):
     s = "%d of %d stations passed" % (out["passed"], len(out["stations"]))
     if out.get("skipped"):
@@ -3387,6 +3446,7 @@ def main(argv=None):
     station("a dispute keeps the bytes and the rule that judged them", s_dispute)
     station("a verifier is a person, and not the author", s_verify)
     station("a plain note becomes a dispute, and the rules do not move", s_note)
+    station("the report body speaks a second language and carries the same facts", s_note_zh)
     if not a.ci:
         station("pinned theory texts", s_pins)
 

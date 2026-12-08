@@ -107,6 +107,8 @@ A citation there is a reference, not an endorsement — none of those bodies has
 
 `docs/first-turn.md` is the page for the one person this repository has never had: somebody outside it. Three doors, five minutes each — file a dispute from a plain-text note that `dispute/from_note.py` hashes and converts for you, sign your own verification with `verify/verify.py --sign`, or re-check a report offline with no trust at all. The page also says what the bench will not do to make it easier: it will not sign for you, will not pre-fill a dispute, and will not call a dry run a verification. Chinese page: [docs/first-turn.zh-CN.md](docs/first-turn.zh-CN.md).
 
+`docs/report-language.md` gives the report body a second language the only way it can be given honestly: `reports/ORB-REPORT-0001.zh-CN.md` is rendered from the same JSON, so station ids, results, counts and every digest are copied rather than translated, and the page says in itself that the JSON wins when the two disagree. `reports/report_zh.py --check` refuses a page that drops a station, invents one, flips a result, carries a digest in no field, or names the wrong winner. Chinese page: [docs/report-language.zh-CN.md](docs/report-language.zh-CN.md).
+
 If you disagree with a row, interop/worksheet.json has a box for your verdict: fill it and file it with python interop/file_worksheet.py. See [docs/filing-a-worksheet.md](docs/filing-a-worksheet.md). Filing records that you said it; it does not record that we checked it. interop/filed.jsonl is currently empty.
 
 ### Prerequisites
