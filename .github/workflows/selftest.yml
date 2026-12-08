@@ -35,6 +35,13 @@ jobs:
           else
             echo "this run tests the head of main ($head)"
           fi
+      - name: the whole log, because one step in the plan measures it
+        run: |
+          # release/loop.py counts what each round cost out of `git log`. Two commits of history
+          # cannot be measured against a file that records seventeen rounds, and the station that
+          # runs the plan would report every round as missing. A truncated log is not a smaller
+          # answer, it is a different question, so the history is made complete here.
+          git fetch --unshallow --quiet || echo "history was already complete"
       - name: install the one dependency
         run: python3 -m pip install --quiet -r requirements.txt
 
