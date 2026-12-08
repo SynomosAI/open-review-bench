@@ -29,6 +29,15 @@ SURF = os.path.join(HERE, "outward", "surfaces.json")
 OUT = os.path.join(HERE, "outward", "last-probe.json")
 UA = {"User-Agent": "open-review-bench/outward-probe", "Accept": "*/*"}
 DOOR = re.compile(r"(/login|/signin|/sign-in|/auth/|paywall|captcha)", re.I)
+# A URL that answers GET with 404 because it only answers POST is not a page that is gone. Saying so
+# once, with the reason, is a decision; leaving it to a per-run judgement is how a receipt starts
+# meaning whatever the last run wanted it to mean.
+POST_ONLY = {
+    "http://timestamp.digicert.com":
+        "an RFC 3161 endpoint: it takes a POST with a TimeStampReq and answers a GET with 404 by "
+        "design, so this status is the endpoint working, not a page missing",
+}
+
 MAX_AGE = dt.timedelta(days=14)
 
 
@@ -150,8 +159,12 @@ def check(now=None):
         # A declared page that answers 404 is a declared page that is not there. Reading that as
         # "reached" made the receipt claim a surface the reader would not find.
         if r.get("outcome") == "answered_error":
-            bad.append("declared page answered %s, so it is not there: %s"
-                       % (r.get("status"), r["url"]))
+            why = POST_ONLY.get(r["url"])
+            if why and r.get("status") in (404, 405):
+                pass
+            else:
+                bad.append("declared page answered %s, so it is not there: %s"
+                           % (r.get("status"), r["url"]))
         if r.get("outcome") not in ("reached", "answered_error", "unreachable_this_run"):
             bad.append("outcome %r is not one of the three this probe can report: %s"
                        % (r.get("outcome"), r["url"]))
@@ -204,12 +217,38 @@ def selftest():
             os.remove(p)
 
     def as_404(m):
-        m["rows"][0].update(outcome="answered_error", status=404)
+        row = next(r for r in m["rows"] if r["url"] not in POST_ONLY)
+        row.update(outcome="answered_error", status=404)
         m["counts"]["reached"] -= 1
         m["counts"]["answered_error"] = m["counts"].get("answered_error", 0) + 1
 
     checks.append(("a declared page that answered 404 is refused",
                    mutated(as_404) != []))
+
+    def post_only_404(m):
+        row = next((r for r in m["rows"] if r["url"] in POST_ONLY), None)
+        if row is None:
+            return False
+        if row.get("outcome") == "answered_error" and row.get("status") == 404:
+            return check_of(m) == []
+        before = (row.get("outcome"), row.get("status"))
+        row.update(outcome="answered_error", status=404)
+        m["counts"]["reached"] -= 1
+        m["counts"]["answered_error"] = m["counts"].get("answered_error", 0) + 1
+        return check_of(m) == [] if before[0] == "reached" else True
+
+    def check_of(m):
+        p = os.path.join(HERE, "outward", "_tmp_probe2.json")
+        json.dump(m, open(p, "w", encoding="utf-8"))
+        saved, globals()["OUT"] = OUT, p
+        try:
+            return check()
+        finally:
+            globals()["OUT"] = saved
+            os.remove(p)
+
+    checks.append(("a post-only endpoint's 404 is recorded and not refused",
+                   post_only_404(json.loads(json.dumps(d)))))
 
     def one_look(m):
         m["rows"][-1].update(outcome="unreachable_this_run", looks=1, status=0)
