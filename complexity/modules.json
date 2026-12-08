@@ -836,6 +836,23 @@
    "covered": true
   },
   {
+   "id": "redaction",
+   "path": "redaction",
+   "kind": "package",
+   "requirements": [
+    "R60"
+   ],
+   "outcomes": [
+    "O3"
+   ],
+   "purpose": "redaction/policy.json names two files that may never be redacted (the report body and its signature, because redacting either is withdrawal) and four fields every redacted copy must keep (the verdict, the station counts, the commit and the reason). redaction/records.jsonl carries one line per redaction, each with the path, the day, the person, the reason, a basis that resolves to a file in the tree or to one of the policy's bare bases, the sha256 of the redacted bytes, one entry per removed span with that span's own sha256, the literals that must no longer appear, the kept fields, and the signature now over the redacted bytes. The checker refuses a marker still present in the file, a hash that matches nothing on disk, a signature still over the old bytes, a removed list that is empty, a kept list that drops a floor field, a basis that resolves to nothing, a by that names a process, a path that is not in the tree, and a record that redacts the report itself",
+   "why_here": "The roadmap carried 'redacted evidence' as not yet since the first round, with the reason beside it: there is no redaction tool, and deleting a line changes the hash the report was signed over. That sentence is not a complaint about tooling. It says every way this bench could redact today produces evidence that is either gone or unsigned, and both look exactly like a file. A bench that cannot redact cannot be adopted by anyone holding a record with a name in it",
+   "contracts": [
+    "python redaction/redaction.py --check"
+   ],
+   "covered": true
+  },
+  {
    "id": "reports",
    "path": "reports",
    "kind": "package",

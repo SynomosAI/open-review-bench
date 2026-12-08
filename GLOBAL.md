@@ -49,7 +49,7 @@ today, and `known_limitations.md` is where the ones that matter are argued at le
 | 1 | collect the minimum | have | the bench reads what a reader hands it; it has no account, no telemetry and no upload |
 | 2 | local deployment | have | the whole battery runs from a checkout with no server |
 | 3 | private data stays where it is | part | a station that needs private texts is skipped rather than fed (`LIM-03`), and the skip is printed |
-| 4 | redacted evidence | not yet | there is no redaction tool; deleting a line changes the hash the report was signed over |
+| 4 | redacted evidence | part | a redaction is a record, not an absence: the redacted file and a record naming its new hash, each removed span, the literals that must be gone and the signature now over the new bytes; a record wrong in any of seven ways is refused, and dropping the verdict, counts, commit or reason is refused as a withdrawal. Nothing has been redacted yet, so the register is empty |
 | 5 | a stated retention period | part | sixteen classes, each with a period and a reason, checked against the tree; enforcement is still a person's decision, not a job |
 | 6 | stated access rights | part | `PRIVACY.md` says who may read what; it is a statement, not an enforcement |
 | 7 | export | have | an archive carries the report, the binding and the pages with no `.git` (`LIM-21`) |

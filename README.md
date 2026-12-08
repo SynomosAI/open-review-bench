@@ -97,6 +97,8 @@ A citation there is a reference, not an endorsement — none of those bodies has
 
 `docs/local.md` writes the layer the roadmap had left open: a core of seven rules, six of them floors, and one file per jurisdiction whose rules may only tighten a core rule or add one under its own name. `loosen`, `waive`, `override`, `replace` and `exempt` are refused by name, a floor may be kept longer and never shorter, and a rule with no citation or a scope that matches no file is refused before it is read. `local/LOCAL.md` is the layer as it stands — 7 core rules, 2 jurisdictions, 3 local rules, nothing refused. The Chinese page is [docs/local.zh-CN.md](docs/local.zh-CN.md).
 
+`docs/redaction.md` answers the other half of the row that said there is no redaction tooling: a redaction is a *pair* — the redacted file and a record that names it — and the record has to survive being wrong in seven ways. A marker still present in the file, a hash that matches nothing, a signature still over the old bytes, an empty removed list, a `kept` list that drops the verdict, counts, commit or reason, a basis that resolves to nothing, and a record that redacts the report itself are each refused by name. `redaction/REDACTION.md` is the register as it stands — no record, which is the honest state: nothing in this tree has been redacted. The Chinese page is [docs/redaction.zh-CN.md](docs/redaction.zh-CN.md).
+
 If you disagree with a row, interop/worksheet.json has a box for your verdict: fill it and file it with python interop/file_worksheet.py. See [docs/filing-a-worksheet.md](docs/filing-a-worksheet.md). Filing records that you said it; it does not record that we checked it. interop/filed.jsonl is currently empty.
 
 ### Prerequisites

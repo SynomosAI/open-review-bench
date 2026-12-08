@@ -827,6 +827,21 @@
    ]
   },
   {
+   "id": "redaction",
+   "stage": "EXPERIMENTAL",
+   "since": "2026-12-08",
+   "owner": "the maintainer",
+   "exit_criteria": "somebody outside this repository hands the checker a redaction record produced against a file they actually redacted, and the record either carries in force or is refused for a reason they agree is the right one",
+   "history": [
+    {
+     "on": "2026-12-08",
+     "from": null,
+     "to": "EXPERIMENTAL",
+     "why": "the record format and its checker were written this round and exercised on fixtures the checker itself builds; no redaction has yet been performed on real evidence in this tree, so the empty records file is the honest state and not a finished one"
+    }
+   ]
+  },
+  {
    "id": "reports",
    "stage": "STABLE",
    "since": "2026-12-07",

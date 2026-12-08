@@ -1,0 +1,19 @@
+{
+  "why": "A redaction is the one operation that can make evidence better and make evidence disappear with the same keystroke. So the tree keeps two lists. The short one is what may never be redacted at all: the report body and its signature, because redacting either is withdrawal with a gentler word. The other list is what every redacted copy must still carry, and dropping any of them is how a redaction turns into an absence: the verdict, the station counts, the commit, and the reason the station gave. A person may remove who, but not what was decided.",
+  "never_redact": [
+    "reports/ORB-REPORT-0001.json",
+    "reports/ORB-REPORT-0001.json.sig"
+  ],
+  "must_keep": [
+    "verdict",
+    "stations",
+    "commit",
+    "reason"
+  ],
+  "bare_bases": [
+    "consent",
+    "statute",
+    "contract"
+  ],
+  "records": "redaction/records.jsonl"
+}

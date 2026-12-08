@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 207,
+  "count": 210,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -124,6 +124,8 @@
    "docs/receipt-inputs.md",
    "docs/receipt-inputs.zh-CN.md",
    "docs/receipt-names.md",
+   "docs/redaction.md",
+   "docs/redaction.zh-CN.md",
    "docs/remedies.md",
    "docs/remedies.zh-CN.md",
    "docs/reply-playbook.md",
@@ -190,6 +192,7 @@
    "outreach/review-request.md",
    "outreach/review-request.zh-CN.md",
    "outreach/tl-database-reading.md",
+   "redaction/REDACTION.md",
    "reports/STAGES.md",
    "retention/RETENTION.md",
    "roles-report.md",
@@ -588,7 +591,7 @@
   }
  },
  "commands": {
-  "count": 72,
+  "count": 75,
   "items": {
    "delegation/chain_check.py --aip": [
     "docs/delegation.md",
@@ -783,6 +786,18 @@
    "records/checkpoints.py --verify": [
     "docs/ledger-checkpoint.md",
     "docs/ledger-checkpoint.zh-CN.md"
+   ],
+   "redaction/redaction.py --check": [
+    "docs/redaction.md",
+    "docs/redaction.zh-CN.md"
+   ],
+   "redaction/redaction.py --render": [
+    "docs/redaction.md",
+    "docs/redaction.zh-CN.md"
+   ],
+   "redaction/redaction.py --selftest": [
+    "docs/redaction.md",
+    "docs/redaction.zh-CN.md"
    ],
    "reports/lifecycle.py --check": [
     "docs/report-correction.md",

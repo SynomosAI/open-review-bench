@@ -2754,6 +2754,104 @@ def s_local():
                       "control_accepted": ok_control}
 
 
+def s_redaction():
+    """A redaction is a record, not an absence.
+
+    The roadmap row said there is no redaction tool, and that deleting a line changes the hash the
+    report was signed over. This station is the answer to the second half: a redacted file is believed
+    only when a record names it, and the record has to survive seven ways of being wrong. Six bad
+    records go to disk -- a marker still in the file, a hash that matches nothing, a signature still
+    over the old bytes, a `kept` list missing the reason, a citation to a document that is not in the
+    tree, and a record that redacts the report itself -- and one correct record goes with them, so a
+    checker that refuses everything cannot pass this station.
+    """
+    a = run([PY, os.path.join("redaction", "redaction.py"), "--selftest"])
+    b = run([PY, os.path.join("redaction", "redaction.py"), "--check"])
+    tmp = os.path.join(HERE, "_acc", "redaction")
+    if os.path.isdir(tmp):
+        shutil.rmtree(tmp)
+    os.makedirs(os.path.join(tmp, "notes"))
+    sample = os.path.join(tmp, "notes", "visit.json")
+    body = ('{"visitor": "ana@example.org", "verdict": "PASS", "stations": 58, '
+            '"commit": "0000000", "reason": "a fixture"}')
+    with open(sample, "w", encoding="utf-8", newline="\n") as f:
+        f.write(body)
+    redacted = os.path.join(tmp, "notes", "visit.redacted.json")
+    with open(redacted, "w", encoding="utf-8", newline="\n") as f:
+        f.write(body.replace("ana@example.org", "redacted"))
+
+    def sha(p):
+        h = hashlib.sha256()
+        with open(p, "rb") as f:
+            h.update(f.read())
+        return h.hexdigest()
+
+    disk_old, disk_new = sha(sample), sha(redacted)
+    policy = os.path.join("redaction", "policy.json")
+
+    def record(**over):
+        base = {"id": "red.0001", "path": "notes/visit.redacted.json", "redacted_on": "2026-12-08",
+                "by": "Ana Ruiz", "why": "the visitor asked for their address to be removed",
+                "basis": "consent", "redacted_sha256": disk_new,
+                "removed": [{"what": "an email address", "sha256": disk_old}],
+                "absent_markers": ["@example.org"],
+                "kept": ["verdict", "stations", "commit", "reason"],
+                "resigned": {"by": "Ana Ruiz", "at": "2026-12-08", "over_sha256": disk_new}}
+        base.update(over)
+        return base
+
+    def write(name, rec):
+        p = os.path.join(tmp, name + ".jsonl")
+        with open(p, "w", encoding="utf-8", newline="\n") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        return run([PY, os.path.join("redaction", "redaction.py"), "--check",
+                    "--records", p, "--root", tmp, "--policy", policy])
+
+    r_marker = write("marker", record(absent_markers=["verdict"]))
+    r_hash = write("hash", record(redacted_sha256="0" * 64))
+    r_sig = write("oldsig", record(resigned={"by": "Ana Ruiz", "at": "2026-12-08",
+                                             "over_sha256": disk_old}))
+    r_kept = write("kept", record(kept=["verdict", "stations", "commit"]))
+    r_basis = write("basis", record(basis="policy/nowhere.md#4"))
+    r_report = write("report", record(path=os.path.join("reports", "ORB-REPORT-0001.json")))
+    r_ok = write("fine", record())
+
+    def refused(r, word):
+        return r["rc"] != 0 and word in (r["out"] + r["err"])
+
+    ok_marker = refused(r_marker, "still contains")
+    ok_hash = refused(r_hash, "describes bytes nobody has")
+    ok_sig = refused(r_sig, "signs bytes nobody has")
+    ok_kept = refused(r_kept, "drops 'reason'")
+    ok_basis = refused(r_basis, "not in this tree")
+    ok_report = refused(r_report, "superseded")
+    ok_control = r_ok["rc"] == 0
+    cases = 0
+    try:
+        m = re.search(r"(\d+)/(\d+) checks", a["out"])
+        cases = int(m.group(2)) if m else 0
+    except Exception:
+        cases = 0
+    ok = (a["rc"] == 0 and b["rc"] == 0 and ok_marker and ok_hash and ok_sig and ok_kept
+          and ok_basis and ok_report and ok_control)
+    note = ("%s; a marker still present, a hash that matches nothing, a signature over the old bytes, "
+            "a kept list missing the reason, a citation not in this tree and a redacted report all "
+            "refused on disk, and the control accepted; %d cases in the selftest"
+            % ((b["out"] + b["err"]).strip().splitlines()[0] if (b["out"] + b["err"]).strip()
+               else "no output", cases)
+            if ok else "; ".join(x for x in [(a["out"] + a["err"]).strip()[-100:],
+                                             (b["out"] + b["err"]).strip()[-160:],
+                                             "marker=%s" % ok_marker, "hash=%s" % ok_hash,
+                                             "sig=%s" % ok_sig, "kept=%s" % ok_kept,
+                                             "basis=%s" % ok_basis, "report=%s" % ok_report,
+                                             "control=%s" % ok_control] if x))
+    return ok, note, {"selftest": a["rc"], "check": b["rc"], "cases": cases,
+                      "refused_still_present": ok_marker, "refused_hash_mismatch": ok_hash,
+                      "refused_signature_over_old_bytes": ok_sig, "refused_kept_drops_reason": ok_kept,
+                      "refused_basis_absent": ok_basis, "refused_report_redacted": ok_report,
+                      "control_accepted": ok_control}
+
+
 def summary_of(out):
     s = "%d of %d stations passed" % (out["passed"], len(out["stations"]))
     if out.get("skipped"):
@@ -2883,6 +2981,7 @@ def main(argv=None):
     station("a deletion is a record, not an absence", s_deletion)
     station("a period nobody checks is a sentence", s_retention)
     station("a local rule may tighten the core, never loosen it", s_local)
+    station("a redaction is a record, not an absence", s_redaction)
     if not a.ci:
         station("pinned theory texts", s_pins)
 
