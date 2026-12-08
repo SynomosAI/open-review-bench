@@ -592,10 +592,10 @@
       "task": "the four-layer table",
       "outcome": "O5",
       "deliverable": "competitors/check.py",
-      "sha256": "5bd198bce147249e17bce9b91c743324ce7aee4114543edfd3d5783ef52bdc9e",
+      "sha256": "519a10e60d0a970a61523493d3603be7a222952bde2ec122d238cd3be48b5a92",
       "command": "python competitors/check.py --selftest",
       "verdict": "UNVERIFIED",
-      "reviewed_on": "2026-12-08",
+      "reviewed_on": "2026-12-09",
       "review_scope": "11 rows in four layers, each with what_we_lack and a probe-measured URL; the page is rendered from the rows; every row also carries an anchor phrase that must appear on the page it cites, measured by --probe; every row also must quote an 80-character run of the page's own text, matched verbatim after whitespace normalisation; each quote must also say whether it is a whole sentence or a run, and a run may not be cut mid-word; and the Chinese page's quote table is regenerated from rows.json and compared byte for byte; each row must also say which half of its sentence the quote supports and which it does not, and 'everything' is refused",
       "verification_method": "own run; no author of these works has read the table, so verified_by is 'us' on every row",
       "history": [
@@ -746,6 +746,10 @@
         {
           "on": "2026-12-08",
           "why": "the action log's supersede rule now covers writes as well as reads, and the determinism comparison now sets aside a pair whose later run read a file an earlier run of the same command wrote, printing every skip; without this the log would have refused its own next honest round, since the probe and the render both rewrite files that rows 4 and 5 claim to have written. five new fixtures: three for the write side and two for the determinism exclusion, including a control that still fires"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 23 fixed a fixture that had quietly stopped proving anything: it flipped the first competitor row's body_moved flag, and on 2026-12-09 that row's page had moved so the flag was already true and flipping it changed nothing. The fixture now picks a row that is currently false and fails out loud when there is none"
         }
       ]
     },
@@ -878,7 +882,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "35db8cbd63bf4f923989cd6f59aaaf8098f23a064d3562d058fad73b5b704da8",
+      "sha256": "2cb039e728e373dafffb248ab2b4bd47699771bbe292d0dd479ef5aebdfd59df",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-09",
@@ -1220,6 +1224,10 @@
         {
           "on": "2026-12-09",
           "why": "round 23 added a station to acceptance.py (the render order is written down, not remembered); the battery's rules are unchanged and the new station runs the same file under --selftest and --check"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 23: the converge station now reads the whole printed plan (run() kept only its tail, so 9 of 11 steps were counted and the station passed anyway) and compares the printed order with converge.STEPS in the source"
         }
       ]
     },

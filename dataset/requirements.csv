@@ -13,13 +13,13 @@ R11,contributions/ledger.py,710bd966db600e3e80fb3c0abf5bded7980c2fcee5b8199428b3
 R12,gaming/mutation.py,1d3f8f011aab5f26e06394c17f43860e211ea086fed2976a80a01a69c63bc6df,UNVERIFIED,python gaming/mutation.py --selftest
 R13,receive/stranger_path.py,8e40e4e3ba1287ee884831dcba873e2cae653859465711b6ad98a35a54135a11,UNVERIFIED,python receive/stranger_path.py --selftest
 R14,publish/tarball_check.py,748603ab36a931d54b14a64574148854fd8070a215b20846c36848c5ba7a4bfa,UNVERIFIED,python publish/tarball_check.py --selftest
-R15,competitors/check.py,5bd198bce147249e17bce9b91c743324ce7aee4114543edfd3d5783ef52bdc9e,UNVERIFIED,python competitors/check.py --selftest
+R15,competitors/check.py,519a10e60d0a970a61523493d3603be7a222952bde2ec122d238cd3be48b5a92,UNVERIFIED,python competitors/check.py --selftest
 R16,interop/macaroon_step.py,169b9c31252f91673d74f657c64012e2b6e62286e3b52c7d82b1b05676adcd18,UNVERIFIED,python interop/macaroon_step.py --selftest
 R17,interop/wimse_vectors.py,0281d2cee4aa1833f55c62a75252ef48701bed9ccb5d25cb1c8c2c1b480774ec,UNVERIFIED,python interop/wimse_vectors.py --selftest
 R18,interop/proof_gap.py,ef341f27d8df68f2f50d263728d5130baebedad2302c4ed7103549d35bf2e035,UNVERIFIED,python interop/proof_gap.py --check
 R19,uc30/lifecycle/scope_check.py,e12d0c3e43974b5eca2f653ccedbaddea1c29fd7819fe30677730ab7519e86c7,UNVERIFIED,python uc30/lifecycle/scope_check.py --check
 R20,records/checkpoints.py,d99f14670acda7ad893c20a82ddc1d4f1571cb4aa66c721276d7ac0c7e58d248,UNVERIFIED,python records/checkpoints.py --verify
-R21,acceptance.py,35db8cbd63bf4f923989cd6f59aaaf8098f23a064d3562d058fad73b5b704da8,UNVERIFIED,"python acceptance.py --ci --out-dir ""$TMPDIR/acc"""
+R21,acceptance.py,2cb039e728e373dafffb248ab2b4bd47699771bbe292d0dd479ef5aebdfd59df,UNVERIFIED,"python acceptance.py --ci --out-dir ""$TMPDIR/acc"""
 R22,uc30/tools/inputs_root.py,adf60c4ee901ddd14a3e0118026b49697db91bff8e8b15992200b80d199eff98,UNVERIFIED,python uc30/tools/inputs_root.py --check
 R23,uc30/tools/expect_basis.py,ff6a8ed8b71182342ab1224bb65bca48c7fa17d8f311d1db61cad9b630aa54f1,UNVERIFIED,python uc30/tools/expect_basis.py --check
 R24,uc30/tools/code_reach.py,568a129f45f77b6b1fb431d242aa206d266210c533660e2d087cd773045738f5,UNVERIFIED,python uc30/tools/code_reach.py --check
