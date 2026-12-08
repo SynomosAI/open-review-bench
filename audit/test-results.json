@@ -1,5 +1,5 @@
 {
- "commit": "0e28a0ad0950ca724d8b9ece8474f0260ea8290d",
+ "commit": "e0ba8822c7689fc6689d8425f5c24ba349686c3c",
  "commit_source": "publish/inventory.json",
  "total": 54,
  "passed": 54,
@@ -12,7 +12,7 @@
    "n": 1,
    "station": "environment",
    "ok": true,
-   "detail": "python 3.12.10, cryptography 49.0.0"
+   "detail": "python 3.14.4, cryptography 51.0.1"
   },
   {
    "n": 2,
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "257 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "258 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -204,7 +204,7 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "257 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "258 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
@@ -312,7 +312,7 @@
    "n": 51,
    "station": "a report must name the commit it ran on",
    "ok": true,
-   "detail": "the report names 0435e144b290, tree dirty, run local-2026-12-08T08:45:20+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
+   "detail": "the report names 0435e144b290, tree dirty, run local-2026-12-08T08:48:11+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
   },
   {
    "n": 52,
@@ -324,7 +324,7 @@
    "n": 53,
    "station": "a report does not become reviewed by being written",
    "ok": true,
-   "detail": "2 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 10 cases in the selftest"
+   "detail": "4 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 11 cases in the selftest"
   },
   {
    "n": 54,

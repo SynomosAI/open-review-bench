@@ -8,8 +8,9 @@ Three marks, in order: `draft`, `verified`, `reviewed`. Each names different wor
 | 2026-12-08T07:11:08+0800 | `bc0f5a679aef` | verified | verified | maintainer | the workflow wrote the report for bc0f5a67, the checker recomputed the four binding fields from the tree, the manifest h |
 | 2026-12-08T08:50:11+0800 | `0435e144b290` | verified | verified | maintainer | the report was regenerated over the green 54-station run that now carries the claim ledger and its two pages; the bindin |
 | 2026-12-08T08:51:15+0800 | `0435e144b290` | verified | verified | maintainer | the manifest was written after the report rather than before it, so the previous step could not point at it; this step i |
+| 2026-12-08T09:07:46+0800 | `7cd33e5eb981` | verified | verified | maintainer | the workflow wrote this report for 7cd33e5; the checker recomputed the binding fields from the tree, the manifest names  |
 
-Now: **verified** on `0435e144b290`.
+Now: **verified** on `7cd33e5eb981`.
 
 ## What the next mark would cost
 

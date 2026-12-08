@@ -1,16 +1,16 @@
 {
  "schema": "orb.acceptance/2",
- "at": "2026-12-08T08:49:47+0800",
+ "at": "2026-12-08T01:01:18+0000",
  "binding": {
-  "rule_version": "rules-8bd39779",
+  "rule_version": "rules-7da04c64",
   "rules": [
    {
     "path": "acceptance.py",
-    "sha256": "617e4829558383db6bfa7d8a5b83b6a92aeca760486ea9dfcb64ac2e59730754"
+    "sha256": "ea8417874c3786218d0157cde066d1e698694f81774e17df45ba42f372fe1eb9"
    },
    {
     "path": "requirements/requirements.json",
-    "sha256": "d765eaef93ef74de8569b72939d53d2623848c3f71f93eca0320f611b7d4de4d"
+    "sha256": "53b2d07d3408a75674efd7f1d0f04ada0cbd025e507328b5c6392a4e79724836"
    },
    {
     "path": "governance/rule_changes.json",
@@ -19,22 +19,22 @@
   ],
   "environment": {
    "implementation": "CPython",
-   "version": "3.12.10",
-   "platform": "win32",
-   "machine": "AMD64",
+   "version": "3.14.4",
+   "platform": "linux",
+   "machine": "x86_64",
    "encoding": "utf-8"
   },
-  "environment_fingerprint": "env-2f033377",
+  "environment_fingerprint": "env-d4de7712",
   "plan_hash": "sha256:8d5109d31af60763",
-  "tested_commit_sha": "0435e144b290d33962a205152fbabedd1095a038",
-  "tree_dirty": true,
-  "run_id": "local-2026-12-08T08:48:11+0800",
-  "workflow": null,
-  "ref": null,
-  "python": "3.12.10",
-  "platform": "win32",
-  "started_at": "2026-12-08T08:48:11+0800",
-  "finished_at": "2026-12-08T08:49:47+0800"
+  "tested_commit_sha": "7cd33e5eb98133cc67c9a32d0b801673d77fd1c6",
+  "tree_dirty": false,
+  "run_id": "47958850453",
+  "workflow": "selftest",
+  "ref": "refs/heads/main",
+  "python": "3.14.4",
+  "platform": "linux",
+  "started_at": "2026-12-08T01:00:54+0000",
+  "finished_at": "2026-12-08T01:01:18+0000"
  },
  "status_counts": {
   "PASS": 54,
@@ -49,7 +49,7 @@
    "station": "environment",
    "status": "PASS",
    "ok": true,
-   "detail": "python 3.12.10, cryptography 49.0.0",
+   "detail": "python 3.14.4, cryptography 51.0.1",
    "extra": {}
   },
   {
@@ -275,9 +275,9 @@
    "station": "lifecycle increment",
    "status": "PASS",
    "ok": true,
-   "detail": "257 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "258 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 257,
+    "events": 258,
     "problems": 0
    }
   },
@@ -434,9 +434,9 @@
    "station": "a report can be corrected without erasing it",
    "status": "PASS",
    "ok": true,
-   "detail": "257 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "258 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 257,
+    "events": 258,
     "problems": 0
    }
   },
@@ -644,7 +644,7 @@
    "station": "a report must name the commit it ran on",
    "status": "PASS",
    "ok": true,
-   "detail": "the report names 0435e144b290, tree dirty, run local-2026-12-08T08:45:20+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
+   "detail": "the report names 0435e144b290, tree dirty, run local-2026-12-08T08:48:11+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
    "extra": {
     "selftest": 0,
     "structure": 0,
@@ -666,7 +666,7 @@
     "files": 29,
     "refused_drop": true,
     "refused_run": true,
-    "tree_problems_at_this_moment": "int, so the manifest belongs to another run\n29 files (8 input, 19 output, 2 log), subject on bc0f5a679aef; 20 problem(s)"
+    "tree_problems_at_this_moment": "29 files (8 input, 19 output, 2 log), subject on 0435e144b290; 0 problem(s)"
    }
   },
   {
@@ -674,11 +674,11 @@
    "station": "a report does not become reviewed by being written",
    "status": "PASS",
    "ok": true,
-   "detail": "2 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 10 cases in the selftest",
+   "detail": "4 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 11 cases in the selftest",
    "extra": {
     "selftest": 0,
     "check": 0,
-    "steps": 2,
+    "steps": 4,
     "refused_jump": true,
     "refused_evidence": true,
     "refused_agent": true

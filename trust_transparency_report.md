@@ -318,8 +318,9 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 256 | 2026-12-08T08:45:12+0800 | republished | `sha256:5afe7efdefc1` | the tree now carries the ledger station and its two pages |
 | 257 | 2026-12-08T08:47:17+0800 | republished | `sha256:55df8a392bd0` | regenerated over the run that carries station 55 |
 | 258 | 2026-12-08T08:49:55+0800 | republished | `sha256:804e968add99` | the run is green over 54 stations with the claim ledger in it |
+| 259 | 2026-12-08T09:07:34+0800 | republished | `sha256:d931b55ced6f` | the tree now carries the report the workflow wrote for 7cd33e5 |
 
-258 events, 258 of them publications. A publication without a reason is refused by
+259 events, 259 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections
