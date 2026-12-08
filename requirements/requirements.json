@@ -882,7 +882,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "248728112de3f086cc79f1a1d8a718243b22facd7abe9d4cd0f6df5d70b52c72",
+      "sha256": "7056ba5173915d4878ef9ab134fd09b5b96ca1dcedc4176b83472ab8583b5c72",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-09",
@@ -1236,6 +1236,10 @@
         {
           "on": "2026-12-09",
           "why": "the citation station prints the page-rewrite assertion now, which moves the bytes of the file that runs it"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "s_converge now reads the coverage gate out of converge.py and asserts a step taken out of the plan makes its reader visible"
         }
       ]
     },
@@ -2545,7 +2549,7 @@
         "sha256": "54413af50ab61e7a492448365a23ef337cabc18d683ec00ab37598207eb7a084"
       },
       "status": "EXPERIMENTAL",
-      "sha256": "54413af50ab61e7a492448365a23ef337cabc18d683ec00ab37598207eb7a084",
+      "sha256": "4ecdc0d02b0c51f2804f5804635c336b67721ec602d3f95a8c76a745371bb5d1",
       "reviewed_on": "2026-12-09",
       "history": [
         {
@@ -2555,6 +2559,10 @@
         {
           "on": "2026-12-09",
           "why": "round 25 added engines, merge and quality to the plan after two red CI runs asked why their outputs described a report the tree no longer held, and added the coverage gate the round is about; the checked surface of the same file is larger than when it was bound in round 23"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 25 added engines, merge and quality to the plan and added the coverage gate; the file the commit holds now is larger than the one R74 was bound to"
         }
       ]
     },
@@ -2613,6 +2621,10 @@
         {
           "on": "2026-12-09",
           "why": "written in round 25, one round after two CI runs were lost to writers outside the plan; the scan is a heuristic over literal paths, so the reason list stays the second half of the answer rather than a leftover"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "bound on the commit that carries the coverage gate it describes"
         }
       ]
     }
