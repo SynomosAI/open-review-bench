@@ -1,9 +1,9 @@
 {
- "python": "3.12.10",
+ "python": "3.13.18",
  "implementation": "CPython",
  "platform": "Windows-10-10.0.19045-SP0",
  "machine": "AMD64",
- "commit": "e0ba8822c7689fc6689d8425f5c24ba349686c3c",
+ "commit": "5179f6a8ed3e750147e94d26d47c68362a2fc73f",
  "commit_source": "publish/inventory.json",
  "generated_by": "audit.py --write",
  "acceptance_at": "2026-12-08T01:01:18+0000",
