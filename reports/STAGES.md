@@ -33,6 +33,7 @@ Three marks, in order: `draft`, `verified`, `reviewed`. Each names different wor
 | 2026-12-08T21:36:46+0800 | `e3efdac3178f` | verified | verified | Steven Zhao | the CI run on e3efdac passed every station; the report in the tree is the one that run wrote |
 | 2026-12-08T21:57:30+0800 | `e3efdac3178f` | verified | verified | Steven Zhao | round 15 chain re-run, station 64 passing |
 | 2026-12-08T21:58:13+0800 | `e3efdac3178f` | verified | verified | Steven Zhao | round 15 chain re-run, station 64 passing |
+| 2026-12-08T22:10:29+0800 | `e3efdac3178f` | verified | verified | Steven Zhao | round 15 manifest re-rendered after the diagnosis gap closed |
 
 Now: **verified** on `e3efdac3178f`.
 
