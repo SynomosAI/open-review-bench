@@ -82,6 +82,19 @@ def main(argv):
         "that commit is in this clone" if rc == 0 else "this clone cannot see %s: %s"
         % (named[:10], out.strip().splitlines()[:1]))
 
+    # The inventory names a tree as well as a commit, and a commit id is a hash over its tree:
+    # two numbers that must agree, so an inventory with a typo or a spliced commit is caught even
+    # by a reader who trusts neither.
+    rc, out = run(["git", "-C", repo, "rev-parse", named + "^{tree}"], repo)
+    declared = str(inv.get("tree") or "").strip()
+    if not declared:
+        say(False, "the inventory names no tree; only its commit id says what was frozen")
+    elif rc != 0:
+        say(False, "the tree of that commit cannot be read here")
+    else:
+        say(out.strip() == declared,
+            "the tree the inventory names is the tree of its commit (%s)" % declared[:10])
+
     rc, out = run(["git", "-C", repo, "ls-tree", "-r", named], repo)
     if rc != 0:
         say(False, "the tree of that commit cannot be read here")

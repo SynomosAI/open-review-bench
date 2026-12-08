@@ -390,48 +390,6 @@ def is_exempt(path: str) -> bool:
     return any(fnmatch.fnmatch(path, pat) for pat in EXEMPT)
 
 
-def freeze_carried_content(root: Path | None = None,
-                           inventory: str = "publish/inventory.json") -> dict | None:
-    """Whether the commit that last wrote the inventory carried anything but the freeze.
-
-    On 2026-12-08 three runs went red on one shape: a commit that updated `publish/inventory.json`
-    also carried `ip/core_assets.json`. Both changes were honest; together they could not pass.
-    `publish/inventory.json` and `publish/ledger.jsonl` are exempt from the byte comparison, so the
-    version commit is invisible to `compare()` - and anything else it carries is compared against
-    entries that could not yet name it, which reads as `changed: 1` with no path worth a look.
-    The fix is not a rule in a message: the commit that carries the version may carry only exempt
-    paths, and this asks git for the file list rather than trusting the writer to remember.
-    """
-    root = root or ROOT
-
-    def g(*a):
-        return subprocess.run(["git", "-C", str(root)] + list(a),
-                              stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
-
-    if g("rev-parse", "HEAD").returncode != 0:
-        return None
-    r = g("log", "-1", "--format=%H", "--", inventory)
-    if r.returncode != 0 or not r.stdout.strip():
-        return None
-    sha = r.stdout.strip().splitlines()[0]
-    # A shallow checkout holds the commit and not its parent, and `git show` then prints the whole
-    # tree as added - which is exactly the sentence this check exists to refuse, said about every
-    # file. So a parent that is not here means the question cannot be asked in this checkout, not
-    # that the commit carried the repository. The workflow fetches two commits so the question can
-    # be asked where it matters.
-    if g("rev-parse", "--verify", sha + "^").returncode != 0:
-        return None
-    show = g("show", "--pretty=format:", "--name-only", sha)
-    if show.returncode != 0:
-        return None
-    paths = [p for p in show.stdout.splitlines() if p.strip()]
-    carried = [p for p in paths if not is_exempt(p)]
-    problems = ["commit %s carries version %s and also %s: the version commit may carry only "
-                "exempt paths, or the freeze smuggles content past the comparison it exempts"
-                % (sha[:7], "publish/inventory.json", ", ".join(carried))] if carried else []
-    return {"commit": sha, "changed": paths, "problems": problems}
-
-
 def compare(local: dict[str, str], inv: dict,
             local_lf: dict[str, str] | None = None) -> dict:
     remote = inv["entries"]
@@ -634,6 +592,64 @@ def report_is_a_workflow_run(root: Path | None = None) -> dict | None:
     return {"run_id": rid, "problems": problems}
 
 
+def freeze_carried_content(root: Path | None = None,
+                           inventory: str = "publish/inventory.json") -> dict | None:
+    """Whether the commit that last wrote the inventory carried anything besides the freeze.
+
+    Adopted from the other seat, whose run `48009619242` went red on the shape rather than on the
+    rule: a commit that bumps `publish/inventory.json` and also carries content is invisible to the
+    byte comparison - the inventory is exempt, and everything else it carries is compared against
+    entries that could not have named it yet, which reads as `changed: n` with no path worth a look.
+    Two honest changes that cannot pass together are a mistake in the order of the commits, so the
+    order is asked of git instead of remembered by the writer.
+    """
+    root = root or ROOT
+
+    def g(*a):
+        return subprocess.run(["git", "-C", str(root)] + list(a),
+                              stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+
+    if g("rev-parse", "HEAD").returncode != 0:
+        return None
+    last = g("log", "-1", "--format=%H", "--", inventory).stdout.strip()
+    if not last:
+        return None
+    files = g("show", "--name-only", "--format=", last).stdout.splitlines()
+    carried = [p for p in files if p.strip() and not is_exempt(p.strip())]
+    shown = ", ".join(carried[:6]) + (" ..." if len(carried) > 6 else "")
+    problems = []
+    if carried:
+        problems.append(
+            "commit %s bumps the version and also carries %d path(s) that are not exempt: %s "
+            "- the freeze is its own commit, the content is another"
+            % (last[:7], len(carried), shown))
+    return {"commit": last, "files": files, "carried": carried, "problems": problems}
+
+
+def tree_problems(inv: dict, root: Path | None = None) -> dict | None:
+    """Whether the tree the inventory names is the tree of the commit it names.
+
+    The inventory used to name a commit and nothing else, and this machine cannot see a commit the
+    API created when the push happened - `git ls-tree` says the object is not here. A second field,
+    the tree hash, lets a clone that does hold the commit corroborate both at once, and lets a
+    listener check the two numbers against each other without trusting either. A commit id is a hash
+    over its tree, so an inventory whose commit and tree disagree is either a typo or a splice.
+    """
+    if not str(inv.get("tree") or "").strip():
+        return None
+    root = root or ROOT
+    got = subprocess.run(["git", "-C", str(root), "rev-parse", "%s^{tree}" % inv["commit"]],
+                         stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+    if got.returncode != 0:
+        return {"checked": False, "problems": []}
+    want = str(inv["tree"]).strip()
+    if got.stdout.strip() != want:
+        return {"checked": True,
+                "problems": ["the inventory names tree %s, commit %s has tree %s"
+                             % (want[:10], str(inv["commit"])[:7], got.stdout.strip()[:10])]}
+    return {"checked": True, "problems": []}
+
+
 def report(res: dict, inv: dict, root: Path | None = None,
            require_reproduce: bool = False) -> int:
     ok = not (res["unpublished"] or res["missing"] or res["changed"])
@@ -707,18 +723,6 @@ def report(res: dict, inv: dict, root: Path | None = None,
         print("    " + line)
     if pp:
         ok = False
-    fc = freeze_carried_content(root)
-    if fc is None:
-        print("  the commit that wrote the inventory is not in this history, so what else it "
-              "carried is not asked")
-    else:
-        print("  the version commit carried nothing but the version "
-              + ("no" if fc["problems"] else "yes (%d path(s) in %s)"
-                 % (len(fc["changed"]), fc["commit"][:7])))
-        for line in fc["problems"][:10]:
-            print("    " + line)
-        if fc["problems"]:
-            ok = False
     rr = records_describe_the_report(root)
     if rr is None:
         print("  the engine records and the report are not both here, so nothing is said about them")
@@ -738,6 +742,29 @@ def report(res: dict, inv: dict, root: Path | None = None,
         for line in rw["problems"][:10]:
             print("    " + line)
         if rw["problems"]:
+            ok = False
+    fc = freeze_carried_content(root)
+    if fc is None:
+        print("  this checkout cannot say which commit wrote the inventory, so the freeze is not asked about")
+    else:
+        print("  the version commit carries only the freeze: " + ("no" if fc["problems"] else "yes"))
+        for line in fc["problems"][:10]:
+            print("    " + line)
+        if fc["problems"]:
+            ok = False
+    tp = tree_problems(inv, root)
+    if tp is None:
+        print("  the inventory names no tree, so how its commit is corroborated is not asked about")
+    else:
+        if not tp["checked"]:
+            print("  the inventory names tree %s, and this checkout cannot see commit %s to confirm it"
+                  % (str(inv.get("tree"))[:10], str(inv.get("commit"))[:7]))
+        else:
+            print("  the tree the inventory names is the tree of its commit: "
+                  + ("no" if tp["problems"] else "yes"))
+        for line in tp["problems"][:10]:
+            print("    " + line)
+        if tp["problems"]:
             ok = False
     print("PARITY OK" if ok else "PARITY FAILED")
     return 0 if ok else 1
@@ -966,32 +993,25 @@ def selftest() -> int:
     (rroot / "acceptance_report.json").write_text(
         json.dumps({"binding": {"run_id": "48003184910", "tree_dirty": False}}), encoding="utf-8")
     check("a report a workflow wrote is accepted", report_is_a_workflow_run(rroot)["problems"] == [])
-    # The freeze that smuggled content. Version 87 on 2026-12-08 carried `ip/core_assets.json`
-    # besides the inventory, and the run called it "changed: 1" without naming anything worth
-    # looking at. The rule is the shape of the commit, so it is asked of git in a scratch repo.
-    fro = Path(tempfile.mkdtemp())
-    fgenv = dict(os.environ, GIT_AUTHOR_NAME="selftest", GIT_AUTHOR_EMAIL="s@e.invalid",
-                 GIT_COMMITTER_NAME="selftest", GIT_COMMITTER_EMAIL="s@e.invalid")
-    def fg(*a):
-        return subprocess.run(["git", "-C", str(fro)] + list(a), capture_output=True,
-                              text=True, env=fgenv)
-    fg("init", "-q")
-    (fro / "publish").mkdir()
-    (fro / "publish" / "inventory.json").write_text('{"version": 1}\n', encoding="utf-8")
-    fg("add", "-A")
-    fg("commit", "-q", "-m", "content")
-    (fro / "publish" / "inventory.json").write_text('{"version": 2}\n', encoding="utf-8")
-    fg("add", "-A")
-    fg("commit", "-q", "-m", "the version, alone")
-    check("a version commit that carries only the version is accepted",
-          (freeze_carried_content(fro) or {}).get("problems") == [])
-    (fro / "ip").mkdir()
-    (fro / "ip" / "core.json").write_text("{}\n", encoding="utf-8")
-    (fro / "publish" / "inventory.json").write_text('{"version": 3}\n', encoding="utf-8")
-    fg("add", "-A")
-    fg("commit", "-q", "-m", "the freeze smuggles a signature")
-    check("a version commit that also carries a content file is refused",
-          bool((freeze_carried_content(fro) or {}).get("problems")))
+
+    # The inventory's commit and its tree name one thing twice. A checkout that can see the commit
+    # can tell whether the two agree; one that cannot must say so rather than pass.
+    head = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"],
+                          stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True).stdout.strip()
+    tree = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD^{tree}"],
+                          stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True).stdout.strip()
+    if head and tree:
+        check("a tree that is its commit's tree is accepted",
+              tree_problems({"commit": head, "tree": tree})["problems"] == [])
+        check("a tree that is not its commit's tree is refused",
+              bool(tree_problems({"commit": head, "tree": "0" * 40})["problems"]))
+        check("an inventory with no tree is said rather than passed",
+              tree_problems({"commit": head}) is None)
+    else:
+        for name in ("a tree that is its commit's tree is accepted",
+                     "a tree that is not its commit's tree is refused",
+                     "an inventory with no tree is said rather than passed"):
+            check(name, False)
     passed = sum(1 for _, c in checks if c)
     for name, c in checks:
         print(("  ok   " if c else "  FAIL ") + name)

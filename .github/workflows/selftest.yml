@@ -24,10 +24,7 @@ jobs:
           echo "ORB_REPORT_DIR=$RUNNER_TEMP/orb-reports" >> "$GITHUB_ENV"
       - name: check out the commit under test, and say it when that is a replay
         run: |
-          # Two commits, not one: publish_parity.py asks what else the commit that wrote
-          # publish/inventory.json carried, and that question needs the commit's parent. With
-          # depth 1 the parent is absent and the honest answer is "not asked here".
-          git fetch --depth 2 origin "$GITHUB_SHA"
+          git fetch --depth 1 origin "$GITHUB_SHA"
           git checkout --detach FETCH_HEAD
           head=$(git ls-remote origin refs/heads/main | cut -f1)
           if [ "$GITHUB_SHA" != "$head" ]; then
