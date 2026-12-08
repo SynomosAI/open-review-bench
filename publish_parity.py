@@ -614,6 +614,13 @@ def freeze_carried_content(root: Path | None = None,
     last = g("log", "-1", "--format=%H", "--", inventory).stdout.strip()
     if not last:
         return None
+    # A shallow checkout holds this commit and not its parent, and `git show` then prints the whole
+    # tree as added - which is the sentence this check exists to refuse, said about every file. A
+    # parent that is not here means the question cannot be asked in this checkout, not that the
+    # commit carried the repository. Run 48011510486 went red exactly here, on its own question.
+    # The workflow fetches two commits, so the question is asked where it matters.
+    if g("rev-parse", "--verify", last + "^").returncode != 0:
+        return None
     files = g("show", "--name-only", "--format=", last).stdout.splitlines()
     carried = [p for p in files if p.strip() and not is_exempt(p.strip())]
     shown = ", ".join(carried[:6]) + (" ..." if len(carried) > 6 else "")
