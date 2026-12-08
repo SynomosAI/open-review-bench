@@ -350,8 +350,10 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 288 | 2026-12-08T21:36:30+0800 | republished | `sha256:0a4d7b3f1b0f` | round 14: the report now names sixty-three stations |
 | 289 | 2026-12-08T21:57:16+0800 | republished | `sha256:20bd7d1761d2` | station 64 added; the report now carries the issuer block |
 | 290 | 2026-12-08T21:58:05+0800 | republished | `sha256:20bd7d1761d2` | station 64 added; the report now carries the issuer block |
+| 291 | 2026-12-08T22:12:53+0800 | republished | `sha256:30cd9a3da1bd` | station 64 added; the report now carries the issuer block |
+| 292 | 2026-12-08T22:13:05+0800 | republished | `sha256:30cd9a3da1bd` | station 64 added; the report now carries the issuer block |
 
-290 events, 290 of them publications. A publication without a reason is refused by
+292 events, 292 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections

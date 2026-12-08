@@ -34,8 +34,10 @@ Three marks, in order: `draft`, `verified`, `reviewed`. Each names different wor
 | 2026-12-08T21:57:30+0800 | `e3efdac3178f` | verified | verified | Steven Zhao | round 15 chain re-run, station 64 passing |
 | 2026-12-08T21:58:13+0800 | `e3efdac3178f` | verified | verified | Steven Zhao | round 15 chain re-run, station 64 passing |
 | 2026-12-08T22:10:29+0800 | `e3efdac3178f` | verified | verified | Steven Zhao | round 15 manifest re-rendered after the diagnosis gap closed |
+| 2026-12-08T22:12:59+0800 | `beebc6b28a3f` | verified | verified | Steven Zhao | round 15 chain re-run, station 64 passing |
+| 2026-12-08T22:13:12+0800 | `beebc6b28a3f` | verified | verified | Steven Zhao | round 15 chain re-run, station 64 passing |
 
-Now: **verified** on `e3efdac3178f`.
+Now: **verified** on `beebc6b28a3f`.
 
 ## What the next mark would cost
 
