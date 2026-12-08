@@ -202,9 +202,14 @@ def mark(to, by, why, read=None, path=STEPS):
         # the same report would read like a second opinion and would be the same one.
         if to != "verified":
             sys.exit("this report already stands at %s; %s is not a rung to climb twice" % (frm, to))
-        if last_ev.get("report_sha256") and last_ev.get("report_sha256") == now.get("report_sha256"):
+        if last_ev.get("report_sha256") and last_ev.get("report_sha256") == now.get("report_sha256") \
+                and last_ev.get("manifest_digest") == now.get("manifest_digest"):
             sys.exit("this report is the one already verified (%s): nothing was recomputed, so there "
                      "is nothing to record" % (now.get("report_sha256") or "")[:12])
+        # The report's own bytes can be unchanged while the thing that was supposed to name it was
+        # not written yet. The manifest is the case that happened: the step was taken before the
+        # manifest existed, so it could not name the report's commit, and re-stamping the same bytes
+        # with a manifest now in place is not a second opinion but the first one made good.
     elif RANK[to] != RANK[frm] + 1:
         sys.exit("this report stands at %s; the next mark is %s, and %s is not it"
                  % (frm, STAGES[min(RANK[frm] + 1, 2)], to))
@@ -316,6 +321,15 @@ def selftest():
         not any("1" == p.split()[1] for p in problems(again, now2))
         and any("step 2" in p and "not here any more" in p
                 for p in problems(again, dict(now2, plan_hash="sha256:" + "7" * 16))))
+    # The manifest can arrive after the mark. Same report bytes, a manifest that now names them:
+    # that is a new step with new evidence, not a second opinion on the same one.
+    after = good[:1] + [dict(base, **{
+        "from": "verified", "to": "verified", "why": "the manifest was written after the mark",
+        "evidence": dict(ev, manifest_digest="sha256:" + "1" * 16,
+                         manifest_names_this_report=True)})]
+    checks["a_step_taken_again_once_the_manifest_arrived_is_accepted"] = problems(
+        after, dict(ev, manifest_digest="sha256:" + "1" * 16,
+                    manifest_names_this_report=True)) == []
     ok = all(checks.values())
     print(json.dumps({"ok": ok, "checks": checks}, ensure_ascii=False, indent=2))
     return 0 if ok else 1

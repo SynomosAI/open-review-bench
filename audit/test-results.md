@@ -1,10 +1,10 @@
 # Test results
 
-Read from `acceptance_report.json` at 2026-12-07T23:05:51+0000; commit `99dba2d` as frozen in `publish/inventory.json`.
+Read from `acceptance_report.json` at 2026-12-08T08:49:47+0800; commit `0e28a0a` as frozen in `publish/inventory.json`.
 
 | # | station | verdict | detail |
 |---|---|---|---|
-| 1 | environment | PASS | python 3.14.4, cryptography 51.0.1 |
+| 1 | environment | PASS | python 3.12.10, cryptography 49.0.0 |
 | 2 | probe self-test | PASS | 28 checks |
 | 3 | probe four shapes | PASS | 4/4 shapes render with their own header |
 | 4 | seats self-test | PASS | 7 checks, 7 items |
@@ -19,7 +19,7 @@ Read from `acceptance_report.json` at 2026-12-07T23:05:51+0000; commit `99dba2d`
 | 13 | what would make it a pass | PASS | 37 remedies for 37 codes; 0 problems; selftest 5/5 |
 | 14 | garbage is refused, not thrown | PASS | 353 inputs (23 junk carriers, 330 field substitutions), 0 escapes, 0 verdicts outside the four; selftest 5/5 |
 | 15 | packet provenance | PASS | 8 checks |
-| 16 | lifecycle increment | PASS | 254 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report) |
+| 16 | lifecycle increment | PASS | 257 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report) |
 | 17 | lifecycle field mutation | PASS | mutation v1 records_sha256=890cccd06f350dd8 blanks=738 moved=506 silent=2 silent_keys=status,supplier / reverse v1 recor |
 | 18 | plan import | PASS | import self-test 7 checks |
 | 19 | card twins | PASS | 23/23 cards survived their lookalike |
@@ -36,13 +36,13 @@ Read from `acceptance_report.json` at 2026-12-07T23:05:51+0000; commit `99dba2d`
 | 30 | the bench finds its own contradictions | PASS | 10 checks, 1 gaps; 10 check(s), 1 gap(s); 0 problem; self-test 7/7 |
 | 31 | evidence survives an edit | PASS | 2 evidence event(s); 0 problem; self-test 11/11 (edited blob, restored blob, retraction, citation after retraction, missing blob, orphan blob) |
 | 32 | report keeps the results apart | PASS | 1 report(s) in reports/; 0 problems; self-test 6/6 (GAP under PASS, PASS without hashes, E4 under maintainer, empty limitations, NOT_RUN under GRANTED) |
-| 33 | a report can be corrected without erasing it | PASS | 254 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report) |
-| 34 | audit describes the run | PASS | 6 audit files, commit f3d9214, 53 stations; 0 problems, 32/52 stations agree |
+| 33 | a report can be corrected without erasing it | PASS | 257 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report) |
+| 34 | audit describes the run | PASS | 6 audit files, commit 0e28a0a, 54 stations; 0 problems, 32/53 stations agree |
 | 35 | two machines agree, or someone says why | PASS | 2 run(s), 0 problem(s); self-test 8/8, 2 runs, 36 stations, 36 agree, 0 differ |
 | 36 | failing is not the same as not being able to test | PASS | 11 states, 10 rules, 13 cases; 0 problem; self-test 14/14 |
 | 37 | the capability list is not larger than the evidence | PASS | 22 capabilities, 21 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s) |
 | 38 | a part may not grow without saying what it costs | PASS | 72 modules, 2 core, 37 uncovered, 41 debt; 0 problem; self-test 9/9 |
-| 39 | an asset may not move without a signature | PASS | 566 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11 |
+| 39 | an asset may not move without a signature | PASS | 570 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11 |
 | 40 | a requirement may not be called done without evidence | PASS | 81 requirements over 10 briefs; 10 accepted; 0 problem; self-test 8/8, 0 unfrozen |
 | 41 | a report that cannot be checked without us is not a credential | PASS | VERIFIED; signer self-test 10/10; one edited byte refused; a compromised key refused; a retirement dated later still lets the report stand |
 | 42 | a rule may not change without a version and a reason | PASS | rule register, 7 self-checks, one semantics id in checker/register/report, and a moved digest refused |
@@ -54,8 +54,9 @@ Read from `acceptance_report.json` at 2026-12-07T23:05:51+0000; commit `99dba2d`
 | 48 | attention is not adoption | PASS | four fake users refused on disk, a raised verdict refused, twelve ledger rules and six survival rules self-tested; verdict partly demonstrated, not sustainable, 1 yes of 8; external users 0, third-party implementations 0, reuse 0 |
 | 49 | a claim of being better must run | PASS | every one of the 11 peer rows names a check this bench runs, and three broken tables were refused on disk; 29 rows, 11 peer, 0 rows claiming to lack nothing |
 | 50 | a module is where its record says | PASS | 72 entries, 35 STABLE and 37 EXPERIMENTAL, and three broken records were refused on disk; 6 of 6 fixtures refused |
-| 51 | a report must name the commit it ran on | PASS | the report names 095713e00bea, tree clean, run local-2026-12-08T06:59:35+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused |
+| 51 | a report must name the commit it ran on | PASS | the report names 0435e144b290, tree dirty, run local-2026-12-08T08:45:20+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused |
 | 52 | the evidence a run stands on is one hashable list | PASS | 29 files (8 input, 19 output, 2 log) hashed as one list, the list hashed in turn; a dropped row and a manifest about another plan refused on disk; 7 cases in the selftest; the tree's own manifest is compared to the tree before the battery, not after it, because the battery rewrites what it lists |
-| 53 | a report does not become reviewed by being written | PASS | 1 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 10 cases in the selftest |
+| 53 | a report does not become reviewed by being written | PASS | 2 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 10 cases in the selftest |
+| 54 | a claim is only as strong as the receipt it names | PASS | 6 claim(s), 2 refused, 0 receipt(s); 0 problem(s); a claim above E2 with no receipt, a hand-written count that disagrees with the file, a receipt signed by an agent and a receipt no claim points at all refused on disk; 16 cases in the selftest |
 
-53 of 53 stations passed.
+54 of 54 stations passed.

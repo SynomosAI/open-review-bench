@@ -543,6 +543,13 @@
    "author_email": ""
   },
   {
+   "path": "claims/CLAIMS.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
    "path": "claims/claims.json",
    "kind": "original",
    "licence": "MIT",
@@ -555,6 +562,13 @@
    "licence": "MIT",
    "author": "uncommitted",
    "author_email": ""
+  },
+  {
+   "path": "claims/claims.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
   },
   {
    "path": "claims/evidence_levels.py",
@@ -799,6 +813,20 @@
    "licence": "MIT",
    "author": "uncommitted",
    "author_email": ""
+  },
+  {
+   "path": "docs/claim-ledger.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "docs/claim-ledger.zh-CN.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
   },
   {
    "path": "docs/clean-run.md",

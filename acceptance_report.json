@@ -1,16 +1,16 @@
 {
  "schema": "orb.acceptance/2",
- "at": "2026-12-07T23:05:51+0000",
+ "at": "2026-12-08T08:49:47+0800",
  "binding": {
-  "rule_version": "rules-368cc288",
+  "rule_version": "rules-8bd39779",
   "rules": [
    {
     "path": "acceptance.py",
-    "sha256": "5d63019b77ddfe684c9a24233ea882d01e0f7e71778280b379409a8a24dab709"
+    "sha256": "617e4829558383db6bfa7d8a5b83b6a92aeca760486ea9dfcb64ac2e59730754"
    },
    {
     "path": "requirements/requirements.json",
-    "sha256": "1732cfc097e9388221dbb09749297f0d63f2c6a9bc463686fd758e1631f703e5"
+    "sha256": "d765eaef93ef74de8569b72939d53d2623848c3f71f93eca0320f611b7d4de4d"
    },
    {
     "path": "governance/rule_changes.json",
@@ -19,25 +19,25 @@
   ],
   "environment": {
    "implementation": "CPython",
-   "version": "3.14.4",
-   "platform": "linux",
-   "machine": "x86_64",
+   "version": "3.12.10",
+   "platform": "win32",
+   "machine": "AMD64",
    "encoding": "utf-8"
   },
-  "environment_fingerprint": "env-d4de7712",
-  "plan_hash": "sha256:4bfd70a19e244025",
-  "tested_commit_sha": "bc0f5a679aefadd28e8189bfceae3a7abc17e96b",
-  "tree_dirty": false,
-  "run_id": "47940809781",
-  "workflow": "selftest",
-  "ref": "refs/heads/main",
-  "python": "3.14.4",
-  "platform": "linux",
-  "started_at": "2026-12-07T23:05:27+0000",
-  "finished_at": "2026-12-07T23:05:51+0000"
+  "environment_fingerprint": "env-2f033377",
+  "plan_hash": "sha256:8d5109d31af60763",
+  "tested_commit_sha": "0435e144b290d33962a205152fbabedd1095a038",
+  "tree_dirty": true,
+  "run_id": "local-2026-12-08T08:48:11+0800",
+  "workflow": null,
+  "ref": null,
+  "python": "3.12.10",
+  "platform": "win32",
+  "started_at": "2026-12-08T08:48:11+0800",
+  "finished_at": "2026-12-08T08:49:47+0800"
  },
  "status_counts": {
-  "PASS": 53,
+  "PASS": 54,
   "FAIL": 0,
   "NOT_APPLICABLE": 0,
   "UNKNOWN": 0,
@@ -49,7 +49,7 @@
    "station": "environment",
    "status": "PASS",
    "ok": true,
-   "detail": "python 3.14.4, cryptography 51.0.1",
+   "detail": "python 3.12.10, cryptography 49.0.0",
    "extra": {}
   },
   {
@@ -275,9 +275,9 @@
    "station": "lifecycle increment",
    "status": "PASS",
    "ok": true,
-   "detail": "254 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "257 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 254,
+    "events": 257,
     "problems": 0
    }
   },
@@ -434,9 +434,9 @@
    "station": "a report can be corrected without erasing it",
    "status": "PASS",
    "ok": true,
-   "detail": "254 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "257 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 254,
+    "events": 257,
     "problems": 0
    }
   },
@@ -445,10 +445,10 @@
    "station": "audit describes the run",
    "status": "PASS",
    "ok": true,
-   "detail": "6 audit files, commit f3d9214, 53 stations; 0 problems, 32/52 stations agree",
+   "detail": "6 audit files, commit 0e28a0a, 54 stations; 0 problems, 32/53 stations agree",
    "extra": {
     "files": 6,
-    "stations": 53
+    "stations": 54
    }
   },
   {
@@ -488,7 +488,7 @@
    "station": "an asset may not move without a signature",
    "status": "PASS",
    "ok": true,
-   "detail": "566 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11",
+   "detail": "570 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11",
    "extra": {}
   },
   {
@@ -644,7 +644,7 @@
    "station": "a report must name the commit it ran on",
    "status": "PASS",
    "ok": true,
-   "detail": "the report names 095713e00bea, tree clean, run local-2026-12-08T06:59:35+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
+   "detail": "the report names 0435e144b290, tree dirty, run local-2026-12-08T08:45:20+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
    "extra": {
     "selftest": 0,
     "structure": 0,
@@ -666,7 +666,7 @@
     "files": 29,
     "refused_drop": true,
     "refused_run": true,
-    "tree_problems_at_this_moment": "29 files (8 input, 19 output, 2 log), subject on 095713e00bea; 0 problem(s)"
+    "tree_problems_at_this_moment": "int, so the manifest belongs to another run\n29 files (8 input, 19 output, 2 log), subject on bc0f5a679aef; 20 problem(s)"
    }
   },
   {
@@ -674,21 +674,37 @@
    "station": "a report does not become reviewed by being written",
    "status": "PASS",
    "ok": true,
-   "detail": "1 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 10 cases in the selftest",
+   "detail": "2 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 10 cases in the selftest",
    "extra": {
     "selftest": 0,
     "check": 0,
-    "steps": 1,
+    "steps": 2,
     "refused_jump": true,
     "refused_evidence": true,
     "refused_agent": true
    }
+  },
+  {
+   "id": "st-5b771c",
+   "station": "a claim is only as strong as the receipt it names",
+   "status": "PASS",
+   "ok": true,
+   "detail": "6 claim(s), 2 refused, 0 receipt(s); 0 problem(s); a claim above E2 with no receipt, a hand-written count that disagrees with the file, a receipt signed by an agent and a receipt no claim points at all refused on disk; 16 cases in the selftest",
+   "extra": {
+    "selftest": 0,
+    "check": 0,
+    "cases": 16,
+    "refused_overclaim": true,
+    "refused_count": true,
+    "refused_agent": true,
+    "refused_orphan": true
+   }
   }
  ],
- "passed": 53,
+ "passed": 54,
  "skipped": 0,
  "failed": 0,
  "not_applicable": 0,
  "answered_not_a_boolean": [],
- "total": 53
+ "total": 54
 }
