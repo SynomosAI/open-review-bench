@@ -1245,6 +1245,21 @@
      "why": "three tables and a card exist; no outside reader has opened them"
     }
    ]
+  },
+  {
+   "id": "institutions",
+   "stage": "EXPERIMENTAL",
+   "since": "2026-12-08",
+   "owner": "the maintainer",
+   "exit_criteria": "a second institution writes one row into institutions/institutions.json after running the full battery on its own machine, or says which station it could not run and why",
+   "history": [
+    {
+     "on": "2026-12-08",
+     "from": null,
+     "to": "EXPERIMENTAL",
+     "why": "the register exists and holds no rows; the row it would move is the one about multi-institution testing"
+    }
+   ]
   }
  ]
 }

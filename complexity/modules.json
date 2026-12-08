@@ -1034,6 +1034,24 @@
    "covered": false
   },
   {
+   "id": "institutions",
+   "path": "institutions",
+   "kind": "package",
+   "requirements": [
+    "R68"
+   ],
+   "outcomes": [
+    "O1"
+   ],
+   "purpose": "institutions/institutions.json records one row per institution that ran the full battery on its own machine, and --status states in one line how many that is; --check refuses the maintainer key, one key twice, a seat that ran nothing, a seat with no jurisdiction or scope, VERIFIED with no receipt, and a register claiming two institutions while holding fewer than two",
+   "why_here": "GLOBAL row 7 of the testing table read not yet with seven words beside it: one operator, one machine, two platforms. That is a fact about who ran the bench, and prose cannot move it",
+   "contracts": [
+    "python institutions/institutions.py --check",
+    "python institutions/institutions.py --selftest"
+   ],
+   "covered": true
+  },
+  {
    "id": "security_check.py",
    "path": "security_check.py",
    "kind": "script",

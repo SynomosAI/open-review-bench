@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 228,
+  "count": 230,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -103,6 +103,8 @@
    "docs/importing.md",
    "docs/independence-policy.md",
    "docs/independence-policy.zh-CN.md",
+   "docs/institutions.md",
+   "docs/institutions.zh-CN.md",
    "docs/intellectual-property.md",
    "docs/intellectual-property.zh-CN.md",
    "docs/issuer.md",
@@ -609,7 +611,7 @@
   }
  },
  "commands": {
-  "count": 90,
+  "count": 93,
   "items": {
    "compliance/compliance.py --check": [
     "docs/compliance.md",
@@ -718,6 +720,18 @@
    "human_sign.py --out": [
     "CONTRIBUTING.md",
     "CONTRIBUTING.zh-CN.md"
+   ],
+   "institutions/institutions.py --check": [
+    "docs/institutions.md",
+    "docs/institutions.zh-CN.md"
+   ],
+   "institutions/institutions.py --selftest": [
+    "docs/institutions.md",
+    "docs/institutions.zh-CN.md"
+   ],
+   "institutions/institutions.py --status": [
+    "docs/institutions.md",
+    "docs/institutions.zh-CN.md"
    ],
    "interop/conformance.py": [
     "interop-report.md"

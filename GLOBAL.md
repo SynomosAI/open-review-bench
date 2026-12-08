@@ -82,7 +82,7 @@ today, and `known_limitations.md` is where the ones that matter are argued at le
 | 4 | citation details | not yet | no DOI and no external anchor (`LIM-17`) |
 | 5 | open problems and counterexamples registered | part | `gap-cards/` and `claims/` register open problems; no outside counterexample has arrived |
 | 6 | universities and independent researchers can contribute | part | `CONTRIBUTING.md` is open and the licence is permissive; there are no contributors (`LIM-17`) |
-| 7 | multi-institution testing | not yet | one operator, one machine, two platforms |
+| 7 | multi-institution testing | part | `institutions/institutions.json` is the register and `institutions/institutions.py --status` prints the count in one line: 0 seats, so the single-operator sentence stays true; the register refuses the maintainer key, one key filed twice, a seat that ran nothing, and VERIFIED without a receipt |
 | 8 | research that disagrees may be published | have | nothing here can prevent it, and `claims/` is where it would land |
 | 9 | limitations and conflicts of interest made public | part | `known_limitations.md` is the conflict-of-interest page; the founder's roles are in `roles-report.md` |
 | 10 | research participation, proposals and adopted standards kept apart | have | `CONTRIBUTING.md` separates the three, and adoption is an empty ledger, not a claim |

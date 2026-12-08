@@ -1,0 +1,7 @@
+{
+ "schema": "orb-institutions/1",
+ "note": "One row per institution that has run the full battery on its own machine. An empty list is the honest state: the bench has been run by its author, on one machine, on two platforms, and by nobody else. institutions/institutions.py refuses a row that files the maintainer key, repeats a key, ran no stations, has no jurisdiction or scope, or says VERIFIED with no receipt in claims/outside_receipts.jsonl.",
+ "maintainer_key": "ed25519:658a2ae150e0cbd5",
+ "claims_two_institutions": false,
+ "seats": []
+}

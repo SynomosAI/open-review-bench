@@ -3443,6 +3443,79 @@ def s_dataset():
     return ok, note, dict(got)
 
 
+def s_institutions():
+    """A claim of two institutions needs two of them, and one key is one seat.
+
+    Row 7 of the testing table said one operator, one machine, two platforms, and no code change makes
+    that false. What can change is whether "two institutions" is countable. This station hands the
+    register eight doctored versions of itself - the maintainer key filed as a seat, one key filed
+    twice, a seat that ran nothing, a seat with no jurisdiction, a seat with no scope, the maintainer
+    under a second hat, VERIFIED with no receipt, and a register that says two institutions while
+    holding one - and requires each refusal to name what broke, plus two that must pass.
+    """
+    base = os.path.join(HERE, "institutions", "institutions.json")
+    with open(base, encoding="utf-8") as f:
+        reg = json.load(f)
+    out = os.path.join(HERE, "_acc", "institutions")
+    if os.path.isdir(out):
+        shutil.rmtree(out)
+    os.makedirs(out)
+
+    def seat(**over):
+        s = {"id": "SEAT-02", "institution": "Example University", "key": "ed25519:0011",
+             "jurisdiction": "DE", "first_run": "2026-12-09", "stations_run": 66,
+             "scope": "the full battery on ubuntu 24.04 with python 3.12", "verdict": "UNVERIFIED"}
+        s.update(over)
+        return s
+
+    def doctor(label, seats, **over):
+        d = json.loads(json.dumps(reg))
+        d["seats"] = seats
+        d.update(over)
+        path = os.path.join(out, label + ".json")
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(d, f, ensure_ascii=False)
+        return run([PY, os.path.join("institutions", "institutions.py"), "--check", "--register", path])
+
+    got = {}
+    r = run([PY, os.path.join("institutions", "institutions.py"), "--check"])
+    got["tree_passes"] = r["rc"] == 0
+    st = run([PY, os.path.join("institutions", "institutions.py"), "--status"])
+    got["status_says_zero"] = st["rc"] == 0 and st["out"].strip().startswith("0 seats")
+
+    cases = {
+        "maintainer": ([seat(key=reg["maintainer_key"])], "maintainer key"),
+        "ran_nothing": ([seat(stations_run=0)], "ran nothing"),
+        "no_jurisdiction": ([seat(jurisdiction="")], "no jurisdiction"),
+        "no_scope": ([seat(scope="")], "no scope"),
+        "second_hat": ([seat(role="maintainer")], "another name"),
+        "verified": ([seat(verdict="VERIFIED")], "beneficiary"),
+        "half": ([seat()], "holds 1"),
+    }
+    for k, (seats, word) in cases.items():
+        over = {"claims_two_institutions": True} if k == "half" else {}
+        rr = doctor(k, seats, **over)
+        got[k] = rr["rc"] != 0 and word in rr["out"]
+
+    rr = doctor("twice", [seat(), seat(id="SEAT-03")])
+    got["same_key_twice"] = rr["rc"] != 0 and "one key is one seat" in rr["out"]
+
+    rr = doctor("two_ok", [seat(), seat(id="SEAT-03", institution="Other Lab", key="ed25519:0022")])
+    got["two_institutions_pass"] = rr["rc"] == 0
+
+    s = run([PY, os.path.join("institutions", "institutions.py"), "--selftest"])
+    got["selftest"] = s["rc"] == 0
+
+    ok = all(got.values())
+    note = ("0 seats in the register and --status says so in one line; the maintainer key filed as a "
+            "seat, one key filed twice, a seat that ran nothing, a seat with no jurisdiction, a seat "
+            "with no scope, the maintainer under a second hat, VERIFIED with no receipt and a register "
+            "that claims two institutions while holding one are each refused by name; two distinct "
+            "institutions pass; selftest 13/13"
+            if ok else "; ".join("%s=%s" % kv for kv in got.items()))
+    return ok, note, dict(got)
+
+
 def summary_of(out):
     s = "%d of %d stations passed" % (out["passed"], len(out["stations"]))
     if out.get("skipped"):
@@ -3580,6 +3653,7 @@ def main(argv=None):
     station("the report body speaks a second language and carries the same facts", s_note_zh)
     station("a report names who issued it, and says nobody checked that", s_issuer)
     station("a dataset somebody else can load, and a card that says what it cannot prove", s_dataset)
+    station("a claim of two institutions needs two of them", s_institutions)
     if not a.ci:
         station("pinned theory texts", s_pins)
 
