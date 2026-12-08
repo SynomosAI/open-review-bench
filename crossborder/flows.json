@@ -1,0 +1,116 @@
+{
+ "schema": "orb-flows/1",
+ "recorded_on": "2026-12-08",
+ "from_country": "CN",
+ "written_by": "the maintainer, by reading the tree with crossborder.py --scan rather than by reciting a policy",
+ "note": "One row per place in this tree that can send or receive bytes over a network. The rows were found by scanning, not by remembering: `python crossborder/crossborder.py --scan` lists eleven sites on this commit, and --check refuses any site that no row claims, so a new network call cannot arrive quietly. A destination country of `unknown` is a record of not knowing, not a placeholder: the competitor pages are named at run time in competitors/, and nobody here can say which country serves them.",
+ "flows": [
+  {
+   "id": "FLOW-01",
+   "what": "the repository's own bytes, published by a workflow that commits with the run token",
+   "direction": "write",
+   "sites": [".github/workflows/record-issue.yml"],
+   "destinations": [{"host": "github.com", "country": "US", "party": "GitHub, Inc."}],
+   "data": ["source code", "fixtures", "the signed report and its digest", "run logs"],
+   "purpose": "the bench is meant to be read and re-run by someone who is not its author; publishing is the whole point of it",
+   "basis": "the repository is public by design and MIT-licensed; the bytes pushed are the bytes already in the tree",
+   "frequency": "every push, and once per workflow run that writes a record",
+   "log": "the commit sha and the workflow run id; both are in `records/` and in the run page",
+   "retention_at_recipient": "as long as the repository exists; forks and clones are out of reach and the register says so rather than implying otherwise",
+   "border": "cross"
+  },
+  {
+   "id": "FLOW-02",
+   "what": "the machine reply to an issue, posted as a comment",
+   "direction": "write",
+   "sites": [".github/workflows/triage.yml"],
+   "destinations": [{"host": "api.github.com", "country": "US", "party": "GitHub, Inc."}],
+   "data": ["the issue number", "the verdict sentence the bench produced", "the reply body it wrote"],
+   "purpose": "an issue that names a claim gets an answer from the bench rather than from a queue",
+   "basis": "the issue is already public; the reply adds the bench's own verdict and nothing taken from a private file",
+   "frequency": "once per labelled issue",
+   "log": "the comment id the API returns, in the run log, next to the run id",
+   "retention_at_recipient": "the comment stays until it is deleted or the repository is",
+   "border": "cross"
+  },
+  {
+   "id": "FLOW-03",
+   "what": "this tree reading its own publication back to compare bytes",
+   "direction": "read",
+   "sites": ["publish_parity.py", "publish/tarball_check.py", "records/checkpoints.py"],
+   "destinations": [
+    {"host": "api.github.com", "country": "US", "party": "GitHub, Inc."},
+    {"host": "codeload.github.com", "country": "US", "party": "GitHub, Inc."}
+   ],
+   "data": ["the inventory this tree froze", "the digests GitHub serves for the same commit"],
+   "purpose": "the census is only worth something if someone reads the published bytes back and compares them with the frozen ones",
+   "basis": "both ends are the same bytes; the read sends a commit sha and a token, and receives what was already published",
+   "frequency": "every round, and on every CI run of the parity step",
+   "log": "the comparison prints `unpublished`, `missing`, `changed` and `line-ending only` counts, and the run id names the reading",
+   "retention_at_recipient": "nothing is stored at the far end that was not already there",
+   "border": "cross"
+  },
+  {
+   "id": "FLOW-04",
+   "what": "the exact bytes of a cited clause, fetched once and kept by digest",
+   "direction": "read",
+   "sites": ["pins_fetch.py"],
+   "destinations": [
+    {"host": "raw.githubusercontent.com", "country": "US", "party": "GitHub, Inc."},
+    {"host": "github.com", "country": "US", "party": "GitHub, Inc."}
+   ],
+   "data": ["a URL naming a public standard document"],
+   "purpose": "a citation is checked against the bytes that were read, not against a memory of them",
+   "basis": "the documents are public; what is kept is the digest, and the page is not retained",
+   "frequency": "when a pin is made or re-checked, not on every run",
+   "log": "the pin file names the URL, the digest and the date",
+   "retention_at_recipient": "none; the request is a GET of a public page",
+   "border": "cross"
+  },
+  {
+   "id": "FLOW-05",
+   "what": "public pages of the projects this bench compares itself with",
+   "direction": "read",
+   "sites": ["competitors/check.py"],
+   "destinations": [{"host": "the host named in competitors/*.json at run time", "country": "unknown", "note": "the pages are named in the registry, not in this file; a country cannot be written down for a host this file does not name"}],
+   "data": ["a URL", "a user agent that says orb-probe"],
+   "purpose": "a comparison with another bench is only worth making against what that bench says today",
+   "basis": "the pages are public and read-only; what is kept is what the page answered and when",
+   "frequency": "when a comparison is refreshed",
+   "log": "the record keeps the URL, the status, the digest of the body and the time",
+   "retention_at_recipient": "nothing is sent that was not already public; the pages keep their own logs",
+   "border": "unknown"
+  },
+  {
+   "id": "FLOW-06",
+   "what": "the outward probe against a local address, which never leaves the machine",
+   "direction": "read",
+   "sites": ["outward_probe.py"],
+   "destinations": [{"host": "127.0.0.1", "country": "loopback", "note": "the default target is this machine; the address can be changed, and a changed address is a different flow"}],
+   "data": ["an HTTP request to a port on this machine"],
+   "purpose": "to show what an outward check looks like without pointing one at somebody else's server",
+   "basis": "the default destination is the loopback interface",
+   "frequency": "on demand",
+   "log": "the probe prints the status and the final URL it reached",
+   "retention_at_recipient": "none",
+   "border": "loopback"
+  },
+  {
+   "id": "FLOW-07",
+   "what": "the dependencies a CI run downloads before it can run the battery",
+   "direction": "read",
+   "sites": [".github/workflows/selftest.yml", ".github/workflows/integrated-run.yml", ".github/workflows/claim-check.yml"],
+   "destinations": [
+    {"host": "pypi.org", "country": "US", "party": "the Python Package Index, served by a CDN"},
+    {"host": "github.com", "country": "US", "party": "GitHub, Inc."}
+   ],
+   "data": ["package names and pinned versions", "one archive from a sibling repository", "a shallow clone of this repository"],
+   "purpose": "the battery needs Ed25519 signing, and two of the three workflows exercise a sibling bench that is pinned by commit",
+   "basis": "requirements.txt pins one package by version, and the sibling archive is pinned by URL in the workflow; nothing from this tree is uploaded by these steps",
+   "frequency": "every CI run",
+   "log": "the workflow log names each download; the pin is in the file that asks for it",
+   "retention_at_recipient": "the package index keeps its own request logs, which this register cannot read",
+   "border": "cross"
+  }
+ ]
+}

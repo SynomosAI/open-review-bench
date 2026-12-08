@@ -1275,6 +1275,21 @@
      "why": "it arrived with commit 296e116 from another seat and with no lifecycle entry; it is recorded here as EXPERIMENTAL because nobody has decided where it belongs, and saying nothing would be worse"
     }
    ]
+  },
+  {
+   "id": "crossborder",
+   "stage": "EXPERIMENTAL",
+   "since": "2026-12-08",
+   "owner": "the maintainer",
+   "exit_criteria": "a second jurisdiction's recipient is named with a receipt from that party, or a flow is removed because the scan finds it unnecessary",
+   "history": [
+    {
+     "on": "2026-12-08",
+     "from": null,
+     "to": "EXPERIMENTAL",
+     "why": "the register exists and is checked against a scan of the tree; the rows describe flows this bench actually makes"
+    }
+   ]
   }
  ]
 }

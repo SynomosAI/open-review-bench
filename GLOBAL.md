@@ -55,7 +55,7 @@ today, and `known_limitations.md` is where the ones that matter are argued at le
 | 7 | export | have | an archive carries the report, the binding and the pages with no `.git` (`LIM-21`) |
 | 8 | deletion, and where deletion stops | part | the boundary is written and checked (`deletion/deletion.py`, station 56): four files are the floor and never go, every other deletion leaves a tombstone naming the hash, the day, the person, the reason and the decision, and a published path that is simply gone is refused. What is still open is the other direction — nothing yet proves a tombstone true beyond the inventory and the history it can be compared to |
 | 9 | commercial secrets are not a default input | have | nothing commercial is in the tree; the public surface is enumerated in `outward/surfaces.json` |
-| 10 | configured and audited cross-border flow | not yet | nothing leaves the machine, so there is no flow to configure |
+| 10 | configured and audited cross-border flow | part | `crossborder/flows.json` holds seven rows over the eleven sites a scan of the tree finds: five cross a border, one goes to a country nobody here can name and says so, one is loopback; `--check` refuses an undeclared site, an unknown country with no reason, and a border typed instead of computed |
 
 ## 4. Different legal environments
 

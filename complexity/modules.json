@@ -1306,6 +1306,23 @@
     "python zh_drift.py"
    ],
    "covered": true
+  },
+  {
+   "id": "crossborder",
+   "path": "crossborder",
+   "kind": "package",
+   "requirements": [
+    "R69"
+   ],
+   "outcomes": [
+    "O4"
+   ],
+   "purpose": "crossborder/flows.json holds one row per network flow out of this tree, and crossborder/crossborder.py --scan finds every file that can reach the network so that a new call cannot arrive without a row to own it",
+   "contracts": [
+    "python crossborder/crossborder.py --check"
+   ],
+   "why_here": "GLOBAL row 10 of the privacy table read not yet with the reason 'nothing leaves the machine, so there is no flow to configure'. Eleven files in this tree can reach the network, so the first half was a belief and the second half was false, and neither was written where a reader could count it",
+   "covered": true
   }
  ]
 }

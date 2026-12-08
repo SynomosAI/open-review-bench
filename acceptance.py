@@ -3516,6 +3516,113 @@ def s_institutions():
     return ok, note, dict(got)
 
 
+def s_crossborder():
+    """Nothing crosses a border unless somebody wrote it down, and a row has to compute.
+
+    Row 10 of the privacy table said nothing leaves the machine. Eleven files in this tree can reach
+    the network, so the sentence was false and nobody had counted. This station hands the register
+    ten doctored versions of itself and requires each refusal to name what broke, plus two that must
+    pass: an unknown destination country with a written reason, and the register as it stands.
+    """
+    base = os.path.join(HERE, "crossborder", "flows.json")
+    with open(base, encoding="utf-8") as f:
+        reg = json.load(f)
+    out = os.path.join(HERE, "_acc", "crossborder")
+    if os.path.isdir(out):
+        shutil.rmtree(out)
+    os.makedirs(out)
+
+    def doctor(label, **over):
+        d = json.loads(json.dumps(reg))
+        flows = over.pop("flows", None)
+        if flows is not None:
+            d["flows"] = flows
+        d.update(over)
+        path = os.path.join(out, label + ".json")
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(d, f, ensure_ascii=False)
+        return run([PY, os.path.join("crossborder", "crossborder.py"), "--check", "--register", path])
+
+    def copy_of(row, **over):
+        f = json.loads(json.dumps(reg["flows"][row]))
+        f.update(over)
+        return f
+
+    got = {}
+    r = run([PY, os.path.join("crossborder", "crossborder.py"), "--check"])
+    got["tree_passes"] = r["rc"] == 0
+    st = run([PY, os.path.join("crossborder", "crossborder.py"), "--status"])
+    got["status_counts"] = st["rc"] == 0 and "flow(s) over" in st["out"] and "site(s)" in st["out"]
+    sc = run([PY, os.path.join("crossborder", "crossborder.py"), "--scan"])
+    got["scan_finds_sites"] = sc["rc"] == 0 and "site(s)" in sc["out"]
+
+    kept = [f for f in reg["flows"] if "publish_parity.py" not in (f.get("sites") or [])]
+    rr = doctor("undeclared", flows=kept)
+    got["undeclared_site"] = rr["rc"] != 0 and "in no flow" in rr["out"]
+
+    rr = doctor("no_sites", flows=reg["flows"] + [copy_of(1, id="FLOW-90", sites=[])])
+    got["no_sites"] = rr["rc"] != 0 and "no sites" in rr["out"]
+
+    rr = doctor("twice", flows=reg["flows"] + [copy_of(1, id="FLOW-91")])
+    got["site_twice"] = rr["rc"] != 0 and "one pipe has one owner" in rr["out"]
+
+    rr = doctor("ghost", flows=reg["flows"] + [copy_of(1, id="FLOW-92",
+                                                  sites=["crossborder/not_here.py"])])
+    got["site_missing"] = rr["rc"] != 0 and "not in the tree" in rr["out"]
+
+    rr = doctor("no_country", flows=reg["flows"] + [copy_of(1, id="FLOW-93",
+                                                           sites=["crossborder/flows.json"],
+                                                           destinations=[{"host": "example.net"}])])
+    got["no_country"] = rr["rc"] != 0 and "no country" in rr["out"]
+
+    rr = doctor("shrug", flows=reg["flows"] + [copy_of(1, id="FLOW-94",
+                                                       sites=["crossborder/flows.json"],
+                                                       border="unknown",
+                                                       destinations=[{"host": "example.net",
+                                                                      "country": "unknown"}])])
+    got["unknown_no_reason"] = rr["rc"] != 0 and "shrug" in rr["out"]
+
+    rr = doctor("border", flows=reg["flows"] + [copy_of(1, id="FLOW-95",
+                                                        sites=["crossborder/flows.json"],
+                                                        border="domestic")])
+    got["border_typed"] = rr["rc"] != 0 and "compute to" in rr["out"]
+
+    rr = doctor("conclusion", flows=reg["flows"] + [copy_of(1, id="FLOW-96",
+                                                            sites=["crossborder/flows.json"],
+                                                            basis="the transfer complies")])
+    got["basis_conclusion"] = rr["rc"] != 0 and "conclusion" in rr["out"]
+
+    rr = doctor("read_writes", flows=reg["flows"] + [copy_of(0, id="FLOW-97", direction="read")])
+    got["read_writes"] = rr["rc"] != 0 and "can push or post" in rr["out"]
+
+    rr = doctor("write_unlogged", flows=reg["flows"] + [copy_of(0, id="FLOW-98", log="")])
+    got["write_unlogged"] = rr["rc"] != 0 and "where the write is logged" in rr["out"]
+
+    rr = doctor("no_source", from_country="", flows=[])
+    got["no_source"] = rr["rc"] != 0 and "which jurisdiction the bytes start in" in rr["out"]
+
+    rr = doctor("unknown_ok", flows=reg["flows"] + [copy_of(1, id="FLOW-99",
+                                                            sites=["crossborder/flows.json"],
+                                                            border="unknown",
+                                                            destinations=[{"host": "example.net",
+                                                                           "country": "unknown",
+                                                                           "note": "named at run time"}])])
+    got["unknown_with_reason_passes"] = rr["rc"] == 0
+
+    s = run([PY, os.path.join("crossborder", "crossborder.py"), "--selftest"])
+    got["selftest"] = s["rc"] == 0
+
+    ok = all(got.values())
+    note = ("7 rows over 11 scanned sites, 5 cross a border, 1 into an unknown country, 1 loopback; "
+            "an undeclared site, a row with no site, a site claimed twice, a site not in the tree, a "
+            "destination with no country, an unknown country with no reason, a border typed instead "
+            "of computed, a conclusion in the basis, a read row whose site can write, a write row "
+            "with no log and a register with no source jurisdiction are each refused by name; an "
+            "unknown country with a written reason passes; selftest 15/15"
+            if ok else "; ".join("%s=%s" % kv for kv in got.items()))
+    return ok, note, dict(got)
+
+
 def summary_of(out):
     s = "%d of %d stations passed" % (out["passed"], len(out["stations"]))
     if out.get("skipped"):
@@ -3654,6 +3761,7 @@ def main(argv=None):
     station("a report names who issued it, and says nobody checked that", s_issuer)
     station("a dataset somebody else can load, and a card that says what it cannot prove", s_dataset)
     station("a claim of two institutions needs two of them", s_institutions)
+    station("nothing crosses a border unless somebody wrote it down", s_crossborder)
     if not a.ci:
         station("pinned theory texts", s_pins)
 

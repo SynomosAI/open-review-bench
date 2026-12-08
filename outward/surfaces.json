@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 231,
+  "count": 233,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -74,6 +74,8 @@
    "docs/coverage.md",
    "docs/cross-environment.md",
    "docs/cross-environment.zh-CN.md",
+   "docs/crossborder.md",
+   "docs/crossborder.zh-CN.md",
    "docs/delegation.md",
    "docs/delegation.zh-CN.md",
    "docs/deletion.md",
@@ -612,7 +614,7 @@
   }
  },
  "commands": {
-  "count": 93,
+  "count": 97,
   "items": {
    "compliance/compliance.py --check": [
     "docs/compliance.md",
@@ -625,6 +627,22 @@
    "compliance/compliance.py --selftest": [
     "docs/compliance.md",
     "docs/compliance.zh-CN.md"
+   ],
+   "crossborder/crossborder.py --check": [
+    "docs/crossborder.md",
+    "docs/crossborder.zh-CN.md"
+   ],
+   "crossborder/crossborder.py --scan": [
+    "docs/crossborder.md",
+    "docs/crossborder.zh-CN.md"
+   ],
+   "crossborder/crossborder.py --selftest": [
+    "docs/crossborder.md",
+    "docs/crossborder.zh-CN.md"
+   ],
+   "crossborder/crossborder.py --status": [
+    "docs/crossborder.md",
+    "docs/crossborder.zh-CN.md"
    ],
    "dataset/build.py --check": [
     "dataset/CARD.md",
