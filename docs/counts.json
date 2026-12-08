@@ -23,7 +23,10 @@
   "ats/ats.md",
   "ats/ats.zh-CN.md",
   "ats/pics.md",
-  "ats/pics.zh-CN.md"
+  "ats/pics.zh-CN.md",
+  "docs/report-language.md",
+  "docs/report-language.zh-CN.md",
+  "reports/ORB-REPORT-0001.zh-CN.md"
  ],
  "only_in_panorama_and_outward": [
   "docs/zh-coverage.md"
