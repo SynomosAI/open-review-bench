@@ -27,8 +27,8 @@
   {
    "role": "input",
    "path": "requirements/requirements.json",
-   "sha256": "8408a168a7856d0b57edad69829b16f513fb7e6289e4988051736e04ce10f3ad",
-   "bytes": 134102
+   "sha256": "f0ce9b3a45ab3c8dfb908effd7c665366ae8f87c1e49066f458c9ffb30e45344",
+   "bytes": 134367
   },
   {
    "role": "input",
@@ -75,19 +75,19 @@
   {
    "role": "output",
    "path": "audit/test-results.json",
-   "sha256": "4c5c41f7dfc7551081900dd193e09737462526b068a9c7177837fed6cc371a53",
+   "sha256": "bd9479f46c67a8cc4395261fddcf99220f427403e69077f0ccbd41313ddec0cf",
    "bytes": 12073
   },
   {
    "role": "output",
    "path": "audit/test-results.md",
-   "sha256": "d66259c55dfe9dde8453c4ee40c6e2573a78205f755450ff598f8186495928a4",
+   "sha256": "4dad4faf6c4cb5ed8bdbd49056627fe7edaf4456dc35b5909b2c1faefb2e41b9",
    "bytes": 8832
   },
   {
    "role": "output",
    "path": "audit/environment.json",
-   "sha256": "1d57fadcda1e14cb68c9e16ace325ba332df046a5feb8fdbf7e1e6cb86734f1d",
+   "sha256": "c8e30a7d1466425a734deefa1970dc63ff51170312e8cc04257f467d92d90fab",
    "bytes": 326
   },
   {
@@ -99,7 +99,7 @@
   {
    "role": "output",
    "path": "audit/reproducibility-report.md",
-   "sha256": "35a0eab3e9f3e11d4912c65cf7a81cd30d95a5b4a29c6bce140990184364fed1",
+   "sha256": "2fcc0fd7426f9393db14ee0dd5b5096899add21d4c6732822ec4a3275d881f36",
    "bytes": 1000
   },
   {
@@ -111,20 +111,20 @@
   {
    "role": "output",
    "path": "diagnose/self_diagnosis_report.json",
-   "sha256": "da8447168a9fbbe24a94bcb5a82b74115811e0d46d5fd3b1e782be11762bef2a",
-   "bytes": 4305
+   "sha256": "5065904a482c60eaf2bc0bb650b8bcf3d2a5e6236c72595186c17a8daae4d8fe",
+   "bytes": 3796
   },
   {
    "role": "output",
    "path": "diagnose/self_diagnosis_report.md",
-   "sha256": "ac588b9d96dcdadc51f79fcb92cfb19c51e96111f3a3b174a2b6da44cff89302",
-   "bytes": 1598
+   "sha256": "e52c9442a4228d12fbb6de74656f47689cdf33f711cacd9a1fa82fa6f5dbb012",
+   "bytes": 1499
   },
   {
    "role": "output",
    "path": "diagnose/capability_gap_registry.json",
-   "sha256": "a41610e067e06f8c65960914874211779582233c9fb4550a30d81ec07edee5ba",
-   "bytes": 976
+   "sha256": "62ff357254c953ac7732ba90e735dbbe18c3183564d61c64637e92d6caf85dd9",
+   "bytes": 549
   },
   {
    "role": "output",
@@ -187,5 +187,5 @@
    "bytes": 11522
   }
  ],
- "manifest_digest": "sha256:bb90cea5421c5280"
+ "manifest_digest": "sha256:5eb3ca69d4111e5f"
 }
