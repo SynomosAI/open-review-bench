@@ -1,8 +1,8 @@
 {
- "commit": "dfb81fa86547fd47020f19fe1dddd5e66e134837",
+ "commit": "cc32b92798d188a34889080a8e6836944b97da31",
  "commit_source": "publish/inventory.json",
- "total": 65,
- "passed": 65,
+ "total": 66,
+ "passed": 66,
  "failed": 0,
  "skipped": 0,
  "generated_by": "audit.py --write",
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "293 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "296 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -204,13 +204,13 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "293 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "296 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit b3939b4, 64 stations; 0 problems, 32/63 stations agree"
+   "detail": "6 audit files, commit dfb81fa, 65 stations; 0 problems, 32/64 stations agree"
   },
   {
    "n": 35,
@@ -234,13 +234,13 @@
    "n": 38,
    "station": "a part may not grow without saying what it costs",
    "ok": true,
-   "detail": "83 modules, 4 core, 37 uncovered, 45 debt; 0 problem; self-test 9/9"
+   "detail": "85 modules, 4 core, 38 uncovered, 46 debt; 0 problem; self-test 9/9"
   },
   {
    "n": 39,
    "station": "an asset may not move without a signature",
    "ok": true,
-   "detail": "638 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11"
+   "detail": "644 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11"
   },
   {
    "n": 40,
@@ -306,13 +306,13 @@
    "n": 50,
    "station": "a module is where its record says",
    "ok": true,
-   "detail": "83 entries, 35 STABLE and 48 EXPERIMENTAL, and three broken records were refused on disk; 6 of 6 fixtures refused"
+   "detail": "85 entries, 35 STABLE and 50 EXPERIMENTAL, and three broken records were refused on disk; 6 of 6 fixtures refused"
   },
   {
    "n": 51,
    "station": "a report must name the commit it ran on",
    "ok": true,
-   "detail": "the report names beebc6b28a3f, tree clean, run 48078356596, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
+   "detail": "the report names b724f9a48ac6, tree clean, run 48086000638, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
   },
   {
    "n": 52,
@@ -324,7 +324,7 @@
    "n": 53,
    "station": "a report does not become reviewed by being written",
    "ok": true,
-   "detail": "33 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 11 cases in the selftest"
+   "detail": "36 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 11 cases in the selftest"
   },
   {
    "n": 54,
@@ -384,7 +384,7 @@
    "n": 63,
    "station": "the report body speaks a second language and carries the same facts",
    "ok": true,
-   "detail": "9 self-test cases; the page in the tree agrees with the JSON on all 64 stations; a dropped station, an invented one, a flipped result, a digest in no field and a page that does not say which document wins are each refused by name"
+   "detail": "9 self-test cases; the page in the tree agrees with the JSON on all 65 stations; a dropped station, an invented one, a flipped result, a digest in no field and a page that does not say which document wins are each refused by name"
   },
   {
    "n": 64,
@@ -397,6 +397,12 @@
    "station": "a dataset somebody else can load, and a card that says what it cannot prove",
    "ok": true,
    "detail": "13 self-test cases; the tables in the tree pass their own check; a sixth status word, a dropped row, a stale hash, a renamed column, a manifest with no commit, a drifting count, a card without its limits section, a card that claims a use and a receipt with no entry are each refused by name"
+  },
+  {
+   "n": 66,
+   "station": "a claim of two institutions needs two of them",
+   "ok": true,
+   "detail": "0 seats in the register and --status says so in one line; the maintainer key filed as a seat, one key filed twice, a seat that ran nothing, a seat with no jurisdiction, a seat with no scope, the maintainer under a second hat, VERIFIED with no receipt and a register that claims two institutions while holding one are each refused by name; two distinct institutions pass; selftest 13/13"
   }
  ]
 }
