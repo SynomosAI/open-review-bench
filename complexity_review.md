@@ -1,14 +1,14 @@
 # Complexity review
 
-Measured on 2026-12-06, from `python complexity/complexity.py --check`. This page is rendered from `complexity/modules.json`, which `--scaffold` builds out of `requirements/requirements.json`; nothing here is described by hand.
+Measured on 2026-12-08, from `python complexity/complexity.py --check`. This page is rendered from `complexity/modules.json`, which `--scaffold` builds out of `requirements/requirements.json`; nothing here is described by hand.
 
 | | count |
 |---|---|
-| packages and root scripts on disk | 72 |
-| covered by at least one requirement | 35 |
+| packages and root scripts on disk | 74 |
+| covered by at least one requirement | 37 |
 | covered by no requirement (in the debt register) | 37 |
-| core (three or more requirements depend on them) | 2 |
-| requirements | 55 |
+| core (three or more requirements depend on them) | 3 |
+| requirements | 56 |
 
 ## Core modules, and the interface that may not drift
 
@@ -16,7 +16,8 @@ A module is core when three or more requirements run through it, so a change to 
 
 | module | requirements | commands |
 |---|---|---|
-| interop | R16, R17, R18 | 3 |
+| interop | R16, R17, R18, R45, R46 | 5 |
+| publish | R14, R53, R54 | 3 |
 | uc30 | R19, R22, R23, R24, R25, R26, R27 | 7 |
 
 ## The gate a new part must pass
@@ -50,7 +51,6 @@ These are not failures; they are parts that arrived before the requirement regis
 | dossier | package |
 | drift | package |
 | examples | package |
-| exit | package |
 | finance_probe.py | script |
 | fitness_check.py | script |
 | gap-cards | package |
@@ -75,6 +75,7 @@ These are not failures; they are parts that arrived before the requirement regis
 | seat_voice.py | script |
 | security_check.py | script |
 | seed_run_records.py | script |
+| stations | package |
 | tools | package |
 | twin_check.py | script |
 | voice.py | script |

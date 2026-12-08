@@ -938,6 +938,17 @@
    "covered": true
   },
   {
+   "id": "stations",
+   "path": "stations",
+   "kind": "package",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
    "id": "supply",
    "path": "supply",
    "kind": "package",

@@ -17,12 +17,12 @@ Every module this repository registers is in one of five stages, and each stage 
 | stage | modules |
 | --- | --- |
 | PROPOSED | 0 |
-| EXPERIMENTAL | 37 |
+| EXPERIMENTAL | 39 |
 | STABLE | 35 |
 | DEPRECATED | 0 |
 | RETIRED | 0 |
 
-72 modules registered, 72 entries, 35 at STABLE and covered by a requirement. The rest are EXPERIMENTAL, and the exit condition on each one is the same sentence, which is honest: nothing needs them yet.
+74 modules registered, 74 entries, 35 at STABLE and covered by a requirement. The rest are EXPERIMENTAL, and the exit condition on each one is the same sentence, which is honest: nothing needs them yet.
 
 ## The record, module by module
 
@@ -32,6 +32,7 @@ Every module this repository registers is in one of five stages, and each stage 
 | `ats` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `audit` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `core_voice.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `deletion` | EXPERIMENTAL | 2026-12-08 | the maintainer | one published file is actually removed under a tombstone, and a second reader confirms that comparing the tombstone against the inventory catches a false row |
 | `docs` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `dossier` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `drift` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
@@ -61,6 +62,7 @@ Every module this repository registers is in one of five stages, and each stage 
 | `seat_voice.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `security_check.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `seed_run_records.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `stations` | EXPERIMENTAL | 2026-12-08 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `tools` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `twin_check.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `voice.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
