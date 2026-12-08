@@ -22,8 +22,10 @@ Three marks, in order: `draft`, `verified`, `reviewed`. Each names different wor
 | 2026-12-08T16:24:49+0800 | `feb31983b4dc` | verified | verified | seat:maintainer-0900 | CI run 48018927857 on feb3198 is green at 57 stations |
 | 2026-12-08T16:25:34+0800 | `feb31983b4dc` | verified | verified | seat:maintainer-0900 | the manifest now names the run this report quotes |
 | 2026-12-08T16:45:39+0800 | `feb31983b4dc` | verified | verified | seat:maintainer-0900 | the redaction layer landed and the battery is green at 58 stations |
+| 2026-12-08T16:52:03+0800 | `e46d2d11094e` | verified | verified | seat:maintainer-0900 | CI run 48023346288 on e46d2d1 is green at 58 stations |
+| 2026-12-08T16:52:04+0800 | `e46d2d11094e` | verified | verified | seat:maintainer-0900 | the manifest now names the run this report quotes |
 
-Now: **verified** on `feb31983b4dc`.
+Now: **verified** on `e46d2d11094e`.
 
 ## What the next mark would cost
 

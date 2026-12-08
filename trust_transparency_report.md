@@ -339,8 +339,9 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 277 | 2026-12-08T12:26:06+0800 | republished | `sha256:b1b77eac6be0` | the report was rebuilt after the retention station joined the battery |
 | 278 | 2026-12-08T15:53:02+0800 | republished | `sha256:aa95e9f43c70` | local layer added: a jurisdiction file may tighten the core |
 | 279 | 2026-12-08T16:24:30+0800 | republished | `sha256:1d3155682105` | the run the tree quotes is now the CI run on feb3198 |
+| 280 | 2026-12-08T16:51:52+0800 | republished | `sha256:1a741f866e6b` | the tree quotes the CI run on e46d2d1 |
 
-279 events, 279 of them publications. A publication without a reason is refused by
+280 events, 280 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections
