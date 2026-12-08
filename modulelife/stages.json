@@ -242,6 +242,21 @@
    ]
   },
   {
+   "id": "converge.py",
+   "stage": "EXPERIMENTAL",
+   "since": "2026-12-09",
+   "owner": "the maintainer",
+   "exit_criteria": "two consecutive pushes where `converge.py --check` agrees with the tree on the first pass, and no render is ordered by hand in either of them",
+   "history": [
+    {
+     "on": "2026-12-09",
+     "from": null,
+     "to": "EXPERIMENTAL",
+     "why": "new in round 23; the order it encodes is the one three rounds got wrong by hand"
+    }
+   ]
+  },
+  {
    "id": "core_voice.py",
    "stage": "EXPERIMENTAL",
    "since": "2026-12-07",

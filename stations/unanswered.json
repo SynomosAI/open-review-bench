@@ -1,4 +1,10 @@
 {
  "note": "Stations this tree asks that the report kept in the tree has not answered yet, each with the date it was added and a reason a stranger can weigh. This register exists so that the gap between the battery and the last workflow run is written down instead of hidden: without it, `preflight.py` refuses the tree, and with it a reader can see exactly which questions have no answer on file and since when. An entry for a station the report now answers is refused as stale, so an excuse cannot outlive the gap it describes.",
- "waiting": []
+ "waiting": [
+  {
+   "station": "the order the derived files are rendered in is written down, not remembered",
+   "since": "2026-12-09",
+   "why": "added in round 23; the report in the tree was written by the run of round 22 and answers 70 stations, so this one has no answer on file until the next workflow run lands its report"
+  }
+ ]
 }

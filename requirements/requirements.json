@@ -2492,6 +2492,31 @@
      "why": "written in round 22 because round 21 grew the battery by a station while the archived report stayed at 69 and every check in the repository still passed; the register stations/unanswered.json starts with the one station that run answered but the tree has not carried yet"
     }
    ]
+  },
+  {
+   "id": "R74",
+   "outcome": "O4",
+   "task": "Every derived file in this repository is rendered by a script, and the scripts are not independent: the manifest records the bytes of the others, the IP matrix counts files with git ls-files, the diagnosis reads page counts that panorama and outward write. Three rounds running that order lived in a head and was wrong — round 21 rendered the manifest before diagnose and trust, round 22 rendered the IP matrix before its files were committed — and each time CI went red on a difference an ordered command would have removed. A dependency that is remembered is a dependency that will be forgotten, and the failure surfaces as a red run rather than as a missing check",
+   "requirement": "converge.py holds the render order in one list, each step paired with the reason it sits where it does, and refuses the plan outright when the manifest is not last, when a step appears twice, or when a step has no reason. --plan prints the order with those reasons; --check runs each step's read-only form and stops at the first disagreement, naming the steps it did not reach; --run executes each step's writer in the same order and stops at the first failure, naming what was not run. It does not commit, does not freeze the census and does not re-freeze core assets, because those act on a commit and a command that renders and commits at once leaves no moment where a reader can see the tree in between. Its self-test injects a failing step and a step with no writer and checks that the run stops, that the later step never prints, that it is reported as not run, and that a writer-less step is skipped out loud",
+   "deliverable": "converge.py",
+   "command": "python converge.py --selftest",
+   "review_scope": "the self-test runs 10 checks: the shipped plan ends with the manifest, has no repeated step and no problems; a plan rotated so the manifest is not last is refused by name; a fixture plan of three steps where the second exits 3 stops at that step, does not print the third, and names it as not run; a two-step plan that passes returns zero; a step with no writer is skipped and says so. The station runs --selftest, --plan and --check, parses the printed plan (eleven steps, manifest last, every step with a reason) and takes a `git status --porcelain` snapshot either side of the read-only pass, so a check form that writes is caught as a changed tree",
+   "verdict": "UNVERIFIED",
+   "verification_method": "own run, single operator, this machine: the plan, the steps and the tree are all in this repository. Not a second implementation's agreement and not a second party's run",
+   "verified_on": "2026-12-09",
+   "binding": {
+    "path": "converge.py",
+    "sha256": "54413af50ab61e7a492448365a23ef337cabc18d683ec00ab37598207eb7a084"
+   },
+   "status": "EXPERIMENTAL",
+   "sha256": "54413af50ab61e7a492448365a23ef337cabc18d683ec00ab37598207eb7a084",
+   "reviewed_on": "2026-12-09",
+   "history": [
+    {
+     "on": "2026-12-09",
+     "why": "written in round 23 after three rounds of hand-ordered renders; the first revision put diagnose before panorama and the tool caught it on its own first --check, which is the failure it exists to make impossible to miss"
+    }
+   ]
   }
  ]
 }

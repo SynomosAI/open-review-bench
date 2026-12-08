@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T04:25:18+0800",
+ "generated_at": "2026-12-09T04:54:22+0800",
  "checks": [
   {
    "check": "core modules run",
@@ -66,9 +66,9 @@
    "check": "coverage is honest",
    "question": "does coverage.json count the scripts that exist?",
    "result": "PASS",
-   "detail": "137 scripts, 71 governed, 66 declared out of scope",
+   "detail": "138 scripts, 74 governed, 64 declared out of scope",
    "evidence": {
-    "ungoverned": 66
+    "ungoverned": 64
    }
   },
   {

@@ -3857,6 +3857,59 @@ def s_chain():
     }
 
 
+def s_converge():
+    """Is the order the derived files are rendered in written down, or remembered?
+
+    Three rounds running the order was carried in a head and got it wrong, and each time CI went red
+    on a difference a single ordered command would have removed. `converge.py` writes the order down
+    once with the reason each step sits where it does. This station runs its self-test, reads the
+    plan, and then runs every step's read-only form between two `git status` snapshots: the plan must
+    end with the manifest, no step may appear twice, every step must carry a reason, and the
+    read-only pass must leave the tree byte-identical. A plan whose read-only form writes is a plan
+    that cannot be offered to a reader as "look, before I change anything".
+    """
+    order = ["git", "status", "--porcelain"]
+    before = run(order)
+    selftest = run([PY, "converge.py", "--selftest"])
+    plan = run([PY, "converge.py", "--plan"])
+    check = run([PY, "converge.py", "--check"], timeout=1800)
+    after = run(order)
+    facts = {"selftest": (selftest["out"].strip().splitlines() or [""])[-1],
+             "plan_rc": plan["rc"], "check_rc": check["rc"],
+             "check_last": (check["out"].strip().splitlines() or [""])[-1][:200]}
+    lines = [l for l in plan["out"].splitlines() if l[:3].strip().rstrip(".").isdigit()]
+    steps = []
+    for l in lines:
+        body = l.split(".", 1)[-1].strip()
+        name, _, why = body.partition(" ")
+        steps.append((name, why.strip()))
+    facts["steps"] = len(steps)
+    problems = []
+    toks = facts["selftest"].split()
+    full_pass = len(toks) >= 5 and toks[0] == toks[2] and toks[-1] == "passed" and toks[1] == "of"
+    if not full_pass:
+        problems.append("the self-test did not end on a full pass: %r" % facts["selftest"])
+    if plan["rc"] != 0:
+        problems.append("the plan refuses to print itself (rc=%s)" % plan["rc"])
+    if not steps or steps[-1][0] != "manifest":
+        problems.append("the plan does not end with the manifest: %r"
+                        % (steps[-1][0] if steps else None))
+    names = [n for n, _w in steps]
+    if len(names) != len(set(names)):
+        problems.append("a step appears twice: %r" % names)
+    if any(not why for _n, why in steps):
+        problems.append("a step sits in the plan with no reason")
+    if check["rc"] != 0:
+        problems.append("a step disagrees with the tree: %s" % facts["check_last"])
+    if before["rc"] == 0 and after["rc"] == 0 and before["out"] != after["out"]:
+        problems.append("the read-only pass changed the working tree, so one of its steps writes")
+    facts["changed"] = before["out"] != after["out"]
+    if problems:
+        return False, "; ".join(problems), facts
+    return True, "%d steps in dependency order, manifest last, read-only pass leaves the tree alone" \
+        % len(steps), facts
+
+
 def s_merkle_ledger():
     """Can one entry be proved to someone who does not hold the ledger?
 
@@ -4048,6 +4101,7 @@ def main(argv=None):
     station("a citation is a claim with a time on it", s_cite)
     station("a timestamp nobody walked is a claim about cryptography", s_chain)
     station("one entry can be proved to a stranger who does not hold the ledger", s_merkle_ledger)
+    station("the order the derived files are rendered in is written down, not remembered", s_converge)
     if not a.ci:
         station("pinned theory texts", s_pins)
 

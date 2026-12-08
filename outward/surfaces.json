@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 243,
+  "count": 245,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -150,6 +150,8 @@
    "docs/redaction.zh-CN.md",
    "docs/remedies.md",
    "docs/remedies.zh-CN.md",
+   "docs/render-order.md",
+   "docs/render-order.zh-CN.md",
    "docs/reply-playbook.md",
    "docs/report-correction.md",
    "docs/report-correction.zh-CN.md",

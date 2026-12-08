@@ -1,0 +1,53 @@
+# The order the pages are rendered in is written down once
+
+Almost nothing in this repository is written by hand that a script could write. The scripts are not independent, though, and the dependencies run the other way from the way they are usually listed:
+
+- `publish/manifest.py` records the bytes of every output, so a manifest rendered before those outputs records bytes that are about to change.
+- `ip/ip.py` counts files with `git ls-files`, so its matrix is stale for every file that is not committed yet — it is only true after a commit, and `--freeze-core` acts on a commit too.
+- `panorama.py` counts pages and scripts, `zh_cover.py` counts the Chinese mirror of those pages, `outward_check.py` counts pages and urls, and `diagnose/diagnose.py` reads all three counts in its own check "pages agree with scripts".
+- `docs/number_check.py` has no writer at all: it reads the numbers the others left and refuses a page that retypes one.
+
+Three rounds running, that order was carried in a head and got it wrong. Round 21 rendered the manifest before `diagnose` and `trust`. Round 22 rendered the IP matrix before its files were committed, and CI went red on `the matrix on disk is stale`. Both times the failure was a difference a single ordered command would have removed.
+
+`converge.py` writes the order down once, with the reason each step sits where it does, and runs it.
+
+## The plan
+
+Eleven steps, ten of them with a writer:
+
+    audit → panorama → zh_cover → outward → diagnose → complexity
+          → trust → ip → dataset → number_check (no writer) → manifest
+
+`--plan` prints the same list with the reason attached to each line, which is the part that matters: a step whose reason is not written down is a step nobody can move safely. `problems()` refuses the plan outright when the manifest is anywhere but last, when a name appears twice, or when a step carries no reason.
+
+The position of `diagnose` is the one that was wrong in the first revision of this file. Its "pages agree with scripts" check reads what `panorama`, `zh_cover` and `outward` wrote, so putting it before them makes it report yesterday's counts as a finding and then write a report that is stale the moment those three run. The tool caught this itself, on its own first `--check`, and the fix was to move three steps rather than to add an exception.
+
+## What it refuses
+
+- A plan that does not end with the manifest: the last step records the bytes of everything above it.
+- A step named twice. This is not hypothetical — it happened while moving `outward` forward, and `--run` refused to start rather than run one of the two copies.
+- A step with no reason.
+- A step whose writer is not a writer: the render form must end in `--write`, `--render`, or be a script that writes with no flag.
+
+And during a run, the **first failure stops the plan**. Every step after it is printed as `not run`. A report cannot be assembled out of a plan that got halfway.
+
+## What it deliberately does not do
+
+- **It does not commit, freeze the census, or re-freeze core assets.** Those act on a commit, and a command that renders and commits at once leaves no moment where a reader can see the tree in between. `--plan` prints them as the after-run steps instead.
+- **It does not decide that a failure is tolerable.** There is no `--force`.
+- **It does not know about a script that is not in the list.** A new render step is registered here by hand, with its reason; the list is the register.
+
+## The station
+
+`the order the derived files are rendered in is written down, not remembered` runs `--selftest`, `--plan` and `--check`, parses the printed plan (eleven steps, manifest last, every step with a reason), and takes a `git status --porcelain` snapshot either side of the read-only pass. A check form that writes is caught as a changed tree, which is the only way to notice that "read-only" was a claim rather than a property.
+
+Its self-test injects a failing step and a step with no writer: the run stops, the later step never prints, it is reported as not run, and the writer-less step is skipped out loud.
+
+## Running it
+
+    python converge.py --plan        # the order, with reasons
+    python converge.py --check       # every step's read-only form, stop at the first disagreement
+    python converge.py --run         # every writer, in order
+    python converge.py --selftest
+
+After `--run`: commit, then `python ip/ip.py --freeze-core`, then freeze the census in a commit of its own. `converge.py` does none of those, and says so when it finishes.

@@ -283,6 +283,25 @@
    "covered": true
   },
   {
+   "id": "converge.py",
+   "path": "converge.py",
+   "kind": "script",
+   "requirements": [
+    "R74"
+   ],
+   "outcomes": [
+    "O4"
+   ],
+   "purpose": "the render order of the derived files is written down once, with a reason per step, because a remembered order was wrong three rounds running",
+   "why_here": "render order",
+   "contracts": [
+    "python converge.py --selftest",
+    "python converge.py --check",
+    "python converge.py --run"
+   ],
+   "covered": true
+  },
+  {
    "id": "core_voice.py",
    "path": "core_voice.py",
    "kind": "script",
