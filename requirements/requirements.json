@@ -351,7 +351,7 @@
       "task": "outward surface declaration",
       "outcome": "O4",
       "deliverable": "outward_check.py",
-      "sha256": "fba1b5340ae1135add646f407f4e0dff64e658ef993b820a99883befaf9b2e5c",
+      "sha256": "2424220b0bac1ba4e6b130a5f262def2305cadc004be54b5f18f40ffa778f1d1",
       "command": "python outward_check.py --check",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-08",
@@ -381,6 +381,10 @@
         {
           "on": "2026-12-08",
           "why": "outward_check.py changed in the commit this round rebased onto; the review is re-bound to the file as it stands"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "outward_check.py changed in the tree this round was rebased onto; the review is bound to the file as it stands"
         }
       ]
     },
@@ -842,7 +846,7 @@
       "task": "a check must not edit what it checks",
       "outcome": "O3",
       "deliverable": "acceptance.py",
-      "sha256": "67cfabf2dfcf082b20bb21af8166cba3fec5ef831e0a9dbb7b99dc6df4ed7cc8",
+      "sha256": "27ffe7044805ca12aef074d1322a41d935b70dce4f32402347b9888b81469f91",
       "command": "python acceptance.py --ci --out-dir \"$TMPDIR/acc\"",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-08",
@@ -1104,6 +1108,10 @@
         {
           "on": "2026-12-08",
           "why": "acceptance.py gained the retention station, so the review of the battery is bound to the file as it stands"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "the battery gained the retention station, so the review of the battery is bound to acceptance.py as it stands"
         }
       ]
     },
@@ -1686,7 +1694,7 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator",
       "reviewed_on": "2026-12-08",
-      "sha256": "145b3915768be30581c5eb415dc6a4080dc58b8828e9077b677a5908ec8ed50a",
+      "sha256": "92d44088f5e90034b79b560c8ae14921edff953b4a16dae04c7b3bc889c501ba",
       "history": [
         {
           "on": "2026-12-07",
@@ -1719,6 +1727,10 @@
         {
           "on": "2026-12-08",
           "why": "merge.py groups on subject_canonical and prints which key each group rests on, so a reader can see a pre-1.3.0 report was grouped by bytes"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "interop/merge.py changed upstream this round and the review is re-bound to the file as it stands"
         }
       ]
     },

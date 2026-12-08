@@ -1,16 +1,16 @@
 {
  "schema": "orb.acceptance/2",
- "at": "2026-12-08T11:39:16+0800",
+ "at": "2026-12-08T11:58:46+0800",
  "binding": {
-  "rule_version": "rules-33c24e83",
+  "rule_version": "rules-cb7b1d38",
   "rules": [
    {
     "path": "acceptance.py",
-    "sha256": "67cfabf2dfcf082b20bb21af8166cba3fec5ef831e0a9dbb7b99dc6df4ed7cc8"
+    "sha256": "27ffe7044805ca12aef074d1322a41d935b70dce4f32402347b9888b81469f91"
    },
    {
     "path": "requirements/requirements.json",
-    "sha256": "58c590d85c17d17f29e3dc71e414b8c196128e881eb227b5accd83acba322553"
+    "sha256": "e898c1368907abcfc7fb2322fcebefc2f785f1d75db7e10120aefe68df4a5fc2"
    },
    {
     "path": "governance/rule_changes.json",
@@ -26,19 +26,19 @@
   },
   "environment_fingerprint": "env-2f033377",
   "plan_hash": "sha256:46f2b6b46820f7b3",
-  "tested_commit_sha": "855a329e021825c419acbba81eda9251ab2476e0",
+  "tested_commit_sha": "f13d286f1e6492739e8d833f8e8fb1f614c1feee",
   "tree_dirty": true,
-  "run_id": "local-2026-12-08T11:35:38+0800",
+  "run_id": "local-2026-12-08T11:53:54+0800",
   "workflow": null,
   "ref": null,
   "python": "3.12.10",
   "platform": "win32",
-  "started_at": "2026-12-08T11:35:38+0800",
-  "finished_at": "2026-12-08T11:39:16+0800"
+  "started_at": "2026-12-08T11:53:54+0800",
+  "finished_at": "2026-12-08T11:58:46+0800"
  },
  "status_counts": {
-  "PASS": 51,
-  "FAIL": 5,
+  "PASS": 54,
+  "FAIL": 2,
   "NOT_APPLICABLE": 0,
   "UNKNOWN": 0,
   "BLOCKED": 0
@@ -398,13 +398,13 @@
   {
    "id": "st-935533",
    "station": "the bench finds its own contradictions",
-   "status": "FAIL",
-   "ok": false,
-   "detail": "10 checks, 3 gaps; 10 check(s), 3 gap(s); 5 problem; self-test 7/7 -- BROKEN audit matches the run: report says PASS, now FAIL; BROKEN report follows the run: report says PASS, now FAIL; BROKEN the gap registry no longer matches the checks",
+   "status": "PASS",
+   "ok": true,
+   "detail": "10 checks, 1 gaps; 10 check(s), 1 gap(s); 0 problem; self-test 7/7",
    "extra": {
     "checks": 10,
-    "gaps": 3,
-    "problems": 5
+    "gaps": 1,
+    "problems": 0
    }
   },
   {
@@ -443,9 +443,9 @@
   {
    "id": "st-b7e103",
    "station": "audit describes the run",
-   "status": "FAIL",
-   "ok": false,
-   "detail": "6 audit files, commit 3d62182, 56 stations; 2 problems, 32/55 stations agree",
+   "status": "PASS",
+   "ok": true,
+   "detail": "6 audit files, commit 3d62182, 56 stations; 0 problems, 32/55 stations agree",
    "extra": {
     "files": 6,
     "stations": 56
@@ -454,9 +454,9 @@
   {
    "id": "st-75ec34",
    "station": "two machines agree, or someone says why",
-   "status": "FAIL",
-   "ok": false,
-   "detail": "2 run(s), 0 problem(s); self-test 8/8; independent runner rc=1  ] | }, 2 runs, 36 stations, 36 agree, 0 differ",
+   "status": "PASS",
+   "ok": true,
+   "detail": "2 run(s), 0 problem(s); self-test 8/8, 2 runs, 36 stations, 36 agree, 0 differ",
    "extra": {}
   },
   {
@@ -486,9 +486,9 @@
   {
    "id": "st-f38411",
    "station": "an asset may not move without a signature",
-   "status": "PASS",
-   "ok": true,
-   "detail": "585 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11",
+   "status": "FAIL",
+   "ok": false,
+   "detail": "585 files, 4 class(es), 8 core asset(s); 1 problem; self-test 10/11; BROKEN core asset acceptance.py changed since it was frozen; re-sign or restore it",
    "extra": {}
   },
   {
@@ -549,11 +549,11 @@
   {
    "id": "st-26d859",
    "station": "a shared format is not a shared verdict",
-   "status": "FAIL",
-   "ok": false,
-   "detail": "(s) answer to format 1.3.0: foreign-minimal(self, fail), orb-adapter(self, FAIL); ical digest that is not a digest: refused\nselftest: 34 fixtures, all as expected;  outside, 1 group(s), 0 problem(s)\n  every group is keyed on subject_canonical/1; pinned to a subject nobody reads: refused\nselftest: 11 fixtures, all as expected; refused_reason=True; refused_gone=True; left_tree_alone=True",
+   "status": "PASS",
+   "ok": true,
+   "detail": "2 engines on one shape (0 outside, both self and both saying so), 7 + 13 self-checks, a merge with the written reason removed refused, a merge that dropped an engine refused, an explanation with two possible subjects not moved to whichever came first, and the check left merged.json, merged.md and the history byte-identical",
    "extra": {
-    "check": 2,
+    "check": 0,
     "engine_selftest": 0,
     "merge": 0,
     "merge_selftest": 0,
@@ -615,7 +615,7 @@
    "station": "a claim of being better must run",
    "status": "FAIL",
    "ok": false,
-   "detail": "on 'two machines agree, or someone says why', which is not passing in the last run (False); sing_its_verdict_row_is_caught\": true,\n    \"findings_are_read_from_the_module\": true\n  }\n}; dropped=True; invented=True; notpassing=True",
+   "detail": " 'an asset may not move without a signature', which is not passing in the last run (False); sing_its_verdict_row_is_caught\": true,\n    \"findings_are_read_from_the_module\": true\n  }\n}; dropped=True; invented=True; notpassing=True",
    "extra": {
     "check": 2,
     "selftest": 0,
@@ -644,7 +644,7 @@
    "station": "a report must name the commit it ran on",
    "status": "PASS",
    "ok": true,
-   "detail": "the report names 855a329e0218, tree dirty, run local-2026-12-08T11:32:33+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
+   "detail": "the report names 855a329e0218, tree dirty, run local-2026-12-08T11:35:38+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
    "extra": {
     "selftest": 0,
     "structure": 0,
@@ -666,7 +666,7 @@
     "files": 29,
     "refused_drop": true,
     "refused_run": true,
-    "tree_problems_at_this_moment": "ion, so the manifest belongs to another run\n29 files (8 input, 19 output, 2 log), subject on b7e511ff242c; 22 problem(s)"
+    "tree_problems_at_this_moment": "t: it changed since the manifest was written\n29 files (8 input, 19 output, 2 log), subject on 855a329e0218; 2 problem(s)"
    }
   },
   {
@@ -734,9 +734,9 @@
    }
   }
  ],
- "passed": 51,
+ "passed": 54,
  "skipped": 0,
- "failed": 5,
+ "failed": 2,
  "not_applicable": 0,
  "answered_not_a_boolean": [],
  "total": 56
