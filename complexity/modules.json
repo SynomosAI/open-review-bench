@@ -266,6 +266,23 @@
    "covered": false
   },
   {
+   "id": "dataset",
+   "path": "dataset",
+   "kind": "package",
+   "requirements": [
+    "R67"
+   ],
+   "outcomes": [
+    "O1"
+   ],
+   "purpose": "dataset/ exports three tables that already exist in the tree - one row per station of the last run, one per requirement with the hash of the file it binds, one per admitted limit - plus DATASET.json naming the commit, the run, the row count and the sha256 of each file, plus a card. dataset/build.py --check refuses a row count that drifts from the record, a status word outside the five, a requirement hash that no longer matches its file, a renamed or missing column, a manifest with no commit, a card without the section that says what the dataset cannot support, and a card that claims an outside use that claims/outside_receipts.jsonl does not back",
+   "why_here": "GLOBAL row 1 read not yet with LIM-10 beside it: there is no dataset, and a bench that judges other people's data and publishes none of its own is not in a position to ask anybody for theirs",
+   "contracts": [
+    "python dataset/build.py --check"
+   ],
+   "covered": true
+  },
+  {
    "id": "delegation",
    "path": "delegation",
    "kind": "package",
@@ -554,12 +571,18 @@
    "id": "issuer",
    "path": "issuer",
    "kind": "package",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
+   "requirements": [
+    "R66"
+   ],
+   "outcomes": [
+    "O1"
+   ],
+   "purpose": "issuer/issuer.json declares the entity a report is issued by, and reports/ORB-REPORT-0001.json carries the same block rather than deriving it, so the two cannot drift apart unseen. The block must name the entity and its kind, must set basis to self-declared because nothing in this tree consults a register, must contain a statement that says in words that it is a self-declaration and what has not been checked. issuer/issuer.py refuses a blank or single-word name, a basis that is not self-declared, a statement missing either admission, certified or accredited or licensed or chartered or audited by when claims/outside_receipts.jsonl holds no receipt, a registration number with no registry named, and a report whose block differs from the declaration",
+   "why_here": "GLOBAL row 3 read not yet with the reason beside it: the signature names a key, not an institution. A key id says which arithmetic signed a document and nothing about who is answerable for it, so a reader who finds the report wrong has nobody to write to",
+   "contracts": [
+    "python issuer/issuer.py --check"
+   ],
+   "covered": true
   },
   {
    "id": "kit",

@@ -3368,6 +3368,79 @@ def s_issuer():
     return ok, note, dict(got)
 
 
+def s_dataset():
+    """A dataset that cannot be loaded is not a dataset, and a card that overclaims is worse.
+
+    Row 1 of GLOBAL said a bench that judges other people's data and publishes none of its own is not
+    in a position to ask. The export is only worth something if it refuses the ways it can be wrong:
+    a row count that drifts from the record, a status word that is not one of the five, a hash that no
+    longer matches the file it binds, a manifest with no commit, and a card that quietly drops the
+    sentence about outside use. Each is written here as a mutated copy of the real tables, and each
+    must come back refused with a sentence that names it.
+    """
+    sys.path.insert(0, HERE)
+    import dataset.build as db
+
+    tables, manifest = db.build(HERE)
+    card = open(os.path.join(HERE, "dataset", "CARD.md"), encoding="utf-8").read()
+    got = {"tree_passes": not db.problems(manifest, tables, card, root=HERE)}
+
+    def broke(m=None, t=None, c=None):
+        mm = json.loads(json.dumps(manifest))
+        tt = {k: v for k, v in tables.items()}
+        cc = card
+        if m:
+            m(mm)
+        if t:
+            t(tt)
+        if c:
+            cc = c(cc)
+        return " | ".join(db.problems(mm, tt, cc, root=HERE))
+
+    def sixth_status(t):
+        t["stations"] = t["stations"].replace(b",PASS,", b",GREAT,")
+    got["sixth_status"] = "five words" in broke(t=sixth_status)
+
+    def drop_row(t):
+        lines = t["requirements"].decode("utf-8").splitlines()
+        t["requirements"] = ("\n".join(lines[:-1]) + "\n").encode("utf-8")
+    got["dropped_row"] = "the manifest says" in broke(t=drop_row)
+
+    def swap_hash(t):
+        body = t["requirements"].decode("utf-8").splitlines()
+        cells = body[1].split(",")
+        cells[2] = "0" * 64
+        body[1] = ",".join(cells)
+        t["requirements"] = ("\n".join(body) + "\n").encode("utf-8")
+    got["hash_drift"] = "no longer hashes" in broke(t=swap_hash)
+
+    def rename_column(t):
+        t["limits"] = t["limits"].replace(b"id,owner,statement", b"id,who,statement", 1)
+    got["renamed_column"] = "columns are" in broke(t=rename_column)
+
+    got["no_commit"] = "names no commit" in broke(m=lambda m: m["source"].update({"commit": ""}))
+    got["count_drift"] = "manifest says" in broke(m=lambda m: m["counts"].update(
+        {"stations": m["counts"]["stations"] + 1}))
+    got["card_drops_limits"] = "cannot support" in broke(
+        c=lambda c: c.replace(db.CARD_HEADING, "## Limits"))
+    got["card_overclaims"] = "No outside party has used this dataset" in broke(
+        c=lambda c: c.replace(db.NO_REUSE, "Readers have found it useful"))
+    got["receipt_without_entry"] = "used_by" in broke(
+        m=lambda m: m["reuse"].update({"outside_receipts": 1}))
+
+    r = run([PY, os.path.join("dataset", "build.py"), "--check"])
+    got["check_in_tree"] = r["rc"] == 0
+    s = run([PY, os.path.join("dataset", "build.py"), "--selftest"])
+    got["selftest"] = s["rc"] == 0
+
+    ok = all(got.values())
+    note = ("13 self-test cases; the tables in the tree pass their own check; a sixth status word, a "
+            "dropped row, a stale hash, a renamed column, a manifest with no commit, a drifting count, "
+            "a card without its limits section, a card that claims a use and a receipt with no entry "
+            "are each refused by name" if ok else "; ".join("%s=%s" % kv for kv in got.items()))
+    return ok, note, dict(got)
+
+
 def summary_of(out):
     s = "%d of %d stations passed" % (out["passed"], len(out["stations"]))
     if out.get("skipped"):
@@ -3504,6 +3577,7 @@ def main(argv=None):
     station("a plain note becomes a dispute, and the rules do not move", s_note)
     station("the report body speaks a second language and carries the same facts", s_note_zh)
     station("a report names who issued it, and says nobody checked that", s_issuer)
+    station("a dataset somebody else can load, and a card that says what it cannot prove", s_dataset)
     if not a.ci:
         station("pinned theory texts", s_pins)
 

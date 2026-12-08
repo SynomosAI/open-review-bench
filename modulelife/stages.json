@@ -1230,6 +1230,21 @@
      "why": "names a requirement already, so it is recorded where it stands"
     }
    ]
+  },
+  {
+   "id": "dataset",
+   "stage": "EXPERIMENTAL",
+   "since": "2026-12-08",
+   "owner": "the maintainer",
+   "exit_criteria": "somebody outside this repository loads the tables without asking a question first, and says what they used them for, or says which column made the dataset useless to them",
+   "history": [
+    {
+     "on": "2026-12-08",
+     "from": null,
+     "to": "EXPERIMENTAL",
+     "why": "three tables and a card exist; no outside reader has opened them"
+    }
+   ]
   }
  ]
 }

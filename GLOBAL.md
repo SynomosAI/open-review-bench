@@ -76,7 +76,7 @@ today, and `known_limitations.md` is where the ones that matter are argued at le
 
 | # | commitment | standing | where it lives, or why it does not |
 |---|---|---|---|
-| 1 | a public research dataset | not yet | `LIM-10`: there is no dataset, and a bench that judges other people's data is not one |
+| 1 | a public research dataset | part | `dataset/` exports the bench's own records as three tables plus a manifest and a card; the card says what the tables cannot support and that no outside party has loaded them (`LIM-10` still stands for reuse, not for existence) |
 | 2 | a reproducible experiment configuration | part | `examples/` and `TRIAL.md` describe a run; no one outside has followed them |
 | 3 | one report format for research use | have | the report schema, versioned, with a signed instance |
 | 4 | citation details | not yet | no DOI and no external anchor (`LIM-17`) |

@@ -1,0 +1,68 @@
+id,deliverable,sha256,verdict,command
+R1,delegation/chain_check.py,9d864207f7192ab26099fc0fed2b77bb0a8b712364886d2687aa3b16a9d658d3,UNVERIFIED,python delegation/chain_check.py --selftest
+R2,claims/evidence_levels.py,8ae32bbad2b8a2f7583046102f1870d6e67275cd0ec2c0b99799369f1ca7002c,UNVERIFIED,python claims/evidence_levels.py --check
+R3,risk/single_points.py,138cc2eb4773605c8e0d51f46efea770522b37c786344312a0aa76209ccda95b,UNVERIFIED,python risk/single_points.py --check
+R4,COMPETITORS.md,7c59936a5dea489c28e9b1c0841b2903602361cd1cab46f95fadd564c4284ea7,UNVERIFIED,python linkcheck.py
+R5,gaming/vectors.py,96304d821ce6089b82a7ad9f8b46357675f65306dff75f2e7855ec0d11ee5585,UNVERIFIED,python gaming/vectors.py --check
+R6,outcomes/outcomes.py,c505d13874424eda92769be957ca59c8bcca57561b0d95e2d21704f30bc1043b,UNVERIFIED,python outcomes/outcomes.py --check
+R7,linkcheck.py,27a567189b09329179afc62b827cc2483388aa097bb21c4bd380f2e3388ddd0b,UNVERIFIED,python linkcheck.py
+R8,outward_check.py,dcede5482d8abfaf22d24fceaaf93ddc2a5915b815d7472fd4090d3651fc3ea9,UNVERIFIED,python outward_check.py --check
+R9,zh_drift.py,49947f808578d1ed613d548771a6f60c9dbd355e2e6af40e5f5be90e52b4ed0d,UNVERIFIED,python zh_drift.py
+R10,receive/identity.py,bb16a2eb3769f982bb163c3a8dceb0b886075dba95e4664f40d75e58688dc866,UNVERIFIED,python receive/identity.py --selftest
+R11,contributions/ledger.py,710bd966db600e3e80fb3c0abf5bded7980c2fcee5b8199428b3b93bc7618835,UNVERIFIED,python contributions/ledger.py --selftest
+R12,gaming/mutation.py,1d3f8f011aab5f26e06394c17f43860e211ea086fed2976a80a01a69c63bc6df,UNVERIFIED,python gaming/mutation.py --selftest
+R13,receive/stranger_path.py,8e40e4e3ba1287ee884831dcba873e2cae653859465711b6ad98a35a54135a11,UNVERIFIED,python receive/stranger_path.py --selftest
+R14,publish/tarball_check.py,748603ab36a931d54b14a64574148854fd8070a215b20846c36848c5ba7a4bfa,UNVERIFIED,python publish/tarball_check.py --selftest
+R15,competitors/check.py,5bd198bce147249e17bce9b91c743324ce7aee4114543edfd3d5783ef52bdc9e,UNVERIFIED,python competitors/check.py --selftest
+R16,interop/macaroon_step.py,169b9c31252f91673d74f657c64012e2b6e62286e3b52c7d82b1b05676adcd18,UNVERIFIED,python interop/macaroon_step.py --selftest
+R17,interop/wimse_vectors.py,0281d2cee4aa1833f55c62a75252ef48701bed9ccb5d25cb1c8c2c1b480774ec,UNVERIFIED,python interop/wimse_vectors.py --selftest
+R18,interop/proof_gap.py,ef341f27d8df68f2f50d263728d5130baebedad2302c4ed7103549d35bf2e035,UNVERIFIED,python interop/proof_gap.py --check
+R19,uc30/lifecycle/scope_check.py,e12d0c3e43974b5eca2f653ccedbaddea1c29fd7819fe30677730ab7519e86c7,UNVERIFIED,python uc30/lifecycle/scope_check.py --check
+R20,records/checkpoints.py,ed9547d88d00f0c69f58cb63f63c81dfa81d74871b90a87bbcf1c50e4f7b1d32,UNVERIFIED,python records/checkpoints.py --verify
+R21,acceptance.py,85509a3c0a87b3622ce9302be779ee854ffa421e08559b76dbf75926af30af45,UNVERIFIED,"python acceptance.py --ci --out-dir ""$TMPDIR/acc"""
+R22,uc30/tools/inputs_root.py,adf60c4ee901ddd14a3e0118026b49697db91bff8e8b15992200b80d199eff98,UNVERIFIED,python uc30/tools/inputs_root.py --check
+R23,uc30/tools/expect_basis.py,ff6a8ed8b71182342ab1224bb65bca48c7fa17d8f311d1db61cad9b630aa54f1,UNVERIFIED,python uc30/tools/expect_basis.py --check
+R24,uc30/tools/code_reach.py,568a129f45f77b6b1fb431d242aa206d266210c533660e2d087cd773045738f5,UNVERIFIED,python uc30/tools/code_reach.py --check
+R25,uc30/tools/sth_cases.py,912c24da2519c97972a9fcba7b9046e037934aa10774f963935995b298204f1d,UNVERIFIED,python uc30/tools/sth_cases.py
+R26,uc30/tools/remedies.py,936a59dc28766a311068bd03adade5a08ed93e32408cebbdcebbcac27330f760,UNVERIFIED,python uc30/tools/remedies.py
+R27,uc30/tools/robust.py,0e61f1e7c0b0f22061224c1a41e1e0527c14848d18211e537e67bf3b348f31dc,UNVERIFIED,python uc30/tools/robust.py
+R28,audit.py,f7eb30599791294a572a39284f0dffd3402e12e49ae150750b4a25c0a69fbc0f,UNVERIFIED,python audit.py --check
+R29,reports/report.py,6a00230c3cced26bb71b0373bb82368e2a7c637f5780d77b3e5c96d11a9f7a2d,UNVERIFIED,python reports/report.py --check
+R30,ledger/ledger.py,1a6b087bb4614a581b549ac32c361b7014074700f0f3d3bd31224e7364b89462,UNVERIFIED,python ledger/ledger.py --verify
+R31,diagnose/diagnose.py,60db4a737881362230421aaedd2d30e439af183a02a92c2e52dc66e65b9d638c,UNVERIFIED,python diagnose/diagnose.py --check
+R32,reports/lifecycle.py,a712556f442c2e5c5eee75ee50664e05bc152f7aeb5f15fdc986a74e26a8b07f,UNVERIFIED,python reports/lifecycle.py --check
+R33,envmatrix/matrix.py,56a51eaf62ddbbf4df3bef916c13f78659347924d996bcbf579ec868869b3291,UNVERIFIED,python envmatrix/matrix.py --check
+R34,envmatrix/runner_min.py,1f1b5863183529107b9610e5e1b189656918cb4f17af93e749c24ecbf4dcbccd,UNVERIFIED,python envmatrix/runner_min.py --json
+R35,uncertainty/uncertainty.py,5ab636c0cbc543ce2d74b608222a224551cfd595bffa45e35255f4491c512057,UNVERIFIED,python uncertainty/uncertainty.py --check
+R36,trust/trust.py,de2f2968654c6d3718c438bee5184c777c82b1cb86213be12340a6f6cd9b6606,UNVERIFIED,python trust/trust.py --check
+R37,complexity/complexity.py,028dd4603795f3f4e38581a209b58e0af5efab15b61acefa4464862bb0b787a9,UNVERIFIED,python complexity/complexity.py --check
+R38,ip/ip.py,2b729bec0a42e839fc6edc9b16c27efb37d35c363bac29f638068fdc77ba8966,UNVERIFIED,python ip/ip.py --check
+R39,spec/master_spec.py,3ba7bc8276ca05e345b875b480446b582b9caeed359425ce6d90edf949c8c371,UNVERIFIED,python spec/master_spec.py --check
+R40,offline_verifier/verify.py,cb7f6b5bf593305f248f9efcff1051362d4ccad90c5683dc0fbc8cba08a02906,UNVERIFIED,python offline_verifier/verify.py --report reports/ORB-REPORT-0001.json --key trust/keys/report-signing-2026.pub.pem
+R41,trust/keys/revocations.json,c02fd2d2d100271474cd4132bf942ff5d1563f1daf114da643af4e3b23c3ec69,UNVERIFIED,python reports/sign.py --verify reports/ORB-REPORT-0001.json
+R42,governance/rule_changes.py,4138aede8134a0152ed2fd4e6fd7b72e922657520b4787b1a8f79d5f3ca96743,UNVERIFIED,python governance/rule_changes.py --check
+R43,supply/supply.py,39be4116940a5e95047e5c519b693ac1c952402b94ce69746d72d40855cb95bf,UNVERIFIED,python supply/supply.py --check
+R44,exit/v21.py,b9d29f71e0deb539aa0d1f243854cb70f0b1e4673c0156034790b4ea081324d0,UNVERIFIED,python exit/v21.py --check
+R45,interop/engine.py,f2ad6bf25c58ee452f311112c6fec3511569632c20d4b53a16459547c94ba104,UNVERIFIED,python interop/engine.py --check
+R46,interop/merge.py,92d44088f5e90034b79b560c8ae14921edff953b4a16dae04c7b3bc889c501ba,UNVERIFIED,python interop/merge.py --check
+R47,validity/quality.py,dd3eef061aa14812a440ec22413d5fb53d928d28735c14ffb8695c4c0898fbbb,UNVERIFIED,python validity/quality.py --check
+R48,autonomy/scenarios.py,10f5bf3c2a52c0e80a177b582855dfc8b861d84179dcd6b651bef58f4aeffff2,UNVERIFIED,python autonomy/scenarios.py --check
+R49,adoption/adoption.py,d5dff4e84981d7a92196ee2d632ddced10115d54b07ef963274ea376250173aa,UNVERIFIED,python adoption/adoption.py --check
+R50,adoption/survival.py,5d0986387cacc48456c4aad7d70808dc47d854899c8b2afa6275fa3a2061cf0d,UNVERIFIED,python adoption/survival.py --check
+R51,modulelife/modulelife.py,b3e2f9f30d7da965a113c30c9adc2532513440c6a535a3f446976b94b0d9e8a7,UNVERIFIED,python modulelife/modulelife.py --check
+R52,binding/binding.py,50b583add7c1adf2c1b690f970f97a6a3e3fc06c0bd4d264ade35cd3f916638a,UNVERIFIED,python binding/binding.py --check
+R53,publish/manifest.py,1768745457baea32f43feb8f7993f06f8ed595c065fd352d7da578dad5f8aa69,UNVERIFIED,python publish/manifest.py --check
+R54,publish/stages.py,1dcf9bfa38ba45ef073318db9fed461108e056919a968b4088af6ce8533091b4,UNVERIFIED,python publish/stages.py --check
+R55,claims/claims.py,bcf89052c98d418225c4f430e5d5461e00ffe8db49dc6e3edf7e6bbc0c02ecd0,UNVERIFIED,python claims/claims.py --check
+R56,deletion/deletion.py,ff162e94bc7d6688e3209c77cd6801cc5c27bf091a63d850b92f54d230db9516,UNVERIFIED,python deletion/deletion.py --check
+R57,retention/retention.py,5d9006498bedd852c0b7a6f87cc588a0623783a16aa79441fbda6a7d87ea1a18,UNVERIFIED,python retention/retention.py --check
+R58,stations/ledger.py,81e6f8c2b69aff599ad3bdaed65e7d8707e32361a2dbebe0f682171130b4a9b3,UNVERIFIED,python stations/ledger.py --check
+R59,local/local.py,d1515aa148fcb537682c3f463501b2ddfd4a21bc08fc2e03ed27a179b1471450,UNVERIFIED,python local/local.py --check
+R60,redaction/redaction.py,d942b1cb21f88c430824a190bdfa5eee198d0fca22631d04729077b955d1b49e,UNVERIFIED,python redaction/redaction.py --check
+R61,compliance/compliance.py,929dcf160a56abb03979b2d95a45c93c68bb0e43dab13546fa0595605c0f21e0,UNVERIFIED,python compliance/compliance.py --check
+R62,dispute/dispute.py,8994fec131e4b466063a0aff198c69fadc2e3f3affa6e9638342853f90411384,UNVERIFIED,python dispute/dispute.py --check
+R63,verify/verify.py,2e248cc5e932bae20a0213ee66c80afac8f23a9364bcc50d81c38c1cc0e41ea0,UNVERIFIED,python verify/verify.py --check
+R64,dispute/from_note.py,27ea2987da2287ba148b181b18f0877d20d9412297fc171c3475246c2e25b0a8,UNVERIFIED,python dispute/from_note.py --selftest
+R65,reports/report_zh.py,f04f1e0cb2a6bd495cb2d9da3c01e153d3e8c691aad584b1d5eedb387b2ba2a8,UNVERIFIED,python reports/report_zh.py --check
+R66,issuer/issuer.py,c00d8ef7defda52b320e2300bd6a1153ca51b3739e7c40230b01164798a62343,UNVERIFIED,python issuer/issuer.py --check
+R67,dataset/build.py,a3eb0584f78200b97d6a9b57e5d028d6ca8dcf09f23b4d5475e122d206787eef,UNVERIFIED,python dataset/build.py --check

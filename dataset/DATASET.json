@@ -1,0 +1,35 @@
+{
+ "built_at": "2026-12-08T14:11:28+0000",
+ "counts": {
+  "limits": 21,
+  "requirements": 67,
+  "stations": 64
+ },
+ "files": [
+  {
+   "path": "dataset/stations.csv",
+   "rows": 64,
+   "sha256": "774c65a96d018b95c1fb5c622a78e29fc5cfc63d805015d7480885b49c6cb48d"
+  },
+  {
+   "path": "dataset/requirements.csv",
+   "rows": 67,
+   "sha256": "4273afa0427b8096aec1ea6f37d276de7106bbee7589ea3208e1c5312cee922d"
+  },
+  {
+   "path": "dataset/limits.csv",
+   "rows": 21,
+   "sha256": "231e7a6b2d874c24e12482b02a9280f492333edfe5ba53dc400db866414a682e"
+  }
+ ],
+ "license": "the tables repeat the repository's records; the licence is the repository's",
+ "reuse": {
+  "outside_receipts": 0
+ },
+ "schema": "orb-dataset/1",
+ "source": {
+  "commit": "b1c485d7d5f9143fe7669b4a24ccf64941841252",
+  "run": null,
+  "stations": 64
+ }
+}
