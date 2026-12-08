@@ -1867,7 +1867,9 @@ def s_engines():
             "a merge with the written reason removed refused, a merge that dropped an engine refused, "
             "an explanation with two possible subjects not moved to whichever came first, "
             "and the check left merged.json, merged.md and the history byte-identical"
-            if ok else "; ".join(x for x in [(a["out"] + a["err"]).strip()[-80:],
+            if ok else "; ".join(x for x in ["check rc=%s, engine selftest rc=%s, merge rc=%s, "
+                                             "merge selftest rc=%s" % (a["rc"], b["rc"], c["rc"], d["rc"]),
+                                             (a["out"] + a["err"]).strip()[-80:],
                                              (b["out"] + b["err"]).strip()[-80:],
                                              (c["out"] + c["err"]).strip()[-80:],
                                              (d["out"] + d["err"]).strip()[-80:],

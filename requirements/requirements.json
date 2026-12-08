@@ -1120,6 +1120,10 @@
         {
           "on": "2026-12-08",
           "why": "the battery gained the retention station, so the review of the battery is bound to acceptance.py as it stands"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "the station that reads the two engines now prints the four exit codes when it fails, because a red run that says only two output tails cannot tell which of the four commands refused"
         }
       ]
     },
