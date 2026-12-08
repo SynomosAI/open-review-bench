@@ -32,7 +32,7 @@ A timestamp whose signature nobody walked is a record that an outside party answ
 
 The line a reader actually copies:
 
-> Zhao, Steven (2026). Open Review Bench: a bench that checks its own claims (version 0.19.0), commit 87ff4f4, report digest sha256:18e002d8b4e2bbb4, timestamped by the DigiCert Timestamp Authority at 2026-12-08T19:05:25Z. https://github.com/SynomosAI/open-review-bench
+> Zhao, Steven (2026). Open Review Bench: a bench that checks its own claims (version 0.19.0), commit 8a24ae6, report digest sha256:18e002d8b4e2bbb4, timestamped by the DigiCert Timestamp Authority at 2026-12-08T19:05:25Z. https://github.com/SynomosAI/open-review-bench
 
 Three things in it can be checked by anyone with the archive: the commit is the commit the report was tested at, the digest is the report's own digest, and the timestamp is in the token.
 

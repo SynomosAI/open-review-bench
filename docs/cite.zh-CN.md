@@ -31,7 +31,7 @@ DOI 需要一个这个台架没有账号的注册。写一个 `doi: 10.5281/zeno
 
 读者真正会复制的那一行：
 
-> Zhao, Steven (2026). Open Review Bench: a bench that checks its own claims (version 0.19.0), commit 87ff4f4, report digest sha256:18e002d8b4e2bbb4, timestamped by the DigiCert Timestamp Authority at 2026-12-08T19:05:25Z. https://github.com/SynomosAI/open-review-bench
+> Zhao, Steven (2026). Open Review Bench: a bench that checks its own claims (version 0.19.0), commit 8a24ae6, report digest sha256:18e002d8b4e2bbb4, timestamped by the DigiCert Timestamp Authority at 2026-12-08T19:05:25Z. https://github.com/SynomosAI/open-review-bench
 
 里面有一样东西，拿到归档的人都能核：commit 是报告被测试的那个 commit，摘要就是报告自己的摘要，时间就在令牌里。
 
