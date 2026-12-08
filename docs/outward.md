@@ -71,4 +71,20 @@ wall-clock budget of its own; a lookup that misses it is recorded as `unreachabl
 with the reason, so the receipt is always complete about what was asked and honest about what
 was not answered.
 
+## The neighbours
+
+`competitors/rows.json` holds **29 works** measured at the same scale as this bench: 11 peer, 11 upstream, 5 downstream, 2 adjacent.
+Each row names what it specifies, where we read it, and when.
+
+Every one of those rows carries `verified_by: us`. That is the whole of what it means:
+we fetched the document and read it ourselves. It does not mean a second reader agreed,
+and this page will not say it does - `competitors/check.py` refuses any other value,
+because a stranger's reading is the one thing an author cannot supply.
+
+So the honest number to put beside the neighbours is **0 of 29 read by anyone but us**.
+A comparison where both sides were measured by the same person is a comparison of our
+reading against our reading; it can be consistent, and it cannot be independent. Until
+somebody outside does the reading, every claim that this bench does better than these works is
+unsupported by construction, which is why none is made here.
+
 This page is generated. Editing it by hand fails the check on the next run.

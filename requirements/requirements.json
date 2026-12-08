@@ -389,6 +389,14 @@
         {
           "on": "2026-12-08",
           "why": "the outward checker was rewritten by the other seat to keep counting only what a stranger can copy; it now reads 202 pages and 67 commands, so the verdict is re-signed against the bytes that are actually in the tree rather than withdrawn"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "outward_check.py now derives a neighbours section from competitors/rows.json: it states that all 29 rows carry verified_by=us, so the count of works read by somebody else is 0. The page says what the ledger holds, and it names the correction the earlier count absorbed"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "outward_check.py now derives a neighbours section from competitors/rows.json: 29 works, 11 peer, 11 upstream, 5 downstream, 2 adjacent, and 0 of them read by anyone but us. The page states the count the ledger holds instead of a sentence somebody typed"
         }
       ]
     },

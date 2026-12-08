@@ -31,6 +31,54 @@ CMD_RE = re.compile(r"python3? ([a-z0-9_./-]+\.py)((?: [^\n`|]*)?)")
 # into its own new number is not a correction any more.
 DECLARED_COMMANDS_UNTIL_20261208 = 140
 
+ROWS = os.path.join(HERE, "competitors", "rows.json")
+
+
+def neighbours():
+    """What the page can and cannot say about the works it measures.
+
+    The count comes from the ledger, not from a sentence: a page that says "we read twenty-nine
+    works" while the file holds thirty is the kind of number this repository refuses to type by
+    hand. `verified_by` is read the same way, because the one thing this page must never do is
+    let a self-reading pass for a reading by somebody else.
+    """
+    try:
+        with open(ROWS, encoding="utf-8") as fh:
+            data = json.load(fh)
+        rows = data["rows"] if isinstance(data, dict) else data
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    total = len(rows)
+    other = sum(1 for r in rows if str(r.get("verified_by", "us")) != "us")
+    by_layer = {}
+    for r in rows:
+        by_layer[r.get("layer", "unclassified")] = by_layer.get(r.get("layer", "unclassified"), 0) + 1
+    layers = sorted(by_layer.items(), key=lambda kv: (-kv[1], kv[0]))
+    layer_text = ", ".join("%d %s" % (n, name) for name, n in layers)
+    if other == 0:
+        verdict = (
+            "Every one of those rows carries `verified_by: us`. That is the whole of what it means:\n"
+            "we fetched the document and read it ourselves. It does not mean a second reader agreed,\n"
+            "and this page will not say it does - `competitors/check.py` refuses any other value,\n"
+            "because a stranger's reading is the one thing an author cannot supply.\n\n"
+            "So the honest number to put beside the neighbours is **0 of %d read by anyone but us**.\n"
+            "A comparison where both sides were measured by the same person is a comparison of our\n"
+            "reading against our reading; it can be consistent, and it cannot be independent. Until\n"
+            "somebody outside does the reading, every claim that this bench does better than these works is\n"
+            "unsupported by construction, which is why none is made here.\n" % total
+        )
+    else:
+        verdict = (
+            "**%d of %d rows name a reader other than us**, and each names who. The others are ours\n"
+            "alone. The same rule applies to both numbers: a row is only as good as the reading\n"
+            "behind it, and a reading is only independent if somebody independent did it.\n"
+            % (other, total)
+        )
+    return ("## The neighbours\n\n"
+            "`competitors/rows.json` holds **%d works** measured at the same scale as this bench: %s.\n"
+            "Each row names what it specifies, where we read it, and when.\n\n%s\n"
+            % (total, layer_text, verdict))
+
 
 def docs():
     for base, dirs, files in os.walk(HERE):
@@ -87,8 +135,10 @@ def render_doc(d):
         "wall-clock budget of its own; a lookup that misses it is recorded as `unreachable_this_run`\n"
         "with the reason, so the receipt is always complete about what was asked and honest about what\n"
         "was not answered.\n\n"
+        "%s"
         "This page is generated. Editing it by hand fails the check on the next run.\n"
-        % (correction, d["pages"]["count"], d["urls"]["count"], d["commands"]["count"], rows)
+        % (correction, d["pages"]["count"], d["urls"]["count"], d["commands"]["count"], rows,
+           neighbours() or "")
     )
 
 
