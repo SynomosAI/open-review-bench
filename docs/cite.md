@@ -61,7 +61,7 @@ So the record is now the only place those numbers are written. `python cite/cite
 - A page that quotes the anchor with numbers the record does not have, or that dropped one of the numbers it used to quote.
 - A page that says the signature was walked when the record says it was not.
 
-`--selftest` is 21/21: one case per refusal, plus the citation as it stands, a commit the report does not name, the three pages as they stand, a page with a retyped digest, a page that lost its timestamp, a page that lost the token's sha256, and the walked-claim contradiction proved in both directions — refused against a record set back to unverified, accepted against the record in the tree.
+`--selftest` is 22/22: one case per refusal, plus the citation as it stands, a commit the report does not name, the three pages as they stand, a page with a retyped digest, a page that lost its timestamp, a page that lost the token's sha256, and an abstract that counts the stations, and the walked-claim contradiction proved in both directions — refused against a record set back to unverified, accepted against the record in the tree.
 
 ## What this cannot do
 

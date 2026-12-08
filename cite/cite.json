@@ -2,7 +2,7 @@
  "schema": "orb-citation/1",
  "title": "Open Review Bench: a bench that checks its own claims",
  "type": "software",
- "abstract": "A bench that runs a battery of stations against its own claims: 70 stations, 73 requirements, a signed report, a timestamp over that report's digest from an outside authority whose signature is walked by this tree's own DER code to a pinned root, a frozen census of every file, and a register for the things it cannot do. It is meant to be re-run by someone who is not its author, and every page says what has not been done yet.",
+ "abstract": "A bench that runs a battery of stations against its own claims: a signed report, a timestamp over that report's digest from an outside authority whose signature is walked by this tree's own DER code to a pinned root, a frozen census of every file, and a register for the things it cannot do. It is meant to be re-run by someone who is not its author, and every page says what has not been done yet.",
  "message": "If you cite this bench, cite the version, the commit the report names, and the timestamp on the report digest. All three are in this file and each one can be checked against the tree.",
  "authors": [
   {

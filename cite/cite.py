@@ -259,6 +259,11 @@ def problems(doc, root=ROOT):
                    "gets nothing they can check" % digest[:12])
     if doc.get("version") and str(doc["version"]) not in how:
         out.append("the how-to-cite line does not carry the version %r" % doc.get("version"))
+    counted = re.search(r"\b\d+\s+(?:stations|requirements)\b", str(doc.get("abstract") or ""))
+    if counted:
+        out.append("the abstract counts %r, and a count written into prose goes stale the round after "
+                   "it is written; the citation is not the place for a number no checker owns"
+                   % counted.group(0))
 
     rec_path = os.path.join(root, doc.get("anchor", {}).get("record") or "")
     tok_path = os.path.join(root, doc.get("anchor", {}).get("record") or "")
@@ -464,6 +469,8 @@ def selftest():
         how_to_cite="Zhao, Steven (2026). Open Review Bench, sha256:8df04410064dbbec")
     checks["a DOI with no registration is refused"] = "no registration behind it" in broken(
         doi="10.5281/zenodo.0000000")
+    checks["an abstract that counts the stations is refused"] = "counts" in broken(
+        abstract="A bench: 70 stations, 73 requirements, a report.")
     checks["a report that moved is refused"] = "timestamp over different bytes" in " | ".join(
         problems({**base, "report": "README.md"}))
     checks["an anchor record that is gone is refused"] = "anchor record" in broken(

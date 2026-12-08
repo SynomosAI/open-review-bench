@@ -3695,7 +3695,7 @@ def s_cite():
 
     ok = all(got.values())
     note = (st["out"].strip() + "; fourteen doctored citations are each refused by name; selftest "
-            "21/21; the three pages that quote the anchor already carry its numbers" if ok else
+            "22/22; the three pages that quote the anchor already carry its numbers" if ok else
             "; ".join("%s=%s" % kv for kv in got.items()))
     return ok, note, dict(got)
 
