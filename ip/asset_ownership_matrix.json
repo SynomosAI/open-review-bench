@@ -1,11 +1,11 @@
 {
  "note": "One row per tracked file: what class it is in, what licence it carries, who first committed it, and for generated files the command that wrote it. Rendered by `python ip/ip.py --render`; --check refuses a stale copy.",
- "files": 608,
+ "files": 613,
  "by_kind": {
   "generated": 40,
   "licence": 1,
   "manifest": 1,
-  "original": 566
+  "original": 571
  },
  "rows": [
   {
@@ -773,6 +773,27 @@
    "author_email": "zhaoxinghua09@gmail.com"
   },
   {
+   "path": "dispute/DISPUTES.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "dispute/dispute.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "dispute/disputes.jsonl",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
    "path": "docs/adjacent-works.md",
    "kind": "original",
    "licence": "MIT",
@@ -952,6 +973,20 @@
    "kind": "original",
    "licence": "MIT",
    "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "docs/dispute.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "docs/dispute.zh-CN.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven Zhao",
    "author_email": "zhaoxinghua09@gmail.com"
   },
   {
