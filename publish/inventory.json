@@ -1,5 +1,5 @@
 {
- "commit": "2af15a8c39ab4db1a86fd632c70503d82ddfee7e",
+ "commit": "674970bdfe8af2205322792f4b07166c8d04c3eb",
  "entries": {
   ".gitattributes": "62d74cb529f59049527238f3fc0ea69139a48a7e",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -351,8 +351,8 @@
   "pins_fetch.py": "a8e8720d97622823d6eeb5f6d6cfd34f096d4571",
   "probe.py": "32734b42d8398817fc610a9e8a709452156c7342",
   "publish/evidence-manifest.json": "eed42a7711acd08ecc3f420e22d95cddbd0312e9",
-  "publish/inventory.json": "bf167d5fcf1900a23f0c2b2d4c20a6b2794e7cec",
-  "publish/ledger.jsonl": "c058f8ec38f0b85b3a91c558e8a0fdb16298c81d",
+  "publish/inventory.json": "9aa51d359f3740eea9b24984dea6db4b81979806",
+  "publish/ledger.jsonl": "ea63b3f11498468ee5ee66eedab6ebe0a0b398dc",
   "publish/manifest.py": "8ce57850831eb156004f00263d031fa593545aee",
   "publish/stages.py": "badd41491d0deb35ff63fb5a94134a0089e9822f",
   "publish/tarball_check.py": "8c6c74c266bcb3c35eb61621648f64063c1cabbd",
@@ -591,10 +591,10 @@
  "files": 586,
  "note": "one fingerprint per published file: the git blob id in the tree of the commit below, which is what GitHub reports in its tree API. Read from the commit, not from a checkout, so a Windows working copy and a Linux one agree. A path that differs only by CRLF is counted and printed as a line-ending census, never as drift",
  "previous": {
-  "blob": "5e65d33899ac159d52d61d00b8ccdbde3b6f6e2d",
-  "commit": "b9d8e96bcd59f867a02b6f19e10b441c37d207c8"
+  "blob": "9aa51d359f3740eea9b24984dea6db4b81979806",
+  "commit": "41d7c798026a40db4fecba926205a4ea0f41a76a"
  },
  "ref": "main",
  "repo": "SynomosAI/open-review-bench",
- "version": 77
+ "version": 78
 }
