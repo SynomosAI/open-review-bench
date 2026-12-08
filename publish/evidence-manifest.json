@@ -27,8 +27,8 @@
   {
    "role": "input",
    "path": "requirements/requirements.json",
-   "sha256": "afcb459201cc7a60ad8103acc518e6a5290fb317c025821c3ba097e407a825d6",
-   "bytes": 138754
+   "sha256": "d86053a41b28f44b2681a98224599d658a64f73ff744e27bcb2512d328ca872e",
+   "bytes": 138978
   },
   {
    "role": "input",
@@ -63,8 +63,8 @@
   {
    "role": "input",
    "path": "publish/ownership.json",
-   "sha256": "e5ffa522263059ca48eafff7325b815f31347cc4addce9d52b3f89a8ccc2fd1c",
-   "bytes": 1799
+   "sha256": "bc678e24173b18cfa993ee74baa53a421df249fb882e536fa1a0ca95093532e4",
+   "bytes": 1988
   },
   {
    "role": "output",
@@ -193,5 +193,5 @@
    "bytes": 13541
   }
  ],
- "manifest_digest": "sha256:729b5d40ab73ec1e"
+ "manifest_digest": "sha256:bf9eb8a02420ac20"
 }
