@@ -26,8 +26,9 @@ Three marks, in order: `draft`, `verified`, `reviewed`. Each names different wor
 | 2026-12-08T16:52:04+0800 | `e46d2d11094e` | verified | verified | seat:maintainer-0900 | the manifest now names the run this report quotes |
 | 2026-12-08T17:10:21+0800 | `e46d2d11094e` | verified | verified | Steven Zhao | 59 of 59 stations pass on this commit |
 | 2026-12-08T17:50:42+0800 | `f1ccbaf9a02c` | verified | verified | Steven Zhao | 60 of 60 stations pass on this commit |
+| 2026-12-08T18:12:47+0800 | `a855ab364ee9` | verified | verified | Steven Zhao | 61 of 61 stations pass on this commit |
 
-Now: **verified** on `f1ccbaf9a02c`.
+Now: **verified** on `a855ab364ee9`.
 
 ## What the next mark would cost
 
