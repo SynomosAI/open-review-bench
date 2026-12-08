@@ -50,7 +50,7 @@ today, and `known_limitations.md` is where the ones that matter are argued at le
 | 2 | local deployment | have | the whole battery runs from a checkout with no server |
 | 3 | private data stays where it is | part | a station that needs private texts is skipped rather than fed (`LIM-03`), and the skip is printed |
 | 4 | redacted evidence | not yet | there is no redaction tool; deleting a line changes the hash the report was signed over |
-| 5 | a stated retention period | not yet | retention is the repository's own history, which is not a policy |
+| 5 | a stated retention period | part | sixteen classes, each with a period and a reason, checked against the tree; enforcement is still a person's decision, not a job |
 | 6 | stated access rights | part | `PRIVACY.md` says who may read what; it is a statement, not an enforcement |
 | 7 | export | have | an archive carries the report, the binding and the pages with no `.git` (`LIM-21`) |
 | 8 | deletion, and where deletion stops | part | the boundary is written and checked (`deletion/deletion.py`, station 56): four files are the floor and never go, every other deletion leaves a tombstone naming the hash, the day, the person, the reason and the decision, and a published path that is simply gone is refused. What is still open is the other direction — nothing yet proves a tombstone true beyond the inventory and the history it can be compared to |

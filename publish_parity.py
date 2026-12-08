@@ -52,6 +52,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 INVENTORY = ROOT / "publish" / "inventory.json"
+LEDGER = ROOT / "publish" / "ledger.jsonl"
 REPO = "SynomosAI/open-review-bench"
 REF = os.environ.get("PUBLISH_REF", "main")
 
@@ -370,6 +371,7 @@ EXEMPT = (
     "docs/zh-coverage.md", "docs/zh-drift.md", "docs/outward.md",
     "outward/surfaces.json", "outward/last-probe.json",
     "publish/inventory.json",  # cannot describe its own bytes
+    "publish/ledger.jsonl",   # records the inventory sha, which depends on this line
     "publish_parity.py",       # cannot verify the bytes it is made of
     "uc30/uc30_report.json",   # written by the uc30 check on every run
     "import/report_*.md",      # written by the import planner on every run
@@ -410,6 +412,59 @@ def cannot_see_the_commit_is_a_refusal(named: list[str] | None, required: bool) 
     cannot reach the network still gets the sentence rather than an invented verdict.
     """
     return bool(required and named is None)
+
+
+def ledger_problems(inv: dict, ledger: Path | None = None,
+                    inventory_bytes: bytes | None = None) -> list[str]:
+    """Whether the number the inventory carries is the number the ledger recorded.
+
+    A version nobody keeps is decoration. One line per freeze, each line naming the commit, the
+    file count and the sha256 of the inventory bytes that version had, makes three things checkable
+    that prose could only assert: the version did not go backwards, no version was reused, and the
+    bytes now on disk are the bytes that version froze.
+    """
+    path = ledger or LEDGER
+    if not path.exists():
+        return ["no %s: a version nobody keeps cannot be compared" % path.name]
+    rows, bad = [], []
+    for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip():
+            continue
+        try:
+            r = json.loads(line)
+        except ValueError:
+            bad.append("line %d is not json" % n)
+            continue
+        for k, kind in (("version", int), ("commit", str), ("files", int), ("sha256", str),
+                        ("at", str), ("by", str)):
+            if not isinstance(r.get(k), kind):
+                bad.append("line %d has no %s" % (n, k))
+        rows.append(r)
+    if bad:
+        return bad
+    if not rows:
+        return ["%s is empty: a version nobody keeps cannot be compared" % path.name]
+    for a, b in zip(rows, rows[1:]):
+        if b["version"] <= a["version"]:
+            bad.append("version %d follows %d: the ledger may not go backwards"
+                       % (b["version"], a["version"]))
+    last = rows[-1]
+    if last["version"] != inv.get("version"):
+        bad.append("the inventory says version %s, the ledger ends at %d"
+                   % (inv.get("version"), last["version"]))
+        return bad
+    if inventory_bytes is not None:
+        got = hashlib.sha256(inventory_bytes).hexdigest()
+        if last["sha256"] != got:
+            bad.append("version %d recorded sha256:%s, the bytes on disk are sha256:%s"
+                       % (last["version"], last["sha256"][:16], got[:16]))
+    if last["commit"] != inv.get("commit"):
+        bad.append("the ledger names commit %s, the inventory names %s"
+                   % (last["commit"][:7], str(inv.get("commit"))[:7]))
+    if last["files"] != inv.get("files"):
+        bad.append("the ledger says %s files, the inventory says %s"
+                   % (last["files"], inv.get("files")))
+    return bad
 
 
 def report(res: dict, inv: dict, root: Path | None = None,
@@ -468,6 +523,16 @@ def report(res: dict, inv: dict, root: Path | None = None,
             print(f"    {line}")
         if par["problems"]:
             ok = False
+    try:
+        raw = (Path(root or ROOT) / "publish" / "inventory.json").read_bytes()
+    except OSError:
+        raw = None
+    lp = ledger_problems(inv, Path(root or ROOT) / "publish" / "ledger.jsonl", raw)
+    print("  the ledger names this version: " + ("no" if lp else "yes"))
+    for line in lp[:10]:
+        print("    " + line)
+    if lp:
+        ok = False
     print("PARITY OK" if ok else "PARITY FAILED")
     return 0 if ok else 1
 
@@ -619,6 +684,23 @@ def selftest() -> int:
         check("an edit that is more than line endings is still drift",
               res["changed"] == ["a.md"] and not res["eol_only"])
 
+    # The ledger: four ways a version can lie, and what each one looks like.
+    import tempfile
+    d = Path(tempfile.mkdtemp())
+    lg = d / "ledger.jsonl"
+    good = {"version": 7, "commit": "a" * 40, "files": 3, "at": "2026-12-08",
+            "by": "the maintainer", "sha256": hashlib.sha256(b"x").hexdigest()}
+    lg.write_text(json.dumps(good) + "\n", encoding="utf-8")
+    inv7 = {"version": 7, "commit": "a" * 40, "files": 3}
+    check("a version the ledger records, and the bytes agree with it",
+          ledger_problems(inv7, lg, b"x") == [])
+    check("the bytes are not the ones that version froze",
+          bool(ledger_problems(inv7, lg, b"y")))
+    lg.write_text(json.dumps(good) + "\n" + json.dumps(dict(good, version=8)) + "\n"
+                  + json.dumps(good) + "\n", encoding="utf-8")
+    check("the version goes backwards", bool(ledger_problems(inv7, lg, b"x")))
+    check("a version the ledger never recorded",
+          bool(ledger_problems(dict(good, version=8), lg, b"x")))
     passed = sum(1 for _, c in checks if c)
     for name, c in checks:
         print(("  ok   " if c else "  FAIL ") + name)

@@ -2,15 +2,6 @@
  "note": "What this bench owes. Generated for uncovered modules and diagnosis gaps by --scaffold; the entries below them are written by hand.",
  "entries": [
   {
-   "id": "DEBT-GAP-8E750B",
-   "gap": "GAP-8E750B",
-   "what": "ledgers are growing",
-   "cost": "checkpoints.jsonl has 1 row: the checkpoint chain has never been extended; records/all.jsonl has 6 rows: every verdict here is the same afternoon; interop/filed.jsonl is empty: no outside filing has e",
-   "exit": "extend a checkpoint after the next real run; the chain has one link and proves nothing yet",
-   "review_by": "2027-03-01",
-   "source": "diagnose"
-  },
-  {
    "id": "DEBT-MOD-AMBASSADOR_REVIEW-PY",
    "module": "ambassador_review.py",
    "what": "no requirement names this part; it is in the tree and in no promise",
@@ -121,15 +112,6 @@
   {
    "id": "DEBT-MOD-GAP-CARDS",
    "module": "gap-cards",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-GOVERNANCE",
-   "module": "governance",
    "what": "no requirement names this part; it is in the tree and in no promise",
    "cost": "a part nobody asked for is a part nobody will notice breaking",
    "exit": "write the requirement that names it, or fold it into a module that has one",
@@ -281,8 +263,8 @@
    "source": "module"
   },
   {
-   "id": "DEBT-MOD-SCHEMAS",
-   "module": "schemas",
+   "id": "DEBT-MOD-SCHEMA_CHECK-PY",
+   "module": "schema_check.py",
    "what": "no requirement names this part; it is in the tree and in no promise",
    "cost": "a part nobody asked for is a part nobody will notice breaking",
    "exit": "write the requirement that names it, or fold it into a module that has one",
@@ -290,8 +272,8 @@
    "source": "module"
   },
   {
-   "id": "DEBT-MOD-SCHEMA_CHECK-PY",
-   "module": "schema_check.py",
+   "id": "DEBT-MOD-SCHEMAS",
+   "module": "schemas",
    "what": "no requirement names this part; it is in the tree and in no promise",
    "cost": "a part nobody asked for is a part nobody will notice breaking",
    "exit": "write the requirement that names it, or fold it into a module that has one",
@@ -322,24 +304,6 @@
    "what": "no requirement names this part; it is in the tree and in no promise",
    "cost": "a part nobody asked for is a part nobody will notice breaking",
    "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-SPEC",
-   "module": "spec",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it, or fold it into a module that has one",
-   "review_by": "2027-03-01",
-   "source": "module"
-  },
-  {
-   "id": "DEBT-MOD-STATIONS",
-   "module": "stations",
-   "what": "no requirement names this part; it is in the tree and in no promise",
-   "cost": "a part nobody asked for is a part nobody will notice breaking",
-   "exit": "write the requirement that names it once it has a second reader, or fold it into publish_parity.py, which already asks the same kind of question about the tree",
    "review_by": "2027-03-01",
    "source": "module"
   },
@@ -380,6 +344,33 @@
    "source": "module"
   },
   {
+   "id": "DEBT-GAP-8E750B",
+   "gap": "GAP-8E750B",
+   "what": "ledgers are growing",
+   "cost": "checkpoints.jsonl has 1 row: the checkpoint chain has never been extended; records/all.jsonl has 6 rows: every verdict here is the same afternoon; interop/filed.jsonl is empty: no outside filing has e",
+   "exit": "extend a checkpoint after the next real run; the chain has one link and proves nothing yet",
+   "review_by": "2027-03-01",
+   "source": "diagnose"
+  },
+  {
+   "id": "DEBT-MOD-SPEC",
+   "module": "spec",
+   "what": "no requirement names this part; it is in the tree and in no promise",
+   "cost": "a part nobody asked for is a part nobody will notice breaking",
+   "exit": "write the requirement that names it, or fold it into a module that has one",
+   "review_by": "2027-03-01",
+   "source": "module"
+  },
+  {
+   "id": "DEBT-MOD-GOVERNANCE",
+   "module": "governance",
+   "what": "no requirement names this part; it is in the tree and in no promise",
+   "cost": "a part nobody asked for is a part nobody will notice breaking",
+   "exit": "write the requirement that names it, or fold it into a module that has one",
+   "review_by": "2027-03-01",
+   "source": "module"
+  },
+  {
    "id": "GAP-8E750B",
    "module": "records",
    "what": "the ledgers are growing but the checkpoint chain has never been extended, every verdict on file is from the same afternoon, and no outside filing has ever been received",
@@ -387,6 +378,15 @@
    "exit": "extend a checkpoint after the next real run, and receive one filing from outside",
    "review_by": "2027-03-01",
    "source": "diagnosis"
+  },
+  {
+   "id": "DEBT-MOD-STATIONS",
+   "module": "stations",
+   "what": "no requirement names this part; it is in the tree and in no promise",
+   "cost": "a part nobody asked for is a part nobody will notice breaking",
+   "exit": "write the requirement that names it, or fold it into a module that has one",
+   "review_by": "2027-03-01",
+   "source": "module"
   }
  ]
 }

@@ -17,12 +17,12 @@
 | 阶段 | 模块数 |
 | --- | --- |
 | PROPOSED | 0 |
-| EXPERIMENTAL | 39 |
+| EXPERIMENTAL | 40 |
 | STABLE | 35 |
 | DEPRECATED | 0 |
 | RETIRED | 0 |
 
-共登记 74 个模块，74 条记录，其中 35 个处于 STABLE 且有需求覆盖。其余为 EXPERIMENTAL，它们的退出条件都是同一句话，这一点是诚实的：目前没有东西需要它们。
+共登记 75 个模块，75 条记录，其中 35 个处于 STABLE 且有需求覆盖。其余为 EXPERIMENTAL，它们的退出条件都是同一句话，这一点是诚实的：目前没有东西需要它们。
 
 ## 逐模块记录
 
@@ -56,13 +56,14 @@
 | `probe.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `publish_parity.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `requirements` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `retention` | EXPERIMENTAL | 2026-12-08 | the maintainer | one class actually comes due in a live year, and the renewal or the tombstone written for it is read by somebody who did not write the policy |
 | `roles` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `schema_check.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `schemas` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `seat_voice.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `security_check.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `seed_run_records.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
-| `stations` | EXPERIMENTAL | 2026-12-08 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `stations` | EXPERIMENTAL | 2026-12-08 | the seat that wrote it | a station is actually retired under stations/retired.json, and a second reader confirms that the ledger refuses the same removal without it |
 | `tools` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `twin_check.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `voice.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |

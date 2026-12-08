@@ -14,8 +14,12 @@ Three marks, in order: `draft`, `verified`, `reviewed`. Each names different wor
 | 2026-12-08T09:54:48+0800 | `a3f79c2988a5` | verified | verified | maintainer | 55 of 55 pass; the deletion checker's dates are parsed after the lessons scan caught them; one operator ran both instrum |
 | 2026-12-08T10:06:39+0800 | `c4f36f6c7ccf` | verified | verified | maintainer | 55 of 55 pass and the requirement governing the deletion checker is bound to the committed bytes; one operator ran both  |
 | 2026-12-08T10:16:34+0800 | `873f36c3d669` | verified | verified | maintainer | the workflow wrote this report for 873f36c and 55 of 55 passed; the checker recomputed the binding fields, the manifest  |
+| 2026-12-08T10:49:33+0800 | `7df0e6fa2d27` | verified | verified | the maintainer | the retention station joined the battery and the report was rebuilt and republished; seven steps are recorded against th |
+| 2026-12-08T12:07:57+0800 | `f13d286f1e64` | verified | verified | the maintainer | the retention station joined the battery and the report was rebuilt, republished and re-bound in the tree this round reb |
+| 2026-12-08T12:08:12+0800 | `f13d286f1e64` | verified | verified | the maintainer | the manifest was re-rendered after the ip freeze, so the verified step names the bytes it now stands on |
+| 2026-12-08T12:28:01+0800 | `0f5e951e6f9a` | verified | verified | the maintainer | the retention station joined the battery and the report was rebuilt, republished and re-bound in the tree this round reb |
 
-Now: **verified** on `873f36c3d669`.
+Now: **verified** on `0f5e951e6f9a`.
 
 ## What the next mark would cost
 

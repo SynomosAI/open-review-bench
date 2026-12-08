@@ -16,7 +16,7 @@ this repository published before that day is still there. What changed is the co
 count that falls between two visits with nothing said between them is exactly the silence
 this page exists to break.
 
-Today the declaration is **199 pages, 93 URLs, 67 commands**. Counts by domain:
+Today the declaration is **202 pages, 93 URLs, 67 commands**. Counts by domain:
 
 | domain | URLs |
 |---|---|
