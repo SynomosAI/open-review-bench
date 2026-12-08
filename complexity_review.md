@@ -4,11 +4,11 @@ Measured on 2026-12-08, from `python complexity/complexity.py --check`. This pag
 
 | | count |
 |---|---|
-| packages and root scripts on disk | 91 |
-| covered by at least one requirement | 52 |
+| packages and root scripts on disk | 92 |
+| covered by at least one requirement | 53 |
 | covered by no requirement (in the debt register) | 39 |
 | core (three or more requirements depend on them) | 4 |
-| requirements | 78 |
+| requirements | 79 |
 
 ## Core modules, and the interface that may not drift
 

@@ -1,1410 +1,1427 @@
 {
- "note": "One line per top-level package and root script. purpose, why_here and contracts are copied from requirements/requirements.json by --scaffold; the three fields are not retyped here, because a description typed twice is a description that will disagree with itself.",
- "core_at": 3,
- "built_on": "2026-12-08",
- "modules": [
-  {
-   "id": "acceptance.py",
-   "path": "acceptance.py",
-   "kind": "script",
-   "requirements": [
-    "R21"
-   ],
-   "outcomes": [
-    "O3"
-   ],
-   "purpose": "running the acceptance battery must leave the checkout unchanged: every report a run produces is written to a directory it is given, so a clean tree after a run means nothing was rewritten and a dirty one is a defect, not a habit",
-   "why_here": "a check must not edit what it checks",
-   "contracts": [
-    "python acceptance.py --ci --out-dir \"$TMPDIR/acc\""
-   ],
-   "covered": true
-  },
-  {
-   "id": "adoption",
-   "path": "adoption",
-   "kind": "package",
-   "requirements": [
-    "R49",
-    "R50"
-   ],
-   "outcomes": [
-    "O3"
-   ],
-   "purpose": "adoption/adoption.py refuses a record with an unknown kind, no named authoriser, an undated or future-dated authorisation, no scope, no completed task, interest recorded as a task, no evidence, evidence that is missing or has changed, evidence without a digest, attention offered as a use, a benefit with no case behind it, a maintainer recording themselves as external, reuse counts that disagree with reuse dates, one use called retention, and retention with no reuse at all; adoption/survival.py answers the eight survival questions from named files in three values only, refuses to count UNKNOWN as YES, and refuses funding that attaches strings to a verdict, closes the protocol, or puts one source above sixty percent",
-   "why_here": "The closing strategy asks the project to prove real users rather than attention, verified benefit rather than claimed percentages, five kinds of adoption case with authorisation and evidence, a funding model that cannot buy a verdict, and an annual eight-question survival test; the repository had no place to record a user and no way to tell a reader from a user",
-   "contracts": [
-    "python adoption/adoption.py --check",
-    "python adoption/survival.py --check"
-   ],
-   "covered": true
-  },
-  {
-   "id": "ambassador_review.py",
-   "path": "ambassador_review.py",
-   "kind": "script",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "architecture_decision_records",
-   "path": "architecture_decision_records",
-   "kind": "package",
-   "manual": true,
-   "requirements": [
-    "R37"
-   ],
-   "outcomes": [
-    "O2"
-   ],
-   "purpose": "a decision that outlives the round that made it, written where the next person will look rather than in a commit message",
-   "why_here": "four decisions were taken across three rounds and none of them was written down as a decision, only as an outcome",
-   "contracts": [
-    "python complexity/complexity.py --check"
-   ],
-   "covered": true,
-   "role": "new",
-   "gate": {
-    "need": "each round reversed a decision the previous one made, and nothing recorded why",
-    "existing": "commit messages carry the change and none of them carries the alternatives that lost",
-    "testable": "the check reads the five sections and the numbering; the reasoning itself is not judged",
-    "maintenance": "four files, six words of structure each, written once and amended rather than rewritten",
-    "adoption": "a newcomer can see why the registry exists before proposing a fifth page",
-    "credibility": "it shows two decisions being reversed by later evidence, which no summary page does",
-    "security": "it is prose in a directory; it grants nothing and runs nothing",
-    "simpler": "a DECISIONS.md was the alternative and it becomes a changelog within a month"
-   },
-   "notes": "added in round 26",
-   "secondary": true
-  },
-  {
-   "id": "ats",
-   "path": "ats",
-   "kind": "package",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "audit",
-   "path": "audit",
-   "kind": "package",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "audit.py",
-   "path": "audit.py",
-   "kind": "script",
-   "requirements": [
-    "R28"
-   ],
-   "outcomes": [
-    "O2"
-   ],
-   "purpose": "stage one of the evolution plan is a read-only audit a stranger can repeat: environment, per-station results, reproducibility, dependencies and security findings must be generated from the report that was actually written, and every station name and verdict in them must match it",
-   "why_here": "the audit describes the run instead of sitting beside it",
-   "contracts": [
-    "python audit.py --check"
-   ],
-   "covered": true
-  },
-  {
-   "id": "auto_record.py",
-   "path": "auto_record.py",
-   "kind": "script",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "autonomy",
-   "path": "autonomy",
-   "kind": "package",
-   "requirements": [
-    "R48"
-   ],
-   "outcomes": [
-    "O3"
-   ],
-   "purpose": "autonomy/machine.json states the five powers with their holders and records separation.separated as false while one operator holds all five; autonomy/scenarios.py builds the state machine, walks all ten v2.4 scenarios and records the refusal code each one produced, refuses fewer than ten scenarios, a scenario that was not refused, a verdict grander than REFUSED_AS_EXPECTED, evidence that is not in this repository, an operator other than self, credibility with zero receipts, L4 opened in the default grant, and a claim of separation under one holder",
-   "why_here": "v2.4 forbids an agent holding rule, authorisation, execution, evidence and review at once, gives a six-state machine with four abnormal states, and lists ten overreach scenarios that must all be tested with an expected result, an actual result and evidence; the repository had a delegation chain but no machine that could refuse its own operator",
-   "contracts": [
-    "python autonomy/scenarios.py --check"
-   ],
-   "covered": true
-  },
-  {
-   "id": "binding",
-   "path": "binding",
-   "kind": "package",
-   "requirements": [
-    "R52"
-   ],
-   "outcomes": [
-    "O3"
-   ],
-   "purpose": "acceptance.py writes a binding block into every report -- the commit, whether the tree was dirty, the run id, the workflow, the interpreter, the platform and both ends of the clock -- and gives every station one of five statuses: PASS, FAIL, NOT_APPLICABLE, UNKNOWN, BLOCKED, where a station that could not run is NOT_APPLICABLE and never PASS; binding/binding.py refuses a report with no block, a block missing a field, a commit id that is not 40 hex characters, a report whose commit is not this checkout, a report that calls a dirty tree clean, a status outside the five, and counts that disagree with the station list",
-   "why_here": "The completion roadmap names its first fix as the least feature-like one: CI status, the published report and the commit under test must be provably the same thing, and a stale report must be refused rather than quoted; the acceptance report carried a timestamp and a list of stations and no commit, no run id, no machine and no place for a station to say it could not run",
-   "contracts": [
-    "python binding/binding.py --check"
-   ],
-   "covered": true
-  },
-  {
-   "id": "cite",
-   "path": "cite",
-   "kind": "package",
-   "requirements": [
-    "R70"
-   ],
-   "outcomes": [
-    "O4"
-   ],
-   "purpose": "cite/cite.json names the version, the release date, the licence, the commit the report was tested at and the digest of that report; cite/anchor/ holds an RFC 3161 token from the DigiCert Timestamp Authority over the report digest, and cite/cite.py --check refuses a citation without title, author, version, date, licence, repository or commit, a licence that is not LICENSE, a commit the report does not name, a report that moved after the anchor, a token missing or mis-hashed or over other bytes, a timestamp that is not in the token or is in the future, signature_verified with no verifier, a DOI with no registration, a how-to-cite line without the version or the digest, and a CITATION.cff that was not re-rendered",
-   "why_here": "GLOBAL row 4 of the research table read not yet with four words beside it: no DOI and no external anchor. A DOI needs a registration this bench has no account for; an anchor needs only a third party willing to say these bytes existed at a time",
-   "contracts": [
-    "python cite/cite.py --check"
-   ],
-   "covered": true
-  },
-  {
-   "id": "claims",
-   "path": "claims",
-   "kind": "package",
-   "requirements": [
-    "R2",
-    "R55"
-   ],
-   "outcomes": [
-    "O2",
-    "O3"
-   ],
-   "purpose": "no claim may sit above the evidence behind it",
-   "why_here": "evidence ladder",
-   "contracts": [
-    "python claims/claims.py --check",
-    "python claims/evidence_levels.py --check"
-   ],
-   "covered": true
-  },
-  {
-   "id": "competitors",
-   "path": "competitors",
-   "kind": "package",
-   "requirements": [
-    "R15"
-   ],
-   "outcomes": [
-    "O5"
-   ],
-   "purpose": "every work the table compares itself to must state what we lack, in a layer, with a measured link - a table that cannot name a gap is not a comparison",
-   "why_here": "the four-layer table",
-   "contracts": [
-    "python competitors/check.py --selftest"
-   ],
-   "covered": true
-  },
-  {
-   "id": "complexity",
-   "path": "complexity",
-   "kind": "package",
-   "requirements": [
-    "R37"
-   ],
-   "outcomes": [
-    "O2"
-   ],
-   "purpose": "every top-level package and root script appears in one register that names the requirement covering it, states the problem it solves and a command a reader can run, core modules have their command surface frozen by sha256, and a part no requirement covers is named in the debt register with an exit condition and a review date rather than left out of the page",
-   "why_here": "a repository that adds a part every round and never says what the part costs",
-   "contracts": [
-    "python complexity/complexity.py --check"
-   ],
-   "covered": true,
-   "role": "new",
-   "notes": "added in round 26",
-   "gate": {
-    "need": "twenty-five rounds added a part per round and no page said what any part costs",
-    "existing": "requirements.json binds a command to a file and never asks whether the part should exist",
-    "testable": "every rule is a refusal that runs on the tree, and nine self-checks feed it broken registers",
-    "maintenance": "one file with no dependency, rebuilt from the requirements by --scaffold, so it cannot rot into a second register",
-    "adoption": "a newcomer reads one page to see which parts are core and which are merely owed",
-    "credibility": "it makes the repository admit thirty-eight parts with no requirement, which no earlier page did",
-    "security": "it reads files and writes two pages; it grants no permission and calls nothing outside",
-    "simpler": "a hand-written list was the alternative and it would have been wrong within one round"
-   }
-  },
-  {
-   "id": "compliance",
-   "path": "compliance",
-   "kind": "package",
-   "requirements": [
-    "R61"
-   ],
-   "outcomes": [
-    "O3"
-   ],
-   "purpose": "compliance/mappings.jsonl carries one line per mapping: the instrument, its version, the clause, the clause quoted verbatim, the sha256 of exactly those quoted bytes, the core rule it maps to, one of three answers (answers, partly answers, does not answer), a basis line saying how the clause was read, a note, and the day somebody read it. The checker refuses a mapping with no version, no pin, a pin that is not the digest of the quote, an empty quote, a control that is not an id in local/core.json, an answer outside the three, any of the words comply / conform / certify / satisfy / meet in the answer, basis, clause or note, no basis, no clause, no day, and the same clause mapped to the same control twice. --render writes compliance/MAPPINGS.md",
-   "why_here": "The roadmap carried 'local compliance mappings citing basis and version' as not yet since the first round, with the reason beside it: no mapping exists to cite; local/ carries a citation field, not a mapping. The distinction matters because a citation says where a rule came from, while a mapping says which clause of somebody else's instrument a rule answers -- and the space between those sentences is where compliance claims get made that nobody can check",
-   "contracts": [
-    "python compliance/compliance.py --check"
-   ],
-   "covered": true
-  },
-  {
-   "id": "contributions",
-   "path": "contributions",
-   "kind": "package",
-   "requirements": [
-    "R11"
-   ],
-   "outcomes": [
-    "O6"
-   ],
-   "purpose": "a contribution record counts effects, not filings, and cannot be padded by splits or duplicates",
-   "why_here": "the contribution record",
-   "contracts": [
-    "python contributions/ledger.py --selftest"
-   ],
-   "covered": true
-  },
-  {
-   "id": "converge.py",
-   "path": "converge.py",
-   "kind": "script",
-   "requirements": [
-    "R74"
-   ],
-   "outcomes": [
-    "O4"
-   ],
-   "purpose": "the render order of the derived files is written down once, with a reason per step, because a remembered order was wrong three rounds running",
-   "why_here": "render order",
-   "contracts": [
-    "python converge.py --selftest",
-    "python converge.py --check",
-    "python converge.py --run"
-   ],
-   "covered": true
-  },
-  {
-   "id": "core_voice.py",
-   "path": "core_voice.py",
-   "kind": "script",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "crossborder",
-   "path": "crossborder",
-   "kind": "package",
-   "requirements": [
-    "R69"
-   ],
-   "outcomes": [
-    "O4"
-   ],
-   "purpose": "crossborder/flows.json holds one row per network flow out of this tree, and crossborder/crossborder.py --scan finds every file that can reach the network so that a new call cannot arrive without a row to own it",
-   "contracts": [
-    "python crossborder/crossborder.py --check"
-   ],
-   "why_here": "GLOBAL row 10 of the privacy table read not yet with the reason 'nothing leaves the machine, so there is no flow to configure'. Eleven files in this tree can reach the network, so the first half was a belief and the second half was false, and neither was written where a reader could count it",
-   "covered": true
-  },
-  {
-   "id": "dataset",
-   "path": "dataset",
-   "kind": "package",
-   "requirements": [
-    "R67"
-   ],
-   "outcomes": [
-    "O1"
-   ],
-   "purpose": "dataset/ exports three tables that already exist in the tree - one row per station of the last run, one per requirement with the hash of the file it binds, one per admitted limit - plus DATASET.json naming the commit, the run, the row count and the sha256 of each file, plus a card. dataset/build.py --check refuses a row count that drifts from the record, a status word outside the five, a requirement hash that no longer matches its file, a renamed or missing column, a manifest with no commit, a card without the section that says what the dataset cannot support, and a card that claims an outside use that claims/outside_receipts.jsonl does not back",
-   "why_here": "GLOBAL row 1 read not yet with LIM-10 beside it: there is no dataset, and a bench that judges other people's data and publishes none of its own is not in a position to ask anybody for theirs",
-   "contracts": [
-    "python dataset/build.py --check"
-   ],
-   "covered": true
-  },
-  {
-   "id": "delegation",
-   "path": "delegation",
-   "kind": "package",
-   "requirements": [
-    "R1"
-   ],
-   "outcomes": [
-    "O1"
-   ],
-   "purpose": "a delegated scope cannot grow between hops, and the checker's expectations are recomputed rather than trusted",
-   "why_here": "delegation chain checker",
-   "contracts": [
-    "python delegation/chain_check.py --selftest"
-   ],
-   "covered": true
-  },
-  {
-   "id": "deletion",
-   "path": "deletion",
-   "kind": "package",
-   "requirements": [
-    "R56"
-   ],
-   "outcomes": [
-    "O3"
-   ],
-   "purpose": "deletion/deletion.py judges the tree against a written boundary. deletion/floor.json names the four files that are the report -- body, signature, evidence manifest, claim ledger -- and deleting any of them is refused; every other deletion leaves a row in deletion/tombstones.jsonl naming the path, the sha256 it had when it went, the day, the person, the reason and the decision that authorised it, and a row missing any of those is refused; a tombstone signed by an agent, model, workflow, bot, script, pipeline or runner is refused; a path that appears in publish/inventory.json or in ledger/evidence.jsonl and is no longer in the tree, with no tombstone, is refused as vanished rather than deleted; a tombstone for a file still in the tree is refused unless it also says what replaced it; and a withdrawal is a retraction in deletion/retractions.jsonl naming the report, the day, the person, the reason and the replacement, refused if the report it points at is gone, because a retraction that removes the original is a deletion wearing the word retracted; --render writes deletion/DELETION.md from the data",
-   "why_here": "The roadmap has carried one row marked not yet since the first round -- deletion, and where deletion stops -- with the reason written next to it: a signed report that can be deleted proves nothing, and the boundary has not been written. Nothing in the tree said which files may never go, nothing recorded a file that did go, and a path named by publish/inventory.json could disappear with no trace but a diff",
-   "contracts": [
-    "python deletion/deletion.py --check"
-   ],
-   "covered": true
-  },
-  {
-   "id": "diagnose",
-   "path": "diagnose",
-   "kind": "package",
-   "requirements": [
-    "R31"
-   ],
-   "outcomes": [
-    "O2"
-   ],
-   "purpose": "the bench must find its own contradictions, not only run its own tests: ten checks compare what the repository already produced (a report, an audit, a ledger, a coverage count, the numbers on its pages) against each other, every result is one of the seven, and every gap carries a remedy and a priority",
-   "why_here": "the bench reads its own output and finds where it disagrees with itself",
-   "contracts": [
-    "python diagnose/diagnose.py --check"
-   ],
-   "covered": true
-  },
-  {
-   "id": "dispute",
-   "path": "dispute",
-   "kind": "package",
-   "requirements": [
-    "R62",
-    "R64"
-   ],
-   "outcomes": [
-    "O2"
-   ],
-   "purpose": "dispute/disputes.jsonl carries one line per dispute: the day, who raised it, the row it is about, the claim verbatim, the evidence as path plus sha256 of the bytes, the rules as id plus digest, the kept copy of the report with its digest and signature, and an answer from open, answered or cannot be answered. The checker recomputes every evidence hash against the file on disk, refuses a rule id the requirement register does not have, refuses a digest that is not the one in force unless the record names superseded with the day and both digests, refuses a claim shorter than forty characters, and refuses an answer containing delete, discard, withdraw, remove or erase",
-   "why_here": "GLOBAL row 4.10 read part with the reason beside it: the evidence is kept, but the rule that judged a given row is not a field. A report that says PASS and cannot say which requirement, at which digest, judged the row cannot be argued with -- the other side has to argue against a document whose rule has moved underneath it",
-   "contracts": [
-    "python dispute/dispute.py --check",
-    "python dispute/from_note.py --selftest"
-   ],
-   "covered": true
-  },
-  {
-   "id": "docs",
-   "path": "docs",
-   "kind": "package",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "dossier",
-   "path": "dossier",
-   "kind": "package",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "drift",
-   "path": "drift",
-   "kind": "package",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "envmatrix",
-   "path": "envmatrix",
-   "kind": "package",
-   "requirements": [
-    "R33",
-    "R34"
-   ],
-   "outcomes": [
-    "O2"
-   ],
-   "purpose": "a station's verdict is recorded per machine with that machine's fingerprint, and no cross-environment matrix is published until every station two machines decided differently carries an attribution naming either the environment or the rule and giving at least eight words of reason",
-   "why_here": "a result that holds only in the maintainer's environment is not a result",
-   "contracts": [
-    "python envmatrix/matrix.py --check",
-    "python envmatrix/runner_min.py --json"
-   ],
-   "covered": true
-  },
-  {
-   "id": "examples",
-   "path": "examples",
-   "kind": "package",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "exit",
-   "path": "exit",
-   "kind": "package",
-   "requirements": [
-    "R44"
-   ],
-   "outcomes": [
-    "O3"
-   ],
-   "purpose": "exit/v21.json answers all eight tests of v2.1 section seven, each one PROVEN, NOT_TESTABLE or REFUTED; PROVEN must name a scope and a command whose script exists in the tree; NOT_TESTABLE must give a reason of at least eight words; REFUTED must cite what refutes it; a PROVEN test may not cite a single point that has no alternative and no way back; and any such point must be cited by a test short of PROVEN or listed as residual, so the register cannot be ignored while the table reads all green",
-   "why_here": "v2.1 lists eight acceptance tests as proof that the project survives its founder, and this repository could recite all eight while answering none of them: the register that names eleven single points had never been read against the list",
-   "contracts": [
-    "python exit/v21.py --check"
-   ],
-   "covered": true
-  },
-  {
-   "id": "finance_probe.py",
-   "path": "finance_probe.py",
-   "kind": "script",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "fitness_check.py",
-   "path": "fitness_check.py",
-   "kind": "script",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "gaming",
-   "path": "gaming",
-   "kind": "package",
-   "requirements": [
-    "R5",
-    "R12"
-   ],
-   "outcomes": [
-    "O3",
-    "O6"
-   ],
-   "purpose": "the attacks that would make this look better than it is are named, including the ones nothing catches",
-   "why_here": "anti-gaming catalogue",
-   "contracts": [
-    "python gaming/mutation.py --selftest",
-    "python gaming/vectors.py --check"
-   ],
-   "covered": true
-  },
-  {
-   "id": "gap-cards",
-   "path": "gap-cards",
-   "kind": "package",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "governance",
-   "path": "governance",
-   "kind": "package",
-   "requirements": [
-    "R42"
-   ],
-   "outcomes": [
-    "O3"
-   ],
-   "purpose": "every change to a judging rule is a row: the version climbs, the digest of the rule file as it stood after the change is recorded, the reason is at least eight words, and the row names the reports and the cases it moved; the checker, the register and the report must agree on one semantics id, and a digest that no longer matches the file is refused rather than tolerated",
-   "why_here": "a rule could change quietly: the checker decides what a record means, and a one-line edit to it would put a report signed last month against a bar nobody wrote down, with nothing on disk to notice",
-   "contracts": [
-    "python governance/rule_changes.py --check"
-   ],
-   "covered": true
-  },
-  {
-   "id": "human_sign.py",
-   "path": "human_sign.py",
-   "kind": "script",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "import_plan.py",
-   "path": "import_plan.py",
-   "kind": "script",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "institutions",
-   "path": "institutions",
-   "kind": "package",
-   "requirements": [
-    "R68"
-   ],
-   "outcomes": [
-    "O1"
-   ],
-   "purpose": "institutions/institutions.json records one row per institution that ran the full battery on its own machine, and institutions/institutions.py --status states in one line how many institutions that is. --check refuses a row filing the maintainer key, the same key twice, the same institution and key twice, a row that ran no stations, a row with no jurisdiction or scope, a maintainer under a second hat, VERIFIED with no receipt, a receipt the ledger does not hold, and a register claiming two institutions while holding fewer than two",
-   "why_here": "GLOBAL row 7 of the testing table read not yet with seven words beside it: one operator, one machine, two platforms. That is a fact about who ran the bench, and prose cannot move it",
-   "contracts": [
-    "python institutions/institutions.py --check"
-   ],
-   "covered": true
-  },
-  {
-   "id": "interop",
-   "path": "interop",
-   "kind": "package",
-   "requirements": [
-    "R16",
-    "R17",
-    "R18",
-    "R45",
-    "R46"
-   ],
-   "outcomes": [
-    "O3",
-    "O5"
-   ],
-   "purpose": "the Macaroons citation must stand on a reproduced construction step, not on a read",
-   "why_here": "one mechanical step",
-   "contracts": [
-    "python interop/engine.py --check",
-    "python interop/macaroon_step.py --selftest",
-    "python interop/merge.py --check",
-    "python interop/proof_gap.py --check",
-    "python interop/wimse_vectors.py --selftest"
-   ],
-   "covered": true
-  },
-  {
-   "id": "ip",
-   "path": "ip",
-   "kind": "package",
-   "requirements": [
-    "R38"
-   ],
-   "outcomes": [
-    "O3"
-   ],
-   "purpose": "every tracked file falls in a class that carries a licence and an author from git history, third-party code cannot enter without a source and a licence, generated files name the command that wrote them, the declared dependencies cover the manifest and each has an exit, and the assets that carry the project's identity are frozen by sha256 so moving one is a signature",
-   "why_here": "the repository could not say, for any single file, who wrote it, what licence it carries or who is owed credit",
-   "contracts": [
-    "python ip/ip.py --check"
-   ],
-   "covered": true
-  },
-  {
-   "id": "issuer",
-   "path": "issuer",
-   "kind": "package",
-   "requirements": [
-    "R66"
-   ],
-   "outcomes": [
-    "O1"
-   ],
-   "purpose": "issuer/issuer.json declares the entity a report is issued by, and reports/ORB-REPORT-0001.json carries the same block rather than deriving it, so the two cannot drift apart unseen. The block must name the entity and its kind, must set basis to self-declared because nothing in this tree consults a register, must contain a statement that says in words that it is a self-declaration and what has not been checked. issuer/issuer.py refuses a blank or single-word name, a basis that is not self-declared, a statement missing either admission, certified or accredited or licensed or chartered or audited by when claims/outside_receipts.jsonl holds no receipt, a registration number with no registry named, and a report whose block differs from the declaration",
-   "why_here": "GLOBAL row 3 read not yet with the reason beside it: the signature names a key, not an institution. A key id says which arithmetic signed a document and nothing about who is answerable for it, so a reader who finds the report wrong has nobody to write to",
-   "contracts": [
-    "python issuer/issuer.py --check"
-   ],
-   "covered": true
-  },
-  {
-   "id": "kit",
-   "path": "kit",
-   "kind": "package",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "ledger",
-   "path": "ledger",
-   "kind": "package",
-   "requirements": [
-    "R30"
-   ],
-   "outcomes": [
-    "O2"
-   ],
-   "purpose": "the supplementary plan (v1.1, task 3) separates the raw exhibit from its summary and forbids three things: an undetected edit, a silent deletion, and reading missing evidence as passing; a report citing evidence must fail when that evidence is missing, changed or withdrawn",
-   "why_here": "the bytes are filed under their own hash and a withdrawal leaves a record",
-   "contracts": [
-    "python ledger/ledger.py --verify"
-   ],
-   "covered": true
-  },
-  {
-   "id": "lessons",
-   "path": "lessons",
-   "kind": "package",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "linkcheck.py",
-   "path": "linkcheck.py",
-   "kind": "script",
-   "requirements": [
-    "R7"
-   ],
-   "outcomes": [
-    "O4"
-   ],
-   "purpose": "every relative link in the tree resolves to a file that exists: a page whose link points nowhere is a failure rather than a warning; whether a link answers over the network is a different requirement, measured by outward_probe.py",
-   "why_here": "link checker",
-   "contracts": [
-    "python linkcheck.py"
-   ],
-   "covered": true
-  },
-  {
-   "id": "local",
-   "path": "local",
-   "kind": "package",
-   "requirements": [
-    "R59"
-   ],
-   "outcomes": [
-    "O3"
-   ],
-   "purpose": "local/core.json states seven rules this repository can answer about itself, six of them floors, each with a probe (a file that must exist, or a JSON field that must say something) and, for a floor, a sentence saying why it is one. local/jurisdictions/*.json carries one file per jurisdiction whose rules may only tighten a core rule or add one under the jurisdiction's own name prefix; the checker refuses, by name, an effect of loosen, waive, override, replace or exempt; refuses a rule that changes a field the floor did not open, or shortens a floor's period; refuses a rule with no source, no scope or no basis; refuses a scope that matches no file in the tree; refuses a rule added under another jurisdiction's name; refuses a tighten whose target is not a core rule; and refuses a core rule whose probe is false of the tree. --resolve prints the rules in force in one jurisdiction, --render writes local/LOCAL.md",
-   "why_here": "The roadmap carried 'local rules never override the global core' as not yet since the first round, with the reason beside it: there is no local layer, so the question is open rather than answered. Three other rows -- regional extensions, local rules marked with source and scope, and an institution adding local controls -- waited on the same missing thing. A rule set that cannot be extended is a rule set nobody can adopt, and a layer that can extend it any way it likes is worse than none: it is a header that says the core holds while the file underneath says it does not",
-   "contracts": [
-    "python local/local.py --check"
-   ],
-   "covered": true
-  },
-  {
-   "id": "locks.py",
-   "path": "locks.py",
-   "kind": "script",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "merge_records.py",
-   "path": "merge_records.py",
-   "kind": "script",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "modulelife",
-   "path": "modulelife",
-   "kind": "package",
-   "requirements": [
-    "R51"
-   ],
-   "outcomes": [
-    "O3"
-   ],
-   "purpose": "modulelife/modulelife.py keeps one record per registered module, and refuses: a registered module with no record, a record for a module nobody registered, a stage that is not one of the five, PROPOSED or EXPERIMENTAL without an owner and an exit condition, STABLE for a module no requirement names, DEPRECATED with no replacement or with a replacement that is itself leaving, RETIRED while the file is still on disk or with no reason, a history that leaves a stage it was not at, goes backwards, or disagrees with the stage and the date the entry claims; and it renders the record as a page in English and one in Chinese that says it is a translation",
-   "why_here": "The strategy's module section asks for five stages with an entry and an exit condition for each, a module map and a handover template; the repository registered 70 modules and no line said which stage any of them was in, so a module nobody needed and a module a requirement depends on read the same",
-   "contracts": [
-    "python modulelife/modulelife.py --check"
-   ],
-   "covered": true
-  },
-  {
-   "id": "offline_verifier",
-   "path": "offline_verifier",
-   "kind": "package",
-   "requirements": [
-    "R40"
-   ],
-   "outcomes": [
-    "O3"
-   ],
-   "purpose": "a report is signed over its exact bytes with a published Ed25519 key, and a second, independent verifier decides from three files -- report, signature, public key -- on a machine with no network and no copy of this code, naming the fact that failed when one does",
-   "why_here": "a report could only be believed by asking the project that wrote it; there was no signature over the report and no verifier that ran without the repository",
-   "contracts": [
-    "python offline_verifier/verify.py --report reports/ORB-REPORT-0001.json --key trust/keys/report-signing-2026.pub.pem"
-   ],
-   "covered": true
-  },
-  {
-   "id": "outcomes",
-   "path": "outcomes",
-   "kind": "package",
-   "requirements": [
-    "R6"
-   ],
-   "outcomes": [
-    "O10"
-   ],
-   "purpose": "four statuses are paid for, and no outcome reaches VERIFIED while the receipt file is empty",
-   "why_here": "outcome ledger",
-   "contracts": [
-    "python outcomes/outcomes.py --check"
-   ],
-   "covered": true
-  },
-  {
-   "id": "outreach",
-   "path": "outreach",
-   "kind": "package",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "outreach_check.py",
-   "path": "outreach_check.py",
-   "kind": "script",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "outward",
-   "path": "outward",
-   "kind": "package",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "outward_check.py",
-   "path": "outward_check.py",
-   "kind": "script",
-   "requirements": [
-    "R8"
-   ],
-   "outcomes": [
-    "O4"
-   ],
-   "purpose": "the public surface a stranger is told about equals the surface the repository actually has, and the difference is computed rather than asserted",
-   "why_here": "outward surface declaration",
-   "contracts": [
-    "python outward_check.py --check"
-   ],
-   "covered": true
-  },
-  {
-   "id": "outward_probe.py",
-   "path": "outward_probe.py",
-   "kind": "script",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "panorama",
-   "path": "panorama",
-   "kind": "package",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "panorama.py",
-   "path": "panorama.py",
-   "kind": "script",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "pins_fetch.py",
-   "path": "pins_fetch.py",
-   "kind": "script",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "preflight.py",
-   "path": "preflight.py",
-   "kind": "script",
-   "requirements": [
-    "R73"
-   ],
-   "outcomes": [
-    "O4"
-   ],
-   "purpose": "the report kept in the tree must answer every station this tree asks: every other report check takes that report as the description of the battery, so none of them can see a station join it, and round 21 shipped 70 stations against a 69-station report with the run green",
-   "why_here": "a battery cannot report that it grew past its own report, because the station list is what the battery is made of",
-   "contracts": [
-    "python preflight.py --check",
-    "python preflight.py --selftest"
-   ],
-   "covered": true
-  },
-  {
-   "id": "probe.py",
-   "path": "probe.py",
-   "kind": "script",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "project-a",
-   "path": "project-a",
-   "kind": "docs",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "publish",
-   "path": "publish",
-   "kind": "package",
-   "requirements": [
-    "R14",
-    "R53",
-    "R54"
-   ],
-   "outcomes": [
-    "O3",
-    "O5"
-   ],
-   "purpose": "the published tree must be what GitHub serves at the frozen commit, checked against an endpoint that owes us nothing",
-   "why_here": "the inventory against GitHub",
-   "contracts": [
-    "python publish/manifest.py --check",
-    "python publish/stages.py --check",
-    "python publish/tarball_check.py --selftest"
-   ],
-   "covered": true
-  },
-  {
-   "id": "publish_parity.py",
-   "path": "publish_parity.py",
-   "kind": "script",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "receive",
-   "path": "receive",
-   "kind": "package",
-   "requirements": [
-    "R10",
-    "R13"
-   ],
-   "outcomes": [
-    "O2",
-    "O5"
-   ],
-   "purpose": "a receipt must name something a third party could check, not just a name the filer chose",
-   "why_here": "the receipt door",
-   "contracts": [
-    "python receive/identity.py --selftest",
-    "python receive/stranger_path.py --selftest"
-   ],
-   "covered": true
-  },
-  {
-   "id": "records",
-   "path": "records",
-   "kind": "package",
-   "requirements": [
-    "R20"
-   ],
-   "outcomes": [
-    "O3"
-   ],
-   "purpose": "a checkpoint must let a holder outside this repository prove the ledger is complete: each record commits the row count, the head digest and the sha256 of those rows byte for byte, chains to the checkpoint before it, and is refused if the ledger grew without being sealed",
-   "why_here": "ledger completeness provable by a third party holding one line",
-   "contracts": [
-    "python records/checkpoints.py --verify"
-   ],
-   "covered": true
-  },
-  {
-   "id": "redaction",
-   "path": "redaction",
-   "kind": "package",
-   "requirements": [
-    "R60"
-   ],
-   "outcomes": [
-    "O3"
-   ],
-   "purpose": "redaction/policy.json names two files that may never be redacted (the report body and its signature, because redacting either is withdrawal) and four fields every redacted copy must keep (the verdict, the station counts, the commit and the reason). redaction/records.jsonl carries one line per redaction, each with the path, the day, the person, the reason, a basis that resolves to a file in the tree or to one of the policy's bare bases, the sha256 of the redacted bytes, one entry per removed span with that span's own sha256, the literals that must no longer appear, the kept fields, and the signature now over the redacted bytes. The checker refuses a marker still present in the file, a hash that matches nothing on disk, a signature still over the old bytes, a removed list that is empty, a kept list that drops a floor field, a basis that resolves to nothing, a by that names a process, a path that is not in the tree, and a record that redacts the report itself",
-   "why_here": "The roadmap carried 'redacted evidence' as not yet since the first round, with the reason beside it: there is no redaction tool, and deleting a line changes the hash the report was signed over. That sentence is not a complaint about tooling. It says every way this bench could redact today produces evidence that is either gone or unsigned, and both look exactly like a file. A bench that cannot redact cannot be adopted by anyone holding a record with a name in it",
-   "contracts": [
-    "python redaction/redaction.py --check"
-   ],
-   "covered": true
-  },
-  {
-   "id": "reports",
-   "path": "reports",
-   "kind": "package",
-   "requirements": [
-    "R29",
-    "R32",
-    "R65"
-   ],
-   "outcomes": [
-    "O2",
-    "O3"
-   ],
-   "purpose": "the supplementary plan (v1.1, task 2) names seven results and forbids one upgrade: GAP, UNKNOWN and NOT_RUN must never become PASS; a report written from a run must recompute its summary from the cases, refuse a PASS case with no input or output hash, refuse E4 under the maintainer, and refuse an empty limitations list",
-   "why_here": "a written report keeps the four results apart",
-   "contracts": [
-    "python reports/lifecycle.py --check",
-    "python reports/report.py --check",
-    "python reports/report_zh.py --check"
-   ],
-   "covered": true
-  },
-  {
-   "id": "requirements",
-   "path": "requirements",
-   "kind": "package",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "retention",
-   "path": "retention",
-   "kind": "package",
-   "requirements": [
-    "R57"
-   ],
-   "outcomes": [
-    "O3"
-   ],
-   "purpose": "retention/policy.json states, for sixteen classes of evidence, what the class covers, how long it is kept and why that long, matched first-to-last so the four floor classes win; retention/retention.py checks the tree against it and refuses a class that states a period with no basis, a match string that protects nothing anywhere in the tree (unless every file it names is already buried under a tombstone, which is the designed exit), a file no class covers, the floor placed on a clock, a class id written twice, a renewal that does not move the date past the class's natural expiry or that is signed by something other than a person, and a class past its date with files still in the tree and neither a renewal nor tombstones -- came due is a refusal, not a footnote; --due prints the date each class falls on and --render writes retention/RETENTION.md",
-   "why_here": "The roadmap carried a stated retention period as not yet from the first round, with the reason written next to it: retention is the repository's own history, which is not a policy. git keeps everything, which looks like retention and is really the absence of a decision -- nobody chose how long a report lives, so nothing could ever be wrong about it -- and the deletion boundary built in round six said where leaving stops while nothing said how long anything stays",
-   "contracts": [
-    "python retention/retention.py --check"
-   ],
-   "covered": true
-  },
-  {
-   "id": "risk",
-   "path": "risk",
-   "kind": "package",
-   "requirements": [
-    "R3"
-   ],
-   "outcomes": [
-    "O3"
-   ],
-   "purpose": "eleven dependencies are named, each with whether an alternative exists",
-   "why_here": "single-point register",
-   "contracts": [
-    "python risk/single_points.py --check"
-   ],
-   "covered": true
-  },
-  {
-   "id": "roles",
-   "path": "roles",
-   "kind": "package",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "schema_check.py",
-   "path": "schema_check.py",
-   "kind": "script",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "schemas",
-   "path": "schemas",
-   "kind": "package",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "seat_voice.py",
-   "path": "seat_voice.py",
-   "kind": "script",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "security_check.py",
-   "path": "security_check.py",
-   "kind": "script",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "seed_run_records.py",
-   "path": "seed_run_records.py",
-   "kind": "script",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "spec",
-   "path": "spec",
-   "kind": "package",
-   "requirements": [
-    "R39"
-   ],
-   "outcomes": [
-    "O3"
-   ],
-   "purpose": "every numbered section of v1.0 through v1.9 is either one requirement with a unique identifier, a priority, an owner, an acceptance condition and one of seven statuses, or an exclusion with a written reason; ACCEPTED is only allowed where the evidence resolves to a file in this tree or a station that runs; a new or upgraded requirement needs an amendment carrying the eight answers",
-   "why_here": "ten briefs arrived in one day, each restating and adding; 'is it done' had as many answers as there were documents and the convenient answer was the one used",
-   "contracts": [
-    "python spec/master_spec.py --check"
-   ],
-   "covered": true
-  },
-  {
-   "id": "stations",
-   "path": "stations",
-   "kind": "package",
-   "requirements": [
-    "R58"
-   ],
-   "outcomes": [
-    "O3"
-   ],
-   "purpose": "stations/ledger.py holds the report kept in the tree, which is what the last workflow run answered, beside the report the current run wrote. A station id present in the first and absent from the second is refused unless stations/retired.json records, for that id, when it was retired and why; renaming a station is not retiring it, because the id is what is counted and the prose may change freely. A report whose stated total disagrees with its rows is refused, a sixth status word is refused, and an empty report is refused. It lives outside acceptance.py for the same reason publish_parity.py does: a station inside the battery cannot report that the battery lost a station, since the loss is the thing that would stop it from running",
-   "why_here": "A station that disappears takes its question with it, and nothing in the battery says so. The bench answers its own questions one station at a time and the only list of stations lives in the report a run writes, so between two seats this repository went from 54 stations to 55 and back with no check noticing: the count moved and so did the sentence beside it, because both were written by whoever added the station. A removed station is the dangerous shape, and it looks exactly like a station that was never there",
-   "contracts": [
-    "python stations/ledger.py --check"
-   ],
-   "covered": true
-  },
-  {
-   "id": "supply",
-   "path": "supply",
-   "kind": "package",
-   "requirements": [
-    "R43"
-   ],
-   "outcomes": [
-    "O3"
-   ],
-   "purpose": "every outside thing this repository runs on has one row in supply/dependencies.json: an action or a git install names a 40-hex commit, a Python dependency names an exact version that requirements.txt also carries, a downloaded artifact records sha256 and the workflow verifies it where it downloads; anything not pinned is listed as known-unpinned with a reason and a condition under which that stops being true; a dependency a workflow uses with no row, or a row no workflow uses, is refused",
-   "why_here": "the repository ran on things nobody named: a requirement with a floor instead of a version, an action pinned to a tag its owner can move, and one package installed straight off a branch -- so a change upstream would alter what every green run was green about",
-   "contracts": [
-    "python supply/supply.py --check"
-   ],
-   "covered": true
-  },
-  {
-   "id": "tools",
-   "path": "tools",
-   "kind": "package",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "trust",
-   "path": "trust",
-   "kind": "package",
-   "requirements": [
-    "R36",
-    "R41"
-   ],
-   "outcomes": [
-    "O2",
-    "O3"
-   ],
-   "purpose": "no capability this repository states about itself is written above the evidence ceiling implied by the repository-level reproductions on record, every gap the diagnosis finds and every claim the repository refuses to make appears as a named limitation with an owner, and both public pages are rendered from the registry rather than typed",
-   "why_here": "a capability list is the easiest document to inflate and the hardest to be held to",
-   "contracts": [
-    "python reports/sign.py --verify reports/ORB-REPORT-0001.json",
-    "python trust/trust.py --check"
-   ],
-   "covered": true,
-   "role": "new",
-   "notes": "added in round 25",
-   "gate": {
-    "need": "the repository could state capabilities in pages nobody could compare against a registry",
-    "existing": "claims/ carried evidence levels but nothing forbade stating a higher one",
-    "testable": "two pages compared byte for byte against a fresh render, plus twelve self-checks",
-    "maintenance": "one registry and one script; the pages are generated so they cannot drift",
-    "adoption": "a reader opens two pages and finds the limits beside the capabilities",
-    "credibility": "it caps every claim at E2 by arithmetic rather than by modest wording",
-    "security": "a forbidden-wording list and a level ceiling are the only enforcement; it writes two files",
-    "simpler": "one hand-written page was rejected because it could be checked against nothing"
-   }
-  },
-  {
-   "id": "twin_check.py",
-   "path": "twin_check.py",
-   "kind": "script",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "uc30",
-   "path": "uc30",
-   "kind": "package",
-   "requirements": [
-    "R19",
-    "R22",
-    "R23",
-    "R24",
-    "R25",
-    "R26",
-    "R27"
-   ],
-   "outcomes": [
-    "O3"
-   ],
-   "purpose": "a label a receipt prints and a line the scope statement declares must name each other: no marker cited by a reading may be missing from the statement, no marker declared with a claim may go uncited, and a marker left unmeasured must give its reason in the same line",
-   "why_here": "scope markers reconciled with receipts in both directions",
-   "contracts": [
-    "python uc30/lifecycle/scope_check.py --check",
-    "python uc30/tools/code_reach.py --check",
-    "python uc30/tools/expect_basis.py --check",
-    "python uc30/tools/inputs_root.py --check",
-    "python uc30/tools/remedies.py",
-    "python uc30/tools/robust.py",
-    "python uc30/tools/sth_cases.py"
-   ],
-   "covered": true
-  },
-  {
-   "id": "uncertainty",
-   "path": "uncertainty",
-   "kind": "package",
-   "requirements": [
-    "R35"
-   ],
-   "outcomes": [
-    "O2"
-   ],
-   "purpose": "an observation that did not decide is reported as the kind of non-decision it is -- absent input, harness fault, rule defect, thin, stale or conflicting evidence, an unverifiable claim, an out-of-scope request, or an incomplete record -- and no such state can reach a verdict without a person acting",
-   "why_here": "a bench that reports everything it could not test as a failure is measuring its own downtime",
-   "contracts": [
-    "python uncertainty/uncertainty.py --check"
-   ],
-   "covered": true
-  },
-  {
-   "id": "validity",
-   "path": "validity",
-   "kind": "package",
-   "requirements": [
-    "R47"
-   ],
-   "outcomes": [
-    "O3"
-   ],
-   "purpose": "validity/acceptance.validity.json states the four layers separately and all ten v2.3 quality items, each marked measured (with a source file that exists and a command that reproduces it) or UNKNOWN (with a reason), plus one benchmark of each of the four kinds; validity/quality.py refuses a missing item, an unknown carrying a number, a measured item with no source or no command, a benchmark set missing a kind, and a claim of valid or credible while claims/outside_receipts.jsonl is empty; the rendered B report names the commit of the A report it describes",
-   "why_here": "v2.3 separates four successes - the program ran, the steps completed, the test measured what it claimed, the conclusion survived an outside look - and says the first two may not be passed off as the last two; the repository had a report about the target and no statement at all about what the test itself was worth",
-   "contracts": [
-    "python validity/quality.py --check"
-   ],
-   "covered": true
-  },
-  {
-   "id": "verify",
-   "path": "verify",
-   "kind": "package",
-   "requirements": [
-    "R63"
-   ],
-   "outcomes": [
-    "O2"
-   ],
-   "purpose": "verify/verifications.jsonl carries one line per verification: the report and its sha256, the verifier's name, an affiliation that may be the word unaffiliated but may not be blank, a key fingerprint listed in verify/keys.json with a name and a pem path, a verdict from confirms, finds a problem or cannot decide, a scope of at least thirty characters saying what was checked, the day, and an Ed25519 signature over the canonical statement with the domain tag orb-verification/1. The checker recomputes the report digest, re-derives the fingerprint from the published pem, verifies the signature, and refuses any fingerprint equal to the key that signed the report, because a verifier who is the author is a row pretending to be a person",
-   "why_here": "GLOBAL row 2.5 read not yet with the reason beside it: there is no verifier field, and a verifier would have to be a person, not a row. The evidence discipline behind that sentence is older than this bench: a run performed by the author's own script is a dry run by the same operator, and only an unrelated party can verify",
-   "contracts": [
-    "python verify/verify.py --check"
-   ],
-   "covered": true
-  },
-  {
-   "id": "voice.py",
-   "path": "voice.py",
-   "kind": "script",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "workflows",
-   "path": "workflows/",
-   "kind": "package",
-   "requirements": [
-    "R78"
-   ],
-   "outcomes": [
-    "O3"
-   ],
-   "purpose": "a workflow file is a program whose argument is whatever a stranger typed into an issue; the forms that hand that text to a shell, or that hold a writing token without saying why, are invisible while they work, so they are read as a rule rather than noticed by whoever happens to open the file",
-   "why_here": "round 27 read the five workflows and found four event expressions pasted into a run block, one of them the issue title a stranger fills in",
-   "contracts": [
-    "python workflows/audit.py --check"
-   ],
-   "covered": true
-  },
-  {
-   "id": "zh_cover.py",
-   "path": "zh_cover.py",
-   "kind": "script",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "",
-   "why_here": "",
-   "contracts": [],
-   "covered": false
-  },
-  {
-   "id": "zh_drift.py",
-   "path": "zh_drift.py",
-   "kind": "script",
-   "requirements": [
-    "R9"
-   ],
-   "outcomes": [
-    "O4"
-   ],
-   "purpose": "the Chinese page and the English page say the same thing, and a difference is located rather than rounded off",
-   "why_here": "bilingual drift check",
-   "contracts": [
-    "python zh_drift.py"
-   ],
-   "covered": true
-  }
- ]
+  "note": "One line per top-level package and root script. purpose, why_here and contracts are copied from requirements/requirements.json by --scaffold; the three fields are not retyped here, because a description typed twice is a description that will disagree with itself.",
+  "core_at": 3,
+  "built_on": "2026-12-08",
+  "modules": [
+    {
+      "id": "acceptance.py",
+      "path": "acceptance.py",
+      "kind": "script",
+      "requirements": [
+        "R21"
+      ],
+      "outcomes": [
+        "O3"
+      ],
+      "purpose": "running the acceptance battery must leave the checkout unchanged: every report a run produces is written to a directory it is given, so a clean tree after a run means nothing was rewritten and a dirty one is a defect, not a habit",
+      "why_here": "a check must not edit what it checks",
+      "contracts": [
+        "python acceptance.py --ci --out-dir \"$TMPDIR/acc\""
+      ],
+      "covered": true
+    },
+    {
+      "id": "adoption",
+      "path": "adoption",
+      "kind": "package",
+      "requirements": [
+        "R49",
+        "R50"
+      ],
+      "outcomes": [
+        "O3"
+      ],
+      "purpose": "adoption/adoption.py refuses a record with an unknown kind, no named authoriser, an undated or future-dated authorisation, no scope, no completed task, interest recorded as a task, no evidence, evidence that is missing or has changed, evidence without a digest, attention offered as a use, a benefit with no case behind it, a maintainer recording themselves as external, reuse counts that disagree with reuse dates, one use called retention, and retention with no reuse at all; adoption/survival.py answers the eight survival questions from named files in three values only, refuses to count UNKNOWN as YES, and refuses funding that attaches strings to a verdict, closes the protocol, or puts one source above sixty percent",
+      "why_here": "The closing strategy asks the project to prove real users rather than attention, verified benefit rather than claimed percentages, five kinds of adoption case with authorisation and evidence, a funding model that cannot buy a verdict, and an annual eight-question survival test; the repository had no place to record a user and no way to tell a reader from a user",
+      "contracts": [
+        "python adoption/adoption.py --check",
+        "python adoption/survival.py --check"
+      ],
+      "covered": true
+    },
+    {
+      "id": "ambassador_review.py",
+      "path": "ambassador_review.py",
+      "kind": "script",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "architecture_decision_records",
+      "path": "architecture_decision_records",
+      "kind": "package",
+      "manual": true,
+      "requirements": [
+        "R37"
+      ],
+      "outcomes": [
+        "O2"
+      ],
+      "purpose": "a decision that outlives the round that made it, written where the next person will look rather than in a commit message",
+      "why_here": "four decisions were taken across three rounds and none of them was written down as a decision, only as an outcome",
+      "contracts": [
+        "python complexity/complexity.py --check"
+      ],
+      "covered": true,
+      "role": "new",
+      "gate": {
+        "need": "each round reversed a decision the previous one made, and nothing recorded why",
+        "existing": "commit messages carry the change and none of them carries the alternatives that lost",
+        "testable": "the check reads the five sections and the numbering; the reasoning itself is not judged",
+        "maintenance": "four files, six words of structure each, written once and amended rather than rewritten",
+        "adoption": "a newcomer can see why the registry exists before proposing a fifth page",
+        "credibility": "it shows two decisions being reversed by later evidence, which no summary page does",
+        "security": "it is prose in a directory; it grants nothing and runs nothing",
+        "simpler": "a DECISIONS.md was the alternative and it becomes a changelog within a month"
+      },
+      "notes": "added in round 26",
+      "secondary": true
+    },
+    {
+      "id": "ats",
+      "path": "ats",
+      "kind": "package",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "audit",
+      "path": "audit",
+      "kind": "package",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "audit.py",
+      "path": "audit.py",
+      "kind": "script",
+      "requirements": [
+        "R28"
+      ],
+      "outcomes": [
+        "O2"
+      ],
+      "purpose": "stage one of the evolution plan is a read-only audit a stranger can repeat: environment, per-station results, reproducibility, dependencies and security findings must be generated from the report that was actually written, and every station name and verdict in them must match it",
+      "why_here": "the audit describes the run instead of sitting beside it",
+      "contracts": [
+        "python audit.py --check"
+      ],
+      "covered": true
+    },
+    {
+      "id": "auto_record.py",
+      "path": "auto_record.py",
+      "kind": "script",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "autonomy",
+      "path": "autonomy",
+      "kind": "package",
+      "requirements": [
+        "R48"
+      ],
+      "outcomes": [
+        "O3"
+      ],
+      "purpose": "autonomy/machine.json states the five powers with their holders and records separation.separated as false while one operator holds all five; autonomy/scenarios.py builds the state machine, walks all ten v2.4 scenarios and records the refusal code each one produced, refuses fewer than ten scenarios, a scenario that was not refused, a verdict grander than REFUSED_AS_EXPECTED, evidence that is not in this repository, an operator other than self, credibility with zero receipts, L4 opened in the default grant, and a claim of separation under one holder",
+      "why_here": "v2.4 forbids an agent holding rule, authorisation, execution, evidence and review at once, gives a six-state machine with four abnormal states, and lists ten overreach scenarios that must all be tested with an expected result, an actual result and evidence; the repository had a delegation chain but no machine that could refuse its own operator",
+      "contracts": [
+        "python autonomy/scenarios.py --check"
+      ],
+      "covered": true
+    },
+    {
+      "id": "binding",
+      "path": "binding",
+      "kind": "package",
+      "requirements": [
+        "R52"
+      ],
+      "outcomes": [
+        "O3"
+      ],
+      "purpose": "acceptance.py writes a binding block into every report -- the commit, whether the tree was dirty, the run id, the workflow, the interpreter, the platform and both ends of the clock -- and gives every station one of five statuses: PASS, FAIL, NOT_APPLICABLE, UNKNOWN, BLOCKED, where a station that could not run is NOT_APPLICABLE and never PASS; binding/binding.py refuses a report with no block, a block missing a field, a commit id that is not 40 hex characters, a report whose commit is not this checkout, a report that calls a dirty tree clean, a status outside the five, and counts that disagree with the station list",
+      "why_here": "The completion roadmap names its first fix as the least feature-like one: CI status, the published report and the commit under test must be provably the same thing, and a stale report must be refused rather than quoted; the acceptance report carried a timestamp and a list of stations and no commit, no run id, no machine and no place for a station to say it could not run",
+      "contracts": [
+        "python binding/binding.py --check"
+      ],
+      "covered": true
+    },
+    {
+      "id": "cite",
+      "path": "cite",
+      "kind": "package",
+      "requirements": [
+        "R70"
+      ],
+      "outcomes": [
+        "O4"
+      ],
+      "purpose": "cite/cite.json names the version, the release date, the licence, the commit the report was tested at and the digest of that report; cite/anchor/ holds an RFC 3161 token from the DigiCert Timestamp Authority over the report digest, and cite/cite.py --check refuses a citation without title, author, version, date, licence, repository or commit, a licence that is not LICENSE, a commit the report does not name, a report that moved after the anchor, a token missing or mis-hashed or over other bytes, a timestamp that is not in the token or is in the future, signature_verified with no verifier, a DOI with no registration, a how-to-cite line without the version or the digest, and a CITATION.cff that was not re-rendered",
+      "why_here": "GLOBAL row 4 of the research table read not yet with four words beside it: no DOI and no external anchor. A DOI needs a registration this bench has no account for; an anchor needs only a third party willing to say these bytes existed at a time",
+      "contracts": [
+        "python cite/cite.py --check"
+      ],
+      "covered": true
+    },
+    {
+      "id": "claims",
+      "path": "claims",
+      "kind": "package",
+      "requirements": [
+        "R2",
+        "R55"
+      ],
+      "outcomes": [
+        "O2",
+        "O3"
+      ],
+      "purpose": "no claim may sit above the evidence behind it",
+      "why_here": "evidence ladder",
+      "contracts": [
+        "python claims/claims.py --check",
+        "python claims/evidence_levels.py --check"
+      ],
+      "covered": true
+    },
+    {
+      "id": "competitors",
+      "path": "competitors",
+      "kind": "package",
+      "requirements": [
+        "R15"
+      ],
+      "outcomes": [
+        "O5"
+      ],
+      "purpose": "every work the table compares itself to must state what we lack, in a layer, with a measured link - a table that cannot name a gap is not a comparison",
+      "why_here": "the four-layer table",
+      "contracts": [
+        "python competitors/check.py --selftest"
+      ],
+      "covered": true
+    },
+    {
+      "id": "complexity",
+      "path": "complexity",
+      "kind": "package",
+      "requirements": [
+        "R37"
+      ],
+      "outcomes": [
+        "O2"
+      ],
+      "purpose": "every top-level package and root script appears in one register that names the requirement covering it, states the problem it solves and a command a reader can run, core modules have their command surface frozen by sha256, and a part no requirement covers is named in the debt register with an exit condition and a review date rather than left out of the page",
+      "why_here": "a repository that adds a part every round and never says what the part costs",
+      "contracts": [
+        "python complexity/complexity.py --check"
+      ],
+      "covered": true,
+      "role": "new",
+      "notes": "added in round 26",
+      "gate": {
+        "need": "twenty-five rounds added a part per round and no page said what any part costs",
+        "existing": "requirements.json binds a command to a file and never asks whether the part should exist",
+        "testable": "every rule is a refusal that runs on the tree, and nine self-checks feed it broken registers",
+        "maintenance": "one file with no dependency, rebuilt from the requirements by --scaffold, so it cannot rot into a second register",
+        "adoption": "a newcomer reads one page to see which parts are core and which are merely owed",
+        "credibility": "it makes the repository admit thirty-eight parts with no requirement, which no earlier page did",
+        "security": "it reads files and writes two pages; it grants no permission and calls nothing outside",
+        "simpler": "a hand-written list was the alternative and it would have been wrong within one round"
+      }
+    },
+    {
+      "id": "compliance",
+      "path": "compliance",
+      "kind": "package",
+      "requirements": [
+        "R61"
+      ],
+      "outcomes": [
+        "O3"
+      ],
+      "purpose": "compliance/mappings.jsonl carries one line per mapping: the instrument, its version, the clause, the clause quoted verbatim, the sha256 of exactly those quoted bytes, the core rule it maps to, one of three answers (answers, partly answers, does not answer), a basis line saying how the clause was read, a note, and the day somebody read it. The checker refuses a mapping with no version, no pin, a pin that is not the digest of the quote, an empty quote, a control that is not an id in local/core.json, an answer outside the three, any of the words comply / conform / certify / satisfy / meet in the answer, basis, clause or note, no basis, no clause, no day, and the same clause mapped to the same control twice. --render writes compliance/MAPPINGS.md",
+      "why_here": "The roadmap carried 'local compliance mappings citing basis and version' as not yet since the first round, with the reason beside it: no mapping exists to cite; local/ carries a citation field, not a mapping. The distinction matters because a citation says where a rule came from, while a mapping says which clause of somebody else's instrument a rule answers -- and the space between those sentences is where compliance claims get made that nobody can check",
+      "contracts": [
+        "python compliance/compliance.py --check"
+      ],
+      "covered": true
+    },
+    {
+      "id": "contributions",
+      "path": "contributions",
+      "kind": "package",
+      "requirements": [
+        "R11"
+      ],
+      "outcomes": [
+        "O6"
+      ],
+      "purpose": "a contribution record counts effects, not filings, and cannot be padded by splits or duplicates",
+      "why_here": "the contribution record",
+      "contracts": [
+        "python contributions/ledger.py --selftest"
+      ],
+      "covered": true
+    },
+    {
+      "id": "converge.py",
+      "path": "converge.py",
+      "kind": "script",
+      "requirements": [
+        "R74"
+      ],
+      "outcomes": [
+        "O4"
+      ],
+      "purpose": "the render order of the derived files is written down once, with a reason per step, because a remembered order was wrong three rounds running",
+      "why_here": "render order",
+      "contracts": [
+        "python converge.py --selftest",
+        "python converge.py --check",
+        "python converge.py --run"
+      ],
+      "covered": true
+    },
+    {
+      "id": "core_voice.py",
+      "path": "core_voice.py",
+      "kind": "script",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "crossborder",
+      "path": "crossborder",
+      "kind": "package",
+      "requirements": [
+        "R69"
+      ],
+      "outcomes": [
+        "O4"
+      ],
+      "purpose": "crossborder/flows.json holds one row per network flow out of this tree, and crossborder/crossborder.py --scan finds every file that can reach the network so that a new call cannot arrive without a row to own it",
+      "contracts": [
+        "python crossborder/crossborder.py --check"
+      ],
+      "why_here": "GLOBAL row 10 of the privacy table read not yet with the reason 'nothing leaves the machine, so there is no flow to configure'. Eleven files in this tree can reach the network, so the first half was a belief and the second half was false, and neither was written where a reader could count it",
+      "covered": true
+    },
+    {
+      "id": "dataset",
+      "path": "dataset",
+      "kind": "package",
+      "requirements": [
+        "R67"
+      ],
+      "outcomes": [
+        "O1"
+      ],
+      "purpose": "dataset/ exports three tables that already exist in the tree - one row per station of the last run, one per requirement with the hash of the file it binds, one per admitted limit - plus DATASET.json naming the commit, the run, the row count and the sha256 of each file, plus a card. dataset/build.py --check refuses a row count that drifts from the record, a status word outside the five, a requirement hash that no longer matches its file, a renamed or missing column, a manifest with no commit, a card without the section that says what the dataset cannot support, and a card that claims an outside use that claims/outside_receipts.jsonl does not back",
+      "why_here": "GLOBAL row 1 read not yet with LIM-10 beside it: there is no dataset, and a bench that judges other people's data and publishes none of its own is not in a position to ask anybody for theirs",
+      "contracts": [
+        "python dataset/build.py --check"
+      ],
+      "covered": true
+    },
+    {
+      "id": "delegation",
+      "path": "delegation",
+      "kind": "package",
+      "requirements": [
+        "R1"
+      ],
+      "outcomes": [
+        "O1"
+      ],
+      "purpose": "a delegated scope cannot grow between hops, and the checker's expectations are recomputed rather than trusted",
+      "why_here": "delegation chain checker",
+      "contracts": [
+        "python delegation/chain_check.py --selftest"
+      ],
+      "covered": true
+    },
+    {
+      "id": "deletion",
+      "path": "deletion",
+      "kind": "package",
+      "requirements": [
+        "R56"
+      ],
+      "outcomes": [
+        "O3"
+      ],
+      "purpose": "deletion/deletion.py judges the tree against a written boundary. deletion/floor.json names the four files that are the report -- body, signature, evidence manifest, claim ledger -- and deleting any of them is refused; every other deletion leaves a row in deletion/tombstones.jsonl naming the path, the sha256 it had when it went, the day, the person, the reason and the decision that authorised it, and a row missing any of those is refused; a tombstone signed by an agent, model, workflow, bot, script, pipeline or runner is refused; a path that appears in publish/inventory.json or in ledger/evidence.jsonl and is no longer in the tree, with no tombstone, is refused as vanished rather than deleted; a tombstone for a file still in the tree is refused unless it also says what replaced it; and a withdrawal is a retraction in deletion/retractions.jsonl naming the report, the day, the person, the reason and the replacement, refused if the report it points at is gone, because a retraction that removes the original is a deletion wearing the word retracted; --render writes deletion/DELETION.md from the data",
+      "why_here": "The roadmap has carried one row marked not yet since the first round -- deletion, and where deletion stops -- with the reason written next to it: a signed report that can be deleted proves nothing, and the boundary has not been written. Nothing in the tree said which files may never go, nothing recorded a file that did go, and a path named by publish/inventory.json could disappear with no trace but a diff",
+      "contracts": [
+        "python deletion/deletion.py --check"
+      ],
+      "covered": true
+    },
+    {
+      "id": "diagnose",
+      "path": "diagnose",
+      "kind": "package",
+      "requirements": [
+        "R31"
+      ],
+      "outcomes": [
+        "O2"
+      ],
+      "purpose": "the bench must find its own contradictions, not only run its own tests: ten checks compare what the repository already produced (a report, an audit, a ledger, a coverage count, the numbers on its pages) against each other, every result is one of the seven, and every gap carries a remedy and a priority",
+      "why_here": "the bench reads its own output and finds where it disagrees with itself",
+      "contracts": [
+        "python diagnose/diagnose.py --check"
+      ],
+      "covered": true
+    },
+    {
+      "id": "dispute",
+      "path": "dispute",
+      "kind": "package",
+      "requirements": [
+        "R62",
+        "R64"
+      ],
+      "outcomes": [
+        "O2"
+      ],
+      "purpose": "dispute/disputes.jsonl carries one line per dispute: the day, who raised it, the row it is about, the claim verbatim, the evidence as path plus sha256 of the bytes, the rules as id plus digest, the kept copy of the report with its digest and signature, and an answer from open, answered or cannot be answered. The checker recomputes every evidence hash against the file on disk, refuses a rule id the requirement register does not have, refuses a digest that is not the one in force unless the record names superseded with the day and both digests, refuses a claim shorter than forty characters, and refuses an answer containing delete, discard, withdraw, remove or erase",
+      "why_here": "GLOBAL row 4.10 read part with the reason beside it: the evidence is kept, but the rule that judged a given row is not a field. A report that says PASS and cannot say which requirement, at which digest, judged the row cannot be argued with -- the other side has to argue against a document whose rule has moved underneath it",
+      "contracts": [
+        "python dispute/dispute.py --check",
+        "python dispute/from_note.py --selftest"
+      ],
+      "covered": true
+    },
+    {
+      "id": "docs",
+      "path": "docs",
+      "kind": "package",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "dossier",
+      "path": "dossier",
+      "kind": "package",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "drift",
+      "path": "drift",
+      "kind": "package",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "envmatrix",
+      "path": "envmatrix",
+      "kind": "package",
+      "requirements": [
+        "R33",
+        "R34"
+      ],
+      "outcomes": [
+        "O2"
+      ],
+      "purpose": "a station's verdict is recorded per machine with that machine's fingerprint, and no cross-environment matrix is published until every station two machines decided differently carries an attribution naming either the environment or the rule and giving at least eight words of reason",
+      "why_here": "a result that holds only in the maintainer's environment is not a result",
+      "contracts": [
+        "python envmatrix/matrix.py --check",
+        "python envmatrix/runner_min.py --json"
+      ],
+      "covered": true
+    },
+    {
+      "id": "examples",
+      "path": "examples",
+      "kind": "package",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "exit",
+      "path": "exit",
+      "kind": "package",
+      "requirements": [
+        "R44"
+      ],
+      "outcomes": [
+        "O3"
+      ],
+      "purpose": "exit/v21.json answers all eight tests of v2.1 section seven, each one PROVEN, NOT_TESTABLE or REFUTED; PROVEN must name a scope and a command whose script exists in the tree; NOT_TESTABLE must give a reason of at least eight words; REFUTED must cite what refutes it; a PROVEN test may not cite a single point that has no alternative and no way back; and any such point must be cited by a test short of PROVEN or listed as residual, so the register cannot be ignored while the table reads all green",
+      "why_here": "v2.1 lists eight acceptance tests as proof that the project survives its founder, and this repository could recite all eight while answering none of them: the register that names eleven single points had never been read against the list",
+      "contracts": [
+        "python exit/v21.py --check"
+      ],
+      "covered": true
+    },
+    {
+      "id": "finance_probe.py",
+      "path": "finance_probe.py",
+      "kind": "script",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "fitness_check.py",
+      "path": "fitness_check.py",
+      "kind": "script",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "gaming",
+      "path": "gaming",
+      "kind": "package",
+      "requirements": [
+        "R5",
+        "R12"
+      ],
+      "outcomes": [
+        "O3",
+        "O6"
+      ],
+      "purpose": "the attacks that would make this look better than it is are named, including the ones nothing catches",
+      "why_here": "anti-gaming catalogue",
+      "contracts": [
+        "python gaming/mutation.py --selftest",
+        "python gaming/vectors.py --check"
+      ],
+      "covered": true
+    },
+    {
+      "id": "gap-cards",
+      "path": "gap-cards",
+      "kind": "package",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "governance",
+      "path": "governance",
+      "kind": "package",
+      "requirements": [
+        "R42"
+      ],
+      "outcomes": [
+        "O3"
+      ],
+      "purpose": "every change to a judging rule is a row: the version climbs, the digest of the rule file as it stood after the change is recorded, the reason is at least eight words, and the row names the reports and the cases it moved; the checker, the register and the report must agree on one semantics id, and a digest that no longer matches the file is refused rather than tolerated",
+      "why_here": "a rule could change quietly: the checker decides what a record means, and a one-line edit to it would put a report signed last month against a bar nobody wrote down, with nothing on disk to notice",
+      "contracts": [
+        "python governance/rule_changes.py --check"
+      ],
+      "covered": true
+    },
+    {
+      "id": "human_sign.py",
+      "path": "human_sign.py",
+      "kind": "script",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "import_plan.py",
+      "path": "import_plan.py",
+      "kind": "script",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "institutions",
+      "path": "institutions",
+      "kind": "package",
+      "requirements": [
+        "R68"
+      ],
+      "outcomes": [
+        "O1"
+      ],
+      "purpose": "institutions/institutions.json records one row per institution that ran the full battery on its own machine, and institutions/institutions.py --status states in one line how many institutions that is. --check refuses a row filing the maintainer key, the same key twice, the same institution and key twice, a row that ran no stations, a row with no jurisdiction or scope, a maintainer under a second hat, VERIFIED with no receipt, a receipt the ledger does not hold, and a register claiming two institutions while holding fewer than two",
+      "why_here": "GLOBAL row 7 of the testing table read not yet with seven words beside it: one operator, one machine, two platforms. That is a fact about who ran the bench, and prose cannot move it",
+      "contracts": [
+        "python institutions/institutions.py --check"
+      ],
+      "covered": true
+    },
+    {
+      "id": "interop",
+      "path": "interop",
+      "kind": "package",
+      "requirements": [
+        "R16",
+        "R17",
+        "R18",
+        "R45",
+        "R46"
+      ],
+      "outcomes": [
+        "O3",
+        "O5"
+      ],
+      "purpose": "the Macaroons citation must stand on a reproduced construction step, not on a read",
+      "why_here": "one mechanical step",
+      "contracts": [
+        "python interop/engine.py --check",
+        "python interop/macaroon_step.py --selftest",
+        "python interop/merge.py --check",
+        "python interop/proof_gap.py --check",
+        "python interop/wimse_vectors.py --selftest"
+      ],
+      "covered": true
+    },
+    {
+      "id": "ip",
+      "path": "ip",
+      "kind": "package",
+      "requirements": [
+        "R38"
+      ],
+      "outcomes": [
+        "O3"
+      ],
+      "purpose": "every tracked file falls in a class that carries a licence and an author from git history, third-party code cannot enter without a source and a licence, generated files name the command that wrote them, the declared dependencies cover the manifest and each has an exit, and the assets that carry the project's identity are frozen by sha256 so moving one is a signature",
+      "why_here": "the repository could not say, for any single file, who wrote it, what licence it carries or who is owed credit",
+      "contracts": [
+        "python ip/ip.py --check"
+      ],
+      "covered": true
+    },
+    {
+      "id": "issuer",
+      "path": "issuer",
+      "kind": "package",
+      "requirements": [
+        "R66"
+      ],
+      "outcomes": [
+        "O1"
+      ],
+      "purpose": "issuer/issuer.json declares the entity a report is issued by, and reports/ORB-REPORT-0001.json carries the same block rather than deriving it, so the two cannot drift apart unseen. The block must name the entity and its kind, must set basis to self-declared because nothing in this tree consults a register, must contain a statement that says in words that it is a self-declaration and what has not been checked. issuer/issuer.py refuses a blank or single-word name, a basis that is not self-declared, a statement missing either admission, certified or accredited or licensed or chartered or audited by when claims/outside_receipts.jsonl holds no receipt, a registration number with no registry named, and a report whose block differs from the declaration",
+      "why_here": "GLOBAL row 3 read not yet with the reason beside it: the signature names a key, not an institution. A key id says which arithmetic signed a document and nothing about who is answerable for it, so a reader who finds the report wrong has nobody to write to",
+      "contracts": [
+        "python issuer/issuer.py --check"
+      ],
+      "covered": true
+    },
+    {
+      "id": "kit",
+      "path": "kit",
+      "kind": "package",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "ledger",
+      "path": "ledger",
+      "kind": "package",
+      "requirements": [
+        "R30"
+      ],
+      "outcomes": [
+        "O2"
+      ],
+      "purpose": "the supplementary plan (v1.1, task 3) separates the raw exhibit from its summary and forbids three things: an undetected edit, a silent deletion, and reading missing evidence as passing; a report citing evidence must fail when that evidence is missing, changed or withdrawn",
+      "why_here": "the bytes are filed under their own hash and a withdrawal leaves a record",
+      "contracts": [
+        "python ledger/ledger.py --verify"
+      ],
+      "covered": true
+    },
+    {
+      "id": "lessons",
+      "path": "lessons",
+      "kind": "package",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "linkcheck.py",
+      "path": "linkcheck.py",
+      "kind": "script",
+      "requirements": [
+        "R7"
+      ],
+      "outcomes": [
+        "O4"
+      ],
+      "purpose": "every relative link in the tree resolves to a file that exists: a page whose link points nowhere is a failure rather than a warning; whether a link answers over the network is a different requirement, measured by outward_probe.py",
+      "why_here": "link checker",
+      "contracts": [
+        "python linkcheck.py"
+      ],
+      "covered": true
+    },
+    {
+      "id": "local",
+      "path": "local",
+      "kind": "package",
+      "requirements": [
+        "R59"
+      ],
+      "outcomes": [
+        "O3"
+      ],
+      "purpose": "local/core.json states seven rules this repository can answer about itself, six of them floors, each with a probe (a file that must exist, or a JSON field that must say something) and, for a floor, a sentence saying why it is one. local/jurisdictions/*.json carries one file per jurisdiction whose rules may only tighten a core rule or add one under the jurisdiction's own name prefix; the checker refuses, by name, an effect of loosen, waive, override, replace or exempt; refuses a rule that changes a field the floor did not open, or shortens a floor's period; refuses a rule with no source, no scope or no basis; refuses a scope that matches no file in the tree; refuses a rule added under another jurisdiction's name; refuses a tighten whose target is not a core rule; and refuses a core rule whose probe is false of the tree. --resolve prints the rules in force in one jurisdiction, --render writes local/LOCAL.md",
+      "why_here": "The roadmap carried 'local rules never override the global core' as not yet since the first round, with the reason beside it: there is no local layer, so the question is open rather than answered. Three other rows -- regional extensions, local rules marked with source and scope, and an institution adding local controls -- waited on the same missing thing. A rule set that cannot be extended is a rule set nobody can adopt, and a layer that can extend it any way it likes is worse than none: it is a header that says the core holds while the file underneath says it does not",
+      "contracts": [
+        "python local/local.py --check"
+      ],
+      "covered": true
+    },
+    {
+      "id": "locks.py",
+      "path": "locks.py",
+      "kind": "script",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "merge_records.py",
+      "path": "merge_records.py",
+      "kind": "script",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "modulelife",
+      "path": "modulelife",
+      "kind": "package",
+      "requirements": [
+        "R51"
+      ],
+      "outcomes": [
+        "O3"
+      ],
+      "purpose": "modulelife/modulelife.py keeps one record per registered module, and refuses: a registered module with no record, a record for a module nobody registered, a stage that is not one of the five, PROPOSED or EXPERIMENTAL without an owner and an exit condition, STABLE for a module no requirement names, DEPRECATED with no replacement or with a replacement that is itself leaving, RETIRED while the file is still on disk or with no reason, a history that leaves a stage it was not at, goes backwards, or disagrees with the stage and the date the entry claims; and it renders the record as a page in English and one in Chinese that says it is a translation",
+      "why_here": "The strategy's module section asks for five stages with an entry and an exit condition for each, a module map and a handover template; the repository registered 70 modules and no line said which stage any of them was in, so a module nobody needed and a module a requirement depends on read the same",
+      "contracts": [
+        "python modulelife/modulelife.py --check"
+      ],
+      "covered": true
+    },
+    {
+      "id": "offline_verifier",
+      "path": "offline_verifier",
+      "kind": "package",
+      "requirements": [
+        "R40"
+      ],
+      "outcomes": [
+        "O3"
+      ],
+      "purpose": "a report is signed over its exact bytes with a published Ed25519 key, and a second, independent verifier decides from three files -- report, signature, public key -- on a machine with no network and no copy of this code, naming the fact that failed when one does",
+      "why_here": "a report could only be believed by asking the project that wrote it; there was no signature over the report and no verifier that ran without the repository",
+      "contracts": [
+        "python offline_verifier/verify.py --report reports/ORB-REPORT-0001.json --key trust/keys/report-signing-2026.pub.pem"
+      ],
+      "covered": true
+    },
+    {
+      "id": "outcomes",
+      "path": "outcomes",
+      "kind": "package",
+      "requirements": [
+        "R6"
+      ],
+      "outcomes": [
+        "O10"
+      ],
+      "purpose": "four statuses are paid for, and no outcome reaches VERIFIED while the receipt file is empty",
+      "why_here": "outcome ledger",
+      "contracts": [
+        "python outcomes/outcomes.py --check"
+      ],
+      "covered": true
+    },
+    {
+      "id": "outreach",
+      "path": "outreach",
+      "kind": "package",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "outreach_check.py",
+      "path": "outreach_check.py",
+      "kind": "script",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "outward",
+      "path": "outward",
+      "kind": "package",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "outward_check.py",
+      "path": "outward_check.py",
+      "kind": "script",
+      "requirements": [
+        "R8"
+      ],
+      "outcomes": [
+        "O4"
+      ],
+      "purpose": "the public surface a stranger is told about equals the surface the repository actually has, and the difference is computed rather than asserted",
+      "why_here": "outward surface declaration",
+      "contracts": [
+        "python outward_check.py --check"
+      ],
+      "covered": true
+    },
+    {
+      "id": "outward_probe.py",
+      "path": "outward_probe.py",
+      "kind": "script",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "panorama",
+      "path": "panorama",
+      "kind": "package",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "panorama.py",
+      "path": "panorama.py",
+      "kind": "script",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "pins_fetch.py",
+      "path": "pins_fetch.py",
+      "kind": "script",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "preflight.py",
+      "path": "preflight.py",
+      "kind": "script",
+      "requirements": [
+        "R73"
+      ],
+      "outcomes": [
+        "O4"
+      ],
+      "purpose": "the report kept in the tree must answer every station this tree asks: every other report check takes that report as the description of the battery, so none of them can see a station join it, and round 21 shipped 70 stations against a 69-station report with the run green",
+      "why_here": "a battery cannot report that it grew past its own report, because the station list is what the battery is made of",
+      "contracts": [
+        "python preflight.py --check",
+        "python preflight.py --selftest"
+      ],
+      "covered": true
+    },
+    {
+      "id": "probe.py",
+      "path": "probe.py",
+      "kind": "script",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "project-a",
+      "path": "project-a",
+      "kind": "docs",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "publish",
+      "path": "publish",
+      "kind": "package",
+      "requirements": [
+        "R14",
+        "R53",
+        "R54"
+      ],
+      "outcomes": [
+        "O3",
+        "O5"
+      ],
+      "purpose": "the published tree must be what GitHub serves at the frozen commit, checked against an endpoint that owes us nothing",
+      "why_here": "the inventory against GitHub",
+      "contracts": [
+        "python publish/manifest.py --check",
+        "python publish/stages.py --check",
+        "python publish/tarball_check.py --selftest"
+      ],
+      "covered": true
+    },
+    {
+      "id": "publish_parity.py",
+      "path": "publish_parity.py",
+      "kind": "script",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "receive",
+      "path": "receive",
+      "kind": "package",
+      "requirements": [
+        "R10",
+        "R13"
+      ],
+      "outcomes": [
+        "O2",
+        "O5"
+      ],
+      "purpose": "a receipt must name something a third party could check, not just a name the filer chose",
+      "why_here": "the receipt door",
+      "contracts": [
+        "python receive/identity.py --selftest",
+        "python receive/stranger_path.py --selftest"
+      ],
+      "covered": true
+    },
+    {
+      "id": "records",
+      "path": "records",
+      "kind": "package",
+      "requirements": [
+        "R20"
+      ],
+      "outcomes": [
+        "O3"
+      ],
+      "purpose": "a checkpoint must let a holder outside this repository prove the ledger is complete: each record commits the row count, the head digest and the sha256 of those rows byte for byte, chains to the checkpoint before it, and is refused if the ledger grew without being sealed",
+      "why_here": "ledger completeness provable by a third party holding one line",
+      "contracts": [
+        "python records/checkpoints.py --verify"
+      ],
+      "covered": true
+    },
+    {
+      "id": "redaction",
+      "path": "redaction",
+      "kind": "package",
+      "requirements": [
+        "R60"
+      ],
+      "outcomes": [
+        "O3"
+      ],
+      "purpose": "redaction/policy.json names two files that may never be redacted (the report body and its signature, because redacting either is withdrawal) and four fields every redacted copy must keep (the verdict, the station counts, the commit and the reason). redaction/records.jsonl carries one line per redaction, each with the path, the day, the person, the reason, a basis that resolves to a file in the tree or to one of the policy's bare bases, the sha256 of the redacted bytes, one entry per removed span with that span's own sha256, the literals that must no longer appear, the kept fields, and the signature now over the redacted bytes. The checker refuses a marker still present in the file, a hash that matches nothing on disk, a signature still over the old bytes, a removed list that is empty, a kept list that drops a floor field, a basis that resolves to nothing, a by that names a process, a path that is not in the tree, and a record that redacts the report itself",
+      "why_here": "The roadmap carried 'redacted evidence' as not yet since the first round, with the reason beside it: there is no redaction tool, and deleting a line changes the hash the report was signed over. That sentence is not a complaint about tooling. It says every way this bench could redact today produces evidence that is either gone or unsigned, and both look exactly like a file. A bench that cannot redact cannot be adopted by anyone holding a record with a name in it",
+      "contracts": [
+        "python redaction/redaction.py --check"
+      ],
+      "covered": true
+    },
+    {
+      "id": "reports",
+      "path": "reports",
+      "kind": "package",
+      "requirements": [
+        "R29",
+        "R32",
+        "R65"
+      ],
+      "outcomes": [
+        "O2",
+        "O3"
+      ],
+      "purpose": "the supplementary plan (v1.1, task 2) names seven results and forbids one upgrade: GAP, UNKNOWN and NOT_RUN must never become PASS; a report written from a run must recompute its summary from the cases, refuse a PASS case with no input or output hash, refuse E4 under the maintainer, and refuse an empty limitations list",
+      "why_here": "a written report keeps the four results apart",
+      "contracts": [
+        "python reports/lifecycle.py --check",
+        "python reports/report.py --check",
+        "python reports/report_zh.py --check"
+      ],
+      "covered": true
+    },
+    {
+      "id": "requirements",
+      "path": "requirements",
+      "kind": "package",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "retention",
+      "path": "retention",
+      "kind": "package",
+      "requirements": [
+        "R57"
+      ],
+      "outcomes": [
+        "O3"
+      ],
+      "purpose": "retention/policy.json states, for sixteen classes of evidence, what the class covers, how long it is kept and why that long, matched first-to-last so the four floor classes win; retention/retention.py checks the tree against it and refuses a class that states a period with no basis, a match string that protects nothing anywhere in the tree (unless every file it names is already buried under a tombstone, which is the designed exit), a file no class covers, the floor placed on a clock, a class id written twice, a renewal that does not move the date past the class's natural expiry or that is signed by something other than a person, and a class past its date with files still in the tree and neither a renewal nor tombstones -- came due is a refusal, not a footnote; --due prints the date each class falls on and --render writes retention/RETENTION.md",
+      "why_here": "The roadmap carried a stated retention period as not yet from the first round, with the reason written next to it: retention is the repository's own history, which is not a policy. git keeps everything, which looks like retention and is really the absence of a decision -- nobody chose how long a report lives, so nothing could ever be wrong about it -- and the deletion boundary built in round six said where leaving stops while nothing said how long anything stays",
+      "contracts": [
+        "python retention/retention.py --check"
+      ],
+      "covered": true
+    },
+    {
+      "id": "risk",
+      "path": "risk",
+      "kind": "package",
+      "requirements": [
+        "R3"
+      ],
+      "outcomes": [
+        "O3"
+      ],
+      "purpose": "eleven dependencies are named, each with whether an alternative exists",
+      "why_here": "single-point register",
+      "contracts": [
+        "python risk/single_points.py --check"
+      ],
+      "covered": true
+    },
+    {
+      "id": "roles",
+      "path": "roles",
+      "kind": "package",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "schema_check.py",
+      "path": "schema_check.py",
+      "kind": "script",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "schemas",
+      "path": "schemas",
+      "kind": "package",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "seat_voice.py",
+      "path": "seat_voice.py",
+      "kind": "script",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "security_check.py",
+      "path": "security_check.py",
+      "kind": "script",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "seed_run_records.py",
+      "path": "seed_run_records.py",
+      "kind": "script",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "spec",
+      "path": "spec",
+      "kind": "package",
+      "requirements": [
+        "R39"
+      ],
+      "outcomes": [
+        "O3"
+      ],
+      "purpose": "every numbered section of v1.0 through v1.9 is either one requirement with a unique identifier, a priority, an owner, an acceptance condition and one of seven statuses, or an exclusion with a written reason; ACCEPTED is only allowed where the evidence resolves to a file in this tree or a station that runs; a new or upgraded requirement needs an amendment carrying the eight answers",
+      "why_here": "ten briefs arrived in one day, each restating and adding; 'is it done' had as many answers as there were documents and the convenient answer was the one used",
+      "contracts": [
+        "python spec/master_spec.py --check"
+      ],
+      "covered": true
+    },
+    {
+      "id": "stations",
+      "path": "stations",
+      "kind": "package",
+      "requirements": [
+        "R58"
+      ],
+      "outcomes": [
+        "O3"
+      ],
+      "purpose": "stations/ledger.py holds the report kept in the tree, which is what the last workflow run answered, beside the report the current run wrote. A station id present in the first and absent from the second is refused unless stations/retired.json records, for that id, when it was retired and why; renaming a station is not retiring it, because the id is what is counted and the prose may change freely. A report whose stated total disagrees with its rows is refused, a sixth status word is refused, and an empty report is refused. It lives outside acceptance.py for the same reason publish_parity.py does: a station inside the battery cannot report that the battery lost a station, since the loss is the thing that would stop it from running",
+      "why_here": "A station that disappears takes its question with it, and nothing in the battery says so. The bench answers its own questions one station at a time and the only list of stations lives in the report a run writes, so between two seats this repository went from 54 stations to 55 and back with no check noticing: the count moved and so did the sentence beside it, because both were written by whoever added the station. A removed station is the dangerous shape, and it looks exactly like a station that was never there",
+      "contracts": [
+        "python stations/ledger.py --check"
+      ],
+      "covered": true
+    },
+    {
+      "id": "supply",
+      "path": "supply",
+      "kind": "package",
+      "requirements": [
+        "R43"
+      ],
+      "outcomes": [
+        "O3"
+      ],
+      "purpose": "every outside thing this repository runs on has one row in supply/dependencies.json: an action or a git install names a 40-hex commit, a Python dependency names an exact version that requirements.txt also carries, a downloaded artifact records sha256 and the workflow verifies it where it downloads; anything not pinned is listed as known-unpinned with a reason and a condition under which that stops being true; a dependency a workflow uses with no row, or a row no workflow uses, is refused",
+      "why_here": "the repository ran on things nobody named: a requirement with a floor instead of a version, an action pinned to a tag its owner can move, and one package installed straight off a branch -- so a change upstream would alter what every green run was green about",
+      "contracts": [
+        "python supply/supply.py --check"
+      ],
+      "covered": true
+    },
+    {
+      "id": "tools",
+      "path": "tools",
+      "kind": "package",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "trust",
+      "path": "trust",
+      "kind": "package",
+      "requirements": [
+        "R36",
+        "R41"
+      ],
+      "outcomes": [
+        "O2",
+        "O3"
+      ],
+      "purpose": "no capability this repository states about itself is written above the evidence ceiling implied by the repository-level reproductions on record, every gap the diagnosis finds and every claim the repository refuses to make appears as a named limitation with an owner, and both public pages are rendered from the registry rather than typed",
+      "why_here": "a capability list is the easiest document to inflate and the hardest to be held to",
+      "contracts": [
+        "python reports/sign.py --verify reports/ORB-REPORT-0001.json",
+        "python trust/trust.py --check"
+      ],
+      "covered": true,
+      "role": "new",
+      "notes": "added in round 25",
+      "gate": {
+        "need": "the repository could state capabilities in pages nobody could compare against a registry",
+        "existing": "claims/ carried evidence levels but nothing forbade stating a higher one",
+        "testable": "two pages compared byte for byte against a fresh render, plus twelve self-checks",
+        "maintenance": "one registry and one script; the pages are generated so they cannot drift",
+        "adoption": "a reader opens two pages and finds the limits beside the capabilities",
+        "credibility": "it caps every claim at E2 by arithmetic rather than by modest wording",
+        "security": "a forbidden-wording list and a level ceiling are the only enforcement; it writes two files",
+        "simpler": "one hand-written page was rejected because it could be checked against nothing"
+      }
+    },
+    {
+      "id": "twin_check.py",
+      "path": "twin_check.py",
+      "kind": "script",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "uc30",
+      "path": "uc30",
+      "kind": "package",
+      "requirements": [
+        "R19",
+        "R22",
+        "R23",
+        "R24",
+        "R25",
+        "R26",
+        "R27"
+      ],
+      "outcomes": [
+        "O3"
+      ],
+      "purpose": "a label a receipt prints and a line the scope statement declares must name each other: no marker cited by a reading may be missing from the statement, no marker declared with a claim may go uncited, and a marker left unmeasured must give its reason in the same line",
+      "why_here": "scope markers reconciled with receipts in both directions",
+      "contracts": [
+        "python uc30/lifecycle/scope_check.py --check",
+        "python uc30/tools/code_reach.py --check",
+        "python uc30/tools/expect_basis.py --check",
+        "python uc30/tools/inputs_root.py --check",
+        "python uc30/tools/remedies.py",
+        "python uc30/tools/robust.py",
+        "python uc30/tools/sth_cases.py"
+      ],
+      "covered": true
+    },
+    {
+      "id": "uncertainty",
+      "path": "uncertainty",
+      "kind": "package",
+      "requirements": [
+        "R35"
+      ],
+      "outcomes": [
+        "O2"
+      ],
+      "purpose": "an observation that did not decide is reported as the kind of non-decision it is -- absent input, harness fault, rule defect, thin, stale or conflicting evidence, an unverifiable claim, an out-of-scope request, or an incomplete record -- and no such state can reach a verdict without a person acting",
+      "why_here": "a bench that reports everything it could not test as a failure is measuring its own downtime",
+      "contracts": [
+        "python uncertainty/uncertainty.py --check"
+      ],
+      "covered": true
+    },
+    {
+      "id": "validity",
+      "path": "validity",
+      "kind": "package",
+      "requirements": [
+        "R47"
+      ],
+      "outcomes": [
+        "O3"
+      ],
+      "purpose": "validity/acceptance.validity.json states the four layers separately and all ten v2.3 quality items, each marked measured (with a source file that exists and a command that reproduces it) or UNKNOWN (with a reason), plus one benchmark of each of the four kinds; validity/quality.py refuses a missing item, an unknown carrying a number, a measured item with no source or no command, a benchmark set missing a kind, and a claim of valid or credible while claims/outside_receipts.jsonl is empty; the rendered B report names the commit of the A report it describes",
+      "why_here": "v2.3 separates four successes - the program ran, the steps completed, the test measured what it claimed, the conclusion survived an outside look - and says the first two may not be passed off as the last two; the repository had a report about the target and no statement at all about what the test itself was worth",
+      "contracts": [
+        "python validity/quality.py --check"
+      ],
+      "covered": true
+    },
+    {
+      "id": "verify",
+      "path": "verify",
+      "kind": "package",
+      "requirements": [
+        "R63"
+      ],
+      "outcomes": [
+        "O2"
+      ],
+      "purpose": "verify/verifications.jsonl carries one line per verification: the report and its sha256, the verifier's name, an affiliation that may be the word unaffiliated but may not be blank, a key fingerprint listed in verify/keys.json with a name and a pem path, a verdict from confirms, finds a problem or cannot decide, a scope of at least thirty characters saying what was checked, the day, and an Ed25519 signature over the canonical statement with the domain tag orb-verification/1. The checker recomputes the report digest, re-derives the fingerprint from the published pem, verifies the signature, and refuses any fingerprint equal to the key that signed the report, because a verifier who is the author is a row pretending to be a person",
+      "why_here": "GLOBAL row 2.5 read not yet with the reason beside it: there is no verifier field, and a verifier would have to be a person, not a row. The evidence discipline behind that sentence is older than this bench: a run performed by the author's own script is a dry run by the same operator, and only an unrelated party can verify",
+      "contracts": [
+        "python verify/verify.py --check"
+      ],
+      "covered": true
+    },
+    {
+      "id": "voice.py",
+      "path": "voice.py",
+      "kind": "script",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "workflows",
+      "path": "workflows/",
+      "kind": "package",
+      "requirements": [
+        "R78"
+      ],
+      "outcomes": [
+        "O3"
+      ],
+      "purpose": "a workflow file is a program whose argument is whatever a stranger typed into an issue; the forms that hand that text to a shell, or that hold a writing token without saying why, are invisible while they work, so they are read as a rule rather than noticed by whoever happens to open the file",
+      "why_here": "round 27 read the five workflows and found four event expressions pasted into a run block, one of them the issue title a stranger fills in",
+      "contracts": [
+        "python workflows/audit.py --check"
+      ],
+      "covered": true
+    },
+    {
+      "id": "zh_cover.py",
+      "path": "zh_cover.py",
+      "kind": "script",
+      "requirements": [],
+      "outcomes": [],
+      "purpose": "",
+      "why_here": "",
+      "contracts": [],
+      "covered": false
+    },
+    {
+      "id": "zh_drift.py",
+      "path": "zh_drift.py",
+      "kind": "script",
+      "requirements": [
+        "R9"
+      ],
+      "outcomes": [
+        "O4"
+      ],
+      "purpose": "the Chinese page and the English page say the same thing, and a difference is located rather than rounded off",
+      "why_here": "bilingual drift check",
+      "contracts": [
+        "python zh_drift.py"
+      ],
+      "covered": true
+    },
+    {
+      "id": "release",
+      "path": "release",
+      "kind": "package",
+      "requirements": [
+        "R79"
+      ],
+      "outcomes": [
+        "O4"
+      ],
+      "purpose": "release/loop.py writes publish/release-loop.json out of the git log: how many commits each round took, how many of those exist only because a signature is bound to bytes (a re-bind, a core re-freeze, a census freeze, a re-render), how many seconds the round spanned. It refuses a file that no longer matches the log, which is the only way a measurement of the loop stays honest while the loop keeps running",
+      "why_here": "three rounds wrote the same measurement down as the next round's first task and none of them did it, because the measurement is the one task the round's own overhead displaces. A number that is produced by the plan rather than by intention is the only kind that survives",
+      "contracts": [
+        "python release/loop.py --check"
+      ],
+      "covered": true
+    }
+  ]
 }

@@ -65,6 +65,9 @@ STEPS = [
      "report_commit from the round before with the report in the tree"),
     ("number_check", ["docs/number_check.py", "--check"], None,
      "has no writer: it reads the numbers the steps above left and refuses a page that retypes one"),
+    ("loop", ["release/loop.py", "--check"], ["release/loop.py", "--emit"],
+     "counts the commits this plan's own dance costs, out of the log; it goes after every step that "
+     "commits nothing and before the manifest, so the number it records is the round as it stands"),
     ("manifest", ["publish/manifest.py", "--check"], ["publish/manifest.py", "--render"],
      "records the bytes of every output above it, so it goes last or it records what is about to "
      "change"),

@@ -2693,6 +2693,27 @@
           "why": "written in round 27 after reading the only workflow that writes back and finding four event expressions pasted into its run block, one of them the issue title"
         }
       ]
+    },
+    {
+      "id": "R79",
+      "outcome": "O4",
+      "task": "what the round costs is counted, not remembered",
+      "requirement": "Two rounds in a row ended with the same next step: measure the commit, re-sign, re-freeze, re-render cycle. Neither measured it, because the measuring is what the cycle eats. release/loop.py reads the git log, groups commits by the round in their subject, and classifies each one as work or as overhead (bind, freeze, census, render). The file it writes is checked against the log on every run, so a number that stops being true stops being shipped",
+      "deliverable": "release/loop.py",
+      "command": "python release/loop.py --selftest",
+      "review_scope": "ten self-checks: the classifier on subjects it was written for, a census commit attaching to the round it closes, overhead counted as the commits that only move bytes, a real three-commit repository built in a temporary directory and measured, a matching file accepted, an edited overhead refused and a missing file refused rather than measured. The render plan runs --check and --emit, so the number in the tree is recomputed from the log every time the tree is rendered",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine: the log, the tool and the file are all in this repository. The classifier reads commit subjects, so a subject that lies is counted wrong, and it says so in its docstring rather than guessing from file paths or dates",
+      "verified_on": "2026-12-09",
+      "sha256": "394f7a3ebec17f9abac4e8c800e8e1ade0b26a510500d86dc0457eb9e9574db0",
+      "status": "EXPERIMENTAL",
+      "reviewed_on": "2026-12-09",
+      "history": [
+        {
+          "on": "2026-12-09",
+          "why": "written in round 28, the third round to write the measurement down as the next round's first task: 17 rounds in the log, 35.3% of their commits are the loop moving bytes so a signature keeps holding"
+        }
+      ]
     }
   ]
 }

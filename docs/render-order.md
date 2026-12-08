@@ -15,11 +15,13 @@ Three rounds running, that order was carried in a head and got it wrong. Round 2
 
 Round 24 added three steps that were being run by hand and went stale on the tree while every step here passed: `engines`, `merge` and `quality`. Each cost one red CI run to find, which is exactly the failure this file exists to make cheaper.
 
-Fourteen steps, thirteen of them with a writer:
+Fifteen steps, fourteen of them with a writer:
 
     audit → panorama → zh_cover → outward → diagnose → complexity
           → trust → ip → dataset → engines → merge → quality
-          → number_check (no writer) → manifest
+          → number_check (no writer) → loop → manifest
+
+`loop` is the odd one: it reads the git log rather than any file in the tree, and writes down what the round itself cost — how many commits, how many of those exist only because a signature is bound to bytes, how many seconds. Two rounds in a row ended with that measurement written down as the next round's first task and never done, because doing it is the step the loop eats. Putting it in the plan means it runs whether or not anyone remembers, and its number appears in the manifest like any other output. It goes before the manifest and after `number_check` for the same reason the manifest does: the log is only complete once the round's commits exist, and the count is only honest if nothing above it is still writing.
 
 `--plan` prints the same list with the reason attached to each line, which is the part that matters: a step whose reason is not written down is a step nobody can move safely. `problems()` refuses the plan outright when the manifest is anywhere but last, when a name appears twice, or when a step carries no reason.
 
@@ -43,7 +45,7 @@ And during a run, the **first failure stops the plan**. Every step after it is p
 
 ## The station
 
-`the order the derived files are rendered in is written down, not remembered` runs `--selftest`, `--plan` and `--check`, parses the printed plan (fourteen steps, manifest last, every step with a reason), and takes a `git status --porcelain` snapshot either side of the read-only pass. A check form that writes is caught as a changed tree, which is the only way to notice that "read-only" was a claim rather than a property.
+`the order the derived files are rendered in is written down, not remembered` runs `--selftest`, `--plan` and `--check`, parses the printed plan (fifteen steps, manifest last, every step with a reason), and takes a `git status --porcelain` snapshot either side of the read-only pass. A check form that writes is caught as a changed tree, which is the only way to notice that "read-only" was a claim rather than a property.
 
 Its self-test injects a failing step and a step with no writer: the run stops, the later step never prints, it is reported as not run, and the writer-less step is skipped out loud. It also takes a reader out of the plan in memory and requires the coverage gate to name it.
 

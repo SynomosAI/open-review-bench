@@ -1,0 +1,264 @@
+{
+ "schema": "orb.release-loop/1",
+ "measured_from": "git log --pretty=%H\\t%ct\\t%s",
+ "commits": 623,
+ "overhead_commits": 220,
+ "overhead_share": 35.3,
+ "rounds": [
+  {
+   "round": 34,
+   "commits": 8,
+   "first": 1796574245,
+   "last": 1796591160,
+   "kinds": {
+    "work": 6,
+    "bind": 0,
+    "freeze": 0,
+    "census": 0,
+    "render": 2
+   },
+   "seconds": 16915,
+   "overhead": 2
+  },
+  {
+   "round": 35,
+   "commits": 450,
+   "first": 1796592296,
+   "last": 1796725023,
+   "kinds": {
+    "work": 336,
+    "bind": 31,
+    "freeze": 36,
+    "census": 23,
+    "render": 24
+   },
+   "seconds": 132727,
+   "overhead": 114
+  },
+  {
+   "round": 13,
+   "commits": 10,
+   "first": 1796728056,
+   "last": 1796734485,
+   "kinds": {
+    "work": 2,
+    "bind": 2,
+    "freeze": 0,
+    "census": 3,
+    "render": 3
+   },
+   "seconds": 6429,
+   "overhead": 8
+  },
+  {
+   "round": 14,
+   "commits": 13,
+   "first": 1796735008,
+   "last": 1796737217,
+   "kinds": {
+    "work": 5,
+    "bind": 1,
+    "freeze": 0,
+    "census": 5,
+    "render": 2
+   },
+   "seconds": 2209,
+   "overhead": 8
+  },
+  {
+   "round": 15,
+   "commits": 11,
+   "first": 1796737992,
+   "last": 1796740249,
+   "kinds": {
+    "work": 4,
+    "bind": 1,
+    "freeze": 0,
+    "census": 3,
+    "render": 3
+   },
+   "seconds": 2257,
+   "overhead": 7
+  },
+  {
+   "round": 16,
+   "commits": 12,
+   "first": 1796741152,
+   "last": 1796741776,
+   "kinds": {
+    "work": 6,
+    "bind": 1,
+    "freeze": 0,
+    "census": 3,
+    "render": 2
+   },
+   "seconds": 624,
+   "overhead": 6
+  },
+  {
+   "round": 17,
+   "commits": 11,
+   "first": 1796742801,
+   "last": 1796744719,
+   "kinds": {
+    "work": 4,
+    "bind": 2,
+    "freeze": 0,
+    "census": 4,
+    "render": 1
+   },
+   "seconds": 1918,
+   "overhead": 7
+  },
+  {
+   "round": 18,
+   "commits": 10,
+   "first": 1796745890,
+   "last": 1796747762,
+   "kinds": {
+    "work": 7,
+    "bind": 0,
+    "freeze": 0,
+    "census": 3,
+    "render": 0
+   },
+   "seconds": 1872,
+   "overhead": 3
+  },
+  {
+   "round": 19,
+   "commits": 12,
+   "first": 1796748319,
+   "last": 1796751191,
+   "kinds": {
+    "work": 6,
+    "bind": 0,
+    "freeze": 0,
+    "census": 5,
+    "render": 1
+   },
+   "seconds": 2872,
+   "overhead": 6
+  },
+  {
+   "round": 20,
+   "commits": 25,
+   "first": 1796754073,
+   "last": 1796758467,
+   "kinds": {
+    "work": 9,
+    "bind": 1,
+    "freeze": 2,
+    "census": 9,
+    "render": 4
+   },
+   "seconds": 4394,
+   "overhead": 16
+  },
+  {
+   "round": 21,
+   "commits": 8,
+   "first": 1796758963,
+   "last": 1796759459,
+   "kinds": {
+    "work": 3,
+    "bind": 2,
+    "freeze": 0,
+    "census": 2,
+    "render": 1
+   },
+   "seconds": 496,
+   "overhead": 5
+  },
+  {
+   "round": 22,
+   "commits": 7,
+   "first": 1796760625,
+   "last": 1796762287,
+   "kinds": {
+    "work": 2,
+    "bind": 0,
+    "freeze": 2,
+    "census": 3,
+    "render": 0
+   },
+   "seconds": 1662,
+   "overhead": 5
+  },
+  {
+   "round": 23,
+   "commits": 12,
+   "first": 1796763492,
+   "last": 1796764472,
+   "kinds": {
+    "work": 2,
+    "bind": 3,
+    "freeze": 2,
+    "census": 4,
+    "render": 1
+   },
+   "seconds": 980,
+   "overhead": 10
+  },
+  {
+   "round": 24,
+   "commits": 13,
+   "first": 1796765153,
+   "last": 1796766013,
+   "kinds": {
+    "work": 5,
+    "bind": 2,
+    "freeze": 2,
+    "census": 3,
+    "render": 1
+   },
+   "seconds": 860,
+   "overhead": 8
+  },
+  {
+   "round": 25,
+   "commits": 4,
+   "first": 1796766573,
+   "last": 1796766711,
+   "kinds": {
+    "work": 1,
+    "bind": 1,
+    "freeze": 1,
+    "census": 1,
+    "render": 0
+   },
+   "seconds": 138,
+   "overhead": 3
+  },
+  {
+   "round": 26,
+   "commits": 10,
+   "first": 1796767143,
+   "last": 1796767451,
+   "kinds": {
+    "work": 3,
+    "bind": 2,
+    "freeze": 2,
+    "census": 3,
+    "render": 0
+   },
+   "seconds": 308,
+   "overhead": 7
+  },
+  {
+   "round": 27,
+   "commits": 7,
+   "first": 1796767796,
+   "last": 1796768053,
+   "kinds": {
+    "work": 2,
+    "bind": 1,
+    "freeze": 2,
+    "census": 2,
+    "render": 0
+   },
+   "seconds": 257,
+   "overhead": 5
+  }
+ ]
+}
