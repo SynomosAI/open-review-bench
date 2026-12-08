@@ -1,11 +1,11 @@
 {
  "note": "One row per tracked file: what class it is in, what licence it carries, who first committed it, and for generated files the command that wrote it. Rendered by `python ip/ip.py --render`; --check refuses a stale copy.",
- "files": 623,
+ "files": 627,
  "by_kind": {
-  "generated": 40,
+  "generated": 42,
   "licence": 1,
   "manifest": 1,
-  "original": 581
+  "original": 583
  },
  "rows": [
   {
@@ -1466,6 +1466,20 @@
    "author_email": "zhaoxinghua09@gmail.com"
   },
   {
+   "path": "docs/report-language.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "docs/report-language.zh-CN.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
    "path": "docs/report-stages.md",
    "kind": "original",
    "licence": "MIT",
@@ -2886,6 +2900,14 @@
    "author_email": "zhaoxinghua09@gmail.com"
   },
   {
+   "path": "reports/ORB-REPORT-0001.zh-CN.md",
+   "kind": "generated",
+   "licence": "MIT",
+   "generated_by": "python reports/report.py --make",
+   "author": "Steven Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
    "path": "reports/STAGES.md",
    "kind": "generated",
    "licence": "MIT",
@@ -2931,6 +2953,14 @@
    "licence": "MIT",
    "generated_by": "python reports/report.py --make",
    "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "reports/report_zh.py",
+   "kind": "generated",
+   "licence": "MIT",
+   "generated_by": "python reports/report.py --make",
+   "author": "Steven Zhao",
    "author_email": "zhaoxinghua09@gmail.com"
   },
   {
