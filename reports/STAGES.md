@@ -27,8 +27,9 @@ Three marks, in order: `draft`, `verified`, `reviewed`. Each names different wor
 | 2026-12-08T17:10:21+0800 | `e46d2d11094e` | verified | verified | Steven Zhao | 59 of 59 stations pass on this commit |
 | 2026-12-08T17:50:42+0800 | `f1ccbaf9a02c` | verified | verified | Steven Zhao | 60 of 60 stations pass on this commit |
 | 2026-12-08T18:12:47+0800 | `a855ab364ee9` | verified | verified | Steven Zhao | 61 of 61 stations pass on this commit |
+| 2026-12-08T19:08:55+0800 | `82641f1c46a6` | verified | verified | Steven Zhao | round 13 chain run on the working tree, station 62 included |
 
-Now: **verified** on `a855ab364ee9`.
+Now: **verified** on `82641f1c46a6`.
 
 ## What the next mark would cost
 

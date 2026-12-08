@@ -5,7 +5,7 @@
  "engine_version": "0.3.0",
  "operator": "self",
  "rules_id": "uc30-record/1.1",
- "rules_digest": "sha256:727b763d17ce6dc961dfb4ca77b5972dc77cb5fc4f741e7f2cf3cf7355579a05",
+ "rules_digest": "sha256:4cc5c2773894391b228e778909f8f0800a6d8323a62d681d1396fc2ff2f0885d",
  "subject": "the acceptance run written at 2026-12-08T10:14:04+0000, 61 stations",
  "subject_digest": "sha256:b9de87186b89b91f65fe5ddf9a69c73e091646858e564e807a983c6d742c1fb2",
  "subject_canonical": "sha256:26b396e32a3cf6f296865eb835915465922476a339f19dd09c44efcc95032a8a",
@@ -20,10 +20,10 @@
   },
   {
    "name": "reports/ORB-REPORT-0001.json",
-   "sha256": "sha256:727b763d17ce6dc961dfb4ca77b5972dc77cb5fc4f741e7f2cf3cf7355579a05",
+   "sha256": "sha256:4cc5c2773894391b228e778909f8f0800a6d8323a62d681d1396fc2ff2f0885d",
    "hashes": {
-    "sha256": "727b763d17ce6dc961dfb4ca77b5972dc77cb5fc4f741e7f2cf3cf7355579a05",
-    "sha512": "c507baec8887380740b2c49b7222ab4c04088cc093bd8a7de3e7c649796bbb0272c95a4c4e3df76380ff32979bb914f72df7067084b586f2a2f9116a2aac1ae0"
+    "sha256": "4cc5c2773894391b228e778909f8f0800a6d8323a62d681d1396fc2ff2f0885d",
+    "sha512": "e6dc1d404ee77e8a2ce22615069fde3c29c82d2744c3b2ba91f4af73ded2d4f612fa91479a64a63c595dca35aeb95294ad8e08a1390eb2c79e4c9003460cb399"
    }
   }
  ],
@@ -33,8 +33,8 @@
    "interop\\engine.py",
    "--emit"
   ],
-  "started_at": "2026-12-08T18:14:59+0800",
-  "finished_at": "2026-12-08T18:14:59+0800",
+  "started_at": "2026-12-08T19:08:44+0800",
+  "finished_at": "2026-12-08T19:08:44+0800",
   "exit_code": null,
   "execution_successful": true
  },
@@ -58,9 +58,9 @@
   "the second subject is the report whose rules produced the verdict, not a second thing evaluated",
   "this report is written by the process it describes, so its own exit status is not observable from inside"
  ],
- "produced_at": "2026-12-08T18:14:59+0800",
+ "produced_at": "2026-12-08T19:08:44+0800",
  "signature": null,
  "result_fingerprint": {
-  "orb/verdict/v1": "45afaf2221e1ff6189b858095adf96b00b005d0d375bae10d55de3ebd8c87a98"
+  "orb/verdict/v1": "014f3d28ba4d682d9a349a4b49208c3c88ffbbbd65930e63d608c4b45267c77f"
  }
 }

@@ -1,9 +1,9 @@
 {
  "report_id": "ORB-REPORT-0001",
  "project_id": "SynomosAI/open-review-bench",
- "commit_sha": "891e938bb5799e8727064e10008a13cf234b5fd7",
+ "commit_sha": "cd70963625bebde28b1a77aec8774009d96e1ad7",
  "test_suite": "acceptance",
- "test_engine_version": "acceptance.py as committed at 891e938",
+ "test_engine_version": "acceptance.py as committed at cd70963",
  "rule_version": "uc30-record/1.1",
  "execution_environment": {
   "python": "3.12.10",
