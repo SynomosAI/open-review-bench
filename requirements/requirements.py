@@ -246,6 +246,30 @@ def resign(data, rid, why, root=None):
     for r in data.get("requirements", []):
         if r.get("id") == rid:
             d = r.get("deliverable") or ""
+            # The signature says "these bytes are what the requirement was reviewed against", and
+            # `sha()` reads HEAD. A round signed one deliverable after editing it and before
+            # committing it, so the signature described the previous commit; the local `--check`
+            # agreed with it because it reads HEAD too, and only CI, reading the new commit, went
+            # red. That is a check that agrees with itself. The file on disk and the file in the
+            # commit have to be the same file before there is anything to sign.
+            rel = os.path.relpath(os.path.abspath(os.path.join(root, d)),
+                                  os.path.abspath(root)).replace(os.sep, "/")
+            try:
+                head = subprocess.run(["git", "-C", root, "cat-file", "blob", "HEAD:%s" % rel],
+                                      capture_output=True, check=True).stdout
+            except Exception:
+                print("REFUSED: %s is not in the commit HEAD names; there is nothing to sign" % rel)
+                return 3
+            try:
+                with open(os.path.join(root, d), "rb") as f:
+                    disk = f.read()
+            except OSError:
+                print("REFUSED: %s is not on disk; the signature would describe a file nobody has" % rel)
+                return 3
+            if _portable(disk) != _portable(head):
+                print("REFUSED: %s on disk is not the file in the commit; a signature now would "
+                      "describe bytes nobody has. commit first, then sign" % rel)
+                return 3
             r["sha256"] = sha(os.path.join(root, d))
             r.setdefault("history", []).append({"on": TODAY, "why": why})
             r["reviewed_on"] = TODAY

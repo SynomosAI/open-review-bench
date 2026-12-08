@@ -53,6 +53,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 INVENTORY = ROOT / "publish" / "inventory.json"
 LEDGER = ROOT / "publish" / "ledger.jsonl"
+OWNERSHIP = ROOT / "publish" / "ownership.json"
 REPO = "SynomosAI/open-review-bench"
 REF = os.environ.get("PUBLISH_REF", "main")
 
@@ -473,6 +474,120 @@ def ledger_problems(inv: dict, ledger: Path | None = None,
     return bad
 
 
+def protocol_problems(ledger: Path | None = None, ownership: Path | None = None) -> list[str]:
+    """Whether who froze a version is written down, and whether the ledger follows it.
+
+    The round that added the ledger went red three times on one unwritten sentence: which seat
+    freezes the inventory, and what happens when the other seat pushes over it. A ledger alone
+    records what happened; ownership.json records who is allowed to do it and what a handover has
+    to say. The rules checked here are the three that cost real runs:
+
+    1. a freeze by a seat that is not in `seats` is not a seat at all;
+    2. a freeze that changes hands carries `handover: true` and a `why`, because a silent handover
+       is how one seat's freeze disappears from the branch;
+    3. a version frozen twice carries a `why` on the repeat, and a freeze the branch later lost
+       carries `lost: true` and a `why`, because a row that vanishes would take the evidence with it.
+    """
+    lp, op = ledger or LEDGER, ownership or OWNERSHIP
+    bad: list[str] = []
+    if not op.exists():
+        return ["no %s: who may freeze the inventory is not written anywhere" % op.name]
+    try:
+        own = json.loads(op.read_text(encoding="utf-8"))
+    except ValueError as exc:
+        return ["%s is not json: %s" % (op.name, exc)]
+    seats = own.get("seats")
+    if not isinstance(seats, list) or not seats:
+        bad.append("%s names no seats" % op.name)
+        seats = []
+    if not lp.exists():
+        return bad + ["no %s" % lp.name]
+    rows = []
+    for line in lp.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            try:
+                rows.append(json.loads(line))
+            except ValueError:
+                bad.append("%s has a line that is not json" % lp.name)
+                return bad
+    prev = None
+    seen: dict[int, int] = {}
+    for n, r in enumerate(rows, 1):
+        by = r.get("by")
+        if by not in seats:
+            bad.append("line %d was frozen by %r, which is not a seat in %s"
+                       % (n, by, op.name))
+        if prev is not None and by != prev and not (r.get("handover") and r.get("why")):
+            bad.append("line %d hands the freeze from %r to %r with no handover and no reason"
+                       % (n, prev, by))
+        v = r.get("version")
+        seen[v] = seen.get(v, 0) + 1
+        if seen[v] > 1 and not r.get("why"):
+            bad.append("version %s is frozen again on line %d with no reason" % (v, n))
+        if r.get("lost") and not r.get("why"):
+            bad.append("line %d is marked lost and does not say why" % n)
+        prev = by
+    return bad
+
+
+def records_describe_the_report(root: Path | None = None) -> dict | None:
+    """Whether the engine records hash the report that is in this tree.
+
+    `interop/engines/*.json` carry `subjects[0].hashes['sha256']`: the digest of the file the
+    engine answered about, which is `acceptance_report.json`. Anything that rewrites that report
+    -- a restored copy, a local battery run -- invalidates the records, and the ordering was
+    written down once already and then broken: the records were emitted before the report was
+    final. A sentence in a record is not a check; this is.
+    """
+    root = root or ROOT
+    rep = root / "acceptance_report.json"
+    eng = root / "interop" / "engines"
+    if not rep.exists() or not eng.is_dir():
+        return None
+    got = hashlib.sha256(rep.read_bytes()).hexdigest()
+    rows, problems = 0, []
+    for f in sorted(eng.glob("*.json")):
+        try:
+            doc = json.loads(f.read_text(encoding="utf-8"))
+        except ValueError as exc:
+            problems.append("%s does not parse: %s" % (f.name, exc))
+            continue
+        subs = doc.get("subjects") or []
+        for s in subs[:1]:
+            h = ((s.get("hashes") or {}).get("sha256") or "").split(":")[-1]
+            rows += 1
+            if h != got:
+                problems.append("%s hashes %s, the report in the tree is %s"
+                                % (f.name, h[:16] or "nothing", got[:16]))
+    return {"records": rows, "report": got, "problems": problems}
+
+
+def report_is_a_workflow_run(root: Path | None = None) -> dict | None:
+    """Whether the report in this tree was written by a workflow, not by this machine.
+
+    `acceptance.py` writes its report where it is told, but the report's own binding is what the
+    branch keeps, and a local run leaves `run_id: local-<timestamp>` and `tree_dirty: true` in it.
+    That is how one round put "run local-2026-12-08T12:22:19, tree dirty" into the tree and made
+    the last step red: the battery had judged the tree and then written itself into it.
+    """
+    root = root or ROOT
+    rep = root / "acceptance_report.json"
+    if not rep.exists():
+        return None
+    try:
+        doc = json.loads(rep.read_text(encoding="utf-8"))
+    except ValueError as exc:
+        return {"run_id": "", "problems": ["%s does not parse: %s" % (rep.name, exc)]}
+    b = doc.get("binding") or {}
+    rid = str(b.get("run_id") or "")
+    problems = []
+    if not rid.isdigit():
+        problems.append("the report in the tree names run %r, which no workflow writes" % rid)
+    if b.get("tree_dirty"):
+        problems.append("the report was written from a tree that already differed from its commit")
+    return {"run_id": rid, "problems": problems}
+
+
 def report(res: dict, inv: dict, root: Path | None = None,
            require_reproduce: bool = False) -> int:
     ok = not (res["unpublished"] or res["missing"] or res["changed"])
@@ -539,6 +654,33 @@ def report(res: dict, inv: dict, root: Path | None = None,
         print("    " + line)
     if lp:
         ok = False
+    pp = protocol_problems(Path(root or ROOT) / "publish" / "ledger.jsonl",
+                           Path(root or ROOT) / "publish" / "ownership.json")
+    print("  the freeze protocol is written and followed: " + ("no" if pp else "yes"))
+    for line in pp[:10]:
+        print("    " + line)
+    if pp:
+        ok = False
+    rr = records_describe_the_report(root)
+    if rr is None:
+        print("  the engine records and the report are not both here, so nothing is said about them")
+    else:
+        print("  the engine records describe the report in the tree: "
+              + ("no" if rr["problems"] else "yes (%d record(s))" % rr["records"]))
+        for line in rr["problems"][:10]:
+            print("    " + line)
+        if rr["problems"]:
+            ok = False
+    rw = report_is_a_workflow_run(root)
+    if rw is None:
+        print("  there is no report in this tree, so its run is not asked about")
+    else:
+        print("  the report in the tree was written by a workflow: "
+              + ("no" if rw["problems"] else "yes (run %s)" % rw["run_id"]))
+        for line in rw["problems"][:10]:
+            print("    " + line)
+        if rw["problems"]:
+            ok = False
     print("PARITY OK" if ok else "PARITY FAILED")
     return 0 if ok else 1
 
@@ -719,6 +861,53 @@ def selftest() -> int:
     check("the version goes backwards", bool(ledger_problems(inv7, lg, b"x")))
     check("a version the ledger never recorded",
           bool(ledger_problems(dict(good, version=8), lg, b"x")))
+
+    # The protocol: who may freeze, what a handover must say, what a repeat freeze and a lost
+    # freeze must say. Each case is the sentence this round paid for.
+    ow = d / "ownership.json"
+    ow.write_text(json.dumps({"seats": ["the maintainer"], "note": "n"}), encoding="utf-8")
+    lg.write_text(json.dumps(good) + "\n", encoding="utf-8")
+    check("a freeze by the seat the file names is accepted", protocol_problems(lg, ow) == [])
+    lg.write_text(json.dumps(good) + "\n" + json.dumps(dict(good, by="a stranger")) + "\n",
+                  encoding="utf-8")
+    check("a freeze by a seat nobody named is refused", bool(protocol_problems(lg, ow)))
+    lg.write_text(json.dumps(good) + "\n"
+                  + json.dumps(dict(good, by="the other seat", handover=True, why="took over")) + "\n",
+                  encoding="utf-8")
+    ow.write_text(json.dumps({"seats": ["the maintainer", "the other seat"]}), encoding="utf-8")
+    check("a handover that says so and says why is accepted", protocol_problems(lg, ow) == [])
+    lg.write_text(json.dumps(good) + "\n"
+                  + json.dumps(dict(good, by="the other seat", handover=True)) + "\n",
+                  encoding="utf-8")
+    check("a handover with no reason is refused", bool(protocol_problems(lg, ow)))
+    lg.write_text(json.dumps(dict(good, by="a stranger")) + "\n"
+                  + json.dumps(dict(good, version=7, by="a stranger")) + "\n", encoding="utf-8")
+    check("the same version frozen twice with no reason is refused",
+          bool(protocol_problems(lg, ow)))
+    lg.write_text(json.dumps(dict(good, lost=True)) + "\n", encoding="utf-8")
+    check("a freeze marked lost with no reason is refused", bool(protocol_problems(lg, ow)))
+
+    # The ordering the round broke: the record hashes the report, so a rewritten report makes
+    # every record a lie about a file in the same tree.
+    rroot = Path(tempfile.mkdtemp())
+    (rroot / "interop" / "engines").mkdir(parents=True)
+    (rroot / "acceptance_report.json").write_bytes(b'{"a": 1}\n')
+    sha_now = hashlib.sha256(b'{"a": 1}\n').hexdigest()
+    (rroot / "interop" / "engines" / "e.json").write_text(
+        json.dumps({"subjects": [{"hashes": {"sha256": "sha256:" + sha_now}}]}), encoding="utf-8")
+    check("a record that hashes the report in the tree is accepted",
+          records_describe_the_report(rroot)["problems"] == [])
+    (rroot / "acceptance_report.json").write_bytes(b'{"a": 2}\n')
+    check("a record older than the report it names is refused",
+          bool(records_describe_the_report(rroot)["problems"]))
+    (rroot / "acceptance_report.json").write_text(
+        json.dumps({"binding": {"run_id": "local-2026-12-08T12:22:19", "tree_dirty": True}}),
+        encoding="utf-8")
+    check("a report this machine wrote while testing is refused",
+          bool(report_is_a_workflow_run(rroot)["problems"]))
+    (rroot / "acceptance_report.json").write_text(
+        json.dumps({"binding": {"run_id": "48003184910", "tree_dirty": False}}), encoding="utf-8")
+    check("a report a workflow wrote is accepted", report_is_a_workflow_run(rroot)["problems"] == [])
     passed = sum(1 for _, c in checks if c)
     for name, c in checks:
         print(("  ok   " if c else "  FAIL ") + name)

@@ -46,6 +46,7 @@ INPUTS = (
     "interop/engines/foreign-minimal.json",
     "interop/engines/orb-adapter.json",
     "interop/divergence.json",
+    "publish/ownership.json",
 )
 
 # The files a run writes, or says it wrote. A missing one is a manifest problem, not a note: the

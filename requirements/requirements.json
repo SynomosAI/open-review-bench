@@ -351,7 +351,7 @@
       "task": "outward surface declaration",
       "outcome": "O4",
       "deliverable": "outward_check.py",
-      "sha256": "f7405e99c9f5acad2c361dea292679888785af6b255367f976d6badc21c963d9",
+      "sha256": "dcede5482d8abfaf22d24fceaaf93ddc2a5915b815d7472fd4090d3651fc3ea9",
       "command": "python outward_check.py --check",
       "verdict": "UNVERIFIED",
       "reviewed_on": "2026-12-08",
@@ -397,6 +397,10 @@
         {
           "on": "2026-12-08",
           "why": "outward_check.py now derives a neighbours section from competitors/rows.json: 29 works, 11 peer, 11 upstream, 5 downstream, 2 adjacent, and 0 of them read by anyone but us. The page states the count the ledger holds instead of a sentence somebody typed"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "outward_check.py was rewritten by the other seat in a tree that landed ahead of this one; the rewrite is what main carries and the verdict is re-bound to it"
         }
       ]
     },
@@ -1935,7 +1939,7 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator",
       "reviewed_on": "2026-12-08",
-      "sha256": "75f502b69cdee61a6f8b7681aa96d8d467b4efc92a36cf464542e24751882a01",
+      "sha256": "1768745457baea32f43feb8f7993f06f8ed595c065fd352d7da578dad5f8aa69",
       "history": [
         {
           "on": "2026-12-08",
@@ -1948,6 +1952,14 @@
         {
           "on": "2026-12-08",
           "why": "the manifest now lists the pages and the signature it stands beside, so the row is signed against the wider list"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "the manifest gained one input, publish/ownership.json: who may freeze the inventory now decides what a run says"
+        },
+        {
+          "on": "2026-12-08",
+          "why": "the manifest gained one input, publish/ownership.json: who may freeze the inventory now decides what a run says"
         }
       ]
     },

@@ -1,0 +1,23 @@
+{
+  "note": "Who may freeze publish/inventory.json, and what a freeze has to say. The ledger records what happened; this file records who is allowed to make it happen. Both are checked by publish_parity.py --check, so the two seats that share this branch disagree in a place a run can see, not in a message.",
+  "seats": [
+    "zhaoxinghua09-cell"
+  ],
+  "freezing": {
+    "rule": "one freeze at a time: read the last line of publish/ledger.jsonl, work from that version, and freeze again only after the bytes of that commit are what main carries",
+    "before_freezing": [
+      "the change is committed: ip --freeze-core and requirements --resign both read HEAD:<path>, so a freeze taken before a commit describes bytes nobody has",
+      "the report in the tree is a workflow's report, not this machine's: a local battery run leaves run_id local-... and tree_dirty true, and the last step of the workflow refuses it",
+      "the engine records under interop/engines are emitted after the report is final, because they hash it"
+    ],
+    "after_freezing": [
+      "push the inventory as its own second commit, so the commit the ledger names is the commit the entries reproduce",
+      "write the round record after the file it hashes exists, and stamp the record, never the other one"
+    ]
+  },
+  "handover": {
+    "rule": "a freeze by a seat other than the previous line's seat carries \"handover\": true and a \"why\"; a silent handover is how one seat's freeze disappears from the branch",
+    "lost": "a freeze that a later push took off main stays in the ledger with \"lost\": true and a \"why\"; rows are added and explained, never deleted",
+    "repeat": "a version frozen twice carries a \"why\" on the repeat: two freezes of one version are two different claims about one number"
+  }
+}
