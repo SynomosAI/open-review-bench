@@ -70,9 +70,16 @@ ANSWER_FIELDS = ("answered_by", "answered_on", "answered_as_of", "why", "why_sha
 # until round 48 the explanation sat outside the signature, so a paragraph could be replaced wholesale
 # after signing and every check would still pass. The record names this shape, and a record naming
 # another shape is refused rather than verified against a rule it never claimed.
-SIGNS = "claim_sha256|why_sha256|more|weighed|led_to|answered_on"
+SIGNS = "claim_sha256|why_sha256|more|weighed|led_to|answered_on|quoted_row_sha256"
 
-SIGNED_FIELDS = ("claim_sha256", "why_sha256", "more", "weighed", "led_to", "answered_on")
+# Round 71: the seventh field. A refusal is not a row of the page in the way a placement is -- it is
+# the page saying it has nothing to put there -- so an answer to one has to quote the refusal it is
+# answering, and a signature over the answer has to cover those bytes. The field is always present
+# and is empty for an answer that quotes nothing, so there is one shape and not two. Nothing is
+# invalidated by the widening: no answer has ever been signed, because the ledger is empty.
+
+SIGNED_FIELDS = ("claim_sha256", "why_sha256", "more", "weighed", "led_to", "answered_on",
+                 "quoted_row_sha256")
 
 # Two outcomes and no third. An answer that "considered" a document has told a reader nothing they can
 # check: what a reader can check is whether the conclusion moved.
@@ -145,10 +152,81 @@ def answer_message(row):
     The signature says these six values were the ones the signer put there; it does not say the answer
     is right.
     """
-    return "%s|%s|%s|%s|%s|%s" % (str(row.get("claim_sha256", "")).strip(),
-                                   str(row.get("why_sha256", "")).strip(), more_of(row), weigh_of(row),
-                                   canonical_led(row.get("led_to")),
-                                   str(row.get("answered_on", "")).strip())
+    return "%s|%s|%s|%s|%s|%s|%s" % (str(row.get("claim_sha256", "")).strip(),
+                                     str(row.get("why_sha256", "")).strip(), more_of(row), weigh_of(row),
+                                     canonical_led(row.get("led_to")),
+                                     str(row.get("answered_on", "")).strip(),
+                                     str(row.get("quoted_row_sha256", "")).strip())
+
+
+PAGE = os.path.join(ROOT, "publish", "explain.md")
+
+
+def row_digest(line):
+    """Pure: the digest an answer names for the row it quotes -- the line's bytes, trimmed."""
+    return hashlib.sha256(str(line or "").strip().encode("utf-8")).hexdigest()[:16]
+
+
+def _page_lines_across_history(root=None):
+    """The lines publish/explain.md has carried, from every commit that touched it.
+
+    Not the page as it is now: a refusal that has since been placed is exactly the case this door
+    expects, because the page stopped refusing a commit the moment a census bracketed it, and an answer
+    written before that is still an answer to the row it quoted. Reading only the current file would
+    refuse the honest case and accept a row invented today.
+    """
+    root = root or ROOT
+    out = set()
+    p = subprocess.run(["git", "log", "--format=%H", "--", "publish/explain.md"], cwd=root,
+                       capture_output=True, text=True, encoding="utf-8")
+    for commit in (p.stdout or "").split():
+        b = subprocess.run(["git", "show", "%s:publish/explain.md" % commit], cwd=root,
+                           capture_output=True, text=True, encoding="utf-8")
+        for line in (b.stdout or "").splitlines():
+            out.add(line.strip())
+    return out
+
+
+def refusal_answer_problems(rows, history=None):
+    """Pure given (rows, history): an answer to a refusal has to quote the row it is answering.
+
+    Three ways this goes wrong, and each is a different kind of dishonesty. An answer with no quote is
+    an answer to a page the reader cannot see. A quote whose digest does not match its own bytes is an
+    answer that was edited after it was signed. And a quote that was never on the page, in any version
+    of it, is a row somebody wrote this morning to answer with.
+    """
+    out = []
+    for i, r in enumerate(rows, 1):
+        if str(r.get("kind", "")).lower() != "refusal":
+            continue
+        if str(r.get("status", "")).lower() not in ("settled", "answered"):
+            continue
+        quoted = str(r.get("quoted_row") or "").strip()
+        if not quoted:
+            out.append("dispute line %d answers a refusal with no quoted_row: a refusal is the page "
+                       "saying it has nothing to put there, so an answer to one that does not print the "
+                       "row it answered leaves the reader holding nothing" % i)
+            continue
+        if not quoted.startswith("| `") or "not placed" not in quoted:
+            out.append("dispute line %d quotes %r, which is not a refusal row of the page: rows look like "
+                       "a table line that starts with the twelve hex characters and says the commit is not "
+                       "placed" % (i, quoted[:60]))
+            continue
+        got = str(r.get("quoted_row_sha256") or "").strip()
+        if got != row_digest(quoted):
+            out.append("dispute line %d quotes a row that hashes to %s and says %r: the bytes beside the "
+                       "digest are not the bytes the digest is over" % (i, row_digest(quoted), got[:16]))
+            continue
+        cred = str(r.get("credential", "")).replace("refusal", "").strip()
+        cell = quoted.split("|")[1].strip().strip("`").strip() if quoted.count("|") >= 2 else ""
+        if cred and not (cell.startswith(cred) or cred.startswith(cell)):
+            out.append("dispute line %d answers %r and quotes a row about %r: an answer has to be about "
+                       "the commit it answers" % (i, cred[:12], cell[:12]))
+            continue
+        if history is not None and quoted not in history:
+            out.append("dispute line %d quotes a row no committed version of publish/explain.md has ever "
+                       "carried: a row written to answer with is not a row that was refused" % i)
+    return out
 
 
 def settled_problems(rows):
@@ -916,6 +994,8 @@ def check():
                 "where nobody disputed look the same from outside, and this file is the difference"]
     out.extend(malformed(rows))
     out.extend(settled_problems(rows))
+    # Round 71: and an answer to a refusal has to quote the row it answered.
+    out.extend(refusal_answer_problems(rows, _page_lines_across_history()))
     out.extend(sig_problems(rows))
     out.extend(rehear_problems(rows))
     out.extend(supplement_problems(rows))
@@ -1076,10 +1156,13 @@ def selftest():
             return False, "the signature does not hold over %r" % answer_message(row)[:70]
         return True, "ed25519 verified"
 
-    c("the message a signature covers names the claim, the reason, the evidence, the verdicts, the change "
-      "and the day",
-      answer_message(answered) == "%s|%s|-|-|none:the reading was right and the credential matches|2026-12-09"
+    c("the message a signature covers names the claim, the reason, the evidence, the verdicts, the change, "
+      "the day and the row quoted",
+      answer_message(answered) ==
+      "%s|%s|-|-|none:the reading was right and the credential matches|2026-12-09|"
       % (answered["claim_sha256"], answered["why_sha256"]))
+    c("a message that quotes no row ends in an empty field rather than in five fields",
+      answer_message(answered).count("|") == 6 and answer_message(answered).endswith("|"))
     c("a settled line with no signature is refused", sig_problems([answered], vf) != [])
     c("a signature that holds is accepted", sig_problems([as_signed(answered)], vf) == [])
     signed_once = as_signed(answered)
@@ -1393,6 +1476,54 @@ def selftest():
     c("the state counts what the weighing says, not how many answers exist",
       state_of([openrow, more, weighed], "orb-read a", "d")["evidence_weighed"] == 1
       and state_of([openrow, more, weighed], "orb-read a", "d")["evidence_changed"] == 0)
+
+    # Round 71: an answer to a refusal quotes the row it answered, and the signature covers the bytes.
+    qrow = ("| `690ef959ec4c` | gap | not placed | v136 (round 18) at `f337` | v172 (round 31) at "
+            "`e73b` | the ledger is 13 rounds wide |")
+    ref_dispute = {"on": "2026-12-10", "by": "Jane Doe", "credential": "refusal 690ef959ec4c",
+                   "claim": "690ef959ec4c is refused on the page as not placed; recomputed round 19",
+                   "status": "open", "kind": "refusal", "refused_round": 19}
+    ref_dispute["claim_sha256"] = hashlib.sha256(ref_dispute["claim"].encode("utf-8")).hexdigest()[:16]
+    ref_answer = dict(ref_dispute, status="settled", answered_by="Steven Zhao",
+                      answered_on="2026-12-10", answered_as_of="7e946de712ec",
+                      why="the commit was made in round 19 and the census that closed it exists",
+                      led_to={"kind": "none", "note": "the reading was right, the page was behind"},
+                      quoted_row=qrow, quoted_row_sha256=row_digest(qrow))
+    ref_answer["why_sha256"] = why_digest(ref_answer["why"])
+    c("an answer to a refusal that quotes the row is accepted", refusal_answer_problems([ref_answer], [qrow]) == [])
+    c("an answer to a refusal with no quote is refused",
+      any("no quoted_row" in x for x in refusal_answer_problems([dict(ref_answer, quoted_row="")], [qrow])))
+    c("a quoted row whose bytes do not match its digest is refused",
+      any("not the bytes the digest is over" in x
+          for x in refusal_answer_problems([dict(ref_answer, quoted_row=qrow.replace("13 rounds",
+                                                                                    "13 round"))], [qrow])))
+    c("a quoted line that is not a refusal row is refused",
+      any("not a refusal row" in x
+          for x in refusal_answer_problems([dict(ref_answer, quoted_row="| `690ef959ec4c` | x | round 19 | "
+                                                                  "v1 | v2 | why |",
+                                               quoted_row_sha256=row_digest(
+                                                   "| `690ef959ec4c` | x | round 19 | v1 | v2 | why |"))],
+                                          [qrow])))
+    c("a quoted row that was never on the page is refused",
+      any("no committed version" in x
+          for x in refusal_answer_problems([ref_answer], [qrow.replace("13 rounds wide", "12 rounds wide")])))
+    other = qrow.replace("690ef959ec4c", "b59adaf83ac8")
+    c("a quoted row about a different commit is refused",
+      any("about the commit it answers" in x
+          for x in refusal_answer_problems([dict(ref_answer, quoted_row=other,
+                                                 quoted_row_sha256=row_digest(other))], [qrow, other])))
+    placed = {k: v for k, v in ref_answer.items() if k != "kind"}
+    placed = dict(placed, credential="orb-read 278e03b6 ec302a18714c 37010b02a87572d0 2553",
+                  quoted_row="", quoted_row_sha256="")
+    c("an answer to a reading dispute is not asked for a row",
+      refusal_answer_problems([placed], [qrow]) == [])
+    c("the row digest is over the trimmed bytes, so an indent around it changes nothing",
+      row_digest("   " + qrow + "  ") == row_digest(qrow) == ref_answer["quoted_row_sha256"])
+    c("the signed message carries the quoted row's digest when there is one",
+      answer_message(ref_answer).endswith("|" + ref_answer["quoted_row_sha256"])
+      and answer_message(ref_answer).count("|") == 6)
+    c("the record's signed shape names seven fields, the last being the quoted row",
+      SIGNS.split("|")[-1] == "quoted_row_sha256" and len(SIGNS.split("|")) == len(SIGNED_FIELDS) == 7)
 
     for name, ok in checks:
         print("  %s %s" % ("ok  " if ok else "FAIL", name))

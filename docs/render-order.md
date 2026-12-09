@@ -1804,3 +1804,35 @@ and the page from 129 rows to 132. That is the same failure the round-69 CI red 
 true when it was written and stopped being true when the history under it moved. It is now caught locally by
 `converge.py --check` before the push instead of by CI after it, which is the only thing that has changed
 about it.
+
+## Round 71: the answer to a refusal has to quote the row it answered
+
+Last round opened a door that takes a refusal complaint. This round asks what the answer to one is worth.
+An answer to a reading could always be checked because the reading is a credential the answer names; a
+refusal had nothing of the kind, so an answer could say "we looked at it, it is fine" and the reader had
+no way to tell which row was looked at, or whether it said what the answer claims.
+
+So the answer carries the row. `quoted_row` is the page's line, copied byte for byte, and
+`quoted_row_sha256` is its digest under the same sixteen-hex rule the rest of the record uses. The signed
+message grows a seventh field for it -- `claim_sha256|why_sha256|more|weighed|led_to|answered_on|
+quoted_row_sha256` -- and it is always present, empty for an answer that quotes nothing, so there is one
+shape and not two. Widening a signed shape is normally the expensive kind of change; here it cost nothing,
+because `release/disputes.jsonl` is still zero bytes. No answer has ever been signed, so no signature was
+invalidated by a rule written to check one.
+
+**What is refused, and why each is a different dishonesty.** An answer with no quote is an answer to a
+page the reader cannot see. A quote whose digest is not over its own bytes is an answer edited after it
+was signed -- the same failure round 48 closed for `why`, arriving through a new field. A line that is not
+a refusal row at all (`not placed`, a leading twelve-hex cell) is a row from somewhere else. A row about a
+different commit is an answer to a different complaint. And a row no committed version of the page has
+ever carried is a row written this morning to answer with.
+
+**The one that needed thinking about.** `_page_lines_across_history()` reads every commit that touched
+`publish/explain.md` and collects the lines, rather than reading the file as it is now. The reason is
+last round's own lesson: a refusal stops being true the moment a census brackets the commit, and an answer
+written before that is still the answer to the row it quoted. Checking against the current page would
+refuse the honest case and accept a row invented today. Measured on this repository: 218 distinct row
+lines across the page's history in 2.0 seconds, the row for `690ef959ec4c` present, an invented row absent.
+
+Self-tests 115 -> 126, `release/dispute.py` 92,671 characters, and the ledger still empty -- which is the
+honest state of a door nobody has walked through, and the reason all of this is UNVERIFIED.

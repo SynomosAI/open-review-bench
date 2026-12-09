@@ -345,3 +345,20 @@ precondition for deciding whether a commit is inside a census. A reader who thin
 refused a commit can settle most of it by running the two `git merge-base --is-ancestor` calls printed on
 the page, which is why the draft has to name that command. The remaining question -- whether the filer is
 right -- is answered by us, signed, and open to being judged by anyone holding the public key on file.
+
+## Round 71: the seventh signed field, and why it cost no key anything
+
+The answer to a dispute is signed over seven fields now instead of six: the last one is the digest of the
+row of `publish/explain.md` the answer quotes, and it is empty for an answer that quotes nothing. This is
+the second time the signed shape has been widened -- round 48 put the reason into it by digest -- and the
+first time it has been widened for free, because `release/disputes.jsonl` is still zero bytes. A shape that
+has never carried a signature can still be changed; that is the whole reason the change is safe, and it is
+worth writing down rather than leaving as an accident.
+
+Nothing about the keys moves. `ed25519:658a2ae150e0cbd5` still signs answers and
+`ed25519:40970108745af73b` still signs standing, `offline_verifier/verify.py --key
+trust/keys/report-public.pem` still checks an answer from the bytes and the public key alone, and the
+seventh field needs no new key material: it is one more string inside the message the existing key already
+signs. A verifier written against the six-field message would refuse these answers by name rather than
+verify them against a rule the record never claimed -- which is the intended behaviour, and the reason the
+record publishes its shape at all.

@@ -5383,6 +5383,27 @@
           "why": "round 70: first review, bound to the tree blob it was written in; the refusal door and its seventeen self-checks"
         }
       ]
+    },
+    {
+      "id": "R123",
+      "outcome": "O4",
+      "deliverable": "release/dispute.py",
+      "command": "python release/dispute.py --check",
+      "requirement": "An answer to a refusal quotes the row it answered, and the signature covers those bytes. `release/dispute.py` adds `quoted_row` and `quoted_row_sha256` to an answered refusal, widens the signed message to seven fields -- `claim_sha256|why_sha256|more|weighed|led_to|answered_on|quoted_row_sha256` -- with the last field always present and empty when nothing is quoted, and checks with `refusal_answer_problems(rows, history)` that: the quote exists, it is a refusal row of the page (a leading twelve-hex cell and `not placed`), its digest is over its own trimmed bytes, the row is about the commit the credential names, and the row appears in some committed version of `publish/explain.md`. `_page_lines_across_history()` supplies those versions by reading every commit that touched the page, not the page as it is now, because a refusal stops being true when a census brackets the commit and an answer written before that is still the answer to the row it quoted",
+      "review_scope": "dispute.py self-test 115 -> 126/126. The eleven added checks pin: an answered refusal that quotes the row is accepted; no quote is refused; a quote whose bytes do not match its digest is refused; a quoted line that is not a refusal row is refused; a row no version of the page carried is refused; a row about another commit is refused; an answer to a reading dispute is not asked for a row; the digest is over trimmed bytes so indentation changes nothing; the message carries the digest and ends in an empty field when there is none; the record's signed shape is seven fields with the quoted row last. One existing check was re-aimed rather than kept: the message-shape assertion now expects the seventh field",
+      "task": "round 70 opened a door that takes a complaint about a refusal, and left the answer to one unchecked: a refusal is not a credential, so an answer could assert anything about a page the reader could not see",
+      "status": "EXPERIMENTAL",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine: 126/126 self-checks; `_page_lines_across_history()` reads 218 distinct row lines from every committed version of `publish/explain.md` in 2.0s, holds the row for `690ef959ec4c`, and does not hold a row invented for the test; `dispute.py --check` reports 0 problems. The ledger is still zero bytes, so no answer has ever been signed and the widened shape has never carried a signature -- which is why widening it cost nothing, and why none of this is third-party evidence",
+      "verified_on": "2026-12-10",
+      "reviewed_on": "2026-12-10",
+      "sha256": "dbb296532b388175a2cf1ce021a968008f7b1386ffb812ce5d62027b93ffc06f",
+      "history": [
+        {
+          "on": "2026-12-10",
+          "why": "round 71: first review, bound to the tree blob it was written in; the quoted row and the seventh signed field"
+        }
+      ]
     }
   ],
   "verdicts": [

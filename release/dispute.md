@@ -649,3 +649,24 @@ The door has no git. It parses the page and checks the draft against the page, w
 page's errors -- the same single-copy limit the page prints about itself. What it buys is that the filer
 learns their round was mis-stated before an answer has to be written, and that an answer starts from a
 draft that names the command it ran.
+
+## Round 71: the answer quotes the row, and the signature covers it
+
+The refusal door opened last round with nothing behind it: a complaint about a refusal could be filed, and
+an answer to one could say anything, because a refusal is not a credential and there was nothing to check
+the answer against. An answer now carries `quoted_row` -- the page's line, byte for byte -- and
+`quoted_row_sha256`, and the signed message has a seventh field for the digest. The field is always there
+and empty when nothing is quoted, so the shape is one shape.
+
+Five refusals follow from that, and they are five different things going wrong rather than five spellings
+of one. No quote means the reader cannot see what was answered. A digest that is not over its own bytes
+means the answer changed after signing. A line that is not a refusal row means the answer was written
+against something else. A row about another commit means the answer belongs to another complaint. A row no
+committed version of the page ever carried means the row was typed to answer with.
+
+The check reads the page's history, not the page. A refusal that has since been placed is exactly the case
+this has to survive: the answer was right when it was written, and the row it quoted is still the row it
+answered. Reading the current file would fail the honest answer and pass an invented row.
+
+The ledger is still empty, so the widening of the signed shape cost nothing: no answer has ever been
+signed, and the seventh field is a rule waiting for its first case.
