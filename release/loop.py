@@ -423,6 +423,31 @@ def records(root=ROOT):
         return [], None
 
 
+def unnumbered_problems(rows, count):
+    """A count of unnamed commits is only worth as much as the list behind it.
+
+    Round 65: round 64 printed `unnumbered 118` and stopped there -- a number nobody could act on, because
+    nothing said which 118 commits they were. A count with no list is a claim about the past that cannot
+    be checked one commit at a time; the list is what makes it a reading of commits rather than a total.
+    """
+    out = []
+    if not isinstance(rows, list):
+        return ["the unnumbered list is %r, not a list" % (rows,)]
+    if len(rows) != int(count or 0):
+        out.append("the unnumbered list holds %d commits and the count says %d: one of the two is wrong "
+                   "and the file does not say which" % (len(rows), int(count or 0)))
+    for i, e in enumerate(rows):
+        if not isinstance(e, dict) or not e.get("sha") or not e.get("subject") or not isinstance(e.get("round"), int):
+            out.append("entry %d of the unnumbered list is %r: an entry has to name a round, a commit and "
+                       "what the commit says" % (i, e))
+            break
+    keys = [(e.get("round"), e.get("sha")) for e in rows if isinstance(e, dict)]
+    if keys != sorted(keys):
+        out.append("the unnumbered list is not in round-then-sha order: two readers listing the same "
+                   "commits would produce two different files")
+    return out
+
+
 def attribution_problems(attr, commits):
     """The three counts must add up to the commits they are printed beside.
 
@@ -454,6 +479,12 @@ def measure(root=ROOT):
                    "by_subject": sum(1 for r in seen if r.get("by") == "subject" and r.get("round") in closed_nums),
                    "unnumbered": sum(1 for r in seen if r.get("by") == "none" and r.get("round") in closed_nums),
                    "disagreements": [f for f in findings if f.get("round") in closed_nums]}
+    # Round 65: the count gets a list. Sorted by round and then sha so that two readers of the same log
+    # produce the same file byte for byte -- an order that depended on dict or log iteration would make
+    # two honest renderings differ and turn a real disagreement into noise.
+    unnumbered = sorted([{"round": r["round"], "sha": r["sha"], "subject": r["subject"]}
+                         for r in seen if r.get("by") == "none" and r.get("round") in closed_nums],
+                        key=lambda e: (e["round"], e["sha"]))
     # A round is counted only once it is closed, i.e. once a later round has a commit. The round the
     # file is written in is still moving: its census and its render commits come after the write, and
     # the commit that carries this file is itself one more line in the log. A number that includes
@@ -484,6 +515,10 @@ def measure(root=ROOT):
         # A disagreement between the two is listed, not averaged: two places said different things and no
         # reading of either can tell which is right.
         "attribution": attribution,
+        # Round 65: and here are the commits themselves. `unnumbered` is a count of commits that name no
+        # round; a reader cannot check a count except by trusting it, but can check a list one line at a
+        # time against the log it came from.
+        "unnumbered_list": unnumbered,
         # The instrument that produced these numbers has a reading of its own, taken when it last
         # changed. This file says which one, so a number here can always be traced to the record that
         # says where the instrument came from — and a file naming no record cannot be checked at all.
@@ -554,6 +589,21 @@ def check(root=ROOT, path=None):
                    "round is part of the reading"
                    % (have.get("attribution"), want["attribution"]))
     out.extend(attribution_problems(want["attribution"], want["commits"]))
+    # Round 65: a count is a promise that a list exists. The list is compared commit by commit, so a file
+    # written when the list would have been shorter is refused by the first line that differs rather than
+    # by a number that happens to match.
+    out.extend(unnumbered_problems(have.get("unnumbered_list"), (have.get("attribution") or {}).get("unnumbered")))
+    if have.get("unnumbered_list") != want["unnumbered_list"]:
+        h = have.get("unnumbered_list") or []
+        w = want["unnumbered_list"]
+        for i in range(max(len(h), len(w))):
+            a = h[i] if i < len(h) else None
+            b = w[i] if i < len(w) else None
+            if a != b:
+                out.append("the unnumbered list differs from the log at line %d: file %r, log %r -- the "
+                           "count of unnamed commits is only as good as the commits behind it"
+                           % (i + 1, a, b))
+                break
     hr = {r["round"]: r for r in have.get("rounds") or []}
     wr = {r["round"]: r for r in want["rounds"]}
     if have.get("closed_rounds") != want["closed_rounds"]:
@@ -711,6 +761,15 @@ def selftest():
     c("an attribution that does not add up to its commit count is refused by name",
       attribution_problems({"by_footer": 0, "by_subject": 352, "unnumbered": 0}, 470)
       and not attribution_problems({"by_footer": 1, "by_subject": 4, "unnumbered": 5}, 10))
+    # Round 65: a count is a promise that a list exists.
+    c("a count with no list behind it is refused by name",
+      unnumbered_problems([], 5) and not unnumbered_problems(
+          [{"round": 63, "sha": "a", "subject": "x"}], 1))
+    c("a list in some other order is refused, so two honest renderings cannot differ",
+      unnumbered_problems([{"round": 64, "sha": "a", "subject": "x"},
+                           {"round": 63, "sha": "b", "subject": "y"}], 2))
+    c("an entry that does not name a commit is refused",
+      unnumbered_problems([{"round": 63, "sha": "", "subject": "x"}], 1))
 
     import shutil
     import tempfile
@@ -764,6 +823,17 @@ def selftest():
         io.open(path, "w", encoding="utf-8", newline="\n").write(json.dumps(doc2) + "\n")
         c("a file whose closed round was edited is refused", any("overhead" in x
                                                                  for x in check(repo, path)))
+        # Round 65: the list is checked line by line, so a file that keeps the count and drops a commit is
+        # caught by the line that is missing rather than by a total that still adds up.
+        c("the unnumbered commits in the fixture are listed, not only counted",
+          doc["attribution"]["unnumbered"] == len(doc["unnumbered_list"])
+          and all(e.get("sha") and e.get("subject") for e in doc["unnumbered_list"]))
+        doc3 = json.loads(json.dumps(doc))
+        if doc3["unnumbered_list"]:
+            doc3["unnumbered_list"] = doc3["unnumbered_list"][:-1]
+            io.open(path, "w", encoding="utf-8", newline="\n").write(json.dumps(doc3) + "\n")
+            c("a list that drops a commit is refused, even though the count still adds up",
+              any("unnumbered list" in x for x in check(repo, path)))
         os.remove(path)
         c("a missing file is refused, not measured", any("missing" in x for x in check(repo, path)))
 
