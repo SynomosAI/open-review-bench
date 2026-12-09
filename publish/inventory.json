@@ -1,5 +1,5 @@
 {
- "commit": "6c99df1352a37f005cd54bfde1956413494e938f",
+ "commit": "afa020e4b2c264586d9e34e4438fad6f80569cf3",
  "entries": {
   ".gitattributes": "62d74cb529f59049527238f3fc0ea69139a48a7e",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -237,8 +237,8 @@
   "docs/redaction.zh-CN.md": "b2819aa63a8d815d3665f4bd0d9dd91c3e6849db",
   "docs/remedies.md": "ef728e7dec0c51e74daf3abff03e05f751b43c6e",
   "docs/remedies.zh-CN.md": "7391d8d02dc895b5c2b8aabe174d4f1b3a9b4abd",
-  "docs/render-order.md": "96a27c7bb4eee437118732d4e37bcb859f3d02bc",
-  "docs/render-order.zh-CN.md": "54199f9a946c7c26e83bc657ec861abd653dff45",
+  "docs/render-order.md": "127c283864fb6b45aa528a289c843f18d31383bd",
+  "docs/render-order.zh-CN.md": "9f6807c1d2204937a0a86c65c6ade4d345655548",
   "docs/reply-playbook.md": "436f7e7e2a135f1c7dd4ca6bca64e30cc49f1de9",
   "docs/report-correction.md": "88fdde8cdcda7308801de4a37346760da8a318f6",
   "docs/report-correction.zh-CN.md": "6276d1fc559b82760d2ece31d7c16122155f3eca",
@@ -433,13 +433,13 @@
   "project-a/MAPPING.md": "853a261be3d824c87beec4dfa0cfee71dda3c5c5",
   "project-a/README.md": "236963f50dbd54d61e4deabdb7f8f16d099a295c",
   "publish/evidence-manifest.json": "0a24bdc1cbb01187684e4cbfcabb0e790c619cbc",
-  "publish/explain.md": "154b0ee48d66211804df0bfc29c37eb1a3e89ef3",
+  "publish/explain.md": "37fbd5f3625208c907ced13c49825f9a3f218ed7",
   "publish/freeze.py": "dc7e3f61a9e5a52ce2396343d72e38157254f2c7",
-  "publish/inventory.json": "cf3b66f8514ad177f53961bb6776b68950a98170",
-  "publish/ledger.jsonl": "68245bee28a412ef63056e9778099a08e66d27ef",
+  "publish/inventory.json": "509dee50bab337efab6d09c173665a8fdb79768f",
+  "publish/ledger.jsonl": "5d2fd816d8152999882f146e2bb31b372dc770d7",
   "publish/manifest.py": "12114a8fe52d36451dd6e730ea85e01b28201b3e",
   "publish/ownership.json": "192d38936bd61356f6385ef8975dbe9f4c2b8a51",
-  "publish/release-loop.json": "edb0e2cadfce888621d8182825e5cf423455c8d3",
+  "publish/release-loop.json": "10cf751735a3ad2a54b1640edd21e8caa97bd411",
   "publish/stages.py": "badd41491d0deb35ff63fb5a94134a0089e9822f",
   "publish/tarball_check.py": "7f65a65af7452b4b2b473d6aa7366b6ba6b79ade",
   "publish_parity.py": "7266f277122fa815981e148ef877b1c55345bbb1",
@@ -469,7 +469,7 @@
   "release/dispute-answer.py": "9b64a77d4755995e157996f6b19a9f16c47f06a2",
   "release/dispute-intake.py": "496a3b97ac7f51ec942f9bb5558b0fc2d9e9b271",
   "release/dispute-state.json": "405f49fe2593093b7c3680a31e189983534deab5",
-  "release/dispute.md": "157d8458d6666687adee1e8e4bac495089cbdd82",
+  "release/dispute.md": "92900c5400d954fbbd5a29f665dff73cf475ff60",
   "release/dispute.py": "aecdf58e558955636302045f31da01f52dba6355",
   "release/disputes.jsonl": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
   "release/explain.py": "0a8e3c42c4497003ae1cac8b12926a3491f36056",
@@ -721,13 +721,13 @@
   "zh_drift.py": "d9c0931c3ffcb5042de4c4ef5ec5cb8b6242ba56"
  },
  "files": 718,
- "note": "round 70: a refusal gets a door of its own, and the reading is re-taken behind the owner's #45",
+ "note": "round 70: the page and the four doc sections say what the census before this one placed",
  "previous": {
-  "blob": "cf3b66f8514ad177f53961bb6776b68950a98170",
-  "commit": "6c99df1352a37f005cd54bfde1956413494e938f"
+  "blob": "509dee50bab337efab6d09c173665a8fdb79768f",
+  "commit": "afa020e4b2c264586d9e34e4438fad6f80569cf3"
  },
  "ref": "main",
  "repo": "SynomosAI/open-review-bench",
- "tree": "268cc44ddf1b1f0a4584ac8c24527b626576d15b",
- "version": 226
+ "tree": "45dfe2726a9c2a6e8f3e8ee4902fa9a3f1b6e811",
+ "version": 227
 }
