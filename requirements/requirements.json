@@ -2590,6 +2590,10 @@
         {
           "on": "2026-12-09",
           "why": "round 34: converge.py gains the reread step; R85 registers the comparison record"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 40: converge.py gains the recompute step; re-signed to the new file"
         }
       ],
       "id": "R74",
@@ -2597,7 +2601,7 @@
       "requirement": "converge.py holds the render order in one list, each step paired with the reason it sits where it does, and refuses the plan outright when the manifest is not last, when a step appears twice, when a step has no reason, or when a script that reads the acceptance report and writes is neither a step nor listed with a reason for not being one. --plan prints the order with those reasons; --check runs each step's read-only form and stops at the first disagreement, naming the steps it did not reach; --run executes each step's writer in the same order and stops at the first failure, naming what was not run. It does not commit, does not freeze the census and does not re-freeze core assets, because those act on a commit and a command that renders and commits at once leaves no moment where a reader can see the tree in between. Its self-test injects a failing step, a step with no writer, and a reader taken out of the plan",
       "review_scope": "the self-test runs 12 checks: the shipped plan ends with the manifest, has no repeated step, no unaccounted reader and no problems; a plan rotated so the manifest is not last is refused by name; a fixture plan of three steps where the second exits 3 stops at that step, does not print the third, and names it as not run; a two-step plan that passes returns zero; a step with no writer is skipped and says so; the coverage gate names a reader whose step was taken out of the plan. The station runs --selftest, --plan and --check, parses the printed plan (fourteen steps, manifest last, every step with a reason), takes a `git status --porcelain` snapshot either side of the read-only pass, and requires the coverage gate to come back empty on the shipped plan, so a check form that writes is caught as a changed tree and an unplanned reader is caught as a name",
       "reviewed_on": "2026-12-09",
-      "sha256": "aeaf532792a8b25883f0a9fb5b2d313e21f588859d14f2bd21e934ef47c74ee7",
+      "sha256": "8dd7f33e24d14667531506eb10d2207f709ad388283674507c0b763aac4b08c9",
       "status": "EXPERIMENTAL",
       "task": "Every derived file in this repository is rendered by a script, and the scripts are not independent: the manifest records the bytes of the others, the IP matrix counts files with git ls-files, the diagnosis reads page counts that panorama and outward write. Three rounds running that order lived in a head and was wrong — round 21 rendered the manifest before diagnose and trust, round 22 rendered the IP matrix before its files were committed — and each time CI went red on a difference an ordered command would have removed. A dependency that is remembered is a dependency that will be forgotten, and the failure surfaces as a red run rather than as a missing check",
       "verdict": "UNVERIFIED",
