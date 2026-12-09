@@ -7,6 +7,10 @@
   "checked_on": "2026-12-09",
   "custody": {
     "answering": "ed25519:658a2ae150e0cbd5",
+    "expired": {
+      "answering": false,
+      "standing": false
+    },
     "holders": {
       "answering": "Steven Zhao",
       "standing": "Steven Zhao"
@@ -14,7 +18,11 @@
     "holders_split": false,
     "keys_split": true,
     "lines": 2,
-    "standing": "ed25519:40970108745af73b"
+    "standing": "ed25519:40970108745af73b",
+    "until": {
+      "answering": "2027-12-09",
+      "standing": "2027-12-09"
+    }
   },
   "disputes": 0,
   "evidence_changed": 0,

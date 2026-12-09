@@ -93,3 +93,25 @@ reader can check it.
 Both lines in this repository name the same holder, `Steven Zhao`, and the tools print that rather than
 smoothing it: the split is between keys, not between people. The `custody` block in
 `release/dispute-state.json` is what makes a later change to that arrangement visible instead of silent.
+
+
+## The end date: a custody line that never ends is a claim nobody has to confirm
+
+Every line in `release/custody.jsonl` carries `until`, the last day it speaks for its role, and it is signed
+with the other five fields:
+
+```
+role|kid|holder|from|at|until
+python release/standing.py --check --as-of 2027-12-10   # who holds a role on a day that has not happened
+```
+
+A line may not speak for more than 365 days, and a line with no end date is refused when it is written. After
+the last line for a role stops speaking, that role has no holder at all -- not an old one, none -- and the
+signer's gate refuses the key until somebody renews the line.
+
+A renewal is the same key saying "still me": `from` is its own id, `renews: true`, and the end date must move
+forward past the line it replaces. It carries no `accepts`, because there is nobody else to ask, and the tools
+print that rather than implying the renewal was witnessed.
+
+Both roles in this repository currently speak until 2027-12-09. On 2027-12-10, `--check` turns red on its own,
+without anybody editing anything: the failure is scheduled in the file the claim is made in.

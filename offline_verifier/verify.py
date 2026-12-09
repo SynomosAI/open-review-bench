@@ -363,7 +363,7 @@ def check_ledger(ledger_path, key_path, rev_path=None, today=None, standing_pub_
     # Round 56: and the two keys have to be the ones the custody chain leaves in their roles.
     cpath = custody_path or default_custody_path(key_path)
     if os.path.exists(cpath):
-        facts.extend(custody_facts(cpath, kid, standing_pub_path, key_path))
+        facts.extend(custody_facts(cpath, kid, standing_pub_path, key_path, as_of=today))
     return facts, len(settled)
 
 
@@ -372,6 +372,10 @@ def check_ledger(ledger_path, key_path, rev_path=None, today=None, standing_pub_
 CUSTODY_NAME = "custody.jsonl"
 CUSTODY_ROLES = ("answering", "standing")
 
+# Round 57: the longest a custody line may speak for its role. Written here a second time on purpose: a
+# reader who trusts only this file should not have to trust the number in the file that wrote the chain.
+CUSTODY_MAX_DAYS = 365
+
 
 def default_custody_path(key_path):
     root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(key_path or "."))))
@@ -379,20 +383,30 @@ def default_custody_path(key_path):
 
 
 def custody_message(row):
-    """The five fields a custody line is signed over, assembled here rather than imported."""
+    """The six fields a custody line is signed over, assembled here rather than imported."""
     src = row.get("from")
-    return "%s|%s|%s|%s|%s" % (str(row.get("role") or "").strip(),
-                               str(row.get("kid") or "").strip(),
-                               str(row.get("holder") or "").strip(),
-                               str(src).strip() if src else "-",
-                               str(row.get("at") or "").strip())
+    return "%s|%s|%s|%s|%s|%s" % (str(row.get("role") or "").strip(),
+                                  str(row.get("kid") or "").strip(),
+                                  str(row.get("holder") or "").strip(),
+                                  str(src).strip() if src else "-",
+                                  str(row.get("at") or "").strip(),
+                                  str(row.get("until") or "").strip())
 
 
-def custody_facts(path, answer_kid, standing_pub_path, key_path):
+def _custody_day(text):
+    import datetime
+    try:
+        return datetime.date(*[int(x) for x in str(text or "").strip().split("-")])
+    except (TypeError, ValueError):
+        return None
+
+
+def custody_facts(path, answer_kid, standing_pub_path, key_path, as_of=None):
     """What the custody record says, and whether it agrees with the keys this verifier was handed."""
     from cryptography.hazmat.primitives import serialization
     facts = []
     root = os.path.dirname(os.path.dirname(os.path.abspath(path)))
+    as_of = str(as_of or "").strip() or __import__("datetime").datetime.now().strftime("%Y-%m-%d")
     rows = []
     try:
         for n, line in enumerate(open(path, encoding="utf-8"), 1):
@@ -421,6 +435,17 @@ def custody_facts(path, answer_kid, standing_pub_path, key_path):
         if key_id_of(pub) != kid:
             problems.append("line %d says %r and its key file is %r" % (n, kid, key_id_of(pub)))
             continue
+        # Round 57: the day the claim stops. Checked before the signature, because a line whose end date
+        # says nothing about when it ends is a different claim from the one that was meant to be signed.
+        d_at, d_until = _custody_day(r.get("at")), _custody_day(r.get("until"))
+        if d_until is None:
+            problems.append("line %d never says when it stops speaking (%r), so nothing about it can go "
+                            "out of date" % (n, r.get("until")))
+        elif d_at is not None and d_until < d_at:
+            problems.append("line %d ends before it begins" % n)
+        elif d_at is not None and (d_until - d_at).days > CUSTODY_MAX_DAYS:
+            problems.append("line %d speaks for %d days, past the %d this tree allows"
+                            % (n, (d_until - d_at).days, CUSTODY_MAX_DAYS))
         rec = r.get("sig") if isinstance(r.get("sig"), dict) else {}
         try:
             pub.verify(base64.b64decode(rec.get("sig") or ""), custody_message(r).encode("utf-8"))
@@ -428,6 +453,7 @@ def custody_facts(path, answer_kid, standing_pub_path, key_path):
             problems.append("line %d is not signed by the key it names" % n)
             continue
         prev = last.get(role)
+        renews = bool(r.get("renews"))
         if not src:
             if prev:
                 problems.append("line %d restarts the %s chain without naming what it replaces" % (n, role))
@@ -439,9 +465,21 @@ def custody_facts(path, answer_kid, standing_pub_path, key_path):
             problems.append("line %d takes the %s role over from %r, and the line above leaves it with %r"
                             % (n, role, src, prev[0]))
             continue
-        elif src == kid:
+        elif src == kid and not renews:
             problems.append("line %d hands the %s role from a key to itself" % (n, role))
             continue
+        elif renews and src != kid:
+            problems.append("line %d calls itself a renewal and changes the holder of the %s role" % (n, role))
+            continue
+        elif renews:
+            # A renewal buys a later end date or it buys nothing.
+            if d_until is None or _custody_day(prev[2]) is None:
+                problems.append("line %d renews the %s role and an end date is unreadable" % (n, role))
+                continue
+            if d_until <= _custody_day(prev[2]):
+                problems.append("line %d renews the %s role without pushing its end past %s"
+                                % (n, role, prev[2]))
+                continue
         else:
             acc = r.get("accepts") if isinstance(r.get("accepts"), dict) else {}
             if not str(acc.get("sig") or "").strip():
@@ -461,7 +499,7 @@ def custody_facts(path, answer_kid, standing_pub_path, key_path):
             problems.append("line %d puts one key in both roles (%s and %s)" % (n, seen[kid], role))
             continue
         seen[kid] = role
-        last[role] = (kid, pub)
+        last[role] = (kid, pub, str(r.get("until") or "").strip())
     for role in CUSTODY_ROLES:
         if role not in last:
             problems.append("the record says nothing about the %s role" % role)
@@ -470,6 +508,18 @@ def custody_facts(path, answer_kid, standing_pub_path, key_path):
                   "ok": not problems, "why": "; ".join(problems[:3]) if problems else
                   "%d line(s), every one signed by the key it names" % len(rows)})
     cur = {role: (last.get(role) or ("", None))[0] for role in CUSTODY_ROLES}
+    # Round 57: whether the chain still speaks today. A role whose last line ran out is empty, and an
+    # empty role is a different fact from "held by the same person as before".
+    ran_out = {role: (_custody_day(last[role][2]) is not None
+                      and _custody_day(as_of) is not None
+                      and _custody_day(last[role][2]) < _custody_day(as_of))
+               for role in CUSTODY_ROLES if role in last}
+    facts.append({"fact": "every role the record names is still speaking on the day you asked about",
+                  "ok": bool(ran_out) and not any(ran_out.values()),
+                  "why": "on %s: %s" % (as_of, "; ".join(
+                      "%s until %s%s" % (role, last[role][2] or "(no date)",
+                                         " -- ran out" if ran_out[role] else "")
+                      for role in CUSTODY_ROLES if role in last)) or "no role in the record"})
     facts.append({"fact": "the key you gave for answers is the one the record leaves in that role",
                   "ok": bool(cur["answering"]) and cur["answering"] == answer_kid,
                   "why": "record says %r, the key handed over is %r" % (cur["answering"] or "nobody",
@@ -814,10 +864,14 @@ def selftest():
         os.makedirs(os.path.join(tmp, "release"), exist_ok=True)
         cpath = os.path.join(tmp, "release", "custody.jsonl")
 
-        def cline(k, role, holder="Steven Zhao", src=None, accept=None, key_file=None):
+        def cline(k, role, holder="Steven Zhao", src=None, accept=None, key_file=None,
+                  until="2027-12-09", renews=None, at="2026-12-09"):
             kid = key_id_of(k.public_key())
-            row = {"at": "2026-12-09", "holder": holder, "kid": kid, "role": role, "from": src,
+            row = {"at": at, "holder": holder, "kid": kid, "role": role, "from": src,
+                   "until": until,
                    "key_file": key_file or ("pub.pem" if k is priv else STANDING_PUB_NAME)}
+            if renews is not None:
+                row["renews"] = renews
             msg = custody_message(row).encode("utf-8")
             row["sig"] = {"alg": "ed25519", "key_id": kid,
                           "sig": base64.b64encode(k.sign(msg)).decode("ascii")}
@@ -826,11 +880,11 @@ def selftest():
                                   "sig": base64.b64encode(accept.sign(msg)).decode("ascii")}
             return row
 
-        def cc(rows, standing_pub=None):
+        def cc(rows, standing_pub=None, as_of="2026-12-09"):
             open(cpath, "w", encoding="utf-8", newline="\n").write(
                 "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in rows))
             put([sign(row)])
-            return check_ledger(ledger, pub_path, None, None, standing_pub, cpath)[0]
+            return check_ledger(ledger, pub_path, None, as_of, standing_pub, cpath)[0]
 
         base = [cline(priv, "answering"), cline(spriv, "standing")]
         c("a custody chain naming both keys passes the independent verifier", all(f["ok"] for f in cc(base)))
@@ -853,6 +907,28 @@ def selftest():
           all(f["ok"] for f in cc(handed, os.path.join(tmp, "third.pem"))))
         c("and the key that left no longer answers for the role",
           not all(f["ok"] for f in cc(handed)))
+
+        # Round 57: every custody line has an end, and the verifier asks the chain about a day.
+        c("a line with no end date is refused by the independent verifier",
+          not all(f["ok"] for f in cc([cline(priv, "answering"), cline(spriv, "standing", until=None)])))
+        c("a line speaking past the allowed cryptoperiod is refused",
+          not all(f["ok"] for f in cc([cline(priv, "answering", until="2099-12-09"),
+                                       cline(spriv, "standing", until="2099-12-09")])))
+        c("the verifier says the role ran out on the day after the last line",
+          any(not f["ok"] and "ran out" in f["why"] for f in cc(base, as_of="2027-12-10")))
+        c("and it still passes on the last day the line speaks",
+          all(f["ok"] for f in cc(base, as_of="2027-12-09")))
+        renewed = [cline(priv, "answering", until="2027-12-09"),
+                   cline(priv, "answering", src=base[0]["kid"], until="2028-10-31", renews=True,
+                         at="2027-11-01"),
+                   cline(spriv, "standing", until="2027-12-09"),
+                   cline(spriv, "standing", src=base[1]["kid"], until="2028-10-31", renews=True,
+                         at="2027-11-01")]
+        c("a renewal by the same key keeps the role alive past the first end date",
+          all(f["ok"] for f in cc(renewed, as_of="2027-12-10")))
+        c("a renewal that does not push the end forward is refused",
+          not all(f["ok"] for f in cc(
+              base + [cline(spriv, "standing", src=base[1]["kid"], until="2027-12-09", renews=True)])))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

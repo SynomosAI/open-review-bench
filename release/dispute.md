@@ -337,3 +337,28 @@ same five fields signed by the key being left behind. `python release/standing.p
 Its self-test 91/91 covers the round-56 cases: the chain leaves the standing role with the published standing
 key and the answering role with the answering key, the summary admits one holder, the gate refuses the
 answering key for the standing role, and the state carries the custody it was written under.
+
+
+## Round 57 - the note's signature has a shelf life
+
+Round 56 refused to sign a note unless the key was the one the chain left in the standing role. It asked who,
+and never asked when. A line signed in December 2026 would have answered for that role in 2036, and nothing in
+the file would have had to be said twice.
+
+Each custody line now carries `until`, signed with the rest. What that changes here:
+
+* `--pending` refuses to sign once the standing line's `until` has passed. The key is right and the gate still
+  refuses, with the message that says so: "the last custody line for the standing role stopped speaking on
+  2027-12-09, and today is ...". The right key is not the same as a current holder;
+* `--render` writes `custody` including `until` for each role and an `expired` flag, so the state records the
+  arrangement **and its end**; `--check` refuses a state whose `custody` block no longer matches the chain, and
+  that now includes the day the chain stopped speaking;
+* `--check` runs `chain_problems`, which is where an expired role is reported, so a repository that let its
+  custody lapse fails the same check it always ran rather than a new one nobody wired in.
+
+The self-test went from 91 to 94: the chain in the tree is still speaking today, every role names the day its
+line stops, and past the end date the right key no longer signs as the standing role.
+
+A renewal is the same key saying "still me" -- `from` is its own id, flagged `renews`, and it must extend the
+end date. It needs no second signature, because there is nobody else to ask, and the tools say that in as many
+words instead of implying that a renewal has been witnessed.

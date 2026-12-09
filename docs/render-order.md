@@ -936,3 +936,75 @@ in the file objects -- an append-only claim inside a file anyone can rewrite has
 removed; the rehearsal prints that result rather than hiding it. Both lines name the same holder, and the tools
 say so in as many words: the split is between keys, not between people. And no authority reads this chain
 except a build; a custodian who ignores it is stopped from signing and from nothing else.
+
+
+## Round 57 - a custody line that never ends is a claim nobody has to confirm
+
+Round 56 made custody a chain, and the chain had no end. A line written on one afternoon kept speaking for
+its role forever: the day it was signed was the day somebody was at the keyboard, and every day after that was
+inherited without anybody saying anything. A custody claim that never has to be repeated survives the
+departure, the sale and the forgotten laptop, and it says none of that in its own words.
+
+So every line now carries a sixth field, `until` -- the last day it speaks for its role -- and the field is
+signed along with the rest:
+
+```
+role|kid|holder|from|at|until
+```
+
+* a line with no end date is refused on the day it is written, not on the day it matters;
+* a line may not speak for more than **365 days** (`MAX_DAYS`), so "until 2099" is refused as an end date
+  nobody will ever reach;
+* when the last line for a role stops speaking, the role has **no holder**. Not the previous holder: none.
+  The chain does not decay gracefully into an old claim, it decays into silence, and silence is reported as
+  a refusal rather than as a pass with a stale name on it;
+* `python release/standing.py --check --as-of 2027-12-10` asks the chain about a day that has not happened,
+  which is also how the tests ask without waiting.
+
+**Renewal is not handover.** A renewal is the same key saying "still me": `from` is its own id (which a
+handover may never be), it is flagged `renews: true`, and it must push the end date forward past the line it
+replaces. That last rule is what stops renewal from becoming a free way to add a signature to a claim that
+already had one. A renewal needs no second signature, because there is nobody else to ask -- and the tools say
+so rather than implying otherwise.
+
+**Two implementations, one number.** `release/standing.py` and `offline_verifier/verify.py` each carry
+`365`, each build the six-field message themselves, and each decide independently whether a role is still
+speaking on the day asked about. A verifier that imported the writer's constant would agree with the writer by
+construction, which is the failure this bench exists to avoid.
+
+**Why an end date is the honest half.** A chain of signatures proves that each line was written by the key it
+names. It cannot prove that the person is still there, still willing, or still the right person -- the key does
+not know who is holding it. An end date does not prove that either. What it does is make the silence visible:
+after that day, the tree refuses to sign as that role until somebody appears and says they are still it. The
+claim stops being free to keep.
+
+**The rehearsal.** `orb_rehearse57.py`, fifteen checks on the two real keys and a temporary copy of the chain:
+the tree's chain is clean today and holds nobody on 2027-12-10; a renewal signed by the real standing key
+brings the role back past its end date; a renewal that does not push the end forward is refused; a renewal
+that also changes the holder is refused; a self-handover that does not call itself a renewal is still refused;
+a line that would speak for 26,663 days is refused; a line with no end date is refused; the signer's gate
+refuses the standing key once its line has run out; and the independent verifier, given the same ran-out chain
+and `--as-of 2027-12-10`, reports the role as ran out while passing the same chain on the day it is signed for.
+The repository's ledger is still zero lines.
+
+**The nearest neighbours.** NIST SP 800-57 Part 1 Rev.5, section 5.3: "A cryptoperiod is the time span during
+which a specific key is authorized for use by legitimate entities or the keys for a given system will remain
+in effect", and "if a key is compromised, its cryptoperiod shall no longer be considered valid". 21 CFR
+11.10(d) requires "limiting system access to authorized individuals", and 11.10(g) "authority checks to ensure
+that only authorized individuals can use the system, electronically sign a record ... or perform the operation
+at hand".
+
+Both are stronger and both are weaker than this. The CFR controls are enforced by an inspector and cover a
+whole validated system; here the enforcement is a build that refuses to sign, and the scope is two keys in one
+repository. NIST sets cryptoperiods inside an organisation that knows its own risk appetite and can shorten a
+period mid-flight; here the number is fixed at 365 in two files and changes only by editing both, which is
+also the only audit trail on the change. What this has that neither states: the end date is inside the
+signature, so an expired line cannot be quietly stretched by editing a JSON field -- the edit breaks the
+signature, and the break is what a reader sees first.
+
+**What this still does not do.** Deleting the last line still rolls the role back to the line before it; the
+expiry rule narrows that hole (once the earlier line's own end has passed, the rollback produces silence
+rather than a holder) but does not close it, and the rehearsal prints the narrowed result rather than a
+promise. A renewal is one person's word about themselves, which is exactly as strong as the original line and
+no stronger. And 365 is a policy, not a measurement: nobody has shown that a year is the right span for this
+repository, only that a span has to exist and that the tools now disagree with anyone who removes it.

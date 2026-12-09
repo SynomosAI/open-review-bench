@@ -24,6 +24,27 @@ and the tools say so in as many words: the split is between keys, not between pe
 this repository, not a defect the chain can repair, and a reader is better served by the sentence than by a
 second name typed into a JSON file.
 
+Round 57 adds the thing a chain of claims always lacks: an end. Every line now carries `until`, the last day
+it speaks for its role, and the line is signed over it. A line is not true forever because it was true once;
+a custody claim that never has to be repeated is a claim that survives the departure, the sale and the
+forgotten laptop -- it only says that on some afternoon somebody was at the keyboard. NIST SP 800-57 calls
+the period a key is authorised to be used its cryptoperiod and requires that it be set and reviewed rather
+than left open (SP 800-57 Part 1 Rev.5, §5.3); 21 CFR 11.10 requires controls that make an electronic
+signature unusable by anybody but its owner, which a decade-old unevidenced claim quietly defeats.
+
+Two rules follow, and they are deliberately different from the handover rules:
+
+  * a line may not speak for longer than MAX_DAYS, so "valid until 2099" is refused on the day it is written
+    rather than on the day it matters;
+  * when the last line for a role stops speaking, the role has no holder. Not "an old holder": none. The
+    chain does not decay into a claim nobody renewed, it decays into silence, and silence is reported.
+
+Renewal is not handover. A renewal is the same key saying "still me", it takes over from itself (`from` is
+its own id, which a handover may never be), it must be flagged as `renews`, and it must extend the end date
+of the line it replaces. The chain refuses to let that trick be used to grow without anybody arriving: a
+renewal that does not push `until` forward is a line that only adds a signature to a claim that already had
+one.
+
   python release/standing.py --show
   python release/standing.py --check
   python release/standing.py --selftest
@@ -42,7 +63,13 @@ ROLES = ("answering", "standing")
 
 # Round 56: the five fields a custody line is signed over. Not the key file path: paths move between
 # checkouts and a signature over a path would break every time the tree was cloned somewhere else.
-CUSTODY_SIGNS = "role|kid|holder|from|at"
+# Round 57 adds `until`: a claim about who holds a key that has no end date is a claim that outlives the
+# person who made it, and the signature would then be protecting the wrong claim.
+CUSTODY_SIGNS = "role|kid|holder|from|at|until"
+
+# The longest a custody line may speak for its role. A cryptoperiod, not a prediction: long enough that
+# nobody is signing every week, short enough that a departed holder is noticed within a year.
+MAX_DAYS = 365
 
 
 def key_id(pub):
@@ -58,6 +85,20 @@ def load_pub(path):
         return serialization.load_pem_public_key(f.read())
 
 
+def _day(text):
+    """'YYYY-MM-DD' -> date, or None. No locale, no timezone, no clock: a custody date is a day."""
+    import datetime
+    try:
+        return datetime.date(*[int(x) for x in str(text or "").strip().split("-")])
+    except (TypeError, ValueError):
+        return None
+
+
+def today():
+    import datetime
+    return datetime.datetime.now().strftime("%Y-%m-%d")
+
+
 def line_message(row):
     """Pure: the exact bytes a custody line is signed over, and a handover twice over.
 
@@ -65,11 +106,12 @@ def line_message(row):
     bytes, and "this role began here" is not the same claim as "nobody remembers where it came from".
     """
     src = row.get("from")
-    return "%s|%s|%s|%s|%s" % (str(row.get("role") or "").strip(),
-                               str(row.get("kid") or "").strip(),
-                               str(row.get("holder") or "").strip(),
-                               str(src).strip() if src else "-",
-                               str(row.get("at") or "").strip())
+    return "%s|%s|%s|%s|%s|%s" % (str(row.get("role") or "").strip(),
+                                  str(row.get("kid") or "").strip(),
+                                  str(row.get("holder") or "").strip(),
+                                  str(src).strip() if src else "-",
+                                  str(row.get("at") or "").strip(),
+                                  str(row.get("until") or "").strip())
 
 
 def rows_from(path=None):
@@ -107,23 +149,28 @@ def resolver(root=None):
     return resolve
 
 
-def chain_problems(rows, resolve=None):
+def chain_problems(rows, resolve=None, as_of=None):
     """Pure over the rows plus a way to look up published keys: every objection to a custody chain.
 
     The chain is checked from the top because that is the only order in which "took over from" means
     anything. A line that verifies on its own and sits under a different parent is exactly the failure this
     file exists to catch, and no per-line check can see it.
+
+    `as_of` is a day, not a clock: the same rows and the same day give the same objections, so a test can
+    ask what the chain will say in two years without waiting two years.
     """
     from cryptography.exceptions import InvalidSignature
     out = []
     res = resolve or resolver()
-    last = {}          # role -> (kid, pub) of the previous line in that role
+    as_of = str(as_of or today()).strip()
+    last = {}          # role -> (kid, pub, until) of the previous line in that role
     seen = {}          # kid -> role it already holds
     for i, r in enumerate(rows, 1):
         role = str(r.get("role") or "").strip()
         kid = str(r.get("kid") or "").strip()
         holder = str(r.get("holder") or "").strip()
         at = str(r.get("at") or "").strip()
+        until = str(r.get("until") or "").strip()
         src = str(r.get("from") or "").strip()
         if role not in ROLES:
             out.append("custody line %d names role %r, and the roles in this tree are %s"
@@ -135,6 +182,21 @@ def chain_problems(rows, resolve=None):
         if not at or len(at.split("-")) != 3:
             out.append("custody line %d is dated %r, and a handover with no day cannot be placed against "
                        "anything else that happened" % (i, at))
+        # Round 57: a line speaks until a day, and the day is part of what it signs.
+        d_at, d_until = _day(at), _day(until)
+        if d_until is None:
+            out.append("custody line %d gives no end date (%r): a custody claim that never has to be "
+                       "repeated is a claim that outlives the person who made it, and it is the claim a "
+                       "departure, a sale or a forgotten laptop quietly inherits" % (i, until))
+        elif d_at is not None:
+            if d_until < d_at:
+                out.append("custody line %d ends on %s, before it was written on %s: a line that expires "
+                           "before it starts speaks for nothing" % (i, until, at))
+            elif (d_until - d_at).days > MAX_DAYS:
+                out.append("custody line %d would speak for %d days (%s to %s), and the longest this tree "
+                           "lets a custody line speak is %d: an end date far enough away to never be "
+                           "reached is the same as no end date"
+                           % (i, (d_until - d_at).days, at, until, MAX_DAYS))
         pub, err = res(r)
         if pub is None:
             out.append("custody line %d: %s" % (i, err))
@@ -156,11 +218,16 @@ def chain_problems(rows, resolve=None):
                        "after it was signed or it was signed by somebody else" % i)
             continue
         prev = last.get(role)
+        renews = bool(r.get("renews"))
         if not src:
             if prev:
                 out.append("custody line %d starts a second chain for the %s role without naming the key it "
                            "replaces: a role that a new line can simply restart is a role with no history"
                            % (i, role))
+                continue
+            if renews:
+                out.append("custody line %d is marked as a renewal and starts the %s chain from nothing: "
+                           "there is nothing to renew" % (i, role))
                 continue
         else:
             if not prev:
@@ -172,28 +239,50 @@ def chain_problems(rows, resolve=None):
                            "it with %r: the chain has a branch, and a branch cannot say who holds the role"
                            % (i, role, src, prev[0]))
                 continue
-            if src == kid:
+            if src == kid and not renews:
                 out.append("custody line %d hands the %s role from %s to itself: a key restating its own "
                            "custody is not a handover, and calling it one would let the chain grow without "
                            "anybody new arriving" % (i, role, kid))
                 continue
-            acc = r.get("accepts") if isinstance(r.get("accepts"), dict) else {}
-            if not str(acc.get("sig") or "").strip():
-                out.append("custody line %d hands the %s role over with no signature from the key leaving "
-                           "it: a role that changes hands on the incoming party's word alone is a claim to "
-                           "a role, not a transfer of it" % (i, role))
+            if renews and src != kid:
+                out.append("custody line %d is marked as a renewal and takes the %s role over from %r: a "
+                           "renewal is the same key saying it is still there, and a line that changes "
+                           "holder is a handover and has to be signed as one" % (i, role, src))
                 continue
-            if str(acc.get("key_id") or "").strip() != src:
-                out.append("custody line %d says it was accepted by %r, and the role is being handed over "
-                           "by %r: the acceptance has to come from the party doing the handing over"
-                           % (i, str(acc.get("key_id") or "")[:40], src))
-                continue
-            try:
-                prev[1].verify(base64.b64decode(acc.get("sig")), line_message(r).encode("utf-8"))
-            except (InvalidSignature, ValueError):
-                out.append("custody line %d's acceptance does not hold under %s: the key leaving the role "
-                           "did not sign this line" % (i, src))
-                continue
+            if renews:
+                # A renewal is the same person saying "still me", so it buys nothing except a later end
+                # date -- and only a later one. Without that, renewal would be a free way to add a
+                # signature to a claim that already had one.
+                prev_until = _day(prev[2]) if len(prev) > 2 else None
+                if d_until is None or prev_until is None:
+                    out.append("custody line %d renews the %s role and one of the two end dates cannot be "
+                               "read, so nobody can tell whether the renewal extends anything"
+                               % (i, role))
+                    continue
+                if d_until <= prev_until:
+                    out.append("custody line %d renews the %s role until %s, and the line it renews already "
+                               "speaks until %s: a renewal that does not push the end forward only adds a "
+                               "signature to a claim that already had one"
+                               % (i, role, until, prev[2]))
+                    continue
+            else:
+                acc = r.get("accepts") if isinstance(r.get("accepts"), dict) else {}
+                if not str(acc.get("sig") or "").strip():
+                    out.append("custody line %d hands the %s role over with no signature from the key "
+                               "leaving it: a role that changes hands on the incoming party's word alone is "
+                               "a claim to a role, not a transfer of it" % (i, role))
+                    continue
+                if str(acc.get("key_id") or "").strip() != src:
+                    out.append("custody line %d says it was accepted by %r, and the role is being handed "
+                               "over by %r: the acceptance has to come from the party doing the handing "
+                               "over" % (i, str(acc.get("key_id") or "")[:40], src))
+                    continue
+                try:
+                    prev[1].verify(base64.b64decode(acc.get("sig")), line_message(r).encode("utf-8"))
+                except (InvalidSignature, ValueError):
+                    out.append("custody line %d's acceptance does not hold under %s: the key leaving the "
+                               "role did not sign this line" % (i, src))
+                    continue
         if kid in seen and seen[kid][1] != role:
             out.append("custody line %d puts %s in the %s role, and line %d already gives it the %s role: "
                        "one key doing both jobs is what round 55 removed, and this file is where a reader "
@@ -201,12 +290,31 @@ def chain_problems(rows, resolve=None):
                        % (i, kid, role, seen[kid][0], seen[kid][1]))
             continue
         seen[kid] = (i, role)
-        last[role] = (kid, pub)
+        last[role] = (kid, pub, until)
     for role in ROLES:
         if role not in last:
             out.append("the custody record says nothing about who holds the %s key: an unmentioned role is "
                        "a role held by whoever has the file" % role)
+            continue
+        end = _day(last[role][2])
+        if end is not None and _day(as_of) is not None and end < _day(as_of):
+            out.append("the %s role's last line stopped speaking on %s, and the day being asked about is "
+                       "%s: nobody holds that key today. Not an old holder in place -- none, because a "
+                       "claim nobody renewed is not a claim that stayed true"
+                       % (role, last[role][2], as_of))
     return out
+
+
+def live(rows, role, as_of=None):
+    """The line that holds `role` on `as_of`, or None if the role has run out of renewals."""
+    cur = current(rows, role)
+    if cur is None:
+        return None
+    end = _day(cur.get("until"))
+    now = _day(as_of or today())
+    if end is None or now is None:
+        return None
+    return cur if end >= now else None
 
 
 def current(rows, role):
@@ -215,20 +323,25 @@ def current(rows, role):
     return hit[-1] if hit else None
 
 
-def summary(rows):
-    """What a reader needs without reading the chain: the two ids, the two names, and whether they differ."""
+def summary(rows, as_of=None):
+    """What a reader needs without reading the chain: the two ids, the two names, whether they differ, and
+    whether either role has run out of days."""
+    as_of = str(as_of or today()).strip()
     cur = {role: current(rows, role) for role in ROLES}
     kids = {role: str((cur[role] or {}).get("kid") or "") for role in ROLES}
     holders = {role: str((cur[role] or {}).get("holder") or "") for role in ROLES}
+    until = {role: str((cur[role] or {}).get("until") or "") for role in ROLES}
     return {"answering": kids["answering"], "standing": kids["standing"],
-            "holders": holders, "lines": len(rows),
+            "holders": holders, "lines": len(rows), "until": until,
+            "expired": {role: live(rows, role, as_of) is None for role in ROLES},
             "keys_split": bool(kids["answering"]) and kids["answering"] != kids["standing"],
             "holders_split": bool(holders["answering"]) and holders["answering"] != holders["standing"]}
 
 
-def require_custodian(role, kid, rows=None):
-    """Raise unless `kid` is the line that holds `role`. The gate a signer passes before it signs."""
+def require_custodian(role, kid, rows=None, as_of=None):
+    """Raise unless `kid` is the line that holds `role` on the day it is asked. The gate a signer passes."""
     rows = rows if rows is not None else rows_from()
+    as_of = str(as_of or today()).strip()
     cur = current(rows, role)
     if cur is None:
         raise SystemExit("the custody record says nothing about who holds the %s key, so no key can act as "
@@ -238,6 +351,13 @@ def require_custodian(role, kid, rows=None):
         raise SystemExit("the custody record leaves the %s role with %s, and this key is %s: a key whose "
                          "custody line is not the last one for its role is a key somebody has already "
                          "handed on" % (role, want or "(nobody)", str(kid or "")[:40]))
+    if live(rows, role, as_of) is None:
+        # Round 57: the right key is not enough. A line that stopped speaking leaves the role empty, and an
+        # empty role cannot sign anything -- that is the whole point of an end date.
+        raise SystemExit("the last custody line for the %s role stopped speaking on %s, and today is %s: "
+                         "the right key is not the same as a current holder, so somebody has to renew the "
+                         "line before this key acts again" % (role, str(cur.get("until") or "(no date)"),
+                                                               as_of))
     return cur
 
 
@@ -268,6 +388,14 @@ def selftest():
     def c(name, ok):
         checks.append((name, bool(ok)))
 
+    def _refused(fn):
+        """True when `fn` refuses the state -- a refusal is the pass here, so it needs its own verb."""
+        try:
+            fn()
+            return False
+        except SystemExit:
+            return True
+
     tmp = tempfile.mkdtemp()
     try:
         keys = {}
@@ -279,10 +407,13 @@ def selftest():
                                                     serialization.PublicFormat.SubjectPublicKeyInfo))
             keys[name] = (k, p)
 
-        def line(name, role, holder, at="2026-12-09", src=None, accept_with=None):
+        def line(name, role, holder, at="2026-12-09", src=None, accept_with=None, until="2027-12-09",
+                 renews=None):
             k, p = keys[name]
             row = {"at": at, "by": "z", "holder": holder, "key_file": p, "kid": key_id(k.public_key()),
-                   "role": role, "from": src}
+                   "role": role, "from": src, "until": until}
+            if renews is not None:
+                row["renews"] = renews
             row = sign_line(row, k)
             if accept_with:
                 row = accept_line(row, accept_with)
@@ -291,7 +422,7 @@ def selftest():
         base = [line("answer", "answering", "Steven Zhao"), line("stand", "standing", "Steven Zhao")]
         res = resolver(tmp)
         # key_file here is absolute, which resolver accepts; nothing reads the repository.
-        c("two roles, two signed lines, one chain", chain_problems(base, res) == [])
+        c("two roles, two signed lines, one chain", chain_problems(base, res, "2026-12-09") == [])
         c("the summary names both ids and admits the holder is the same",
           summary(base)["keys_split"] and not summary(base)["holders_split"])
         c("the current line for a role is the last one", current(base, "standing")["kid"] == base[1]["kid"])
@@ -305,7 +436,8 @@ def selftest():
           any("nothing about who holds" in p for p in chain_problems([base[0]], res)))
 
         hand = line("third", "standing", "Lin Wei", src=base[1]["kid"], accept_with=keys["stand"][0])
-        c("a handover signed by both sides is accepted", chain_problems(base + [hand], res) == [])
+        c("a handover signed by both sides is accepted",
+          chain_problems(base + [hand], res, "2026-12-09") == [])
         c("and it moves the role", current(base + [hand], "standing")["kid"] == hand["kid"])
         c("a handover with no acceptance from the outgoing key is refused",
           chain_problems(base + [dict(hand, accepts=None)], res) != [])
@@ -329,20 +461,71 @@ def selftest():
         c("a line with no date is refused",
           chain_problems([base[0], line("stand", "standing", "Steven Zhao", at="")]) != [])
 
+        # Round 57: an end date is part of the claim, and a claim that ran out is not a claim.
+        c("a line with no end date is refused",
+          any("no end date" in p for p in chain_problems(
+              [base[0], line("stand", "standing", "Steven Zhao", until="")], res)))
+        c("a line that ends before it starts is refused",
+          any("before it starts" in p for p in chain_problems(
+              [base[0], line("stand", "standing", "Steven Zhao", at="2026-12-09",
+                             until="2026-11-01")], res)))
+        c("a line valid for longer than the tree allows is refused",
+          any("the longest this tree" in p for p in chain_problems(
+              [base[0], line("stand", "standing", "Steven Zhao", until="2099-12-09")], res)))
+        c("a line speaking for exactly the longest allowed period is accepted",
+          chain_problems([base[0], line("stand", "standing", "Steven Zhao", until="2027-12-09")],
+                         res, "2026-12-09") == [])
+        c("a chain whose last line ran out holds nothing on the day after",
+          any("nobody holds that key today" in p for p in
+              chain_problems(base, res, "2027-12-10")))
+        c("and the gate refuses the right key once the line has run out",
+          _refused(lambda: require_custodian("standing", base[1]["kid"], rows=base, as_of="2027-12-10")))
+        c("the same chain flows again the day before the end",
+          chain_problems(base, res, "2027-12-09") == []
+          and not _refused(lambda: require_custodian("standing", base[1]["kid"], rows=base,
+                                                     as_of="2027-12-09")))
+        c("the summary says which role has run out, not just that something is wrong",
+          summary(base, "2027-12-10")["expired"] == {"answering": True, "standing": True}
+          and summary(base, "2026-12-09")["expired"] == {"answering": False, "standing": False})
+
+        renew = line("stand", "standing", "Steven Zhao", at="2027-12-01", src=base[1]["kid"],
+                     until="2028-11-30", renews=True)
+        c("a renewal by the same key is accepted and extends the role",
+          [p for p in chain_problems(base + [renew], res, "2027-12-10")
+           if "standing role's last line" in p] == []
+          and live(base + [renew], "standing", "2027-12-10")["kid"] == base[1]["kid"])
+        c("a renewal needs no second signature, because nobody else holds the role",
+          "accepts" not in renew)
+        c("a renewal that does not push the end date forward is refused",
+          any("does not push the end forward" in p for p in chain_problems(
+              base + [line("stand", "standing", "Steven Zhao", at="2027-12-01", src=base[1]["kid"],
+                           until="2027-12-09", renews=True)], res)))
+        c("a renewal that takes over from another key is refused",
+          any("has to be signed as one" in p for p in chain_problems(
+              base + [line("answer", "standing", "Steven Zhao", at="2027-12-01", src=base[1]["kid"],
+                           until="2028-12-01", renews=True)], res)))
+        c("a self-handover still cannot be disguised as a handover by leaving renews off",
+          any("to itself" in p for p in chain_problems(
+              base + [line("stand", "standing", "Steven Zhao", at="2027-12-01", src=base[1]["kid"],
+                           until="2028-12-01")], res)))
+        c("a renewal cannot start a chain from nothing",
+          any("nothing to renew" in p for p in chain_problems(
+              [line("stand", "standing", "Steven Zhao", renews=True)], res)))
+
         # The gate a signer passes: the role's last line, and nothing else.
         try:
-            require_custodian("standing", base[1]["kid"], rows=base)
+            require_custodian("standing", base[1]["kid"], rows=base, as_of="2026-12-09")
             c("the gate accepts the key the chain leaves in the role", True)
         except SystemExit:
             c("the gate accepts the key the chain leaves in the role", False)
         for label, kid in (("the answering key", base[0]["kid"]), ("a key nobody recorded", "ed25519:beef")):
             try:
-                require_custodian("standing", kid, rows=base)
+                require_custodian("standing", kid, rows=base, as_of="2026-12-09")
                 c("the gate refuses %s" % label, False)
             except SystemExit:
                 c("the gate refuses %s" % label, True)
         try:
-            require_custodian("standing", base[1]["kid"], rows=base + [hand])
+            require_custodian("standing", base[1]["kid"], rows=base + [hand], as_of="2026-12-09")
             c("after a handover the gate refuses the key that left", False)
         except SystemExit:
             c("after a handover the gate refuses the key that left", True)
@@ -358,17 +541,28 @@ def selftest():
 def main(argv):
     if "--selftest" in argv:
         return selftest()
+    # `--as-of` lets a reader ask what this chain will say on a later day, and lets the tests ask
+    # without waiting for that day. It is the only argument that takes a value.
+    as_of = None
+    if "--as-of" in argv:
+        i = argv.index("--as-of")
+        if i + 1 >= len(argv):
+            raise SystemExit("--as-of needs a day, as YYYY-MM-DD: the question 'who holds this on that "
+                             "day' has no answer if the day is missing")
+        as_of = argv[i + 1]
+        if _day(as_of) is None:
+            raise SystemExit("--as-of %r is not a day: write it as YYYY-MM-DD" % as_of)
     rows = rows_from()
     if "--show" in argv:
-        s = summary(rows)
+        s = summary(rows, as_of)
         print(json.dumps(s, ensure_ascii=False, indent=1, sort_keys=True))
         return 0
-    bad = chain_problems(rows)
+    bad = chain_problems(rows, as_of=as_of)
     for b in bad:
         print("  BROKEN " + b)
-    s = summary(rows)
-    print("%d problem(s); %d line(s), keys split: %s, holders split: %s"
-          % (len(bad), s["lines"], s["keys_split"], s["holders_split"]))
+    s = summary(rows, as_of)
+    print("%d problem(s); %d line(s), keys split: %s, holders split: %s, speaking on %s"
+          % (len(bad), s["lines"], s["keys_split"], s["holders_split"], as_of or today()))
     return 1 if bad else 0
 
 

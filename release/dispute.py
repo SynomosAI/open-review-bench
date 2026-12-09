@@ -707,13 +707,14 @@ def pending_signer(key_path=None):
         raise SystemExit("refusing to sign with %s: it was revoked as %s on %s -- %s"
                          % (kid, rev.get("kind"), rev.get("revoked_on"), rev.get("reason")))
     # Round 56: the key also has to be the one the custody record leaves in the standing role. Round 55
-    # said the two jobs need two keys; this asks the file rather than the comment.
+    # said the two jobs need two keys; this asks the file rather than the comment. Round 57 adds a second
+    # way to fail here that is not about the key at all: the line may simply have run out of days.
     cust = custody_module()
     try:
         cust.require_custodian("standing", kid, rows=cust.rows_from())
     except SystemExit as e:
         raise SystemExit("the note would be signed by %s, and the custody record does not leave the "
-                         "standing role with that key: %s" % (kid, e))
+                         "standing role with that key today: %s" % (kid, e))
 
     def sign_note(row):
         return {"alg": "ed25519", "key_id": kid, "signs": PENDING_SIGNS,
@@ -1194,6 +1195,18 @@ def selftest():
         c("the custody gate refuses the answering key for the standing role", True)
     c("the state a render writes carries the custody it was written under",
       "custody" in json.load(io.open(STATE, encoding="utf-8")))
+
+    # Round 57: the chain has an end, and a signer on the far side of it is not a signer.
+    c("the custody chain in the tree is still speaking today",
+      cust.chain_problems(crows) == [] and not any(cust.summary(crows)["expired"].values()))
+    c("every role in the chain names the day its line stops",
+      all(str(r.get("until") or "").strip() for r in crows))
+    try:
+        cust.require_custodian("standing", standing_public()[1], rows=crows, as_of="2027-12-10")
+        c("past the end date the right key no longer signs as the standing role", False)
+    except SystemExit as e:
+        c("past the end date the right key no longer signs as the standing role",
+          "stopped speaking" in str(e))
 
     # Round 50: naming a document and reading it are different claims, so the answer says what each
     # piece did to the conclusion. Two outcomes, and a "changed" that points at nothing is refused.
