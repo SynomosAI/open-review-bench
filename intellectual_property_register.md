@@ -48,7 +48,7 @@ One of them is hashed over what it claims rather than over its bytes: `requireme
 |---|---|---|
 | LICENSE | `f8d6b50453ec0cf5` | bytes |
 | acceptance.py | `cbf9a2b29b38cb0f` | bytes |
-| requirements/requirements.json | `ece1d8c6797a492f` | claims |
+| requirements/requirements.json | `e2a0ed7a02243502` | claims |
 | trust/registry.json | `1755bd93b577eeb2` | bytes |
 | trust/keys/report-signing-2026.pub.pem | `b24e8cce3cf4923a` | bytes |
 | uncertainty/state_machine.json | `de789a7ec4bcbb26` | bytes |
