@@ -32,7 +32,9 @@ WORKFLOW = os.path.join(ROOT, ".github", "workflows", "selftest.yml")
 REQ = os.path.join(ROOT, "requirements.txt")
 SKIP_DIRS = ("_local", "_remote", ".git", ".skills", "node_modules", "__pycache__")
 # What a stranger needs installed beyond the standard library, and nothing else.
-DECLARED_THIRD_PARTY = {"cryptography"}
+# Round 60 added one: asn1crypto, to read an RFC 3161 token. The set is written down here so that growth in
+# the dependency surface is a decision with a date on it rather than something a reader finds out later.
+DECLARED_THIRD_PARTY = {"cryptography", "asn1crypto"}
 
 
 def py_files():
