@@ -3973,6 +3973,10 @@
         {
           "on": "2026-12-09",
           "why": "round 56: who holds each key is now a signed chain in release/custody.jsonl, the signer asks the chain before it signs and the verifier rebuilds it; the files changed, so the review hash is re-recorded against the same behaviour"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "R57: release/dispute.py now asks the custody chain whether the standing role is still speaking on the day it signs, carries until and expired into the rendered state, and reports an expired role through the same check. The dispute rules these rows cover are unchanged."
         }
       ],
       "id": "R101",
@@ -3980,7 +3984,7 @@
       "requirement": "evidence added to an open dispute is its own line, filed through the same four-line plain-text intake plus supplements: (the digest of a complaint still open in this ledger) and added: (one sentence). Both or neither; a settled target is refused and told that an answered dispute is revisited with rehears:, not supplemented; an 'added' shorter than a sentence is refused; the same evidence filed twice against one dispute is refused; a supplement does not count as a second open dispute. The answer must name every piece of evidence filed against the dispute -- release/dispute-answer.py fills answered_more from the ledger and refuses --answered-more that names a subset -- and the signature covers those digests, because the signed message is now claim_sha256|why_sha256|more|led_to|answered_on. release/dispute.py --check re-checks the digests against the ledger without a key, so evidence filed after the signing breaks the answer's signature rather than passing behind it; offline_verifier/verify.py --ledger rebuilds the five-field message and the acknowledgement from the rows alone",
       "review_scope": "dispute.py self-test 45/45 (including a supplement accepted only against an open complaint, a supplement pointing at nothing refused, the same evidence twice refused, an answer that leaves out filed evidence refused, and an answer naming unfiled evidence refused), dispute-answer 28/28 (including naming what was filed and refusing a chosen subset), dispute-intake 24/24 (including both-or-neither, a settled target refused with the rehears route named, and a one-word 'added'), offline_verifier/verify.py 14/14 from the other implementation",
       "reviewed_on": "2026-12-09",
-      "sha256": "ffbbf54869f38e3e9b6cc6a94947b916bcce345aba13914d41017a6d3db827f4",
+      "sha256": "3ec646778a534a8c92566140ddd02edef4d2488fcb547c7c499600af85e73ac9",
       "status": "EXPERIMENTAL",
       "task": "a filer who found a second document while their complaint was still unanswered had no move: the ledger refused the same claim twice, and the only remaining route was to wait for an answer and then file the new evidence as a revision of it, which treats unanswered evidence as if it had been answered and found wrong",
       "verdict": "UNVERIFIED",
@@ -4022,6 +4026,10 @@
         {
           "on": "2026-12-09",
           "why": "round 56: who holds each key is now a signed chain in release/custody.jsonl, the signer asks the chain before it signs and the verifier rebuilds it; the files changed, so the review hash is re-recorded against the same behaviour"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "R57: release/dispute.py now asks the custody chain whether the standing role is still speaking on the day it signs, carries until and expired into the rendered state, and reports an expired role through the same check. The dispute rules these rows cover are unchanged."
         }
       ],
       "id": "R102",
@@ -4029,7 +4037,7 @@
       "requirement": "the answer records what each named piece of evidence did to the conclusion, in answered_weigh: one entry per piece carrying claim_sha256, verdict ('held' or 'changed' and nothing else) and a why sentence. The entries must cover exactly the pieces named -- not a subset, not a document nobody filed, not the same piece twice; a why shorter than a sentence is refused; a 'changed' verdict with no recorded change in led_to is refused by the writer and by the checker; a weighing of evidence that was never filed is refused. The verdicts are inside the signature, which is now six fields claim_sha256|why_sha256|more|weighed|led_to|answered_on, where weighed is the sorted digest=verdict pairs or '-'; release/dispute-answer.py refuses an answer that names evidence without weighing it, and offline_verifier/verify.py --ledger rebuilds the six-field message and the weighing from the rows alone",
       "review_scope": "dispute.py self-test 56/56 (including a weighing accepted, a verdict outside the two outcomes refused, a why with no consequence refused, a partial weighing refused, a weighing of unfiled evidence refused, duplicate weighing refused, changed-without-a-change refused), dispute-answer 33/33 (including naming without weighing refused, held accepted and carried into the signed message, changed with nothing recorded refused, a one-word weighing refused), offline_verifier/verify.py 17/17 from the other implementation (including a verdict flipped after signing)",
       "reviewed_on": "2026-12-09",
-      "sha256": "ffbbf54869f38e3e9b6cc6a94947b916bcce345aba13914d41017a6d3db827f4",
+      "sha256": "3ec646778a534a8c92566140ddd02edef4d2488fcb547c7c499600af85e73ac9",
       "status": "EXPERIMENTAL",
       "task": "round 49 made an answer name every piece of evidence filed against the dispute, which left two different answers producing the same line: one that read the document and found it changed nothing, and one that never opened it. Both named it, and the ledger could not tell them apart",
       "verdict": "UNVERIFIED",
@@ -4063,6 +4071,10 @@
         {
           "on": "2026-12-09",
           "why": "round 56: who holds each key is now a signed chain in release/custody.jsonl, the signer asks the chain before it signs and the verifier rebuilds it; the files changed, so the review hash is re-recorded against the same behaviour"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "R57: release/dispute.py now asks the custody chain whether the standing role is still speaking on the day it signs, carries until and expired into the rendered state, and reports an expired role through the same check. The dispute rules these rows cover are unchanged."
         }
       ],
       "id": "R103",
@@ -4070,7 +4082,7 @@
       "requirement": "a dispute takes at most three pieces of evidence added after it was filed, and each piece must carry late_because: one sentence of at least fifteen characters saying why it was not in the first message, with its digest recorded beside it as late_sha256 (computed like every other digest here, so a reason replaced after filing is caught without a key). A missing or one-word late_because is refused; a late_because whose digest does not match late_sha256 is refused by release/dispute.py and by offline_verifier/verify.py independently; a fourth piece on the same complaint is refused at the intake door with both remaining routes named (a new complaint, or rehears: if the complaint has already been answered), and refused again by the checker and the verifier if typed straight into the file. state_of reports supplements_at_cap. The answer signature is unchanged at six fields",
       "review_scope": "dispute.py self-test 63/63 (including a late reason accepted, a missing one refused, a one-word one refused, one replaced after filing refused, three pieces accepted, a fourth refused with the routes named, and the state counting a dispute at the cap), dispute-intake 29/29 (including the same three cases at the door and a draft that both revisits an answer and adds evidence), offline_verifier/verify.py 20/20 from the other implementation (including a fifth line on one dispute refused and a replaced late reason refused without the signature noticing)",
       "reviewed_on": "2026-12-09",
-      "sha256": "ffbbf54869f38e3e9b6cc6a94947b916bcce345aba13914d41017a6d3db827f4",
+      "sha256": "3ec646778a534a8c92566140ddd02edef4d2488fcb547c7c499600af85e73ac9",
       "status": "EXPERIMENTAL",
       "task": "round 49 let evidence arrive after the answer was written, as its own line, with no bottom: a dispute could take a new document every day and each piece reopened an answer that has to name and weigh everything filed against it, so the answer could always be one document out of date and the honest way to keep up was never to sign -- an instrument whose correct use is 'do not use it' has already failed",
       "verdict": "UNVERIFIED",
@@ -4100,6 +4112,10 @@
         {
           "on": "2026-12-09",
           "why": "round 56: who holds each key is now a signed chain in release/custody.jsonl, the signer asks the chain before it signs and the verifier rebuilds it; the files changed, so the review hash is re-recorded against the same behaviour"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "R57: release/dispute.py now asks the custody chain whether the standing role is still speaking on the day it signs, carries until and expired into the rendered state, and reports an expired role through the same check. The dispute rules these rows cover are unchanged."
         }
       ],
       "id": "R104",
@@ -4107,7 +4123,7 @@
       "requirement": "one reading carries at most one open complaint, and a complaint filed on a reading that has already been answered is a rehearing: it must name that answer in rehears and say what changed in why_rehear. release/dispute-intake.py refuses a second open complaint on the same credential naming the supplements: route and the open digest, and refuses a complaint on an answered reading naming rehears: <digest>; release/dispute.py's one_open_problems refuses the same two shapes in the file, and offline_verifier/verify.py --ledger rebuilds both readings from the rows alone. state_of reports readings and readings_open, which must agree. The answer signature is unchanged",
       "review_scope": "dispute.py self-test 70/70 (including a second open complaint on one reading refused with the open route named, two complaints on different readings accepted, a complaint after an answer refused unless rehears, and the state counting readings), dispute-intake 33/33 (the same two refusals at the door, each carrying the digest to name, and the rehearing accepted), offline_verifier/verify.py 23/23 from the other implementation (including two open complaints on one reading refused, and a second complaint on an answered reading refused unless it names the answer)",
       "reviewed_on": "2026-12-09",
-      "sha256": "ffbbf54869f38e3e9b6cc6a94947b916bcce345aba13914d41017a6d3db827f4",
+      "sha256": "3ec646778a534a8c92566140ddd02edef4d2488fcb547c7c499600af85e73ac9",
       "status": "EXPERIMENTAL",
       "task": "round 51 capped the evidence a dispute can take at three pieces and told the filer past the cap to file a new complaint, which priced nothing: a fresh complaint on the same reading carries a new digest and three more pieces, and two open complaints on one reading mean two answers with nothing in the ledger saying which one speaks for the reading",
       "verdict": "UNVERIFIED",
@@ -4133,6 +4149,10 @@
         {
           "on": "2026-12-09",
           "why": "round 56: who holds each key is now a signed chain in release/custody.jsonl, the signer asks the chain before it signs and the verifier rebuilds it; the files changed, so the review hash is re-recorded against the same behaviour"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "R57: release/dispute.py now asks the custody chain whether the standing role is still speaking on the day it signs, carries until and expired into the rendered state, and reports an expired role through the same check. The dispute rules these rows cover are unchanged."
         }
       ],
       "id": "R105",
@@ -4140,7 +4160,7 @@
       "requirement": "an unanswered complaint carries an age, taken from its own on field against the recorded checked_on rather than from the clock, so the same commit reads the same way on any day. Past MAX_SILENT_DAYS = 30 the row must carry pending, a sentence of at least fifteen characters saying who is looking and where it is stuck, with pending_sha256 beside it; a one-word note is refused at the writer (release/dispute.py --pending <digest> --says \"...\", which also refuses a digest that is not an open complaint), and a sentence swapped afterwards is refused by check() and again by offline_verifier/verify.py --ledger --as-of from the rows alone. Under thirty days nothing is demanded, so a complaint answered quickly never produces a note. state_of reports oldest_open_days and pending",
       "review_scope": "dispute.py self-test 77/77 (a fresh complaint not asked for a note, a complaint past the cap with no note refused, the same with a recorded sentence accepted, a sentence replaced afterwards refused, a one-word sentence refused, the state reporting 8 days for a complaint filed 2026-12-01, and a settled complaint reporting no age), dispute-intake 33/33 with the template telling a filer that the wait is measured, offline_verifier/verify.py 27/27 from the other implementation (including a complaint past the cap refused, the same with a recorded note passing, a reworded note refused, and the age left unchecked when no day is named)",
       "reviewed_on": "2026-12-09",
-      "sha256": "ffbbf54869f38e3e9b6cc6a94947b916bcce345aba13914d41017a6d3db827f4",
+      "sha256": "3ec646778a534a8c92566140ddd02edef4d2488fcb547c7c499600af85e73ac9",
       "status": "EXPERIMENTAL",
       "task": "round 52 left one open complaint per reading, which made 'nobody has answered' the only way a reading stays contested, and nothing measured how long that lasted: state_of printed '1 open dispute' for a complaint an hour old and for one four months old, so a reader could not tell a queue from a graveyard",
       "verdict": "UNVERIFIED",
@@ -4162,6 +4182,10 @@
         {
           "on": "2026-12-09",
           "why": "round 56: who holds each key is now a signed chain in release/custody.jsonl, the signer asks the chain before it signs and the verifier rebuilds it; the files changed, so the review hash is re-recorded against the same behaviour"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "R57: release/dispute.py now asks the custody chain whether the standing role is still speaking on the day it signs, carries until and expired into the rendered state, and reports an expired role through the same check. The dispute rules these rows cover are unchanged."
         }
       ],
       "id": "R106",
@@ -4169,7 +4193,7 @@
       "requirement": "the pending note is signed over four fields, claim_sha256|pending_sha256|pending_by|pending_on, with the same published ed25519 key that answers a dispute, and with the same two refusals (a key that is not the published one, a key that has been revoked). release/dispute.py --pending <digest> --says \"...\" [--on YYYY-MM-DD] signs and writes it, and a checkout without the private key can read a note and cannot write one; pending_problems verifies it from the row against the published key, and offline_verifier/verify.py --ledger rebuilds the same four-field message from its own constant. Round 53's digest check stays, because a signature over a digest does not notice the sentence behind it being swapped",
       "review_scope": "dispute.py self-test 84/84 (a signed note over four fields passing, an unsigned note refused by name, a note whose signature covers an older message refused, a note that does not verify refused, a signed note with no pending_on refused, the four-field message in order, and a complaint with no note not asked for a signature), dispute-intake 33/33 with the template telling a filer the note is signed and verifiable, offline_verifier/verify.py 30/30 from the other implementation (including a signed note verifying from the rows and key alone, the same note with its signature deleted refused, and a note re-attributed to another key breaking its signature)",
       "reviewed_on": "2026-12-09",
-      "sha256": "ffbbf54869f38e3e9b6cc6a94947b916bcce345aba13914d41017a6d3db827f4",
+      "sha256": "3ec646778a534a8c92566140ddd02edef4d2488fcb547c7c499600af85e73ac9",
       "status": "EXPERIMENTAL",
       "task": "round 53 made a complaint past thirty days carry a sentence saying who is looking, and took the operator's word for it, which made a note and a name the same shape: anyone who can write to the ledger can make a dispute look attended to, and the reader of the state file -- the person the note is addressed to -- could not tell a maintainer from a stranger with an editor",
       "verdict": "UNVERIFIED",
@@ -4187,6 +4211,10 @@
         {
           "on": "2026-12-09",
           "why": "round 56: who holds each key is now a signed chain in release/custody.jsonl, the signer asks the chain before it signs and the verifier rebuilds it; the files changed, so the review hash is re-recorded against the same behaviour"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "R57: release/dispute.py now asks the custody chain whether the standing role is still speaking on the day it signs, carries until and expired into the rendered state, and reports an expired role through the same check. The dispute rules these rows cover are unchanged."
         }
       ],
       "id": "R107",
@@ -4194,7 +4222,7 @@
       "requirement": "the note about who is looking is signed by a second key, standing-2026.pub.pem (ed25519:40970108745af73b), and a note carrying the answering key's id is refused by name rather than by verification. release/dispute.py --pending signs with the standing key and refuses to run with the answering key even when that signature would verify; pending_problems and offline_verifier/verify.py --ledger both refuse the answering key's id explicitly, the verifier looking for the standing public half beside the key it was handed or at --standing-key, and reporting the note unchecked when that half is absent. Both private halves stay outside the repository; both public halves sit in trust/keys/ under the same revocation table",
       "review_scope": "dispute.py self-test 86/86 (the standing key differing from the answering key, a note bearing the answering key's id refused by name, plus round 54's seven note cases), offline_verifier/verify.py 32/32 from the other implementation (a note signed by the answering key refused even though its signature holds, and a note left unchecked when no standing key is given), dispute-intake 33/33 unchanged",
       "reviewed_on": "2026-12-09",
-      "sha256": "ffbbf54869f38e3e9b6cc6a94947b916bcce345aba13914d41017a6d3db827f4",
+      "sha256": "3ec646778a534a8c92566140ddd02edef4d2488fcb547c7c499600af85e73ac9",
       "status": "EXPERIMENTAL",
       "task": "round 54 signed the note that says who is looking, and signed it with the key that answers disputes: the party behind on a dispute certifying that they are not behind on it, which is the shape of every self-certification -- the signature proved the answerer could type and nothing about whether anybody was looking",
       "verdict": "UNVERIFIED",
@@ -4208,6 +4236,10 @@
         {
           "on": "2026-12-09",
           "why": "round 56: custody becomes a signed chain, a handover needs both signatures, one key cannot hold both roles, and the signer and the verifier ask the chain rather than a directory listing"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "R57: release/standing.py gained a sixth signed field (until), the 365-day cap, renewals, --as-of and an empty role after the end. Round 56's chain, handover and role-separation rules are unchanged; the file hash moved because the claim now has an end."
         }
       ],
       "id": "R108",
@@ -4215,7 +4247,7 @@
       "requirement": "who holds which key is a signed chain in release/custody.jsonl. Each line names role, kid, holder, from and at, and is signed by the key it names over exactly those five fields. A role's first line starts from nothing; every later line must name the key it took over from and must also carry accepts, a signature by the key being left behind, because a role that changes hands on the arriving party's word alone is a claim to a role rather than a transfer of one. One key may not hold both roles. release/dispute.py refuses to sign a pending note unless the standing key is the line the chain leaves in that role, writes the custody it was rendered under into release/dispute-state.json, and refuses a state the chain has since replaced; offline_verifier/verify.py rebuilds the chain with its own code and reports four facts about it",
       "review_scope": "standing.py self-test 22/22 on generated keys (a handover with no acceptance, an acceptance by the wrong key, a handover from a key that never held the role, a second first line, a key handing a role to itself, one key in both roles, an unreadable role, a blank holder, a missing date, and the gate before and after a handover), dispute.py 91/91 (the chain leaves each role with the published key, the summary admits one holder, the gate refuses the answering key, the state carries its custody), offline_verifier/verify.py 39/39 (the chain rebuilt from the file, a chain that puts the other key in the answering role, one key in both roles, a handover with no acceptance, a handover that passes when the new key is handed over and fails when the old one is)",
       "reviewed_on": "2026-12-09",
-      "sha256": "24ca204173e21dfba5d6cc2953d91a3fc7607d88384e7215d6bdce795ef840c9",
+      "sha256": "66abd52f723501475cc790ab3c12ba73d098a7343a871f43fc751f919e46b228",
       "status": "EXPERIMENTAL",
       "task": "round 55 gave the note about who is looking its own key and left the next hole open: both private halves sat in one home directory, and nothing in the tree said who held which, so a reader comparing the two ids had to take the operator's word for who was behind them -- two keys, one custodian, and no record of a handover that either party could not have written alone",
       "verdict": "UNVERIFIED",
