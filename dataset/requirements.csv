@@ -77,14 +77,14 @@ R75,cite/cite.py,6f251b29cb1de5033abb618540a584bbb1a5376c79128075bab5fcbd196c372
 R76,converge.py,0727d0cb9c37c94e50086426ddd750fc4a5364f979c04879dc1442ad03ced0cd,UNVERIFIED,python converge.py --selftest
 R77,reports/sign.py,0e46ef736fd343ce1fc5c60d399bd830abfa05ba053c7835ee574f8597879078,UNVERIFIED,python reports/sign.py --verify reports/ORB-REPORT-0001.json
 R78,workflows/audit.py,d57fde1822feff504b89216423d1e883e70812398c3b95427ae2408b02e958b7,UNVERIFIED,python workflows/audit.py --selftest
-R79,release/loop.py,6669ad64cdb333b9df9efa7ee355039ab26ff0a749b9cb5e9d287b9f3efc1add,UNVERIFIED,python release/loop.py --selftest
-R80,release/loop.py,6669ad64cdb333b9df9efa7ee355039ab26ff0a749b9cb5e9d287b9f3efc1add,UNVERIFIED,python release/loop.py --check
+R79,release/loop.py,0dd239db7b32530c687608390bdec3330bd61e05f196c03cac54f4a39005c664,UNVERIFIED,python release/loop.py --selftest
+R80,release/loop.py,0dd239db7b32530c687608390bdec3330bd61e05f196c03cac54f4a39005c664,UNVERIFIED,python release/loop.py --check
 R81,publish/freeze.py,35f00160ad8c5260df7904347a51380fcdb4a6c54cb6ebd8b646dc4efceb0ada,UNVERIFIED,python publish/freeze.py --selftest
-R82,release/loop.py,6669ad64cdb333b9df9efa7ee355039ab26ff0a749b9cb5e9d287b9f3efc1add,UNVERIFIED,python release/loop.py --check
+R82,release/loop.py,0dd239db7b32530c687608390bdec3330bd61e05f196c03cac54f4a39005c664,UNVERIFIED,python release/loop.py --check
 R83,ip/claims.py,21747f6d4cae1147d0a3e74cad81a5844fbea2f2361e23cecb98824462490936,UNVERIFIED,python ip/claims.py --selftest
-R84,release/loop.py,6669ad64cdb333b9df9efa7ee355039ab26ff0a749b9cb5e9d287b9f3efc1add,UNVERIFIED,python release/loop.py --selftest
+R84,release/loop.py,0dd239db7b32530c687608390bdec3330bd61e05f196c03cac54f4a39005c664,UNVERIFIED,python release/loop.py --selftest
 R85,release/reread.py,9b7aac3ddbfb4c11cdfc07833fef26840fa8660668bf59bb182b71bd5005271c,UNVERIFIED,python release/reread.py --selftest
-R86,release/loop.py,6669ad64cdb333b9df9efa7ee355039ab26ff0a749b9cb5e9d287b9f3efc1add,UNVERIFIED,python release/loop.py --check
+R86,release/loop.py,0dd239db7b32530c687608390bdec3330bd61e05f196c03cac54f4a39005c664,UNVERIFIED,python release/loop.py --check
 R87,release/reread.py,9b7aac3ddbfb4c11cdfc07833fef26840fa8660668bf59bb182b71bd5005271c,UNVERIFIED,python release/reread.py --selftest
 R88,release/reread.py,9b7aac3ddbfb4c11cdfc07833fef26840fa8660668bf59bb182b71bd5005271c,UNVERIFIED,python release/reread.py --selftest
 R89,release/reread.py,9b7aac3ddbfb4c11cdfc07833fef26840fa8660668bf59bb182b71bd5005271c,UNVERIFIED,python release/reread.py --selftest
@@ -94,7 +94,7 @@ R92,release/recompute.py,a10295d00318e751289232c682b94ba85e7e1507fee4761e5204dbf
 R93,release/reading_spec.py,adf8cda473617a2f51d61c70402a1b5df5d9221060be08da9637244a55397c9d,UNVERIFIED,python release/recompute.py --selftest
 R94,release/dispute.py,6501b4bb918286658315637e4f58ead25f995a13c561745395091192b6125358,UNVERIFIED,python release/dispute.py --selftest
 R95,release/dispute-intake.py,dcfa336ef231e2a6371f4aa24dec2cce8951e25554b3a80115cc4981fc6c8a58,UNVERIFIED,python release/dispute-intake.py --selftest
-R96,release/dispute-answer.py,ae2aa93cfafd936783347f4faea7f3df954ca058f16b77030159572c1935532e,UNVERIFIED,python release/dispute-answer.py --selftest
+R96,release/dispute-answer.py,5f8b8cadcc003b1f42ec7614707b38297836f4413a316c7ae021b7a69f9dd9de,UNVERIFIED,python release/dispute-answer.py --selftest
 R97,release/dispute.py,6501b4bb918286658315637e4f58ead25f995a13c561745395091192b6125358,UNVERIFIED,python release/dispute.py --selftest
 R98,release/dispute.py,6501b4bb918286658315637e4f58ead25f995a13c561745395091192b6125358,UNVERIFIED,python release/dispute.py --selftest
 R99,release/dispute.py,6501b4bb918286658315637e4f58ead25f995a13c561745395091192b6125358,UNVERIFIED,python release/dispute.py --selftest
