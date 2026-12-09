@@ -2,18 +2,18 @@
  "schema": "orb.release-loop/2",
  "measured_from": "git log --pretty=%H\\t%ct\\t%s",
  "counted": "closed rounds only: a round the log shows as still moving is printed and not written",
- "closed_rounds": 17,
- "commits": 199,
- "overhead_commits": 126,
- "overhead_share": 63.3,
+ "closed_rounds": 18,
+ "commits": 205,
+ "overhead_commits": 131,
+ "overhead_share": 63.9,
  "kinds_total": {
-  "work": 73,
-  "bind": 22,
-  "freeze": 21,
-  "census": 62,
+  "work": 74,
+  "bind": 24,
+  "freeze": 23,
+  "census": 63,
   "render": 21
  },
- "tail_commits": 31,
+ "tail_commits": 36,
  "rounds": [
   {
    "round": 13,
@@ -285,6 +285,22 @@
    },
    "seconds": 483,
    "overhead": 11,
+   "tail": 5
+  },
+  {
+   "round": 30,
+   "commits": 6,
+   "first": 1796777863,
+   "last": 1796777980,
+   "kinds": {
+    "work": 1,
+    "bind": 2,
+    "freeze": 2,
+    "census": 1,
+    "render": 0
+   },
+   "seconds": 117,
+   "overhead": 5,
    "tail": 5
   }
  ]
