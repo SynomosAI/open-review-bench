@@ -548,3 +548,23 @@ checkout that cannot see the frozen commit says so.
 The cost is stated where the rule is: an append-only edit of our own lines is no longer caught by bytes. The
 gain is that an outside person filing an issue cannot turn this repository's CI red, and that a freeze is no
 longer something a stranger's schedule can move.
+
+## Round 66 - the two readings of "which round", and why neither wins
+
+A commit that names no round has been counted into a round by its position since round 64, and that was
+always a reading of a list rather than of the commit. Round 66 adds the second reading and publishes the
+difference.
+
+The second reading is the census: the first ledger line whose frozen commit contains this one, and the round
+that line's note says was over. It is accepted only when the previous named census is at most one round
+away. It answers `open end` past the last one, and where the ledger is several rounds wide it names the width
+and refuses to choose.
+
+Where the two disagree, the disagreement goes into `boundary_drift` -- commit, round counted, round frozen
+into, and the census pair that says so. `check()` refuses a file that is missing that list, that omits a
+drifted commit, that names a commit which no longer drifts, or that is in another order. Read the list and
+you can argue with a single line; read a count and you can only trust it.
+
+The finding: 91 of 105 bracketable commits were counted into an earlier round than the one that froze them,
+62 in round 37, which is the span covering rounds 38 to 47. A dispute about "which round was this commit in"
+now has a place to land that is not a paragraph in a report.

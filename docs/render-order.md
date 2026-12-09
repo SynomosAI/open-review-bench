@@ -1623,3 +1623,34 @@ frozen commit says so instead of passing. Three self-checks cover the three outc
 What it costs: an edit to `REPORTS.md` that only appends -- deleting one of our own lines and writing two
 others, say -- is no longer caught by bytes. What it buys: an outside person opening an issue can no longer
 turn this repository's CI red, and the freeze stops being something a stranger's schedule can move.
+
+## Round 66 -- the commit that named no round gets a second reader
+
+Round 65 ended with a list of 118 commits that name no round anywhere, and was honest about what that was
+worth: a list of commits that cannot be placed is the same question written 118 times. This round asks the
+other record in the tree -- the census ledger -- where each of them landed.
+
+The derivation is arithmetic, not prose. `git rev-list <census commit>` answers whether a census contains a
+commit, so for every unnumbered commit the instrument finds the first census that contains it, and the note
+on that ledger line says which round was over. The answer is accepted only where the census before it is at
+most one round away; past the last named census it says `open end`; where the ledger skips several rounds it
+says how many rounds wide the gap is and refuses to pick one. Ancestry also replaced order here: an earlier
+draft read "the first census after this line" off a date-ordered log and attributed forty-odd round-37
+commits to round 41, because a commit whose date is older than its parent's sits in the wrong place in that
+order. Ancestry cannot be skewed by a clock.
+
+What it found is the point of the round. Of the 118, 105 are bracketed and 13 are not. Of the 105, 14 land in
+the round they were counted into, and 91 do not -- 62 of those in round 37 alone, which is the span that
+swallowed rounds 38 to 47 because those ten never named themselves in a commit subject. So round 64's number
+was not wrong about how many unnumbered commits there were; the attribution was wrong about where they were,
+and it was wrong in one direction: the count carried ten rounds of history inside one round's envelope.
+
+`publish/release-loop.json` now carries `boundary_drift`, one row per disagreeing commit with both rounds and
+the interval between them, sorted by round then sha. `check()` refuses a file with no drift list, a drifted
+commit the file does not name, a named commit that no longer drifts, and a list in another order. The
+instrument does not choose between the two readings, and that is deliberate: "the round a commit's date put
+it in" and "the round it was frozen into" are both true of the same commit, and a reader who wants one of
+them can count from the rows.
+
+loop.py self-test 53 -> 60/60. The four new fixture cases run on a temporary repository with a ledger that
+names its rounds, so the derivation is proven on ancestry rather than on a hand-written log.

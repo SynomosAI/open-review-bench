@@ -270,3 +270,20 @@ the end of the push: an outside run record for the conformance corpus at commit 
 the key material in this directory and it does not recompute `orb-read` or `orb-wait`; it points at a commit,
 which is checkable, and says what was run, which is a claim. The census was retaken so that the line is
 inside a freeze rather than outside one.
+
+## Where a commit landed, and what that says about the instrument
+
+The census ledger is signed here for a reason that round 66 made concrete: it is the only record in the tree
+that says at the same time which commit the tree was and which round was over, and it is what lets an
+unnumbered commit be placed without reading a subject line. `git rev-list <census commit>` needs no key and no
+trust; the note on the ledger line needs the ledger to be the one that was frozen.
+
+What the second reading shows is uncomfortable and belongs here rather than in a footnote: 91 of the 105
+commits that could be bracketed landed in a later round than the one their date put them in, and 62 of those
+landed in round 37's envelope because rounds 38 to 47 never named themselves. The key material in this
+directory is not what is at stake in that; what is at stake is that a reading taken from a date order and a
+reading taken from a freeze disagree about a third of the commits, and both are checkable.
+
+The fix is available and has not been made: counting commits by the census they were frozen into would move
+round boundaries for ten rounds of history and change every number this project has published about its own
+overhead. That is a decision, not a refactor, and it is written down here as one.
