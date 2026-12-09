@@ -77,9 +77,9 @@ R75,cite/cite.py,6f251b29cb1de5033abb618540a584bbb1a5376c79128075bab5fcbd196c372
 R76,converge.py,150f981091b9e2ee9051431b85c0b54b3c050af30fce1d4bc03cc0c3d67482c2,UNVERIFIED,python converge.py --selftest
 R77,reports/sign.py,0e46ef736fd343ce1fc5c60d399bd830abfa05ba053c7835ee574f8597879078,UNVERIFIED,python reports/sign.py --verify reports/ORB-REPORT-0001.json
 R78,workflows/audit.py,d57fde1822feff504b89216423d1e883e70812398c3b95427ae2408b02e958b7,UNVERIFIED,python workflows/audit.py --selftest
-R79,release/loop.py,40797aaf11cd7922a0d11159479fa0038167416a94e6351fcc95dded953adb41,UNVERIFIED,python release/loop.py --selftest
-R80,release/loop.py,40797aaf11cd7922a0d11159479fa0038167416a94e6351fcc95dded953adb41,UNVERIFIED,python release/loop.py --check
+R79,release/loop.py,13e3191bd64a86866cfbc2f410c2866f26816881def31104cd4df3218e4c4457,UNVERIFIED,python release/loop.py --selftest
+R80,release/loop.py,13e3191bd64a86866cfbc2f410c2866f26816881def31104cd4df3218e4c4457,UNVERIFIED,python release/loop.py --check
 R81,publish/freeze.py,35f00160ad8c5260df7904347a51380fcdb4a6c54cb6ebd8b646dc4efceb0ada,UNVERIFIED,python publish/freeze.py --selftest
-R82,release/loop.py,40797aaf11cd7922a0d11159479fa0038167416a94e6351fcc95dded953adb41,UNVERIFIED,python release/loop.py --check
-R83,ip/ip.py,19e9b3eb656cca073a110a63d999faf55f2433a032fa4c6364c1b52d6ac180b6,UNVERIFIED,python ip/ip.py --selftest
+R82,release/loop.py,13e3191bd64a86866cfbc2f410c2866f26816881def31104cd4df3218e4c4457,UNVERIFIED,python release/loop.py --check
+R83,ip/claims.py,21747f6d4cae1147d0a3e74cad81a5844fbea2f2361e23cecb98824462490936,UNVERIFIED,python ip/claims.py --selftest
 R84,release/loop.py,13e3191bd64a86866cfbc2f410c2866f26816881def31104cd4df3218e4c4457,UNVERIFIED,python release/loop.py --selftest

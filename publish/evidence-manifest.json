@@ -27,8 +27,8 @@
   {
    "role": "input",
    "path": "requirements/requirements.json",
-   "sha256": "b9126db011ba56cdd6049f88d75fa867c6072c4aa7f07d4c9e3d68e10e5c65ca",
-   "bytes": 212394
+   "sha256": "36d7a7336ee69f5391883f1232750df40439ff9966be3a0a12fe38533757da62",
+   "bytes": 213415
   },
   {
    "role": "input",
@@ -45,13 +45,13 @@
   {
    "role": "input",
    "path": "interop/engines/foreign-minimal.json",
-   "sha256": "91b6d30b9f207b6d5a4cc7910058c1c692a707164f485663e6b34da65bef7bff",
+   "sha256": "5ba304434243946872c0a5baaa436a7cd322c58494398f73579bc4936bf54d14",
    "bytes": 2158
   },
   {
    "role": "input",
    "path": "interop/engines/orb-adapter.json",
-   "sha256": "1a5d4558c417c30368a8d2087e927c1295f39f8f64edfe073919fcc16f8a03ab",
+   "sha256": "0a59d904e9ad6a1d16e950c3a08d576d0ad760cad626e23674a907f722608487",
    "bytes": 2581
   },
   {
@@ -117,25 +117,25 @@
   {
    "role": "output",
    "path": "diagnose/self_diagnosis_report.json",
-   "sha256": "b31fc77c3a4ca7c70e235e77f39d54fe2da34c43dcb0426ddc761485787fa684",
-   "bytes": 4191
+   "sha256": "07d55d9fd6212e616587e200237cb2299f629fd79d2debedeb615c416df278d3",
+   "bytes": 3678
   },
   {
    "role": "output",
    "path": "diagnose/self_diagnosis_report.md",
-   "sha256": "1e05d6a9a53b11e78db95ad4c3b0f01cc45043502ec61c1eb57caefcd804eb05",
-   "bytes": 1557
+   "sha256": "fbb4b1a898c395d599b4640b9efd474445fc9f012575f519c5914318eab633c6",
+   "bytes": 1456
   },
   {
    "role": "output",
    "path": "diagnose/capability_gap_registry.json",
-   "sha256": "c89679764164e4789917a3552545935913fbb90b51dfd08f6451709d563b4151",
-   "bytes": 903
+   "sha256": "445e4dfbba40a8ea25c4f2ccf7a5ec08714e6c3daa2a049ff3eaa5177f1c1bad",
+   "bytes": 474
   },
   {
    "role": "output",
    "path": "interop/merged.json",
-   "sha256": "6792da88706fa1e56ab8747928912f482859cfd97f471de129bb19bf3664bde7",
+   "sha256": "1836f031a4a71e8254742d39bb740a83bfb95d0bce2ba0a04b1c919acc1d422c",
    "bytes": 344
   },
   {
@@ -193,5 +193,5 @@
    "bytes": 30008
   }
  ],
- "manifest_digest": "sha256:76717b0adfb392e3"
+ "manifest_digest": "sha256:740cadab0d45ebd1"
 }
