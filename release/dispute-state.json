@@ -49,5 +49,11 @@
   "says": "no open dispute",
   "signed_answers": 0,
   "supplements": 0,
-  "supplements_at_cap": 0
+  "supplements_at_cap": 0,
+  "witness": {
+    "anchor_sha256": "0d1f135d60f40285",
+    "at": "2026-12-09",
+    "lines": 1,
+    "where": "git:zhaoxinghua09-cell/ai-seats-bridge outbox/20261206_322_orb-zero-outside_muse.md"
+  }
 }

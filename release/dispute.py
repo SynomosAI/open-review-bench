@@ -489,6 +489,16 @@ def custody_module():
     return mod
 
 
+def witness_module():
+    """Round 59: the log of where the anchor's head was published, read the same way as the rest."""
+    import importlib.util
+    path = os.path.join(HERE, "witness.py")
+    spec = importlib.util.spec_from_file_location("orb_witness", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def verify_published(row, rec):
     """(ok, why): the answer's signature holds, over this answer, and names the key we publish.
 
@@ -857,6 +867,10 @@ def render(today=None):
     # Round 58: and the anchor it was written under. The chain can be shortened without the state noticing,
     # because the state is about the chain it read; the anchor is what says how long that chain was.
     st["anchor"] = cust.anchor_summary(cust.load_anchor())
+    # Round 59: and the witness line it was written under -- where the head had been published when this
+    # state was made.
+    wm = witness_module()
+    st["witness"] = wm.summary(wm.rows_from())
     io.open(STATE, "w", encoding="utf-8", newline="\n").write(
         json.dumps(st, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
     parts = cred.split()
@@ -886,6 +900,10 @@ def check():
     out.extend(cust.chain_problems(crows))
     anchor = cust.load_anchor()
     out.extend(cust.anchor_problems(crows, anchor))
+    # Round 59: and the head has to have gone somewhere outside, in a way the log of where holds up.
+    wm = witness_module()
+    wrows = wm.rows_from()
+    out.extend(wm.witness_problems(anchor, cust.ANCHOR, wrows))
     now = cust.summary(crows)
     if now["answering"] == now["standing"]:
         out.append("one key holds both the answering and the standing role (%s): the two jobs the last two "
@@ -922,6 +940,10 @@ def check():
         out.append("the state was written under anchor %r and the anchor in the tree is %r: the chain it "
                    "describes is not the chain that was signed for" % (st.get("anchor"),
                                                                        cust.anchor_summary(anchor)))
+    if st.get("witness") != wm.summary(wrows):
+        out.append("the state was written under witness %r and the witness log now says %r: the head it was "
+                   "rendered against is not the head that was published"
+                   % (st.get("witness"), wm.summary(wrows)))
     return out
 
 
@@ -1229,6 +1251,16 @@ def selftest():
       and anchor["sigs"]["answering"]["key_id"] != anchor["sigs"]["standing"]["key_id"])
     c("the state a render writes carries the anchor it was written under",
       "anchor" in json.load(io.open(STATE, encoding="utf-8")))
+
+    # Round 59: the head has to have been published somewhere, and the log of where has to hold up.
+    wm = witness_module()
+    wrows = wm.rows_from()
+    c("the anchor's head is recorded as published outside this repository",
+      bool(wrows) and wm.witness_problems(anchor, cust.ANCHOR, wrows) == [])
+    c("and the place it names is not a path in this checkout",
+      bool(wrows) and (wrows[-1]["where"].startswith("git:") or "://" in wrows[-1]["where"]))
+    c("the state a render writes carries the witness line it was written under",
+      "witness" in json.load(io.open(STATE, encoding="utf-8")))
 
     # Round 50: naming a document and reading it are different claims, so the answer says what each
     # piece did to the conclusion. Two outcomes, and a "changed" that points at nothing is refused.

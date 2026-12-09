@@ -365,6 +365,8 @@ def check_ledger(ledger_path, key_path, rev_path=None, today=None, standing_pub_
     if os.path.exists(cpath):
         facts.extend(custody_facts(cpath, kid, standing_pub_path, key_path, as_of=today))
         facts.extend(anchor_facts(cpath, as_of=today))
+        facts.extend(witness_facts(os.path.join(os.path.dirname(os.path.abspath(cpath)), ANCHOR_NAME),
+                                   as_of=today))
     return facts, len(settled)
 
 
@@ -409,6 +411,95 @@ def _custody_day(text):
 
 def default_anchor_path(custody_path):
     return os.path.join(os.path.dirname(os.path.abspath(custody_path)), ANCHOR_NAME)
+
+
+# Round 59: the head, published somewhere that is not this repository, and the log of where.
+WITNESS_NAME = "witness.jsonl"
+WITNESS_MAX_DAYS = 365
+
+
+def default_witness_path(anchor_path):
+    return os.path.join(os.path.dirname(os.path.abspath(anchor_path)), WITNESS_NAME)
+
+
+def _witness_line(counts, heads, until, sha, where, at):
+    return ("orb-anchor v1 answering=%s:%s standing=%s:%s until=%s anchor=%s where=%s at=%s"
+            % (counts.get("answering"), heads.get("answering"), counts.get("standing"), heads.get("standing"),
+               str(until or "").strip(), str(sha or "")[:32], str(where or "").strip(), str(at or "").strip()))
+
+
+def witness_facts(anchor_path, as_of=None):
+    """Whether the head in the tree has been published outside it, and whether its history holds.
+
+    The check never reaches the network. Naming the outside copy is the point: a reader with a network
+    compares, a reader without one still learns whether the tree's own story about its head is consistent.
+    """
+    facts = []
+    as_of = str(as_of or "").strip() or __import__("datetime").datetime.now().strftime("%Y-%m-%d")
+    wpath = default_witness_path(anchor_path)
+    try:
+        a = json.load(open(anchor_path, encoding="utf-8"))
+    except Exception as e:
+        return [{"fact": "the anchor the witness log is about can be read", "ok": False, "why": str(e)}]
+    if not os.path.exists(wpath):
+        return [{"fact": "the head in the tree has been published somewhere outside it", "ok": False,
+                 "why": "no %s beside the anchor: an anchor nobody outside has ever seen is a promise the "
+                        "promiser can keep editing" % WITNESS_NAME}]
+    rows = []
+    try:
+        for line in open(wpath, encoding="utf-8"):
+            if line.strip():
+                rows.append(json.loads(line))
+    except Exception as e:
+        return [{"fact": "the witness log can be read", "ok": False, "why": "%s: %s" % (wpath, e)}]
+    roles = a.get("roles") if isinstance(a.get("roles"), dict) else {}
+    counts = {role: (roles.get(role) or {}).get("count") for role in CUSTODY_ROLES}
+    heads = {role: str((roles.get(role) or {}).get("head") or "") for role in CUSTODY_ROLES}
+    digest = hashlib.sha256(open(anchor_path, "rb").read()).hexdigest()
+
+    last = rows[-1] if rows else None
+    told_counts = (last or {}).get("counts") or {}
+    told_heads = (last or {}).get("heads") or {}
+    where = str((last or {}).get("where") or "")
+    ok = (last is not None and told_counts == counts and told_heads == heads
+          and (where.startswith("git:") or "://" in where) and str((last or {}).get("at") or ""))
+    facts.append({"fact": "the head in the tree has been published somewhere outside it", "ok": bool(ok),
+                  "why": ("last published %s at %s" % (where or "(nowhere)", (last or {}).get("at") or "(no day)")
+                          if last is not None else "the witness log is empty")})
+    facts.append({"fact": "the last witness line is about the anchor that is in the tree",
+                  "ok": bool(last is not None and str(last.get("anchor_sha256") or "") == digest
+                             and str(last.get("until") or "") == str(a.get("until") or "")),
+                  "why": "witness pins %s, the file hashes to %s"
+                         % (str((last or {}).get("anchor_sha256") or "")[:16], digest[:16])})
+    short, same = [], []
+    high = {}
+    seen_head = {}
+    for i, r in enumerate(rows, 1):
+        for role in CUSTODY_ROLES:
+            c_ = (r.get("counts") or {}).get(role)
+            h_ = str((r.get("heads") or {}).get(role) or "")
+            if not isinstance(c_, int):
+                short.append("line %d gives the %s length as %r" % (i, role, c_))
+                continue
+            if role in high and c_ < high[role]:
+                short.append("line %d reports %d %s line(s), fewer than line %d's %d"
+                             % (i, c_, role, i - 1, high[role]))
+            if (role, c_) in seen_head and seen_head[(role, c_)] != h_:
+                same.append("line %d reports a second head for %d %s line(s)" % (i, c_, role))
+            high[role] = max(high.get(role, c_), c_)
+            seen_head[(role, c_)] = h_
+    facts.append({"fact": "the witness log never reports a shorter chain than it did before",
+                  "ok": not short, "why": "; ".join(short[:3]) if short else
+                  "counts only ever rise, role by role"})
+    facts.append({"fact": "the witness log gives one head per length",
+                  "ok": not same, "why": "; ".join(same[:3]) if same else
+                  "the same length is always the same chain"})
+    d_at, d_now = _custody_day((last or {}).get("at")), _custody_day(as_of)
+    age_ok = d_at is not None and d_now is not None and (d_now - d_at).days <= WITNESS_MAX_DAYS
+    facts.append({"fact": "the head has been republished within the last %d days" % WITNESS_MAX_DAYS,
+                  "ok": age_ok,
+                  "why": "last published %s, asked about %s" % ((last or {}).get("at") or "(never)", as_of)})
+    return facts
 
 
 def _role_rows(rows, role):
@@ -1051,12 +1142,22 @@ def selftest():
             open(cpath, "w", encoding="utf-8", newline="\n").write(
                 "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in rows))
             apath = default_anchor_path(cpath)
+            wpath = default_witness_path(apath)
             if anchor == "none":
                 if os.path.exists(apath):
                     os.unlink(apath)
+                if os.path.exists(wpath):
+                    os.unlink(wpath)
             else:
                 a = anchor if isinstance(anchor, dict) else _auto_anchor(rows, as_of)
                 open(apath, "w", encoding="utf-8", newline="\n").write(json.dumps(a, sort_keys=True) + "\n")
+                counts = {role: (a["roles"].get(role) or {}).get("count") for role in CUSTODY_ROLES}
+                heads = {role: str((a["roles"].get(role) or {}).get("head") or "") for role in CUSTODY_ROLES}
+                wsha = hashlib.sha256(open(apath, "rb").read()).hexdigest()
+                w = {"at": a["at"], "where": "git:someone/bridge", "until": a["until"],
+                     "counts": counts, "heads": heads, "anchor_sha256": wsha}
+                w["line"] = _witness_line(counts, heads, a["until"], wsha, w["where"], w["at"])
+                open(wpath, "w", encoding="utf-8", newline="\n").write(json.dumps(w, sort_keys=True) + "\n")
             put([sign(row)])
             return check_ledger(ledger, pub_path, None, as_of, standing_pub, cpath)[0]
 
@@ -1132,6 +1233,35 @@ def selftest():
         c("an anchor that has run out is refused even when the chain matches it",
           any(not f["ok"] and "stopped speaking" in f["why"]
               for f in cc(base, as_of="2027-12-10", anchor=_anchor_with(base, "2026-12-09", "2027-06-01"))))
+
+        # Round 59: the head published outside, and the log of where.
+        def _after(mutate, as_of="2026-12-09"):
+            cc(base, as_of=as_of)
+            mutate()
+            put([sign(row)])
+            return check_ledger(ledger, pub_path, None, as_of, None, cpath)[0]
+
+        c("a chain with its anchor and its witness line passes the independent verifier",
+          all(f["ok"] for f in cc(base)))
+        c("and the verifier says where the head was published",
+          any("last published git:someone/bridge" in f["why"] for f in cc(base)))
+        c("a witness log that later reports a shorter chain is refused",
+          any(not f["ok"] and "fewer than" in f["why"]
+              for f in _after(lambda: open(default_witness_path(default_anchor_path(cpath)), "a",
+                                           encoding="utf-8").write(json.dumps(
+                  {"at": "2026-12-10", "where": "git:someone/bridge", "until": "2027-12-09",
+                   "counts": {"answering": 0, "standing": 0}, "heads": {"answering": "", "standing": ""},
+                   "anchor_sha256": "0" * 64}) + "\n"))))
+        c("an anchor rewritten after it was witnessed is refused",
+          any(not f["ok"] and "the file hashes to" in f["why"]
+              for f in _after(lambda: open(default_anchor_path(cpath), "a",
+                                          encoding="utf-8").write("\n"))))
+        c("a head nobody republished for a year is refused",
+          any(not f["ok"] and "republished within" in f["fact"]
+              for f in cc(base, as_of="2028-01-02", anchor=_auto_anchor(base, "2026-12-09"))))
+        c("a tree with no witness log is refused",
+          any(not f["ok"] and "no witness.jsonl" in f["why"] for f in _after(
+              lambda: os.unlink(default_witness_path(default_anchor_path(cpath))))))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
