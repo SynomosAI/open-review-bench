@@ -97,7 +97,36 @@ def git_changes(commits):
     return out
 
 
-def led_to_problems(rows, changes):
+def diff_fingerprint(commit, path):
+    """What that commit did to that file: lines added, lines removed, and the blob it left behind."""
+    num = subprocess.run(["git", "show", "--numstat", "--pretty=format:", commit, "--", path],
+                         cwd=ROOT, capture_output=True, text=True)
+    if num.returncode != 0 or not num.stdout.strip():
+        return None
+    added = removed = 0
+    for line in num.stdout.splitlines():
+        parts = line.split("\t")
+        if len(parts) >= 2 and parts[0].isdigit() and parts[1].isdigit():
+            added += int(parts[0])
+            removed += int(parts[1])
+    blob = subprocess.run(["git", "rev-parse", "%s:%s" % (commit, path)],
+                          cwd=ROOT, capture_output=True, text=True)
+    sha = blob.stdout.strip()[:12] if blob.returncode == 0 else ""
+    return {"added": added, "removed": removed, "file_sha": sha}
+
+
+def fingerprints(rows):
+    """Ask git about every (commit, file) the ledger actually names."""
+    out = {}
+    for r in rows:
+        led = r.get("led_to")
+        if isinstance(led, dict) and led.get("commit") and led.get("file"):
+            key = (str(led["commit"]).strip(), str(led["file"]).strip().replace("\\", "/"))
+            out[key] = diff_fingerprint(*key)
+    return out
+
+
+def led_to_problems(rows, changes, facts=None):
     """Pure: an answer either points at the change it caused, or says in words that there was none."""
     out = []
     for i, r in enumerate(rows, 1):
@@ -120,6 +149,24 @@ def led_to_problems(rows, changes):
                 out.append("dispute line %d says it led to %s, and commit %r touched %r instead: an answer "
                            "that points at the wrong file is a correction nobody can find"
                            % (i, f, c, sorted(touched)[:4]))
+                continue
+            else:
+                want = (facts or {}).get((c, f))
+                if want is None:
+                    out.append("dispute line %d names %s in %r and nothing was computed for it" % (i, f, c))
+                    continue
+                for k in ("added", "removed", "file_sha"):
+                    if led.get(k) in (None, ""):
+                        out.append("dispute line %d says it led to a change and has no %s: naming the file "
+                                   "is not saying what changed in it" % (i, k))
+                        break
+                else:
+                    if (led["added"], led["removed"], led["file_sha"]) != \
+                            (want["added"], want["removed"], want["file_sha"]):
+                        out.append("dispute line %d records %r/-%r at %r, and git says %r/-%r at %r: a "
+                                   "fingerprint that does not recompute is a citation, not a change"
+                                   % (i, led["added"], led["removed"], led["file_sha"],
+                                      want["added"], want["removed"], want["file_sha"]))
         elif isinstance(led, str):
             if not led.startswith("none:"):
                 out.append("dispute line %d has led_to %r: neither a {commit, file} nor 'none: <reason>'"
@@ -144,6 +191,10 @@ def state_of(rows, credential, today):
     op = open_ones(rows)
     return {"as_of": credential, "checked_on": today, "disputes": len(rows), "open": len(op),
             "open_ids": [r.get("credential") for r in op],
+            "changed_lines": {"added": sum(int((r.get("led_to") or {}).get("added") or 0) for r in rows
+                                           if isinstance(r.get("led_to"), dict)),
+                              "removed": sum(int((r.get("led_to") or {}).get("removed") or 0) for r in rows
+                                             if isinstance(r.get("led_to"), dict))},
             "says": "no open dispute" if not op else "%d open dispute(s)" % len(op)}
 
 
@@ -178,7 +229,7 @@ def check():
     commits = sorted({r["led_to"]["commit"] for r in rows
                       if isinstance(r.get("led_to"), dict) and str(r["led_to"].get("commit", "")).strip()})
     if commits:
-        out.extend(led_to_problems(rows, git_changes(commits)))
+        out.extend(led_to_problems(rows, git_changes(commits), fingerprints(rows)))
     if not os.path.exists(STATE):
         return out + ["no dispute state: an empty ledger with no record of when it was read is an "
                       "empty file"]
@@ -228,13 +279,22 @@ def selftest():
     c("a settled line with no author is refused", settled_problems([settled]) != [])
     c("a settled line whose claim was rewritten is refused",
       settled_problems([dict(answered, claim=good["claim"] + " (and the count is fine)")]) != [])
-    fixed = dict(answered, led_to={"commit": "abc1234def56", "file": "release/reread.py"})
+    fixed = dict(answered, led_to={"commit": "abc1234def56", "file": "release/reread.py",
+                                   "added": 12, "removed": 3, "file_sha": "0123456789ab"})
+    fact = {("abc1234def56", "release/reread.py"): {"added": 12, "removed": 3, "file_sha": "0123456789ab"}}
     c("an answer that names the change it caused is accepted",
-      led_to_problems([fixed], {"abc1234def56": {"release/reread.py", "docs/x.md"}}) == [])
+      led_to_problems([fixed], {"abc1234def56": {"release/reread.py", "docs/x.md"}}, fact) == [])
     c("an answer pointing at the wrong file is refused",
-      led_to_problems([fixed], {"abc1234def56": {"docs/x.md"}}) != [])
+      led_to_problems([fixed], {"abc1234def56": {"docs/x.md"}}, fact) != [])
     c("a settled line with no led_to is refused",
       settled_problems([dict(answered, led_to="")]) != [])
+    c("a named change with no line counts is refused",
+      led_to_problems([dict(fixed, led_to={"commit": "abc1234def56", "file": "release/reread.py"})],
+                      {"abc1234def56": {"release/reread.py"}}, fact) != [])
+    c("a fingerprint that does not recompute is refused",
+      led_to_problems([dict(fixed, led_to={"commit": "abc1234def56", "file": "release/reread.py",
+                                           "added": 1, "removed": 3, "file_sha": "0123456789ab"})],
+                      {"abc1234def56": {"release/reread.py"}}, fact) != [])
     c("an answer that says nothing changed needs a reason",
       led_to_problems([dict(answered, led_to="none: ")], {}) != [])
 

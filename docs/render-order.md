@@ -317,3 +317,34 @@ without claiming a change. The repository's own ledger came out of it with zero 
 **What this does not do.** It proves the commit touched the file, not that the change was caused by this
 dispute or that it fixed anything. A person can cite an unrelated commit that happened to touch the same file.
 The verdict stays UNVERIFIED, and this is the specific reason it does.
+
+
+## What the change was
+
+`led_to` proved that a commit touched a file. It could not tell a commit that happened to touch it from one
+that changed it, because "touched" is a true statement about a list of paths.
+
+So the named change now carries three numbers, taken by `dispute-answer.py` and recomputed by
+`dispute.py --check`:
+
+    {"commit": "fea2187e", "file": "release/dispute-intake.py",
+     "added": 186, "removed": 0, "file_sha": "b06bd618a17c"}
+
+`added` and `removed` come from `git show <commit> --numstat -- <file>`, `file_sha` from
+`git rev-parse <commit>:<file>` — the blob the file became. A citation whose numbers do not recompute is
+refused, with both the recorded and the actual values in the reason; a `led_to` that names the file and not
+the change is refused too, because naming the file is not saying what changed in it.
+
+The state file now also carries `changed_lines`, added and removed across every answered dispute. That is
+the number the ledger was missing: whether "we took it seriously" cost one line or a hundred and eighty-six
+is now visible rather than implied.
+
+**Rehearsed against real history on a temp ledger.** The intake fix is `+186/-0` at blob `b06bd618a17c`; an
+answer recording those numbers was accepted; the same answer claiming `+99` was refused with
+"git says 186/-0 at b06bd618a17c"; a `led_to` with the commit and file but no counts was refused. The
+repository's own ledger came out at zero lines.
+
+**What this does not do.** It proves the commit did that to that file. It does not prove the dispute caused
+it, and a person who edits a file for their own reasons can cite that commit afterwards. The fingerprint
+narrows the lie from "any commit touching this path" to "a commit that made exactly this change"; it does not
+close it, and the verdict stays UNVERIFIED for that reason.

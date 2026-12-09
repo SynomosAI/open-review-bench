@@ -65,7 +65,12 @@ The settled line keeps the original claim, its author and its date, and gains `a
 `answered_as_of` (the reading the answer is about), `why`, `claim_sha256` — the digest of the claim as it
 was when answered — and `led_to`, which is either `{"commit": …, "file": …}` or `none: <a sentence>`. The
 commit is checked against git: it has to exist, and it has to be a commit that touched that file. An answer
-that points at the wrong file is a correction nobody can find. `release/dispute.py --check` then refuses three shapes: a settled line with no author, a
+that points at the wrong file is a correction nobody can find.
+
+The named change also carries what the change *was*: `added`, `removed` and `file_sha`, taken by
+`dispute-answer.py` from `git show <commit> --numstat -- <file>` and `git rev-parse <commit>:<file>`.
+`dispute.py --check` recomputes all three and refuses a fingerprint that does not come out the same, so
+citing a commit that happened to touch the file is not enough — the numbers have to be the numbers. `release/dispute.py --check` then refuses three shapes: a settled line with no author, a
 settled line whose `claim_sha256` no longer matches the claim it carries (answering a dispute is not the
 place to rewrite it), and an answer filed twice. `--by` and `--why` are required; the tool has no mode that
 settles quietly.

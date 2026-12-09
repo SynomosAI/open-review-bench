@@ -3498,6 +3498,27 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator, this machine, against this repository's real history on a temp ledger: a commit that touched the named file was accepted, the same commit pointing at an untouched file was refused with the actual file list, a commit git cannot show was refused, and an acknowledged-only answer passed without claiming a change. It proves the commit touched the file, not that the change was caused by the dispute or fixed anything, and the repository's own ledger is still zero lines",
       "verified_on": "2026-12-09"
+    },
+    {
+      "command": "python release/dispute.py --selftest",
+      "deliverable": "release/dispute.py",
+      "history": [
+        {
+          "on": "2026-12-09",
+          "why": "round 46: a correction now records what changed in the file, and the numbers are recomputed against git rather than quoted"
+        }
+      ],
+      "id": "R98",
+      "outcome": "O4",
+      "requirement": "a named correction carries what the change was: added and removed from git show <commit> --numstat -- <file>, and file_sha from git rev-parse <commit>:<file>. release/dispute-answer.py takes the three from git and stores them; release/dispute.py --check recomputes and refuses a fingerprint that does not come out the same (naming recorded and actual values), and refuses a led_to that names the file without the counts. The dispute state now reports changed_lines across every answered dispute, so the size of a fix is a number rather than an impression",
+      "review_scope": "three self-checks in dispute.py pin the fingerprint (no counts is refused, a count that does not recompute is refused, a correct one is accepted) alongside the two earlier refusals for a wrong file and a missing led_to; dispute.py self-test is 16/16 and dispute-answer 14/14, including that a named change git cannot show is refused",
+      "reviewed_on": "2026-12-09",
+      "sha256": "771c156870960b2a8182e19c4c431c515151abc409903b7940357c9455be566f",
+      "status": "EXPERIMENTAL",
+      "task": "led_to proved a commit touched a file, which is a true statement about a list of paths and says nothing about whether that commit changed the thing the answer claims it changed",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine, against this repository's real history on a temp ledger: +186/-0 at blob b06bd618a17c was accepted, the same answer claiming +99 was refused with both values in the reason, and a led_to naming the file with no counts was refused. It proves the commit did that to that file, not that the dispute caused it; the repository's own ledger is still zero lines",
+      "verified_on": "2026-12-09"
     }
   ],
   "verdicts": [
