@@ -47,8 +47,31 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "publish", "release-loop.json")
 
-ROUND = re.compile(r"round\s+(\d+)", re.I)
+# Anchored at the start, and that matters: the log has older commits like "validity: what the test
+# is worth (v2.3, round 35)" — a round number mentioned in a parenthesis, from before this numbering
+# was used for commits. A search anywhere in the subject made round 35 swallow every census commit
+# after it (twenty-three freezes in one round, which is how this was found), and the census-once rule
+# then reported a violation that had never happened.
+ROUND = re.compile(r"^round\s+(\d+)", re.I)
 BIND = ("bound", "re-sign", "resign", "re-bind", "rebind")
+
+# Round 28 measured the loop for the first time: 17 closed rounds, 623 commits, 220 of them the
+# loop, 35.3% — and the single largest slice was the census freeze (76), not the signature (50).
+# The reason is visible in the log: round 28 froze the census four times (v163, v164, v165, v166),
+# because each freeze was taken while the tree still had changes coming. A census says "the tree is
+# this, at this commit"; a second freeze in the same round means the first one was taken too early,
+# and each early freeze costs a commit and a render. So from round 29 a closed round may freeze the
+# census once. Rounds before that are listed by number rather than silently forgiven, because a rule
+# with an unwritten amnesty is a rule nobody can check.
+CENSUS_ONCE_FROM = 29
+GRANDFATHERED = {
+    13: "measured after the fact, not under this rule",
+    22: "measured after the fact, not under this rule",
+    23: "measured after the fact, not under this rule",
+    26: "measured after the fact, not under this rule",
+    27: "measured after the fact, not under this rule",
+    28: "measured after the fact, not under this rule; four freezes in one round is the case that produced the rule",
+}
 
 
 def classify(subject):
@@ -121,6 +144,10 @@ def measure(root=ROOT):
     open_round = rounds[-1]
     commits = sum(r["commits"] for r in closed)
     overhead = sum(r["overhead"] for r in closed)
+    kinds_total = {"work": 0, "bind": 0, "freeze": 0, "census": 0, "render": 0}
+    for r in closed:
+        for k, v in r["kinds"].items():
+            kinds_total[k] = kinds_total.get(k, 0) + v
     doc = {
         "schema": "orb.release-loop/1",
         "measured_from": "git log --pretty=%H\\t%ct\\t%s",
@@ -128,6 +155,7 @@ def measure(root=ROOT):
         "commits": commits,
         "overhead_commits": overhead,
         "overhead_share": round(100.0 * overhead / commits, 1) if commits else 0.0,
+        "kinds_total": kinds_total,
         "rounds": closed,
         "open_round": {k: open_round[k] for k in ("round", "commits", "overhead", "seconds", "first", "last")},
     }
@@ -164,6 +192,12 @@ def check(root=ROOT, path=None):
         elif (h.get("commits"), h.get("overhead")) != (w["commits"], w["overhead"]):
             out.append("round %d: the file says %r commits / %r overhead, the log says %d / %d"
                        % (n, h.get("commits"), h.get("overhead"), w["commits"], w["overhead"]))
+    for r in want["rounds"]:
+        if r["round"] >= CENSUS_ONCE_FROM and r["kinds"]["census"] > 1 \
+                and r["round"] not in GRANDFATHERED:
+            out.append("round %d froze the census %d times: a census says the tree is this, at this "
+                       "commit, so the second freeze was taken while the tree still had changes coming"
+                       % (r["round"], r["kinds"]["census"]))
     return out
 
 
@@ -196,6 +230,8 @@ def selftest():
     c("overhead is the three commits that only move bytes", r[0]["overhead"] == 3)
     c("the work commit is not overhead", r[1]["overhead"] == 1 and r[1]["kinds"]["work"] == 1)
     c("seconds are the span, not the count", r[0]["seconds"] == 200)
+    c("a round number in a parenthesis is not a round start",
+      parse("x\t1\tvalidity: the test is worth (v2.3, round 35)\ny\t2\tcensus v2") == [])
 
     import shutil
     import tempfile
@@ -243,6 +279,31 @@ def selftest():
                                                                  for x in check(repo, path)))
         os.remove(path)
         c("a missing file is refused, not measured", any("missing" in x for x in check(repo, path)))
+
+        # The census-once rule, proven on the same repository: a second freeze in a round from 29 on
+        # is refused, and round 28's four freezes are forgiven by number, not by silence.
+        def freeze_twice(n):
+            for subj in ("round %d: the work" % n, "census v%d" % n, "census v%d again" % n):
+                subprocess.run(["git", "-c", "commit.gpgsign=false", "commit", "-q", "--allow-empty",
+                                "-m", subj], cwd=repo, env=env3, check=True)
+
+        freeze_twice(29)
+        subprocess.run(["git", "-c", "commit.gpgsign=false", "commit", "-q", "--allow-empty",
+                        "-m", "round 30: the next round opens"], cwd=repo, env=env3, check=True)
+        d29 = measure(repo)
+        io.open(path, "w", encoding="utf-8", newline="\n").write(json.dumps(d29) + "\n")
+        c("two census freezes in round 29 are refused by name",
+          any("round 29 froze the census 2 times" in x for x in check(repo, path)))
+        c("the rule reads the log, so the file cannot hide it",
+          [r["kinds"]["census"] for r in d29["rounds"] if r["round"] == 29] == [2])
+        c("rounds before the rule are forgiven by number, not silently",
+          all(n in GRANDFATHERED for n in (13, 22, 23, 26, 27, 28)))
+
+        def kind_totals_ok():
+            t = d29["kinds_total"]
+            return sum(t.values()) == d29["commits"] and t["census"] >= 2 and t["work"] >= 1
+
+        c("the kinds add up to the commits", kind_totals_ok())
     finally:
         shutil.rmtree(d, ignore_errors=True)
 
@@ -262,6 +323,11 @@ def main(argv):
               "%d commits, %d the loop, %.1f%% overhead"
               % (last["round"], last["commits"], last["overhead"], last["seconds"],
                  doc["closed_rounds"], doc["commits"], doc["overhead_commits"], doc["overhead_share"]))
+        k = doc["kinds_total"]
+        print("closed rounds by kind: work %d, census %d, bind %d, freeze %d, render %d — the "
+              "largest single overhead is %s"
+              % (k["work"], k["census"], k["bind"], k["freeze"], k["render"],
+                 max(("census", "bind", "freeze", "render"), key=lambda x: k[x])))
         return 0
     bad = check()
     for b in bad:

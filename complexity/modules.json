@@ -1411,12 +1411,13 @@
       "path": "release",
       "kind": "package",
       "requirements": [
-        "R79"
+        "R79",
+        "R80"
       ],
       "outcomes": [
         "O4"
       ],
-      "purpose": "release/loop.py writes publish/release-loop.json out of the git log: how many commits each round took, how many of those exist only because a signature is bound to bytes (a re-bind, a core re-freeze, a census freeze, a re-render), how many seconds the round spanned. It refuses a file that no longer matches the log, which is the only way a measurement of the loop stays honest while the loop keeps running",
+      "purpose": "release/loop.py writes publish/release-loop.json out of the git log: how many commits each closed round took, how many of those exist only because a signature is bound to bytes (a re-bind, a core re-freeze, a census freeze, a re-render), the totals per kind, and how many seconds the round spanned. It refuses a file that no longer matches the log, and refuses a round from 29 on that freezes the census more than once",
       "why_here": "three rounds wrote the same measurement down as the next round's first task and none of them did it, because the measurement is the one task the round's own overhead displaces. A number that is produced by the plan rather than by intention is the only kind that survives",
       "contracts": [
         "python release/loop.py --check"

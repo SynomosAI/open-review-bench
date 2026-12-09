@@ -1371,7 +1371,7 @@
       "stage": "EXPERIMENTAL",
       "since": "2026-12-09",
       "owner": "the maintainer",
-      "exit_criteria": "two consecutive rounds whose overhead share is measured below the current 35.3%, counted by this tool out of the log rather than by hand",
+      "exit_criteria": "two consecutive rounds whose overhead share, counted by this tool out of the log, is below the 63.0% it measured when it was first able to count correctly",
       "history": [
         {
           "on": "2026-12-09",

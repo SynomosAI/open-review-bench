@@ -2709,11 +2709,11 @@
       "requirement": "Two rounds in a row ended with the same next step: measure the commit, re-sign, re-freeze, re-render cycle. Neither measured it, because the measuring is what the cycle eats. release/loop.py reads the git log, groups commits by the round in their subject, and classifies each one as work or as overhead (bind, freeze, census, render). The file it writes is checked against the log on every run, so a number that stops being true stops being shipped",
       "deliverable": "release/loop.py",
       "command": "python release/loop.py --selftest",
-      "review_scope": "thirteen self-checks: the classifier on the subjects it was written for, a census commit attaching to the round it closes, overhead counted as the commits that only move bytes, seconds as the span rather than the count, a real repository built commit by commit in a temporary directory and measured, a commit added inside the open round not invalidating the file, the closed round then appearing as a round the file is missing, a closed round becoming checkable, an edited closed round refused, and a missing file refused rather than measured. The render plan runs --check and --emit, so the number in the tree is recomputed from the log on every render",
+      "review_scope": "eighteen self-checks: the classifier on the subjects it was written for; a round number inside a parenthesis not starting a round; a census commit attaching to the round it closes; overhead as the commits that only move bytes; seconds as the span; a real repository built commit by commit and measured; a commit inside the open round not invalidating the file; the closed round then appearing as missing; a closed round becoming checkable; an edited closed round refused; a missing file refused; two census freezes in round 29 refused by name; the exempt rounds listed in the tool; and the per-kind totals adding up to the commit count. The render plan runs --check and --emit",
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator, this machine: the log, the tool and the file are all in this repository. The classifier reads commit subjects, so a subject that lies is counted wrong, and it says so in its docstring rather than guessing from file paths or dates",
       "verified_on": "2026-12-09",
-      "sha256": "f1ee871a64b72f43c10079fc766308427ca98bed8055e257d12d5a097686795d",
+      "sha256": "f95f31501c0a843abc7c28ff49c312cd1f1b5f07f6f04b5cb4cc3f4ab61431df",
       "status": "EXPERIMENTAL",
       "reviewed_on": "2026-12-09",
       "history": [
@@ -2724,6 +2724,31 @@
         {
           "on": "2026-12-09",
           "why": "re-bound the same round after CI went red on the step that ships it: the measurement counted the round it is written in, and the commit carrying the file is one more line in the log, so the number could never survive its own commit. It now counts closed rounds only, and the open round is written down and left unchecked"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "re-bound in round 29, which split the aggregate it reports and found the split did not add up: the round pattern matched anywhere in the subject, so an old commit saying (v2.3, round 35) swallowed every later census commit and the reported overhead (35.3%) was under half the real one (63.0%). The pattern is anchored at the start now, the totals are written per kind, and a round from 29 on that freezes the census twice is refused"
+        }
+      ]
+    },
+    {
+      "id": "R80",
+      "outcome": "O4",
+      "task": "a census frozen twice in one round was frozen once too early",
+      "requirement": "release/loop.py reads the log and refuses a closed round, from round 29 on, that carries more than one census commit, naming the round and the count. A census says the tree is this, at this commit; a second freeze in the same round means the first was taken while the tree still had changes coming, and each early freeze costs a commit and a render. The rounds before the rule are exempt by number with a written reason, in the tool, so the amnesty is auditable rather than implied",
+      "deliverable": "release/loop.py",
+      "command": "python release/loop.py --check",
+      "review_scope": "proven on a repository built commit by commit in a temporary directory: round 29 with two census commits is refused by name, the same history with one census commit passes, and the exemption list is asserted to carry the six rounds it names. On the real tree the rule reports 0 problems, because no closed round is at 29 or above yet",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine. The rule reads commit subjects, so a census committed under a subject that does not say census is invisible to it; the tool says so in its docstring",
+      "verified_on": "2026-12-09",
+      "sha256": "f95f31501c0a843abc7c28ff49c312cd1f1b5f07f6f04b5cb4cc3f4ab61431df",
+      "status": "EXPERIMENTAL",
+      "reviewed_on": "2026-12-09",
+      "history": [
+        {
+          "on": "2026-12-09",
+          "why": "written in round 29, the round that split the 35.3% by kind and found the census freeze to be the largest slice at 76 of 220 — and found round 28 itself had frozen four times"
         }
       ]
     }
