@@ -1,14 +1,18 @@
 {
-  "as_of": "orb-read 364f0cda8182 ec302a18714c 9ed43d9bd72082ba 2612",
+  "as_of": "orb-read 7fcd2ee6acc2 ec302a18714c eaf62f430689b27f 2641",
   "changed_lines": {
     "added": 0,
     "removed": 0
   },
   "checked_on": "2026-12-09",
   "disputes": 0,
+  "evidence_changed": 0,
+  "evidence_weighed": 0,
   "open": 0,
   "open_ids": [],
   "rehears": 0,
   "says": "no open dispute",
-  "signed_answers": 0
+  "signed_answers": 0,
+  "supplements": 0,
+  "supplements_at_cap": 0
 }
