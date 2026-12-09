@@ -69,6 +69,16 @@ def revoked(kid, signed_at, path):
     return False, "an entry names this key with a kind this verifier does not know: %r" % kind
 
 
+def more_of(row):
+    """The digests of the evidence added to the dispute, written again here rather than imported.
+
+    `-` for none, because a blank field would make "answered before any evidence arrived" and "there was
+    no evidence" the same bytes, and they are different claims.
+    """
+    got = sorted(str(x).strip() for x in (row.get("answered_more") or []) if str(x).strip())
+    return ",".join(got) if got else "-"
+
+
 def ledger_message(row):
     """The bytes an answered dispute is signed over, written again here rather than imported.
 
@@ -87,11 +97,11 @@ def ledger_message(row):
         body = "none:" + led.split("none:", 1)[1].strip()
     else:
         body = "other:" + str(led or "").strip()
-    return "%s|%s|%s|%s" % (str(row.get("claim_sha256", "")).strip(), str(row.get("why_sha256", "")).strip(),
-                            body, str(row.get("answered_on", "")).strip())
+    return "%s|%s|%s|%s|%s" % (str(row.get("claim_sha256", "")).strip(), str(row.get("why_sha256", "")).strip(),
+                               more_of(row), body, str(row.get("answered_on", "")).strip())
 
 
-SIGNS = "claim_sha256|why_sha256|led_to|answered_on"
+SIGNS = "claim_sha256|why_sha256|more|led_to|answered_on"
 
 
 def check_ledger(ledger_path, key_path, rev_path=None):
@@ -130,6 +140,13 @@ def check_ledger(ledger_path, key_path, rev_path=None):
             facts.append({"fact": "line %d says what changed since that answer" % n,
                           "ok": len(str(r.get("why_rehear") or "").strip()) >= 15,
                           "why": "why_rehear %r" % str(r.get("why_rehear") or "")[:40]})
+        filed = sorted(str(q.get("claim_sha256") or "").strip() for m, q in rows
+                       if str(q.get("status", "")).lower() == "supplement"
+                       and str(q.get("supplements") or "").strip() == str(r.get("claim_sha256") or "").strip())
+        said = sorted(str(x).strip() for x in (r.get("answered_more") or []) if str(x).strip())
+        facts.append({"fact": "line %d answers the evidence that was added to it, no more and no less" % n,
+                      "ok": filed == said,
+                      "why": "%d piece(s) filed, %d named" % (len(filed), len(said))})
         rec = r.get("answered_sig") or {}
         if not isinstance(rec, dict) or not str(rec.get("sig") or "").strip():
             facts.append({"fact": "line %d carries a signature" % n, "ok": False,
@@ -162,6 +179,16 @@ def check_ledger(ledger_path, key_path, rev_path=None):
         table = rev_path or os.path.join(os.path.dirname(os.path.abspath(key_path)), "revocations.json")
         ok, why2 = revoked(rec.get("key_id"), r.get("answered_on"), table)
         facts.append({"fact": "line %d was signed by a key that still counts" % n, "ok": ok, "why": why2})
+    for n, r in rows:
+        if str(r.get("status", "")).lower() != "supplement":
+            continue
+        target = str(r.get("supplements") or "").strip()
+        earlier = [m for m, q in rows if m < n and str(q.get("claim_sha256") or "").strip() == target
+                   and str(q.get("status", "")).lower() != "supplement"]
+        facts.append({"fact": "line %d is evidence added to a dispute filed above it" % n,
+                      "ok": bool(earlier),
+                      "why": "supplements %r; lines above with that digest: %s"
+                             % (target, ", ".join(str(m) for m in earlier) or "none")})
     return facts, len(settled)
 
 
@@ -317,6 +344,24 @@ def selftest():
             serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo))
         facts, n = check_ledger(ledger, other_pub)
         c("a signature from another key is refused", not all(f["ok"] for f in facts))
+
+        # Round 49: evidence added to an open dispute, and an answer that has to name it.
+        ev = {"on": "2026-12-09", "by": "a stranger", "credential": row["credential"], "status": "supplement",
+              "claim": "also: the 2025 edition says 2559", "claim_sha256": "abcdef0123456789",
+              "supplements": row["claim_sha256"], "added": "the 2025 edition of the same clause"}
+        put([dict(row, status="open"), ev])
+        facts, n = check_ledger(ledger, pub_path)
+        c("evidence added to a dispute above it verifies", all(f["ok"] for f in facts))
+        put([dict(row, status="open"), dict(ev, supplements="0123456789abcdef")])
+        facts, n = check_ledger(ledger, pub_path)
+        c("evidence pointing at no dispute above it is refused", not all(f["ok"] for f in facts))
+        answered = sign(dict(row, answered_more=[ev["claim_sha256"]]))
+        put([dict(row, status="open"), ev, answered])
+        facts, n = check_ledger(ledger, pub_path)
+        c("an answer that names the evidence filed against it holds", all(f["ok"] for f in facts))
+        put([dict(row, status="open"), ev, sign(dict(row))])
+        facts, n = check_ledger(ledger, pub_path)
+        c("an answer that ignores the evidence filed against it is refused", not all(f["ok"] for f in facts))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

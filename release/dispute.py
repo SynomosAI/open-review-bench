@@ -44,8 +44,12 @@ def entries():
 
 
 def open_ones(rows):
-    """Pure: the disputes nobody has answered yet."""
-    return [r for r in rows if str(r.get("status", "")).lower() != "settled"]
+    """Pure: the disputes nobody has answered yet.
+
+    A supplement is not one of them: it is evidence added to a dispute that is already on the list, and
+    counting it separately would report two open disputes where a reader sees one argument.
+    """
+    return [r for r in rows if str(r.get("status", "")).lower() not in ("settled", "supplement")]
 
 
 def malformed(rows):
@@ -66,9 +70,27 @@ ANSWER_FIELDS = ("answered_by", "answered_on", "answered_as_of", "why", "why_sha
 # until round 48 the explanation sat outside the signature, so a paragraph could be replaced wholesale
 # after signing and every check would still pass. The record names this shape, and a record naming
 # another shape is refused rather than verified against a rule it never claimed.
-SIGNS = "claim_sha256|why_sha256|led_to|answered_on"
+SIGNS = "claim_sha256|why_sha256|more|led_to|answered_on"
 
-SIGNED_FIELDS = ("claim_sha256", "why_sha256", "led_to", "answered_on")
+SIGNED_FIELDS = ("claim_sha256", "why_sha256", "more", "led_to", "answered_on")
+
+
+def more_of(row):
+    """Pure: the digests of the evidence added to a dispute, in one string a signature can cover.
+
+    `-` is not an empty string on purpose: an answer that said nothing about evidence added later and
+    an answer that had none to speak of are different claims, and a field that renders both as blank
+    makes them look the same.
+    """
+    got = [str(x).strip() for x in (row.get("answered_more") or []) if str(x).strip()]
+    return ",".join(sorted(got)) if got else "-"
+
+
+def supplements_of(rows, claim_sha):
+    """Pure: the later lines that add evidence to the dispute carrying this complaint digest."""
+    sha = str(claim_sha or "").strip()
+    return [r for r in rows if str(r.get("status", "")).lower() == "supplement"
+            and str(r.get("supplements") or "").strip() == sha]
 
 
 def why_digest(text):
@@ -89,17 +111,21 @@ def canonical_led(led):
 
 
 def answer_message(row):
-    """Pure: the exact bytes an answer is signed over -- four fields, in this order, pipe-separated.
+    """Pure: the exact bytes an answer is signed over -- five fields, in this order, pipe-separated.
 
     Not the whole line: a signature over the line would have to be re-made every time anything else
     about it was touched, and the fields a reader checks are these. `why` enters as its digest, so the
-    sentence can be read in place and still cannot be swapped after the fact.
+    sentence can be read in place and still cannot be swapped after the fact. `more` is the digests of
+    the evidence added to the dispute after it was filed: round 49, because an answer written before
+    that evidence arrived and an answer written after it are not the same answer, and one signature
+    should not cover both.
 
-    The signature says these four values were the ones the signer put there; it does not say the answer
+    The signature says these five values were the ones the signer put there; it does not say the answer
     is right.
     """
-    return "%s|%s|%s|%s" % (str(row.get("claim_sha256", "")).strip(), str(row.get("why_sha256", "")).strip(),
-                            canonical_led(row.get("led_to")), str(row.get("answered_on", "")).strip())
+    return "%s|%s|%s|%s|%s" % (str(row.get("claim_sha256", "")).strip(),
+                               str(row.get("why_sha256", "")).strip(), more_of(row),
+                               canonical_led(row.get("led_to")), str(row.get("answered_on", "")).strip())
 
 
 def settled_problems(rows):
@@ -123,6 +149,56 @@ def settled_problems(rows):
             out.append("dispute line %d carries the why %r records but the sentence beside it hashes to %r: "
                        "a reason that can be replaced after it was given is a caption, not a reason"
                        % (i, str(r.get("why_sha256") or "")[:16], want_why))
+            continue
+        added = sorted(str(x.get("claim_sha256") or "").strip()
+                       for x in supplements_of(rows, r.get("claim_sha256")))
+        listed = sorted(str(x).strip() for x in (r.get("answered_more") or []) if str(x).strip())
+        if added != listed:
+            out.append("dispute line %d answers a dispute with %d piece(s) of evidence added to it and "
+                       "names %d: an answer that leaves out what was added afterwards is an answer to an "
+                       "earlier version of the complaint" % (i, len(added), len(listed)))
+    return out
+
+
+def supplement_problems(rows):
+    """Pure: evidence added to a dispute that is still open is a new line, and it points at the dispute.
+
+    Round 48 gave a settled answer a way to be revisited (`rehears`). It gave nothing to the ordinary
+    case in between: a filer who finds more evidence while their complaint is still unanswered had one
+    route, filing the same complaint again, which the ledger refuses. A supplement is that route, and it
+    is deliberately not a rehearing: a settled dispute is revised by naming the answer, an open one is
+    added to by naming the complaint.
+    """
+    import re as _re
+    out = []
+    seen = {}
+    for i, r in enumerate(rows, 1):
+        if str(r.get("status", "")).lower() != "supplement":
+            continue
+        key = str(r.get("supplements") or "").strip()
+        if not _re.match(r"^[0-9a-f]{16}$", key):
+            out.append("dispute line %d supplements %r, which is not the sixteen hex characters a claim "
+                       "digest is" % (i, key[:24]))
+            continue
+        if key == str(r.get("claim_sha256") or "").strip():
+            out.append("dispute line %d supplements its own complaint: a line cannot add to itself" % i)
+            continue
+        earlier = [n for n, q in enumerate(rows, 1) if n < i
+                   and str(q.get("claim_sha256") or "").strip() == key
+                   and str(q.get("status", "")).lower() != "supplement"]
+        if not earlier:
+            out.append("dispute line %d supplements %r, and no dispute above it carries that complaint"
+                       % (i, key))
+            continue
+        if len(str(r.get("added") or "").strip()) < 15:
+            out.append("dispute line %d adds evidence and does not say what it is: 'here is more' with no "
+                       "line a reader can check is the same file sent twice" % i)
+        pair = (key, str(r.get("claim_sha256") or "").strip())
+        if pair in seen:
+            out.append("dispute lines %d and %d add the same evidence to the same dispute: filing it twice "
+                       "does not make it two pieces" % (seen[pair], i))
+        else:
+            seen[pair] = i
     return out
 
 
@@ -347,6 +423,7 @@ def state_of(rows, credential, today):
             "signed_answers": sum(1 for r in rows if isinstance(r.get("answered_sig"), dict)
                                   and str(r.get("answered_sig", {}).get("sig") or "").strip()),
             "rehears": sum(1 for r in rows if str(r.get("rehears") or "").strip()),
+            "supplements": sum(1 for r in rows if str(r.get("status", "")).lower() == "supplement"),
             "says": "no open dispute" if not op else "%d open dispute(s)" % len(op)}
 
 
@@ -355,7 +432,8 @@ def render(today=None):
     if rows is None:
         raise SystemExit("release/disputes.jsonl is missing: an empty ledger is a record, a missing "
                          "one is an oversight")
-    bad = malformed(rows) + settled_problems(rows) + sig_problems(rows) + rehear_problems(rows)
+    bad = malformed(rows) + settled_problems(rows) + sig_problems(rows) + rehear_problems(rows) \
+        + supplement_problems(rows)
     if bad:
         raise SystemExit("; ".join(bad))
     cred = current_credential()
@@ -380,6 +458,7 @@ def check():
     out.extend(settled_problems(rows))
     out.extend(sig_problems(rows))
     out.extend(rehear_problems(rows))
+    out.extend(supplement_problems(rows))
     commits = sorted({r["led_to"]["commit"] for r in rows
                       if isinstance(r.get("led_to"), dict) and str(r["led_to"].get("commit", "")).strip()})
     if commits:
@@ -479,8 +558,8 @@ def selftest():
             return False, "the signature does not hold over %r" % answer_message(row)[:70]
         return True, "ed25519 verified"
 
-    c("the message a signature covers names the claim, the reason, the change and the day",
-      answer_message(answered) == "%s|%s|none:the reading was right and the credential matches|2026-12-09"
+    c("the message a signature covers names the claim, the reason, the evidence, the change and the day",
+      answer_message(answered) == "%s|%s|-|none:the reading was right and the credential matches|2026-12-09"
       % (answered["claim_sha256"], answered["why_sha256"]))
     c("a settled line with no signature is refused", sig_problems([answered], vf) != [])
     c("a signature that holds is accepted", sig_problems([as_signed(answered)], vf) == [])
@@ -520,6 +599,39 @@ def selftest():
       rehear_problems([answered, dict(rehear, why_rehear="wrong")] ) != [])
     c("the state counts the lines that rehear an answer",
       state_of([answered, rehear], "orb-read a", "d")["rehears"] == 1)
+
+    # Round 49: evidence added to a dispute that is still open is its own line, and the answer has to
+    # name it. The distinction from a rehearing is which side is still standing: an open complaint is
+    # added to, a settled answer is revised.
+    more = {"on": "2026-12-09", "by": "someone", "credential": good["credential"],
+            "claim": "also: the same clause in the 2025 edition says 2559",
+            "status": "supplement", "supplements": claim_digest,
+            "claim_sha256": hashlib.sha256(b"also: the same clause in the 2025 edition says 2559").hexdigest()[:16],
+            "added": "the 2025 edition of the same clause, which they did not quote"}
+    openrow = dict(good, claim_sha256=claim_digest)
+    c("evidence added to an open dispute is accepted", supplement_problems([openrow, more]) == [])
+    c("a supplement is not counted as a second open dispute",
+      len(open_ones([openrow, more])) == 1 and state_of([openrow, more], "orb-read a", "d")["supplements"] == 1)
+    c("a supplement pointing at no dispute above it is refused",
+      supplement_problems([more]) != [])
+    c("a supplement pointing at a complaint digest that is not the one above it is refused",
+      supplement_problems([openrow, dict(more, supplements="0" * 16)]) != [])
+    c("a supplement with no sentence saying what it adds is refused",
+      supplement_problems([openrow, dict(more, added="here is more")]) != [])
+    c("the same evidence filed twice against one dispute is refused",
+      supplement_problems([openrow, more, dict(more, on="2026-12-10")]) != [])
+    c("a line cannot supplement itself",
+      supplement_problems([dict(more, supplements=more["claim_sha256"])]) != [])
+    c("the signed message says which evidence it answers",
+      more_of(dict(answered, answered_more=[more["claim_sha256"]])) == more["claim_sha256"])
+    c("an answer with no evidence added says so, and does not say nothing",
+      more_of(answered) == "-" and more_of(dict(answered, answered_more=[])) == "-")
+    c("an answer that leaves out evidence added to the dispute is refused",
+      settled_problems([openrow, more, answered]) != [])
+    c("an answer that names the evidence and the reason for it is accepted",
+      settled_problems([openrow, more, dict(answered, answered_more=[more["claim_sha256"]])]) == [])
+    c("an answer that names evidence nobody filed is refused",
+      settled_problems([answered, dict(answered, answered_more=["f" * 16])]) != [])
 
     for name, ok in checks:
         print("  %s %s" % ("ok  " if ok else "FAIL", name))

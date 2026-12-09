@@ -122,3 +122,24 @@ its reason. `state_of` counts `signed_answers`, `changed_lines` and `rehears` si
 Bound, not judged: none of this decides whether the reasoning is good. It decides that the reasoning
 you can read is the reasoning that was signed, and that a later change of mind shows up as a new line
 with a date on it rather than as a quiet edit to an old one.
+
+## Evidence that arrives while the dispute is still open
+
+Round 48 finished both ends and left the middle. A settled answer can be revised by naming it
+(`rehears`); an unanswered complaint could only be re-filed, which the ledger refuses. A supplement is
+the missing move: the same four-line plain-text intake plus `supplements:` (the digest of a complaint
+that is still open here) and `added:` (one sentence saying what the earlier message did not include).
+Both or neither; a settled target is refused and told to use `rehears`, because an answered dispute is
+revised by saying what changed, not by adding evidence behind the answer.
+
+The answer must name the evidence, and the signature must cover it. The message is
+`claim_sha256|why_sha256|more|led_to|answered_on`, where `more` is the sorted digests of the evidence
+filed against that dispute, or `-` for none. The answer tool fills it from the ledger; `--answered-more`
+exists so that naming a subset can be refused. The digests are re-checked without a key, and because
+the signature covers them, evidence filed after the signing breaks the signature instead of passing
+behind it.
+
+Acknowledgement, not admissibility: patent opposition precludes late evidence (Art. 114(2) EPC, "may
+disregard ... not submitted in due time"), which needs a deadline and a judge. This bench has neither,
+so it writes the evidence down with a date and refuses an answer that ignores it. Whether the evidence
+is any good stays open, and a stranger can add ten documents without adding a reason.

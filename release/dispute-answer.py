@@ -91,10 +91,16 @@ def current_credential():
 
 
 def is_open(r):
-    return str(r.get("status", "")).lower() != "settled"
+    """Pure: unanswered, and not a supplement, which is evidence added to a dispute already on the list.
+
+    Round 49 made this distinction; before it every line that was not settled counted as a dispute, and
+    one complaint with two pieces of evidence would have looked like two arguments to answer.
+    """
+    return str(r.get("status", "")).lower() not in ("settled", "supplement")
 
 
-def settle(rows, prefix, by, why, as_of, today, led_to=None, fp=None, sign=None, signer_id="ed25519:?"):
+def settle(rows, prefix, by, why, as_of, today, led_to=None, fp=None, sign=None, signer_id="ed25519:?",
+           answered_more=None):
     """Pure: one open row becomes settled, or nothing is touched and the reason is named.
 
     `sign` is a function that turns the finished row into a signature record. It is a parameter rather
@@ -131,11 +137,23 @@ def settle(rows, prefix, by, why, as_of, today, led_to=None, fp=None, sign=None,
         led.update(got)
     if not callable(sign):
         return None, ["an answer nobody can check is a name typed into a text file: settling needs a "
-                      "signature over claim_sha256|led_to|answered_on, made with the published key, and "
-                      "no key was offered"]
+                      "signature over claim_sha256|why_sha256|more|led_to|answered_on, made with the "
+                      "published key, and no key was offered"]
     r.update({"status": "settled", "answered_by": by.strip(), "answered_on": today,
               "answered_as_of": as_of, "why": why.strip(), "why_sha256": dispute.why_digest(why),
               "led_to": led, "claim_sha256": claim_sha(r["claim"]), "answer_key": signer_id})
+    # Round 49: the answer names the evidence added to this dispute while it was open. Not a subset and
+    # not a superset — an answer that picks which evidence it answers is answering a version of the
+    # complaint that nobody filed.
+    filed = sorted(str(x.get("claim_sha256") or "").strip()
+                   for x in dispute.supplements_of(rows, r["claim_sha256"]))
+    r["answered_more"] = filed
+    if answered_more is not None:
+        said = sorted(str(x).strip() for x in answered_more if str(x).strip())
+        if said != filed:
+            return None, ["--answered-more names %d piece(s) of evidence and the ledger holds %d against "
+                          "this dispute: an answer cannot choose which evidence it answers" % (len(said),
+                                                                                              len(filed))]
     r["answered_sig"] = sign(r)
     out = list(rows)
     out[i] = r
@@ -191,6 +209,33 @@ def selftest():
     c("a reason with different leading spaces is the same reason",
       dispute.why_digest("  recounted and 2553 is right  ") == dispute.why_digest("recounted and 2553 is right"))
     c("the signature says which fields it covers", rows and rows[0]["answered_sig"]["signs"] == dispute.SIGNS)
+
+    # Round 49: an answer names the evidence that was added while the dispute was open, and the signature
+    # covers those digests — so evidence added after the signing breaks it rather than slipping past it.
+    sup_sha = dispute.hashlib.sha256(base["claim"].encode("utf-8")).hexdigest()[:16]
+    more = {"on": "2026-12-09", "by": "a stranger", "credential": base["credential"],
+            "claim": "also: the 2025 edition of the same clause says 2559", "status": "supplement",
+            "supplements": sup_sha,
+            "claim_sha256": dispute.hashlib.sha256(b"also: the 2025 edition of the same clause says 2559"
+                                                  ).hexdigest()[:16],
+            "added": "the 2025 edition of the clause, which the first message did not quote"}
+    rows2, bad_m = S([dict(base, claim_sha256=claim_sha), more], "aaaa1111", "Steven",
+                     "recounted both editions", "x", "2026-12-09", "none: the count stands in both",
+                     {"added": 0, "removed": 0, "file_sha": "0" * 12})
+    c("an answer names the evidence added while the dispute was open",
+      rows2 and rows2[0]["answered_more"] == [more["claim_sha256"]])
+    c("the signed message carries that evidence, not just the complaint",
+      rows2 and more["claim_sha256"] in dispute.answer_message(rows2[0]))
+    _r, bad_c = settle([dict(base, claim_sha256=claim_sha), more], "aaaa1111", "Steven", "why", "x", "d",
+                       "none: nothing to change here at all",
+                       sign=test_sign, answered_more=[])
+    c("an answer cannot choose which evidence it answers", _r is None and bad_c)
+    _r, bad_ok = settle([dict(base, claim_sha256=claim_sha), more], "aaaa1111", "Steven",
+                        "recounted both editions", "x", "d", "none: the count stands in both",
+                        sign=test_sign, answered_more=[more["claim_sha256"]])
+    c("naming every piece of evidence is accepted", _r and not bad_ok)
+    c("evidence filed after the answer was signed is caught, not waved through",
+      rows and dispute.settled_problems([rows[0], more]) != [])
     _r, bad0 = settle([base], "aaaa1111", "Steven", "why", "x", "d",
                       {"commit": "abc1234def56", "file": "release/reread.py"}, fake)
     c("an answer with no signer is refused", _r is None and bad0)
@@ -273,7 +318,11 @@ def main(argv):
         print("nothing written: an unsigned answer is the shape this round exists to refuse")
         return 1
     today = __import__("datetime").date.today().isoformat()
-    new, bad = settle(rows, prefix, by, why, current_credential(), today, led, sign=sign_row, signer_id=kid)
+    more = None
+    if "--answered-more" in argv:
+        more = [x for x in argv[argv.index("--answered-more") + 1].split(",") if x.strip()]
+    new, bad = settle(rows, prefix, by, why, current_credential(), today, led, sign=sign_row, signer_id=kid,
+                      answered_more=more)
     if bad:
         for b in bad:
             print("  REFUSED " + b)

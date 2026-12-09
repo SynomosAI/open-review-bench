@@ -21,6 +21,7 @@ agrees, this is not a dispute, and saying so is more useful than filing it.
     python release/dispute-intake.py --selftest
 """
 import datetime
+import hashlib
 import io
 import json
 import os
@@ -42,10 +43,14 @@ ran: <the commands you ran, on one line>
 # Leave both out for an ordinary dispute.
 rehears: <the sixteen hex characters of the complaint you are revisiting>
 again: <one sentence: what changed, or what the earlier answer did not account for>
+
+# Optional, and only together, and only while your complaint is still unanswered: more evidence.
+supplements: <the sixteen hex characters of the complaint you are adding to>
+added: <one sentence: the evidence you did not send the first time>
 """
 
 KEYS = ("who", "credential", "recomputed", "ran")
-OPTIONAL = ("rehears", "again")
+OPTIONAL = ("rehears", "again", "supplements", "added")
 
 
 def spec_width():
@@ -122,6 +127,10 @@ def judge(text, width=None, rows=None):
     row = {"on": _today(), "by": got["who"], "credential": got["credential"],
            "claim": "recomputed %s; ran %s" % (got["recomputed"], got["ran"]),
            "status": "open"}
+    # Round 49: an open line carries the digest of its own complaint, so that evidence arriving tomorrow
+    # has something to point at. Before this, only a settled line or a supplement had one, and the only
+    # thing a filer could name was a dispute that had already been answered.
+    row["claim_sha256"] = hashlib.sha256(row["claim"].encode("utf-8")).hexdigest()[:16]
     heard, again = (got.get("rehears") or "").strip(), (got.get("again") or "").strip()
     if heard and not again:
         return None, ["rehears: with no again: — a line that says which answer it is revisiting has to say "
@@ -142,6 +151,37 @@ def judge(text, width=None, rows=None):
                           "answer that was never given cannot be the one you are revisiting" % heard]
         row["rehears"] = heard
         row["why_rehear"] = again
+    to_, added = (got.get("supplements") or "").strip(), (got.get("added") or "").strip()
+    if (to_ or added) and heard:
+        return None, ["a draft cannot both revisit an answer and add to an open complaint: one of them is "
+                      "about a dispute that is closed and the other is about one that is not"]
+    if to_ and not added:
+        return None, ["supplements: with no added: — a line that says which complaint it is adding to has to "
+                      "say what it adds, or it is the same filing twice"]
+    if added and not to_:
+        return None, ["added: with no supplements: — say which complaint this evidence belongs to, by the "
+                      "sixteen hex characters of its digest"]
+    if to_:
+        if not re.match(r"^[0-9a-f]{16}$", to_):
+            return None, ["supplements %r is not the sixteen hex characters a claim digest is" % to_[:24]]
+        if len(added) < 15:
+            return None, ["added %r is too short to be evidence: one sentence saying what you did not send "
+                          "the first time" % added]
+        still_open = {str(r.get("claim_sha256") or "").strip() for r in (rows or [])
+                      if str(r.get("status", "")).lower() not in ("settled", "supplement")}
+        was_settled = {str(r.get("claim_sha256") or "").strip() for r in (rows or [])
+                       if str(r.get("status", "")).lower() == "settled"}
+        if to_ in was_settled:
+            return None, ["supplements names %r, and that complaint has already been answered: an answered "
+                          "dispute is revisited with rehears:, which says what changed, not with evidence "
+                          "added behind the answer" % to_]
+        if to_ not in still_open:
+            return None, ["supplements names %r, and no open dispute in this ledger carries that complaint"
+                          % to_]
+        row["status"] = "supplement"
+        row["supplements"] = to_
+        row["added"] = added
+        row["claim_sha256"] = hashlib.sha256(row["claim"].encode("utf-8")).hexdigest()[:16]
     return row, []
 
 
@@ -200,6 +240,29 @@ def selftest():
     row11, bad11 = judge(good + "rehears: 0123456789abcdef\nagain: wrong\n", 16, settled)
     c("a one-word reason for a rehearing is refused", row11 is None and bad11)
     c("an ordinary dispute carries no rehearing fields", "rehears" not in (row or {}))
+
+    # Round 49: evidence added while the complaint is still unanswered, and refused once it has been.
+    openrow = dict(row, claim_sha256=hashlib.sha256(row["claim"].encode("utf-8")).hexdigest()[:16])
+    five2 = good + "supplements: %s\nadded: the 2025 edition of the same clause, which I did not quote\n" % \
+        openrow["claim_sha256"]
+    row12, bad12 = judge(five2, 16, [openrow])
+    c("evidence added to an open dispute is accepted", row12 is not None and not bad12)
+    c("the supplement is filed as evidence, not as a second dispute",
+      row12 and row12["status"] == "supplement" and row12["supplements"] == openrow["claim_sha256"])
+    c("the supplement carries a digest of its own sentence",
+      row12 and row12["claim_sha256"] == hashlib.sha256(row12["claim"].encode("utf-8")).hexdigest()[:16])
+    row13, bad13 = judge(five2, 16, [dict(openrow, status="settled")])
+    c("evidence added behind an answer is refused, and the rehearing route is named",
+      row13 is None and any("rehears" in b for b in bad13))
+    row14, bad14 = judge(five2, 16, [])
+    c("evidence added to a complaint this ledger does not hold is refused", row14 is None and bad14)
+    row15, bad15 = judge(good + "supplements: %s\n" % openrow["claim_sha256"], 16, [openrow])
+    c("naming the complaint without saying what is added is refused", row15 is None and bad15)
+    row16, bad16 = judge(good + "supplements: %s\nadded: more\n" % openrow["claim_sha256"], 16, [openrow])
+    c("a one-word piece of evidence is refused", row16 is None and bad16)
+    row17, bad17 = judge(five + "supplements: %s\nadded: the 2025 edition of the same clause\n"
+                         % openrow["claim_sha256"], 16, [openrow, settled[0]])
+    c("a draft cannot both revisit an answer and add evidence", row17 is None and bad17)
 
     for name, ok in checks:
         print("  %s %s" % ("ok  " if ok else "FAIL", name))

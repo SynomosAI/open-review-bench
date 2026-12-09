@@ -464,3 +464,69 @@ swapped after the fact, in a file a stranger can read without our code.
 it. It records that an earlier answer was revisited and what the revisiting said; it does not prove
 the second answer is better than the first. And the reason is bound, not judged: a signed, digest-
 checked, perfectly preserved reason can still be a bad one.
+
+## Evidence that arrives while the dispute is open
+
+Round 48 finished two ends of this chain and left the middle empty. A settled answer could be revised
+by naming the answer (`rehears`). An unanswered complaint could only be re-filed, and the ledger
+refuses the same claim twice. So a filer who found a second document on the afternoon they filed had
+no move: their evidence either had to be squeezed into the first message, which they had already
+sent, or held until an answer came and then filed as a revision of it -- which is a strange thing to
+do with evidence that was never answered.
+
+The middle is now a line of its own, and the intake accepts it in the same four-line form plus two
+labels:
+
+```
+supplements: ff27417b299a19e7
+added: the 2025 edition of the same clause, which I did not quote the first time
+```
+
+Both or neither. `supplements` must be the digest of a complaint that is still open in this ledger --
+if it has already been answered, the refusal says so and names the other route, because a settled
+dispute is revisited by saying what changed, not by adding evidence behind the answer. `added` must
+be a sentence, because "here is more" with no line a reader can check is the same file sent twice.
+Filing the identical piece of evidence against the same dispute twice is refused. A supplement does
+not become a second open dispute: the state counts `supplements` beside `open`, and one argument with
+two documents in it reads as one argument.
+
+**The answer has to name it, and the signature covers it.** This is the part that took the round from
+bookkeeping to a gate. The signed message grew a fifth field, in this order:
+
+```
+claim_sha256|why_sha256|more|led_to|answered_on
+```
+
+`more` is the digests of the evidence filed against that dispute, sorted and comma-joined, or `-`
+when there was none -- `-` and blank are different claims, and a field that renders both as nothing
+makes them look the same. The answer tool fills the field from the ledger rather than from the
+operator's memory, and `--answered-more` exists only so a caller can be refused for naming a subset:
+an answer that picks which evidence it answers is answering a version of the complaint nobody filed.
+Two checks follow from that. The settled line's digests must equal the ledger's, which needs no key.
+And the signature, which covers them, stops holding the moment another piece arrives -- so late
+evidence breaks the answer's signature instead of slipping in behind it.
+
+**Rehearsed on a temp ledger with the real key.** A stranger filed a dispute through the plain-text
+door; the same stranger then added a second document while it was unanswered; the answer named it
+without being asked. The state reported one open dispute and one supplement. `dispute.py --check`
+returned zero problems on a rendered state, and the independent verifier -- which imports neither
+writer -- rebuilt the five-field messages from the rows and reported nine facts of nine. Then a third
+document filed after the signing: `settled_problems` reported "answers a dispute with 2 piece(s) of
+evidence added to it and names 1", and the verifier said the same in its own words. An answer asked
+to name zero of one piece was refused. The repository's ledger came out at zero lines, as before.
+
+**The nearest neighbour.** Patent opposition has the mature version of this problem and solves it by
+preclusion: under Art. 114(2) EPC the European Patent Office "may disregard facts or evidence which
+are not submitted in due time", and the Guidelines say the decision weighs the evidence's relevance,
+the stage reached and the reasons for the delay. That is a court-like answer -- a deadline, a
+discretion, and a party who can lose the right to be heard by being late. This bench has none of
+those and should not pretend to: it cannot judge relevance, it has no deadline to enforce, and its
+one operator is not an adjudicator. What it does instead is weaker and checkable: every piece of
+evidence that arrives is written down with a date, and the answer cannot be given without naming it.
+Admissibility is not decided here; acknowledgement is required.
+
+**What this still does not do.** A supplement is evidence, not a ruling that the evidence is good. An
+answer can name a document and dismiss it in one sentence, and that sentence is signed and cannot be
+swapped -- but nothing in the tree says whether dismissing it was right. And the evidence arrives
+from whoever filed it: a stranger can add ten documents and make the answer longer without making it
+better.
