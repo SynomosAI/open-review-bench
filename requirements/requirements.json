@@ -3419,6 +3419,27 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator, this machine. An empty ledger proves nobody wrote to it; it does not prove anyone read the reading and agreed. This round makes the claim falsifiable and dated — it does not make it third-party",
       "verified_on": "2026-12-09"
+    },
+    {
+      "command": "python release/dispute-intake.py --selftest",
+      "deliverable": "release/dispute-intake.py",
+      "history": [
+        {
+          "on": "2026-12-09",
+          "why": "round 43: the intake path is walkable without reading code; the ledger stays empty because refusing agreement is the point"
+        }
+      ],
+      "id": "R95",
+      "outcome": "O4",
+      "requirement": "release/dispute-intake.py takes a dispute as four labelled plain-text lines — who, credential, recomputed, ran — the way a person writes them into an issue. It refuses a draft for a reason it names: a missing label, a credential that is not five tokens, a commit or root that is not hex of the length a credential shows, a digest that is not hex of the width release/reading-spec.json states (read from the spec, not hard-coded), a count that is not a number. It refuses a draft whose recomputation agrees with the credential, because agreement confirms the reading rather than disputing it. --file prints the row and writes nothing; --append writes one line and says to re-render the state; --template prints the four lines so they never have to be remembered",
+      "review_scope": "eight self-checks in dispute-intake.py are on this: four labelled lines parse; a disagreement is accepted and keeps what was run; agreement is refused rather than filed; a draft with no author is refused; a short credential is refused. Two of them pin the rule rather than the code — the digest width is taken from the spec, so a twenty-digit rule refuses a sixteen-digit digest with the width in the reason — and one pins that a commented-out line is not a field",
+      "reviewed_on": "2026-12-09",
+      "sha256": "8275f41ac85626106a2019e47c5af874746d1ac0385003b576d369349b060891",
+      "status": "EXPERIMENTAL",
+      "task": "the ledger was empty and its door was JSON: the only people who could walk through it were people who already knew how this repository is built",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine. A door that opens is not a person walking through it: the ledger is still zero lines and this repository has written every byte in it, so nothing here is third-party evidence",
+      "verified_on": "2026-12-09"
     }
   ],
   "verdicts": [

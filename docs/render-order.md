@@ -219,3 +219,39 @@ has contradicted it.
 **What this does not do.** An empty ledger proves nobody wrote to it. It does not prove anyone read the
 credential and agreed, and the verdict stays UNVERIFIED on exactly that ground. This round makes the claim
 falsifiable and dated; it does not make it third-party.
+
+
+## A door somebody can walk through
+
+Round forty-two left the ledger empty and said so. It also left the door at JSON — five keys on one line,
+with the right quoting — which is to say the door opened onto people who already know how this repository
+is built. An empty ledger with an unreadable door is another way of saying nobody looked.
+
+`release/dispute-intake.py` takes four labelled lines instead, the way a person writes them into an issue:
+
+    who: your name or handle
+    credential: orb-read <commit> <root> <digest> <count>
+    recomputed: <count> <digest> <root>
+    ran: <the commands you ran, on one line>
+
+It checks what can be checked before anything is written: the credential is five tokens in the shape the
+rule names, the commit and root are hex of the length a credential shows, the digest is hex of the width
+`release/reading-spec.json` states (read from the spec, not hard-coded, so a rule that says twenty digits
+changes the intake too), and the count is a number.
+
+And then the check that earns its place: **if your recomputation agrees with the credential, the draft is
+refused.** You have confirmed the reading rather than disputed it. Filing a line that argues nothing would
+fill a ledger whose whole value is that it is empty.
+
+Two modes, deliberately separated: `--file draft.txt` prints the row it would write and writes nothing;
+`--file draft.txt --append` writes one line, and then says to run `dispute.py --render`. A person can see
+what would be filed before filing it.
+
+The self-test is eight cases, and three of them are the failures that matter: agreement is refused rather
+than filed, a draft with no author is refused, and a digest cut to the width the rule does not name is
+refused with the width in the reason. The template is one command — `--template` — so the four lines never
+have to be remembered or retyped from a page.
+
+**What this does not do.** It makes the door walkable. It does not make anyone walk through it, and the
+ledger is still zero lines: an intake that nobody used is a well-lit empty room. The verdict on R94 and R95
+stays UNVERIFIED for that reason, and will until a line arrives that this repository did not write.

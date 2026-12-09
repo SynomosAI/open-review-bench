@@ -19,11 +19,29 @@ difference is the dispute.
 
 ## What to send
 
-One line appended to `release/disputes.jsonl`, with all five fields:
+Four labelled lines, the way you would write them into an issue:
+
+    who: your name or handle
+    credential: orb-read <commit> <root> <digest> <count>
+    recomputed: <count> <digest> <root>
+    ran: <the commands you ran, on one line>
+
+Then, with this repository checked out:
+
+    python release/dispute-intake.py --file draft.txt            # checked, nothing written
+    python release/dispute-intake.py --file draft.txt --append    # filed
+    python release/dispute.py --render                            # the state counts it
+
+The intake refuses a draft for a reason it names: a missing label, a credential that is not five tokens,
+a digest that is not the width the rule in `release/reading-spec.json` names, a count that is not a
+number — and, most usefully, a recomputation that agrees with the credential. If your numbers are the
+same numbers, you have confirmed the reading rather than disputed it, and the tool says so instead of
+filing a line that argues nothing.
+
+Behind it, the ledger is still plain JSON, one line per dispute:
 
     {"on": "YYYY-MM-DD", "by": "<your name or handle>", "credential": "orb-read ...",
-     "claim": "<which of the four values you got, and what you ran>",
-     "status": "open"}
+     "claim": "<which of the four values you got, and what you ran>", "status": "open"}
 
 `release/dispute.py --render` will then refuse to write "no open dispute": it counts what the ledger
 holds and says so in `release/dispute-state.json`. When the disagreement is resolved — by a correction or
