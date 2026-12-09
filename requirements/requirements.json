@@ -1778,6 +1778,10 @@
         {
           "on": "2026-12-10",
           "why": "round 61: the independent verifier now also judges whether an undated witness line is inside its grace or has been waiting too long, computed in its own code from attempts.jsonl"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 61: the independent verifier now also judges whether an undated witness line is inside its grace or has been waiting too long, computed in its own code from attempts.jsonl"
         }
       ],
       "id": "R40",
@@ -1785,7 +1789,7 @@
       "requirement": "a report is signed over its exact bytes with a published Ed25519 key, and a second, independent verifier decides from three files -- report, signature, public key -- on a machine with no network and no copy of this code, naming the fact that failed when one does",
       "review_scope": "9 facts per report; 10 signer self-checks -- an edited byte, a summary edited to PASS, a forged signature, a valid signature made with a different key, a compromised key, a retirement dated after the signature, and one dated before it; verifier shares no code with the signer; private key outside the repository; key id ed25519:658a2ae150e0cbd5",
       "reviewed_on": "2026-12-10",
-      "sha256": "64fe3249fd4a31d082fc1babf80d350e6d55b8df8d041cba1da90b6b70f97cdf",
+      "sha256": "5f7cd8ba966a267c2ad6ffd1c23fa72478f898a885c513fbb4df96ac303abe8e",
       "task": "a report could only be believed by asking the project that wrote it; there was no signature over the report and no verifier that ran without the repository",
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator"
@@ -3614,6 +3618,10 @@
         {
           "on": "2026-12-10",
           "why": "round 61: the check refuses a line that has waited past its deadline, so an answer resting on a dated claim is checked against a tree that cannot leave that date pending forever"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 61: the check refuses a line that has waited past its deadline, so an answer resting on a dated claim is checked against a tree that cannot leave that date pending forever"
         }
       ],
       "id": "R94",
@@ -3801,6 +3809,10 @@
         {
           "on": "2026-12-10",
           "why": "round 61: the rendered state carries how many asks there were and how long a line may wait, and a state rendered before an ask was recorded is refused"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 61: the rendered state carries how many asks there were and how long a line may wait, and a state rendered before an ask was recorded is refused"
         }
       ],
       "id": "R97",
@@ -3886,6 +3898,10 @@
         {
           "on": "2026-12-10",
           "why": "round 61: dispute.py passes the attempt log into the stamp check and the state records the asks, so every dispute rule that reads the state reads the deadline with it"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 61: dispute.py passes the attempt log into the stamp check and the state records the asks, so every dispute rule that reads the state reads the deadline with it"
         }
       ],
       "id": "R98",
@@ -3967,6 +3983,10 @@
         {
           "on": "2026-12-10",
           "why": "round 61: dispute.py passes the attempt log into the stamp check and the state records the asks, so every dispute rule that reads the state reads the deadline with it"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 61: dispute.py passes the attempt log into the stamp check and the state records the asks, so every dispute rule that reads the state reads the deadline with it"
         }
       ],
       "id": "R99",
@@ -4036,6 +4056,10 @@
         {
           "on": "2026-12-10",
           "why": "round 60: dispute.py gained the stamp module, the stamp check and the stamps field in the rendered state"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 61: dispute.py passes the attempt log into the stamp check and the state records the asks, so every dispute rule that reads the state reads the deadline with it"
         },
         {
           "on": "2026-12-10",
@@ -4113,6 +4137,10 @@
         {
           "on": "2026-12-10",
           "why": "round 61: dispute.py passes the attempt log into the stamp check and the state records the asks, so every dispute rule that reads the state reads the deadline with it"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 61: dispute.py passes the attempt log into the stamp check and the state records the asks, so every dispute rule that reads the state reads the deadline with it"
         }
       ],
       "id": "R101",
@@ -4182,6 +4210,10 @@
         {
           "on": "2026-12-10",
           "why": "round 61: dispute.py passes the attempt log into the stamp check and the state records the asks, so every dispute rule that reads the state reads the deadline with it"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 61: dispute.py passes the attempt log into the stamp check and the state records the asks, so every dispute rule that reads the state reads the deadline with it"
         }
       ],
       "id": "R102",
@@ -4243,6 +4275,10 @@
         {
           "on": "2026-12-10",
           "why": "round 61: dispute.py passes the attempt log into the stamp check and the state records the asks, so every dispute rule that reads the state reads the deadline with it"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 61: dispute.py passes the attempt log into the stamp check and the state records the asks, so every dispute rule that reads the state reads the deadline with it"
         }
       ],
       "id": "R103",
@@ -4300,6 +4336,10 @@
         {
           "on": "2026-12-10",
           "why": "round 61: dispute.py passes the attempt log into the stamp check and the state records the asks, so every dispute rule that reads the state reads the deadline with it"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 61: dispute.py passes the attempt log into the stamp check and the state records the asks, so every dispute rule that reads the state reads the deadline with it"
         }
       ],
       "id": "R104",
@@ -4353,6 +4393,10 @@
         {
           "on": "2026-12-10",
           "why": "round 61: dispute.py passes the attempt log into the stamp check and the state records the asks, so every dispute rule that reads the state reads the deadline with it"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 61: dispute.py passes the attempt log into the stamp check and the state records the asks, so every dispute rule that reads the state reads the deadline with it"
         }
       ],
       "id": "R105",
@@ -4402,6 +4446,10 @@
         {
           "on": "2026-12-10",
           "why": "round 61: dispute.py passes the attempt log into the stamp check and the state records the asks, so every dispute rule that reads the state reads the deadline with it"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 61: dispute.py passes the attempt log into the stamp check and the state records the asks, so every dispute rule that reads the state reads the deadline with it"
         }
       ],
       "id": "R106",
@@ -4443,6 +4491,10 @@
         {
           "on": "2026-12-10",
           "why": "round 60: dispute.py gained the stamp module, the stamp check and the stamps field in the rendered state"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 61: dispute.py passes the attempt log into the stamp check and the state records the asks, so every dispute rule that reads the state reads the deadline with it"
         },
         {
           "on": "2026-12-10",
@@ -4568,6 +4620,10 @@
         {
           "on": "2026-12-10",
           "why": "round 61: emit now writes an attempt row on every path including the failing ones, and a witness line with no token is no longer refused outright but put on a two-day clock"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 61: emit now writes an attempt row on every path including the failing ones, and a witness line with no token is no longer refused outright but put on a two-day clock"
         }
       ],
       "id": "R112",
@@ -4575,7 +4631,7 @@
       "requirement": "every line in release/witness.jsonl carries an RFC 3161 timestamp token over its exact bytes, kept in release/stamps/ with a row in release/stamps/index.jsonl, and accepted only if the imprint recomputed from the line matches, the signature verifies over the DER of the signed attributes, the certificate chain ends at a SubjectPublicKeyInfo pinned in trust/tsa/pins.json before any token was requested, the policy OID is the one pinned with it, the token's own time is within 2 days of the day the line claims, and the token file still hashes to its row. A witness line with no token, a token about other bytes, a token signed by an unpinned key, a token under another policy, a token dated around another day, a token edited after issue and a token from the future are each refused. offline_verifier/verify.py recomputes the same six facts from the token bytes with its own code and does not import the writer",
       "review_scope": "stamp.py self-test 15/15 on generated values (adds: a token from a pinned authority accepted, the authority named, other bytes refused, an unpinned key refused, a tampered signature refused, another policy refused, junk refused, a line with a matching token accepted, a line with no token refused, no index refused, an edited token refused, a token around another day refused, a token from the future refused, a missing token file refused, the same line stamped twice), dispute.py 105/105 (adds: every witness line carries a token that verifies, the issuing authority is one this tree pinned, the rendered state carries the stamps, a stamp summary counts, no tokens is no summary), offline_verifier/verify.py 65/65 (adds: a token from a pinned authority accepted, how many lines carry a token, a line with no token refused, other bytes refused, an unpinned key refused, another policy refused, a token around another day refused)",
       "reviewed_on": "2026-12-10",
-      "sha256": "28d69d299c0dc3db7a5b053a011982917d5c3bbcde924a72d981c13ab0f3df7b",
+      "sha256": "dfc06cfb4bafcc016d869513b56fc784533a92dd3af563d52b7805e58e84076c",
       "status": "EXPERIMENTAL",
       "task": "round 59 made the head travel outside this repository and then wrote down what that was worth: two repositories under one account are two locations, not two witnesses, and no check ever fetched the copy it named -- so the date of the claim was still whatever the file said it was, and a reader who never fetched the outside copy was trusting the log's account of itself",
       "verdict": "UNVERIFIED",
@@ -4593,14 +4649,18 @@
         {
           "on": "2026-12-10",
           "why": "round 61: dispute.py passes the attempt log into the stamp check and the state records the asks, so every dispute rule that reads the state reads the deadline with it"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 61: dispute.py passes the attempt log into the stamp check and the state records the asks, so every dispute rule that reads the state reads the deadline with it"
         }
       ],
       "id": "R113",
       "outcome": "O4",
       "requirement": "the asking side keeps release/stamps/attempts.jsonl, one row per attempt (the line's digest, the day asked about, the outcome issued/unavailable/refused, the reason, the authority, and the token digest when there is one), written by --emit on every path including the paths that raise. A witness line with no token is accepted only while it is younger than MAX_WAIT_DAYS (2) and has an attempt row behind it, and the render names it as waiting; a line with no token and no attempt, a line that has waited past the deadline, and an attempt dated more than MAX_WAIT_DAYS before the line it is for are each refused. offline_verifier/verify.py re-derives the same judgement in its own code (STAMP_ATTEMPTS, STAMP_WAIT_DAYS) and does not import the writer. CI runs stamp.py --check as a named read-only step and never opens a socket. Rows reconstructed after the fact carry backfilled_on",
-      "review_scope": "stamp.py self-test 23/23 (adds: an undated line nobody asked about refused, a line inside its grace still published, a line past the deadline refused, an attempt before its line refused, a line that waited and was then stamped clean again, emit refuses when no clock answers, and the failure is written down with the line it was for), dispute.py 110/110 (adds: every token has an attempt behind it, no attempt log and no token log refused, an undated line with no attempt refused, the summary counts asks and carries the wait limit), offline_verifier/verify.py 70/70 (adds: a line inside its grace passes and says so, no token and no attempt refused, past the deadline refused, whether the tree keeps a record of asking), exit/exit_test.py 70 of 70 CI commands portable with the new named step present and no fetch step added",
+      "review_scope": "stamp.py self-test 23/23 (adds: an undated line nobody asked about refused, a line inside its grace still published, a line past the deadline refused, an attempt before its line refused, a line that waited and was then stamped clean again, emit refuses when no clock answers, and the failure is written down with the line it was for), dispute.py 110/110 (adds: every token has an attempt behind it, no attempt log and no token log refused, an undated line with no attempt refused, the summary counts asks and carries the wait limit), offline_verifier/verify.py 71/71 (adds: a line inside its grace passes and says so, no token and no attempt refused, past the deadline refused, whether the tree keeps a record of asking, and a log claiming a token with none filed refused), exit/exit_test.py 70 of 70 CI commands portable with the new named step present and no fetch step added",
       "reviewed_on": "2026-12-10",
-      "sha256": "28d69d299c0dc3db7a5b053a011982917d5c3bbcde924a72d981c13ab0f3df7b",
+      "sha256": "dfc06cfb4bafcc016d869513b56fc784533a92dd3af563d52b7805e58e84076c",
       "status": "EXPERIMENTAL",
       "task": "round 60 put a token on every witness line and said in its own closing words what was still missing: the tokens are obtained by the operator, not by CI, so 'the date is trustworthy' still depended on the operator remembering to ask -- and from inside the tree an authority that did not answer and an operator who never tried were the same shape, which is the quiet way an undated line becomes a dated one in the retelling",
       "verdict": "UNVERIFIED",
