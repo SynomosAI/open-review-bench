@@ -72,3 +72,24 @@ sentence with no content, and one key could not tell the two jobs apart.
 Both public halves sit here, both are revocable through `revocations.json`, and neither private half is in
 the repository. One operator holds both today, which makes the separation a role and not two people; that
 limit is written down in `docs/render-order.md` rather than papered over.
+
+
+## The custody chain: who holds which key, and who let go of it
+
+`release/custody.jsonl` says which key is in which role. Every line names `role`, `kid`, `holder`, `from` and
+`at`, and is signed by the key it names over exactly those five fields:
+
+```
+python release/standing.py --show     # the two ids, the two holders, and whether either is split
+python release/standing.py --check    # every objection to the chain
+```
+
+A first line for a role has `from: null`. A later line is a handover, must name the key it took over from, and
+must also carry `accepts` -- the same five fields signed by the key being left behind. Without that second
+signature the line is refused: a role that changes hands on the arriving party's word alone is a claim to a
+role, not a transfer of one. One key may not appear in both roles, which is round 55's rule stated where a
+reader can check it.
+
+Both lines in this repository name the same holder, `Steven Zhao`, and the tools print that rather than
+smoothing it: the split is between keys, not between people. The `custody` block in
+`release/dispute-state.json` is what makes a later change to that arrangement visible instead of silent.

@@ -149,7 +149,8 @@ MAX_SILENT_DAYS = 30
 STANDING_PUB_NAME = "standing-2026.pub.pem"
 
 
-def check_ledger(ledger_path, key_path, rev_path=None, today=None, standing_pub_path=None):
+def check_ledger(ledger_path, key_path, rev_path=None, today=None, standing_pub_path=None,
+                 custody_path=None):
     """Every settled line in a dispute ledger, judged against the public key and nothing else.
 
     Returns (facts, settled_count). A ledger with no settled lines has no answers to check, and that
@@ -359,14 +360,149 @@ def check_ledger(ledger_path, key_path, rev_path=None, today=None, standing_pub_
                     why = "the signature does not hold over %r" % msg[:70]
         facts.append({"fact": "line %d's pending note is signed by the standing key" % n,
                       "ok": ok, "why": why})
+    # Round 56: and the two keys have to be the ones the custody chain leaves in their roles.
+    cpath = custody_path or default_custody_path(key_path)
+    if os.path.exists(cpath):
+        facts.extend(custody_facts(cpath, kid, standing_pub_path, key_path))
     return facts, len(settled)
 
 
-def check(report_path, sig_path, key_path, rev_path=None):
-    from cryptography.exceptions import InvalidSignature
-    from cryptography.hazmat.primitives import serialization
+# Round 56: who holds which key is a signed chain in release/custody.jsonl. Written again here from the
+# file, because the writer's own reader would agree with the writer by construction.
+CUSTODY_NAME = "custody.jsonl"
+CUSTODY_ROLES = ("answering", "standing")
 
+
+def default_custody_path(key_path):
+    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(key_path or "."))))
+    return os.path.join(root, "release", CUSTODY_NAME)
+
+
+def custody_message(row):
+    """The five fields a custody line is signed over, assembled here rather than imported."""
+    src = row.get("from")
+    return "%s|%s|%s|%s|%s" % (str(row.get("role") or "").strip(),
+                               str(row.get("kid") or "").strip(),
+                               str(row.get("holder") or "").strip(),
+                               str(src).strip() if src else "-",
+                               str(row.get("at") or "").strip())
+
+
+def custody_facts(path, answer_kid, standing_pub_path, key_path):
+    """What the custody record says, and whether it agrees with the keys this verifier was handed."""
+    from cryptography.hazmat.primitives import serialization
     facts = []
+    root = os.path.dirname(os.path.dirname(os.path.abspath(path)))
+    rows = []
+    try:
+        for n, line in enumerate(open(path, encoding="utf-8"), 1):
+            if line.strip():
+                rows.append((n, json.loads(line)))
+    except Exception as e:
+        return [{"fact": "the custody record can be read", "ok": False, "why": "%s: %s" % (path, e)}]
+
+    def load(row):
+        p = str(row.get("key_file") or "").strip()
+        full = p if os.path.isabs(p) else os.path.join(root, p)
+        return serialization.load_pem_public_key(open(full, "rb").read())
+
+    problems, last, seen = [], {}, {}
+    for n, r in rows:
+        role, kid = str(r.get("role") or "").strip(), str(r.get("kid") or "").strip()
+        src = str(r.get("from") or "").strip()
+        if role not in CUSTODY_ROLES:
+            problems.append("line %d names role %r" % (n, role))
+            continue
+        try:
+            pub = load(r)
+        except Exception as e:
+            problems.append("line %d names a key file this checkout cannot read (%s)" % (n, e))
+            continue
+        if key_id_of(pub) != kid:
+            problems.append("line %d says %r and its key file is %r" % (n, kid, key_id_of(pub)))
+            continue
+        rec = r.get("sig") if isinstance(r.get("sig"), dict) else {}
+        try:
+            pub.verify(base64.b64decode(rec.get("sig") or ""), custody_message(r).encode("utf-8"))
+        except Exception:
+            problems.append("line %d is not signed by the key it names" % n)
+            continue
+        prev = last.get(role)
+        if not src:
+            if prev:
+                problems.append("line %d restarts the %s chain without naming what it replaces" % (n, role))
+                continue
+        elif not prev:
+            problems.append("line %d takes the %s role over from a key that never held it" % (n, role))
+            continue
+        elif src != prev[0]:
+            problems.append("line %d takes the %s role over from %r, and the line above leaves it with %r"
+                            % (n, role, src, prev[0]))
+            continue
+        elif src == kid:
+            problems.append("line %d hands the %s role from a key to itself" % (n, role))
+            continue
+        else:
+            acc = r.get("accepts") if isinstance(r.get("accepts"), dict) else {}
+            if not str(acc.get("sig") or "").strip():
+                problems.append("line %d hands the %s role over without the leaving key's signature: the "
+                                "taker alone cannot complete a transfer" % (n, role))
+                continue
+            if str(acc.get("key_id") or "").strip() != src:
+                problems.append("line %d is accepted by %r and handed over by %r"
+                                % (n, str(acc.get("key_id") or "")[:36], src))
+                continue
+            try:
+                prev[1].verify(base64.b64decode(acc.get("sig")), custody_message(r).encode("utf-8"))
+            except Exception:
+                problems.append("line %d's acceptance does not hold under %s" % (n, src))
+                continue
+        if kid in seen and seen[kid] != role:
+            problems.append("line %d puts one key in both roles (%s and %s)" % (n, seen[kid], role))
+            continue
+        seen[kid] = role
+        last[role] = (kid, pub)
+    for role in CUSTODY_ROLES:
+        if role not in last:
+            problems.append("the record says nothing about the %s role" % role)
+
+    facts.append({"fact": "the custody record is a signed chain a reader can follow from the top",
+                  "ok": not problems, "why": "; ".join(problems[:3]) if problems else
+                  "%d line(s), every one signed by the key it names" % len(rows)})
+    cur = {role: (last.get(role) or ("", None))[0] for role in CUSTODY_ROLES}
+    facts.append({"fact": "the key you gave for answers is the one the record leaves in that role",
+                  "ok": bool(cur["answering"]) and cur["answering"] == answer_kid,
+                  "why": "record says %r, the key handed over is %r" % (cur["answering"] or "nobody",
+                                                                        answer_kid)})
+    skid = None
+    spath = standing_pub_path or os.path.join(os.path.dirname(os.path.abspath(key_path or ".")),
+                                              STANDING_PUB_NAME)
+    try:
+        skid = key_id_of(serialization.load_pem_public_key(open(spath, "rb").read()))
+    except Exception as e:
+        facts.append({"fact": "the standing key beside the answering key can be read",
+                      "ok": False, "why": "%s: %s" % (spath, e)})
+    if skid:
+        facts.append({"fact": "the key that signs notes is the one the record leaves in that role",
+                      "ok": cur["standing"] == skid,
+                      "why": "record says %r, the standing key is %r" % (cur["standing"] or "nobody", skid)})
+        facts.append({"fact": "no key holds both roles",
+                      "ok": cur["answering"] != cur["standing"],
+                      "why": "answering %r, standing %r" % (cur["answering"], cur["standing"])})
+    holders = {}
+    for role in CUSTODY_ROLES:
+        hit = [r for _n, r in rows if str(r.get("role") or "").strip() == role]
+        holders[role] = str(hit[-1].get("holder") or "") if hit else ""
+    facts.append({"fact": "the record names who holds each role, and whether that is one person",
+                  "ok": all(len(h) >= 3 for h in holders.values()),
+                  "why": "answering: %r; standing: %r%s" % (
+                      holders["answering"], holders["standing"],
+                      "" if holders["answering"] != holders["standing"] else
+                      " -- one holder, two keys: this record says so rather than leaving a reader to guess")})
+    return facts
+
+
+def check(report_path, sig_path, key_path, rev_path=None):
     try:
         body = open(report_path, "rb").read()
         sig = json.loads(open(sig_path, encoding="utf-8").read())
@@ -669,6 +805,51 @@ def selftest():
         c("with no standing key the note is not passed on the answering key's word",
           not all(f["ok"] for f in facts)
           and any("standing key" in f["why"] for f in facts if not f["ok"]))
+
+        # Round 56: who holds which key. The chain is rebuilt here from the file, and the two keys the
+        # verifier was handed have to be the two the chain leaves in the roles.
+        os.makedirs(os.path.join(tmp, "release"), exist_ok=True)
+        cpath = os.path.join(tmp, "release", "custody.jsonl")
+
+        def cline(k, role, holder="Steven Zhao", src=None, accept=None, key_file=None):
+            kid = key_id_of(k.public_key())
+            row = {"at": "2026-12-09", "holder": holder, "kid": kid, "role": role, "from": src,
+                   "key_file": key_file or ("pub.pem" if k is priv else STANDING_PUB_NAME)}
+            msg = custody_message(row).encode("utf-8")
+            row["sig"] = {"alg": "ed25519", "key_id": kid,
+                          "sig": base64.b64encode(k.sign(msg)).decode("ascii")}
+            if accept is not None:
+                row["accepts"] = {"alg": "ed25519", "key_id": key_id_of(accept.public_key()),
+                                  "sig": base64.b64encode(accept.sign(msg)).decode("ascii")}
+            return row
+
+        def cc(rows, standing_pub=None):
+            open(cpath, "w", encoding="utf-8", newline="\n").write(
+                "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in rows))
+            put([sign(row)])
+            return check_ledger(ledger, pub_path, None, None, standing_pub, cpath)[0]
+
+        base = [cline(priv, "answering"), cline(spriv, "standing")]
+        c("a custody chain naming both keys passes the independent verifier", all(f["ok"] for f in cc(base)))
+        c("and it says in as many words that one holder holds both",
+          any("one holder, two keys" in f["why"] for f in cc(base)))
+        c("a chain that puts the other key in the answering role is refused",
+          not all(f["ok"] for f in cc([cline(spriv, "answering"), cline(priv, "standing",
+                                                                        key_file="pub.pem")])))
+        c("a chain putting one key in both roles is refused",
+          not all(f["ok"] for f in cc([cline(priv, "answering"), cline(priv, "standing")])))
+        c("a handover with no signature from the key leaving is refused",
+          not all(f["ok"] for f in cc(base + [cline(Ed25519PrivateKey.generate(), "standing",
+                                                    "Lin Wei", src=base[1]["kid"])])))
+        third = Ed25519PrivateKey.generate()
+        open(os.path.join(tmp, "third.pem"), "wb").write(third.public_key().public_bytes(
+            serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo))
+        handed = base + [cline(third, "standing", "Lin Wei", src=base[1]["kid"], accept=spriv,
+                               key_file="third.pem")]
+        c("a handover signed by both sides moves the role and passes when the new key is handed over",
+          all(f["ok"] for f in cc(handed, os.path.join(tmp, "third.pem"))))
+        c("and the key that left no longer answers for the role",
+          not all(f["ok"] for f in cc(handed)))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -689,13 +870,20 @@ def main(argv):
                                     "age rule is not checked, and the ledger says so.")
     ap.add_argument("--standing-key", help="the public half of the key that signs notes about who is "
                                           "looking; default: standing-2026.pub.pem beside --key")
+    ap.add_argument("--custody", help="the custody chain naming who holds each key; default: "
+                                      "release/custody.jsonl three directories above --key")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args(argv)
     if a.selftest:
         return selftest()
     if a.ledger:
-        facts, settled = check_ledger(a.ledger, a.key, a.revocations, a.as_of, a.standing_key)
+        facts, settled = check_ledger(a.ledger, a.key, a.revocations, a.as_of, a.standing_key, a.custody)
+        if not os.path.exists(a.custody or default_custody_path(a.key)):
+            facts.append({"fact": "who holds each key is checked",
+                          "ok": False,
+                          "why": "no custody record was found beside this ledger, so which key is in which "
+                                 "role is unchecked: pass --custody release/custody.jsonl"})
         if not a.as_of:
             facts.append({"fact": "the age of each open complaint is checked",
                           "ok": False,

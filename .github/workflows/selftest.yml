@@ -114,6 +114,8 @@ jobs:
           fi
           python3 release/dispute.py --selftest
           python3 release/dispute.py --check
+          python3 release/standing.py --selftest
+          python3 release/standing.py --check
           python3 release/dispute-answer.py --selftest
 
       - name: seats, seven checks

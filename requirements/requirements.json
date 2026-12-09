@@ -4144,6 +4144,27 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator, this machine, on a temp ledger with the real keys: signing a note with the answering key was refused before anything was written; the standing key signed it with 0 problems and 5 facts of 5 in the independent verifier; a row forged with the answering key's real signature over the same four fields was refused by both, the message naming the answering key rather than calling the signature invalid; and a verifier run with no standing key was red on that fact with the reason given. The repository's own ledger is zero lines, and this is one operator rehearsing, not an outside test",
       "verified_on": "2026-12-09"
+    },
+    {
+      "command": "python release/standing.py --selftest",
+      "deliverable": "release/standing.py",
+      "history": [
+        {
+          "on": "2026-12-09",
+          "why": "round 56: custody becomes a signed chain, a handover needs both signatures, one key cannot hold both roles, and the signer and the verifier ask the chain rather than a directory listing"
+        }
+      ],
+      "id": "R108",
+      "outcome": "O4",
+      "requirement": "who holds which key is a signed chain in release/custody.jsonl. Each line names role, kid, holder, from and at, and is signed by the key it names over exactly those five fields. A role's first line starts from nothing; every later line must name the key it took over from and must also carry accepts, a signature by the key being left behind, because a role that changes hands on the arriving party's word alone is a claim to a role rather than a transfer of one. One key may not hold both roles. release/dispute.py refuses to sign a pending note unless the standing key is the line the chain leaves in that role, writes the custody it was rendered under into release/dispute-state.json, and refuses a state the chain has since replaced; offline_verifier/verify.py rebuilds the chain with its own code and reports four facts about it",
+      "review_scope": "standing.py self-test 22/22 on generated keys (a handover with no acceptance, an acceptance by the wrong key, a handover from a key that never held the role, a second first line, a key handing a role to itself, one key in both roles, an unreadable role, a blank holder, a missing date, and the gate before and after a handover), dispute.py 91/91 (the chain leaves each role with the published key, the summary admits one holder, the gate refuses the answering key, the state carries its custody), offline_verifier/verify.py 39/39 (the chain rebuilt from the file, a chain that puts the other key in the answering role, one key in both roles, a handover with no acceptance, a handover that passes when the new key is handed over and fails when the old one is)",
+      "reviewed_on": "2026-12-09",
+      "sha256": "24ca204173e21dfba5d6cc2953d91a3fc7607d88384e7215d6bdce795ef840c9",
+      "status": "EXPERIMENTAL",
+      "task": "round 55 gave the note about who is looking its own key and left the next hole open: both private halves sat in one home directory, and nothing in the tree said who held which, so a reader comparing the two ids had to take the operator's word for who was behind them -- two keys, one custodian, and no record of a handover that either party could not have written alone",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine: two real keys and a generated third key on a temporary chain, ten checks. A handover signed by both the leaving and the arriving key was accepted and moved the role; after it the leaving key was refused by the gate, which printed the id the chain leaves in the role; the answering key was refused for the standing role; a handover signed only by the arriving key was refused with the reason; an acceptance signed by the answering key was refused by name; a handover whose holder changed after both signatures was refused because the line no longer verified. Deleting the last line rolls the role back and nothing objects, which the rehearsal prints rather than hides. The repository's own ledger is zero lines, and this is one operator rehearsing, not an outside test",
+      "verified_on": "2026-12-09"
     }
   ],
   "verdicts": [

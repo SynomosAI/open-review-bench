@@ -871,3 +871,68 @@ determined operator can sign a note saying anything. What the two keys buy is th
 longer be honest-looking by accident, and that a reader can see which role spoke -- not that two
 different humans checked each other. Real separation would need a second person holding the standing key,
 which is a staffing decision this repository cannot make for anyone.
+
+
+## Round 56 — who holds a key, written down as a chain
+
+Round 55 gave the note about who is looking its own key, and left the obvious hole one level up: the second
+key lived in the same home directory on the same machine, and nothing in the tree said who held which. A
+reader comparing two ids had to take the operator's word for the one thing the operator's word is least
+worth. Two keys, one custodian.
+
+So custody is now a file with a shape, `release/custody.jsonl`, and the shape is the point:
+
+* every line names one key, one role, one holder, the key it came from, and the day -- five fields;
+* the line is signed by the key it names, over those five fields. A key that has not signed its own custody
+  line has not agreed to be described;
+* a role's first line starts from nothing, and every later line must name the key it took over from. A
+  replacement is then visible as a replacement rather than as a second first line;
+* a handover carries a **second** signature, made by the key being left behind. A role that changes hands on
+  the arriving party's word alone is a claim to a role, not a transfer of one;
+* one key cannot hold both roles. Round 55 said the two jobs need two keys; this says it where a reader can
+  check it instead of in a comment beside the code that does it.
+
+Three places ask the chain, and they ask it separately. `release/dispute.py --pending` refuses to sign a note
+unless the standing key it is about to use is the line the chain leaves in that role, so a key somebody has
+already handed on cannot keep signing. `release/dispute.py --render` writes the custody it was rendered under
+into `release/dispute-state.json`, and `--check` refuses a state that describes an arrangement the chain has
+since replaced. `offline_verifier/verify.py` rebuilds the chain from the file with its own code, resolves each
+`key_file` against the checkout, and reports four facts: the chain is signed and unbroken, the key you were
+handed for answers is the one in that role, the key beside it is the one in the other, and no key holds both.
+
+**Why a chain and not a sentence.** A sentence about custody can be edited by the party it describes, and the
+edit leaves no trace. A chain can be read from the top, and a line that names the wrong parent is refused even
+though it verifies perfectly on its own -- which is exactly the failure a per-line check cannot see. The five
+fields and the pipe are the same trick the dispute ledger already uses, applied one level down, to the keys
+themselves.
+
+**The rehearsal.** `orb_rehearse56.py`: the two real keys, a generated third key, a temporary chain, ten
+checks. A handover signed by the leaving key and the arriving key was accepted and moved the role; after it,
+the leaving key was refused ("the custody record leaves the standing role with ed25519:8f34af94823f0bf0, and
+this key is ed25519:40970108745..."); the answering key was refused for the standing role; a handover the
+arriving key signed alone was refused ("...on the incoming party's word alone is a claim to a role, not a
+transfer of it"); an acceptance signed by the answering key was refused by name; a handover whose holder was
+edited after both signatures was refused because the line no longer verified. The repository's ledger is still
+zero lines.
+
+**The nearest neighbours.** 21 CFR 11.10(g) requires "authority checks to ensure that only authorized
+individuals can use the system, electronically sign a record ... or perform the operation at hand", and
+11.10(j) written policies "that hold individuals accountable and responsible for actions initiated under
+their electronic signatures". NIST SP 800-57 Part 1 calls the key's owner "the entity that is associated with
+the public key and authorized to use the private key", and says the private key "should be under the sole
+control of the entity that owns the key pair". UCC 3-201(b) is the handover rule: negotiation "requires
+transfer of possession of the instrument and its indorsement by the holder" -- the taker cannot indorse for
+the giver.
+
+Each is stronger than this file in one way and weaker in another. The CFR rules are enforced by an inspector
+and cover a whole system; this covers two keys in one repository and is enforced by a build. NIST describes
+custody as a property of an organisation with people in it; here custody is a line of JSON with a signature,
+which is thinner and also checkable by a stranger. The UCC rule has courts behind it; this has a self-test.
+What this adds that none of the three does: the handover is a **recorded** event with both signatures in the
+same file as the result, so a reader can see not only who holds the role but who let go of it.
+
+**What this still does not do.** Deleting the last line rolls the role back to the key before it, and nothing
+in the file objects -- an append-only claim inside a file anyone can rewrite has no memory of what was
+removed; the rehearsal prints that result rather than hiding it. Both lines name the same holder, and the tools
+say so in as many words: the split is between keys, not between people. And no authority reads this chain
+except a build; a custodian who ignores it is stopped from signing and from nothing else.

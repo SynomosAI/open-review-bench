@@ -474,6 +474,21 @@ def signer_module():
     return mod
 
 
+def custody_module():
+    """The custody chain beside this file, loaded the same way the signer is: one implementation.
+
+    Round 56: a key is not in a role because a comment says so. The chain says which key holds which role,
+    every line in it is signed by the key it names, and a handover carries the leaving key's signature as
+    well. This is the module the signer and the state file both ask.
+    """
+    import importlib.util
+    path = os.path.join(HERE, "standing.py")
+    spec = importlib.util.spec_from_file_location("orb_standing", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def verify_published(row, rec):
     """(ok, why): the answer's signature holds, over this answer, and names the key we publish.
 
@@ -691,6 +706,14 @@ def pending_signer(key_path=None):
     if rev:
         raise SystemExit("refusing to sign with %s: it was revoked as %s on %s -- %s"
                          % (kid, rev.get("kind"), rev.get("revoked_on"), rev.get("reason")))
+    # Round 56: the key also has to be the one the custody record leaves in the standing role. Round 55
+    # said the two jobs need two keys; this asks the file rather than the comment.
+    cust = custody_module()
+    try:
+        cust.require_custodian("standing", kid, rows=cust.rows_from())
+    except SystemExit as e:
+        raise SystemExit("the note would be signed by %s, and the custody record does not leave the "
+                         "standing role with that key: %s" % (kid, e))
 
     def sign_note(row):
         return {"alg": "ed25519", "key_id": kid, "signs": PENDING_SIGNS,
@@ -825,6 +848,11 @@ def render(today=None):
     if not cred:
         raise SystemExit("no reading to attach this to: run release/reread.py --emit first")
     st = state_of(rows, cred, today or _today())
+    # Round 56: the state carries the custody it was rendered under, so a later change to who holds which
+    # key makes the stale state visible instead of leaving a reader with a document that quietly describes
+    # an arrangement that has ended.
+    cust = custody_module()
+    st["custody"] = cust.summary(cust.rows_from())
     io.open(STATE, "w", encoding="utf-8", newline="\n").write(
         json.dumps(st, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
     parts = cred.split()
@@ -847,6 +875,15 @@ def check():
     out.extend(one_open_problems(rows))
     out.extend(weigh_problems(rows))
     out.extend(pending_problems(rows))
+    # Round 56: the chain is checked here too, because a note is only worth the role its key is in, and
+    # the state has to have been written under the custody that holds now.
+    cust = custody_module()
+    crows = cust.rows_from()
+    out.extend(cust.chain_problems(crows))
+    now = cust.summary(crows)
+    if now["answering"] == now["standing"]:
+        out.append("one key holds both the answering and the standing role (%s): the two jobs the last two "
+                   "rounds separated are back in one hand" % (now["standing"] or "(nobody)"))
     commits = sorted({r["led_to"]["commit"] for r in rows
                       if isinstance(r.get("led_to"), dict) and str(r["led_to"].get("commit", "")).strip()})
     if commits:
@@ -868,6 +905,11 @@ def check():
         out.append("the state says %r dispute(s), %r open; the ledger holds %r and %r"
                    % (st.get("disputes"), st.get("open"), want["disputes"], want["open"]))
     out.extend(silence_problems(rows, st.get("checked_on")))
+    if st.get("custody") != now:
+        out.append("the state was written under custody %r and the chain now says %r: who holds the keys "
+                   "changed, and a state that still describes the old arrangement is a document about a "
+                   "repository that no longer exists"
+                   % (st.get("custody"), now))
     return out
 
 
@@ -1134,6 +1176,24 @@ def selftest():
                                         {"alg": "ed25519",
                                          "key_id": signer_module().load_public()[1],
                                          "signs": PENDING_SIGNS, "sig": "AAAA"})[1])
+
+    # Round 56: the two keys are only two roles if the tree says who holds which. The chain is read here,
+    # and the gate a signer passes is the chain's last line for its role rather than a comment.
+    cust = custody_module()
+    crows = cust.rows_from()
+    c("the custody chain leaves the standing role with the published standing key",
+      cust.current(crows, "standing")["kid"] == standing_public()[1])
+    c("and the answering role with the answering key",
+      cust.current(crows, "answering")["kid"] == signer_module().load_public()[1])
+    c("the chain admits the two roles are held by one person, in as many words",
+      cust.summary(crows)["keys_split"] and not cust.summary(crows)["holders_split"])
+    try:
+        cust.require_custodian("standing", signer_module().load_public()[1], rows=crows)
+        c("the custody gate refuses the answering key for the standing role", False)
+    except SystemExit:
+        c("the custody gate refuses the answering key for the standing role", True)
+    c("the state a render writes carries the custody it was written under",
+      "custody" in json.load(io.open(STATE, encoding="utf-8")))
 
     # Round 50: naming a document and reading it are different claims, so the answer says what each
     # piece did to the conclusion. Two outcomes, and a "changed" that points at nothing is refused.

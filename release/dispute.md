@@ -311,3 +311,29 @@ prints which key did it -- mechanically, with no motion and no discretion.
 What it still does not do: this is a role in the ledger, not two people. One operator holds both private
 keys on one machine, so the standing key names a job and not an independent party; a determined operator
 can sign a note saying anything. Real separation needs a second person holding the standing key.
+
+
+## Round 56 — the key has to be the one the chain leaves in the role
+
+Round 55 refused the answering key by name. That named one wrong key; it did not say which key was right, and
+`standing-2026.pub.pem` was right because it sat in a directory. A key is in a role now because a line in
+`release/custody.jsonl` says so, signed by that key, with the line it took over from named beside it.
+
+What the tools do:
+
+* `--pending` asks the chain before it signs. If the key it is about to use is not the last line in the
+  standing role, it refuses and prints the id the chain does leave there -- so a key that has been handed on
+  cannot keep saying who is looking.
+* `--render` writes `custody` into `release/dispute-state.json`: the two ids, the two holder names, whether the
+  keys differ, whether the holders do. `--check` refuses a state whose `custody` no longer matches the chain,
+  because a document about an arrangement that has ended is worse than no document.
+* `--check` also runs the whole chain: unbroken parents, a second signature on every handover, no key in both
+  roles, both roles named.
+
+The chain's five fields are `role|kid|holder|from|at`, signed by the named key. A handover adds `accepts`, the
+same five fields signed by the key being left behind. `python release/standing.py --show` prints the summary;
+`--check` prints every objection; `--selftest` runs 22 checks on generated keys.
+
+Its self-test 91/91 covers the round-56 cases: the chain leaves the standing role with the published standing
+key and the answering role with the answering key, the summary admits one holder, the gate refuses the
+answering key for the standing role, and the state carries the custody it was written under.
