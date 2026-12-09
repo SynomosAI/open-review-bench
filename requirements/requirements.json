@@ -3410,6 +3410,10 @@
         {
           "on": "2026-12-09",
           "why": "round 44: dispute.py now refuses a settled line that carries no author and one whose claim was rewritten after the answer, so the row is re-bound to the bytes that carry those refusals"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 45: dispute.py now also refuses a settled line with no led_to and one whose commit never touched the named file"
         }
       ],
       "id": "R94",
@@ -3417,7 +3421,7 @@
       "requirement": "release/disputes.jsonl exists and is empty on purpose, and release/dispute.md says what a dispute is (a credential that recomputes to different four values), what it is not (a record taken under another spec version, a number from a shallow checkout, a wish about what should have been measured), and how to send one: five fields, status open, appended, never deleted. release/dispute.py --render writes release/dispute-state.json with the credential the state is about, the date, and how many entries are open; an open entry cannot be cleared by rendering, only counted and named. --check refuses a state that is about an older reading, or whose counts do not match the ledger",
       "review_scope": "seven self-checks in dispute.py are on this: an empty ledger has no open disputes; an open entry is counted and a settled one is not; a state with no dispute says so in words; a state with one open dispute counts it; and a dispute with no claim or no author is refused. The station sits after recompute in converge.STEPS, because a state that claims no open dispute has to be re-affirmed for the reading those steps settled, not inherited from the last one",
       "reviewed_on": "2026-12-09",
-      "sha256": "3e463fe2d11dd173bf00afe9f4d1df17dc2196d0379c4bdbe173cb4c4552ded8",
+      "sha256": "589a1b614be2e15436d9a1f55be2d86584b5b5f6b9340d9e692ee7b52276804a",
       "status": "EXPERIMENTAL",
       "task": "every number in this repository says what was measured; none said what was not found, and silence is not a record — 'nobody has disputed the credential' was true the way untested code is correct",
       "verdict": "UNVERIFIED",
@@ -3452,6 +3456,10 @@
         {
           "on": "2026-12-09",
           "why": "round 44: settling a dispute now has an author, a date, the reading it is about, a reason, and the complaint's digest"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 45: the answer tool gained --led-to and --acknowledged-only and will not settle without one"
         }
       ],
       "id": "R96",
@@ -3459,7 +3467,7 @@
       "requirement": "release/dispute-answer.py is the only path that settles a dispute, and it writes five fields a plain edit would not: answered_by, answered_on, answered_as_of (the reading the answer is about), why, and claim_sha256 (the digest of the complaint as it was when answered). release/dispute.py --check refuses a settled line with no author, a settled line whose claim_sha256 no longer matches the claim it carries, and the same dispute answered twice. --by and --why are required; there is no mode that settles quietly",
       "review_scope": "eight self-checks in dispute-answer.py are on this: an open dispute can be answered; the answer carries a name, the reading it is about, and the complaint's digest; an unknown credential, a settled dispute answered twice, an answer with no name and one with no reason are each refused. Three more sit in dispute.py against settled_problems: a settled line that says who answered it is accepted, one with no author is refused, and one whose claim was rewritten is refused. dispute.py self-test is 10/10",
       "reviewed_on": "2026-12-09",
-      "sha256": "795798973c14bba419959a2a3f8a403458f6a83df2c1100a8b5506d7e68b4afc",
+      "sha256": "f4df0965a48907f6920d92a7a71725733981ce1ac754cb9a66be5b6ae80fdeb1",
       "status": "EXPERIMENTAL",
       "task": "the ledger had two states and an author for only the first one: `settled` could be produced by editing a line, and nothing downstream could tell that from a dispute somebody answered",
       "verdict": "UNVERIFIED",
@@ -3473,6 +3481,10 @@
         {
           "on": "2026-12-09",
           "why": "round 45: an answer now says what it changed, or says in words that nothing needed to change, and the first shape is checked against git"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 45: re-bound after the commit that carries the led_to gate"
         }
       ],
       "id": "R97",
