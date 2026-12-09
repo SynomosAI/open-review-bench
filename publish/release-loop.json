@@ -3,9 +3,9 @@
  "measured_from": "git log --pretty=%H<US>%ct<US>%s<US>%(trailers:key=Round,valueonly,separator=%x1F)%x1e",
  "counted": "closed rounds only: a round the log shows as still moving is printed and not written",
  "attribution": {
-  "by_footer": 5,
+  "by_footer": 15,
   "by_subject": 352,
-  "unnumbered": 118,
+  "unnumbered": 121,
   "disagreements": []
  },
  "unnumbered_list": [
@@ -834,11 +834,32 @@
    "subject": "census v213 at 6c1dbc2e, 705 files",
    "anchor": 64,
    "why": "after v213 (round 63) and before v214 (round 64)"
+  },
+  {
+   "round": 65,
+   "sha": "32a8611daf84",
+   "subject": "record: issue #33",
+   "anchor": 65,
+   "why": "between two censuses of round 65"
+  },
+  {
+   "round": 65,
+   "sha": "bf8f4bcb9244",
+   "subject": "census v216 and the boundary derivation: loop.py learns where a commit landed",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end"
+  },
+  {
+   "round": 65,
+   "sha": "dac57feab7f1",
+   "subject": "record: issue #32",
+   "anchor": 65,
+   "why": "between two censuses of round 65"
   }
  ],
  "unnumbered_anchor": {
-  "anchored": 105,
-  "unanchored": 13
+  "anchored": 107,
+  "unanchored": 14
  },
  "boundary_drift": [
   {
@@ -1484,18 +1505,18 @@
   "taken_at": "2899085b16e3325c2dd2c9391b21dc27de904a60",
   "instrument": "d4df66f11443a216e1ac55af52fa6f492d545fc8f68ab5e2e95e0cde163aa255"
  },
- "closed_rounds": 40,
- "commits": 475,
- "overhead_commits": 218,
- "overhead_share": 45.9,
+ "closed_rounds": 41,
+ "commits": 488,
+ "overhead_commits": 221,
+ "overhead_share": 45.3,
  "kinds_total": {
-  "work": 257,
+  "work": 267,
   "bind": 48,
   "freeze": 19,
-  "census": 90,
+  "census": 93,
   "render": 61
  },
- "tail_commits": 64,
+ "tail_commits": 66,
  "rounds": [
   {
    "round": 13,
@@ -2214,6 +2235,24 @@
    "seconds": 393,
    "overhead": 1,
    "tail": 1,
+   "tail_renders": 0,
+   "after_census": 0
+  },
+  {
+   "round": 65,
+   "commits": 13,
+   "first": 1796848983,
+   "last": 1796850302,
+   "kinds": {
+    "work": 10,
+    "bind": 0,
+    "freeze": 0,
+    "census": 3,
+    "render": 0
+   },
+   "seconds": 1319,
+   "overhead": 3,
+   "tail": 2,
    "tail_renders": 0,
    "after_census": 0
   }

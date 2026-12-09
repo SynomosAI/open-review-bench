@@ -278,8 +278,8 @@ that says at the same time which commit the tree was and which round was over, a
 unnumbered commit be placed without reading a subject line. `git rev-list <census commit>` needs no key and no
 trust; the note on the ledger line needs the ledger to be the one that was frozen.
 
-What the second reading shows is uncomfortable and belongs here rather than in a footnote: 91 of the 105
-commits that could be bracketed landed in a later round than the one their date put them in, and 62 of those
+What the second reading shows is uncomfortable and belongs here rather than in a footnote: 91 of the 107
+commits that could be bracketed landed in a later round than the one their date put them in, and 68 of those
 landed in round 37's envelope because rounds 38 to 47 never named themselves. The key material in this
 directory is not what is at stake in that; what is at stake is that a reading taken from a date order and a
 reading taken from a freeze disagree about a third of the commits, and both are checkable.

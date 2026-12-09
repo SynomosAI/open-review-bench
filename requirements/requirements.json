@@ -4981,7 +4981,7 @@
       "outcome": "O4",
       "status": "EXPERIMENTAL",
       "verdict": "UNVERIFIED",
-      "verification_method": "own run, single operator, this machine: of the 118 unnumbered commits, 105 are bracketed by the ledger and 13 are not (11 in intervals the ledger never named, 2 before the first census whose note names a round); of the 105, 14 land in the round they were counted into and 91 do not, 62 of those in round 37 alone, which is the span that swallowed rounds 38 to 47 because those ten never named themselves. No outside party has re-run the derivation",
+      "verification_method": "own run, single operator, this machine: of the 121 unnumbered commits, 107 are bracketed by the ledger and 14 are not (11 in intervals the ledger never named, 3 before the first census whose note names a round); of the 107, 16 land in the round they were counted into and 91 do not, 68 of those in round 37 alone, which is the span that swallowed rounds 38 to 47 because those ten never named themselves. No outside party has re-run the derivation",
       "verified_on": "2026-12-10",
       "reviewed_on": "2026-12-10",
       "sha256": "d4df66f11443a216e1ac55af52fa6f492d545fc8f68ab5e2e95e0cde163aa255",

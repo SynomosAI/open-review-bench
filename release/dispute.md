@@ -565,6 +565,6 @@ into, and the census pair that says so. `check()` refuses a file that is missing
 drifted commit, that names a commit which no longer drifts, or that is in another order. Read the list and
 you can argue with a single line; read a count and you can only trust it.
 
-The finding: 91 of 105 bracketable commits were counted into an earlier round than the one that froze them,
-62 in round 37, which is the span covering rounds 38 to 47. A dispute about "which round was this commit in"
+The finding: 91 of 107 bracketable commits were counted into an earlier round than the one that froze them,
+68 in round 37, which is the span covering rounds 38 to 47. A dispute about "which round was this commit in"
 now has a place to land that is not a paragraph in a report.

@@ -1639,8 +1639,8 @@ draft read "the first census after this line" off a date-ordered log and attribu
 commits to round 41, because a commit whose date is older than its parent's sits in the wrong place in that
 order. Ancestry cannot be skewed by a clock.
 
-What it found is the point of the round. Of the 118, 105 are bracketed and 13 are not. Of the 105, 14 land in
-the round they were counted into, and 91 do not -- 62 of those in round 37 alone, which is the span that
+What it found is the point of the round. Of the 121, 107 are bracketed and 14 are not. Of the 107, 16 land in
+the round they were counted into, and 91 do not -- 68 of those in round 37 alone, which is the span that
 swallowed rounds 38 to 47 because those ten never named themselves in a commit subject. So round 64's number
 was not wrong about how many unnumbered commits there were; the attribution was wrong about where they were,
 and it was wrong in one direction: the count carried ten rounds of history inside one round's envelope.
