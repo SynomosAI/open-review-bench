@@ -1,21 +1,29 @@
 {
- "note": "External code this repository does not carry. A dependency that is declared in requirements.txt but absent here is still an asset question: who owns it, under what licence, and what happens if it disappears.",
- "dependencies": [
-  {
-   "name": "cryptography",
-   "constraint": ">=42.0",
-   "licence": "Apache-2.0 OR BSD-3-Clause",
-   "used_by": "human_sign.py (Ed25519 signing)",
-   "vendored": false,
-   "exit": "sign with a stdlib-only scheme, or accept unsigned records and say so on the report"
-  },
-  {
-   "name": "opentimestamps-client",
-   "constraint": "optional, binary `ots`",
-   "licence": "LGPL-3.0",
-   "used_by": "the external time anchor (optional)",
-   "vendored": false,
-   "exit": "a stamp that cannot be verified offline is dropped from the claim, not silently kept"
-  }
- ]
+  "note": "External code this repository does not carry. A dependency that is declared in requirements.txt but absent here is still an asset question: who owns it, under what licence, and what happens if it disappears.",
+  "dependencies": [
+    {
+      "name": "cryptography",
+      "constraint": ">=42.0",
+      "licence": "Apache-2.0 OR BSD-3-Clause",
+      "used_by": "human_sign.py (Ed25519 signing)",
+      "vendored": false,
+      "exit": "sign with a stdlib-only scheme, or accept unsigned records and say so on the report"
+    },
+    {
+      "name": "opentimestamps-client",
+      "constraint": "optional, binary `ots`",
+      "licence": "LGPL-3.0",
+      "used_by": "the external time anchor (optional)",
+      "vendored": false,
+      "exit": "a stamp that cannot be verified offline is dropped from the claim, not silently kept"
+    },
+    {
+      "name": "asn1crypto",
+      "constraint": "==1.5.1",
+      "licence": "MIT",
+      "used_by": "release/stamp.py and offline_verifier/verify.py, to parse an RFC 3161 timestamp token and read the CMS signed attributes out of it",
+      "vendored": false,
+      "exit": "without it the offline verifier refuses to call the timestamp checked and says so in words, rather than passing a token it cannot read"
+    }
+  ]
 }

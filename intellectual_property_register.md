@@ -37,6 +37,7 @@ Two of the three git identities on this repository belong to one person; the reg
 |---|---|---|---|---|
 | cryptography | >=42.0 | Apache-2.0 OR BSD-3-Clause | human_sign.py (Ed25519 signing) | sign with a stdlib-only scheme, or accept unsigned records and say so on the report |
 | opentimestamps-client | optional, binary `ots` | LGPL-3.0 | the external time anchor (optional) | a stamp that cannot be verified offline is dropped from the claim, not silently kept |
+| asn1crypto | ==1.5.1 | MIT | release/stamp.py and offline_verifier/verify.py, to parse an RFC 3161 timestamp token and read the CMS signed attributes out of it | without it the offline verifier refuses to call the timestamp checked and says so in words, rather than passing a token it cannot read |
 
 ## Core assets, frozen
 
