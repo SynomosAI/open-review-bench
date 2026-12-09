@@ -2594,6 +2594,10 @@
         {
           "on": "2026-12-09",
           "why": "round 40: converge.py gains the recompute step; re-signed to the new file"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 41: plan unchanged, re-signed because the requirement table moved"
         }
       ],
       "id": "R74",
