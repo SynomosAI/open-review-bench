@@ -267,10 +267,15 @@ def footer_rounds(text):
     # instrument's answer depend on which way the text was produced.
     for line in re.split(r"[\x1f\n]", str(text or "")):
         line = line.strip()
-        if ":" not in line:
+        if not line:
             continue
-        key, value = line.split(":", 1)
-        if key.strip().lower() != "round":
+        key, value = (line.split(":", 1) + [line])[:2] if ":" in line else ("", line)
+        # No colon means git's `valueonly` already stripped the key: `%(trailers:key=Round,valueonly)`
+        # hands back `64`, not `Round: 64`, and it never hands back anything that was not the key we
+        # asked for -- `key=` implies `only` in git-log(1). The selftest fixtures wrote `Round: 63` by
+        # hand and passed while the real log did not, which is exactly the failure this round is about:
+        # a check that is easier than production is not a check.
+        if key.strip() and key.strip().lower() != "round":
             continue
         try:
             out.append(int(value.strip()))
@@ -351,8 +356,6 @@ def parse(log_text, report=None):
             n, how = by_subject, "subject"
         else:
             n, how = None, "none"
-        if report is not None:
-            report.append({"sha": sha[:12], "subject": subject[:80], "round": n, "by": how})
         if n is not None:
             if current is None or current["round"] != n:
                 current = {"round": n, "commits": 0, "first": ts, "last": ts, "order": [],
@@ -360,6 +363,12 @@ def parse(log_text, report=None):
                 rounds.append(current)
         if current is None:
             continue  # history before the first numbered round is not a round
+        # Round 64: a commit with no number is still counted into the round it falls in, so its row has to
+        # name that round -- otherwise the attribution silently stops adding up to the commit count it is
+        # printed beside, which is a worse lie than an unnumbered commit. `by` stays "none": the round was
+        # inherited from the line above, not read off this commit.
+        if report is not None:
+            report.append({"sha": sha[:12], "subject": subject[:80], "round": current["round"], "by": how})
         kind = classify(subject)
         current["commits"] += 1
         current["last"] = max(current["last"], ts)
@@ -412,6 +421,23 @@ def records(root=ROOT):
         return rows, reread
     except Exception:
         return [], None
+
+
+def attribution_problems(attr, commits):
+    """The three counts must add up to the commits they are printed beside.
+
+    Round 64 found this by arithmetic, not by reading: the first version counted only commits that named
+    their round, so 352 + 0 + 0 was printed next to a commit count of 470. An attribution that does not
+    sum is worse than none, because it looks like a decomposition.
+    """
+    out = []
+    if not isinstance(attr, dict):
+        return ["attribution is %r, not a table" % (attr,)]
+    tot = sum(int(attr.get(k) or 0) for k in ("by_footer", "by_subject", "unnumbered"))
+    if tot != int(commits or 0):
+        out.append("attribution adds up to %d commits and the file counts %d: the split does not cover "
+                   "the whole" % (tot, int(commits or 0)))
+    return out
 
 
 def measure(root=ROOT):
@@ -527,6 +553,7 @@ def check(root=ROOT, path=None):
         out.append("the file's attribution is %r and the log's is %r: which source gave each commit its "
                    "round is part of the reading"
                    % (have.get("attribution"), want["attribution"]))
+    out.extend(attribution_problems(want["attribution"], want["commits"]))
     hr = {r["round"]: r for r in have.get("rounds") or []}
     wr = {r["round"]: r for r in want["rounds"]}
     if have.get("closed_rounds") != want["closed_rounds"]:
@@ -650,8 +677,8 @@ def selftest():
       any("not a number" in d.get("why", "") for d in rep))
     rep = []
     got = parse(row("a", 1, "a subject that names no round"), rep)
-    c("a commit with neither a trailer nor a number is left unnumbered rather than guessed at",
-      got == [] and rep[0]["by"] == "none")
+    c("a commit with neither a trailer nor a number is left out of the count rather than guessed at",
+      got == [] and rep == [])
     rep = []
     parse(row("a", 1, "round 63: the work", "Reviewed-by: someone\nround: 63"), rep)
     c("the key is matched case-insensitively, as git matches it",
@@ -660,13 +687,30 @@ def selftest():
     # lines let a newline inside it split one commit into two rows and lose the number. This is the same
     # failure as reading prose, one level down -- the shape of a sentence deciding what the count means.
     rep = []
-    got = parse(row("a", 1, "a subject that names no round", "Round: 64\n\nSome prose after it"), rep)
+    got = parse(row("a", 1, "a subject that names no round", "64\n\nSigned-off-by: someone"), rep)
     c("a footer value with a newline in it does not split the commit in two",
       [x["round"] for x in got] == [64] and len(got) == 1)
     rep = []
     got = parse(row("a", 1, "round 63: the work", "Round: 63" + SEP + "Round: 64") + "\x1e", rep)
     c("two trailers that git joins with the value separator are both read",
       len(got) == 1 and any("two Round trailers that disagree" in d.get("why", "") for d in rep))
+    # Round 64, found by running the real log after the selftest was already green: every case above
+    # wrote `Round: 63`, but `valueonly` hands back `64`. A fixture that is easier than production is not
+    # a check, so this case uses the shape git actually emits -- the bare value.
+    rep = []
+    got = parse(row("a", 1, "a subject that names no round", "64"), rep)
+    c("a bare value, the way valueonly emits it, is read as the trailer",
+      [x["round"] for x in got] == [64] and rep[0]["by"] == "footer")
+    # A commit with no number inside a named round is counted into that round; the attribution has to say
+    # so, and the three counts have to add up to the commits printed beside them.
+    rep = []
+    got = parse("\x1e".join([row("a", 2, "an ordinary commit with no number at all"),
+                             row("b", 1, "round 64: opens the round", "64")]) + "\x1e", rep)
+    c("an unnumbered commit is attributed to the round it is counted in, and marked unnumbered",
+      [(x["round"], x["by"]) for x in rep] == [(64, "footer"), (64, "none")])
+    c("an attribution that does not add up to its commit count is refused by name",
+      attribution_problems({"by_footer": 0, "by_subject": 352, "unnumbered": 0}, 470)
+      and not attribution_problems({"by_footer": 1, "by_subject": 4, "unnumbered": 5}, 10))
 
     import shutil
     import tempfile
