@@ -1722,6 +1722,10 @@
         {
           "on": "2026-12-09",
           "why": "round 48: the second implementation now rebuilds the four-field message and re-checks the reason digest and the rehearing pointer"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 49: an open dispute can now be supplemented with further evidence, and the answer must name every piece of it under the signature, so the script that decides this changed"
         }
       ],
       "id": "R40",
@@ -1729,7 +1733,7 @@
       "requirement": "a report is signed over its exact bytes with a published Ed25519 key, and a second, independent verifier decides from three files -- report, signature, public key -- on a machine with no network and no copy of this code, naming the fact that failed when one does",
       "review_scope": "9 facts per report; 10 signer self-checks -- an edited byte, a summary edited to PASS, a forged signature, a valid signature made with a different key, a compromised key, a retirement dated after the signature, and one dated before it; verifier shares no code with the signer; private key outside the repository; key id ed25519:658a2ae150e0cbd5",
       "reviewed_on": "2026-12-09",
-      "sha256": "a8a4a6c758e97e5eb068533b53d97c476bafc5a8e7b5893d1177aba93950ee94",
+      "sha256": "46f9e5af6cd03146827231af6c57a9121e70bacb51eb50bb845295417ce57432",
       "task": "a report could only be believed by asking the project that wrote it; there was no signature over the report and no verifier that ran without the repository",
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator"
@@ -3486,6 +3490,10 @@
         {
           "on": "2026-12-09",
           "why": "round 48: the ledger now refuses a reason that does not match its digest and a rehearing that points at nothing settled"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 49: an open dispute can now be supplemented with further evidence, and the answer must name every piece of it under the signature, so the script that decides this changed"
         }
       ],
       "id": "R94",
@@ -3493,7 +3501,7 @@
       "requirement": "release/disputes.jsonl exists and is empty on purpose, and release/dispute.md says what a dispute is (a credential that recomputes to different four values), what it is not (a record taken under another spec version, a number from a shallow checkout, a wish about what should have been measured), and how to send one: five fields, status open, appended, never deleted. release/dispute.py --render writes release/dispute-state.json with the credential the state is about, the date, and how many entries are open; an open entry cannot be cleared by rendering, only counted and named. --check refuses a state that is about an older reading, or whose counts do not match the ledger",
       "review_scope": "seven self-checks in dispute.py are on this: an empty ledger has no open disputes; an open entry is counted and a settled one is not; a state with no dispute says so in words; a state with one open dispute counts it; and a dispute with no claim or no author is refused. The station sits after recompute in converge.STEPS, because a state that claims no open dispute has to be re-affirmed for the reading those steps settled, not inherited from the last one",
       "reviewed_on": "2026-12-09",
-      "sha256": "6501b4bb918286658315637e4f58ead25f995a13c561745395091192b6125358",
+      "sha256": "b4bdc2df85b036d9e86ad593c6d7dba7e82370cd4901ebb23430a3fdc76299f1",
       "status": "EXPERIMENTAL",
       "task": "every number in this repository says what was measured; none said what was not found, and silence is not a record — 'nobody has disputed the credential' was true the way untested code is correct",
       "verdict": "UNVERIFIED",
@@ -3511,6 +3519,10 @@
         {
           "on": "2026-12-09",
           "why": "round 48: the plain-text intake gains rehears:/again: as an optional pair, both or neither"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 49: an open dispute can now be supplemented with further evidence, and the answer must name every piece of it under the signature, so the script that decides this changed"
         }
       ],
       "id": "R95",
@@ -3518,7 +3530,7 @@
       "requirement": "release/dispute-intake.py takes a dispute as four labelled plain-text lines — who, credential, recomputed, ran — the way a person writes them into an issue. It refuses a draft for a reason it names: a missing label, a credential that is not five tokens, a commit or root that is not hex of the length a credential shows, a digest that is not hex of the width release/reading-spec.json states (read from the spec, not hard-coded), a count that is not a number. It refuses a draft whose recomputation agrees with the credential, because agreement confirms the reading rather than disputing it. --file prints the row and writes nothing; --append writes one line and says to re-render the state; --template prints the four lines so they never have to be remembered",
       "review_scope": "eight self-checks in dispute-intake.py are on this: four labelled lines parse; a disagreement is accepted and keeps what was run; agreement is refused rather than filed; a draft with no author is refused; a short credential is refused. Two of them pin the rule rather than the code — the digest width is taken from the spec, so a twenty-digit rule refuses a sixteen-digit digest with the width in the reason — and one pins that a commented-out line is not a field",
       "reviewed_on": "2026-12-09",
-      "sha256": "dcfa336ef231e2a6371f4aa24dec2cce8951e25554b3a80115cc4981fc6c8a58",
+      "sha256": "6b189b14de63a419190d08efef047ff61de1581f7891bfacc219163c5c3aed83",
       "status": "EXPERIMENTAL",
       "task": "the ledger was empty and its door was JSON: the only people who could walk through it were people who already knew how this repository is built",
       "verdict": "UNVERIFIED",
@@ -3552,6 +3564,10 @@
         {
           "on": "2026-12-09",
           "why": "round 48: a self-test case asserted the wrong thing about where a replaced reason is caught; the case now says which check catches it"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 49: an open dispute can now be supplemented with further evidence, and the answer must name every piece of it under the signature, so the script that decides this changed"
         }
       ],
       "id": "R96",
@@ -3559,7 +3575,7 @@
       "requirement": "release/dispute-answer.py is the only path that settles a dispute, and it writes five fields a plain edit would not: answered_by, answered_on, answered_as_of (the reading the answer is about), why, and claim_sha256 (the digest of the complaint as it was when answered). release/dispute.py --check refuses a settled line with no author, a settled line whose claim_sha256 no longer matches the claim it carries, and the same dispute answered twice. --by and --why are required; there is no mode that settles quietly",
       "review_scope": "eight self-checks in dispute-answer.py are on this: an open dispute can be answered; the answer carries a name, the reading it is about, and the complaint's digest; an unknown credential, a settled dispute answered twice, an answer with no name and one with no reason are each refused. Three more sit in dispute.py against settled_problems: a settled line that says who answered it is accepted, one with no author is refused, and one whose claim was rewritten is refused. dispute.py self-test is 10/10",
       "reviewed_on": "2026-12-09",
-      "sha256": "5f8b8cadcc003b1f42ec7614707b38297836f4413a316c7ae021b7a69f9dd9de",
+      "sha256": "78ac43610d8572c9c4117ae3910fa7af2cf137a523ec9d565b5cd4dd2fb86f36",
       "status": "EXPERIMENTAL",
       "task": "the ledger had two states and an author for only the first one: `settled` could be produced by editing a line, and nothing downstream could tell that from a dispute somebody answered",
       "verdict": "UNVERIFIED",
@@ -3589,6 +3605,10 @@
         {
           "on": "2026-12-09",
           "why": "round 48: the shape check now rejects a signature declaring the old three-field message"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 49: an open dispute can now be supplemented with further evidence, and the answer must name every piece of it under the signature, so the script that decides this changed"
         }
       ],
       "id": "R97",
@@ -3596,7 +3616,7 @@
       "requirement": "every settled dispute carries led_to, in one of exactly two shapes: {\"commit\": …, \"file\": …} naming the change it caused, or \"none: <a sentence>\" saying why nothing needed to change. release/dispute.py --check asks git whether the commit exists and whether it touched that file, and refuses three shapes: no led_to, a 'none:' with no sentence, and a {commit, file} whose file the commit never touched. release/dispute-answer.py has no mode that settles without one: --led-to <commit>:<path> or --acknowledged-only \"<why>\"",
       "review_scope": "four self-checks in dispute.py are on led_to: an answer that names the change it caused is accepted, one pointing at the wrong file is refused, one with no led_to is refused, and 'none:' with no sentence is refused. dispute.py self-test is 14/14, dispute-answer 12/12; the answer tool refuses to settle without --led-to or --acknowledged-only",
       "reviewed_on": "2026-12-09",
-      "sha256": "6501b4bb918286658315637e4f58ead25f995a13c561745395091192b6125358",
+      "sha256": "b4bdc2df85b036d9e86ad593c6d7dba7e82370cd4901ebb23430a3fdc76299f1",
       "status": "EXPERIMENTAL",
       "task": "an answer that admits the reading was wrong and changes nothing is a legitimate outcome, and it is a different outcome from one that changes the thing; the ledger could not tell them apart",
       "verdict": "UNVERIFIED",
@@ -3622,6 +3642,10 @@
         {
           "on": "2026-12-09",
           "why": "round 48: rehear_problems added and state_of counts rehears alongside signed answers"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 49: an open dispute can now be supplemented with further evidence, and the answer must name every piece of it under the signature, so the script that decides this changed"
         }
       ],
       "id": "R98",
@@ -3629,7 +3653,7 @@
       "requirement": "a named correction carries what the change was: added and removed from git show <commit> --numstat -- <file>, and file_sha from git rev-parse <commit>:<file>. release/dispute-answer.py takes the three from git and stores them; release/dispute.py --check recomputes and refuses a fingerprint that does not come out the same (naming recorded and actual values), and refuses a led_to that names the file without the counts. The dispute state now reports changed_lines across every answered dispute, so the size of a fix is a number rather than an impression",
       "review_scope": "three self-checks in dispute.py pin the fingerprint (no counts is refused, a count that does not recompute is refused, a correct one is accepted) alongside the two earlier refusals for a wrong file and a missing led_to; dispute.py self-test is 16/16 and dispute-answer 14/14, including that a named change git cannot show is refused",
       "reviewed_on": "2026-12-09",
-      "sha256": "6501b4bb918286658315637e4f58ead25f995a13c561745395091192b6125358",
+      "sha256": "b4bdc2df85b036d9e86ad593c6d7dba7e82370cd4901ebb23430a3fdc76299f1",
       "status": "EXPERIMENTAL",
       "task": "led_to proved a commit touched a file, which is a true statement about a list of paths and says nothing about whether that commit changed the thing the answer claims it changed",
       "verdict": "UNVERIFIED",
@@ -3651,6 +3675,10 @@
         {
           "on": "2026-12-09",
           "why": "round 48: the signed message grew a fourth field, so the round-47 signature rule is superseded"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 49: an open dispute can now be supplemented with further evidence, and the answer must name every piece of it under the signature, so the script that decides this changed"
         }
       ],
       "id": "R99",
@@ -3658,7 +3686,7 @@
       "requirement": "every settled line is signed with Ed25519 over claim_sha256|led_to|answered_on, with the key published at trust/keys/report-signing-2026.pub.pem. release/dispute-answer.py will not write without the private key, refuses a key that is not the published one, and refuses a revoked key; release/dispute.py --check refuses a settled line with no answered_sig, one whose signature does not hold over its own three fields, one naming an unpublished key and one from a revoked key. offline_verifier/verify.py --ledger rebuilds the signed message from the row alone, without importing release/, and exits 3 (NOT_APPLICABLE) on a ledger with no settled answers rather than passing",
       "review_scope": "eight self-checks in dispute.py pin the signature (no signature refused, a valid one accepted, an edited led_to refused, a moved day refused, another key refused, an unpublished key id refused, the signed message's shape, and the state's signed count) and six in offline_verifier/verify.py do the same from the other implementation; dispute.py self-test is 24/24 and dispute-answer 19/19, including that an answer with no signer is refused",
       "reviewed_on": "2026-12-09",
-      "sha256": "6501b4bb918286658315637e4f58ead25f995a13c561745395091192b6125358",
+      "sha256": "b4bdc2df85b036d9e86ad593c6d7dba7e82370cd4901ebb23430a3fdc76299f1",
       "status": "EXPERIMENTAL",
       "task": "a settled dispute carried a name, and a name is a thing a person types: nothing in the ledger distinguished an answer from the word 'settled' with somebody's name beside it",
       "verdict": "UNVERIFIED",
@@ -3672,6 +3700,10 @@
         {
           "on": "2026-12-09",
           "why": "round 48: the reason is inside the signature, and a change of mind is a new line rather than an edit to the old one"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 49: an open dispute can now be supplemented with further evidence, and the answer must name every piece of it under the signature, so the script that decides this changed"
         }
       ],
       "id": "R100",
@@ -3679,7 +3711,7 @@
       "requirement": "the signed message is claim_sha256|why_sha256|led_to|answered_on, and each answered line records the fields it covers in answered_sig.signs; a signature declaring the older three-field shape is refused by name. The reason's digest is recomputed from the sentence without any cryptography, so a reason reworded after signing fails even for a reader with no key. A change of mind is filed as a new dispute through the same plain-text intake with two labels, rehears: (the digest of the complaint whose answer is being revisited) and again: (one sentence saying what changed): both or neither, rehears must hit a settled line earlier in the same ledger and may not point at itself, again must be long enough to state a fact. release/dispute.py --check enforces all of it and state_of counts rehears alongside signed_answers and changed_lines; offline_verifier/verify.py --ledger rebuilds the four-field message from the row alone, without importing release/, and re-checks the reason digest and the rehearing pointer",
       "review_scope": "dispute.py self-test 33/33 (including that a reason reworded after signing is refused without cryptography, that a signature declaring the old shape is refused by name, that a rehearsal of an unsettled or absent complaint is refused, and that the state counts rehearsals), dispute-answer 22/22 (including that a reason replaced after signing no longer holds and that the signature names its fields), dispute-intake 16/16 (including both-or-neither, a digest no settled line carries, and a one-word reason), offline_verifier/verify.py 10/10 from the other implementation",
       "reviewed_on": "2026-12-09",
-      "sha256": "6501b4bb918286658315637e4f58ead25f995a13c561745395091192b6125358",
+      "sha256": "b4bdc2df85b036d9e86ad593c6d7dba7e82370cd4901ebb23430a3fdc76299f1",
       "status": "EXPERIMENTAL",
       "task": "the sentence that explains an answer sat beside the signature instead of inside it, so the signature stayed valid while the reason was rewritten; and the only way to reconsider an earlier answer was to edit the line that held it, which makes history whatever the last editor believed",
       "verdict": "UNVERIFIED",
@@ -3693,6 +3725,10 @@
         {
           "on": "2026-12-09",
           "why": "round 49: evidence arriving while a dispute is open is a new line, and the answer has to name it inside the signature"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 49: an open dispute can now be supplemented with further evidence, and the answer must name every piece of it under the signature, so the script that decides this changed"
         }
       ],
       "id": "R101",
