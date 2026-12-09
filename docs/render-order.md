@@ -15,7 +15,7 @@ Three rounds running, that order was carried in a head and got it wrong. Round 2
 
 Round 24 added three steps that were being run by hand and went stale on the tree while every step here passed: `engines`, `merge` and `quality`. Each cost one red CI run to find, which is exactly the failure this file exists to make cheaper.
 
-Sixteen steps, fourteen of them with a writer:
+Seventeen steps, thirteen of them with a writer:
 
     audit → panorama → zh_cover → outward → diagnose → complexity
           → trust → ip → dataset → engines → merge → quality
@@ -126,6 +126,23 @@ That prints `2535 0208bc4da300e7fc`, and `git rev-list --max-parents=0 87926784b
 Run on this machine against the record the credential names, it gave exactly the four values above —
 which proves the line is re-computable, and proves nothing about whether anyone else has done it.
 
+**Two implementations, or it is a format.** A credential that only the file which wrote it can
+compute is a format: the same code run twice agrees with itself by construction, and a slip in that code
+survives both runs. `release/recompute.py` reads the five tokens and recomputes all four values from
+git — `git log --pretty=%H`, `git rev-list --max-parents=0`, `hashlib` — importing nothing from
+`release/reread.py`. When it disagrees it names the field, because "the two differ" is the sentence that
+makes a reader check both files instead of the one that is wrong. It sits in the plan between `reread`
+and `manifest`, and the workflow runs it a second time on its own, outside the plan, so the plan is not
+the only place the two are allowed to meet.
+
+What it cannot do is written at the top of the file rather than left to be discovered: it confirms the
+arithmetic, never the rule. If the digest were defined over subjects as well as ids, this implementation,
+written to the same definition, would agree with the other one and both would be wrong about what a
+reader expects. A second implementation catches mistakes in the doing, and nothing else.
+
+The step count is seventeen now, thirteen with a writer: `recompute` has none, like `number_check` and
+`reread` — a check that writes is a check that can move the thing it is checking.
+
 ## What it deliberately does not do
 
 - **It does not commit, freeze the census, or re-freeze core assets.** Those act on a commit, and a command that renders and commits at once leaves no moment where a reader can see the tree in between. `--plan` prints them as the after-run steps instead.
@@ -134,7 +151,7 @@ which proves the line is re-computable, and proves nothing about whether anyone 
 
 ## The station
 
-`the order the derived files are rendered in is written down, not remembered` runs `--selftest`, `--plan` and `--check`, parses the printed plan (sixteen steps, manifest last, every step with a reason), and takes a `git status --porcelain` snapshot either side of the read-only pass. A check form that writes is caught as a changed tree, which is the only way to notice that "read-only" was a claim rather than a property.
+`the order the derived files are rendered in is written down, not remembered` runs `--selftest`, `--plan` and `--check`, parses the printed plan (seventeen steps, manifest last, every step with a reason), and takes a `git status --porcelain` snapshot either side of the read-only pass. A check form that writes is caught as a changed tree, which is the only way to notice that "read-only" was a claim rather than a property.
 
 Its self-test injects a failing step and a step with no writer: the run stops, the later step never prints, it is reported as not run, and the writer-less step is skipped out loud. It also takes a reader out of the plan in memory and requires the coverage gate to name it.
 
