@@ -401,7 +401,7 @@
       "why_out_of_scope": "it prints four verdicts for a reader and asserts nothing, so no check depends on it; it was added to the tree by a commit outside this round and is declared here rather than quietly counted"
     }
   ],
-  "panorama_style_count": 124,
+  "panorama_style_count": 125,
   "requirements": null,
-  "scripts_counted": 150
+  "scripts_counted": 151
 }
