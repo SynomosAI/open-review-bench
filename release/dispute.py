@@ -15,6 +15,7 @@ indistinguishable from the outside; this file is what makes the first one say so
     python release/dispute.py --render    # write it again, against the credential in the tree
     python release/dispute.py --selftest
 """
+import hashlib
 import io
 import json
 import os
@@ -57,6 +58,27 @@ def malformed(rows):
     return out
 
 
+ANSWER_FIELDS = ("answered_by", "answered_on", "answered_as_of", "why", "claim_sha256")
+
+
+def settled_problems(rows):
+    """Pure: settling is a claim about the dispute, so it needs an author and the complaint it answered."""
+    out = []
+    for i, r in enumerate(rows, 1):
+        if str(r.get("status", "")).lower() != "settled":
+            continue
+        missing = [f for f in ANSWER_FIELDS if not str(r.get(f, "")).strip()]
+        if missing:
+            out.append("dispute line %d is settled with no %s: a settled line with no author is the "
+                       "shape of one that was edited rather than answered" % (i, ", ".join(missing)))
+            continue
+        want = hashlib.sha256(str(r.get("claim", "")).encode("utf-8")).hexdigest()[:16]
+        if r["claim_sha256"] != want:
+            out.append("dispute line %d says it settled claim %r but the claim it carries hashes to %r: "
+                       "answering a dispute is not the place to rewrite it" % (i, r["claim_sha256"], want))
+    return out
+
+
 def current_credential():
     if not os.path.exists(CHAIN):
         return None
@@ -76,7 +98,7 @@ def render(today=None):
     if rows is None:
         raise SystemExit("release/disputes.jsonl is missing: an empty ledger is a record, a missing "
                          "one is an oversight")
-    bad = malformed(rows)
+    bad = malformed(rows) + settled_problems(rows)
     if bad:
         raise SystemExit("; ".join(bad))
     cred = current_credential()
@@ -98,6 +120,7 @@ def check():
         return ["release/disputes.jsonl is missing: a repository where nobody looked and a repository "
                 "where nobody disputed look the same from outside, and this file is the difference"]
     out.extend(malformed(rows))
+    out.extend(settled_problems(rows))
     if not os.path.exists(STATE):
         return out + ["no dispute state: an empty ledger with no record of when it was read is an "
                       "empty file"]
@@ -139,6 +162,13 @@ def selftest():
     c("a state with one open dispute counts it", state_of([good], "orb-read a", "d")["open"] == 1)
     c("a dispute with no claim is refused", malformed([dict(good, claim="")]) != [])
     c("a dispute with no author is refused", malformed([dict(good, by=" ")]) != [])
+    answered = dict(settled, answered_by="Steven", answered_on="2026-12-09",
+                    answered_as_of="orb-read a b c 1", why="recounted",
+                    claim_sha256=hashlib.sha256(good["claim"].encode("utf-8")).hexdigest()[:16])
+    c("a settled line that says who answered it is accepted", settled_problems([answered]) == [])
+    c("a settled line with no author is refused", settled_problems([settled]) != [])
+    c("a settled line whose claim was rewritten is refused",
+      settled_problems([dict(answered, claim=good["claim"] + " (and the count is fine)")]) != [])
 
     for name, ok in checks:
         print("  %s %s" % ("ok  " if ok else "FAIL", name))

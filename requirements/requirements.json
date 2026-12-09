@@ -3440,6 +3440,27 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator, this machine. A door that opens is not a person walking through it: the ledger is still zero lines and this repository has written every byte in it, so nothing here is third-party evidence",
       "verified_on": "2026-12-09"
+    },
+    {
+      "command": "python release/dispute-answer.py --selftest",
+      "deliverable": "release/dispute-answer.py",
+      "history": [
+        {
+          "on": "2026-12-09",
+          "why": "round 44: settling a dispute now has an author, a date, the reading it is about, a reason, and the complaint's digest"
+        }
+      ],
+      "id": "R96",
+      "outcome": "O4",
+      "requirement": "release/dispute-answer.py is the only path that settles a dispute, and it writes five fields a plain edit would not: answered_by, answered_on, answered_as_of (the reading the answer is about), why, and claim_sha256 (the digest of the complaint as it was when answered). release/dispute.py --check refuses a settled line with no author, a settled line whose claim_sha256 no longer matches the claim it carries, and the same dispute answered twice. --by and --why are required; there is no mode that settles quietly",
+      "review_scope": "eight self-checks in dispute-answer.py are on this: an open dispute can be answered; the answer carries a name, the reading it is about, and the complaint's digest; an unknown credential, a settled dispute answered twice, an answer with no name and one with no reason are each refused. Three more sit in dispute.py against settled_problems: a settled line that says who answered it is accepted, one with no author is refused, and one whose claim was rewritten is refused. dispute.py self-test is 10/10",
+      "reviewed_on": "2026-12-09",
+      "sha256": "795798973c14bba419959a2a3f8a403458f6a83df2c1100a8b5506d7e68b4afc",
+      "status": "EXPERIMENTAL",
+      "task": "the ledger had two states and an author for only the first one: `settled` could be produced by editing a line, and nothing downstream could tell that from a dispute somebody answered",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine. The path was rehearsed end to end on temp files (draft, filing, answer, state, and a refused rewritten claim); the repository's own ledger is still zero lines. A silent settlement is impossible by this route and this route is ours: a person with write access can still produce a plausible answer, and the digest stops them changing the complaint, not answering it",
+      "verified_on": "2026-12-09"
     }
   ],
   "verdicts": [

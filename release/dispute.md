@@ -49,6 +49,22 @@ by a demonstration that the original was right — the same line is edited to `"
 the reason in `claim`. The line is never deleted; a dispute that vanishes is not a dispute that was
 answered.
 
+## How it gets answered
+
+Settling is not editing a line. `release/dispute-answer.py` is the only path, and it writes five fields a
+plain edit would not:
+
+    python release/dispute-answer.py --list
+    python release/dispute-answer.py --credential 278e03b6 --by "your name" --why "why you settled it"
+    python release/dispute.py --render
+
+The settled line keeps the original claim, its author and its date, and gains `answered_by`, `answered_on`,
+`answered_as_of` (the reading the answer is about), `why`, and `claim_sha256` — the digest of the claim as it
+was when answered. `release/dispute.py --check` then refuses three shapes: a settled line with no author, a
+settled line whose `claim_sha256` no longer matches the claim it carries (answering a dispute is not the
+place to rewrite it), and an answer filed twice. `--by` and `--why` are required; the tool has no mode that
+settles quietly.
+
 ## What is not a dispute
 
 - A reading that is older than the current rule. `release/reading-spec.json` is versioned, and a record

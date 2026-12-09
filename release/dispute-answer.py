@@ -1,0 +1,131 @@
+# -*- coding: utf-8 -*-
+"""Settle a dispute in a way that says who settled it.
+
+Until this round the ledger had two states and no author for the second one. `settled` could be produced by
+editing a line, and nothing downstream could tell that from a dispute that was actually answered. So the
+answer gets fields: who answered, on what day, against which reading, and why — plus the digest of the claim
+it answered, so that answering cannot quietly rewrite the complaint on the way out.
+
+    python release/dispute-answer.py --list
+    python release/dispute-answer.py --credential 278e03b6 --by "Jane Doe" --why "recounted, 2559 is right" --dry
+    python release/dispute-answer.py --credential 278e03b6 --by "Jane Doe" --why "..." --append
+    python release/dispute.py --render
+"""
+import hashlib
+import io
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+LEDGER = os.path.join(HERE, "disputes.jsonl")
+CHAIN = os.path.join(HERE, "rereads.jsonl")
+sys.path.insert(0, HERE)
+
+
+def claim_sha(text):
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+
+
+def load():
+    return [json.loads(l) for l in io.open(LEDGER, encoding="utf-8") if l.strip()]
+
+
+def current_credential():
+    rows = [json.loads(l) for l in io.open(CHAIN, encoding="utf-8") if l.strip()]
+    return (rows[-1].get("credential") or "").strip()
+
+
+def is_open(r):
+    return str(r.get("status", "")).lower() != "settled"
+
+
+def settle(rows, prefix, by, why, as_of, today):
+    """Pure: one open row becomes settled, or nothing is touched and the reason is named."""
+    hits = [i for i, r in enumerate(rows) if is_open(r) and prefix in (r.get("credential") or "")]
+    if not hits:
+        return None, ["no open dispute mentions %r: there is nothing to answer, and inventing an answer "
+                      "would put a settled line in a ledger that never held the complaint" % prefix]
+    if len(hits) > 1:
+        return None, ["%d open disputes mention %r; name more of the credential" % (len(hits), prefix)]
+    i = hits[0]
+    r = dict(rows[i])
+    if not str(by).strip() or not str(why).strip():
+        return None, ["an answer needs a name and a reason: a settled line with no author is the state "
+                      "this tool exists to make impossible"]
+    r.update({"status": "settled", "answered_by": by.strip(), "answered_on": today,
+              "answered_as_of": as_of, "why": why.strip(), "claim_sha256": claim_sha(r["claim"])})
+    out = list(rows)
+    out[i] = r
+    return out, []
+
+
+def write(rows):
+    with io.open(LEDGER, "w", encoding="utf-8", newline="\n") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n")
+
+
+def selftest():
+    checks = []
+
+    def c(name, ok):
+        checks.append((name, ok))
+
+    base = {"on": "2026-12-09", "by": "Jane", "credential": "orb-read aaaa1111 ec302a18714c dddd 2553",
+            "claim": "recounted 2559", "status": "open"}
+    rows, bad = settle([base], "aaaa1111", "Steven", "recounted and 2553 is right", "orb-read x", "d")
+    c("an open dispute can be answered", rows is not None and not bad)
+    c("the answer carries a name", rows and rows[0]["answered_by"] == "Steven")
+    c("the answer carries the reading it is about", rows and rows[0]["answered_as_of"] == "orb-read x")
+    c("the answer keeps the complaint's digest", rows and rows[0]["claim_sha256"] == claim_sha(base["claim"]))
+    _r, bad2 = settle([base], "bbbb2222", "Steven", "why", "x", "d")
+    c("an unknown credential is refused", _r is None and bad2)
+    _r, bad3 = settle([dict(base, status="settled")], "aaaa1111", "S", "w", "x", "d")
+    c("a settled dispute cannot be answered twice", _r is None and bad3)
+    _r, bad4 = settle([base], "aaaa1111", "  ", "why", "x", "d")
+    c("an answer with no name is refused", _r is None and bad4)
+    _r, bad5 = settle([base], "aaaa1111", "Steven", " ", "x", "d")
+    c("an answer with no reason is refused", _r is None and bad5)
+
+    for name, ok in checks:
+        print("  %s %s" % ("ok  " if ok else "FAIL", name))
+    print("dispute-answer self-test %d/%d" % (sum(1 for _n, ok in checks if ok), len(checks)))
+    return 0 if all(ok for _n, ok in checks) else 1
+
+
+def main(argv):
+    if "--selftest" in argv:
+        return selftest()
+    rows = load() if os.path.exists(LEDGER) else []
+    if "--list" in argv:
+        op = [r for r in rows if is_open(r)]
+        print("%d open dispute(s)" % len(op))
+        for r in op:
+            print("  %s  by %s: %s" % (r.get("credential"), r.get("by"), (r.get("claim") or "")[:70]))
+        return 0
+    if "--by" not in argv or "--why" not in argv:
+        print("--by and --why are required: an answer has an author and a reason")
+        return 2
+    by = argv[argv.index("--by") + 1]
+    why = argv[argv.index("--why") + 1]
+    prefix = argv[argv.index("--credential") + 1] if "--credential" in argv else ""
+    today = __import__("datetime").date.today().isoformat()
+    new, bad = settle(rows, prefix, by, why, current_credential(), today)
+    if bad:
+        for b in bad:
+            print("  REFUSED " + b)
+        print("%d problem(s); nothing written" % len(bad))
+        return 1
+    if "--append" in argv:
+        write(new)
+        print("one dispute settled; now run: python release/dispute.py --render")
+    else:
+        changed = [r for r in new if r.get("status") == "settled"]
+        print(json.dumps(changed[-1], ensure_ascii=False, indent=2, sort_keys=True))
+        print("checked, not written; add --append to settle it")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

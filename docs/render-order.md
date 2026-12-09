@@ -255,3 +255,34 @@ have to be remembered or retyped from a page.
 **What this does not do.** It makes the door walkable. It does not make anyone walk through it, and the
 ledger is still zero lines: an intake that nobody used is a well-lit empty room. The verdict on R94 and R95
 stays UNVERIFIED for that reason, and will until a line arrives that this repository did not write.
+
+
+## Who settled it
+
+Last round opened the door; the ledger still had two states and an author for only the first one. `settled`
+could be produced by editing a line, and nothing downstream could tell that from a dispute somebody actually
+answered. That is the same shape as the silence this chain has been removing — an outcome with no author.
+
+So the answer gets fields, written by `release/dispute-answer.py` and checked by `dispute.py`:
+
+- `answered_by` and `answered_on` — who, and when;
+- `answered_as_of` — which reading the answer is about, so an answer cannot float free of a number;
+- `why` — the reason, required, no flag that skips it;
+- `claim_sha256` — the digest of the complaint as it was when answered.
+
+That last field is the interesting one. Answering a dispute is not the place to rewrite it, and a digest
+taken at answer time makes that checkable rather than promised: `--check` recomputes it and refuses a settled
+line whose claim has changed since. Two more refusals go with it — a settled line with no author, and the same
+dispute answered twice.
+
+The tool has three modes, and none of them is quiet: `--list` prints what is open, a bare call prints the row
+it would write, `--append` writes it and says to re-render the state.
+
+**Rehearsed end to end, on temp files, not on the ledger.** A draft went in as four lines of text, was filed,
+the state said one open dispute, the answer was written, the state said no open dispute, and a settled line
+with a rewritten claim was refused by name. The repository's own ledger came out of that rehearsal with zero
+lines, which is the point: the path works and has still carried nothing.
+
+**What this does not do.** It makes a silent settlement impossible by this route, and it is our own route. A
+person with write access can still produce a settled line with a plausible author and a plausible reason; the
+digest stops them changing the complaint, not from answering it. The verdict stays UNVERIFIED.
