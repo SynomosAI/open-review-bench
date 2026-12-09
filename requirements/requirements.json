@@ -1770,14 +1770,18 @@
         {
           "on": "2026-12-09",
           "why": "round 59: the tree now also checks where the anchored head was published, so the verifier and the dispute check each carry the witness facts as well"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 60: the verifier now also re-derives the timestamp facts from the token bytes, so the second implementation covers the witness line's date and not only its place"
         }
       ],
       "id": "R40",
       "outcome": "O3",
       "requirement": "a report is signed over its exact bytes with a published Ed25519 key, and a second, independent verifier decides from three files -- report, signature, public key -- on a machine with no network and no copy of this code, naming the fact that failed when one does",
       "review_scope": "9 facts per report; 10 signer self-checks -- an edited byte, a summary edited to PASS, a forged signature, a valid signature made with a different key, a compromised key, a retirement dated after the signature, and one dated before it; verifier shares no code with the signer; private key outside the repository; key id ed25519:658a2ae150e0cbd5",
-      "reviewed_on": "2026-12-09",
-      "sha256": "040099145f27eaaf1ef0dc20ffef124c1b81afd2a1e2bc103cd9f0e46edb135c",
+      "reviewed_on": "2026-12-10",
+      "sha256": "5d08586c3a20976dc1f09e8b0476860cb41c6f701a65092f1b0c5245f3abcb11",
       "task": "a report could only be believed by asking the project that wrote it; there was no signature over the report and no verifier that ran without the repository",
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator"
@@ -3598,14 +3602,18 @@
         {
           "on": "2026-12-09",
           "why": "round 59: the tree now also checks where the anchored head was published, so the verifier and the dispute check each carry the witness facts as well"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 60: the check refuses a witness line whose token does not hold up, so an answer to a dispute is checked beside a dated claim rather than an undated one"
         }
       ],
       "id": "R94",
       "outcome": "O4",
       "requirement": "release/disputes.jsonl exists and is empty on purpose, and release/dispute.md says what a dispute is (a credential that recomputes to different four values), what it is not (a record taken under another spec version, a number from a shallow checkout, a wish about what should have been measured), and how to send one: five fields, status open, appended, never deleted. release/dispute.py --render writes release/dispute-state.json with the credential the state is about, the date, and how many entries are open; an open entry cannot be cleared by rendering, only counted and named. --check refuses a state that is about an older reading, or whose counts do not match the ledger",
       "review_scope": "seven self-checks in dispute.py are on this: an empty ledger has no open disputes; an open entry is counted and a settled one is not; a state with no dispute says so in words; a state with one open dispute counts it; and a dispute with no claim or no author is refused. The station sits after recompute in converge.STEPS, because a state that claims no open dispute has to be re-affirmed for the reading those steps settled, not inherited from the last one",
-      "reviewed_on": "2026-12-09",
-      "sha256": "61fbc6d7210164f43d36bcc1ee3ab1bf466be598f23d4c17207b5fe2e6fbb902",
+      "reviewed_on": "2026-12-10",
+      "sha256": "b4e6397b36c99b92622371ad76355184b65196343c3a9c7548da0bf5ae8189ba",
       "status": "EXPERIMENTAL",
       "task": "every number in this repository says what was measured; none said what was not found, and silence is not a record — 'nobody has disputed the credential' was true the way untested code is correct",
       "verdict": "UNVERIFIED",
@@ -3777,14 +3785,18 @@
         {
           "on": "2026-12-09",
           "why": "round 59: the tree now also checks where the anchored head was published, so the verifier and the dispute check each carry the witness facts as well"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 60: the state records the stamps beside the anchor and the witness line, and a state rendered under other tokens is refused"
         }
       ],
       "id": "R97",
       "outcome": "O4",
       "requirement": "every settled dispute carries led_to, in one of exactly two shapes: {\"commit\": …, \"file\": …} naming the change it caused, or \"none: <a sentence>\" saying why nothing needed to change. release/dispute.py --check asks git whether the commit exists and whether it touched that file, and refuses three shapes: no led_to, a 'none:' with no sentence, and a {commit, file} whose file the commit never touched. release/dispute-answer.py has no mode that settles without one: --led-to <commit>:<path> or --acknowledged-only \"<why>\"",
       "review_scope": "four self-checks in dispute.py are on led_to: an answer that names the change it caused is accepted, one pointing at the wrong file is refused, one with no led_to is refused, and 'none:' with no sentence is refused. dispute.py self-test is 14/14, dispute-answer 12/12; the answer tool refuses to settle without --led-to or --acknowledged-only",
-      "reviewed_on": "2026-12-09",
-      "sha256": "61fbc6d7210164f43d36bcc1ee3ab1bf466be598f23d4c17207b5fe2e6fbb902",
+      "reviewed_on": "2026-12-10",
+      "sha256": "b4e6397b36c99b92622371ad76355184b65196343c3a9c7548da0bf5ae8189ba",
       "status": "EXPERIMENTAL",
       "task": "an answer that admits the reading was wrong and changes nothing is a legitimate outcome, and it is a different outcome from one that changes the thing; the ledger could not tell them apart",
       "verdict": "UNVERIFIED",
@@ -3854,14 +3866,18 @@
         {
           "on": "2026-12-09",
           "why": "round 59: the tree now also checks where the anchored head was published, so the verifier and the dispute check each carry the witness facts as well"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 60: dispute.py gained the stamp module, the stamp check and the stamps field in the rendered state"
         }
       ],
       "id": "R98",
       "outcome": "O4",
       "requirement": "a named correction carries what the change was: added and removed from git show <commit> --numstat -- <file>, and file_sha from git rev-parse <commit>:<file>. release/dispute-answer.py takes the three from git and stores them; release/dispute.py --check recomputes and refuses a fingerprint that does not come out the same (naming recorded and actual values), and refuses a led_to that names the file without the counts. The dispute state now reports changed_lines across every answered dispute, so the size of a fix is a number rather than an impression",
       "review_scope": "three self-checks in dispute.py pin the fingerprint (no counts is refused, a count that does not recompute is refused, a correct one is accepted) alongside the two earlier refusals for a wrong file and a missing led_to; dispute.py self-test is 16/16 and dispute-answer 14/14, including that a named change git cannot show is refused",
-      "reviewed_on": "2026-12-09",
-      "sha256": "61fbc6d7210164f43d36bcc1ee3ab1bf466be598f23d4c17207b5fe2e6fbb902",
+      "reviewed_on": "2026-12-10",
+      "sha256": "b4e6397b36c99b92622371ad76355184b65196343c3a9c7548da0bf5ae8189ba",
       "status": "EXPERIMENTAL",
       "task": "led_to proved a commit touched a file, which is a true statement about a list of paths and says nothing about whether that commit changed the thing the answer claims it changed",
       "verdict": "UNVERIFIED",
@@ -3927,14 +3943,18 @@
         {
           "on": "2026-12-09",
           "why": "round 59: the tree now also checks where the anchored head was published, so the verifier and the dispute check each carry the witness facts as well"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 60: dispute.py gained the stamp module, the stamp check and the stamps field in the rendered state"
         }
       ],
       "id": "R99",
       "outcome": "O4",
       "requirement": "every settled line is signed with Ed25519 over claim_sha256|led_to|answered_on, with the key published at trust/keys/report-signing-2026.pub.pem. release/dispute-answer.py will not write without the private key, refuses a key that is not the published one, and refuses a revoked key; release/dispute.py --check refuses a settled line with no answered_sig, one whose signature does not hold over its own three fields, one naming an unpublished key and one from a revoked key. offline_verifier/verify.py --ledger rebuilds the signed message from the row alone, without importing release/, and exits 3 (NOT_APPLICABLE) on a ledger with no settled answers rather than passing",
       "review_scope": "eight self-checks in dispute.py pin the signature (no signature refused, a valid one accepted, an edited led_to refused, a moved day refused, another key refused, an unpublished key id refused, the signed message's shape, and the state's signed count) and six in offline_verifier/verify.py do the same from the other implementation; dispute.py self-test is 24/24 and dispute-answer 19/19, including that an answer with no signer is refused",
-      "reviewed_on": "2026-12-09",
-      "sha256": "61fbc6d7210164f43d36bcc1ee3ab1bf466be598f23d4c17207b5fe2e6fbb902",
+      "reviewed_on": "2026-12-10",
+      "sha256": "b4e6397b36c99b92622371ad76355184b65196343c3a9c7548da0bf5ae8189ba",
       "status": "EXPERIMENTAL",
       "task": "a settled dispute carried a name, and a name is a thing a person types: nothing in the ledger distinguished an answer from the word 'settled' with somebody's name beside it",
       "verdict": "UNVERIFIED",
@@ -3992,14 +4012,18 @@
         {
           "on": "2026-12-09",
           "why": "round 59: the tree now also checks where the anchored head was published, so the verifier and the dispute check each carry the witness facts as well"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 60: dispute.py gained the stamp module, the stamp check and the stamps field in the rendered state"
         }
       ],
       "id": "R100",
       "outcome": "O4",
       "requirement": "the signed message is claim_sha256|why_sha256|led_to|answered_on, and each answered line records the fields it covers in answered_sig.signs; a signature declaring the older three-field shape is refused by name. The reason's digest is recomputed from the sentence without any cryptography, so a reason reworded after signing fails even for a reader with no key. A change of mind is filed as a new dispute through the same plain-text intake with two labels, rehears: (the digest of the complaint whose answer is being revisited) and again: (one sentence saying what changed): both or neither, rehears must hit a settled line earlier in the same ledger and may not point at itself, again must be long enough to state a fact. release/dispute.py --check enforces all of it and state_of counts rehears alongside signed_answers and changed_lines; offline_verifier/verify.py --ledger rebuilds the four-field message from the row alone, without importing release/, and re-checks the reason digest and the rehearing pointer",
       "review_scope": "dispute.py self-test 33/33 (including that a reason reworded after signing is refused without cryptography, that a signature declaring the old shape is refused by name, that a rehearsal of an unsettled or absent complaint is refused, and that the state counts rehearsals), dispute-answer 22/22 (including that a reason replaced after signing no longer holds and that the signature names its fields), dispute-intake 16/16 (including both-or-neither, a digest no settled line carries, and a one-word reason), offline_verifier/verify.py 10/10 from the other implementation",
-      "reviewed_on": "2026-12-09",
-      "sha256": "61fbc6d7210164f43d36bcc1ee3ab1bf466be598f23d4c17207b5fe2e6fbb902",
+      "reviewed_on": "2026-12-10",
+      "sha256": "b4e6397b36c99b92622371ad76355184b65196343c3a9c7548da0bf5ae8189ba",
       "status": "EXPERIMENTAL",
       "task": "the sentence that explains an answer sat beside the signature instead of inside it, so the signature stayed valid while the reason was rewritten; and the only way to reconsider an earlier answer was to edit the line that held it, which makes history whatever the last editor believed",
       "verdict": "UNVERIFIED",
@@ -4057,14 +4081,18 @@
         {
           "on": "2026-12-09",
           "why": "round 59: the tree now also checks where the anchored head was published, so the verifier and the dispute check each carry the witness facts as well"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 60: dispute.py gained the stamp module, the stamp check and the stamps field in the rendered state"
         }
       ],
       "id": "R101",
       "outcome": "O4",
       "requirement": "evidence added to an open dispute is its own line, filed through the same four-line plain-text intake plus supplements: (the digest of a complaint still open in this ledger) and added: (one sentence). Both or neither; a settled target is refused and told that an answered dispute is revisited with rehears:, not supplemented; an 'added' shorter than a sentence is refused; the same evidence filed twice against one dispute is refused; a supplement does not count as a second open dispute. The answer must name every piece of evidence filed against the dispute -- release/dispute-answer.py fills answered_more from the ledger and refuses --answered-more that names a subset -- and the signature covers those digests, because the signed message is now claim_sha256|why_sha256|more|led_to|answered_on. release/dispute.py --check re-checks the digests against the ledger without a key, so evidence filed after the signing breaks the answer's signature rather than passing behind it; offline_verifier/verify.py --ledger rebuilds the five-field message and the acknowledgement from the rows alone",
       "review_scope": "dispute.py self-test 45/45 (including a supplement accepted only against an open complaint, a supplement pointing at nothing refused, the same evidence twice refused, an answer that leaves out filed evidence refused, and an answer naming unfiled evidence refused), dispute-answer 28/28 (including naming what was filed and refusing a chosen subset), dispute-intake 24/24 (including both-or-neither, a settled target refused with the rehears route named, and a one-word 'added'), offline_verifier/verify.py 14/14 from the other implementation",
-      "reviewed_on": "2026-12-09",
-      "sha256": "61fbc6d7210164f43d36bcc1ee3ab1bf466be598f23d4c17207b5fe2e6fbb902",
+      "reviewed_on": "2026-12-10",
+      "sha256": "b4e6397b36c99b92622371ad76355184b65196343c3a9c7548da0bf5ae8189ba",
       "status": "EXPERIMENTAL",
       "task": "a filer who found a second document while their complaint was still unanswered had no move: the ledger refused the same claim twice, and the only remaining route was to wait for an answer and then file the new evidence as a revision of it, which treats unanswered evidence as if it had been answered and found wrong",
       "verdict": "UNVERIFIED",
@@ -4118,14 +4146,18 @@
         {
           "on": "2026-12-09",
           "why": "round 59: the tree now also checks where the anchored head was published, so the verifier and the dispute check each carry the witness facts as well"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 60: dispute.py gained the stamp module, the stamp check and the stamps field in the rendered state"
         }
       ],
       "id": "R102",
       "outcome": "O4",
       "requirement": "the answer records what each named piece of evidence did to the conclusion, in answered_weigh: one entry per piece carrying claim_sha256, verdict ('held' or 'changed' and nothing else) and a why sentence. The entries must cover exactly the pieces named -- not a subset, not a document nobody filed, not the same piece twice; a why shorter than a sentence is refused; a 'changed' verdict with no recorded change in led_to is refused by the writer and by the checker; a weighing of evidence that was never filed is refused. The verdicts are inside the signature, which is now six fields claim_sha256|why_sha256|more|weighed|led_to|answered_on, where weighed is the sorted digest=verdict pairs or '-'; release/dispute-answer.py refuses an answer that names evidence without weighing it, and offline_verifier/verify.py --ledger rebuilds the six-field message and the weighing from the rows alone",
       "review_scope": "dispute.py self-test 56/56 (including a weighing accepted, a verdict outside the two outcomes refused, a why with no consequence refused, a partial weighing refused, a weighing of unfiled evidence refused, duplicate weighing refused, changed-without-a-change refused), dispute-answer 33/33 (including naming without weighing refused, held accepted and carried into the signed message, changed with nothing recorded refused, a one-word weighing refused), offline_verifier/verify.py 17/17 from the other implementation (including a verdict flipped after signing)",
-      "reviewed_on": "2026-12-09",
-      "sha256": "61fbc6d7210164f43d36bcc1ee3ab1bf466be598f23d4c17207b5fe2e6fbb902",
+      "reviewed_on": "2026-12-10",
+      "sha256": "b4e6397b36c99b92622371ad76355184b65196343c3a9c7548da0bf5ae8189ba",
       "status": "EXPERIMENTAL",
       "task": "round 49 made an answer name every piece of evidence filed against the dispute, which left two different answers producing the same line: one that read the document and found it changed nothing, and one that never opened it. Both named it, and the ledger could not tell them apart",
       "verdict": "UNVERIFIED",
@@ -4171,14 +4203,18 @@
         {
           "on": "2026-12-09",
           "why": "round 59: the tree now also checks where the anchored head was published, so the verifier and the dispute check each carry the witness facts as well"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 60: dispute.py gained the stamp module, the stamp check and the stamps field in the rendered state"
         }
       ],
       "id": "R103",
       "outcome": "O4",
       "requirement": "a dispute takes at most three pieces of evidence added after it was filed, and each piece must carry late_because: one sentence of at least fifteen characters saying why it was not in the first message, with its digest recorded beside it as late_sha256 (computed like every other digest here, so a reason replaced after filing is caught without a key). A missing or one-word late_because is refused; a late_because whose digest does not match late_sha256 is refused by release/dispute.py and by offline_verifier/verify.py independently; a fourth piece on the same complaint is refused at the intake door with both remaining routes named (a new complaint, or rehears: if the complaint has already been answered), and refused again by the checker and the verifier if typed straight into the file. state_of reports supplements_at_cap. The answer signature is unchanged at six fields",
       "review_scope": "dispute.py self-test 63/63 (including a late reason accepted, a missing one refused, a one-word one refused, one replaced after filing refused, three pieces accepted, a fourth refused with the routes named, and the state counting a dispute at the cap), dispute-intake 29/29 (including the same three cases at the door and a draft that both revisits an answer and adds evidence), offline_verifier/verify.py 20/20 from the other implementation (including a fifth line on one dispute refused and a replaced late reason refused without the signature noticing)",
-      "reviewed_on": "2026-12-09",
-      "sha256": "61fbc6d7210164f43d36bcc1ee3ab1bf466be598f23d4c17207b5fe2e6fbb902",
+      "reviewed_on": "2026-12-10",
+      "sha256": "b4e6397b36c99b92622371ad76355184b65196343c3a9c7548da0bf5ae8189ba",
       "status": "EXPERIMENTAL",
       "task": "round 49 let evidence arrive after the answer was written, as its own line, with no bottom: a dispute could take a new document every day and each piece reopened an answer that has to name and weigh everything filed against it, so the answer could always be one document out of date and the honest way to keep up was never to sign -- an instrument whose correct use is 'do not use it' has already failed",
       "verdict": "UNVERIFIED",
@@ -4220,14 +4256,18 @@
         {
           "on": "2026-12-09",
           "why": "round 59: the tree now also checks where the anchored head was published, so the verifier and the dispute check each carry the witness facts as well"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 60: dispute.py gained the stamp module, the stamp check and the stamps field in the rendered state"
         }
       ],
       "id": "R104",
       "outcome": "O4",
       "requirement": "one reading carries at most one open complaint, and a complaint filed on a reading that has already been answered is a rehearing: it must name that answer in rehears and say what changed in why_rehear. release/dispute-intake.py refuses a second open complaint on the same credential naming the supplements: route and the open digest, and refuses a complaint on an answered reading naming rehears: <digest>; release/dispute.py's one_open_problems refuses the same two shapes in the file, and offline_verifier/verify.py --ledger rebuilds both readings from the rows alone. state_of reports readings and readings_open, which must agree. The answer signature is unchanged",
       "review_scope": "dispute.py self-test 70/70 (including a second open complaint on one reading refused with the open route named, two complaints on different readings accepted, a complaint after an answer refused unless rehears, and the state counting readings), dispute-intake 33/33 (the same two refusals at the door, each carrying the digest to name, and the rehearing accepted), offline_verifier/verify.py 23/23 from the other implementation (including two open complaints on one reading refused, and a second complaint on an answered reading refused unless it names the answer)",
-      "reviewed_on": "2026-12-09",
-      "sha256": "61fbc6d7210164f43d36bcc1ee3ab1bf466be598f23d4c17207b5fe2e6fbb902",
+      "reviewed_on": "2026-12-10",
+      "sha256": "b4e6397b36c99b92622371ad76355184b65196343c3a9c7548da0bf5ae8189ba",
       "status": "EXPERIMENTAL",
       "task": "round 51 capped the evidence a dispute can take at three pieces and told the filer past the cap to file a new complaint, which priced nothing: a fresh complaint on the same reading carries a new digest and three more pieces, and two open complaints on one reading mean two answers with nothing in the ledger saying which one speaks for the reading",
       "verdict": "UNVERIFIED",
@@ -4265,14 +4305,18 @@
         {
           "on": "2026-12-09",
           "why": "round 59: the tree now also checks where the anchored head was published, so the verifier and the dispute check each carry the witness facts as well"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 60: dispute.py gained the stamp module, the stamp check and the stamps field in the rendered state"
         }
       ],
       "id": "R105",
       "outcome": "O4",
       "requirement": "an unanswered complaint carries an age, taken from its own on field against the recorded checked_on rather than from the clock, so the same commit reads the same way on any day. Past MAX_SILENT_DAYS = 30 the row must carry pending, a sentence of at least fifteen characters saying who is looking and where it is stuck, with pending_sha256 beside it; a one-word note is refused at the writer (release/dispute.py --pending <digest> --says \"...\", which also refuses a digest that is not an open complaint), and a sentence swapped afterwards is refused by check() and again by offline_verifier/verify.py --ledger --as-of from the rows alone. Under thirty days nothing is demanded, so a complaint answered quickly never produces a note. state_of reports oldest_open_days and pending",
       "review_scope": "dispute.py self-test 77/77 (a fresh complaint not asked for a note, a complaint past the cap with no note refused, the same with a recorded sentence accepted, a sentence replaced afterwards refused, a one-word sentence refused, the state reporting 8 days for a complaint filed 2026-12-01, and a settled complaint reporting no age), dispute-intake 33/33 with the template telling a filer that the wait is measured, offline_verifier/verify.py 27/27 from the other implementation (including a complaint past the cap refused, the same with a recorded note passing, a reworded note refused, and the age left unchecked when no day is named)",
-      "reviewed_on": "2026-12-09",
-      "sha256": "61fbc6d7210164f43d36bcc1ee3ab1bf466be598f23d4c17207b5fe2e6fbb902",
+      "reviewed_on": "2026-12-10",
+      "sha256": "b4e6397b36c99b92622371ad76355184b65196343c3a9c7548da0bf5ae8189ba",
       "status": "EXPERIMENTAL",
       "task": "round 52 left one open complaint per reading, which made 'nobody has answered' the only way a reading stays contested, and nothing measured how long that lasted: state_of printed '1 open dispute' for a complaint an hour old and for one four months old, so a reader could not tell a queue from a graveyard",
       "verdict": "UNVERIFIED",
@@ -4306,14 +4350,18 @@
         {
           "on": "2026-12-09",
           "why": "round 59: the tree now also checks where the anchored head was published, so the verifier and the dispute check each carry the witness facts as well"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 60: dispute.py gained the stamp module, the stamp check and the stamps field in the rendered state"
         }
       ],
       "id": "R106",
       "outcome": "O4",
       "requirement": "the pending note is signed over four fields, claim_sha256|pending_sha256|pending_by|pending_on, with the same published ed25519 key that answers a dispute, and with the same two refusals (a key that is not the published one, a key that has been revoked). release/dispute.py --pending <digest> --says \"...\" [--on YYYY-MM-DD] signs and writes it, and a checkout without the private key can read a note and cannot write one; pending_problems verifies it from the row against the published key, and offline_verifier/verify.py --ledger rebuilds the same four-field message from its own constant. Round 53's digest check stays, because a signature over a digest does not notice the sentence behind it being swapped",
       "review_scope": "dispute.py self-test 84/84 (a signed note over four fields passing, an unsigned note refused by name, a note whose signature covers an older message refused, a note that does not verify refused, a signed note with no pending_on refused, the four-field message in order, and a complaint with no note not asked for a signature), dispute-intake 33/33 with the template telling a filer the note is signed and verifiable, offline_verifier/verify.py 30/30 from the other implementation (including a signed note verifying from the rows and key alone, the same note with its signature deleted refused, and a note re-attributed to another key breaking its signature)",
-      "reviewed_on": "2026-12-09",
-      "sha256": "61fbc6d7210164f43d36bcc1ee3ab1bf466be598f23d4c17207b5fe2e6fbb902",
+      "reviewed_on": "2026-12-10",
+      "sha256": "b4e6397b36c99b92622371ad76355184b65196343c3a9c7548da0bf5ae8189ba",
       "status": "EXPERIMENTAL",
       "task": "round 53 made a complaint past thirty days carry a sentence saying who is looking, and took the operator's word for it, which made a note and a name the same shape: anyone who can write to the ledger can make a dispute look attended to, and the reader of the state file -- the person the note is addressed to -- could not tell a maintainer from a stranger with an editor",
       "verdict": "UNVERIFIED",
@@ -4343,14 +4391,18 @@
         {
           "on": "2026-12-09",
           "why": "round 59: the tree now also checks where the anchored head was published, so the verifier and the dispute check each carry the witness facts as well"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 60: dispute.py gained the stamp module, the stamp check and the stamps field in the rendered state"
         }
       ],
       "id": "R107",
       "outcome": "O4",
       "requirement": "the note about who is looking is signed by a second key, standing-2026.pub.pem (ed25519:40970108745af73b), and a note carrying the answering key's id is refused by name rather than by verification. release/dispute.py --pending signs with the standing key and refuses to run with the answering key even when that signature would verify; pending_problems and offline_verifier/verify.py --ledger both refuse the answering key's id explicitly, the verifier looking for the standing public half beside the key it was handed or at --standing-key, and reporting the note unchecked when that half is absent. Both private halves stay outside the repository; both public halves sit in trust/keys/ under the same revocation table",
       "review_scope": "dispute.py self-test 86/86 (the standing key differing from the answering key, a note bearing the answering key's id refused by name, plus round 54's seven note cases), offline_verifier/verify.py 32/32 from the other implementation (a note signed by the answering key refused even though its signature holds, and a note left unchecked when no standing key is given), dispute-intake 33/33 unchanged",
-      "reviewed_on": "2026-12-09",
-      "sha256": "61fbc6d7210164f43d36bcc1ee3ab1bf466be598f23d4c17207b5fe2e6fbb902",
+      "reviewed_on": "2026-12-10",
+      "sha256": "b4e6397b36c99b92622371ad76355184b65196343c3a9c7548da0bf5ae8189ba",
       "status": "EXPERIMENTAL",
       "task": "round 54 signed the note that says who is looking, and signed it with the key that answers disputes: the party behind on a dispute certifying that they are not behind on it, which is the shape of every self-certification -- the signature proved the answerer could type and nothing about whether anybody was looking",
       "verdict": "UNVERIFIED",
