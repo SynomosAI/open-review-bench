@@ -26,6 +26,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 CHAIN = os.path.join(HERE, "rereads.jsonl")
 
+sys.path.insert(0, HERE)
+import reading_spec  # noqa: E402  the rule, not a copy of it
+
 
 def git(*args):
     p = subprocess.run(["git", "-C", ROOT] + list(args), capture_output=True, text=True)
@@ -52,7 +55,15 @@ def root_at(rev):
 
 
 def digest16(ids):
-    return hashlib.sha256("\n".join(ids).encode("ascii")).hexdigest()[:16]
+    alg = reading_spec.load()["digest"]
+    full = hashlib.new(alg["algorithm"], alg["join"].join(ids).encode(alg["encoding"])).hexdigest()
+    n = len(alg["shown_as"].strip()) if alg.get("shown_as") else 16
+    # `shown_as` is prose ("first 16 hex digits"), so the width is read from the digit group in it
+    # rather than guessed: a second implementation that hard-codes 16 stops being a second opinion
+    # the day the spec says 20.
+    digits = "".join(c if c.isdigit() else " " for c in str(alg.get("shown_as", ""))).split()
+    n = int(digits[0]) if digits else 16
+    return full[:n]
 
 
 def spec(rev):
@@ -90,17 +101,23 @@ def check():
     if not rec:
         return ["no record to recompute: the credential this file would check is written by "
                 "release/reread.py --emit"]
+    # The rule before the numbers: this file reads the same definition the other one does, and a
+    # record taken under a different version is refused rather than recomputed under this one.
+    out = list(reading_spec.check())
+    s = reading_spec.same_as((rec.get("log") or {}).get("spec"))
+    if s:
+        out.append(s)
     rev = rec.get("loop_commit")
     if not rev:
-        return ["the record names no commit, so there is nothing to recompute it at"]
+        return out + ["the record names no commit, so there is nothing to recompute it at"]
     if subprocess.run(["git", "-C", ROOT, "cat-file", "-e", rev + "^{commit}"],
                       capture_output=True).returncode != 0:
-        return ["the record is pinned to %s, which this checkout does not hold: a credential for a "
-                "commit nobody has is a quotation" % rev[:12]]
+        return out + ["the record is pinned to %s, which this checkout does not hold: a credential "
+                      "for a commit nobody has is a quotation" % rev[:12]]
     got = spec(rev)
     if got is None:
-        return ["git could not read the log at %s" % rev[:12]]
-    return compare(rec.get("credential"), got)
+        return out + ["git could not read the log at %s" % rev[:12]]
+    return out + compare(rec.get("credential"), got)
 
 
 def selftest():
@@ -121,6 +138,12 @@ def selftest():
       "not `orb-read" in compare("orb-read a b", good)[0])
     c("an empty credential is refused",
       "not `orb-read" in compare("", good)[0])
+    c("a record taken under another reading spec is refused, not compared",
+      "not two opinions" in (reading_spec.same_as(reading_spec.version() - 1) or ""))
+    c("a record that does not say which spec it was taken under is refused",
+      "which version" in (reading_spec.same_as(None) or ""))
+    c("the digest width comes from the spec, not from this file",
+      len(digest16(["a" * 40, "b" * 40])) == 16)
 
     # On real data, if there is a record: this implementation and the other one must land on the
     # same four values. A disagreement here is the only thing either file exists to produce.

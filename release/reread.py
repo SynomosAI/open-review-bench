@@ -26,6 +26,9 @@ ROOT = os.path.dirname(HERE)
 LOOP = os.path.join(ROOT, "release", "loop.py")
 CHAIN = os.path.join(ROOT, "release", "rereads.jsonl")
 
+sys.path.insert(0, HERE)
+import reading_spec  # noqa: E402  the definition of a reading, shared with the second implementation
+
 
 def blob(rev, path="release/loop.py"):
     p = subprocess.run(["git", "-C", ROOT, "cat-file", "blob", "%s:%s" % (rev, path)],
@@ -63,9 +66,14 @@ def log_digest(text):
     cannot do is say the history is the one that was read. This does: the ids, in order, nothing else.
     Ids are the whole claim — the subjects and times are what the classifier reads, and a digest over
     them would be a digest over the answer.
+
+    How the ids are joined, encoded and hashed comes from release/reading-spec.json, not from this
+    function: the rule is in the tree, and the two implementations of it are two ways of obeying it.
     """
+    alg = reading_spec.load()["digest"]
     ids = [line.split("\t", 1)[0] for line in text.splitlines() if line.strip()]
-    return hashlib.sha256("\n".join(ids).encode("ascii")).hexdigest()
+    return hashlib.new(alg["algorithm"],
+                       alg["join"].join(ids).encode(alg["encoding"])).hexdigest()
 
 
 def totals(mod, text):
@@ -156,7 +164,7 @@ def write(against=None, at=None):
            "before": m["before"],
            # the history the reading was taken from, pinned by content rather than by a name
            "log": {"digest": log_digest(text), "commits": len(text.splitlines()),
-                   "roots": roots(rev),
+                   "roots": roots(rev), "spec": reading_spec.version(),
                    "first": (text.splitlines()[-1].split("\t", 1)[0] if text.splitlines() else None)},
            "against": against, "delta": None}
     if m["before"]:
@@ -250,6 +258,9 @@ def shallow(root=ROOT):
 
 def check(deep=True):
     out = []
+    # The rule first: if the definition moved and nothing was written down beside it, every reading
+    # below is being compared against a rule it was not taken under.
+    out.extend(reading_spec.check())
     rows = chain()
     if not rows:
         return ["no re-read record: the first one is written by --emit, and until then a changed "
@@ -320,6 +331,12 @@ def check(deep=True):
         b = badge_problem(last)
         if b:
             out.append(b)
+        # Which rule the reading was taken under. A number and its rule travel together or the number
+        # is not readable: v1 bytes and v2 bytes are both "a digest", and only one of them describes
+        # this log.
+        s = reading_spec.same_as(((last.get("log") or {}).get("spec")))
+        if s:
+            out.append(s)
     if deep:
         # The reading above was taken in the tree that wrote it. Take it again somewhere else.
         out.extend(retake(last))
@@ -497,7 +514,7 @@ def selftest():
             prec = {"on": _today(), "loop_sha": current_sha(), "loop_commit": old,
                     "previous_loop_sha": current_sha(), "reading": pinned, "before": None,
                     "log": {"digest": log_digest(log_text(old)), "commits": len(log_text(old).splitlines()),
-                            "roots": roots(old)},
+                            "roots": roots(old), "spec": reading_spec.version()},
                     "against": None, "delta": None}
             prec["credential"] = badge(prec)
             prec["id"] = ident(prec)

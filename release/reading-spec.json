@@ -1,0 +1,36 @@
+{
+  "commit": {
+    "of": "the commit the reading was taken at (record.loop_commit)",
+    "shown_as": "first 12 hex digits"
+  },
+  "count": {
+    "note": "a truncated history prints fewer, which is why the root is pinned as well",
+    "of": "the number of ids git log prints for <commit>"
+  },
+  "digest": {
+    "algorithm": "sha256",
+    "encoding": "ascii",
+    "input": "the commit ids only, in the order git log prints them, oldest line last",
+    "join": "\n",
+    "shown_as": "first 16 hex digits of the digest",
+    "why_not_more": "the subjects and times are what the classifier reads; a digest over them would be a digest over the answer"
+  },
+  "gates": {
+    "a_reading_under_another_version": "refused by name, not compared: two numbers taken under two rules are not two opinions about one thing",
+    "record_must_carry": [
+      "log.digest",
+      "log.commits",
+      "log.roots",
+      "log.spec",
+      "credential"
+    ]
+  },
+  "on": "2026-12-09",
+  "root": {
+    "command": "git rev-list --max-parents=0 <commit>",
+    "order": "sorted, lexicographic",
+    "shown_as": "first root, first 12 hex digits"
+  },
+  "version": 1,
+  "why": "written in round 41: two implementations agreed on the numbers and could not disagree about the rule. The rule was in both files, which means it was in neither."
+}
