@@ -507,8 +507,10 @@ def witness_facts(anchor_path, as_of=None):
 
 # Round 60: the witness line, and a timestamp from a clock that is not ours.
 STAMP_INDEX = os.path.join("stamps", "index.jsonl")
+STAMP_ATTEMPTS = os.path.join("stamps", "attempts.jsonl")
 STAMP_PINS = os.path.join("trust", "tsa", "pins.json")
 STAMP_SKEW_DAYS = 2
+STAMP_WAIT_DAYS = 2
 
 
 def _der_spki_digest(cert):
@@ -560,12 +562,14 @@ def stamp_facts(witness_path, as_of=None):
         wrows = [json.loads(x) for x in open(witness_path, encoding="utf-8") if x.strip()]
     except Exception as e:
         return [{"fact": "the witness log can be read beside the stamp index", "ok": False, "why": str(e)}]
-    if not os.path.exists(index):
+    apath = os.path.join(base, STAMP_ATTEMPTS)
+    if not os.path.exists(index) and not os.path.exists(apath):
         return [{"fact": "every witness line carries a timestamp", "ok": False,
                  "why": "no %s: a line naming a place proves where the head went, not when anybody outside "
                         "agreed it existed" % STAMP_INDEX}]
     try:
-        irows = [json.loads(x) for x in open(index, encoding="utf-8") if x.strip()]
+        irows = [json.loads(x) for x in open(index, encoding="utf-8") if x.strip()] \
+            if os.path.exists(index) else []
     except Exception as e:
         return [{"fact": "the stamp index can be read", "ok": False, "why": str(e)}]
     try:
@@ -577,14 +581,45 @@ def stamp_facts(witness_path, as_of=None):
     by_line = {}
     for r in irows:
         by_line.setdefault(str(r.get("line_sha256") or ""), []).append(r)
+    # A line may sit undated for a stated number of days, and only if somebody wrote down that they asked.
+    # Without this the two undated cases — "the clock was down" and "nobody bothered" — look the same.
+    apath = os.path.join(base, STAMP_ATTEMPTS)
+    attempts = []
+    if os.path.exists(apath):
+        try:
+            attempts = [json.loads(x) for x in open(apath, encoding="utf-8") if x.strip()]
+        except Exception as e:
+            attempts = []
+            facts.append({"fact": "the record of clock attempts can be read", "ok": False, "why": str(e)})
+    tried = {}
+    for a in attempts:
+        tried.setdefault(str(a.get("line_sha256") or ""), []).append(a)
+    asked = None
+    for a in attempts:
+        d = _custody_day(a.get("on"))
+        if d and (asked is None or d > asked):
+            asked = d
+    today_day = _custody_day(as_of) or asked
     unstamped, bad_file, bad_imprint, bad_sig, bad_chain, bad_time = [], [], [], [], [], []
+    unanswered = []
     newest = None
     for i, w in enumerate(wrows, 1):
         line = str(w.get("line") or "").strip()
         want = hashlib.sha256(line.encode("utf-8")).hexdigest()
         rows = by_line.get(want) or []
         if not rows:
-            unstamped.append("line %d (%s)" % (i, w.get("at")))
+            mine = tried.get(want) or []
+            dw = _custody_day(w.get("at"))
+            d_try = _custody_day(mine[-1].get("on")) if mine else None
+            waited = (today_day - dw).days if (today_day and dw) else None
+            if mine and d_try and dw and d_try >= dw and waited is not None and waited <= STAMP_WAIT_DAYS:
+                unanswered.append("line %d (%s) is inside its %d-day grace, last attempt %r"
+                                  % (i, w.get("at"), STAMP_WAIT_DAYS, str(mine[-1].get("outcome"))))
+            elif not mine:
+                unstamped.append("line %d (%s) has no token and no recorded attempt" % (i, w.get("at")))
+            else:
+                unstamped.append("line %d (%s) has waited %s day(s) for a clock"
+                                 % (i, w.get("at"), waited))
             continue
         r = rows[-1]
         path = os.path.join(root, str(r.get("file") or ""))
@@ -676,7 +711,14 @@ def stamp_facts(witness_path, as_of=None):
     facts.append({"fact": "every witness line carries a timestamp from an authority outside this project",
                   "ok": not unstamped,
                   "why": "; ".join(unstamped[:3]) if unstamped else
-                  "all %d line(s) have a token" % len(wrows)})
+                  "all %d line(s) have a token%s" % (len(wrows), "" if not unanswered else
+                                                     "; %s" % "; ".join(unanswered[:2]))})
+    facts.append({"fact": "the tree writes down the times a clock was asked and did not answer",
+                  "ok": bool(attempts) and all(str(a.get("outcome") or "") in
+                                               ("issued", "unavailable", "refused") for a in attempts),
+                  "why": "%d attempt(s) recorded, newest %s" % (len(attempts), asked)
+                  if attempts else "no %s: an undated line cannot be told apart from an unattempted one"
+                  % STAMP_ATTEMPTS})
     facts.append({"fact": "each token file is the one its index row recorded",
                   "ok": not bad_file, "why": "; ".join(bad_file[:3]) if bad_file else "digests agree"})
     facts.append({"fact": "each token imprints the witness line it is filed under",
@@ -1404,6 +1446,27 @@ def selftest():
             open(os.path.join(pdir, "pins.json"), "w", encoding="utf-8", newline="\n").write(
                 json.dumps(pin) + "\n")
             idx = os.path.join(sdir, "index.jsonl")
+            apath = os.path.join(sdir, "attempts.jsonl")
+            if os.path.exists(apath):
+                os.unlink(apath)
+            sha = hashlib.sha256(line.encode("utf-8")).hexdigest()
+            if mode in ("waiting", "never_asked", "expired"):
+                # no token at all: the tree is inside or outside its grace, and the attempt log is the only
+                # thing that can tell the two apart
+                if os.path.exists(idx):
+                    os.unlink(idx)
+                if mode == "never_asked":
+                    # the log exists, and it has nothing to say about this line
+                    row = {"on": at_day, "for_day": at_day, "line_sha256": "0" * 64, "outcome": "issued",
+                           "why": "for another line", "tsa": "test"}
+                    open(apath, "w", encoding="utf-8", newline="\n").write(
+                        json.dumps(row, sort_keys=True) + "\n")
+                    return
+                on = at_day if mode == "waiting" else "2026-11-30"
+                row = {"on": on, "for_day": at_day, "line_sha256": sha, "outcome": "unavailable",
+                       "why": "the authority did not answer", "tsa": "test"}
+                open(apath, "w", encoding="utf-8", newline="\n").write(json.dumps(row, sort_keys=True) + "\n")
+                return
             if mode == "none":
                 if os.path.exists(idx):
                     os.unlink(idx)
@@ -1425,6 +1488,9 @@ def selftest():
                    "line_sha256": hashlib.sha256(line.encode("utf-8")).hexdigest(),
                    "token_sha256": hashlib.sha256(token).hexdigest(), "file": "release/stamps/" + name}
             open(idx, "w", encoding="utf-8", newline="\n").write(json.dumps(row) + "\n")
+            open(apath, "w", encoding="utf-8", newline="\n").write(json.dumps(
+                {"on": at_day, "for_day": at_day, "line_sha256": row["line_sha256"], "outcome": "issued",
+                 "why": "issued", "tsa": "test"}, sort_keys=True) + "\n")
 
         def cc(rows, standing_pub=None, as_of="2026-12-09", anchor="auto", stamp="ok"):
             open(cpath, "w", encoding="utf-8", newline="\n").write(
@@ -1568,6 +1634,20 @@ def selftest():
           any(not f["ok"] and "not the pinned" in f["why"] for f in cc(base, stamp="wrong_policy")))
         c("a token dated on a different day than its line is refused",
           any(not f["ok"] and "its token was issued" in f["why"] for f in cc(base, stamp="wrong_day")))
+
+        # Round 61: an undated line is a clock, not a loophole — young or asked-about, never neither.
+        c("a line still inside its grace, with a recorded attempt, passes",
+          all(f["ok"] for f in cc(base, as_of="2026-12-09", stamp="waiting")))
+        c("and the verifier says in as many words that it is inside the grace",
+          any("inside its 2-day grace" in f["why"] for f in cc(base, as_of="2026-12-09", stamp="waiting")))
+        c("a line with no token and no recorded attempt is refused",
+          any(not f["ok"] and "no recorded attempt" in f["why"]
+              for f in cc(base, as_of="2026-12-09", stamp="never_asked")))
+        c("a line that has been waiting past the deadline is refused",
+          any(not f["ok"] and "waited" in f["why"]
+              for f in cc(base, as_of="2026-12-09", stamp="expired")))
+        c("the verifier says whether the tree keeps a record of asking",
+          any("attempt(s) recorded" in f["why"] for f in cc(base)))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

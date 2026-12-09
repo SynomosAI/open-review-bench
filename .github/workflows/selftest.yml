@@ -118,6 +118,14 @@ jobs:
           python3 release/standing.py --check
           python3 release/dispute-answer.py --selftest
 
+      # Round 61: the day a witness line claims is somebody else's clock. Asking for that clock is the one
+      # step a workflow cannot do for the operator, so at least the asking is written down, and a line left
+      # undated past its deadline fails here rather than being quietly remembered as published.
+      - name: the dates in the witness log, re-checked offline and not re-asked
+        run: |
+          python3 release/stamp.py --selftest
+          python3 release/stamp.py --check
+
       - name: seats, seven checks
         run: python3 seat_voice.py --selftest
       - name: gap cards, seven checks

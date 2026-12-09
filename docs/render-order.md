@@ -1229,3 +1229,88 @@ later. `holders_split` is still false: the same person holds both keys on one ma
 fixes that. And the tokens are obtained by the operator, not by CI, because CI has no business holding a
 request that reaches the network -- the check that runs in CI is the offline one, and it is the one that has
 to be right.
+
+## Round 61 -- an undated publication has a deadline
+
+The last line of round 60 said what was still missing, in its own words: the tokens are obtained by the
+operator, not by CI, so "the date is trustworthy" still depended on the operator remembering to ask. This
+round does not pretend a workflow can ask a public clock on the author's behalf. It removes the part that
+relied on memory: an undated publication now has a deadline, and missing it is something the tree checks.
+
+**Two states that looked the same.** Inside a tree, a witness line with no token is one shape. It can mean
+"the authority was unreachable that day" or it can mean "nobody bothered". The witness log cannot tell them
+apart, the stamp index cannot, and CI -- which never touches the network -- certainly cannot. Everything in
+this round exists to make those two states distinguishable from inside the tree.
+
+**The shape.** One new file, written by the asking side rather than by the checking side:
+
+    release/stamps/attempts.jsonl     one row per ask: which line, which day, what came back, why
+
+And one new number in `release/stamp.py`:
+
+    MAX_WAIT_DAYS = 2                 how long a published line may sit undated
+
+`emit()` now writes an attempt row on every path, including the paths that raise: a refused token, an
+unreachable authority, a token whose clock disagrees with the line. A failed ask is recorded before the
+exception reaches the operator, which is the only ordering that survives an operator who is in a hurry.
+
+**What the check now refuses.** Three states, not two. A line with a token is checked as in round 60. A
+line with no token is tolerated only while it is young *and* somebody wrote down that they asked -- and it
+is named in the output while it waits ("inside its 2-day grace"), not silently passed. Past the deadline it
+is refused: "a publication that stays undated stops being a publication and becomes a claim about intent".
+A line with no token and no attempt behind it is refused outright ("an undated publication with no attempt
+behind it is a day the tree cannot account for"). And an attempt dated days before the line it is for is
+refused, because a clock cannot be asked about a line before the line exists.
+
+**Checked again, by different code.** `offline_verifier/verify.py` gains `STAMP_ATTEMPTS` and
+`STAMP_WAIT_DAYS` and two more facts: whether the tree keeps a record of asking at all, and whether any
+undated line is inside its grace. The second implementation does the arithmetic itself -- it does not
+import `release/stamp.py` and does not read that module's opinion of its own deadline. Its self-test gains
+three fixtures: waiting-inside-grace (passes, and says so), never-asked (refused), expired (refused).
+
+**In CI, one named step, and it does not ask.** A new step, "the dates in the witness log, re-checked
+offline and not re-asked", runs `stamp.py --selftest` and `stamp.py --check`. The check reads token bytes
+and the attempt log; it opens no socket. The exit test counts it among the repository's portable commands
+(70 of 70) and continues to refuse any CI step that fetches: the one thing CI is not allowed to do here is
+become the operator that keeps the promise for us.
+
+**One thing backfilled, and it says so.** The attempt log starts mid-story. The two rows in it were written
+on 2026-12-10 from the tokens' own `gen_time`, and each row carries `backfilled_on: 2026-12-10` -- a
+reader is entitled to know that these two rows are a reconstruction, not a recording. Rows written from
+here on are written when the ask happens, and carry no such field.
+
+**Numbers.** `release/stamp.py` 15 -> **23/23**; `release/dispute.py` 105 -> **110/110**;
+`offline_verifier/verify.py` 65 -> **70/70**; `exit/exit_test.py` **70 of 70** CI commands portable;
+`converge.py --check` 18 steps green; rehearsal **19/19**.
+
+**The nearest neighbours.** The idea of a bounded obligation is older and better stated than anything here.
+RFC 6962 (Certificate Transparency) defines it for logs: the log's signed answer "is the log's promise to
+incorporate the certificate in the Merkle Tree within a fixed amount of time known as the Maximum Merge
+Delay (MMD)", and section 7.3 names the failure as a species of misbehaviour -- a log "can misbehave in two
+ways: (1) by failing to incorporate a certificate with an SCT in the Merkle Tree within the MMD". That is
+the shape this round copies: a promise with a deadline, where missing it is a defined fault rather than a
+matter of interpretation.
+
+The supply-chain tools take the stricter and simpler road. TestifySec's CI/lock rejects an untimestamped
+collection with "untimestamped evidence cannot satisfy a time constraint (fail-closed)", and its `maxAge`
+constraint rejects a timestamp older than a duration at verification time. OpenAdapt's receipt tooling
+refuses `--no-timestamp` outright under its own baseline. And the failure mode when a timestamp is present
+but not *used* is a real CVE: in sigstore-go up to 1.2.0, a bundle's signing timestamp was not compared
+against the validity window of the key that signed it, so held expired key material produced bundles that
+verified -- fixed in 1.2.1.
+
+**Where this goes past them, and how far.** All three refuse at verification time and stop there: an
+untimestamped artifact is simply not accepted, which is correct and which also means the state "we could not
+reach a clock today" is never represented. Here it is represented, bounded, and visible -- a third state
+between "dated" and "rejected", with a deadline that a check can miss. That is a smaller guarantee than
+fail-closed in one direction, and a larger one in another: fail-closed cannot tell an outage from an
+omission either. Two honest limits. The deadline is a policy, not a measurement -- 2 days is chosen, not
+derived. And the attempt log is unsigned: whoever writes the tree can insert a plausible attempt row
+retroactively, so this raises the cost of an omission and does not make it impossible. What it does make
+impossible is the quiet version: the tree can no longer carry an undated line that nobody tried to date and
+call it published.
+
+**What this still does not do.** CI proves the *dates* are consistent offline; nothing here proves an ask
+reached an authority at the moment the log says. `holders_split` is still false. And the rule that a
+provider exits on time matters as much as the rule that dates exist -- the two are separate promises, and
+only the second one is checked by a stranger today.

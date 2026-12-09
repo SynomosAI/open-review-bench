@@ -172,3 +172,25 @@ the file, is what the verifier uses.
 This is a weaker instrument than the two keys in `trust/keys/`, and deliberately so. A key in this tree says
 "this repository said this"; a token says "somebody outside agreed that these bytes existed on that date".
 Neither says the claim is true. The difference is that the second one cannot be re-dated by whoever wrote it.
+
+## The attempt log: the asks that produced no token
+
+`release/stamps/index.jsonl` records the tokens that exist. That is the successful half of the story, and
+on its own it is exactly the half that cannot distinguish "the authority was unreachable" from "nobody
+asked". So the asking side keeps its own file:
+
+    release/stamps/attempts.jsonl     on | for_day | line_sha256 | outcome | why | tsa [| token_sha256]
+
+`outcome` is `issued`, `unavailable`, or `refused`. `release/stamp.py --emit` writes a row on every path,
+including the paths that raise, so the failure is recorded before it can be forgotten.
+
+The two rules that read it:
+
+- a witness line with no token is accepted only while it is younger than `MAX_WAIT_DAYS` (2) **and** has an
+  attempt row behind it; the render names it as waiting rather than passing it silently;
+- the attempt's own day may not sit more than `MAX_WAIT_DAYS` before the day of the line it is for.
+
+Rows may carry `backfilled_on` when they were reconstructed from a token's `gen_time` rather than written at
+the moment of asking. The two rows at the top of the file carry it. A row without it claims to have been
+written when the ask happened, and nothing in this tree can prove that claim -- which is written here, in
+the same file's neighbourhood, rather than left for someone to discover.

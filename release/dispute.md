@@ -427,3 +427,21 @@ holding three is refused as a document about a tree that has moved.
 
 What this does not fix, said plainly: the tokens come from an operator-run command, and CI only re-checks
 them offline; the authority says when, not who; and the same person still holds both keys.
+
+## Round 61 - an undated line is a clock, not a hole
+
+Round 60 put a token on every witness line. It left one thing outside the tree's reach: whether anybody
+asked. Two shapes looked identical from inside -- an authority that did not answer, and an operator who did
+not try -- and CI, which is not allowed to reach the network, could not tell them apart either.
+
+So the asking side now keeps a record. `release/stamps/attempts.jsonl` holds one row per ask: the line's
+digest, the day it was asked about, what came back, and why. `emit()` writes that row on every path,
+including the ones that raise, so a failed ask is in the tree before the operator sees the error.
+
+The state then has three values instead of two. A line with a token renders as before. A line without one
+is tolerated for `MAX_WAIT_DAYS = 2` and is named in the render as waiting. Past that it is refused -- "a
+publication that stays undated stops being a publication and becomes a claim about intent". A line with no
+token and no attempt is refused as a day the tree cannot account for.
+
+What this does not do: the attempt log is unsigned, so a plausible row can be inserted afterwards, and the
+deadline is a policy rather than a measurement. What it does do is close the quiet version of the gap.

@@ -884,7 +884,7 @@ def render(today=None):
     # Round 60: and the tokens, from a clock that is not ours. The state records how many stamps back the
     # witness lines it was rendered against, and who issued them.
     sm = stamp_module()
-    st["stamps"] = sm.summary(sm.index_rows())
+    st["stamps"] = sm.summary(sm.index_rows(), sm.attempt_rows())
     io.open(STATE, "w", encoding="utf-8", newline="\n").write(
         json.dumps(st, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
     parts = cred.split()
@@ -919,9 +919,10 @@ def check():
     wrows = wm.rows_from()
     out.extend(wm.witness_problems(anchor, cust.ANCHOR, wrows))
     # Round 60: and every one of those lines has to carry a timestamp from a pinned authority, verified
-    # from the token bytes rather than taken from the index.
+    # from the token bytes rather than taken from the index. Round 61: and a line that has none has to be
+    # young and asked-about, so "the clock was down" cannot be mistaken for "nobody bothered".
     sm = stamp_module()
-    out.extend(sm.stamp_problems(wrows, sm.index_rows()))
+    out.extend(sm.stamp_problems(wrows, sm.index_rows(), None, None, sm.attempt_rows()))
     now = cust.summary(crows)
     if now["answering"] == now["standing"]:
         out.append("one key holds both the answering and the standing role (%s): the two jobs the last two "
@@ -962,11 +963,11 @@ def check():
         out.append("the state was written under witness %r and the witness log now says %r: the head it was "
                    "rendered against is not the head that was published"
                    % (st.get("witness"), wm.summary(wrows)))
-    if st.get("stamps") != sm.summary(sm.index_rows()):
+    if st.get("stamps") != sm.summary(sm.index_rows(), sm.attempt_rows()):
         out.append("the state was written under %r stamp(s) and the tree holds %r: a token was added or "
                    "removed after the state was rendered, and the state is a claim about a tree that has "
-                   "moved" % ((st.get("stamps") or {}).get("count"), (sm.summary(sm.index_rows()) or {})
-                              .get("count")))
+                   "moved" % ((st.get("stamps") or {}).get("count"),
+                              (sm.summary(sm.index_rows(), sm.attempt_rows()) or {}).get("count")))
     return out
 
 
@@ -1300,6 +1301,21 @@ def selftest():
                     "token_sha256": "b" * 64}]) or {}).get("count") == 1)
     c("no tokens is no summary, not a zero",
       sm.summary([]) is None)
+    # Round 61: and a line without a token is a clock, not a hole. The check has to know whether anybody
+    # asked, and how long it has been waiting.
+    arows = sm.attempt_rows()
+    c("the tree records every attempt at a clock, including the ones that failed",
+      bool(arows) and all(str(a.get("outcome") or "") in ("issued", "unavailable", "refused") for a in arows))
+    c("and every token in the index has an attempt row behind it",
+      bool(srows) and all(any(a.get("line_sha256") == r.get("line_sha256") for a in arows) for r in srows))
+    c("a tree with no attempt log and no token log is refused",
+      sm.stamp_problems(wrows, None) != [])
+    c("an undated line with no attempt behind it is refused",
+      any("no attempt behind it" in p for p in sm.stamp_problems(
+          [{"at": "2026-12-10", "line": "orb-anchor v1 nobody asked"}], [], "2026-12-10", None, [])))
+    c("the summary says how many asks there were and how long a line may wait",
+      (sm.summary(srows, arows) or {}).get("asks") == len(arows) and
+      (sm.summary(srows, arows) or {}).get("max_wait_days") == sm.MAX_WAIT_DAYS)
 
     # Round 50: naming a document and reading it are different claims, so the answer says what each
     # piece did to the conclusion. Two outcomes, and a "changed" that points at nothing is refused.

@@ -4525,6 +4525,27 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator, this machine: two real tokens obtained from a public authority over the two real witness lines, verified again offline by both implementations, and a seventeen-check rehearsal over a temporary chain, anchor, witness log and a throwaway authority. The attack this round exists for is rehearsed: a witness line backdated by one day with its token re-filed passes every rule from rounds 58 and 59 and is refused by the token, and refused again by the independent verifier. This is one operator rehearsing, not an outside test; the authority says when the bytes existed, not who wrote them",
       "verified_on": "2026-12-10"
+    },
+    {
+      "command": "python release/stamp.py --check",
+      "deliverable": "release/stamp.py",
+      "history": [
+        {
+          "on": "2026-12-10",
+          "why": "round 61: an undated witness line has a deadline and a written record of having asked, so 'the clock was down' and 'nobody bothered' are no longer the same shape inside the tree"
+        }
+      ],
+      "id": "R113",
+      "outcome": "O4",
+      "requirement": "the asking side keeps release/stamps/attempts.jsonl, one row per attempt (the line's digest, the day asked about, the outcome issued/unavailable/refused, the reason, the authority, and the token digest when there is one), written by --emit on every path including the paths that raise. A witness line with no token is accepted only while it is younger than MAX_WAIT_DAYS (2) and has an attempt row behind it, and the render names it as waiting; a line with no token and no attempt, a line that has waited past the deadline, and an attempt dated more than MAX_WAIT_DAYS before the line it is for are each refused. offline_verifier/verify.py re-derives the same judgement in its own code (STAMP_ATTEMPTS, STAMP_WAIT_DAYS) and does not import the writer. CI runs stamp.py --check as a named read-only step and never opens a socket. Rows reconstructed after the fact carry backfilled_on",
+      "review_scope": "stamp.py self-test 23/23 (adds: an undated line nobody asked about refused, a line inside its grace still published, a line past the deadline refused, an attempt before its line refused, a line that waited and was then stamped clean again, emit refuses when no clock answers, and the failure is written down with the line it was for), dispute.py 110/110 (adds: every token has an attempt behind it, no attempt log and no token log refused, an undated line with no attempt refused, the summary counts asks and carries the wait limit), offline_verifier/verify.py 70/70 (adds: a line inside its grace passes and says so, no token and no attempt refused, past the deadline refused, whether the tree keeps a record of asking), exit/exit_test.py 70 of 70 CI commands portable with the new named step present and no fetch step added",
+      "reviewed_on": "2026-12-10",
+      "sha256": "28d69d299c0dc3db7a5b053a011982917d5c3bbcde924a72d981c13ab0f3df7b",
+      "status": "EXPERIMENTAL",
+      "task": "round 60 put a token on every witness line and said in its own closing words what was still missing: the tokens are obtained by the operator, not by CI, so 'the date is trustworthy' still depended on the operator remembering to ask -- and from inside the tree an authority that did not answer and an operator who never tried were the same shape, which is the quiet way an undated line becomes a dated one in the retelling",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine: the attempt log in the tree is a reconstruction of two asks whose tokens existed, and says so on both rows; a nineteen-check rehearsal drives a temporary tree through the three states (dated, young-and-asked, stale) and through emit's failure path. No outside party has tried to leave a line undated and seen the deadline catch it",
+      "verified_on": "2026-12-10"
     }
   ],
   "verdicts": [

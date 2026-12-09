@@ -44,12 +44,17 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIR = os.path.join(ROOT, "release", "stamps")
 INDEX = os.path.join(DIR, "index.jsonl")
+ATTEMPTS = os.path.join(DIR, "attempts.jsonl")
 PINS = os.path.join(ROOT, "trust", "tsa", "pins.json")
 
 TSA = "https://rfc3161.ai.moda"
 
 # How far the authority's clock may sit from the day the witness line claims.
 MAX_SKEW_DAYS = 2
+
+# How long a published line may sit undated before the tree stops calling it published. The number is a
+# policy, and a small one on purpose: the point of a deadline is that it can be missed and seen to be missed.
+MAX_WAIT_DAYS = 2
 
 
 def witness_module():
@@ -315,19 +320,28 @@ def request(line_text, url=TSA, timeout=60, tries=3):
 
 
 def emit(line_text, at=None, url=TSA, pin_list=None):
-    """Request a token for this line, refuse it if it is not evidence, and keep it."""
+    """Request a token for this line, refuse it if it is not evidence, and keep it.
+
+    Every attempt is written down, including the ones that fail: a line that could not be dated is a fact
+    about the tree, and a fact the tree is allowed to discover later is not the same as one it records now.
+    """
     at = str(at or today()).strip()
-    token = request(line_text, url)
-    facts, problems = verify_token(token, line_text, pin_list)
-    if problems:
-        raise SystemExit("refusing to keep this token: " + "; ".join(problems))
+    line_sha = _digest_bytes(line_text.encode("utf-8"))
+    try:
+        token = request(line_text, url)
+        facts, problems = verify_token(token, line_text, pin_list)
+        if problems:
+            raise SystemExit("refusing to keep this token: " + "; ".join(problems))
+    except SystemExit as e:
+        record_attempt(line_sha, at, "unavailable", str(e), url)
+        raise
     gen = facts["gen_time"]
     if (_day(gen) - _day(at)).days > MAX_SKEW_DAYS or (_day(at) - _day(gen)).days > MAX_SKEW_DAYS:
+        record_attempt(line_sha, at, "refused", "issued %s for a line dated %s" % (gen, at), url)
         raise SystemExit("the authority says %s and the line claims %s: a timestamp taken around another "
                          "day is a timestamp for another story" % (gen, at))
     if not os.path.isdir(DIR):
         os.makedirs(DIR)
-    line_sha = _digest_bytes(line_text.encode("utf-8"))
     name = "%s-%s.tsr" % (at, line_sha[:8])
     with open(os.path.join(DIR, name), "wb") as f:
         f.write(token)
@@ -337,6 +351,7 @@ def emit(line_text, at=None, url=TSA, pin_list=None):
            "file": "release/stamps/" + name}
     with io.open(INDEX, "a", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
+    record_attempt(line_sha, at, "issued", facts["gen_time"], url, _digest_bytes(token))
     return row, facts
 
 
@@ -353,18 +368,96 @@ def index_rows():
     return out
 
 
-def stamp_problems(witness_rows, rows, as_of=None, pin_list=None):
-    """Every witness line has to have a token, and the token has to hold up when checked again."""
+def attempt_rows():
+    """Every time a clock was asked for, whether or not one answered.
+
+    Kept because the interesting case is the one that leaves no token: without this file, a witness line
+    with no token and a witness line whose author never tried look exactly the same from inside the tree.
+    """
+    if not os.path.exists(ATTEMPTS):
+        return None
+    out = []
+    for n, line in enumerate(io.open(ATTEMPTS, encoding="utf-8"), 1):
+        if line.strip():
+            try:
+                out.append(json.loads(line))
+            except ValueError as e:
+                raise SystemExit("stamp attempt %d does not parse: %s" % (n, e))
+    return out
+
+
+def record_attempt(line_sha, day, outcome, why, url=TSA, token_sha=None, on=None, backfilled=None):
+    if not os.path.isdir(DIR):
+        os.makedirs(DIR)
+    row = {"on": str(on or today()).strip(), "for_day": str(day or "").strip(), "line_sha256": line_sha,
+           "outcome": outcome, "why": str(why or "")[:300], "tsa": url}
+    if token_sha:
+        row["token_sha256"] = token_sha
+    if backfilled:
+        row["backfilled_on"] = str(backfilled)
+    with io.open(ATTEMPTS, "a", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
+    return row
+
+
+def waiting(witness_rows, rows, attempts, as_of=None):
+    """Lines that are still undated: allowed only while they are young, and only if somebody tried."""
+    as_of = str(as_of or today()).strip()
+    d_now = _day(as_of)
+    out = []
+    stamped = {str(r.get("line_sha256") or "") for r in (rows or []) if isinstance(r, dict)}
+    tried = {}
+    for a in (attempts or []):
+        if isinstance(a, dict):
+            tried.setdefault(str(a.get("line_sha256") or ""), []).append(a)
+    for w in witness_rows or []:
+        line = str(w.get("line") or "").strip()
+        sha = _digest_bytes(line.encode("utf-8"))
+        if sha in stamped:
+            continue
+        day = str(w.get("at") or "").strip()
+        d_line = _day(day)
+        if d_line is None:
+            out.append("the witness line dated %r has no readable day, so how long it has waited for a clock "
+                       "cannot be judged" % (day,))
+            continue
+        waits = (d_now - d_line).days if d_now else 0
+        mine = tried.get(sha) or []
+        if not mine:
+            out.append("the witness line dated %s has no timestamp and no record of anybody asking for one: "
+                       "an undated publication with no attempt behind it is a day the tree cannot account "
+                       "for" % day)
+            continue
+        last = mine[-1]
+        if str(last.get("outcome") or "") != "issued" and waits > MAX_WAIT_DAYS:
+            out.append("the witness line dated %s has been waiting for a clock for %d day(s), the last "
+                       "attempt failed (%s): a publication that stays undated stops being a publication and "
+                       "becomes a claim about intent" % (day, waits, str(last.get("why") or "")[:80]))
+        d_try = _day(last.get("on"))
+        if d_try is not None and (d_line - d_try).days > MAX_SKEW_DAYS:
+            out.append("the attempt recorded for the line dated %s is dated %s: a clock cannot be asked about "
+                       "a line days before the line exists" % (day, last.get("on")))
+    return out
+
+
+def stamp_problems(witness_rows, rows, as_of=None, pin_list=None, attempts=None):
+    """Every witness line has to have a token, and the token has to hold up when checked again.
+
+    A line that has none is not refused outright — it is put on a clock. What the tree will not accept is a
+    line that waits forever, or one that never had anybody ask: those are the two ways an undated
+    publication quietly becomes a dated one in the retelling.
+    """
     as_of = str(as_of or today()).strip()
     if not witness_rows:
         return ["there is no witness line to timestamp, so the tree's claim to have published its head has "
                 "no date that anybody else issued"]
-    if rows is None:
+    if rows is None and attempts is None:
         return ["the tree keeps no stamp index: the witness line names a place, and nothing says when that "
                 "line existed in the eyes of somebody who is not us"]
     out = []
+    missing = []
     by_sha = {}
-    for i, r in enumerate(rows, 1):
+    for i, r in enumerate(rows or [], 1):
         if not isinstance(r, dict):
             out.append("stamp row %d is not an object" % i)
             continue
@@ -375,8 +468,7 @@ def stamp_problems(witness_rows, rows, as_of=None, pin_list=None):
         want = _digest_bytes(line.encode("utf-8"))
         got = by_sha.get(want) or []
         if not got:
-            out.append("the witness line dated %s has no timestamp: on the day it was written, nobody "
-                       "outside issued anything saying it existed" % w.get("at"))
+            missing.append(w)
             continue
         r = got[-1]
         path = os.path.join(ROOT, r.get("file") or "")
@@ -407,16 +499,25 @@ def stamp_problems(witness_rows, rows, as_of=None, pin_list=None):
         if d_gen and d_now and (d_now - d_gen).days < 0:
             out.append("the newest token is dated %s, after the day being asked about (%s): a token from the "
                        "future is not a token" % (facts["gen_time"][:10], as_of))
+    if missing:
+        out.extend(waiting(missing, rows, attempts, as_of))
     return out
 
 
-def summary(rows):
-    if not rows:
-        return None
-    last = rows[-1]
-    return {"count": len(rows), "gen_time": str(last.get("gen_time") or "")[:19],
-            "signed_by": last.get("signed_by"), "line_sha256": str(last.get("line_sha256") or "")[:16],
-            "token_sha256": str(last.get("token_sha256") or "")[:16]}
+def summary(rows, attempts=None):
+    """What the tree can say about its own dating: how many tokens, from whom, and how many asks."""
+    out = None
+    if rows:
+        last = rows[-1]
+        out = {"count": len(rows), "gen_time": str(last.get("gen_time") or "")[:19],
+               "signed_by": last.get("signed_by"), "line_sha256": str(last.get("line_sha256") or "")[:16],
+               "token_sha256": str(last.get("token_sha256") or "")[:16]}
+    if attempts is not None:
+        out = out or {}
+        out["asks"] = len(attempts)
+        out["unanswered"] = sum(1 for a in attempts if str(a.get("outcome") or "") != "issued")
+        out["max_wait_days"] = MAX_WAIT_DAYS
+    return out
 
 
 def _forge_key(tmp, days=(0, 3650)):
@@ -532,31 +633,73 @@ def selftest():
                "line_sha256": _digest_bytes(line.encode("utf-8")), "token_sha256": _digest_bytes(token),
                "spki_sha256": spki, "signed_by": "ORB Test Authority", "file": "release/stamps/" + name}
         saved = globals()["ROOT"]
+        saved_paths = (globals()["DIR"], globals()["INDEX"], globals()["ATTEMPTS"])
         globals()["ROOT"] = tmp
+        globals()["DIR"] = os.path.join(tmp, "release", "stamps")
+        globals()["INDEX"] = os.path.join(tmp, "release", "stamps", "index.jsonl")
+        globals()["ATTEMPTS"] = os.path.join(tmp, "release", "stamps", "attempts.jsonl")
         try:
             c("a witness line with a matching token is accepted",
-              stamp_problems([wrow], [row], "2026-12-10", pin_list) == [])
-            c("a witness line with no token is refused",
-              any("nobody outside issued anything" in p
-                  for p in stamp_problems([wrow], [], "2026-12-10", pin_list)))
-            c("a tree with no stamp index is refused",
+              stamp_problems([wrow], [row], "2026-12-10", pin_list, []) == [])
+            c("an undated line nobody ever asked about is refused",
+              any("no attempt behind it" in p
+                  for p in stamp_problems([wrow], [], "2026-12-10", pin_list, [])))
+            c("a tree with no stamp index and no attempt log is refused",
               any("no stamp index" in p for p in stamp_problems([wrow], None, "2026-12-10", pin_list)))
             c("a token file edited after issue is refused",
               any("edited after it was issued" in p for p in stamp_problems(
-                  [wrow], [dict(row, token_sha256="0" * 64)], "2026-12-10", pin_list)))
+                  [wrow], [dict(row, token_sha256="0" * 64)], "2026-12-10", pin_list, [])))
             c("a token dated around another day is refused",
               any("cannot certify this one" in p for p in stamp_problems(
-                  [dict(wrow, at="2026-12-20")], [row], "2026-12-20", pin_list)))
+                  [dict(wrow, at="2026-12-20")], [row], "2026-12-20", pin_list, [])))
             c("a token dated after the day being asked about is refused",
               any("a token from the future is not a token" in p for p in stamp_problems(
-                  [wrow], [row], "2026-12-01", pin_list)))
+                  [wrow], [row], "2026-12-01", pin_list, [])))
             c("a stamp file that is not in the tree is refused",
               any("is not in the tree" in p for p in stamp_problems(
-                  [wrow], [dict(row, file="release/stamps/missing.tsr")], "2026-12-10", pin_list)))
+                  [wrow], [dict(row, file="release/stamps/missing.tsr")], "2026-12-10", pin_list, [])))
             c("the same line stamped twice keeps the last token",
-              stamp_problems([wrow], [row, dict(row)], "2026-12-10", pin_list) == [])
+              stamp_problems([wrow], [row, dict(row)], "2026-12-10", pin_list, []) == [])
+
+            # a clock that did not answer is allowed to be a fact, but only for a stated number of days
+            sha = _digest_bytes(line.encode("utf-8"))
+            miss = {"on": "2026-12-10", "for_day": "2026-12-10", "line_sha256": sha,
+                    "outcome": "unavailable", "why": "the authority did not answer"}
+            c("a line whose clock has not answered yet is still published",
+              stamp_problems([wrow], [], "2026-12-10", pin_list, [miss]) == [])
+            c("a line that has waited past the deadline is refused",
+              any("waiting for a clock for 5 day(s)" in p for p in stamp_problems(
+                  [wrow], [], "2026-12-15", pin_list, [miss])))
+            c("an attempt dated before the line it is for is refused",
+              any("before the line exists" in p for p in stamp_problems(
+                  [wrow], [], "2026-12-10", pin_list, [dict(miss, on="2026-12-01")])))
+            c("a line that waited and was then stamped is clean again",
+              stamp_problems([wrow], [row], "2026-12-15", pin_list, [miss]) == [])
+
+            # and the attempt log really is written by a failing emit, not only by a passing one
+            real_request = globals()["request"]
+
+            def _no_answer(*_a, **_k):
+                raise SystemExit("the authority at http://127.0.0.1:9/ did not answer after 1 tries: refused")
+            globals()["request"] = _no_answer
+            try:
+                try:
+                    emit(line, "2026-12-10", "http://127.0.0.1:9/", pin_list)
+                    failed_loudly = False
+                except SystemExit:
+                    failed_loudly = True
+                got = attempt_rows() or []
+                c("emit refuses when no clock answers", failed_loudly)
+                c("and it writes the failure down", len(got) == 1 and got[0].get("outcome") == "unavailable")
+                c("and the failure names the line it was for", got and got[0].get("line_sha256") == sha)
+            finally:
+                globals()["request"] = real_request
+            c("a line that only has a failed attempt is still refused by the check",
+              any("waiting for a clock" in p or "no attempt behind it" in p
+                  for p in stamp_problems([wrow], [], "2026-12-20", pin_list, attempt_rows())))
         finally:
             globals()["ROOT"] = saved
+            globals()["DIR"], globals()["INDEX"], globals()["ATTEMPTS"] = saved_paths
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -576,10 +719,11 @@ def main(argv):
         i = argv.index("--as-of")
         as_of = argv[i + 1] if i + 1 < len(argv) else None
     if "--check" in argv:
-        bad = stamp_problems(rows, index_rows(), as_of)
+        bad = stamp_problems(rows, index_rows(), as_of, None, attempt_rows())
         for b in bad:
             print("  BROKEN " + b)
-        print("%d problem(s); %d token(s)" % (len(bad), len(index_rows() or [])))
+        print("%d problem(s); %d token(s); %d attempt(s); %d day(s) allowed undated"
+              % (len(bad), len(index_rows() or []), len(attempt_rows() or []), MAX_WAIT_DAYS))
         return 1 if bad else 0
     if not rows:
         raise SystemExit("nothing to stamp: there is no witness line in the tree")
