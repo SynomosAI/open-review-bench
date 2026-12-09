@@ -387,3 +387,21 @@ What this does not do: it does not make the state more authoritative than the tr
 the state after re-anchoring produces a state that agrees with the new chain, and both are signed by the same
 two keys -- which is why the anchor being published outside the repository matters more than anything the
 state can say about itself.
+
+## Round 59 - the state, the anchor and the place the head went
+
+The rendered state already carried the custody arrangement and the anchor it was written under. It now
+carries the witness line as well: the day the head was published, the place, the anchor digest it pinned,
+and how many lines the log held at that moment. A state rendered before a new witness line and read after it
+is refused, the same way a state rendered under an older chain is refused.
+
+`--check` also runs `witness.witness_problems` over the tree: a missing log, an empty log, a place that is a
+path in this checkout, a count that fell, two heads for one length, a last line that is not about the anchor
+in the tree, an anchor rewritten after it was witnessed, and a head nobody republished for a year.
+
+The self-test is 100/100, three of them new: the witness log holds up against the tree's anchor; the place it
+names is not a path in this checkout; the rendered state carries the witness line it was written under.
+
+What this does not do: it does not fetch the outside copy. The check is written for a machine with nothing but
+the tree, so the claim "this head was published at X on Y" is a claim the tree makes about itself, and the
+only way to test it is for somebody with network access to go and look.

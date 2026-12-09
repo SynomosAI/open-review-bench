@@ -136,3 +136,22 @@ python release/standing.py --anchor --answering-key <answering.pem> --standing-k
 
 That is the point of the file. A chain can be shortened and still verify; it cannot be shortened and still
 match a length two keys signed for.
+
+## The witness line
+
+Since round 59 the anchor's head is also recorded as having been published somewhere else, in
+`release/witness.jsonl`, one line per publication. The line is not signed: it restates numbers the anchor has
+already signed twice, and adding a third signature by the same two keys would add ceremony, not evidence. What
+the log enforces is history: the counts may only rise, one length has one head, and the last line must be
+about the anchor that is in the tree.
+
+The current line is dated 2026-12-09 and names `git:zhaoxinghua09-cell/ai-seats-bridge`. If the anchor is
+re-signed, the witness log has to grow with it:
+
+```
+python release/witness.py --emit --where git:owner/repo
+```
+
+and the text it prints is meant to be pasted somewhere that survives this repository -- which, today, is a
+second repository under the same account. That is a second location, not an independent witness, and the
+README says so rather than letting the word do the work.

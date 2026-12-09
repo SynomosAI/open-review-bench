@@ -767,3 +767,33 @@ anchor|answering=<count>:<head>|standing=<count>:<head>|at|until
 最后这条差异就是诚实的弱点，写在这里而不是等人去发现：由两位保管人联签的锚，是让最有动机让链"自洽"的人联签。它把"悄悄删一行"的代价从一次提交，抬到一次提交加同一个下午两把本应分处两手的钥匙各签一次。而在这个仓库里，两把钥匙还没分处两手——`--show` 从第 56 轮起就写着 `holders_split: false`，这轮照旧写着。
 
 **这轮仍然没做的。** 锚没有发布到仓库之外。所以拿到整棵树（链、锚和全部）的人，拿到的是一套自洽的说法，说的可能是一条在锚被重签之前就已经被剪短的链。要堵这一条，需要外部见证：一个记住这个头的日志、一个时间戳，或者另一个把它记下来的仓库。那是下一件事，不是这一轮的结论。
+
+## 第 59 轮 —— 头必须走到这个仓库之外
+
+第 58 轮把每个角色的链锚成"长度 + 头"，两把钥匙签名，并且在同一段里点了自己的限：锚就放在链旁边，同一个仓库、同两把钥匙。同时握着两端的人可以剪掉一行、重新签一份锚，得到一套关于更短链的自洽说法。没人外面见过一次的锚，是一句承诺人随时能改的承诺。
+
+所以树里多了一份见证日志 `release/witness.jsonl`：每次把头发布到别处，记一行，写明发布到哪儿。每一行同时也是读者离线就能核的话：
+
+```
+orb-anchor v1 answering=<count>:<head> standing=<count>:<head> until=<date> anchor=<sha256[:32]> where=<place> at=<day>
+```
+
+- **行数只能增不能减。** 后一行报的某角色行数比前一行少，直接拒：原话是"a head that gets shorter is the thing the anchor exists to make visible, so it cannot be the thing the witness log quietly records"。抓重锚攻击靠的就是这条——删了行的人要保持自洽，必须发布一个更小的数；
+- **同一个长度只能有一个头。** 行数相同而头不同，拒；
+- **最后一行必须说的是树里现在这份锚**：它的行数、头、`until`，以及锚文件本身的 sha256。悄悄重锚、不告诉任何人，日志会说："the head moved and nobody outside was told"；
+- **地方必须真是地方。** `--where` 只认 `git:owner/repo` 或网址；指回本仓库的路径被拒，理由是"a copy beside the original witnesses nothing"；裸相对路径也拒，因为它会解析到写它的那个仓库里；
+- **一年不重发的头不再算数**——同一个 365 天上限，理由和第 57 轮一样：一年没消息的见证人不是见证人。
+
+`release/witness.py --check` 跑这些规则，`--emit --where …` 追加一行并打印要发出去的那段文字，`offline_verifier/verify.py` 用自己那份规则、自己那份 365，从同样的文件重算同样五条事实。
+
+**这是什么，不是什么。** 把这一行发到同一个操作者名下的第二个仓库，让头更难被悄悄改动；并没有让它不可能。一个账号下的两个仓库是两个地点，不是一个见证人——文档里用的就是这句，不靠"见证"这个词让读者自己推断出保证。日志买到的东西具体且可测：第 58 轮只能描述的删行攻击，现在必须产出一个下降的行数，而下降的行数在两份实现里、在没有网络的一棵树里，都会被拒。
+
+**彩排。** `orb_rehearse59.py`，十四条，用两把真私钥加临时链、临时锚、临时见证日志。最值得看的一条是攻击者最好的一次：三行的链，删掉最后一行，用**两把真钥匙**对剪短后的链重签锚——此刻 `standing.py --check` 通过、`chain_problems` 通过，因为两个角色都还在、剩下的每行都验得过。见证日志拒它，独立校验器也拒它。给剪短的链补一行见证也没用：数降了，数一降就拒，不需要先让人相信什么。
+
+**数字。** `release/witness.py` 12/12；`offline_verifier/verify.py` 52 → **58/58**；`release/dispute.py` 97 → **100/100**；彩排 **14/14**。真见证行一行，发往 `git:zhaoxinghua09-cell/ai-seats-bridge`，日期 2026-12-09，就在 `release/witness.jsonl` 里，并在本轮桥节里原样抄了一份。
+
+**最近的邻居。** RFC 6962 第 1 节："Those who are concerned about misissue can monitor the logs, asking them regularly for all new entries, and can thus check whether domains they are responsible for have had certificates issued that they did not expect." Go 模块校验库把记忆放在客户端一侧：查询数据必须先"against the signed tree hash and authenticating the signed tree hash against the client's timeline of signed tree hashes"才能用。
+
+两者的记忆都在日志自己的仓库之外——在监控者那里，或在客户端存下的旧头里。这一轮把它放进自己的一份日志、放进第二个仓库，因为一个"两把钥匙、一个操作者"的仓库实际能触到的就是这些。诚实的排序：陌生人跑的监控者强于同一个人开的第二个仓库，两者都强于从没出过门的锚。
+
+**这轮仍然没做的。** `holders_split` 仍是 false，锚的两半还是同一个人签、见证行还是同一个人写。没有任何检查会去抓取外面那份拷贝——这是故意的，为的是让检查能在没有网络的机器上跑通——所以从不抓取的人，信的仍是日志自述它去了哪里。365 天一续也和其他数字一样是政策：没有人量过该多久重发一次头，只确认了一件事——没人重发的头不能叫被看着。

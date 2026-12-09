@@ -1086,3 +1086,74 @@ in different hands yet, which `--show` has said since round 56 (`holders_split: 
 whole tree -- chain, anchor and all -- is handed a consistent story about a chain that may have been cut
 before the anchor was re-signed. Closing that needs an external witness: a log that keeps the head, a
 timestamp, or another repository that records it. That is the next thing, not this round's claim.
+
+## Round 59 - the head has to go somewhere that is not this repository
+
+Round 58 anchored each role's chain as a length and a head, signed by both keys. It named its own limit in
+the same breath: the anchor sits beside the chain, in the same repository, under the same two keys, so a
+person holding both ends can cut a line and re-sign the anchor, and the result is a consistent story about a
+shorter chain. An anchor that nobody outside has ever seen is a promise the promiser can keep editing.
+
+So the tree keeps a witness log, `release/witness.jsonl`: one line each time the head is published somewhere
+else, naming where. Each line is also a statement a reader can check offline:
+
+```
+orb-anchor v1 answering=<count>:<head> standing=<count>:<head> until=<date> anchor=<sha256[:32]> where=<place> at=<day>
+```
+
+* **the counts may never fall.** A later line reporting fewer lines for a role than an earlier one is refused
+  outright: "a head that gets shorter is the thing the anchor exists to make visible, so it cannot be the
+  thing the witness log quietly records". This is the rule that catches the re-anchoring attack, because an
+  attacker who deletes a line has to publish a shorter count to be consistent;
+* **one head per length.** Two different heads for the same number of lines are refused: the same length is
+  the same chain;
+* **the last line has to be about the anchor in the tree** -- its counts, its heads, its `until`, and the
+  sha256 of the anchor file itself. Re-anchor without telling anybody and the log says so: "the head moved and
+  nobody outside was told";
+* **the place has to be a place.** `--where` must be `git:owner/repo` or a url; a path inside this checkout is
+  refused with "a copy beside the original witnesses nothing", and a bare relative path is refused because it
+  would resolve against the repository it is written from;
+* **a head nobody republishes for a year stops counting** -- the same 365-day cap, for the same reason as
+  round 57: a witness nobody has heard from in a year is not a witness.
+
+`python release/witness.py --check` runs these, `--emit --where ...` appends a line and prints the text to
+publish, and `offline_verifier/verify.py` recomputes the same five facts from the same files with its own
+copy of the rule and its own copy of `365`.
+
+**What this is and is not.** Publishing the line into a second repository run by the same operator makes the
+head harder to change quietly; it does not make it impossible. Two repositories under one account are two
+locations, not two witnesses, and the documentation says so in those words rather than letting a reader
+infer a guarantee from the word "witness". What the log buys is concrete and testable: the deletion attack
+that round 58 could only describe now has to produce a decreasing count, and a decreasing count is refused by
+both implementations, offline, in a tree with no network.
+
+**The rehearsal.** `orb_rehearse59.py`, fourteen checks on the two real private keys and a temporary chain,
+anchor and witness log. The interesting one is the attack with the attacker's best case: a three-line chain,
+the last line deleted, and the anchor re-signed with *both* real keys over the shortened chain -- at that
+point `standing.py --check` passes and `chain_problems` passes, because both roles are still named and every
+remaining line verifies. The witness log refuses it, and the independent verifier refuses it. Adding a
+witness line for the shortened chain does not help the attacker: the count went down, and a count that goes
+down is refused before anybody is asked to believe anything.
+
+**Numbers.** `release/witness.py` 12/12; `offline_verifier/verify.py` 52 -> **58/58**; `release/dispute.py`
+97 -> **100/100**; rehearsal **14/14**. The real witness line -- one line, `git:zhaoxinghua09-cell/
+ai-seats-bridge`, published on 2026-12-09 -- is in `release/witness.jsonl` and is reproduced verbatim in the
+bridge section that carries this round.
+
+**The nearest neighbours.** RFC 6962, section 1: "Those who are concerned about misissue can monitor the logs,
+asking them regularly for all new entries, and can thus check whether domains they are responsible for have
+had certificates issued that they did not expect." The Go checksum database goes further and keeps the
+memory on the client side: lookup data must not be used without authenticating the signed tree hash "against
+the client's timeline of signed tree hashes".
+
+Both put the memory outside the log's own repository -- in monitors, or in the client's stored heads. This
+round puts it in a log of its own, in a second repository, because that is what a repository with two keys
+and one operator can actually reach. The honest ranking: a monitor run by a stranger is stronger than a
+second repository run by the same person, and both are stronger than an anchor that never left home.
+
+**What this still does not do.** `holders_split` is still false, so the same person still signs both halves
+of the anchor and writes the witness line. The outside copy is not fetched by any check -- deliberately, so
+that the check works on a machine with no network -- which means a reader who never fetches it is trusting
+the log's own account of where it went. And the 365-day republish rule is a policy, like every other number
+in this tree: nobody has measured how often a head should be republished, only that a head nobody
+republishes cannot be called watched.
