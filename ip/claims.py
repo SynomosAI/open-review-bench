@@ -49,3 +49,48 @@ def digest(rel, blob):
     except (UnicodeDecodeError, ValueError):
         return hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest()
     return hashlib.sha256(proj(doc)).hexdigest()
+
+
+def selftest():
+    checks = []
+
+    def c(name, ok):
+        checks.append((name, bool(ok)))
+
+    reg = {"requirements": [
+        {"id": "R1", "outcome": "O4", "task": "t", "requirement": "r", "deliverable": "a.py",
+         "command": "python a.py", "review_scope": "s", "verdict": "UNVERIFIED", "status": "OPEN",
+         "sha256": "0" * 64, "reviewed_on": "2026-01-01", "history": []},
+        {"id": "R2", "outcome": "O4", "task": "u", "requirement": "q", "deliverable": "b.py",
+         "command": "python b.py", "review_scope": "s", "verdict": "UNVERIFIED", "status": "OPEN",
+         "sha256": "1" * 64, "reviewed_on": "2026-01-02", "history": []},
+    ]}
+    base = requirements_claims(reg)
+    resigned = json.loads(json.dumps(reg))
+    for r in resigned["requirements"]:
+        r["sha256"] = "f" * 64
+        r["reviewed_on"] = "2030-01-01"
+        r["history"].append({"on": "2030-01-01", "why": "a second act on the same promise"})
+    c("a re-signed register keeps its identity", requirements_claims(resigned) == base)
+
+    reordered = {"requirements": list(reversed(reg["requirements"]))}
+    c("the order of the entries is not part of it", requirements_claims(reordered) == base)
+
+    edited = json.loads(json.dumps(reg))
+    edited["requirements"][0]["requirement"] = "a different promise"
+    c("a rewritten claim does not", requirements_claims(edited) != base)
+
+    c("every other asset is hashed over its bytes",
+      how("LICENSE") == "bytes" and how("requirements/requirements.json") == "claims")
+    c("the bytes path is still available for a file that is not JSON",
+      digest("LICENSE", b"one\n") == digest("LICENSE", b"one\r\n"))
+
+    for name, ok in checks:
+        print("  %s %s" % ("ok  " if ok else "FAIL", name))
+    print("claims self-test %d/%d" % (sum(1 for _n, ok in checks if ok), len(checks)))
+    return 0 if all(ok for _n, ok in checks) else 1
+
+
+if __name__ == "__main__":
+    import sys
+    sys.exit(selftest())

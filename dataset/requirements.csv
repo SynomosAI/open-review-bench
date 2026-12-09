@@ -36,7 +36,7 @@ R34,envmatrix/runner_min.py,1f1b5863183529107b9610e5e1b189656918cb4f17af93e749c2
 R35,uncertainty/uncertainty.py,5ab636c0cbc543ce2d74b608222a224551cfd595bffa45e35255f4491c512057,UNVERIFIED,python uncertainty/uncertainty.py --check
 R36,trust/trust.py,de2f2968654c6d3718c438bee5184c777c82b1cb86213be12340a6f6cd9b6606,UNVERIFIED,python trust/trust.py --check
 R37,complexity/complexity.py,028dd4603795f3f4e38581a209b58e0af5efab15b61acefa4464862bb0b787a9,UNVERIFIED,python complexity/complexity.py --check
-R38,ip/ip.py,83fdd4580cb4f0f028276680e217f26756eb7924cec3617a91a053b83cdf6ab9,UNVERIFIED,python ip/ip.py --check
+R38,ip/ip.py,19e9b3eb656cca073a110a63d999faf55f2433a032fa4c6364c1b52d6ac180b6,UNVERIFIED,python ip/ip.py --check
 R39,spec/master_spec.py,3ba7bc8276ca05e345b875b480446b582b9caeed359425ce6d90edf949c8c371,UNVERIFIED,python spec/master_spec.py --check
 R40,offline_verifier/verify.py,cb7f6b5bf593305f248f9efcff1051362d4ccad90c5683dc0fbc8cba08a02906,UNVERIFIED,python offline_verifier/verify.py --report reports/ORB-REPORT-0001.json --key trust/keys/report-signing-2026.pub.pem
 R41,trust/keys/revocations.json,c02fd2d2d100271474cd4132bf942ff5d1563f1daf114da643af4e3b23c3ec69,UNVERIFIED,python reports/sign.py --verify reports/ORB-REPORT-0001.json
@@ -81,5 +81,5 @@ R79,release/loop.py,40797aaf11cd7922a0d11159479fa0038167416a94e6351fcc95dded953a
 R80,release/loop.py,40797aaf11cd7922a0d11159479fa0038167416a94e6351fcc95dded953adb41,UNVERIFIED,python release/loop.py --check
 R81,publish/freeze.py,35f00160ad8c5260df7904347a51380fcdb4a6c54cb6ebd8b646dc4efceb0ada,UNVERIFIED,python publish/freeze.py --selftest
 R82,release/loop.py,40797aaf11cd7922a0d11159479fa0038167416a94e6351fcc95dded953adb41,UNVERIFIED,python release/loop.py --check
-R83,ip/ip.py,83fdd4580cb4f0f028276680e217f26756eb7924cec3617a91a053b83cdf6ab9,UNVERIFIED,python ip/ip.py --selftest
-R84,release/loop.py,40797aaf11cd7922a0d11159479fa0038167416a94e6351fcc95dded953adb41,UNVERIFIED,python release/loop.py --selftest
+R83,ip/ip.py,19e9b3eb656cca073a110a63d999faf55f2433a032fa4c6364c1b52d6ac180b6,UNVERIFIED,python ip/ip.py --selftest
+R84,release/loop.py,13e3191bd64a86866cfbc2f410c2866f26816881def31104cd4df3218e4c4457,UNVERIFIED,python release/loop.py --selftest
