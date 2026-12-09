@@ -88,6 +88,13 @@ jobs:
           fi
           echo "history complete: $(git rev-list --count HEAD) commits, root $(git rev-list --max-parents=0 HEAD | head -c 12)"
 
+      - name: the credential, recomputed by a second implementation
+        run: |
+          # Not through converge.py and not through release/reread.py: this is the other
+          # implementation, run on its own, so the two have to agree here rather than in one plan.
+          python3 release/recompute.py --selftest
+          python3 release/recompute.py --check
+
       - name: seats, seven checks
         run: python3 seat_voice.py --selftest
       - name: gap cards, seven checks

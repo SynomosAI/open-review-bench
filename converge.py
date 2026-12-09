@@ -71,6 +71,10 @@ STEPS = [
     ("reread", ["release/reread.py", "--check"], None,
      "has no writer: a re-read is recorded by hand when the instrument changes, and this step is the "
      "one that refuses an instrument that changed without one"),
+    ("recompute", ["release/recompute.py", "--check"], None,
+     "has no writer: it recomputes the last record's credential from git with a second implementation "
+     "and imports nothing from release/reread.py, so it goes after that reading exists and before the "
+     "manifest quotes it — one implementation run twice is one opinion"),
     ("manifest", ["publish/manifest.py", "--check"], ["publish/manifest.py", "--render"],
      "records the bytes of every output above it, so it goes last or it records what is about to "
      "change"),
