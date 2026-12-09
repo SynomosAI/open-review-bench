@@ -27,8 +27,8 @@
   {
    "role": "input",
    "path": "requirements/requirements.json",
-   "sha256": "ba7a3e94a632f6815f2f38a785c442fdd27fe2156bcf9593b6c7e40ba54c4feb",
-   "bytes": 391459
+   "sha256": "865e1344ac87c0c72f4dca0f3304e281f14514b1fceab16c6abd81ae029a1c1f",
+   "bytes": 393959
   },
   {
    "role": "input",
@@ -193,5 +193,5 @@
    "bytes": 30008
   }
  ],
- "manifest_digest": "sha256:9c09ee875b57fa28"
+ "manifest_digest": "sha256:8779b99d1e7d823d"
 }
