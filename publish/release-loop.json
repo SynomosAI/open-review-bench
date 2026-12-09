@@ -5,7 +5,7 @@
  "attribution": {
   "by_footer": 15,
   "by_subject": 352,
-  "unnumbered": 121,
+  "unnumbered": 120,
   "disagreements": []
  },
  "unnumbered_list": [
@@ -844,13 +844,6 @@
   },
   {
    "round": 65,
-   "sha": "bf8f4bcb9244",
-   "subject": "census v216 and the boundary derivation: loop.py learns where a commit landed",
-   "anchor": null,
-   "why": "no census has frozen this commit: it is at the open end"
-  },
-  {
-   "round": 65,
    "sha": "dac57feab7f1",
    "subject": "record: issue #32",
    "anchor": 65,
@@ -859,7 +852,7 @@
  ],
  "unnumbered_anchor": {
   "anchored": 107,
-  "unanchored": 14
+  "unanchored": 13
  },
  "boundary_drift": [
   {
@@ -1506,17 +1499,17 @@
   "instrument": "d4df66f11443a216e1ac55af52fa6f492d545fc8f68ab5e2e95e0cde163aa255"
  },
  "closed_rounds": 41,
- "commits": 488,
- "overhead_commits": 221,
- "overhead_share": 45.3,
+ "commits": 487,
+ "overhead_commits": 220,
+ "overhead_share": 45.2,
  "kinds_total": {
   "work": 267,
   "bind": 48,
   "freeze": 19,
-  "census": 93,
+  "census": 92,
   "render": 61
  },
- "tail_commits": 66,
+ "tail_commits": 65,
  "rounds": [
   {
    "round": 13,
@@ -2240,19 +2233,19 @@
   },
   {
    "round": 65,
-   "commits": 13,
+   "commits": 12,
    "first": 1796848983,
-   "last": 1796850302,
+   "last": 1796849811,
    "kinds": {
     "work": 10,
     "bind": 0,
     "freeze": 0,
-    "census": 3,
+    "census": 2,
     "render": 0
    },
-   "seconds": 1319,
-   "overhead": 3,
-   "tail": 2,
+   "seconds": 828,
+   "overhead": 2,
+   "tail": 1,
    "tail_renders": 0,
    "after_census": 0
   }
