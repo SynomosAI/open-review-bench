@@ -112,18 +112,27 @@ def parse(log_text):
         if m:
             n = int(m.group(1))
             if current is None or current["round"] != n:
-                current = {"round": n, "commits": 0, "first": ts, "last": ts,
+                current = {"round": n, "commits": 0, "first": ts, "last": ts, "order": [],
                            "kinds": {"work": 0, "bind": 0, "freeze": 0, "census": 0, "render": 0}}
                 rounds.append(current)
         if current is None:
             continue  # history before the first numbered round is not a round
+        kind = classify(subject)
         current["commits"] += 1
         current["last"] = max(current["last"], ts)
         current["first"] = min(current["first"], ts)
-        current["kinds"][classify(subject)] += 1
+        current["kinds"][kind] += 1
+        current["order"].append(kind)
     for r in rounds:
         r["seconds"] = r["last"] - r["first"]
         r["overhead"] = r["kinds"]["bind"] + r["kinds"]["freeze"] + r["kinds"]["census"] + r["kinds"]["render"]
+        # Tail: the commits after the last one that changed what a reader would notice. This is the
+        # part of the overhead that ordering can remove — a round that renders before it freezes has
+        # no gap between the last work commit and the census; a round that renders after it does, and
+        # every commit in that tail was avoidable.
+        order = r.pop("order")
+        last_work = max((i for i, k in enumerate(order) if k == "work"), default=None)
+        r["tail"] = 0 if last_work is None else len(order) - 1 - last_work
     return rounds
 
 
@@ -153,9 +162,11 @@ def measure(root=ROOT):
     commits = sum(r["commits"] for r in closed)
     overhead = sum(r["overhead"] for r in closed)
     kinds_total = {"work": 0, "bind": 0, "freeze": 0, "census": 0, "render": 0}
+    tail = 0
     for r in closed:
         for k, v in r["kinds"].items():
             kinds_total[k] = kinds_total.get(k, 0) + v
+        tail += r.get("tail", 0)
     doc = {
         "schema": "orb.release-loop/2",
         "measured_from": "git log --pretty=%H\\t%ct\\t%s",
@@ -165,6 +176,7 @@ def measure(root=ROOT):
         "overhead_commits": overhead,
         "overhead_share": round(100.0 * overhead / commits, 1) if commits else 0.0,
         "kinds_total": kinds_total,
+        "tail_commits": tail,
         "rounds": closed,
     }
     return doc
@@ -247,6 +259,8 @@ def selftest():
     c("overhead is the three commits that only move bytes", r[0]["overhead"] == 3)
     c("the work commit is not overhead", r[1]["overhead"] == 1 and r[1]["kinds"]["work"] == 1)
     c("seconds are the span, not the count", r[0]["seconds"] == 200)
+    c("the tail is what came after the last work commit",
+      r[0]["kinds"]["work"] == 1 and r[0]["tail"] == 3)
     c("a round number in a parenthesis is not a round start",
       parse("x\t1\tvalidity: the test is worth (v2.3, round 35)\ny\t2\tcensus v2") == [])
 
@@ -350,6 +364,8 @@ def main(argv):
               % (last["round"], last["commits"], last["overhead"], last["seconds"]))
         print("%d closed rounds: %d commits, %d of them the loop, %.1f%% overhead"
               % (doc["closed_rounds"], doc["commits"], doc["overhead_commits"], doc["overhead_share"]))
+        print("%d of those overhead commits came after the last work commit in their round — that is "
+              "the part ordering can remove" % doc["tail_commits"])
         k = doc["kinds_total"]
         print("closed rounds by kind: work %d, census %d, bind %d, freeze %d, render %d — the "
               "largest single overhead is %s"

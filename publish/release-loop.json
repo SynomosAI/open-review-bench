@@ -13,6 +13,7 @@
   "census": 62,
   "render": 21
  },
+ "tail_commits": 31,
  "rounds": [
   {
    "round": 13,
@@ -27,7 +28,8 @@
     "render": 3
    },
    "seconds": 6429,
-   "overhead": 8
+   "overhead": 8,
+   "tail": 1
   },
   {
    "round": 14,
@@ -42,7 +44,8 @@
     "render": 2
    },
    "seconds": 2209,
-   "overhead": 8
+   "overhead": 8,
+   "tail": 1
   },
   {
    "round": 15,
@@ -57,7 +60,8 @@
     "render": 3
    },
    "seconds": 2257,
-   "overhead": 7
+   "overhead": 7,
+   "tail": 0
   },
   {
    "round": 16,
@@ -72,7 +76,8 @@
     "render": 2
    },
    "seconds": 624,
-   "overhead": 6
+   "overhead": 6,
+   "tail": 0
   },
   {
    "round": 17,
@@ -87,7 +92,8 @@
     "render": 1
    },
    "seconds": 1918,
-   "overhead": 7
+   "overhead": 7,
+   "tail": 1
   },
   {
    "round": 18,
@@ -102,7 +108,8 @@
     "render": 0
    },
    "seconds": 1872,
-   "overhead": 3
+   "overhead": 3,
+   "tail": 0
   },
   {
    "round": 19,
@@ -117,7 +124,8 @@
     "render": 1
    },
    "seconds": 2872,
-   "overhead": 6
+   "overhead": 6,
+   "tail": 1
   },
   {
    "round": 20,
@@ -132,7 +140,8 @@
     "render": 4
    },
    "seconds": 4394,
-   "overhead": 16
+   "overhead": 16,
+   "tail": 5
   },
   {
    "round": 21,
@@ -147,7 +156,8 @@
     "render": 1
    },
    "seconds": 496,
-   "overhead": 5
+   "overhead": 5,
+   "tail": 3
   },
   {
    "round": 22,
@@ -162,7 +172,8 @@
     "render": 0
    },
    "seconds": 1662,
-   "overhead": 5
+   "overhead": 5,
+   "tail": 1
   },
   {
    "round": 23,
@@ -177,7 +188,8 @@
     "render": 1
    },
    "seconds": 980,
-   "overhead": 10
+   "overhead": 10,
+   "tail": 3
   },
   {
    "round": 24,
@@ -192,7 +204,8 @@
     "render": 1
    },
    "seconds": 860,
-   "overhead": 8
+   "overhead": 8,
+   "tail": 2
   },
   {
    "round": 25,
@@ -207,7 +220,8 @@
     "render": 0
    },
    "seconds": 138,
-   "overhead": 3
+   "overhead": 3,
+   "tail": 3
   },
   {
    "round": 26,
@@ -222,7 +236,8 @@
     "render": 0
    },
    "seconds": 308,
-   "overhead": 7
+   "overhead": 7,
+   "tail": 3
   },
   {
    "round": 27,
@@ -237,7 +252,8 @@
     "render": 0
    },
    "seconds": 257,
-   "overhead": 5
+   "overhead": 5,
+   "tail": 2
   },
   {
    "round": 28,
@@ -252,7 +268,8 @@
     "render": 2
    },
    "seconds": 4496,
-   "overhead": 11
+   "overhead": 11,
+   "tail": 0
   },
   {
    "round": 29,
@@ -267,7 +284,8 @@
     "render": 0
    },
    "seconds": 483,
-   "overhead": 11
+   "overhead": 11,
+   "tail": 5
   }
  ]
 }

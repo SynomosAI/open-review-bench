@@ -265,8 +265,9 @@ def main(argv=None):
     if a.plan:
         for i, (name, _c, _r, why) in enumerate(STEPS, 1):
             print("%2d. %-12s %s" % (i, name, why))
-        print("after the run: commit, then `python ip/ip.py --freeze-core`, then freeze the census "
-              "in a commit of its own; this command does neither")
+        print("after the run: commit, then `python ip/ip.py --freeze-core`, then "
+              "`python publish/freeze.py --freeze --note \"...\"` once, in a commit of its own; this "
+              "command does none of it")
         return 0
     if not (a.check or a.run):
         ap.print_help()
