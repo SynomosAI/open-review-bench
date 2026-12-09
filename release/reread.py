@@ -162,6 +162,9 @@ def write(against=None, at=None):
     if m["before"]:
         rec["delta"] = {k: m["now"][k] - m["before"][k]
                         for k in ("closed_rounds", "commits", "overhead_commits", "overhead_share")}
+    # The credential is derived from the record, never typed: a hand-written line could disagree with
+    # the file it sits in, and would then be exactly the kind of quotation this round exists to stop.
+    rec["credential"] = badge(rec)
     rec["id"] = ident(rec)
     io.open(CHAIN, "a", encoding="utf-8", newline="\n").write(
         json.dumps(rec, ensure_ascii=False, sort_keys=True) + "\n")
@@ -200,6 +203,42 @@ def root_problem(recorded, got, is_shallow):
     return ("this history starts at %s and the record's starts at %s: these are not the same log, and "
             "no number taken over one of them describes the other"
             % (got[0][:12] if got else "nothing", recorded[0][:12]))
+
+
+def badge(rec):
+    """One line a person can paste somewhere else: what was read, and where it starts.
+
+    Everything this file records is checkable here, by this instrument, on this machine. That is also
+    its limit: the numbers travel as prose, and prose cannot be re-run. A credential is the four
+    things somebody else needs to disagree with me — the commit, the root, the digest and the count —
+    short enough to quote in a message, exact enough that a mistyped one fails instead of looking
+    right.
+    """
+    log = rec.get("log") or {}
+    roots_ = log.get("roots") or []
+    return "orb-read %s %s %s %s" % (
+        (rec.get("loop_commit") or "")[:12],
+        (roots_[0] if roots_ else "none")[:12],
+        (log.get("digest") or "")[:16],
+        "%d" % (log.get("commits") or 0))
+
+
+def badge_problem(rec):
+    """Pure judgement on a record's own credential. Returns a complaint or None."""
+    got = (rec.get("credential") or "").strip()
+    if not got:
+        return ("the record carries no credential: a reading that cannot be quoted in a line is a "
+                "reading nobody outside this machine can re-run")
+    parts = got.split()
+    if len(parts) != 5 or parts[0] != "orb-read":
+        return ("the credential is %r, which is not `orb-read <commit> <root> <digest16> <count>`: a "
+                "line whose shape nobody can parse is not a credential" % got[:80])
+    want = badge(rec).split()
+    for i, name in ((1, "commit"), (2, "root"), (3, "digest"), (4, "count")):
+        if parts[i] != want[i]:
+            return ("the credential says its %s is %s and the record's log says %s: the line and the "
+                    "record have to be the same claim, or the line is decoration" % (name, parts[i], want[i]))
+    return None
 
 
 def shallow(root=ROOT):
@@ -276,6 +315,11 @@ def check(deep=True):
         p = root_problem((last.get("log") or {}).get("roots"), roots(rev), shallow())
         if p:
             out.append(p)
+        # And the line somebody outside would be handed. If it does not follow from the record, then
+        # what leaves this machine is a claim nobody can test.
+        b = badge_problem(last)
+        if b:
+            out.append(b)
     if deep:
         # The reading above was taken in the tree that wrote it. Take it again somewhere else.
         out.extend(retake(last))
@@ -360,6 +404,14 @@ def retake(record, root=ROOT):
             out.append("the fresh clone's history at %s starts at %s, the record's at %s"
                        % (rev[:12], ", ".join(x[:7] for x in here) or "nothing",
                           ", ".join(x[:7] for x in wr)))
+        # The credential, re-derived from what the clone says: the point of a quotable line is that
+        # somebody else's copy produces it too.
+        mine = badge({"loop_commit": rev,
+                      "log": {"digest": log_digest(text), "commits": len(text.splitlines()),
+                              "roots": here}})
+        if record.get("credential") and mine != record["credential"].strip():
+            out.append("the fresh clone yields the credential %r, the record carries %r"
+                       % (mine, record["credential"].strip()))
         for k in ("closed_rounds", "commits", "overhead_commits", "overhead_share"):
             if again.get(k) != want.get(k):
                 out.append("re-taken in a fresh clone at %s, %s is %r; the record says %r"
@@ -447,6 +499,7 @@ def selftest():
                     "log": {"digest": log_digest(log_text(old)), "commits": len(log_text(old).splitlines()),
                             "roots": roots(old)},
                     "against": None, "delta": None}
+            prec["credential"] = badge(prec)
             prec["id"] = ident(prec)
             io.open(CHAIN, "w", encoding="utf-8", newline="\n").write(
                 json.dumps(prec, sort_keys=True) + "\n")
@@ -535,6 +588,20 @@ def selftest():
     c("a shallow copy's extra roots are called truncation, not a rewrite",
       "truncated (shallow)" in (root_problem([r1], [r2], True) or ""))
 
+    # The credential: the part of a reading that can leave this machine. Everything else here is
+    # checkable by this instrument; this line is checkable by whoever receives it.
+    good = {"loop_commit": "abcdef1234567890", "log": {"digest": "d" * 64, "commits": 42,
+                                                       "roots": [r1]}}
+    line = badge(good)
+    c("a record's own credential is accepted",
+      badge_problem(dict(good, credential=line)) is None)
+    c("a record with no credential is refused",
+      "no credential" in (badge_problem(good) or ""))
+    c("a credential whose digest disagrees with the record is refused",
+      "digest" in (badge_problem(dict(good, credential=line.replace("d" * 16, "e" * 16))) or ""))
+    c("a credential of the wrong shape is refused",
+      "not `orb-read" in (badge_problem(dict(good, credential="orb-read abc def")) or ""))
+
     for name, ok in checks:
         print("  %s %s" % ("ok  " if ok else "FAIL", name))
     print("reread self-test %d/%d" % (sum(1 for _n, ok in checks if ok), len(checks)))
@@ -556,6 +623,8 @@ def main(argv):
                  "" if not rec["before"] else
                  ", before %.1f%% (%+.1f)" % (rec["before"]["overhead_share"],
                                               rec["delta"]["overhead_share"])))
+        # Printed last and on its own line, because this is the part that leaves this machine.
+        print(rec["credential"])
         return 0
     bad = check(deep=False)
     for b in bad:
