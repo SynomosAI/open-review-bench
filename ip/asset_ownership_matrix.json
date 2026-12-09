@@ -3223,15 +3223,15 @@
    "path": "release/reread.py",
    "kind": "original",
    "licence": "MIT",
-   "author": "uncommitted",
-   "author_email": ""
+   "author": "Steven Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
   },
   {
    "path": "release/rereads.jsonl",
    "kind": "original",
    "licence": "MIT",
-   "author": "uncommitted",
-   "author_email": ""
+   "author": "Steven Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
   },
   {
    "path": "remote-pins.json",
