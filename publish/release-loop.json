@@ -4241,19 +4241,10 @@
    }
   }
  ],
- "census_notes": {
-  "lines": 141,
-  "marks": 52,
-  "read_from": {
-   "head": 41,
-   "inline": 11
-  },
-  "unread": 89
- },
  "rendered_by": {
-  "record": "9b66d09ad9d9d768",
-  "taken_at": "20721027b67952afef91e439f27efd816f7fe7d9",
-  "instrument": "b72d03f0435e2a841cb73132cc22a361c982eb1ab48399a99a94a923cf6e3444"
+  "record": "a87920d23fc6550e",
+  "taken_at": "47d7d5f6674941f64e22cc37db39a87cc4e43906",
+  "instrument": "02ec334b21ca7b2ff698102543cc42eaf77c7aad112b0e3e0b72c904ca07ad50"
  },
  "closed_rounds": 42,
  "commits": 492,

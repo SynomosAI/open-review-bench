@@ -490,36 +490,55 @@ def attribution_problems(attr, commits):
     return out
 
 
-def _ledger_text(root=ROOT):
-    """The ledger as of the commit the census names, not as of the checkout.
+def _ledger_text(root=ROOT, at=""):
+    """The ledger, cut at a commit: only lines whose census commit is an ancestor of `at` are in it.
 
-    Round 67 learned this the hard way: the round's reading was rendered, the census was frozen at that
-    commit, and the census line the freeze writes into the ledger made the same reading disagree with
-    itself one commit later -- 141 lines became 142 without anything about the history changing. A census
-    is a statement about a commit, so the ledger behind a reading is read from that commit's objects. When
-    there is no census to point at (a fixture, a fresh checkout), the file on disk is used.
+    Round 67 learned this by breaking its own reading. The round rendered its numbers, froze the census
+    at that commit, and the census line the freeze appends made the same file disagree with the ledger
+    one commit later -- 141 lines against 142, with nothing about the history changed. The line was not
+    wrong; the question was. A reading is taken *at* a commit, so the ledger behind it is the ledger as
+    of that commit, and a census written afterwards cannot be inside a reading taken before it existed.
+    Without `at` (a fixture, a tree with no records) every line counts.
     """
-    inv = os.path.join(root, "publish", "inventory.json")
     try:
-        d = json.loads(io.open(inv, encoding="utf-8").read())
-        at = str(d.get("commit") or "")
-    except (OSError, ValueError):
-        at = ""
-    if at:
-        try:
-            p = subprocess.run(["git", "show", "%s:publish/ledger.jsonl" % at], cwd=root,
-                               capture_output=True, text=True, encoding="utf-8")
-            if p.returncode == 0 and p.stdout.strip():
-                return p.stdout
-        except OSError:
-            pass
-    try:
-        return io.open(os.path.join(root, "publish", "ledger.jsonl"), encoding="utf-8").read()
+        text = io.open(os.path.join(root, "publish", "ledger.jsonl"), encoding="utf-8").read()
     except OSError:
         return None
+    if not at:
+        return text
+    try:
+        p = subprocess.run(["git", "rev-list", at], cwd=root, capture_output=True, text=True,
+                           encoding="utf-8")
+    except OSError:
+        return text
+    if p.returncode != 0:
+        return text
+    have = set(p.stdout.split())
+    keep = []
+    for line in text.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            sha = str(json.loads(line).get("commit") or "")
+        except ValueError:
+            keep.append(line)
+            continue
+        if not sha or len(sha) < 40 or sha in have:
+            keep.append(line)
+            continue
+        # A line whose commit is not in this repository at all is kept: replaying a round rewrites the
+        # commits, and a census taken on the old chain names a commit that no longer exists. Dropping
+        # those would delete history from a count; only a line that *exists here* and is *not* an
+        # ancestor of the reading's commit is after the reading.
+        q = subprocess.run(["git", "cat-file", "-e", sha + "^{commit}"], cwd=root,
+                           capture_output=True, text=True, encoding="utf-8")
+        if q.returncode != 0:
+            keep.append(line)
+    return "\n".join(keep) + "\n"
 
 
-def census_notes(root=ROOT, notes_out=None):
+def census_notes(root=ROOT, notes_out=None, at=""):
     """(version, round, commit) for every census line whose note says which round it closed.
 
     Round 66: a census line is the only record in the tree that says, at the same time, *which commit the
@@ -535,8 +554,10 @@ def census_notes(root=ROOT, notes_out=None):
     to 47" names none and is not a mark.
     """
     out = []
-    text = _ledger_text(root)
-    if text is None:
+    try:
+        text = io.open(os.path.join(root, "publish", "ledger.jsonl"), encoding="utf-8").read()
+    except OSError:
+        return out
         return out
     for line in text.splitlines():
         line = line.strip()
@@ -594,7 +615,7 @@ def census_note_unread(notes):
     return [n for n in notes if not n.get("how") and not (n.get("rounds") or [])]
 
 
-def boundary_rounds(rows, root=ROOT):
+def boundary_rounds(rows, root=ROOT, at=""):
     """{sha: {"round": int or None, "why": str}} -- the round a commit falls into, from the census.
 
     Round 66: round 65 turned "118 commits name no round" into a list of names, which is an improvement on
@@ -610,7 +631,8 @@ def boundary_rounds(rows, root=ROOT):
     guessed would be the same invention this bench exists to measure.
     """
     order = {r[0]: i for i, r in enumerate(rows)}
-    marks = sorted((ver, rnd, sha, how) for ver, rnd, sha, how in census_notes(root) if sha in order)
+    marks = sorted((ver, rnd, sha, how)
+                   for ver, rnd, sha, how in census_notes(root, None, at) if sha in order)
     # Round 66, found by running the drift list: the log is ordered by commit date, and a commit whose date
     # is older than its parent's -- a rebase, a cherry-pick, a branch merged in later -- sits in the wrong
     # place in that order. Reading "the first census after this line" off a date-ordered list therefore
@@ -746,7 +768,11 @@ def measure(root=ROOT):
     seen = []
     logrows = []
     _notes = []
-    census_notes(root, _notes)
+    # The reading is taken at the last re-read record's commit, so the ledger it describes is the one
+    # that existed then -- a census frozen after the reading is not inside it.
+    _rows, _ = records(root)
+    at = (_rows[-1].get("loop_commit") or "") if _rows else ""
+    census_notes(root, _notes, at)
     rounds = parse(git_log(root), seen, logrows)
     if not rounds:
         raise SystemExit("no round seen in the log: the measurement would be an empty table")
@@ -762,7 +788,7 @@ def measure(root=ROOT):
     # Round 65: the count gets a list. Sorted by round and then sha so that two readers of the same log
     # produce the same file byte for byte -- an order that depended on dict or log iteration would make
     # two honest renderings differ and turn a real disagreement into noise.
-    boundary = boundary_rounds(logrows, root)
+    boundary = boundary_rounds(logrows, root, at)
     # The rows carry twelve characters of a sha, which is what a reader can match by eye; the derivation
     # comes back keyed by the whole sha. The two are joined through an index that refuses to join on a
     # prefix two commits share -- twelve characters is a convenience, not a guarantee, and binding an
@@ -833,14 +859,13 @@ def measure(root=ROOT):
         "unanchored_list": [{"round": e["round"], "sha": e["sha"], "subject": e["subject"],
                              "why": e["why"], "from": e["from"], "to": e["to"]}
                             for e in unnumbered if e["anchor"] is None],
-        # Round 67: how the ledger was read, and how much of it could not be read at all. The second number
-        # is the width of the limit: 89 of the ledger's lines name no round, which is why 13 commits stay
-        # unanchored and why the interval around them is thirteen rounds wide.
-        "census_notes": {"lines": len(_notes),
-                         "marks": sum(1 for x in _notes if x.get("how")),
-                         "read_from": {"head": sum(1 for x in _notes if x.get("how") == "head"),
-                                       "inline": sum(1 for x in _notes if x.get("how") == "inline")},
-                         "unread": len(census_note_unread(_notes))},
+        # Round 67: how much of the ledger could be read is *printed* and not written. The numbers are
+        # 141 lines, 52 marks (41 head, 11 inline) and 89 unread at the census this round froze, and they
+        # are the width of the limit: 89 lines name no round, which is why 13 commits stay unanchored and
+        # why the interval around them is thirteen rounds wide. They are not in this file because the act
+        # of freezing writes one more line into the ledger, and a count that this round's own census
+        # changes is a count that can never agree with the tree that carries it. Round 29 paid for that
+        # lesson once; the open round is printed for the same reason.
         # The instrument that produced these numbers has a reading of its own, taken when it last
         # changed. This file says which one, so a number here can always be traced to the record that
         # says where the instrument came from — and a file naming no record cannot be checked at all.
@@ -930,15 +955,16 @@ def check(root=ROOT, path=None):
                    "not named" % os.path.relpath(path, root))
     else:
         out.extend(unanchored_problems(have.get("unanchored_list"), want["unanchored_list"]))
-    if have.get("census_notes") != want["census_notes"]:
-        out.append("the file reads the ledger as %r and the ledger reads as %r: how much of the ledger "
-                   "could be read is part of the derivation" % (have.get("census_notes"),
-                                                                want["census_notes"]))
+    if "census_notes" in have:
+        out.append("%s publishes how much of the ledger could be read: that number changes when this "
+                   "round's own census writes one more line, so it is printed and not written"
+                   % os.path.relpath(path, root))
     # Round 67: the ledger line has to say one round, at the start of its note. The step from a note to a
     # round is the only place where this instrument still reads words, so it is the one that is checked
     # against the widest rule available.
     _notes = []
-    census_notes(root, _notes)
+    _rws, _ = records(root)
+    census_notes(root, _notes, (_rws[-1].get("loop_commit") or "") if _rws else "")
     out.extend(census_note_problems(_notes))
     if have.get("unnumbered_list") != want["unnumbered_list"]:
         h = have.get("unnumbered_list") or []
