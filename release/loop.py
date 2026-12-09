@@ -142,10 +142,14 @@ def measure(root=ROOT):
     # A round is counted only once it is closed, i.e. once a later round has a commit. The round the
     # file is written in is still moving: its census and its render commits come after the write, and
     # the commit that carries this file is itself one more line in the log. A number that includes
-    # them can never be checked, because the act of recording it changes it. So the open round is
-    # reported and not checked, and it becomes checkable the moment the next round commits.
+    # them can never be checked, because the act of recording it changes it.
+    #
+    # Round 29 kept the open round in the file "for information" and that was the bug behind the
+    # ordering it could not keep: every commit written after the render changed the open round's
+    # counts, so release-loop.json was stale again the moment the render was committed, and the next
+    # render committed again. A file that records a moving thing chases the tree and never arrives.
+    # The open round is printed and not written; the file holds only rounds that have stopped moving.
     closed = rounds[:-1]
-    open_round = rounds[-1]
     commits = sum(r["commits"] for r in closed)
     overhead = sum(r["overhead"] for r in closed)
     kinds_total = {"work": 0, "bind": 0, "freeze": 0, "census": 0, "render": 0}
@@ -153,17 +157,25 @@ def measure(root=ROOT):
         for k, v in r["kinds"].items():
             kinds_total[k] = kinds_total.get(k, 0) + v
     doc = {
-        "schema": "orb.release-loop/1",
+        "schema": "orb.release-loop/2",
         "measured_from": "git log --pretty=%H\\t%ct\\t%s",
+        "counted": "closed rounds only: a round the log shows as still moving is printed and not written",
         "closed_rounds": len(closed),
         "commits": commits,
         "overhead_commits": overhead,
         "overhead_share": round(100.0 * overhead / commits, 1) if commits else 0.0,
         "kinds_total": kinds_total,
         "rounds": closed,
-        "open_round": {k: open_round[k] for k in ("round", "commits", "overhead", "seconds", "first", "last")},
     }
     return doc
+
+
+def open_round(root=ROOT):
+    """The round the log ends in: printed, never written into the file."""
+    rounds = parse(git_log(root))
+    if not rounds:
+        return None
+    return rounds[-1]
 
 
 def check(root=ROOT, path=None):
@@ -184,9 +196,10 @@ def check(root=ROOT, path=None):
     if have.get("closed_rounds") != want["closed_rounds"]:
         out.append("the file counts %r closed rounds, the log has %d"
                    % (have.get("closed_rounds"), want["closed_rounds"]))
-    if (have.get("open_round") or {}).get("round") != want["open_round"]["round"]:
-        out.append("the file's open round is %r, the log's newest round is %r"
-                   % ((have.get("open_round") or {}).get("round"), want["open_round"]["round"]))
+    if "open_round" in have:
+        out.append("the file writes down the round it was written in; that round is still moving, so the "
+                   "file would be stale the moment the render it belongs to is committed — print it, "
+                   "do not record it")
     for n in sorted(set(hr) | set(wr)):
         h, w = hr.get(n), wr.get(n)
         if h is None:
@@ -255,10 +268,11 @@ def selftest():
                             "-m", subj], cwd=repo, env=env2, check=True)
         doc = measure(repo)
         c("a real three-commit history measures to zero closed rounds", len(doc["rounds"]) == 0
-          and doc["open_round"]["commits"] == 3)
-        # One more commit inside the open round: the file written a moment ago must still pass, or
-        # the measurement can never survive the commit that carries it. This is the failure the
-        # station reported in CI, one commit later than the local tree.
+          and open_round(repo)["commits"] == 3)
+        # One more commit inside the open round: the file written a moment ago must still pass, and it
+        # must pass **byte for byte**, or every commit after the render needs another render. This is
+        # the ordering round 29 could not keep; the open round was in the file and chased the tree.
+        first_bytes = json.dumps(doc, sort_keys=True)
         env3 = dict(env, GIT_AUTHOR_DATE="2026-12-09T10:09:00+00:00",
                     GIT_COMMITTER_DATE="2026-12-09T10:09:00+00:00")
         subprocess.run(["git", "-c", "commit.gpgsign=false", "commit", "-q", "--allow-empty",
@@ -266,6 +280,13 @@ def selftest():
         path = os.path.join(repo, "loop.json")
         io.open(path, "w", encoding="utf-8", newline="\n").write(json.dumps(doc) + "\n")
         c("a commit inside the open round does not invalidate the file", check(repo, path) == [])
+        c("the file is the same bytes after that commit",
+          json.dumps(measure(repo), sort_keys=True) == first_bytes)
+        doc_with_open = json.loads(first_bytes)
+        doc_with_open["open_round"] = {"round": 1, "commits": 4}
+        io.open(path, "w", encoding="utf-8", newline="\n").write(json.dumps(doc_with_open) + "\n")
+        c("a file that records the open round is refused by name",
+          any("still moving" in x for x in check(repo, path)))
         subprocess.run(["git", "-c", "commit.gpgsign=false", "commit", "-q", "--allow-empty",
                         "-m", "round 2: the next round opens"], cwd=repo, env=env3, check=True)
         c("the round that closed is in the log and not in the file",
@@ -324,11 +345,11 @@ def main(argv):
         return selftest()
     if "--measure" in argv or "--emit" in argv:
         doc = write()
-        last = doc["open_round"]
-        print("open round %d: %d commits so far, %d of them the loop, %d seconds; %d closed rounds: "
-              "%d commits, %d the loop, %.1f%% overhead"
-              % (last["round"], last["commits"], last["overhead"], last["seconds"],
-                 doc["closed_rounds"], doc["commits"], doc["overhead_commits"], doc["overhead_share"]))
+        last = open_round()
+        print("open round %d: %d commits so far, %d of them the loop, %d seconds (printed, not written)"
+              % (last["round"], last["commits"], last["overhead"], last["seconds"]))
+        print("%d closed rounds: %d commits, %d of them the loop, %.1f%% overhead"
+              % (doc["closed_rounds"], doc["commits"], doc["overhead_commits"], doc["overhead_share"]))
         k = doc["kinds_total"]
         print("closed rounds by kind: work %d, census %d, bind %d, freeze %d, render %d — the "
               "largest single overhead is %s"

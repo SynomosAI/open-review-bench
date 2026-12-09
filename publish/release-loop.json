@@ -1,6 +1,7 @@
 {
- "schema": "orb.release-loop/1",
+ "schema": "orb.release-loop/2",
  "measured_from": "git log --pretty=%H\\t%ct\\t%s",
+ "counted": "closed rounds only: a round the log shows as still moving is printed and not written",
  "closed_rounds": 16,
  "commits": 184,
  "overhead_commits": 115,
@@ -253,13 +254,5 @@
    "seconds": 4496,
    "overhead": 11
   }
- ],
- "open_round": {
-  "round": 29,
-  "commits": 13,
-  "overhead": 9,
-  "seconds": 406,
-  "first": 1796776736,
-  "last": 1796777142
- }
+ ]
 }
