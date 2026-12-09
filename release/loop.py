@@ -80,6 +80,12 @@ GRANDFATHERED = {
         "two checkers disagreed for exactly one commit. The fix is a checker, and it had to land "
         "after the census that disagreed with it, so the census was taken again in the same round. "
         "Recorded rather than forgiven in silence, and it is also why the tail gate starts at 34",
+    34: "the first census of the round was taken while its re-read record still pointed at a commit "
+        "that existed only on this machine: the record passed every local check and failed in CI, "
+        "where that commit is not in the history. Pinning the record to a named commit is a change to "
+        "the instrument's own file, so it could only land after the census that had already been "
+        "taken, and the census then had to be taken again. Recorded rather than forgiven: the cause "
+        "was the same mistake the round is about, a reading nothing outside this machine can re-take",
 }
 
 # Round 31 measured the tail: 31 of 126 overhead commits came after the last work commit in their round.

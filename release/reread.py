@@ -107,7 +107,7 @@ def measure():
             "previous_loop_sha": (last or {}).get("loop_sha")}
 
 
-def write(against=None):
+def write(against=None, at=None):
     m = measure()
     prev = chain()
     if against and m["before"] is None:
@@ -115,7 +115,13 @@ def write(against=None):
         if old:
             m["before"] = totals(load_module(old, "loop_against"), log_text())
     last = prev[-1] if prev else {}
-    rec = {"on": _today(), "loop_sha": m["loop_sha"], "loop_commit": _head(),
+    # The reading is taken at a named commit, not at "wherever HEAD is when --emit ran": a record
+    # has to be checkable in a checkout that does not hold this machine's history. Pinning it to a
+    # commit that only exists here passed locally and failed in CI, which is the same mistake as
+    # trusting a number nothing reproduces.
+    rev = at or _head()
+    m["now"] = totals(load_module(io.open(LOOP, "rb").read(), "loop_at"), log_text(rev))
+    rec = {"on": _today(), "loop_sha": m["loop_sha"], "loop_commit": rev,
            "previous_loop_sha": m["previous_loop_sha"], "reading": m["now"],
            "before": m["before"],
            "against": against, "delta": None}
@@ -160,6 +166,11 @@ def check():
         # record that had to match today's HEAD would be stale by the next commit, which is the
         # chasing-the-tree mistake round 30 already paid for.
         rev = last.get("loop_commit") or "HEAD"
+        if subprocess.run(["git", "-C", ROOT, "cat-file", "-e", rev + "^{commit}"],
+                          capture_output=True).returncode != 0:
+            out.append("the record is pinned to %s, which is not in this history: a reading nothing "
+                       "can reproduce is a quotation, not a measurement" % rev[:12])
+            return out
         live = totals(load_module(io.open(LOOP, "rb").read(), "loop_live"), log_text(rev))
         for k in ("closed_rounds", "commits", "overhead_commits"):
             if live[k] != last["reading"].get(k):
@@ -234,6 +245,15 @@ def selftest():
             c("a record pinned to an older commit passes after the log grew",
               check() == [] and pinned["commits"] < totals(load_module(
                   io.open(LOOP, "rb").read(), "loop_now"), log_text())["commits"])
+        # A record pinned to a commit this history does not hold must be refused, not counted as an
+        # empty reading that happens to disagree: the whole point is that somebody else can re-take it.
+        io.open(CHAIN, "w", encoding="utf-8", newline="\n").write(json.dumps(
+            {"on": _today(), "loop_sha": current_sha(), "loop_commit": "0" * 40,
+             "previous_loop_sha": current_sha(), "reading": {"closed_rounds": 0, "commits": 0,
+                                                             "overhead_commits": 0},
+             "before": None, "against": None, "delta": None}, sort_keys=True) + "\n")
+        c("a record pinned to a commit nobody has is refused by name",
+          any("not in this history" in x for x in check()))
     finally:
         if saved is None:
             globals().pop("REREAD_CHAIN", None)
@@ -250,10 +270,12 @@ def main(argv):
     if "--selftest" in argv:
         return selftest()
     if "--emit" in argv:
-        against = None
+        against = at = None
         if "--against" in argv:
             against = argv[argv.index("--against") + 1]
-        rec = write(against)
+        if "--at" in argv:
+            at = argv[argv.index("--at") + 1]
+        rec = write(against, at)
         print("re-read recorded: %d closed rounds, %.1f%% overhead%s"
               % (rec["reading"]["closed_rounds"], rec["reading"]["overhead_share"],
                  "" if not rec["before"] else
