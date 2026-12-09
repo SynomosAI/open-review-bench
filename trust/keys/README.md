@@ -55,3 +55,20 @@ revokes. That gap, and what would close it, is written out on `docs/key-revocati
 It means one holder signed these exact bytes. It does not mean the result is true, the evidence is
 complete, or any person approved the report. Those are separate objects, and the pages that carry
 them are separate pages.
+
+## The second key: who says somebody is looking
+
+`standing-2026.pub.pem` is the public half of a second Ed25519 key, `ed25519:40970108745af73b`, and it
+signs one thing: the note that says a dispute older than thirty days is still being attended to. It is not
+the key that answers disputes, and a note carrying the answering key's id is refused by name. That is the
+whole point of a second file: an answerer certifying that they are not behind on their own queue is a
+sentence with no content, and one key could not tell the two jobs apart.
+
+| job | key | private half | what it signs |
+|---|---|---|---|
+| answer a dispute | `report-signing-2026.pub.pem` | `~/.orb_report_key.pem` | `claim_sha256|why_sha256|more|weighed|led_to|answered_on` |
+| say who is looking | `standing-2026.pub.pem` | `~/.orb_standing_key.pem` | `claim_sha256|pending_sha256|pending_by|pending_on` |
+
+Both public halves sit here, both are revocable through `revocations.json`, and neither private half is in
+the repository. One operator holds both today, which makes the separation a role and not two people; that
+limit is written down in `docs/render-order.md` rather than papered over.

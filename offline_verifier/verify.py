@@ -144,8 +144,12 @@ MAX_SUPPLEMENTS = 3
 # is compiled into the writer; a verifier written from the writer would not catch a writer that lost it.
 MAX_SILENT_DAYS = 30
 
+# Round 55: the note about who is looking is signed by a standing key that is not the answering key, and
+# the verifier looks for its public half beside the key it was handed unless told otherwise.
+STANDING_PUB_NAME = "standing-2026.pub.pem"
 
-def check_ledger(ledger_path, key_path, rev_path=None, today=None):
+
+def check_ledger(ledger_path, key_path, rev_path=None, today=None, standing_pub_path=None):
     """Every settled line in a dispute ledger, judged against the public key and nothing else.
 
     Returns (facts, settled_count). A ledger with no settled lines has no answers to check, and that
@@ -312,11 +316,22 @@ def check_ledger(ledger_path, key_path, rev_path=None, today=None):
                           "ok": bool(recorded) and recorded == said,
                           "why": "recorded %r, this sentence digests to %r" % (recorded or "nothing", said)})
     # Round 54: the note that says who is looking is signed, and the four fields are written again here.
-    # A note is a claim about a person; a name typed into a file is a claim about a typist.
-    for n, r in rows:
+    # A note is a claim about a person; a name typed into a file is a claim about a typist. Round 55: it is
+    # signed by a second key, because the key that answers a dispute is the last one that should certify
+    # that the dispute is being attended to.
+    notes = [(n, r) for n, r in rows if str(r.get("pending") or "").strip()]
+    spub, skid, sbad = None, None, None
+    if notes:
+        spath = standing_pub_path or os.path.join(os.path.dirname(key_path or ""), STANDING_PUB_NAME)
+        try:
+            from cryptography.hazmat.primitives import serialization as _ser
+            spub = _ser.load_pem_public_key(open(spath, "rb").read())
+            skid = key_id_of(spub)
+        except Exception as e:
+            sbad = "the standing key at %r cannot be read (%s), and a note is only as good as the key it " \
+                   "names" % (spath, e)
+    for n, r in notes:
         note = str(r.get("pending") or "").strip()
-        if not note:
-            continue
         rec = r.get("pending_sig") if isinstance(r.get("pending_sig"), dict) else {}
         msg = "%s|%s|%s|%s" % (str(r.get("claim_sha256") or "").strip(),
                                hashlib.sha256(note.encode("utf-8")).hexdigest()[:16],
@@ -325,17 +340,24 @@ def check_ledger(ledger_path, key_path, rev_path=None, today=None):
         ok, why = False, "no pending_sig: an unsigned sentence saying somebody is looking is a sentence " \
                          "anybody with an editor could have written"
         if rec.get("sig"):
-            if rec.get("alg") != "ed25519":
+            if sbad:
+                why = sbad
+            elif rec.get("alg") != "ed25519":
                 why = "the note says alg %r, and the only thing this verifier checks is ed25519" % rec.get("alg")
-            elif rec.get("key_id") != kid:
-                why = "the note is signed by %r while the key you were given is %r" % (rec.get("key_id"), kid)
+            elif rec.get("key_id") == kid:
+                why = "the note is signed by the answering key (%s): saying somebody is looking is a " \
+                      "different job from answering, and this verifier does not take one key's word for " \
+                      "the other job" % kid
+            elif rec.get("key_id") != skid:
+                why = "the note is signed by %r while the standing key beside the report key is %r" \
+                      % (rec.get("key_id"), skid)
             else:
                 try:
-                    key.verify(base64.b64decode(rec.get("sig")), msg.encode("utf-8"))
-                    ok, why = True, "signed over %r" % msg[:70]
+                    spub.verify(base64.b64decode(rec.get("sig")), msg.encode("utf-8"))
+                    ok, why = True, "signed over %r by the standing key" % msg[:70]
                 except Exception:
                     why = "the signature does not hold over %r" % msg[:70]
-        facts.append({"fact": "line %d's pending note is signed by the key you were given" % n,
+        facts.append({"fact": "line %d's pending note is signed by the standing key" % n,
                       "ok": ok, "why": why})
     return facts, len(settled)
 
@@ -424,6 +446,10 @@ def selftest():
         pub_path = os.path.join(tmp, "pub.pem")
         open(pub_path, "wb").write(priv.public_key().public_bytes(
             serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo))
+        # Round 55: the note is signed by a standing key, published beside the answering one.
+        spriv = Ed25519PrivateKey.generate()
+        open(os.path.join(tmp, STANDING_PUB_NAME), "wb").write(spriv.public_key().public_bytes(
+            serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo))
         json.dump({"entries": []}, open(os.path.join(tmp, "revocations.json"), "w", encoding="utf-8"))
         claim = "the 186 lines you call a fix are a reformat"
         why = "recounted against the blob instead of the diff"
@@ -442,14 +468,14 @@ def selftest():
             return r
 
         def note_on(r, sentence, on="2026-11-02"):
-            """Round 54: the same key that answers a note also says who is looking at one."""
+            """Round 54 signed a note; round 55 signs it with the standing key, not the answering one."""
             r = dict(r, pending=sentence,
                      pending_sha256=hashlib.sha256(sentence.encode("utf-8")).hexdigest()[:16],
-                     pending_on=on, pending_by=key_id_of(priv.public_key()))
+                     pending_on=on, pending_by=key_id_of(spriv.public_key()))
             msg = "%s|%s|%s|%s" % (r["claim_sha256"], r["pending_sha256"], r["pending_by"], r["pending_on"])
             r["pending_sig"] = {"alg": "ed25519", "key_id": r["pending_by"],
                                 "signs": "claim_sha256|pending_sha256|pending_by|pending_on",
-                                "sig": base64.b64encode(priv.sign(msg.encode("utf-8"))).decode("ascii")}
+                                "sig": base64.b64encode(spriv.sign(msg.encode("utf-8"))).decode("ascii")}
             return r
 
         ledger = os.path.join(tmp, "disputes.jsonl")
@@ -621,6 +647,28 @@ def selftest():
         put([other])
         facts, n = check_ledger(ledger, pub_path, None, "2026-12-09")
         c("a note re-attributed to another key breaks its signature", not all(f["ok"] for f in facts))
+
+        # Round 55: the answering key may not sign the note about who is looking.
+        same_key = dict(signed_note)
+        same_key["pending_by"] = key_id_of(priv.public_key())
+        same_key["pending_sig"] = {"alg": "ed25519", "key_id": key_id_of(priv.public_key()),
+                                   "signs": "claim_sha256|pending_sha256|pending_by|pending_on",
+                                   "sig": base64.b64encode(priv.sign(
+                                       ("%s|%s|%s|%s" % (same_key["claim_sha256"],
+                                                         same_key["pending_sha256"],
+                                                         same_key["pending_by"],
+                                                         same_key["pending_on"])).encode("utf-8"))).decode("ascii")}
+        put([same_key])
+        facts, n = check_ledger(ledger, pub_path, None, "2026-12-09")
+        c("a note signed by the answering key is refused even though its signature holds",
+          not all(f["ok"] for f in facts)
+          and any("answering key" in f["why"] for f in facts if not f["ok"]))
+        put([signed_note])
+        facts, n = check_ledger(ledger, pub_path, None, "2026-12-09",
+                                os.path.join(tmp, "nowhere.pem"))
+        c("with no standing key the note is not passed on the answering key's word",
+          not all(f["ok"] for f in facts)
+          and any("standing key" in f["why"] for f in facts if not f["ok"]))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -639,13 +687,15 @@ def main(argv):
     ap.add_argument("--revocations", help="path to the revocation table; default: beside the key")
     ap.add_argument("--as-of", help="YYYY-MM-DD: the day to age open complaints against. Without it the "
                                     "age rule is not checked, and the ledger says so.")
+    ap.add_argument("--standing-key", help="the public half of the key that signs notes about who is "
+                                          "looking; default: standing-2026.pub.pem beside --key")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args(argv)
     if a.selftest:
         return selftest()
     if a.ledger:
-        facts, settled = check_ledger(a.ledger, a.key, a.revocations, a.as_of)
+        facts, settled = check_ledger(a.ledger, a.key, a.revocations, a.as_of, a.standing_key)
         if not a.as_of:
             facts.append({"fact": "the age of each open complaint is checked",
                           "ok": False,

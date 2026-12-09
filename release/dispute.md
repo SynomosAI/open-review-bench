@@ -287,3 +287,27 @@ who and when, and does not promise the note is true.
 
 What it still does not do: one key is one signer, nothing separates the person who answers from the person
 who says somebody is looking, and the sentence remains prose that no mechanism can check.
+
+## Two keys, because one key was doing both jobs
+
+Round 54 signed the note that says who is looking with the key that answers disputes -- the person behind on
+a dispute certifying that they are not behind on it. The note now has its own key: `standing-2026.pub.pem`,
+`ed25519:40970108745af73b`, signed with `~/.orb_standing_key.pem`, while `report-signing-2026.pub.pem`
+(`ed25519:658a2ae150e0cbd5`) keeps answering. A note bearing the answering key's id is refused by name
+rather than by verification, in `pending_problems` and in `offline_verifier/verify.py` (which looks for the
+standing public half beside the key it was handed, or at `--standing-key`); `dispute.py --pending` refuses to
+run with the answering key even when its signature would verify.
+
+Rehearsed on a temp ledger with the real keys: the answering key was refused at the writer; the standing key
+signed it, 0 problems, 5 facts of 5; a row forged with the answering key's real signature was refused by
+both, the message naming the key rather than the signature; and a verifier run without the standing key was
+red on that fact. The repository's ledger is still zero lines.
+
+Neighbours: 17 CFR 210.2-01 asks whether a relationship "places the accountant in the position of auditing
+his or her own work"; 28 U.S.C. §47 says "No judge shall hear or determine an appeal from the decision of a
+case or issue tried by him." Both disqualify the person; this bench cannot, so it refuses the signature and
+prints which key did it -- mechanically, with no motion and no discretion.
+
+What it still does not do: this is a role in the ledger, not two people. One operator holds both private
+keys on one machine, so the standing key names a job and not an independent party; a determined operator
+can sign a note saying anything. Real separation needs a second person holding the standing key.

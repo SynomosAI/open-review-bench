@@ -824,3 +824,50 @@ and nothing separates "this is the person who answers disputes" from "this is th
 is looking". The note is signed by an operator, so a note saying "the second reader is back on Friday" is
 signed by whoever holds the key, not by the second reader. And the sentence's content is still unverified
 prose: a signature says a key wrote it, never that anybody opened the file.
+
+## Two keys, because one key was doing both jobs
+
+Round 54 signed the note that says who is looking, and signed it with the key that answers disputes. Read
+that sentence twice: the person behind on a dispute certifying that they are not behind on it. The
+signature proved the answerer can type. It did not prove anybody was looking, and it let the one party
+with an interest in the note's content be the party that wrote it -- which is the shape every
+self-certification has.
+
+So there are two keys. `report-signing-2026.pub.pem` (`ed25519:658a2ae150e0cbd5`) answers disputes;
+`standing-2026.pub.pem` (`ed25519:40970108745af73b`) says who is looking. The note's `pending_by` must be
+the standing key, and a note bearing the answering key's id is refused by name rather than by
+verification -- the refusal says which job was done, not merely that a signature failed. `dispute.py
+--pending` signs with the standing key and refuses to run with the answering key even when that key's
+signature would verify; the offline verifier looks for the standing public half beside the key it was
+handed (or at `--standing-key`), and if it is not there the note is not passed on the answer key's word.
+
+The private halves are two files on the same machine: `~/.orb_report_key.pem` and
+`~/.orb_standing_key.pem`. Both are published as public halves, both are covered by the same revocation
+table, and neither is in the repository.
+
+**Rehearsed on a temp ledger with the real keys.** Signing a note with the answering key was refused
+before anything was written ("A note that says somebody is looking, signed by the key that answers
+disputes, is the person behind the dispute certifying that they are not behind it"). The standing key
+signed it: 0 problems, 5 facts of 5 in the verifier. A row then forged with the answering key's real
+signature was refused by both, the message naming the answering key rather than calling the signature
+invalid. And a verifier run with no standing key at all was red on that fact, with the reason given.
+The repository's ledger is still zero lines.
+
+**The nearest neighbours.** SEC auditor independence, 17 CFR 210.2-01: the Commission asks whether a
+relationship "places the accountant in the position of auditing his or her own work", and will not
+recognise an accountant as independent if they are not "capable of exercising objective and impartial
+judgment". 28 U.S.C. §47 is the same idea with no adjectives: "No judge shall hear or determine an appeal
+from the decision of a case or issue tried by him."
+
+Both are stronger in that they disqualify the person outright; this bench cannot disqualify anybody. What
+it can do is refuse the signature and print which key did it, which is a smaller thing than removing a
+judge and a larger thing than a comment asking people to use different keys. And unlike both, it is
+mechanical: no motion, no objection, no discretion -- a note signed by the wrong key is red the moment it
+exists.
+
+**What this still does not do.** The separation is a role in the ledger, not two people: the operator
+holds both private keys, on one machine, so the standing key names a job and not an independent party. A
+determined operator can sign a note saying anything. What the two keys buy is that the record can no
+longer be honest-looking by accident, and that a reader can see which role spoke -- not that two
+different humans checked each other. Real separation would need a second person holding the standing key,
+which is a staffing decision this repository cannot make for anyone.

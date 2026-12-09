@@ -4075,6 +4075,27 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator, this machine, on a temp ledger with the real key: a complaint aged by hand to 2026-10-01 with no note was red on both sides; a note signed by ed25519:658a2ae150e0cbd5 on 2026-11-02 over ff27417b299a19e7|c39dd2b56e2423ca|ed25519:658a2ae150e0cbd5|2026-11-02 passed with 0 problems and 5 facts of 5 in the independent verifier; deleting the signature, re-attributing it to ed25519:someone-else, rewriting the sentence with the old digest left behind, and moving the day to 2026-12-09 were each refused by both implementations. The repository's own ledger is zero lines, and this is one operator rehearsing, not an outside test",
       "verified_on": "2026-12-09"
+    },
+    {
+      "command": "python release/dispute.py --selftest",
+      "deliverable": "release/dispute.py",
+      "history": [
+        {
+          "on": "2026-12-09",
+          "why": "round 55: answering a dispute and saying somebody is looking become two keys, so the person with an interest in the note is not the party that signs it, and the wrong key is refused by name"
+        }
+      ],
+      "id": "R107",
+      "outcome": "O4",
+      "requirement": "the note about who is looking is signed by a second key, standing-2026.pub.pem (ed25519:40970108745af73b), and a note carrying the answering key's id is refused by name rather than by verification. release/dispute.py --pending signs with the standing key and refuses to run with the answering key even when that signature would verify; pending_problems and offline_verifier/verify.py --ledger both refuse the answering key's id explicitly, the verifier looking for the standing public half beside the key it was handed or at --standing-key, and reporting the note unchecked when that half is absent. Both private halves stay outside the repository; both public halves sit in trust/keys/ under the same revocation table",
+      "review_scope": "dispute.py self-test 86/86 (the standing key differing from the answering key, a note bearing the answering key's id refused by name, plus round 54's seven note cases), offline_verifier/verify.py 32/32 from the other implementation (a note signed by the answering key refused even though its signature holds, and a note left unchecked when no standing key is given), dispute-intake 33/33 unchanged",
+      "reviewed_on": "2026-12-09",
+      "sha256": "256e98b3ed4cdff4f5de6c83f554a21fbdf43beccc2f3fd869f908b1cf06d7f0",
+      "status": "EXPERIMENTAL",
+      "task": "round 54 signed the note that says who is looking, and signed it with the key that answers disputes: the party behind on a dispute certifying that they are not behind on it, which is the shape of every self-certification -- the signature proved the answerer could type and nothing about whether anybody was looking",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine, on a temp ledger with the real keys: signing a note with the answering key was refused before anything was written; the standing key signed it with 0 problems and 5 facts of 5 in the independent verifier; a row forged with the answering key's real signature over the same four fields was refused by both, the message naming the answering key rather than calling the signature invalid; and a verifier run with no standing key was red on that fact with the reason given. The repository's own ledger is zero lines, and this is one operator rehearsing, not an outside test",
+      "verified_on": "2026-12-09"
     }
   ],
   "verdicts": [

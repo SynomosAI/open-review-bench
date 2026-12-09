@@ -615,6 +615,15 @@ MAX_SILENT_DAYS = 30
 PENDING_SIGNS = "claim_sha256|pending_sha256|pending_by|pending_on"
 KEY = os.environ.get("ORB_ANSWER_KEY") or os.path.join(os.path.expanduser("~"), ".orb_report_key.pem")
 
+# Round 55: answering a dispute and saying somebody is looking are two jobs, and round 54 let one key do
+# both. A note signed by the answering key proves the answerer can type; it does not prove anybody is
+# looking, and it lets the person who is behind on a dispute certify that they are not. So the note is
+# signed by a second key, published beside the first, and a note bearing the answering key's id is
+# refused by name.
+STANDING_PUB = os.path.join(ROOT, "trust", "keys", "standing-2026.pub.pem")
+STANDING_KEY = os.environ.get("ORB_STANDING_KEY") or os.path.join(os.path.expanduser("~"),
+                                                                 ".orb_standing_key.pem")
+
 
 def pending_message(row):
     """Pure: the exact bytes a pending note is signed over -- four fields, in this order.
@@ -630,30 +639,54 @@ def pending_message(row):
                             str(row.get("pending_on", "")).strip())
 
 
+def standing_public(path=None):
+    """(public key, key id) for the key that signs notes about who is looking.
+
+    A separate file from the answering key on purpose: the ids are what tell a reader which job was done,
+    and one key doing both would make the distinction a comment.
+    """
+    from cryptography.hazmat.primitives import serialization
+    p = path or STANDING_PUB
+    if not os.path.exists(p):
+        raise SystemExit("no standing key at %s: a note about who is looking is signed by that key, and a "
+                         "checkout without its public half cannot tell a note from a squiggle" % p)
+    with open(p, "rb") as f:
+        pub = serialization.load_pem_public_key(f.read())
+    der = pub.public_bytes(serialization.Encoding.DER,
+                           serialization.PublicFormat.SubjectPublicKeyInfo)
+    sign = signer_module()
+    return pub, sign.key_id(der)
+
+
 def pending_signer(key_path=None):
-    """A function that signs one note, with the key whose public half the repository publishes.
+    """A function that signs one note, with the standing key -- not the key that answers disputes.
 
     Same two refusals as an answer, for the same reason: a key that is not the published one makes a
-    note nobody can look up, and a revoked key makes a note signed by somebody who is not there.
+    note nobody can look up, and a revoked key makes a note signed by somebody who is not there. And one
+    more: the answering key, because a note certifying that the answerer is not behind is worth nothing.
     """
     import base64
     from cryptography.hazmat.primitives import serialization
     from cryptography.hazmat.primitives.serialization import load_pem_private_key
-    path = key_path or KEY
+    path = key_path or STANDING_KEY
     sign = signer_module()
-    _pub, kid = sign.load_public()
+    _spub, kid = standing_public()
+    _apub, answer_kid = sign.load_public()
     if not os.path.exists(path):
-        raise SystemExit("no private key at %s: only the holder of the published key can say who is "
-                         "looking at a dispute, and this machine does not hold it. A checkout without it "
-                         "can read the note and cannot write one." % path)
+        raise SystemExit("no standing key at %s: only the holder of the standing key can say who is "
+                         "looking at a dispute, and this machine does not hold it." % path)
     with open(path, "rb") as f:
         priv = load_pem_private_key(f.read(), password=None)
     der = priv.public_key().public_bytes(serialization.Encoding.DER,
                                         serialization.PublicFormat.SubjectPublicKeyInfo)
     mine = sign.key_id(der)
+    if mine == answer_kid:
+        raise SystemExit("the key at %s is the answering key (%s). A note that says somebody is looking, "
+                         "signed by the key that answers disputes, is the person behind the dispute "
+                         "certifying that they are not behind it" % (path, mine))
     if mine != kid:
-        raise SystemExit("the key at %s is %s; the repository publishes %s. A note signed by a key nobody "
-                         "can look up verifies nowhere" % (path, mine, kid))
+        raise SystemExit("the key at %s is %s; the repository publishes %s as the standing key. A note "
+                         "signed by a key nobody can look up verifies nowhere" % (path, mine, kid))
     rev = sign.revocation_for(kid)
     if rev:
         raise SystemExit("refusing to sign with %s: it was revoked as %s on %s -- %s"
@@ -667,16 +700,20 @@ def pending_signer(key_path=None):
 
 
 def verify_pending(row, rec):
-    """(ok, why): the note's signature holds over this note, and names the key we publish."""
+    """(ok, why): the note's signature holds over this note, under the standing key, and names it."""
     import base64
     from cryptography.exceptions import InvalidSignature
     sign = signer_module()
-    pub, kid = sign.load_public()
+    _apub, answer_kid = sign.load_public()
+    pub, kid = standing_public()
     if rec.get("alg") != "ed25519":
         return False, "the note's signature says alg %r, and the only thing this file can check is ed25519" % rec.get("alg")
+    if rec.get("key_id") == answer_kid:
+        return False, ("the note is signed by the answering key (%s): saying somebody is looking is a "
+                       "different job from answering, and round 54 let one key do both" % answer_kid)
     if rec.get("key_id") != kid:
-        return False, ("the note is signed by %r while the published key is %r: a note signed by a key we "
-                       "do not publish is a name, not a person" % (rec.get("key_id"), kid))
+        return False, ("the note is signed by %r while the published standing key is %r: a note signed by "
+                       "a key we do not publish is a name, not a person" % (rec.get("key_id"), kid))
     try:
         pub.verify(base64.b64decode(rec.get("sig") or ""), pending_message(row).encode("utf-8"))
     except (InvalidSignature, ValueError):
@@ -1089,6 +1126,14 @@ def selftest():
       pending_message(signed) == "%s|%s|ed25519:abcd|2026-11-02"
       % (signed["claim_sha256"], signed["pending_sha256"]))
     c("a complaint with no note is not asked for a signature", pending_problems([openrow], verify=no) == [])
+    c("the standing key and the answering key are different keys",
+      standing_public()[1] != signer_module().load_public()[1] and
+      standing_public()[1].startswith("ed25519:"))
+    c("a note bearing the answering key's id is refused by name, not by verification",
+      "answering key" in verify_pending(dict(signed, pending_by="ed25519:x"),
+                                        {"alg": "ed25519",
+                                         "key_id": signer_module().load_public()[1],
+                                         "signs": PENDING_SIGNS, "sig": "AAAA"})[1])
 
     # Round 50: naming a document and reading it are different claims, so the answer says what each
     # piece did to the conclusion. Two outcomes, and a "changed" that points at nothing is refused.
