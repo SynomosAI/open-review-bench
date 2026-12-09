@@ -15,7 +15,7 @@ Three rounds running, that order was carried in a head and got it wrong. Round 2
 
 Round 24 added three steps that were being run by hand and went stale on the tree while every step here passed: `engines`, `merge` and `quality`. Each cost one red CI run to find, which is exactly the failure this file exists to make cheaper.
 
-Seventeen steps, fourteen of them with a writer:
+Eighteen steps, fifteen of them with a writer:
 
     audit → panorama → zh_cover → outward → diagnose → complexity
           → trust → ip → dataset → engines → merge → quality
@@ -140,7 +140,7 @@ arithmetic, never the rule. If the digest were defined over subjects as well as 
 written to the same definition, would agree with the other one and both would be wrong about what a
 reader expects. A second implementation catches mistakes in the doing, and nothing else.
 
-The step count is seventeen now, fourteen with a writer: `recompute` has none, like `number_check` and
+The step count is eighteen now, fifteen with a writer: `recompute` and `dispute` have none, like `number_check` and
 `reread` — a check that writes is a check that can move the thing it is checking.
 
 **The rule lives in the tree now.** Round 40 put two implementations on the same question and they
@@ -175,7 +175,7 @@ discovered by somebody quoting this round as proof the number is correct.
 
 ## The station
 
-`the order the derived files are rendered in is written down, not remembered` runs `--selftest`, `--plan` and `--check`, parses the printed plan (seventeen steps, manifest last, every step with a reason), and takes a `git status --porcelain` snapshot either side of the read-only pass. A check form that writes is caught as a changed tree, which is the only way to notice that "read-only" was a claim rather than a property.
+`the order the derived files are rendered in is written down, not remembered` runs `--selftest`, `--plan` and `--check`, parses the printed plan (eighteen steps, manifest last, every step with a reason), and takes a `git status --porcelain` snapshot either side of the read-only pass. A check form that writes is caught as a changed tree, which is the only way to notice that "read-only" was a claim rather than a property.
 
 Its self-test injects a failing step and a step with no writer: the run stops, the later step never prints, it is reported as not run, and the writer-less step is skipped out loud. It also takes a reader out of the plan in memory and requires the coverage gate to name it.
 
@@ -187,3 +187,35 @@ Its self-test injects a failing step and a step with no writer: the run stops, t
     python converge.py --selftest
 
 After `--run`: commit, then `python ip/ip.py --freeze-core`, then freeze the census in a commit of its own. `converge.py` does none of those, and says so when it finishes.
+
+## What was not found
+
+Every number above says what was measured. None of them said what was looked for and not found, and the
+difference matters: a repository with no disputes and a repository where nobody looked are the same
+silence from outside.
+
+So the ledger exists, and it is empty. `release/disputes.jsonl` holds zero lines today, and the zero is
+the record. `release/dispute.md` says what belongs there — a credential that, recomputed by you, comes out
+to different four values — and what does not: a record taken under another spec version (the credential
+names its rule), a number from a shallow checkout (that is the copy being short), or a disagreement about
+what should have been measured, which is a better question than a ledger can hold.
+
+`release/dispute.py --render` writes `release/dispute-state.json`: which credential the emptiness is
+about, the date it was checked, and how many entries are open. Two things about that file are the point.
+It is dated against a specific reading, so last round's "no dispute" cannot be inherited by this round's
+numbers — `--check` refuses a state whose `as_of` is not the credential in the tree. And an open entry
+cannot be cleared by rendering: the count goes up, the entry is named, and the state says so in words.
+
+    {"on": "…", "by": "…", "credential": "orb-read …", "claim": "…", "status": "open"}
+
+That line is never deleted, only edited to `settled` with the reason. A dispute that vanishes is not a
+dispute that was answered.
+
+The station sits after `recompute` in `converge.STEPS`, which is why the plan is now eighteen steps with
+fifteen writers: the finding has to be re-affirmed for the reading the steps above settled. It is one of
+the three steps with no analysis of its own — it reads what the chain says and writes down whether anyone
+has contradicted it.
+
+**What this does not do.** An empty ledger proves nobody wrote to it. It does not prove anyone read the
+credential and agreed, and the verdict stays UNVERIFIED on exactly that ground. This round makes the claim
+falsifiable and dated; it does not make it third-party.
