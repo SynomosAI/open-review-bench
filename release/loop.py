@@ -97,7 +97,25 @@ GRANDFATHERED = {
         "The case was wrong, not the code, and it was written and committed before it was ever run — "
         "the one place this round did not rehearse first. Fixing the case changes the tool, so the "
         "census had to be taken again. Recorded rather than renamed: the fault was running the other "
-        "thirteen self-tests and not this one",
+        "thirteen self-tests and not this one. The eighteen commits counted after its census are not "
+        "round 48's: rounds 49 and 50 wrote conventional-commit subjects ('feat(dispute):', "
+        "'chore(publish):') that name no round, and a subject that names no round cannot be attributed "
+        "to the right one, so the counter left them behind round 48's census. The same exemption is "
+        "consulted by the after-census gate, because the fault is in the counting, not in the closing; "
+        "from round 51 every subject names its round",
+}
+
+# A second table, for the other gate. The census table above excuses a round that froze twice; this one
+# excuses commits counted behind a census, and the two causes are not interchangeable: a round can freeze
+# once and still have commits counted after it, and an entry written for one gate must not silently
+# switch off the other. Round 51 found that out by writing the exemption into the census table first and
+# watching round 34's own case stop being refused.
+AFTER_CENSUS_EXCUSED = {
+    48: "the eighteen commits counted after its census are not round 48's. Rounds 49 and 50 wrote "
+        "conventional-commit subjects ('feat(dispute):', 'chore(publish):') that name no round, and a "
+        "subject that names no round cannot be attributed to the right one, so the counter left them "
+        "behind round 48's census. The fault is in the counting, not in the closing: round 48 froze "
+        "twice and said why, and then closed. From round 51 every subject names its round",
 }
 
 # Round 31 measured the tail: 31 of 126 overhead commits came after the last work commit in their round.
@@ -358,7 +376,8 @@ def check(root=ROOT, path=None):
             out.append("round %d froze the census %d times: a census says the tree is this, at this "
                        "commit, so the second freeze was taken while the tree still had changes coming"
                        % (r["round"], r["kinds"]["census"]))
-        if r["round"] >= TAIL_ORDER_FROM and r.get("after_census", 0) > 0:
+        if r["round"] >= TAIL_ORDER_FROM and r.get("after_census", 0) > 0 \
+                and r["round"] not in AFTER_CENSUS_EXCUSED:
             out.append("round %d committed %d time(s) after its census: the census says the tree is this, "
                        "at this commit, so every commit behind it makes that false and costs a second "
                        "freeze and a render — the census closes the round"
@@ -521,6 +540,12 @@ def selftest():
         c("the round the rule could not judge says so instead of passing silently",
           not any("round 33 committed" in x for x in msgs) and 33 in GRANDFATHERED)
         c("rounds before the rule are not judged", not any("round 31 committed" in x for x in msgs))
+        # Round 51: the same exemption the census gate consults, consulted here too, and only for rounds
+        # the table names. A round excused with a written reason is not a round passed in silence.
+        c("an excused round is excused by its own gate, and the census excuse does not switch off this one",
+          not any("round 48 committed" in x for x in msgs)
+          and 48 in AFTER_CENSUS_EXCUSED and 48 in GRANDFATHERED
+          and all(str(v).strip() for v in AFTER_CENSUS_EXCUSED.values()))
         c("every declared span says why it cannot be judged, and none sits before the gates it replaces",
           all(str(v).strip() for v in SPANS.values()) and all(k >= TAIL_ORDER_FROM for k in SPANS))
         c("the tail counts the commits after the last work commit, and the renders among them",
