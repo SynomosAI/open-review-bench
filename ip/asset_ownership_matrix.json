@@ -1,11 +1,11 @@
 {
  "note": "One row per tracked file: what class it is in, what licence it carries, who first committed it, and for generated files the command that wrote it. Rendered by `python ip/ip.py --render`; --check refuses a stale copy.",
- "files": 703,
+ "files": 704,
  "by_kind": {
   "generated": 42,
   "licence": 1,
   "manifest": 1,
-  "original": 659
+  "original": 660
  },
  "rows": [
   {
@@ -3340,6 +3340,13 @@
   },
   {
    "path": "release/stamps/2026-12-10-b7c487fe.tsr",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "release/stamps/attempts.jsonl",
    "kind": "original",
    "licence": "MIT",
    "author": "Steven Zhao",
