@@ -115,3 +115,24 @@ print that rather than implying the renewal was witnessed.
 
 Both roles in this repository currently speak until 2027-12-09. On 2027-12-10, `--check` turns red on its own,
 without anybody editing anything: the failure is scheduled in the file the claim is made in.
+
+## The anchor, and what it means for these keys
+
+Since round 58 the two keys also sign `release/custody-anchor.json`: the number of custody lines each role
+has, and a sha256 head over every signed line in that role, in one message:
+
+```
+anchor|answering=<count>:<head>|standing=<count>:<head>|at|until
+```
+
+Both signatures are required. The anchor is dated and expires; the current one is dated 2026-12-09 and speaks
+until 2027-12-09. Any change to `release/custody.jsonl` -- a handover or a renewal -- makes the anchor stale,
+and both `release/standing.py --check` and `release/dispute.py --check` refuse until the anchor is re-signed
+by both keys:
+
+```
+python release/standing.py --anchor --answering-key <answering.pem> --standing-key <standing.pem>
+```
+
+That is the point of the file. A chain can be shortened and still verify; it cannot be shortened and still
+match a length two keys signed for.

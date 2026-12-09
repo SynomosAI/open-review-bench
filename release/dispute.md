@@ -362,3 +362,28 @@ line stops, and past the end date the right key no longer signs as the standing 
 A renewal is the same key saying "still me" -- `from` is its own id, flagged `renews`, and it must extend the
 end date. It needs no second signature, because there is nobody else to ask, and the tools say that in as many
 words instead of implying that a renewal has been witnessed.
+
+## Round 58 - the chain the state describes is the chain that was signed for
+
+The dispute state is rendered against the custody chain: it records which key holds which role, and a state
+that describes an arrangement that has ended is refused. It recorded the chain's *contents* and not its
+*length*, so the same edit round 57 named -- deleting the last custody line -- produced a different chain
+under which an old state still looked current.
+
+The state now carries the anchor it was written under, and `--check` refuses when the two differ:
+
+* `custody.anchor_problems` is run over the tree, so a shortage, a rewrite, an unanchored append, an expired
+  anchor, a one-sided anchor and an anchor edited after signing all fail the ledger check;
+* the rendered state carries the anchor's day, its end date, the two counts and the two short heads, so a
+  state written under a two-line chain and read beside a one-line chain is a refusal and not a silence;
+* `--pending`'s custody gate is unchanged: the signer still has to be the key the chain leaves in the
+  standing role, on the day asked about.
+
+The self-test is 97/97, three of them new: the anchor in the tree covers the chain in the tree; the two
+signatures come from the two roles and are different; the rendered state carries the anchor. The independent
+verifier checks the same anchor on its own, in `anchor_facts`, with its own `365` and its own head function.
+
+What this does not do: it does not make the state more authoritative than the tree. A writer who re-renders
+the state after re-anchoring produces a state that agrees with the new chain, and both are signed by the same
+two keys -- which is why the anchor being published outside the repository matters more than anything the
+state can say about itself.

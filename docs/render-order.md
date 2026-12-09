@@ -1008,3 +1008,81 @@ rather than a holder) but does not close it, and the rehearsal prints the narrow
 promise. A renewal is one person's word about themselves, which is exactly as strong as the original line and
 no stronger. And 365 is a policy, not a measurement: nobody has shown that a year is the right span for this
 repository, only that a span has to exist and that the tools now disagree with anyone who removes it.
+
+## Round 58 - the chain's length, signed by both keys
+
+Round 57 closed one hole and named another in the same paragraph: deleting the last custody line rolls the
+role back to the line above it, and every remaining line still verifies. The chain could not notice. A chain
+has no memory of how long it used to be.
+
+So the tree publishes an anchor, `release/custody-anchor.json`, and it is deliberately not one custodian's
+statement about his own file:
+
+```
+anchor|answering=<count>:<head>|standing=<count>:<head>|at|until
+```
+
+* `<count>` is how many lines that role has;
+* `<head>` is the sha256 of every signed message in that role, in order, each followed by a newline -- the
+  whole chain, not only its last line, because a head over the last line alone would let an earlier line be
+  rewritten under an unchanged head;
+* **both keys sign the same bytes**. One signature is refused, and the refusal says why: an anchor signed by
+  one custodian is that custodian's note to himself about his own file;
+* the anchor carries its own end date under the same 365-day cap (`MAX_DAYS`), because an anchor that is
+  true forever is an anchor nobody has to renew, which is exactly the hole round 57 named.
+
+The refusals follow the shape of the hole rather than a checklist:
+
+* the chain is **shorter** than the anchored length -- "the record you were given is shorter than the one
+  that was signed for, so at least one line was taken out after it was written";
+* the chain is **longer** -- lines arrived that nobody signed for, and they stay refused until somebody
+  anchors them;
+* the chain is the anchored **length and not the chain** -- a line was rewritten in place, and the two heads
+  differ;
+* the anchor is dated before the last line it covers, has run out, was edited after signing, or was signed
+  twice by one key.
+
+Each of these is a new reason for `python release/standing.py --check` and `python release/dispute.py
+--check` to fail, and `offline_verifier/verify.py` recomputes the counts and the heads from the custody file
+with its own copy of the rule and its own copy of `365`.
+
+**What it changes about deleting a line.** Deletion stops being invisible. It is still possible -- no commit
+in a git repository is prevented by a file -- but it is no longer a shorter chain that verifies. It is a chain
+that disagrees with two signatures, and both implementations report the disagreement. The anchor is one more
+file that can itself be deleted, which is why its absence is a refusal rather than a pass: "no
+custody-anchor.json beside the chain".
+
+**Anchoring is routine, not a ceremony.** `python release/standing.py --anchor --answering-key ... 
+--standing-key ...` refuses to run over a chain that does not verify, refuses the same path given twice, and
+writes the file only after checking its own output. Both key paths are required with no defaults, because a
+default would be filled in by whichever key was at hand.
+
+**Numbers.** The custody module's self-test is 48/48 (twelve new checks: an anchor accepted; the last line
+deleted; a line rewritten in place; a line added after the anchor; one signature only; the same key twice;
+the wrong key for a role; an anchor edited after signing; no end date; an anchor that ran out; a tree with no
+anchor at all). The dispute module is 97/97. The independent verifier is 52/52, seven of them new. The
+rehearsal is 18/18 on the two real private keys and a temporary copy of the chain.
+
+**The nearest neighbours.** RFC 6962, section 3.5, has a log sign a structure carrying `tree_size` and
+`sha256_root_hash`: "Every time a log appends new entries to the tree, the log SHOULD sign the corresponding
+tree hash and tree information". The Go checksum database serves `$base/latest` as "a signed, encoded tree
+description ... [which] provides the size of the tree and the hash of the tree head at that size", and the
+reference requires that lookup data never be used without authenticating it "against the signed tree hash
+and authenticating the signed tree hash against the client's timeline of signed tree hashes".
+
+What this borrows is the pair -- length and head under a signature -- and the idea of a client keeping the
+old heads, which here is the anchor file in the tree. What it does differently is forced by the scale: no
+Merkle tree, so no inclusion or consistency proofs; the head is a hash over two lines, and a reader who wants
+to check one line just reads the file. And the anchor is signed by the parties whose custody it describes,
+not by an independent log operator.
+
+That last difference is the honest weakness, so it is written here rather than left to be found: an anchor
+co-signed by the two custodians is co-signed by the people with the most to gain from a chain that agrees
+with itself. It raises the price of a quiet deletion from "one commit" to "one commit plus two signatures on
+the same afternoon from two keys that are supposed to be in different hands". In this repository they are not
+in different hands yet, which `--show` has said since round 56 (`holders_split: false`) and says again now.
+
+**What this still does not do.** The anchor is not published outside the repository, so a reader handed a
+whole tree -- chain, anchor and all -- is handed a consistent story about a chain that may have been cut
+before the anchor was re-signed. Closing that needs an external witness: a log that keeps the head, a
+timestamp, or another repository that records it. That is the next thing, not this round's claim.
