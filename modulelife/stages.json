@@ -1,1385 +1,1520 @@
 {
-  "note": "One entry per module in complexity/modules.json. `since` is the day this record was written, not the day the module began; the repository has no record of that and the page says so. `stage` is one of PROPOSED, EXPERIMENTAL, STABLE, DEPRECATED, RETIRED, and modulelife.py refuses a record that does not hold together.",
-  "modules": [
-    {
-      "id": "acceptance.py",
-      "stage": "STABLE",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "STABLE",
-          "why": "names a requirement already, so it is recorded where it stands"
-        }
-      ]
-    },
-    {
-      "id": "adoption",
-      "stage": "STABLE",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "STABLE",
-          "why": "names a requirement already, so it is recorded where it stands"
-        }
-      ]
-    },
-    {
-      "id": "ambassador_review.py",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "no requirement names it yet, so it is recorded as existing and not depended on"
-        }
-      ]
-    },
-    {
-      "id": "architecture_decision_records",
-      "stage": "STABLE",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "STABLE",
-          "why": "names a requirement already, so it is recorded where it stands"
-        }
-      ]
-    },
-    {
-      "id": "ats",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "no requirement names it yet, so it is recorded as existing and not depended on"
-        }
-      ]
-    },
-    {
-      "id": "audit",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "no requirement names it yet, so it is recorded as existing and not depended on"
-        }
-      ]
-    },
-    {
-      "id": "audit.py",
-      "stage": "STABLE",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "STABLE",
-          "why": "names a requirement already, so it is recorded where it stands"
-        }
-      ]
-    },
-    {
-      "id": "auto_record.py",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-08",
-      "owner": "unassigned",
-      "exit_criteria": "either a requirement names it and it gets an owner, or it is removed with a line saying what it was for",
-      "history": [
-        {
-          "on": "2026-12-08",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "it arrived with commit 296e116 from another seat and with no lifecycle entry; it is recorded here as EXPERIMENTAL because nobody has decided where it belongs, and saying nothing would be worse"
-        }
-      ]
-    },
-    {
-      "id": "autonomy",
-      "stage": "STABLE",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "STABLE",
-          "why": "names a requirement already, so it is recorded where it stands"
-        }
-      ]
-    },
-    {
-      "id": "binding",
-      "stage": "STABLE",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "STABLE",
-          "why": "names a requirement already, so it is recorded where it stands"
-        }
-      ]
-    },
-    {
-      "id": "cite",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-09",
-      "owner": "the maintainer",
-      "exit_criteria": "somebody with openssl walks the authority's signature over the token and records the verifier and the command, or a registration is made and a real DOI replaces the empty field",
-      "history": [
-        {
-          "on": "2026-12-09",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "a citation file and an outside timestamp exist and are checked against each other; the signature over the token has not been walked"
-        }
-      ]
-    },
-    {
-      "id": "claims",
-      "stage": "STABLE",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "STABLE",
-          "why": "names a requirement already, so it is recorded where it stands"
-        }
-      ]
-    },
-    {
-      "id": "competitors",
-      "stage": "STABLE",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "STABLE",
-          "why": "names a requirement already, so it is recorded where it stands"
-        }
-      ]
-    },
-    {
-      "id": "complexity",
-      "stage": "STABLE",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "STABLE",
-          "why": "names a requirement already, so it is recorded where it stands"
-        }
-      ]
-    },
-    {
-      "id": "compliance",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-08",
-      "owner": "the maintainer",
-      "exit_criteria": "somebody who reads the instrument for a living checks one row's quote against the consolidated text and says whether the clause means what the basis line says it means, and the table covers at least one instrument this repository is not the author of",
-      "history": [
-        {
-          "on": "2026-12-08",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "the mapping format and its checker were written this round with one row in the table; that row's quote is the maintainer's own transcription and no second reader has compared it to the consolidated text, so the reading half of every mapping is still one person's"
-        }
-      ]
-    },
-    {
-      "id": "contributions",
-      "stage": "STABLE",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "STABLE",
-          "why": "names a requirement already, so it is recorded where it stands"
-        }
-      ]
-    },
-    {
-      "id": "converge.py",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-09",
-      "owner": "the maintainer",
-      "exit_criteria": "two consecutive pushes where `converge.py --check` agrees with the tree on the first pass, and no render is ordered by hand in either of them",
-      "history": [
-        {
-          "on": "2026-12-09",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "new in round 23; the order it encodes is the one three rounds got wrong by hand"
-        }
-      ]
-    },
-    {
-      "id": "core_voice.py",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "no requirement names it yet, so it is recorded as existing and not depended on"
-        }
-      ]
-    },
-    {
-      "id": "crossborder",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-08",
-      "owner": "the maintainer",
-      "exit_criteria": "a second jurisdiction's recipient is named with a receipt from that party, or a flow is removed because the scan finds it unnecessary",
-      "history": [
-        {
-          "on": "2026-12-08",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "the register exists and is checked against a scan of the tree; the rows describe flows this bench actually makes"
-        }
-      ]
-    },
-    {
-      "id": "dataset",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-08",
-      "owner": "the maintainer",
-      "exit_criteria": "somebody outside this repository loads the tables without asking a question first, and says what they used them for, or says which column made the dataset useless to them",
-      "history": [
-        {
-          "on": "2026-12-08",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "three tables and a card exist; no outside reader has opened them"
-        }
-      ]
-    },
-    {
-      "id": "delegation",
-      "stage": "STABLE",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "STABLE",
-          "why": "names a requirement already, so it is recorded where it stands"
-        }
-      ]
-    },
-    {
-      "id": "deletion",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-08",
-      "owner": "the maintainer",
-      "exit_criteria": "one published file is actually removed under a tombstone, and a second reader confirms that comparing the tombstone against the inventory catches a false row",
-      "history": [
-        {
-          "on": "2026-12-08",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "the deletion boundary was written this round; nothing has yet been removed under it, so it has not met the second reader"
-        }
-      ]
-    },
-    {
-      "id": "diagnose",
-      "stage": "STABLE",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "STABLE",
-          "why": "names a requirement already, so it is recorded where it stands"
-        }
-      ]
-    },
-    {
-      "id": "dispute",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-08",
-      "owner": "the maintainer",
-      "exit_criteria": "a disagreement raised by somebody who is not the author is filed here, answered or left open in writing, and the row it is about can still be re-checked from the kept bytes and the rule digest the record names",
-      "history": [
-        {
-          "on": "2026-12-08",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "the register and its checker were written this round with no dispute in the file; the mechanism is exercised by thirteen cases and one station, and no third party has used it to disagree with anything"
-        }
-      ]
-    },
-    {
-      "id": "docs",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "no requirement names it yet, so it is recorded as existing and not depended on"
-        }
-      ]
-    },
-    {
-      "id": "dossier",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "no requirement names it yet, so it is recorded as existing and not depended on"
-        }
-      ]
-    },
-    {
-      "id": "drift",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "no requirement names it yet, so it is recorded as existing and not depended on"
-        }
-      ]
-    },
-    {
-      "id": "envmatrix",
-      "stage": "STABLE",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "STABLE",
-          "why": "names a requirement already, so it is recorded where it stands"
-        }
-      ]
-    },
-    {
-      "id": "examples",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "no requirement names it yet, so it is recorded as existing and not depended on"
-        }
-      ]
-    },
-    {
-      "id": "exit",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "no requirement names it yet, so it is recorded as existing and not depended on"
-        }
-      ]
-    },
-    {
-      "id": "finance_probe.py",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "no requirement names it yet, so it is recorded as existing and not depended on"
-        }
-      ]
-    },
-    {
-      "id": "fitness_check.py",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "no requirement names it yet, so it is recorded as existing and not depended on"
-        }
-      ]
-    },
-    {
-      "id": "gaming",
-      "stage": "STABLE",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "STABLE",
-          "why": "names a requirement already, so it is recorded where it stands"
-        }
-      ]
-    },
-    {
-      "id": "gap-cards",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "no requirement names it yet, so it is recorded as existing and not depended on"
-        }
-      ]
-    },
-    {
-      "id": "governance",
-      "stage": "STABLE",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "STABLE",
-          "why": "names a requirement already, so it is recorded where it stands"
-        }
-      ]
-    },
-    {
-      "id": "human_sign.py",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "no requirement names it yet, so it is recorded as existing and not depended on"
-        }
-      ]
-    },
-    {
-      "id": "import_plan.py",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "no requirement names it yet, so it is recorded as existing and not depended on"
-        }
-      ]
-    },
-    {
-      "id": "institutions",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-08",
-      "owner": "the maintainer",
-      "exit_criteria": "a second institution writes one row into institutions/institutions.json after running the full battery on its own machine, or says which station it could not run and why",
-      "history": [
-        {
-          "on": "2026-12-08",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "the register exists and holds no rows; the row it would move is the one about multi-institution testing"
-        }
-      ]
-    },
-    {
-      "id": "interop",
-      "stage": "STABLE",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "STABLE",
-          "why": "names a requirement already, so it is recorded where it stands"
-        }
-      ]
-    },
-    {
-      "id": "ip",
-      "stage": "STABLE",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "STABLE",
-          "why": "names a requirement already, so it is recorded where it stands"
-        }
-      ]
-    },
-    {
-      "id": "issuer",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-08",
-      "owner": "the maintainer",
-      "exit_criteria": "somebody who is not the maintainer reads the issuer block and accepts it as naming an entity that could answer for the report, or names the register in which that entity was found",
-      "history": [
-        {
-          "on": "2026-12-08",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "the declaration and its checker were written this round; the block is a self-declaration of a repository account and nobody has checked it against a register, which is exactly what the block says about itself"
-        }
-      ]
-    },
-    {
-      "id": "kit",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-08",
-      "owner": "the maintainer",
-      "exit_criteria": "one outside receipt filed from a stranger's run of kit/stranger_check.py, or a decision that the kit is not the way",
-      "history": [
-        {
-          "on": "2026-12-08",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "takes shape today: the only command a stranger runs, and nothing has come back from one yet"
-        }
-      ]
-    },
-    {
-      "id": "ledger",
-      "stage": "STABLE",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "STABLE",
-          "why": "names a requirement already, so it is recorded where it stands"
-        }
-      ]
-    },
-    {
-      "id": "lessons",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "no requirement names it yet, so it is recorded as existing and not depended on"
-        }
-      ]
-    },
-    {
-      "id": "linkcheck.py",
-      "stage": "STABLE",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "STABLE",
-          "why": "names a requirement already, so it is recorded where it stands"
-        }
-      ]
-    },
-    {
-      "id": "local",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-08",
-      "owner": "the maintainer",
-      "exit_criteria": "a jurisdiction file written by somebody outside this repository is read by the checker and either refused for a stated reason or carried in force, and the citation in it is checked by a reader who can read the law it names",
-      "history": [
-        {
-          "on": "2026-12-08",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "the layer and its checker were written this round; both jurisdiction files are our own worked examples, so nothing outside this repository has yet tried to tighten or add anything"
-        }
-      ]
-    },
-    {
-      "id": "locks.py",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "no requirement names it yet, so it is recorded as existing and not depended on"
-        }
-      ]
-    },
-    {
-      "id": "merge_records.py",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "no requirement names it yet, so it is recorded as existing and not depended on"
-        }
-      ]
-    },
-    {
-      "id": "modulelife",
-      "stage": "STABLE",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "STABLE",
-          "why": "names a requirement already, so it is recorded where it stands"
-        }
-      ]
-    },
-    {
-      "id": "offline_verifier",
-      "stage": "STABLE",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "STABLE",
-          "why": "names a requirement already, so it is recorded where it stands"
-        }
-      ]
-    },
-    {
-      "id": "outcomes",
-      "stage": "STABLE",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "STABLE",
-          "why": "names a requirement already, so it is recorded where it stands"
-        }
-      ]
-    },
-    {
-      "id": "outreach",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "no requirement names it yet, so it is recorded as existing and not depended on"
-        }
-      ]
-    },
-    {
-      "id": "outreach_check.py",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "no requirement names it yet, so it is recorded as existing and not depended on"
-        }
-      ]
-    },
-    {
-      "id": "outward",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "no requirement names it yet, so it is recorded as existing and not depended on"
-        }
-      ]
-    },
-    {
-      "id": "outward_check.py",
-      "stage": "STABLE",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "STABLE",
-          "why": "names a requirement already, so it is recorded where it stands"
-        }
-      ]
-    },
-    {
-      "id": "outward_probe.py",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "no requirement names it yet, so it is recorded as existing and not depended on"
-        }
-      ]
-    },
-    {
-      "id": "panorama",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "no requirement names it yet, so it is recorded as existing and not depended on"
-        }
-      ]
-    },
-    {
-      "id": "panorama.py",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "no requirement names it yet, so it is recorded as existing and not depended on"
-        }
-      ]
-    },
-    {
-      "id": "pins_fetch.py",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "no requirement names it yet, so it is recorded as existing and not depended on"
-        }
-      ]
-    },
-    {
-      "id": "preflight.py",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-09",
-      "owner": "the maintainer",
-      "exit_criteria": "a workflow run whose report answers the stations this tree asks without an entry in stations/unanswered.json, on two consecutive pushes",
-      "history": [
-        {
-          "on": "2026-12-09",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "written in round 22 and wired into the workflow, but the tree still carries an older report and the register still excuses one station; stable when that register has been empty across two runs"
-        }
-      ]
-    },
-    {
-      "id": "probe.py",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "no requirement names it yet, so it is recorded as existing and not depended on"
-        }
-      ]
-    },
-    {
-      "id": "project-a",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-09",
-      "owner": "unrecorded: the folder arrived from another hand with no author line",
-      "exit_criteria": "a requirement keeps the mapping true against the vocabularies it names, or the folder is dropped; a table nobody maintains reads as an endorsement of the tools it lists",
-      "history": [
-        {
-          "on": "2026-12-09",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "in the tree from another hand and in no promise; recorded here rather than left to be discovered"
-        }
-      ]
-    },
-    {
-      "id": "publish",
-      "stage": "STABLE",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "STABLE",
-          "why": "names a requirement already, so it is recorded where it stands"
-        }
-      ]
-    },
-    {
-      "id": "publish_parity.py",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "no requirement names it yet, so it is recorded as existing and not depended on"
-        }
-      ]
-    },
-    {
-      "id": "receive",
-      "stage": "STABLE",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "STABLE",
-          "why": "names a requirement already, so it is recorded where it stands"
-        }
-      ]
-    },
-    {
-      "id": "records",
-      "stage": "STABLE",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "STABLE",
-          "why": "names a requirement already, so it is recorded where it stands"
-        }
-      ]
-    },
-    {
-      "id": "redaction",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-08",
-      "owner": "the maintainer",
-      "exit_criteria": "somebody outside this repository hands the checker a redaction record produced against a file they actually redacted, and the record either carries in force or is refused for a reason they agree is the right one",
-      "history": [
-        {
-          "on": "2026-12-08",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "the record format and its checker were written this round and exercised on fixtures the checker itself builds; no redaction has yet been performed on real evidence in this tree, so the empty records file is the honest state and not a finished one"
-        }
-      ]
-    },
-    {
-      "id": "reports",
-      "stage": "STABLE",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "STABLE",
-          "why": "names a requirement already, so it is recorded where it stands"
-        }
-      ]
-    },
-    {
-      "id": "requirements",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "no requirement names it yet, so it is recorded as existing and not depended on"
-        }
-      ]
-    },
-    {
-      "id": "retention",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-08",
-      "owner": "the maintainer",
-      "exit_criteria": "one class actually comes due in a live year, and the renewal or the tombstone written for it is read by somebody who did not write the policy",
-      "history": [
-        {
-          "on": "2026-12-08",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "the policy and its checker were written this round; nothing has come due yet, so the clock has not been tested by anything but a fixture"
-        }
-      ]
-    },
-    {
-      "id": "risk",
-      "stage": "STABLE",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "STABLE",
-          "why": "names a requirement already, so it is recorded where it stands"
-        }
-      ]
-    },
-    {
-      "id": "roles",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "no requirement names it yet, so it is recorded as existing and not depended on"
-        }
-      ]
-    },
-    {
-      "id": "schema_check.py",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "no requirement names it yet, so it is recorded as existing and not depended on"
-        }
-      ]
-    },
-    {
-      "id": "schemas",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "no requirement names it yet, so it is recorded as existing and not depended on"
-        }
-      ]
-    },
-    {
-      "id": "seat_voice.py",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "no requirement names it yet, so it is recorded as existing and not depended on"
-        }
-      ]
-    },
-    {
-      "id": "security_check.py",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "no requirement names it yet, so it is recorded as existing and not depended on"
-        }
-      ]
-    },
-    {
-      "id": "seed_run_records.py",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "no requirement names it yet, so it is recorded as existing and not depended on"
-        }
-      ]
-    },
-    {
-      "id": "spec",
-      "stage": "STABLE",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "STABLE",
-          "why": "names a requirement already, so it is recorded where it stands"
-        }
-      ]
-    },
-    {
-      "id": "stations",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-08",
-      "owner": "the seat that wrote it",
-      "exit_criteria": "a station is actually retired under stations/retired.json, and a second reader confirms that the ledger refuses the same removal without it",
-      "history": [
-        {
-          "on": "2026-12-08",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "the checker landed with the other seat's commit; it has refused a removal in its own fixtures and never against a real one"
-        }
-      ]
-    },
-    {
-      "id": "supply",
-      "stage": "STABLE",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "STABLE",
-          "why": "names a requirement already, so it is recorded where it stands"
-        }
-      ]
-    },
-    {
-      "id": "tools",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "no requirement names it yet, so it is recorded as existing and not depended on"
-        }
-      ]
-    },
-    {
-      "id": "trust",
-      "stage": "STABLE",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "STABLE",
-          "why": "names a requirement already, so it is recorded where it stands"
-        }
-      ]
-    },
-    {
-      "id": "twin_check.py",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "no requirement names it yet, so it is recorded as existing and not depended on"
-        }
-      ]
-    },
-    {
-      "id": "uc30",
-      "stage": "STABLE",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "STABLE",
-          "why": "names a requirement already, so it is recorded where it stands"
-        }
-      ]
-    },
-    {
-      "id": "uncertainty",
-      "stage": "STABLE",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "STABLE",
-          "why": "names a requirement already, so it is recorded where it stands"
-        }
-      ]
-    },
-    {
-      "id": "validity",
-      "stage": "STABLE",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "STABLE",
-          "why": "names a requirement already, so it is recorded where it stands"
-        }
-      ]
-    },
-    {
-      "id": "verify",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-08",
-      "owner": "the maintainer",
-      "exit_criteria": "a verification signed by a key this repository does not hold is filed on record with a scope that says what was checked, and that person's key appears in verify/keys.json with a name and an affiliation",
-      "history": [
-        {
-          "on": "2026-12-08",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "the register, the key list and the checker were written this round with no verification in the file; the mechanism is exercised by twelve cases and one station, and no key but the author's exists yet"
-        }
-      ]
-    },
-    {
-      "id": "voice.py",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "no requirement names it yet, so it is recorded as existing and not depended on"
-        }
-      ]
-    },
-    {
-      "id": "workflows",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-09",
-      "owner": "the maintainer",
-      "exit_criteria": "a round of issues filed by someone other than the maintainer goes onto the report wall through the recorder without a hand editing REPORTS.md, and the audit has run on every workflow for a second round unchanged",
-      "history": [
-        {
-          "on": "2026-12-09",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "written in round 27 with one checker and one fixed workflow; no outside issue has come through it yet, so it sits where it is rather than where it is hoped to be"
-        }
-      ]
-    },
-    {
-      "id": "zh_cover.py",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "no requirement names it yet, so it is recorded as existing and not depended on"
-        }
-      ]
-    },
-    {
-      "id": "zh_drift.py",
-      "stage": "STABLE",
-      "since": "2026-12-07",
-      "owner": "the maintainer",
-      "exit_criteria": "a requirement that names this module, or a decision to retire it",
-      "history": [
-        {
-          "on": "2026-12-07",
-          "from": null,
-          "to": "STABLE",
-          "why": "names a requirement already, so it is recorded where it stands"
-        }
-      ]
-    },
-    {
-      "id": "release",
-      "stage": "EXPERIMENTAL",
-      "since": "2026-12-09",
-      "owner": "the maintainer",
-      "exit_criteria": "two consecutive rounds whose overhead share, counted by this tool out of the log, is below the 63.0% it measured when it was first able to count correctly",
-      "history": [
-        {
-          "on": "2026-12-09",
-          "from": null,
-          "to": "EXPERIMENTAL",
-          "why": "the measurement exists and is checked against the log; nothing has yet acted on the number it reports"
-        }
-      ]
+ "modules": [
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "STABLE",
+     "why": "names a requirement already, so it is recorded where it stands"
     }
-  ]
+   ],
+   "id": "acceptance.py",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "STABLE"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "STABLE",
+     "why": "names a requirement already, so it is recorded where it stands"
+    }
+   ],
+   "id": "adoption",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "STABLE"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "EXPERIMENTAL",
+     "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "ambassador_review.py",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "STABLE",
+     "why": "names a requirement already, so it is recorded where it stands"
+    }
+   ],
+   "id": "architecture_decision_records",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "STABLE"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "EXPERIMENTAL",
+     "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "ats",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "EXPERIMENTAL",
+     "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "audit",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "STABLE",
+     "why": "names a requirement already, so it is recorded where it stands"
+    }
+   ],
+   "id": "audit.py",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "STABLE"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-10",
+     "to": "EXPERIMENTAL",
+     "why": "arrived in round 69 with the owner's PRs, merged while the round was closing; a fifth audit pass, merged from the owner's PR #41; a branch table with an assert. It is recorded at the stage it reads as -- no requirement names it and nothing outside calls it -- rather than left out of the record, because a module missing from the record and a module nobody uses read the same from outside"
+    }
+   ],
+   "id": "audit5.py",
+   "owner": "the maintainer",
+   "since": "2026-12-10",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "either a requirement names it and it gets an owner, or it is removed with a line saying what it was for",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-08",
+     "to": "EXPERIMENTAL",
+     "why": "it arrived with commit 296e116 from another seat and with no lifecycle entry; it is recorded here as EXPERIMENTAL because nobody has decided where it belongs, and saying nothing would be worse"
+    }
+   ],
+   "id": "auto_record.py",
+   "owner": "unassigned",
+   "since": "2026-12-08",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "STABLE",
+     "why": "names a requirement already, so it is recorded where it stands"
+    }
+   ],
+   "id": "autonomy",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "STABLE"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "STABLE",
+     "why": "names a requirement already, so it is recorded where it stands"
+    }
+   ],
+   "id": "binding",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "STABLE"
+  },
+  {
+   "exit_criteria": "somebody with openssl walks the authority's signature over the token and records the verifier and the command, or a registration is made and a real DOI replaces the empty field",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-09",
+     "to": "EXPERIMENTAL",
+     "why": "a citation file and an outside timestamp exist and are checked against each other; the signature over the token has not been walked"
+    }
+   ],
+   "id": "cite",
+   "owner": "the maintainer",
+   "since": "2026-12-09",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "STABLE",
+     "why": "names a requirement already, so it is recorded where it stands"
+    }
+   ],
+   "id": "claims",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "STABLE"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "STABLE",
+     "why": "names a requirement already, so it is recorded where it stands"
+    }
+   ],
+   "id": "competitors",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "STABLE"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "STABLE",
+     "why": "names a requirement already, so it is recorded where it stands"
+    }
+   ],
+   "id": "complexity",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "STABLE"
+  },
+  {
+   "exit_criteria": "somebody who reads the instrument for a living checks one row's quote against the consolidated text and says whether the clause means what the basis line says it means, and the table covers at least one instrument this repository is not the author of",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-08",
+     "to": "EXPERIMENTAL",
+     "why": "the mapping format and its checker were written this round with one row in the table; that row's quote is the maintainer's own transcription and no second reader has compared it to the consolidated text, so the reading half of every mapping is still one person's"
+    }
+   ],
+   "id": "compliance",
+   "owner": "the maintainer",
+   "since": "2026-12-08",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-10",
+     "to": "EXPERIMENTAL",
+     "why": "arrived in round 69 with the owner's PRs, merged while the round was closing; names the ways a benchmark can be contaminated by its author, merged from PR #41-#44. It is recorded at the stage it reads as -- no requirement names it and nothing outside calls it -- rather than left out of the record, because a module missing from the record and a module nobody uses read the same from outside"
+    }
+   ],
+   "id": "contamination.py",
+   "owner": "the maintainer",
+   "since": "2026-12-10",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "STABLE",
+     "why": "names a requirement already, so it is recorded where it stands"
+    }
+   ],
+   "id": "contributions",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "STABLE"
+  },
+  {
+   "exit_criteria": "two consecutive pushes where `converge.py --check` agrees with the tree on the first pass, and no render is ordered by hand in either of them",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-09",
+     "to": "EXPERIMENTAL",
+     "why": "new in round 23; the order it encodes is the one three rounds got wrong by hand"
+    }
+   ],
+   "id": "converge.py",
+   "owner": "the maintainer",
+   "since": "2026-12-09",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "EXPERIMENTAL",
+     "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "core_voice.py",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a second jurisdiction's recipient is named with a receipt from that party, or a flow is removed because the scan finds it unnecessary",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-08",
+     "to": "EXPERIMENTAL",
+     "why": "the register exists and is checked against a scan of the tree; the rows describe flows this bench actually makes"
+    }
+   ],
+   "id": "crossborder",
+   "owner": "the maintainer",
+   "since": "2026-12-08",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "somebody outside this repository loads the tables without asking a question first, and says what they used them for, or says which column made the dataset useless to them",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-08",
+     "to": "EXPERIMENTAL",
+     "why": "three tables and a card exist; no outside reader has opened them"
+    }
+   ],
+   "id": "dataset",
+   "owner": "the maintainer",
+   "since": "2026-12-08",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "STABLE",
+     "why": "names a requirement already, so it is recorded where it stands"
+    }
+   ],
+   "id": "delegation",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "STABLE"
+  },
+  {
+   "exit_criteria": "one published file is actually removed under a tombstone, and a second reader confirms that comparing the tombstone against the inventory catches a false row",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-08",
+     "to": "EXPERIMENTAL",
+     "why": "the deletion boundary was written this round; nothing has yet been removed under it, so it has not met the second reader"
+    }
+   ],
+   "id": "deletion",
+   "owner": "the maintainer",
+   "since": "2026-12-08",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "STABLE",
+     "why": "names a requirement already, so it is recorded where it stands"
+    }
+   ],
+   "id": "diagnose",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "STABLE"
+  },
+  {
+   "exit_criteria": "a disagreement raised by somebody who is not the author is filed here, answered or left open in writing, and the row it is about can still be re-checked from the kept bytes and the rule digest the record names",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-08",
+     "to": "EXPERIMENTAL",
+     "why": "the register and its checker were written this round with no dispute in the file; the mechanism is exercised by thirteen cases and one station, and no third party has used it to disagree with anything"
+    }
+   ],
+   "id": "dispute",
+   "owner": "the maintainer",
+   "since": "2026-12-08",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "EXPERIMENTAL",
+     "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "docs",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "EXPERIMENTAL",
+     "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "dossier",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "EXPERIMENTAL",
+     "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "drift",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "STABLE",
+     "why": "names a requirement already, so it is recorded where it stands"
+    }
+   ],
+   "id": "envmatrix",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "STABLE"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-10",
+     "to": "EXPERIMENTAL",
+     "why": "arrived in round 69 with the owner's PRs, merged while the round was closing; re-shapes fields other governed scripts own, merged from PR #41-#44. It is recorded at the stage it reads as -- no requirement names it and nothing outside calls it -- rather than left out of the record, because a module missing from the record and a module nobody uses read the same from outside"
+    }
+   ],
+   "id": "evidence_record.py",
+   "owner": "the maintainer",
+   "since": "2026-12-10",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "EXPERIMENTAL",
+     "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "examples",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "EXPERIMENTAL",
+     "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "exit",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "EXPERIMENTAL",
+     "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "finance_probe.py",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "EXPERIMENTAL",
+     "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "fitness_check.py",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "STABLE",
+     "why": "names a requirement already, so it is recorded where it stands"
+    }
+   ],
+   "id": "gaming",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "STABLE"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "EXPERIMENTAL",
+     "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "gap-cards",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "STABLE",
+     "why": "names a requirement already, so it is recorded where it stands"
+    }
+   ],
+   "id": "governance",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "STABLE"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-10",
+     "to": "EXPERIMENTAL",
+     "why": "arrived in round 69 with the owner's PRs, merged while the round was closing; a table of doctored inputs for a grader, merged from PR #41-#44, with no runner. It is recorded at the stage it reads as -- no requirement names it and nothing outside calls it -- rather than left out of the record, because a module missing from the record and a module nobody uses read the same from outside"
+    }
+   ],
+   "id": "grader_redteam.py",
+   "owner": "the maintainer",
+   "since": "2026-12-10",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "EXPERIMENTAL",
+     "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "human_sign.py",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "EXPERIMENTAL",
+     "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "import_plan.py",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a second institution writes one row into institutions/institutions.json after running the full battery on its own machine, or says which station it could not run and why",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-08",
+     "to": "EXPERIMENTAL",
+     "why": "the register exists and holds no rows; the row it would move is the one about multi-institution testing"
+    }
+   ],
+   "id": "institutions",
+   "owner": "the maintainer",
+   "since": "2026-12-08",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "STABLE",
+     "why": "names a requirement already, so it is recorded where it stands"
+    }
+   ],
+   "id": "interop",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "STABLE"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "STABLE",
+     "why": "names a requirement already, so it is recorded where it stands"
+    }
+   ],
+   "id": "ip",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "STABLE"
+  },
+  {
+   "exit_criteria": "somebody who is not the maintainer reads the issuer block and accepts it as naming an entity that could answer for the report, or names the register in which that entity was found",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-08",
+     "to": "EXPERIMENTAL",
+     "why": "the declaration and its checker were written this round; the block is a self-declaration of a repository account and nobody has checked it against a register, which is exactly what the block says about itself"
+    }
+   ],
+   "id": "issuer",
+   "owner": "the maintainer",
+   "since": "2026-12-08",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "one outside receipt filed from a stranger's run of kit/stranger_check.py, or a decision that the kit is not the way",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-08",
+     "to": "EXPERIMENTAL",
+     "why": "takes shape today: the only command a stranger runs, and nothing has come back from one yet"
+    }
+   ],
+   "id": "kit",
+   "owner": "the maintainer",
+   "since": "2026-12-08",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "STABLE",
+     "why": "names a requirement already, so it is recorded where it stands"
+    }
+   ],
+   "id": "ledger",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "STABLE"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "EXPERIMENTAL",
+     "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "lessons",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "STABLE",
+     "why": "names a requirement already, so it is recorded where it stands"
+    }
+   ],
+   "id": "linkcheck.py",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "STABLE"
+  },
+  {
+   "exit_criteria": "a jurisdiction file written by somebody outside this repository is read by the checker and either refused for a stated reason or carried in force, and the citation in it is checked by a reader who can read the law it names",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-08",
+     "to": "EXPERIMENTAL",
+     "why": "the layer and its checker were written this round; both jurisdiction files are our own worked examples, so nothing outside this repository has yet tried to tighten or add anything"
+    }
+   ],
+   "id": "local",
+   "owner": "the maintainer",
+   "since": "2026-12-08",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "EXPERIMENTAL",
+     "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "locks.py",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "EXPERIMENTAL",
+     "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "merge_records.py",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "STABLE",
+     "why": "names a requirement already, so it is recorded where it stands"
+    }
+   ],
+   "id": "modulelife",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "STABLE"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "STABLE",
+     "why": "names a requirement already, so it is recorded where it stands"
+    }
+   ],
+   "id": "offline_verifier",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "STABLE"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "STABLE",
+     "why": "names a requirement already, so it is recorded where it stands"
+    }
+   ],
+   "id": "outcomes",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "STABLE"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "EXPERIMENTAL",
+     "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "outreach",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "EXPERIMENTAL",
+     "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "outreach_check.py",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "EXPERIMENTAL",
+     "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "outward",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "STABLE",
+     "why": "names a requirement already, so it is recorded where it stands"
+    }
+   ],
+   "id": "outward_check.py",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "STABLE"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "EXPERIMENTAL",
+     "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "outward_probe.py",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "EXPERIMENTAL",
+     "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "panorama",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "EXPERIMENTAL",
+     "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "panorama.py",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-10",
+     "to": "EXPERIMENTAL",
+     "why": "arrived in round 69 with the owner's PRs, merged while the round was closing; decides from three booleans it is handed; merged from PR #42. It is recorded at the stage it reads as -- no requirement names it and nothing outside calls it -- rather than left out of the record, because a module missing from the record and a module nobody uses read the same from outside"
+    }
+   ],
+   "id": "pccp_monitor.py",
+   "owner": "the maintainer",
+   "since": "2026-12-10",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "EXPERIMENTAL",
+     "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "pins_fetch.py",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a workflow run whose report answers the stations this tree asks without an entry in stations/unanswered.json, on two consecutive pushes",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-09",
+     "to": "EXPERIMENTAL",
+     "why": "written in round 22 and wired into the workflow, but the tree still carries an older report and the register still excuses one station; stable when that register has been empty across two runs"
+    }
+   ],
+   "id": "preflight.py",
+   "owner": "the maintainer",
+   "since": "2026-12-09",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "EXPERIMENTAL",
+     "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "probe.py",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement keeps the mapping true against the vocabularies it names, or the folder is dropped; a table nobody maintains reads as an endorsement of the tools it lists",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-09",
+     "to": "EXPERIMENTAL",
+     "why": "in the tree from another hand and in no promise; recorded here rather than left to be discovered"
+    }
+   ],
+   "id": "project-a",
+   "owner": "unrecorded: the folder arrived from another hand with no author line",
+   "since": "2026-12-09",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "STABLE",
+     "why": "names a requirement already, so it is recorded where it stands"
+    }
+   ],
+   "id": "publish",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "STABLE"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "EXPERIMENTAL",
+     "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "publish_parity.py",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "STABLE",
+     "why": "names a requirement already, so it is recorded where it stands"
+    }
+   ],
+   "id": "receive",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "STABLE"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-10",
+     "to": "EXPERIMENTAL",
+     "why": "arrived in round 69 with the owner's PRs, merged while the round was closing; the three-outcome decision a receiver makes, merged from PR #44. It is recorded at the stage it reads as -- no requirement names it and nothing outside calls it -- rather than left out of the record, because a module missing from the record and a module nobody uses read the same from outside"
+    }
+   ],
+   "id": "receiver.py",
+   "owner": "the maintainer",
+   "since": "2026-12-10",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "STABLE",
+     "why": "names a requirement already, so it is recorded where it stands"
+    }
+   ],
+   "id": "records",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "STABLE"
+  },
+  {
+   "exit_criteria": "somebody outside this repository hands the checker a redaction record produced against a file they actually redacted, and the record either carries in force or is refused for a reason they agree is the right one",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-08",
+     "to": "EXPERIMENTAL",
+     "why": "the record format and its checker were written this round and exercised on fixtures the checker itself builds; no redaction has yet been performed on real evidence in this tree, so the empty records file is the honest state and not a finished one"
+    }
+   ],
+   "id": "redaction",
+   "owner": "the maintainer",
+   "since": "2026-12-08",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "two consecutive rounds whose overhead share, counted by this tool out of the log, is below the 63.0% it measured when it was first able to count correctly",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-09",
+     "to": "EXPERIMENTAL",
+     "why": "the measurement exists and is checked against the log; nothing has yet acted on the number it reports"
+    }
+   ],
+   "id": "release",
+   "owner": "the maintainer",
+   "since": "2026-12-09",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-10",
+     "to": "EXPERIMENTAL",
+     "why": "arrived in round 69 with the owner's PRs, merged while the round was closing; the isolated-run helper SANDBOX.md points at, merged from PR #41-#44. It is recorded at the stage it reads as -- no requirement names it and nothing outside calls it -- rather than left out of the record, because a module missing from the record and a module nobody uses read the same from outside"
+    }
+   ],
+   "id": "reliability.py",
+   "owner": "the maintainer",
+   "since": "2026-12-10",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "STABLE",
+     "why": "names a requirement already, so it is recorded where it stands"
+    }
+   ],
+   "id": "reports",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "STABLE"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "EXPERIMENTAL",
+     "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "requirements",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "one class actually comes due in a live year, and the renewal or the tombstone written for it is read by somebody who did not write the policy",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-08",
+     "to": "EXPERIMENTAL",
+     "why": "the policy and its checker were written this round; nothing has come due yet, so the clock has not been tested by anything but a fixture"
+    }
+   ],
+   "id": "retention",
+   "owner": "the maintainer",
+   "since": "2026-12-08",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "STABLE",
+     "why": "names a requirement already, so it is recorded where it stands"
+    }
+   ],
+   "id": "risk",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "STABLE"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "EXPERIMENTAL",
+     "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "roles",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "EXPERIMENTAL",
+     "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "schema_check.py",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "EXPERIMENTAL",
+     "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "schemas",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "EXPERIMENTAL",
+     "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "seat_voice.py",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "EXPERIMENTAL",
+     "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "security_check.py",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "EXPERIMENTAL",
+     "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "seed_run_records.py",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "STABLE",
+     "why": "names a requirement already, so it is recorded where it stands"
+    }
+   ],
+   "id": "spec",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "STABLE"
+  },
+  {
+   "exit_criteria": "a station is actually retired under stations/retired.json, and a second reader confirms that the ledger refuses the same removal without it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-08",
+     "to": "EXPERIMENTAL",
+     "why": "the checker landed with the other seat's commit; it has refused a removal in its own fixtures and never against a real one"
+    }
+   ],
+   "id": "stations",
+   "owner": "the seat that wrote it",
+   "since": "2026-12-08",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "STABLE",
+     "why": "names a requirement already, so it is recorded where it stands"
+    }
+   ],
+   "id": "supply",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "STABLE"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "EXPERIMENTAL",
+     "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "tools",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-10",
+     "to": "EXPERIMENTAL",
+     "why": "arrived in round 69 with the owner's PRs, merged while the round was closing; records a trajectory of steps for a run, merged from PR #41-#44. It is recorded at the stage it reads as -- no requirement names it and nothing outside calls it -- rather than left out of the record, because a module missing from the record and a module nobody uses read the same from outside"
+    }
+   ],
+   "id": "trajectory.py",
+   "owner": "the maintainer",
+   "since": "2026-12-10",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "STABLE",
+     "why": "names a requirement already, so it is recorded where it stands"
+    }
+   ],
+   "id": "trust",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "STABLE"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "EXPERIMENTAL",
+     "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "twin_check.py",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "STABLE",
+     "why": "names a requirement already, so it is recorded where it stands"
+    }
+   ],
+   "id": "uc30",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "STABLE"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "STABLE",
+     "why": "names a requirement already, so it is recorded where it stands"
+    }
+   ],
+   "id": "uncertainty",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "STABLE"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "STABLE",
+     "why": "names a requirement already, so it is recorded where it stands"
+    }
+   ],
+   "id": "validity",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "STABLE"
+  },
+  {
+   "exit_criteria": "a verification signed by a key this repository does not hold is filed on record with a scope that says what was checked, and that person's key appears in verify/keys.json with a name and an affiliation",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-08",
+     "to": "EXPERIMENTAL",
+     "why": "the register, the key list and the checker were written this round with no verification in the file; the mechanism is exercised by twelve cases and one station, and no key but the author's exists yet"
+    }
+   ],
+   "id": "verify",
+   "owner": "the maintainer",
+   "since": "2026-12-08",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "EXPERIMENTAL",
+     "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "voice.py",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-10",
+     "to": "EXPERIMENTAL",
+     "why": "arrived in round 69 with the owner's PRs, merged while the round was closing; a stub that shares a name with release/witness.py and does none of its work, merged from PR #40. It is recorded at the stage it reads as -- no requirement names it and nothing outside calls it -- rather than left out of the record, because a module missing from the record and a module nobody uses read the same from outside"
+    }
+   ],
+   "id": "witness.py",
+   "owner": "the maintainer",
+   "since": "2026-12-10",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a round of issues filed by someone other than the maintainer goes onto the report wall through the recorder without a hand editing REPORTS.md, and the audit has run on every workflow for a second round unchanged",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-09",
+     "to": "EXPERIMENTAL",
+     "why": "written in round 27 with one checker and one fixed workflow; no outside issue has come through it yet, so it sits where it is rather than where it is hoped to be"
+    }
+   ],
+   "id": "workflows",
+   "owner": "the maintainer",
+   "since": "2026-12-09",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "EXPERIMENTAL",
+     "why": "no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "zh_cover.py",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-07",
+     "to": "STABLE",
+     "why": "names a requirement already, so it is recorded where it stands"
+    }
+   ],
+   "id": "zh_drift.py",
+   "owner": "the maintainer",
+   "since": "2026-12-07",
+   "stage": "STABLE"
+  }
+ ],
+ "note": "One entry per module in complexity/modules.json. `since` is the day this record was written, not the day the module began; the repository has no record of that and the page says so. `stage` is one of PROPOSED, EXPERIMENTAL, STABLE, DEPRECATED, RETIRED, and modulelife.py refuses a record that does not hold together."
 }
