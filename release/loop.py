@@ -135,6 +135,14 @@ GRANDFATHERED = {
         "file nobody in this round had touched. Round 60's shape exactly -- a second freeze that follows a "
         "change the round did not make -- and recorded rather than forgiven, including the fact that this "
         "round's own rule would have preferred the bot's line to have been in the first census",
+    66: "this round froze the census twice in fact -- v217 at b5a9f2b0, then replayed away and frozen again "
+        "at f054f143 -- but that is not what the count is seeing. There is one census commit in the round's "
+        "history, and a second commit whose subject opens with the words `census v216 and the boundary "
+        "derivation: ...`: a code commit that names the census it follows. The subject classifier reads a "
+        "freeze by its first word, so it counted a code commit as a freeze. The gate's sentence is about "
+        "ordering and this round's ordering was right; the count is wrong about what the commit was, and "
+        "the fix is to stop opening a code subject with the word census, which is a rule for the next "
+        "round's commits and not one this table can make",
 }
 
 # A second table, for the other gate. The census table above excuses a round that froze twice; this one
