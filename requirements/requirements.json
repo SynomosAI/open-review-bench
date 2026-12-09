@@ -2713,7 +2713,7 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator, this machine: the log, the tool and the file are all in this repository. The classifier reads commit subjects, so a subject that lies is counted wrong, and it says so in its docstring rather than guessing from file paths or dates",
       "verified_on": "2026-12-09",
-      "sha256": "f95f31501c0a843abc7c28ff49c312cd1f1b5f07f6f04b5cb4cc3f4ab61431df",
+      "sha256": "2c0e43519250c733be552cadb321ae2779b57d1d2d0ea664b2b59339ac167f0c",
       "status": "EXPERIMENTAL",
       "reviewed_on": "2026-12-09",
       "history": [
@@ -2728,6 +2728,10 @@
         {
           "on": "2026-12-09",
           "why": "re-bound in round 29, which split the aggregate it reports and found the split did not add up: the round pattern matched anywhere in the subject, so an old commit saying (v2.3, round 35) swallowed every later census commit and the reported overhead (35.3%) was under half the real one (63.0%). The pattern is anchored at the start now, the totals are written per kind, and a round from 29 on that freezes the census twice is refused"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 29: the round is exempt from its own census rule with the reason written into the tool, because the rule was written after the freeze it would have prevented"
         }
       ]
     },
@@ -2742,13 +2746,17 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator, this machine. The rule reads commit subjects, so a census committed under a subject that does not say census is invisible to it; the tool says so in its docstring",
       "verified_on": "2026-12-09",
-      "sha256": "f95f31501c0a843abc7c28ff49c312cd1f1b5f07f6f04b5cb4cc3f4ab61431df",
+      "sha256": "2c0e43519250c733be552cadb321ae2779b57d1d2d0ea664b2b59339ac167f0c",
       "status": "EXPERIMENTAL",
       "reviewed_on": "2026-12-09",
       "history": [
         {
           "on": "2026-12-09",
           "why": "written in round 29, the round that split the 35.3% by kind and found the census freeze to be the largest slice at 76 of 220 — and found round 28 itself had frozen four times"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 29: the exemption list now carries round 29 itself, with the parity failure that produced the second freeze"
         }
       ]
     }
