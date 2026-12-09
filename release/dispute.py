@@ -1,0 +1,163 @@
+# -*- coding: utf-8 -*-
+"""No dispute is a finding, and a finding has to be written down.
+
+Every other number in this repository says what was measured. This one says what was not found, and
+silence is not a record: "nobody has disputed the credential" has, until now, been true in the way that
+untested code is correct. So the ledger exists and is empty, on purpose, and the state file says which
+credential that emptiness is about. When somebody disputes a reading they append one line to
+release/disputes.jsonl; the next render cannot clear it, only count it, and a state that claims zero
+while the ledger holds an open line is refused by name.
+
+The empty file is the point. A repository with no disputes and a repository where nobody looked are
+indistinguishable from the outside; this file is what makes the first one say so.
+
+    python release/dispute.py --check     # is the record still true of this reading?
+    python release/dispute.py --render    # write it again, against the credential in the tree
+    python release/dispute.py --selftest
+"""
+import io
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+LEDGER = os.path.join(HERE, "disputes.jsonl")
+STATE = os.path.join(HERE, "dispute-state.json")
+CHAIN = os.path.join(HERE, "rereads.jsonl")
+
+FIELDS = ("on", "by", "credential", "claim", "status")
+
+
+def entries():
+    if not os.path.exists(LEDGER):
+        return None
+    out = []
+    for line in io.open(LEDGER, encoding="utf-8"):
+        line = line.strip()
+        if not line:
+            continue
+        out.append(json.loads(line))
+    return out
+
+
+def open_ones(rows):
+    """Pure: the disputes nobody has answered yet."""
+    return [r for r in rows if str(r.get("status", "")).lower() != "settled"]
+
+
+def malformed(rows):
+    """Pure: a dispute has to be arguable — a claim, a name, and which credential it is about."""
+    out = []
+    for i, r in enumerate(rows, 1):
+        missing = [f for f in FIELDS if not str(r.get(f, "")).strip()]
+        if missing:
+            out.append("dispute line %d has no %s: a complaint with no claim is not a dispute, it is "
+                       "a mood" % (i, ", ".join(missing)))
+    return out
+
+
+def current_credential():
+    if not os.path.exists(CHAIN):
+        return None
+    rows = [json.loads(l) for l in io.open(CHAIN, encoding="utf-8") if l.strip()]
+    return (rows[-1].get("credential") or "").strip() if rows else None
+
+
+def state_of(rows, credential, today):
+    op = open_ones(rows)
+    return {"as_of": credential, "checked_on": today, "disputes": len(rows), "open": len(op),
+            "open_ids": [r.get("credential") for r in op],
+            "says": "no open dispute" if not op else "%d open dispute(s)" % len(op)}
+
+
+def render(today=None):
+    rows = entries()
+    if rows is None:
+        raise SystemExit("release/disputes.jsonl is missing: an empty ledger is a record, a missing "
+                         "one is an oversight")
+    bad = malformed(rows)
+    if bad:
+        raise SystemExit("; ".join(bad))
+    cred = current_credential()
+    if not cred:
+        raise SystemExit("no reading to attach this to: run release/reread.py --emit first")
+    st = state_of(rows, cred, today or _today())
+    io.open(STATE, "w", encoding="utf-8", newline="\n").write(
+        json.dumps(st, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+    parts = cred.split()
+    print("dispute state: %s, as of %s"
+          % (st["says"], (parts[1] if len(parts) > 1 else cred)[:12]))
+    return st
+
+
+def check():
+    out = []
+    rows = entries()
+    if rows is None:
+        return ["release/disputes.jsonl is missing: a repository where nobody looked and a repository "
+                "where nobody disputed look the same from outside, and this file is the difference"]
+    out.extend(malformed(rows))
+    if not os.path.exists(STATE):
+        return out + ["no dispute state: an empty ledger with no record of when it was read is an "
+                      "empty file"]
+    st = json.load(io.open(STATE, encoding="utf-8"))
+    cred = current_credential()
+    if cred is None:
+        return out + ["no reading in release/rereads.jsonl, so the state cannot be about one"]
+    if (st.get("as_of") or "").strip() != cred:
+        out.append("the dispute state is about %r and the reading in the tree is %r: a finding has to "
+                   "be re-affirmed against the reading it is about, or it is a finding about an older "
+                   "reading wearing the new one's name"
+                   % ((st.get("as_of") or "")[:40], cred[:40]))
+    want = state_of(rows, cred, st.get("checked_on"))
+    if st.get("open") != want["open"] or st.get("disputes") != want["disputes"]:
+        out.append("the state says %r dispute(s), %r open; the ledger holds %r and %r"
+                   % (st.get("disputes"), st.get("open"), want["disputes"], want["open"]))
+    return out
+
+
+def _today():
+    import datetime
+    return datetime.date.today().isoformat()
+
+
+def selftest():
+    checks = []
+
+    def c(name, ok):
+        checks.append((name, ok))
+
+    good = {"on": "2026-12-09", "by": "someone", "credential": "orb-read a b c 1",
+            "claim": "the count is wrong", "status": "open"}
+    settled = dict(good, status="settled")
+    c("an empty ledger has no open disputes", open_ones([]) == [])
+    c("an open dispute is counted", len(open_ones([good])) == 1)
+    c("a settled dispute is not", open_ones([settled]) == [])
+    c("a state of no disputes says so in words", state_of([], "orb-read a", "d")["says"] ==
+      "no open dispute")
+    c("a state with one open dispute counts it", state_of([good], "orb-read a", "d")["open"] == 1)
+    c("a dispute with no claim is refused", malformed([dict(good, claim="")]) != [])
+    c("a dispute with no author is refused", malformed([dict(good, by=" ")]) != [])
+
+    for name, ok in checks:
+        print("  %s %s" % ("ok  " if ok else "FAIL", name))
+    print("dispute self-test %d/%d" % (sum(1 for _n, ok in checks if ok), len(checks)))
+    return 0 if all(ok for _n, ok in checks) else 1
+
+
+def main(argv):
+    if "--selftest" in argv:
+        return selftest()
+    if "--render" in argv:
+        render()
+        return 0
+    bad = check()
+    for b in bad:
+        print("  BROKEN " + b)
+    print("%d problem(s)" % len(bad))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -1,0 +1,42 @@
+# Disputing a reading
+
+Any reading in this repository is one line:
+
+    orb-read <commit> <root> <digest16> <count>
+
+If you can make that line come out differently, you have found something. Do not open an issue asking
+whether the number is right — recompute it and send the four values you got.
+
+## What to run
+
+    git clone --quiet https://github.com/SynomosAI/open-review-bench && cd open-review-bench
+    git log <commit> --pretty=%H > ids.txt
+    python3 -c "import hashlib;ids=open('ids.txt').read().split();print(len(ids), hashlib.sha256(chr(10).join(ids).encode()).hexdigest()[:16])"
+    git rev-list --max-parents=0 <commit>
+
+That prints the count, the digest and the root. If any of them differs from the credential, the
+difference is the dispute.
+
+## What to send
+
+One line appended to `release/disputes.jsonl`, with all five fields:
+
+    {"on": "YYYY-MM-DD", "by": "<your name or handle>", "credential": "orb-read ...",
+     "claim": "<which of the four values you got, and what you ran>",
+     "status": "open"}
+
+`release/dispute.py --render` will then refuse to write "no open dispute": it counts what the ledger
+holds and says so in `release/dispute-state.json`. When the disagreement is resolved — by a correction or
+by a demonstration that the original was right — the same line is edited to `"status": "settled"` with
+the reason in `claim`. The line is never deleted; a dispute that vanishes is not a dispute that was
+answered.
+
+## What is not a dispute
+
+- A reading that is older than the current rule. `release/reading-spec.json` is versioned, and a record
+  taken under v1 is refused by name rather than compared with v2 — the credential says which rule it
+  belongs to.
+- A number from a shallow checkout. It will report more roots than the history has; that is the copy
+  being short, not the reading being wrong.
+- A disagreement about what should have been measured. That is a better question than this file can
+  hold, and it belongs in an issue, not in the ledger.

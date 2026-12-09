@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 245,
+  "count": 246,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -226,6 +226,7 @@
    "project-a/MAPPING.md",
    "project-a/README.md",
    "redaction/REDACTION.md",
+   "release/dispute.md",
    "reports/ORB-REPORT-0001.zh-CN.md",
    "reports/STAGES.md",
    "retention/RETENTION.md",
@@ -405,6 +406,7 @@
     "outreach/FG-TIDA-input-draft.md",
     "outreach/FG-TIDA-input-draft.zh-CN.md",
     "project-a/README.md",
+    "release/dispute.md",
     "spec/sources/v1.0.md"
    ],
    "https://github.com/SynomosAI/open-review-bench.git": [

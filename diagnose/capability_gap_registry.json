@@ -1,6 +1,15 @@
 {
- "generated_at": "2026-12-09T13:32:40+0800",
+ "generated_at": "2026-12-09T13:39:49+0800",
  "gaps": [
+  {
+   "id": "GAP-5ED1BD",
+   "priority": "P1",
+   "check": "coverage is honest",
+   "result": "FAIL",
+   "evidence": "requirements --check rc=2: FAIL release/dispute.py belongs to no requirement and is not declared out of scope",
+   "remedy": "recount with `python requirements/requirements.py --check` and update coverage.json to the number the tree has",
+   "needs": "self"
+  },
   {
    "id": "GAP-8E750B",
    "priority": "P1",

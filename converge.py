@@ -75,6 +75,9 @@ STEPS = [
      "has no writer: it recomputes the last record's credential from git with a second implementation "
      "and imports nothing from release/reread.py, so it goes after that reading exists and before the "
      "manifest quotes it — one implementation run twice is one opinion"),
+    ("dispute", ["release/dispute.py", "--check"], ["release/dispute.py", "--render"],
+     "writes what was not found, against the credential the steps above just settled: a state that "
+     "claims no open dispute has to be re-affirmed for this reading, not inherited from the last one"),
     ("manifest", ["publish/manifest.py", "--check"], ["publish/manifest.py", "--render"],
      "records the bytes of every output above it, so it goes last or it records what is about to "
      "change"),
