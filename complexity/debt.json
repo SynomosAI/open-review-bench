@@ -504,6 +504,15 @@
    "exit": "write the requirement that names it, or fold it into a module that has one",
    "review_by": "2027-03-01",
    "source": "module"
+  },
+  {
+   "id": "DEBT-GAP-5ED1BD",
+   "gap": "GAP-5ED1BD",
+   "what": "coverage is honest",
+   "cost": "requirements --check rc=2: FAIL R79: release/loop.py has changed since the review recorded its hash - re-sign with a reason or withdraw the verdict",
+   "exit": "recount with `python requirements/requirements.py --check` and update coverage.json to the number the tree has",
+   "review_by": "2027-03-01",
+   "source": "diagnose"
   }
  ]
 }
