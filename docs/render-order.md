@@ -103,6 +103,29 @@ step that could not do its job reporting success — and it is the reason a shal
 the station that measures the log. A failed unshallow is now red, a checkout that still answers
 `shallow` afterwards is red, and the step prints the commit count and the root it completed to.
 
+**A reading carries a line somebody else can run.** Every check in this repository runs here,
+with this instrument, on this machine; that boundary has been written down for a dozen rounds and was
+never crossable, because the numbers left as prose and prose cannot be recomputed. Each record now
+carries a credential, derived from its own log fields and never typed:
+
+    orb-read 87926784b994 ec302a18714c 0208bc4da300e7fc 2535
+
+`orb-read` then the commit, the root the history starts at, the first sixteen hex digits of the digest
+over the ordered commit ids, and how many commits that is. `--emit` prints it on its own line, because
+it is the part that leaves the machine. `--check` refuses a record with no credential, a line of the
+wrong shape, and a line that disagrees with the record it sits in; `retake()` re-derives the line from
+the second checkout, so it is something another copy produces rather than something this one asserts.
+
+To disagree with it, three commands and nothing else — git and python3:
+
+    git clone --quiet https://github.com/SynomosAI/open-review-bench && cd open-review-bench
+    git log 87926784b994 --pretty=%H > ids.txt
+    python3 -c "import hashlib;ids=open('ids.txt').read().split();print(len(ids), hashlib.sha256(chr(10).join(ids).encode()).hexdigest()[:16])"
+
+That prints `2535 0208bc4da300e7fc`, and `git rev-list --max-parents=0 87926784b994` prints the root.
+Run on this machine against the record the credential names, it gave exactly the four values above —
+which proves the line is re-computable, and proves nothing about whether anyone else has done it.
+
 ## What it deliberately does not do
 
 - **It does not commit, freeze the census, or re-freeze core assets.** Those act on a commit, and a command that renders and commits at once leaves no moment where a reader can see the tree in between. `--plan` prints them as the after-run steps instead.
