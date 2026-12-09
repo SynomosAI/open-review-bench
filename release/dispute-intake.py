@@ -50,6 +50,9 @@ again: <one sentence: what changed, or what the earlier answer did not account f
 supplements: <the sixteen hex characters of the complaint you are adding to>
 added: <one sentence: the evidence you did not send the first time>
 late_because: <one sentence: why it was not in the first message>
+
+# One reading gets one open complaint. If this credential already has one unanswered, add evidence to
+# it instead of filing again; if it has an answer, file a rehears: that names that answer.
 """
 
 KEYS = ("who", "credential", "recomputed", "ran")
@@ -201,6 +204,29 @@ def judge(text, width=None, rows=None):
         row["late_because"] = late
         row["late_sha256"] = hashlib.sha256(late.encode("utf-8")).hexdigest()[:16]
         row["claim_sha256"] = hashlib.sha256(row["claim"].encode("utf-8")).hexdigest()[:16]
+    # Round 52: one reading, one open complaint. Round 51's cap told a filer at the limit to "file a new
+    # complaint", which is a fresh digest and three more pieces: the cap priced nothing. So the door asks
+    # the ledger two questions before writing an ordinary complaint.
+    if not to_ and not heard:
+        same = str(got["credential"]).strip()
+        open_same = [r for r in (rows or []) if str(r.get("credential") or "").strip() == same
+                     and str(r.get("status", "")).lower() not in ("settled", "supplement")]
+        settled_same = [r for r in (rows or []) if str(r.get("credential") or "").strip() == same
+                        and str(r.get("status", "")).lower() == "settled"]
+        if open_same:
+            return None, ["this reading already has an open complaint (%s), and one reading gets one open "
+                          "complaint: two answers to one reading leave nobody able to say which one speaks "
+                          "for it. Add evidence to the complaint already open with "
+                          "supplements: %s, or wait for its answer"
+                          % (str(open_same[-1].get("claim_sha256") or "")[:16],
+                             str(open_same[-1].get("claim_sha256") or "")[:16])]
+        if settled_same:
+            return None, ["this reading was already answered (%s), so a second complaint on it is a "
+                          "rehearing: file it with rehears: %s and an again: sentence saying what the "
+                          "earlier answer did not account for. Filing it fresh would buy three more pieces "
+                          "of evidence and leave the earlier answer standing unrevised"
+                          % (str(settled_same[-1].get("claim_sha256") or "")[:16],
+                             str(settled_same[-1].get("claim_sha256") or "")[:16])]
     return row, []
 
 
@@ -300,6 +326,20 @@ def selftest():
     row17, bad17 = judge(five + "supplements: %s\nadded: the 2025 edition of the same clause\n"
                          % openrow["claim_sha256"], 16, [openrow, settled[0]])
     c("a draft cannot both revisit an answer and add evidence", row17 is None and bad17)
+
+    # Round 52: one reading, one open complaint -- and after an answer, a second complaint is a rehearing.
+    row22, bad22 = judge(good, 16, [dict(openrow)])
+    c("a second complaint on a reading that already has one open is refused, naming the open route",
+      row22 is None and any("supplements:" in b for b in bad22))
+    other = good.replace("278e03b6", "9f1c22a4")
+    row23, bad23 = judge(other, 16, [dict(openrow)])
+    c("a complaint on a different reading is not refused for that reason", row23 is not None and not bad23)
+    row24, bad24 = judge(good, 16, [dict(openrow, status="settled")])
+    c("a complaint on a reading already answered is refused, and the rehearing route is named with its "
+      "digest", row24 is None and any("rehears: %s" % openrow["claim_sha256"] in b for b in bad24))
+    row25, bad25 = judge(good + "rehears: %s\nagain: the answer counted the 2024 edition and not the 2025 "
+                         "one\n" % openrow["claim_sha256"], 16, [dict(openrow, status="settled")])
+    c("the same complaint filed as a rehearing of that answer is accepted", row25 is not None and not bad25)
 
     for name, ok in checks:
         print("  %s %s" % ("ok  " if ok else "FAIL", name))

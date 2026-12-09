@@ -204,3 +204,33 @@ not judge whether an argument is worth hearing; it prices the delay, in public.
 
 What it still does not do: three is a number we chose. A reason can be true and unhelpful, and "I found
 it later" is not distinguishable from "I did not look". That lie stays cheap, and it stays signed.
+
+## One reading, one open complaint
+
+Round 51 capped a dispute at three pieces of added evidence and told the filer past the cap to "file a new
+complaint" -- a lock on one side of the door, since a fresh complaint on the same reading carries a new
+digest and three more pieces, and two open complaints on one reading mean two answers and nothing saying
+which one speaks for the reading.
+
+Round 52 asks the ledger two questions before writing an ordinary complaint, and the checker asks the
+same two of the file: a reading with an open complaint gets no second one (add evidence with
+`supplements: <digest>`, or wait), and a reading that was already answered takes a second complaint only
+as a rehearing (`rehears: <digest>` plus an `again:` sentence). Both refusals carry the digest to name.
+Neither is about what an answer says, so the signed message is unchanged at six fields.
+
+Rehearsed on a temp ledger with the real key: filed, refused for re-filing while open, evidence added
+instead, answered and weighed (0 problems), refused for re-filing after the answer with `rehears:
+ff27417b299a19e7` printed, accepted as a rehearing (0 problems, 14 facts of 14 in the independent
+verifier), and two open complaints typed into the file refused by both.
+
+Neighbours, quoted: in T 0009/00 the EPO board held that a person filing two oppositions to the same
+patent "acquires party status as opponent only once", and that "no one is entitled to have an
+administrative authority or a court take a second substantive decision on a case which has already been
+settled (ne bis in idem)"; the common law bars a party from splitting a single claim into separate
+lawsuits, to prevent "vexatious and oppressive litigations". Both are stronger -- they can dismiss the
+second proceeding. Here nothing is dismissed; the second complaint is made to argue with the first
+answer, which stays where it was, signed.
+
+What it still does not do: the rule keys on the credential string, so two people disputing one reading
+count as one and the second is told to add evidence to a complaint that is not theirs; and a filer who
+honestly recomputes a different reading can open a complaint on that one.

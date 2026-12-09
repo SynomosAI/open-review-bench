@@ -664,3 +664,60 @@ document may be genuinely decisive. The comfort is that the choice is visible in
 the constant, so it can be argued with, which is more than can be said for a discretion exercised in a
 room. And a reason can still be true and unhelpful: nothing checks that "I found it later" is not a
 description of not looking. That lie stays cheap, and it stays signed.
+
+## One reading, one open complaint
+
+Round 51 capped the evidence a dispute can take at three pieces and, in the same message, told the filer
+past the cap to "file a new complaint". That is a lock fitted to one side of a door. A fresh complaint on
+the same reading has a new digest, so it starts with three more pieces; and two open complaints on one
+reading mean two answers, two signatures, and nothing in the ledger saying which answer speaks for the
+reading. The cap had priced nothing, because the thing it capped could be replaced.
+
+So the door asks the ledger two questions before it writes an ordinary complaint, and the checker asks
+the same two of the file.
+
+```
+if this reading already has an open complaint:
+    "one reading gets one open complaint ... add evidence with supplements: <digest>, or wait"
+if this reading was already answered:
+    "a second complaint on it is a rehearing: file it with rehears: <digest> and an again: sentence"
+```
+
+Both refusals name what to do instead and carry the digest to name, because a refusal that does not say
+which line it is about is a refusal the filer has to guess at. Neither is about what an answer says, so
+the signed message is unchanged at six fields; what changed is which lines may exist.
+
+**A `rehears` was already the right shape; nothing had required it.** Round 48 built the rehearing so a
+settled answer could be argued with instead of edited, and round 51's cap leaned on it. But nothing said
+a second complaint on an answered reading *had* to be one, so a filer could file the same reading fresh,
+keep the earlier answer standing, unrevised, and collect three more pieces of evidence for the trouble.
+The rule is now a rule: after an answer, a complaint on that reading must name the answer it argues with.
+
+**Rehearsed on a temp ledger with the real key.** A stranger filed (`ff27417b299a19e7`); filing the same
+reading again was refused with the open digest named and the `supplements:` route spelled out; evidence
+was added instead (`907bba32c3a3b15a`) and accepted; the answer named and weighed it, `dispute.py`
+reporting 0 problems; filing the same reading a third time was refused with `rehears: ff27417b299a19e7`
+printed in the message; filing it as a rehearing was accepted (`12ec4260c7b90b16`, `rehears
+ff27417b299a19e7`), 0 problems, 14 facts of 14 in the independent verifier; and two open complaints on
+one reading, typed straight into the file, were refused by both. The repository's ledger is still zero
+lines.
+
+**The nearest neighbours.** The EPO has this rule and says it in one sentence: in T 0009/00 the board
+held that a person who files two oppositions to the same patent "acquires party status as opponent only
+once", and that "no one is entitled to have an administrative authority or a court take a second
+substantive decision on a case which has already been settled (ne bis in idem)". The common law has the
+same rule from the other end -- "in general, a party may not split a single claim into separate
+lawsuits", the prohibition existing "to prevent vexatious and oppressive litigations".
+
+Both are stronger than what is here: a court can hold a second suit precluded, and an opposition
+division can declare the second opposition inadmissible, including on the ground that it was filed by
+the same party twice. This bench cannot dismiss anything. What it can do is make the second complaint
+address the first answer instead of starting again: the digest has to be in the row, the sentence saying
+what changed has to be in the row, and the earlier answer stays exactly where it was, signed, for a
+reader to compare against.
+
+**What this still does not do.** The rule keys on the credential, which is a string the filer pastes in.
+Two people disputing the same reading are one reading here, so the second of them is refused and told to
+add evidence to a complaint that is not theirs -- the counting is per reading, not per person. And a
+filer who can recompute a different reading honestly can open a complaint on that one; the rule stops
+re-filing the same reading, not arguing about a different one.

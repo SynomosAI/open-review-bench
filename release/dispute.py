@@ -251,6 +251,53 @@ def supplement_problems(rows):
     return out
 
 
+def one_open_problems(rows):
+    """Pure: one reading, one open complaint — and a second complaint after an answer is a rehearing.
+
+    Round 51 capped evidence added to a dispute at three pieces and, in the same breath, told the filer
+    to "file a new complaint" past that. That is a door with a lock on one side: a complaint that has
+    spent its three supplements can start a fresh complaint on the same reading, with a new digest and
+    three more supplements, and the cap has priced nothing. Worse, two open complaints on one reading
+    mean two answers, two signatures and one credential between them, and nothing in the ledger says
+    which answer speaks for the reading.
+
+    So: at most one unanswered complaint per reading, and a complaint filed on a reading that has
+    already been answered must name that answer (`rehears`) and say what changed. Both are about which
+    lines may exist, not about what an answer says, so the answer's signature is untouched.
+    """
+    out = []
+    open_by = {}
+    settled_by = {}
+    for i, r in enumerate(rows, 1):
+        st = str(r.get("status", "")).lower()
+        if st == "supplement":
+            continue
+        cred = str(r.get("credential") or "").strip()
+        if not cred:
+            continue
+        if st == "settled":
+            settled_by.setdefault(cred, []).append((i, str(r.get("claim_sha256") or "").strip()))
+            continue
+        if cred in open_by:
+            j, digest = open_by[cred]
+            out.append("dispute lines %d and %d are two open complaints on the same reading %r: one reading "
+                       "gets one open complaint, because two answers to one reading leave nobody able to "
+                       "say which one speaks for it. Add evidence to the complaint already open "
+                       "(supplements:), or wait for its answer — past the cap, a second complaint on this "
+                       "reading is a rehearing, not a fresh start"
+                       % (j, i, cred.split()[1] if len(cred.split()) > 1 else cred))
+            continue
+        open_by[cred] = (i, str(r.get("claim_sha256") or "").strip())
+        if settled_by.get(cred) and not str(r.get("rehears") or "").strip():
+            j, digest = settled_by[cred][-1]
+            out.append("dispute line %d is a second complaint on a reading that was answered at line %d "
+                       "(%r), and it does not name that answer: re-filing the same reading with a new "
+                       "digest buys three more pieces of evidence and leaves the earlier answer standing "
+                       "unrevised. File it as a rehearing — rehears: %s — so the first answer stays in the "
+                       "record and the second has to argue with it" % (i, j, digest, digest))
+    return out
+
+
 def weigh_problems(rows):
     """Pure: naming evidence is not weighing it, and only one of those two is checkable.
 
@@ -539,6 +586,12 @@ def state_of(rows, credential, today):
                                                   if str(r.get("status", "")).lower() == "supplement"}
                                       if n and sum(1 for q in rows
                                                    if str(q.get("supplements") or "") == n) >= MAX_SUPPLEMENTS),
+            # Round 52: one reading, one open complaint. The two counts must agree, and a file where they
+            # do not is refused before this is written; reporting both is what makes that checkable from
+            # outside rather than a promise in a comment.
+            "readings": len({str(r.get("credential") or "").strip() for r in rows
+                             if str(r.get("status", "")).lower() != "supplement"}),
+            "readings_open": len({str(r.get("credential") or "").strip() for r in op}),
             "evidence_weighed": sum(len(r.get("answered_weigh") or []) for r in rows),
             "evidence_changed": sum(1 for r in rows for e in (r.get("answered_weigh") or [])
                                     if isinstance(e, dict) and str(e.get("verdict", "")).lower() == "changed"),
@@ -551,7 +604,7 @@ def render(today=None):
         raise SystemExit("release/disputes.jsonl is missing: an empty ledger is a record, a missing "
                          "one is an oversight")
     bad = malformed(rows) + settled_problems(rows) + sig_problems(rows) + rehear_problems(rows) \
-        + supplement_problems(rows) + weigh_problems(rows)
+        + supplement_problems(rows) + one_open_problems(rows) + weigh_problems(rows)
     if bad:
         raise SystemExit("; ".join(bad))
     cred = current_credential()
@@ -577,6 +630,7 @@ def check():
     out.extend(sig_problems(rows))
     out.extend(rehear_problems(rows))
     out.extend(supplement_problems(rows))
+    out.extend(one_open_problems(rows))
     out.extend(weigh_problems(rows))
     commits = sorted({r["led_to"]["commit"] for r in rows
                       if isinstance(r.get("led_to"), dict) and str(r["led_to"].get("commit", "")).strip()})
@@ -785,6 +839,30 @@ def selftest():
       settled_problems([openrow, more, dict(answered, answered_more=[more["claim_sha256"]])]) == [])
     c("an answer that names evidence nobody filed is refused",
       settled_problems([answered, dict(answered, answered_more=["f" * 16])]) != [])
+
+    # Round 52: one reading, one open complaint. Round 51's cap said "file a new complaint" past three
+    # pieces, which priced nothing: a fresh complaint means a fresh digest and three more pieces.
+    second = dict(openrow, claim="the count is wrong in a slightly different way",
+                  claim_sha256=hashlib.sha256(b"the count is wrong in a slightly different way")
+                  .hexdigest()[:16])
+    c("one open complaint on a reading is accepted", one_open_problems([openrow]) == [])
+    c("a second open complaint on the same reading is refused, and the open routes are named",
+      one_open_problems([openrow, second]) != [] and
+      "supplements" in one_open_problems([openrow, second])[0])
+    c("two complaints on different readings are not each other's business",
+      one_open_problems([openrow, dict(second, credential="orb-read ffff e c 9")]) == [])
+    c("a complaint filed after the reading was answered must be a rehearing",
+      one_open_problems([dict(answered, credential=openrow["credential"]), second]) != [] and
+      "rehears" in one_open_problems([dict(answered, credential=openrow["credential"]), second])[0])
+    c("the same complaint filed as a rehearing is accepted",
+      one_open_problems([dict(answered, credential=openrow["credential"]),
+                         dict(second, rehears=answered["claim_sha256"],
+                              why_rehear="the answer counted the 2024 edition and never the 2025 one")]) == [])
+    c("evidence added to an open complaint is not a second complaint",
+      one_open_problems([openrow, more]) == [])
+    c("the state counts readings and open readings, and they are the same number by construction",
+      state_of([openrow, more], "orb-read a", "d")["readings"] == 1
+      and state_of([openrow, more], "orb-read a", "d")["readings_open"] == 1)
 
     # Round 50: naming a document and reading it are different claims, so the answer says what each
     # piece did to the conclusion. Two outcomes, and a "changed" that points at nothing is refused.

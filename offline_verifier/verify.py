@@ -242,6 +242,33 @@ def check_ledger(ledger_path, key_path, rev_path=None):
                       "ok": len(siblings) <= MAX_SUPPLEMENTS,
                       "why": "%d piece(s) on this complaint, and this verifier was written to expect at "
                              "most %d" % (len(siblings), MAX_SUPPLEMENTS)})
+    # Round 52: one reading, one open complaint, and a second complaint after an answer is a rehearing.
+    # Written here from the rows alone, because the rule is about which lines may exist: a verifier that
+    # only repeated the writer's arithmetic would have passed a file with two open answers to one reading.
+    open_by, settled_by = {}, {}
+    for n, r in rows:
+        if str(r.get("status", "")).lower() == "supplement":
+            continue
+        cred = str(r.get("credential") or "").strip()
+        if not cred:
+            continue
+        if str(r.get("status", "")).lower() == "settled":
+            settled_by.setdefault(cred, []).append((n, str(r.get("claim_sha256") or "").strip()))
+            continue
+        if cred in open_by:
+            first = open_by[cred]
+            facts.append({"fact": "line %d is the only open complaint on its reading" % n, "ok": False,
+                          "why": "line %d already holds an open complaint on %r, and two answers to one "
+                                 "reading leave nobody able to say which one speaks for it"
+                                 % (first, cred.split()[1] if len(cred.split()) > 1 else cred)})
+            continue
+        open_by[cred] = n
+        earlier = settled_by.get(cred) or []
+        facts.append({"fact": "line %d, filed after its reading was answered, names that answer" % n,
+                      "ok": (not earlier) or bool(str(r.get("rehears") or "").strip()),
+                      "why": "answered at line %s; rehears %r"
+                             % (", ".join(str(m) for m, _d in earlier) or "never",
+                                str(r.get("rehears") or "")[:16] or "nothing")})
     return facts, len(settled)
 
 
@@ -427,6 +454,25 @@ def selftest():
         facts, n = check_ledger(ledger, pub_path)
         c("a fifth line of evidence on one open dispute is refused by the independent verifier",
           not all(f["ok"] for f in facts))
+        # Round 52: one reading, one open complaint, and a second complaint after an answer must name it.
+        ask = {"credential": row["credential"], "claim": "the count is wrong, again", "status": "open",
+               "claim_sha256": hashlib.sha256(b"the count is wrong, again").hexdigest()[:16]}
+        put([sign(row), ask])
+        facts, n = check_ledger(ledger, pub_path)
+        c("a second complaint on an answered reading that names no answer is refused here too",
+          not all(f["ok"] for f in facts)
+          and any("names that answer" in f["fact"] for f in facts if not f["ok"]))
+        put([sign(row), dict(ask, rehears=row["claim_sha256"],
+                             why_rehear="the answer counted 2024 and the 2025 edition says 2559")])
+        facts, n = check_ledger(ledger, pub_path)
+        c("the same second complaint filed as a rehearing passes the verifier's reading of the rows",
+          all(f["ok"] for f in facts))
+        put([ask, dict(ask, claim="and the root is wrong too",
+                       claim_sha256=hashlib.sha256(b"and the root is wrong too").hexdigest()[:16])])
+        facts, n = check_ledger(ledger, pub_path)
+        c("two open complaints on one unanswered reading are refused by the independent verifier",
+          not all(f["ok"] for f in facts)
+          and any("only open complaint on its reading" in f["fact"] for f in facts if not f["ok"]))
         weigh_held = [{"claim_sha256": ev["claim_sha256"], "verdict": "held",
                        "why": "recounted with the 2025 edition and the count is 2553 either way"}]
         answered = sign(dict(row, answered_more=[ev["claim_sha256"]], answered_weigh=weigh_held))

@@ -3880,6 +3880,27 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator, this machine, on a temp ledger with the real key: a stranger filed through the plain-text intake, a piece was refused for arriving with no reason, three pieces were accepted each recording its own late_sha256 (45a22da4c0c97a7c, 694acabf3671c189, c60f41ca3efa8579), the fourth was refused with the text naming rehears:, the state read open=1 supplements=3 at_cap=1, and one answer weighing all three was accepted and signed with '5aeed62e1754ff55=held,957ce0138d8648ea=held,f8de8592e2c0fabf=held', with dispute.py reporting 0 problems and the independent verifier 19 facts of 19. The late reason was then rewritten by hand: supplement_problems refused the row and the verifier went red on that fact alone. A fourth piece typed straight into the file was refused by both. The repository's own ledger is zero lines, and every run here is one operator rehearsing, not an outside test",
       "verified_on": "2026-12-09"
+    },
+    {
+      "command": "python release/dispute.py --selftest",
+      "deliverable": "release/dispute.py",
+      "history": [
+        {
+          "on": "2026-12-09",
+          "why": "round 52: one reading gets one open complaint, and a complaint after an answer has to be a rehearing that names the answer, so the cap on added evidence cannot be reset by refiling"
+        }
+      ],
+      "id": "R104",
+      "outcome": "O4",
+      "requirement": "one reading carries at most one open complaint, and a complaint filed on a reading that has already been answered is a rehearing: it must name that answer in rehears and say what changed in why_rehear. release/dispute-intake.py refuses a second open complaint on the same credential naming the supplements: route and the open digest, and refuses a complaint on an answered reading naming rehears: <digest>; release/dispute.py's one_open_problems refuses the same two shapes in the file, and offline_verifier/verify.py --ledger rebuilds both readings from the rows alone. state_of reports readings and readings_open, which must agree. The answer signature is unchanged",
+      "review_scope": "dispute.py self-test 70/70 (including a second open complaint on one reading refused with the open route named, two complaints on different readings accepted, a complaint after an answer refused unless rehears, and the state counting readings), dispute-intake 33/33 (the same two refusals at the door, each carrying the digest to name, and the rehearing accepted), offline_verifier/verify.py 23/23 from the other implementation (including two open complaints on one reading refused, and a second complaint on an answered reading refused unless it names the answer)",
+      "reviewed_on": "2026-12-09",
+      "sha256": "5e3eab59bd0306ee24bfb95af22ab793610d63c8f6353cda8206f54d49b7bee4",
+      "status": "EXPERIMENTAL",
+      "task": "round 51 capped the evidence a dispute can take at three pieces and told the filer past the cap to file a new complaint, which priced nothing: a fresh complaint on the same reading carries a new digest and three more pieces, and two open complaints on one reading mean two answers with nothing in the ledger saying which one speaks for the reading",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine, on a temp ledger with the real key: a stranger filed (ff27417b299a19e7), a second complaint on the same reading was refused with the open digest named and the supplements: route spelled out, evidence was added instead (907bba32c3a3b15a) and accepted, the answer named and weighed it with dispute.py reporting 0 problems, a third complaint on the same reading was refused with 'rehears: ff27417b299a19e7' printed in the message, the same complaint filed as a rehearing was accepted (12ec4260c7b90b16, rehears ff27417b299a19e7) with 0 problems and 14 facts of 14 in the independent verifier, and two open complaints on one reading typed straight into the file were refused by both. The repository's own ledger is zero lines, and every run here is one operator rehearsing, not an outside test",
+      "verified_on": "2026-12-09"
     }
   ],
   "verdicts": [
