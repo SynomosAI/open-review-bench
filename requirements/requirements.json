@@ -3414,6 +3414,10 @@
         {
           "on": "2026-12-09",
           "why": "round 45: dispute.py now also refuses a settled line with no led_to and one whose commit never touched the named file"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 46: dispute.py now also recomputes the change fingerprint of every named correction"
         }
       ],
       "id": "R94",
@@ -3421,7 +3425,7 @@
       "requirement": "release/disputes.jsonl exists and is empty on purpose, and release/dispute.md says what a dispute is (a credential that recomputes to different four values), what it is not (a record taken under another spec version, a number from a shallow checkout, a wish about what should have been measured), and how to send one: five fields, status open, appended, never deleted. release/dispute.py --render writes release/dispute-state.json with the credential the state is about, the date, and how many entries are open; an open entry cannot be cleared by rendering, only counted and named. --check refuses a state that is about an older reading, or whose counts do not match the ledger",
       "review_scope": "seven self-checks in dispute.py are on this: an empty ledger has no open disputes; an open entry is counted and a settled one is not; a state with no dispute says so in words; a state with one open dispute counts it; and a dispute with no claim or no author is refused. The station sits after recompute in converge.STEPS, because a state that claims no open dispute has to be re-affirmed for the reading those steps settled, not inherited from the last one",
       "reviewed_on": "2026-12-09",
-      "sha256": "589a1b614be2e15436d9a1f55be2d86584b5b5f6b9340d9e692ee7b52276804a",
+      "sha256": "771c156870960b2a8182e19c4c431c515151abc409903b7940357c9455be566f",
       "status": "EXPERIMENTAL",
       "task": "every number in this repository says what was measured; none said what was not found, and silence is not a record — 'nobody has disputed the credential' was true the way untested code is correct",
       "verdict": "UNVERIFIED",
@@ -3460,6 +3464,10 @@
         {
           "on": "2026-12-09",
           "why": "round 45: the answer tool gained --led-to and --acknowledged-only and will not settle without one"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 46: the answer tool takes added/removed/file_sha from git when it records a correction"
         }
       ],
       "id": "R96",
@@ -3467,7 +3475,7 @@
       "requirement": "release/dispute-answer.py is the only path that settles a dispute, and it writes five fields a plain edit would not: answered_by, answered_on, answered_as_of (the reading the answer is about), why, and claim_sha256 (the digest of the complaint as it was when answered). release/dispute.py --check refuses a settled line with no author, a settled line whose claim_sha256 no longer matches the claim it carries, and the same dispute answered twice. --by and --why are required; there is no mode that settles quietly",
       "review_scope": "eight self-checks in dispute-answer.py are on this: an open dispute can be answered; the answer carries a name, the reading it is about, and the complaint's digest; an unknown credential, a settled dispute answered twice, an answer with no name and one with no reason are each refused. Three more sit in dispute.py against settled_problems: a settled line that says who answered it is accepted, one with no author is refused, and one whose claim was rewritten is refused. dispute.py self-test is 10/10",
       "reviewed_on": "2026-12-09",
-      "sha256": "f4df0965a48907f6920d92a7a71725733981ce1ac754cb9a66be5b6ae80fdeb1",
+      "sha256": "158f7a772cbdb37fef0b212a4c9f3520e87d314b66433bb1872f77bf818e16a2",
       "status": "EXPERIMENTAL",
       "task": "the ledger had two states and an author for only the first one: `settled` could be produced by editing a line, and nothing downstream could tell that from a dispute somebody answered",
       "verdict": "UNVERIFIED",
@@ -3485,6 +3493,10 @@
         {
           "on": "2026-12-09",
           "why": "round 45: re-bound after the commit that carries the led_to gate"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 46: led_to now carries the fingerprint the check recomputes"
         }
       ],
       "id": "R97",
@@ -3492,7 +3504,7 @@
       "requirement": "every settled dispute carries led_to, in one of exactly two shapes: {\"commit\": …, \"file\": …} naming the change it caused, or \"none: <a sentence>\" saying why nothing needed to change. release/dispute.py --check asks git whether the commit exists and whether it touched that file, and refuses three shapes: no led_to, a 'none:' with no sentence, and a {commit, file} whose file the commit never touched. release/dispute-answer.py has no mode that settles without one: --led-to <commit>:<path> or --acknowledged-only \"<why>\"",
       "review_scope": "four self-checks in dispute.py are on led_to: an answer that names the change it caused is accepted, one pointing at the wrong file is refused, one with no led_to is refused, and 'none:' with no sentence is refused. dispute.py self-test is 14/14, dispute-answer 12/12; the answer tool refuses to settle without --led-to or --acknowledged-only",
       "reviewed_on": "2026-12-09",
-      "sha256": "589a1b614be2e15436d9a1f55be2d86584b5b5f6b9340d9e692ee7b52276804a",
+      "sha256": "771c156870960b2a8182e19c4c431c515151abc409903b7940357c9455be566f",
       "status": "EXPERIMENTAL",
       "task": "an answer that admits the reading was wrong and changes nothing is a legitimate outcome, and it is a different outcome from one that changes the thing; the ledger could not tell them apart",
       "verdict": "UNVERIFIED",
@@ -3506,6 +3518,10 @@
         {
           "on": "2026-12-09",
           "why": "round 46: a correction now records what changed in the file, and the numbers are recomputed against git rather than quoted"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 46: first signature of the fingerprint gate"
         }
       ],
       "id": "R98",
