@@ -60,6 +60,14 @@
   },
   "supplements": 0,
   "supplements_at_cap": 0,
+  "wait": {
+    "credential": "orb-wait v1 lines=2 dated=2 open=0 worst=0 b1b2c9110a2e",
+    "dated": 2,
+    "digest": "b1b2c9110a2e",
+    "lines": 2,
+    "open": 0,
+    "worst": 0
+  },
   "witness": {
     "anchor_sha256": "0d1f135d60f40285",
     "at": "2026-12-10",

@@ -446,3 +446,25 @@ with no token filed under it is refused as a claim of success with nothing to sh
 
 What this does not do: the attempt log is unsigned, so a plausible row can be inserted afterwards, and the
 deadline is a policy rather than a measurement. What it does do is close the quiet version of the gap.
+
+## Round 62 - how late the date was, in numbers a reader can recompute
+
+Rounds 60 and 61 gave every witness line a date from a public clock and put a deadline on the undated ones.
+Both were claims a reader could only check by running our code. This round publishes the claim as four
+numbers and a digest:
+
+    orb-wait v1 lines=2 dated=2 open=0 worst=0 b1b2c9110a2e
+
+`worst` is the largest number of days between the day a line claims and the day a clock answered for it;
+`open` is how many lines are still waiting. The digest covers one canonical line per witness line, built from
+`release/witness.jsonl`, `release/stamps/index.jsonl` and `release/stamps/attempts.jsonl`. Nothing else is
+read, so a tree with a different history cannot print the same string.
+
+`check()` now refuses a line dated more than two days after it claims, a line still undated after two days,
+and a line dated more than two days before it claims (the token's UTC date may legitimately precede the local
+claim day). The rendered state carries the account and the credential it was rendered under, so a state
+written before a line was dated is refused rather than silently stale.
+
+The honest limit: the digest covers the account, not the honesty of its inputs. The attempt log is unsigned;
+a forger who moves both the attempt row and the token's filing day is not caught here, which is why the
+tokens are checked separately and this file is not the last word.

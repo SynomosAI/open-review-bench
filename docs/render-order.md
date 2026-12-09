@@ -1316,3 +1316,76 @@ call it published.
 reached an authority at the moment the log says. `holders_split` is still false. And the rule that a
 provider exits on time matters as much as the rule that dates exist -- the two are separate promises, and
 only the second one is checked by a stranger today.
+
+## Round 62 -- the sentence has to be a calculation
+
+Round 61 ended by naming its own gap: the deadline existed, but only inside the tools. A reader who wanted to
+know whether anything here had been dated late had to run our code and believe its output. That is the same
+shape of trust the last five rounds kept chipping at, only one level up -- this time the claim was not a
+count or a signature but a sentence: "nothing was dated late".
+
+**The claim, in the smallest form that survives a stranger.** Four numbers and a digest:
+
+    orb-wait v1 lines=2 dated=2 open=0 worst=0 b1b2c9110a2e
+
+`lines` is how many witness lines the tree publishes, `dated` how many carry a date, `open` how many are
+still waiting, `worst` the largest number of days between the day a line claims and the day a clock answered
+for it. The digest is taken over one canonical line per witness line -- its day, its line digest, the day it
+was dated, the token's own `gen_time`, and the wait in days. Every input is either in `release/witness.jsonl`,
+in `release/stamps/index.jsonl`, or in `release/stamps/attempts.jsonl`; nothing else is consulted, and the
+digest cannot be produced by a tree with a different history.
+
+**What the account refuses.** A line dated more than two days after the day it claims ("a date obtained that
+late is a date about a later story"); a line still undated after two days; a line dated more than two days
+*before* the day it claims -- that last tolerance exists because a timestamp is taken in UTC and a witness
+line is dated in local time, so a token can legitimately carry the previous calendar date, and the same two
+days is the tolerance round 60 already uses for tokens. And a credential whose numbers or digest this tree
+does not reproduce is refused, which is the whole point: the credential is a test, not a title.
+
+**Two implementations, one sentence.** `offline_verifier/verify.py` gains `wait_facts`: it computes the same
+four numbers and the same digest by its own route and prints the credential it derived. The independent
+verifier does not import `release/wait.py`, does not read that module's helpers, and does not take the
+credential from the tree -- it rebuilds it and shows the result, so a reader comparing the two strings is
+comparing two calculations rather than one calculation and one quotation.
+
+**In CI.** A second named read-only step runs `release/wait.py --selftest` and `--check`. It reads three
+files; it opens no socket; it cannot make the claim true, only false. `exit/exit_test.py` counts it among the
+repository's portable commands (71 of 71) and still refuses any step that fetches.
+
+**The rehearsal.** The new rehearsal (`waits`) drives a temporary tree through the four states that matter:
+dated on the day, dated three days late, still open and young, still open and stale. It also checks the
+digest's sensitivity -- moving one line's dated day by one changes the credential, and every other field with
+it -- and checks that a credential from a different tree is refused even when its four numbers happen to be
+right.
+
+**Numbers.** `release/wait.py` self-test **15/15**; `release/dispute.py` 110 -> **115/115**;
+`offline_verifier/verify.py` 71 -> **75/75**; `exit/exit_test.py` **71 of 71** CI commands portable;
+`converge.py --check` 18 steps green; rehearsal **21/21**. The tree's own credential is
+`orb-wait v1 lines=2 dated=2 open=0 worst=0 b1b2c9110a2e`, reproduced by both implementations.
+
+**The nearest neighbours.** The principle -- a published number that anyone can recompute, rather than a
+score to be believed -- is the auditor's half of Certificate Transparency. RFC 6962 puts it plainly: Merkle
+trees "avoid the need to blindly trust logs", and clients "can instead request the proof from a trusted
+auditor (since anyone can compute the audit proofs from the log)". *Anyone can compute* is the standard this
+round is measured against.
+
+The contrast is a published score. OpenSSF Scorecard runs 18 checks and reports 0-10 per check plus "an
+aggregate score, which is a weight-based average of the individual checks weighted by risk". That aggregate is
+a number you receive; you can re-run the tool, but you cannot recompute the badge from the repository alone,
+and the weights are the project's own choice. Its own commentary concedes the risk: "the aggregate can hide a
+critical weakness". A score is easier to read than a credential and much easier to argue with.
+
+**Where this goes past them, and how far.** CT's audit proofs are stronger than anything here -- they are
+cryptographic and they bind a specific certificate to a specific tree. Ours binds a *sentence about lateness*
+to three small files, and the binding is a hash, not a proof: a reader who recomputes gets equality or
+inequality, and equality tells them our arithmetic agrees with itself, not that our record of "when we asked"
+was written honestly. That record is unsigned (round 61 says so in the same words). What the credential does
+buy is cheap refusal: a tree that backdates a line, or drops a token, or keeps a line open past the deadline,
+cannot print the same string, and any reader with ten lines of Python can see that without trusting us.
+
+**What this still does not do.** The digest covers the account, not the honesty of the account's inputs. A
+line that was dated late and then had its attempt row moved would still print a small `worst`; the token's
+`gen_time` is in the digest precisely so that moving the attempt row alone is not enough, but a forger who
+moves both is not caught by this file. That is why the credential is not the last word and `verify.py` reads
+the tokens themselves. And none of this needs registering anywhere: a credential nobody fetches proves
+nothing to anybody, which is the oldest limitation in this repository and still true.

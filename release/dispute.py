@@ -509,6 +509,16 @@ def stamp_module():
     return mod
 
 
+def wait_module():
+    """Round 62: how long each witness line sat undated, and the credential a stranger can recompute."""
+    import importlib.util
+    path = os.path.join(HERE, "wait.py")
+    spec = importlib.util.spec_from_file_location("orb_wait", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def verify_published(row, rec):
     """(ok, why): the answer's signature holds, over this answer, and names the key we publish.
 
@@ -885,6 +895,11 @@ def render(today=None):
     # witness lines it was rendered against, and who issued them.
     sm = stamp_module()
     st["stamps"] = sm.summary(sm.index_rows(), sm.attempt_rows())
+    # Round 62: and how long each line sat undated, as four numbers and a digest a stranger can recompute.
+    wm_ = wait_module()
+    wrows_ = wm_.witness_rows()
+    st["wait"] = wm_.summary(wm_.account(wrows_, wm_.index_rows(), wm_.attempt_rows()))
+    st["wait"]["credential"] = wm_.credential(wm_.account(wrows_, wm_.index_rows(), wm_.attempt_rows()))
     io.open(STATE, "w", encoding="utf-8", newline="\n").write(
         json.dumps(st, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
     parts = cred.split()
@@ -923,6 +938,11 @@ def check():
     # young and asked-about, so "the clock was down" cannot be mistaken for "nobody bothered".
     sm = stamp_module()
     out.extend(sm.stamp_problems(wrows, sm.index_rows(), None, None, sm.attempt_rows()))
+    # Round 62: and no line waited past its deadline for a date. The account is the same three files read
+    # for a different question -- not "is the date real", but "how late was it".
+    wm_ = wait_module()
+    acct = wm_.account(wrows, sm.index_rows(), sm.attempt_rows())
+    out.extend(wm_.problems(acct))
     now = cust.summary(crows)
     if now["answering"] == now["standing"]:
         out.append("one key holds both the answering and the standing role (%s): the two jobs the last two "
@@ -968,6 +988,15 @@ def check():
                    "removed after the state was rendered, and the state is a claim about a tree that has "
                    "moved" % ((st.get("stamps") or {}).get("count"),
                               (sm.summary(sm.index_rows(), sm.attempt_rows()) or {}).get("count")))
+    # Round 62: and the wait account in the state has to be the one the tree computes now.
+    wm_ = wait_module()
+    now_wait = wm_.summary(wm_.account(wrows, sm.index_rows(), sm.attempt_rows()))
+    have_wait = dict(st.get("wait") or {})
+    have_wait.pop("credential", None)
+    if have_wait != now_wait:
+        out.append("the state was written with a wait account of %r and the tree computes %r: a line was "
+                   "dated, or stopped being dated, after the state was rendered"
+                   % (have_wait, now_wait))
     return out
 
 
@@ -1316,6 +1345,22 @@ def selftest():
     c("the summary says how many asks there were and how long a line may wait",
       (sm.summary(srows, arows) or {}).get("asks") == len(arows) and
       (sm.summary(srows, arows) or {}).get("max_wait_days") == sm.MAX_WAIT_DAYS)
+
+    # Round 62: and the wait account, which is the same three files read for "how late" instead of "is it
+    # real" -- four numbers and a digest that a reader can recompute without running anything of ours.
+    wa = wait_module()
+    wrows2 = wa.witness_rows()
+    acct = wa.account(wrows2, wa.index_rows(), wa.attempt_rows())
+    c("nothing in the tree waited past the deadline for its date", wa.problems(acct) == [])
+    c("and the account covers every witness line the tree publishes", len(acct) == len(wrows2))
+    c("the credential the tree prints is one the tree reproduces",
+      wa.compare(wa.credential(acct), acct) == [] and wa.credential(acct).startswith("orb-wait v1 lines="))
+    c("the state a render writes carries the wait account and its credential",
+      "wait" in json.load(io.open(STATE, encoding="utf-8"))
+      and str((json.load(io.open(STATE, encoding="utf-8")).get("wait") or {}).get("credential") or "")
+      .startswith("orb-wait v1"))
+    c("a credential whose digest belongs to another tree is refused",
+      wa.compare(wa.credential(acct)[:-12] + "0" * 12, acct) != [])
 
     # Round 50: naming a document and reading it are different claims, so the answer says what each
     # piece did to the conclusion. Two outcomes, and a "changed" that points at nothing is refused.

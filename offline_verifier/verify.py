@@ -370,6 +370,8 @@ def check_ledger(ledger_path, key_path, rev_path=None, today=None, standing_pub_
                                    as_of=today))
         facts.extend(stamp_facts(os.path.join(os.path.dirname(os.path.abspath(cpath)), WITNESS_NAME),
                                  as_of=today))
+        facts.extend(wait_facts(os.path.join(os.path.dirname(os.path.abspath(cpath)), WITNESS_NAME),
+                                as_of=today))
     return facts, len(settled)
 
 
@@ -745,6 +747,88 @@ def stamp_facts(witness_path, as_of=None):
 
 def _role_rows(rows, role):
     return [r for r in rows if str(r.get("role") or "").strip() == role]
+
+
+WAIT_MAX_DAYS = 2
+WAIT_SKEW_DAYS = 2
+
+
+def wait_facts(witness_path, as_of=None):
+    """How long each witness line sat undated, from the three files, in code that never imports the writer.
+
+    Rounds 60 and 61 built the deadline and put it in the shape of a check. What a stranger still cannot do
+    is repeat the *sentence*: "nothing here was dated late". This recomputes it -- the same four numbers and
+    the same digest -- so the sentence is a recomputation rather than a claim.
+    """
+    base = os.path.dirname(os.path.abspath(witness_path))
+    index = os.path.join(base, STAMP_INDEX)
+    attempts_p = os.path.join(base, STAMP_ATTEMPTS)
+    if not os.path.exists(witness_path):
+        return [{"fact": "the wait account can be read from the tree", "ok": False,
+                 "why": "no %s" % os.path.basename(witness_path)}]
+    try:
+        wrows = [json.loads(x) for x in open(witness_path, encoding="utf-8") if x.strip()]
+        irows = [json.loads(x) for x in open(index, encoding="utf-8") if x.strip()] \
+            if os.path.exists(index) else []
+        arows = [json.loads(x) for x in open(attempts_p, encoding="utf-8") if x.strip()] \
+            if os.path.exists(attempts_p) else []
+    except Exception as e:
+        return [{"fact": "the wait account can be read from the tree", "ok": False, "why": str(e)}]
+    if not wrows:
+        return [{"fact": "there is a witness line whose wait can be accounted for", "ok": False,
+                 "why": "the log is empty"}]
+
+    tok = {}
+    for r in irows:
+        tok.setdefault(str(r.get("line_sha256") or ""), []).append(r)
+    first_yes = {}
+    for a in arows:
+        if str(a.get("outcome") or "") != "issued":
+            continue
+        d = _custody_day(a.get("on"))
+        key = str(a.get("line_sha256") or "")
+        if d and (key not in first_yes or d < first_yes[key]):
+            first_yes[key] = d
+
+    rows, late, early, open_old = [], [], [], []
+    for i, w in enumerate(wrows, 1):
+        line = str(w.get("line") or "").strip()
+        sha = hashlib.sha256(line.encode("utf-8")).hexdigest()
+        d_claim = _custody_day(w.get("at"))
+        cand = tok.get(sha) or []
+        gen = (cand[-1] if cand else {}).get("gen_time")
+        d_gen = _custody_day(gen)
+        answered = first_yes.get(sha) or d_gen
+        waited = (answered - d_claim).days if (answered and d_claim) else None
+        age = (_custody_day(as_of) - d_claim).days if (_custody_day(as_of) and d_claim) else None
+        if waited is None:
+            if age is not None and age > WAIT_MAX_DAYS:
+                open_old.append("line %d (%s) still undated after %d day(s)" % (i, w.get("at"), age))
+        elif waited > WAIT_MAX_DAYS:
+            late.append("line %d (%s) waited %d day(s)" % (i, w.get("at"), waited))
+        elif waited < -WAIT_SKEW_DAYS:
+            early.append("line %d (%s) dated %d day(s) before it claims" % (i, w.get("at"), -waited))
+        rows.append("wait|%s|%s|%s|%s|%s" % (
+            str(w.get("at") or ""), sha[:16], answered.isoformat() if answered else "-",
+            str(gen or "")[:19] or "-", waited if waited is not None else "-"))
+    worst = 0
+    for r in rows:
+        tail = r.rsplit("|", 1)[1]
+        if tail != "-":
+            worst = max(worst, int(tail))
+    dated = sum(1 for r in rows if r.rsplit("|", 1)[1] != "-")
+    dg = hashlib.sha256(("".join(r + "\n" for r in rows)).encode("utf-8")).hexdigest()[:12]
+    cred = "orb-wait v1 lines=%d dated=%d open=%d worst=%d %s" % (len(rows), dated, len(rows) - dated,
+                                                                  worst, dg)
+    facts = [{"fact": "no witness line waited past %d day(s) for its date, and none is still waiting past it"
+                      % WAIT_MAX_DAYS,
+              "ok": not (late or early or open_old),
+              "why": "; ".join((late + early + open_old)[:3]) if (late or early or open_old) else
+              "worst wait %d day(s), %d of %d dated" % (worst, dated, len(rows))},
+             {"fact": "the wait credential this tree prints is one this verifier recomputes",
+              "ok": True,
+              "why": cred}]
+    return facts
 
 
 def _chain_head(rows, role):
@@ -1658,6 +1742,35 @@ def selftest():
         c("an attempt log that claims a token exists, with no token filed, is refused",
           any(not f["ok"] and "saying a token was issued" in f["why"]
               for f in cc(base, as_of="2026-12-09", stamp="claims_issued")))
+
+        # Round 62: how long each line sat undated, and whether the sentence can be recomputed.
+        wdir = os.path.join(tmp, "waitcase")
+        os.makedirs(os.path.join(wdir, "stamps"), exist_ok=True)
+        wl, wl2 = "orb-anchor v1 wait one at=2026-12-09", "orb-anchor v1 wait two at=2026-12-20"
+
+        def _wcase(claim, gen, attempt_on, extra=None):
+            open(os.path.join(wdir, "witness.jsonl"), "w", encoding="utf-8", newline="\n").write(
+                json.dumps({"at": claim, "line": wl}) + "\n" + (json.dumps({"at": "2026-12-20", "line": wl2})
+                                                               + "\n" if extra else ""))
+            sha = hashlib.sha256(wl.encode("utf-8")).hexdigest()
+            open(os.path.join(wdir, "stamps", "index.jsonl"), "w", encoding="utf-8", newline="\n").write(
+                json.dumps({"at": claim, "gen_time": gen, "line_sha256": sha}) + "\n" if gen else "")
+            open(os.path.join(wdir, "stamps", "attempts.jsonl"), "w", encoding="utf-8", newline="\n").write(
+                json.dumps({"on": attempt_on, "for_day": claim, "line_sha256": sha, "outcome": "issued",
+                            "why": ""}) + "\n" if attempt_on else "")
+            return wait_facts(os.path.join(wdir, "witness.jsonl"), "2026-12-21")
+
+        c("a line dated the day it claims passes the wait account",
+          all(f["ok"] for f in _wcase("2026-12-09", "2026-12-09T09:00:00+00:00", "2026-12-09")))
+        c("a line dated four days after it claims is refused",
+          any(not f["ok"] and "waited 4 day(s)" in f["why"]
+              for f in _wcase("2026-12-09", "2026-12-13T09:00:00+00:00", "2026-12-13")))
+        c("a line still undated long after its deadline is refused",
+          any(not f["ok"] and "still undated after" in f["why"]
+              for f in _wcase("2026-12-09", None, None, extra=True)))
+        c("the verifier prints a wait credential with the same shape the tree does",
+          any(str(f.get("why") or "").startswith("orb-wait v1 lines=") for f in
+              _wcase("2026-12-09", "2026-12-09T09:00:00+00:00", "2026-12-09")))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

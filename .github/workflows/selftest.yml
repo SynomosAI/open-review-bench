@@ -126,6 +126,13 @@ jobs:
           python3 release/stamp.py --selftest
           python3 release/stamp.py --check
 
+      # Round 62: and how late those dates were, in four numbers and a digest. A reader with the tree can
+      # recompute the credential without running our code; here the tree is made to reproduce its own.
+      - name: the wait account, and the credential a stranger can recompute
+        run: |
+          python3 release/wait.py --selftest
+          python3 release/wait.py --check
+
       - name: seats, seven checks
         run: python3 seat_voice.py --selftest
       - name: gap cards, seven checks

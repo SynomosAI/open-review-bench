@@ -4670,6 +4670,27 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator, this machine: the attempt log in the tree is a reconstruction of two asks whose tokens existed, and says so on both rows; a nineteen-check rehearsal drives a temporary tree through the three states (dated, young-and-asked, stale) and through emit's failure path. No outside party has tried to leave a line undated and seen the deadline catch it",
       "verified_on": "2026-12-10"
+    },
+    {
+      "command": "python release/wait.py --check",
+      "deliverable": "release/wait.py",
+      "history": [
+        {
+          "on": "2026-12-10",
+          "why": "round 62: the wait account becomes four numbers and a digest that a reader can recompute from the tree, so 'nothing was dated late' stops being a claim and becomes a calculation"
+        }
+      ],
+      "id": "R114",
+      "outcome": "O4",
+      "requirement": "release/wait.py reads release/witness.jsonl, release/stamps/index.jsonl and release/stamps/attempts.jsonl and prints one credential, `orb-wait v1 lines=<n> dated=<n> open=<n> worst=<d> <digest12>`, where worst is the largest number of days between the day a witness line claims and the day a clock answered for it, open counts the lines still waiting, and the digest is over one canonical line per witness line. It refuses a line dated more than 2 days after it claims, a line still undated after 2 days, a line dated more than 2 days before it claims (the token's UTC date can legitimately precede the local claim day), and a credential whose numbers or digest this tree does not reproduce. offline_verifier/verify.py computes the same four numbers and the same digest in its own code and prints the credential it derived, so the sentence is a recomputation on both sides; and a credential of the right shape whose numbers disagree is refused by the number that disagrees, not dismissed as malformed",
+      "review_scope": "wait.py self-test 15/15 (adds: a line dated on its own day waited zero, the credential's four numbers and digest, the tree reproduces its own credential, another tree's digest refused, a non-credential refused, a future version refused, three days late refused, one day late accepted, an open line young and stale, a date before its own line refused, moving a date changes the digest, a well-formed credential with one wrong number is refused by that number), dispute.py 110 -> 115/115 (adds: nothing waited past the deadline, the account covers every line, the credential reproduces, the state carries the account and its credential, a foreign digest refused), offline_verifier/verify.py 71 -> 75/75 (adds: a line dated the day it claims passes, four days late refused, still undated long after the deadline refused, the verifier prints a credential of the same shape), exit/exit_test.py 71 of 71 CI commands portable",
+      "reviewed_on": "2026-12-10",
+      "sha256": "1fd48d6bcac285aaf8fe769bc851888a5e9c4f6f84dd9483853846201252d9cd",
+      "status": "EXPERIMENTAL",
+      "task": "rounds 60 and 61 gave every witness line a date from a public clock and gave an undated line a deadline, but the sentence that matters -- 'nothing here was dated late' -- existed only inside the tools: a reader had to run our code and believe our output to know whether any line had waited past its allowance",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine: the tree's two real witness lines are accounted for and both implementations print orb-wait v1 lines=2 dated=2 open=0 worst=0 with the same digest; a fifteen-check self-test and a rehearsal over a temporary tree drive the late, open, early and wrong-digest cases. No outside party has recomputed the credential from a copy they fetched themselves",
+      "verified_on": "2026-12-10"
     }
   ],
   "verdicts": [

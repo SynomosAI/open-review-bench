@@ -198,3 +198,24 @@ the same file's neighbourhood, rather than left for someone to discover.
 One more rule reads this file and not the tokens: a row whose `outcome` is `issued` while no token is filed
 under that line is refused. An optimistic line in an attempt log costs nothing to write and would otherwise
 be the cheapest way to make a stale witness line look temporarily acceptable.
+
+## The wait account: how late each date was
+
+The tokens say when a clock answered. They do not, on their own, say whether the answer came soon enough to
+count as "published on the day it claims". That question is answered by four numbers and a digest:
+
+    python release/wait.py --credential
+    orb-wait v1 lines=2 dated=2 open=0 worst=0 b1b2c9110a2e
+
+`worst` is the largest number of days between the day a witness line claims and the day a clock answered for
+it. `open` counts the lines still waiting. The digest is over one canonical line per witness line -- day, line
+digest, the day it was dated, the token's `gen_time`, and the wait in days -- so two trees with different
+histories cannot print the same credential.
+
+A reader can recompute all of it from three files and no code of ours; `offline_verifier/verify.py` does
+exactly that and prints the credential it derived, so the two strings can be compared. `--compare "<the
+credential you were given>"` answers whether this tree reproduces it.
+
+Two limits written down rather than discovered later: the credential is a hash, not a proof, so equality
+means the arithmetic agrees, not that the record of asking was written honestly; and the attempt log it reads
+is unsigned. The tokens, not this account, are the evidence about time.
