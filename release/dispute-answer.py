@@ -229,7 +229,12 @@ def selftest():
     moved2 = dict(rows6[0], answered_on="2027-01-01")
     c("a signed answer whose day was moved afterwards no longer holds", not holds(moved2))
     moved3 = dict(rows6[0], why="nobody looked into it and we closed it anyway")
-    c("a signed answer whose reason was replaced afterwards no longer holds", not holds(moved3))
+    # The signature covers the digest of the reason, not the reason: replacing the sentence leaves a
+    # valid signature over a digest that no longer matches, which is why this one is caught by the
+    # digest check rather than by the signature.
+    c("a signed answer whose reason was replaced afterwards no longer holds",
+      holds(moved3) and dispute.settled_problems([moved3])
+      and not dispute.settled_problems([rows6[0]]))
 
     for name, ok in checks:
         print("  %s %s" % ("ok  " if ok else "FAIL", name))

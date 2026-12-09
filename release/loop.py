@@ -91,6 +91,13 @@ GRANDFATHERED = {
         "a checker — reread.py now asks git whether this copy is short — and it had to land after the "
         "census that trusted the short log, so the census was taken again in the same round. Unlike "
         "round 29 the first census was not sloppy; it was honest about a log that was not the whole log",
+    48: "the census shipped, then CI ran the round's own self-tests on a checkout of it and one of them "
+        "failed: dispute-answer's new case asserted that replacing a reason invalidates the signature, "
+        "when the signature is over the reason's digest and the digest check is what catches the swap. "
+        "The case was wrong, not the code, and it was written and committed before it was ever run — "
+        "the one place this round did not rehearse first. Fixing the case changes the tool, so the "
+        "census had to be taken again. Recorded rather than renamed: the fault was running the other "
+        "thirteen self-tests and not this one",
 }
 
 # Round 31 measured the tail: 31 of 126 overhead commits came after the last work commit in their round.
