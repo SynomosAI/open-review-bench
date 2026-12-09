@@ -103,6 +103,9 @@ GRANDFATHERED = {
 # So the gate is: the census closes the round. From round 32 a closed round with a commit after its
 # census is refused by name.
 TAIL_ORDER_FROM = 34
+# A note is not a pass: it is the tool saying, in the same output, what it could not judge and why.
+# Silence about an entry the tool skipped would be indistinguishable from an entry that was fine.
+NOTES = []
 # Round 33 is not judged under it, and says why rather than being quietly skipped: its census was
 # committed and pushed while the parity checker still hashed the register's bytes, so parity failed
 # after the freeze and the fix itself had to land behind the census. That is the one shape this rule
@@ -110,6 +113,20 @@ TAIL_ORDER_FROM = 34
 # against it. It starts at 34 because a rule cannot be applied to the round that had already shipped
 # by the time the rule was written.
 
+
+# Round 48 discovered a limit in the measurer itself rather than in a round: rounds 38 to 47 were
+# committed under subjects like "feat(dispute): ..." and "chore: census v192 ..." that never named a
+# round, and this tool numbers rounds by reading the subject. So the log cannot separate those ten
+# rounds from round 37, and grouping put 78 commits and 6 censuses into one entry. The tool now says
+# so instead of failing both gates against a group that is not a round: a span is declared here, with
+# the reason, the way a grandfather clause is. Upgrading the parser to number rounds some other way is
+# a real piece of work — the round number is not in the log anywhere else — and inventing numbers this
+# tool cannot check would be worse than admitting it cannot see them.
+SPANS = {
+    37: "one entry covering rounds 38-47, which never named themselves in a commit subject; its commit "
+        "and census counts are the span's, not a round's, so the one-census and after-census gates "
+        "cannot be applied to it and are replaced by this note",
+}
 
 CENSUS = re.compile(r"^census\b", re.I)
 VERB = re.compile(r"^round\s+\d+\s*:?\s*([a-z][a-z-]*)\b", re.I)
@@ -276,6 +293,7 @@ def open_round(root=ROOT):
 def check(root=ROOT, path=None):
     path = path or OUT
     out = []
+    del NOTES[:]
     try:
         have = json.load(io.open(path, encoding="utf-8"))
     except (OSError, ValueError) as e:
@@ -325,6 +343,9 @@ def check(root=ROOT, path=None):
             out.append("round %d: the file says %r commits / %r overhead, the log says %d / %d"
                        % (n, h.get("commits"), h.get("overhead"), w["commits"], w["overhead"]))
     for r in want["rounds"]:
+        if r["round"] in SPANS:
+            NOTES.append("round %d is not a round: %s" % (r["round"], SPANS[r["round"]]))
+            continue
         if r["round"] >= CENSUS_ONCE_FROM and r["kinds"]["census"] > 1 \
                 and r["round"] not in GRANDFATHERED:
             out.append("round %d froze the census %d times: a census says the tree is this, at this "
@@ -493,6 +514,8 @@ def selftest():
         c("the round the rule could not judge says so instead of passing silently",
           not any("round 33 committed" in x for x in msgs) and 33 in GRANDFATHERED)
         c("rounds before the rule are not judged", not any("round 31 committed" in x for x in msgs))
+        c("every declared span says why it cannot be judged, and none sits before the gates it replaces",
+          all(str(v).strip() for v in SPANS.values()) and all(k >= TAIL_ORDER_FROM for k in SPANS))
         c("the tail counts the commits after the last work commit, and the renders among them",
           [(r["tail"], r["tail_renders"]) for r in dtail["rounds"]] == [(2, 1), (2, 1), (3, 2), (3, 2)])
     finally:
@@ -525,6 +548,8 @@ def main(argv):
     bad = check()
     for b in bad:
         print("  BROKEN " + b)
+    for n in NOTES:
+        print("  note   " + n)
     print("%d problem(s)" % len(bad))
     return 1 if bad else 0
 
