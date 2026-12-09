@@ -3085,6 +3085,10 @@
         {
           "on": "2026-12-09",
           "why": "round 40: no change to reread.py, re-signed because the plan and the requirement table moved"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 41: the reading spec moved into the tree; re-signed to the new files"
         }
       ],
       "id": "R85",
@@ -3092,7 +3096,7 @@
       "requirement": "Round 29 fixed an unanchored round number, round 32 an unanchored census keyword, round 33 an unanchored act word; each correction changed the headline number after the previous one had already been quoted. release/reread.py makes a change of instrument visible as a change: it loads a classifier from its source blob (not from the tree), reads the same git log with the old one and the new one, and writes both readings plus their delta to release/rereads.jsonl. release/loop.py's --check refuses an instrument whose sha256 is not the one the last record was made with, so the reading can only change through a record, and a record whose two readings do not match the log at the record's own commit is refused, because the log keeps growing and a record that had to match today's HEAD would rot by the next commit (the chasing-the-tree mistake of round 30). converge.py runs the check as a step with no writer, because a re-read is a human act taken when the instrument moves",
       "review_scope": "nine self-checks: a classifier imports from source text; two instruments give two readings over one log; the anchored reading counts what the old one over-counted; no record is refused rather than passed; a first record carries a reading and no before; a record made against this tree passes; a reading that cannot be what the log says is refused; a record pinned to an older commit still passes after the log has grown; and a record pinned to a commit nobody holds is refused by name. The first real record reads the log as of 8233b8f with two classifiers: 64.3% (unanchored, dc51c0b) against 44.2% (anchored), 224 commits, a delta of minus 20.1 points, split by kind",
       "reviewed_on": "2026-12-09",
-      "sha256": "a55a802be94369404cadca7068603609a6d8348331939b94e1770b1b72aebe36",
+      "sha256": "9b7aac3ddbfb4c11cdfc07833fef26840fa8660668bf59bb182b71bd5005271c",
       "status": "EXPERIMENTAL",
       "task": "the instrument was corrected three times in five rounds, and every time the new number arrived as if it were a discovery",
       "verdict": "UNVERIFIED",
@@ -3159,6 +3163,10 @@
         {
           "on": "2026-12-09",
           "why": "round 40: no change to reread.py, re-signed because the plan and the requirement table moved"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 41: the reading spec moved into the tree; re-signed to the new files"
         }
       ],
       "id": "R87",
@@ -3166,7 +3174,7 @@
       "requirement": "Rounds 34 and 35 made a reading traceable: it names the commit it was taken at, the file that quotes it names the record. Neither showed the reading survives leaving the tree it was taken in. retake() makes a fresh clone of the repository in a temporary directory, checks out the record's own commit there, loads release/loop.py from that commit's blob, reads that commit's log, and refuses when closed rounds, commits, overhead commits or the share differ from the record by any amount. It runs as part of release/reread.py --check, so converge and CI take every reading a second time in a checkout the instrument did not run in. A record that names no commit is refused rather than skipped: there is nothing to re-take. This rules out a reading that depended on the working tree's state. It does not rule out a mistake in the instrument itself, and the requirement says so instead of letting the re-take read as external verification",
       "review_scope": "fourteen self-checks, three of them new and proved on a repository built for them: a reading re-taken in a fresh clone agrees with itself; the same reading with five commits added does not survive and is refused by name; a record with no commit to re-take is refused. The check also runs deep on this tree against the last record, which is pinned to e3a386a — the published history has to hold that commit for the clone to reproduce anything, and that is the same refusal a checkout without the commit gets",
       "reviewed_on": "2026-12-09",
-      "sha256": "a55a802be94369404cadca7068603609a6d8348331939b94e1770b1b72aebe36",
+      "sha256": "9b7aac3ddbfb4c11cdfc07833fef26840fa8660668bf59bb182b71bd5005271c",
       "status": "EXPERIMENTAL",
       "task": "every reading in the tree was taken exactly once, in the tree that wrote it, so nothing showed it was a measurement rather than a property of that working directory",
       "verdict": "UNVERIFIED",
@@ -3200,6 +3208,10 @@
         {
           "on": "2026-12-09",
           "why": "round 40: no change to reread.py, re-signed because the plan and the requirement table moved"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 41: the reading spec moved into the tree; re-signed to the new files"
         }
       ],
       "id": "R88",
@@ -3207,7 +3219,7 @@
       "requirement": "Round 36 made a reading re-takeable in a second checkout, which left one hole: two checkouts agreeing proves nothing if the history they agree on is not the one the reading was taken from. A commit id covers its parents, so a rewrite behind it changes it — but the record only ever named the commit, never the list of commits read. Now --emit writes log {digest, commits, first}: a sha256 over the ordered commit ids the reading was taken from, ids only, because the subjects and times are what the classifier reads and a digest over them would be a digest over the answer. --check refuses a record with no log digest, and refuses one whose history at the pinned commit no longer hashes to it; retake() compares the clone's digest too, so the second checkout cannot certify a rewritten log",
       "review_scope": "seventeen self-checks, three of them new: the same history hashes the same; a rewritten commit changes the digest although the log's shape does not; and the digest is over ids, so edited subjects alone are not a different history. Checked on this tree against the record pinned at af28ae1: the log there has 950 commits and hashes to 03ffb01abe2cac00, and the check now refuses a record that does not carry it — the record before this round is refused by name, which is the gate proving itself on real data rather than on a fixture",
       "reviewed_on": "2026-12-09",
-      "sha256": "a55a802be94369404cadca7068603609a6d8348331939b94e1770b1b72aebe36",
+      "sha256": "9b7aac3ddbfb4c11cdfc07833fef26840fa8660668bf59bb182b71bd5005271c",
       "status": "EXPERIMENTAL",
       "task": "a record pinned a commit by name, and a name survives a rewrite: amend the history behind it and both the tree and a fresh clone read the rewritten log and agree with each other",
       "verdict": "UNVERIFIED",
@@ -3237,6 +3249,10 @@
         {
           "on": "2026-12-09",
           "why": "round 40: no change to reread.py, re-signed because the plan and the requirement table moved"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 41: the reading spec moved into the tree; re-signed to the new files"
         }
       ],
       "id": "R89",
@@ -3244,7 +3260,7 @@
       "requirement": "Round 37 pinned the log by digest and the pin failed in CI on its first run. The record said 237 commits at af28ae1 and the checkout read 32; the check reported a history that had been rewritten behind the reading. Nothing had been rewritten. The reading had been taken in a shallow copy of this repository — 954 of the 2520 commits the published history holds — and a shallow copy's log is a prefix of the real one, so every number taken from it was small, self-consistent, and wrong. Two checkouts agreeing cannot see this: they agreed because both were short, or because the short one never disagreed with itself. reread.py now asks git rev-parse --is-shallow-repository, and when a record disagrees AND the checkout is shallow it says the log is truncated rather than accusing the history. retake() no longer clones by path either: CI checks out a commit and leaves no branch or remote ref, and a clone of a ref-less repository is empty, which is the second way this check failed. The second checkout is a fresh repo with the named commit fetched into it, and it refuses to read a shallow one. The record taken in the shallow copy is withdrawn into release/rereads-withdrawn.jsonl rather than amended: it was never a reading of this history",
       "review_scope": "seventeen self-checks still pass, and the two things this round changed were checked against the shapes that produced them rather than against fixtures: the shallow copy that took the bad reading (git clone --depth 40) now yields the truncation line and not the rewrite line, and a repository with every ref deleted (which is what a CI checkout is) yields a second checkout that reads the same numbers. In the complete history the re-taken record reads 23 closed rounds, 2516 commits and 46.0% overhead, against the withdrawn record's 23 rounds, 237 commits and 46.5% — the same ratio from a log an eleventh the size, which is the clearest evidence that the ratio was never measuring the whole history",
       "reviewed_on": "2026-12-09",
-      "sha256": "a55a802be94369404cadca7068603609a6d8348331939b94e1770b1b72aebe36",
+      "sha256": "9b7aac3ddbfb4c11cdfc07833fef26840fa8660668bf59bb182b71bd5005271c",
       "status": "EXPERIMENTAL",
       "task": "a truncated log reads exactly like a rewritten one: fewer commits, a different digest, and nothing in the numbers to say which",
       "verdict": "UNVERIFIED",
@@ -3270,6 +3286,10 @@
         {
           "on": "2026-12-09",
           "why": "round 40: no change to reread.py, re-signed because the plan and the requirement table moved"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 41: the reading spec moved into the tree; re-signed to the new files"
         }
       ],
       "id": "R90",
@@ -3277,7 +3297,7 @@
       "requirement": "A digest over commit ids says which commits were read; it cannot say the log began at the beginning, because a prefix of a log is also a list of ids and hashes to something. Round 37 shipped that hole and CI walked into it. roots() now reads `git rev-list --max-parents=0`, which is where a history starts and what a cut copy cannot fake: one history has one root, and a history cut at three places reports three roots. --emit writes log.roots; --check refuses a record that does not name them, and root_problem() separates four cases that all used to read as 'the history changed': the same root, a history that starts elsewhere (a different log), many roots (a graft), and a shallow copy, which is truncation and not a rewrite. retake() compares the clone's roots too, so the second checkout cannot certify a log that starts somewhere else. The CI step that completes the history stopped swallowing its own failure with `|| echo`: a history that cannot be completed is red, and so is a checkout that still answers 'shallow' after trying",
       "review_scope": "twenty-two self-checks, five of them new and all five on the pure judgement rather than on a fixture that would agree with the code that made it: a record with no roots is refused; the same root passes; a history starting elsewhere is named as a different log; three roots are named as a graft; and the same three roots with the shallow marker set are named as truncation. On this tree the gate bit immediately and on real data: the record written in round 37 carries no roots and is now refused by name, which is the only evidence that a gate was ever closed",
       "reviewed_on": "2026-12-09",
-      "sha256": "a55a802be94369404cadca7068603609a6d8348331939b94e1770b1b72aebe36",
+      "sha256": "9b7aac3ddbfb4c11cdfc07833fef26840fa8660668bf59bb182b71bd5005271c",
       "status": "EXPERIMENTAL",
       "task": "round 37 asked git whether this checkout is shallow, which answers a question about the copy and not about the log: a reader holding a short copy that does not know it is short gets no warning at all",
       "verdict": "UNVERIFIED",
@@ -3299,6 +3319,10 @@
         {
           "on": "2026-12-09",
           "why": "round 40: no change to reread.py, re-signed because the plan and the requirement table moved"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 41: the reading spec moved into the tree; re-signed to the new files"
         }
       ],
       "id": "R91",
@@ -3306,7 +3330,7 @@
       "requirement": "A recorded reading travels as prose: '23 closed rounds, 46.0% overhead' is a sentence a reader can believe or not, and cannot compute. The four things somebody else needs in order to disagree are now one line — orb-read <commit12> <root12> <digest16> <count> — written into the record as its credential, derived by badge() from the record's own log fields and never typed, so the line and the file cannot be two different claims. badge_problem() refuses a record with no credential, a line that is not that shape, and a line that disagrees with the record's log. retake() re-derives the credential from the second checkout, which is what makes it a line another copy produces rather than one this copy asserts. The line is printed by --emit on its own line, and the docs give three commands that recompute it from a fresh clone with nothing but git and python3",
       "review_scope": "twenty-six self-checks, four of them new on the pure judgement: a record's own credential is accepted; a record with none is refused; a line whose digest disagrees with the record is refused; a line of the wrong shape is refused. On this tree the gate bit immediately on real data — the record written in round 38 has no credential and is refused by name. The reproduction commands in docs/render-order.md were run on this machine against the record they describe, and gave the same digest16 and count the credential carries",
       "reviewed_on": "2026-12-09",
-      "sha256": "a55a802be94369404cadca7068603609a6d8348331939b94e1770b1b72aebe36",
+      "sha256": "9b7aac3ddbfb4c11cdfc07833fef26840fa8660668bf59bb182b71bd5005271c",
       "status": "EXPERIMENTAL",
       "task": "every claim this repository makes about its own loop is checkable here, by this instrument, on this machine — and the boundary was written down in prose that nobody outside could re-run",
       "verdict": "UNVERIFIED",
@@ -3320,6 +3344,10 @@
         {
           "on": "2026-12-09",
           "why": "round 40: the credential is recomputed by a second implementation that imports nothing from the first, in the plan and again in CI on its own"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 41: the reading spec moved into the tree; re-signed to the new files"
         }
       ],
       "id": "R92",
@@ -3327,11 +3355,36 @@
       "requirement": "Round 39 made a reading portable, and left the obvious hole: the line was produced and checked by the same file. release/recompute.py now recomputes commit, root, digest16 and count from git, importing nothing from release/reread.py, and names the field that disagrees instead of saying the two differ. It sits in converge.STEPS between reread and manifest with no writer, and CI runs it twice over — once as a plan step, once as its own workflow step that does not go through converge at all. The boundary is written into the file rather than assumed: a second implementation catches mistakes in the doing, never in the rule, so a bad definition shared by both is invisible to both",
       "review_scope": "six self-checks: a matching credential passes; a wrong count and a wrong root are each named as that field; a line of the wrong shape and an empty credential are refused before any field is compared; and the record in this tree recomputes to its own credential under this implementation. On the real record the two implementations land on the same line, orb-read 87926784b994 ec302a18714c 0208bc4da300e7fc 2535",
       "reviewed_on": "2026-12-09",
-      "sha256": "903a5a1809863ef37a534d6febca1a11fe634c3dc54db8e853744a4f5fc345ab",
+      "sha256": "a10295d00318e751289232c682b94ba85e7e1507fee4761e5204dbf0b6e07719",
       "status": "EXPERIMENTAL",
       "task": "a credential that only one implementation can compute is a format, not a check: the same code run twice agrees with itself by construction",
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator, this machine, two implementations. Both were written by the same operator against the same definition, so agreement rules out a slip and not a misreading; no third party has run either",
+      "verified_on": "2026-12-09"
+    },
+    {
+      "command": "python release/recompute.py --selftest",
+      "deliverable": "release/reading_spec.py",
+      "history": [
+        {
+          "on": "2026-12-09",
+          "why": "round 41: the rule moves out of the two implementations into the tree, and a spec whose bytes changed without a signed line is refused"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 41: the reading spec moved into the tree; re-signed to the new files"
+        }
+      ],
+      "id": "R93",
+      "outcome": "O4",
+      "requirement": "release/reading-spec.json now says what a reading is — the commit prefix, the root command and its order, the count, and for the digest the algorithm, the input, the join character, the encoding and the shown width. release/reading_spec.py loads it, and refuses a spec whose bytes changed without a new line in reading-spec-history.jsonl, or a history line with no reason, which is the same discipline a requirement gets when its deliverable moves. Both implementations read that rule instead of holding one: reread.py hashes with the algorithm the spec names, and recompute.py takes the shown width from the spec rather than hard-coding 16, so a spec that says twenty digits changes both without touching either. A record carries log.spec, and one taken under another version is refused by name rather than compared",
+      "review_scope": "four self-checks in recompute.py and one in reread.py are on this: a record under another spec version is refused rather than compared; a record that does not name its version is refused; the shown width is taken from the spec; and the spec's own history must match its bytes. On this tree the gate bit on real data — every record written before round 41 predates the spec and was refused for not naming the version it was taken under, which is why the record was taken again rather than edited",
+      "reviewed_on": "2026-12-09",
+      "sha256": "adf8cda473617a2f51d61c70402a1b5df5d9221060be08da9637244a55397c9d",
+      "status": "EXPERIMENTAL",
+      "task": "two implementations agreed about the numbers and could not disagree about the rule: each carried its own copy of it, so agreement was agreement about the copies",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine. The spec is now one file that both implementations obey, so a mistake in the rule is a mistake in both — the two-implementation check no longer covers the definition, and it never really did; this round only stops the two copies from drifting apart silently",
       "verified_on": "2026-12-09"
     }
   ],
