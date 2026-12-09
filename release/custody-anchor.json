@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-09",
+  "roles": {
+    "answering": {
+      "count": 1,
+      "head": "f4b6c2a3ea51e81887b4ae807269ec4fd7c04317b0dbf0582efdff1a46c0498f",
+      "kid": "ed25519:658a2ae150e0cbd5"
+    },
+    "standing": {
+      "count": 1,
+      "head": "54091ef801c31bb0921e4b351818e2defbc25ec6e7ea92a9c4bcea5eda2d7f33",
+      "kid": "ed25519:40970108745af73b"
+    }
+  },
+  "sigs": {
+    "answering": {
+      "alg": "ed25519",
+      "key_id": "ed25519:658a2ae150e0cbd5",
+      "sig": "UcEZ3cyecUtJC6KLGSfZB1IcY5Sp1LBiExSMZddB7cczjPuz7BiLhY2Y1kPv7kcdZqjW/NJd1BkYta6Q2EAMDA==",
+      "signs": "anchor|answering=<count>:<head>|standing=<count>:<head>|at|until"
+    },
+    "standing": {
+      "alg": "ed25519",
+      "key_id": "ed25519:40970108745af73b",
+      "sig": "evdCQIxe3cPTZFXg/IjOCz6tCSbZHGvlb5qjPj4gQea0ivcHIFw+L3VqKgiMKNXR8kIsTWu8bqHXFcUSkisnAQ==",
+      "signs": "anchor|answering=<count>:<head>|standing=<count>:<head>|at|until"
+    }
+  },
+  "until": "2027-12-09"
+}

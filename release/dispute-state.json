@@ -1,4 +1,16 @@
 {
+  "anchor": {
+    "at": "2026-12-09",
+    "heads": {
+      "answering": "f4b6c2a3ea51e818",
+      "standing": "54091ef801c31bb0"
+    },
+    "lines": {
+      "answering": 1,
+      "standing": 1
+    },
+    "until": "2027-12-09"
+  },
   "as_of": "orb-read 7fcd2ee6acc2 ec302a18714c eaf62f430689b27f 2641",
   "changed_lines": {
     "added": 0,

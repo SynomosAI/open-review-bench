@@ -71,6 +71,11 @@ CUSTODY_SIGNS = "role|kid|holder|from|at|until"
 # nobody is signing every week, short enough that a departed holder is noticed within a year.
 MAX_DAYS = 365
 
+# Round 58: a signed statement of how long the chain is and what its head hashes to, made by both keys.
+ANCHOR = os.path.join(ROOT, "release", "custody-anchor.json")
+
+ANCHOR_SIGNS = "anchor|answering=<count>:<head>|standing=<count>:<head>|at|until"
+
 
 def key_id(pub):
     from cryptography.hazmat.primitives import serialization
@@ -305,6 +310,178 @@ def chain_problems(rows, resolve=None, as_of=None):
     return out
 
 
+def role_rows(rows, role):
+    return [r for r in rows if str(r.get("role") or "").strip() == role]
+
+
+def chain_head(rows, role):
+    """sha256 over every signed message of one role, in order: the whole chain, not only its last line.
+
+    Hashing only the last line would let an earlier line be rewritten while the head stayed the same; the
+    head is what a reader compares, so it has to cover everything the reader is being asked to accept.
+    """
+    blob = "".join(line_message(r) + "\n" for r in role_rows(rows, role))
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+
+def anchor_message(a):
+    """The bytes both keys sign: how many lines each role has, the head of each, and the two days."""
+    roles = a.get("roles") if isinstance(a.get("roles"), dict) else {}
+    body = []
+    for role in ROLES:
+        r = roles.get(role) if isinstance(roles.get(role), dict) else {}
+        body.append("%s=%s:%s" % (role, r.get("count"), r.get("head")))
+    return "anchor|%s|%s|%s" % ("|".join(body), str(a.get("at") or "").strip(),
+                                str(a.get("until") or "").strip())
+
+
+def anchor_of(rows, at=None, until=None):
+    """The unsigned statement: this is how much chain there is today. Two keys have to agree to it."""
+    import datetime
+    at = str(at or today()).strip()
+    d = _day(at) or datetime.date.today()
+    until = str(until or (d + datetime.timedelta(days=MAX_DAYS)).isoformat()).strip()
+    roles = {}
+    for role in ROLES:
+        cur = current(rows, role)
+        roles[role] = {"count": len(role_rows(rows, role)),
+                       "head": chain_head(rows, role),
+                       "kid": str((cur or {}).get("kid") or "")}
+    return {"at": at, "until": until, "roles": roles}
+
+
+def sign_anchor(anchor, answering_priv, standing_priv):
+    """Both keys sign the same bytes. One custodian's anchor is a note to himself about his own file."""
+    import base64 as b64
+    a = json.loads(json.dumps(anchor))
+    a["sigs"] = {}
+    for role, priv in (("answering", answering_priv), ("standing", standing_priv)):
+        a["sigs"][role] = {"alg": "ed25519", "key_id": key_id(priv.public_key()), "signs": ANCHOR_SIGNS,
+                           "sig": b64.b64encode(priv.sign(anchor_message(a).encode("utf-8"))).decode("ascii")}
+    return a
+
+
+def load_anchor(path=None):
+    path = path or ANCHOR
+    if not os.path.exists(path):
+        return None
+    try:
+        return json.load(io.open(path, encoding="utf-8"))
+    except ValueError as e:
+        raise SystemExit("the anchor at %s does not parse: %s" % (path, e))
+
+
+def anchor_problems(rows, anchor, resolve=None, as_of=None):
+    """Every objection to the anchor, given the chain as it stands.
+
+    This is the answer to the hole round 57 named: a chain whose length nobody outside remembers can be
+    shortened by deleting its last line, and every remaining line still verifies. An anchor is that
+    memory -- two keys saying how many lines there were and what they hashed to -- so a shorter chain is
+    not a smaller truth, it is a disagreement with something two parties signed.
+    """
+    from cryptography.exceptions import InvalidSignature
+    out = []
+    if not isinstance(anchor, dict):
+        return ["the tree publishes no anchor for the custody chain: a reader who is handed fewer lines "
+                "than there were has nothing to compare them with, so deleting the last line leaves a "
+                "shorter chain that verifies line by line and says less than it used to"]
+    res = resolve or resolver()
+    as_of = str(as_of or today()).strip()
+    at = str(anchor.get("at") or "").strip()
+    until = str(anchor.get("until") or "").strip()
+    d_at, d_until = _day(at), _day(until)
+    if d_at is None:
+        out.append("the anchor is dated %r, and an anchor with no day cannot be placed against the lines "
+                   "it claims to cover" % at)
+    if d_until is None:
+        out.append("the anchor never says when it stops speaking (%r): an anchor that is true forever is "
+                   "an anchor nobody has to renew, which is the hole it was written to close" % until)
+    elif d_at is not None:
+        if d_until < d_at:
+            out.append("the anchor ends on %s, before it was written on %s" % (until, at))
+        elif (d_until - d_at).days > MAX_DAYS:
+            out.append("the anchor would speak for %d days (%s to %s), past the %d this tree allows"
+                       % ((d_until - d_at).days, at, until, MAX_DAYS))
+        if d_until < _day(as_of):
+            out.append("the anchor stopped speaking on %s, and the day being asked about is %s: the chain "
+                       "may have grown or been rewritten since, and nobody has said so" % (until, as_of))
+    roles = anchor.get("roles") if isinstance(anchor.get("roles"), dict) else {}
+    sigs = anchor.get("sigs") if isinstance(anchor.get("sigs"), dict) else {}
+    declared = {role: str((sigs.get(role) or {}).get("key_id") or "").strip()
+                if isinstance(sigs.get(role), dict) else "" for role in ROLES}
+    if declared["answering"] and declared["answering"] == declared["standing"]:
+        out.append("the anchor names %s for both roles: two signatures from one key are one custodian "
+                   "agreeing with himself about his own chain" % declared["standing"])
+    signed_by = {}
+    for role in ROLES:
+        cur = current(rows, role)
+        rec = roles.get(role) if isinstance(roles.get(role), dict) else None
+        if rec is None:
+            out.append("the anchor says nothing about how much %s chain it covers: half an anchor leaves "
+                       "one chain free to be shortened" % role)
+            continue
+        try:
+            want = int(rec.get("count"))
+        except (TypeError, ValueError):
+            want = None
+        have = len(role_rows(rows, role))
+        head = chain_head(rows, role)
+        if want is None:
+            out.append("the anchor gives the %s length as %r, which is not a number of lines"
+                       % (role, rec.get("count")))
+        elif have < want:
+            out.append("the %s chain holds %d line(s) and the anchor two keys signed covers %d: the record "
+                       "you were given is shorter than the one that was signed for, so at least one line "
+                       "was taken out after it was written" % (role, have, want))
+        elif have > want:
+            out.append("the %s chain holds %d line(s) and the anchor covers %d: %d line(s) arrived after "
+                       "the anchor was signed, so the way the chain got longer is not something anybody "
+                       "outside has signed for" % (role, have, want, have - want))
+        elif str(rec.get("head") or "").strip() != head:
+            out.append("the %s chain is the length that was anchored and not the chain: the anchor signed "
+                       "head %s and these lines hash to %s, so a line was rewritten in place"
+                       % (role, str(rec.get("head") or "")[:16], head[:16]))
+        if cur is not None and d_at is not None:
+            line_at = _day(cur.get("at"))
+            if line_at is not None and line_at > d_at:
+                out.append("the anchor is dated %s and the last %s line is dated %s: an anchor cannot cover "
+                           "a line that was written after it" % (at, role, cur.get("at")))
+        s = sigs.get(role) if isinstance(sigs.get(role), dict) else {}
+        if not str(s.get("sig") or "").strip():
+            out.append("the anchor carries no signature from the %s role: an anchor signed by one custodian "
+                       "is that custodian's note to himself about his own file" % role)
+            continue
+        pub, err = res(cur) if cur else (None, "no line holds the %s role" % role)
+        if pub is None:
+            out.append("the anchor's %s signature cannot be checked: %s" % (role, err))
+            continue
+        if str(s.get("key_id") or "").strip() != key_id(pub):
+            out.append("the anchor is signed for the %s role by %r and the chain leaves that role with %r"
+                       % (role, str(s.get("key_id") or "")[:40], key_id(pub)))
+            continue
+        try:
+            pub.verify(base64.b64decode(s.get("sig")), anchor_message(anchor).encode("utf-8"))
+        except (InvalidSignature, ValueError):
+            out.append("the anchor's %s signature does not hold over these counts and heads: either the "
+                       "anchor was edited after it was signed or it describes a different chain" % role)
+            continue
+        signed_by[role] = str(s.get("key_id") or "").strip()
+    if len(signed_by) == 2 and signed_by["answering"] == signed_by["standing"]:
+        out.append("the anchor is signed twice by %s: two signatures from one key are one custodian "
+                   "agreeing with himself" % signed_by["standing"])
+    return out
+
+
+def anchor_summary(anchor):
+    """The small part of the anchor that goes into a rendered state, so a stale state is visible."""
+    if not isinstance(anchor, dict):
+        return None
+    roles = anchor.get("roles") if isinstance(anchor.get("roles"), dict) else {}
+    return {"at": str(anchor.get("at") or ""), "until": str(anchor.get("until") or ""),
+            "lines": {role: (roles.get(role) or {}).get("count") for role in ROLES},
+            "heads": {role: str((roles.get(role) or {}).get("head") or "")[:16] for role in ROLES}}
+
+
 def live(rows, role, as_of=None):
     """The line that holds `role` on `as_of`, or None if the role has run out of renewals."""
     cur = current(rows, role)
@@ -512,6 +689,44 @@ def selftest():
           any("nothing to renew" in p for p in chain_problems(
               [line("stand", "standing", "Steven Zhao", renews=True)], res)))
 
+        # Round 58: the chain's length and head, stated by both keys, so a shorter chain is a disagreement
+        # rather than a smaller truth.
+        a0 = sign_anchor(anchor_of(base, at="2026-12-09", until="2027-12-09"),
+                         keys["answer"][0], keys["stand"][0])
+        c("an anchor signed by both keys over the chain as it stands is accepted",
+          anchor_problems(base, a0, res, "2026-12-09") == [])
+        c("the anchor states a length and a head for each role separately",
+          anchor_summary(a0)["lines"] == {"answering": 1, "standing": 1}
+          and len(anchor_summary(a0)["heads"]["standing"]) == 16)
+        c("a chain with its last line deleted disagrees with the anchor",
+          any("shorter than the one that was signed" in p for p in anchor_problems([base[0]], a0, res)))
+        c("a line rewritten in place keeps the length and changes the head",
+          any("rewritten in place" in p for p in anchor_problems(
+              [base[0], dict(base[1], holder="Somebody Else")], a0, res)))
+        c("a line added after the anchor is refused until somebody anchors it",
+          any("arrived after the anchor" in p for p in anchor_problems(base + [renew], a0, res)))
+        c("an anchor signed by one key only is refused",
+          any("no signature from the standing role" in p for p in anchor_problems(
+              base, dict(a0, sigs={"answering": a0["sigs"]["answering"]}), res)))
+        c("an anchor signed twice by one key is one custodian agreeing with himself",
+          any("agreeing with himself" in p for p in anchor_problems(
+              base, dict(a0, sigs={"answering": a0["sigs"]["answering"],
+                                   "standing": a0["sigs"]["answering"]}), res)))
+        c("an anchor whose second signature is the wrong key's is refused",
+          any("the chain leaves that role with" in p for p in anchor_problems(
+              base, dict(a0, sigs={"answering": a0["sigs"]["answering"],
+                                   "standing": a0["sigs"]["answering"]}), res)))
+        c("an anchor edited after signing no longer holds",
+          any("does not hold over these counts" in p for p in anchor_problems(
+              base, dict(a0, until="2027-12-01"), res)))
+        c("an anchor with no end date is refused",
+          any("never says when it stops" in p for p in anchor_problems(
+              base, dict(a0, until=""), res)))
+        c("an anchor that has run out is refused",
+          any("stopped speaking on" in p for p in anchor_problems(base, a0, res, "2027-12-10")))
+        c("a tree that publishes no anchor is refused",
+          any("publishes no anchor" in p for p in anchor_problems(base, None, res)))
+
         # The gate a signer passes: the role's last line, and nothing else.
         try:
             require_custodian("standing", base[1]["kid"], rows=base, as_of="2026-12-09")
@@ -538,6 +753,12 @@ def selftest():
     return 0 if all(ok for _n, ok in checks) else 1
 
 
+def load_priv(path):
+    from cryptography.hazmat.primitives import serialization
+    with open(path, "rb") as f:
+        return serialization.load_pem_private_key(f.read(), password=None)
+
+
 def main(argv):
     if "--selftest" in argv:
         return selftest()
@@ -553,16 +774,58 @@ def main(argv):
         if _day(as_of) is None:
             raise SystemExit("--as-of %r is not a day: write it as YYYY-MM-DD" % as_of)
     rows = rows_from()
+    if "--anchor" in argv:
+        def arg(name):
+            if name not in argv or argv.index(name) + 1 >= len(argv):
+                raise SystemExit("%s needs a path: an anchor has to be signed by both keys, and a missing "
+                                 "one would be filled in by whichever key was to hand" % name)
+            return argv[argv.index(name) + 1]
+        apath, spath = arg("--answering-key"), arg("--standing-key")
+        if os.path.abspath(apath) == os.path.abspath(spath):
+            raise SystemExit("--answering-key and --standing-key are the same file: two signatures from one "
+                             "key are one custodian agreeing with himself about his own chain")
+        bad = chain_problems(rows, as_of=as_of)
+        if bad:
+            print("  BROKEN " + bad[0])
+            print("refusing to anchor a chain that does not hold: an anchor over a broken chain signs for "
+                  "the breakage")
+            return 1
+        until = None
+        if "--until" in argv:
+            i = argv.index("--until")
+            until = argv[i + 1] if i + 1 < len(argv) else None
+            if _day(until) is None:
+                raise SystemExit("--until %r is not a day: write it as YYYY-MM-DD" % until)
+        a = sign_anchor(anchor_of(rows, at=as_of, until=until), load_priv(apath), load_priv(spath))
+        problems = anchor_problems(rows, a, as_of=as_of)
+        if problems:
+            for p in problems:
+                print("  BROKEN " + p)
+            return 1
+        io.open(ANCHOR, "w", encoding="utf-8", newline="\n").write(
+            json.dumps(a, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+        print("anchored %d + %d line(s) until %s, signed by both keys: %s"
+              % (a["roles"]["answering"]["count"], a["roles"]["standing"]["count"], a["until"], ANCHOR))
+        return 0
     if "--show" in argv:
         s = summary(rows, as_of)
         print(json.dumps(s, ensure_ascii=False, indent=1, sort_keys=True))
         return 0
     bad = chain_problems(rows, as_of=as_of)
+    anchor = load_anchor()
+    bad += anchor_problems(rows, anchor, as_of=as_of)
     for b in bad:
         print("  BROKEN " + b)
     s = summary(rows, as_of)
-    print("%d problem(s); %d line(s), keys split: %s, holders split: %s, speaking on %s"
-          % (len(bad), s["lines"], s["keys_split"], s["holders_split"], as_of or today()))
+    if anchor:
+        print("%d problem(s); %d line(s), keys split: %s, holders split: %s, speaking on %s; anchored %s "
+              "until %s at %d + %d line(s)"
+              % (len(bad), s["lines"], s["keys_split"], s["holders_split"], as_of or today(),
+                 anchor.get("at"), anchor.get("until"), (anchor.get("roles") or {}).get("answering", {}).get("count") or 0,
+                 (anchor.get("roles") or {}).get("standing", {}).get("count") or 0))
+    else:
+        print("%d problem(s); %d line(s), keys split: %s, holders split: %s, speaking on %s; no anchor"
+              % (len(bad), s["lines"], s["keys_split"], s["holders_split"], as_of or today()))
     return 1 if bad else 0
 
 

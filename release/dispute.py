@@ -854,6 +854,9 @@ def render(today=None):
     # an arrangement that has ended.
     cust = custody_module()
     st["custody"] = cust.summary(cust.rows_from())
+    # Round 58: and the anchor it was written under. The chain can be shortened without the state noticing,
+    # because the state is about the chain it read; the anchor is what says how long that chain was.
+    st["anchor"] = cust.anchor_summary(cust.load_anchor())
     io.open(STATE, "w", encoding="utf-8", newline="\n").write(
         json.dumps(st, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
     parts = cred.split()
@@ -881,6 +884,8 @@ def check():
     cust = custody_module()
     crows = cust.rows_from()
     out.extend(cust.chain_problems(crows))
+    anchor = cust.load_anchor()
+    out.extend(cust.anchor_problems(crows, anchor))
     now = cust.summary(crows)
     if now["answering"] == now["standing"]:
         out.append("one key holds both the answering and the standing role (%s): the two jobs the last two "
@@ -911,6 +916,12 @@ def check():
                    "changed, and a state that still describes the old arrangement is a document about a "
                    "repository that no longer exists"
                    % (st.get("custody"), now))
+    # Round 58: and under the same anchor. A state rendered against a nine-line chain and read beside a
+    # seven-line one is a document about a shorter chain than the one it was written for.
+    if st.get("anchor") != cust.anchor_summary(anchor):
+        out.append("the state was written under anchor %r and the anchor in the tree is %r: the chain it "
+                   "describes is not the chain that was signed for" % (st.get("anchor"),
+                                                                       cust.anchor_summary(anchor)))
     return out
 
 
@@ -1207,6 +1218,17 @@ def selftest():
     except SystemExit as e:
         c("past the end date the right key no longer signs as the standing role",
           "stopped speaking" in str(e))
+
+    # Round 58: how long the chain is, and what it hashes to, signed by both keys -- so a chain with its
+    # last line deleted is a disagreement with something two parties signed rather than a smaller chain.
+    anchor = cust.load_anchor()
+    c("the anchor in the tree covers the chain that is in the tree",
+      anchor is not None and cust.anchor_problems(crows, anchor) == [])
+    c("the anchor carries a signature from each of the two roles, and they differ",
+      sorted((anchor.get("sigs") or {}).keys()) == ["answering", "standing"]
+      and anchor["sigs"]["answering"]["key_id"] != anchor["sigs"]["standing"]["key_id"])
+    c("the state a render writes carries the anchor it was written under",
+      "anchor" in json.load(io.open(STATE, encoding="utf-8")))
 
     # Round 50: naming a document and reading it are different claims, so the answer says what each
     # piece did to the conclusion. Two outcomes, and a "changed" that points at nothing is refused.

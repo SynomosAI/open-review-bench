@@ -364,6 +364,7 @@ def check_ledger(ledger_path, key_path, rev_path=None, today=None, standing_pub_
     cpath = custody_path or default_custody_path(key_path)
     if os.path.exists(cpath):
         facts.extend(custody_facts(cpath, kid, standing_pub_path, key_path, as_of=today))
+        facts.extend(anchor_facts(cpath, as_of=today))
     return facts, len(settled)
 
 
@@ -375,6 +376,11 @@ CUSTODY_ROLES = ("answering", "standing")
 # Round 57: the longest a custody line may speak for its role. Written here a second time on purpose: a
 # reader who trusts only this file should not have to trust the number in the file that wrote the chain.
 CUSTODY_MAX_DAYS = 365
+
+# Round 58: the anchor -- how many lines each role had, and what they hashed to, signed by both keys.
+# Written a third time here: a chain that says how long it is proves nothing, because a chain can be
+# shortened and still be internally consistent.
+ANCHOR_NAME = "custody-anchor.json"
 
 
 def default_custody_path(key_path):
@@ -399,6 +405,141 @@ def _custody_day(text):
         return datetime.date(*[int(x) for x in str(text or "").strip().split("-")])
     except (TypeError, ValueError):
         return None
+
+
+def default_anchor_path(custody_path):
+    return os.path.join(os.path.dirname(os.path.abspath(custody_path)), ANCHOR_NAME)
+
+
+def _role_rows(rows, role):
+    return [r for r in rows if str(r.get("role") or "").strip() == role]
+
+
+def _chain_head(rows, role):
+    """The same head the writer computes, assembled here from `custody_message` and nothing else."""
+    blob = "".join(custody_message(r) + "\n" for r in _role_rows(rows, role))
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+
+def anchor_message(a):
+    roles = a.get("roles") if isinstance(a.get("roles"), dict) else {}
+    body = []
+    for role in CUSTODY_ROLES:
+        r = roles.get(role) if isinstance(roles.get(role), dict) else {}
+        body.append("%s=%s:%s" % (role, r.get("count"), r.get("head")))
+    return "anchor|%s|%s|%s" % ("|".join(body), str(a.get("at") or "").strip(),
+                                str(a.get("until") or "").strip())
+
+
+def anchor_facts(custody_path, as_of=None):
+    """What the anchor says the chain was, against the chain you were handed.
+
+    Deleting the last custody line leaves a chain in which every remaining line verifies, every role is
+    named, and both end dates are in the future. Nothing inside the chain can notice, because the chain has
+    no idea how long it used to be. The anchor is that idea, signed by both keys.
+    """
+    from cryptography.hazmat.primitives import serialization
+    apath = default_anchor_path(custody_path)
+    as_of = str(as_of or "").strip() or __import__("datetime").datetime.now().strftime("%Y-%m-%d")
+    facts = []
+    if not os.path.exists(apath):
+        return [{"fact": "the chain is pinned to a length and a head that somebody outside signed",
+                 "ok": False,
+                 "why": "no %s beside %s: a chain with no anchor can lose its last line and still verify "
+                        "line by line, which is the same as saying less while looking the same"
+                        % (ANCHOR_NAME, custody_path)}]
+    try:
+        a = json.load(open(apath, encoding="utf-8"))
+    except Exception as e:
+        return [{"fact": "the anchor can be read", "ok": False, "why": "%s: %s" % (apath, e)}]
+    root = os.path.dirname(os.path.dirname(os.path.abspath(custody_path)))
+    rows = []
+    for line in open(custody_path, encoding="utf-8"):
+        if line.strip():
+            rows.append(json.loads(line))
+
+    roles = a.get("roles") if isinstance(a.get("roles"), dict) else {}
+    sigs = a.get("sigs") if isinstance(a.get("sigs"), dict) else {}
+    told, held = {}, {}
+    for role in CUSTODY_ROLES:
+        r = roles.get(role) if isinstance(roles.get(role), dict) else {}
+        try:
+            told[role] = int(r.get("count"))
+        except (TypeError, ValueError):
+            told[role] = None
+        held[role] = len(_role_rows(rows, role))
+    facts.append({"fact": "the chain is exactly as long as the anchor says it was",
+                  "ok": all(told[role] is not None and told[role] == held[role] for role in CUSTODY_ROLES),
+                  "why": "; ".join("%s: anchor %s, here %d" % (role, told[role], held[role])
+                                   for role in CUSTODY_ROLES)
+                  + ("" if all(told[role] == held[role] for role in CUSTODY_ROLES) else
+                     " -- the record you were given is shorter or longer than the one that was signed for")})
+    heads_ok, heads_why = True, []
+    for role in CUSTODY_ROLES:
+        r = roles.get(role) if isinstance(roles.get(role), dict) else {}
+        want = str(r.get("head") or "").strip()
+        have = _chain_head(rows, role)
+        if want != have:
+            heads_ok = False
+            heads_why.append("%s: anchored %s, these lines hash to %s" % (role, want[:16] or "(none)",
+                                                                          have[:16]))
+    facts.append({"fact": "the chain is the chain that was anchored, line for line",
+                  "ok": heads_ok,
+                  "why": "; ".join(heads_why) if heads_why else
+                  "both heads match over every signed field of every line"})
+
+    sig_why, sig_ok = [], True
+    kids = {}
+    for role in CUSTODY_ROLES:
+        hit = _role_rows(rows, role)
+        if not hit:
+            sig_ok = False
+            sig_why.append("%s: no line to check the signature against" % role)
+            continue
+        last = hit[-1]
+        kids[role] = str(last.get("kid") or "").strip()
+        s = sigs.get(role) if isinstance(sigs.get(role), dict) else {}
+        try:
+            p = str(last.get("key_file") or "").strip()
+            pub = serialization.load_pem_public_key(open(
+                p if os.path.isabs(p) else os.path.join(root, p), "rb").read())
+            if key_id_of(pub) != kids[role]:
+                sig_ok = False
+                sig_why.append("%s: the key file is not the key the line names" % role)
+                continue
+            if str(s.get("key_id") or "").strip() != kids[role]:
+                sig_ok = False
+                sig_why.append("%s: signed for by %r, role held by %r"
+                               % (role, str(s.get("key_id") or "")[:32], kids[role]))
+                continue
+            pub.verify(base64.b64decode(s.get("sig") or ""), anchor_message(a).encode("utf-8"))
+        except Exception:
+            sig_ok = False
+            sig_why.append("%s: the anchor's signature does not hold" % role)
+    declared = {role: str((sigs.get(role) or {}).get("key_id") or "").strip()
+                if isinstance(sigs.get(role), dict) else "" for role in CUSTODY_ROLES}
+    if declared["answering"] and declared["answering"] == declared["standing"]:
+        sig_ok = False
+        sig_why.append("one key signed both halves")
+    facts.append({"fact": "both keys the chain leaves in the roles signed this anchor",
+                  "ok": sig_ok,
+                  "why": "; ".join(sig_why) if sig_why else "answering and standing each signed the same bytes"})
+
+    d_at, d_until = _custody_day(a.get("at")), _custody_day(a.get("until"))
+    day_ok, day_why = True, ""
+    if d_at is None or d_until is None:
+        day_ok, day_why = False, "the anchor is dated %r until %r" % (a.get("at"), a.get("until"))
+    elif d_until < d_at or (d_until - d_at).days > CUSTODY_MAX_DAYS:
+        day_ok, day_why = False, "the anchor spans %s to %s, outside the %d days this tree allows" % (
+            a.get("at"), a.get("until"), CUSTODY_MAX_DAYS)
+    elif d_until < _custody_day(as_of):
+        day_ok, day_why = False, "the anchor stopped speaking on %s and you asked about %s: the chain may " \
+                                 "have changed since nobody renewed it" % (a.get("until"), as_of)
+    else:
+        day_why = "anchored %s, speaking until %s, asked about %s" % (a.get("at"), a.get("until"), as_of)
+    facts.append({"fact": "the anchor itself still speaks on the day you asked about", "ok": day_ok,
+                  "why": day_why})
+    return facts
 
 
 def custody_facts(path, answer_kid, standing_pub_path, key_path, as_of=None):
@@ -880,13 +1021,48 @@ def selftest():
                                   "sig": base64.b64encode(accept.sign(msg)).decode("ascii")}
             return row
 
-        def cc(rows, standing_pub=None, as_of="2026-12-09"):
+        keysof = {}
+
+        def _auto_anchor(rows, as_of):
+            import datetime
+            last_at = "2026-12-09"
+            for r in rows:
+                if str(r.get("at") or "") > last_at:
+                    last_at = str(r.get("at"))
+            at = max(str(as_of), last_at)
+            until = (datetime.date(*[int(x) for x in at.split("-")]) + datetime.timedelta(days=365)).isoformat()
+            return _anchor_with(rows, at, until)
+
+        def _anchor_with(rows, at, until):
+            a = {"at": at, "until": until,
+                 "roles": {role: {"count": len(_role_rows(rows, role)),
+                                  "head": _chain_head(rows, role)} for role in CUSTODY_ROLES}}
+            a["sigs"] = {}
+            for role in CUSTODY_ROLES:
+                hit = _role_rows(rows, role)
+                k = keysof.get(str(hit[-1].get("kid") or "")) if hit else None
+                if k is None:
+                    continue
+                a["sigs"][role] = {"alg": "ed25519", "key_id": key_id_of(k.public_key()),
+                                   "sig": base64.b64encode(k.sign(anchor_message(a).encode("utf-8"))).decode("ascii")}
+            return a
+
+        def cc(rows, standing_pub=None, as_of="2026-12-09", anchor="auto"):
             open(cpath, "w", encoding="utf-8", newline="\n").write(
                 "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in rows))
+            apath = default_anchor_path(cpath)
+            if anchor == "none":
+                if os.path.exists(apath):
+                    os.unlink(apath)
+            else:
+                a = anchor if isinstance(anchor, dict) else _auto_anchor(rows, as_of)
+                open(apath, "w", encoding="utf-8", newline="\n").write(json.dumps(a, sort_keys=True) + "\n")
             put([sign(row)])
             return check_ledger(ledger, pub_path, None, as_of, standing_pub, cpath)[0]
 
         base = [cline(priv, "answering"), cline(spriv, "standing")]
+        keysof[key_id_of(priv.public_key())] = priv
+        keysof[key_id_of(spriv.public_key())] = spriv
         c("a custody chain naming both keys passes the independent verifier", all(f["ok"] for f in cc(base)))
         c("and it says in as many words that one holder holds both",
           any("one holder, two keys" in f["why"] for f in cc(base)))
@@ -901,6 +1077,7 @@ def selftest():
         third = Ed25519PrivateKey.generate()
         open(os.path.join(tmp, "third.pem"), "wb").write(third.public_key().public_bytes(
             serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo))
+        keysof[key_id_of(third.public_key())] = third
         handed = base + [cline(third, "standing", "Lin Wei", src=base[1]["kid"], accept=spriv,
                                key_file="third.pem")]
         c("a handover signed by both sides moves the role and passes when the new key is handed over",
@@ -929,6 +1106,32 @@ def selftest():
         c("a renewal that does not push the end forward is refused",
           not all(f["ok"] for f in cc(
               base + [cline(spriv, "standing", src=base[1]["kid"], until="2027-12-09", renews=True)])))
+
+        # Round 58: the chain's length and head, signed by both keys, so a shorter chain disagrees instead
+        # of quietly saying less.
+        c("a chain with both keys' anchor passes the independent verifier",
+          all(f["ok"] for f in cc(base)))
+        c("and the verifier says which length it was pinned to",
+          any("anchor 1, here 1" in f["why"] for f in cc(base)))
+        long_chain = base + [cline(spriv, "standing", src=base[1]["kid"], until="2028-10-31",
+                                   renews=True, at="2027-11-01")]
+        c("a chain with its last line deleted stops matching its anchor",
+          any(not f["ok"] and "shorter or longer" in f["why"]
+              for f in cc(long_chain[:-1], as_of="2027-12-10",
+                          anchor=_auto_anchor(long_chain, "2027-12-10"))))
+        c("a line rewritten in place keeps the length and changes the head",
+          any(not f["ok"] and "these lines hash to" in f["why"]
+              for f in cc([base[0], cline(spriv, "standing", holder="Somebody Else")],
+                          anchor=_auto_anchor(base, "2026-12-09"))))
+        half_signed = _auto_anchor(base, "2026-12-09")
+        half_signed["sigs"] = {"answering": half_signed["sigs"]["answering"]}
+        c("an anchor signed by only one of the two keys is refused",
+          any(not f["ok"] and "standing" in f["why"] for f in cc(base, anchor=half_signed)))
+        c("a chain with no anchor beside it is refused, and the reason names the missing file",
+          any(not f["ok"] and "no custody-anchor.json" in f["why"] for f in cc(base, anchor="none")))
+        c("an anchor that has run out is refused even when the chain matches it",
+          any(not f["ok"] and "stopped speaking" in f["why"]
+              for f in cc(base, as_of="2027-12-10", anchor=_anchor_with(base, "2026-12-09", "2027-06-01"))))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
