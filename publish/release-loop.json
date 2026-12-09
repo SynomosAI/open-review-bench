@@ -7,18 +7,18 @@
   "taken_at": "7fcd2ee6acc2593e3f3c6696e2729cfc53adfb2d",
   "instrument": "dbcc4c481c2b202d7bfad33d884814c68d1fa6b41b34bb26f1e30c539fb42279"
  },
- "closed_rounds": 26,
- "commits": 359,
- "overhead_commits": 151,
- "overhead_share": 42.1,
+ "closed_rounds": 27,
+ "commits": 373,
+ "overhead_commits": 155,
+ "overhead_share": 41.6,
  "kinds_total": {
-  "work": 208,
-  "bind": 28,
+  "work": 218,
+  "bind": 29,
   "freeze": 8,
-  "census": 68,
-  "render": 47
+  "census": 69,
+  "render": 49
  },
- "tail_commits": 42,
+ "tail_commits": 43,
  "rounds": [
   {
    "round": 13,
@@ -487,6 +487,24 @@
    "tail": 0,
    "tail_renders": 0,
    "after_census": 18
+  },
+  {
+   "round": 51,
+   "commits": 14,
+   "first": 1796821410,
+   "last": 1796821782,
+   "kinds": {
+    "work": 10,
+    "bind": 1,
+    "freeze": 0,
+    "census": 1,
+    "render": 2
+   },
+   "seconds": 372,
+   "overhead": 4,
+   "tail": 1,
+   "tail_renders": 0,
+   "after_census": 0
   }
  ]
 }
