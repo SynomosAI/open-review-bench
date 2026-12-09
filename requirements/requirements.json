@@ -4298,6 +4298,27 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator, this machine: the two real keys and a temporary copy of the chain in the layout its key_file paths are written against, fifteen checks. The tree's chain is clean on 2026-12-09 and holds nobody on 2027-12-10; a renewal signed by the real standing key carries the role past its end; a renewal that does not push the end forward, a renewal that also changes the holder, a self-handover not flagged as a renewal, a line lasting 26,663 days and a line with no end date are each refused with their reason; the signer's gate refuses the right key once the line has run out; the independent verifier reports the same chain as ran out on 2027-12-10 and as speaking on 2026-12-09. The repository's ledger is still zero lines, and this is one operator rehearsing, not an outside test",
       "verified_on": "2026-12-09"
+    },
+    {
+      "command": "python release/standing.py --check",
+      "deliverable": "release/standing.py",
+      "history": [
+        {
+          "on": "2026-12-09",
+          "why": "round 58: the chain's length and head are anchored by both keys, so a chain with its last line removed disagrees with something two parties signed instead of quietly saying less"
+        }
+      ],
+      "id": "R110",
+      "outcome": "O4",
+      "requirement": "the tree publishes release/custody-anchor.json: for each role the number of custody lines and a sha256 head over every signed message of that role in order, plus an at and an until, signed by both keys over anchor|answering=<count>:<head>|standing=<count>:<head>|at|until. A chain shorter than the anchor, a chain longer than the anchor, a chain of the anchored length whose head differs, an anchor dated before the line it covers, an anchor past its end date, an anchor edited after signing, an anchor with one signature, and an anchor signed twice by one key are each refused, by the writer and by the independent verifier, and the absence of an anchor is itself a refusal. The anchor carries the same MAX_DAYS=365 cap and both implementations carry that number themselves",
+      "review_scope": "standing.py self-test 48/48 on generated keys (adds: an anchor accepted, the anchor stating a length and head per role, a deleted last line, a line rewritten in place, a line added after the anchor, one signature only, one key signing both halves, the wrong key for a role, an edited anchor, an anchor with no end date, an anchor that ran out, a tree with no anchor), dispute.py 97/97 (adds: the anchor covers the chain in the tree, the two signatures come from the two roles and differ, the rendered state carries the anchor), offline_verifier/verify.py 52/52 (adds: both keys' anchor passes, the pinned length is named, a deleted last line, a rewritten line, one signature only, no anchor file, an anchor that ran out)",
+      "reviewed_on": "2026-12-09",
+      "sha256": "ad591b29092590f05d339fd741145846e0399eae6384084bb218361f4de6eef4",
+      "status": "EXPERIMENTAL",
+      "task": "round 57 gave every custody line an end date and named the hole it did not close: deleting the last line of a role's chain rolls the role back to the line above it, every remaining line still verifies, and nothing in the tree remembers how long the chain used to be -- so the same file could describe a smaller history and look exactly like a consistent one",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine: the two real private keys, a temporary copy of the chain with its two public keys beside it and a temporary anchor, eighteen checks. The repository's own anchor covers its own chain today; deleting the standing role's last line leaves a chain that still verifies line by line, and both the writer's check and the independent verifier report it as shorter than what was signed for; a line appended after the anchor is refused until both keys sign a new anchor, after which the same chain passes; an anchor signed twice by one key is refused by both; an anchor edited after signing is refused by both; an anchor past its end date is refused by both; --anchor with one key path and with the same path twice are refused; the repository's chain and anchor are unchanged at the end. This is one operator rehearsing, not an outside test",
+      "verified_on": "2026-12-09"
     }
   ],
   "verdicts": [
