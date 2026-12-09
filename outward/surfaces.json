@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 248,
+  "count": 249,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -33,6 +33,7 @@
    "TRIAL.md",
    "TRY.md",
    "TRY.zh-CN.md",
+   "VALUE.md",
    "acceptance_report.md",
    "adoption_ledger.md",
    "architecture_decision_records/ADR-0001-one-registry-for-the-capability-list.md",

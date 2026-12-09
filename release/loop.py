@@ -177,6 +177,10 @@ AFTER_CENSUS_EXCUSED = {
         "subject that names no round cannot be attributed to the right one, so the counter left them "
         "behind round 48's census. The fault is in the counting, not in the closing: round 48 froze "
         "twice and said why, and then closed. From round 51 every subject names its round",
+    69: "the commit counted after its census is not round 69's: #45 landed on origin after that census "
+        "and was merged in round 70, so the counter sees it behind round 69's census. The census still "
+        "describes the tree it was taken on, and the round that made the commit says who was behind it; "
+        "what round 70 owes is the merge, and it wrote one",
     # Round 52's entry stood here for one round and was retired by round 63's recount, not deleted
     # quietly: it said round 53's eighty commits were not round 52's, and that was true. Once the
     # instrument strips the conventional prefix and anchors again, the count itself is right, round 52
