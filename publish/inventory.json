@@ -1,5 +1,5 @@
 {
- "commit": "9366e4539af0399ebeb688b625d5036a6d80d4d7",
+ "commit": "e09d57b0ab0e34fb5b9bfacf9b0e84b4c10f0f55",
  "entries": {
   ".gitattributes": "62d74cb529f59049527238f3fc0ea69139a48a7e",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -306,7 +306,7 @@
   "examples/filled_sample.json": "06b31e3021c0cbf5333ef4d7d909d4aa28740d84",
   "examples/plan_sample.json": "5e30f3d1378d055a409cf84d837f4bcedef1c460",
   "examples/standing_chain_check.py": "1e6b037b3f8fb962c4c35b518ce1664cfcb9fdb4",
-  "exit/exit_test.py": "77554b227058dec0ccf9b751b6da0735398a2c49",
+  "exit/exit_test.py": "f46433a0c3ac21a36408ec525bb304971cbe8730",
   "exit/v21.json": "70ec9a9ed28c655d34c7094de93a68fb3dca58a3",
   "exit/v21.py": "8f784b1d9ac366acd24680a888d5f2c41f89d93d",
   "finance_probe.py": "343b740809a6f4d7a7ac9b4d8ca5c507c48c43c7",
@@ -427,8 +427,8 @@
   "project-a/README.md": "236963f50dbd54d61e4deabdb7f8f16d099a295c",
   "publish/evidence-manifest.json": "ba779f752a8c94a6b8cf60f978e7bf31d5bdf093",
   "publish/freeze.py": "dc7e3f61a9e5a52ce2396343d72e38157254f2c7",
-  "publish/inventory.json": "7b9fe61e0a69fc537f4851516b4501259775ae14",
-  "publish/ledger.jsonl": "9ab9a93c9cedec8b0506893c356d87369bfd5720",
+  "publish/inventory.json": "fa881791c6b63677023fc7274b5f4a396e43b587",
+  "publish/ledger.jsonl": "ae9dfa31568d8879da21aa61ddeff7c5964a33ef",
   "publish/manifest.py": "12114a8fe52d36451dd6e730ea85e01b28201b3e",
   "publish/ownership.json": "192d38936bd61356f6385ef8975dbe9f4c2b8a51",
   "publish/release-loop.json": "0e114e4982a2f0db8590066995b7260236b3a059",
@@ -706,13 +706,13 @@
   "zh_drift.py": "d9c0931c3ffcb5042de4c4ef5ec5cb8b6242ba56"
  },
  "files": 703,
- "note": "round 60: every witness line carries an RFC 3161 token from an authority pinned in trust/tsa/pins.json before any token was asked for; the imprint is recomputed from the line, the signature checked over the signed attributes, the chain walked to the pinned key with validity judged at the token's own time, and the policy compared; a line with no token, a token about other bytes, an unpinned key, another policy, another day, or a token edited after issue is refused; the independent verifier recomputes the same six facts from the token bytes; 112 requirements, 110 of 152 scripts governed, 126 python scripts in the tree.",
+ "note": "round 60 (fix): the exit test now names asn1crypto, because a dependency surface that grew without being written down is growth nobody decided; the timestamp rules from v209 are unchanged; 112 requirements, 110 of 152 scripts governed, 126 python scripts in the tree.",
  "previous": {
-  "blob": "7b9fe61e0a69fc537f4851516b4501259775ae14",
-  "commit": "9366e4539af0399ebeb688b625d5036a6d80d4d7"
+  "blob": "fa881791c6b63677023fc7274b5f4a396e43b587",
+  "commit": "e09d57b0ab0e34fb5b9bfacf9b0e84b4c10f0f55"
  },
  "ref": "main",
  "repo": "SynomosAI/open-review-bench",
- "tree": "130efed88a1312ad328bd8e94e988b4dace63ac4",
- "version": 209
+ "tree": "6e1dae86bb4620f1c694c16629f3610f3a21caba",
+ "version": 210
 }
