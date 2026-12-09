@@ -1466,3 +1466,66 @@ and to say, every time, that a reading of prose is a weak instrument.
 make `publish/release-loop.json` any more than a reading of commit subjects. It also does not decide whether
 round 56's four trailing renders were avoidable -- the table says they happened and that the gate could not see
 them, which is all a table can honestly say about a round that is already closed.
+
+## Round 64 -- the round boundary stops being read out of prose
+
+Round 63 made the reading of a subject more forgiving and the number moved: 28 closed rounds became 38. That
+is what a weak instrument looks like when it is repaired -- it is still an instrument that reads a sentence.
+The commit subject is free text. Nothing in git promises that a round number will be there, nothing stops a
+subject from containing the words "round 12" for another reason, and nothing makes two readers agree on where
+the number ends. For sixty-three rounds the loop's boundary was a regular expression over that text, and the
+file admitted it in its own header without doing anything about it.
+
+**A round now has a place of its own.** Commits carry `Round: N` in the trailer block -- the slot
+`git-interpret-trailers` defines, at the end of the message, tokens separated from their values by a colon,
+one per line. The measurement reads it through git rather than through a regular expression of ours:
+
+```
+git log --pretty=%H<US>%ct<US>%s<US>%(trailers:key=Round,valueonly,separator=%x1F)%x1e
+```
+
+`git-log(1)` documents that option as displaying "the trailers of the body as interpreted by
+git-interpret-trailers", that `key=<key>` matches case-insensitively with the trailing colon optional, and
+that specifying a key turns on `only` -- so the field cannot contain a trailer that was not asked for. That
+last property is the whole point: the instrument no longer decides what a round number looks like, git does,
+and it does it the same way for every reader.
+
+**Three ways it can go wrong, and all three are refusals.** A commit can carry two `Round` trailers that
+disagree: git joins them with the value separator, the instrument reads both, and refuses the commit by name
+rather than averaging them. A trailer can fail to be a number: refused by name, not skipped. A subject can
+contradict the trailer it carries: the trailer wins and the contradiction is written into the reading, because
+two places said different things and no reading of either can tell which one is right. A commit with neither
+is not guessed at; inside a round it is counted into that round and marked unnumbered, before any round it is
+left out entirely.
+
+**The number this produces, and what it admits.** The measurement publishes `attribution`, the count of
+closed-round commits by where their round came from:
+
+| source | commits |
+|---|---|
+| `by_footer` | 0 |
+| `by_subject` | 352 |
+| `unnumbered` | 118 |
+| disagreements | 0 |
+
+That `0` is not a boast, it is the starting line. The trailer exists from this round's own commits onward, so
+`by_footer` can only grow, and it will never reach the whole history without rewriting it -- which this project
+does not do. The 118 is new information: 118 of the 470 closed-round commits name no round anywhere, and were
+counted only by their position in the log between two numbered commits. Nothing printed that number before
+this round. A reader can now see exactly how much of the count rests on prose, and how much rests on a field
+git parses.
+
+**Two defects found after the self-tests were green, both this round's subject one level down.** The fixtures
+wrote `Round: 63`; `valueonly` hands back `64`, with the key stripped, so the reader found no key, fell back
+to the subject for every commit in the history, and the self-tests passed because they had been written in a
+shape git never emits. That is now a case in the shape git actually produces. And the first version of
+`attribution` counted only commits that named their round, printing 352 + 0 + 0 beside a commit count of 470 --
+an attribution that does not sum is worse than none, because it looks like a decomposition.
+`attribution_problems()` refuses it by name and `check()` calls it. Along the way the log read itself by lines,
+so a footer value containing a newline split one commit into two rows and lost its number; records are now
+terminated with `%x1e` and regrouped by field.
+
+**What this still does not do.** It does not rewrite the 470 closed-round commits, so `by_subject` stays 352.
+It does not make a subject that lies countable. And `by_footer` is 0 in this file because the file is measured
+over closed rounds only -- the round in which the trailer arrived is by definition still moving, so the first
+commit carrying a trailer is exactly the one that cannot be in the table it made.

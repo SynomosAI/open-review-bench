@@ -490,3 +490,22 @@ that had to land. Round 52's excuse is retired, because the problem it excused n
 The honest limit is unchanged: this is a reading of 461 commit subjects, and a subject that lies is still
 counted wrong. Rounds 38 to 47 and 49 to 50 named no round at all, so no parser can recover them, and the span
 that covers them says so in as many words.
+
+## Round 64 - the round number, moved from prose into a field a parser owns
+
+The loop measurement used to decide where a round began by matching a regular expression against the commit
+subject. Round 63 widened that match; this round stops depending on it. A commit now says `Round: N` in its
+trailer block, and the measurement reads it through `%(trailers:key=Round,valueonly)`, which `git-log(1)`
+documents as case-insensitive with `only` implied. A round boundary that git parses is a boundary a stranger
+can check without agreeing with us about English.
+
+None of the history is rewritten, so the file says which source each commit's round came from. Over the 470
+closed-round commits: `by_footer` 0, `by_subject` 352, `unnumbered` 118, disagreements 0. The 118 is the part
+that was never printed before -- commits counted into a round only by sitting between two numbered ones. The
+three counts must sum to the commit count they sit beside, and a file where they do not is refused by name:
+an attribution that does not add up is worse than no attribution, because it looks like a decomposition.
+
+Disagreement is reported, not resolved. Two `Round` trailers that differ, a trailer that is not a number, and
+a subject that contradicts its own trailer all produce a named refusal or a written finding; the instrument
+does not choose and does not average. This is the same rule the rest of this file runs on -- a claim that
+cannot be checked is not made more checkable by being made quieter.

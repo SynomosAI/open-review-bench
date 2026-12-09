@@ -235,3 +235,18 @@ entries say what happened and that the gate could not see the round while it was
 Where the reader stops: rounds 38 to 47 and rounds 49 to 50 named no round anywhere in their subject, so they
 remain one declared span rather than an invented numbering. And a subject that lies is still counted wrong --
 this is prose read carefully, not a proof.
+
+## What "the round" means now, and why the key matters
+
+`Round: N` in the trailer block is the one place in a commit where the round number is a field rather than a
+sentence. It is read with `%(trailers:key=Round,valueonly)`, so git does the parsing, matching is
+case-insensitive, and `key=` implies `only` -- the field can only hold trailers someone wrote for this purpose.
+Nothing is signed here: a trailer is as forgeable as a subject, and both are only as good as the push access
+that wrote them. What changed is that a reader no longer has to agree with us about how a sentence is phrased
+in order to check the boundary.
+
+The measurement prints where each closed-round commit got its round: `by_footer` 0, `by_subject` 352,
+`unnumbered` 118, disagreements 0. The zero is honest and temporary -- the trailer starts with this round --
+and the 118 are commits that never named a round and were counted by position alone. A trailer is not a
+signature and this round claims nothing about who wrote one; it claims only that the slot exists, that git
+parses it the same way for everyone, and that the count now says how much of itself still depends on prose.
