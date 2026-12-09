@@ -83,5 +83,6 @@ R81,publish/freeze.py,35f00160ad8c5260df7904347a51380fcdb4a6c54cb6ebd8b646dc4efc
 R82,release/loop.py,38085402ab3075fd7a9984679e3a99f1fcafb1cb1a7ee55be47fe6d028318656,UNVERIFIED,python release/loop.py --check
 R83,ip/claims.py,21747f6d4cae1147d0a3e74cad81a5844fbea2f2361e23cecb98824462490936,UNVERIFIED,python ip/claims.py --selftest
 R84,release/loop.py,38085402ab3075fd7a9984679e3a99f1fcafb1cb1a7ee55be47fe6d028318656,UNVERIFIED,python release/loop.py --selftest
-R85,release/reread.py,9f643b1ec77db6a758945b6a22f28d4db305ebb877a4860afaf9c1e44c273f31,UNVERIFIED,python release/reread.py --selftest
+R85,release/reread.py,5a335a370bc5b95e72cc22a59e164094c82c57d0ea1e9663fc0bb05b90e90712,UNVERIFIED,python release/reread.py --selftest
 R86,release/loop.py,38085402ab3075fd7a9984679e3a99f1fcafb1cb1a7ee55be47fe6d028318656,UNVERIFIED,python release/loop.py --check
+R87,release/reread.py,5a335a370bc5b95e72cc22a59e164094c82c57d0ea1e9663fc0bb05b90e90712,UNVERIFIED,python release/reread.py --selftest
