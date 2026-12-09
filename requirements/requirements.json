@@ -5452,6 +5452,27 @@
           "why": "round 71: first review, bound to the tree blob it was written in; the quoted row and the seventh signed field"
         }
       ]
+    },
+    {
+      "id": "R124",
+      "outcome": "O4",
+      "deliverable": "offline_verifier/verify.py",
+      "command": "python offline_verifier/verify.py --answer <answer.json> --key trust/keys/report-signing-2026.pub.pem",
+      "requirement": "An answer to a refusal can be judged by someone who has the answer file and the public key and nothing else. `verify.py` gains a third mode, `--answer <file> --key <pub>`, which reads no repository, runs no git and does not open the page, and returns ten facts: the file parses; it quotes a row; the quoted bytes hash to `quoted_row_sha256`; the quoted line has the shape of a refusal row (a leading eight-to-twelve-hex cell and `not placed`); the row is about the commit the credential names; the seven-field message rebuilt inside this file covers seven fields; the answer names the key it was given; it names the seven fields it is signed over; the signature holds over that message; and the key was not revoked on the day it signed, read from `revocations.json` beside the key, defaulting to that directory. `row_digest(line)` is the sha256 of the trimmed bytes, first sixteen hex, written again here rather than imported from `release/dispute.py`, so that the second implementation can disagree. The mode says in its docstring what it cannot check: that the row was ever on the page, which is a question about history and is why this mode exists for readers without it",
+      "review_scope": "verify.py self-test 75 -> 84/84. The nine added checks pin: an answer that quotes a refusing line and signs seven fields is accepted (so the mode cannot pass by refusing everything); a quote whose digest is not over its bytes is refused; an answer that does not say which line it answers is refused; a signature that does not hold is refused; a quote that is not a refusing line is refused; a row about another commit is refused; a key revoked as compromised is refused; a file that is not json is refused without a traceback; and the judge reports what it could not check. Two polarity bugs were found by these cases rather than by reading: `revoked()` returns (ok, why), and the revocation fact first read that as (bad, why), which failed every honest answer",
+      "task": "round 71 made an answer quote the row it answered, but only a reader holding the tree could check it, because the digest, the page line and the row all came from the repository; the person who actually receives an answer has none of those",
+      "status": "EXPERIMENTAL",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine: 84/84 self-checks; one live answer built from the `690ef959ec4c` line as it stands in `publish/explain.md`, signed with the report key, checked from `C:\\Windows\\Temp` with no repository in sight -- ten facts, zero refused; the same file with a flipped digest, a dropped digest, a broken signature, a non-refusal quote, another commit's credential, a compromised key and non-json each refused. No third party has run this mode, so it is not evidence of anything but that the code does what the round says",
+      "verified_on": "2026-12-10",
+      "reviewed_on": "2026-12-10",
+      "sha256": "bbf4bcb0a11a4820233dc11d7609039c645ee2151c91440e0942d2a8c65ee330",
+      "history": [
+        {
+          "on": "2026-12-10",
+          "why": "round 72: first review, bound to the tree blob it was written in; the answer mode and its ten facts"
+        }
+      ]
     }
   ],
   "verdicts": [
