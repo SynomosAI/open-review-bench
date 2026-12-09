@@ -2530,20 +2530,25 @@
    "round": 70,
    "sha": "38bf2dc05d74",
    "subject": "census v227 at afa020e4, 718 files - the round where a refusal gets a door of it",
-   "anchor": null,
-   "why": "no census has frozen this commit: it is at the open end",
+   "anchor": 71,
+   "why": "after v227 (round 70) and before v228 (round 71)",
    "from": {
     "version": 227,
     "round": 70,
     "commit": "afa020e4b2c2",
     "read_from": "head"
    },
-   "to": null
+   "to": {
+    "version": 228,
+    "round": 71,
+    "commit": "8c9fa754a887",
+    "read_from": "head"
+   }
   }
  ],
  "unnumbered_anchor": {
-  "anchored": 120,
-  "unanchored": 14
+  "anchored": 121,
+  "unanchored": 13
  },
  "boundary_drift": [
   {
@@ -4464,6 +4469,25 @@
     "commit": "6c99df1352a3",
     "read_from": "head"
    }
+  },
+  {
+   "sha": "38bf2dc05d74",
+   "subject": "census v227 at afa020e4, 718 files - the round where a refusal gets a door of it",
+   "round": 70,
+   "anchor": 71,
+   "why": "after v227 (round 70) and before v228 (round 71)",
+   "from": {
+    "version": 227,
+    "round": 70,
+    "commit": "afa020e4b2c2",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 228,
+    "round": 71,
+    "commit": "8c9fa754a887",
+    "read_from": "head"
+   }
   }
  ],
  "unanchored_list": [
@@ -4690,19 +4714,6 @@
     "commit": "e73be6e5f7b7",
     "read_from": "head"
    }
-  },
-  {
-   "round": 70,
-   "sha": "38bf2dc05d74",
-   "subject": "census v227 at afa020e4, 718 files - the round where a refusal gets a door of it",
-   "why": "no census has frozen this commit: it is at the open end",
-   "from": {
-    "version": 227,
-    "round": 70,
-    "commit": "afa020e4b2c2",
-    "read_from": "head"
-   },
-   "to": null
   }
  ],
  "rendered_by": {
