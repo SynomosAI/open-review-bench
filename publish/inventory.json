@@ -1,5 +1,5 @@
 {
- "commit": "e7c0055e4e090139e49f025ff0c01dac709c6d8b",
+ "commit": "f260356879cbd49a316eb003a6788d8167d859cc",
  "entries": {
   ".gitattributes": "62d74cb529f59049527238f3fc0ea69139a48a7e",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -8,7 +8,7 @@
   ".github/workflows/claim-check.yml": "82afd54825981907906778a142b8c442c7ce3017",
   ".github/workflows/integrated-run.yml": "327ad35e741142103416fa40b371a0ce958327a5",
   ".github/workflows/record-issue.yml": "9ddf5f979b4f4f55388aa0d0928010ba90b901e3",
-  ".github/workflows/selftest.yml": "5be189b815a171a36933a6403c5c6b9b88815775",
+  ".github/workflows/selftest.yml": "7c5f785dee80732ccf324b3d9fe8e2c0ee255a8a",
   ".github/workflows/triage.yml": "61bf23ab99782f6afa90c74fb26e71c70190e1c4",
   ".gitignore": "f01969e841dc0cfc25cbdd5d29053faa8450df3b",
   "AGENTS.md": "0c46dca4fd210ec135289f019d64908d030b0a90",
@@ -427,8 +427,8 @@
   "project-a/README.md": "236963f50dbd54d61e4deabdb7f8f16d099a295c",
   "publish/evidence-manifest.json": "a2404137b8836a4050d566f1c1b9f3d6447ac67a",
   "publish/freeze.py": "dc7e3f61a9e5a52ce2396343d72e38157254f2c7",
-  "publish/inventory.json": "f96fdeb5f88ef50417d36efc38a0918715a0e584",
-  "publish/ledger.jsonl": "865576dbf73506b8d0088367bbf5af812fca3313",
+  "publish/inventory.json": "d77690a8d9cc7c8558fac64c8cd4a3b7d7f7bfbd",
+  "publish/ledger.jsonl": "efa4d0750c10932335792aabf4d87672795a7a1c",
   "publish/manifest.py": "12114a8fe52d36451dd6e730ea85e01b28201b3e",
   "publish/ownership.json": "192d38936bd61356f6385ef8975dbe9f4c2b8a51",
   "publish/release-loop.json": "6c678a00414c64896ab129f65d61b6f214e96530",
@@ -694,13 +694,13 @@
   "zh_drift.py": "d9c0931c3ffcb5042de4c4ef5ec5cb8b6242ba56"
  },
  "files": 691,
- "note": "round 50: the answer says whether each piece of evidence held or changed the conclusion, and the verdicts are inside the signature",
+ "note": "round 50, second freeze: the workflow's fixed deepen window went red against the archived report, and deepening until the named commit is present changed a file after the freeze",
  "previous": {
-  "blob": "f96fdeb5f88ef50417d36efc38a0918715a0e584",
-  "commit": "e7c0055e4e090139e49f025ff0c01dac709c6d8b"
+  "blob": "d77690a8d9cc7c8558fac64c8cd4a3b7d7f7bfbd",
+  "commit": "f260356879cbd49a316eb003a6788d8167d859cc"
  },
  "ref": "main",
  "repo": "SynomosAI/open-review-bench",
- "tree": "7da01218507f22e3e854985a8704cb28ec3de438",
- "version": 196
+ "tree": "249457dc147269f4185492fb3ea7da82e3378a61",
+ "version": 197
 }
