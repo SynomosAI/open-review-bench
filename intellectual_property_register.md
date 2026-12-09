@@ -42,16 +42,18 @@ Two of the three git identities on this repository belong to one person; the reg
 
 These are the files whose change is a decision rather than an edit. Each carries a sha256 in `ip/core_assets.json`; `--check` fails when one moves.
 
-| asset | sha256 |
-|---|---|
-| LICENSE | `f8d6b50453ec0cf5` |
-| acceptance.py | `6d6b92b17627ce67` |
-| requirements/requirements.json | `57b909225c77907a` |
-| trust/registry.json | `1755bd93b577eeb2` |
-| trust/keys/report-signing-2026.pub.pem | `b24e8cce3cf4923a` |
-| uncertainty/state_machine.json | `de789a7ec4bcbb26` |
-| ip/classify.json | `87bc4cd050beb6af` |
-| trademark_usage_policy.md | `a461d2be7e5dad20` |
+One of them is hashed over what it claims rather than over its bytes: `requirements/requirements.json`. Re-signing a verdict rewrites that file's `sha256`, its dates and its history, and those are a second act on the file, not a change to the promises it records. Hashing the bytes made every re-sign move a core asset, which made this matrix stale, which cost a render — a whole extra pass every round for a signature.
+
+| asset | sha256 | hashed by |
+|---|---|---|
+| LICENSE | `f8d6b50453ec0cf5` | bytes |
+| acceptance.py | `6d6b92b17627ce67` | bytes |
+| requirements/requirements.json | `2f01f59ab11ad0ab` | claims |
+| trust/registry.json | `1755bd93b577eeb2` | bytes |
+| trust/keys/report-signing-2026.pub.pem | `b24e8cce3cf4923a` | bytes |
+| uncertainty/state_machine.json | `de789a7ec4bcbb26` | bytes |
+| ip/classify.json | `87bc4cd050beb6af` | bytes |
+| trademark_usage_policy.md | `a461d2be7e5dad20` | bytes |
 
 ## What this register does not do
 

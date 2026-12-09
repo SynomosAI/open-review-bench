@@ -81,3 +81,4 @@ R79,release/loop.py,52ae76f01d1af7e33194fddf9cf66c08be11b2003dcd5d3489b4a36eccd8
 R80,release/loop.py,52ae76f01d1af7e33194fddf9cf66c08be11b2003dcd5d3489b4a36eccd85695,UNVERIFIED,python release/loop.py --check
 R81,publish/freeze.py,35f00160ad8c5260df7904347a51380fcdb4a6c54cb6ebd8b646dc4efceb0ada,UNVERIFIED,python publish/freeze.py --selftest
 R82,release/loop.py,52ae76f01d1af7e33194fddf9cf66c08be11b2003dcd5d3489b4a36eccd85695,UNVERIFIED,python release/loop.py --check
+R83,ip/ip.py,83fdd4580cb4f0f028276680e217f26756eb7924cec3617a91a053b83cdf6ab9,UNVERIFIED,python ip/ip.py --selftest

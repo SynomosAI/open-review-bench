@@ -48,6 +48,7 @@ CON = os.path.join(ROOT, "ip", "contributors.json")
 DEPS = os.path.join(ROOT, "ip", "dependencies.json")
 CORE = os.path.join(ROOT, "ip", "core_assets.json")
 MATRIX = os.path.join(ROOT, "ip", "asset_ownership_matrix.json")
+REQ = os.path.join(ROOT, "requirements", "requirements.json")
 REGISTER = os.path.join(ROOT, "intellectual_property_register.md")
 TRADEMARK = os.path.join(ROOT, "trademark_usage_policy.md")
 TRUSTREG = os.path.join(ROOT, "trust", "registry.json")
@@ -87,18 +88,67 @@ def _portable(data):
     return data.replace(b"\r\n", b"\n")
 
 
-def sha_file(rel):
-    """The digest of the bytes the repository publishes, not of the bytes this checkout holds."""
-    try:
-        blob = subprocess.run(["git", "-C", ROOT, "cat-file", "blob", "HEAD:%s" % rel],
-                              capture_output=True, check=True).stdout
+def _requirements_digest(doc):
+    """The register's claims, not its signatures.
+
+    Round 32 found why a round renders twice: re-signing a requirement rewrites its `sha256`, its
+    `history` and its dates, and because `requirements/requirements.json` was frozen byte-for-byte,
+    every re-sign moved a core asset, so the IP matrix went stale and had to be rendered again. The
+    binding is a second, later act on the same file; freezing whole bytes makes the file's signature
+    part of the file's identity.
+
+    What the freeze is for is the other thing: a claim in the register may not be edited without a
+    decision. So the digest is taken over the fields a reader judges the register by -- the outcome,
+    the task, the requirement text, what it delivers, the command, the scope it was reviewed on, its
+    verdict and its status -- and over nothing that a re-sign legitimately rewrites.
+    """
+    claims = []
+    for r in doc.get("requirements", []):
+        claims.append({k: r.get(k) for k in ("id", "outcome", "task", "requirement", "deliverable",
+                                             "command", "review_scope", "verdict", "status")})
+    claims.sort(key=lambda c: c["id"] or "")
+    return json.dumps(claims, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+
+
+# Assets whose identity is not their bytes. Everything not named here is still frozen as bytes, because
+# for a licence or a check the bytes are the thing.
+PROJECTIONS = {
+    "requirements/requirements.json": _requirements_digest,
+}
+
+
+def core_digest(rel, blob=None):
+    """sha256 of what the asset means, from the committed blob when there is one."""
+    blob = sha_blob(rel) if blob is None else blob
+    if blob is None:
+        return None
+    proj = PROJECTIONS.get(rel)
+    if proj is None:
         return hashlib.sha256(_portable(blob)).hexdigest()
+    try:
+        doc = json.loads(blob.decode("utf-8"))
+    except (UnicodeDecodeError, ValueError):
+        return hashlib.sha256(_portable(blob)).hexdigest()
+    return hashlib.sha256(proj(doc)).hexdigest()
+
+
+def sha_blob(rel):
+    """The bytes of the asset as the repository publishes them: the committed blob, else the file."""
+    try:
+        return subprocess.run(["git", "-C", ROOT, "cat-file", "blob", "HEAD:%s" % rel],
+                              capture_output=True, check=True).stdout
     except Exception:
         pass
     p = os.path.join(ROOT, rel)
     if not os.path.exists(p):
         return None
-    return hashlib.sha256(open(p, "rb").read()).hexdigest()
+    return open(p, "rb").read()
+
+
+def sha_file(rel):
+    """The digest of the bytes the repository publishes, not of the bytes this checkout holds."""
+    blob = sha_blob(rel)
+    return None if blob is None else hashlib.sha256(_portable(blob)).hexdigest()
 
 
 def git(*args):
@@ -237,7 +287,7 @@ def problems(rows=None, unmatched=None, mat=None, core=None, deps=None, con=None
             out.append("the contributor record for %r names no terms" % r["author"])
     for rel in CORE_ASSETS:
         want = core.get("frozen", {}).get(rel)
-        got = sha_file(rel)
+        got = core_digest(rel)
         if got is None:
             out.append("core asset %s is missing" % rel)
         elif want is None:
@@ -272,13 +322,17 @@ def problems(rows=None, unmatched=None, mat=None, core=None, deps=None, con=None
 def freeze_core():
     frozen = {}
     for rel in CORE_ASSETS:
-        h = sha_file(rel)
+        h = core_digest(rel)
         if h:
             frozen[rel] = h
     save(CORE, {"note": "sha256 of the assets that carry the project's identity and its "
                         "checked promises. Moving one is a decision: --freeze-core with a "
-                        "reason, so the change is signed rather than merely saved.",
-                "frozen": frozen})
+                        "reason, so the change is signed rather than merely saved. One asset is "
+                        "hashed over its claims rather than its bytes -- the requirements register, "
+                        "whose signature fields are rewritten by every re-sign and are not what the "
+                        "freeze is for",
+                "frozen": frozen,
+                "hashed_by": {rel: ("claims" if rel in PROJECTIONS else "bytes") for rel in frozen}})
     print("froze %d core asset(s)" % len(frozen))
     for rel, h in frozen.items():
         print("  %-40s %s" % (rel, h[:12]))
@@ -349,10 +403,18 @@ def render(rows=None, write_files=False):
     L.append("These are the files whose change is a decision rather than an edit. Each carries "
              "a sha256 in `ip/core_assets.json`; `--check` fails when one moves.")
     L.append("")
-    L.append("| asset | sha256 |")
-    L.append("|---|---|")
+    L.append("One of them is hashed over what it claims rather than over its bytes: "
+             "`requirements/requirements.json`. Re-signing a verdict rewrites that file's `sha256`, "
+             "its dates and its history, and those are a second act on the file, not a change to "
+             "the promises it records. Hashing the bytes made every re-sign move a core asset, which "
+             "made this matrix stale, which cost a render — a whole extra pass every round for a "
+             "signature.")
+    L.append("")
+    L.append("| asset | sha256 | hashed by |")
+    L.append("|---|---|---|")
     for rel, h in core.items():
-        L.append("| %s | `%s` |" % (rel, h[:16]))
+        L.append("| %s | `%s` | %s |" % (rel, h[:16],
+                                          "claims" if rel in PROJECTIONS else "bytes"))
     L.append("")
     L.append("## What this register does not do")
     L.append("")
@@ -422,6 +484,21 @@ def selftest():
     checks["a core asset that moved is refused"] = any(
         "changed since it was frozen" in p
         for p in problems(rows, unmatched, mat, moved, deps, con, tm, tw))
+
+    # The register is hashed over its claims: a re-sign must not move it, an edited claim must.
+    reg = copy.deepcopy(load(REQ, {"requirements": []}))
+    c0 = _requirements_digest(reg)
+    resigned = copy.deepcopy(reg)
+    for r in resigned["requirements"]:
+        r["sha256"] = "f" * 64
+        r["reviewed_on"] = "2030-01-01"
+        r["history"].append({"on": "2030-01-01", "why": "a re-sign, which is a second act"})
+    checks["a register hashed over its claims does not move when a verdict is re-signed"] = (
+        _requirements_digest(resigned) == c0)
+    edited = copy.deepcopy(reg)
+    edited["requirements"][0]["requirement"] += " and then some claim nobody reviewed"
+    checks["the same register does move when a claim is rewritten"] = (
+        _requirements_digest(edited) != c0)
 
     fewer = copy.deepcopy(deps)
     fewer["dependencies"] = []
