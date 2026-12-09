@@ -2,18 +2,18 @@
  "schema": "orb.release-loop/2",
  "measured_from": "git log --pretty=%H\\t%ct\\t%s",
  "counted": "closed rounds only: a round the log shows as still moving is printed and not written",
- "closed_rounds": 19,
- "commits": 209,
- "overhead_commits": 134,
- "overhead_share": 64.1,
+ "closed_rounds": 20,
+ "commits": 213,
+ "overhead_commits": 93,
+ "overhead_share": 43.7,
  "kinds_total": {
-  "work": 75,
-  "bind": 25,
-  "freeze": 23,
-  "census": 64,
+  "work": 120,
+  "bind": 11,
+  "freeze": 6,
+  "census": 54,
   "render": 22
  },
- "tail_commits": 39,
+ "tail_commits": 28,
  "rounds": [
   {
    "round": 13,
@@ -21,14 +21,14 @@
    "first": 1796728056,
    "last": 1796734485,
    "kinds": {
-    "work": 2,
-    "bind": 2,
+    "work": 7,
+    "bind": 0,
     "freeze": 0,
-    "census": 3,
-    "render": 3
+    "census": 2,
+    "render": 1
    },
    "seconds": 6429,
-   "overhead": 8,
+   "overhead": 3,
    "tail": 1,
    "tail_renders": 0,
    "after_census": 0
@@ -39,14 +39,14 @@
    "first": 1796735008,
    "last": 1796737217,
    "kinds": {
-    "work": 5,
-    "bind": 1,
+    "work": 8,
+    "bind": 0,
     "freeze": 0,
     "census": 5,
-    "render": 2
+    "render": 0
    },
    "seconds": 2209,
-   "overhead": 8,
+   "overhead": 5,
    "tail": 1,
    "tail_renders": 0,
    "after_census": 0
@@ -57,14 +57,14 @@
    "first": 1796737992,
    "last": 1796740249,
    "kinds": {
-    "work": 4,
-    "bind": 1,
-    "freeze": 0,
+    "work": 7,
+    "bind": 0,
+    "freeze": 1,
     "census": 3,
-    "render": 3
+    "render": 0
    },
    "seconds": 2257,
-   "overhead": 7,
+   "overhead": 4,
    "tail": 0,
    "tail_renders": 0,
    "after_census": 1
@@ -75,14 +75,14 @@
    "first": 1796741152,
    "last": 1796741776,
    "kinds": {
-    "work": 6,
-    "bind": 1,
-    "freeze": 0,
+    "work": 7,
+    "bind": 0,
+    "freeze": 1,
     "census": 3,
-    "render": 2
+    "render": 1
    },
    "seconds": 624,
-   "overhead": 6,
+   "overhead": 5,
    "tail": 0,
    "tail_renders": 0,
    "after_census": 1
@@ -93,14 +93,14 @@
    "first": 1796742801,
    "last": 1796744719,
    "kinds": {
-    "work": 4,
-    "bind": 2,
-    "freeze": 0,
+    "work": 5,
+    "bind": 0,
+    "freeze": 1,
     "census": 4,
     "render": 1
    },
    "seconds": 1918,
-   "overhead": 7,
+   "overhead": 6,
    "tail": 1,
    "tail_renders": 0,
    "after_census": 0
@@ -111,14 +111,14 @@
    "first": 1796745890,
    "last": 1796747762,
    "kinds": {
-    "work": 7,
+    "work": 6,
     "bind": 0,
-    "freeze": 0,
+    "freeze": 1,
     "census": 3,
     "render": 0
    },
    "seconds": 1872,
-   "overhead": 3,
+   "overhead": 4,
    "tail": 0,
    "tail_renders": 0,
    "after_census": 2
@@ -129,14 +129,14 @@
    "first": 1796748319,
    "last": 1796751191,
    "kinds": {
-    "work": 6,
+    "work": 7,
     "bind": 0,
     "freeze": 0,
     "census": 5,
-    "render": 1
+    "render": 0
    },
    "seconds": 2872,
-   "overhead": 6,
+   "overhead": 5,
    "tail": 1,
    "tail_renders": 0,
    "after_census": 0
@@ -147,16 +147,16 @@
    "first": 1796754073,
    "last": 1796758467,
    "kinds": {
-    "work": 9,
+    "work": 13,
     "bind": 1,
-    "freeze": 2,
+    "freeze": 1,
     "census": 9,
-    "render": 4
+    "render": 1
    },
    "seconds": 4394,
-   "overhead": 16,
-   "tail": 5,
-   "tail_renders": 2,
+   "overhead": 12,
+   "tail": 1,
+   "tail_renders": 0,
    "after_census": 0
   },
   {
@@ -165,15 +165,15 @@
    "first": 1796758963,
    "last": 1796759459,
    "kinds": {
-    "work": 3,
-    "bind": 2,
-    "freeze": 0,
+    "work": 4,
+    "bind": 0,
+    "freeze": 1,
     "census": 2,
     "render": 1
    },
    "seconds": 496,
-   "overhead": 5,
-   "tail": 3,
+   "overhead": 4,
+   "tail": 4,
    "tail_renders": 1,
    "after_census": 0
   },
@@ -183,14 +183,14 @@
    "first": 1796760625,
    "last": 1796762287,
    "kinds": {
-    "work": 2,
+    "work": 3,
     "bind": 0,
-    "freeze": 2,
+    "freeze": 0,
     "census": 3,
-    "render": 0
+    "render": 1
    },
    "seconds": 1662,
-   "overhead": 5,
+   "overhead": 4,
    "tail": 1,
    "tail_renders": 0,
    "after_census": 0
@@ -201,15 +201,15 @@
    "first": 1796763492,
    "last": 1796764472,
    "kinds": {
-    "work": 2,
-    "bind": 3,
-    "freeze": 2,
-    "census": 4,
-    "render": 1
+    "work": 12,
+    "bind": 0,
+    "freeze": 0,
+    "census": 0,
+    "render": 0
    },
    "seconds": 980,
-   "overhead": 10,
-   "tail": 3,
+   "overhead": 0,
+   "tail": 0,
    "tail_renders": 0,
    "after_census": 0
   },
@@ -219,16 +219,16 @@
    "first": 1796765153,
    "last": 1796766013,
    "kinds": {
-    "work": 5,
-    "bind": 2,
-    "freeze": 2,
-    "census": 3,
-    "render": 1
+    "work": 13,
+    "bind": 0,
+    "freeze": 0,
+    "census": 0,
+    "render": 0
    },
    "seconds": 860,
-   "overhead": 8,
-   "tail": 2,
-   "tail_renders": 1,
+   "overhead": 0,
+   "tail": 0,
+   "tail_renders": 0,
    "after_census": 0
   },
   {
@@ -239,14 +239,14 @@
    "kinds": {
     "work": 1,
     "bind": 1,
-    "freeze": 1,
+    "freeze": 0,
     "census": 1,
-    "render": 0
+    "render": 1
    },
    "seconds": 138,
    "overhead": 3,
    "tail": 3,
-   "tail_renders": 0,
+   "tail_renders": 1,
    "after_census": 0
   },
   {
@@ -256,15 +256,15 @@
    "last": 1796767451,
    "kinds": {
     "work": 3,
-    "bind": 2,
-    "freeze": 2,
-    "census": 3,
-    "render": 0
+    "bind": 3,
+    "freeze": 0,
+    "census": 2,
+    "render": 2
    },
    "seconds": 308,
    "overhead": 7,
    "tail": 3,
-   "tail_renders": 0,
+   "tail_renders": 1,
    "after_census": 0
   },
   {
@@ -273,16 +273,16 @@
    "first": 1796767796,
    "last": 1796768053,
    "kinds": {
-    "work": 2,
+    "work": 3,
     "bind": 1,
-    "freeze": 2,
+    "freeze": 0,
     "census": 2,
-    "render": 0
+    "render": 1
    },
    "seconds": 257,
-   "overhead": 5,
+   "overhead": 4,
    "tail": 2,
-   "tail_renders": 0,
+   "tail_renders": 1,
    "after_census": 0
   },
   {
@@ -291,14 +291,14 @@
    "first": 1796768389,
    "last": 1796772885,
    "kinds": {
-    "work": 8,
+    "work": 10,
     "bind": 1,
-    "freeze": 4,
+    "freeze": 0,
     "census": 4,
-    "render": 2
+    "render": 4
    },
    "seconds": 4496,
-   "overhead": 11,
+   "overhead": 9,
    "tail": 0,
    "tail_renders": 0,
    "after_census": 2
@@ -309,16 +309,16 @@
    "first": 1796776736,
    "last": 1796777219,
    "kinds": {
-    "work": 4,
-    "bind": 2,
-    "freeze": 4,
-    "census": 5,
-    "render": 0
+    "work": 7,
+    "bind": 1,
+    "freeze": 0,
+    "census": 3,
+    "render": 4
    },
    "seconds": 483,
-   "overhead": 11,
-   "tail": 5,
-   "tail_renders": 0,
+   "overhead": 8,
+   "tail": 2,
+   "tail_renders": 1,
    "after_census": 0
   },
   {
@@ -327,16 +327,16 @@
    "first": 1796777863,
    "last": 1796777980,
    "kinds": {
-    "work": 1,
-    "bind": 2,
-    "freeze": 2,
+    "work": 2,
+    "bind": 1,
+    "freeze": 0,
     "census": 1,
-    "render": 0
+    "render": 2
    },
    "seconds": 117,
-   "overhead": 5,
-   "tail": 5,
-   "tail_renders": 0,
+   "overhead": 4,
+   "tail": 2,
+   "tail_renders": 1,
    "after_census": 0
   },
   {
@@ -352,6 +352,24 @@
     "render": 1
    },
    "seconds": 109,
+   "overhead": 3,
+   "tail": 3,
+   "tail_renders": 1,
+   "after_census": 0
+  },
+  {
+   "round": 32,
+   "commits": 4,
+   "first": 1796779381,
+   "last": 1796779502,
+   "kinds": {
+    "work": 1,
+    "bind": 1,
+    "freeze": 0,
+    "census": 1,
+    "render": 1
+   },
+   "seconds": 121,
    "overhead": 3,
    "tail": 3,
    "tail_renders": 1,

@@ -1,8 +1,8 @@
 {
-  "note": "80 of 142 scripts are governed by a requirement (82 requirements; the count is the one requirements.py --check prints, not a second count kept by hand); the rest are declared out of scope with a reason.",
+  "note": "81 of 142 scripts are governed by a requirement (83 requirements; the count is the one requirements.py --check prints, not a second count kept by hand); the rest are declared out of scope with a reason.",
   "checked_on": "2026-12-09",
   "scripts_counted": 142,
-  "governed_by_a_requirement": 80,
+  "governed_by_a_requirement": 81,
   "out_of_scope": [
     {
       "path": "ambassador_review.py",

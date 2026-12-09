@@ -89,16 +89,37 @@ GRANDFATHERED = {
 TAIL_ORDER_FROM = 32
 
 
+CENSUS = re.compile(r"^census\b", re.I)
+VERB = re.compile(r"^round\s+\d+\s*:?\s*([a-z][a-z-]*)\b", re.I)
+VERBS = {"census": "census", "bind": "bind", "rebind": "bind", "render": "render",
+         "re-render": "render", "freeze": "freeze"}
+
+
 def classify(subject):
-    s = subject.lower()
-    if "census" in s:
-        return "census"
-    if "re-freeze" in s or "freeze-core" in s or "frozen" in s:
-        return "freeze"
-    if any(w in s for w in BIND):
-        return "bind"
-    if "render" in s:
-        return "render"
+    s = subject.strip()
+    low = s.lower()
+    # A commit is the act its subject begins with. The subject convention is "round NN kind: ...", so
+    # the kind is the word after the number; when a subject does not follow it, fall back to the
+    # keyword reading. Both readings are anchored, because round 32 lost a check to the substring
+    # version: its work commit said "the census has to close the round" and its render said "the last
+    # render before the census", and an unanchored test counted three freezes in a round that froze once.
+    m = VERB.match(low)
+    if m and m.group(1) in VERBS:
+        kind = VERBS[m.group(1)]
+        # "round 22: freeze census v151" is a census freeze, and the census-once rule has to see it as
+        # one: a freeze whose subject names the census is the act that writes the inventory.
+        if kind == "freeze" and "census" in low:
+            return "census"
+        return kind
+    if not m:
+        if CENSUS.match(s):
+            return "census"
+        if "re-freeze" in low or "freeze-core" in low or low.startswith("frozen"):
+            return "freeze"
+        if any(w in low for w in BIND):
+            return "bind"
+        if "render" in low:
+            return "render"
     return "work"
 
 
@@ -285,6 +306,12 @@ def selftest():
       r[0]["kinds"]["work"] == 1 and r[0]["tail"] == 3)
     c("a round number in a parenthesis is not a round start",
       parse("x\t1\tvalidity: the test is worth (v2.3, round 35)\ny\t2\tcensus v2") == [])
+    c("a subject that mentions the census is not a census",
+      classify("round 32 work: the census has to close the round") == "work"
+      and classify("census v172 at e73be6e, 677 files") == "census")
+    c("a subject that mentions a render mid-sentence is still the act it starts with",
+      classify("round 31 render: the plan re-run after the core freeze") == "render"
+      and classify("round 33 work: the register is hashed over what it claims") == "work")
 
     import shutil
     import tempfile
