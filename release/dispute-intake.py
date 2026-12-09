@@ -53,6 +53,10 @@ late_because: <one sentence: why it was not in the first message>
 
 # One reading gets one open complaint. If this credential already has one unanswered, add evidence to
 # it instead of filing again; if it has an answer, file a rehears: that names that answer.
+
+# Nobody has to say anything to you while your complaint waits, but the wait is measured: past thirty
+# days the maintainer's sentence saying who is looking at it and where it is stuck has to sit in the
+# ledger, or the build goes red. You do not write that sentence; you can read it.
 """
 
 KEYS = ("who", "credential", "recomputed", "ran")

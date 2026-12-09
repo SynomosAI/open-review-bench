@@ -721,3 +721,54 @@ Two people disputing the same reading are one reading here, so the second of the
 add evidence to a complaint that is not theirs -- the counting is per reading, not per person. And a
 filer who can recompute a different reading honestly can open a complaint on that one; the rule stops
 re-filing the same reading, not arguing about a different one.
+
+## The age of an unanswered complaint
+
+Round 52 left one open complaint per reading. The effect is that "nobody has answered" became the only
+way a reading could stay in dispute, and nothing measured how long it stayed that way: `state_of` printed
+`1 open dispute` for a complaint an hour old and for one four months old, so a reader could not tell a
+queue from a graveyard.
+
+The age now comes from the row -- `on` against `checked_on`, the date the state was last read, both
+written in the tree -- and deliberately not from the clock at check time. If it read the clock, the same
+commit would be green the day it was pushed and red a month later with nothing changed, and a build whose
+colour depends on the calendar teaches people to re-run rather than to read.
+
+Past thirty days (`MAX_SILENT_DAYS`) the row must carry `pending`: one sentence, at least fifteen
+characters, saying who is looking and where it is stuck, with `pending_sha256` beside it. A one-word note
+is refused at the writer; a sentence swapped afterwards is refused by `check()` and, separately, by the
+independent verifier reading the same rows. It is written with `release/dispute.py --pending <digest>
+--says "..."`, which refuses a digest that is not an open complaint. `state_of` gained
+`oldest_open_days` and `pending`.
+
+Under thirty days nothing is demanded. A complaint answered in a fortnight never produces a note, so the
+instrument stays quiet where it has nothing to say.
+
+**Rehearsed on a temp ledger with the real key.** Filed today (`ff27417b299a19e7`): no note asked for.
+Aged by hand to 2026-10-01: `dispute.py` refused with "has been unanswered for 69 day(s), and says
+nothing about who is looking", `oldest_open_days=69 pending=0`. `soon` and the empty string were refused
+at the writer, and so was a digest nobody had filed. A real sentence -- "it is on my desk and the second
+reader is back on Friday the 12th" -- was recorded: 0 problems, `pending=1`, 4 facts of 4 in the
+independent verifier. The sentence rewritten afterwards was refused by `dispute.py` naming both digests
+(`c39dd2b56e2423ca` against `9caad228a3ef8fa9`) and red in the verifier on that one fact, and nothing
+else. With no `--as-of` the verifier reports the age as unchecked rather than passing it. The
+repository's ledger is still zero lines.
+
+**The nearest neighbours.** 5 U.S.C. §555(b) puts the duty in one sentence: "With due regard for the
+convenience and necessity of the parties or their representatives and within a reasonable time, each
+agency shall proceed to conclude a matter presented to it." It is a duty with no number and no
+consequence attached. The GDPR gets closer to what is here: a controller answers "without undue delay and
+in any event within one month of receipt of the request", may extend "by two further months where
+necessary", and "shall inform the data subject of any such extension within one month of receipt of the
+request, together with the reasons for the delay" (Art. 12(3)).
+
+The GDPR is the closer model: a number, an extension, and a duty to give reasons. Two differences, both
+against this bench. It tells the person -- the extension has to reach the data subject -- whereas here the
+note sits in a file the filer has to come back and read, and nothing is sent. And it is policed by a
+supervisory authority, whereas here the only consequence is a red build, which a maintainer can outrun by
+typing any fifteen characters. The sentence has to exist and has to stay the same; nothing makes it true.
+
+**What this still does not do.** Thirty is a number we chose, a month because a month is the unit people
+already think in. `pending` is written by the operator, not by the filer, and no field records who typed
+it -- the note says who is looking, and nothing checks the claim. And a maintainer who never opens the
+ledger still passes, as long as the tree is checked on a day inside the window.

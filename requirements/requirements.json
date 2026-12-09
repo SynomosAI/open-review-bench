@@ -3941,6 +3941,27 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator, this machine, on a temp ledger with the real key: a stranger filed (ff27417b299a19e7), a second complaint on the same reading was refused with the open digest named and the supplements: route spelled out, evidence was added instead (907bba32c3a3b15a) and accepted, the answer named and weighed it with dispute.py reporting 0 problems, a third complaint on the same reading was refused with 'rehears: ff27417b299a19e7' printed in the message, the same complaint filed as a rehearing was accepted (12ec4260c7b90b16, rehears ff27417b299a19e7) with 0 problems and 14 facts of 14 in the independent verifier, and two open complaints on one reading typed straight into the file were refused by both. The repository's own ledger is zero lines, and every run here is one operator rehearsing, not an outside test",
       "verified_on": "2026-12-09"
+    },
+    {
+      "command": "python release/dispute.py --selftest",
+      "deliverable": "release/dispute.py",
+      "history": [
+        {
+          "on": "2026-12-09",
+          "why": "round 53: an unanswered complaint has an age computed from the row against the recorded state date, and past thirty days it must say who is looking, so silence becomes a number rather than an absence"
+        }
+      ],
+      "id": "R105",
+      "outcome": "O4",
+      "requirement": "an unanswered complaint carries an age, taken from its own on field against the recorded checked_on rather than from the clock, so the same commit reads the same way on any day. Past MAX_SILENT_DAYS = 30 the row must carry pending, a sentence of at least fifteen characters saying who is looking and where it is stuck, with pending_sha256 beside it; a one-word note is refused at the writer (release/dispute.py --pending <digest> --says \"...\", which also refuses a digest that is not an open complaint), and a sentence swapped afterwards is refused by check() and again by offline_verifier/verify.py --ledger --as-of from the rows alone. Under thirty days nothing is demanded, so a complaint answered quickly never produces a note. state_of reports oldest_open_days and pending",
+      "review_scope": "dispute.py self-test 77/77 (a fresh complaint not asked for a note, a complaint past the cap with no note refused, the same with a recorded sentence accepted, a sentence replaced afterwards refused, a one-word sentence refused, the state reporting 8 days for a complaint filed 2026-12-01, and a settled complaint reporting no age), dispute-intake 33/33 with the template telling a filer that the wait is measured, offline_verifier/verify.py 27/27 from the other implementation (including a complaint past the cap refused, the same with a recorded note passing, a reworded note refused, and the age left unchecked when no day is named)",
+      "reviewed_on": "2026-12-09",
+      "sha256": "2a43f4d8c58072be05134c843ab2a12bf9d00deeba68ca7505ad32f480a41db6",
+      "status": "EXPERIMENTAL",
+      "task": "round 52 left one open complaint per reading, which made 'nobody has answered' the only way a reading stays contested, and nothing measured how long that lasted: state_of printed '1 open dispute' for a complaint an hour old and for one four months old, so a reader could not tell a queue from a graveyard",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine, on a temp ledger with the real key: a complaint filed today was asked for no note; aged by hand to 2026-10-01 it was refused at 69 days with oldest_open_days=69 and pending=0; 'soon' and the empty string were refused at the writer, and so was a digest nobody had filed; a real sentence was recorded, dispute.py reporting 0 problems, pending=1 and 4 facts of 4 in the independent verifier; the sentence rewritten by hand was refused by dispute.py naming both digests (c39dd2b56e2423ca against 9caad228a3ef8fa9) and red in the verifier on that fact alone; and with no --as-of the verifier reported the age as unchecked rather than passing it. The repository's own ledger is zero lines, and this is one operator rehearsing, not an outside test",
+      "verified_on": "2026-12-09"
     }
   ],
   "verdicts": [

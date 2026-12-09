@@ -592,10 +592,77 @@ def state_of(rows, credential, today):
             "readings": len({str(r.get("credential") or "").strip() for r in rows
                              if str(r.get("status", "")).lower() != "supplement"}),
             "readings_open": len({str(r.get("credential") or "").strip() for r in op}),
+            # Round 53: how long the oldest unanswered complaint has been waiting, and how many of them
+            # carry a sentence saying who is looking. Silence is a number here, not an absence.
+            "oldest_open_days": max([d for d in (_days_between(r.get("on"), today) for r in op)
+                                     if d is not None] or [0]),
+            "pending": sum(1 for r in op if str(r.get("pending") or "").strip()),
             "evidence_weighed": sum(len(r.get("answered_weigh") or []) for r in rows),
             "evidence_changed": sum(1 for r in rows for e in (r.get("answered_weigh") or [])
                                     if isinstance(e, dict) and str(e.get("verdict", "")).lower() == "changed"),
             "says": "no open dispute" if not op else "%d open dispute(s)" % len(op)}
+
+
+# Round 53: an open complaint is a promise, and a promise with no clock on it is a mood. Past this many
+# days unanswered, the row has to carry a sentence saying who is looking and where it is stuck -- not
+# because the sentence makes the delay acceptable, but because silence and "nobody has looked" are the
+# same file otherwise, and only one of them is honest.
+MAX_SILENT_DAYS = 30
+
+
+def _days_between(a, b):
+    """Pure: whole days from ISO date a to ISO date b, or None if either is not a date."""
+    import re as _re
+    if not (_re.match(r"^\d{4}-\d{2}-\d{2}$", str(a or "")) and
+            _re.match(r"^\d{4}-\d{2}-\d{2}$", str(b or ""))):
+        return None
+    import datetime
+    try:
+        return (datetime.date.fromisoformat(str(b)) - datetime.date.fromisoformat(str(a))).days
+    except ValueError:
+        return None
+
+
+def silence_problems(rows, as_of):
+    """Pure: an unanswered complaint older than the cap must say who is looking.
+
+    Round 52 closed the door on a second complaint per reading, which means an unanswered one is now the
+    only way a reading can stay contested. Nothing measured how long that lasts. The age is taken against
+    the date the state was last read, which is recorded in the tree, so the number is the same in CI and on
+    this machine -- a clock read at check time would make a red build depend on the day it ran.
+
+    The sentence is hashed for the same reason a late reason is: a note that can be rewritten after the
+    fact records that somebody typed something, not that anybody was looking.
+    """
+    out = []
+    if not as_of:
+        return out
+    for i, r in enumerate(rows, 1):
+        if str(r.get("status", "")).lower() in ("settled", "supplement"):
+            continue
+        age = _days_between(r.get("on"), as_of)
+        if age is None:
+            out.append("dispute line %d carries no readable date in on: the age of an unanswered complaint "
+                       "is the whole point of the line, and %r cannot be counted from"
+                       % (i, str(r.get("on") or "")[:24]))
+            continue
+        note = str(r.get("pending") or "").strip()
+        if age <= MAX_SILENT_DAYS:
+            if note and str(r.get("pending_sha256") or "").strip() != why_digest(note):
+                out.append("dispute line %d records a pending note %r but the sentence beside it hashes to "
+                           "%r: a note that can be replaced afterwards is not a note"
+                           % (i, str(r.get("pending_sha256") or "")[:16], why_digest(note)))
+            continue
+        if len(note) < 15:
+            out.append("dispute line %d has been unanswered for %d day(s), and says nothing about who is "
+                       "looking: past %d days a dispute needs one sentence naming the reader and where it "
+                       "is stuck, because 'no answer yet' and 'nobody looked' are the same file otherwise"
+                       % (i, age, MAX_SILENT_DAYS))
+        elif str(r.get("pending_sha256") or "").strip() != why_digest(note):
+            out.append("dispute line %d is %d day(s) old and its pending note hashes to %r while the "
+                       "sentence beside it hashes to %r: a note that can be rewritten is a caption"
+                       % (i, age, str(r.get("pending_sha256") or "")[:16], why_digest(note)))
+    return out
 
 
 def render(today=None):
@@ -604,7 +671,8 @@ def render(today=None):
         raise SystemExit("release/disputes.jsonl is missing: an empty ledger is a record, a missing "
                          "one is an oversight")
     bad = malformed(rows) + settled_problems(rows) + sig_problems(rows) + rehear_problems(rows) \
-        + supplement_problems(rows) + one_open_problems(rows) + weigh_problems(rows)
+        + supplement_problems(rows) + one_open_problems(rows) + weigh_problems(rows) \
+        + silence_problems(rows, today or _today())
     if bad:
         raise SystemExit("; ".join(bad))
     cred = current_credential()
@@ -652,6 +720,7 @@ def check():
     if st.get("open") != want["open"] or st.get("disputes") != want["disputes"]:
         out.append("the state says %r dispute(s), %r open; the ledger holds %r and %r"
                    % (st.get("disputes"), st.get("open"), want["disputes"], want["open"]))
+    out.extend(silence_problems(rows, st.get("checked_on")))
     return out
 
 
@@ -864,6 +933,28 @@ def selftest():
       state_of([openrow, more], "orb-read a", "d")["readings"] == 1
       and state_of([openrow, more], "orb-read a", "d")["readings_open"] == 1)
 
+    # Round 53: an unanswered complaint has an age, and past the cap the age needs a sentence beside it.
+    old = dict(openrow, on="2026-11-01")
+    note = "I have it open on my desk and the second reader is on leave until Friday"
+    c("a fresh complaint says nothing about who is looking, and is not asked to",
+      silence_problems([openrow], "2026-12-09") == [])
+    c("a complaint past the cap with no sentence is refused",
+      silence_problems([old], "2026-12-09") != [] and
+      "30" in silence_problems([old], "2026-12-09")[0])
+    c("the same complaint with a sentence naming the reader is accepted",
+      silence_problems([dict(old, pending=note, pending_sha256=why_digest(note))], "2026-12-09") == [])
+    c("a sentence replaced after it was recorded is refused",
+      silence_problems([dict(old, pending=note,
+                             pending_sha256=why_digest("nobody has looked at this and nobody will"))],
+                       "2026-12-09") != [])
+    c("a one-word sentence is refused like no sentence at all",
+      silence_problems([dict(old, pending="soon", pending_sha256=why_digest("soon"))], "2026-12-09") != [])
+    c("the state reports the age of the oldest open complaint",
+      state_of([dict(openrow, on="2026-12-01")], "orb-read a", "2026-12-09")["oldest_open_days"] == 8)
+    c("a settled complaint has no age to report",
+      state_of([dict(openrow, on="2026-01-01", status="settled")], "orb-read a",
+               "2026-12-09")["oldest_open_days"] == 0)
+
     # Round 50: naming a document and reading it are different claims, so the answer says what each
     # piece did to the conclusion. Two outcomes, and a "changed" that points at nothing is refused.
     held = {"claim_sha256": more["claim_sha256"], "verdict": "held",
@@ -902,11 +993,48 @@ def selftest():
     return 0 if all(ok for _n, ok in checks) else 1
 
 
+def record_pending(digest, says):
+    """Write the sentence that says who is looking at an unanswered complaint, then re-render.
+
+    Round 53. The sentence is the operator's, not the filer's, so it has no place at the intake door: it
+    is written here, by whoever is actually looking, and its digest is recorded beside it so that the
+    record of "somebody is on it" cannot be quietly reworded a month later.
+    """
+    rows = entries()
+    if rows is None:
+        raise SystemExit("release/disputes.jsonl is missing: there is nothing to record a note about")
+    says = (says or "").strip()
+    if len(says) < 15:
+        raise SystemExit("a pending note has to be a sentence naming the reader and where it is stuck: "
+                         "%r is not one" % says[:40])
+    hit = [r for r in rows if str(r.get("claim_sha256") or "").strip() == str(digest or "").strip()
+           and str(r.get("status", "")).lower() not in ("settled", "supplement")]
+    if not hit:
+        raise SystemExit("%r is not an open complaint in this ledger: a note about a dispute nobody filed "
+                         "is a note about nothing" % str(digest or "")[:24])
+    hit[-1]["pending"] = says
+    hit[-1]["pending_sha256"] = why_digest(says)
+    io.open(LEDGER, "w", encoding="utf-8", newline="\n").write(
+        "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in rows))
+    st = render()
+    print("pending note recorded on %s: %s" % (str(digest)[:16], says))
+    return st
+
+
 def main(argv):
     if "--selftest" in argv:
         return selftest()
     if "--render" in argv:
         render()
+        return 0
+    if "--pending" in argv:
+        i = argv.index("--pending")
+        digest = argv[i + 1] if len(argv) > i + 1 else ""
+        says = ""
+        if "--says" in argv:
+            j = argv.index("--says")
+            says = argv[j + 1] if len(argv) > j + 1 else ""
+        record_pending(digest, says)
         return 0
     bad = check()
     for b in bad:

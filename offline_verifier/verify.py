@@ -69,6 +69,21 @@ def revoked(kid, signed_at, path):
     return False, "an entry names this key with a kind this verifier does not know: %r" % kind
 
 
+def _days_between(a, b):
+    """Whole days from date `a` to date `b`, or None if either is not a plain ISO date.
+
+    Written again here rather than imported from the writer: the point of a second implementation is that
+    it can disagree. No clock is read; the caller says what day it is.
+    """
+    from datetime import date
+    try:
+        d0 = date(*(int(x) for x in str(a).split("-")))
+        d1 = date(*(int(x) for x in str(b).split("-")))
+    except Exception:
+        return None
+    return (d1 - d0).days
+
+
 def more_of(row):
     """The digests of the evidence added to the dispute, written again here rather than imported.
 
@@ -125,8 +140,12 @@ SIGNS = "claim_sha256|why_sha256|more|weighed|led_to|answered_on"
 
 MAX_SUPPLEMENTS = 3
 
+# Round 53: an unanswered complaint older than this many days has to say who is looking. The same number
+# is compiled into the writer; a verifier written from the writer would not catch a writer that lost it.
+MAX_SILENT_DAYS = 30
 
-def check_ledger(ledger_path, key_path, rev_path=None):
+
+def check_ledger(ledger_path, key_path, rev_path=None, today=None):
     """Every settled line in a dispute ledger, judged against the public key and nothing else.
 
     Returns (facts, settled_count). A ledger with no settled lines has no answers to check, and that
@@ -269,6 +288,29 @@ def check_ledger(ledger_path, key_path, rev_path=None):
                       "why": "answered at line %s; rehears %r"
                              % (", ".join(str(m) for m, _d in earlier) or "never",
                                 str(r.get("rehears") or "")[:16] or "nothing")})
+    # Round 53: an unanswered complaint has an age. Recomputed from the row's own date against the day the
+    # caller says it is, never the wall clock, so the same ledger reads the same way on any machine.
+    if today:
+        for n, r in rows:
+            if str(r.get("status", "")).lower() in ("settled", "supplement"):
+                continue
+            age = _days_between(str(r.get("on") or ""), today)
+            if age is None:
+                facts.append({"fact": "line %d says when it was filed" % n, "ok": False,
+                              "why": "on=%r is not a date this verifier can count from"
+                                     % (r.get("on"),)})
+                continue
+            if age <= MAX_SILENT_DAYS:
+                continue
+            note = str(r.get("pending") or "").strip()
+            said = hashlib.sha256(note.encode("utf-8")).hexdigest()[:16]
+            recorded = str(r.get("pending_sha256") or "").strip()
+            facts.append({"fact": "line %d, open %d day(s), says who is looking" % (n, age),
+                          "ok": len(note) >= 15, "why": "open since %s, cap %d day(s), note %r"
+                                                        % (r.get("on"), MAX_SILENT_DAYS, note[:40] or "none")})
+            facts.append({"fact": "line %d's note is the note that was recorded" % n,
+                          "ok": bool(recorded) and recorded == said,
+                          "why": "recorded %r, this sentence digests to %r" % (recorded or "nothing", said)})
     return facts, len(settled)
 
 
@@ -501,6 +543,30 @@ def selftest():
         put([dict(row, status="open"), ev, flipped])
         facts, n = check_ledger(ledger, pub_path)
         c("a verdict flipped after signing breaks the signature", not all(f["ok"] for f in facts))
+
+        # Round 53: an unanswered complaint past the cap has to say who is looking, and the sentence has
+        # to be the one that was recorded. Judged against the day the caller names, not a clock.
+        stale = dict(ask, on="2026-11-01")
+        put([stale])
+        facts, n = check_ledger(ledger, pub_path, None, "2026-12-09")
+        c("a complaint open past the cap with no note is refused by the independent verifier",
+          not all(f["ok"] for f in facts)
+          and any("says who is looking" in f["fact"] for f in facts if not f["ok"]))
+        note = "it is on my desk and the second reader is back on Friday the 12th"
+        put([dict(stale, pending=note, pending_sha256=hashlib.sha256(note.encode("utf-8"))
+                  .hexdigest()[:16])])
+        facts, n = check_ledger(ledger, pub_path, None, "2026-12-09")
+        c("the same complaint with a recorded note passes", all(f["ok"] for f in facts))
+        put([dict(stale, pending="it is on my desk and the second reader is back on Friday the 12th",
+                  pending_sha256=hashlib.sha256(b"some other sentence entirely").hexdigest()[:16])])
+        facts, n = check_ledger(ledger, pub_path, None, "2026-12-09")
+        c("a note reworded after it was recorded is refused here too",
+          not all(f["ok"] for f in facts)
+          and any("is the note that was recorded" in f["fact"] for f in facts if not f["ok"]))
+        put([stale])
+        facts, n = check_ledger(ledger, pub_path)
+        c("with no day named the age rule is not checked, and the verifier does not pretend it was",
+          all(f["ok"] for f in facts))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -517,13 +583,20 @@ def main(argv):
     ap.add_argument("--key", required=True)
     ap.add_argument("--ledger", help="a release/disputes.jsonl: every settled line is checked")
     ap.add_argument("--revocations", help="path to the revocation table; default: beside the key")
+    ap.add_argument("--as-of", help="YYYY-MM-DD: the day to age open complaints against. Without it the "
+                                    "age rule is not checked, and the ledger says so.")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args(argv)
     if a.selftest:
         return selftest()
     if a.ledger:
-        facts, settled = check_ledger(a.ledger, a.key, a.revocations)
+        facts, settled = check_ledger(a.ledger, a.key, a.revocations, a.as_of)
+        if not a.as_of:
+            facts.append({"fact": "the age of each open complaint is checked",
+                          "ok": False,
+                          "why": "no --as-of was given, so how long anything has waited is unchecked: "
+                                 "pass the day you are reading this on"})
         good = all(f["ok"] for f in facts)
         verdict = "NOT_APPLICABLE" if settled == 0 else ("VERIFIED" if good else "NOT_VERIFIED")
         if a.json:

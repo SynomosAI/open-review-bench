@@ -234,3 +234,29 @@ answer, which stays where it was, signed.
 What it still does not do: the rule keys on the credential string, so two people disputing one reading
 count as one and the second is told to add evidence to a complaint that is not theirs; and a filer who
 honestly recomputes a different reading can open a complaint on that one.
+
+## The age of an unanswered complaint
+
+Round 52 made one open complaint per reading the only way a reading stays contested, and nothing measured
+how long it stayed that way. The age now comes from the row (`on` against `checked_on`, both in the tree)
+rather than from a clock, so a green build does not turn red because of the day it is run. Past
+`MAX_SILENT_DAYS = 30` the row must carry `pending`, a sentence of at least fifteen characters saying who
+is looking and where it is stuck, with `pending_sha256` beside it; shorter is refused at the writer
+(`--pending <digest> --says "..."`), and a sentence swapped afterwards is refused by `check()` and again
+by the independent verifier. `state_of` gained `oldest_open_days` and `pending`.
+
+Rehearsed on a temp ledger with the real key: filed today, no note asked for; aged to 2026-10-01,
+refused at 69 days with `oldest_open_days=69 pending=0`; `soon` and the empty string refused; a real
+sentence recorded, 0 problems, `pending=1`, 4 facts of 4 in the verifier; the sentence rewritten by hand,
+refused by both, naming `c39dd2b56e2423ca` against `9caad228a3ef8fa9`; and with no `--as-of` the verifier
+reports the age as unchecked instead of passing it. The repository's ledger is still zero lines.
+
+Neighbours: 5 U.S.C. §555(b) requires an agency to "proceed to conclude a matter presented to it"
+"within a reasonable time" -- a duty with no number and no consequence; GDPR Art. 12(3) answers "within
+one month", extends by two, and requires the controller to inform the data subject of the extension
+"together with the reasons for the delay". The GDPR is the closer model, and better in two respects: it
+tells the person, and a supervisory authority polices it. Here the note sits in a file nobody is sent,
+and the only consequence is a red build.
+
+What it still does not do: thirty is a chosen number; `pending` is written by the operator and no field
+says who typed it; and the sentence has to exist and stay the same, but nothing makes it true.
