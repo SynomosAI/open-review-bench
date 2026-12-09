@@ -5318,6 +5318,27 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator, this machine: of the 13 refusals, 2 have no marked census before them and 11 sit in one span where no census between v136 (round 18) and v172 (round 31) names a round; the page is 32890 characters and lists all 13 with their missing sentence. No outside party has read the page, and the wording has been tightened twice in this round because the first draft promised more than a census can deliver",
       "verified_on": "2026-12-10"
+    },
+    {
+      "id": "R122",
+      "outcome": "O4",
+      "deliverable": "release/dispute-intake.py",
+      "command": "python release/dispute-intake.py --selftest",
+      "requirement": "A refusal can be disputed through the same intake that takes a dispute about a reading. `release/dispute-intake.py` accepts a second four-line draft -- `who`, `refusal`, `recomputed`, `ran` -- and judges it against the table in `publish/explain.md`, which it parses with `refusals(page_text)`: the sha must appear on the page as a refusal, the claimed round must be one the page's own interval leaves open, and `ran` must name `git merge-base --is-ancestor`. It refuses, each with its own sentence, a round that is the census closing before the commit, a round that is the census closing after it, a round outside the interval, a commit the page places (a placement is disputed by recomputing the reading), a commit at the open end with no round to claim, `recomputed: none` (agreement written as a complaint), a draft carrying both `credential:` and `refusal:` (two objects, one envelope), and a sha the page does not carry. An accepted draft files as `credential: refusal <sha12>` with `kind` `refusal` and the claimed round as `refused_round`, so the ledger's one-open-complaint rule and its rehearing rule apply without being reopened. `--template-refusal` prints the four lines; `--file` prints the row and writes nothing",
+      "review_scope": "dispute-intake.py self-test 33 -> 50/50. The seventeen added checks pin: the page's table is read back as rounds; a round inside the gap is accepted and the row carries the commit, the round and a digest over its own claim; the round closing before the commit is refused by name; the round closing after it is refused by name; a round outside the interval is refused; a commit at the open end is refused; a commit the page places is sent back to the reading door by name; a sha the page does not carry is refused; a draft that does not name a published command is refused; `none` is refused as agreement; a draft with no `refusal:` line is refused; a commit with no named census on its left may claim a round before the one that contains it and may not claim that one; a draft that is both a reading complaint and a refusal complaint is refused. One check pins the routing: the same four lines reach the refusal door through `judge()` instead of being read as a reading",
+      "task": "round 69 gave each of the thirteen refusals the sentence that is missing, which gave a reader something to read and nothing to do with it: the intake only knew how to dispute a reading, and a refusal is not a reading",
+      "status": "EXPERIMENTAL",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine: 50/50 self-checks, and one real draft on the real page -- `690ef959ec4c`, `recomputed: 19`, both ancestry commands named -- accepted and printed, not written, with `credential: refusal 690ef959ec4c`. The door has no git and no log: it parses `publish/explain.md` and checks the draft against the page, so it inherits the page's errors, which is the limit the page already prints about itself. No outside party has filed a refusal complaint",
+      "verified_on": "2026-12-10",
+      "reviewed_on": "2026-12-10",
+      "sha256": "a81b6a220a392acdc0afd9ed0ae1bb5813ec48822612111f29c13b5e7497a899",
+      "history": [
+        {
+          "on": "2026-12-10",
+          "why": "round 70: first review, bound to the tree blob it was written in; the refusal door and its seventeen self-checks"
+        }
+      ]
     }
   ],
   "verdicts": [

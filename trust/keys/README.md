@@ -329,3 +329,19 @@ The two keys still answer two different questions, and a reader who wants to kno
 "not placed" needs neither of them. The page's own limit is unchanged and still printed on the page: it is
 rendered by the same code that derives the rows, so it is a readable copy, not a second measurement, and
 no one outside this repository has yet re-run a single row.
+
+## Round 70: the refusal door needs no key either
+
+Nothing about key material changes this round, and the new door was built to keep it that way.
+`release/dispute-intake.py` now accepts a complaint about a refusal as four plain lines -- who, refusal,
+recomputed, ran -- and checks it against the table in `publish/explain.md`, which is public text with no
+signature on it. Filing one needs no key, reading one needs no key, and the answer to one goes through
+the same signed reply path as every other dispute: `release/dispute.py`, the reply key
+`ed25519:658a2ae150e0cbd5`, and `offline_verifier/verify.py --key trust/keys/report-public.pem`.
+
+The distinction the two keys carry is unchanged and still worth stating: the reply key says who answered,
+the standing key says what this repository will and will not claim about itself, and neither is a
+precondition for deciding whether a commit is inside a census. A reader who thinks the page has wrongly
+refused a commit can settle most of it by running the two `git merge-base --is-ancestor` calls printed on
+the page, which is why the draft has to name that command. The remaining question -- whether the filer is
+right -- is answered by us, signed, and open to being judged by anyone holding the public key on file.

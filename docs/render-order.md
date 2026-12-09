@@ -1746,3 +1746,44 @@ sentence rather than adding a feature to it.
 `release/explain.py` from 7 to 15 self-tests. The README now points at the page in its first screen,
 directly under "Start here", with the same caveat the page carries about itself: same code as the
 derivation, so a wrong rule is wrong there in the same words.
+
+## Round 70: a refusal gets a door of its own
+
+Round 69 made each of the thirteen refusals name the sentence that is missing. That gave a reader
+something to read and nothing to do with it. A dispute could quote a row of the page; a refusal is not a
+row of the page in the same sense -- it is the page saying it has nothing to put there. So the intake now
+takes a second draft shape, four lines, judged against the page rather than against the repository:
+
+    who: <name>
+    refusal: <8-12 hex>
+    recomputed: <round number>
+    ran: <the ancestry command that was actually run>
+
+The fourth line must name `git merge-base --is-ancestor`, one of the two commands the page prints under
+every row, because a claim about a round is a claim about which census contains a commit and there is no
+way to make it except by asking git. `--template-refusal` prints the four lines so nobody has to remember
+them, the way `--template` already did for a reading.
+
+**What the door refuses, and why each one is worth a sentence.** Seven drafts are turned away and each
+gets its own reason. Naming the round that closed *before* the commit, and naming the round that closed
+*after* it: both are the two mistakes a person makes by reasoning about rounds with the table in front of
+them and the rule behind them, so the refusal says which census is which. A round outside the interval the
+page gives is a different complaint and says so. A commit the page places is disputed by recomputing the
+reading, not here. A commit at the open end has no round to claim yet. `recomputed: none` is agreement
+written as a complaint. A draft carrying both a `credential:` line and a `refusal:` line is two objects in
+one envelope. And a sha the page does not carry is not a refusal of anything -- this door disputes a
+refusal, and the page has to be making one.
+
+**It reads the page and cannot compute.** The intake has no git and no log; it parses the table out of
+`publish/explain.md` and checks the draft against it. That is deliberate and it is also the door's honest
+limit, which is the same limit the page already prints about itself: the table is one copy of the
+derivation, so the door inherits its errors. What the door adds is not a second measurement but a second
+reader -- the filer finds out that they have mis-said the round before somebody has to answer them.
+
+**No new state.** A refusal complaint files as `credential: refusal <sha12>`, which puts it in its own
+group in the ledger, and the one-open-complaint-per-credential rule already turns a second complaint into
+a rehearing. Three rounds of dispute machinery were reused without being touched, which is the reason the
+prefix was chosen over a `kind`-based branch.
+
+Self-tests 33 -> 50, `release/dispute-intake.py` 35,457 characters, and the page unchanged at 34,354
+characters with 129 rows, 116 placed and 13 refused.

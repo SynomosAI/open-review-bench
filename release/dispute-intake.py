@@ -15,7 +15,17 @@ release/reading-spec.json calls for, the count is a number, the digests are hex 
 names, and — the one that matters — your recomputation disagrees with the credential somewhere. If it
 agrees, this is not a dispute, and saying so is more useful than filing it.
 
+Round 70 opens a second door, for the other kind of line on that page: the commits it refuses to place.
+A refusal is a claim too, and until this round it had no intake at all -- the only way to disagree with
+one was to write prose at a person. It takes four lines, and it is checked against the page itself:
+
+    who: Jane Doe
+    refusal: 690ef959ec4c
+    recomputed: 19
+    ran: git merge-base --is-ancestor 690ef959ec4c e73be6e5f7b7; git merge-base --is-ancestor 690ef959ec4c f33773ace9f2
+
     python release/dispute-intake.py --template
+    python release/dispute-intake.py --template-refusal
     python release/dispute-intake.py --file draft.txt             # check only, nothing written
     python release/dispute-intake.py --file draft.txt --append    # write one line, then re-render
     python release/dispute-intake.py --selftest
@@ -64,6 +74,36 @@ late_because: <one sentence: why it was not in the first message>
 KEYS = ("who", "credential", "recomputed", "ran")
 OPTIONAL = ("rehears", "again", "supplements", "added", "late_because")
 
+# Round 70. The refusal door takes its own four labels and no others: a draft that mixes an `orb-read`
+# credential with a `refusal:` label is refused by name, because a complaint about a reading and a
+# complaint about a refusal are about different objects and one intake cannot be both.
+REFUSAL_KEYS = ("who", "refusal", "recomputed", "ran")
+PAGE = os.path.join(ROOT, "publish", "explain.md")
+
+REFUSAL_TEMPLATE = """who: your name or handle
+refusal: <the eight to twelve hex characters this page refuses to place>
+recomputed: <the round you think it belongs to, as a number>
+ran: <one or both of the ancestry commands the page prints, on one line>
+
+# Where this comes from: publish/explain.md lists every commit that never named its round, one line each.
+# Some are placed; some it refuses, and for each refusal it prints the two censuses that bracket the
+# commit and the sentence the ledger is missing. This door is for disagreeing with the refusal: you say
+# the commit belongs to a round the page says the ledger never named, and you say which round, and you
+# say which of the two published commands you ran to reach it.
+#
+# What makes a refusal worth disputing, as opposed to agreeing with:
+#   - the round before the commit cannot be the answer (a round closes at a census and contains the
+#     commits up to it, so a commit is never in the round that closed before it);
+#   - the round after it cannot be the answer, for the mirror reason;
+#   - a commit with no census on its left is an open end, and there is no round to claim yet.
+# The check applies all three before it writes anything, so a draft that walks into one of them is
+# refused with the sentence that says why -- rather than filed as a complaint somebody has to work out.
+#
+# This is the file a stranger can write without cloning anything: the page prints the two censuses and
+# the commands, and these four lines are what a person types after running them. It is also what an
+# issue body can hold, which is why the labels are plain words and not JSON.
+"""
+
 
 def spec_width():
     """The digest width is the rule's, not this file's: a spec that says twenty digits changes intake."""
@@ -94,6 +134,122 @@ def parse(text):
     return got, [k for k in KEYS if not got.get(k)]
 
 
+def refusals(page_text):
+    """Pure: the page's own table, as {twelve hex: {placed, from_round, to_round}}.
+
+    The intake does not recompute the derivation -- it has no git and no log. It reads the page the
+    repository publishes, which is the object a reader is disagreeing with, and it checks the draft
+    against that. A dispute about a page that turns out to say something else is not a dispute about
+    this page, and the filer should find that out before somebody answers them.
+    """
+    out = {}
+    for line in (page_text or "").splitlines():
+        if not line.startswith("| `"):
+            continue
+        cols = [c.strip() for c in line.split("|")]
+        if len(cols) < 7:
+            continue
+        sha = cols[1].strip("`").strip()
+        if not re.match(r"^[0-9a-f]{8,12}$", sha):
+            continue
+        placement, left, right = cols[3], cols[4], cols[5]
+        m = re.match(r"^round (\d+)$", placement)
+        placed = int(m.group(1)) if m else None
+        def _round(cell):
+            mm = re.search(r"\(round (\d+)\)", cell or "")
+            return int(mm.group(1)) if mm else None
+        out[sha] = {"placed": placed, "from_round": _round(left), "to_round": _round(right)}
+    return out
+
+
+def judge_refusal(text, page_text=None):
+    """Pure: a draft that disputes a refusal, judged against the page it disputes.
+
+    Three things are refused before anything is written, and each is a mistake a person makes by
+    reasoning about rounds without the rule in front of them: naming the round that closed before the
+    commit, naming the round that closed after it, and claiming a round for a commit no census has
+    frozen yet. A fourth is refused because it is agreement, not a complaint.
+    """
+    got = {}
+    for line in (text or "").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        m = re.match(r"^([A-Za-z_]+)\s*:\s*(.+?)\s*$", line)
+        if not m:
+            continue
+        k = m.group(1).lower()
+        if k in REFUSAL_KEYS and k not in got:
+            got[k] = m.group(2)
+    missing = [k for k in REFUSAL_KEYS if not got.get(k)]
+    if missing:
+        return None, ["no %s: line. Four lines, and the label is the part that makes it readable" % m
+                      for m in missing]
+    if "credential" in text:
+        return None, ["this draft carries an `credential:` line and a `refusal:` line: a complaint about "
+                      "a reading and a complaint about a refusal are about different objects, and one "
+                      "draft cannot be both"]
+    sha = got["refusal"].strip()
+    if not re.match(r"^[0-9a-f]{8,12}$", sha):
+        return None, ["refusal %r is not the eight to twelve hex characters the page shows" % sha[:24]]
+    if not re.match(r"^\d+$", got["recomputed"].strip()):
+        return None, ["recomputed %r is not a round number: this door takes the round you think the "
+                      "commit belongs to, as a number, or it takes nothing -- 'none' is what the page "
+                      "already says" % got["recomputed"].strip()[:24]]
+    if "merge-base --is-ancestor" not in got["ran"]:
+        return None, ["ran: does not name either ancestry command the page prints: a claim about a round "
+                      "is a claim about which census contains this commit, and the page prints the two "
+                      "`git merge-base --is-ancestor` calls that settle it"]
+    table = refusals(page_text if page_text is not None else _page())
+    hit = None
+    for k, v in table.items():
+        if k.startswith(sha) or sha.startswith(k):
+            hit = (k, v)
+            break
+    if hit is None:
+        return None, ["no line on the published page carries %r: this door disputes a refusal, and the "
+                      "page has to be refusing this commit for there to be one" % sha]
+    key, row = hit
+    if row["placed"] is not None:
+        return None, ["the page places %s in round %d: a placement is disputed by recomputing the "
+                      "reading (`orb-read`), not by disputing a refusal" % (key, row["placed"])]
+    n = int(got["recomputed"].strip())
+    lo, hi = row["from_round"], row["to_round"]
+    if hi is None:
+        return None, ["no census has frozen %s, so it sits at the open end: there is no round to claim "
+                      "until the census that closes the round it was made in exists" % key]
+    if lo is not None and n == lo:
+        return None, ["round %d is the census that closed *before* %s: a round closes at a census and "
+                      "contains the commits made up to it, so a commit is never in the round that closed "
+                      "before it" % (n, key)]
+    if lo is not None and n == hi:
+        return None, ["round %d is the census that closed *after* %s: the commit is already inside it, "
+                      "which is why the page refuses it -- the missing thing is the round or rounds in "
+                      "between, not the one that contains it" % (n, key)]
+    if lo is not None and not (lo < n < hi):
+        return None, ["round %d is outside the interval the page gives for %s (rounds %d to %d): a claim "
+                      "about a round the page did not put this commit between is a different complaint, "
+                      "and it starts by naming the census that puts it there" % (n, key, lo, hi)]
+    if lo is None and n >= hi:
+        return None, ["round %d is not before the census that contains %s (round %d): with no named census "
+                      "on the left, the only rounds available to claim are the ones before round %d"
+                      % (n, key, hi, hi)]
+    ran = got["ran"].strip()
+    claim = ("%s is refused on the page as not placed; recomputed round %d; ran %s" % (key, n, ran))
+    out = {"on": _today(), "by": got["who"].strip(), "credential": "refusal " + key,
+           "claim": claim, "status": "open", "kind": "refusal",
+           "refused_round": n}
+    out["claim_sha256"] = hashlib.sha256(claim.encode("utf-8")).hexdigest()[:16]
+    return out, []
+
+
+def _page():
+    try:
+        return io.open(PAGE, encoding="utf-8").read()
+    except OSError:
+        return ""
+
+
 def judge(text, width=None, rows=None):
     """Pure: everything that can be said about a draft before anything is written.
 
@@ -101,6 +257,8 @@ def judge(text, width=None, rows=None):
     earlier answer has to name a complaint this ledger actually settled. Passing it in keeps the
     function pure, so the self-test can hand it a ledger it made up.
     """
+    if re.search(r"(?m)^refusal\s*:", text or ""):
+        return judge_refusal(text)
     width = width or 16
     got, missing = parse(text)
     if missing:
@@ -347,6 +505,59 @@ def selftest():
                          "one\n" % openrow["claim_sha256"], 16, [dict(openrow, status="settled")])
     c("the same complaint filed as a rehearing of that answer is accepted", row25 is not None and not bad25)
 
+    # Round 70: the other door. A refusal is a claim, and it is judged against the page that makes it.
+    page = ("| `aaaaaaaaaaaa` | a subject | round 12 | v10 (round 11) at `1111` | v12 (round 12) at `2222` | why |\n"
+            "| `690ef959ec4c` | gap | not placed | v136 (round 18) at `f337` | v172 (round 31) at `e73b` | the ledger is 13 rounds wide |\n"
+            "| `b59adaf83ac8` | no left mark | not placed | -- | v131 (round 17) at `aaaa` | nothing before it |\n"
+            "| `c0ffee123456` | open end | not placed | v223 (round 69) at `cccc` | -- | waiting |\n")
+    cmd = "git merge-base --is-ancestor 690ef959ec4c e73be6e5f7b7"
+    ref = ("who: Jane Doe\nrefusal: 690ef959ec4c\nrecomputed: 19\nran: %s\n" % cmd)
+    c("the page's table is read back as rounds", len(refusals(page)) == 4
+      and refusals(page)["690ef959ec4c"]["from_round"] == 18)
+    r1, b1 = judge_refusal(ref, page)
+    c("a refusal disputed with a round inside the gap is accepted", r1 is not None and not b1)
+    c("the complaint carries the commit and the round claimed",
+      r1 and r1["credential"] == "refusal 690ef959ec4c" and r1["refused_round"] == 19)
+    c("the complaint's digest is over its own claim",
+      r1 and r1["claim_sha256"] == hashlib.sha256(r1["claim"].encode("utf-8")).hexdigest()[:16])
+    r2, b2 = judge_refusal(ref.replace("recomputed: 19", "recomputed: 18"), page)
+    c("the round that closed before the commit is refused, by name",
+      r2 is None and any("closed *before*" in b for b in b2))
+    r3, b3 = judge_refusal(ref.replace("recomputed: 19", "recomputed: 31"), page)
+    c("the round that closed after the commit is refused, by name",
+      r3 is None and any("closed *after*" in b for b in b3))
+    r4, b4 = judge_refusal(ref.replace("recomputed: 19", "recomputed: 40"), page)
+    c("a round outside the interval the page gives is refused", r4 is None and b4)
+    r5, b5 = judge_refusal(ref.replace("690ef959ec4c", "c0ffee123456"), page)
+    c("a commit at the open end has no round to claim, and the draft is refused",
+      r5 is None and any("open end" in b for b in b5))
+    r6, b6 = judge_refusal(ref.replace("690ef959ec4c", "aaaaaaaaaaaa"), page)
+    c("a commit the page places cannot be disputed through the refusal door",
+      r6 is None and any("places" in b for b in b6))
+    r7, b7 = judge_refusal(ref.replace("690ef959ec4c", "ffffffffffff"), page)
+    c("a commit the page does not carry is refused", r7 is None and b7)
+    r8, b8 = judge_refusal(ref.replace(cmd, "I looked at the log"), page)
+    c("a draft that does not name a published command is refused",
+      r8 is None and any("ancestry" in b for b in b8))
+    r9, b9 = judge_refusal(ref.replace("recomputed: 19", "recomputed: none"), page)
+    c("'none' is refused as the agreement it is", r9 is None and b9)
+    r10, b10 = judge_refusal(ref.replace("refusal: 690ef959ec4c\n", ""), page)
+    c("a refusal draft with no refusal line is refused", r10 is None and b10)
+    r11, b11 = judge_refusal(ref.replace("690ef959ec4c", "b59adaf83ac8").replace("recomputed: 19",
+                                                                                  "recomputed: 12"), page)
+    c("a commit with no named census on its left can claim a round before the one that contains it",
+      r11 is not None and not b11)
+    r12, b12 = judge_refusal(ref.replace("690ef959ec4c", "b59adaf83ac8").replace("recomputed: 19",
+                                                                                  "recomputed: 20"), page)
+    c("and cannot claim the round the census that contains it closed",
+      r12 is None and b12)
+    r13, b13 = judge_refusal(ref + "credential: orb-read 278e03b6 ec302a18714c 37010b02a87572d0 2553\n",
+                             page)
+    c("a draft that is both a reading complaint and a refusal complaint is refused",
+      r13 is None and any("different objects" in b for b in b13))
+    r14, b14 = judge(ref, 16, [])
+    c("the four lines reach the refusal door without being read as a reading", r14 is not None and not b14)
+
     for name, ok in checks:
         print("  %s %s" % ("ok  " if ok else "FAIL", name))
     print("dispute-intake self-test %d/%d" % (sum(1 for _n, ok in checks if ok), len(checks)))
@@ -358,6 +569,9 @@ def main(argv):
         return selftest()
     if "--template" in argv:
         print(TEMPLATE)
+        return 0
+    if "--template-refusal" in argv:
+        print(REFUSAL_TEMPLATE)
         return 0
     if "--file" not in argv:
         print(TEMPLATE)

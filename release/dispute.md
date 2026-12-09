@@ -609,3 +609,31 @@ That turns a refusal into two distinct claims a reader can attack separately. Ei
 incomplete, and the page says exactly which sentence would complete it, or the rule is too strict, and the
 page makes the rule visible enough to argue with. Both are better than a count, and both are cheaper to
 refute than a number with no derivation under it.
+
+## Round 70: the refusal door, and the three mistakes it catches
+
+A refusal can now be disputed. `release/dispute-intake.py` takes a four-line draft -- `who`, `refusal`,
+`recomputed`, `ran` -- and judges it against the table in `publish/explain.md`: the sha has to appear
+there as a refusal, the round claimed has to be one the page's own interval leaves available, and the
+fourth line has to name `git merge-base --is-ancestor`, which is how anybody knows anything about rounds
+in the first place.
+
+Three of the refusals are worth reading as a small catalogue of how people get rounds wrong, because they
+are the mistakes this repository has made itself, twice, in writing:
+
+- naming the census that closed *before* the commit, on the theory that the commit must be in the round
+  that ended just before it -- a round closes at a census and contains the commits made up to it, so a
+  commit is never in the round that closed before it;
+- naming the census that closed *after* it, on the theory that the commit is inside that round -- it is,
+  and that is exactly why the page refuses it: what is missing is what came between, not what contains it;
+- claiming a round for a commit at the open end, where no census has frozen anything yet.
+
+The filing goes in as `credential: refusal <sha12>`. That prefix was chosen over a new `kind` branch so
+that the ledger's existing rules apply without being reopened: one open complaint per credential, a second
+one being a rehearing, and an answer that names what it weighed. A refusal complaint that is answered and
+re-filed is therefore a rehearing of a refusal, in the same shape as a rehearing of a reading.
+
+The door has no git. It parses the page and checks the draft against the page, which means it inherits the
+page's errors -- the same single-copy limit the page prints about itself. What it buys is that the filer
+learns their round was mis-stated before an answer has to be written, and that an answer starts from a
+draft that names the command it ran.
