@@ -1,8 +1,8 @@
 {
   "checked_on": "2026-12-09",
-  "count_disclosure": "149 scripts counted; 95 governed by a requirement; the rest declared out of scope with a reason; 123 counted by panorama.py's skip list, which drops uc30 by name",
-  "governed_by_a_requirement": 96,
-  "note": "96 of 149 scripts are governed by a requirement (98 requirements; the count is the one requirements.py --check prints, not a second count kept by hand); the rest are declared out of scope with a reason.",
+  "count_disclosure": "149 scripts counted; 97 governed by a requirement; the rest declared out of scope with a reason; 123 counted by panorama.py's skip list, which drops uc30 by name",
+  "governed_by_a_requirement": 97,
+  "note": "97 of 149 scripts are governed by a requirement (99 requirements; the count is the one requirements.py --check prints, not a second count kept by hand); the rest are declared out of scope with a reason.",
   "out_of_scope": [
     {
       "category": "voice",
@@ -402,5 +402,6 @@
     }
   ],
   "panorama_style_count": 123,
+  "requirements": null,
   "scripts_counted": 149
 }
