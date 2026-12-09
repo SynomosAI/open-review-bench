@@ -116,6 +116,15 @@ AFTER_CENSUS_EXCUSED = {
         "subject that names no round cannot be attributed to the right one, so the counter left them "
         "behind round 48's census. The fault is in the counting, not in the closing: round 48 froze "
         "twice and said why, and then closed. From round 51 every subject names its round",
+    52: "the eighty commits counted after its census are round 53's, and this is the second time the same "
+        "fault has been recorded here. Round 53 wrote 'feat(dispute): round 53 - ...' and "
+        "'chore(ip): round 53 - ...': the number is there, in the middle of a conventional-commit subject, "
+        "and ROUND is anchored at the start, so round 53 never started as far as the counter was concerned "
+        "and its whole body fell behind round 52's census. The paragraph above says 'from round 51 every "
+        "subject names its round'; it does, and the counter still cannot hear it, so the sentence was "
+        "true and useless. The fix is to widen the anchor to the conventional prefixes rather than to "
+        "add a third excuse here -- it renumbers every round after 52, so it is a round of its own, not a "
+        "line in this one",
 }
 
 # Round 31 measured the tail: 31 of 126 overhead commits came after the last work commit in their round.
