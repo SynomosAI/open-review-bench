@@ -568,3 +568,19 @@ you can argue with a single line; read a count and you can only trust it.
 The finding: 91 of 107 bracketable commits were counted into an earlier round than the one that froze them,
 68 in round 37, which is the span covering rounds 38 to 47. A dispute about "which round was this commit in"
 now has a place to land that is not a paragraph in a report.
+
+## Round 67 - a boundary row a stranger can re-run
+
+Round 66's drift table had a weakness that only a reader would notice: each row said which round a commit
+was counted into and which round froze it, and then asked to be believed about the pair of censuses in
+between. This round puts the pair in the row -- version, round and the frozen commit, on both sides --
+which turns every row into two `git merge-base --is-ancestor` calls.
+
+The note-reading step is published as two named cases and nothing else: the round the note opens with, or
+the only round it names. A note that names two and opens with neither is not a mark, and it is printed by
+version so the interval is visibly wider. Of the ledger's 141 lines, 52 are marks and 89 name no round at
+all; that second number is the width of the limit that leaves 13 commits unanchored.
+
+`unanchored_list` names those 13 with their interval and reason. A number would let the instrument's own
+refusal pass unexamined; a row can be checked and objected to. `loop.py --explain <sha>` prints one
+commit's derivation and the commands to redo it, so an objection can be specific.

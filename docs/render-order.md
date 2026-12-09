@@ -1654,3 +1654,32 @@ them can count from the rows.
 
 loop.py self-test 53 -> 60/60. The four new fixture cases run on a temporary repository with a ledger that
 names its rounds, so the derivation is proven on ancestry rather than on a hand-written log.
+
+## Round 67 -- the row has to be re-runnable, not just well-formed
+
+Round 66 published 91 commits whose two derivations disagree and 13 it could not place, and left the
+reader with a problem: to check one row, you had to trust a regular expression you could not see and a
+sort order you could not repeat. A row that only the instrument can reproduce is a claim with a shape.
+
+So the step from a ledger note to a round is now two published cases. A note is read as the round it
+opens with; failing that, as the only round it names anywhere; a note that names two rounds and opens with
+neither is not a mark at all, and `census_note_problems` prints it by version number so the interval it
+would have narrowed is visibly wider instead of quietly right. The file says how many lines each rule
+read: 141 ledger lines, 52 marks (41 from the opening clause, 11 as the only round named), 89 lines that
+name no round, and no line that names two without opening with one.
+
+Every derived row now carries the two censuses it came from -- version, round and the frozen commit --
+which makes each one two commands:
+
+```
+git merge-base --is-ancestor <commit> <census before>   # expect: not an ancestor
+git merge-base --is-ancestor <commit> <census after>    # expect: an ancestor
+```
+
+`loop.py --explain <sha>` prints exactly that pair for one commit, with the ledger line to grep. The 13
+commits that could not be placed are no longer a number either: `unanchored_list` names each with the
+interval it fell in and why, so "the ledger is thirteen rounds wide here" can be argued with.
+
+`check()` now refuses a drift or unanchored table that differs in either direction, a row with no reason,
+a drift row missing its interval, and a `census_notes` summary that no longer matches the ledger. 91 rows,
+13 refusals, 52 marks, 89 unread lines: all of it recomputable from two files and two git commands.

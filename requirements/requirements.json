@@ -4995,6 +4995,27 @@
           "why": "round 66: release/loop.py gains the census boundary derivation and the boundary_drift list; the review below is re-bound to the file that carries them"
         }
       ]
+    },
+    {
+      "id": "R119",
+      "requirement": "The step from a ledger note to a round is a published rule, and every derived row carries the two censuses it came from. A note is read as the round it opens with; failing that, as the only round it names at all; a note that names two rounds and opens with neither is not a mark and is named in `census_note_problems`. `publish/release-loop.json` carries `census_notes` (lines, marks, how each mark was read, and how many lines name no round at all), `boundary_drift` rows that name the census before and after the commit with version, round and frozen commit, and an `unanchored_list` that does the same for the commits the derivation refused to place. `check()` refuses a drift or unanchored table that differs from the log in either direction, a row with no reason, a drift table missing its interval, and a `census_notes` summary that no longer matches the ledger. `loop.py --explain <sha>` prints one commit's two censuses and the two `git merge-base --is-ancestor` commands that redo the derivation",
+      "task": "round 66 published 91 drifting commits and 13 it could not place, and a reader who wanted to check one of those rows had to trust a regular expression and a sort order they could not see. The row has to be re-runnable by someone who is not going to read this repository's code",
+      "deliverable": "release/loop.py",
+      "command": "python release/loop.py --check",
+      "review_scope": "loop.py self-test 60 -> 67/67 (adds: a note that opens with its round is read from the opening clause; a note that names exactly one round without opening with it is read as inline; a note that names two and opens with neither is refused by name; a note naming no round is counted as unread and is not a failure; an unanchored row the file lacks, or has and the log no longer places, is refused; a row with no reason is refused; and --explain prints a derivation for a fixture commit)",
+      "outcome": "O4",
+      "status": "EXPERIMENTAL",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine: the ledger has 141 lines, 52 of them name a round (41 read from the opening clause, 11 as the only round named), 89 name none, and no line names two without opening with one; 107 of the 120 unnumbered commits are bracketed, 13 are not, 91 drift. No outside party has re-run a row",
+      "verified_on": "2026-12-10",
+      "reviewed_on": "2026-12-10",
+      "sha256": "",
+      "history": [
+        {
+          "on": "2026-12-10",
+          "why": "round 67: every boundary row now names the two censuses it came from, the ledger-reading rule is published as two named cases, and --explain prints one commit's derivation in two git commands"
+        }
+      ]
     }
   ],
   "verdicts": [

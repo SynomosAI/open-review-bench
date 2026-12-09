@@ -287,3 +287,20 @@ reading taken from a freeze disagree about a third of the commits, and both are 
 The fix is available and has not been made: counting commits by the census they were frozen into would move
 round boundaries for ten rounds of history and change every number this project has published about its own
 overhead. That is a decision, not a refactor, and it is written down here as one.
+
+## What the ledger could be read for, in numbers
+
+Round 67 finishes the accounting that rounds 66 and 67 opened: of the 141 lines in the census ledger, 52
+name a round -- 41 in the opening clause, 11 as the only round named anywhere -- and 89 name none at all.
+No line names two rounds without opening with one, which is the rule that keeps the note-reading step
+reproducible with grep rather than dependent on which match a pattern returns first.
+
+Those 89 unread lines are why 13 of the 120 unnumbered commits stay unanchored, and why the interval
+around them is thirteen rounds wide. That is a limit of the record, not of the key material in this
+directory: nothing here changes if the ledger is signed by someone else, and nothing here would get
+better if it were. What would get better is the count, and only by naming the round on a line written
+before the freeze rather than after it.
+
+The remaining exposure is unchanged and stated: 91 commits still land in a later round than the one their
+date put them in, the instrument still refuses to choose between the two readings, and no one outside this
+repository has re-run a single row.
