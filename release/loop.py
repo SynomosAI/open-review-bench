@@ -86,6 +86,11 @@ GRANDFATHERED = {
         "the instrument's own file, so it could only land after the census that had already been "
         "taken, and the census then had to be taken again. Recorded rather than forgiven: the cause "
         "was the same mistake the round is about, a reading nothing outside this machine can re-take",
+    37: "the census shipped, then CI read the log pin the census carried and failed: the reading behind "
+        "it had been taken in a shallow copy of this repository, 954 of its 2520 commits. The fix is "
+        "a checker — reread.py now asks git whether this copy is short — and it had to land after the "
+        "census that trusted the short log, so the census was taken again in the same round. Unlike "
+        "round 29 the first census was not sloppy; it was honest about a log that was not the whole log",
 }
 
 # Round 31 measured the tail: 31 of 126 overhead commits came after the last work commit in their round.

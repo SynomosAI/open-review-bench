@@ -15,7 +15,7 @@ Three rounds running, that order was carried in a head and got it wrong. Round 2
 
 Round 24 added three steps that were being run by hand and went stale on the tree while every step here passed: `engines`, `merge` and `quality`. Each cost one red CI run to find, which is exactly the failure this file exists to make cheaper.
 
-Fifteen steps, fourteen of them with a writer:
+Sixteen steps, fourteen of them with a writer:
 
     audit → panorama → zh_cover → outward → diagnose → complexity
           → trust → ip → dataset → engines → merge → quality
@@ -61,6 +61,26 @@ The position of `diagnose` is the one that was wrong in the first revision of th
 
 And during a run, the **first failure stops the plan**. Every step after it is printed as `not run`. A report cannot be assembled out of a plan that got halfway.
 
+**A truncated log is not a shorter answer.** The log pin failed the first time CI read it: the
+record said 237 commits at `af28ae1`, the checkout read 32, and the report said the history had been
+rewritten behind the reading. Nothing had been rewritten. The reading had been taken in a shallow
+copy of this repository — 954 of the 2520 commits the published history holds — and a shallow copy's
+log is a prefix of the real one. Every number taken from it was small, self-consistent and wrong, and
+the re-take could not see it: two checkouts agree perfectly when both are short, and the short one
+never disagrees with itself. `reread.py` now asks git whether this checkout is shallow, and when a
+record disagrees *and* the copy is short it says so instead of accusing the history. The record taken
+in the shallow copy is withdrawn into `release/rereads-withdrawn.jsonl` rather than amended, because
+it was never a reading of this history — amending it would have left a number in the file that no log
+ever produced. Re-taken on the complete history, the same round reads 23 closed rounds, 2516 commits
+and 46.0% overhead, against 23 rounds, 237 commits and 46.5% from a log an eleventh the size: the
+ratio barely moved, which is the clearest sign that it had never been measuring what it claimed.
+
+The second way this failed is worth its own line, because it looks like nothing: `retake()` used to
+clone the repository by path. A CI checkout is a commit fetched by sha, with no branch and no remote
+ref, and a clone of a ref-less repository is an **empty** repository. The second checkout is now a
+fresh repository with the named commit fetched into it, and it refuses to read a shallow one — a
+second checkout that is shorter than the first is not a second opinion.
+
 ## What it deliberately does not do
 
 - **It does not commit, freeze the census, or re-freeze core assets.** Those act on a commit, and a command that renders and commits at once leaves no moment where a reader can see the tree in between. `--plan` prints them as the after-run steps instead.
@@ -69,7 +89,7 @@ And during a run, the **first failure stops the plan**. Every step after it is p
 
 ## The station
 
-`the order the derived files are rendered in is written down, not remembered` runs `--selftest`, `--plan` and `--check`, parses the printed plan (fifteen steps, manifest last, every step with a reason), and takes a `git status --porcelain` snapshot either side of the read-only pass. A check form that writes is caught as a changed tree, which is the only way to notice that "read-only" was a claim rather than a property.
+`the order the derived files are rendered in is written down, not remembered` runs `--selftest`, `--plan` and `--check`, parses the printed plan (sixteen steps, manifest last, every step with a reason), and takes a `git status --porcelain` snapshot either side of the read-only pass. A check form that writes is caught as a changed tree, which is the only way to notice that "read-only" was a claim rather than a property.
 
 Its self-test injects a failing step and a step with no writer: the run stops, the later step never prints, it is reported as not run, and the writer-less step is skipped out loud. It also takes a reader out of the plan in memory and requires the coverage gate to name it.
 
