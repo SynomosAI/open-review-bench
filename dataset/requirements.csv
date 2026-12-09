@@ -92,6 +92,6 @@ R90,release/reread.py,9b7aac3ddbfb4c11cdfc07833fef26840fa8660668bf59bb182b71bd50
 R91,release/reread.py,9b7aac3ddbfb4c11cdfc07833fef26840fa8660668bf59bb182b71bd5005271c,UNVERIFIED,python release/reread.py --selftest
 R92,release/recompute.py,a10295d00318e751289232c682b94ba85e7e1507fee4761e5204dbf0b6e07719,UNVERIFIED,python release/recompute.py --selftest
 R93,release/reading_spec.py,adf8cda473617a2f51d61c70402a1b5df5d9221060be08da9637244a55397c9d,UNVERIFIED,python release/recompute.py --selftest
-R94,release/dispute.py,82021fb257c760baa7e10ca61bcf3fed4ad9b129838355362d617dbe40fce5e6,UNVERIFIED,python release/dispute.py --selftest
+R94,release/dispute.py,3e463fe2d11dd173bf00afe9f4d1df17dc2196d0379c4bdbe173cb4c4552ded8,UNVERIFIED,python release/dispute.py --selftest
 R95,release/dispute-intake.py,8275f41ac85626106a2019e47c5af874746d1ac0385003b576d369349b060891,UNVERIFIED,python release/dispute-intake.py --selftest
 R96,release/dispute-answer.py,795798973c14bba419959a2a3f8a403458f6a83df2c1100a8b5506d7e68b4afc,UNVERIFIED,python release/dispute-answer.py --selftest

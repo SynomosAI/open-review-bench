@@ -3406,6 +3406,10 @@
         {
           "on": "2026-12-09",
           "why": "round 42: the ledger exists and is empty, and the emptiness is dated and attached to a credential"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 44: dispute.py now refuses a settled line that carries no author and one whose claim was rewritten after the answer, so the row is re-bound to the bytes that carry those refusals"
         }
       ],
       "id": "R94",
@@ -3413,7 +3417,7 @@
       "requirement": "release/disputes.jsonl exists and is empty on purpose, and release/dispute.md says what a dispute is (a credential that recomputes to different four values), what it is not (a record taken under another spec version, a number from a shallow checkout, a wish about what should have been measured), and how to send one: five fields, status open, appended, never deleted. release/dispute.py --render writes release/dispute-state.json with the credential the state is about, the date, and how many entries are open; an open entry cannot be cleared by rendering, only counted and named. --check refuses a state that is about an older reading, or whose counts do not match the ledger",
       "review_scope": "seven self-checks in dispute.py are on this: an empty ledger has no open disputes; an open entry is counted and a settled one is not; a state with no dispute says so in words; a state with one open dispute counts it; and a dispute with no claim or no author is refused. The station sits after recompute in converge.STEPS, because a state that claims no open dispute has to be re-affirmed for the reading those steps settled, not inherited from the last one",
       "reviewed_on": "2026-12-09",
-      "sha256": "82021fb257c760baa7e10ca61bcf3fed4ad9b129838355362d617dbe40fce5e6",
+      "sha256": "3e463fe2d11dd173bf00afe9f4d1df17dc2196d0379c4bdbe173cb4c4552ded8",
       "status": "EXPERIMENTAL",
       "task": "every number in this repository says what was measured; none said what was not found, and silence is not a record — 'nobody has disputed the credential' was true the way untested code is correct",
       "verdict": "UNVERIFIED",
