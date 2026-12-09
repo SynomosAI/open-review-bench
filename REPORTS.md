@@ -153,3 +153,4 @@ Failures are classified, never hidden: signature mismatch, widening hop, truncat
 An issue opened by an account that owns or maintains this repository is written here with the marker above, because a line in this file is read as somebody else's record. The first version of this line had no marker: issue #29 was appended the way every outside issue is appended, under a heading about failures found by others, and the only thing distinguishing it was the words the author had put in the title himself.
 - 2026-12-07 — issue #30 by zhaoxinghua09-cell: requirements: ten byte-bindings have drifted; the check has been red for three commits
 - 2026-12-08 — issue #31 by zhaoxinghua09-cell: [claim] AMEP schema check 496/496 at acb2e3f
+- 2026-12-09 — issue #32 by zambodotdev: Outside run record: uibc conformance corpus 0.5.8, strict 58/58, at bench commit 90ee9938
