@@ -612,7 +612,10 @@ def stamp_facts(witness_path, as_of=None):
             dw = _custody_day(w.get("at"))
             d_try = _custody_day(mine[-1].get("on")) if mine else None
             waited = (today_day - dw).days if (today_day and dw) else None
-            if mine and d_try and dw and d_try >= dw and waited is not None and waited <= STAMP_WAIT_DAYS:
+            if mine and str(mine[-1].get("outcome") or "") == "issued":
+                unstamped.append("line %d (%s) has an attempt row saying a token was issued and no token"
+                                 % (i, w.get("at")))
+            elif mine and d_try and dw and d_try >= dw and waited is not None and waited <= STAMP_WAIT_DAYS:
                 unanswered.append("line %d (%s) is inside its %d-day grace, last attempt %r"
                                   % (i, w.get("at"), STAMP_WAIT_DAYS, str(mine[-1].get("outcome"))))
             elif not mine:
@@ -1450,7 +1453,7 @@ def selftest():
             if os.path.exists(apath):
                 os.unlink(apath)
             sha = hashlib.sha256(line.encode("utf-8")).hexdigest()
-            if mode in ("waiting", "never_asked", "expired"):
+            if mode in ("waiting", "never_asked", "expired", "claims_issued"):
                 # no token at all: the tree is inside or outside its grace, and the attempt log is the only
                 # thing that can tell the two apart
                 if os.path.exists(idx):
@@ -1463,8 +1466,12 @@ def selftest():
                         json.dumps(row, sort_keys=True) + "\n")
                     return
                 on = at_day if mode == "waiting" else "2026-11-30"
-                row = {"on": on, "for_day": at_day, "line_sha256": sha, "outcome": "unavailable",
-                       "why": "the authority did not answer", "tsa": "test"}
+                if mode == "claims_issued":
+                    on = at_day
+                row = {"on": on, "for_day": at_day, "line_sha256": sha,
+                       "outcome": "issued" if mode == "claims_issued" else "unavailable",
+                       "why": "issued" if mode == "claims_issued" else "the authority did not answer",
+                       "tsa": "test"}
                 open(apath, "w", encoding="utf-8", newline="\n").write(json.dumps(row, sort_keys=True) + "\n")
                 return
             if mode == "none":
@@ -1648,6 +1655,9 @@ def selftest():
               for f in cc(base, as_of="2026-12-09", stamp="expired")))
         c("the verifier says whether the tree keeps a record of asking",
           any("attempt(s) recorded" in f["why"] for f in cc(base)))
+        c("an attempt log that claims a token exists, with no token filed, is refused",
+          any(not f["ok"] and "saying a token was issued" in f["why"]
+              for f in cc(base, as_of="2026-12-09", stamp="claims_issued")))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

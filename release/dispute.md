@@ -441,7 +441,8 @@ including the ones that raise, so a failed ask is in the tree before the operato
 The state then has three values instead of two. A line with a token renders as before. A line without one
 is tolerated for `MAX_WAIT_DAYS = 2` and is named in the render as waiting. Past that it is refused -- "a
 publication that stays undated stops being a publication and becomes a claim about intent". A line with no
-token and no attempt is refused as a day the tree cannot account for.
+token and no attempt is refused as a day the tree cannot account for, and an attempt row that says `issued`
+with no token filed under it is refused as a claim of success with nothing to show.
 
 What this does not do: the attempt log is unsigned, so a plausible row can be inserted afterwards, and the
 deadline is a policy rather than a measurement. What it does do is close the quiet version of the gap.

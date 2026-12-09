@@ -1260,7 +1260,9 @@ is named in the output while it waits ("inside its 2-day grace"), not silently p
 is refused: "a publication that stays undated stops being a publication and becomes a claim about intent".
 A line with no token and no attempt behind it is refused outright ("an undated publication with no attempt
 behind it is a day the tree cannot account for"). And an attempt dated days before the line it is for is
-refused, because a clock cannot be asked about a line before the line exists.
+refused, because a clock cannot be asked about a line before the line exists. And an attempt row that says
+`issued` while no token is filed under it is refused: a claim of success with nothing to show is worse than
+an honest failure, and this was the one gap the rehearsal found in the first draft of the rule.
 
 **Checked again, by different code.** `offline_verifier/verify.py` gains `STAMP_ATTEMPTS` and
 `STAMP_WAIT_DAYS` and two more facts: whether the tree keeps a record of asking at all, and whether any
@@ -1280,7 +1282,7 @@ reader is entitled to know that these two rows are a reconstruction, not a recor
 here on are written when the ask happens, and carry no such field.
 
 **Numbers.** `release/stamp.py` 15 -> **23/23**; `release/dispute.py` 105 -> **110/110**;
-`offline_verifier/verify.py` 65 -> **70/70**; `exit/exit_test.py` **70 of 70** CI commands portable;
+`offline_verifier/verify.py` 65 -> **71/71**; `exit/exit_test.py` **70 of 70** CI commands portable;
 `converge.py --check` 18 steps green; rehearsal **19/19**.
 
 **The nearest neighbours.** The idea of a bounded obligation is older and better stated than anything here.

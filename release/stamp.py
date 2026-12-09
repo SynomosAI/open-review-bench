@@ -429,6 +429,11 @@ def waiting(witness_rows, rows, attempts, as_of=None):
                        "for" % day)
             continue
         last = mine[-1]
+        if str(last.get("outcome") or "") == "issued":
+            out.append("the attempt log says a token was issued for the line dated %s and no token is filed "
+                       "under it: a claim of success with nothing to show is worse than an honest failure"
+                       % day)
+            continue
         if str(last.get("outcome") or "") != "issued" and waits > MAX_WAIT_DAYS:
             out.append("the witness line dated %s has been waiting for a clock for %d day(s), the last "
                        "attempt failed (%s): a publication that stays undated stops being a publication and "

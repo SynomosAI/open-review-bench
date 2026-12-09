@@ -194,3 +194,7 @@ Rows may carry `backfilled_on` when they were reconstructed from a token's `gen_
 the moment of asking. The two rows at the top of the file carry it. A row without it claims to have been
 written when the ask happened, and nothing in this tree can prove that claim -- which is written here, in
 the same file's neighbourhood, rather than left for someone to discover.
+
+One more rule reads this file and not the tokens: a row whose `outcome` is `issued` while no token is filed
+under that line is refused. An optimistic line in an attempt log costs nothing to write and would otherwise
+be the cheapest way to make a stale witness line look temporarily acceptable.
