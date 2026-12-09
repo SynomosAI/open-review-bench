@@ -1157,3 +1157,75 @@ that the check works on a machine with no network -- which means a reader who ne
 the log's own account of where it went. And the 365-day republish rule is a policy, like every other number
 in this tree: nobody has measured how often a head should be republished, only that a head nobody
 republishes cannot be called watched.
+
+## Round 60 -- the time, from somebody who is not us
+
+Round 59 made the head travel outside this repository. It also wrote down, in this file, what that was
+worth: two repositories under one account are two locations, not two witnesses, and the tree's own check
+never fetched the copy it named -- so a reader who never fetched it was trusting the log's account of
+itself. This round answers the part of that which can be answered without inventing a second person: the
+date of the claim, certified by a clock that does not belong to us.
+
+**What a timestamp is, and is not.** An RFC 3161 timestamp is an authority signing a structure that says
+"these bytes, this digest, existed at this time". It never sees a chain, so it cannot say a word about
+whether anything inside is true. What it fixes is *when the claim was made*: a head cannot be quietly
+re-dated afterwards without disagreeing with a token that was issued before the rewrite. That is the one
+property the whole chain of rounds kept asking for and could not get from a signature -- a signature says
+who, a timestamp says when, and until now "when" was whatever the file itself said.
+
+**The shape.** `release/stamp.py` asks a public authority for a token over the exact bytes of the last
+witness line, refuses the answer if it is not evidence, and keeps the token where the tree can check it
+again:
+
+    release/stamps/<day>-<digest8>.tsr     the token, the bytes as they came back
+    release/stamps/index.jsonl             one row per token: which line, which digest, which authority
+    trust/tsa/pins.json                    the authorities this tree accepts, by public-key digest
+
+The pin is the whole point of the file. A token that verifies against a key written down *after* the token
+arrived proves nothing but that somebody can generate certificates; so `trust/tsa/pins.json` names the
+digest of a SubjectPublicKeyInfo, the certificate that ends the chain, and the policy OID that authority
+issues under. Pinning is a decision, and changing it shows up as a change to one small file.
+
+**What the checks refuse.** Not the token's self-description -- the checks recompute the imprint from the
+witness line, verify the signature over the DER of the signed attributes, walk the chain leaf to pinned
+root with validity judged at the token's own time, and compare the policy. So: a token about other bytes is
+refused ("a timestamp proves something about the bytes it was asked about, and it was not asked about
+these"); a token signed by an unpinned key is refused ("a signature by a key nobody published before the
+fact is a self-portrait"); a token from the same key under another policy is refused ("the answer came from
+somebody else wearing the same name"); a token dated around another day is refused; a token edited after it
+was issued is refused; and a witness line with no token at all is refused, because a line naming a place
+proves *where* the head went, not that anybody outside agreed it existed on that date.
+
+**Checked again, by different code.** `offline_verifier/verify.py` carries `stamp_facts`: the same six
+questions asked from the token bytes, written a second time on purpose. It does not import `release/stamp.py`
+and does not read the index's opinion of itself except to find the file. Its self-test builds a throwaway
+authority, forges tokens with a real key, and proves the verifier refuses the forgeries it built: wrong
+imprint, wrong key, wrong policy, wrong day, tampered signature, and a token that is not a token.
+
+**The attack this round exists for.** Take a temporary chain, annex a witness line, get a token, then
+backdate the line by one day. The witness log still parses, the counts still only rise, the head is still
+one head per length, the anchor still matches -- every rule from rounds 58 and 59 passes. The token does not:
+it imprints the old bytes. The rehearsal shows exactly this, and then shows the same refusal coming from the
+independent verifier, which does not share a line of code with the writer.
+
+**Numbers.** `release/stamp.py` self-test **15/15**; `release/witness.py` 12/12; `release/standing.py`
+48/48; `release/dispute.py` 100 -> **105/105**; `offline_verifier/verify.py` 58 -> **65/65**; rehearsal
+**17/17**. Two real tokens are in the tree, both issued on 2026-12-09 UTC by DigiCert Trusted Root G4 under
+policy 2.16.840.1.114412.7.1, chaining to a pin recorded on 2026-12-10.
+
+**The nearest neighbours.** RFC 3161 is the standard itself and needs no summary; what matters is who
+normally uses it and why. Software supply chains timestamp their signatures so that a key which expires
+later cannot cast doubt on a signature made earlier -- the token is the defence against "signed after the
+fact". Public blockchains get the same property from a shared history, at a price nobody here is paying.
+This tree borrows the cheapest version: one public authority, one token per line, verified offline against
+one pinned key. The honest ranking: a token from a stranger is stronger evidence about a *date* than any
+signature by the author, and weaker evidence about *authorship* -- which is what it is used for here and
+nothing else.
+
+**What this still does not do.** The authority attests existence, not authorship, not correctness, and not
+that anyone read the line. It is a clock, not a witness with a memory. The pin is a public key, so it will
+need re-pinning when that authority rotates -- a maintenance debt written here rather than discovered
+later. `holders_split` is still false: the same person holds both keys on one machine, and no timestamp
+fixes that. And the tokens are obtained by the operator, not by CI, because CI has no business holding a
+request that reaches the network -- the check that runs in CI is the offline one, and it is the one that has
+to be right.

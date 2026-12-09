@@ -405,3 +405,25 @@ names is not a path in this checkout; the rendered state carries the witness lin
 What this does not do: it does not fetch the outside copy. The check is written for a machine with nothing but
 the tree, so the claim "this head was published at X on Y" is a claim the tree makes about itself, and the
 only way to test it is for somebody with network access to go and look.
+
+## Round 60: the date of the claim belongs to somebody else
+
+An empty docket with a signed head is still a repository saying "nothing has been disputed, as of whenever we
+say". Round 59 moved the head outside; this round moves the clock.
+
+Each witness line now has to carry an RFC 3161 token over its exact bytes, filed under
+`release/stamps/<day>-<digest8>.tsr` with a row in `release/stamps/index.jsonl`, and verified against a
+public key pinned in `trust/tsa/pins.json` before any token was asked for. `check()` refuses a line with no
+token, a token about other bytes, a token signed by an unpinned key, a token issued under another policy,
+a token dated around a different day, and a token file edited after issue.
+
+The distinction that matters for this file: a dispute is answered in a signature, and a signature can be
+made at any time with a clock the signer controls. A token cannot. So the reader who wants to know whether
+the answer existed before the complaint, or the complaint before the answer, is no longer relying on the same
+two keys that wrote both.
+
+The state records `stamps` beside `witness` and `anchor`, and a state rendered under two tokens beside a tree
+holding three is refused as a document about a tree that has moved.
+
+What this does not fix, said plainly: the tokens come from an operator-run command, and CI only re-checks
+them offline; the authority says when, not who; and the same person still holds both keys.

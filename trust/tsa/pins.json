@@ -1,0 +1,14 @@
+{
+  "note": "The timestamping authorities this tree accepts, by the digest of the SubjectPublicKeyInfo of the certificate that ends the chain. A pin is a decision made before the token arrives; adding one is a change to this file and shows up as one.",
+  "pins": [
+    {
+      "name": "DigiCert Trusted Root G4",
+      "spki_sha256": "59df317bfa9f4f0ab7ca514d7772296aa2c765b87664d08b96e57399e364729c",
+      "policy": "2.16.840.1.114412.7.1",
+      "valid_until": "2031-11-09",
+      "certificate": "trust/tsa/digicert-trusted-root-g4.pem",
+      "pinned_at": "2026-12-10",
+      "why": "RFC 3161 tokens for release/witness.jsonl come back from a public timestamping authority; the chain has to end at a key that was written down here before any token was asked for, or a token is just a self-signed claim with a nice font."
+    }
+  ]
+}

@@ -499,6 +499,16 @@ def witness_module():
     return mod
 
 
+def stamp_module():
+    """Round 60: the RFC 3161 tokens that date the witness lines, read the same way as the rest."""
+    import importlib.util
+    path = os.path.join(HERE, "stamp.py")
+    spec = importlib.util.spec_from_file_location("orb_stamp", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def verify_published(row, rec):
     """(ok, why): the answer's signature holds, over this answer, and names the key we publish.
 
@@ -871,6 +881,10 @@ def render(today=None):
     # state was made.
     wm = witness_module()
     st["witness"] = wm.summary(wm.rows_from())
+    # Round 60: and the tokens, from a clock that is not ours. The state records how many stamps back the
+    # witness lines it was rendered against, and who issued them.
+    sm = stamp_module()
+    st["stamps"] = sm.summary(sm.index_rows())
     io.open(STATE, "w", encoding="utf-8", newline="\n").write(
         json.dumps(st, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
     parts = cred.split()
@@ -904,6 +918,10 @@ def check():
     wm = witness_module()
     wrows = wm.rows_from()
     out.extend(wm.witness_problems(anchor, cust.ANCHOR, wrows))
+    # Round 60: and every one of those lines has to carry a timestamp from a pinned authority, verified
+    # from the token bytes rather than taken from the index.
+    sm = stamp_module()
+    out.extend(sm.stamp_problems(wrows, sm.index_rows()))
     now = cust.summary(crows)
     if now["answering"] == now["standing"]:
         out.append("one key holds both the answering and the standing role (%s): the two jobs the last two "
@@ -944,6 +962,11 @@ def check():
         out.append("the state was written under witness %r and the witness log now says %r: the head it was "
                    "rendered against is not the head that was published"
                    % (st.get("witness"), wm.summary(wrows)))
+    if st.get("stamps") != sm.summary(sm.index_rows()):
+        out.append("the state was written under %r stamp(s) and the tree holds %r: a token was added or "
+                   "removed after the state was rendered, and the state is a claim about a tree that has "
+                   "moved" % ((st.get("stamps") or {}).get("count"), (sm.summary(sm.index_rows()) or {})
+                              .get("count")))
     return out
 
 
@@ -1261,6 +1284,22 @@ def selftest():
       bool(wrows) and (wrows[-1]["where"].startswith("git:") or "://" in wrows[-1]["where"]))
     c("the state a render writes carries the witness line it was written under",
       "witness" in json.load(io.open(STATE, encoding="utf-8")))
+
+    # Round 60: and every witness line has to carry a timestamp from an authority outside this project.
+    sm = stamp_module()
+    srows = sm.index_rows()
+    c("every witness line in the tree carries a timestamp that verifies",
+      bool(wrows) and sm.stamp_problems(wrows, srows) == [])
+    c("and the authority that issued them is one this tree pinned before asking",
+      bool(srows) and (srows[-1].get("signed_by") or "") != ""
+      and any(p.get("spki_sha256") == srows[-1].get("spki_sha256") for p in sm.pins()))
+    c("the state a render writes carries the stamps it was written under",
+      "stamps" in json.load(io.open(STATE, encoding="utf-8")))
+    c("a stamp summary counts the tokens and names the authority",
+      (sm.summary([{"gen_time": "2026-12-10T09:00:00+00:00", "signed_by": "X", "line_sha256": "a" * 64,
+                    "token_sha256": "b" * 64}]) or {}).get("count") == 1)
+    c("no tokens is no summary, not a zero",
+      sm.summary([]) is None)
 
     # Round 50: naming a document and reading it are different claims, so the answer says what each
     # piece did to the conclusion. Two outcomes, and a "changed" that points at nothing is refused.

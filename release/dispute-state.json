@@ -16,7 +16,7 @@
     "added": 0,
     "removed": 0
   },
-  "checked_on": "2026-12-09",
+  "checked_on": "2026-12-10",
   "custody": {
     "answering": "ed25519:658a2ae150e0cbd5",
     "expired": {
@@ -48,12 +48,19 @@
   "rehears": 0,
   "says": "no open dispute",
   "signed_answers": 0,
+  "stamps": {
+    "count": 2,
+    "gen_time": "2026-12-09T16:24:53",
+    "line_sha256": "c008f088edfa881f",
+    "signed_by": "DigiCert Trusted Root G4",
+    "token_sha256": "3102db19d56a6107"
+  },
   "supplements": 0,
   "supplements_at_cap": 0,
   "witness": {
     "anchor_sha256": "0d1f135d60f40285",
-    "at": "2026-12-09",
-    "lines": 1,
+    "at": "2026-12-10",
+    "lines": 2,
     "where": "git:zhaoxinghua09-cell/ai-seats-bridge outbox/20261206_322_orb-zero-outside_muse.md"
   }
 }

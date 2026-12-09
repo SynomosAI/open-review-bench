@@ -4452,6 +4452,27 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator, this machine: the two real private keys and a temporary chain, anchor and witness log, fourteen checks. The repository's witness log holds up against the repository's anchor, and the independent verifier agrees. The attacker's best case is rehearsed: a three-line chain, its last line deleted, and the anchor re-signed with both real keys over the shortened chain -- standing.py --check and chain_problems both pass, and the witness log refuses it as a head nobody was told about while the independent verifier refuses it too; adding a witness line for the shorter chain is refused because the count fell; a legitimate growth with a new witness line is clean again and the older shorter head stays on the record; publishing into this repository and publishing at a bare relative path are both refused; a drifted line is refused; the repository's chain, anchor and log are unchanged at the end. This is one operator rehearsing, not an outside test, and the outside copy is not fetched by any check",
       "verified_on": "2026-12-09"
+    },
+    {
+      "command": "python release/stamp.py --check",
+      "deliverable": "release/stamp.py",
+      "history": [
+        {
+          "on": "2026-12-10",
+          "why": "round 60: the date of the witness line is certified by an authority pinned in trust/tsa/pins.json, verified from the token bytes by two implementations, and a backdated line is refused"
+        }
+      ],
+      "id": "R112",
+      "outcome": "O4",
+      "requirement": "every line in release/witness.jsonl carries an RFC 3161 timestamp token over its exact bytes, kept in release/stamps/ with a row in release/stamps/index.jsonl, and accepted only if the imprint recomputed from the line matches, the signature verifies over the DER of the signed attributes, the certificate chain ends at a SubjectPublicKeyInfo pinned in trust/tsa/pins.json before any token was requested, the policy OID is the one pinned with it, the token's own time is within 2 days of the day the line claims, and the token file still hashes to its row. A witness line with no token, a token about other bytes, a token signed by an unpinned key, a token under another policy, a token dated around another day, a token edited after issue and a token from the future are each refused. offline_verifier/verify.py recomputes the same six facts from the token bytes with its own code and does not import the writer",
+      "review_scope": "stamp.py self-test 15/15 on generated values (adds: a token from a pinned authority accepted, the authority named, other bytes refused, an unpinned key refused, a tampered signature refused, another policy refused, junk refused, a line with a matching token accepted, a line with no token refused, no index refused, an edited token refused, a token around another day refused, a token from the future refused, a missing token file refused, the same line stamped twice), dispute.py 105/105 (adds: every witness line carries a token that verifies, the issuing authority is one this tree pinned, the rendered state carries the stamps, a stamp summary counts, no tokens is no summary), offline_verifier/verify.py 65/65 (adds: a token from a pinned authority accepted, how many lines carry a token, a line with no token refused, other bytes refused, an unpinned key refused, another policy refused, a token around another day refused)",
+      "reviewed_on": "2026-12-10",
+      "sha256": "9a76cc6dd9259bf54b3598928db248fe8a0ba4824019e5b012f79ab4693e5397",
+      "status": "EXPERIMENTAL",
+      "task": "round 59 made the head travel outside this repository and then wrote down what that was worth: two repositories under one account are two locations, not two witnesses, and no check ever fetched the copy it named -- so the date of the claim was still whatever the file said it was, and a reader who never fetched the outside copy was trusting the log's account of itself",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine: two real tokens obtained from a public authority over the two real witness lines, verified again offline by both implementations, and a seventeen-check rehearsal over a temporary chain, anchor, witness log and a throwaway authority. The attack this round exists for is rehearsed: a witness line backdated by one day with its token re-filed passes every rule from rounds 58 and 59 and is refused by the token, and refused again by the independent verifier. This is one operator rehearsing, not an outside test; the authority says when the bytes existed, not who wrote them",
+      "verified_on": "2026-12-10"
     }
   ],
   "verdicts": [

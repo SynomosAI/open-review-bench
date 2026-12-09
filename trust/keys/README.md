@@ -155,3 +155,20 @@ python release/witness.py --emit --where git:owner/repo
 and the text it prints is meant to be pasted somewhere that survives this repository -- which, today, is a
 second repository under the same account. That is a second location, not an independent witness, and the
 README says so rather than letting the word do the work.
+
+## The timestamp
+
+`trust/tsa/pins.json` names the authorities whose tokens this tree accepts. A pin is the digest of a
+SubjectPublicKeyInfo -- the key at the end of the chain -- plus the policy OID that authority issues under.
+Nothing else about a token is believed: the imprint is recomputed from the witness line, the signature is
+checked over the DER of the signed attributes, and the chain is walked to the pinned key with validity judged
+at the token's own time.
+
+The certificate the pin was taken from is in this directory as `digicert-trusted-root-g4.pem`, so a reader can
+see what was pinned without running anything. It is a copy for reading, not an input: deleting it would not
+change a single check, and replacing it would change nothing except the reader's convenience. The pin, not
+the file, is what the verifier uses.
+
+This is a weaker instrument than the two keys in `trust/keys/`, and deliberately so. A key in this tree says
+"this repository said this"; a token says "somebody outside agreed that these bytes existed on that date".
+Neither says the claim is true. The difference is that the second one cannot be re-dated by whoever wrote it.

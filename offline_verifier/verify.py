@@ -20,6 +20,7 @@ evidence was complete, or that any person approved it.
 """
 import argparse
 import base64
+import datetime
 import hashlib
 import json
 import os
@@ -367,6 +368,8 @@ def check_ledger(ledger_path, key_path, rev_path=None, today=None, standing_pub_
         facts.extend(anchor_facts(cpath, as_of=today))
         facts.extend(witness_facts(os.path.join(os.path.dirname(os.path.abspath(cpath)), ANCHOR_NAME),
                                    as_of=today))
+        facts.extend(stamp_facts(os.path.join(os.path.dirname(os.path.abspath(cpath)), WITNESS_NAME),
+                                 as_of=today))
     return facts, len(settled)
 
 
@@ -499,6 +502,199 @@ def witness_facts(anchor_path, as_of=None):
     facts.append({"fact": "the head has been republished within the last %d days" % WITNESS_MAX_DAYS,
                   "ok": age_ok,
                   "why": "last published %s, asked about %s" % ((last or {}).get("at") or "(never)", as_of)})
+    return facts
+
+
+# Round 60: the witness line, and a timestamp from a clock that is not ours.
+STAMP_INDEX = os.path.join("stamps", "index.jsonl")
+STAMP_PINS = os.path.join("trust", "tsa", "pins.json")
+STAMP_SKEW_DAYS = 2
+
+
+def _der_spki_digest(cert):
+    return hashlib.sha256(cert["tbs_certificate"]["subject_public_key_info"].dump()).hexdigest()
+
+
+def _verify_der_signature(der_cert, signature, data, algorithm):
+    """Check one DER signature with the public key inside one DER certificate. True when it holds."""
+    from cryptography import x509 as cx509
+    from cryptography.hazmat.primitives import hashes
+    from cryptography.hazmat.primitives.asymmetric import ec, ed25519, padding, rsa
+    pub = cx509.load_der_x509_certificate(der_cert).public_key()
+    name = (algorithm or "").lower()
+    if isinstance(pub, rsa.RSAPublicKey):
+        pub.verify(signature, data, padding.PSS(mgf=padding.MGF1(hashes.SHA256()),
+                                                salt_length=padding.PSS.DIGEST_LENGTH)
+                   if "pss" in name else padding.PKCS1v15(), hashes.SHA256())
+    elif isinstance(pub, ec.EllipticCurvePublicKey):
+        pub.verify(signature, data, ec.ECDSA(hashes.SHA256()))
+    elif isinstance(pub, ed25519.Ed25519PublicKey):
+        pub.verify(signature, data)
+    else:
+        raise ValueError("unsupported key type")
+    return True
+
+
+def stamp_facts(witness_path, as_of=None):
+    """Whether every witness line carries a timestamp from a pinned authority that actually holds up.
+
+    Written again here from the token bytes, not from the writer's index: the imprint is recomputed from the
+    witness line, the signature is checked over the DER of the signed attributes, and the chain is walked to
+    a public key that `trust/tsa/pins.json` names. Nothing in this function trusts the tree's own account of
+    whether its tokens are good.
+    """
+    facts = []
+    as_of = str(as_of or "").strip() or __import__("datetime").datetime.now().strftime("%Y-%m-%d")
+    base = os.path.dirname(os.path.abspath(witness_path))
+    root = os.path.dirname(base)
+    index = os.path.join(base, STAMP_INDEX)
+    pins_doc = os.path.join(root, STAMP_PINS)
+    try:
+        import asn1crypto  # noqa: F401
+    except Exception:
+        return [{"fact": "the timestamp tokens can be read", "ok": False,
+                 "why": "asn1crypto is not installed here, so an RFC 3161 token cannot be parsed; a "
+                        "verifier that cannot read the evidence has to say so rather than pass"}]
+    from asn1crypto import tsp
+    try:
+        wrows = [json.loads(x) for x in open(witness_path, encoding="utf-8") if x.strip()]
+    except Exception as e:
+        return [{"fact": "the witness log can be read beside the stamp index", "ok": False, "why": str(e)}]
+    if not os.path.exists(index):
+        return [{"fact": "every witness line carries a timestamp", "ok": False,
+                 "why": "no %s: a line naming a place proves where the head went, not when anybody outside "
+                        "agreed it existed" % STAMP_INDEX}]
+    try:
+        irows = [json.loads(x) for x in open(index, encoding="utf-8") if x.strip()]
+    except Exception as e:
+        return [{"fact": "the stamp index can be read", "ok": False, "why": str(e)}]
+    try:
+        pins = {p.get("spki_sha256"): p for p in
+                (json.load(open(pins_doc, encoding="utf-8")).get("pins") or []) if p.get("spki_sha256")}
+    except Exception as e:
+        return [{"fact": "the pinned timestamping authorities can be read", "ok": False, "why": str(e)}]
+
+    by_line = {}
+    for r in irows:
+        by_line.setdefault(str(r.get("line_sha256") or ""), []).append(r)
+    unstamped, bad_file, bad_imprint, bad_sig, bad_chain, bad_time = [], [], [], [], [], []
+    newest = None
+    for i, w in enumerate(wrows, 1):
+        line = str(w.get("line") or "").strip()
+        want = hashlib.sha256(line.encode("utf-8")).hexdigest()
+        rows = by_line.get(want) or []
+        if not rows:
+            unstamped.append("line %d (%s)" % (i, w.get("at")))
+            continue
+        r = rows[-1]
+        path = os.path.join(root, str(r.get("file") or ""))
+        if not os.path.exists(path):
+            bad_file.append("line %d names %r, which is not in the tree" % (i, r.get("file")))
+            continue
+        token = open(path, "rb").read()
+        if hashlib.sha256(token).hexdigest() != str(r.get("token_sha256") or ""):
+            bad_file.append("line %d's token file no longer hashes to the row" % i)
+            continue
+        try:
+            resp = tsp.TimeStampResp.load(token)
+            sd = resp["time_stamp_token"]["content"]
+            eci = sd["encap_content_info"]
+            body = eci["content"].contents
+            tst = eci["content"].parsed
+        except Exception as e:
+            bad_file.append("line %d's token does not parse: %s" % (i, e))
+            continue
+        imprint = tst["message_imprint"]["hashed_message"].native
+        if imprint != hashlib.sha256(line.encode("utf-8")).digest():
+            bad_imprint.append("line %d's token imprints other bytes" % i)
+        certs = []
+        for ch in (sd["certificates"] or []):
+            try:
+                certs.append(ch.chosen)
+            except Exception:
+                pass
+        si = sd["signer_infos"][0]
+        attrs = si["signed_attrs"]
+        md = None
+        for a in (attrs or []):
+            if a["type"].native == "message_digest":
+                md = a["values"][0].native
+        if md != hashlib.sha256(body).digest():
+            bad_sig.append("line %d's token signs a different digest than the timestamp it carries" % i)
+        signer = certs[0] if certs else None
+        try:
+            sid = si["sid"].chosen
+            for c in certs:
+                if c.issuer.dump() == sid["issuer"].dump() and c.serial_number == sid["serial_number"].native:
+                    signer = c
+                    break
+            _verify_der_signature(signer.dump(), si["signature"].native, attrs.untag().dump(),
+                                  si["signature_algorithm"]["algorithm"].native)
+        except Exception as e:
+            bad_sig.append("line %d's token signature does not hold: %s" % (i, e))
+        # walk to a pinned key, judging validity at the token's own time
+        gen = tst["gen_time"].native
+        node, ok, guard = signer, False, 0
+        while node is not None and guard < 6:
+            guard += 1
+            if _der_spki_digest(node) in pins:
+                ok = True
+                break
+            nxt = None
+            for c in certs:
+                if c.subject.dump() == node.issuer.dump():
+                    nxt = c
+                    break
+            if nxt is None:
+                break
+            try:
+                oid = node["tbs_certificate"]["signature"]["algorithm"].native
+                algo = "ecdsa" if "ecdsa" in oid else "rsassa_pkcs1v15"
+                _verify_der_signature(nxt.dump(), node["signature_value"].native,
+                                      node["tbs_certificate"].dump(), algo)
+            except Exception:
+                break
+            nb = node["tbs_certificate"]["validity"]["not_before"].native
+            na = node["tbs_certificate"]["validity"]["not_after"].native
+            if not (nb <= gen <= na):
+                bad_time.append("line %d's token was issued outside its certificate's life" % i)
+            node = nxt
+        if not ok:
+            bad_chain.append("line %d's token chains to no pinned authority" % i)
+        want_policy = None
+        for c in certs:
+            if _der_spki_digest(c) in pins:
+                want_policy = pins[_der_spki_digest(c)].get("policy")
+        if want_policy and tst["policy"].native != want_policy:
+            bad_chain.append("line %d's token was issued under policy %r, not the pinned %r"
+                             % (i, tst["policy"].native, want_policy))
+        dg, dw = _custody_day(gen.date().isoformat() if hasattr(gen, "date") else gen), _custody_day(w.get("at"))
+        if dg and dw and abs((dg - dw).days) > STAMP_SKEW_DAYS:
+            bad_time.append("line %d claims %s and its token was issued %s" % (i, w.get("at"), gen.date()))
+        if newest is None or (dg and newest[0] and dg > newest[0]):
+            newest = (dg, gen)
+    facts.append({"fact": "every witness line carries a timestamp from an authority outside this project",
+                  "ok": not unstamped,
+                  "why": "; ".join(unstamped[:3]) if unstamped else
+                  "all %d line(s) have a token" % len(wrows)})
+    facts.append({"fact": "each token file is the one its index row recorded",
+                  "ok": not bad_file, "why": "; ".join(bad_file[:3]) if bad_file else "digests agree"})
+    facts.append({"fact": "each token imprints the witness line it is filed under",
+                  "ok": not bad_imprint,
+                  "why": "; ".join(bad_imprint[:3]) if bad_imprint else "imprints recomputed from the lines"})
+    facts.append({"fact": "each token's signature holds over the timestamp it carries",
+                  "ok": not bad_sig,
+                  "why": "; ".join(bad_sig[:3]) if bad_sig else "signed attributes and content agree"})
+    facts.append({"fact": "each token chains to a public key pinned in trust/tsa/pins.json",
+                  "ok": not bad_chain,
+                  "why": "; ".join(bad_chain[:3]) if bad_chain else "%d pin(s) available" % len(pins)})
+    facts.append({"fact": "each token's own time agrees with the day its line claims",
+                  "ok": not bad_time,
+                  "why": "; ".join(bad_time[:3]) if bad_time else "within %d day(s)" % STAMP_SKEW_DAYS})
+    if newest and newest[0] and _custody_day(as_of):
+        facts.append({"fact": "the newest token is not dated after the day being asked about",
+                      "ok": newest[0] <= _custody_day(as_of),
+                      "why": "newest token %s, asked about %s" % (newest[0], as_of)})
     return facts
 
 
@@ -1138,7 +1334,99 @@ def selftest():
                                    "sig": base64.b64encode(k.sign(anchor_message(a).encode("utf-8"))).decode("ascii")}
             return a
 
-        def cc(rows, standing_pub=None, as_of="2026-12-09", anchor="auto"):
+        # Round 60: a throwaway timestamping authority, so the fixtures can hold a token that really holds
+        # up, and so the tests can show the verifier refusing one that does not.
+        from asn1crypto import algos as _a, cms as _cms, core as _core, tsp as _tsp, x509 as _ax509
+        from cryptography import x509 as _cx509
+        from cryptography.hazmat.primitives import hashes as _h
+        from cryptography.hazmat.primitives.asymmetric import padding as _pad, rsa as _rsa
+        from cryptography.x509.oid import NameOID as _OID
+        TEST_POLICY = "1.2.3.4.5"
+
+        def _authority():
+            k = _rsa.generate_private_key(public_exponent=65537, key_size=2048)
+            nm = _cx509.Name([_cx509.NameAttribute(_OID.COMMON_NAME, "ORB Fixture Authority")])
+            nb = datetime.datetime(2026, 1, 1)
+            cert = (_cx509.CertificateBuilder().subject_name(nm).issuer_name(nm).public_key(k.public_key())
+                    .serial_number(99).not_valid_before(nb)
+                    .not_valid_after(nb + datetime.timedelta(days=3650)).sign(k, _h.SHA256()))
+            return k, _ax509.Certificate.load(cert.public_bytes(serialization.Encoding.DER))
+
+        def _token(key, cert, line, at_day, policy=TEST_POLICY, imprint=None):
+            gen = datetime.datetime(*[int(x) for x in at_day.split("-")], 9, 0, 0,
+                                    tzinfo=datetime.timezone.utc)
+            digest = imprint if imprint is not None else hashlib.sha256(line.encode("utf-8")).digest()
+            tst = _tsp.TSTInfo({"version": 1, "policy": _tsp.ObjectIdentifier(policy),
+                                "message_imprint": _tsp.MessageImprint({
+                                    "hash_algorithm": _a.DigestAlgorithm({"algorithm": "sha256"}),
+                                    "hashed_message": digest}),
+                                "serial_number": _core.Integer(11), "gen_time": _tsp.GeneralizedTime(gen)})
+            body = tst.dump()
+            attrs = _cms.CMSAttributes([
+                _cms.CMSAttribute({"type": "content_type", "values": [_cms.ContentType("tst_info")]}),
+                _cms.CMSAttribute({"type": "message_digest",
+                                   "values": [_cms.OctetString(hashlib.sha256(body).digest())]}),
+            ])
+            sig = key.sign(attrs.untag().dump(), _pad.PKCS1v15(), _h.SHA256())
+            si = _cms.SignerInfo({
+                "version": "v1",
+                "sid": _cms.SignerIdentifier({"issuer_and_serial_number": _cms.IssuerAndSerialNumber({
+                    "issuer": cert.issuer, "serial_number": cert.serial_number})}),
+                "digest_algorithm": _a.DigestAlgorithm({"algorithm": "sha256"}),
+                "signed_attrs": attrs,
+                "signature_algorithm": _a.SignedDigestAlgorithm({"algorithm": "rsassa_pkcs1v15"}),
+                "signature": sig})
+            sd = _cms.SignedData({"version": "v3",
+                                  "digest_algorithms": [_a.DigestAlgorithm({"algorithm": "sha256"})],
+                                  "encap_content_info": _cms.EncapsulatedContentInfo({
+                                      "content_type": "tst_info",
+                                      "content": _cms.ParsableOctetString(body)}),
+                                  "certificates": [_cms.CertificateChoices({"certificate": cert})],
+                                  "signer_infos": [si]})
+            return _tsp.TimeStampResp({"status": _tsp.PKIStatusInfo({"status": "granted"}),
+                                       "time_stamp_token": _cms.ContentInfo(
+                                           {"content_type": "signed_data", "content": sd})}).dump()
+
+        tkey, tcert = _authority()
+        okey, ocert = _authority()
+
+        def _stamps(line, at_day, mode="ok"):
+            """Write a stamp index, a token and the pins the fixture needs, or the fault the test wants."""
+            sdir = os.path.join(tmp, "release", "stamps")
+            pdir = os.path.join(tmp, "trust", "tsa")
+            for d in (sdir, pdir):
+                if not os.path.isdir(d):
+                    os.makedirs(d)
+            pin = {"pins": [{"name": "ORB Fixture Authority",
+                             "spki_sha256": hashlib.sha256(
+                                 tcert["tbs_certificate"]["subject_public_key_info"].dump()).hexdigest(),
+                             "policy": TEST_POLICY}]}
+            open(os.path.join(pdir, "pins.json"), "w", encoding="utf-8", newline="\n").write(
+                json.dumps(pin) + "\n")
+            idx = os.path.join(sdir, "index.jsonl")
+            if mode == "none":
+                if os.path.exists(idx):
+                    os.unlink(idx)
+                return
+            if mode == "wrong_bytes":
+                token = _token(tkey, tcert, line, at_day, imprint=hashlib.sha256(b"other").digest())
+            elif mode == "wrong_key":
+                token = _token(okey, ocert, line, at_day)
+            elif mode == "wrong_policy":
+                token = _token(tkey, tcert, line, at_day, policy="1.2.3.4.6")
+            elif mode == "wrong_day":
+                token = _token(tkey, tcert, line, "2027-01-05")
+            else:
+                token = _token(tkey, tcert, line, at_day)
+            name = "%s-fixture.tsr" % at_day
+            open(os.path.join(sdir, name), "wb").write(token)
+            row = {"at": at_day, "tsa": "test", "policy": TEST_POLICY,
+                   "gen_time": "%sT09:00:00+00:00" % ("2027-01-05" if mode == "wrong_day" else at_day),
+                   "line_sha256": hashlib.sha256(line.encode("utf-8")).hexdigest(),
+                   "token_sha256": hashlib.sha256(token).hexdigest(), "file": "release/stamps/" + name}
+            open(idx, "w", encoding="utf-8", newline="\n").write(json.dumps(row) + "\n")
+
+        def cc(rows, standing_pub=None, as_of="2026-12-09", anchor="auto", stamp="ok"):
             open(cpath, "w", encoding="utf-8", newline="\n").write(
                 "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in rows))
             apath = default_anchor_path(cpath)
@@ -1158,6 +1446,7 @@ def selftest():
                      "counts": counts, "heads": heads, "anchor_sha256": wsha}
                 w["line"] = _witness_line(counts, heads, a["until"], wsha, w["where"], w["at"])
                 open(wpath, "w", encoding="utf-8", newline="\n").write(json.dumps(w, sort_keys=True) + "\n")
+                _stamps(w["line"], w["at"], stamp)
             put([sign(row)])
             return check_ledger(ledger, pub_path, None, as_of, standing_pub, cpath)[0]
 
@@ -1262,6 +1551,23 @@ def selftest():
         c("a tree with no witness log is refused",
           any(not f["ok"] and "no witness.jsonl" in f["why"] for f in _after(
               lambda: os.unlink(default_witness_path(default_anchor_path(cpath))))))
+
+        # Round 60: a timestamp from a clock that is not ours, checked from the token bytes again.
+        c("a witness line carrying a token from a pinned authority passes",
+          all(f["ok"] for f in cc(base)))
+        c("and the verifier says how many lines carry a token",
+          any("all 1 line(s) have a token" in f["why"] for f in cc(base)))
+        c("a witness line with no token is refused",
+          any(not f["ok"] and "index.jsonl" in f["why"] for f in cc(base, stamp="none")))
+        c("a token that imprints other bytes is refused",
+          any(not f["ok"] and "imprints other bytes" in f["why"]
+              for f in cc(base, stamp="wrong_bytes")))
+        c("a token signed by an authority nobody pinned is refused",
+          any(not f["ok"] and "no pinned authority" in f["why"] for f in cc(base, stamp="wrong_key")))
+        c("a token issued under another policy by the same authority is refused",
+          any(not f["ok"] and "not the pinned" in f["why"] for f in cc(base, stamp="wrong_policy")))
+        c("a token dated on a different day than its line is refused",
+          any(not f["ok"] and "its token was issued" in f["why"] for f in cc(base, stamp="wrong_day")))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
