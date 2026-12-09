@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 246,
+  "count": 247,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -225,6 +225,7 @@
    "project-a/CASES.md",
    "project-a/MAPPING.md",
    "project-a/README.md",
+   "publish/explain.md",
    "redaction/REDACTION.md",
    "release/dispute.md",
    "reports/ORB-REPORT-0001.zh-CN.md",
