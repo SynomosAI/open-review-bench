@@ -249,26 +249,111 @@ def classify(subject):
     return "work"
 
 
-def parse(log_text):
-    """(rounds) from `git log --pretty=%H\\t%ct\\t%s`, newest first, as git prints it."""
-    rows = []
-    for line in log_text.splitlines():
-        parts = line.split("\t", 2)
-        if len(parts) != 3:
+SEP = "\x1f"
+
+
+def footer_rounds(text):
+    """The round numbers a commit carries as `Round: N` trailers, in the order they appear.
+
+    Round 64: the boundary of a round has been read out of prose for sixty-three rounds, and round 63
+    showed what that costs -- nine rounds invisible because their number sat in the free-form part of a
+    subject. A trailer is the slot the conventions reserve for exactly this: git parses it, matching is
+    case-insensitive per git-log(1) (`%(trailers:key=<key>)`), and it is not part of the description a
+    human reads. So the instrument reads the trailer first and the subject second.
+    """
+    out = []
+    # Split on the value separator git uses *and* on newlines: a log built by hand (the selftests, a
+    # paste out of `git log`) may put them on separate lines, and reading only one shape would make the
+    # instrument's answer depend on which way the text was produced.
+    for line in re.split(r"[\x1f\n]", str(text or "")):
+        line = line.strip()
+        if ":" not in line:
             continue
-        sha, when, subject = parts
+        key, value = line.split(":", 1)
+        if key.strip().lower() != "round":
+            continue
+        try:
+            out.append(int(value.strip()))
+        except ValueError:
+            out.append(None)  # a Round line that is not a number: kept, so it can be refused by name
+    return out
+
+
+def parse(log_text, report=None):
+    """(rounds) from `git log --pretty=%H<US>%ct<US>%s<US>%(trailers:key=Round,valueonly)`.
+
+    Newest first, as git prints it. A third field is accepted so the selftests can write short logs.
+    Without a record terminator the format cannot carry two Round trailers joined by the value
+    separator: the last field of a record would be indistinguishable from the next record's first. RS
+    (0x1e) closes that hole, and `git_log` always emits it.
+    """
+    rows = []
+    # Round 64: records are four fields, and a footer value is free text -- it may hold a newline (a
+    # message body below the trailers) or the value separator (two Round trailers). Reading the log by
+    # lines chops one commit into two and loses its number, which is the same mistake as reading prose,
+    # one level down. So the text is cut on the field separator first and regrouped four at a time; RS
+    # (0x1e) is accepted as a terminator for logs that carry it. Neither can appear anywhere but where
+    # we put it, because `--pretty` emits nothing else.
+    text = str(log_text or "").replace("\r\n", "\n").replace("\r", "\n")
+    if "\x1e" in text:
+        lines = text.split("\x1e")  # RS-terminated records: everything up to the last field is a record
+    elif SEP in text:
+        f = text.split(SEP)
+        cut = len(f) - len(f) % 4
+        lines = [SEP.join(f[i:i + 4]) for i in range(0, cut, 4)]
+        if len(f) > cut:
+            lines.append(SEP.join(f[cut:]))
+    else:
+        lines = text.splitlines()
+    for line in lines:
+        line = line.strip("\n")
+        if not line.strip():
+            continue
+        parts = line.split("\t", 2) if SEP not in line else line.split(SEP, 3)
+        if len(parts) < 3:
+            continue
+        sha, when, subject = parts[0], parts[1], parts[2]
+        trailers = parts[3] if len(parts) > 3 else ""
         try:
             ts = int(when)
         except ValueError:
             continue
-        rows.append((sha, ts, subject.strip()))
+        rows.append((sha, ts, subject.strip(), trailers))
     rows.reverse()  # oldest first: a census belongs to the round it closes
     rounds = []
     current = None
-    for sha, ts, subject in rows:
+    for sha, ts, subject, trailers in rows:
         m = ROUND.search(desc(subject))
-        if m:
-            n = int(m.group(1))
+        by_subject = int(m.group(1)) if m else None
+        foot = footer_rounds(trailers)
+        # The trailer wins, and disagreement is a finding rather than a tie: two places say which round
+        # this commit belongs to, and if they say different things, one of them is wrong and no reading
+        # of either can tell which. A commit with no trailer and no subject number is not guessed at.
+        by_footer = None
+        if foot and all(x is not None for x in foot):
+            if len(set(foot)) == 1:
+                by_footer = foot[0]
+            else:
+                if report is not None:
+                    report.append({"sha": sha[:12], "subject": subject[:80], "round": by_subject,
+                                   "why": "two Round trailers that disagree: %s"
+                                          % ", ".join(str(x) for x in foot)})
+        elif foot and report is not None:
+            report.append({"sha": sha[:12], "subject": subject[:80], "round": by_subject,
+                           "why": "a Round trailer that is not a number: %r" % (trailers.strip()[:40],)})
+        if by_footer is not None:
+            n, how = by_footer, "footer"
+            if by_subject is not None and by_subject != by_footer and report is not None:
+                report.append({"sha": sha[:12], "subject": subject[:80], "round": by_footer,
+                               "why": "the subject says round %d and the trailer says %d"
+                                      % (by_subject, by_footer)})
+        elif by_subject is not None:
+            n, how = by_subject, "subject"
+        else:
+            n, how = None, "none"
+        if report is not None:
+            report.append({"sha": sha[:12], "subject": subject[:80], "round": n, "by": how})
+        if n is not None:
             if current is None or current["round"] != n:
                 current = {"round": n, "commits": 0, "first": ts, "last": ts, "order": [],
                            "kinds": {"work": 0, "bind": 0, "freeze": 0, "census": 0, "render": 0}}
@@ -301,7 +386,13 @@ def parse(log_text):
 
 
 def git_log(root=ROOT):
-    p = subprocess.run(["git", "log", "--pretty=%H\t%ct\t%s"], cwd=root,
+    # Round 64: the trailers come back with the subject in one call, so the reading of a commit's round
+    # has two independent sources and no second pass over the history. `%(trailers:key=Round,...)` is
+    # git's own parse, case-insensitive per git-log(1), which is why the key is matched the same way by
+    # footer_rounds() rather than by a regular expression of our own.
+    fmt = ("--pretty=%H" + SEP + "%ct" + SEP + "%s" + SEP
+           + "%(trailers:key=Round,valueonly,separator=%x1F)%x1e")
+    p = subprocess.run(["git", "log", fmt], cwd=root,
                        capture_output=True, text=True, encoding="utf-8")
     if p.returncode != 0:
         raise SystemExit("git log failed in %s: %s" % (root, (p.stderr or "").strip()[:200]))
@@ -324,9 +415,19 @@ def records(root=ROOT):
 
 
 def measure(root=ROOT):
-    rounds = parse(git_log(root))
+    seen = []
+    rounds = parse(git_log(root), seen)
     if not rounds:
         raise SystemExit("no round seen in the log: the measurement would be an empty table")
+    findings = [r for r in seen if "why" in r]
+    closed_nums = {r["round"] for r in rounds[:-1]}
+    # Round 64's numbers are about the commits the file counts, which are the closed rounds' -- the open
+    # round is excluded for the reason round 29 paid for: a reading that includes a moving thing is stale
+    # the moment the commit carrying it lands.
+    attribution = {"by_footer": sum(1 for r in seen if r.get("by") == "footer" and r.get("round") in closed_nums),
+                   "by_subject": sum(1 for r in seen if r.get("by") == "subject" and r.get("round") in closed_nums),
+                   "unnumbered": sum(1 for r in seen if r.get("by") == "none" and r.get("round") in closed_nums),
+                   "disagreements": [f for f in findings if f.get("round") in closed_nums]}
     # A round is counted only once it is closed, i.e. once a later round has a commit. The round the
     # file is written in is still moving: its census and its render commits come after the write, and
     # the commit that carries this file is itself one more line in the log. A number that includes
@@ -350,8 +451,13 @@ def measure(root=ROOT):
     last = rows[-1] if rows else None
     doc = {
         "schema": "orb.release-loop/2",
-        "measured_from": "git log --pretty=%H\\t%ct\\t%s",
+        "measured_from": "git log --pretty=%H<US>%ct<US>%s<US>%(trailers:key=Round,valueonly,separator=%x1F)%x1e",
         "counted": "closed rounds only: a round the log shows as still moving is printed and not written",
+        # Round 64: which of the two sources gave each commit its round. A commit whose round came from a
+        # trailer can be checked by a reader without reading prose; one that came from the subject cannot.
+        # A disagreement between the two is listed, not averaged: two places said different things and no
+        # reading of either can tell which is right.
+        "attribution": attribution,
         # The instrument that produced these numbers has a reading of its own, taken when it last
         # changed. This file says which one, so a number here can always be traced to the record that
         # says where the instrument came from — and a file naming no record cannot be checked at all.
@@ -411,6 +517,16 @@ def check(root=ROOT, path=None):
     if have.get("commits") != want["commits"]:
         out.append("the file counts %r commits, the log has %d"
                    % (have.get("commits"), want["commits"]))
+    # Round 64: a commit whose subject and trailer disagree is refused by name, before any counting
+    # question. The file's own record of where each round came from is checked too, so a file rendered
+    # when every round came from prose cannot go on claiming that after the trailers arrive.
+    for d in want["attribution"]["disagreements"]:
+        out.append("%s (%s): %s -- a commit that says its round twice and differently cannot be counted "
+                   "either way" % (d["sha"], d["subject"], d["why"]))
+    if have.get("attribution") != want["attribution"]:
+        out.append("the file's attribution is %r and the log's is %r: which source gave each commit its "
+                   "round is part of the reading"
+                   % (have.get("attribution"), want["attribution"]))
     hr = {r["round"]: r for r in have.get("rounds") or []}
     wr = {r["round"]: r for r in want["rounds"]}
     if have.get("closed_rounds") != want["closed_rounds"]:
@@ -506,6 +622,51 @@ def selftest():
     c("an excuse for a problem the recount removed is retired, and the one the recount found sits in its own table",
       52 not in AFTER_CENSUS_EXCUSED and 56 in AFTER_CENSUS_EXCUSED and 56 not in GRANDFATHERED
       and 60 in GRANDFATHERED and 60 not in AFTER_CENSUS_EXCUSED)
+
+    # Round 64: the trailer. A round boundary is not a literary judgement about a subject; git has a slot
+    # for facts like this one, and reading it means the history can stop depending on how a sentence was
+    # written. The three ways this can go wrong are all refusals, not guesses: two trailers that disagree,
+    # a trailer that is not a number, and a subject that contradicts the trailer it carries.
+    def row(sha, ts, subject, trailers=""):
+        return SEP.join([sha, str(ts), subject, trailers])
+
+    rep = []
+    got = parse(row("a", 1, "a subject that names no round", "Round: 64"), rep)
+    c("a Round trailer starts a round the subject never named",
+      [x["round"] for x in got] == [64] and rep[0]["by"] == "footer")
+    rep = []
+    got = parse(row("a", 1, "round 63: the work", "Round: 64"), rep)
+    c("the trailer wins, and the disagreement is written down rather than resolved quietly",
+      [x["round"] for x in got] == [64]
+      and any(d.get("why", "").startswith("the subject says round 63 and the trailer says 64") for d in rep))
+    rep = []
+    got = parse(row("a", 1, "round 63: the work", "Round: 63\nRound: 64"), rep)
+    c("two Round trailers that disagree are refused, not averaged",
+      [x["round"] for x in got] == [63]
+      and any("two Round trailers that disagree" in d.get("why", "") for d in rep))
+    rep = []
+    parse(row("a", 1, "round 63: the work", "Round: sixty-four"), rep)
+    c("a Round trailer that is not a number is refused by name",
+      any("not a number" in d.get("why", "") for d in rep))
+    rep = []
+    got = parse(row("a", 1, "a subject that names no round"), rep)
+    c("a commit with neither a trailer nor a number is left unnumbered rather than guessed at",
+      got == [] and rep[0]["by"] == "none")
+    rep = []
+    parse(row("a", 1, "round 63: the work", "Reviewed-by: someone\nround: 63"), rep)
+    c("the key is matched case-insensitively, as git matches it",
+      [d for d in rep if d.get("by") == "footer"] and not [d for d in rep if "why" in d])
+    # Round 64, found while writing the case above: a footer value is free text, so reading the log by
+    # lines let a newline inside it split one commit into two rows and lose the number. This is the same
+    # failure as reading prose, one level down -- the shape of a sentence deciding what the count means.
+    rep = []
+    got = parse(row("a", 1, "a subject that names no round", "Round: 64\n\nSome prose after it"), rep)
+    c("a footer value with a newline in it does not split the commit in two",
+      [x["round"] for x in got] == [64] and len(got) == 1)
+    rep = []
+    got = parse(row("a", 1, "round 63: the work", "Round: 63" + SEP + "Round: 64") + "\x1e", rep)
+    c("two trailers that git joins with the value separator are both read",
+      len(got) == 1 and any("two Round trailers that disagree" in d.get("why", "") for d in rep))
 
     import shutil
     import tempfile
