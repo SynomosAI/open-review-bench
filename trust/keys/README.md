@@ -311,3 +311,11 @@ before the freeze rather than after it.
 The remaining exposure is unchanged and stated: 91 commits still land in a later round than the one their
 date put them in, the instrument still refuses to choose between the two readings, and no one outside this
 repository has re-run a single row.
+
+## Round 68: one page, no key needed
+
+Nothing about the key material changes this round, and that is the point of mentioning it. `publish/
+explain.md` is readable by anyone, carries no signature, and asks for no trust: it is the derivation laid
+out so that a reader can disagree with the rule. The two keys this project holds still answer two
+different questions -- one signs replies, one signs standing -- and neither is a prerequisite for checking
+a boundary row. A page that needed a key to be read would be a page only the key holder could dispute.

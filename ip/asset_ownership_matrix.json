@@ -1,11 +1,11 @@
 {
  "note": "One row per tracked file: what class it is in, what licence it carries, who first committed it, and for generated files the command that wrote it. Rendered by `python ip/ip.py --render`; --check refuses a stale copy.",
- "files": 705,
+ "files": 707,
  "by_kind": {
   "generated": 42,
   "licence": 1,
   "manifest": 1,
-  "original": 661
+  "original": 663
  },
  "rows": [
   {
@@ -3008,6 +3008,13 @@
    "author_email": "zhaoxinghua09@gmail.com"
   },
   {
+   "path": "publish/explain.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
    "path": "publish/freeze.py",
    "kind": "original",
    "licence": "MIT",
@@ -3263,6 +3270,13 @@
   },
   {
    "path": "release/disputes.jsonl",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "release/explain.py",
    "kind": "original",
    "licence": "MIT",
    "author": "Steven Zhao",

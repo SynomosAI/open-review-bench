@@ -1688,3 +1688,35 @@ interval it fell in and why, so "the ledger is thirteen rounds wide here" can be
 a drift row missing its interval, and a file that publishes the ledger counts at all. 91 rows, 13
 refusals, 52 marks, 89 unread lines: all of it recomputable from two files and two git commands, and the
 counts a reader cannot check against the tree are the ones the tree does not claim.
+
+## Round 68: the derivation on a page nobody has to install
+
+Round 67 made one commit explainable: `loop.py --explain <sha>` prints the two censuses a commit sits
+between and the two `git merge-base --is-ancestor` commands that redo the bracketing. It answers the
+question completely, and only for someone who has the repository and a python. The reader looking at a
+`boundary_drift` row in a browser still had nothing. A derivation that requires the instrument to be
+installed is available to the people who wrote the instrument.
+
+`release/explain.py` renders `publish/explain.md`, and the page is the whole derivation in one file:
+
+- the rule, in the same two readings the instrument uses, so a reader can disagree with the rule rather
+  than with a number;
+- the two commands and the one `grep` that redo any single row;
+- one line per commit for every commit in the log that names no round -- 120 of them at this census --
+  carrying the round it is placed in, the census before it, the census after it, and the reason: 107
+  placed, 13 refused with the interval they fell in.
+
+Searching the page for twelve characters is the whole interface. Nothing on it needs this repository to
+be opened, and nothing on it needs python.
+
+**What the page is not.** It is written by the same code that derives the rows in
+`publish/release-loop.json`, so a wrong rule is wrong here in the same words. It is a readable copy of a
+measurement, not a second measurement; the second measurement is `release/recompute.py`, and no one
+outside has run either. The page says this about itself, on the page, because a reader who finds a
+mistake should know in advance whether they are reading a claim or a check.
+
+**The step, not the script.** A script that renders a page and is not in the plan goes stale behind a
+green plan -- round 24 paid for that twice. So `explain` is a step: it runs after the loop reading, which
+it depends on for nothing but agrees with by construction, and before the manifest, which records its
+bytes. The plan is now 19 steps, 16 of them with a writer. `--check` refuses a page the log has outgrown,
+and a missing page is refused by name rather than read as "nothing to say".

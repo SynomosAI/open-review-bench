@@ -584,3 +584,15 @@ all; that second number is the width of the limit that leaves 13 commits unancho
 `unanchored_list` names those 13 with their interval and reason. A number would let the instrument's own
 refusal pass unexamined; a row can be checked and objected to. `loop.py --explain <sha>` prints one
 commit's derivation and the commands to redo it, so an objection can be specific.
+
+## Round 68: what a reader can now dispute without asking us
+
+An objection used to need a reader who could run this repository. `publish/explain.md` puts the whole
+derivation of every unnumbered commit on one page -- 120 rows, 107 placed and 13 refused with the interval
+they fell in -- with the two ancestry commands that redo any one of them. A dispute can now quote a line
+of it instead of quoting us.
+
+The page states its own limit on itself: it is rendered by the same code that derives the rows, so it is a
+readable copy and not a second opinion. That is not a defect to be fixed by writing the page twice; it is
+the difference between a claim and a check, and it belongs where the reader is, not in a footnote of a
+design document.
