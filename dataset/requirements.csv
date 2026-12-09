@@ -83,9 +83,10 @@ R81,publish/freeze.py,35f00160ad8c5260df7904347a51380fcdb4a6c54cb6ebd8b646dc4efc
 R82,release/loop.py,53aa03f389c64b0643b4aeb2c918cf9e8ae59c676fd5ccfb2f6b23ac9941fde5,UNVERIFIED,python release/loop.py --check
 R83,ip/claims.py,21747f6d4cae1147d0a3e74cad81a5844fbea2f2361e23cecb98824462490936,UNVERIFIED,python ip/claims.py --selftest
 R84,release/loop.py,53aa03f389c64b0643b4aeb2c918cf9e8ae59c676fd5ccfb2f6b23ac9941fde5,UNVERIFIED,python release/loop.py --selftest
-R85,release/reread.py,0d2cee6ff832dab1754747da92cd7d65c0c62e7e049f2738972700e228789c12,UNVERIFIED,python release/reread.py --selftest
+R85,release/reread.py,a55a802be94369404cadca7068603609a6d8348331939b94e1770b1b72aebe36,UNVERIFIED,python release/reread.py --selftest
 R86,release/loop.py,53aa03f389c64b0643b4aeb2c918cf9e8ae59c676fd5ccfb2f6b23ac9941fde5,UNVERIFIED,python release/loop.py --check
-R87,release/reread.py,0d2cee6ff832dab1754747da92cd7d65c0c62e7e049f2738972700e228789c12,UNVERIFIED,python release/reread.py --selftest
-R88,release/reread.py,0d2cee6ff832dab1754747da92cd7d65c0c62e7e049f2738972700e228789c12,UNVERIFIED,python release/reread.py --selftest
-R89,release/reread.py,0d2cee6ff832dab1754747da92cd7d65c0c62e7e049f2738972700e228789c12,UNVERIFIED,python release/reread.py --selftest
-R90,release/reread.py,0d2cee6ff832dab1754747da92cd7d65c0c62e7e049f2738972700e228789c12,UNVERIFIED,python release/reread.py --selftest
+R87,release/reread.py,a55a802be94369404cadca7068603609a6d8348331939b94e1770b1b72aebe36,UNVERIFIED,python release/reread.py --selftest
+R88,release/reread.py,a55a802be94369404cadca7068603609a6d8348331939b94e1770b1b72aebe36,UNVERIFIED,python release/reread.py --selftest
+R89,release/reread.py,a55a802be94369404cadca7068603609a6d8348331939b94e1770b1b72aebe36,UNVERIFIED,python release/reread.py --selftest
+R90,release/reread.py,a55a802be94369404cadca7068603609a6d8348331939b94e1770b1b72aebe36,UNVERIFIED,python release/reread.py --selftest
+R91,release/reread.py,a55a802be94369404cadca7068603609a6d8348331939b94e1770b1b72aebe36,UNVERIFIED,python release/reread.py --selftest
