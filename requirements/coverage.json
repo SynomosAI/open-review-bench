@@ -1,5 +1,5 @@
 {
-  "note": "83 of 144 scripts are governed by a requirement (85 requirements; the count is the one requirements.py --check prints, not a second count kept by hand); the rest are declared out of scope with a reason.",
+  "note": "83 of 144 scripts are governed by a requirement (86 requirements; the count is the one requirements.py --check prints, not a second count kept by hand); the rest are declared out of scope with a reason.",
   "checked_on": "2026-12-09",
   "scripts_counted": 144,
   "governed_by_a_requirement": 83,

@@ -199,6 +199,21 @@ def git_log(root=ROOT):
     return p.stdout
 
 
+def records(root=ROOT):
+    """The re-read records, read through the tool that writes them, so there is one definition.
+
+    Round 33 paid for this: a rule written twice (once in ip/ip.py, once in publish_parity.py) said two
+    different things within one commit. The record's shape and its id live in release/reread.py.
+    """
+    try:
+        sys.path.insert(0, os.path.join(root, "release"))
+        import reread  # noqa: E402
+        rows = [rec for _raw, rec in reread.raw_chain(os.path.join(root, "release", "rereads.jsonl"))]
+        return rows, reread
+    except Exception:
+        return [], None
+
+
 def measure(root=ROOT):
     rounds = parse(git_log(root))
     if not rounds:
@@ -222,10 +237,18 @@ def measure(root=ROOT):
         for k, v in r["kinds"].items():
             kinds_total[k] = kinds_total.get(k, 0) + v
         tail += r.get("tail", 0)
+    rows, _reread = records(root)
+    last = rows[-1] if rows else None
     doc = {
         "schema": "orb.release-loop/2",
         "measured_from": "git log --pretty=%H\\t%ct\\t%s",
         "counted": "closed rounds only: a round the log shows as still moving is printed and not written",
+        # The instrument that produced these numbers has a reading of its own, taken when it last
+        # changed. This file says which one, so a number here can always be traced to the record that
+        # says where the instrument came from — and a file naming no record cannot be checked at all.
+        "rendered_by": {"record": (last or {}).get("id"),
+                        "taken_at": (last or {}).get("loop_commit"),
+                        "instrument": (last or {}).get("loop_sha")},
         "closed_rounds": len(closed),
         "commits": commits,
         "overhead_commits": overhead,
@@ -253,6 +276,26 @@ def check(root=ROOT, path=None):
     except (OSError, ValueError) as e:
         return ["%s is missing or unreadable: %s" % (os.path.relpath(path, root), e)]
     want = measure(root)
+    # Which record the file was rendered under. The gate applies to the published file: a scratch
+    # file written by the selftest into a repository with no records is not making a claim about an
+    # instrument. The published one always is.
+    rows, _reread = records(root)
+    published = os.path.abspath(path) == os.path.abspath(os.path.join(root, "publish", "release-loop.json"))
+    if rows or published:
+        have_by = have.get("rendered_by") or {}
+        if not rows:
+            out.append("there is no re-read record in this tree: %s counts commits with an instrument "
+                       "whose reading was never written down" % os.path.relpath(path, root))
+        elif not have_by.get("record"):
+            out.append("%s does not say which re-read record it was rendered under: run --emit, so the "
+                       "numbers name the record that explains the instrument" % os.path.relpath(path, root))
+        elif have_by["record"] not in [r.get("id") for r in rows]:
+            out.append("%s names record %r, which is not in release/rereads.jsonl: a number that points "
+                       "at nothing is not traceable" % (os.path.relpath(path, root), have_by["record"]))
+        elif have_by["record"] != want["rendered_by"]["record"]:
+            out.append("%s names record %r, the last record is %r: the instrument's reading changed after "
+                       "this file was rendered" % (os.path.relpath(path, root), have_by["record"],
+                                                    want["rendered_by"]["record"]))
     if have.get("schema") != want["schema"]:
         out.append("the file says schema %r, this tool writes %r" % (have.get("schema"), want["schema"]))
     if have.get("commits") != want["commits"]:

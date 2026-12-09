@@ -71,15 +71,32 @@ def totals(mod, text):
             "kinds": kinds}
 
 
-def chain():
-    if not os.path.exists(CHAIN):
+def raw_chain(path=None):
+    """Every record as (raw line, parsed), so an id can be the bytes and not a summary of them."""
+    path = path or CHAIN
+    if not os.path.exists(path):
         return []
     out = []
-    for line in io.open(CHAIN, encoding="utf-8"):
+    for line in io.open(path, encoding="utf-8"):
         line = line.strip()
         if line:
-            out.append(json.loads(line))
+            out.append((line, json.loads(line)))
     return out
+
+
+def ident(rec):
+    """The id of a record: a hash of its own content, with the id left out so it is not self-referential.
+
+    It is computed from the parsed record, not from the line's bytes, so a checkout with other line
+    endings and a reader of the JSON both get the same id.
+    """
+    body = {k: v for k, v in rec.items() if k != "id"}
+    return hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False)
+                          .encode("utf-8")).hexdigest()[:16]
+
+
+def chain():
+    return [rec for _raw, rec in raw_chain()]
 
 
 def current_sha():
@@ -117,8 +134,7 @@ def write(against=None, at=None):
     last = prev[-1] if prev else {}
     # The reading is taken at a named commit, not at "wherever HEAD is when --emit ran": a record
     # has to be checkable in a checkout that does not hold this machine's history. Pinning it to a
-    # commit that only exists here passed locally and failed in CI, which is the same mistake as
-    # trusting a number nothing reproduces.
+    # commit that exists only here passed locally and failed in CI.
     rev = at or _head()
     m["now"] = totals(load_module(io.open(LOOP, "rb").read(), "loop_at"), log_text(rev))
     rec = {"on": _today(), "loop_sha": m["loop_sha"], "loop_commit": rev,
@@ -128,6 +144,7 @@ def write(against=None, at=None):
     if m["before"]:
         rec["delta"] = {k: m["now"][k] - m["before"][k]
                         for k in ("closed_rounds", "commits", "overhead_commits", "overhead_share")}
+    rec["id"] = ident(rec)
     io.open(CHAIN, "a", encoding="utf-8", newline="\n").write(
         json.dumps(rec, ensure_ascii=False, sort_keys=True) + "\n")
     return rec
@@ -140,6 +157,13 @@ def check():
         return ["no re-read record: the first one is written by --emit, and until then a changed "
                 "classifier has nothing to be compared against"]
     last = rows[-1]
+    if not last.get("id"):
+        out.append("the last record has no id: another file cannot quote a record it cannot name, "
+                   "so a number in release-loop.json would have nothing to point at")
+    elif last["id"] != ident(last):
+        out.append("the last record says its id is %s, its own content hashes to %s: an id that does "
+                   "not follow from the record is a label, not an identity"
+                   % (last["id"], ident(last)))
     if last.get("loop_sha") != current_sha():
         out.append("release/loop.py has changed since the last re-read: the record was made with %s, "
                    "the tree holds %s — run --emit, so the new reading is written beside the old one"
@@ -227,31 +251,47 @@ def selftest():
         c("a record made against this tree passes", check() == [])
         rows = chain()
         rows[-1]["reading"]["commits"] += 700
+        rows[-1]["id"] = ident(rows[-1])
         io.open(CHAIN, "w", encoding="utf-8", newline="\n").write(
             json.dumps(rows[-1], sort_keys=True) + "\n")
         c("a reading that cannot be what the log says is refused",
           any("the record says" in x for x in check()))
+        # The id is what another file quotes. It has to follow from the record itself, or the same
+        # record could be told into two names.
+        bad = dict(rows[-1], id="0123456789abcdef")
+        io.open(CHAIN, "w", encoding="utf-8", newline="\n").write(
+            json.dumps(bad, sort_keys=True) + "\n")
+        c("an id that does not follow from the record is refused",
+          any("does not follow" in x or "is not in this history" in x for x in check()))
+        noid = {k: v for k, v in rows[-1].items() if k != "id"}
+        io.open(CHAIN, "w", encoding="utf-8", newline="\n").write(
+            json.dumps(noid, sort_keys=True) + "\n")
+        c("a record that cannot be named is refused", any("has no id" in x for x in check()))
         # A record pinned to an older commit must still pass once the log has grown: the record says
         # what the reading was when the instrument was settled, and the log only gets longer after
         # that. If check read HEAD instead, every record would rot on the next commit.
-        old = subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD~3"], capture_output=True,
-                             text=True).stdout.strip()
+        old = subprocess.run(["git", "-C", ROOT, "rev-list", "--max-parents=0", "HEAD"],
+                             capture_output=True, text=True).stdout.split()
+        old = old[0] if old else ""
         if old:
             pinned = totals(load_module(io.open(LOOP, "rb").read(), "loop_pin"), log_text(old))
-            io.open(CHAIN, "w", encoding="utf-8", newline="\n").write(json.dumps(
-                {"on": _today(), "loop_sha": current_sha(), "loop_commit": old,
-                 "previous_loop_sha": current_sha(), "reading": pinned, "before": None,
-                 "against": None, "delta": None}, sort_keys=True) + "\n")
+            prec = {"on": _today(), "loop_sha": current_sha(), "loop_commit": old,
+                    "previous_loop_sha": current_sha(), "reading": pinned, "before": None,
+                    "against": None, "delta": None}
+            prec["id"] = ident(prec)
+            io.open(CHAIN, "w", encoding="utf-8", newline="\n").write(
+                json.dumps(prec, sort_keys=True) + "\n")
             c("a record pinned to an older commit passes after the log grew",
-              check() == [] and pinned["commits"] < totals(load_module(
-                  io.open(LOOP, "rb").read(), "loop_now"), log_text())["commits"])
+              check() == [] and pinned["commits"] < 1 and log_text(old) != log_text())
         # A record pinned to a commit this history does not hold must be refused, not counted as an
         # empty reading that happens to disagree: the whole point is that somebody else can re-take it.
-        io.open(CHAIN, "w", encoding="utf-8", newline="\n").write(json.dumps(
-            {"on": _today(), "loop_sha": current_sha(), "loop_commit": "0" * 40,
-             "previous_loop_sha": current_sha(), "reading": {"closed_rounds": 0, "commits": 0,
-                                                             "overhead_commits": 0},
-             "before": None, "against": None, "delta": None}, sort_keys=True) + "\n")
+        nrec = {"on": _today(), "loop_sha": current_sha(), "loop_commit": "0" * 40,
+                "previous_loop_sha": current_sha(), "reading": {"closed_rounds": 0, "commits": 0,
+                                                                "overhead_commits": 0},
+                "before": None, "against": None, "delta": None}
+        nrec["id"] = ident(nrec)
+        io.open(CHAIN, "w", encoding="utf-8", newline="\n").write(
+            json.dumps(nrec, sort_keys=True) + "\n")
         c("a record pinned to a commit nobody has is refused by name",
           any("not in this history" in x for x in check()))
     finally:
