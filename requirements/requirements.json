@@ -3073,6 +3073,10 @@
         {
           "on": "2026-12-09",
           "why": "round 39: reread.py emits and checks a credential line; re-signed to the new file"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 40: no change to reread.py, re-signed because the plan and the requirement table moved"
         }
       ],
       "id": "R85",
@@ -3143,6 +3147,10 @@
         {
           "on": "2026-12-09",
           "why": "round 39: reread.py emits and checks a credential line; re-signed to the new file"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 40: no change to reread.py, re-signed because the plan and the requirement table moved"
         }
       ],
       "id": "R87",
@@ -3180,6 +3188,10 @@
         {
           "on": "2026-12-09",
           "why": "round 39: reread.py emits and checks a credential line; re-signed to the new file"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 40: no change to reread.py, re-signed because the plan and the requirement table moved"
         }
       ],
       "id": "R88",
@@ -3213,6 +3225,10 @@
         {
           "on": "2026-12-09",
           "why": "round 39: reread.py emits and checks a credential line; re-signed to the new file"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 40: no change to reread.py, re-signed because the plan and the requirement table moved"
         }
       ],
       "id": "R89",
@@ -3242,6 +3258,10 @@
         {
           "on": "2026-12-09",
           "why": "round 39: reread.py emits and checks a credential line; re-signed to the new file"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 40: no change to reread.py, re-signed because the plan and the requirement table moved"
         }
       ],
       "id": "R90",
@@ -3267,6 +3287,10 @@
         {
           "on": "2026-12-09",
           "why": "round 39: reread.py emits and checks a credential line; re-signed to the new file"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 40: no change to reread.py, re-signed because the plan and the requirement table moved"
         }
       ],
       "id": "R91",
@@ -3279,6 +3303,27 @@
       "task": "every claim this repository makes about its own loop is checkable here, by this instrument, on this machine — and the boundary was written down in prose that nobody outside could re-run",
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator, this machine. A credential makes a reading re-runnable; it does not make it re-run. Every value in it was still produced by this machine, and no third party has recomputed one — the difference between portable and corroborated is exactly this round",
+      "verified_on": "2026-12-09"
+    },
+    {
+      "command": "python release/recompute.py --selftest",
+      "deliverable": "release/recompute.py",
+      "history": [
+        {
+          "on": "2026-12-09",
+          "why": "round 40: the credential is recomputed by a second implementation that imports nothing from the first, in the plan and again in CI on its own"
+        }
+      ],
+      "id": "R92",
+      "outcome": "O4",
+      "requirement": "Round 39 made a reading portable, and left the obvious hole: the line was produced and checked by the same file. release/recompute.py now recomputes commit, root, digest16 and count from git, importing nothing from release/reread.py, and names the field that disagrees instead of saying the two differ. It sits in converge.STEPS between reread and manifest with no writer, and CI runs it twice over — once as a plan step, once as its own workflow step that does not go through converge at all. The boundary is written into the file rather than assumed: a second implementation catches mistakes in the doing, never in the rule, so a bad definition shared by both is invisible to both",
+      "review_scope": "six self-checks: a matching credential passes; a wrong count and a wrong root are each named as that field; a line of the wrong shape and an empty credential are refused before any field is compared; and the record in this tree recomputes to its own credential under this implementation. On the real record the two implementations land on the same line, orb-read 87926784b994 ec302a18714c 0208bc4da300e7fc 2535",
+      "reviewed_on": "2026-12-09",
+      "sha256": "903a5a1809863ef37a534d6febca1a11fe634c3dc54db8e853744a4f5fc345ab",
+      "status": "EXPERIMENTAL",
+      "task": "a credential that only one implementation can compute is a format, not a check: the same code run twice agrees with itself by construction",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine, two implementations. Both were written by the same operator against the same definition, so agreement rules out a slip and not a misreading; no third party has run either",
       "verified_on": "2026-12-09"
     }
   ],
