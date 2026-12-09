@@ -3,7 +3,7 @@
  "measured_from": "git log --pretty=%H\\t%ct\\t%s",
  "counted": "closed rounds only: a round the log shows as still moving is printed and not written",
  "rendered_by": {
-  "record": "e8406bcb499bbcc3",
+  "record": "e4151885444e32bf",
   "taken_at": "af28ae1",
   "instrument": "38085402ab3075fd7a9984679e3a99f1fcafb1cb1a7ee55be47fe6d028318656"
  },

@@ -4,11 +4,11 @@ Rendered by `python ip/ip.py --render` from git history, `ip/classify.json` and 
 
 | | |
 |---|---|
-| tracked files | 680 |
+| tracked files | 681 |
 | class: generated | 42 |
 | class: licence | 1 |
 | class: manifest | 1 |
-| class: original | 636 |
+| class: original | 637 |
 | licence | MIT, one licence for the whole tree |
 | copyright holder | Steven Zhao |
 
@@ -48,7 +48,7 @@ One of them is hashed over what it claims rather than over its bytes: `requireme
 |---|---|---|
 | LICENSE | `f8d6b50453ec0cf5` | bytes |
 | acceptance.py | `6d6b92b17627ce67` | bytes |
-| requirements/requirements.json | `c5b934fab7c10ab8` | claims |
+| requirements/requirements.json | `6c03e67647867ebd` | claims |
 | trust/registry.json | `1755bd93b577eeb2` | bytes |
 | trust/keys/report-signing-2026.pub.pem | `b24e8cce3cf4923a` | bytes |
 | uncertainty/state_machine.json | `de789a7ec4bcbb26` | bytes |
