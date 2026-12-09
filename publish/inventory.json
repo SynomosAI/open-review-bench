@@ -1,5 +1,5 @@
 {
- "commit": "8c9fa754a887443f4f0449c5d1e40f1dfaac9f18",
+ "commit": "d9c42ca4f7c4bb6085170330392dbb5d689c497c",
  "entries": {
   ".gitattributes": "62d74cb529f59049527238f3fc0ea69139a48a7e",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -433,13 +433,13 @@
   "project-a/MAPPING.md": "853a261be3d824c87beec4dfa0cfee71dda3c5c5",
   "project-a/README.md": "236963f50dbd54d61e4deabdb7f8f16d099a295c",
   "publish/evidence-manifest.json": "c72b48da5a0d1ed0f77aa4bd736e162a40894ddb",
-  "publish/explain.md": "3ebfc1f91ee7eca5099a720cf1179309f08fae58",
+  "publish/explain.md": "2e5ffea6ac06f038f2fc0da6e502949fec8235cf",
   "publish/freeze.py": "dc7e3f61a9e5a52ce2396343d72e38157254f2c7",
-  "publish/inventory.json": "fe1da6394ab19fe36cc2244a6724d3552e60b812",
-  "publish/ledger.jsonl": "bb874d7498ad30f275df6fa7c9f1cbc49ddaf2b7",
+  "publish/inventory.json": "27ef222e8cdb11d5bef074007c4e88f884a53609",
+  "publish/ledger.jsonl": "3320ea7f1aa4b784d77cc4f00518289be9ed498d",
   "publish/manifest.py": "12114a8fe52d36451dd6e730ea85e01b28201b3e",
   "publish/ownership.json": "192d38936bd61356f6385ef8975dbe9f4c2b8a51",
-  "publish/release-loop.json": "2c22f8e0ba3b3bdd7e6e0374f3572b8d9d48e0a0",
+  "publish/release-loop.json": "7e85edb60ddb326451be5e2448040ec66209eeab",
   "publish/stages.py": "badd41491d0deb35ff63fb5a94134a0089e9822f",
   "publish/tarball_check.py": "7f65a65af7452b4b2b473d6aa7366b6ba6b79ade",
   "publish_parity.py": "7266f277122fa815981e148ef877b1c55345bbb1",
@@ -723,11 +723,11 @@
  "files": 718,
  "note": "round 71: an answer to a refusal quotes the row it answered, and the signature covers it",
  "previous": {
-  "blob": "fe1da6394ab19fe36cc2244a6724d3552e60b812",
-  "commit": "8c9fa754a887443f4f0449c5d1e40f1dfaac9f18"
+  "blob": "27ef222e8cdb11d5bef074007c4e88f884a53609",
+  "commit": "d9c42ca4f7c4bb6085170330392dbb5d689c497c"
  },
  "ref": "main",
  "repo": "SynomosAI/open-review-bench",
- "tree": "e9bd436a03feacc929920a905b2f8565572072a2",
- "version": 228
+ "tree": "d51451b78e558fd85a37c37ed2bbf1b1553c3469",
+ "version": 229
 }
