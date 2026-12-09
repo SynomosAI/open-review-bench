@@ -81,6 +81,28 @@ ref, and a clone of a ref-less repository is an **empty** repository. The second
 fresh repository with the named commit fetched into it, and it refuses to read a shallow one — a
 second checkout that is shorter than the first is not a second opinion.
 
+**A reading says where its history starts.** Round 37 pinned the log by digest and CI walked
+straight into the hole: a digest over commit ids says *which* commits were read and says nothing about
+whether the log began at the beginning, because a prefix of a log is also a list of ids and hashes to
+something. The record now carries `log.roots`, from `git rev-list --max-parents=0` — one history starts
+once, and a history cut in three places grows three roots. `root_problem()` separates four cases that
+all used to read as "the history changed":
+
+- the same root: nothing to say;
+- a history that starts elsewhere: a different log, and no number over one describes the other;
+- more than one root: the shape of a grafted copy, not of one history;
+- a shallow checkout: truncation, not a rewrite — the answer round 37 should have given.
+
+`--check` refuses a record that does not name its roots, and the gate bit on real data the moment it
+was written: the record from round 37 carries no roots and is now refused by name. `retake()` compares
+the second checkout's roots too, so a second opinion cannot be a shorter one.
+
+The CI step that completes the history stopped saying "history was already complete" when it failed.
+`git fetch --unshallow --quiet || echo ...` is the same mistake the plan refuses everywhere else — a
+step that could not do its job reporting success — and it is the reason a shallow checkout could reach
+the station that measures the log. A failed unshallow is now red, a checkout that still answers
+`shallow` afterwards is red, and the step prints the commit count and the root it completed to.
+
 ## What it deliberately does not do
 
 - **It does not commit, freeze the census, or re-freeze core assets.** Those act on a commit, and a command that renders and commits at once leaves no moment where a reader can see the tree in between. `--plan` prints them as the after-run steps instead.
