@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 247,
+  "count": 248,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -26,6 +26,7 @@
    "REPORT_TEMPLATE.md",
    "ROUNDS.md",
    "ROUNDS.zh-CN.md",
+   "SANDBOX.md",
    "SECURITY.md",
    "STATUS.md",
    "STATUS.zh-CN.md",

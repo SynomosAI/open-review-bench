@@ -423,6 +423,87 @@
    "exit": "write the requirement that keeps the table true against those tools' own vocabularies, or drop the folder",
    "review_by": "2027-03-01",
    "source": "module"
+  },
+  {
+   "id": "DEBT-MOD-AUDIT5-PY",
+   "module": "audit5.py",
+   "what": "no requirement names this part; it is in the tree and in no promise",
+   "cost": "a part nobody asked for is a part nobody will notice breaking",
+   "exit": "write the requirement that names it, or fold it into a module that has one",
+   "review_by": "2027-03-01",
+   "source": "module"
+  },
+  {
+   "id": "DEBT-MOD-CONTAMINATION-PY",
+   "module": "contamination.py",
+   "what": "no requirement names this part; it is in the tree and in no promise",
+   "cost": "a part nobody asked for is a part nobody will notice breaking",
+   "exit": "write the requirement that names it, or fold it into a module that has one",
+   "review_by": "2027-03-01",
+   "source": "module"
+  },
+  {
+   "id": "DEBT-MOD-EVIDENCE_RECORD-PY",
+   "module": "evidence_record.py",
+   "what": "no requirement names this part; it is in the tree and in no promise",
+   "cost": "a part nobody asked for is a part nobody will notice breaking",
+   "exit": "write the requirement that names it, or fold it into a module that has one",
+   "review_by": "2027-03-01",
+   "source": "module"
+  },
+  {
+   "id": "DEBT-MOD-GRADER_REDTEAM-PY",
+   "module": "grader_redteam.py",
+   "what": "no requirement names this part; it is in the tree and in no promise",
+   "cost": "a part nobody asked for is a part nobody will notice breaking",
+   "exit": "write the requirement that names it, or fold it into a module that has one",
+   "review_by": "2027-03-01",
+   "source": "module"
+  },
+  {
+   "id": "DEBT-MOD-PCCP_MONITOR-PY",
+   "module": "pccp_monitor.py",
+   "what": "no requirement names this part; it is in the tree and in no promise",
+   "cost": "a part nobody asked for is a part nobody will notice breaking",
+   "exit": "write the requirement that names it, or fold it into a module that has one",
+   "review_by": "2027-03-01",
+   "source": "module"
+  },
+  {
+   "id": "DEBT-MOD-RECEIVER-PY",
+   "module": "receiver.py",
+   "what": "no requirement names this part; it is in the tree and in no promise",
+   "cost": "a part nobody asked for is a part nobody will notice breaking",
+   "exit": "write the requirement that names it, or fold it into a module that has one",
+   "review_by": "2027-03-01",
+   "source": "module"
+  },
+  {
+   "id": "DEBT-MOD-RELIABILITY-PY",
+   "module": "reliability.py",
+   "what": "no requirement names this part; it is in the tree and in no promise",
+   "cost": "a part nobody asked for is a part nobody will notice breaking",
+   "exit": "write the requirement that names it, or fold it into a module that has one",
+   "review_by": "2027-03-01",
+   "source": "module"
+  },
+  {
+   "id": "DEBT-MOD-TRAJECTORY-PY",
+   "module": "trajectory.py",
+   "what": "no requirement names this part; it is in the tree and in no promise",
+   "cost": "a part nobody asked for is a part nobody will notice breaking",
+   "exit": "write the requirement that names it, or fold it into a module that has one",
+   "review_by": "2027-03-01",
+   "source": "module"
+  },
+  {
+   "id": "DEBT-MOD-WITNESS-PY",
+   "module": "witness.py",
+   "what": "no requirement names this part; it is in the tree and in no promise",
+   "cost": "a part nobody asked for is a part nobody will notice breaking",
+   "exit": "write the requirement that names it, or fold it into a module that has one",
+   "review_by": "2027-03-01",
+   "source": "module"
   }
  ]
 }

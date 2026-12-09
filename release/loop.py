@@ -143,6 +143,14 @@ GRANDFATHERED = {
         "ordering and this round's ordering was right; the count is wrong about what the commit was, and "
         "the fix is to stop opening a code subject with the word census, which is a rule for the next "
         "round's commits and not one this table can make",
+    69: "this round froze the census twice, and the second freeze was taken because origin moved "
+        "under the first. v223 was taken at 778149042117 with 707 files, every check green; the push "
+        "was refused as a non-fast-forward because five of the owner's commits had landed on origin in "
+        "the meantime, and merging them added nine scripts and a page to the tree the census had "
+        "already named. A census that names a tree which then grows is not a census, so a second freeze "
+        "was owed, not chosen. The cause is not a rule this round could have known at the start: the "
+        "branch is shared, and the only way to have avoided it would have been to freeze after pushing, "
+        "which the protocol forbids because the freeze has to be in the tree it names",
     67: "this round froze the census more than once for a reason the first freeze found by breaking itself, "
         "and the number is not written here because each attempt to repair it moved the count again -- a "
         "count that the act of freezing changes cannot be quoted as a fact about the round. v218 was taken "
@@ -180,6 +188,17 @@ AFTER_CENSUS_EXCUSED = {
     # commits behind its census, it froze the census once, and it went unjudged because the counter could
     # not see the round at all. That is the after-census gate's business, not this one's, so the entry
     # lives below and not here -- the mistake round 51 paid for.
+    68: "thirteen commits sit behind this round's census and none of them is round 68's work. They are "
+        "the owner's pull requests #40-#44, squash-merged to origin and pushed there between round 68's "
+        "last commit and round 69's first: 'feat witness (#40)', 'feat audit5 (#41)', 'feat pccp monitor "
+        "(#42)', 'docs sandbox (#43)', 'feat receiver (#44)' and the merge that joined them to this "
+        "branch. The census was right when it was taken -- the tree it named was the tree of its commit "
+        "-- and then the remote it is a copy of moved. A round cannot close a branch it does not own, so "
+        "the count that lands behind the freeze is the honest cost of a shared origin, and the round that "
+        "found it says so here rather than re-freezing round 68 retroactively. What round 69 owed was to "
+        "make them visible: the nine scripts those PRs added are declared out of scope by name in "
+        "requirements/coverage.json, and the debt register lists them instead of letting them pass as "
+        "unowned",
     56: "four commits sit behind this round's census -- the manifest, the dataset, the self-diagnosis and "
         "the outward surface were re-rendered after v204 was frozen. The instrument could not see round "
         "56 until round 63: its subjects began 'chore(census):', 'chore(manifest):' and 'chore(dataset):', "

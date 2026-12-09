@@ -117,19 +117,19 @@
   {
    "role": "output",
    "path": "diagnose/self_diagnosis_report.json",
-   "sha256": "1a05e85d2120052a721d45bab9f7a341b47bbae36480b4add45afced1f1ea235",
+   "sha256": "782be858dac9f27f3d9a66c99c093c52876ef195cc44fbc1109032c8cb00a2f7",
    "bytes": 3679
   },
   {
    "role": "output",
    "path": "diagnose/self_diagnosis_report.md",
-   "sha256": "1c56bba9a256af04fe663870acca171c6cc28ea36d75195b85fa81b4e1cc47c9",
+   "sha256": "5b75fcefb891b87e3874efa7acba0a3c3bb9b29f3600a3082dcd3595b25a5673",
    "bytes": 1457
   },
   {
    "role": "output",
    "path": "diagnose/capability_gap_registry.json",
-   "sha256": "d76f4ba5bce174e36b18b8c3fa934c6fd8db1b10e876ce761badcbe34f97d9be",
+   "sha256": "adb00202276e426556ba93ff60f51f3acb6d3fdd22eb956e2baad1f6bc740b90",
    "bytes": 474
   },
   {
@@ -193,5 +193,5 @@
    "bytes": 30008
   }
  ],
- "manifest_digest": "sha256:99a38ce785db1953"
+ "manifest_digest": "sha256:0c859cc2510b9571"
 }

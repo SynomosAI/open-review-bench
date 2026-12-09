@@ -1,8 +1,8 @@
 {
  "checked_on": "2026-12-10",
- "count_disclosure": "150 scripts counted; 106 governed by a requirement; the rest declared out of scope with a reason; 124 counted by panorama.py's skip list, which drops uc30 by name",
+ "count_disclosure": "159 scripts counted; 106 governed by a requirement; the rest declared out of scope with a reason; 124 counted by panorama.py's skip list, which drops uc30 by name",
  "governed_by_a_requirement": 118,
- "note": "118 of 154 scripts are governed by a requirement (121 requirements; the count is the one requirements.py --check prints, not a second count kept by hand); the rest are declared out of scope with a reason.",
+ "note": "118 of 163 scripts are governed by a requirement (121 requirements; the count is the one requirements.py --check prints, not a second count kept by hand); the rest are declared out of scope with a reason, including nine scripts merged from the owner's PR #41-#44 during round 69.",
  "out_of_scope": [
   {
    "category": "voice",
@@ -17,10 +17,22 @@
    "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
   },
   {
+   "category": "merged-stub",
+   "path": "audit5.py",
+   "what": "Fifth audit pass over the tree, as a stub with a branch table and an assert.",
+   "why_out_of_scope": "merged from the owner's PR #41 during round 69; it asserts its own branch table and nothing else, and a requirement would have to be written against a stub. Declared here so the count is not silent; the next round either binds it or deletes it"
+  },
+  {
    "category": "outside-seat",
    "path": "auto_record.py",
    "what": "seven lines added by another seat in commit 296e116, recorded here rather than adopted",
    "why_out_of_scope": "it arrived with no requirement and no owner; declaring it out of scope says in one place that nothing checks it, which is true, and is better than a requirement invented to cover code nobody has read"
+  },
+  {
+   "category": "merged-stub",
+   "path": "contamination.py",
+   "what": "Names the ways a benchmark can be contaminated by its own author.",
+   "why_out_of_scope": "merged from PR #41-#44 during round 69; a classification stub with no measured input. Declared here so the count is not silent"
   },
   {
    "category": "voice",
@@ -47,6 +59,18 @@
    "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
   },
   {
+   "category": "merged-stub",
+   "path": "evidence_record.py",
+   "what": "Assembles one evidence record out of the fields the project already keeps.",
+   "why_out_of_scope": "merged from PR #41-#44 during round 69; it re-shapes fields that other governed scripts own, and adding a second owner for them would be a second count kept by hand"
+  },
+  {
+   "category": "example",
+   "path": "examples/standing_chain_check.py",
+   "what": "A twelve-line illustration of the three-state standing rule: a chain with a withdrawal fails, a chain with an unknown link or an unknown order is not evaluable, otherwise it passes.",
+   "why_out_of_scope": "it prints four verdicts for a reader and asserts nothing, so no check depends on it; it was added to the tree by a commit outside this round and is declared here rather than quietly counted"
+  },
+  {
    "category": "gate",
    "path": "exit/exit_test.py",
    "what": "measures data portability, dependency surface, credential-freedom and re-licensability, and refuses to estimate exit success rate or replacement time",
@@ -69,6 +93,12 @@
    "path": "gap-cards/gap_cards.py",
    "what": "Gap cards: one card per UC30 field the bench cannot decide, written so someone else can close it.",
    "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
+  },
+  {
+   "category": "merged-stub",
+   "path": "grader_redteam.py",
+   "what": "Red-team cases for a grader, as a table of doctored inputs.",
+   "why_out_of_scope": "merged from PR #41-#44 during round 69; cases without a runner. Declared here so the count is not silent"
   },
   {
    "category": "signing",
@@ -197,6 +227,12 @@
    "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
   },
   {
+   "category": "merged-stub",
+   "path": "pccp_monitor.py",
+   "what": "Monitors the PCP protocol surface, as a stub decision function.",
+   "why_out_of_scope": "merged from PR #41-#44 during round 69; it decides from three booleans it is handed and measures nothing"
+  },
+  {
    "category": "network",
    "path": "pins_fetch.py",
    "what": "The five pinned theory texts: where they live, and how a stranger gets them back.",
@@ -219,6 +255,18 @@
    "path": "receive/ingest.py",
    "what": "ingest.py",
    "why_out_of_scope": "refuses a receipt the validator would already refuse, or refuses one that claims independence from a maintainer account"
+  },
+  {
+   "category": "merged-stub",
+   "path": "receiver.py",
+   "what": "The three-outcome decision a receiver makes: ALLOW, REFUSE, NOT EVALUABLE.",
+   "why_out_of_scope": "merged from PR #44 during round 69; a three-branch stub whose only check is its own assert"
+  },
+  {
+   "category": "merged-stub",
+   "path": "reliability.py",
+   "what": "Runs an untrusted case in an isolated directory, per SANDBOX.md.",
+   "why_out_of_scope": "merged from PR #41-#44 during round 69; it is the sandbox helper SANDBOX.md points at, and the isolation it promises is a claim about the operating system that this project cannot check from inside"
   },
   {
    "category": "ledger",
@@ -261,6 +309,12 @@
    "path": "tools/parses.py",
    "what": "Every file must be readable as the kind its extension claims: .py compiles or declares itself a tombstone, .json loads, .jsonl line by line, text files decode and are not one base64 line.",
    "why_out_of_scope": "it gates the tree rather than asserting something about the system; the claim it supports -- that nothing here is byte-exact and still unreadable -- belongs to the acceptance station, not to a requirement row"
+  },
+  {
+   "category": "merged-stub",
+   "path": "trajectory.py",
+   "what": "Records a trajectory of steps for a run, as a stub.",
+   "why_out_of_scope": "merged from PR #41-#44 during round 69; a stub with no consumer. Declared here so the count is not silent"
   },
   {
    "category": "gate",
@@ -389,19 +443,19 @@
    "why_out_of_scope": "models a persona or a voice; not evidence of anything"
   },
   {
+   "category": "merged-stub",
+   "path": "witness.py",
+   "what": "A second reader for a claim, as a stub; not the release/witness.py that signs a log.",
+   "why_out_of_scope": "merged from PR #41-#44 during round 69; shares a name with a governed script and does none of its work, which is the reason it is named here rather than left to look governed"
+  },
+  {
    "category": "gate",
    "path": "zh_cover.py",
    "what": "Which pages have a Chinese counterpart, and which do not.",
    "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
-  },
-  {
-   "category": "example",
-   "path": "examples/standing_chain_check.py",
-   "what": "A twelve-line illustration of the three-state standing rule: a chain with a withdrawal fails, a chain with an unknown link or an unknown order is not evaluable, otherwise it passes.",
-   "why_out_of_scope": "it prints four verdicts for a reader and asserts nothing, so no check depends on it; it was added to the tree by a commit outside this round and is declared here rather than quietly counted"
   }
  ],
- "panorama_style_count": 128,
+ "panorama_style_count": 137,
  "requirements": null,
- "scripts_counted": 154
+ "scripts_counted": 163
 }
