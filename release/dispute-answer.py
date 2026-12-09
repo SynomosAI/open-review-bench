@@ -76,7 +76,7 @@ def signer(key_path=None):
     def sign_row(row):
         sig = priv.sign(dispute.answer_message(row).encode("utf-8"))
         return {"alg": "ed25519", "key_id": kid, "sig": base64.b64encode(sig).decode("ascii"),
-                "signs": "claim_sha256|led_to|answered_on"}
+                "signs": dispute.SIGNS}
 
     return sign_row, kid
 
@@ -134,8 +134,8 @@ def settle(rows, prefix, by, why, as_of, today, led_to=None, fp=None, sign=None,
                       "signature over claim_sha256|led_to|answered_on, made with the published key, and "
                       "no key was offered"]
     r.update({"status": "settled", "answered_by": by.strip(), "answered_on": today,
-              "answered_as_of": as_of, "why": why.strip(), "led_to": led,
-              "claim_sha256": claim_sha(r["claim"]), "answer_key": signer_id})
+              "answered_as_of": as_of, "why": why.strip(), "why_sha256": dispute.why_digest(why),
+              "led_to": led, "claim_sha256": claim_sha(r["claim"]), "answer_key": signer_id})
     r["answered_sig"] = sign(r)
     out = list(rows)
     out[i] = r
@@ -160,7 +160,7 @@ def selftest():
     priv = Ed25519PrivateKey.generate()
 
     def test_sign(row):
-        return {"alg": "ed25519", "key_id": "ed25519:selftest",
+        return {"alg": "ed25519", "key_id": "ed25519:selftest", "signs": dispute.SIGNS,
                 "sig": base64.b64encode(priv.sign(dispute.answer_message(row).encode("utf-8"))).decode("ascii")}
 
     def holds(row):
@@ -186,6 +186,11 @@ def selftest():
     c("the answer keeps the complaint's digest", rows and rows[0]["claim_sha256"] == claim_sha(base["claim"]))
     c("the answer carries a signature over the row it wrote", rows and holds(rows[0]))
     c("the answer records which key signed it", rows and rows[0].get("answer_key") == "ed25519:?")
+    c("the answer carries the digest of its reason",
+      rows and rows[0]["why_sha256"] == dispute.why_digest("recounted and 2553 is right"))
+    c("a reason with different leading spaces is the same reason",
+      dispute.why_digest("  recounted and 2553 is right  ") == dispute.why_digest("recounted and 2553 is right"))
+    c("the signature says which fields it covers", rows and rows[0]["answered_sig"]["signs"] == dispute.SIGNS)
     _r, bad0 = settle([base], "aaaa1111", "Steven", "why", "x", "d",
                       {"commit": "abc1234def56", "file": "release/reread.py"}, fake)
     c("an answer with no signer is refused", _r is None and bad0)
@@ -223,6 +228,8 @@ def selftest():
     c("a signed answer whose change count was edited afterwards no longer holds", not holds(moved))
     moved2 = dict(rows6[0], answered_on="2027-01-01")
     c("a signed answer whose day was moved afterwards no longer holds", not holds(moved2))
+    moved3 = dict(rows6[0], why="nobody looked into it and we closed it anyway")
+    c("a signed answer whose reason was replaced afterwards no longer holds", not holds(moved3))
 
     for name, ok in checks:
         print("  %s %s" % ("ok  " if ok else "FAIL", name))

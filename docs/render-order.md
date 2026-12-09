@@ -400,3 +400,67 @@ have that we do not is a third party: someone outside the publisher who decides,
 whose decision can be final. Our ledger has one operator who signs their own answers, and no adjudicator
 above them. What we have that this table could not find elsewhere is the signature bound to the change itself
 -- three fields, recomputed by git, checkable by a stranger with the public key and no copy of our code.
+
+## A reason, and a second look
+
+A signed answer used to cover three things: which complaint it answered, what it led to, and the
+day. The sentence explaining *why* sat beside the signature, not inside it. That was a hole with a
+specific shape: anyone could leave the signature alone and rewrite the reason, and every check in
+the tree would still pass -- the signature was still valid over the fields it covered, and the
+reason was simply not one of them. The ledger would then hold a perfectly signed answer with a
+caption where the reasoning should be, and "we closed it because we looked and the number is right"
+could become "we closed it" after the fact.
+
+So the message grew a fourth field. It is now `claim_sha256|why_sha256|led_to|answered_on`, and each
+answered line records which fields its signature covers, in a field called `signs`. A signature that
+claims the older three-field shape is not silently accepted: it is refused by name, because a
+signature over an older message is a claim about a different set of fields. The ledger holds no
+answered lines today, so nothing had to be migrated; that is luck of timing, and it is written down
+rather than assumed.
+
+Two checks follow, and they are deliberately different in strength. The reason's digest is recomputed
+from the sentence in the file -- that needs no key, no signature, no cryptography, and it catches the
+common case, someone editing the words after the fact. The signature catches the rest. Both are
+reported separately so a reader can see which one fired. The wording of the first, in the code, is
+"a reason that can be replaced after it was given is a caption, not a reason".
+
+**A changed mind is a new line.** The other half of this round is what to do when an earlier answer
+was wrong. The temptation is to edit the old line: fix the reason, re-sign, done. That would leave a
+ledger where history is whatever the last editor believed. Instead a rehearing is filed as a new
+dispute, through the same plain-text intake, with two extra labels:
+
+```
+rehears: 0123456789abcdef
+again: the clone behind that recount was depth one, so it saw one commit
+```
+
+`rehears` is the digest of the complaint whose answer is being revisited; `again` says what changed.
+Both or neither -- one without the other is refused, a rehearing that names a digest no settled line
+carries is refused, and `again` shorter than a sentence is refused, because "I was wrong" with no
+statement of what was wrong is not something a reader can check. The old line keeps its signature and
+its reason, the new line carries the correction, and the state file counts both: `signed_answers`,
+`changed_lines`, `rehears`.
+
+**Rehearsed on a temp ledger with the real key.** Two disputes were filed through the plain-text
+intake, answered and signed with the published key, the second one rehearsing the first. `dispute.py
+--check` returned zero problems. The independent verifier, which imports neither writer, rebuilt both
+messages from the rows' own fields and reported fifteen facts of fifteen. Then, each refused: the
+reason swapped after signing (caught by the digest check, not the signature), a signature declaring
+the old three-field shape (refused by name), and a rehearing pointing at a digest nobody settled
+(caught by both). The repository's own ledger came out at zero lines, as before.
+
+**The nearest neighbour.** Scholarly retraction is the mature version of this problem, and COPE's
+retraction guidelines settle it the same way: retraction is described as "a mechanism for correcting
+the literature and alerting readers to publications that contain such seriously flawed or erroneous
+data that their findings and conclusions cannot be relied upon", the notice is a new publication
+linked to the article rather than an edit to it, and the guidelines hold that retracted articles
+should not be removed from the electronic archive. That is our rule too, arrived at from the other
+direction. What they have that this bench does not: an editor with authority to retract against the
+authors' wishes, and an institution behind the notice. What this bench has that a journal does not:
+the correction is a row whose fields are checked by two implementations and whose reason cannot be
+swapped after the fact, in a file a stranger can read without our code.
+
+**What it still does not do.** A rehearing is a claim by whoever files it, signed by whoever answers
+it. It records that an earlier answer was revisited and what the revisiting said; it does not prove
+the second answer is better than the first. And the reason is bound, not judged: a signed, digest-
+checked, perfectly preserved reason can still be a bad one.

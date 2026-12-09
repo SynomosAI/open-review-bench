@@ -3592,6 +3592,27 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator, this machine, on a temp ledger with the real key: one answer signed, dispute.py --check zero problems, and the independent verifier in offline_verifier/ agreeing on five of five facts. Four edits after signing were each refused (change count 186 to 185, the day moved, led_to rewritten, the reason swapped for none:), a machine with no private key was refused, and a valid key that is not the published one was refused with both key ids named. It proves the three values were signed by the holder of that key; it does not prove the answer is right or that the holder is the person named in answered_by, and the repository's own ledger remains zero lines",
       "verified_on": "2026-12-09"
+    },
+    {
+      "command": "python release/dispute.py --selftest",
+      "deliverable": "release/dispute.py",
+      "history": [
+        {
+          "on": "2026-12-09",
+          "why": "round 48: the reason is inside the signature, and a change of mind is a new line rather than an edit to the old one"
+        }
+      ],
+      "id": "R100",
+      "outcome": "O4",
+      "requirement": "the signed message is claim_sha256|why_sha256|led_to|answered_on, and each answered line records the fields it covers in answered_sig.signs; a signature declaring the older three-field shape is refused by name. The reason's digest is recomputed from the sentence without any cryptography, so a reason reworded after signing fails even for a reader with no key. A change of mind is filed as a new dispute through the same plain-text intake with two labels, rehears: (the digest of the complaint whose answer is being revisited) and again: (one sentence saying what changed): both or neither, rehears must hit a settled line earlier in the same ledger and may not point at itself, again must be long enough to state a fact. release/dispute.py --check enforces all of it and state_of counts rehears alongside signed_answers and changed_lines; offline_verifier/verify.py --ledger rebuilds the four-field message from the row alone, without importing release/, and re-checks the reason digest and the rehearing pointer",
+      "review_scope": "dispute.py self-test 33/33 (including that a reason reworded after signing is refused without cryptography, that a signature declaring the old shape is refused by name, that a rehearsal of an unsettled or absent complaint is refused, and that the state counts rehearsals), dispute-answer 22/22 (including that a reason replaced after signing no longer holds and that the signature names its fields), dispute-intake 16/16 (including both-or-neither, a digest no settled line carries, and a one-word reason), offline_verifier/verify.py 10/10 from the other implementation",
+      "reviewed_on": "2026-12-09",
+      "sha256": "6501b4bb918286658315637e4f58ead25f995a13c561745395091192b6125358",
+      "status": "EXPERIMENTAL",
+      "task": "the sentence that explains an answer sat beside the signature instead of inside it, so the signature stayed valid while the reason was rewritten; and the only way to reconsider an earlier answer was to edit the line that held it, which makes history whatever the last editor believed",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine, on a temp ledger with the real key: two disputes filed through the plain-text intake, answered and signed, the second rehearsing the first; dispute.py --check returned zero problems and the independent verifier in offline_verifier/ reported fifteen facts of fifteen over the two settled lines. Three edits were each refused: the reason swapped after signing (caught by the digest check, not the signature), a signature declaring the old three-field shape (refused by name), and a rehears: pointing at a digest no settled line carried (caught by both implementations). The repository's own ledger remains zero lines, so the four-field shape has never been written against a real external dispute; rehearsal on a temporary ledger is the whole of the evidence and is recorded as such, not as an outside test",
+      "verified_on": "2026-12-09"
     }
   ],
   "verdicts": [

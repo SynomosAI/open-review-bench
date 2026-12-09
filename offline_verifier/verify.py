@@ -74,8 +74,8 @@ def ledger_message(row):
 
     Same rule as `release/dispute.py`, built from the row's own fields: a checker that called the
     writer's function would agree with the writer by construction, and agreement between two copies of
-    one bug is not evidence. Three fields, in this order, pipe-separated -- claim digest, what the
-    answer says it led to, and the day it says it happened.
+    one bug is not evidence. Four fields, in this order, pipe-separated -- claim digest, the digest of
+    the reason given, what the answer says it led to, and the day it says it happened.
     """
     led = row.get("led_to")
     if isinstance(led, dict):
@@ -87,8 +87,11 @@ def ledger_message(row):
         body = "none:" + led.split("none:", 1)[1].strip()
     else:
         body = "other:" + str(led or "").strip()
-    return "%s|%s|%s" % (str(row.get("claim_sha256", "")).strip(), body,
-                         str(row.get("answered_on", "")).strip())
+    return "%s|%s|%s|%s" % (str(row.get("claim_sha256", "")).strip(), str(row.get("why_sha256", "")).strip(),
+                            body, str(row.get("answered_on", "")).strip())
+
+
+SIGNS = "claim_sha256|why_sha256|led_to|answered_on"
 
 
 def check_ledger(ledger_path, key_path, rev_path=None):
@@ -116,6 +119,17 @@ def check_ledger(ledger_path, key_path, rev_path=None):
     facts.append({"fact": "the ledger is a list of lines a reader can parse",
                   "ok": True, "why": "%d line(s), %d settled" % (len(rows), len(settled))})
     for n, r in settled:
+        heard = str(r.get("rehears") or "").strip()
+        if heard:
+            earlier = [m for m, q in rows if m < n and str(q.get("claim_sha256") or "").strip() == heard
+                       and str(q.get("status", "")).lower() == "settled"]
+            facts.append({"fact": "line %d says which settled answer it is revisiting" % n,
+                          "ok": bool(earlier),
+                          "why": "rehears %r; settled lines above it with that digest: %s"
+                                 % (heard, ", ".join(str(m) for m in earlier) or "none")})
+            facts.append({"fact": "line %d says what changed since that answer" % n,
+                          "ok": len(str(r.get("why_rehear") or "").strip()) >= 15,
+                          "why": "why_rehear %r" % str(r.get("why_rehear") or "")[:40]})
         rec = r.get("answered_sig") or {}
         if not isinstance(rec, dict) or not str(rec.get("sig") or "").strip():
             facts.append({"fact": "line %d carries a signature" % n, "ok": False,
@@ -124,6 +138,9 @@ def check_ledger(ledger_path, key_path, rev_path=None):
         facts.append({"fact": "line %d names the key you were given" % n,
                       "ok": rec.get("key_id") == kid,
                       "why": "signature %r, key %r" % (rec.get("key_id"), kid)})
+        facts.append({"fact": "line %d says it signs the four fields it is signed over" % n,
+                      "ok": str(rec.get("signs") or "") == SIGNS,
+                      "why": "record says %r, this verifier checks %r" % (str(rec.get("signs") or "")[:50], SIGNS)})
         try:
             key.verify(base64.b64decode(rec.get("sig") or ""), ledger_message(r).encode("utf-8"))
             verified, why = True, "ed25519 verified over %r" % ledger_message(r)[:60]
@@ -138,6 +155,10 @@ def check_ledger(ledger_path, key_path, rev_path=None):
         facts.append({"fact": "line %d still carries the complaint it says it answered" % n,
                       "ok": r.get("claim_sha256") == want,
                       "why": "recorded %r, computed %r" % (r.get("claim_sha256"), want)})
+        want_why = hashlib.sha256(str(r.get("why") or "").strip().encode("utf-8")).hexdigest()[:16]
+        facts.append({"fact": "line %d still carries the reason it was signed with" % n,
+                      "ok": str(r.get("why_sha256") or "").strip() == want_why,
+                      "why": "recorded %r, computed %r" % (str(r.get("why_sha256") or "")[:16], want_why)})
         table = rev_path or os.path.join(os.path.dirname(os.path.abspath(key_path)), "revocations.json")
         ok, why2 = revoked(rec.get("key_id"), r.get("answered_on"), table)
         facts.append({"fact": "line %d was signed by a key that still counts" % n, "ok": ok, "why": why2})
@@ -230,15 +251,18 @@ def selftest():
             serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo))
         json.dump({"entries": []}, open(os.path.join(tmp, "revocations.json"), "w", encoding="utf-8"))
         claim = "the 186 lines you call a fix are a reformat"
+        why = "recounted against the blob instead of the diff"
         row = {"credential": "orb-read a b c 1", "claim": claim, "status": "settled",
-               "answered_by": "someone", "answered_on": "2026-12-09",
+               "answered_by": "someone", "answered_on": "2026-12-09", "why": why,
                "claim_sha256": hashlib.sha256(claim.encode("utf-8")).hexdigest()[:16],
+               "why_sha256": hashlib.sha256(why.encode("utf-8")).hexdigest()[:16],
                "led_to": {"commit": "fea2187e", "file": "release/dispute-intake.py",
                           "added": 186, "removed": 0, "file_sha": "b06bd618a17c"}}
 
         def sign(r):
             r = dict(r)
             r["answered_sig"] = {"alg": "ed25519", "key_id": key_id_of(priv.public_key()),
+                                 "signs": SIGNS,
                                  "sig": base64.b64encode(priv.sign(ledger_message(r).encode("utf-8"))).decode("ascii")}
             return r
 
@@ -263,6 +287,26 @@ def selftest():
         put([dict(sign(row), claim_sha256=hashlib.sha256(b"something else").hexdigest()[:16])])
         facts, n = check_ledger(ledger, pub_path)
         c("a complaint swapped after signing is refused", not all(f["ok"] for f in facts))
+        r2 = dict(sign(row), why="closed it without looking into it at all")
+        put([r2])
+        facts, n = check_ledger(ledger, pub_path)
+        c("a reason replaced after signing is refused, without needing the signature to notice",
+          not all(f["ok"] for f in facts) and
+          any("reason" in f["fact"] and not f["ok"] for f in facts))
+        mute = sign(row)
+        mute["answered_sig"] = dict(mute["answered_sig"], signs="claim_sha256|led_to|answered_on")
+        put([mute])
+        facts, n = check_ledger(ledger, pub_path)
+        c("a signature that claims to cover fewer fields than it does is refused",
+          not all(f["ok"] for f in facts))
+        heard = dict(sign(row), status="settled", rehears=row["claim_sha256"],
+                      why_rehear="the earlier answer counted the diff, not the blob")
+        put([sign(row), heard])
+        facts, n = check_ledger(ledger, pub_path)
+        c("a rehearing names an earlier settled complaint and still verifies", all(f["ok"] for f in facts) and n == 2)
+        put([sign(row), dict(heard, rehears="ffffffffffffffff")])
+        facts, n = check_ledger(ledger, pub_path)
+        c("a rehearing that points at no settled line is refused", not all(f["ok"] for f in facts))
         put([dict(row)])
         facts, n = check_ledger(ledger, pub_path)
         c("a settled line with no signature is refused", not all(f["ok"] for f in facts))

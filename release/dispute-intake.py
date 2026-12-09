@@ -37,9 +37,15 @@ TEMPLATE = """who: your name or handle
 credential: orb-read <commit> <root> <digest> <count>     # the line you are disputing
 recomputed: <count> <digest> <root>                        # what you got instead
 ran: <the commands you ran, on one line>
+
+# Optional, and only together: this dispute questions an answer that was already given and signed.
+# Leave both out for an ordinary dispute.
+rehears: <the sixteen hex characters of the complaint you are revisiting>
+again: <one sentence: what changed, or what the earlier answer did not account for>
 """
 
 KEYS = ("who", "credential", "recomputed", "ran")
+OPTIONAL = ("rehears", "again")
 
 
 def spec_width():
@@ -66,13 +72,18 @@ def parse(text):
         if not m:
             continue
         k = m.group(1).lower()
-        if k in KEYS and k not in got:
+        if (k in KEYS or k in OPTIONAL) and k not in got:
             got[k] = m.group(2)
     return got, [k for k in KEYS if not got.get(k)]
 
 
-def judge(text, width=None):
-    """Pure: everything that can be said about a draft before anything is written."""
+def judge(text, width=None, rows=None):
+    """Pure: everything that can be said about a draft before anything is written.
+
+    `rows` is the ledger as it stands, and it is read for one question only: a draft that rehears an
+    earlier answer has to name a complaint this ledger actually settled. Passing it in keeps the
+    function pure, so the self-test can hand it a ledger it made up.
+    """
     width = width or 16
     got, missing = parse(text)
     if missing:
@@ -108,9 +119,30 @@ def judge(text, width=None):
                            "not a line in the ledger")
     if out:
         return None, out
-    return {"on": _today(), "by": got["who"], "credential": got["credential"],
-            "claim": "recomputed %s; ran %s" % (got["recomputed"], got["ran"]),
-            "status": "open"}, []
+    row = {"on": _today(), "by": got["who"], "credential": got["credential"],
+           "claim": "recomputed %s; ran %s" % (got["recomputed"], got["ran"]),
+           "status": "open"}
+    heard, again = (got.get("rehears") or "").strip(), (got.get("again") or "").strip()
+    if heard and not again:
+        return None, ["rehears: with no again: — a line that says which answer it is revisiting has to say "
+                      "what changed, or it is the same complaint filed twice"]
+    if again and not heard:
+        return None, ["again: with no rehears: — say which settled complaint this is about, by the sixteen "
+                      "hex characters of its digest, or file an ordinary dispute"]
+    if heard:
+        if not re.match(r"^[0-9a-f]{16}$", heard):
+            return None, ["rehears %r is not the sixteen hex characters a claim digest is" % heard[:24]]
+        if len(again) < 15:
+            return None, ["again %r is too short to be a fact: one sentence saying what the earlier answer "
+                          "did not account for" % again]
+        settled = {str(r.get("claim_sha256") or "").strip() for r in (rows or [])
+                   if str(r.get("status", "")).lower() == "settled"}
+        if heard not in settled:
+            return None, ["rehears names %r, and no settled line in this ledger carries that complaint: an "
+                          "answer that was never given cannot be the one you are revisiting" % heard]
+        row["rehears"] = heard
+        row["why_rehear"] = again
+    return row, []
 
 
 def append(row):
@@ -151,6 +183,24 @@ def selftest():
     row6, bad6 = judge(good.replace("ran: git log", "ran: \n# git log"), 16)
     c("a comment line is not a field", row6 is None and any("no ran" in b for b in bad6))
 
+    # Rehearing, filed the same way: two extra labels, and both or neither.
+    settled = [{"claim": "the count is wrong", "status": "settled",
+                "claim_sha256": "0123456789abcdef"}]
+    five = good + "rehears: 0123456789abcdef\nagain: the clone behind that recount was depth one\n"
+    row7, bad7 = judge(five, 16, settled)
+    c("a rehearing of a settled answer is accepted", row7 is not None and not bad7)
+    c("the rehearing carries the complaint it revises", row7 and row7["rehears"] == "0123456789abcdef")
+    c("the rehearing carries the fact that changed", row7 and "depth one" in row7["why_rehear"])
+    row8, bad8 = judge(five, 16, [{"claim": "x", "status": "open", "claim_sha256": "0123456789abcdef"}])
+    c("a rehearing of a line nobody answered is refused", row8 is None and bad8)
+    row9, bad9 = judge(good + "rehears: 0123456789abcdef\n", 16, settled)
+    c("naming which answer is revisited without saying what changed is refused", row9 is None and bad9)
+    row10, bad10 = judge(good + "again: the clone was depth one\n", 16, settled)
+    c("saying what changed without naming the answer is refused", row10 is None and bad10)
+    row11, bad11 = judge(good + "rehears: 0123456789abcdef\nagain: wrong\n", 16, settled)
+    c("a one-word reason for a rehearing is refused", row11 is None and bad11)
+    c("an ordinary dispute carries no rehearing fields", "rehears" not in (row or {}))
+
     for name, ok in checks:
         print("  %s %s" % ("ok  " if ok else "FAIL", name))
     print("dispute-intake self-test %d/%d" % (sum(1 for _n, ok in checks if ok), len(checks)))
@@ -168,7 +218,10 @@ def main(argv):
         return 2
     path = argv[argv.index("--file") + 1]
     text = io.open(path, encoding="utf-8").read()
-    row, bad = judge(text, spec_width())
+    rows = []
+    if os.path.exists(LEDGER):
+        rows = [json.loads(l) for l in io.open(LEDGER, encoding="utf-8") if l.strip()]
+    row, bad = judge(text, spec_width(), rows)
     if bad:
         for b in bad:
             print("  REFUSED " + b)

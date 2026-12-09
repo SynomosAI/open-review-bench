@@ -59,11 +59,21 @@ def malformed(rows):
     return out
 
 
-ANSWER_FIELDS = ("answered_by", "answered_on", "answered_as_of", "why", "claim_sha256", "led_to")
+ANSWER_FIELDS = ("answered_by", "answered_on", "answered_as_of", "why", "why_sha256", "claim_sha256",
+                 "led_to")
 
-# The three fields an answer is signed over. `answered_by` is a name somebody typed; a name is what a
-# signature is for, and until now nothing here distinguished "Jane answered" from "someone wrote Jane".
-SIGNED_FIELDS = ("claim_sha256", "led_to", "answered_on")
+# The fields an answer is signed over, in this order, pipe-separated. `why` is in here by its digest:
+# until round 48 the explanation sat outside the signature, so a paragraph could be replaced wholesale
+# after signing and every check would still pass. The record names this shape, and a record naming
+# another shape is refused rather than verified against a rule it never claimed.
+SIGNS = "claim_sha256|why_sha256|led_to|answered_on"
+
+SIGNED_FIELDS = ("claim_sha256", "why_sha256", "led_to", "answered_on")
+
+
+def why_digest(text):
+    """Pure: the digest of the sentence that says why. Whitespace at the edges is not part of it."""
+    return hashlib.sha256(str(text or "").strip().encode("utf-8")).hexdigest()[:16]
 
 
 def canonical_led(led):
@@ -79,14 +89,17 @@ def canonical_led(led):
 
 
 def answer_message(row):
-    """Pure: the exact bytes an answer is signed over -- three fields, in this order, pipe-separated.
+    """Pure: the exact bytes an answer is signed over -- four fields, in this order, pipe-separated.
 
     Not the whole line: a signature over the line would have to be re-made every time anything else
-    about it was touched, and the fields a reader checks are these three. The signature says these
-    three values were the ones the signer put there; it does not say the answer is right.
+    about it was touched, and the fields a reader checks are these. `why` enters as its digest, so the
+    sentence can be read in place and still cannot be swapped after the fact.
+
+    The signature says these four values were the ones the signer put there; it does not say the answer
+    is right.
     """
-    return "%s|%s|%s" % (str(row.get("claim_sha256", "")).strip(), canonical_led(row.get("led_to")),
-                         str(row.get("answered_on", "")).strip())
+    return "%s|%s|%s|%s" % (str(row.get("claim_sha256", "")).strip(), str(row.get("why_sha256", "")).strip(),
+                            canonical_led(row.get("led_to")), str(row.get("answered_on", "")).strip())
 
 
 def settled_problems(rows):
@@ -104,6 +117,12 @@ def settled_problems(rows):
         if r["claim_sha256"] != want:
             out.append("dispute line %d says it settled claim %r but the claim it carries hashes to %r: "
                        "answering a dispute is not the place to rewrite it" % (i, r["claim_sha256"], want))
+            continue
+        want_why = why_digest(r.get("why"))
+        if str(r.get("why_sha256") or "").strip() != want_why:
+            out.append("dispute line %d carries the why %r records but the sentence beside it hashes to %r: "
+                       "a reason that can be replaced after it was given is a caption, not a reason"
+                       % (i, str(r.get("why_sha256") or "")[:16], want_why))
     return out
 
 
@@ -258,9 +277,55 @@ def sig_problems(rows, verify=None):
             out.append("dispute line %d is settled with no answered_sig: a settled line anyone can type "
                        "is not a record of an answer, it is a record of the word 'settled'" % i)
             continue
+        if str(rec.get("signs") or "") != SIGNS:
+            out.append("dispute line %d says its signature covers %r, and this checker only verifies %r: a "
+                       "signature over an older message is a claim about a different set of fields"
+                       % (i, str(rec.get("signs") or "")[:60], SIGNS))
+            continue
         ok, why = v(r, rec)
         if not ok:
             out.append("dispute line %d: %s" % (i, why))
+    return out
+
+
+def rehear_problems(rows):
+    """Pure: a settled answer can be questioned again, and the way to do that is a new line.
+
+    Until round 48 the only path was editing a settled line into `open`, which erases the fact that it
+    was ever answered. A rehearing is filed as its own line, naming the answer it revises and saying
+    what changed; the earlier line stays exactly as it was written. Changing one's mind is a record, not
+    a deletion.
+    """
+    import re as _re
+    out = []
+    settled = {}
+    for r in rows:
+        cs = str(r.get("claim_sha256") or "").strip()
+        if cs:
+            settled.setdefault(cs, []).append(str(r.get("status", "")).lower() == "settled")
+    for i, r in enumerate(rows, 1):
+        key = str(r.get("rehears") or "").strip()
+        if not key:
+            continue
+        if not _re.match(r"^[0-9a-f]{16}$", key):
+            out.append("dispute line %d rehears %r, which is not the sixteen hex characters a claim digest "
+                       "is" % (i, key[:24]))
+            continue
+        if key == str(r.get("claim_sha256") or "").strip():
+            out.append("dispute line %d rehears its own complaint: a line cannot revise itself" % i)
+            continue
+        hits = settled.get(key)
+        if not hits:
+            out.append("dispute line %d says it rehears the answer to %r, and no line in this ledger carries "
+                       "that complaint" % (i, key))
+            continue
+        if not any(hits):
+            out.append("dispute line %d rehears the answer to %r, and that line is not settled: there is "
+                       "nothing to revise yet, and an answer nobody gave cannot be judged wrong" % (i, key))
+            continue
+        if len(str(r.get("why_rehear") or "").strip()) < 15:
+            out.append("dispute line %d rehears an answer and does not say what changed: 'I was wrong' "
+                       "without the fact that made it wrong is the same edit with a nicer word" % i)
     return out
 
 
@@ -281,6 +346,7 @@ def state_of(rows, credential, today):
                                              if isinstance(r.get("led_to"), dict))},
             "signed_answers": sum(1 for r in rows if isinstance(r.get("answered_sig"), dict)
                                   and str(r.get("answered_sig", {}).get("sig") or "").strip()),
+            "rehears": sum(1 for r in rows if str(r.get("rehears") or "").strip()),
             "says": "no open dispute" if not op else "%d open dispute(s)" % len(op)}
 
 
@@ -289,7 +355,7 @@ def render(today=None):
     if rows is None:
         raise SystemExit("release/disputes.jsonl is missing: an empty ledger is a record, a missing "
                          "one is an oversight")
-    bad = malformed(rows) + settled_problems(rows) + sig_problems(rows)
+    bad = malformed(rows) + settled_problems(rows) + sig_problems(rows) + rehear_problems(rows)
     if bad:
         raise SystemExit("; ".join(bad))
     cred = current_credential()
@@ -313,6 +379,7 @@ def check():
     out.extend(malformed(rows))
     out.extend(settled_problems(rows))
     out.extend(sig_problems(rows))
+    out.extend(rehear_problems(rows))
     commits = sorted({r["led_to"]["commit"] for r in rows
                       if isinstance(r.get("led_to"), dict) and str(r["led_to"].get("commit", "")).strip()})
     if commits:
@@ -359,10 +426,15 @@ def selftest():
     c("a dispute with no claim is refused", malformed([dict(good, claim="")]) != [])
     c("a dispute with no author is refused", malformed([dict(good, by=" ")]) != [])
     answered = dict(settled, answered_by="Steven", answered_on="2026-12-09",
-                    answered_as_of="orb-read a b c 1", why="recounted",
+                    answered_as_of="orb-read a b c 1", why="recounted and the count is 2553",
+                    why_sha256=why_digest("recounted and the count is 2553"),
                     claim_sha256=hashlib.sha256(good["claim"].encode("utf-8")).hexdigest()[:16],
                     led_to="none: the reading was right and the credential matches")
     c("a settled line that says who answered it is accepted", settled_problems([answered]) == [])
+    c("a settled line whose reason was replaced afterwards is refused",
+      settled_problems([dict(answered, why="nobody looked at this, we just closed it")]) != [])
+    c("a settled line that carries no digest of its reason is refused",
+      settled_problems([dict(answered, why_sha256="")]) != [])
     c("a settled line with no author is refused", settled_problems([settled]) != [])
     c("a settled line whose claim was rewritten is refused",
       settled_problems([dict(answered, claim=good["claim"] + " (and the count is fine)")]) != [])
@@ -394,7 +466,7 @@ def selftest():
 
     def as_signed(row, key=None):
         k = key or priv
-        rec = {"alg": "ed25519", "key_id": "ed25519:selftest",
+        rec = {"alg": "ed25519", "key_id": "ed25519:selftest", "signs": SIGNS,
                "sig": base64.b64encode(k.sign(answer_message(row).encode("utf-8"))).decode("ascii")}
         return dict(row, answered_sig=rec)
 
@@ -407,9 +479,9 @@ def selftest():
             return False, "the signature does not hold over %r" % answer_message(row)[:70]
         return True, "ed25519 verified"
 
-    c("the message a signature covers names the claim, the change and the day",
-      answer_message(answered) == "%s|none:the reading was right and the credential matches|2026-12-09"
-      % answered["claim_sha256"])
+    c("the message a signature covers names the claim, the reason, the change and the day",
+      answer_message(answered) == "%s|%s|none:the reading was right and the credential matches|2026-12-09"
+      % (answered["claim_sha256"], answered["why_sha256"]))
     c("a settled line with no signature is refused", sig_problems([answered], vf) != [])
     c("a signature that holds is accepted", sig_problems([as_signed(answered)], vf) == [])
     signed_once = as_signed(answered)
@@ -424,6 +496,30 @@ def selftest():
                                                            "sig": "AAAA"})], vf) != [])
     c("the state counts the answers that carry a signature",
       state_of([as_signed(answered)], "orb-read a", "d")["signed_answers"] == 1)
+    # A signature made under the previous message shape names three fields, and is refused by name
+    # rather than verified against a rule it never claimed to follow.
+    old = dict(as_signed(answered))
+    old["answered_sig"] = dict(old["answered_sig"], signs="claim_sha256|led_to|answered_on")
+    c("a signature that says it covers the older three fields is refused",
+      sig_problems([old], vf) != [])
+
+    # Rehearing: a later line can question an earlier answer, and the earlier line is not touched.
+    claim_digest = answered["claim_sha256"]
+    rehear = {"on": "2026-12-09", "by": "someone else", "credential": "orb-read a b c 1",
+              "claim": "the recount was right but the 2553 came from a shallow clone",
+              "why_rehear": "the clone that produced 2553 was depth one, so the count was of a prefix",
+              "rehears": claim_digest, "status": "open"}
+    c("a rehearing that names a settled answer is accepted", rehear_problems([answered, rehear]) == [])
+    c("a rehearing of a line that was never answered is refused",
+      rehear_problems([dict(answered, status="open"), rehear]) != [])
+    c("a rehearing that names no line is refused",
+      rehear_problems([answered, dict(rehear, rehears="0" * 16)]) != [])
+    c("a line cannot rehear itself",
+      rehear_problems([dict(rehear, claim_sha256=claim_digest)]) != [])
+    c("a rehearing with no reason is refused",
+      rehear_problems([answered, dict(rehear, why_rehear="wrong")] ) != [])
+    c("the state counts the lines that rehear an answer",
+      state_of([answered, rehear], "orb-read a", "d")["rehears"] == 1)
 
     for name, ok in checks:
         print("  %s %s" % ("ok  " if ok else "FAIL", name))

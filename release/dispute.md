@@ -104,3 +104,21 @@ digest and the revocation table, and prints one line per fact. On a ledger with 
   being short, not the reading being wrong.
 - A disagreement about what should have been measured. That is a better question than this file can
   hold, and it belongs in an issue, not in the ledger.
+
+## A reason that cannot be swapped, and a change of mind that cannot be erased
+
+The signature now covers the reason. The message is `claim_sha256|why_sha256|led_to|answered_on`, the
+row records the fields it covers in `signs`, and a signature declaring the older three-field shape is
+refused by name. The reason's digest is also re-checked without any cryptography, so the common edit
+-- someone rewording the reason after the fact -- fails even for a reader who has no key: a reason
+that can be replaced after it was given is a caption, not a reason.
+
+A rehearing is a new dispute, not an edit. It goes through the same four-line plain-text intake plus
+`rehears:` (the digest of the complaint whose answer is being revisited) and `again:` (one sentence
+saying what changed). Both or neither; `rehears` must hit a settled line in the same ledger and must
+not point at itself; `again` must be long enough to be a fact. The old line keeps its signature and
+its reason. `state_of` counts `signed_answers`, `changed_lines` and `rehears` side by side.
+
+Bound, not judged: none of this decides whether the reasoning is good. It decides that the reasoning
+you can read is the reasoning that was signed, and that a later change of mind shows up as a new line
+with a date on it rather than as a quiet edit to an old one.
