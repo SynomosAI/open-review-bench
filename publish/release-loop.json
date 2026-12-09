@@ -1,16 +1,16 @@
 {
  "schema": "orb.release-loop/1",
  "measured_from": "git log --pretty=%H\\t%ct\\t%s",
- "closed_rounds": 15,
- "commits": 165,
- "overhead_commits": 104,
- "overhead_share": 63.0,
+ "closed_rounds": 16,
+ "commits": 182,
+ "overhead_commits": 115,
+ "overhead_share": 63.2,
  "kinds_total": {
-  "work": 61,
-  "bind": 19,
-  "freeze": 13,
-  "census": 53,
-  "render": 19
+  "work": 67,
+  "bind": 20,
+  "freeze": 17,
+  "census": 57,
+  "render": 21
  },
  "rounds": [
   {
@@ -237,14 +237,29 @@
    },
    "seconds": 257,
    "overhead": 5
+  },
+  {
+   "round": 28,
+   "commits": 17,
+   "first": 1796768389,
+   "last": 1796769099,
+   "kinds": {
+    "work": 6,
+    "bind": 1,
+    "freeze": 4,
+    "census": 4,
+    "render": 2
+   },
+   "seconds": 710,
+   "overhead": 11
   }
  ],
  "open_round": {
-  "round": 28,
-  "commits": 17,
-  "overhead": 11,
-  "seconds": 710,
-  "first": 1796768389,
-  "last": 1796769099
+  "round": 29,
+  "commits": 1,
+  "overhead": 1,
+  "seconds": 0,
+  "first": 1796776571,
+  "last": 1796776571
  }
 }
