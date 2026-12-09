@@ -2713,7 +2713,7 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator, this machine: the log, the tool and the file are all in this repository. The classifier reads commit subjects, so a subject that lies is counted wrong, and it says so in its docstring rather than guessing from file paths or dates",
       "verified_on": "2026-12-09",
-      "sha256": "2c0e43519250c733be552cadb321ae2779b57d1d2d0ea664b2b59339ac167f0c",
+      "sha256": "da5fffef459edaafb79fe215fe8e2958cbc162ca0daf121afa09d5d1b5fef051",
       "status": "EXPERIMENTAL",
       "reviewed_on": "2026-12-09",
       "history": [
@@ -2732,6 +2732,10 @@
         {
           "on": "2026-12-09",
           "why": "round 29: the round is exempt from its own census rule with the reason written into the tool, because the rule was written after the freeze it would have prevented"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 30: the file stopped recording the open round, schema /2, so the measurement stops chasing the tree it is committed into"
         }
       ]
     },
@@ -2746,7 +2750,7 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator, this machine. The rule reads commit subjects, so a census committed under a subject that does not say census is invisible to it; the tool says so in its docstring",
       "verified_on": "2026-12-09",
-      "sha256": "2c0e43519250c733be552cadb321ae2779b57d1d2d0ea664b2b59339ac167f0c",
+      "sha256": "da5fffef459edaafb79fe215fe8e2958cbc162ca0daf121afa09d5d1b5fef051",
       "status": "EXPERIMENTAL",
       "reviewed_on": "2026-12-09",
       "history": [
@@ -2757,6 +2761,10 @@
         {
           "on": "2026-12-09",
           "why": "round 29: the exemption list now carries round 29 itself, with the parity failure that produced the second freeze"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 30: same file, same rule; the rejection message for a file that carries open_round is new"
         }
       ]
     }
