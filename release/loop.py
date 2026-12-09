@@ -129,6 +129,12 @@ GRANDFATHERED = {
         "unjudged until round 63: every subject in the round began 'chore(census):' or 'fix(exit):', and "
         "the counter read them as round 59's. A second freeze that follows a fix is the honest act; a "
         "gate that could not see the round is not. Both sentences are true and neither cancels the other",
+    65: "the round froze the census twice, v215 and then v216, because an outside record arrived between the "
+        "two: account zambodotdev's issue #32 was written into REPORTS.md by the record bot at 20:44 UTC, "
+        "after v215 had frozen the tree and before the push was finished, so parity went red in CI on a "
+        "file nobody in this round had touched. Round 60's shape exactly -- a second freeze that follows a "
+        "change the round did not make -- and recorded rather than forgiven, including the fact that this "
+        "round's own rule would have preferred the bot's line to have been in the first census",
 }
 
 # A second table, for the other gate. The census table above excuses a round that froze twice; this one

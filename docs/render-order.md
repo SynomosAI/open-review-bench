@@ -1576,3 +1576,27 @@ have no sentence to read at all, and now a list for those 118.
 still counted by position, and the list makes that visible rather than fixing it. It does not shorten
 `by_subject`. And the list is a reading of subjects it does not own -- a subject that lies about its work is
 still listed with the lie in it, which is the honest way to list it.
+
+### Round 65, note added after the census: the first outside line
+
+At 20:44 UTC on 2026-12-09, while this round's census v215 was already frozen and the push was still
+finishing, the record bot appended a line to `REPORTS.md` on behalf of an account called `zambodotdev`:
+
+```
+- 2026-12-09 - issue #32 by zambodotdev: Outside run record: uibc conformance corpus 0.5.8, strict 58/58,
+  at bench commit 90ee9938
+```
+
+Two things about it are worth stating apart from each other. It is the first line in that file written by an
+account that does not work on this repository, and it points at a commit of this repository rather than
+describing the work in prose -- which is why it was possible to check that `90ee9938` is round 64's head.
+
+And it does not close the gap this project has carried since round 39: nobody outside has recomputed
+`orb-read` or `orb-wait`. The record is about a different instrument, the conformance corpus, and a reader who
+wanted to check the loop's numbers still has only this tree's own scripts.
+
+The consequence for the loop was mechanical: `REPORTS.md` changed after the census, so `publish_parity.py`
+correctly went red in CI with `changed: 1`, on a file no commit in this round had touched. Reverting the line
+was not an option -- deleting an outside record to make a check green is the opposite of what the check is
+for -- so the census was taken again in the same round (v216) and round 65 joins round 60 in the table of
+rounds that froze twice, with the reason rather than the excuse.

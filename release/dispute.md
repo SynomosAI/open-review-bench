@@ -524,3 +524,14 @@ another order: each is refused by name. `check()` compares the list to the log l
 keeps the total and drops one commit is refused by the missing line rather than by a sum that still adds up.
 That is the same rule this file has run on since round 37 -- a number that cannot be recomputed is not a
 number -- applied one level down, to the 118 commits that have no round number to recompute from.
+
+### Round 65, after the census: an outside record arrived, and the census was retaken
+
+`REPORTS.md` gained its first line from an account that does not work on this repository (`zambodotdev`,
+issue #32, an outside run record for the conformance corpus at commit `90ee9938`). It arrived between census
+v215 and the end of the push, so `publish_parity.py` reported `changed: 1` in CI on a file this round had not
+touched. Deleting the line to make the check green was never on the table; the census was retaken (v216) and
+round 65 is recorded beside round 60 as a round that froze twice, with the reason written down.
+
+What it does not do is close the standing gap: no outside party has recomputed `orb-read` or `orb-wait`. A
+record about a different instrument is not a recomputation of this one, and it is not counted as one.

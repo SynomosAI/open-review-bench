@@ -262,3 +262,11 @@ readers would reproduce, and `check()` compares it to the log line by line rathe
 The attribution beside it reads `by_footer` 5, `by_subject` 352, `unnumbered` 118, disagreements 0. The 5 is
 the first non-zero the footer count has had: round 64 introduced the trailer and could not be in the table it
 made, so it appears only now that round 65 has closed it.
+
+### Round 65, after the census: one outside line, and what it does not cover
+
+The first line in `REPORTS.md` written by someone outside this repository appeared between census v215 and
+the end of the push: an outside run record for the conformance corpus at commit `90ee9938`. It does not touch
+the key material in this directory and it does not recompute `orb-read` or `orb-wait`; it points at a commit,
+which is checkable, and says what was run, which is a claim. The census was retaken so that the line is
+inside a freeze rather than outside one.
