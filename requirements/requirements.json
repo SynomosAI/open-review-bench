@@ -4379,6 +4379,27 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator, this machine: the two real private keys, a temporary copy of the chain with its two public keys beside it and a temporary anchor, eighteen checks. The repository's own anchor covers its own chain today; deleting the standing role's last line leaves a chain that still verifies line by line, and both the writer's check and the independent verifier report it as shorter than what was signed for; a line appended after the anchor is refused until both keys sign a new anchor, after which the same chain passes; an anchor signed twice by one key is refused by both; an anchor edited after signing is refused by both; an anchor past its end date is refused by both; --anchor with one key path and with the same path twice are refused; the repository's chain and anchor are unchanged at the end. This is one operator rehearsing, not an outside test",
       "verified_on": "2026-12-09"
+    },
+    {
+      "command": "python release/witness.py --check",
+      "deliverable": "release/witness.py",
+      "history": [
+        {
+          "on": "2026-12-09",
+          "why": "round 59: the anchored head is recorded as published outside this repository, counts may only rise, one length has one head, and the last line has to be about the anchor in the tree"
+        }
+      ],
+      "id": "R111",
+      "outcome": "O4",
+      "requirement": "the tree publishes release/witness.jsonl, one line per publication of the anchor's head, each line stating the counts, the heads, the anchor's until, the sha256 of the anchor file and the place as git:owner/repo or a url. A missing log, an empty log, a place that is a path inside this checkout, a count that falls below an earlier line, two heads for one length, a last line that is not about the anchor in the tree, an anchor rewritten after it was witnessed, and a head nobody republished for more than 365 days are each refused. release/witness.py writes and checks the log; offline_verifier/verify.py recomputes the same five facts from the same files with its own rule and its own 365",
+      "review_scope": "witness.py self-test 12/12 on generated values (adds: a line accepted, no log, an empty log, a place that is not a place, an unreadable day, a re-anchor with no new line, one new line making it clean, a count that fell, two heads for one length, drifted text, an anchor rewritten after witnessing, a head not republished for a year), dispute.py 100/100 (adds: the witness log holds up against the anchor, the place is not a path in this checkout, the rendered state carries the witness line), offline_verifier/verify.py 58/58 (adds: chain with anchor and witness passes, where the head was published, a later shorter count, an anchor rewritten after witnessing, a head not republished for a year, no witness log)",
+      "reviewed_on": "2026-12-09",
+      "sha256": "184c99ab6bc9e7a74539d3d85381bc762305601ea17f201a1c6d995c75f0e585",
+      "status": "EXPERIMENTAL",
+      "task": "round 58 anchored each custody role as a length and a head, and named the limit in the same breath: the anchor lives beside the chain, in the same repository, under the same two keys, so somebody holding both ends can cut a line and re-sign the anchor and be left with a consistent story about a shorter chain -- an anchor nobody outside has seen is a promise the promiser can keep editing",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine: the two real private keys and a temporary chain, anchor and witness log, fourteen checks. The repository's witness log holds up against the repository's anchor, and the independent verifier agrees. The attacker's best case is rehearsed: a three-line chain, its last line deleted, and the anchor re-signed with both real keys over the shortened chain -- standing.py --check and chain_problems both pass, and the witness log refuses it as a head nobody was told about while the independent verifier refuses it too; adding a witness line for the shorter chain is refused because the count fell; a legitimate growth with a new witness line is clean again and the older shorter head stays on the record; publishing into this repository and publishing at a bare relative path are both refused; a drifted line is refused; the repository's chain, anchor and log are unchanged at the end. This is one operator rehearsing, not an outside test, and the outside copy is not fetched by any check",
+      "verified_on": "2026-12-09"
     }
   ],
   "verdicts": [
