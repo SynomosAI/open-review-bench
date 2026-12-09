@@ -2741,7 +2741,7 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator, this machine: the log, the tool and the file are all in this repository. The classifier reads commit subjects, so a subject that lies is counted wrong, and it says so in its docstring rather than guessing from file paths or dates",
       "verified_on": "2026-12-09",
-      "sha256": "13e3191bd64a86866cfbc2f410c2866f26816881def31104cd4df3218e4c4457",
+      "sha256": "da583b1e133c35ee5fc6653e196deb1c6246f64b8c2877ffa037bc7774920f9b",
       "status": "EXPERIMENTAL",
       "reviewed_on": "2026-12-09",
       "history": [
@@ -2788,6 +2788,10 @@
         {
           "on": "2026-12-09",
           "why": "round 33 fix: loop.py starts the tail gate at 34"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 34: release/loop.py gains a written reason for the round it cannot judge, and a pin gate for the re-read record"
         }
       ]
     },
@@ -2802,7 +2806,7 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator, this machine. The rule reads commit subjects, so a census committed under a subject that does not say census is invisible to it; the tool says so in its docstring",
       "verified_on": "2026-12-09",
-      "sha256": "13e3191bd64a86866cfbc2f410c2866f26816881def31104cd4df3218e4c4457",
+      "sha256": "da583b1e133c35ee5fc6653e196deb1c6246f64b8c2877ffa037bc7774920f9b",
       "status": "EXPERIMENTAL",
       "reviewed_on": "2026-12-09",
       "history": [
@@ -2841,6 +2845,10 @@
         {
           "on": "2026-12-09",
           "why": "round 33 fix: claims.py is the single definition and has its own self-test"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 34: release/loop.py gains a written reason for the round it cannot judge, and a pin gate for the re-read record"
         }
       ]
     },
@@ -2880,7 +2888,7 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator, this machine. The rule reads commit subjects, so a render committed under a subject that does not say render is invisible to it, exactly as the census-once rule is",
       "verified_on": "2026-12-09",
-      "sha256": "13e3191bd64a86866cfbc2f410c2866f26816881def31104cd4df3218e4c4457",
+      "sha256": "da583b1e133c35ee5fc6653e196deb1c6246f64b8c2877ffa037bc7774920f9b",
       "status": "EXPERIMENTAL",
       "reviewed_on": "2026-12-09",
       "history": [
@@ -2903,6 +2911,10 @@
         {
           "on": "2026-12-09",
           "why": "round 33 fix: claims.py is the single definition and has its own self-test"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 34: release/loop.py gains a written reason for the round it cannot judge, and a pin gate for the re-read record"
         }
       ]
     },
@@ -2958,7 +2970,7 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator, this machine. The classifier still reads English subject conventions; a commit whose subject starts with neither 'round NN kind' nor a known act word falls back to keywords, and the tool prints the per-kind totals so a wrong reading is visible before it is trusted",
       "verified_on": "2026-12-09",
-      "sha256": "13e3191bd64a86866cfbc2f410c2866f26816881def31104cd4df3218e4c4457",
+      "sha256": "da583b1e133c35ee5fc6653e196deb1c6246f64b8c2877ffa037bc7774920f9b",
       "status": "EXPERIMENTAL",
       "reviewed_on": "2026-12-09",
       "history": [
@@ -2977,6 +2989,10 @@
         {
           "on": "2026-12-09",
           "why": "round 33 fix: claims.py is the single definition and has its own self-test"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 34: release/loop.py gains a written reason for the round it cannot judge, and a pin gate for the re-read record"
         }
       ]
     },
