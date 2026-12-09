@@ -143,6 +143,30 @@ reader expects. A second implementation catches mistakes in the doing, and nothi
 The step count is seventeen now, fourteen with a writer: `recompute` has none, like `number_check` and
 `reread` — a check that writes is a check that can move the thing it is checking.
 
+**The rule lives in the tree now.** Round 40 put two implementations on the same question and they
+agreed — about the numbers, and about nothing else, because each one carried its own copy of the rule.
+`release/reading-spec.json` is now the rule: what the commit prefix is, which command finds the root and
+in what order, what is counted, and for the digest the algorithm, the input, the join character, the
+encoding and how many digits are shown. `release/reading_spec.py` loads it and refuses a spec whose bytes
+changed without a new line in `release/reading-spec-history.jsonl`, and refuses a line with no reason —
+the same discipline a requirement gets when its deliverable moves.
+
+Both implementations read that rule instead of holding one. `reread.py` hashes with the algorithm the
+spec names; `recompute.py` takes the shown width out of the spec's own sentence rather than hard-coding
+16, so a spec that says twenty digits changes both without either file being touched. A record now
+carries `log.spec`, and a record taken under another version is refused by name rather than compared:
+two numbers taken under two rules are not two opinions about one thing.
+
+The gate bit on real data the moment it landed — every record in the tree predates the spec and was
+refused for not naming the version it was taken under. That is why the record was taken again this
+round instead of edited: `orb-read 278e03b6 ec302a18714c 37010b02a87572d0 2553`.
+
+What this finishes and what it does not. It finishes silent drift: two copies of a rule can no longer
+move apart without somebody writing down that they did. It does not make the rule right — one file
+obeyed by both implementations means a wrong rule is wrong twice, and the two-implementation check no
+longer reaches the definition at all. That was always true; it is written here so that it is not
+discovered by somebody quoting this round as proof the number is correct.
+
 ## What it deliberately does not do
 
 - **It does not commit, freeze the census, or re-freeze core assets.** Those act on a commit, and a command that renders and commits at once leaves no moment where a reader can see the tree in between. `--plan` prints them as the after-run steps instead.
