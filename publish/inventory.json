@@ -1,5 +1,5 @@
 {
- "commit": "247a78e0f50c8a71c6b7cde3c9bcdd1ee1e87ace",
+ "commit": "17096981e5fd06eeb35361ffc461e78ee1d7ff50",
  "entries": {
   ".gitattributes": "62d74cb529f59049527238f3fc0ea69139a48a7e",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -212,8 +212,8 @@
   "docs/local.zh-CN.md": "159e8973e383ac9ed3797583dd583d2b2e9e91db",
   "docs/master-specification.md": "19287ca85ab278fa214ef90f8844a43602ce6b30",
   "docs/master-specification.zh-CN.md": "9a9d5e2156ffcedf0c82b4ea0633f9dd78bb7c14",
-  "docs/module-lifecycle.md": "bfa0b56ab947b31416ad3e21a86fcfea5a7a1d2e",
-  "docs/module-lifecycle.zh-CN.md": "13afcc28383dc9923b96959717a049a0b8af16ed",
+  "docs/module-lifecycle.md": "42dba7401fce0e454d5c38f20299d1b5b425a621",
+  "docs/module-lifecycle.zh-CN.md": "c9f2dbf9d0813a13b3ff7aec9deff20d3b16ef60",
   "docs/neighbour-verifier-run.md": "e650c60b9d2cecd46ee4d11c0333ff36979a5711",
   "docs/neighbour-verifier-run.zh-CN.md": "15a67ae47e000898cb6fb4ea741414d920b6c2c6",
   "docs/no-benchmark-scores.md": "a69f0cb49e21353813f044722d276d74980fa488",
@@ -406,7 +406,7 @@
   "locks.py": "c39a2efd6c30e4ad0aab053650893b88593a4f35",
   "merge_records.py": "efe3cca37303d2e313ed35abc231b88395282c5d",
   "modulelife/modulelife.py": "cac25b5d81e477f728ec08b5850b140cad833623",
-  "modulelife/stages.json": "e9bd5af4f6801a9aea50c0fb6ec723ed9ec0ccc7",
+  "modulelife/stages.json": "9a3adaebcc483ed040788673f06fe15c3de85b9f",
   "offline_verifier/verify.py": "19e6d3baa10cd465e9577980ec07e8043f0e7f51",
   "outcomes/outcomes.json": "ad777db14a57af5826f07614387a6d71cf169bc4",
   "outcomes/outcomes.py": "319ae0520638feb36804e70892cdea893fd0d5f7",
@@ -432,13 +432,13 @@
   "project-a/MAPPING.md": "853a261be3d824c87beec4dfa0cfee71dda3c5c5",
   "project-a/README.md": "236963f50dbd54d61e4deabdb7f8f16d099a295c",
   "publish/evidence-manifest.json": "dcf122ed7a77092be84410c7f17c7a946d1e47a2",
-  "publish/explain.md": "4744a502a53a071277d496d5b7c74ba3d5950584",
+  "publish/explain.md": "5ba7af1ff7a7b0f5ca983f338118741898db6fd1",
   "publish/freeze.py": "dc7e3f61a9e5a52ce2396343d72e38157254f2c7",
-  "publish/inventory.json": "69e76d208d7aefab0ed28f9f9f632482c36c05c3",
-  "publish/ledger.jsonl": "7e8f4f458938188dc41d97fd6b89a76739500467",
+  "publish/inventory.json": "9af5941fde31e313c45dc80de9e2202a7b155928",
+  "publish/ledger.jsonl": "9389eacad46f7afd34891a6272b52ba0737e0390",
   "publish/manifest.py": "12114a8fe52d36451dd6e730ea85e01b28201b3e",
   "publish/ownership.json": "192d38936bd61356f6385ef8975dbe9f4c2b8a51",
-  "publish/release-loop.json": "619d98dd0f21620c3c4b475827f98613eb7e0cac",
+  "publish/release-loop.json": "1e19b61ef05cd3607b746ca6e2dfa72d2cf9f61b",
   "publish/stages.py": "badd41491d0deb35ff63fb5a94134a0089e9822f",
   "publish/tarball_check.py": "7f65a65af7452b4b2b473d6aa7366b6ba6b79ade",
   "publish_parity.py": "7266f277122fa815981e148ef877b1c55345bbb1",
@@ -467,7 +467,7 @@
   "release/custody.jsonl": "5109dff610d4016dde2625a46ce6c8699e437cc9",
   "release/dispute-answer.py": "9b64a77d4755995e157996f6b19a9f16c47f06a2",
   "release/dispute-intake.py": "c666c377833ddf073e18e3524eecb17734aed3bf",
-  "release/dispute-state.json": "c56e115fc752c06369c5de7b2294c2c0680bf607",
+  "release/dispute-state.json": "f978fde2d9cfd8e42c707938e8f284892e06c12e",
   "release/dispute.md": "805bdef653871072778636fe474a46a745173deb",
   "release/dispute.py": "aecdf58e558955636302045f31da01f52dba6355",
   "release/disputes.jsonl": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
@@ -479,7 +479,7 @@
   "release/recompute.py": "9bfe6c6e6adda9d92bf8cb2dbf72ef63376bdda2",
   "release/reread.py": "7acbb5f8a4223231538a890c5801d4da50b45bf0",
   "release/rereads-withdrawn.jsonl": "0bb7a76d626f92f555f1d8eb3ebb94b2435b77c6",
-  "release/rereads.jsonl": "713001b5bf3df37d74a8bc47b4ab87cf14ad8ffd",
+  "release/rereads.jsonl": "9696b41b5a258b7cf0294980e3023f844a56e887",
   "release/stamp.py": "93574ea3d715ed1874554191a0078e53580475b3",
   "release/stamps/2026-12-09-c008f088.tsr": "0630c79c11066aeb32120104a95785a92d79325d",
   "release/stamps/2026-12-10-b7c487fe.tsr": "2469abc72b7237bf405089205ee945fc70fcb3ce",
@@ -720,13 +720,13 @@
   "zh_drift.py": "d9c0931c3ffcb5042de4c4ef5ec5cb8b6242ba56"
  },
  "files": 717,
- "note": "round 69: a refusal names the sentence it is missing. release/explain.py carries _missing(); publish/explain.md lists all 13 refused commits with the census that would be needed (2 with no marked census before them, 11 inside one span where no census between v136 round 18 and v172 round 31 names a round), and says a census taken inside the span is what is needed -- a line naming a round in the gap places nothing. Explain self-test 7 -> 15/15; README first screen links the page; R121 registered; 121 requirements, 163 scripts, 119 governed, 44 declared. This census is the second this round: v223 named 707 files and then origin moved, bringing five of the owner's PRs and nine ungoverned scripts; AFTER_CENSUS_EXCUSED[68] and GRANDFATHERED[69] record that, and the nine are named in coverage.json rather than absorbed.",
+ "note": "round 69 (third freeze, cause in loop.GRANDFATHERED[69]): a refusal names the sentence it is missing. publish/explain.md lists every refused commit with the census that would be needed; explain self-test 7 -> 15/15; R121 registered. The nine scripts merged from the owner PRs #40-#44 are declared out of scope by name in requirements/coverage.json and registered EXPERIMENTAL in modulelife/stages.json, which is what the two CI stations that failed at 1416343f now pass on. 121 requirements, 163 scripts, 119 governed, 44 declared, 101 modules.",
  "previous": {
-  "blob": "69e76d208d7aefab0ed28f9f9f632482c36c05c3",
-  "commit": "247a78e0f50c8a71c6b7cde3c9bcdd1ee1e87ace"
+  "blob": "9af5941fde31e313c45dc80de9e2202a7b155928",
+  "commit": "17096981e5fd06eeb35361ffc461e78ee1d7ff50"
  },
  "ref": "main",
  "repo": "SynomosAI/open-review-bench",
- "tree": "e73c4ad7e7854ac7e16562b008e3fe5d1249a1b9",
- "version": 224
+ "tree": "8f19b65dedfea2cb9604a1622a2558b79016fb20",
+ "version": 225
 }
