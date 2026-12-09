@@ -4938,6 +4938,27 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator, this machine: 40 closed rounds, 475 commits, 45.9% overhead, 64 commits after the last work commit, attribution by_footer 5 / by_subject 352 / unnumbered 118 / disagreements 0, and a 118-entry list whose length is the count, recomputed from the same git log; a fifty-three-check self-test drives the four refusals and the tampered-list case on a temporary repository. No outside party has re-run the measurement",
       "verified_on": "2026-12-10"
+    },
+    {
+      "id": "R118",
+      "requirement": "Every commit counted into a closed round that names no round anywhere gets a second, independent derivation: the round the census ledger brackets it into. The derivation is arithmetic on two things already in the tree -- `git rev-list <census commit>` and the round each ledger line's note names -- and it never reads a subject. It answers only where the two neighbouring named censuses are at most one round apart; where the ledger is more than one round wide it answers None with the width written out, and where no census contains the commit it answers None with `open end`. `publish/release-loop.json` carries `boundary_drift`: every commit whose two derivations disagree, with both rounds and the interval between them, sorted by round then sha. `check()` refuses a file with no drift list, a drifted commit the file does not name, a named commit that no longer drifts, and a list in another order. The instrument does not choose between the two readings",
+      "task": "round 65 ended by making 118 unnumbered commits visible and said what that was worth: a list of commits that cannot be placed is the same question written 118 times. So this round asks the other record in the tree -- the census -- where each of them landed",
+      "deliverable": "release/loop.py",
+      "command": "python release/loop.py --check",
+      "review_scope": "loop.py self-test 53 -> 60/60 (adds: a drift entry the file does not name and one it names that no longer drifts are both refused; a drift file in another order is refused; a drift file that is not a list is refused rather than read as 'nothing drifted'; on a fixture repository, a commit is placed by the census that contains it rather than by its date; a commit after the last named census is unanchored with a reason; a ledger two rounds wide leaves its commits unanchored with the width written out; and the two derivations disagree exactly where that fixture's history says they will)",
+      "outcome": "O4",
+      "status": "EXPERIMENTAL",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine: of the 118 unnumbered commits, 105 are bracketed by the ledger and 13 are not (11 in intervals the ledger never named, 2 before the first census whose note names a round); of the 105, 14 land in the round they were counted into and 91 do not, 62 of those in round 37 alone, which is the span that swallowed rounds 38 to 47 because those ten never named themselves. No outside party has re-run the derivation",
+      "verified_on": "2026-12-10",
+      "reviewed_on": "2026-12-10",
+      "sha256": "",
+      "history": [
+        {
+          "on": "2026-12-10",
+          "why": "round 66: the unnumbered commits get a second derivation from the census, and the 91 that disagree are written down commit by commit instead of being resolved"
+        }
+      ]
     }
   ],
   "verdicts": [

@@ -12,598 +12,1477 @@
   {
    "round": 15,
    "sha": "a59adaf83ac8",
-   "subject": "record: issue #31"
+   "subject": "record: issue #31",
+   "anchor": null,
+   "why": "it sits before the first census whose note names a round (v131, round 17)"
   },
   {
    "round": 16,
    "sha": "296e116d1f5e",
-   "subject": "bench: report template and auto-record script"
+   "subject": "bench: report template and auto-record script",
+   "anchor": null,
+   "why": "it sits before the first census whose note names a round (v131, round 17)"
   },
   {
    "round": 18,
    "sha": "690ef959ec4c",
-   "subject": "project-a: second implementation pack entry"
+   "subject": "project-a: second implementation pack entry",
+   "anchor": null,
+   "why": "the ledger is 13 rounds wide here: v136 closes round 18 and v172 closes round 31, so the commits between them could be in any of the rounds the ledger never named"
   },
   {
    "round": 18,
    "sha": "a3cabb7d3504",
-   "subject": "project-a: vocabulary mapping"
+   "subject": "project-a: vocabulary mapping",
+   "anchor": null,
+   "why": "the ledger is 13 rounds wide here: v136 closes round 18 and v172 closes round 31, so the commits between them could be in any of the rounds the ledger never named"
   },
   {
    "round": 20,
    "sha": "5ceb732c29f0",
-   "subject": "project-a: conformance cases"
+   "subject": "project-a: conformance cases",
+   "anchor": null,
+   "why": "the ledger is 13 rounds wide here: v136 closes round 18 and v172 closes round 31, so the commits between them could be in any of the rounds the ledger never named"
   },
   {
    "round": 20,
    "sha": "7e7e83dbe866",
-   "subject": "outward: reprobe 96 urls, receipt covers declared surface"
+   "subject": "outward: reprobe 96 urls, receipt covers declared surface",
+   "anchor": null,
+   "why": "the ledger is 13 rounds wide here: v136 closes round 18 and v172 closes round 31, so the commits between them could be in any of the rounds the ledger never named"
   },
   {
    "round": 25,
    "sha": "0d7407c6df36",
-   "subject": "census v158: 672 files at 15b18c9"
+   "subject": "census v158: 672 files at 15b18c9",
+   "anchor": null,
+   "why": "the ledger is 13 rounds wide here: v136 closes round 18 and v172 closes round 31, so the commits between them could be in any of the rounds the ledger never named"
   },
   {
    "round": 26,
    "sha": "756674b77b19",
-   "subject": "census v159: 672 files at c210640"
+   "subject": "census v159: 672 files at c210640",
+   "anchor": null,
+   "why": "the ledger is 13 rounds wide here: v136 closes round 18 and v172 closes round 31, so the commits between them could be in any of the rounds the ledger never named"
   },
   {
    "round": 26,
    "sha": "c99beafe1457",
-   "subject": "census v160: 672 files at 554b380"
+   "subject": "census v160: 672 files at 554b380",
+   "anchor": null,
+   "why": "the ledger is 13 rounds wide here: v136 closes round 18 and v172 closes round 31, so the commits between them could be in any of the rounds the ledger never named"
   },
   {
    "round": 27,
    "sha": "0f12b021d6a2",
-   "subject": "census v162"
+   "subject": "census v162",
+   "anchor": null,
+   "why": "the ledger is 13 rounds wide here: v136 closes round 18 and v172 closes round 31, so the commits between them could be in any of the rounds the ledger never named"
   },
   {
    "round": 27,
    "sha": "d1db9f44feef",
-   "subject": "census v161: 674 files at 85d15e8"
+   "subject": "census v161: 674 files at 85d15e8",
+   "anchor": null,
+   "why": "the ledger is 13 rounds wide here: v136 closes round 18 and v172 closes round 31, so the commits between them could be in any of the rounds the ledger never named"
   },
   {
    "round": 28,
    "sha": "68356138ccae",
-   "subject": "example: standing chain three-state check"
+   "subject": "example: standing chain three-state check",
+   "anchor": null,
+   "why": "the ledger is 13 rounds wide here: v136 closes round 18 and v172 closes round 31, so the commits between them could be in any of the rounds the ledger never named"
   },
   {
    "round": 28,
    "sha": "dbf4ca96dbeb",
-   "subject": "reseal: inventory v167 for standing chain example"
+   "subject": "reseal: inventory v167 for standing chain example",
+   "anchor": null,
+   "why": "the ledger is 13 rounds wide here: v136 closes round 18 and v172 closes round 31, so the commits between them could be in any of the rounds the ledger never named"
   },
   {
    "round": 33,
    "sha": "2a55313acf35",
-   "subject": "fix: render asset matrix for standing chain example"
+   "subject": "fix: render asset matrix for standing chain example",
+   "anchor": 34,
+   "why": "after v175 (round 33) and before v176 (round 34)"
   },
   {
    "round": 37,
    "sha": "034d691e6008",
-   "subject": "census: v181 at e30b5d62, 681 files"
+   "subject": "census: v181 at e30b5d62, 681 files",
+   "anchor": 38,
+   "why": "after v181 (round 37) and before v182 (round 38)"
   },
   {
    "round": 37,
    "sha": "05cbb360cbd6",
-   "subject": "render: after the core freeze"
+   "subject": "render: after the core freeze",
+   "anchor": 41,
+   "why": "after v184 (round 40) and before v185 (round 41)"
   },
   {
    "round": 37,
    "sha": "0650c5f41802",
-   "subject": "requirements: R92, the credential recomputed by a second implementation"
+   "subject": "requirements: R92, the credential recomputed by a second implementation",
+   "anchor": 40,
+   "why": "after v183 (round 39) and before v184 (round 40)"
   },
   {
    "round": 37,
    "sha": "0f43f992e394",
-   "subject": "chore: freeze core assets"
+   "subject": "chore: freeze core assets",
+   "anchor": 47,
+   "why": "between two censuses of round 47"
   },
   {
    "round": 37,
    "sha": "118b11be85e5",
-   "subject": "census: v184 at the two-implementation round, 682 files"
+   "subject": "census: v184 at the two-implementation round, 682 files",
+   "anchor": 41,
+   "why": "after v184 (round 40) and before v185 (round 41)"
   },
   {
    "round": 37,
    "sha": "15fd8555ffe0",
-   "subject": "render: coverage realigned to 91 of 146 scripts"
+   "subject": "render: coverage realigned to 91 of 146 scripts",
+   "anchor": 41,
+   "why": "after v184 (round 40) and before v185 (round 41)"
   },
   {
    "round": 37,
    "sha": "16f521b40ca8",
-   "subject": "render: gap GAP-5ED1BD closed by the R74 re-sign"
+   "subject": "render: gap GAP-5ED1BD closed by the R74 re-sign",
+   "anchor": 40,
+   "why": "after v183 (round 39) and before v184 (round 40)"
   },
   {
    "round": 37,
    "sha": "1fffc67a94a6",
-   "subject": "requirements: re-sign the five rows that bind loop.py"
+   "subject": "requirements: re-sign the five rows that bind loop.py",
+   "anchor": 37,
+   "why": "between two censuses of round 37"
   },
   {
    "round": 37,
    "sha": "23562cb3cbb3",
-   "subject": "fix(stations): a fixture that named R99 as unknown went red when R99 was registe"
+   "subject": "fix(stations): a fixture that named R99 as unknown went red when R99 was registe",
+   "anchor": 47,
+   "why": "between two censuses of round 47"
   },
   {
    "round": 37,
    "sha": "243307391368",
-   "subject": "chore: freeze the core asset hashes"
+   "subject": "chore: freeze the core asset hashes",
+   "anchor": 44,
+   "why": "after v187 (round 43) and before v188 (round 44)"
   },
   {
    "round": 37,
    "sha": "278e03b6a6d0",
-   "subject": "feat: the definition of a reading moves into the tree"
+   "subject": "feat: the definition of a reading moves into the tree",
+   "anchor": 41,
+   "why": "after v184 (round 40) and before v185 (round 41)"
   },
   {
    "round": 37,
    "sha": "282cc396e827",
-   "subject": "release: round 37 froze twice, and the docs say why"
+   "subject": "release: round 37 froze twice, and the docs say why",
+   "anchor": 37,
+   "why": "between two censuses of round 37"
   },
   {
    "round": 37,
    "sha": "31fea554f130",
-   "subject": "feat(dispute): who answered is signed, and the checker is a second implementatio"
+   "subject": "feat(dispute): who answered is signed, and the checker is a second implementatio",
+   "anchor": 47,
+   "why": "after v190 (round 46) and before v191 (round 47)"
   },
   {
    "round": 37,
    "sha": "373450a3c541",
-   "subject": "render: the plan after the roots gate"
+   "subject": "render: the plan after the roots gate",
+   "anchor": 38,
+   "why": "after v181 (round 37) and before v182 (round 38)"
   },
   {
    "round": 37,
    "sha": "3caa7ea661ee",
-   "subject": "docs: what was looked for and not found, in both languages"
+   "subject": "docs: what was looked for and not found, in both languages",
+   "anchor": 42,
+   "why": "after v185 (round 41) and before v186 (round 42)"
   },
   {
    "round": 37,
    "sha": "3e0174f1ac60",
-   "subject": "ip: core assets re-frozen after R92"
+   "subject": "ip: core assets re-frozen after R92",
+   "anchor": 40,
+   "why": "after v183 (round 39) and before v184 (round 40)"
   },
   {
    "round": 37,
    "sha": "3e444bc2dfed",
-   "subject": "render: after the core freeze"
+   "subject": "render: after the core freeze",
+   "anchor": 39,
+   "why": "after v182 (round 38) and before v183 (round 39)"
   },
   {
    "round": 37,
    "sha": "3e62e68707eb",
-   "subject": "chore: registers and re-signings after the led_to gate"
+   "subject": "chore: registers and re-signings after the led_to gate",
+   "anchor": 45,
+   "why": "after v188 (round 44) and before v189 (round 45)"
   },
   {
    "round": 37,
    "sha": "41f94e2bb1c6",
-   "subject": "requirements: R89, a truncated log is not a rewritten one"
+   "subject": "requirements: R89, a truncated log is not a rewritten one",
+   "anchor": 37,
+   "why": "between two censuses of round 37"
   },
   {
    "round": 37,
    "sha": "43318b3aaa31",
-   "subject": "ip: core assets re-frozen after R93"
+   "subject": "ip: core assets re-frozen after R93",
+   "anchor": 41,
+   "why": "after v184 (round 40) and before v185 (round 41)"
   },
   {
    "round": 37,
    "sha": "43671380e1fe",
-   "subject": "chore: census v189 - 691 files, one freeze this round"
+   "subject": "chore: census v189 - 691 files, one freeze this round",
+   "anchor": 46,
+   "why": "after v189 (round 45) and before v190 (round 46)"
   },
   {
    "round": 37,
    "sha": "44a0608fbba3",
-   "subject": "docs: a reading says where its history starts, in both languages"
+   "subject": "docs: a reading says where its history starts, in both languages",
+   "anchor": 38,
+   "why": "after v181 (round 37) and before v182 (round 38)"
   },
   {
    "round": 37,
    "sha": "46263da1c62b",
-   "subject": "chore: freeze the core asset hashes"
+   "subject": "chore: freeze the core asset hashes",
+   "anchor": 46,
+   "why": "after v189 (round 45) and before v190 (round 46)"
   },
   {
    "round": 37,
    "sha": "469e7813e6bf",
-   "subject": "render: sixteen steps, re-read on the complete history"
+   "subject": "render: sixteen steps, re-read on the complete history",
+   "anchor": 37,
+   "why": "between two censuses of round 37"
   },
   {
    "round": 37,
    "sha": "46cb6a04a317",
-   "subject": "chore: census v191 - 691 files, one freeze this round"
+   "subject": "chore: census v191 - 691 files, one freeze this round",
+   "anchor": 47,
+   "why": "between two censuses of round 47"
   },
   {
    "round": 37,
    "sha": "4990d7f8da45",
-   "subject": "chore: freeze core assets"
+   "subject": "chore: freeze core assets",
+   "anchor": 47,
+   "why": "after v190 (round 46) and before v191 (round 47)"
   },
   {
    "round": 37,
    "sha": "4f52aeadce03",
-   "subject": "census: v182 at 44a0608f, 681 files"
+   "subject": "census: v182 at 44a0608f, 681 files",
+   "anchor": 39,
+   "why": "after v182 (round 38) and before v183 (round 39)"
   },
   {
    "round": 37,
    "sha": "51447bae6ed5",
-   "subject": "chore: render after the station fix"
+   "subject": "chore: render after the station fix",
+   "anchor": 47,
+   "why": "between two censuses of round 47"
   },
   {
    "round": 37,
    "sha": "53c57ca70b26",
-   "subject": "chore: the ownership matrix learns about the intake path"
+   "subject": "chore: the ownership matrix learns about the intake path",
+   "anchor": 43,
+   "why": "after v186 (round 42) and before v187 (round 43)"
   },
   {
    "round": 37,
    "sha": "54dfdfcaf19e",
-   "subject": "render: after the spec gate"
+   "subject": "render: after the spec gate",
+   "anchor": 41,
+   "why": "after v184 (round 40) and before v185 (round 41)"
   },
   {
    "round": 37,
    "sha": "5741a7a862ba",
-   "subject": "release: re-read under reading spec v1"
+   "subject": "release: re-read under reading spec v1",
+   "anchor": 41,
+   "why": "after v184 (round 40) and before v185 (round 41)"
   },
   {
    "round": 37,
    "sha": "663ffe948e54",
-   "subject": "chore: the registers learn about the answer path"
+   "subject": "chore: the registers learn about the answer path",
+   "anchor": 44,
+   "why": "after v187 (round 43) and before v188 (round 44)"
   },
   {
    "round": 37,
    "sha": "69169a61e009",
-   "subject": "docs: how to recompute a credential in three commands, in both languages"
+   "subject": "docs: how to recompute a credential in three commands, in both languages",
+   "anchor": 39,
+   "why": "after v182 (round 38) and before v183 (round 39)"
   },
   {
    "round": 37,
    "sha": "6ccecf9c0b80",
-   "subject": "docs: seventeen steps, two implementations, in both languages"
+   "subject": "docs: seventeen steps, two implementations, in both languages",
+   "anchor": 40,
+   "why": "after v183 (round 39) and before v184 (round 40)"
   },
   {
    "round": 37,
    "sha": "6ce27cc29b67",
-   "subject": "docs: the rule lives in the tree, in both languages"
+   "subject": "docs: the rule lives in the tree, in both languages",
+   "anchor": 41,
+   "why": "after v184 (round 40) and before v185 (round 41)"
   },
   {
    "round": 37,
    "sha": "7351f12cc6e0",
-   "subject": "feat: settling a dispute now says who settled it"
+   "subject": "feat: settling a dispute now says who settled it",
+   "anchor": 44,
+   "why": "after v187 (round 43) and before v188 (round 44)"
   },
   {
    "round": 37,
    "sha": "75919d8bacb2",
-   "subject": "chore: census v192 - the tree with the station fix"
+   "subject": "chore: census v192 - the tree with the station fix",
+   "anchor": 48,
+   "why": "after v192 (round 47) and before v193 (round 48)"
   },
   {
    "round": 37,
    "sha": "78bc83a6685c",
-   "subject": "chore: census v188 - 691 files, one freeze this round"
+   "subject": "chore: census v188 - 691 files, one freeze this round",
+   "anchor": 45,
+   "why": "after v188 (round 44) and before v189 (round 45)"
   },
   {
    "round": 37,
    "sha": "7c1ee202f37f",
-   "subject": "ip: core assets re-frozen after the requirements change"
+   "subject": "ip: core assets re-frozen after the requirements change",
+   "anchor": 38,
+   "why": "after v181 (round 37) and before v182 (round 38)"
   },
   {
    "round": 37,
    "sha": "802c855ec09d",
-   "subject": "requirements: R91, a reading carries a line somebody else can re-run"
+   "subject": "requirements: R91, a reading carries a line somebody else can re-run",
+   "anchor": 39,
+   "why": "after v182 (round 38) and before v183 (round 39)"
   },
   {
    "round": 37,
    "sha": "8052b7539cde",
-   "subject": "chore: freeze the core asset hashes"
+   "subject": "chore: freeze the core asset hashes",
+   "anchor": 45,
+   "why": "after v188 (round 44) and before v189 (round 45)"
   },
   {
    "round": 37,
    "sha": "87926784b994",
-   "subject": "feat: a reading carries a line somebody else can re-run"
+   "subject": "feat: a reading carries a line somebody else can re-run",
+   "anchor": 39,
+   "why": "after v182 (round 38) and before v183 (round 39)"
   },
   {
    "round": 37,
    "sha": "87d627d35bfe",
-   "subject": "chore: freeze the core asset hashes after the tree moved"
+   "subject": "chore: freeze the core asset hashes after the tree moved",
+   "anchor": 42,
+   "why": "after v185 (round 41) and before v186 (round 42)"
   },
   {
    "round": 37,
    "sha": "90e93b60a035",
-   "subject": "render: after the core freeze"
+   "subject": "render: after the core freeze",
+   "anchor": 40,
+   "why": "after v183 (round 39) and before v184 (round 40)"
   },
   {
    "round": 37,
    "sha": "94c49c422795",
-   "subject": "feat: recompute the credential with a second implementation"
+   "subject": "feat: recompute the credential with a second implementation",
+   "anchor": 40,
+   "why": "after v183 (round 39) and before v184 (round 40)"
   },
   {
    "round": 37,
    "sha": "978606f7a8fe",
-   "subject": "coverage: 90 of 145 scripts, 92 requirements"
+   "subject": "coverage: 90 of 145 scripts, 92 requirements",
+   "anchor": 40,
+   "why": "after v183 (round 39) and before v184 (round 40)"
   },
   {
    "round": 37,
    "sha": "98783b22736e",
-   "subject": "fix: a truncated history is not a rewritten one"
+   "subject": "fix: a truncated history is not a rewritten one",
+   "anchor": 37,
+   "why": "between two censuses of round 37"
   },
   {
    "round": 37,
    "sha": "9c0caf1ad7d0",
-   "subject": "requirements: re-sign R74 for the seventeen-step plan"
+   "subject": "requirements: re-sign R74 for the seventeen-step plan",
+   "anchor": 40,
+   "why": "after v183 (round 39) and before v184 (round 40)"
   },
   {
    "round": 37,
    "sha": "b8a2f4dbc566",
-   "subject": "feat: nobody disputed it, and that is now written down"
+   "subject": "feat: nobody disputed it, and that is now written down",
+   "anchor": 42,
+   "why": "after v185 (round 41) and before v186 (round 42)"
   },
   {
    "round": 37,
    "sha": "b945aa36aea4",
-   "subject": "chore: render after the re-signings"
+   "subject": "chore: render after the re-signings",
+   "anchor": 47,
+   "why": "between two censuses of round 47"
   },
   {
    "round": 37,
    "sha": "babd2c14c707",
-   "subject": "render: after the credential gate"
+   "subject": "render: after the credential gate",
+   "anchor": 39,
+   "why": "after v182 (round 38) and before v183 (round 39)"
   },
   {
    "round": 37,
    "sha": "bd223d18035b",
-   "subject": "chore(requirements): re-sign R21, R62, R64 after the unknown-id fixture fix"
+   "subject": "chore(requirements): re-sign R21, R62, R64 after the unknown-id fixture fix",
+   "anchor": 47,
+   "why": "between two censuses of round 47"
   },
   {
    "round": 37,
    "sha": "bf68004cb0ce",
-   "subject": "chore: census v187 - 690 files, one freeze this round"
+   "subject": "chore: census v187 - 690 files, one freeze this round",
+   "anchor": 44,
+   "why": "after v187 (round 43) and before v188 (round 44)"
   },
   {
    "round": 37,
    "sha": "bf784d2c291e",
-   "subject": "census: v185 at the spec round"
+   "subject": "census: v185 at the spec round",
+   "anchor": 42,
+   "why": "after v185 (round 41) and before v186 (round 42)"
   },
   {
    "round": 37,
    "sha": "bffe9735b17f",
-   "subject": "fix: pin where the history starts, and stop whispering about a shallow checkout"
+   "subject": "fix: pin where the history starts, and stop whispering about a shallow checkout",
+   "anchor": 38,
+   "why": "after v181 (round 37) and before v182 (round 38)"
   },
   {
    "round": 37,
    "sha": "c66ba5702579",
-   "subject": "render: seventeen steps, docs corrected to fourteen writers"
+   "subject": "render: seventeen steps, docs corrected to fourteen writers",
+   "anchor": 40,
+   "why": "after v183 (round 39) and before v184 (round 40)"
   },
   {
    "round": 37,
    "sha": "cc1dc8f2b51c",
-   "subject": "chore: registers after the station fix"
+   "subject": "chore: registers after the station fix",
+   "anchor": 47,
+   "why": "between two censuses of round 47"
   },
   {
    "round": 37,
    "sha": "d0164e9ce52c",
-   "subject": "feat: what the change was, not just which file it hit"
+   "subject": "feat: what the change was, not just which file it hit",
+   "anchor": 46,
+   "why": "after v189 (round 45) and before v190 (round 46)"
   },
   {
    "round": 37,
    "sha": "d1517b5f512a",
-   "subject": "chore(coverage): 97 of 149 governed, 99 requirements"
+   "subject": "chore(coverage): 97 of 149 governed, 99 requirements",
+   "anchor": 47,
+   "why": "after v190 (round 46) and before v191 (round 47)"
   },
   {
    "round": 37,
    "sha": "d28ac7f13a94",
-   "subject": "chore: census v190 - 691 files, one freeze this round"
+   "subject": "chore: census v190 - 691 files, one freeze this round",
+   "anchor": 47,
+   "why": "after v190 (round 46) and before v191 (round 47)"
   },
   {
    "round": 37,
    "sha": "da134d702707",
-   "subject": "chore: registers and re-signings after the fingerprint gate"
+   "subject": "chore: registers and re-signings after the fingerprint gate",
+   "anchor": 46,
+   "why": "after v189 (round 45) and before v190 (round 46)"
   },
   {
    "round": 37,
    "sha": "dbc0abc821fc",
-   "subject": "ip: core assets re-frozen after R91"
+   "subject": "ip: core assets re-frozen after R91",
+   "anchor": 39,
+   "why": "after v182 (round 38) and before v183 (round 39)"
   },
   {
    "round": 37,
    "sha": "e12ac00f6a74",
-   "subject": "chore: registers rendered after the signed-answer round"
+   "subject": "chore: registers rendered after the signed-answer round",
+   "anchor": 47,
+   "why": "after v190 (round 46) and before v191 (round 47)"
   },
   {
    "round": 37,
    "sha": "e30b5d62eec1",
-   "subject": "release: re-read the loop after the checker changed"
+   "subject": "release: re-read the loop after the checker changed",
+   "anchor": 37,
+   "why": "between two censuses of round 37"
   },
   {
    "round": 37,
    "sha": "e3e31edcb946",
-   "subject": "release: re-read with a credential"
+   "subject": "release: re-read with a credential",
+   "anchor": 39,
+   "why": "after v182 (round 38) and before v183 (round 39)"
   },
   {
    "round": 37,
    "sha": "eb81e9b7e7ff",
-   "subject": "chore: census v186 - 689 files, one freeze this round"
+   "subject": "chore: census v186 - 689 files, one freeze this round",
+   "anchor": 43,
+   "why": "after v186 (round 42) and before v187 (round 43)"
   },
   {
    "round": 37,
    "sha": "ed43029fd531",
-   "subject": "chore: freeze the core asset hashes after the tree moved"
+   "subject": "chore: freeze the core asset hashes after the tree moved",
+   "anchor": 43,
+   "why": "after v186 (round 42) and before v187 (round 43)"
   },
   {
    "round": 37,
    "sha": "ef87e951715e",
-   "subject": "chore(requirements): re-sign R40 and the dispute chain after the signature gate"
+   "subject": "chore(requirements): re-sign R40 and the dispute chain after the signature gate",
+   "anchor": 47,
+   "why": "after v190 (round 46) and before v191 (round 47)"
   },
   {
    "round": 37,
    "sha": "f2ed3be82962",
-   "subject": "requirements: R90, a reading must say where its history starts"
+   "subject": "requirements: R90, a reading must say where its history starts",
+   "anchor": 38,
+   "why": "after v181 (round 37) and before v182 (round 38)"
   },
   {
    "round": 37,
    "sha": "f65e45971d1d",
-   "subject": "requirements: R93, the rule lives in the tree"
+   "subject": "requirements: R93, the rule lives in the tree",
+   "anchor": 41,
+   "why": "after v184 (round 40) and before v185 (round 41)"
   },
   {
    "round": 37,
    "sha": "f9754c6c37c9",
-   "subject": "render: after the core freeze"
+   "subject": "render: after the core freeze",
+   "anchor": 38,
+   "why": "after v181 (round 37) and before v182 (round 38)"
   },
   {
    "round": 37,
    "sha": "f9cc57cc6c62",
-   "subject": "feat: an apology and a fix are different outcomes"
+   "subject": "feat: an apology and a fix are different outcomes",
+   "anchor": 45,
+   "why": "after v188 (round 44) and before v189 (round 45)"
   },
   {
    "round": 37,
    "sha": "fd1b95e3f5f0",
-   "subject": "census: v183 at the credential round, 681 files"
+   "subject": "census: v183 at the credential round, 681 files",
+   "anchor": 40,
+   "why": "after v183 (round 39) and before v184 (round 40)"
   },
   {
    "round": 37,
    "sha": "fea2187e08ae",
-   "subject": "feat: a door somebody can walk through"
+   "subject": "feat: a door somebody can walk through",
+   "anchor": 43,
+   "why": "after v186 (round 42) and before v187 (round 43)"
   },
   {
    "round": 48,
    "sha": "0d69c59576ed",
-   "subject": "chore(requirements): re-sign the ten requirements that bind the dispute writers,"
+   "subject": "chore(requirements): re-sign the ten requirements that bind the dispute writers,",
+   "anchor": 50,
+   "why": "after v195 (round 49) and before v196 (round 50)"
   },
   {
    "round": 48,
    "sha": "0dcd091273e5",
-   "subject": "chore(ip): freeze the core assets for round 50"
+   "subject": "chore(ip): freeze the core assets for round 50",
+   "anchor": 50,
+   "why": "after v195 (round 49) and before v196 (round 50)"
   },
   {
    "round": 48,
    "sha": "1e35bbe41d67",
-   "subject": "chore(ip): re-render the register after the round-50 writers"
+   "subject": "chore(ip): re-render the register after the round-50 writers",
+   "anchor": 50,
+   "why": "after v195 (round 49) and before v196 (round 50)"
   },
   {
    "round": 48,
    "sha": "1e895e7917a0",
-   "subject": "chore(publish): freeze census v198 after the second fetch fix"
+   "subject": "chore(publish): freeze census v198 after the second fetch fix",
+   "anchor": 51,
+   "why": "after v198 (round 50) and before v199 (round 51)"
   },
   {
    "round": 48,
    "sha": "20bbfb794275",
-   "subject": "chore(publish): freeze census v196"
+   "subject": "chore(publish): freeze census v196",
+   "anchor": 50,
+   "why": "between two censuses of round 50"
   },
   {
    "round": 48,
    "sha": "285dbd79a275",
-   "subject": "chore(publish): freeze census v197 after the CI fetch fix"
+   "subject": "chore(publish): freeze census v197 after the CI fetch fix",
+   "anchor": 50,
+   "why": "between two censuses of round 50"
   },
   {
    "round": 48,
    "sha": "300e5f3049e9",
-   "subject": "census v194 - second freeze, declared in the grandfather table with its reason"
+   "subject": "census v194 - second freeze, declared in the grandfather table with its reason",
+   "anchor": 49,
+   "why": "after v194 (round 48) and before v195 (round 49)"
   },
   {
    "round": 48,
    "sha": "35c07e566d2e",
-   "subject": "chore(dataset): re-render the requirement snapshot for R101"
+   "subject": "chore(dataset): re-render the requirement snapshot for R101",
+   "anchor": 49,
+   "why": "after v194 (round 48) and before v195 (round 49)"
   },
   {
    "round": 48,
    "sha": "4222ba9eaafc",
-   "subject": "chore(publish): freeze census v195 at f6ea4543"
+   "subject": "chore(publish): freeze census v195 at f6ea4543",
+   "anchor": 50,
+   "why": "after v195 (round 49) and before v196 (round 50)"
   },
   {
    "round": 48,
    "sha": "429fee7f2e0a",
-   "subject": "chore(requirements): re-sign the nine requirements that bind the dispute writers"
+   "subject": "chore(requirements): re-sign the nine requirements that bind the dispute writers",
+   "anchor": 49,
+   "why": "after v194 (round 48) and before v195 (round 49)"
   },
   {
    "round": 48,
    "sha": "6acddcab0bcf",
-   "subject": "chore(ip): re-render the register after the round-49 writers"
+   "subject": "chore(ip): re-render the register after the round-49 writers",
+   "anchor": 49,
+   "why": "after v194 (round 48) and before v195 (round 49)"
   },
   {
    "round": 48,
    "sha": "7b6ab9c2d44b",
-   "subject": "feat(dispute): evidence filed while a dispute is open is its own line, and the a"
+   "subject": "feat(dispute): evidence filed while a dispute is open is its own line, and the a",
+   "anchor": 49,
+   "why": "after v194 (round 48) and before v195 (round 49)"
   },
   {
    "round": 48,
    "sha": "853f876a77c0",
-   "subject": "chore(dataset): re-render the requirement snapshot for R102"
+   "subject": "chore(dataset): re-render the requirement snapshot for R102",
+   "anchor": 50,
+   "why": "after v195 (round 49) and before v196 (round 50)"
   },
   {
    "round": 48,
    "sha": "94e887f53542",
-   "subject": "fix(ci): fetch the real history before asking whether the archived report's comm"
+   "subject": "fix(ci): fetch the real history before asking whether the archived report's comm",
+   "anchor": 50,
+   "why": "between two censuses of round 50"
   },
   {
    "round": 48,
    "sha": "abb097fe889a",
-   "subject": "census v193 - 691 files, one freeze this round"
+   "subject": "census v193 - 691 files, one freeze this round",
+   "anchor": 48,
+   "why": "between two censuses of round 48"
   },
   {
    "round": 48,
    "sha": "d52fa278b152",
-   "subject": "feat(dispute): the answer says whether each piece of evidence held or changed th"
+   "subject": "feat(dispute): the answer says whether each piece of evidence held or changed th",
+   "anchor": 50,
+   "why": "after v195 (round 49) and before v196 (round 50)"
   },
   {
    "round": 48,
    "sha": "e7c0055e4e09",
-   "subject": "chore(manifest): re-record the bytes after the round-50 requirement table"
+   "subject": "chore(manifest): re-record the bytes after the round-50 requirement table",
+   "anchor": 50,
+   "why": "after v195 (round 49) and before v196 (round 50)"
   },
   {
    "round": 48,
    "sha": "ed789b60028d",
-   "subject": "chore(ip): freeze the core assets for round 49"
+   "subject": "chore(ip): freeze the core assets for round 49",
+   "anchor": 49,
+   "why": "after v194 (round 48) and before v195 (round 49)"
   },
   {
    "round": 48,
    "sha": "f260356879cb",
-   "subject": "fix(ci): deepen until the commit the archived report names is present, instead o"
+   "subject": "fix(ci): deepen until the commit the archived report names is present, instead o",
+   "anchor": 50,
+   "why": "between two censuses of round 50"
   },
   {
    "round": 48,
    "sha": "f6ea45435485",
-   "subject": "chore(manifest): re-record the bytes after the round-49 requirement table"
+   "subject": "chore(manifest): re-record the bytes after the round-49 requirement table",
+   "anchor": 49,
+   "why": "after v194 (round 48) and before v195 (round 49)"
   },
   {
    "round": 51,
    "sha": "05fef71c680a",
-   "subject": "requirements: re-sign the nine bound to the dispute scripts and verifier after r"
+   "subject": "requirements: re-sign the nine bound to the dispute scripts and verifier after r",
+   "anchor": 51,
+   "why": "after v198 (round 50) and before v199 (round 51)"
   },
   {
    "round": 51,
    "sha": "7eec5ab5508e",
-   "subject": "ip: freeze core for round 51"
+   "subject": "ip: freeze core for round 51",
+   "anchor": 51,
+   "why": "after v198 (round 50) and before v199 (round 51)"
   },
   {
    "round": 51,
    "sha": "cc3b3b876531",
-   "subject": "dataset: re-render requirement surface for round 51"
+   "subject": "dataset: re-render requirement surface for round 51",
+   "anchor": 51,
+   "why": "after v198 (round 50) and before v199 (round 51)"
   },
   {
    "round": 51,
    "sha": "d39fbee8efc0",
-   "subject": "ip: re-render core asset hashes for round 51"
+   "subject": "ip: re-render core asset hashes for round 51",
+   "anchor": 51,
+   "why": "after v198 (round 50) and before v199 (round 51)"
   },
   {
    "round": 56,
    "sha": "27de482be144",
-   "subject": "fix(verifier) R56: restore the missing import behind the report path"
+   "subject": "fix(verifier) R56: restore the missing import behind the report path",
+   "anchor": 56,
+   "why": "between two censuses of round 56"
   },
   {
    "round": 56,
    "sha": "39e59a09f4e1",
-   "subject": "chore(converge) R56: re-render diagnose, dataset and the evidence manifest after"
+   "subject": "chore(converge) R56: re-render diagnose, dataset and the evidence manifest after",
+   "anchor": 56,
+   "why": "between two censuses of round 56"
   },
   {
    "round": 56,
    "sha": "46be3f419361",
-   "subject": "chore(census) R56: v205 frozen on the commit that carries the import fix"
+   "subject": "chore(census) R56: v205 frozen on the commit that carries the import fix",
+   "anchor": 57,
+   "why": "after v205 (round 56) and before v206 (round 57)"
   },
   {
    "round": 56,
    "sha": "8b2db5631cfa",
-   "subject": "chore(requirements) R56: re-sign R40 after the verifier import fix"
+   "subject": "chore(requirements) R56: re-sign R40 after the verifier import fix",
+   "anchor": 56,
+   "why": "between two censuses of round 56"
   },
   {
    "round": 62,
    "sha": "d4f88cf1db83",
-   "subject": "census v212 at 2616151c, 705 files"
+   "subject": "census v212 at 2616151c, 705 files",
+   "anchor": 63,
+   "why": "after v212 (round 62) and before v213 (round 63)"
   },
   {
    "round": 63,
    "sha": "ae244270a0a0",
-   "subject": "census v213 at 6c1dbc2e, 705 files"
+   "subject": "census v213 at 6c1dbc2e, 705 files",
+   "anchor": 64,
+   "why": "after v213 (round 63) and before v214 (round 64)"
+  }
+ ],
+ "unnumbered_anchor": {
+  "anchored": 105,
+  "unanchored": 13
+ },
+ "boundary_drift": [
+  {
+   "sha": "2a55313acf35",
+   "subject": "fix: render asset matrix for standing chain example",
+   "round": 33,
+   "anchor": 34,
+   "why": "after v175 (round 33) and before v176 (round 34)"
+  },
+  {
+   "sha": "034d691e6008",
+   "subject": "census: v181 at e30b5d62, 681 files",
+   "round": 37,
+   "anchor": 38,
+   "why": "after v181 (round 37) and before v182 (round 38)"
+  },
+  {
+   "sha": "05cbb360cbd6",
+   "subject": "render: after the core freeze",
+   "round": 37,
+   "anchor": 41,
+   "why": "after v184 (round 40) and before v185 (round 41)"
+  },
+  {
+   "sha": "0650c5f41802",
+   "subject": "requirements: R92, the credential recomputed by a second implementation",
+   "round": 37,
+   "anchor": 40,
+   "why": "after v183 (round 39) and before v184 (round 40)"
+  },
+  {
+   "sha": "0f43f992e394",
+   "subject": "chore: freeze core assets",
+   "round": 37,
+   "anchor": 47,
+   "why": "between two censuses of round 47"
+  },
+  {
+   "sha": "118b11be85e5",
+   "subject": "census: v184 at the two-implementation round, 682 files",
+   "round": 37,
+   "anchor": 41,
+   "why": "after v184 (round 40) and before v185 (round 41)"
+  },
+  {
+   "sha": "15fd8555ffe0",
+   "subject": "render: coverage realigned to 91 of 146 scripts",
+   "round": 37,
+   "anchor": 41,
+   "why": "after v184 (round 40) and before v185 (round 41)"
+  },
+  {
+   "sha": "16f521b40ca8",
+   "subject": "render: gap GAP-5ED1BD closed by the R74 re-sign",
+   "round": 37,
+   "anchor": 40,
+   "why": "after v183 (round 39) and before v184 (round 40)"
+  },
+  {
+   "sha": "23562cb3cbb3",
+   "subject": "fix(stations): a fixture that named R99 as unknown went red when R99 was registe",
+   "round": 37,
+   "anchor": 47,
+   "why": "between two censuses of round 47"
+  },
+  {
+   "sha": "243307391368",
+   "subject": "chore: freeze the core asset hashes",
+   "round": 37,
+   "anchor": 44,
+   "why": "after v187 (round 43) and before v188 (round 44)"
+  },
+  {
+   "sha": "278e03b6a6d0",
+   "subject": "feat: the definition of a reading moves into the tree",
+   "round": 37,
+   "anchor": 41,
+   "why": "after v184 (round 40) and before v185 (round 41)"
+  },
+  {
+   "sha": "31fea554f130",
+   "subject": "feat(dispute): who answered is signed, and the checker is a second implementatio",
+   "round": 37,
+   "anchor": 47,
+   "why": "after v190 (round 46) and before v191 (round 47)"
+  },
+  {
+   "sha": "373450a3c541",
+   "subject": "render: the plan after the roots gate",
+   "round": 37,
+   "anchor": 38,
+   "why": "after v181 (round 37) and before v182 (round 38)"
+  },
+  {
+   "sha": "3caa7ea661ee",
+   "subject": "docs: what was looked for and not found, in both languages",
+   "round": 37,
+   "anchor": 42,
+   "why": "after v185 (round 41) and before v186 (round 42)"
+  },
+  {
+   "sha": "3e0174f1ac60",
+   "subject": "ip: core assets re-frozen after R92",
+   "round": 37,
+   "anchor": 40,
+   "why": "after v183 (round 39) and before v184 (round 40)"
+  },
+  {
+   "sha": "3e444bc2dfed",
+   "subject": "render: after the core freeze",
+   "round": 37,
+   "anchor": 39,
+   "why": "after v182 (round 38) and before v183 (round 39)"
+  },
+  {
+   "sha": "3e62e68707eb",
+   "subject": "chore: registers and re-signings after the led_to gate",
+   "round": 37,
+   "anchor": 45,
+   "why": "after v188 (round 44) and before v189 (round 45)"
+  },
+  {
+   "sha": "43318b3aaa31",
+   "subject": "ip: core assets re-frozen after R93",
+   "round": 37,
+   "anchor": 41,
+   "why": "after v184 (round 40) and before v185 (round 41)"
+  },
+  {
+   "sha": "43671380e1fe",
+   "subject": "chore: census v189 - 691 files, one freeze this round",
+   "round": 37,
+   "anchor": 46,
+   "why": "after v189 (round 45) and before v190 (round 46)"
+  },
+  {
+   "sha": "44a0608fbba3",
+   "subject": "docs: a reading says where its history starts, in both languages",
+   "round": 37,
+   "anchor": 38,
+   "why": "after v181 (round 37) and before v182 (round 38)"
+  },
+  {
+   "sha": "46263da1c62b",
+   "subject": "chore: freeze the core asset hashes",
+   "round": 37,
+   "anchor": 46,
+   "why": "after v189 (round 45) and before v190 (round 46)"
+  },
+  {
+   "sha": "46cb6a04a317",
+   "subject": "chore: census v191 - 691 files, one freeze this round",
+   "round": 37,
+   "anchor": 47,
+   "why": "between two censuses of round 47"
+  },
+  {
+   "sha": "4990d7f8da45",
+   "subject": "chore: freeze core assets",
+   "round": 37,
+   "anchor": 47,
+   "why": "after v190 (round 46) and before v191 (round 47)"
+  },
+  {
+   "sha": "4f52aeadce03",
+   "subject": "census: v182 at 44a0608f, 681 files",
+   "round": 37,
+   "anchor": 39,
+   "why": "after v182 (round 38) and before v183 (round 39)"
+  },
+  {
+   "sha": "51447bae6ed5",
+   "subject": "chore: render after the station fix",
+   "round": 37,
+   "anchor": 47,
+   "why": "between two censuses of round 47"
+  },
+  {
+   "sha": "53c57ca70b26",
+   "subject": "chore: the ownership matrix learns about the intake path",
+   "round": 37,
+   "anchor": 43,
+   "why": "after v186 (round 42) and before v187 (round 43)"
+  },
+  {
+   "sha": "54dfdfcaf19e",
+   "subject": "render: after the spec gate",
+   "round": 37,
+   "anchor": 41,
+   "why": "after v184 (round 40) and before v185 (round 41)"
+  },
+  {
+   "sha": "5741a7a862ba",
+   "subject": "release: re-read under reading spec v1",
+   "round": 37,
+   "anchor": 41,
+   "why": "after v184 (round 40) and before v185 (round 41)"
+  },
+  {
+   "sha": "663ffe948e54",
+   "subject": "chore: the registers learn about the answer path",
+   "round": 37,
+   "anchor": 44,
+   "why": "after v187 (round 43) and before v188 (round 44)"
+  },
+  {
+   "sha": "69169a61e009",
+   "subject": "docs: how to recompute a credential in three commands, in both languages",
+   "round": 37,
+   "anchor": 39,
+   "why": "after v182 (round 38) and before v183 (round 39)"
+  },
+  {
+   "sha": "6ccecf9c0b80",
+   "subject": "docs: seventeen steps, two implementations, in both languages",
+   "round": 37,
+   "anchor": 40,
+   "why": "after v183 (round 39) and before v184 (round 40)"
+  },
+  {
+   "sha": "6ce27cc29b67",
+   "subject": "docs: the rule lives in the tree, in both languages",
+   "round": 37,
+   "anchor": 41,
+   "why": "after v184 (round 40) and before v185 (round 41)"
+  },
+  {
+   "sha": "7351f12cc6e0",
+   "subject": "feat: settling a dispute now says who settled it",
+   "round": 37,
+   "anchor": 44,
+   "why": "after v187 (round 43) and before v188 (round 44)"
+  },
+  {
+   "sha": "75919d8bacb2",
+   "subject": "chore: census v192 - the tree with the station fix",
+   "round": 37,
+   "anchor": 48,
+   "why": "after v192 (round 47) and before v193 (round 48)"
+  },
+  {
+   "sha": "78bc83a6685c",
+   "subject": "chore: census v188 - 691 files, one freeze this round",
+   "round": 37,
+   "anchor": 45,
+   "why": "after v188 (round 44) and before v189 (round 45)"
+  },
+  {
+   "sha": "7c1ee202f37f",
+   "subject": "ip: core assets re-frozen after the requirements change",
+   "round": 37,
+   "anchor": 38,
+   "why": "after v181 (round 37) and before v182 (round 38)"
+  },
+  {
+   "sha": "802c855ec09d",
+   "subject": "requirements: R91, a reading carries a line somebody else can re-run",
+   "round": 37,
+   "anchor": 39,
+   "why": "after v182 (round 38) and before v183 (round 39)"
+  },
+  {
+   "sha": "8052b7539cde",
+   "subject": "chore: freeze the core asset hashes",
+   "round": 37,
+   "anchor": 45,
+   "why": "after v188 (round 44) and before v189 (round 45)"
+  },
+  {
+   "sha": "87926784b994",
+   "subject": "feat: a reading carries a line somebody else can re-run",
+   "round": 37,
+   "anchor": 39,
+   "why": "after v182 (round 38) and before v183 (round 39)"
+  },
+  {
+   "sha": "87d627d35bfe",
+   "subject": "chore: freeze the core asset hashes after the tree moved",
+   "round": 37,
+   "anchor": 42,
+   "why": "after v185 (round 41) and before v186 (round 42)"
+  },
+  {
+   "sha": "90e93b60a035",
+   "subject": "render: after the core freeze",
+   "round": 37,
+   "anchor": 40,
+   "why": "after v183 (round 39) and before v184 (round 40)"
+  },
+  {
+   "sha": "94c49c422795",
+   "subject": "feat: recompute the credential with a second implementation",
+   "round": 37,
+   "anchor": 40,
+   "why": "after v183 (round 39) and before v184 (round 40)"
+  },
+  {
+   "sha": "978606f7a8fe",
+   "subject": "coverage: 90 of 145 scripts, 92 requirements",
+   "round": 37,
+   "anchor": 40,
+   "why": "after v183 (round 39) and before v184 (round 40)"
+  },
+  {
+   "sha": "9c0caf1ad7d0",
+   "subject": "requirements: re-sign R74 for the seventeen-step plan",
+   "round": 37,
+   "anchor": 40,
+   "why": "after v183 (round 39) and before v184 (round 40)"
+  },
+  {
+   "sha": "b8a2f4dbc566",
+   "subject": "feat: nobody disputed it, and that is now written down",
+   "round": 37,
+   "anchor": 42,
+   "why": "after v185 (round 41) and before v186 (round 42)"
+  },
+  {
+   "sha": "b945aa36aea4",
+   "subject": "chore: render after the re-signings",
+   "round": 37,
+   "anchor": 47,
+   "why": "between two censuses of round 47"
+  },
+  {
+   "sha": "babd2c14c707",
+   "subject": "render: after the credential gate",
+   "round": 37,
+   "anchor": 39,
+   "why": "after v182 (round 38) and before v183 (round 39)"
+  },
+  {
+   "sha": "bd223d18035b",
+   "subject": "chore(requirements): re-sign R21, R62, R64 after the unknown-id fixture fix",
+   "round": 37,
+   "anchor": 47,
+   "why": "between two censuses of round 47"
+  },
+  {
+   "sha": "bf68004cb0ce",
+   "subject": "chore: census v187 - 690 files, one freeze this round",
+   "round": 37,
+   "anchor": 44,
+   "why": "after v187 (round 43) and before v188 (round 44)"
+  },
+  {
+   "sha": "bf784d2c291e",
+   "subject": "census: v185 at the spec round",
+   "round": 37,
+   "anchor": 42,
+   "why": "after v185 (round 41) and before v186 (round 42)"
+  },
+  {
+   "sha": "bffe9735b17f",
+   "subject": "fix: pin where the history starts, and stop whispering about a shallow checkout",
+   "round": 37,
+   "anchor": 38,
+   "why": "after v181 (round 37) and before v182 (round 38)"
+  },
+  {
+   "sha": "c66ba5702579",
+   "subject": "render: seventeen steps, docs corrected to fourteen writers",
+   "round": 37,
+   "anchor": 40,
+   "why": "after v183 (round 39) and before v184 (round 40)"
+  },
+  {
+   "sha": "cc1dc8f2b51c",
+   "subject": "chore: registers after the station fix",
+   "round": 37,
+   "anchor": 47,
+   "why": "between two censuses of round 47"
+  },
+  {
+   "sha": "d0164e9ce52c",
+   "subject": "feat: what the change was, not just which file it hit",
+   "round": 37,
+   "anchor": 46,
+   "why": "after v189 (round 45) and before v190 (round 46)"
+  },
+  {
+   "sha": "d1517b5f512a",
+   "subject": "chore(coverage): 97 of 149 governed, 99 requirements",
+   "round": 37,
+   "anchor": 47,
+   "why": "after v190 (round 46) and before v191 (round 47)"
+  },
+  {
+   "sha": "d28ac7f13a94",
+   "subject": "chore: census v190 - 691 files, one freeze this round",
+   "round": 37,
+   "anchor": 47,
+   "why": "after v190 (round 46) and before v191 (round 47)"
+  },
+  {
+   "sha": "da134d702707",
+   "subject": "chore: registers and re-signings after the fingerprint gate",
+   "round": 37,
+   "anchor": 46,
+   "why": "after v189 (round 45) and before v190 (round 46)"
+  },
+  {
+   "sha": "dbc0abc821fc",
+   "subject": "ip: core assets re-frozen after R91",
+   "round": 37,
+   "anchor": 39,
+   "why": "after v182 (round 38) and before v183 (round 39)"
+  },
+  {
+   "sha": "e12ac00f6a74",
+   "subject": "chore: registers rendered after the signed-answer round",
+   "round": 37,
+   "anchor": 47,
+   "why": "after v190 (round 46) and before v191 (round 47)"
+  },
+  {
+   "sha": "e3e31edcb946",
+   "subject": "release: re-read with a credential",
+   "round": 37,
+   "anchor": 39,
+   "why": "after v182 (round 38) and before v183 (round 39)"
+  },
+  {
+   "sha": "eb81e9b7e7ff",
+   "subject": "chore: census v186 - 689 files, one freeze this round",
+   "round": 37,
+   "anchor": 43,
+   "why": "after v186 (round 42) and before v187 (round 43)"
+  },
+  {
+   "sha": "ed43029fd531",
+   "subject": "chore: freeze the core asset hashes after the tree moved",
+   "round": 37,
+   "anchor": 43,
+   "why": "after v186 (round 42) and before v187 (round 43)"
+  },
+  {
+   "sha": "ef87e951715e",
+   "subject": "chore(requirements): re-sign R40 and the dispute chain after the signature gate",
+   "round": 37,
+   "anchor": 47,
+   "why": "after v190 (round 46) and before v191 (round 47)"
+  },
+  {
+   "sha": "f2ed3be82962",
+   "subject": "requirements: R90, a reading must say where its history starts",
+   "round": 37,
+   "anchor": 38,
+   "why": "after v181 (round 37) and before v182 (round 38)"
+  },
+  {
+   "sha": "f65e45971d1d",
+   "subject": "requirements: R93, the rule lives in the tree",
+   "round": 37,
+   "anchor": 41,
+   "why": "after v184 (round 40) and before v185 (round 41)"
+  },
+  {
+   "sha": "f9754c6c37c9",
+   "subject": "render: after the core freeze",
+   "round": 37,
+   "anchor": 38,
+   "why": "after v181 (round 37) and before v182 (round 38)"
+  },
+  {
+   "sha": "f9cc57cc6c62",
+   "subject": "feat: an apology and a fix are different outcomes",
+   "round": 37,
+   "anchor": 45,
+   "why": "after v188 (round 44) and before v189 (round 45)"
+  },
+  {
+   "sha": "fd1b95e3f5f0",
+   "subject": "census: v183 at the credential round, 681 files",
+   "round": 37,
+   "anchor": 40,
+   "why": "after v183 (round 39) and before v184 (round 40)"
+  },
+  {
+   "sha": "fea2187e08ae",
+   "subject": "feat: a door somebody can walk through",
+   "round": 37,
+   "anchor": 43,
+   "why": "after v186 (round 42) and before v187 (round 43)"
+  },
+  {
+   "sha": "0d69c59576ed",
+   "subject": "chore(requirements): re-sign the ten requirements that bind the dispute writers,",
+   "round": 48,
+   "anchor": 50,
+   "why": "after v195 (round 49) and before v196 (round 50)"
+  },
+  {
+   "sha": "0dcd091273e5",
+   "subject": "chore(ip): freeze the core assets for round 50",
+   "round": 48,
+   "anchor": 50,
+   "why": "after v195 (round 49) and before v196 (round 50)"
+  },
+  {
+   "sha": "1e35bbe41d67",
+   "subject": "chore(ip): re-render the register after the round-50 writers",
+   "round": 48,
+   "anchor": 50,
+   "why": "after v195 (round 49) and before v196 (round 50)"
+  },
+  {
+   "sha": "1e895e7917a0",
+   "subject": "chore(publish): freeze census v198 after the second fetch fix",
+   "round": 48,
+   "anchor": 51,
+   "why": "after v198 (round 50) and before v199 (round 51)"
+  },
+  {
+   "sha": "20bbfb794275",
+   "subject": "chore(publish): freeze census v196",
+   "round": 48,
+   "anchor": 50,
+   "why": "between two censuses of round 50"
+  },
+  {
+   "sha": "285dbd79a275",
+   "subject": "chore(publish): freeze census v197 after the CI fetch fix",
+   "round": 48,
+   "anchor": 50,
+   "why": "between two censuses of round 50"
+  },
+  {
+   "sha": "300e5f3049e9",
+   "subject": "census v194 - second freeze, declared in the grandfather table with its reason",
+   "round": 48,
+   "anchor": 49,
+   "why": "after v194 (round 48) and before v195 (round 49)"
+  },
+  {
+   "sha": "35c07e566d2e",
+   "subject": "chore(dataset): re-render the requirement snapshot for R101",
+   "round": 48,
+   "anchor": 49,
+   "why": "after v194 (round 48) and before v195 (round 49)"
+  },
+  {
+   "sha": "4222ba9eaafc",
+   "subject": "chore(publish): freeze census v195 at f6ea4543",
+   "round": 48,
+   "anchor": 50,
+   "why": "after v195 (round 49) and before v196 (round 50)"
+  },
+  {
+   "sha": "429fee7f2e0a",
+   "subject": "chore(requirements): re-sign the nine requirements that bind the dispute writers",
+   "round": 48,
+   "anchor": 49,
+   "why": "after v194 (round 48) and before v195 (round 49)"
+  },
+  {
+   "sha": "6acddcab0bcf",
+   "subject": "chore(ip): re-render the register after the round-49 writers",
+   "round": 48,
+   "anchor": 49,
+   "why": "after v194 (round 48) and before v195 (round 49)"
+  },
+  {
+   "sha": "7b6ab9c2d44b",
+   "subject": "feat(dispute): evidence filed while a dispute is open is its own line, and the a",
+   "round": 48,
+   "anchor": 49,
+   "why": "after v194 (round 48) and before v195 (round 49)"
+  },
+  {
+   "sha": "853f876a77c0",
+   "subject": "chore(dataset): re-render the requirement snapshot for R102",
+   "round": 48,
+   "anchor": 50,
+   "why": "after v195 (round 49) and before v196 (round 50)"
+  },
+  {
+   "sha": "94e887f53542",
+   "subject": "fix(ci): fetch the real history before asking whether the archived report's comm",
+   "round": 48,
+   "anchor": 50,
+   "why": "between two censuses of round 50"
+  },
+  {
+   "sha": "d52fa278b152",
+   "subject": "feat(dispute): the answer says whether each piece of evidence held or changed th",
+   "round": 48,
+   "anchor": 50,
+   "why": "after v195 (round 49) and before v196 (round 50)"
+  },
+  {
+   "sha": "e7c0055e4e09",
+   "subject": "chore(manifest): re-record the bytes after the round-50 requirement table",
+   "round": 48,
+   "anchor": 50,
+   "why": "after v195 (round 49) and before v196 (round 50)"
+  },
+  {
+   "sha": "ed789b60028d",
+   "subject": "chore(ip): freeze the core assets for round 49",
+   "round": 48,
+   "anchor": 49,
+   "why": "after v194 (round 48) and before v195 (round 49)"
+  },
+  {
+   "sha": "f260356879cb",
+   "subject": "fix(ci): deepen until the commit the archived report names is present, instead o",
+   "round": 48,
+   "anchor": 50,
+   "why": "between two censuses of round 50"
+  },
+  {
+   "sha": "f6ea45435485",
+   "subject": "chore(manifest): re-record the bytes after the round-49 requirement table",
+   "round": 48,
+   "anchor": 49,
+   "why": "after v194 (round 48) and before v195 (round 49)"
+  },
+  {
+   "sha": "46be3f419361",
+   "subject": "chore(census) R56: v205 frozen on the commit that carries the import fix",
+   "round": 56,
+   "anchor": 57,
+   "why": "after v205 (round 56) and before v206 (round 57)"
+  },
+  {
+   "sha": "d4f88cf1db83",
+   "subject": "census v212 at 2616151c, 705 files",
+   "round": 62,
+   "anchor": 63,
+   "why": "after v212 (round 62) and before v213 (round 63)"
+  },
+  {
+   "sha": "ae244270a0a0",
+   "subject": "census v213 at 6c1dbc2e, 705 files",
+   "round": 63,
+   "anchor": 64,
+   "why": "after v213 (round 63) and before v214 (round 64)"
   }
  ],
  "rendered_by": {
-  "record": "64e044c23fc23ad0",
-  "taken_at": "41d743e0cd850cc77c84c20dd9b16ceeacc0c1e9",
-  "instrument": "f77f89603b23493d491dd8b9e611828ea6233a7e397ad93923167ca34d90d6c8"
+  "record": "3d54308ff2cb983b",
+  "taken_at": "2899085b16e3325c2dd2c9391b21dc27de904a60",
+  "instrument": "d4df66f11443a216e1ac55af52fa6f492d545fc8f68ab5e2e95e0cde163aa255"
  },
  "closed_rounds": 40,
  "commits": 475,

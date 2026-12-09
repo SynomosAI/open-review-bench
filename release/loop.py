@@ -290,7 +290,7 @@ def footer_rounds(text):
     return out
 
 
-def parse(log_text, report=None):
+def parse(log_text, report=None, rows_out=None):
     """(rounds) from `git log --pretty=%H<US>%ct<US>%s<US>%(trailers:key=Round,valueonly)`.
 
     Newest first, as git prints it. A third field is accepted so the selftests can write short logs.
@@ -331,6 +331,8 @@ def parse(log_text, report=None):
             continue
         rows.append((sha, ts, subject.strip(), trailers))
     rows.reverse()  # oldest first: a census belongs to the round it closes
+    if rows_out is not None:
+        rows_out.extend(rows)
     rounds = []
     current = None
     for sha, ts, subject, trailers in rows:
@@ -471,9 +473,132 @@ def attribution_problems(attr, commits):
     return out
 
 
+def census_notes(root=ROOT):
+    """(version, round, commit) for every census line whose note says which round it closed.
+
+    Round 66: a census line is the only record in the tree that says, at the same time, *which commit the
+    tree was* and *which round was over*. The note is prose, but it is prose inside a hashed line that was
+    written before the commit it names was pushed -- so it is not a claim made now about the past, it is
+    the same claim the round made at the time, and it can be re-read by anyone with the ledger.
+    """
+    path = os.path.join(root, "publish", "ledger.jsonl")
+    out = []
+    try:
+        text = io.open(path, encoding="utf-8").read()
+    except OSError:
+        return out
+    for line in text.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            e = json.loads(line)
+        except ValueError:
+            continue
+        m = re.search(r"\bround\s+(\d+)", str(e.get("note") or ""), re.I)
+        if m and e.get("commit"):
+            out.append((int(e.get("version") or 0), int(m.group(1)), str(e["commit"])))
+    out.sort()
+    return out
+
+
+def boundary_rounds(rows, root=ROOT):
+    """{sha: {"round": int or None, "why": str}} -- the round a commit falls into, from the census.
+
+    Round 66: round 65 turned "118 commits name no round" into a list of names, which is an improvement on
+    a number and still not an answer -- a list of commits that cannot be placed is the same question
+    written 118 times. So each of those commits is given a second, independent derivation: the round the
+    census brackets it into.
+
+    The derivation is deliberately timid. A census closes a round, so a commit that the next census
+    contains and the previous census does not is in the round that next census closed -- but only when the
+    two censuses are one round apart. Where the ledger skips (an old line whose note does not name its
+    round, or rounds that were never frozen), the interval is several rounds wide and the commits in it
+    could be in any of them; there the answer is None with the reason, not a guess. A derivation that
+    guessed would be the same invention this bench exists to measure.
+    """
+    order = {r[0]: i for i, r in enumerate(rows)}
+    marks = sorted((ver, rnd, sha) for ver, rnd, sha in census_notes(root) if sha in order)
+    # Round 66, found by running the drift list: the log is ordered by commit date, and a commit whose date
+    # is older than its parent's -- a rebase, a cherry-pick, a branch merged in later -- sits in the wrong
+    # place in that order. Reading "the first census after this line" off a date-ordered list therefore
+    # attributed forty-odd round-37 commits to round 41. Ancestry is not an order: `git rev-list <census>`
+    # answers "does this census contain the commit" and cannot be skewed by a clock, so the derivation is
+    # built from those sets instead.
+    anc = []
+    for ver, rnd, sha in marks:
+        p = subprocess.run(["git", "rev-list", sha], cwd=root, capture_output=True, text=True,
+                           encoding="utf-8")
+        if p.returncode != 0:
+            continue
+        anc.append((ver, rnd, set(p.stdout.split())))
+    out = {}
+    for sha, _ts, _subject, _trailers in rows:
+        k = None
+        for i, (_ver, _rnd, s) in enumerate(anc):
+            if sha in s:
+                k = i
+                break
+        if k is None:
+            out[sha] = {"round": None, "why": "no census has frozen this commit: it is at the open end"}
+            continue
+        nxt = anc[k]
+        if k == 0:
+            out[sha] = {"round": None,
+                        "why": "it sits before the first census whose note names a round (v%d, round %d)"
+                               % (nxt[0], nxt[1])}
+            continue
+        prev = anc[k - 1]
+        if nxt[1] == prev[1]:
+            out[sha] = {"round": nxt[1], "why": "between two censuses of round %d" % nxt[1]}
+        elif nxt[1] == prev[1] + 1:
+            out[sha] = {"round": nxt[1], "why": "after v%d (round %d) and before v%d (round %d)"
+                                               % (prev[0], prev[1], nxt[0], nxt[1])}
+        elif nxt[1] < prev[1]:
+            out[sha] = {"round": None, "why": "the ledger's round numbers go backwards at v%d" % nxt[0]}
+        else:
+            out[sha] = {"round": None,
+                        "why": "the ledger is %d rounds wide here: v%d closes round %d and v%d closes "
+                               "round %d, so the commits between them could be in any of the rounds the "
+                               "ledger never named" % (nxt[1] - prev[1], prev[0], prev[1], nxt[0], nxt[1])}
+    return out
+
+
+def drift_problems(have, want):
+    """The file of drifted commits and the log must name the same commits, one for one.
+
+    Round 66: 91 of the commits counted into a round by where their date put them were frozen into main
+    in a later round -- sixty-two of them in round 37 alone, because rounds 38 to 47 never named
+    themselves and the count carried the earlier round across ten rounds of history. The instrument does
+    not pick a winner between the two derivations; it writes the disagreement down commit by commit, and
+    refuses a file that is stale in either direction: a drifted commit the file does not name is a
+    disagreement being hidden, and a named commit that no longer drifts is a file describing a history
+    that is no longer this one.
+    """
+    out = []
+    if not isinstance(have, list):
+        return ["the drift file holds %r, not a list of commits" % (have,)]
+    h = {(e.get("sha"), e.get("round"), e.get("anchor")) for e in have if isinstance(e, dict)}
+    w = {(e.get("sha"), e.get("round"), e.get("anchor")) for e in want}
+    for sha, rnd, anc in sorted(w - h, key=lambda x: (str(x[1]), str(x[0]))):
+        out.append("%s: counted into round %s and frozen into main at round %s, and the file does not "
+                   "say so -- a disagreement between the two derivations is not allowed to go unwritten"
+                   % (sha, rnd, anc))
+    for sha, rnd, anc in sorted(h - w, key=lambda x: (str(x[1]), str(x[0]))):
+        out.append("%s: the file says round %s / round %s, and the log no longer reads that way -- a "
+                   "drift file that outlives its history is a claim about a tree that is not here"
+                   % (sha, rnd, anc))
+    keys = [(e.get("round"), e.get("sha")) for e in have if isinstance(e, dict)]
+    if keys != sorted(keys):
+        out.append("the drift file is not in round-then-sha order: two readers of the same history would "
+                   "produce two different files")
+    return out
+
+
 def measure(root=ROOT):
     seen = []
-    rounds = parse(git_log(root), seen)
+    logrows = []
+    rounds = parse(git_log(root), seen, logrows)
     if not rounds:
         raise SystemExit("no round seen in the log: the measurement would be an empty table")
     findings = [r for r in seen if "why" in r]
@@ -488,7 +613,19 @@ def measure(root=ROOT):
     # Round 65: the count gets a list. Sorted by round and then sha so that two readers of the same log
     # produce the same file byte for byte -- an order that depended on dict or log iteration would make
     # two honest renderings differ and turn a real disagreement into noise.
-    unnumbered = sorted([{"round": r["round"], "sha": r["sha"], "subject": r["subject"]}
+    boundary = boundary_rounds(logrows, root)
+    # The rows carry twelve characters of a sha, which is what a reader can match by eye; the derivation
+    # comes back keyed by the whole sha. The two are joined through an index that refuses to join on a
+    # prefix two commits share -- twelve characters is a convenience, not a guarantee, and binding an
+    # anchor to the wrong commit would be worse than having none.
+    short = {}
+    for full in boundary:
+        p = full[:12]
+        short[p] = boundary[full] if p not in short else None
+    boundary = short
+    unnumbered = sorted([{"round": r["round"], "sha": r["sha"], "subject": r["subject"],
+                          "anchor": (boundary.get(r["sha"]) or {}).get("round"),
+                          "why": (boundary.get(r["sha"]) or {}).get("why")}
                          for r in seen if r.get("by") == "none" and r.get("round") in closed_nums],
                         key=lambda e: (e["round"], e["sha"]))
     # A round is counted only once it is closed, i.e. once a later round has a commit. The round the
@@ -525,6 +662,18 @@ def measure(root=ROOT):
         # round; a reader cannot check a count except by trusting it, but can check a list one line at a
         # time against the log it came from.
         "unnumbered_list": unnumbered,
+        # Round 66: how many of those commits get a second derivation, and how many of the two derivations
+        # disagree. An anchored commit is one whose round no longer rests only on where it sits in the
+        # log; an unanchored one is a commit no census has frozen yet, which is a true statement about the
+        # open end of the history rather than a hole.
+        "unnumbered_anchor": {"anchored": sum(1 for e in unnumbered if e["anchor"] is not None),
+                              "unanchored": sum(1 for e in unnumbered if e["anchor"] is None)},
+        # Round 66: and where the two derivations disagree, here they are, commit by commit. The count
+        # alone would be the mistake round 65 named; the rows are what a reader can take to the census
+        # ledger and re-derive without trusting this file.
+        "boundary_drift": [{"sha": e["sha"], "subject": e["subject"], "round": e["round"],
+                            "anchor": e["anchor"], "why": e["why"]}
+                           for e in unnumbered if e["anchor"] is not None and e["anchor"] != e["round"]],
         # The instrument that produced these numbers has a reading of its own, taken when it last
         # changed. This file says which one, so a number here can always be traced to the record that
         # says where the instrument came from — and a file naming no record cannot be checked at all.
@@ -599,6 +748,14 @@ def check(root=ROOT, path=None):
     # written when the list would have been shorter is refused by the first line that differs rather than
     # by a number that happens to match.
     out.extend(unnumbered_problems(have.get("unnumbered_list"), (have.get("attribution") or {}).get("unnumbered")))
+    # Round 66: and the second derivation. A missing list is refused by name rather than read as "none
+    # drifted", because the shape of an absent file must never be an answer.
+    if "boundary_drift" not in have:
+        out.append("%s has no boundary_drift list: the commits whose two derivations disagree are not "
+                   "written down, so the reading says only how many of them were anchored"
+                   % os.path.relpath(path, root))
+    else:
+        out.extend(drift_problems(have.get("boundary_drift"), want["boundary_drift"]))
     if have.get("unnumbered_list") != want["unnumbered_list"]:
         h = have.get("unnumbered_list") or []
         w = want["unnumbered_list"]
@@ -657,6 +814,11 @@ def write(root=ROOT, path=None):
 
 def selftest():
     checks = []
+
+    def loop_boundaries(root):
+        rows = []
+        parse(git_log(root), None, rows)
+        return boundary_rounds(rows, root)
 
     def c(name, ok):
         checks.append((name, bool(ok)))
@@ -776,6 +938,21 @@ def selftest():
                            {"round": 63, "sha": "b", "subject": "y"}], 2))
     c("an entry that does not name a commit is refused",
       unnumbered_problems([{"round": 63, "sha": "", "subject": "x"}], 1))
+    # Round 66: the second derivation. A count of anchored commits is a promise that the commits which
+    # could not be anchored are named with a reason, and that a disagreement is written down rather than
+    # resolved by picking the more convenient of the two readings.
+    c("a drift entry the file does not name is refused, and so is one it names that no longer drifts",
+      drift_problems([], [{"sha": "a", "round": 37, "anchor": 41}])
+      and drift_problems([{"sha": "a", "round": 37, "anchor": 41}], [])
+      and not drift_problems([{"sha": "a", "round": 37, "anchor": 41}],
+                             [{"sha": "a", "round": 37, "anchor": 41}]))
+    c("a drift file in some other order is refused, so two readers cannot produce two files",
+      drift_problems([{"sha": "b", "round": 40, "anchor": 41},
+                      {"sha": "a", "round": 37, "anchor": 41}],
+                     [{"sha": "b", "round": 40, "anchor": 41},
+                      {"sha": "a", "round": 37, "anchor": 41}]))
+    c("a drift file that is not a list is refused rather than read as 'nothing drifted'",
+      drift_problems(None, []))
 
     import shutil
     import tempfile
@@ -913,6 +1090,47 @@ def selftest():
           all(str(v).strip() for v in SPANS.values()) and all(k >= TAIL_ORDER_FROM for k in SPANS))
         c("the tail counts the commits after the last work commit, and the renders among them",
           [(r["tail"], r["tail_renders"]) for r in dtail["rounds"]] == [(2, 1), (2, 1), (3, 2), (3, 2)])
+
+        # Round 66: the second derivation, proven on a repository whose census ledger names its rounds.
+        # The fixture is the same history as above, so a commit between the round-32 census and the
+        # round-33 census must come out as round 33 -- by ancestry, not by the date it carries.
+        os.makedirs(os.path.join(t, "publish"), exist_ok=True)
+        commit(t, "round 36: a round the ledger names, two rounds after the last one it names", 15)
+        commit(t, "census v36", 16)
+        commit(t, "round 37: opens after the last census the ledger names", 17)
+        shas = subprocess.run(["git", "rev-list", "--reverse", "--all"], cwd=t, capture_output=True,
+                              text=True, encoding="utf-8").stdout.split()
+        subjects = subprocess.run(["git", "log", "--reverse", "--format=%H%x1f%s"], cwd=t,
+                                  capture_output=True, text=True, encoding="utf-8").stdout.splitlines()
+        by_subject = {}
+        for line in subjects:
+            sha, subj = line.split("\x1f", 1)
+            by_subject.setdefault(subj, []).append(sha)
+        led = []
+        for n in (31, 32, 33, 34, 36):
+            led.append(json.dumps({"version": 100 + n, "by": "t", "files": 1,
+                                   "commit": by_subject["census v%d" % n][0],
+                                   "note": "round %d: the fixture froze here" % n,
+                                   "sha256": "0" * 64}))
+        # And a line whose note names no round at all: it is a census, but it does not say which round it
+        # closed, so it cannot narrow an interval and is not used as if it could.
+        led.append(json.dumps({"version": 200, "by": "t", "files": 1,
+                               "commit": by_subject["census v32"][0],
+                               "note": "the ledger says nothing about which round this closed",
+                               "sha256": "0" * 64}))
+        io.open(os.path.join(t, "publish", "ledger.jsonl"), "w", encoding="utf-8",
+                newline="\n").write("\n".join(led) + "\n")
+        b = loop_boundaries(t)
+        c("a commit is placed by the census that contains it, not by the date it carries",
+          b[by_subject["round 32: render the plan"][0]]["round"] == 32)
+        c("a commit after the last census the ledger names is unanchored with a reason, not guessed",
+          b[by_subject["round 37: opens after the last census the ledger names"][0]]["round"] is None
+          and "open end" in b[by_subject["round 37: opens after the last census the ledger names"][0]]["why"])
+        c("a ledger two rounds wide leaves the commits in it unanchored and says why",
+          b[by_subject["round 35: the next round opens"][0]]["round"] is None
+          and "rounds wide" in b[by_subject["round 35: the next round opens"][0]]["why"])
+        c("the two derivations disagree exactly where the history says they will",
+          b[by_subject["round 33: re-render the plan after it"][0]]["round"] == 34)
     finally:
         shutil.rmtree(d, ignore_errors=True)
 
