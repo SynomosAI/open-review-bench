@@ -4653,6 +4653,10 @@
         {
           "on": "2026-12-10",
           "why": "round 61: dispute.py passes the attempt log into the stamp check and the state records the asks, so every dispute rule that reads the state reads the deadline with it"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 61: the review scope records the verifier's extra fixture (71/71) and the rehearsal's finding that an optimistic attempt row is refused"
         }
       ],
       "id": "R113",
