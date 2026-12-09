@@ -2911,6 +2911,10 @@
         {
           "on": "2026-12-10",
           "why": "round 64: loop.py reads the round from the `Round:` trailer git parses instead of the subject, refuses a commit that says its round twice and differently, publishes which source gave each commit its round, and requires the split to add up to the commits"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 65: loop.py publishes the commits behind the unnumbered count, in an order two readers reproduce, and refuses a file that keeps the total while losing a line"
         }
       ],
       "id": "R79",
@@ -2918,7 +2922,7 @@
       "requirement": "Two rounds in a row ended with the same next step: measure the commit, re-sign, re-freeze, re-render cycle. Neither measured it, because the measuring is what the cycle eats. release/loop.py reads the git log, groups commits by the round in their subject, and classifies each one as work or as overhead (bind, freeze, census, render). The file it writes is checked against the log on every run, so a number that stops being true stops being shipped",
       "review_scope": "eighteen self-checks: the classifier on the subjects it was written for; a round number inside a parenthesis not starting a round; a census commit attaching to the round it closes; overhead as the commits that only move bytes; seconds as the span; a real repository built commit by commit and measured; a commit inside the open round not invalidating the file; the closed round then appearing as missing; a closed round becoming checkable; an edited closed round refused; a missing file refused; two census freezes in round 29 refused by name; the exempt rounds listed in the tool; the per-kind totals adding up to the commit count; and the tail, the commits after the last work commit in a round, counted and popped so the list does not land on disk. The render plan runs --check and --emit",
       "reviewed_on": "2026-12-10",
-      "sha256": "b176e302a5fa2146db7fa8403c5231052892fd67134485b60931afc0bf44fb00",
+      "sha256": "8cee22f59e14bd8505f2dab24e77dfe42d11ffca52931547d75ee4132f93608f",
       "status": "EXPERIMENTAL",
       "task": "what the round costs is counted, not remembered",
       "verdict": "UNVERIFIED",
@@ -3000,6 +3004,10 @@
         {
           "on": "2026-12-10",
           "why": "round 64: loop.py reads the round from the `Round:` trailer git parses instead of the subject, refuses a commit that says its round twice and differently, publishes which source gave each commit its round, and requires the split to add up to the commits"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 65: loop.py publishes the commits behind the unnumbered count, in an order two readers reproduce, and refuses a file that keeps the total while losing a line"
         }
       ],
       "id": "R80",
@@ -3007,7 +3015,7 @@
       "requirement": "release/loop.py reads the log and refuses a closed round, from round 29 on, that carries more than one census commit, naming the round and the count. A census says the tree is this, at this commit; a second freeze in the same round means the first was taken while the tree still had changes coming, and each early freeze costs a commit and a render. The rounds before the rule are exempt by number with a written reason, in the tool, so the amnesty is auditable rather than implied",
       "review_scope": "proven on a repository built commit by commit in a temporary directory: round 29 with two census commits is refused by name, the same history with one census commit passes, and the exemption list is asserted to carry the six rounds it names. On the real tree the rule reports 0 problems, because no closed round is at 29 or above yet",
       "reviewed_on": "2026-12-10",
-      "sha256": "b176e302a5fa2146db7fa8403c5231052892fd67134485b60931afc0bf44fb00",
+      "sha256": "8cee22f59e14bd8505f2dab24e77dfe42d11ffca52931547d75ee4132f93608f",
       "status": "EXPERIMENTAL",
       "task": "a census frozen twice in one round was frozen once too early",
       "verdict": "UNVERIFIED",
@@ -3098,6 +3106,10 @@
         {
           "on": "2026-12-10",
           "why": "round 64: loop.py reads the round from the `Round:` trailer git parses instead of the subject, refuses a commit that says its round twice and differently, publishes which source gave each commit its round, and requires the split to add up to the commits"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 65: loop.py publishes the commits behind the unnumbered count, in an order two readers reproduce, and refuses a file that keeps the total while losing a line"
         }
       ],
       "id": "R82",
@@ -3105,7 +3117,7 @@
       "requirement": "Round 31 counted 31 of 126 overhead commits as tail — commits after the last work commit in their round — and wrote the number down; a number nobody enforces only describes the waste. The first rule written for it, 'refuse a render after the last work commit', refused its own round: work, then bind (re-signing changes a core asset, so the IP matrix goes stale), then render, then census is not waste. The rule that survived is that the census closes the round: from round 32, release/loop.py refuses a closed round that carries any commit after its last census, naming the round and the count. A census says the tree is this, at this commit, so a commit behind it makes that false one commit later and buys a second freeze and another render. Rounds before 32 are not judged, and the threshold is a number in the tool rather than a list of forgiven rounds, so the amnesty ends by itself",
       "review_scope": "proven on a repository built commit by commit in a temporary directory: round 33 with a commit after its census is refused by name with its count; round 32, which renders after the bind and before the census, is not refused; round 31, with the same shape before the rule, is not judged; and the tail is asserted to carry both the commit count and the number of renders inside it. Self-checks 22 -> 26. On the real tree the rule reports 0 problems, because every closed round is below 32",
       "reviewed_on": "2026-12-10",
-      "sha256": "b176e302a5fa2146db7fa8403c5231052892fd67134485b60931afc0bf44fb00",
+      "sha256": "8cee22f59e14bd8505f2dab24e77dfe42d11ffca52931547d75ee4132f93608f",
       "status": "EXPERIMENTAL",
       "task": "the tail was measured for a round, then left unenforced",
       "verdict": "UNVERIFIED",
@@ -3208,6 +3220,10 @@
         {
           "on": "2026-12-10",
           "why": "round 64: loop.py reads the round from the `Round:` trailer git parses instead of the subject, refuses a commit that says its round twice and differently, publishes which source gave each commit its round, and requires the split to add up to the commits"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 65: loop.py publishes the commits behind the unnumbered count, in an order two readers reproduce, and refuses a file that keeps the total while losing a line"
         }
       ],
       "id": "R84",
@@ -3215,7 +3231,7 @@
       "requirement": "Every reading of the loop cost so far classified a commit by searching its whole subject for a keyword. Round 33 read the log and found the consequence: 90 subjects mention the census, 15 name it as the act, and the unanchored reading counted all 90 as freezes — 63.3% overhead where the anchored reading gives 43.7% on the same 20 closed rounds. release/loop.py now reads a commit as the act its subject begins with ('round NN kind:' or a leading 'census'), keeps the keyword reading only as a fallback for subjects that do not follow the convention, and treats 'freeze census vNNN' as a census freeze, because that is the commit that writes the inventory and it is what the census-once rule has to count",
       "review_scope": "twenty-eight self-checks, three of them new: a work subject that mentions the census is not a census; a render subject that names a render mid-sentence is still the act it begins with; and the census-once rule still sees the round that froze twice. Re-reading the whole log moved the file from 62.5% to 43.7% overhead with the same commits, which is the size of the previous error",
       "reviewed_on": "2026-12-10",
-      "sha256": "b176e302a5fa2146db7fa8403c5231052892fd67134485b60931afc0bf44fb00",
+      "sha256": "8cee22f59e14bd8505f2dab24e77dfe42d11ffca52931547d75ee4132f93608f",
       "status": "EXPERIMENTAL",
       "task": "the overhead share was measured by looking for words anywhere in a commit subject",
       "verdict": "UNVERIFIED",
@@ -3334,6 +3350,10 @@
         {
           "on": "2026-12-10",
           "why": "round 64: loop.py reads the round from the `Round:` trailer git parses instead of the subject, refuses a commit that says its round twice and differently, publishes which source gave each commit its round, and requires the split to add up to the commits"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 65: loop.py publishes the commits behind the unnumbered count, in an order two readers reproduce, and refuses a file that keeps the total while losing a line"
         }
       ],
       "id": "R86",
@@ -3341,7 +3361,7 @@
       "requirement": "Round 34 made a change of classifier a recorded comparison, but the file that carries the numbers — publish/release-loop.json — was still re-rendered every round with no link to any record: a reader could see 44.2% and had no way to learn which instrument produced it or whether that instrument's own reading had been taken. Now measure() writes rendered_by {record, taken_at, instrument} into the file, taken from the last record in release/rereads.jsonl, and --check refuses a published file that names no record, names a record that is not in the file, or names a record older than the last one — that last case is a file rendered before the instrument's reading changed. The record's shape and its id are imported from release/reread.py rather than re-defined here, because round 33 paid for one rule written twice",
       "review_scope": "the file now carries rendered_by (record id, the commit the reading was taken at, and the instrument's sha256); three refusals proven by hand on this tree — no record named, a name that is not in the record file, and a name older than the last record; the id is the record's own content hashed with the id left out, so a reader of the JSON and a reader of the line both get the same name; 29 self-checks still pass and the count is unchanged, because the rule is checked against the tree rather than in a fixture",
       "reviewed_on": "2026-12-10",
-      "sha256": "b176e302a5fa2146db7fa8403c5231052892fd67134485b60931afc0bf44fb00",
+      "sha256": "8cee22f59e14bd8505f2dab24e77dfe42d11ffca52931547d75ee4132f93608f",
       "status": "EXPERIMENTAL",
       "task": "release-loop.json is rewritten every round, so the one number a reader is most likely to quote was the one number with nothing behind it",
       "verdict": "UNVERIFIED",
@@ -4823,6 +4843,10 @@
         {
           "on": "2026-12-10",
           "why": "round 64: loop.py reads the round from the `Round:` trailer git parses instead of the subject, refuses a commit that says its round twice and differently, publishes which source gave each commit its round, and requires the split to add up to the commits"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 65: loop.py publishes the commits behind the unnumbered count, in an order two readers reproduce, and refuses a file that keeps the total while losing a line"
         }
       ],
       "id": "R115",
@@ -4830,7 +4854,7 @@
       "requirement": "release/loop.py strips the one prefix Conventional Commits defines -- `type(scope)!: ` -- and anchors the round number at the start of what follows, so a round whose every subject is written as `feat(x): round N - ...` is its own round with its own census, and its commits are not counted behind the round before it. It does not search anywhere in the subject: a round number inside a scope, or in a parenthesis mid-subject, still starts nothing. classify() reads the same stripped description, so `chore(publish): round 53 - census v201` is a census and not work. `re-sign` is added to the verb table, because every re-sign in the history had been counted as work by a keyword fallback that is only consulted when the subject does not begin with a round number. Round 52's after-census excuse is retired with its reason in place of a deletion, and the two rounds the recount can now see and judge -- 56 and 60 -- are recorded in the tables that own their gates",
       "review_scope": "loop.py self-test 31 -> 37/37 (adds: a round number after a prefix starts that round; a prefix without a number invents none; a number inside a scope is not a start; the mid-subject parenthesis is still not one; the kind is read after the prefix; and the two excuses sit in the tables their gates consult), rehearsal 13/13, and the recount itself: 28 -> 37 closed rounds, 41.9% -> 46.2% overhead on the same 461 commits, tail 43 -> 60",
       "reviewed_on": "2026-12-10",
-      "sha256": "b176e302a5fa2146db7fa8403c5231052892fd67134485b60931afc0bf44fb00",
+      "sha256": "8cee22f59e14bd8505f2dab24e77dfe42d11ffca52931547d75ee4132f93608f",
       "status": "EXPERIMENTAL",
       "task": "round 62 recorded a fault in the loop measurement rather than in a round: round 53 wrote `feat(dispute): round 53 - ...`, the round number sat after the colon a public convention defines, and the counter was anchored at the start of the line, so eighty commits were counted behind round 52's census and a gate fired against a round that had done nothing wrong. The excuse entry said the fix was to widen the anchor, and that widening it would renumber every round after 52",
       "verdict": "UNVERIFIED",
@@ -4844,6 +4868,10 @@
         {
           "on": "2026-12-10",
           "why": "round 64: the round boundary moves from a regular expression over the subject into the trailer block git parses; disagreement is refused or written down, never averaged; the split must add up to the commits"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 65: loop.py publishes the commits behind the unnumbered count, in an order two readers reproduce, and refuses a file that keeps the total while losing a line"
         }
       ],
       "id": "R116",
@@ -4851,11 +4879,32 @@
       "requirement": "Every round's commits carry `Round: N` in the trailer block, and release/loop.py reads that field through git -- `%(trailers:key=Round,valueonly,separator=%x1F)`, which git-log(1) documents as case-insensitive, with a trailing colon optional, and with `only` implied, so the field can hold nothing that was not asked for. The trailer is read first and the subject second, and the file says which source gave each commit its round: `attribution` counts `by_footer`, `by_subject` and `unnumbered` over closed rounds and lists the disagreements. A commit whose subject and trailer disagree is refused by name rather than resolved; so is a commit carrying two differing Round trailers, and one whose Round value is not a number. A commit with neither is counted into the round it falls in and marked unnumbered, never guessed at. The three counts must add up to the commit count they are printed beside, or the file is refused. The log is read as records terminated by RS (0x1e), not as lines, so a footer value containing a newline cannot split one commit into two",
       "review_scope": "loop.py self-test 37 -> 48/48 (adds: a Round trailer starts a round the subject never named; the trailer wins over a contradicting subject and the contradiction is written down; two differing trailers are refused, not averaged; a non-numeric trailer is refused by name; a commit with neither is left out rather than guessed at; the key is matched case-insensitively; a bare value is read the way valueonly emits it; an unnumbered commit is attributed to the round it is counted in; an attribution that does not add up is refused; a newline in a footer value does not split the record; two trailers joined by the value separator are both read), and the attribution itself: 352 + 118 + 0 = 470",
       "reviewed_on": "2026-12-10",
-      "sha256": "b176e302a5fa2146db7fa8403c5231052892fd67134485b60931afc0bf44fb00",
+      "sha256": "8cee22f59e14bd8505f2dab24e77dfe42d11ffca52931547d75ee4132f93608f",
       "status": "EXPERIMENTAL",
       "task": "round 63 repaired the reading of a commit subject and the count moved 28 -> 38 closed rounds. The repair was still a regular expression over free text: nothing in git promised a round number would be in a subject, nothing stopped a subject from carrying one for another reason, and no two readers had to agree on where it ended. The file said so in its own header and did nothing about it for sixty-three rounds",
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator, this machine: 39 closed rounds, 470 commits, 46.2% overhead, 63 commits after the last work commit, and the attribution by_footer 0 / by_subject 352 / unnumbered 118 / disagreements 0, recomputed from the same git log; a forty-eight-check self-test drives the trailer's eight failure modes against fixtures written in the shape git actually emits. No outside party has re-run the measurement",
+      "verified_on": "2026-12-10"
+    },
+    {
+      "command": "python release/loop.py --check",
+      "deliverable": "release/loop.py",
+      "history": [
+        {
+          "on": "2026-12-10",
+          "why": "round 65: the count gets a list, the list is ordered so two renderings agree, and a file that keeps the total while losing a line is refused"
+        }
+      ],
+      "id": "R117",
+      "outcome": "O4",
+      "requirement": "`publish/release-loop.json` carries `unnumbered_list`: every commit counted into a closed round that names no round anywhere, with the round it fell into, its sha and its subject, sorted by round then sha so that two honest renderings of the same log produce the same bytes. `check()` refuses by name a count with no list, a list whose length is not the count, an entry that does not name a round, commit and subject, and a list in another order; and it compares the list to the log line by line, so a file that keeps the total and drops a commit is refused by the line that is missing rather than by a sum that still adds up. The list makes the unnamed commits visible; it does not give them round numbers and does not shorten `by_subject`",
+      "review_scope": "loop.py self-test 48 -> 53/53 (adds: a count with no list is refused; a list in another order is refused; an entry that names no commit is refused; the fixture's list matches its count entry for entry; a list that drops one commit is refused although the count still adds up), and the first non-zero by_footer the project has had: 5, because round 64 had to close before the trailer it introduced could be counted",
+      "reviewed_on": "2026-12-10",
+      "sha256": "8cee22f59e14bd8505f2dab24e77dfe42d11ffca52931547d75ee4132f93608f",
+      "status": "EXPERIMENTAL",
+      "task": "round 64 ended by printing `unnumbered 118`: 118 of the 470 closed-round commits name no round anywhere and are counted only by their position between two numbered commits. A count can only be checked by trusting it, and this project has spent sixty-four rounds refusing exactly that",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine: 40 closed rounds, 475 commits, 45.9% overhead, 64 commits after the last work commit, attribution by_footer 5 / by_subject 352 / unnumbered 118 / disagreements 0, and a 118-entry list whose length is the count, recomputed from the same git log; a fifty-three-check self-test drives the four refusals and the tampered-list case on a temporary repository. No outside party has re-run the measurement",
       "verified_on": "2026-12-10"
     }
   ],

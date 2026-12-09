@@ -509,3 +509,18 @@ Disagreement is reported, not resolved. Two `Round` trailers that differ, a trai
 a subject that contradicts its own trailer all produce a named refusal or a written finding; the instrument
 does not choose and does not average. This is the same rule the rest of this file runs on -- a claim that
 cannot be checked is not made more checkable by being made quieter.
+
+## Round 65 - a count of unnamed commits now comes with the commits
+
+`unnumbered 118` was a total with nothing behind it. The file now publishes `unnumbered_list`: every commit
+counted into a closed round that names no round anywhere, with its round, its sha and its subject, sorted by
+round and then sha so that two honest renderings produce the same bytes. 118 entries, 475 commits over 40
+closed rounds, and the attribution `by_footer` 5 / `by_subject` 352 / `unnumbered` 118 / disagreements 0 -- the
+first non-zero `by_footer` in the project, because round 64 had to close before the trailer it introduced
+could be counted.
+
+A count with no list, a list whose length is not the count, an entry that names no round or commit, a list in
+another order: each is refused by name. `check()` compares the list to the log line by line, so a file that
+keeps the total and drops one commit is refused by the missing line rather than by a sum that still adds up.
+That is the same rule this file has run on since round 37 -- a number that cannot be recomputed is not a
+number -- applied one level down, to the 118 commits that have no round number to recompute from.

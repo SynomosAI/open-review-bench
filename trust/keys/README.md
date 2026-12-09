@@ -250,3 +250,15 @@ The measurement prints where each closed-round commit got its round: `by_footer`
 and the 118 are commits that never named a round and were counted by position alone. A trailer is not a
 signature and this round claims nothing about who wrote one; it claims only that the slot exists, that git
 parses it the same way for everyone, and that the count now says how much of itself still depends on prose.
+
+## The list behind the count
+
+`publish/release-loop.json` carries `unnumbered_list`: the commits counted into closed rounds that name no
+round anywhere, each with its round, sha and subject, sorted by round then sha. It is 118 entries over 475
+closed-round commits. Nothing here is signed and nothing is claimed about who wrote these commits -- what is
+claimed is narrower and checkable: the count and the list are the same set, the list is in an order two
+readers would reproduce, and `check()` compares it to the log line by line rather than to its own total.
+
+The attribution beside it reads `by_footer` 5, `by_subject` 352, `unnumbered` 118, disagreements 0. The 5 is
+the first non-zero the footer count has had: round 64 introduced the trailer and could not be in the table it
+made, so it appears only now that round 65 has closed it.

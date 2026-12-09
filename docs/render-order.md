@@ -1529,3 +1529,50 @@ terminated with `%x1e` and regrouped by field.
 It does not make a subject that lies countable. And `by_footer` is 0 in this file because the file is measured
 over closed rounds only -- the round in which the trailer arrived is by definition still moving, so the first
 commit carrying a trailer is exactly the one that cannot be in the table it made.
+
+## Round 65 -- the count of unnamed commits gets the commits
+
+Round 64 ended on `unnumbered 118`, and that was a total, not a reading. A reader can check a list line by line
+against the log it came from; the only way to check a count is to trust it, which is the thing sixty-four
+rounds have been spent refusing to do. So the number now arrives with the commits behind it:
+
+```
+"unnumbered_list": [
+  {"round": 15, "sha": "a59adaf83ac8", "subject": "record: issue #31"},
+  {"round": 16, "sha": "296e116d1f5e", "subject": "bench: report template and auto-record script"},
+  ... 118 entries
+]
+```
+
+Every commit counted into a closed round that names no round anywhere, with the round it fell into, its sha,
+and what its subject says. Sorted by round and then sha, because two honest renderings of the same log have to
+produce the same file -- an order that depended on iteration would turn agreement into noise, and a diff
+between two readers would stop meaning anything.
+
+**What is refused, and why each refusal is a different failure.** A count with no list, or a list whose length
+is not the count: one of the two is wrong and the file does not say which, so neither is published. An entry
+that does not name a round, a commit and a subject: an entry that cannot be looked up is not evidence. A list
+in some other order: the file would not be reproducible. And `check()` compares the list to the log line by
+line, so a file that keeps the total and drops one commit is caught by the line that is missing -- the
+self-test proves exactly that, by deleting the last entry and leaving the count alone.
+
+**The number moved because the round before it closed.** The trailer arrived in round 64, so round 64 could not
+be in the table it made; this round closes it and the attribution now reads:
+
+| source | commits |
+|---|---|
+| `by_footer` | 5 |
+| `by_subject` | 352 |
+| `unnumbered` | 118 |
+| disagreements | 0 |
+
+That is 475 commits over 40 closed rounds, and `by_footer` is the first non-zero it has ever been. It will
+never be large: it counts only the rounds that were written after the trailer existed, and nothing in this
+project rewrites the 475 commits that came before. What a reader gets is not a bigger number but a checkable
+one -- 5 commits that can be verified without reading a single sentence, 352 that need the sentence, 118 that
+have no sentence to read at all, and now a list for those 118.
+
+**What this still does not do.** It does not give the 118 their rounds back: a commit that named no round is
+still counted by position, and the list makes that visible rather than fixing it. It does not shorten
+`by_subject`. And the list is a reading of subjects it does not own -- a subject that lies about its work is
+still listed with the lie in it, which is the honest way to list it.
