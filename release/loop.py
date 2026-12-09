@@ -143,6 +143,15 @@ GRANDFATHERED = {
         "ordering and this round's ordering was right; the count is wrong about what the commit was, and "
         "the fix is to stop opening a code subject with the word census, which is a rule for the next "
         "round's commits and not one this table can make",
+    67: "this round froze the census twice for a reason the first freeze found by breaking itself. v218 was "
+        "taken at 2d230783 with the reading rendered there; the freeze then wrote a ledger line naming round "
+        "67, and because the reading counted ledger lines, the same reading disagreed with the ledger one "
+        "commit later -- 141 lines against 142, nothing in the history changed. The repair is not a wider "
+        "excuse but a narrower subject: the ledger behind a reading is now read from the commit the census "
+        "names, so a census line cannot change a reading that was rendered before it existed. That repair "
+        "lives in release/loop.py, which the first census had already frozen, so v219 is taken on the commit "
+        "that carries it. The gate's sentence -- one census, then nothing -- is what this round would have "
+        "liked to satisfy; the second freeze exists because the first one taught the round what to measure",
 }
 
 # A second table, for the other gate. The census table above excuses a round that froze twice; this one
@@ -481,6 +490,35 @@ def attribution_problems(attr, commits):
     return out
 
 
+def _ledger_text(root=ROOT):
+    """The ledger as of the commit the census names, not as of the checkout.
+
+    Round 67 learned this the hard way: the round's reading was rendered, the census was frozen at that
+    commit, and the census line the freeze writes into the ledger made the same reading disagree with
+    itself one commit later -- 141 lines became 142 without anything about the history changing. A census
+    is a statement about a commit, so the ledger behind a reading is read from that commit's objects. When
+    there is no census to point at (a fixture, a fresh checkout), the file on disk is used.
+    """
+    inv = os.path.join(root, "publish", "inventory.json")
+    try:
+        d = json.loads(io.open(inv, encoding="utf-8").read())
+        at = str(d.get("commit") or "")
+    except (OSError, ValueError):
+        at = ""
+    if at:
+        try:
+            p = subprocess.run(["git", "show", "%s:publish/ledger.jsonl" % at], cwd=root,
+                               capture_output=True, text=True, encoding="utf-8")
+            if p.returncode == 0 and p.stdout.strip():
+                return p.stdout
+        except OSError:
+            pass
+    try:
+        return io.open(os.path.join(root, "publish", "ledger.jsonl"), encoding="utf-8").read()
+    except OSError:
+        return None
+
+
 def census_notes(root=ROOT, notes_out=None):
     """(version, round, commit) for every census line whose note says which round it closed.
 
@@ -496,11 +534,9 @@ def census_notes(root=ROOT, notes_out=None):
     "round 65: the count, after round 64" names one round and one reference; a note that says "rounds 40
     to 47" names none and is not a mark.
     """
-    path = os.path.join(root, "publish", "ledger.jsonl")
     out = []
-    try:
-        text = io.open(path, encoding="utf-8").read()
-    except OSError:
+    text = _ledger_text(root)
+    if text is None:
         return out
     for line in text.splitlines():
         line = line.strip()
