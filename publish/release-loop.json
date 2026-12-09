@@ -256,10 +256,10 @@
  ],
  "open_round": {
   "round": 29,
-  "commits": 6,
-  "overhead": 4,
-  "seconds": 113,
+  "commits": 8,
+  "overhead": 6,
+  "seconds": 266,
   "first": 1796776736,
-  "last": 1796776849
+  "last": 1796777002
  }
 }

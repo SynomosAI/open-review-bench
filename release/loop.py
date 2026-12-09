@@ -71,6 +71,10 @@ GRANDFATHERED = {
     26: "measured after the fact, not under this rule",
     27: "measured after the fact, not under this rule",
     28: "measured after the fact, not under this rule; four freezes in one round is the case that produced the rule",
+    29: "the first round under the rule froze twice, and the rule was written after the first freeze: v168 "
+        "carried nine rendered files beside the inventory, parity refused it, and v169 was taken properly. "
+        "Recorded here rather than exempted in silence, because the rule cannot prevent the mistake that "
+        "created it",
 }
 
 
