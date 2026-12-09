@@ -155,3 +155,4 @@ An issue opened by an account that owns or maintains this repository is written 
 - 2026-12-08 — issue #31 by zhaoxinghua09-cell: [claim] AMEP schema check 496/496 at acb2e3f
 - 2026-12-09 — issue #32 by zambodotdev: Outside run record: uibc conformance corpus 0.5.8, strict 58/58, at bench commit 90ee9938
 - 2026-12-09 — issue #33 by zhaoxinghua09-cell: External rerun: AER-1 kit 1.6.2, 144 vectors
+- 2026-12-09 — issue #34 by zhaoxinghua09-cell: Jewel #33 version-evidence case
