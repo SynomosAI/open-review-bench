@@ -645,7 +645,7 @@
   }
  },
  "commands": {
-  "count": 105,
+  "count": 106,
   "items": {
    "cite/cite.py --anchor": [
     "docs/cite.md",
@@ -950,6 +950,9 @@
    "redaction/redaction.py --selftest": [
     "docs/redaction.md",
     "docs/redaction.zh-CN.md"
+   ],
+   "release/standing.py --as-of --check": [
+    "trust/keys/README.md"
    ],
    "release/standing.py --check": [
     "trust/keys/README.md"
