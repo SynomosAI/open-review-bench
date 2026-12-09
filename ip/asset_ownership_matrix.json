@@ -1,11 +1,11 @@
 {
  "note": "One row per tracked file: what class it is in, what licence it carries, who first committed it, and for generated files the command that wrote it. Rendered by `python ip/ip.py --render`; --check refuses a stale copy.",
- "files": 689,
+ "files": 690,
  "by_kind": {
   "generated": 42,
   "licence": 1,
   "manifest": 1,
-  "original": 645
+  "original": 646
  },
  "rows": [
   {
@@ -3207,6 +3207,13 @@
   },
   {
    "path": "redaction/redaction.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "release/dispute-intake.py",
    "kind": "original",
    "licence": "MIT",
    "author": "Steven Zhao",
