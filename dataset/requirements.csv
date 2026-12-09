@@ -72,7 +72,7 @@ R70,cite/cite.py,6f251b29cb1de5033abb618540a584bbb1a5376c79128075bab5fcbd196c372
 R71,cite/chain.py,000b772f211b567cf925f2e4af28c88eaf96bbff0c60fdbb552fdd0f6d5b0698,UNVERIFIED,python cite/chain.py --check
 R72,records/merkle.py,715b713e4a78b87da616da54629b025973b6b8a75ee30bc50011dd9b1d36f5b0,UNVERIFIED,python records/merkle.py --selftest
 R73,preflight.py,f763bb9a8539bc1a9839db26916ca690a61e915b47399ad5720eaea63dfb1772,UNVERIFIED,python preflight.py --selftest
-R74,converge.py,aeaf532792a8b25883f0a9fb5b2d313e21f588859d14f2bd21e934ef47c74ee7,UNVERIFIED,python converge.py --selftest
+R74,converge.py,8dd7f33e24d14667531506eb10d2207f709ad388283674507c0b763aac4b08c9,UNVERIFIED,python converge.py --selftest
 R75,cite/cite.py,6f251b29cb1de5033abb618540a584bbb1a5376c79128075bab5fcbd196c3726,UNVERIFIED,python cite/cite.py --selftest
 R76,converge.py,aeaf532792a8b25883f0a9fb5b2d313e21f588859d14f2bd21e934ef47c74ee7,UNVERIFIED,python converge.py --selftest
 R77,reports/sign.py,0e46ef736fd343ce1fc5c60d399bd830abfa05ba053c7835ee574f8597879078,UNVERIFIED,python reports/sign.py --verify reports/ORB-REPORT-0001.json
