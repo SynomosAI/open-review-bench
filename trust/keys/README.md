@@ -225,7 +225,7 @@ is unsigned. The tokens, not this account, are the evidence about time.
 `publish/release-loop.json` is a reading of commit subjects: which round each commit belongs to, what kind of
 act it was, and what share of the loop was overhead. Round 63 widened the reader to strip a conventional-commit
 prefix (`feat(dispute): `, `chore(census): `) and look for the round number after it. Re-taken, the same log
-reads **37 closed rounds, 461 commits, 46.2% overhead**, where it read 28 rounds and 41.9% before: nine rounds
+reads **38 closed rounds, 466 commits, 46.1% overhead**, where it read 28 rounds and 41.9% before: nine rounds
 were invisible, and every `re-sign` had been counted as work.
 
 Two rounds are named in the tool's own tables because the recount can now see them and their gates fail: round

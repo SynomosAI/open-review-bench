@@ -478,10 +478,10 @@ again at what follows it.
 
 The recount moves the published numbers, and that is the point of publishing them:
 
-- closed rounds **28 -> 37**: rounds 48 and 51 to 61 were in the log all along, invisible
-- overhead **41.9% -> 46.2%** on the same 461 commits, because `re-sign` was never in the verb table and every
+- closed rounds **28 -> 38**: rounds 48 and 51 to 62 were in the log all along, invisible
+- overhead **41.9% -> 46.1%** on the same history, because `re-sign` was never in the verb table and every
   re-sign had been counted as work
-- commits after the last work commit **43 -> 60**
+- commits after the last work commit **43 -> 61**
 
 Two rounds the recount can now see do not pass their gates, and both are recorded where their gate lives
 rather than forgiven: round 56 has four renders behind its census, round 60 froze the census twice after a fix

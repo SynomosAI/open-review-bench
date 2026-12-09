@@ -1402,7 +1402,7 @@ the anchor, and that it would renumber every round after 52. This is that round.
 subject: round 35 is the standing proof of why not (`validity: ... (v2.3, round 35)` once swallowed every
 census after it). The prefix list is the conventional one, and it is deliberately short.
 
-**What the recount found.** Twenty-eight closed rounds became **thirty-seven**. Rounds 48 and 51 to 61 were
+**What the recount found.** Twenty-eight closed rounds became **thirty-eight**. Rounds 48 and 51 to 61 were
 always in the log, each with its own commits, censuses and renders; they had simply been invisible, folded into
 the round before them. Being visible is not free: the gates ran on them for the first time, and two rounds
 failed.
@@ -1421,23 +1421,24 @@ its census, and keeping an excuse there would have made the table a list of thin
 function. `VERBS` mapped `bind`, `rebind`, `render`, `re-render`, `freeze` and `census`; it did not map
 `re-sign`, though `BIND` (the keyword fallback) does. The fallback is only consulted when the subject does *not*
 begin with a round number, which it always does, so **every re-sign in the history counted as work**. Overhead
-moves from **41.9% to 46.2%** on the same 461 commits with the same round boundaries: 248 work and 47 bind,
+moves from **41.9% to 46.1%** on the same commits with the same round boundaries: 251 work and 48 bind,
 against 264 and 31 before. Only one direction was ever possible -- the measurement understated the thing it
 exists to measure.
 
-**And the tail got bigger, not smaller.** Sixty overhead commits came after the last work commit in their
+**And the tail got bigger, not smaller.** Sixty-one overhead commits came after the last work commit in their
 round, against forty-three when the instrument could see twenty-eight rounds. Nine rounds' worth of ordering has
 been sitting in the log unmeasured; discovering it does not add a single commit.
 
 **What did not change, and should not.** Rounds 38 to 47 and rounds 49 and 50 named no round anywhere in their
 subjects -- not before a colon, not after one. No parser can recover a number that is not in the log, so the
-span stays, now with a sentence saying what round 63 could and could not see. The commit count is unchanged at
-461; a recount that moved the total would have meant the fix had changed the history instead of the reading.
+span stays, now with a sentence saying what round 63 could and could not see. The commit total is 466, five more than the 461 the instrument read before -- and those five are round 62's
+own commits, which entered the count when round 63's first commit closed it. Not one commit was added;
+round 62 simply stopped being the open round.
 
 **Numbers.** `release/loop.py` self-test **37/37** (adds: a prefix plus a number starts that round; a prefix
 without a number invents none; a number inside a scope is not a start; the mid-subject parenthesis is still not
 one; the kind is read after the prefix; and the two excuses sit in the tables their gates consult);
-rehearsal **13/13**; rounds **37**, commits **461**, overhead **46.2%**, tail **60**; `converge.py --check` 18
+rehearsal **13/13**; rounds **38**, commits **466**, overhead **46.1%**, tail **61**; `converge.py --check` 18
 steps green.
 
 **The nearest neighbours.** Conventional Commits 1.0.0 is the grammar this round had to read: "Commits MUST be
