@@ -61,6 +61,33 @@ def malformed(rows):
 
 ANSWER_FIELDS = ("answered_by", "answered_on", "answered_as_of", "why", "claim_sha256", "led_to")
 
+# The three fields an answer is signed over. `answered_by` is a name somebody typed; a name is what a
+# signature is for, and until now nothing here distinguished "Jane answered" from "someone wrote Jane".
+SIGNED_FIELDS = ("claim_sha256", "led_to", "answered_on")
+
+
+def canonical_led(led):
+    """Pure: what an answer says it led to, in one line a signature can cover."""
+    if isinstance(led, dict):
+        return "git:%s:%s:+%s/-%s@%s" % (str(led.get("commit", "")).strip(),
+                                        str(led.get("file", "")).strip().replace("\\", "/"),
+                                        led.get("added"), led.get("removed"),
+                                        str(led.get("file_sha", "")).strip())
+    if isinstance(led, str) and led.startswith("none:"):
+        return "none:" + led.split("none:", 1)[1].strip()
+    return "other:" + str(led or "").strip()
+
+
+def answer_message(row):
+    """Pure: the exact bytes an answer is signed over -- three fields, in this order, pipe-separated.
+
+    Not the whole line: a signature over the line would have to be re-made every time anything else
+    about it was touched, and the fields a reader checks are these three. The signature says these
+    three values were the ones the signer put there; it does not say the answer is right.
+    """
+    return "%s|%s|%s" % (str(row.get("claim_sha256", "")).strip(), canonical_led(row.get("led_to")),
+                         str(row.get("answered_on", "")).strip())
+
 
 def settled_problems(rows):
     """Pure: settling is a claim about the dispute, so it needs an author and the complaint it answered."""
@@ -180,6 +207,63 @@ def led_to_problems(rows, changes, facts=None):
     return out
 
 
+def signer_module():
+    """The repository's one implementation of key identity, loaded from reports/sign.py.
+
+    Not copied: a second key_id() would let the two halves disagree about which key is published, and
+    the disagreement would look like a forged signature.
+    """
+    import importlib.util
+    path = os.path.join(ROOT, "reports", "sign.py")
+    spec = importlib.util.spec_from_file_location("orb_report_sign", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def verify_published(row, rec):
+    """(ok, why): the answer's signature holds, over this answer, and names the key we publish.
+
+    Needs the public key only. CI holds that and never the private half, so a run here can refuse an
+    unsigned answer and cannot produce a signed one.
+    """
+    import base64
+    from cryptography.exceptions import InvalidSignature
+    sign = signer_module()
+    pub, kid = sign.load_public()
+    if rec.get("alg") != "ed25519":
+        return False, "the signature says alg %r, and the only thing this file can check is ed25519" % rec.get("alg")
+    if rec.get("key_id") != kid:
+        return False, ("the signature names %r while the published key is %r: an answer signed by a key "
+                       "we do not publish is a name, not a fact" % (rec.get("key_id"), kid))
+    msg = answer_message(row).encode("utf-8")
+    try:
+        pub.verify(base64.b64decode(rec.get("sig") or ""), msg)
+    except (InvalidSignature, ValueError):
+        return False, ("the signature does not hold over %r: either the answer was changed after it was "
+                       "signed or it was signed by a different key" % answer_message(row)[:70])
+    ok, why = sign.revocation_verdict(rec.get("key_id"), row.get("answered_on"))
+    return ok, why
+
+
+def sig_problems(rows, verify=None):
+    """A settled line says who answered it; this is the part that makes saying it cost something."""
+    out = []
+    v = verify or verify_published
+    for i, r in enumerate(rows, 1):
+        if str(r.get("status", "")).lower() != "settled":
+            continue
+        rec = r.get("answered_sig")
+        if not isinstance(rec, dict) or not str(rec.get("sig") or "").strip():
+            out.append("dispute line %d is settled with no answered_sig: a settled line anyone can type "
+                       "is not a record of an answer, it is a record of the word 'settled'" % i)
+            continue
+        ok, why = v(r, rec)
+        if not ok:
+            out.append("dispute line %d: %s" % (i, why))
+    return out
+
+
 def current_credential():
     if not os.path.exists(CHAIN):
         return None
@@ -195,6 +279,8 @@ def state_of(rows, credential, today):
                                            if isinstance(r.get("led_to"), dict)),
                               "removed": sum(int((r.get("led_to") or {}).get("removed") or 0) for r in rows
                                              if isinstance(r.get("led_to"), dict))},
+            "signed_answers": sum(1 for r in rows if isinstance(r.get("answered_sig"), dict)
+                                  and str(r.get("answered_sig", {}).get("sig") or "").strip()),
             "says": "no open dispute" if not op else "%d open dispute(s)" % len(op)}
 
 
@@ -203,7 +289,7 @@ def render(today=None):
     if rows is None:
         raise SystemExit("release/disputes.jsonl is missing: an empty ledger is a record, a missing "
                          "one is an oversight")
-    bad = malformed(rows) + settled_problems(rows)
+    bad = malformed(rows) + settled_problems(rows) + sig_problems(rows)
     if bad:
         raise SystemExit("; ".join(bad))
     cred = current_credential()
@@ -226,6 +312,7 @@ def check():
                 "where nobody disputed look the same from outside, and this file is the difference"]
     out.extend(malformed(rows))
     out.extend(settled_problems(rows))
+    out.extend(sig_problems(rows))
     commits = sorted({r["led_to"]["commit"] for r in rows
                       if isinstance(r.get("led_to"), dict) and str(r["led_to"].get("commit", "")).strip()})
     if commits:
@@ -297,6 +384,46 @@ def selftest():
                       {"abc1234def56": {"release/reread.py"}}, fact) != [])
     c("an answer that says nothing changed needs a reason",
       led_to_problems([dict(answered, led_to="none: ")], {}) != [])
+
+    # The signature cases run on a key generated here, in memory. The self-test therefore holds no
+    # private key, and a machine with only the public half can still run every one of them.
+    import base64
+    from cryptography.exceptions import InvalidSignature
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    priv = Ed25519PrivateKey.generate()
+
+    def as_signed(row, key=None):
+        k = key or priv
+        rec = {"alg": "ed25519", "key_id": "ed25519:selftest",
+               "sig": base64.b64encode(k.sign(answer_message(row).encode("utf-8"))).decode("ascii")}
+        return dict(row, answered_sig=rec)
+
+    def vf(row, rec):
+        if rec.get("key_id") != "ed25519:selftest":
+            return False, "names %r, not the key this test publishes" % rec.get("key_id")
+        try:
+            priv.public_key().verify(base64.b64decode(rec["sig"]), answer_message(row).encode("utf-8"))
+        except (InvalidSignature, ValueError):
+            return False, "the signature does not hold over %r" % answer_message(row)[:70]
+        return True, "ed25519 verified"
+
+    c("the message a signature covers names the claim, the change and the day",
+      answer_message(answered) == "%s|none:the reading was right and the credential matches|2026-12-09"
+      % answered["claim_sha256"])
+    c("a settled line with no signature is refused", sig_problems([answered], vf) != [])
+    c("a signature that holds is accepted", sig_problems([as_signed(answered)], vf) == [])
+    signed_once = as_signed(answered)
+    edited_led = dict(signed_once, led_to="none: something else entirely, typed later")
+    edited_day = dict(signed_once, answered_on="2026-12-10")
+    c("an answer whose change was edited after signing is refused", sig_problems([edited_led], vf) != [])
+    c("an answer whose day was edited after signing is refused", sig_problems([edited_day], vf) != [])
+    c("a signature from another key is refused",
+      sig_problems([as_signed(answered, Ed25519PrivateKey.generate())], vf) != [])
+    c("a signature naming an unpublished key is refused",
+      sig_problems([dict(as_signed(answered), answered_sig={"alg": "ed25519", "key_id": "ed25519:other",
+                                                           "sig": "AAAA"})], vf) != [])
+    c("the state counts the answers that carry a signature",
+      state_of([as_signed(answered)], "orb-read a", "d")["signed_answers"] == 1)
 
     for name, ok in checks:
         print("  %s %s" % ("ok  " if ok else "FAIL", name))

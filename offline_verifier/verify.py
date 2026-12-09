@@ -69,6 +69,81 @@ def revoked(kid, signed_at, path):
     return False, "an entry names this key with a kind this verifier does not know: %r" % kind
 
 
+def ledger_message(row):
+    """The bytes an answered dispute is signed over, written again here rather than imported.
+
+    Same rule as `release/dispute.py`, built from the row's own fields: a checker that called the
+    writer's function would agree with the writer by construction, and agreement between two copies of
+    one bug is not evidence. Three fields, in this order, pipe-separated -- claim digest, what the
+    answer says it led to, and the day it says it happened.
+    """
+    led = row.get("led_to")
+    if isinstance(led, dict):
+        body = "git:%s:%s:+%s/-%s@%s" % (str(led.get("commit", "")).strip(),
+                                         str(led.get("file", "")).strip().replace("\\", "/"),
+                                         led.get("added"), led.get("removed"),
+                                         str(led.get("file_sha", "")).strip())
+    elif isinstance(led, str) and led.startswith("none:"):
+        body = "none:" + led.split("none:", 1)[1].strip()
+    else:
+        body = "other:" + str(led or "").strip()
+    return "%s|%s|%s" % (str(row.get("claim_sha256", "")).strip(), body,
+                         str(row.get("answered_on", "")).strip())
+
+
+def check_ledger(ledger_path, key_path, rev_path=None):
+    """Every settled line in a dispute ledger, judged against the public key and nothing else.
+
+    Returns (facts, settled_count). A ledger with no settled lines has no answers to check, and that
+    is reported rather than passed: a green tick over an empty file is the same mistake as a green tick
+    over a file nobody read.
+    """
+    from cryptography.exceptions import InvalidSignature
+    from cryptography.hazmat.primitives import serialization
+    facts = []
+    try:
+        key = serialization.load_pem_public_key(open(key_path, "rb").read())
+        rows = []
+        for n, line in enumerate(open(ledger_path, encoding="utf-8"), 1):
+            line = line.strip()
+            if line:
+                rows.append((n, json.loads(line)))
+    except Exception as e:
+        return [{"fact": "the key and the ledger can be read", "ok": False, "why": str(e)}], 0
+
+    kid = key_id_of(key)
+    settled = [(n, r) for n, r in rows if str(r.get("status", "")).lower() == "settled"]
+    facts.append({"fact": "the ledger is a list of lines a reader can parse",
+                  "ok": True, "why": "%d line(s), %d settled" % (len(rows), len(settled))})
+    for n, r in settled:
+        rec = r.get("answered_sig") or {}
+        if not isinstance(rec, dict) or not str(rec.get("sig") or "").strip():
+            facts.append({"fact": "line %d carries a signature" % n, "ok": False,
+                          "why": "settled with no answered_sig: anyone could have typed the word"})
+            continue
+        facts.append({"fact": "line %d names the key you were given" % n,
+                      "ok": rec.get("key_id") == kid,
+                      "why": "signature %r, key %r" % (rec.get("key_id"), kid)})
+        try:
+            key.verify(base64.b64decode(rec.get("sig") or ""), ledger_message(r).encode("utf-8"))
+            verified, why = True, "ed25519 verified over %r" % ledger_message(r)[:60]
+        except InvalidSignature:
+            verified, why = False, ("ed25519 rejected %r: the answer was changed after it was signed, "
+                                    "or signed by another key" % ledger_message(r)[:60])
+        except Exception as e:
+            verified, why = False, "signature not usable: %s" % e
+        facts.append({"fact": "line %d signature holds over its own fields" % n,
+                      "ok": verified, "why": why})
+        want = hashlib.sha256(str(r.get("claim", "")).encode("utf-8")).hexdigest()[:16]
+        facts.append({"fact": "line %d still carries the complaint it says it answered" % n,
+                      "ok": r.get("claim_sha256") == want,
+                      "why": "recorded %r, computed %r" % (r.get("claim_sha256"), want)})
+        table = rev_path or os.path.join(os.path.dirname(os.path.abspath(key_path)), "revocations.json")
+        ok, why2 = revoked(rec.get("key_id"), r.get("answered_on"), table)
+        facts.append({"fact": "line %d was signed by a key that still counts" % n, "ok": ok, "why": why2})
+    return facts, len(settled)
+
+
 def check(report_path, sig_path, key_path, rev_path=None):
     from cryptography.exceptions import InvalidSignature
     from cryptography.hazmat.primitives import serialization
@@ -135,14 +210,108 @@ def check(report_path, sig_path, key_path, rev_path=None):
     return facts
 
 
+def selftest():
+    """Six checks on a key generated here, so nothing here depends on a private key or the network."""
+    import tempfile
+    import shutil
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
+    checks = []
+
+    def c(name, ok):
+        checks.append((name, ok))
+
+    tmp = tempfile.mkdtemp()
+    try:
+        priv = Ed25519PrivateKey.generate()
+        pub_path = os.path.join(tmp, "pub.pem")
+        open(pub_path, "wb").write(priv.public_key().public_bytes(
+            serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo))
+        json.dump({"entries": []}, open(os.path.join(tmp, "revocations.json"), "w", encoding="utf-8"))
+        claim = "the 186 lines you call a fix are a reformat"
+        row = {"credential": "orb-read a b c 1", "claim": claim, "status": "settled",
+               "answered_by": "someone", "answered_on": "2026-12-09",
+               "claim_sha256": hashlib.sha256(claim.encode("utf-8")).hexdigest()[:16],
+               "led_to": {"commit": "fea2187e", "file": "release/dispute-intake.py",
+                          "added": 186, "removed": 0, "file_sha": "b06bd618a17c"}}
+
+        def sign(r):
+            r = dict(r)
+            r["answered_sig"] = {"alg": "ed25519", "key_id": key_id_of(priv.public_key()),
+                                 "sig": base64.b64encode(priv.sign(ledger_message(r).encode("utf-8"))).decode("ascii")}
+            return r
+
+        ledger = os.path.join(tmp, "disputes.jsonl")
+
+        def put(rows):
+            open(ledger, "w", encoding="utf-8", newline="\n").write(
+                "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in rows))
+
+        put([sign(row)])
+        facts, n = check_ledger(ledger, pub_path)
+        c("a signed answer verifies from the fields alone", all(f["ok"] for f in facts) and n == 1)
+        put([sign(row)])
+        tam = sign(row)
+        tam["led_to"] = dict(tam["led_to"], added=185)
+        put([tam])
+        facts, n = check_ledger(ledger, pub_path)
+        c("a change count edited after signing is refused", not all(f["ok"] for f in facts))
+        put([dict(sign(row), answered_on="2026-12-10")])
+        facts, n = check_ledger(ledger, pub_path)
+        c("a day moved after signing is refused", not all(f["ok"] for f in facts))
+        put([dict(sign(row), claim_sha256=hashlib.sha256(b"something else").hexdigest()[:16])])
+        facts, n = check_ledger(ledger, pub_path)
+        c("a complaint swapped after signing is refused", not all(f["ok"] for f in facts))
+        put([dict(row)])
+        facts, n = check_ledger(ledger, pub_path)
+        c("a settled line with no signature is refused", not all(f["ok"] for f in facts))
+        put([sign(row)])
+        other = Ed25519PrivateKey.generate()
+        other_pub = os.path.join(tmp, "other.pem")
+        open(other_pub, "wb").write(other.public_key().public_bytes(
+            serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo))
+        facts, n = check_ledger(ledger, other_pub)
+        c("a signature from another key is refused", not all(f["ok"] for f in facts))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    for name, ok in checks:
+        print("  %s %s" % ("ok  " if ok else "FAIL", name))
+    print("offline dispute verifier self-test %d/%d" % (sum(1 for _n, ok in checks if ok), len(checks)))
+    return 0 if all(ok for _n, ok in checks) else 1
+
+
 def main(argv):
-    ap = argparse.ArgumentParser(description="verify a signed ORB report offline")
-    ap.add_argument("--report", required=True)
+    ap = argparse.ArgumentParser(description="verify a signed ORB report, or a signed dispute ledger, offline")
+    ap.add_argument("--report")
     ap.add_argument("--sig")
     ap.add_argument("--key", required=True)
+    ap.add_argument("--ledger", help="a release/disputes.jsonl: every settled line is checked")
     ap.add_argument("--revocations", help="path to the revocation table; default: beside the key")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args(argv)
+    if a.selftest:
+        return selftest()
+    if a.ledger:
+        facts, settled = check_ledger(a.ledger, a.key, a.revocations)
+        good = all(f["ok"] for f in facts)
+        verdict = "NOT_APPLICABLE" if settled == 0 else ("VERIFIED" if good else "NOT_VERIFIED")
+        if a.json:
+            print(json.dumps({"ledger": a.ledger, "settled": settled, "verdict": verdict,
+                              "facts": facts}, ensure_ascii=False, indent=1))
+        else:
+            for f in facts:
+                print("  %s %s -- %s" % ("ok  " if f["ok"] else "FAIL", f["fact"], f["why"]))
+            if settled == 0:
+                print("NOT_APPLICABLE: the ledger holds no settled answer, so there is no signature to "
+                      "check. That is not a pass; it is the shape of a question nobody has asked yet.")
+                return 3
+            print("%s: %d of %d facts hold" % (verdict, sum(1 for f in facts if f["ok"]), len(facts)))
+        return 0 if good else 1
+    if not a.report:
+        ap.error("--report or --ledger is required")
     sig = a.sig or (a.report + ".sig")
     facts = check(a.report, sig, a.key, a.revocations)
     good = all(f["ok"] for f in facts)

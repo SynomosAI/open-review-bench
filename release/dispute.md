@@ -75,6 +75,26 @@ settled line whose `claim_sha256` no longer matches the claim it carries (answer
 place to rewrite it), and an answer filed twice. `--by` and `--why` are required; the tool has no mode that
 settles quietly.
 
+## Who signed it
+
+A name is typed, so a name was not enough. Every settled line is signed: Ed25519 over
+`claim_sha256|led_to|answered_on`, with the key published at `trust/keys/report-signing-2026.pub.pem`
+(`ed25519:658a2ae150e0cbd5`). The signature is stored as `answered_sig` (alg, key id, base64 signature,
+what it covers), and `dispute.py --check` refuses a settled line that has none, one whose signature does not
+hold over its own three fields, one naming a key we do not publish, and one from a revoked key.
+
+`dispute-answer.py` will not write without the private key, will not use a key that is not the published
+one, and will not use a revoked key. That is a real limit: the ledger cannot be forged by anyone who does
+not hold the key, and it can only be answered by the one who does.
+
+You can check it without our code. With the ledger, the public key and `offline_verifier/verify.py`:
+
+    python3 offline_verifier/verify.py --ledger disputes.jsonl --key report-signing-2026.pub.pem
+
+It rebuilds the signed message from each row's own fields, verifies the signature, re-checks the claim
+digest and the revocation table, and prints one line per fact. On a ledger with no settled answers it exits
+3 and says NOT_APPLICABLE rather than passing: an empty file is not a clean bill.
+
 ## What is not a dispute
 
 - A reading that is older than the current rule. `release/reading-spec.json` is versioned, and a record

@@ -3535,6 +3535,27 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator, this machine, against this repository's real history on a temp ledger: +186/-0 at blob b06bd618a17c was accepted, the same answer claiming +99 was refused with both values in the reason, and a led_to naming the file with no counts was refused. It proves the commit did that to that file, not that the dispute caused it; the repository's own ledger is still zero lines",
       "verified_on": "2026-12-09"
+    },
+    {
+      "command": "python release/dispute.py --selftest",
+      "deliverable": "release/dispute.py",
+      "history": [
+        {
+          "on": "2026-12-09",
+          "why": "round 47: who answered is signed, the signer and the checker are two implementations, and the ledger cannot be answered without the key"
+        }
+      ],
+      "id": "R99",
+      "outcome": "O4",
+      "requirement": "every settled line is signed with Ed25519 over claim_sha256|led_to|answered_on, with the key published at trust/keys/report-signing-2026.pub.pem. release/dispute-answer.py will not write without the private key, refuses a key that is not the published one, and refuses a revoked key; release/dispute.py --check refuses a settled line with no answered_sig, one whose signature does not hold over its own three fields, one naming an unpublished key and one from a revoked key. offline_verifier/verify.py --ledger rebuilds the signed message from the row alone, without importing release/, and exits 3 (NOT_APPLICABLE) on a ledger with no settled answers rather than passing",
+      "review_scope": "eight self-checks in dispute.py pin the signature (no signature refused, a valid one accepted, an edited led_to refused, a moved day refused, another key refused, an unpublished key id refused, the signed message's shape, and the state's signed count) and six in offline_verifier/verify.py do the same from the other implementation; dispute.py self-test is 24/24 and dispute-answer 19/19, including that an answer with no signer is refused",
+      "reviewed_on": "2026-12-09",
+      "sha256": "ab801247b22ab19b3047f5414bad4e66d7d83765bca0f1a7b7e9773c28becc6e",
+      "status": "EXPERIMENTAL",
+      "task": "a settled dispute carried a name, and a name is a thing a person types: nothing in the ledger distinguished an answer from the word 'settled' with somebody's name beside it",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine, on a temp ledger with the real key: one answer signed, dispute.py --check zero problems, and the independent verifier in offline_verifier/ agreeing on five of five facts. Four edits after signing were each refused (change count 186 to 185, the day moved, led_to rewritten, the reason swapped for none:), a machine with no private key was refused, and a valid key that is not the published one was refused with both key ids named. It proves the three values were signed by the holder of that key; it does not prove the answer is right or that the holder is the person named in answered_by, and the repository's own ledger remains zero lines",
+      "verified_on": "2026-12-09"
     }
   ],
   "verdicts": [

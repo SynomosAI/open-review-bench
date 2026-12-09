@@ -348,3 +348,55 @@ repository's own ledger came out at zero lines.
 it, and a person who edits a file for their own reasons can cite that commit afterwards. The fingerprint
 narrows the lie from "any commit touching this path" to "a commit that made exactly this change"; it does not
 close it, and the verdict stays UNVERIFIED for that reason.
+
+## Who signed it
+
+The answer had a name on it. A name is a thing a person types, so nothing in the ledger distinguished
+"Jane answered this" from "someone wrote the word Jane".
+
+Now the answer is signed: Ed25519 over three fields, in this order, pipe-separated --
+
+    claim_sha256 | led_to | answered_on
+
+-- with the key whose public half is published at `trust/keys/report-signing-2026.pub.pem`
+(`ed25519:658a2ae150e0cbd5`). Not the whole line: a signature over the line would have to be re-made every
+time anything else about it was touched, and these three are what a reader checks. The stored record also
+says which key signed it and what the signature covers.
+
+`dispute.py --check` now refuses four things it used to take on trust: a settled line with no
+`answered_sig`; a signature that does not hold over that line's own three fields; a signature naming a key
+we do not publish; and a signature from a key that has been revoked, using the same compromised/retired rules
+the report signer already follows. The refusals name the reason and, where it helps, the message that failed.
+
+`dispute-answer.py` is the only path that writes a settled line, and it now refuses to write without a key.
+Three refusals before anything reaches the ledger: no private key on this machine (a checkout can check the
+ledger and cannot answer in it); a key that is not the published one (a signature nobody can look up is
+unforgeable and meaningless in the same breath); and a key that has been revoked.
+
+**Checked by a second implementation, not by the first one agreeing with itself.**
+`offline_verifier/verify.py --ledger` takes the ledger, the public key and nothing else, rebuilds the signed
+message from the row's own fields, verifies each settled line, re-checks the claim digest, and re-checks
+revocation. It imports nothing from `release/`. On a ledger with no settled answers it exits 3 and prints
+NOT_APPLICABLE: an empty file is not a pass, it is a question nobody has asked yet.
+
+**Rehearsed on a temp ledger with the real key.** One open dispute was answered and signed; `dispute.py
+--check` returned zero problems; the independent verifier agreed, five facts of five. Then four edits after
+signing were each refused: the change count moved from 186 to 185, the day moved to the next day, `led_to`
+rewritten to claim nothing needed changing, and the row re-pointed at a claimed `none:` reason. A machine
+with no private key was refused; a valid key that is not the published one was refused and named both key
+ids. The repository's own ledger came out at zero lines, as before.
+
+**What it does not do.** It proves these three values were signed by the holder of that key. It does not
+prove the answer is right, and it does not prove the key holder is the person named in `answered_by` -- that
+field is still typed text, and the signature says "this key approved these three values", nothing about civil
+identity. It also means one person has to hold the key: the ledger is unforgeable by everyone else and
+answerable by exactly one, which is a real limit of a one-operator bench and is written down as one.
+
+**The nearest neighbour.** The CVE Program's dispute policy (effective 2 July 2025) is the closest public
+process to this one: a disputing party must submit a rationale with evidence, an adjudicator must acknowledge
+it in writing within three business days, the record is tagged "disputed" with a reason, both positions are
+kept, and a dispute may persist indefinitely with the program making no determination of its own. What they
+have that we do not is a third party: someone outside the publisher who decides, with a stated deadline, and
+whose decision can be final. Our ledger has one operator who signs their own answers, and no adjudicator
+above them. What we have that this table could not find elsewhere is the signature bound to the change itself
+-- three fields, recomputed by git, checkable by a stranger with the public key and no copy of our code.

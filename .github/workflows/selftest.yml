@@ -95,6 +95,27 @@ jobs:
           python3 release/recompute.py --selftest
           python3 release/recompute.py --check
 
+      # A settled dispute is a claim about who answered it. The signer and the checker are two
+      # implementations of the same rule, and this run holds the public key only: it can refuse an
+      # unsigned answer and cannot produce a signed one. The ledger in the tree has no settled lines
+      # yet, so `--ledger` is expected to answer "not applicable" (exit 3) rather than pass.
+      - name: who answered a dispute, checked without our signing code
+        run: |
+          python3 offline_verifier/verify.py --selftest --key trust/keys/report-signing-2026.pub.pem
+          set +e
+          python3 offline_verifier/verify.py --ledger release/disputes.jsonl --key trust/keys/report-signing-2026.pub.pem
+          rc=$?
+          set -e
+          if [ "$rc" = "3" ]; then
+            echo "the ledger holds no settled answer yet: not a pass, and the check says so"
+          elif [ "$rc" != "0" ]; then
+            echo "::error::a settled line in the ledger does not verify (rc=$rc)"
+            exit 1
+          fi
+          python3 release/dispute.py --selftest
+          python3 release/dispute.py --check
+          python3 release/dispute-answer.py --selftest
+
       - name: seats, seven checks
         run: python3 seat_voice.py --selftest
       - name: gap cards, seven checks
