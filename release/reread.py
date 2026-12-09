@@ -167,6 +167,13 @@ def write(against=None, at=None):
     return rec
 
 
+def shallow(root=ROOT):
+    """True when this checkout's history is truncated."""
+    p = subprocess.run(["git", "-C", root, "rev-parse", "--is-shallow-repository"],
+                       capture_output=True, text=True)
+    return p.returncode == 0 and p.stdout.strip() == "true"
+
+
 def check(deep=True):
     out = []
     rows = chain()
@@ -232,6 +239,16 @@ def check(deep=True):
     if deep:
         # The reading above was taken in the tree that wrote it. Take it again somewhere else.
         out.extend(retake(last))
+    if out and shallow():
+        # A truncated log looks exactly like a rewritten one: fewer commits, a different digest. The
+        # first failure this check ever had in CI was this, and the report blamed a history nobody
+        # had touched. Whichever way the disagreement falls — the record taken in a shallow copy, or
+        # this checkout being one — the answer is not "somebody rewrote the log", it is "these two
+        # logs are not the same log", and the shallow marker is what says so.
+        return ["this checkout's history is truncated (shallow), and the record disagrees with it: "
+                "a shallow copy's log is a prefix of the real one, so the small commit count and the "
+                "different digest are the shape of this checkout and not a smaller answer — fetch "
+                "the history and read again"]
     return out
 
 
@@ -254,11 +271,27 @@ def retake(record, root=ROOT):
     d = tempfile.mkdtemp(prefix="retake_")
     try:
         clone = os.path.join(d, "clone")
-        p = subprocess.run(["git", "clone", "--quiet", "--no-hardlinks", root, clone],
+        # Not `git clone <root>`: CI checks out a commit by sha and leaves the repository with no
+        # branch or remote refs at all, and a clone of a ref-less repository is an empty repository —
+        # which is how this check first failed, with a message about a missing commit that looked
+        # like a history problem. The commit is named, so it is fetched by name into a fresh repo.
+        os.makedirs(clone)
+        subprocess.run(["git", "init", "-q"], cwd=clone, check=True, capture_output=True)
+        p = subprocess.run(["git", "-C", clone, "fetch", "--quiet", root, rev],
                            capture_output=True)
         if p.returncode != 0:
-            return ["a fresh clone of this repository could not be made: %s"
-                    % p.stderr.decode("utf-8", "replace").strip()[:200]]
+            return ["a second checkout of %s could not be made from this repository: %s"
+                    % (rev[:12], p.stderr.decode("utf-8", "replace").strip()[:200])]
+        p = subprocess.run(["git", "-C", clone, "checkout", "-q", "--detach", "FETCH_HEAD"],
+                           capture_output=True)
+        if p.returncode != 0:
+            return ["the second checkout could not check out %s: %s"
+                    % (rev[:12], p.stderr.decode("utf-8", "replace").strip()[:200])]
+        if subprocess.run(["git", "-C", clone, "rev-parse", "--is-shallow-repository"],
+                          capture_output=True, text=True).stdout.strip() == "true":
+            # A truncated log is not a smaller answer to "how many commits" — it is a different one.
+            return ["the second checkout of %s is shallow, so its log is truncated: a shortened "
+                    "history cannot confirm a reading taken from a complete one" % rev[:12]]
         p = subprocess.run(["git", "-C", clone, "cat-file", "-e", rev + "^{commit}"],
                           capture_output=True)
         if p.returncode != 0:
