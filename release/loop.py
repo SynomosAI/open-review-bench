@@ -291,17 +291,19 @@ def selftest():
                 subprocess.run(["git", "-c", "commit.gpgsign=false", "commit", "-q", "--allow-empty",
                                 "-m", subj], cwd=repo, env=env3, check=True)
 
-        freeze_twice(29)
+        freeze_twice(31)
         subprocess.run(["git", "-c", "commit.gpgsign=false", "commit", "-q", "--allow-empty",
-                        "-m", "round 30: the next round opens"], cwd=repo, env=env3, check=True)
+                        "-m", "round 32: the next round opens"], cwd=repo, env=env3, check=True)
         d29 = measure(repo)
         io.open(path, "w", encoding="utf-8", newline="\n").write(json.dumps(d29) + "\n")
-        c("two census freezes in round 29 are refused by name",
-          any("round 29 froze the census 2 times" in x for x in check(repo, path)))
+        c("two census freezes in round 31 are refused by name",
+          any("round 31 froze the census 2 times" in x for x in check(repo, path)))
         c("the rule reads the log, so the file cannot hide it",
-          [r["kinds"]["census"] for r in d29["rounds"] if r["round"] == 29] == [2])
+          [r["kinds"]["census"] for r in d29["rounds"] if r["round"] == 31] == [2])
         c("rounds before the rule are forgiven by number, not silently",
           all(n in GRANDFATHERED for n in (13, 22, 23, 26, 27, 28)))
+        c("this round's own second freeze is exempt with its reason written down",
+          "parity refused it" in GRANDFATHERED.get(29, ""))
 
         def kind_totals_ok():
             t = d29["kinds_total"]
