@@ -503,6 +503,9 @@ def custody_facts(path, answer_kid, standing_pub_path, key_path):
 
 
 def check(report_path, sig_path, key_path, rev_path=None):
+    from cryptography.hazmat.primitives import serialization
+
+    facts = []
     try:
         body = open(report_path, "rb").read()
         sig = json.loads(open(sig_path, encoding="utf-8").read())
