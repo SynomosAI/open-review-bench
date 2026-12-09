@@ -4767,6 +4767,27 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator, this machine: the tree's two real witness lines are accounted for and both implementations print orb-wait v1 lines=2 dated=2 open=0 worst=0 with the same digest; a fifteen-check self-test and a rehearsal over a temporary tree drive the late, open, early and wrong-digest cases. No outside party has recomputed the credential from a copy they fetched themselves",
       "verified_on": "2026-12-10"
+    },
+    {
+      "command": "python release/loop.py --check",
+      "deliverable": "release/loop.py",
+      "history": [
+        {
+          "on": "2026-12-10",
+          "why": "round 63: the anchor widens to the public prefix and stops there; the recount finds nine rounds that were always in the log, two of them failing gates they had never been judged by, and a 4.3-point bias toward calling every re-sign work"
+        }
+      ],
+      "id": "R115",
+      "outcome": "O4",
+      "requirement": "release/loop.py strips the one prefix Conventional Commits defines -- `type(scope)!: ` -- and anchors the round number at the start of what follows, so a round whose every subject is written as `feat(x): round N - ...` is its own round with its own census, and its commits are not counted behind the round before it. It does not search anywhere in the subject: a round number inside a scope, or in a parenthesis mid-subject, still starts nothing. classify() reads the same stripped description, so `chore(publish): round 53 - census v201` is a census and not work. `re-sign` is added to the verb table, because every re-sign in the history had been counted as work by a keyword fallback that is only consulted when the subject does not begin with a round number. Round 52's after-census excuse is retired with its reason in place of a deletion, and the two rounds the recount can now see and judge -- 56 and 60 -- are recorded in the tables that own their gates",
+      "review_scope": "loop.py self-test 31 -> 37/37 (adds: a round number after a prefix starts that round; a prefix without a number invents none; a number inside a scope is not a start; the mid-subject parenthesis is still not one; the kind is read after the prefix; and the two excuses sit in the tables their gates consult), rehearsal 13/13, and the recount itself: 28 -> 37 closed rounds, 41.9% -> 46.2% overhead on the same 461 commits, tail 43 -> 60",
+      "reviewed_on": "2026-12-10",
+      "sha256": "13921bed5a111ba667a558e49a60a43836138fd6873f2678b3624998e9349acb",
+      "status": "EXPERIMENTAL",
+      "task": "round 62 recorded a fault in the loop measurement rather than in a round: round 53 wrote `feat(dispute): round 53 - ...`, the round number sat after the colon a public convention defines, and the counter was anchored at the start of the line, so eighty commits were counted behind round 52's census and a gate fired against a round that had done nothing wrong. The excuse entry said the fix was to widen the anchor, and that widening it would renumber every round after 52",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine: 37 closed rounds, 461 commits, 46.2% overhead and 60 commits after the last work commit, recomputed from the same git log; a thirty-seven-check self-test and a thirteen-check rehearsal over temporary repositories drive the prefix, the scope, the mid-subject parenthesis, the census-once gate inside a prefixed round and the retired excuse. No outside party has re-run the measurement",
+      "verified_on": "2026-12-10"
     }
   ],
   "verdicts": [

@@ -7,18 +7,18 @@
   "taken_at": "d5b390a052475c3a191308ab88989389b02c27a2",
   "instrument": "1723c362d958326df898ce1ab93fa836e3ee94d8476703cd33db98f3fa5a9c09"
  },
- "closed_rounds": 28,
+ "closed_rounds": 37,
  "commits": 461,
- "overhead_commits": 193,
- "overhead_share": 41.9,
+ "overhead_commits": 213,
+ "overhead_share": 46.2,
  "kinds_total": {
-  "work": 268,
-  "bind": 46,
-  "freeze": 8,
-  "census": 70,
-  "render": 69
+  "work": 248,
+  "bind": 47,
+  "freeze": 18,
+  "census": 87,
+  "render": 61
  },
- "tail_commits": 43,
+ "tail_commits": 60,
  "rounds": [
   {
    "round": 13,
@@ -26,14 +26,14 @@
    "first": 1796728056,
    "last": 1796734485,
    "kinds": {
-    "work": 7,
-    "bind": 0,
+    "work": 6,
+    "bind": 1,
     "freeze": 0,
     "census": 2,
     "render": 1
    },
    "seconds": 6429,
-   "overhead": 3,
+   "overhead": 4,
    "tail": 1,
    "tail_renders": 0,
    "after_census": 0
@@ -44,14 +44,14 @@
    "first": 1796735008,
    "last": 1796737217,
    "kinds": {
-    "work": 8,
-    "bind": 0,
+    "work": 7,
+    "bind": 1,
     "freeze": 0,
     "census": 5,
     "render": 0
    },
    "seconds": 2209,
-   "overhead": 5,
+   "overhead": 6,
    "tail": 1,
    "tail_renders": 0,
    "after_census": 0
@@ -62,14 +62,14 @@
    "first": 1796737992,
    "last": 1796740249,
    "kinds": {
-    "work": 7,
-    "bind": 0,
+    "work": 6,
+    "bind": 1,
     "freeze": 1,
     "census": 3,
     "render": 0
    },
    "seconds": 2257,
-   "overhead": 4,
+   "overhead": 5,
    "tail": 0,
    "tail_renders": 0,
    "after_census": 1
@@ -80,14 +80,14 @@
    "first": 1796741152,
    "last": 1796741776,
    "kinds": {
-    "work": 7,
-    "bind": 0,
+    "work": 6,
+    "bind": 1,
     "freeze": 1,
     "census": 3,
     "render": 1
    },
    "seconds": 624,
-   "overhead": 5,
+   "overhead": 6,
    "tail": 0,
    "tail_renders": 0,
    "after_census": 1
@@ -98,14 +98,14 @@
    "first": 1796742801,
    "last": 1796744719,
    "kinds": {
-    "work": 5,
-    "bind": 0,
+    "work": 4,
+    "bind": 1,
     "freeze": 1,
     "census": 4,
     "render": 1
    },
    "seconds": 1918,
-   "overhead": 6,
+   "overhead": 7,
    "tail": 1,
    "tail_renders": 0,
    "after_census": 0
@@ -170,14 +170,14 @@
    "first": 1796758963,
    "last": 1796759459,
    "kinds": {
-    "work": 4,
-    "bind": 0,
+    "work": 2,
+    "bind": 2,
     "freeze": 1,
     "census": 2,
     "render": 1
    },
    "seconds": 496,
-   "overhead": 4,
+   "overhead": 6,
    "tail": 4,
    "tail_renders": 1,
    "after_census": 0
@@ -458,17 +458,17 @@
    "first": 1796790945,
    "last": 1796811957,
    "kinds": {
-    "work": 50,
+    "work": 43,
     "bind": 9,
     "freeze": 0,
-    "census": 6,
+    "census": 13,
     "render": 13
    },
    "seconds": 21012,
-   "overhead": 28,
-   "tail": 0,
-   "tail_renders": 0,
-   "after_census": 33
+   "overhead": 35,
+   "tail": 4,
+   "tail_renders": 1,
+   "after_census": 0
   },
   {
    "round": 48,
@@ -508,21 +508,183 @@
   },
   {
    "round": 52,
-   "commits": 88,
+   "commits": 8,
    "first": 1796822542,
-   "last": 1796846116,
+   "last": 1796822692,
    "kinds": {
-    "work": 50,
-    "bind": 17,
+    "work": 7,
+    "bind": 0,
     "freeze": 0,
     "census": 1,
-    "render": 20
+    "render": 0
    },
-   "seconds": 23574,
-   "overhead": 38,
+   "seconds": 150,
+   "overhead": 1,
+   "tail": 1,
+   "tail_renders": 0,
+   "after_census": 0
+  },
+  {
+   "round": 53,
+   "commits": 7,
+   "first": 1796823303,
+   "last": 1796823442,
+   "kinds": {
+    "work": 2,
+    "bind": 1,
+    "freeze": 1,
+    "census": 1,
+    "render": 2
+   },
+   "seconds": 139,
+   "overhead": 5,
+   "tail": 2,
+   "tail_renders": 1,
+   "after_census": 0
+  },
+  {
+   "round": 54,
+   "commits": 7,
+   "first": 1796824004,
+   "last": 1796824096,
+   "kinds": {
+    "work": 2,
+    "bind": 1,
+    "freeze": 1,
+    "census": 1,
+    "render": 2
+   },
+   "seconds": 92,
+   "overhead": 5,
+   "tail": 2,
+   "tail_renders": 1,
+   "after_census": 0
+  },
+  {
+   "round": 55,
+   "commits": 7,
+   "first": 1796825419,
+   "last": 1796825575,
+   "kinds": {
+    "work": 2,
+    "bind": 1,
+    "freeze": 1,
+    "census": 1,
+    "render": 2
+   },
+   "seconds": 156,
+   "overhead": 5,
+   "tail": 2,
+   "tail_renders": 1,
+   "after_census": 0
+  },
+  {
+   "round": 56,
+   "commits": 14,
+   "first": 1796827302,
+   "last": 1796828664,
+   "kinds": {
+    "work": 6,
+    "bind": 2,
+    "freeze": 1,
+    "census": 1,
+    "render": 4
+   },
+   "seconds": 1362,
+   "overhead": 8,
    "tail": 0,
    "tail_renders": 0,
-   "after_census": 80
+   "after_census": 4
+  },
+  {
+   "round": 57,
+   "commits": 8,
+   "first": 1796829813,
+   "last": 1796830209,
+   "kinds": {
+    "work": 3,
+    "bind": 2,
+    "freeze": 1,
+    "census": 1,
+    "render": 1
+   },
+   "seconds": 396,
+   "overhead": 5,
+   "tail": 1,
+   "tail_renders": 0,
+   "after_census": 0
+  },
+  {
+   "round": 58,
+   "commits": 9,
+   "first": 1796830996,
+   "last": 1796831290,
+   "kinds": {
+    "work": 5,
+    "bind": 2,
+    "freeze": 1,
+    "census": 1,
+    "render": 0
+   },
+   "seconds": 294,
+   "overhead": 4,
+   "tail": 1,
+   "tail_renders": 0,
+   "after_census": 0
+  },
+  {
+   "round": 59,
+   "commits": 8,
+   "first": 1796831833,
+   "last": 1796832297,
+   "kinds": {
+    "work": 6,
+    "bind": 0,
+    "freeze": 1,
+    "census": 1,
+    "render": 0
+   },
+   "seconds": 464,
+   "overhead": 2,
+   "tail": 1,
+   "tail_renders": 0,
+   "after_census": 0
+  },
+  {
+   "round": 60,
+   "commits": 10,
+   "first": 1796833828,
+   "last": 1796835284,
+   "kinds": {
+    "work": 6,
+    "bind": 0,
+    "freeze": 1,
+    "census": 2,
+    "render": 1
+   },
+   "seconds": 1456,
+   "overhead": 4,
+   "tail": 1,
+   "tail_renders": 0,
+   "after_census": 0
+  },
+  {
+   "round": 61,
+   "commits": 10,
+   "first": 1796845482,
+   "last": 1796846116,
+   "kinds": {
+    "work": 5,
+    "bind": 2,
+    "freeze": 2,
+    "census": 1,
+    "render": 0
+   },
+   "seconds": 634,
+   "overhead": 5,
+   "tail": 2,
+   "tail_renders": 0,
+   "after_census": 0
   }
  ]
 }

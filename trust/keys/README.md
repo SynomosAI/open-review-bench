@@ -219,3 +219,19 @@ credential you were given>"` answers whether this tree reproduces it.
 Two limits written down rather than discovered later: the credential is a hash, not a proof, so equality
 means the arithmetic agrees, not that the record of asking was written honestly; and the attempt log it reads
 is unsigned. The tokens, not this account, are the evidence about time.
+
+## What the loop measurement reads, and what it cannot
+
+`publish/release-loop.json` is a reading of commit subjects: which round each commit belongs to, what kind of
+act it was, and what share of the loop was overhead. Round 63 widened the reader to strip a conventional-commit
+prefix (`feat(dispute): `, `chore(census): `) and look for the round number after it. Re-taken, the same log
+reads **37 closed rounds, 461 commits, 46.2% overhead**, where it read 28 rounds and 41.9% before: nine rounds
+were invisible, and every `re-sign` had been counted as work.
+
+Two rounds are named in the tool's own tables because the recount can now see them and their gates fail: round
+56 (four commits behind its census) and round 60 (two census freezes, after a fix that had to land). Both
+entries say what happened and that the gate could not see the round while it was running.
+
+Where the reader stops: rounds 38 to 47 and rounds 49 to 50 named no round anywhere in their subject, so they
+remain one declared span rather than an invented numbering. And a subject that lies is still counted wrong --
+this is prose read carefully, not a proof.

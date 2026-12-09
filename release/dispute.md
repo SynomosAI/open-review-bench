@@ -468,3 +468,25 @@ written before a line was dated is refused rather than silently stale.
 The honest limit: the digest covers the account, not the honesty of its inputs. The attempt log is unsigned;
 a forger who moves both the attempt row and the token's filing day is not caught here, which is why the
 tokens are checked separately and this file is not the last word.
+
+## Round 63 - the round number the counter could not see
+
+Round 62 registered a fault in the instrument: round 53 wrote its number after a conventional-commit prefix
+(`feat(dispute): round 53 - ...`), and the counter anchored at the start of the line, so eighty commits were
+counted behind round 52's census. This round strips the one prefix the public convention defines and anchors
+again at what follows it.
+
+The recount moves the published numbers, and that is the point of publishing them:
+
+- closed rounds **28 -> 37**: rounds 48 and 51 to 61 were in the log all along, invisible
+- overhead **41.9% -> 46.2%** on the same 461 commits, because `re-sign` was never in the verb table and every
+  re-sign had been counted as work
+- commits after the last work commit **43 -> 60**
+
+Two rounds the recount can now see do not pass their gates, and both are recorded where their gate lives
+rather than forgiven: round 56 has four renders behind its census, round 60 froze the census twice after a fix
+that had to land. Round 52's excuse is retired, because the problem it excused no longer exists.
+
+The honest limit is unchanged: this is a reading of 461 commit subjects, and a subject that lies is still
+counted wrong. Rounds 38 to 47 and 49 to 50 named no round at all, so no parser can recover them, and the span
+that covers them says so in as many words.

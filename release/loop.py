@@ -53,6 +53,25 @@ OUT = os.path.join(ROOT, "publish", "release-loop.json")
 # after it (twenty-three freezes in one round, which is how this was found), and the census-once rule
 # then reported a violation that had never happened.
 ROUND = re.compile(r"^round\s+(\d+)", re.I)
+
+# Round 63: the anchor above is not enough, and the excuse written for round 52 said so in as many
+# words. A conventional-commit subject puts its machine-readable part in front -- `type(scope)!: ` --
+# and round 53 wrote `feat(dispute): round 53 - ...`, so its round number sat after the colon and the
+# instrument, anchored at the start of the line, never saw it: eighty commits fell behind round 52's
+# census and the gate reported a violation that had not happened. The fix is not to search anywhere
+# in the subject (round 35 is the proof: `validity: ... (v2.3, round 35)` swallowed every census after
+# it) but to strip the one prefix the convention defines and anchor again at what follows it.
+PREFIX = re.compile(r"^(feat|fix|chore|docs|refactor|test|build|ci|perf|style|revert)"
+                    r"(\([^)]{0,60}\))?!?:\s+", re.I)
+
+
+def desc(subject):
+    """The part of a subject after a conventional-commit prefix, or the whole subject if there is none."""
+    s = str(subject or "").strip()
+    m = PREFIX.match(s)
+    return s[m.end():] if m else s
+
+
 BIND = ("bound", "re-sign", "resign", "re-bind", "rebind")
 
 # Round 28 measured the loop for the first time: 17 closed rounds, 623 commits, 220 of them the
@@ -103,6 +122,13 @@ GRANDFATHERED = {
         "to the right one, so the counter left them behind round 48's census. The same exemption is "
         "consulted by the after-census gate, because the fault is in the counting, not in the closing; "
         "from round 51 every subject names its round",
+    60: "the round froze the census twice, v209 and then v210, and it was right to: the first census was "
+        "followed by fix(exit), which declared asn1crypto in the dependency surface the exit test "
+        "watches, so the tree the first census described was no longer the tree. Same shape as round 33 "
+        "-- a fix that had to land after the census that disagreed with it -- and the same reason it went "
+        "unjudged until round 63: every subject in the round began 'chore(census):' or 'fix(exit):', and "
+        "the counter read them as round 59's. A second freeze that follows a fix is the honest act; a "
+        "gate that could not see the round is not. Both sentences are true and neither cancels the other",
 }
 
 # A second table, for the other gate. The census table above excuses a round that froze twice; this one
@@ -116,15 +142,25 @@ AFTER_CENSUS_EXCUSED = {
         "subject that names no round cannot be attributed to the right one, so the counter left them "
         "behind round 48's census. The fault is in the counting, not in the closing: round 48 froze "
         "twice and said why, and then closed. From round 51 every subject names its round",
-    52: "the eighty commits counted after its census are round 53's, and this is the second time the same "
-        "fault has been recorded here. Round 53 wrote 'feat(dispute): round 53 - ...' and "
-        "'chore(ip): round 53 - ...': the number is there, in the middle of a conventional-commit subject, "
-        "and ROUND is anchored at the start, so round 53 never started as far as the counter was concerned "
-        "and its whole body fell behind round 52's census. The paragraph above says 'from round 51 every "
-        "subject names its round'; it does, and the counter still cannot hear it, so the sentence was "
-        "true and useless. The fix is to widen the anchor to the conventional prefixes rather than to "
-        "add a third excuse here -- it renumbers every round after 52, so it is a round of its own, not a "
-        "line in this one",
+    # Round 52's entry stood here for one round and was retired by round 63's recount, not deleted
+    # quietly: it said round 53's eighty commits were not round 52's, and that was true. Once the
+    # instrument strips the conventional prefix and anchors again, the count itself is right, round 52
+    # has nothing behind its census, and an excuse for a problem that no longer exists would be a
+    # second, quieter kind of lie. The excuse did its job: it kept the gate honest while the fix was
+    # still a round of work, and the round that fixed it says so here.
+    #
+    # Round 63 uncovered a case the excuse never covered and put it where it belongs: round 56 has four
+    # commits behind its census, it froze the census once, and it went unjudged because the counter could
+    # not see the round at all. That is the after-census gate's business, not this one's, so the entry
+    # lives below and not here -- the mistake round 51 paid for.
+    56: "four commits sit behind this round's census -- the manifest, the dataset, the self-diagnosis and "
+        "the outward surface were re-rendered after v204 was frozen. The instrument could not see round "
+        "56 until round 63: its subjects began 'chore(census):', 'chore(manifest):' and 'chore(dataset):', "
+        "and the counter, anchored at the start of the line, read them as round 55's leftovers, so the "
+        "round was never judged and the gate never fired. A gate that cannot be computed is not a gate "
+        "that was passed, and the honest thing to write is which of the two happened: the commits were "
+        "real and the ordering was wrong. Recorded rather than forgiven, and the rule that would have "
+        "caught it now can",
 }
 
 # Round 31 measured the tail: 31 of 126 overhead commits came after the last work commit in their round.
@@ -153,23 +189,40 @@ NOTES = []
 # round, and this tool numbers rounds by reading the subject. So the log cannot separate those ten
 # rounds from round 37, and grouping put 78 commits and 6 censuses into one entry. The tool now says
 # so instead of failing both gates against a group that is not a round: a span is declared here, with
-# the reason, the way a grandfather clause is. Upgrading the parser to number rounds some other way is
-# a real piece of work — the round number is not in the log anywhere else — and inventing numbers this
-# tool cannot check would be worse than admitting it cannot see them.
+# the reason, the way a grandfather clause is.
+#
+# Round 63 upgraded half of this and the half it could not upgrade is now the smaller half. Subjects
+# that named their round *after* a conventional prefix ('feat(dispute): round 53 - ...') used to be
+# invisible; stripping the prefix and anchoring again makes rounds 48 and 51 to 61 separate entries, and
+# they are judged by both gates for the first time -- which is how rounds 56 and 60 turned into findings
+# instead of staying inside a fold. Rounds 38 to 47 and rounds 49 and 50 named no round at all, in the
+# subject or after the prefix, so no parser can recover them: the number is not in the log. Inventing
+# one would be worse than admitting the instrument cannot see them, and this span is that admission.
 SPANS = {
     37: "one entry covering rounds 38-47, which never named themselves in a commit subject; its commit "
         "and census counts are the span's, not a round's, so the one-census and after-census gates "
-        "cannot be applied to it and are replaced by this note",
+        "cannot be applied to it and are replaced by this note. Round 63's parser sees every round that "
+        "named itself anywhere in the subject, prefix or not, and still cannot see these ten: they "
+        "named no round",
 }
 
 CENSUS = re.compile(r"^census\b", re.I)
-VERB = re.compile(r"^round\s+\d+\s*:?\s*([a-z][a-z-]*)\b", re.I)
+VERB = re.compile(r"^round\s+\d+\s*(?:[-:]\s*)?([a-z][a-z-]*)\b", re.I)
 VERBS = {"census": "census", "bind": "bind", "rebind": "bind", "render": "render",
-         "re-render": "render", "freeze": "freeze"}
+         "re-render": "render", "freeze": "freeze",
+         # Round 63: "round 56: re-sign R40, R94..." is a bind and was counted as work, because the
+         # keyword fallback that knows the word "re-sign" is only consulted when the subject does not
+         # begin with a round number -- which it always does. The measurement was therefore not neutral
+         # about one act: every re-sign looked like work, which is the one direction that flatters the
+         # overhead share.
+         "re-sign": "bind", "resign": "bind"}
 
 
 def classify(subject):
-    s = subject.strip()
+    # Round 63: the same strip applies here, or `chore(publish): round 53 - census v201` is read as
+    # work by a classifier that starts looking after the word "chore" and finds neither a verb nor an
+    # anchored "census".
+    s = desc(subject)
     low = s.lower()
     # A commit is the act its subject begins with. The subject convention is "round NN kind: ...", so
     # the kind is the word after the number; when a subject does not follow it, fall back to the
@@ -213,7 +266,7 @@ def parse(log_text):
     rounds = []
     current = None
     for sha, ts, subject in rows:
-        m = ROUND.search(subject)
+        m = ROUND.search(desc(subject))
         if m:
             n = int(m.group(1))
             if current is None or current["round"] != n:
@@ -433,6 +486,26 @@ def selftest():
     c("a subject that mentions a render mid-sentence is still the act it starts with",
       classify("round 31 render: the plan re-run after the core freeze") == "render"
       and classify("round 33 work: the register is hashed over what it claims") == "work")
+
+    # Round 63: the round number after a conventional prefix. The prefix is a public convention, not a
+    # private one, so this is the one place the instrument is allowed to step over text it did not
+    # write -- and it has to be exactly one step, then anchor again, or round 35 comes back.
+    c("a round number after a conventional prefix starts that round",
+      [x["round"] for x in parse("b\t2\tround 54: next\na\t1\tfeat(dispute): round 53 - a thing")] == [53, 54])
+    c("a conventional prefix with no round number invents no round",
+      [x["round"] for x in parse("b\t2\tround 54: next\na\t1\tfeat(dispute): a thing without a number")] == [54])
+    c("a round number inside a scope is not a round start",
+      desc("docs(round 35): update the guide") == "update the guide"
+      and parse("b\t2\tround 54: next\na\t1\tdocs(round 35): update the guide")[0]["round"] == 54)
+    c("and a parenthesis mid-subject still is not one, prefix or no prefix",
+      parse("b\t2\tround 54: next\na\t1\tchore(docs): validity: what (v2.3, round 35) is worth")[0]["round"] == 54)
+    c("the kind is read after the prefix, not before it",
+      classify("chore(publish): round 53 - census v201") == "census"
+      and classify("chore(manifest): round 56 - re-render the manifest") == "render"
+      and classify("chore(requirements): round 56 - re-sign R40") == "bind")
+    c("an excuse for a problem the recount removed is retired, and the one the recount found sits in its own table",
+      52 not in AFTER_CENSUS_EXCUSED and 56 in AFTER_CENSUS_EXCUSED and 56 not in GRANDFATHERED
+      and 60 in GRANDFATHERED and 60 not in AFTER_CENSUS_EXCUSED)
 
     import shutil
     import tempfile

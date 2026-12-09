@@ -1389,3 +1389,79 @@ line that was dated late and then had its attempt row moved would still print a 
 moves both is not caught by this file. That is why the credential is not the last word and `verify.py` reads
 the tokens themselves. And none of this needs registering anywhere: a credential nobody fetches proves
 nothing to anybody, which is the oldest limitation in this repository and still true.
+
+## Round 63 -- the counter could not read its own house style
+
+Round 62 closed by naming a fault in the instrument rather than in a round: round 53 wrote
+`feat(dispute): round 53 - ...`, the round number sat after a colon, and `ROUND` was anchored at the start of
+the line, so eighty commits were counted behind round 52's census. Round 52's excuse said the fix was to widen
+the anchor, and that it would renumber every round after 52. This is that round.
+
+**One strip, then anchor again.** The instrument now removes the one prefix a public convention defines --
+`type(scope)!: ` -- and looks for the round number at the start of what follows. Not a search anywhere in the
+subject: round 35 is the standing proof of why not (`validity: ... (v2.3, round 35)` once swallowed every
+census after it). The prefix list is the conventional one, and it is deliberately short.
+
+**What the recount found.** Twenty-eight closed rounds became **thirty-seven**. Rounds 48 and 51 to 61 were
+always in the log, each with its own commits, censuses and renders; they had simply been invisible, folded into
+the round before them. Being visible is not free: the gates ran on them for the first time, and two rounds
+failed.
+
+Round 56 has **four commits behind its census** -- the manifest, the dataset, the self-diagnosis and the outward
+surface, re-rendered after v204. Round 60 froze the census **twice**, v209 and then v210, because a `fix(exit)`
+had to land after the first census declared asn1crypto. Both are now written down in the tables that own those
+gates, each with its reason, and both say the same two things: the act was real, and the gate could not see the
+round while it happened. A gate that cannot be computed is not a gate that was passed.
+
+**An excuse for a problem that no longer exists is a second, quieter lie.** Round 52's entry is gone, and the
+code says why it was retired rather than deleted quietly: the count is now right, round 52 has nothing behind
+its census, and keeping an excuse there would have made the table a list of things we once believed.
+
+**The instrument was flattering itself by 4.3 points.** Widening the anchor exposed a second bias, in the same
+function. `VERBS` mapped `bind`, `rebind`, `render`, `re-render`, `freeze` and `census`; it did not map
+`re-sign`, though `BIND` (the keyword fallback) does. The fallback is only consulted when the subject does *not*
+begin with a round number, which it always does, so **every re-sign in the history counted as work**. Overhead
+moves from **41.9% to 46.2%** on the same 461 commits with the same round boundaries: 248 work and 47 bind,
+against 264 and 31 before. Only one direction was ever possible -- the measurement understated the thing it
+exists to measure.
+
+**And the tail got bigger, not smaller.** Sixty overhead commits came after the last work commit in their
+round, against forty-three when the instrument could see twenty-eight rounds. Nine rounds' worth of ordering has
+been sitting in the log unmeasured; discovering it does not add a single commit.
+
+**What did not change, and should not.** Rounds 38 to 47 and rounds 49 and 50 named no round anywhere in their
+subjects -- not before a colon, not after one. No parser can recover a number that is not in the log, so the
+span stays, now with a sentence saying what round 63 could and could not see. The commit count is unchanged at
+461; a recount that moved the total would have meant the fix had changed the history instead of the reading.
+
+**Numbers.** `release/loop.py` self-test **37/37** (adds: a prefix plus a number starts that round; a prefix
+without a number invents none; a number inside a scope is not a start; the mid-subject parenthesis is still not
+one; the kind is read after the prefix; and the two excuses sit in the tables their gates consult);
+rehearsal **13/13**; rounds **37**, commits **461**, overhead **46.2%**, tail **60**; `converge.py --check` 18
+steps green.
+
+**The nearest neighbours.** Conventional Commits 1.0.0 is the grammar this round had to read: "Commits MUST be
+prefixed with a type, which consists of a noun, `feat`, `fix`, etc., followed by the OPTIONAL scope, OPTIONAL
+`!`, and REQUIRED terminal colon and space", and rule 15 adds that implementors "MUST NOT" treat the units as
+case-sensitive. commitlint and semantic-release consume exactly that prefix -- one to reject a malformed
+subject, the other to derive a version number -- and both stop at the colon, because after it the text is
+`description`, free-form and human.
+
+That is the whole finding, and it is not a criticism of them. A tool that reads a public grammar reads what the
+grammar promises; our round number was never in the promise. It was in the free-form part, where any reader is
+entitled to put anything, and the instrument had been treating the free-form part as if it started at column
+zero. The convention is right; the reader was wrong.
+
+**Where this goes past them, and only that far.** A private convention on top of a public one is exactly the
+kind of thing that rots silently: the writes stay valid, the reading drifts, and nothing errors. What this
+round buys is that the drift is now visible in a number -- 28 became 37, 41.9% became 46.2% -- and that the
+two rounds the recount indicted are named. What it does not buy is a guarantee about the next subject: a commit
+whose subject lies is still counted wrong, and the tool says so in its own header. The spec-sanctioned place
+for a number like this is a footer (`Round: 53`, the `git interpret-trailers` slot), and the log has 461
+subjects that are not going to be rewritten; so the honest arrangement is to read the free-form part carefully
+and to say, every time, that a reading of prose is a weak instrument.
+
+**What this still does not do.** It does not number the ten rounds that never named themselves, and it does not
+make `publish/release-loop.json` any more than a reading of commit subjects. It also does not decide whether
+round 56's four trailing renders were avoidable -- the table says they happened and that the gate could not see
+them, which is all a table can honestly say about a round that is already closed.
