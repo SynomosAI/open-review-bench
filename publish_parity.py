@@ -51,6 +51,9 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "ip"))
+import claims  # noqa: E402  the one definition of what a core asset's identity is
+
 INVENTORY = ROOT / "publish" / "inventory.json"
 LEDGER = ROOT / "publish" / "ledger.jsonl"
 OWNERSHIP = ROOT / "publish" / "ownership.json"
@@ -670,8 +673,8 @@ def core_frozen_problems(root: Path | None = None) -> dict | None:
         except (subprocess.CalledProcessError, OSError):
             problems.append("core asset %s is frozen in the record and absent from the tree" % rel)
             continue
-        got_raw = hashlib.sha256(body).hexdigest()
-        got_lf = hashlib.sha256(body.replace(b"\r\n", b"\n")).hexdigest()
+        got_raw = claims.digest(rel, body)
+        got_lf = got_raw
         if want not in (got_raw, got_lf):
             problems.append("core asset %s changed since it was frozen: the record holds %s, the "
                             "tree holds %s - re-sign it and freeze again in the same round"

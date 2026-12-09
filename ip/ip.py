@@ -43,6 +43,9 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "ip"))
+import claims  # noqa: E402  the one definition of what a core asset's identity is
+
 CLS = os.path.join(ROOT, "ip", "classify.json")
 CON = os.path.join(ROOT, "ip", "contributors.json")
 DEPS = os.path.join(ROOT, "ip", "dependencies.json")
@@ -89,32 +92,17 @@ def _portable(data):
 
 
 def _requirements_digest(doc):
-    """The register's claims, not its signatures.
+    """Kept as the local name for the shared definition in `ip/claims.py`.
 
-    Round 32 found why a round renders twice: re-signing a requirement rewrites its `sha256`, its
-    `history` and its dates, and because `requirements/requirements.json` was frozen byte-for-byte,
-    every re-sign moved a core asset, so the IP matrix went stale and had to be rendered again. The
-    binding is a second, later act on the same file; freezing whole bytes makes the file's signature
-    part of the file's identity.
-
-    What the freeze is for is the other thing: a claim in the register may not be edited without a
-    decision. So the digest is taken over the fields a reader judges the register by -- the outcome,
-    the task, the requirement text, what it delivers, the command, the scope it was reviewed on, its
-    verdict and its status -- and over nothing that a re-sign legitimately rewrites.
+    Round 33 found parity and this file disagreeing over exactly one commit, because the rule had
+    been written twice. The rule now lives in one module and both checkers import it.
     """
-    claims = []
-    for r in doc.get("requirements", []):
-        claims.append({k: r.get(k) for k in ("id", "outcome", "task", "requirement", "deliverable",
-                                             "command", "review_scope", "verdict", "status")})
-    claims.sort(key=lambda c: c["id"] or "")
-    return json.dumps(claims, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    return claims.requirements_claims(doc)
 
 
-# Assets whose identity is not their bytes. Everything not named here is still frozen as bytes, because
-# for a licence or a check the bytes are the thing.
-PROJECTIONS = {
-    "requirements/requirements.json": _requirements_digest,
-}
+# Assets whose identity is not their bytes; the rule itself lives in ip/claims.py so that the
+# independent checker cannot drift from this one.
+PROJECTIONS = claims.PROJECTIONS
 
 
 def core_digest(rel, blob=None):
@@ -122,14 +110,7 @@ def core_digest(rel, blob=None):
     blob = sha_blob(rel) if blob is None else blob
     if blob is None:
         return None
-    proj = PROJECTIONS.get(rel)
-    if proj is None:
-        return hashlib.sha256(_portable(blob)).hexdigest()
-    try:
-        doc = json.loads(blob.decode("utf-8"))
-    except (UnicodeDecodeError, ValueError):
-        return hashlib.sha256(_portable(blob)).hexdigest()
-    return hashlib.sha256(proj(doc)).hexdigest()
+    return claims.digest(rel, blob)
 
 
 def sha_blob(rel):

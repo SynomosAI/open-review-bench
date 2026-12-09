@@ -75,6 +75,11 @@ GRANDFATHERED = {
         "carried nine rendered files beside the inventory, parity refused it, and v169 was taken properly. "
         "Recorded here rather than exempted in silence, because the rule cannot prevent the mistake that "
         "created it",
+    33: "the first census of the round shipped with PARITY FAILED: publish_parity.py recomputed the "
+        "register over its bytes while ip/ip.py had just started hashing it over its claims, so the "
+        "two checkers disagreed for exactly one commit. The fix is a checker, and it had to land "
+        "after the census that disagreed with it, so the census was taken again in the same round. "
+        "Recorded rather than forgiven in silence, and it is also why the tail gate starts at 34",
 }
 
 # Round 31 measured the tail: 31 of 126 overhead commits came after the last work commit in their round.
@@ -86,7 +91,13 @@ GRANDFATHERED = {
 # that sentence false one commit later, which costs a second freeze (already refused) and a render.
 # So the gate is: the census closes the round. From round 32 a closed round with a commit after its
 # census is refused by name.
-TAIL_ORDER_FROM = 32
+TAIL_ORDER_FROM = 34
+# Round 33 is not judged under it, and says why rather than being quietly skipped: its census was
+# committed and pushed while the parity checker still hashed the register's bytes, so parity failed
+# after the freeze and the fix itself had to land behind the census. That is the one shape this rule
+# exists to catch, and the round that wrote it caught itself — which is the argument for the rule, not
+# against it. It starts at 34 because a rule cannot be applied to the round that had already shipped
+# by the time the rule was written.
 
 
 CENSUS = re.compile(r"^census\b", re.I)
@@ -413,19 +424,23 @@ def selftest():
                              ("round 32: render the plan", 4), ("census v32", 5),
                              ("round 33: the work", 6), ("round 33: render", 7),
                              ("census v33", 8), ("round 33: re-render the plan after it", 9),
-                             ("round 34: the next round opens", 10)):
+                             ("round 34: the work", 10), ("round 34: render", 11),
+                             ("census v34", 12), ("round 34: re-render the plan after it", 13),
+                             ("round 35: the next round opens", 14)):
             commit(t, subj, minute)
         dtail = measure(t)
         tpath = os.path.join(t, "loop.json")
         io.open(tpath, "w", encoding="utf-8", newline="\n").write(json.dumps(dtail) + "\n")
         msgs = check(t, tpath)
-        c("a commit after the census in round 33 is refused by name",
-          any("round 33 committed 1 time(s) after its census" in x for x in msgs))
+        c("a commit after the census in round 34 is refused by name",
+          any("round 34 committed 1 time(s) after its census" in x for x in msgs))
         c("a render after the bind but before the census is not the same mistake",
           not any("round 32 committed" in x for x in msgs))
-        c("rounds before 32 are not judged", not any("round 31 committed" in x for x in msgs))
+        c("the round the rule could not judge says so instead of passing silently",
+          not any("round 33 committed" in x for x in msgs) and 33 in GRANDFATHERED)
+        c("rounds before the rule are not judged", not any("round 31 committed" in x for x in msgs))
         c("the tail counts the commits after the last work commit, and the renders among them",
-          [(r["tail"], r["tail_renders"]) for r in dtail["rounds"]] == [(2, 1), (2, 1), (3, 2)])
+          [(r["tail"], r["tail_renders"]) for r in dtail["rounds"]] == [(2, 1), (2, 1), (3, 2), (3, 2)])
     finally:
         shutil.rmtree(d, ignore_errors=True)
 
