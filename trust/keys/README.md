@@ -295,6 +295,13 @@ name a round -- 41 in the opening clause, 11 as the only round named anywhere --
 No line names two rounds without opening with one, which is the rule that keeps the note-reading step
 reproducible with grep rather than dependent on which match a pattern returns first.
 
+These four numbers are in this file and not in `publish/release-loop.json`, and the reason is the one
+thing this round learned by failing: the first version published them, the census that carried that file
+then wrote one more ledger line naming the round, and the same reading disagreed with the ledger one
+commit later -- 141 against 142 with nothing changed in the history. A count that the act of freezing
+moves can never agree with the tree that carries it, so the counts are printed by `release/loop.py --emit`
+and the check refuses a file that publishes them.
+
 Those 89 unread lines are why 13 of the 120 unnumbered commits stay unanchored, and why the interval
 around them is thirteen rounds wide. That is a limit of the record, not of the key material in this
 directory: nothing here changes if the ledger is signed by someone else, and nothing here would get

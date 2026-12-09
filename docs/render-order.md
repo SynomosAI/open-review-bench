@@ -1664,9 +1664,13 @@ sort order you could not repeat. A row that only the instrument can reproduce is
 So the step from a ledger note to a round is now two published cases. A note is read as the round it
 opens with; failing that, as the only round it names anywhere; a note that names two rounds and opens with
 neither is not a mark at all, and `census_note_problems` prints it by version number so the interval it
-would have narrowed is visibly wider instead of quietly right. The file says how many lines each rule
-read: 141 ledger lines, 52 marks (41 from the opening clause, 11 as the only round named), 89 lines that
-name no round, and no line that names two without opening with one.
+would have narrowed is visibly wider instead of quietly right. How many lines each rule read is printed
+and not written: 141 ledger lines, 52 marks (41 from the opening clause, 11 as the only round named), 89
+lines that name no round, and no line that names two without opening with one. It is printed because the
+first attempt published it and the census that carried the file then wrote one more ledger line, so the
+same reading disagreed with the ledger one commit later -- 141 against 142 with nothing changed in the
+history. A count that the act of freezing moves is a count that can never agree with the tree that carries
+it, which is round 29's lesson arriving at this instrument three rounds after it was learned.
 
 Every derived row now carries the two censuses it came from -- version, round and the frozen commit --
 which makes each one two commands:
@@ -1681,5 +1685,6 @@ commits that could not be placed are no longer a number either: `unanchored_list
 interval it fell in and why, so "the ledger is thirteen rounds wide here" can be argued with.
 
 `check()` now refuses a drift or unanchored table that differs in either direction, a row with no reason,
-a drift row missing its interval, and a `census_notes` summary that no longer matches the ledger. 91 rows,
-13 refusals, 52 marks, 89 unread lines: all of it recomputable from two files and two git commands.
+a drift row missing its interval, and a file that publishes the ledger counts at all. 91 rows, 13
+refusals, 52 marks, 89 unread lines: all of it recomputable from two files and two git commands, and the
+counts a reader cannot check against the tree are the ones the tree does not claim.

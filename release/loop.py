@@ -143,15 +143,19 @@ GRANDFATHERED = {
         "ordering and this round's ordering was right; the count is wrong about what the commit was, and "
         "the fix is to stop opening a code subject with the word census, which is a rule for the next "
         "round's commits and not one this table can make",
-    67: "this round froze the census twice for a reason the first freeze found by breaking itself. v218 was "
-        "taken at 2d230783 with the reading rendered there; the freeze then wrote a ledger line naming round "
-        "67, and because the reading counted ledger lines, the same reading disagreed with the ledger one "
-        "commit later -- 141 lines against 142, nothing in the history changed. The repair is not a wider "
-        "excuse but a narrower subject: the ledger behind a reading is now read from the commit the census "
-        "names, so a census line cannot change a reading that was rendered before it existed. That repair "
-        "lives in release/loop.py, which the first census had already frozen, so v219 is taken on the commit "
-        "that carries it. The gate's sentence -- one census, then nothing -- is what this round would have "
-        "liked to satisfy; the second freeze exists because the first one taught the round what to measure",
+    67: "this round froze the census more than once for a reason the first freeze found by breaking itself, "
+        "and the number is not written here because each attempt to repair it moved the count again -- a "
+        "count that the act of freezing changes cannot be quoted as a fact about the round. v218 was taken "
+        "at 2d230783 with the reading rendered there; the freeze then wrote a ledger line naming round 67, "
+        "and because the published reading counted ledger lines, the same reading disagreed with the ledger "
+        "one commit later -- 141 lines against 142, nothing in the history changed. Two narrower repairs "
+        "were tried and both failed the same way: reading the ledger at the commit the census names, then "
+        "cutting it at the commit the record names, each still moved when the next freeze landed, because "
+        "the fault was taking the count in the first place. What shipped is round 29's answer applied to "
+        "this instrument: how much of the ledger could be read is printed, not written, and the check "
+        "refuses a file that publishes it. Each freeze after the first exists because the census before it "
+        "was rendered under a rule the round then had to break, and the last one is the first that could "
+        "not have been avoided by knowing more at the start",
 }
 
 # A second table, for the other gate. The census table above excuses a round that froze twice; this one
