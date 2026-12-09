@@ -286,3 +286,34 @@ lines, which is the point: the path works and has still carried nothing.
 **What this does not do.** It makes a silent settlement impossible by this route, and it is our own route. A
 person with write access can still produce a settled line with a plausible author and a plausible reason; the
 digest stops them changing the complaint, not from answering it. The verdict stays UNVERIFIED.
+
+
+## An apology and a fix
+
+An answer that admits the reading was wrong and changes nothing is a legitimate outcome — and it is a
+different outcome from an answer that changes the thing. Until this round the ledger could not tell them
+apart, because `settled` carried a reason and nothing else.
+
+So `led_to` is now required, in one of two shapes, and the difference is the point:
+
+    {"commit": "fea2187e", "file": "release/dispute-intake.py"}   # this is what the answer changed
+    "none: the reading was right and the credential matches"       # and this is why nothing needed to change
+
+The first shape is checked against git, not against itself: the commit has to exist (`git show` succeeds) and
+it has to be a commit that touched that file. Point at the wrong file and the check says so, with the files
+the commit actually touched. Point at a commit that is not in this history and it says that instead. The
+second shape is allowed only with a sentence — "acknowledged, nothing to fix" is a real outcome and a
+reasonable one, but it has to be argued, not implied.
+
+Three refusals come with it: no `led_to` at all, a `none:` with nothing after it, and a `{commit, file}`
+whose file the commit never touched.
+
+**Rehearsed against real history, on a temp ledger.** An answer pointing at `fea2187e` and
+`release/dispute-intake.py` was accepted and git agreed the commit touched twenty-two files including that
+one; the same commit pointed at `uc30/tools/fix_expect.py` was refused with the actual file list; a
+nonexistent commit was refused as one git cannot show; and an `--acknowledged-only` answer went through
+without claiming a change. The repository's own ledger came out of it with zero lines.
+
+**What this does not do.** It proves the commit touched the file, not that the change was caused by this
+dispute or that it fixed anything. A person can cite an unrelated commit that happened to touch the same file.
+The verdict stays UNVERIFIED, and this is the specific reason it does.

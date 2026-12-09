@@ -3465,6 +3465,27 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator, this machine. The path was rehearsed end to end on temp files (draft, filing, answer, state, and a refused rewritten claim); the repository's own ledger is still zero lines. A silent settlement is impossible by this route and this route is ours: a person with write access can still produce a plausible answer, and the digest stops them changing the complaint, not answering it",
       "verified_on": "2026-12-09"
+    },
+    {
+      "command": "python release/dispute.py --selftest",
+      "deliverable": "release/dispute.py",
+      "history": [
+        {
+          "on": "2026-12-09",
+          "why": "round 45: an answer now says what it changed, or says in words that nothing needed to change, and the first shape is checked against git"
+        }
+      ],
+      "id": "R97",
+      "outcome": "O4",
+      "requirement": "every settled dispute carries led_to, in one of exactly two shapes: {\"commit\": …, \"file\": …} naming the change it caused, or \"none: <a sentence>\" saying why nothing needed to change. release/dispute.py --check asks git whether the commit exists and whether it touched that file, and refuses three shapes: no led_to, a 'none:' with no sentence, and a {commit, file} whose file the commit never touched. release/dispute-answer.py has no mode that settles without one: --led-to <commit>:<path> or --acknowledged-only \"<why>\"",
+      "review_scope": "four self-checks in dispute.py are on led_to: an answer that names the change it caused is accepted, one pointing at the wrong file is refused, one with no led_to is refused, and 'none:' with no sentence is refused. dispute.py self-test is 14/14, dispute-answer 12/12; the answer tool refuses to settle without --led-to or --acknowledged-only",
+      "reviewed_on": "2026-12-09",
+      "sha256": "589a1b614be2e15436d9a1f55be2d86584b5b5f6b9340d9e692ee7b52276804a",
+      "status": "EXPERIMENTAL",
+      "task": "an answer that admits the reading was wrong and changes nothing is a legitimate outcome, and it is a different outcome from one that changes the thing; the ledger could not tell them apart",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine, against this repository's real history on a temp ledger: a commit that touched the named file was accepted, the same commit pointing at an untouched file was refused with the actual file list, a commit git cannot show was refused, and an acknowledged-only answer passed without claiming a change. It proves the commit touched the file, not that the change was caused by the dispute or fixed anything, and the repository's own ledger is still zero lines",
+      "verified_on": "2026-12-09"
     }
   ],
   "verdicts": [

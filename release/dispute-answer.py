@@ -40,7 +40,7 @@ def is_open(r):
     return str(r.get("status", "")).lower() != "settled"
 
 
-def settle(rows, prefix, by, why, as_of, today):
+def settle(rows, prefix, by, why, as_of, today, led_to=None):
     """Pure: one open row becomes settled, or nothing is touched and the reason is named."""
     hits = [i for i, r in enumerate(rows) if is_open(r) and prefix in (r.get("credential") or "")]
     if not hits:
@@ -53,8 +53,18 @@ def settle(rows, prefix, by, why, as_of, today):
     if not str(by).strip() or not str(why).strip():
         return None, ["an answer needs a name and a reason: a settled line with no author is the state "
                       "this tool exists to make impossible"]
+    led = led_to
+    if isinstance(led, str) and led.startswith("none:"):
+        if len(led.split("none:", 1)[1].strip()) < 10:
+            return None, ["you said nothing changed and gave no reason: an acknowledgement with no "
+                          "sentence is indistinguishable from an answer nobody looked into"]
+    elif not led:
+        return None, ["an answer has to say what it led to: --led-to <commit>:<path> for a correction, or "
+                      "--acknowledged-only '<why nothing needed to change>' for an answer that changed "
+                      "nothing. Silence here is the difference between an apology and a fix"]
     r.update({"status": "settled", "answered_by": by.strip(), "answered_on": today,
-              "answered_as_of": as_of, "why": why.strip(), "claim_sha256": claim_sha(r["claim"])})
+              "answered_as_of": as_of, "why": why.strip(), "led_to": led,
+              "claim_sha256": claim_sha(r["claim"])})
     out = list(rows)
     out[i] = r
     return out, []
@@ -74,19 +84,31 @@ def selftest():
 
     base = {"on": "2026-12-09", "by": "Jane", "credential": "orb-read aaaa1111 ec302a18714c dddd 2553",
             "claim": "recounted 2559", "status": "open"}
-    rows, bad = settle([base], "aaaa1111", "Steven", "recounted and 2553 is right", "orb-read x", "d")
+    rows, bad = settle([base], "aaaa1111", "Steven", "recounted and 2553 is right", "orb-read x", "d",
+                    {"commit": "abc1234def56", "file": "release/reread.py"})
     c("an open dispute can be answered", rows is not None and not bad)
     c("the answer carries a name", rows and rows[0]["answered_by"] == "Steven")
     c("the answer carries the reading it is about", rows and rows[0]["answered_as_of"] == "orb-read x")
     c("the answer keeps the complaint's digest", rows and rows[0]["claim_sha256"] == claim_sha(base["claim"]))
-    _r, bad2 = settle([base], "bbbb2222", "Steven", "why", "x", "d")
+    _r, bad2 = settle([base], "bbbb2222", "Steven", "why", "x", "d", {"commit": "abc1234def56", "file": "f"})
     c("an unknown credential is refused", _r is None and bad2)
-    _r, bad3 = settle([dict(base, status="settled")], "aaaa1111", "S", "w", "x", "d")
+    _r, bad3 = settle([dict(base, status="settled")], "aaaa1111", "S", "w", "x", "d", {"commit": "abc1234def56", "file": "f"})
     c("a settled dispute cannot be answered twice", _r is None and bad3)
-    _r, bad4 = settle([base], "aaaa1111", "  ", "why", "x", "d")
+    _r, bad4 = settle([base], "aaaa1111", "  ", "why", "x", "d", {"commit": "abc1234def56", "file": "f"})
     c("an answer with no name is refused", _r is None and bad4)
-    _r, bad5 = settle([base], "aaaa1111", "Steven", " ", "x", "d")
+    _r, bad5 = settle([base], "aaaa1111", "Steven", " ", "x", "d", {"commit": "abc1234def56", "file": "f"})
     c("an answer with no reason is refused", _r is None and bad5)
+    rows6, bad6 = settle([base], "aaaa1111", "S", "recounted", "x", "d",
+                         {"commit": "abc1234def56", "file": "release/reread.py"})
+    c("a correction is recorded where it happened",
+      rows6 and rows6[0]["led_to"]["file"] == "release/reread.py")
+    rows7, bad7 = settle([base], "aaaa1111", "S", "read it twice, nothing to fix", "x", "d",
+                         "none: the reading was right and the credential matches")
+    c("an answer with nothing to fix is recorded in words", rows7 is not None and not bad7)
+    _r, bad8 = settle([base], "aaaa1111", "S", "why", "x", "d", "none: ")
+    c("an empty 'nothing changed' is refused", _r is None and bad8)
+    _r, bad9 = settle([base], "aaaa1111", "S", "why", "x", "d")
+    c("an answer that says nothing about what changed is refused", _r is None and bad9)
 
     for name, ok in checks:
         print("  %s %s" % ("ok  " if ok else "FAIL", name))
@@ -110,8 +132,15 @@ def main(argv):
     by = argv[argv.index("--by") + 1]
     why = argv[argv.index("--why") + 1]
     prefix = argv[argv.index("--credential") + 1] if "--credential" in argv else ""
+    led = None
+    if "--acknowledged-only" in argv:
+        led = "none: " + argv[argv.index("--acknowledged-only") + 1]
+    elif "--led-to" in argv:
+        spec = argv[argv.index("--led-to") + 1]
+        commit, _, path = spec.partition(":")
+        led = {"commit": commit.strip(), "file": path.strip()}
     today = __import__("datetime").date.today().isoformat()
-    new, bad = settle(rows, prefix, by, why, current_credential(), today)
+    new, bad = settle(rows, prefix, by, why, current_credential(), today, led)
     if bad:
         for b in bad:
             print("  REFUSED " + b)
