@@ -150,7 +150,7 @@ def write(against=None, at=None):
     return rec
 
 
-def check():
+def check(deep=True):
     out = []
     rows = chain()
     if not rows:
@@ -200,7 +200,58 @@ def check():
             if live[k] != last["reading"].get(k):
                 out.append("the record says %s = %r, the log at %s read with this instrument says %r"
                            % (k, last["reading"].get(k), rev[:7], live[k]))
+    if deep:
+        # The reading above was taken in the tree that wrote it. Take it again somewhere else.
+        out.extend(retake(last))
     return out
+
+
+def retake(record, root=ROOT):
+    """Take the reading again in a fresh clone of this repository, at the record's own commit.
+
+    A reading taken once, in the tree that wrote it, is a claim about a moment that only that tree
+    ever witnessed. This makes a second checkout of the same commit — no working-tree files, no
+    uncommitted edits, a directory the instrument was not run in — and asks the same instrument the
+    same question there. Two numbers that disagree mean one of the two was never a measurement.
+
+    It is still this machine and this operator. What it rules out is a reading that depends on the
+    state of the working tree; what it cannot rule out is a mistake in the instrument itself, and
+    the record says so.
+    """
+    rev = record.get("loop_commit")
+    want = record.get("reading") or {}
+    if not rev:
+        return ["the record does not name a commit, so there is nothing to re-take"]
+    d = tempfile.mkdtemp(prefix="retake_")
+    try:
+        clone = os.path.join(d, "clone")
+        p = subprocess.run(["git", "clone", "--quiet", "--no-hardlinks", root, clone],
+                           capture_output=True)
+        if p.returncode != 0:
+            return ["a fresh clone of this repository could not be made: %s"
+                    % p.stderr.decode("utf-8", "replace").strip()[:200]]
+        p = subprocess.run(["git", "-C", clone, "cat-file", "-e", rev + "^{commit}"],
+                          capture_output=True)
+        if p.returncode != 0:
+            return ["the clone does not hold %s: the record is pinned to a commit the published "
+                    "history does not contain" % rev[:12]]
+        p = subprocess.run(["git", "-C", clone, "log", rev, "--pretty=%H\t%ct\t%s"],
+                           capture_output=True)
+        text = p.stdout.decode("utf-8", "replace")
+        src = subprocess.run(["git", "-C", clone, "cat-file", "blob", "%s:release/loop.py" % rev],
+                             capture_output=True)
+        if src.returncode != 0:
+            return ["the clone has no release/loop.py at %s" % rev[:12]]
+        again = totals(load_module(src.stdout, "loop_retake"), text)
+        out = []
+        for k in ("closed_rounds", "commits", "overhead_commits", "overhead_share"):
+            if again.get(k) != want.get(k):
+                out.append("re-taken in a fresh clone at %s, %s is %r; the record says %r"
+                           % (rev[:12], k, again.get(k), want.get(k)))
+        return out
+    finally:
+        import shutil
+        shutil.rmtree(d, ignore_errors=True)
 
 
 def _head():
@@ -245,28 +296,28 @@ def selftest():
     try:
         global CHAIN
         CHAIN = os.path.join(d, "chain.jsonl")
-        c("no record is refused, not passed", any("no re-read record" in x for x in check()))
+        c("no record is refused, not passed", any("no re-read record" in x for x in check(deep=False)))
         rec = write()
         c("the first record has a reading and no before", rec["reading"] and rec["before"] is None)
-        c("a record made against this tree passes", check() == [])
+        c("a record made against this tree passes", check(deep=False) == [])
         rows = chain()
         rows[-1]["reading"]["commits"] += 700
         rows[-1]["id"] = ident(rows[-1])
         io.open(CHAIN, "w", encoding="utf-8", newline="\n").write(
             json.dumps(rows[-1], sort_keys=True) + "\n")
         c("a reading that cannot be what the log says is refused",
-          any("the record says" in x for x in check()))
+          any("the record says" in x for x in check(deep=False)))
         # The id is what another file quotes. It has to follow from the record itself, or the same
         # record could be told into two names.
         bad = dict(rows[-1], id="0123456789abcdef")
         io.open(CHAIN, "w", encoding="utf-8", newline="\n").write(
             json.dumps(bad, sort_keys=True) + "\n")
         c("an id that does not follow from the record is refused",
-          any("does not follow" in x or "is not in this history" in x for x in check()))
+          any("does not follow" in x or "is not in this history" in x for x in check(deep=False)))
         noid = {k: v for k, v in rows[-1].items() if k != "id"}
         io.open(CHAIN, "w", encoding="utf-8", newline="\n").write(
             json.dumps(noid, sort_keys=True) + "\n")
-        c("a record that cannot be named is refused", any("has no id" in x for x in check()))
+        c("a record that cannot be named is refused", any("has no id" in x for x in check(deep=False)))
         # A record pinned to an older commit must still pass once the log has grown: the record says
         # what the reading was when the instrument was settled, and the log only gets longer after
         # that. If check read HEAD instead, every record would rot on the next commit.
@@ -282,7 +333,7 @@ def selftest():
             io.open(CHAIN, "w", encoding="utf-8", newline="\n").write(
                 json.dumps(prec, sort_keys=True) + "\n")
             c("a record pinned to an older commit passes after the log grew",
-              check() == [] and pinned["commits"] < 1 and log_text(old) != log_text())
+              check(deep=False) == [] and pinned["commits"] < 1 and log_text(old) != log_text())
         # A record pinned to a commit this history does not hold must be refused, not counted as an
         # empty reading that happens to disagree: the whole point is that somebody else can re-take it.
         nrec = {"on": _today(), "loop_sha": current_sha(), "loop_commit": "0" * 40,
@@ -293,12 +344,54 @@ def selftest():
         io.open(CHAIN, "w", encoding="utf-8", newline="\n").write(
             json.dumps(nrec, sort_keys=True) + "\n")
         c("a record pinned to a commit nobody has is refused by name",
-          any("not in this history" in x for x in check()))
+          any("not in this history" in x for x in check(deep=False)))
     finally:
         if saved is None:
             globals().pop("REREAD_CHAIN", None)
         import shutil
         shutil.rmtree(d, ignore_errors=True)
+
+    # The re-take, on a repository built for it: a reading that came out of a working tree has to come
+    # out of a fresh clone of the same commit too, and one that does not has to be refused by name.
+    r = tempfile.mkdtemp(prefix="retake_test_")
+    try:
+        repo = os.path.join(r, "repo")
+        os.makedirs(os.path.join(repo, "release"))
+        subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+        io.open(os.path.join(repo, "release", "loop.py"), "w", encoding="utf-8", newline="\n").write(
+            "def parse(t):\n"
+            "    out = []\n"
+            "    for line in t.splitlines():\n"
+            "        p = line.split('\\t', 2)\n"
+            "        if len(p) == 3:\n"
+            "            out.append({'commits': 1, 'overhead': 1 if p[2].startswith('census') else 0,\n"
+            "                        'kinds': {'census': 1 if p[2].startswith('census') else 0}})\n"
+            "    return out\n")
+        env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t",
+                   GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
+        for i, subj in enumerate(["round 1: the work", "census v1", "round 2: the next one"]):
+            when = "2026-12-09T09:0%d:00+00:00" % i
+            e = dict(env, GIT_AUTHOR_DATE=when, GIT_COMMITTER_DATE=when)
+            subprocess.run(["git", "-c", "commit.gpgsign=false", "add", "-A"], cwd=repo, check=True)
+            subprocess.run(["git", "-c", "commit.gpgsign=false", "commit", "-q", "--allow-empty",
+                            "-m", subj], cwd=repo, env=e, check=True)
+        head = subprocess.run(["git", "-C", repo, "rev-parse", "HEAD"], capture_output=True,
+                              text=True).stdout.strip()
+        text = subprocess.run(["git", "-C", repo, "log", head, "--pretty=%H\t%ct\t%s"],
+                              capture_output=True).stdout.decode("utf-8", "replace")
+        mod = load_module(io.open(os.path.join(repo, "release", "loop.py"), "rb").read(), "loop_t")
+        reading = totals(mod, text)
+        c("a reading re-taken in a fresh clone agrees with itself",
+          retake({"loop_commit": head, "reading": reading}, root=repo) == [])
+        wrong = dict(reading, commits=reading["commits"] + 5)
+        c("a reading that does not survive a second clone is refused by name",
+          any("re-taken in a fresh clone" in x
+              for x in retake({"loop_commit": head, "reading": wrong}, root=repo)))
+        c("a record with no commit to re-take is refused",
+          any("nothing to re-take" in x for x in retake({"reading": reading}, root=repo)))
+    finally:
+        import shutil
+        shutil.rmtree(r, ignore_errors=True)
 
     for name, ok in checks:
         print("  %s %s" % ("ok  " if ok else "FAIL", name))
@@ -322,7 +415,7 @@ def main(argv):
                  ", before %.1f%% (%+.1f)" % (rec["before"]["overhead_share"],
                                               rec["delta"]["overhead_share"])))
         return 0
-    bad = check()
+    bad = check(deep=False)
     for b in bad:
         print("  BROKEN " + b)
     print("%d problem(s)" % len(bad))
