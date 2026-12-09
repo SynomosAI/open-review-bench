@@ -156,6 +156,7 @@ def write(against=None, at=None):
            "before": m["before"],
            # the history the reading was taken from, pinned by content rather than by a name
            "log": {"digest": log_digest(text), "commits": len(text.splitlines()),
+                   "roots": roots(rev),
                    "first": (text.splitlines()[-1].split("\t", 1)[0] if text.splitlines() else None)},
            "against": against, "delta": None}
     if m["before"]:
@@ -165,6 +166,40 @@ def write(against=None, at=None):
     io.open(CHAIN, "a", encoding="utf-8", newline="\n").write(
         json.dumps(rec, ensure_ascii=False, sort_keys=True) + "\n")
     return rec
+
+
+def roots(rev="HEAD", root=ROOT):
+    """The commits with no parents, as this checkout knows them.
+
+    One history starts once. A shallow copy does not know where the history starts, so it reports a
+    root at every place it was cut — which is why the count is the tell: one root is a history, three
+    roots are three cuts. This is the half of "is this the whole history" that survives being copied:
+    the digest can only say "these are the ids I read", while the root says "this is where what I read
+    begins", and a prefix of a history begins somewhere else.
+    """
+    p = subprocess.run(["git", "-C", root, "rev-list", "--max-parents=0", rev],
+                       capture_output=True, text=True)
+    return sorted(x.strip() for x in p.stdout.split() if x.strip())
+
+
+def root_problem(recorded, got, is_shallow):
+    """Pure judgement on two lists of roots. Returns a complaint or None."""
+    if not recorded:
+        return ("the record does not pin where its history starts: a digest says which commits were "
+                "read, not that the log began at the beginning")
+    if got == recorded:
+        return None
+    if is_shallow:
+        return ("this checkout's history is truncated (shallow): it reports %d root(s) where the "
+                "record knows %d, because a cut history grows a new root at every cut — fetch the "
+                "history and read again" % (len(got), len(recorded)))
+    if len(got) > 1:
+        return ("this checkout reports %d roots (%s) where a history has one: that is the shape of a "
+                "grafted copy, not of one history"
+                % (len(got), ", ".join(x[:7] for x in got)))
+    return ("this history starts at %s and the record's starts at %s: these are not the same log, and "
+            "no number taken over one of them describes the other"
+            % (got[0][:12] if got else "nothing", recorded[0][:12]))
 
 
 def shallow(root=ROOT):
@@ -236,6 +271,11 @@ def check(deep=True):
                 out.append("the log at %s no longer hashes to the record's %s (it hashes to %s): the "
                            "reading was taken from a different history, or this one was rewritten "
                            "behind it" % (rev[:7], want[:16], got[:16]))
+        # Where the history starts. The digest cannot answer this: a prefix of a log hashes to some
+        # other digest, which reads as a rewrite, and that is exactly the mistake round 37 shipped.
+        p = root_problem((last.get("log") or {}).get("roots"), roots(rev), shallow())
+        if p:
+            out.append(p)
     if deep:
         # The reading above was taken in the tree that wrote it. Take it again somewhere else.
         out.extend(retake(last))
@@ -312,6 +352,14 @@ def retake(record, root=ROOT):
         if wd and log_digest(text) != wd:
             out.append("the fresh clone's log at %s hashes to %s, the record says %s"
                        % (rev[:12], log_digest(text)[:16], wd[:16]))
+        # Where it starts, not only what it hashes to: a clone cut at a graft point hashes to
+        # something, and the number it gives is not a different measurement of the same history.
+        wr = (record.get("log") or {}).get("roots")
+        here = roots(rev, clone)
+        if wr and here != wr:
+            out.append("the fresh clone's history at %s starts at %s, the record's at %s"
+                       % (rev[:12], ", ".join(x[:7] for x in here) or "nothing",
+                          ", ".join(x[:7] for x in wr)))
         for k in ("closed_rounds", "commits", "overhead_commits", "overhead_share"):
             if again.get(k) != want.get(k):
                 out.append("re-taken in a fresh clone at %s, %s is %r; the record says %r"
@@ -396,7 +444,8 @@ def selftest():
             pinned = totals(load_module(io.open(LOOP, "rb").read(), "loop_pin"), log_text(old))
             prec = {"on": _today(), "loop_sha": current_sha(), "loop_commit": old,
                     "previous_loop_sha": current_sha(), "reading": pinned, "before": None,
-                    "log": {"digest": log_digest(log_text(old)), "commits": len(log_text(old).splitlines())},
+                    "log": {"digest": log_digest(log_text(old)), "commits": len(log_text(old).splitlines()),
+                            "roots": roots(old)},
                     "against": None, "delta": None}
             prec["id"] = ident(prec)
             io.open(CHAIN, "w", encoding="utf-8", newline="\n").write(
@@ -471,6 +520,20 @@ def selftest():
     c("a rewritten commit changes the digest though the shape does not", log_digest(a) != log_digest(b))
     c("the digest is over ids, so an edited subject is not a different history",
       log_digest(a) == log_digest("aaa\t1\tsomething else\nbbb\t2\talso else\n"))
+
+    # Where the history starts. The digest can say "these are not the ids I read"; only the root can
+    # say "this log does not begin where mine begins", which is the difference between a truncated
+    # copy and a rewritten one — the difference round 37 got wrong in CI.
+    r1, r2, r3 = "1" * 40, "2" * 40, "3" * 40
+    c("a record that does not say where its history starts is refused",
+      "does not pin where its history starts" in (root_problem([], [r1], False) or ""))
+    c("the same root is the same history", root_problem([r1], [r1], False) is None)
+    c("a history that starts elsewhere is a different log",
+      "not the same log" in (root_problem([r1], [r2], False) or ""))
+    c("many roots is the shape of a grafted copy, not of one history",
+      "grafted copy" in (root_problem([r1], [r1, r2, r3], False) or ""))
+    c("a shallow copy's extra roots are called truncation, not a rewrite",
+      "truncated (shallow)" in (root_problem([r1], [r2], True) or ""))
 
     for name, ok in checks:
         print("  %s %s" % ("ok  " if ok else "FAIL", name))

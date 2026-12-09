@@ -71,7 +71,22 @@ jobs:
       # every round as missing. A truncated log is not a smaller answer to that question, it is a
       # different one, so the history is made complete once, after the last step that truncates it.
       - name: the whole log, because one step in the plan measures it
-        run: git fetch --unshallow --quiet || echo "history was already complete"
+        run: |
+          # `|| echo` here would be the same mistake the plan makes fun of: a step that cannot do
+          # its job saying "fine". A history that cannot be completed is a red run, and so is a
+          # history that answers "shallow" afterwards — release/reread.py measures that log, and a
+          # truncated one reads as a rewritten one.
+          if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then
+            git fetch --unshallow --quiet || {
+              echo "::error::this checkout's history is truncated and could not be completed"
+              exit 1
+            }
+          fi
+          if [ "$(git rev-parse --is-shallow-repository)" != "false" ]; then
+            echo "::error::the checkout still reports a shallow history, and the plan measures it"
+            exit 1
+          fi
+          echo "history complete: $(git rev-list --count HEAD) commits, root $(git rev-list --max-parents=0 HEAD | head -c 12)"
 
       - name: seats, seven checks
         run: python3 seat_voice.py --selftest
