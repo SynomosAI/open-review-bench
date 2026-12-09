@@ -1,6 +1,15 @@
 {
- "generated_at": "2026-12-09T13:18:49+0800",
+ "generated_at": "2026-12-09T13:31:23+0800",
  "gaps": [
+  {
+   "id": "GAP-5ED1BD",
+   "priority": "P1",
+   "check": "coverage is honest",
+   "result": "FAIL",
+   "evidence": "requirements --check rc=2: FAIL coverage.json says 145 scripts, the tree has 146",
+   "remedy": "recount with `python requirements/requirements.py --check` and update coverage.json to the number the tree has",
+   "needs": "self"
+  },
   {
    "id": "GAP-8E750B",
    "priority": "P1",
