@@ -38,7 +38,7 @@ R36,trust/trust.py,de2f2968654c6d3718c438bee5184c777c82b1cb86213be12340a6f6cd9b6
 R37,complexity/complexity.py,028dd4603795f3f4e38581a209b58e0af5efab15b61acefa4464862bb0b787a9,UNVERIFIED,python complexity/complexity.py --check
 R38,ip/ip.py,19e9b3eb656cca073a110a63d999faf55f2433a032fa4c6364c1b52d6ac180b6,UNVERIFIED,python ip/ip.py --check
 R39,spec/master_spec.py,3ba7bc8276ca05e345b875b480446b582b9caeed359425ce6d90edf949c8c371,UNVERIFIED,python spec/master_spec.py --check
-R40,offline_verifier/verify.py,bb9457d52a612e6e18e07237277107d0f4e1b732296ce161b388dff41059cfa9,UNVERIFIED,python offline_verifier/verify.py --report reports/ORB-REPORT-0001.json --key trust/keys/report-signing-2026.pub.pem
+R40,offline_verifier/verify.py,8bb1f229646864823f3339bd63640d8f0d6edbf1529ef4e683ae755844414065,UNVERIFIED,python offline_verifier/verify.py --report reports/ORB-REPORT-0001.json --key trust/keys/report-signing-2026.pub.pem
 R41,trust/keys/revocations.json,c02fd2d2d100271474cd4132bf942ff5d1563f1daf114da643af4e3b23c3ec69,UNVERIFIED,python reports/sign.py --verify reports/ORB-REPORT-0001.json
 R42,governance/rule_changes.py,4138aede8134a0152ed2fd4e6fd7b72e922657520b4787b1a8f79d5f3ca96743,UNVERIFIED,python governance/rule_changes.py --check
 R43,supply/supply.py,39be4116940a5e95047e5c519b693ac1c952402b94ce69746d72d40855cb95bf,UNVERIFIED,python supply/supply.py --check
@@ -92,14 +92,15 @@ R90,release/reread.py,9b7aac3ddbfb4c11cdfc07833fef26840fa8660668bf59bb182b71bd50
 R91,release/reread.py,9b7aac3ddbfb4c11cdfc07833fef26840fa8660668bf59bb182b71bd5005271c,UNVERIFIED,python release/reread.py --selftest
 R92,release/recompute.py,a10295d00318e751289232c682b94ba85e7e1507fee4761e5204dbf0b6e07719,UNVERIFIED,python release/recompute.py --selftest
 R93,release/reading_spec.py,adf8cda473617a2f51d61c70402a1b5df5d9221060be08da9637244a55397c9d,UNVERIFIED,python release/recompute.py --selftest
-R94,release/dispute.py,5e3eab59bd0306ee24bfb95af22ab793610d63c8f6353cda8206f54d49b7bee4,UNVERIFIED,python release/dispute.py --selftest
-R95,release/dispute-intake.py,37cafd306c0647c9321b0b330fc4578dc10c53ade4ddbfc67da06482a1b0b206,UNVERIFIED,python release/dispute-intake.py --selftest
+R94,release/dispute.py,2a43f4d8c58072be05134c843ab2a12bf9d00deeba68ca7505ad32f480a41db6,UNVERIFIED,python release/dispute.py --selftest
+R95,release/dispute-intake.py,04865f16c0ef731a1e991d5d25d2cea30b78a8007b1c9b72c66d91bee221267c,UNVERIFIED,python release/dispute-intake.py --selftest
 R96,release/dispute-answer.py,dd8c6059860d6285dae81cbb5efebdf9678d5610f781d1a28eb22a657501469a,UNVERIFIED,python release/dispute-answer.py --selftest
-R97,release/dispute.py,5e3eab59bd0306ee24bfb95af22ab793610d63c8f6353cda8206f54d49b7bee4,UNVERIFIED,python release/dispute.py --selftest
-R98,release/dispute.py,5e3eab59bd0306ee24bfb95af22ab793610d63c8f6353cda8206f54d49b7bee4,UNVERIFIED,python release/dispute.py --selftest
-R99,release/dispute.py,5e3eab59bd0306ee24bfb95af22ab793610d63c8f6353cda8206f54d49b7bee4,UNVERIFIED,python release/dispute.py --selftest
-R100,release/dispute.py,5e3eab59bd0306ee24bfb95af22ab793610d63c8f6353cda8206f54d49b7bee4,UNVERIFIED,python release/dispute.py --selftest
-R101,release/dispute.py,5e3eab59bd0306ee24bfb95af22ab793610d63c8f6353cda8206f54d49b7bee4,UNVERIFIED,python release/dispute.py --selftest
-R102,release/dispute.py,5e3eab59bd0306ee24bfb95af22ab793610d63c8f6353cda8206f54d49b7bee4,UNVERIFIED,python release/dispute.py --selftest
-R103,release/dispute.py,5e3eab59bd0306ee24bfb95af22ab793610d63c8f6353cda8206f54d49b7bee4,UNVERIFIED,python release/dispute.py --selftest
-R104,release/dispute.py,5e3eab59bd0306ee24bfb95af22ab793610d63c8f6353cda8206f54d49b7bee4,UNVERIFIED,python release/dispute.py --selftest
+R97,release/dispute.py,2a43f4d8c58072be05134c843ab2a12bf9d00deeba68ca7505ad32f480a41db6,UNVERIFIED,python release/dispute.py --selftest
+R98,release/dispute.py,2a43f4d8c58072be05134c843ab2a12bf9d00deeba68ca7505ad32f480a41db6,UNVERIFIED,python release/dispute.py --selftest
+R99,release/dispute.py,2a43f4d8c58072be05134c843ab2a12bf9d00deeba68ca7505ad32f480a41db6,UNVERIFIED,python release/dispute.py --selftest
+R100,release/dispute.py,2a43f4d8c58072be05134c843ab2a12bf9d00deeba68ca7505ad32f480a41db6,UNVERIFIED,python release/dispute.py --selftest
+R101,release/dispute.py,2a43f4d8c58072be05134c843ab2a12bf9d00deeba68ca7505ad32f480a41db6,UNVERIFIED,python release/dispute.py --selftest
+R102,release/dispute.py,2a43f4d8c58072be05134c843ab2a12bf9d00deeba68ca7505ad32f480a41db6,UNVERIFIED,python release/dispute.py --selftest
+R103,release/dispute.py,2a43f4d8c58072be05134c843ab2a12bf9d00deeba68ca7505ad32f480a41db6,UNVERIFIED,python release/dispute.py --selftest
+R104,release/dispute.py,2a43f4d8c58072be05134c843ab2a12bf9d00deeba68ca7505ad32f480a41db6,UNVERIFIED,python release/dispute.py --selftest
+R105,release/dispute.py,2a43f4d8c58072be05134c843ab2a12bf9d00deeba68ca7505ad32f480a41db6,UNVERIFIED,python release/dispute.py --selftest
