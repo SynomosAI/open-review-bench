@@ -3,9 +3,9 @@
  "measured_from": "git log --pretty=%H<US>%ct<US>%s<US>%(trailers:key=Round,valueonly,separator=%x1F)%x1e",
  "counted": "closed rounds only: a round the log shows as still moving is printed and not written",
  "attribution": {
-  "by_footer": 37,
+  "by_footer": 45,
   "by_subject": 361,
-  "unnumbered": 133,
+  "unnumbered": 134,
   "disagreements": []
  },
  "unnumbered_list": [
@@ -2525,11 +2525,25 @@
     "commit": "247a78e0f50c",
     "read_from": "head"
    }
+  },
+  {
+   "round": 70,
+   "sha": "38bf2dc05d74",
+   "subject": "census v227 at afa020e4, 718 files - the round where a refusal gets a door of it",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 227,
+    "round": 70,
+    "commit": "afa020e4b2c2",
+    "read_from": "head"
+   },
+   "to": null
   }
  ],
  "unnumbered_anchor": {
   "anchored": 120,
-  "unanchored": 13
+  "unanchored": 14
  },
  "boundary_drift": [
   {
@@ -4676,6 +4690,19 @@
     "commit": "e73be6e5f7b7",
     "read_from": "head"
    }
+  },
+  {
+   "round": 70,
+   "sha": "38bf2dc05d74",
+   "subject": "census v227 at afa020e4, 718 files - the round where a refusal gets a door of it",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 227,
+    "round": 70,
+    "commit": "afa020e4b2c2",
+    "read_from": "head"
+   },
+   "to": null
   }
  ],
  "rendered_by": {
@@ -4683,18 +4710,18 @@
   "taken_at": "7e946de712eda598051ffbfcec8a9b878acb3956",
   "instrument": "372686faef3c8e551eb297156ab3dd9fdd0948c474ac1cdd98ba38e48f67dc16"
  },
- "closed_rounds": 45,
- "commits": 531,
- "overhead_commits": 235,
- "overhead_share": 44.3,
+ "closed_rounds": 46,
+ "commits": 540,
+ "overhead_commits": 238,
+ "overhead_share": 44.1,
  "kinds_total": {
-  "work": 296,
-  "bind": 52,
+  "work": 302,
+  "bind": 54,
   "freeze": 19,
-  "census": 102,
+  "census": 103,
   "render": 62
  },
- "tail_commits": 68,
+ "tail_commits": 69,
  "rounds": [
   {
    "round": 13,
@@ -5505,6 +5532,24 @@
    "tail": 0,
    "tail_renders": 0,
    "after_census": 1
+  },
+  {
+   "round": 70,
+   "commits": 9,
+   "first": 1796857865,
+   "last": 1796859297,
+   "kinds": {
+    "work": 6,
+    "bind": 2,
+    "freeze": 0,
+    "census": 1,
+    "render": 0
+   },
+   "seconds": 1432,
+   "overhead": 3,
+   "tail": 1,
+   "tail_renders": 0,
+   "after_census": 0
   }
  ]
 }
