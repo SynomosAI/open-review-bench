@@ -156,17 +156,17 @@ of one of them:
 | `ae244270a0a0` | census v213 at 6c1dbc2e, 705 files | round 64 | v213 (round 63) at `6c1dbc2e2c98` | v214 (round 64) at `31cfa4d0e849` | after v213 (round 63) and before v214 (round 64) |
 | `dac57feab7f1` | record: issue #32 | round 65 | v215 (round 65) at `811396c436db` | v216 (round 65) at `e4d15793e5e0` | between two censuses of round 65 |
 | `32a8611daf84` | record: issue #33 | round 65 | v215 (round 65) at `811396c436db` | v216 (round 65) at `e4d15793e5e0` | between two censuses of round 65 |
-| `d529e520199b` | record: issue #34 | not placed | v223 (round 69) at `778149042117` | -- | no census has frozen this commit: it is at the open end |
-| `f9a70f3c8f28` | feat grader redteam (#35) | not placed | v223 (round 69) at `778149042117` | -- | no census has frozen this commit: it is at the open end |
-| `226c6d3d93d4` | feat reliability (#36) | not placed | v223 (round 69) at `778149042117` | -- | no census has frozen this commit: it is at the open end |
-| `820755784787` | feat trajectory (#37) | not placed | v223 (round 69) at `778149042117` | -- | no census has frozen this commit: it is at the open end |
-| `c9736935cc3f` | feat contamination disclosure (#38) | not placed | v223 (round 69) at `778149042117` | -- | no census has frozen this commit: it is at the open end |
-| `461df2b85649` | feat evidence record (#39) | not placed | v223 (round 69) at `778149042117` | -- | no census has frozen this commit: it is at the open end |
-| `0f07a2af07cf` | feat witness (#40) | not placed | v223 (round 69) at `778149042117` | -- | no census has frozen this commit: it is at the open end |
-| `3a372777878b` | feat audit5 (#41) | not placed | v223 (round 69) at `778149042117` | -- | no census has frozen this commit: it is at the open end |
-| `5dc11ae86856` | feat pccp monitor (#42) | not placed | v223 (round 69) at `778149042117` | -- | no census has frozen this commit: it is at the open end |
+| `d529e520199b` | record: issue #34 | round 69 | v223 (round 69) at `778149042117` | v224 (round 69) at `247a78e0f50c` | between two censuses of round 69 |
+| `f9a70f3c8f28` | feat grader redteam (#35) | round 69 | v223 (round 69) at `778149042117` | v224 (round 69) at `247a78e0f50c` | between two censuses of round 69 |
+| `226c6d3d93d4` | feat reliability (#36) | round 69 | v223 (round 69) at `778149042117` | v224 (round 69) at `247a78e0f50c` | between two censuses of round 69 |
+| `820755784787` | feat trajectory (#37) | round 69 | v223 (round 69) at `778149042117` | v224 (round 69) at `247a78e0f50c` | between two censuses of round 69 |
+| `c9736935cc3f` | feat contamination disclosure (#38) | round 69 | v223 (round 69) at `778149042117` | v224 (round 69) at `247a78e0f50c` | between two censuses of round 69 |
+| `461df2b85649` | feat evidence record (#39) | round 69 | v223 (round 69) at `778149042117` | v224 (round 69) at `247a78e0f50c` | between two censuses of round 69 |
+| `0f07a2af07cf` | feat witness (#40) | round 69 | v223 (round 69) at `778149042117` | v224 (round 69) at `247a78e0f50c` | between two censuses of round 69 |
+| `3a372777878b` | feat audit5 (#41) | round 69 | v223 (round 69) at `778149042117` | v224 (round 69) at `247a78e0f50c` | between two censuses of round 69 |
+| `5dc11ae86856` | feat pccp monitor (#42) | round 69 | v223 (round 69) at `778149042117` | v224 (round 69) at `247a78e0f50c` | between two censuses of round 69 |
 
-**107 of 129 are placed, 22 are refused with the interval they fell in.** The refusals are the honest
+**116 of 129 are placed, 13 are refused with the interval they fell in.** The refusals are the honest
 part: these commits sit in spans where the ledger names no round, and the page says so on the line
 rather than averaging them into a number. What each one is missing is written out below, because a
 refusal nobody can act on is the same as a number nobody can check.
@@ -190,15 +190,6 @@ does not exist, and the sentence that would have to be added to make it exist:
 - `0f12b021d6a2` (census v162) -- no census names rounds 19-30, so the nearest marks are v136 (round 18) and v172 (round 31); placing it needs a census taken inside that span that contains this commit and closes the round the commit was made in -- a line that merely names a round in the gap does not place it
 - `68356138ccae` (example: standing chain three-state check) -- no census names rounds 19-30, so the nearest marks are v136 (round 18) and v172 (round 31); placing it needs a census taken inside that span that contains this commit and closes the round the commit was made in -- a line that merely names a round in the gap does not place it
 - `dbf4ca96dbeb` (reseal: inventory v167 for standing chain example) -- no census names rounds 19-30, so the nearest marks are v136 (round 18) and v172 (round 31); placing it needs a census taken inside that span that contains this commit and closes the round the commit was made in -- a line that merely names a round in the gap does not place it
-- `d529e520199b` (record: issue #34) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `f9a70f3c8f28` (feat grader redteam (#35)) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `226c6d3d93d4` (feat reliability (#36)) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `820755784787` (feat trajectory (#37)) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `c9736935cc3f` (feat contamination disclosure (#38)) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `461df2b85649` (feat evidence record (#39)) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `0f07a2af07cf` (feat witness (#40)) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `3a372777878b` (feat audit5 (#41)) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `5dc11ae86856` (feat pccp monitor (#42)) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
 
 ## What this page cannot tell you
 

@@ -2283,132 +2283,177 @@
    "round": 68,
    "sha": "0f07a2af07cf",
    "subject": "feat witness (#40)",
-   "anchor": null,
-   "why": "no census has frozen this commit: it is at the open end",
+   "anchor": 69,
+   "why": "between two censuses of round 69",
    "from": {
     "version": 223,
     "round": 69,
     "commit": "778149042117",
     "read_from": "head"
    },
-   "to": null
+   "to": {
+    "version": 224,
+    "round": 69,
+    "commit": "247a78e0f50c",
+    "read_from": "head"
+   }
   },
   {
    "round": 68,
    "sha": "226c6d3d93d4",
    "subject": "feat reliability (#36)",
-   "anchor": null,
-   "why": "no census has frozen this commit: it is at the open end",
+   "anchor": 69,
+   "why": "between two censuses of round 69",
    "from": {
     "version": 223,
     "round": 69,
     "commit": "778149042117",
     "read_from": "head"
    },
-   "to": null
+   "to": {
+    "version": 224,
+    "round": 69,
+    "commit": "247a78e0f50c",
+    "read_from": "head"
+   }
   },
   {
    "round": 68,
    "sha": "3a372777878b",
    "subject": "feat audit5 (#41)",
-   "anchor": null,
-   "why": "no census has frozen this commit: it is at the open end",
+   "anchor": 69,
+   "why": "between two censuses of round 69",
    "from": {
     "version": 223,
     "round": 69,
     "commit": "778149042117",
     "read_from": "head"
    },
-   "to": null
+   "to": {
+    "version": 224,
+    "round": 69,
+    "commit": "247a78e0f50c",
+    "read_from": "head"
+   }
   },
   {
    "round": 68,
    "sha": "461df2b85649",
    "subject": "feat evidence record (#39)",
-   "anchor": null,
-   "why": "no census has frozen this commit: it is at the open end",
+   "anchor": 69,
+   "why": "between two censuses of round 69",
    "from": {
     "version": 223,
     "round": 69,
     "commit": "778149042117",
     "read_from": "head"
    },
-   "to": null
+   "to": {
+    "version": 224,
+    "round": 69,
+    "commit": "247a78e0f50c",
+    "read_from": "head"
+   }
   },
   {
    "round": 68,
    "sha": "5dc11ae86856",
    "subject": "feat pccp monitor (#42)",
-   "anchor": null,
-   "why": "no census has frozen this commit: it is at the open end",
+   "anchor": 69,
+   "why": "between two censuses of round 69",
    "from": {
     "version": 223,
     "round": 69,
     "commit": "778149042117",
     "read_from": "head"
    },
-   "to": null
+   "to": {
+    "version": 224,
+    "round": 69,
+    "commit": "247a78e0f50c",
+    "read_from": "head"
+   }
   },
   {
    "round": 68,
    "sha": "820755784787",
    "subject": "feat trajectory (#37)",
-   "anchor": null,
-   "why": "no census has frozen this commit: it is at the open end",
+   "anchor": 69,
+   "why": "between two censuses of round 69",
    "from": {
     "version": 223,
     "round": 69,
     "commit": "778149042117",
     "read_from": "head"
    },
-   "to": null
+   "to": {
+    "version": 224,
+    "round": 69,
+    "commit": "247a78e0f50c",
+    "read_from": "head"
+   }
   },
   {
    "round": 68,
    "sha": "c9736935cc3f",
    "subject": "feat contamination disclosure (#38)",
-   "anchor": null,
-   "why": "no census has frozen this commit: it is at the open end",
+   "anchor": 69,
+   "why": "between two censuses of round 69",
    "from": {
     "version": 223,
     "round": 69,
     "commit": "778149042117",
     "read_from": "head"
    },
-   "to": null
+   "to": {
+    "version": 224,
+    "round": 69,
+    "commit": "247a78e0f50c",
+    "read_from": "head"
+   }
   },
   {
    "round": 68,
    "sha": "d529e520199b",
    "subject": "record: issue #34",
-   "anchor": null,
-   "why": "no census has frozen this commit: it is at the open end",
+   "anchor": 69,
+   "why": "between two censuses of round 69",
    "from": {
     "version": 223,
     "round": 69,
     "commit": "778149042117",
     "read_from": "head"
    },
-   "to": null
+   "to": {
+    "version": 224,
+    "round": 69,
+    "commit": "247a78e0f50c",
+    "read_from": "head"
+   }
   },
   {
    "round": 68,
    "sha": "f9a70f3c8f28",
    "subject": "feat grader redteam (#35)",
-   "anchor": null,
-   "why": "no census has frozen this commit: it is at the open end",
+   "anchor": 69,
+   "why": "between two censuses of round 69",
    "from": {
     "version": 223,
     "round": 69,
     "commit": "778149042117",
     "read_from": "head"
    },
-   "to": null
+   "to": {
+    "version": 224,
+    "round": 69,
+    "commit": "247a78e0f50c",
+    "read_from": "head"
+   }
   }
  ],
  "unnumbered_anchor": {
-  "anchored": 107,
-  "unanchored": 22
+  "anchored": 116,
+  "unanchored": 13
  },
  "boundary_drift": [
   {
@@ -4139,6 +4184,177 @@
     "commit": "31cfa4d0e849",
     "read_from": "head"
    }
+  },
+  {
+   "sha": "0f07a2af07cf",
+   "subject": "feat witness (#40)",
+   "round": 68,
+   "anchor": 69,
+   "why": "between two censuses of round 69",
+   "from": {
+    "version": 223,
+    "round": 69,
+    "commit": "778149042117",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 224,
+    "round": 69,
+    "commit": "247a78e0f50c",
+    "read_from": "head"
+   }
+  },
+  {
+   "sha": "226c6d3d93d4",
+   "subject": "feat reliability (#36)",
+   "round": 68,
+   "anchor": 69,
+   "why": "between two censuses of round 69",
+   "from": {
+    "version": 223,
+    "round": 69,
+    "commit": "778149042117",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 224,
+    "round": 69,
+    "commit": "247a78e0f50c",
+    "read_from": "head"
+   }
+  },
+  {
+   "sha": "3a372777878b",
+   "subject": "feat audit5 (#41)",
+   "round": 68,
+   "anchor": 69,
+   "why": "between two censuses of round 69",
+   "from": {
+    "version": 223,
+    "round": 69,
+    "commit": "778149042117",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 224,
+    "round": 69,
+    "commit": "247a78e0f50c",
+    "read_from": "head"
+   }
+  },
+  {
+   "sha": "461df2b85649",
+   "subject": "feat evidence record (#39)",
+   "round": 68,
+   "anchor": 69,
+   "why": "between two censuses of round 69",
+   "from": {
+    "version": 223,
+    "round": 69,
+    "commit": "778149042117",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 224,
+    "round": 69,
+    "commit": "247a78e0f50c",
+    "read_from": "head"
+   }
+  },
+  {
+   "sha": "5dc11ae86856",
+   "subject": "feat pccp monitor (#42)",
+   "round": 68,
+   "anchor": 69,
+   "why": "between two censuses of round 69",
+   "from": {
+    "version": 223,
+    "round": 69,
+    "commit": "778149042117",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 224,
+    "round": 69,
+    "commit": "247a78e0f50c",
+    "read_from": "head"
+   }
+  },
+  {
+   "sha": "820755784787",
+   "subject": "feat trajectory (#37)",
+   "round": 68,
+   "anchor": 69,
+   "why": "between two censuses of round 69",
+   "from": {
+    "version": 223,
+    "round": 69,
+    "commit": "778149042117",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 224,
+    "round": 69,
+    "commit": "247a78e0f50c",
+    "read_from": "head"
+   }
+  },
+  {
+   "sha": "c9736935cc3f",
+   "subject": "feat contamination disclosure (#38)",
+   "round": 68,
+   "anchor": 69,
+   "why": "between two censuses of round 69",
+   "from": {
+    "version": 223,
+    "round": 69,
+    "commit": "778149042117",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 224,
+    "round": 69,
+    "commit": "247a78e0f50c",
+    "read_from": "head"
+   }
+  },
+  {
+   "sha": "d529e520199b",
+   "subject": "record: issue #34",
+   "round": 68,
+   "anchor": 69,
+   "why": "between two censuses of round 69",
+   "from": {
+    "version": 223,
+    "round": 69,
+    "commit": "778149042117",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 224,
+    "round": 69,
+    "commit": "247a78e0f50c",
+    "read_from": "head"
+   }
+  },
+  {
+   "sha": "f9a70f3c8f28",
+   "subject": "feat grader redteam (#35)",
+   "round": 68,
+   "anchor": 69,
+   "why": "between two censuses of round 69",
+   "from": {
+    "version": 223,
+    "round": 69,
+    "commit": "778149042117",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 224,
+    "round": 69,
+    "commit": "247a78e0f50c",
+    "read_from": "head"
+   }
   }
  ],
  "unanchored_list": [
@@ -4365,128 +4581,11 @@
     "commit": "e73be6e5f7b7",
     "read_from": "head"
    }
-  },
-  {
-   "round": 68,
-   "sha": "0f07a2af07cf",
-   "subject": "feat witness (#40)",
-   "why": "no census has frozen this commit: it is at the open end",
-   "from": {
-    "version": 223,
-    "round": 69,
-    "commit": "778149042117",
-    "read_from": "head"
-   },
-   "to": null
-  },
-  {
-   "round": 68,
-   "sha": "226c6d3d93d4",
-   "subject": "feat reliability (#36)",
-   "why": "no census has frozen this commit: it is at the open end",
-   "from": {
-    "version": 223,
-    "round": 69,
-    "commit": "778149042117",
-    "read_from": "head"
-   },
-   "to": null
-  },
-  {
-   "round": 68,
-   "sha": "3a372777878b",
-   "subject": "feat audit5 (#41)",
-   "why": "no census has frozen this commit: it is at the open end",
-   "from": {
-    "version": 223,
-    "round": 69,
-    "commit": "778149042117",
-    "read_from": "head"
-   },
-   "to": null
-  },
-  {
-   "round": 68,
-   "sha": "461df2b85649",
-   "subject": "feat evidence record (#39)",
-   "why": "no census has frozen this commit: it is at the open end",
-   "from": {
-    "version": 223,
-    "round": 69,
-    "commit": "778149042117",
-    "read_from": "head"
-   },
-   "to": null
-  },
-  {
-   "round": 68,
-   "sha": "5dc11ae86856",
-   "subject": "feat pccp monitor (#42)",
-   "why": "no census has frozen this commit: it is at the open end",
-   "from": {
-    "version": 223,
-    "round": 69,
-    "commit": "778149042117",
-    "read_from": "head"
-   },
-   "to": null
-  },
-  {
-   "round": 68,
-   "sha": "820755784787",
-   "subject": "feat trajectory (#37)",
-   "why": "no census has frozen this commit: it is at the open end",
-   "from": {
-    "version": 223,
-    "round": 69,
-    "commit": "778149042117",
-    "read_from": "head"
-   },
-   "to": null
-  },
-  {
-   "round": 68,
-   "sha": "c9736935cc3f",
-   "subject": "feat contamination disclosure (#38)",
-   "why": "no census has frozen this commit: it is at the open end",
-   "from": {
-    "version": 223,
-    "round": 69,
-    "commit": "778149042117",
-    "read_from": "head"
-   },
-   "to": null
-  },
-  {
-   "round": 68,
-   "sha": "d529e520199b",
-   "subject": "record: issue #34",
-   "why": "no census has frozen this commit: it is at the open end",
-   "from": {
-    "version": 223,
-    "round": 69,
-    "commit": "778149042117",
-    "read_from": "head"
-   },
-   "to": null
-  },
-  {
-   "round": 68,
-   "sha": "f9a70f3c8f28",
-   "subject": "feat grader redteam (#35)",
-   "why": "no census has frozen this commit: it is at the open end",
-   "from": {
-    "version": 223,
-    "round": 69,
-    "commit": "778149042117",
-    "read_from": "head"
-   },
-   "to": null
   }
  ],
  "rendered_by": {
-  "record": "8f342413ca69bb7d",
-  "taken_at": "35112f8057830ee3668c4fb4500327732fa10e4a",
+  "record": "ba5da87f7ef2577c",
+  "taken_at": "1416343f32d371e168274b0020e73b02e139da1f",
   "instrument": "2ebe3daf7a5fe7f07d8eaef377c0c8fcdb49209b0e2b439b716e7e2c259bfa30"
  },
  "closed_rounds": 44,
