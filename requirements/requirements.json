@@ -1237,6 +1237,10 @@
         {
           "on": "2026-12-09",
           "why": "the supply chain station now also runs the workflow audit on the shipped tree, so the file it binds is larger"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 47: two station fixtures named R99 as an unknown requirement id; they now use R99999 so registering a requirement cannot turn a green station red"
         }
       ],
       "id": "R21",
@@ -1244,7 +1248,7 @@
       "requirement": "running the acceptance battery must leave the checkout unchanged: every report a run produces is written to a directory it is given, so a clean tree after a run means nothing was rewritten and a dirty one is a defect, not a habit",
       "review_scope": "two local runs to separate temporary directories, 25 of 25 stations each, with git status showing only the two files edited by hand and neither report file; the uc30 station now reads the copy it just wrote instead of the tracked one; selftest.yml runs the battery into RUNNER_TEMP and its last step refuses a non-empty git status --porcelain",
       "reviewed_on": "2026-12-09",
-      "sha256": "6d6b92b17627ce67dbd5472523d9494aaea8af8d8ae432bf8f1d972682ac733f",
+      "sha256": "cbf9a2b29b38cb0fc91986e5ce089c350b55cc7ff3af2a2f4122392695406e7a",
       "task": "a check must not edit what it checks",
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator"
@@ -2300,14 +2304,18 @@
         {
           "on": "2026-12-08",
           "why": "the row that said the applicable rule is not a field, answered with a register that keeps the bytes and the digest together"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 47: the selftest fixture for an unknown rule id changed from R99 to R99999 so that registering R99 does not break it"
         }
       ],
       "id": "R62",
       "outcome": "O2",
       "requirement": "dispute/disputes.jsonl carries one line per dispute: the day, who raised it, the row it is about, the claim verbatim, the evidence as path plus sha256 of the bytes, the rules as id plus digest, the kept copy of the report with its digest and signature, and an answer from open, answered or cannot be answered. The checker recomputes every evidence hash against the file on disk, refuses a rule id the requirement register does not have, refuses a digest that is not the one in force unless the record names superseded with the day and both digests, refuses a claim shorter than forty characters, and refuses an answer containing delete, discard, withdraw, remove or erase",
       "review_scope": "14 cases in --selftest covering one accepted dispute, no evidence, evidence that moved, evidence not in the tree, an unknown rule, a stale digest with no day and with the wrong day, a claim too short, no day, an answer saying deleted, a report digest that is not the report, a missing signature, cannot-be-answered accepted, and a duplicate claim refused; station 60 writes twelve bad disputes and two correct ones to disk and requires each refusal to name what broke; the register itself is empty, because nobody outside has disagreed in writing",
-      "reviewed_on": "2026-12-08",
-      "sha256": "8994fec131e4b466063a0aff198c69fadc2e3f3affa6e9638342853f90411384",
+      "reviewed_on": "2026-12-09",
+      "sha256": "01f66859d422b638a0bc0991aa5b328b8ab348374e0a4e71d7197b645fb0a9b9",
       "task": "GLOBAL row 4.10 read part with the reason beside it: the evidence is kept, but the rule that judged a given row is not a field. A report that says PASS and cannot say which requirement, at which digest, judged the row cannot be argued with -- the other side has to argue against a document whose rule has moved underneath it",
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator"
@@ -2338,14 +2346,18 @@
         {
           "on": "2026-12-08",
           "why": "the register's first turn cost was the last thing standing between a working mechanism and a used one"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 47: the selftest fixture for an unknown rule id changed from R99 to R99999 so that registering R99 does not break it"
         }
       ],
       "id": "R64",
       "outcome": "O2",
       "requirement": "dispute/from_note.py reads a plain-text note of eight labelled fields and turns it into one register line: it computes the sha256 of every evidence file itself, looks up the digest of each named requirement in the current register, pairs a report with its .sig automatically, and then hands the finished record to dispute.check_dispute rather than reimplementing any of its refusals. A note naming no row, a rule the register does not have, a file that is not in the tree, a report without its signature, a claim too short to answer, or an answer that says the evidence was deleted is refused before anything is written, and --append is the only way bytes reach the file",
       "review_scope": "10 cases in --selftest: one note converted with both digests filled in, no row, an unknown rule, a file outside the tree, a report with no signature beside it, a claim too short, an answer saying the evidence was deleted, the converted record carrying the digest of the bytes it names, the rule digest in force, and the report paired with its signature; station 62 writes seven such notes to disk and requires each refusal to name what broke, requires one real conversion, and requires the shipped template to keep its placeholders and write nothing when run without --append",
-      "reviewed_on": "2026-12-08",
-      "sha256": "27ea2987da2287ba148b181b18f0877d20d9412297fc171c3475246c2e25b0a8",
+      "reviewed_on": "2026-12-09",
+      "sha256": "6518ebc68b56b60a5ec65bcea9a1b62e2cb474f9db8f2fadc686a9268a189db3",
       "task": "the dispute register was correct and almost unusable: filing one meant writing JSON, hashing your own evidence and looking a rule digest up in another file. A door that only opens for somebody who already agrees is not a door, so the cost of the first turn had to fall without any rule moving",
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator"
