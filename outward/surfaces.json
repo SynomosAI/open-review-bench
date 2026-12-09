@@ -645,7 +645,7 @@
   }
  },
  "commands": {
-  "count": 107,
+  "count": 108,
   "items": {
    "cite/cite.py --anchor": [
     "docs/cite.md",
@@ -961,6 +961,9 @@
     "trust/keys/README.md"
    ],
    "release/standing.py --show": [
+    "trust/keys/README.md"
+   ],
+   "release/witness.py --emit --where": [
     "trust/keys/README.md"
    ],
    "reports/lifecycle.py --check": [
