@@ -4006,6 +4006,27 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator, this machine, on a temp ledger with the real key: a complaint filed today was asked for no note; aged by hand to 2026-10-01 it was refused at 69 days with oldest_open_days=69 and pending=0; 'soon' and the empty string were refused at the writer, and so was a digest nobody had filed; a real sentence was recorded, dispute.py reporting 0 problems, pending=1 and 4 facts of 4 in the independent verifier; the sentence rewritten by hand was refused by dispute.py naming both digests (c39dd2b56e2423ca against 9caad228a3ef8fa9) and red in the verifier on that fact alone; and with no --as-of the verifier reported the age as unchecked rather than passing it. The repository's own ledger is zero lines, and this is one operator rehearsing, not an outside test",
       "verified_on": "2026-12-09"
+    },
+    {
+      "command": "python release/dispute.py --selftest",
+      "deliverable": "release/dispute.py",
+      "history": [
+        {
+          "on": "2026-12-09",
+          "why": "round 54: the note that says who is looking is signed over four fields with the published key, so 'somebody is on it' becomes 'this key says so' and an unsigned sentence is refused by both implementations"
+        }
+      ],
+      "id": "R106",
+      "outcome": "O4",
+      "requirement": "the pending note is signed over four fields, claim_sha256|pending_sha256|pending_by|pending_on, with the same published ed25519 key that answers a dispute, and with the same two refusals (a key that is not the published one, a key that has been revoked). release/dispute.py --pending <digest> --says \"...\" [--on YYYY-MM-DD] signs and writes it, and a checkout without the private key can read a note and cannot write one; pending_problems verifies it from the row against the published key, and offline_verifier/verify.py --ledger rebuilds the same four-field message from its own constant. Round 53's digest check stays, because a signature over a digest does not notice the sentence behind it being swapped",
+      "review_scope": "dispute.py self-test 84/84 (a signed note over four fields passing, an unsigned note refused by name, a note whose signature covers an older message refused, a note that does not verify refused, a signed note with no pending_on refused, the four-field message in order, and a complaint with no note not asked for a signature), dispute-intake 33/33 with the template telling a filer the note is signed and verifiable, offline_verifier/verify.py 30/30 from the other implementation (including a signed note verifying from the rows and key alone, the same note with its signature deleted refused, and a note re-attributed to another key breaking its signature)",
+      "reviewed_on": "2026-12-09",
+      "sha256": "72d57288849a0fb9632657af678f78f2fec93844cdab0c8c77cf4f563a1ec049",
+      "status": "EXPERIMENTAL",
+      "task": "round 53 made a complaint past thirty days carry a sentence saying who is looking, and took the operator's word for it, which made a note and a name the same shape: anyone who can write to the ledger can make a dispute look attended to, and the reader of the state file -- the person the note is addressed to -- could not tell a maintainer from a stranger with an editor",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine, on a temp ledger with the real key: a complaint aged by hand to 2026-10-01 with no note was red on both sides; a note signed by ed25519:658a2ae150e0cbd5 on 2026-11-02 over ff27417b299a19e7|c39dd2b56e2423ca|ed25519:658a2ae150e0cbd5|2026-11-02 passed with 0 problems and 5 facts of 5 in the independent verifier; deleting the signature, re-attributing it to ed25519:someone-else, rewriting the sentence with the old digest left behind, and moving the day to 2026-12-09 were each refused by both implementations. The repository's own ledger is zero lines, and this is one operator rehearsing, not an outside test",
+      "verified_on": "2026-12-09"
     }
   ],
   "verdicts": [

@@ -56,7 +56,9 @@ late_because: <one sentence: why it was not in the first message>
 
 # Nobody has to say anything to you while your complaint waits, but the wait is measured: past thirty
 # days the maintainer's sentence saying who is looking at it and where it is stuck has to sit in the
-# ledger, or the build goes red. You do not write that sentence; you can read it.
+# ledger, or the build goes red. That sentence is signed with the key the repository publishes, so you
+# can check who wrote it instead of taking a name in a file for a person. You do not write it; you can
+# read it, and you can verify it.
 """
 
 KEYS = ("who", "credential", "recomputed", "ran")

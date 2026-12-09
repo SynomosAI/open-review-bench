@@ -311,6 +311,32 @@ def check_ledger(ledger_path, key_path, rev_path=None, today=None):
             facts.append({"fact": "line %d's note is the note that was recorded" % n,
                           "ok": bool(recorded) and recorded == said,
                           "why": "recorded %r, this sentence digests to %r" % (recorded or "nothing", said)})
+    # Round 54: the note that says who is looking is signed, and the four fields are written again here.
+    # A note is a claim about a person; a name typed into a file is a claim about a typist.
+    for n, r in rows:
+        note = str(r.get("pending") or "").strip()
+        if not note:
+            continue
+        rec = r.get("pending_sig") if isinstance(r.get("pending_sig"), dict) else {}
+        msg = "%s|%s|%s|%s" % (str(r.get("claim_sha256") or "").strip(),
+                               hashlib.sha256(note.encode("utf-8")).hexdigest()[:16],
+                               str(r.get("pending_by") or "").strip(),
+                               str(r.get("pending_on") or "").strip())
+        ok, why = False, "no pending_sig: an unsigned sentence saying somebody is looking is a sentence " \
+                         "anybody with an editor could have written"
+        if rec.get("sig"):
+            if rec.get("alg") != "ed25519":
+                why = "the note says alg %r, and the only thing this verifier checks is ed25519" % rec.get("alg")
+            elif rec.get("key_id") != kid:
+                why = "the note is signed by %r while the key you were given is %r" % (rec.get("key_id"), kid)
+            else:
+                try:
+                    key.verify(base64.b64decode(rec.get("sig")), msg.encode("utf-8"))
+                    ok, why = True, "signed over %r" % msg[:70]
+                except Exception:
+                    why = "the signature does not hold over %r" % msg[:70]
+        facts.append({"fact": "line %d's pending note is signed by the key you were given" % n,
+                      "ok": ok, "why": why})
     return facts, len(settled)
 
 
@@ -413,6 +439,17 @@ def selftest():
             r["answered_sig"] = {"alg": "ed25519", "key_id": key_id_of(priv.public_key()),
                                  "signs": SIGNS,
                                  "sig": base64.b64encode(priv.sign(ledger_message(r).encode("utf-8"))).decode("ascii")}
+            return r
+
+        def note_on(r, sentence, on="2026-11-02"):
+            """Round 54: the same key that answers a note also says who is looking at one."""
+            r = dict(r, pending=sentence,
+                     pending_sha256=hashlib.sha256(sentence.encode("utf-8")).hexdigest()[:16],
+                     pending_on=on, pending_by=key_id_of(priv.public_key()))
+            msg = "%s|%s|%s|%s" % (r["claim_sha256"], r["pending_sha256"], r["pending_by"], r["pending_on"])
+            r["pending_sig"] = {"alg": "ed25519", "key_id": r["pending_by"],
+                                "signs": "claim_sha256|pending_sha256|pending_by|pending_on",
+                                "sig": base64.b64encode(priv.sign(msg.encode("utf-8"))).decode("ascii")}
             return r
 
         ledger = os.path.join(tmp, "disputes.jsonl")
@@ -553,10 +590,9 @@ def selftest():
           not all(f["ok"] for f in facts)
           and any("says who is looking" in f["fact"] for f in facts if not f["ok"]))
         note = "it is on my desk and the second reader is back on Friday the 12th"
-        put([dict(stale, pending=note, pending_sha256=hashlib.sha256(note.encode("utf-8"))
-                  .hexdigest()[:16])])
+        put([note_on(stale, note)])
         facts, n = check_ledger(ledger, pub_path, None, "2026-12-09")
-        c("the same complaint with a recorded note passes", all(f["ok"] for f in facts))
+        c("the same complaint with a signed note passes", all(f["ok"] for f in facts))
         put([dict(stale, pending="it is on my desk and the second reader is back on Friday the 12th",
                   pending_sha256=hashlib.sha256(b"some other sentence entirely").hexdigest()[:16])])
         facts, n = check_ledger(ledger, pub_path, None, "2026-12-09")
@@ -567,6 +603,24 @@ def selftest():
         facts, n = check_ledger(ledger, pub_path)
         c("with no day named the age rule is not checked, and the verifier does not pretend it was",
           all(f["ok"] for f in facts))
+
+        # Round 54: the note is signed by the key, over four fields. A typed name is not a person.
+        signed_note = note_on(stale, note)
+        put([signed_note])
+        facts, n = check_ledger(ledger, pub_path, None, "2026-12-09")
+        c("a signed note verifies from the rows and the key alone", all(f["ok"] for f in facts))
+        unsigned = dict(signed_note)
+        del unsigned["pending_sig"]
+        put([unsigned])
+        facts, n = check_ledger(ledger, pub_path, None, "2026-12-09")
+        c("the same note with the signature deleted is refused",
+          not all(f["ok"] for f in facts)
+          and any("pending_sig" in f["why"] for f in facts if not f["ok"]))
+        other = note_on(stale, note)
+        other["pending_by"] = "ed25519:someone-else"
+        put([other])
+        facts, n = check_ledger(ledger, pub_path, None, "2026-12-09")
+        c("a note re-attributed to another key breaks its signature", not all(f["ok"] for f in facts))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

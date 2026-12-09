@@ -609,6 +609,115 @@ def state_of(rows, credential, today):
 # same file otherwise, and only one of them is honest.
 MAX_SILENT_DAYS = 30
 
+# Round 54: a note saying who is looking is a claim about a person, and a typed name is not a person any
+# more than a typed signature is a signature. The note is signed over its own four fields, with the same
+# published key as an answer, so "somebody is on it" becomes "this key says somebody is on it".
+PENDING_SIGNS = "claim_sha256|pending_sha256|pending_by|pending_on"
+KEY = os.environ.get("ORB_ANSWER_KEY") or os.path.join(os.path.expanduser("~"), ".orb_report_key.pem")
+
+
+def pending_message(row):
+    """Pure: the exact bytes a pending note is signed over -- four fields, in this order.
+
+    The claim it is about, the digest of the sentence, the key that typed it, and the day it was typed.
+    Not the sentence itself: the sentence is hashed for the same reason `why` is, so it can be read in
+    place and still cannot be swapped after the fact. The signature says these four values were the ones
+    the signer put there; it does not say the person is working on it, and nothing can.
+    """
+    return "%s|%s|%s|%s" % (str(row.get("claim_sha256", "")).strip(),
+                            str(row.get("pending_sha256", "")).strip(),
+                            str(row.get("pending_by", "")).strip(),
+                            str(row.get("pending_on", "")).strip())
+
+
+def pending_signer(key_path=None):
+    """A function that signs one note, with the key whose public half the repository publishes.
+
+    Same two refusals as an answer, for the same reason: a key that is not the published one makes a
+    note nobody can look up, and a revoked key makes a note signed by somebody who is not there.
+    """
+    import base64
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.serialization import load_pem_private_key
+    path = key_path or KEY
+    sign = signer_module()
+    _pub, kid = sign.load_public()
+    if not os.path.exists(path):
+        raise SystemExit("no private key at %s: only the holder of the published key can say who is "
+                         "looking at a dispute, and this machine does not hold it. A checkout without it "
+                         "can read the note and cannot write one." % path)
+    with open(path, "rb") as f:
+        priv = load_pem_private_key(f.read(), password=None)
+    der = priv.public_key().public_bytes(serialization.Encoding.DER,
+                                        serialization.PublicFormat.SubjectPublicKeyInfo)
+    mine = sign.key_id(der)
+    if mine != kid:
+        raise SystemExit("the key at %s is %s; the repository publishes %s. A note signed by a key nobody "
+                         "can look up verifies nowhere" % (path, mine, kid))
+    rev = sign.revocation_for(kid)
+    if rev:
+        raise SystemExit("refusing to sign with %s: it was revoked as %s on %s -- %s"
+                         % (kid, rev.get("kind"), rev.get("revoked_on"), rev.get("reason")))
+
+    def sign_note(row):
+        return {"alg": "ed25519", "key_id": kid, "signs": PENDING_SIGNS,
+                "sig": base64.b64encode(priv.sign(pending_message(row).encode("utf-8"))).decode("ascii")}
+
+    return sign_note, kid
+
+
+def verify_pending(row, rec):
+    """(ok, why): the note's signature holds over this note, and names the key we publish."""
+    import base64
+    from cryptography.exceptions import InvalidSignature
+    sign = signer_module()
+    pub, kid = sign.load_public()
+    if rec.get("alg") != "ed25519":
+        return False, "the note's signature says alg %r, and the only thing this file can check is ed25519" % rec.get("alg")
+    if rec.get("key_id") != kid:
+        return False, ("the note is signed by %r while the published key is %r: a note signed by a key we "
+                       "do not publish is a name, not a person" % (rec.get("key_id"), kid))
+    try:
+        pub.verify(base64.b64decode(rec.get("sig") or ""), pending_message(row).encode("utf-8"))
+    except (InvalidSignature, ValueError):
+        return False, ("the note's signature does not hold over %r: either the note was changed after it "
+                       "was signed or it was signed by a different key" % pending_message(row)[:70])
+    return sign.revocation_verdict(rec.get("key_id"), row.get("pending_on"))
+
+
+def pending_problems(rows, verify=None):
+    """Pure over the rows plus a verifier: a note that says who is looking has to be signed by them.
+
+    Round 53 accepted the operator's word for it. That made a note and a name the same shape: anyone who
+    can write to the file can make a dispute look attended to, and the reader of the state file -- who is
+    exactly the person the note is for -- had no way to tell a maintainer from a stranger with an editor.
+    """
+    out = []
+    v = verify or verify_pending
+    for i, r in enumerate(rows, 1):
+        note = str(r.get("pending") or "").strip()
+        if not note:
+            continue
+        rec = r.get("pending_sig")
+        if not isinstance(rec, dict) or not str(rec.get("sig") or "").strip():
+            out.append("dispute line %d carries a pending note and no pending_sig: an unsigned sentence "
+                       "saying somebody is looking is the sentence the stranger could have typed" % i)
+            continue
+        if str(rec.get("signs") or "") != PENDING_SIGNS:
+            out.append("dispute line %d says its note signature covers %r, and this checker only verifies "
+                       "%r: a signature over an older message is a claim about different fields"
+                       % (i, str(rec.get("signs") or "")[:60], PENDING_SIGNS))
+            continue
+        missing = [f for f in ("pending_by", "pending_on") if not str(r.get(f, "")).strip()]
+        if missing:
+            out.append("dispute line %d has a signed note with no %s: the signature covers four fields and "
+                       "an empty one is not a value" % (i, ", ".join(missing)))
+            continue
+        ok, why = v(r, rec)
+        if not ok:
+            out.append("dispute line %d: %s" % (i, why))
+    return out
+
 
 def _days_between(a, b):
     """Pure: whole days from ISO date a to ISO date b, or None if either is not a date."""
@@ -700,6 +809,7 @@ def check():
     out.extend(supplement_problems(rows))
     out.extend(one_open_problems(rows))
     out.extend(weigh_problems(rows))
+    out.extend(pending_problems(rows))
     commits = sorted({r["led_to"]["commit"] for r in rows
                       if isinstance(r.get("led_to"), dict) and str(r["led_to"].get("commit", "")).strip()})
     if commits:
@@ -955,6 +1065,31 @@ def selftest():
       state_of([dict(openrow, on="2026-01-01", status="settled")], "orb-read a",
                "2026-12-09")["oldest_open_days"] == 0)
 
+    # Round 54: the note is signed, because a typed name is not a person and the reader of the state has
+    # no way to tell a maintainer from a stranger with an editor.
+    signed = dict(old, pending=note, pending_sha256=why_digest(note), pending_by="ed25519:abcd",
+                  pending_on="2026-11-02",
+                  pending_sig={"alg": "ed25519", "key_id": "ed25519:abcd", "signs": PENDING_SIGNS,
+                               "sig": "AAAA"})
+    yes = lambda row, rec: (True, "ok")  # noqa: E731  a stand-in for the key the checker really uses
+    no = lambda row, rec: (False, "signed by a key we do not publish")  # noqa: E731
+    c("a signed note over four fields passes", pending_problems([signed], verify=yes) == [])
+    c("an unsigned note is refused by name",
+      pending_problems([dict(signed, pending_sig=None)], verify=yes) != [] and
+      "pending_sig" in pending_problems([dict(signed, pending_sig=None)], verify=yes)[0])
+    c("a note whose signature covers an older message is refused",
+      pending_problems([dict(signed, pending_sig=dict(signed["pending_sig"], signs="claim_sha256"))],
+                       verify=yes) != [])
+    c("a note that does not verify is refused",
+      pending_problems([signed], verify=no) != [] and
+      "do not publish" in pending_problems([signed], verify=no)[0])
+    c("a signed note with no pending_on is refused: an empty field is not a value",
+      pending_problems([dict(signed, pending_on="")], verify=yes) != [])
+    c("the note's message is the four fields in order",
+      pending_message(signed) == "%s|%s|ed25519:abcd|2026-11-02"
+      % (signed["claim_sha256"], signed["pending_sha256"]))
+    c("a complaint with no note is not asked for a signature", pending_problems([openrow], verify=no) == [])
+
     # Round 50: naming a document and reading it are different claims, so the answer says what each
     # piece did to the conclusion. Two outcomes, and a "changed" that points at nothing is refused.
     held = {"claim_sha256": more["claim_sha256"], "verdict": "held",
@@ -993,12 +1128,12 @@ def selftest():
     return 0 if all(ok for _n, ok in checks) else 1
 
 
-def record_pending(digest, says):
+def record_pending(digest, says, on=None, sign=None):
     """Write the sentence that says who is looking at an unanswered complaint, then re-render.
 
-    Round 53. The sentence is the operator's, not the filer's, so it has no place at the intake door: it
-    is written here, by whoever is actually looking, and its digest is recorded beside it so that the
-    record of "somebody is on it" cannot be quietly reworded a month later.
+    Round 53 wrote the sentence and its digest. Round 54 signs it: the same published key that answers a
+    dispute also says who is looking, because a note nobody signed is a note anyone could have written --
+    and the reader of the state file is exactly the person who cannot tell the difference.
     """
     rows = entries()
     if rows is None:
@@ -1012,12 +1147,17 @@ def record_pending(digest, says):
     if not hit:
         raise SystemExit("%r is not an open complaint in this ledger: a note about a dispute nobody filed "
                          "is a note about nothing" % str(digest or "")[:24])
-    hit[-1]["pending"] = says
-    hit[-1]["pending_sha256"] = why_digest(says)
+    row = hit[-1]
+    row["pending"] = says
+    row["pending_sha256"] = why_digest(says)
+    row["pending_on"] = (on or _today()).strip()
+    sign_note, kid = (sign or pending_signer())
+    row["pending_by"] = kid
+    row["pending_sig"] = sign_note(row)
     io.open(LEDGER, "w", encoding="utf-8", newline="\n").write(
         "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in rows))
     st = render()
-    print("pending note recorded on %s: %s" % (str(digest)[:16], says))
+    print("pending note signed by %s on %s: %s" % (kid, row["pending_on"], says))
     return st
 
 
@@ -1034,7 +1174,11 @@ def main(argv):
         if "--says" in argv:
             j = argv.index("--says")
             says = argv[j + 1] if len(argv) > j + 1 else ""
-        record_pending(digest, says)
+        on = None
+        if "--on" in argv:
+            k = argv.index("--on")
+            on = argv[k + 1] if len(argv) > k + 1 else None
+        record_pending(digest, says, on)
         return 0
     bad = check()
     for b in bad:

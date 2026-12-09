@@ -260,3 +260,30 @@ and the only consequence is a red build.
 
 What it still does not do: thirty is a chosen number; `pending` is written by the operator and no field
 says who typed it; and the sentence has to exist and stay the same, but nothing makes it true.
+
+## The note that says who is looking is signed
+
+Round 53 took the operator's word for the sentence past thirty days, which made a note and a name the same
+shape: anyone who can write to the ledger can make a dispute look attended to. The note is now signed over
+four fields, `claim_sha256|pending_sha256|pending_by|pending_on`, with the same published ed25519 key that
+answers a dispute, and with the same two refusals (a key that is not published, a key that was revoked).
+`release/dispute.py --pending <digest> --says "..." [--on YYYY-MM-DD]` writes it; a checkout without the
+private key can read a note and cannot write one. `pending_problems` verifies it in `dispute.py`, and
+`offline_verifier/verify.py` rebuilds the same four-field message from its own constant and reports one
+fact per note. Round 53's digest check stays, because a signature over a digest does not notice the
+sentence behind it being swapped.
+
+Rehearsed on a temp ledger with the real key: a complaint aged to 2026-10-01 with no note was red on both
+sides; a note signed by `ed25519:658a2ae150e0cbd5` on 2026-11-02 passed with 0 problems and 5 facts of 5
+in the verifier; deleting the signature, re-attributing it to another key, rewriting the sentence and
+moving the day were each refused by both. The repository's ledger is still zero lines.
+
+Neighbours: FRCP 11(a) requires every paper to be signed and says "the court must strike an unsigned paper
+unless the omission is promptly corrected"; EPC Rule 50(3) provides that an unsigned document, if not
+signed in time, "shall be deemed not to have been filed". Both remove the paper; a human decides when.
+Here nothing is removed and nobody is invited -- the build goes red. What both have and this does not is a
+certification beyond identity: Rule 11(b) makes the signature a promise about purpose. This signature says
+who and when, and does not promise the note is true.
+
+What it still does not do: one key is one signer, nothing separates the person who answers from the person
+who says somebody is looking, and the sentence remains prose that no mechanism can check.

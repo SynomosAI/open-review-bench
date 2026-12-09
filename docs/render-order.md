@@ -772,3 +772,55 @@ typing any fifteen characters. The sentence has to exist and has to stay the sam
 already think in. `pending` is written by the operator, not by the filer, and no field records who typed
 it -- the note says who is looking, and nothing checks the claim. And a maintainer who never opens the
 ledger still passes, as long as the tree is checked on a day inside the window.
+
+## The note that says who is looking is signed
+
+Round 53 made a complaint past thirty days carry a sentence saying who is looking. It accepted the
+sentence as written. That made a note and a name the same shape: anyone who can write to the ledger can
+make a dispute look attended to, and the reader of the state file -- who is exactly the person the note is
+for -- had no way to tell a maintainer from a stranger with an editor. The round before that had already
+made an answer carry a signature; the note beside it was still free text.
+
+So the note is signed, over its own four fields:
+`claim_sha256|pending_sha256|pending_by|pending_on`. `pending_by` is the key id, `pending_on` the day, and
+`pending_sig` the signature, made with the same published ed25519 key that answers a dispute. The two
+refusals are the same two: a key that is not the published one, and a key that has been revoked. It is
+written with `release/dispute.py --pending <digest> --says "..." [--on YYYY-MM-DD]`; a checkout without
+the private key can read a note and cannot write one, which is the limit worth stating.
+
+Both implementations check it from different directions. `dispute.py`'s `pending_problems` rebuilds the
+message from the row and verifies against the published key; `offline_verifier/verify.py` writes the same
+four-field message again, with its own constant, and reports one fact per note. The digest check from
+round 53 stays where it was, because a signature over a digest does not notice a sentence swapped behind
+it -- that is what the second check is for.
+
+**Rehearsed on a temp ledger with the real key.** A complaint filed and aged by hand to 2026-10-01, no
+note: both sides red with "has been unanswered for 69 day(s)". A note signed by `ed25519:658a2ae150e0cbd5`
+on 2026-11-02 over `ff27417b299a19e7|c39dd2b56e2423ca|ed25519:658a2ae150e0cbd5|2026-11-02`: 0 problems,
+5 facts of 5 in the independent verifier. Then four attacks. Signature deleted: refused as "a pending
+note and no pending_sig". Re-attributed to `ed25519:someone-else`: the signature no longer holds over the
+four fields. Sentence rewritten with the digest left behind: refused by the digest check, and red in the
+verifier on that fact. Day moved to 2026-12-09: signature fails. The untouched row still passes 0
+problems, and the repository's ledger is still zero lines.
+
+**The nearest neighbours.** FRCP 11(a): "Every pleading, written motion, and other paper must be signed
+by at least one attorney of record in the attorney's name -- or by a party personally if the party is
+unrepresented", and "The court must strike an unsigned paper unless the omission is promptly corrected
+after being called to the attorney's or party's attention." EPC Rule 50(3) says the same for filings:
+documents filed after the application "shall be signed", and if one has not been signed the Office
+invites the party to do so, "otherwise it shall be deemed not to have been filed."
+
+Both are stronger than what is here in one direction, and weaker in another. Stronger: an unsigned paper
+is struck, and an unsigned filing is deemed never to have happened -- a human authority removes it.
+Weaker: a human decides whether the omission is promptly corrected, and the party is invited before
+anything is lost. Here nothing is removed and nobody is invited: the build goes red the moment an unsigned
+note exists, and no discretion enters into it. What both rules have that this does not is a reason for
+signing beyond identity -- Rule 11(b) makes the signature a certification that the paper is not presented
+"for any improper purpose". This signature says who and when. It does not promise the note is true, and
+no mechanism here could.
+
+**What this still does not do.** One key is one signer: a maintainer who shares the key shares the "who",
+and nothing separates "this is the person who answers disputes" from "this is the person who says somebody
+is looking". The note is signed by an operator, so a note saying "the second reader is back on Friday" is
+signed by whoever holds the key, not by the second reader. And the sentence's content is still unverified
+prose: a signature says a key wrote it, never that anybody opened the file.
