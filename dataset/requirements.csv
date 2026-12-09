@@ -90,3 +90,4 @@ R88,release/reread.py,a55a802be94369404cadca7068603609a6d8348331939b94e1770b1b72
 R89,release/reread.py,a55a802be94369404cadca7068603609a6d8348331939b94e1770b1b72aebe36,UNVERIFIED,python release/reread.py --selftest
 R90,release/reread.py,a55a802be94369404cadca7068603609a6d8348331939b94e1770b1b72aebe36,UNVERIFIED,python release/reread.py --selftest
 R91,release/reread.py,a55a802be94369404cadca7068603609a6d8348331939b94e1770b1b72aebe36,UNVERIFIED,python release/reread.py --selftest
+R92,release/recompute.py,903a5a1809863ef37a534d6febca1a11fe634c3dc54db8e853744a4f5fc345ab,UNVERIFIED,python release/recompute.py --selftest

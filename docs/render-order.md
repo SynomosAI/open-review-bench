@@ -15,7 +15,7 @@ Three rounds running, that order was carried in a head and got it wrong. Round 2
 
 Round 24 added three steps that were being run by hand and went stale on the tree while every step here passed: `engines`, `merge` and `quality`. Each cost one red CI run to find, which is exactly the failure this file exists to make cheaper.
 
-Seventeen steps, thirteen of them with a writer:
+Seventeen steps, fourteen of them with a writer:
 
     audit → panorama → zh_cover → outward → diagnose → complexity
           → trust → ip → dataset → engines → merge → quality
@@ -140,7 +140,7 @@ arithmetic, never the rule. If the digest were defined over subjects as well as 
 written to the same definition, would agree with the other one and both would be wrong about what a
 reader expects. A second implementation catches mistakes in the doing, and nothing else.
 
-The step count is seventeen now, thirteen with a writer: `recompute` has none, like `number_check` and
+The step count is seventeen now, fourteen with a writer: `recompute` has none, like `number_check` and
 `reread` — a check that writes is a check that can move the thing it is checking.
 
 ## What it deliberately does not do
