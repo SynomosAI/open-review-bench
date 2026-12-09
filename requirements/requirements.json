@@ -2668,6 +2668,10 @@
         {
           "on": "2026-12-09",
           "why": "round 34: converge.py gains the reread step; R85 registers the comparison record"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 40: converge.py gains the recompute step; re-signed to the new file"
         }
       ],
       "id": "R76",
@@ -2675,7 +2679,7 @@
       "requirement": "converge.py answers 'is every writer that reads the report accounted for' as a question rather than a habit. readers_in_the_tree() scans the tracked .py files for the literal report paths and a write mark (\"w\", 'w', --emit, --render, --write); uncovered() returns the ones that are neither a step in the plan nor listed in NOT_A_RENDER with a reason; problems() refuses a shipped plan that leaves one unaccounted. A NOT_A_RENDER entry that says `step: quality` counts only while that step really is in the plan, so taking the step out makes its reader visible again instead of silently exempt.",
       "review_scope": "the self-test's coverage case takes the dataset step out of the plan in memory and requires uncovered() to name dataset/build.py, and requires uncovered() to be empty on the shipped plan; the station runs --plan and --check and requires the same empty answer from the tool the plan ships.",
       "reviewed_on": "2026-12-09",
-      "sha256": "aeaf532792a8b25883f0a9fb5b2d313e21f588859d14f2bd21e934ef47c74ee7",
+      "sha256": "8dd7f33e24d14667531506eb10d2207f709ad388283674507c0b763aac4b08c9",
       "status": "EXPERIMENTAL",
       "task": "Round 24's two red CI runs had one cause between them, and it was not a wrong line of code: interop/engine.py and validity/quality.py both read the acceptance report and both write a file that says what they read, and neither was a step in the render order. Every step in converge.py passed while the two outputs on the tree described the previous round's report. A plan that lists only the writers somebody remembered is a plan whose silence looks like coverage.",
       "verdict": "UNVERIFIED",
