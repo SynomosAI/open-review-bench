@@ -45,12 +45,15 @@ rehears: <the sixteen hex characters of the complaint you are revisiting>
 again: <one sentence: what changed, or what the earlier answer did not account for>
 
 # Optional, and only together, and only while your complaint is still unanswered: more evidence.
+# A dispute takes three pieces of evidence added after it was filed, and each needs a reason for
+# arriving late -- a reason a reader can disagree with, which is the point of writing it down.
 supplements: <the sixteen hex characters of the complaint you are adding to>
 added: <one sentence: the evidence you did not send the first time>
+late_because: <one sentence: why it was not in the first message>
 """
 
 KEYS = ("who", "credential", "recomputed", "ran")
-OPTIONAL = ("rehears", "again", "supplements", "added")
+OPTIONAL = ("rehears", "again", "supplements", "added", "late_because")
 
 
 def spec_width():
@@ -73,7 +76,7 @@ def parse(text):
         line = line.strip()
         if not line or line.startswith("#"):
             continue
-        m = re.match(r"^([A-Za-z]+)\s*:\s*(.+?)\s*$", line)
+        m = re.match(r"^([A-Za-z_]+)\s*:\s*(.+?)\s*$", line)
         if not m:
             continue
         k = m.group(1).lower()
@@ -152,6 +155,7 @@ def judge(text, width=None, rows=None):
         row["rehears"] = heard
         row["why_rehear"] = again
     to_, added = (got.get("supplements") or "").strip(), (got.get("added") or "").strip()
+    late = (got.get("late_because") or "").strip()
     if (to_ or added) and heard:
         return None, ["a draft cannot both revisit an answer and add to an open complaint: one of them is "
                       "about a dispute that is closed and the other is about one that is not"]
@@ -181,6 +185,21 @@ def judge(text, width=None, rows=None):
         row["status"] = "supplement"
         row["supplements"] = to_
         row["added"] = added
+        # Round 51: the reason it was not in the first message is required, and its digest is recorded so
+        # it cannot be rewritten after filing. Round 51 also caps how many times a dispute can grow.
+        if len(late) < 15:
+            return None, ["late_because: is missing or too short: adding evidence after the answer was "
+                          "written is allowed, and it needs one sentence saying why it was not in the first "
+                          "message. 'I only found it later' is the reason a reader is entitled to read"]
+        pitched = [r for r in (rows or []) if str(r.get("status", "")).lower() == "supplement"
+                   and str(r.get("supplements") or "").strip() == to_]
+        if len(pitched) >= 3:
+            return None, ["this complaint already carries %d piece(s) of evidence added after it was filed, "
+                          "and this ledger takes three: past that, an argument that grows one document a day "
+                          "is not a bigger argument, it is one that never gets answered. File a new "
+                          "complaint, or a rehears: if it has been answered" % len(pitched)]
+        row["late_because"] = late
+        row["late_sha256"] = hashlib.sha256(late.encode("utf-8")).hexdigest()[:16]
         row["claim_sha256"] = hashlib.sha256(row["claim"].encode("utf-8")).hexdigest()[:16]
     return row, []
 
@@ -243,8 +262,9 @@ def selftest():
 
     # Round 49: evidence added while the complaint is still unanswered, and refused once it has been.
     openrow = dict(row, claim_sha256=hashlib.sha256(row["claim"].encode("utf-8")).hexdigest()[:16])
-    five2 = good + "supplements: %s\nadded: the 2025 edition of the same clause, which I did not quote\n" % \
-        openrow["claim_sha256"]
+    five2 = good + ("supplements: %s\nadded: the 2025 edition of the same clause, which I did not quote\n"
+                    "late_because: I found the 2025 edition after I had already sent the first message\n"
+                    % openrow["claim_sha256"])
     row12, bad12 = judge(five2, 16, [openrow])
     c("evidence added to an open dispute is accepted", row12 is not None and not bad12)
     c("the supplement is filed as evidence, not as a second dispute",
@@ -260,6 +280,23 @@ def selftest():
     c("naming the complaint without saying what is added is refused", row15 is None and bad15)
     row16, bad16 = judge(good + "supplements: %s\nadded: more\n" % openrow["claim_sha256"], 16, [openrow])
     c("a one-word piece of evidence is refused", row16 is None and bad16)
+
+    # Round 51: the reason it arrives late, and the cap on how many times a dispute can grow.
+    c("the supplement carries the digest of its late reason",
+      row12 and row12["late_sha256"] == hashlib.sha256(row12["late_because"].encode("utf-8")).hexdigest()[:16])
+    no_late = ("who: Jane Doe\ncredential: orb-read 278e03b6 ec302a18714c 37010b02a87572d0 2553\n"
+               "recomputed: 2559 37010b02a87572d0 ec302a18714c\nran: git log\n"
+               "supplements: %s\nadded: the 2025 edition of the same clause\n" % openrow["claim_sha256"])
+    row18, bad18 = judge(no_late, 16, [openrow])
+    c("evidence with no reason for arriving late is refused", row18 is None and bad18)
+    row19, bad19 = judge(no_late + "late_because: later\n", 16, [openrow])
+    c("a one-word late reason is refused", row19 is None and bad19)
+    full = [openrow] + [dict(row12, claim_sha256="%016d" % n) for n in (1, 2, 3)]
+    row20, bad20 = judge(five2, 16, full)
+    c("a fourth piece on the same dispute is refused, and the other routes are named",
+      row20 is None and any("rehears" in b and "new complaint" in b for b in bad20))
+    row21, bad21 = judge(five2, 16, full[:3])
+    c("a third piece on the same dispute is still accepted", row21 is not None and not bad21)
     row17, bad17 = judge(five + "supplements: %s\nadded: the 2025 edition of the same clause\n"
                          % openrow["claim_sha256"], 16, [openrow, settled[0]])
     c("a draft cannot both revisit an answer and add evidence", row17 is None and bad17)

@@ -123,6 +123,9 @@ def ledger_message(row):
 SIGNS = "claim_sha256|why_sha256|more|weighed|led_to|answered_on"
 
 
+MAX_SUPPLEMENTS = 3
+
+
 def check_ledger(ledger_path, key_path, rev_path=None):
     """Every settled line in a dispute ledger, judged against the public key and nothing else.
 
@@ -225,6 +228,20 @@ def check_ledger(ledger_path, key_path, rev_path=None):
                       "ok": bool(earlier),
                       "why": "supplements %r; lines above with that digest: %s"
                              % (target, ", ".join(str(m) for m in earlier) or "none")})
+        # Round 51: why it arrives late, and how many times one dispute may grow. A reason that could be
+        # rewritten after filing would be a caption, so the digest is re-checked here, without a key.
+        late = str(r.get("late_because") or "").strip()
+        want_late = hashlib.sha256(late.encode("utf-8")).hexdigest()[:16]
+        facts.append({"fact": "line %d says why this evidence was not in the first message" % n,
+                      "ok": len(late) >= 15 and str(r.get("late_sha256") or "").strip() == want_late,
+                      "why": "%d character(s), recorded %r, computed %r"
+                             % (len(late), str(r.get("late_sha256") or "")[:16], want_late)})
+        siblings = [m for m, q in rows if str(q.get("status", "")).lower() == "supplement"
+                    and str(q.get("supplements") or "").strip() == target]
+        facts.append({"fact": "line %d is within the pieces one open dispute takes" % n,
+                      "ok": len(siblings) <= MAX_SUPPLEMENTS,
+                      "why": "%d piece(s) on this complaint, and this verifier was written to expect at "
+                             "most %d" % (len(siblings), MAX_SUPPLEMENTS)})
     return facts, len(settled)
 
 
@@ -384,13 +401,32 @@ def selftest():
         # Round 49: evidence added to an open dispute, and an answer that has to name it.
         ev = {"on": "2026-12-09", "by": "a stranger", "credential": row["credential"], "status": "supplement",
               "claim": "also: the 2025 edition says 2559", "claim_sha256": "abcdef0123456789",
-              "supplements": row["claim_sha256"], "added": "the 2025 edition of the same clause"}
+              "supplements": row["claim_sha256"], "added": "the 2025 edition of the same clause",
+              "late_because": "I only found the 2025 edition after I sent the first message",
+              "late_sha256": hashlib.sha256(b"I only found the 2025 edition after I sent the first "
+                                            b"message").hexdigest()[:16]}
         put([dict(row, status="open"), ev])
         facts, n = check_ledger(ledger, pub_path)
         c("evidence added to a dispute above it verifies", all(f["ok"] for f in facts))
         put([dict(row, status="open"), dict(ev, supplements="0123456789abcdef")])
         facts, n = check_ledger(ledger, pub_path)
         c("evidence pointing at no dispute above it is refused", not all(f["ok"] for f in facts))
+        # Round 51: the reason it was not in the first message is checked here without a key, and so is
+        # the number of pieces one open dispute takes.
+        put([dict(row, status="open"), dict(ev, late_because="")])
+        facts, n = check_ledger(ledger, pub_path)
+        c("evidence with no reason for arriving late is refused by the independent verifier",
+          not all(f["ok"] for f in facts))
+        put([dict(row, status="open"), dict(ev, late_because="the printer was slow")])
+        facts, n = check_ledger(ledger, pub_path)
+        c("a late reason replaced after it was filed is refused here too, without the signature noticing",
+          not all(f["ok"] for f in facts))
+        many = [dict(row, status="open")] + [dict(ev, claim_sha256="%016d" % k,
+                                                  claim="also: piece %d" % k) for k in (1, 2, 3, 4)]
+        put(many)
+        facts, n = check_ledger(ledger, pub_path)
+        c("a fifth line of evidence on one open dispute is refused by the independent verifier",
+          not all(f["ok"] for f in facts))
         weigh_held = [{"claim_sha256": ev["claim_sha256"], "verdict": "held",
                        "why": "recounted with the 2025 edition and the count is 2553 either way"}]
         answered = sign(dict(row, answered_more=[ev["claim_sha256"]], answered_weigh=weigh_held))

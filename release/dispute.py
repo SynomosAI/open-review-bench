@@ -183,6 +183,13 @@ def settled_problems(rows):
     return out
 
 
+# Round 51: a dispute takes this many pieces of evidence added while it is open, and no more. Past it,
+# the honest route is a new complaint or a rehearing: an argument that grows one document a day is not a
+# bigger argument, it is an argument that never gets answered -- every addition voids the signature the
+# last answer was given, so an unbounded supplement is a way to keep an answer permanently unsigned.
+MAX_SUPPLEMENTS = 3
+
+
 def supplement_problems(rows):
     """Pure: evidence added to a dispute that is still open is a new line, and it points at the dispute.
 
@@ -195,6 +202,7 @@ def supplement_problems(rows):
     import re as _re
     out = []
     seen = {}
+    per_target = {}
     for i, r in enumerate(rows, 1):
         if str(r.get("status", "")).lower() != "supplement":
             continue
@@ -216,6 +224,24 @@ def supplement_problems(rows):
         if len(str(r.get("added") or "").strip()) < 15:
             out.append("dispute line %d adds evidence and does not say what it is: 'here is more' with no "
                        "line a reader can check is the same file sent twice" % i)
+        # Round 51: why it was not in the first message is a field, not a discretion. A late reason that
+        # can be rewritten after filing is a caption, so its digest is recorded and re-checked here,
+        # without a key.
+        late = str(r.get("late_because") or "").strip()
+        if len(late) < 15:
+            out.append("dispute line %d adds evidence and does not say why it was not in the first message: "
+                       "'I only found it later' is the reason a reader is entitled to read" % i)
+        elif str(r.get("late_sha256") or "").strip() != why_digest(late):
+            out.append("dispute line %d carries the late reason %r records but the sentence beside it hashes "
+                       "to %r: a reason that can be replaced after it was given is not a reason"
+                       % (i, str(r.get("late_sha256") or "")[:16], why_digest(late)))
+        per_target[key] = per_target.get(key, 0) + 1
+        if per_target[key] > MAX_SUPPLEMENTS:
+            out.append("dispute line %d is piece %d of evidence added to the same open complaint, and this "
+                       "ledger takes %d: past that, an argument that grows one document a day is not a "
+                       "bigger argument, it is one that never gets answered -- every addition voids the "
+                       "last answer's signature. File a new complaint, or a rehearing if it was answered"
+                       % (i, per_target[key], MAX_SUPPLEMENTS))
         pair = (key, str(r.get("claim_sha256") or "").strip())
         if pair in seen:
             out.append("dispute lines %d and %d add the same evidence to the same dispute: filing it twice "
@@ -509,6 +535,10 @@ def state_of(rows, credential, today):
                                   and str(r.get("answered_sig", {}).get("sig") or "").strip()),
             "rehears": sum(1 for r in rows if str(r.get("rehears") or "").strip()),
             "supplements": sum(1 for r in rows if str(r.get("status", "")).lower() == "supplement"),
+            "supplements_at_cap": sum(1 for n in {str(r.get("supplements") or "") for r in rows
+                                                  if str(r.get("status", "")).lower() == "supplement"}
+                                      if n and sum(1 for q in rows
+                                                   if str(q.get("supplements") or "") == n) >= MAX_SUPPLEMENTS),
             "evidence_weighed": sum(len(r.get("answered_weigh") or []) for r in rows),
             "evidence_changed": sum(1 for r in rows for e in (r.get("answered_weigh") or [])
                                     if isinstance(e, dict) and str(e.get("verdict", "")).lower() == "changed"),
@@ -697,7 +727,9 @@ def selftest():
             "claim": "also: the same clause in the 2025 edition says 2559",
             "status": "supplement", "supplements": claim_digest,
             "claim_sha256": hashlib.sha256(b"also: the same clause in the 2025 edition says 2559").hexdigest()[:16],
-            "added": "the 2025 edition of the same clause, which they did not quote"}
+            "added": "the 2025 edition of the same clause, which they did not quote",
+            "late_because": "I found the 2025 edition after I had already sent the first message",
+            "late_sha256": why_digest("I found the 2025 edition after I had already sent the first message")}
     openrow = dict(good, claim_sha256=claim_digest)
     c("evidence added to an open dispute is accepted", supplement_problems([openrow, more]) == [])
     c("a supplement is not counted as a second open dispute",
@@ -712,6 +744,37 @@ def selftest():
       supplement_problems([openrow, more, dict(more, on="2026-12-10")]) != [])
     c("a line cannot supplement itself",
       supplement_problems([dict(more, supplements=more["claim_sha256"])]) != [])
+
+    # Round 51: why it was not in the first message, and how many times a dispute can grow. An unbounded
+    # supplement voids the answer's signature every time it is filed, which makes "keep the answer
+    # unsigned" a strategy.
+    c("evidence with a reason for arriving late is accepted",
+      supplement_problems([openrow, more]) == [])
+    c("evidence with no reason for arriving late is refused",
+      supplement_problems([openrow, dict(more, late_because="")]) != [])
+    c("a one-word reason for arriving late is refused",
+      supplement_problems([openrow, dict(more, late_because="later")]) != [])
+    c("a late reason replaced after it was filed is refused",
+      supplement_problems([openrow, dict(more, late_because="the printer only produced it this morning")]) != [])
+
+    def piece(n):
+        claim = "also: piece %d of the same clause in the 2025 edition says 2559" % n
+        return {"on": "2026-12-0%d" % min(n + 1, 9), "by": "someone", "credential": good["credential"],
+                "claim": claim, "claim_sha256": hashlib.sha256(claim.encode("utf-8")).hexdigest()[:16],
+                "status": "supplement", "supplements": claim_digest,
+                "added": "piece %d of the 2025 edition, which they did not quote" % n,
+                "late_because": "I found piece %d of the 2025 edition after sending the first message" % n,
+                "late_sha256": why_digest("I found piece %d of the 2025 edition after sending the first "
+                                          "message" % n)}
+
+    three = [openrow] + [piece(n) for n in (1, 2, 3)]
+    c("three pieces of evidence on one open dispute are accepted", supplement_problems(three) == [])
+    c("a fourth piece on the same dispute is refused, and the other routes are named",
+      supplement_problems(three + [piece(4)]) != [] and
+      "rehearing" in supplement_problems(three + [piece(4)])[0])
+    c("the state counts a dispute that has reached the cap",
+      state_of(three, "orb-read a", "d")["supplements_at_cap"] == 1
+      and state_of(three[:2], "orb-read a", "d")["supplements_at_cap"] == 0)
     c("the signed message says which evidence it answers",
       more_of(dict(answered, answered_more=[more["claim_sha256"]])) == more["claim_sha256"])
     c("an answer with no evidence added says so, and does not say nothing",

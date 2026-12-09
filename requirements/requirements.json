@@ -3803,6 +3803,27 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator, this machine, on a temp ledger with the real key: a stranger filed through the plain-text intake, added a second document while the dispute was open, was first refused for naming it without weighing it and then accepted for calling it held with a consequence; the signed message carried '907bba32c3a3b15a=held' and the independent verifier, importing neither writer, reported eleven facts of eleven. The verdict in the file was then flipped by hand from held to changed: weigh_problems refused the row and the verifier went red on its signature and on its own reading of the verdicts. A changed verdict with 'none:' behind it was refused by the writer, and 'considered' was refused as not one of two outcomes. The repository's own ledger is zero lines, and every run here is one operator rehearsing, not an outside test",
       "verified_on": "2026-12-09"
+    },
+    {
+      "command": "python release/dispute.py --selftest",
+      "deliverable": "release/dispute.py",
+      "history": [
+        {
+          "on": "2026-12-09",
+          "why": "round 51: a dispute takes three pieces of added evidence, and each one says why it was not in the first message, in a sentence whose digest is recorded so it cannot be replaced afterwards"
+        }
+      ],
+      "id": "R103",
+      "outcome": "O4",
+      "requirement": "a dispute takes at most three pieces of evidence added after it was filed, and each piece must carry late_because: one sentence of at least fifteen characters saying why it was not in the first message, with its digest recorded beside it as late_sha256 (computed like every other digest here, so a reason replaced after filing is caught without a key). A missing or one-word late_because is refused; a late_because whose digest does not match late_sha256 is refused by release/dispute.py and by offline_verifier/verify.py independently; a fourth piece on the same complaint is refused at the intake door with both remaining routes named (a new complaint, or rehears: if the complaint has already been answered), and refused again by the checker and the verifier if typed straight into the file. state_of reports supplements_at_cap. The answer signature is unchanged at six fields",
+      "review_scope": "dispute.py self-test 63/63 (including a late reason accepted, a missing one refused, a one-word one refused, one replaced after filing refused, three pieces accepted, a fourth refused with the routes named, and the state counting a dispute at the cap), dispute-intake 29/29 (including the same three cases at the door and a draft that both revisits an answer and adds evidence), offline_verifier/verify.py 20/20 from the other implementation (including a fifth line on one dispute refused and a replaced late reason refused without the signature noticing)",
+      "reviewed_on": "2026-12-09",
+      "sha256": "caa3348dd6cfea1562d35ac600d7381186db713b83e0c892bd71fcebfe0d795a",
+      "status": "EXPERIMENTAL",
+      "task": "round 49 let evidence arrive after the answer was written, as its own line, with no bottom: a dispute could take a new document every day and each piece reopened an answer that has to name and weigh everything filed against it, so the answer could always be one document out of date and the honest way to keep up was never to sign -- an instrument whose correct use is 'do not use it' has already failed",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine, on a temp ledger with the real key: a stranger filed through the plain-text intake, a piece was refused for arriving with no reason, three pieces were accepted each recording its own late_sha256 (45a22da4c0c97a7c, 694acabf3671c189, c60f41ca3efa8579), the fourth was refused with the text naming rehears:, the state read open=1 supplements=3 at_cap=1, and one answer weighing all three was accepted and signed with '5aeed62e1754ff55=held,957ce0138d8648ea=held,f8de8592e2c0fabf=held', with dispute.py reporting 0 problems and the independent verifier 19 facts of 19. The late reason was then rewritten by hand: supplement_problems refused the row and the verifier went red on that fact alone. A fourth piece typed straight into the file was refused by both. The repository's own ledger is zero lines, and every run here is one operator rehearsing, not an outside test",
+      "verified_on": "2026-12-09"
     }
   ],
   "verdicts": [

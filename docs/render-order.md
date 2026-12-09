@@ -602,3 +602,65 @@ in quality -- only in length. The one asymmetry is that a lie of omission now co
 document out is refused, and calling it `changed` without recording the change is refused, so the cheap
 lie has been taken away and the expensive one -- writing a confident sentence about a document you did
 not read -- is left in plain sight, signed.
+
+## An argument that grows one document a day
+
+Round 49 let evidence arrive after the answer was written, as its own line. That was right, and it had
+no bottom. A dispute could take a second document the day the answer went out, a third the day after,
+and a fourth on the day someone asked whether it was answered -- and every piece reopened the answer,
+because the answer has to name and weigh everything filed against it. The answer could always be one
+document out of date, and the honest way to keep up was never to sign. An instrument whose correct use
+is "do not use it" has already failed.
+
+So a dispute takes three pieces of added evidence, and each one carries a sentence.
+
+```
+supplements: 907bba32c3a3b15a
+added: the 2025 edition of the same clause, which I did not quote the first time
+late_because: I found the 2025 edition only after I had already sent the first message
+```
+
+`late_because` is required, and it is required to be a sentence: under fifteen characters is refused,
+so "later" and "再看" do not pass. Its digest is written beside it as `late_sha256`, computed the same way
+as every other digest here, so a reason replaced after filing is caught by the verifier with no key at
+all -- which is the point of putting it in the row rather than in a paragraph. The reason is not judged
+for being good. It is judged for existing, for being specific enough to disagree with, and for staying
+the same. A fourth piece is refused at the door with both remaining routes named -- a new complaint, or
+`rehears:` if the old one has been answered -- and refused again by the writer's checker and by the
+independent verifier if someone types it into the file.
+
+**The signature did not change.** `claim_sha256|why_sha256|more|weighed|led_to|answered_on` — six fields,
+as in round 50. The cap is a rule about how many lines may exist, not about what an answer says, so the
+answer keeps signing exactly what it always signed, and `state_of` gained one counter,
+`supplements_at_cap`, so the file can be asked how many disputes are full.
+
+**Rehearsed on a temp ledger with the real key.** A stranger filed; a piece was refused for arriving
+with no reason; three pieces were accepted, each with its own sentence and each recording
+`late_sha256=45a22da4…`, `694acabf…`, `c60f41ca…`; the fourth was refused with the text naming
+`rehearing`; the state read `open=1 supplements=3 at_cap=1`; one answer weighing all three was accepted
+and the signed message carried `5aeed62e1754ff55=held,957ce0138d8648ea=held,f8de8592e2c0fabf=held`, with
+`dispute.py` reporting 0 problems and the independent verifier 19 facts of 19. Then the late reason in
+the file was rewritten by hand: `supplement_problems` refused it ("carries the late reason
+'45a22da4c0c97a7c' records but the sentence beside it hashes to '8727c2…'") and the verifier went red on
+the late-reason fact alone. A fourth piece typed straight into the file was refused by both. The
+repository's ledger is still zero lines.
+
+**The nearest neighbours.** Patent opposition knows this problem by its symptom: in T 0969/14 the board
+described "the drip-feed of arguments" as a recognised way of stretching an oral hearing, and the EPO
+Guidelines list, among the things to be weighed when evidence arrives late, its relevance, the stage the
+proceedings have reached, and the reasons given for the delay (E-VI, 2). Both name the right variables.
+Neither turns them into a number: the weighing happens in the deciding body's head, is written up as a
+conclusion, and is reviewable only by disagreeing with the conclusion. The party learns the reason was
+insufficient after the fact, with no way to have known beforehand how much was too much.
+
+That is the difference worth stating. A board can weigh an excuse because it has authority and a written
+decision; this bench has neither. What it can do is make the reason a line with a digest and the
+patience a constant: three, printed in the template, so a party knows exactly how many times a complaint
+can grow before the door closes and can count what is left. The cap does not judge whether an argument
+is worth hearing. It prices the delay, and it prices it in public.
+
+**What this still does not do.** Three is a number we chose, not one derived from anything -- a fourth
+document may be genuinely decisive. The comfort is that the choice is visible in the template and in
+the constant, so it can be argued with, which is more than can be said for a discretion exercised in a
+room. And a reason can still be true and unhelpful: nothing checks that "I found it later" is not a
+description of not looking. That lie stays cheap, and it stays signed.

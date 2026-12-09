@@ -170,3 +170,37 @@ verdict: reviewability is not created, revisability is removed.
 
 What it still does not do: `held` remains the answerer's word, and a confident sentence about an unread
 document is exactly what the checks cannot tell from a true one. It is only left in plain sight, signed.
+
+## An argument that grows one document a day
+
+Round 49 let evidence arrive after the answer was written, as its own line, with no bottom: a dispute
+could take a new document every day, and each one reopened an answer that has to name and weigh
+everything filed against it. The answer could always be one document out of date, and the honest way to
+keep up was never to sign -- an instrument whose correct use is "do not use it" has already failed.
+
+Round 51 caps a dispute at three pieces of added evidence, and requires each to carry `late_because`, a
+sentence of at least fifteen characters saying why it was not in the first message. Its digest is stored
+as `late_sha256` beside it, so a reason replaced after filing is caught without a key. The reason is not
+judged for quality; it is judged for existing, for being specific enough to disagree with, and for
+staying the same. A fourth piece is refused at the door with both routes named (a new complaint, or
+`rehears:` if the old one was answered), and refused again by the checker and by the independent
+verifier if typed straight into the file. `state_of` gained `supplements_at_cap`.
+
+The signature is unchanged -- six fields, as in round 50 -- because the cap governs how many lines may
+exist, not what an answer says.
+
+Rehearsed on a temp ledger with the real key: refused with no reason, three accepted with their own
+sentences and digests, the fourth refused naming `rehearing`, `open=1 supplements=3 at_cap=1`, one
+answer weighing all three accepted and signed, 0 problems in `dispute.py`, 19 facts of 19 in the
+verifier; then the late reason rewritten by hand -- refused by `supplement_problems` and red in the
+verifier on that fact alone -- and a fourth piece typed in by hand, refused by both.
+
+Two neighbours: in T 0969/14 the board named "the drip-feed of arguments" as a way of stretching an oral
+hearing, and the EPO Guidelines weigh relevance, the stage reached, and the reasons given for delay
+(E-VI, 2). Both name the right variables and leave them in a deciding body's head, reviewable only by
+disagreeing with the conclusion. Here the reason becomes a line with a digest and the patience becomes a
+constant printed in the template, so a party can count how many times a complaint can grow. The cap does
+not judge whether an argument is worth hearing; it prices the delay, in public.
+
+What it still does not do: three is a number we chose. A reason can be true and unhelpful, and "I found
+it later" is not distinguishable from "I did not look". That lie stays cheap, and it stays signed.
