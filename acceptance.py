@@ -3020,7 +3020,11 @@ def s_dispute():
     r_moved = write("moved", [dispute(evidence=[{"path": rel(ev), "sha256": "0" * 64}])])
     r_gone = write("nowhere", [dispute(evidence=[{"path": "dispute/nowhere.txt",
                                                   "sha256": "0" * 64}])])
-    r_rule = write("unknown_rule", [dispute(rules=[{"id": "R99", "sha256": r1_sha}])])
+    # A fixture that needs "an id the register does not have" must not name the next id the register
+    # will get. This one said R99 until round 47 registered R99, and the station went red the moment
+    # the requirement it was mocking became real.
+    unknown_id = "R99999"
+    r_rule = write("unknown_rule", [dispute(rules=[{"id": unknown_id, "sha256": r1_sha}])])
     r_stale = write("stale_rule", [dispute(rules=[{"id": r1_id, "sha256": "c" * 64}])])
     r_stale_bad = write("stale_wrong_day", [dispute(rules=[{"id": r1_id, "sha256": "c" * 64,
                                                            "superseded": {"on": "2026-12-01",
@@ -3203,6 +3207,8 @@ def s_note():
     """
     a = run([PY, os.path.join("dispute", "from_note.py"), "--selftest"])
     b = run([PY, os.path.join("dispute", "from_note.py"), os.path.join("dispute", "TEMPLATE.txt")])
+    # Not the next id the register will get: this station said R99 until round 47 registered R99.
+    unknown_id = "R99999"
     tmp = os.path.join(HERE, "_acc", "note")
     if os.path.isdir(tmp):
         shutil.rmtree(tmp)
@@ -3229,7 +3235,7 @@ def s_note():
 
     r_ok = note()
     r_row = note(row="")
-    r_rule = note(rules="R99")
+    r_rule = note(rules=unknown_id)
     r_ev = note(evidence=["dispute/nowhere.json"])
     r_sig = note(evidence=["dispute/from_note.py"])
     r_claim = note(claim=["wrong"])

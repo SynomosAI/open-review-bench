@@ -188,7 +188,7 @@ def selftest():
     run("a five-line note becomes a record with its digests filled in", note(), "ok")
     run("a note with no row is refused", note(row=""), "names no row")
     run("a note naming a rule the register does not have is refused",
-        note(rules="R99"), "not in the requirement register")
+        note(rules="R99999"), "not in the requirement register")
     run("a note pointing at a file that is not in the tree is refused",
         note(evidence=["dispute/nowhere.json"]), "not in the tree")
     run("a note with no report beside a signature is refused",

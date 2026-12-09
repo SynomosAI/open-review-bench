@@ -292,7 +292,7 @@ def selftest():
     run("a dispute pointing at a file that is not in the tree is refused",
         d(evidence=[{"path": "dispute/nowhere.txt", "sha256": "0" * 64}]), "not in the tree")
     run("a dispute naming a rule the register does not have is refused",
-        d(rules=[{"id": "R99", "sha256": "a" * 64}]), "not in the requirement register")
+        d(rules=[{"id": "R99999", "sha256": "a" * 64}]), "not in the requirement register")
     run("a dispute naming a stale rule digest with no day is refused",
         d(rules=[{"id": "R1", "sha256": "c" * 64}]), "needs the day it moved")
     run("a dispute naming a stale digest with the wrong day is refused",
