@@ -8,5 +8,6 @@
   "disputes": 0,
   "open": 0,
   "open_ids": [],
-  "says": "no open dispute"
+  "says": "no open dispute",
+  "signed_answers": 0
 }
