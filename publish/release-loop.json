@@ -3,9 +3,9 @@
  "measured_from": "git log --pretty=%H<US>%ct<US>%s<US>%(trailers:key=Round,valueonly,separator=%x1F)%x1e",
  "counted": "closed rounds only: a round the log shows as still moving is printed and not written",
  "attribution": {
-  "by_footer": 28,
+  "by_footer": 37,
   "by_subject": 361,
-  "unnumbered": 129,
+  "unnumbered": 132,
   "disagreements": []
  },
  "unnumbered_list": [
@@ -2449,10 +2449,67 @@
     "commit": "247a78e0f50c",
     "read_from": "head"
    }
+  },
+  {
+   "round": 69,
+   "sha": "34db339cec4f",
+   "subject": "docs sandbox (#43)",
+   "anchor": 69,
+   "why": "between two censuses of round 69",
+   "from": {
+    "version": 223,
+    "round": 69,
+    "commit": "778149042117",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 224,
+    "round": 69,
+    "commit": "247a78e0f50c",
+    "read_from": "head"
+   }
+  },
+  {
+   "round": 69,
+   "sha": "35112f805783",
+   "subject": "Merge remote-tracking branch 'origin/main'",
+   "anchor": 69,
+   "why": "between two censuses of round 69",
+   "from": {
+    "version": 223,
+    "round": 69,
+    "commit": "778149042117",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 224,
+    "round": 69,
+    "commit": "247a78e0f50c",
+    "read_from": "head"
+   }
+  },
+  {
+   "round": 69,
+   "sha": "f379ff165f25",
+   "subject": "feat receiver (#44)",
+   "anchor": 69,
+   "why": "between two censuses of round 69",
+   "from": {
+    "version": 223,
+    "round": 69,
+    "commit": "778149042117",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 224,
+    "round": 69,
+    "commit": "247a78e0f50c",
+    "read_from": "head"
+   }
   }
  ],
  "unnumbered_anchor": {
-  "anchored": 116,
+  "anchored": 119,
   "unanchored": 13
  },
  "boundary_drift": [
@@ -4588,18 +4645,18 @@
   "taken_at": "1416343f32d371e168274b0020e73b02e139da1f",
   "instrument": "2ebe3daf7a5fe7f07d8eaef377c0c8fcdb49209b0e2b439b716e7e2c259bfa30"
  },
- "closed_rounds": 44,
- "commits": 518,
- "overhead_commits": 232,
- "overhead_share": 44.8,
+ "closed_rounds": 45,
+ "commits": 530,
+ "overhead_commits": 235,
+ "overhead_share": 44.3,
  "kinds_total": {
-  "work": 286,
+  "work": 295,
   "bind": 52,
   "freeze": 19,
-  "census": 99,
+  "census": 102,
   "render": 62
  },
- "tail_commits": 68,
+ "tail_commits": 69,
  "rounds": [
   {
    "round": 13,
@@ -5392,6 +5449,24 @@
    "tail": 0,
    "tail_renders": 0,
    "after_census": 9
+  },
+  {
+   "round": 69,
+   "commits": 12,
+   "first": 1796855123,
+   "last": 1796857161,
+   "kinds": {
+    "work": 9,
+    "bind": 0,
+    "freeze": 0,
+    "census": 3,
+    "render": 0
+   },
+   "seconds": 2038,
+   "overhead": 3,
+   "tail": 1,
+   "tail_renders": 0,
+   "after_census": 0
   }
  ]
 }

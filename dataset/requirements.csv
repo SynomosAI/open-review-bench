@@ -93,7 +93,7 @@ R91,release/reread.py,9b7aac3ddbfb4c11cdfc07833fef26840fa8660668bf59bb182b71bd50
 R92,release/recompute.py,a10295d00318e751289232c682b94ba85e7e1507fee4761e5204dbf0b6e07719,UNVERIFIED,python release/recompute.py --selftest
 R93,release/reading_spec.py,adf8cda473617a2f51d61c70402a1b5df5d9221060be08da9637244a55397c9d,UNVERIFIED,python release/recompute.py --selftest
 R94,release/dispute.py,d2b2a77870456ece6c142513e28a022e42ce6697c507e94ae34852ebecb65ed3,UNVERIFIED,python release/dispute.py --selftest
-R95,release/dispute-intake.py,1dcd9375fd633b7e7e97b485c3298781a557594c3d2c8d56a4c1b2291ed1b813,UNVERIFIED,python release/dispute-intake.py --selftest
+R95,release/dispute-intake.py,a81b6a220a392acdc0afd9ed0ae1bb5813ec48822612111f29c13b5e7497a899,UNVERIFIED,python release/dispute-intake.py --selftest
 R96,release/dispute-answer.py,dd8c6059860d6285dae81cbb5efebdf9678d5610f781d1a28eb22a657501469a,UNVERIFIED,python release/dispute-answer.py --selftest
 R97,release/dispute.py,d2b2a77870456ece6c142513e28a022e42ce6697c507e94ae34852ebecb65ed3,UNVERIFIED,python release/dispute.py --selftest
 R98,release/dispute.py,d2b2a77870456ece6c142513e28a022e42ce6697c507e94ae34852ebecb65ed3,UNVERIFIED,python release/dispute.py --selftest
@@ -120,3 +120,4 @@ R118,release/loop.py,2ebe3daf7a5fe7f07d8eaef377c0c8fcdb49209b0e2b439b716e7e2c259
 R119,release/loop.py,2ebe3daf7a5fe7f07d8eaef377c0c8fcdb49209b0e2b439b716e7e2c259bfa30,UNVERIFIED,python release/loop.py --check
 R120,release/explain.py,c36ed69a7bcd70881cf457c3caf18fde1350630faad6ef42b661b6329af7259d,UNVERIFIED,python release/explain.py --check
 R121,release/explain.py,c36ed69a7bcd70881cf457c3caf18fde1350630faad6ef42b661b6329af7259d,UNVERIFIED,python release/explain.py --check
+R122,release/dispute-intake.py,a81b6a220a392acdc0afd9ed0ae1bb5813ec48822612111f29c13b5e7497a899,UNVERIFIED,python release/dispute-intake.py --selftest

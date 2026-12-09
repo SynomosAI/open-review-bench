@@ -31,7 +31,7 @@ characters below are enough for git, and the ledger line is in the tree at that 
 
 ## Every commit the log shows naming no round
 
-129 commits in the log name no round in a footer or in their subject. Each line is the derivation
+132 commits in the log name no round in a footer or in their subject. Each line is the derivation
 of one of them:
 
 | commit | subject | placed in | before | after | why |
@@ -165,8 +165,11 @@ of one of them:
 | `0f07a2af07cf` | feat witness (#40) | round 69 | v223 (round 69) at `778149042117` | v224 (round 69) at `247a78e0f50c` | between two censuses of round 69 |
 | `3a372777878b` | feat audit5 (#41) | round 69 | v223 (round 69) at `778149042117` | v224 (round 69) at `247a78e0f50c` | between two censuses of round 69 |
 | `5dc11ae86856` | feat pccp monitor (#42) | round 69 | v223 (round 69) at `778149042117` | v224 (round 69) at `247a78e0f50c` | between two censuses of round 69 |
+| `34db339cec4f` | docs sandbox (#43) | round 69 | v223 (round 69) at `778149042117` | v224 (round 69) at `247a78e0f50c` | between two censuses of round 69 |
+| `f379ff165f25` | feat receiver (#44) | round 69 | v223 (round 69) at `778149042117` | v224 (round 69) at `247a78e0f50c` | between two censuses of round 69 |
+| `35112f805783` | Merge remote-tracking branch 'origin/main' | round 69 | v223 (round 69) at `778149042117` | v224 (round 69) at `247a78e0f50c` | between two censuses of round 69 |
 
-**116 of 129 are placed, 13 are refused with the interval they fell in.** The refusals are the honest
+**119 of 132 are placed, 13 are refused with the interval they fell in.** The refusals are the honest
 part: these commits sit in spans where the ledger names no round, and the page says so on the line
 rather than averaging them into a number. What each one is missing is written out below, because a
 refusal nobody can act on is the same as a number nobody can check.

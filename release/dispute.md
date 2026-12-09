@@ -633,6 +633,12 @@ that the ledger's existing rules apply without being reopened: one open complain
 one being a rehearing, and an answer that names what it weighed. A refusal complaint that is answered and
 re-filed is therefore a rehearing of a refusal, in the same shape as a rehearing of a reading.
 
+The page itself moved while this round was being written: the owner's #45 landed on origin, twelve commits
+came with it inside round 69's interval, and the reading in the tree had been taken before they existed.
+`converge.py --check` refused at the loop step with 518 against 530, and re-taking the reading put three of
+them on the page as refusals-adjacent rows -- 132 rows now, 119 placed and still 13 refused. A door that
+reads the page needs the page to be current, and this is the fourth round in which the page was not.
+
 The door has no git. It parses the page and checks the draft against the page, which means it inherits the
 page's errors -- the same single-copy limit the page prints about itself. What it buys is that the filer
 learns their round was mis-stated before an answer has to be written, and that an answer starts from a

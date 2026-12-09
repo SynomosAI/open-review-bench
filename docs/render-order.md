@@ -1785,5 +1785,14 @@ group in the ledger, and the one-open-complaint-per-credential rule already turn
 a rehearing. Three rounds of dispute machinery were reused without being touched, which is the reason the
 prefix was chosen over a `kind`-based branch.
 
-Self-tests 33 -> 50, `release/dispute-intake.py` 35,457 characters, and the page unchanged at 34,354
-characters with 129 rows, 116 placed and 13 refused.
+Self-tests 33 -> 50, `release/dispute-intake.py` 35,457 characters, and the page now 34,853 characters
+with 132 rows, 119 placed and 13 refused.
+
+**And the reading had to be re-taken, for the fourth round running.** The plan refused at the loop step:
+the file said 518 commits, the log had 530. The owner's #45 landed on origin after the last census, and the
+twelve commits behind it -- the merge and the nine numbered ones it carried -- sit inside round 69's
+interval, which the stored reading predated. Rendering the reading again moved closed rounds from 44 to 45
+and the page from 129 rows to 132. That is the same failure the round-69 CI red was: a reading that was
+true when it was written and stopped being true when the history under it moved. It is now caught locally by
+`converge.py --check` before the push instead of by CI after it, which is the only thing that has changed
+about it.
