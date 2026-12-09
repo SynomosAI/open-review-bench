@@ -77,6 +77,17 @@ GRANDFATHERED = {
         "created it",
 }
 
+# Round 31 measured the tail: 31 of 126 overhead commits came after the last work commit in their round.
+# Round 32 first wrote the obvious rule — refuse a render after the last work commit — and that rule
+# refused round 32 itself, which had work, then bind (re-signing changes a core asset), then render,
+# then census. The render after the bind is not waste; the bind changed the requirement file that the IP
+# matrix reads, so the matrix has to be rendered again. What is always waste is a commit after the
+# census: the census says "the tree is this, at this commit", and anything committed behind it makes
+# that sentence false one commit later, which costs a second freeze (already refused) and a render.
+# So the gate is: the census closes the round. From round 32 a closed round with a commit after its
+# census is refused by name.
+TAIL_ORDER_FROM = 32
+
 
 def classify(subject):
     s = subject.lower()
@@ -133,6 +144,12 @@ def parse(log_text):
         order = r.pop("order")
         last_work = max((i for i, k in enumerate(order) if k == "work"), default=None)
         r["tail"] = 0 if last_work is None else len(order) - 1 - last_work
+        r["tail_renders"] = 0 if last_work is None else sum(
+            1 for k in order[last_work + 1:] if k == "render")
+        # Commits that sit behind the census. It is not a tail in the sense above — a round that binds
+        # before it renders has a tail and no waste — it is the one shape that always costs a re-freeze.
+        censuses = [i for i, k in enumerate(order) if k == "census"]
+        r["after_census"] = 0 if not censuses else len(order) - 1 - censuses[-1]
     return rounds
 
 
@@ -227,6 +244,11 @@ def check(root=ROOT, path=None):
             out.append("round %d froze the census %d times: a census says the tree is this, at this "
                        "commit, so the second freeze was taken while the tree still had changes coming"
                        % (r["round"], r["kinds"]["census"]))
+        if r["round"] >= TAIL_ORDER_FROM and r.get("after_census", 0) > 0:
+            out.append("round %d committed %d time(s) after its census: the census says the tree is this, "
+                       "at this commit, so every commit behind it makes that false and costs a second "
+                       "freeze and a render — the census closes the round"
+                       % (r["round"], r["after_census"]))
     return out
 
 
@@ -345,6 +367,38 @@ def selftest():
             return sum(t.values()) == d29["commits"] and t["census"] >= 2 and t["work"] >= 1
 
         c("the kinds add up to the commits", kind_totals_ok())
+
+        # The tail rule, proven on its own repository: work -> render -> census is refused from round 32
+        # on, and the identical shape before round 32 is not judged, because the rule was written after
+        # those rounds were measured.
+        t = os.path.join(d, "t")
+        os.makedirs(t)
+        subprocess.run(["git", "init", "-q"], cwd=t, check=True)
+
+        def commit(repo_dir, subj, minute):
+            e = dict(env, GIT_AUTHOR_DATE="2026-12-09T11:%02d:00+00:00" % minute,
+                     GIT_COMMITTER_DATE="2026-12-09T11:%02d:00+00:00" % minute)
+            subprocess.run(["git", "-c", "commit.gpgsign=false", "commit", "-q", "--allow-empty",
+                            "-m", subj], cwd=repo_dir, env=e, check=True)
+
+        for subj, minute in (("round 31: the work", 0), ("round 31: render the plan", 1),
+                             ("census v31", 2), ("round 32: the work", 3),
+                             ("round 32: render the plan", 4), ("census v32", 5),
+                             ("round 33: the work", 6), ("round 33: render", 7),
+                             ("census v33", 8), ("round 33: re-render the plan after it", 9),
+                             ("round 34: the next round opens", 10)):
+            commit(t, subj, minute)
+        dtail = measure(t)
+        tpath = os.path.join(t, "loop.json")
+        io.open(tpath, "w", encoding="utf-8", newline="\n").write(json.dumps(dtail) + "\n")
+        msgs = check(t, tpath)
+        c("a commit after the census in round 33 is refused by name",
+          any("round 33 committed 1 time(s) after its census" in x for x in msgs))
+        c("a render after the bind but before the census is not the same mistake",
+          not any("round 32 committed" in x for x in msgs))
+        c("rounds before 32 are not judged", not any("round 31 committed" in x for x in msgs))
+        c("the tail counts the commits after the last work commit, and the renders among them",
+          [(r["tail"], r["tail_renders"]) for r in dtail["rounds"]] == [(2, 1), (2, 1), (3, 2)])
     finally:
         shutil.rmtree(d, ignore_errors=True)
 
