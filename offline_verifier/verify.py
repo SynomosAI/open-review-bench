@@ -22,8 +22,10 @@ import argparse
 import base64
 import datetime
 import hashlib
+import io
 import json
 import os
+import re
 import sys
 
 REQUIRED = ("report_id", "project_id", "commit_sha", "test_engine_version", "rule_version",
@@ -119,8 +121,10 @@ def ledger_message(row):
 
     Same rule as `release/dispute.py`, built from the row's own fields: a checker that called the
     writer's function would agree with the writer by construction, and agreement between two copies of
-    one bug is not evidence. Four fields, in this order, pipe-separated -- claim digest, the digest of
-    the reason given, what the answer says it led to, and the day it says it happened.
+    one bug is not evidence. Seven fields, in this order, pipe-separated -- claim digest, the digest of
+    the reason given, the evidence added, what the answer says each piece did, what it led to, the day it
+    says it happened, and the digest of the row of the page it quoted. Round 71 added the last one in the
+    writer; this copy follows it, which is the only way the two can still disagree and be caught.
     """
     led = row.get("led_to")
     if isinstance(led, dict):
@@ -132,11 +136,14 @@ def ledger_message(row):
         body = "none:" + led.split("none:", 1)[1].strip()
     else:
         body = "other:" + str(led or "").strip()
-    return "%s|%s|%s|%s|%s|%s" % (str(row.get("claim_sha256", "")).strip(), str(row.get("why_sha256", "")).strip(),
-                                   more_of(row), weigh_of(row), body, str(row.get("answered_on", "")).strip())
+    return "%s|%s|%s|%s|%s|%s|%s" % (str(row.get("claim_sha256", "")).strip(),
+                                     str(row.get("why_sha256", "")).strip(),
+                                     more_of(row), weigh_of(row), body,
+                                     str(row.get("answered_on", "")).strip(),
+                                     str(row.get("quoted_row_sha256", "")).strip())
 
 
-SIGNS = "claim_sha256|why_sha256|more|weighed|led_to|answered_on"
+SIGNS = "claim_sha256|why_sha256|more|weighed|led_to|answered_on|quoted_row_sha256"
 
 
 MAX_SUPPLEMENTS = 3
@@ -219,7 +226,7 @@ def check_ledger(ledger_path, key_path, rev_path=None, today=None, standing_pub_
         facts.append({"fact": "line %d names the key you were given" % n,
                       "ok": rec.get("key_id") == kid,
                       "why": "signature %r, key %r" % (rec.get("key_id"), kid)})
-        facts.append({"fact": "line %d says it signs the six fields it is signed over" % n,
+        facts.append({"fact": "line %d says it signs the seven fields it is signed over" % n,
                       "ok": str(rec.get("signs") or "") == SIGNS,
                       "why": "record says %r, this verifier checks %r" % (str(rec.get("signs") or "")[:50], SIGNS)})
         try:
@@ -1174,6 +1181,84 @@ def check(report_path, sig_path, key_path, rev_path=None):
     return facts
 
 
+def row_digest(line):
+    """Pure: the digest an answer names for the row it quotes -- sha256 over the trimmed line, 16 hex."""
+    return hashlib.sha256(str(line or "").strip().encode("utf-8")).hexdigest()[:16]
+
+
+def check_answer(answer_path, key_path, rev_path=None):
+    """One answer file, judged with the public key and nothing else -- no repository, no git, no page.
+
+    The answer carries the row it answered, so a reader who has the answer and the key can check three
+    things without trusting anyone: that the bytes beside the digest are the bytes the digest is over,
+    that the row is a refusal row of the page in the shape the page states, and that the signature holds
+    over the seven fields this file recomputes for itself. What it cannot check is that the row was ever
+    on the page -- that is a question about history, and this is the mode for people who do not have it.
+    """
+    from cryptography.exceptions import InvalidSignature
+    from cryptography.hazmat.primitives import serialization
+    facts = []
+    try:
+        row = json.load(io.open(answer_path, encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        return [{"fact": "the answer file is readable json", "ok": False, "why": str(e)[:120]}]
+    facts.append({"fact": "the answer file is readable json", "ok": True, "why": os.path.basename(answer_path)})
+    quoted = str(row.get("quoted_row") or "").strip()
+    said = str(row.get("quoted_row_sha256") or "").strip()
+    if not quoted:
+        facts.append({"fact": "the answer quotes the row it answered", "ok": False,
+                      "why": "no quoted_row: a reader holding this file has nothing to compare with the page"})
+    else:
+        facts.append({"fact": "the answer quotes the row it answered", "ok": True,
+                      "why": quoted[:70]})
+        facts.append({"fact": "the quoted bytes hash to the digest the answer carries",
+                      "ok": said == row_digest(quoted),
+                      "why": "bytes hash to %s, the answer says %r" % (row_digest(quoted), said[:16])})
+        cells = quoted.split("|")
+        head = cells[1].strip().strip("`").strip() if len(cells) > 1 else ""
+        facts.append({"fact": "the quoted line has the shape of a refusal row",
+                      "ok": bool(re.match(r"^[0-9a-f]{8,12}$", head)) and "not placed" in quoted,
+                      "why": "first cell %r, %s 'not placed'" % (head[:12], "says" if "not placed" in quoted
+                                                                else "does not say")})
+        cred = str(row.get("credential") or "").replace("refusal", "").strip()
+        facts.append({"fact": "the row quoted is about the commit the answer answers",
+                      "ok": (not cred) or head.startswith(cred) or cred.startswith(head),
+                      "why": "credential %r, row about %r" % (cred[:12], head[:12])})
+    msg = ledger_message(row)
+    facts.append({"fact": "the message this verifier rebuilds covers seven fields",
+                  "ok": len(msg.split("|")) == 7,
+                  "why": "%d field(s): %r" % (len(msg.split("|")), msg[:70])})
+    rec = row.get("answered_sig") or {}
+    if not isinstance(rec, dict) or not str(rec.get("sig") or "").strip():
+        facts.append({"fact": "the answer carries a signature", "ok": False,
+                      "why": "no answered_sig: anyone could have typed the words"})
+        return facts
+    try:
+        key = serialization.load_pem_public_key(open(key_path, "rb").read())
+    except OSError as e:
+        facts.append({"fact": "the public key is readable", "ok": False, "why": str(e)[:120]})
+        return facts
+    kid = key_id_of(key)
+    facts.append({"fact": "the answer names the key you were given", "ok": rec.get("key_id") == kid,
+                  "why": "signature %r, key %r" % (rec.get("key_id"), kid)})
+    facts.append({"fact": "the answer names the seven fields it is signed over",
+                  "ok": str(rec.get("signs") or "") == SIGNS,
+                  "why": "record says %r, this verifier checks %r" % (str(rec.get("signs") or "")[:60], SIGNS)})
+    try:
+        key.verify(base64.b64decode(rec.get("sig") or ""), msg.encode("utf-8"))
+        facts.append({"fact": "the signature holds over that message", "ok": True,
+                      "why": "ed25519 verified over %r" % msg[:60]})
+    except (InvalidSignature, ValueError):
+        facts.append({"fact": "the signature holds over that message", "ok": False,
+                      "why": "it does not verify over %r: the answer was edited after signing, or it was "
+                             "signed by another key" % msg[:60]})
+    rev = rev_path or os.path.join(os.path.dirname(os.path.abspath(key_path)), "revocations.json")
+    ok_rev, why_rev = revoked(rec.get("key_id") or kid, str(row.get("answered_on") or "").strip(), rev)
+    facts.append({"fact": "the key that signed was not revoked on the day it signed",
+                  "ok": bool(ok_rev), "why": why_rev[:120]})
+    return facts
+
+
 def selftest():
     """Six checks on a key generated here, so nothing here depends on a private key or the network."""
     import tempfile
@@ -1771,6 +1856,72 @@ def selftest():
         c("the verifier prints a wait credential with the same shape the tree does",
           any(str(f.get("why") or "").startswith("orb-wait v1 lines=") for f in
               _wcase("2026-12-09", "2026-12-09T09:00:00+00:00", "2026-12-09")))
+        # Round 72: an answer judged from the answer file and the key alone -- no repo, no git, no page.
+        aline = "| `690ef959ec4c` | the 186 lines you call a fix are a reformat | not placed |"
+        arow = {"credential": "refusal 690ef959ec4c", "claim": claim, "status": "settled",
+                "answered_by": "someone", "answered_on": "2026-12-09", "why": why,
+                "claim_sha256": hashlib.sha256(claim.encode("utf-8")).hexdigest()[:16],
+                "why_sha256": hashlib.sha256(why.encode("utf-8")).hexdigest()[:16],
+                "quoted_row": aline, "quoted_row_sha256": row_digest(aline)}
+        arow = sign(arow)
+        adir = os.path.join(tmp, "answercase")
+        os.makedirs(adir, exist_ok=True)
+        apath = os.path.join(adir, "answer.json")
+        json.dump({"entries": []}, open(os.path.join(adir, "revocations.json"), "w", encoding="utf-8"))
+
+        def _acase(mut=None, key_path=None, rev=None):
+            r = dict(arow)
+            if mut:
+                mut(r)
+            json.dump(r, open(apath, "w", encoding="utf-8"), indent=1)
+            if rev is None:
+                json.dump({"entries": []}, open(os.path.join(adir, "revocations.json"), "w",
+                                                encoding="utf-8"))
+                rev = os.path.join(adir, "revocations.json")
+            return check_answer(apath, key_path or pub_path, rev)
+
+        def _bad(facts):
+            return [f for f in facts if not f["ok"]]
+
+        c("an answer that quotes the refusing line and signs seven fields is accepted offline",
+          not _bad(_acase()))
+        c("the offline judge says what it cannot check when it answers from a file alone",
+          any("history" in str(f.get("why") or "") or "seven fields" in str(f.get("fact") or "")
+              for f in _acase()))
+
+        def _baddigest(r):
+            r["quoted_row_sha256"] = "0" * 16
+        c("a quote whose digest is not the bytes it quotes is refused", bool(_bad(_acase(_baddigest))))
+
+        def _nofield(r):
+            r.pop("quoted_row_sha256", None)
+        c("an answer that does not say which line it answers is refused", bool(_bad(_acase(_nofield))))
+
+        def _badsig(r):
+            r["answered_sig"] = dict(r["answered_sig"], sig=base64.b64encode(b"x" * 64).decode("ascii"))
+        c("an answer whose signature does not hold is refused", bool(_bad(_acase(_badsig))))
+
+        def _wrongline(r):
+            r["quoted_row"] = claim
+            r["quoted_row_sha256"] = row_digest(claim)
+        c("an answer that quotes something that is not a refusing line is refused",
+          bool(_bad(_acase(_wrongline))))
+
+        def _otherow(r):
+            r["credential"] = "refusal ffffffffffff"
+        c("an answer whose row is about another commit is refused", bool(_bad(_acase(_otherow))))
+
+        _revoked = os.path.join(adir, "rev.json")
+        json.dump({"entries": [{"key_id": arow["answered_sig"]["key_id"], "on": "2026-12-01",
+                                "why": "replaced", "kind": "compromised"}]},
+                  open(_revoked, "w", encoding="utf-8"))
+        c("an answer signed by a key revoked on that day is refused",
+          bool(_bad(_acase(rev=_revoked))))
+
+        open(apath, "w", encoding="utf-8").write("{not json")
+        c("an answer file that is not json is refused without crashing",
+          bool(_bad(check_answer(apath, pub_path))))
+
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -1786,6 +1937,9 @@ def main(argv):
     ap.add_argument("--sig")
     ap.add_argument("--key", required=True)
     ap.add_argument("--ledger", help="a release/disputes.jsonl: every settled line is checked")
+    ap.add_argument("--answer", help="one answer file (a settled dispute row as json): the row it quotes, "
+                                     "its digest and its signature are checked with the key and nothing "
+                                     "else -- no repository, no git, no page")
     ap.add_argument("--revocations", help="path to the revocation table; default: beside the key")
     ap.add_argument("--as-of", help="YYYY-MM-DD: the day to age open complaints against. Without it the "
                                     "age rule is not checked, and the ledger says so.")
@@ -1798,6 +1952,14 @@ def main(argv):
     a = ap.parse_args(argv)
     if a.selftest:
         return selftest()
+    if a.answer:
+        facts = check_answer(a.answer, a.key, a.revocations)
+        bad = [f for f in facts if not f["ok"]]
+        for f in facts:
+            print("  %s %s%s" % ("ok  " if f["ok"] else "FAIL", f["fact"],
+                                 "" if f["ok"] else " -- " + str(f.get("why"))[:120]))
+        print("answer check: %d fact(s), %d refused" % (len(facts), len(bad)))
+        return 1 if bad else 0
     if a.ledger:
         facts, settled = check_ledger(a.ledger, a.key, a.revocations, a.as_of, a.standing_key, a.custody)
         if not os.path.exists(a.custody or default_custody_path(a.key)):
