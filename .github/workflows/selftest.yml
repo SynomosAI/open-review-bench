@@ -436,10 +436,19 @@ jobs:
       # tested, said the tree was dirty, and named no workflow. The station that quotes it could not
       # tell. This one can: the file must be from a run that had a workflow, a clean tree, and a
       # commit this repository carries. The history is deepened first, because a shallow clone
-      # genuinely cannot answer the third question and would say so rather than pass it.
+      # genuinely cannot answer the third question and would say so rather than pass it. Round 50: a
+      # fixed --deepen=200 stopped being enough -- the report in the tree names a commit 207 steps back,
+      # just outside the window, and the gate went red on the depth of the clone rather than on the
+      # report. Deepen until the commit the report names is present, then judge; the criterion is
+      # unchanged, only the fetch is.
       - name: the report kept in the tree must be one a workflow wrote
         run: |
-          git fetch --deepen=200 origin main
+          named=$(python3 -c "import json;print(json.load(open('acceptance_report.json'))['binding']['tested_commit_sha'])")
+          for step in 1 2 3 4 5; do
+            git cat-file -e "${named}^{commit}" 2>/dev/null && break
+            git fetch --deepen=1000 origin main || git fetch --unshallow origin main
+          done
+          git cat-file -e "${named}^{commit}" || { echo "$named is not in this clone even after unshallowing"; exit 1; }
           python3 binding/binding.py --archived
 
       - name: no step may leave the checkout changed
