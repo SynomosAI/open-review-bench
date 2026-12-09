@@ -1,5 +1,5 @@
 {
-  "as_of": "orb-read 278e03b6 ec302a18714c 37010b02a87572d0 2553",
+  "as_of": "orb-read 8c66af34fc5e ec302a18714c 4137588bbcbded4a 2604",
   "changed_lines": {
     "added": 0,
     "removed": 0
@@ -8,6 +8,7 @@
   "disputes": 0,
   "open": 0,
   "open_ids": [],
+  "rehears": 0,
   "says": "no open dispute",
   "signed_answers": 0
 }
