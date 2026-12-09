@@ -1,7 +1,7 @@
 {
-  "note": "83 of 143 scripts are governed by a requirement (84 requirements; the count is the one requirements.py --check prints, not a second count kept by hand); the rest are declared out of scope with a reason.",
+  "note": "83 of 144 scripts are governed by a requirement (85 requirements; the count is the one requirements.py --check prints, not a second count kept by hand); the rest are declared out of scope with a reason.",
   "checked_on": "2026-12-09",
-  "scripts_counted": 143,
+  "scripts_counted": 144,
   "governed_by_a_requirement": 83,
   "out_of_scope": [
     {
@@ -401,6 +401,6 @@
       "why_out_of_scope": "it prints four verdicts for a reader and asserts nothing, so no check depends on it; it was added to the tree by a commit outside this round and is declared here rather than quietly counted"
     }
   ],
-  "panorama_style_count": 117,
+  "panorama_style_count": 118,
   "count_disclosure": "140 scripts counted; 74 governed by a requirement; 65 declared out of scope; 113 counted by panorama.py's skip list, which drops uc30 by name"
 }

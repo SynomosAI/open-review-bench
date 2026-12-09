@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T09:44:38+0800",
+ "generated_at": "2026-12-09T10:27:33+0800",
  "checks": [
   {
    "check": "core modules run",
@@ -65,11 +65,9 @@
   {
    "check": "coverage is honest",
    "question": "does coverage.json count the scripts that exist?",
-   "result": "PASS",
-   "detail": "143 scripts, 83 governed, 60 declared out of scope",
-   "evidence": {
-    "ungoverned": 60
-   }
+   "result": "FAIL",
+   "detail": "requirements --check rc=2: FAIL R74: converge.py has changed since the review recorded its hash - re-sign with a reason or withdraw the verdict",
+   "evidence": {}
   },
   {
    "check": "pages agree with scripts",
@@ -91,10 +89,20 @@
   }
  ],
  "results": {
-  "PASS": 9,
+  "PASS": 8,
+  "FAIL": 1,
   "GAP": 1
  },
  "gaps": [
+  {
+   "id": "GAP-5ED1BD",
+   "priority": "P1",
+   "check": "coverage is honest",
+   "result": "FAIL",
+   "evidence": "requirements --check rc=2: FAIL R74: converge.py has changed since the review recorded its hash - re-sign with a reason or withdraw the verdict",
+   "remedy": "recount with `python requirements/requirements.py --check` and update coverage.json to the number the tree has",
+   "needs": "self"
+  },
   {
    "id": "GAP-8E750B",
    "priority": "P1",
@@ -105,7 +113,7 @@
    "needs": "outside"
   }
  ],
- "headline": "9 of 10 checks pass; 1 open finding(s), 0 of them P0",
+ "headline": "8 of 10 checks pass; 2 open finding(s), 0 of them P0",
  "what_this_cannot_find": [
   "a gap nobody wrote a check for: a missing check is invisible to a checker",
   "whether the checks themselves are the right ones -- they encode one maintainer's view",

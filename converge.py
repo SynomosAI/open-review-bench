@@ -68,6 +68,9 @@ STEPS = [
     ("loop", ["release/loop.py", "--check"], ["release/loop.py", "--emit"],
      "counts the commits this plan's own dance costs, out of the log; it goes after every step that "
      "commits nothing and before the manifest, so the number it records is the round as it stands"),
+    ("reread", ["release/reread.py", "--check"], None,
+     "has no writer: a re-read is recorded by hand when the instrument changes, and this step is the "
+     "one that refuses an instrument that changed without one"),
     ("manifest", ["publish/manifest.py", "--check"], ["publish/manifest.py", "--render"],
      "records the bytes of every output above it, so it goes last or it records what is about to "
      "change"),

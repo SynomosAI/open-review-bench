@@ -72,9 +72,9 @@ R70,cite/cite.py,6f251b29cb1de5033abb618540a584bbb1a5376c79128075bab5fcbd196c372
 R71,cite/chain.py,000b772f211b567cf925f2e4af28c88eaf96bbff0c60fdbb552fdd0f6d5b0698,UNVERIFIED,python cite/chain.py --check
 R72,records/merkle.py,715b713e4a78b87da616da54629b025973b6b8a75ee30bc50011dd9b1d36f5b0,UNVERIFIED,python records/merkle.py --selftest
 R73,preflight.py,f763bb9a8539bc1a9839db26916ca690a61e915b47399ad5720eaea63dfb1772,UNVERIFIED,python preflight.py --selftest
-R74,converge.py,150f981091b9e2ee9051431b85c0b54b3c050af30fce1d4bc03cc0c3d67482c2,UNVERIFIED,python converge.py --selftest
+R74,converge.py,aeaf532792a8b25883f0a9fb5b2d313e21f588859d14f2bd21e934ef47c74ee7,UNVERIFIED,python converge.py --selftest
 R75,cite/cite.py,6f251b29cb1de5033abb618540a584bbb1a5376c79128075bab5fcbd196c3726,UNVERIFIED,python cite/cite.py --selftest
-R76,converge.py,150f981091b9e2ee9051431b85c0b54b3c050af30fce1d4bc03cc0c3d67482c2,UNVERIFIED,python converge.py --selftest
+R76,converge.py,aeaf532792a8b25883f0a9fb5b2d313e21f588859d14f2bd21e934ef47c74ee7,UNVERIFIED,python converge.py --selftest
 R77,reports/sign.py,0e46ef736fd343ce1fc5c60d399bd830abfa05ba053c7835ee574f8597879078,UNVERIFIED,python reports/sign.py --verify reports/ORB-REPORT-0001.json
 R78,workflows/audit.py,d57fde1822feff504b89216423d1e883e70812398c3b95427ae2408b02e958b7,UNVERIFIED,python workflows/audit.py --selftest
 R79,release/loop.py,13e3191bd64a86866cfbc2f410c2866f26816881def31104cd4df3218e4c4457,UNVERIFIED,python release/loop.py --selftest
@@ -83,3 +83,4 @@ R81,publish/freeze.py,35f00160ad8c5260df7904347a51380fcdb4a6c54cb6ebd8b646dc4efc
 R82,release/loop.py,13e3191bd64a86866cfbc2f410c2866f26816881def31104cd4df3218e4c4457,UNVERIFIED,python release/loop.py --check
 R83,ip/claims.py,21747f6d4cae1147d0a3e74cad81a5844fbea2f2361e23cecb98824462490936,UNVERIFIED,python ip/claims.py --selftest
 R84,release/loop.py,13e3191bd64a86866cfbc2f410c2866f26816881def31104cd4df3218e4c4457,UNVERIFIED,python release/loop.py --selftest
+R85,release/reread.py,78ba9e8774816587e8f5aedfc0cb8f8ac5449a2dac34cf8a03b458c27905f635,UNVERIFIED,python release/reread.py --selftest

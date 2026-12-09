@@ -2581,7 +2581,7 @@
         "sha256": "54413af50ab61e7a492448365a23ef337cabc18d683ec00ab37598207eb7a084"
       },
       "status": "EXPERIMENTAL",
-      "sha256": "150f981091b9e2ee9051431b85c0b54b3c050af30fce1d4bc03cc0c3d67482c2",
+      "sha256": "aeaf532792a8b25883f0a9fb5b2d313e21f588859d14f2bd21e934ef47c74ee7",
       "reviewed_on": "2026-12-09",
       "history": [
         {
@@ -2603,6 +2603,10 @@
         {
           "on": "2026-12-09",
           "why": "round 31: the freeze moves into the tree (freeze.py), converge names the new command, loop.py counts the tail"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 34: converge.py gains the reread step; R85 registers the comparison record"
         }
       ]
     },
@@ -2655,7 +2659,7 @@
         "sha256": "4ecdc0d02b0c51f2804f5804635c336b67721ec602d3f95a8c76a745371bb5d1"
       },
       "status": "EXPERIMENTAL",
-      "sha256": "150f981091b9e2ee9051431b85c0b54b3c050af30fce1d4bc03cc0c3d67482c2",
+      "sha256": "aeaf532792a8b25883f0a9fb5b2d313e21f588859d14f2bd21e934ef47c74ee7",
       "reviewed_on": "2026-12-09",
       "history": [
         {
@@ -2673,6 +2677,10 @@
         {
           "on": "2026-12-09",
           "why": "round 31: the freeze moves into the tree (freeze.py), converge names the new command, loop.py counts the tail"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 34: converge.py gains the reread step; R85 registers the comparison record"
         }
       ]
     },
@@ -2969,6 +2977,39 @@
         {
           "on": "2026-12-09",
           "why": "round 33 fix: claims.py is the single definition and has its own self-test"
+        }
+      ]
+    },
+    {
+      "id": "R85",
+      "outcome": "O4",
+      "task": "the instrument was corrected three times in five rounds, and every time the new number arrived as if it were a discovery",
+      "requirement": "Round 29 fixed an unanchored round number, round 32 an unanchored census keyword, round 33 an unanchored act word; each correction changed the headline number after the previous one had already been quoted. release/reread.py makes a change of instrument visible as a change: it loads a classifier from its source blob (not from the tree), reads the same git log with the old one and the new one, and writes both readings plus their delta to release/rereads.jsonl. release/loop.py's --check refuses an instrument whose sha256 is not the one the last record was made with, so the reading can only change through a record, and a record whose two readings do not match the log at the record's own commit is refused, because the log keeps growing and a record that had to match today's HEAD would rot by the next commit (the chasing-the-tree mistake of round 30). converge.py runs the check as a step with no writer, because a re-read is a human act taken when the instrument moves",
+      "deliverable": "release/reread.py",
+      "command": "python release/reread.py --selftest",
+      "review_scope": "eight self-checks: a classifier imports from source text; two instruments give two readings over one log; the anchored reading counts what the old one over-counted; no record is refused rather than passed; a first record carries a reading and no before; a record made against this tree passes; a reading that cannot be what the log says is refused; and a record pinned to an older commit still passes after the log has grown. The first real record compares the unanchored classifier at dc51c0b with the anchored one in the tree: 64.1% against 43.9% over the same 223 commits, a delta of minus 20.2 points, written down per kind",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine. The gate knows when the instrument's bytes changed, not when its meaning changed: a change that leaves the sha256 alone is invisible to it, and the tool says so in its docstring",
+      "verified_on": "2026-12-09",
+      "sha256": "78ba9e8774816587e8f5aedfc0cb8f8ac5449a2dac34cf8a03b458c27905f635",
+      "status": "EXPERIMENTAL",
+      "reviewed_on": "2026-12-09",
+      "history": [
+        {
+          "on": "2026-12-09",
+          "why": "written in round 34, after the third correction in five rounds, to make a measuring change a recorded comparison rather than a fresh number"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 34: converge.py gains the reread step; R85 registers the comparison record"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "the record was pinned to its own commit after the first check failed on a log that had grown by ten commits; a record now says what the reading was when the instrument settled, not what it would be today"
+        },
+        {
+          "on": "2026-12-09",
+          "why": "round 34: the record is pinned to its own commit; review scope 7 to 8 checks"
         }
       ]
     }

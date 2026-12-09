@@ -1,0 +1,271 @@
+"""A measuring instrument that changes must show the two readings side by side.
+
+Round 33 found the loop's overhead share wrong for the third time in five rounds, and each time the
+instrument was corrected after the number had already been quoted. The pattern was always the same:
+a classifier changed, the file was re-emitted, and the new number looked like a discovery rather than
+a correction. Now a change to the classifier cannot land without a record of what the old reading
+said over the same log.
+
+`release/loop.py --check` refuses a classifier whose sha256 is not the one the last record was made
+with, so the only way to change the reading is to run `--emit`, and `--emit` always writes both
+readings: the one the last record was made with (loaded from that commit's blob) and the one the
+tree holds now, over the same git log. A record with one reading in it is refused.
+"""
+
+import hashlib
+import importlib.util
+import io
+import json
+import os
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+LOOP = os.path.join(ROOT, "release", "loop.py")
+CHAIN = os.path.join(ROOT, "release", "rereads.jsonl")
+
+
+def blob(rev, path="release/loop.py"):
+    p = subprocess.run(["git", "-C", ROOT, "cat-file", "blob", "%s:%s" % (rev, path)],
+                       capture_output=True)
+    if p.returncode != 0:
+        return None
+    return p.stdout
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest() if data else None
+
+
+def load_module(source, name="loop_probe"):
+    """Import a classifier from its source text, without touching the working tree."""
+    d = tempfile.mkdtemp(prefix="reread_")
+    p = os.path.join(d, name + ".py")
+    io.open(p, "wb").write(source)
+    spec = importlib.util.spec_from_file_location(name, p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def log_text(rev="HEAD"):
+    p = subprocess.run(["git", "-C", ROOT, "log", rev, "--pretty=%H\t%ct\t%s"], capture_output=True)
+    return p.stdout.decode("utf-8", "replace")
+
+
+def totals(mod, text):
+    """The reading: closed rounds, commits, overhead commits and the split by kind."""
+    rounds = mod.parse(text)
+    closed = rounds[:-1] if rounds else []
+    kinds = {"work": 0, "bind": 0, "freeze": 0, "census": 0, "render": 0}
+    commits = overhead = 0
+    for r in closed:
+        commits += r["commits"]
+        overhead += r["overhead"]
+        for k, v in r["kinds"].items():
+            kinds[k] = kinds.get(k, 0) + v
+    return {"closed_rounds": len(closed), "commits": commits, "overhead_commits": overhead,
+            "overhead_share": round(100.0 * overhead / commits, 1) if commits else 0.0,
+            "kinds": kinds}
+
+
+def chain():
+    if not os.path.exists(CHAIN):
+        return []
+    out = []
+    for line in io.open(CHAIN, encoding="utf-8"):
+        line = line.strip()
+        if line:
+            out.append(json.loads(line))
+    return out
+
+
+def current_sha():
+    return sha(io.open(LOOP, "rb").read())
+
+
+def measure():
+    """The reading this tree gives, and the one the last record was made with, over one log."""
+    text = log_text()
+    now = totals(load_module(io.open(LOOP, "rb").read()), text)
+    prev = chain()
+    last = prev[-1] if prev else None
+    before = None
+    if last and last.get("loop_sha") and last.get("loop_sha") != current_sha():
+        # Only a moved instrument needs the old reading; re-recording the same one would put two
+        # identical numbers in a line and call it a comparison.
+        for rev in [last.get("loop_commit")] if last.get("loop_commit") else []:
+            old = blob(rev)
+            if old:
+                try:
+                    before = totals(load_module(old, "loop_prev"), text)
+                except Exception:
+                    before = None
+    return {"loop_sha": current_sha(), "now": now, "before": before,
+            "previous_loop_sha": (last or {}).get("loop_sha")}
+
+
+def write(against=None):
+    m = measure()
+    prev = chain()
+    if against and m["before"] is None:
+        old = blob(against)
+        if old:
+            m["before"] = totals(load_module(old, "loop_against"), log_text())
+    last = prev[-1] if prev else {}
+    rec = {"on": _today(), "loop_sha": m["loop_sha"], "loop_commit": _head(),
+           "previous_loop_sha": m["previous_loop_sha"], "reading": m["now"],
+           "before": m["before"],
+           "against": against, "delta": None}
+    if m["before"]:
+        rec["delta"] = {k: m["now"][k] - m["before"][k]
+                        for k in ("closed_rounds", "commits", "overhead_commits", "overhead_share")}
+    io.open(CHAIN, "a", encoding="utf-8", newline="\n").write(
+        json.dumps(rec, ensure_ascii=False, sort_keys=True) + "\n")
+    return rec
+
+
+def check():
+    out = []
+    rows = chain()
+    if not rows:
+        return ["no re-read record: the first one is written by --emit, and until then a changed "
+                "classifier has nothing to be compared against"]
+    last = rows[-1]
+    if last.get("loop_sha") != current_sha():
+        out.append("release/loop.py has changed since the last re-read: the record was made with %s, "
+                   "the tree holds %s — run --emit, so the new reading is written beside the old one"
+                   % ((last.get("loop_sha") or "?")[:12], (current_sha() or "?")[:12]))
+    if "reading" not in last or "before" not in last:
+        out.append("the last record carries one reading: a changed instrument has to show the old "
+                   "reading and the new one over the same log")
+    elif last["before"] and last.get("delta") is None:
+        out.append("the last record has two readings and no delta, so nothing says what changed")
+    elif last.get("previous_loop_sha") and last.get("previous_loop_sha") != last.get("loop_sha") \
+            and not last.get("before"):
+        out.append("the instrument changed but the record carries no reading from before the change: "
+                   "the old number and the new one have to stand in the same line")
+    elif last["before"]:
+        for k, v in last["delta"].items():
+            want = last["reading"][k] - last["before"][k]
+            if abs(want - v) > 0.05:
+                out.append("the delta for %s says %r, the two readings differ by %r" % (k, v, want))
+    if last["reading"]["overhead_commits"] > last["reading"]["commits"]:
+        out.append("the reading counts more overhead commits than commits")
+    if last.get("loop_sha") == current_sha():
+        # Read the log as it stood at the record's own commit, not at HEAD: a record says what the
+        # reading was when the instrument was last settled, and the log keeps growing afterwards. A
+        # record that had to match today's HEAD would be stale by the next commit, which is the
+        # chasing-the-tree mistake round 30 already paid for.
+        rev = last.get("loop_commit") or "HEAD"
+        live = totals(load_module(io.open(LOOP, "rb").read(), "loop_live"), log_text(rev))
+        for k in ("closed_rounds", "commits", "overhead_commits"):
+            if live[k] != last["reading"].get(k):
+                out.append("the record says %s = %r, the log at %s read with this instrument says %r"
+                           % (k, last["reading"].get(k), rev[:7], live[k]))
+    return out
+
+
+def _head():
+    return subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD"], capture_output=True,
+                          text=True).stdout.strip()
+
+
+def _today():
+    return subprocess.run(["git", "-C", ROOT, "log", "-1", "--pretty=%cd", "--date=short"],
+                          capture_output=True, text=True).stdout.strip() or "unknown"
+
+
+def selftest():
+    checks = []
+
+    def c(name, ok):
+        checks.append((name, bool(ok)))
+
+    good = b"def parse(t):\n    return []\n"
+    m = load_module(good, "probe_a")
+    c("a classifier is imported from source text, not from the tree", callable(m.parse))
+
+    # Two readings over one log, from two copies of the instrument.
+    one = (b"import re\n"
+           b"def parse(t):\n"
+           b"    r = []\n"
+           b"    for line in t.splitlines():\n"
+           b"        p = line.split('\\t', 2)\n"
+           b"        if len(p) == 3:\n"
+           b"            r.append({'commits': 1, 'overhead': 1 if 'census' in p[2] else 0,\n"
+           b"                      'kinds': {'census': 1 if 'census' in p[2] else 0}})\n"
+           b"    return r\n")
+    two = one.replace(b"'census' in p[2]", b"p[2].startswith('census')")
+    text = "b\t2\tround 1: the census has to close the round\na\t1\tcensus v1\n"
+    a = totals(load_module(one, "probe_one"), text)
+    b = totals(load_module(two, "probe_two"), text)
+    c("two instruments give two readings over one log", a != b)
+    c("the anchored one counts what the old one over-counted", a["overhead_commits"] > b["overhead_commits"])
+
+    d = tempfile.mkdtemp()
+    saved = os.environ.get("REREAD_CHAIN")
+    try:
+        global CHAIN
+        CHAIN = os.path.join(d, "chain.jsonl")
+        c("no record is refused, not passed", any("no re-read record" in x for x in check()))
+        rec = write()
+        c("the first record has a reading and no before", rec["reading"] and rec["before"] is None)
+        c("a record made against this tree passes", check() == [])
+        rows = chain()
+        rows[-1]["reading"]["commits"] += 700
+        io.open(CHAIN, "w", encoding="utf-8", newline="\n").write(
+            json.dumps(rows[-1], sort_keys=True) + "\n")
+        c("a reading that cannot be what the log says is refused",
+          any("the record says" in x for x in check()))
+        # A record pinned to an older commit must still pass once the log has grown: the record says
+        # what the reading was when the instrument was settled, and the log only gets longer after
+        # that. If check read HEAD instead, every record would rot on the next commit.
+        old = subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD~3"], capture_output=True,
+                             text=True).stdout.strip()
+        if old:
+            pinned = totals(load_module(io.open(LOOP, "rb").read(), "loop_pin"), log_text(old))
+            io.open(CHAIN, "w", encoding="utf-8", newline="\n").write(json.dumps(
+                {"on": _today(), "loop_sha": current_sha(), "loop_commit": old,
+                 "previous_loop_sha": current_sha(), "reading": pinned, "before": None,
+                 "against": None, "delta": None}, sort_keys=True) + "\n")
+            c("a record pinned to an older commit passes after the log grew",
+              check() == [] and pinned["commits"] < totals(load_module(
+                  io.open(LOOP, "rb").read(), "loop_now"), log_text())["commits"])
+    finally:
+        if saved is None:
+            globals().pop("REREAD_CHAIN", None)
+        import shutil
+        shutil.rmtree(d, ignore_errors=True)
+
+    for name, ok in checks:
+        print("  %s %s" % ("ok  " if ok else "FAIL", name))
+    print("reread self-test %d/%d" % (sum(1 for _n, ok in checks if ok), len(checks)))
+    return 0 if all(ok for _n, ok in checks) else 1
+
+
+def main(argv):
+    if "--selftest" in argv:
+        return selftest()
+    if "--emit" in argv:
+        against = None
+        if "--against" in argv:
+            against = argv[argv.index("--against") + 1]
+        rec = write(against)
+        print("re-read recorded: %d closed rounds, %.1f%% overhead%s"
+              % (rec["reading"]["closed_rounds"], rec["reading"]["overhead_share"],
+                 "" if not rec["before"] else
+                 ", before %.1f%% (%+.1f)" % (rec["before"]["overhead_share"],
+                                              rec["delta"]["overhead_share"])))
+        return 0
+    bad = check()
+    for b in bad:
+        print("  BROKEN " + b)
+    print("%d problem(s)" % len(bad))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
