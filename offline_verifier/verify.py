@@ -79,6 +79,25 @@ def more_of(row):
     return ",".join(got) if got else "-"
 
 
+VERDICTS = ("held", "changed")
+
+
+def weigh_of(row):
+    """What the answer says each piece of evidence did to the conclusion, written again here.
+
+    The verdicts, not the sentences: a reader can read the sentences in the row, and a checker that
+    hashed them would be checking prose. `-` for none, for the same reason as `more_of`.
+    """
+    got = []
+    for e in row.get("answered_weigh") or []:
+        if isinstance(e, dict):
+            sha = str(e.get("claim_sha256") or "").strip()
+            v = str(e.get("verdict") or "").strip()
+            if sha or v:
+                got.append("%s=%s" % (sha, v))
+    return ",".join(sorted(got)) if got else "-"
+
+
 def ledger_message(row):
     """The bytes an answered dispute is signed over, written again here rather than imported.
 
@@ -97,11 +116,11 @@ def ledger_message(row):
         body = "none:" + led.split("none:", 1)[1].strip()
     else:
         body = "other:" + str(led or "").strip()
-    return "%s|%s|%s|%s|%s" % (str(row.get("claim_sha256", "")).strip(), str(row.get("why_sha256", "")).strip(),
-                               more_of(row), body, str(row.get("answered_on", "")).strip())
+    return "%s|%s|%s|%s|%s|%s" % (str(row.get("claim_sha256", "")).strip(), str(row.get("why_sha256", "")).strip(),
+                                   more_of(row), weigh_of(row), body, str(row.get("answered_on", "")).strip())
 
 
-SIGNS = "claim_sha256|why_sha256|more|led_to|answered_on"
+SIGNS = "claim_sha256|why_sha256|more|weighed|led_to|answered_on"
 
 
 def check_ledger(ledger_path, key_path, rev_path=None):
@@ -147,6 +166,23 @@ def check_ledger(ledger_path, key_path, rev_path=None):
         facts.append({"fact": "line %d answers the evidence that was added to it, no more and no less" % n,
                       "ok": filed == said,
                       "why": "%d piece(s) filed, %d named" % (len(filed), len(said))})
+        entries = [e for e in (r.get("answered_weigh") or []) if isinstance(e, dict)]
+        weighed = {str(e.get("claim_sha256") or "").strip(): str(e.get("verdict") or "").strip().lower()
+                   for e in entries}
+        shape_ok = (sorted(weighed) == filed and all(v in VERDICTS for v in weighed.values())
+                    and all(len(str(e.get("why") or "").strip()) >= 20 for e in entries)) if filed else not entries
+        facts.append({"fact": "line %d says what each piece of evidence did to the answer" % n,
+                      "ok": shape_ok,
+                      "why": "%d filed, %d weighed: %s" % (len(filed), len(weighed),
+                                                           ", ".join("%s=%s" % (k[:8], v)
+                                                                     for k, v in sorted(weighed.items()))
+                                                           or "nothing weighed")})
+        moved = [k for k, v in weighed.items() if v == "changed"]
+        facts.append({"fact": "line %d does not say it moved and record nothing" % n,
+                      "ok": not moved or isinstance(r.get("led_to"), dict),
+                      "why": "changed: %s; led_to is %s" % (", ".join(k[:8] for k in moved) or "none",
+                                                            "a recorded change" if isinstance(r.get("led_to"), dict)
+                                                            else "not a change")})
         rec = r.get("answered_sig") or {}
         if not isinstance(rec, dict) or not str(rec.get("sig") or "").strip():
             facts.append({"fact": "line %d carries a signature" % n, "ok": False,
@@ -155,7 +191,7 @@ def check_ledger(ledger_path, key_path, rev_path=None):
         facts.append({"fact": "line %d names the key you were given" % n,
                       "ok": rec.get("key_id") == kid,
                       "why": "signature %r, key %r" % (rec.get("key_id"), kid)})
-        facts.append({"fact": "line %d says it signs the four fields it is signed over" % n,
+        facts.append({"fact": "line %d says it signs the six fields it is signed over" % n,
                       "ok": str(rec.get("signs") or "") == SIGNS,
                       "why": "record says %r, this verifier checks %r" % (str(rec.get("signs") or "")[:50], SIGNS)})
         try:
@@ -355,13 +391,34 @@ def selftest():
         put([dict(row, status="open"), dict(ev, supplements="0123456789abcdef")])
         facts, n = check_ledger(ledger, pub_path)
         c("evidence pointing at no dispute above it is refused", not all(f["ok"] for f in facts))
-        answered = sign(dict(row, answered_more=[ev["claim_sha256"]]))
+        weigh_held = [{"claim_sha256": ev["claim_sha256"], "verdict": "held",
+                       "why": "recounted with the 2025 edition and the count is 2553 either way"}]
+        answered = sign(dict(row, answered_more=[ev["claim_sha256"]], answered_weigh=weigh_held))
         put([dict(row, status="open"), ev, answered])
         facts, n = check_ledger(ledger, pub_path)
         c("an answer that names the evidence filed against it holds", all(f["ok"] for f in facts))
         put([dict(row, status="open"), ev, sign(dict(row))])
         facts, n = check_ledger(ledger, pub_path)
         c("an answer that ignores the evidence filed against it is refused", not all(f["ok"] for f in facts))
+
+        # Round 50: naming a document and reading it are different claims. The rows carry the verdict,
+        # the signature covers the verdicts, so a verdict flipped after the fact cannot pass.
+        put([dict(row, status="open"), ev, sign(dict(row, answered_more=[ev["claim_sha256"]]))])
+        facts, n = check_ledger(ledger, pub_path)
+        c("an answer that names the evidence and weighs nothing is refused", not all(f["ok"] for f in facts))
+        moved = [{"claim_sha256": ev["claim_sha256"], "verdict": "changed",
+                  "why": "the 2025 edition says 2559, so the count in the answer is wrong"}]
+        put([dict(row, status="open"), ev, sign(dict(row, led_to="none: nothing needed to change here",
+                                                     answered_more=[ev["claim_sha256"]],
+                                                     answered_weigh=moved))])
+        facts, n = check_ledger(ledger, pub_path)
+        c("an answer that says the evidence moved it and records no change is refused",
+          not all(f["ok"] for f in facts))
+        flipped = sign(dict(row, answered_more=[ev["claim_sha256"]], answered_weigh=weigh_held))
+        flipped["answered_weigh"] = [dict(weigh_held[0], verdict="changed")]
+        put([dict(row, status="open"), ev, flipped])
+        facts, n = check_ledger(ledger, pub_path)
+        c("a verdict flipped after signing breaks the signature", not all(f["ok"] for f in facts))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

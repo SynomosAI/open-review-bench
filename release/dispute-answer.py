@@ -100,7 +100,7 @@ def is_open(r):
 
 
 def settle(rows, prefix, by, why, as_of, today, led_to=None, fp=None, sign=None, signer_id="ed25519:?",
-           answered_more=None):
+           answered_more=None, weigh=None):
     """Pure: one open row becomes settled, or nothing is touched and the reason is named.
 
     `sign` is a function that turns the finished row into a signature record. It is a parameter rather
@@ -137,7 +137,7 @@ def settle(rows, prefix, by, why, as_of, today, led_to=None, fp=None, sign=None,
         led.update(got)
     if not callable(sign):
         return None, ["an answer nobody can check is a name typed into a text file: settling needs a "
-                      "signature over claim_sha256|why_sha256|more|led_to|answered_on, made with the "
+                      "signature over claim_sha256|why_sha256|more|weighed|led_to|answered_on, made with the "
                       "published key, and no key was offered"]
     r.update({"status": "settled", "answered_by": by.strip(), "answered_on": today,
               "answered_as_of": as_of, "why": why.strip(), "why_sha256": dispute.why_digest(why),
@@ -154,6 +154,40 @@ def settle(rows, prefix, by, why, as_of, today, led_to=None, fp=None, sign=None,
             return None, ["--answered-more names %d piece(s) of evidence and the ledger holds %d against "
                           "this dispute: an answer cannot choose which evidence it answers" % (len(said),
                                                                                               len(filed))]
+    # Round 50: naming the evidence is not weighing it. For every piece filed, the answer has to say
+    # whether the conclusion held or changed, and a "changed" with nothing to point at is refused here
+    # for the same reason the checker refuses it: an answer that moved has to record what moved.
+    r["answered_weigh"] = []
+    if filed:
+        got = weigh if weigh is not None else {}
+        entries = []
+        for sha in filed:
+            item = got.get(sha)
+            if isinstance(item, dict):
+                verdict, sentence = item.get("verdict"), item.get("why")
+            elif isinstance(item, (tuple, list)) and len(item) == 2:
+                verdict, sentence = item
+            else:
+                verdict, sentence = None, None
+            v = str(verdict or "").strip().lower()
+            if not v:
+                return None, ["evidence %r was filed against this dispute and the answer does not say what "
+                              "it did to the conclusion: --weigh <digest>=held|changed:<sentence>. Naming a "
+                              "document and reading it are different claims" % sha]
+            if v not in dispute.VERDICTS:
+                return None, ["%r is not one of the two outcomes a reader can check (%s): 'considered' is "
+                              "what cannot be caught being false" % (v, " or ".join(dispute.VERDICTS))]
+            if len(str(sentence or "").strip()) < 20:
+                return None, ["the weighing for %r says %s and not what followed from it: 'looked at it' "
+                              "with no sentence is the same record as 'did not look'" % (sha, v)]
+            if v == "changed" and not isinstance(led, dict):
+                return None, ["the answer says evidence %r changed it and records no change: an answer that "
+                              "moved has to point at what moved (--led-to <commit>:<path>)" % sha]
+            entries.append({"claim_sha256": sha, "verdict": v, "why": str(sentence).strip()})
+        extra = sorted(set(got) - set(filed))
+        if extra:
+            return None, ["the answer weighs %r, which was never filed against this dispute" % extra[0]]
+        r["answered_weigh"] = entries
     r["answered_sig"] = sign(r)
     out = list(rows)
     out[i] = r
@@ -190,8 +224,8 @@ def selftest():
         except (InvalidSignature, ValueError):
             return False
 
-    def S(rows, prefix, by, why, as_of, today, led=None, fp=None):
-        return settle(rows, prefix, by, why, as_of, today, led, fp, sign=test_sign)
+    def S(rows, prefix, by, why, as_of, today, led=None, fp=None, weigh=None):
+        return settle(rows, prefix, by, why, as_of, today, led, fp, sign=test_sign, weigh=weigh)
 
     base = {"on": "2026-12-09", "by": "Jane", "credential": "orb-read aaaa1111 ec302a18714c dddd 2553",
             "claim": "recounted 2559", "status": "open"}
@@ -221,7 +255,28 @@ def selftest():
             "added": "the 2025 edition of the clause, which the first message did not quote"}
     rows2, bad_m = S([dict(base, claim_sha256=claim_sha), more], "aaaa1111", "Steven",
                      "recounted both editions", "x", "2026-12-09", "none: the count stands in both",
-                     {"added": 0, "removed": 0, "file_sha": "0" * 12})
+                     {"added": 0, "removed": 0, "file_sha": "0" * 12},
+                     weigh={more["claim_sha256"]: ("held", "recounted both editions and the count is 2553")})
+    _r0, bad_nw = settle([dict(base, claim_sha256=claim_sha), more], "aaaa1111", "Steven",
+                         "recounted both editions", "x", "2026-12-09", "none: the count stands in both",
+                         sign=test_sign)
+    c("an answer that names evidence and does not weigh it is refused", _r0 is None and bad_nw)
+    held = {more["claim_sha256"]: ("held", "recounted with both editions and the count is 2553 either way")}
+    rows3, bad_w = settle([dict(base, claim_sha256=claim_sha), more], "aaaa1111", "Steven",
+                          "recounted both editions", "x", "2026-12-09", "none: the count stands in both",
+                          sign=test_sign, weigh=held)
+    c("an answer that says the evidence held is accepted", rows3 and not bad_w)
+    c("the weighing is in the row and in the signed message",
+      rows3 and rows3[0]["answered_weigh"][0]["verdict"] == "held"
+      and "=held" in dispute.answer_message(rows3[0]))
+    _r, bad_w2 = settle([dict(base, claim_sha256=claim_sha), more], "aaaa1111", "Steven", "why", "x", "d",
+                        "none: the count stands in both", sign=test_sign,
+                        weigh={more["claim_sha256"]: ("changed", "the 2025 edition says 2559, so 2553 is wrong")})
+    c("an answer that says the evidence moved it and records no change is refused", _r is None and bad_w2)
+    _r, bad_w3 = settle([dict(base, claim_sha256=claim_sha), more], "aaaa1111", "Steven", "why", "x", "d",
+                        "none: the count stands in both", sign=test_sign,
+                        weigh={more["claim_sha256"]: ("held", "looked")})
+    c("a weighing with no sentence is refused", _r is None and bad_w3)
     c("an answer names the evidence added while the dispute was open",
       rows2 and rows2[0]["answered_more"] == [more["claim_sha256"]])
     c("the signed message carries that evidence, not just the complaint",
@@ -232,7 +287,7 @@ def selftest():
     c("an answer cannot choose which evidence it answers", _r is None and bad_c)
     _r, bad_ok = settle([dict(base, claim_sha256=claim_sha), more], "aaaa1111", "Steven",
                         "recounted both editions", "x", "d", "none: the count stands in both",
-                        sign=test_sign, answered_more=[more["claim_sha256"]])
+                        sign=test_sign, answered_more=[more["claim_sha256"]], weigh=held)
     c("naming every piece of evidence is accepted", _r and not bad_ok)
     c("evidence filed after the answer was signed is caught, not waved through",
       rows and dispute.settled_problems([rows[0], more]) != [])
@@ -321,8 +376,15 @@ def main(argv):
     more = None
     if "--answered-more" in argv:
         more = [x for x in argv[argv.index("--answered-more") + 1].split(",") if x.strip()]
+    # --weigh <digest>=held|changed:<sentence>, once per piece of evidence the answer names.
+    weigh = {}
+    for k, a in enumerate(argv):
+        if a == "--weigh" and k + 1 < len(argv):
+            sha, _, rest = argv[k + 1].partition("=")
+            verdict, _, sentence = rest.partition(":")
+            weigh[sha.strip()] = (verdict.strip(), sentence.strip())
     new, bad = settle(rows, prefix, by, why, current_credential(), today, led, sign=sign_row, signer_id=kid,
-                      answered_more=more)
+                      answered_more=more, weigh=weigh or None)
     if bad:
         for b in bad:
             print("  REFUSED " + b)

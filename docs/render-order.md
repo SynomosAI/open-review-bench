@@ -530,3 +530,75 @@ answer can name a document and dismiss it in one sentence, and that sentence is 
 swapped -- but nothing in the tree says whether dismissing it was right. And the evidence arrives
 from whoever filed it: a stranger can add ten documents and make the answer longer without making it
 better.
+
+## Naming a document is not reading it
+
+Round 49 made the answer name every piece of evidence filed against the dispute, and in doing so it
+created a hole exactly the size of the fix. Two answers now produce the same line: one that read the
+document and found it changed nothing, and one that never opened it. Both name it. The ledger counted
+them the same, and the signature covered the naming.
+
+So the answer says what the document did -- and there are two outcomes, because a reader can check two.
+
+```
+answered_weigh: [
+  {"claim_sha256": "907bba32c3a3b15a", "verdict": "held",
+   "why": "recounted with the 2025 edition included; the count is 2553 in both"},
+  {"claim_sha256": "ff27417b299a19e7", "verdict": "changed",
+   "why": "the 2025 edition says 2559, so the number in the answer is wrong"}
+]
+```
+
+`held` and `changed`, and nothing else. "Considered" is refused by name, because it is exactly the
+claim that cannot be caught being false. Every entry needs a sentence of its own: `why` shorter than a
+sentence is refused, since "looked at it" with no consequence is the same record as "did not look". The
+weighing must cover exactly the pieces the answer names -- not a subset, and not a document that was
+never filed. And a `changed` verdict with no recorded change is refused, in the writer and in the
+checker: an answer that moved has to point at what moved, and `none: nothing needed to change` next to
+"this evidence changed my mind" is a contradiction, not a nuance.
+
+**The verdicts are inside the signature.** The message grew a fifth field, so it is now
+
+```
+claim_sha256|why_sha256|more|weighed|led_to|answered_on
+```
+
+where `weighed` is the sorted `digest=verdict` pairs, and `-` when nothing was filed. The sentences stay
+in the row where a human reads them; the digest covers the verdicts, because the verdict is the part
+that could otherwise be flipped from `held` to `changed` after signing with nobody the wiser. That is
+the whole reason for the round: the honesty of a weighing cannot be checked by anyone, but its stability
+can, and a claim that cannot be quietly revised is worth more than a claim that is merely sincere.
+
+**Rehearsed on a temp ledger with the real key.** A stranger filed through the plain-text door; the same
+stranger added a second document while it was open; the answer was refused for naming it without
+weighing it, then accepted once it said `held` with a consequence ("recounted with the 2025 edition
+included; the count is 2553 in both"). The signed message read
+`…|907bba32c3a3b15a|907bba32c3a3b15a=held|none:nothing to change…`; the independent verifier, importing
+neither writer, reported eleven facts of eleven. Then the verdict in the file was flipped from `held` to
+`changed` by hand: `weigh_problems` refused the row and the verifier went red on two facts at once -- the
+signature and its own reading of the verdicts. A `changed` verdict with `none:` behind it was refused by
+the writer, and `considered` was refused as not being one of two outcomes. The repository's ledger is
+still zero lines.
+
+**The nearest neighbours.** Criminal appeal has the mature form of this question and answers it with a
+required finding rather than a field: under Fed. R. Crim. P. 52(a), "Any error, defect, irregularity, or
+variance that does not affect substantial rights must be disregarded" -- the court does not merely note
+the error, it must decide whether the outcome stands, and that decision is in the reasoned judgment.
+Patent opposition has the other half: where late evidence is not admitted, the EPO Guidelines require the
+department to inform the party "in the decision" that the evidence was not submitted in due time and,
+being irrelevant, will be disregarded (E-VI, 2). Both put the disposition on the record, and both leave
+the judgement to an adjudicator with reasons.
+
+That is the difference worth stating. A court's harmless-error finding is reviewable because a second
+court can disagree about whether the outcome would have changed; here, one operator answers, and no
+second reader is empowered to overrule the verdict. What this bench adds is narrower and does not need a
+judge: the verdict is a fixed field, it must be one of two words, it must cover everything named, a
+"changed" must land somewhere, and all of it sits inside a signature that breaks if anyone edits it
+afterwards. Reviewability is not created; revisability is removed.
+
+**What this still does not do.** `held` is still the answerer's word. A careful reader and a lazy one
+produce the same verdict with different sentences, and nothing in the tree can tell the sentences apart
+in quality -- only in length. The one asymmetry is that a lie of omission now costs more: leaving the
+document out is refused, and calling it `changed` without recording the change is refused, so the cheap
+lie has been taken away and the expensive one -- writing a confident sentence about a document you did
+not read -- is left in plain sight, signed.

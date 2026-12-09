@@ -70,9 +70,30 @@ ANSWER_FIELDS = ("answered_by", "answered_on", "answered_as_of", "why", "why_sha
 # until round 48 the explanation sat outside the signature, so a paragraph could be replaced wholesale
 # after signing and every check would still pass. The record names this shape, and a record naming
 # another shape is refused rather than verified against a rule it never claimed.
-SIGNS = "claim_sha256|why_sha256|more|led_to|answered_on"
+SIGNS = "claim_sha256|why_sha256|more|weighed|led_to|answered_on"
 
-SIGNED_FIELDS = ("claim_sha256", "why_sha256", "more", "led_to", "answered_on")
+SIGNED_FIELDS = ("claim_sha256", "why_sha256", "more", "weighed", "led_to", "answered_on")
+
+# Two outcomes and no third. An answer that "considered" a document has told a reader nothing they can
+# check: what a reader can check is whether the conclusion moved.
+VERDICTS = ("held", "changed")
+
+
+def weigh_of(row):
+    """Pure: what the answer did with each piece of evidence, in one string a signature can cover.
+
+    The sentences sit in the row where a reader can read them; the digest covers the verdicts, because a
+    verdict is the part that could otherwise be flipped after the answer was signed without anything
+    downstream noticing.
+    """
+    got = []
+    for e in row.get("answered_weigh") or []:
+        if isinstance(e, dict):
+            sha = str(e.get("claim_sha256") or "").strip()
+            v = str(e.get("verdict") or "").strip()
+            if sha or v:
+                got.append("%s=%s" % (sha, v))
+    return ",".join(sorted(got)) if got else "-"
 
 
 def more_of(row):
@@ -111,21 +132,23 @@ def canonical_led(led):
 
 
 def answer_message(row):
-    """Pure: the exact bytes an answer is signed over -- five fields, in this order, pipe-separated.
+    """Pure: the exact bytes an answer is signed over -- six fields, in this order, pipe-separated.
 
     Not the whole line: a signature over the line would have to be re-made every time anything else
     about it was touched, and the fields a reader checks are these. `why` enters as its digest, so the
     sentence can be read in place and still cannot be swapped after the fact. `more` is the digests of
     the evidence added to the dispute after it was filed: round 49, because an answer written before
     that evidence arrived and an answer written after it are not the same answer, and one signature
-    should not cover both.
+    should not cover both. `weighed` is what the answer says each of those pieces did to the
+    conclusion: round 50, because naming a document and reading it are different claims.
 
-    The signature says these five values were the ones the signer put there; it does not say the answer
+    The signature says these six values were the ones the signer put there; it does not say the answer
     is right.
     """
-    return "%s|%s|%s|%s|%s" % (str(row.get("claim_sha256", "")).strip(),
-                               str(row.get("why_sha256", "")).strip(), more_of(row),
-                               canonical_led(row.get("led_to")), str(row.get("answered_on", "")).strip())
+    return "%s|%s|%s|%s|%s|%s" % (str(row.get("claim_sha256", "")).strip(),
+                                   str(row.get("why_sha256", "")).strip(), more_of(row), weigh_of(row),
+                                   canonical_led(row.get("led_to")),
+                                   str(row.get("answered_on", "")).strip())
 
 
 def settled_problems(rows):
@@ -199,6 +222,68 @@ def supplement_problems(rows):
                        "does not make it two pieces" % (seen[pair], i))
         else:
             seen[pair] = i
+    return out
+
+
+def weigh_problems(rows):
+    """Pure: naming evidence is not weighing it, and only one of those two is checkable.
+
+    Round 49 made the answer name every piece of evidence filed against the dispute. That closed the
+    omission and left a hole exactly the size of the fix: "I read it" and "I never opened it" produce the
+    same ledger line, because both name the document and move on. This asks the answer what happened to
+    the conclusion -- two outcomes, no third -- and refuses a sentence that names a document without
+    saying what followed from it. A "changed" verdict with nothing to point at is refused too: an answer
+    that moved has to record what moved.
+    """
+    out = []
+    for i, r in enumerate(rows, 1):
+        if str(r.get("status", "")).lower() != "settled":
+            continue
+        named = sorted(str(x).strip() for x in (r.get("answered_more") or []) if str(x).strip())
+        entries = r.get("answered_weigh") or []
+        if not named:
+            if entries:
+                out.append("dispute line %d weighs evidence that was never filed against it: a verdict on a "
+                           "document nobody submitted is a sentence about nothing" % i)
+            continue
+        if not isinstance(entries, list) or not entries:
+            out.append("dispute line %d names %d piece(s) of evidence and says nothing about what they did "
+                       "to the answer: 'accounted for' and 'read' are different claims, and only the second "
+                       "one can be caught being false" % (i, len(named)))
+            continue
+        seen = {}
+        bad = None
+        for e in entries:
+            if not isinstance(e, dict):
+                bad = "dispute line %d carries a weighing that is not a record" % i
+                break
+            sha = str(e.get("claim_sha256") or "").strip()
+            v = str(e.get("verdict") or "").strip().lower()
+            if v not in VERDICTS:
+                bad = ("dispute line %d says evidence %r did %r: the only two outcomes are %s, because "
+                       "'considered' is what a reader cannot check" % (i, sha[:16], v, " and ".join(VERDICTS)))
+                break
+            if len(str(e.get("why") or "").strip()) < 20:
+                bad = ("dispute line %d says %r was %s and not what followed from it: 'looked at it' with no "
+                       "sentence is the same record as 'did not look'" % (i, sha[:16], v))
+                break
+            if sha in seen:
+                bad = "dispute line %d weighs the same evidence (%r) twice" % (i, sha[:16])
+                break
+            seen[sha] = v
+        if bad:
+            out.append(bad)
+            continue
+        if sorted(seen) != named:
+            out.append("dispute line %d names %d piece(s) of evidence and weighs %d: %s"
+                       % (i, len(named), len(seen),
+                          "an answer cannot weigh a subset of what it named"
+                          if len(seen) < len(named) else "and weighs evidence nobody filed against it"))
+            continue
+        changed = [k for k, v in seen.items() if v == "changed"]
+        if changed and not isinstance(r.get("led_to"), dict):
+            out.append("dispute line %d says evidence %r changed the answer and records no change: an answer "
+                       "that moved has to point at what moved" % (i, changed[0][:16]))
     return out
 
 
@@ -424,6 +509,9 @@ def state_of(rows, credential, today):
                                   and str(r.get("answered_sig", {}).get("sig") or "").strip()),
             "rehears": sum(1 for r in rows if str(r.get("rehears") or "").strip()),
             "supplements": sum(1 for r in rows if str(r.get("status", "")).lower() == "supplement"),
+            "evidence_weighed": sum(len(r.get("answered_weigh") or []) for r in rows),
+            "evidence_changed": sum(1 for r in rows for e in (r.get("answered_weigh") or [])
+                                    if isinstance(e, dict) and str(e.get("verdict", "")).lower() == "changed"),
             "says": "no open dispute" if not op else "%d open dispute(s)" % len(op)}
 
 
@@ -433,7 +521,7 @@ def render(today=None):
         raise SystemExit("release/disputes.jsonl is missing: an empty ledger is a record, a missing "
                          "one is an oversight")
     bad = malformed(rows) + settled_problems(rows) + sig_problems(rows) + rehear_problems(rows) \
-        + supplement_problems(rows)
+        + supplement_problems(rows) + weigh_problems(rows)
     if bad:
         raise SystemExit("; ".join(bad))
     cred = current_credential()
@@ -459,6 +547,7 @@ def check():
     out.extend(sig_problems(rows))
     out.extend(rehear_problems(rows))
     out.extend(supplement_problems(rows))
+    out.extend(weigh_problems(rows))
     commits = sorted({r["led_to"]["commit"] for r in rows
                       if isinstance(r.get("led_to"), dict) and str(r["led_to"].get("commit", "")).strip()})
     if commits:
@@ -558,8 +647,9 @@ def selftest():
             return False, "the signature does not hold over %r" % answer_message(row)[:70]
         return True, "ed25519 verified"
 
-    c("the message a signature covers names the claim, the reason, the evidence, the change and the day",
-      answer_message(answered) == "%s|%s|-|none:the reading was right and the credential matches|2026-12-09"
+    c("the message a signature covers names the claim, the reason, the evidence, the verdicts, the change "
+      "and the day",
+      answer_message(answered) == "%s|%s|-|-|none:the reading was right and the credential matches|2026-12-09"
       % (answered["claim_sha256"], answered["why_sha256"]))
     c("a settled line with no signature is refused", sig_problems([answered], vf) != [])
     c("a signature that holds is accepted", sig_problems([as_signed(answered)], vf) == [])
@@ -632,6 +722,38 @@ def selftest():
       settled_problems([openrow, more, dict(answered, answered_more=[more["claim_sha256"]])]) == [])
     c("an answer that names evidence nobody filed is refused",
       settled_problems([answered, dict(answered, answered_more=["f" * 16])]) != [])
+
+    # Round 50: naming a document and reading it are different claims, so the answer says what each
+    # piece did to the conclusion. Two outcomes, and a "changed" that points at nothing is refused.
+    held = {"claim_sha256": more["claim_sha256"], "verdict": "held",
+            "why": "recounted with the 2025 edition included and the count is 2553 either way"}
+    weighed = dict(answered, answered_more=[more["claim_sha256"]], answered_weigh=[held])
+    c("an answer that says the evidence held is accepted",
+      weigh_problems([openrow, more, weighed]) == [])
+    c("the signed message carries the weighing beside the evidence",
+      weigh_of(weighed) == "%s=held" % more["claim_sha256"] and
+      "%s=held" % more["claim_sha256"] in answer_message(weighed))
+    c("an answer that names the evidence and weighs nothing is refused",
+      weigh_problems([openrow, more, dict(answered, answered_more=[more["claim_sha256"]])]) != [])
+    c("a verdict outside the two outcomes is refused",
+      weigh_problems([openrow, more, dict(weighed, answered_weigh=[dict(held, verdict="considered")])]) != [])
+    c("a weighing with no sentence saying what followed is refused",
+      weigh_problems([openrow, more, dict(weighed, answered_weigh=[dict(held, why="looked")])]) != [])
+    c("a weighing that covers only part of what was named is refused",
+      weigh_problems([openrow, more, dict(weighed, answered_more=[more["claim_sha256"], "a" * 16])]) != [])
+    c("a weighing of evidence nobody filed is refused",
+      weigh_problems([openrow, more, dict(answered, answered_weigh=[held])]) != [])
+    c("the same evidence weighed twice is refused",
+      weigh_problems([openrow, more, dict(weighed, answered_weigh=[held, dict(held)])]) != [])
+    c("evidence that changed the answer and no change recorded is refused",
+      weigh_problems([openrow, more, dict(weighed, answered_weigh=[dict(held, verdict="changed")])]) != [])
+    c("evidence that changed the answer, with the change recorded, is accepted",
+      weigh_problems([openrow, more, dict(weighed, answered_weigh=[dict(held, verdict="changed")],
+                                          led_to={"commit": "abc1234def56", "file": "release/reread.py",
+                                                  "added": 4, "removed": 1, "file_sha": "0123456789ab"})]) == [])
+    c("the state counts what the weighing says, not how many answers exist",
+      state_of([openrow, more, weighed], "orb-read a", "d")["evidence_weighed"] == 1
+      and state_of([openrow, more, weighed], "orb-read a", "d")["evidence_changed"] == 0)
 
     for name, ok in checks:
         print("  %s %s" % ("ok  " if ok else "FAIL", name))

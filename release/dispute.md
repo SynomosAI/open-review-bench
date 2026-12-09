@@ -143,3 +143,30 @@ Acknowledgement, not admissibility: patent opposition precludes late evidence (A
 disregard ... not submitted in due time"), which needs a deadline and a judge. This bench has neither,
 so it writes the evidence down with a date and refuses an answer that ignores it. Whether the evidence
 is any good stays open, and a stranger can add ten documents without adding a reason.
+
+## Naming a document is not reading it
+
+Round 49 required the answer to name every piece of evidence filed against the dispute, which created a
+hole the size of the fix: an answer that read the document and found it changed nothing, and one that
+never opened it, produced the same line. Round 50 adds the disposition.
+
+`answered_weigh` carries one entry per named piece: `claim_sha256`, `verdict` (`held` or `changed`, and
+nothing else -- "considered" is refused as the one claim that cannot be caught being false), and a `why`
+sentence of its own. The entries must cover exactly what the answer names, a `changed` verdict with no
+recorded change is refused by the writer and the checker, and the verdicts are inside the signature:
+`claim_sha256|why_sha256|more|weighed|led_to|answered_on`, where `weighed` is the sorted `digest=verdict`
+pairs or `-`.
+
+Rehearsed on a temp ledger with the real key: refused for naming without weighing, accepted once it said
+`held` with a consequence, eleven facts of eleven in the independent verifier; then the verdict flipped in
+the file by hand, and both implementations refused it -- the signature first, and the verifier's own
+reading of the verdicts second.
+
+Two neighbours, quoted: Fed. R. Crim. P. 52(a) requires a harmless-error finding ("Any error ... that does
+not affect substantial rights must be disregarded"), and the EPO Guidelines require the department to
+inform the party "in the decision" that late evidence will be disregarded (E-VI, 2). Both leave the
+judgement to an adjudicator with reasons. Here one operator answers and no second reader may overrule the
+verdict: reviewability is not created, revisability is removed.
+
+What it still does not do: `held` remains the answerer's word, and a confident sentence about an unread
+document is exactly what the checks cannot tell from a true one. It is only left in plain sight, signed.

@@ -3742,6 +3742,27 @@
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator, this machine, on a temp ledger with the real key: a stranger filed a dispute through the plain-text intake, added a second document while it was unanswered, and was answered with that document named without the operator being asked; dispute.py --check returned zero problems on a rendered state and the independent verifier in offline_verifier/ reported nine facts of nine over the five-field messages. A third document filed after the signing made settled_problems report a named-1-of-2 mismatch and the verifier report the same in its own words; an answer asked to name zero of one piece was refused. The repository's own ledger remains zero lines, and every one of these runs is one operator rehearsing, not an outside test",
       "verified_on": "2026-12-09"
+    },
+    {
+      "command": "python release/dispute.py --selftest",
+      "deliverable": "release/dispute.py",
+      "history": [
+        {
+          "on": "2026-12-09",
+          "why": "round 50: the answer says whether each piece of evidence held or changed the conclusion, and the verdicts are inside the signature"
+        }
+      ],
+      "id": "R102",
+      "outcome": "O4",
+      "requirement": "the answer records what each named piece of evidence did to the conclusion, in answered_weigh: one entry per piece carrying claim_sha256, verdict ('held' or 'changed' and nothing else) and a why sentence. The entries must cover exactly the pieces named -- not a subset, not a document nobody filed, not the same piece twice; a why shorter than a sentence is refused; a 'changed' verdict with no recorded change in led_to is refused by the writer and by the checker; a weighing of evidence that was never filed is refused. The verdicts are inside the signature, which is now six fields claim_sha256|why_sha256|more|weighed|led_to|answered_on, where weighed is the sorted digest=verdict pairs or '-'; release/dispute-answer.py refuses an answer that names evidence without weighing it, and offline_verifier/verify.py --ledger rebuilds the six-field message and the weighing from the rows alone",
+      "review_scope": "dispute.py self-test 56/56 (including a weighing accepted, a verdict outside the two outcomes refused, a why with no consequence refused, a partial weighing refused, a weighing of unfiled evidence refused, duplicate weighing refused, changed-without-a-change refused), dispute-answer 33/33 (including naming without weighing refused, held accepted and carried into the signed message, changed with nothing recorded refused, a one-word weighing refused), offline_verifier/verify.py 17/17 from the other implementation (including a verdict flipped after signing)",
+      "reviewed_on": "2026-12-09",
+      "sha256": "8c2015a9adc2f9e7bd4c2ac972c0a8e75f5dc3e3e6acbf711891b17f84ad690d",
+      "status": "EXPERIMENTAL",
+      "task": "round 49 made an answer name every piece of evidence filed against the dispute, which left two different answers producing the same line: one that read the document and found it changed nothing, and one that never opened it. Both named it, and the ledger could not tell them apart",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine, on a temp ledger with the real key: a stranger filed through the plain-text intake, added a second document while the dispute was open, was first refused for naming it without weighing it and then accepted for calling it held with a consequence; the signed message carried '907bba32c3a3b15a=held' and the independent verifier, importing neither writer, reported eleven facts of eleven. The verdict in the file was then flipped by hand from held to changed: weigh_problems refused the row and the verifier went red on its signature and on its own reading of the verdicts. A changed verdict with 'none:' behind it was refused by the writer, and 'considered' was refused as not one of two outcomes. The repository's own ledger is zero lines, and every run here is one operator rehearsing, not an outside test",
+      "verified_on": "2026-12-09"
     }
   ],
   "verdicts": [
