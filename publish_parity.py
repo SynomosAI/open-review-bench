@@ -383,6 +383,13 @@ EXEMPT = (
     "publish/inventory.json",  # cannot describe its own bytes
     "publish/ledger.jsonl",   # records the inventory sha, which depends on this line
     "publish_parity.py",       # cannot verify the bytes it is made of
+    # Written by the record workflow whenever an outside issue arrives -- on the issue author's
+    # schedule, not on a round's. Round 65 was frozen, a line arrived between the census and the push,
+    # and the byte comparison went red on a file no commit of the round had touched; freezing again
+    # for someone else's issue is not a thing a round can keep doing. It is not exempt from being
+    # read: `reports_append_only` below asks git whether this file is the frozen one plus appended
+    # lines, so a rewrite or a deletion is still refused.
+    "REPORTS.md",
     "uc30/uc30_report.json",   # written by the uc30 check on every run
     "import/report_*.md",      # written by the import planner on every run
     "**/__pycache__/*",        # interpreter cache, already gitignored
@@ -714,6 +721,45 @@ def tree_problems(inv: dict, root: Path | None = None) -> dict | None:
     return {"checked": True, "problems": []}
 
 
+def append_only(frozen: bytes, now: bytes) -> list[str]:
+    """Whether `now` is `frozen` with lines appended, and nothing else.
+
+    Round 65: `REPORTS.md` is written by the record workflow when somebody outside opens an issue, which
+    happens on their schedule. The byte comparison could not survive that -- a line arrived between the
+    census and the push and the check went red on a file no commit of the round had touched -- but making
+    the file invisible would have thrown away the one thing worth checking about it. So the rule is the
+    narrow one the file actually obeys: it may grow, by appending, and it may not be rewritten or cut.
+    """
+    if now.startswith(frozen):
+        return []
+    if frozen.startswith(now):
+        return ["%d bytes are missing from the end: lines were removed, and a record cut short is not a "
+                "record" % (len(frozen) - len(now))]
+    for i in range(min(len(frozen), len(now))):
+        if frozen[i] != now[i]:
+            line = frozen[:i].count(b"\n") + 1
+            return ["line %d differs from the frozen copy: the file has to grow by appending, not by "
+                    "editing what an earlier reader could already check" % line]
+    return ["the file is neither the frozen copy nor an append to it"]
+
+
+def reports_append_only(inv: dict, root: Path | None = None) -> dict | None:
+    """`REPORTS.md` against the copy the inventory commit holds. None when that commit is not here."""
+    root = Path(root or ROOT)
+    frozen = subprocess.run(["git", "-C", str(root), "cat-file", "blob",
+                             "%s:REPORTS.md" % inv["commit"]],
+                            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    if frozen.returncode != 0:
+        return None
+    try:
+        now = (root / "REPORTS.md").read_bytes()
+    except OSError:
+        return {"lines": 0, "problems": ["REPORTS.md is in the inventory and not in the tree"]}
+    problems = append_only(frozen.stdout, now.replace(b"\r\n", b"\n"))
+    added = now.replace(b"\r\n", b"\n")[len(frozen.stdout):].count(b"\n") if not problems else 0
+    return {"lines": added, "problems": problems}
+
+
 def report(res: dict, inv: dict, root: Path | None = None,
            require_reproduce: bool = False) -> int:
     ok = not (res["unpublished"] or res["missing"] or res["changed"])
@@ -769,6 +815,17 @@ def report(res: dict, inv: dict, root: Path | None = None,
         for line in par["problems"][:20]:
             print(f"    {line}")
         if par["problems"]:
+            ok = False
+    rf = reports_append_only(inv, root)
+    if rf is None:
+        print(f"  whether REPORTS.md only grew cannot be checked here: commit {inv['commit'][:7]} is not "
+              "in this history")
+    else:
+        print("  REPORTS.md only grew since the freeze: " + ("no" if rf["problems"] else "yes")
+              + ("" if rf["problems"] else f" ({rf['lines']} line(s) appended after it)"))
+        for line in rf["problems"][:10]:
+            print("    " + line)
+        if rf["problems"]:
             ok = False
     try:
         raw = (Path(root or ROOT) / "publish" / "inventory.json").read_bytes()
@@ -1005,6 +1062,17 @@ def selftest() -> int:
                       walk_tree(root, line_endings_ignored=True))
         check("an edit that is more than line endings is still drift",
               res["changed"] == ["a.md"] and not res["eol_only"])
+
+    # Round 65: the file the record workflow writes on somebody else's schedule is exempt from byte
+    # parity and not from being read. It may grow; it may not be rewritten or cut.
+    check("a file that only grew is accepted, and says how much it grew",
+          not append_only(b"a\nb\n", b"a\nb\nc\n"))
+    check("a line rewritten under the freeze is refused, and named by line",
+          append_only(b"a\nb\n", b"a\nB\n") == ["line 2 differs from the frozen copy: the file has to "
+                                                "grow by appending, not by editing what an earlier reader "
+                                                "could already check"])
+    check("a line cut off the end is refused as a removal",
+          "missing from the end" in append_only(b"a\nb\nc\n", b"a\nb\n")[0])
 
     # The ledger: four ways a version can lie, and what each one looks like.
     import tempfile

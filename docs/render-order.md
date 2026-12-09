@@ -1600,3 +1600,26 @@ correctly went red in CI with `changed: 1`, on a file no commit in this round ha
 was not an option -- deleting an outside record to make a check green is the opposite of what the check is
 for -- so the census was taken again in the same round (v216) and round 65 joins round 60 in the table of
 rounds that froze twice, with the reason rather than the excuse.
+
+### Round 65, note added after the second census: the checker learns one file grows
+
+A second line arrived the same way, for issue #33, at 20:47 UTC -- twenty seconds after the round's second
+freeze. Freezing a third time would have been a round chasing a bot, so the question moved from the census to
+the checker, where it belonged.
+
+`REPORTS.md` is written by the record workflow whenever somebody outside opens an issue. Its bytes therefore
+cannot be compared with a frozen copy and stay equal for long. It now leaves the byte comparison and enters a
+narrower rule that the file actually obeys: it may grow, by appending, and it may not be rewritten or cut.
+`publish_parity.py` reads the frozen copy out of the inventory's commit and compares it with the tree:
+
+```
+REPORTS.md only grew since the freeze: yes (1 line(s) appended after it)
+```
+
+A rewritten line is refused by number, a cut is refused as a removal, and a checkout that cannot see the
+frozen commit says so instead of passing. Three self-checks cover the three outcomes; parity's own run is
+46/46.
+
+What it costs: an edit to `REPORTS.md` that only appends -- deleting one of our own lines and writing two
+others, say -- is no longer caught by bytes. What it buys: an outside person opening an issue can no longer
+turn this repository's CI red, and the freeze stops being something a stranger's schedule can move.

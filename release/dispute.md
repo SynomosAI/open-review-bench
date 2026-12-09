@@ -535,3 +535,16 @@ round 65 is recorded beside round 60 as a round that froze twice, with the reaso
 
 What it does not do is close the standing gap: no outside party has recomputed `orb-read` or `orb-wait`. A
 record about a different instrument is not a recomputation of this one, and it is not counted as one.
+
+### Round 65, after the second census: the file that grows on somebody else's schedule
+
+`REPORTS.md` is appended by the record workflow when an outside issue arrives, and one such line landed
+twenty seconds after this round's second freeze. Rather than freeze a third time, the checker changed:
+`REPORTS.md` left byte parity for a rule the file actually obeys -- it may grow by appending, it may not be
+rewritten or cut -- and `publish_parity.py` reports `REPORTS.md only grew since the freeze: yes (1 line(s)
+appended after it)`. A rewrite is refused by line number, a truncation is refused as a removal, and a
+checkout that cannot see the frozen commit says so.
+
+The cost is stated where the rule is: an append-only edit of our own lines is no longer caught by bytes. The
+gain is that an outside person filing an issue cannot turn this repository's CI red, and that a freeze is no
+longer something a stranger's schedule can move.
