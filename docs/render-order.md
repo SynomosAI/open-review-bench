@@ -1785,8 +1785,16 @@ group in the ledger, and the one-open-complaint-per-credential rule already turn
 a rehearing. Three rounds of dispute machinery were reused without being touched, which is the reason the
 prefix was chosen over a `kind`-based branch.
 
-Self-tests 33 -> 50, `release/dispute-intake.py` 35,457 characters, and the page now 34,853 characters
-with 132 rows, 119 placed and 13 refused.
+Self-tests 33 -> 50, `release/dispute-intake.py` 35,457 characters, and the page now 35,025 characters
+with 133 rows, 120 placed and 13 refused.
+
+**The fourteenth refusal lasted one census.** While the round was being written the page carried 133 rows
+with 14 refused, the extra one being the owner's #45, which sat after v225 with nothing behind it. This
+round's own census is what placed it: v225 (round 69) and v226 (round 70) bracket it, so it became a row
+with two censuses around it and a round to sit in. Nothing was edited to make that happen -- the door and
+the page both simply stopped saying something that had stopped being true. It is also the cleanest
+demonstration the round could have asked for of what a refusal actually is: a statement about where the
+record ends, which a census extends.
 
 **And the reading had to be re-taken, for the fourth round running.** The plan refused at the loop step:
 the file said 518 commits, the log had 530. The owner's #45 landed on origin after the last census, and the

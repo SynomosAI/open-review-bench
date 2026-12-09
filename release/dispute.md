@@ -636,8 +636,14 @@ re-filed is therefore a rehearing of a refusal, in the same shape as a rehearing
 The page itself moved while this round was being written: the owner's #45 landed on origin, twelve commits
 came with it inside round 69's interval, and the reading in the tree had been taken before they existed.
 `converge.py --check` refused at the loop step with 518 against 530, and re-taking the reading put three of
-them on the page as refusals-adjacent rows -- 132 rows now, 119 placed and still 13 refused. A door that
-reads the page needs the page to be current, and this is the fourth round in which the page was not.
+them on the page -- 133 rows now, 120 placed and 13 refused. One of those three was the owner's #45, which
+arrived at the open end and was refused for exactly one census: this round's own freeze bracketed it, and it
+became a row with two censuses around it with nothing edited to make it so. That is the best demonstration
+the door could have had of what a refusal is -- a claim about where the record ends, which a later census
+extends -- and it happened to us, not to a reader.
+
+A door that reads the page needs the page to be current, and this is the fourth round in which the page was
+not.
 
 The door has no git. It parses the page and checks the draft against the page, which means it inherits the
 page's errors -- the same single-copy limit the page prints about itself. What it buys is that the filer

@@ -2492,15 +2492,20 @@
    "round": 69,
    "sha": "930fbf1b87ce",
    "subject": "docs value (#45)",
-   "anchor": null,
-   "why": "no census has frozen this commit: it is at the open end",
+   "anchor": 70,
+   "why": "after v225 (round 69) and before v226 (round 70)",
    "from": {
     "version": 225,
     "round": 69,
     "commit": "17096981e5fd",
     "read_from": "head"
    },
-   "to": null
+   "to": {
+    "version": 226,
+    "round": 70,
+    "commit": "6c99df1352a3",
+    "read_from": "head"
+   }
   },
   {
    "round": 69,
@@ -2523,8 +2528,8 @@
   }
  ],
  "unnumbered_anchor": {
-  "anchored": 119,
-  "unanchored": 14
+  "anchored": 120,
+  "unanchored": 13
  },
  "boundary_drift": [
   {
@@ -4426,6 +4431,25 @@
     "commit": "247a78e0f50c",
     "read_from": "head"
    }
+  },
+  {
+   "sha": "930fbf1b87ce",
+   "subject": "docs value (#45)",
+   "round": 69,
+   "anchor": 70,
+   "why": "after v225 (round 69) and before v226 (round 70)",
+   "from": {
+    "version": 225,
+    "round": 69,
+    "commit": "17096981e5fd",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 226,
+    "round": 70,
+    "commit": "6c99df1352a3",
+    "read_from": "head"
+   }
   }
  ],
  "unanchored_list": [
@@ -4652,19 +4676,6 @@
     "commit": "e73be6e5f7b7",
     "read_from": "head"
    }
-  },
-  {
-   "round": 69,
-   "sha": "930fbf1b87ce",
-   "subject": "docs value (#45)",
-   "why": "no census has frozen this commit: it is at the open end",
-   "from": {
-    "version": 225,
-    "round": 69,
-    "commit": "17096981e5fd",
-    "read_from": "head"
-   },
-   "to": null
   }
  ],
  "rendered_by": {

@@ -168,9 +168,9 @@ of one of them:
 | `34db339cec4f` | docs sandbox (#43) | round 69 | v223 (round 69) at `778149042117` | v224 (round 69) at `247a78e0f50c` | between two censuses of round 69 |
 | `f379ff165f25` | feat receiver (#44) | round 69 | v223 (round 69) at `778149042117` | v224 (round 69) at `247a78e0f50c` | between two censuses of round 69 |
 | `35112f805783` | Merge remote-tracking branch 'origin/main' | round 69 | v223 (round 69) at `778149042117` | v224 (round 69) at `247a78e0f50c` | between two censuses of round 69 |
-| `930fbf1b87ce` | docs value (#45) | not placed | v225 (round 69) at `17096981e5fd` | -- | no census has frozen this commit: it is at the open end |
+| `930fbf1b87ce` | docs value (#45) | round 70 | v225 (round 69) at `17096981e5fd` | v226 (round 70) at `6c99df1352a3` | after v225 (round 69) and before v226 (round 70) |
 
-**119 of 133 are placed, 14 are refused with the interval they fell in.** The refusals are the honest
+**120 of 133 are placed, 13 are refused with the interval they fell in.** The refusals are the honest
 part: these commits sit in spans where the ledger names no round, and the page says so on the line
 rather than averaging them into a number. What each one is missing is written out below, because a
 refusal nobody can act on is the same as a number nobody can check.
@@ -194,7 +194,6 @@ does not exist, and the sentence that would have to be added to make it exist:
 - `0f12b021d6a2` (census v162) -- no census names rounds 19-30, so the nearest marks are v136 (round 18) and v172 (round 31); placing it needs a census taken inside that span that contains this commit and closes the round the commit was made in -- a line that merely names a round in the gap does not place it
 - `68356138ccae` (example: standing chain three-state check) -- no census names rounds 19-30, so the nearest marks are v136 (round 18) and v172 (round 31); placing it needs a census taken inside that span that contains this commit and closes the round the commit was made in -- a line that merely names a round in the gap does not place it
 - `dbf4ca96dbeb` (reseal: inventory v167 for standing chain example) -- no census names rounds 19-30, so the nearest marks are v136 (round 18) and v172 (round 31); placing it needs a census taken inside that span that contains this commit and closes the round the commit was made in -- a line that merely names a round in the gap does not place it
-- `930fbf1b87ce` (docs value (#45)) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
 
 ## What this page cannot tell you
 
