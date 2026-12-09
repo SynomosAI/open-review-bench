@@ -319,3 +319,13 @@ explain.md` is readable by anyone, carries no signature, and asks for no trust: 
 out so that a reader can disagree with the rule. The two keys this project holds still answer two
 different questions -- one signs replies, one signs standing -- and neither is a prerequisite for checking
 a boundary row. A page that needed a key to be read would be a page only the key holder could dispute.
+
+## Round 69: nothing about trust, and that is the point
+
+No key material changes this round. `publish/explain.md` now spells out, for each of the thirteen commits
+it refuses to place, the census sentence that is missing -- and every one of those sentences is a
+statement about the record, checkable with two ancestry commands and a `grep`, not about who signed what.
+The two keys still answer two different questions, and a reader who wants to know why a boundary row says
+"not placed" needs neither of them. The page's own limit is unchanged and still printed on the page: it is
+rendered by the same code that derives the rows, so it is a readable copy, not a second measurement, and
+no one outside this repository has yet re-run a single row.

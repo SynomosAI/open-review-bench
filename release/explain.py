@@ -36,6 +36,8 @@ def render(root=ROOT):
     order = {sha[:12]: i for i, (sha, _ts, _sj, _tr) in enumerate(rows)}
     boundary = loop.boundary_rounds(rows, root)
     boundary = {k[:12]: v for k, v in boundary.items()}
+    notes_all = []
+    loop.census_notes(root, notes_all)
     # Which commits name no round: the same set the reading counts, derived here rather than read out of
     # release-loop.json so this page cannot be a copy of a stale file. The set is "names no round in a
     # footer or in its subject, and falls inside a round the log shows as closed" -- the open round is
@@ -103,9 +105,31 @@ def render(root=ROOT):
     w("")
     w("**%d of %d are placed, %d are refused with the interval they fell in.** The refusals are the honest"
       % (placed, len(unnamed), len(unnamed) - placed))
-    w("part: thirteen commits sit in spans where the ledger names no round, and the page says so on the")
-    w("line rather than averaging them into a number.")
+    w("part: these commits sit in spans where the ledger names no round, and the page says so on the line")
+    w("rather than averaging them into a number. What each one is missing is written out below, because a")
+    w("refusal nobody can act on is the same as a number nobody can check.")
     w("")
+    # Round 69: the refusals stop being a count. For each one the page names the ledger sentences that
+    # would place it -- which rounds have no line at all, and which line would have to exist. A reader can
+    # then either write that line (in a future round, where the note is true when it is written) or see
+    # that the record simply never had one. Both are answers; "not placed" on its own was not.
+    marked_rounds = sorted({rnd for _v, rnd, _c, _h in notes_all})
+    missing_lines = []
+    for sha in unnamed:
+        b = boundary.get(sha) or {}
+        if b.get("round") is not None:
+            continue
+        missing_lines.append((sha, _missing(b, marked_rounds)))
+    if missing_lines:
+        w("## What each refusal is missing")
+        w("")
+        w("The ledger is a list of sentences, one per census, each closing one round. A commit is placed")
+        w("when two sentences bracket it and name consecutive rounds. These are the ones where that pair")
+        w("does not exist, and the sentence that would have to be added to make it exist:")
+        w("")
+        for sha, why in missing_lines:
+            w("- `%s` (%s) -- %s" % (sha[:12], (subject_of.get(sha, "")[:52] or "no subject"), why))
+        w("")
     w("## What this page cannot tell you")
     w("")
     w("It cannot tell you the derivation is right. It is written by the same code that derives the rows in")
@@ -115,6 +139,38 @@ def render(root=ROOT):
     w("repository has yet run either.")
     w("")
     return "\n".join(out) + "\n"
+
+
+def _missing(b, marked):
+    """The sentence the ledger would need for this commit to be placed, in words a reader can act on.
+
+    The wording is careful about what a missing census would buy. A census closes a round and contains the
+    commits up to its own commit; adding a line that names a round does not place a commit, adding a
+    *census taken inside the span* does. A note that said "one sentence naming round 19 would place it"
+    would be true of the table and false of the derivation, which is the kind of sentence this project
+    spends rounds deleting.
+    """
+    f, t = b.get("from") or {}, b.get("to") or {}
+    if not t:
+        return ("no census has frozen it: it sits at the open end, and the census that closes this round "
+                "is the sentence it is waiting for")
+    if not f:
+        return ("every census before it names no round, so nothing brackets it on the left; the earliest "
+                "census whose note names a round is v%d (round %d) and it contains this commit, but the "
+                "ledger cannot say whether the commit was made inside that round or before it began"
+                % (t["version"], t["round"]))
+    lo, hi = f.get("round"), t.get("round")
+    if lo is None or hi is None:
+        return "one of its two censuses is not a mark, so there is no pair of rounds to compare"
+    gaps = [r for r in range(lo + 1, hi) if r not in marked]
+    if not gaps:
+        return ("rounds %d and %d are both marked and no round is missing between them, so the pair exists "
+                "and the reading above should have placed it -- this line is a defect, not a limit" % (lo, hi))
+    span = ("round %d" % gaps[0] if len(gaps) == 1 else "rounds %d-%d" % (gaps[0], gaps[-1]))
+    return ("no census names %s, so the nearest marks are v%d (round %d) and v%d (round %d); placing it "
+            "needs a census taken inside that span that contains this commit and closes the round the "
+            "commit was made in -- a line that merely names a round in the gap does not place it"
+            % (span, f["version"], lo, t["version"], hi))
 
 
 def _named_in_subject(subject):
@@ -183,6 +239,25 @@ def selftest():
         c("the unnumbered commit is on the page by its twelve characters", hashes[1][:12] in text)
         c("the commit that named its round is not claimed as unnumbered", hashes[0][:12] not in text)
         c("the row carries both censuses, so it can be redone", "v1 (round 1) at" in text)
+        # Round 69: a refusal has to say what would place the commit, not just that it is not placed.
+        sec = ""
+        if "What each refusal is missing" in text:
+            sec = text[text.index("What each refusal is missing"):]
+        c("the refusal section exists and names the refused commit", hashes[1][:12] in sec)
+        m1 = _missing({"from": {"version": 3, "round": 3}, "to": {"version": 5, "round": 5}}, {3, 5})
+        c("a one-round gap names that round and both censuses",
+          "round 4" in m1 and "v3" in m1 and "v5" in m1 and "rounds" not in m1)
+        m2 = _missing({"from": {"version": 3, "round": 3}, "to": {"version": 7, "round": 7}}, {3, 7})
+        c("a wide gap names the span, not only its first round", "rounds 4-6" in m2)
+        c("the sentence does not promise that naming a round places the commit",
+          "merely names a round in the gap does not place it" in m2)
+        m3 = _missing({"from": {}, "to": {"version": 5, "round": 5}}, {5})
+        c("no left mark is described as nothing bracketing it on the left",
+          "nothing brackets it on the left" in m3)
+        m4 = _missing({"from": {"version": 3, "round": 3}, "to": {"version": 4, "round": 4}}, {3, 4})
+        c("a refusal with no missing round is called a defect, not a limit", "defect" in m4)
+        m5 = _missing({"from": {"version": 3, "round": 3}, "to": {}}, {3})
+        c("a commit at the open end waits for the census that closes it", "is waiting for" in m5)
         write(repo)
         c("a rendered page passes its own check", check(repo) == 0)
         # A round that closes after the page was written adds commits the page did not have. The page
@@ -199,6 +274,14 @@ def selftest():
         c("a page that no longer matches the log is refused", check(repo) == 1)
         os.remove(os.path.join(repo, "publish", "explain.md"))
         c("a missing page is refused by name", check(repo) == 1)
+        # And a page that drops the refusal sentences is refused even when its table is intact: the
+        # sentences are the part a reader acts on, so they are part of what the page promises.
+        write(repo)
+        full = io.open(os.path.join(repo, "publish", "explain.md"), encoding="utf-8").read()
+        cut = full.split("## What each refusal is missing")[0]
+        io.open(os.path.join(repo, "publish", "explain.md"), "w", encoding="utf-8",
+                newline="\n").write(cut)
+        c("a page without the refusal sentences is refused", check(repo) == 1)
     finally:
         shutil.rmtree(d, ignore_errors=True)
     for name, ok in checks:

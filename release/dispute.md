@@ -596,3 +596,16 @@ The page states its own limit on itself: it is rendered by the same code that de
 readable copy and not a second opinion. That is not a defect to be fixed by writing the page twice; it is
 the difference between a claim and a check, and it belongs where the reader is, not in a footnote of a
 design document.
+
+## Round 69: an objection can now point at a missing sentence
+
+A reader could already dispute a row by quoting it. What they could not do was dispute a refusal, because
+a refusal gave them nothing to hold: "not placed" states a gap without saying where the record ends and
+the rule begins. `publish/explain.md` now names, for each of the thirteen, the ledger line that is missing
+-- two commits whose left side has no marked round at all, eleven inside one span where no census between
+v136 and v172 names a round.
+
+That turns a refusal into two distinct claims a reader can attack separately. Either the record is
+incomplete, and the page says exactly which sentence would complete it, or the rule is too strict, and the
+page makes the rule visible enough to argue with. Both are better than a count, and both are cheaper to
+refute than a number with no derivation under it.

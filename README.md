@@ -26,6 +26,12 @@ model in it answers with the named field that cannot be closed, or says a human 
 
 **Start here / 从这里开始:** [PANORAMA.md](PANORAMA.md) — one page: what this is, the three doors, and the freeze.
 
+**Where every reading comes from / 每个读数从哪来:** [publish/explain.md](publish/explain.md) — the
+round of every commit that never wrote its number, one line each, with the two censuses it sits
+between and, for the ones that stay unplaced, the ledger sentence that is missing. No clone, no
+Python, nothing to install: it is the shape of the derivation in plain text, and if the rule is
+wrong it is wrong in the same words. 中文页见 [docs/render-order.zh-CN.md](docs/render-order.zh-CN.md)。
+
 ### One minute, inside GitHub / 一分钟，就在 GitHub 里
 
 No install, no account beyond the one you already have. Two ways, same answer.

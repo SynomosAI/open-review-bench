@@ -158,8 +158,29 @@ of one of them:
 | `32a8611daf84` | record: issue #33 | round 65 | v215 (round 65) at `811396c436db` | v216 (round 65) at `e4d15793e5e0` | between two censuses of round 65 |
 
 **107 of 120 are placed, 13 are refused with the interval they fell in.** The refusals are the honest
-part: thirteen commits sit in spans where the ledger names no round, and the page says so on the
-line rather than averaging them into a number.
+part: these commits sit in spans where the ledger names no round, and the page says so on the line
+rather than averaging them into a number. What each one is missing is written out below, because a
+refusal nobody can act on is the same as a number nobody can check.
+
+## What each refusal is missing
+
+The ledger is a list of sentences, one per census, each closing one round. A commit is placed
+when two sentences bracket it and name consecutive rounds. These are the ones where that pair
+does not exist, and the sentence that would have to be added to make it exist:
+
+- `a59adaf83ac8` (record: issue #31) -- every census before it names no round, so nothing brackets it on the left; the earliest census whose note names a round is v131 (round 17) and it contains this commit, but the ledger cannot say whether the commit was made inside that round or before it began
+- `296e116d1f5e` (bench: report template and auto-record script) -- every census before it names no round, so nothing brackets it on the left; the earliest census whose note names a round is v131 (round 17) and it contains this commit, but the ledger cannot say whether the commit was made inside that round or before it began
+- `690ef959ec4c` (project-a: second implementation pack entry) -- no census names rounds 19-30, so the nearest marks are v136 (round 18) and v172 (round 31); placing it needs a census taken inside that span that contains this commit and closes the round the commit was made in -- a line that merely names a round in the gap does not place it
+- `a3cabb7d3504` (project-a: vocabulary mapping) -- no census names rounds 19-30, so the nearest marks are v136 (round 18) and v172 (round 31); placing it needs a census taken inside that span that contains this commit and closes the round the commit was made in -- a line that merely names a round in the gap does not place it
+- `7e7e83dbe866` (outward: reprobe 96 urls, receipt covers declared su) -- no census names rounds 19-30, so the nearest marks are v136 (round 18) and v172 (round 31); placing it needs a census taken inside that span that contains this commit and closes the round the commit was made in -- a line that merely names a round in the gap does not place it
+- `5ceb732c29f0` (project-a: conformance cases) -- no census names rounds 19-30, so the nearest marks are v136 (round 18) and v172 (round 31); placing it needs a census taken inside that span that contains this commit and closes the round the commit was made in -- a line that merely names a round in the gap does not place it
+- `0d7407c6df36` (census v158: 672 files at 15b18c9) -- no census names rounds 19-30, so the nearest marks are v136 (round 18) and v172 (round 31); placing it needs a census taken inside that span that contains this commit and closes the round the commit was made in -- a line that merely names a round in the gap does not place it
+- `756674b77b19` (census v159: 672 files at c210640) -- no census names rounds 19-30, so the nearest marks are v136 (round 18) and v172 (round 31); placing it needs a census taken inside that span that contains this commit and closes the round the commit was made in -- a line that merely names a round in the gap does not place it
+- `c99beafe1457` (census v160: 672 files at 554b380) -- no census names rounds 19-30, so the nearest marks are v136 (round 18) and v172 (round 31); placing it needs a census taken inside that span that contains this commit and closes the round the commit was made in -- a line that merely names a round in the gap does not place it
+- `d1db9f44feef` (census v161: 674 files at 85d15e8) -- no census names rounds 19-30, so the nearest marks are v136 (round 18) and v172 (round 31); placing it needs a census taken inside that span that contains this commit and closes the round the commit was made in -- a line that merely names a round in the gap does not place it
+- `0f12b021d6a2` (census v162) -- no census names rounds 19-30, so the nearest marks are v136 (round 18) and v172 (round 31); placing it needs a census taken inside that span that contains this commit and closes the round the commit was made in -- a line that merely names a round in the gap does not place it
+- `68356138ccae` (example: standing chain three-state check) -- no census names rounds 19-30, so the nearest marks are v136 (round 18) and v172 (round 31); placing it needs a census taken inside that span that contains this commit and closes the round the commit was made in -- a line that merely names a round in the gap does not place it
+- `dbf4ca96dbeb` (reseal: inventory v167 for standing chain example) -- no census names rounds 19-30, so the nearest marks are v136 (round 18) and v172 (round 31); placing it needs a census taken inside that span that contains this commit and closes the round the commit was made in -- a line that merely names a round in the gap does not place it
 
 ## What this page cannot tell you
 

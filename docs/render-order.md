@@ -1720,3 +1720,29 @@ green plan -- round 24 paid for that twice. So `explain` is a step: it runs afte
 it depends on for nothing but agrees with by construction, and before the manifest, which records its
 bytes. The plan is now 19 steps, 16 of them with a writer. `--check` refuses a page the log has outgrown,
 and a missing page is refused by name rather than read as "nothing to say".
+
+## Round 69: the refusals stop being a count
+
+Round 68 put 120 unnumbered commits on one page: 107 placed, 13 refused. A refusal that says only "not
+placed" is a number with a shrug -- the reader learns that something is missing but not what, and has no
+way to tell a gap in the record from a bug in the rule. This round each of the thirteen gets a sentence
+saying which ledger line would place it.
+
+The thirteen split two ways. Two sit before the first census whose note names a round at all: nothing
+brackets them on the left, so the page says so, and says that the earliest named census (v131, round 17)
+does contain them without being able to say whether they were made inside that round or before it began.
+Eleven sit in one wide span where the ledger names no round between v136 (round 18) and v172 (round 31):
+`_missing()` writes out the span and the two censuses that bound it.
+
+**What the sentence does not promise.** The first draft said "one sentence closing round 19 would place
+it as round 19". That is true of the table and false of the derivation: a census closes a round and
+contains the commits made up to its own commit, so a note that merely names a round in the gap places
+nothing. The sentence now says what actually has to exist -- a census taken inside the span, containing
+the commit, closing the round the commit was made in -- and a self-test asserts that the promise is not
+made. This is the third time in two rounds that the interesting work was deleting an over-claim from a
+sentence rather than adding a feature to it.
+
+**The page, and where a reader finds it.** `publish/explain.md` grew from 28,166 to 32,890 characters and
+`release/explain.py` from 7 to 15 self-tests. The README now points at the page in its first screen,
+directly under "Start here", with the same caveat the page carries about itself: same code as the
+derivation, so a wrong rule is wrong there in the same words.
