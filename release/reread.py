@@ -55,6 +55,19 @@ def log_text(rev="HEAD"):
     return p.stdout.decode("utf-8", "replace")
 
 
+def log_digest(text):
+    """A digest over the ordered commit ids the reading was taken from.
+
+    The record pins a commit by name, and a name survives a rewrite: amend a commit behind it and both
+    the tree and a fresh clone will read the rewritten history and agree with each other. What a name
+    cannot do is say the history is the one that was read. This does: the ids, in order, nothing else.
+    Ids are the whole claim — the subjects and times are what the classifier reads, and a digest over
+    them would be a digest over the answer.
+    """
+    ids = [line.split("\t", 1)[0] for line in text.splitlines() if line.strip()]
+    return hashlib.sha256("\n".join(ids).encode("ascii")).hexdigest()
+
+
 def totals(mod, text):
     """The reading: closed rounds, commits, overhead commits and the split by kind."""
     rounds = mod.parse(text)
@@ -136,10 +149,14 @@ def write(against=None, at=None):
     # has to be checkable in a checkout that does not hold this machine's history. Pinning it to a
     # commit that exists only here passed locally and failed in CI.
     rev = at or _head()
-    m["now"] = totals(load_module(io.open(LOOP, "rb").read(), "loop_at"), log_text(rev))
+    text = log_text(rev)
+    m["now"] = totals(load_module(io.open(LOOP, "rb").read(), "loop_at"), text)
     rec = {"on": _today(), "loop_sha": m["loop_sha"], "loop_commit": rev,
            "previous_loop_sha": m["previous_loop_sha"], "reading": m["now"],
            "before": m["before"],
+           # the history the reading was taken from, pinned by content rather than by a name
+           "log": {"digest": log_digest(text), "commits": len(text.splitlines()),
+                   "first": (text.splitlines()[-1].split("\t", 1)[0] if text.splitlines() else None)},
            "against": against, "delta": None}
     if m["before"]:
         rec["delta"] = {k: m["now"][k] - m["before"][k]
@@ -200,6 +217,18 @@ def check(deep=True):
             if live[k] != last["reading"].get(k):
                 out.append("the record says %s = %r, the log at %s read with this instrument says %r"
                            % (k, last["reading"].get(k), rev[:7], live[k]))
+        # The history itself: a rewritten commit keeps its place and loses its id, and a record that
+        # pinned only a name would pass against a log it was never taken from.
+        want = (last.get("log") or {}).get("digest")
+        if not want:
+            out.append("the record does not pin the log it was taken from: a name survives a rewrite, "
+                       "which is exactly the case the pin is for")
+        else:
+            got = log_digest(log_text(rev))
+            if got != want:
+                out.append("the log at %s no longer hashes to the record's %s (it hashes to %s): the "
+                           "reading was taken from a different history, or this one was rewritten "
+                           "behind it" % (rev[:7], want[:16], got[:16]))
     if deep:
         # The reading above was taken in the tree that wrote it. Take it again somewhere else.
         out.extend(retake(last))
@@ -244,6 +273,12 @@ def retake(record, root=ROOT):
             return ["the clone has no release/loop.py at %s" % rev[:12]]
         again = totals(load_module(src.stdout, "loop_retake"), text)
         out = []
+        # The clone is the only place a second history exists, so the digest is compared here too:
+        # two checkouts agreeing on a rewritten log is the one agreement that means nothing.
+        wd = (record.get("log") or {}).get("digest")
+        if wd and log_digest(text) != wd:
+            out.append("the fresh clone's log at %s hashes to %s, the record says %s"
+                       % (rev[:12], log_digest(text)[:16], wd[:16]))
         for k in ("closed_rounds", "commits", "overhead_commits", "overhead_share"):
             if again.get(k) != want.get(k):
                 out.append("re-taken in a fresh clone at %s, %s is %r; the record says %r"
@@ -328,6 +363,7 @@ def selftest():
             pinned = totals(load_module(io.open(LOOP, "rb").read(), "loop_pin"), log_text(old))
             prec = {"on": _today(), "loop_sha": current_sha(), "loop_commit": old,
                     "previous_loop_sha": current_sha(), "reading": pinned, "before": None,
+                    "log": {"digest": log_digest(log_text(old)), "commits": len(log_text(old).splitlines())},
                     "against": None, "delta": None}
             prec["id"] = ident(prec)
             io.open(CHAIN, "w", encoding="utf-8", newline="\n").write(
@@ -392,6 +428,16 @@ def selftest():
     finally:
         import shutil
         shutil.rmtree(r, ignore_errors=True)
+
+    # The log itself, pinned by id. A rewritten commit keeps its place in the list and loses its id,
+    # so a digest over ids is the only thing a rewrite cannot keep.
+    a = "aaa\t1\tround 1: the work\nbbb\t2\tcensus v1\n"
+    b = "aaa\t1\tround 1: the work\nccc\t2\tcensus v1\n"
+    same = "aaa\t1\tround 1: the work\nbbb\t2\tcensus v1\n"
+    c("the same history hashes the same", log_digest(a) == log_digest(same))
+    c("a rewritten commit changes the digest though the shape does not", log_digest(a) != log_digest(b))
+    c("the digest is over ids, so an edited subject is not a different history",
+      log_digest(a) == log_digest("aaa\t1\tsomething else\nbbb\t2\talso else\n"))
 
     for name, ok in checks:
         print("  %s %s" % ("ok  " if ok else "FAIL", name))
