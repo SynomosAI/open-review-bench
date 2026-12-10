@@ -1,5 +1,7 @@
 # Open Review Bench · 开放评审台
 
+Interoperability rerun bench: independent rerun, public receipt, negative controls, receiver adjudication, multi-hop delegation, revocation lag. 互操作复跑台。
+
 > **A bench, not a body.**
 > A place where outside people review, recompute and sign. It issues no conformance verdicts,
 > grants no certifications, and speaks for no organization.
