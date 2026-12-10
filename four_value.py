@@ -33,6 +33,26 @@ CASES = [
     (True, True, False, "fresh", "NOT EVALUABLE", "string freshness is malformed, not a pass"),
     (None, True, False, True, "NOT EVALUABLE", "missing identity"),
     (1, 1, 0, 1, "NOT EVALUABLE", "integers are not booleans here"),
+    # Industry hardest cases: medical, finance, energy, family, public
+    # service, industrial, cross-domain multi-hop/multi-parent.
+    (True, True, False, True, "ALLOW", "medical: implant update, evidence complete and fresh"),
+    (True, True, True, True, "REFUSE", "medical: parent clinical grant revoked, child still pushes"),
+    (False, True, False, True, "NOT EVALUABLE", "medical: UDI binding missing"),
+    (True, True, False, False, "STALE", "medical: PMS status 5400s over 300s window"),
+    (True, True, False, True, "ALLOW", "finance: multi-parent payment inside scope intersection"),
+    (False, True, False, True, "NOT EVALUABLE", "finance: supplier bank change, identity unbound"),
+    (True, False, False, True, "NOT EVALUABLE", "finance: cloned voice, payment outside scope"),
+    (True, True, True, False, "REFUSE", "finance: revocation lag, receiver already sees revocation"),
+    (True, True, True, True, "REFUSE", "energy: curtailment authority withdrawn before actuation"),
+    (True, True, False, False, "STALE", "energy: offline substation cache past TTL"),
+    (True, True, False, True, "ALLOW", "family: child learning material inside parent scope"),
+    (True, False, False, True, "NOT EVALUABLE", "family: child in-game purchase, no parent scope"),
+    (True, True, False, True, "ALLOW", "public service: kiosk delegation offline inside window"),
+    (True, True, False, False, "STALE", "public service: kiosk offline 2h past cache TTL"),
+    (True, True, False, False, "STALE", "industrial: valve act, evidence stale and parent heartbeat lost"),
+    (True, False, False, True, "NOT EVALUABLE", "industrial: cross-domain grant presented to wrong domain"),
+    (True, True, True, False, "REFUSE", "hardest: multi-hop multi-parent revoked lag offline stale"),
+    (False, True, False, False, "NOT EVALUABLE", "hardest: multi-hop missing hop and stale"),
 ]
 
 def selftest():
