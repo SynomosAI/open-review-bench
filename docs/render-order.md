@@ -1992,3 +1992,48 @@ ledger and an unreadable one look identical to a checker that only prints "ok". 
 eleven of the new cases on the ledger and the list. `selftest.yml` runs the check on every push.
 
 The ledger is still zero bytes. This round made the door harder to walk through the back.
+## Round 76: the archive has no .git in it
+
+Round 75 gave every ledger row the digest of the maintainers list that judged it, and read the ledger back
+against the history of that list. The history came from `git log`. Then look at what we actually hand
+people: a zip. There is no `.git` inside a zip. So the reader this whole return path was built for — the
+one who downloads the archive, unpacks it and runs the check — was the one reader for whom the check had
+no history at all, and it did not say so. It said this:
+
+```
+line 1 names maintainers digest 5842965a3a9b7303, which this file has never had
+```
+
+about an honest row, in a copy where that digest is exactly what the file has. An accusation produced by a
+missing source is worse than a shrug: it is the same output for a row rewritten after the fact and for a
+row nobody touched, and only one of those is a defect.
+
+So the check now has three answers, and it never collapses two of them into one:
+
+- **confirmed** — the digest is one the list has had, and it is the current one;
+- **changed** — the digest is one the list has had, and the list has moved since: *the list changed after
+  the row was written*;
+- **unchecked** — no history could be read at all. The rows are counted, named by line number, and printed
+  as `unchecked`, which is neither a clean bill nor an accusation.
+
+Two sources feed it. `git log` when there is a working copy. And `outward/maintainers-history.json`, which
+`--write-history` writes out of git: every version `trust/maintainers.json` has had, newest first, each with
+its commit, its date, its sha256 prefix and the logins that were on it. That file is what a copy with no
+`.git` can be checked against, and it is worth exactly what rebuilding it costs — a stranger with the public
+repository runs `--write-history` and diffs the two.
+
+Which makes staleness a failure, not a footnote: if the list gains a version and the published file is not
+rebuilt, the next honest row names a digest the published file does not carry, and the reader with no git
+calls that row rewritten. `--check-history` compares the published file against git and exits non-zero when
+they differ; `selftest.yml` runs it, so the file cannot quietly fall behind.
+
+One defect came out of writing the tests for it. `maintainers_versions()` and `maintainers_history()` both
+took a repository path and then computed the file's path relative to *this* tree, so pointing them at any
+other repository made git walk a path outside it, git refused, and the function answered `None` — which the
+caller reads as "the history cannot be read". The function whose job is to say "no history here" could not
+read a second repository at all, and said "no history" about it. The self-test that builds a small
+repository in a temporary directory is what caught it, and it is now part of the 41 checks this file runs.
+
+Still standing: an outside reader now has a way to check a row without git, and there is still no row to
+check. The ledger is zero lines. Every refusal path above is exercised by fixtures this maintainer wrote,
+which is why the count is printed rather than implied.

@@ -124,5 +124,6 @@ R122,release/dispute-intake.py,a81b6a220a392acdc0afd9ed0ae1bb5813ec48822612111f2
 R123,release/dispute.py,dbb296532b388175a2cf1ce021a968008f7b1386ffb812ce5d62027b93ffc06f,UNVERIFIED,python release/dispute.py --check
 R124,offline_verifier/verify.py,bbf4bcb0a11a4820233dc11d7609039c645ee2151c91440e0942d2a8c65ee330,UNVERIFIED,python offline_verifier/verify.py --answer <answer.json> --key trust/keys/report-signing-2026.pub.pem
 R125,offline_verifier/check-answer.py,6a8ae51e3535426f155fee8ae28ac6040db89c2ff2c4b26ed6cff821591d9216,UNVERIFIED,python3 offline_verifier/check-answer.py --answer <answer.json> --key trust/keys/report-signing-2026.pub.pem --receipt
-R126,receipts/answer_receipt.py,27ab2130e7aa739c230929e12c115c898fa41aaaf7b9c9578c852e6705d7509b,UNVERIFIED,"python3 receipts/answer_receipt.py --receipt ""<line>"" --actor <github-login>"
-R127,receipts/answer_receipt.py,27ab2130e7aa739c230929e12c115c898fa41aaaf7b9c9578c852e6705d7509b,UNVERIFIED,python3 receipts/answer_receipt.py --check-ledger
+R126,receipts/answer_receipt.py,04284a68b2c51160054fa8304d5e69090048b570750988a76828f5fa1b0e7787,UNVERIFIED,"python3 receipts/answer_receipt.py --receipt ""<line>"" --actor <github-login>"
+R127,receipts/answer_receipt.py,04284a68b2c51160054fa8304d5e69090048b570750988a76828f5fa1b0e7787,UNVERIFIED,python3 receipts/answer_receipt.py --check-ledger
+R128,receipts/answer_receipt.py,04284a68b2c51160054fa8304d5e69090048b570750988a76828f5fa1b0e7787,UNVERIFIED,python3 receipts/answer_receipt.py --check-history

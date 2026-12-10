@@ -735,3 +735,20 @@ written, and added a reader that refuses a row whose digest this file has never 
 The honest limit stays where it was: a digest proves which list judged a row, not that the receipt came
 from a run. What it removes is the quieter failure — the standing word reinterpreted later by an edit
 nobody recorded. The ledger is still empty; an empty ledger that is checkable is the point of the round.
+## Round 76: a dispute about a receipt needs the row to be readable first
+
+A dispute can now name a row of `outward/answer-receipts.jsonl`, and that is only worth something if the row
+survives being read back by someone who is not us. Round 75 made each row carry the digest of the maintainers
+list that judged it; round 76 found that the check which reads that digest could only see history in a
+working copy, which is the one thing the archive we send people does not contain. In an extracted copy the
+check accused every honest row of citing a version the file never had.
+
+The three answers are now separate and stay separate: `confirmed`, `changed` (*the list changed after the
+row was written*), and `unchecked` — the last one counted and named, printed as a state rather than resolved
+into either verdict. `outward/maintainers-history.json` carries the list's versions, with commit and date, so
+a copy without `.git` can be judged; `--check-history` fails CI when that file falls behind the list, because
+a stale file turns the next honest row into a suspected rewrite.
+
+What this does not fix: the digest says which version of the list judged the row, never that the list is
+honest. The list is still editable by the same people whose standing it decides, and there is still no row
+written by anyone else to test any of this against.

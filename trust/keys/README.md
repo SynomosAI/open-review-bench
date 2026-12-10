@@ -426,3 +426,20 @@ had is a row rewritten after the fact, and it is refused by the same program tha
 
 No new key material, no reissue. The maintainers list has had exactly one digest in this history, and
 `--check-ledger` says so every time it runs.
+## The list's own history is a published file, and it is not a key
+
+`trust/maintainers.json` decides one word: whether a submitted receipt is recorded `outside` or `own dry run`.
+A digest of that file is attached to every ledger row, so that an edit to the list cannot silently reclassify
+a row already written. Reading that digest back needs the list's history, and the history is now published:
+`outward/maintainers-history.json`, written by `python3 receipts/answer_receipt.py --write-history`, holding
+every version git has with its commit, its date, its sha256 prefix and the logins on it.
+
+This is a record, not a credential, and it is not signed. It is worth what rebuilding it costs: anyone with
+the public repository runs the same command and diffs the result. What it buys is that the answer to "was
+this row judged against a version that existed" no longer depends on having a `.git` directory — the archive
+we ship is a zip, and the check used to answer that question by accusing every row in it.
+
+`--check-history` fails when the published file has fallen behind the list. Stale is not cosmetic here: the
+next honest row would name a digest the published file does not carry, and the reader whose copy has no git
+would have no way to tell that row from one rewritten after the fact. Neither the file nor the digest says
+anything about whether the list itself is honest — it is edited by the same people whose standing it decides.
