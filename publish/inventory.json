@@ -1,5 +1,5 @@
 {
- "commit": "4bbadcbeacdd7e2b36c0c263f7df419b485e456b",
+ "commit": "f0a4da5b9216d80d6226403b0504c95395815ab2",
  "entries": {
   ".gitattributes": "62d74cb529f59049527238f3fc0ea69139a48a7e",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -439,13 +439,13 @@
   "project-a/MAPPING.md": "853a261be3d824c87beec4dfa0cfee71dda3c5c5",
   "project-a/README.md": "236963f50dbd54d61e4deabdb7f8f16d099a295c",
   "publish/evidence-manifest.json": "29e9d7cc50f24fb83879914033fa2fcba04f5b80",
-  "publish/explain.md": "ef19c514c7e9ca90a6ddffa42fd2e67a0d6a6dba",
+  "publish/explain.md": "aa1b01d4b6693b9b7039ba6abdc0f24214622b26",
   "publish/freeze.py": "dc7e3f61a9e5a52ce2396343d72e38157254f2c7",
-  "publish/inventory.json": "ed2d039a727337440cc994e85751c3d831ed5cab",
-  "publish/ledger.jsonl": "c853a8e3b95413994ad6c041f88a37ba8978eb2f",
+  "publish/inventory.json": "c9898a5558d921e3788245488f023486f01c66b2",
+  "publish/ledger.jsonl": "ca5e75a0a73d2041b0250a66f8bec59fcc34a23c",
   "publish/manifest.py": "12114a8fe52d36451dd6e730ea85e01b28201b3e",
   "publish/ownership.json": "192d38936bd61356f6385ef8975dbe9f4c2b8a51",
-  "publish/release-loop.json": "b2cb43af29ebc086286233275d75dc1d4ead469f",
+  "publish/release-loop.json": "df010f3be54e68257106194909c6aa666f2c05e5",
   "publish/stages.py": "badd41491d0deb35ff63fb5a94134a0089e9822f",
   "publish/tarball_check.py": "7f65a65af7452b4b2b473d6aa7366b6ba6b79ade",
   "publish_parity.py": "7266f277122fa815981e148ef877b1c55345bbb1",
@@ -476,7 +476,7 @@
   "release/custody.jsonl": "5109dff610d4016dde2625a46ce6c8699e437cc9",
   "release/dispute-answer.py": "9b64a77d4755995e157996f6b19a9f16c47f06a2",
   "release/dispute-intake.py": "496a3b97ac7f51ec942f9bb5558b0fc2d9e9b271",
-  "release/dispute-state.json": "61e429fb3d0fcb9e5c97c2851c13934e9d918062",
+  "release/dispute-state.json": "71ffe70b53febe31c4a3b5692cada185764fa7f8",
   "release/dispute.md": "2ee6e00834a770e66d3ebd16dc2e9ab43e663aa2",
   "release/dispute.py": "c5b8172e017da6df512242e288f3008f89be189c",
   "release/disputes.jsonl": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
@@ -488,7 +488,7 @@
   "release/recompute.py": "9bfe6c6e6adda9d92bf8cb2dbf72ef63376bdda2",
   "release/reread.py": "7acbb5f8a4223231538a890c5801d4da50b45bf0",
   "release/rereads-withdrawn.jsonl": "0bb7a76d626f92f555f1d8eb3ebb94b2435b77c6",
-  "release/rereads.jsonl": "6b486fafaa135c32cbe9f2ca4614b8b63df1e124",
+  "release/rereads.jsonl": "552291987d58fd5511fb9ed2300d888ab3d2e5ac",
   "release/stamp.py": "93574ea3d715ed1874554191a0078e53580475b3",
   "release/stamps/2026-12-09-c008f088.tsr": "0630c79c11066aeb32120104a95785a92d79325d",
   "release/stamps/2026-12-10-b7c487fe.tsr": "2469abc72b7237bf405089205ee945fc70fcb3ce",
@@ -730,13 +730,13 @@
   "zh_drift.py": "d9c0931c3ffcb5042de4c4ef5ec5cb8b6242ba56"
  },
  "files": 727,
- "note": "round 74: the return path for an outside receipt -- receipts/answer_receipt.py, its README, an issue form and a workflow that runs nothing from the issue; the ledger is zero bytes and says so",
+ "note": "round 74 second freeze: v235's own commit anchored v234 and changed the loop reading it had frozen; the census briefly measured a tree it then altered, which is round 67's shape and the same reason it takes two",
  "previous": {
-  "blob": "ed2d039a727337440cc994e85751c3d831ed5cab",
-  "commit": "4bbadcbeacdd7e2b36c0c263f7df419b485e456b"
+  "blob": "c9898a5558d921e3788245488f023486f01c66b2",
+  "commit": "f0a4da5b9216d80d6226403b0504c95395815ab2"
  },
  "ref": "main",
  "repo": "SynomosAI/open-review-bench",
- "tree": "cd4c7dc47799a0f22d3b2fc1abf98e7914bf28d8",
- "version": 235
+ "tree": "8c789604a4950bde34e77f2cc15c59b2911dba09",
+ "version": 236
 }
