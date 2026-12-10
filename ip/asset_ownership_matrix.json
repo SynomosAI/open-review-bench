@@ -1,11 +1,11 @@
 {
  "note": "One row per tracked file: what class it is in, what licence it carries, who first committed it, and for generated files the command that wrote it. Rendered by `python ip/ip.py --render`; --check refuses a stale copy.",
- "files": 736,
+ "files": 737,
  "by_kind": {
   "generated": 42,
   "licence": 1,
   "manifest": 1,
-  "original": 692
+  "original": 693
  },
  "rows": [
   {
@@ -3163,6 +3163,13 @@
   },
   {
    "path": "publish/freeze.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "uncommitted",
+   "author_email": ""
+  },
+  {
+   "path": "publish/freeze_api.py",
    "kind": "original",
    "licence": "MIT",
    "author": "uncommitted",
