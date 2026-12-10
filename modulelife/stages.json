@@ -1036,6 +1036,21 @@
    "stage": "EXPERIMENTAL"
   },
   {
+   "id": "receipts",
+   "owner": "the maintainer",
+   "stage": "EXPERIMENTAL",
+   "since": "2026-12-10",
+   "exit_criteria": "one receipt from a login that is not a maintainer, read back and written to outward/answer-receipts.jsonl",
+   "history": [
+    {
+     "on": "2026-12-10",
+     "from": null,
+     "to": "EXPERIMENTAL",
+     "why": "built in round 74 so that a pasted receipt has somewhere to go; no outside receipt has arrived, so it cannot be called stable"
+    }
+   ]
+  },
+  {
    "exit_criteria": "a requirement that names this module, or a decision to retire it",
    "history": [
     {

@@ -9,7 +9,7 @@
    "ref_kind": "commit",
    "released_as": "v4.4.0",
    "why": "the only action any workflow uses; everything else is fetched with git and a token, so that a compromised action cannot read the repository the checks are about",
-   "governs": "the single step that puts this repository on the runner before an issue is answered"
+   "governs": "the single step that puts this repository on the runner before an issue is answered, and the same step in the workflow that reads a pasted receipt back"
   },
   {
    "name": "cryptography",

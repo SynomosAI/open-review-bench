@@ -17,12 +17,12 @@
 | 阶段 | 模块数 |
 | --- | --- |
 | PROPOSED | 0 |
-| EXPERIMENTAL | 66 |
+| EXPERIMENTAL | 67 |
 | STABLE | 35 |
 | DEPRECATED | 0 |
 | RETIRED | 0 |
 
-共登记 101 个模块，101 条记录，其中 35 个处于 STABLE 且有需求覆盖。其余为 EXPERIMENTAL，它们的退出条件都是同一句话，这一点是诚实的：目前没有东西需要它们。
+共登记 102 个模块，102 条记录，其中 35 个处于 STABLE 且有需求覆盖。其余为 EXPERIMENTAL，它们的退出条件都是同一句话，这一点是诚实的：目前没有东西需要它们。
 
 ## 逐模块记录
 
@@ -73,6 +73,7 @@
 | `probe.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `project-a` | EXPERIMENTAL | 2026-12-09 | unrecorded: the folder arrived from another hand with no author line | a requirement keeps the mapping true against the vocabularies it names, or the folder is dropped; a table nobody maintains reads as an endorsement of the tools it lists |
 | `publish_parity.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `receipts` | EXPERIMENTAL | 2026-12-10 | the maintainer | one receipt from a login that is not a maintainer, read back and written to outward/answer-receipts.jsonl |
 | `receiver.py` | EXPERIMENTAL | 2026-12-10 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `redaction` | EXPERIMENTAL | 2026-12-08 | the maintainer | somebody outside this repository hands the checker a redaction record produced against a file they actually redacted, and the record either carries in force or is refused for a reason they agree is the right one |
 | `release` | EXPERIMENTAL | 2026-12-09 | the maintainer | two consecutive rounds whose overhead share, counted by this tool out of the log, is below the 63.0% it measured when it was first able to count correctly |
