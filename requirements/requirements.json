@@ -6110,8 +6110,13 @@
       "verification_method": "own run, single operator, this machine: 13/13 self-checks; re-injecting the round-83 defect into a copy is refused at line 299 column 92; the committed tree prints `6 workflow file(s) read, ... 0 refused`. The same two commands run in `selftest.yml` on every push. No one outside this machine has run it",
       "verified_on": null,
       "reviewed_on": "2026-12-11",
-      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-      "history": []
+      "sha256": "2bac88ca551fab36d28128fb74190a24bed8547f69579988b4f94d783904bb50",
+      "history": [
+        {
+          "on": "2026-12-11",
+          "why": "round 83b added the file; the review is of these bytes"
+        }
+      ]
     }
   ],
   "verdicts": [
