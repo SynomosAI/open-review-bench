@@ -49,7 +49,7 @@ judged for an unbound actor. Identity and scope present with only old
 status is STALE, because one refresh settles it.
 
 Run it: `python3 four_value.py --selftest` — expect `four_value
-self-test 7/7`.
+self-test 12/12`.
 
 ## 中文
 

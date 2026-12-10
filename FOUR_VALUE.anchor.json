@@ -1,8 +1,8 @@
 {
  "subject": "FOUR_VALUE.md four-value receiver adjudication matrix",
  "sha256": {
-  "FOUR_VALUE.md": "b3b586d0e3919dd770c6f9cbef4bd1eaec994e6be0942b70a00ce2a400efd888",
-  "four_value.py": "debbf2982750cc35166736104415d5ec65f6b19067b4e60219b34eea64980405"
+  "FOUR_VALUE.md": "f9c262fba2c4abee7c06d4fbd3a041799a8e50c360b37946f294e9198256db67",
+  "four_value.py": "df2c59f786449309e6ec576a6c48cb24f2987e008bb294af123353287c000872"
  },
  "internal_anchor": {
   "repo": "SynomosAI/open-review-bench",
@@ -12,10 +12,11 @@
  "external_anchor": {
   "type": "OpenTimestamps calendar digest submission",
   "calendar": "a.pool.opentimestamps.org",
-  "submitted_utc": "2026-12-10T03:57:30Z",
+  "submitted_utc": "2026-12-10T04:01:05Z",
   "proof_file": "FOUR_VALUE.md.ots.b64",
-  "proof_sha256": "7427b47c9a6ab6a19b2fc3fac30f6bd45ca6beac852fb967e043e771f4622d20",
+  "proof_sha256": "19ef4d0266f712a4907d8239b935f9e074d29369eb3be9ad3e09c7fb3b4a7f76",
   "note": "calendar attestation received; Bitcoin block confirmation pending upgrade"
  },
- "claim_scope": "existence and content at the anchored time only; no first-invention claim"
+ "claim_scope": "existence and content at the anchored time only; no first-invention claim",
+ "red_team": "outsider fresh clone 2026-12-10: 16/16 combos, type-confusion fail-open found and fixed (strict booleans), self-test 12/12"
 }

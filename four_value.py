@@ -7,6 +7,10 @@ refresh evidence that was once valid. Priority: REFUSE > NOT EVALUABLE
 """
 
 def judge(identity, scope, revoked, fresh):
+    # Strict booleans only: a truthy string like "false" or "fresh" is
+    # malformed evidence, never a pass. Non-bool input is NOT EVALUABLE.
+    if not all(isinstance(x, bool) for x in (identity, scope, revoked, fresh)):
+        return "NOT EVALUABLE"
     if revoked:
         return "REFUSE"
     if not identity or not scope:
@@ -24,6 +28,11 @@ CASES = [
     (True, False, False, True, "NOT EVALUABLE", "missing scope"),
     (False, True, False, False, "NOT EVALUABLE", "missing identity and stale"),
     (True, True, False, False, "STALE", "status answer 5400s old under a 300s window"),
+    ("yes", True, False, True, "NOT EVALUABLE", "string identity is malformed, not a pass"),
+    (True, True, "false", True, "NOT EVALUABLE", "string revoked flag is malformed"),
+    (True, True, False, "fresh", "NOT EVALUABLE", "string freshness is malformed, not a pass"),
+    (None, True, False, True, "NOT EVALUABLE", "missing identity"),
+    (1, 1, 0, 1, "NOT EVALUABLE", "integers are not booleans here"),
 ]
 
 def selftest():
