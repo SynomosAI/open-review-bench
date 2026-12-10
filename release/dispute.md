@@ -700,7 +700,11 @@ Three programs now rebuild the same seven fields: the writer here, the verifier 
 The third one exists because the reader this line of work is aimed at will not install a package to
 check a claim, and should not have to.
 
-Keeping three copies in step is the price and this round paid it twice: the key id has to be over the
+Keeping three copies in step is the price and this round paid it three times: a string-date comparison
+in the retirement branch -- lesson L1/L6, recorded here and not applied -- was caught by CI's scanner and
+by no test inside the file. Fixing it came with three cases that would have failed before the fix.
+
+The first two were: the key id has to be over the
 whole SubjectPublicKeyInfo, and `led_to` has to keep all three of its shapes. Both were found by
 running the new checker against a real answer and reading why it refused — not by reading the code.
 

@@ -19,6 +19,7 @@ history and needs the repository. This answers the narrower question and says so
 """
 import argparse
 import base64
+import datetime
 import hashlib
 import json
 import os
@@ -231,12 +232,27 @@ def revocation(path, kid, signed_on):
     if kind == "compromised":
         return False, ("revoked as compromised on %s: %s" % (hit.get("revoked_on"), hit.get("reason")))
     if kind == "retired":
-        if str(signed_on or "") > str(hit.get("revoked_on") or ""):
+        # Parsed, not compared as text. The tree already has a lesson with this exact shape (L1/L6:
+        # a string-date comparison that shipped twenty days after the lesson naming it), and this
+        # file was written with the same bug until a scanner outside it said so.
+        d_answer, d_retired = _as_date(signed_on), _as_date(hit.get("revoked_on"))
+        if d_answer is None or d_retired is None:
+            return False, ("cannot compare %r with the retirement date %r: neither is a plain ISO date"
+                           % (signed_on, hit.get("revoked_on")))
+        if d_answer > d_retired:
             return False, ("retired on %s, this answer is dated %s: signed after the key was closed"
                            % (hit.get("revoked_on"), signed_on))
         return True, ("retired on %s, this answer is dated %s: before the retirement, so it stands"
                       % (hit.get("revoked_on"), signed_on))
     return False, "an entry names this key with a kind this program does not know: %r" % kind
+
+
+def _as_date(s):
+    """A plain ISO date, or None. No clock is read and no timezone is assumed."""
+    try:
+        return datetime.date(*(int(x) for x in str(s).strip().split("-")))
+    except (TypeError, ValueError):
+        return None
 
 
 def check(answer_path, key_path):
@@ -417,6 +433,20 @@ def selftest():
     json.dump({"entries": [{"key_id": key_id_of(der), "kind": "retired", "revoked_on": "2026-12-31"}]},
               open(rev, "w", encoding="utf-8"))
     c("a key retired after this answer was written still clears it", not refused(facts()))
+    json.dump({"entries": [{"key_id": key_id_of(der), "kind": "retired", "revoked_on": "2026-9-5"}]},
+              open(rev, "w", encoding="utf-8"))
+    c("an unpadded retirement date is parsed: 2026-9-5 is before this answer's 2026-12-10, so it is refused "
+      "where text order would pass it", refused(facts()))
+    json.dump({"entries": [{"key_id": key_id_of(der), "kind": "retired", "revoked_on": "2026-9-5"}]},
+              open(rev, "w", encoding="utf-8"))
+
+    def _october(r):
+        r["answered_on"] = "2026-10-01"
+    c("a retirement in September refused against an answer dated 2026-10-01 -- text order says otherwise",
+      refused(facts(_october)))
+    json.dump({"entries": [{"key_id": key_id_of(der), "kind": "retired", "revoked_on": "last Tuesday"}]},
+              open(rev, "w", encoding="utf-8"))
+    c("a retirement date that is not a date is refused, not compared as text", refused(facts()))
     json.dump({"entries": [{"key_id": key_id_of(der), "kind": "something-new"}]},
               open(rev, "w", encoding="utf-8"))
     c("a revocation kind this program does not know is a refusal, not a pass", refused(facts()))
@@ -464,3 +494,4 @@ def main(argv=None):
 
 if __name__ == "__main__":
     sys.exit(main())
+

@@ -38,7 +38,7 @@ orb-answer-check v1 facts=10 refused=0 verdict=PASS key=ed25519:... answer_sha25
 ```
 
 `--json` prints the same facts as one object. `--selftest` checks this program against RFC 8032
-test vector 1 and against a set of answers it builds and then breaks, one file at a time.
+test vector 1 and against twenty-three answers it builds and then breaks, one file at a time.
 
 ## What it cannot tell you
 

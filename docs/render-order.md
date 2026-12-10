@@ -1913,8 +1913,11 @@ standard library. Two of them agreeing within one afternoon is how this round fo
 round-72 checker would have passed silently: the key id is sha256 over the whole
 SubjectPublicKeyInfo and not over the 32 raw bytes, and `led_to` has three shapes — `git:...`,
 `none:why`, and `other:<whatever>` — where a dropped shape would make two different rows sign the
-same bytes. Both were caught by a real answer refused by a correct program.
+same bytes. Both were caught by a real answer refused by a correct program. A third defect was caught by nothing
+inside this file at all: CI's lesson scanner refused a string-date comparison in the retirement branch,
+which is lesson L1/L6 exactly -- a lesson recorded in this tree and not applied in a file written eleven
+rounds after it. The date is now parsed, and three cases pin the behaviour that text order would get wrong.
 
-Selftests 20/20, five of them pinned to RFC 8032 test vector 1 so the ed25519 code is checked
+Selftests 23/23, five of them pinned to RFC 8032 test vector 1 so the ed25519 code is checked
 against the standard and not only against the writer beside it. The round-72 live answer, checked
 from `C:\Windows\Temp` by this program: ten facts, zero refused. Still nobody outside has run it.
