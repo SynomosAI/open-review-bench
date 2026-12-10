@@ -3385,15 +3385,20 @@
    "round": 82,
    "sha": "136dc2958d35",
    "subject": "census v251 at cb17a9af, 739 files - after the reading",
-   "anchor": null,
-   "why": "no census has frozen this commit: it is at the open end",
+   "anchor": 83,
+   "why": "after v251 (round 82) and before v252 (round 83)",
    "from": {
     "version": 251,
     "round": 82,
     "commit": "cb17a9af666d",
     "read_from": "head"
    },
-   "to": null
+   "to": {
+    "version": 252,
+    "round": 83,
+    "commit": "bb6bc2ce6141",
+    "read_from": "head"
+   }
   },
   {
    "round": 82,
@@ -3416,8 +3421,8 @@
   }
  ],
  "unnumbered_anchor": {
-  "anchored": 162,
-  "unanchored": 18
+  "anchored": 163,
+  "unanchored": 17
  },
  "boundary_drift": [
   {
@@ -5452,6 +5457,25 @@
     "commit": "04359393e2d9",
     "read_from": "head"
    }
+  },
+  {
+   "sha": "136dc2958d35",
+   "subject": "census v251 at cb17a9af, 739 files - after the reading",
+   "round": 82,
+   "anchor": 83,
+   "why": "after v251 (round 82) and before v252 (round 83)",
+   "from": {
+    "version": 251,
+    "round": 82,
+    "commit": "cb17a9af666d",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 252,
+    "round": 83,
+    "commit": "bb6bc2ce6141",
+    "read_from": "head"
+   }
   }
  ],
  "unanchored_list": [
@@ -5750,24 +5774,11 @@
     "commit": "b869a041db44",
     "read_from": "head"
    }
-  },
-  {
-   "round": 82,
-   "sha": "136dc2958d35",
-   "subject": "census v251 at cb17a9af, 739 files - after the reading",
-   "why": "no census has frozen this commit: it is at the open end",
-   "from": {
-    "version": 251,
-    "round": 82,
-    "commit": "cb17a9af666d",
-    "read_from": "head"
-   },
-   "to": null
   }
  ],
  "rendered_by": {
-  "record": "e7a05f09af254357",
-  "taken_at": "e53c8d8e0b107807a92868ae28f4e55a8daaa5e0",
+  "record": "fdf6cc1edb5843b9",
+  "taken_at": "d2ca77e56f4f41df16daf118ad1f463975e0094a",
   "instrument": "817989f214988028fd4a93c178b868df7765c3bf348c21f31217ef2f07c501cb"
  },
  "closed_rounds": 58,

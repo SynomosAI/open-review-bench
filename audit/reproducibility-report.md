@@ -1,10 +1,10 @@
 # Reproducibility
 
-Commit `cb17a9af666d6e129e19095a910926627f4c927f`, taken from `publish/inventory.json` rather than from `git rev-parse`, because a download of the tree carries no history and a report has to survive that.
+Commit `bb6bc2ce614140a4b20eb25ec34ae160947d18f5`, taken from `publish/inventory.json` rather than from `git rev-parse`, because a download of the tree carries no history and a report has to survive that.
 
 | what | value |
 |---|---|
-| published files in the inventory | 739 |
+| published files in the inventory | 740 |
 | fixtures in EXPECTED.json | 82 |
 | reason codes defined | 37 |
 | stations | 71 |
