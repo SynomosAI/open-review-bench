@@ -1343,3 +1343,30 @@ carries -- either it was edited and not committed, or the published history has 
 
 自检 46 → 51。仍未取样的是：两种读法都是零行，因为从来没有真实回执到达，所以这个对照从未在一个有别人写的行的台账上跑过。
 这里的「一致」是零行上的一致——值得说出来，而不是让「agree」这个词承担它没有的分量。
+
+## §79 · 一条可以带走的行，以及拒绝把它带出上下文
+
+第 78 轮让检查对照两种读法，并拒绝把其中一种叫成一致。但那个对照本身仍是一句话：读者信它，或者重跑程序。
+第 39–41 轮已经定下一条读法欠陌生人什么——**一条点明读数而不是断言读数的串，能凭压缩包里的字节复算**。
+`receipts/answer_receipt.py` 里只剩这个对照没有这样的串，而它恰好是最容易被拿给外人看的那一个。
+
+`python3 receipts/answer_receipt.py --check-ledger --both --credential` 打印：
+
+`orb-ledger-dual v1 rows=0 sources=2 agree=yes git=458f7b2871790cce published=458f7b2871790cce`
+
+每个摘要都是那条读法的规范化渲染的 sha256——键排序、列表排序、无空格、ASCII——所以它的值不会取决于写它的那台机器上
+字典恰好按什么顺序迭代。`rows` 是行数，`sources` 是这份副本能取几种读法，`agree` 是 `yes`、`no`（带 `differences=`
+计数）或 `n/a`。要紧的是 `n/a` 这个词：`sources=1` 永远不会被印成一致，因为一种读法不是一致。
+
+拿着压缩包、又不信这一行的读者运行 `--check-credential "<line>"`，程序用眼前这些字节把这一行重新推导一遍，逐字段拒绝
+不匹配，并点名：`the git= digest is deadbeefdeadbeef in the line and 458f7b2871790cce when this copy
+re-derives it, so either the tree differs or the reading was not taken from these bytes`。
+
+**这一行是故意与副本绑定的**，这正是它的用处。在解包目录里取的凭据写着 `sources=1 agree=n/a`；拿到能读 git 的工作副本里
+去校验，三条字段全被拒，并各自说明原因：`the line says agree=n/a and this copy finds agree=yes`、
+`the line has no git= field`、`the line says sources=1 and this copy finds sources=2`。
+于是一条行不能从较弱的副本旅行到较强的副本、冒充较强副本的证据；较强副本的行也不是关于解包目录能看见什么的断言。
+两个方向都按名字拒绝，而不是把它们调和掉——那正是摘要会做的事，也是这里不肯做的事。
+
+自检 51 → 59。这一行仍做不到的：它只是对一条读法取摘要，所以它的价值等于那条读法的定义，而读法仍由写定义的同一个人取。
+本树里 `git=` 与 `published=` 相等（都是 `458f7b2871790cce`），因为零行时两种读法字面相同——**摘要证明的是读法，不是来源**。

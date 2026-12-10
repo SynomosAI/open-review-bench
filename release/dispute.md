@@ -781,3 +781,15 @@ The distinction the flag exists to keep: two readings that match are evidence ab
 reading is evidence about one source. A check that says "agree" when it has only one reading has
 reported a conclusion it could not reach, which is the failure this bench is built to catch in other
 people's work.
+
+
+### §79 · The comparison now travels as a line, not as a sentence
+
+`--check-ledger --both --credential` prints `orb-ledger-dual v1 rows= sources= agree= git= published=`,
+each digest taken over a canonical rendering of that reading. `agree=n/a` is what a copy with one
+readable source prints, and `--check-credential "<line>"` re-derives the line and refuses every
+mismatched field by name.
+
+The line is copy-specific on purpose: one taken in an extracted archive (`sources=1 agree=n/a`) is
+refused in a working copy on three fields, and a line from the working copy is not a claim about what
+the archive could see. Both directions refuse rather than reconcile.

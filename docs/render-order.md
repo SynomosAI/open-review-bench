@@ -2149,3 +2149,56 @@ Self-test 46 -> 51. What is still unsampled: both readings are empty of rows, be
 ever arrived, so the comparison has never run on a ledger with a row written by someone else. The
 agreement above is agreement about zero rows, which is worth saying out loud rather than letting the
 word `agree` carry more than it has.
+
+## §79 · One line you can carry, and a refusal to carry it out of context
+
+Round 78 made the check compare two readings and refuse to call one of them agreement. The comparison
+itself was still a sentence: a reader believes it, or re-runs the program. Rounds 39-41 established
+what a reading owes a stranger -- a line that names the reading instead of asserting it, recomputable
+from the bytes in the archive. This comparison was the only reading in `receipts/answer_receipt.py`
+that still had no such line, and it is the one a stranger is most likely to be shown.
+
+```
+python3 receipts/answer_receipt.py --check-ledger --both --credential
+  ->  orb-ledger-dual v1 rows=0 sources=2 agree=yes git=458f7b2871790cce published=458f7b2871790cce
+```
+
+Each digest is the sha256 of a canonical rendering of that reading -- sorted keys, sorted lists, no
+spaces, ASCII -- so the value cannot depend on the order a dictionary happened to iterate in on the
+machine that wrote it. `rows` is the count; `sources` is how many readings that copy could take;
+`agree` is `yes`, `no` with a `differences=` count, or `n/a`. The word that matters is `n/a`:
+`sources=1` is never printed as agreement, because one reading is not agreement.
+
+A reader who has the archive and does not trust the line runs:
+
+```
+python3 receipts/answer_receipt.py --check-credential "orb-ledger-dual v1 rows=0 ..."
+```
+
+which re-derives the line from the bytes in front of them and refuses every field that does not match,
+by name:
+
+```
+REFUSED the git= digest is deadbeefdeadbeef in the line and 458f7b2871790cce when this copy
+  re-derives it, so either the tree differs or the reading was not taken from these bytes
+```
+
+The line is **copy-specific on purpose**, and this is where it earns its keep. A credential taken in an
+extracted archive says `sources=1 agree=n/a`; checked in a working copy that can read git it is
+refused, and says exactly why:
+
+```
+REFUSED the line says agree=n/a and this copy finds agree=yes
+REFUSED the line has no git= field; this copy's reading has 458f7b2871790cce
+REFUSED the line says sources=1 and this copy finds sources=2
+```
+
+So a line cannot travel from the weaker copy into the stronger one and be passed off as the stronger
+one's evidence; and a line from the stronger copy is not a claim about what the archive could see. Both
+directions are refused by name rather than reconciled, which is the opposite of what a summary would
+do to them.
+
+Self-test 51 -> 59. What the line still cannot do: it digests a reading, so it is exactly as good as
+the reading's definition, and the reading is still being taken by the same operator who wrote the
+definition. `git=` and `published=` were equal in this tree (both `458f7b2871790cce`) because with
+zero rows the two readings are literally identical -- the digest proves the reading, not the source.

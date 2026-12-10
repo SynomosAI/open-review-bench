@@ -464,3 +464,13 @@ anything about whether the list itself is honest — it is edited by the same pe
 
 这个开关要守住的分界：两种读法一致是对来源的证据，一种读法只是一个来源的证据。只有一种读法却说「一致」，就是报告了一个
 它不可能得出的结论——正是这座台子专门在别人工作里抓的那种错。
+
+
+### §79 · 对照现在是一条可以带走的行，而不是一句话
+
+`--check-ledger --both --credential` 打印 `orb-ledger-dual v1 rows= sources= agree= git= published=`，
+每个摘要都取自那条读法的规范化渲染。只有一种读法的副本打印 `agree=n/a`；`--check-credential "<line>"`
+把这一行重新推导一遍，逐字段点名拒绝。
+
+这一行故意与副本绑定：在解包目录里取的行（`sources=1 agree=n/a`）在工作副本里会被三条字段拒绝，
+而工作副本的行也不是关于解包目录能看见什么的断言。两个方向都拒绝，不调和。
