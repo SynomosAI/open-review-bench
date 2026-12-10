@@ -1,11 +1,11 @@
 {
  "note": "One row per tracked file: what class it is in, what licence it carries, who first committed it, and for generated files the command that wrote it. Rendered by `python ip/ip.py --render`; --check refuses a stale copy.",
- "files": 720,
+ "files": 727,
  "by_kind": {
   "generated": 42,
   "licence": 1,
   "manifest": 1,
-  "original": 676
+  "original": 683
  },
  "rows": [
   {
@@ -20,6 +20,13 @@
    "kind": "original",
    "licence": "MIT",
    "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": ".github/ISSUE_TEMPLATE/outside-receipt.yml",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven Zhao",
    "author_email": "zhaoxinghua09@gmail.com"
   },
   {
@@ -48,6 +55,13 @@
    "kind": "original",
    "licence": "MIT",
    "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": ".github/workflows/receipt-check.yml",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven Zhao",
    "author_email": "zhaoxinghua09@gmail.com"
   },
   {
@@ -2972,6 +2986,20 @@
    "author_email": "zhaoxinghua09@gmail.com"
   },
   {
+   "path": "outward/answer-receipts.jsonl",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "outward/answers/690ef959ec4c.json",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
    "path": "outward/last-probe.json",
    "kind": "original",
    "licence": "MIT",
@@ -3139,6 +3167,20 @@
    "kind": "original",
    "licence": "MIT",
    "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "receipts/README.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "receipts/answer_receipt.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven Zhao",
    "author_email": "zhaoxinghua09@gmail.com"
   },
   {
@@ -3942,6 +3984,13 @@
   },
   {
    "path": "trust/keys/standing-2026.pub.pem",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "trust/maintainers.json",
    "kind": "original",
    "licence": "MIT",
    "author": "Steven Zhao",

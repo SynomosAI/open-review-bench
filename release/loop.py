@@ -164,6 +164,15 @@ GRANDFATHERED = {
         "refuses a file that publishes it. Each freeze after the first exists because the census before it "
         "was rendered under a rule the round then had to break, and the last one is the first that could "
         "not have been avoided by knowing more at the start",
+    73: "this round froze the census twice, and the second freeze followed a red CI run on its own first "
+        "push. v233 was every local gate green; CI then failed step `lessons` because "
+        "lessons/transfer_scan.py's L1/L6 caught a string comparison of two YYYY-MM-DD values in the "
+        "revocation branch of offline_verifier/check-answer.py -- `'2026-9-5' < '2026-10-01'` is true as "
+        "characters and false as dates. The fix parses both sides with datetime.date and lands with three "
+        "self-test cases, so the tree the first census named was not the tree the round shipped. This is "
+        "round 60's shape with the disagreement found outside the machine instead of inside it, and the "
+        "honest act is the same: freeze again and say that the first local run could not have seen it, "
+        "because no local step reads the same rule the CI step reads",
 }
 
 # A second table, for the other gate. The census table above excuses a round that froze twice; this one

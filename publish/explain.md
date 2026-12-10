@@ -31,7 +31,7 @@ characters below are enough for git, and the ledger line is in the tree at that 
 
 ## Every commit the log shows naming no round
 
-138 commits in the log name no round in a footer or in their subject. Each line is the derivation
+143 commits in the log name no round in a footer or in their subject. Each line is the derivation
 of one of them:
 
 | commit | subject | placed in | before | after | why |
@@ -174,8 +174,13 @@ of one of them:
 | `1e330c2f2bcc` | requirements: R124 binds the answer mode to the bytes it was reviewed in | round 72 | v229 (round 71) at `d9c42ca4f7c4` | v230 (round 72) at `d2b2226df30b` | after v229 (round 71) and before v230 (round 72) |
 | `a06436f1912e` | Render: readings re-taken at v230, page 35,481 characters | round 72 | v230 (round 72) at `d2b2226df30b` | v231 (round 72) at `a06436f1912e` | between two censuses of round 72 |
 | `3448c9d09c8a` | census v231 at a06436f1, 718 files - round 72 closes with an answer j... | round 73 | v231 (round 72) at `a06436f1912e` | v232 (round 73) at `00ab7bb74895` | after v231 (round 72) and before v232 (round 73) |
+| `5b88eac94730` | Render: 720 files, readings re-taken, page 36,134 characters | round 73 | v232 (round 73) at `00ab7bb74895` | v233 (round 73) at `5b88eac94730` | between two censuses of round 73 |
+| `e1cdd02247b1` | census v233 at 5b88eac9, 720 files - round 73 closes with a checker t... | round 73 | v233 (round 73) at `5b88eac94730` | v234 (round 73) at `977a380e6a62` | between two censuses of round 73 |
+| `00a11c61541d` | The date in the retirement branch is parsed, not compared as text - l... | round 73 | v233 (round 73) at `5b88eac94730` | v234 (round 73) at `977a380e6a62` | between two censuses of round 73 |
+| `977a380e6a62` | Render: R125 re-bound to the fixed file, readings re-taken | round 73 | v233 (round 73) at `5b88eac94730` | v234 (round 73) at `977a380e6a62` | between two censuses of round 73 |
+| `e05bf15ad875` | census v234 at 977a380e, 720 files - round 73 closes with a checker t... | not placed | v234 (round 73) at `977a380e6a62` | -- | no census has frozen this commit: it is at the open end |
 
-**125 of 138 are placed, 13 are refused with the interval they fell in.** The refusals are the honest
+**129 of 143 are placed, 14 are refused with the interval they fell in.** The refusals are the honest
 part: these commits sit in spans where the ledger names no round, and the page says so on the line
 rather than averaging them into a number. What each one is missing is written out below, because a
 refusal nobody can act on is the same as a number nobody can check.
@@ -199,6 +204,7 @@ does not exist, and the sentence that would have to be added to make it exist:
 - `0f12b021d6a2` (census v162) -- no census names rounds 19-30, so the nearest marks are v136 (round 18) and v172 (round 31); placing it needs a census taken inside that span that contains this commit and closes the round the commit was made in -- a line that merely names a round in the gap does not place it
 - `68356138ccae` (example: standing chain three-state check) -- no census names rounds 19-30, so the nearest marks are v136 (round 18) and v172 (round 31); placing it needs a census taken inside that span that contains this commit and closes the round the commit was made in -- a line that merely names a round in the gap does not place it
 - `dbf4ca96dbeb` (reseal: inventory v167 for standing chain example) -- no census names rounds 19-30, so the nearest marks are v136 (round 18) and v172 (round 31); placing it needs a census taken inside that span that contains this commit and closes the round the commit was made in -- a line that merely names a round in the gap does not place it
+- `e05bf15ad875` (census v234 at 977a380e, 720 files - round 73 closes) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
 
 ## What this page cannot tell you
 

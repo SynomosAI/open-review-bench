@@ -3,9 +3,9 @@
  "measured_from": "git log --pretty=%H<US>%ct<US>%s<US>%(trailers:key=Round,valueonly,separator=%x1F)%x1e",
  "counted": "closed rounds only: a round the log shows as still moving is printed and not written",
  "attribution": {
-  "by_footer": 51,
+  "by_footer": 52,
   "by_subject": 361,
-  "unnumbered": 138,
+  "unnumbered": 143,
   "disagreements": []
  },
  "unnumbered_list": [
@@ -2620,11 +2620,101 @@
     "commit": "a06436f1912e",
     "read_from": "head"
    }
+  },
+  {
+   "round": 73,
+   "sha": "00a11c61541d",
+   "subject": "The date in the retirement branch is parsed, not compared as text - lesson L1/L6",
+   "anchor": 73,
+   "why": "between two censuses of round 73",
+   "from": {
+    "version": 233,
+    "round": 73,
+    "commit": "5b88eac94730",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 234,
+    "round": 73,
+    "commit": "977a380e6a62",
+    "read_from": "head"
+   }
+  },
+  {
+   "round": 73,
+   "sha": "5b88eac94730",
+   "subject": "Render: 720 files, readings re-taken, page 36,134 characters",
+   "anchor": 73,
+   "why": "between two censuses of round 73",
+   "from": {
+    "version": 232,
+    "round": 73,
+    "commit": "00ab7bb74895",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 233,
+    "round": 73,
+    "commit": "5b88eac94730",
+    "read_from": "head"
+   }
+  },
+  {
+   "round": 73,
+   "sha": "977a380e6a62",
+   "subject": "Render: R125 re-bound to the fixed file, readings re-taken",
+   "anchor": 73,
+   "why": "between two censuses of round 73",
+   "from": {
+    "version": 233,
+    "round": 73,
+    "commit": "5b88eac94730",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 234,
+    "round": 73,
+    "commit": "977a380e6a62",
+    "read_from": "head"
+   }
+  },
+  {
+   "round": 73,
+   "sha": "e05bf15ad875",
+   "subject": "census v234 at 977a380e, 720 files - round 73 closes with a checker that needs n",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 234,
+    "round": 73,
+    "commit": "977a380e6a62",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 73,
+   "sha": "e1cdd02247b1",
+   "subject": "census v233 at 5b88eac9, 720 files - round 73 closes with a checker that needs n",
+   "anchor": 73,
+   "why": "between two censuses of round 73",
+   "from": {
+    "version": 233,
+    "round": 73,
+    "commit": "5b88eac94730",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 234,
+    "round": 73,
+    "commit": "977a380e6a62",
+    "read_from": "head"
+   }
   }
  ],
  "unnumbered_anchor": {
-  "anchored": 125,
-  "unanchored": 13
+  "anchored": 129,
+  "unanchored": 14
  },
  "boundary_drift": [
   {
@@ -4828,25 +4918,38 @@
     "commit": "e73be6e5f7b7",
     "read_from": "head"
    }
+  },
+  {
+   "round": 73,
+   "sha": "e05bf15ad875",
+   "subject": "census v234 at 977a380e, 720 files - round 73 closes with a checker that needs n",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 234,
+    "round": 73,
+    "commit": "977a380e6a62",
+    "read_from": "head"
+   },
+   "to": null
   }
  ],
  "rendered_by": {
-  "record": "425db9d06cec91ed",
-  "taken_at": "e05bf15ad8754beb7bfd9704ecbbd7eaeb7eb761",
+  "record": "02ec4e717cfd7bdb",
+  "taken_at": "fbc4e1498bf2cf0cc589ef76d53c61e8d2988df5",
   "instrument": "372686faef3c8e551eb297156ab3dd9fdd0948c474ac1cdd98ba38e48f67dc16"
  },
- "closed_rounds": 48,
- "commits": 550,
- "overhead_commits": 242,
- "overhead_share": 44.0,
+ "closed_rounds": 49,
+ "commits": 556,
+ "overhead_commits": 246,
+ "overhead_share": 44.2,
  "kinds_total": {
-  "work": 308,
-  "bind": 55,
+  "work": 310,
+  "bind": 56,
   "freeze": 19,
-  "census": 105,
-  "render": 63
+  "census": 107,
+  "render": 64
  },
- "tail_commits": 72,
+ "tail_commits": 74,
  "rounds": [
   {
    "round": 13,
@@ -5710,6 +5813,24 @@
    "overhead": 2,
    "tail": 2,
    "tail_renders": 1,
+   "after_census": 0
+  },
+  {
+   "round": 73,
+   "commits": 6,
+   "first": 1796861946,
+   "last": 1796862687,
+   "kinds": {
+    "work": 2,
+    "bind": 1,
+    "freeze": 0,
+    "census": 2,
+    "render": 1
+   },
+   "seconds": 741,
+   "overhead": 4,
+   "tail": 2,
+   "tail_renders": 0,
    "after_census": 0
   }
  ]
