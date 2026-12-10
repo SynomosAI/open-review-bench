@@ -61,6 +61,12 @@ What this bench owes, who would pay it, and when someone will look again. Every 
 | DEBT-MOD-TRAJECTORY-PY | no requirement names this part; it is in the tree and in no promise | a part nobody asked for is a part nobody will notice breaking | write the requirement that names it, or fold it into a module that has one | 2027-03-01 | module |
 | DEBT-MOD-WITNESS-PY | no requirement names this part; it is in the tree and in no promise | a part nobody asked for is a part nobody will notice breaking | write the requirement that names it, or fold it into a module that has one | 2027-03-01 | module |
 | DEBT-GAP-5ED1BD | coverage is honest | requirements --check rc=2: FAIL R79: release/loop.py has changed since the review recorded its hash - re-sign with a reason or withdraw the verdict | recount with `python requirements/requirements.py --check` and update coverage.json to the number the tree has | 2027-03-01 | diagnose |
+| DEBT-MOD-ANGLES-PY | no requirement names this part; it is in the tree and in no promise | a part nobody asked for is a part nobody will notice breaking | write the requirement that names it, or fold it into a module that has one | 2027-03-01 | module |
+| DEBT-MOD-FOUR_VALUE-PY | no requirement names this part; it is in the tree and in no promise | a part nobody asked for is a part nobody will notice breaking | write the requirement that names it, or fold it into a module that has one | 2027-03-01 | module |
+| DEBT-MOD-JEWEL_FIXTURE-PY | no requirement names this part; it is in the tree and in no promise | a part nobody asked for is a part nobody will notice breaking | write the requirement that names it, or fold it into a module that has one | 2027-03-01 | module |
+| DEBT-MOD-LAG_TESTS-PY | no requirement names this part; it is in the tree and in no promise | a part nobody asked for is a part nobody will notice breaking | write the requirement that names it, or fold it into a module that has one | 2027-03-01 | module |
+| DEBT-MOD-LAYERS-PY | no requirement names this part; it is in the tree and in no promise | a part nobody asked for is a part nobody will notice breaking | write the requirement that names it, or fold it into a module that has one | 2027-03-01 | module |
+| DEBT-MOD-REPORT_SKELETON-PY | no requirement names this part; it is in the tree and in no promise | a part nobody asked for is a part nobody will notice breaking | write the requirement that names it, or fold it into a module that has one | 2027-03-01 | module |
 
 ## Why the uncovered modules are on this page rather than absent from it
 

@@ -513,6 +513,60 @@
    "exit": "recount with `python requirements/requirements.py --check` and update coverage.json to the number the tree has",
    "review_by": "2027-03-01",
    "source": "diagnose"
+  },
+  {
+   "id": "DEBT-MOD-ANGLES-PY",
+   "module": "angles.py",
+   "what": "no requirement names this part; it is in the tree and in no promise",
+   "cost": "a part nobody asked for is a part nobody will notice breaking",
+   "exit": "write the requirement that names it, or fold it into a module that has one",
+   "review_by": "2027-03-01",
+   "source": "module"
+  },
+  {
+   "id": "DEBT-MOD-FOUR_VALUE-PY",
+   "module": "four_value.py",
+   "what": "no requirement names this part; it is in the tree and in no promise",
+   "cost": "a part nobody asked for is a part nobody will notice breaking",
+   "exit": "write the requirement that names it, or fold it into a module that has one",
+   "review_by": "2027-03-01",
+   "source": "module"
+  },
+  {
+   "id": "DEBT-MOD-JEWEL_FIXTURE-PY",
+   "module": "jewel_fixture.py",
+   "what": "no requirement names this part; it is in the tree and in no promise",
+   "cost": "a part nobody asked for is a part nobody will notice breaking",
+   "exit": "write the requirement that names it, or fold it into a module that has one",
+   "review_by": "2027-03-01",
+   "source": "module"
+  },
+  {
+   "id": "DEBT-MOD-LAG_TESTS-PY",
+   "module": "lag_tests.py",
+   "what": "no requirement names this part; it is in the tree and in no promise",
+   "cost": "a part nobody asked for is a part nobody will notice breaking",
+   "exit": "write the requirement that names it, or fold it into a module that has one",
+   "review_by": "2027-03-01",
+   "source": "module"
+  },
+  {
+   "id": "DEBT-MOD-LAYERS-PY",
+   "module": "layers.py",
+   "what": "no requirement names this part; it is in the tree and in no promise",
+   "cost": "a part nobody asked for is a part nobody will notice breaking",
+   "exit": "write the requirement that names it, or fold it into a module that has one",
+   "review_by": "2027-03-01",
+   "source": "module"
+  },
+  {
+   "id": "DEBT-MOD-REPORT_SKELETON-PY",
+   "module": "report_skeleton.py",
+   "what": "no requirement names this part; it is in the tree and in no promise",
+   "cost": "a part nobody asked for is a part nobody will notice breaking",
+   "exit": "write the requirement that names it, or fold it into a module that has one",
+   "review_by": "2027-03-01",
+   "source": "module"
   }
  ]
 }

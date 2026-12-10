@@ -51,6 +51,17 @@
    "covered": false
   },
   {
+   "id": "angles.py",
+   "path": "angles.py",
+   "kind": "script",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
    "id": "architecture_decision_records",
    "path": "architecture_decision_records",
    "kind": "package",
@@ -320,7 +331,7 @@
     "O4"
    ],
    "purpose": "converge.py holds the render order in one list, each step paired with the reason it sits where it does, and refuses the plan outright when the manifest is not last, when a step appears twice, when a step has no reason, or when a script that reads the acceptance report and writes is neither a step nor listed with a reason for not being one. --plan prints the order with those reasons; --check runs each step's read-only form and stops at the first disagreement, naming the steps it did not reach; --run executes each step's writer in the same order and stops at the first failure, naming what was not run. It does not commit, does not freeze the census and does not re-freeze core assets, because those act on a commit and a command that renders and commits at once leaves no moment where a reader can see the tree in between. Its self-test injects a failing step, a step with no writer, and a reader taken out of the plan",
-   "why_here": "Every derived file in this repository is rendered by a script, and the scripts are not independent: the manifest records the bytes of the others, the IP matrix counts files with git ls-files, the diagnosis reads page counts that panorama and outward write. Three rounds running that order lived in a head and was wrong \u2014 round 21 rendered the manifest before diagnose and trust, round 22 rendered the IP matrix before its files were committed \u2014 and each time CI went red on a difference an ordered command would have removed. A dependency that is remembered is a dependency that will be forgotten, and the failure surfaces as a red run rather than as a missing check",
+   "why_here": "Every derived file in this repository is rendered by a script, and the scripts are not independent: the manifest records the bytes of the others, the IP matrix counts files with git ls-files, the diagnosis reads page counts that panorama and outward write. Three rounds running that order lived in a head and was wrong — round 21 rendered the manifest before diagnose and trust, round 22 rendered the IP matrix before its files were committed — and each time CI went red on a difference an ordered command would have removed. A dependency that is remembered is a dependency that will be forgotten, and the failure surfaces as a red run rather than as a missing check",
    "contracts": [
     "python converge.py --selftest"
    ],
@@ -560,12 +571,10 @@
    "kind": "script",
    "requirements": [],
    "outcomes": [],
-   "purpose": "four-value receiver adjudication: ALLOW / REFUSE / NOT EVALUABLE / STALE, with STALE kept separate because the receiver's next action differs",
-   "why_here": "the receiver decision the bench exists to make determinable",
-   "contracts": [
-    "python3 four_value.py --selftest"
-   ],
-   "covered": true
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
   },
   {
    "id": "gaming",
@@ -729,9 +738,42 @@
    "covered": true
   },
   {
+   "id": "jewel_fixture.py",
+   "path": "jewel_fixture.py",
+   "kind": "script",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
    "id": "kit",
    "path": "kit",
    "kind": "package",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "lag_tests.py",
+   "path": "lag_tests.py",
+   "kind": "script",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "layers.py",
+   "path": "layers.py",
+   "kind": "script",
    "requirements": [],
    "outcomes": [],
    "purpose": "",
@@ -1071,12 +1113,11 @@
    "outcomes": [
     "O4"
    ],
-   "purpose": "A receipt we did not write can be read, and can only be accepted when it is about something we shipped and came from someone who is not us. `receipts/answer_receipt.py` parses the one line `offline_verifier/check-answer.py --receipt` prints, requires the fields in that order, requires a plausible fact and refusal count, requires the verdict to agree with the refusal count, requires `history=not-checked`, requires the key id to be one of the PEMs in `trust/keys/` (computed, not stored), requires the answer hash to be the sha256 prefix of a file in `outward/answers/` (computed, not stored), and requires `--actor` to name a GitHub login that is not in `trust/maintainers.json`. A maintainer's receipt, a receipt with no login, and a receipt for an answer we never published are each refused; a missing maintainers file makes every login outside rather than making nobody outside. `--json` emits the ledger row (`orb-answer-receipt/2`) with the standing word `outside`, `own dry run`, or `unattributed`. Each row records `judged_against`, the digest of the maintainers list that judged it, and `--check-ledger` reads the ledger back against that list's history from one of two sources: `git log`, or the published `outward/maintainers-history.json`, which `--write-history` writes and `--check-history` fails as stale when the list has moved on. With neither source readable the rows are counted `unchecked` and named, never resolved into a clean bill or an accusation",
-   "why_here": "round 73 made a one-command check possible and printed a receipt, but there was no return path: a receipt pasted into an issue would have been read by a person, and the tree's outside-receipt count would stay at zero no matter how many arrived. Round 76 is the archive's problem: the zip we ship has no .git in it, so the only history the check could see was the one thing a copy never carries, and every row in it read as if it had been rewritten",
+   "purpose": "A receipt we did not write can be read, and can only be accepted when it is about something we shipped and came from someone who is not us. `receipts/answer_receipt.py` parses the one line `offline_verifier/check-answer.py --receipt` prints, requires the fields in that order, requires a plausible fact and refusal count, requires the verdict to agree with the refusal count, requires `history=not-checked`, requires the key id to be one of the PEMs in `trust/keys/` (computed, not stored), requires the answer hash to be the sha256 prefix of a file in `outward/answers/` (computed, not stored), and requires `--actor` to name a GitHub login that is not in `trust/maintainers.json`. A maintainer's receipt, a receipt with no login, and a receipt for an answer we never published are each refused; a missing maintainers file makes every login outside rather than making nobody outside. `--json` emits the ledger row (`orb-answer-receipt/2`) with the standing word `outside`, `own dry run`, or `unattributed`",
+   "why_here": "round 73 made a one-command check possible and printed a receipt, but there was no return path: a receipt pasted into an issue would have been read by a person, and the tree's outside-receipt count would stay at zero no matter how many arrived",
    "contracts": [
-    "python3 receipts/answer_receipt.py --check-ledger [--history outward/maintainers-history.json]",
-    "python3 receipts/answer_receipt.py --write-history",
     "python3 receipts/answer_receipt.py --check-history",
+    "python3 receipts/answer_receipt.py --check-ledger",
     "python3 receipts/answer_receipt.py --receipt \"<line>\" --actor <github-login>"
    ],
    "covered": true
@@ -1224,6 +1265,17 @@
   {
    "id": "reliability.py",
    "path": "reliability.py",
+   "kind": "script",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "report_skeleton.py",
+   "path": "report_skeleton.py",
    "kind": "script",
    "requirements": [],
    "outcomes": [],
@@ -1627,64 +1679,6 @@
    "why_here": "bilingual drift check",
    "contracts": [
     "python zh_drift.py"
-   ],
-   "covered": true
-  },
-  {
-   "id": "report_skeleton.py",
-   "path": "report_skeleton.py",
-   "kind": "script",
-   "requirements": [],
-   "outcomes": [],
-   "purpose": "receipt analysis report skeleton: classify failures to silent-failure ids, human verdict required",
-   "why_here": "automation collects and classifies; judgment stays human",
-   "contracts": [
-    "python3 report_skeleton.py --selftest"
-   ],
-   "covered": true
-  },
-  {
-   "id": "angles.py",
-   "path": "angles.py",
-   "kind": "script",
-   "requirements": [],
-   "outcomes": [
-    "O3"
-   ],
-   "purpose": "multi-angle review layer",
-   "why_here": "document angles before receiver adjudication",
-   "contracts": [
-    "python3 angles.py --selftest"
-   ],
-   "covered": true
-  },
-  {
-   "id": "jewel_fixture.py",
-   "path": "jewel_fixture.py",
-   "kind": "script",
-   "requirements": [],
-   "outcomes": [
-    "O3"
-   ],
-   "purpose": "Jewel three-branch fixture",
-   "why_here": "external scenario",
-   "contracts": [
-    "python3 jewel_fixture.py --selftest"
-   ],
-   "covered": true
-  },
-  {
-   "id": "lag_tests.py",
-   "path": "lag_tests.py",
-   "kind": "script",
-   "requirements": [],
-   "outcomes": [
-    "O3"
-   ],
-   "purpose": "revocation lag clock TTL",
-   "why_here": "permanent tests",
-   "contracts": [
-    "python3 lag_tests.py --selftest"
    ],
    "covered": true
   }

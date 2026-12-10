@@ -1,14 +1,20 @@
 {
   "checked_on": "2026-12-10",
-  "count_disclosure": "161 scripts counted; 110 governed by a requirement; the rest declared out of scope with a reason; 139 counted by panorama.py skip list, which drops uc30 by name",
+  "count_disclosure": "161 scripts counted; 110 governed by a requirement; the rest declared out of scope with a reason; 145 counted by panorama.py skip list, which drops uc30 by name",
   "governed_by_a_requirement": 126,
-  "note": "126 of 165 scripts are governed by a requirement (128 requirements; the count is the one requirements.py --check prints, not a second count kept by hand); the rest are declared out of scope with a reason, including nine scripts merged from the owner PR #41-#44 during round 69.",
+  "note": "126 of 171 scripts are governed by a requirement (128 requirements; the count is the one requirements.py --check prints, not a second count kept by hand); the rest are declared out of scope with a reason, including nine scripts merged from the owner's PR #41-#44 during round 69 and six that arrived from another seat during round 76.",
   "out_of_scope": [
     {
       "category": "voice",
       "path": "ambassador_review.py",
       "what": "Ambassador auto-review: each ambassador gets a queue for their own domain.",
       "why_out_of_scope": "models a persona or a voice; not evidence of anything"
+    },
+    {
+      "category": "checklist",
+      "path": "angles.py",
+      "what": "An eight-angle review checklist: reports for each angle whether a record has it.",
+      "why_out_of_scope": "a checklist over field names; it decides nothing and its selftest asserts only its own shape. It arrived by a commit from another seat during round 76 and is declared here rather than bound, because a requirement would have to say what the checklist guarantees and nothing in it does"
     },
     {
       "category": "generator",
@@ -87,6 +93,12 @@
       "path": "fitness_check.py",
       "what": "A scoped verdict over completeness, timeliness and consistency evidence, with four cases: complete, stale, inconsistent, and one evidence kind absent.",
       "why_out_of_scope": "added by another contributor today and not yet bounded to a requirement row; this entry says that it is ungoverned, not that it is checked"
+    },
+    {
+      "category": "judge",
+      "path": "four_value.py",
+      "what": "Four-value receiver adjudication: ALLOW / REFUSE / NOT EVALUABLE / STALE, with STALE kept apart from NOT EVALUABLE.",
+      "why_out_of_scope": "it is a second adjudication rule set beside the uc30 checker; binding it would give this repository two owners for the same verdict words. It arrived from another seat mid-round-76 and is declared ungoverned rather than governed by a rule I did not write"
     },
     {
       "category": "generator",
@@ -173,10 +185,28 @@
       "why_out_of_scope": "checks that the seven findings appear once each against WIMSE's rules and that no row claims priority; it grades neither the draft nor our checker"
     },
     {
+      "category": "instrument",
+      "path": "jewel_fixture.py",
+      "what": "Three worked cases for four_value.judge.",
+      "why_out_of_scope": "a fixture file for four_value.py; it holds cases, not promises"
+    },
+    {
       "category": "evidence-tool",
       "path": "kit/stranger_check.py",
       "what": "The one command a stranger runs: it recomputes the inventory against git's own tree, the ledger against the inventory bytes, and writes a receipt.",
       "why_out_of_scope": "a tool handed to someone outside this repository; what it produces is a receipt, filed in claims/outside_receipts.jsonl, and the receipt is what gets judged. Governing the generator with a verdict of our own would be the instrument certifying itself"
+    },
+    {
+      "category": "instrument",
+      "path": "lag_tests.py",
+      "what": "Three lag cases (revocation, clock drift, cross-hop TTL) for four_value.judge.",
+      "why_out_of_scope": "a fixture file for four_value.py; it holds cases, not promises"
+    },
+    {
+      "category": "checklist",
+      "path": "layers.py",
+      "what": "An eight-layer checklist (security, stress, privacy, cost, quality, efficiency, scalability, ai_friendly) over a record's own fields.",
+      "why_out_of_scope": "a checklist over booleans it is handed; it measures nothing and asserts only its own shape"
     },
     {
       "category": "gate",
@@ -267,6 +297,12 @@
       "path": "reliability.py",
       "what": "Runs an untrusted case in an isolated directory, per SANDBOX.md.",
       "why_out_of_scope": "merged from PR #41-#44 during round 69; it is the sandbox helper SANDBOX.md points at, and the isolation it promises is a claim about the operating system that this project cannot check from inside"
+    },
+    {
+      "category": "generator",
+      "path": "report_skeleton.py",
+      "what": "Receipt analysis report skeleton: sort failures into the silent-failure catalogue and emit the four-layer frame; the verdict is left for a human.",
+      "why_out_of_scope": "writes a report frame and explicitly refuses to declare PASS; what it produces is a page, and the guarantees about receipts live in the requirements that own them"
     },
     {
       "category": "ledger",
@@ -455,7 +491,7 @@
       "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
     }
   ],
-  "panorama_style_count": 139,
+  "panorama_style_count": 145,
   "requirements": null,
-  "scripts_counted": 165
+  "scripts_counted": 171
 }
