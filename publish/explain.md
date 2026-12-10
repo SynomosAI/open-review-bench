@@ -31,7 +31,7 @@ characters below are enough for git, and the ledger line is in the tree at that 
 
 ## Every commit the log shows naming no round
 
-172 commits in the log name no round in a footer or in their subject. Each line is the derivation
+173 commits in the log name no round in a footer or in their subject. Each line is the derivation
 of one of them:
 
 | commit | subject | placed in | before | after | why |
@@ -208,8 +208,9 @@ of one of them:
 | `313b8f8e9f82` | census: pin the inventory at 28dc110e (736 files, byte identical) | round 76 | v240 (round 76) at `583dfb6a1cee` | v241 (round 76) at `b3954a5ae492` | between two censuses of round 76 |
 | `03cf7b129bb4` | census v242 at 6e5db2a7, 738 files - the default call reaches the str... | not placed | v241 (round 76) at `b3954a5ae492` | -- | no census has frozen this commit: it is at the open end |
 | `b266dbe577b2` | census v243 at f1ca0739, 738 files - two readings must agree, or the ... | not placed | v241 (round 76) at `b3954a5ae492` | -- | no census has frozen this commit: it is at the open end |
+| `9340b0010a02` | census v244 at 7e3d3538, 738 files - the comparison is a line, and it... | not placed | v241 (round 76) at `b3954a5ae492` | -- | no census has frozen this commit: it is at the open end |
 
-**157 of 172 are placed, 15 are refused with the interval they fell in.** The refusals are the honest
+**157 of 173 are placed, 16 are refused with the interval they fell in.** The refusals are the honest
 part: these commits sit in spans where the ledger names no round, and the page says so on the line
 rather than averaging them into a number. What each one is missing is written out below, because a
 refusal nobody can act on is the same as a number nobody can check.
@@ -235,6 +236,7 @@ does not exist, and the sentence that would have to be added to make it exist:
 - `dbf4ca96dbeb` (reseal: inventory v167 for standing chain example) -- no census names rounds 19-30, so the nearest marks are v136 (round 18) and v172 (round 31); placing it needs a census taken inside that span that contains this commit and closes the round the commit was made in -- a line that merely names a round in the gap does not place it
 - `03cf7b129bb4` (census v242 at 6e5db2a7, 738 files - the default cal) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
 - `b266dbe577b2` (census v243 at f1ca0739, 738 files - two readings mu) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
+- `9340b0010a02` (census v244 at 7e3d3538, 738 files - the comparison ) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
 
 ## What this page cannot tell you
 
