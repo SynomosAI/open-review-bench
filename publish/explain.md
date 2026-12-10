@@ -211,9 +211,9 @@ of one of them:
 | `9340b0010a02` | census v244 at 7e3d3538, 738 files - the comparison is a line, and it... | not placed | v241 (round 76) at `b3954a5ae492` | v246 (round 80) at `b869a041db44` | the ledger is 4 rounds wide here: v241 closes round 76 and v246 closes round 80, so the commits between them could be in any of the rounds the ledger never named |
 | `b99b711eeb2a` | census v245 at 34e94eb4, 739 files - the published line is a gate, an... | not placed | v241 (round 76) at `b3954a5ae492` | v246 (round 80) at `b869a041db44` | the ledger is 4 rounds wide here: v241 closes round 76 and v246 closes round 80, so the commits between them could be in any of the rounds the ledger never named |
 | `97931f1fefb9` | census v246 at b869a041, 739 files - the third state of the published... | round 80 | v246 (round 80) at `b869a041db44` | v247 (round 80) at `e3e8fa0ff869` | between two censuses of round 80 |
-| `8eef424cfd22` | census v247 at e3e8fa0f, 739 files - loop history after the fix | not placed | v247 (round 80) at `e3e8fa0ff869` | -- | no census has frozen this commit: it is at the open end |
+| `8eef424cfd22` | census v247 at e3e8fa0f, 739 files - loop history after the fix | round 81 | v247 (round 80) at `e3e8fa0ff869` | v248 (round 81) at `dfdb1a8ca1f4` | after v247 (round 80) and before v248 (round 81) |
 
-**158 of 176 are placed, 18 are refused with the interval they fell in.** The refusals are the honest
+**159 of 176 are placed, 17 are refused with the interval they fell in.** The refusals are the honest
 part: these commits sit in spans where the ledger names no round, and the page says so on the line
 rather than averaging them into a number. What each one is missing is written out below, because a
 refusal nobody can act on is the same as a number nobody can check.
@@ -241,7 +241,6 @@ does not exist, and the sentence that would have to be added to make it exist:
 - `b266dbe577b2` (census v243 at f1ca0739, 738 files - two readings mu) -- no census names rounds 77-79, so the nearest marks are v241 (round 76) and v246 (round 80); placing it needs a census taken inside that span that contains this commit and closes the round the commit was made in -- a line that merely names a round in the gap does not place it
 - `9340b0010a02` (census v244 at 7e3d3538, 738 files - the comparison ) -- no census names rounds 77-79, so the nearest marks are v241 (round 76) and v246 (round 80); placing it needs a census taken inside that span that contains this commit and closes the round the commit was made in -- a line that merely names a round in the gap does not place it
 - `b99b711eeb2a` (census v245 at 34e94eb4, 739 files - the published l) -- no census names rounds 77-79, so the nearest marks are v241 (round 76) and v246 (round 80); placing it needs a census taken inside that span that contains this commit and closes the round the commit was made in -- a line that merely names a round in the gap does not place it
-- `8eef424cfd22` (census v247 at e3e8fa0f, 739 files - loop history af) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
 
 ## What this page cannot tell you
 

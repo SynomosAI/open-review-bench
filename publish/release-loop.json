@@ -3290,15 +3290,20 @@
    "round": 80,
    "sha": "8eef424cfd22",
    "subject": "census v247 at e3e8fa0f, 739 files - loop history after the fix",
-   "anchor": null,
-   "why": "no census has frozen this commit: it is at the open end",
+   "anchor": 81,
+   "why": "after v247 (round 80) and before v248 (round 81)",
    "from": {
     "version": 247,
     "round": 80,
     "commit": "e3e8fa0ff869",
     "read_from": "head"
    },
-   "to": null
+   "to": {
+    "version": 248,
+    "round": 81,
+    "commit": "dfdb1a8ca1f4",
+    "read_from": "head"
+   }
   },
   {
    "round": 80,
@@ -3340,8 +3345,8 @@
   }
  ],
  "unnumbered_anchor": {
-  "anchored": 158,
-  "unanchored": 18
+  "anchored": 159,
+  "unanchored": 17
  },
  "boundary_drift": [
   {
@@ -5338,6 +5343,25 @@
     "commit": "4bbadcbeacdd",
     "read_from": "head"
    }
+  },
+  {
+   "sha": "8eef424cfd22",
+   "subject": "census v247 at e3e8fa0f, 739 files - loop history after the fix",
+   "round": 80,
+   "anchor": 81,
+   "why": "after v247 (round 80) and before v248 (round 81)",
+   "from": {
+    "version": 247,
+    "round": 80,
+    "commit": "e3e8fa0ff869",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 248,
+    "round": 81,
+    "commit": "dfdb1a8ca1f4",
+    "read_from": "head"
+   }
   }
  ],
  "unanchored_list": [
@@ -5621,19 +5645,6 @@
   },
   {
    "round": 80,
-   "sha": "8eef424cfd22",
-   "subject": "census v247 at e3e8fa0f, 739 files - loop history after the fix",
-   "why": "no census has frozen this commit: it is at the open end",
-   "from": {
-    "version": 247,
-    "round": 80,
-    "commit": "e3e8fa0ff869",
-    "read_from": "head"
-   },
-   "to": null
-  },
-  {
-   "round": 80,
    "sha": "b99b711eeb2a",
    "subject": "census v245 at 34e94eb4, 739 files - the published line is a gate, and the file ",
    "why": "the ledger is 4 rounds wide here: v241 closes round 76 and v246 closes round 80, so the commits between them could be in any of the rounds the ledger never named",
@@ -5652,8 +5663,8 @@
   }
  ],
  "rendered_by": {
-  "record": "18e81c80ad4976b8",
-  "taken_at": "45369629f24c96b2715cfdaba1546bbba5751e96",
+  "record": "7a6af16660f9ea5c",
+  "taken_at": "a1f4e10b4cf5204b9efa5462999a886332679270",
   "instrument": "cb240f3d863535443e3ba1ced800ba425134f07f139798f0320edad689e9a25e"
  },
  "closed_rounds": 56,
