@@ -255,6 +255,14 @@ GRANDFATHERED = {
 # switch off the other. Round 51 found that out by writing the exemption into the census table first and
 # watching round 34's own case stop being refused.
 AFTER_CENSUS_EXCUSED = {
+    85: "the one commit after its census is the ship and its two record lines, and it cannot be moved "
+        "in front of the census: round 85's gate requires the archive to carry the census this tree "
+        "names, so the archive can only be built after the freeze that names it. What changed after "
+        "the census is exactly the record of the file the census describes -- two files that parity "
+        "compares for existence and appends instead of bytes, because a line about a shipped digest "
+        "cannot sit inside the tree that digest is taken of. Paying a second freeze would make the "
+        "census name lines about an archive built from the previous census, which is the recursion "
+        "round 85 removed; this entry is the price of removing it, and it is one commit per round",
     48: "the eighteen commits counted after its census are not round 48's. Rounds 49 and 50 wrote "
         "conventional-commit subjects ('feat(dispute):', 'chore(publish):') that name no round, and a "
         "subject that names no round cannot be attributed to the right one, so the counter left them "

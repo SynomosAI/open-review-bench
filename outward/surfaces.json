@@ -651,7 +651,7 @@
   }
  },
  "commands": {
-  "count": 119,
+  "count": 120,
   "items": {
    "cite/cite.py --anchor": [
     "docs/cite.md",
@@ -954,6 +954,9 @@
    "receipts/answer_receipt.py --check-archive": [
     "docs/render-order.md",
     "docs/render-order.zh-CN.md",
+    "receipts/README.md"
+   ],
+   "receipts/answer_receipt.py --check-archive-against": [
     "receipts/README.md"
    ],
    "receipts/answer_receipt.py --check-credential": [
