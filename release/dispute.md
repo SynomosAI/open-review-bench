@@ -793,3 +793,15 @@ mismatched field by name.
 The line is copy-specific on purpose: one taken in an extracted archive (`sources=1 agree=n/a`) is
 refused in a working copy on three fields, and a line from the working copy is not a claim about what
 the archive could see. Both directions refuse rather than reconcile.
+
+
+### §80 · The line is published, and it is a gate
+
+`outward/ledger-dual.txt` carries the `orb-ledger-dual v1` line with a header stating what it proves
+and what it does not. `--check-dual` re-derives it from the bytes beside it; a change to the ledger,
+the maintainers list or its published history fails CI until `--write-dual` runs again. A file that is
+absent, carries no line, or carries two lines is refused by name in each case.
+
+The equality of `git=` and `published=` in this tree is the honest limit written into the file: with
+zero rows the two readings are identical, so the digests agree. That says the readings agree, not that
+either source is honest.

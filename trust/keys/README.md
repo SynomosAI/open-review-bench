@@ -474,3 +474,12 @@ anything about whether the list itself is honest — it is edited by the same pe
 
 这一行故意与副本绑定：在解包目录里取的行（`sources=1 agree=n/a`）在工作副本里会被三条字段拒绝，
 而工作副本的行也不是关于解包目录能看见什么的断言。两个方向都拒绝，不调和。
+
+
+### §80 · 那一行已发布，而且它是门
+
+`outward/ledger-dual.txt` 带着 `orb-ledger-dual v1` 那一行，表头写明它证明什么、不证明什么。`--check-dual` 用旁边的字节重推；
+改了台账、名单或名单的发布历史，CI 会红，直到重跑 `--write-dual`。文件不在、没有行、有两行，三种情形各自按名字拒绝。
+
+本树里 `git=` 与 `published=` 相等，这是写进文件里的诚实边界：零行时两种读法相同，所以摘要一致。这只说明两种读法一致，
+不说明任一来源诚实。

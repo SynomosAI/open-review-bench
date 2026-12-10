@@ -2202,3 +2202,44 @@ Self-test 51 -> 59. What the line still cannot do: it digests a reading, so it i
 the reading's definition, and the reading is still being taken by the same operator who wrote the
 definition. `git=` and `published=` were equal in this tree (both `458f7b2871790cce`) because with
 zero rows the two readings are literally identical -- the digest proves the reading, not the source.
+
+## §80 · The archive carries the line, and the line is a gate
+
+Round 79 made the comparison a line a stranger can recompute. The line existed in a terminal, which
+is to say it existed for the operator and for nobody else. A credential printed but not published
+leaves the archive exactly where it was: the reader holds the bytes and no statement about them.
+
+`outward/ledger-dual.txt` is now part of the tree:
+
+```
+python3 receipts/answer_receipt.py --write-dual     # write it from the bytes here
+python3 receipts/answer_receipt.py --check-dual     # fail if the tree has moved since
+```
+
+The file opens with a header that says what it is, how to recompute it, how many sources the writing
+copy could read, and what it does **not** prove, then carries the line:
+
+```
+orb-ledger-dual v1 rows=0 sources=2 agree=yes git=458f7b2871790cce published=458f7b2871790cce
+```
+
+`--check-dual` re-derives that line from the bytes beside it and refuses every field that does not
+match, which turns the published line into a gate rather than a souvenir: change the ledger, the
+maintainers list, or its published history, and CI goes red until `--write-dual` is run again. The
+refusal names the file and the command that fixes it.
+
+Three refusals came with the file, because a published line has three ways to be absent while looking
+present: the file is not there (`a published line nobody can read is worse than no line, because the
+absence is silent`); the file carries no line beginning `orb-ledger-dual` (nothing to recompute); and
+the file carries two such lines (`a file that states two readings of one ledger does not state a
+reading`).
+
+The header is part of the artifact on purpose. A stranger who finds only this file should not have to
+find this document first to learn the thing that matters most: the digests are digests of **readings**,
+not of sources. In this tree `git=` and `published=` are equal — both `458f7b2871790cce` — because with
+zero rows the two readings are literally identical. That equality says the readings agree. It does not
+say either source is honest, and it is not evidence that anyone outside has ever read anything.
+
+Self-test 59 -> 65. Still unsampled, and now written into the shipped file rather than only here: no
+receipt has ever arrived, so the published line is a line about an empty ledger. It is a gate on our
+own instrument, run once per round, and the file says so.
