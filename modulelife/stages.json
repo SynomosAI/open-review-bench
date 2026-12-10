@@ -46,6 +46,21 @@
    "stage": "EXPERIMENTAL"
   },
   {
+   "id": "angles.py",
+   "stage": "EXPERIMENTAL",
+   "since": "2026-12-10",
+   "owner": "the maintainer",
+   "exit_criteria": "a requirement that names this checklist, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "to": "EXPERIMENTAL",
+     "on": "2026-12-10",
+     "why": "arrived by a commit from another seat during round 76 with no life-cycle record, and with no requirement: An eight-angle review checklist over a record's own fields. Recording the stage says where it stands, not that it is checked"
+    }
+   ]
+  },
+  {
    "exit_criteria": "a requirement that names this module, or a decision to retire it",
    "history": [
     {
@@ -526,6 +541,21 @@
    "stage": "EXPERIMENTAL"
   },
   {
+   "id": "four_value.py",
+   "stage": "EXPERIMENTAL",
+   "since": "2026-12-10",
+   "owner": "the maintainer",
+   "exit_criteria": "a requirement that names this rule set, or a decision that the uc30 checker owns these verdict words alone",
+   "history": [
+    {
+     "from": null,
+     "to": "EXPERIMENTAL",
+     "on": "2026-12-10",
+     "why": "arrived by a commit from another seat during round 76 with no life-cycle record, and with no requirement: A four-value adjudication rule set: ALLOW, REFUSE, NOT EVALUABLE, STALE. Recording the stage says where it stands, not that it is checked"
+    }
+   ]
+  },
+  {
    "exit_criteria": "a requirement that names this module, or a decision to retire it",
    "history": [
     {
@@ -676,6 +706,21 @@
    "stage": "EXPERIMENTAL"
   },
   {
+   "id": "jewel_fixture.py",
+   "stage": "EXPERIMENTAL",
+   "since": "2026-12-10",
+   "owner": "the maintainer",
+   "exit_criteria": "a requirement that names four_value.py, since a fixture cannot outlive the rule set it feeds",
+   "history": [
+    {
+     "from": null,
+     "to": "EXPERIMENTAL",
+     "on": "2026-12-10",
+     "why": "arrived by a commit from another seat during round 76 with no life-cycle record, and with no requirement: Three worked cases for four_value.judge. Recording the stage says where it stands, not that it is checked"
+    }
+   ]
+  },
+  {
    "exit_criteria": "one outside receipt filed from a stranger's run of kit/stranger_check.py, or a decision that the kit is not the way",
    "history": [
     {
@@ -689,6 +734,36 @@
    "owner": "the maintainer",
    "since": "2026-12-08",
    "stage": "EXPERIMENTAL"
+  },
+  {
+   "id": "lag_tests.py",
+   "stage": "EXPERIMENTAL",
+   "since": "2026-12-10",
+   "owner": "the maintainer",
+   "exit_criteria": "a requirement that names four_value.py, since a fixture cannot outlive the rule set it feeds",
+   "history": [
+    {
+     "from": null,
+     "to": "EXPERIMENTAL",
+     "on": "2026-12-10",
+     "why": "arrived by a commit from another seat during round 76 with no life-cycle record, and with no requirement: Three lag cases (revocation, clock drift, cross-hop TTL) for four_value.judge. Recording the stage says where it stands, not that it is checked"
+    }
+   ]
+  },
+  {
+   "id": "layers.py",
+   "stage": "EXPERIMENTAL",
+   "since": "2026-12-10",
+   "owner": "the maintainer",
+   "exit_criteria": "a requirement that names this checklist, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "to": "EXPERIMENTAL",
+     "on": "2026-12-10",
+     "why": "arrived by a commit from another seat during round 76 with no life-cycle record, and with no requirement: An eight-layer checklist over booleans a record is handed. Recording the stage says where it stands, not that it is checked"
+    }
+   ]
   },
   {
    "exit_criteria": "a requirement that names this module, or a decision to retire it",
@@ -1139,6 +1214,21 @@
    "owner": "the maintainer",
    "since": "2026-12-10",
    "stage": "EXPERIMENTAL"
+  },
+  {
+   "id": "report_skeleton.py",
+   "stage": "EXPERIMENTAL",
+   "since": "2026-12-10",
+   "owner": "the maintainer",
+   "exit_criteria": "a requirement that names the report it emits, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "to": "EXPERIMENTAL",
+     "on": "2026-12-10",
+     "why": "arrived by a commit from another seat during round 76 with no life-cycle record, and with no requirement: A receipt-analysis report frame that leaves the verdict to a human. Recording the stage says where it stands, not that it is checked"
+    }
+   ]
   },
   {
    "exit_criteria": "a requirement that names this module, or a decision to retire it",

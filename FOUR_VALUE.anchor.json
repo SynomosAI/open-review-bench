@@ -13,9 +13,9 @@
   "type": "OpenTimestamps calendar digest submission",
   "calendar": "a.pool.opentimestamps.org",
   "submitted_utc": "2026-12-10T04:14:53Z",
-  "proof_file": "FOUR_VALUE.md.ots.b64",
+  "proof_file": "FOUR_VALUE.md.ots",
   "proof_sha256": "1fdf6fdd17f04efc4a97b3d17f8520f33e5973d6efb7034b03bdafce71e3b4dd",
-  "note": "calendar attestation received; Bitcoin block confirmation pending upgrade"
+  "note": "calendar attestation received; Bitcoin block confirmation pending upgrade. The proof is stored as the raw .ots bytes -- proof_sha256 is the digest of exactly those bytes. It arrived as one base64 line, which this tree's file-shape gate refuses, correctly: a file whose bytes hash right and cannot be read as what it claims is the failure that gate exists for. Decoding it changed no digest, only the carrier"
  },
  "claim_scope": "existence and content at the anchored time only; no first-invention claim",
  "red_team": "outsider fresh clone, 16/16 combos, type-confusion fixed, 18 industry hardest cases, self-test 30/30"
