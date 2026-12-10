@@ -222,6 +222,20 @@ published line a gate and not a souvenir: `selftest.yml` runs it, so a change to
 maintainers list or its published history without re-running `--write-dual` goes red. The refusal says
 which file went stale and names the command that fixes it.
 
+It has a third state, and it exists because the archive is the whole point. The line was written where
+two sources were readable; a zip carries one. Calling that file stale would cry wolf at every reader of
+every archive, and calling it current would pretend to have checked a field that is not there:
+
+```
+published line: current in this copy's part -- agree, git, sources cannot be checked here, because
+  this copy can read fewer sources than the one that wrote the line; the fields it can derive agree
+```
+
+So the fields a weaker copy cannot derive are named as unchecked, and the fields it can derive — the
+row count and the digest of the reading it did take — are still refused when they disagree. An edited
+ledger or an edited published list in the archive still fails; only the fields the archive genuinely
+cannot see are excused, and each one is printed by name.
+
 The header is part of the artifact on purpose. A stranger who finds only this file should not have to
 find this README first to learn the thing that matters most about it: the digests are digests of
 **readings**, not of sources, so when both sources are readable and their readings are identical the

@@ -805,3 +805,12 @@ absent, carries no line, or carries two lines is refused by name in each case.
 The equality of `git=` and `published=` in this tree is the honest limit written into the file: with
 zero rows the two readings are identical, so the digests agree. That says the readings agree, not that
 either source is honest.
+
+
+#### §80b · A smaller source is not a defect
+
+Run inside the extracted archive, `--check-dual` first called our own published line stale: the line was
+written where two sources were readable and a zip carries one. It now prints a third state -- `current
+in this copy's part`, naming `git`, `sources` and `agree` as fields this copy cannot check -- while
+still refusing the row count and the `published=` digest, which the archive can derive. An edited
+ledger or digest list in the archive still fails.

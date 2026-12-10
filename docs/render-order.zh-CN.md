@@ -1395,3 +1395,19 @@ re-derives it, so either the tree differs or the reading was not taken from thes
 
 自检 59 → 65。仍未取样的东西现在写进了发布件本身而不只是写在这里：从来没有回执到达，所以这一行是关于一本空台账的行。
 它是对我们自己量具的门，每轮跑一次，文件里就这么写着。
+
+### §80b · 第三种状态，是在我们发出去的东西上跑出来的
+
+`--check-dual` 原先只有两个答案：`current` 与 `STALE`。第一次在解包目录里跑，就证明两个都不对。
+那一行是在能读两个来源的地方写的，压缩包只带一个。在那里重推，文件看起来是过期的——`the line carries a git= field
+this copy cannot derive`、`the line says sources=2 and this copy finds sources=1`——于是压缩包被告知它自己带的发布件是坏的。
+这是假的，而且会教会每个读者忽略这个检查。
+
+第三种状态：`published line: current in this copy's part -- agree, git, sources cannot be checked here,
+because this copy can read fewer sources than the one that wrote the line; the fields it can derive agree`。
+
+规则很窄：当这一行点名的来源数多于本副本能读的，只有 `git`、`sources`、`agree` 三项报为「此处无法核验」并逐一点名，
+其余照算、照拒。所以在压缩包里改了台账或改了发布名单仍会红（`published=` 摘要与行数在那里推得出来），
+只有压缩包真的看不见的字段被免责，而且每一个都打印出来而不是留给读者猜。
+
+这与第 76 轮同形：**缺来源不是判词，现在「来源更少」也不是缺陷**。两者都是有名字的状态，都不许借用较强副本才配用的那个词。

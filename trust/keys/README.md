@@ -483,3 +483,10 @@ anything about whether the list itself is honest — it is edited by the same pe
 
 本树里 `git=` 与 `published=` 相等，这是写进文件里的诚实边界：零行时两种读法相同，所以摘要一致。这只说明两种读法一致，
 不说明任一来源诚实。
+
+
+#### §80b · 来源更少不是缺陷
+
+在解包目录里跑，`--check-dual` 曾把自家的发布件判成 STALE——那一行是在能读两个来源处写的，而 zip 只带一个。
+现在它打印第三种状态：`current in this copy's part`，点名 `git`、`sources`、`agree` 三项此处无法核验，
+同时仍拒行数与 `published=` 摘要（压缩包推得出来）。压缩包里改了台账或名单仍会红。

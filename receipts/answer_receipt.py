@@ -502,24 +502,69 @@ def write_dual(path=None, root=None, published=None, maint_path=None, ledger=Non
     return p, line
 
 
+def dual_problems(line, readings, diffs):
+    """What a copy that may see fewer sources can still say about a published line.
+
+    The file was written where two sources were readable; the archive that carries it can read one.
+    Treating that as a stale file would be crying wolf at every reader of every zip, and treating it
+    as current would be pretending to have checked a field that is not here. So the fields a weaker
+    copy cannot derive are named as unchecked, and the fields it can derive -- the row count and the
+    digest of the reading it did take -- are still refused when they disagree. Returns
+    (problems, unchecked_field_names).
+    """
+    text = " ".join((line or "").split())
+    if not text.startswith(CRED):
+        return (["the line does not open with %r, so it is not a credential this program wrote" % CRED],
+                [])
+    given = {}
+    for tok in text.split()[2:]:
+        if "=" in tok:
+            k, v = tok.split("=", 1)
+            given[k] = v
+    mine = credential(readings, diffs).split()[2:]
+    want = dict(t.split("=", 1) for t in mine if "=" in t)
+    line_sources = int(given.get("sources") or 0)
+    here_sources = len(readings)
+    out, unchecked = [], []
+    for k in sorted(set(given) | set(want)):
+        if line_sources > here_sources and k in ("git", "sources", "agree"):
+            unchecked.append(k)
+            continue
+        if k not in given:
+            out.append("the line has no %s= field; this copy's reading has %s" % (k, want[k]))
+        elif k not in want:
+            out.append("the line carries a %s= field this copy cannot derive (%r)" % (k, given[k]))
+        elif given[k] != want[k]:
+            if k in ("git", "published"):
+                out.append("the %s= digest is %s in the line and %s when this copy re-derives it, so "
+                           "either the tree differs or the reading was not taken from these bytes"
+                           % (k, given[k], want[k]))
+            elif k == "agree":
+                out.append("the line says agree=%s and this copy finds agree=%s" % (given[k], want[k]))
+            else:
+                out.append("the line says %s=%s and this copy finds %s=%s"
+                           % (k, given[k], k, want[k]))
+    return (out, unchecked)
+
+
 def check_dual(path=None, root=None, published=None, maint_path=None, ledger=None):
-    """Is the published line still what this tree makes? Returns (problems, line)."""
+    """Is the published line still what this tree makes? Returns (problems, line, unchecked)."""
     p = path or DUAL
     try:
         raw = io.open(p, encoding="utf-8").read()
     except OSError:
         return (["%s is not there; a published line nobody can read is worse than no line, because the "
-                 "absence is silent -- run --write-dual" % os.path.basename(p)], None)
+                 "absence is silent -- run --write-dual" % os.path.basename(p)], None, [])
     lines = [l for l in raw.split("\n") if l.strip().startswith(CRED)]
     if not lines:
         return (["%s carries no line beginning %r, so there is nothing here to recompute"
-                 % (os.path.basename(p), CRED)], None)
+                 % (os.path.basename(p), CRED)], None, [])
     if len(lines) > 1:
         return (["%s carries %d lines beginning %r; a file that states two readings of one ledger does "
-                 "not state a reading" % (os.path.basename(p), len(lines), CRED)], None)
+                 "not state a reading" % (os.path.basename(p), len(lines), CRED)], None, [])
     readings, diffs = two_readings(ledger, root=root, published=published, maint_path=maint_path)
-    problems = credential_problems(lines[0], readings, diffs)
-    return (problems, lines[0])
+    problems, unchecked = dual_problems(lines[0], readings, diffs)
+    return (problems, lines[0], unchecked)
 
 
 LEDGER = os.path.join(ROOT, "outward", "answer-receipts.jsonl")
@@ -835,25 +880,53 @@ def selftest():
           got == dpath and wline.startswith(CRED) and "sources=" in wline)
         c("what it published reads back as current, with no field refused",
           check_dual(dpath, root=os.path.join(tmp, "nowhere"), published=hboth, maint_path=mpath,
-                     ledger=led) == ([], wline))
+                     ledger=led) == ([], wline, []))
         c("the file carries its own warning that a digest proves the reading, not the source",
           "not prove" in io.open(dpath, encoding="utf-8").read()
           and "digests of readings, not of sources" in io.open(dpath, encoding="utf-8").read())
         io.open(dpath, "a", encoding="utf-8").write(wline.replace("rows=", "rows=9") + "\n")
-        probs, _ = check_dual(dpath, root=os.path.join(tmp, "nowhere"), published=hboth,
-                              maint_path=mpath, ledger=led)
+        probs, _l, _u = check_dual(dpath, root=os.path.join(tmp, "nowhere"), published=hboth,
+                                   maint_path=mpath, ledger=led)
         c("a file stating a second, different line does not state a reading",
           any("two lines" in x or "2 lines" in x for x in probs))
         io.open(dpath, "w", encoding="utf-8").write("orb-ledger-dual\nnothing to recompute\n")
-        probs, _ = check_dual(dpath, root=os.path.join(tmp, "nowhere"), published=hboth,
-                              maint_path=mpath, ledger=led)
+        probs, _l, _u = check_dual(dpath, root=os.path.join(tmp, "nowhere"), published=hboth,
+                                   maint_path=mpath, ledger=led)
         c("a file with no line in it is refused rather than read as agreement",
           any("carries no line" in x for x in probs))
-        probs, line = check_dual(os.path.join(tmp, "absent-dual.txt"),
-                                 root=os.path.join(tmp, "nowhere"), published=hboth,
-                                 maint_path=mpath, ledger=led)
+        probs, line, _u = check_dual(os.path.join(tmp, "absent-dual.txt"),
+                                     root=os.path.join(tmp, "nowhere"), published=hboth,
+                                     maint_path=mpath, ledger=led)
         c("a published line that is not there is refused out loud, not passed over",
           any("is not there" in x for x in probs) and line is None)
+
+        # a weaker copy: the archive can read one source, the line was written where there were two
+        io.open(dpath, "w", encoding="utf-8").write(
+            "orb-ledger-dual\n" + wline.replace("sources=1", "sources=2")
+            .replace("agree=n/a", "agree=yes").replace("published=", "git=" + "458f7b2871790cce"
+                                                       + " published=", 1) + "\n")
+        probs, _l, unp = check_dual(dpath, root=os.path.join(tmp, "nowhere"), published=hboth,
+                                    maint_path=mpath, ledger=led)
+        c("a line written where two sources were readable is not called stale by a copy that reads one",
+          probs == [] and sorted(unp) == ["agree", "git", "sources"])
+        c("the fields the weaker copy cannot see are named rather than passed over",
+          all(x in unp for x in ("git", "sources", "agree")))
+        bad = wline.replace("sources=1", "sources=2").replace("agree=n/a", "agree=yes")
+        bad = bad.replace("published=", "git=458f7b2871790cce published=", 1)
+        bad = " ".join("rows=3" if t.startswith("rows=") else t for t in bad.split())
+        io.open(dpath, "w", encoding="utf-8").write("orb-ledger-dual\n" + bad + "\n")
+        probs, _l, unp = check_dual(dpath, root=os.path.join(tmp, "nowhere"), published=hboth,
+                                    maint_path=mpath, ledger=led)
+        c("a weaker copy still refuses a field it can derive, like the row count", probs != [])
+        bad2 = wline.replace("sources=1", "sources=2").replace("agree=n/a", "agree=yes")
+        bad2 = bad2.replace("published=", "git=458f7b2871790cce published=", 1)
+        bad2 = bad2.replace("published=" + "".join(
+            t.split("=", 1)[1] for t in bad2.split() if t.startswith("published=")), "published=deadbeefdeadbeef")
+        io.open(dpath, "w", encoding="utf-8").write("orb-ledger-dual\n" + bad2 + "\n")
+        probs, _l, _u = check_dual(dpath, root=os.path.join(tmp, "nowhere"), published=hboth,
+                                   maint_path=mpath, ledger=led)
+        c("a weaker copy refuses a digest it can derive, so the archive is a real check",
+          any("published= digest" in x for x in probs))
     else:
         c("a directory that is not a repository writes nothing and says so",
           write_history(os.path.join(tmp, "x.json"), root=os.path.join(tmp, "nowhere"))[1] is None)
@@ -893,10 +966,18 @@ def main(argv=None):
     if a.selftest:
         return selftest()
     if a.check_dual:
-        problems, line = check_dual()
+        problems, line, unchecked = check_dual()
         for x in problems:
             print("  REFUSED " + x)
-        print("published line: %s -- %s" % ("current" if not problems else "STALE", line or "none"))
+        if problems:
+            verdict = "STALE"
+        elif unchecked:
+            verdict = ("current in this copy's part -- %s cannot be checked here, because this copy can "
+                       "read fewer sources than the one that wrote the line; the fields it can derive "
+                       "agree" % ", ".join(unchecked))
+        else:
+            verdict = "current"
+        print("published line: %s -- %s" % (verdict, line or "none"))
         return 0 if not problems else 1
     if a.write_dual:
         p, line = write_dual()

@@ -2243,3 +2243,28 @@ say either source is honest, and it is not evidence that anyone outside has ever
 Self-test 59 -> 65. Still unsampled, and now written into the shipped file rather than only here: no
 receipt has ever arrived, so the published line is a line about an empty ledger. It is a gate on our
 own instrument, run once per round, and the file says so.
+
+### §80b · The third state, found by running the check on the thing we ship
+
+`--check-dual` shipped with two answers, `current` and `STALE`. The first run inside the extracted
+archive showed that both are wrong there. The line was written where two sources were readable; a zip
+carries one. Re-derived there, the file looked stale -- `the line carries a git= field this copy cannot
+derive`, `the line says sources=2 and this copy finds sources=1` -- and the archive was being told its
+own published line was broken, which is false and would teach every reader to ignore the check.
+
+The third state:
+
+```
+published line: current in this copy's part -- agree, git, sources cannot be checked here, because
+  this copy can read fewer sources than the one that wrote the line; the fields it can derive agree
+```
+
+The rule is narrow: when the line names more sources than this copy can read, exactly `git`, `sources`
+and `agree` are reported as unchecked, by name, and everything else is still computed and still
+refused. So an edited ledger or an edited published digest list inside the archive still fails -- the
+`published=` digest and the row count are derivable there -- and only the fields the archive genuinely
+cannot see are excused, each one printed rather than implied.
+
+This is the same shape as round 76: a missing source is not a verdict, and now a smaller source is not
+a defect. Both are named states with their own words, and neither is allowed to borrow the word the
+stronger copy uses.
