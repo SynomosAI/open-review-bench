@@ -290,3 +290,17 @@ orb-archive-check v1 tool=60f33cbe4cd7ad62 files=739 bytes=2486417 sha256=080af0
 `tool=` is not this file's digest -- the checker changed after the last archive was run, so the artifact
 has not been tested by the code that ships with it -- and a recorded failure. What it cannot do: prove
 that the file a reader downloads is byte-for-byte the archive in the record.
+
+## And the record names a file that was published
+
+`--ship-archive ZIP` is how an archive enters the record. It runs the same check `--check-archive`
+runs, and only if that passes does it write two lines from one reading: the `orb-archive-check v1` line
+with a 16-character digest prefix, and an entry in `outward/shipped-archives.jsonl` carrying the
+archive's name, file count, byte length and full sha256. An archive that fails publishes nothing.
+
+`--check-archive-record` refuses a record whose archive is not in that list with the same digest and
+byte length, and refuses a file count that disagrees with the census. The two record files are left out
+of the archive by name, because writing the line changes the file that the line would name.
+
+What it cannot do: prove that the zip a reader downloaded is the file in the list. The list gives the
+reader a value to compare against; the comparison is theirs to run.

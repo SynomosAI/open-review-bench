@@ -6117,6 +6117,22 @@
           "why": "round 83b added the file; the review is of these bytes"
         }
       ]
+    },
+    {
+      "id": "R137",
+      "outcome": "O4",
+      "deliverable": "receipts/answer_receipt.py",
+      "command": "python3 receipts/answer_receipt.py --check-archive-record",
+      "requirement": "A record of a check is worth nothing until it names a file a reader can be given. `--ship-archive ZIP` runs the archive check and, only when it passes, writes both the `orb-archive-check v1` line and an entry in `outward/shipped-archives.jsonl` carrying the archive's name, file count, byte length and full 64-character sha256; an archive that fails publishes nothing and says so. `--check-archive-record` refuses a record written by another program, a record whose archive is not in the published list with the same digest and byte length (a same-named file with a different digest is refused as not the file the record read), and a file count that disagrees with the census. Because a file cannot carry the digest of itself, the two record files are excluded from the archive by name, and every comparison between an archive and the census subtracts however many of them the census lists. What this cannot prove is stated with it: that the zip a reader downloaded is the file in the list",
+      "review_scope": "answer_receipt.py self-test 95/95, nine of them on the ship and the count: a record with no published list is refused by the name of the list; shipping publishes the full digest and not the 16-character prefix; a record whose archive is published with the same digest and whose count meets the census is current; a list that is not there is refused rather than read as agreement; a record naming an archive the list does not hold is refused and the refusal names what the list does hold; the same name with a different digest is refused; a count that disagrees with the census is refused with both numbers; a missing census is refused rather than called unchecked; an archive that fails its own check publishes nothing; and the archive leaves the two record files out",
+      "task": "make the delivery's record name a published file, and hold its count against the census",
+      "status": "done",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine: 95/95 self-checks, and this round's archive was shipped by `--ship-archive`, after which `--check-archive-record` printed `current`. The same gate runs in `selftest.yml` on every push. No one outside this machine has run it",
+      "verified_on": null,
+      "reviewed_on": "2026-12-11",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "history": []
     }
   ],
   "verdicts": [

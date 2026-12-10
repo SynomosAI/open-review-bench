@@ -577,7 +577,7 @@ def make_archive(out, root=None):
     if git.returncode != 0:
         return (out, 0, ["git cannot list this tree's files (%s), so there is no archive to write"
                          % (git.stderr or "").strip()[:120]])
-    files = [f for f in git.stdout.split("\n") if f.strip()]
+    files = [f for f in git.stdout.split("\n") if f.strip() and f not in ARCHIVE_EXCLUDED]
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for f in files:
             z.write(os.path.join(r, f), f)
@@ -630,6 +630,8 @@ def archive_problems(path, run=None, keep=None):
         try:
             inv = json.loads(z.read("publish/inventory.json").decode("utf-8"))
             named, version = int(inv.get("files") or 0), inv.get("version")
+            listed = inv.get("entries") if isinstance(inv.get("entries"), dict) else {}
+            named = named - len([q for q in ARCHIVE_EXCLUDED if q in listed])
         except KeyError:
             problems.append("the archive has no publish/inventory.json, so there is nothing to hold "
                             "its file count against and a missing file would go unseen")
@@ -703,6 +705,12 @@ LEDGER = os.path.join(ROOT, "outward", "answer-receipts.jsonl")
 HISTORY = os.path.join(ROOT, "outward", "maintainers-history.json")
 DUAL = os.path.join(ROOT, "outward", "ledger-dual.txt")
 ARCHIVE_LOG = os.path.join(ROOT, "outward", "archive-checks.jsonl")
+SHIPPED = os.path.join(ROOT, "outward", "shipped-archives.jsonl")
+CENSUS = os.path.join(ROOT, "publish", "inventory.json")
+# The two files that record an archive's own check cannot be inside it: writing the line changes the
+# file, which changes the digest the line names. They are excluded by name, and every count that
+# compares an archive against the census subtracts them.
+ARCHIVE_EXCLUDED = ("outward/archive-checks.jsonl", "outward/shipped-archives.jsonl")
 
 
 def tool_digest(path=None):
@@ -734,6 +742,73 @@ def record_archive(zip_path, problems, facts, log=None, tool=None):
     return (p, line)
 
 
+def shipped_entries(sheet=None):
+    """The archives this repository has published: one JSON line each, newest last.
+
+    A record of a check is not a record of a *file* unless the file can be named. This is the list a
+    reader compares against: name, file count, byte length and the full sha256 of the archive that was
+    handed over. It is written by `--ship-archive`, which refuses to publish an archive that did not
+    pass its own check, so the list cannot contain an entry for a file that was never judged.
+    """
+    p = sheet or SHIPPED
+    try:
+        raw = io.open(p, encoding="utf-8").read()
+    except OSError:
+        return []
+    rows = []
+    for ln in [l for l in raw.split("\n") if l.strip()]:
+        try:
+            rows.append(json.loads(ln))
+        except ValueError:
+            return rows
+    return rows
+
+
+def ship_archive(zip_path, log=None, sheet=None, tool=None, run=None):
+    """Judge the archive, and only then write it into both lists. Returns (problems, line).
+
+    Two lines are written from the same reading: the check line (`orb-archive-check v1`, whose sha256
+    is a 16-character prefix) and a shipped line carrying the full digest and the file's name. The
+    gate below refuses a record whose archive is not in the shipped list with the same digest, which is
+    what stops "a checker ran on some archive" from being read as "the archive a reader gets was
+    checked".
+    """
+    problems, facts = archive_problems(zip_path, run=run)
+    if problems:
+        return (problems, None)
+    raw = io.open(zip_path, "rb").read()
+    full = hashlib.sha256(raw).hexdigest()
+    n = _count(zip_path)
+    name = os.path.basename(zip_path)
+    _, line = record_archive(zip_path, problems, facts, log=log, tool=tool)
+    p = sheet or SHIPPED
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with io.open(p, "a", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps({"name": name, "files": n, "bytes": len(raw), "sha256": full,
+                            "checked_on": _today(), "line": line}, ensure_ascii=False) + "\n")
+    return ([], line)
+
+
+def census_expected(path=None):
+    """How many files the archive of this tree should hold, or None when the census cannot be read.
+
+    The census counts the record files too, and an archive cannot carry a record of its own digest:
+    writing the line changes the file, which changes the digest the line names. So the two record
+    files are left out of the archive by name, and the number to hold an archive against is the
+    census count minus however many of those two the census actually lists.
+    """
+    p = path or CENSUS
+    try:
+        d = json.load(io.open(p, encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    n = d.get("files")
+    if not isinstance(n, int):
+        return None
+    entries = d.get("entries") if isinstance(d.get("entries"), dict) else {}
+    return n - len([q for q in ARCHIVE_EXCLUDED if q in entries])
+
+
 def _count(zip_path):
     import zipfile
     with zipfile.ZipFile(zip_path) as z:
@@ -745,8 +820,15 @@ def _today():
     return datetime.date.today().isoformat()
 
 
-def record_problems(log=None, tool=None):
-    """Is the last archive check still a check of the checker we have? Returns (problems, line)."""
+def record_problems(log=None, tool=None, sheet=None, census=None):
+    """Is the last archive check a check of the checker we have, of a file we published?
+
+    Three questions, and the second and third are round 84's: the line was written by this program
+    (round 83); the archive it names is in the published list with the same digest, so the file a
+    reader gets is the file the record is about; and the file count it read is the count the census
+    names, so a record taken against a smaller tree cannot pass as a record of this one.
+    Returns (problems, line).
+    """
     p = log or ARCHIVE_LOG
     try:
         raw = io.open(p, encoding="utf-8").read()
@@ -780,6 +862,39 @@ def record_problems(log=None, tool=None):
     if given.get("verdict") != "PASS" or given.get("refused") not in (None, "0"):
         out.append("the last archive check ended %s with %s refusal(s); a recorded failure is not a "
                    "closing criterion" % (given.get("verdict"), given.get("refused")))
+    # Round 84: the record has to name a file that was published, with the digest this tree keeps.
+    name = last.get("archive") or ""
+    prefix = given.get("sha256") or ""
+    entries = shipped_entries(sheet)
+    same_name = [e for e in entries if e.get("name") == name]
+    if not entries:
+        out.append("%s is not there or empty: no archive has been published from this tree, so a "
+                   "record of a check names a file no reader can be given"
+                   % os.path.basename(sheet or SHIPPED))
+    elif not same_name:
+        out.append("the record names %r, which is not in %s (it lists %s): the file that was checked "
+                   "is not the file that was published"
+                   % (name, os.path.basename(sheet or SHIPPED),
+                      ", ".join(sorted(e.get("name") or "?" for e in entries))[:200]))
+    else:
+        last_entry = same_name[-1]
+        full = last_entry.get("sha256") or ""
+        if not prefix or not full.startswith(prefix):
+            out.append("the record says sha256=%s and %s says %s: the published file is not the file "
+                       "this record read" % (prefix or "nothing",
+                                             os.path.basename(sheet or SHIPPED), full[:16] or "nothing"))
+        if last_entry.get("bytes") is not None and str(last_entry.get("bytes")) != given.get("bytes"):
+            out.append("the record says bytes=%s and the published entry says %s"
+                       % (given.get("bytes"), last_entry.get("bytes")))
+    want = census_expected(census)
+    got = given.get("files")
+    if want is None:
+        out.append("%s cannot be read, so the record's file count has nothing to agree with"
+                   % os.path.basename(census or CENSUS))
+    elif got != str(want):
+        out.append("the record read %s file(s) and the census names %d once the two record files it "
+                   "cannot carry are left out: the archive in the record was taken from a different "
+                   "tree than this one" % (got, want))
     return (out, line)
 
 
@@ -1208,23 +1323,82 @@ def selftest():
 
     # -- the record of the last archive check, and what makes it current ---------------------------
     alog = os.path.join(tmp, "archive-checks.jsonl")
-    probs, _l = record_problems(log=alog)
+    sheet = os.path.join(tmp, "shipped.jsonl")
+    cen = os.path.join(tmp, "inventory.json")
+
+    def census_at(n, names=()):
+        io.open(cen, "w", encoding="utf-8").write(json.dumps(
+            {"files": n, "entries": {k: "x" for k in names}, "version": 250}))
+
+    census_at(_count(zp))
+    probs, _l = record_problems(log=alog, sheet=sheet, census=cen)
     c("with no record at all the gate refuses, because an archive nobody recorded was never run",
       any("is not there" in x for x in probs))
     io.open(alog, "w", encoding="utf-8").close()
-    probs, _l = record_problems(log=alog)
+    probs, _l = record_problems(log=alog, sheet=sheet, census=cen)
     c("an empty record is refused: a file that records nothing is not a record",
       any("is empty" in x for x in probs))
     _p, line = record_archive(zp, [], [("x", True, "y")], log=alog, tool="0123456789abcdef")
     c("the record names the tool that took the reading, and the archive it read",
       "tool=0123456789abcdef" in line and "verdict=PASS" in line)
-    probs, _l = record_problems(log=alog, tool="0123456789abcdef")
-    c("a record taken by this program is current", probs == [])
-    probs, _l = record_problems(log=alog, tool="fedcba9876543210")
+    probs, _l = record_problems(log=alog, tool="0123456789abcdef", sheet=sheet, census=cen)
+    c("a record of a check is not current when no archive has been published from this tree, and the "
+      "refusal names the list that is missing", any("shipped.jsonl" in x or "no archive has been "
+                                                   "published" in x for x in probs))
+    probs, _l = record_problems(log=alog, tool="fedcba9876543210", sheet=sheet, census=cen)
     c("a record taken by an older checker is not current, and the refusal names both digests",
       any("0123456789abcdef" in x and "fedcba9876543210" in x for x in probs))
+
+    # -- round 84: the record has to name a file that was published -------------------------------
+    pr_shipped, line_shipped = ship_archive(zp, log=alog, sheet=sheet, run=canned())
+    ent = shipped_entries(sheet)[-1] if shipped_entries(sheet) else {}
+    c("shipping checks the archive and publishes it with the full digest, not the 16-character prefix",
+      pr_shipped == [] and line_shipped and len(ent.get("sha256") or "") == 64
+      and ent.get("name") == os.path.basename(zp) and ent.get("files") == _count(zp))
+    probs, line = record_problems(log=alog, sheet=sheet, census=cen)
+    c("a record whose archive is published with the same digest and whose count meets the census is "
+      "current", probs == [])
+    probs, _l = record_problems(log=alog, sheet=os.path.join(tmp, "nothing.jsonl"), census=cen)
+    c("a published list that is not there is refused, not read as agreement",
+      any("nothing.jsonl" in x for x in probs))
+    os.rename(sheet, sheet + ".keep")
+    io.open(sheet, "w", encoding="utf-8").write(
+        json.dumps({"name": "some-other-build.zip", "files": _count(zp),
+                    "bytes": os.path.getsize(zp), "sha256": "0" * 64}) + "\n")
+    probs, _l = record_problems(log=alog, sheet=sheet, census=cen)
+    c("a record naming an archive the published list does not hold is refused, and the refusal names "
+      "what the list does hold", any("some-other-build.zip" in x for x in probs))
+    io.open(sheet, "w", encoding="utf-8").write(
+        json.dumps({"name": os.path.basename(zp), "files": _count(zp),
+                    "bytes": os.path.getsize(zp), "sha256": "f" * 64}) + "\n")
+    probs, _l = record_problems(log=alog, sheet=sheet, census=cen)
+    c("the same name with a different digest is refused: the published file is not the file the "
+      "record read", any("not the file this record read" in x for x in probs))
+    os.replace(sheet + ".keep", sheet)
+    census_at(_count(zp) + 3)
+    probs, _l = record_problems(log=alog, sheet=sheet, census=cen)
+    c("a record whose count disagrees with the census is refused, with both numbers named",
+      any("census names" in x for x in probs))
+    census_at(_count(zp))
+    os.remove(cen)
+    probs, _l = record_problems(log=alog, sheet=sheet, census=cen)
+    c("with no census the count is refused rather than called unchecked",
+      any("cannot be read" in x for x in probs))
+    census_at(_count(zp))
+    bad_zip = mkzip(["receipts/answer_receipt.py", "outward/ledger-dual.txt"], "bad", files=2)
+    before = len(shipped_entries(sheet))
+    pr, ln = ship_archive(bad_zip, log=alog, sheet=sheet, run=canned())
+    c("an archive that fails its own check is not published, and nothing is written to the list",
+      pr != [] and ln is None and len(shipped_entries(sheet)) == before)
+    zp2, n2, _b = os.path.join(tmp, "made.zip"), 0, None
+    with zipfile.ZipFile(zp2) as z:
+        made = z.namelist()
+    c("the archive leaves out the two files that record its own check, because a file cannot carry "
+      "the digest of itself",
+      not any(m in made for m in ARCHIVE_EXCLUDED)
+      and "receipts/answer_receipt.py" in made)
     record_archive(zp, ["the line is stale"], [("x", False, "y")], log=alog, tool="fedcba9876543210")
-    probs, _l = record_problems(log=alog, tool="fedcba9876543210")
+    probs, _l = record_problems(log=alog, tool="fedcba9876543210", sheet=sheet, census=cen)
     c("a record of a failed check is not a closing criterion even when the tool matches",
       any("refusal" in x for x in probs))
 
@@ -1264,6 +1438,9 @@ def main(argv=None):
                     help="extract the archive and make the copy judge itself, then doctor it twice")
     ap.add_argument("--record", action="store_true",
                     help="with --check-archive: write the reading into outward/archive-checks.jsonl")
+    ap.add_argument("--ship-archive", metavar="ZIP",
+                    help="check an archive and, only if it passes, publish it to "
+                         "outward/shipped-archives.jsonl with its full digest")
     ap.add_argument("--check-archive-record", action="store_true",
                     help="fail if no archive has been checked by this program since it last changed")
     ap.add_argument("--selftest", action="store_true")
@@ -1289,6 +1466,18 @@ def main(argv=None):
             p, line = record_archive(a.check_archive, problems, facts)
             print("%s: recorded\n%s" % (p, line))
         return 0 if not problems else 1
+    if a.ship_archive:
+        problems, line = ship_archive(a.ship_archive)
+        for x in problems:
+            print("  REFUSED " + x)
+        if problems:
+            print("archive not published: %d problem(s); nothing was written to %s"
+                  % (len(problems), os.path.basename(SHIPPED)))
+            return 1
+        ent = shipped_entries()[-1]
+        print("shipped %s: %d file(s), %d bytes, sha256 %s\n%s"
+              % (ent["name"], ent["files"], ent["bytes"], ent["sha256"], line))
+        return 0
     if a.check_archive_record:
         problems, line = record_problems()
         for x in problems:

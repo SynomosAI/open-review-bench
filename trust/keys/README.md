@@ -515,3 +515,8 @@ anything about whether the list itself is honest — it is edited by the same pe
 #### §83c · 电池不许写进它评判的树
 
 在仓库根跑 `acceptance.py --ci`，会让归档报告带 `run_id: local-<时间戳>`、`tree_dirty: true`——一次没有 workflow 编号、且来自已脏检出的运行；发布门正是拒这个。本地跑要用 `--out-dir`。归档报告已恢复到最后一个 workflow 运行的版本，parity 通过。
+
+
+#### §84 · 记录点名文件，文件发布，文件数对 census
+
+`--ship-archive ZIP` 先跑归档检查，只有通过才写 `orb-archive-check v1` 行，并往 `outward/shipped-archives.jsonl` 写一条带文件名、文件数、字节数、完整 sha256 的条目。`--check-archive-record` 现在拒绝「归档未以同一摘要和字节数发布」以及「文件数与 census 不符」。两个记录文件按名排除在归档外，因为文件不能包含关于自己摘要的记录。自检 95/95。做不到的：证明读者下载的那件就是清单里那件。

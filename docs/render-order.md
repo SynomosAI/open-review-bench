@@ -2425,3 +2425,48 @@ to run `48169989875`, and parity passes again.
 The rule this leaves: **a report about a tree may be committed, but a run may not write the tree it is
 reporting on.** The gate that catches it (`publish_parity.py`, "the report in the tree was written by a
 workflow") was already there, and it caught it. The mistake was mine and it cost one push.
+
+### §84 · A record of a check is worth nothing until it names a file
+
+Round 83 made the delivery carry proof that the checker had been run against a real archive. It left
+one hole, and the closing line of that round said so: the record named a sha256, but nothing in the
+tree said **which file** was shipped, so a reader had no file to hold the digest against.
+
+Two things close it.
+
+`--ship-archive ZIP` is now the only way an archive enters the record. It runs the same check
+`--check-archive` runs -- extract with no `.git`, let the copy judge itself, doctor two lines and
+require both refusals -- and only if all of that passes does it write anything. On success it writes
+two lines from the same reading: the `orb-archive-check v1` line, whose `sha256=` is a 16-character
+prefix, and a line in `outward/shipped-archives.jsonl` carrying the archive's **name, file count, byte
+length and full 64-character sha256**. An archive that fails its check publishes nothing, and the
+refusal prints that nothing was written, because a list that gains an entry for a file nobody judged is
+worse than no list at all.
+
+`--check-archive-record` now asks three questions instead of one:
+
+- the line was written by **this program** (round 83);
+- the archive it names is in the published list **with the same digest and the same byte length** -- a
+  same-named file with a different digest is refused as "the published file is not the file this record
+  read";
+- the file count it read is the count the census names.
+
+The third needs a subtraction, and the reason is worth stating because it is a property of the object,
+not a convention. **An archive cannot contain a record of its own digest**: writing the line changes the
+file, which changes the digest the line names. So `make_archive` leaves out the two record files by
+name -- `outward/archive-checks.jsonl` and `outward/shipped-archives.jsonl` -- and every comparison
+between an archive and the census subtracts however many of those two the census lists. Without that,
+each ship would fail the next check by exactly one file, and the honest fix would look like a fudge.
+
+Self-test 86 -> **95**. Nine of the new ones are on this: a record with no published list is refused by
+the name of the list; a record whose archive is published with the same digest and whose count meets
+the census is current; a list that is not there is refused rather than read as agreement; a record
+naming an archive the list does not hold is refused and the refusal names what the list does hold; the
+same name with a different digest is refused; a count that disagrees with the census is refused with
+both numbers; a missing census is refused rather than called unchecked; an archive that fails its own
+check publishes nothing; and the archive leaves the two record files out.
+
+What this still cannot do: it proves the file **in the record** passed, and that the file **in the
+list** is the one the record read. It does not prove that the file a reader downloaded is either one --
+a reader holding a zip has to compare the sha256 themselves, and the tree now gives them a value to
+compare against, which is the most a file in a repository can do for a file outside it.

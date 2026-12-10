@@ -860,3 +860,13 @@ Running `acceptance.py --ci` in the repository root leaves `run_id: local-<times
 `tree_dirty: true` in the archived report -- a run no workflow made, from a checkout that already
 differed from its commit -- and the publish gate refuses exactly that. Local runs belong in
 `--out-dir`. The archived report was restored to the last workflow run and parity passes.
+
+
+#### §84 · The record names a file, the file is published, the count meets the census
+
+`--ship-archive ZIP` runs the archive check and, only if it passes, writes the `orb-archive-check v1`
+line plus an entry in `outward/shipped-archives.jsonl` with the name, file count, byte length and full
+sha256. `--check-archive-record` now refuses a record whose archive is not published with the same
+digest and byte length, and a file count that disagrees with the census. The two record files are
+excluded from the archive by name, because a file cannot carry the digest of itself. Self-test 95/95.
+What it cannot do: prove that the file a reader downloaded is the file in the list.
