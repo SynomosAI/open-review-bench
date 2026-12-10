@@ -555,6 +555,19 @@
    "covered": false
   },
   {
+   "id": "four_value.py",
+   "path": "four_value.py",
+   "kind": "script",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "four-value receiver adjudication: ALLOW / REFUSE / NOT EVALUABLE / STALE, with STALE kept separate because the receiver's next action differs",
+   "why_here": "the receiver decision the bench exists to make determinable",
+   "contracts": [
+    "python3 four_value.py --selftest"
+   ],
+   "covered": true
+  },
+  {
    "id": "gaming",
    "path": "gaming",
    "kind": "package",
