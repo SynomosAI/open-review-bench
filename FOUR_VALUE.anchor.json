@@ -1,0 +1,21 @@
+{
+ "subject": "FOUR_VALUE.md four-value receiver adjudication matrix",
+ "sha256": {
+  "FOUR_VALUE.md": "b3b586d0e3919dd770c6f9cbef4bd1eaec994e6be0942b70a00ce2a400efd888",
+  "four_value.py": "debbf2982750cc35166736104415d5ec65f6b19067b4e60219b34eea64980405"
+ },
+ "internal_anchor": {
+  "repo": "SynomosAI/open-review-bench",
+  "commit": "c2173283dd49d0197f243c4d6297d956d479cafe",
+  "commit_time_utc": "2026-12-10T03:56:09Z"
+ },
+ "external_anchor": {
+  "type": "OpenTimestamps calendar digest submission",
+  "calendar": "a.pool.opentimestamps.org",
+  "submitted_utc": "2026-12-10T03:57:30Z",
+  "proof_file": "FOUR_VALUE.md.ots.b64",
+  "proof_sha256": "7427b47c9a6ab6a19b2fc3fac30f6bd45ca6beac852fb967e043e771f4622d20",
+  "note": "calendar attestation received; Bitcoin block confirmation pending upgrade"
+ },
+ "claim_scope": "existence and content at the anchored time only; no first-invention claim"
+}
