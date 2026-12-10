@@ -205,3 +205,26 @@ git is refused — `the line says agree=n/a and this copy finds agree=yes`, `the
 A line that travelled from the weaker copy to the stronger one cannot be passed off as the stronger
 one's evidence, and a line from the stronger copy is not a claim about what the archive could see.
 Both directions are refused by name rather than reconciled.
+
+## And the archive carries it: `outward/ledger-dual.txt`
+
+A line that exists only in a terminal scrollback is not published. `--write-dual` writes
+`outward/ledger-dual.txt`: a short header saying what the file is, how to recompute it, and what it
+does **not** prove, followed by the line itself.
+
+```
+python3 receipts/answer_receipt.py --write-dual     # write it from the bytes here
+python3 receipts/answer_receipt.py --check-dual     # fail if the tree has moved since
+```
+
+`--check-dual` re-derives the line and refuses every field that does not match, which makes the
+published line a gate and not a souvenir: `selftest.yml` runs it, so a change to the ledger, the
+maintainers list or its published history without re-running `--write-dual` goes red. The refusal says
+which file went stale and names the command that fixes it.
+
+The header is part of the artifact on purpose. A stranger who finds only this file should not have to
+find this README first to learn the thing that matters most about it: the digests are digests of
+**readings**, not of sources, so when both sources are readable and their readings are identical the
+two digests are equal — and that equality says the readings agree, not that either source is honest.
+The file also records how many sources the copy that wrote it could read, so a line taken in an
+archive cannot be mistaken for a line taken in a working copy.

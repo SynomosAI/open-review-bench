@@ -468,8 +468,63 @@ def credential_problems(line, readings, diffs):
     return out
 
 
+def write_dual(path=None, root=None, published=None, maint_path=None, ledger=None):
+    """Publish the line, so the archive carries it instead of a terminal scrollback.
+
+    Same shape as the digest list published in round 76: the program writes the file, the file says
+    what it is worth, and a check refuses it when it no longer matches the bytes beside it. The header
+    is part of the artifact on purpose -- a stranger who finds only this file should not have to find
+    a README first to learn that the digest proves the reading and not the source.
+    """
+    readings, diffs = two_readings(ledger, root=root, published=published, maint_path=maint_path)
+    line = credential(readings, diffs)
+    p = path or DUAL
+    body = "\n".join([
+        "orb-ledger-dual",
+        "what this is: the two readings of outward/answer-receipts.jsonl as of the commit that carried",
+        "this file, reduced to one line. It is written by receipts/answer_receipt.py --write-dual and",
+        "checked by --check-dual, which re-derives it from the bytes in the same tree.",
+        "",
+        "how to recompute it: python3 receipts/answer_receipt.py --check-credential \"" + line + "\"",
+        "if that refuses a field, the tree has moved or this file was edited by hand; run --write-dual.",
+        "",
+        "what it does not prove: the digests here are digests of readings, not of sources. When both",
+        "sources can be read and their readings are identical the two digests are equal, and that",
+        "equality says the two readings agree, not that either source is honest. This copy could read",
+        "%d source(s) at the time of writing." % len(readings),
+        "",
+        line,
+    ]) + "\n"
+    d = os.path.dirname(p)
+    if d and not os.path.isdir(d):
+        os.makedirs(d)
+    io.open(p, "w", encoding="utf-8", newline="\n").write(body)
+    return p, line
+
+
+def check_dual(path=None, root=None, published=None, maint_path=None, ledger=None):
+    """Is the published line still what this tree makes? Returns (problems, line)."""
+    p = path or DUAL
+    try:
+        raw = io.open(p, encoding="utf-8").read()
+    except OSError:
+        return (["%s is not there; a published line nobody can read is worse than no line, because the "
+                 "absence is silent -- run --write-dual" % os.path.basename(p)], None)
+    lines = [l for l in raw.split("\n") if l.strip().startswith(CRED)]
+    if not lines:
+        return (["%s carries no line beginning %r, so there is nothing here to recompute"
+                 % (os.path.basename(p), CRED)], None)
+    if len(lines) > 1:
+        return (["%s carries %d lines beginning %r; a file that states two readings of one ledger does "
+                 "not state a reading" % (os.path.basename(p), len(lines), CRED)], None)
+    readings, diffs = two_readings(ledger, root=root, published=published, maint_path=maint_path)
+    problems = credential_problems(lines[0], readings, diffs)
+    return (problems, lines[0])
+
+
 LEDGER = os.path.join(ROOT, "outward", "answer-receipts.jsonl")
 HISTORY = os.path.join(ROOT, "outward", "maintainers-history.json")
+DUAL = os.path.join(ROOT, "outward", "ledger-dual.txt")
 
 
 def ledger_problems(path=None, known=None, **kw):
@@ -771,6 +826,34 @@ def selftest():
               line.replace("agree=n/a", "agree=yes"), readings, diffs)))
         c("a line that is not a credential at all is refused before any field is read",
           credential_problems("orb-answer-check v1 rows=0", readings, diffs) != [])
+
+        # the line, published in the tree so the archive carries it
+        dpath = os.path.join(tmp, "dual.txt")
+        got, wline = write_dual(dpath, root=os.path.join(tmp, "nowhere"), published=hboth,
+                                maint_path=mpath, ledger=led)
+        c("the writer writes the line it computed, and says which sources it could see",
+          got == dpath and wline.startswith(CRED) and "sources=" in wline)
+        c("what it published reads back as current, with no field refused",
+          check_dual(dpath, root=os.path.join(tmp, "nowhere"), published=hboth, maint_path=mpath,
+                     ledger=led) == ([], wline))
+        c("the file carries its own warning that a digest proves the reading, not the source",
+          "not prove" in io.open(dpath, encoding="utf-8").read()
+          and "digests of readings, not of sources" in io.open(dpath, encoding="utf-8").read())
+        io.open(dpath, "a", encoding="utf-8").write(wline.replace("rows=", "rows=9") + "\n")
+        probs, _ = check_dual(dpath, root=os.path.join(tmp, "nowhere"), published=hboth,
+                              maint_path=mpath, ledger=led)
+        c("a file stating a second, different line does not state a reading",
+          any("two lines" in x or "2 lines" in x for x in probs))
+        io.open(dpath, "w", encoding="utf-8").write("orb-ledger-dual\nnothing to recompute\n")
+        probs, _ = check_dual(dpath, root=os.path.join(tmp, "nowhere"), published=hboth,
+                              maint_path=mpath, ledger=led)
+        c("a file with no line in it is refused rather than read as agreement",
+          any("carries no line" in x for x in probs))
+        probs, line = check_dual(os.path.join(tmp, "absent-dual.txt"),
+                                 root=os.path.join(tmp, "nowhere"), published=hboth,
+                                 maint_path=mpath, ledger=led)
+        c("a published line that is not there is refused out loud, not passed over",
+          any("is not there" in x for x in probs) and line is None)
     else:
         c("a directory that is not a repository writes nothing and says so",
           write_history(os.path.join(tmp, "x.json"), root=os.path.join(tmp, "nowhere"))[1] is None)
@@ -801,10 +884,24 @@ def main(argv=None):
                     help="with --both: print one line a stranger can recompute")
     ap.add_argument("--check-credential", metavar="LINE",
                     help="re-derive a credential line here and refuse every field that does not match")
+    ap.add_argument("--write-dual", action="store_true",
+                    help="write outward/ledger-dual.txt from the bytes in this tree")
+    ap.add_argument("--check-dual", action="store_true",
+                    help="fail if the published line is not what this tree makes")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args(argv)
     if a.selftest:
         return selftest()
+    if a.check_dual:
+        problems, line = check_dual()
+        for x in problems:
+            print("  REFUSED " + x)
+        print("published line: %s -- %s" % ("current" if not problems else "STALE", line or "none"))
+        return 0 if not problems else 1
+    if a.write_dual:
+        p, line = write_dual()
+        print("%s: written\n%s" % (p, line))
+        return 0
     if a.check_history:
         ok, why, pub, live = history_drift()
         print("published digest list: %s -- %s" % ("current" if ok else "STALE", why))

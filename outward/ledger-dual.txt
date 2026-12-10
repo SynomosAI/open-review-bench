@@ -1,0 +1,14 @@
+orb-ledger-dual
+what this is: the two readings of outward/answer-receipts.jsonl as of the commit that carried
+this file, reduced to one line. It is written by receipts/answer_receipt.py --write-dual and
+checked by --check-dual, which re-derives it from the bytes in the same tree.
+
+how to recompute it: python3 receipts/answer_receipt.py --check-credential "orb-ledger-dual v1 rows=0 sources=2 agree=yes git=458f7b2871790cce published=458f7b2871790cce"
+if that refuses a field, the tree has moved or this file was edited by hand; run --write-dual.
+
+what it does not prove: the digests here are digests of readings, not of sources. When both
+sources can be read and their readings are identical the two digests are equal, and that
+equality says the two readings agree, not that either source is honest. This copy could read
+2 source(s) at the time of writing.
+
+orb-ledger-dual v1 rows=0 sources=2 agree=yes git=458f7b2871790cce published=458f7b2871790cce
