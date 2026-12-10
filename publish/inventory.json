@@ -1,5 +1,5 @@
 {
- "commit": "a8c72f36ccfe57b63b31b3f3688ccc3c4b9e10e4",
+ "commit": "28dc110e80862c160a42a276af9b987372e61696",
  "entries": {
   ".gitattributes": "62d74cb529f59049527238f3fc0ea69139a48a7e",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -340,7 +340,7 @@
   "import_plan.py": "926d52f903c3f32648f4652ed9e03319a56f763d",
   "institutions/institutions.json": "4a029d79d9426eedb869ae5e66c82a1391eb2a36",
   "institutions/institutions.py": "5069e49e3d9b0f64c716ceee060c3daa25f21a6a",
-  "intellectual_property_register.md": "83b040f5f35cbeeda1349b902ff296ed40316a19",
+  "intellectual_property_register.md": "414bb4b6210c55da6ff3e1609b7cf950f41ed9e9",
   "interop-report.md": "6b7192e2d5372d631d0475cf0a3573b48b565b4c",
   "interop-report.zh-CN.md": "3b1219471079c95f3163b8fc4ee336e742f7039e",
   "interop/FILING.md": "c0563fc4eda4697ab00188fe70a419da27c83f04",
@@ -383,7 +383,7 @@
   "interop/wimse_diff.py": "33f259606d9a193debe975daa8c2f68de0ac2eb6",
   "interop/wimse_vectors.py": "a9187c51d19f5dac23cd6cc4dbefce0e5f5562b8",
   "interop/worksheet.json": "890bb4cac94cb304cc4552f16c6808021f6e3e60",
-  "ip/asset_ownership_matrix.json": "d7ddebd5f222c4eb4f9fe09816c16c3c68315bcd",
+  "ip/asset_ownership_matrix.json": "c06c4d3a79a398faa30bff7ca3ce2c076ca93f2e",
   "ip/claims.py": "916fe1c6e64070b0df322139b7432a0a1f8e8955",
   "ip/classify.json": "f0f1e27406763a4788399063d3dd2110458e0dd7",
   "ip/contributors.json": "c26adf2cbd367546fb57437ea2a91687a4e606b3",
@@ -449,6 +449,7 @@
   "publish/evidence-manifest.json": "3034c57a6ac1f765839b7486142059ccc4aab42a",
   "publish/explain.md": "aa1b01d4b6693b9b7039ba6abdc0f24214622b26",
   "publish/freeze.py": "dc7e3f61a9e5a52ce2396343d72e38157254f2c7",
+  "publish/freeze_api.py": "8252cc5879e17fc0693d325220bc6be33f7ff35e",
   "publish/ledger.jsonl": "805c5385c837673651c60f7ffcc5892eb6c54f72",
   "publish/manifest.py": "12114a8fe52d36451dd6e730ea85e01b28201b3e",
   "publish/ownership.json": "192d38936bd61356f6385ef8975dbe9f4c2b8a51",
