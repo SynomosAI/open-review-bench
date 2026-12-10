@@ -5500,6 +5500,10 @@
         {
           "on": "2026-12-10",
           "why": "round 73: CI's lesson scanner (L1/L6) refused a string-date comparison in the retirement branch; the comparison is now parsed, three cases pin it, and the review hash is re-recorded against the fixed file"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 73: CI's lesson scanner refused a string-date comparison in the retirement branch (L1/L6); the date is now parsed, three cases pin it, and the hash is re-recorded against the fixed file"
         }
       ]
     }
