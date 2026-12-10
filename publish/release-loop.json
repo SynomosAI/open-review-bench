@@ -3,9 +3,9 @@
  "measured_from": "git log --pretty=%H<US>%ct<US>%s<US>%(trailers:key=Round,valueonly,separator=%x1F)%x1e",
  "counted": "closed rounds only: a round the log shows as still moving is printed and not written",
  "attribution": {
-  "by_footer": 49,
+  "by_footer": 51,
   "by_subject": 361,
-  "unnumbered": 135,
+  "unnumbered": 138,
   "disagreements": []
  },
  "unnumbered_list": [
@@ -2563,10 +2563,67 @@
     "commit": "d2b2226df30b",
     "read_from": "head"
    }
+  },
+  {
+   "round": 72,
+   "sha": "1e330c2f2bcc",
+   "subject": "requirements: R124 binds the answer mode to the bytes it was reviewed in",
+   "anchor": 72,
+   "why": "after v229 (round 71) and before v230 (round 72)",
+   "from": {
+    "version": 229,
+    "round": 71,
+    "commit": "d9c42ca4f7c4",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 230,
+    "round": 72,
+    "commit": "d2b2226df30b",
+    "read_from": "head"
+   }
+  },
+  {
+   "round": 72,
+   "sha": "3448c9d09c8a",
+   "subject": "census v231 at a06436f1, 718 files - round 72 closes with an answer judged outsi",
+   "anchor": 73,
+   "why": "after v231 (round 72) and before v232 (round 73)",
+   "from": {
+    "version": 231,
+    "round": 72,
+    "commit": "a06436f1912e",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 232,
+    "round": 73,
+    "commit": "00ab7bb74895",
+    "read_from": "head"
+   }
+  },
+  {
+   "round": 72,
+   "sha": "a06436f1912e",
+   "subject": "Render: readings re-taken at v230, page 35,481 characters",
+   "anchor": 72,
+   "why": "between two censuses of round 72",
+   "from": {
+    "version": 230,
+    "round": 72,
+    "commit": "d2b2226df30b",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 231,
+    "round": 72,
+    "commit": "a06436f1912e",
+    "read_from": "head"
+   }
   }
  ],
  "unnumbered_anchor": {
-  "anchored": 122,
+  "anchored": 125,
   "unanchored": 13
  },
  "boundary_drift": [
@@ -4526,6 +4583,25 @@
     "commit": "d2b2226df30b",
     "read_from": "head"
    }
+  },
+  {
+   "sha": "3448c9d09c8a",
+   "subject": "census v231 at a06436f1, 718 files - round 72 closes with an answer judged outsi",
+   "round": 72,
+   "anchor": 73,
+   "why": "after v231 (round 72) and before v232 (round 73)",
+   "from": {
+    "version": 231,
+    "round": 72,
+    "commit": "a06436f1912e",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 232,
+    "round": 73,
+    "commit": "00ab7bb74895",
+    "read_from": "head"
+   }
   }
  ],
  "unanchored_list": [
@@ -4755,22 +4831,22 @@
   }
  ],
  "rendered_by": {
-  "record": "9e7c6d0d5488caab",
-  "taken_at": "d2b2226df30bbac8d72d56e00a30d50326d5af16",
+  "record": "e58233ec25b5e649",
+  "taken_at": "00ab7bb74895d95804b79243f1292d2cc83bfe97",
   "instrument": "372686faef3c8e551eb297156ab3dd9fdd0948c474ac1cdd98ba38e48f67dc16"
  },
- "closed_rounds": 47,
- "commits": 545,
- "overhead_commits": 240,
+ "closed_rounds": 48,
+ "commits": 550,
+ "overhead_commits": 242,
  "overhead_share": 44.0,
  "kinds_total": {
-  "work": 305,
+  "work": 308,
   "bind": 55,
   "freeze": 19,
-  "census": 104,
-  "render": 62
+  "census": 105,
+  "render": 63
  },
- "tail_commits": 70,
+ "tail_commits": 72,
  "rounds": [
   {
    "round": 13,
@@ -5616,6 +5692,24 @@
    "overhead": 2,
    "tail": 1,
    "tail_renders": 0,
+   "after_census": 0
+  },
+  {
+   "round": 72,
+   "commits": 5,
+   "first": 1796860673,
+   "last": 1796861133,
+   "kinds": {
+    "work": 3,
+    "bind": 0,
+    "freeze": 0,
+    "census": 1,
+    "render": 1
+   },
+   "seconds": 460,
+   "overhead": 2,
+   "tail": 2,
+   "tail_renders": 1,
    "after_census": 0
   }
  ]

@@ -31,7 +31,7 @@ characters below are enough for git, and the ledger line is in the tree at that 
 
 ## Every commit the log shows naming no round
 
-135 commits in the log name no round in a footer or in their subject. Each line is the derivation
+138 commits in the log name no round in a footer or in their subject. Each line is the derivation
 of one of them:
 
 | commit | subject | placed in | before | after | why |
@@ -171,8 +171,11 @@ of one of them:
 | `930fbf1b87ce` | docs value (#45) | round 70 | v225 (round 69) at `17096981e5fd` | v226 (round 70) at `6c99df1352a3` | after v225 (round 69) and before v226 (round 70) |
 | `38bf2dc05d74` | census v227 at afa020e4, 718 files - the round where a refusal gets a... | round 71 | v227 (round 70) at `afa020e4b2c2` | v228 (round 71) at `8c9fa754a887` | after v227 (round 70) and before v228 (round 71) |
 | `9fc84f5b4ffd` | census v229 at d9c42ca4, 718 files - the round where an answer to a r... | round 72 | v229 (round 71) at `d9c42ca4f7c4` | v230 (round 72) at `d2b2226df30b` | after v229 (round 71) and before v230 (round 72) |
+| `1e330c2f2bcc` | requirements: R124 binds the answer mode to the bytes it was reviewed in | round 72 | v229 (round 71) at `d9c42ca4f7c4` | v230 (round 72) at `d2b2226df30b` | after v229 (round 71) and before v230 (round 72) |
+| `a06436f1912e` | Render: readings re-taken at v230, page 35,481 characters | round 72 | v230 (round 72) at `d2b2226df30b` | v231 (round 72) at `a06436f1912e` | between two censuses of round 72 |
+| `3448c9d09c8a` | census v231 at a06436f1, 718 files - round 72 closes with an answer j... | round 73 | v231 (round 72) at `a06436f1912e` | v232 (round 73) at `00ab7bb74895` | after v231 (round 72) and before v232 (round 73) |
 
-**122 of 135 are placed, 13 are refused with the interval they fell in.** The refusals are the honest
+**125 of 138 are placed, 13 are refused with the interval they fell in.** The refusals are the honest
 part: these commits sit in spans where the ledger names no round, and the page says so on the line
 rather than averaging them into a number. What each one is missing is written out below, because a
 refusal nobody can act on is the same as a number nobody can check.
