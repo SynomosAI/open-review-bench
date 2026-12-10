@@ -3,9 +3,9 @@
  "measured_from": "git log --pretty=%H<US>%ct<US>%s<US>%(trailers:key=Round,valueonly,separator=%x1F)%x1e",
  "counted": "closed rounds only: a round the log shows as still moving is printed and not written",
  "attribution": {
-  "by_footer": 103,
+  "by_footer": 108,
   "by_subject": 361,
-  "unnumbered": 178,
+  "unnumbered": 180,
   "disagreements": []
  },
  "unnumbered_list": [
@@ -3380,11 +3380,44 @@
     "commit": "04359393e2d9",
     "read_from": "head"
    }
+  },
+  {
+   "round": 82,
+   "sha": "136dc2958d35",
+   "subject": "census v251 at cb17a9af, 739 files - after the reading",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 251,
+    "round": 82,
+    "commit": "cb17a9af666d",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 82,
+   "sha": "3321ca07e8c7",
+   "subject": "census v250 at 04359393, 739 files - the count from the census",
+   "anchor": 82,
+   "why": "between two censuses of round 82",
+   "from": {
+    "version": 250,
+    "round": 82,
+    "commit": "04359393e2d9",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 251,
+    "round": 82,
+    "commit": "cb17a9af666d",
+    "read_from": "head"
+   }
   }
  ],
  "unnumbered_anchor": {
-  "anchored": 161,
-  "unanchored": 17
+  "anchored": 162,
+  "unanchored": 18
  },
  "boundary_drift": [
   {
@@ -5717,6 +5750,19 @@
     "commit": "b869a041db44",
     "read_from": "head"
    }
+  },
+  {
+   "round": 82,
+   "sha": "136dc2958d35",
+   "subject": "census v251 at cb17a9af, 739 files - after the reading",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 251,
+    "round": 82,
+    "commit": "cb17a9af666d",
+    "read_from": "head"
+   },
+   "to": null
   }
  ],
  "rendered_by": {
@@ -5724,18 +5770,18 @@
   "taken_at": "3321ca07e8c76875c4062d6b823abc022c513c51",
   "instrument": "9ca430c6c7595239853658d586ab122439886076192babc47314bbfc430605db"
  },
- "closed_rounds": 57,
- "commits": 642,
- "overhead_commits": 287,
- "overhead_share": 44.7,
+ "closed_rounds": 58,
+ "commits": 649,
+ "overhead_commits": 291,
+ "overhead_share": 44.8,
  "kinds_total": {
-  "work": 355,
-  "bind": 64,
+  "work": 358,
+  "bind": 65,
   "freeze": 19,
-  "census": 124,
-  "render": 80
+  "census": 126,
+  "render": 81
  },
- "tail_commits": 89,
+ "tail_commits": 90,
  "rounds": [
   {
    "round": 13,
@@ -6758,6 +6804,24 @@
     "render": 1
    },
    "seconds": 1671,
+   "overhead": 4,
+   "tail": 1,
+   "tail_renders": 0,
+   "after_census": 0
+  },
+  {
+   "round": 82,
+   "commits": 7,
+   "first": 1796926786,
+   "last": 1796928152,
+   "kinds": {
+    "work": 3,
+    "bind": 1,
+    "freeze": 0,
+    "census": 2,
+    "render": 1
+   },
+   "seconds": 1366,
    "overhead": 4,
    "tail": 1,
    "tail_renders": 0,

@@ -216,6 +216,14 @@ GRANDFATHERED = {
         "freezing changed the ledger, here because the reading must quote the freeze. It is recorded "
         "rather than hidden, and it is why the reading is now emitted between the two freezes and not "
         "before the first",
+    82: "this round froze the census twice, v250 at 04359393 and then v251 at cb17a9af, for round 81's "
+        "reason and no other: the freeze refuses a dirty tree, so the reading that must quote the census "
+        "cannot be taken before it, and taking it dirties the tree, so a second freeze is owed. Two "
+        "freezes have now been structural for two rounds in a row, and the honest reading of that is "
+        "that the order the tooling forces -- freeze, emit, freeze -- costs one extra census per round. "
+        "The alternative was tried in round 81 and failed: emit first, and the reading names a census "
+        "the ledger does not have yet. Recorded here rather than absorbed into the procedure, because a "
+        "cost that nobody counts becomes a habit",
 }
 
 # A second table, for the other gate. The census table above excuses a round that froze twice; this one
