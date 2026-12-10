@@ -2,10 +2,10 @@
  "note": "One row per tracked file: what class it is in, what licence it carries, who first committed it, and for generated files the command that wrote it. Rendered by `python ip/ip.py --render`; --check refuses a stale copy.",
  "files": 737,
  "by_kind": {
-  "generated": 42,
+  "generated": 43,
   "licence": 1,
   "manifest": 1,
-  "original": 693
+  "original": 692
  },
  "rows": [
   {
@@ -170,10 +170,11 @@
    "author_email": "zhaoxinghua09@gmail.com"
   },
   {
-   "path": "FOUR_VALUE.md.ots.b64",
-   "kind": "original",
+   "path": "FOUR_VALUE.md.ots",
+   "kind": "generated",
    "licence": "MIT",
-   "author": "Xinghua Zhao",
+   "generated_by": "ots stamp",
+   "author": "Steven Zhao",
    "author_email": "zhaoxinghua09@gmail.com"
   },
   {
