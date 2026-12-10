@@ -291,6 +291,7 @@ jobs:
           python3 receipts/answer_receipt.py --check-ledger --history outward/maintainers-history.json
           python3 receipts/answer_receipt.py --check-history
           python3 receipts/answer_receipt.py --check-ledger --both
+          python3 receipts/answer_receipt.py --check-ledger --both --credential
 
       - name: retyped numbers must equal the scripts that own them
         run: python3 docs/number_check.py --selftest && python3 docs/number_check.py --check

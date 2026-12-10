@@ -370,12 +370,12 @@ def two_readings(path=None, root=None, published=None, maint_path=None):
     known, src, why = history_for_ledger(root, published, maint_path)
     if known is not None:
         problems, n, unchecked = ledger_problems(path, known=known, maint_path=maint_path)
-        readings.append((src, why, problems, n, unchecked))
+        readings.append((src, why, problems, n, unchecked, list(known)))
     pub = read_history(published)
     if pub is not None and not (known is not None and src == "the published list"):
         problems, n, unchecked = ledger_problems(path, known=pub, maint_path=maint_path)
         readings.append(("the published list", "read from %s"
-                         % os.path.basename(published or HISTORY), problems, n, unchecked))
+                         % os.path.basename(published or HISTORY), problems, n, unchecked, list(pub)))
     if len(readings) < 2:
         return readings, []
     left, right = readings[0], readings[1]
@@ -388,6 +388,84 @@ def two_readings(path=None, root=None, published=None, maint_path=None):
     out += ["line %d is unchecked under %s and judged under %s" % (i, right[0], left[0])
             for i in sorted(ub - ua)]
     return readings, out
+
+
+CRED = "orb-ledger-dual v1"
+
+
+def reading_canonical(digests, problems, rows, unchecked):
+    """One reading, in a form two programs can hash to the same bytes.
+
+    Sorted keys, sorted lists, no spaces, ASCII: every choice here exists so the digest does not
+    depend on which order a dictionary happened to iterate in on the machine that wrote it. A
+    credential whose value changes with the order of a JSON object is not a reading of anything.
+    """
+    return json.dumps({"digests": sorted(digests or []), "problems": sorted(problems or []),
+                       "rows": rows, "unchecked": sorted(unchecked or [])},
+                      sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+
+
+def reading_digest(digests, problems, rows, unchecked):
+    return hashlib.sha256(reading_canonical(digests, problems, rows, unchecked)
+                          .encode("utf-8")).hexdigest()[:16]
+
+
+def credential(readings, diffs):
+    """One line a stranger can carry, and recompute from the archive without trusting us.
+
+    The line names the row count, how many sources were readable, what each reading digested to, and
+    whether they agreed -- `agree=n/a` when only one source was readable, because one reading is not
+    agreement and the word has to be able to say so.
+    """
+    rows = readings[0][3] if readings else 0
+    parts = [CRED, "rows=%d" % rows, "sources=%d" % len(readings)]
+    if diffs:
+        parts.append("agree=no differences=%d" % len(diffs))
+    elif len(readings) >= 2:
+        parts.append("agree=yes")
+    else:
+        parts.append("agree=n/a")
+    if readings and readings[0][0] == "git":
+        parts.append("git=" + reading_digest(readings[0][5], readings[0][2], readings[0][3],
+                                             readings[0][4]))
+        if len(readings) > 1:
+            parts.append("published=" + reading_digest(readings[1][5], readings[1][2], readings[1][3],
+                                                       readings[1][4]))
+    elif readings:
+        parts.append("published=" + reading_digest(readings[0][5], readings[0][2], readings[0][3],
+                                                   readings[0][4]))
+    return " ".join(parts)
+
+
+def credential_problems(line, readings, diffs):
+    """Re-derive the line here and refuse every field that does not match, by name."""
+    text = " ".join((line or "").split())
+    if not text.startswith(CRED):
+        return ["the line does not open with %r, so it is not a credential this program wrote" % CRED]
+    given = {}
+    for tok in text.split()[2:]:
+        if "=" in tok:
+            k, v = tok.split("=", 1)
+            given[k] = v
+    mine = credential(readings, diffs).split()[2:]
+    want = dict(t.split("=", 1) for t in mine if "=" in t)
+    out = []
+    for k in sorted(set(given) | set(want)):
+        if k not in given:
+            out.append("the line has no %s= field; this copy's reading has %s" % (k, want[k]))
+        elif k not in want:
+            out.append("the line carries a %s= field this copy cannot derive (%r)" % (k, given[k]))
+        elif given[k] != want[k]:
+            if k in ("git", "published"):
+                out.append("the %s= digest is %s in the line and %s when this copy re-derives it, so "
+                           "either the tree differs or the reading was not taken from these bytes"
+                           % (k, given[k], want[k]))
+            elif k == "agree":
+                out.append("the line says agree=%s and this copy finds agree=%s" % (given[k], want[k]))
+            else:
+                out.append("the line says %s=%s and this copy finds %s=%s"
+                           % (k, given[k], k, want[k]))
+    return out
 
 
 LEDGER = os.path.join(ROOT, "outward", "answer-receipts.jsonl")
@@ -671,6 +749,28 @@ def selftest():
         readings, diffs = two_readings(led, root=os.path.join(tmp, "nowhere"), published=hboth,
                                        maint_path=mpath)
         c("with one source there is one reading and no claim of agreement", len(readings) == 1 and diffs == [])
+
+        # the credential: one line, and a second copy of the program that must agree with it
+        line = credential(readings, diffs)
+        c("a single-source reading carries agree=n/a, because one reading is not agreement",
+          "agree=n/a" in line and "sources=1" in line and "published=" in line)
+        c("a credential taken here is re-derived here without a single refused field",
+          credential_problems(line, readings, diffs) == [])
+        c("the same reading digests to the same value twice",
+          reading_digest(["a"], [], 0, []) == reading_digest(["a"], [], 0, []))
+        c("a reading with one more problem digests differently",
+          reading_digest(["a"], [], 0, []) != reading_digest(["a"], ["x"], 0, []))
+        c("the canonical form does not depend on the order the lists were built in",
+          reading_digest(["b", "a"], ["y", "x"], 2, [3, 1])
+          == reading_digest(["a", "b"], ["x", "y"], 2, [1, 3]))
+        c("a doctored digest is refused by the name of the field it is in",
+          any("published= digest" in x for x in credential_problems(
+              line.replace("published=", "published=0000", 1), readings, diffs)))
+        c("a line that claims agreement this copy does not find is refused on the agree field",
+          any("agree=" in x for x in credential_problems(
+              line.replace("agree=n/a", "agree=yes"), readings, diffs)))
+        c("a line that is not a credential at all is refused before any field is read",
+          credential_problems("orb-answer-check v1 rows=0", readings, diffs) != [])
     else:
         c("a directory that is not a repository writes nothing and says so",
           write_history(os.path.join(tmp, "x.json"), root=os.path.join(tmp, "nowhere"))[1] is None)
@@ -697,6 +797,10 @@ def main(argv=None):
                     help="fail if the published digest list has fallen behind git")
     ap.add_argument("--both", action="store_true",
                     help="judge the ledger under both sources of history and refuse to disagree")
+    ap.add_argument("--credential", action="store_true",
+                    help="with --both: print one line a stranger can recompute")
+    ap.add_argument("--check-credential", metavar="LINE",
+                    help="re-derive a credential line here and refuse every field that does not match")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args(argv)
     if a.selftest:
@@ -713,9 +817,17 @@ def main(argv=None):
         print("%s: %d version(s), newest %s %s sha256:%s" % (p, len(vers), vers[0][1],
                                                              vers[0][0][:12], vers[0][2]))
         return 0
+    if a.check_credential:
+        readings, diffs = two_readings(a.check_ledger or LEDGER, published=a.history or HISTORY)
+        bad = credential_problems(a.check_credential, readings, diffs)
+        for x in bad:
+            print("  REFUSED " + x)
+        print("credential check: %d field(s) refused; this copy re-derived %s"
+              % (len(bad), credential(readings, diffs)))
+        return 0 if not bad else 1
     if a.check_ledger and a.both:
         readings, diffs = two_readings(a.check_ledger, published=a.history or HISTORY)
-        for src, why, problems, n, unchecked in readings:
+        for src, why, problems, n, unchecked, _d in readings:
             for x in problems:
                 print("  BROKEN [%s] %s" % (src, x))
             print("ledger [%s]: %d row(s), %d problem(s), %d unchecked (%s)"
@@ -723,11 +835,15 @@ def main(argv=None):
         if len(readings) < 2:
             print("one source only: %s -- there is nothing to compare it with, which is not agreement"
                   % (readings[0][0] if readings else "neither"))
+            if a.credential:
+                print(credential(readings, diffs))
             return 0 if readings and not readings[0][2] else 1
         for x in diffs:
             print("  DISAGREE " + x)
         print("both readings: %d difference(s); %s" % (
             len(diffs), "they agree" if not diffs else "the two sources do not give the same answer"))
+        if a.credential:
+            print(credential(readings, diffs))
         bad = any(r[2] for r in readings) or diffs
         return 1 if bad else 0
     if a.check_ledger:

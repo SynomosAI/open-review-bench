@@ -173,3 +173,35 @@ line of work keeps finding in other people's checks. `selftest.yml` runs `--both
 `--check-history`, so a published list edited without `--write-history` fails in CI twice over: the
 drift gate names it as stale, and the two readings name the rows that would have been judged
 differently.
+
+## One line you can carry, and recompute without trusting us
+
+`--both` prints a verdict. A verdict is worth what the reader can check, so the same command can
+print one line that names the reading instead of asserting it:
+
+```
+python3 receipts/answer_receipt.py --check-ledger --both --credential
+  ->  orb-ledger-dual v1 rows=0 sources=2 agree=yes git=458f7b2871790cce published=458f7b2871790cce
+```
+
+Each digest is the sha256 of a canonical rendering of that reading — sorted keys, sorted lists, no
+spaces — so it does not depend on the order a dictionary happened to iterate in. `rows` is the count,
+`sources` is how many readings this copy could take, and `agree` is `yes`, `no` (with a `differences=`
+count) or `n/a`. The word `n/a` is the important one: `sources=1` is never printed as agreement.
+
+A reader who has the archive, and does not trust the line, runs:
+
+```
+python3 receipts/answer_receipt.py --check-credential "orb-ledger-dual v1 rows=0 ..."
+```
+
+which re-derives the line from the bytes in front of it and refuses every field that does not match,
+by name — `the git= digest is deadbeefdeadbeef in the line and 458f7b2871790cce when this copy
+re-derives it, so either the tree differs or the reading was not taken from these bytes`.
+
+The line is **copy-specific on purpose**, and this is where it earns its keep: a credential taken in
+an extracted archive says `sources=1 agree=n/a`, and checking it against a working copy that can read
+git is refused — `the line says agree=n/a and this copy finds agree=yes`, `the line has no git= field`.
+A line that travelled from the weaker copy to the stronger one cannot be passed off as the stronger
+one's evidence, and a line from the stronger copy is not a claim about what the archive could see.
+Both directions are refused by name rather than reconciled.
