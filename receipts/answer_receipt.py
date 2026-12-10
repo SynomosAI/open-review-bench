@@ -764,7 +764,57 @@ def shipped_entries(sheet=None):
     return rows
 
 
-def ship_archive(zip_path, log=None, sheet=None, tool=None, run=None):
+def archive_census(zip_path):
+    """The census version and commit the archive itself carries, or None when it carries none."""
+    import zipfile
+    try:
+        with zipfile.ZipFile(zip_path) as z:
+            inv = json.loads(z.read("publish/inventory.json").decode("utf-8"))
+    except (KeyError, OSError, ValueError, UnicodeDecodeError):
+        return None
+    return {"version": inv.get("version"), "commit": inv.get("commit"), "files": inv.get("files")}
+
+
+def tree_census(path=None):
+    """The census version and commit this tree names, or None when it cannot be read."""
+    p = path or CENSUS
+    try:
+        d = json.load(io.open(p, encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return {"version": d.get("version"), "commit": d.get("commit"), "files": d.get("files")}
+
+
+def census_problems(zip_path, census=None):
+    """Is the census inside the archive the census this tree names?
+
+    Round 85. The record says which file was published; it did not say which tree the file is a copy
+    of. A file can be published with every earlier check passing and still be one census behind the
+    tree it came from, and then the numbers a reader reads out of the archive are not the numbers the
+    tree is standing on. The archive carries `publish/inventory.json`; the tree names one too. If the
+    two versions differ, the file is a copy of some other tree, and it is refused before anything is
+    written. Returns a list of problems, empty when the two agree.
+    """
+    carried = archive_census(zip_path)
+    named = tree_census(census)
+    if carried is None:
+        return ["the archive carries no readable publish/inventory.json, so it cannot say which census "
+                "it holds; a file whose numbers cannot be located is not one this record can name"]
+    if named is None:
+        return ["this tree's census cannot be read, so the archive cannot be held against it"]
+    if carried["version"] != named["version"]:
+        return ["the archive holds census v%s, this tree names v%s: the file is a copy of a tree this "
+                "tree no longer is, and the counts a reader takes from it would be that tree's counts"
+                % (carried["version"], named["version"])]
+    if isinstance(carried.get("files"), int) and isinstance(named.get("files"), int) \
+            and carried["files"] != named["files"]:
+        return ["the archive holds census v%s counting %d files, this tree's v%s counts %d: same version "
+                "number, different tree" % (carried["version"], carried["files"],
+                                            named["version"], named["files"])]
+    return []
+
+
+def ship_archive(zip_path, log=None, sheet=None, tool=None, run=None, census=None):
     """Judge the archive, and only then write it into both lists. Returns (problems, line).
 
     Two lines are written from the same reading: the check line (`orb-archive-check v1`, whose sha256
@@ -774,6 +824,9 @@ def ship_archive(zip_path, log=None, sheet=None, tool=None, run=None):
     checked".
     """
     problems, facts = archive_problems(zip_path, run=run)
+    if problems:
+        return (problems, None)
+    problems = census_problems(zip_path, census)
     if problems:
         return (problems, None)
     raw = io.open(zip_path, "rb").read()
@@ -1260,7 +1313,7 @@ def selftest():
     # -- the archive is run by itself -------------------------------------------------------------
     import zipfile
 
-    def mkzip(names, tag="a", files=None, inv=True):
+    def mkzip(names, tag="a", files=None, inv=True, version=250):
         p = os.path.join(tmp, "arc-%s.zip" % tag)
         total = len(names) + (1 if inv else 0)
         with zipfile.ZipFile(p, "w") as z:
@@ -1269,7 +1322,8 @@ def selftest():
                            "orb-ledger-dual\n%s rows=0 sources=2 agree=yes git=aa published=bb\n" % CRED)
             if inv:
                 z.writestr("publish/inventory.json",
-                           json.dumps({"files": files if files is not None else total, "version": 249}))
+                           json.dumps({"files": files if files is not None else total,
+                                       "version": version}))
         return p
 
     def canned(dual_word="current in this copy's part", ledger_rc=0, rubber=False):
@@ -1326,9 +1380,9 @@ def selftest():
     sheet = os.path.join(tmp, "shipped.jsonl")
     cen = os.path.join(tmp, "inventory.json")
 
-    def census_at(n, names=()):
+    def census_at(n, names=(), version=250):
         io.open(cen, "w", encoding="utf-8").write(json.dumps(
-            {"files": n, "entries": {k: "x" for k in names}, "version": 250}))
+            {"files": n, "entries": {k: "x" for k in names}, "version": version}))
 
     census_at(_count(zp))
     probs, _l = record_problems(log=alog, sheet=sheet, census=cen)
@@ -1350,11 +1404,21 @@ def selftest():
       any("0123456789abcdef" in x and "fedcba9876543210" in x for x in probs))
 
     # -- round 84: the record has to name a file that was published -------------------------------
-    pr_shipped, line_shipped = ship_archive(zp, log=alog, sheet=sheet, run=canned())
+    # -- round 85: and that file has to carry the census this tree names ---------------------------
+    zp_ship = mkzip(["receipts/answer_receipt.py", "outward/ledger-dual.txt"], "shipok")
+    census_at(_count(zp_ship))
+    pr, _l = ship_archive(mkzip(["receipts/answer_receipt.py", "outward/ledger-dual.txt"], "old", version=249),
+                          log=alog, sheet=sheet, run=canned(), census=cen)
+    c("an archive whose own census is an older version is refused before anything is written",
+      pr != [] and any("v249" in x and "v250" in x for x in pr) and not shipped_entries(sheet))
+    pr, _l = ship_archive(zp_ship, log=alog, sheet=sheet, run=canned(), census=os.path.join(tmp, "nocen.json"))
+    c("an archive that agrees with a tree whose census cannot be read is refused, not assumed right",
+      pr != [] and any("cannot be read" in x for x in pr))
+    pr_shipped, line_shipped = ship_archive(zp_ship, log=alog, sheet=sheet, run=canned(), census=cen)
     ent = shipped_entries(sheet)[-1] if shipped_entries(sheet) else {}
     c("shipping checks the archive and publishes it with the full digest, not the 16-character prefix",
       pr_shipped == [] and line_shipped and len(ent.get("sha256") or "") == 64
-      and ent.get("name") == os.path.basename(zp) and ent.get("files") == _count(zp))
+      and ent.get("name") == os.path.basename(zp_ship) and ent.get("files") == _count(zp_ship))
     probs, line = record_problems(log=alog, sheet=sheet, census=cen)
     c("a record whose archive is published with the same digest and whose count meets the census is "
       "current", probs == [])
@@ -1363,28 +1427,32 @@ def selftest():
       any("nothing.jsonl" in x for x in probs))
     os.rename(sheet, sheet + ".keep")
     io.open(sheet, "w", encoding="utf-8").write(
-        json.dumps({"name": "some-other-build.zip", "files": _count(zp),
-                    "bytes": os.path.getsize(zp), "sha256": "0" * 64}) + "\n")
+        json.dumps({"name": "some-other-build.zip", "files": _count(zp_ship),
+                    "bytes": os.path.getsize(zp_ship), "sha256": "0" * 64}) + "\n")
     probs, _l = record_problems(log=alog, sheet=sheet, census=cen)
     c("a record naming an archive the published list does not hold is refused, and the refusal names "
       "what the list does hold", any("some-other-build.zip" in x for x in probs))
     io.open(sheet, "w", encoding="utf-8").write(
-        json.dumps({"name": os.path.basename(zp), "files": _count(zp),
-                    "bytes": os.path.getsize(zp), "sha256": "f" * 64}) + "\n")
+        json.dumps({"name": os.path.basename(zp_ship), "files": _count(zp_ship),
+                    "bytes": os.path.getsize(zp_ship), "sha256": "f" * 64}) + "\n")
     probs, _l = record_problems(log=alog, sheet=sheet, census=cen)
     c("the same name with a different digest is refused: the published file is not the file the "
       "record read", any("not the file this record read" in x for x in probs))
     os.replace(sheet + ".keep", sheet)
-    census_at(_count(zp) + 3)
+    census_at(_count(zp_ship) + 3)
     probs, _l = record_problems(log=alog, sheet=sheet, census=cen)
     c("a record whose count disagrees with the census is refused, with both numbers named",
       any("census names" in x for x in probs))
-    census_at(_count(zp))
+    census_at(_count(zp_ship))
     os.remove(cen)
     probs, _l = record_problems(log=alog, sheet=sheet, census=cen)
     c("with no census the count is refused rather than called unchecked",
       any("cannot be read" in x for x in probs))
-    census_at(_count(zp))
+    census_at(_count(zp_ship))
+    tally = os.path.join(tmp, "tally.json")
+    io.open(tally, "w", encoding="utf-8").write(json.dumps({"files": 4, "version": 250}))
+    c("and the same two numbers over a census that counts a different tree is refused by name",
+      any("same version" in x for x in census_problems(zp_ship, tally)))
     bad_zip = mkzip(["receipts/answer_receipt.py", "outward/ledger-dual.txt"], "bad", files=2)
     before = len(shipped_entries(sheet))
     pr, ln = ship_archive(bad_zip, log=alog, sheet=sheet, run=canned())

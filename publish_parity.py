@@ -393,6 +393,14 @@ EXEMPT = (
     "uc30/uc30_report.json",   # written by the uc30 check on every run
     "import/report_*.md",      # written by the import planner on every run
     "**/__pycache__/*",        # interpreter cache, already gitignored
+    # The two files that record checks of a shipped archive. Round 85: `--ship-archive` writes a line
+    # about the file it just published, and the record line names that file's digest -- so a census
+    # taken after the ship would have to name the line, which changes the file, which changes the
+    # digest the line is about. The archive solves the same recursion by leaving these two files out;
+    # parity solves it by exempting their bytes and asking git whether they are the frozen file plus
+    # appended lines, so a rewrite or a deletion is still refused.
+    "outward/archive-checks.jsonl",
+    "outward/shipped-archives.jsonl",
 )
 
 
@@ -760,6 +768,35 @@ def reports_append_only(inv: dict, root: Path | None = None) -> dict | None:
     return {"lines": added, "problems": problems}
 
 
+def records_append_only(inv: dict, root: Path | None = None) -> dict | None:
+    """The two archive records against the copies the inventory commit holds.
+
+    Exempt from the byte comparison, not from being read: each of them has to be the frozen file plus
+    appended lines. None when that commit is not in this history.
+    """
+    root = Path(root or ROOT)
+    out = {"lines": 0, "problems": []}
+    seen = False
+    for rel in ("outward/archive-checks.jsonl", "outward/shipped-archives.jsonl"):
+        frozen = subprocess.run(["git", "-C", str(root), "cat-file", "blob",
+                                 "%s:%s" % (inv["commit"], rel)],
+                                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        if frozen.returncode != 0:
+            continue
+        seen = True
+        try:
+            now = (root / rel).read_bytes().replace(b"\r\n", b"\n")
+        except OSError:
+            out["problems"].append("%s is in the inventory and not in the tree" % rel)
+            continue
+        base = frozen.stdout.replace(b"\r\n", b"\n")
+        problems = append_only(base, now)
+        out["problems"].extend("%s: %s" % (rel, p) for p in problems)
+        if not problems:
+            out["lines"] += now[len(base):].count(b"\n")
+    return out if seen else None
+
+
 def report(res: dict, inv: dict, root: Path | None = None,
            require_reproduce: bool = False) -> int:
     ok = not (res["unpublished"] or res["missing"] or res["changed"])
@@ -826,6 +863,18 @@ def report(res: dict, inv: dict, root: Path | None = None,
         for line in rf["problems"][:10]:
             print("    " + line)
         if rf["problems"]:
+            ok = False
+    ar = records_append_only(inv, root)
+    if ar is None:
+        print("  whether the archive records only grew cannot be checked here: commit %s is not in this "
+              "history" % inv["commit"][:7])
+    else:
+        print("  the archive records only grew since the freeze: "
+              + ("no" if ar["problems"] else "yes")
+              + ("" if ar["problems"] else f" ({ar['lines']} line(s) appended after it)"))
+        for line in ar["problems"][:10]:
+            print("    " + line)
+        if ar["problems"]:
             ok = False
     try:
         raw = (Path(root or ROOT) / "publish" / "inventory.json").read_bytes()
@@ -1029,6 +1078,19 @@ def selftest() -> int:
         res = compare(local, inv)
         check("identical tree reports no difference",
               not (res["unpublished"] or res["missing"] or res["changed"]))
+
+        # Round 85: the two archive records are exempt from the byte comparison, because a line that
+        # records a published digest cannot be inside the tree that digest is taken of. They are not
+        # exempt from existing, so one that was deleted is still caught.
+        recs = {"outward/archive-checks.jsonl": "x", "outward/shipped-archives.jsonl": "y"}
+        inv2 = dict(inv, entries=dict(local, **recs))
+        res = compare(dict(local, **{k: "changed " + v for k, v in recs.items()}), inv2)
+        inv3 = dict(inv2, entries=dict(inv2["entries"], **{"outward/other.jsonl": "old"}))
+        check("the archive records are exempt from the byte comparison, and the exemption is by name "
+              "rather than by pattern, so it cannot swallow another file",
+              res["changed"] == [] and
+              compare(dict(local, **{"outward/other.jsonl": "changed"}), inv3)["changed"]
+              == ["outward/other.jsonl"])
 
         (root / "b.md").write_bytes(b"not pushed\n")
         res = compare(walk_tree(root), inv)

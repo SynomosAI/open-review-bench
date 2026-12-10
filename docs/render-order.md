@@ -2470,3 +2470,44 @@ What this still cannot do: it proves the file **in the record** passed, and that
 list** is the one the record read. It does not prove that the file a reader downloaded is either one --
 a reader holding a zip has to compare the sha256 themselves, and the tree now gives them a value to
 compare against, which is the most a file in a repository can do for a file outside it.
+
+### §85 · The file has to hold the tree's own census, not one behind it
+
+Round 84 ended with a sentence that was honest and useless: the archive it delivered carried census
+v259, the tree was on v261, and nothing refused it. A reader who opened that zip and read `files: 742`
+out of it was reading a number from a tree the repository no longer was. The record said *which file*
+was published; it did not say *which tree the file is a copy of*.
+
+`--ship-archive` now refuses that, before it writes anything. The archive carries
+`publish/inventory.json`; the tree carries one too. Two questions, and both are refusals:
+
+- **different version** — `the archive holds census v259, this tree names v261: the file is a copy of a
+  tree this tree no longer is, and the counts a reader takes from it would be that tree's counts`;
+- **same version, different count** — `same version number, different tree`.
+
+And an archive that carries no readable census is refused by the same gate rather than being shipped
+with the number unlocated.
+
+The second half of this round was the thing that makes the first half usable. A ship writes two lines
+into `outward/archive-checks.jsonl` and `outward/shipped-archives.jsonl`, and until now every such line
+made `publish_parity` report `changed`, which meant a census after every ship — the recursion again:
+the census would have to name a line that changes the file that line is about. So the two record files
+joined parity's exempt list. Exempt from **what**, exactly, is the point:
+
+- exempt from the byte comparison, because being different after a run is the definition of fresh;
+- **not** exempt from being read. `records_append_only()` asks git whether each of them is the frozen
+  file plus appended lines, and refuses a rewrite or a deletion. The exemption is by name, not by
+  pattern, so it cannot swallow a file that merely looks like a log.
+
+Measured, on this round's real work: **one** census freeze, against three in round 84 and six in round
+83. The three freezes of round 84 were not laziness; two of them were this recursion being paid in
+cash each time.
+
+Self-test: `answer_receipt.py` 95 -> **98** (older census refused with both numbers named; a tree whose
+census cannot be read refused rather than assumed; the same version over a different count refused by
+name), `publish_parity.py` 46 -> **47**.
+
+What it cannot do: this gate compares the archive against the census **on the machine that shipped it,
+at the moment it shipped**. It does not travel. A reader holding the zip can make the same comparison
+by hand — the zip's `publish/inventory.json` against the tree they fetched — and that is the only form
+this check can take outside the repository.

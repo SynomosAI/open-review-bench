@@ -304,3 +304,17 @@ of the archive by name, because writing the line changes the file that the line 
 
 What it cannot do: prove that the zip a reader downloaded is the file in the list. The list gives the
 reader a value to compare against; the comparison is theirs to run.
+
+## And the file holds the tree's own census
+
+`--ship-archive` refuses an archive whose `publish/inventory.json` names a different census version
+than the tree's -- or the same version over a different file count, or no census at all. It refuses
+before writing anything, so a shipped line always describes a file that is a copy of this tree.
+
+The two record files are exempt from `publish_parity`'s byte comparison, because a line that records a
+shipped digest cannot be inside the tree that digest is taken of. They are not exempt from being read:
+`records_append_only` asks git whether each is the frozen file plus appended lines, so a rewrite or a
+deletion is still refused.
+
+What it cannot do: run the comparison on the reader's machine. A reader holding the zip can compare its
+`publish/inventory.json` against the tree they fetched, and that is the whole check outside the repo.

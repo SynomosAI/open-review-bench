@@ -6222,6 +6222,22 @@
           "why": "round 84 changed answer_receipt.py; the review now covers --ship-archive and the count against the census"
         }
       ]
+    },
+    {
+      "id": "R138",
+      "outcome": "O4",
+      "deliverable": "receipts/answer_receipt.py",
+      "command": "python3 receipts/answer_receipt.py --ship-archive <zip>",
+      "requirement": "A file can be published with every earlier check passing and still be one census behind the tree it came from, and then the numbers a reader takes out of it are that other tree's numbers. `--ship-archive` refuses, before writing anything, an archive whose `publish/inventory.json` names a different census version than this tree's, the same version over a different file count, or no readable census at all, naming both numbers in the refusal. So that this gate does not itself force a census after every ship, the two record files are exempt from `publish_parity`'s byte comparison -- a line recording a shipped digest cannot be inside the tree that digest is taken of -- while remaining subject to an append-only check that asks git whether each is the frozen file plus appended lines, so a rewrite or a deletion is refused and the exemption is by name rather than by pattern. What this cannot prove is stated with it: that the comparison ran on the reader's machine against the tree the reader fetched",
+      "review_scope": "answer_receipt.py self-test 98/98, three of them on the census gate (an archive one version behind is refused with both numbers and nothing is written; a tree whose census cannot be read is refused rather than assumed right; the same version over a different count is refused by name), and publish_parity.py 47/47, one on the exemption (the two record files are exempt from the byte comparison, and the exemption is by name so it cannot swallow a neighbouring log). The same gates run in `selftest.yml` on every push. No one outside this machine has run them",
+      "task": "hold the shipped archive against the census this tree names, and stop paying a freeze per ship",
+      "status": "done",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine: 98/98 and 47/47 self-checks; this round's archive was built after the freeze and shipped by `--ship-archive`, which passed the census gate, and `--check-archive-record` then printed `current`. Freezes this round: one",
+      "verified_on": null,
+      "reviewed_on": "2026-12-11",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "history": []
     }
   ],
   "verdicts": [

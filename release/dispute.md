@@ -870,3 +870,14 @@ sha256. `--check-archive-record` now refuses a record whose archive is not publi
 digest and byte length, and a file count that disagrees with the census. The two record files are
 excluded from the archive by name, because a file cannot carry the digest of itself. Self-test 95/95.
 What it cannot do: prove that the file a reader downloaded is the file in the list.
+
+
+#### §85 · The archive holds the census this tree names
+
+`--ship-archive` refuses, before writing anything, an archive whose `publish/inventory.json` names a
+different census version than the tree's, or the same version over a different file count, or no census
+at all. The two record files became exempt from `publish_parity`'s byte comparison -- because a line
+recording a shipped digest cannot sit inside the tree that digest is taken of -- while staying subject
+to an append-only check that asks git for `frozen + appended lines`. Measured: one census freeze this
+round, against three and six in the two before. Self-test 98/98 and 47/47. What it cannot do: the
+comparison happens on the shipping machine; a reader holding the zip has to run it by hand.

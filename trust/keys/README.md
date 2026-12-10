@@ -520,3 +520,8 @@ anything about whether the list itself is honest — it is edited by the same pe
 #### §84 · 记录点名文件，文件发布，文件数对 census
 
 `--ship-archive ZIP` 先跑归档检查，只有通过才写 `orb-archive-check v1` 行，并往 `outward/shipped-archives.jsonl` 写一条带文件名、文件数、字节数、完整 sha256 的条目。`--check-archive-record` 现在拒绝「归档未以同一摘要和字节数发布」以及「文件数与 census 不符」。两个记录文件按名排除在归档外，因为文件不能包含关于自己摘要的记录。自检 95/95。做不到的：证明读者下载的那件就是清单里那件。
+
+
+#### §85 · 归档带着这棵树点名的 census
+
+`--ship-archive` 在写任何东西之前，先拒绝「归档里的 `publish/inventory.json` 版本与树上不同」「同版本但文件数不同」「完全没有 census」三种情况。两个记录文件从 `publish_parity` 的字节比对里豁免——因为记录某个已发摘要的行不能待在那个摘要所在的树里——但仍受「只增」校验约束，由 git 判断是不是「冻结那份＋追加的行」。量到的：这一轮只冻一次 census，前两轮分别是三次和六次。自检 98/98、47/47。做不到的：比较发生在发货那台机器上，拿着 zip 的读者得自己跑一次。
