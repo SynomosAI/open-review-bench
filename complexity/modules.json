@@ -320,7 +320,7 @@
     "O4"
    ],
    "purpose": "converge.py holds the render order in one list, each step paired with the reason it sits where it does, and refuses the plan outright when the manifest is not last, when a step appears twice, when a step has no reason, or when a script that reads the acceptance report and writes is neither a step nor listed with a reason for not being one. --plan prints the order with those reasons; --check runs each step's read-only form and stops at the first disagreement, naming the steps it did not reach; --run executes each step's writer in the same order and stops at the first failure, naming what was not run. It does not commit, does not freeze the census and does not re-freeze core assets, because those act on a commit and a command that renders and commits at once leaves no moment where a reader can see the tree in between. Its self-test injects a failing step, a step with no writer, and a reader taken out of the plan",
-   "why_here": "Every derived file in this repository is rendered by a script, and the scripts are not independent: the manifest records the bytes of the others, the IP matrix counts files with git ls-files, the diagnosis reads page counts that panorama and outward write. Three rounds running that order lived in a head and was wrong — round 21 rendered the manifest before diagnose and trust, round 22 rendered the IP matrix before its files were committed — and each time CI went red on a difference an ordered command would have removed. A dependency that is remembered is a dependency that will be forgotten, and the failure surfaces as a red run rather than as a missing check",
+   "why_here": "Every derived file in this repository is rendered by a script, and the scripts are not independent: the manifest records the bytes of the others, the IP matrix counts files with git ls-files, the diagnosis reads page counts that panorama and outward write. Three rounds running that order lived in a head and was wrong \u2014 round 21 rendered the manifest before diagnose and trust, round 22 rendered the IP matrix before its files were committed \u2014 and each time CI went red on a difference an ordered command would have removed. A dependency that is remembered is a dependency that will be forgotten, and the failure surfaces as a red run rather than as a missing check",
    "contracts": [
     "python converge.py --selftest"
    ],
@@ -553,6 +553,19 @@
    "why_here": "",
    "contracts": [],
    "covered": false
+  },
+  {
+   "id": "four_value.py",
+   "path": "four_value.py",
+   "kind": "script",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "four-value receiver adjudication: ALLOW / REFUSE / NOT EVALUABLE / STALE, with STALE kept separate because the receiver's next action differs",
+   "why_here": "the receiver decision the bench exists to make determinable",
+   "contracts": [
+    "python3 four_value.py --selftest"
+   ],
+   "covered": true
   },
   {
    "id": "gaming",
@@ -1614,6 +1627,64 @@
    "why_here": "bilingual drift check",
    "contracts": [
     "python zh_drift.py"
+   ],
+   "covered": true
+  },
+  {
+   "id": "report_skeleton.py",
+   "path": "report_skeleton.py",
+   "kind": "script",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "receipt analysis report skeleton: classify failures to silent-failure ids, human verdict required",
+   "why_here": "automation collects and classifies; judgment stays human",
+   "contracts": [
+    "python3 report_skeleton.py --selftest"
+   ],
+   "covered": true
+  },
+  {
+   "id": "angles.py",
+   "path": "angles.py",
+   "kind": "script",
+   "requirements": [],
+   "outcomes": [
+    "O3"
+   ],
+   "purpose": "multi-angle review layer",
+   "why_here": "document angles before receiver adjudication",
+   "contracts": [
+    "python3 angles.py --selftest"
+   ],
+   "covered": true
+  },
+  {
+   "id": "jewel_fixture.py",
+   "path": "jewel_fixture.py",
+   "kind": "script",
+   "requirements": [],
+   "outcomes": [
+    "O3"
+   ],
+   "purpose": "Jewel three-branch fixture",
+   "why_here": "external scenario",
+   "contracts": [
+    "python3 jewel_fixture.py --selftest"
+   ],
+   "covered": true
+  },
+  {
+   "id": "lag_tests.py",
+   "path": "lag_tests.py",
+   "kind": "script",
+   "requirements": [],
+   "outcomes": [
+    "O3"
+   ],
+   "purpose": "revocation lag clock TTL",
+   "why_here": "permanent tests",
+   "contracts": [
+    "python3 lag_tests.py --selftest"
    ],
    "covered": true
   }
