@@ -264,3 +264,15 @@ find this README first to learn the thing that matters most about it: the digest
 two digests are equal — and that equality says the readings agree, not that either source is honest.
 The file also records how many sources the copy that wrote it could read, so a line taken in an
 archive cannot be mistaken for a line taken in a working copy.
+
+The count is read, not typed. Before anything is extracted, the archive's real file count is held
+against the `files` that `publish/inventory.json` names -- the number the freeze wrote:
+
+```
+FAIL archive -- 738 file(s), census v249 names 739
+  REFUSED the archive holds 738 file(s) and census v249 names 739: a file is missing
+```
+
+Fewer files is a missing file; more is a file the census does not know about. An archive with no census
+file is refused before the count can be reported as unchecked, because "I could not tell how many files
+there should be" is exactly the state that lets one go missing.

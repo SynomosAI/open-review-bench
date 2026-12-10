@@ -824,3 +824,11 @@ this copy's part`, admitting which fields it cannot derive -- and then doctors t
 `published=` digest, each of which the copy must refuse. A check inside the archive that passes a
 doctored line is reported as a rubber stamp. Both commands run in CI, so the artifact a reader gets is
 the artifact that was tested.
+
+
+#### §82 · The count comes from the census
+
+`--check-archive` reads `publish/inventory.json` out of the archive and holds the real file count
+against the `files` the census named: fewer is `a file is missing`, more is `a file the census does not
+know about`, and neither is an improvement. Proven on a real copy of this round's archive with one
+answer deleted: 738 against 739, refused by name.

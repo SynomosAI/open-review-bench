@@ -624,8 +624,28 @@ def archive_problems(path, run=None, keep=None):
         for need in ("receipts/answer_receipt.py", "outward/ledger-dual.txt"):
             if need not in names:
                 problems.append("the archive has no %s, so it cannot check itself" % need)
+        # The count is not ours to choose. `publish/inventory.json` is the file the census wrote, and
+        # it names how many files the frozen tree had; an archive holding a different number is not a
+        # smaller or a tidier archive, it is a different tree, and the reader has no way to tell.
+        try:
+            inv = json.loads(z.read("publish/inventory.json").decode("utf-8"))
+            named, version = int(inv.get("files") or 0), inv.get("version")
+        except KeyError:
+            problems.append("the archive has no publish/inventory.json, so there is nothing to hold "
+                            "its file count against and a missing file would go unseen")
+            named, version = 0, None
+        except (ValueError, UnicodeDecodeError) as e:
+            problems.append("publish/inventory.json in the archive cannot be read (%s), so the count "
+                            "is unchecked" % str(e)[:80])
+            named, version = 0, None
+        if named and len(names) != named:
+            problems.append("the archive holds %d file(s) and census v%s names %d: %s"
+                            % (len(names), version, named,
+                               "a file is missing" if len(names) < named else "there is a file the "
+                               "census does not know about"))
         if problems:
-            return (problems, [("archive", False, "%d file(s)" % len(names))])
+            return (problems, [("archive", False, "%d file(s), census v%s names %d"
+                                % (len(names), version, named))])
         tmp = tempfile.mkdtemp(prefix="orb-archive-")
         try:
             z.extractall(tmp)
@@ -1046,12 +1066,16 @@ def selftest():
     # -- the archive is run by itself -------------------------------------------------------------
     import zipfile
 
-    def mkzip(names, tag="a"):
+    def mkzip(names, tag="a", files=None, inv=True):
         p = os.path.join(tmp, "arc-%s.zip" % tag)
+        total = len(names) + (1 if inv else 0)
         with zipfile.ZipFile(p, "w") as z:
             for n in names:
                 z.writestr(n, "x\n" if not n.endswith("ledger-dual.txt") else
                            "orb-ledger-dual\n%s rows=0 sources=2 agree=yes git=aa published=bb\n" % CRED)
+            if inv:
+                z.writestr("publish/inventory.json",
+                           json.dumps({"files": files if files is not None else total, "version": 249}))
         return p
 
     def canned(dual_word="current in this copy's part", ledger_rc=0, rubber=False):
@@ -1087,6 +1111,15 @@ def selftest():
     probs, _f = archive_problems(os.path.join(tmp, "nope.zip"), run=canned())
     c("a path that is not there is refused, and a file that is not a zip is refused by name",
       probs != [] and archive_problems(good + ".txt", run=canned())[0] != [])
+    probs, _f = archive_problems(mkzip(["receipts/answer_receipt.py", "outward/ledger-dual.txt"], "short", files=99), run=canned())
+    c("an archive with fewer files than the census names is refused: a missing file is a different tree",
+      any("a file is missing" in x for x in probs))
+    probs, _f = archive_problems(mkzip(["receipts/answer_receipt.py", "outward/ledger-dual.txt"], "extra", files=2), run=canned())
+    c("an archive with a file the census does not name is refused too, not called a bonus",
+      any("does not know about" in x for x in probs))
+    probs, _f = archive_problems(mkzip(["receipts/answer_receipt.py", "outward/ledger-dual.txt"], "noinv", inv=False), run=canned())
+    c("an archive with no census file is refused before the count can be called unchecked",
+      any("inventory.json" in x for x in probs))
     zp, n, bad = make_archive(os.path.join(tmp, "made.zip"))
     with zipfile.ZipFile(zp) as z:
         names = z.namelist()

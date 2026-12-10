@@ -2305,3 +2305,26 @@ report, because that is what it would be.
 Both commands run in `selftest.yml` on every push. The number this round can be held to is that the
 artifact a reader gets is the artifact that was tested, in the state it will be read in -- not a tree
 that merely resembles it.
+
+### §82 · The count is the census's, not the packer's
+
+Round 81 let the archive judge itself, and left one number ungoverned: how many files are in it. That
+number was typed by whoever ran the packer. A tree with one answer missing packs into a smaller archive
+that passes every other check, because nothing in the archive knows what it should have contained.
+
+So the count is now read, not chosen. `--check-archive` opens the archive, reads
+`publish/inventory.json` -- the census file the freeze wrote -- and holds the archive's real file count
+against the `files` that file names, before extracting anything:
+
+```
+FAIL archive -- 738 file(s), census v249 names 739
+  REFUSED the archive holds 738 file(s) and census v249 names 739: a file is missing
+```
+
+Fewer is `a file is missing`; more is `there is a file the census does not know about`. Neither is
+called an improvement: an archive with a different count is a different tree, and a reader inside it
+cannot tell. An archive that carries no census file, or one whose census cannot be read, is refused
+before the count can be quietly reported as unchecked.
+
+This is round 29's rule applied one level out: a number that describes a tree has to be taken from the
+instrument that froze the tree, not from the hand that packed it.

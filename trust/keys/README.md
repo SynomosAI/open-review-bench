@@ -495,3 +495,8 @@ anything about whether the list itself is honest — it is edited by the same pe
 #### §81 · 压缩包是被检查的对象，不是产物
 
 `--make-archive` 写我们真正发的那份（受管文件，不含 `.git`）；`--check-archive` 把它解到没有 `.git` 的目录，让这份拷贝判自己——发布行必须回 `current in this copy's part` 并点名它推不出的字段——再把行数与 `published=` 摘要各改一次，两次都必须被这份拷贝拒。压缩包里的检查若放过了被改的行，直接报为橡皮章。两条命令都进 CI，所以读者拿到的那一件就是被测试过的那一件。
+
+
+#### §82 · 数量取自 census
+
+`--check-archive` 从包里读出 `publish/inventory.json`，用它点名的 `files` 对包里真实的文件数：少了叫「缺一个文件」，多了叫「census 不知道的文件」，两种都不叫改进。本轮实测：把本轮归档里的一个答案删掉，738 对 739，被点名拒绝。

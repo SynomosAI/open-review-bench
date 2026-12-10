@@ -5906,6 +5906,22 @@
           "why": "round 81: the archive gate added (--make-archive / --check-archive); self-test 77/77"
         }
       ]
+    },
+    {
+      "id": "R134",
+      "outcome": "O4",
+      "deliverable": "receipts/answer_receipt.py",
+      "command": "python3 receipts/answer_receipt.py --check-archive OUT",
+      "requirement": "The archive's file count is not ours to choose: it is the number the census wrote. `--check-archive` reads `publish/inventory.json` out of the archive before extracting anything and holds the archive's real file count against the `files` the census names. Fewer files is refused as `a file is missing`; more is refused as `there is a file the census does not know about` -- neither is called tidier, because an archive with a different count is a different tree and the reader has no way to tell from inside it. An archive with no `publish/inventory.json`, or one whose census file cannot be read, is refused before the count can be quietly called unchecked. The refusal names both numbers and the census version, so the person who built the archive knows which of the two to fix",
+      "review_scope": "answer_receipt.py self-test 80/80, three of them on the count: an archive with fewer files than the census names is refused; one with a file the census does not name is refused too; one with no census file is refused before the count can be called unchecked. Run for real: this round's archive was built, one published answer was removed from a copy of it, and `--check-archive` refused that copy with `the archive holds 738 file(s) and census v249 names 739: a file is missing` while the untouched file reported 4 facts, 0 refused",
+      "task": "make the file count a gate instead of a number someone typed",
+      "status": "done",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine: 80/80 self-checks; the shipped archive reports 4 facts, 0 refused, and a copy of it with one answer file deleted reports 1 refused. The same commands run in `selftest.yml` on every push. No one outside this machine has run either",
+      "verified_on": null,
+      "reviewed_on": "2026-12-11",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "history": []
     }
   ],
   "verdicts": [
