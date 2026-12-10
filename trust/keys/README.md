@@ -362,3 +362,22 @@ seventh field needs no new key material: it is one more string inside the messag
 signs. A verifier written against the six-field message would refuse these answers by name rather than
 verify them against a rule the record never claimed -- which is the intended behaviour, and the reason the
 record publishes its shape at all.
+
+## Round 72: the public key is now enough to judge one answer
+
+Until this round, checking an answer took two keys' worth of context and a checkout: the digest comes from
+the page line, the message from the row, the revocation state from a table beside the key. Round 72 adds
+`verify.py --answer <file> --key <pub>`, and the key is now the only thing you need besides the answer.
+
+Nothing new is signed, so no new key material is needed. The revocation check reuses the same table
+(`revocations.json` beside the public key), and its two kinds keep their meaning: `compromised` voids
+everything the key ever signed; `retired` only voids what is dated after the retirement. An entry with a
+kind this verifier does not know is treated as a refusal, not a pass — a table that says something
+unexpected is a table you cannot read.
+
+One consequence worth stating plainly: the reader holding the answer and the key still cannot learn that
+the quoted row was ever on the page. That is a claim about committed history, and it needs the repository.
+This mode answers the narrower question honestly instead of blurring the two.
+
+Self-tests 84/84. A live answer built from the `690ef959ec4c` row and signed with the report key verified
+from outside the tree with ten facts and zero refused.

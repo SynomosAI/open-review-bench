@@ -1836,3 +1836,44 @@ lines across the page's history in 2.0 seconds, the row for `690ef959ec4c` prese
 
 Self-tests 115 -> 126, `release/dispute.py` 92,671 characters, and the ledger still empty -- which is the
 honest state of a door nobody has walked through, and the reason all of this is UNVERIFIED.
+
+## Round 72: the answer can be judged without the tree
+
+Round 71 made an answer quote the row it answered. The check, though, lived in `release/dispute.py` and
+read the page: the digest, the row and the seven fields all came out of the repository. A reader who
+receives one answer, one public key and nothing else — the reader this whole line of work is for — still
+could not tell a real answer from a well-formatted one.
+
+`offline_verifier/verify.py` grows a third mode: `--answer <file> --key <pub>`. It opens the answer file,
+the quoted bytes inside it, and the key. No repository, no git, no page. It returns ten facts:
+
+- the file parses as json;
+- it quotes a row;
+- the quoted bytes hash to the `quoted_row_sha256` it carries;
+- the quoted line has the shape of a refusing row: a leading eight-to-twelve-hex cell and `not placed`;
+- the row is about the commit the credential names (`refusal <sha12>`);
+- the seven-field message rebuilt inside this file covers seven fields;
+- the answer names the key it was given;
+- it names the seven fields it is signed over;
+- the signature holds over that message;
+- the key was not revoked on the day it signed, from `revocations.json` beside the key.
+
+`row_digest(line)` — sha256 of the trimmed bytes, first sixteen hex — is written again in this file rather
+than imported from `release/dispute.py`. That is on purpose and it has a price: the two implementations
+must be kept in step by hand. This round the field order was copied, not assumed, because a silently
+diverging pair would make the "second implementation" claim false while both files still looked right.
+
+What this mode cannot do is say the row was ever on the page. That is a question about history, and this
+is the mode for readers who do not have the history. It says so in its own docstring rather than letting
+a green run imply more than it checked.
+
+Self-tests 75 -> 84. The nine new cases build a refusal row and a key here, sign the answer, then refuse
+it one way at a time: a digest not over the bytes, no digest, a signature that does not hold, a quote that
+is not a refusing line, another commit's credential, a key revoked as compromised, a file that is not
+json — plus the accepting case, so the mode cannot pass by refusing everything. Two polarity bugs in the
+revocation fact were found by these cases, not by reading the code: `revoked()` returns `(ok, why)` and the
+fact first read it as `(bad, why)`, which failed every honest answer.
+
+One live run outside the tree: the `690ef959ec4c` line as it stands in `publish/explain.md`, signed with
+the report key, checked from `C:\Windows\Temp` — ten facts, zero refused. `release/dispute.py` 92,671
+characters, `verify.py` 84/84, ledger still empty, verdict still UNVERIFIED.

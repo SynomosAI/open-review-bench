@@ -670,3 +670,25 @@ answered. Reading the current file would fail the honest answer and pass an inve
 
 The ledger is still empty, so the widening of the signed shape cost nothing: no answer has ever been
 signed, and the seventh field is a rule waiting for its first case.
+
+## Round 72: what a reader without the repository can still check
+
+The dispute script is the writer here: it builds the seven-field message, signs it, and checks the answer
+against every committed version of the page. Someone who receives a single answer does not have any of
+that. This round gives that reader a smaller judge, in `offline_verifier/verify.py --answer`, which reads
+the answer file, the bytes it quotes, and the public key, and returns ten facts.
+
+The interesting part is what it deliberately does not do. It does not read the page, so it cannot tell you
+the row was ever placed; it can only tell you the row has the shape the page states, that its bytes match
+the digest beside them, and that the signature covers the message this file rebuilt from the row. The
+docstring says which question it is not answering, because a checker that quietly checks less than the
+reader assumes is worse than no checker.
+
+Two implementations now hash the same line the same way: `release/dispute.py` and
+`offline_verifier/verify.py`. Neither imports the other, and the cost is exactly what it sounds like —
+this round found that the digest and the seven-field order had to be copied by hand, and the self-tests
+now hold both copies to the same answers. A green pair that agrees because one borrowed the other's
+reasoning would prove nothing; a pair held in step by eight shared cases proves a little.
+
+Self-tests 84/84, one live answer checked outside the tree with ten facts and zero refused, and the ledger
+still has never carried a signature.
