@@ -207,6 +207,15 @@ GRANDFATHERED = {
         "depended on behind, and the third is the tree that ships. Recorded rather than forgiven, because "
         "the first cause is this round's subject and the second is the reason round 81 starts by emitting "
         "before it freezes",
+    81: "this round froze the census twice, v248 at dfdb1a8c and then v249 at 13d7e4ac, and the second "
+        "freeze is structural rather than a mistake. The reading that counts unnumbered commits has to "
+        "say which census opened and which closed each interval, so it can only be taken after the "
+        "census it must name -- but taking it changes a file, so the tree the first census described is "
+        "no longer the tree. v248 was correct about the tool and wrong about the reading; v249 is the "
+        "tree that ships. This is round 67's shape from the other side: there the count moved because "
+        "freezing changed the ledger, here because the reading must quote the freeze. It is recorded "
+        "rather than hidden, and it is why the reading is now emitted between the two freezes and not "
+        "before the first",
 }
 
 # A second table, for the other gate. The census table above excuses a round that froze twice; this one
