@@ -1669,6 +1669,21 @@
     "python3 jewel_fixture.py --selftest"
    ],
    "covered": true
+  },
+  {
+   "id": "lag_tests.py",
+   "path": "lag_tests.py",
+   "kind": "script",
+   "requirements": [],
+   "outcomes": [
+    "O3"
+   ],
+   "purpose": "revocation lag clock TTL",
+   "why_here": "permanent tests",
+   "contracts": [
+    "python3 lag_tests.py --selftest"
+   ],
+   "covered": true
   }
  ]
 }
