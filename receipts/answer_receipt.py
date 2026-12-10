@@ -352,6 +352,44 @@ def row(line, actor=None, **kw):
                                "sha256_16": maintainers_digest(kw.get("maint_path"))}}
 
 
+def two_readings(path=None, root=None, published=None, maint_path=None):
+    """The same ledger judged twice, and what the two readings do not agree on.
+
+    A check that can reach two sources of history has a new way to be wrong: it can reach one of them
+    and report as if that were the only answer. The published list can be behind git, or ahead of it;
+    the two then disagree about which rows are accused, and each single reading is confidently wrong
+    about the other's rows. So this returns both readings and names the difference rather than
+    preferring one silently.
+
+    Returns (readings, differences). `readings` is a list of (source, why, problems, rows, unchecked);
+    when only one source can be read there is one reading and no differences, and the caller prints
+    that as one source rather than as agreement -- agreement between one reading and nothing is not
+    agreement.
+    """
+    readings = []
+    known, src, why = history_for_ledger(root, published, maint_path)
+    if known is not None:
+        problems, n, unchecked = ledger_problems(path, known=known, maint_path=maint_path)
+        readings.append((src, why, problems, n, unchecked))
+    pub = read_history(published)
+    if pub is not None and not (known is not None and src == "the published list"):
+        problems, n, unchecked = ledger_problems(path, known=pub, maint_path=maint_path)
+        readings.append(("the published list", "read from %s"
+                         % os.path.basename(published or HISTORY), problems, n, unchecked))
+    if len(readings) < 2:
+        return readings, []
+    left, right = readings[0], readings[1]
+    a, b = set(left[2]), set(right[2])
+    out = ["only %s refuses: %s" % (left[0], x) for x in sorted(a - b)]
+    out += ["only %s refuses: %s" % (right[0], x) for x in sorted(b - a)]
+    ua, ub = set(left[4]), set(right[4])
+    out += ["line %d is unchecked under %s and judged under %s" % (i, left[0], right[0])
+            for i in sorted(ua - ub)]
+    out += ["line %d is unchecked under %s and judged under %s" % (i, right[0], left[0])
+            for i in sorted(ub - ua)]
+    return readings, out
+
+
 LEDGER = os.path.join(ROOT, "outward", "answer-receipts.jsonl")
 HISTORY = os.path.join(ROOT, "outward", "maintainers-history.json")
 
@@ -612,6 +650,27 @@ def selftest():
           and any(live in x for x in probs) and un == [])
         c("a history that does carry it adds no such line", not any(
             "the list on disk is" in x for x in ledger_ok([], known=(live,))[0]))
+
+        # two readings of the same ledger, and what they owe each other
+        hboth = os.path.join(repo, "both.json")
+        write_history(hboth, root=repo, maint_path=mpath)
+        io.open(led, "w", encoding="utf-8", newline="\n").write(json.dumps(r_good) + "\n")
+        readings, diffs = two_readings(led, root=repo, published=hboth, maint_path=mpath)
+        c("with both sources readable there are two readings", len(readings) == 2)
+        c("two readings that reach the same answer disagree about nothing", diffs == [])
+        stale = json.loads(io.open(hboth, encoding="utf-8").read())
+        repo_live = maintainers_digest(mpath)
+        stale["versions"] = [v for v in stale["versions"] if v["sha256_16"] != repo_live]
+        json.dump(stale, open(hboth, "w"))
+        readings, diffs = two_readings(led, root=repo, published=hboth, maint_path=mpath)
+        c("a published list that has fallen behind makes the two readings disagree, and says which one",
+          len(diffs) >= 1 and any(x.startswith("only the published list refuses") for x in diffs))
+        c("the reading that is short says so rather than clearing the row",
+          any(r[0] == "the published list" and any("the list on disk is" in p for p in r[2])
+              for r in readings))
+        readings, diffs = two_readings(led, root=os.path.join(tmp, "nowhere"), published=hboth,
+                                       maint_path=mpath)
+        c("with one source there is one reading and no claim of agreement", len(readings) == 1 and diffs == [])
     else:
         c("a directory that is not a repository writes nothing and says so",
           write_history(os.path.join(tmp, "x.json"), root=os.path.join(tmp, "nowhere"))[1] is None)
@@ -636,6 +695,8 @@ def main(argv=None):
                     help="write outward/maintainers-history.json from git")
     ap.add_argument("--check-history", action="store_true",
                     help="fail if the published digest list has fallen behind git")
+    ap.add_argument("--both", action="store_true",
+                    help="judge the ledger under both sources of history and refuse to disagree")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args(argv)
     if a.selftest:
@@ -652,6 +713,23 @@ def main(argv=None):
         print("%s: %d version(s), newest %s %s sha256:%s" % (p, len(vers), vers[0][1],
                                                              vers[0][0][:12], vers[0][2]))
         return 0
+    if a.check_ledger and a.both:
+        readings, diffs = two_readings(a.check_ledger, published=a.history or HISTORY)
+        for src, why, problems, n, unchecked in readings:
+            for x in problems:
+                print("  BROKEN [%s] %s" % (src, x))
+            print("ledger [%s]: %d row(s), %d problem(s), %d unchecked (%s)"
+                  % (src, n, len(problems), len(unchecked), why))
+        if len(readings) < 2:
+            print("one source only: %s -- there is nothing to compare it with, which is not agreement"
+                  % (readings[0][0] if readings else "neither"))
+            return 0 if readings and not readings[0][2] else 1
+        for x in diffs:
+            print("  DISAGREE " + x)
+        print("both readings: %d difference(s); %s" % (
+            len(diffs), "they agree" if not diffs else "the two sources do not give the same answer"))
+        bad = any(r[2] for r in readings) or diffs
+        return 1 if bad else 0
     if a.check_ledger:
         if a.history:
             known = read_history(a.history)

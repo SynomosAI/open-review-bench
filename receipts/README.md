@@ -136,3 +136,40 @@ versions it checked, and refuses to guess which of the two happened.
 
 This is a check on the tree, not on any person: it fires with zero rows in the ledger, because a list
 nobody can verify is worth nothing whether or not anyone has been judged by it yet.
+
+## Two readings, and what they owe each other
+
+Once the check can reach two sources, it has a new way to be wrong: it can reach one and report as if
+that were the only answer. The published list can be behind git or ahead of it, and then the two
+readings disagree about which rows are accused — each one confidently wrong about the rows the other
+sees differently.
+
+```
+python3 receipts/answer_receipt.py --check-ledger --both
+```
+
+judges the ledger twice and prints both, then the difference:
+
+```
+ledger [git]: 0 row(s), 0 problem(s), 0 unchecked (read from git log in this working copy)
+ledger [the published list]: 0 row(s), 1 problem(s), 0 unchecked (read from maintainers-history.json)
+  BROKEN [the published list] the list on disk is 95280ef2ed0431ac, and that is not one of the 1
+    version(s) this history carries -- either it was edited and not committed, or the published
+    history has fallen behind it
+  DISAGREE only the published list refuses: the list on disk is 95280ef2ed0431ac, ...
+both readings: 1 difference(s); the two sources do not give the same answer
+```
+
+Any difference exits 1, and so does a problem inside either reading. When only one source can be read
+the program says so and refuses to call it agreement:
+
+```
+one source only: the published list -- there is nothing to compare it with, which is not agreement
+```
+
+That sentence is the point of the flag. Two readings that match are evidence about the sources; one
+reading is evidence about one source, and printing "agree" for it would be the same error this whole
+line of work keeps finding in other people's checks. `selftest.yml` runs `--both` beside
+`--check-history`, so a published list edited without `--write-history` fails in CI twice over: the
+drift gate names it as stale, and the two readings name the rows that would have been judged
+differently.
