@@ -2358,3 +2358,45 @@ CI runs the gate on every push. That makes the habit structural in one direction
 without running it against a real archive and recording the run, and the step goes red. What it still
 cannot do is prove that the archive a reader downloads is byte-for-byte the one in the record -- the
 record names a sha256, and a reader can compare it only if they know which file was shipped.
+
+### §83b · The line you typed is the line bash runs
+
+Round 83 turned CI red, and the code it was testing was fine. The new comment block had been written
+with a literal two-character sequence -- a backtick and an `n` -- where a newline was meant. YAML read
+it as text, so the `run: |` block became **one long line**: a command, then `` `n `` and a comment, then
+`` `n `` again. Bash saw a backtick, opened a command substitution, and ran the word after it. In the
+CI image that word resolved to `nvm`, which opened an interactive prompt about Node versions; the
+prompt's own output -- ` Use up/down arrow keys to select a version ... : node/2` -- was spliced into
+`sys.argv`. `argparse` said `unrecognized arguments: ...` and exited 2, and the failing step was named
+`the ledger of outside receipts, and the list that decides who is outside`, which has nothing to do
+with the mistake.
+
+Nothing in the diff looked wrong, because the defect is two characters inside a line of prose, and a
+reviewer reading prose reads it as prose. That is the whole class of bug this round is about: **the
+workflow file is code, and it is read as code by a shell, not by a reader**.
+
+So `docs/workflow_check.py` reads the bytes of every file under `.github/workflows`:
+
+- a backtick the shell would run, refused by line **and column**, because the reader has to be able to
+  look at that character;
+- a tab, refused: YAML does not allow one for indentation and a shell does not read one the way a
+  reader does;
+- a line indented **less than the `run: |` block it sits in** but more than the key, refused with both
+  numbers, because that line is outside the command it looks like part of;
+- a `run: |` with no commands under it, a missing final newline, and CRLF -- the last one because a
+  line-ending change makes the diff show every line as edited and hides the real edit.
+
+It is deliberately not a linter with opinions. A backtick in a comment is not refused, because bash
+never reads a comment. A backtick escaped with a backslash is not refused, because bash reads it as a
+literal character. A backtick inside a heredoc opened with a **quoted** word is not refused, because a
+quoted heredoc expands nothing -- an unquoted one does, and the backtick there is a real command. A
+check that refuses text the shell never runs becomes noise, and noise gets waived; the value here is
+that every refusal names something that would actually have run.
+
+Self-test 13/13. The drill that matters: the round-83 defect was put back into a copy of
+`selftest.yml`, and the check refused it at line 299 column 92; the fixed tree reads six workflow
+files and refuses nothing. CI runs `--selftest && --check` on every push.
+
+What it cannot do: it reads text, not bash. A `$(...)`, a quoted heredoc holding Python that lies, or a
+command that succeeds while doing the wrong thing are all invisible to it, and it never executes the
+workflow. It closes the case where a character that looks like prose is a program.

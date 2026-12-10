@@ -840,3 +840,15 @@ answer deleted: 738 against 739, refused by name.
 program that took the reading; `--check-archive-record` refuses the round unless the last line was taken
 by the program in the tree, so changing the checker without running it against a real archive goes red in
 CI. What it cannot do: prove the file a reader downloads is the file in the record.
+
+
+#### §83b · The line you typed is the line bash runs
+
+A backtick written where a newline was meant turned a `run: |` block into one line; bash ran the word
+after it (`nvm`), and the prompt's output landed in `sys.argv`, so CI failed in a step unrelated to the
+mistake. `docs/workflow_check.py` now reads the bytes of every workflow file: an executed backtick is
+refused by line and column, a tab is refused, a line indented less than its block is refused with both
+numbers, and so are an empty `run: |`, a missing final newline and CRLF. Comments, escaped backticks
+and quoted heredocs are not refused, because bash does not expand them. Self-test 13/13; the round-83
+defect re-injected into a copy is refused at line 299 column 92. It does not execute the workflow and
+cannot see a `$(...)`.

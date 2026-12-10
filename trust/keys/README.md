@@ -505,3 +505,8 @@ anything about whether the list itself is honest — it is edited by the same pe
 #### §83 · 交付留回执
 
 `--check-archive --record` 往 `outward/archive-checks.jsonl` 写一行，带做这次读数的程序摘要；`--check-archive-record` 拒绝收工，除非最后一行是树里这个程序写的。于是「改了检查程序却没拿真包跑一遍」在 CI 里直接红。它做不到的：证明读者下载的那件就是记录里那件。
+
+
+#### §83b · 你敲的那一行就是 bash 跑的那一行
+
+本该换行处写成反引号，`run: |` 块被压成一行，bash 跑了后面那个词（`nvm`），提示输出进了 `sys.argv`，CI 在一个不相干的步名上变红。`docs/workflow_check.py` 现在按字节读每个工作流：会执行的反引号按行列拒绝，制表符拒绝，缩进少于所在块的行连两个数一起拒绝，空 `run: |`、末尾缺换行、CRLF 同样拒。注释、转义反引号、带引号 heredoc 不拒，因为 bash 不展开它们。自检 13/13；把第 83 轮的缺陷放回拷贝，在第 299 行第 92 列被拒。它不执行工作流，也看不见 `$(...)`。

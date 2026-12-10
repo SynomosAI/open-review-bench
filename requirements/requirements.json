@@ -6096,6 +6096,22 @@
           "why": "round 83: the archive check records the tool digest and CI gates on it; self-test 86/86"
         }
       ]
+    },
+    {
+      "id": "R136",
+      "outcome": "O4",
+      "deliverable": "docs/workflow_check.py",
+      "command": "python3 docs/workflow_check.py --check",
+      "requirement": "A workflow file is code, and the shell reads it, not the reviewer. Every file under `.github/workflows` is read as bytes and refused when it can run something the reader did not see: a backtick the shell would execute, named by line and column; a tab; a line indented less than the `run: |` block it sits in, named with both indentations, because that line is outside the command it looks like part of; a `run: |` with no commands under it; a missing final newline; CRLF. Text bash does not expand is not refused -- a backtick in a comment, a backslash-escaped backtick, and a backtick inside a heredoc opened with a quoted word -- because a check that refuses what never runs is noise, and noise gets waived. CI runs the self-test and the check on every push. It does not execute the workflow, does not model `$(...)`, and cannot see a heredoc holding code that lies",
+      "review_scope": "workflow_check.py self-test 13/13, eleven of them on the rules: an executed backtick is refused by line and column; the refusal says the shell runs what is inside it as a command; a backtick in a comment is not refused; an escaped backtick is not refused; a tab is refused; a line indented less than its block is refused naming both numbers; a deeper comment is not refused on indentation; an empty `run: |` is refused; a missing final newline is refused; CRLF is refused; a directory with no workflows says so instead of passing. Run for real: the round-83 defect was re-injected into a copy of `selftest.yml` and refused at line 299 column 92, and the tree as committed reads six workflow files with 0 refused. Two of the six files were changed only to add the missing final newline and remove CRLF that this check refuses",
+      "task": "make the workflow file readable as the code the shell will run",
+      "status": "done",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine: 13/13 self-checks; re-injecting the round-83 defect into a copy is refused at line 299 column 92; the committed tree prints `6 workflow file(s) read, ... 0 refused`. The same two commands run in `selftest.yml` on every push. No one outside this machine has run it",
+      "verified_on": null,
+      "reviewed_on": "2026-12-11",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "history": []
     }
   ],
   "verdicts": [
