@@ -1146,3 +1146,38 @@ git merge-base --is-ancestor <提交> <后一次冻结>   # 期望：是祖先
 在树外真跑了一次：取 `publish/explain.md` 上 `690ef959ec4c` 那一行的现状，用报告私钥签，在
 `C:\Windows\Temp` 里核——十条事实，零条拒绝。`release/dispute.py` 92,671 字符，`verify.py` 84/84，
 台账仍然是空的，判据仍然是 UNVERIFIED。
+
+## 第 73 轮：一条命令，什么都不用装
+
+第 72 轮让答复可以凭答复文件和公钥被判定。可那个判定器依赖 `cryptography`。这是个小要求，却是个大
+意思：想核一句话的陌生人，得先装点东西——为了验一个签名而信任一条供应链，这是问题穿上了解决方案的
+外衣。
+
+`offline_verifier/check-answer.py` 是一个文件、只用标准库，打印十条事实，退出码 0 或 1：
+
+```
+python3 offline_verifier/check-answer.py --answer answer.json \
+        --key trust/keys/report-signing-2026.pub.pem --receipt
+```
+
+它自带一个按 RFC 8032 第 5.1 节写的 ed25519 验签器——曲线点解压、扭曲爱德华兹加法、标量乘、
+`[S]B = R + [k]A` 那条等式——并且用正则表达式从 PEM 里取出公钥，而不是装一个解析器。一次大约一秒。
+
+`--receipt` 追加一行，就是给人贴回去用的：
+
+```
+orb-answer-check v1 facts=10 refused=0 verdict=PASS key=ed25519:... answer_sha256=... history=not-checked
+```
+
+`history=not-checked` 不是装饰。这个程序说不出被引的那一行曾经在页面上，因为那是关于已提交历史的
+问题；回执把这句话写在读者最可能引用的那一行里。
+
+这是七字段消息的第三份实现。`release/dispute.py` 负责写，`offline_verifier/verify.py` 用
+`cryptography` 重搭，这个文件用标准库重搭。两份在同一个下午对不上，正是这一轮找出第 72 轮那个判定器
+会默默放过的两件事的方式：钥匙名是盖在整个 SubjectPublicKeyInfo 上的 sha256、不是盖在 32 字节裸钥上；
+`led_to` 有三种形状——`git:...`、`none:why`、`other:<任意>`——漏掉一种，两行不同的记录就会签出同样的
+字节。这两条都是被"一份真答复被一个正确的程序拒掉"抓出来的。
+
+自检 20/20，其中五条钉在 RFC 8032 测试向量 1 上，所以那段 ed25519 是对着标准查的，不是只对着同文件里
+的写手查的。第 72 轮那份真答复，在 `C:\Windows\Temp` 里用这个程序核：十条事实，零拒绝。仍然没有外人
+跑过它。

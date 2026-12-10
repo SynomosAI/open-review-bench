@@ -692,3 +692,18 @@ reasoning would prove nothing; a pair held in step by eight shared cases proves 
 
 Self-tests 84/84, one live answer checked outside the tree with ten facts and zero refused, and the ledger
 still has never carried a signature.
+
+## Round 73: the reader who will not install anything
+
+Three programs now rebuild the same seven fields: the writer here, the verifier that uses
+`cryptography`, and `offline_verifier/check-answer.py`, which uses nothing but the standard library.
+The third one exists because the reader this line of work is aimed at will not install a package to
+check a claim, and should not have to.
+
+Keeping three copies in step is the price and this round paid it twice: the key id has to be over the
+whole SubjectPublicKeyInfo, and `led_to` has to keep all three of its shapes. Both were found by
+running the new checker against a real answer and reading why it refused — not by reading the code.
+
+What none of the three can say is that the quoted row was on the page. The writer can, because it
+reads every committed version; the two checkers cannot, and the one-command checker prints
+`history=not-checked` in its receipt so that nobody quotes a PASS for more than it bought.

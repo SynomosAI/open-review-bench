@@ -381,3 +381,18 @@ This mode answers the narrower question honestly instead of blurring the two.
 
 Self-tests 84/84. A live answer built from the `690ef959ec4c` row and signed with the report key verified
 from outside the tree with ten facts and zero refused.
+
+## Round 73: the key is enough, and no library is needed to use it
+
+`offline_verifier/check-answer.py` reads the public key with a regular expression and verifies the
+signature with an ed25519 implementation written inside itself, so a reader with `python3` and this
+file can check an answer on a machine that has nothing installed. The key id it prints is sha256 over
+the whole SubjectPublicKeyInfo, first sixteen hex — the same name the tree uses, which matters
+because a key id taken over the 32 raw bytes would look right and disagree with every record here.
+
+The revocation table is read from `revocations.json` beside the public key, same file, same two
+kinds. A missing table is a refusal, not a pass: "I could not tell whether this key still counted"
+is not the same sentence as "it counted", and printing the first as the second is how a silence
+becomes a clean bill.
+
+No new key material. Nothing new is signed. The same answer, the same key, one fewer dependency.

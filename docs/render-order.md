@@ -1877,3 +1877,44 @@ fact first read it as `(bad, why)`, which failed every honest answer.
 One live run outside the tree: the `690ef959ec4c` line as it stands in `publish/explain.md`, signed with
 the report key, checked from `C:\Windows\Temp` — ten facts, zero refused. `release/dispute.py` 92,671
 characters, `verify.py` 84/84, ledger still empty, verdict still UNVERIFIED.
+
+## Round 73: one command, and nothing to install
+
+Round 72 made an answer checkable from the answer file and the key. The checker needed the
+`cryptography` library. That is a small thing to ask and a large thing to mean: a stranger who wants
+to check a claim would first have to install something, and trusting a supply chain in order to
+verify a signature is the problem wearing the solution's coat.
+
+`offline_verifier/check-answer.py` is one file, standard library only, that prints ten facts and
+exits 0 or 1:
+
+```
+python3 offline_verifier/check-answer.py --answer answer.json \
+        --key trust/keys/report-signing-2026.pub.pem --receipt
+```
+
+It carries an ed25519 verifier written inside it from RFC 8032 section 5.1 — point decompression,
+the twisted Edwards addition law, scalar multiplication, and the `[S]B = R + [k]A` check — and it
+lifts the key out of the PEM with a regular expression rather than a parser. About a second per run.
+
+`--receipt` appends one line meant to be pasted back:
+
+```
+orb-answer-check v1 facts=10 refused=0 verdict=PASS key=ed25519:... answer_sha256=... history=not-checked
+```
+
+`history=not-checked` is not decoration. This program cannot say the quoted row was ever on the
+page, because that is a question about committed history; the receipt says so in the one line a
+reader is most likely to quote.
+
+This is the third implementation of the seven-field message. `release/dispute.py` writes it,
+`offline_verifier/verify.py` rebuilds it with `cryptography`, and this file rebuilds it with the
+standard library. Two of them agreeing within one afternoon is how this round found two things the
+round-72 checker would have passed silently: the key id is sha256 over the whole
+SubjectPublicKeyInfo and not over the 32 raw bytes, and `led_to` has three shapes — `git:...`,
+`none:why`, and `other:<whatever>` — where a dropped shape would make two different rows sign the
+same bytes. Both were caught by a real answer refused by a correct program.
+
+Selftests 20/20, five of them pinned to RFC 8032 test vector 1 so the ed25519 code is checked
+against the standard and not only against the writer beside it. The round-72 live answer, checked
+from `C:\Windows\Temp` by this program: ten facts, zero refused. Still nobody outside has run it.

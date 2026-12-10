@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 249,
+  "count": 250,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -218,6 +218,7 @@
    "known_limitations.md",
    "ledger/tamper-report.md",
    "local/LOCAL.md",
+   "offline_verifier/README.md",
    "outreach/FG-TIDA-input-draft.md",
    "outreach/FG-TIDA-input-draft.zh-CN.md",
    "outreach/ats-cover-letter.md",
@@ -648,7 +649,7 @@
   }
  },
  "commands": {
-  "count": 108,
+  "count": 109,
   "items": {
    "cite/cite.py --anchor": [
     "docs/cite.md",
@@ -868,6 +869,9 @@
    "local/local.py --selftest": [
     "docs/local.md",
     "docs/local.zh-CN.md"
+   ],
+   "offline_verifier/check-answer.py --answer": [
+    "offline_verifier/README.md"
    ],
    "offline_verifier/verify.py": [
     "trust_root_spec.md"
