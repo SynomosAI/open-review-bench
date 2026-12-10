@@ -567,6 +567,118 @@ def check_dual(path=None, root=None, published=None, maint_path=None, ledger=Non
     return (problems, lines[0], unchecked)
 
 
+def make_archive(out, root=None):
+    """Write the archive we ship: every tracked file, and no `.git`. Returns (path, files, problems)."""
+    import subprocess
+    import zipfile
+    r = root or ROOT
+    git = subprocess.run(["git", "-C", r, "ls-files"], capture_output=True, text=True,
+                         encoding="utf-8")
+    if git.returncode != 0:
+        return (out, 0, ["git cannot list this tree's files (%s), so there is no archive to write"
+                         % (git.stderr or "").strip()[:120]])
+    files = [f for f in git.stdout.split("\n") if f.strip()]
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+        for f in files:
+            z.write(os.path.join(r, f), f)
+    return (out, len(files), [])
+
+
+def _shipped(name):
+    """The run this program makes inside a copy: a child process, so the copy is judged by itself."""
+    import subprocess
+    def run(cmd, cwd):
+        r = subprocess.run([sys.executable, "-X", "utf8"] + cmd, cwd=cwd, capture_output=True,
+                           text=True, encoding="utf-8", errors="replace")
+        return (r.returncode, (r.stdout or "") + (r.stderr or ""))
+    return run
+
+
+def archive_problems(path, run=None, keep=None):
+    """Run the archive by itself, the way its reader will. Returns (problems, facts).
+
+    An archive is the only copy most readers will ever have, and it is the one place where a check
+    can pass in the repository and be wrong where it matters: the working copy can read two sources
+    of history and the zip carries one. So this does not inspect the zip's contents for a file with
+    the right name -- it extracts it to a temporary directory with no `.git` anywhere, and makes the
+    copy judge itself with its own copy of this program. Two drills then decide whether that judge is
+    worth anything: an edited row count in the published line must be refused by the copy, and so
+    must an edited `published=` digest. A check that passes on a doctored archive is a rubber stamp,
+    and the point of running it here is to find that out before a reader does.
+    """
+    import shutil
+    import tempfile
+    import zipfile
+    problems = []
+    if not os.path.isfile(path):
+        return (["%s is not there; there is nothing to run" % os.path.basename(path)], [])
+    if not zipfile.is_zipfile(path):
+        return (["%s is not a zip; the reader would get a file that will not open"
+                 % os.path.basename(path)], [])
+    with zipfile.ZipFile(path) as z:
+        names = z.namelist()
+        if any(n.startswith(".git/") or n == ".git" for n in names):
+            problems.append("the archive carries `.git`; a copy that can read the repository's own "
+                            "history is not the copy a reader gets, so this is not the artifact we "
+                            "mean to ship")
+        for need in ("receipts/answer_receipt.py", "outward/ledger-dual.txt"):
+            if need not in names:
+                problems.append("the archive has no %s, so it cannot check itself" % need)
+        if problems:
+            return (problems, [("archive", False, "%d file(s)" % len(names))])
+        tmp = tempfile.mkdtemp(prefix="orb-archive-")
+        try:
+            z.extractall(tmp)
+            if keep:
+                shutil.copytree(tmp, keep, dirs_exist_ok=True)
+            run = run or _shipped(path)
+            facts = []
+            rc, out = run(["receipts/answer_receipt.py", "--check-dual"], tmp)
+            said = [l for l in out.split("\n") if l.startswith("published line:")]
+            line = said[-1] if said else ""
+            weakened = "current in this copy's part" in line
+            ok = rc == 0 and ("current" in line) and "STALE" not in line
+            facts.append(("the copy re-derives the published line", ok,
+                          (line or out.strip().split("\n")[-1])[:200]))
+            if not ok:
+                problems.append("the copy refuses its own published line (rc=%d): %s"
+                                % (rc, (line or out.strip())[:200]))
+            if not weakened:
+                facts.append(("the copy says it reads fewer sources than the writer", False,
+                              "it printed the strong word, so either the archive carries git or the "
+                              "check did not notice what it was reading"))
+                problems.append("the copy did not report that it can read fewer sources than the one "
+                                "that wrote the line; an archive with no `.git` should say so")
+            rc2, out2 = run(["receipts/answer_receipt.py", "--check-ledger", "--both",
+                             "--credential"], tmp)
+            facts.append(("the copy judges the ledger under the sources it has", rc2 == 0,
+                          out2.strip().split("\n")[-1][:200]))
+            if rc2 != 0:
+                problems.append("the copy's own ledger check fails (rc=%d): %s"
+                                % (rc2, out2.strip()[-200:]))
+            dual = os.path.join(tmp, "outward", "ledger-dual.txt")
+            raw = io.open(dual, encoding="utf-8").read()
+            for field, value in (("rows", "999"), ("published", "deadbeefdeadbeef")):
+                kept = []
+                for ln in raw.split("\n"):
+                    if ln.startswith(CRED):
+                        ln = " ".join(("%s=%s" % (field, value) if t.startswith(field + "=") else t)
+                                      for t in ln.split())
+                    kept.append(ln)
+                io.open(dual, "w", encoding="utf-8", newline="\n").write("\n".join(kept))
+                rcd, outd = run(["receipts/answer_receipt.py", "--check-dual"], tmp)
+                caught = rcd != 0 and "STALE" in outd
+                facts.append(("an edited %s= in the copy is refused" % field, caught,
+                              outd.strip().split("\n")[0][:200]))
+                if not caught:
+                    problems.append("an archive whose %s= was edited passes its own check (rc=%d); the "
+                                    "check in the archive is a rubber stamp" % (field, rcd))
+                io.open(dual, "w", encoding="utf-8", newline="\n").write(raw)
+            return (problems, facts)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
 LEDGER = os.path.join(ROOT, "outward", "answer-receipts.jsonl")
 HISTORY = os.path.join(ROOT, "outward", "maintainers-history.json")
 DUAL = os.path.join(ROOT, "outward", "ledger-dual.txt")
@@ -931,6 +1043,57 @@ def selftest():
         c("a directory that is not a repository writes nothing and says so",
           write_history(os.path.join(tmp, "x.json"), root=os.path.join(tmp, "nowhere"))[1] is None)
 
+    # -- the archive is run by itself -------------------------------------------------------------
+    import zipfile
+
+    def mkzip(names, tag="a"):
+        p = os.path.join(tmp, "arc-%s.zip" % tag)
+        with zipfile.ZipFile(p, "w") as z:
+            for n in names:
+                z.writestr(n, "x\n" if not n.endswith("ledger-dual.txt") else
+                           "orb-ledger-dual\n%s rows=0 sources=2 agree=yes git=aa published=bb\n" % CRED)
+        return p
+
+    def canned(dual_word="current in this copy's part", ledger_rc=0, rubber=False):
+        def run(cmd, cwd):
+            if cmd[1] == "--check-dual":
+                raw = io.open(os.path.join(cwd, "outward", "ledger-dual.txt"), encoding="utf-8").read()
+                if rubber:
+                    return (0, "published line: current -- %s rows=0\n" % CRED)
+                if "rows=999" in raw or "published=deadbeefdeadbeef" in raw:
+                    return (1, "  REFUSED the line says rows=999\npublished line: STALE -- %s\n" % CRED)
+                return (0, "published line: %s -- %s rows=0\n" % (dual_word, CRED))
+            return (ledger_rc, "ledger: 0 rows\n")
+        return run
+
+    good = mkzip(["receipts/answer_receipt.py", "outward/ledger-dual.txt"], "good")
+    probs, facts = archive_problems(good, run=canned())
+    c("an archive whose copy judges itself, admits it reads one source and refuses the two doctors passes",
+      probs == [] and len(facts) >= 4)
+    probs, _f = archive_problems(mkzip(["receipts/answer_receipt.py", "outward/ledger-dual.txt", ".git/config"], "git"), run=canned())
+    c("an archive carrying `.git` is refused rather than run: it is not the copy a reader gets",
+      any(".git" in x for x in probs))
+    probs, _f = archive_problems(mkzip(["receipts/answer_receipt.py"], "nodual"), run=canned())
+    c("an archive with no published line is refused before anything is run",
+      any("ledger-dual.txt" in x for x in probs))
+    probs, _f = archive_problems(mkzip(["receipts/answer_receipt.py", "outward/ledger-dual.txt"], "stale"), run=canned("STALE"))
+    c("a copy that calls its own line stale is not accepted", probs != [])
+    probs, _f = archive_problems(mkzip(["receipts/answer_receipt.py", "outward/ledger-dual.txt"], "strong"), run=canned("current"))
+    c("a copy that prints the strong word without admitting it reads fewer sources is refused",
+      any("fewer sources" in x for x in probs))
+    probs, _f = archive_problems(mkzip(["receipts/answer_receipt.py", "outward/ledger-dual.txt"], "rubber"), run=canned(rubber=True))
+    c("a check inside the archive that passes a doctored line is called a rubber stamp",
+      any("rubber stamp" in x for x in probs))
+    probs, _f = archive_problems(os.path.join(tmp, "nope.zip"), run=canned())
+    c("a path that is not there is refused, and a file that is not a zip is refused by name",
+      probs != [] and archive_problems(good + ".txt", run=canned())[0] != [])
+    zp, n, bad = make_archive(os.path.join(tmp, "made.zip"))
+    with zipfile.ZipFile(zp) as z:
+        names = z.namelist()
+    c("the archive we build carries the tracked files and no `.git`",
+      not bad and n > 100 and "receipts/answer_receipt.py" in names
+      and not any(x == ".git" or x.startswith(".git/") for x in names))
+
     for name, ok in checks:
         print("  %s %s" % ("ok  " if ok else "FAIL", name))
     print("answer receipt reader self-test %d/%d" % (sum(1 for _n, ok in checks if ok), len(checks)))
@@ -961,10 +1124,30 @@ def main(argv=None):
                     help="write outward/ledger-dual.txt from the bytes in this tree")
     ap.add_argument("--check-dual", action="store_true",
                     help="fail if the published line is not what this tree makes")
+    ap.add_argument("--make-archive", metavar="OUT",
+                    help="write the archive we ship: every tracked file and no `.git`")
+    ap.add_argument("--check-archive", metavar="ZIP",
+                    help="extract the archive and make the copy judge itself, then doctor it twice")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args(argv)
     if a.selftest:
         return selftest()
+    if a.make_archive:
+        p, n, bad = make_archive(a.make_archive)
+        for x in bad:
+            print("  REFUSED " + x)
+        if not bad:
+            print("%s: %d file(s), no `.git`" % (p, n))
+        return 0 if not bad else 1
+    if a.check_archive:
+        problems, facts = archive_problems(a.check_archive)
+        for name, ok, why in facts:
+            print("  %s %s -- %s" % ("ok  " if ok else "FAIL", name, why))
+        for x in problems:
+            print("  REFUSED " + x)
+        print("archive check: %d fact(s), %d refused%s"
+              % (len(facts), len(problems), "" if problems else " -- the copy judges itself"))
+        return 0 if not problems else 1
     if a.check_dual:
         problems, line, unchecked = check_dual()
         for x in problems:

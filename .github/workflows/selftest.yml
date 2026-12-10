@@ -293,6 +293,10 @@ jobs:
           python3 receipts/answer_receipt.py --check-ledger --both
           python3 receipts/answer_receipt.py --check-ledger --both --credential
           python3 receipts/answer_receipt.py --check-dual
+          # Build the archive we ship and make the copy inside it judge itself, twice doctored: the
+          # check has to pass where it matters, and the archive has to notice an edited line.
+          python3 receipts/answer_receipt.py --make-archive "$RUNNER_TEMP/orb-shipped.zip"
+          python3 receipts/answer_receipt.py --check-archive "$RUNNER_TEMP/orb-shipped.zip"
 
       - name: retyped numbers must equal the scripts that own them
         run: python3 docs/number_check.py --selftest && python3 docs/number_check.py --check
