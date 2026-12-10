@@ -51,3 +51,19 @@ repository is only worth as much as that list is honest.
 is not on that list, and the row records the login, the standing, the key id and the answer hash — not
 a verdict about the person. Today it holds zero rows, which is the honest state of a door that has
 just been built.
+
+Every row also records **which version of the list judged it**: a digest of `trust/maintainers.json`
+as it stood when the row was written. That is the one field that makes an edit visible, because a
+login list is the whole difference between `outside` and `own dry run`, and a list that can be edited
+without trace can turn our own dry run into a second opinion by deletion.
+
+```
+python3 receipts/answer_receipt.py --check-ledger
+```
+
+reads the ledger back and refuses a row that: is the older schema, names no digest, names a digest
+this file has never had, records a standing its own receipt no longer supports, or was judged against
+a list that has since changed — the last one is reported as *the list changed after the row was
+written*, not as a lie, because an edit that flips nobody's standing is still an edit a reader has to
+be told about. Zero rows passes: an empty ledger and an unreadable one are not the same thing, and the
+program says which it is looking at.

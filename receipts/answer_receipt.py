@@ -76,6 +76,50 @@ def maintainers(path=None):
     return [str(x).strip().lower() for x in (d.get("logins") or []) if str(x).strip()]
 
 
+def maintainers_digest(path=None):
+    """The sha256 prefix of the very bytes that decided who is outside.
+
+    A list of logins is the whole difference between `outside` and `own dry run`, so a row that
+    records the standing word without recording which version of the list produced it can be
+    reinterpreted later by editing the list. This digest is what makes that edit visible.
+    """
+    p = path or MAINTAINERS
+    try:
+        with open(p, "rb") as f:
+            return hashlib.sha256(f.read()).hexdigest()[:16]
+    except OSError:
+        return ""
+
+
+def maintainers_history(root=None):
+    """Every digest trust/maintainers.json has had, oldest first, read out of git.
+
+    A row may name a digest this file had when the row was written; it may not name one the file
+    never had. Returns None when git cannot be read, so the caller can say "unchecked" instead of
+    printing a clean bill.
+    """
+    import subprocess
+    r = root or ROOT
+    rel = os.path.relpath(MAINTAINERS, r).replace("\\", "/")
+    try:
+        revs = subprocess.run(["git", "-C", r, "log", "--format=%H", "--", rel],
+                              capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if revs.returncode != 0:
+        return None
+    out = []
+    for sha in [x for x in revs.stdout.split("\n") if x.strip()]:
+        blob = subprocess.run(["git", "-C", r, "show", "%s:%s" % (sha, rel)],
+                              capture_output=True, timeout=60)
+        if blob.returncode != 0:
+            continue
+        d = hashlib.sha256(blob.stdout).hexdigest()[:16]
+        if d not in out:
+            out.append(d)
+    return out
+
+
 def who(actor, path=None):
     """(label, why). Absent actor is not a pass: an unattributed receipt is not an outside one."""
     a = str(actor or "").strip().lower()
@@ -163,14 +207,69 @@ def row(line, actor=None, **kw):
     facts = judge(line, actor, **kw)
     bad = [x for x in facts if not x[1]]
     kv, _ = parse(line)
-    return {"schema": "orb-answer-receipt/1",
+    return {"schema": "orb-answer-receipt/2",
             "receipt": " ".join(str(line).split()),
             "actor": str(actor or "").strip(),
             "standing": who(actor, kw.get("maint_path"))[0],
             "verdict": "accepted" if not bad else "refused",
             "refused_checks": [x[0] for x in bad],
             "key": kv.get("key", ""),
-            "answer_sha256": kv.get("answer_sha256", "")}
+            "answer_sha256": kv.get("answer_sha256", ""),
+            "judged_against": {"file": "trust/maintainers.json",
+                               "sha256_16": maintainers_digest(kw.get("maint_path"))}}
+
+
+LEDGER = os.path.join(ROOT, "outward", "answer-receipts.jsonl")
+
+
+def ledger_problems(path=None, known=None, **kw):
+    """What is wrong with the ledger, line by line. Zero rows is not a problem; a wrong row is.
+
+    Three things are checked per row: it is the schema and shape this program writes; re-judging
+    its receipt with its own actor still gives the standing word it records; and the digest of the
+    maintainers list it names is one that file has actually had. The third is the one that matters
+    after an edit: a row that says `outside` against a list version that never existed is a row
+    rewritten after the fact, and a list that changed since a row was written is named whether or
+    not the change flipped anybody's standing.
+    """
+    p = path or LEDGER
+    try:
+        raw = io.open(p, encoding="utf-8").read()
+    except OSError:
+        return ["the ledger %s cannot be read; zero rows and an unreadable ledger look the same here"
+                % os.path.basename(p)], 0
+    lines = [l for l in raw.split("\n") if l.strip()]
+    rows, out = [], []
+    now = maintainers_digest(kw.get("maint_path"))
+    for i, line in enumerate(lines, 1):
+        try:
+            r = json.loads(line)
+        except ValueError as e:
+            out.append("line %d is not JSON (%s)" % (i, e))
+            continue
+        rows.append(r)
+        if r.get("schema") != "orb-answer-receipt/2":
+            out.append("line %d says schema %r; this program writes orb-answer-receipt/2"
+                       % (i, r.get("schema")))
+        facts = judge(r.get("receipt") or "", r.get("actor") or "", **kw)
+        bad = [n for n, ok, _w in facts if not ok]
+        standing = who(r.get("actor"), kw.get("maint_path"))[0]
+        if r.get("standing") != standing:
+            out.append("line %d records standing %r; judged now it is %r"
+                       % (i, r.get("standing"), standing))
+        if r.get("verdict") == "accepted" and bad:
+            out.append("line %d is recorded accepted, and it now fails: %s" % (i, "; ".join(bad)))
+        said = ((r.get("judged_against") or {}).get("sha256_16") or "")
+        if not said:
+            out.append("line %d names no maintainers digest, so which list judged it cannot be known"
+                       % i)
+        elif known is not None and said not in known:
+            out.append("line %d names maintainers digest %s, which this file has never had"
+                       % (i, said))
+        elif said != now:
+            out.append("line %d was judged against maintainers digest %s; the file is now %s -- the "
+                       "list changed after the row was written" % (i, said, now or "missing"))
+    return out, len(rows)
 
 
 def selftest():
@@ -238,6 +337,46 @@ def selftest():
       who("someone-else", os.path.join(tmp, "nope.json"))[0] == OUTSIDE and
       who("", None)[0] == "unattributed")
 
+    # the ledger, and the list that decides who is outside
+    dig = maintainers_digest(mp)
+    r_good = row(good, "someone-else", **kw)
+    c("the ledger row names the maintainers digest it was judged against",
+      r_good["judged_against"]["sha256_16"] == dig and r_good["schema"] == "orb-answer-receipt/2")
+    led = os.path.join(tmp, "ledger.jsonl")
+    io.open(led, "w", encoding="utf-8", newline="\n").write(json.dumps(r_good) + "\n")
+
+    def ledger_ok(rows, known=(dig,)):
+        io.open(led, "w", encoding="utf-8", newline="\n").write(
+            "".join(json.dumps(r) + "\n" for r in rows))
+        return ledger_problems(led, known=known, **kw)
+
+    c("a ledger with one honest outside row is clean", ledger_ok([r_good])[0] == [])
+    c("a zero-row ledger is not a problem, and is counted as zero",
+      ledger_ok([]) == ([], 0))
+    r = json.loads(json.dumps(r_good)); r["standing"] = OWN
+    c("a row that says own dry run about a stranger is refused",
+      any("records standing" in x for x in ledger_ok([r])[0]))
+    r = json.loads(json.dumps(r_good)); r["verdict"] = "accepted"; r["receipt"] = "orb-answer-check v1 nope"
+    c("a row recorded accepted whose receipt no longer parses is refused",
+      any("now fails" in x for x in ledger_ok([r])[0]))
+    r = json.loads(json.dumps(r_good)); r["judged_against"]["sha256_16"] = "0" * 16
+    c("a row naming a maintainers digest this file never had is refused",
+      any("never had" in x for x in ledger_ok([r])[0]))
+    r = json.loads(json.dumps(r_good)); r["schema"] = "orb-answer-receipt/1"
+    c("a row in the older schema is refused, so the field cannot be skipped by citing history",
+      any("schema" in x for x in ledger_ok([r])[0]))
+    r = json.loads(json.dumps(r_good)); r.pop("judged_against")
+    c("a row with no maintainers digest is refused", any("no maintainers digest" in x for x in ledger_ok([r])[0]))
+    json.dump({"logins": ["zhaoxinghua09-cell", "second-maintainer"]}, open(mp, "w"))
+    c("an edited maintainers list makes the older row say the list changed, but not that it lied",
+      any("the list changed after the row was written" in x for x in ledger_ok([r_good])[0])
+      and not any("never had" in x for x in ledger_ok([r_good])[0]))
+    c("a row that is not JSON is refused by line number",
+      (io.open(led, "w", encoding="utf-8").write("not json\n"), ledger_problems(led, known=(dig,), **kw))[1]
+      and any("not JSON" in x for x in ledger_problems(led, known=(dig,), **kw)[0]))
+    c("git history is read when it can be, and said to be unchecked when it cannot",
+      maintainers_history(os.path.join(tmp, "nowhere")) is None)
+
     for name, ok in checks:
         print("  %s %s" % ("ok  " if ok else "FAIL", name))
     print("answer receipt reader self-test %d/%d" % (sum(1 for _n, ok in checks if ok), len(checks)))
@@ -250,10 +389,24 @@ def main(argv=None):
     ap.add_argument("--receipt-file", help="or a file holding it")
     ap.add_argument("--actor", default="", help="the GitHub login that submitted it")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--check-ledger", nargs="?", const=LEDGER, default=None,
+                    help="check every row of the ledger, or of the file named")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args(argv)
     if a.selftest:
         return selftest()
+    if a.check_ledger:
+        known = maintainers_history()
+        problems, n = ledger_problems(a.check_ledger, known=known)
+        for x in problems:
+            print("  BROKEN " + x)
+        hist = ("maintainers.json has had %d digest(s) in this history" % len(known)
+                if known is not None else "git history unreadable, so no digest is confirmed")
+        if n == 0 and not problems:
+            print("ledger: 0 rows -- no receipt from anyone has arrived; %s" % hist)
+        else:
+            print("ledger: %d row(s), %d problem(s); %s" % (n, len(problems), hist))
+        return 0 if not problems else 1
     line = a.receipt or ""
     if a.receipt_file:
         line = io.open(a.receipt_file, encoding="utf-8").read()
