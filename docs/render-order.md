@@ -2400,3 +2400,28 @@ files and refuses nothing. CI runs `--selftest && --check` on every push.
 What it cannot do: it reads text, not bash. A `$(...)`, a quoted heredoc holding Python that lies, or a
 command that succeeds while doing the wrong thing are all invisible to it, and it never executes the
 workflow. It closes the case where a character that looks like prose is a program.
+
+### §83c · The battery must not write into the tree it judges
+
+`acceptance.py --ci` writes its report where it is told, and the default is the repository root. Run
+it there on a machine that is not a workflow and the tree's archived report becomes
+`run_id: local-<timestamp>`, `tree_dirty: true` -- a record of a run no workflow made, written from a
+checkout that already differed from its commit. The publish gate refused it on the next push:
+
+```
+the report in the tree names run 'local-2026-12-11T03:20:53+0800', which no workflow writes
+the report was written from a tree that already differed from its commit
+```
+
+Nothing was wrong with the 71 stations that passed. What was wrong is that a report about the tree was
+written into the tree before the tree was committed, so the file describes a tree that never existed as
+a commit, and the next reader cannot tell which of the two trees it is about.
+
+The archive keeps the last report a workflow wrote, because that one can be pointed at: it names a run
+number anyone can open. A local run is real evidence and is not a smaller thing -- it just has to stay
+outside the tree, in `--out-dir`, where CI's own step already puts it. The archived report was restored
+to run `48169989875`, and parity passes again.
+
+The rule this leaves: **a report about a tree may be committed, but a run may not write the tree it is
+reporting on.** The gate that catches it (`publish_parity.py`, "the report in the tree was written by a
+workflow") was already there, and it caught it. The mistake was mine and it cost one push.

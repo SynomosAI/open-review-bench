@@ -852,3 +852,11 @@ numbers, and so are an empty `run: |`, a missing final newline and CRLF. Comment
 and quoted heredocs are not refused, because bash does not expand them. Self-test 13/13; the round-83
 defect re-injected into a copy is refused at line 299 column 92. It does not execute the workflow and
 cannot see a `$(...)`.
+
+
+#### §83c · The battery must not write into the tree it judges
+
+Running `acceptance.py --ci` in the repository root leaves `run_id: local-<timestamp>`,
+`tree_dirty: true` in the archived report -- a run no workflow made, from a checkout that already
+differed from its commit -- and the publish gate refuses exactly that. Local runs belong in
+`--out-dir`. The archived report was restored to the last workflow run and parity passes.

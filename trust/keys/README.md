@@ -510,3 +510,8 @@ anything about whether the list itself is honest — it is edited by the same pe
 #### §83b · 你敲的那一行就是 bash 跑的那一行
 
 本该换行处写成反引号，`run: |` 块被压成一行，bash 跑了后面那个词（`nvm`），提示输出进了 `sys.argv`，CI 在一个不相干的步名上变红。`docs/workflow_check.py` 现在按字节读每个工作流：会执行的反引号按行列拒绝，制表符拒绝，缩进少于所在块的行连两个数一起拒绝，空 `run: |`、末尾缺换行、CRLF 同样拒。注释、转义反引号、带引号 heredoc 不拒，因为 bash 不展开它们。自检 13/13；把第 83 轮的缺陷放回拷贝，在第 299 行第 92 列被拒。它不执行工作流，也看不见 `$(...)`。
+
+
+#### §83c · 电池不许写进它评判的树
+
+在仓库根跑 `acceptance.py --ci`，会让归档报告带 `run_id: local-<时间戳>`、`tree_dirty: true`——一次没有 workflow 编号、且来自已脏检出的运行；发布门正是拒这个。本地跑要用 `--out-dir`。归档报告已恢复到最后一个 workflow 运行的版本，parity 通过。
