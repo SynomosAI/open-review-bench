@@ -156,3 +156,7 @@ An issue opened by an account that owns or maintains this repository is written 
 - 2026-12-09 — issue #32 by zambodotdev: Outside run record: uibc conformance corpus 0.5.8, strict 58/58, at bench commit 90ee9938
 - 2026-12-09 — issue #33 by zhaoxinghua09-cell: External rerun: AER-1 kit 1.6.2, 144 vectors
 - 2026-12-09 — issue #34 by zhaoxinghua09-cell: Jewel #33 version-evidence case
+
+## Update 2026-12-10: four-value upgrade and rerun commitment
+
+Four-outcome receiver matrix published (FOUR_VALUE.md, self-test 30/30, mapping to XACML/SAML/OCSP/IETF). Outsider red team found a string-truthiness fail-open, fixed to strict booleans, correction visible. Silent-failure catalog upgraded to 19 entries (SF-017/018/019). Commitment: every upgrade, we rerun what others already ran and publish before/after comparison, rerunners credited. How to see: matrix in FOUR_VALUE.md, run `python3 four_value.py --selftest`, receipts on this wall, anchor in FOUR_VALUE.anchor.json.
