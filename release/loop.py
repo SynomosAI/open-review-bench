@@ -224,6 +224,20 @@ GRANDFATHERED = {
         "The alternative was tried in round 81 and failed: emit first, and the reading names a census "
         "the ledger does not have yet. Recorded here rather than absorbed into the procedure, because a "
         "cost that nobody counts becomes a habit",
+    83: "this round froze the census six times, v253 through v258, and the count is not a miscount: the "
+        "tree changed six times after the freeze it invalidated, for three causes. v253 shipped the "
+        "round's code. CI then went red, not on the code but on a workflow file whose comment block had "
+        "been written with a literal backtick where a newline was meant, so the fix -- and the checker "
+        "that reads workflow files as code, and R136 -- could only land after that freeze, and the "
+        "readings after it owed another. The last two are mine and not the tooling's: running "
+        "`acceptance.py --ci` in the repository root overwrote the archived report with "
+        "`run_id: local-...` and `tree_dirty: true`, publish_parity refused it, the report was restored "
+        "to run 48169989875, and the redraw that followed dirtied the tree once more. Six freezes for "
+        "three causes is not a round that froze six times too early; it is a round that edited its own "
+        "tree six times, and every census was true of the commit it named. Recorded rather than "
+        "forgiven, because two of the six were avoidable by running the battery with --out-dir, and "
+        "because this is the round whose cost made round 84 read the file count from the census instead "
+        "of trusting a number typed by hand",
 }
 
 # A second table, for the other gate. The census table above excuses a round that froze twice; this one

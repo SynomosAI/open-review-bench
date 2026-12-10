@@ -31,7 +31,7 @@ characters below are enough for git, and the ledger line is in the tree at that 
 
 ## Every commit the log shows naming no round
 
-180 commits in the log name no round in a footer or in their subject. Each line is the derivation
+182 commits in the log name no round in a footer or in their subject. Each line is the derivation
 of one of them:
 
 | commit | subject | placed in | before | after | why |
@@ -216,8 +216,10 @@ of one of them:
 | `ee5aeaa68b87` | census v249 at 13d7e4ac, 739 files - after the reading | round 82 | v249 (round 81) at `13d7e4ac5b11` | v250 (round 82) at `04359393e2d9` | after v249 (round 81) and before v250 (round 82) |
 | `3321ca07e8c7` | census v250 at 04359393, 739 files - the count from the census | round 82 | v250 (round 82) at `04359393e2d9` | v251 (round 82) at `cb17a9af666d` | between two censuses of round 82 |
 | `136dc2958d35` | census v251 at cb17a9af, 739 files - after the reading | round 83 | v251 (round 82) at `cb17a9af666d` | v252 (round 83) at `bb6bc2ce6141` | after v251 (round 82) and before v252 (round 83) |
+| `d2ca77e56f4f` | census v252 at bb6bc2ce, 740 files - the receipt | round 83 | v252 (round 83) at `bb6bc2ce6141` | v253 (round 83) at `7863c1f0d4ee` | between two censuses of round 83 |
+| `015e1693b3ae` | census v253 at 7863c1f0, 740 files - after the reading | round 83 | v253 (round 83) at `7863c1f0d4ee` | v258 (round 83) at `4de24b86882f` | between two censuses of round 83 |
 
-**163 of 180 are placed, 17 are refused with the interval they fell in.** The refusals are the honest
+**165 of 182 are placed, 17 are refused with the interval they fell in.** The refusals are the honest
 part: these commits sit in spans where the ledger names no round, and the page says so on the line
 rather than averaging them into a number. What each one is missing is written out below, because a
 refusal nobody can act on is the same as a number nobody can check.

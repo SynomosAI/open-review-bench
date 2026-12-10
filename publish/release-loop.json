@@ -3,9 +3,9 @@
  "measured_from": "git log --pretty=%H<US>%ct<US>%s<US>%(trailers:key=Round,valueonly,separator=%x1F)%x1e",
  "counted": "closed rounds only: a round the log shows as still moving is printed and not written",
  "attribution": {
-  "by_footer": 108,
+  "by_footer": 124,
   "by_subject": 361,
-  "unnumbered": 180,
+  "unnumbered": 182,
   "disagreements": []
  },
  "unnumbered_list": [
@@ -3418,10 +3418,48 @@
     "commit": "cb17a9af666d",
     "read_from": "head"
    }
+  },
+  {
+   "round": 83,
+   "sha": "015e1693b3ae",
+   "subject": "census v253 at 7863c1f0, 740 files - after the reading",
+   "anchor": 83,
+   "why": "between two censuses of round 83",
+   "from": {
+    "version": 253,
+    "round": 83,
+    "commit": "7863c1f0d4ee",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 258,
+    "round": 83,
+    "commit": "4de24b86882f",
+    "read_from": "head"
+   }
+  },
+  {
+   "round": 83,
+   "sha": "d2ca77e56f4f",
+   "subject": "census v252 at bb6bc2ce, 740 files - the receipt",
+   "anchor": 83,
+   "why": "between two censuses of round 83",
+   "from": {
+    "version": 252,
+    "round": 83,
+    "commit": "bb6bc2ce6141",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 253,
+    "round": 83,
+    "commit": "7863c1f0d4ee",
+    "read_from": "head"
+   }
   }
  ],
  "unnumbered_anchor": {
-  "anchored": 163,
+  "anchored": 165,
   "unanchored": 17
  },
  "boundary_drift": [
@@ -5781,18 +5819,18 @@
   "taken_at": "6067d5334ba709652e842e254b3433b8706ee74d",
   "instrument": "817989f214988028fd4a93c178b868df7765c3bf348c21f31217ef2f07c501cb"
  },
- "closed_rounds": 58,
- "commits": 649,
- "overhead_commits": 291,
+ "closed_rounds": 59,
+ "commits": 667,
+ "overhead_commits": 299,
  "overhead_share": 44.8,
  "kinds_total": {
-  "work": 358,
-  "bind": 65,
+  "work": 368,
+  "bind": 66,
   "freeze": 19,
-  "census": 126,
-  "render": 81
+  "census": 132,
+  "render": 82
  },
- "tail_commits": 90,
+ "tail_commits": 91,
  "rounds": [
   {
    "round": 13,
@@ -6834,6 +6872,24 @@
    },
    "seconds": 1366,
    "overhead": 4,
+   "tail": 1,
+   "tail_renders": 0,
+   "after_census": 0
+  },
+  {
+   "round": 83,
+   "commits": 18,
+   "first": 1796928456,
+   "last": 1796931839,
+   "kinds": {
+    "work": 10,
+    "bind": 1,
+    "freeze": 0,
+    "census": 6,
+    "render": 1
+   },
+   "seconds": 3383,
+   "overhead": 8,
    "tail": 1,
    "tail_renders": 0,
    "after_census": 0
