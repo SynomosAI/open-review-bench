@@ -3234,42 +3234,57 @@
    "sha": "03cf7b129bb4",
    "subject": "census v242 at 6e5db2a7, 738 files - the default call reaches the strongest hist",
    "anchor": null,
-   "why": "no census has frozen this commit: it is at the open end",
+   "why": "the ledger is 4 rounds wide here: v241 closes round 76 and v246 closes round 80, so the commits between them could be in any of the rounds the ledger never named",
    "from": {
     "version": 241,
     "round": 76,
     "commit": "b3954a5ae492",
     "read_from": "head"
    },
-   "to": null
+   "to": {
+    "version": 246,
+    "round": 80,
+    "commit": "b869a041db44",
+    "read_from": "head"
+   }
   },
   {
    "round": 78,
    "sha": "b266dbe577b2",
    "subject": "census v243 at f1ca0739, 738 files - two readings must agree, or the gate says t",
    "anchor": null,
-   "why": "no census has frozen this commit: it is at the open end",
+   "why": "the ledger is 4 rounds wide here: v241 closes round 76 and v246 closes round 80, so the commits between them could be in any of the rounds the ledger never named",
    "from": {
     "version": 241,
     "round": 76,
     "commit": "b3954a5ae492",
     "read_from": "head"
    },
-   "to": null
+   "to": {
+    "version": 246,
+    "round": 80,
+    "commit": "b869a041db44",
+    "read_from": "head"
+   }
   },
   {
    "round": 79,
    "sha": "9340b0010a02",
    "subject": "census v244 at 7e3d3538, 738 files - the comparison is a line, and it stays in t",
    "anchor": null,
-   "why": "no census has frozen this commit: it is at the open end",
+   "why": "the ledger is 4 rounds wide here: v241 closes round 76 and v246 closes round 80, so the commits between them could be in any of the rounds the ledger never named",
    "from": {
     "version": 241,
     "round": 76,
     "commit": "b3954a5ae492",
     "read_from": "head"
    },
-   "to": null
+   "to": {
+    "version": 246,
+    "round": 80,
+    "commit": "b869a041db44",
+    "read_from": "head"
+   }
   }
  ],
  "unnumbered_anchor": {
@@ -5502,45 +5517,60 @@
    "round": 77,
    "sha": "03cf7b129bb4",
    "subject": "census v242 at 6e5db2a7, 738 files - the default call reaches the strongest hist",
-   "why": "no census has frozen this commit: it is at the open end",
+   "why": "the ledger is 4 rounds wide here: v241 closes round 76 and v246 closes round 80, so the commits between them could be in any of the rounds the ledger never named",
    "from": {
     "version": 241,
     "round": 76,
     "commit": "b3954a5ae492",
     "read_from": "head"
    },
-   "to": null
+   "to": {
+    "version": 246,
+    "round": 80,
+    "commit": "b869a041db44",
+    "read_from": "head"
+   }
   },
   {
    "round": 78,
    "sha": "b266dbe577b2",
    "subject": "census v243 at f1ca0739, 738 files - two readings must agree, or the gate says t",
-   "why": "no census has frozen this commit: it is at the open end",
+   "why": "the ledger is 4 rounds wide here: v241 closes round 76 and v246 closes round 80, so the commits between them could be in any of the rounds the ledger never named",
    "from": {
     "version": 241,
     "round": 76,
     "commit": "b3954a5ae492",
     "read_from": "head"
    },
-   "to": null
+   "to": {
+    "version": 246,
+    "round": 80,
+    "commit": "b869a041db44",
+    "read_from": "head"
+   }
   },
   {
    "round": 79,
    "sha": "9340b0010a02",
    "subject": "census v244 at 7e3d3538, 738 files - the comparison is a line, and it stays in t",
-   "why": "no census has frozen this commit: it is at the open end",
+   "why": "the ledger is 4 rounds wide here: v241 closes round 76 and v246 closes round 80, so the commits between them could be in any of the rounds the ledger never named",
    "from": {
     "version": 241,
     "round": 76,
     "commit": "b3954a5ae492",
     "read_from": "head"
    },
-   "to": null
+   "to": {
+    "version": 246,
+    "round": 80,
+    "commit": "b869a041db44",
+    "read_from": "head"
+   }
   }
  ],
  "rendered_by": {
-  "record": "bb08ac863e5a47cc",
-  "taken_at": "cd0c5bbae4fb643e1c3e4c311a276dfcfea59570",
+  "record": "f3fd86179b515295",
+  "taken_at": "97931f1fefb9e16fec87c930c72e497fd90d7611",
   "instrument": "e3abb66fce151589a4b932deb8bd112ef8086e10ffd2acf886ca89ef484ae820"
  },
  "closed_rounds": 55,
