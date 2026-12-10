@@ -62,3 +62,15 @@ self-test 30/30`.
 版本太旧）。三值方案把 STALE 并进 NOT EVALUABLE，接收方不知道下一步
 该补证据还是刷新状态。优先级：REFUSE > NOT EVALUABLE > STALE >
 ALLOW。缺证据，不算通过。
+
+## Mapping to prior schemes / 与既有方案映射
+
+| Scheme | ALLOW | REFUSE | NOT EVALUABLE | STALE | Gap this profile fills |
+|---|---|---|---|---|---|
+| XACML | Permit | Deny | Indeterminate | — (NotApplicable = rule does not apply) | No stale outcome; no receiver next step |
+| SAML authz decision | Permit | Deny | Indeterminate | — | No stale outcome |
+| OCSP | good | revoked | unknown | thisUpdate/nextUpdate freshness, judged separately | Freshness separated, receiver action not specified |
+| IETF evaluation-state drafts | established | negative input | could not be established | source freshness preserved | State preserved, not a runnable receiver matrix |
+| This profile | ALLOW: execute + receipt | REFUSE: stop | NOT EVALUABLE: supply evidence | STALE: refresh | Four outcomes, four receiver next steps, priority REFUSE > NOT EVALUABLE > STALE > ALLOW |
+
+中文：XACML 的第四值 NotApplicable 回答“规则不适用”，不是“证据太旧”；OCSP 分开状态与新鲜度，但没给接收方下一步；IETF 草案保留评估状态，但没落成可跑矩阵。本矩阵补接收方动作层，不称首创。
