@@ -9,7 +9,7 @@ def classify(text):
     t=text.lower(); return [sf for k,sf in RULES if k in t] or ["UNCLASSIFIED — human judgment required"]
 def skeleton(receipt):
     lines=["# Receipt analysis (skeleton — human verdict required)","",
-    f"- Runner: {receipt.get('runner','unknown')}",f"- Commit: {receipt.get('commit','unknown')}","",
+    f"- Runner: {receipt.get('runner','unknown')}",f"- Commit: {receipt.get('commit','unknown')}",f"- Runner/platform/method: {receipt.get('method','TODO')}",f"- Denominator: checked {receipt.get('checked','?')} / skipped {receipt.get('skipped','?')} / not checked {receipt.get('not_checked','?')}",f"- Cost/time: {receipt.get('cost_time','TODO')}",f"- Reliability (pass^k, repeats): {receipt.get('reliability','TODO')}",f"- Four-value distribution: {receipt.get('distribution','TODO')}",f"- Rare unacceptable failures (reported separately, never diluted): {receipt.get('rare','none stated')}","",
     "## Layers (judged independently, never merged)","- provenance / tool / corpus / silent-failure / claim / external-rerun / release-surface: TODO human","",
     "## Failures classified"]
     for f in receipt.get("failures",[]): lines.append(f"- {f} -> {', '.join(classify(f))}")
