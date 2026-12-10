@@ -178,9 +178,9 @@ of one of them:
 | `e1cdd02247b1` | census v233 at 5b88eac9, 720 files - round 73 closes with a checker t... | round 73 | v233 (round 73) at `5b88eac94730` | v234 (round 73) at `977a380e6a62` | between two censuses of round 73 |
 | `00a11c61541d` | The date in the retirement branch is parsed, not compared as text - l... | round 73 | v233 (round 73) at `5b88eac94730` | v234 (round 73) at `977a380e6a62` | between two censuses of round 73 |
 | `977a380e6a62` | Render: R125 re-bound to the fixed file, readings re-taken | round 73 | v233 (round 73) at `5b88eac94730` | v234 (round 73) at `977a380e6a62` | between two censuses of round 73 |
-| `e05bf15ad875` | census v234 at 977a380e, 720 files - round 73 closes with a checker t... | not placed | v234 (round 73) at `977a380e6a62` | -- | no census has frozen this commit: it is at the open end |
+| `e05bf15ad875` | census v234 at 977a380e, 720 files - round 73 closes with a checker t... | round 74 | v234 (round 73) at `977a380e6a62` | v235 (round 74) at `4bbadcbeacdd` | after v234 (round 73) and before v235 (round 74) |
 
-**129 of 143 are placed, 14 are refused with the interval they fell in.** The refusals are the honest
+**130 of 143 are placed, 13 are refused with the interval they fell in.** The refusals are the honest
 part: these commits sit in spans where the ledger names no round, and the page says so on the line
 rather than averaging them into a number. What each one is missing is written out below, because a
 refusal nobody can act on is the same as a number nobody can check.
@@ -204,7 +204,6 @@ does not exist, and the sentence that would have to be added to make it exist:
 - `0f12b021d6a2` (census v162) -- no census names rounds 19-30, so the nearest marks are v136 (round 18) and v172 (round 31); placing it needs a census taken inside that span that contains this commit and closes the round the commit was made in -- a line that merely names a round in the gap does not place it
 - `68356138ccae` (example: standing chain three-state check) -- no census names rounds 19-30, so the nearest marks are v136 (round 18) and v172 (round 31); placing it needs a census taken inside that span that contains this commit and closes the round the commit was made in -- a line that merely names a round in the gap does not place it
 - `dbf4ca96dbeb` (reseal: inventory v167 for standing chain example) -- no census names rounds 19-30, so the nearest marks are v136 (round 18) and v172 (round 31); placing it needs a census taken inside that span that contains this commit and closes the round the commit was made in -- a line that merely names a round in the gap does not place it
-- `e05bf15ad875` (census v234 at 977a380e, 720 files - round 73 closes) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
 
 ## What this page cannot tell you
 

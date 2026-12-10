@@ -2682,15 +2682,20 @@
    "round": 73,
    "sha": "e05bf15ad875",
    "subject": "census v234 at 977a380e, 720 files - round 73 closes with a checker that needs n",
-   "anchor": null,
-   "why": "no census has frozen this commit: it is at the open end",
+   "anchor": 74,
+   "why": "after v234 (round 73) and before v235 (round 74)",
    "from": {
     "version": 234,
     "round": 73,
     "commit": "977a380e6a62",
     "read_from": "head"
    },
-   "to": null
+   "to": {
+    "version": 235,
+    "round": 74,
+    "commit": "4bbadcbeacdd",
+    "read_from": "head"
+   }
   },
   {
    "round": 73,
@@ -2713,8 +2718,8 @@
   }
  ],
  "unnumbered_anchor": {
-  "anchored": 129,
-  "unanchored": 14
+  "anchored": 130,
+  "unanchored": 13
  },
  "boundary_drift": [
   {
@@ -4692,6 +4697,25 @@
     "commit": "00ab7bb74895",
     "read_from": "head"
    }
+  },
+  {
+   "sha": "e05bf15ad875",
+   "subject": "census v234 at 977a380e, 720 files - round 73 closes with a checker that needs n",
+   "round": 73,
+   "anchor": 74,
+   "why": "after v234 (round 73) and before v235 (round 74)",
+   "from": {
+    "version": 234,
+    "round": 73,
+    "commit": "977a380e6a62",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 235,
+    "round": 74,
+    "commit": "4bbadcbeacdd",
+    "read_from": "head"
+   }
   }
  ],
  "unanchored_list": [
@@ -4918,24 +4942,11 @@
     "commit": "e73be6e5f7b7",
     "read_from": "head"
    }
-  },
-  {
-   "round": 73,
-   "sha": "e05bf15ad875",
-   "subject": "census v234 at 977a380e, 720 files - round 73 closes with a checker that needs n",
-   "why": "no census has frozen this commit: it is at the open end",
-   "from": {
-    "version": 234,
-    "round": 73,
-    "commit": "977a380e6a62",
-    "read_from": "head"
-   },
-   "to": null
   }
  ],
  "rendered_by": {
-  "record": "0913f1d9c4185cb8",
-  "taken_at": "0664b5baaf7c10a9d00abb54edaa298c6c1b3445",
+  "record": "895e41432b63c064",
+  "taken_at": "8b8f4a03368ed9888ea49231264c757dbb413910",
   "instrument": "856c2f33f4e4d188115cd6d9efd19e252ffe89d59e06aa2df4eadca23e6ee4d6"
  },
  "closed_rounds": 49,
