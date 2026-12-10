@@ -1,8 +1,8 @@
 {
   "checked_on": "2026-12-10",
-  "count_disclosure": "161 scripts counted; 110 governed by a requirement; the rest declared out of scope with a reason; 145 counted by panorama.py skip list, which drops uc30 by name",
+  "count_disclosure": "162 scripts counted; 110 governed by a requirement; the rest declared out of scope with a reason; 146 counted by panorama.py skip list, which drops uc30 by name",
   "governed_by_a_requirement": 126,
-  "note": "126 of 171 scripts are governed by a requirement (128 requirements; the count is the one requirements.py --check prints, not a second count kept by hand); the rest are declared out of scope with a reason, including nine scripts merged from the owner's PR #41-#44 during round 69 and six that arrived from another seat during round 76.",
+  "note": "126 of 172 scripts are governed by a requirement (128 requirements; the count is the one requirements.py --check prints, not a second count kept by hand); the rest are declared out of scope with a reason, including nine scripts merged from the owner's PR #41-#44 during round 69 and seven that arrived from another seat during round 76.",
   "out_of_scope": [
     {
       "category": "voice",
@@ -276,6 +276,12 @@
     },
     {
       "category": "gate",
+      "path": "publish/freeze_api.py",
+      "what": "A publish-time freeze API: writes the inventory from the published tree and lets a reader verify it without a clone.",
+      "why_out_of_scope": "it arrived from another seat during round 76 and guards the act of publishing, like publish_parity.py; a requirement written by me about a freeze tool I did not write would be a claim I cannot stand behind, so it is declared ungoverned here"
+    },
+    {
+      "category": "gate",
       "path": "publish_parity.py",
       "what": "Compares this working tree to the published tree, one fingerprint per file, with CRLF normalised.",
       "why_out_of_scope": "it guards the act of publishing, not the behaviour of the platform; and it can only run against an inventory frozen from the published tree, so it has nothing to verify about itself"
@@ -491,7 +497,7 @@
       "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
     }
   ],
-  "panorama_style_count": 145,
+  "panorama_style_count": 146,
   "requirements": null,
-  "scripts_counted": 171
+  "scripts_counted": 172
 }
