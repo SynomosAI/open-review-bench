@@ -2098,3 +2098,54 @@ prints exactly that line and exits 1.
 Self-test 41 -> 46. What the five new cases do not cover: no real receipt has ever arrived, so the
 path where a row is judged against a list reached through the published file has never run on real
 data. Both sources are still the same one operator's, and `confirmed` and `changed` remain unsampled.
+
+## §78 · Two readings, and the sentence that refuses to call one of them agreement
+
+Round 77 made the default call fall back from git to the published list, and name which one answered.
+That removed a silence and left a subtler failure in place: when both sources are readable and they
+disagree, the program answered from one of them and said nothing about the other. A reading that is
+right about its own source and wrong about the other source's rows is the exact shape of error this
+bench exists to refuse -- the second opinion was available and was not taken.
+
+```
+python3 receipts/answer_receipt.py --check-ledger --both
+```
+
+judges the ledger twice, prints each reading with its source, and then each difference, attributed to
+the side it comes from:
+
+```
+ledger [git]: 0 row(s), 0 problem(s), 0 unchecked (read from git log in this working copy)
+ledger [the published list]: 0 row(s), 1 problem(s), 0 unchecked (read from maintainers-history.json)
+  BROKEN [the published list] the list on disk is 95280ef2ed0431ac, and that is not one of the 1
+    version(s) this history carries -- either it was edited and not committed, or the published
+    history has fallen behind it
+  DISAGREE only the published list refuses: the list on disk is 95280ef2ed0431ac, ...
+both readings: 1 difference(s); the two sources do not give the same answer
+```
+
+Any difference exits 1, and so does a problem inside either reading. The fixture above is a real
+repository with two versions of the list, whose published file had its newest version removed: git
+carries the digest and clears the ledger, the published file does not carry it and refuses once. Both
+sentences are true of the same tree, and printing only one of them would have been a choice this
+program is not entitled to make silently.
+
+The case that matters most is the one with nothing to compare:
+
+```
+one source only: the published list -- there is nothing to compare it with, which is not agreement
+```
+
+Two readings that match are evidence about the sources. One reading is evidence about one source, and
+printing "they agree" for it would be the same mistake this line of work keeps finding in other
+people's checks: a check that reports a conclusion it could not have reached. The program says which
+it has.
+
+`selftest.yml` runs the flag beside `--check-history`, so a list committed without `--write-history`
+now fails in CI twice over and for two different reasons: the drift gate calls the published file
+stale, and the two readings name the rows that would have been judged differently.
+
+Self-test 46 -> 51. What is still unsampled: both readings are empty of rows, because no receipt has
+ever arrived, so the comparison has never run on a ledger with a row written by someone else. The
+agreement above is agreement about zero rows, which is worth saying out loud rather than letting the
+word `agree` carry more than it has.

@@ -768,3 +768,16 @@ either it was edited and not committed, or the published history has fallen behi
 the ledger judged against a version no reader can obtain. The program can see the symptom and not the
 cause, so it names the symptom and does not guess. It fires at zero rows: a list nobody can verify is
 worth nothing before anyone has been judged by it.
+
+
+### §78 · The second opinion was available and was not taken
+
+`--check-ledger --both` judges the ledger under git and under the published digest list, prints both
+readings with their sources, and prints each difference attributed to the side that makes it. Any
+difference exits 1. With one readable source it prints `one source only: ... there is nothing to
+compare it with, which is not agreement` rather than a clean bill.
+
+The distinction the flag exists to keep: two readings that match are evidence about the sources; one
+reading is evidence about one source. A check that says "agree" when it has only one reading has
+reported a conclusion it could not reach, which is the failure this bench is built to catch in other
+people's work.
