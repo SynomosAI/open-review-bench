@@ -1654,6 +1654,21 @@
     "python3 angles.py --selftest"
    ],
    "covered": true
+  },
+  {
+   "id": "jewel_fixture.py",
+   "path": "jewel_fixture.py",
+   "kind": "script",
+   "requirements": [],
+   "outcomes": [
+    "O3"
+   ],
+   "purpose": "Jewel three-branch fixture",
+   "why_here": "external scenario",
+   "contracts": [
+    "python3 jewel_fixture.py --selftest"
+   ],
+   "covered": true
   }
  ]
 }
