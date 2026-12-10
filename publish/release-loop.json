@@ -3366,20 +3366,25 @@
    "round": 81,
    "sha": "ee5aeaa68b87",
    "subject": "census v249 at 13d7e4ac, 739 files - after the reading",
-   "anchor": null,
-   "why": "no census has frozen this commit: it is at the open end",
+   "anchor": 82,
+   "why": "after v249 (round 81) and before v250 (round 82)",
    "from": {
     "version": 249,
     "round": 81,
     "commit": "13d7e4ac5b11",
     "read_from": "head"
    },
-   "to": null
+   "to": {
+    "version": 250,
+    "round": 82,
+    "commit": "04359393e2d9",
+    "read_from": "head"
+   }
   }
  ],
  "unnumbered_anchor": {
-  "anchored": 160,
-  "unanchored": 18
+  "anchored": 161,
+  "unanchored": 17
  },
  "boundary_drift": [
   {
@@ -5395,6 +5400,25 @@
     "commit": "dfdb1a8ca1f4",
     "read_from": "head"
    }
+  },
+  {
+   "sha": "ee5aeaa68b87",
+   "subject": "census v249 at 13d7e4ac, 739 files - after the reading",
+   "round": 81,
+   "anchor": 82,
+   "why": "after v249 (round 81) and before v250 (round 82)",
+   "from": {
+    "version": 249,
+    "round": 81,
+    "commit": "13d7e4ac5b11",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 250,
+    "round": 82,
+    "commit": "04359393e2d9",
+    "read_from": "head"
+   }
   }
  ],
  "unanchored_list": [
@@ -5693,24 +5717,11 @@
     "commit": "b869a041db44",
     "read_from": "head"
    }
-  },
-  {
-   "round": 81,
-   "sha": "ee5aeaa68b87",
-   "subject": "census v249 at 13d7e4ac, 739 files - after the reading",
-   "why": "no census has frozen this commit: it is at the open end",
-   "from": {
-    "version": 249,
-    "round": 81,
-    "commit": "13d7e4ac5b11",
-    "read_from": "head"
-   },
-   "to": null
   }
  ],
  "rendered_by": {
-  "record": "a1dc451c21dc20cf",
-  "taken_at": "1a54a0308616ae6b20a75835441e852a1d9aa37d",
+  "record": "a940bec7453d36cb",
+  "taken_at": "3321ca07e8c76875c4062d6b823abc022c513c51",
   "instrument": "9ca430c6c7595239853658d586ab122439886076192babc47314bbfc430605db"
  },
  "closed_rounds": 57,
