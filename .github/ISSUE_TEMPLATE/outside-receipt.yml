@@ -1,0 +1,51 @@
+name: I checked an answer — here is the receipt
+description: Paste the one line check-answer.py printed. This form is for receipts from outside this repository; a maintainer's receipt is recorded as an own dry run, not as a second opinion.
+title: "[receipt] "
+labels: ["outside-receipt"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Run this, on any machine, and paste what it prints:
+
+        ```
+        python3 offline_verifier/check-answer.py --answer outward/answers/690ef959ec4c.json \
+                --key trust/keys/report-signing-2026.pub.pem --receipt
+        ```
+
+        It needs `python3` and nothing else — no `pip install`, no clone of this repository beyond the
+        two files, no network.
+
+        What the machine does with your receipt: it checks the line could have come from a real run,
+        that the key id is one this repository published, that the answer hash matches a file we
+        actually shipped, and that the line admits `history=not-checked`. It then replies with one of
+        three words. It cannot check that you ran anything — only you can say that, and the reply says
+        so. Your login is recorded with the receipt; if it is a maintainer's login the receipt is
+        filed as our own dry run, not as outside evidence.
+
+        把这个表单当成一张回执投递口：机器只核这一行能不能出自一次真实运行，不能核你有没有真的跑。
+  - type: textarea
+    id: receipt
+    attributes:
+      label: The receipt line
+      description: One line, starting with `orb-answer-check v1`. Copy it whole.
+      placeholder: orb-answer-check v1 facts=10 refused=0 verdict=PASS key=ed25519:... answer_sha256=... history=not-checked
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: machine
+    attributes:
+      label: What you ran it on
+      description: OS and python version, e.g. "Ubuntu 24.04, Python 3.12.3, no packages installed"
+      placeholder: macOS 15, Python 3.13, clean venv
+    validations:
+      required: false
+  - type: textarea
+    id: diverged
+    attributes:
+      label: Anything that disagreed
+      description: If a number in your run differed from what the README says, say which. A receipt that matches is worth less than a receipt that found a difference.
+      render: text
+    validations:
+      required: false

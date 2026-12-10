@@ -1,0 +1,98 @@
+name: receipt check
+
+# One job, and it runs no code from the issue. The issue body is untrusted input: this workflow
+# reads exactly one line out of it that starts with `orb-answer-check v1`, hands that line to a
+# script in this repository, and prints the verdict back. Nothing is checked out from the issue,
+# nothing is executed from it, and no secret beyond the default token is used.
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  read:
+    if: contains(github.event.issue.labels.*.name, 'outside-receipt')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: pull the receipt line out of the issue body
+        env:
+          BODY: ${{ github.event.issue.body }}
+          ACTOR: ${{ github.event.issue.user.login }}
+        run: |
+          python3 - <<'PY'
+          import os, re
+          body = os.environ.get("BODY") or ""
+          m = re.search(r"(?m)^\s*(orb-answer-check v1\b.*?)\s*$", body)
+          if not m:
+              open("receipt.txt", "w").write("")
+              print("no receipt line found in the issue body")
+          else:
+              line = m.group(1)
+              # The line is data, never a command: it is written to a file and read by a program
+              # that parses it, and it is length-capped so a body cannot smuggle a novel through.
+              open("receipt.txt", "w").write(line[:400] + "\n")
+              print("receipt line found, %d characters" % len(line))
+          PY
+
+      - name: read the receipt
+        id: read
+        env:
+          ACTOR: ${{ github.event.issue.user.login }}
+        run: |
+          set +e
+          python3 receipts/answer_receipt.py --receipt-file receipt.txt --actor "$ACTOR" \
+            --json > verdict.json
+          echo "rc=$?" >> "$GITHUB_OUTPUT"
+          python3 - <<'PY'
+          import json
+          d = json.load(open("verdict.json", encoding="utf-8"))
+          r = d["row"]
+          print("refused=%d standing=%s verdict=%s" % (d["refused"], r["standing"], r["verdict"]))
+          words = {"accepted": "ACCEPTED", "refused": "REFUSED"}
+          body = ["**%s** — %d of %d checks passed. Standing: `%s`." %
+                  (words.get(r["verdict"], r["verdict"].upper()),
+                   len(d["checks"]) - d["refused"], len(d["checks"]), r["standing"]), ""]
+          for c in d["checks"]:
+              body.append("- %s %s — %s" % ("ok" if c["ok"] else "**refused**", c["check"], c["why"]))
+          body.append("")
+          if r["standing"] == "own dry run":
+              body.append("This login is a maintainer of this repository, so this receipt is filed as "
+                          "**our own dry run** and will never be counted as outside evidence.")
+          elif r["standing"] == "unattributed":
+              body.append("No login was attributed, so this receipt is not outside evidence either.")
+          else:
+              body.append("Nothing here proves you ran anything — a machine cannot check that. What it "
+                          "can check is that this line could have come from a real run, that the key is "
+                          "one we published, and that the answer hash is a file we shipped. The rest is "
+                          "your word, recorded with your login.")
+          body.append("")
+          body.append("Maintainer: `python3 receipts/answer_receipt.py --receipt-file receipt.txt "
+                      "--actor %s --json` produces the ledger row." % (os.environ.get("ACTOR") or "?"))
+          open("comment.md", "w", encoding="utf-8").write("\n".join(body))
+          PY
+
+      - name: answer on the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          body = open("comment.md", encoding="utf-8").read()
+          url = "https://api.github.com/repos/%s/issues/%s/comments" % (os.environ["REPO"], os.environ["NUMBER"])
+          req = urllib.request.Request(url, method="POST",
+                                       data=json.dumps({"body": body}).encode("utf-8"),
+                                       headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                                                "Accept": "application/vnd.github+json",
+                                                "Content-Type": "application/json"})
+          with urllib.request.urlopen(req, timeout=60) as r:
+              print("comment posted, status", r.status)
+          PY

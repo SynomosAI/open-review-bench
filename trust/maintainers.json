@@ -1,0 +1,7 @@
+{
+  "note": "Logins that are this repository's own operator. A receipt submitted by one of these is recorded as an own dry run and is never counted as outside evidence. Keep this list short and keep it honest: the value of every outside receipt in this repository depends on this file being right.",
+  "logins": [
+    "zhaoxinghua09-cell"
+  ],
+  "checked_on": "2026-12-10"
+}

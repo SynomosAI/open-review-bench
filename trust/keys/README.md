@@ -396,3 +396,19 @@ is not the same sentence as "it counted", and printing the first as the second i
 becomes a clean bill.
 
 No new key material. Nothing new is signed. The same answer, the same key, one fewer dependency.
+
+## Round 74: which key id a receipt may name
+
+`receipts/answer_receipt.py` accepts a key id only if it can compute that id from a PEM sitting in this
+directory. There is no allow-list to drift out of date and no stored copy of the hash: the reader walks
+`trust/keys/*.pub.pem`, derives the id over the whole SubjectPublicKeyInfo, and compares. A receipt naming
+`ed25519:658a2ae150e0cbd5` is accepted because `report-signing-2026.pub.pem` hashes to it; a receipt naming a
+key we never published is refused before anyone argues about the answer.
+
+The same rule applies to the answer hash: it must be the sha256 prefix of a file in `outward/answers/`,
+computed from those bytes at check time. So a receipt cannot be about a document that does not exist here,
+which is the cheapest way for a receipt to be wrong.
+
+No new key material, and no key is reissued this round. The maintainers list that decides `outside` from
+`own dry run` is `trust/maintainers.json` — a list of logins, not a list of keys, and it is worth exactly as
+much as it is honest.

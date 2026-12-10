@@ -5506,6 +5506,27 @@
           "why": "round 73: CI's lesson scanner refused a string-date comparison in the retirement branch (L1/L6); the date is now parsed, three cases pin it, and the hash is re-recorded against the fixed file"
         }
       ]
+    },
+    {
+      "id": "R126",
+      "outcome": "O4",
+      "deliverable": "receipts/answer_receipt.py",
+      "command": "python3 receipts/answer_receipt.py --receipt \"<line>\" --actor <github-login>",
+      "requirement": "A receipt we did not write can be read, and can only be accepted when it is about something we shipped and came from someone who is not us. `receipts/answer_receipt.py` parses the one line `offline_verifier/check-answer.py --receipt` prints, requires the fields in that order, requires a plausible fact and refusal count, requires the verdict to agree with the refusal count, requires `history=not-checked`, requires the key id to be one of the PEMs in `trust/keys/` (computed, not stored), requires the answer hash to be the sha256 prefix of a file in `outward/answers/` (computed, not stored), and requires `--actor` to name a GitHub login that is not in `trust/maintainers.json`. A maintainer's receipt, a receipt with no login, and a receipt for an answer we never published are each refused; a missing maintainers file makes every login outside rather than making nobody outside. `--json` emits the ledger row (`orb-answer-receipt/1`) with the standing word `outside`, `own dry run`, or `unattributed`",
+      "review_scope": "answer_receipt.py self-test 16/16: an accepted stranger receipt; the same receipt from a maintainer refused as an own dry run; the same with no login refused; an answer hash we never shipped refused; a key id we never published refused; `history=checked` refused; a verdict contradicting its own refusal count refused; an implausible fact count refused; fields in another order refused; a line that is not a receipt refused; an empty line refused; extra whitespace accepted, because a copy-paste is not a defect; a FAIL receipt with a non-zero count read as well-formed; two cases on the ledger row's standing word; one on the missing-maintainers-file rule. The workflow that calls it (`receipt-check.yml`) runs no code from the issue: it lifts one line matching `^orb-answer-check v1` out of the body, caps it at 400 characters, writes it to a file, and hands the file to this program",
+      "task": "round 73 made a one-command check possible and printed a receipt, but there was no return path: a receipt pasted into an issue would have been read by a person, and the tree's outside-receipt count would stay at zero no matter how many arrived",
+      "status": "EXPERIMENTAL",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine: 16/16 self-checks; the real receipt from the round-73 run read twice -- with `--actor someone-else` it passes seven of seven and is recorded `outside`, with `--actor zhaoxinghua09-cell` the same line is refused on the seventh check and recorded `own dry run`. No receipt from anyone else exists, `outward/answer-receipts.jsonl` is zero bytes, and nothing in this round is outside evidence: it is the door, not the first person through it",
+      "verified_on": "2026-12-10",
+      "reviewed_on": "2026-12-10",
+      "sha256": "03a009951ca1e2c5ba7e3e779c56cc065c5f42935cff1cac461cd01aae010021",
+      "history": [
+        {
+          "on": "2026-12-10",
+          "why": "round 74: first review, bound to the tree blob it was written in; the return path and the word it refuses to say"
+        }
+      ]
     }
   ],
   "verdicts": [

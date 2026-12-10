@@ -3,7 +3,7 @@
   "recorded_on": "2026-12-08",
   "from_country": "CN",
   "written_by": "the maintainer, by reading the tree with crossborder.py --scan rather than by reciting a policy",
-  "note": "One row per place in this tree that can send or receive bytes over a network. The rows were found by scanning, not by remembering: `python crossborder/crossborder.py --scan` lists eleven sites on this commit, and --check refuses any site that no row claims, so a new network call cannot arrive quietly. A destination country of `unknown` is a record of not knowing, not a placeholder: the competitor pages are named at run time in competitors/, and nobody here can say which country serves them.",
+  "note": "One row per place in this tree that can send or receive bytes over a network. The rows were found by scanning, not by remembering: `python crossborder/crossborder.py --scan` lists fourteen sites on this commit, and --check refuses any site that no row claims, so a new network call cannot arrive quietly. A destination country of `unknown` is a record of not knowing, not a placeholder: the competitor pages are named at run time in competitors/, and nobody here can say which country serves them.",
   "flows": [
     {
       "id": "FLOW-01",
@@ -250,6 +250,33 @@
       "frequency": "once per publication of the head, when `release/stamp.py --emit` is run; not in CI, which only re-checks the tokens it already has",
       "log": "release/stamps/index.jsonl records the day, the line digest, the token digest and the authority, and the token itself is kept in release/stamps/",
       "retention_at_recipient": "the authority and the relay keep their own logs; the token they return is kept in the tree, and this bench cannot delete anything at the recipient",
+      "border": "cross"
+    },
+    {
+      "id": "FLOW-10",
+      "what": "the verdict on a pasted outside receipt, posted back as an issue comment",
+      "direction": "write",
+      "sites": [
+        ".github/workflows/receipt-check.yml"
+      ],
+      "destinations": [
+        {
+          "host": "api.github.com",
+          "country": "US",
+          "party": "GitHub, Inc."
+        }
+      ],
+      "data": [
+        "the issue number",
+        "the seven check results on the pasted line",
+        "the standing word (outside, own dry run, or unattributed)",
+        "the login that submitted it"
+      ],
+      "purpose": "a receipt that only a person reads never enters a count; posting the machine's verdict back is what makes the return path checkable by the next reader",
+      "basis": "the issue and the pasted line are already public; the reply adds this repository's own check results and reads nothing private",
+      "frequency": "once per issue that carries the outside-receipt label, and again on each edit or relabel",
+      "log": "the comment id the API returns, in the run log, next to the run id; the login is echoed in the comment body",
+      "retention_at_recipient": "the comment stays until it is deleted or the repository is",
       "border": "cross"
     }
   ]

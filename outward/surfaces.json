@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 250,
+  "count": 251,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -229,6 +229,7 @@
    "project-a/MAPPING.md",
    "project-a/README.md",
    "publish/explain.md",
+   "receipts/README.md",
    "redaction/REDACTION.md",
    "release/dispute.md",
    "reports/ORB-REPORT-0001.zh-CN.md",
@@ -871,7 +872,10 @@
     "docs/local.zh-CN.md"
    ],
    "offline_verifier/check-answer.py --answer": [
-    "offline_verifier/README.md"
+    "docs/render-order.md",
+    "docs/render-order.zh-CN.md",
+    "offline_verifier/README.md",
+    "receipts/README.md"
    ],
    "offline_verifier/verify.py": [
     "trust_root_spec.md"

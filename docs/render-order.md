@@ -1921,3 +1921,42 @@ rounds after it. The date is now parsed, and three cases pin the behaviour that 
 Selftests 23/23, five of them pinned to RFC 8032 test vector 1 so the ed25519 code is checked
 against the standard and not only against the writer beside it. The round-72 live answer, checked
 from `C:\Windows\Temp` by this program: ten facts, zero refused. Still nobody outside has run it.
+
+## Round 74: the way back
+
+Rounds 72 and 73 made an answer checkable by a stranger and made the check need nothing installed. Both
+produced something to hand out. Neither left a place to put the answer back. A reader who ran the checker
+and got `verdict=PASS` had two options: keep it to himself, or paste it somewhere a person would read and a
+program would not. In a tree whose whole subject is "what makes a number believable", an outside receipt
+that only a human can read is an outside receipt that never enters a count.
+
+The return path has three parts.
+
+`receipts/README.md` is the door: the exact command, the exact line it should print for the shipped answer
+`outward/answers/690ef959ec4c.json`, and a plain statement of what the machine does not check.
+
+`receipts/answer_receipt.py` reads one pasted line back and judges it on seven things: the line has the
+shape our checker prints, the counts are plausible, the verdict agrees with its own refusal count, it says
+`history=not-checked`, the key id is one of the PEMs in `trust/keys/` (computed from the file, not looked up
+in a list), the answer hash is a file in `outward/answers/` (computed from the bytes, not looked up), and the
+submitting login is not a maintainer's. `--json` prints the ledger row. `--selftest` is 16/16.
+
+`.github/workflows/receipt-check.yml` runs on issues labelled `outside-receipt`: it lifts one line matching
+`^orb-answer-check v1` out of the body, caps it at 400 characters, writes it to a file, and hands the file to
+the reader. It executes nothing from the issue.
+
+Two things about it are worth stating where they can be checked rather than assumed.
+
+The seventh check is the one that matters. `trust/maintainers.json` lists the logins that own this
+repository, and a receipt from one of them is recorded `own dry run` — never `outside`. The same line of
+text, run twice, on this machine: with `--actor someone-else` it passes seven of seven and is recorded
+`outside`; with `--actor zhaoxinghua09-cell` the seventh check refuses it and it is recorded `own dry run`.
+That is the evidence discipline of this project written into a program instead of a paragraph. A missing
+maintainers file makes every login outside, which is the wrong way to fail; the reader says so in its own
+README rather than hiding it.
+
+And the ledger `outward/answer-receipts.jsonl` is zero bytes. Not "no receipts were needed" — no receipts
+arrived. It gains a row when a login that is not on that list submits one, and the row records the login, the
+standing word, the key id and the answer hash. A reader who wants to know how much outside confirmation this
+tree has should read the file's line count, and today that number is 0. Building the door is not walking
+through it, and this round does not claim otherwise anywhere in the tree.

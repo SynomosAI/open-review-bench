@@ -711,3 +711,16 @@ running the new checker against a real answer and reading why it refused — not
 What none of the three can say is that the quoted row was on the page. The writer can, because it
 reads every committed version; the two checkers cannot, and the one-command checker prints
 `history=not-checked` in its receipt so that nobody quotes a PASS for more than it bought.
+
+## Round 74: a receipt is a line, and a line is not a person
+
+The reply to a pasted receipt now says what the machine checked and what it did not. Seven checks, and the
+seventh is about who sent it: a login in `trust/maintainers.json` is recorded `own dry run` and never
+`outside`. Anyone else is `outside`, and a receipt with no login at all is `unattributed`.
+
+What no version of this can do is establish that the sender ran the checker. A receipt is text; text is
+reproducible. So the reply states the limit in its own body rather than letting a `PASS` imply a person was
+verified, and the ledger records the standing word next to the login instead of a conclusion about the login.
+
+The ledger is empty. It becomes non-empty when someone who is not us submits one, and until then any
+sentence about outside confirmation in this tree still reads zero.

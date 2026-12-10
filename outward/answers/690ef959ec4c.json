@@ -1,0 +1,18 @@
+{
+ "credential": "refusal 690ef959ec4c",
+ "claim": "the 186 lines you call a fix are a reformat",
+ "status": "settled",
+ "answered_by": "Steven Zhao",
+ "answered_on": "2026-12-10",
+ "why": "recounted against the blob instead of the diff",
+ "claim_sha256": "79421ec8910c6c2a",
+ "why_sha256": "963af75ac19a1746",
+ "quoted_row": "| `690ef959ec4c` | project-a: second implementation pack entry | not placed | v136 (round 18) at `f33773ace9f2` | v172 (round 31) at `e73be6e5f7b7` | the ledger is 13 rounds wide here: v136 closes round 18 and v172 closes round 31, so the commits between them could be in any of the rounds the ledger never named |",
+ "quoted_row_sha256": "fe8a69e225035a53",
+ "answered_sig": {
+  "alg": "ed25519",
+  "key_id": "ed25519:658a2ae150e0cbd5",
+  "signs": "claim_sha256|why_sha256|more|weighed|led_to|answered_on|quoted_row_sha256",
+  "sig": "Yib5pp1UL2WYhymSIIKKzOgo1fHymfYITNKRGT+oY4IP5+aCEWBMmu/LnaZCiPw/R61UU+zZ2SXdQSSs4oyKCg=="
+ }
+}
