@@ -173,6 +173,17 @@ GRANDFATHERED = {
         "round 60's shape with the disagreement found outside the machine instead of inside it, and the "
         "honest act is the same: freeze again and say that the first local run could not have seen it, "
         "because no local step reads the same rule the CI step reads",
+    76: "this round froze the census three times and the count says five, and the two numbers are different "
+        "facts. v239 at 2dc8eb6d named 728 files; the other seat then pushed twenty-six commits to main, so "
+        "the merge tree was a different tree and v240 at 583dfb6a named 737; it pushed again -- its own "
+        "census and publish/freeze_api.py -- so v241 at b3954a5a named 738. That is round 69's cause "
+        "exactly: the branch is shared, the census must be in the tree it names, and the freeze therefore "
+        "lands before the push that discovers the collision. The other two commits the counter sees are not "
+        "this round's freezes: 28dc110e ('census: freeze inventory from the published tree...') and "
+        "313b8f8e ('census: pin the inventory at 28dc110e...') are the other seat's, and their subjects open "
+        "with the word census, which is round 66's misreading repeated by a different author. Recorded "
+        "rather than forgiven, because the first number is a real cost of the shared branch and the second "
+        "is a measurement error that no subject can be prevented from causing here",
     74: "this round froze the census three times and the three causes are different, which is why they are "
         "written out rather than counted. v235 at 4bbadcbe named the tree that shipped the return path; its "
         "own commit then anchored v234 and changed the loop reading it had frozen, so v236 at f0a4da5b was "

@@ -3,9 +3,9 @@
  "measured_from": "git log --pretty=%H<US>%ct<US>%s<US>%(trailers:key=Round,valueonly,separator=%x1F)%x1e",
  "counted": "closed rounds only: a round the log shows as still moving is printed and not written",
  "attribution": {
-  "by_footer": 66,
+  "by_footer": 79,
   "by_subject": 361,
-  "unnumbered": 143,
+  "unnumbered": 170,
   "disagreements": []
  },
  "unnumbered_list": [
@@ -2715,10 +2715,523 @@
     "commit": "977a380e6a62",
     "read_from": "head"
    }
+  },
+  {
+   "round": 76,
+   "sha": "09bbfc3688e1",
+   "subject": "docs: commitment to rerun previous receipts after every upgrade",
+   "anchor": 76,
+   "why": "between two censuses of round 76",
+   "from": {
+    "version": 239,
+    "round": 76,
+    "commit": "2dc8eb6d28a4",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 240,
+    "round": 76,
+    "commit": "583dfb6a1cee",
+    "read_from": "head"
+   }
+  },
+  {
+   "round": 76,
+   "sha": "0ceef82f04ca",
+   "subject": "feat: four-value judge",
+   "anchor": 76,
+   "why": "between two censuses of round 76",
+   "from": {
+    "version": 239,
+    "round": 76,
+    "commit": "2dc8eb6d28a4",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 240,
+    "round": 76,
+    "commit": "583dfb6a1cee",
+    "read_from": "head"
+   }
+  },
+  {
+   "round": 76,
+   "sha": "13aefde6f8ee",
+   "subject": "anchor: four-value matrix hash, internal commit and OpenTimestamps external anch",
+   "anchor": 76,
+   "why": "between two censuses of round 76",
+   "from": {
+    "version": 239,
+    "round": 76,
+    "commit": "2dc8eb6d28a4",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 240,
+    "round": 76,
+    "commit": "583dfb6a1cee",
+    "read_from": "head"
+   }
+  },
+  {
+   "round": 76,
+   "sha": "25d27d7ac27b",
+   "subject": "feat: receipt analysis report skeleton, human verdict required",
+   "anchor": 76,
+   "why": "between two censuses of round 76",
+   "from": {
+    "version": 239,
+    "round": 76,
+    "commit": "2dc8eb6d28a4",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 240,
+    "round": 76,
+    "commit": "583dfb6a1cee",
+    "read_from": "head"
+   }
+  },
+  {
+   "round": 76,
+   "sha": "28dc110e8086",
+   "subject": "census: freeze inventory from the published tree, and let anyone verify it witho",
+   "anchor": 76,
+   "why": "between two censuses of round 76",
+   "from": {
+    "version": 240,
+    "round": 76,
+    "commit": "583dfb6a1cee",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 241,
+    "round": 76,
+    "commit": "b3954a5ae492",
+    "read_from": "head"
+   }
+  },
+  {
+   "round": 76,
+   "sha": "2a581e512cee",
+   "subject": "docs: more keywords",
+   "anchor": 76,
+   "why": "between two censuses of round 76",
+   "from": {
+    "version": 239,
+    "round": 76,
+    "commit": "2dc8eb6d28a4",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 240,
+    "round": 76,
+    "commit": "583dfb6a1cee",
+    "read_from": "head"
+   }
+  },
+  {
+   "round": 76,
+   "sha": "313b8f8e9f82",
+   "subject": "census: pin the inventory at 28dc110e (736 files, byte identical)",
+   "anchor": 76,
+   "why": "between two censuses of round 76",
+   "from": {
+    "version": 240,
+    "round": 76,
+    "commit": "583dfb6a1cee",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 241,
+    "round": 76,
+    "commit": "b3954a5ae492",
+    "read_from": "head"
+   }
+  },
+  {
+   "round": 76,
+   "sha": "33cd05697f94",
+   "subject": "record: issue #47",
+   "anchor": 76,
+   "why": "between two censuses of round 76",
+   "from": {
+    "version": 239,
+    "round": 76,
+    "commit": "2dc8eb6d28a4",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 240,
+    "round": 76,
+    "commit": "583dfb6a1cee",
+    "read_from": "head"
+   }
+  },
+  {
+   "round": 76,
+   "sha": "3ff8cfb08113",
+   "subject": "add Jewel fixture",
+   "anchor": 76,
+   "why": "between two censuses of round 76",
+   "from": {
+    "version": 239,
+    "round": 76,
+    "commit": "2dc8eb6d28a4",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 240,
+    "round": 76,
+    "commit": "583dfb6a1cee",
+    "read_from": "head"
+   }
+  },
+  {
+   "round": 76,
+   "sha": "40d99055d61e",
+   "subject": "docs: public thanks to rerunners, invite mutual runs",
+   "anchor": 76,
+   "why": "between two censuses of round 76",
+   "from": {
+    "version": 239,
+    "round": 76,
+    "commit": "2dc8eb6d28a4",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 240,
+    "round": 76,
+    "commit": "583dfb6a1cee",
+    "read_from": "head"
+   }
+  },
+  {
+   "round": 76,
+   "sha": "44e8593109b5",
+   "subject": "docs: search keywords four-value stale silent-failure mutual-run",
+   "anchor": 76,
+   "why": "between two censuses of round 76",
+   "from": {
+    "version": 239,
+    "round": 76,
+    "commit": "2dc8eb6d28a4",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 240,
+    "round": 76,
+    "commit": "583dfb6a1cee",
+    "read_from": "head"
+   }
+  },
+  {
+   "round": 76,
+   "sha": "567056ce7833",
+   "subject": "docs: report wall four-value update and how to see",
+   "anchor": 76,
+   "why": "between two censuses of round 76",
+   "from": {
+    "version": 239,
+    "round": 76,
+    "commit": "2dc8eb6d28a4",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 240,
+    "round": 76,
+    "commit": "583dfb6a1cee",
+    "read_from": "head"
+   }
+  },
+  {
+   "round": 76,
+   "sha": "5ffcda55b309",
+   "subject": "register four_value.py in module register",
+   "anchor": 76,
+   "why": "between two censuses of round 76",
+   "from": {
+    "version": 239,
+    "round": 76,
+    "commit": "2dc8eb6d28a4",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 240,
+    "round": 76,
+    "commit": "583dfb6a1cee",
+    "read_from": "head"
+   }
+  },
+  {
+   "round": 76,
+   "sha": "7e5ea7b56594",
+   "subject": "test: 18 industry hardest cases in four-value selftest, re-anchor",
+   "anchor": 76,
+   "why": "between two censuses of round 76",
+   "from": {
+    "version": 239,
+    "round": 76,
+    "commit": "2dc8eb6d28a4",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 240,
+    "round": 76,
+    "commit": "583dfb6a1cee",
+    "read_from": "head"
+   }
+  },
+  {
+   "round": 76,
+   "sha": "9a3559a3a782",
+   "subject": "docs: four-value mapping to XACML/SAML/OCSP/IETF prior schemes, re-anchor",
+   "anchor": 76,
+   "why": "between two censuses of round 76",
+   "from": {
+    "version": 239,
+    "round": 76,
+    "commit": "2dc8eb6d28a4",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 240,
+    "round": 76,
+    "commit": "583dfb6a1cee",
+    "read_from": "head"
+   }
+  },
+  {
+   "round": 76,
+   "sha": "a8c72f36ccfe",
+   "subject": "ip: render the ownership matrix and register on the tree that carries four_value",
+   "anchor": 76,
+   "why": "between two censuses of round 76",
+   "from": {
+    "version": 239,
+    "round": 76,
+    "commit": "2dc8eb6d28a4",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 240,
+    "round": 76,
+    "commit": "583dfb6a1cee",
+    "read_from": "head"
+   }
+  },
+  {
+   "round": 76,
+   "sha": "a9c116d2f5de",
+   "subject": "add layers checklist",
+   "anchor": 76,
+   "why": "between two censuses of round 76",
+   "from": {
+    "version": 239,
+    "round": 76,
+    "commit": "2dc8eb6d28a4",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 240,
+    "round": 76,
+    "commit": "583dfb6a1cee",
+    "read_from": "head"
+   }
+  },
+  {
+   "round": 76,
+   "sha": "ab9c00830870",
+   "subject": "feat: report skeleton denominator cost reliability distribution fields",
+   "anchor": 76,
+   "why": "between two censuses of round 76",
+   "from": {
+    "version": 239,
+    "round": 76,
+    "commit": "2dc8eb6d28a4",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 240,
+    "round": 76,
+    "commit": "583dfb6a1cee",
+    "read_from": "head"
+   }
+  },
+  {
+   "round": 76,
+   "sha": "afcdb581f1bd",
+   "subject": "docs: complete thank-you list on report wall",
+   "anchor": 76,
+   "why": "between two censuses of round 76",
+   "from": {
+    "version": 239,
+    "round": 76,
+    "commit": "2dc8eb6d28a4",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 240,
+    "round": 76,
+    "commit": "583dfb6a1cee",
+    "read_from": "head"
+   }
+  },
+  {
+   "round": 76,
+   "sha": "afd8f4cca26e",
+   "subject": "fix: strict booleans in four-value judge after outsider red team, re-anchor",
+   "anchor": 76,
+   "why": "between two censuses of round 76",
+   "from": {
+    "version": 239,
+    "round": 76,
+    "commit": "2dc8eb6d28a4",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 240,
+    "round": 76,
+    "commit": "583dfb6a1cee",
+    "read_from": "head"
+   }
+  },
+  {
+   "round": 76,
+   "sha": "b732e9d92d54",
+   "subject": "docs: four-value entry and panorama",
+   "anchor": 76,
+   "why": "between two censuses of round 76",
+   "from": {
+    "version": 239,
+    "round": 76,
+    "commit": "2dc8eb6d28a4",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 240,
+    "round": 76,
+    "commit": "583dfb6a1cee",
+    "read_from": "head"
+   }
+  },
+  {
+   "round": 76,
+   "sha": "bccc5e06c464",
+   "subject": "add multi-angle review layer",
+   "anchor": 76,
+   "why": "between two censuses of round 76",
+   "from": {
+    "version": 239,
+    "round": 76,
+    "commit": "2dc8eb6d28a4",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 240,
+    "round": 76,
+    "commit": "583dfb6a1cee",
+    "read_from": "head"
+   }
+  },
+  {
+   "round": 76,
+   "sha": "c2173283dd49",
+   "subject": "render: complexity, zh coverage, ip register after four-value",
+   "anchor": 76,
+   "why": "between two censuses of round 76",
+   "from": {
+    "version": 239,
+    "round": 76,
+    "commit": "2dc8eb6d28a4",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 240,
+    "round": 76,
+    "commit": "583dfb6a1cee",
+    "read_from": "head"
+   }
+  },
+  {
+   "round": 76,
+   "sha": "d6363ace780b",
+   "subject": "anchor: bind four-value matrix to author and LGD ecosystem",
+   "anchor": 76,
+   "why": "between two censuses of round 76",
+   "from": {
+    "version": 239,
+    "round": 76,
+    "commit": "2dc8eb6d28a4",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 240,
+    "round": 76,
+    "commit": "583dfb6a1cee",
+    "read_from": "head"
+   }
+  },
+  {
+   "round": 76,
+   "sha": "e4e9c20a7d56",
+   "subject": "docs: interop keywords",
+   "anchor": 76,
+   "why": "between two censuses of round 76",
+   "from": {
+    "version": 239,
+    "round": 76,
+    "commit": "2dc8eb6d28a4",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 240,
+    "round": 76,
+    "commit": "583dfb6a1cee",
+    "read_from": "head"
+   }
+  },
+  {
+   "round": 76,
+   "sha": "ecd24488ec92",
+   "subject": "feat: four-value adjudication matrix",
+   "anchor": 76,
+   "why": "between two censuses of round 76",
+   "from": {
+    "version": 239,
+    "round": 76,
+    "commit": "2dc8eb6d28a4",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 240,
+    "round": 76,
+    "commit": "583dfb6a1cee",
+    "read_from": "head"
+   }
+  },
+  {
+   "round": 76,
+   "sha": "fa8c75c24dfb",
+   "subject": "add lag permanent tests",
+   "anchor": 76,
+   "why": "between two censuses of round 76",
+   "from": {
+    "version": 239,
+    "round": 76,
+    "commit": "2dc8eb6d28a4",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 240,
+    "round": 76,
+    "commit": "583dfb6a1cee",
+    "read_from": "head"
+   }
   }
  ],
  "unnumbered_anchor": {
-  "anchored": 130,
+  "anchored": 157,
   "unanchored": 13
  },
  "boundary_drift": [
@@ -4949,18 +5462,18 @@
   "taken_at": "f7aee9995846bf054efdb9998d8036f68927eb93",
   "instrument": "04d80a4cc7613743bdc0d43f0f41f38d1d14c0f60a6f4cc17e361bdac7ca3154"
  },
- "closed_rounds": 51,
- "commits": 570,
- "overhead_commits": 255,
- "overhead_share": 44.7,
+ "closed_rounds": 52,
+ "commits": 610,
+ "overhead_commits": 268,
+ "overhead_share": 43.9,
  "kinds_total": {
-  "work": 315,
-  "bind": 58,
+  "work": 342,
+  "bind": 59,
   "freeze": 19,
-  "census": 111,
-  "render": 67
+  "census": 116,
+  "render": 74
  },
- "tail_commits": 78,
+ "tail_commits": 80,
  "rounds": [
   {
    "round": 13,
@@ -5878,6 +6391,24 @@
    "overhead": 2,
    "tail": 2,
    "tail_renders": 0,
+   "after_census": 0
+  },
+  {
+   "round": 76,
+   "commits": 40,
+   "first": 1796867019,
+   "last": 1796916940,
+   "kinds": {
+    "work": 27,
+    "bind": 1,
+    "freeze": 0,
+    "census": 5,
+    "render": 7
+   },
+   "seconds": 49921,
+   "overhead": 13,
+   "tail": 2,
+   "tail_renders": 1,
    "after_census": 0
   }
  ]

@@ -31,7 +31,7 @@ characters below are enough for git, and the ledger line is in the tree at that 
 
 ## Every commit the log shows naming no round
 
-143 commits in the log name no round in a footer or in their subject. Each line is the derivation
+170 commits in the log name no round in a footer or in their subject. Each line is the derivation
 of one of them:
 
 | commit | subject | placed in | before | after | why |
@@ -179,8 +179,35 @@ of one of them:
 | `00a11c61541d` | The date in the retirement branch is parsed, not compared as text - l... | round 73 | v233 (round 73) at `5b88eac94730` | v234 (round 73) at `977a380e6a62` | between two censuses of round 73 |
 | `977a380e6a62` | Render: R125 re-bound to the fixed file, readings re-taken | round 73 | v233 (round 73) at `5b88eac94730` | v234 (round 73) at `977a380e6a62` | between two censuses of round 73 |
 | `e05bf15ad875` | census v234 at 977a380e, 720 files - round 73 closes with a checker t... | round 74 | v234 (round 73) at `977a380e6a62` | v235 (round 74) at `4bbadcbeacdd` | after v234 (round 73) and before v235 (round 74) |
+| `e4e9c20a7d56` | docs: interop keywords | round 76 | v239 (round 76) at `2dc8eb6d28a4` | v240 (round 76) at `583dfb6a1cee` | between two censuses of round 76 |
+| `2a581e512cee` | docs: more keywords | round 76 | v239 (round 76) at `2dc8eb6d28a4` | v240 (round 76) at `583dfb6a1cee` | between two censuses of round 76 |
+| `0ceef82f04ca` | feat: four-value judge | round 76 | v239 (round 76) at `2dc8eb6d28a4` | v240 (round 76) at `583dfb6a1cee` | between two censuses of round 76 |
+| `ecd24488ec92` | feat: four-value adjudication matrix | round 76 | v239 (round 76) at `2dc8eb6d28a4` | v240 (round 76) at `583dfb6a1cee` | between two censuses of round 76 |
+| `b732e9d92d54` | docs: four-value entry and panorama | round 76 | v239 (round 76) at `2dc8eb6d28a4` | v240 (round 76) at `583dfb6a1cee` | between two censuses of round 76 |
+| `5ffcda55b309` | register four_value.py in module register | round 76 | v239 (round 76) at `2dc8eb6d28a4` | v240 (round 76) at `583dfb6a1cee` | between two censuses of round 76 |
+| `c2173283dd49` | render: complexity, zh coverage, ip register after four-value | round 76 | v239 (round 76) at `2dc8eb6d28a4` | v240 (round 76) at `583dfb6a1cee` | between two censuses of round 76 |
+| `13aefde6f8ee` | anchor: four-value matrix hash, internal commit and OpenTimestamps ex... | round 76 | v239 (round 76) at `2dc8eb6d28a4` | v240 (round 76) at `583dfb6a1cee` | between two censuses of round 76 |
+| `afd8f4cca26e` | fix: strict booleans in four-value judge after outsider red team, re-... | round 76 | v239 (round 76) at `2dc8eb6d28a4` | v240 (round 76) at `583dfb6a1cee` | between two censuses of round 76 |
+| `7e5ea7b56594` | test: 18 industry hardest cases in four-value selftest, re-anchor | round 76 | v239 (round 76) at `2dc8eb6d28a4` | v240 (round 76) at `583dfb6a1cee` | between two censuses of round 76 |
+| `d6363ace780b` | anchor: bind four-value matrix to author and LGD ecosystem | round 76 | v239 (round 76) at `2dc8eb6d28a4` | v240 (round 76) at `583dfb6a1cee` | between two censuses of round 76 |
+| `9a3559a3a782` | docs: four-value mapping to XACML/SAML/OCSP/IETF prior schemes, re-an... | round 76 | v239 (round 76) at `2dc8eb6d28a4` | v240 (round 76) at `583dfb6a1cee` | between two censuses of round 76 |
+| `25d27d7ac27b` | feat: receipt analysis report skeleton, human verdict required | round 76 | v239 (round 76) at `2dc8eb6d28a4` | v240 (round 76) at `583dfb6a1cee` | between two censuses of round 76 |
+| `40d99055d61e` | docs: public thanks to rerunners, invite mutual runs | round 76 | v239 (round 76) at `2dc8eb6d28a4` | v240 (round 76) at `583dfb6a1cee` | between two censuses of round 76 |
+| `ab9c00830870` | feat: report skeleton denominator cost reliability distribution fields | round 76 | v239 (round 76) at `2dc8eb6d28a4` | v240 (round 76) at `583dfb6a1cee` | between two censuses of round 76 |
+| `09bbfc3688e1` | docs: commitment to rerun previous receipts after every upgrade | round 76 | v239 (round 76) at `2dc8eb6d28a4` | v240 (round 76) at `583dfb6a1cee` | between two censuses of round 76 |
+| `567056ce7833` | docs: report wall four-value update and how to see | round 76 | v239 (round 76) at `2dc8eb6d28a4` | v240 (round 76) at `583dfb6a1cee` | between two censuses of round 76 |
+| `44e8593109b5` | docs: search keywords four-value stale silent-failure mutual-run | round 76 | v239 (round 76) at `2dc8eb6d28a4` | v240 (round 76) at `583dfb6a1cee` | between two censuses of round 76 |
+| `afcdb581f1bd` | docs: complete thank-you list on report wall | round 76 | v239 (round 76) at `2dc8eb6d28a4` | v240 (round 76) at `583dfb6a1cee` | between two censuses of round 76 |
+| `33cd05697f94` | record: issue #47 | round 76 | v239 (round 76) at `2dc8eb6d28a4` | v240 (round 76) at `583dfb6a1cee` | between two censuses of round 76 |
+| `bccc5e06c464` | add multi-angle review layer | round 76 | v239 (round 76) at `2dc8eb6d28a4` | v240 (round 76) at `583dfb6a1cee` | between two censuses of round 76 |
+| `3ff8cfb08113` | add Jewel fixture | round 76 | v239 (round 76) at `2dc8eb6d28a4` | v240 (round 76) at `583dfb6a1cee` | between two censuses of round 76 |
+| `fa8c75c24dfb` | add lag permanent tests | round 76 | v239 (round 76) at `2dc8eb6d28a4` | v240 (round 76) at `583dfb6a1cee` | between two censuses of round 76 |
+| `a9c116d2f5de` | add layers checklist | round 76 | v239 (round 76) at `2dc8eb6d28a4` | v240 (round 76) at `583dfb6a1cee` | between two censuses of round 76 |
+| `a8c72f36ccfe` | ip: render the ownership matrix and register on the tree that carries... | round 76 | v239 (round 76) at `2dc8eb6d28a4` | v240 (round 76) at `583dfb6a1cee` | between two censuses of round 76 |
+| `28dc110e8086` | census: freeze inventory from the published tree, and let anyone veri... | round 76 | v240 (round 76) at `583dfb6a1cee` | v241 (round 76) at `b3954a5ae492` | between two censuses of round 76 |
+| `313b8f8e9f82` | census: pin the inventory at 28dc110e (736 files, byte identical) | round 76 | v240 (round 76) at `583dfb6a1cee` | v241 (round 76) at `b3954a5ae492` | between two censuses of round 76 |
 
-**130 of 143 are placed, 13 are refused with the interval they fell in.** The refusals are the honest
+**157 of 170 are placed, 13 are refused with the interval they fell in.** The refusals are the honest
 part: these commits sit in spans where the ledger names no round, and the page says so on the line
 rather than averaging them into a number. What each one is missing is written out below, because a
 refusal nobody can act on is the same as a number nobody can check.
