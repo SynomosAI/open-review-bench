@@ -1,11 +1,11 @@
 {
  "note": "One row per tracked file: what class it is in, what licence it carries, who first committed it, and for generated files the command that wrote it. Rendered by `python ip/ip.py --render`; --check refuses a stale copy.",
- "files": 741,
+ "files": 742,
  "by_kind": {
   "generated": 43,
   "licence": 1,
   "manifest": 1,
-  "original": 696
+  "original": 697
  },
  "rows": [
   {
@@ -3086,6 +3086,13 @@
   },
   {
    "path": "outward/maintainers-history.json",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Steven Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "outward/shipped-archives.jsonl",
    "kind": "original",
    "licence": "MIT",
    "author": "Steven Zhao",
