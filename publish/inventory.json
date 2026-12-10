@@ -1,5 +1,5 @@
 {
- "commit": "6067d5334ba709652e842e254b3433b8706ee74d",
+ "commit": "cda0f0a6a1d328ca436d57b5fd6df651fae3d42e",
  "entries": {
   ".gitattributes": "62d74cb529f59049527238f3fc0ea69139a48a7e",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -454,11 +454,11 @@
   "publish/explain.md": "4e1a8066aef2500db2aacc0758b59078a01ea52e",
   "publish/freeze.py": "dc7e3f61a9e5a52ce2396343d72e38157254f2c7",
   "publish/freeze_api.py": "8252cc5879e17fc0693d325220bc6be33f7ff35e",
-  "publish/inventory.json": "ef437c047eee608db41b9832d8ec2ab708d698ed",
-  "publish/ledger.jsonl": "d5372c0fd4465daa38aaa47093aec5cc1b139c4d",
+  "publish/inventory.json": "70a66c3cd941ef39ae4a398d7855f986275ad96d",
+  "publish/ledger.jsonl": "f4802ebd8b85cfef27503c3b3ecd7c00a61c24d4",
   "publish/manifest.py": "12114a8fe52d36451dd6e730ea85e01b28201b3e",
   "publish/ownership.json": "192d38936bd61356f6385ef8975dbe9f4c2b8a51",
-  "publish/release-loop.json": "e726114ffd2ffd59aa79fe3a8ffc3483ae34c6ad",
+  "publish/release-loop.json": "ab2339bd63b998fc0ab1e07a96cd87a27cc39c39",
   "publish/stages.py": "badd41491d0deb35ff63fb5a94134a0089e9822f",
   "publish/tarball_check.py": "7f65a65af7452b4b2b473d6aa7366b6ba6b79ade",
   "publish_parity.py": "7266f277122fa815981e148ef877b1c55345bbb1",
@@ -501,7 +501,7 @@
   "release/recompute.py": "9bfe6c6e6adda9d92bf8cb2dbf72ef63376bdda2",
   "release/reread.py": "7acbb5f8a4223231538a890c5801d4da50b45bf0",
   "release/rereads-withdrawn.jsonl": "0bb7a76d626f92f555f1d8eb3ebb94b2435b77c6",
-  "release/rereads.jsonl": "a53befad554db71c627eafdbc99d2cad5176762d",
+  "release/rereads.jsonl": "c3226aa99298b9fea0e9c3b6f94c675aead8c624",
   "release/stamp.py": "93574ea3d715ed1874554191a0078e53580475b3",
   "release/stamps/2026-12-09-c008f088.tsr": "0630c79c11066aeb32120104a95785a92d79325d",
   "release/stamps/2026-12-10-b7c487fe.tsr": "2469abc72b7237bf405089205ee945fc70fcb3ce",
@@ -744,13 +744,13 @@
   "zh_drift.py": "d9c0931c3ffcb5042de4c4ef5ec5cb8b6242ba56"
  },
  "files": 741,
- "note": "round 83b: the workflow file is checked as code, 136 requirements",
+ "note": "round 83b: after the readings, the tree is 741 files",
  "previous": {
-  "blob": "ef437c047eee608db41b9832d8ec2ab708d698ed",
-  "commit": "6067d5334ba709652e842e254b3433b8706ee74d"
+  "blob": "70a66c3cd941ef39ae4a398d7855f986275ad96d",
+  "commit": "cda0f0a6a1d328ca436d57b5fd6df651fae3d42e"
  },
  "ref": "main",
  "repo": "SynomosAI/open-review-bench",
- "tree": "1454608c8dcde3298fc68f9727f7b12f19c02fc5",
- "version": 254
+ "tree": "4c2a8a4509fd7b1933a84cb9e278ed50ecc224df",
+ "version": 255
 }
