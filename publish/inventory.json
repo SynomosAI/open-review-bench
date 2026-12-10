@@ -1,5 +1,5 @@
 {
- "commit": "cda0f0a6a1d328ca436d57b5fd6df651fae3d42e",
+ "commit": "d5f02b56490d4b580f4c0da62f551ee688ddface",
  "entries": {
   ".gitattributes": "62d74cb529f59049527238f3fc0ea69139a48a7e",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -50,8 +50,8 @@
   "TRY.zh-CN.md": "3847c4ad6051164111eca0266e0614870a07fc6e",
   "VALUE.md": "b5f3f2356f5ad94e3b6b219c7af0353f7912f11f",
   "acceptance.py": "cbcee34a29ec57898dbb171ed698bdeb08a68667",
-  "acceptance_report.json": "59934eb5c9362c8e6fac2c3505ba162ee87b0728",
-  "acceptance_report.md": "6e98d89262266cdd2f4c15c05f8efd9de5d133e8",
+  "acceptance_report.json": "a59d46e55927d5514cd714abda44551e389a600a",
+  "acceptance_report.md": "9e8af62d05de1b41f8405290307f78e687c641fa",
   "action.yml": "728035f01074a0240c6821930fdb3b4c1eca7613",
   "adoption/adoption.py": "e0cfd653af25876764e885ec47a4cbeca4b2ec14",
   "adoption/funding.json": "498ee2c47154127500041eff33a5bc27220cb815",
@@ -243,8 +243,8 @@
   "docs/redaction.zh-CN.md": "b2819aa63a8d815d3665f4bd0d9dd91c3e6849db",
   "docs/remedies.md": "ef728e7dec0c51e74daf3abff03e05f751b43c6e",
   "docs/remedies.zh-CN.md": "7391d8d02dc895b5c2b8aabe174d4f1b3a9b4abd",
-  "docs/render-order.md": "e141f090c771951816bb283086e835790edb8562",
-  "docs/render-order.zh-CN.md": "44e943943a4acaf89391bf4edea15528f1d8b5b9",
+  "docs/render-order.md": "7f90f20dff429169f6dd7fe50585b83902645a68",
+  "docs/render-order.zh-CN.md": "aa3157d12d88baabcfe3d958fc2c2aa49fdee5ad",
   "docs/reply-playbook.md": "436f7e7e2a135f1c7dd4ca6bca64e30cc49f1de9",
   "docs/report-correction.md": "88fdde8cdcda7308801de4a37346760da8a318f6",
   "docs/report-correction.zh-CN.md": "6276d1fc559b82760d2ece31d7c16122155f3eca",
@@ -454,8 +454,8 @@
   "publish/explain.md": "4e1a8066aef2500db2aacc0758b59078a01ea52e",
   "publish/freeze.py": "dc7e3f61a9e5a52ce2396343d72e38157254f2c7",
   "publish/freeze_api.py": "8252cc5879e17fc0693d325220bc6be33f7ff35e",
-  "publish/inventory.json": "70a66c3cd941ef39ae4a398d7855f986275ad96d",
-  "publish/ledger.jsonl": "f4802ebd8b85cfef27503c3b3ecd7c00a61c24d4",
+  "publish/inventory.json": "f73cec9779946db1200b72fc430252e23e297c2c",
+  "publish/ledger.jsonl": "e7ec601b2472222599d64c8b68896d771914cd3d",
   "publish/manifest.py": "12114a8fe52d36451dd6e730ea85e01b28201b3e",
   "publish/ownership.json": "192d38936bd61356f6385ef8975dbe9f4c2b8a51",
   "publish/release-loop.json": "ab2339bd63b998fc0ab1e07a96cd87a27cc39c39",
@@ -490,7 +490,7 @@
   "release/dispute-answer.py": "9b64a77d4755995e157996f6b19a9f16c47f06a2",
   "release/dispute-intake.py": "496a3b97ac7f51ec942f9bb5558b0fc2d9e9b271",
   "release/dispute-state.json": "1f3828769b21fc66640ca832871b2bb65ee1c9e9",
-  "release/dispute.md": "57a7f90b63c722efdb58636be2caeb10a80d54c9",
+  "release/dispute.md": "21682d654dfa1ac37553dcc3d15c266201f29f02",
   "release/dispute.py": "c5b8172e017da6df512242e288f3008f89be189c",
   "release/disputes.jsonl": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
   "release/explain.py": "0a8e3c42c4497003ae1cac8b12926a3491f36056",
@@ -574,7 +574,7 @@
   "tools/parses.py": "84bd7ae2cdf42cb33d11f9c187febef2d5c90677",
   "trademark_usage_policy.md": "7eac80120f50cb4fcc3c5ed6d8d9a83ff115a5f4",
   "trajectory.py": "9d124c89ab5638e62f9c4817aab0ac7826fce265",
-  "trust/keys/README.md": "2edf1ba189a628bb442f1a47c9c95608bd28ea0f",
+  "trust/keys/README.md": "7d829a5fe60dfa7337f00604655fb36f438ee027",
   "trust/keys/report-signing-2026.pub.pem": "c244e31736182edc1a92e03b947dcd650a1dd9e8",
   "trust/keys/revocations.json": "67826b6f83e2ba8b641739858c2dc34da7e38872",
   "trust/keys/standing-2026.pub.pem": "5cea8aa0cf5e345c75069cef380793c9fa977ee4",
@@ -744,13 +744,13 @@
   "zh_drift.py": "d9c0931c3ffcb5042de4c4ef5ec5cb8b6242ba56"
  },
  "files": 741,
- "note": "round 83b: after the readings, the tree is 741 files",
+ "note": "round 83c: the archived report is the workflow's, 741 files",
  "previous": {
-  "blob": "70a66c3cd941ef39ae4a398d7855f986275ad96d",
-  "commit": "cda0f0a6a1d328ca436d57b5fd6df651fae3d42e"
+  "blob": "f73cec9779946db1200b72fc430252e23e297c2c",
+  "commit": "d5f02b56490d4b580f4c0da62f551ee688ddface"
  },
  "ref": "main",
  "repo": "SynomosAI/open-review-bench",
- "tree": "4c2a8a4509fd7b1933a84cb9e278ed50ecc224df",
- "version": 255
+ "tree": "98035dffc135b716f4bc209ac716ac88b44cae88",
+ "version": 256
 }
