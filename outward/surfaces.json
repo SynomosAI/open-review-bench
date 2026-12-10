@@ -651,7 +651,7 @@
   }
  },
  "commands": {
-  "count": 117,
+  "count": 119,
   "items": {
    "cite/cite.py --anchor": [
     "docs/cite.md",
@@ -951,6 +951,11 @@
     "docs/render-order.md",
     "receipts/README.md"
    ],
+   "receipts/answer_receipt.py --check-archive": [
+    "docs/render-order.md",
+    "docs/render-order.zh-CN.md",
+    "receipts/README.md"
+   ],
    "receipts/answer_receipt.py --check-credential": [
     "docs/render-order.md",
     "receipts/README.md"
@@ -963,6 +968,11 @@
     "receipts/README.md"
    ],
    "receipts/answer_receipt.py --check-ledger --history": [
+    "receipts/README.md"
+   ],
+   "receipts/answer_receipt.py --make-archive": [
+    "docs/render-order.md",
+    "docs/render-order.zh-CN.md",
     "receipts/README.md"
    ],
    "receipts/answer_receipt.py --write-dual": [

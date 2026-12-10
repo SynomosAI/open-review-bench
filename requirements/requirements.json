@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "note": "Six requirements, each traced from a goal to a deliverable to a command to a verdict - and each bound to the exact bytes that were reviewed. The binding is the point: the sha256 recorded here is of the file as it was when the requirement was last looked at, so editing one of these files fails the build until someone re-signs it with a reason. A review that survives the reviewed object changing is not a review.",
   "requirements": [
     {
@@ -5640,7 +5640,7 @@
       "verification_method": "own run, single operator, this machine: 16/16 self-checks; the real receipt from the round-73 run read twice -- with `--actor someone-else` it passes seven of seven and is recorded `outside`, with `--actor zhaoxinghua09-cell` the same line is refused on the seventh check and recorded `own dry run`. No receipt from anyone else exists, `outward/answer-receipts.jsonl` is zero bytes, and nothing in this round is outside evidence: it is the door, not the first person through it",
       "verified_on": "2026-12-10",
       "reviewed_on": "2026-12-11",
-      "sha256": "b26c3cabd20fb9d3048a64ab48e249b4cffff2066e746af7cfed0762d3680b4c",
+      "sha256": "ae7e8561ba4458d1c8c4a0da54a93bc9989d5db3eb6e95d867853b94ffb12c52",
       "history": [
         {
           "on": "2026-12-10",
@@ -5657,6 +5657,10 @@
         {
           "on": "2026-12-11",
           "why": "round 80: check_dual gains a third state for a copy that reads fewer sources than the writer; self-test 69/69"
+        },
+        {
+          "on": "2026-12-11",
+          "why": "round 81: the archive gate added (--make-archive / --check-archive); self-test 77/77"
         }
       ]
     },
@@ -5673,7 +5677,7 @@
       "verification_method": "own run, single operator, this machine: 69/69 self-checks; the shipped ledger read back with `--check-ledger` prints `0 rows -- no receipt from anyone has arrived; the list's history has 1 digest(s), read from git (read from git log in this working copy)`; in a copy with no `.git` anywhere it prints the same zero rows naming the published list and exits 0; in a copy with no `.git` and the published file removed it prints `neither source` and exits 0; in a temporary repository whose list was edited after the last commit it prints one BROKEN line naming the digest on disk and exits 1. No outside receipt exists, so no row of this ledger has been written by anyone but those fixture runs, and the refusal paths are exercised only by fixtures the maintainer wrote",
       "verified_on": "2026-12-10",
       "reviewed_on": "2026-12-11",
-      "sha256": "b26c3cabd20fb9d3048a64ab48e249b4cffff2066e746af7cfed0762d3680b4c",
+      "sha256": "ae7e8561ba4458d1c8c4a0da54a93bc9989d5db3eb6e95d867853b94ffb12c52",
       "history": [
         {
           "on": "2026-12-10",
@@ -5686,6 +5690,10 @@
         {
           "on": "2026-12-11",
           "why": "round 80: check_dual gains a third state for a copy that reads fewer sources than the writer; self-test 69/69"
+        },
+        {
+          "on": "2026-12-11",
+          "why": "round 81: the archive gate added (--make-archive / --check-archive); self-test 77/77"
         }
       ]
     },
@@ -5702,7 +5710,7 @@
       "verification_method": "own run, single operator, this machine: 69/69 self-checks; `--write-history` against this tree writes 1 version (fbc4e1498bf2, 2026-12-10, sha256:5842965a3a9b7303) and exits 0; `--check-history` prints `current -- the published list matches git, newest first`; run in a copy with the `.git` directory removed, the plain `--check-ledger` reaches the published list by itself, prints the zero rows and names that file as its source. No outside receipt exists, so nothing here is outside evidence",
       "verified_on": "2026-12-10",
       "reviewed_on": "2026-12-11",
-      "sha256": "b26c3cabd20fb9d3048a64ab48e249b4cffff2066e746af7cfed0762d3680b4c",
+      "sha256": "ae7e8561ba4458d1c8c4a0da54a93bc9989d5db3eb6e95d867853b94ffb12c52",
       "history": [
         {
           "on": "2026-12-10",
@@ -5715,6 +5723,10 @@
         {
           "on": "2026-12-11",
           "why": "round 80: check_dual gains a third state for a copy that reads fewer sources than the writer; self-test 69/69"
+        },
+        {
+          "on": "2026-12-11",
+          "why": "round 81: the archive gate added (--make-archive / --check-archive); self-test 77/77"
         }
       ]
     },
@@ -5731,7 +5743,7 @@
       "verification_method": "own run, single operator, this machine: 69/69 self-checks; `--check-ledger` in this tree prints `read from git`; the same program copied into a directory holding only `receipts/`, `trust/` and `outward/` with no `.git` prints `read from the published list (git cannot be read here, so the list's history was taken from maintainers-history.json)` and exits 0; delete the published file and it prints `neither source` and exits 0; edit `trust/maintainers.json` in a temporary repository and it prints one BROKEN line and exits 1. No outside run of any of these three exists, so this is same-operator evidence and is recorded as such",
       "verified_on": "2026-12-10",
       "reviewed_on": "2026-12-11",
-      "sha256": "b26c3cabd20fb9d3048a64ab48e249b4cffff2066e746af7cfed0762d3680b4c",
+      "sha256": "ae7e8561ba4458d1c8c4a0da54a93bc9989d5db3eb6e95d867853b94ffb12c52",
       "history": [
         {
           "on": "2026-12-10",
@@ -5740,6 +5752,10 @@
         {
           "on": "2026-12-11",
           "why": "round 80: check_dual gains a third state for a copy that reads fewer sources than the writer; self-test 69/69"
+        },
+        {
+          "on": "2026-12-11",
+          "why": "round 81: the archive gate added (--make-archive / --check-archive); self-test 77/77"
         }
       ]
     },
@@ -5756,7 +5772,7 @@
       "verification_method": "own run, single operator, this machine: 69/69 self-checks; `--check-ledger --both` on this tree prints two readings -- git and the published list -- zero problems each and `0 difference(s); they agree`; in a temporary repository where the published file's newest version was removed it prints one BROKEN line attributed to the published list, one DISAGREE line, and exits 1 (the same fixture the self-test builds); pointed at a copy with no `.git` it prints `one source only: the published list -- there is nothing to compare it with, which is not agreement`. No outside run of any of these exists; recorded as same-operator evidence",
       "verified_on": "2026-12-11",
       "reviewed_on": "2026-12-11",
-      "sha256": "b26c3cabd20fb9d3048a64ab48e249b4cffff2066e746af7cfed0762d3680b4c",
+      "sha256": "ae7e8561ba4458d1c8c4a0da54a93bc9989d5db3eb6e95d867853b94ffb12c52",
       "history": [
         {
           "on": "2026-12-11",
@@ -5765,6 +5781,10 @@
         {
           "on": "2026-12-11",
           "why": "round 80: check_dual gains a third state for a copy that reads fewer sources than the writer; self-test 69/69"
+        },
+        {
+          "on": "2026-12-11",
+          "why": "round 81: the archive gate added (--make-archive / --check-archive); self-test 77/77"
         }
       ]
     },
@@ -5781,7 +5801,7 @@
       "verification_method": "own run, single operator, this machine: 69/69 self-checks; `--check-ledger --both --credential` on this tree prints `orb-ledger-dual v1 rows=0 sources=2 agree=yes git=458f7b2871790cce published=458f7b2871790cce`; `--check-credential` on that exact line refuses nothing and exits 0; the same line with `git=` doctored refuses one field and exits 1; a line claiming `sources=1 agree=yes` is refused on two fields. In a directory with no `.git` the line is `sources=1 agree=n/a published=458f7b2871790cce`, re-derives there with 0 refused, and is refused on three fields when checked in this working copy. No outside run exists; this is same-operator evidence and is recorded as such",
       "verified_on": "2026-12-11",
       "reviewed_on": "2026-12-11",
-      "sha256": "b26c3cabd20fb9d3048a64ab48e249b4cffff2066e746af7cfed0762d3680b4c",
+      "sha256": "ae7e8561ba4458d1c8c4a0da54a93bc9989d5db3eb6e95d867853b94ffb12c52",
       "history": [
         {
           "on": "2026-12-11",
@@ -5790,6 +5810,10 @@
         {
           "on": "2026-12-11",
           "why": "round 80: check_dual gains a third state for a copy that reads fewer sources than the writer; self-test 69/69"
+        },
+        {
+          "on": "2026-12-11",
+          "why": "round 81: the archive gate added (--make-archive / --check-archive); self-test 77/77"
         }
       ]
     },
@@ -5806,7 +5830,7 @@
       "verification_method": "own run, single operator, this machine: 69/69 self-checks; `--write-dual` writes `outward/ledger-dual.txt` carrying `orb-ledger-dual v1 rows=0 sources=2 agree=yes git=458f7b2871790cce published=458f7b2871790cce` with its header, and `--check-dual` in this tree prints `current`; the shipped zip extracted into a temporary directory with no `.git` prints `current in this copy's part -- agree, git, sources cannot be checked here`, exit 0. The first attempt at this check printed `STALE` in the archive, which is recorded in the round's documents rather than quietly repaired: the defect was found by running the check on the artifact we ship, which is the only place it could have been found",
       "verified_on": "2026-12-11",
       "reviewed_on": "2026-12-11",
-      "sha256": "b26c3cabd20fb9d3048a64ab48e249b4cffff2066e746af7cfed0762d3680b4c",
+      "sha256": "ae7e8561ba4458d1c8c4a0da54a93bc9989d5db3eb6e95d867853b94ffb12c52",
       "history": [
         {
           "on": "2026-12-11",
@@ -5815,6 +5839,31 @@
         {
           "on": "2026-12-11",
           "why": "round 80: check_dual gains a third state for a copy that reads fewer sources than the writer; self-test 69/69"
+        },
+        {
+          "on": "2026-12-11",
+          "why": "round 81: the archive gate added (--make-archive / --check-archive); self-test 77/77"
+        }
+      ]
+    },
+    {
+      "id": "R133",
+      "outcome": "O4",
+      "deliverable": "receipts/answer_receipt.py",
+      "command": "python3 receipts/answer_receipt.py --make-archive OUT && python3 receipts/answer_receipt.py --check-archive OUT",
+      "requirement": "The archive is run by itself, on every push, and doctored twice -- because a check that only ever runs in the repository can pass there and be wrong where it matters. `--make-archive OUT` writes the archive we ship: every tracked file, and no `.git`. `--check-archive OUT` then refuses, before running anything, an archive that is not there, that is not a zip, that carries `.git` (a copy that can read the repository's own history is not the copy a reader gets), or that lacks `receipts/answer_receipt.py` or `outward/ledger-dual.txt`. If the archive is sound it is extracted to a temporary directory with no `.git` in it, and the copy judges itself with its own copy of this program: the published line must come back `current in this copy's part`, naming the fields it cannot derive -- a copy that prints the strong word `current` without admitting it reads fewer sources is refused, because either the archive carries git or the check did not notice what it was reading -- and the ledger must pass under the sources the copy has. Two drills then decide whether that judge is worth anything: the row count in the extracted line is edited to `rows=999` and the `published=` digest to `deadbeefdeadbeef`, and each must be refused by the copy. A check inside the archive that passes a doctored line is named a rubber stamp, because that is what it would be. CI runs both halves on every push, so the artifact a reader gets is the artifact that was tested",
+      "review_scope": "answer_receipt.py self-test 77/77, eight of them on the archive: an archive whose copy judges itself, admits it reads one source and refuses both doctors passes; an archive carrying `.git` is refused rather than run; an archive with no published line is refused before anything is run; a copy that calls its own line stale is not accepted; a copy that prints the strong word without admitting it reads fewer sources is refused; a check that passes a doctored line is called a rubber stamp; a path that is not there and a file that is not a zip are refused by name; and the archive we build carries the tracked files and no `.git`. Run for real on this round's tree: 739 files written by `--make-archive`, and `--check-archive` reports 4 facts, 0 refused -- including both doctors caught",
+      "task": "make every archive we hand out prove that it was run by itself",
+      "status": "done",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine: 77/77 self-checks; `--make-archive` wrote 739 files with no `.git`, and `--check-archive` on that file printed 4 facts, 0 refused. The same two commands run in `selftest.yml` on every push. No one outside this machine has run either command",
+      "verified_on": null,
+      "reviewed_on": "2026-12-11",
+      "sha256": "ae7e8561ba4458d1c8c4a0da54a93bc9989d5db3eb6e95d867853b94ffb12c52",
+      "history": [
+        {
+          "on": "2026-12-11",
+          "why": "round 81: the archive gate added (--make-archive / --check-archive); self-test 77/77"
         }
       ]
     }

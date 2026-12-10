@@ -3,9 +3,9 @@
  "measured_from": "git log --pretty=%H<US>%ct<US>%s<US>%(trailers:key=Round,valueonly,separator=%x1F)%x1e",
  "counted": "closed rounds only: a round the log shows as still moving is printed and not written",
  "attribution": {
-  "by_footer": 90,
+  "by_footer": 98,
   "by_subject": 361,
-  "unnumbered": 173,
+  "unnumbered": 176,
   "disagreements": []
  },
  "unnumbered_list": [
@@ -3285,11 +3285,63 @@
     "commit": "b869a041db44",
     "read_from": "head"
    }
+  },
+  {
+   "round": 80,
+   "sha": "8eef424cfd22",
+   "subject": "census v247 at e3e8fa0f, 739 files - loop history after the fix",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 247,
+    "round": 80,
+    "commit": "e3e8fa0ff869",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 80,
+   "sha": "97931f1fefb9",
+   "subject": "census v246 at b869a041, 739 files - the third state of the published line",
+   "anchor": 80,
+   "why": "between two censuses of round 80",
+   "from": {
+    "version": 246,
+    "round": 80,
+    "commit": "b869a041db44",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 247,
+    "round": 80,
+    "commit": "e3e8fa0ff869",
+    "read_from": "head"
+   }
+  },
+  {
+   "round": 80,
+   "sha": "b99b711eeb2a",
+   "subject": "census v245 at 34e94eb4, 739 files - the published line is a gate, and the file ",
+   "anchor": null,
+   "why": "the ledger is 4 rounds wide here: v241 closes round 76 and v246 closes round 80, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 241,
+    "round": 76,
+    "commit": "b3954a5ae492",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 246,
+    "round": 80,
+    "commit": "b869a041db44",
+    "read_from": "head"
+   }
   }
  ],
  "unnumbered_anchor": {
-  "anchored": 157,
-  "unanchored": 16
+  "anchored": 158,
+  "unanchored": 18
  },
  "boundary_drift": [
   {
@@ -5566,6 +5618,37 @@
     "commit": "b869a041db44",
     "read_from": "head"
    }
+  },
+  {
+   "round": 80,
+   "sha": "8eef424cfd22",
+   "subject": "census v247 at e3e8fa0f, 739 files - loop history after the fix",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 247,
+    "round": 80,
+    "commit": "e3e8fa0ff869",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 80,
+   "sha": "b99b711eeb2a",
+   "subject": "census v245 at 34e94eb4, 739 files - the published line is a gate, and the file ",
+   "why": "the ledger is 4 rounds wide here: v241 closes round 76 and v246 closes round 80, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 241,
+    "round": 76,
+    "commit": "b3954a5ae492",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 246,
+    "round": 80,
+    "commit": "b869a041db44",
+    "read_from": "head"
+   }
   }
  ],
  "rendered_by": {
@@ -5573,18 +5656,18 @@
   "taken_at": "97931f1fefb9e16fec87c930c72e497fd90d7611",
   "instrument": "e3abb66fce151589a4b932deb8bd112ef8086e10ffd2acf886ca89ef484ae820"
  },
- "closed_rounds": 55,
- "commits": 624,
- "overhead_commits": 276,
- "overhead_share": 44.2,
+ "closed_rounds": 56,
+ "commits": 635,
+ "overhead_commits": 283,
+ "overhead_share": 44.6,
  "kinds_total": {
-  "work": 348,
-  "bind": 61,
+  "work": 352,
+  "bind": 63,
   "freeze": 19,
-  "census": 119,
-  "render": 77
+  "census": 122,
+  "render": 79
  },
- "tail_commits": 87,
+ "tail_commits": 88,
  "rounds": [
   {
    "round": 13,
@@ -6574,6 +6657,24 @@
    "overhead": 2,
    "tail": 2,
    "tail_renders": 1,
+   "after_census": 0
+  },
+  {
+   "round": 80,
+   "commits": 11,
+   "first": 1796922033,
+   "last": 1796924340,
+   "kinds": {
+    "work": 4,
+    "bind": 2,
+    "freeze": 0,
+    "census": 3,
+    "render": 2
+   },
+   "seconds": 2307,
+   "overhead": 7,
+   "tail": 1,
+   "tail_renders": 0,
    "after_census": 0
   }
  ]

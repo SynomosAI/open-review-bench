@@ -1112,7 +1112,8 @@
         "R129",
         "R130",
         "R131",
-        "R132"
+        "R132",
+        "R133"
       ],
       "outcomes": [
         "O4"
@@ -1129,7 +1130,9 @@
         "python3 receipts/answer_receipt.py --check-ledger --both --credential",
         "python3 receipts/answer_receipt.py --check-credential \"<line>\"",
         "python3 receipts/answer_receipt.py --write-dual",
-        "python3 receipts/answer_receipt.py --check-dual"
+        "python3 receipts/answer_receipt.py --check-dual",
+        "python3 receipts/answer_receipt.py --make-archive OUT",
+        "python3 receipts/answer_receipt.py --check-archive OUT"
       ],
       "covered": true
     },

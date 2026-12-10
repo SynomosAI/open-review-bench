@@ -814,3 +814,13 @@ written where two sources were readable and a zip carries one. It now prints a t
 in this copy's part`, naming `git`, `sources` and `agree` as fields this copy cannot check -- while
 still refusing the row count and the `published=` digest, which the archive can derive. An edited
 ledger or digest list in the archive still fails.
+
+
+#### §81 · The archive is a subject, not an output
+
+`--make-archive` writes what we ship (tracked files, no `.git`); `--check-archive` extracts it to a
+directory with no `.git`, makes the copy judge itself -- the published line must come back `current in
+this copy's part`, admitting which fields it cannot derive -- and then doctors the row count and the
+`published=` digest, each of which the copy must refuse. A check inside the archive that passes a
+doctored line is reported as a rubber stamp. Both commands run in CI, so the artifact a reader gets is
+the artifact that was tested.

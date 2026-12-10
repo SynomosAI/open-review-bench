@@ -490,3 +490,8 @@ anything about whether the list itself is honest — it is edited by the same pe
 在解包目录里跑，`--check-dual` 曾把自家的发布件判成 STALE——那一行是在能读两个来源处写的，而 zip 只带一个。
 现在它打印第三种状态：`current in this copy's part`，点名 `git`、`sources`、`agree` 三项此处无法核验，
 同时仍拒行数与 `published=` 摘要（压缩包推得出来）。压缩包里改了台账或名单仍会红。
+
+
+#### §81 · 压缩包是被检查的对象，不是产物
+
+`--make-archive` 写我们真正发的那份（受管文件，不含 `.git`）；`--check-archive` 把它解到没有 `.git` 的目录，让这份拷贝判自己——发布行必须回 `current in this copy's part` 并点名它推不出的字段——再把行数与 `published=` 摘要各改一次，两次都必须被这份拷贝拒。压缩包里的检查若放过了被改的行，直接报为橡皮章。两条命令都进 CI，所以读者拿到的那一件就是被测试过的那一件。

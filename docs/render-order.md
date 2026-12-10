@@ -2268,3 +2268,40 @@ cannot see are excused, each one printed rather than implied.
 This is the same shape as round 76: a missing source is not a verdict, and now a smaller source is not
 a defect. Both are named states with their own words, and neither is allowed to borrow the word the
 stronger copy uses.
+
+### §81 · The archive is run by itself, on every push
+
+Round 80 found a defect that could not have been found inside the repository. The published line
+passed its own check in the working copy, passed CI, and then reported `STALE` the first time it was
+read in an extracted zip -- because the line was written where two sources of history were readable
+and the zip carries one. A check that only ever runs in the repository can be green there and wrong in
+the only copy most readers will ever hold.
+
+So the archive is now a subject, not an output:
+
+```
+python3 receipts/answer_receipt.py --make-archive OUT
+python3 receipts/answer_receipt.py --check-archive OUT
+```
+
+`--make-archive` writes the artifact we ship: every tracked file, and no `.git`. `--check-archive`
+refuses, before running anything, an archive that is not there, is not a zip, carries `.git`, or lacks
+`receipts/answer_receipt.py` or `outward/ledger-dual.txt`. A copy that can read the repository's own
+history is not the copy a reader gets, so an archive carrying `.git` is not tested -- it is rejected.
+
+If the archive is sound it is extracted into a temporary directory with no `.git` in it, and the copy
+judges itself with its own copy of the program:
+
+- the published line must come back `current in this copy's part`, naming the fields it cannot derive.
+  A copy that prints the strong word `current` without admitting it reads fewer sources is refused:
+  either the archive carries git, or the check did not notice what it was reading.
+- the ledger must pass under the sources the copy has.
+
+Then two drills decide whether that judge is worth anything. The row count in the extracted line is
+edited to `rows=999`, and the `published=` digest to `deadbeefdeadbeef`, and each must be refused by
+the copy. A check inside the archive that passes a doctored line is named a rubber stamp in the exit
+report, because that is what it would be.
+
+Both commands run in `selftest.yml` on every push. The number this round can be held to is that the
+artifact a reader gets is the artifact that was tested, in the state it will be read in -- not a tree
+that merely resembles it.

@@ -195,6 +195,18 @@ GRANDFATHERED = {
         "three different reasons is three facts; the only thing they have in common is that the first two "
         "could not have been avoided by knowing more at the start of the round, because the rules that "
         "disagreed run outside this machine",
+    80: "this round froze the census three times and each freeze followed a defect found outside the tree "
+        "it named. v245 at 34e94eb4 named 739 files and shipped; the archive was then extracted and run "
+        "against itself, which is the only place the published line's third state could be seen, and it "
+        "called our own line stale. The fix changes the tool, so v246 at b869a041 was owed. v246 closed "
+        "the round in the ledger, and the unnumbered-commit list had been emitted while the open end was "
+        "still v245, so the very act of freezing made the loop reading disagree with the tree it had just "
+        "named -- round 67's shape, a count that the act of freezing moves -- and v247 at e3e8fa0f was "
+        "owed in turn. None of the three was a second attempt at the same tree: the first named an "
+        "artifact whose own check was wrong, the second was right about the tool but left the reading it "
+        "depended on behind, and the third is the tree that ships. Recorded rather than forgiven, because "
+        "the first cause is this round's subject and the second is the reason round 81 starts by emitting "
+        "before it freezes",
 }
 
 # A second table, for the other gate. The census table above excuses a round that froze twice; this one

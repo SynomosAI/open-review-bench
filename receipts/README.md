@@ -236,6 +236,28 @@ row count and the digest of the reading it did take — are still refused when t
 ledger or an edited published list in the archive still fails; only the fields the archive genuinely
 cannot see are excused, and each one is printed by name.
 
+## And the archive is run by itself, on every push
+
+That third state was found the hard way: the check was green in the repository and called its own
+shipped line `STALE` the first time it was read in an extracted zip. So the archive is now a subject
+rather than an output, and CI does both halves:
+
+```
+python3 receipts/answer_receipt.py --make-archive OUT      # tracked files, no .git
+python3 receipts/answer_receipt.py --check-archive OUT     # the copy inside judges itself
+```
+
+`--check-archive` refuses an archive that is not there, is not a zip, carries `.git` (a copy that can
+read the repository's history is not the copy a reader gets), or lacks the program or the published
+line. A sound archive is extracted into a directory with no `.git`, and the copy there runs its own
+`--check-dual` (which must answer `current in this copy's part`, naming what it cannot derive) and its
+own `--check-ledger --both`. Then the extracted line is doctored twice — the row count to `rows=999`,
+the digest to `deadbeefdeadbeef` — and each edit must be refused. A check inside the archive that
+passes a doctored line is reported as a rubber stamp, because that is what it would be.
+
+What this proves: the artifact a reader gets was run, in the state it will be read in. What it does
+not prove: that the reader runs it, or that the run happened anywhere but here.
+
 The header is part of the artifact on purpose. A stranger who finds only this file should not have to
 find this README first to learn the thing that matters most about it: the digests are digests of
 **readings**, not of sources, so when both sources are readable and their readings are identical the
