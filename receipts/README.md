@@ -91,3 +91,48 @@ prints the number, and says no digest list could be read. A missing source is no
 version of this program before round 76 got that wrong, and got it wrong exactly in the shipped
 archive: the check accused every row of citing a digest the file never had, because the only history
 it could see was the one in `.git`, and a zip has none.
+
+## Which source the plain call used, and why you do not have to know
+
+Round 77 asks a smaller question than round 76: why should the reader of an extracted archive have to
+pass `--history` at all? The default should be the strongest answer this copy can actually reach, and
+it should say out loud which source answered.
+
+```
+python3 receipts/answer_receipt.py --check-ledger
+```
+
+now tries git first, and falls back to `outward/maintainers-history.json` when git cannot be read.
+Git comes first because a working copy can see versions the published file may have missed; the
+published file comes second because that is the only one a zip carries. The summary line names the
+source and the reason, so the same command in two different copies does not print the same thing
+while meaning different amounts:
+
+```
+ledger: 0 rows -- no receipt from anyone has arrived; the list's history has 1 digest(s),
+  read from git (read from git log in this working copy)
+ledger: 0 rows -- no receipt from anyone has arrived; the list's history has 1 digest(s),
+  read from the published list (git cannot be read here, so the list's history was taken
+  from maintainers-history.json)
+```
+
+The third source is none, and it is still named as none: `neither source: git cannot be read here
+and no published digest list could be read either`. `--history <path>` still overrides both, for
+when you want to check against a specific file rather than whichever is nearest.
+
+One new refusal comes with this. If the list now on disk is not any version this history carries,
+the check says so **once**, before the rows, instead of leaving it to appear row by row:
+
+```
+BROKEN the list on disk is 51cd236ae8ddce0e, and that is not one of the 1 version(s) this history
+  carries -- either it was edited and not committed, or the published history has fallen behind it
+```
+
+Both halves are real failures with the same symptom. Edit the list and forget to commit it, and the
+ledger's rows are being judged against a version no reader can obtain. Commit it and forget
+`--write-history`, and the published file is behind the list, which is the state that makes the next
+honest row look like a rewrite after the fact. The message names the digest on disk and the count of
+versions it checked, and refuses to guess which of the two happened.
+
+This is a check on the tree, not on any person: it fires with zero rows in the ledger, because a list
+nobody can verify is worth nothing whether or not anyone has been judged by it yet.

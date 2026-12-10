@@ -23,6 +23,9 @@ repository publishes at `outward/maintainers-history.json` for anyone reading an
 the archive, which has no `.git` in it. Neither source is required. What is required is that a
 missing source never reads as a verdict: with no history at all the rows come back `unchecked`,
 counted and named, instead of every one of them being accused of citing a digest the file never had.
+And the plain call tries both -- git, then the published list -- and prints which one answered: a
+reader in an extracted archive should not have to know which of the two exists in the copy in front
+of them, and should not have to be told to pass a flag to get the strongest answer available.
 """
 import argparse
 import hashlib
@@ -229,6 +232,27 @@ def history_drift(path=None, root=None, maint_path=None):
     return True, "the published list matches git, newest first", len(pub), len(live)
 
 
+def history_for_ledger(root=None, published=None, maint_path=None):
+    """(digests, source, why). The strongest history this copy can actually read, and its name.
+
+    A stranger in an extracted archive used to get `unchecked` from the plain call, because the only
+    source the program tried was git and a zip has none. The archive does carry the published list, so
+    the plain call now falls back to it and says which source it used: a verdict is worth more when the
+    reader can see what it was computed from. Git first, because a working copy can see versions the
+    published file may have missed; the published list second; nothing third, and named as nothing.
+    """
+    known = maintainers_history(root, maint_path)
+    if known is not None:
+        return known, "git", "read from git log in this working copy"
+    known = read_history(published)
+    if known is not None:
+        return (known, "the published list",
+                "git cannot be read here, so the list's history was taken from %s"
+                % os.path.basename(published or HISTORY))
+    return (None, "neither source",
+            "git cannot be read here and no published digest list could be read either")
+
+
 def who(actor, path=None):
     """(label, why). Absent actor is not a pass: an unattributed receipt is not an outside one."""
     a = str(actor or "").strip().lower()
@@ -356,6 +380,10 @@ def ledger_problems(path=None, known=None, **kw):
     lines = [l for l in raw.split("\n") if l.strip()]
     rows, out, unchecked = [], [], []
     now = maintainers_digest(kw.get("maint_path"))
+    if known is not None and now and now not in known:
+        out.append("the list on disk is %s, and that is not one of the %d version(s) this history "
+                   "carries -- either it was edited and not committed, or the published history has "
+                   "fallen behind it" % (now, len(known)))
     for i, line in enumerate(lines, 1):
         try:
             r = json.loads(line)
@@ -563,6 +591,27 @@ def selftest():
         ok, why, pub, live = history_drift(os.path.join(tmp, "absent.json"), root=repo,
                                            maint_path=mpath)
         c("a published file that is not there is stale, not current", not ok and pub is None)
+
+        # the plain call: the strongest history this copy can read, and the name of it
+        known, src, why = history_for_ledger(root=repo, published=outp, maint_path=mpath)
+        c("with a working copy the plain call uses git and says so",
+          src == "git" and known == [v[2] for v in maintainers_versions(repo, mpath)])
+        known, src, why = history_for_ledger(root=os.path.join(tmp, "nowhere"), published=outp,
+                                            maint_path=mpath)
+        c("with no git the plain call falls back to the published list, and names it",
+          src == "the published list" and known == [v[2] for v in vers])
+        known, src, why = history_for_ledger(root=os.path.join(tmp, "nowhere"),
+                                             published=os.path.join(tmp, "absent.json"),
+                                             maint_path=mpath)
+        c("with neither source the plain call returns nothing and says which two it tried",
+          known is None and src == "neither source" and "git" in why)
+        probs, n, un = ledger_ok([r_good], known=("f" * 16,))
+        live = maintainers_digest(mp)
+        c("a history that does not carry the list now on disk is refused once, naming the digest",
+          sum(1 for x in probs if "the list on disk is" in x) == 1
+          and any(live in x for x in probs) and un == [])
+        c("a history that does carry it adds no such line", not any(
+            "the list on disk is" in x for x in ledger_ok([], known=(live,))[0]))
     else:
         c("a directory that is not a repository writes nothing and says so",
           write_history(os.path.join(tmp, "x.json"), root=os.path.join(tmp, "nowhere"))[1] is None)
@@ -608,17 +657,18 @@ def main(argv=None):
             known = read_history(a.history)
             source = ("the published list %s" % os.path.basename(a.history) if known is not None
                       else "%s could not be read" % os.path.basename(a.history))
+            why = "named with --history"
         else:
-            known = maintainers_history()
-            source = "git"
+            known, source, why = history_for_ledger()
         problems, n, unchecked = ledger_problems(a.check_ledger, known=known)
         for x in problems:
             print("  BROKEN " + x)
         if known is None:
-            hist = ("no digest list could be read (%s), so the list version behind %d row(s) is "
-                    "unchecked, not confirmed" % (source, n))
+            hist = ("no digest list could be read (%s: %s), so the list version behind %d row(s) is "
+                    "unchecked, not confirmed" % (source, why, n))
         else:
-            hist = ("the list's history has %d digest(s), read from %s" % (len(known), source))
+            hist = ("the list's history has %d digest(s), read from %s (%s)"
+                    % (len(known), source, why))
         if n == 0 and not problems:
             print("ledger: 0 rows -- no receipt from anyone has arrived; %s" % hist)
         else:
