@@ -134,3 +134,4 @@ R132,receipts/answer_receipt.py,60f33cbe4cd7ad6277e835b9087dd3888f9a8d96a2c02d7b
 R133,receipts/answer_receipt.py,60f33cbe4cd7ad6277e835b9087dd3888f9a8d96a2c02d7b0c4496786eeaf87c,UNVERIFIED,python3 receipts/answer_receipt.py --make-archive OUT && python3 receipts/answer_receipt.py --check-archive OUT
 R134,receipts/answer_receipt.py,60f33cbe4cd7ad6277e835b9087dd3888f9a8d96a2c02d7b0c4496786eeaf87c,UNVERIFIED,python3 receipts/answer_receipt.py --check-archive OUT
 R135,receipts/answer_receipt.py,60f33cbe4cd7ad6277e835b9087dd3888f9a8d96a2c02d7b0c4496786eeaf87c,UNVERIFIED,python3 receipts/answer_receipt.py --check-archive-record
+R136,docs/workflow_check.py,2bac88ca551fab36d28128fb74190a24bed8547f69579988b4f94d783904bb50,UNVERIFIED,python3 docs/workflow_check.py --check
