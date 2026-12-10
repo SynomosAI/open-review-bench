@@ -2549,20 +2549,25 @@
    "round": 71,
    "sha": "9fc84f5b4ffd",
    "subject": "census v229 at d9c42ca4, 718 files - the round where an answer to a refusal quot",
-   "anchor": null,
-   "why": "no census has frozen this commit: it is at the open end",
+   "anchor": 72,
+   "why": "after v229 (round 71) and before v230 (round 72)",
    "from": {
     "version": 229,
     "round": 71,
     "commit": "d9c42ca4f7c4",
     "read_from": "head"
    },
-   "to": null
+   "to": {
+    "version": 230,
+    "round": 72,
+    "commit": "d2b2226df30b",
+    "read_from": "head"
+   }
   }
  ],
  "unnumbered_anchor": {
-  "anchored": 121,
-  "unanchored": 14
+  "anchored": 122,
+  "unanchored": 13
  },
  "boundary_drift": [
   {
@@ -4502,6 +4507,25 @@
     "commit": "8c9fa754a887",
     "read_from": "head"
    }
+  },
+  {
+   "sha": "9fc84f5b4ffd",
+   "subject": "census v229 at d9c42ca4, 718 files - the round where an answer to a refusal quot",
+   "round": 71,
+   "anchor": 72,
+   "why": "after v229 (round 71) and before v230 (round 72)",
+   "from": {
+    "version": 229,
+    "round": 71,
+    "commit": "d9c42ca4f7c4",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 230,
+    "round": 72,
+    "commit": "d2b2226df30b",
+    "read_from": "head"
+   }
   }
  ],
  "unanchored_list": [
@@ -4728,24 +4752,11 @@
     "commit": "e73be6e5f7b7",
     "read_from": "head"
    }
-  },
-  {
-   "round": 71,
-   "sha": "9fc84f5b4ffd",
-   "subject": "census v229 at d9c42ca4, 718 files - the round where an answer to a refusal quot",
-   "why": "no census has frozen this commit: it is at the open end",
-   "from": {
-    "version": 229,
-    "round": 71,
-    "commit": "d9c42ca4f7c4",
-    "read_from": "head"
-   },
-   "to": null
   }
  ],
  "rendered_by": {
-  "record": "e8417eea95a3ef99",
-  "taken_at": "1e330c2f2bccdf26b1cd95339e704d2724c08502",
+  "record": "9e7c6d0d5488caab",
+  "taken_at": "d2b2226df30bbac8d72d56e00a30d50326d5af16",
   "instrument": "372686faef3c8e551eb297156ab3dd9fdd0948c474ac1cdd98ba38e48f67dc16"
  },
  "closed_rounds": 47,
