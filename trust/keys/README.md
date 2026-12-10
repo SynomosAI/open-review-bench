@@ -443,3 +443,15 @@ we ship is a zip, and the check used to answer that question by accusing every r
 next honest row would name a digest the published file does not carry, and the reader whose copy has no git
 would have no way to tell that row from one rewritten after the fact. Neither the file nor the digest says
 anything about whether the list itself is honest — it is edited by the same people whose standing it decides.
+
+
+### §77 · 默认调用读到的是哪一份历史
+
+不带参数的 `--check-ledger` 过去只读 `git log`，所以在发出去的压缩包里（没有 `.git`）它没有历史、每一行都答
+`unchecked`，而发布件就在隔壁没被读。`history_for_ledger()` 现在返回摘要、来源和原因：git 在前，因为工作副本
+能看见发布件可能漏掉的版本；`outward/maintainers-history.json` 在后，因为压缩包只有它；摘要行打印是哪个答的。
+`--history <path>` 仍可覆盖两者。
+
+磁盘上名单的摘要若不在任何已发布版本里，检查会在逐行之前按摘要拒绝一次——要么改了没提交，要么发布件落后，
+两种都让台账按读者拿不到的版本判定。程序看得见症状、看不见原因，因此只写症状不猜原因。零行时同样触发：
+一份没人能核的名单，在有人被它判过之前就已经一文不值。

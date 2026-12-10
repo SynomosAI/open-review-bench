@@ -752,3 +752,19 @@ a stale file turns the next honest row into a suspected rewrite.
 What this does not fix: the digest says which version of the list judged the row, never that the list is
 honest. The list is still editable by the same people whose standing it decides, and there is still no row
 written by anyone else to test any of this against.
+
+
+### §77 · Which history the default call reaches for
+
+`--check-ledger` with no flags used to read `git log` and nothing else, so in the shipped archive -- no
+`.git` in it -- the check had no history and returned `unchecked` for every row, while the published
+digest list sat one directory away unread. `history_for_ledger()` now returns the digests, the source
+and the reason: git first because a working copy can see versions the published file may have missed,
+`outward/maintainers-history.json` second because it is the only one a zip carries, and the summary
+line prints which answered. `--history <path>` still overrides both.
+
+A list on disk that no published version carries is now refused once, by digest, before the rows --
+either it was edited and not committed, or the published history has fallen behind it, and both leave
+the ledger judged against a version no reader can obtain. The program can see the symptom and not the
+cause, so it names the symptom and does not guess. It fires at zero rows: a list nobody can verify is
+worth nothing before anyone has been judged by it.

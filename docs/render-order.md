@@ -2037,3 +2037,64 @@ repository in a temporary directory is what caught it, and it is now part of the
 Still standing: an outside reader now has a way to check a row without git, and there is still no row to
 check. The ledger is zero lines. Every refusal path above is exercised by fixtures this maintainer wrote,
 which is why the count is printed rather than implied.
+
+## §77 · The default call is the strongest one, and it says where it looked
+
+Round 76 gave `--check-ledger` a second source of history. It left the first source in charge of the
+default: `--check-ledger` alone still read only `git log`, so in the archive we ship -- a zip, which
+carries no `.git` -- the command a reader runs first found no history at all and answered `unchecked`.
+The published digest list was in the same archive, one directory away, and the program did not look.
+A check whose best answer needs a flag the reader has to know about is, for that reader, still the
+weakest answer.
+
+`history_for_ledger()` now returns three things instead of one: the digests, the name of the source,
+and the reason. It tries `git log`, falls back to `outward/maintainers-history.json`, and the summary
+line says which answered and why:
+
+```
+ledger: 0 rows -- no receipt from anyone has arrived; the list's history has 1 digest(s),
+  read from git (read from git log in this working copy)
+
+ledger: 0 rows -- no receipt from anyone has arrived; the list's history has 1 digest(s),
+  read from the published list (git cannot be read here, so the list's history was taken
+  from maintainers-history.json)
+
+ledger: 0 rows -- no receipt from anyone has arrived; no digest list could be read
+  (neither source: git cannot be read here and no published digest list could be read either),
+  so the list version behind 0 row(s) is unchecked, not confirmed
+```
+
+The order is a judgement, not a preference: a working copy can see versions the published file may
+have missed, so git goes first; the published file is second because it is the only one a zip carries.
+`--history <path>` still overrides both, for a reader who wants a specific file rather than the
+nearest one. And the third state is unchanged in substance -- a missing source is still not a verdict
+-- but it is now named as a missing source instead of being implied.
+
+The three runs above are not hypothetical. The first is this working copy. The second and third are a
+directory holding only `receipts/`, `trust/` and `outward/` with no `.git` anywhere: with the
+published list it exits 0 naming it, and with that file deleted it exits 0 naming neither source. A
+check that tells the truth about not knowing is worth more than one that guesses in the reader's
+favour.
+
+One new refusal came with the source choice. If the digest of the list now on disk is not any version
+the history carries, the check prints one line before the rows:
+
+```
+BROKEN the list on disk is 51cd236ae8ddce0e, and that is not one of the 1 version(s) this history
+  carries -- either it was edited and not committed, or the published history has fallen behind it
+```
+
+Both halves are the same symptom with the same consequence: the ledger's rows are being judged
+against a version no reader can obtain. Edit the list and forget to commit, and the version is local
+only. Commit it and forget `--write-history`, and the published history is behind, which is the state
+that made round 76's own honest rows look rewritten. The message names the digest on disk and the
+number of versions it checked, and refuses to guess which failure happened -- because the program can
+see the symptom and cannot see the cause.
+
+This fires with zero rows, which is the point: a list nobody can verify is worth nothing whether or
+not anyone has been judged by it yet. A temporary repository with one commit and an edited list
+prints exactly that line and exits 1.
+
+Self-test 41 -> 46. What the five new cases do not cover: no real receipt has ever arrived, so the
+path where a row is judged against a list reached through the published file has never run on real
+data. Both sources are still the same one operator's, and `confirmed` and `changed` remain unsampled.

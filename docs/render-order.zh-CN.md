@@ -1280,3 +1280,41 @@ line 1 names maintainers digest 5842965a3a9b7303, which this file has never had
 
 还站不住的：外面的读者现在有了不用 git 也能核一行的办法，而仍然没有一行可核。台账零行。上面每一条拒绝
 路径都由这位维护者自己写的夹具走出来的——所以那个数字是打印出来的，不是暗示出来的。
+
+## §77 · 默认调用就是最强的那一个，而且它说清自己看了哪里
+
+第 76 轮给 `--check-ledger` 接了第二个历史来源，但默认仍由第一个来源说了算：不带参数的 `--check-ledger`
+只读 `git log`，而我们发出去的压缩包里没有 `.git`，于是读者最先敲的那条命令读不到任何历史，答 `unchecked`。
+那份已发布的摘要名单就在同一个压缩包里、隔一个目录，程序没有去看。**一个检查的最强答案需要读者知道某个
+开关才能拿到，那对这个读者来说它仍是最弱的答案。**
+
+`history_for_ledger()` 现在返回三样东西而不是一样：摘要、来源的名字、以及原因。它先试 `git log`，
+读不到就回落到 `outward/maintainers-history.json`，摘要行说清是哪个答的、为什么：
+
+- 本工作副本：`read from git (read from git log in this working copy)`
+- 无 `.git` 的解包目录：`read from the published list (git cannot be read here, so the list's history
+  was taken from maintainers-history.json)`
+- 两者都读不到：`neither source: git cannot be read here and no published digest list could be read
+  either`，行数照数，判词仍是 `unchecked`
+
+顺序是判断不是偏好：工作副本能看见发布件可能漏掉的版本，所以 git 在前；发布件在后，因为压缩包只有它。
+`--history <path>` 仍可覆盖两者。第三种状态实质没变——**缺来源不是判词**——但现在它被明确说成缺来源，
+而不是靠读者自己推断。
+
+上面三行不是设想：第一行是本树，后两行是一个只放 `receipts/`、`trust/`、`outward/`、没有任何 `.git` 的
+目录，有发布件时退出 0 并点名它，删掉发布件后退出 0 并点名"两个都没有"。
+
+随来源选择一起来的还有一条新拒绝。如果磁盘上名单的摘要不在历史里的任何版本中，检查会在逐行之前打印一行：
+
+`BROKEN the list on disk is 51cd236ae8ddce0e, and that is not one of the 1 version(s) this history
+carries -- either it was edited and not committed, or the published history has fallen behind it`
+
+两种情形症状相同、后果相同：台账的行正在按一个读者拿不到的版本判定。改了名单没提交，版本只在本机；
+提交了但没跑 `--write-history`，发布件落后——正是第 76 轮让自己诚实行看起来像事后改写的那种状态。
+消息写出磁盘上的摘要和查过的版本数，并拒绝猜是哪种——程序看得见症状，看不见原因。
+
+这条在零行时也会触发，这正是它的意思：**一份没人能核的名单，不管有没有人已经被它判过，都一文不值。**
+一个只有一次提交、名单被改过的临时仓库，打印的正是这一行并退出 1。
+
+自检 41 → 46。五个新用例不覆盖的是：至今没有任何真实回执到达，所以"经发布件拿到的历史去判一行"这条路
+从未在真实数据上跑过；两个来源仍属同一操作者；`confirmed` 与 `changed` 仍无真实样本。
