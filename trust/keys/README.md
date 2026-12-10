@@ -500,3 +500,8 @@ anything about whether the list itself is honest — it is edited by the same pe
 #### §82 · 数量取自 census
 
 `--check-archive` 从包里读出 `publish/inventory.json`，用它点名的 `files` 对包里真实的文件数：少了叫「缺一个文件」，多了叫「census 不知道的文件」，两种都不叫改进。本轮实测：把本轮归档里的一个答案删掉，738 对 739，被点名拒绝。
+
+
+#### §83 · 交付留回执
+
+`--check-archive --record` 往 `outward/archive-checks.jsonl` 写一行，带做这次读数的程序摘要；`--check-archive-record` 拒绝收工，除非最后一行是树里这个程序写的。于是「改了检查程序却没拿真包跑一遍」在 CI 里直接红。它做不到的：证明读者下载的那件就是记录里那件。

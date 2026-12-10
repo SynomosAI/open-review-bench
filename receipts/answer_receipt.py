@@ -702,6 +702,85 @@ def archive_problems(path, run=None, keep=None):
 LEDGER = os.path.join(ROOT, "outward", "answer-receipts.jsonl")
 HISTORY = os.path.join(ROOT, "outward", "maintainers-history.json")
 DUAL = os.path.join(ROOT, "outward", "ledger-dual.txt")
+ARCHIVE_LOG = os.path.join(ROOT, "outward", "archive-checks.jsonl")
+
+
+def tool_digest(path=None):
+    """The digest of this program's own bytes: what a record is a record *by*."""
+    p = path or os.path.abspath(__file__)
+    raw = io.open(p, "rb").read().replace(b"\r\n", b"\n")
+    return hashlib.sha256(raw).hexdigest()
+
+
+def record_archive(zip_path, problems, facts, log=None, tool=None):
+    """Write one line saying this program ran an archive and what it found.
+
+    The line carries the digest of the program that took the reading, because that is the whole point
+    of it: if the checker changes after the last archive was run, the record stops describing the
+    checker that would run today, and the gate below says so instead of quietly counting an old
+    reading as this one's. Returns (path, line).
+    """
+    p = log or ARCHIVE_LOG
+    raw = io.open(zip_path, "rb").read()
+    line = "%s v1 tool=%s files=%d bytes=%d sha256=%s refused=%d verdict=%s" % (
+        "orb-archive-check", (tool or tool_digest())[:16], _count(zip_path),
+        len(raw), hashlib.sha256(raw).hexdigest()[:16], len(problems),
+        "PASS" if not problems else "REFUSED")
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with io.open(p, "a", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps({"line": line, "checked_on": _today(), "archive": os.path.basename(zip_path),
+                            "facts": [[n, ok, w[:200]] for n, ok, w in facts],
+                            "problems": problems}, ensure_ascii=False) + "\n")
+    return (p, line)
+
+
+def _count(zip_path):
+    import zipfile
+    with zipfile.ZipFile(zip_path) as z:
+        return len(z.namelist())
+
+
+def _today():
+    import datetime
+    return datetime.date.today().isoformat()
+
+
+def record_problems(log=None, tool=None):
+    """Is the last archive check still a check of the checker we have? Returns (problems, line)."""
+    p = log or ARCHIVE_LOG
+    try:
+        raw = io.open(p, encoding="utf-8").read()
+    except OSError:
+        return (["%s is not there: no archive has been run by this program since the record began, so "
+                 "the archive a reader gets has never been tested by the code that ships with it"
+                 % os.path.basename(p)], None)
+    rows = []
+    for i, ln in enumerate([l for l in raw.split("\n") if l.strip()], 1):
+        try:
+            rows.append(json.loads(ln))
+        except ValueError as e:
+            return (["line %d of %s is not JSON (%s), so nothing after it can be trusted"
+                     % (i, os.path.basename(p), e)], None)
+    if not rows:
+        return (["%s is empty: a file that records nothing is not a record" % os.path.basename(p)], None)
+    last = rows[-1]
+    line = last.get("line") or ""
+    mine = (tool or tool_digest())[:16]
+    out = []
+    if not line.startswith("orb-archive-check v1"):
+        out.append("the last line does not open with `orb-archive-check v1`, so it is not a record this "
+                   "program wrote: %r" % line[:80])
+        return (out, line)
+    given = dict(t.split("=", 1) for t in line.split()[2:] if "=" in t)
+    if given.get("tool") != mine:
+        out.append("the last archive check was taken by tool %s and this program is %s: the checker "
+                   "changed after the last archive was run, so the archive a reader gets has not been "
+                   "tested by the code that ships with it -- build an archive and run --check-archive "
+                   "--record" % (given.get("tool"), mine))
+    if given.get("verdict") != "PASS" or given.get("refused") not in (None, "0"):
+        out.append("the last archive check ended %s with %s refusal(s); a recorded failure is not a "
+                   "closing criterion" % (given.get("verdict"), given.get("refused")))
+    return (out, line)
 
 
 def ledger_problems(path=None, known=None, **kw):
@@ -1127,6 +1206,28 @@ def selftest():
       not bad and n > 100 and "receipts/answer_receipt.py" in names
       and not any(x == ".git" or x.startswith(".git/") for x in names))
 
+    # -- the record of the last archive check, and what makes it current ---------------------------
+    alog = os.path.join(tmp, "archive-checks.jsonl")
+    probs, _l = record_problems(log=alog)
+    c("with no record at all the gate refuses, because an archive nobody recorded was never run",
+      any("is not there" in x for x in probs))
+    io.open(alog, "w", encoding="utf-8").close()
+    probs, _l = record_problems(log=alog)
+    c("an empty record is refused: a file that records nothing is not a record",
+      any("is empty" in x for x in probs))
+    _p, line = record_archive(zp, [], [("x", True, "y")], log=alog, tool="0123456789abcdef")
+    c("the record names the tool that took the reading, and the archive it read",
+      "tool=0123456789abcdef" in line and "verdict=PASS" in line)
+    probs, _l = record_problems(log=alog, tool="0123456789abcdef")
+    c("a record taken by this program is current", probs == [])
+    probs, _l = record_problems(log=alog, tool="fedcba9876543210")
+    c("a record taken by an older checker is not current, and the refusal names both digests",
+      any("0123456789abcdef" in x and "fedcba9876543210" in x for x in probs))
+    record_archive(zp, ["the line is stale"], [("x", False, "y")], log=alog, tool="fedcba9876543210")
+    probs, _l = record_problems(log=alog, tool="fedcba9876543210")
+    c("a record of a failed check is not a closing criterion even when the tool matches",
+      any("refusal" in x for x in probs))
+
     for name, ok in checks:
         print("  %s %s" % ("ok  " if ok else "FAIL", name))
     print("answer receipt reader self-test %d/%d" % (sum(1 for _n, ok in checks if ok), len(checks)))
@@ -1161,6 +1262,10 @@ def main(argv=None):
                     help="write the archive we ship: every tracked file and no `.git`")
     ap.add_argument("--check-archive", metavar="ZIP",
                     help="extract the archive and make the copy judge itself, then doctor it twice")
+    ap.add_argument("--record", action="store_true",
+                    help="with --check-archive: write the reading into outward/archive-checks.jsonl")
+    ap.add_argument("--check-archive-record", action="store_true",
+                    help="fail if no archive has been checked by this program since it last changed")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args(argv)
     if a.selftest:
@@ -1180,6 +1285,16 @@ def main(argv=None):
             print("  REFUSED " + x)
         print("archive check: %d fact(s), %d refused%s"
               % (len(facts), len(problems), "" if problems else " -- the copy judges itself"))
+        if a.record:
+            p, line = record_archive(a.check_archive, problems, facts)
+            print("%s: recorded\n%s" % (p, line))
+        return 0 if not problems else 1
+    if a.check_archive_record:
+        problems, line = record_problems()
+        for x in problems:
+            print("  REFUSED " + x)
+        print("archive record: %s -- %s"
+              % ("current" if not problems else "NOT CURRENT", line or "none"))
         return 0 if not problems else 1
     if a.check_dual:
         problems, line, unchecked = check_dual()

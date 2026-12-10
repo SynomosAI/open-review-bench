@@ -2328,3 +2328,33 @@ before the count can be quietly reported as unchecked.
 
 This is round 29's rule applied one level out: a number that describes a tree has to be taken from the
 instrument that froze the tree, not from the hand that packed it.
+
+### §83 · The delivery keeps the receipt
+
+Round 82 made the archive's file count a gate, and the gate only ever ran in CI. The artifact handed to
+a reader was still checked by hand, if at all, and nothing in the tree said whether the checker that
+ships with it had ever been run against a real archive. A closing criterion that lives in a habit is
+not a criterion.
+
+So a check writes itself down. `--check-archive --record` appends one line to
+`outward/archive-checks.jsonl`, and the line carries the digest of **the program that took the
+reading**:
+
+```
+orb-archive-check v1 tool=60f33cbe4cd7ad62 files=739 bytes=2486417 sha256=080af094f126950b \
+  refused=0 verdict=PASS
+```
+
+`--check-archive-record` then refuses to call the round closed unless the last line was taken by the
+program in the tree:
+
+- no record file, or an empty one, is refused -- an archive nobody recorded was never run;
+- a line whose `tool=` is not this file's digest is refused, naming both digests, because the checker
+  changed after the last archive was run and the artifact has not been tested by the code that ships
+  with it;
+- a recorded `verdict=REFUSED` is refused twice over: a recorded failure is not a closing criterion.
+
+CI runs the gate on every push. That makes the habit structural in one direction: change the checker
+without running it against a real archive and recording the run, and the step goes red. What it still
+cannot do is prove that the archive a reader downloads is byte-for-byte the one in the record -- the
+record names a sha256, and a reader can compare it only if they know which file was shipped.

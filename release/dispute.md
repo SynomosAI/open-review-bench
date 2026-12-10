@@ -832,3 +832,11 @@ the artifact that was tested.
 against the `files` the census named: fewer is `a file is missing`, more is `a file the census does not
 know about`, and neither is an improvement. Proven on a real copy of this round's archive with one
 answer deleted: 738 against 739, refused by name.
+
+
+#### §83 · The delivery keeps the receipt
+
+`--check-archive --record` writes one line to `outward/archive-checks.jsonl` carrying the digest of the
+program that took the reading; `--check-archive-record` refuses the round unless the last line was taken
+by the program in the tree, so changing the checker without running it against a real archive goes red in
+CI. What it cannot do: prove the file a reader downloads is the file in the record.

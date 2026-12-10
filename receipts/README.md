@@ -276,3 +276,17 @@ FAIL archive -- 738 file(s), census v249 names 739
 Fewer files is a missing file; more is a file the census does not know about. An archive with no census
 file is refused before the count can be reported as unchecked, because "I could not tell how many files
 there should be" is exactly the state that lets one go missing.
+
+## And the check is recorded, because a habit is not a criterion
+
+`--check-archive --record` appends one line to `outward/archive-checks.jsonl`, and the line names the
+digest of the program that took the reading:
+
+```
+orb-archive-check v1 tool=60f33cbe4cd7ad62 files=739 bytes=2486417 sha256=080af094f126950b refused=0 verdict=PASS
+```
+
+`--check-archive-record` is the gate CI runs. It refuses a missing or empty record, a line whose
+`tool=` is not this file's digest -- the checker changed after the last archive was run, so the artifact
+has not been tested by the code that ships with it -- and a recorded failure. What it cannot do: prove
+that the file a reader downloads is byte-for-byte the archive in the record.

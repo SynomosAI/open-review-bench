@@ -5999,6 +5999,22 @@
           "why": "round 82: the archive's file count is held against publish/inventory.json; self-test 80/80"
         }
       ]
+    },
+    {
+      "id": "R135",
+      "outcome": "O4",
+      "deliverable": "receipts/answer_receipt.py",
+      "command": "python3 receipts/answer_receipt.py --check-archive-record",
+      "requirement": "A closing criterion has to be recorded, not remembered. `--check-archive --record` appends one line to `outward/archive-checks.jsonl` naming the archive's file count, byte length and digest, the refusal count, the verdict, and the digest of the program that took the reading. `--check-archive-record` refuses the round unless the last line was taken by the program in the tree: no record file is refused, an empty one is refused, a line whose `tool=` is not this file's digest is refused naming both digests -- the checker changed after the last archive was run, so the artifact has not been tested by the code that ships with it -- and a recorded `verdict=REFUSED` is refused, because a recorded failure is not a closing criterion. CI runs the gate on every push, so changing the checker without running it against a real archive turns the step red. What this cannot prove is stated with it: that the file a reader downloads is byte-for-byte the archive in the record",
+      "review_scope": "answer_receipt.py self-test 86/86, six of them on the record: no record at all is refused; an empty record is refused; a record names the tool that took the reading and the archive it read; a record taken by this program is current; a record taken by an older checker is not current and the refusal names both digests; a recorded failure is refused even when the tool matches. Run for real: this round's archive was built, `--check-archive --record` wrote `orb-archive-check v1 tool=60f33cbe4cd7ad62 files=739 bytes=2486417 sha256=080af094f126950b refused=0 verdict=PASS`, and `--check-archive-record` answered `current`",
+      "task": "make the delivery carry proof that the shipped checker was run against a real archive",
+      "status": "done",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine: 86/86 self-checks; the line above was written by `--check-archive --record` on a 739-file archive and the gate reports `current`. The same gate runs in `selftest.yml` on every push. No one outside this machine has run it",
+      "verified_on": null,
+      "reviewed_on": "2026-12-11",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "history": []
     }
   ],
   "verdicts": [
