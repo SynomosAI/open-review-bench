@@ -1051,7 +1051,8 @@
    "path": "receipts",
    "kind": "package",
    "requirements": [
-    "R126"
+    "R126",
+    "R127"
    ],
    "outcomes": [
     "O4"
@@ -1059,6 +1060,7 @@
    "purpose": "A receipt we did not write can be read, and can only be accepted when it is about something we shipped and came from someone who is not us. `receipts/answer_receipt.py` parses the one line `offline_verifier/check-answer.py --receipt` prints, requires the fields in that order, requires a plausible fact and refusal count, requires the verdict to agree with the refusal count, requires `history=not-checked`, requires the key id to be one of the PEMs in `trust/keys/` (computed, not stored), requires the answer hash to be the sha256 prefix of a file in `outward/answers/` (computed, not stored), and requires `--actor` to name a GitHub login that is not in `trust/maintainers.json`. A maintainer's receipt, a receipt with no login, and a receipt for an answer we never published are each refused; a missing maintainers file makes every login outside rather than making nobody outside. `--json` emits the ledger row (`orb-answer-receipt/1`) with the standing word `outside`, `own dry run`, or `unattributed`",
    "why_here": "round 73 made a one-command check possible and printed a receipt, but there was no return path: a receipt pasted into an issue would have been read by a person, and the tree's outside-receipt count would stay at zero no matter how many arrived",
    "contracts": [
+    "python3 receipts/answer_receipt.py --check-ledger",
     "python3 receipts/answer_receipt.py --receipt \"<line>\" --actor <github-login>"
    ],
    "covered": true

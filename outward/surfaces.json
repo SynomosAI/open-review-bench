@@ -650,7 +650,7 @@
   }
  },
  "commands": {
-  "count": 109,
+  "count": 110,
   "items": {
    "cite/cite.py --anchor": [
     "docs/cite.md",
@@ -941,6 +941,9 @@
    "publish_parity.py --check": [
     "docs/publish-chain.md",
     "docs/publish-chain.zh-CN.md"
+   ],
+   "receipts/answer_receipt.py --check-ledger": [
+    "receipts/README.md"
    ],
    "records/checkpoints.py --anchor": [
     "docs/ledger-checkpoint.md",

@@ -9,14 +9,14 @@ maintained by hand - `python outward_check.py` derives both from the repository,
 fails when they differ.
 
 A correction, named rather than absorbed: on 2026-12-08 this page declared **140 commands**
-and it declares **109** today. The gap is not 31 commands that went away. It is 31 sentences
+and it declares **110** today. The gap is not 30 commands that went away. It is 30 sentences
 about commands that stopped being counted as commands, because a command now counts only
 where a reader can copy it. Nothing a stranger could type changed that day, and every page
 this repository published before that day is still there. What changed is the count, and a
 count that falls between two visits with nothing said between them is exactly the silence
 this page exists to break.
 
-Today the declaration is **251 pages, 96 URLs, 109 commands**. Counts by domain:
+Today the declaration is **251 pages, 96 URLs, 110 commands**. Counts by domain:
 
 | domain | URLs |
 |---|---|

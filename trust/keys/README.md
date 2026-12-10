@@ -412,3 +412,17 @@ which is the cheapest way for a receipt to be wrong.
 No new key material, and no key is reissued this round. The maintainers list that decides `outside` from
 `own dry run` is `trust/maintainers.json` — a list of logins, not a list of keys, and it is worth exactly as
 much as it is honest.
+
+## Round 75: the maintainers list is now part of what a receipt means
+
+This directory is about keys, and the round-74 receipt path judges a login rather than a signature: the
+check is `trust/maintainers.json`, not a PEM here. Round 75 put that list on the same footing as the key
+material by giving every ledger row the digest of the list it was judged against, and by making
+`receipts/answer_receipt.py --check-ledger` compare that digest with every version the file has had in git.
+
+The rule this follows is the one the key table already followed: a name for a thing is computed from the
+bytes of that thing, never typed from memory. A row that says `outside` against a digest the file never
+had is a row rewritten after the fact, and it is refused by the same program that would have written it.
+
+No new key material, no reissue. The maintainers list has had exactly one digest in this history, and
+`--check-ledger` says so every time it runs.

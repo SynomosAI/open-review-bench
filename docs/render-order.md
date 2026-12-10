@@ -1960,3 +1960,35 @@ arrived. It gains a row when a login that is not on that list submits one, and t
 standing word, the key id and the answer hash. A reader who wants to know how much outside confirmation this
 tree has should read the file's line count, and today that number is 0. Building the door is not walking
 through it, and this round does not claim otherwise anywhere in the tree.
+
+## Round 75: the list that decides who is outside
+
+Round 74 built the door and wrote one word per receipt: `outside`, `own dry run`, or `unattributed`. That
+word came from `trust/maintainers.json`, a file we control. A maintainer can delete his own login from it,
+and the next receipt he submits is recorded `outside` — with nothing in the tree to show that an edit
+happened, because a standing word without the version of the list behind it is an unsourced claim wearing
+a program's clothes.
+
+So every ledger row now carries it:
+
+```
+"judged_against": {"file": "trust/maintainers.json", "sha256_16": "5842965a3a9b7303"}
+```
+
+and `--check-ledger` reads `outward/answer-receipts.jsonl` back and refuses five things: the older
+`orb-answer-receipt/1` schema, so the field cannot be dodged by citing history; a row with no digest; a
+row naming a digest this file has never had in any commit — a row rewritten after the fact; a row whose
+recorded standing its own receipt no longer supports; and a row judged against a list that has changed
+since, which is printed as *the list changed after the row was written* rather than as a lie, because an
+edit that flips nobody's standing is still an edit a reader has to be told about.
+
+`git log` is what makes the third check possible. The program walks every committed version of the file,
+hashes each, and accepts a row only against one of those digests. When git cannot be read it says
+`git history unreadable, so no digest is confirmed` instead of printing a clean bill — the failure this
+tree keeps naming, in a new place.
+
+Zero rows passes, and is printed as `0 rows -- no receipt from anyone has arrived`, because an empty
+ledger and an unreadable one look identical to a checker that only prints "ok". Self-test 16/16 → 27/27,
+eleven of the new cases on the ledger and the list. `selftest.yml` runs the check on every push.
+
+The ledger is still zero bytes. This round made the door harder to walk through the back.

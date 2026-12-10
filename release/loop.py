@@ -173,6 +173,17 @@ GRANDFATHERED = {
         "round 60's shape with the disagreement found outside the machine instead of inside it, and the "
         "honest act is the same: freeze again and say that the first local run could not have seen it, "
         "because no local step reads the same rule the CI step reads",
+    74: "this round froze the census three times and the three causes are different, which is why they are "
+        "written out rather than counted. v235 at 4bbadcbe named the tree that shipped the return path; its "
+        "own commit then anchored v234 and changed the loop reading it had frozen, so v236 at f0a4da5b was "
+        "taken -- round 67's shape exactly, a count that the act of freezing moves. v236 went out and CI found "
+        "two things converge does not run: the dependency station read `actions/checkout@v4` in the new "
+        "workflow where the inventory records a commit, and the module-lifecycle station found `receipts` "
+        "registered with no entry saying whether it is coming, here, or gone. Both were fixed at the source, "
+        "so the tree v236 named was not the tree that ships and v237 at 7941085f was taken. Three freezes for "
+        "three different reasons is three facts; the only thing they have in common is that the first two "
+        "could not have been avoided by knowing more at the start of the round, because the rules that "
+        "disagreed run outside this machine",
 }
 
 # A second table, for the other gate. The census table above excuses a round that froze twice; this one

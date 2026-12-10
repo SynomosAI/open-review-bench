@@ -5560,11 +5560,36 @@
       "verification_method": "own run, single operator, this machine: 16/16 self-checks; the real receipt from the round-73 run read twice -- with `--actor someone-else` it passes seven of seven and is recorded `outside`, with `--actor zhaoxinghua09-cell` the same line is refused on the seventh check and recorded `own dry run`. No receipt from anyone else exists, `outward/answer-receipts.jsonl` is zero bytes, and nothing in this round is outside evidence: it is the door, not the first person through it",
       "verified_on": "2026-12-10",
       "reviewed_on": "2026-12-10",
-      "sha256": "03a009951ca1e2c5ba7e3e779c56cc065c5f42935cff1cac461cd01aae010021",
+      "sha256": "27ab2130e7aa739c230929e12c115c898fa41aaaf7b9c9578c852e6705d7509b",
       "history": [
         {
           "on": "2026-12-10",
           "why": "round 74: first review, bound to the tree blob it was written in; the return path and the word it refuses to say"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 75 added the ledger reader and the maintainers digest to the same file, so R126 is re-bound to the blob it now ships in; its own checks are unchanged and its selftest is still green"
+        }
+      ]
+    },
+    {
+      "id": "R127",
+      "outcome": "O4",
+      "deliverable": "receipts/answer_receipt.py",
+      "command": "python3 receipts/answer_receipt.py --check-ledger",
+      "requirement": "The list that decides who is outside carries a digest, and the ledger is read back against it. Every row of `outward/answer-receipts.jsonl` records `judged_against` (the file name and the sha256 prefix of `trust/maintainers.json` as it stood when the row was written), and `--check-ledger` refuses a row that is in the older `orb-answer-receipt/1` schema, that names no digest, that names a digest this file has never had anywhere in its git history, that records a standing word its own receipt no longer supports, or that was judged against a list that has changed since. The last case is reported as `the list changed after the row was written` and not as a lie, because an edit that flips nobody's standing is still an edit a reader must be told about. Zero rows is not a problem; an unreadable ledger is, and the two are never printed the same way",
+      "review_scope": "answer_receipt.py self-test 27/27, eleven of them on the ledger: an honest outside row is clean; a zero-row ledger is clean and counted as zero; a row claiming own dry run about a stranger is refused; a row recorded accepted whose receipt no longer parses is refused; a row naming a maintainers digest the file never had is refused; the older schema is refused so the field cannot be dodged by citing history; a row with no digest is refused; an edited list makes the older row say the list changed and not that it lied; a line that is not JSON is refused by line number; git history is read when it can be and reported unread when it cannot; the row itself carries the digest it was judged against. The step that runs it in CI is `selftest.yml`, beside the station that already asks for a receipt",
+      "task": "round 74 built the return path and recorded a standing word per row, but the word rests on `trust/maintainers.json`, which we can edit; a maintainer deleting his own login would turn an own dry run into outside evidence with nothing in the tree to show the edit happened",
+      "status": "EXPERIMENTAL",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine: 27/27 self-checks; the shipped ledger read back with `--check-ledger` prints `0 rows -- no receipt from anyone has arrived; maintainers.json has had 1 digest(s) in this history`; a real receipt read with `--actor someone-else --json` produces a row carrying `judged_against.sha256_16=5842965a3a9b7303`. No outside receipt exists, so no row of this ledger has been written by anyone but that test run",
+      "verified_on": "2026-12-10",
+      "reviewed_on": "2026-12-10",
+      "sha256": "27ab2130e7aa739c230929e12c115c898fa41aaaf7b9c9578c852e6705d7509b",
+      "history": [
+        {
+          "on": "2026-12-10",
+          "why": "round 75: first review, bound to the tree blob it was written in; the list that decides who is outside gets a digest, and the ledger gets a reader"
         }
       ]
     }

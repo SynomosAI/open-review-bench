@@ -724,3 +724,14 @@ verified, and the ledger records the standing word next to the login instead of 
 
 The ledger is empty. It becomes non-empty when someone who is not us submits one, and until then any
 sentence about outside confirmation in this tree still reads zero.
+
+## Round 75: a standing word has to name the list behind it
+
+`own dry run` and `outside` are one field apart in a JSON row, and that field is the difference between
+evidence and a compliment. The list that produces it — `trust/maintainers.json` — is editable by the same
+people it judges, so this round made every row record the digest of the list as it stood when the row was
+written, and added a reader that refuses a row whose digest this file has never had in any commit.
+
+The honest limit stays where it was: a digest proves which list judged a row, not that the receipt came
+from a run. What it removes is the quieter failure — the standing word reinterpreted later by an edit
+nobody recorded. The ledger is still empty; an empty ledger that is checkable is the point of the round.
