@@ -318,3 +318,24 @@ deletion is still refused.
 
 What it cannot do: run the comparison on the reader's machine. A reader holding the zip can compare its
 `publish/inventory.json` against the tree they fetched, and that is the whole check outside the repo.
+
+## And the reader's comparison is a command, not an instruction
+
+The published entry carries `census=v262@ecb01392`, the census the file holds. The shipping gate has
+already proved that value equals the tree's; writing it down is what lets the agreement be re-judged
+later.
+
+```
+python3 receipts/answer_receipt.py --check-archive-against ORB-....zip
+```
+
+takes the file as its subject: it hashes the bytes here and holds them against what the record says
+about the file with this name -- the digest, the byte length, and the census the file carries against
+the census of the tree being read. A file rebuilt from another tree fails on the digest; a file the
+record never named is refused by name and the refusal lists what the record does name.
+
+`--check-archive-record` re-judges the same facts without the file: it refuses a record one census
+behind the tree, and refuses an entry that does not say which census its file carries.
+
+What it cannot do: prove that the tree a reader fetched is the tree on GitHub. Fetch it again from the
+commit the record names.

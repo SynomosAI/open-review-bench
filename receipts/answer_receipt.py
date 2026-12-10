@@ -785,6 +785,53 @@ def tree_census(path=None):
     return {"version": d.get("version"), "commit": d.get("commit"), "files": d.get("files")}
 
 
+def check_against(zip_path, log=None, sheet=None, census=None):
+    """A file in a reader's hands, held against the record this tree publishes.
+
+    Round 86. Everything up to here judged the archive from inside the machine that built it; the
+    comparison the reader was told to make by hand is this one, written down. The file is the subject:
+    its bytes are hashed, and the questions are what the record says about the file *with this name*.
+    Returns a list of problems, empty when the file is the file the record names and carries this
+    tree's census.
+    """
+    name = os.path.basename(zip_path)
+    try:
+        raw = io.open(zip_path, "rb").read()
+    except OSError:
+        return ["%s is not there, so there is nothing to compare" % name]
+    entries = shipped_entries(sheet)
+    same = [e for e in entries if e.get("name") == name]
+    if not same:
+        return ["%s is not in %s (it lists %s): the tree has no record of this file, and a file the "
+                "record does not name is not a file that was published"
+                % (name, os.path.basename(sheet or SHIPPED),
+                   ", ".join(sorted(e.get("name") or "?" for e in entries))[:200] or "nothing")]
+    e = same[-1]
+    out = []
+    full = hashlib.sha256(raw).hexdigest()
+    if e.get("sha256") != full:
+        out.append("the record says sha256=%s and this file hashes to %s: the file is not the file "
+                   "the record names" % ((e.get("sha256") or "nothing")[:16], full[:16]))
+    if e.get("bytes") is not None and int(e.get("bytes")) != len(raw):
+        out.append("the record says %s byte(s) and this file is %d byte(s)" % (e.get("bytes"), len(raw)))
+    carried = archive_census(zip_path) or {}
+    named = tree_census(census) or {}
+    says = e.get("census") or ""
+    here = "v%s@%s" % (carried.get("version"), (carried.get("commit") or "")[:8]) if carried else ""
+    tree = "v%s@%s" % (named.get("version"), (named.get("commit") or "")[:8]) if named else ""
+    if not says:
+        out.append("the record does not say which census this file carries, so the tree cannot hold "
+                   "its numbers against itself")
+    if not here:
+        out.append("this file carries no readable publish/inventory.json: its numbers cannot be located")
+    elif says and here != says:
+        out.append("the record says this file carries census %s and it carries %s" % (says, here))
+    elif tree and here != tree:
+        out.append("this file carries census %s and the tree you are reading names %s: the file is a "
+                   "copy of another tree, and its counts are that tree's counts" % (here, tree))
+    return out
+
+
 def census_problems(zip_path, census=None):
     """Is the census inside the archive the census this tree names?
 
@@ -836,8 +883,11 @@ def ship_archive(zip_path, log=None, sheet=None, tool=None, run=None, census=Non
     _, line = record_archive(zip_path, problems, facts, log=log, tool=tool)
     p = sheet or SHIPPED
     os.makedirs(os.path.dirname(p), exist_ok=True)
+    carried = archive_census(zip_path) or {}
     with io.open(p, "a", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps({"name": name, "files": n, "bytes": len(raw), "sha256": full,
+                            "census": "v%s@%s" % (carried.get("version"),
+                                                  (carried.get("commit") or "")[:8]),
                             "checked_on": _today(), "line": line}, ensure_ascii=False) + "\n")
     return ([], line)
 
@@ -948,6 +998,19 @@ def record_problems(log=None, tool=None, sheet=None, census=None):
         out.append("the record read %s file(s) and the census names %d once the two record files it "
                    "cannot carry are left out: the archive in the record was taken from a different "
                    "tree than this one" % (got, want))
+    # Round 86: the shipping gate only compared the census once, at the till. The line now says which
+    # census the file carries, so the agreement can be re-judged later, without the file in hand.
+    named = tree_census(census)
+    says = (same_name[-1].get("census") if same_name else None) or ""
+    here = "v%s@%s" % (named.get("version"), (named.get("commit") or "")[:8]) if named else ""
+    if not says:
+        out.append("the published entry does not say which census the file carries, so the numbers a "
+                   "reader takes out of it cannot be held against this tree: ship the archive again "
+                   "with this program")
+    elif here and says != here:
+        out.append("the published file carries census %s and this tree names %s: the file was true of "
+                   "a tree this one is not, and a reader reading its counts would be reading that "
+                   "tree's counts" % (says, here))
     return (out, line)
 
 
@@ -1453,6 +1516,46 @@ def selftest():
     io.open(tally, "w", encoding="utf-8").write(json.dumps({"files": 4, "version": 250}))
     c("and the same two numbers over a census that counts a different tree is refused by name",
       any("same version" in x for x in census_problems(zp_ship, tally)))
+
+    # -- round 86: the re-judgement, and the file in a reader's hands ---------------------------------
+    ents = shipped_entries(sheet)
+    c("the published entry says which census the file carries, so the agreement can be re-judged "
+      "without the file", (ents[-1].get("census") or "").startswith("v250@"))
+    probs, _l = record_problems(log=alog, sheet=sheet, census=cen)
+    c("a record whose file carries this tree's census is current", probs == [])
+    census_at(_count(zp_ship), version=251)
+    probs, _l = record_problems(log=alog, sheet=sheet, census=cen)
+    c("after one more freeze the same record is refused, and both censuses are named: the file's "
+      "counts belong to the tree it was taken from",
+      any("v250@" in x and "v251@" in x for x in probs))
+    census_at(_count(zp_ship))
+    keep = sheet + ".r86"
+    os.rename(sheet, keep)
+    io.open(sheet, "w", encoding="utf-8").write(json.dumps(
+        {k: v for k, v in ents[-1].items() if k != "census"}) + "\n")
+    probs, _l = record_problems(log=alog, sheet=sheet, census=cen)
+    c("an entry from before the change is refused for not saying which census its file carries, "
+      "rather than passed on silence", any("does not say which census" in x for x in probs))
+    os.remove(sheet)
+    os.rename(keep, sheet)
+    c("a file in a reader's hands that is byte-for-byte the recorded one passes the reader's check",
+      check_against(zp_ship, sheet=sheet, census=cen) == [])
+    sub = os.path.join(tmp, "elsewhere")
+    os.makedirs(sub, exist_ok=True)
+    other = os.path.join(sub, os.path.basename(zp_ship))
+    with zipfile.ZipFile(other, "w") as z:
+        z.writestr("receipts/answer_receipt.py", "not the same bytes\n")
+        z.writestr("publish/inventory.json", json.dumps({"files": 2, "version": 250}))
+    c("the same name rebuilt from another tree is refused by digest, which is what a reader's check "
+      "is for", any("is not the file the record names" in x
+                    for x in check_against(other, sheet=sheet, census=cen)))
+    unknown = mkzip(["receipts/answer_receipt.py", "outward/ledger-dual.txt"], "unknown")
+    c("a file the record does not name is refused, and the refusal lists what the record does name",
+      any("unknown.zip" in x and "shipok.zip" in x for x in check_against(unknown, sheet=sheet, census=cen)))
+    census_at(_count(zp_ship), version=252)
+    c("a file that carries one census too few is refused by the reader's check too, with both named",
+      any("v250@" in x and "v252@" in x for x in check_against(zp_ship, sheet=sheet, census=cen)))
+    census_at(_count(zp_ship))
     bad_zip = mkzip(["receipts/answer_receipt.py", "outward/ledger-dual.txt"], "bad", files=2)
     before = len(shipped_entries(sheet))
     pr, ln = ship_archive(bad_zip, log=alog, sheet=sheet, run=canned())
@@ -1511,6 +1614,9 @@ def main(argv=None):
                          "outward/shipped-archives.jsonl with its full digest")
     ap.add_argument("--check-archive-record", action="store_true",
                     help="fail if no archive has been checked by this program since it last changed")
+    ap.add_argument("--check-archive-against", metavar="ZIP",
+                    help="hold a file in your hands against the record: the digest it was published "
+                         "with, and the census it carries")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args(argv)
     if a.selftest:
@@ -1552,6 +1658,13 @@ def main(argv=None):
             print("  REFUSED " + x)
         print("archive record: %s -- %s"
               % ("current" if not problems else "NOT CURRENT", line or "none"))
+        return 0 if not problems else 1
+    if a.check_archive_against:
+        problems = check_against(a.check_archive_against)
+        for x in problems:
+            print("  REFUSED " + x)
+        print("the file you hold: %s" % ("is the file the record names, and carries this tree's census"
+                                         if not problems else "does not match the record"))
         return 0 if not problems else 1
     if a.check_dual:
         problems, line, unchecked = check_dual()

@@ -2511,3 +2511,38 @@ What it cannot do: this gate compares the archive against the census **on the ma
 at the moment it shipped**. It does not travel. A reader holding the zip can make the same comparison
 by hand — the zip's `publish/inventory.json` against the tree they fetched — and that is the only form
 this check can take outside the repository.
+
+### §86 · The comparison the reader was told to make by hand, written down
+
+Round 85 closed with a sentence that admitted the shape of its own limit: *this gate compares the
+archive against the census on the machine that shipped it, at the moment it shipped. It does not
+travel.* A reader holding the zip was told to compare the file's `publish/inventory.json` against the
+tree they fetched, by hand. Telling somebody to run a comparison is not the same as giving them one to
+run.
+
+Two changes, and the second is the one that matters.
+
+**The published line now says which census its file carries.** `--ship-archive` writes
+`census=v262@ecb01392` into the entry, taken from the archive it just opened -- and it can only get
+there after the gate has proved that value equals the tree's. So the agreement is no longer a fact that
+existed for one moment at the till; it is a fact written into the record.
+
+**`--check-archive-record` re-judges it.** A fourth question: does the census the entry names equal the
+census this tree names? After one more freeze the answer is no, and the refusal says both numbers --
+`the published file carries census v262@ecb01392 and this tree names v263@...: the file was true of a
+tree this one is not`. An entry from before this round that says nothing is refused for saying nothing,
+rather than passed on silence.
+
+**`--check-archive-against ZIP`** is the reader's check, and it takes the file as the subject rather
+than the record. Its bytes are hashed here; the questions are what the record says about the file *with
+this name*: the digest, the byte length, and the census the file carries against the census of the tree
+the reader is reading. A file rebuilt from another tree is refused by digest, which is what a reader's
+check is for. A file the record never named is refused by name, and the refusal lists what the record
+does name.
+
+Self-test 98 -> **106**. `answer_receipt.py` now refuses, by name: a record one census behind; an entry
+that does not say which census it carries; a file with the record's name and another tree's bytes; a
+name the record never published; a file one census too old for the tree in front of it.
+
+What it still cannot do: tell a reader that the tree they fetched is the tree on GitHub. That is a
+different comparison, and the honest name for it is "fetch it again from the commit the record names".

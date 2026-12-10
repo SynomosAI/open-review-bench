@@ -525,3 +525,8 @@ anything about whether the list itself is honest — it is edited by the same pe
 #### §85 · 归档带着这棵树点名的 census
 
 `--ship-archive` 在写任何东西之前，先拒绝「归档里的 `publish/inventory.json` 版本与树上不同」「同版本但文件数不同」「完全没有 census」三种情况。两个记录文件从 `publish_parity` 的字节比对里豁免——因为记录某个已发摘要的行不能待在那个摘要所在的树里——但仍受「只增」校验约束，由 git 判断是不是「冻结那份＋追加的行」。量到的：这一轮只冻一次 census，前两轮分别是三次和六次。自检 98/98、47/47。做不到的：比较发生在发货那台机器上，拿着 zip 的读者得自己跑一次。
+
+
+#### §86 · 读者的那次比较，写成了检查
+
+发布行现在带 `census=v262@ecb01392`——文件所带的 census，发货门已经证明它等于树上那版——于是 `--check-archive-record` 能在事后重判这个一致，而不只在柜台判一次，并同时拒绝「落后一版」与「什么都没写」。`--check-archive-against ZIP` 把读者手里的文件当主体：在这里哈希它的字节，再拿记录关于同名文件说的话来对——摘要、长度、以及文件所带的 census 对读者正在读的那棵树的 census。自检 106/106。做不到的：证明读者取到的那棵树就是 GitHub 上那棵。

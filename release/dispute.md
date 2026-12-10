@@ -881,3 +881,14 @@ recording a shipped digest cannot sit inside the tree that digest is taken of --
 to an append-only check that asks git for `frozen + appended lines`. Measured: one census freeze this
 round, against three and six in the two before. Self-test 98/98 and 47/47. What it cannot do: the
 comparison happens on the shipping machine; a reader holding the zip has to run it by hand.
+
+
+#### §86 · The reader's comparison, written down
+
+The published entry now carries `census=v262@ecb01392` -- the census the file holds, which the shipping
+gate has already proved equals the tree's -- so `--check-archive-record` can re-judge that agreement
+afterwards instead of only at the till, and refuses both a record one census behind and an entry that
+says nothing. `--check-archive-against ZIP` takes a file in a reader's hands as its subject: it hashes
+the bytes here, then holds them against what the record says about the file with this name -- digest,
+length, and the census the file carries against the census of the tree being read. Self-test 106/106.
+What it cannot do: prove the tree the reader fetched is the one on GitHub.

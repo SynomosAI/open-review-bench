@@ -6327,6 +6327,22 @@
           "why": "the receipt reader gained the census gate for shipped archives (archive version must equal this tree's, same version over a different count refused) and the self-test went 95 to 98; the behaviour these requirements describe is unchanged"
         }
       ]
+    },
+    {
+      "id": "R139",
+      "outcome": "O4",
+      "deliverable": "receipts/answer_receipt.py",
+      "command": "python3 receipts/answer_receipt.py --check-archive-against <zip>",
+      "requirement": "Telling a reader to run a comparison is not the same as giving them one. The published entry carries `census=vX@<commit8>`, the census the shipped file holds, which the shipping gate has already proved equals the tree's at the moment of shipping; because it is written down, `--check-archive-record` re-judges it later and refuses both a record whose file carries a census behind this tree's (both numbers named) and an entry that says nothing about its census. `--check-archive-against ZIP` takes a file in a reader's hands as the subject: it hashes the bytes in this tree and holds them against what the record says about the file with this name -- digest, byte length, and the census the file carries against the census of the tree being read -- refusing a rebuilt file by digest and an unpublished name by name, with what the record does name listed. What it cannot do is stated with it: prove that the tree the reader fetched is the tree on GitHub",
+      "review_scope": "answer_receipt.py self-test 106/106, eight of them on this: the entry names the census it carries; the same facts re-judged as current when the censuses agree; refused with both numbers after one more freeze; an entry that says nothing refused for saying nothing; a byte-identical file passes the reader's check; a same-named file rebuilt elsewhere is refused by digest; an unpublished name is refused and the record's names are listed; a file one census too old for the tree is refused. The same gates run in `selftest.yml` on every push. No one outside this machine has run them",
+      "task": "turn the reader's hand comparison into a command, and re-judge the census after shipping",
+      "status": "done",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine: 106/106 self-checks; this round's archive was shipped by `--ship-archive`, then `--check-archive-record` and `--check-archive-against` were both run on it and both passed",
+      "verified_on": null,
+      "reviewed_on": "2026-12-11",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "history": []
     }
   ],
   "verdicts": [
