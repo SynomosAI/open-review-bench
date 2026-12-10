@@ -18,5 +18,15 @@
   "note": "calendar attestation received; Bitcoin block confirmation pending upgrade"
  },
  "claim_scope": "existence and content at the anchored time only; no first-invention claim",
- "red_team": "outsider fresh clone, 16/16 combos, type-confusion fixed, 18 industry hardest cases, self-test 30/30"
+ "red_team": "outsider fresh clone, 16/16 combos, type-confusion fixed, 18 industry hardest cases, self-test 30/30",
+ "bound_to": {
+  "author": "Xinghua Zhao",
+  "orcid": "0009-0001-0512-1237",
+  "github": "zhaoxinghua09-cell",
+  "ecosystem": "LGD / SynomosAI",
+  "bench": "https://github.com/SynomosAI/open-review-bench",
+  "core": "https://github.com/zhaoxinghua09-cell/uibc-core",
+  "matrix": "https://github.com/SynomosAI/open-review-bench/blob/main/FOUR_VALUE.md",
+  "rule": "registered evidenced gated; missing evidence is not a pass"
+ }
 }
