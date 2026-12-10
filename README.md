@@ -1,6 +1,6 @@
 # Open Review Bench · 开放评审台
 
-Interoperability rerun bench: independent rerun, public receipt, negative controls, receiver adjudication, multi-hop delegation, revocation lag. 互操作复跑台。 Keywords: agent authorization, delegation chain, conformance vectors, audit receipt, missing evidence is not a pass, registered evidenced gated, LGD, SynomosAI, UIBC, FG-TIDA, W3C, IETF WIMSE.
+Interoperability rerun bench: independent rerun, public receipt, negative controls, receiver adjudication, multi-hop delegation, revocation lag. 互操作复跑台。 Keywords: agent authorization, delegation chain, conformance vectors, audit receipt, missing evidence is not a pass, registered evidenced gated, LGD, SynomosAI, UIBC, FG-TIDA, W3C, IETF WIMSE, four-value adjudication, ALLOW REFUSE NOT EVALUABLE STALE, stale authority, silent failure, SF-017, receiver next step, mutual run, rerun receipt.
 
 Four-value receiver adjudication (ALLOW / REFUSE / NOT EVALUABLE / STALE): [FOUR_VALUE.md](FOUR_VALUE.md)
 

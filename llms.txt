@@ -7,3 +7,6 @@
 - Records: REPORTS.md
 Integrated run: seven layers (provenance, instrument, cases, silent failures, claim, external rerun, release surface) in INTEGRATED-RUN.md. Reusable workflow: .github/workflows/integrated-run.yml (workflow_call). Report wall: REPORTS.md. Entry: open a review-request issue with one sentence of claim.
 Search phrases: AI agent evidence review, scoped verdict, missing evidence is not a pass, conformance rerun receipt, silent failure negative control.
+
+- Four-value receiver matrix: https://github.com/SynomosAI/open-review-bench/blob/main/FOUR_VALUE.md — ALLOW/REFUSE/NOT EVALUABLE/STALE, demo python3 four_value.py --selftest expect 30/30
+- Report wall: https://github.com/SynomosAI/open-review-bench/blob/main/REPORTS.md
