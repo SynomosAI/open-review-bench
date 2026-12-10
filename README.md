@@ -2,6 +2,8 @@
 
 Interoperability rerun bench: independent rerun, public receipt, negative controls, receiver adjudication, multi-hop delegation, revocation lag. 互操作复跑台。 Keywords: agent authorization, delegation chain, conformance vectors, audit receipt, missing evidence is not a pass, registered evidenced gated, LGD, SynomosAI, UIBC, FG-TIDA, W3C, IETF WIMSE.
 
+Four-value receiver adjudication (ALLOW / REFUSE / NOT EVALUABLE / STALE): [FOUR_VALUE.md](FOUR_VALUE.md)
+
 > **A bench, not a body.**
 > A place where outside people review, recompute and sign. It issues no conformance verdicts,
 > grants no certifications, and speaks for no organization.
