@@ -5592,15 +5592,15 @@
       "outcome": "O4",
       "deliverable": "receipts/answer_receipt.py",
       "command": "python3 receipts/answer_receipt.py --receipt \"<line>\" --actor <github-login>",
-      "requirement": "A receipt we did not write can be read, and can only be accepted when it is about something we shipped and came from someone who is not us. `receipts/answer_receipt.py` parses the one line `offline_verifier/check-answer.py --receipt` prints, requires the fields in that order, requires a plausible fact and refusal count, requires the verdict to agree with the refusal count, requires `history=not-checked`, requires the key id to be one of the PEMs in `trust/keys/` (computed, not stored), requires the answer hash to be the sha256 prefix of a file in `outward/answers/` (computed, not stored), and requires `--actor` to name a GitHub login that is not in `trust/maintainers.json`. A maintainer's receipt, a receipt with no login, and a receipt for an answer we never published are each refused; a missing maintainers file makes every login outside rather than making nobody outside. `--json` emits the ledger row (`orb-answer-receipt/1`) with the standing word `outside`, `own dry run`, or `unattributed`",
-      "review_scope": "answer_receipt.py self-test 16/16: an accepted stranger receipt; the same receipt from a maintainer refused as an own dry run; the same with no login refused; an answer hash we never shipped refused; a key id we never published refused; `history=checked` refused; a verdict contradicting its own refusal count refused; an implausible fact count refused; fields in another order refused; a line that is not a receipt refused; an empty line refused; extra whitespace accepted, because a copy-paste is not a defect; a FAIL receipt with a non-zero count read as well-formed; two cases on the ledger row's standing word; one on the missing-maintainers-file rule. The workflow that calls it (`receipt-check.yml`) runs no code from the issue: it lifts one line matching `^orb-answer-check v1` out of the body, caps it at 400 characters, writes it to a file, and hands the file to this program",
+      "requirement": "A receipt we did not write can be read, and can only be accepted when it is about something we shipped and came from someone who is not us. `receipts/answer_receipt.py` parses the one line `offline_verifier/check-answer.py --receipt` prints, requires the fields in that order, requires a plausible fact and refusal count, requires the verdict to agree with the refusal count, requires `history=not-checked`, requires the key id to be one of the PEMs in `trust/keys/` (computed, not stored), requires the answer hash to be the sha256 prefix of a file in `outward/answers/` (computed, not stored), and requires `--actor` to name a GitHub login that is not in `trust/maintainers.json`. A maintainer's receipt, a receipt with no login, and a receipt for an answer we never published are each refused; a missing maintainers file makes every login outside rather than making nobody outside. `--json` emits the ledger row (`orb-answer-receipt/2`) with the standing word `outside`, `own dry run`, or `unattributed`",
+      "review_scope": "answer_receipt.py self-test 41/41 as of round 76, of which sixteen are the receipt itself: an accepted stranger receipt; the same receipt from a maintainer refused as an own dry run; the same with no login refused; an answer hash we never shipped refused; a key id we never published refused; `history=checked` refused; a verdict contradicting its own refusal count refused; an implausible fact count refused; fields in another order refused; a line that is not a receipt refused; an empty line refused; extra whitespace accepted, because a copy-paste is not a defect; a FAIL receipt with a non-zero count read as well-formed; two cases on the ledger row's standing word; one on the missing-maintainers-file rule. The workflow that calls it (`receipt-check.yml`) runs no code from the issue: it lifts one line matching `^orb-answer-check v1` out of the body, caps it at 400 characters, writes it to a file, and hands the file to this program",
       "task": "round 73 made a one-command check possible and printed a receipt, but there was no return path: a receipt pasted into an issue would have been read by a person, and the tree's outside-receipt count would stay at zero no matter how many arrived",
       "status": "EXPERIMENTAL",
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator, this machine: 16/16 self-checks; the real receipt from the round-73 run read twice -- with `--actor someone-else` it passes seven of seven and is recorded `outside`, with `--actor zhaoxinghua09-cell` the same line is refused on the seventh check and recorded `own dry run`. No receipt from anyone else exists, `outward/answer-receipts.jsonl` is zero bytes, and nothing in this round is outside evidence: it is the door, not the first person through it",
       "verified_on": "2026-12-10",
       "reviewed_on": "2026-12-10",
-      "sha256": "27ab2130e7aa739c230929e12c115c898fa41aaaf7b9c9578c852e6705d7509b",
+      "sha256": "04284a68b2c51160054fa8304d5e69090048b570750988a76828f5fa1b0e7787",
       "history": [
         {
           "on": "2026-12-10",
@@ -5609,6 +5609,10 @@
         {
           "on": "2026-12-10",
           "why": "round 75 added the ledger reader and the maintainers digest to the same file, so R126 is re-bound to the blob it now ships in; its own checks are unchanged and its selftest is still green"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 76: the ledger check reads the list history from git or from the published list, and a missing source is counted unchecked instead of printed as an accusation"
         }
       ]
     },
@@ -5617,19 +5621,48 @@
       "outcome": "O4",
       "deliverable": "receipts/answer_receipt.py",
       "command": "python3 receipts/answer_receipt.py --check-ledger",
-      "requirement": "The list that decides who is outside carries a digest, and the ledger is read back against it. Every row of `outward/answer-receipts.jsonl` records `judged_against` (the file name and the sha256 prefix of `trust/maintainers.json` as it stood when the row was written), and `--check-ledger` refuses a row that is in the older `orb-answer-receipt/1` schema, that names no digest, that names a digest this file has never had anywhere in its git history, that records a standing word its own receipt no longer supports, or that was judged against a list that has changed since. The last case is reported as `the list changed after the row was written` and not as a lie, because an edit that flips nobody's standing is still an edit a reader must be told about. Zero rows is not a problem; an unreadable ledger is, and the two are never printed the same way",
-      "review_scope": "answer_receipt.py self-test 27/27, eleven of them on the ledger: an honest outside row is clean; a zero-row ledger is clean and counted as zero; a row claiming own dry run about a stranger is refused; a row recorded accepted whose receipt no longer parses is refused; a row naming a maintainers digest the file never had is refused; the older schema is refused so the field cannot be dodged by citing history; a row with no digest is refused; an edited list makes the older row say the list changed and not that it lied; a line that is not JSON is refused by line number; git history is read when it can be and reported unread when it cannot; the row itself carries the digest it was judged against. The step that runs it in CI is `selftest.yml`, beside the station that already asks for a receipt",
+      "requirement": "The list that decides who is outside carries a digest, and the ledger is read back against it, from whichever source can actually be read. Every row of `outward/answer-receipts.jsonl` records `judged_against` (the file name and the sha256 prefix of `trust/maintainers.json` as it stood when the row was written), and `--check-ledger` refuses a row that is in the older `orb-answer-receipt/1` schema, that names no digest, that names a digest this file has never had anywhere in its history, that records a standing word its own receipt no longer supports, or that was judged against a list that has changed since. The last case is reported as `the list changed after the row was written` and not as a lie, because an edit that flips nobody's standing is still an edit a reader must be told about. The history comes from `git log`, or from the published `outward/maintainers-history.json` given with `--history`, which is what a copy of the archive has: a zip carries no `.git`. When neither source can be read the third check is not answered, and those rows come back counted as `unchecked` and named by line number -- a missing source is never resolved into either a clean bill or an accusation. Zero rows is not a problem; an unreadable ledger is, and the two are never printed the same way",
+      "review_scope": "answer_receipt.py self-test 41/41, twenty-two of them on the ledger and the history it is judged against: an honest outside row is clean; a zero-row ledger is clean and counted as zero; a row claiming own dry run about a stranger is refused; a row recorded accepted whose receipt no longer parses is refused; a row naming a maintainers digest the file never had is refused; the older schema is refused so the field cannot be dodged by citing history; a row with no digest is refused; an edited list makes the older row say the list changed and not that it lied; a line that is not JSON is refused by line number; git history is read when it can be and reported unread when it cannot; the row itself carries the digest it was judged against; with no readable history the row is counted unchecked instead of accused; a readable history without the digest still accuses; a published list reads back as the versions it names; a published list reaches the same verdict a working copy reaches; a published list holding only the row's version still calls the change a change; an unreadable published list and a published list with no versions are both None rather than empty; a real temporary repository is used to test the writer (two versions, newest first, digests read back in the same order, every version carrying a commit and a date); a directory that is not a repository writes nothing and says so. The step that runs it in CI is `selftest.yml`, beside the station that already asks for a receipt, and it runs the check twice -- once against git and once against the published list",
       "task": "round 74 built the return path and recorded a standing word per row, but the word rests on `trust/maintainers.json`, which we can edit; a maintainer deleting his own login would turn an own dry run into outside evidence with nothing in the tree to show the edit happened",
       "status": "EXPERIMENTAL",
       "verdict": "UNVERIFIED",
-      "verification_method": "own run, single operator, this machine: 27/27 self-checks; the shipped ledger read back with `--check-ledger` prints `0 rows -- no receipt from anyone has arrived; maintainers.json has had 1 digest(s) in this history`; a real receipt read with `--actor someone-else --json` produces a row carrying `judged_against.sha256_16=5842965a3a9b7303`. No outside receipt exists, so no row of this ledger has been written by anyone but that test run",
+      "verification_method": "own run, single operator, this machine: 41/41 self-checks; the shipped ledger read back with `--check-ledger` prints `0 rows -- no receipt from anyone has arrived; the list's history has 1 digest(s), read from git`, and with `--history outward/maintainers-history.json` prints the same zero rows naming the published list as its source; `--write-history` writes 1 version (commit fbc4e1498bf2, 2026-12-10, sha256:5842965a3a9b7303) and `--check-history` calls it current. No outside receipt exists, so no row of this ledger has been written by anyone but that test run, and the refusal paths are exercised only by fixtures the maintainer wrote",
       "verified_on": "2026-12-10",
       "reviewed_on": "2026-12-10",
-      "sha256": "27ab2130e7aa739c230929e12c115c898fa41aaaf7b9c9578c852e6705d7509b",
+      "sha256": "04284a68b2c51160054fa8304d5e69090048b570750988a76828f5fa1b0e7787",
       "history": [
         {
           "on": "2026-12-10",
           "why": "round 75: first review, bound to the tree blob it was written in; the list that decides who is outside gets a digest, and the ledger gets a reader"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 76: the ledger check reads the list history from git or from the published list, and a missing source is counted unchecked instead of printed as an accusation"
+        }
+      ]
+    },
+    {
+      "id": "R128",
+      "outcome": "O4",
+      "deliverable": "receipts/answer_receipt.py",
+      "command": "python3 receipts/answer_receipt.py --check-history",
+      "requirement": "The history that makes a leadger row checkable is published, and a published copy that has fallen behind is a failure rather than a footnote. `--write-history` writes `outward/maintainers-history.json`: every version `trust/maintainers.json` has had in git, newest first, each with its commit, its date, its sha256 prefix and the logins on it, so that a reader holding an extracted archive -- which has no `.git` -- can judge a row against the list's history and can rebuild the file from the public repository and diff it. `--check-history` compares the published file with git and exits non-zero when they differ, because a stale list makes the next honest row look rewritten: its digest is real and the published file does not carry it. The file is worth exactly what that comparison costs, and says so in its own header",
+      "review_scope": "answer_receipt.py self-test 41/41, nine of them on the writer and the drift gate: the writer reads every version of a temporary repository's list, newest first, with the logins of each version; what it published reads back as the same digests in the same order; every published version carries a 40-character commit and a date, so a stranger can rebuild the file; a directory that is not a repository writes nothing and returns None instead of an empty list; a published list that matches git is called current with the count on both sides; a list that gained a version behind the published file is called stale by count and names `--write-history` as the remedy; a published file that is not there is stale, not current. `selftest.yml` runs `--check-history`, so the gate fails in CI the moment the list moves without the file",
+      "task": "round 75 made every ledger row name the digest of the list that judged it, and read the ledger back against the history of that list -- out of `git log`. The archive we ship is a zip, and a zip has no `.git` in it: the one reader this whole path exists for is the one reader for whom the check had no history at all, and it answered by accusing every row of citing a version the file never had",
+      "status": "EXPERIMENTAL",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine: 41/41 self-checks; `--write-history` against this tree writes 1 version (fbc4e1498bf2, 2026-12-10, sha256:5842965a3a9b7303) and exits 0; `--check-history` prints `current -- the published list matches git, newest first`; run in a copy with the `.git` directory removed, `--check-ledger --history outward/maintainers-history.json` prints zero rows and names the published list as its source, where `--check-ledger` alone now says the history could not be read instead of accusing the rows it cannot see. No outside receipt exists, so nothing here is outside evidence",
+      "verified_on": "2026-12-10",
+      "reviewed_on": "2026-12-10",
+      "sha256": "04284a68b2c51160054fa8304d5e69090048b570750988a76828f5fa1b0e7787",
+      "history": [
+        {
+          "on": "2026-12-10",
+          "why": "round 76: first review. The published digest list exists because the check's only history lived in the one thing an archive does not carry, and a missing source was being printed as an accusation"
+        },
+        {
+          "on": "2026-12-10",
+          "why": "round 76: the ledger check reads the list history from git or from the published list, and a missing source is counted unchecked instead of printed as an accusation"
         }
       ]
     }
