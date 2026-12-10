@@ -1,5 +1,5 @@
 {
- "commit": "183b1f50054b2cdacbaff165a81a80aa00a818cd",
+ "commit": "ecf586c117e306b788bc707d7d0462b63605837e",
  "entries": {
   ".gitattributes": "62d74cb529f59049527238f3fc0ea69139a48a7e",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -434,10 +434,11 @@
   "outreach_check.py": "6d16e4cf76c2528c97b7fee0d50caab9fee5a505",
   "outward/answer-receipts.jsonl": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
   "outward/answers/690ef959ec4c.json": "64ea63076267bd093b7cb76e4ca1870e7bca78db",
-  "outward/archive-checks.jsonl": "81b823cad8bac16ed5e0bc313e3a33b3e62e17cb",
+  "outward/archive-checks.jsonl": "9ea97788142572cf6c0725437d7a4267376054c0",
   "outward/last-probe.json": "2a0af63db8266f740de55658fd09ae0e19568900",
   "outward/ledger-dual.txt": "98be29812cdffcd0f5763a717f6b9f8b26f78d97",
   "outward/maintainers-history.json": "0925e0ae1aac38c955d61450c5eb297950fdb1f7",
+  "outward/shipped-archives.jsonl": "9bffc6efa4bc0dea10c1f3ab4c88285955c5a982",
   "outward/surfaces.json": "abdbaadf58364c1c2538e76a4a6db6ce481acf8c",
   "outward_check.py": "7b39418c824d4ead8a8f485227c34d0848ed7aa0",
   "outward_probe.py": "3e147a2a1574f6310b45877d4212446a183a06f6",
@@ -454,8 +455,8 @@
   "publish/explain.md": "61808dd2a7e473913e2d23da9650a41848063c6a",
   "publish/freeze.py": "dc7e3f61a9e5a52ce2396343d72e38157254f2c7",
   "publish/freeze_api.py": "8252cc5879e17fc0693d325220bc6be33f7ff35e",
-  "publish/inventory.json": "91ea6f5909cee3e357eacbb1c80ba56773899867",
-  "publish/ledger.jsonl": "9b202454f7630ec673f35d9a09e9e5dcab8b9da8",
+  "publish/inventory.json": "ecf332b80bc2c0f348fb76d5563d291d9276af2d",
+  "publish/ledger.jsonl": "402f4b4700d856b1bdef31a416f95f24981908cf",
   "publish/manifest.py": "12114a8fe52d36451dd6e730ea85e01b28201b3e",
   "publish/ownership.json": "192d38936bd61356f6385ef8975dbe9f4c2b8a51",
   "publish/release-loop.json": "e816671774ea3d54fe97ce2913ae45d5d0a66093",
@@ -743,14 +744,14 @@
   "zh_cover.py": "145fe9bda1af9ba33e8d1531a4565589fc660cc7",
   "zh_drift.py": "d9c0931c3ffcb5042de4c4ef5ec5cb8b6242ba56"
  },
- "files": 741,
- "note": "round 84: the record names a published file, 741 files",
+ "files": 742,
+ "note": "round 84: after the ship, 742 files",
  "previous": {
-  "blob": "91ea6f5909cee3e357eacbb1c80ba56773899867",
-  "commit": "183b1f50054b2cdacbaff165a81a80aa00a818cd"
+  "blob": "ecf332b80bc2c0f348fb76d5563d291d9276af2d",
+  "commit": "ecf586c117e306b788bc707d7d0462b63605837e"
  },
  "ref": "main",
  "repo": "SynomosAI/open-review-bench",
- "tree": "cd18696232ce347f6141b28abf1c4039471398cc",
- "version": 259
+ "tree": "b1f3b455c44c344976737feb29f5cc7601fd36e1",
+ "version": 260
 }
