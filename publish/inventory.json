@@ -1,5 +1,5 @@
 {
- "commit": "d2b2226df30bbac8d72d56e00a30d50326d5af16",
+ "commit": "a06436f1912eb06470625df50551dfdbef1b3421",
  "entries": {
   ".gitattributes": "62d74cb529f59049527238f3fc0ea69139a48a7e",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -433,13 +433,13 @@
   "project-a/MAPPING.md": "853a261be3d824c87beec4dfa0cfee71dda3c5c5",
   "project-a/README.md": "236963f50dbd54d61e4deabdb7f8f16d099a295c",
   "publish/evidence-manifest.json": "990c506d4b8929cd9399fd7a727ee2a7e097ad33",
-  "publish/explain.md": "66174b8c96b734075da79a47a29a8f5304a3c689",
+  "publish/explain.md": "9ded60dcc05062ac9cb15c6f8a26bbab6e8d3641",
   "publish/freeze.py": "dc7e3f61a9e5a52ce2396343d72e38157254f2c7",
-  "publish/inventory.json": "73779b0cacf2338371879d0fca54e22037367431",
-  "publish/ledger.jsonl": "90515484d0613263b2a5516ab744b30651f7cab7",
+  "publish/inventory.json": "a0c519f9f7ffa1a9fcfa4f495254937b70625931",
+  "publish/ledger.jsonl": "fde6fc58960d779bac3f2ea7b9bbc232da944d1a",
   "publish/manifest.py": "12114a8fe52d36451dd6e730ea85e01b28201b3e",
   "publish/ownership.json": "192d38936bd61356f6385ef8975dbe9f4c2b8a51",
-  "publish/release-loop.json": "365bcc7cc3081ef91a94c62390b2a9396e0ef21c",
+  "publish/release-loop.json": "a015720c73917fc990666867d28cf9396eb5ff2b",
   "publish/stages.py": "badd41491d0deb35ff63fb5a94134a0089e9822f",
   "publish/tarball_check.py": "7f65a65af7452b4b2b473d6aa7366b6ba6b79ade",
   "publish_parity.py": "7266f277122fa815981e148ef877b1c55345bbb1",
@@ -468,7 +468,7 @@
   "release/custody.jsonl": "5109dff610d4016dde2625a46ce6c8699e437cc9",
   "release/dispute-answer.py": "9b64a77d4755995e157996f6b19a9f16c47f06a2",
   "release/dispute-intake.py": "496a3b97ac7f51ec942f9bb5558b0fc2d9e9b271",
-  "release/dispute-state.json": "0ffb59a6cd227b2fa7a7cb6719d4d111ac756235",
+  "release/dispute-state.json": "eb5f1f6009b2040df050e19a94eda1cf0b1bb609",
   "release/dispute.md": "020230d77777c584d5d5ebca6acc80725a23cb96",
   "release/dispute.py": "c5b8172e017da6df512242e288f3008f89be189c",
   "release/disputes.jsonl": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
@@ -480,7 +480,7 @@
   "release/recompute.py": "9bfe6c6e6adda9d92bf8cb2dbf72ef63376bdda2",
   "release/reread.py": "7acbb5f8a4223231538a890c5801d4da50b45bf0",
   "release/rereads-withdrawn.jsonl": "0bb7a76d626f92f555f1d8eb3ebb94b2435b77c6",
-  "release/rereads.jsonl": "4fb5075c313f1e280d30185ac8931626f4d801d7",
+  "release/rereads.jsonl": "3d38db0048390fbd96b9ddf724a3bd37feda52b2",
   "release/stamp.py": "93574ea3d715ed1874554191a0078e53580475b3",
   "release/stamps/2026-12-09-c008f088.tsr": "0630c79c11066aeb32120104a95785a92d79325d",
   "release/stamps/2026-12-10-b7c487fe.tsr": "2469abc72b7237bf405089205ee945fc70fcb3ce",
@@ -721,13 +721,13 @@
   "zh_drift.py": "d9c0931c3ffcb5042de4c4ef5ec5cb8b6242ba56"
  },
  "files": 718,
- "note": "round 72: an answer to a refusal can be judged from the answer file and the public key, with ten facts and no repository",
+ "note": "round 72: an answer to a refusal can be judged from the answer file and the public key; readings re-taken after the first freeze",
  "previous": {
-  "blob": "73779b0cacf2338371879d0fca54e22037367431",
-  "commit": "d2b2226df30bbac8d72d56e00a30d50326d5af16"
+  "blob": "a0c519f9f7ffa1a9fcfa4f495254937b70625931",
+  "commit": "a06436f1912eb06470625df50551dfdbef1b3421"
  },
  "ref": "main",
  "repo": "SynomosAI/open-review-bench",
- "tree": "edc2bc00f9b8dc34b663afa144331ae48946f195",
- "version": 230
+ "tree": "bcb9705a16bd1f0056bca0cbed332d29a34a5ab0",
+ "version": 231
 }
