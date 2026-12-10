@@ -1,5 +1,5 @@
 {
- "commit": "472617251155042f4e7ff534355e49d152107ebd",
+ "commit": "4de24b86882fc9865ccbb590e907d1139ae9f40c",
  "entries": {
   ".gitattributes": "62d74cb529f59049527238f3fc0ea69139a48a7e",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -434,7 +434,7 @@
   "outreach_check.py": "6d16e4cf76c2528c97b7fee0d50caab9fee5a505",
   "outward/answer-receipts.jsonl": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
   "outward/answers/690ef959ec4c.json": "64ea63076267bd093b7cb76e4ca1870e7bca78db",
-  "outward/archive-checks.jsonl": "80614a447b56d946fc9b66d28731200ab22b6e59",
+  "outward/archive-checks.jsonl": "81b823cad8bac16ed5e0bc313e3a33b3e62e17cb",
   "outward/last-probe.json": "2a0af63db8266f740de55658fd09ae0e19568900",
   "outward/ledger-dual.txt": "98be29812cdffcd0f5763a717f6b9f8b26f78d97",
   "outward/maintainers-history.json": "0925e0ae1aac38c955d61450c5eb297950fdb1f7",
@@ -454,8 +454,8 @@
   "publish/explain.md": "4e1a8066aef2500db2aacc0758b59078a01ea52e",
   "publish/freeze.py": "dc7e3f61a9e5a52ce2396343d72e38157254f2c7",
   "publish/freeze_api.py": "8252cc5879e17fc0693d325220bc6be33f7ff35e",
-  "publish/inventory.json": "5688f5a8d2fb83df61c4299ba11aae753ef866dd",
-  "publish/ledger.jsonl": "da867b0590438a25f798aa9772d8fecdbb276c0b",
+  "publish/inventory.json": "163e577839bee32380ab55706aefabb6c9a32dcd",
+  "publish/ledger.jsonl": "6ba85394334571a9691d0854823e720b7c06e824",
   "publish/manifest.py": "12114a8fe52d36451dd6e730ea85e01b28201b3e",
   "publish/ownership.json": "192d38936bd61356f6385ef8975dbe9f4c2b8a51",
   "publish/release-loop.json": "ab2339bd63b998fc0ab1e07a96cd87a27cc39c39",
@@ -744,13 +744,13 @@
   "zh_drift.py": "d9c0931c3ffcb5042de4c4ef5ec5cb8b6242ba56"
  },
  "files": 741,
- "note": "round 83c: after the redraw, 741 files",
+ "note": "round 83: the recorded archive, 741 files",
  "previous": {
-  "blob": "5688f5a8d2fb83df61c4299ba11aae753ef866dd",
-  "commit": "472617251155042f4e7ff534355e49d152107ebd"
+  "blob": "163e577839bee32380ab55706aefabb6c9a32dcd",
+  "commit": "4de24b86882fc9865ccbb590e907d1139ae9f40c"
  },
  "ref": "main",
  "repo": "SynomosAI/open-review-bench",
- "tree": "c02360b15dd1b90bc9a6a59a4f0b8d947eb981b8",
- "version": 257
+ "tree": "2c79a2886f8d59b3d17ec0f6fa76fb72a0b5336c",
+ "version": 258
 }
