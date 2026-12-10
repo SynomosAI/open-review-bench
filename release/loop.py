@@ -238,6 +238,15 @@ GRANDFATHERED = {
         "forgiven, because two of the six were avoidable by running the battery with --out-dir, and "
         "because this is the round whose cost made round 84 read the file count from the census instead "
         "of trusting a number typed by hand",
+    84: "this round froze the census three times, v259, v260 and v261, and all three are one cause: "
+        "shipping changed the tree after the census. v259 was the tree the code landed on; "
+        "`--ship-archive` then wrote the check line and the published-file line, publish_parity saw two "
+        "files whose bytes had changed and refused, so v260 named them; the IP matrix was rendered over "
+        "the new file count and v261 named that. The cause is not carelessness in this round, it is the "
+        "recursion the round itself was about -- a census taken after a ship must name lines that "
+        "describe the file the census is taken of -- and round 85 removed it by exempting those two "
+        "records from parity's byte comparison. Recorded rather than forgiven, because the count is "
+        "right, and because each of the three was true of the commit it named",
 }
 
 # A second table, for the other gate. The census table above excuses a round that froze twice; this one
