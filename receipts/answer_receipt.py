@@ -3,6 +3,8 @@
 
     python3 receipts/answer_receipt.py --receipt "orb-answer-check v1 facts=10 refused=0 verdict=PASS ..."
     python3 receipts/answer_receipt.py --receipt ... --actor someone-they-are --json
+    python3 receipts/answer_receipt.py --check-ledger [--history outward/maintainers-history.json]
+    python3 receipts/answer_receipt.py --write-history
 
 The receipt is one line printed by `offline_verifier/check-answer.py --receipt`. Anyone can type that
 line by hand, so nothing here proves the person ran anything. What this can do is refuse a line that
@@ -14,6 +16,13 @@ The one thing this program will not do is call a maintainer's own run "outside".
 GitHub login that submitted the receipt; `trust/maintainers.json` names the logins that are us. A
 maintainer's receipt is recorded as `own dry run`, by name, because a person checking his own work
 and calling it a second opinion is the exact failure this whole line of work is about.
+
+A row says which version of the maintainers list judged it. Checking that claim needs the list's
+history, and there are two sources for it: `git log` in a working copy, and the digest list this
+repository publishes at `outward/maintainers-history.json` for anyone reading an extracted copy of
+the archive, which has no `.git` in it. Neither source is required. What is required is that a
+missing source never reads as a verdict: with no history at all the rows come back `unchecked`,
+counted and named, instead of every one of them being accused of citing a digest the file never had.
 """
 import argparse
 import hashlib
@@ -91,7 +100,7 @@ def maintainers_digest(path=None):
         return ""
 
 
-def maintainers_history(root=None):
+def maintainers_history(root=None, path=None):
     """Every digest trust/maintainers.json has had, oldest first, read out of git.
 
     A row may name a digest this file had when the row was written; it may not name one the file
@@ -100,7 +109,7 @@ def maintainers_history(root=None):
     """
     import subprocess
     r = root or ROOT
-    rel = os.path.relpath(MAINTAINERS, r).replace("\\", "/")
+    rel = os.path.relpath(path or MAINTAINERS, r).replace("\\", "/")
     try:
         revs = subprocess.run(["git", "-C", r, "log", "--format=%H", "--", rel],
                               capture_output=True, text=True, timeout=60)
@@ -118,6 +127,106 @@ def maintainers_history(root=None):
         if d not in out:
             out.append(d)
     return out
+
+
+def maintainers_versions(root=None, path=None):
+    """[(commit, date, digest, logins)] for every version of the list git has, newest first.
+
+    The digest alone answers "has this list ever had this shape". The commit and the date answer the
+    question a reader actually asks next, which is "when, and by whom" -- and the logins let someone
+    with the public repository rebuild this whole file and compare it byte for byte.
+    """
+    import subprocess
+    r = root or ROOT
+    rel = os.path.relpath(path or MAINTAINERS, r).replace("\\", "/")
+    try:
+        revs = subprocess.run(["git", "-C", r, "log", "--format=%H %cs", "--", rel],
+                              capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if revs.returncode != 0:
+        return None
+    out = []
+    for line in [x for x in revs.stdout.split("\n") if x.strip()]:
+        parts = line.split(" ")
+        sha = parts[0]
+        day = parts[1] if len(parts) > 1 else ""
+        blob = subprocess.run(["git", "-C", r, "show", "%s:%s" % (sha, rel)],
+                              capture_output=True, timeout=60)
+        if blob.returncode != 0:
+            continue
+        try:
+            logins = [str(x).strip().lower() for x in
+                      (json.loads(blob.stdout.decode("utf-8")).get("logins") or []) if str(x).strip()]
+        except (ValueError, UnicodeDecodeError):
+            logins = []
+        out.append((sha, day, hashlib.sha256(blob.stdout).hexdigest()[:16], logins))
+    return out
+
+
+def read_history(path=None):
+    """The digest history as published, or None when the file is absent or unreadable.
+
+    None is not "no versions" and not "every version is wrong". It is "this copy does not carry the
+    list's history", which the caller has to say out loud rather than resolve in either direction.
+    """
+    p = path or HISTORY
+    try:
+        d = json.loads(io.open(p, encoding="utf-8").read())
+    except (OSError, ValueError, UnicodeDecodeError):
+        return None
+    vers = d.get("versions") if isinstance(d, dict) else None
+    if not isinstance(vers, list) or not vers:
+        return None
+    out = []
+    for v in vers:
+        s = str((v or {}).get("sha256_16") or "") if isinstance(v, dict) else ""
+        if len(s) == 16 and s not in out:
+            out.append(s)
+    return out or None
+
+
+def write_history(path=None, root=None, maint_path=None):
+    """Write the published digest history. Returns (path, versions) or (path, None) if git is mute."""
+    p = path or HISTORY
+    vers = maintainers_versions(root, maint_path)
+    if vers is None:
+        return p, None
+    doc = {"schema": "orb-maintainers-history/1",
+           "what": ("every version trust/maintainers.json has had in git, newest first. Rebuild it "
+                    "with `python3 receipts/answer_receipt.py --write-history` and compare: this file "
+                    "is worth exactly what that comparison costs"),
+           "versions": [{"commit": c, "date": d, "sha256_16": h, "logins": ls}
+                        for c, d, h, ls in vers]}
+    io.open(p, "w", encoding="utf-8", newline="\n").write(
+        json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
+    return p, vers
+
+
+def history_drift(path=None, root=None, maint_path=None):
+    """(ok, why, published, live). A published digest list that has fallen behind is a trap.
+
+    If trust/maintainers.json gains a version and this file is not rebuilt, the next honest row is
+    written against a digest the published list does not carry -- and a reader with no git, which is
+    the reader the file exists for, would call that row rewritten. Stale is not harmless here.
+    """
+    p = path or HISTORY
+    live = maintainers_versions(root, maint_path)
+    pub = None
+    try:
+        doc = json.loads(io.open(p, encoding="utf-8").read())
+        pub = [str(v.get("sha256_16") or "") for v in doc.get("versions") or [] if isinstance(v, dict)]
+    except (OSError, ValueError, UnicodeDecodeError):
+        pub = None
+    if live is None:
+        return False, "git cannot be read, so the published list cannot be compared with anything", None, None
+    if pub is None:
+        return False, "%s cannot be read" % os.path.basename(p), None, len(live)
+    if pub != [v[2] for v in live]:
+        return (False, ("published %d version(s) %s; the list has had %d %s -- run --write-history"
+                        % (len(pub), pub[:2], len(live), [v[2] for v in live][:2])),
+                len(pub), len(live))
+    return True, "the published list matches git, newest first", len(pub), len(live)
 
 
 def who(actor, path=None):
@@ -220,10 +329,11 @@ def row(line, actor=None, **kw):
 
 
 LEDGER = os.path.join(ROOT, "outward", "answer-receipts.jsonl")
+HISTORY = os.path.join(ROOT, "outward", "maintainers-history.json")
 
 
 def ledger_problems(path=None, known=None, **kw):
-    """What is wrong with the ledger, line by line. Zero rows is not a problem; a wrong row is.
+    """What is wrong with the ledger. Returns (problems, rows, unchecked).
 
     Three things are checked per row: it is the schema and shape this program writes; re-judging
     its receipt with its own actor still gives the standing word it records; and the digest of the
@@ -231,15 +341,20 @@ def ledger_problems(path=None, known=None, **kw):
     after an edit: a row that says `outside` against a list version that never existed is a row
     rewritten after the fact, and a list that changed since a row was written is named whether or
     not the change flipped anybody's standing.
+
+    `known` is the list of digests the maintainers file has had, from whichever source the caller
+    could actually read. When it is None nothing is known about the list's history, and the third
+    check is not answered for that row -- it goes in `unchecked` and is counted, never resolved into
+    either a clean bill or an accusation. Zero rows is not a problem; an unreadable ledger is.
     """
     p = path or LEDGER
     try:
         raw = io.open(p, encoding="utf-8").read()
     except OSError:
-        return ["the ledger %s cannot be read; zero rows and an unreadable ledger look the same here"
-                % os.path.basename(p)], 0
+        return (["the ledger %s cannot be read; zero rows and an unreadable ledger look the same "
+                 "here" % os.path.basename(p)], 0, [])
     lines = [l for l in raw.split("\n") if l.strip()]
-    rows, out = [], []
+    rows, out, unchecked = [], [], []
     now = maintainers_digest(kw.get("maint_path"))
     for i, line in enumerate(lines, 1):
         try:
@@ -263,13 +378,15 @@ def ledger_problems(path=None, known=None, **kw):
         if not said:
             out.append("line %d names no maintainers digest, so which list judged it cannot be known"
                        % i)
-        elif known is not None and said not in known:
+        elif known is None:
+            unchecked.append(i)
+        elif said not in known:
             out.append("line %d names maintainers digest %s, which this file has never had"
                        % (i, said))
         elif said != now:
             out.append("line %d was judged against maintainers digest %s; the file is now %s -- the "
                        "list changed after the row was written" % (i, said, now or "missing"))
-    return out, len(rows)
+    return out, len(rows), unchecked
 
 
 def selftest():
@@ -352,7 +469,7 @@ def selftest():
 
     c("a ledger with one honest outside row is clean", ledger_ok([r_good])[0] == [])
     c("a zero-row ledger is not a problem, and is counted as zero",
-      ledger_ok([]) == ([], 0))
+      ledger_ok([]) == ([], 0, []))
     r = json.loads(json.dumps(r_good)); r["standing"] = OWN
     c("a row that says own dry run about a stranger is refused",
       any("records standing" in x for x in ledger_ok([r])[0]))
@@ -372,10 +489,83 @@ def selftest():
       any("the list changed after the row was written" in x for x in ledger_ok([r_good])[0])
       and not any("never had" in x for x in ledger_ok([r_good])[0]))
     c("a row that is not JSON is refused by line number",
-      (io.open(led, "w", encoding="utf-8").write("not json\n"), ledger_problems(led, known=(dig,), **kw))[1]
-      and any("not JSON" in x for x in ledger_problems(led, known=(dig,), **kw)[0]))
+      any("not JSON" in x for x in
+          (io.open(led, "w", encoding="utf-8", newline="\n").write("not json\n"),
+           ledger_problems(led, known=(dig,), **kw))[1][0]))
     c("git history is read when it can be, and said to be unchecked when it cannot",
       maintainers_history(os.path.join(tmp, "nowhere")) is None)
+
+    # a history nobody could read is not a history in which nothing happened
+    probs, n, un = ledger_ok([r_good], known=None)
+    c("with no readable history the row is neither accused nor cleared: counted as unchecked",
+      probs == [] and n == 1 and un == [1])
+    probs, n, un = ledger_ok([r_good], known=("0" * 16,))
+    c("with a readable history that does not hold the digest, the row is accused",
+      any("never had" in x for x in probs) and un == [])
+
+    # the published digest list, so a copy with no .git in it can still be checked
+    hp = os.path.join(tmp, "history.json")
+    now_dig = maintainers_digest(mp)
+    json.dump({"schema": "orb-maintainers-history/1",
+               "versions": [{"commit": "1" * 40, "date": "2026-12-02", "sha256_16": now_dig,
+                             "logins": ["zhaoxinghua09-cell", "second-maintainer"]},
+                            {"commit": "0" * 40, "date": "2026-12-01", "sha256_16": dig,
+                             "logins": ["zhaoxinghua09-cell"]}]},
+              open(hp, "w"), ensure_ascii=False)
+    c("a published digest list is read back as the versions it names", read_history(hp) == [now_dig, dig])
+    c("a published list reaches the same verdict a working copy with git reaches",
+      ledger_ok([r_good], known=read_history(hp))[0] == ledger_ok([r_good], known=(now_dig, dig))[0]
+      and not any("never had" in x for x in ledger_ok([r_good], known=read_history(hp))[0]))
+    c("a published list holding only the row's version still calls the change a change",
+      any("the list changed" in x for x in ledger_problems(led, known=(dig,), **kw)[0]))
+    io.open(hp, "w", encoding="utf-8").write("{not json")
+    c("an unreadable published list is None, so the caller must say unchecked",
+      read_history(hp) is None)
+    c("a published list with no versions at all is None too, not an empty history",
+      (json.dump({"schema": "orb-maintainers-history/1", "versions": []}, open(hp, "w")),
+       read_history(hp))[1] is None)
+
+    # and the writer, against a real repository made for the purpose
+    import subprocess
+    repo = os.path.join(tmp, "repo")
+    os.makedirs(os.path.join(repo, "trust"))
+    mpath = os.path.join(repo, "trust", "maintainers.json")
+    git = ["git", "-C", repo, "-c", "user.name=T", "-c", "user.email=t@t", "-c", "commit.gpgsign=false"]
+    json.dump({"logins": ["a"]}, open(mpath, "w"))
+    ok_git = subprocess.run(git[:3] + ["init", "-q"], capture_output=True).returncode == 0
+    if ok_git:
+        subprocess.run(git[:3] + ["add", "-A"], capture_output=True)
+        subprocess.run(git + ["commit", "-q", "-m", "one"], capture_output=True)
+        json.dump({"logins": ["a", "b"]}, open(mpath, "w"))
+        subprocess.run(git[:3] + ["add", "-A"], capture_output=True)
+        subprocess.run(git + ["commit", "-q", "-m", "two"], capture_output=True)
+        vers = maintainers_versions(repo, mpath)
+        c("the writer reads every version of the list, newest first",
+          vers is not None and len(vers) == 2 and vers[0][3] == ["a", "b"] and vers[1][3] == ["a"])
+        outp, wrote = write_history(os.path.join(repo, "h.json"), root=repo, maint_path=mpath)
+        back = read_history(outp)
+        c("what the writer published reads back as the same two digests, in the same order",
+          back is not None and len(back) == 2 and back == [v[2] for v in vers])
+        c("the published versions carry a commit and a date, so a stranger can rebuild the file",
+          all(len(v.get("commit", "")) == 40 and v.get("date") for v in
+              json.loads(io.open(outp, encoding="utf-8").read())["versions"]))
+        c("a directory that is not a repository writes nothing and says so",
+          write_history(os.path.join(tmp, "x.json"), root=os.path.join(tmp, "nowhere"))[1] is None)
+        ok, why, pub, live = history_drift(outp, root=repo, maint_path=mpath)
+        c("a published list that matches git is called current, and counted on both sides",
+          ok and pub == live == 2)
+        json.dump({"logins": ["a", "b", "c"]}, open(mpath, "w"))
+        subprocess.run(git[:3] + ["add", "-A"], capture_output=True)
+        subprocess.run(git + ["commit", "-q", "-m", "three"], capture_output=True)
+        ok, why, pub, live = history_drift(outp, root=repo, maint_path=mpath)
+        c("a list that gained a version behind the published file is called stale, by count",
+          (not ok) and pub == 2 and live == 3 and "--write-history" in why)
+        ok, why, pub, live = history_drift(os.path.join(tmp, "absent.json"), root=repo,
+                                           maint_path=mpath)
+        c("a published file that is not there is stale, not current", not ok and pub is None)
+    else:
+        c("a directory that is not a repository writes nothing and says so",
+          write_history(os.path.join(tmp, "x.json"), root=os.path.join(tmp, "nowhere"))[1] is None)
 
     for name, ok in checks:
         print("  %s %s" % ("ok  " if ok else "FAIL", name))
@@ -391,21 +581,49 @@ def main(argv=None):
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--check-ledger", nargs="?", const=LEDGER, default=None,
                     help="check every row of the ledger, or of the file named")
+    ap.add_argument("--history", default=None,
+                    help="the published digest list to judge rows against, instead of git")
+    ap.add_argument("--write-history", action="store_true",
+                    help="write outward/maintainers-history.json from git")
+    ap.add_argument("--check-history", action="store_true",
+                    help="fail if the published digest list has fallen behind git")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args(argv)
     if a.selftest:
         return selftest()
+    if a.check_history:
+        ok, why, pub, live = history_drift()
+        print("published digest list: %s -- %s" % ("current" if ok else "STALE", why))
+        return 0 if ok else 1
+    if a.write_history:
+        p, vers = write_history()
+        if vers is None:
+            print("no digest list written: git cannot be read here, so there is no history to publish")
+            return 1
+        print("%s: %d version(s), newest %s %s sha256:%s" % (p, len(vers), vers[0][1],
+                                                             vers[0][0][:12], vers[0][2]))
+        return 0
     if a.check_ledger:
-        known = maintainers_history()
-        problems, n = ledger_problems(a.check_ledger, known=known)
+        if a.history:
+            known = read_history(a.history)
+            source = ("the published list %s" % os.path.basename(a.history) if known is not None
+                      else "%s could not be read" % os.path.basename(a.history))
+        else:
+            known = maintainers_history()
+            source = "git"
+        problems, n, unchecked = ledger_problems(a.check_ledger, known=known)
         for x in problems:
             print("  BROKEN " + x)
-        hist = ("maintainers.json has had %d digest(s) in this history" % len(known)
-                if known is not None else "git history unreadable, so no digest is confirmed")
+        if known is None:
+            hist = ("no digest list could be read (%s), so the list version behind %d row(s) is "
+                    "unchecked, not confirmed" % (source, n))
+        else:
+            hist = ("the list's history has %d digest(s), read from %s" % (len(known), source))
         if n == 0 and not problems:
             print("ledger: 0 rows -- no receipt from anyone has arrived; %s" % hist)
         else:
-            print("ledger: %d row(s), %d problem(s); %s" % (n, len(problems), hist))
+            print("ledger: %d row(s), %d problem(s), %d unchecked; %s"
+                  % (n, len(problems), len(unchecked), hist))
         return 0 if not problems else 1
     line = a.receipt or ""
     if a.receipt_file:

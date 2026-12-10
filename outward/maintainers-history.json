@@ -1,0 +1,14 @@
+{
+ "schema": "orb-maintainers-history/1",
+ "what": "every version trust/maintainers.json has had in git, newest first. Rebuild it with `python3 receipts/answer_receipt.py --write-history` and compare: this file is worth exactly what that comparison costs",
+ "versions": [
+  {
+   "commit": "fbc4e1498bf2cf0cc589ef76d53c61e8d2988df5",
+   "date": "2026-12-10",
+   "sha256_16": "5842965a3a9b7303",
+   "logins": [
+    "zhaoxinghua09-cell"
+   ]
+  }
+ ]
+}

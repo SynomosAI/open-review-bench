@@ -67,3 +67,27 @@ a list that has since changed — the last one is reported as *the list changed 
 written*, not as a lie, because an edit that flips nobody's standing is still an edit a reader has to
 be told about. Zero rows passes: an empty ledger and an unreadable one are not the same thing, and the
 program says which it is looking at.
+
+## Where that check gets its history, and what it says when it cannot get any
+
+Deciding whether a row named a list version this file ever had means knowing every version the file
+has had. There are two sources, and the archive you are probably holding has only the second:
+
+```
+python3 receipts/answer_receipt.py --check-ledger                                  # reads git log
+python3 receipts/answer_receipt.py --check-ledger --history outward/maintainers-history.json
+python3 receipts/answer_receipt.py --write-history                                # rebuild the list
+```
+
+`outward/maintainers-history.json` is every version of `trust/maintainers.json` git knows about, with
+its commit, its date, its digest, and the logins on it. It is written by the same program, and its
+own header says what it is worth: you can rebuild it with `--write-history` from the public repository
+and diff the two. A copy of the tree with no `.git` in it — every zip we ship — can then be checked
+without git, and that is the only reason the file exists.
+
+The third state matters more than either source. With no git and no published list, the program does
+**not** decide that each row cites a version that never existed; it counts the rows as `unchecked`,
+prints the number, and says no digest list could be read. A missing source is not a verdict. The
+version of this program before round 76 got that wrong, and got it wrong exactly in the shipped
+archive: the check accused every row of citing a digest the file never had, because the only history
+it could see was the one in `.git`, and a zip has none.
