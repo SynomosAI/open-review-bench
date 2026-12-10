@@ -1626,6 +1626,19 @@
     "python zh_drift.py"
    ],
    "covered": true
+  },
+  {
+   "id": "report_skeleton.py",
+   "path": "report_skeleton.py",
+   "kind": "script",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "receipt analysis report skeleton: classify failures to silent-failure ids, human verdict required",
+   "why_here": "automation collects and classifies; judgment stays human",
+   "contracts": [
+    "python3 report_skeleton.py --selftest"
+   ],
+   "covered": true
   }
  ]
 }
