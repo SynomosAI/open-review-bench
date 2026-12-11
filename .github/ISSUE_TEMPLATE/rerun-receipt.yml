@@ -1,0 +1,66 @@
+name: I ran it — here is the rerun receipt
+description: Paste a run of this bench (or one of its suites), with the environment and the pin.
+title: "[rerun] "
+labels: ["rerun-receipt"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The number is only meaningful with the environment next to it. The three known acceptance
+        figures are 65/71 (Linux, full clone), 61/71 (Windows, round applied) and 60/71 (Windows,
+        tarball) — say which one yours is.
+
+        Before running: `python tools/preflight_outsider.py --repo <clone>` (five checks, each prints its fix).
+  - type: input
+    id: pin
+    attributes:
+      label: Repository and pin
+      description: Repository plus a full commit SHA. A branch name is not a version.
+      placeholder: SynomosAI/open-review-bench @ aebad37b
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command(s)
+      description: The exact commands, one per line.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python, git, node, and whether the checkout has a .git directory.
+      placeholder: Windows 11, Python 3.13, git 2.56, node 24, full clone (.git present)
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Result
+      description: Counts and the named failures. Include NOT EVALUABLE items explicitly.
+      placeholder: |
+        19 steps, 16 with a writer
+        acceptance 61/71
+        FAIL order-of-render: AttributeError 'NoneType' object has no attribute 'splitlines'
+        NOT EVALUABLE: signing steps (no cryptography installed)
+    validations:
+      required: true
+  - type: input
+    id: output_hash
+    attributes:
+      label: Output hash
+      description: sha256 of the report your run produced, if it produced one.
+      placeholder: sha256:…
+    validations:
+      required: false
+  - type: checkboxes
+    id: honesty
+    attributes:
+      label: Before submitting
+      options:
+        - label: I ran these commands myself on the machine named above.
+          required: true
+        - label: I have named what I could not evaluate, instead of leaving it out.
+          required: true
