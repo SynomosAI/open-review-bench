@@ -47,8 +47,8 @@ missing module.
 ## Run it piece by piece
 
 ```
-python check_uc30.py --self-test        # 66/66 as expected
-python check_uc30.py --report           # 66 records, 1320 slots
+python check_uc30.py --self-test        # 82/82 as expected
+python check_uc30.py --report           # 82 records, 1640 slots
 python check_uc30.py --metric           # decided 54 | cannot determine 12
 python check_uc30.py --stable-check     # digest c86a3385…d380, twice
 python check_uc30.py --receipt          # unsigned, by design
