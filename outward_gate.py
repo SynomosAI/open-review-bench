@@ -139,6 +139,124 @@ def find_positive(text, pattern):
             if not negated(text, m.start())]
 
 
+# Operator-grade wording, precise (2026-12-11, d4 v0.6 false positive):
+# "independent" alone is not a grade claim.  Normative text says axes are
+# not statistically independent, a rule applies to each worker
+# independently, and which state is worse is unsettled independent of
+# what is being decided -- none of that says who ran a test.  What fails
+# is independent coupled to a result, a run, a verifier or a party:
+# independent validation / recompute / result / party, independently
+# verified, verified independently, the run was independent.
+INDEPENDENT_GRADE = (
+    r"\bindependent\s+"
+    r"(?:(?:second|external|third-party|fresh|separate|unrelated|own)\s+){0,2}"
+    r"(?:validation|verification|implementation|implementer|re-?run|rerun|"
+    r"recompute|recomputation|reproduction|results?|run|checks?|checker|"
+    r"tests?|testing|review|reviewer|evaluation|evaluator|assessment|"
+    r"audit|auditor|receipt|confirmation|party|operator|team|validator|"
+    r"verifier)\b"
+    r"|\bindependent\s+(?:researcher|person|group|organi[sz]ation|lab|company)\s+"
+    r"(?:has\s+|have\s+)?(?:verified|validated|ran|run|tested|checked|"
+    r"confirmed|recomputed|implemented|reviewed)\b"
+    r"|\bindependently\s+(?:verified|validated|confirmed|recomputed|"
+    r"reproduced|run|tested|checked|reviewed|evaluated|audited|implemented)\b"
+    r"|\b(?:verified|validated|confirmed|recomputed|reproduced|tested|"
+    r"checked|reviewed|evaluated|audited)\s+independently\b"
+    r"|\b(?:validation|verification|recompute|recomputation|results?|run|"
+    r"implementation|check|test|review|evaluation|receipt)\s+"
+    r"(?:(?:was|is|were|are)\s+)?independent\b")
+
+# Bare absence, precise (same incident): the dangerous claim is about
+# the world -- no second implementation exists, nobody has ever
+# implemented it, nothing like this has been published.  A defined
+# state is not that claim: "E-absent records that no evidence exists"
+# defines a term, "nothing has been shown about whether it is right"
+# describes one record, and "nothing was checked, or denies an
+# authority that exists" must not be stitched across clauses into an
+# existential claim.  Verbs are therefore named, not \w+, and a
+# definition complement in the same sentence is exempt -- a definition
+# in the previous sentence exempts nothing.
+ABSENCE_PATTERNS = [
+    r"\b(?:no|not any)\s+(?:[\w-]+\s+){0,5}?(?:exists?|existed)\b",
+    r"\bthere\s+(?:is|are|was|were)\s+no\s+(?:[\w-]+\s+){0,4}?"
+    r"(?:implementation|implementer|validator|verifier|checker|bench|"
+    r"precedent|receipt)\b",
+    r"\b(?:nobody|no one|nothing|no\s+[\w-]+(?:\s+[\w-]+){0,3}?)\s+has\s+"
+    r"(?:ever\s+)?(?:implemented|built|published|released|run|verified|"
+    r"validated|adopted|produced|shipped|written|proposed|attempted|"
+    r"done|achieved)\b",
+    r"\bnothing\s+(?:like\s+(?:this|it)\s+)?has\s+(?:ever\s+)?been\s+"
+    r"(?:implemented|published|built|released|done|proposed|written|"
+    r"attempted)\b",
+    r"\bno\s+(?:[\w-]+\s+){0,4}?has\s+(?:ever\s+)?been\s+"
+    r"(?:implemented|published|built|released|verified|validated)\b",
+    r"\b(?:nobody|no one|nothing)\s+exists?\b",
+]
+DEFINITION_BEFORE = re.compile(
+    r"\b(?:records|means|denotes|is defined as|defined as|state in which|"
+    r"term for|label for|definition of)\b[^.\n]{0,40}$", re.I)
+
+
+def absence_claims(text):
+    """World-level bare absence matches, definition complements exempt."""
+    out = []
+    for pat in ABSENCE_PATTERNS:
+        for m in re.finditer(pat, text, re.I):
+            sent_start = max(text.rfind(".", 0, m.start()),
+                             text.rfind("\n", 0, m.start())) + 1
+            if DEFINITION_BEFORE.search(text[sent_start:m.start()]):
+                continue
+            if not any(m.start() == o.start() and m.end() == o.end()
+                       for o in out):
+                out.append(m)
+    return out
+
+
+# Placeholders, precise (same incident): a normative rule that lists
+# reserved non-identifiers -- ``none``, ``tbd``, ``hitl`` -- is the
+# opposite of a placeholder left in a draft.  The exemption is narrow:
+# the token must be a code/quoted literal inside a reserved-list or
+# identifier-rule sentence, and the word "placeholders" must be the
+# reserved values being ruled on.  Bare TBD, ``tbd`` as a draft value,
+# and "placeholder link" still fail.
+RESERVED_LIST = re.compile(
+    r"\b(?:reserved|identifier|identifiers|one of the|"
+    r"following (?:values|names|tokens|identifiers)|"
+    r"values? (?:are|is) (?:rejected|reserved)|does not conform|"
+    r"non-conforming|non-identifiers?)\b", re.I)
+PLACEHOLDER_PATTERNS = [r"\bTODO\b", r"\bTBD\b", r"\[insert", r"<[a-z_]+>",
+                        r"\bXXX+\b", r"\{\{", r"placeholder"]
+
+
+def placeholder_hits(text):
+    """(pattern, match) for placeholders actually left in the draft."""
+    out = []
+    for pat in PLACEHOLDER_PATTERNS:
+        for m in re.finditer(pat, text, re.I):
+            sent_start = max(text.rfind(".", 0, m.start()),
+                             text.rfind("\n", 0, m.start())) + 1
+            ends = [i for i in (text.find(".", m.end()),
+                                text.find("\n", m.end())) if i != -1]
+            sentence = text[sent_start:min(ends) if ends else len(text)]
+            if pat == "placeholder":
+                if re.search(r"\breserved\s+placeholders?\b|"
+                             r"\bplaceholders?\s+(?:values?|identifiers?|"
+                             r"names?|tokens?)\b[^.\n]{0,60}"
+                             r"\b(?:rejected|reserved|must not|does not conform)\b",
+                             sentence, re.I):
+                    continue
+            elif pat in (r"\bTODO\b", r"\bTBD\b", r"\bXXX+\b"):
+                before = text[max(0, m.start() - 2):m.start()]
+                after = text[m.end():m.end() + 2]
+                literal = ("``" in before and "``" in after) or \
+                    (before[-1:] in ("`", '"', "'")
+                     and after[:1] == before[-1:])
+                if literal and RESERVED_LIST.search(sentence):
+                    continue
+            out.append((pat, m))
+    return out
+
+
 def extract_urls(text):
     urls = re.findall(r"https?://[^\s)>\]\"']+|file://[^\s)>\]\"']+", text)
     return [u.rstrip(".,;") for u in urls]
@@ -235,6 +353,17 @@ class Gate:
                     f.write(src)
             env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"),
                    "HOME": d, "PYTHONDONTWRITEBYTECODE": "1", "LC_ALL": "C"}
+            # Network plumbing is not evidence and not a credential to
+            # strip: a checker whose honest design is "download the other
+            # party's public pack, do not mirror it" must be able to reach
+            # the network the gate itself just fetched the draft's links
+            # through.  Stripping the proxy made the clean room fail a
+            # draft an outsider would run fine, and pushed authors toward
+            # mirroring third-party bytes (2026-12-11 DEUSPROOF).
+            for k in ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "NO_PROXY",
+                      "http_proxy", "https_proxy", "all_proxy", "no_proxy"):
+                if os.environ.get(k):
+                    env[k] = os.environ[k]
             script = "\n".join(commands)
             t0 = time.time()
             p = subprocess.run(["bash", "-e", "-c", script], cwd=d, env=env,
@@ -480,12 +609,15 @@ class Gate:
                              f"run claim {c.get('covers')!r} operator_grade {g!r} "
                              f"not in {GRADES}")
                 elif g in ("same-operator", "same-team") and find_positive(
-                        # "Independent researcher" is a signature identity,
-                        # not a claim about who ran the test (2026-12-11
-                        # SCITT false positive); everything else still fails
-                        re.sub(r"\bindependent researcher\b", "", t, flags=re.I),
-                        r"independent|external(ly)? (re-?run|verified|validation)|"
-                           r"outsiders? (have |has )?(re-?run|verified)"):
+                        # grade context only (INDEPENDENT_GRADE): a signature
+                        # "Independent researcher", statistically independent
+                        # axes and "applies to each independently" are not
+                        # claims about who ran the test; independent
+                        # validation / recompute / result / party still fail
+                        t,
+                        INDEPENDENT_GRADE +
+                        r"|external(ly)? (re-?run|verified|validation)|"
+                        r"outsiders? (have |has )?(re-?run|verified)"):
                     self.bad("red_team_claims",
                              f"wording outruns operator grade {g}: same hands "
                              "are not an external or independent result")
@@ -546,8 +678,7 @@ class Gate:
                     self.bad("outsider_cold_start",
                              f"link {u} fetches but fingerprint {lc['fingerprint']!r} "
                              "is not in it -- a bare 200 is not the page you meant")
-        for m in re.finditer(r"\b(no|not any|nobody|nothing)\b[^.\n]{0,60}"
-                             r"\b(exists?|has (?:ever )?\w+|implementation)\b", t, re.I):
+        for m in absence_claims(t):
             ctx = t[max(0, m.start()-80):m.end()+80]
             if not re.search(r"\b(search|retrieval|within|scope|found|public)\b|yet in", ctx, re.I):
                 self.bad("red_team_claims",
@@ -602,10 +733,8 @@ class Gate:
                 if c not in out:
                     self.bad("record_completeness",
                              f"count {c} appears in no run output the gate produced")
-        for pat in [r"\bTODO\b", r"\bTBD\b", r"\[insert", r"<[a-z_]+>", r"\bXXX+\b",
-                    r"\{\{", r"placeholder"]:
-            if re.search(pat, t, re.I):
-                self.bad("record_completeness", f"placeholder left in draft: {pat}")
+        for pat in sorted({p for p, _ in placeholder_hits(t)}):
+            self.bad("record_completeness", f"placeholder left in draft: {pat}")
         if self.counts and not re.search(r"[Ee]xpected[^:\n]{0,40}:", t):
             self.bad("outsider_cold_start",
                      "counts published but the draft never tells the reader "
@@ -882,6 +1011,54 @@ Expected: 30/30, exit 0. Code: {url}
                   if False else good.replace("Python 3.12.3", "Python 3.12.3, 99% coverage,"),
     }
     cases += [(f"mutant: {k}", v, ev_good, "FAIL") for k, v in mutants.items()]
+
+    # ---- normative text is not a claim (2026-12-11, d4 v0.6) ----
+    # Axes, defined states and a reserved-identifier list must PASS;
+    # the same words as grade, world-absence or draft placeholders,
+    # including dressed in the exempt vocabulary, must still FAIL.
+    normative = (
+        "\nThe two axes are mutually non-derivable, not statistically "
+        "independent, and an earlier draft said they fail independently. "
+        "Which state is worse is not settled independent of what is being "
+        "decided, and the rule applies to each worker independently. "
+        "E-absent records that no evidence exists. In that state the act "
+        "is permitted and nothing has been shown about whether it is "
+        "right; a single status conceals that nothing was checked, or "
+        "denies an authority that exists. A method identifier conforms "
+        "only if it is not one of the reserved placeholders ``none``, "
+        "``n/a``, ``unknown``, ``tbd``, ``hitl``.\n")
+    cases += [
+        ("normative axes, definitions, reserved list", good + normative,
+         ev_good, "PASS"),
+        ("grade: independent result, own second run",
+         good + "\nThis is an independent result from our second run.\n",
+         ev_good, "FAIL"),
+        ("grade: verified independently",
+         good + "\nThe table was verified independently before sending.\n",
+         ev_good, "FAIL"),
+        ("grade: independent party ran it",
+         good + "\nAn independent party ran the same file for us.\n",
+         ev_good, "FAIL"),
+        ("grade: axes prose around independent validation",
+         good + normative + "\nThat amounts to independent validation.\n",
+         ev_good, "FAIL"),
+        ("absence: nobody has ever implemented",
+         good + "\nNobody has ever implemented this check.\n", ev_good, "FAIL"),
+        ("absence: nothing like this published",
+         good + "\nNothing like this has been published.\n", ev_good, "FAIL"),
+        ("absence: definition in the previous sentence exempts nothing",
+         good + "\nE-absent records that no evidence exists. "
+                "No second implementation exists.\n", ev_good, "FAIL"),
+        ("placeholder: bare TBD",
+         good + "\nVersion: TBD\n", ev_good, "FAIL"),
+        ("placeholder: code-literal tbd as a draft value",
+         good + "\nVersion: ``tbd``.\n", ev_good, "FAIL"),
+        ("placeholder: bare TBD dressed as an identifier",
+         good + "\nTBD identifier to be added before sending.\n",
+         ev_good, "FAIL"),
+        ("placeholder: placeholder link",
+         good + "\nPlaceholder link to be added here.\n", ev_good, "FAIL"),
+    ]
 
     # ---- correspondence: a letter, not a hole to hide results in ----
     letter = f"""Dear Kayode,
