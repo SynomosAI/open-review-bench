@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 266,
+  "count": 267,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -61,6 +61,7 @@
    "diagnose/improvement_backlog.md",
    "diagnose/self_diagnosis_report.md",
    "dispute/DISPUTES.md",
+   "docs/RERUN-RECEIPT.md",
    "docs/adjacent-works.md",
    "docs/adoption-and-survival.md",
    "docs/adoption-and-survival.zh-CN.md",
@@ -721,7 +722,7 @@
   }
  },
  "commands": {
-  "count": 127,
+  "count": 128,
   "items": {
    "cite/cite.py --anchor": [
     "docs/cite.md",
@@ -1164,6 +1165,9 @@
     "CONTRIBUTING.md",
     "CONTRIBUTING.zh-CN.md",
     "README.zh-CN.md"
+   ],
+   "tools/preflight_outsider.py --repo": [
+    "docs/RERUN-RECEIPT.md"
    ],
    "uc30/check_uc30.py": [
     "docs/uc30.md"
