@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 266,
+  "count": 267,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -61,6 +61,7 @@
    "diagnose/improvement_backlog.md",
    "diagnose/self_diagnosis_report.md",
    "dispute/DISPUTES.md",
+   "docs/RERUN-RECEIPT.md",
    "docs/adjacent-works.md",
    "docs/adoption-and-survival.md",
    "docs/adoption-and-survival.zh-CN.md",
@@ -420,6 +421,7 @@
    "https://github.com/SynomosAI/open-review-bench": [
     "CONTRIBUTING.md",
     "CONTRIBUTING.zh-CN.md",
+    "README.md",
     "docs/cite.md",
     "docs/cite.zh-CN.md",
     "docs/render-order.md",
@@ -721,7 +723,7 @@
   }
  },
  "commands": {
-  "count": 127,
+  "count": 130,
   "items": {
    "cite/cite.py --anchor": [
     "docs/cite.md",
@@ -1002,6 +1004,9 @@
     "docs/first-neighbour-run.md",
     "docs/first-neighbour-run.zh-CN.md"
    ],
+   "publish/freeze.py --freeze --note": [
+    "docs/RERUN-RECEIPT.md"
+   ],
    "publish/manifest.py --check": [
     "docs/evidence-manifest.md",
     "docs/evidence-manifest.zh-CN.md"
@@ -1164,6 +1169,13 @@
     "CONTRIBUTING.md",
     "CONTRIBUTING.zh-CN.md",
     "README.zh-CN.md"
+   ],
+   "tools/preflight_outsider.py --repo": [
+    "README.md",
+    "docs/RERUN-RECEIPT.md"
+   ],
+   "tools/round_after_commit.py": [
+    "docs/RERUN-RECEIPT.md"
    ],
    "uc30/check_uc30.py": [
     "docs/uc30.md"
