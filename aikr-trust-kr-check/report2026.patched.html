@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Knowledge Representation of the Trust Layer Through the Lens of Digital Identity Chains</title>
+<script src="https://www.w3.org/Tools/respec/respec-w3c" class="remove" defer></script>
+<script class="remove">
+var respecConfig = {
+  specStatus: "CG-DRAFT",
+  group: "cg/aikr",
+  shortName: "kroftrust",
+  publishDate: "2026-12-01",
+  latestVersion: "https://w3c-cg.github.io/aikr-trust/report2026.html",
+  edDraftURI: "https://w3c-cg.github.io/aikr-trust/report2026.html",
+  github: { repoURL: "https://github.com/w3c-cg/aikr-trust", branch: "main" },
+  editors: [{
+    name: "Paola Di Maio",
+    note: "Chair, W3C AI KR Community Group"
+  }],
+  otherLinks: [{
+    key: "Contributors",
+    data: [
+      { value: "Isaac Mao" }, { value: "Amey Parle" }, { value: "Kenne Ives" }, { value: "Nicola Gallo" },
+      { value: "Evgenii Arsentev" }, { value: "Ankur Chrungoo" }, { value: "Francesco Marinoni Moretto" },
+      { value: "Larry Lewis" }, { value: "Nicholas Templeman" }, { value: "Lars Kersten Kroehl" },
+      { value: "Morgan Reece" }, { value: "Patrick Besner" }, { value: "Yanfeng Liu" }, { value: "Michael Blake" },
+      { value: "Details: see Contributions", href: "#contributions" }
+    ]
+  }, {
+    key: "Source text",
+    data: [{ value: "trust/kroftrust.md", href: "https://github.com/w3c-cg/aikr-trust/blob/main/trust/kroftrust.md" }]
+  }],
+  postProcess: [function () {
+    var sotd = document.getElementById("sotd");
+    if (!sotd) return;
+    var walker = document.createTreeWalker(sotd, NodeFilter.SHOW_TEXT);
+    var n;
+    while ((n = walker.nextNode())) {
+      n.nodeValue = n.nodeValue.replace(/This specification was published by/g, "This report is published by");
+      n.nodeValue = n.nodeValue.replace(/discussion of this specification/g, "discussion of this report");
+    }
+  }],
+  localBiblio: {
+    "KRT": {
+      title: "KR for Trust Ontology (KRT): term reference, version 0.2 draft",
+      publisher: "W3C AI Knowledge Representation Community Group",
+      href: "https://w3c-cg.github.io/aikr-trust/trust/krtont.html",
+      date: "2026"
+    }
+  }
+};
+</script>
+<style>
+  table { border-collapse: collapse; width: 100%; font-size: 0.92em; }
+  th, td { border: 1px solid #ccc; padding: 0.35em 0.5em; vertical-align: top; text-align: left; }
+  th { background: #f3f3f3; }
+</style>
+</head>
+<body>
+
+<section id="abstract">
+<p>This draft report of the W3C AI Knowledge Representation Community Group records a consultation on how trust in AI agents is represented across the communities working on agent identity and trust.</p>
+<p><strong>Outcomes.</strong></p>
+<ul>
+<li>A draft vocabulary for the knowledge representation of trust, defined in the KR for Trust Ontology (KRT) and proposed to the Community Group for adoption as a work item towards a Community Group specification.</li>
+<li>Conclusions drawn from the answers of multiple stakeholders: resolution and anchoring are separate dependencies; verification should run from conveyed or cached material under a stated staleness bound; a chain supplies dated existence that other mechanisms can also supply; deployed documents declare no validity window.</li>
+<li>Draft recommendations to W3C, open for comment until 16 December 2026.</li>
+<li>Open items for the Trust KR Task Force, including questions on zero-knowledge proofs.</li>
+</ul>
+<p><strong>Contents.</strong> Goals and scope; executive summary; the six questions asked in August 2026 and the answers received; the proposed vocabulary; zero-knowledge proofs and the knowledge representation of trust; a pointer to the technical note, the use cases and the working material; contributions.</p>
+</section>
+
+<section id="sotd">
+<p>This is a draft of the AI KR Community Group report on the knowledge representation of the trust layer. It summarises the consultation on the technical note <a href="https://github.com/w3c-cg/aikr-trust/blob/main/trust/kroftrust.md">trust/kroftrust.md</a>, which ran from 2 August to 1 December 2026. The technical note, the survey of related work and the wider trust work of the Community Group are kept in that note and in the <a href="https://github.com/w3c-cg/aikr-trust/tree/main/trust">trust folder</a>, and are not repeated here.</p>
+<p>The draft is shared with public-aikr and the Trust KR Task Force for review. The conclusions, open items and recommendations are drafts open for comment. A note on zero-knowledge proofs and the knowledge representation of trust was opened for comment on 1 December 2026 and is introduced in <a href="#zero-knowledge"></a>. Comments received by 16 December 2026 will be considered before the text is committed as a Draft Community Group Report; the period can be extended if discussion needs more time.</p>
+<p>The trust work lives in the <a href="https://github.com/w3c-cg/aikr-trust">w3c-cg/aikr-trust</a> repository, maintained by Larry Lewis and Nicholas Templeman. Comments are welcome as <a href="https://github.com/w3c-cg/aikr-trust/issues">issues on that repository</a> or as posts to <a href="mailto:public-aikr@w3.org">public-aikr@w3.org</a> with <code>[trust-kr]</code> in the subject.</p>
+</section>
+
+<section id="goals">
+<h2>Goals and scope</h2>
+<p>This work aims to:</p>
+<ul>
+<li>obtain the perspectives of multiple stakeholders (standards groups, protocol projects, operators and independent contributors) on how trust in AI agents is established and checked;</li>
+<li>record the questions asked in August 2026 and summarise the answers received;</li>
+<li>state what a knowledge representation of trust has to model so that an agent's identity and authority can be checked at runtime, and propose a shared vocabulary for it;</li>
+<li>make recommendations to W3C, and hand the open items to the Trust KR Task Force.</li>
+</ul>
+<p>The report covers the agentic layer, where agents act for a principal and verify one another's identity and authority at runtime. Trust in AI systems that are not agents, such as machine learning models and large language models used directly, is of interest to the Community Group and is outside this report; that work will be collected in <a href="https://github.com/w3c-cg/aikr-trust/blob/main/trust/trustinai(non_agentic).md">Trust in AI (non-agentic)</a>. The report sets no conformance requirements, and the vocabulary terms it mentions are proposals.</p>
+</section>
+
+<section id="summary">
+<h2>Executive summary</h2>
+<p>The groups chartered to work on agent identity and trust overlap in scope and converge in vocabulary, and their published texts leave one engineering property unmodelled: resolution dependency, meaning where an agent's identity document is fetched from at the moment a counterparty needs to verify a claim. Whether it is a ledger, a domain the operator controls or a registry a third party maintains decides who can make an agent disappear, how slow verification becomes and what happens under partition or governance dispute.</p>
+
+<h3>Conclusions</h3>
+<ul>
+<li>The consultation produced a draft vocabulary for the knowledge representation of trust, set out in <a href="#vocabulary-outcome"></a> and defined in [[KRT]]: verification path, resolution topology and coupling, integrity mode, staleness bound, anchoring, governance and observability of a path, comparison semantics and the policy for unknown outcomes. Each term comes from a contributor's answer or comment.</li>
+<li>Respondents agree that resolution and anchoring are separate dependencies and should be modelled as separate properties, with integrity, checked by hash wherever an artefact comes from, kept apart from availability and revocation, which stay tied to a location.</li>
+<li>Respondents converge on verifying from conveyed or cached material under a stated staleness bound, so that an unreachable or captured source can only withhold refreshes.</li>
+<li>Where a chain is used, it supplies a dated, tamper-evident record that a hash existed. Timestamps and transparency logs can supply the same, and a path that requires a public chain excludes agents and developers in jurisdictions without lawful access to one.</li>
+<li>In deployment, stale documents are the main failure, and the documents measured declare no validity window.</li>
+<li>Term-level alignment between vocabularies can succeed while behavioural alignment fails: <em>agent identity</em> maps cleanly between groups and says nothing about whether verification completes in four milliseconds or four hundred.</li>
+<li>Comparing artefacts produced independently needs declared comparison semantics: canonical bytes show two artefacts are the same document, and leave open whether they concern the same subject.</li>
+</ul>
+
+<h3>Open items</h3>
+<ul>
+<li>No W3C group addressed by the consultation has answered as a group.</li>
+<li>No respondent has measured verification latency under realistic call-chain depth.</li>
+<li>Comparing what was declared against what was executed remains open.</li>
+<li>Open issues and corrections carried over from the consultation: an English summary of the answers in issue <a href="https://github.com/w3c-cg/aikr/issues/5">aikr #5</a>, the correction to Annex B of the note on did:moltrust (<a href="https://github.com/w3c-cg/aikr/issues/9">aikr #9</a>), KRT corrections (<a href="https://github.com/w3c-cg/aikr/issues/19">aikr #19</a>), the DNS and DID note (<a href="https://github.com/w3c-cg/aikr/issues/26">aikr #26</a>, <a href="https://github.com/w3c-cg/aikr/issues/27">aikr #27</a>), an independent rerun of the ATP demonstration (<a href="https://github.com/w3c-cg/aikr/issues/29">aikr #29</a>) and oversight records in KRT (<a href="https://github.com/w3c-cg/aikr/pull/15">aikr PR #15</a>).</li>
+<li>The questions on zero-knowledge proofs in <a href="#zero-knowledge"></a>.</li>
+<li>Definitions for about 70 KRT terms, and consensus on each term before adoption.</li>
+<li>Trust in AI systems that are not agents.</li>
+</ul>
+
+<h3>Recommendations to W3C</h3>
+<p>These are draft recommendations of the AI KR Community Group, open for comment.</p>
+<ol>
+<li>The AI KR Community Group should consider the draft vocabulary in <a href="#vocabulary-outcome"></a> for adoption as a Community Group work item, aiming at a Community Group specification once its terms are defined, agreed by consensus and tested in implementations, and W3C groups specifying agent identity or trust should consider it as input to their own vocabularies.</li>
+<li>W3C groups specifying agent identity or trust should state, for each verification path, what is verified from conveyed and cached material, what needs resolution and from where, the staleness bound and the behaviour at the bound, and what degrades under partition (the disclosure proposed by Morgan Reece in his answer).</li>
+<li>Vocabularies and ontologies for the trust layer should model resolution and anchoring as distinct properties, separate integrity from location, and carry typed attributes for coupling and staleness.</li>
+<li>Specifications that compare artefacts should state their canonical form as a version, their normalization, their numeric encoding (large identifiers carried as text) and the declared meaning of fields.</li>
+<li>Groups should measure verification latency under realistic call-chain depth and report it as a tail statistic for a stated depth.</li>
+<li>Privacy reviews of agent identity specifications should treat a lookup on every verification as an observation channel that tells the resolver when and where an agent acts.</li>
+<li>W3C should coordinate this disclosure with the Decentralized Identity Foundation, whose DID method traits could carry resolution-path, latency and withdrawal-authority attributes, and with the IETF WIMSE working group.</li>
+<li>Trust records that rely on zero-knowledge proofs should say which kind of assurance a proof gives and keep claims of absence apart from positive claims (pending the comments asked for in <a href="#zero-knowledge"></a>).</li>
+</ol>
+</section>
+
+<section id="consultation">
+<h2>Consultation</h2>
+<section id="ask">
+<h3>Questions</h3>
+<p>When the consultation started in August 2026, participants from the communities working on agentic AI and trust were asked to state, briefly and publicly:</p>
+<ol>
+<li><strong>Resolution path.</strong> What resolution path does your proposal assume, and is that assumption recorded anywhere normative?</li>
+<li><strong>Anchoring path.</strong> Where a proposal anchors records, revocations or specification artifacts, is that substrate the same one identity documents resolve from, and if not, what is it?</li>
+<li><strong>Latency budget.</strong> What verification latency budget does your design target for agent-to-agent delegation, and has it been measured under realistic call-chain depth?</li>
+<li><strong>Degradation.</strong> What happens to identity verification when the resolution layer is unavailable, partitioned, or subject to governance dispute?</li>
+<li><strong>Ledger justification.</strong> Where a chain is involved, which properties does it supply that a domain-hosted or registry-hosted identity document cannot, and who controls transaction ordering on that chain?</li>
+<li><strong>Coordination.</strong> Which other groups have you coordinated with, and on what deliverable?</li>
+</ol>
+<p>The first version of the note carried five questions; the question on anchoring was added later, so some early replies answer five. The answers have been collated and are part of this report.</p>
+</section>
+<section id="answers">
+<h3>Answers received</h3>
+<p>At the time of writing, answers had been received on the public-agent-identity and public-aikr lists, on the IETF WIMSE list and as issues in the repository of the Community Group.</p>
+<p>The answers came from projects and individual contributors. None of the replies reviewed for this report was sent on behalf of one of the W3C groups the note addressed, and the open questions therefore remain open for those groups.</p>
+<p>Several respondents describe systems they build or operate, and their answers are summarised as they reported them, without independent verification. Where a respondent stated an interest, it is recorded here. Everyday AI described itself as a measurer with an interest, since the census it follows is maintained by the operator of a listed service. Lars Kersten Kroehl stated, in answer to the chair's question on ties to agent platforms, that MolTrust is operated by CryptoKRI GmbH in Zürich, that its name comes from the security gaps it saw on moltbook, that it has built openclaw plugins, and that it has no shared legal, financial or operational background with openclaw or moltbook (<a href="https://lists.w3.org/Archives/Public/public-aikr/2026Sep/0004.html">public-aikr, 9 September 2026</a>). Security incidents on moltbook and in the openclaw skill marketplace are among the <a href="https://w3c-cg.github.io/aikr-trust/trust/trust-layer-thread-summary.html#t-cases">use cases</a> of the trust work (I7 and I8).</p>
+
+<table>
+<thead><tr><th>Respondent</th><th>Answering for</th><th>Where</th></tr></thead>
+<tbody>
+<tr><td>Patrick Besner (Novosteer Technologies)</td><td>General comment on the note</td><td><a href="https://lists.w3.org/Archives/Public/public-agent-identity/2026Aug/0001.html">public-agent-identity, 3 August</a></td></tr>
+<tr><td>Isaac Mao</td><td>General comment; integrity and availability</td><td><a href="https://lists.w3.org/Archives/Public/public-agent-identity/2026Aug/0002.html">public-agent-identity, 3 August</a>; <a href="https://github.com/w3c-cg/aikr/pull/7">aikr PR #7</a></td></tr>
+<tr><td>Yanfeng Liu (Agent Community, formerly V19)</td><td>Agent Community governance specification and Truth Gate; all six questions, in Chinese</td><td><a href="https://github.com/w3c-cg/aikr/issues/5">aikr Issue #5</a>, 3 August</td></tr>
+<tr><td>Lars Kersten Kroehl (MolTrust, CryptoKRI GmbH)</td><td>MolTrust, per verification path</td><td><a href="https://lists.w3.org/Archives/Public/public-agent-identity/2026Aug/0003.html">public-agent-identity, 6 August</a>; <a href="https://github.com/w3c-cg/aikr/issues/9">aikr Issue #9</a></td></tr>
+<tr><td>Kenne Ives</td><td>Tool-safety verdicts (CTEF, draft-etcheverry-action-ref)</td><td><a href="https://lists.w3.org/Archives/Public/public-agent-identity/2026Aug/0004.html">public-agent-identity, 7 August</a>; <a href="https://github.com/w3c-cg/aikr/issues/10">aikr Issue #10</a></td></tr>
+<tr><td>Morgan Reece</td><td>draft-reece-wimse-cross-org-delegation (IETF)</td><td><a href="https://mailarchive.ietf.org/arch/msg/wimse/i08QgArGrcAwFQ7kHFW6U9ZtRCA">IETF WIMSE list, 7 August</a></td></tr>
+<tr><td>Ankur Chrungoo</td><td>Latency under call-chain depth; typed attributes</td><td><a href="https://github.com/w3c-cg/aikr/issues/8">aikr Issue #8</a>, 12 August</td></tr>
+<tr><td>Michael Blake (Everyday AI)</td><td>Measured deployment evidence from the x402 agent-payment discovery registry; no identity scheme of its own</td><td><a href="https://github.com/w3c-cg/aikr/issues/12">aikr Issue #12</a>, 27 September</td></tr>
+<tr><td>Larry Lewis (Agent Trust Protocol CG)</td><td>Individual contribution discussing ATP; all six questions</td><td><a href="https://lists.w3.org/Archives/Public/public-aikr/2026Nov/0043.html">public-aikr, 17 November</a></td></tr>
+</tbody>
+</table>
+
+<p><strong>Comments on the framing.</strong> Patrick Besner asked the group to state the guarantees the trust layer should provide whatever the infrastructure underneath (resolution, provenance, revocation, freshness and the handling of failures), so that implementations built on DIDs, PKI, enterprise registries, DNS or ledgers can be evaluated against the same principles. Isaac Mao separated integrity, checked by hash wherever an artefact is fetched from, from availability and revocation, which stay tied to a location; this split is now <a href="https://github.com/w3c-cg/aikr-trust/blob/main/trust/kroftrust.md">§3.1 of the note</a>. Kenne Ives applied it to signed tool-safety verdicts and later argued that resolution dependency also governs the evidence a trust decision reads (aikr issue #10).</p>
+
+<p><strong>Resolution path.</strong> Agent Community runs two tracks: long-lived governance agents use DNS-anchored DIDs with agent cards fetched over HTTPS from a <code>.well-known</code> path, written into its governance specification v1.0.3, and short-lived sub-agents use self-certifying Ed25519 keys that need no resolution. MolTrust has an offline verdict path that fetches nothing at verification time, and an older path that resolves against Base on every verification; aikr issue #9 adds that did:moltrust is registered in the DID Extensions registry with a read operation against an operator-hosted endpoint. Morgan Reece's draft requires decoupling, with no synchronous call to the originating organisation on the critical path. Everyday AI counted 788 operators (1,254 of 2,021 hosts) serving a manifest from a well-known path on their own domains, a practice specified only in an open pull request and an unadopted individual Internet-Draft.</p>
+
+<p><strong>Anchoring path.</strong> Every respondent who addressed anchoring keeps it apart from resolution. Agent Community anchors audit records through a Merkle proof chain with three verification levels. For MolTrust the anchor is a timestamp over a hash, read only to place the hash in time; writes default to Base, and an accepted but unshipped change would hold the anchor in the record so the substrate can change without breaking a DID. Everyday AI observed capability documents resolving over DNS and HTTPS while payments settle on a public chain.</p>
+
+<p><strong>Latency budget.</strong> Agent Community gave budgets and one measurement: local Ed25519 verification under 0.1 ms (measured at 0.049 ms), local Merkle proof verification under 0.5 ms (not yet published), and 10 to 100 ms for a DNS and HTTPS identity fetch depending on cache hits, with ledger queries kept off the call path. MolTrust's offline path adds no resolution cost as call chains deepen, and its on-chain path carries the recursion problem of <a href="https://github.com/w3c-cg/aikr-trust/blob/main/trust/kroftrust.md">§3 of the note</a>. Morgan Reece's draft sets no number and removes resolution from the per-hop path. Ankur Chrungoo pointed out that per-hop tail latency compounds with depth (now <a href="https://github.com/w3c-cg/aikr-trust/blob/main/trust/kroftrust.md">§3.2 of the note</a>). Everyday AI found no published measurement of identity resolution latency under call-chain depth, and none of the respondents reported one.</p>
+
+<p><strong>Degradation.</strong> Agent Community degrades in tiers: a cached agent card is used within its time-to-live, then a self-certifying fallback, with long-lived governance operations suspended and audit records queued until resolution recovers. MolTrust's offline verdict still recomputes when the anchor is unreachable and loses only the timestamp, while its on-chain path stops verifying without a connection to the chain; aikr issue #9 notes that a single operator can make the identity document unavailable. Morgan Reece's draft verifies from cached material under staleness bounds scaled to consequence and fails safe at the bound, so a verifier under partition keeps verifying and loses freshness. Reece also pointed out that a lookup on every verification tells the resolver when and where an agent's authority is used. In deployment, Everyday AI found stale documents to be the main failure: 456 of 1,606 hosts were delisted within a month, unreachable pinned hosts rose from 28 to 125 between August and late September, and none of 1,239 parsed manifests declares a validity window.</p>
+
+<p><strong>Ledger justification.</strong> None of the respondents uses a chain for the trust judgement itself. Agent Community uses one only to anchor audit trails, and MolTrust uses Base to place a hash in time, apart from the older path that still resolves against it. Agent Community claims public, non-repudiable attestation and cross-operator consensus for its audit anchors, and leaves transaction ordering out of its security model. Lars Kersten Kroehl noted that an RFC 3161 timestamp or a transparency log could supply the same dated existence, and that agents, resellers and developers in some jurisdictions have no lawful access to public chains, so a path that requires one excludes them. Morgan Reece treats a ledger as one acquisition backend among several. Everyday AI found that almost nothing in the registry it measured signs its claims.</p>
+
+<p><strong>Coordination.</strong> Agent Community listed work with the Linux Foundation A2A project, argentum-core and MolTrust, and a pending reply to the W3C Agent Identity CG. MolTrust reported a cross-run of conformance vectors against draft-yossif-psea and described coordination across the cluster as thin, its own included. Morgan Reece cited an implementation status section, a conformance draft and agreed evidence vocabulary. Everyday AI's only coordinated deliverable is an IETF draft on measurement method, with no coordination with FIDO, DIF or the OpenID Foundation.</p>
+
+</section>
+
+</section>
+
+<section id="vocabulary-outcome">
+<h2>Vocabulary (proposed contribution)</h2>
+<p>A draft vocabulary for the knowledge representation of trust came out of the consultation. It is offered to the Community Group as a proposed contribution and has not been adopted. The core terms are listed below with the contributors whose answers or comments introduced them. Each is defined in the <a href="https://w3c-cg.github.io/aikr-trust/trust/krtont.html">KR for Trust Ontology (KRT)</a> [[KRT]] (<a href="https://w3c-cg.github.io/aikr-trust/trust/krt.ttl">krt.ttl</a>, version 0.1), which records a trust decision: a relying party's decision about one proposition, for one action, at one time.</p>
+<table>
+<thead><tr><th>Term</th><th>Meaning</th><th>In KRT</th><th>Introduced by</th></tr></thead>
+<tbody>
+<tr><td>Resolution dependency</td><td>Where an agent's identity document, or other trust material, is fetched from at the moment a counterparty needs to verify a claim</td><td>Group A properties of <code>VerificationPath</code></td><td>Technical note</td></tr>
+<tr><td>Verification path</td><td>One route by which a relying party obtains and checks trust material; properties are recorded per path</td><td><code>VerificationPath</code></td><td>Lars Kersten Kroehl, Morgan Reece</td></tr>
+<tr><td>Resolution topology</td><td>Where the material comes from: distributed ledger, operator-controlled domain or third-party registry</td><td><code>topology</code></td><td>Technical note, Morgan Reece</td></tr>
+<tr><td>Resolution coupling</td><td>Whether the material is resolved during each verification or verified from conveyed or cached material</td><td><code>coupling</code></td><td>Morgan Reece</td></tr>
+<tr><td>Integrity mode</td><td>Whether an artefact is content-addressed, so it can be checked by hash wherever it comes from, or bound to a location</td><td><code>integrityMode</code></td><td>Isaac Mao, Ankur Chrungoo</td></tr>
+<tr><td>Staleness bound</td><td>Longest interval during which a revoked item can still pass verification</td><td><code>stalenessBound</code></td><td>Ankur Chrungoo</td></tr>
+<tr><td>Anchoring</td><td>Recording that an artefact existed at a time, by a service independent of resolution</td><td><code>anchoredIn</code></td><td>Technical note, Lars Kersten Kroehl</td></tr>
+<tr><td>Governance of a path</td><td>Who can make an agent disappear, modelled apart from latency and partition behaviour</td><td><code>governedBy</code></td><td>Ankur Chrungoo</td></tr>
+<tr><td>Observability of lookups</td><td>Parties that learn of lookups made on a path, and so when and where an agent acts</td><td><code>observableBy</code></td><td>Morgan Reece</td></tr>
+<tr><td>Comparison semantics</td><td>Canonical form, Unicode normalization, large integers carried as strings and declared meaning, so that artefacts produced independently can be compared</td><td><code>canonicalForm</code>, <code>unicodeNormalization</code>, <code>largeIntegersAsStrings</code></td><td>Amey Parle, Kenne Ives, Staford Titus S., Thanh Le</td></tr>
+<tr><td>Policy for unknown</td><td>What the relying party does when a check cannot be completed and the outcome is unknown</td><td><code>onUnknown</code></td><td>Chair, from use case S1</td></tr>
+</tbody>
+</table>
+<p>The terms were derived from the answers and from the <a href="https://w3c-cg.github.io/aikr-trust/trust/trust-layer-thread-summary.html#t-cases">use case catalogue</a> of reported agent incidents. Version 0.1 has 30 classes and 73 properties. The <a href="https://w3c-cg.github.io/aikr-trust/trust/krtont.html">term reference</a> sets out version 0.2 for discussion, with proposed additions drawn from the rest of the trust work; about 70 terms still have no definition. The shared glossary in <a href="https://w3c-cg.github.io/aikr-trust/trust/trust-layer-thread-summary.html">Knowledge representation for trust: vocabulary, use cases and working draft</a> and the <a href="https://w3c-cg.github.io/aikr-trust/trust/Crosswalk.html">vocabulary crosswalk across W3C Community Groups</a> relate these terms to the vocabularies of other groups. The zero-knowledge note in <a href="#zero-knowledge"></a> proposes five further terms.</p>
+<p>The report recommends (recommendation 1) that the Community Group consider the vocabulary for adoption as a Community Group work item, with the aim of publishing it as a Community Group specification, and that it be offered as input to the W3C groups working on agent identity and trust. Standardization is premature at version 0.1: definitions are missing, no term has been agreed by consensus, and there are no implementation reports. Comments on whether to take the vocabulary forward, and on each term, are welcome by 16 December 2026.</p>
+</section>
+
+<section id="zero-knowledge">
+<h2>Zero-knowledge proofs and KR of trust (open for comment)</h2>
+<p>A zero-knowledge proof lets a prover convince a verifier that a statement holds without revealing anything else. Such proofs now appear in digital credentials, graph queries, rule-based reasoning and machine learning, and agent trust records will meet them. The note <a href="https://github.com/w3c-cg/aikr-trust/blob/main/zerokr.md">Zero-knowledge proofs and knowledge representation of trust</a> reviews recent literature on these uses, sets out what each proves and what it leaves unproven, and proposes draft vocabulary terms so that a trust record can say what kind of assurance a claim backed by a zero-knowledge proof carries. The note was opened for comment on 1 December 2026, and the review period for this report was extended to 16 December 2026 to give time to discuss it.</p>
+<p>The note draws these implications for the knowledge representation of trust:</p>
+<ul>
+<li>A zero-knowledge proof certifies one narrow thing, such as a valid signature, a declared computation or a hidden value within a bound. Trust in the issuer, authenticity of the data and validity of the content each need their own evidence, so a record that marks a field as verified has to say which kind of verification took place.</li>
+<li>None of the methods reviewed can prove that something did not happen. For an agent acting outside its declared mandate, a proof can at best show that a given action satisfies the mandate rules; the claim that no action fell outside it needs other evidence, such as complete logs and audit.</li>
+<li>Public predicates in credential schemas and concept definitions in ontologies can let a verifier infer what was hidden, so disclosure decisions for a trust record have to consider entailment under the published vocabulary as well as the cryptography.</li>
+<li>A proof about reasoning holds for the rule set it was built against, so a trust record should name that rule set and its version.</li>
+<li>Work on OWL and RDF inherits the open-world assumption and should state where closed-world checks, for example against an agent's complete action log, are required.</li>
+</ul>
+<p>The note proposes five terms for discussion, none of them part of [[KRT]] yet: <code>disclosureStatus</code> (revealed, proven predicate, withheld), <code>assuranceType</code> (computational integrity, issuer attestation, content validity), <code>proofMechanism</code>, <code>boundRuleSet</code> and <code>claimPolarity</code> (positive or absence).</p>
+<p>The community is asked to consider the following questions for inclusion in this report when it is finalised:</p>
+<ol>
+<li>Should <code>assuranceType</code> sit in the core KRT vocabulary or in a zero-knowledge extension?</li>
+<li>How should the trust visualiser show a field whose value is proven against a condition while hidden?</li>
+<li>Which of the agent trust protocols mapped in the <a href="https://w3c-cg.github.io/aikr-trust/trust/trustinitiativeexplorer.html">Agent Trust Protocols and Specifications Explorer</a> already use selective disclosure or zero-knowledge proofs, and how do they label assurance?</li>
+<li>What evidence, other than zero-knowledge proofs, should a trust record require for claims of absence such as "no activity outside the mandate"?</li>
+<li>Should checks for inference leakage be part of the guidance for publishing trust records?</li>
+</ol>
+<p>Comments go to issues or pull requests on <code>zerokr.md</code> in <a href="https://github.com/w3c-cg/aikr-trust">w3c-cg/aikr-trust</a>, or to public-aikr with <code>[zkkr]</code> in the subject.</p>
+</section>
+
+
+<section id="further">
+<h2>Technical note and working material</h2>
+<p>The technical note <a href="https://github.com/w3c-cg/aikr-trust/blob/main/trust/kroftrust.md">trust/kroftrust.md</a> holds the full argument and the material behind this report: the concern and why resolution dependency governs the trust layer, integrity and availability, resolution dependency as a PACELC position, comparison semantics, the survey of related work outside W3C, the trust work contributed to the Community Group (the KRT ontology, the trust record and visualiser, key and evidence states, authority continuity, trust anchors, vocabulary aids and the protocols explorer), the table of consultation responses and open issues, the annexes and the source pool. The trust work itself is in the <a href="https://github.com/w3c-cg/aikr-trust/tree/main/trust">trust folder</a> of w3c-cg/aikr-trust.</p>
+<p>The work rests on two sets of use cases. The <a href="https://w3c-cg.github.io/aikr-trust/trust/trust-layer-thread-summary.html#t-cases">use case catalogue</a> records reported incidents in which an agent's identity, origin, mandate or behaviour could not be relied on, with scenarios built from them; each card says what went wrong in trust terms, the proposed fix and who proposed it. The <a href="https://github.com/w3c-cg/aikr-trust/blob/main/trust/trustusecases.md">cross-protocol use case library</a> evaluates shared scenarios against each agent trust protocol, to show what each one checks, what evidence it records and what it leaves to the application.</p>
+<p>The <a href="https://github.com/w3c-cg/aikr-trust/blob/main/trust/trust-kr-taskforce.md">Trust KR Task Force</a>, coordinated by Larry Lewis with Nicholas Templeman as co-lead, takes the open items forward and reports to the Community Group about once a quarter.</p>
+</section>
+
+<section id="contributions" class="appendix">
+<h2>Contributions</h2>
+<p>The editor thanks everyone who has contributed text, test material, review and discussion on public-aikr and in the repository.</p>
+<table>
+<thead><tr><th>Contributor</th><th>Contribution</th><th>Pull request</th></tr></thead>
+<tbody>
+<tr><td>Isaac Mao</td><td>Integrity and availability axis, and evidence resolution, in the KR model (<a href="https://github.com/w3c-cg/aikr-trust/blob/main/trust/kroftrust.md">§3.1 of the note</a>)</td><td><a href="https://github.com/w3c-cg/aikr/pull/7">aikr #7</a></td></tr>
+<tr><td>Amey Parle</td><td>Comparison semantics (<a href="https://github.com/w3c-cg/aikr-trust/blob/main/trust/kroftrust.md">§4.1 of the note</a>) and its full text</td><td><a href="https://github.com/w3c-cg/aikr/pull/11">aikr #11</a></td></tr>
+<tr><td>Kenne Ives</td><td>Key and evidence states, expected results v0; evidence resolution and tool-safety verdicts (<a href="#answers"></a>); tracker of open items</td><td><a href="https://github.com/w3c-cg/aikr/pull/25">aikr #25</a>, <a href="https://github.com/w3c-cg/aikr-trust/issues/2">aikr-trust #2</a>, <a href="https://github.com/w3c-cg/aikr/issues/10">aikr #10</a>, <a href="https://github.com/w3c-cg/aikr/issues/16">aikr #16</a></td></tr>
+<tr><td>Nicholas Templeman</td><td>Proposal for the trust-state vocabulary and fixture table that the key and evidence states set implements; co-lead of the Trust KR Task Force and maintainer of w3c-cg/aikr-trust, including the import of the trust folder</td><td>public-aikr, October 2026; <a href="https://github.com/w3c-cg/aikr-trust/pull/1">aikr-trust #1</a></td></tr>
+<tr><td>Michael Blake (Everyday AI)</td><td>Review of case C05, leading to lineage completeness becoming a policy setting; measured deployment evidence on the six questions (<a href="#answers"></a>); fixes to the DNS and DID note</td><td><a href="https://github.com/w3c-cg/aikr/pull/25">aikr #25</a>, <a href="https://github.com/w3c-cg/aikr/issues/12">aikr #12</a>, <a href="https://github.com/w3c-cg/aikr/issues/26">aikr #26</a></td></tr>
+<tr><td>Nicola Gallo</td><td>Authority continuity: a formal model and proposed cases</td><td><a href="https://github.com/w3c-cg/aikr/pull/22">aikr #22</a></td></tr>
+<tr><td>Ankur Chrungoo</td><td>Typed integrity and staleness attributes (adopted in KRT) and resolution dependency as a PACELC position (<a href="https://github.com/w3c-cg/aikr-trust/blob/main/trust/kroftrust.md">§3.2 of the note</a>)</td><td><a href="https://github.com/w3c-cg/aikr/issues/8">aikr #8</a>, <a href="https://github.com/w3c-cg/aikr/pull/14">aikr #14</a></td></tr>
+<tr><td>Francesco Marinoni Moretto</td><td>Commerce identity rows with pinned sources, and the Key publisher field proposed for the trust record (<a href="https://github.com/w3c-cg/aikr-trust/blob/main/trust/kroftrust.md">the trust record</a>)</td><td><a href="https://github.com/w3c-cg/aikr/issues/28">aikr #28</a></td></tr>
+<tr><td>Evgenii Arsentev</td><td>Pointer to the Agent Conformance reporting format v0.1</td><td><a href="https://github.com/w3c-cg/aikr/pull/13">aikr #13</a></td></tr>
+<tr><td>Patrick Besner (Novosteer Technologies)</td><td>Guarantees any substrate must meet: resolution, provenance, revocation, freshness and failure handling (<a href="#answers"></a>)</td><td><a href="https://lists.w3.org/Archives/Public/public-agent-identity/2026Aug/0001.html">public-agent-identity, August 2026</a></td></tr>
+<tr><td>Yanfeng Liu (Agent Community)</td><td>Answers to the six questions (<a href="#answers"></a>); review of the trust record for audit and accountability</td><td><a href="https://github.com/w3c-cg/aikr/issues/5">aikr #5</a></td></tr>
+<tr><td>Lars Kersten Kroehl (MolTrust)</td><td>Answers per verification path (<a href="#answers"></a>); correction to <a href="https://github.com/w3c-cg/aikr-trust/blob/main/trust/kroftrust.md">Annex B of the note</a> on did:moltrust resolution</td><td><a href="https://lists.w3.org/Archives/Public/public-agent-identity/2026Aug/0003.html">public-agent-identity, August 2026</a>, <a href="https://github.com/w3c-cg/aikr/issues/9">aikr #9</a></td></tr>
+<tr><td>Morgan Reece</td><td>Answers for draft-reece-wimse-cross-org-delegation; the split between resolution topology and coupling, and a disclosure per verification path (<a href="#answers"></a>)</td><td><a href="https://mailarchive.ietf.org/arch/msg/wimse/i08QgArGrcAwFQ7kHFW6U9ZtRCA">IETF WIMSE list, August 2026</a></td></tr>
+<tr><td>Larry Lewis (Agent Trust Protocol CG)</td><td>Review of the trust record model; review of the DNS and DID note; ATP demonstration package; scenarios for the use case library; coordinator of the Trust KR Task Force and maintainer of w3c-cg/aikr-trust</td><td><a href="https://github.com/w3c-cg/aikr/issues/27">aikr #27</a>, <a href="https://github.com/w3c-cg/aikr/issues/29">aikr #29</a></td></tr>
+<tr><td>Adolfo Grego Micha (ARIA CG)</td><td>ARIA scenarios used in the use case library</td><td><a href="https://github.com/w3c-cg/aikr-trust/blob/main/trust/trustusecases.md">trustusecases.md</a></td></tr>
+<tr><td>Andreas Ehstand</td><td>Oversight records in KRT (open)</td><td><a href="https://github.com/w3c-cg/aikr/pull/15">aikr #15</a></td></tr>
+<tr><td>Sean (LexLint)</td><td>Range of the two principal properties in KRT, and glossary synonyms against EU AI Act definitions</td><td><a href="https://github.com/w3c-cg/aikr/issues/19">aikr #19</a></td></tr>
+<tr><td>Innocent Onyenonachi, Raphael La Touche, Thanh Le, Staford Titus S., Syed Anas Mohiuddin</td><td>Discussion on public-aikr that shaped the rows and property groups of KRT: a row per artefact type, the different propositions that identity, authority, evidence and responsibility prove, what makes two artefacts comparable, authority continuity, and receipts that carry the resolved target</td><td><a href="https://lists.w3.org/Archives/Public/public-aikr/2026Sep/thread.html">public-aikr, September 2026</a></td></tr>
+</tbody>
+</table>
+</section>
+
+</body>
+</html>
