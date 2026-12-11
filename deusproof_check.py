@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline check of the DEUSPROOF FG-TIDA themes #71 (DARM) sealed examples.
+"""Check of the DEUSPROOF FG-TIDA themes #71 (DARM) sealed examples.
 
 Claim under test (kept narrow on purpose): the ten illustrative records are
 the exact bytes named in manifest.json, each RFC 3161 token verifies over
@@ -9,10 +9,17 @@ the action. Identity/authority in production is NOT tested: the DIDs are
 placeholders and the records carry no principal/agent signature.
 
 Usage:
-  python3 deusproof_check.py                          # offline: pinned 2026-12-11
-                                                       # snapshot beside this file
-  python3 deusproof_check.py --fetch /tmp/deusproof   # re-download live pack, check
-  python3 deusproof_check.py /tmp/deusproof           # check a directory, offline
+  python3 deusproof_check.py                          # download the publisher's
+                                                       # public pack, then check it
+  python3 deusproof_check.py /tmp/deusproof           # check a directory you fetched
+  python3 deusproof_check.py --allow-changed          # check even if the pack moved
+
+No copy of the publisher's pack is mirrored here.  The result this checker
+was published with is tied to the pack as fetched on 2026-12-11, manifest
+SHA-256 02a85d588b1519017b5d017e530c4939abb89601638ae76b056398899870341b.
+If the live manifest no longer hashes to that, the checker says so and
+stops rather than silently reporting a different pack under the old
+result; --allow-changed checks the new pack on its own terms.
 
 Four values, priority REFUSE > NOT EVALUABLE > STALE > ALLOW.
 Missing evidence is never a pass. Requires Linux with the openssl command
@@ -23,12 +30,15 @@ treats the 2026-12-10 grant seal as the last status evidence, because the
 pack carries no status checkpoint. Bitcoin/OpenTimestamps is reported as
 present only, never counted as verified.
 """
-import base64, copy, hashlib, json, pathlib, re, subprocess, sys, tempfile, urllib.request
+import copy, hashlib, json, pathlib, re, subprocess, sys, tempfile, urllib.request
 from datetime import datetime, timezone, timedelta
 
 BASE = "https://deusproof.com/examples/fg-tida-darm/"
 CA = "/etc/ssl/certs/ca-certificates.crt"
 MAX_STATUS_AGE = timedelta(days=1)  # bench policy for the STALE control
+# The pack the published result was measured on, 2026-12-11.  A hash, not a
+# mirror: the records stay at the publisher's site.
+EXPECTED_MANIFEST_SHA256 = "02a85d588b1519017b5d017e530c4939abb89601638ae76b056398899870341b"
 
 def dt(s): return datetime.fromisoformat(s.replace("Z", "+00:00"))
 def sha(b): return hashlib.sha256(b).hexdigest()
@@ -86,21 +96,21 @@ def scope_check(case, grant, action):
     return fail, unres, f"{val['amount']} {val['currency']} <= {lim['amount']} {lim['currency']}"
 
 def main():
-    args = [a for a in sys.argv[1:] if a != "--fetch"]
-    if args:
+    flags = {"--fetch", "--allow-changed"}
+    args = [a for a in sys.argv[1:] if a not in flags]
+    if args and "--fetch" not in sys.argv:
         d = pathlib.Path(args[0])
-        if "--fetch" in sys.argv: fetch(d)
-    elif "--fetch" in sys.argv:
-        d = pathlib.Path("deusproof-data"); fetch(d)
+    elif args:
+        d = pathlib.Path(args[0]); fetch(d)
     else:
-        # pinned snapshot of the public pack as fetched 2026-12-11; every
-        # file hash-checked on unpack, so a tampered snapshot fails loud
-        snap = json.loads(pathlib.Path("deusproof_snapshot.json").read_text())
-        d = pathlib.Path(tempfile.mkdtemp(prefix="deusproof-"))
-        for name, f in snap["files"].items():
-            raw = base64.b64decode(f["b64"])
-            assert sha(raw) == f["sha256"], f"snapshot file {name} hash mismatch"
-            (d / name).write_bytes(raw)
+        # default: the publisher's own public pack, downloaded now
+        d = pathlib.Path(tempfile.mkdtemp(prefix="deusproof-")); fetch(d)
+    manifest_sha = sha((d / "manifest.json").read_bytes())
+    if manifest_sha != EXPECTED_MANIFEST_SHA256 and "--allow-changed" not in sys.argv:
+        print(f"PACK CHANGED: manifest SHA-256 {manifest_sha}, published result "
+              f"was measured 2026-12-11 on {EXPECTED_MANIFEST_SHA256}. "
+              "Re-run with --allow-changed to check the new pack on its own terms.")
+        return 2
     man = json.loads((d / "manifest.json").read_text())
     rows, recs, seals, hashes = {}, {}, {}, {}
     for r in man["records"]:
@@ -161,7 +171,7 @@ def main():
     wrong = copy.deepcopy(recs["B2-action.json"]); wrong["authority"]["grant_sha256"] = "0" * 64
     controls["wrong_citation_B2"] = "REFUSE" if cited(wrong) != hashes["B1-grant.json"] else "ALLOW"
 
-    print(json.dumps({"records": rows, "negative_controls": controls,
+    print(json.dumps({"manifest_sha256": manifest_sha, "records": rows, "negative_controls": controls,
                       "bitcoin": "NOT independently verified: .ots files present and API "
                                  "claims confirmed_btc, but no ots/block-header check run here"},
                      indent=2))
@@ -172,4 +182,4 @@ def main():
           f"| TSA {sum(r['tsa_ok'] for r in rows.values())}/10 | controls {controls}")
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main() or 0)
