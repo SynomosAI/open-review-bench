@@ -343,7 +343,11 @@ def freeze_local(out: Path) -> dict:
 
     out.parent.mkdir(parents=True, exist_ok=True)
     payload = json.dumps(inv, indent=1, sort_keys=True) + "\n"
-    out.write_text(payload, encoding="utf-8")
+    # `newline="\n"`: on Windows, text mode rewrites every line ending to CRLF, so the bytes on
+    # disk would not be the bytes the ledger just recorded a sha256 of. Measured 2026-12-11:
+    # write_text() produced sha256 4dd60b11 while the ledger said 18b86940 for the same payload.
+    with open(out, "w", encoding="utf-8", newline="\n") as f:
+        f.write(payload)
 
     # The ledger line belongs to the same call as the version bump. Writing the inventory and
     # leaving the ledger to a second step is how the two records drift: the inventory says
@@ -358,7 +362,7 @@ def freeze_local(out: Path) -> dict:
         "version": inv["version"],
     }
     LEDGER.parent.mkdir(parents=True, exist_ok=True)
-    with open(LEDGER, "a", encoding="utf-8") as f:
+    with open(LEDGER, "a", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(led, sort_keys=True, ensure_ascii=False) + "\n")
     return inv
 
