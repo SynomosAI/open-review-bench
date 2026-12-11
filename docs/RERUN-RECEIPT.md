@@ -36,3 +36,29 @@ run on that machine.
 - the environment goes **next to the number**, not in a footnote;
 - a failed run is a finding, not a favour: it is recorded with the station name, and it does not become
   "not reproduced" by being summarised away.
+
+## A round is two passes, not one
+
+`audit.py --write` records the commit that `publish/inventory.json` names, and the inventory is written
+while the tree is still uncommitted. Render before committing and the audit names the *previous* commit;
+the station comparison then reports `0/70 stations agree` even though nothing is wrong with the data.
+
+```
+converge.py --run                       # render
+git add -A && git commit               # first commit
+python tools/round_after_commit.py      # re-record manifest + audit at the new HEAD
+git add -A && git commit               # second commit
+python publish/freeze.py --freeze --note "..."
+```
+
+`round_after_commit.py` does three things and prints each: `publish/manifest.py`, `audit.py --write`,
+`audit.py --check`. It exits non-zero if the audit still disagrees, and it lists the files the second
+commit should contain.
+
+Measured on 2026-12-11 (Windows, Python 3.13): after the first pass the audit reported
+`0/70 stations agree`; after the second pass, `6 audit files, 71 stations; 0 problems`, `audit --check
+exit 0`. That is the whole difference between the two runs.
+
+Why not fold it into `converge.py`: the second pass only makes sense *after* a commit, and `converge.py`
+deliberately renders an uncommitted tree. A separate command keeps that ordering visible instead of
+hiding it behind a flag.
