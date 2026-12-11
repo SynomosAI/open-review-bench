@@ -11,6 +11,32 @@ Four-value receiver adjudication (ALLOW / REFUSE / NOT EVALUABLE / STALE): [FOUR
 
 Languages: English first, Chinese after. 本仓文档一律英文在前、中文在后。
 
+## Try it in ten minutes / 十分钟上手
+
+**Before anything else, check that this machine can run the round.**
+先确认这台机器能跑，而不是先撞一个 traceback：
+
+```
+git clone https://github.com/SynomosAI/open-review-bench
+cd open-review-bench
+python tools/preflight_outsider.py --repo .
+```
+
+Five checks, each prints its own fix: `python >= 3.10`, **`git` actually executable** (a Windows `.CMD`
+shim is not), `node` on PATH, a `.git` directory, console encoding. `all checks passed` means the round
+can run here. This exists because three strangers-in-a-row hit the same three walls and could not tell
+them apart from a broken repository.
+
+**Then send back what you got.** 跑完请回一张回执，带环境、pin、命令、计数、命名失败与 NOT EVALUABLE：
+
+- form: [`.github/ISSUE_TEMPLATE/rerun-receipt.yml`](.github/ISSUE_TEMPLATE/rerun-receipt.yml)
+- what each field is for: [docs/RERUN-RECEIPT.md](docs/RERUN-RECEIPT.md)
+
+The environment goes **next to the number**, not in a footnote: `65/71` is a claim about Linux+clone,
+`61/71` about Windows with the round applied, `60/71` about a Windows tarball with no `.git`.
+一个裸数字只描述一个环境。
+
+
 **Status, 2026-12-05: the trial week is complete; still not a service.** Fifteen days are
 logged in [TRIAL.md](TRIAL.md) - the five of the trial week (day 5 now filled, and the week's
 exit condition met on paper) and ten that followed it, each one a defect found by using the
