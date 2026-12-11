@@ -36,6 +36,21 @@ claims digests: change one word and it is invalid.  The gate's own
 self-test runs a mutation corpus and a historical-incident corpus;
 every bad draft must FAIL or the gate does not ship.
 
+Draft kinds.  The default is "runnable": the full suite above.
+"correspondence" exists for a letter that discusses fixtures or a runner
+without publishing our own count or asking the reader to run anything --
+for example, an invitation whose whole point is that the implementer must
+NOT look at our code first, where attaching a command would contaminate
+the independent reading.  It is not a lighter gate for results: any k/n
+count, command or expected-output claim, run claim, executable evidence,
+or first-person measured number automatically escalates the draft to the
+full runnable suite, whatever the evidence file declares.  In genuine
+correspondence, cold start means every link fetched logged-out and
+fingerprinted, every quote checked against its primary source, and every
+salient number registered as an external / primary-source number that
+actually appears in the fetched source it cites.  A number merely
+labelled external does not pass.
+
 What a machine cannot judge -- whether a hostile expert would read the
 draft as marketing, whether the other party's position is represented
 fairly -- still needs a named human red-team record in the evidence
@@ -94,6 +109,19 @@ ALLOWED_CMD = ("python3 ", "python ", "git clone ", "git checkout ",
                "cd ", "unzip ", "sha256sum ")
 FORBIDDEN_CMD = ("rm ", "sudo", "curl", "wget", "| sh", "| bash", "pip install",
                  "chmod", "mkfs", "dd ", "> /", "eval", "exec(", " -c ", " -c\"", " -c'")
+COMMAND_CLAIM = re.compile(
+    r"(?m)(?:^\s*(?:\$|%)?\s*(?:python3?|git\s+clone|pip\s+install|unzip|"
+    r"sha256sum)\b|`[^`]*(?:python3?|git\s+clone)[^`]*`|"
+    r"\b(?:run|execute|invoke)\s+(?:the\s+)?(?:command|script|checker|self-?test)\b|"
+    r"\bexpected\s+(?:last\s+line|output)\b|\bexit\s+(?:code\s+)?0\b)", re.I)
+OWN_MEASUREMENT = re.compile(
+    r"\b(?:I|we)\s+(?:have\s+)?(?:measured|ran|tested|executed|scored)\b"
+    r"[^.\n]{0,60}\d|\b\d+\s+(?:passed|failed|skipped)\b|"
+    r"\b(?:passed|failed|scored)\s+\d|"
+    r"\b\d+\s+(?:of\s+\d+\s+)?(?:tests?|checks?)\s+(?:passed|failed|pass|fail)\b", re.I)
+SALIENT_NUMBER = re.compile(
+    r"\b\d+/\d+\b|\b\d{1,3}(?:,\d{3})+\b|\b\d+(?:\.\d+)?%|"
+    r"\b\d+-case\b|\b\d+\s+(?:seconds|cases|commits|files|words)\b")
 NEGATION = re.compile(r"\b(not|no|never|without|isn't|aren't|doesn't|don't|"
                       r"cannot|can't|nor|neither|still owed|yet)\b", re.I)
 
@@ -166,6 +194,9 @@ class Gate:
         self.code = {}             # filename -> source text
         self.outputs = []          # (label, exit, stdout+stderr, seconds)
         self.counts = sorted(set(re.findall(r"\b\d+/\d+\b", text)))
+        self.declared_kind = self.ev.get("draft_kind", "runnable")
+        self.effective_kind = self.declared_kind
+        self.escalation_reasons = []
 
     def bad(self, cls, msg):
         self.fail[cls].append(msg)
@@ -227,8 +258,35 @@ class Gate:
     def check(self):
         t, ev = self.text, self.ev
         self.fetch_links()
-        runnable_claim = bool(self.counts) or bool(re.search(
-            r"\b(run|rerun|re-run|script|fixture|self-?test|verifier|checker)\b", t, re.I))
+        if self.declared_kind not in ("runnable", "correspondence"):
+            self.bad("red_team_claims",
+                     f"unknown draft_kind {self.declared_kind!r}: only 'runnable' "
+                     "and 'correspondence' exist, and neither is chosen by wish")
+            self.declared_kind = "runnable"
+        if self.declared_kind == "correspondence":
+            # The declaration is a claim, and the machine checks it.  Any
+            # result or runnable material escalates to the full suite;
+            # there is no correspondence-shaped hole to hide a count in.
+            if self.counts:
+                self.escalation_reasons.append(f"k/n count(s) {self.counts}")
+            if self.commands or COMMAND_CLAIM.search(t):
+                self.escalation_reasons.append("command / expected-output claim")
+            if OWN_MEASUREMENT.search(t):
+                self.escalation_reasons.append("first-person measured number")
+            if any(c.get("type") == "run" for c in ev.get("claims", [])):
+                self.escalation_reasons.append("run claim in claims.json")
+            if ev.get("extra_commands") or (ev.get("negative_controls") or {}).get("command"):
+                self.escalation_reasons.append("executable evidence commands")
+            if self.escalation_reasons:
+                self.effective_kind = "runnable"
+                self.ok("red_team_claims",
+                        "declared correspondence escalated to the full runnable "
+                        "suite: " + "; ".join(self.escalation_reasons))
+            else:
+                self.effective_kind = "correspondence"
+        correspondence = self.effective_kind == "correspondence"
+        runnable_claim = (not correspondence) and (bool(self.counts) or bool(re.search(
+            r"\b(run|rerun|re-run|script|fixture|self-?test|verifier|checker)\b", t, re.I)))
 
         # 7 safety first: decide what may run at all
         for pat, what in [(r"ghp_[A-Za-z0-9]{20,}|github_pat_\S+", "GitHub token"),
@@ -292,6 +350,10 @@ class Gate:
                 self.ok("determinism", f"two clean runs byte-identical ({h(run1[1])})")
         elif runnable_claim:
             self.bad("determinism", "nothing ran twice, determinism unproven")
+        elif correspondence:
+            self.ok("determinism",
+                    "no executable or measured claim to reproduce; links, quotes "
+                    "and registered numbers were reconciled against fetched sources")
 
         # 4 negative controls: executed, not asserted
         claims_neg = bool(find_positive(t, r"negative controls?|always-(pass|allow|accept)"))
@@ -418,7 +480,11 @@ class Gate:
                              f"run claim {c.get('covers')!r} operator_grade {g!r} "
                              f"not in {GRADES}")
                 elif g in ("same-operator", "same-team") and find_positive(
-                        t, r"independent|external(ly)? (re-?run|verified|validation)|"
+                        # "Independent researcher" is a signature identity,
+                        # not a claim about who ran the test (2026-12-11
+                        # SCITT false positive); everything else still fails
+                        re.sub(r"\bindependent researcher\b", "", t, flags=re.I),
+                        r"independent|external(ly)? (re-?run|verified|validation)|"
                            r"outsiders? (have |has )?(re-?run|verified)"):
                     self.bad("red_team_claims",
                              f"wording outruns operator grade {g}: same hands "
@@ -426,13 +492,42 @@ class Gate:
                 elif g in ("external-rerun", "independent-implementation") and not receipt_ok:
                     self.bad("red_team_claims",
                              f"operator grade {g} claimed with no fetched third-party receipt")
-        salient = set(re.findall(r"\b\d+/\d+\b|\b\d{1,3}(?:,\d{3})+\b|\b\d+(?:\.\d+)?%|"
-                                 r"\b\d+-case\b|\b\d+\s+(?:seconds|cases|commits|files|words)\b", t))
+        salient = set(SALIENT_NUMBER.findall(t))
         for n in sorted(salient):
             if n not in registered and not any(n in r for r in registered):
                 self.bad("red_team_claims",
                          f"unregistered number {n!r}: every number maps to a typed "
                          "claim in claims.json, hand-typed numbers do not ship")
+        if correspondence:
+            for n in sorted(salient):
+                holders = [c for c in claims
+                           if n in [str(c.get(k, "")) for k in ("covers", "value")]
+                           or n in [str(x) for x in c.get("registers", [])]]
+                if not holders:
+                    continue  # unregistered-number FAIL above already names it
+                c = holders[0]
+                src = c.get("source_url", "")
+                if c.get("provenance") not in ("external", "primary-source") or not src:
+                    self.bad("red_team_claims",
+                             f"correspondence number {n!r} is not an external / "
+                             "primary-source claim with a source_url; our own "
+                             "numbers belong in a runnable draft, run by the gate")
+                    continue
+                if src.startswith("file://") and not self.allow_file:
+                    self.bad("red_team_claims", f"number {n!r} cites a local file: {src}")
+                    continue
+                try:
+                    _, body = fetch(src)
+                    body = body.decode("utf-8", "replace")
+                except Exception as e:
+                    self.bad("primary_sources",
+                             f"source for number {n!r} does not fetch: {src} ({e})")
+                    continue
+                plain = re.sub(r"<[^>]+>", " ", body)
+                if n not in plain and n.replace(",", "") not in plain.replace(",", ""):
+                    self.bad("primary_sources",
+                             f"number {n!r} labelled external but does not appear "
+                             f"in its cited source {src} -- a label is not provenance")
         for h in sorted(set(re.findall(r"\b[0-9a-f]{40}\b", t))):
             if h not in registered and not any(h in u for u in self.urls):
                 self.bad("red_team_claims",
@@ -454,11 +549,11 @@ class Gate:
         for m in re.finditer(r"\b(no|not any|nobody|nothing)\b[^.\n]{0,60}"
                              r"\b(exists?|has (?:ever )?\w+|implementation)\b", t, re.I):
             ctx = t[max(0, m.start()-80):m.end()+80]
-            if not re.search(r"search|retrieval|within|scope|found|yet in|public", ctx, re.I):
+            if not re.search(r"\b(search|retrieval|within|scope|found|public)\b|yet in", ctx, re.I):
                 self.bad("red_team_claims",
                          f"bare absence claim {m.group(0)!r}: only 'not found within "
                          "a stated search scope' is allowed")
-        if self.counts:
+        if self.counts or correspondence:
             lim = ev.get("limits", "")
             if not lim or lim not in t:
                 self.bad("record_completeness",
@@ -486,6 +581,12 @@ class Gate:
                     self.bad("primary_sources",
                              f"quoted text not found in any fetched primary source: {q[:80]!r}...")
 
+        if correspondence and not self.fail["outsider_cold_start"] \
+                and not self.fail["primary_sources"]:
+            self.ok("outsider_cold_start",
+                    f"correspondence cold start: {len(self.urls)} link(s) fetched "
+                    "logged-out and fingerprinted, quotes and salient numbers "
+                    "reconciled against primary sources, no runnable claim made")
         # 6 environment / 10 record completeness: counts carry their context
         if self.counts:
             if not re.search(r"\b[0-9a-f]{7,40}\b", t):
@@ -582,6 +683,9 @@ class Gate:
                     self.ev, sort_keys=True).encode()).hexdigest(),
                 "note": "bound to these digests: change one word in draft or "
                         "claims and this receipt, and any approval of it, is invalid",
+                "draft_kind_declared": self.declared_kind,
+                "draft_kind_effective": self.effective_kind,
+                "escalation_reasons": self.escalation_reasons,
                 "counts_in_draft": self.counts, "commands_run": self.commands,
                 "links": self.urls,
                 "runs": [{"label": l, "exit": e, "seconds": s,
@@ -613,7 +717,9 @@ def selftest():
     open(code, "w").write(BOOL_TABLE)
     src = os.path.join(d, "source.html")
     open(src, "w").write("<p>The receipt shows which evidence the decision "
-                         "was made on. It does not show that the evidence was true.</p>")
+                         "was made on. It does not show that the evidence was true.</p>"
+                         "<p>Todd reported zero admissions across 3,000 mutations "
+                         "per run.</p>")
     url, surl = "file://" + code, "file://" + src
     commit = "b51c710c54f1c50d8fe665cad80a52eb73a3d294"
     good = f"""Henri, all,
@@ -636,6 +742,8 @@ After downloading that file, run:
   python3 four_value.py --selftest
 
 Expected last line: "table self-test 3/3".
+
+Xinghua Zhao\nIndependent researcher
 """
     ev_good = {"claims": [
                    {"type": "run", "covers": "3/3", "registers": ["3-case"],
@@ -774,6 +882,84 @@ Expected: 30/30, exit 0. Code: {url}
                   if False else good.replace("Python 3.12.3", "Python 3.12.3, 99% coverage,"),
     }
     cases += [(f"mutant: {k}", v, ev_good, "FAIL") for k, v in mutants.items()]
+
+    # ---- correspondence: a letter, not a hole to hide results in ----
+    letter = f"""Dear Kayode,
+
+Yes, that approach suits me. Todd has already reported an external
+re-run of our fixture package, with zero admissions across 3,000
+mutations per run, and his reading found two gaps we are still fixing.
+What you propose is different: a fresh implementer building a runner
+from the draft text alone, answers frozen before any comparison with
+our fixtures. Please do not look at our code first is the whole point,
+so this letter deliberately gives no command to run.
+
+"The receipt shows which evidence the decision was made on. It does not show that the evidence was true."
+
+The archive is here, for after a volunteer's own reading is frozen:
+{surl}
+
+That is the honest limit of what we have: an external report about our
+own package and two confirmed gaps being fixed, not a fresh
+implementation of your draft.
+
+Xinghua Zhao
+Independent researcher
+"""
+    ev_letter = {"draft_kind": "correspondence",
+                 "claims": [
+                     {"type": "number", "value": "3,000", "registers": ["3,000"],
+                      "provenance": "external", "source_url": surl,
+                      "note": "Todd's reported mutations per run, his run not ours"},
+                     {"type": "link", "url": surl,
+                      "fingerprint": "3,000 mutations"}],
+                 "limits": "That is the honest limit of what we have: an external report about our\nown package and two confirmed gaps being fixed, not a fresh\nimplementation of your draft.",
+                 "quote_sources": [surl],
+                 "human_red_team": ev_good["human_red_team"],
+                 "language": "en"}
+    def letter_ev(**kw):
+        e = json.loads(json.dumps(ev_letter)); e.update(kw); return e
+    own_number = letter_ev(claims=ev_letter["claims"] + [
+        {"type": "number", "value": "9,999", "registers": ["9,999"],
+         "provenance": "own", "note": "our own number, dressed as correspondence"}])
+    fake_external = letter_ev(claims=ev_letter["claims"] + [
+        {"type": "number", "value": "9,999", "registers": ["9,999"],
+         "provenance": "external", "source_url": surl,
+         "note": "labelled external, absent from the cited source"}])
+    run_claim = letter_ev(claims=ev_letter["claims"] + [
+        {"type": "run", "covers": "the package", "operator_grade": "same-operator",
+         "note": "a run claim hiding in a letter's claims file"}])
+    cases += [
+        ("honest correspondence, no command on purpose", letter, ev_letter, "PASS"),
+        ("correspondence hiding a k/n count",
+         letter + "\nOur fixture is 25/25, by the way.\n", ev_letter, "FAIL"),
+        ("correspondence hiding a count in words",
+         letter + "\nAll 42 checks passed on our side.\n", ev_letter, "FAIL"),
+        ("correspondence hiding a first-person measurement",
+         letter + "\nWe measured 42 cases before writing.\n", ev_letter, "FAIL"),
+        ("correspondence hiding a percent",
+         letter + "\nCoverage is 99% already.\n", ev_letter, "FAIL"),
+        ("correspondence hiding an inline command",
+         letter + "\nJust try `python3 four_value.py --selftest` first.\n",
+         ev_letter, "FAIL"),
+        ("correspondence hiding expected output",
+         letter + "\nExpected output: everything passes.\n", ev_letter, "FAIL"),
+        ("correspondence with our own registered number",
+         letter + "\nWe also saw 9,999 mutations internally.\n", own_number, "FAIL"),
+        ("correspondence number falsely labelled external",
+         letter + "\nTodd also saw 9,999 mutations.\n", fake_external, "FAIL"),
+        ("correspondence with a run claim in claims.json",
+         letter, run_claim, "FAIL"),
+        ("correspondence with executable evidence",
+         letter, letter_ev(extra_commands=["python3 four_value.py --selftest"]), "FAIL"),
+        ("correspondence with an altered quote",
+         letter.replace("evidence was true", "evidence was sound"), ev_letter, "FAIL"),
+        ("correspondence with limits deleted",
+         letter.replace("That is the honest limit of what we have: an external report about our\nown package and two confirmed gaps being fixed, not a fresh\nimplementation of your draft.", ""),
+         ev_letter, "FAIL"),
+        ("unknown draft kind invented to be lighter",
+         letter, letter_ev(draft_kind="informal"), "FAIL"),
+    ]
     bad = 0
     for name, text, ev, want in cases:
         g = Gate(text, ev, allow_file=True).check()
@@ -793,6 +979,8 @@ Expected: 30/30, exit 0. Code: {url}
 
 
 TEMPLATE = {
+    "draft_kind": "runnable  (or 'correspondence': no own count, no command; "
+                  "any k/n, command or measured number escalates automatically)",
     "claims": [
         {"type": "run", "covers": "30/30", "registers": ["30-case"],
          "commit": "", "date": "", "operator_grade": "same-operator",
