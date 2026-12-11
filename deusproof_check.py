@@ -9,8 +9,10 @@ the action. Identity/authority in production is NOT tested: the DIDs are
 placeholders and the records carry no principal/agent signature.
 
 Usage:
-  python3 deusproof_check.py --fetch /tmp/deusproof   # download, then check
-  python3 deusproof_check.py /tmp/deusproof           # check only, offline
+  python3 deusproof_check.py                          # offline: pinned 2026-12-11
+                                                       # snapshot beside this file
+  python3 deusproof_check.py --fetch /tmp/deusproof   # re-download live pack, check
+  python3 deusproof_check.py /tmp/deusproof           # check a directory, offline
 
 Four values, priority REFUSE > NOT EVALUABLE > STALE > ALLOW.
 Missing evidence is never a pass. Requires Linux with the openssl command
@@ -21,7 +23,7 @@ treats the 2026-12-10 grant seal as the last status evidence, because the
 pack carries no status checkpoint. Bitcoin/OpenTimestamps is reported as
 present only, never counted as verified.
 """
-import copy, hashlib, json, pathlib, re, subprocess, sys, urllib.request
+import base64, copy, hashlib, json, pathlib, re, subprocess, sys, tempfile, urllib.request
 from datetime import datetime, timezone, timedelta
 
 BASE = "https://deusproof.com/examples/fg-tida-darm/"
@@ -85,8 +87,20 @@ def scope_check(case, grant, action):
 
 def main():
     args = [a for a in sys.argv[1:] if a != "--fetch"]
-    d = pathlib.Path(args[0] if args else "/tmp/deusproof")
-    if "--fetch" in sys.argv: fetch(d)
+    if args:
+        d = pathlib.Path(args[0])
+        if "--fetch" in sys.argv: fetch(d)
+    elif "--fetch" in sys.argv:
+        d = pathlib.Path("deusproof-data"); fetch(d)
+    else:
+        # pinned snapshot of the public pack as fetched 2026-12-11; every
+        # file hash-checked on unpack, so a tampered snapshot fails loud
+        snap = json.loads(pathlib.Path("deusproof_snapshot.json").read_text())
+        d = pathlib.Path(tempfile.mkdtemp(prefix="deusproof-"))
+        for name, f in snap["files"].items():
+            raw = base64.b64decode(f["b64"])
+            assert sha(raw) == f["sha256"], f"snapshot file {name} hash mismatch"
+            (d / name).write_bytes(raw)
     man = json.loads((d / "manifest.json").read_text())
     rows, recs, seals, hashes = {}, {}, {}, {}
     for r in man["records"]:
