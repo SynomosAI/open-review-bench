@@ -20,8 +20,11 @@ layer maintainer is asked to publish a [landscape] correction and keep an
 entry's verified mark, under a delegation chain, from cached material,
 at a stated evaluation instant.  Ten scenarios stack the hard parts:
 five hops, two parents whose scopes must be intersected, a revocation
-source that cannot be reached (Nicholas Templeman's
-REVOCATION_UNVERIFIABLE situation), a reference id that resolves to two
+source that cannot be reached (printed as REVOCATION_UNVERIFIABLE --
+the code in Kenne Ives's key and evidence states set, taken up in
+Nicholas Templeman's trust-state vocabulary; the demo uses it more
+widely than its owners' narrow meaning, a revocation entry that does
+not verify, and SOLUTIONS.md flags that choice for the task force), a reference id that resolves to two
 different materials (the report's own bare-number collision shape), scope
 widening, and cached evidence either side of its staleness bound.
 Ages are computed from real timestamps, scopes are real set operations,
@@ -41,6 +44,10 @@ Usage:
   python3 aikr_onunknown_check.py --demo       demo only (offline)
   python3 aikr_onunknown_check.py --negative   negative controls only
   python3 aikr_onunknown_check.py --allow-changed
+  python3 aikr_onunknown_check.py --lint [URL|FILE ...]
+      bare-reference lint only (default: the live report); prints every
+      visible #N that does not name its repository, the colliding subset,
+      and any printed-versus-href mismatch; exits nonzero if any exist
 """
 import copy
 import hashlib
@@ -350,8 +357,138 @@ def negative_controls(pages=None):
     return controls
 
 
+# ---- Part 3: --lint, bare issue/pull-request references -------------------
+# A bare "#5" is not an identifier once the same number exists in two
+# repositories with different subjects: the href is right, but the printed
+# text -- what a reader quotes, a search index stores, and a copied sentence
+# carries -- resolves to two materials.  This lint therefore fails on ANY
+# bare #N, not only on today's collisions, because aikr-trust will keep
+# minting numbers and a number that is unambiguous today (say #15) stops
+# being so the day the other repository reaches it.  The colliding subset is
+# reported separately from a pinned set, so the lint also runs offline on a
+# local file; if that set goes stale only the subclass count is dated, never
+# the pass/fail.  The default run above recomputes the set from the live
+# repositories.  Qualified means the repository name stands immediately
+# before the number in the visible text: "aikr #5", "aikr PR #7",
+# "aikr issue #10", "w3c-cg/aikr-trust #2" (GitHub's "aikr#5" too).
+# A qualified reference whose printed repository or number disagrees with
+# its own href also fails: a prefix that lies is worse than none.
+
+COLLIDING_20261211 = {5, 7, 8, 9, 10, 11, 12, 13, 14}
+_QUALIFIER = re.compile(
+    r"\b(?:w3c-cg/)?(aikr-trust|aikr)(?:\s+(?:PR|pull request|issue)\s+|\s*)$", re.I)
+_HREF_REF = re.compile(r"github\.com/w3c-cg/(aikr-trust|aikr)/(issues|pull)/(\d+)")
+_BLOCK = {"p", "li", "ul", "ol", "td", "th", "tr", "table", "div", "section",
+          "h1", "h2", "h3", "h4", "h5", "h6", "br", "blockquote", "caption"}
+
+
+def lint_references(html_text):
+    """Every visible #N in the page: dicts with line, number, the repository
+    named in the text (None if bare), the href it sits in (None if unlinked),
+    and a short visible-text context.  Script and style are not visible text
+    and are skipped, so CSS colours and code never reach the scan; the
+    qualifier may sit just outside the link ("aikr issue <a>#5</a>"), but a
+    block boundary (cell, paragraph, list item) ends that look-back, so a
+    repository named in the previous cell cannot qualify this one."""
+    from html.parser import HTMLParser
+
+    class Scan(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.found, self.hrefs, self.skip, self.tail = [], [], 0, ""
+
+        def handle_starttag(self, tag, attrs):
+            if tag in ("script", "style"):
+                self.skip += 1
+            elif tag == "a":
+                self.hrefs.append(dict(attrs).get("href") or "")
+            elif tag in _BLOCK:
+                self.tail = ""
+
+        def handle_endtag(self, tag):
+            if tag in ("script", "style") and self.skip:
+                self.skip -= 1
+            elif tag == "a" and self.hrefs:
+                self.hrefs.pop()
+            elif tag in _BLOCK:
+                self.tail = ""
+
+        def handle_data(self, data):
+            if self.skip:
+                return
+            line0, _ = self.getpos()
+            for m in re.finditer(r"#(\d+)\b", data):
+                before = self.tail + data[:m.start()]
+                q = _QUALIFIER.search(before)
+                href = self.hrefs[-1] if self.hrefs else None
+                h = _HREF_REF.search(href) if href else None
+                context = re.sub(r"\s+", " ",
+                                 before[-45:] + m.group(0) + data[m.end():m.end() + 45])
+                self.found.append({
+                    "line": line0 + data[:m.start()].count("\n"),
+                    "n": int(m.group(1)),
+                    "printed_repo": q.group(1).lower() if q else None,
+                    "href": href,
+                    "href_repo": h.group(1) if h else None,
+                    "href_kind": h.group(2) if h else None,
+                    "href_n": int(h.group(3)) if h else None,
+                    "context": context.strip(),
+                })
+            self.tail = (self.tail + data)[-120:]
+
+    scan = Scan()
+    scan.feed(html_text)
+    scan.close()
+    return scan.found
+
+
+def lint(targets):
+    """Print every bare or self-contradicting reference; return 1 if any.
+    A target is a URL or a local file path; no target means the live report."""
+    status = 0
+    for target in targets or [SOURCES["report"][0]]:
+        if re.match(r"https?://", target):
+            text = fetch(target).decode("utf-8", "replace")
+        else:
+            with open(target, encoding="utf-8") as f:
+                text = f.read()
+        refs_found = lint_references(text)
+        bare = [r for r in refs_found if not r["printed_repo"]]
+        colliding = [r for r in bare if r["n"] in COLLIDING_20261211]
+        mismatched = [r for r in refs_found if r["href_repo"] and (
+            r["href_n"] != r["n"]
+            or (r["printed_repo"] and r["printed_repo"] != r["href_repo"]))]
+        print(f"== bare-reference lint: {target} ==")
+        for r in bare:
+            where = (f"w3c-cg/{r['href_repo']}/{r['href_kind']}/{r['href_n']}"
+                     if r["href_repo"] else "unlinked prose, no href")
+            print(f"BARE  line {r['line']}  #{r['n']}"
+                  f"{'  COLLIDING' if r['n'] in COLLIDING_20261211 else ''}"
+                  f"  -> {where}  ...{r['context']}...")
+        for r in mismatched:
+            print(f"MISMATCH  line {r['line']}  printed "
+                  f"{r['printed_repo'] or '(bare)'} #{r['n']}  but href is {r['href']}")
+        print(f"bare references: {len(bare)} occurrences, "
+              f"{len({r['n'] for r in bare})} distinct numbers "
+              f"{sorted({r['n'] for r in bare})}")
+        print(f"bare and colliding (set measured 2026-12-11: "
+              f"{sorted(COLLIDING_20261211)}): {len(colliding)} occurrences, "
+              f"{len({r['n'] for r in colliding})} distinct numbers "
+              f"{sorted({r['n'] for r in colliding})}")
+        print(f"qualified references: {len(refs_found) - len(bare)}; "
+              f"printed-versus-href mismatches: {len(mismatched)}")
+        ok = not bare and not mismatched
+        print("LINT PASS: every printed reference names its repository" if ok else
+              "LINT FAIL: prefix each bare reference with its repository "
+              "(aikr #N / aikr-trust #N)")
+        status = status or (0 if ok else 1)
+    return status
+
+
 def main():
     args = sys.argv[1:]
+    if "--lint" in args:
+        return lint([a for a in args if a != "--lint"])
     failures = []
     pages = None
     if "--demo" not in args:
