@@ -48,7 +48,19 @@ jobs:
         run: python3 publish_parity.py --selftest
 
       - name: the bytes we recorded must be the bytes in this checkout
-        run: python3 publish_parity.py --check
+        run: |
+          # The check needs the commit the inventory names, and that commit is usually older
+          # than this depth-1 checkout. Fetch it first: the rule must be able to answer "it
+          # agrees" or "it differs", not only "I cannot see it". Measured 2026-12-11: twelve
+          # consecutive runs on main failed here with
+          #   the inventory names tree 793eac179e, and this checkout cannot see commit cbd6b47
+          #   to compare the two: unconfirmed here, which is not the same as agreeing
+          #   PARITY FAILED
+          # The step that fetches the commit ran *after* this one, so it never ran at all.
+          named=$(python3 -c "import json;print(json.load(open('publish/inventory.json',encoding='utf-8'))['commit'])")
+          echo "the inventory names $named"
+          git fetch --depth 1 origin "$named" || git fetch --unshallow || git fetch --deepen=2000
+          python3 publish_parity.py --check
 
       # The check above compares the inventory with the tree, and the tree is what the inventory was
       # frozen from: it agrees with itself even when the commit it names holds other bytes. The one
