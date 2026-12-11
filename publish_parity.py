@@ -259,6 +259,22 @@ def walk_tree(root: Path, line_endings_ignored: bool = False) -> dict[str, str]:
     return found
 
 
+def _seat() -> str:
+    """Who is freezing, as the ownership file names them.
+
+    `protocol_problems` refuses a ledger line whose `by` is not one of `seats`, so a freeze that
+    cannot say who did it is not a freeze. Reading the name from ownership.json keeps the ledger
+    and the ownership file using one vocabulary instead of two.
+    """
+    try:
+        seats = json.loads(OWNERSHIP.read_text(encoding="utf-8")).get("seats") or []
+        if seats:
+            return str(seats[0])
+    except Exception:
+        pass
+    return "unknown"
+
+
 def freeze_local(out: Path) -> dict:
     """The same inventory, read from the commit instead of from GitHub.
 
@@ -301,6 +317,10 @@ def freeze_local(out: Path) -> dict:
         "repo": REPO,
         "ref": REF,
         "commit": commit,
+        # The tree this inventory describes. `--check` refuses an inventory that names only a
+        # commit: a commit id is a hash over its tree, so naming the commit and not the tree
+        # leaves the bytes uncross-checkable for anyone who does not hold that commit (issue #63).
+        "tree": git(["rev-parse", "HEAD^{tree}"]).decode().strip(),
         "files": len(entries),
         "entries": entries,
     }
@@ -322,7 +342,28 @@ def freeze_local(out: Path) -> dict:
     inv["previous"] = previous
 
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(inv, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    payload = json.dumps(inv, indent=1, sort_keys=True) + "\n"
+    # `newline="\n"`: on Windows, text mode rewrites every line ending to CRLF, so the bytes on
+    # disk would not be the bytes the ledger just recorded a sha256 of. Measured 2026-12-11:
+    # write_text() produced sha256 4dd60b11 while the ledger said 18b86940 for the same payload.
+    with open(out, "w", encoding="utf-8", newline="\n") as f:
+        f.write(payload)
+
+    # The ledger line belongs to the same call as the version bump. Writing the inventory and
+    # leaving the ledger to a second step is how the two records drift: the inventory says
+    # version N, the ledger still ends at N-1, and `--check` reports them disagreeing (issue #63).
+    led = {
+        "at": time.strftime("%Y-%m-%d"),
+        "by": _seat(),
+        "commit": inv["commit"],
+        "files": inv["files"],
+        "note": "frozen locally from HEAD, tree recorded, ledger line written by the same call",
+        "sha256": hashlib.sha256(payload.encode("utf-8")).hexdigest(),
+        "version": inv["version"],
+    }
+    LEDGER.parent.mkdir(parents=True, exist_ok=True)
+    with open(LEDGER, "a", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(led, sort_keys=True, ensure_ascii=False) + "\n")
     return inv
 
 
