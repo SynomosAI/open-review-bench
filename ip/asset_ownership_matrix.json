@@ -1,11 +1,11 @@
 {
  "note": "One row per tracked file: what class it is in, what licence it carries, who first committed it, and for generated files the command that wrote it. Rendered by `python ip/ip.py --render`; --check refuses a stale copy.",
- "files": 785,
+ "files": 789,
  "by_kind": {
   "generated": 43,
   "licence": 1,
   "manifest": 1,
-  "original": 740
+  "original": 744
  },
  "rows": [
   {
@@ -27,6 +27,13 @@
    "kind": "original",
    "licence": "MIT",
    "author": "Steven Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": ".github/ISSUE_TEMPLATE/rerun-receipt.yml",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
    "author_email": "zhaoxinghua09@gmail.com"
   },
   {
@@ -1086,6 +1093,13 @@
    "kind": "original",
    "licence": "MIT",
    "author": "Steven Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "docs/RERUN-RECEIPT.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
    "author_email": "zhaoxinghua09@gmail.com"
   },
   {
@@ -4335,6 +4349,20 @@
   },
   {
    "path": "tools/parses.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "tools/preflight_outsider.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "tools/round_after_commit.py",
    "kind": "original",
    "licence": "MIT",
    "author": "Xinghua Zhao",
