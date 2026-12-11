@@ -11,6 +11,9 @@ Four-value receiver adjudication (ALLOW / REFUSE / NOT EVALUABLE / STALE): [FOUR
 
 Languages: English first, Chinese after. 本仓文档一律英文在前、中文在后。
 
+**Start here / 从这里开始: [START.md](START.md)** — 入口、流程、回执字段、四种读者各走哪条。
+
+
 ## Try it in ten minutes / 十分钟上手
 
 **Before anything else, check that this machine can run the round.**
