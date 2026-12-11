@@ -71,12 +71,30 @@ def fetch(url):
         return r.read()
 
 
-def fetch_json(url):
-    req = urllib.request.Request(url, headers={
-        "User-Agent": "aikr-onunknown-check",
-        "Accept": "application/vnd.github+json"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+def fetch_page(url):
+    """(final_url, text) or (None, "") on 404.  Public HTML, not the API:
+    an unauthenticated API budget is shared by everyone behind one egress
+    address, and a review checker that dies on somebody else's rate limit
+    is not rerunnable in any useful sense."""
+    import urllib.error
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "aikr-onunknown-check"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.url, r.read().decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return None, ""
+            if attempt == 2:
+                raise
+        except Exception:
+            if attempt == 2:
+                raise
+
+
+def page_title(text):
+    m = re.search(r"<title>(.*?)</title>", text, re.S)
+    return re.sub(r"\s+", " ", m.group(1)).strip() if m else ""
 
 
 def entries(html):
@@ -131,29 +149,31 @@ def report_checks(allow_changed=False):
        len(R) == 34 and all(str(n) in label for label, _, _, n in R), f"n={len(R)}")
     bare = sorted({n for label, repo, _, n in R
                    if repo == "aikr" and "aikr" not in label})
-    live = fetch_json("https://api.github.com/repos/w3c-cg/aikr-trust/issues"
-                      "?state=all&per_page=100")
-    live_by_n = {d["number"]: d for d in live}
     # Computed over every bare number, not a remembered shortlist: an
     # earlier draft of this review said three collisions because it only
     # looked at open issues.  The full set is nine.
-    collide = sorted(n for n in bare if n in live_by_n)
+    live_by_n = {}
+    for n in bare:
+        url, text = fetch_page(f"https://github.com/w3c-cg/aikr-trust/issues/{n}")
+        if url:
+            live_by_n[n] = (url, page_title(text))
+    collide = sorted(live_by_n)
     ck("bare old-repo numbers that now also exist, differently, in aikr-trust: 9",
        collide == [5, 7, 8, 9, 10, 11, 12, 13, 14], f"colliding={collide}")
     ck("aikr-trust #5 is declared-versus-executed experience, not the report's #5",
-       "declared versus executed" in live_by_n[5]["title"])
+       "declared versus executed" in live_by_n[5][1])
     ck("aikr-trust #9 is resolution independence, not the report's #9",
-       live_by_n[9]["title"].startswith("Resolution independence"))
-    ck("aikr-trust #10 is an open gateway-delegation pull request, not the report's #10",
-       "pull_request" in live_by_n[10] and live_by_n[10]["state"] == "open")
+       live_by_n[9][1].startswith("Resolution independence"))
+    ck("aikr-trust #10 is a gateway-delegation pull request, not the report's #10",
+       live_by_n[10][0].endswith("/pull/10") and "gateway delegation" in live_by_n[10][1])
     ck("onUnknown cell verbatim", ONUNKNOWN in report)
     ck("staleness-bound cell verbatim", STALENESS in report)
     ck("implementation-reports sentence present unqualified",
        "no implementation reports" in report)
-    pr35 = fetch_json("https://api.github.com/repos/w3c-cg/aikr/pulls/35")
+    _, pr35 = fetch_page("https://github.com/w3c-cg/aikr/pull/35")
     ck("aikr #35 merged 2026-12-08 and not cited in the report",
-       (pr35.get("merged_at") or "").startswith("2026-12-08")
-       and "aikr/pull/35" not in report, f"merged_at={pr35.get('merged_at')}")
+       '"state":"MERGED"' in pr35 and "2026-12-08T05:33:04Z" in pr35
+       and "aikr/pull/35" not in report, "merged 2026-12-08T05:33:04Z")
     ck("aikr-trust PR #10 not cited either (it is not merged, so it should not be)",
        "aikr-trust/pull/10" not in report)
     ck("reviewer absent from the report text", not OWN.search(report))
