@@ -1,0 +1,710 @@
+[
+  {
+    "id": "A1",
+    "term": "Registry",
+    "definition": "\"The law that every governed entity is registered at birth: before an agent, model, tool, or dataset may act within a governed domain, its identity and configuration are entered into a registry whose records persist across the whole lifecycle. Registration is an obligation, not an honor.\"",
+    "source": "specified — lgd-theory (\"Every entity is registered at birth\"); demonstrated in lgd-medai-demo (Act I).",
+    "instance": "lgd-medai-demo Act I (registration at birth), re-run 2026-11-12 — exit 0, `final_state = RESUMED`; run command in the §1 source line above.",
+    "instance_type": "runnable-or-filed",
+    "relation_to_fg_tida": "WG0 D1 — the governing-law sense of \"registry\" (a register with lifecycle-persistent records and registration as an obligation). Distinct from Blanco #51 4.1.11 \"AI Agent Registry\", which catalogues fields (purpose, owner, data access, model version, operational status) — see overlap note §7.1. WG1 — a registry is the record a remote-attestation check reads against. WG2 — registration is prior to any enforcement decision.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": [
+      "D1"
+    ]
+  },
+  {
+    "id": "A2",
+    "term": "Evidence",
+    "definition": "\"The law that every key act leaves evidence: each consequential transition in a governed lifecycle must produce a checkable record at the time it happens, so that later parties can evaluate against what was recorded rather than what is remembered.\"",
+    "source": "specified — lgd-theory; demonstrated in lgd-medai-demo (Act II: insufficient evidence → DENIED → completed evidence → GATE_PASSED).",
+    "instance": "lgd-medai-demo Act II (insufficient evidence → DENIED → completed evidence → GATE_PASSED), re-run 2026-11-12; plus the sealed Casdoor record-log pack ([uibc-core branch `interop-casdoor-sample`, commit `80d8a331`](https://github.com/zhaoxinghua09-cell/uibc-core/tree/interop-casdoor-sample/interop-samples/casdoor-gateway-records)) — five runs verified 2026-11-11, a stranger-verifiable evidence pack.",
+    "instance_type": "runnable-or-filed",
+    "relation_to_fg_tida": "WG0 D1 — the checkable-record sense. WG1 — **gap**: the CDRA draft uses the word \"evidence\" once (IPR boilerplate, `src/doc/index.rst:128`), never as evidence vocabulary, so the \"What to Attest?\" question has no evidence vocabulary to answer it with. WG2 — enforcement decisions are evaluated against evidence; WG2 charter line 80 notes \"whether a third party can later check an enforcement decision\" is examined together with WG1.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": [
+      "D1"
+    ]
+  },
+  {
+    "id": "A3",
+    "term": "Gate",
+    "definition": "\"The law that every evolution passes a gate: transitions between lifecycle states are permitted only by predicates evaluated over evidence at the moment of transition, never by the momentum of the prior state.\"",
+    "source": "specified — lgd-theory; demonstrated in lgd-medai-demo (change gate on model change; REVERIFY gate before RESUMED).",
+    "instance": "lgd-medai-demo (change gate on model change; REVERIFY gate before RESUMED), re-run 2026-11-12; filed form: DataTracker [fg-tida-contribution-3](https://tida-datatracker.org/doc/fg-tida-contribution-3/) (WG1/CDRA, REG-EV-GATE, Submitted 2026-11-11).",
+    "instance_type": "runnable-or-filed",
+    "relation_to_fg_tida": "WG0 D1 — gate as a predicate evaluated over evidence at transition time. WG1 — attestation as a gate input (a check evaluated before a transition). WG2 — the enforcement decision for one action is a gate; WG2's unit of analysis (\"the decision taken at an enforcement point, when the action is attempted, against the policy in force\") is the same object.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": [
+      "D1"
+    ]
+  },
+  {
+    "id": "A4",
+    "term": "Evidence event",
+    "definition": "\"An occurrence that is eligible to trigger a state transition in an eligibility state machine because it arrives as a checkable record: a complaint, a drift signal, an audit finding, a monitoring alarm. An event that cannot be recorded is not an evidence event, whatever its urgency.\"",
+    "source": "specified — themes#33 (standing of evidence, 2026-10-01); demonstrated in lgd-medai-demo (complaint triggers PAUSE; a worsening drift signal triggers ROLLBACK).",
+    "instance": "lgd-medai-demo run 2026-11-12 (complaint triggers PAUSE; drift signal triggers ROLLBACK — the demo's `failure_rules.json` carries three mapping rules, e.g. drift → PAUSE + REVERIFY + ROLLBACK; path deviation → PAUSE + ESCALATE).",
+    "instance_type": "runnable-or-filed",
+    "relation_to_fg_tida": "WG1 — attestation triggers (at load, per interaction, continuously) are evidence events. WG2 — the trigger of an enforcement decision.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": []
+  },
+  {
+    "id": "A5",
+    "term": "One-way gate",
+    "definition": "\"A transition design in which exit from a state is defined but re-entry is not: revocation without a registered restore condition. Statutes that lack recovery semantics tend to write one-way gates (see eIDAS Art. 28(4): its status 'shall not in any circumstances be reverted'). The pairing defect: one-way gates push discretionary pardon outside the record.\"",
+    "source": "specified — themes#33 (2026-10-01).",
+    "instance": "eIDAS Art. 28(4): a revoked certificate shall not in any circumstances be reverted — exit defined, re-entry not. No runnable instance claimed.",
+    "instance_type": "statute",
+    "relation_to_fg_tida": "WG2 — revocation semantics: WG2 charter states \"Revoking an identity or a right takes effect only where an enforcement point checks it again before the next action\" (§2 Background and Problem Statement, problem 3, `src/doc/index.rst` line 76). A one-way gate is the design pattern behind that failure mode.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": []
+  },
+  {
+    "id": "A6",
+    "term": "Decision provenance",
+    "definition": "\"The record of what a governed decision was based on: the inputs evaluated, the reference (policy, specification, prior decision) it was evaluated against, and the standing of whoever made it. Decision provenance is what makes a past decision re-evaluable rather than merely reconstructable.\"",
+    "source": "specified — themes#33 (2026-10-01). Sibling term: definition provenance (§2, Part II).",
+    "instance": "lgd-medai-demo run 2026-11-12 — the demo's gate decisions are logged with their evidence references and digests (20 log entries); the same record shape is the re-evaluation-ready record (§1 A9).",
+    "instance_type": "runnable-or-filed",
+    "relation_to_fg_tida": "WG2 — directly the record an enforcement decision must leave; WG2 charter's \"whether a third party can later check an enforcement decision\" is decided by decision provenance. WG1 — an attestation result is decision provenance for the relying party.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": [
+      "A9"
+    ]
+  },
+  {
+    "id": "A7",
+    "term": "Validity window",
+    "definition": "\"The period during which a verification, a decision, or a registered restore condition may be relied on without re-execution. A validity window is what lets a decision mark itself stale without being reversed.\"",
+    "source": "specified — themes#33 (currency and decay, 2026-10-01); component of restore condition.",
+    "instance": "A status answer obtained at 10:00 with a declared 300-second window may be relied on at 10:04 and not at 10:06; at 10:06 the receiver must re-check rather than reuse it. Illustrative; the adjacent runnable predicate is C5 expired input.",
+    "instance_type": "worked-example",
+    "relation_to_fg_tida": "WG1 — attestation freshness (\"When to Attest?\" — at load, per interaction, continuously) is a validity-window question. WG2 — how long an authorization stands before re-check.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": [
+      "C5"
+    ]
+  },
+  {
+    "id": "A8",
+    "term": "Restore condition",
+    "definition": "\"The structured commitment registered at the moment a downgrade takes effect, recording what will permit reinstatement: the evidence list that must arrive, the role entitled to verify it, and the validity window within which that verification holds. A downgrade without a restore condition is a one-way gate; with one, restoration is a governed transition rather than an ad hoc pardon.\"",
+    "source": "runnable — lgd-medai-demo reaches `REVERIFY → RESUMED` on a re-verification gate; specified in themes#33 (2026-10-01; closed as wontfix 2026-10-02 — the specifications remain the authored definitions, cited with their dates).",
+    "instance": "lgd-medai-demo run 2026-11-12 (`REVERIFY → RESUMED` on a re-verification gate, exit 0).",
+    "instance_type": "runnable-or-filed",
+    "relation_to_fg_tida": "WG2 — the reinstatement side of revocation; WG2 charter's revocation point (§2, problem 3, line 76) states when revocation takes effect and carries no reinstatement semantics — the restore condition supplies them.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": []
+  },
+  {
+    "id": "A9",
+    "term": "Re-evaluation-ready record",
+    "definition": "\"A decision record that carries the inputs the original decision was based on, not only its outcome, so that a later re-evaluation evaluates against the authored reference rather than from memory. A record of outcome without inputs supports reconstruction (themes#1) but not re-decision.\"",
+    "source": "specified — themes#33 (2026-10-01); demonstrated in lgd-medai-demo (gate decisions logged with evidence references and digests).",
+    "instance": "lgd-medai-demo run 2026-11-12 (gate decisions logged with evidence references and digests); the same shape is implemented in the #40 script (`evidence_gated_state_machine.py`, §3).",
+    "instance_type": "runnable-or-filed",
+    "relation_to_fg_tida": "WG1/WG2 — the record format a re-check needs; a record carrying the inputs (not only the outcome) is what WG2's line-300 requirement calls for: a suppressed decision distinguishable from the absence of any check.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": []
+  },
+  {
+    "id": "A10",
+    "term": "Stale decision",
+    "definition": "\"A governed decision marked as no longer current without thereby being reversed. Staleness is a status distinct from revocation: the decision's validity window has closed, while its record remains authoritative about what was decided and on what inputs.\"",
+    "source": "specified — themes#33 (2026-10-01); themes#21 (change-and-reuse review) raises the underlying question.",
+    "instance": "The 10:00 authorization above, read at 10:06: marked stale, not revoked — its record still shows what was decided and on what inputs. Illustrative, not a runnable receipt.",
+    "instance_type": "worked-example",
+    "relation_to_fg_tida": "WG1 — stale attestation results (attestation older than its validity window). WG2 — stale authorizations.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": []
+  },
+  {
+    "id": "A11",
+    "term": "Eligibility state machine",
+    "definition": "\"The formal object in which eligibility is a first-class variable: a state set (active / restricted / suspended / retired), transitions triggered by evidence events, a gate predicate on each transition, and a restore condition attached to every downgrade, reinstatement being the governed transition back to active.\"",
+    "source": "runnable — demonstrated in lgd-medai-demo (`DENIED → GATE_PASSED → PAUSE → ROLLBACK → REVERIFY → RESUMED`, one command, zero dependencies); state set and mandatory restore-condition registration specified in lgd-theory (2026-10-01).",
+    "instance": "lgd-medai-demo run 2026-11-12 (full chain `DENIED → GATE_PASSED → PAUSE → ROLLBACK → REVERIFY → RESUMED`, exit 0, one command, zero dependencies).",
+    "instance_type": "runnable-or-filed",
+    "relation_to_fg_tida": "WG2 — the enforcement lifecycle as a state machine; WG1 — attestation state across load/interaction/continuous checks.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": []
+  },
+  {
+    "id": "B1",
+    "term": "Silent failure",
+    "definition": "\"A failure of validation in which a check reports success while the property it was meant to check is not being verified. Definition domain: *validation that passes while nothing is being checked*. What makes the class dangerous is that it is invisible in any single run and readable only across a population.\"",
+    "source": "runnable — silent-failure-catalog, entries as of 2026-09-19; catalog now carries 15 patterns SF-001–SF-015 on main (HEAD `ee919b9`; SF-015 stale-reference-rot; v0.1.3 tag carries 14).",
+    "instance": "[SF-001 zero-items-pass](https://github.com/zhaoxinghua09-cell/silent-failure-catalog/blob/ee919b9/failures/SF-001-zero-items-pass.md) (status `stable`, Family A, as of 2026-09-19) — symptom, runnable reproduction, fixing recipe, and negative control in the file; catalog HEAD `ee919b9`.",
+    "instance_type": "runnable-or-filed",
+    "relation_to_fg_tida": "WG2 — charter line 300 (\"a suppressed decision must be distinguishable from the absence of any check\") is the same requirement in enforcement language. WG1 — a silent attestation failure (a check that passes while attesting nothing) is the attestation analogue. Blanco #51 4.1.28 \"Cascading Failures\" covers multi-agent propagation, not the single-check vacuity — complementary, not overlapping.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": []
+  },
+  {
+    "id": "B2",
+    "term": "Silent-failure mode",
+    "definition": "\"A named, recurring pattern that produces silent failures. Each catalog entry carries a runnable reproduction, a fixing recipe, and a negative control, with status and an as-of date (SF-001 … SF-014, all `stable`, as of 2026-09-19).\"",
+    "source": "runnable — silent-failure-catalog. Update for the pack: SF-001–SF-015 on main; SF-015 is the 15th pattern (stale-reference-rot).",
+    "instance": "the catalog itself — 15 pattern files `failures/SF-001…SF-015` on main (HEAD `ee919b9`), each with a runnable reproduction, fixing recipe, and negative control; manifest verified (83 files).",
+    "instance_type": "runnable-or-filed",
+    "relation_to_fg_tida": "WG0 D1 — the mode/family structure is a candidate classification for the glossary (cf. user's themes#32 comment: the families are \"a classification of *failure modes across evaluators*\").",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": [
+      "D1"
+    ]
+  },
+  {
+    "id": "B3",
+    "term": "Family A · Vacuous verification",
+    "definition": "validation that operates on nothing: zero items collected, exit 0 (SF-001); early return as an implicit skip (SF-002); swallowed exception (SF-003); sentinel value on failure (SF-004).",
+    "source": "silent-failure-catalog, catalog HEAD ee919b9 (2026-11-12 review); registry v1 commit 597223e",
+    "instance": "Catalog pattern files SF-001–SF-004, each with runnable reproduction, fixing recipe and negative control.",
+    "instance_type": "runnable-catalog",
+    "relation_to_fg_tida": "WG2 — Family C (wrong evidence) and Family D (drifting oracle) are the failure modes of enforcement-point evidence; WG2's \"suppressed decision\" language (charter line 300) sits in Family A/B territory.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 pack review; 2026-12-11 import shape",
+    "references": []
+  },
+  {
+    "id": "B4",
+    "term": "Family B · Uncounted absence",
+    "definition": "absences that never appear in any count: neutral marker not counted (SF-005); undeclared means unchecked (SF-006); empty value is silent (SF-007).",
+    "source": "silent-failure-catalog, catalog HEAD ee919b9 (2026-11-12 review); registry v1 commit 597223e",
+    "instance": "Catalog pattern files SF-005–SF-007, each with runnable reproduction, fixing recipe and negative control.",
+    "instance_type": "runnable-catalog",
+    "relation_to_fg_tida": "WG2 — Family C (wrong evidence) and Family D (drifting oracle) are the failure modes of enforcement-point evidence; WG2's \"suppressed decision\" language (charter line 300) sits in Family A/B territory.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 pack review; 2026-12-11 import shape",
+    "references": []
+  },
+  {
+    "id": "B5",
+    "term": "Family C · Wrong evidence",
+    "definition": "evidence taken from the wrong referent: loading an artifact as evidence of use (SF-008); exposure counted as usage (SF-009); local green is not remote green (SF-010).",
+    "source": "silent-failure-catalog, catalog HEAD ee919b9 (2026-11-12 review); registry v1 commit 597223e",
+    "instance": "Catalog pattern files SF-008–SF-010, each with runnable reproduction, fixing recipe and negative control.",
+    "instance_type": "runnable-catalog",
+    "relation_to_fg_tida": "WG2 — Family C (wrong evidence) and Family D (drifting oracle) are the failure modes of enforcement-point evidence; WG2's \"suppressed decision\" language (charter line 300) sits in Family A/B territory.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 pack review; 2026-12-11 import shape",
+    "references": []
+  },
+  {
+    "id": "B6",
+    "term": "Family D · Drifting oracle",
+    "definition": "the reference itself drifts: the always-green oracle (SF-011); misattributed failure (SF-012).",
+    "source": "silent-failure-catalog, catalog HEAD ee919b9 (2026-11-12 review); registry v1 commit 597223e",
+    "instance": "Catalog pattern files SF-011–SF-012, each with runnable reproduction, fixing recipe and negative control.",
+    "instance_type": "runnable-catalog",
+    "relation_to_fg_tida": "WG2 — Family C (wrong evidence) and Family D (drifting oracle) are the failure modes of enforcement-point evidence; WG2's \"suppressed decision\" language (charter line 300) sits in Family A/B territory.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 pack review; 2026-12-11 import shape",
+    "references": []
+  },
+  {
+    "id": "B7",
+    "term": "Family E · Process & environment",
+    "definition": "the checking machinery misreports its own state: stale copy contaminates the check (SF-013); zombie process looks alive (SF-014).\" (SF-015 stale-reference-rot is the 15th pattern on main; its file assigns it to Family E · Process & Environment — status `candidate v1.1`, as of 2026-10-23.)",
+    "source": "silent-failure-catalog, catalog HEAD ee919b9 (2026-11-12 review); registry v1 commit 597223e",
+    "instance": "Catalog pattern files SF-013–SF-015, each with runnable reproduction, fixing recipe and negative control.",
+    "instance_type": "runnable-catalog",
+    "relation_to_fg_tida": "WG2 — Family C (wrong evidence) and Family D (drifting oracle) are the failure modes of enforcement-point evidence; WG2's \"suppressed decision\" language (charter line 300) sits in Family A/B territory.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 pack review; 2026-12-11 import shape",
+    "references": []
+  },
+  {
+    "id": "B8",
+    "term": "Negative control",
+    "definition": "\"Proof that a check can detect a real break. Every catalog fixing recipe requires one; a fix without a negative control is itself a silent-failure suspect.\"",
+    "source": "runnable — required by every catalog fixing recipe.",
+    "instance": "SF-001's negative control (in-file, catalog HEAD `ee919b9`); and the tamper-detection negative-control demo [`demo_tamper_check.py`](https://github.com/zhaoxinghua09-cell/silent-failure-catalog/blob/6a9d43bd07a87364a8ca917455e3acba16fa664d/evidence-gated-state-machine/demo_tamper_check.py) (QC-07, §3) — it caught a real defect (see §3).",
+    "instance_type": "runnable-or-filed",
+    "relation_to_fg_tida": "WG0 D1 — a cross-cutting testability term; WG1/WG2 — the way an attestation or enforcement check proves it is live rather than vacuous.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": [
+      "D1"
+    ]
+  },
+  {
+    "id": "B9",
+    "term": "Runnable reproduction",
+    "definition": "\"A minimal executable demonstration of a mode, usually under ten lines.\"",
+    "source": "runnable — each catalog entry carries one.",
+    "instance": "each catalog entry carries one (e.g. SF-001, in-file); the #40 script's seven self-checks are the executable form (§3).",
+    "instance_type": "runnable-or-filed",
+    "relation_to_fg_tida": "WG0 D1 — evidence standard for glossary examples.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": [
+      "D1"
+    ]
+  },
+  {
+    "id": "B10",
+    "term": "Self-testing linter",
+    "definition": "\"A linter that scans a project's own gates for silent-failure patterns and verifies its own detection ability on a seeded corpus (`gate-lint.py --selftest`).\"",
+    "source": "runnable — `gate-lint.py --selftest`.",
+    "instance": "[`tools/gate-lint.py`](https://github.com/zhaoxinghua09-cell/silent-failure-catalog/blob/ee919b9/tools/gate-lint.py) in the catalog (HEAD `ee919b9`); `--selftest` is the command the definition cites.",
+    "instance_type": "runnable-or-filed",
+    "relation_to_fg_tida": "WG1/WG2 — tooling term; probably too implementation-specific for D1 main entries — offered as a candidate, flagged as droppable.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": [
+      "D1"
+    ]
+  },
+  {
+    "id": "B11",
+    "term": "Custody without judgment",
+    "definition": "\"The property that separates whoever holds a record set from judgment over its content: the holder carries and protects the records, but holds neither authorship over the reference nor judgment over the taxonomy. Custody is an obligation, not a vote.\"",
+    "source": "specified — lgd-theory (2026-09-06); first specified at FG-TIDA in themes#27 (2026-09-25).",
+    "instance": "A glossary host stores and backs up term records and publishes history, but cannot edit a definition or decide agreement level; those acts require contributor/editor records. Illustrative role instance.",
+    "instance_type": "worked-example",
+    "relation_to_fg_tida": "WG0 D1 — the custodian role in glossary governance itself (who holds the glossary vs who judges entries); WG2 — separation of the enforcement point from the policy author.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": [
+      "D1"
+    ]
+  },
+  {
+    "id": "B12",
+    "term": "Authorship record",
+    "definition": "\"The field recording who fixed an expected outcome, under what standing, against what reference. Recording authorship is provenance, not a vote: authorship must not confer judgment authority over the population reading the result. (Adopted as a demonstration field in themes#21, 2026-10-01: carry the record, or state that it cannot.)\"",
+    "source": "specified — lgd-theory; demonstrated in themes#21.",
+    "instance": "Every record in this import pack carries contributor, source and history fields; e.g. A1 names its registry source and contributor without conferring judgment authority. Checkable in terms.json.",
+    "instance_type": "this-pack",
+    "relation_to_fg_tida": "WG0 D1 — the field every glossary entry should carry (author, standing, reference); WG2 — \"the provenance and standing of the authority behind a policy\" is addressed by themes#5 (open, pdixon-wpf).",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": [
+      "A1",
+      "D1"
+    ]
+  },
+  {
+    "id": "B13",
+    "term": "Authored-or-derived split",
+    "definition": "\"The per-case statement of whether an expected verdict was fixed by an author or derived by construction from a frozen reference. A known-answer set can separate a judge that was wrong from one that was different only if this split is stated per case.\"",
+    "source": "specified — lgd-theory.",
+    "instance": "FG-TIDA/themes #32 comment (2026-10-01): two senses of taxonomy kept apart by stating per case whether the verdict was authored or derived.",
+    "instance_type": "thread",
+    "relation_to_fg_tida": "WG0 D1 — the per-entry statement for glossary definitions themselves (authored vs derived-from-source); user's themes#32 comment proposes this as \"the cleanest way\" to separate the two senses of \"taxonomy\".",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": [
+      "D1"
+    ]
+  },
+  {
+    "id": "B14",
+    "term": "Definition provenance",
+    "definition": "\"The principle that definitions and taxonomies are themselves authored references requiring version, definitions, and change history, with the standing of the author recorded (symmetric with known-answer authorship; confirmed in themes#21, 2026-10-01).\"",
+    "source": "specified — lgd-theory; confirmed in themes#21.",
+    "instance": "FG-TIDA/themes #32 comment (2026-10-01): three senses of policy kept apart by recording author, reference and standing per sense; this pack carries those fields per record.",
+    "instance_type": "thread",
+    "relation_to_fg_tida": "WG0 D1 — the governing principle for the D1 glossary itself (versioned glossary with change history and author standing). This is the pack's proposed house rule for D1, not just another entry.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": [
+      "D1"
+    ]
+  },
+  {
+    "id": "B15",
+    "term": "Lifecycle thread",
+    "definition": "\"The composition — not a claim of priority — of three mechanisms that each have long precedent (registration, evidence, gated transitions) into one lifecycle-wide governance thread, specified at a minimal, checkable level.\"",
+    "source": "specified — lgd-theory (2026-09-06); demonstrated in lgd-medai-demo (2026-09-26).",
+    "instance": "lgd-medai-demo run 2026-11-12 — the demo is the three mechanisms composed (registration, evidence, gated transitions) in one run.",
+    "instance_type": "runnable-or-filed",
+    "relation_to_fg_tida": "WG0 D1 — the composition term under which Registry, Evidence, and Gate hang together.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": [
+      "D1"
+    ]
+  },
+  {
+    "id": "B16",
+    "term": "Evidence-gated lifecycle governance",
+    "definition": "\"Governance in which each lifecycle transition is permitted by evidence checked at a gate; demonstrated by the run chain `DENIED → GATE_PASSED → PAUSE → ROLLBACK → REVERIFY → RESUMED` (lgd-medai-demo, one command, zero dependencies).\"",
+    "source": "specified + demonstrated — lgd-theory; lgd-medai-demo.",
+    "instance": "lgd-medai-demo run 2026-11-12 (run chain `DENIED → GATE_PASSED → PAUSE → ROLLBACK → REVERIFY → RESUMED`); filed form: DataTracker [fg-tida-contribution-3](https://tida-datatracker.org/doc/fg-tida-contribution-3/) (WG1/CDRA, REG-EV-GATE, Submitted 2026-11-11).",
+    "instance_type": "runnable-or-filed",
+    "relation_to_fg_tida": "WG1/WG2 — the governance pattern both working groups' deliverables instantiate; the Paris contribution fg-tida-contribution-3 (WG1/CDRA, REG-EV-GATE, filed 2026-11-11, Submitted) is this term's filed form.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": []
+  },
+  {
+    "id": "B17",
+    "term": "Non-monotonic eligibility re-evaluation",
+    "definition": "\"Eligibility as a first-class variable that can be downgraded and reinstated under governed transitions when evidence changes after deployment — a complaint, drift, or recall is an input to a governed state change, not an ad hoc override.\"",
+    "source": "specified — lgd-theory; themes#33 (2026-10-01, closed as wontfix 2026-10-02).",
+    "instance": "lgd-medai-demo run 2026-11-12 — the run downgrades (PAUSE, ROLLBACK) and reinstates (REVERIFY → RESUMED) under governed transitions.",
+    "instance_type": "runnable-or-filed",
+    "relation_to_fg_tida": "WG2 — eligibility changes after deployment (revocation, reinstatement); WG1 — re-attestation on change.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": []
+  },
+  {
+    "id": "B18",
+    "term": "Pluggable evaluator slots",
+    "definition": "\"Evaluators as pluggable components under a stable lifecycle frame; a planted judge is exactly a slot swap under frozen conditions, making evaluator diversity a property of the frame rather than a workaround.\"",
+    "source": "specified — lgd-theory.",
+    "instance": "Same frozen term records checked first by term_check.py, then by a second evaluator reading the same JSON: frame and inputs unchanged, only the evaluator slot differs. Illustrative; no slot-swap receipt claimed.",
+    "instance_type": "worked-example",
+    "relation_to_fg_tida": "WG0 D1 — evaluator interchangeability; WG1 — verifier/pluggable attester roles (not yet defined in the CDRA draft).",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": [
+      "D1"
+    ]
+  },
+  {
+    "id": "C1",
+    "term": "Entity registration spine",
+    "definition": "a versioned register of governed entities in which each registration links cryptographically to the previous one, so the chain can be re-walked and verified (`verify_chain()` returns false on any inconsistency).",
+    "source": "\"Every agent, model, tool and dataset is registered as a versioned entity; each registration materializes a SHA-256 link over the previous link, forming a hash-chained audit trail.\"",
+    "instance": "the script's hash-chained audit trail (`verify_chain()` returns false on any inconsistency) — see the §3 reference-implementation line; the tamper demo proves the check is live.",
+    "instance_type": "runnable-or-filed",
+    "relation_to_fg_tida": "WG1 — the record remote attestation reads and writes; WG2 — the register an enforcement point consults. Complements Blanco #51 4.1.11 \"AI Agent Registry\" (catalogue fields) with the integrity property (hash chain).",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": []
+  },
+  {
+    "id": "C2",
+    "term": "Evidence-gated transition",
+    "definition": "a lifecycle transition that occurs only when its pre-declared evidence list is satisfied at the gate; otherwise it is denied, a receipt is recorded, and the transition does not occur.",
+    "source": "\"Six transition types are pre-declared, each with a fixed list of required evidence items. A gate attempts a transition; if any required evidence is absent, it raises a denial, records a receipt, and the transition does not occur. This is invalidity, not discouragement: the failed transition is a binary, inspectable event, not a soft warning.\"",
+    "instance": "the script's six pre-declared transition types with fixed evidence lists; a denied transition raises a denial, records a receipt, and does not occur (TEST-RUN.txt, 7 PASS).",
+    "instance_type": "runnable-or-filed",
+    "relation_to_fg_tida": "WG2 — the enforcement decision for one action, stated as a transition rule; WG1 — an attestation-gated transition.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": []
+  },
+  {
+    "id": "C3",
+    "term": "Denial receipt",
+    "definition": "the inspectable record produced when a gate denies a transition, naming the missing evidence; a denial without a receipt is indistinguishable from no check having happened.",
+    "source": "a denied transition \"raises a denial, records a receipt, and the transition does not occur\"; the rerun \"prints five receipts and a chain depth of five\".",
+    "instance": "the script's run prints five receipts at a chain depth of five (TEST-RUN.txt); WG2 states the requirement in its own words at charter line 300 (\"a suppressed decision must be distinguishable from the absence of any check\").",
+    "instance_type": "runnable-or-filed",
+    "relation_to_fg_tida": "WG2 — charter line 300 (\"a suppressed decision must be distinguishable from the absence of any check\") is the same requirement; a denial receipt is the mechanism. WG0 D1 — the term that makes \"suppressed decision\" checkable.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": [
+      "D1"
+    ]
+  },
+  {
+    "id": "C4",
+    "term": "Human-authorized capability expansion",
+    "definition": "a transition that enlarges an agent's capability envelope, permitted only with a distinct human authorization in addition to any evidence.",
+    "source": "\"A bright-line rule: even when evidence is present, a capability-expansion transition is denied unless a distinct human authorization flag is set. Authority is not capability; crossing a capability tier requires a human receipt.\"",
+    "instance": "the script's human-authorization flag — a capability-expansion transition is denied without it (one of the seven self-checks, TEST-RUN.txt).",
+    "instance_type": "runnable-or-filed",
+    "relation_to_fg_tida": "WG2 — \"Release authority for escalated actions, and human oversight operations generally, are addressed by the work under FG-TIDA/themes#16\" (WG2 charter line 138; #16 open, leigao-research). This term is the gate-side statement of that work.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": []
+  },
+  {
+    "id": "C5",
+    "term": "Silent-failure detector",
+    "definition": "a named, checkable predicate that fires when a deployed agent fails silently; subtypes: **population drift**, **expired input**, **path deviation**.",
+    "source": "\"Three postmarket monitoring predicates are provided: population drift (headline accuracy stable but subgroup degraded beyond a threshold), expired input (a tool or dataset used outside its declared validity window), and path deviation (an agent completing work through workflows outside its declared envelope).\"",
+    "instance": "the script's three postmarket monitoring predicates (population drift, expired input, path deviation) — implemented and self-checked (TEST-RUN.txt).",
+    "instance_type": "runnable-or-filed",
+    "relation_to_fg_tida": "WG1 — post-deployment attestation predicates; WG2 — monitoring predicates at the enforcement point. Subtypes map to §2 families (expired input ↔ Family E / validity window; path deviation ↔ envelope).",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": []
+  },
+  {
+    "id": "C6",
+    "term": "Return-to-service",
+    "definition": "a gated transition that returns a suspended agent to service, requiring fresh re-verification evidence; re-entry is non-monotonic.",
+    "source": "\"Return-to-service is itself a gated transition requiring fresh reverification evidence, so re-entry is non-monotonic and must be re-earned rather than assumed.\"",
+    "instance": "lgd-medai-demo run 2026-11-12 (`REVERIFY → RESUMED` — a suspended agent returned to service on fresh re-verification evidence).",
+    "instance_type": "runnable-or-filed",
+    "relation_to_fg_tida": "WG2 — reinstatement after revocation/suspension; pairs with restore condition (§1, A8).",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": [
+      "A8"
+    ]
+  },
+  {
+    "id": "C7",
+    "term": "Registry center",
+    "definition": "the single authoritative register of roles, skills, assets and versions for a governed organization, rebuilt from source, with no parallel ledger.",
+    "source": "Tier 0 runs \"an organization registry center plus an evaluation ledger (the Registry master table)\"; Tier 1 net-new list includes \"a registry center\".",
+    "instance": "themes #39 Tier 0 registry master table as described 2026-10-15; self-attested design-stage record, explicitly not independent operational fact (evidence-status note 2026-11-04).",
+    "instance_type": "self-attested",
+    "relation_to_fg_tida": "WG0 D1 — the operational form of Registry (§1, A1). WG1 — the register attestation consults.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": [
+      "A1",
+      "D1"
+    ]
+  },
+  {
+    "id": "C8",
+    "term": "Evidence library",
+    "definition": "the archive of evaluation reports and raw outputs that lets an outsider clone, re-run and verify a claim.",
+    "source": "Tier 1 net-new list includes \"a dedicated evidence library and report archive (new)\".",
+    "instance": "themes #39 Tier 1 dedicated evidence library/report archive as specified 2026-10-15; design-stage, no independent instance claimed.",
+    "instance_type": "self-attested",
+    "relation_to_fg_tida": "WG1/WG2 — where attestation evidence and enforcement records are kept and retrieved.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": []
+  },
+  {
+    "id": "C9",
+    "term": "Certifying officer / gate officer",
+    "definition": "the role that signs evaluation reports and issues badges, and does not run the tests it certifies.",
+    "source": "\"an evaluation committee sets policy and makes major rulings but does not test; an independent evaluator runs tests from an outsider's viewpoint; a test engineer designs cases; the certifying officer signs; and a second independent reviewer spot-checks. No single role both produces and certifies.\" The certifying officer in the Tier 0 run is AG-ORG-04.",
+    "instance": "themes #39 Tier 0 certifying officer AG-ORG-04, separate from test runner; self-attested record, not independent certification.",
+    "instance_type": "self-attested",
+    "relation_to_fg_tida": "WG2 — separation of the certifier from the evaluator and from the enforcement point.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": []
+  },
+  {
+    "id": "C10",
+    "term": "Appeal channel",
+    "definition": "the governed route by which a gate decision can be challenged and reconsidered, with its own record.",
+    "source": "Tier 1 net-new list includes \"a formal appeal and reconsideration channel (new)\"; Tier 2 includes \"a formal appeal and reconsideration channel at scale\".",
+    "instance": "A denied transition with denial receipt C3 is challenged; appeal record cites that receipt, new evidence, reviewer distinct from gate operator, and outcome. Illustrative; no appeal case claimed.",
+    "instance_type": "worked-example",
+    "relation_to_fg_tida": "WG2 — disputes over enforcement decisions.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": [
+      "C3"
+    ]
+  },
+  {
+    "id": "C11",
+    "term": "Badge",
+    "definition": "a signed, registered, time-bounded and revocable attestation that a named asset passed a named evaluation.",
+    "source": "\"Two badges are on the register: BDG-0001 for verified-agent-identity and BDG-0002 for the silent-failure-catalog toolchain, both issued 2026-10-16, valid for one year, and revocable on a new S0/S1 defect, forged evidence, or a failed gate re-test; both sit at LGD-2 full certification.\"",
+    "instance": "themes #39 BDG-0001/BDG-0002 issued 2026-10-16, one-year, revocable; self-attested Tier 0 records per 2026-11-04 note.",
+    "instance_type": "self-attested",
+    "relation_to_fg_tida": "WG1 — an attestation result in badge form; WG2 — a credential an enforcement point can check.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": []
+  },
+  {
+    "id": "C12",
+    "term": "Change record",
+    "definition": "a dated, rolling log entry recording a change's before-and-after state, its mapping to Registry/Evidence/Gates, and its blast radius.",
+    "source": "\"Every change is logged in a rolling change-record table using dated identifiers of the form CHG-YYYYMMDD-NNN, recording before-and-after state, the three-law mapping and the blast radius.\"",
+    "instance": "themes #39 CHG-YYYYMMDD-NNN rolling table with before/after, three-law mapping, blast radius; internal logs, not independently re-run.",
+    "instance_type": "self-attested",
+    "relation_to_fg_tida": "WG0 D1 — change history is part of definition provenance (§2, B14).",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": [
+      "B14",
+      "D1"
+    ]
+  },
+  {
+    "id": "D1",
+    "term": "Agent Identity Registry",
+    "definition": "\"A maintained, versioned record of agents and their accountable operators that exist within a trust lifecycle — establishing *who is on the books* before any trust decision is evaluated.\"",
+    "source": "proposed 2026-11-05 as one of three component terms for the glossary; offered as \"input to the WG0 glossary deliverable, not as standard text\". No reply from the Task Group recorded as of 2026-11-12 (the issue shows 5 comments; the latest is HUIIIM, 2026-11-06, on a different point).",
+    "instance": "claimed implemented in uibc-core (11-05 comment) — the reference implementation is [uibc-core v0.3.0](https://github.com/zhaoxinghua09-cell/uibc-core) (HEAD `dc9eba3`, 160 tests, cross-check 70, fixture matrix 24/24); independently re-run by a second reader ([Poke-nushi's VATE reader](https://github.com/Poke-nushi/Verifiable-Agent-Trust-Envelope), 66/66 + 18/18 agreement, re-run 2026-11-12). The `AgentIdentityRegistry{...}` data shape as proposed was not re-verified against the uibc-core tree in this pass.",
+    "instance_type": "runnable-or-filed",
+    "relation_to_fg_tida": "WG0 D1 — the machine-shaped registry entry; WG1 — the register attestation reads; WG2 — the identity side of an enforcement decision. Distinguish from Blanco #51 4.1.11 \"AI Agent Registry\" (catalogue fields) — see §7.1.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": []
+  },
+  {
+    "id": "D2",
+    "term": "Evidence Record",
+    "definition": "\"A structured, integrity-protected assertion about an agent's state or behavior, **classified by a grading scale** to inform verifier decisions independently of the resulting authorization.\"",
+    "source": "proposed 2026-11-05, same standing as D1.",
+    "instance": "the sealed evidence pack — uibc-core v0.3.0 sample package (HEAD `dc9eba3`); the Casdoor interop sample (branch `interop-casdoor-sample`, commit `80d8a331` — Casdoor record logs sealed into a pack a stranger verifies with one command, five runs verified 2026-11-11); the Poke-nushi receiving example (pinned to `dc9eba3`, 66 selected comparisons, all agree, re-run 2026-11-12). The `grade` scale it depends on is themes#42/#43 (see §7.6).",
+    "instance_type": "runnable-or-filed",
+    "relation_to_fg_tida": "WG1 — the attestation evidence object; WG2 — the evidence an enforcement decision rests on. Dependency: themes#42 \"Evidence Grading for Verifier Decisions\" (open, LGD-Eval) defines `grade`.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": []
+  },
+  {
+    "id": "D3",
+    "term": "Authorization Gate",
+    "definition": "\"A decision point that admits or denies an agent action based on *required evidence meeting a minimum grade*, and emits an **evidence-graded verdict** that records the grade it rests on.\"",
+    "source": "proposed 2026-11-05, same standing as D1. All three component terms are \"implemented in an open reference implementation (uibc-core, Apache-2.0, pure standard library)\" per the comment (note: the comment links `github.com/LGD-Eval/uibc-core`; the canonical repo is `zhaoxinghua09-cell/uibc-core` — verified 2026-11-12; the posted comment is not edited, and the submission cover note must use the canonical link — see §8).",
+    "instance": "the one-command verifier — uibc-core's verifier (PASS / FAIL / honestly INCONCLUSIVE) and the Poke-nushi VATE reader (75/75 reader tests, re-run 2026-11-12).",
+    "instance_type": "runnable-or-filed",
+    "relation_to_fg_tida": "WG2 — the enforcement decision as a machine-shaped object; WG1 — the gate an attestation result feeds.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": []
+  },
+  {
+    "id": "D4",
+    "term": "Trust",
+    "definition": "\"A relational state in which a relying party, based on context and available evidence, is prepared to delegate action to, or rely on the output of, an agent.\"",
+    "source": "working definition offered for the Task Group to edit; author notes it is his framing, informed by NIST AI RMF (AI 100-1) trustworthiness characteristics, ISO/IEC 22989:2022 (3.5.16), and ISO/IEC 42001:2023 — \"the trust-vs-trustworthiness split and the exact wording are my framing. I'd rather take the Group's preferred phrasing where it differs.\" (comment, 2026-10-27). Standing claim: \"in a verification regime the assessable target is trustworthiness (evidence-backed), while trust is a relational state standards can support but not mandate.\"",
+    "instance": "A hospital relying party delegates triage drafting to a registered agent for a defined scope after reviewing evidence, while refusing autonomous discharge: trust is relational and scoped. Framing example, not executable.",
+    "instance_type": "worked-example",
+    "relation_to_fg_tida": "WG0 D1 — neither term appears in Blanco's 161 entries (0 entries for \"Trust\"/\"Trustworthiness\"; the word \"trust\" occurs 3× in passing inside Part 1 definitions, \"trustworthy\" 1× — none as entries). The pair fills that gap.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": [
+      "D1"
+    ]
+  },
+  {
+    "id": "D5",
+    "term": "Trustworthiness",
+    "definition": "\"A property of an agent, established by evidence that a verifier can examine, that the agent will behave within agreed expectations.\" Long form (same comment): \"Trustworthiness is a property of the agent itself, grounded in evidence that can be checked — the records, attestations, and behaviour that a verifier can actually examine. In a verification regime, the assessable target is trustworthiness, not trust; a standards text cannot require trust, but it can specify the evidence that supports a trustworthiness judgement.\"",
+    "source": "same as D4.",
+    "instance": "Same agent's examinable records — registration, evidence records, gate verdicts, revocation status — are what a verifier assesses. Framing example tied to D1-D3 records.",
+    "instance_type": "worked-example",
+    "relation_to_fg_tida": "WG0 D1 — the assessable target of the whole trust vocabulary; WG1 — attestation as evidence for a trustworthiness judgement; WG2 — enforcement as the mechanism that keeps behaviour within agreed expectations.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": [
+      "D1",
+      "D3"
+    ]
+  },
+  {
+    "id": "D6",
+    "term": "Verifier (trust sense)",
+    "definition": "\"Verifier (trust sense): a third party that checks a record, credential, or attestation against a reference. Distinct from Verifier (reinforcement-learning sense, 4.1.150): a function scoring verifiable rewards.\"",
+    "source": "offered to draft; not yet drafted as an entry. Included here as the draft the user offered.",
+    "instance": "Blanco themes #51 Part 2, 4.1.150 Verifier (reinforcement-learning sense) beside trust-sense verifier in D3: the collision this note disambiguates.",
+    "instance_type": "homonym",
+    "relation_to_fg_tida": "a live homonym inside the same glossary — the disambiguation is required, not optional, before the Parts merge.",
+    "agreement_level": "proposed",
+    "contributor": "Xinghua Zhao",
+    "contribution": "Geneva terminology import pack (contributor input, not adopted text)",
+    "history": "2026-11-12 first-hand pack review; 2026-12-11 instances completed and import shape",
+    "references": [
+      "D3"
+    ]
+  }
+]
