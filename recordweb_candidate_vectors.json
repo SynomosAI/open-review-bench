@@ -1,0 +1,841 @@
+{
+  "name": "candidate Issued Copy receiver vectors for recordweb/rwp #64",
+  "status": "CANDIDATE. Not RWP test vectors, not adopted, not a VC implementation, not eddsa-jcs-2022 conformance. Offered before the Call for Consensus so the open choices can be argued over artifacts instead of adjectives; the decisions stay with the RWP editors and the CfC.",
+  "source_issue": "https://github.com/recordweb/rwp/issues/64",
+  "evaluation_time": "2026-12-11T12:00:00Z",
+  "test_key": {
+    "algorithm": "Ed25519",
+    "seed": "SHA-256 of: recordweb candidate issued-copy vectors v0 test key, published on purpose, never use for anything real",
+    "warning": "published test key; anyone can forge these signatures, which the anchor cases rely on"
+  },
+  "profile_parameters": {
+    "valid_until_boundary": {
+      "candidate_value": "exclusive",
+      "alternatives": [
+        "inclusive"
+      ],
+      "decided_by": "CfC / profile text",
+      "executed_by_checker": true,
+      "note": "one word; the red team runs the same signed copy under both readings and gets STALE and ALLOW"
+    },
+    "status_budget_hours": {
+      "candidate_value": 24,
+      "alternatives": [
+        "any receiver policy"
+      ],
+      "decided_by": "the relying party, not the specification",
+      "executed_by_checker": true,
+      "note": "what the profile can require is that status evidence carries checked_at, so a budget can be applied at all"
+    },
+    "key_anchor_required": {
+      "candidate_value": true,
+      "alternatives": [
+        false
+      ],
+      "decided_by": "CfC / profile text",
+      "executed_by_checker": true,
+      "note": "embedded-but-unanchored is NOT EVALUABLE for identity here"
+    },
+    "origin_location": {
+      "candidate_value": "unsigned-envelope",
+      "alternatives": [
+        "signed-wrapper"
+      ],
+      "decided_by": "CfC; current 17.3 keeps the Record DID outside the signed content",
+      "executed_by_checker": true,
+      "note": "moving the DID inside a wrapper proof is a normative change, not a serialisation detail"
+    },
+    "subject_embedding_required_offline": {
+      "candidate_value": true,
+      "alternatives": [
+        false
+      ],
+      "decided_by": "CfC question 2",
+      "executed_by_checker": true
+    },
+    "duplicated_fields_must_equal_signed": {
+      "candidate_value": true,
+      "alternatives": [
+        "a precedence rule"
+      ],
+      "decided_by": "CfC question 3",
+      "executed_by_checker": true,
+      "note": "only bites if the profile duplicates dates into wrapper fields"
+    },
+    "serialisation": {
+      "candidate": "no wrapper built here at all",
+      "alternatives": [
+        "mandatory VC",
+        "optional VC",
+        "additional serialisation",
+        "no VC serialisation"
+      ],
+      "decided_by": "CfC question 1",
+      "executed_by_checker": false,
+      "note": "these artifacts are an envelope around the signed Version, so the cases survive whichever way question 1 goes; a VC wrapper would need its own proof over the credential and a verifier checking both"
+    },
+    "status_mechanism": {
+      "candidate": "one status_evidence field",
+      "alternatives": [
+        "Chapter 11 StatusAssertions only",
+        "credentialStatus allowed",
+        "credentialStatus required"
+      ],
+      "decided_by": "CfC question 4",
+      "executed_by_checker": false
+    },
+    "issued_to_mapping": {
+      "candidate": "issuedTo stays its own term inside the signed Version",
+      "alternatives": [
+        "issuedTo as credentialSubject.id"
+      ],
+      "decided_by": "CfC question 3",
+      "executed_by_checker": false,
+      "note": "the addressee is not the subject of the copy, and 17.4 says verification establishes nothing about the presenter"
+    },
+    "valid_from_meaning": {
+      "candidate": "issuedAt kept as issuedAt",
+      "alternatives": [
+        "issuedAt mapped to validFrom"
+      ],
+      "decided_by": "CfC question 3",
+      "executed_by_checker": false,
+      "note": "an issuing time and a validity start are not the same idea"
+    },
+    "proof_construction": {
+      "candidate": "candidate-eddsa-jcs-sha256-v0 (Ed25519 over SHA-256(proof configuration) || SHA-256(signed document), base64 proof value)",
+      "alternatives": [
+        "eddsa-jcs-2022 as specified, with its context handling and multibase proof value"
+      ],
+      "decided_by": "CfC / profile text",
+      "executed_by_checker": false,
+      "note": "named differently on purpose: this is not eddsa-jcs-2022 and claims no conformance to it"
+    },
+    "verdict_names": {
+      "candidate": "ALLOW / REFUSE / NOT EVALUABLE / STALE, this bench's profile",
+      "alternatives": [
+        "RWP's own names",
+        "two separate judgements, historical and current, with no single verdict"
+      ],
+      "decided_by": "CfC / profile text",
+      "executed_by_checker": false,
+      "note": "the cases are the offer; the names can change"
+    }
+  },
+  "cases": [
+    {
+      "id": "case-01",
+      "title": "valid offline copy, embedded Version, anchored key, fresh status",
+      "issue_64_question": "2, 4, 5",
+      "expected": {
+        "verdict": "ALLOW",
+        "why": "everything a receiver needs is in the copy and recomputes"
+      },
+      "artifact": {
+        "artifact_type": "candidate-issued-copy-v0",
+        "unsigned_envelope": {
+          "record_did_finding_aid": "did:rec:example:record-0001"
+        },
+        "signed_document": {
+          "issuer": "did:rec:example:agent",
+          "issued_version": {
+            "representations": [
+              {
+                "primary": true,
+                "content": "eCH-0059 artefact approval: approved, version 3",
+                "contentHash": "sha256:4b645ae177f08f02bc9550da2b4390da8440f10a1d26d08a4573d44a96e00fae"
+              }
+            ],
+            "issuance": {
+              "issuedAt": "2026-12-10T12:00:00Z",
+              "issuedTo": "did:example:addressee",
+              "validUntil": "2027-12-10T12:00:00Z"
+            },
+            "parents": [
+              "sha256:cc1b4d8c0d04b271f6b4bc773aaab48fda4722114a6296581e237f21c46fb611"
+            ],
+            "versionHash": "sha256:e1f15bd47421fca57c10ec6ccd03421cb438e2076fb8badfed1c8fc48bd697e7"
+          }
+        },
+        "proof": {
+          "type": "DataIntegrityProof",
+          "cryptosuite": "candidate-eddsa-jcs-sha256-v0",
+          "created": "2026-12-10T12:00:00Z",
+          "verificationMethod": "did:rec:example:agent#key-1",
+          "proofPurpose": "assertionMethod",
+          "proofValue": "AYZ68kN0JUv52FmBaQnU6/JxE0kJkA8on1vAW4iD8QMpBSQYi9GokM+0hMsFNGfinvjwQWdW44VvhLtv89wCAg=="
+        },
+        "verification_material": {
+          "verification_method": "did:rec:example:agent#key-1",
+          "controller": "did:rec:example:agent",
+          "public_key_spki_base64": "MCowBQYDK2VwAyEA7OJAmeo3cLOSbpZUNJHTTDkbgIh6RA9Pf65knhebvLw=",
+          "anchor": {
+            "kind": "pinned-fingerprint",
+            "fingerprint_sha256": "ade8dd7f6b424e142f520543d795c6af79faaf2e353149f07f8786f7c284e447",
+            "pinned_at": "2026-12-01T09:00:00Z",
+            "note": "pinned by the receiver before the offline moment; a retained DID document version or a trust anchor would serve the same role"
+          }
+        },
+        "status_evidence": {
+          "mechanism": "candidate-status-evidence",
+          "note": "one field for whichever mechanism the CfC picks (Chapter 11 StatusAssertion, a credentialStatus pointer, or both)",
+          "subject_version_hash": "sha256:e1f15bd47421fca57c10ec6ccd03421cb438e2076fb8badfed1c8fc48bd697e7",
+          "checked_at": "2026-12-11T11:00:00Z",
+          "issuance_status": "active",
+          "key_status": "active"
+        },
+        "receiver_context": {
+          "evaluation_time": "2026-12-11T12:00:00Z",
+          "claim": "current-reliance",
+          "offline": true
+        }
+      }
+    },
+    {
+      "id": "case-02",
+      "title": "content tampered after issuance",
+      "issue_64_question": "2",
+      "expected": {
+        "verdict": "REFUSE",
+        "why": "contentHash no longer recomputes, and neither does the signature"
+      },
+      "artifact": {
+        "artifact_type": "candidate-issued-copy-v0",
+        "unsigned_envelope": {
+          "record_did_finding_aid": "did:rec:example:record-0001"
+        },
+        "signed_document": {
+          "issuer": "did:rec:example:agent",
+          "issued_version": {
+            "representations": [
+              {
+                "primary": true,
+                "content": "eCH-0059 artefact approval: approved with waiver, version 3",
+                "contentHash": "sha256:4b645ae177f08f02bc9550da2b4390da8440f10a1d26d08a4573d44a96e00fae"
+              }
+            ],
+            "issuance": {
+              "issuedAt": "2026-12-10T12:00:00Z",
+              "issuedTo": "did:example:addressee",
+              "validUntil": "2027-12-10T12:00:00Z"
+            },
+            "parents": [
+              "sha256:cc1b4d8c0d04b271f6b4bc773aaab48fda4722114a6296581e237f21c46fb611"
+            ],
+            "versionHash": "sha256:e1f15bd47421fca57c10ec6ccd03421cb438e2076fb8badfed1c8fc48bd697e7"
+          }
+        },
+        "proof": {
+          "type": "DataIntegrityProof",
+          "cryptosuite": "candidate-eddsa-jcs-sha256-v0",
+          "created": "2026-12-10T12:00:00Z",
+          "verificationMethod": "did:rec:example:agent#key-1",
+          "proofPurpose": "assertionMethod",
+          "proofValue": "AYZ68kN0JUv52FmBaQnU6/JxE0kJkA8on1vAW4iD8QMpBSQYi9GokM+0hMsFNGfinvjwQWdW44VvhLtv89wCAg=="
+        },
+        "verification_material": {
+          "verification_method": "did:rec:example:agent#key-1",
+          "controller": "did:rec:example:agent",
+          "public_key_spki_base64": "MCowBQYDK2VwAyEA7OJAmeo3cLOSbpZUNJHTTDkbgIh6RA9Pf65knhebvLw=",
+          "anchor": {
+            "kind": "pinned-fingerprint",
+            "fingerprint_sha256": "ade8dd7f6b424e142f520543d795c6af79faaf2e353149f07f8786f7c284e447",
+            "pinned_at": "2026-12-01T09:00:00Z",
+            "note": "pinned by the receiver before the offline moment; a retained DID document version or a trust anchor would serve the same role"
+          }
+        },
+        "status_evidence": {
+          "mechanism": "candidate-status-evidence",
+          "note": "one field for whichever mechanism the CfC picks (Chapter 11 StatusAssertion, a credentialStatus pointer, or both)",
+          "subject_version_hash": "sha256:e1f15bd47421fca57c10ec6ccd03421cb438e2076fb8badfed1c8fc48bd697e7",
+          "checked_at": "2026-12-11T11:00:00Z",
+          "issuance_status": "active",
+          "key_status": "active"
+        },
+        "receiver_context": {
+          "evaluation_time": "2026-12-11T12:00:00Z",
+          "claim": "current-reliance",
+          "offline": true
+        }
+      }
+    },
+    {
+      "id": "case-03",
+      "title": "validUntil extended and versionHash recomputed by the attacker",
+      "issue_64_question": "3",
+      "expected": {
+        "verdict": "REFUSE",
+        "why": "internally consistent again; only the signature can refuse it, which is why hash steps alone prove consistency, not issuance"
+      },
+      "artifact": {
+        "artifact_type": "candidate-issued-copy-v0",
+        "unsigned_envelope": {
+          "record_did_finding_aid": "did:rec:example:record-0001"
+        },
+        "signed_document": {
+          "issuer": "did:rec:example:agent",
+          "issued_version": {
+            "representations": [
+              {
+                "primary": true,
+                "content": "eCH-0059 artefact approval: approved, version 3",
+                "contentHash": "sha256:4b645ae177f08f02bc9550da2b4390da8440f10a1d26d08a4573d44a96e00fae"
+              }
+            ],
+            "issuance": {
+              "issuedAt": "2026-12-10T12:00:00Z",
+              "issuedTo": "did:example:addressee",
+              "validUntil": "2030-01-01T00:00:00Z"
+            },
+            "parents": [
+              "sha256:cc1b4d8c0d04b271f6b4bc773aaab48fda4722114a6296581e237f21c46fb611"
+            ],
+            "versionHash": "sha256:2f2eb749ee52b3e33c83f614d8400f516cb033941513cc7838c823cc4813a4e3"
+          }
+        },
+        "proof": {
+          "type": "DataIntegrityProof",
+          "cryptosuite": "candidate-eddsa-jcs-sha256-v0",
+          "created": "2026-12-10T12:00:00Z",
+          "verificationMethod": "did:rec:example:agent#key-1",
+          "proofPurpose": "assertionMethod",
+          "proofValue": "AYZ68kN0JUv52FmBaQnU6/JxE0kJkA8on1vAW4iD8QMpBSQYi9GokM+0hMsFNGfinvjwQWdW44VvhLtv89wCAg=="
+        },
+        "verification_material": {
+          "verification_method": "did:rec:example:agent#key-1",
+          "controller": "did:rec:example:agent",
+          "public_key_spki_base64": "MCowBQYDK2VwAyEA7OJAmeo3cLOSbpZUNJHTTDkbgIh6RA9Pf65knhebvLw=",
+          "anchor": {
+            "kind": "pinned-fingerprint",
+            "fingerprint_sha256": "ade8dd7f6b424e142f520543d795c6af79faaf2e353149f07f8786f7c284e447",
+            "pinned_at": "2026-12-01T09:00:00Z",
+            "note": "pinned by the receiver before the offline moment; a retained DID document version or a trust anchor would serve the same role"
+          }
+        },
+        "status_evidence": {
+          "mechanism": "candidate-status-evidence",
+          "note": "one field for whichever mechanism the CfC picks (Chapter 11 StatusAssertion, a credentialStatus pointer, or both)",
+          "subject_version_hash": "sha256:e1f15bd47421fca57c10ec6ccd03421cb438e2076fb8badfed1c8fc48bd697e7",
+          "checked_at": "2026-12-11T11:00:00Z",
+          "issuance_status": "active",
+          "key_status": "active"
+        },
+        "receiver_context": {
+          "evaluation_time": "2026-12-11T12:00:00Z",
+          "claim": "current-reliance",
+          "offline": true
+        }
+      }
+    },
+    {
+      "id": "case-04",
+      "title": "no offline key material",
+      "issue_64_question": "5",
+      "expected": {
+        "verdict": "NOT EVALUABLE",
+        "why": "the note in 17.3 leaves key material to a later step; until it lands, this copy cannot be judged offline and must not pass softly"
+      },
+      "artifact": {
+        "artifact_type": "candidate-issued-copy-v0",
+        "unsigned_envelope": {
+          "record_did_finding_aid": "did:rec:example:record-0001"
+        },
+        "signed_document": {
+          "issuer": "did:rec:example:agent",
+          "issued_version": {
+            "representations": [
+              {
+                "primary": true,
+                "content": "eCH-0059 artefact approval: approved, version 3",
+                "contentHash": "sha256:4b645ae177f08f02bc9550da2b4390da8440f10a1d26d08a4573d44a96e00fae"
+              }
+            ],
+            "issuance": {
+              "issuedAt": "2026-12-10T12:00:00Z",
+              "issuedTo": "did:example:addressee",
+              "validUntil": "2027-12-10T12:00:00Z"
+            },
+            "parents": [
+              "sha256:cc1b4d8c0d04b271f6b4bc773aaab48fda4722114a6296581e237f21c46fb611"
+            ],
+            "versionHash": "sha256:e1f15bd47421fca57c10ec6ccd03421cb438e2076fb8badfed1c8fc48bd697e7"
+          }
+        },
+        "proof": {
+          "type": "DataIntegrityProof",
+          "cryptosuite": "candidate-eddsa-jcs-sha256-v0",
+          "created": "2026-12-10T12:00:00Z",
+          "verificationMethod": "did:rec:example:agent#key-1",
+          "proofPurpose": "assertionMethod",
+          "proofValue": "AYZ68kN0JUv52FmBaQnU6/JxE0kJkA8on1vAW4iD8QMpBSQYi9GokM+0hMsFNGfinvjwQWdW44VvhLtv89wCAg=="
+        },
+        "verification_material": null,
+        "status_evidence": {
+          "mechanism": "candidate-status-evidence",
+          "note": "one field for whichever mechanism the CfC picks (Chapter 11 StatusAssertion, a credentialStatus pointer, or both)",
+          "subject_version_hash": "sha256:e1f15bd47421fca57c10ec6ccd03421cb438e2076fb8badfed1c8fc48bd697e7",
+          "checked_at": "2026-12-11T11:00:00Z",
+          "issuance_status": "active",
+          "key_status": "active"
+        },
+        "receiver_context": {
+          "evaluation_time": "2026-12-11T12:00:00Z",
+          "claim": "current-reliance",
+          "offline": true
+        }
+      }
+    },
+    {
+      "id": "case-05",
+      "title": "proof stripped",
+      "issue_64_question": "1",
+      "expected": {
+        "verdict": "NOT EVALUABLE",
+        "why": "hashes still recompute; nobody is shown to have issued anything"
+      },
+      "artifact": {
+        "artifact_type": "candidate-issued-copy-v0",
+        "unsigned_envelope": {
+          "record_did_finding_aid": "did:rec:example:record-0001"
+        },
+        "signed_document": {
+          "issuer": "did:rec:example:agent",
+          "issued_version": {
+            "representations": [
+              {
+                "primary": true,
+                "content": "eCH-0059 artefact approval: approved, version 3",
+                "contentHash": "sha256:4b645ae177f08f02bc9550da2b4390da8440f10a1d26d08a4573d44a96e00fae"
+              }
+            ],
+            "issuance": {
+              "issuedAt": "2026-12-10T12:00:00Z",
+              "issuedTo": "did:example:addressee",
+              "validUntil": "2027-12-10T12:00:00Z"
+            },
+            "parents": [
+              "sha256:cc1b4d8c0d04b271f6b4bc773aaab48fda4722114a6296581e237f21c46fb611"
+            ],
+            "versionHash": "sha256:e1f15bd47421fca57c10ec6ccd03421cb438e2076fb8badfed1c8fc48bd697e7"
+          }
+        },
+        "proof": null,
+        "verification_material": {
+          "verification_method": "did:rec:example:agent#key-1",
+          "controller": "did:rec:example:agent",
+          "public_key_spki_base64": "MCowBQYDK2VwAyEA7OJAmeo3cLOSbpZUNJHTTDkbgIh6RA9Pf65knhebvLw=",
+          "anchor": {
+            "kind": "pinned-fingerprint",
+            "fingerprint_sha256": "ade8dd7f6b424e142f520543d795c6af79faaf2e353149f07f8786f7c284e447",
+            "pinned_at": "2026-12-01T09:00:00Z",
+            "note": "pinned by the receiver before the offline moment; a retained DID document version or a trust anchor would serve the same role"
+          }
+        },
+        "status_evidence": {
+          "mechanism": "candidate-status-evidence",
+          "note": "one field for whichever mechanism the CfC picks (Chapter 11 StatusAssertion, a credentialStatus pointer, or both)",
+          "subject_version_hash": "sha256:e1f15bd47421fca57c10ec6ccd03421cb438e2076fb8badfed1c8fc48bd697e7",
+          "checked_at": "2026-12-11T11:00:00Z",
+          "issuance_status": "active",
+          "key_status": "active"
+        },
+        "receiver_context": {
+          "evaluation_time": "2026-12-11T12:00:00Z",
+          "claim": "current-reliance",
+          "offline": true
+        }
+      }
+    },
+    {
+      "id": "case-06",
+      "title": "valid signature, status last checked 720 hours ago",
+      "issue_64_question": "4",
+      "expected": {
+        "verdict": "STALE",
+        "why": "the historical claim stands on the signature; current reliance does not"
+      },
+      "artifact": {
+        "artifact_type": "candidate-issued-copy-v0",
+        "unsigned_envelope": {
+          "record_did_finding_aid": "did:rec:example:record-0001"
+        },
+        "signed_document": {
+          "issuer": "did:rec:example:agent",
+          "issued_version": {
+            "representations": [
+              {
+                "primary": true,
+                "content": "eCH-0059 artefact approval: approved, version 3",
+                "contentHash": "sha256:4b645ae177f08f02bc9550da2b4390da8440f10a1d26d08a4573d44a96e00fae"
+              }
+            ],
+            "issuance": {
+              "issuedAt": "2026-12-10T12:00:00Z",
+              "issuedTo": "did:example:addressee",
+              "validUntil": "2027-12-10T12:00:00Z"
+            },
+            "parents": [
+              "sha256:cc1b4d8c0d04b271f6b4bc773aaab48fda4722114a6296581e237f21c46fb611"
+            ],
+            "versionHash": "sha256:e1f15bd47421fca57c10ec6ccd03421cb438e2076fb8badfed1c8fc48bd697e7"
+          }
+        },
+        "proof": {
+          "type": "DataIntegrityProof",
+          "cryptosuite": "candidate-eddsa-jcs-sha256-v0",
+          "created": "2026-12-10T12:00:00Z",
+          "verificationMethod": "did:rec:example:agent#key-1",
+          "proofPurpose": "assertionMethod",
+          "proofValue": "AYZ68kN0JUv52FmBaQnU6/JxE0kJkA8on1vAW4iD8QMpBSQYi9GokM+0hMsFNGfinvjwQWdW44VvhLtv89wCAg=="
+        },
+        "verification_material": {
+          "verification_method": "did:rec:example:agent#key-1",
+          "controller": "did:rec:example:agent",
+          "public_key_spki_base64": "MCowBQYDK2VwAyEA7OJAmeo3cLOSbpZUNJHTTDkbgIh6RA9Pf65knhebvLw=",
+          "anchor": {
+            "kind": "pinned-fingerprint",
+            "fingerprint_sha256": "ade8dd7f6b424e142f520543d795c6af79faaf2e353149f07f8786f7c284e447",
+            "pinned_at": "2026-12-01T09:00:00Z",
+            "note": "pinned by the receiver before the offline moment; a retained DID document version or a trust anchor would serve the same role"
+          }
+        },
+        "status_evidence": {
+          "mechanism": "candidate-status-evidence",
+          "note": "one field for whichever mechanism the CfC picks (Chapter 11 StatusAssertion, a credentialStatus pointer, or both)",
+          "subject_version_hash": "sha256:e1f15bd47421fca57c10ec6ccd03421cb438e2076fb8badfed1c8fc48bd697e7",
+          "checked_at": "2026-11-11T12:00:00Z",
+          "issuance_status": "active",
+          "key_status": "active"
+        },
+        "receiver_context": {
+          "evaluation_time": "2026-12-11T12:00:00Z",
+          "claim": "current-reliance",
+          "offline": true
+        }
+      }
+    },
+    {
+      "id": "case-07",
+      "title": "issuance revoked, signature still valid",
+      "issue_64_question": "4",
+      "expected": {
+        "verdict": "REFUSE",
+        "why": "17.2 makes revocation a separate assertion about a specific issuance; a verifier that only checks the proof says ALLOW here"
+      },
+      "artifact": {
+        "artifact_type": "candidate-issued-copy-v0",
+        "unsigned_envelope": {
+          "record_did_finding_aid": "did:rec:example:record-0001"
+        },
+        "signed_document": {
+          "issuer": "did:rec:example:agent",
+          "issued_version": {
+            "representations": [
+              {
+                "primary": true,
+                "content": "eCH-0059 artefact approval: approved, version 3",
+                "contentHash": "sha256:4b645ae177f08f02bc9550da2b4390da8440f10a1d26d08a4573d44a96e00fae"
+              }
+            ],
+            "issuance": {
+              "issuedAt": "2026-12-10T12:00:00Z",
+              "issuedTo": "did:example:addressee",
+              "validUntil": "2027-12-10T12:00:00Z"
+            },
+            "parents": [
+              "sha256:cc1b4d8c0d04b271f6b4bc773aaab48fda4722114a6296581e237f21c46fb611"
+            ],
+            "versionHash": "sha256:e1f15bd47421fca57c10ec6ccd03421cb438e2076fb8badfed1c8fc48bd697e7"
+          }
+        },
+        "proof": {
+          "type": "DataIntegrityProof",
+          "cryptosuite": "candidate-eddsa-jcs-sha256-v0",
+          "created": "2026-12-10T12:00:00Z",
+          "verificationMethod": "did:rec:example:agent#key-1",
+          "proofPurpose": "assertionMethod",
+          "proofValue": "AYZ68kN0JUv52FmBaQnU6/JxE0kJkA8on1vAW4iD8QMpBSQYi9GokM+0hMsFNGfinvjwQWdW44VvhLtv89wCAg=="
+        },
+        "verification_material": {
+          "verification_method": "did:rec:example:agent#key-1",
+          "controller": "did:rec:example:agent",
+          "public_key_spki_base64": "MCowBQYDK2VwAyEA7OJAmeo3cLOSbpZUNJHTTDkbgIh6RA9Pf65knhebvLw=",
+          "anchor": {
+            "kind": "pinned-fingerprint",
+            "fingerprint_sha256": "ade8dd7f6b424e142f520543d795c6af79faaf2e353149f07f8786f7c284e447",
+            "pinned_at": "2026-12-01T09:00:00Z",
+            "note": "pinned by the receiver before the offline moment; a retained DID document version or a trust anchor would serve the same role"
+          }
+        },
+        "status_evidence": {
+          "mechanism": "candidate-status-evidence",
+          "note": "one field for whichever mechanism the CfC picks (Chapter 11 StatusAssertion, a credentialStatus pointer, or both)",
+          "subject_version_hash": "sha256:e1f15bd47421fca57c10ec6ccd03421cb438e2076fb8badfed1c8fc48bd697e7",
+          "checked_at": "2026-12-11T11:00:00Z",
+          "issuance_status": "revoked",
+          "key_status": "active"
+        },
+        "receiver_context": {
+          "evaluation_time": "2026-12-11T12:00:00Z",
+          "claim": "current-reliance",
+          "offline": true
+        }
+      }
+    },
+    {
+      "id": "case-08",
+      "title": "issuer key revoked, signature still valid",
+      "issue_64_question": "4, 5",
+      "expected": {
+        "verdict": "REFUSE",
+        "why": "same separation, one level up"
+      },
+      "artifact": {
+        "artifact_type": "candidate-issued-copy-v0",
+        "unsigned_envelope": {
+          "record_did_finding_aid": "did:rec:example:record-0001"
+        },
+        "signed_document": {
+          "issuer": "did:rec:example:agent",
+          "issued_version": {
+            "representations": [
+              {
+                "primary": true,
+                "content": "eCH-0059 artefact approval: approved, version 3",
+                "contentHash": "sha256:4b645ae177f08f02bc9550da2b4390da8440f10a1d26d08a4573d44a96e00fae"
+              }
+            ],
+            "issuance": {
+              "issuedAt": "2026-12-10T12:00:00Z",
+              "issuedTo": "did:example:addressee",
+              "validUntil": "2027-12-10T12:00:00Z"
+            },
+            "parents": [
+              "sha256:cc1b4d8c0d04b271f6b4bc773aaab48fda4722114a6296581e237f21c46fb611"
+            ],
+            "versionHash": "sha256:e1f15bd47421fca57c10ec6ccd03421cb438e2076fb8badfed1c8fc48bd697e7"
+          }
+        },
+        "proof": {
+          "type": "DataIntegrityProof",
+          "cryptosuite": "candidate-eddsa-jcs-sha256-v0",
+          "created": "2026-12-10T12:00:00Z",
+          "verificationMethod": "did:rec:example:agent#key-1",
+          "proofPurpose": "assertionMethod",
+          "proofValue": "AYZ68kN0JUv52FmBaQnU6/JxE0kJkA8on1vAW4iD8QMpBSQYi9GokM+0hMsFNGfinvjwQWdW44VvhLtv89wCAg=="
+        },
+        "verification_material": {
+          "verification_method": "did:rec:example:agent#key-1",
+          "controller": "did:rec:example:agent",
+          "public_key_spki_base64": "MCowBQYDK2VwAyEA7OJAmeo3cLOSbpZUNJHTTDkbgIh6RA9Pf65knhebvLw=",
+          "anchor": {
+            "kind": "pinned-fingerprint",
+            "fingerprint_sha256": "ade8dd7f6b424e142f520543d795c6af79faaf2e353149f07f8786f7c284e447",
+            "pinned_at": "2026-12-01T09:00:00Z",
+            "note": "pinned by the receiver before the offline moment; a retained DID document version or a trust anchor would serve the same role"
+          }
+        },
+        "status_evidence": {
+          "mechanism": "candidate-status-evidence",
+          "note": "one field for whichever mechanism the CfC picks (Chapter 11 StatusAssertion, a credentialStatus pointer, or both)",
+          "subject_version_hash": "sha256:e1f15bd47421fca57c10ec6ccd03421cb438e2076fb8badfed1c8fc48bd697e7",
+          "checked_at": "2026-12-11T11:00:00Z",
+          "issuance_status": "active",
+          "key_status": "revoked"
+        },
+        "receiver_context": {
+          "evaluation_time": "2026-12-11T12:00:00Z",
+          "claim": "current-reliance",
+          "offline": true
+        }
+      }
+    },
+    {
+      "id": "case-09",
+      "title": "claimed versionHash is not the embedded Version",
+      "issue_64_question": "2",
+      "expected": {
+        "verdict": "REFUSE",
+        "why": "the copy diverges from what it claims to be a copy of"
+      },
+      "artifact": {
+        "artifact_type": "candidate-issued-copy-v0",
+        "unsigned_envelope": {
+          "record_did_finding_aid": "did:rec:example:record-0001"
+        },
+        "signed_document": {
+          "issuer": "did:rec:example:agent",
+          "issued_version": {
+            "representations": [
+              {
+                "primary": true,
+                "content": "eCH-0059 artefact approval: approved, version 3",
+                "contentHash": "sha256:4b645ae177f08f02bc9550da2b4390da8440f10a1d26d08a4573d44a96e00fae"
+              }
+            ],
+            "issuance": {
+              "issuedAt": "2026-12-10T12:00:00Z",
+              "issuedTo": "did:example:addressee",
+              "validUntil": "2027-12-10T12:00:00Z"
+            },
+            "parents": [
+              "sha256:cc1b4d8c0d04b271f6b4bc773aaab48fda4722114a6296581e237f21c46fb611"
+            ],
+            "versionHash": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        },
+        "proof": {
+          "type": "DataIntegrityProof",
+          "cryptosuite": "candidate-eddsa-jcs-sha256-v0",
+          "created": "2026-12-10T12:00:00Z",
+          "verificationMethod": "did:rec:example:agent#key-1",
+          "proofPurpose": "assertionMethod",
+          "proofValue": "AYZ68kN0JUv52FmBaQnU6/JxE0kJkA8on1vAW4iD8QMpBSQYi9GokM+0hMsFNGfinvjwQWdW44VvhLtv89wCAg=="
+        },
+        "verification_material": {
+          "verification_method": "did:rec:example:agent#key-1",
+          "controller": "did:rec:example:agent",
+          "public_key_spki_base64": "MCowBQYDK2VwAyEA7OJAmeo3cLOSbpZUNJHTTDkbgIh6RA9Pf65knhebvLw=",
+          "anchor": {
+            "kind": "pinned-fingerprint",
+            "fingerprint_sha256": "ade8dd7f6b424e142f520543d795c6af79faaf2e353149f07f8786f7c284e447",
+            "pinned_at": "2026-12-01T09:00:00Z",
+            "note": "pinned by the receiver before the offline moment; a retained DID document version or a trust anchor would serve the same role"
+          }
+        },
+        "status_evidence": {
+          "mechanism": "candidate-status-evidence",
+          "note": "one field for whichever mechanism the CfC picks (Chapter 11 StatusAssertion, a credentialStatus pointer, or both)",
+          "subject_version_hash": "sha256:e1f15bd47421fca57c10ec6ccd03421cb438e2076fb8badfed1c8fc48bd697e7",
+          "checked_at": "2026-12-11T11:00:00Z",
+          "issuance_status": "active",
+          "key_status": "active"
+        },
+        "receiver_context": {
+          "evaluation_time": "2026-12-11T12:00:00Z",
+          "claim": "current-reliance",
+          "offline": true
+        }
+      }
+    },
+    {
+      "id": "case-10",
+      "title": "unsigned Record DID swapped, origin claimed",
+      "issue_64_question": "6",
+      "expected": {
+        "verdict": "NOT EVALUABLE",
+        "why": "the DID is a real field in this artifact and it really was swapped; the content still verifies and the origin still is not evidenced"
+      },
+      "artifact": {
+        "artifact_type": "candidate-issued-copy-v0",
+        "unsigned_envelope": {
+          "record_did_finding_aid": "did:rec:example:record-9999"
+        },
+        "signed_document": {
+          "issuer": "did:rec:example:agent",
+          "issued_version": {
+            "representations": [
+              {
+                "primary": true,
+                "content": "eCH-0059 artefact approval: approved, version 3",
+                "contentHash": "sha256:4b645ae177f08f02bc9550da2b4390da8440f10a1d26d08a4573d44a96e00fae"
+              }
+            ],
+            "issuance": {
+              "issuedAt": "2026-12-10T12:00:00Z",
+              "issuedTo": "did:example:addressee",
+              "validUntil": "2027-12-10T12:00:00Z"
+            },
+            "parents": [
+              "sha256:cc1b4d8c0d04b271f6b4bc773aaab48fda4722114a6296581e237f21c46fb611"
+            ],
+            "versionHash": "sha256:e1f15bd47421fca57c10ec6ccd03421cb438e2076fb8badfed1c8fc48bd697e7"
+          }
+        },
+        "proof": {
+          "type": "DataIntegrityProof",
+          "cryptosuite": "candidate-eddsa-jcs-sha256-v0",
+          "created": "2026-12-10T12:00:00Z",
+          "verificationMethod": "did:rec:example:agent#key-1",
+          "proofPurpose": "assertionMethod",
+          "proofValue": "AYZ68kN0JUv52FmBaQnU6/JxE0kJkA8on1vAW4iD8QMpBSQYi9GokM+0hMsFNGfinvjwQWdW44VvhLtv89wCAg=="
+        },
+        "verification_material": {
+          "verification_method": "did:rec:example:agent#key-1",
+          "controller": "did:rec:example:agent",
+          "public_key_spki_base64": "MCowBQYDK2VwAyEA7OJAmeo3cLOSbpZUNJHTTDkbgIh6RA9Pf65knhebvLw=",
+          "anchor": {
+            "kind": "pinned-fingerprint",
+            "fingerprint_sha256": "ade8dd7f6b424e142f520543d795c6af79faaf2e353149f07f8786f7c284e447",
+            "pinned_at": "2026-12-01T09:00:00Z",
+            "note": "pinned by the receiver before the offline moment; a retained DID document version or a trust anchor would serve the same role"
+          }
+        },
+        "status_evidence": {
+          "mechanism": "candidate-status-evidence",
+          "note": "one field for whichever mechanism the CfC picks (Chapter 11 StatusAssertion, a credentialStatus pointer, or both)",
+          "subject_version_hash": "sha256:e1f15bd47421fca57c10ec6ccd03421cb438e2076fb8badfed1c8fc48bd697e7",
+          "checked_at": "2026-12-11T11:00:00Z",
+          "issuance_status": "active",
+          "key_status": "active"
+        },
+        "receiver_context": {
+          "evaluation_time": "2026-12-11T12:00:00Z",
+          "claim": "origin",
+          "offline": true
+        }
+      }
+    },
+    {
+      "id": "case-11",
+      "title": "hash-only subject, correctly signed, receiver offline",
+      "issue_64_question": "2",
+      "expected": {
+        "verdict": "NOT EVALUABLE",
+        "why": "signed by the issuer's test key over exactly this reference; there is still nothing for an offline receiver to judge"
+      },
+      "artifact": {
+        "artifact_type": "candidate-issued-copy-v0",
+        "unsigned_envelope": {
+          "record_did_finding_aid": "did:rec:example:record-0001"
+        },
+        "signed_document": {
+          "issuer": "did:rec:example:agent",
+          "version_hash_reference": "sha256:e1f15bd47421fca57c10ec6ccd03421cb438e2076fb8badfed1c8fc48bd697e7"
+        },
+        "proof": {
+          "type": "DataIntegrityProof",
+          "cryptosuite": "candidate-eddsa-jcs-sha256-v0",
+          "created": "2026-12-10T12:00:00Z",
+          "verificationMethod": "did:rec:example:agent#key-1",
+          "proofPurpose": "assertionMethod",
+          "proofValue": "wUXbwx2vqB/wmGaPUQjSZiTYy3QJ7WkgRGzWPDolYjQEz61AsgBtweF6nWoXl5et9IhCybFpg5HqznPlo2sCBw=="
+        },
+        "verification_material": {
+          "verification_method": "did:rec:example:agent#key-1",
+          "controller": "did:rec:example:agent",
+          "public_key_spki_base64": "MCowBQYDK2VwAyEA7OJAmeo3cLOSbpZUNJHTTDkbgIh6RA9Pf65knhebvLw=",
+          "anchor": {
+            "kind": "pinned-fingerprint",
+            "fingerprint_sha256": "ade8dd7f6b424e142f520543d795c6af79faaf2e353149f07f8786f7c284e447",
+            "pinned_at": "2026-12-01T09:00:00Z",
+            "note": "pinned by the receiver before the offline moment; a retained DID document version or a trust anchor would serve the same role"
+          }
+        },
+        "status_evidence": {
+          "mechanism": "candidate-status-evidence",
+          "note": "one field for whichever mechanism the CfC picks (Chapter 11 StatusAssertion, a credentialStatus pointer, or both)",
+          "subject_version_hash": "sha256:e1f15bd47421fca57c10ec6ccd03421cb438e2076fb8badfed1c8fc48bd697e7",
+          "checked_at": "2026-12-11T11:00:00Z",
+          "issuance_status": "active",
+          "key_status": "active"
+        },
+        "receiver_context": {
+          "evaluation_time": "2026-12-11T12:00:00Z",
+          "claim": "current-reliance",
+          "offline": true
+        }
+      }
+    }
+  ]
+}
