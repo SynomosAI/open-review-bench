@@ -10,6 +10,10 @@ body:
         figures are 65/71 (Linux, full clone), 61/71 (Windows, round applied) and 60/71 (Windows,
         tarball) — say which one yours is.
 
+        **Getting 61 or 60 is not a failure and not a broken repository.** Three environments have been
+        measured; a different number means *a fourth environment*, which is worth recording, not worth
+        apologising for. What is not acceptable is a bare number with no environment next to it.
+
         Before running: `python tools/preflight_outsider.py --repo <clone>` (five checks, each prints its fix).
   - type: input
     id: pin
