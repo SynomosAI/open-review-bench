@@ -14,7 +14,7 @@ CHECK = os.path.join(ROOT, 'check_uc30.py')
 
 
 def run(*args):
-    return subprocess.run([sys.executable, CHECK] + list(args), capture_output=True, text=True)
+    return subprocess.run([sys.executable, CHECK] + list(args), capture_output=True, text=True, encoding="utf-8", errors="replace")
 
 
 def main():

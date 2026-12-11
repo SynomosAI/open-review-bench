@@ -31,7 +31,7 @@ import reading_spec  # noqa: E402  the rule, not a copy of it
 
 
 def git(*args):
-    p = subprocess.run(["git", "-C", ROOT] + list(args), capture_output=True, text=True)
+    p = subprocess.run(["git", "-C", ROOT] + list(args), capture_output=True, text=True, encoding="utf-8", errors="replace")
     return p.returncode, p.stdout
 
 

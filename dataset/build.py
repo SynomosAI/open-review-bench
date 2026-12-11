@@ -182,7 +182,7 @@ def build(root=ROOT):
     if os.path.exists(head):
         import subprocess
         commit = subprocess.run(["git", "-C", root, "rev-parse", "HEAD"],
-                                capture_output=True, text=True).stdout.strip()
+                                capture_output=True, text=True, encoding="utf-8", errors="replace").stdout.strip()
     manifest = {
         "schema": "orb-dataset/1",
         "built_at": rep.get("at") or "",

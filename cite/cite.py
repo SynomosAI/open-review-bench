@@ -350,7 +350,7 @@ def walk_record():
     anchor is walked here instead of being described as unwalked in prose that nobody re-reads.
     """
     p = subprocess.run([sys.executable, os.path.join(ROOT, "cite", "chain.py"), "--verify", "--write"],
-                       cwd=ROOT, capture_output=True, text=True)
+                       cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
     tail = (p.stdout + p.stderr).strip().splitlines()
     return p.returncode == 0, (tail[-1] if tail else "cite/chain.py printed nothing")
 

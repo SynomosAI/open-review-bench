@@ -229,7 +229,7 @@ def selftest():
             subprocess.run(["git", "-c", "commit.gpgsign=false", "commit", "-q", "--allow-empty",
                             "-m", subj], cwd=repo, env=env2, check=True)
         hashes = subprocess.run(["git", "rev-list", "--reverse", "HEAD"], cwd=repo,
-                                capture_output=True, text=True).stdout.split()
+                                capture_output=True, text=True, encoding="utf-8", errors="replace").stdout.split()
         ledger = os.path.join(repo, "publish", "ledger.jsonl")
         io.open(ledger, "w", encoding="utf-8", newline="\n").write(
             '{"version": 1, "commit": "%s", "note": "round 1: the first freeze"}\n' % hashes[2])
@@ -268,7 +268,7 @@ def selftest():
         subprocess.run(["git", "-c", "commit.gpgsign=false", "commit", "-q", "--allow-empty",
                         "-m", "round 3: one more phase"], cwd=repo, env=env, check=True)
         hashes = subprocess.run(["git", "rev-list", "--reverse", "HEAD"], cwd=repo,
-                                capture_output=True, text=True).stdout.split()
+                                capture_output=True, text=True, encoding="utf-8", errors="replace").stdout.split()
         with io.open(ledger, "a", encoding="utf-8", newline="\n") as fh:
             fh.write('{"version": 3, "commit": "%s", "note": "round 3: the third freeze"}\n' % hashes[5])
         c("a page that no longer matches the log is refused", check(repo) == 1)

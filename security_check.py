@@ -36,7 +36,7 @@ def note(ok, label, detail):
 def verify_pair(cards, cards_lock, records, records_lock):
     """Run locks.verify against a scratch copy without touching the real files."""
     out = subprocess.run([PY, os.path.join(HERE, "locks.py"), "--verify"],
-                         capture_output=True, text=True,
+                         capture_output=True, text=True, encoding="utf-8", errors="replace",
                          env=dict(os.environ, LOCK_TEST_PATHS=json.dumps(
                              [cards, cards_lock, records, records_lock]))
                          if False else os.environ)

@@ -49,7 +49,7 @@ def now():
 def commit():
     try:
         out = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True,
-                             text=True, timeout=20).stdout.strip()
+                             text=True, encoding="utf-8", errors="replace", timeout=20).stdout.strip()
         if out:
             return out
     except Exception:
@@ -73,7 +73,7 @@ def record(label):
     os.makedirs(RUNS, exist_ok=True)
     with tempfile.TemporaryDirectory() as td:
         p = subprocess.run([sys.executable, os.path.join(ROOT, "acceptance.py"), "--out-dir", td],
-                           cwd=ROOT, capture_output=True, text=True,
+                           cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace",
                            env=dict(os.environ, PYTHONIOENCODING="utf-8"))
         acc_path = os.path.join(td, "acceptance_report.json")
         if not os.path.exists(acc_path):

@@ -34,7 +34,7 @@ def sha256_file(path):
 
 def git(*args):
     try:
-        out = subprocess.run(["git"] + list(args), cwd=ROOT, capture_output=True, text=True, timeout=20)
+        out = subprocess.run(["git"] + list(args), cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=20)
         return out.stdout.strip() if out.returncode == 0 else ""
     except Exception:
         return ""

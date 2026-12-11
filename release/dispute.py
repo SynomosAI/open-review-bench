@@ -444,7 +444,7 @@ def git_changes(commits):
     for c in commits:
         try:
             r = subprocess.run(["git", "show", "--name-only", "--pretty=format:", c],
-                               cwd=ROOT, capture_output=True, text=True)
+                               cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
         except OSError:
             out[c] = None
             continue
@@ -458,7 +458,7 @@ def git_changes(commits):
 def diff_fingerprint(commit, path):
     """What that commit did to that file: lines added, lines removed, and the blob it left behind."""
     num = subprocess.run(["git", "show", "--numstat", "--pretty=format:", commit, "--", path],
-                         cwd=ROOT, capture_output=True, text=True)
+                         cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if num.returncode != 0 or not num.stdout.strip():
         return None
     added = removed = 0
@@ -468,7 +468,7 @@ def diff_fingerprint(commit, path):
             added += int(parts[0])
             removed += int(parts[1])
     blob = subprocess.run(["git", "rev-parse", "%s:%s" % (commit, path)],
-                          cwd=ROOT, capture_output=True, text=True)
+                          cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
     sha = blob.stdout.strip()[:12] if blob.returncode == 0 else ""
     return {"added": added, "removed": removed, "file_sha": sha}
 

@@ -138,7 +138,7 @@ def fetch_git(commit, repo=None):
     subprocess.run(["git", "-C", repo, "fetch", "-q", "--depth", "1", "origin", commit],
                    check=True, capture_output=True)
     out = subprocess.run(["git", "-C", repo, "ls-tree", "-r", "--full-tree", commit],
-                         check=True, capture_output=True, text=True).stdout
+                         check=True, capture_output=True, text=True, encoding="utf-8", errors="replace").stdout
     got = {}
     for line in out.splitlines():
         if "\t" not in line:
@@ -235,13 +235,13 @@ def history(repo=None, limit=20):
     repo = repo or ROOT
     shas = subprocess.run(["git", "-C", repo, "log", "--format=%H", "-n", str(limit), "--",
                            "publish/inventory.json"],
-                          check=True, capture_output=True, text=True).stdout.split()
+                          check=True, capture_output=True, text=True, encoding="utf-8", errors="replace").stdout.split()
     rows = []
     for c in shas:
         blob = subprocess.run(["git", "-C", repo, "rev-parse", "%s:publish/inventory.json" % c],
-                              check=True, capture_output=True, text=True).stdout.strip()
+                              check=True, capture_output=True, text=True, encoding="utf-8", errors="replace").stdout.strip()
         doc = json.loads(subprocess.run(["git", "-C", repo, "show", "%s:publish/inventory.json" % c],
-                                        check=True, capture_output=True, text=True).stdout)
+                                        check=True, capture_output=True, text=True, encoding="utf-8", errors="replace").stdout)
         rows.append((c, blob, doc))
     return rows
 

@@ -81,7 +81,7 @@ def main(path):
     results = {}
     for label, cmd in CHECKS:
         r = subprocess.run([sys.executable] + [os.path.join(d, cmd[0])] + cmd[1:],
-                           cwd=d, capture_output=True, text=True)
+                           cwd=d, capture_output=True, text=True, encoding="utf-8", errors="replace")
         results[label] = r.returncode == 0
         print('%-24s %s' % (label, 'ok' if results[label] else 'FAILED'))
         if not results[label]:
