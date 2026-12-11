@@ -1,11 +1,11 @@
 {
  "note": "One row per tracked file: what class it is in, what licence it carries, who first committed it, and for generated files the command that wrote it. Rendered by `python ip/ip.py --render`; --check refuses a stale copy.",
- "files": 742,
+ "files": 785,
  "by_kind": {
   "generated": 43,
   "licence": 1,
   "manifest": 1,
-  "original": 697
+  "original": 740
  },
  "rows": [
   {
@@ -263,6 +263,13 @@
    "author_email": "zhaoxinghua09@gmail.com"
   },
   {
+   "path": "RECEIVER_CHECKS_20261211.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
    "path": "REPORTS.md",
    "kind": "original",
    "licence": "MIT",
@@ -413,6 +420,48 @@
   },
   {
    "path": "adoption_ledger.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "aikr-trust-kr-check/README.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "aikr-trust-kr-check/SOLUTIONS.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "aikr-trust-kr-check/aikr_onunknown_check.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "aikr-trust-kr-check/replacement-table.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "aikr-trust-kr-check/report2026-bare-reference-prefixes.patch",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "aikr-trust-kr-check/report2026.patched.html",
    "kind": "original",
    "licence": "MIT",
    "author": "Xinghua Zhao",
@@ -790,6 +839,13 @@
    "author_email": "zhaoxinghua09@gmail.com"
   },
   {
+   "path": "composition_check.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
    "path": "contamination.py",
    "kind": "original",
    "licence": "MIT",
@@ -945,6 +1001,13 @@
   },
   {
    "path": "deletion/tombstones.jsonl",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "deusproof_check.py",
    "kind": "original",
    "licence": "MIT",
    "author": "Xinghua Zhao",
@@ -2270,6 +2333,111 @@
    "author_email": "zhaoxinghua09@gmail.com"
   },
   {
+   "path": "fg-tida-20261211/README.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "fg-tida-20261211/incubation-027/check_027.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "fg-tida-20261211/incubation-028/check_028.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "fg-tida-20261211/incubation-029/check_029.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "fg-tida-20261211/incubation-030/check_030.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "fg-tida-20261211/incubation-031/check_031.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "fg-tida-20261211/incubation-032/check_032.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "fg-tida-20261211/incubation-033/check_033.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "fg-tida-20261211/incubation-034/check_034.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "fg-tida-20261211/wg2-14-three-claims/ise_wg2_14_check.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "fg-tida-20261211/wg2-hardest-case/wg2_hardest_fixture.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "fg-tida-geneva-terms/README.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "fg-tida-geneva-terms/term_check.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "fg-tida-geneva-terms/terms-import.csv",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "fg-tida-geneva-terms/terms.json",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
    "path": "finance_probe.py",
    "kind": "original",
    "licence": "MIT",
@@ -2776,6 +2944,20 @@
    "author_email": "zhaoxinghua09@gmail.com"
   },
   {
+   "path": "jewel-fixtures.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "jewel47_mapping_check.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
    "path": "jewel_fixture.py",
    "kind": "original",
    "licence": "MIT",
@@ -2959,6 +3141,20 @@
    "author_email": "zhaoxinghua09@gmail.com"
   },
   {
+   "path": "nti-merkle-check/README.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "nti-merkle-check/nti_merkle_check.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
    "path": "offline_verifier/README.md",
    "kind": "original",
    "licence": "MIT",
@@ -3114,6 +3310,13 @@
    "author_email": "zhaoxinghua09@gmail.com"
   },
   {
+   "path": "outward_gate.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
    "path": "outward_probe.py",
    "kind": "original",
    "licence": "MIT",
@@ -3163,7 +3366,35 @@
    "author_email": "zhaoxinghua09@gmail.com"
   },
   {
+   "path": "project-a/ADAPTER-PROTOCOL.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
    "path": "project-a/CASES.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "project-a/COLD-START-LOG.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "project-a/IMPLEMENTER-SUPPLEMENT.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "project-a/KNOWN-AMBIGUITIES.md",
    "kind": "original",
    "licence": "MIT",
    "author": "Xinghua Zhao",
@@ -3178,6 +3409,13 @@
   },
   {
    "path": "project-a/README.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "project-a/RECEIPT-TEMPLATE.md",
    "kind": "original",
    "licence": "MIT",
    "author": "Xinghua Zhao",
@@ -3401,6 +3639,48 @@
    "licence": "MIT",
    "author": "Steven Zhao",
    "author_email": "zhaoxinghua06@126.com"
+  },
+  {
+   "path": "recordweb-candidate-vectors-README.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "recordweb-issued-copy.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "recordweb_candidate_check.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "recordweb_candidate_generate.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "recordweb_candidate_redteam.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "recordweb_candidate_vectors.json",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
   },
   {
    "path": "redaction/REDACTION.md",
@@ -3781,6 +4061,13 @@
   },
   {
    "path": "retention/retention.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "rishabh_paired_fixture.py",
    "kind": "original",
    "licence": "MIT",
    "author": "Xinghua Zhao",
@@ -5177,6 +5464,20 @@
   },
   {
    "path": "validity/test-quality.json",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "vc-data-integrity/README.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "vc-data-integrity/vc_di_check.py",
    "kind": "original",
    "licence": "MIT",
    "author": "Xinghua Zhao",

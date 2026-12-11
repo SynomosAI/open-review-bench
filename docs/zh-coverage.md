@@ -7,7 +7,7 @@
 可以改；没有对照的页面，中文读者点进去看到的还是英文。这不是缺陷，只是事实，所以要写明。
 
 <!-- zh:start -->
-**83 pages carry a Chinese counterpart; 91 do not** (of 256 English pages).
+**83 pages carry a Chinese counterpart; 105 do not** (of 270 English pages).
 
 | Chinese page | mirrors | counterpart exists |
 |---|---|---|
@@ -95,7 +95,7 @@
 | `outreach/review-request.zh-CN.md` | `outreach/review-request.md` | yes |
 | `reports/ORB-REPORT-0001.zh-CN.md` | `reports/ORB-REPORT-0001.md` | **no** |
 
-Pages with no Chinese counterpart: **91 of 256 English pages**. They are listed in full below, so a Chinese reader is not left guessing.
+Pages with no Chinese counterpart: **105 of 270 English pages**. They are listed in full below, so a Chinese reader is not left guessing.
 
 | page |
 |---|
@@ -106,6 +106,7 @@ Pages with no Chinese counterpart: **91 of 256 English pages**. They are listed 
 | `INTEGRATED-RUN.md` |
 | `MASTER_SPECIFICATION.md` |
 | `OUTREACH.md` |
+| `RECEIVER_CHECKS_20261211.md` |
 | `REPORTS.md` |
 | `REPORT_TEMPLATE.md` |
 | `SANDBOX.md` |
@@ -114,6 +115,9 @@ Pages with no Chinese counterpart: **91 of 256 English pages**. They are listed 
 | `VALUE.md` |
 | `acceptance_report.md` |
 | `adoption_ledger.md` |
+| `aikr-trust-kr-check/README.md` |
+| `aikr-trust-kr-check/SOLUTIONS.md` |
+| `aikr-trust-kr-check/replacement-table.md` |
 | `architecture_decision_records/ADR-0001-one-registry-for-the-capability-list.md` |
 | `architecture_decision_records/ADR-0002-no-page-copies-another-pages-counts.md` |
 | `architecture_decision_records/ADR-0003-judge-a-number-against-its-definition.md` |
@@ -152,6 +156,8 @@ Pages with no Chinese counterpart: **91 of 256 English pages**. They are listed 
 | `docs/uc30.md` |
 | `docs/witness-route.md` |
 | `docs/zh-drift.md` |
+| `fg-tida-20261211/README.md` |
+| `fg-tida-geneva-terms/README.md` |
 | `finance_report.md` |
 | `gap-cards/gap_cards.md` |
 | `intellectual_property_register.md` |
@@ -159,14 +165,21 @@ Pages with no Chinese counterpart: **91 of 256 English pages**. They are listed 
 | `known_limitations.md` |
 | `ledger/tamper-report.md` |
 | `local/LOCAL.md` |
+| `nti-merkle-check/README.md` |
 | `offline_verifier/README.md` |
 | `outreach/ats-cover-letter.md` |
 | `outreach/tl-database-reading.md` |
+| `project-a/ADAPTER-PROTOCOL.md` |
 | `project-a/CASES.md` |
+| `project-a/COLD-START-LOG.md` |
+| `project-a/IMPLEMENTER-SUPPLEMENT.md` |
+| `project-a/KNOWN-AMBIGUITIES.md` |
 | `project-a/MAPPING.md` |
 | `project-a/README.md` |
+| `project-a/RECEIPT-TEMPLATE.md` |
 | `publish/explain.md` |
 | `receipts/README.md` |
+| `recordweb-candidate-vectors-README.md` |
 | `redaction/REDACTION.md` |
 | `release/dispute.md` |
 | `reports/STAGES.md` |
@@ -189,5 +202,6 @@ Pages with no Chinese counterpart: **91 of 256 English pages**. They are listed 
 | `trust_root_spec.md` |
 | `trust_transparency_report.md` |
 | `validity/test-quality-report.md` |
+| `vc-data-integrity/README.md` |
 | `verify/VERIFICATIONS.md` |
 <!-- zh:end -->

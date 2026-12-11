@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 252,
+  "count": 266,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -23,6 +23,7 @@
    "PRIVACY.zh-CN.md",
    "README.md",
    "README.zh-CN.md",
+   "RECEIVER_CHECKS_20261211.md",
    "REPORTS.md",
    "REPORT_TEMPLATE.md",
    "ROUNDS.md",
@@ -37,6 +38,9 @@
    "VALUE.md",
    "acceptance_report.md",
    "adoption_ledger.md",
+   "aikr-trust-kr-check/README.md",
+   "aikr-trust-kr-check/SOLUTIONS.md",
+   "aikr-trust-kr-check/replacement-table.md",
    "architecture_decision_records/ADR-0001-one-registry-for-the-capability-list.md",
    "architecture_decision_records/ADR-0002-no-page-copies-another-pages-counts.md",
    "architecture_decision_records/ADR-0003-judge-a-number-against-its-definition.md",
@@ -204,6 +208,8 @@
    "docs/witness-route.md",
    "docs/zh-coverage.md",
    "docs/zh-drift.md",
+   "fg-tida-20261211/README.md",
+   "fg-tida-geneva-terms/README.md",
    "finance_report.md",
    "gap-cards/gap_cards.md",
    "intellectual_property_register.md",
@@ -219,6 +225,7 @@
    "known_limitations.md",
    "ledger/tamper-report.md",
    "local/LOCAL.md",
+   "nti-merkle-check/README.md",
    "offline_verifier/README.md",
    "outreach/FG-TIDA-input-draft.md",
    "outreach/FG-TIDA-input-draft.zh-CN.md",
@@ -226,11 +233,17 @@
    "outreach/review-request.md",
    "outreach/review-request.zh-CN.md",
    "outreach/tl-database-reading.md",
+   "project-a/ADAPTER-PROTOCOL.md",
    "project-a/CASES.md",
+   "project-a/COLD-START-LOG.md",
+   "project-a/IMPLEMENTER-SUPPLEMENT.md",
+   "project-a/KNOWN-AMBIGUITIES.md",
    "project-a/MAPPING.md",
    "project-a/README.md",
+   "project-a/RECEIPT-TEMPLATE.md",
    "publish/explain.md",
    "receipts/README.md",
+   "recordweb-candidate-vectors-README.md",
    "redaction/REDACTION.md",
    "release/dispute.md",
    "reports/ORB-REPORT-0001.zh-CN.md",
@@ -254,29 +267,32 @@
    "trust_root_spec.md",
    "trust_transparency_report.md",
    "validity/test-quality-report.md",
+   "vc-data-integrity/README.md",
    "verify/VERIFICATIONS.md"
   ]
  },
  "urls": {
-  "count": 96,
+  "count": 112,
   "by_domain": {
-   "github.com": 36,
+   "github.com": 48,
    "github-com.translate.goog": 13,
+   "raw.githubusercontent.com": 5,
    "www.legislation.gov.uk": 5,
-   "raw.githubusercontent.com": 4,
    "datatracker.ietf.org": 3,
    "docs.sigstore.dev": 3,
+   "www.w3.org": 3,
    "doc.biscuitsec.org": 2,
    "docs.rs": 2,
    "openfga.dev": 2,
+   "w3c-cg.github.io": 2,
    "www.ietf.org": 2,
    "www.rfc-editor.org": 2,
-   "www.w3.org": 2,
    "artificialintelligenceact.eu": 1,
    "blog.sigstore.dev": 1,
    "c2pa.org": 1,
    "cacerts.digicert.com": 1,
    "codeload.github.com": 1,
+   "lists.w3.org": 1,
    "microsoft.github.io": 1,
    "par.nsf.gov": 1,
    "scorecard.dev": 1,
@@ -288,7 +304,6 @@
    "theupdateframework.org": 1,
    "timestamp.digicert.com": 1,
    "uptane.org": 1,
-   "w3c-cg.github.io": 1,
    "www.itu.int": 1,
    "www.ndss-symposium.org": 1,
    "zenodo.org": 1
@@ -412,6 +427,7 @@
     "outreach/FG-TIDA-input-draft.md",
     "outreach/FG-TIDA-input-draft.zh-CN.md",
     "project-a/README.md",
+    "project-a/RECEIPT-TEMPLATE.md",
     "release/dispute.md",
     "spec/sources/v1.0.md"
    ],
@@ -423,6 +439,11 @@
     "kit/RUN_STRANGER.md",
     "kit/RUN_STRANGER.zh-CN.md",
     "spec/sources/v1.0.md"
+   ],
+   "https://github.com/SynomosAI/open-review-bench/blob/f51ab9d10cf81513f694f5965254bd9a1e68d1f9/FOUR_VALUE.md#L5-L14": [
+    "aikr-trust-kr-check/README.md",
+    "aikr-trust-kr-check/SOLUTIONS.md",
+    "recordweb-candidate-vectors-README.md"
    ],
    "https://github.com/SynomosAI/open-review-bench/blob/main/COMPETITORS.md": [
     "COMPETITORS.zh-CN.md"
@@ -523,6 +544,15 @@
     "TRY.md",
     "TRY.zh-CN.md"
    ],
+   "https://github.com/SynomosAI/open-review-bench/tree/f51ab9d10cf81513f694f5965254bd9a1e68d1f9": [
+    "aikr-trust-kr-check/README.md"
+   ],
+   "https://github.com/UIBC/spec/blob/0f59859e9adf14baa62e224dec243088de9e8d1b/STATUS.md": [
+    "project-a/README.md"
+   ],
+   "https://github.com/UIBC/spec/blob/0f59859e9adf14baa62e224dec243088de9e8d1b/spec/draft-zhao-uibc-evidence-chain-00.md": [
+    "project-a/README.md"
+   ],
    "https://github.com/UIBC/uibc-core": [
     "project-a/README.md"
    ],
@@ -535,11 +565,41 @@
    "https://github.com/radotsvetkov/soma/issues/2": [
     "REPORTS.md"
    ],
+   "https://github.com/recordweb/rwp/issues/64": [
+    "recordweb-candidate-vectors-README.md"
+   ],
    "https://github.com/vaaraio/vaara/issues/1034": [
     "REPORTS.md"
    ],
+   "https://github.com/w3c-cg/aikr-trust/issues/5": [
+    "aikr-trust-kr-check/SOLUTIONS.md"
+   ],
+   "https://github.com/w3c-cg/aikr/pull/35": [
+    "aikr-trust-kr-check/SOLUTIONS.md"
+   ],
+   "https://github.com/zhaoxinghua09-cell/lgd-theory/blob/3288f40fbc29413ee2904e383a29c8bf0f85d85e/Evidence-Gated_AI_Lifecycle_Governance.md#L64-L85": [
+    "aikr-trust-kr-check/SOLUTIONS.md"
+   ],
+   "https://github.com/zhaoxinghua09-cell/lgd-theory/blob/3288f40fbc29413ee2904e383a29c8bf0f85d85e/docs/LGD-Lifecycle-Governance-Doctrine-EN-v1.0.md#L21-L27": [
+    "aikr-trust-kr-check/README.md",
+    "aikr-trust-kr-check/SOLUTIONS.md",
+    "fg-tida-geneva-terms/README.md",
+    "recordweb-candidate-vectors-README.md"
+   ],
+   "https://github.com/zhaoxinghua09-cell/lgd-theory/blob/3288f40fbc29413ee2904e383a29c8bf0f85d85e/docs/LGD-Lifecycle-Governance-Doctrine-EN-v1.0.md#L23": [
+    "aikr-trust-kr-check/SOLUTIONS.md"
+   ],
+   "https://github.com/zhaoxinghua09-cell/lgd-theory/blob/3288f40fbc29413ee2904e383a29c8bf0f85d85e/docs/LGD-Lifecycle-Governance-Doctrine-EN-v1.0.md#L25": [
+    "aikr-trust-kr-check/SOLUTIONS.md"
+   ],
+   "https://github.com/zhaoxinghua09-cell/lgd-theory/blob/3288f40fbc29413ee2904e383a29c8bf0f85d85e/docs/LGD-Lifecycle-Governance-Doctrine-EN-v1.0.md#L27": [
+    "aikr-trust-kr-check/SOLUTIONS.md"
+   ],
    "https://github.com/zhaoxinghua09-cell/uibc-core/raw/main/conformance/uibc-conformance-0.5.8.zip": [
     "INTEGRATED-RUN.md"
+   ],
+   "https://lists.w3.org/Archives/Public/public-aikr/2026Dec/0001.html": [
+    "aikr-trust-kr-check/SOLUTIONS.md"
    ],
    "https://microsoft.github.io/agent-governance-toolkit/releases/RELEASE_NOTES_v3.6.0/": [
     "COMPETITORS.md"
@@ -556,6 +616,9 @@
    ],
    "https://raw.githubusercontent.com/KaushikKC/verievals/main/README.md": [
     "COMPETITORS.md"
+   ],
+   "https://raw.githubusercontent.com/UIBC/uibc-core/c3d9a4bcbeeef1e2e3274a1fa914bb625d2c933a/conformance/uibc-conformance-0.5.8.zip": [
+    "project-a/README.md"
    ],
    "https://raw.githubusercontent.com/falsify-dev/falsify/main/README.md": [
     "COMPETITORS.md"
@@ -594,6 +657,10 @@
    "https://uptane.org/docs/1.2.0/standard/uptane-standard": [
     "docs/publish-chain.md",
     "docs/publish-chain.zh-CN.md"
+   ],
+   "https://w3c-cg.github.io/aikr-trust/report2026.html": [
+    "aikr-trust-kr-check/README.md",
+    "aikr-trust-kr-check/SOLUTIONS.md"
    ],
    "https://w3c-cg.github.io/aikr/crosswalks/agenticaivocabs.html": [
     "docs/orgs.md"
@@ -639,6 +706,9 @@
    "https://www.rfc-editor.org/rfc/rfc9943.html": [
     "COMPETITORS.md"
    ],
+   "https://www.w3.org/TR/vc-data-integrity/": [
+    "vc-data-integrity/README.md"
+   ],
    "https://www.w3.org/TR/vc-data-model-2.0/": [
     "COMPETITORS.md"
    ],
@@ -651,7 +721,7 @@
   }
  },
  "commands": {
-  "count": 120,
+  "count": 127,
   "items": {
    "cite/cite.py --anchor": [
     "docs/cite.md",
@@ -781,6 +851,9 @@
     "docs/outsider-run.md",
     "docs/outsider-run.zh-CN.md"
    ],
+   "four_value.py --selftest": [
+    "project-a/README.md"
+   ],
    "gap-cards/gap_cards.py --selftest": [
     "CONTRIBUTING.md",
     "CONTRIBUTING.zh-CN.md",
@@ -821,6 +894,12 @@
    ],
    "interop/file_worksheet.py --file": [
     "docs/filing-a-worksheet.md"
+   ],
+   "jewel-fixtures.py": [
+    "RECEIVER_CHECKS_20261211.md"
+   ],
+   "jewel-fixtures.py --json": [
+    "RECEIVER_CHECKS_20261211.md"
    ],
    "kit/stranger_check.py --repo": [
     "kit/RUN_STRANGER.md",
@@ -992,6 +1071,18 @@
    "records/checkpoints.py --verify": [
     "docs/ledger-checkpoint.md",
     "docs/ledger-checkpoint.zh-CN.md"
+   ],
+   "recordweb-issued-copy.py": [
+    "RECEIVER_CHECKS_20261211.md"
+   ],
+   "recordweb_candidate_check.py": [
+    "recordweb-candidate-vectors-README.md"
+   ],
+   "recordweb_candidate_generate.py": [
+    "recordweb-candidate-vectors-README.md"
+   ],
+   "recordweb_candidate_redteam.py": [
+    "recordweb-candidate-vectors-README.md"
    ],
    "redaction/redaction.py --check": [
     "docs/redaction.md",
