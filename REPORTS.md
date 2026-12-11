@@ -163,3 +163,4 @@ Four-outcome receiver matrix published (FOUR_VALUE.md, self-test 30/30, mapping 
 
 Thank you, complete list: Lucas Bailey, Brennan Zambo, Konrad Gruszka, Kashish Kanojia, Yasha Khandelwal, Poke-nushi, Chung On Leung, Jewel Darlington, Matías Salgado, Victor Davidenko, Abisheak P, Guigui Wang, Larry Lewis, Sankalp Gilda, Russell Jackson, Jiahui Miao, Arjhun Swaminathan. Your cases, reviews and reruns forced real improvements. Welcome to rerun the upgraded pieces and suggest further improvements.
 - 2026-12-10 — issue #47 by solutionsbyjewel: SBJ Decision Record V2.0 input for FG-TIDA use case #33
+- 2026-12-11 — issue #63 by zhaoxinghua09-cell: --freeze-local writes an inventory that --check rejects (no tree, version outruns ledger)
