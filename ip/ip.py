@@ -133,7 +133,7 @@ def sha_file(rel):
 
 
 def git(*args):
-    out = subprocess.run(["git"] + list(args), cwd=ROOT, capture_output=True, text=True)
+    out = subprocess.run(["git"] + list(args), cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
     return out.stdout
 
 

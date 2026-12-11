@@ -238,7 +238,7 @@ class Gate:
             script = "\n".join(commands)
             t0 = time.time()
             p = subprocess.run(["bash", "-e", "-c", script], cwd=d, env=env,
-                               capture_output=True, text=True, timeout=300)
+                               capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
             secs = time.time() - t0
             self.outputs.append((label, p.returncode, p.stdout + p.stderr, round(secs, 2)))
             return p.returncode, p.stdout + p.stderr, secs

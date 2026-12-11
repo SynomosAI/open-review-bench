@@ -40,7 +40,7 @@ CHECKS = (
 
 
 def run(args, cwd):
-    p = subprocess.run(args, cwd=cwd, capture_output=True, text=True)
+    p = subprocess.run(args, cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace")
     return p.returncode, (p.stdout or "") + (p.stderr or "")
 
 
@@ -200,7 +200,7 @@ def finish(a, repo, rows, problems, named, inv, inv_bytes):
                                   sort_keys=True).encode())
     body["sha256"] = digest
     body["when"] = subprocess.run(["git", "-C", repo, "log", "-1", "--format=%cs", named],
-                                  capture_output=True, text=True).stdout.strip()
+                                  capture_output=True, text=True, encoding="utf-8", errors="replace").stdout.strip()
     body["id"] = "R-" + digest[:12]
     with open(a.out, "w", encoding="utf-8") as f:
         json.dump(body, f, ensure_ascii=False, indent=1, sort_keys=True)

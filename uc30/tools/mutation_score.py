@@ -34,7 +34,7 @@ def run_mutant(text, tag):
     open(path, 'w', encoding='utf-8').write(text)
     try:
         st = subprocess.run([sys.executable, path, '--self-test'],
-                            capture_output=True, text=True, cwd=ROOT)
+                            capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=ROOT)
         if 'Traceback' in st.stderr or 'SyntaxError' in st.stderr:
             return 'invalid'
         return 'killed' if st.returncode != 0 else 'survived'

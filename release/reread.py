@@ -189,7 +189,7 @@ def roots(rev="HEAD", root=ROOT):
     begins", and a prefix of a history begins somewhere else.
     """
     p = subprocess.run(["git", "-C", root, "rev-list", "--max-parents=0", rev],
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
     return sorted(x.strip() for x in p.stdout.split() if x.strip())
 
 
@@ -252,7 +252,7 @@ def badge_problem(rec):
 def shallow(root=ROOT):
     """True when this checkout's history is truncated."""
     p = subprocess.run(["git", "-C", root, "rev-parse", "--is-shallow-repository"],
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
     return p.returncode == 0 and p.stdout.strip() == "true"
 
 
@@ -389,7 +389,7 @@ def retake(record, root=ROOT):
             return ["the second checkout could not check out %s: %s"
                     % (rev[:12], p.stderr.decode("utf-8", "replace").strip()[:200])]
         if subprocess.run(["git", "-C", clone, "rev-parse", "--is-shallow-repository"],
-                          capture_output=True, text=True).stdout.strip() == "true":
+                          capture_output=True, text=True, encoding="utf-8", errors="replace").stdout.strip() == "true":
             # A truncated log is not a smaller answer to "how many commits" — it is a different one.
             return ["the second checkout of %s is shallow, so its log is truncated: a shortened "
                     "history cannot confirm a reading taken from a complete one" % rev[:12]]
@@ -441,12 +441,12 @@ def retake(record, root=ROOT):
 
 def _head():
     return subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD"], capture_output=True,
-                          text=True).stdout.strip()
+                          text=True, encoding="utf-8", errors="replace").stdout.strip()
 
 
 def _today():
     return subprocess.run(["git", "-C", ROOT, "log", "-1", "--pretty=%cd", "--date=short"],
-                          capture_output=True, text=True).stdout.strip() or "unknown"
+                          capture_output=True, text=True, encoding="utf-8", errors="replace").stdout.strip() or "unknown"
 
 
 def selftest():
@@ -507,7 +507,7 @@ def selftest():
         # what the reading was when the instrument was settled, and the log only gets longer after
         # that. If check read HEAD instead, every record would rot on the next commit.
         old = subprocess.run(["git", "-C", ROOT, "rev-list", "--max-parents=0", "HEAD"],
-                             capture_output=True, text=True).stdout.split()
+                             capture_output=True, text=True, encoding="utf-8", errors="replace").stdout.split()
         old = old[0] if old else ""
         if old:
             pinned = totals(load_module(io.open(LOOP, "rb").read(), "loop_pin"), log_text(old))
@@ -564,7 +564,7 @@ def selftest():
             subprocess.run(["git", "-c", "commit.gpgsign=false", "commit", "-q", "--allow-empty",
                             "-m", subj], cwd=repo, env=e, check=True)
         head = subprocess.run(["git", "-C", repo, "rev-parse", "HEAD"], capture_output=True,
-                              text=True).stdout.strip()
+                              text=True, encoding="utf-8", errors="replace").stdout.strip()
         text = subprocess.run(["git", "-C", repo, "log", head, "--pretty=%H\t%ct\t%s"],
                               capture_output=True).stdout.decode("utf-8", "replace")
         mod = load_module(io.open(os.path.join(repo, "release", "loop.py"), "rb").read(), "loop_t")

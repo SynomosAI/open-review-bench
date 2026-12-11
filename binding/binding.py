@@ -49,7 +49,7 @@ ENV_KEYS = ("implementation", "version", "platform", "machine", "encoding")
 
 def git(*args):
     try:
-        p = subprocess.run(["git", "-C", ROOT] + list(args), capture_output=True, text=True,
+        p = subprocess.run(["git", "-C", ROOT] + list(args), capture_output=True, text=True, encoding="utf-8", errors="replace",
                            timeout=30)
         return p.stdout.strip() if p.returncode == 0 else None
     except Exception:

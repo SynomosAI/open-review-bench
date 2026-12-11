@@ -107,7 +107,7 @@ def run_commands(cmds, cwd):
         argv = c.split()
         if argv and argv[0] == "python":
             argv[0] = sys.executable
-        r = subprocess.run(argv, cwd=cwd, capture_output=True, text=True, timeout=600)
+        r = subprocess.run(argv, cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600)
         tail = ""
         for line in (r.stdout or r.stderr).strip().splitlines()[::-1]:
             t = line.strip()

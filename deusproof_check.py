@@ -61,9 +61,9 @@ def fetch(d):
 def tsa(d, f):
     v = subprocess.run(["openssl", "ts", "-verify", "-data", str(d/f"{f}.seed"),
                         "-in", str(d/f"{f}.tsr"), "-CAfile", CA],
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
     t = subprocess.run(["openssl", "ts", "-reply", "-in", str(d/f"{f}.tsr"), "-text"],
-                       capture_output=True, text=True).stdout
+                       capture_output=True, text=True, encoding="utf-8", errors="replace").stdout
     m = re.search(r"Time stamp: (.+) GMT", t)
     when = datetime.strptime(m.group(1), "%b %d %H:%M:%S %Y").replace(tzinfo=timezone.utc) if m else None
     return v.returncode == 0 and "Verification: OK" in (v.stdout + v.stderr), when

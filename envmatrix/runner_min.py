@@ -33,7 +33,7 @@ def load(path):
 
 def run(cmd, cwd, timeout):
     t0 = time.time()
-    p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout,
+    p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout,
                        env=dict(os.environ, PYTHONIOENCODING="utf-8"))
     return p.returncode, (p.stdout or "") + (p.stderr or ""), round(time.time() - t0, 2)
 

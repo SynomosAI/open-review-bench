@@ -625,7 +625,7 @@ def freeze_carried_content(root: Path | None = None,
 
     def g(*a):
         return subprocess.run(["git", "-C", str(root)] + list(a),
-                              stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+                              stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding="utf-8", errors="replace")
 
     if g("rev-parse", "HEAD").returncode != 0:
         return None
@@ -718,7 +718,7 @@ def tree_problems(inv: dict, root: Path | None = None) -> dict | None:
                              "what was frozen"]}
     root = root or ROOT
     got = subprocess.run(["git", "-C", str(root), "rev-parse", "%s^{tree}" % inv["commit"]],
-                         stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+                         stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding="utf-8", errors="replace")
     if got.returncode != 0:
         return {"checked": False, "problems": []}
     want = str(inv["tree"]).strip()
@@ -1204,9 +1204,9 @@ def selftest() -> int:
     # The inventory's commit and its tree name one thing twice. A checkout that can see the commit
     # can tell whether the two agree; one that cannot must say so rather than pass.
     head = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"],
-                          stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True).stdout.strip()
+                          stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding="utf-8", errors="replace").stdout.strip()
     tree = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD^{tree}"],
-                          stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True).stdout.strip()
+                          stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding="utf-8", errors="replace").stdout.strip()
     if head and tree:
         check("a tree that is its commit's tree is accepted",
               tree_problems({"commit": head, "tree": tree})["problems"] == [])

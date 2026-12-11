@@ -28,14 +28,14 @@ CHECKS = [
 
 
 def run(args):
-    p = subprocess.run([PY] + args, cwd=ROOT, capture_output=True, text=True, errors='replace')
+    p = subprocess.run([PY] + args, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors='replace')
     return p.returncode, (p.stdout or '') + (p.stderr or '')
 
 
 def commit():
     try:
         out = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], cwd=ROOT,
-                             capture_output=True, text=True, timeout=20)
+                             capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=20)
         return out.stdout.strip() if out.returncode == 0 else 'nogit'
     except Exception:
         return 'nogit'

@@ -41,7 +41,7 @@ def surface():
 def self_test_of(rel):
     """The self-test output of a tool, parsed. Some tools print a summary line before the JSON."""
     r = subprocess.run([sys.executable, os.path.join(ROOT, rel), "--selftest"],
-                       capture_output=True, text=True, timeout=300)
+                       capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
     out = r.stdout
     start = out.find("{")
     try:
@@ -54,7 +54,7 @@ def checks_of(rel):
     d = self_test_of(rel)
     if d is None:
         r = subprocess.run([sys.executable, os.path.join(ROOT, rel), "--selftest"],
-                           capture_output=True, text=True, timeout=300)
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
         m = re.search(r"(\d+) checks passed", r.stdout)
         return (int(m.group(1)) if m else None), ("passed" in r.stdout)
     return len(d.get("checks", {})), d.get("ok")

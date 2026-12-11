@@ -43,7 +43,7 @@ SINGLE_SOURCE_LIMIT = 0.6
 
 def git(args):
     try:
-        p = subprocess.run(["git"] + args, cwd=ROOT, capture_output=True, text=True, timeout=60)
+        p = subprocess.run(["git"] + args, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
         if p.returncode != 0:
             return None
         return p.stdout.strip()

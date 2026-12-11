@@ -478,7 +478,7 @@ def openssl_cross_check(token_path=TOKEN, report_path=REPORT):
             pass
         cmd = [exe, "ts", "-verify", "-in", token_path, "-data", report_path,
                "-CAfile", cafile, "-untrusted", untrusted]
-        r = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
         out = (r.stdout + r.stderr).strip().replace("\n", " ")
         return r.returncode == 0, out[:300]
     finally:

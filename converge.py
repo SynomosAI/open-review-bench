@@ -134,7 +134,7 @@ def readers_in_the_tree(root=HERE):
     import io
     try:
         listing = subprocess.run(["git", "ls-files", "*.py"], cwd=root, capture_output=True,
-                                 text=True).stdout
+                                 text=True, encoding="utf-8", errors="replace").stdout
     except OSError:
         return []
     found = []
@@ -195,7 +195,7 @@ def problems(steps=None, root=HERE):
 
 def run_step(argv, dry):
     cmd = [PY] + argv
-    p = subprocess.run(cmd, cwd=HERE, capture_output=True, text=True, timeout=1800)
+    p = subprocess.run(cmd, cwd=HERE, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=1800)
     tail = ((p.stdout or "").strip() or (p.stderr or "").strip()).splitlines()
     return p.returncode, (tail[-1] if tail else "")
 
