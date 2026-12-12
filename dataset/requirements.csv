@@ -139,3 +139,4 @@ R137,receipts/answer_receipt.py,f24ec0bf5e12824ce89552fa6d988b730c9feea0788a4a39
 R138,receipts/answer_receipt.py,f24ec0bf5e12824ce89552fa6d988b730c9feea0788a4a3972edb56577cd4933,UNVERIFIED,python3 receipts/answer_receipt.py --ship-archive <zip>
 R139,receipts/answer_receipt.py,f24ec0bf5e12824ce89552fa6d988b730c9feea0788a4a3972edb56577cd4933,UNVERIFIED,python3 receipts/answer_receipt.py --check-archive-against <zip>
 R140,receipts/answer_receipt.py,f24ec0bf5e12824ce89552fa6d988b730c9feea0788a4a3972edb56577cd4933,UNVERIFIED,python3 receipts/answer_receipt.py --check-archive-against <zip>
+R141,release/loop.py,f368c2ab3ef864174e5935cc2f59de8e45f418073087f48c63ef0bd763a616fa,UNVERIFIED,python3 release/loop.py --check

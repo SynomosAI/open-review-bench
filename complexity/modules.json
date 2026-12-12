@@ -1405,7 +1405,8 @@
     "R120",
     "R121",
     "R122",
-    "R123"
+    "R123",
+    "R141"
    ],
    "outcomes": [
     "O4"
@@ -1426,7 +1427,8 @@
     "python release/standing.py --check",
     "python release/standing.py --selftest",
     "python release/wait.py --check",
-    "python release/witness.py --check"
+    "python release/witness.py --check",
+    "python3 release/loop.py --check"
    ],
    "covered": true
   },

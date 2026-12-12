@@ -1,6 +1,6 @@
 # Reproducibility
 
-Commit `4b10873e18392ee7d56cc159a0d952e7b77c2903`, taken from `publish/inventory.json` rather than from `git rev-parse`, because a download of the tree carries no history and a report has to survive that.
+Commit `16a7771daec152eeb93ee45f409455933a40cf81`, taken from `publish/inventory.json` rather than from `git rev-parse`, because a download of the tree carries no history and a report has to survive that.
 
 | what | value |
 |---|---|
