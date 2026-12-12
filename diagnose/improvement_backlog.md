@@ -4,8 +4,7 @@ Every item below comes from a check that did not pass. Nothing is listed that a 
 
 | id | priority | what is wrong | what would fix it | who has to act |
 |---|---|---|---|---|
-| GAP-5ED1BD | P1 | coverage is honest: requirements --check rc=2: FAIL R126: receipts/answer_receipt.py has changed since the review recorded its hash - re-sign with a reason or withdraw the verdict | recount with `python requirements/requirements.py --check` and update coverage.json to the number the tree has | self |
-| GAP-8E750B | P1 | ledgers are growing: the check itself raised: name 'io' is not defined | extend a checkpoint after the next real run; the chain has one link and proves nothing yet | outside |
+| GAP-8E750B | P1 | ledgers are growing: records/all.jsonl has 7 rows: every verdict here is the same afternoon; interop/filed.jsonl is empty: no outside filing has ever been received; outward/outside-runs.jsonl is empty: no run of the published file has come back from anyone who does not maintain this repository -- run `receipts/answer_receipt.py --outside-run ZIP --by your-login` and hand the line back | extend a checkpoint after the next real run; the chain has one link and proves nothing yet | outside |
 
 `who has to act`: **self** = this repository can close it; **outside** = needs a person who is not
 the maintainer; **approval** = needs a governance decision before any work starts.
