@@ -3089,3 +3089,11 @@ counts apart.
 The limit does not move: for a machine that is not this one, the desk can check shape and self-agreement
 (§95) but not the value, because it does not have the registry to read. What changed is that this is now
 a counted, printed fact about the ledger rather than a caveat in a document.
+
+
+CI caught the ninth round in a row that wrote a test about this machine: the round-93 case asserted that
+the name did not come from the platform fallback, which is true here and false on a runner that has no
+registry. The case now reads "the name came from the platform that answered, or the machine said plainly
+it could not", and the round-96 case picks the source this machine does not use instead of assuming it
+is `registry`. A test that only passes on the machine that wrote it is a test of the author, not of the
+rule; the fallback path was run here by standing in for a machine that answers nothing, 161/161.

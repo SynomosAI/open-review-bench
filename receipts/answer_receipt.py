@@ -2554,8 +2554,8 @@ def selftest():
     tag2, src2, _ev2, _chk2 = host_ident()
     c("the machine names itself twice the same way, from a source this program did not invent",
       tag1 == tag2 and src1 in HOST_SOURCES and src2 == src1)
-    c("the name did not come from the platform fallback",
-      src1 != "platform" or tag1 != host_tag())
+    c("the name came from the platform that answered, or the machine said plainly it could not",
+      src1 in HOST_SOURCES and (src1 == "platform" or tag1 != host_tag()))
     tag3, src3, ev3, chk3 = host_ident()
     c("the machine's name comes with the place it was read and a second number derived from the same "
       "value, and the place matches the kind of name it is",
@@ -2599,7 +2599,9 @@ def selftest():
     c("this machine's name with a source this machine does not use is refused, and the refusal names "
       "the source it does use",
       any(("this machine names itself from " + _here[1]) in x for x in outside_row_problems(
-          here_line.replace("host_src=mac", "host_src=mac"), sheet=sh, maint_path=mp)[0]))
+          here_line.replace("host_src=mac",
+                            "host_src=" + ("registry" if _here[1] != "registry" else "mac")),
+          sheet=sh, maint_path=mp)[0]))
     c("this machine's name with somebody else's commitment is refused, not silently accepted",
       any("recomputing the value here gives" in x for x in outside_row_problems(
           here_line.replace("host_check=" + FCHK, "host_check=" + "0" * 16),
