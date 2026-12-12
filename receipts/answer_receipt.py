@@ -115,7 +115,8 @@ def maintainers_history(root=None, path=None):
     rel = os.path.relpath(path or MAINTAINERS, r).replace("\\", "/")
     try:
         revs = subprocess.run(["git", "-C", r, "log", "--format=%H", "--", rel],
-                              capture_output=True, text=True, timeout=60)
+                              capture_output=True, text=True, encoding="utf-8",
+                              errors="replace", timeout=60)
     except (OSError, subprocess.SubprocessError):
         return None
     if revs.returncode != 0:
@@ -144,7 +145,8 @@ def maintainers_versions(root=None, path=None):
     rel = os.path.relpath(path or MAINTAINERS, r).replace("\\", "/")
     try:
         revs = subprocess.run(["git", "-C", r, "log", "--format=%H %cs", "--", rel],
-                              capture_output=True, text=True, timeout=60)
+                              capture_output=True, text=True, encoding="utf-8",
+                              errors="replace", timeout=60)
     except (OSError, subprocess.SubprocessError):
         return None
     if revs.returncode != 0:

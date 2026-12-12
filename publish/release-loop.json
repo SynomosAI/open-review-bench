@@ -3,9 +3,9 @@
  "measured_from": "git log --pretty=%H<US>%ct<US>%s<US>%(trailers:key=Round,valueonly,separator=%x1F)%x1e",
  "counted": "closed rounds only: a round the log shows as still moving is printed and not written",
  "attribution": {
-  "by_footer": 140,
+  "by_footer": 148,
   "by_subject": 361,
-  "unnumbered": 182,
+  "unnumbered": 232,
   "disagreements": []
  },
  "unnumbered_list": [
@@ -3456,11 +3456,941 @@
     "commit": "7863c1f0d4ee",
     "read_from": "head"
    }
+  },
+  {
+   "round": 86,
+   "sha": "0f27893a50d4",
+   "subject": "fg-tida-20261211: ten stdlib-only checkers for the INCUBATION-027..034 v0.1 revi",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "1d2937ff49a4",
+   "subject": "checks: Jewel #47 SBJ V2.0 mapping (21/21) + Mohamed #60 composition (16/16)",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "1e77a4ecdb92",
+   "subject": "checks: pin 2026-12-11 DEUSPROOF pack snapshot so the check reruns offline and d",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "23a514bb9727",
+   "subject": "Add Jewel version-evidence fixtures and RecordWeb Issued Copy receiver checks",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "246680873e45",
+   "subject": "fix(preflight): strip the BOM (#68)",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "269efa5aa2e5",
+   "subject": "nti-merkle-check: what the nti.receipt.pq/4 merkle_root text determines (8/8 rea",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "2777586adfe2",
+   "subject": "Merge pull request #56 from SynomosAI/fg-tida-geneva-terms-20261211",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "2e333d9ca320",
+   "subject": "Merge pull request #62 from SynomosAI/fix/parity-fetch-before-check",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "3ad37e3e9ecc",
+   "subject": "#72 docs(receipt): 61/71 is not a failure",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   },
+   "to": null
+  },
+  {
+   "round": 86,
+   "sha": "3cdcf2643e3f",
+   "subject": "Merge pull request #71 from SynomosAI/round/seats-two-pass",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   },
+   "to": null
+  },
+  {
+   "round": 86,
+   "sha": "3cf4d8c265ab",
+   "subject": "checks: DEUSPROOF checker downloads publisher pack by default, no mirror",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "44c35c1a67c2",
+   "subject": "docs(uc30): update stale counts to the measured ones",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "45eba6b2fb8a",
+   "subject": "#73 docs: START.md single entry page",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   },
+   "to": null
+  },
+  {
+   "round": 86,
+   "sha": "476ea054659e",
+   "subject": "record: issue #63",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "4d0bb7d49e9c",
+   "subject": "Add VC Data Integrity receiver checks (eddsa-jcs-2022, #391 confusion case)",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "4deae9694447",
+   "subject": "Merge pull request #59 from SynomosAI/nti-merkle-check-20261211",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "5fc8cacfda71",
+   "subject": "Merge pull request #60 from SynomosAI/recordweb-candidate-vectors-20261211",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "61c8dac51d70",
+   "subject": "Merge pull request #49 from SynomosAI/checks/jewel-recordweb-20261211",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "669b467708e1",
+   "subject": "workflow: fetch the commit the inventory names before the check that needs it",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "6e743e7176f8",
+   "subject": "checks: DEUSPROOF themes #71 sealed delegation records (hashes/TSA 10/10, 7 ALLO",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "79d774a804d3",
+   "subject": "Merge pull request #57 from SynomosAI/fg-tida-20261211-checkers",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "803f23d6927c",
+   "subject": "Merge pull request #54 from SynomosAI/deusproof-check-20261211",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "8226b13d85e3",
+   "subject": "Merge pull request #61 from SynomosAI/fix/cp936-subprocess",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "82fb03845ae8",
+   "subject": "checks: Rishabh paired revocation fixture 7/7 (single variable, controls, separa",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "889bbc2e5c2c",
+   "subject": "aikr checker: public HTML instead of rate-limited API (clean double run caught 4",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "92cc5c043af2",
+   "subject": "outward_gate.py: claims-first machine gate for outward drafts",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "9ae0562ae80b",
+   "subject": "checks: remove DEUSPROOF pack snapshot mirror",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "a48a508a4e7c",
+   "subject": "#66 round: registration/rendering/census on main (census v264, a",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "a54069b074fb",
+   "subject": "aikr-trust-kr-check: add the offered fixes - prefix patch and replacement table,",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "a8032292c1a4",
+   "subject": "#67 docs(outsider): preflight check + rerun-receipt form",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "b4a4b80288bc",
+   "subject": "round pass 1: render on main after #68/#69/#70",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "b4c3440e4bf1",
+   "subject": "docs(readme): put the ten-minute check and the receipt form on the first screen",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "b51c710c54f1",
+   "subject": "Merge pull request #48 from SynomosAI/vc-data-integrity-check",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "b5bc1c519974",
+   "subject": "Project A: pinned second-implementation pack, supplement and cold-start log",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "b7587d37547f",
+   "subject": "outward_gate: correspondence kind with automatic escalation, self-test 53/53",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "c2332f7de6b6",
+   "subject": "Merge pull request #55 from SynomosAI/aikr-trust-kr-check-20261211",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "c65449d0534d",
+   "subject": "census freeze after pass 2",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   },
+   "to": null
+  },
+  {
+   "round": 86,
+   "sha": "ce662e1c6f04",
+   "subject": "Merge pull request #58 from SynomosAI/outward-gate-normative-20261211",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "cec1ca41228c",
+   "subject": "Merge pull request #51 from SynomosAI/docs/uc30-readme-current-counts",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "d7ae3f6a454c",
+   "subject": "fg-tida-geneva-terms: 47 candidate terminology records in WG0-083 import shape +",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "d8a75493e37d",
+   "subject": "Merge pull request #52 from SynomosAI/checks/jewel47-mohamed60-20261211",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "dad59338f1f7",
+   "subject": "Merge pull request #53 from SynomosAI/outward-gate-20261211",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "dfa83bd73625",
+   "subject": "aikr-trust-kr-check: recomputed Trust KR draft-report review + onUnknown demo (2",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "e19693340519",
+   "subject": "#70 round: second pass explicit — audit must run after the commi",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "e28c10e7fa64",
+   "subject": "#64 docs(env): Windows outsider walls + three acceptance numbers",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "e7d6134538d0",
+   "subject": "Merge pull request #69 from SynomosAI/docs/readme-hold-the-door-open",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "f205e0d503dd",
+   "subject": "outward_gate: normative text is not a claim -- precise grade, absence and placeh",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "f51ab9d10cf8",
+   "subject": "Merge pull request #50 from SynomosAI/project-a-pack-20261211",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "fc21d531aa40",
+   "subject": "fix: decode subprocess output as utf-8, so the round completes on a cp936 consol",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "ffcca4778a13",
+   "subject": "recordweb candidate Issued Copy vectors: 11 parsed artifacts, real Ed25519 test ",
+   "anchor": null,
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
   }
  ],
  "unnumbered_anchor": {
   "anchored": 165,
-  "unanchored": 17
+  "unanchored": 67
  },
  "boundary_drift": [
   {
@@ -5812,23 +6742,903 @@
     "commit": "b869a041db44",
     "read_from": "head"
    }
+  },
+  {
+   "round": 86,
+   "sha": "0f27893a50d4",
+   "subject": "fg-tida-20261211: ten stdlib-only checkers for the INCUBATION-027..034 v0.1 revi",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "1d2937ff49a4",
+   "subject": "checks: Jewel #47 SBJ V2.0 mapping (21/21) + Mohamed #60 composition (16/16)",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "1e77a4ecdb92",
+   "subject": "checks: pin 2026-12-11 DEUSPROOF pack snapshot so the check reruns offline and d",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "23a514bb9727",
+   "subject": "Add Jewel version-evidence fixtures and RecordWeb Issued Copy receiver checks",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "246680873e45",
+   "subject": "fix(preflight): strip the BOM (#68)",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "269efa5aa2e5",
+   "subject": "nti-merkle-check: what the nti.receipt.pq/4 merkle_root text determines (8/8 rea",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "2777586adfe2",
+   "subject": "Merge pull request #56 from SynomosAI/fg-tida-geneva-terms-20261211",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "2e333d9ca320",
+   "subject": "Merge pull request #62 from SynomosAI/fix/parity-fetch-before-check",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "3ad37e3e9ecc",
+   "subject": "#72 docs(receipt): 61/71 is not a failure",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   },
+   "to": null
+  },
+  {
+   "round": 86,
+   "sha": "3cdcf2643e3f",
+   "subject": "Merge pull request #71 from SynomosAI/round/seats-two-pass",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   },
+   "to": null
+  },
+  {
+   "round": 86,
+   "sha": "3cf4d8c265ab",
+   "subject": "checks: DEUSPROOF checker downloads publisher pack by default, no mirror",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "44c35c1a67c2",
+   "subject": "docs(uc30): update stale counts to the measured ones",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "45eba6b2fb8a",
+   "subject": "#73 docs: START.md single entry page",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   },
+   "to": null
+  },
+  {
+   "round": 86,
+   "sha": "476ea054659e",
+   "subject": "record: issue #63",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "4d0bb7d49e9c",
+   "subject": "Add VC Data Integrity receiver checks (eddsa-jcs-2022, #391 confusion case)",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "4deae9694447",
+   "subject": "Merge pull request #59 from SynomosAI/nti-merkle-check-20261211",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "5fc8cacfda71",
+   "subject": "Merge pull request #60 from SynomosAI/recordweb-candidate-vectors-20261211",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "61c8dac51d70",
+   "subject": "Merge pull request #49 from SynomosAI/checks/jewel-recordweb-20261211",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "669b467708e1",
+   "subject": "workflow: fetch the commit the inventory names before the check that needs it",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "6e743e7176f8",
+   "subject": "checks: DEUSPROOF themes #71 sealed delegation records (hashes/TSA 10/10, 7 ALLO",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "79d774a804d3",
+   "subject": "Merge pull request #57 from SynomosAI/fg-tida-20261211-checkers",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "803f23d6927c",
+   "subject": "Merge pull request #54 from SynomosAI/deusproof-check-20261211",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "8226b13d85e3",
+   "subject": "Merge pull request #61 from SynomosAI/fix/cp936-subprocess",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "82fb03845ae8",
+   "subject": "checks: Rishabh paired revocation fixture 7/7 (single variable, controls, separa",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "889bbc2e5c2c",
+   "subject": "aikr checker: public HTML instead of rate-limited API (clean double run caught 4",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "92cc5c043af2",
+   "subject": "outward_gate.py: claims-first machine gate for outward drafts",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "9ae0562ae80b",
+   "subject": "checks: remove DEUSPROOF pack snapshot mirror",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "a48a508a4e7c",
+   "subject": "#66 round: registration/rendering/census on main (census v264, a",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "a54069b074fb",
+   "subject": "aikr-trust-kr-check: add the offered fixes - prefix patch and replacement table,",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "a8032292c1a4",
+   "subject": "#67 docs(outsider): preflight check + rerun-receipt form",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "b4a4b80288bc",
+   "subject": "round pass 1: render on main after #68/#69/#70",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "b4c3440e4bf1",
+   "subject": "docs(readme): put the ten-minute check and the receipt form on the first screen",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "b51c710c54f1",
+   "subject": "Merge pull request #48 from SynomosAI/vc-data-integrity-check",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "b5bc1c519974",
+   "subject": "Project A: pinned second-implementation pack, supplement and cold-start log",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "b7587d37547f",
+   "subject": "outward_gate: correspondence kind with automatic escalation, self-test 53/53",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "c2332f7de6b6",
+   "subject": "Merge pull request #55 from SynomosAI/aikr-trust-kr-check-20261211",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "c65449d0534d",
+   "subject": "census freeze after pass 2",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   },
+   "to": null
+  },
+  {
+   "round": 86,
+   "sha": "ce662e1c6f04",
+   "subject": "Merge pull request #58 from SynomosAI/outward-gate-normative-20261211",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "cec1ca41228c",
+   "subject": "Merge pull request #51 from SynomosAI/docs/uc30-readme-current-counts",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "d7ae3f6a454c",
+   "subject": "fg-tida-geneva-terms: 47 candidate terminology records in WG0-083 import shape +",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "d8a75493e37d",
+   "subject": "Merge pull request #52 from SynomosAI/checks/jewel47-mohamed60-20261211",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "dad59338f1f7",
+   "subject": "Merge pull request #53 from SynomosAI/outward-gate-20261211",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "dfa83bd73625",
+   "subject": "aikr-trust-kr-check: recomputed Trust KR draft-report review + onUnknown demo (2",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "e19693340519",
+   "subject": "#70 round: second pass explicit — audit must run after the commi",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "e28c10e7fa64",
+   "subject": "#64 docs(env): Windows outsider walls + three acceptance numbers",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "e7d6134538d0",
+   "subject": "Merge pull request #69 from SynomosAI/docs/readme-hold-the-door-open",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "f205e0d503dd",
+   "subject": "outward_gate: normative text is not a claim -- precise grade, absence and placeh",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "f51ab9d10cf8",
+   "subject": "Merge pull request #50 from SynomosAI/project-a-pack-20261211",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "fc21d531aa40",
+   "subject": "fix: decode subprocess output as utf-8, so the round completes on a cp936 consol",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
+  },
+  {
+   "round": 86,
+   "sha": "ffcca4778a13",
+   "subject": "recordweb candidate Issued Copy vectors: 11 parsed artifacts, real Ed25519 test ",
+   "why": "the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named",
+   "from": {
+    "version": 261,
+    "round": 84,
+    "commit": "682d4ecd54d6",
+    "read_from": "head"
+   },
+   "to": {
+    "version": 265,
+    "round": 2026,
+    "commit": "b4a4b80288bc",
+    "read_from": "inline"
+   }
   }
  ],
  "rendered_by": {
-  "record": "59ba421c4ba05634",
-  "taken_at": "2d18e5d8690ae290191eb9bca8f00f2a11762758",
-  "instrument": "1028411b94f4bb4acbe6f5b032ac564c1a2bdd3db2edbe0d35c9e31c5bdb8a0a"
+  "record": "728d8af2de1e10a2",
+  "taken_at": "75c5dba9263e62773ddce37fad8ec36136f9e3c1",
+  "instrument": "f4f6d0c685fb27679f1e60aefab7587c34a9a63961657f226042da8afc7efcf3"
  },
- "closed_rounds": 61,
- "commits": 683,
- "overhead_commits": 307,
- "overhead_share": 44.9,
+ "closed_rounds": 62,
+ "commits": 741,
+ "overhead_commits": 314,
+ "overhead_share": 42.4,
  "kinds_total": {
-  "work": 376,
-  "bind": 68,
+  "work": 427,
+  "bind": 70,
   "freeze": 19,
-  "census": 136,
-  "render": 84
+  "census": 138,
+  "render": 87
  },
  "tail_commits": 94,
  "rounds": [
@@ -5848,7 +7658,8 @@
    "overhead": 4,
    "tail": 1,
    "tail_renders": 0,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 14,
@@ -5866,7 +7677,8 @@
    "overhead": 6,
    "tail": 1,
    "tail_renders": 0,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 15,
@@ -5884,7 +7696,10 @@
    "overhead": 5,
    "tail": 0,
    "tail_renders": 0,
-   "after_census": 1
+   "after_census": 1,
+   "after_shas": [
+    "a59adaf83ac86371cf65bc6b30502d79e1625893"
+   ]
   },
   {
    "round": 16,
@@ -5902,7 +7717,10 @@
    "overhead": 6,
    "tail": 0,
    "tail_renders": 0,
-   "after_census": 1
+   "after_census": 1,
+   "after_shas": [
+    "296e116d1f5ecd6dd77d9d509f65e104efdf000e"
+   ]
   },
   {
    "round": 17,
@@ -5920,7 +7738,8 @@
    "overhead": 7,
    "tail": 1,
    "tail_renders": 0,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 18,
@@ -5938,7 +7757,11 @@
    "overhead": 4,
    "tail": 0,
    "tail_renders": 0,
-   "after_census": 2
+   "after_census": 2,
+   "after_shas": [
+    "690ef959ec4ccc9849067beff77afc7e00321ed5",
+    "a3cabb7d35045b36240f93a8aa1c44038bcc436c"
+   ]
   },
   {
    "round": 19,
@@ -5956,7 +7779,8 @@
    "overhead": 5,
    "tail": 1,
    "tail_renders": 0,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 20,
@@ -5974,7 +7798,8 @@
    "overhead": 12,
    "tail": 1,
    "tail_renders": 0,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 21,
@@ -5992,7 +7817,8 @@
    "overhead": 6,
    "tail": 4,
    "tail_renders": 1,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 22,
@@ -6010,7 +7836,8 @@
    "overhead": 4,
    "tail": 1,
    "tail_renders": 0,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 23,
@@ -6028,7 +7855,8 @@
    "overhead": 0,
    "tail": 0,
    "tail_renders": 0,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 24,
@@ -6046,7 +7874,8 @@
    "overhead": 0,
    "tail": 0,
    "tail_renders": 0,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 25,
@@ -6064,7 +7893,8 @@
    "overhead": 3,
    "tail": 3,
    "tail_renders": 1,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 26,
@@ -6082,7 +7912,8 @@
    "overhead": 7,
    "tail": 3,
    "tail_renders": 1,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 27,
@@ -6100,7 +7931,8 @@
    "overhead": 4,
    "tail": 2,
    "tail_renders": 1,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 28,
@@ -6118,7 +7950,11 @@
    "overhead": 9,
    "tail": 0,
    "tail_renders": 0,
-   "after_census": 2
+   "after_census": 2,
+   "after_shas": [
+    "68356138ccae5abc943da5765e69fe302fc50779",
+    "dbf4ca96dbeb75656b647a41c88d27d3f5e53928"
+   ]
   },
   {
    "round": 29,
@@ -6136,7 +7972,8 @@
    "overhead": 8,
    "tail": 2,
    "tail_renders": 1,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 30,
@@ -6154,7 +7991,8 @@
    "overhead": 4,
    "tail": 2,
    "tail_renders": 1,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 31,
@@ -6172,7 +8010,8 @@
    "overhead": 3,
    "tail": 3,
    "tail_renders": 1,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 32,
@@ -6190,7 +8029,8 @@
    "overhead": 3,
    "tail": 3,
    "tail_renders": 1,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 33,
@@ -6208,7 +8048,10 @@
    "overhead": 6,
    "tail": 3,
    "tail_renders": 2,
-   "after_census": 1
+   "after_census": 1,
+   "after_shas": [
+    "2a55313acf353381eebdfde8376fd725e873e552"
+   ]
   },
   {
    "round": 34,
@@ -6226,7 +8069,8 @@
    "overhead": 7,
    "tail": 5,
    "tail_renders": 1,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 35,
@@ -6244,7 +8088,8 @@
    "overhead": 3,
    "tail": 3,
    "tail_renders": 1,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 36,
@@ -6262,7 +8107,8 @@
    "overhead": 3,
    "tail": 3,
    "tail_renders": 1,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 37,
@@ -6280,7 +8126,8 @@
    "overhead": 35,
    "tail": 4,
    "tail_renders": 1,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 48,
@@ -6298,7 +8145,27 @@
    "overhead": 11,
    "tail": 0,
    "tail_renders": 0,
-   "after_census": 18
+   "after_census": 18,
+   "after_shas": [
+    "7b6ab9c2d44b33861f1c01ac4e6bb2d00c10e729",
+    "429fee7f2e0a1cdc8ac808bf2012f875fa27ef0c",
+    "6acddcab0bcff297efd826f4f45e9a3bec59f360",
+    "ed789b60028d0362f71b610123c96787735cdc99",
+    "35c07e566d2ee2724063ca1418e364af8d0ff288",
+    "f6ea454354857d8abd79468d720290ccdd71b522",
+    "4222ba9eaafc4816b9e5ea4cdff12e5d042173ee",
+    "d52fa278b1527419fe51f6138ee9489fc02900c9",
+    "0d69c59576ed108e6df0a8c3028162d056cd32fb",
+    "1e35bbe41d6705a2f405f4faaf906b40d86ccd9f",
+    "0dcd091273e5eacb2a7c3f1f72f7ab367f81b02d",
+    "853f876a77c046882fdbef097eef69c27007fd5f",
+    "e7c0055e4e090139e49f025ff0c01dac709c6d8b",
+    "20bbfb794275dad5beb215e609ab332a2a02b98f",
+    "f260356879cbd49a316eb003a6788d8167d859cc",
+    "285dbd79a275eab34917fd043c56bcdb371cfe8b",
+    "94e887f535429282308e34a11b0919b1c0d3a6ee",
+    "1e895e7917a0ca2f01f1206d30799ce139252dda"
+   ]
   },
   {
    "round": 51,
@@ -6316,7 +8183,8 @@
    "overhead": 4,
    "tail": 1,
    "tail_renders": 0,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 52,
@@ -6334,7 +8202,8 @@
    "overhead": 1,
    "tail": 1,
    "tail_renders": 0,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 53,
@@ -6352,7 +8221,8 @@
    "overhead": 5,
    "tail": 2,
    "tail_renders": 1,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 54,
@@ -6370,7 +8240,8 @@
    "overhead": 5,
    "tail": 2,
    "tail_renders": 1,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 55,
@@ -6388,7 +8259,8 @@
    "overhead": 5,
    "tail": 2,
    "tail_renders": 1,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 56,
@@ -6406,7 +8278,13 @@
    "overhead": 8,
    "tail": 0,
    "tail_renders": 0,
-   "after_census": 4
+   "after_census": 4,
+   "after_shas": [
+    "27de482be1447efbb7bd977237ef840450827860",
+    "8b2db5631cfabd3475bb78623e6063dfc5f75029",
+    "39e59a09f4e12bcad0e941a6c244755e6c0a2052",
+    "46be3f4193611d4a9ec0e8bb98b2764519068dba"
+   ]
   },
   {
    "round": 57,
@@ -6424,7 +8302,8 @@
    "overhead": 5,
    "tail": 1,
    "tail_renders": 0,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 58,
@@ -6442,7 +8321,8 @@
    "overhead": 4,
    "tail": 1,
    "tail_renders": 0,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 59,
@@ -6460,7 +8340,8 @@
    "overhead": 2,
    "tail": 1,
    "tail_renders": 0,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 60,
@@ -6478,7 +8359,8 @@
    "overhead": 4,
    "tail": 1,
    "tail_renders": 0,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 61,
@@ -6496,7 +8378,8 @@
    "overhead": 5,
    "tail": 2,
    "tail_renders": 0,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 62,
@@ -6514,7 +8397,8 @@
    "overhead": 2,
    "tail": 1,
    "tail_renders": 0,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 63,
@@ -6532,7 +8416,8 @@
    "overhead": 2,
    "tail": 2,
    "tail_renders": 0,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 64,
@@ -6550,7 +8435,8 @@
    "overhead": 1,
    "tail": 1,
    "tail_renders": 0,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 65,
@@ -6568,7 +8454,8 @@
    "overhead": 2,
    "tail": 1,
    "tail_renders": 0,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 66,
@@ -6586,7 +8473,8 @@
    "overhead": 2,
    "tail": 1,
    "tail_renders": 0,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 67,
@@ -6604,7 +8492,8 @@
    "overhead": 8,
    "tail": 2,
    "tail_renders": 0,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 68,
@@ -6622,7 +8511,18 @@
    "overhead": 2,
    "tail": 0,
    "tail_renders": 0,
-   "after_census": 9
+   "after_census": 9,
+   "after_shas": [
+    "d529e520199b75cc98b3a4629c3131956c151b3c",
+    "f9a70f3c8f288e38d0a512b19c7e4a438fc3cde4",
+    "226c6d3d93d4cde0c9af99548cd7acbe0c194e7c",
+    "82075578478729563983d3774e0f52d7fe385f9e",
+    "c9736935cc3f94ab11981d5cc8500969fb343f0b",
+    "461df2b85649d70135e3b8d7828406d37bfb0b6d",
+    "0f07a2af07cfa3639994b5b5723dab6c367fae55",
+    "3a372777878b5565d8fa0a32d32775090cb49feb",
+    "5dc11ae86856dc5b41c453e0bff55fb51c7a8ae1"
+   ]
   },
   {
    "round": 69,
@@ -6640,7 +8540,10 @@
    "overhead": 3,
    "tail": 0,
    "tail_renders": 0,
-   "after_census": 1
+   "after_census": 1,
+   "after_shas": [
+    "930fbf1b87ce991a076e90610e943bc9ed31311e"
+   ]
   },
   {
    "round": 70,
@@ -6658,7 +8561,8 @@
    "overhead": 3,
    "tail": 1,
    "tail_renders": 0,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 71,
@@ -6676,7 +8580,8 @@
    "overhead": 2,
    "tail": 1,
    "tail_renders": 0,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 72,
@@ -6694,7 +8599,8 @@
    "overhead": 2,
    "tail": 2,
    "tail_renders": 1,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 73,
@@ -6712,7 +8618,8 @@
    "overhead": 4,
    "tail": 2,
    "tail_renders": 0,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 74,
@@ -6730,7 +8637,8 @@
    "overhead": 7,
    "tail": 2,
    "tail_renders": 1,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 75,
@@ -6748,7 +8656,8 @@
    "overhead": 2,
    "tail": 2,
    "tail_renders": 0,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 76,
@@ -6766,7 +8675,8 @@
    "overhead": 13,
    "tail": 2,
    "tail_renders": 1,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 77,
@@ -6784,7 +8694,8 @@
    "overhead": 4,
    "tail": 3,
    "tail_renders": 1,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 78,
@@ -6802,7 +8713,8 @@
    "overhead": 2,
    "tail": 2,
    "tail_renders": 1,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 79,
@@ -6820,7 +8732,8 @@
    "overhead": 2,
    "tail": 2,
    "tail_renders": 1,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 80,
@@ -6838,7 +8751,8 @@
    "overhead": 7,
    "tail": 1,
    "tail_renders": 0,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 81,
@@ -6856,7 +8770,8 @@
    "overhead": 4,
    "tail": 1,
    "tail_renders": 0,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 82,
@@ -6874,7 +8789,8 @@
    "overhead": 4,
    "tail": 1,
    "tail_renders": 0,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 83,
@@ -6892,7 +8808,8 @@
    "overhead": 8,
    "tail": 1,
    "tail_renders": 0,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 84,
@@ -6910,7 +8827,8 @@
    "overhead": 4,
    "tail": 3,
    "tail_renders": 1,
-   "after_census": 0
+   "after_census": 0,
+   "after_shas": []
   },
   {
    "round": 85,
@@ -6928,7 +8846,33 @@
    "overhead": 4,
    "tail": 0,
    "tail_renders": 0,
-   "after_census": 1
+   "after_census": 1,
+   "after_shas": [
+    "f4dcf5456484c97560b3c29c73d221537740bd96"
+   ]
+  },
+  {
+   "round": 86,
+   "commits": 58,
+   "first": 1796944303,
+   "last": 1797003863,
+   "kinds": {
+    "work": 51,
+    "bind": 2,
+    "freeze": 0,
+    "census": 2,
+    "render": 3
+   },
+   "seconds": 59560,
+   "overhead": 7,
+   "tail": 0,
+   "tail_renders": 0,
+   "after_census": 3,
+   "after_shas": [
+    "3cdcf2643e3f615ded967698a16270661dc0de15",
+    "3ad37e3e9ecc67c9f6f90c03778fabc5ee17a346",
+    "45eba6b2fb8aed7d451c34286178052e7a7e9b7a"
+   ]
   }
  ]
 }

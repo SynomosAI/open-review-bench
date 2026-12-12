@@ -7,7 +7,7 @@
 可以改；没有对照的页面，中文读者点进去看到的还是英文。这不是缺陷，只是事实，所以要写明。
 
 <!-- zh:start -->
-**83 pages carry a Chinese counterpart; 106 do not** (of 271 English pages).
+**83 pages carry a Chinese counterpart; 107 do not** (of 272 English pages).
 
 | Chinese page | mirrors | counterpart exists |
 |---|---|---|
@@ -95,7 +95,7 @@
 | `outreach/review-request.zh-CN.md` | `outreach/review-request.md` | yes |
 | `reports/ORB-REPORT-0001.zh-CN.md` | `reports/ORB-REPORT-0001.md` | **no** |
 
-Pages with no Chinese counterpart: **106 of 271 English pages**. They are listed in full below, so a Chinese reader is not left guessing.
+Pages with no Chinese counterpart: **107 of 272 English pages**. They are listed in full below, so a Chinese reader is not left guessing.
 
 | page |
 |---|
@@ -111,6 +111,7 @@ Pages with no Chinese counterpart: **106 of 271 English pages**. They are listed
 | `REPORT_TEMPLATE.md` |
 | `SANDBOX.md` |
 | `SECURITY.md` |
+| `START.md` |
 | `TRIAL.md` |
 | `VALUE.md` |
 | `acceptance_report.md` |

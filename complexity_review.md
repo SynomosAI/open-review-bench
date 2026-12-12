@@ -1,14 +1,14 @@
 # Complexity review
 
-Measured on 2026-12-10, from `python complexity/complexity.py --check`. This page is rendered from `complexity/modules.json`, which `--scaffold` builds out of `requirements/requirements.json`; nothing here is described by hand.
+Measured on 2026-12-12, from `python complexity/complexity.py --check`. This page is rendered from `complexity/modules.json`, which `--scaffold` builds out of `requirements/requirements.json`; nothing here is described by hand.
 
 | | count |
 |---|---|
-| packages and root scripts on disk | 108 |
-| covered by at least one requirement | 54 |
-| covered by no requirement (in the debt register) | 54 |
+| packages and root scripts on disk | 123 |
+| covered by at least one requirement | 55 |
+| covered by no requirement (in the debt register) | 68 |
 | core (three or more requirements depend on them) | 8 |
-| requirements | 139 |
+| requirements | 140 |
 
 ## Core modules, and the interface that may not drift
 
@@ -20,7 +20,7 @@ A module is core when three or more requirements run through it, so a change to 
 | interop | R16, R17, R18, R45, R46 | 5 |
 | offline_verifier | R40, R124, R125 | 3 |
 | publish | R14, R53, R54, R81 | 4 |
-| receipts | R126, R127, R128, R129, R130, R131, R132, R133 | 12 |
+| receipts | R126, R127, R128, R129, R130, R131, R132, R133, R134, R135, R137, R138, R139, R140 | 11 |
 | release | R79, R80, R82, R84, R85, R86, R87, R88, R89, R90, R91, R92, R93, R94, R95, R96, R97, R98, R99, R100, R101, R102, R103, R104, R105, R106, R107, R108, R109, R110, R111, R112, R113, R114, R115, R116, R117, R118, R119, R120, R121, R122, R123 | 14 |
 | reports | R29, R32, R65, R77 | 4 |
 | uc30 | R19, R22, R23, R24, R25, R26, R27 | 7 |
@@ -48,19 +48,23 @@ These are not failures; they are parts that arrived before the requirement regis
 
 | module | kind |
 |---|---|
+| aikr-trust-kr-check | package |
 | ambassador_review.py | script |
 | angles.py | script |
 | ats | package |
 | audit | package |
 | audit5.py | script |
 | auto_record.py | script |
+| composition_check.py | script |
 | contamination.py | script |
 | core_voice.py | script |
-| docs | package |
+| deusproof_check.py | script |
 | dossier | package |
 | drift | package |
 | evidence_record.py | script |
 | examples | package |
+| fg-tida-20261211 | package |
+| fg-tida-geneva-terms | package |
 | finance_probe.py | script |
 | fitness_check.py | script |
 | four_value.py | script |
@@ -68,6 +72,8 @@ These are not failures; they are parts that arrived before the requirement regis
 | grader_redteam.py | script |
 | human_sign.py | script |
 | import_plan.py | script |
+| jewel-fixtures.py | script |
+| jewel47_mapping_check.py | script |
 | jewel_fixture.py | script |
 | kit | package |
 | lag_tests.py | script |
@@ -75,9 +81,11 @@ These are not failures; they are parts that arrived before the requirement regis
 | lessons | package |
 | locks.py | script |
 | merge_records.py | script |
+| nti-merkle-check | package |
 | outreach | package |
 | outreach_check.py | script |
 | outward | package |
+| outward_gate.py | script |
 | outward_probe.py | script |
 | panorama | package |
 | panorama.py | script |
@@ -87,9 +95,14 @@ These are not failures; they are parts that arrived before the requirement regis
 | project-a | package |
 | publish_parity.py | script |
 | receiver.py | script |
+| recordweb-issued-copy.py | script |
+| recordweb_candidate_check.py | script |
+| recordweb_candidate_generate.py | script |
+| recordweb_candidate_redteam.py | script |
 | reliability.py | script |
 | report_skeleton.py | script |
 | requirements | package |
+| rishabh_paired_fixture.py | script |
 | roles | package |
 | schema_check.py | script |
 | schemas | package |
@@ -99,6 +112,7 @@ These are not failures; they are parts that arrived before the requirement regis
 | tools | package |
 | trajectory.py | script |
 | twin_check.py | script |
+| vc-data-integrity | package |
 | voice.py | script |
 | witness.py | script |
 | zh_cover.py | script |

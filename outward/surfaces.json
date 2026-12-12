@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 267,
+  "count": 268,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -30,6 +30,7 @@
    "ROUNDS.zh-CN.md",
    "SANDBOX.md",
    "SECURITY.md",
+   "START.md",
    "STATUS.md",
    "STATUS.zh-CN.md",
    "TRIAL.md",
@@ -422,6 +423,7 @@
     "CONTRIBUTING.md",
     "CONTRIBUTING.zh-CN.md",
     "README.md",
+    "START.md",
     "docs/cite.md",
     "docs/cite.zh-CN.md",
     "docs/render-order.md",
@@ -723,8 +725,14 @@
   }
  },
  "commands": {
-  "count": 130,
+  "count": 132,
   "items": {
+   "acceptance.py --ci --out-dir": [
+    "START.md"
+   ],
+   "audit.py --check": [
+    "START.md"
+   ],
    "cite/cite.py --anchor": [
     "docs/cite.md",
     "docs/cite.zh-CN.md"
@@ -1172,6 +1180,7 @@
    ],
    "tools/preflight_outsider.py --repo": [
     "README.md",
+    "START.md",
     "docs/RERUN-RECEIPT.md"
    ],
    "tools/round_after_commit.py": [
