@@ -285,7 +285,8 @@ GRANDFATHERED = {
 # touches is one of the two record files, which are the only files whose content the census cannot name.
 # Anything else -- one rendered page, one re-bound requirement -- is refused as before, with the path
 # that made it fail named in the refusal.
-RECORD_FILES = ("outward/archive-checks.jsonl", "outward/shipped-archives.jsonl")
+RECORD_FILES = ("outward/archive-checks.jsonl", "outward/shipped-archives.jsonl",
+                "outward/outside-runs.jsonl")
 
 
 def touched_paths(sha, root=ROOT):

@@ -252,6 +252,17 @@ def c_thin_ledgers():
         thin.append("records/all.jsonl has %d rows: every verdict here is the same afternoon" % recs)
     if filed_bytes == 0:
         thin.append("interop/filed.jsonl is empty: no outside filing has ever been received")
+    # Round 91: the desk has a ledger now, so "nobody outside has run this" stops being a sentence in
+    # a document and becomes a count this check reads. Empty is still the answer; it is now measured.
+    outside = os.path.join(ROOT, "outward", "outside-runs.jsonl")
+    outside_rows = 0
+    if os.path.exists(outside):
+        outside_rows = len([l for l in io.open(outside, encoding="utf-8").read().split("\n")
+                            if l.strip()])
+    if outside_rows == 0:
+        thin.append("outward/outside-runs.jsonl is empty: no run of the published file has come back "
+                    "from anyone who does not maintain this repository -- run `receipts/"
+                    "answer_receipt.py --outside-run ZIP --by your-login` and hand the line back")
     if thin:
         return "GAP", "; ".join(thin), {"records": recs, "checkpoints": len(cps), "filed_bytes": filed_bytes}
     return "PASS", "the ledgers are growing", {"records": recs}

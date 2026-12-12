@@ -723,10 +723,12 @@ DUAL = os.path.join(ROOT, "outward", "ledger-dual.txt")
 ARCHIVE_LOG = os.path.join(ROOT, "outward", "archive-checks.jsonl")
 SHIPPED = os.path.join(ROOT, "outward", "shipped-archives.jsonl")
 CENSUS = os.path.join(ROOT, "publish", "inventory.json")
+OUTSIDE_RUNS = os.path.join(ROOT, "outward", "outside-runs.jsonl")
 # The two files that record an archive's own check cannot be inside it: writing the line changes the
 # file, which changes the digest the line names. They are excluded by name, and every count that
 # compares an archive against the census subtracts them.
-ARCHIVE_EXCLUDED = ("outward/archive-checks.jsonl", "outward/shipped-archives.jsonl")
+ARCHIVE_EXCLUDED = ("outward/archive-checks.jsonl", "outward/shipped-archives.jsonl",
+                    "outward/outside-runs.jsonl")
 
 
 def tool_digest(path=None):
@@ -1257,6 +1259,91 @@ def outside_row_problems(line, sheet=None, maint_path=None):
             out.append("the line is dated %s and the file was published on %s: a run cannot be older "
                        "than the file" % (got["checked_on"], entry.get("checked_on")))
     return (out, entry)
+
+
+def _outside_key(entry_row):
+    """What makes two outside runs the same run: the file, the login, the day."""
+    return (entry_row.get("archive"), entry_row.get("sha256"), entry_row.get("by"),
+            entry_row.get("checked_on"))
+
+
+def _outside_lines(ledger=None):
+    p = ledger or OUTSIDE_RUNS
+    try:
+        raw = io.open(p, encoding="utf-8").read()
+    except OSError:
+        return ([], None)
+    rows = []
+    for i, ln in enumerate([l for l in raw.split("\n") if l.strip()], 1):
+        try:
+            rows.append(json.loads(ln))
+        except ValueError as e:
+            return ([], ["line %d of %s is not JSON (%s), so nothing after it can be counted"
+                         % (i, os.path.basename(p), e)])
+    return (rows, None)
+
+
+def accept_outside_row(line, sheet=None, run=None, ledger=None, maint_path=None):
+    """Round 91: a passed row becomes a count, once, and only once.
+
+    The desk in round 90 could say "this line is a run of the file we published, by somebody who is
+    not us" and then had nowhere to put it. A verdict that is printed and dropped is not a count; it
+    is a remark. This writes it down, and refuses the second copy of the same run: the key is the
+    file, the login and the day, so a reader who runs it twice in one afternoon is one reader, and a
+    reader who runs it again next month is two observations of the same file, which is worth seeing.
+
+    Returns (problems, row). Nothing is written when `problems` is not empty.
+    """
+    problems, entry = outside_row_problems(line, sheet=sheet, maint_path=maint_path)
+    if problems:
+        return (problems + ["nothing was written to %s: a row the desk refused is not a row"
+                            % os.path.basename(ledger or OUTSIDE_RUNS)], None)
+    got = dict(t.split("=", 1) for t in " ".join(str(line).split()).split()[2:] if "=" in t)
+    rows, bad = _outside_lines(ledger)
+    if bad:
+        return (bad, None)
+    for r in rows:
+        if _outside_key(r) == _outside_key({"archive": got["archive"], "sha256": got["sha256"],
+                                            "by": got["by"], "checked_on": got["checked_on"]}):
+            return (["%s already holds this run: the same file, the same login %s, the same day %s. "
+                     "Running it twice is not two readers"
+                     % (os.path.basename(ledger or OUTSIDE_RUNS), got["by"], got["checked_on"])], None)
+    row = {"archive": got["archive"], "sha256": got["sha256"], "by": got["by"],
+           "checked_on": got["checked_on"], "tree": got["tree"], "census": got["census"],
+           "tool": got["tool"], "facts": int(got["facts"]), "refused": int(got["refused"]),
+           "accepted_on": _today(), "line": " ".join(str(line).split())}
+    p = ledger or OUTSIDE_RUNS
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with io.open(p, "a", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(row, ensure_ascii=False) + "\n")
+    return ([], row)
+
+
+def outside_ledger_problems(ledger=None, sheet=None, maint_path=None):
+    """Round 91: is every counted run still a run of the file we published, by somebody not us?
+
+    Asked again, every round, against the published list as it stands now -- because the list grows
+    and the maintainers list can be edited, and a count that was honest when it was written can stop
+    being honest without anybody touching the count. Returns (problems, rows).
+    """
+    rows, bad = _outside_lines(ledger)
+    if bad:
+        return (bad, [])
+    out, seen = [], set()
+    names = {str(n).lower() for n in (maintainers(maint_path) or [])}
+    for i, r in enumerate(rows, 1):
+        if str(r.get("by") or "").lower() in names:
+            out.append("line %d counts a run by %s, who maintains this repository: the count includes "
+                       "our own dry run" % (i, r.get("by")))
+        problems, entry = outside_row_problems(r.get("line") or "", sheet=sheet, maint_path=maint_path)
+        for p in problems:
+            out.append("line %d: %s" % (i, p))
+        k = _outside_key(r)
+        if k in seen:
+            out.append("line %d repeats the run on line %d: the same file, the same login, the same "
+                       "day counted twice" % (i, [j for j, q in enumerate(rows, 1) if _outside_key(q) == k][0]))
+        seen.add(k)
+    return (out, rows)
 
 
 def _as_plain_date(s):
@@ -2211,6 +2298,32 @@ def selftest():
     c("running a file the repository never published is refused, and the line it prints says FAIL",
       uprobs != [] and any("never been handed over" in x or "no line in the published list" in x
                            for x in uprobs) and "verdict=FAIL" in uline)
+    # -- round 91: the desk gets a ledger, and a run is counted once -------------------------------
+    oled = os.path.join(tmp, "outside-runs.jsonl")
+    a1, w1 = accept_outside_row(oline, sheet=sh, ledger=oled, maint_path=mp)
+    c("a row the desk passed is written down, with the login, the file, the day and the numbers",
+      a1 == [] and w1 and w1["by"] == "someone-else" and w1["sha256"] == shipped_row["sha256"]
+      and len(io.open(oled, encoding="utf-8").read().strip().split("\n")) == 1)
+    a2, w2 = accept_outside_row(oline, sheet=sh, ledger=oled, maint_path=mp)
+    c("the same file, the same login and the same day cannot be counted twice, and nothing is written",
+      a2 != [] and w2 is None and any("not two readers" in x for x in a2)
+      and len(io.open(oled, encoding="utf-8").read().strip().split("\n")) == 1)
+    a3, w3 = accept_outside_row(own, sheet=sh, ledger=oled, maint_path=mp)
+    c("a row under a maintainer's login is refused at the ledger too, and the ledger does not grow",
+      a3 != [] and w3 is None and len(io.open(oled, encoding="utf-8").read().strip().split("\n")) == 1)
+    lp, lrows = outside_ledger_problems(oled, sheet=sh, maint_path=mp)
+    c("a ledger holding one honest row reads clean", lp == [] and len(lrows) == 1)
+    io.open(oled, "a", encoding="utf-8", newline="\n").write(json.dumps(
+        dict(w1, by="zhaoxinghua09-cell", checked_on="2026-12-13")) + "\n")
+    lp2, _lr = outside_ledger_problems(oled, sheet=sh, maint_path=mp)
+    c("a row inserted under a maintainer's login makes the whole count refuse, by line number",
+      any("line 2 counts a run by zhaoxinghua09-cell" in x for x in lp2))
+    io.open(oled, "w", encoding="utf-8", newline="\n").write(json.dumps(
+        dict(w1, line=w1["line"].replace("tree=", "tree=0"))) + "\n")
+    lp3, _lr = outside_ledger_problems(oled, sheet=sh, maint_path=mp)
+    c("a counted row whose pasted line no longer passes the desk is refused when the ledger is asked "
+      "again, so a count cannot outlive the file it is about",
+      any("tree" in x for x in lp3))
     census_at(_count(zp_ship))
     for name, ok in checks:
         print("  %s %s" % ("ok  " if ok else "FAIL", name))
@@ -2262,6 +2375,11 @@ def main(argv=None):
                     help="run the archive the way a reader will and print the one line to paste back")
     ap.add_argument("--by", metavar="LOGIN",
                     help="with --outside-run: the login you are signed in as, so the line can be read back")
+    ap.add_argument("--accept-outside-row", metavar="FILE",
+                    help="write a passed row into outward/outside-runs.jsonl, once")
+    ap.add_argument("--check-outside-ledger", action="store_true",
+                    help="ask again, of every counted row, whether it is still a run of the file we "
+                         "published by somebody who does not maintain this repository")
     ap.add_argument("--check-outside-row", metavar="FILE",
                     help="read back a pasted line: is it a run of the file we published, by somebody "
                          "who is not us")
@@ -2345,6 +2463,30 @@ def main(argv=None):
                                               if not problems else "did not pass, so the line below is "
                                                                    "a FAIL and says why"))
         print(line)
+        return 0 if not problems else 1
+    if a.accept_outside_row:
+        try:
+            text = io.open(a.accept_outside_row, encoding="utf-8").read()
+        except OSError as e:
+            print("  REFUSED cannot read %s (%s)"
+                  % (os.path.basename(a.accept_outside_row), str(e)[:80]))
+            return 1
+        problems, row_written = accept_outside_row(text)
+        for x in problems:
+            print("  REFUSED " + x)
+        if row_written:
+            print("counted: %s by %s on %s, %sv%s"
+                  % (row_written["archive"], row_written["by"], row_written["checked_on"],
+                     "census ", (row_written.get("census") or "")))
+        return 0 if not problems else 1
+    if a.check_outside_ledger:
+        problems, rows = outside_ledger_problems()
+        for x in problems:
+            print("  REFUSED " + x)
+        people = sorted({str(r.get("by") or "") for r in rows})
+        print("outside runs on record: %d row(s), %d login(s)%s"
+              % (len(rows), len(people), (" -- " + ", ".join(people)) if people else " -- nobody outside "
+                                                                                    "has run this yet"))
         return 0 if not problems else 1
     if a.check_outside_row:
         try:

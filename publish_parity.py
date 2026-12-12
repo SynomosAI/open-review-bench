@@ -401,6 +401,7 @@ EXEMPT = (
     # appended lines, so a rewrite or a deletion is still refused.
     "outward/archive-checks.jsonl",
     "outward/shipped-archives.jsonl",
+    "outward/outside-runs.jsonl",
 )
 
 
@@ -777,7 +778,8 @@ def records_append_only(inv: dict, root: Path | None = None) -> dict | None:
     root = Path(root or ROOT)
     out = {"lines": 0, "problems": []}
     seen = False
-    for rel in ("outward/archive-checks.jsonl", "outward/shipped-archives.jsonl"):
+    for rel in ("outward/archive-checks.jsonl", "outward/shipped-archives.jsonl",
+                "outward/outside-runs.jsonl"):
         frozen = subprocess.run(["git", "-C", str(root), "cat-file", "blob",
                                  "%s:%s" % (inv["commit"], rel)],
                                 stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)

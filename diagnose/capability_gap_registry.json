@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-12T15:01:27+0800",
+ "generated_at": "2026-12-12T15:24:12+0800",
  "gaps": [
   {
    "id": "GAP-8E750B",
    "priority": "P1",
    "check": "ledgers are growing",
-   "result": "GAP",
-   "evidence": "records/all.jsonl has 7 rows: every verdict here is the same afternoon; interop/filed.jsonl is empty: no outside filing has ever been received",
+   "result": "UNKNOWN",
+   "evidence": "the check itself raised: name 'io' is not defined",
    "remedy": "extend a checkpoint after the next real run; the chain has one link and proves nothing yet",
    "needs": "outside"
   }

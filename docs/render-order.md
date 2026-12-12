@@ -2830,3 +2830,56 @@ maintainers list is the only screen for it. The desk proves the numbers reproduc
 shipped; it cannot prove the person was far away. A row that passes is worth what the count of rows is
 worth — which is why the count is not the claim. The claim is that a fake now has to be a fake that
 recomputes.
+
+### §91 · A verdict that is printed and dropped is a remark, not a count
+
+Round 90 gave a stranger a command and gave the desk a verdict. The verdict had nowhere to go: it was
+printed, read, and forgotten. So the count of outside runs was still zero, and the sentence "nobody
+outside has run this" was still a sentence — true, and unmeasurable, which is the worst combination,
+because it can be repeated for another forty rounds without anyone being able to contradict it.
+
+There is a third record file now, `outward/outside-runs.jsonl`, and it is a record in the full sense:
+it is written by one command, it cannot live inside an archive (an archive cannot carry a record of
+itself, which is why the two older record files are excluded from the zip by name and this one joins
+them), and it is exempt from publish parity by name and append-only by rule.
+
+    python3 receipts/answer_receipt.py --accept-outside-row the-line-you-pasted
+    python3 receipts/answer_receipt.py --check-outside-ledger
+
+The first runs the desk from round 90 and, only if it passes, writes the row: who ran it, which file,
+which day, the tree and census it saw, the checker digest, and the pasted line itself. The key that
+makes two rows one row is **(file, login, day)** — "Running it twice is not two readers" — so a reader
+who runs the file twice in one afternoon is one observation, and a reader who comes back next month is
+two, which is worth seeing and not the same thing as a second reader.
+
+The second asks the question again, of every counted row, against the published list **as it stands
+now** — because the list grows and the maintainers list can be edited, and a count that was honest when
+it was written can stop being honest without anybody touching the count. Three things are refused:
+
+- a row whose login is on `trust/maintainers.json` — the count includes our own dry run;
+- a row that repeats another row's (file, login, day), refused by line number;
+- a row whose pasted line no longer passes the desk, so the count cannot outlive the file it is about.
+
+And the diagnosis stops being a sentence. `GAP-8E750B` ("ledgers are growing") now reads this file and
+reports its row count, so the finding has something to point at and will close itself the day a row
+arrives — from someone whose login is not on the maintainers list. It is still open. It says so.
+
+**What the ledger cannot do.** It cannot tell a real outside run from a row that was pasted with a
+login I have never seen. The desk checks the numbers, not the person; the maintainers list is the only
+screen, and a login I have not seen passes it. So the ledger's zero is a measured zero and not a proven
+absence — and the honest reading of a non-zero row is "somebody said so, and the numbers reproduce".
+
+That is exactly the line the drill walked. On this machine, with this tree:
+
+1. `--accept-outside-row` on a line under `zhaoxinghua09-cell` → refused, *that login maintains this
+   repository*, nothing written;
+2. the same line with the login changed to `some-outsider`, accepted into a **scratch** ledger (not
+   the real one), because the desk cannot see that it was my machine;
+3. the same line accepted twice → the second refused, *not two readers*;
+4. the real `outward/outside-runs.jsonl` stays empty, and `--check-outside-ledger` prints
+   *0 row(s), 0 login(s) -- nobody outside has run this yet*.
+
+The second step is the reason the real ledger is untouched: a row I produced is a dry run under a
+name I invented, and leaving it in the count would be the same lie as counting my own run under my own
+login. The count that matters is the one a gate can keep honest, and this gate's honest answer today
+is zero.

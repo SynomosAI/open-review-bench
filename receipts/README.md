@@ -401,3 +401,12 @@ be a maintainer, the name and digest must be in `outward/shipped-archives.jsonl`
 census and checker digest must be the ones that line carries; the date cannot be earlier than the
 publication. A maintainer's own run is refused, so the outside count stays a count of other people --
 which is still zero, and now a number a gate produced.
+
+## §91 · Where a passed row goes
+
+`--accept-outside-row FILE` runs the round-90 desk and, only on a pass, appends to
+`outward/outside-runs.jsonl`: archive, sha256, login, day, tree, census, checker digest, facts, and the
+pasted line. The key is (file, login, day), so the same run cannot be counted twice and the same file
+on another day can. `--check-outside-ledger` re-asks every row against the published list as it now
+stands, and refuses a row whose login is a maintainer's. The file is empty today: the count is zero and
+`GAP-8E750B` reads it.

@@ -943,3 +943,10 @@ holds every field against the published list. A row under a maintainer's login i
 the count of outside runs cannot be inflated by our own dry runs. The count is still zero, and zero is
 now produced by a gate. What the desk cannot show is distance: the login is a claim, and the list is
 the only screen for it.
+
+### §91 · The outside count is a file now, and the file refuses our own rows
+
+`outward/outside-runs.jsonl` holds one row per (file, login, day); `--accept-outside-row` refuses a row
+under a maintainer's login or a repeat of the same run, and `--check-outside-ledger` re-asks every row
+against the published list as it stands. The ledger is empty, and `GAP-8E750B` now reads that emptiness
+instead of describing it. A row's login is a claim: the desk checks the numbers, not the distance.

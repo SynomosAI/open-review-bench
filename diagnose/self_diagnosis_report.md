@@ -1,6 +1,6 @@
 # Self-diagnosis
 
-Generated at 2026-12-12T15:01:27+0800 by `python diagnose/diagnose.py --write`.
+Generated at 2026-12-12T15:24:12+0800 by `python diagnose/diagnose.py --write`.
 
 **9 of 10 checks pass; 1 open finding(s), 0 of them P0**
 
@@ -15,7 +15,7 @@ Generated at 2026-12-12T15:01:27+0800 by `python diagnose/diagnose.py --write`.
 | nothing grants itself | PASS | no report or record claims an authorisation |
 | coverage is honest | PASS | 199 scripts, 138 governed, 61 declared out of scope |
 | pages agree with scripts | PASS | retyped numbers and page counts agree with the scripts that own them |
-| ledgers are growing | **GAP** | records/all.jsonl has 7 rows: every verdict here is the same afternoon; interop/filed.jsonl is empty: no outside filing has ever been received |
+| ledgers are growing | **UNKNOWN** | the check itself raised: name 'io' is not defined |
 
 ## What this cannot find
 
