@@ -1,8 +1,8 @@
 {
  "note": "One row per tracked file: what class it is in, what licence it carries, who first committed it, and for generated files the command that wrote it. Rendered by `python ip/ip.py --render`; --check refuses a stale copy.",
- "files": 791,
+ "files": 792,
  "by_kind": {
-  "generated": 43,
+  "generated": 44,
   "licence": 1,
   "manifest": 1,
   "original": 746
@@ -1041,6 +1041,14 @@
    "licence": "MIT",
    "generated_by": "python diagnose/diagnose.py --write",
    "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "diagnose/gap-age.json",
+   "kind": "generated",
+   "licence": "MIT",
+   "generated_by": "python diagnose/diagnose.py --write",
+   "author": "Steven Zhao",
    "author_email": "zhaoxinghua09@gmail.com"
   },
   {

@@ -4,8 +4,8 @@ Rendered by `python ip/ip.py --render` from git history, `ip/classify.json` and 
 
 | | |
 |---|---|
-| tracked files | 791 |
-| class: generated | 43 |
+| tracked files | 792 |
+| class: generated | 44 |
 | class: licence | 1 |
 | class: manifest | 1 |
 | class: original | 746 |
@@ -49,7 +49,7 @@ One of them is hashed over what it claims rather than over its bytes: `requireme
 |---|---|---|
 | LICENSE | `f8d6b50453ec0cf5` | bytes |
 | acceptance.py | `cf826a99b686a9a6` | bytes |
-| requirements/requirements.json | `686dc9f17a56d26a` | claims |
+| requirements/requirements.json | `5c6bd84518873bcb` | claims |
 | trust/registry.json | `1755bd93b577eeb2` | bytes |
 | trust/keys/report-signing-2026.pub.pem | `b24e8cce3cf4923a` | bytes |
 | uncertainty/state_machine.json | `de789a7ec4bcbb26` | bytes |

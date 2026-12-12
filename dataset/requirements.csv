@@ -29,7 +29,7 @@ R27,uc30/tools/robust.py,0e61f1e7c0b0f22061224c1a41e1e0527c14848d18211e537e67bf3
 R28,audit.py,f7eb30599791294a572a39284f0dffd3402e12e49ae150750b4a25c0a69fbc0f,UNVERIFIED,python audit.py --check
 R29,reports/report.py,6859e42cfa7d822ccd1923a46546b82a321e8d1bdb6cd33a56dd004ff27c78ae,UNVERIFIED,python reports/report.py --check
 R30,ledger/ledger.py,1a6b087bb4614a581b549ac32c361b7014074700f0f3d3bd31224e7364b89462,UNVERIFIED,python ledger/ledger.py --verify
-R31,diagnose/diagnose.py,4de4eadeede00ad65eb813e98f00e49bbd75f0b426e779854c8ae51b6ccf93ba,UNVERIFIED,python diagnose/diagnose.py --check
+R31,diagnose/diagnose.py,22e45954864ee8c653f038e55c926880b106c4252d2e78a4b8ab2dad87713381,UNVERIFIED,python diagnose/diagnose.py --check
 R32,reports/lifecycle.py,a712556f442c2e5c5eee75ee50664e05bc152f7aeb5f15fdc986a74e26a8b07f,UNVERIFIED,python reports/lifecycle.py --check
 R33,envmatrix/matrix.py,0bc8bfbe5bf0c8277ed13c10ccbf55bf7c1f3a988fca9d251c2c3bd670fb9e18,UNVERIFIED,python envmatrix/matrix.py --check
 R34,envmatrix/runner_min.py,2015debf756fb18552dfb913b9fc7bfd7036d88da960bb65f52b18a22029df6a,UNVERIFIED,python envmatrix/runner_min.py --json
@@ -149,4 +149,5 @@ R147,receipts/answer_receipt.py,cbabb528a492b2bac4f7b95664139a3a1eec101f3c764b59
 R148,receipts/answer_receipt.py,cbabb528a492b2bac4f7b95664139a3a1eec101f3c764b591a456d714af4c083,UNVERIFIED,python3 receipts/answer_receipt.py --host-fingerprint
 R149,receipts/answer_receipt.py,cbabb528a492b2bac4f7b95664139a3a1eec101f3c764b591a456d714af4c083,UNVERIFIED,python3 receipts/answer_receipt.py --host-fingerprint --for-archive ARCHIVE.zip --by LOGIN
 R150,receipts/answer_receipt.py,cbabb528a492b2bac4f7b95664139a3a1eec101f3c764b591a456d714af4c083,UNVERIFIED,python3 receipts/answer_receipt.py --check-outside-ledger
-R151,diagnose/diagnose.py,4de4eadeede00ad65eb813e98f00e49bbd75f0b426e779854c8ae51b6ccf93ba,UNVERIFIED,python3 diagnose/diagnose.py --check
+R151,diagnose/diagnose.py,22e45954864ee8c653f038e55c926880b106c4252d2e78a4b8ab2dad87713381,UNVERIFIED,python3 diagnose/diagnose.py --check
+R152,diagnose/diagnose.py,22e45954864ee8c653f038e55c926880b106c4252d2e78a4b8ab2dad87713381,UNVERIFIED,python3 diagnose/diagnose.py --check

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T21:31:13+0800",
+ "generated_at": "2026-12-12T21:33:41+0800",
  "checks": [
   {
    "check": "core modules run",
@@ -105,15 +105,17 @@
    "needs": "outside",
    "first_seen": "2026-12-12",
    "last_changed": "2026-12-12",
-   "observations": 5,
-   "same_for": 5,
-   "stale": false
+   "observations": 6,
+   "same_for": 6,
+   "stale": true
   }
  ],
  "headline": "9 of 10 checks pass; 1 open finding(s), 0 of them P0",
  "age": {
   "stale_after": 6,
-  "stale": []
+  "stale": [
+   "GAP-8E750B"
+  ]
  },
  "what_this_cannot_find": [
   "a gap nobody wrote a check for: a missing check is invisible to a checker",
