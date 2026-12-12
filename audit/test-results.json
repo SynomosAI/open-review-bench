@@ -1,8 +1,8 @@
 {
- "commit": "dea318d9456d5e18ea1d206003e1b3f64561a8c1",
+ "commit": "91ccc3863d289002bb22a1706b5f9ceeb8a125ce",
  "commit_source": "publish/inventory.json",
- "total": 71,
- "passed": 71,
+ "total": 73,
+ "passed": 73,
  "failed": 0,
  "skipped": 0,
  "generated_by": "audit.py --write",
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "307 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "308 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -186,7 +186,7 @@
    "n": 30,
    "station": "the bench finds its own contradictions",
    "ok": true,
-   "detail": "10 checks, 1 gaps; 10 check(s), 1 gap(s); 0 problem; self-test 7/7"
+   "detail": "10 checks, 1 gaps; 10 check(s), 1 gap(s); 0 problem; self-test 19/19"
   },
   {
    "n": 31,
@@ -198,19 +198,19 @@
    "n": 32,
    "station": "report keeps the results apart",
    "ok": true,
-   "detail": "1 report(s) in reports/; 0 problems; self-test 6/6 (GAP under PASS, PASS without hashes, E4 under maintainer, empty limitations, NOT_RUN under GRANTED)"
+   "detail": "1 report(s) in reports/; 0 problems; self-test 9/9 (GAP under PASS, PASS without hashes, E4 under maintainer, empty limitations, NOT_RUN under GRANTED, the census commit offered as the measured one, no census_commit at all, a run the acceptance report never produced)"
   },
   {
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "307 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "308 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit c9a38e2, 71 stations; 0 problems, 32/70 stations agree"
+   "detail": "6 audit files, commit dea318d, 71 stations; 0 problems, 32/70 stations agree"
   },
   {
    "n": 35,
@@ -234,13 +234,13 @@
    "n": 38,
    "station": "a part may not grow without saying what it costs",
    "ok": true,
-   "detail": "90 modules, 4 core, 39 uncovered, 47 debt; 0 problem; self-test 9/9"
+   "detail": "123 modules, 8 core, 68 uncovered, 78 debt; 0 problem; self-test 9/9"
   },
   {
    "n": 39,
    "station": "an asset may not move without a signature",
    "ok": true,
-   "detail": "672 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11"
+   "detail": "794 files, 4 class(es), 8 core asset(s); 0 problem; self-test 13/13"
   },
   {
    "n": 40,
@@ -264,7 +264,7 @@
    "n": 43,
    "station": "a dependency that is not named is a dependency nobody checked",
    "ok": true,
-   "detail": "3 named dependenc(ies), 3 known-unpinned, 7 self-checks, a tag ref refused on disk, and no floor in requirements.txt"
+   "detail": "3 named dependenc(ies), 3 known-unpinned, 7 self-checks, a tag ref refused on disk, no floor in requirements.txt, and 5 workflow(s) with no untrusted expression in a run block, no writing token without a written reason and no push without a write-back note"
   },
   {
    "n": 44,
@@ -306,13 +306,13 @@
    "n": 50,
    "station": "a module is where its record says",
    "ok": true,
-   "detail": "90 entries, 35 STABLE and 55 EXPERIMENTAL, and three broken records were refused on disk; 6 of 6 fixtures refused"
+   "detail": "123 entries, 35 STABLE and 88 EXPERIMENTAL, and three broken records were refused on disk; 6 of 6 fixtures refused"
   },
   {
    "n": 51,
    "station": "a report must name the commit it ran on",
    "ok": true,
-   "detail": "the report names fe296eceff5a, tree clean, run 48162944039, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
+   "detail": "the report names 0d7407c6df36, tree clean, run 48169989875, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
   },
   {
    "n": 52,
@@ -408,13 +408,13 @@
    "n": 67,
    "station": "nothing crosses a border unless somebody wrote it down",
    "ok": true,
-   "detail": "7 rows over 11 scanned sites, 5 cross a border, 1 into an unknown country, 1 loopback; an undeclared site, a row with no site, a site claimed twice, a site not in the tree, a destination with no country, an unknown country with no reason, a border typed instead of computed, a conclusion in the basis, a read row whose site can write, a write row with no log and a register with no source jurisdiction are each refused by name; an unknown country with a written reason passes; selftest 15/15"
+   "detail": "14 rows over 18 scanned sites, 10 cross a border, 3 into a country nobody here can name, 1 loopback; an undeclared site, a row with no site, a site claimed twice, a site not in the tree, a destination with no country, an unknown country with no reason, a border typed instead of computed, a conclusion in the basis, a read row whose site can write, a write row with no log and a register with no source jurisdiction are each refused by name; an unknown country with a written reason passes; selftest 15/15"
   },
   {
    "n": 68,
    "station": "a citation is a claim with a time on it",
    "ok": true,
-   "detail": "version 0.19.0, report digest 6bb55c160b47, anchored by DigiCert Timestamp Authority at 2026-12-08T21:18:50Z (imprint checked, signature walked); DOI: none claimed; fourteen doctored citations are each refused by name; selftest 22/22; the three pages that quote the anchor already carry its numbers"
+   "detail": "version 0.19.0, report digest 7f239e5a5299, anchored by DigiCert Timestamp Authority at 2026-12-08T21:56:51Z (imprint checked, signature walked); DOI: none claimed; fourteen doctored citations are each refused by name; selftest 22/22; the three pages that quote the anchor already carry its numbers"
   },
   {
    "n": 69,
@@ -432,7 +432,19 @@
    "n": 71,
    "station": "the order the derived files are rendered in is written down, not remembered",
    "ok": true,
-   "detail": "14 steps in dependency order, manifest last, read-only pass leaves the tree alone"
+   "detail": "19 steps in dependency order, manifest last, read-only pass leaves the tree alone"
+  },
+  {
+   "n": 72,
+   "station": "an age can be recomputed, and the count it cannot reach is printed",
+   "ok": true,
+   "detail": "self-test 21/21; verdict PARTIAL on a record of 19, count declared out of reach; a copy with its digests replaced was refused"
+  },
+  {
+   "n": 73,
+   "station": "a run's report can be carried into the tree, and a shorter one cannot",
+   "ok": true,
+   "detail": "self-test 15/15; a log without its markdown half is refused by name; a report answering fewer stations than this tree asks is refused in those words"
   }
  ]
 }

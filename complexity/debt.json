@@ -702,6 +702,15 @@
    "exit": "write the requirement that names it, or fold it into a module that has one",
    "review_by": "2027-03-01",
    "source": "module"
+  },
+  {
+   "id": "DEBT-GAP-423BC7",
+   "gap": "GAP-423BC7",
+   "what": "report follows the run",
+   "cost": "2 station(s) this run reached are missing from the report: an age can be recomputed, and the count it cannot reach is printed, a run's report can be carried into the tree, and a shorter one cannot",
+   "exit": "regenerate with `python reports/report.py --make`; never hand-edit the summary",
+   "review_by": "2027-03-01",
+   "source": "diagnose"
   }
  ]
 }

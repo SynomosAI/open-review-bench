@@ -1,7 +1,7 @@
 {
  "note": "One line per top-level package and root script. purpose, why_here and contracts are copied from requirements/requirements.json by --scaffold; the three fields are not retyped here, because a description typed twice is a description that will disagree with itself.",
  "core_at": 3,
- "built_on": "2026-12-12",
+ "built_on": "2026-12-13",
  "modules": [
   {
    "id": "acceptance.py",
@@ -454,15 +454,19 @@
    "path": "diagnose",
    "kind": "package",
    "requirements": [
-    "R31"
+    "R31",
+    "R151",
+    "R152"
    ],
    "outcomes": [
-    "O2"
+    "O2",
+    "O4"
    ],
    "purpose": "the bench must find its own contradictions, not only run its own tests: ten checks compare what the repository already produced (a report, an audit, a ledger, a coverage count, the numbers on its pages) against each other, every result is one of the seven, and every gap carries a remedy and a priority",
    "why_here": "the bench reads its own output and finds where it disagrees with itself",
    "contracts": [
-    "python diagnose/diagnose.py --check"
+    "python diagnose/diagnose.py --check",
+    "python3 diagnose/diagnose.py --check"
    ],
    "covered": true
   },
@@ -983,7 +987,8 @@
    "requirements": [
     "R40",
     "R124",
-    "R125"
+    "R125",
+    "R153"
    ],
    "outcomes": [
     "O3",
@@ -994,6 +999,7 @@
    "contracts": [
     "python offline_verifier/verify.py --answer <answer.json> --key trust/keys/report-signing-2026.pub.pem",
     "python offline_verifier/verify.py --report reports/ORB-REPORT-0001.json --key trust/keys/report-signing-2026.pub.pem",
+    "python3 offline_verifier/check-age.py --selftest",
     "python3 offline_verifier/check-answer.py --answer <answer.json> --key trust/keys/report-signing-2026.pub.pem --receipt"
    ],
    "covered": true
@@ -1224,7 +1230,16 @@
     "R137",
     "R138",
     "R139",
-    "R140"
+    "R140",
+    "R142",
+    "R143",
+    "R144",
+    "R145",
+    "R146",
+    "R147",
+    "R148",
+    "R149",
+    "R150"
    ],
    "outcomes": [
     "O4"
@@ -1232,6 +1247,7 @@
    "purpose": "A receipt we did not write can be read, and can only be accepted when it is about something we shipped and came from someone who is not us. `receipts/answer_receipt.py` parses the one line `offline_verifier/check-answer.py --receipt` prints, requires the fields in that order, requires a plausible fact and refusal count, requires the verdict to agree with the refusal count, requires `history=not-checked`, requires the key id to be one of the PEMs in `trust/keys/` (computed, not stored), requires the answer hash to be the sha256 prefix of a file in `outward/answers/` (computed, not stored), and requires `--actor` to name a GitHub login that is not in `trust/maintainers.json`. A maintainer's receipt, a receipt with no login, and a receipt for an answer we never published are each refused; a missing maintainers file makes every login outside rather than making nobody outside. `--json` emits the ledger row (`orb-answer-receipt/2`) with the standing word `outside`, `own dry run`, or `unattributed`",
    "why_here": "round 73 made a one-command check possible and printed a receipt, but there was no return path: a receipt pasted into an issue would have been read by a person, and the tree's outside-receipt count would stay at zero no matter how many arrived",
    "contracts": [
+    "python3 receipts/answer_receipt.py --accept-outside-row FILE",
     "python3 receipts/answer_receipt.py --check-archive OUT",
     "python3 receipts/answer_receipt.py --check-archive-against <zip>",
     "python3 receipts/answer_receipt.py --check-archive-record",
@@ -1240,9 +1256,15 @@
     "python3 receipts/answer_receipt.py --check-ledger",
     "python3 receipts/answer_receipt.py --check-ledger --both",
     "python3 receipts/answer_receipt.py --check-ledger --both --credential",
+    "python3 receipts/answer_receipt.py --check-outside-ledger",
+    "python3 receipts/answer_receipt.py --check-tree-against ARCHIVE.zip",
+    "python3 receipts/answer_receipt.py --host-fingerprint",
+    "python3 receipts/answer_receipt.py --host-fingerprint --for-archive ARCHIVE.zip --by LOGIN",
     "python3 receipts/answer_receipt.py --make-archive OUT && python3 receipts/answer_receipt.py --check-archive OUT",
+    "python3 receipts/answer_receipt.py --outside-run ARCHIVE.zip --by LOGIN",
     "python3 receipts/answer_receipt.py --receipt \"<line>\" --actor <github-login>",
-    "python3 receipts/answer_receipt.py --ship-archive <zip>"
+    "python3 receipts/answer_receipt.py --ship-archive <zip>",
+    "python3 receipts/answer_receipt.py --ship-archive ARCHIVE.zip"
    ],
    "covered": true
   },
@@ -1622,15 +1644,18 @@
    "path": "stations",
    "kind": "package",
    "requirements": [
-    "R58"
+    "R58",
+    "R154"
    ],
    "outcomes": [
-    "O3"
+    "O3",
+    "O4"
    ],
    "purpose": "stations/ledger.py holds the report kept in the tree, which is what the last workflow run answered, beside the report the current run wrote. A station id present in the first and absent from the second is refused unless stations/retired.json records, for that id, when it was retired and why; renaming a station is not retiring it, because the id is what is counted and the prose may change freely. A report whose stated total disagrees with its rows is refused, a sixth status word is refused, and an empty report is refused. It lives outside acceptance.py for the same reason publish_parity.py does: a station inside the battery cannot report that the battery lost a station, since the loss is the thing that would stop it from running",
    "why_here": "A station that disappears takes its question with it, and nothing in the battery says so. The bench answers its own questions one station at a time and the only list of stations lives in the report a run writes, so between two seats this repository went from 54 stations to 55 and back with no check noticing: the count moved and so did the sentence beside it, because both were written by whoever added the station. A removed station is the dangerous shape, and it looks exactly like a station that was never there",
    "contracts": [
-    "python stations/ledger.py --check"
+    "python stations/ledger.py --check",
+    "python3 stations/carry.py --selftest"
    ],
    "covered": true
   },

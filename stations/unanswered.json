@@ -1,15 +1,4 @@
 {
  "note": "Stations this tree asks that the report kept in the tree has not answered yet, each with the date it was added and a reason a stranger can weigh. This register exists so that the gap between the battery and the last workflow run is written down instead of hidden: without it, `preflight.py` refuses the tree, and with it a reader can see exactly which questions have no answer on file and since when. An entry for a station the report now answers is refused as stale, so an excuse cannot outlive the gap it describes.",
- "waiting": [
-  {
-   "station": "an age can be recomputed, and the count it cannot reach is printed",
-   "since": "2026-12-12",
-   "why": "Added in round 99 after the last workflow run, so no CI run has answered it yet; the station runs in --ci and passes here (72 of 72), and the archived report that predates it is left as it was rather than rewritten by hand. The next green run replaces this entry with an answer, and this register refuses a line for a station the report already answers, so the excuse cannot outlive the gap."
-  },
-  {
-   "station": "a run's report can be carried into the tree, and a shorter one cannot",
-   "since": "2026-12-13",
-   "why": "Added in round 100 after the last workflow run, so no CI run has answered it yet; it passes here on the battery's own run and the archived report predates it. It is left as a waiting entry for exactly one push: the report that this round's run prints is then carried with stations/carry.py, and both waiting entries go away in the same commit that carries it."
-  }
- ]
+ "waiting": []
 }

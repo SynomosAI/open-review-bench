@@ -1,16 +1,16 @@
 {
  "schema": "orb.acceptance/2",
- "at": "2026-12-08T21:52:36+0000",
+ "at": "2026-12-12T17:29:44+0000",
  "binding": {
-  "rule_version": "rules-ccc27d2f",
+  "rule_version": "rules-713411cc",
   "rules": [
    {
     "path": "acceptance.py",
-    "sha256": "7056ba5173915d4878ef9ab134fd09b5b96ca1dcedc4176b83472ab8583b5c72"
+    "sha256": "6b77cccece0d177340df9fd875cbbe1e80723c4982c983a28f582f7f3d4dcb68"
    },
    {
     "path": "requirements/requirements.json",
-    "sha256": "5a4a5c586eaa836fca2425e1b5310d8830ef8de0693d9e061b52ba1a38310023"
+    "sha256": "690bfadf4fa739a409f19809e48604feeef23e9a1f56fabb9a9aef27fbacf7c2"
    },
    {
     "path": "governance/rule_changes.json",
@@ -25,19 +25,19 @@
    "encoding": "utf-8"
   },
   "environment_fingerprint": "env-d4de7712",
-  "plan_hash": "sha256:4c28e727a5dce0bd",
-  "tested_commit_sha": "0d7407c6df364972e7782083fc9ae491ed3bfc53",
+  "plan_hash": "sha256:d0f201ffdb91c0d8",
+  "tested_commit_sha": "4f12f5eaa2476ec4c8061740f2d79cfbc1806f60",
   "tree_dirty": false,
-  "run_id": "48169989875",
+  "run_id": "49004002886",
   "workflow": "selftest",
   "ref": "refs/heads/main",
   "python": "3.14.4",
   "platform": "linux",
-  "started_at": "2026-12-08T21:52:11+0000",
-  "finished_at": "2026-12-08T21:52:36+0000"
+  "started_at": "2026-12-12T17:29:09+0000",
+  "finished_at": "2026-12-12T17:29:44+0000"
  },
  "status_counts": {
-  "PASS": 71,
+  "PASS": 73,
   "FAIL": 0,
   "NOT_APPLICABLE": 0,
   "UNKNOWN": 0,
@@ -275,9 +275,9 @@
    "station": "lifecycle increment",
    "status": "PASS",
    "ok": true,
-   "detail": "307 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "308 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 307,
+    "events": 308,
     "problems": 0
    }
   },
@@ -400,7 +400,7 @@
    "station": "the bench finds its own contradictions",
    "status": "PASS",
    "ok": true,
-   "detail": "10 checks, 1 gaps; 10 check(s), 1 gap(s); 0 problem; self-test 7/7",
+   "detail": "10 checks, 1 gaps; 10 check(s), 1 gap(s); 0 problem; self-test 19/19",
    "extra": {
     "checks": 10,
     "gaps": 1,
@@ -423,7 +423,7 @@
    "station": "report keeps the results apart",
    "status": "PASS",
    "ok": true,
-   "detail": "1 report(s) in reports/; 0 problems; self-test 6/6 (GAP under PASS, PASS without hashes, E4 under maintainer, empty limitations, NOT_RUN under GRANTED)",
+   "detail": "1 report(s) in reports/; 0 problems; self-test 9/9 (GAP under PASS, PASS without hashes, E4 under maintainer, empty limitations, NOT_RUN under GRANTED, the census commit offered as the measured one, no census_commit at all, a run the acceptance report never produced)",
    "extra": {
     "reports": 1,
     "problems": 0
@@ -434,9 +434,9 @@
    "station": "a report can be corrected without erasing it",
    "status": "PASS",
    "ok": true,
-   "detail": "307 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "308 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 307,
+    "events": 308,
     "problems": 0
    }
   },
@@ -445,7 +445,7 @@
    "station": "audit describes the run",
    "status": "PASS",
    "ok": true,
-   "detail": "6 audit files, commit c9a38e2, 71 stations; 0 problems, 32/70 stations agree",
+   "detail": "6 audit files, commit dea318d, 71 stations; 0 problems, 32/70 stations agree",
    "extra": {
     "files": 6,
     "stations": 71
@@ -480,7 +480,7 @@
    "station": "a part may not grow without saying what it costs",
    "status": "PASS",
    "ok": true,
-   "detail": "90 modules, 4 core, 39 uncovered, 47 debt; 0 problem; self-test 9/9",
+   "detail": "123 modules, 8 core, 68 uncovered, 78 debt; 0 problem; self-test 9/9",
    "extra": {}
   },
   {
@@ -488,7 +488,7 @@
    "station": "an asset may not move without a signature",
    "status": "PASS",
    "ok": true,
-   "detail": "672 files, 4 class(es), 8 core asset(s); 0 problem; self-test 11/11",
+   "detail": "794 files, 4 class(es), 8 core asset(s); 0 problem; self-test 13/13",
    "extra": {}
   },
   {
@@ -525,11 +525,13 @@
    "station": "a dependency that is not named is a dependency nobody checked",
    "status": "PASS",
    "ok": true,
-   "detail": "3 named dependenc(ies), 3 known-unpinned, 7 self-checks, a tag ref refused on disk, and no floor in requirements.txt",
+   "detail": "3 named dependenc(ies), 3 known-unpinned, 7 self-checks, a tag ref refused on disk, no floor in requirements.txt, and 5 workflow(s) with no untrusted expression in a run block, no writing token without a written reason and no push without a write-back note",
    "extra": {
     "check": 0,
     "selftest": 0,
-    "refused": true
+    "refused": true,
+    "workflows": 0,
+    "workflow_selftest": 0
    }
   },
   {
@@ -630,7 +632,7 @@
    "station": "a module is where its record says",
    "status": "PASS",
    "ok": true,
-   "detail": "90 entries, 35 STABLE and 55 EXPERIMENTAL, and three broken records were refused on disk; 6 of 6 fixtures refused",
+   "detail": "123 entries, 35 STABLE and 88 EXPERIMENTAL, and three broken records were refused on disk; 6 of 6 fixtures refused",
    "extra": {
     "check": 0,
     "selftest": 0,
@@ -644,7 +646,7 @@
    "station": "a report must name the commit it ran on",
    "status": "PASS",
    "ok": true,
-   "detail": "the report names fe296eceff5a, tree clean, run 48162944039, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
+   "detail": "the report names 0d7407c6df36, tree clean, run 48169989875, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
    "extra": {
     "selftest": 0,
     "structure": 0,
@@ -666,7 +668,7 @@
     "files": 30,
     "refused_drop": true,
     "refused_run": true,
-    "tree_problems_at_this_moment": "30 files (9 input, 19 output, 2 log), subject on fe296eceff5a; 0 problem(s)"
+    "tree_problems_at_this_moment": "30 files (9 input, 19 output, 2 log), subject on 0d7407c6df36; 0 problem(s)"
    }
   },
   {
@@ -940,7 +942,7 @@
    "station": "nothing crosses a border unless somebody wrote it down",
    "status": "PASS",
    "ok": true,
-   "detail": "7 rows over 11 scanned sites, 5 cross a border, 1 into an unknown country, 1 loopback; an undeclared site, a row with no site, a site claimed twice, a site not in the tree, a destination with no country, an unknown country with no reason, a border typed instead of computed, a conclusion in the basis, a read row whose site can write, a write row with no log and a register with no source jurisdiction are each refused by name; an unknown country with a written reason passes; selftest 15/15",
+   "detail": "14 rows over 18 scanned sites, 10 cross a border, 3 into a country nobody here can name, 1 loopback; an undeclared site, a row with no site, a site claimed twice, a site not in the tree, a destination with no country, an unknown country with no reason, a border typed instead of computed, a conclusion in the basis, a read row whose site can write, a write row with no log and a register with no source jurisdiction are each refused by name; an unknown country with a written reason passes; selftest 15/15",
    "extra": {
     "tree_passes": true,
     "status_counts": true,
@@ -965,7 +967,7 @@
    "station": "a citation is a claim with a time on it",
    "status": "PASS",
    "ok": true,
-   "detail": "version 0.19.0, report digest 6bb55c160b47, anchored by DigiCert Timestamp Authority at 2026-12-08T21:18:50Z (imprint checked, signature walked); DOI: none claimed; fourteen doctored citations are each refused by name; selftest 22/22; the three pages that quote the anchor already carry its numbers",
+   "detail": "version 0.19.0, report digest 7f239e5a5299, anchored by DigiCert Timestamp Authority at 2026-12-08T21:56:51Z (imprint checked, signature walked); DOI: none claimed; fourteen doctored citations are each refused by name; selftest 22/22; the three pages that quote the anchor already carry its numbers",
    "extra": {
     "tree_passes": true,
     "status_names_anchor": true,
@@ -1047,22 +1049,38 @@
    "station": "the order the derived files are rendered in is written down, not remembered",
    "status": "PASS",
    "ok": true,
-   "detail": "14 steps in dependency order, manifest last, read-only pass leaves the tree alone",
+   "detail": "19 steps in dependency order, manifest last, read-only pass leaves the tree alone",
    "extra": {
     "selftest": "12 of 12 self-checks passed",
     "plan_rc": 0,
     "check_rc": 0,
-    "check_last": "the plan agrees with the tree; 14 steps, 13 with a writer",
-    "steps": 14,
+    "check_last": "the plan agrees with the tree; 19 steps, 16 with a writer",
+    "steps": 19,
     "uncovered": [],
     "changed": false
    }
+  },
+  {
+   "id": "st-70f9be",
+   "station": "an age can be recomputed, and the count it cannot reach is printed",
+   "status": "PASS",
+   "ok": true,
+   "detail": "self-test 21/21; verdict PARTIAL on a record of 19, count declared out of reach; a copy with its digests replaced was refused",
+   "extra": {}
+  },
+  {
+   "id": "st-a625b0",
+   "station": "a run's report can be carried into the tree, and a shorter one cannot",
+   "status": "PASS",
+   "ok": true,
+   "detail": "self-test 15/15; a log without its markdown half is refused by name; a report answering fewer stations than this tree asks is refused in those words",
+   "extra": {}
   }
  ],
- "passed": 71,
+ "passed": 73,
  "skipped": 0,
  "failed": 0,
  "not_applicable": 0,
  "answered_not_a_boolean": [],
- "total": 71
+ "total": 73
 }

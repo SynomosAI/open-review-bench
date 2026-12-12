@@ -82,6 +82,7 @@ What this bench owes, who would pay it, and when someone will look again. Every 
 | DEBT-MOD-RECORDWEB_CANDIDATE_REDTEAM-PY | no requirement names this part; it is in the tree and in no promise | a part nobody asked for is a part nobody will notice breaking | write the requirement that names it, or fold it into a module that has one | 2027-03-01 | module |
 | DEBT-MOD-RISHABH_PAIRED_FIXTURE-PY | no requirement names this part; it is in the tree and in no promise | a part nobody asked for is a part nobody will notice breaking | write the requirement that names it, or fold it into a module that has one | 2027-03-01 | module |
 | DEBT-MOD-VC-DATA-INTEGRITY | no requirement names this part; it is in the tree and in no promise | a part nobody asked for is a part nobody will notice breaking | write the requirement that names it, or fold it into a module that has one | 2027-03-01 | module |
+| DEBT-GAP-423BC7 | report follows the run | 2 station(s) this run reached are missing from the report: an age can be recomputed, and the count it cannot reach is printed, a run's report can be carried into the tree, and a shorter one cannot | regenerate with `python reports/report.py --make`; never hand-edit the summary | 2027-03-01 | diagnose |
 
 ## Why the uncovered modules are on this page rather than absent from it
 
