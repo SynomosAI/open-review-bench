@@ -950,3 +950,11 @@ the only screen for it.
 under a maintainer's login or a repeat of the same run, and `--check-outside-ledger` re-asks every row
 against the published list as it stands. The ledger is empty, and `GAP-8E750B` now reads that emptiness
 instead of describing it. A row's login is a claim: the desk checks the numbers, not the distance.
+
+### §92 · A row now says which machine produced it
+
+The line carries `host`, sixteen characters of digest over platform, node and machine type, and the
+desk refuses a row whose host is the machine doing the checking: a run on the publishing machine is not
+an outside run under any login. The borrowed-name drill that passed in rounds 90 and 91 now fails at
+the desk, and the ledger stays empty. Two logins on one machine are reported and not judged, because
+the ledger holds no rows and a rule written from nothing would be a guess with a refusal attached.

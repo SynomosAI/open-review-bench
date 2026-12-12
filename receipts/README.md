@@ -410,3 +410,12 @@ pasted line. The key is (file, login, day), so the same run cannot be counted tw
 on another day can. `--check-outside-ledger` re-asks every row against the published list as it now
 stands, and refuses a row whose login is a maintainer's. The file is empty today: the count is zero and
 `GAP-8E750B` reads it.
+
+## §92 · Which machine answered
+
+`--outside-run` adds `host=<16 hex>`, a digest of platform, node name and machine type; no hostname and
+no address travels in the line. `--check-outside-row` and `--accept-outside-row` refuse a row whose host
+is the machine doing the check — a run on the publishing machine is a dry run under whatever login it
+wears. `--check-outside-ledger` prints rows, logins and machines, and reports (without refusing) a
+machine that answered under more than one login, because the ledger is still empty and a rule written
+from no data is a guess.

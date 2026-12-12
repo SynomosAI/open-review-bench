@@ -2883,3 +2883,48 @@ The second step is the reason the real ledger is untouched: a row I produced is 
 name I invented, and leaving it in the count would be the same lie as counting my own run under my own
 login. The count that matters is the one a gate can keep honest, and this gate's honest answer today
 is zero.
+
+### §92 · The borrowed name does not get past the machine
+
+Round 91 ended with a hole it had already walked into twice: a row could be produced here, labelled
+with a login nobody has seen, and the desk would pass it, because the desk asked who and not where. The
+drill said so out loud — *accepted into a scratch ledger, because the desk cannot see that it was my
+machine* — and then wrote the sentence down and moved on. This round closes it.
+
+The line carries one more field, `host`: the digest of platform, node name and machine type, sixteen
+characters, no hostname and no address in it:
+
+> … verdict=PASS checked_on=2026-12-12 **host=290f8af4ccd78e36**
+
+And the desk refuses a row whose `host` is the tag of the machine doing the checking:
+
+> this row was produced on the machine that published the file (host 290f8af4ccd78e36): that is a dry
+> run of mine under a borrowed name, and it is refused here rather than counted and explained later
+
+That is a definition, not a guess: a run on the publishing machine is not an outside run, whatever
+login it wears. So the drill from rounds 90 and 91 was repeated and **now fails at step two** — the line
+`by=some-outsider`, produced here, is refused by the machine, and `outward/outside-runs.jsonl` stays at
+zero bytes. The trick that worked twice no longer works.
+
+**What was measured, and what was not.** The question this round was told to answer was "how many
+logins answer from one machine", and the honest answer is that it cannot be answered yet: the ledger
+holds **0 rows**, so there is nothing to count. Rather than write a rule from nothing — a refusal with
+a guess inside it — the check now *reports* what it sees and refuses nothing:
+
+> outside runs on record: 0 row(s), 0 login(s), 0 machine(s) -- nobody outside has run this yet
+
+and, when rows do arrive, `note, not a refusal: N machine(s) answered under more than one login (…).
+Two logins on one machine may be one reader with two accounts; this is counted, not judged`. The
+measurement has a place to appear; it does not have a verdict yet.
+
+`host` is not a switch. The command line never passes it; the machine names itself. It exists as a
+parameter only so the self-test can stand in for a computer that is not this one — after this round a
+row produced here is refused here, which is the point and also makes an honest fixture impossible
+without it. Four new self-tests, 141 to 145: the line ends with the tag; a row carrying this machine's
+tag is refused whatever login it wears; a host that is not sixteen hex characters is refused; and two
+logins on one machine keep the ledger clean while making the situation visible.
+
+What this still cannot do: the tag is computed by the same program the row comes from, so a forger who
+edits the field can claim another machine. The desk is a filter for the honest mistake — running here
+and calling it outside — not a proof of distance. It is the third time this round has had to say that,
+and saying it again is cheaper than a reader believing the count proves more than it does.
