@@ -653,7 +653,7 @@
    "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
   }
  ],
- "panorama_style_count": 173,
+ "panorama_style_count": 174,
  "requirements": null,
- "scripts_counted": 199
+ "scripts_counted": 200
 }

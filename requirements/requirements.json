@@ -1253,6 +1253,10 @@
         {
           "on": "2026-12-12",
           "why": "round 88 changed receipts/answer_receipt.py (the tree leg against GitHub and the archive's own note of the commit it packed); the review is re-taken on the file as it now stands, with the round's five drills in docs/render-order.md §88"
+        },
+        {
+          "on": "2026-12-12",
+          "why": "round 99 added one station to acceptance.py: it runs offline_verifier/check-age.py on the tree, requires the verdict PARTIAL with count=not-in-these-bytes, and refuses a copy whose digests were replaced. Nothing the battery already measured changed; the battery measures one more thing, and the count of stations it defines moved from 72 to 73. Re-taken on the file as it now stands; see docs/render-order.md section 99"
         }
       ],
       "id": "R21",
@@ -1260,7 +1264,7 @@
       "requirement": "running the acceptance battery must leave the checkout unchanged: every report a run produces is written to a directory it is given, so a clean tree after a run means nothing was rewritten and a dirty one is a defect, not a habit",
       "review_scope": "two local runs to separate temporary directories, 25 of 25 stations each, with git status showing only the two files edited by hand and neither report file; the uc30 station now reads the copy it just wrote instead of the tracked one; selftest.yml runs the battery into RUNNER_TEMP and its last step refuses a non-empty git status --porcelain",
       "reviewed_on": "2026-12-12",
-      "sha256": "cf826a99b686a9a6c0f8de9a515e8ebc7bb0ae12697c632de792a9cf9bc78813",
+      "sha256": "576ba020d975f85a5f89a166d10bd90cb1c5f2af6d9a2af066a67ea67fb86543",
       "task": "a check must not edit what it checks",
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator"
@@ -7979,6 +7983,27 @@
         {
           "on": "2026-12-12",
           "why": "registered with the age file, the observed column, the report-not-days limit, and the advance=False branch that keeps a read from counting as an observation"
+        }
+      ]
+    },
+    {
+      "id": "R153",
+      "outcome": "O4",
+      "deliverable": "offline_verifier/check-age.py",
+      "command": "python3 offline_verifier/check-age.py --selftest",
+      "requirement": "Every age in diagnose/gap-age.json was a number the program that wrote it also measured, and a reader had no second opinion about any of it. offline_verifier/check-age.py is that second opinion: standard library only, importing nothing from this repository, it reads the age file, the gap registry and the backlog page a tree ships and recomputes the digest of the row, the date order, the arithmetic against the threshold, and the sentence the page prints for that gap. What it cannot recompute it refuses to pass: a tree ships one report, so a count of many is printed as a limit and the verdict is PARTIAL rather than PASS. A copy whose digests were all replaced is refused. Its output ends in one receipt line that names the record's count and states count=not-in-these-bytes, so a reader who pastes it back carries the limit with the number.",
+      "review_scope": "selftest 21/21: a consistent tree accepted with stdlib alone; a digest that is not over this tree's row refused; an age record about another check refused; evidence that moved under the same id refused; a record under the threshold accepted while the page agrees; a page calling a fresh finding stale refused; a page silent about a stale finding refused; a page dating it on another day refused; a count kept as text refused; a same-wording count of zero refused; more same-wording reports than reports refused; a last change before the first sighting refused; a date that is not a date refused rather than compared as text; an age record for a finding the tree no longer ships refused; one report judged whole and passed; six reports in a one-report tree PARTIAL with exit 3; the receipt carrying PARTIAL; and the drill's forgery -- forty reports with the page rewritten to match -- PARTIAL, not PASS. Drill on the real tree: digest replaced with deadbeef -> one refusal, exit 1; count raised to forty with the page rewritten -> zero refusals and verdict PARTIAL, which is the finding that made the third word necessary; both files restored byte-identical.",
+      "task": "let a reader who is not the author recompute a finding's age, and make the part that cannot be recomputed say so instead of turning green",
+      "status": "done",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine: selftest 21/21, the two drills above on the real diagnose files with byte-identical restore, and the acceptance station that requires PARTIAL and refuses a tree whose digests were replaced",
+      "verified_on": null,
+      "reviewed_on": "2026-12-12",
+      "sha256": "04a910fd17bf3fc5dcf471710b88efd1cde49a1a9b7536307b3b1e600257e83e",
+      "history": [
+        {
+          "on": "2026-12-12",
+          "why": "registered with the PARTIAL verdict, the four printed limits, and the station that fails if this tool ever prints PASS over a count it did not measure"
         }
       ]
     }
