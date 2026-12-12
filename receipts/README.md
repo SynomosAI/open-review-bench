@@ -452,3 +452,12 @@ round asked first whether the two digests could be *proved* to come from one val
 that is written down rather than papered over with a check that always agrees. Self-tests 154 → 158.
 Boundary: a forger who invents a machine and computes the bind for it is self-consistent, and the desk
 will take that row.
+
+## §96 · Counting the machines that can be checked apart from those that cannot
+
+`--check-outside-ledger` now prints two numbers instead of one: how many rows point at a value anyone
+who has that machine can recompute (`registry` or `mac`), and how many are machines that could not name
+themselves (`platform`). `ledger_split()` computes the pair. When a row claims *this* machine the desk
+holds source, place and commitment against what this machine reads and names each mismatch separately,
+with the value it read quoted in the refusal. Self-tests 158 → 161. Boundary: for a machine that is not
+this one the desk can check shape and self-agreement, not the value.

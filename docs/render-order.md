@@ -3045,3 +3045,47 @@ login, refused; and the postable credential's bind is the same number the desk c
 The honest limit is now written where the claim is: a forger who invents a machine and computes the
 bind himself produces a self-consistent row, and the desk will take it — see §95a in the drill log. The
 bind makes fingerprints belong; it does not make them true.
+
+## §96 · Two kinds of machine, counted apart
+
+Last round gave the fingerprint a place to belong. This one asks a smaller and more useful question:
+of the machines on record, how many of them can anybody actually recompute?
+
+A row whose source is `registry` or `mac` points at a value that somebody who has that machine can
+read and hash. A row whose source is `platform` is a machine that could not identify itself: it has a
+name, and nothing behind it. Counting both as "machines" would spend the second kind's weakness on the
+first kind's strength, in one number that looks the same either way. So the ledger prints two:
+
+```
+outside runs on record: 0 row(s), 0 login(s), 0 machine(s) -- nobody outside has run this yet
+```
+
+and once there are rows:
+
+```
+  3 of 4 row(s) point at a value anyone who has that machine can recompute; 1 did not name itself at
+  all, and these two numbers are never added together
+```
+
+`ledger_split()` computes the two lists; the sentence is a print of that computation, not a claim laid
+over it.
+
+The desk also stopped letting a claim go half-checked where it can be fully checked. When a row claims
+*this* machine, all three parts — the source, the place, the commitment — are held to what this machine
+reads right now, and each mismatch is named separately:
+
+> host=… is this machine's name but host_ev=…: reading registry here gives HKLM/SOFTWARE/Microsoft/
+> Cryptography/MachineGuid
+
+Before this round a row could carry this machine's name with somebody else's commitment and only the
+pair rule would fire, which said "one of the two was edited" without saying which. Now the machine is
+asked, and the answer is quoted.
+
+Three new self-tests, 158 to 161: this machine's name with a source this machine does not use is
+refused and the refusal names the source it does; this machine's name with somebody else's commitment
+is refused with the recomputed value quoted; and a ledger holding both kinds of machine keeps the two
+counts apart.
+
+The limit does not move: for a machine that is not this one, the desk can check shape and self-agreement
+(§95) but not the value, because it does not have the registry to read. What changed is that this is now
+a counted, printed fact about the ledger rather than a caveat in a document.

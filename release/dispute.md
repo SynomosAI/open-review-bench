@@ -989,3 +989,12 @@ postable `orb-host-claim v1` line. This round asked first whether two digests co
 from one value; they cannot, and the documents say so rather than adding a check that always agrees.
 Self-tests 154 → 158. The bind makes fingerprints belong; it does not make them true — a forger who
 invents a machine and computes the bind agrees with himself, and the desk will take the row.
+
+### §96 · Two kinds of machine
+
+`ledger_split()` divides the rows into those that point at a value somebody can recompute and those
+whose machine could not name itself, and the ledger prints both counts — never one. Where a row claims
+*this* machine the desk now holds all three parts (source, place, commitment) against what this machine
+reads and names each mismatch separately, instead of saying only that "one of the two was edited". For
+another machine the desk still checks shape and self-agreement and not the value, because it does not
+hold that machine's registry; that limit is now a printed count, not a caveat. Self-tests 158 → 161.

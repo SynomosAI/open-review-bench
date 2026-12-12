@@ -1935,3 +1935,37 @@ host_bind = sha256("bind|host|src|ev|check|archive|sha256|by|checked_on")[:16]
 
 诚实的边界写在了主张所在的地方：一个凭空造一台机器、自己把 bind 算出来的伪造者，产出的是一行自洽的行，桌子会收下它——
 见演练记录 §95a。bind 让指纹**有归属**，不让它**变真**。
+
+### §96 · 两种机器，分开数
+
+上一轮给指纹找了个归属。这一轮问一个更小、也更有用的问题：账上的机器里，有多少台是真的有人能重算的？
+
+来源是 `registry` 或 `mac` 的行，指向一个拿着那台机器就能读、就能哈希的值。来源是 `platform` 的行，是没有自我介绍的机器：
+它有一个名字，名字后面什么都没有。把两者一起数成「machine」，等于用第二种的弱点去兑第一种的强度，而那个数字看上去一模一样。
+所以台账打两个：
+
+```
+outside runs on record: 0 row(s), 0 login(s), 0 machine(s) -- nobody outside has run this yet
+```
+
+有行之后会多一句：
+
+```
+  3 of 4 row(s) point at a value anyone who has that machine can recompute; 1 did not name itself at
+  all, and these two numbers are never added together
+```
+
+`ledger_split()` 算出这两个列表；那句话是这段计算打出来的，不是盖在上面的说辞。
+
+桌子也停止让一条本可完整核对的声明只核一半。当某行声称的是**本机**，来源、来处、承诺三样都要对得上这台机器此刻读到的东西，
+每一处不符都单独点名：
+
+> host=… 是本机的名字，但 host_ev=…：这台机器读 registry 得到的是 HKLM/SOFTWARE/Microsoft/Cryptography/MachineGuid
+
+在这一轮之前，一行可以带着本机的名字配别人的承诺，只有「一对里有一个被改过」这条会响——它说了有改动，没说哪一处。现在机器被问了，答案被引出来。
+
+三条新自检，158 到 161：本机名字配本机不用的来源被拒、且拒绝里写出本机用的来源；本机名字配别人的承诺被拒、并引出重算的值；
+同时装着两种机器的台账把两个数分开。
+
+边界没有移动：对于不是这一台的机器，桌子能查形状与自洽（§95），查不了那个值，因为它手里没有那份注册表。
+改变的是：这现在是台账里一个被算出来、打出来的事实，而不是文档里的一句免责。

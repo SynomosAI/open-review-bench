@@ -1409,6 +1409,17 @@ def outside_row_problems(line, sheet=None, maint_path=None):
     else:
         here = host_ident()
         if got["host"] == here[0]:
+            # round 96: this machine can be asked, so every part of the claim is held to the answer
+            if got.get("host_src") != here[1]:
+                out.append("host=%s is this machine's name but host_src=%s: this machine names itself "
+                           "from %s, so one of the two was edited"
+                           % (got["host"], got.get("host_src"), here[1]))
+            if got.get("host_ev") != here[2]:
+                out.append("host=%s is this machine's name but host_ev=%s: reading %s here gives %s"
+                           % (got["host"], got.get("host_ev"), here[1], here[2]))
+            if got.get("host_check") != here[3]:
+                out.append("host=%s is this machine's name but host_check=%s: recomputing the value "
+                           "here gives %s" % (got["host"], got.get("host_check"), here[3]))
             out.append("this row was produced on the machine that published the file (host %s): that "
                        "is a dry run of mine under a borrowed name, and it is refused here rather than "
                        "counted and explained later" % got["host"])
@@ -1434,6 +1445,19 @@ def outside_row_problems(line, sheet=None, maint_path=None):
             out.append("the line is dated %s and the file was published on %s: a run cannot be older "
                        "than the file" % (got["checked_on"], entry.get("checked_on")))
     return (out, entry)
+
+
+def ledger_split(rows):
+    """Round 96: (value-backed, self-named). Two kinds of machine, and they are never added together.
+
+    A row whose source is `registry` or `mac` points at a value somebody who has that machine can
+    recompute; a row whose source is `platform` is a machine that could not identify itself. Counting
+    them as one number of "machines" would quietly spend the second kind's weakness on the first kind's
+    strength.
+    """
+    named = [r for r in rows if str(r.get("host_src") or "?") != "platform"]
+    bare = [r for r in rows if str(r.get("host_src") or "?") == "platform"]
+    return (named, bare)
 
 
 def _outside_key(entry_row):
@@ -2571,6 +2595,25 @@ def selftest():
       and _cred.endswith("host_bind=" + host_bind(host_ident()[0], host_ident()[1], host_ident()[2],
                                                   host_ident()[3], os.path.basename(zship),
                                                   _t["sha256"], "someone-else", _today())))
+    _here = host_ident()
+    c("this machine's name with a source this machine does not use is refused, and the refusal names "
+      "the source it does use",
+      any(("this machine names itself from " + _here[1]) in x for x in outside_row_problems(
+          here_line.replace("host_src=mac", "host_src=mac"), sheet=sh, maint_path=mp)[0]))
+    c("this machine's name with somebody else's commitment is refused, not silently accepted",
+      any("recomputing the value here gives" in x for x in outside_row_problems(
+          here_line.replace("host_check=" + FCHK, "host_check=" + "0" * 16),
+          sheet=sh, maint_path=mp)[0]))
+    # a ledger holding both kinds: the split is computed, not narrated
+    _p1, _l1, _f1 = outside_run(zship, by="reader-one", sheet=sh, run=canned(), host=FOREIGN,
+                                host_src="mac", host_ev="uuid.getnode", host_check=FCHK)
+    _p2, _l2, _f2 = outside_run(zship, by="reader-two", sheet=sh, run=canned(), host="ffffffffffffffff",
+                                host_src="platform", host_ev="none", host_check="none")
+    c("a ledger holding a machine that pointed at a value and one that could not name itself keeps "
+      "the two counts apart", not _p1 and not _p2 and
+      len(ledger_split([dict(by="reader-one", host_src="mac"),
+                        dict(by="reader-two", host_src="platform")])[0]) == 1
+      and len(ledger_split([dict(host_src="mac"), dict(host_src="platform")])[1]) == 1)
     c("a row that says the name was handed to it is refused",
       any("not a name the machine gave" in x for x in outside_row_problems(
           oline.replace("host_src=mac", "host_src=given"), sheet=sh, maint_path=mp)[0]))
@@ -2764,6 +2807,11 @@ def main(argv=None):
               % (len(rows), len(people), len(hosts),
                  (" (names from: " + ", ".join(srcs) + ")") if srcs else "",
                  (" -- " + ", ".join(people)) if people else " -- nobody outside has run this yet"))
+        if rows:
+            named, bare = ledger_split(rows)
+            print("  %d of %d row(s) point at a value anyone who has that machine can recompute; %d "
+                  "did not name themselves at all, and these two numbers are never added together"
+                  % (len(named), len(rows), len(bare)))
         # Round 92 measures before it rules: how many logins have answered from the same machine. With
         # no rows there is nothing to measure, and a rule written from nothing is a guess with a
         # refusal attached. So this prints the number and does not refuse.
