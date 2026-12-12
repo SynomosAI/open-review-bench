@@ -575,3 +575,15 @@ census 之后的文件。行里带 `tree` 与 `tree_at_commit` 两个数，读�
 `host=` 由平台、机器名、机器类型三者算出，取前十六位十六进制；行里不出现主机名或地址。桌子拒收 host 等于
 检查机的行，也拒收不是十六位的值。台账按机器列出数量，但**一台机器多个登录名只是注释，不是拒绝**——
 台账还没有行，没有证据可依。
+
+### §93 · The machine's name comes from outside the tree
+
+`host_ident()` asks Windows for `MachineGuid` (written at install time, readable without this tree's
+code), falls back to the interface's MAC address, and only then to the round-92 platform digest. The
+line carries `host_src` beside `host` — `registry`, `mac`, or `platform` — so the reader can weigh the
+name, and `platform` says plainly that the machine did not identify itself. The desk refuses
+`host_src=given`: a name handed to the program is what the field exists to rule out. Here the two
+differ (`44180f3e98c0e94e` from the registry against `290f8af4ccd78e36` from the fallback), which is
+the standing evidence that the field is not the fallback renamed. Self-tests 145 → 149. Boundary
+unchanged in kind: anything that can read the registry can print any tag, so this raises what a default
+run needs to be trusted for, it does not prove where the run happened.

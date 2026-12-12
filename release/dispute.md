@@ -958,3 +958,12 @@ desk refuses a row whose host is the machine doing the checking: a run on the pu
 an outside run under any login. The borrowed-name drill that passed in rounds 90 and 91 now fails at
 the desk, and the ledger stays empty. Two logins on one machine are reported and not judged, because
 the ledger holds no rows and a rule written from nothing would be a guess with a refusal attached.
+
+### §93 · The name of the machine is asked of the machine
+
+`host_ident()` reads the platform's own identifier first (`MachineGuid` on Windows, then the interface's
+MAC address) and falls back to the round-92 platform digest only when neither answers, never raising.
+The line carries `host_src` with it, so `registry`, `mac` and `platform` are not read as equals; the
+desk refuses `host_src=given` and unknown sources, and the ledger summary says where its names came
+from. Here the two differ, `44180f3e98c0e94e` against the fallback `290f8af4ccd78e36`. This narrows
+what a default run needs to be trusted for; it is not a proof of distance.

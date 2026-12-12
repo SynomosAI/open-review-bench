@@ -1087,7 +1087,47 @@ def check_tree(zip_path, drop=None, ask=True, fetch=None, repo=DEFAULT_REPO):
 
 OUTSIDE_PREFIX = "orb-outside-run v1"
 OUTSIDE_FIELDS = ("by", "archive", "files", "bytes", "sha256", "tree", "census", "tool",
-                  "facts", "refused", "verdict", "checked_on", "host")
+                  "facts", "refused", "verdict", "checked_on", "host", "host_src")
+HOST_SOURCES = ("registry", "mac", "platform")
+
+
+def host_ident():
+    """Round 93: (tag, source) -- the machine's own name, taken from outside this tree.
+
+    Round 92 put the machine in the line, and the machine was described by the same program that wrote
+    the line: it was testimony about itself. This asks the platform first -- on Windows the
+    `MachineGuid` the installer wrote into the registry, on any system the MAC address the kernel
+    reports -- and only when neither answers does it fall back to the three platform strings.
+
+    The source travels with the tag, because the three are not worth the same. `registry` is a value
+    written before this program existed and readable without this program; `mac` is the interface's own
+    address, weaker (a VM can be cloned, a card can be replaced) but still not ours; `platform` is the
+    fallback, and a reader who sees it should know the machine did not identify itself.
+
+    Returns (tag, src). Never raises: an operating system that will not answer is a fact to report,
+    not an error to crash on.
+    """
+    plain = host_tag()
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\Microsoft\Cryptography") as k:
+            guid, _kind = winreg.QueryValueEx(k, "MachineGuid")
+        guid = str(guid or "").strip()
+        if guid:
+            return (hashlib.sha256(("machineguid|" + guid).encode("utf-8")).hexdigest()[:16],
+                    "registry")
+    except (ImportError, OSError, ValueError, AttributeError):
+        pass
+    try:
+        import uuid
+        n = uuid.getnode()
+        # uuid.getnode invents a random number with the multicast bit set when it cannot read a card;
+        # counting that as a machine name would make every run a different machine.
+        if n and not (n >> 40) & 1:
+            return (hashlib.sha256(("mac|%012x" % n).encode("utf-8")).hexdigest()[:16], "mac")
+    except (ImportError, ValueError, AttributeError):
+        pass
+    return (plain, "platform")
 
 
 def host_tag(system=None, node=None, machine=None):
@@ -1105,7 +1145,7 @@ def host_tag(system=None, node=None, machine=None):
     return hashlib.sha256("|".join(str(p) for p in parts).encode("utf-8")).hexdigest()[:16]
 
 
-def outside_run(zip_path, by=None, sheet=None, run=None, host=None):
+def outside_run(zip_path, by=None, sheet=None, run=None, host=None, host_src=None):
     """Round 90: one command a stranger runs on the file, and one line I can read back.
 
     Every round until this one asked the reader to trust a paragraph. A paragraph cannot be checked;
@@ -1128,7 +1168,7 @@ def outside_run(zip_path, by=None, sheet=None, run=None, host=None):
     """
     name = os.path.basename(zip_path or "")
     facts = {"files": None, "bytes": None, "sha256": None, "tree": None, "census": None,
-             "tool": tool_digest()[:16], "asked": False, "host": None}
+             "tool": tool_digest()[:16], "asked": False, "host": None, "host_src": None}
     if not zip_path or not os.path.isfile(zip_path):
         return (["%s is not there, so there is nothing to check" % name], None, facts)
     raw = io.open(zip_path, "rb").read()
@@ -1163,7 +1203,10 @@ def outside_run(zip_path, by=None, sheet=None, run=None, host=None):
     if not str(by or "").strip():
         out.append("the line would not say who ran it, so it could not be told apart from a run of "
                    "mine; pass --by with the login you are signed in as")
-    facts["host"] = host if host is not None else host_tag()
+    if host is None:
+        facts["host"], facts["host_src"] = host_ident()
+    else:
+        facts["host"], facts["host_src"] = host, (host_src or "given")
     line = "%s %s" % (OUTSIDE_PREFIX, " ".join(
         "%s=%s" % (k, v) for k, v in (
             ("by", str(by or "").strip().lower() or "?"),
@@ -1171,7 +1214,8 @@ def outside_run(zip_path, by=None, sheet=None, run=None, host=None):
             ("sha256", facts["sha256"]), ("tree", facts["tree"]), ("census", facts["census"] or "?"),
             ("tool", facts["tool"]), ("facts", len(cfacts) + 1),
             ("refused", len(out)), ("verdict", "PASS" if not out else "FAIL"),
-            ("checked_on", _today()), ("host", facts["host"]))))
+            ("checked_on", _today()), ("host", facts["host"]),
+            ("host_src", facts["host_src"]))))
     return (out, line, facts)
 
 
@@ -1268,10 +1312,14 @@ def outside_row_problems(line, sheet=None, maint_path=None):
     if n_facts < 4:
         out.append("the line claims %d fact(s) and the smallest honest run of this file prints more "
                    "than that" % n_facts)
+    if got.get("host_src") not in HOST_SOURCES:
+        out.append("host_src=%r is not one of %s: a name this program was handed is not a name the "
+                   "machine gave, and the whole point of the field is that it was not handed to it"
+                   % (got.get("host_src"), ", ".join(HOST_SOURCES)))
     if not re.match(r"^[0-9a-f]{16}$", got["host"]):
         out.append("host=%r is not a machine tag (16 hex characters); without one a row cannot be "
                    "told apart from a run of mine on this machine" % got["host"])
-    elif got["host"] == host_tag():
+    elif got["host"] == host_ident()[0]:
         out.append("this row was produced on the machine that published the file (host %s): that is a "
                    "dry run of mine under a borrowed name, and it is refused here rather than counted "
                    "and explained later" % got["host"])
@@ -1338,6 +1386,7 @@ def accept_outside_row(line, sheet=None, run=None, ledger=None, maint_path=None)
     row = {"archive": got["archive"], "sha256": got["sha256"], "by": got["by"],
            "checked_on": got["checked_on"], "tree": got["tree"], "census": got["census"],
            "tool": got["tool"], "facts": int(got["facts"]), "refused": int(got["refused"]),
+           "host": got["host"], "host_src": got["host_src"],
            "accepted_on": _today(), "line": " ".join(str(line).split())}
     p = ledger or OUTSIDE_RUNS
     os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -2294,7 +2343,8 @@ def selftest():
     # Round 92: the line says which machine produced it, and a row from this machine is refused here.
     # So the fixture stands in for another computer -- `host` is not a switch the command line has.
     FOREIGN = "0123456789abcdef"
-    oprobs, oline, ofacts = outside_run(zship, by="someone-else", sheet=sh, run=canned(), host=FOREIGN)
+    oprobs, oline, ofacts = outside_run(zship, by="someone-else", sheet=sh, run=canned(),
+                                        host=FOREIGN, host_src="mac")
     c("a reader who runs the file gets one line carrying the login, the digest, the tree, the census "
       "and the checker, and no refusal",
       oprobs == [] and oline.startswith(OUTSIDE_PREFIX) and "tree=%s" % ofacts["tree"] in oline)
@@ -2325,7 +2375,7 @@ def selftest():
     unshipped = mkzip(["receipts/answer_receipt.py", "outward/ledger-dual.txt"], "nobody")
     census_at(_count(unshipped))
     uprobs, uline, _uf = outside_run(unshipped, by="someone-else", sheet=sh, run=canned(),
-                              host=FOREIGN)
+                              host=FOREIGN, host_src="mac")
     c("running a file the repository never published is refused, and the line it prints says FAIL",
       uprobs != [] and any("never been handed over" in x or "no line in the published list" in x
                            for x in uprobs) and "verdict=FAIL" in uline)
@@ -2356,9 +2406,9 @@ def selftest():
       "again, so a count cannot outlive the file it is about",
       any("tree" in x for x in lp3))
     # -- round 92: the machine is in the line, and this one cannot sign for itself -------------------
-    c("the line names the machine that produced it", oline.endswith("host=" + FOREIGN)
-      or ("host=%s" % FOREIGN) in oline)
-    here_line = oline.replace("host=" + FOREIGN, "host=" + host_tag())
+    c("the line names the machine that produced it, and where the name came from",
+      ("host=%s" % FOREIGN) in oline and oline.endswith("host_src=mac"))
+    here_line = oline.replace("host=" + FOREIGN, "host=" + host_ident()[0])
     c("a row produced on the machine that published the file is refused, whatever login it wears: "
       "the borrowed name does not get past the machine",
       any("dry run of mine under a borrowed name" in x
@@ -2369,6 +2419,18 @@ def selftest():
     io.open(oled, "w", encoding="utf-8", newline="\n").write(json.dumps(w1) + "\n" + json.dumps(
         dict(w1, by="second-login", checked_on="2026-12-13")) + "\n")
     lp4, rows4 = outside_ledger_problems(oled, sheet=sh, maint_path=mp)
+    tag1, src1 = host_ident()
+    tag2, src2 = host_ident()
+    c("the machine names itself twice the same way, from a source this program did not invent",
+      tag1 == tag2 and src1 in HOST_SOURCES and src2 == src1)
+    c("the name did not come from the platform fallback",
+      src1 != "platform" or tag1 != host_tag())
+    c("a row that says the name was handed to it is refused",
+      any("not a name the machine gave" in x for x in outside_row_problems(
+          oline.replace("host_src=mac", "host_src=given"), sheet=sh, maint_path=mp)[0]))
+    c("a row naming a source this program does not know is refused",
+      any("not one of registry, mac, platform" in x for x in outside_row_problems(
+          oline.replace("host_src=mac", "host_src=assumed"), sheet=sh, maint_path=mp)[0]))
     c("two logins on one machine are counted and not judged, so the ledger stays clean and the "
       "situation is visible",
       lp4 == [] and len(rows4) == 2
@@ -2534,8 +2596,10 @@ def main(argv=None):
             print("  REFUSED " + x)
         people = sorted({str(r.get("by") or "") for r in rows})
         hosts = sorted({str(r.get("host") or "?") for r in rows})
-        print("outside runs on record: %d row(s), %d login(s), %d machine(s)%s"
+        srcs = sorted({str(r.get("host_src") or "?") for r in rows})
+        print("outside runs on record: %d row(s), %d login(s), %d machine(s)%s%s"
               % (len(rows), len(people), len(hosts),
+                 (" (names from: " + ", ".join(srcs) + ")") if srcs else "",
                  (" -- " + ", ".join(people)) if people else " -- nobody outside has run this yet"))
         # Round 92 measures before it rules: how many logins have answered from the same machine. With
         # no rows there is nothing to measure, and a rule written from nothing is a guess with a

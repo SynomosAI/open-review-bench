@@ -419,3 +419,14 @@ is the machine doing the check — a run on the publishing machine is a dry run 
 wears. `--check-outside-ledger` prints rows, logins and machines, and reports (without refusing) a
 machine that answered under more than one login, because the ledger is still empty and a rule written
 from no data is a guess.
+
+## §93 · Where the name of the machine comes from
+
+`--outside-run` now prints `host=<16 hex> host_src=<registry|mac|platform>`. `host_ident()` takes the
+Windows `MachineGuid` when the system offers one, else the interface's MAC address, else the round-92
+platform digest — and it never raises, so a system that will not answer yields `host_src=platform` and
+the line says so instead of promising otherwise. `--check-outside-row` and `--accept-outside-row`
+refuse `host_src=given` (a name the program was handed) and refuse a source they do not know. The
+ledger summary prints where its names came from. On this machine: registry, `44180f3e98c0e94e`,
+distinct from the fallback `290f8af4ccd78e36`. Self-tests 145 → 149. Still not a proof of distance:
+whatever can read the registry can write any tag.

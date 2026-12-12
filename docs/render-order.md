@@ -2928,3 +2928,41 @@ What this still cannot do: the tag is computed by the same program the row comes
 edits the field can claim another machine. The desk is a filter for the honest mistake — running here
 and calling it outside — not a proof of distance. It is the third time this round has had to say that,
 and saying it again is cheaper than a reader believing the count proves more than it does.
+
+## §93 · The machine's name no longer comes from the program that writes it
+
+Round 92 put the machine in the line and let the machine describe itself; the description was the
+program's own arithmetic over three strings it read itself. That is testimony, not evidence.
+
+This round asks the platform first. On Windows, `HKLM\SOFTWARE\Microsoft\Cryptography\MachineGuid` —
+a value written when the system was installed, readable without running any code in this tree. Failing
+that, the MAC address the kernel reports for an interface; and only when neither answers, the three
+platform strings of round 92.
+
+The source travels with the name, because the three are not worth the same:
+
+| `host_src` | where the name comes from | worth |
+|---|---|---|
+| `registry` | a value the installer wrote before this program existed | the program is reporting, not inventing |
+| `mac` | the interface's own address | weaker: a VM can be cloned, a card replaced |
+| `platform` | the round-92 fallback | the machine did not identify itself, and the reader can see that |
+
+On this machine the two differ, which is the one check that the name is not the fallback wearing a new
+hat: `host=44180f3e98c0e94e` with `host_src=registry`, against the fallback `290f8af4ccd78e36`.
+
+The desk refuses `host_src=given` — a name this program was handed is exactly what the field exists to
+rule out — and refuses any source it does not know. The ledger's summary says where the names came
+from (`names from: registry`), so a count of machines inherits the weakness of its sources instead of
+hiding it.
+
+"Could not get it" is now a result, not a crash: `host_ident()` never raises, and an operating system
+that will not answer produces `host_src=platform`. That is the shape the round asked for — do not
+promise the outside answer, write down which answer you got.
+
+Four new self-tests, 145 to 149: the name is the same twice and its source is one of the three; the
+name did not come from the fallback (or, on a machine that has nothing better, says so); a row saying
+its name was handed to it is refused; a row naming an unknown source is refused.
+
+What this still cannot do: any process that can read the registry can read the same GUID and print
+whatever it likes in the field. What changed is narrower and real — a default run no longer *needs* the
+program to be trusted for this field, and a machine that could not answer says so in the line.
