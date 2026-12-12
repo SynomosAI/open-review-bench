@@ -1,5 +1,5 @@
 {
- "checked_on": "2026-12-12",
+ "checked_on": "2026-12-13",
  "count_disclosure": "173 scripts counted; 134 governed by a requirement; the rest declared out of scope with a reason; 147 counted by panorama.py skip list, which drops uc30 by name",
  "governed_by_a_requirement": 138,
  "note": "134 of 173 scripts are governed by a requirement (136 requirements; the count is the one requirements.py --check prints, not a second count kept by hand); the rest are declared out of scope with a reason. Round 83b added one script, docs/workflow_check.py, bound to R136.",
@@ -653,7 +653,7 @@
    "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
   }
  ],
- "panorama_style_count": 174,
+ "panorama_style_count": 175,
  "requirements": null,
- "scripts_counted": 200
+ "scripts_counted": 201
 }

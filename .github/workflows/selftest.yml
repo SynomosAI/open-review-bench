@@ -207,11 +207,22 @@ jobs:
           # that wrote it. The bytes are printed with their digest so a later commit can carry them
           # without retyping anything: a transcription that can be checked against the digest it
           # printed is not a transcription.
-          python3 - "$RUNNER_TEMP/acc/acceptance_report.json" <<'PY'
+          #
+          # Round 100: the digest was printed for a reader who never came, because there was no command
+          # that took a run and produced the files. `stations/carry.py` is that command, and it can only
+          # carry a pair -- so the markdown is printed here too, under its own tag, with its own digest.
+          # Half a report is not the report: `schema_check.py` reads the markdown, and a json carried
+          # without it would leave the tree describing itself in one format and in another.
+          python3 - "$RUNNER_TEMP/acc/acceptance_report.json" "$RUNNER_TEMP/acc/acceptance_report.md" <<'PY'
           import base64, hashlib, pathlib, sys
-          b = pathlib.Path(sys.argv[1]).read_bytes()
-          print("ORB-REPORT sha256=" + hashlib.sha256(b).hexdigest())
-          print("ORB-REPORT base64=" + base64.b64encode(b).decode())
+          for tag, path in (("ORB-REPORT", sys.argv[1]), ("ORB-REPORT-MD", sys.argv[2])):
+              p = pathlib.Path(path)
+              if not p.exists():
+                  print("no %s at %s, so this half cannot be carried" % (tag, path))
+                  continue
+              b = p.read_bytes()
+              print(tag + " sha256=" + hashlib.sha256(b).hexdigest())
+              print(tag + " base64=" + base64.b64encode(b).decode())
           PY
           else
             echo "no json report: nothing to carry from this run (exit $rc)"

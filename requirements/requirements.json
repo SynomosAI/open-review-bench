@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-12",
+  "checked_on": "2026-12-13",
   "note": "Six requirements, each traced from a goal to a deliverable to a command to a verdict - and each bound to the exact bytes that were reviewed. The binding is the point: the sha256 recorded here is of the file as it was when the requirement was last looked at, so editing one of these files fails the build until someone re-signs it with a reason. A review that survives the reviewed object changing is not a review.",
   "requirements": [
     {
@@ -8104,6 +8104,27 @@
         {
           "on": "2026-12-12",
           "why": "same round, second take: the receipt line was reordered to facts/refused/verdict/gap, because docs/number_check.py reads the substring '1 gap' in 'v1 gap=...' as a claim about how many rows the backlog holds -- and it was right to. The facts and the verdicts are unchanged: selftest still 21/21, the tree still PARTIAL, the drill still PARTIAL on a forged count of forty. Re-taken on the file as it now stands; see receipts/README.md section 99"
+        }
+      ]
+    },
+    {
+      "id": "R154",
+      "outcome": "O4",
+      "deliverable": "stations/carry.py",
+      "command": "python3 stations/carry.py --selftest",
+      "requirement": "The gate against a stale battery has had two exits since round 21: carry the run's report into the tree, or register the station as waiting. The second exit is honest and was also the only one anybody took, because carrying meant retyping a fifty-kilobyte file nobody could check, while the workflow had been printing the report's bytes and their digest for a dozen rounds for a reader who never came. stations/carry.py is that reader: it takes a run's log, takes the last report the log prints, decodes it, rehashes it and compares the hash with the digest printed on the line above, then refuses unless the report names this run, says tree_dirty false, comes from refs/heads/main, names a commit this repository has that sits behind HEAD, carries the markdown half as well as the JSON, and answers every station acceptance.py asks of a CI run -- that list read out of the source, so carrying can never be cheaper than answering. Every refusal prints one receipt line, so a reader who keeps the line keeps the reason.",
+      "review_scope": "selftest 15/15: a log that prints both halves with their digests is carried; bytes that do not hash to the digest beside them refused with both digests quoted; a log with no report line refused rather than carried as nothing; a report naming another run refused; a report written over a dirty tree refused; a report from a branch that is not main refused; a report naming a commit this repository does not have refused; a commit that is not behind HEAD refused; a report answering fewer stations than this tree asks refused in the words 'must not be cheaper than answering' with the missing station named; a log without the markdown half refused; markdown bytes that do not match their digest refused; markdown that does not name the run the JSON names refused as two files that are not one report; bytes that decode but are not JSON refused; the receipt naming run, commit, station count and both digests; and the station list read from the source with the CI-only guard honoured. On a real run: 48994497121 -- the log is read, the JSON digest verified, the run id matched, the commit found behind HEAD, seventy-two stations counted as answered -- and then refused, because that run predates the markdown half.",
+      "task": "make 'carry the run's report' a command that refuses everything it cannot check, so the gate's honest exit stops being the expensive one",
+      "status": "done",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine: selftest 15/15, one real run read through the GitHub API and refused by name for the missing half, and the acceptance station that requires the workflow to print both halves and the tool to refuse a shorter report",
+      "verified_on": null,
+      "reviewed_on": "2026-12-13",
+      "sha256": "ecdb4b14d0a9e7767272fe565f0e172acec22761672a5f67892807070acd22b9",
+      "history": [
+        {
+          "on": "2026-12-13",
+          "why": "registered with the seven refusals, the ask-list read from the source, and the station that fails if the workflow stops printing both halves or the tool starts accepting a report that answers fewer stations"
         }
       ]
     }

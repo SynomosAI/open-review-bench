@@ -1028,3 +1028,12 @@ the sentence the backlog prints -- and which returns `PARTIAL`, not `PASS`, when
 the bytes it was given. `PARTIAL` exits 3 and its receipt says `count=not-in-these-bytes`. A dispute about
 an age can now be filed against something a stranger can run, and the answer will be one of three words
 rather than two.
+### §100 · A report a stranger can carry, and a shorter one that is refused
+
+The gate against a stale battery has two exits, and the second one -- writing the station down as
+waiting -- was taken twice in round 99 because carrying meant retyping a file nobody could check.
+`stations/carry.py --run <id>` now reads the bytes and digests the workflow has been printing all
+along, and refuses a report that names another run, a dirty tree, a branch other than main, a commit
+this repository does not have or that sits ahead of HEAD, a log carrying only the JSON half, or --
+the clause that makes it a gate -- a report answering fewer stations than `acceptance.py` asks of a
+CI run. Carrying must not be cheaper than answering, or a new station stops being asked.

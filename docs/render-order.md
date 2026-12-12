@@ -3203,3 +3203,59 @@ shipping a greener line.
 That an old finding is wrong -- only that it is old. Three of those sentences are printed by the tool
 itself, in the block after the facts, because a limit a reader has to discover is a limit that will be
 mistaken for a pass.
+
+## §100 · A report somebody else can carry
+
+The gate has had two exits since round 21: carry the run's report into the tree, or write the station down
+as waiting. Round 99 took the second exit twice in one round, and the reason is not laziness. Carrying
+meant retyping a fifty-kilobyte JSON that nobody could check, so the only honest thing to do with a
+laptop was to admit the gap. The workflow had been printing the report's bytes and their digest for a
+dozen rounds -- the comment beside that block says "a transcription that can be checked against the
+digest it printed is not a transcription" -- and no command read them back. A digest printed for a reader
+who never comes is a decoration.
+
+`stations/carry.py` is that reader. `--run <id>` fetches a run's log, takes the last report the log
+prints, decodes it, hashes it, and compares the hash with the digest printed on the line above. Then it
+refuses unless every one of these holds: the report names **this** run; `tree_dirty` is `false`; the ref
+is `refs/heads/main`; the tested commit exists in this repository; that commit is behind HEAD; and the
+report answers **every** station `acceptance.py` asks of a CI run, read out of the source and not out of
+a report.
+
+That last clause is the one that makes the tool a gate rather than an errand. Without it, "carry the
+report" would be cheaper than answering the station that was added, and the pressure that produced round
+21 -- a battery that grows while the archived report does not -- would return through the new door. With
+it, carrying a report is only possible after a run has answered everything, so the shortcut and the long
+way arrive at the same place.
+
+**The half that was missing.** The workflow printed the JSON only. `schema_check.py` reads the markdown,
+so a tree with a carried JSON and a stale markdown would describe itself in one format and contradict
+itself in another. This round added `ORB-REPORT-MD sha256= / base64=` beside the existing pair, and the
+tool refuses a log that carries one half: half a report is not the report.
+
+**On a real run, before it could be used.** The green run 48994497121 carries the JSON and no markdown,
+because it predates the workflow change. Run against it, the tool reads the log, verifies the JSON's
+digest, matches the run id, finds the commit behind HEAD, counts seventy-two stations answered -- and then
+refuses, naming the missing half:
+
+```
+REFUSED (1):
+ - this log prints no markdown report: without ORB-REPORT-MD sha256= / base64= the two files cannot be
+   carried together, and half a report is not the report
+orb-report-carry v1 run=48994497121 commit=none stations=0 json=none md=none refused=1 verdict=REFUSED
+```
+
+The receipt is the point: a refusal prints its own line, so a reader who keeps the line has the reason
+and not only the absence.
+
+**The gate.** A new station, "a run's report can be carried into the tree, and a shorter one cannot",
+runs the tool's fifteen self-checks, requires the workflow to print both halves under their own tags,
+requires the tool not to import the network at module scope -- a saved log must be readable offline --
+and then feeds it two real files: a report answering two stations this tree does not ask, which must be
+refused in the words "must not be cheaper than answering", and a log with the markdown half removed,
+which must be refused by name.
+
+**What this still cannot say.** That the run was green -- the report carries statuses, and carrying does
+not read them; a red run's report can be carried, and the station count would still rise. That the log
+was not edited between the run and the carry -- the digest covers the bytes, not the transport. And that
+the commit it names is the one CI actually checked out, beyond what the binding block says about itself.
+Those three limits are printed by the tool in its refusals, not summarised here as reassurance.

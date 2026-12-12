@@ -491,3 +491,12 @@ one report ships, six were claimed -- so the receipt carries the number and the 
 reached in the same line. A receipt that dropped that field would be a shorter, greener, less true
 sentence, and the drill that produced it (count raised to forty with the page rewritten) is kept in the
 self-test so the tool cannot quietly regress to two words.
+## §100 · The receipt a refusal prints
+
+Carrying a run's report is now a command, and the command refuses more often than it carries. Every
+refusal prints one line -- `orb-report-carry v1 run=... commit=... stations=... json=... md=...
+refused=N verdict=REFUSED` -- so that a reader who keeps the line keeps the reason, not only the
+absence. The same line with `verdict=CARRIED` is what a successful carry leaves behind: the run, the
+commit it named, how many stations it answered, and the digest of each of the two files written into
+the tree. Neither line is a claim that the run was green; that is in the report's statuses, which
+carrying does not read.

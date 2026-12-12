@@ -3952,6 +3952,84 @@ def s_gap_age():
     return ok, note, {}
 
 
+def s_report_carry():
+    """Can the report a run printed be carried into the tree, or only retyped?
+
+    Round 21's shape is a report in the tree that describes an older battery, and the gate against it
+    has two exits: carry the run's report, or write the station down as waiting. Round 99 took the
+    second twice in one round, because carrying meant retyping a file nobody could check -- the bytes
+    were printed with their digest for a reader who never came. `stations/carry.py` is the command that
+    reads them back, and this station is what keeps it from becoming a shortcut: it must refuse a report
+    that answers fewer stations than this tree asks, or carrying becomes the way a new station stops
+    being asked. It also must not need the network to read a saved log, and the workflow must print both
+    halves, or the half a stranger cannot carry is the half nobody carries.
+    """
+    import tempfile
+    tool = os.path.join("stations", "carry.py")
+    a = run([PY, tool, "--selftest"])
+    sm = re.search(r"carry self-test (\d+)/(\d+)", a["out"] or "")
+    ok = a["rc"] == 0 and bool(sm) and sm.group(1) == sm.group(2)
+    note = "self-test %s/%s" % (sm.group(1) if sm else "?", sm.group(2) if sm else "?")
+
+    wf = open(os.path.join(".github", "workflows", "selftest.yml"), encoding="utf-8").read()
+    pair = '("ORB-REPORT", sys.argv[1]), ("ORB-REPORT-MD", sys.argv[2])'
+    if pair not in wf or '" sha256="' not in wf or '" base64="' not in wf:
+        ok, note = False, ("the workflow does not print both halves under their own tags with a digest "
+                           "each, so the markdown half cannot be carried")
+
+    if ok:
+        src = open(tool, encoding="utf-8").read()
+        here = src.index("def read_log(")
+        if "import urllib.request" in src[:here]:
+            ok, note = False, "the carry tool imports the network at module scope, so a saved log cannot be read offline"
+
+    if ok:
+        tmp = tempfile.mkdtemp()
+        try:
+            head = run(["git", "rev-parse", "HEAD"])["out"].strip() or "0" * 40
+            report = {"schema": "orb.acceptance/2", "total": 2,
+                      "binding": {"run_id": "777", "tested_commit_sha": head, "tree_dirty": False,
+                                  "ref": "refs/heads/main"},
+                      "stations": [{"station": "a question", "status": "PASS"},
+                                   {"station": "another question", "status": "PASS"}]}
+            body = json.dumps(report, indent=1).encode("utf-8")
+            md = b"# report\n\nwritten by run 777\n"
+
+            def log(sha=None, mdd=None, with_md=True):
+                lines = ["ORB-REPORT sha256=" + hashlib.sha256(body).hexdigest(),
+                         "ORB-REPORT base64=" + base64.b64encode(body).decode()]
+                if with_md:
+                    lines += ["ORB-REPORT-MD sha256=" + (mdd or hashlib.sha256(md).hexdigest()),
+                              "ORB-REPORT-MD base64=" + base64.b64encode(md).decode()]
+                return "\n".join(lines) + "\n"
+
+            good = os.path.join(tmp, "good.log")
+            open(good, "w", encoding="utf-8", newline="\n").write(log())
+            out = os.path.join(tmp, "out")
+            os.makedirs(out)
+            # The station's own two stations are not in the fixture, so the tool must refuse it here --
+            # which is the refusal this station exists for, and it proves the ask-list is read live.
+            bare = run([PY, tool, "--run", "777", "--from-log", good, "--out", out, "--write"])
+            if bare["rc"] == 0:
+                ok, note = False, "the carry tool accepted a report that answers two stations this tree does not ask"
+            elif "must not be cheaper than answering" not in (bare["out"] or ""):
+                ok, note = False, "the refusal does not say why carrying must not be cheaper than answering"
+
+            # The same log with the markdown half removed must be refused by name.
+            half = os.path.join(tmp, "half.log")
+            open(half, "w", encoding="utf-8", newline="\n").write(log(with_md=False))
+            h = run([PY, tool, "--run", "777", "--from-log", half, "--out", out])
+            if h["rc"] == 0 or "no markdown report" not in (h["out"] or ""):
+                ok, note = False, "a log with only half the report was not refused by name"
+
+            if ok:
+                note += "; a log without its markdown half is refused by name; a report answering fewer " \
+                        "stations than this tree asks is refused in those words"
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    return ok, note, {}
+
+
 def s_converge():
     """Is the order the derived files are rendered in written down, or remembered?
 
@@ -4227,6 +4305,7 @@ def main(argv=None):
     station("one entry can be proved to a stranger who does not hold the ledger", s_merkle_ledger)
     station("the order the derived files are rendered in is written down, not remembered", s_converge)
     station("an age can be recomputed, and the count it cannot reach is printed", s_gap_age)
+    station("a run's report can be carried into the tree, and a shorter one cannot", s_report_carry)
     if not a.ci:
         station("pinned theory texts", s_pins)
 
