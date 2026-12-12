@@ -124,6 +124,9 @@ NOT_A_RENDER = {
     "validity/quality.py": "step: quality",
     "converge.py": "the plan is not a step in itself; it names the report only to look for readers "
                    "like this one",
+    "stations/carry.py": "it moves the report a workflow already wrote into the tree, byte for byte, and "
+                         "rewrites nothing: a transport is not a render, and the moment it reshaped the "
+                         "bytes the digest it checks would stop matching them",
 }
 
 
