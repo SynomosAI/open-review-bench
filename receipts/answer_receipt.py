@@ -1056,6 +1056,14 @@ def check_tree(zip_path, drop=None, ask=True, fetch=None, repo=DEFAULT_REPO):
     if rp:
         return (out + rp, facts)
     keep = [p for p in (drop if drop is not None else ARCHIVE_EXCLUDED)]
+    # Two numbers, and they are not the same number: the commit's own tree hash (what
+    # `git rev-parse <commit>^{tree}` prints, and what a reader can check by hand) and the hash of that
+    # tree with the record files taken out -- the only one a copy without those files can equal.
+    facts["whole"] = _tree_of(remote)
+    if facts["named"] and facts["named"] != facts["whole"]:
+        out.append("the note in the archive names commit %s and says its tree is %s, and GitHub says "
+                   "that commit's tree is %s: the file was not packed from the commit it names"
+                   % (commit[:8], facts["named"][:16], facts["whole"][:16]))
     remote = {p: v for p, v in remote.items() if p not in keep}
     facts["remote"] = _tree_of(remote)
     if facts["remote"] == facts["here"]:
@@ -1828,7 +1836,7 @@ def selftest():
         z.writestr("a.txt", "one\n")
         z.writestr("d/b.txt", "two\n")
         z.writestr("publish/inventory.json",
-                   json.dumps({"files": 3, "commit": "c" * 40, "tree": "t" * 40}))
+                   json.dumps({"files": 3, "commit": "c" * 40}))
     here, badread = archive_files(zt)
     c("an archive reads into {path: (mode, blob sha)} with no checkout and no git",
       badread == [] and len(here) == 3 and set(here) == {"a.txt", "d/b.txt",
@@ -1837,8 +1845,7 @@ def selftest():
     os.makedirs(os.path.join(gd, "d"), exist_ok=True)
     os.makedirs(os.path.join(gd, "publish"), exist_ok=True)
     for rel, body in (("a.txt", "one\n"), ("d/b.txt", "two\n"),
-                      ("publish/inventory.json", json.dumps({"files": 3, "commit": "c" * 40,
-                                                             "tree": "t" * 40}))):
+                      ("publish/inventory.json", json.dumps({"files": 3, "commit": "c" * 40}))):
         io.open(os.path.join(gd, rel.replace("/", os.sep)), "w", encoding="utf-8",
                 newline="").write(body)
     git_bin = shutil.which("git")
@@ -1912,6 +1919,15 @@ def selftest():
       "fallback is named in the facts rather than passed off as the archive's own word",
       got == "" and gp == [] and facts["source"] == "census" and probs != [])
 
+    probs, facts = check_tree(zt, fetch=listing(listed))
+    c("the commit's own tree hash and the same tree with the record files removed are reported as two "
+      "different numbers, because a reader's `git rev-parse` gives the first and only the second can "
+      "equal a copy that cannot carry those files",
+      facts.get("whole") and facts["remote"] and facts["whole"] != facts["remote"])
+    probs, _f = check_tree(zs, fetch=listing(listed))
+    c("a note that names a commit and a tree that is not that commit's tree is refused before the "
+      "files are compared, so a forgery has to agree with GitHub about the tree before its content "
+      "is even looked at", any("not packed from the commit it names" in x for x in probs))
     for name, ok in checks:
         print("  %s %s" % ("ok  " if ok else "FAIL", name))
     print("answer receipt reader self-test %d/%d" % (sum(1 for _n, ok in checks if ok), len(checks)))
@@ -2020,11 +2036,15 @@ def main(argv=None):
         print("the tree you hold: %d file(s), tree %s"
               % (facts["files"] or 0, (facts["here"] or "?")[:16]))
         if not facts["asked"]:
-            print("GitHub was not asked in this run, so this is a number for you to compare, not a "
-                  "pass: `git -C <checkout> rev-parse <commit>^{tree}` is the other side of it")
+            print("GitHub was not asked in this run, so this is a number to compare rather than a "
+                  "pass -- and it is not `git rev-parse <commit>^{tree}` either: your copy is missing "
+                  "the two record files, so the two numbers cannot be equal and only this program "
+                  "can take the two files out of the other side")
         elif not problems:
             print("the tree you hold is the tree GitHub serves at the commit it names, less the two "
-                  "record files an archive cannot carry")
+                  "record files an archive cannot carry\n  that commit's tree is %s; with the two "
+                  "record files removed it is %s, and your files hash to that"
+                  % ((facts.get("whole") or "?")[:16], (facts["remote"] or "?")[:16]))
         return 0 if (facts["asked"] and not problems) else 1
     if a.check_dual:
         problems, line, unchecked = check_dual()

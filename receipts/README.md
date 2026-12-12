@@ -373,3 +373,12 @@ renumbered freeze but a freeze on the merged tree, twice, because the loop readi
 after the merge. `outward/shipped-archives.jsonl` carries the census the shipped archive was cut
 from; if that census is `v267` and the tree is `16a7771d`, the reader holding the archive can check
 both without asking us anything.
+
+## §88 · A copy that names a commit can be checked against that commit
+
+An archive built from this round on carries `orb-archive-source v1 commit=<sha> tree=<sha> files=<n>`
+in its zip comment. `receipts/answer_receipt.py --check-tree-against <zip>` reads the copy into git's
+tree hash, asks GitHub for the commit's tree and its listing, and compares. Two numbers come back and
+they differ by design: the commit's own tree includes the two files that record archive checks, and a
+copy cannot carry those, so the number your files match is that tree with those two paths removed.
+`--offline` prints the number and refuses to call it a pass.

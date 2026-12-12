@@ -2647,3 +2647,58 @@ one seat, and the census has to be in the tree it names, so the freeze lands bef
 discovers the collision. What changed is that the cost is now written down where the gate can read
 it: round 86's entry in `GRANDFATHERED` and in `AFTER_CENSUS_EXCUSED` names the collision, and the
 class rule refuses any future round that tries to buy the same quiet with a per-round excuse.
+
+### §88 · The tree in your hands, held against the tree GitHub serves
+
+Every leg before this one held the file against something kept here: a digest in a list we write, a
+census in the tree it names, a copy inside the archive checking itself. None of them answered the
+question a stranger actually has. The digest proves which file it is, not where it came from; the
+copy's own check proves the copy is internally sound, not that its bytes are the bytes the public
+repository has. A careful forger with write access here can make all of it agree.
+
+`--check-tree-against ZIP` compares content instead of claims. The archive is read into git's own
+tree hash — `sha1("blob <n>\0" + bytes)` per file, then `sha1("tree <n>\0" + entries)` up the
+directories, with a directory sorted as `name/` but written as `name`, which is the one place this
+is easy to get wrong and the self-test compares it against `git write-tree` rather than against our
+own arithmetic. GitHub is then asked two things: which tree its commit has, and what that tree
+contains. The listing is turned into the same hash and the numbers are compared.
+
+Four things this round had to learn before it could print a verdict.
+
+- **A claim cannot live inside the tree it is about.** The first version read the commit from
+  `publish/inventory.json`, which is the census commit — not the commit the bytes were packed from,
+  and those are two different commits in every round. Run against round 87's real archive it
+  refused, and it was right: two files differed, `publish/inventory.json` and one more. So
+  `--make-archive` now writes `orb-archive-source v1 commit=… tree=… files=…` into the **zip
+  comment**, outside the tree, and the check reads the note from there. An archive made before this
+  round has no note, falls back to the census, and is refused rather than trusted — drill 4.
+- **Two numbers, and they are not the same number.** `git rev-parse <commit>^{tree}` gives
+  `d6566fd6…` for the commit round 87 shipped; the copy in a reader's hands can never hash to that,
+  because an archive cannot carry the two files that record its own check. What it can equal is that
+  tree with those two paths removed: `c229b9e5…`. The verdict prints both and says which one your
+  files match, so nobody is invited to compare the wrong pair.
+- **A note has to agree with GitHub before it is believed.** `tree=` in the comment is held against
+  the tree GitHub reports for the named commit; a note that names one commit and another commit's
+  tree is refused before a single file is compared (drill 2). A forger who gets that far still has
+  to make the content agree.
+- **Being unable to ask is a refusal, not a pass.** No network, a 404, or a truncated listing all
+  end the run with a refusal that says the comparison was not made. `--offline` prints the hash and
+  says in the verdict line that a number to compare is not a pass.
+
+Drills, all against the real round-87 archive rebuilt from `413a2473`:
+
+| # | what was done | verdict |
+|---|---|---|
+| 0 | nothing | passes: `c229b9e5` on both sides |
+| 1 | one byte changed inside `README.md` | refused, names `README.md`, `ec2690be` against `c229b9e5` |
+| 2 | note patched to name `95dbaa0e` with a zeroed `tree=` | refused: the note is not consistent with GitHub |
+| 3 | note patched to name `95dbaa0e` **with its real tree** | **passes** |
+| 4 | note stripped, as in any archive before this round | refused: falls back to the census commit, two files differ |
+
+Drill 3 is the bound, and it is worth stating plainly: `413a2473` and `95dbaa0e` differ only in
+`outward/shipped-archives.jsonl` and `outward/archive-checks.jsonl`, the two files an archive cannot
+carry, so after removing them the two commits are the same tree and no content check can tell them
+apart. The check is therefore a statement about **the commit's tree with the two record files
+removed** — it pins the code, the documents and every other file in the copy to what GitHub serves,
+and it cannot pin which of two commits that differ only in those two files was packed. Naming a
+commit is still worth doing, because it makes the claim falsifiable; it just is not the whole claim.

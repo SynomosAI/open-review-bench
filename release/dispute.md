@@ -919,3 +919,11 @@ that never met until the merge. When a reader finds two census commits behind on
 reading is: the count is right, the round is not, and the tree that shipped is the merged one. The
 record says which collision, which commits and which paths, and `loop --check` now refuses a round
 that tries to answer a collision with an excuse instead of a merge.
+
+### §88 · When a copy says which commit it is, you can hold it to that
+
+A dispute about provenance used to end at "the digest matches the list". Now a copy that carries
+`orb-archive-source v1` in its zip comment can be held against GitHub's own tree for the commit it
+names: `--check-tree-against <file>`. The refusal names the file that differs. One bound is written
+into the section and the drills: the comparison runs with the two record files removed, so two
+commits that differ only in those files are indistinguishable, and a copy from either passes.
