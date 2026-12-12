@@ -3,7 +3,7 @@
  "recorded_on": "2026-12-12",
  "from_country": "CN",
  "written_by": "the maintainer, by reading the tree with crossborder.py --scan rather than by reciting a policy",
- "note": "One row per place in this tree that can send or receive bytes over a network. The rows were found by scanning, not by remembering: `python crossborder/crossborder.py --scan` lists fifteen sites on this commit, and --check refuses any site that no row claims, so a new network call cannot arrive quietly. A destination country of `unknown` is a record of not knowing, not a placeholder: the competitor pages are named at run time in competitors/, and nobody here can say which country serves them.",
+ "note": "One row per place in this tree that can send or receive bytes over a network. The rows were found by scanning, not by remembering: `python crossborder/crossborder.py --scan` lists eighteen sites on this commit, and --check refuses any site that no row claims, so a new network call cannot arrive quietly. A destination country of `unknown` is a record of not knowing, not a placeholder: the competitor pages are named at run time in competitors/, and nobody here can say which country serves them.",
  "flows": [
   {
    "id": "FLOW-01",
@@ -350,6 +350,31 @@
    "frequency": "on demand, when a reader runs --check-tree-against; never in CI",
    "log": "the verdict line prints the commit, the tree GitHub reported and the tree the copy hashes to; the run is the reader's own and leaves no file here",
    "retention_at_recipient": "GitHub's ordinary API logs; this repository keeps no copy of the response",
+   "border": "cross"
+  },
+  {
+   "id": "FLOW-14",
+   "what": "a report carried out of a run's log: the run's job log, read and kept here",
+   "direction": "read",
+   "sites": [
+    "stations/carry.py"
+   ],
+   "destinations": [
+    {
+     "host": "api.github.com",
+     "country": "US",
+     "party": "GitHub, Inc."
+    }
+   ],
+   "data": [
+    "a run id and a job id, in the URL path",
+    "a token from the environment, in an Authorization header; it is dropped when GitHub redirects the log to storage, so the storage host is asked without it"
+   ],
+   "purpose": "the report a run prints is the only thing that can say what that run answered; carrying it into the tree by asking GitHub for the log is what makes the cheap exit of the preflight door cost one command instead of a hand retype",
+   "basis": "the repository is public and the run ids are already published; the call reads a run's own log and writes nothing at the far end, and the token is the reader's own, never kept here",
+   "frequency": "on demand, when a reader runs --run or --job; never in CI",
+   "log": "the receipt prints run=, commit=, the station count and the sha256 of each half it carried; the carried files are named on the command line, and nothing is written unless --write is given",
+   "retention_at_recipient": "GitHub's ordinary API logs; this repository keeps no copy of the response beyond the report it carried",
    "border": "cross"
   }
  ]

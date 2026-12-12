@@ -3638,7 +3638,8 @@ def s_crossborder():
     got["selftest"] = s["rc"] == 0
 
     ok = all(got.values())
-    note = ("7 rows over 11 scanned sites, 5 cross a border, 1 into an unknown country, 1 loopback; "
+    note = ("14 rows over 18 scanned sites, 10 cross a border, 3 into a country nobody here can name, "
+            "1 loopback; "
             "an undeclared site, a row with no site, a site claimed twice, a site not in the tree, a "
             "destination with no country, an unknown country with no reason, a border typed instead "
             "of computed, a conclusion in the basis, a read row whose site can write, a write row "
