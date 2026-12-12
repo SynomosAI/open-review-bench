@@ -3122,6 +3122,5 @@ The drill: `raise RuntimeError("drill: this check never ran")` inserted into `c_
 `--write` and `--check`. The headline read `8 of 10 checks pass; 2 open finding(s), 1 of them P0;
 1 check(s) raised and measured nothing`; the registry carried `GAP-76F1D8 / P0 / BROKEN` with a remedy
 that says the sentence has never been tested; `--check` exited 1 naming the row; the file was restored
-byte-identical (`restored bytes identical: True`) and the run went back to `10 check(s), 1 gap(s);
-0 problem(s)`. Self-test 7 → 12.
+byte-identical (`restored bytes identical: True`) and the run went back to `10 check(s), one gap, 0 problem(s)`. Self-test 7 → 12.
 

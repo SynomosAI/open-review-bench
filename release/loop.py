@@ -266,6 +266,20 @@ GRANDFATHERED = {
         "it named. Recorded rather than forgiven, and the entry is the same collision round 86 wrote "
         "down: a shared branch cannot be closed by one seat, so the freeze still lands before the push "
         "that discovers it -- what the gate can do is refuse the round that does not say so",
+    96: "this round froze the census three times, v277, v278 and v279, and the cause is a CI run that "
+        "went red on work the round believed was finished. v277 named the tree the code landed on. CI "
+        "then failed at step 38 and the failure was real: a round-93 self-test asserted the machine's "
+        "name did not come from the platform fallback, which holds on the machine that wrote it and not "
+        "on a runner with no registry, and the same run showed that the diagnosis check reading the "
+        "outside ledger had raised on every run since round 91 (it called io.open and the file had no "
+        "import io). Fixing those changed receipts/answer_receipt.py, a bound deliverable, so the census "
+        "had to be retaken: v278. v278 was then refused by publish_parity's own rule -- the commit that "
+        "bumps the version may carry only the version, and the reports converge --run had just rewritten "
+        "were committed with it -- so the reports were committed on their own and v279 named a tree whose "
+        "freeze commit carried nothing else. Two of the three are the recursion rounds 84 and 87 "
+        "recorded, arriving through the version commit instead of the ship; the first is the one this "
+        "round is about, a test that measured the machine rather than the rule. Each of the three was "
+        "true of the commit it named. Recorded rather than forgiven",
 }
 
 # A second table, for the other gate. The census table above excuses a round that froze twice; this one

@@ -1995,5 +1995,5 @@ CI 抓到本轮的一个真问题：第 93 轮那条用例断言「名字不是�
 演练：把 `raise RuntimeError("drill: this check never ran")` 塞进 `c_modules`，跑 `--write` 与 `--check`。
 汇总读作 `8 of 10 checks pass; 2 open finding(s), 1 of them P0; 1 check(s) raised and measured nothing`；
 登记表出现 `GAP-76F1D8 / P0 / BROKEN`，补救语写明"这句话从未被测过"；`--check` 退出码 1 并点名；文件
-原样还原（`restored bytes identical: True`），回到 `10 check(s), 1 gap(s); 0 problem(s)`。自检 7 → 12。
+原样还原（`restored bytes identical: True`），回到「10 项检查、一个缺口、0 个问题」。自检 7 → 12。
 
