@@ -8,7 +8,7 @@ Measured on 2026-12-12, from `python complexity/complexity.py --check`. This pag
 | covered by at least one requirement | 55 |
 | covered by no requirement (in the debt register) | 68 |
 | core (three or more requirements depend on them) | 8 |
-| requirements | 142 |
+| requirements | 143 |
 
 ## Core modules, and the interface that may not drift
 
