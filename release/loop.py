@@ -173,6 +173,16 @@ GRANDFATHERED = {
         "round 60's shape with the disagreement found outside the machine instead of inside it, and the "
         "honest act is the same: freeze again and say that the first local run could not have seen it, "
         "because no local step reads the same rule the CI step reads",
+    86: "this round froze the census twice in the history that shipped, and neither freeze was a second "
+        "attempt at the first. v263 at cbd6b477 was taken here; the line then continued on origin without "
+        "this branch, fifty commits of another seat's work that ended in its own census -- also numbered "
+        "v264 -- and a pull request merge. Merging that line in round 87 put a second census and a merge "
+        "commit behind round 86's freeze, so the count is right about the commits and wrong about the "
+        "round. This is round 69's cause and round 76's cause once more: the branch is shared, a census "
+        "must be in the tree it names, and therefore lands before the push that discovers the collision. "
+        "The numbering collision is the part that was not foreseen by either line: two seats can take the "
+        "same census number from the same parent, and only the merge makes that visible. Recorded rather "
+        "than forgiven, and round 87 pays for it by freezing after the merge instead of before",
     76: "this round froze the census three times and the count says five, and the two numbers are different "
         "facts. v239 at 2dc8eb6d named 728 files; the other seat then pushed twenty-six commits to main, so "
         "the merge tree was a different tree and v240 at 583dfb6a named 737; it pushed again -- its own "
@@ -322,6 +332,14 @@ AFTER_CENSUS_EXCUSED = {
     # commits behind its census, it froze the census once, and it went unjudged because the counter could
     # not see the round at all. That is the after-census gate's business, not this one's, so the entry
     # lives below and not here -- the mistake round 51 paid for.
+    86: "three commits sit behind this round's census and none of them is round 86's work. They are the "
+        "other seat's line, which continued on origin while this branch stood still, and the pull request "
+        "merge that joined it: 3cdcf264 changed nothing this gate can read, which is what a merge commit "
+        "looks like from inside. The class rule above refuses them, correctly -- they do touch other "
+        "paths, in commits this branch was not the author of -- so the exception has to be written per "
+        "round, which is the shape round 69 and round 68 already take. What round 87 owes is the merge, "
+        "the census taken on the merged tree, and the fact that the merged tree is the one the archive "
+        "was cut from",
     68: "thirteen commits sit behind this round's census and none of them is round 68's work. They are "
         "the owner's pull requests #40-#44, squash-merged to origin and pushed there between round 68's "
         "last commit and round 69's first: 'feat witness (#40)', 'feat audit5 (#41)', 'feat pccp monitor "

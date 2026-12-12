@@ -6064,7 +6064,7 @@
       "verification_method": "own run, single operator, this machine: 16/16 self-checks; the real receipt from the round-73 run read twice -- with `--actor someone-else` it passes seven of seven and is recorded `outside`, with `--actor zhaoxinghua09-cell` the same line is refused on the seventh check and recorded `own dry run`. No receipt from anyone else exists, `outward/answer-receipts.jsonl` is zero bytes, and nothing in this round is outside evidence: it is the door, not the first person through it",
       "verified_on": "2026-12-10",
       "reviewed_on": "2026-12-12",
-      "sha256": "e2fd3c05a3fe9a39c7fb368fb6fabac8f86449f15e1ab85264e620259530abcd",
+      "sha256": "f24ec0bf5e12824ce89552fa6d988b730c9feea0788a4a3972edb56577cd4933",
       "history": [
         {
           "on": "2026-12-10",
@@ -6109,6 +6109,10 @@
         {
           "on": "2026-12-12",
           "why": "the reader's check gained a second leg that trusts nothing in the record (the copy inside judges itself, both doctored runs refused) and --no-self-check to remove it; self-test 106 to 111. The behaviour these requirements describe is unchanged"
+        },
+        {
+          "on": "2026-12-12",
+          "why": "the file gained main's utf-8 decode on its two git calls, and the round's second leg was written above it. The sentence this requirement makes is unchanged; the bytes are, so the binding is renewed against the committed blob rather than left pointing at an older one"
         }
       ]
     },
@@ -6125,7 +6129,7 @@
       "verification_method": "own run, single operator, this machine: 69/69 self-checks; the shipped ledger read back with `--check-ledger` prints `0 rows -- no receipt from anyone has arrived; the list's history has 1 digest(s), read from git (read from git log in this working copy)`; in a copy with no `.git` anywhere it prints the same zero rows naming the published list and exits 0; in a copy with no `.git` and the published file removed it prints `neither source` and exits 0; in a temporary repository whose list was edited after the last commit it prints one BROKEN line naming the digest on disk and exits 1. No outside receipt exists, so no row of this ledger has been written by anyone but those fixture runs, and the refusal paths are exercised only by fixtures the maintainer wrote",
       "verified_on": "2026-12-10",
       "reviewed_on": "2026-12-12",
-      "sha256": "e2fd3c05a3fe9a39c7fb368fb6fabac8f86449f15e1ab85264e620259530abcd",
+      "sha256": "f24ec0bf5e12824ce89552fa6d988b730c9feea0788a4a3972edb56577cd4933",
       "history": [
         {
           "on": "2026-12-10",
@@ -6166,6 +6170,10 @@
         {
           "on": "2026-12-12",
           "why": "the reader's check gained a second leg that trusts nothing in the record (the copy inside judges itself, both doctored runs refused) and --no-self-check to remove it; self-test 106 to 111. The behaviour these requirements describe is unchanged"
+        },
+        {
+          "on": "2026-12-12",
+          "why": "the file gained main's utf-8 decode on its two git calls, and the round's second leg was written above it. The sentence this requirement makes is unchanged; the bytes are, so the binding is renewed against the committed blob rather than left pointing at an older one"
         }
       ]
     },
@@ -6182,7 +6190,7 @@
       "verification_method": "own run, single operator, this machine: 69/69 self-checks; `--write-history` against this tree writes 1 version (fbc4e1498bf2, 2026-12-10, sha256:5842965a3a9b7303) and exits 0; `--check-history` prints `current -- the published list matches git, newest first`; run in a copy with the `.git` directory removed, the plain `--check-ledger` reaches the published list by itself, prints the zero rows and names that file as its source. No outside receipt exists, so nothing here is outside evidence",
       "verified_on": "2026-12-10",
       "reviewed_on": "2026-12-12",
-      "sha256": "e2fd3c05a3fe9a39c7fb368fb6fabac8f86449f15e1ab85264e620259530abcd",
+      "sha256": "f24ec0bf5e12824ce89552fa6d988b730c9feea0788a4a3972edb56577cd4933",
       "history": [
         {
           "on": "2026-12-10",
@@ -6223,6 +6231,10 @@
         {
           "on": "2026-12-12",
           "why": "the reader's check gained a second leg that trusts nothing in the record (the copy inside judges itself, both doctored runs refused) and --no-self-check to remove it; self-test 106 to 111. The behaviour these requirements describe is unchanged"
+        },
+        {
+          "on": "2026-12-12",
+          "why": "the file gained main's utf-8 decode on its two git calls, and the round's second leg was written above it. The sentence this requirement makes is unchanged; the bytes are, so the binding is renewed against the committed blob rather than left pointing at an older one"
         }
       ]
     },
@@ -6239,7 +6251,7 @@
       "verification_method": "own run, single operator, this machine: 69/69 self-checks; `--check-ledger` in this tree prints `read from git`; the same program copied into a directory holding only `receipts/`, `trust/` and `outward/` with no `.git` prints `read from the published list (git cannot be read here, so the list's history was taken from maintainers-history.json)` and exits 0; delete the published file and it prints `neither source` and exits 0; edit `trust/maintainers.json` in a temporary repository and it prints one BROKEN line and exits 1. No outside run of any of these three exists, so this is same-operator evidence and is recorded as such",
       "verified_on": "2026-12-10",
       "reviewed_on": "2026-12-12",
-      "sha256": "e2fd3c05a3fe9a39c7fb368fb6fabac8f86449f15e1ab85264e620259530abcd",
+      "sha256": "f24ec0bf5e12824ce89552fa6d988b730c9feea0788a4a3972edb56577cd4933",
       "history": [
         {
           "on": "2026-12-10",
@@ -6276,6 +6288,10 @@
         {
           "on": "2026-12-12",
           "why": "the reader's check gained a second leg that trusts nothing in the record (the copy inside judges itself, both doctored runs refused) and --no-self-check to remove it; self-test 106 to 111. The behaviour these requirements describe is unchanged"
+        },
+        {
+          "on": "2026-12-12",
+          "why": "the file gained main's utf-8 decode on its two git calls, and the round's second leg was written above it. The sentence this requirement makes is unchanged; the bytes are, so the binding is renewed against the committed blob rather than left pointing at an older one"
         }
       ]
     },
@@ -6292,7 +6308,7 @@
       "verification_method": "own run, single operator, this machine: 69/69 self-checks; `--check-ledger --both` on this tree prints two readings -- git and the published list -- zero problems each and `0 difference(s); they agree`; in a temporary repository where the published file's newest version was removed it prints one BROKEN line attributed to the published list, one DISAGREE line, and exits 1 (the same fixture the self-test builds); pointed at a copy with no `.git` it prints `one source only: the published list -- there is nothing to compare it with, which is not agreement`. No outside run of any of these exists; recorded as same-operator evidence",
       "verified_on": "2026-12-11",
       "reviewed_on": "2026-12-12",
-      "sha256": "e2fd3c05a3fe9a39c7fb368fb6fabac8f86449f15e1ab85264e620259530abcd",
+      "sha256": "f24ec0bf5e12824ce89552fa6d988b730c9feea0788a4a3972edb56577cd4933",
       "history": [
         {
           "on": "2026-12-11",
@@ -6329,6 +6345,10 @@
         {
           "on": "2026-12-12",
           "why": "the reader's check gained a second leg that trusts nothing in the record (the copy inside judges itself, both doctored runs refused) and --no-self-check to remove it; self-test 106 to 111. The behaviour these requirements describe is unchanged"
+        },
+        {
+          "on": "2026-12-12",
+          "why": "the file gained main's utf-8 decode on its two git calls, and the round's second leg was written above it. The sentence this requirement makes is unchanged; the bytes are, so the binding is renewed against the committed blob rather than left pointing at an older one"
         }
       ]
     },
@@ -6345,7 +6365,7 @@
       "verification_method": "own run, single operator, this machine: 69/69 self-checks; `--check-ledger --both --credential` on this tree prints `orb-ledger-dual v1 rows=0 sources=2 agree=yes git=458f7b2871790cce published=458f7b2871790cce`; `--check-credential` on that exact line refuses nothing and exits 0; the same line with `git=` doctored refuses one field and exits 1; a line claiming `sources=1 agree=yes` is refused on two fields. In a directory with no `.git` the line is `sources=1 agree=n/a published=458f7b2871790cce`, re-derives there with 0 refused, and is refused on three fields when checked in this working copy. No outside run exists; this is same-operator evidence and is recorded as such",
       "verified_on": "2026-12-11",
       "reviewed_on": "2026-12-12",
-      "sha256": "e2fd3c05a3fe9a39c7fb368fb6fabac8f86449f15e1ab85264e620259530abcd",
+      "sha256": "f24ec0bf5e12824ce89552fa6d988b730c9feea0788a4a3972edb56577cd4933",
       "history": [
         {
           "on": "2026-12-11",
@@ -6382,6 +6402,10 @@
         {
           "on": "2026-12-12",
           "why": "the reader's check gained a second leg that trusts nothing in the record (the copy inside judges itself, both doctored runs refused) and --no-self-check to remove it; self-test 106 to 111. The behaviour these requirements describe is unchanged"
+        },
+        {
+          "on": "2026-12-12",
+          "why": "bind to the committed blob that carries main's utf-8 decode; the sentence is unchanged"
         }
       ]
     },
@@ -6398,7 +6422,7 @@
       "verification_method": "own run, single operator, this machine: 69/69 self-checks; `--write-dual` writes `outward/ledger-dual.txt` carrying `orb-ledger-dual v1 rows=0 sources=2 agree=yes git=458f7b2871790cce published=458f7b2871790cce` with its header, and `--check-dual` in this tree prints `current`; the shipped zip extracted into a temporary directory with no `.git` prints `current in this copy's part -- agree, git, sources cannot be checked here`, exit 0. The first attempt at this check printed `STALE` in the archive, which is recorded in the round's documents rather than quietly repaired: the defect was found by running the check on the artifact we ship, which is the only place it could have been found",
       "verified_on": "2026-12-11",
       "reviewed_on": "2026-12-12",
-      "sha256": "e2fd3c05a3fe9a39c7fb368fb6fabac8f86449f15e1ab85264e620259530abcd",
+      "sha256": "f24ec0bf5e12824ce89552fa6d988b730c9feea0788a4a3972edb56577cd4933",
       "history": [
         {
           "on": "2026-12-11",
@@ -6435,6 +6459,10 @@
         {
           "on": "2026-12-12",
           "why": "the reader's check gained a second leg that trusts nothing in the record (the copy inside judges itself, both doctored runs refused) and --no-self-check to remove it; self-test 106 to 111. The behaviour these requirements describe is unchanged"
+        },
+        {
+          "on": "2026-12-12",
+          "why": "bind to the committed blob that carries main's utf-8 decode; the sentence is unchanged"
         }
       ]
     },
@@ -6451,7 +6479,7 @@
       "verification_method": "own run, single operator, this machine: 77/77 self-checks; `--make-archive` wrote 739 files with no `.git`, and `--check-archive` on that file printed 4 facts, 0 refused. The same two commands run in `selftest.yml` on every push. No one outside this machine has run either command",
       "verified_on": null,
       "reviewed_on": "2026-12-12",
-      "sha256": "e2fd3c05a3fe9a39c7fb368fb6fabac8f86449f15e1ab85264e620259530abcd",
+      "sha256": "f24ec0bf5e12824ce89552fa6d988b730c9feea0788a4a3972edb56577cd4933",
       "history": [
         {
           "on": "2026-12-11",
@@ -6480,6 +6508,10 @@
         {
           "on": "2026-12-12",
           "why": "the reader's check gained a second leg that trusts nothing in the record (the copy inside judges itself, both doctored runs refused) and --no-self-check to remove it; self-test 106 to 111. The behaviour these requirements describe is unchanged"
+        },
+        {
+          "on": "2026-12-12",
+          "why": "bind to the committed blob that carries main's utf-8 decode; the sentence is unchanged"
         }
       ]
     },
@@ -6496,7 +6528,7 @@
       "verification_method": "own run, single operator, this machine: 80/80 self-checks; the shipped archive reports 4 facts, 0 refused, and a copy of it with one answer file deleted reports 1 refused. The same commands run in `selftest.yml` on every push. No one outside this machine has run either",
       "verified_on": null,
       "reviewed_on": "2026-12-12",
-      "sha256": "e2fd3c05a3fe9a39c7fb368fb6fabac8f86449f15e1ab85264e620259530abcd",
+      "sha256": "f24ec0bf5e12824ce89552fa6d988b730c9feea0788a4a3972edb56577cd4933",
       "history": [
         {
           "on": "2026-12-11",
@@ -6521,6 +6553,10 @@
         {
           "on": "2026-12-12",
           "why": "the reader's check gained a second leg that trusts nothing in the record (the copy inside judges itself, both doctored runs refused) and --no-self-check to remove it; self-test 106 to 111. The behaviour these requirements describe is unchanged"
+        },
+        {
+          "on": "2026-12-12",
+          "why": "bind to the committed blob that carries main's utf-8 decode; the sentence is unchanged"
         }
       ]
     },
@@ -6537,7 +6573,7 @@
       "verification_method": "own run, single operator, this machine: 86/86 self-checks; the line above was written by `--check-archive --record` on a 739-file archive and the gate reports `current`. The same gate runs in `selftest.yml` on every push. No one outside this machine has run it",
       "verified_on": null,
       "reviewed_on": "2026-12-12",
-      "sha256": "e2fd3c05a3fe9a39c7fb368fb6fabac8f86449f15e1ab85264e620259530abcd",
+      "sha256": "f24ec0bf5e12824ce89552fa6d988b730c9feea0788a4a3972edb56577cd4933",
       "history": [
         {
           "on": "2026-12-11",
@@ -6558,6 +6594,10 @@
         {
           "on": "2026-12-12",
           "why": "the reader's check gained a second leg that trusts nothing in the record (the copy inside judges itself, both doctored runs refused) and --no-self-check to remove it; self-test 106 to 111. The behaviour these requirements describe is unchanged"
+        },
+        {
+          "on": "2026-12-12",
+          "why": "bind to the committed blob that carries main's utf-8 decode; the sentence is unchanged"
         }
       ]
     },
@@ -6603,7 +6643,7 @@
       "verification_method": "own run, single operator, this machine: 95/95 self-checks, and this round's archive was shipped by `--ship-archive`, after which `--check-archive-record` printed `current`. The same gate runs in `selftest.yml` on every push. No one outside this machine has run it",
       "verified_on": null,
       "reviewed_on": "2026-12-12",
-      "sha256": "e2fd3c05a3fe9a39c7fb368fb6fabac8f86449f15e1ab85264e620259530abcd",
+      "sha256": "f24ec0bf5e12824ce89552fa6d988b730c9feea0788a4a3972edb56577cd4933",
       "history": [
         {
           "on": "2026-12-11",
@@ -6620,6 +6660,10 @@
         {
           "on": "2026-12-12",
           "why": "the reader's check gained a second leg that trusts nothing in the record (the copy inside judges itself, both doctored runs refused) and --no-self-check to remove it; self-test 106 to 111. The behaviour these requirements describe is unchanged"
+        },
+        {
+          "on": "2026-12-12",
+          "why": "bind to the committed blob that carries main's utf-8 decode; the sentence is unchanged"
         }
       ]
     },
@@ -6636,7 +6680,7 @@
       "verification_method": "own run, single operator, this machine: 98/98 and 47/47 self-checks; this round's archive was built after the freeze and shipped by `--ship-archive`, which passed the census gate, and `--check-archive-record` then printed `current`. Freezes this round: one",
       "verified_on": null,
       "reviewed_on": "2026-12-12",
-      "sha256": "e2fd3c05a3fe9a39c7fb368fb6fabac8f86449f15e1ab85264e620259530abcd",
+      "sha256": "f24ec0bf5e12824ce89552fa6d988b730c9feea0788a4a3972edb56577cd4933",
       "history": [
         {
           "on": "2026-12-11",
@@ -6649,6 +6693,10 @@
         {
           "on": "2026-12-12",
           "why": "the reader's check gained a second leg that trusts nothing in the record (the copy inside judges itself, both doctored runs refused) and --no-self-check to remove it; self-test 106 to 111. The behaviour these requirements describe is unchanged"
+        },
+        {
+          "on": "2026-12-12",
+          "why": "bind to the committed blob that carries main's utf-8 decode; the sentence is unchanged"
         }
       ]
     },
@@ -6665,7 +6713,7 @@
       "verification_method": "own run, single operator, this machine: 106/106 self-checks; this round's archive was shipped by `--ship-archive`, then `--check-archive-record` and `--check-archive-against` were both run on it and both passed",
       "verified_on": null,
       "reviewed_on": "2026-12-12",
-      "sha256": "e2fd3c05a3fe9a39c7fb368fb6fabac8f86449f15e1ab85264e620259530abcd",
+      "sha256": "f24ec0bf5e12824ce89552fa6d988b730c9feea0788a4a3972edb56577cd4933",
       "history": [
         {
           "on": "2026-12-11",
@@ -6674,6 +6722,10 @@
         {
           "on": "2026-12-12",
           "why": "the reader's check gained a second leg that trusts nothing in the record (the copy inside judges itself, both doctored runs refused) and --no-self-check to remove it; self-test 106 to 111. The behaviour these requirements describe is unchanged"
+        },
+        {
+          "on": "2026-12-12",
+          "why": "bind to the committed blob that carries main's utf-8 decode; the sentence is unchanged"
         }
       ]
     },
@@ -6690,11 +6742,15 @@
       "verification_method": "own run, single operator, this machine: 111/111 self-checks; the drill above was run on ORB-R86-READERS-CHECK.zip, the archive this repository actually published, and not on a stub; this round's archive was then checked with both legs and passed",
       "verified_on": null,
       "reviewed_on": "2026-12-12",
-      "sha256": "e2fd3c05a3fe9a39c7fb368fb6fabac8f86449f15e1ab85264e620259530abcd",
+      "sha256": "f24ec0bf5e12824ce89552fa6d988b730c9feea0788a4a3972edb56577cd4933",
       "history": [
         {
           "on": "2026-12-12",
           "why": "the reader's check gained a second leg that trusts nothing in the record (the copy inside judges itself, both doctored runs refused) and --no-self-check to remove it; self-test 106 to 111. The behaviour these requirements describe is unchanged"
+        },
+        {
+          "on": "2026-12-12",
+          "why": "bind to the committed blob that carries main's utf-8 decode; the sentence is unchanged"
         }
       ]
     }
