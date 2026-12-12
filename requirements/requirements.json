@@ -8264,6 +8264,27 @@
           "why": "the hash recorded at registration was taken before the last edit to the refusal wording; the file in the commit is the one the nineteen self-checks ran against"
         }
       ]
+    },
+    {
+      "id": "R156",
+      "outcome": "O4",
+      "deliverable": "stations/carry.py",
+      "command": "python3 stations/carry.py --selftest",
+      "requirement": "A green report is green under some rules, and `73 of 73` only means this tree's 73. acceptance.py already names the rules a run applied -- binding.rule_version, a hash of acceptance.py, requirements/requirements.json and governance/rule_changes.json -- and nothing read it: round 100's tool checked the run, the commit, the branch, the tree and the count, and no part of it asked which rules the count was reached under. So a report carried from an older tree could answer the names this tree still asks while the battery underneath had changed. stations/carry.py now refuses three shapes by name: a report that names no rules; a report whose version the commit it names does not hash to (recomputed with git show over the same three files); and a report green under rules this tree has moved away from, with both versions printed and the instruction to re-run and carry that. The two latter are separate sentences because a liar and a stale file are different things to argue with, and a commit that is not a sha is refused once rather than scolded twice.",
+      "review_scope": "selftest 23/23 -- four new cases: no rule_version refused; a version the commit does not hash to refused with both versions printed; rules the tree has moved away from refused as stale with the tree's version printed; a non-sha commit refused once and not also about rules. rules_at() is a second implementation of acceptance.py's hash and the two agree on this tree and on HEAD (rules-765e22d6). The acceptance station that runs the tool adds a stale-rules fixture and requires 'does not contain'. On real bytes: run 49017542562 carries 73 stations with refused=0, and run 49006987101 is refused twice -- red, and older than the rules.",
+      "task": "make 'the report is green' mean 'green under the rules this tree still asks under'",
+      "status": "done",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine: selftest 23/23, the two rule hashes agree with acceptance.py's own computation, one green run carried and one red run refused offline with both sentences printed",
+      "verified_on": null,
+      "reviewed_on": "2026-12-13",
+      "sha256": null,
+      "history": [
+        {
+          "on": "2026-12-13",
+          "why": "registered with the three refusals (no rules named, rules the commit does not hash to, rules the tree has moved away from), the second implementation that checks the first, and the two real runs the refusal was measured on"
+        }
+      ]
     }
   ],
   "verdicts": [

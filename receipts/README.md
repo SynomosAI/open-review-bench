@@ -510,3 +510,7 @@ report in its log. A receipt with `verdict=CARRIED` now says something stronger 
 -- not only that the bytes and the run match, but that every station in those bytes carries a PASS and
 that the report's own counts agree with its rows. The limit that remains is the one a receipt cannot
 reach: whether the log is the log.
+
+## §102 · The receipt a stale report cannot get
+
+`verdict=CARRIED` always meant "these bytes, this run, this commit". Round 101 added "every station passed". This round adds the fourth clause, and it is the one a receipt could not reach before: the rules. `binding.rule_version` is recomputed from the commit the report names and from the tree that would receive it, so `CARRIED` now says the verdict was reached under rules this tree still asks under. Run 49017542562 carries (`refused=0`); run 49006987101 gets two sentences -- red *and* older than the rules -- rather than one. The limit is unchanged and is the receipt's oldest: whether the log is the log.

@@ -1047,3 +1047,7 @@ report with a station that carries no PASS, naming the failed stations (a real r
 49006987101 lists all eight), refuses a report whose `passed` / `total` disagree with its own rows, and
 refuses one that counts nothing. A dispute about "the tree's report says the bench is green" can now
 point at a gate instead of at a reader's diligence.
+
+### §102 · Whose rules was it green under?
+
+A report can be carried, be green, and still answer a question this tree stopped asking. `binding.rule_version` names the rules a run applied (a hash of `acceptance.py`, `requirements/requirements.json`, `governance/rule_changes.json`), and until this round nothing read it. The gate now refuses three shapes: a report naming no rules; a report naming a version the commit it names does not hash to (`git show <commit>:<path>` over the same three files); and a report green under rules this tree has moved away from -- "re-run and carry that". The two latter faults are named separately because a liar and a stale file are different things to argue with. A dispute that says "the tree's report says 73 of 73" can now be answered with the rule version that count was reached under, and with the admission that the file in this tree predates the move.

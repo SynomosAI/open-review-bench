@@ -3311,3 +3311,65 @@ because the self-test of a tool that only refuses what its author typed is a tes
 the sentence beside it. And it cannot tell a report that was red and got edited to green from one that was
 green: the digest covers the bytes as printed, so the question becomes whether the log is the log, which
 is the transport limit §100 already named.
+
+## §102 · A green report under whose rules?
+
+§101 closed the door on red reports and left a smaller door open beside it. A report can be green and still
+be an answer to a question this tree stopped asking. `acceptance.py` already names the rules a run applied
+-- `binding.rule_version`, a hash of the three files that hold them (`acceptance.py`,
+`requirements/requirements.json`, `governance/rule_changes.json`), because a hand-kept version number is a
+second thing to forget. That name was written and never read: round 100's tool checked the run, the commit,
+the branch, the tree and the count, and no part of it asked which rules the count was reached under.
+
+So `73 of 73` could be a true sentence about a battery nobody runs any more. The station list grows almost
+every round; a report carried from three rounds back answers the names it was asked, and if the tree still
+asks those names the count still matches -- which is exactly how a station quietly stops being asked twice
+over: once by growing the list faster than the report, and once by carrying an old report whose list was
+shorter.
+
+The three refusals this round adds:
+
+* **no rules named.** `binding.rule_version` missing or not `rules-<8 hex>`: *"the report does not say which
+  rules it applied ... a verdict without the rules it was reached under is a number with no subject."*
+* **rules the named commit does not contain.** The version is recomputed from `git show <commit>:<path>`
+  over the same three files and compared: *"the report says it ran rules-713411cc and the commit it names
+  (2b3f8e4e…) hashes to rules-…: the run applied rules that commit does not contain, so the claim is not
+  about those bytes."* This is the shape a hand-edited report takes when somebody fixes the version to
+  match the tree.
+* **rules this tree has moved away from.** When the commit is honest and the tree has since changed one of
+  the three files: *"this tree's rules have moved since that run: the report is green under
+  rules-713411cc, and this tree asks under rules-765e22d6. A green report under older rules answers
+  questions nobody is asking now, so it is not carried -- re-run and carry that."*
+
+The two latter faults are named separately because they are different faults and a reader told only "not
+this tree's" cannot tell a liar from a stale file. A report whose commit is not a sha at all is refused once
+-- about the commit -- and not scolded a second time about rules it never mentioned; one fault named twice
+reads as two.
+
+**On a real run.** Run 49017542562 (commit 4b63a1ed, the round-101 push) is green and carries: 73 stations,
+`refused=0`. Run 49006987101 -- the red run §101 used -- now gets both sentences at once, because it is red
+*and* older than the current rules:
+
+```
+REFUSED (2):
+ - the report is a run that did not pass: 8 of 73 station(s) carry no PASS (…)
+ - this tree's rules have moved since that run: the report is green under rules-713411cc, and this tree
+   asks under rules-765e22d6. A green report under older rules answers questions nobody is asking now,
+   so it is not carried -- re-run and carry that
+```
+
+**The gate.** The station's self-test is 23 checks now; the four new ones are: a report with no
+`rule_version` refused, a report naming a version its commit does not hash to refused with both versions
+printed, a report green under rules the tree has moved away from refused as stale with the tree's version
+printed, and a report whose commit is not a sha refused once and only once. `rules_at()` is a second
+implementation of `acceptance.py`'s hash on purpose: two implementations that agree on this tree and on
+`HEAD` are a check on each other, and the numbers printed above came from both.
+
+**What this still cannot say.** The report in *this* tree (`acceptance_report.json`, run 49004002886,
+commit 4f12f5ea) predates the rule move: it names `rules-713411cc` and this tree asks `rules-765e22d6`.
+Carrying the newer run's report over it is refused by nothing and breaks four of `diagnose.py`'s checks at
+once, because `reports/ORB-REPORT-0001.json` is made from the carried file and the chain that remakes it
+(sign, anchor, stamp, lifecycle, audit, trust) is a round's work, not a step. So the tree keeps a report
+this round's own gate would refuse, and that is written here rather than left to be discovered: the next
+round's first task is to re-carry the run of the commit it pushes and take the whole chain with it. Until
+then the honest sentence is that `preflight.py`'s `73 of 73` is a count under rules this tree has left.

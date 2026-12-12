@@ -29,6 +29,12 @@ What it refuses, and why each refusal exists:
     a red run answers no station, and carrying it would turn a failure into a record;
   * a report whose own counts disagree with its rows, or that counts none -- the count is the part a
     reader quotes (`73 of 73`), so a report that miscounts itself has a verdict nobody can copy;
+  * a report that does not say which rules it applied, or that says a version the commit it names does
+    not hash to, or that was written under rules this tree has since moved away from -- round 102: a
+    green report is green under *some* rules, and `73 of 73` only means this tree's 73. The version is
+    already carried in `binding.rule_version`, hashed from three files, so it is checkable twice and
+    both faults are refused by name: "wrong" (the commit does not contain those rules) and "stale"
+    (this tree asks something else);
   * an md that does not name the same run as the json -- two files, one report.
 
 Reading the station list is done here with `ast` rather than by importing `preflight.py`, so this tool
@@ -52,6 +58,32 @@ JSON_NAME = "acceptance_report.json"
 MD_NAME = "acceptance_report.md"
 SHA_LINE = re.compile(r"^ORB-REPORT(-MD)? sha256=([0-9a-f]{64})$")
 B64_LINE = re.compile(r"^ORB-REPORT(-MD)? base64=([A-Za-z0-9+/=]+)$")
+# The three files `acceptance.py` hashes to name the rules a run applied, in the order it hashes them.
+RULE_FILES = ("acceptance.py", "requirements/requirements.json", "governance/rule_changes.json")
+RULE_VERSION = re.compile(r"^rules-[0-9a-f]{8}$")
+
+
+def rules_at(commit=None, root=ROOT):
+    """The rule version of a commit, recomputed from the same three files `acceptance.py` hashes.
+
+    `commit=None` means the tree on disk. A file git cannot read is hashed as the string "None",
+    which is exactly what `acceptance.py` does when the file is missing, so a tree that lost one of
+    the three cannot hash to a version it used to have.
+    """
+    h = hashlib.sha256()
+    for p in RULE_FILES:
+        if commit:
+            r = subprocess.run(["git", "show", "%s:%s" % (commit, p)], cwd=str(root),
+                               capture_output=True)
+            sha = hashlib.sha256(r.stdout).hexdigest() if r.returncode == 0 else "None"
+        else:
+            try:
+                with open(Path(root) / p, "rb") as f:
+                    sha = hashlib.sha256(f.read()).hexdigest()
+            except OSError:
+                sha = "None"
+        h.update(("%s:%s\n" % (p, sha)).encode("utf-8"))
+    return "rules-" + h.hexdigest()[:8]
 
 
 def _clean(line):
@@ -127,7 +159,7 @@ def asked_of_ci(source=ROOT / "acceptance.py"):
     return names
 
 
-def judge(text, run, head, have_commit, is_ancestor, ask, want_md=True):
+def judge(text, run, head, have_commit, is_ancestor, ask, want_md=True, rules_of=rules_at):
     """(refusals, carried) -- carried is {'json': bytes, 'md': bytes or None} when nothing is refused."""
     out, carried = [], {}
     found = printed(text)
@@ -176,7 +208,8 @@ def judge(text, run, head, have_commit, is_ancestor, ask, want_md=True):
         out.append("the report names run %r and this was the log of run %r: a report from another run is a "
                    "report about another tree" % (said or "nothing", run))
     commit = str(binding.get("tested_commit_sha") or "").strip()
-    if not re.match(r"^[0-9a-f]{40}$", commit):
+    commit_ok = bool(re.match(r"^[0-9a-f]{40}$", commit))
+    if not commit_ok:
         out.append("the report names no tested_commit_sha in 40 hex, so it is about no commit in particular")
     else:
         if not have_commit(commit):
@@ -230,6 +263,31 @@ def judge(text, run, head, have_commit, is_ancestor, ask, want_md=True):
                        "miscounts its own rows cannot be carried"
                        % (counts["passed"], counts["total"], counts["answered_not_a_boolean"],
                           real, said_total))
+
+    # Round 102: a green report is green under *some* rules, and the sentence a reader quotes ("73 of
+    # 73") only means this tree's 73. `acceptance.py` already names the rules by hashing the three
+    # files that hold them, so the name is checkable twice: against the commit the run tested, and
+    # against the tree that would receive it. Both are refused by name, because "stale" and "wrong"
+    # are different faults and a reader who is told only "not this tree's" cannot tell which.
+    said_rules = str(binding.get("rule_version") or "").strip()
+    if not RULE_VERSION.match(said_rules):
+        out.append("the report does not say which rules it applied: binding.rule_version is %r, and a "
+                   "verdict without the rules it was reached under is a number with no subject"
+                   % (said_rules or "missing",))
+    elif not commit_ok:
+        pass  # the commit is already refused above; a second sentence about it would be noise
+    else:
+        at_commit = rules_of(commit)
+        here = rules_of(None)
+        if said_rules != at_commit:
+            out.append("the report says it ran %s and the commit it names (%s) hashes to %s: the run "
+                       "applied rules that commit does not contain, so the claim is not about those "
+                       "bytes" % (said_rules, commit[:12], at_commit))
+        elif here != said_rules:
+            out.append("this tree's rules have moved since that run: the report is green under %s, and "
+                       "this tree asks under %s. A green report under older rules answers questions "
+                       "nobody is asking now, so it is not carried -- re-run and carry that"
+                       % (said_rules, here))
 
     if carried.get("md") is not None and said:
         if said not in carried["md"].decode("utf-8", "replace"):
@@ -315,14 +373,16 @@ def selftest():
     ask = ["a question", "another question"]
     good_sha = "a" * 40
     head = "b" * 40
+    RULES = "rules-1a2b3c4d"
     report = {"schema": "orb.acceptance/2",
               "total": 2, "passed": 2, "failed": 0, "answered_not_a_boolean": 0,
               "binding": {"run_id": "4242", "tested_commit_sha": good_sha, "tree_dirty": False,
-                          "ref": "refs/heads/main"},
+                          "ref": "refs/heads/main", "rule_version": RULES},
               "stations": [{"station": n, "status": "PASS", "ok": True} for n in ask]}
 
-    def judge_text(text, run="4242"):
-        return judge(text, run, head, lambda s: s == good_sha, lambda s, h: True, ask)
+    def judge_text(text, run="4242", rules_of=None):
+        return judge(text, run, head, lambda s: s == good_sha, lambda s, h: True, ask,
+                     rules_of=rules_of or (lambda c=None: RULES))
 
     bad, carried = judge_text(log_for(report))
     check("a log that prints its bytes and their digest is carried, both files", bad == [] and set(carried) == {"json", "md"})
@@ -400,6 +460,29 @@ def selftest():
     bad, _ = judge_text(log_for(report, md=b"# report\n\nwritten by run 1\n"))
     check("markdown that does not name the run the json names is refused",
           any("two files, one report" in x for x in bad))
+
+    norules = dict(report, binding={k: v for k, v in report["binding"].items() if k != "rule_version"})
+    bad, _ = judge_text(log_for(norules))
+    check("a report that does not say which rules it ran under is refused, because a verdict without "
+          "its rules is a number with no subject",
+          any("does not say which rules" in x for x in bad))
+
+    wrongrules = dict(report, binding=dict(report["binding"], rule_version="rules-0000ffff"))
+    bad, _ = judge_text(log_for(wrongrules))
+    check("a rule version the named commit does not hash to is refused, and both versions are printed",
+          any("does not contain" in x and "rules-0000ffff" in x and RULES in x for x in bad))
+
+    bad, _ = judge_text(log_for(report), rules_of=lambda c=None: RULES if c else "rules-9f9f9f9f")
+    check("a report green under rules this tree has since moved away from is refused as stale, and the "
+          "refusal says which rules this tree asks under",
+          any("rules have moved" in x and "rules-9f9f9f9f" in x for x in bad))
+
+    bad, _ = judge_text(log_for(dict(report, binding=dict(report["binding"],
+                                                          tested_commit_sha="not-a-sha"))))
+    check("a report whose commit is not a sha is not also scolded about its rules, because one fault "
+          "named twice reads as two",
+          any("about no commit in particular" in x for x in bad)
+          and not any(("moved" in x or "contain" in x or "does not say which" in x) for x in bad))
 
     bad, _ = judge_text(log_for(b"not json at all"))
     check("bytes that decode but are not JSON are refused",

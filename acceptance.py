@@ -3994,7 +3994,11 @@ def s_report_carry():
             report = {"schema": "orb.acceptance/2", "total": 2, "passed": 2, "failed": 0,
                       "answered_not_a_boolean": [],
                       "binding": {"run_id": "777", "tested_commit_sha": head, "tree_dirty": False,
-                                  "ref": "refs/heads/main"},
+                                  "ref": "refs/heads/main",
+                                  # round 102: the report names the rules it ran under, and the
+                                  # fixture has to name the ones this tree would ask under or the
+                                  # tool is right to refuse it before it reaches the count check
+                                  "rule_version": rules_block()["rule_version"]},
                       "stations": [{"station": "a question", "status": "PASS", "ok": True},
                                    {"station": "another question", "status": "PASS", "ok": True}]}
             body = json.dumps(report, indent=1).encode("utf-8")
@@ -4041,9 +4045,23 @@ def s_report_carry():
                 ok, note = False, "a report carrying a station that did not pass was not refused by name"
 
             if ok:
+                # Round 102: a report that names rules this commit does not hash to must be refused,
+                # because the same tool would otherwise carry a green verdict reached under
+                # somebody else's rules. The fixture keeps every other field correct.
+                stale = json.loads(json.dumps(report))
+                stale["binding"]["rule_version"] = "rules-0000ffff"
+                stalelog = os.path.join(tmp, "stale.log")
+                open(stalelog, "w", encoding="utf-8", newline="\n").write(
+                    log(body=json.dumps(stale, indent=1).encode("utf-8")))
+                s = run([PY, tool, "--run", "777", "--from-log", stalelog, "--out", out])
+                if s["rc"] == 0 or "does not contain" not in (s["out"] or ""):
+                    ok, note = False, "a report naming rules its own commit does not hash to was not refused"
+
+            if ok:
                 note += "; a log without its markdown half is refused by name; a report answering fewer " \
                         "stations than this tree asks is refused in those words; a report with one " \
-                        "station that did not pass is refused and that station is named"
+                        "station that did not pass is refused and that station is named; a report " \
+                        "naming rules its commit does not hash to is refused"
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
     return ok, note, {}
