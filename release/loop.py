@@ -280,6 +280,19 @@ GRANDFATHERED = {
         "recorded, arriving through the version commit instead of the ship; the first is the one this "
         "round is about, a test that measured the machine rather than the rule. Each of the three was "
         "true of the commit it named. Recorded rather than forgiven",
+    99: "this round froze the census three times, v282, v283 and v284, and the cause is the same one round 96 "
+        "recorded, arriving twice in one round. v282 named the tree the round-99 work landed on. CI then "
+        "failed at step 38 on a self-test that read the identity of whichever machine ran it: on this desk, "
+        "whose name comes from the registry, the expected sentence was still printed, and on a Linux runner "
+        "the row was refused for a different reason and the reading went red on a claim it had never checked. "
+        "The fix gives the judge its own identity instead of asking the machine, which changes "
+        "receipts/answer_receipt.py -- a bound deliverable -- so v283 was owed. v283 then went red in CI at "
+        "step 20, on a gate this repository wrote after round 21: the new station had no answer in the "
+        "archived report, and the honest exit for that is stations/unanswered.json with a date and a reason. "
+        "That file is part of the tree, so v284 named the tree that ships. Each of the three was true of the "
+        "commit it named; the first is the failure this repository exists to catch, a test that measured the "
+        "machine rather than the rule, and the second is the gate working as written. Recorded rather than "
+        "forgiven -- and it is why round 100 is about making the other exit cheap enough to take",
 }
 
 # A second table, for the other gate. The census table above excuses a round that froze twice; this one
