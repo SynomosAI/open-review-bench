@@ -71,7 +71,7 @@ R69,crossborder/crossborder.py,20345b3d17417b3e805fd291afe5663b0194d49b98371886c
 R70,cite/cite.py,03d63f23475bef0ac0dc15b45404a8e1584145c8dc3d0bfac404ac07012965c0,UNVERIFIED,python cite/cite.py --check
 R71,cite/chain.py,17861f6a263624aba7f97c26ef4e4fb553d887b4428f1a8b2abb200736f59af3,UNVERIFIED,python cite/chain.py --check
 R72,records/merkle.py,715b713e4a78b87da616da54629b025973b6b8a75ee30bc50011dd9b1d36f5b0,UNVERIFIED,python records/merkle.py --selftest
-R73,preflight.py,f763bb9a8539bc1a9839db26916ca690a61e915b47399ad5720eaea63dfb1772,UNVERIFIED,python preflight.py --selftest
+R73,preflight.py,174cee8f44f8b53e799116781dabe30694387d4c2243de6f48b02ebefe5eeeee,UNVERIFIED,python preflight.py --selftest
 R74,converge.py,196f2fc17f1e6b48975f0be5ef68b10bc30b802b72c6a25a5d33e40a9ae03cd9,UNVERIFIED,python converge.py --selftest
 R75,cite/cite.py,03d63f23475bef0ac0dc15b45404a8e1584145c8dc3d0bfac404ac07012965c0,UNVERIFIED,python cite/cite.py --selftest
 R76,converge.py,196f2fc17f1e6b48975f0be5ef68b10bc30b802b72c6a25a5d33e40a9ae03cd9,UNVERIFIED,python converge.py --selftest
@@ -155,3 +155,4 @@ R153,offline_verifier/check-age.py,da60090ff810d55ae3e1bb69de3256c595fa279427a50
 R154,stations/carry.py,589627e4eb1a41ec5dbb162f0f9a13e3a7d9146c2aa21a0f74db7fd8224dd8b8,UNVERIFIED,python3 stations/carry.py --selftest
 R155,stations/carry.py,589627e4eb1a41ec5dbb162f0f9a13e3a7d9146c2aa21a0f74db7fd8224dd8b8,UNVERIFIED,python3 stations/carry.py --selftest
 R156,stations/carry.py,589627e4eb1a41ec5dbb162f0f9a13e3a7d9146c2aa21a0f74db7fd8224dd8b8,UNVERIFIED,python3 stations/carry.py --selftest
+R157,preflight.py,174cee8f44f8b53e799116781dabe30694387d4c2243de6f48b02ebefe5eeeee,UNVERIFIED,python3 preflight.py --check

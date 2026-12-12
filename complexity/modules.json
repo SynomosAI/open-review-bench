@@ -1142,7 +1142,8 @@
    "path": "preflight.py",
    "kind": "script",
    "requirements": [
-    "R73"
+    "R73",
+    "R157"
    ],
    "outcomes": [
     "O4"
@@ -1150,7 +1151,8 @@
    "purpose": "preflight.py reads the station calls out of acceptance.py without running them, keeps only those whose name is a literal (and refuses the whole comparison when a name is not, so a station cannot slip out of the list by being computed), sets aside the stations registered under an `if` that tests the run's --ci flag, and holds that list against the report kept in the tree in both directions: a station the tree asks that the report has never answered is a problem unless stations/unanswered.json carries the station's name, a YYYY-MM-DD date and a reason of at least 40 characters; an excuse the report now answers, an excuse for a local-only station and an excuse for a station acceptance.py does not register are problems; a station the report answers that the tree no longer asks is a problem unless stations/retired.json covers it; a report with no run_id, a run_id written by a local run, a total that disagrees with the rows, and an empty station list are problems. The workflow runs `preflight.py --check` before the acceptance run, so a station added without either carrying the workflow's report into the tree or writing the register turns CI red",
    "why_here": "Every checker in this repository compares a report with another report, and all of them take the archived one as the description of the battery. In round 21 the bench grew from 69 stations to 70 while the tree still carried a 69-station report, and the whole run stayed green: stations/ledger.py refused an id that fell out of the list but had nothing to say about one that joined it, audit.py compared verdicts by name over the names it was given, and dataset/build.py compared its table with the archived list. A battery that grows without its report growing is a battery whose newest questions nobody has answered, and the green said otherwise",
    "contracts": [
-    "python preflight.py --selftest"
+    "python preflight.py --selftest",
+    "python3 preflight.py --check"
    ],
    "covered": true
   },
