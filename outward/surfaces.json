@@ -725,7 +725,7 @@
   }
  },
  "commands": {
-  "count": 132,
+  "count": 133,
   "items": {
    "acceptance.py --ci --out-dir": [
     "START.md"
@@ -991,6 +991,10 @@
    "pins_fetch.py --verify": [
     "docs/pins.md",
     "docs/pins.zh-CN.md"
+   ],
+   "preflight.py --check": [
+    "docs/render-order.md",
+    "docs/render-order.zh-CN.md"
    ],
    "probe.py --out --text": [
     "FORMATS.md",

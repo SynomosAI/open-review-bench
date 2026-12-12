@@ -2725,6 +2725,10 @@
         {
           "on": "2026-12-13",
           "why": "preflight.py gained the rule-version reading (refuse a report naming none, print both versions) and its self-test grew from 16 to 19 checks; the file in this commit is the one those checks ran against"
+        },
+        {
+          "on": "2026-12-13",
+          "why": "preflight.py now reads binding.rules as well as binding.rule_version: rows must be the three rule files in order and must hash back to the printed version, and a divergence names the moved file with both digests; 26 of 26 self-checks pass against this file"
         }
       ],
       "id": "R73",
@@ -2732,7 +2736,7 @@
       "requirement": "preflight.py reads the station calls out of acceptance.py without running them, keeps only those whose name is a literal (and refuses the whole comparison when a name is not, so a station cannot slip out of the list by being computed), sets aside the stations registered under an `if` that tests the run's --ci flag, and holds that list against the report kept in the tree in both directions: a station the tree asks that the report has never answered is a problem unless stations/unanswered.json carries the station's name, a YYYY-MM-DD date and a reason of at least 40 characters; an excuse the report now answers, an excuse for a local-only station and an excuse for a station acceptance.py does not register are problems; a station the report answers that the tree no longer asks is a problem unless stations/retired.json covers it; a report with no run_id, a run_id written by a local run, a total that disagrees with the rows, and an empty station list are problems. The workflow runs `preflight.py --check` before the acceptance run, so a station added without either carrying the workflow's report into the tree or writing the register turns CI red",
       "review_scope": "the self-test runs 16 checks on a fixture battery of four literal stations, one of them behind an if that tests the ci flag, plus one station call whose name is a variable: the parser finds all four, reports the fifth rather than dropping it, and the comparison accepts an older report only when the new station is registered, refuses an unregistered new station, refuses an excuse with no date, refuses a reason under the floor, refuses a stale excuse for a station the report now answers, refuses an excuse for a local-only station and for a station that does not exist, refuses a report answering a station the tree dropped, accepts that report once retired.json covers it, refuses a local run and a report with no run id, refuses a total that disagrees with the rows and refuses an empty report. The workflow step runs --check against the report in the tree on every push",
       "reviewed_on": "2026-12-13",
-      "sha256": "174cee8f44f8b53e799116781dabe30694387d4c2243de6f48b02ebefe5eeeee",
+      "sha256": "67e837605dee4ac82218eda5c70f5c64c9c6ef6c2567651e29da0b9b6f9e08af",
       "status": "EXPERIMENTAL",
       "task": "Every checker in this repository compares a report with another report, and all of them take the archived one as the description of the battery. In round 21 the bench grew from 69 stations to 70 while the tree still carried a 69-station report, and the whole run stayed green: stations/ledger.py refused an id that fell out of the list but had nothing to say about one that joined it, audit.py compared verdicts by name over the names it was given, and dataset/build.py compared its table with the archived list. A battery that grows without its report growing is a battery whose newest questions nobody has answered, and the green said otherwise",
       "verdict": "UNVERIFIED",
@@ -8319,7 +8323,7 @@
       "verification_method": "own run, single operator, this machine: preflight selftest 19/19, the tree's own report carried from a green CI run and re-made through the full chain, every gate green afterwards",
       "verified_on": null,
       "reviewed_on": "2026-12-13",
-      "sha256": "174cee8f44f8b53e799116781dabe30694387d4c2243de6f48b02ebefe5eeeee",
+      "sha256": "67e837605dee4ac82218eda5c70f5c64c9c6ef6c2567651e29da0b9b6f9e08af",
       "history": [
         {
           "on": "2026-12-13",
@@ -8328,6 +8332,10 @@
         {
           "on": "2026-12-13",
           "why": "first binding for R157: preflight reads binding.rule_version and says on every run which rules the tree's report was measured under"
+        },
+        {
+          "on": "2026-12-13",
+          "why": "preflight.py gained the row readings (three files in order, rows must hash back to the printed version, drift named per file) and its self-test grew from 19 to 26 checks; the file in this commit is the one those checks ran against"
         }
       ]
     },
@@ -8344,11 +8352,15 @@
       "verification_method": "own run, single operator, this machine: preflight selftest 26/26 and the tree's own report read against the tree's three rule files with the drift named by path, digest and non-moved siblings",
       "verified_on": null,
       "reviewed_on": "2026-12-13",
-      "sha256": null,
+      "sha256": "67e837605dee4ac82218eda5c70f5c64c9c6ef6c2567651e29da0b9b6f9e08af",
       "history": [
         {
           "on": "2026-12-13",
           "why": "registered with the three readings (rows must be the three files in order, rows must hash back to the printed version, a divergence names the moved file) and the limit that remains: a digest names bytes, not the change inside them"
+        },
+        {
+          "on": "2026-12-13",
+          "why": "first binding for R158: preflight reads binding.rules and names the moved rule file instead of printing two version numbers"
         }
       ]
     }
