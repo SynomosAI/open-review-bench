@@ -254,15 +254,54 @@ GRANDFATHERED = {
 # once and still have commits counted after it, and an entry written for one gate must not silently
 # switch off the other. Round 51 found that out by writing the exemption into the census table first and
 # watching round 34's own case stop being refused.
+# Round 87. The after-census gate refused a round that committed behind its census, and that refusal was
+# right for every cause it has met -- except one, which is now structural rather than occasional. Round
+# 85 made the shipping gate require the archive to carry the census this tree names, so the archive can
+# only be built after the freeze; the ship then writes two lines about the file it published, and those
+# lines can only be written after the census they describe. That reads as "one commit after the census"
+# every round, forever.
+#
+# Writing an excuse per round would be an amnesty with a growing list, and the list would stop being
+# read. So the gate checks the class instead: a commit behind the census is allowed only if every path it
+# touches is one of the two record files, which are the only files whose content the census cannot name.
+# Anything else -- one rendered page, one re-bound requirement -- is refused as before, with the path
+# that made it fail named in the refusal.
+RECORD_FILES = ("outward/archive-checks.jsonl", "outward/shipped-archives.jsonl")
+
+
+def touched_paths(sha, root=ROOT):
+    """The paths one commit changed, from git. None when git cannot answer, which is not a yes."""
+    r = subprocess.run(["git", "-C", str(root), "show", "--name-only", "--format=", sha],
+                       stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+    if r.returncode != 0:
+        return None
+    return [ln.strip() for ln in (r.stdout or "").split("\n") if ln.strip()]
+
+
+def only_the_record(shas, root=ROOT):
+    """(True, []) when every commit touches nothing but the two record files, else (False, why)."""
+    if not shas:
+        return True, []
+    for sha in shas:
+        paths = touched_paths(sha, root)
+        if paths is None:
+            return False, ["commit %s cannot be read here" % sha[:8]]
+        if not paths:
+            return False, ["commit %s changed nothing this gate can read" % sha[:8]]
+        others = [p for p in paths if p not in RECORD_FILES]
+        if others:
+            return False, ["commit %s also touched %s" % (sha[:8], ", ".join(others[:3]))]
+    return True, []
+
+
 AFTER_CENSUS_EXCUSED = {
-    85: "the one commit after its census is the ship and its two record lines, and it cannot be moved "
-        "in front of the census: round 85's gate requires the archive to carry the census this tree "
-        "names, so the archive can only be built after the freeze that names it. What changed after "
-        "the census is exactly the record of the file the census describes -- two files that parity "
-        "compares for existence and appends instead of bytes, because a line about a shipped digest "
-        "cannot sit inside the tree that digest is taken of. Paying a second freeze would make the "
-        "census name lines about an archive built from the previous census, which is the recursion "
-        "round 85 removed; this entry is the price of removing it, and it is one commit per round",
+    # Round 85's entry stood here for two rounds and was retired by round 87's class rule, not deleted
+    # quietly. It said, correctly, that the one commit behind its census was the ship and its two record
+    # lines and could not be moved in front of the freeze. The class rule now checks exactly that
+    # sentence against git -- every path the commit touched must be one of the two record files -- so
+    # the claim is verified per commit instead of asserted per round, and a future round that rides a
+    # rendered page along with its record is refused with the page named. An excuse for a problem that
+    # is now judged is the quieter kind of lie; the round that replaced it says so here.
     48: "the eighteen commits counted after its census are not round 48's. Rounds 49 and 50 wrote "
         "conventional-commit subjects ('feat(dispute):', 'chore(publish):') that name no round, and a "
         "subject that names no round cannot be attributed to the right one, so the counter left them "
@@ -518,6 +557,7 @@ def parse(log_text, report=None, rows_out=None):
         current["first"] = min(current["first"], ts)
         current["kinds"][kind] += 1
         current["order"].append(kind)
+        current.setdefault("order_shas", []).append((kind, sha))
     for r in rounds:
         r["seconds"] = r["last"] - r["first"]
         r["overhead"] = r["kinds"]["bind"] + r["kinds"]["freeze"] + r["kinds"]["census"] + r["kinds"]["render"]
@@ -534,6 +574,8 @@ def parse(log_text, report=None, rows_out=None):
         # before it renders has a tail and no waste — it is the one shape that always costs a re-freeze.
         censuses = [i for i, k in enumerate(order) if k == "census"]
         r["after_census"] = 0 if not censuses else len(order) - 1 - censuses[-1]
+        shas = r.pop("order_shas", [])
+        r["after_shas"] = [] if not censuses else [sh for _k, sh in shas[censuses[-1] + 1:]]
     return rounds
 
 
@@ -1124,10 +1166,17 @@ def check(root=ROOT, path=None):
                        % (r["round"], r["kinds"]["census"]))
         if r["round"] >= TAIL_ORDER_FROM and r.get("after_census", 0) > 0 \
                 and r["round"] not in AFTER_CENSUS_EXCUSED:
-            out.append("round %d committed %d time(s) after its census: the census says the tree is this, "
-                       "at this commit, so every commit behind it makes that false and costs a second "
-                       "freeze and a render — the census closes the round"
-                       % (r["round"], r["after_census"]))
+            ok, why = only_the_record(r.get("after_shas") or [])
+            if ok:
+                NOTES.append("round %d has %d commit(s) behind its census and every path they touch is "
+                             "a record file: the file is a copy of this tree, and the lines about it can "
+                             "only be written after the census they describe"
+                             % (r["round"], r["after_census"]))
+            else:
+                out.append("round %d committed %d time(s) after its census (%s): the census says the "
+                           "tree is this, at this commit, so every commit behind it makes that false "
+                           "and costs a second freeze and a render — the census closes the round"
+                           % (r["round"], r["after_census"], "; ".join(why)))
     return out
 
 
@@ -1347,6 +1396,29 @@ def selftest():
               any("unnumbered list" in x for x in check(repo, path)))
         os.remove(path)
         c("a missing file is refused, not measured", any("missing" in x for x in check(repo, path)))
+
+        # Round 87: the class rule behind the census, checked on commits this test makes itself.
+        def commit(subject, files):
+            for rel, body in (files or {}).items():
+                full = os.path.join(repo, rel)
+                os.makedirs(os.path.dirname(full), exist_ok=True)
+                io.open(full, "w", encoding="utf-8", newline="\n").write(body)
+            subprocess.run(["git", "add", "-A"], cwd=repo, check=True, env=env)
+            subprocess.run(["git", "-c", "commit.gpgsign=false", "commit", "-q", "-m", subject],
+                           cwd=repo, env=env, check=True)
+            return subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo, stdout=subprocess.PIPE,
+                                  text=True, check=True).stdout.strip()
+
+        doc_only = commit("round 87: only the record", {RECORD_FILES[0]: "line\n"})
+        c("a commit behind the census that touches only a record file is allowed, and named as such",
+          only_the_record([doc_only], repo)[0] is True)
+        mixed = commit("round 87: a record and a page",
+                       {RECORD_FILES[1]: "line\n", "docs/page.md": "text\n"})
+        ok, why = only_the_record([mixed], repo)
+        c("the same commit is refused when one other path rides along, and the refusal names the path",
+          ok is False and any("docs/page.md" in x for x in why))
+        c("a commit nobody can read is not treated as an empty one",
+          only_the_record(["0" * 40], repo)[0] is False)
 
         # The census-once rule, proven on the same repository: a second freeze in a round from 29 on
         # is refused, and round 28's four freezes are forgiven by number, not by silence.

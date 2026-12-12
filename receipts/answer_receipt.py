@@ -115,7 +115,7 @@ def maintainers_history(root=None, path=None):
     rel = os.path.relpath(path or MAINTAINERS, r).replace("\\", "/")
     try:
         revs = subprocess.run(["git", "-C", r, "log", "--format=%H", "--", rel],
-                              capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
+                              capture_output=True, text=True, timeout=60)
     except (OSError, subprocess.SubprocessError):
         return None
     if revs.returncode != 0:
@@ -144,7 +144,7 @@ def maintainers_versions(root=None, path=None):
     rel = os.path.relpath(path or MAINTAINERS, r).replace("\\", "/")
     try:
         revs = subprocess.run(["git", "-C", r, "log", "--format=%H %cs", "--", rel],
-                              capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
+                              capture_output=True, text=True, timeout=60)
     except (OSError, subprocess.SubprocessError):
         return None
     if revs.returncode != 0:
@@ -785,7 +785,7 @@ def tree_census(path=None):
     return {"version": d.get("version"), "commit": d.get("commit"), "files": d.get("files")}
 
 
-def check_against(zip_path, log=None, sheet=None, census=None):
+def check_against(zip_path, log=None, sheet=None, census=None, run=None, self_check=True):
     """A file in a reader's hands, held against the record this tree publishes.
 
     Round 86. Everything up to here judged the archive from inside the machine that built it; the
@@ -793,6 +793,12 @@ def check_against(zip_path, log=None, sheet=None, census=None):
     its bytes are hashed, and the questions are what the record says about the file *with this name*.
     Returns a list of problems, empty when the file is the file the record names and carries this
     tree's census.
+
+    Round 87 adds a second, independent leg. Everything above rests on the record being honest: the
+    digest only proves the file is the one the tree named. So the copy inside the file is asked to
+    judge itself -- extract it, let it read its own published line, and doctor that line twice. That
+    leg trusts nothing the tree says; it only needs the file, a Python, and the same rule the shipping
+    gate applies.
     """
     name = os.path.basename(zip_path)
     try:
@@ -829,6 +835,11 @@ def check_against(zip_path, log=None, sheet=None, census=None):
     elif tree and here != tree:
         out.append("this file carries census %s and the tree you are reading names %s: the file is a "
                    "copy of another tree, and its counts are that tree's counts" % (here, tree))
+    if self_check:
+        # The second leg: the copy judges itself, and the tree is not consulted for the verdict.
+        inside, _facts = archive_problems(zip_path, run=run)
+        for x in inside:
+            out.append("the copy in your hands does not pass its own check: " + x)
     return out
 
 
@@ -1539,7 +1550,40 @@ def selftest():
     os.remove(sheet)
     os.rename(keep, sheet)
     c("a file in a reader's hands that is byte-for-byte the recorded one passes the reader's check",
-      check_against(zp_ship, sheet=sheet, census=cen) == [])
+      check_against(zp_ship, sheet=sheet, census=cen, run=canned()) == [])
+    c("and it passes because the copy judged itself as well: with the record taken out of the way, "
+      "the file still has to survive its own check",
+      check_against(zp_ship, sheet=sheet, census=cen, run=canned()) == []
+      and check_against(zp_ship, sheet=sheet, census=cen, run=canned("STALE")) != [])
+    probs = check_against(zp_ship, sheet=sheet, census=cen, run=canned("STALE"))
+    c("a copy whose own published line says STALE is refused by the reader's check, and the refusal "
+      "says it is the copy inside talking, not this tree",
+      any("does not pass its own check" in x for x in probs))
+    probs = check_against(mkzip(["receipts/answer_receipt.py", "outward/ledger-dual.txt"], "rs87", files=99),
+                          sheet=sheet, census=cen, run=canned())
+    c("a file the record does not name is refused before either leg runs, and the record's names are "
+      "listed", any("rs87.zip" in x and "shipok.zip" in x for x in probs))
+    # The leg that matters: a list that agrees with a file the file itself will not stand behind.
+    d = os.path.join(tmp, "doctored")
+    os.makedirs(d, exist_ok=True)
+    doc = os.path.join(d, "shipok.zip")
+    with zipfile.ZipFile(doc, "w") as z:
+        z.writestr("receipts/answer_receipt.py", "x\n")
+        z.writestr("outward/ledger-dual.txt",
+                   "orb-ledger-dual\n%s rows=999 sources=2 agree=yes git=aa published=bb\n" % CRED)
+        z.writestr("publish/inventory.json", json.dumps({"files": 3, "version": 250}))
+    rawd = io.open(doc, "rb").read()
+    lie = os.path.join(tmp, "lie.jsonl")
+    io.open(lie, "w", encoding="utf-8").write(json.dumps(
+        {"name": "shipok.zip", "files": 3, "bytes": len(rawd),
+         "sha256": hashlib.sha256(rawd).hexdigest(), "census": "v250@"}) + "\n")
+    probs = check_against(doc, sheet=lie, census=cen, run=canned())
+    c("a published list that matches a doctored file byte for byte is still refused, because the copy "
+      "inside will not pass its own check -- the digest proves the file is the named one, not that it "
+      "is sound", any("does not pass its own check" in x for x in probs))
+    c("the second leg can be switched off, and the digest leg alone then accepts that same file, which "
+      "is the whole reason the second leg exists",
+      check_against(doc, sheet=lie, census=cen, run=canned(), self_check=False) == [])
     sub = os.path.join(tmp, "elsewhere")
     os.makedirs(sub, exist_ok=True)
     other = os.path.join(sub, os.path.basename(zp_ship))
@@ -1616,7 +1660,9 @@ def main(argv=None):
                     help="fail if no archive has been checked by this program since it last changed")
     ap.add_argument("--check-archive-against", metavar="ZIP",
                     help="hold a file in your hands against the record: the digest it was published "
-                         "with, and the census it carries")
+                         "with, the census it carries, and its own check of itself")
+    ap.add_argument("--no-self-check", action="store_true",
+                    help="with --check-archive-against: skip letting the copy inside judge itself")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args(argv)
     if a.selftest:
@@ -1660,7 +1706,7 @@ def main(argv=None):
               % ("current" if not problems else "NOT CURRENT", line or "none"))
         return 0 if not problems else 1
     if a.check_archive_against:
-        problems = check_against(a.check_archive_against)
+        problems = check_against(a.check_archive_against, self_check=not a.no_self_check)
         for x in problems:
             print("  REFUSED " + x)
         print("the file you hold: %s" % ("is the file the record names, and carries this tree's census"

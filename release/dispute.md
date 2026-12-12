@@ -892,3 +892,22 @@ says nothing. `--check-archive-against ZIP` takes a file in a reader's hands as 
 the bytes here, then holds them against what the record says about the file with this name -- digest,
 length, and the census the file carries against the census of the tree being read. Self-test 106/106.
 What it cannot do: prove the tree the reader fetched is the one on GitHub.
+
+
+#### §87 · The copy has to stand behind itself
+
+`--check-archive-against` now runs a second leg that trusts nothing in the record: `archive_problems()`
+extracts the copy, lets it read its own published line, doctors that line twice, and requires both
+refusals. Drill on the real delivered archive: rewrite `rows=0` to `rows=999` in its dual line, rebuild,
+and publish a list that names that file's own digest -- the digest leg says NO PROBLEM, the second leg
+refuses in the copy's own words. `--no-self-check` switches the leg off and says so. Self-test 111/111.
+What it cannot do: prove the checker inside the file was written honestly.
+
+
+#### §87b · The after-census excuse became a check
+
+`AFTER_CENSUS_EXCUSED` had one entry for round 85 and would have needed the same entry every round.
+It was retired: a commit behind the census is now allowed only when every path it touched is one of the
+two record files, read from `git show --name-only` per commit, and anything else is refused with the
+offending path named. On this history that is two notes and no refusals. `loop --selftest` 70/70.
+The limit: it proves which paths a commit touched, not why.

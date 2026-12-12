@@ -339,3 +339,28 @@ behind the tree, and refuses an entry that does not say which census its file ca
 
 What it cannot do: prove that the tree a reader fetched is the tree on GitHub. Fetch it again from the
 commit the record names.
+
+## And the file has to stand behind itself
+
+`--check-archive-against` has two legs, and they answer different questions.
+
+The first trusts the record: hash the bytes, compare with the digest the tree published for this name,
+compare the census the file carries with the census of the tree you are reading. If the record says a
+doctored file's digest, this leg agrees -- that is all a digest can say.
+
+The second trusts nothing: `archive_problems()` extracts the copy, lets it read its own published line,
+doctors that line twice, and requires both doctored runs to be refused by the copy itself. Every problem
+it finds reads `the copy in your hands does not pass its own check:`. `--no-self-check` switches it off.
+
+Drill, on the real archive: rewrite `rows=0` to `rows=999` in `outward/ledger-dual.txt`, rebuild, and
+publish a list naming that file's own digest. The digest leg says `NO PROBLEM`; both legs refuse in the
+copy's own words.
+
+What it cannot do: prove that the checker inside the file was written honestly. That is not a check
+missing -- it is a seat that has not arrived.
+
+## And the ordering gate checks the claim instead of accepting it
+
+A commit behind the census is allowed only when every path it touched is one of the two record files,
+read from `git show --name-only` per commit. Anything else is refused and the path is named. A table
+that grows one excuse per round stops being read; this one stopped growing in round 87.

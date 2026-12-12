@@ -2546,3 +2546,68 @@ name the record never published; a file one census too old for the tree in front
 
 What it still cannot do: tell a reader that the tree they fetched is the tree on GitHub. That is a
 different comparison, and the honest name for it is "fetch it again from the commit the record names".
+
+### §87 · The digest proves which file it is, not that the file is sound
+
+Round 86 gave the reader a command. It had one leg: hash the bytes here, hold the digest against what
+the record says about the file with this name, and hold the census the file carries against the census
+of the tree being read. That leg has a shape worth naming, because everything in this repository until
+now rested on it: **it trusts the record**. If the list says a doctored file's digest, the leg agrees.
+
+The second leg needs nothing from the tree. `archive_problems()` -- the check the shipping gate already
+runs -- extracts the copy, lets it read its own published line, and doctors that line twice; both
+doctored runs must be refused by the copy itself. `--check-archive-against` now runs it too, by
+default, and every problem it finds arrives prefixed `the copy in your hands does not pass its own
+check:`. `--no-self-check` exists to switch it off, and it is named that way on purpose: an option that
+says what it removes is easier to be suspicious of than one that says "quick".
+
+The drill, on the real delivered archive, not a stub. Take `ORB-R86-READERS-CHECK.zip`, rewrite the one
+data line of `outward/ledger-dual.txt` from `rows=0` to `rows=999`, rebuild the zip, and write a
+one-line published list that names **its** digest, its byte length and its census -- in other words,
+give the file a record that agrees with it perfectly:
+
+- digest leg only: `NO PROBLEM`. The file is exactly the file that list names. That is all a digest can
+  say;
+- both legs: refused, and the refusal is the copy's own words --
+  `the copy refuses its own published line (rc=1): published line: STALE -- orb-ledger-dual v1 rows=999 ...`.
+
+So the two legs answer different questions and the second one cannot be obtained from the first: *is
+this the file* versus *does this file stand behind itself*.
+
+Self-test 106 -> **111**: the copy inside judges itself on a passing file; a copy whose own line says
+STALE is refused with the copy's words in the refusal; a published list that matches a doctored file
+byte for byte is still refused; and with the leg switched off that same file passes, which is the whole
+reason the leg exists.
+
+What it still cannot do: prove that the tree the reader fetched is the tree on GitHub, or that the
+checker inside the file was itself written honestly. The second is the recursion every self-checking
+artifact has, and the answer this repository gives is not a fourth check -- it is the other seat, the
+one that has not arrived.
+
+### §87b · An excuse per round is not a rule; the rule is what git can check
+
+Round 85 wrote an entry in `AFTER_CENSUS_EXCUSED` for its one commit behind the census, and round 86
+would have needed the identical entry, and round 88 the next. A table that grows by one true sentence
+per round stops being read by round 90, and a gate nobody reads is a gate that has been switched off in
+a slower way.
+
+So the entry was retired and the gate now checks the sentence instead of taking it. A commit behind the
+census is allowed only when **every path it touched is one of the two record files** --
+`outward/archive-checks.jsonl` or `outward/shipped-archives.jsonl` -- read from `git show --name-only`
+for that commit, one commit at a time. Anything else, including one rendered page riding along with the
+record, is refused, and the refusal names the path that made it fail:
+
+`round N committed 1 time(s) after its census (commit 3fcf00c4 also touched docs/render-order.md)`
+
+Read from the history on this machine, that check now returns two notes and no refusals: round 85 and
+round 86 each have exactly one commit behind their census, and in both the touched paths are the two
+record files and nothing else. The claim in the retired entry is now verified rather than asserted.
+
+`loop --selftest` 67 -> **70**: a commit touching only a record file is allowed; the same commit is
+refused when one other path rides along and the refusal names the path; a commit git cannot read is not
+treated as an empty one.
+
+The limit is worth stating: this proves which paths a commit touched, not why. A round that ships a
+broken archive and writes an honest line about it still passes this gate -- which is correct, because
+the gate is about ordering, and the archive's soundness is judged by the two legs of
+`--check-archive-against`.
