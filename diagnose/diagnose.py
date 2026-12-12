@@ -20,6 +20,7 @@ That limitation is printed in the report rather than buried here.
 """
 
 import hashlib
+import io
 import json
 import os
 import re

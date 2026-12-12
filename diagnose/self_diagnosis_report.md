@@ -1,8 +1,8 @@
 # Self-diagnosis
 
-Generated at 2026-12-12T18:06:46+0800 by `python diagnose/diagnose.py --write`.
+Generated at 2026-12-12T18:11:44+0800 by `python diagnose/diagnose.py --write`.
 
-**9 of 10 checks pass; 1 open finding(s), 0 of them P0**
+**8 of 10 checks pass; 2 open finding(s), 0 of them P0**
 
 | check | result | what it found |
 |---|---|---|
@@ -13,7 +13,7 @@ Generated at 2026-12-12T18:06:46+0800 by `python diagnose/diagnose.py --write`.
 | one rule version | PASS | every exhibit on file was judged under uc30-record/1.1 |
 | schema and report agree | PASS | schema orb-report/1.0: every required field present; 3 extra field(s) declared here |
 | nothing grants itself | PASS | no report or record claims an authorisation |
-| coverage is honest | PASS | 199 scripts, 138 governed, 61 declared out of scope |
+| coverage is honest | **FAIL** | requirements --check rc=2: FAIL R126: receipts/answer_receipt.py has changed since the review recorded its hash - re-sign with a reason or withdraw the verdict |
 | pages agree with scripts | PASS | retyped numbers and page counts agree with the scripts that own them |
 | ledgers are growing | **UNKNOWN** | the check itself raised: name 'io' is not defined |
 
