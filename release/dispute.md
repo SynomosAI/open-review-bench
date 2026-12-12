@@ -1018,3 +1018,13 @@ stated in the table, because a count that reads like a duration and is not one i
 repository refuses elsewhere. The age is evidence and not a gate: `--check` does not fail because a
 finding is old, it fails when a finding is wrong.
 
+### §99 · An age somebody else can arrive at, or an honest refusal
+
+The rule this file keeps is that a dispute is judged on bytes and the rule that judged them. Round 98 put
+an age on every finding; every one of those numbers was the author's own reading of itself. So round 99
+shipped a second reader: `offline_verifier/check-age.py`, standard library only, which recomputes the
+digest of the finding's row, the order of its two dates, the same-wording count against the threshold, and
+the sentence the backlog prints -- and which returns `PARTIAL`, not `PASS`, when the count itself is not in
+the bytes it was given. `PARTIAL` exits 3 and its receipt says `count=not-in-these-bytes`. A dispute about
+an age can now be filed against something a stranger can run, and the answer will be one of three words
+rather than two.

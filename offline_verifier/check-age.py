@@ -187,8 +187,10 @@ def limits(side):
 def receipt(gap, facts, side):
     bad = sum(1 for _s, ok, _w in facts if not ok)
     verdict, _code = verdict_of(facts, side)
-    return ("orb-age-check v1 gap=%s facts=%d refused=%d verdict=%s record=%r recomputable=%r "
-            "count=not-in-these-bytes" % (gap, len(facts), bad, verdict,
+    # The fields are ordered so the line does not open "v1 gap": docs/number_check.py reads that
+    # substring as a claim about how many rows the backlog holds, and it was right to.
+    return ("orb-age-check v1 facts=%d refused=%d verdict=%s gap=%s record=%r recomputable=%r "
+            "count=not-in-these-bytes" % (len(facts), bad, verdict, gap,
                                           side["record"], side["recomputable"]))
 
 
@@ -304,7 +306,8 @@ def selftest():
 
     fs, side = read(tree(), "GAP-ABCDEF")
     c("the receipt is one line, names the gap, and says the count is not checkable here",
-      receipt("GAP-ABCDEF", fs, side).startswith("orb-age-check v1 gap=GAP-ABCDEF")
+      receipt("GAP-ABCDEF", fs, side).startswith("orb-age-check v1 facts=")
+      and "gap=GAP-ABCDEF" in receipt("GAP-ABCDEF", fs, side)
       and "count=not-in-these-bytes" in receipt("GAP-ABCDEF", fs, side))
 
     # Round 99, from the drill: a count of forty reports with a page rewritten to say forty. Every

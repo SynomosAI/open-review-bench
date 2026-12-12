@@ -3156,3 +3156,50 @@ read that counted itself as an observation would make every check disagree with 
 exactly one. The first version did that and was caught in one run; `age_gaps(..., advance=False)` is the
 branch that fixes it, and a self-test now holds it. Self-test 12 → 19.
 
+## §99 · Who else could count
+
+Round 98 gave every finding an age. Every number in that age was typed by `diagnose/diagnose.py` about
+itself, and a reader had no second opinion about any of it: the count of reports, the same-wording count,
+the two dates, the digest. This round is that second opinion, and it is written the way
+`offline_verifier/check-answer.py` is written -- standard library only, no import from this repository,
+no git, no network, no page.
+
+`offline_verifier/check-age.py --tree . --gap GAP-8E750B` reads three files a tree ships
+(`diagnose/gap-age.json`, `diagnose/capability_gap_registry.json`, `diagnose/improvement_backlog.md`)
+and judges thirteen facts: the age file parses; it names a threshold that is a whole number of at least
+one; the gap is in the file; the gap is a row in the registry this tree ships; **the record's digest is
+`sha256(check|evidence)[:16]` of that row**; the record names the check the row names; both dates parse;
+the last change is not before the first sighting; the counts are whole numbers of at least one; the
+same-wording count does not exceed the observations; the page carries a row; the row says "same wording
+since" exactly when `same_for >= stale_after`; and it dates that sentence the day the record does.
+
+Two of those are worth naming. The digest makes the age belong to a row that is *in this tree*: an age
+record carried over to a tree whose finding has different evidence is refused, because the digest follows
+the evidence. The stale sentence makes the page and the record answer to one rule: a page that calls a
+fresh finding stale, or says nothing about a stale one, or dates it on another day, is a contradiction
+inside one archive.
+
+**What it cannot recompute, it will not pass.** A tree ships one diagnosis report, so a count of six
+reports cannot be re-derived from the bytes -- only the arithmetic applied to six can be. The first
+version of the tool printed PASS for that, and the drill showed why that was wrong: the count was raised
+from six to forty and the backlog page rewritten to say forty, and every fact the tool could judge still
+held. A green line over a number it never measured is the exact failure the rest of this archive exists
+to refuse. So the verdict has a third word. `PARTIAL` means every checkable fact held and the number in
+the middle of them was not one of the checkable facts; it exits 3, and the receipt carries
+`count=not-in-these-bytes` so that a reader who pastes the line back carries the limit with the number.
+
+The drill, on the real files. With `GAP-8E750B`'s digest replaced by `deadbeefdeadbeef`, one refusal and
+exit 1. With the count raised to forty and the page rewritten to agree, zero refusals and **verdict
+PARTIAL, record 40** -- the tool saying, in its own output, that it could not reach the number it was
+asked about. Both files were restored and hashed back to their original bytes.
+
+**The gate.** A new station, "an age can be recomputed, and the count it cannot reach is printed", runs
+the self-test (21/21), scans the tool for network and repository imports, requires the verdict on this
+tree to be PARTIAL with `count=not-in-these-bytes`, and requires a copy whose every digest was replaced
+to be refused. A future version that prints PASS over an uncounted number fails the battery rather than
+shipping a greener line.
+
+**What this still cannot say.** That six reports were ever written. That the finding is worth fixing.
+That an old finding is wrong -- only that it is old. Three of those sentences are printed by the tool
+itself, in the block after the facts, because a limit a reader has to discover is a limit that will be
+mistaken for a pass.

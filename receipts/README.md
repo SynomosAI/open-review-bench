@@ -482,3 +482,12 @@ The empty outside ledger is the oldest finding in this repository: six reports h
 not turn the outside count red -- an old zero is still a zero -- but a reader can now see the difference
 between "nobody has run this yet" and "nobody has run this yet and nobody has been asked lately".
 
+## §99 · A green line over a number nobody measured
+
+The receipt this repository hands out is only worth the limit printed beside it. Round 99 added one:
+`orb-age-check v1 facts=13 refused=0 verdict=PARTIAL gap=GAP-8E750B record=9 recomputable=9
+count=not-in-these-bytes`. Read the last field first. It says the count of six was not confirmed here --
+one report ships, six were claimed -- so the receipt carries the number and the fact that it could not be
+reached in the same line. A receipt that dropped that field would be a shorter, greener, less true
+sentence, and the drill that produced it (count raised to forty with the page rewritten) is kept in the
+self-test so the tool cannot quietly regress to two words.
