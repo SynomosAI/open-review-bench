@@ -257,6 +257,15 @@ GRANDFATHERED = {
         "describe the file the census is taken of -- and round 85 removed it by exempting those two "
         "records from parity's byte comparison. Recorded rather than forgiven, because the count is "
         "right, and because each of the three was true of the commit it named",
+    87: "this round froze the census three times, v266, v267 and v268, and the cause is the collision, "
+        "not a tree edited by hand: another seat's fifty commits and its own census v264 landed on "
+        "origin/main while this branch stood still, so the first freeze named a tree that was already "
+        "behind. v266 was taken on the merged tree, then the loop's reading had to be re-emitted after "
+        "the merge before the census could name it, which cost v267, and the ship's two record lines "
+        "cost v268 under the same recursion round 84 recorded. Each of the three was true of the commit "
+        "it named. Recorded rather than forgiven, and the entry is the same collision round 86 wrote "
+        "down: a shared branch cannot be closed by one seat, so the freeze still lands before the push "
+        "that discovers it -- what the gate can do is refuse the round that does not say so",
 }
 
 # A second table, for the other gate. The census table above excuses a round that froze twice; this one

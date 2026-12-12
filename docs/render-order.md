@@ -2702,3 +2702,22 @@ apart. The check is therefore a statement about **the commit's tree with the two
 removed** — it pins the code, the documents and every other file in the copy to what GitHub serves,
 and it cannot pin which of two commits that differ only in those two files was packed. Naming a
 commit is still worth doing, because it makes the claim falsifiable; it just is not the whole claim.
+
+### §88b · The gate counted round 87's three freezes the morning after
+
+`loop --check` walked onto round 88's clean tree and refused round 87: `froze the census 3 times`.
+That count is correct and no one had seen it before, because the third of those freezes was the last
+commit of round 87 and the gate is read on a tree that contains the whole round only once the round
+is over. So the retort a gate deserves here is not "it was fine at the time" — it is to write the
+cause where the gate reads it, which is the same table round 86 used for the same collision: v266 was
+taken on the merged tree, the loop reading had to be re-emitted after the merge before a census could
+name it, and the ship's two record lines arrived last. Three freezes, one cause, and each of them true
+of the commit it named.
+
+What is not claimed: that the rule now covers it. The census table is still per round — a round that
+wants a second freeze writes a paragraph and a person reads it. Round 87 tried a class rule for the
+gate that counts commits behind a census (§87) and it worked; the class rule for *this* gate is not
+built, and the difference is written down rather than glossed: the commits between v266 and v267
+include this round's own work as well as another seat's and a merge, so "every commit in between is
+someone else's" would not have passed it either. A rule that fit this case would have to know which
+commits came from a shared branch, and the tree does not say.
