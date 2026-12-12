@@ -1284,7 +1284,7 @@ def outside_run(zip_path, by=None, sheet=None, run=None, host=None, host_src=Non
     return (out, line, facts)
 
 
-def outside_row_problems(line, sheet=None, maint_path=None):
+def outside_row_problems(line, sheet=None, maint_path=None, here=None):
     """Round 90: is this pasted line a run of the file we published, by somebody who is not us?
 
     Six questions and every one of them has a source of truth that is not the line itself: the login
@@ -1407,7 +1407,7 @@ def outside_row_problems(line, sheet=None, maint_path=None):
         out.append("host=%r is not a machine tag (16 hex characters); without one a row cannot be "
                    "told apart from a run of mine on this machine" % got["host"])
     else:
-        here = host_ident()
+        here = here or host_ident()
         if got["host"] == here[0]:
             # round 96: this machine can be asked, so every part of the claim is held to the answer
             if got.get("host_src") != here[1]:
@@ -2596,12 +2596,24 @@ def selftest():
                                                   host_ident()[3], os.path.basename(zship),
                                                   _t["sha256"], "someone-else", _today())))
     _here = host_ident()
+    # Round 99, found by CI and not by this desk. The case used to ask the machine what it was and then
+    # swap one field on a row that still described the old answer: the row was wrong twice, so the
+    # refusal could come from the place and the sentence being read never had to be printed. On this
+    # desk, whose name comes from the registry, it was still refused for the right reason; on a Linux
+    # runner it was refused for the place alone and the reading went red on a claim it never checked.
+    # A rule about "this machine" should not be tested by guessing what the machine running the test
+    # is, so both sides are now stated: one identity judges, one is the row. The row keeps the same tag
+    # and is wrong in exactly one respect -- it says the tag came from a source this machine does not use.
+    _judge = ("0123456789abcdef", "registry", HOST_EV_REGISTRY, "b" * 16)
+    _row = ("0123456789abcdef", "mac", "uuid.getnode", "c" * 16)
+    _synth = (re.sub(r"host=[0-9a-f]{16}", "host=" + _row[0], here_line, count=1)
+              .replace("host_src=mac", "host_src=" + _row[1])
+              .replace("host_ev=uuid.getnode", "host_ev=" + _row[2])
+              .replace("host_check=" + FCHK, "host_check=" + _row[3]))
     c("this machine's name with a source this machine does not use is refused, and the refusal names "
       "the source it does use",
-      any(("this machine names itself from " + _here[1]) in x for x in outside_row_problems(
-          here_line.replace("host_src=mac",
-                            "host_src=" + ("registry" if _here[1] != "registry" else "mac")),
-          sheet=sh, maint_path=mp)[0]))
+      any("this machine names itself from registry" in x
+          for x in outside_row_problems(_synth, sheet=sh, maint_path=mp, here=_judge)[0]))
     c("this machine's name with somebody else's commitment is refused, not silently accepted",
       any("recomputing the value here gives" in x for x in outside_row_problems(
           here_line.replace("host_check=" + FCHK, "host_check=" + "0" * 16),
