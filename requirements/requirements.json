@@ -1249,14 +1249,18 @@
         {
           "on": "2026-12-09",
           "why": "round 47: two station fixtures named R99 as an unknown requirement id; they now use R99999 so registering a requirement cannot turn a green station red"
+        },
+        {
+          "on": "2026-12-12",
+          "why": "round 88 changed receipts/answer_receipt.py (the tree leg against GitHub and the archive's own note of the commit it packed); the review is re-taken on the file as it now stands, with the round's five drills in docs/render-order.md §88"
         }
       ],
       "id": "R21",
       "outcome": "O3",
       "requirement": "running the acceptance battery must leave the checkout unchanged: every report a run produces is written to a directory it is given, so a clean tree after a run means nothing was rewritten and a dirty one is a defect, not a habit",
       "review_scope": "two local runs to separate temporary directories, 25 of 25 stations each, with git status showing only the two files edited by hand and neither report file; the uc30 station now reads the copy it just wrote instead of the tracked one; selftest.yml runs the battery into RUNNER_TEMP and its last step refuses a non-empty git status --porcelain",
-      "reviewed_on": "2026-12-09",
-      "sha256": "cbf9a2b29b38cb0fc91986e5ce089c350b55cc7ff3af2a2f4122392695406e7a",
+      "reviewed_on": "2026-12-12",
+      "sha256": "cf826a99b686a9a6c0f8de9a515e8ebc7bb0ae12697c632de792a9cf9bc78813",
       "task": "a check must not edit what it checks",
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator"
