@@ -1083,7 +1083,7 @@ def check_tree(zip_path, drop=None, ask=True, fetch=None, repo=DEFAULT_REPO):
     return (out, facts)
 
 
-def ship_archive(zip_path, log=None, sheet=None, tool=None, run=None, census=None):
+def ship_archive(zip_path, log=None, sheet=None, tool=None, run=None, census=None, fetch=None):
     """Judge the archive, and only then write it into both lists. Returns (problems, line).
 
     Two lines are written from the same reading: the check line (`orb-archive-check v1`, whose sha256
@@ -1098,6 +1098,16 @@ def ship_archive(zip_path, log=None, sheet=None, tool=None, run=None, census=Non
     problems = census_problems(zip_path, census)
     if problems:
         return (problems, None)
+    # Round 89: a record written before the commit is on GitHub names a file that nobody can hold
+    # against anything. Round 88 shipped an archive whose note named a commit still only on this
+    # machine, and the new leg refused it until the push landed -- the gate noticed, the ship did not.
+    # So the ship now asks the same question the reader will ask, and refuses to write a row for a file
+    # whose commit GitHub cannot serve. The order that follows is the honest one: push first, ship second.
+    tproblems, tfacts = check_tree(zip_path, fetch=fetch)
+    if tproblems:
+        return (tproblems + ["nothing was written to %s: a record of a file whose commit GitHub cannot "
+                             "serve is a record a reader cannot use -- push the commit, then ship"
+                             % os.path.basename(sheet or SHIPPED)], None)
     raw = io.open(zip_path, "rb").read()
     full = hashlib.sha256(raw).hexdigest()
     n = _count(zip_path)
@@ -1110,6 +1120,8 @@ def ship_archive(zip_path, log=None, sheet=None, tool=None, run=None, census=Non
         f.write(json.dumps({"name": name, "files": n, "bytes": len(raw), "sha256": full,
                             "census": "v%s@%s" % (carried.get("version"),
                                                   (carried.get("commit") or "")[:8]),
+                            "tree": (tfacts.get("here") or ""),
+                            "tree_at_commit": (tfacts.get("remote") or ""),
                             "checked_on": _today(), "line": line}, ensure_ascii=False) + "\n")
     return ([], line)
 
@@ -1598,7 +1610,7 @@ def selftest():
     # -- the archive is run by itself -------------------------------------------------------------
     import zipfile
 
-    def mkzip(names, tag="a", files=None, inv=True, version=250):
+    def mkzip(names, tag="a", files=None, inv=True, version=250, commit=""):
         p = os.path.join(tmp, "arc-%s.zip" % tag)
         total = len(names) + (1 if inv else 0)
         with zipfile.ZipFile(p, "w") as z:
@@ -1608,7 +1620,8 @@ def selftest():
             if inv:
                 z.writestr("publish/inventory.json",
                            json.dumps({"files": files if files is not None else total,
-                                       "version": version}))
+                                       "version": version,
+                                       **({"commit": commit} if commit else {})}))
         return p
 
     def canned(dual_word="current in this copy's part", ledger_rc=0, rubber=False):
@@ -1690,7 +1703,14 @@ def selftest():
 
     # -- round 84: the record has to name a file that was published -------------------------------
     # -- round 85: and that file has to carry the census this tree names ---------------------------
+    # Round 89: shipping now asks GitHub about the commit the copy names, so this fixture says which
+    # commit it is a copy of -- in the zip comment, the way a real archive does. Changing the census
+    # inside it instead would move the numbers the next four checks are about.
     zp_ship = mkzip(["receipts/answer_receipt.py", "outward/ledger-dual.txt"], "shipok")
+    _here, _b = archive_files(zp_ship)
+    with zipfile.ZipFile(zp_ship, "a") as _z:
+        _z.comment = ("%s commit=%s tree=%s files=%d"
+                      % (SOURCE_PREFIX, "c" * 40, _tree_of(_here), len(_here))).encode("utf-8")
     census_at(_count(zp_ship))
     pr, _l = ship_archive(mkzip(["receipts/answer_receipt.py", "outward/ledger-dual.txt"], "old", version=249),
                           log=alog, sheet=sheet, run=canned(), census=cen)
@@ -1699,7 +1719,19 @@ def selftest():
     pr, _l = ship_archive(zp_ship, log=alog, sheet=sheet, run=canned(), census=os.path.join(tmp, "nocen.json"))
     c("an archive that agrees with a tree whose census cannot be read is refused, not assumed right",
       pr != [] and any("cannot be read" in x for x in pr))
-    pr_shipped, line_shipped = ship_archive(zp_ship, log=alog, sheet=sheet, run=canned(), census=cen)
+    def reachable(zip_path):
+        """A stand-in for GitHub that serves exactly the files this zip carries."""
+        here, _b = archive_files(zip_path)
+        entries = [{"path": k, "mode": v[0], "type": "blob", "sha": v[1]} for k, v in here.items()]
+
+        def fetch(url, timeout=25):
+            if "/git/commits/" in url:
+                return {"tree": {"sha": "T" * 40}}
+            return {"tree": entries}
+        return fetch
+
+    pr_shipped, line_shipped = ship_archive(zp_ship, log=alog, sheet=sheet, run=canned(), census=cen,
+                                            fetch=reachable(zp_ship))
     ent = shipped_entries(sheet)[-1] if shipped_entries(sheet) else {}
     c("shipping checks the archive and publishes it with the full digest, not the 16-character prefix",
       pr_shipped == [] and line_shipped and len(ent.get("sha256") or "") == 64
@@ -1928,6 +1960,39 @@ def selftest():
     c("a note that names a commit and a tree that is not that commit's tree is refused before the "
       "files are compared, so a forgery has to agree with GitHub about the tree before its content "
       "is even looked at", any("not packed from the commit it names" in x for x in probs))
+    # Round 89: a record may not name a commit GitHub cannot serve.
+    zship = mkzip(["receipts/answer_receipt.py", "outward/ledger-dual.txt"], "order", version=252,
+                  commit="c" * 40)
+    census_at(_count(zship), version=252)
+    sh = os.path.join(tmp, "order.jsonl")
+    before = io.open(sh, "w", encoding="utf-8")
+    before.write("")
+    before.close()
+    pr, ln = ship_archive(zship, log=os.path.join(tmp, "order-log.jsonl"), sheet=sh, run=canned(), census=cen,
+                          fetch=lambda url, timeout=25: None)
+    c("an archive whose commit GitHub cannot serve is not shipped, nothing is written, and the "
+      "refusal says to push first and ship second",
+      pr != [] and ln is None and len(io.open(sh, encoding="utf-8").read().strip()) == 0
+      and any("push the commit" in x for x in pr))
+    wrong = [{"path": k, "mode": v[0], "type": "blob", "sha": ("0" * 40 if i == 0 else v[1])}
+             for i, (k, v) in enumerate(sorted(archive_files(zship)[0].items()))]
+
+    def off(url, timeout=25):
+        if "/git/commits/" in url:
+            return {"tree": {"sha": "T" * 40}}
+        return {"tree": wrong}
+    pr, ln = ship_archive(zship, log=os.path.join(tmp, "order-log.jsonl"), sheet=sh, run=canned(), census=cen, fetch=off)
+    c("an archive whose bytes differ from the commit it names is not shipped either, and the refusal "
+      "is the reader's own refusal plus one sentence about the record",
+      pr != [] and ln is None and any("differ" in x or "different bytes" in x for x in pr)
+      and len(io.open(sh, encoding="utf-8").read().strip()) == 0)
+    pr, ln = ship_archive(zship, log=os.path.join(tmp, "order-log.jsonl"), sheet=sh, run=canned(), census=cen,
+                          fetch=reachable(zship))
+    shipped_row = json.loads(io.open(sh, encoding="utf-8").read().strip().split("\n")[-1])
+    c("a file whose commit is servable is shipped, and its row now carries the two tree numbers so a "
+      "reader does not have to run anything to know which pair to compare",
+      pr == [] and ln and shipped_row.get("tree") and shipped_row.get("tree_at_commit") == shipped_row.get("tree"))
+    census_at(_count(zp_ship))
     for name, ok in checks:
         print("  %s %s" % ("ok  " if ok else "FAIL", name))
     print("answer receipt reader self-test %d/%d" % (sum(1 for _n, ok in checks if ok), len(checks)))

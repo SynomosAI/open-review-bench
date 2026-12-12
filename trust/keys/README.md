@@ -552,3 +552,9 @@ anything about whether the list itself is honest — it is edited by the same pe
 `orb-archive-source v1 commit=… tree=… files=…` 放在 zip 注释，不在任何文件里：一个文件装不下包含它
 自己那棵树的哈希。检查会先看注释里的 `tree=` 是否等于 GitHub 报的那个提交的树——不等就在比文件之前
 被拒——再把去掉两个记录文件后的树逐字节对上。没有注记的旧包退回 census 提交，并且被拒。
+
+#### §89 · 账上的每一行，点着的是推送之后才查得到的提交
+
+`--ship-archive` 现在先问 GitHub：这个包点名的提交能不能读到、字节与它是否相符。查不到就什么都不写，
+并在拒绝里说「先推、后记」。记录行因此从 census 之后的「打包时」挪到「推送后」，仍是唯二允许落在
+census 之后的文件。行里带 `tree` 与 `tree_at_commit` 两个数，读者不必先跑一遍才知道该比哪一对。

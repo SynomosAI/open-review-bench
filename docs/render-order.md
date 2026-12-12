@@ -2721,3 +2721,51 @@ built, and the difference is written down rather than glossed: the commits betwe
 include this round's own work as well as another seat's and a merge, so "every commit in between is
 someone else's" would not have passed it either. A rule that fit this case would have to know which
 commits came from a shared branch, and the tree does not say.
+
+### §89 · The order was wrong, and the ship was the one that did not notice
+
+Round 88 built an archive, shipped it, committed the two record lines and pushed — the order every
+round had used. Then the new leg refused the file it had just published: `GitHub did not say which
+tree 85250aea has`, because at the moment of shipping that commit existed on one machine. The reader
+in the other seat would have got a file whose own note names a commit nobody can look up, and the
+record would have said the file was checked.
+
+A check that notices is not a gate. `--ship-archive` now asks the reader's question before it writes
+anything: it reads the copy into git's tree hash, asks GitHub for the commit the copy names, and
+compares — the same call, the same two numbers, run at ship time instead of read time. A refusal
+appends one sentence to the reader's own refusal, because the reason to stop is different here:
+nothing was written, and the fix is an order, not a file.
+
+> nothing was written to outward/shipped-archives.jsonl: a record of a file whose commit GitHub cannot
+> serve is a record a reader cannot use -- push the commit, then ship
+
+What follows is the honest order, and it is not the one this bench used for eighty-eight rounds:
+**push first, ship second.** The record lines are the only commits allowed behind a census (round 87's
+class rule), so moving them after the push costs nothing the gate can see, and it buys the one thing
+that matters: every row in `outward/shipped-archives.jsonl` now names a commit that a stranger can
+look up at the moment the row was written.
+
+The row carries the two numbers now, so a reader does not have to run anything to know which pair to
+compare:
+
+| field | what it is |
+|---|---|
+| `tree` | the hash of the 788 files in the file you were given |
+| `tree_at_commit` | the same tree with the two record files taken back out — equal to `tree` by construction, and equal to GitHub's tree for the named commit once those two paths are removed |
+
+Three self-tests, and the middle one is the one that would have caught round 88:
+
+- an archive whose commit GitHub cannot serve is refused, nothing is written, and the refusal says to
+  push first;
+- an archive whose bytes differ from the commit it names is refused by the reader's own refusal plus
+  one sentence about the record;
+- a file whose commit is servable is shipped, and the row carries both numbers.
+
+The drill is this round itself: the archive was built, checked, and then handed to `--ship-archive`
+**before** the push. It was refused, with the sentence above. The push landed, the same command was
+run again, and the row was written. That is the difference between a check and a gate, and it cost
+one command.
+
+What is still not proven: that the row was written *after* the bytes stopped changing. The gate proves
+the commit is readable and the bytes match it; it cannot prove that no later commit changed the tree
+again, because that is what the census is for, and the census is frozen before the archive is built.

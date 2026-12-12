@@ -927,3 +927,11 @@ A dispute about provenance used to end at "the digest matches the list". Now a c
 names: `--check-tree-against <file>`. The refusal names the file that differs. One bound is written
 into the section and the drills: the comparison runs with the two record files removed, so two
 commits that differ only in those files are indistinguishable, and a copy from either passes.
+
+### §89 · A published row now names a commit you can look up
+
+The order used to be ship-then-push, which meant a row could name a commit that existed only on the
+author's machine; round 88's own new check refused the file it had just published, for exactly that
+reason. `--ship-archive` now refuses to write for a commit GitHub cannot serve, with the sentence
+that names the fix: push, then ship. The row also carries `tree` and `tree_at_commit`, so a reader can
+see which pair of numbers to compare without running the tool.

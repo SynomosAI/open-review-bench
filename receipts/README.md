@@ -382,3 +382,12 @@ tree hash, asks GitHub for the commit's tree and its listing, and compares. Two 
 they differ by design: the commit's own tree includes the two files that record archive checks, and a
 copy cannot carry those, so the number your files match is that tree with those two paths removed.
 `--offline` prints the number and refuses to call it a pass.
+
+## §89 · Ship after the push, not before it
+
+`outward/shipped-archives.jsonl` rows now carry `tree` (the hash of the files in the archive) and
+`tree_at_commit` (the same tree with the two record files removed). More important than the fields is
+the order: `--ship-archive` refuses to write a row for an archive whose commit GitHub cannot serve, so
+a row can only be written after the push. Round 88 published a file whose note named a commit that
+existed on one machine; the leg added in that round refused it, and this round made the refusal happen
+before the row instead of after the reader.
