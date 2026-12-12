@@ -264,10 +264,10 @@ of one of them:
 | `e7d6134538d0` | Merge pull request #69 from SynomosAI/docs/readme-hold-the-door-open | not placed | v261 (round 84) at `682d4ecd54d6` | v265 (round 2026) at `b4a4b80288bc` | the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named |
 | `e19693340519` | #70 round: second pass explicit — audit must run after the commi | not placed | v261 (round 84) at `682d4ecd54d6` | v265 (round 2026) at `b4a4b80288bc` | the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named |
 | `b4a4b80288bc` | round pass 1: render on main after #68/#69/#70 | not placed | v261 (round 84) at `682d4ecd54d6` | v265 (round 2026) at `b4a4b80288bc` | the ledger is 1942 rounds wide here: v261 closes round 84 and v265 closes round 2026, so the commits between them could be in any of the rounds the ledger never named |
-| `c65449d0534d` | census freeze after pass 2 | not placed | v265 (round 2026) at `b4a4b80288bc` | -- | no census has frozen this commit: it is at the open end |
-| `3cdcf2643e3f` | Merge pull request #71 from SynomosAI/round/seats-two-pass | not placed | v265 (round 2026) at `b4a4b80288bc` | -- | no census has frozen this commit: it is at the open end |
-| `3ad37e3e9ecc` | #72 docs(receipt): 61/71 is not a failure | not placed | v265 (round 2026) at `b4a4b80288bc` | -- | no census has frozen this commit: it is at the open end |
-| `45eba6b2fb8a` | #73 docs: START.md single entry page | not placed | v265 (round 2026) at `b4a4b80288bc` | -- | no census has frozen this commit: it is at the open end |
+| `c65449d0534d` | census freeze after pass 2 | not placed | v265 (round 2026) at `b4a4b80288bc` | v266 (round 87) at `4b10873e1839` | the ledger's round numbers go backwards at v266 |
+| `3cdcf2643e3f` | Merge pull request #71 from SynomosAI/round/seats-two-pass | not placed | v265 (round 2026) at `b4a4b80288bc` | v266 (round 87) at `4b10873e1839` | the ledger's round numbers go backwards at v266 |
+| `3ad37e3e9ecc` | #72 docs(receipt): 61/71 is not a failure | not placed | v265 (round 2026) at `b4a4b80288bc` | v266 (round 87) at `4b10873e1839` | the ledger's round numbers go backwards at v266 |
+| `45eba6b2fb8a` | #73 docs: START.md single entry page | not placed | v265 (round 2026) at `b4a4b80288bc` | v266 (round 87) at `4b10873e1839` | the ledger's round numbers go backwards at v266 |
 
 **165 of 232 are placed, 67 are refused with the interval they fell in.** The refusals are the honest
 part: these commits sit in spans where the ledger names no round, and the page says so on the line
@@ -343,10 +343,10 @@ does not exist, and the sentence that would have to be added to make it exist:
 - `e7d6134538d0` (Merge pull request #69 from SynomosAI/docs/readme-ho) -- no census names rounds 85-2025, so the nearest marks are v261 (round 84) and v265 (round 2026); placing it needs a census taken inside that span that contains this commit and closes the round the commit was made in -- a line that merely names a round in the gap does not place it
 - `e19693340519` (#70 round: second pass explicit — audit must run aft) -- no census names rounds 85-2025, so the nearest marks are v261 (round 84) and v265 (round 2026); placing it needs a census taken inside that span that contains this commit and closes the round the commit was made in -- a line that merely names a round in the gap does not place it
 - `b4a4b80288bc` (round pass 1: render on main after #68/#69/#70) -- no census names rounds 85-2025, so the nearest marks are v261 (round 84) and v265 (round 2026); placing it needs a census taken inside that span that contains this commit and closes the round the commit was made in -- a line that merely names a round in the gap does not place it
-- `c65449d0534d` (census freeze after pass 2) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `3cdcf2643e3f` (Merge pull request #71 from SynomosAI/round/seats-tw) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `3ad37e3e9ecc` (#72 docs(receipt): 61/71 is not a failure) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `45eba6b2fb8a` (#73 docs: START.md single entry page) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
+- `c65449d0534d` (census freeze after pass 2) -- rounds 2026 and 87 are both marked and no round is missing between them, so the pair exists and the reading above should have placed it -- this line is a defect, not a limit
+- `3cdcf2643e3f` (Merge pull request #71 from SynomosAI/round/seats-tw) -- rounds 2026 and 87 are both marked and no round is missing between them, so the pair exists and the reading above should have placed it -- this line is a defect, not a limit
+- `3ad37e3e9ecc` (#72 docs(receipt): 61/71 is not a failure) -- rounds 2026 and 87 are both marked and no round is missing between them, so the pair exists and the reading above should have placed it -- this line is a defect, not a limit
+- `45eba6b2fb8a` (#73 docs: START.md single entry page) -- rounds 2026 and 87 are both marked and no round is missing between them, so the pair exists and the reading above should have placed it -- this line is a defect, not a limit
 
 ## What this page cannot tell you
 

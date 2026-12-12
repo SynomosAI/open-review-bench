@@ -3614,28 +3614,38 @@
    "sha": "3ad37e3e9ecc",
    "subject": "#72 docs(receipt): 61/71 is not a failure",
    "anchor": null,
-   "why": "no census has frozen this commit: it is at the open end",
+   "why": "the ledger's round numbers go backwards at v266",
    "from": {
     "version": 265,
     "round": 2026,
     "commit": "b4a4b80288bc",
     "read_from": "inline"
    },
-   "to": null
+   "to": {
+    "version": 266,
+    "round": 87,
+    "commit": "4b10873e1839",
+    "read_from": "head"
+   }
   },
   {
    "round": 86,
    "sha": "3cdcf2643e3f",
    "subject": "Merge pull request #71 from SynomosAI/round/seats-two-pass",
    "anchor": null,
-   "why": "no census has frozen this commit: it is at the open end",
+   "why": "the ledger's round numbers go backwards at v266",
    "from": {
     "version": 265,
     "round": 2026,
     "commit": "b4a4b80288bc",
     "read_from": "inline"
    },
-   "to": null
+   "to": {
+    "version": 266,
+    "round": 87,
+    "commit": "4b10873e1839",
+    "read_from": "head"
+   }
   },
   {
    "round": 86,
@@ -3680,14 +3690,19 @@
    "sha": "45eba6b2fb8a",
    "subject": "#73 docs: START.md single entry page",
    "anchor": null,
-   "why": "no census has frozen this commit: it is at the open end",
+   "why": "the ledger's round numbers go backwards at v266",
    "from": {
     "version": 265,
     "round": 2026,
     "commit": "b4a4b80288bc",
     "read_from": "inline"
    },
-   "to": null
+   "to": {
+    "version": 266,
+    "round": 87,
+    "commit": "4b10873e1839",
+    "read_from": "head"
+   }
   },
   {
    "round": 86,
@@ -4131,14 +4146,19 @@
    "sha": "c65449d0534d",
    "subject": "census freeze after pass 2",
    "anchor": null,
-   "why": "no census has frozen this commit: it is at the open end",
+   "why": "the ledger's round numbers go backwards at v266",
    "from": {
     "version": 265,
     "round": 2026,
     "commit": "b4a4b80288bc",
     "read_from": "inline"
    },
-   "to": null
+   "to": {
+    "version": 266,
+    "round": 87,
+    "commit": "4b10873e1839",
+    "read_from": "head"
+   }
   },
   {
    "round": 86,
@@ -6891,27 +6911,37 @@
    "round": 86,
    "sha": "3ad37e3e9ecc",
    "subject": "#72 docs(receipt): 61/71 is not a failure",
-   "why": "no census has frozen this commit: it is at the open end",
+   "why": "the ledger's round numbers go backwards at v266",
    "from": {
     "version": 265,
     "round": 2026,
     "commit": "b4a4b80288bc",
     "read_from": "inline"
    },
-   "to": null
+   "to": {
+    "version": 266,
+    "round": 87,
+    "commit": "4b10873e1839",
+    "read_from": "head"
+   }
   },
   {
    "round": 86,
    "sha": "3cdcf2643e3f",
    "subject": "Merge pull request #71 from SynomosAI/round/seats-two-pass",
-   "why": "no census has frozen this commit: it is at the open end",
+   "why": "the ledger's round numbers go backwards at v266",
    "from": {
     "version": 265,
     "round": 2026,
     "commit": "b4a4b80288bc",
     "read_from": "inline"
    },
-   "to": null
+   "to": {
+    "version": 266,
+    "round": 87,
+    "commit": "4b10873e1839",
+    "read_from": "head"
+   }
   },
   {
    "round": 86,
@@ -6953,14 +6983,19 @@
    "round": 86,
    "sha": "45eba6b2fb8a",
    "subject": "#73 docs: START.md single entry page",
-   "why": "no census has frozen this commit: it is at the open end",
+   "why": "the ledger's round numbers go backwards at v266",
    "from": {
     "version": 265,
     "round": 2026,
     "commit": "b4a4b80288bc",
     "read_from": "inline"
    },
-   "to": null
+   "to": {
+    "version": 266,
+    "round": 87,
+    "commit": "4b10873e1839",
+    "read_from": "head"
+   }
   },
   {
    "round": 86,
@@ -7380,14 +7415,19 @@
    "round": 86,
    "sha": "c65449d0534d",
    "subject": "census freeze after pass 2",
-   "why": "no census has frozen this commit: it is at the open end",
+   "why": "the ledger's round numbers go backwards at v266",
    "from": {
     "version": 265,
     "round": 2026,
     "commit": "b4a4b80288bc",
     "read_from": "inline"
    },
-   "to": null
+   "to": {
+    "version": 266,
+    "round": 87,
+    "commit": "4b10873e1839",
+    "read_from": "head"
+   }
   },
   {
    "round": 86,
