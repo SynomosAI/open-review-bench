@@ -1,9 +1,9 @@
 {
  "schema": "orb-flows/1",
- "recorded_on": "2026-12-08",
+ "recorded_on": "2026-12-12",
  "from_country": "CN",
  "written_by": "the maintainer, by reading the tree with crossborder.py --scan rather than by reciting a policy",
- "note": "One row per place in this tree that can send or receive bytes over a network. The rows were found by scanning, not by remembering: `python crossborder/crossborder.py --scan` lists fourteen sites on this commit, and --check refuses any site that no row claims, so a new network call cannot arrive quietly. A destination country of `unknown` is a record of not knowing, not a placeholder: the competitor pages are named at run time in competitors/, and nobody here can say which country serves them.",
+ "note": "One row per place in this tree that can send or receive bytes over a network. The rows were found by scanning, not by remembering: `python crossborder/crossborder.py --scan` lists fifteen sites on this commit, and --check refuses any site that no row claims, so a new network call cannot arrive quietly. A destination country of `unknown` is a record of not knowing, not a placeholder: the competitor pages are named at run time in competitors/, and nobody here can say which country serves them.",
  "flows": [
   {
    "id": "FLOW-01",
@@ -326,6 +326,31 @@
    "log": "the fetched byte count, printed by the checker",
    "retention_at_recipient": "the host's ordinary HTTP logs",
    "border": "unknown"
+  },
+  {
+   "id": "FLOW-13",
+   "what": "a reader's copy held against the public repository: the commit's tree, and the listing of it",
+   "direction": "read",
+   "sites": [
+    "receipts/answer_receipt.py"
+   ],
+   "destinations": [
+    {
+     "host": "api.github.com",
+     "country": "US",
+     "party": "GitHub, Inc."
+    }
+   ],
+   "data": [
+    "a commit sha and a tree sha, in the URL path",
+    "a user agent that says orb-answer-receipt"
+   ],
+   "purpose": "every earlier check compared a file with something kept in this tree; this one asks the public repository what the commit actually contains, which is the only way a copy can be held to where it came from rather than to what we say about it",
+   "basis": "the repository is public and the two shas are already published in the census; the call carries no credential, reads nothing private, and writes nothing at the far end",
+   "frequency": "on demand, when a reader runs --check-tree-against; never in CI",
+   "log": "the verdict line prints the commit, the tree GitHub reported and the tree the copy hashes to; the run is the reader's own and leaves no file here",
+   "retention_at_recipient": "GitHub's ordinary API logs; this repository keeps no copy of the response",
+   "border": "cross"
   }
  ]
 }
