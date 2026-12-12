@@ -1507,6 +1507,10 @@
         {
           "on": "2026-12-12",
           "why": "round 97 changed diagnose/diagnose.py: a check that raises is now BROKEN rather than UNKNOWN, it becomes a P0 finding, the headline counts it in words, and --check refuses a report containing one. The sentence this requirement makes about the diagnosis is unchanged in subject and wider in reach: the summary can no longer add a crashed check to its numbers. Re-taken on the file as it now stands; see docs/render-order.md section 97"
+        },
+        {
+          "on": "2026-12-12",
+          "why": "round 98 added an age record to diagnose: each gap now carries its first sighting, the last time its evidence changed, how many reports have carried it, and a stale mark at six unchanged reports, with advance=False so that reading the diagnosis does not count as an observation. The sentences R31 and R151 make about the diagnosis are unchanged in subject and wider in reach: a row is now also dated. Re-taken on the file as it now stands; see docs/render-order.md section 98"
         }
       ],
       "id": "R31",
@@ -1514,7 +1518,7 @@
       "requirement": "the bench must find its own contradictions, not only run its own tests: ten checks compare what the repository already produced (a report, an audit, a ledger, a coverage count, the numbers on its pages) against each other, every result is one of the seven, and every gap carries a remedy and a priority",
       "review_scope": "ten checks over accepted artefacts; --write produces self_diagnosis_report.{json,md}, capability_gap_registry.json and improvement_backlog.md; --check refuses a stale report or a gap list that no longer follows; --selftest (7 checks) proves a citation of an id never taken is caught; the coverage check calls requirements.py rather than inventing a second count, because its own walk saw 91 where the ledger said 93",
       "reviewed_on": "2026-12-12",
-      "sha256": "4de4eadeede00ad65eb813e98f00e49bbd75f0b426e779854c8ae51b6ccf93ba",
+      "sha256": "22e45954864ee8c653f038e55c926880b106c4252d2e78a4b8ab2dad87713381",
       "task": "the bench reads its own output and finds where it disagrees with itself",
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator"
@@ -7945,11 +7949,36 @@
       "verification_method": "own run, single operator, this machine: diagnose selftest 12/12, requirements selftest 21/21, the raise drill above, and the round's log",
       "verified_on": null,
       "reviewed_on": "2026-12-12",
-      "sha256": "4de4eadeede00ad65eb813e98f00e49bbd75f0b426e779854c8ae51b6ccf93ba",
+      "sha256": "22e45954864ee8c653f038e55c926880b106c4252d2e78a4b8ab2dad87713381",
       "history": [
         {
           "on": "2026-12-12",
           "why": "registered with BROKEN, the P0 rule for a raised check, and the checkout-bytes sentence in requirements --check; the round's own CI history is the evidence that the old word hid a check that never ran"
+        },
+        {
+          "on": "2026-12-12",
+          "why": "round 98 added an age record to diagnose: each gap now carries its first sighting, the last time its evidence changed, how many reports have carried it, and a stale mark at six unchanged reports, with advance=False so that reading the diagnosis does not count as an observation. The sentences R31 and R151 make about the diagnosis are unchanged in subject and wider in reach: a row is now also dated. Re-taken on the file as it now stands; see docs/render-order.md section 98"
+        }
+      ]
+    },
+    {
+      "id": "R152",
+      "outcome": "O4",
+      "deliverable": "diagnose/diagnose.py",
+      "command": "python3 diagnose/diagnose.py --check",
+      "requirement": "A gap that had been on the list for six rounds said exactly what it said on the first day, and the report could not tell it from a gap that had just appeared: both were one row. diagnose/gap-age.json now holds, per gap id, the first sighting, the last time the evidence changed, the number of reports that carried it, and the number of those that carried the same wording; the backlog prints an observed column and a sentence naming every gap at or past six. Three limits are printed with it: the count is reports and not days, so it is a lower bound; the age is evidence and not a gate, so an old gap does not fail --check; and a gap whose evidence moves resets the count while keeping its first sighting. Reading is not observing -- --check recomputes the diagnosis, so it passes advance=False and cannot move the count it is comparing.",
+      "review_scope": "diagnose --selftest 12 -> 19, seven new: a new gap starts at one observation; the same evidence counts again and keeps the first sighting; changed evidence moves the date and keeps the first sighting; one unchanged repeat is not yet stale; at the threshold it is; the backlog prints how long; a read is not an observation. Drill: GAP-8E750B's record set to five observations dated 2026-11-01, --write printed one line naming it as unchanged for six reports and the backlog carried 'same wording since 2026-11-01' and the 'counts reports, not days' line; the file was restored and --check returned 0 problem(s) twice in a row.",
+      "task": "make a finding that never moves visible as such, without turning age into a pass or a fail",
+      "status": "done",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine: diagnose selftest 19/19, the five-observation drill above, and two consecutive write-then-check pairs that agree",
+      "verified_on": null,
+      "reviewed_on": "2026-12-12",
+      "sha256": "22e45954864ee8c653f038e55c926880b106c4252d2e78a4b8ab2dad87713381",
+      "history": [
+        {
+          "on": "2026-12-12",
+          "why": "registered with the age file, the observed column, the report-not-days limit, and the advance=False branch that keeps a read from counting as an observation"
         }
       ]
     }
