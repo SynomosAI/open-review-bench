@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T22:57:57+0800",
+ "generated_at": "2026-12-12T23:27:18+0800",
  "gaps": [
   {
    "id": "GAP-8E750B",
@@ -11,8 +11,8 @@
    "needs": "outside",
    "first_seen": "2026-12-12",
    "last_changed": "2026-12-12",
-   "observations": 11,
-   "same_for": 11,
+   "observations": 13,
+   "same_for": 13,
    "stale": true
   }
  ]
