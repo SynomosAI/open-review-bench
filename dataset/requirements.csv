@@ -151,4 +151,4 @@ R149,receipts/answer_receipt.py,cbabb528a492b2bac4f7b95664139a3a1eec101f3c764b59
 R150,receipts/answer_receipt.py,cbabb528a492b2bac4f7b95664139a3a1eec101f3c764b591a456d714af4c083,UNVERIFIED,python3 receipts/answer_receipt.py --check-outside-ledger
 R151,diagnose/diagnose.py,22e45954864ee8c653f038e55c926880b106c4252d2e78a4b8ab2dad87713381,UNVERIFIED,python3 diagnose/diagnose.py --check
 R152,diagnose/diagnose.py,22e45954864ee8c653f038e55c926880b106c4252d2e78a4b8ab2dad87713381,UNVERIFIED,python3 diagnose/diagnose.py --check
-R153,offline_verifier/check-age.py,04a910fd17bf3fc5dcf471710b88efd1cde49a1a9b7536307b3b1e600257e83e,UNVERIFIED,python3 offline_verifier/check-age.py --selftest
+R153,offline_verifier/check-age.py,da60090ff810d55ae3e1bb69de3256c595fa279427a50b3c1f60c9d2276d5043,UNVERIFIED,python3 offline_verifier/check-age.py --selftest
