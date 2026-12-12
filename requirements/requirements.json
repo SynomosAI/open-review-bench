@@ -7999,11 +7999,15 @@
       "verification_method": "own run, single operator, this machine: selftest 21/21, the two drills above on the real diagnose files with byte-identical restore, and the acceptance station that requires PARTIAL and refuses a tree whose digests were replaced",
       "verified_on": null,
       "reviewed_on": "2026-12-12",
-      "sha256": "04a910fd17bf3fc5dcf471710b88efd1cde49a1a9b7536307b3b1e600257e83e",
+      "sha256": "da60090ff810d55ae3e1bb69de3256c595fa279427a50b3c1f60c9d2276d5043",
       "history": [
         {
           "on": "2026-12-12",
           "why": "registered with the PARTIAL verdict, the four printed limits, and the station that fails if this tool ever prints PASS over a count it did not measure"
+        },
+        {
+          "on": "2026-12-12",
+          "why": "same round, second take: the receipt line was reordered to facts/refused/verdict/gap, because docs/number_check.py reads the substring '1 gap' in 'v1 gap=...' as a claim about how many rows the backlog holds -- and it was right to. The facts and the verdicts are unchanged: selftest still 21/21, the tree still PARTIAL, the drill still PARTIAL on a forged count of forty. Re-taken on the file as it now stands; see receipts/README.md section 99"
         }
       ]
     }
