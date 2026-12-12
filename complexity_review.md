@@ -7,8 +7,8 @@ Measured on 2026-12-13, from `python complexity/complexity.py --check`. This pag
 | packages and root scripts on disk | 123 |
 | covered by at least one requirement | 55 |
 | covered by no requirement (in the debt register) | 68 |
-| core (three or more requirements depend on them) | 9 |
-| requirements | 154 |
+| core (three or more requirements depend on them) | 10 |
+| requirements | 155 |
 
 ## Core modules, and the interface that may not drift
 
@@ -24,6 +24,7 @@ A module is core when three or more requirements run through it, so a change to 
 | receipts | R126, R127, R128, R129, R130, R131, R132, R133, R134, R135, R137, R138, R139, R140, R142, R143, R144, R145, R146, R147, R148, R149, R150 | 18 |
 | release | R79, R80, R82, R84, R85, R86, R87, R88, R89, R90, R91, R92, R93, R94, R95, R96, R97, R98, R99, R100, R101, R102, R103, R104, R105, R106, R107, R108, R109, R110, R111, R112, R113, R114, R115, R116, R117, R118, R119, R120, R121, R122, R123, R141 | 15 |
 | reports | R29, R32, R65, R77 | 4 |
+| stations | R58, R154, R155 | 2 |
 | uc30 | R19, R22, R23, R24, R25, R26, R27 | 7 |
 
 ## The gate a new part must pass

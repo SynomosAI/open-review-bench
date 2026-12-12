@@ -19,7 +19,7 @@ R17,interop/wimse_vectors.py,0281d2cee4aa1833f55c62a75252ef48701bed9ccb5d25cb1c8
 R18,interop/proof_gap.py,ef341f27d8df68f2f50d263728d5130baebedad2302c4ed7103549d35bf2e035,UNVERIFIED,python interop/proof_gap.py --check
 R19,uc30/lifecycle/scope_check.py,e12d0c3e43974b5eca2f653ccedbaddea1c29fd7819fe30677730ab7519e86c7,UNVERIFIED,python uc30/lifecycle/scope_check.py --check
 R20,records/checkpoints.py,d99f14670acda7ad893c20a82ddc1d4f1571cb4aa66c721276d7ac0c7e58d248,UNVERIFIED,python records/checkpoints.py --verify
-R21,acceptance.py,6b77cccece0d177340df9fd875cbbe1e80723c4982c983a28f582f7f3d4dcb68,UNVERIFIED,"python acceptance.py --ci --out-dir ""$TMPDIR/acc"""
+R21,acceptance.py,89511164b03c4fb620a2a7f7b8cde7d5fb0fbb78026582ee707d960760075d33,UNVERIFIED,"python acceptance.py --ci --out-dir ""$TMPDIR/acc"""
 R22,uc30/tools/inputs_root.py,adf60c4ee901ddd14a3e0118026b49697db91bff8e8b15992200b80d199eff98,UNVERIFIED,python uc30/tools/inputs_root.py --check
 R23,uc30/tools/expect_basis.py,ff6a8ed8b71182342ab1224bb65bca48c7fa17d8f311d1db61cad9b630aa54f1,UNVERIFIED,python uc30/tools/expect_basis.py --check
 R24,uc30/tools/code_reach.py,568a129f45f77b6b1fb431d242aa206d266210c533660e2d087cd773045738f5,UNVERIFIED,python uc30/tools/code_reach.py --check
@@ -77,14 +77,14 @@ R75,cite/cite.py,03d63f23475bef0ac0dc15b45404a8e1584145c8dc3d0bfac404ac07012965c
 R76,converge.py,196f2fc17f1e6b48975f0be5ef68b10bc30b802b72c6a25a5d33e40a9ae03cd9,UNVERIFIED,python converge.py --selftest
 R77,reports/sign.py,0e46ef736fd343ce1fc5c60d399bd830abfa05ba053c7835ee574f8597879078,UNVERIFIED,python reports/sign.py --verify reports/ORB-REPORT-0001.json
 R78,workflows/audit.py,d57fde1822feff504b89216423d1e883e70812398c3b95427ae2408b02e958b7,UNVERIFIED,python workflows/audit.py --selftest
-R79,release/loop.py,238a56203564f1abad093de21ad614e4b29cdc324ceafc5198d27a39b60f3076,UNVERIFIED,python release/loop.py --selftest
-R80,release/loop.py,238a56203564f1abad093de21ad614e4b29cdc324ceafc5198d27a39b60f3076,UNVERIFIED,python release/loop.py --check
+R79,release/loop.py,45a107badeb8669dec86dfff7b77b75667663fe084f92d0daa57927c74ebedc3,UNVERIFIED,python release/loop.py --selftest
+R80,release/loop.py,45a107badeb8669dec86dfff7b77b75667663fe084f92d0daa57927c74ebedc3,UNVERIFIED,python release/loop.py --check
 R81,publish/freeze.py,35f00160ad8c5260df7904347a51380fcdb4a6c54cb6ebd8b646dc4efceb0ada,UNVERIFIED,python publish/freeze.py --selftest
-R82,release/loop.py,238a56203564f1abad093de21ad614e4b29cdc324ceafc5198d27a39b60f3076,UNVERIFIED,python release/loop.py --check
+R82,release/loop.py,45a107badeb8669dec86dfff7b77b75667663fe084f92d0daa57927c74ebedc3,UNVERIFIED,python release/loop.py --check
 R83,ip/claims.py,21747f6d4cae1147d0a3e74cad81a5844fbea2f2361e23cecb98824462490936,UNVERIFIED,python ip/claims.py --selftest
-R84,release/loop.py,238a56203564f1abad093de21ad614e4b29cdc324ceafc5198d27a39b60f3076,UNVERIFIED,python release/loop.py --selftest
+R84,release/loop.py,45a107badeb8669dec86dfff7b77b75667663fe084f92d0daa57927c74ebedc3,UNVERIFIED,python release/loop.py --selftest
 R85,release/reread.py,35b01a31d9e97ac85a2eb2a90384825612e85c0f8b5d30dbd9d8860fbc53ac4e,UNVERIFIED,python release/reread.py --selftest
-R86,release/loop.py,238a56203564f1abad093de21ad614e4b29cdc324ceafc5198d27a39b60f3076,UNVERIFIED,python release/loop.py --check
+R86,release/loop.py,45a107badeb8669dec86dfff7b77b75667663fe084f92d0daa57927c74ebedc3,UNVERIFIED,python release/loop.py --check
 R87,release/reread.py,35b01a31d9e97ac85a2eb2a90384825612e85c0f8b5d30dbd9d8860fbc53ac4e,UNVERIFIED,python release/reread.py --selftest
 R88,release/reread.py,35b01a31d9e97ac85a2eb2a90384825612e85c0f8b5d30dbd9d8860fbc53ac4e,UNVERIFIED,python release/reread.py --selftest
 R89,release/reread.py,35b01a31d9e97ac85a2eb2a90384825612e85c0f8b5d30dbd9d8860fbc53ac4e,UNVERIFIED,python release/reread.py --selftest
@@ -113,11 +113,11 @@ R111,release/witness.py,184c99ab6bc9e7a74539d3d85381bc762305601ea17f201a1c6d995c
 R112,release/stamp.py,dfc06cfb4bafcc016d869513b56fc784533a92dd3af563d52b7805e58e84076c,UNVERIFIED,python release/stamp.py --check
 R113,release/stamp.py,dfc06cfb4bafcc016d869513b56fc784533a92dd3af563d52b7805e58e84076c,UNVERIFIED,python release/stamp.py --check
 R114,release/wait.py,a246ffcf5b736178537723c3f731029cda60eac860c0e857e08a2b45fd9c941e,UNVERIFIED,python release/wait.py --check
-R115,release/loop.py,238a56203564f1abad093de21ad614e4b29cdc324ceafc5198d27a39b60f3076,UNVERIFIED,python release/loop.py --check
-R116,release/loop.py,238a56203564f1abad093de21ad614e4b29cdc324ceafc5198d27a39b60f3076,UNVERIFIED,python release/loop.py --check
-R117,release/loop.py,238a56203564f1abad093de21ad614e4b29cdc324ceafc5198d27a39b60f3076,UNVERIFIED,python release/loop.py --check
-R118,release/loop.py,238a56203564f1abad093de21ad614e4b29cdc324ceafc5198d27a39b60f3076,UNVERIFIED,python release/loop.py --check
-R119,release/loop.py,238a56203564f1abad093de21ad614e4b29cdc324ceafc5198d27a39b60f3076,UNVERIFIED,python release/loop.py --check
+R115,release/loop.py,45a107badeb8669dec86dfff7b77b75667663fe084f92d0daa57927c74ebedc3,UNVERIFIED,python release/loop.py --check
+R116,release/loop.py,45a107badeb8669dec86dfff7b77b75667663fe084f92d0daa57927c74ebedc3,UNVERIFIED,python release/loop.py --check
+R117,release/loop.py,45a107badeb8669dec86dfff7b77b75667663fe084f92d0daa57927c74ebedc3,UNVERIFIED,python release/loop.py --check
+R118,release/loop.py,45a107badeb8669dec86dfff7b77b75667663fe084f92d0daa57927c74ebedc3,UNVERIFIED,python release/loop.py --check
+R119,release/loop.py,45a107badeb8669dec86dfff7b77b75667663fe084f92d0daa57927c74ebedc3,UNVERIFIED,python release/loop.py --check
 R120,release/explain.py,6e02d3c9b3e329245554837111adbeb42ef23f5f2415097bff101a07c353cd4d,UNVERIFIED,python release/explain.py --check
 R121,release/explain.py,6e02d3c9b3e329245554837111adbeb42ef23f5f2415097bff101a07c353cd4d,UNVERIFIED,python release/explain.py --check
 R122,release/dispute-intake.py,a81b6a220a392acdc0afd9ed0ae1bb5813ec48822612111f29c13b5e7497a899,UNVERIFIED,python release/dispute-intake.py --selftest
@@ -139,7 +139,7 @@ R137,receipts/answer_receipt.py,0354f66931780bf81dd94bfb69b58dcf3205bf84bd014182
 R138,receipts/answer_receipt.py,0354f66931780bf81dd94bfb69b58dcf3205bf84bd0141823d8548cffac68d34,UNVERIFIED,python3 receipts/answer_receipt.py --ship-archive <zip>
 R139,receipts/answer_receipt.py,0354f66931780bf81dd94bfb69b58dcf3205bf84bd0141823d8548cffac68d34,UNVERIFIED,python3 receipts/answer_receipt.py --check-archive-against <zip>
 R140,receipts/answer_receipt.py,0354f66931780bf81dd94bfb69b58dcf3205bf84bd0141823d8548cffac68d34,UNVERIFIED,python3 receipts/answer_receipt.py --check-archive-against <zip>
-R141,release/loop.py,238a56203564f1abad093de21ad614e4b29cdc324ceafc5198d27a39b60f3076,UNVERIFIED,python3 release/loop.py --check
+R141,release/loop.py,45a107badeb8669dec86dfff7b77b75667663fe084f92d0daa57927c74ebedc3,UNVERIFIED,python3 release/loop.py --check
 R142,receipts/answer_receipt.py,0354f66931780bf81dd94bfb69b58dcf3205bf84bd0141823d8548cffac68d34,UNVERIFIED,python3 receipts/answer_receipt.py --check-tree-against ARCHIVE.zip
 R143,receipts/answer_receipt.py,0354f66931780bf81dd94bfb69b58dcf3205bf84bd0141823d8548cffac68d34,UNVERIFIED,python3 receipts/answer_receipt.py --ship-archive ARCHIVE.zip
 R144,receipts/answer_receipt.py,0354f66931780bf81dd94bfb69b58dcf3205bf84bd0141823d8548cffac68d34,UNVERIFIED,python3 receipts/answer_receipt.py --outside-run ARCHIVE.zip --by LOGIN
@@ -152,4 +152,5 @@ R150,receipts/answer_receipt.py,0354f66931780bf81dd94bfb69b58dcf3205bf84bd014182
 R151,diagnose/diagnose.py,22e45954864ee8c653f038e55c926880b106c4252d2e78a4b8ab2dad87713381,UNVERIFIED,python3 diagnose/diagnose.py --check
 R152,diagnose/diagnose.py,22e45954864ee8c653f038e55c926880b106c4252d2e78a4b8ab2dad87713381,UNVERIFIED,python3 diagnose/diagnose.py --check
 R153,offline_verifier/check-age.py,da60090ff810d55ae3e1bb69de3256c595fa279427a50b3c1f60c9d2276d5043,UNVERIFIED,python3 offline_verifier/check-age.py --selftest
-R154,stations/carry.py,ecdb4b14d0a9e7767272fe565f0e172acec22761672a5f67892807070acd22b9,UNVERIFIED,python3 stations/carry.py --selftest
+R154,stations/carry.py,4ac903143612eeef95eb20da7c91c89012304d1375f87400a69d0bd91ccf2eae,UNVERIFIED,python3 stations/carry.py --selftest
+R155,stations/carry.py,4ac903143612eeef95eb20da7c91c89012304d1375f87400a69d0bd91ccf2eae,UNVERIFIED,python3 stations/carry.py --selftest

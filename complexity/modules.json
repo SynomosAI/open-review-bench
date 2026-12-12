@@ -1645,7 +1645,8 @@
    "kind": "package",
    "requirements": [
     "R58",
-    "R154"
+    "R154",
+    "R155"
    ],
    "outcomes": [
     "O3",
