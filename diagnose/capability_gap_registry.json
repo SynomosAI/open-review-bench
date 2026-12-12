@@ -1,6 +1,20 @@
 {
- "generated_at": "2026-12-12T21:33:41+0800",
+ "generated_at": "2026-12-12T22:09:52+0800",
  "gaps": [
+  {
+   "id": "GAP-5ED1BD",
+   "priority": "P1",
+   "check": "coverage is honest",
+   "result": "FAIL",
+   "evidence": "requirements --check rc=2: FAIL offline_verifier/check-age.py belongs to no requirement and is not declared out of scope",
+   "remedy": "recount with `python requirements/requirements.py --check` and update coverage.json to the number the tree has",
+   "needs": "self",
+   "first_seen": "2026-12-12",
+   "last_changed": "2026-12-12",
+   "observations": 1,
+   "same_for": 1,
+   "stale": false
+  },
   {
    "id": "GAP-8E750B",
    "priority": "P1",
@@ -11,8 +25,8 @@
    "needs": "outside",
    "first_seen": "2026-12-12",
    "last_changed": "2026-12-12",
-   "observations": 6,
-   "same_for": 6,
+   "observations": 7,
+   "same_for": 7,
    "stale": true
   }
  ]

@@ -3888,6 +3888,70 @@ def s_chain():
     }
 
 
+def s_gap_age():
+    """Can a stranger re-derive a finding's age, and does the tool refuse to look greener than it is?
+
+    Round 98 gave every finding an age: how many reports carried it, how many carried the same
+    wording. Round 99's question was who else could have counted. `offline_verifier/check-age.py`
+    is a second implementation -- standard library only, no repository imports -- that recomputes
+    the digest of the row, the date order, the arithmetic against the threshold, and the sentence
+    the backlog prints. It cannot recompute the count, because a tree ships one report. So this
+    station requires the third word: PARTIAL, with the receipt saying `count=not-in-these-bytes`,
+    and a tampered copy refused. A plain PASS here would be the failure this station exists to catch.
+    """
+    import tempfile
+    tool = os.path.join("offline_verifier", "check-age.py")
+    a = run([PY, tool, "--selftest"])
+    sm = re.search(r"self-test (\d+)/(\d+)", a["out"] or "")
+    ok = a["rc"] == 0 and bool(sm) and sm.group(1) == sm.group(2)
+    note = "self-test %s/%s" % (sm.group(1) if sm else "?", sm.group(2) if sm else "?")
+
+    src = open(tool, encoding="utf-8").read()
+    net = [m for m in ("urllib", "requests", "socket", "http.client", "ftplib")
+           if re.search(r"^\s*(?:import|from)\s+%s\b" % re.escape(m), src, re.M)]
+    borrowed = [m for m in ("reports", "spec", "trust", "diagnose") if re.search(r"^\s*(?:import|from)\s+%s\b" % m, src, re.M)]
+    if net or borrowed:
+        ok, note = False, "the age checker imports %s" % ", ".join(net + borrowed)
+
+    if ok:
+        b = run([PY, tool, "--tree", ".", "--receipt"])
+        text = b["out"] or ""
+        m = re.search(r"verdict=(\w+) record=(\S+) recomputable=(\S+) count=(\S+)", text)
+        if not m:
+            ok, note = False, "no receipt line from the age checker"
+        elif m.group(1) == "FAIL":
+            ok, note = False, "the age checker refused this tree: " + text.strip().splitlines()[-1][:160]
+        elif m.group(1) == "PASS" and m.group(2) != "1":
+            ok, note = False, ("the checker passed a count of %s in a tree that ships one report: a "
+                               "green line over a number it never measured" % m.group(2))
+        elif m.group(4) != "not-in-these-bytes":
+            ok, note = False, "the receipt does not say what the count could not reach"
+        else:
+            note += "; verdict %s on a record of %s, count declared out of reach" % (m.group(1), m.group(2))
+
+    if ok:
+        # A copy with one digest broken must be refused, or the tool is a stamp rather than a reader.
+        tmp = tempfile.mkdtemp()
+        try:
+            os.makedirs(os.path.join(tmp, "diagnose"))
+            for f in ("gap-age.json", "capability_gap_registry.json", "improvement_backlog.md",
+                      "self_diagnosis_report.json"):
+                shutil.copyfile(os.path.join("diagnose", f), os.path.join(tmp, "diagnose", f))
+            p = os.path.join(tmp, "diagnose", "gap-age.json")
+            d = json.load(open(p, encoding="utf-8"))
+            for gid in d.get("gaps") or {}:
+                d["gaps"][gid]["digest"] = "deadbeefdeadbeef"
+            json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            c = run([PY, tool, "--tree", tmp])
+            if c["rc"] == 0:
+                ok, note = False, "the ages were accepted after every digest was replaced"
+            else:
+                note += "; a copy with its digests replaced was refused"
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    return ok, note, {}
+
+
 def s_converge():
     """Is the order the derived files are rendered in written down, or remembered?
 
@@ -4162,6 +4226,7 @@ def main(argv=None):
     station("a timestamp nobody walked is a claim about cryptography", s_chain)
     station("one entry can be proved to a stranger who does not hold the ledger", s_merkle_ledger)
     station("the order the derived files are rendered in is written down, not remembered", s_converge)
+    station("an age can be recomputed, and the count it cannot reach is printed", s_gap_age)
     if not a.ci:
         station("pinned theory texts", s_pins)
 
