@@ -580,9 +580,23 @@ def make_archive(out, root=None):
         return (out, 0, ["git cannot list this tree's files (%s), so there is no archive to write"
                          % (git.stderr or "").strip()[:120]])
     files = [f for f in git.stdout.split("\n") if f.strip() and f not in ARCHIVE_EXCLUDED]
+    # Round 88: say which commit was packed. The claim cannot live in a file inside the archive: a file
+    # cannot carry the tree hash of the tree that contains it. So it goes in the zip's comment, which is
+    # outside the tree, and a reader can hold it against GitHub.
+    def rev(what):
+        got = subprocess.run(["git", "-C", r, "rev-parse", what], capture_output=True, text=True,
+                             encoding="utf-8", errors="replace")
+        return (got.stdout or "").strip() if got.returncode == 0 else ""
+    commit = rev("HEAD")
+    tree = rev("HEAD^{tree}")
+    dirty = subprocess.run(["git", "-C", r, "status", "--porcelain"], capture_output=True, text=True,
+                           encoding="utf-8", errors="replace").stdout.strip()
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for f in files:
             z.write(os.path.join(r, f), f)
+        if commit and not dirty:
+            z.comment = ("%s commit=%s tree=%s files=%d"
+                         % (SOURCE_PREFIX, commit, tree, len(files))).encode("utf-8")
     return (out, len(files), [])
 
 
@@ -872,6 +886,193 @@ def census_problems(zip_path, census=None):
                 "number, different tree" % (carried["version"], carried["files"],
                                             named["version"], named["files"])]
     return []
+
+
+SOURCE_PREFIX = "orb-archive-source v1"
+DEFAULT_REPO = "SynomosAI/open-review-bench"
+
+
+def _github_json(url, timeout=25):
+    """One public read. No credential is sent, so a 403 is the rate limit and not a permission."""
+    import urllib.request
+    import urllib.error
+    req = urllib.request.Request(url, headers={"User-Agent": "orb-answer-receipt",
+                                              "Accept": "application/vnd.github+json"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.loads(r.read().decode("utf-8", "replace"))
+    except (urllib.error.URLError, OSError, ValueError):
+        return None
+
+
+def _blob_sha(data):
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+
+
+def _tree_of(files):
+    """Git's own tree hash for {path: (mode, blob sha)}. Nothing here runs git."""
+    nested = {}
+    for path, (mode, sha) in files.items():
+        node = nested
+        parts = path.split("/")
+        for d in parts[:-1]:
+            node = node.setdefault(d, {})
+        node[parts[-1]] = (mode, sha)
+
+    def build(node):
+        # Git sorts a directory as its name plus "/", but writes the name alone: the slash is the sort
+        # key and not part of the object. Getting that wrong yields a hash no git will ever agree with.
+        items = []
+        for name, val in node.items():
+            if isinstance(val, dict):
+                items.append((name + "/", name, "40000", build(val)))
+            else:
+                items.append((name, name, val[0], val[1]))
+        items.sort(key=lambda t: t[0])
+        body = b"".join(("%s %s\0" % (m, n)).encode("utf-8") + bytes.fromhex(sc)
+                        for _k, n, m, sc in items)
+        return hashlib.sha1(b"tree %d\0" % len(body) + body).hexdigest()
+
+    return build(nested)
+
+
+def archive_files(zip_path):
+    """({path: (mode, blob sha)}, problems) for an archive, read with no checkout and no git."""
+    import zipfile
+    out = {}
+    bad = []
+    with zipfile.ZipFile(zip_path) as z:
+        for info in z.infolist():
+            name = info.filename
+            if name.endswith("/") or name.startswith(".git/"):
+                continue
+            try:
+                data = z.read(name)
+            except (OSError, KeyError) as e:
+                bad.append("%s cannot be read out of the archive (%s)" % (name, e))
+                continue
+            mode = "100755" if (info.external_attr >> 16) & 0o111 else "100644"
+            out[name] = (mode, _blob_sha(data))
+    return out, bad
+
+
+def remote_files(commit, repo=DEFAULT_REPO, timeout=25, fetch=None):
+    """({path: (mode, blob sha)}, problems) for a commit's tree, as GitHub serves it.
+
+    Two public requests: one for the commit, to learn its tree; one for the tree, recursive. Nothing
+    from this machine goes out with them.
+    """
+    ask = fetch or _github_json
+    got = ask("https://api.github.com/repos/%s/git/commits/%s" % (repo, commit), timeout)
+    if not got or not (got.get("tree") or {}).get("sha"):
+        return None, ["GitHub did not say which tree %s has, so the comparison was not made"
+                      % commit[:8]]
+    tree_sha = got["tree"]["sha"]
+    listing = ask("https://api.github.com/repos/%s/git/trees/%s?recursive=1" % (repo, tree_sha),
+                  timeout)
+    if not listing or "tree" not in listing:
+        return None, ["GitHub did not list tree %s of commit %s, so the comparison was not made"
+                      % (tree_sha[:8], commit[:8])]
+    if listing.get("truncated"):
+        return None, ["GitHub truncated the listing of tree %s: a file could be missing from the "
+                      "comparison and the comparison would still look complete" % tree_sha[:8]]
+    out = {}
+    for e in listing["tree"]:
+        if e.get("type") != "blob":
+            continue
+        mode = e.get("mode") or "100644"
+        out[e["path"]] = ("40000" if mode == "040000" else mode, e.get("sha") or "")
+    return out, []
+
+
+def source_claim(zip_path):
+    """(commit, tree, problems) the archive says it is a copy of, from the zip comment.
+
+    Round 88. An archive made before this round says nothing here, and then the census inside it is
+    the only claim there is -- which names the commit the census was frozen at, not the commit the
+    bytes were packed from, and those are two different commits in every round.
+    """
+    import zipfile
+    try:
+        with zipfile.ZipFile(zip_path) as z:
+            comment = z.comment.decode("utf-8", "replace").strip()
+    except (OSError, zipfile.BadZipFile) as e:
+        return ("", "", ["%s does not open (%s)" % (os.path.basename(zip_path), e)])
+    if not comment.startswith(SOURCE_PREFIX):
+        return ("", "", [])
+    fields = dict(t.split("=", 1) for t in comment.split()[2:] if "=" in t)
+    commit = fields.get("commit") or ""
+    tree = fields.get("tree") or ""
+    if not commit or not tree:
+        return ("", "", ["the archive's own note of what it is a copy of is incomplete: %r"
+                         % comment[:120]])
+    return (commit, tree, [])
+
+
+def check_tree(zip_path, drop=None, ask=True, fetch=None, repo=DEFAULT_REPO):
+    """Is the tree in your hands the tree GitHub serves at the commit the file names?
+
+    Round 88. Every leg before this one held the file against a record kept in this tree, and the
+    record could be honest about a file whose bytes came from somewhere else: the digest proves which
+    file it is, the second leg proves the copy inside stands behind its own line, and neither proves
+    the bytes are the ones the public repository has. This leg compares content, not claims: the
+    archive is read into git's own tree hash, GitHub is asked what tree its commit has, and the two
+    numbers are compared after removing the files the archive cannot carry.
+
+    Returns (problems, facts). `ask=False` reads the archive and stops: the tree hash is printed for a
+    reader to compare by hand, and the caller must not report that as a pass.
+    """
+    facts = {"here": None, "named": None, "remote": None, "asked": False, "files": None}
+    if not zip_path or not os.path.exists(zip_path):
+        return (["%s is not there, so there is no tree to compare" % os.path.basename(zip_path or "")],
+                facts)
+    here, bad = archive_files(zip_path)
+    out = list(bad)
+    facts["here"] = _tree_of(here)
+    facts["files"] = len(here)
+    import zipfile
+    commit, named, note = source_claim(zip_path)
+    out.extend(note)
+    facts["named"] = named or None
+    facts["source"] = "archive" if commit else "census"
+    if not commit:
+        try:
+            with zipfile.ZipFile(zip_path) as z:
+                inv = json.loads(z.read("publish/inventory.json").decode("utf-8"))
+            commit = str(inv.get("commit") or "")
+            named = str(inv.get("tree") or "")
+            facts["named"] = named or None
+        except (KeyError, OSError, ValueError):
+            out.append("the archive carries no readable publish/inventory.json, so it does not say "
+                       "which commit it is a copy of and there is nothing to ask GitHub about")
+            return (out, facts)
+    if not commit:
+        out.append("the census inside the archive names no commit, so no tree can be looked up")
+        return (out, facts)
+    if not ask:
+        return (out, facts)
+    facts["asked"] = True
+    remote, rp = remote_files(commit, repo=repo, fetch=fetch)
+    if rp:
+        return (out + rp, facts)
+    keep = [p for p in (drop if drop is not None else ARCHIVE_EXCLUDED)]
+    remote = {p: v for p, v in remote.items() if p not in keep}
+    facts["remote"] = _tree_of(remote)
+    if facts["remote"] == facts["here"]:
+        return (out, facts)
+    missing = sorted(set(remote) - set(here))
+    extra = sorted(set(here) - set(remote))
+    differ = sorted(p for p in set(here) & set(remote) if here[p][1] != remote[p][1])
+    why = []
+    if missing:
+        why.append("%d file(s) the commit has and you do not, first %s" % (len(missing), missing[0]))
+    if extra:
+        why.append("%d file(s) you have and the commit does not, first %s" % (len(extra), extra[0]))
+    if differ:
+        why.append("%d file(s) with different bytes, first %s" % (len(differ), differ[0]))
+    out.append("the tree you hold hashes to %s and the tree GitHub serves at %s hashes to %s: %s"
+               % (facts["here"][:16], commit[:8], facts["remote"][:16], "; ".join(why) or "same files"))
+    return (out, facts)
 
 
 def ship_archive(zip_path, log=None, sheet=None, tool=None, run=None, census=None):
@@ -1619,6 +1820,98 @@ def selftest():
     c("a record of a failed check is not a closing criterion even when the tool matches",
       any("refusal" in x for x in probs))
 
+    # Round 88: the tree you hold, against the tree GitHub serves.
+    import shutil
+    import subprocess
+    zt = os.path.join(tmp, "tree.zip")
+    with zipfile.ZipFile(zt, "w") as z:
+        z.writestr("a.txt", "one\n")
+        z.writestr("d/b.txt", "two\n")
+        z.writestr("publish/inventory.json",
+                   json.dumps({"files": 3, "commit": "c" * 40, "tree": "t" * 40}))
+    here, badread = archive_files(zt)
+    c("an archive reads into {path: (mode, blob sha)} with no checkout and no git",
+      badread == [] and len(here) == 3 and set(here) == {"a.txt", "d/b.txt",
+                                                         "publish/inventory.json"})
+    gd = os.path.join(tmp, "gt")
+    os.makedirs(os.path.join(gd, "d"), exist_ok=True)
+    os.makedirs(os.path.join(gd, "publish"), exist_ok=True)
+    for rel, body in (("a.txt", "one\n"), ("d/b.txt", "two\n"),
+                      ("publish/inventory.json", json.dumps({"files": 3, "commit": "c" * 40,
+                                                             "tree": "t" * 40}))):
+        io.open(os.path.join(gd, rel.replace("/", os.sep)), "w", encoding="utf-8",
+                newline="").write(body)
+    git_bin = shutil.which("git")
+    mine = None
+    if git_bin:
+        subprocess.run([git_bin, "-C", gd, "init", "-q"], capture_output=True)
+        subprocess.run([git_bin, "-C", gd, "add", "-A"], capture_output=True)
+        mine = subprocess.run([git_bin, "-C", gd, "write-tree"],
+                              capture_output=True).stdout.decode().strip()
+    c("git itself computes the same number for the same three files, so what this leg prints is "
+      "git's tree hash and not a private convention", bool(mine) and mine == _tree_of(here))
+    listed = [{"path": p_, "mode": m, "type": "blob", "sha": sh}
+              for p_, (m, sh) in here.items()]
+    listed.append({"path": ARCHIVE_EXCLUDED[0], "mode": "100644", "type": "blob", "sha": "0" * 40})
+
+    def listing(entries):
+        def fetch(url, timeout=25):
+            if "/git/commits/" in url:
+                return {"tree": {"sha": "T" * 40}}
+            return {"tree": entries}
+        return fetch
+
+    probs, facts = check_tree(zt, fetch=listing(listed))
+    c("a file that carries the commit's tree passes, and the two record files the archive cannot "
+      "hold are left out of the comparison instead of counted as missing",
+      probs == [] and facts["asked"] and facts["remote"] == facts["here"])
+    probs, _f = check_tree(zt, ask=False)
+    c("asked not to ask, the leg prints the tree hash and refuses nothing -- and the verdict line "
+      "says a number to compare is not a pass", probs == [] and not _f["asked"])
+    doctored = [dict(e) for e in listed]
+    for e in doctored:
+        if e["path"] == "d/b.txt":
+            e["sha"] = "1" * 40
+    probs, _f = check_tree(zt, fetch=listing(doctored))
+    c("one file with different bytes in the commit's tree is refused, and the refusal names it",
+      any("d/b.txt" in x for x in probs))
+    probs, _f = check_tree(zt, fetch=listing(listed + [
+        {"path": "only/upstream.txt", "mode": "100644", "type": "blob", "sha": "2" * 40}]))
+    c("a file the commit has and the file in your hands does not is refused, and named",
+      any("only/upstream.txt" in x for x in probs))
+    probs, facts = check_tree(zt, fetch=lambda url, timeout=25: None)
+    c("a run that could not reach GitHub is refused rather than passed, because a check that was "
+      "not made is not a check that succeeded",
+      probs != [] and facts["asked"] and any("did not say" in x for x in probs))
+    trunc = [{"path": p_, "mode": m, "type": "blob", "sha": sh} for p_, (m, sh) in here.items()]
+
+    def truncated(url, timeout=25):
+        if "/git/commits/" in url:
+            return {"tree": {"sha": "T" * 40}}
+        return {"tree": trunc, "truncated": True}
+
+    probs, _f = check_tree(zt, fetch=truncated)
+    c("a truncated listing is refused, because a missing file would make the comparison look "
+      "complete when it is not", any("truncated" in x for x in probs))
+
+    # Round 88b: the archive says which commit it packed, and says so outside the tree it describes.
+    zs = os.path.join(tmp, "claim.zip")
+    with zipfile.ZipFile(zs, "w") as z:
+        z.writestr("publish/inventory.json", "{}")
+        z.comment = ("%s commit=%s tree=%s files=1" % (SOURCE_PREFIX, "d" * 40, "e" * 40)).encode()
+    got, gt, gp = source_claim(zs)
+    c("an archive's own note of the commit it packed is read back, and it is kept outside the tree "
+      "so the note cannot change the hash it is about",
+      got == "d" * 40 and gt == "e" * 40 and gp == [])
+    zold = os.path.join(tmp, "old.zip")
+    with zipfile.ZipFile(zold, "w") as z:
+        z.writestr("publish/inventory.json", json.dumps({"commit": "f" * 40}))
+    got, gt, gp = source_claim(zold)
+    probs, facts = check_tree(zold, fetch=listing(listed))
+    c("an archive made before this round says nothing, falls back to the census inside it, and the "
+      "fallback is named in the facts rather than passed off as the archive's own word",
+      got == "" and gp == [] and facts["source"] == "census" and probs != [])
+
     for name, ok in checks:
         print("  %s %s" % ("ok  " if ok else "FAIL", name))
     print("answer receipt reader self-test %d/%d" % (sum(1 for _n, ok in checks if ok), len(checks)))
@@ -1665,6 +1958,12 @@ def main(argv=None):
                          "with, the census it carries, and its own check of itself")
     ap.add_argument("--no-self-check", action="store_true",
                     help="with --check-archive-against: skip letting the copy inside judge itself")
+    ap.add_argument("--check-tree-against", metavar="ZIP",
+                    help="is the tree you hold the tree GitHub serves at the commit the file names")
+    ap.add_argument("--ask-github", dest="ask_github", action="store_true", default=True,
+                    help="with --check-tree-against: ask GitHub for the commit's tree (the default)")
+    ap.add_argument("--offline", dest="ask_github", action="store_false",
+                    help="with --check-tree-against: do not ask, and say so instead of passing")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args(argv)
     if a.selftest:
@@ -1714,6 +2013,19 @@ def main(argv=None):
         print("the file you hold: %s" % ("is the file the record names, and carries this tree's census"
                                          if not problems else "does not match the record"))
         return 0 if not problems else 1
+    if a.check_tree_against:
+        problems, facts = check_tree(a.check_tree_against, ask=a.ask_github)
+        for x in problems:
+            print("  REFUSED " + x)
+        print("the tree you hold: %d file(s), tree %s"
+              % (facts["files"] or 0, (facts["here"] or "?")[:16]))
+        if not facts["asked"]:
+            print("GitHub was not asked in this run, so this is a number for you to compare, not a "
+                  "pass: `git -C <checkout> rev-parse <commit>^{tree}` is the other side of it")
+        elif not problems:
+            print("the tree you hold is the tree GitHub serves at the commit it names, less the two "
+                  "record files an archive cannot carry")
+        return 0 if (facts["asked"] and not problems) else 1
     if a.check_dual:
         problems, line, unchecked = check_dual()
         for x in problems:
