@@ -558,3 +558,8 @@ anything about whether the list itself is honest — it is edited by the same pe
 `--ship-archive` 现在先问 GitHub：这个包点名的提交能不能读到、字节与它是否相符。查不到就什么都不写，
 并在拒绝里说「先推、后记」。记录行因此从 census 之后的「打包时」挪到「推送后」，仍是唯二允许落在
 census 之后的文件。行里带 `tree` 与 `tree_at_commit` 两个数，读者不必先跑一遍才知道该比哪一对。
+
+#### §90 · 外部那一行里的检查器摘要，把一次运行绑在判过这个文件的那份拷贝上
+
+`--outside-run` 打出的行带 `tool=`，桌子要求它等于发布那一行里的 `tool=`。所以用新程序去跑旧包、
+或者把一行改标成别人的登录名，都过不了桌。候选行还会被比对数、树、census 与发布日；早于发布日的行被拒。

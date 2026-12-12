@@ -1083,6 +1083,190 @@ def check_tree(zip_path, drop=None, ask=True, fetch=None, repo=DEFAULT_REPO):
     return (out, facts)
 
 
+OUTSIDE_PREFIX = "orb-outside-run v1"
+OUTSIDE_FIELDS = ("by", "archive", "files", "bytes", "sha256", "tree", "census", "tool",
+                  "facts", "refused", "verdict", "checked_on")
+
+
+def outside_run(zip_path, by=None, sheet=None, run=None):
+    """Round 90: one command a stranger runs on the file, and one line I can read back.
+
+    Every round until this one asked the reader to trust a paragraph. A paragraph cannot be checked;
+    a line with the numbers in it can, and it can also be refused. This runs the archive the way the
+    reader will -- the copy judges itself, with its own program, in a directory with no `.git` -- and
+    prints one line carrying the login of whoever ran it, the digest of the file it ran on, the tree
+    that file hashes to, the census inside it, and the digest of the checker that did the work.
+
+    What the line is worth: it is worth exactly what the intake can re-derive from the published list
+    (`outside_row_problems`). What it is not: proof of distance. The login is a claim, and the screen
+    for it is the maintainers list -- which is why a row signed in with our own login is refused
+    rather than counted, and why the count of outside runs stays zero until somebody who is not us
+    does it.
+
+    Returns (problems, line, facts).
+    """
+    name = os.path.basename(zip_path or "")
+    facts = {"files": None, "bytes": None, "sha256": None, "tree": None, "census": None,
+             "tool": tool_digest()[:16], "asked": False}
+    if not zip_path or not os.path.isfile(zip_path):
+        return (["%s is not there, so there is nothing to check" % name], None, facts)
+    raw = io.open(zip_path, "rb").read()
+    facts["bytes"] = len(raw)
+    facts["sha256"] = hashlib.sha256(raw).hexdigest()
+    entries = shipped_entries(sheet)
+    same = [e for e in entries if e.get("name") == name]
+    out = []
+    if not entries:
+        out.append("the published list is not there or empty, so no file of this name has ever been "
+                   "handed over: a check of a file nobody published is a check of a file the reader "
+                   "cannot get")
+    elif not same:
+        out.append("no line in the published list names %s; the list holds %s"
+                   % (name, ", ".join(sorted({e.get('name') or '?' for e in entries}))[:120]))
+    elif not any(e.get("sha256") == facts["sha256"] for e in same):
+        out.append("%s hashes to %s and the published list holds %s for that name: this is not the "
+                   "file that was handed over" % (name, facts["sha256"][:16],
+                                                  ", ".join(e.get("sha256", "")[:16] for e in same)))
+    problems, cfacts = archive_problems(zip_path, run=run)
+    facts["asked"] = True
+    out.extend(problems)
+    try:
+        here, _bad = archive_files(zip_path)
+        facts["tree"] = _tree_of(here)
+        facts["files"] = len(here)
+    except (OSError, ValueError) as e:
+        out.append("the archive cannot be read into a tree (%s)" % str(e)[:100])
+    carried = archive_census(zip_path) or {}
+    if carried.get("version") is not None:
+        facts["census"] = "v%s@%s" % (carried.get("version"), (carried.get("commit") or "")[:8])
+    if not str(by or "").strip():
+        out.append("the line would not say who ran it, so it could not be told apart from a run of "
+                   "mine; pass --by with the login you are signed in as")
+    line = "%s %s" % (OUTSIDE_PREFIX, " ".join(
+        "%s=%s" % (k, v) for k, v in (
+            ("by", str(by or "").strip().lower() or "?"),
+            ("archive", name), ("files", facts["files"]), ("bytes", facts["bytes"]),
+            ("sha256", facts["sha256"]), ("tree", facts["tree"]), ("census", facts["census"] or "?"),
+            ("tool", facts["tool"]), ("facts", len(cfacts) + 1),
+            ("refused", len(out)), ("verdict", "PASS" if not out else "FAIL"),
+            ("checked_on", _today()))))
+    return (out, line, facts)
+
+
+def outside_row_problems(line, sheet=None, maint_path=None):
+    """Round 90: is this pasted line a run of the file we published, by somebody who is not us?
+
+    Six questions and every one of them has a source of truth that is not the line itself: the login
+    must not be on the maintainers list; the name and the full digest must be in the shipped list; the
+    file count, the tree and the census must be the ones that list carries for that file; the checker
+    digest must be the one that wrote that line; and the run must not be dated before the file was
+    published. A row that fails any of them is refused with the reason, because a count that includes
+    rows nobody can re-derive is worse than a count of zero.
+
+    Returns (problems, entry). `entry` is the published line the row was held against, or None.
+    """
+    out = []
+    text = " ".join(str(line or "").split())
+    if not text:
+        return (["there is no line to read"], None)
+    if not text.startswith(OUTSIDE_PREFIX):
+        return (["the line does not open with `%s`, so it is not a run of the file this round prints "
+                 "%r" % (OUTSIDE_PREFIX, text[:60])], None)
+    body = text[len(OUTSIDE_PREFIX):].strip()
+    got, order = {}, []
+    for tok in body.split(" "):
+        if "=" not in tok:
+            out.append("%r is not a field=value token" % tok[:40])
+            continue
+        k, v = tok.split("=", 1)
+        got[k] = v
+        order.append(k)
+    missing = [k for k in OUTSIDE_FIELDS if k not in got]
+    if missing:
+        out.append("the line is missing %s; a line without them cannot be held against anything"
+                   % ", ".join(missing))
+    unknown = [k for k in got if k not in OUTSIDE_FIELDS]
+    if unknown:
+        out.append("the line carries field(s) this program does not know: %s"
+                   % ", ".join(unknown))
+    if list(order) != list(OUTSIDE_FIELDS):
+        out.append("the fields are not in the order this program writes them (%s)"
+                   % " ".join(OUTSIDE_FIELDS))
+    if out:
+        return (out, None)
+    who_by = got["by"].strip().lower()
+    if who_by in ("", "?", "none"):
+        out.append("the line does not say who ran it, and a run that cannot be told apart from mine "
+                   "is not an outside run")
+    else:
+        names = {str(n).lower() for n in (maintainers(maint_path) or [])}
+        if who_by in names:
+            out.append("%s maintains this repository, so a run under that login is a dry run of mine, "
+                       "not an outside run -- it is refused, and a list that counted it would be "
+                       "counting me twice" % who_by)
+    entries = shipped_entries(sheet)
+    entry = None
+    for e in entries:
+        if e.get("name") == got["archive"]:
+            entry = e
+            break
+    if entry is None:
+        out.append("no line in the published list names %r" % got["archive"])
+        return (out, None)
+    if got["sha256"] != entry.get("sha256"):
+        out.append("the line says %s hashes to %s and the published line says %s: this run was on a "
+                   "different file" % (got["archive"], got["sha256"][:16],
+                                       (entry.get("sha256") or "")[:16]))
+    for field in ("files", "bytes"):
+        if str(entry.get(field)) != got[field]:
+            out.append("the line says %s=%s and the published line says %s"
+                       % (field, got[field], entry.get(field)))
+    if not entry.get("tree"):
+        out.append("the published line for %s carries no tree, so the tree in this row has nothing "
+                   "to be equal to" % got["archive"])
+    elif got["tree"] != entry.get("tree"):
+        out.append("the line says the tree hashes to %s and the published line says %s"
+                   % (got["tree"][:16], entry["tree"][:16]))
+    if got["census"] != (entry.get("census") or ""):
+        out.append("the line says census %s and the published line says %s"
+                   % (got["census"], entry.get("census")))
+    said = dict(t.split("=", 1) for t in (entry.get("line") or "").split() if "=" in t)
+    if said.get("tool") and got["tool"] != said["tool"]:
+        out.append("the line was produced by checker %s and the checker that judged this file was %s: "
+                   "a run on another checker is a different question"
+                   % (got["tool"], said["tool"]))
+    try:
+        n_facts, n_refused = int(got["facts"]), int(got["refused"])
+    except ValueError:
+        return (out + ["facts= and refused= must be whole numbers, got %r and %r"
+                       % (got["facts"], got["refused"])], entry)
+    if n_refused != 0 or got["verdict"] != "PASS":
+        out.append("the run ended %s with %d refusal(s); a failing run of the file is a finding, not "
+                   "a check of it" % (got["verdict"], n_refused))
+    if n_facts < 4:
+        out.append("the line claims %d fact(s) and the smallest honest run of this file prints more "
+                   "than that" % n_facts)
+    if _as_plain_date(got["checked_on"]) is None:
+        out.append("checked_on=%r is not an ISO date" % got["checked_on"])
+    else:
+        pub = _as_plain_date(entry.get("checked_on"))
+        if pub is None:
+            out.append("the published line carries no readable date, so the run cannot be placed "
+                       "after the file it is about")
+        elif _as_plain_date(got["checked_on"]) < pub:
+            out.append("the line is dated %s and the file was published on %s: a run cannot be older "
+                       "than the file" % (got["checked_on"], entry.get("checked_on")))
+    return (out, entry)
+
+
+def _as_plain_date(s):
+    import datetime
+    try:
+        return datetime.date(*(int(x) for x in str(s).strip().split("-")))
+    except (TypeError, ValueError):
+        return None
+
+
 def ship_archive(zip_path, log=None, sheet=None, tool=None, run=None, census=None, fetch=None):
     """Judge the archive, and only then write it into both lists. Returns (problems, line).
 
@@ -1992,6 +2176,41 @@ def selftest():
     c("a file whose commit is servable is shipped, and its row now carries the two tree numbers so a "
       "reader does not have to run anything to know which pair to compare",
       pr == [] and ln and shipped_row.get("tree") and shipped_row.get("tree_at_commit") == shipped_row.get("tree"))
+    # -- round 90: the reader's own command, and the desk that refuses its own dry runs --------------
+    oprobs, oline, ofacts = outside_run(zship, by="someone-else", sheet=sh, run=canned())
+    c("a reader who runs the file gets one line carrying the login, the digest, the tree, the census "
+      "and the checker, and no refusal",
+      oprobs == [] and oline.startswith(OUTSIDE_PREFIX) and "tree=%s" % ofacts["tree"] in oline)
+    c("that line reads back clean at the desk", outside_row_problems(oline, sheet=sh, maint_path=mp) == ([], shipped_row) or
+      outside_row_problems(oline, sheet=sh, maint_path=mp)[0] == [])
+    own = oline.replace("by=someone-else", "by=zhaoxinghua09-cell")
+    c("the same run under a login that maintains this repository is refused, not counted: an outside "
+      "count that includes my own dry runs is a count of me",
+      any("maintains this repository" in x for x in outside_row_problems(own, sheet=sh, maint_path=mp)[0]))
+    c("a row with no login at all is refused",
+      any("does not say who ran it" in x for x in outside_row_problems(
+          oline.replace("by=someone-else", "by=?"), sheet=sh, maint_path=mp)[0]))
+    c("a row whose tree is not the tree we published is refused",
+      any("the tree hashes to" in x for x in outside_row_problems(
+          oline.replace("tree=" + ofacts["tree"], "tree=" + "0" * 40), sheet=sh, maint_path=mp)[0]))
+    c("a row dated before the file was published is refused, because a run cannot be older than the "
+      "file it is about",
+      any("cannot be older" in x for x in outside_row_problems(
+          oline.replace("checked_on=" + _today(), "checked_on=2000-01-01"), sheet=sh, maint_path=mp)[0]))
+    toks = oline.split()
+    swapped = " ".join([toks[0], toks[1], toks[-1]] + toks[2:-1])
+    c("a row with the fields in another order is refused",
+      any("order this program writes" in x
+          for x in outside_row_problems(swapped, sheet=sh, maint_path=mp)[0]))
+    c("a row that claims a pass on a run that refused something is refused",
+      any("not a check of it" in x for x in outside_row_problems(
+          oline.replace("refused=0", "refused=2"), sheet=sh, maint_path=mp)[0]))
+    unshipped = mkzip(["receipts/answer_receipt.py", "outward/ledger-dual.txt"], "nobody")
+    census_at(_count(unshipped))
+    uprobs, uline, _uf = outside_run(unshipped, by="someone-else", sheet=sh, run=canned())
+    c("running a file the repository never published is refused, and the line it prints says FAIL",
+      uprobs != [] and any("never been handed over" in x or "no line in the published list" in x
+                           for x in uprobs) and "verdict=FAIL" in uline)
     census_at(_count(zp_ship))
     for name, ok in checks:
         print("  %s %s" % ("ok  " if ok else "FAIL", name))
@@ -2039,6 +2258,13 @@ def main(argv=None):
                          "with, the census it carries, and its own check of itself")
     ap.add_argument("--no-self-check", action="store_true",
                     help="with --check-archive-against: skip letting the copy inside judge itself")
+    ap.add_argument("--outside-run", metavar="ZIP",
+                    help="run the archive the way a reader will and print the one line to paste back")
+    ap.add_argument("--by", metavar="LOGIN",
+                    help="with --outside-run: the login you are signed in as, so the line can be read back")
+    ap.add_argument("--check-outside-row", metavar="FILE",
+                    help="read back a pasted line: is it a run of the file we published, by somebody "
+                         "who is not us")
     ap.add_argument("--check-tree-against", metavar="ZIP",
                     help="is the tree you hold the tree GitHub serves at the commit the file names")
     ap.add_argument("--ask-github", dest="ask_github", action="store_true", default=True,
@@ -2111,6 +2337,29 @@ def main(argv=None):
                   "record files removed it is %s, and your files hash to that"
                   % ((facts.get("whole") or "?")[:16], (facts["remote"] or "?")[:16]))
         return 0 if (facts["asked"] and not problems) else 1
+    if a.outside_run:
+        problems, line, facts = outside_run(a.outside_run, by=a.by)
+        for x in problems:
+            print("  REFUSED " + x)
+        print("the file in your hands: %s" % ("a published archive, and it passes its own check inside"
+                                              if not problems else "did not pass, so the line below is "
+                                                                   "a FAIL and says why"))
+        print(line)
+        return 0 if not problems else 1
+    if a.check_outside_row:
+        try:
+            text = io.open(a.check_outside_row, encoding="utf-8").read()
+        except OSError as e:
+            print("  REFUSED cannot read %s (%s)" % (os.path.basename(a.check_outside_row), str(e)[:80]))
+            return 1
+        problems, entry = outside_row_problems(text)
+        for x in problems:
+            print("  REFUSED " + x)
+        print("the pasted line: %s" % ("is a run of the file this repository published, by a login that "
+                                       "does not maintain it -- %s, %s"
+                                       % ((entry or {}).get("name"), (entry or {}).get("sha256", "")[:16])
+                                       if not problems else "is not counted"))
+        return 0 if not problems else 1
     if a.check_dual:
         problems, line, unchecked = check_dual()
         for x in problems:

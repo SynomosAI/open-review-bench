@@ -935,3 +935,11 @@ author's machine; round 88's own new check refused the file it had just publishe
 reason. `--ship-archive` now refuses to write for a commit GitHub cannot serve, with the sentence
 that names the fix: push, then ship. The row also carries `tree` and `tree_at_commit`, so a reader can
 see which pair of numbers to compare without running the tool.
+
+### §90 · A claim of outside use now has a table, and the table refuses me
+
+`--outside-run` prints the one line a reader can paste back; `--check-outside-row` reads it back and
+holds every field against the published list. A row under a maintainer's login is refused by name, so
+the count of outside runs cannot be inflated by our own dry runs. The count is still zero, and zero is
+now produced by a gate. What the desk cannot show is distance: the login is a claim, and the list is
+the only screen for it.

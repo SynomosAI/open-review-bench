@@ -2769,3 +2769,64 @@ one command.
 What is still not proven: that the row was written *after* the bytes stopped changing. The gate proves
 the commit is readable and the bytes match it; it cannot prove that no later commit changed the tree
 again, because that is what the census is for, and the census is frozen before the archive is built.
+
+### §90 · Forty-one rounds of asking, and never once a way to answer
+
+Every round since the ledger existed has ended with the same sentence: nobody outside has run this.
+Forty-one rounds of it. The reason was not that the tools were missing — `--check-answer` has judged a
+stranger's receipt since round 71 — but that a stranger had no single command to run on the *file*, and
+no desk to hand the result to. A paragraph saying "please run the checks" is not an invitation; it is a
+hope.
+
+Two commands, and they are each other's mirror:
+
+    python3 receipts/answer_receipt.py --outside-run ORB-R90-....zip --by your-login
+    python3 receipts/answer_receipt.py --check-outside-row the-line-you-pasted
+
+The first runs the archive the way its reader will — the copy inside judges itself, with its own
+program, in a directory with no `.git` — and prints one line:
+
+> orb-outside-run v1 by=… archive=… files=788 bytes=… sha256=… tree=… census=v270@… tool=d3c0c9a7…
+> facts=5 refused=0 verdict=PASS checked_on=2026-12-12
+
+The second reads that line back at the desk, and **every field is held against a source that is not
+the line**: the login must not be on `trust/maintainers.json`; the name and the full digest must be in
+`outward/shipped-archives.jsonl`; the file count, the tree and the census must be the ones that list
+carries for that file; the checker digest must be the one that wrote that line; and the run cannot be
+dated before the file was published.
+
+The field that matters most is the first. A row signed in with our own login is **refused**, with the
+reason written into the refusal:
+
+> zhaoxinghua09-cell maintains this repository, so a run under that login is a dry run of mine, not an
+> outside run — it is refused, and a list that counted it would be counting me twice
+
+That is the whole point of the round. The count of outside runs is still zero, and now zero is a
+number a gate produced rather than a number nobody measured.
+
+**The drill, run on this machine, refusing twice for two different reasons.** The round 89 archive was
+handed to `--outside-run` and then to the desk:
+
+1. `--by zhaoxinghua09-cell` → refused: *that login maintains this repository*.
+2. the same line with the login swapped to `some-outsider` → refused a second time, for a reason I did
+   not plan: *the line was produced by checker d3c0c9a7e74e2688 and the checker that judged this file
+   was 305311e3d8c6f6f9*. The archive in hand was packed by round 89's program; this round's program
+   is a different file; a run of the new checker does not answer the question the old file was
+   published under.
+
+The second refusal is the more useful one, because it found a rule I had not written down: the checker
+digest pairs a run with the copy that judged the file, so relabelling a row to a stranger's login does
+not make it a stranger's row. It also means this round could not be demonstrated against last round's
+file at all — the clean pass has to be shown on the archive that carries this round's program, which
+is the archive built below.
+
+Nine self-tests, from 126 to 135: the reader's line is produced with all seven numbers; it reads back
+clean; our own login is refused; a blank login is refused; a wrong tree is refused; a date before the
+publication is refused; reordered fields are refused; `refused=2 verdict=PASS` is refused; and a run of
+a file the repository never published is refused with a `FAIL` line.
+
+What the desk cannot do, and the documentation says so in both languages: the login is a claim and the
+maintainers list is the only screen for it. The desk proves the numbers reproduce for the file we
+shipped; it cannot prove the person was far away. A row that passes is worth what the count of rows is
+worth — which is why the count is not the claim. The claim is that a fake now has to be a fake that
+recomputes.

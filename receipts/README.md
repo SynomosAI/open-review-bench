@@ -391,3 +391,13 @@ the order: `--ship-archive` refuses to write a row for an archive whose commit G
 a row can only be written after the push. Round 88 published a file whose note named a commit that
 existed on one machine; the leg added in that round refused it, and this round made the refusal happen
 before the row instead of after the reader.
+
+## §90 · The line a reader pastes back
+
+`python3 receipts/answer_receipt.py --outside-run ZIP --by LOGIN` runs the archive the way its reader
+will and prints one line: login, name, file count, bytes, full digest, tree, census, checker digest,
+fact count, refusal count, verdict, date. `--check-outside-row FILE` reads it back: the login must not
+be a maintainer, the name and digest must be in `outward/shipped-archives.jsonl`, and the count, tree,
+census and checker digest must be the ones that line carries; the date cannot be earlier than the
+publication. A maintainer's own run is refused, so the outside count stays a count of other people --
+which is still zero, and now a number a gate produced.
