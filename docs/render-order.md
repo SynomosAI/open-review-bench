@@ -2611,3 +2611,39 @@ The limit is worth stating: this proves which paths a commit touched, not why. A
 broken archive and writes an honest line about it still passes this gate -- which is correct, because
 the gate is about ordering, and the archive's soundness is judged by the two legs of
 `--check-archive-against`.
+
+### §87c · Two seats can take the same census number, and only the merge shows it
+
+The round this time did not start from the tree it ended on. `origin/main` had moved fifty commits
+while this branch stood still: another seat's line, merged through a pull request, which carried its
+own census. Both lines froze **v264** from the same parent, and each was right about the tree it
+named. Nothing in either tree disagreed with itself; the two trees were simply not each other.
+
+The merge is where that becomes a fact a reader can see. After it, round 86 has two census commits
+behind it and a merge commit that changed nothing this gate can read. `loop --check` refused it, and
+both refusals were correct: the count is right about the commits. Round 87's answer is not to
+renumber the other seat's census — that would rewrite a frozen reading — but to freeze again on the
+merged tree. That cost two freezes in this round, `v266` and then `v267`, because the loop's reading
+had to be emitted after the merge before the tree could be named. The round pays that price and says
+so rather than freezing quietly on a tree it did not read.
+
+Three things the merge made visible, each fixed at the source and not by exemption:
+
+- 26 scripts arrived that no requirement governs. They are declared out of scope **by name, with a
+  category and a reason**, in `requirements/coverage.json`; the count moved 173 -> 199 scripts, and
+  the rest of the tree's bindings were re-signed because the merge brought a utf-8 decode fix into
+  files they were bound to. A binding that no longer matches its file is refused, not grandfathered.
+- two files that reach the network arrived with no border row: `outward_gate.py` and
+  `aikr-trust-kr-check/aikr_onunknown_check.py`. Both fetch a URL taken from the text being checked,
+  so the destination host is not this repository's choice; they are recorded as two flows whose
+  country is `unknown` **with the reason written in**, which is the one form that passes.
+- fifteen modules arrived with no lifecycle entry, and one submitted checker made the surface grow,
+  so `outward/last-probe.json` was re-taken: 112 urls, 96 reached, 1 recorded error, 15 unreachable
+  after repeats, 2 login doors. A receipt that covers the old surface is refused, and the surface is
+  not trimmed to fit the receipt.
+
+What this section does not claim: that the merge was avoidable. A shared branch cannot be closed by
+one seat, and the census has to be in the tree it names, so the freeze lands before the push that
+discovers the collision. What changed is that the cost is now written down where the gate can read
+it: round 86's entry in `GRANDFATHERED` and in `AFTER_CENSUS_EXCUSED` names the collision, and the
+class rule refuses any future round that tries to buy the same quiet with a per-round excuse.

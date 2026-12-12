@@ -364,3 +364,12 @@ missing -- it is a seat that has not arrived.
 A commit behind the census is allowed only when every path it touched is one of the two record files,
 read from `git show --name-only` per commit. Anything else is refused and the path is named. A table
 that grows one excuse per round stops being read; this one stopped growing in round 87.
+
+## A round that shipped on a merged tree says which tree it read
+
+This round's tree is not the tree the round started from. Another seat's fifty commits landed on
+`origin/main` first, including its own census carrying the same number as ours. The fix is not a
+renumbered freeze but a freeze on the merged tree, twice, because the loop reading had to be emitted
+after the merge. `outward/shipped-archives.jsonl` carries the census the shipped archive was cut
+from; if that census is `v267` and the tree is `16a7771d`, the reader holding the archive can check
+both without asking us anything.

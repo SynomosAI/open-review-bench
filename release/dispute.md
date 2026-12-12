@@ -911,3 +911,11 @@ It was retired: a commit behind the census is now allowed only when every path i
 two record files, read from `git show --name-only` per commit, and anything else is refused with the
 offending path named. On this history that is two notes and no refusals. `loop --selftest` 70/70.
 The limit: it proves which paths a commit touched, not why.
+
+### §87c · A second census number in the same round is a collision, not a re-freeze
+
+Round 86's census and another seat's census were both v264, taken from the same parent on two lines
+that never met until the merge. When a reader finds two census commits behind one round, the honest
+reading is: the count is right, the round is not, and the tree that shipped is the merged one. The
+record says which collision, which commits and which paths, and `loop --check` now refuses a round
+that tries to answer a collision with an excuse instead of a merge.
