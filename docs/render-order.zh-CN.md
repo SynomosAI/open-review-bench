@@ -2171,3 +2171,41 @@ the report was measured under rules-45354e95 and this tree asks rules-45354e95
 **这仍说不了什么。** 说不了重造出来的用例为真。它说的是某次工作流运行产出了什么；运行就是证据，而它身后
 唯一站着的是那份日志，也就是 §100 那条最老的限制。此外上面这条链仍然是一个人、一台机器跑的：§102 撞到的
 四处断裂任何人都能撞到，但目前没有第二个人跑过。
+
+## §104 · 版本号不是答案，动了的那个文件才是
+
+第 103 轮教会了树里的 preflight 说出「这份报告是按哪套规则量的」。在树上它印出两个不同版本，然后就没话了：
+`rules-713411cc` 对 `rules-765e22d6` 只告诉读者「变了」，不告诉读者「什么变了」。一个只会说「不一样」的数字，
+剩下的活是让读者拿一个哈希去信另一个哈希 —— 这恰好是规则版本本来要取消的那种信仰。
+
+报告其实早就带着三份文件的摘要：`binding.rules` 是每个文件一行，由算出 `rule_version` 的同一个
+`rules_block()` 写下。只是没人读。本轮把它变成三条规矩：
+
+1. 行必须就是这棵树规则的那三份文件、按那个顺序。别的形状按「行指的是别的对象」拒绝，不做比较。
+2. 行必须能哈希回它印出的版本。印出的版本不来自自己的行，就拒绝、而不是比较：它说不出自己来自哪套电池，
+   也就不是「两个里的一个」。
+3. 版本不同时，指名动了的那份文件并给出两个摘要，同时把没动的也点出来。
+
+在这棵树上，本轮报告链重造之前：
+
+```
+$ python3 preflight.py --check
+acceptance_report.json answers 73 of the 73 station(s) a CI run asks, in a report written by run
+49020455913; 0 registered as waiting on the next run; 1 local-only station(s) are outside the comparison;
+0 problem(s); the report was measured under rules-45354e95 and this tree asks rules-d79fdf54 -- the rules
+moved, so these numbers answer an older battery and a re-run is owed; the difference is in
+requirements/requirements.json (the report hashes d951278ee16c, this tree hashes 2b59413f1429);
+acceptance.py, governance/rule_changes.json did not move
+```
+
+这一行是真的，也值得读两遍：站代码没动、治理日志没动，是报告造好之后有人在需求文件里加了一行。看见文件名的读者
+不必打开任何东西就知道是哪一类改动；只看 `d79fdf54` 与 `45354e95` 的读者看不出来。
+
+自检 19 → 26。新增的七条正是版本号做不到的：行能哈希回版本时无一处被指为动过；一份文件动过时它被指名且两个摘要
+都在、另两份被点为没动；两份动过时按规则构成的顺序指名；版本不来自自己的行则拒绝；行指向错文件按名拒绝；
+三份文件的规则只给两行则拒绝；更早的、还没有行的报告按版本比较，不因它从来就没有的东西被拒。
+
+**这仍说不了什么。** 说不了文件里「哪一处改动」动了它。摘要命名的是字节，不是意图：需求文件重新排版和新增一条
+需求给出的摘要不同，两句话都说不出是哪一种。这就是下一段诚实的距离，也正是需求文件旁边还有
+`governance/rule_changes.json` 的原因 —— 两者合起来可以说「字节动了，但没有登记规则变更」，那是一句值得拒绝的
+自相矛盾。

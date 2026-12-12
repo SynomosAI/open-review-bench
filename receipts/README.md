@@ -518,3 +518,7 @@ reach: whether the log is the log.
 ## §103 · The receipt the tree's own report now earns
 
 The archive built after round 103 carries a report made from run 49020455913 at d800e93b, whose rule version is the one the tree asks (rules-45354e95), with the anchor cfd835ec8c16 taken from DigiCert and the lifecycle event that says why the bytes changed. A reader who opens the zip can follow that chain with the four commands printed in docs/render-order.md §103. What the chain does not add is a second operator: the same person ran the carry, the anchor and the audit.
+
+## §104 · A receipt that says which rule file moved
+
+`binding.rules` has been in every report since the rule version was introduced, and until this round nothing read it. Round 104 reads it: rows must be the three rule files in the order the version is computed over, rows must hash back to the version printed, and a divergence names the file with both digests instead of two opaque version numbers. So a receipt can now say "these bytes, this run, this commit, and the rules differ in exactly one named file", which is a claim a reader can act on: check that one file, leave the other two alone. Self-test 26/26. The limit shifts by one step and stays: a digest names bytes, not the intent behind them -- a reformat and a new requirement look the same to it, which is why `governance/rule_changes.json` sits beside the requirements file.

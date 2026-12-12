@@ -48,31 +48,102 @@ RULE_FILES = ("acceptance.py", "requirements/requirements.json", "governance/rul
 RULE_VERSION = re.compile(r"^rules-[0-9a-f]{8}$")
 
 
-def rules_here():
+def rules_here(root=None):
+    """Round 104: the version AND the three digests it is made of, from this tree.
+
+    Round 103 printed a version number, which answers "same or different" and nothing else. A reader who
+    sees `rules-45354e95` against `rules-765e22d6` still has to trust that one of them belongs to the
+    battery that produced the numbers; what they cannot see is *which file moved*, so they cannot tell a
+    requirement row being added from the station code itself changing. Returns (version, rows).
+    """
     import hashlib
-    h = hashlib.sha256()
+    root = root or HERE
+    rows, h = [], hashlib.sha256()
     for p in RULE_FILES:
         try:
-            h.update(("%s:%s\n" % (p, hashlib.sha256((HERE / p).read_bytes()).hexdigest())).encode("utf-8"))
+            digest = hashlib.sha256((root / p).read_bytes()).hexdigest()
         except OSError:
-            h.update(("%s:None\n" % p).encode("utf-8"))
+            digest = None
+        rows.append({"path": p, "sha256": digest})
+        h.update(("%s:%s\n" % (p, digest)).encode("utf-8"))
+    return "rules-" + h.hexdigest()[:8], rows
+
+
+def _said_rows(report):
+    """The per-file digests a report carries, as (rows, problem). Absent is allowed for older reports."""
+    rows = ((report or {}).get("binding") or {}).get("rules")
+    if rows is None:
+        return None, None
+    if not isinstance(rows, list) or len(rows) != len(RULE_FILES):
+        return None, ("the report carries %s rule file row(s) where this tree's rules are made of %d, so "
+                      "its version cannot be re-derived from its own rows"
+                      % (len(rows) if isinstance(rows, list) else "no", len(RULE_FILES)))
+    out = []
+    for p, row in zip(RULE_FILES, rows):
+        if not isinstance(row, dict) or row.get("path") != p:
+            return None, ("the report's rule rows are not the files this tree's rules are made of: expected "
+                          "%r in that position and found %r" % (p, (row or {}).get("path")))
+        out.append({"path": p, "sha256": row.get("sha256")})
+    return out, None
+
+
+def _version_of(rows):
+    import hashlib
+    h = hashlib.sha256()
+    for r in rows:
+        h.update(("%s:%s\n" % (r["path"], r["sha256"])).encode("utf-8"))
     return "rules-" + h.hexdigest()[:8]
 
 
-def rules_problems(report, here=None):
-    """Round 103: a count without the rules it was reached under is a number with no subject.
+def rules_problems(report, here=None, here_rows=None):
+    """Round 103/104: a count without the rules it was reached under is a number with no subject.
 
-    Returns (refusals, said, here_rules). The divergence is not a refusal -- the tree is allowed to hold a
-    report from an older battery, and `stations/unanswered.json` is the honest way to say a re-run is
-    owed -- but it is printed on every run, so it cannot be discovered later as a surprise.
+    Returns (refusals, said, here_rules, drift) where drift names the rule files that differ, each as
+    (path, the digest the report carries, the digest this tree has). Divergence is still not a refusal --
+    the tree may hold an older battery's report and `stations/unanswered.json` is how a re-run is declared
+    owed -- but a reader now learns *which file moved* from this run, not from a later contradiction.
+
+    Refused, because they are not divergences but broken claims: a report naming no rules; a report whose
+    rows do not hash back to the version it prints; rows that are not the three files this tree's rules
+    are made of.
     """
-    here = here if here is not None else rules_here()
+    if here_rows is None:
+        computed, here_rows = rules_here()
+        if here is None:
+            here = computed
+    entire = here is None
+    here = here if here is not None else _version_of(here_rows)
     said = str(((report or {}).get("binding") or {}).get("rule_version") or "").strip()
-    bad = []
+    bad, drift = [], []
     if not RULE_VERSION.match(said):
         bad.append("the report does not say which rules it was measured under: binding.rule_version is %r, "
                    "and a count without its rules is a number with no subject" % (said or "missing",))
-    return bad, said, here
+    rows, row_problem = _said_rows(report)
+    if row_problem:
+        bad.append(row_problem)
+    elif rows is not None:
+        rederived = _version_of(rows)
+        if rederived != said:
+            bad.append("the report prints %s but the three rule rows it carries hash to %s; one of those two "
+                       "is stale, and a version that does not follow from its own rows cannot be compared "
+                       "with anything" % (said or "no version", rederived))
+        for r, t in zip(rows, here_rows):
+            if r["sha256"] != t["sha256"]:
+                drift.append((r["path"], r["sha256"], t["sha256"]))
+    return bad, said, here, drift
+
+
+def drift_sentence(drift, here_rows):
+    """One line naming the files that moved, with the two digests for each -- the round 104 answer."""
+    if not drift:
+        return ""
+    parts = []
+    for path, said_sha, here_sha in drift:
+        parts.append("%s (the report hashes %s, this tree hashes %s)"
+                     % (path, (said_sha or "nothing")[:12], (here_sha or "nothing")[:12]))
+    same = [r["path"] for r in here_rows if r["path"] not in {p for p, _s, _h in drift}]
+    tail = ("; %s did not move" % ", ".join(same)) if same else ""
+    return "the difference is in %s%s" % (" and ".join(parts), tail)
 
 
 def declared(source: Path):
@@ -223,11 +294,12 @@ def main(argv=None):
         print("REFUSED: cannot read %s: %s" % (report_path, e))
         return 3
     bad = problems(report, stations, waiting, retired, report_name=report_path.name)
-    # Round 103: a count is a count under some rules. The report already carries the version it was
-    # measured under; refusing a report that names none, and printing the distance between the two
-    # versions when they differ, is what keeps "73 of 73" from outliving the battery it describes.
-    said_rules, here_rules = None, rules_here()
-    rule_bad, said_rules, here_rules = rules_problems(report, here_rules)
+    # Round 103/104: a count is a count under some rules. The report carries the version it was measured
+    # under and the three digests behind it; refusing a report whose version does not follow from its own
+    # rows, and naming which file moved when the two versions differ, is what keeps "73 of 73" from
+    # outliving the battery it describes without ever saying how.
+    here_rules, here_rows = rules_here()
+    rule_bad, said_rules, here_rules, drift = rules_problems(report, here_rules, here_rows)
     bad.extend(rule_bad)
     ci_count = sum(1 for _n, _l, local_only in stations if not local_only)
     local_count = len(stations) - ci_count
@@ -237,14 +309,16 @@ def main(argv=None):
             print(" - " + p)
         return 1
     answered = max(0, ci_count - len(waiting))
+    tail = "" if said_rules == here_rules else (
+        " -- the rules moved, so these numbers answer an older battery and a re-run is owed")
+    if drift:
+        tail += "; " + drift_sentence(drift, here_rows)
     print("%s answers %d of the %d station(s) a CI run asks, in a report written by run %s; "
           "%d registered as waiting on the next run; %d local-only station(s) are outside the "
           "comparison; 0 problem(s); the report was measured under %s and this tree asks %s%s"
           % (report_path.name, answered, ci_count,
              (report.get("binding") or {}).get("run_id"), len(waiting), local_count,
-             said_rules, here_rules,
-             "" if said_rules == here_rules else " -- the rules moved, so these numbers answer an older "
-             "battery and a re-run is owed"))
+             said_rules, here_rules, tail))
     return 0
 
 
@@ -336,6 +410,56 @@ def selftest():
         check("a report from older rules is not a refusal, but both versions are carried so the page can "
               "print the distance",
               moved[0] == [] and moved[1] == "rules-1a2b3c4d" and moved[2] == "rules-9f9f9f9f")
+
+        # Round 104: the version is not a number to trust, it is the digest of three rows. So the rows are
+        # checked on their own terms -- they must be the three files, and they must hash back to the
+        # version printed -- and when the versions differ the drift is named file by file.
+        here_rows = [{"path": "acceptance.py", "sha256": "a" * 64},
+                     {"path": "requirements/requirements.json", "sha256": "b" * 64},
+                     {"path": "governance/rule_changes.json", "sha256": "c" * 64}]
+        here_ver = _version_of(here_rows)
+        rows_ok = dict(_report(ok_names), binding=dict(
+            _report(ok_names)["binding"], rule_version=here_ver, rules=here_rows))
+        state = rules_problems(rows_ok, here_ver, here_rows)
+        check("a report whose rows hash to the version it prints passes, and no file is named as moved",
+              state[0] == [] and state[3] == [])
+        # one file moved: the station code itself
+        other_rows = [dict(here_rows[0], sha256="d" * 64), here_rows[1], here_rows[2]]
+        other_ver = _version_of(other_rows)
+        old = dict(rows_ok, binding=dict(rows_ok["binding"], rule_version=other_ver, rules=other_rows))
+        st = rules_problems(old, here_ver, here_rows)
+        check("a report measured before the station code moved is not refused, and the file that moved is "
+              "named with both digests",
+              st[0] == [] and [p for p, _s, _h in st[3]] == ["acceptance.py"]
+              and "acceptance.py (the report hashes dddddddddddd, this tree hashes aaaaaaaaaaaa)"
+              in drift_sentence(st[3], here_rows)
+              and drift_sentence(st[3], here_rows).endswith(
+                  "; requirements/requirements.json, governance/rule_changes.json did not move"))
+        # two files moved: both are named, in the order this tree's rules are made of
+        two_rows = [other_rows[0], here_rows[1], dict(here_rows[2], sha256="e" * 64)]
+        two = dict(rows_ok, binding=dict(rows_ok["binding"], rule_version=_version_of(two_rows), rules=two_rows))
+        st2 = rules_problems(two, here_ver, here_rows)
+        check("two files moved and both are named, in the order the rules are made of",
+              [p for p, _s, _h in st2[3]] == ["acceptance.py", "governance/rule_changes.json"])
+        # a version that does not follow from the rows it carries is refused, not compared
+        forged = dict(rows_ok, binding=dict(rows_ok["binding"], rule_version="rules-1a2b3c4d"))
+        check("a report printing a version its own rows do not hash to is refused, not compared",
+              any("does not follow from its own rows" in p or "hash to" in p
+                  for p in rules_problems(forged, here_ver, here_rows)[0]))
+        # rows for the wrong files are refused
+        wrong = dict(rows_ok, binding=dict(rows_ok["binding"], rules=[
+            dict(here_rows[1], path="acceptance.py"), here_rows[0], here_rows[2]]))
+        check("rule rows for the wrong files are refused by name",
+              any("not the files this tree's rules are made of" in p
+                  for p in rules_problems(wrong, here_ver, here_rows)[0]))
+        # a two-row report is refused: this tree's rules are three files
+        short = dict(rows_ok, binding=dict(rows_ok["binding"], rules=here_rows[:2]))
+        check("a report carrying two rule rows where the rules are three files is refused",
+              any("rule file row(s)" in p for p in rules_problems(short, here_ver, here_rows)[0]))
+        # an older report with no rows at all is still only a version comparison, not a refusal
+        oldstyle = dict(rows_ok, binding={"rule_version": here_ver})
+        check("a report from before the rows existed is compared by version and not refused for missing rows",
+              rules_problems(oldstyle, here_ver, here_rows)[0] == [])
     finally:
         try:
             src.unlink()

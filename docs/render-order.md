@@ -3417,3 +3417,51 @@ out so the page can print the distance.
 produced; the run is the evidence, and the only thing standing behind it is the log, which is §100's oldest
 limit. And the chain above is still run by one person on one machine: the four breaks §102 hit would have
 been found by anybody, but nobody else has run it.
+
+## §104 · The version is not the answer; the file that moved is
+
+Round 103 taught the tree's own preflight to say which rules its report was measured under. On the tree it
+printed two versions that differed, and that was the end of what it could say: `rules-713411cc` against
+`rules-765e22d6` tells a reader *that* something moved, not *what*. A number that only says "not the same"
+leaves the reader to trust one hash against another, which is the same act of faith the rule version was
+supposed to remove.
+
+The report already carried the three digests -- `binding.rules` is a row per file, written by the same
+`rules_block()` that computes `rule_version`. Nothing read them. This round the policy is:
+
+1. The rows must be the three files this tree's rules are made of, in that order. Anything else is refused
+   as rows for the wrong objects rather than compared.
+2. The rows must hash back to the version printed. A report whose version does not follow from its own rows
+   is refused, not compared: it cannot say which battery it came from, so it cannot be one of two.
+3. When the versions differ, the file that moved is named with both digests, and the files that did not move
+   are named as well.
+
+On this tree, before the round's chain was re-run:
+
+```
+$ python3 preflight.py --check
+acceptance_report.json answers 73 of the 73 station(s) a CI run asks, in a report written by run
+49020455913; 0 registered as waiting on the next run; 1 local-only station(s) are outside the comparison;
+0 problem(s); the report was measured under rules-45354e95 and this tree asks rules-d79fdf54 -- the rules
+moved, so these numbers answer an older battery and a re-run is owed; the difference is in
+requirements/requirements.json (the report hashes d951278ee16c, this tree hashes 2b59413f1429);
+acceptance.py, governance/rule_changes.json did not move
+```
+
+That line is a true reading and it is worth reading twice: the station code did not change, the governance
+log did not change, and one row was added to the requirements file after the report was made. A reader who
+sees the filename knows what kind of change it was without opening anything; a reader who sees only
+`d79fdf54` against `45354e95` cannot.
+
+Self-test 19 -> 26. The seven new checks are the ones a version number cannot make: rows that hash to their
+version pass with nothing named as moved; one moved file is named with both digests and the other two are
+named as still; two moved files are named in the order the rules are made of; a version that does not follow
+from its rows is refused; rows for the wrong files are refused by name; two rows where the rules are three
+files are refused; and a report from before the rows existed is compared by version rather than refused for
+what it never had.
+
+**What this still cannot say.** Which *change* in the file moved it. A digest names bytes, not intent: a
+reformatted requirements file and a new requirement produce different digests and neither sentence says
+which. That is the next honest distance, and it is why `governance/rule_changes.json` exists beside the
+requirements file -- the two together could say "the bytes moved and no rule change was registered", which
+is a contradiction worth refusing.

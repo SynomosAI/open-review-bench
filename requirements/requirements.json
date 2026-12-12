@@ -8330,6 +8330,27 @@
           "why": "first binding for R157: preflight reads binding.rule_version and says on every run which rules the tree's report was measured under"
         }
       ]
+    },
+    {
+      "id": "R158",
+      "outcome": "O4",
+      "deliverable": "preflight.py",
+      "command": "python3 preflight.py --check",
+      "requirement": "Round 103 made the tree's own report say which rules it was measured under, and on the tree it printed two versions that differed -- which tells a reader that something moved and not what. The report has carried binding.rules, one digest per rule file, since the rule version was introduced; nothing read it. preflight.py now reads it on three terms: the rows must be the three rule files in the order the version is computed over, they must hash back to the version the report prints (a version that does not follow from its own rows is refused rather than compared), and when the versions differ the moved file is named with both digests while the files that stayed are named as well. The first true reading on this tree named requirements/requirements.json and said acceptance.py and governance/rule_changes.json did not move, which is the difference between a hash to be trusted and a file to be opened.",
+      "review_scope": "selftest 26/26 (was 19): rows hashing to their version pass with nothing named; one moved file is named with both digests and the others as still; two moved files are named in rule order; a version that does not follow from its rows is refused; rows for the wrong files are refused by name; two rows where the rules are three files are refused; a report from before the rows existed is compared by version instead of refused. On the tree the run prints the drift sentence with two 12-character digests and the two files that did not move, and 0 problems.",
+      "task": "say which rule file moved, not only that the rules moved",
+      "status": "done",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine: preflight selftest 26/26 and the tree's own report read against the tree's three rule files with the drift named by path, digest and non-moved siblings",
+      "verified_on": null,
+      "reviewed_on": "2026-12-13",
+      "sha256": null,
+      "history": [
+        {
+          "on": "2026-12-13",
+          "why": "registered with the three readings (rows must be the three files in order, rows must hash back to the printed version, a divergence names the moved file) and the limit that remains: a digest names bytes, not the change inside them"
+        }
+      ]
     }
   ],
   "verdicts": [
