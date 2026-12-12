@@ -1273,6 +1273,10 @@
         {
           "on": "2026-12-13",
           "why": "acceptance.py's carry station gained a red fixture and a ninth field in its fixture report, so the file the requirement binds changed"
+        },
+        {
+          "on": "2026-12-13",
+          "why": "acceptance.py's report-carry station now names the rule version in its fixture and adds a stale-rules case, because round 102 made an unnamed rule version a refusal"
         }
       ],
       "id": "R21",
@@ -1280,7 +1284,7 @@
       "requirement": "running the acceptance battery must leave the checkout unchanged: every report a run produces is written to a directory it is given, so a clean tree after a run means nothing was rewritten and a dirty one is a defect, not a habit",
       "review_scope": "two local runs to separate temporary directories, 25 of 25 stations each, with git status showing only the two files edited by hand and neither report file; the uc30 station now reads the copy it just wrote instead of the tracked one; selftest.yml runs the battery into RUNNER_TEMP and its last step refuses a non-empty git status --porcelain",
       "reviewed_on": "2026-12-13",
-      "sha256": "89511164b03c4fb620a2a7f7b8cde7d5fb0fbb78026582ee707d960760075d33",
+      "sha256": "e79d4bd97fd7b9b9bf59a9eebfea21900eb58898ed586054b0b53254c5f93553",
       "task": "a check must not edit what it checks",
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator"
@@ -8228,7 +8232,7 @@
       "verification_method": "own run, single operator, this machine: selftest 15/15, one real run read through the GitHub API and refused by name for the missing half, and the acceptance station that requires the workflow to print both halves and the tool to refuse a shorter report",
       "verified_on": null,
       "reviewed_on": "2026-12-13",
-      "sha256": "4ac903143612eeef95eb20da7c91c89012304d1375f87400a69d0bd91ccf2eae",
+      "sha256": "589627e4eb1a41ec5dbb162f0f9a13e3a7d9146c2aa21a0f74db7fd8224dd8b8",
       "history": [
         {
           "on": "2026-12-13",
@@ -8237,6 +8241,10 @@
         {
           "on": "2026-12-13",
           "why": "stations/carry.py gained three refusals this round, so the requirement that names it describes a longer list"
+        },
+        {
+          "on": "2026-12-13",
+          "why": "stations/carry.py gained the three rule-version refusals and rules_at(), and its self-test grew from 19 to 23 cases; the file in this commit is the one those cases ran against"
         }
       ]
     },
@@ -8253,7 +8261,7 @@
       "verification_method": "own run, single operator, this machine: selftest 19/19, one real red run's log read offline and refused by name with eight stations listed, and the acceptance station's red fixture refused in the same words",
       "verified_on": null,
       "reviewed_on": "2026-12-13",
-      "sha256": "4ac903143612eeef95eb20da7c91c89012304d1375f87400a69d0bd91ccf2eae",
+      "sha256": "589627e4eb1a41ec5dbb162f0f9a13e3a7d9146c2aa21a0f74db7fd8224dd8b8",
       "history": [
         {
           "on": "2026-12-13",
@@ -8262,6 +8270,10 @@
         {
           "on": "2026-12-13",
           "why": "the hash recorded at registration was taken before the last edit to the refusal wording; the file in the commit is the one the nineteen self-checks ran against"
+        },
+        {
+          "on": "2026-12-13",
+          "why": "stations/carry.py gained the three rule-version refusals and rules_at(), and its self-test grew from 19 to 23 cases; the file in this commit is the one those cases ran against"
         }
       ]
     },
@@ -8278,11 +8290,15 @@
       "verification_method": "own run, single operator, this machine: selftest 23/23, the two rule hashes agree with acceptance.py's own computation, one green run carried and one red run refused offline with both sentences printed",
       "verified_on": null,
       "reviewed_on": "2026-12-13",
-      "sha256": null,
+      "sha256": "589627e4eb1a41ec5dbb162f0f9a13e3a7d9146c2aa21a0f74db7fd8224dd8b8",
       "history": [
         {
           "on": "2026-12-13",
           "why": "registered with the three refusals (no rules named, rules the commit does not hash to, rules the tree has moved away from), the second implementation that checks the first, and the two real runs the refusal was measured on"
+        },
+        {
+          "on": "2026-12-13",
+          "why": "first binding for R156: stations/carry.py refuses a report that names no rules, a version its commit does not hash to, and rules this tree has moved away from"
         }
       ]
     }

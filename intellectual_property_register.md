@@ -48,8 +48,8 @@ One of them is hashed over what it claims rather than over its bytes: `requireme
 | asset | sha256 | hashed by |
 |---|---|---|
 | LICENSE | `f8d6b50453ec0cf5` | bytes |
-| acceptance.py | `89511164b03c4fb6` | bytes |
-| requirements/requirements.json | `04f99447669fc10b` | claims |
+| acceptance.py | `e79d4bd97fd7b9b9` | bytes |
+| requirements/requirements.json | `d9cf326a2e66231e` | claims |
 | trust/registry.json | `d0c6ddad0ca6e958` | bytes |
 | trust/keys/report-signing-2026.pub.pem | `b24e8cce3cf4923a` | bytes |
 | uncertainty/state_machine.json | `de789a7ec4bcbb26` | bytes |
