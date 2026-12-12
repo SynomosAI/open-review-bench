@@ -1008,3 +1008,13 @@ The consequence for a reader of this document: a `9 of 10 checks pass` that came
 measured nothing` clause meant every row had actually read something. That sentence is now the one to
 look for, and `--check` refuses to print a clean summary over a row that never ran.
 
+
+### §98 · How long a finding has been standing
+
+A gap in this repository's own diagnosis is now dated. `diagnose/gap-age.json` records, per gap, the
+first sighting, the last time its evidence changed, and how many reports have carried it unchanged; the
+backlog prints that number and names every gap at or past six. The number counts reports, not days --
+stated in the table, because a count that reads like a duration and is not one is the kind of claim this
+repository refuses elsewhere. The age is evidence and not a gate: `--check` does not fail because a
+finding is old, it fails when a finding is wrong.
+

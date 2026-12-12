@@ -3124,3 +3124,35 @@ The drill: `raise RuntimeError("drill: this check never ran")` inserted into `c_
 that says the sentence has never been tested; `--check` exited 1 naming the row; the file was restored
 byte-identical (`restored bytes identical: True`) and the run went back to `10 check(s), one gap, 0 problem(s)`. Self-test 7 → 12.
 
+
+## §98 · A finding that never moves
+
+`GAP-8E750B` -- "nobody outside has run this" -- has been on the list since round 91 and said exactly the
+same sentence in every report. Nothing distinguished it from a gap that had appeared an hour ago: both
+were one row in one table. A finding that is listed, unchanged, for six reports is either not being
+worked on or not being read, and the report could not say which, because it did not know how long.
+
+`diagnose/gap-age.json` now holds, per gap id, when it was first seen, when its evidence last changed,
+how many reports have carried it, and for how many of those it has said the same thing. The backlog grows
+an `observed` column that reads `6 time(s), same wording since 2026-11-01`, and a sentence under the table
+naming every gap at or past the threshold (six).
+
+Three limits are written into the same paragraph rather than left for a reader to discover:
+
+- `observed` counts **reports, not days** -- a round can write the report more than once, so the number
+  is a lower bound on how long the finding has stood. A count that looks like a duration and is not one
+  is the kind of number this repository exists to refuse;
+- the age is evidence, not a gate: a stale gap still does not fail `--check`, because "this has not
+  moved" is a fact about the maintainer's attention, not about the tree;
+- a gap that changes its wording resets the count (`same_for` returns to 1) and keeps its first sighting,
+  so a finding that is being worked on stops being stale the moment its evidence moves.
+
+The drill: `GAP-8E750B`'s record was set to five observations dated 2026-11-01, then `--write` ran. It
+printed one line naming `GAP-8E750B` as having said the same thing for six reports, the backlog carried
+`same wording since 2026-11-01` and the "counts reports, not days" line. The file was restored.
+
+Reading is not observing: `--check` recomputes the diagnosis to compare it with the files on disk, and a
+read that counted itself as an observation would make every check disagree with the last write by
+exactly one. The first version did that and was caught in one run; `age_gaps(..., advance=False)` is the
+branch that fixes it, and a self-test now holds it. Self-test 12 → 19.
+

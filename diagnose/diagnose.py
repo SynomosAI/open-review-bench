@@ -345,6 +345,84 @@ def gaps_from(checks):
     return [gap_for(c) for c in checks if c["result"] != "PASS"]
 
 
+# Round 98. A gap that is listed in every report and never changes is not being worked on, and the
+# report could not tell that from a gap that had just appeared: both read as one line in a table.
+# This is the smallest thing that makes the difference visible -- per gap, when it was first seen,
+# when its evidence last changed, and how many times it has been observed saying the same thing.
+AGE_FILE = os.path.join(HERE, "gap-age.json")
+STALE_AFTER = 6
+AGE_FIELDS = ("first_seen", "last_changed", "observations", "digest", "check")
+
+
+def evidence_digest(g):
+    return hashlib.sha256(("%s|%s" % (g["check"], g["evidence"])).encode("utf-8")).hexdigest()[:16]
+
+
+def load_age():
+    if not os.path.exists(AGE_FILE):
+        return {"stale_after": STALE_AFTER, "gaps": {}}
+    try:
+        d = json.load(open(AGE_FILE, encoding="utf-8"))
+    except ValueError:
+        return {"stale_after": STALE_AFTER, "gaps": {}}
+    d.setdefault("stale_after", STALE_AFTER)
+    d.setdefault("gaps", {})
+    return d
+
+
+def age_gaps(gaps, today, age=None, advance=True):
+    """Count the observation, and say whether this gap has been saying the same thing for a while.
+
+    `observations` counts reports, not days: a round can write the report several times, so the
+    number is a lower bound on how long the finding has stood. That is stated in the report rather
+    than hidden, because a count that looks like a duration and is not one is the kind of number
+    this repository exists to refuse.
+    """
+    age = dict(age or load_age())
+    book = age.setdefault("gaps", {})
+    out = []
+    for g in gaps:
+        gid, dig = g["id"], evidence_digest(g)
+        was = book.get(gid)
+        if not advance:
+            # Reading is not observing. `--check` recomputes the whole diagnosis to compare it with
+            # the files on disk, and a read that counted itself as an observation would make every
+            # check disagree with the last write by exactly one -- which is what it did before this
+            # branch existed, for one run.
+            rec = dict(was or {"first_seen": today, "last_changed": today, "observations": 1,
+                               "same_for": 1, "digest": dig, "check": g["check"]})
+            g2 = dict(g)
+            g2.update({"first_seen": rec.get("first_seen", today),
+                       "last_changed": rec.get("last_changed", today),
+                       "observations": int(rec.get("observations") or 1),
+                       "same_for": int(rec.get("same_for") or 1),
+                       "stale": int(rec.get("same_for") or 1) >= age["stale_after"]})
+            out.append(g2)
+            continue
+        if not was:
+            rec = {"first_seen": today, "last_changed": today, "observations": 1, "same_for": 1,
+                   "digest": dig, "check": g["check"]}
+        else:
+            rec = dict(was)
+            rec["digest"] = dig
+            rec["check"] = g["check"]
+            rec["observations"] = int(was.get("observations") or 1) + 1
+            if was.get("digest") != dig:
+                rec["last_changed"] = today
+                rec["same_for"] = 1
+            else:
+                rec["same_for"] = int(was.get("same_for") or 1) + 1
+            rec.setdefault("last_changed", today)
+            rec.setdefault("first_seen", today)
+        book[gid] = rec
+        g2 = dict(g)
+        g2.update({"first_seen": rec["first_seen"], "last_changed": rec["last_changed"],
+                   "observations": rec["observations"], "same_for": rec.get("same_for", 1),
+                   "stale": rec.get("same_for", 1) >= age["stale_after"]})
+        out.append(g2)
+    return out, age
+
+
 def headline_of(counts, gaps):
     line = "%d of %d checks pass; %d open finding(s), %d of them P0" % (
         counts.get("PASS", 0), sum(counts.values()), len(gaps),
@@ -355,9 +433,11 @@ def headline_of(counts, gaps):
     return line
 
 
-def diagnose():
+def diagnose(age=None, today=None, advance=True):
     checks = [check(n, q, f) for n, q, f in CHECKS]
     gaps = gaps_from(checks)
+    today = today or time.strftime("%Y-%m-%d")
+    gaps, age = age_gaps(gaps, today, age, advance=advance)
     order = {"P0": 0, "P1": 1, "P2": 2}
     gaps.sort(key=lambda g: (order.get(g["priority"], 3), g["id"]))
     counts = {}
@@ -369,6 +449,8 @@ def diagnose():
         "results": counts,
         "gaps": gaps,
         "headline": headline_of(counts, gaps),
+        "age": {"stale_after": age.get("stale_after", STALE_AFTER),
+                "stale": [g["id"] for g in gaps if g.get("stale")]},
         "what_this_cannot_find": [
             "a gap nobody wrote a check for: a missing check is invisible to a checker",
             "whether the checks themselves are the right ones -- they encode one maintainer's view",
@@ -398,12 +480,24 @@ def render_md(r):
 def render_backlog(r):
     L = ["# Improvement backlog", "",
          "Every item below comes from a check that did not pass. Nothing is listed that a check did not find.",
-         "", "| id | priority | what is wrong | what would fix it | who has to act |", "|---|---|---|---|---|"]
+         "", "| id | priority | observed | what is wrong | what would fix it | who has to act |",
+         "|---|---|---|---|---|---|"]
     for g in r["gaps"]:
-        L.append("| %s | %s | %s: %s | %s | %s |" % (g["id"], g["priority"], g["check"], g["evidence"],
-                                                     g["remedy"], g["needs"]))
+        seen = "%d time(s)" % g.get("observations", 1)
+        if g.get("stale"):
+            seen += ", same wording since %s" % g.get("last_changed")
+        L.append("| %s | %s | %s | %s: %s | %s | %s |" % (g["id"], g["priority"], seen, g["check"],
+                                                           g["evidence"], g["remedy"], g["needs"]))
     if not r["gaps"]:
-        L.append("| -- | -- | nothing found | -- | -- |")
+        L.append("| -- | -- | -- | nothing found | -- | -- |")
+    stale = [g for g in r["gaps"] if g.get("stale")]
+    if stale:
+        L += ["", "**%d gap(s) have said the same thing for %d report(s) or more**: %s. A finding that "
+              "does not move is either not being worked on or not being read, and the table could not "
+              "tell that from one that had just appeared."
+              % (len(stale), r["age"]["stale_after"], ", ".join(g["id"] for g in stale))]
+    L += ["", "`observed` counts reports, not days: a round can write this report more than once, so "
+          "the number is a lower bound on how long the finding has stood."]
     L += ["", "`who has to act`: **self** = this repository can close it; **outside** = needs a person who is not",
           "the maintainer; **approval** = needs a governance decision before any work starts."]
     return "\n".join(L) + "\n"
@@ -411,6 +505,15 @@ def render_backlog(r):
 
 def write():
     r = diagnose()
+    age = load_age()
+    age["updated"] = r["generated_at"][:10]
+    age["stale_after"] = r["age"]["stale_after"]
+    age["gaps"] = {g["id"]: {k: g[k] for k in ("first_seen", "last_changed", "observations",
+                                               "same_for")}
+                   for g in r["gaps"]}
+    for g in r["gaps"]:
+        age["gaps"][g["id"]]["digest"] = evidence_digest(g)
+        age["gaps"][g["id"]]["check"] = g["check"]
     os.makedirs(HERE, exist_ok=True)
     for name, doc in (("self_diagnosis_report.json", r),
                       ("capability_gap_registry.json", {"generated_at": r["generated_at"], "gaps": r["gaps"]})):
@@ -419,7 +522,12 @@ def write():
         open(p, "a", encoding="utf-8").write("\n")
     open(os.path.join(HERE, "self_diagnosis_report.md"), "w", encoding="utf-8", newline="\n").write(render_md(r))
     open(os.path.join(HERE, "improvement_backlog.md"), "w", encoding="utf-8", newline="\n").write(render_backlog(r))
+    json.dump(age, open(AGE_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    open(AGE_FILE, "a", encoding="utf-8").write("\n")
     print(r["headline"])
+    if r["age"]["stale"]:
+        print("%d gap(s) have said the same thing for %d report(s): %s"
+              % (len(r["age"]["stale"]), r["age"]["stale_after"], ", ".join(r["age"]["stale"])))
     return 0
 
 
@@ -429,7 +537,8 @@ def check_fresh():
         print("FAIL no report at diagnose/self_diagnosis_report.json; run --write")
         return 2
     old = json.load(open(p, encoding="utf-8"))
-    new = diagnose()
+    # Compare against what the files say, not against a second observation of the same tree.
+    new = diagnose(advance=False)
     bad = []
     old_by = {c["check"]: c["result"] for c in old["checks"]}
     for c in new["checks"]:
@@ -498,6 +607,32 @@ def selftest():
     checks["the rendered report refuses to call a raised row a reading"] = (
         "A check that raised is not a reading" in render_md(
             {"generated_at": "t", "headline": "h", "checks": [raised], "what_this_cannot_find": ["x"]}))
+    # Round 98: how long a finding has been saying the same thing. Synthetic dates on purpose --
+    # a case that waited for a real six-round-old gap would be a case that can never run.
+    fake = {"check": "probe age", "result": "GAP", "detail": "the same words"}
+    one = gap_for(fake)
+    got1, a1 = age_gaps([one], "2026-01-01", {"stale_after": 3, "gaps": {}})
+    checks["a new gap starts at one observation"] = (
+        got1[0]["observations"] == 1 and got1[0]["first_seen"] == "2026-01-01"
+        and not got1[0]["stale"])
+    got2, a2 = age_gaps([one], "2026-01-02", a1)
+    checks["the same evidence counts again and keeps the first sighting"] = (
+        got2[0]["observations"] == 2 and got2[0]["first_seen"] == "2026-01-01"
+        and got2[0]["last_changed"] == "2026-01-01")
+    moved = gap_for({"check": "probe age", "result": "GAP", "detail": "the words changed"})
+    got3, a3 = age_gaps([moved], "2026-01-03", a2)
+    checks["changed evidence moves the date and keeps the first sighting"] = (
+        got3[0]["last_changed"] == "2026-01-03" and got3[0]["first_seen"] == "2026-01-01")
+    got4, a4 = age_gaps([moved], "2026-01-04", a3)
+    checks["a gap that has not moved twice since it last changed is not stale yet"] = not got4[0]["stale"]
+    got5, a5 = age_gaps([moved], "2026-01-05", a4)
+    checks["a gap that has not moved is called stale"] = bool(got5[0]["stale"])
+    read_only, _ = age_gaps([moved], "2026-01-06", a5, advance=False)
+    checks["a read is not an observation"] = (
+        read_only[0]["observations"] == got5[0]["observations"] and read_only[0]["stale"])
+    checks["the backlog says how long it has been saying it"] = (
+        "same wording since 2026-01-03" in render_backlog({"gaps": got5,
+                                                            "age": {"stale_after": 3}}))
     for name, ok in checks.items():
         print("  %s %s" % ("ok  " if ok else "FAIL", name))
     print("diagnosis self-test %d/%d" % (sum(checks.values()), len(checks)))

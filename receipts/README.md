@@ -472,3 +472,13 @@ difference is that a row which raises is now `BROKEN`, is a P0 finding, appears 
 and makes `--check` fail. A zero from a check that ran and a zero from a check that did not are no longer
 the same line.
 
+
+## §98 · A zero that has stood for six reports
+
+The empty outside ledger is the oldest finding in this repository: six reports have carried
+`outward/outside-runs.jsonl is empty` without a word changing. That is now measured rather than implied.
+`diagnose/gap-age.json` holds the first sighting, the last change and the count, and the backlog prints
+`6 time(s), same wording since ...` when a gap has stopped moving. The count is reports, not days. It does
+not turn the outside count red -- an old zero is still a zero -- but a reader can now see the difference
+between "nobody has run this yet" and "nobody has run this yet and nobody has been asked lately".
+
