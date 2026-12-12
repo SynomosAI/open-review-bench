@@ -8187,6 +8187,27 @@
           "why": "registered with the seven refusals, the ask-list read from the source, and the station that fails if the workflow stops printing both halves or the tool starts accepting a report that answers fewer stations"
         }
       ]
+    },
+    {
+      "id": "R155",
+      "outcome": "O4",
+      "deliverable": "stations/carry.py",
+      "command": "python3 stations/carry.py --selftest",
+      "requirement": "Round 100 could carry a red report. Every check it made was about identity -- these bytes, this digest, this run, this commit, this branch, a clean tree, enough stations -- and none about the verdict, which was the one thing left unread. The shape is not hypothetical: the acceptance step prints its report under `set +e` (round 22's decision, so that a failing run still leaves its bytes), so a red run leaves a full-length red report in its log, with the failed stations marked FAIL and the counts moved to match. Round 100's tool would have carried it and the tree's report would have described a bench that failed as one that answered. stations/carry.py now refuses any report in which a station carries no PASS, naming the stations that did not pass (a station whose ok is null is refused by the same sentence: a shrug is not an answer), refuses a report whose own counts disagree with its rows, and refuses one that counts nothing at all. answered_not_a_boolean is read as a list in the current writer and as a number in older copies, because a refusal that fires on a format change is a refusal about the wrong thing.",
+      "review_scope": "selftest 19/19 -- the four new cases: a red report refused with the failing station named and nothing carried; a station whose ok is null refused; a report whose passed disagrees with its rows refused in the words 'miscounts its own rows'; a report with no counts refused. The acceptance station that runs the tool also feeds it a red fixture built by flipping one station and moving the counts, and requires the refusal to name that station. On real bytes: run 49006987101's printed report (65 passed, 8 failed) is refused with all eight stations listed, and the green run 49004002886 still carries 73 stations.",
+      "task": "make 'the report in the tree is green' a thing the carry command checks, not a thing a reader hopes",
+      "status": "done",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine: selftest 19/19, one real red run's log read offline and refused by name with eight stations listed, and the acceptance station's red fixture refused in the same words",
+      "verified_on": null,
+      "reviewed_on": "2026-12-13",
+      "sha256": "4ac903143612eeef95eb20da7c91c89012304d1375f87400a69d0bd91ccf2eae",
+      "history": [
+        {
+          "on": "2026-12-13",
+          "why": "registered with the three refusals (a station without a PASS, a count that disagrees with its rows, a report that counts nothing), the two formats answered_not_a_boolean arrives in, and the red run whose log proves the refusal fires on real bytes"
+        }
+      ]
     }
   ],
   "verdicts": [

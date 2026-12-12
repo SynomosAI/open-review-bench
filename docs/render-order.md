@@ -3254,8 +3254,60 @@ and then feeds it two real files: a report answering two stations this tree does
 refused in the words "must not be cheaper than answering", and a log with the markdown half removed,
 which must be refused by name.
 
-**What this still cannot say.** That the run was green -- the report carries statuses, and carrying does
-not read them; a red run's report can be carried, and the station count would still rise. That the log
+**What this still cannot say.** That the log
 was not edited between the run and the carry -- the digest covers the bytes, not the transport. And that
 the commit it names is the one CI actually checked out, beyond what the binding block says about itself.
-Those three limits are printed by the tool in its refusals, not summarised here as reassurance.
+Those two limits are printed by the tool in its refusals, not summarised here as reassurance.
+
+## §101 · A red report is refused, and the station that failed is named
+
+Round 100's last paragraph listed the hole and did not close it: "a red run's report can be carried, and
+the station count would still rise". That sentence was worse than it looked, because of something round 22
+did for a different reason. The acceptance step wraps the battery in `set +e`, so the report is printed
+whether the battery passed or failed -- a red run leaves a **red report** in its log, with the failed
+stations marked `FAIL`. Round 100's tool checked seven things about identity: these bytes, this digest,
+this run, this commit, this branch, a clean tree, and enough stations. It never read `ok`. So the one
+report nobody should carry was the one it would carry most willingly: a full-length report whose stations
+were there and whose verdict was red.
+
+The three refusals this round adds:
+
+* **any station without a PASS.** *"the report is a run that did not pass: 8 of 73 station(s) carry no
+  PASS (lifecycle increment [FAIL]; a report can be corrected without erasing it [FAIL]; audit describes
+  the run [FAIL] (+5 more)). A carried report says this tree's stations were answered; a red run answers
+  none of them, and carrying it would turn a failure into a record."* A station that is neither pass nor
+  fail -- `ok` is `null`, which the battery writes for a station it could not reach -- is refused by the
+  same sentence, because a shrug is not an answer.
+* **a count that disagrees with its rows.** `passed`, `failed`, `total` and `answered_not_a_boolean` are
+  the numbers a reader quotes back (`73 of 73`). A report whose rows say sixty-five passed and whose
+  `passed` says sixty-nine has a verdict nobody computed, and the count is the part that gets copied into
+  a commit message.
+* **a report that counts nothing.** Three of the four fields absent is not a smaller report, it is a
+  report whose summary was never written.
+
+The `answered_not_a_boolean` field is a list of rows in the current writer and a number in older copies;
+the tool reads both, because a refusal that fires on a format change is a refusal about the wrong thing.
+
+**On the real red run.** Run 49006987101 (commit 2b3f8e4e) failed three stations of the battery that
+round 100 left red, and its log carries a printed report with 65 passed and 8 failed. Fed to round 100's
+tool that report is carried: the digests match, the run matches, the commit is behind HEAD, and seventy-
+three stations are answered. Fed to this round's tool:
+
+```
+REFUSED (1):
+ - the report is a run that did not pass: 8 of 73 station(s) carry no PASS (lifecycle increment [FAIL];
+   a report can be corrected without erasing it [FAIL]; audit describes the run [FAIL] (+5 more)). A
+   carried report says this tree's stations were answered; a red run answers none of them, and carrying
+   it would turn a failure into a record
+```
+
+**The gate.** The station now runs nineteen self-checks, and the two new ones are the two shapes that
+matter here: a report whose second station is flipped to `FAIL` with the counts moved to match (it must be
+refused and the station named), and a report that miscounts its own rows without any station failing (it
+must be refused for the count). The station also feeds the tool a red fixture in its own temporary log,
+because the self-test of a tool that only refuses what its author typed is a test of the author.
+
+**What this still cannot say.** Whether a green report's *details* are true -- the tool reads `ok`, not
+the sentence beside it. And it cannot tell a report that was red and got edited to green from one that was
+green: the digest covers the bytes as printed, so the question becomes whether the log is the log, which
+is the transport limit §100 already named.

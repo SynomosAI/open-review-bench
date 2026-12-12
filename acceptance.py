@@ -3962,8 +3962,11 @@ def s_report_carry():
     were printed with their digest for a reader who never came. `stations/carry.py` is the command that
     reads them back, and this station is what keeps it from becoming a shortcut: it must refuse a report
     that answers fewer stations than this tree asks, or carrying becomes the way a new station stops
-    being asked. It also must not need the network to read a saved log, and the workflow must print both
-    halves, or the half a stranger cannot carry is the half nobody carries.
+    being asked. Round 101 added the other half: the workflow prints the report even when the battery
+    fails (round 22's `set +e`), so a *red* report can reach a log, and round 100 would have carried it
+    -- every check it made was about identity, none about the verdict. It also must not need the network
+    to read a saved log, and the workflow must print both halves, or the half a stranger cannot carry
+    is the half nobody carries.
     """
     import tempfile
     tool = os.path.join("stations", "carry.py")
@@ -3988,16 +3991,17 @@ def s_report_carry():
         tmp = tempfile.mkdtemp()
         try:
             head = run(["git", "rev-parse", "HEAD"])["out"].strip() or "0" * 40
-            report = {"schema": "orb.acceptance/2", "total": 2,
+            report = {"schema": "orb.acceptance/2", "total": 2, "passed": 2, "failed": 0,
+                      "answered_not_a_boolean": [],
                       "binding": {"run_id": "777", "tested_commit_sha": head, "tree_dirty": False,
                                   "ref": "refs/heads/main"},
-                      "stations": [{"station": "a question", "status": "PASS"},
-                                   {"station": "another question", "status": "PASS"}]}
+                      "stations": [{"station": "a question", "status": "PASS", "ok": True},
+                                   {"station": "another question", "status": "PASS", "ok": True}]}
             body = json.dumps(report, indent=1).encode("utf-8")
             md = b"# report\n\nwritten by run 777\n"
 
-            def log(sha=None, mdd=None, with_md=True):
-                lines = ["ORB-REPORT sha256=" + hashlib.sha256(body).hexdigest(),
+            def log(sha=None, mdd=None, with_md=True, body=body):
+                lines = ["ORB-REPORT sha256=" + (sha or hashlib.sha256(body).hexdigest()),
                          "ORB-REPORT base64=" + base64.b64encode(body).decode()]
                 if with_md:
                     lines += ["ORB-REPORT-MD sha256=" + (mdd or hashlib.sha256(md).hexdigest()),
@@ -4023,9 +4027,23 @@ def s_report_carry():
             if h["rc"] == 0 or "no markdown report" not in (h["out"] or ""):
                 ok, note = False, "a log with only half the report was not refused by name"
 
+            # A log whose report carries one station that did not pass must be refused, and the
+            # station named. The workflow prints the report even when the battery fails (`set +e`,
+            # round 22), so this is the shape a red run really leaves behind.
+            red = json.loads(json.dumps(report))
+            red["stations"][1]["status"], red["stations"][1]["ok"] = "FAIL", False
+            red["passed"], red["failed"] = 1, 1
+            redlog = os.path.join(tmp, "red.log")
+            open(redlog, "w", encoding="utf-8", newline="\n").write(
+                log(body=json.dumps(red, indent=1).encode("utf-8")))
+            r = run([PY, tool, "--run", "777", "--from-log", redlog, "--out", out])
+            if r["rc"] == 0 or "did not pass" not in (r["out"] or "") or "another question" not in (r["out"] or ""):
+                ok, note = False, "a report carrying a station that did not pass was not refused by name"
+
             if ok:
                 note += "; a log without its markdown half is refused by name; a report answering fewer " \
-                        "stations than this tree asks is refused in those words"
+                        "stations than this tree asks is refused in those words; a report with one " \
+                        "station that did not pass is refused and that station is named"
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
     return ok, note, {}

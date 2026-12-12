@@ -1037,3 +1037,13 @@ along, and refuses a report that names another run, a dirty tree, a branch other
 this repository does not have or that sits ahead of HEAD, a log carrying only the JSON half, or --
 the clause that makes it a gate -- a report answering fewer stations than `acceptance.py` asks of a
 CI run. Carrying must not be cheaper than answering, or a new station stops being asked.
+
+### §101 · A refusal for the report nobody should carry
+
+The acceptance step prints its report even when the battery fails (`set +e`), so a red run leaves a
+red report in its log -- 65 passed, 8 failed, every station present, digests intact. Round 100's tool
+checked identity and never read `ok`, so that was the report it would have carried. It now refuses any
+report with a station that carries no PASS, naming the failed stations (a real refusal from run
+49006987101 lists all eight), refuses a report whose `passed` / `total` disagree with its own rows, and
+refuses one that counts nothing. A dispute about "the tree's report says the bench is green" can now
+point at a gate instead of at a reader's diligence.

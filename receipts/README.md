@@ -500,3 +500,13 @@ absence. The same line with `verdict=CARRIED` is what a successful carry leaves 
 commit it named, how many stations it answered, and the digest of each of the two files written into
 the tree. Neither line is a claim that the run was green; that is in the report's statuses, which
 carrying does not read.
+
+## §101 · The receipt a red report cannot get
+
+That last sentence was a limit for exactly one round. A refusal now also happens when the report is a
+run that did not pass: `refused=8` with the failed stations named is what run 49006987101 gets, because
+the acceptance step prints its report under `set +e` and a red run therefore leaves a full-length red
+report in its log. A receipt with `verdict=CARRIED` now says something stronger than it did last round
+-- not only that the bytes and the run match, but that every station in those bytes carries a PASS and
+that the report's own counts agree with its rows. The limit that remains is the one a receipt cannot
+reach: whether the log is the log.

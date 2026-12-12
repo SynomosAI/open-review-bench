@@ -24,6 +24,11 @@ What it refuses, and why each refusal exists:
     about a tree that is not here, or one that has not happened yet;
   * a report that answers fewer stations than `acceptance.py` asks of a CI run -- carrying must never be
     cheaper than answering, or "carry the report" becomes the way a new station stops being asked;
+  * a report in which any station carries no PASS -- round 100 could carry a red report, because every
+    check it made was about identity (these bytes, this run, this commit) and none about the verdict;
+    a red run answers no station, and carrying it would turn a failure into a record;
+  * a report whose own counts disagree with its rows, or that counts none -- the count is the part a
+    reader quotes (`73 of 73`), so a report that miscounts itself has a verdict nobody can copy;
   * an md that does not name the same run as the json -- two files, one report.
 
 Reading the station list is done here with `ast` rather than by importing `preflight.py`, so this tool
@@ -196,6 +201,36 @@ def judge(text, run, head, have_commit, is_ancestor, ask, want_md=True):
                    % (len(ask) - len(missing), len(ask), "; ".join(missing[:3])
                       + (" (+%d more)" % (len(missing) - 3) if len(missing) > 3 else "")))
 
+    rows = report.get("stations") or []
+    red = [(str(r.get("station") or "a station with no name"),
+            str(r.get("status") or ("ok is %r" % (r.get("ok"),))))
+           for r in rows if r.get("ok") is not True]
+    if red:
+        out.append("the report is a run that did not pass: %d of %d station(s) carry no PASS (%s). A "
+                   "carried report says this tree's stations were answered; a red run answers none of "
+                   "them, and carrying it would turn a failure into a record"
+                   % (len(red), len(rows), "; ".join("%s [%s]" % (n, s) for n, s in red[:3])
+                      + (" (+%d more)" % (len(red) - 3) if len(red) > 3 else "")))
+
+    try:
+        nb = report.get("answered_not_a_boolean")
+        # the report keeps this one as a list of the rows, and every older copy kept it as a count
+        said_nb = len(nb) if isinstance(nb, list) else int(nb)
+        counts = {k: int(report.get(k)) for k in ("passed", "failed", "total")}
+    except (TypeError, ValueError):
+        out.append("the report does not count its own rows: passed / failed / total / "
+                   "answered_not_a_boolean are missing or are not numbers, so the sentence a reader "
+                   "would quote has never been computed")
+    else:
+        counts["answered_not_a_boolean"] = said_nb
+        real, said_total = sum(1 for r in rows if r.get("ok") is True), len(rows)
+        if (counts["passed"], counts["total"]) != (real, said_total) or counts["answered_not_a_boolean"]:
+            out.append("the report counts %d of %d passed with %d answer(s) that are not a boolean, and "
+                       "its rows say %d of %d: the count is the part a reader quotes, so a report that "
+                       "miscounts its own rows cannot be carried"
+                       % (counts["passed"], counts["total"], counts["answered_not_a_boolean"],
+                          real, said_total))
+
     if carried.get("md") is not None and said:
         if said not in carried["md"].decode("utf-8", "replace"):
             out.append("the markdown does not name run %s, though the json does: two files, one report" % said)
@@ -281,10 +316,10 @@ def selftest():
     good_sha = "a" * 40
     head = "b" * 40
     report = {"schema": "orb.acceptance/2",
-              "total": 2,
+              "total": 2, "passed": 2, "failed": 0, "answered_not_a_boolean": 0,
               "binding": {"run_id": "4242", "tested_commit_sha": good_sha, "tree_dirty": False,
                           "ref": "refs/heads/main"},
-              "stations": [{"station": n, "status": "PASS"} for n in ask]}
+              "stations": [{"station": n, "status": "PASS", "ok": True} for n in ask]}
 
     def judge_text(text, run="4242"):
         return judge(text, run, head, lambda s: s == good_sha, lambda s, h: True, ask)
@@ -324,10 +359,35 @@ def selftest():
     check("a report naming a commit that is not behind HEAD is refused",
           any("not behind HEAD" in x for x in bad))
 
-    short = dict(report, stations=[{"station": ask[0], "status": "PASS"}], total=1)
+    short = dict(report, stations=[{"station": ask[0], "status": "PASS", "ok": True}], total=1, passed=1)
     bad, _ = judge_text(log_for(short))
     check("a report answering fewer stations than this tree asks is refused, and the missing one is named",
           any("must not be cheaper than answering" in x and ask[1] in x for x in bad))
+
+    red_report = dict(report, passed=1, failed=1,
+                      stations=[{"station": ask[0], "status": "PASS", "ok": True},
+                                {"station": ask[1], "status": "FAIL", "ok": False}])
+    bad, carried_red = judge_text(log_for(red_report))
+    check("a red report is refused, and the station that did not pass is named",
+          any("did not pass" in x and ask[1] in x for x in bad) and carried_red == {})
+
+    shrugged = dict(report, answered_not_a_boolean=1,
+                    stations=[{"station": ask[0], "status": "PASS", "ok": True},
+                              {"station": ask[1], "status": "SKIP", "ok": None}])
+    bad, _ = judge_text(log_for(shrugged))
+    check("a station that is neither pass nor fail is refused, because a shrug is not an answer",
+          any("carry no PASS" in x for x in bad))
+
+    miscount = dict(report, passed=1)
+    bad, _ = judge_text(log_for(miscount))
+    check("a report that miscounts its own rows is refused, because its verdict is that count",
+          any("miscounts its own rows" in x for x in bad))
+
+    uncounted = {k: v for k, v in report.items()
+                 if k not in ("passed", "failed", "total", "answered_not_a_boolean")}
+    bad, _ = judge_text(log_for(uncounted))
+    check("a report that counts nothing is refused, because the number a reader quotes is missing",
+          any("does not count its own rows" in x for x in bad))
 
     bad, _ = judge_text(log_for(report, md=None))
     check("a log without the markdown half is refused, because half a report is not the report",
