@@ -2,7 +2,7 @@
  "note": "sha256 of the assets that carry the project's identity and its checked promises. Moving one is a decision: --freeze-core with a reason, so the change is signed rather than merely saved. One asset is hashed over its claims rather than its bytes -- the requirements register, whose signature fields are rewritten by every re-sign and are not what the freeze is for",
  "frozen": {
   "LICENSE": "f8d6b50453ec0cf5cc662a50c1a2dd3b0192a31ee0b3601fa9ecc0e7aef2e73a",
-  "acceptance.py": "cbf9a2b29b38cb0fc91986e5ce089c350b55cc7ff3af2a2f4122392695406e7a",
+  "acceptance.py": "cf826a99b686a9a6c0f8de9a515e8ebc7bb0ae12697c632de792a9cf9bc78813",
   "requirements/requirements.json": "65708b6ed618455173d227f40130a99081ea1ebb8eb1496dab64e5307ee61b22",
   "trust/registry.json": "1755bd93b577eeb24c1d7860008c5ca0b6949aa484e7dea5019377ed21f56e0d",
   "trust/keys/report-signing-2026.pub.pem": "b24e8cce3cf4923a2e3737141bbf1b8514063bebbcc40ce05d920393ae9b7d50",
