@@ -83,6 +83,16 @@ BIND = ("bound", "re-sign", "resign", "re-bind", "rebind")
 # census once. Rounds before that are listed by number rather than silently forgiven, because a rule
 # with an unwritten amnesty is a rule nobody can check.
 CENSUS_ONCE_FROM = 29
+# A subject can misname its round without making the commit uncountable. Round 48 already decided the
+# trailer wins when the subject names no round; round 101 found the harder case: a subject that names the
+# round the work is *about* and a trailer that names the round that did it. The pair stays in the reading,
+# because it is the record of a real disagreement; what changes is that it is not counted as fatal, since
+# refusing it forever would mean an already-published mistake can only be repaired by rewriting history.
+MISNAMED_SUBJECT = {
+    "6274a201afe8": "the subject says round 99 because this commit records round 99's three freezes; the "
+                    "trailer says 100 because round 100 is the round it was written in. The trailer is the "
+                    "round, and the subject is about the round the commit describes",
+}
 GRANDFATHERED = {
     13: "measured after the fact, not under this rule",
     22: "measured after the fact, not under this rule",
@@ -293,6 +303,20 @@ GRANDFATHERED = {
         "commit it named; the first is the failure this repository exists to catch, a test that measured the "
         "machine rather than the rule, and the second is the gate working as written. Recorded rather than "
         "forgiven -- and it is why round 100 is about making the other exit cheap enough to take",
+    100: "this round froze the census three times, v285, v286 and v287, and every one of them named a tree that "
+         "was true when it was named. v285 named the tree in which stations/carry.py landed and the two "
+         "waiting stations were still waiting. Then the tool was used for the first time on a green run, "
+         "which is the whole point of the round: the report it carried answered two stations the tree's "
+         "reports/ORB-REPORT-0001.json did not hold, diagnose called that GAP-423BC7 at P0, and the repair "
+         "is a new report -- made, signed, anchored, stamped, audited and given a lifecycle event. All of "
+         "that lands after v285, so v286 was owed. v286 then went red in CI on a rule this repository "
+         "already had: `--check-archive-record` refuses a tree whose shipped archive was taken before the "
+         "last checker change, so a census that ships no archive is red by construction -- v287 named the "
+         "tree that ships, and the archive was taken and shipped after it. The first two freezes are the "
+         "cost of using the tool the round built, which is the honest place for a cost to appear; the third "
+         "is the same tail every round since 34 has paid. Recorded rather than forgiven, and round 101's "
+         "subject is the hole the first use exposed: every check carry made was about identity, and none "
+         "about the verdict",
 }
 
 # A second table, for the other gate. The census table above excuses a round that froze twice; this one
@@ -686,6 +710,18 @@ def unnumbered_problems(rows, count):
         out.append("the unnumbered list is not in round-then-sha order: two readers listing the same "
                    "commits would produce two different files")
     return out
+
+
+def misnamed_problems(disagreements):
+    """Split a subject/trailer disagreement into the fatal ones and the ones this file has written down.
+
+    The split is a function rather than two lines in check() so that the excuse can be tested: a table that
+    is only consulted inside a loop is a table nobody can prove is consulted at all.
+    """
+    fatal, excused = [], []
+    for d in disagreements:
+        (excused if d.get("sha") in MISNAMED_SUBJECT else fatal).append(d)
+    return fatal, excused
 
 
 def attribution_problems(attr, commits):
@@ -1143,7 +1179,7 @@ def check(root=ROOT, path=None):
     # Round 64: a commit whose subject and trailer disagree is refused by name, before any counting
     # question. The file's own record of where each round came from is checked too, so a file rendered
     # when every round came from prose cannot go on claiming that after the trailers arrive.
-    for d in want["attribution"]["disagreements"]:
+    for d in misnamed_problems(want["attribution"]["disagreements"])[0]:
         out.append("%s (%s): %s -- a commit that says its round twice and differently cannot be counted "
                    "either way" % (d["sha"], d["subject"], d["why"]))
     if have.get("attribution") != want["attribution"]:
@@ -1617,6 +1653,13 @@ def selftest():
           unanchored_problems([dict(row67, why="")], [dict(row67, why="")]))
         c("one commit's derivation prints the two censuses it came from, and the commands to redo it",
           explain(by_subject["round 32: render the plan"][0][:8], t) == 0)
+        miss = [{"sha": "6274a201afe8", "subject": "round 99's three freezes", "why": "x"},
+                {"sha": "000000000000", "subject": "round 99 again", "why": "x"}]
+        fatal, excused = misnamed_problems(miss)
+        c("a subject that names the round it is about is written down, and the other one is still fatal",
+          [d["sha"] for d in fatal] == ["000000000000"]
+          and [d["sha"] for d in excused] == ["6274a201afe8"]
+          and len(MISNAMED_SUBJECT["6274a201afe8"]) > 100)
     finally:
         shutil.rmtree(d, ignore_errors=True)
 

@@ -3,10 +3,17 @@
  "measured_from": "git log --pretty=%H<US>%ct<US>%s<US>%(trailers:key=Round,valueonly,separator=%x1F)%x1e",
  "counted": "closed rounds only: a round the log shows as still moving is printed and not written",
  "attribution": {
-  "by_footer": 257,
+  "by_footer": 273,
   "by_subject": 361,
   "unnumbered": 232,
-  "disagreements": []
+  "disagreements": [
+   {
+    "sha": "6274a201afe8",
+    "subject": "round 99's three freezes, written down with the two causes",
+    "round": 100,
+    "why": "the subject says round 99 and the trailer says 100"
+   }
+  ]
  },
  "unnumbered_list": [
   {
@@ -7665,20 +7672,20 @@
   }
  ],
  "rendered_by": {
-  "record": "fb392630f200e4a2",
-  "taken_at": "0882a64a1e15449c7cfd1982a13e14a7f7567d6a",
-  "instrument": "238a56203564f1abad093de21ad614e4b29cdc324ceafc5198d27a39b60f3076"
+  "record": "873c9a0924256edb",
+  "taken_at": "786db7411030b95e4b14a3a21208db4c77c07684",
+  "instrument": "45a107badeb8669dec86dfff7b77b75667663fe084f92d0daa57927c74ebedc3"
  },
- "closed_rounds": 75,
- "commits": 850,
- "overhead_commits": 359,
- "overhead_share": 42.2,
+ "closed_rounds": 76,
+ "commits": 866,
+ "overhead_commits": 364,
+ "overhead_share": 42.0,
  "kinds_total": {
-  "work": 491,
+  "work": 502,
   "bind": 91,
   "freeze": 20,
-  "census": 157,
-  "render": 91
+  "census": 160,
+  "render": 93
  },
  "tail_commits": 94,
  "rounds": [
@@ -9185,6 +9192,27 @@
    "after_census": 1,
    "after_shas": [
     "7fd5c646c40eed32259d4c6f3217f63fec230c5a"
+   ]
+  },
+  {
+   "round": 100,
+   "commits": 16,
+   "first": 1797093062,
+   "last": 1797100667,
+   "kinds": {
+    "work": 11,
+    "bind": 0,
+    "freeze": 0,
+    "census": 3,
+    "render": 2
+   },
+   "seconds": 7605,
+   "overhead": 5,
+   "tail": 0,
+   "tail_renders": 0,
+   "after_census": 1,
+   "after_shas": [
+    "2d6f3cee9da0d8c3fdc2874ef320d28f52e255bc"
    ]
   }
  ]
