@@ -32,7 +32,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 PY = sys.executable
 
-RESULTS = ["PASS", "FAIL", "GAP", "UNKNOWN", "HUMAN_REVIEW", "NOT_RUN", "NOT_APPLICABLE"]
+RESULTS = ["PASS", "FAIL", "GAP", "BROKEN", "UNKNOWN", "HUMAN_REVIEW", "NOT_RUN",
+           "NOT_APPLICABLE"]
 
 
 def load(*parts, default=None):
@@ -61,7 +62,15 @@ def check(name, question, fn):
     try:
         result, detail, evidence = fn()
     except Exception as ex:
-        result, detail, evidence = "UNKNOWN", "the check itself raised: %s" % ex, {}
+        # Round 97. This was UNKNOWN, and UNKNOWN reads as "asked, and no answer was available".
+        # A check that raised was never asked: it fell over before it read anything. Between round
+        # 91 and round 96 the ledger check below called io.open without importing io, raised on
+        # every run, and the summary counted it in as one UNKNOWN -- a number that looked like a
+        # reading and was the absence of one.
+        result = "BROKEN"
+        detail = ("the check itself raised: %s -- nothing was measured here, and this row is not a "
+                  "reading of the repository" % ex)
+        evidence = {}
     return {"check": name, "question": question, "result": result,
             "detail": detail, "evidence": evidence}
 
@@ -313,23 +322,42 @@ REMEDY = {
 }
 
 
+def gap_for(c):
+    """One finding per check that did not pass. A check that raised is P0 whatever it is about:
+    every other priority is a judgement about how bad a finding is, and a check that never ran has
+    no finding to judge -- only a hole where a reading should be."""
+    broke = c["result"] == "BROKEN"
+    return {
+        "id": "GAP-" + hashlib.sha256(c["check"].encode()).hexdigest()[:6].upper(),
+        "priority": "P0" if broke else PRIORITY.get(c["check"], "P1"),
+        "check": c["check"],
+        "result": c["result"],
+        "evidence": c["detail"],
+        "remedy": REMEDY.get(c["check"], "") if not broke else
+                  "make the check run again: it raised before it read anything, so its sentence has "
+                  "never been tested",
+        "needs": ("approval" if c["check"] in ("nothing grants itself", "one rule version")
+                  else "outside" if c["check"] == "ledgers are growing" else "self"),
+    }
+
+
+def gaps_from(checks):
+    return [gap_for(c) for c in checks if c["result"] != "PASS"]
+
+
+def headline_of(counts, gaps):
+    line = "%d of %d checks pass; %d open finding(s), %d of them P0" % (
+        counts.get("PASS", 0), sum(counts.values()), len(gaps),
+        sum(1 for g in gaps if g["priority"] == "P0"))
+    broken = counts.get("BROKEN", 0)
+    if broken:
+        line += "; %d check(s) raised and measured nothing" % broken
+    return line
+
+
 def diagnose():
     checks = [check(n, q, f) for n, q, f in CHECKS]
-    gaps = []
-    for c in checks:
-        if c["result"] == "PASS":
-            continue
-        gid = "GAP-" + hashlib.sha256(c["check"].encode()).hexdigest()[:6].upper()
-        gaps.append({
-            "id": gid,
-            "priority": PRIORITY.get(c["check"], "P1"),
-            "check": c["check"],
-            "result": c["result"],
-            "evidence": c["detail"],
-            "remedy": REMEDY.get(c["check"], ""),
-            "needs": ("approval" if c["check"] in ("nothing grants itself", "one rule version")
-                      else "outside" if c["check"] == "ledgers are growing" else "self"),
-        })
+    gaps = gaps_from(checks)
     order = {"P0": 0, "P1": 1, "P2": 2}
     gaps.sort(key=lambda g: (order.get(g["priority"], 3), g["id"]))
     counts = {}
@@ -340,8 +368,7 @@ def diagnose():
         "checks": checks,
         "results": counts,
         "gaps": gaps,
-        "headline": "%d of %d checks pass; %d open finding(s), %d of them P0" % (
-            counts.get("PASS", 0), len(checks), len(gaps), sum(1 for g in gaps if g["priority"] == "P0")),
+        "headline": headline_of(counts, gaps),
         "what_this_cannot_find": [
             "a gap nobody wrote a check for: a missing check is invisible to a checker",
             "whether the checks themselves are the right ones -- they encode one maintainer's view",
@@ -358,6 +385,12 @@ def render_md(r):
     for c in r["checks"]:
         L.append("| %s | %s | %s |" % (c["check"], "**%s**" % c["result"] if c["result"] != "PASS" else c["result"],
                                        c["detail"].replace("|", "/")))
+    broken = [c for c in r["checks"] if c["result"] == "BROKEN"]
+    if broken:
+        L += ["", "## A check that raised is not a reading", "",
+              "The row(s) marked **BROKEN** fell over before they could read anything. They are counted "
+              "as open findings at P0, not as answers: between round 91 and round 96 one of them raised on "
+              "every run, and the summary added it to its numbers as an `UNKNOWN`."]
     L += ["", "## What this cannot find", ""] + ["- " + x for x in r["what_this_cannot_find"]]
     return "\n".join(L) + "\n"
 
@@ -404,6 +437,9 @@ def check_fresh():
             bad.append("%s: report says %s, now %s" % (c["check"], old_by.get(c["check"]), c["result"]))
     if old["gaps"] != new["gaps"]:
         bad.append("the gap registry no longer matches the checks")
+    for c in new["checks"]:
+        if c["result"] == "BROKEN":
+            bad.append("%s raised and measured nothing, so it is not a reading" % c["check"])
     for name, text in (("self_diagnosis_report.md", render_md(new)),
                        ("improvement_backlog.md", render_backlog(new))):
         p = os.path.join(HERE, name)
@@ -445,6 +481,23 @@ def selftest():
         checks["a citation of an id never taken is FAIL"] = got == "FAIL"
     else:
         checks["a citation of an id never taken is FAIL"] = False
+    # Round 97: the four cases the change is for. A check that raises is a finding, not an answer;
+    # a check that answers UNKNOWN keeps its own word, because there it really was asked.
+    raised = check("probe", "does a raised check get called broken?", lambda: 1 / 0)
+    checks["a check that raises is BROKEN and says it measured nothing"] = (
+        raised["result"] == "BROKEN" and "nothing was measured" in raised["detail"])
+    g = gap_for(raised)
+    checks["a raised check becomes a P0 finding that carries a remedy"] = (
+        g["priority"] == "P0" and bool(g["remedy"]) and g["result"] == "BROKEN")
+    said = check("probe2", "does a real UNKNOWN keep its word?", lambda: ("UNKNOWN", "the file is not here", {}))
+    checks["a check that answers UNKNOWN keeps its own word"] = said["result"] == "UNKNOWN"
+    both = [raised, {"check": "other", "result": "GAP", "detail": "d"},
+            {"check": "third", "result": "PASS", "detail": "d"}]
+    checks["the headline counts a raised check apart from the readings"] = (
+        "raised and measured nothing" in headline_of({"PASS": 1, "BROKEN": 1, "GAP": 1}, gaps_from(both)))
+    checks["the rendered report refuses to call a raised row a reading"] = (
+        "A check that raised is not a reading" in render_md(
+            {"generated_at": "t", "headline": "h", "checks": [raised], "what_this_cannot_find": ["x"]}))
     for name, ok in checks.items():
         print("  %s %s" % ("ok  " if ok else "FAIL", name))
     print("diagnosis self-test %d/%d" % (sum(checks.values()), len(checks)))

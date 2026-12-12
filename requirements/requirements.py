@@ -79,6 +79,41 @@ def sha(path):
         return ""
 
 
+def disk_sha(path):
+    """The digest of the bytes in this checkout -- the other half of `sha`.
+
+    `sha` answers "what does the repository publish", and after a commit the two answers are the same.
+    Before one they are not, and round 96 ended with a local `--check` green over a deliverable that
+    had changed on disk: the binding was true of the published bytes and said nothing about the bytes
+    the author was about to commit. Neither digest is wrong; reading one and reporting the other was.
+    """
+    h = hashlib.sha256()
+    try:
+        with open(path, "rb") as f:
+            for chunk in iter(lambda: f.read(65536), b""):
+                h.update(_portable(chunk))
+        return h.hexdigest()
+    except OSError:
+        return ""
+
+
+def uncommitted(data, root=ROOT):
+    """Bound deliverables whose bytes on disk are not the bytes the binding was checked against."""
+    out = []
+    for r in data.get("requirements", []):
+        rel = str(r.get("deliverable") or "")
+        if not rel or not rel.endswith(".py"):
+            continue
+        p = os.path.join(root, rel)
+        if not os.path.exists(p):
+            continue
+        got = disk_sha(p)
+        want = r.get("sha256") or ""
+        if got and got != want:
+            out.append(rel)
+    return sorted(set(out))
+
+
 def receipt_count(root=ROOT):
     rows = 0
     try:
@@ -320,6 +355,19 @@ def selftest():
     # fromisoformat refuses an unpadded month, so it is reported as "not a date" rather than
     # silently sorted as text - that is the difference between loud and wrong.
     checks["an_unpadded_date_is_refused_not_mis_sorted"] = parse_date("2027-3-31") is None
+    # Round 97: the two digests are asked separately. `sha` answers what the repository publishes,
+    # `disk_sha` what this checkout holds; a check that reported the first while the author was about
+    # to commit the second printed a green line over a file it had not read.
+    checks["a_clean_file_has_the_same_two_digests"] = (
+        sha(os.path.join(ROOT, "acceptance.py")) == disk_sha(os.path.join(ROOT, "acceptance.py")))
+    probe_dir = tempfile.mkdtemp(prefix="requirements-probe-")
+    probe = os.path.join(probe_dir, "p.py")
+    open(probe, "w", encoding="utf-8", newline="\n").write("x = 1\n")
+    one = dict(ok, deliverable=os.path.relpath(probe, ROOT), sha256="0" * 64)
+    checks["a_bound_file_that_moved_on_disk_is_named"] = uncommitted({"requirements": [one]}) != []
+    checks["a_bound_file_that_matches_is_not_named"] = uncommitted(
+        {"requirements": [dict(one, sha256=disk_sha(probe))]}) == []
+    os.remove(probe)
     here = json.load(open(FILE, encoding="utf-8"))
     checks["the_shipped_file_is_clean"] = problems(here) == []
     checks["nothing_shipped_is_verified"] = all(
@@ -373,6 +421,13 @@ def main(argv=None):
         print("%d requirements traced to a deliverable and a command, every one bound to a "
               "matching sha256; %d of %d scripts governed, the rest declared out of scope with "
               "reasons; no verdict is VERIFIED" % (n, governed, total))
+        moved = uncommitted(data)
+        if moved:
+            # Not a failure: the binding is about the published bytes and every one of them still
+            # matches. It is the sentence that keeps a green local run from being read as a green
+            # commit, which is what round 96 did once and CI caught.
+            print("%d bound deliverable(s) changed in this checkout since the last commit: %s -- the "
+                  "line above is about the published bytes, not about these" % (len(moved), ", ".join(moved)))
         return 0
     print(render(data))
     return 0

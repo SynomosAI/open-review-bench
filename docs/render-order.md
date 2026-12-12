@@ -3097,3 +3097,31 @@ registry. The case now reads "the name came from the platform that answered, or 
 it could not", and the round-96 case picks the source this machine does not use instead of assuming it
 is `registry`. A test that only passes on the machine that wrote it is a test of the author, not of the
 rule; the fallback path was run here by standing in for a machine that answers nothing, 161/161.
+
+## §97 · A check that raised measured nothing
+
+Round 96 learned this the hard way. The `ledger of outside receipts` check inside `diagnose/diagnose.py`
+called `io.open` and the file had no `import io`. Every run raised `NameError`. The summary counted the
+row as `UNKNOWN` and printed `9 of 10 checks pass` -- a sentence that reads like one weak answer and was
+in fact one absent question. Six rounds of "nobody outside has run this" were guarded by a check that
+had never opened the file.
+
+`UNKNOWN` is a result: the check was asked and could not answer. A raise is not a result. Round 97 adds
+a fourth word, `BROKEN`, and four rules around it:
+
+- an exception inside a check is recorded as `BROKEN`, and its detail says the row is not a reading of
+  the repository (a real `UNKNOWN` keeps its own word -- there the check was in fact asked);
+- a `BROKEN` row becomes a finding at **P0** whatever the check is about: every other priority judges
+  how bad a finding is, and a check that never ran has no finding, only a hole;
+- the headline counts it apart, in words that cannot be read as a pass rate: `1 check(s) raised and
+  measured nothing`;
+- `--check` refuses the report outright (`BROKEN <check> raised and measured nothing, so it is not a
+  reading`), and the rendered report grows a section saying the same thing next to the table.
+
+The drill: `raise RuntimeError("drill: this check never ran")` inserted into `c_modules`, then
+`--write` and `--check`. The headline read `8 of 10 checks pass; 2 open finding(s), 1 of them P0;
+1 check(s) raised and measured nothing`; the registry carried `GAP-76F1D8 / P0 / BROKEN` with a remedy
+that says the sentence has never been tested; `--check` exited 1 naming the row; the file was restored
+byte-identical (`restored bytes identical: True`) and the run went back to `10 check(s), 1 gap(s);
+0 problem(s)`. Self-test 7 → 12.
+

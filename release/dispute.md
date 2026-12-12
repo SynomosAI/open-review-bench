@@ -998,3 +998,13 @@ whose machine could not name itself, and the ledger prints both counts — never
 reads and names each mismatch separately, instead of saying only that "one of the two was edited". For
 another machine the desk still checks shape and self-agreement and not the value, because it does not
 hold that machine's registry; that limit is now a printed count, not a caveat. Self-tests 158 → 161.
+
+### §97 · A raised check is not an answer
+
+The diagnosis is the file this repository reads when it wants to know how good its own checks are. It had
+three words for a row that did not pass: FAIL, GAP, UNKNOWN. Round 97 adds the fourth, BROKEN, because a
+check that raised had not been asked at all -- and the summary had been able to count it as if it had.
+The consequence for a reader of this document: a `9 of 10 checks pass` that came with no `raised and
+measured nothing` clause meant every row had actually read something. That sentence is now the one to
+look for, and `--check` refuses to print a clean summary over a row that never ran.
+

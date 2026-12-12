@@ -1974,3 +1974,26 @@ outside runs on record: 0 row(s), 0 login(s), 0 machine(s) -- nobody outside has
 CI 抓到本轮的一个真问题：第 93 轮那条用例断言「名字不是来自兜底」，这在本机为真，在没有注册表的 runner 上为假。
 现在这条读作「名字来自回答了平台，或机器明说自己答不上来」；第 96 轮那条也改成挑一个本机不用的来源，而不是假定 `registry`。
 只在写它的机器上通过的测试，测的是作者，不是规矩。兜底路径在这里用「一台什么都不答的机器」跑过一遍，161/161。
+
+### §97 · 崩掉的检查什么都没测
+
+第 96 轮是用一种难看的方式学会的：`diagnose/diagnose.py` 里那项「台账在长」读 `outward/outside-runs.jsonl`
+时用了 `io.open`，而文件里没有 `import io`。每次运行都抛 `NameError`，汇总把它记成 `UNKNOWN`，打出一行
+「9 of 10 checks pass」——读起来像"有一条答得弱"，实际是"有一条根本没被问"。六轮的「外面没人跑过」，
+由一项从未打开过文件的检查在守。
+
+`UNKNOWN` 是一个结果：问了，答不上来。抛异常不是结果。第 97 轮加入第四个词 `BROKEN`，配四条规矩：
+
+- 检查里抛异常记为 `BROKEN`，明细写明「这一行不是对仓库的读数」（真正的 `UNKNOWN` 保留自己的词——那种
+  情况确实问过了）；
+- `BROKEN` 一行不论检查本来管什么，一律进 **P0**：别的优先级都在判断一个发现有多严重，而没跑过的检查
+  没有发现，只有一个洞；
+- 汇总单独用一句话数它，不能读成通过率：`1 check(s) raised and measured nothing`；
+- `--check` 直接判红（`BROKEN <check> raised and measured nothing, so it is not a reading`），渲染出来的
+  报告在表格下方多一节说同一件事。
+
+演练：把 `raise RuntimeError("drill: this check never ran")` 塞进 `c_modules`，跑 `--write` 与 `--check`。
+汇总读作 `8 of 10 checks pass; 2 open finding(s), 1 of them P0; 1 check(s) raised and measured nothing`；
+登记表出现 `GAP-76F1D8 / P0 / BROKEN`，补救语写明"这句话从未被测过"；`--check` 退出码 1 并点名；文件
+原样还原（`restored bytes identical: True`），回到 `10 check(s), 1 gap(s); 0 problem(s)`。自检 7 → 12。
+

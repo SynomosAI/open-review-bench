@@ -461,3 +461,14 @@ themselves (`platform`). `ledger_split()` computes the pair. When a row claims *
 holds source, place and commitment against what this machine reads and names each mismatch separately,
 with the value it read quoted in the refusal. Self-tests 158 → 161. Boundary: for a machine that is not
 this one the desk can check shape and self-agreement, not the value.
+
+## §97 · When a check has never opened the file
+
+The outside-receipt counter lives in `diagnose`. Between round 91 and round 96 the check that reads
+`outward/outside-runs.jsonl` raised on every run (no `import io`), and the summary showed it as one
+`UNKNOWN`. So the honest-looking zero in this file -- `0 row(s), 0 login(s), 0 machine(s)` -- was for six
+rounds a zero produced by a check that had never read the ledger. It reads the same zero today; the
+difference is that a row which raises is now `BROKEN`, is a P0 finding, appears in the headline in words,
+and makes `--check` fail. A zero from a check that ran and a zero from a check that did not are no longer
+the same line.
+
