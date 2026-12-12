@@ -2,9 +2,9 @@
  "note": "sha256 of the assets that carry the project's identity and its checked promises. Moving one is a decision: --freeze-core with a reason, so the change is signed rather than merely saved. One asset is hashed over its claims rather than its bytes -- the requirements register, whose signature fields are rewritten by every re-sign and are not what the freeze is for",
  "frozen": {
   "LICENSE": "f8d6b50453ec0cf5cc662a50c1a2dd3b0192a31ee0b3601fa9ecc0e7aef2e73a",
-  "acceptance.py": "68d56abb3bb708349ae7b22dbcb5305f898a2d336b06a2911b93afdad16b5a5d",
-  "requirements/requirements.json": "85610ca955fbdcce271421d6091baa3cbd78434107d98e8967b8b58d55f4f12e",
-  "trust/registry.json": "94fc5346f14cf224b1ada32643ac194cdabec8208519d91f28e26472594b33bc",
+  "acceptance.py": "aff73ebac0564541cc2433bdaa0726cfde9edb6d511641ce22e329bab8713547",
+  "requirements/requirements.json": "9e9cb32d63edaa2184ba0e4fa304ef470e687f158bc7e20e90c4a1533efa42ba",
+  "trust/registry.json": "d0c6ddad0ca6e9583e1c2ec924ff909bf94d801433787f990ac53bab95a2eae8",
   "trust/keys/report-signing-2026.pub.pem": "b24e8cce3cf4923a2e3737141bbf1b8514063bebbcc40ce05d920393ae9b7d50",
   "uncertainty/state_machine.json": "de789a7ec4bcbb2612e5b9e773b820fdd81f1413b6e552fa65022a9bdd8c2bfe",
   "ip/classify.json": "87bc4cd050beb6af49184a90f02712aca0cb1565c0bd7b5629e6c767ab264e78",

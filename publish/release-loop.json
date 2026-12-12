@@ -3,7 +3,7 @@
  "measured_from": "git log --pretty=%H<US>%ct<US>%s<US>%(trailers:key=Round,valueonly,separator=%x1F)%x1e",
  "counted": "closed rounds only: a round the log shows as still moving is printed and not written",
  "attribution": {
-  "by_footer": 239,
+  "by_footer": 257,
   "by_subject": 361,
   "unnumbered": 232,
   "disagreements": []
@@ -7669,15 +7669,15 @@
   "taken_at": "e42e3246c0fe974563e2fa1373ce989f70d67284",
   "instrument": "910e1b0806575b53371fe761ab50fe58817a70bacee3c727fface248edb87996"
  },
- "closed_rounds": 74,
- "commits": 832,
- "overhead_commits": 353,
- "overhead_share": 42.4,
+ "closed_rounds": 75,
+ "commits": 850,
+ "overhead_commits": 359,
+ "overhead_share": 42.2,
  "kinds_total": {
-  "work": 479,
-  "bind": 88,
+  "work": 491,
+  "bind": 91,
   "freeze": 20,
-  "census": 154,
+  "census": 157,
   "render": 91
  },
  "tail_commits": 94,
@@ -9164,6 +9164,27 @@
    "after_census": 1,
    "after_shas": [
     "7f884546b07d51aa18a03d9d486ebeaa7af8ba8f"
+   ]
+  },
+  {
+   "round": 99,
+   "commits": 18,
+   "first": 1797084821,
+   "last": 1797091016,
+   "kinds": {
+    "work": 12,
+    "bind": 3,
+    "freeze": 0,
+    "census": 3,
+    "render": 0
+   },
+   "seconds": 6195,
+   "overhead": 6,
+   "tail": 0,
+   "tail_renders": 0,
+   "after_census": 1,
+   "after_shas": [
+    "7fd5c646c40eed32259d4c6f3217f63fec230c5a"
    ]
   }
  ]
