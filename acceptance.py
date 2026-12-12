@@ -28,7 +28,12 @@ def run(cmd, cwd=None, timeout=180, env=None):
     t0 = time.time()
     p = subprocess.run(cmd, cwd=cwd or HERE, capture_output=True, text=True,
                        timeout=timeout, env=env)
-    return {"rc": p.returncode, "out": (p.stdout or "")[-1200:], "err": (p.stderr or "")[-600:],
+    # Round 88: the window was 1200 characters, and a station that reads the *first* line of a refusal
+    # list started failing when the tree grew one more egress site -- the first refusal was pushed out
+    # of the tail and the station read an empty reason. A window that a growing tree can close is not a
+    # reader; 4000 holds the whole list with room, and the number is written down rather than raised
+    # quietly the next time it bites.
+    return {"rc": p.returncode, "out": (p.stdout or "")[-4000:], "err": (p.stderr or "")[-600:],
             "sec": round(time.time() - t0, 1)}
 
 
