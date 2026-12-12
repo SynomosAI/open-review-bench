@@ -1503,6 +1503,10 @@
         {
           "on": "2026-12-12",
           "why": "round 96 asked the machine for its name (MachineGuid, else MAC, else the platform digest) and wrote self-tests about it; those tests asked the machine that happened to run them. CI on a runner with no registry showed the round-93 case was passing because of where it ran, so the case now accepts a platform answer and the round-96 case picks a source this machine does not use. The behaviour the review is about is unchanged; the review is re-taken on the file as it now stands, see docs/render-order.md section 96"
+        },
+        {
+          "on": "2026-12-12",
+          "why": "round 97 changed diagnose/diagnose.py: a check that raises is now BROKEN rather than UNKNOWN, it becomes a P0 finding, the headline counts it in words, and --check refuses a report containing one. The sentence this requirement makes about the diagnosis is unchanged in subject and wider in reach: the summary can no longer add a crashed check to its numbers. Re-taken on the file as it now stands; see docs/render-order.md section 97"
         }
       ],
       "id": "R31",
@@ -1510,7 +1514,7 @@
       "requirement": "the bench must find its own contradictions, not only run its own tests: ten checks compare what the repository already produced (a report, an audit, a ledger, a coverage count, the numbers on its pages) against each other, every result is one of the seven, and every gap carries a remedy and a priority",
       "review_scope": "ten checks over accepted artefacts; --write produces self_diagnosis_report.{json,md}, capability_gap_registry.json and improvement_backlog.md; --check refuses a stale report or a gap list that no longer follows; --selftest (7 checks) proves a citation of an id never taken is caught; the coverage check calls requirements.py rather than inventing a second count, because its own walk saw 91 where the ledger said 93",
       "reviewed_on": "2026-12-12",
-      "sha256": "d13a520892a9e1268bcd7056a4c1a8555fddab3af277ce9410d20b47b231416d",
+      "sha256": "4de4eadeede00ad65eb813e98f00e49bbd75f0b426e779854c8ae51b6ccf93ba",
       "task": "the bench reads its own output and finds where it disagrees with itself",
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator"
@@ -7881,6 +7885,27 @@
         {
           "on": "2026-12-12",
           "why": "round 96 asked the machine for its name (MachineGuid, else MAC, else the platform digest) and wrote self-tests about it; those tests asked the machine that happened to run them. CI on a runner with no registry showed the round-93 case was passing because of where it ran, so the case now accepts a platform answer and the round-96 case picks a source this machine does not use. The behaviour the review is about is unchanged; the review is re-taken on the file as it now stands, see docs/render-order.md section 96"
+        }
+      ]
+    },
+    {
+      "id": "R151",
+      "outcome": "O4",
+      "deliverable": "diagnose/diagnose.py",
+      "command": "python3 diagnose/diagnose.py --check",
+      "requirement": "Between round 91 and round 96 one check in this diagnosis raised on every run, because the file called io.open without importing io, and the summary counted the row as UNKNOWN: a word that reads as 'asked, and no answer was available'. A check that raises was never asked. Round 97 adds a fourth result, BROKEN, and four rules around it -- an exception is recorded as BROKEN with a detail that says the row is not a reading of the repository; a BROKEN row becomes a P0 finding whatever the check is about, because every other priority judges how bad a finding is and a check that never ran has none; the headline counts it in words that cannot be read as a pass rate; and --check refuses the report outright. requirements --check gains the matching sentence from the other side: it now also hashes the bytes in this checkout and names bound deliverables that changed since the last commit, so a green local run cannot be read as a green commit.",
+      "review_scope": "diagnose --selftest 7 -> 12, five new: a raised check is BROKEN and says it measured nothing; a raised check becomes a P0 finding carrying a remedy; a genuine UNKNOWN keeps its own word; the headline counts a raised check apart from the readings; the rendered report refuses to call a raised row a reading. Drill: a RuntimeError inserted into c_modules, --write printed '8 of 10 checks pass; 2 open finding(s), 1 of them P0; 1 check(s) raised and measured nothing', the registry carried GAP-76F1D8 / P0 / BROKEN with a remedy, and --check exited 1 naming the row; the file was restored byte-identical and the run returned to '10 check(s), 1 gap(s); 0 problem(s)'. requirements --selftest 18 -> 21, three new on the two digests.",
+      "task": "stop a crashed check from being counted as an answer, and stop a green local run from covering bytes it did not read",
+      "status": "done",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine: diagnose selftest 12/12, requirements selftest 21/21, the raise drill above, and the round's log",
+      "verified_on": null,
+      "reviewed_on": "2026-12-12",
+      "sha256": "4de4eadeede00ad65eb813e98f00e49bbd75f0b426e779854c8ae51b6ccf93ba",
+      "history": [
+        {
+          "on": "2026-12-12",
+          "why": "registered with BROKEN, the P0 rule for a raised check, and the checkout-bytes sentence in requirements --check; the round's own CI history is the evidence that the old word hid a check that never ran"
         }
       ]
     }
