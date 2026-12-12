@@ -967,3 +967,14 @@ The line carries `host_src` with it, so `registry`, `mac` and `platform` are not
 desk refuses `host_src=given` and unknown sources, and the ledger summary says where its names came
 from. Here the two differ, `44180f3e98c0e94e` against the fallback `290f8af4ccd78e36`. This narrows
 what a default run needs to be trusted for; it is not a proof of distance.
+
+### §94 · The name carries its place and a commitment
+
+The line adds `host_ev` (the exact registry value or the API the name came from) and `host_check`, a
+separately salted digest of the same underlying value. A third party who can read that machine
+recomputes both numbers and learns whether the line told the truth about the value, without trusting
+this program. The desk requires the place to match the kind of name (`registry` → the MachineGuid path,
+`mac` → `uuid.getnode`, `platform` → `none`/`none`), and refuses a row whose `host_check` is this
+machine's commitment under another machine's name. `--host-fingerprint` prints the four fields for a
+machine owner to hand over. Self-tests 149 → 154. Still not a proof of distance: a forger who has read
+another machine's value can produce a consistent pair.

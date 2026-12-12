@@ -2966,3 +2966,45 @@ its name was handed to it is refused; a row naming an unknown source is refused.
 What this still cannot do: any process that can read the registry can read the same GUID and print
 whatever it likes in the field. What changed is narrower and real — a default run no longer *needs* the
 program to be trusted for this field, and a machine that could not answer says so in the line.
+
+## §94 · The name comes with the place, and with a second number nobody has to trust us for
+
+Round 93 stopped the program from inventing the machine's name. It still left the name as a bare
+number: a reader could see `44180f3e98c0e94e` and had nothing to hold it against.
+
+The line now carries where the value was read and a commitment to it:
+
+```
+host=44180f3e98c0e94e host_src=registry
+host_ev=HKLM/SOFTWARE/Microsoft/Cryptography/MachineGuid host_check=e9ed939806c16b2e
+```
+
+`host_check` is a second, separately salted digest of the same underlying value (`sha256("check|" +
+value)`), which is the point: anyone who can read that machine's registry recomputes **both** numbers
+and finds out whether the line told the truth about the value — without believing this program, and
+without this program being present. That is the first check in this repository that an outside reader
+can run against a machine rather than against our code.
+
+The desk uses the pair in three ways, and each has teeth:
+
+| rule | what it catches |
+|---|---|
+| `registry` must name `HKLM/SOFTWARE/Microsoft/Cryptography/MachineGuid`; `mac` must name `uuid.getnode` | a name that claims a source but points nowhere, so nobody could recompute it |
+| `platform` must be `host_ev=none host_check=none` | a machine that could not identify itself claiming a value it never read |
+| a row whose `host_check` is *this* machine's commitment must also carry *this* machine's name | one of the two fields was edited: a commitment to our value under somebody else's name |
+
+A machine owner who wants to hand the numbers over without running a whole archive gets
+`--host-fingerprint`, which prints the same four fields.
+
+Five new self-tests, 149 to 154: source, place and commitment agree; a name read from a value carries a
+commitment while the fallback says it has none; a registry name pointing nowhere is refused; a
+self-declared fallback that still commits is refused; our commitment under another name is refused.
+
+What this still cannot do: a forger who has read another machine's value can produce a consistent pair
+for it. What changed is narrower and, for the first time, outside our hands — the line is now
+*checkable by a third party who has the machine*, not only by one who trusts the program.
+
+Drill on the round-92 archive, three refusals and an empty ledger: the row produced here is refused by
+the machine and by the checker digest; `host_ev=none` under `host_src=registry` is refused with the
+reason that nothing in the line points at a value a reader would recompute; and our own
+`host_check` under `host=0123456789abcdef` is refused because the pair has to agree.

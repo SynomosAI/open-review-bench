@@ -430,3 +430,14 @@ refuse `host_src=given` (a name the program was handed) and refuse a source they
 ledger summary prints where its names came from. On this machine: registry, `44180f3e98c0e94e`,
 distinct from the fallback `290f8af4ccd78e36`. Self-tests 145 → 149. Still not a proof of distance:
 whatever can read the registry can write any tag.
+
+## §94 · The name comes with its place and a number to recompute
+
+`--outside-run` now writes `host_ev=` (the exact registry value, or `uuid.getnode`, or `none`) and
+`host_check=` — a second digest of the same underlying value, salted differently, so that anyone who
+can read that machine recomputes both numbers and sees whether the line told the truth about the value
+without believing this program. `--check-outside-row` and `--accept-outside-row` require the place to
+match the kind of name, require `platform` to carry `none`/`none`, and refuse this machine's commitment
+under another machine's name. `--host-fingerprint` prints the four fields on their own. Self-tests
+149 → 154. Boundary: a forger who has read another machine's value can produce a consistent pair; what
+this adds is a check that lives outside our hands.

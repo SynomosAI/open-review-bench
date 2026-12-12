@@ -587,3 +587,11 @@ differ (`44180f3e98c0e94e` from the registry against `290f8af4ccd78e36` from the
 the standing evidence that the field is not the fallback renamed. Self-tests 145 → 149. Boundary
 unchanged in kind: anything that can read the registry can print any tag, so this raises what a default
 run needs to be trusted for, it does not prove where the run happened.
+
+#### §94 · 名字带上来处与承诺
+
+行里新加 `host_ev`（读到该值的具体位置：注册表值路径或 API 名）与 `host_check`（同一个底层值的另一份加盐摘要）。
+任何能读到那台机器的人把两个数各自重算一遍，就知道这行有没有如实描述这个值——不必相信这个程序。
+桌子要求来处与名字种类相符（`registry`→MachineGuid 路径，`mac`→`uuid.getnode`，`platform`→`none`/`none`），
+并拒收「本机的承诺挂在别人机器名下」的行。`--host-fingerprint` 把这四个数打出来，供机器主人交付。自检 149→154。
+仍然不是距离的证明：读过别人机器值的伪造者能凑出一致的一对。
