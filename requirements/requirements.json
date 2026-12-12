@@ -1499,6 +1499,10 @@
         {
           "on": "2026-12-12",
           "why": "round 91 changed receipts/answer_receipt.py: a passed outside row is written into outward/outside-runs.jsonl once, and every counted row is re-asked against the published list. The review is re-taken on the file as it now stands, with the round's six ledger cases and the scratch-ledger drill described in docs/render-order.md section 91"
+        },
+        {
+          "on": "2026-12-12",
+          "why": "round 96 asked the machine for its name (MachineGuid, else MAC, else the platform digest) and wrote self-tests about it; those tests asked the machine that happened to run them. CI on a runner with no registry showed the round-93 case was passing because of where it ran, so the case now accepts a platform answer and the round-96 case picks a source this machine does not use. The behaviour the review is about is unchanged; the review is re-taken on the file as it now stands, see docs/render-order.md section 96"
         }
       ],
       "id": "R31",
@@ -1506,7 +1510,7 @@
       "requirement": "the bench must find its own contradictions, not only run its own tests: ten checks compare what the repository already produced (a report, an audit, a ledger, a coverage count, the numbers on its pages) against each other, every result is one of the seven, and every gap carries a remedy and a priority",
       "review_scope": "ten checks over accepted artefacts; --write produces self_diagnosis_report.{json,md}, capability_gap_registry.json and improvement_backlog.md; --check refuses a stale report or a gap list that no longer follows; --selftest (7 checks) proves a citation of an id never taken is caught; the coverage check calls requirements.py rather than inventing a second count, because its own walk saw 91 where the ledger said 93",
       "reviewed_on": "2026-12-12",
-      "sha256": "e799ece91fad334c689f9a9c9dae95509f3934883ae9f33cf4efe5606bf70688",
+      "sha256": "d13a520892a9e1268bcd7056a4c1a8555fddab3af277ce9410d20b47b231416d",
       "task": "the bench reads its own output and finds where it disagrees with itself",
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator"
