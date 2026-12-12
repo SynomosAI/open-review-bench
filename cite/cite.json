@@ -25,13 +25,13 @@
   "self-assessment"
  ],
  "report": "reports/ORB-REPORT-0001.json",
- "commit": "4f12f5eaa2476ec4c8061740f2d79cfbc1806f60",
+ "commit": "d800e93b1e3f21bcb3fe370b0c40cd8fb1fbdd96",
  "anchor": {
   "record": "cite/anchor/ORB-REPORT-0001.anchor.json",
-  "gen_time": "2026-12-12T18:01:12Z",
+  "gen_time": "2026-12-12T20:17:14Z",
   "authority": "DigiCert Timestamp Authority"
  },
  "doi": null,
  "doi_note": "No DOI is claimed and none has been registered: the bench has no Zenodo or DataCite account behind it, and a DOI-shaped string that resolves to nothing would be worse than an empty field. What exists instead is an independent timestamp over the report digest (cite/anchor/), which proves the bytes existed at a time without proving anyone read them.",
- "how_to_cite": "Zhao, Steven (2026). Open Review Bench: a bench that checks its own claims (version 0.19.0), commit 4f12f5e, report digest sha256:bd6196612c4beb02, timestamped by the DigiCert Timestamp Authority at 2026-12-12T18:01:12Z. https://github.com/SynomosAI/open-review-bench"
+ "how_to_cite": "Zhao, Steven (2026). Open Review Bench: a bench that checks its own claims (version 0.19.0), commit d800e93, report digest sha256:cfd835ec8c16d555, timestamped by the DigiCert Timestamp Authority at 2026-12-12T20:17:14Z. https://github.com/SynomosAI/open-review-bench"
 }

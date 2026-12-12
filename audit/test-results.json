@@ -1,5 +1,5 @@
 {
- "commit": "a823378983cdac6d59a2ce3f881d7772be421b79",
+ "commit": "313315201808ba64a8ed990bb5de2f9a4a1e2749",
  "commit_source": "publish/inventory.json",
  "total": 73,
  "passed": 73,
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "308 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "309 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -204,13 +204,13 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "308 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "309 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit dea318d, 71 stations; 0 problems, 32/70 stations agree"
+   "detail": "6 audit files, commit a823378, 73 stations; 0 problems, 32/72 stations agree"
   },
   {
    "n": 35,
@@ -234,7 +234,7 @@
    "n": 38,
    "station": "a part may not grow without saying what it costs",
    "ok": true,
-   "detail": "123 modules, 8 core, 68 uncovered, 78 debt; 0 problem; self-test 9/9"
+   "detail": "123 modules, 10 core, 68 uncovered, 79 debt; 0 problem; self-test 9/9"
   },
   {
    "n": 39,
@@ -312,7 +312,7 @@
    "n": 51,
    "station": "a report must name the commit it ran on",
    "ok": true,
-   "detail": "the report names 0d7407c6df36, tree clean, run 48169989875, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
+   "detail": "the report names 4f12f5eaa247, tree clean, run 49004002886, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
   },
   {
    "n": 52,
@@ -384,7 +384,7 @@
    "n": 63,
    "station": "the report body speaks a second language and carries the same facts",
    "ok": true,
-   "detail": "9 self-test cases; the page in the tree agrees with the JSON on all 71 stations; a dropped station, an invented one, a flipped result, a digest in no field and a page that does not say which document wins are each refused by name"
+   "detail": "9 self-test cases; the page in the tree agrees with the JSON on all 73 stations; a dropped station, an invented one, a flipped result, a digest in no field and a page that does not say which document wins are each refused by name"
   },
   {
    "n": 64,
@@ -414,7 +414,7 @@
    "n": 68,
    "station": "a citation is a claim with a time on it",
    "ok": true,
-   "detail": "version 0.19.0, report digest 7f239e5a5299, anchored by DigiCert Timestamp Authority at 2026-12-08T21:56:51Z (imprint checked, signature walked); DOI: none claimed; fourteen doctored citations are each refused by name; selftest 22/22; the three pages that quote the anchor already carry its numbers"
+   "detail": "version 0.19.0, report digest bd6196612c4b, anchored by DigiCert Timestamp Authority at 2026-12-12T18:01:12Z (imprint checked, signature walked); DOI: none claimed; fourteen doctored citations are each refused by name; selftest 22/22; the three pages that quote the anchor already carry its numbers"
   },
   {
    "n": 69,
@@ -438,13 +438,13 @@
    "n": 72,
    "station": "an age can be recomputed, and the count it cannot reach is printed",
    "ok": true,
-   "detail": "self-test 21/21; verdict PARTIAL on a record of 19, count declared out of reach; a copy with its digests replaced was refused"
+   "detail": "self-test 21/21; verdict PARTIAL on a record of 28, count declared out of reach; a copy with its digests replaced was refused"
   },
   {
    "n": 73,
    "station": "a run's report can be carried into the tree, and a shorter one cannot",
    "ok": true,
-   "detail": "self-test 15/15; a log without its markdown half is refused by name; a report answering fewer stations than this tree asks is refused in those words"
+   "detail": "self-test 23/23; a log without its markdown half is refused by name; a report answering fewer stations than this tree asks is refused in those words; a report with one station that did not pass is refused and that station is named; a report naming rules its commit does not hash to is refused"
   }
  ]
 }
