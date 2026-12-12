@@ -3916,18 +3916,18 @@ def s_gap_age():
     if ok:
         b = run([PY, tool, "--tree", ".", "--receipt"])
         text = b["out"] or ""
-        m = re.search(r"verdict=(\w+) record=(\S+) recomputable=(\S+) count=(\S+)", text)
+        m = re.search(r"verdict=(\w+) gap=(\S+) record=(\S+) recomputable=(\S+) count=(\S+)", text)
         if not m:
             ok, note = False, "no receipt line from the age checker"
         elif m.group(1) == "FAIL":
             ok, note = False, "the age checker refused this tree: " + text.strip().splitlines()[-1][:160]
-        elif m.group(1) == "PASS" and m.group(2) != "1":
+        elif m.group(1) == "PASS" and m.group(3) != "1":
             ok, note = False, ("the checker passed a count of %s in a tree that ships one report: a "
-                               "green line over a number it never measured" % m.group(2))
-        elif m.group(4) != "not-in-these-bytes":
+                               "green line over a number it never measured" % m.group(3))
+        elif m.group(5) != "not-in-these-bytes":
             ok, note = False, "the receipt does not say what the count could not reach"
         else:
-            note += "; verdict %s on a record of %s, count declared out of reach" % (m.group(1), m.group(2))
+            note += "; verdict %s on a record of %s, count declared out of reach" % (m.group(1), m.group(3))
 
     if ok:
         # A copy with one digest broken must be refused, or the tool is a stamp rather than a reader.
