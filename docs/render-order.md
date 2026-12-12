@@ -3365,11 +3365,55 @@ printed, and a report whose commit is not a sha refused once and only once. `rul
 implementation of `acceptance.py`'s hash on purpose: two implementations that agree on this tree and on
 `HEAD` are a check on each other, and the numbers printed above came from both.
 
-**What this still cannot say.** The report in *this* tree (`acceptance_report.json`, run 49004002886,
-commit 4f12f5ea) predates the rule move: it names `rules-713411cc` and this tree asks `rules-765e22d6`.
-Carrying the newer run's report over it is refused by nothing and breaks four of `diagnose.py`'s checks at
-once, because `reports/ORB-REPORT-0001.json` is made from the carried file and the chain that remakes it
-(sign, anchor, stamp, lifecycle, audit, trust) is a round's work, not a step. So the tree keeps a report
-this round's own gate would refuse, and that is written here rather than left to be discovered: the next
-round's first task is to re-carry the run of the commit it pushes and take the whole chain with it. Until
-then the honest sentence is that `preflight.py`'s `73 of 73` is a count under rules this tree has left.
+**What this still cannot say.** The report in *this* tree had the same fault until round 103, which took the
+whole chain (see §103): `acceptance_report.json` was measured at 4f12f5ea under `rules-713411cc` while the
+tree asked `rules-765e22d6`. It is re-made from the run of the commit round 103 pushes, so the two versions
+now agree -- and `preflight.py` prints both of them on every run, so the next time they part it is said out
+loud instead of discovered.
+
+## §103 · The tree's own report has to pass the same gate
+
+§102 ended with an admission that made the round uncomfortable: `stations/carry.py` refused a report green
+under rules the tree had left, and the report in the tree was exactly that. Carrying the newer run over it
+broke four of `diagnose.py`'s checks at once, so §102 tried, saw the four, and reverted. This round does what
+that round said it would, and it is mostly a chain rather than a decision:
+
+```
+carry --run 49020455913 --write     73 stations, refused=0
+reports/report.py --make            73 cases, summary PASS, level E2
+reports/sign.py --sign              ed25519:658a2ae150e0cbd5
+cite/cite.py --anchor               DigiCert 2026-12-12T20:17:14Z, cfd835ec8c16
+release/stamp.py --emit             token under policy 2.16.840.1.114412.7.1
+reports/report_zh.py --render       73 cases, 0 problems
+reports/lifecycle.py --republish    R1 ALTERED bd6196612c4b -> cfd835ec8c16, with the reason recorded
+audit.py --write                    6 files under audit/ from 73 stations
+trust/trust.py --render             22 capabilities, 21 limitations
+diagnose/diagnose.py --write        the checks re-run against the new report, 0 problems
+```
+
+The order is not a preference: each step reads the previous one's output, and the lifecycle step refuses to
+run without a reason that says why the bytes changed. The reason written into `reports/lifecycle.jsonl` is the
+honest one -- the old bytes were the numbers of a battery this tree has left -- and it is a record rather than
+a quiet overwrite.
+
+**The gate this round adds.** `preflight.py` now reads `binding.rule_version` from the report in the tree and
+prints both versions on every run:
+
+```
+acceptance_report.json answers 73 of the 73 station(s) a CI run asks, in a report written by run 49020455913;
+0 registered as waiting on the next run; 1 local-only station(s) are outside the comparison; 0 problem(s);
+the report was measured under rules-45354e95 and this tree asks rules-45354e95
+```
+
+A report that names no rules is refused there, in the same words `stations/carry.py` uses. A report from
+older rules is *not* refused -- the tree is allowed to hold an older battery's numbers, and
+`stations/unanswered.json` is the honest way to say a re-run is owed -- but the sentence ends with "the rules
+moved, so these numbers answer an older battery and a re-run is owed", printed on every run, so the distance
+cannot be discovered later as a surprise. `preflight.py`'s self-test went from 16 to 19 checks: a report that
+names matching rules passes, one that names none is refused, and one from older rules carries both versions
+out so the page can print the distance.
+
+**What this still cannot say.** Whether the re-made report's cases are true. It says what a workflow run
+produced; the run is the evidence, and the only thing standing behind it is the log, which is §100's oldest
+limit. And the chain above is still run by one person on one machine: the four breaks §102 hit would have
+been found by anybody, but nobody else has run it.

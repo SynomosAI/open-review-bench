@@ -514,3 +514,7 @@ reach: whether the log is the log.
 ## §102 · The receipt a stale report cannot get
 
 `verdict=CARRIED` always meant "these bytes, this run, this commit". Round 101 added "every station passed". This round adds the fourth clause, and it is the one a receipt could not reach before: the rules. `binding.rule_version` is recomputed from the commit the report names and from the tree that would receive it, so `CARRIED` now says the verdict was reached under rules this tree still asks under. Run 49017542562 carries (`refused=0`); run 49006987101 gets two sentences -- red *and* older than the rules -- rather than one. The limit is unchanged and is the receipt's oldest: whether the log is the log.
+
+## §103 · The receipt the tree's own report now earns
+
+The archive built after round 103 carries a report made from run 49020455913 at d800e93b, whose rule version is the one the tree asks (rules-45354e95), with the anchor cfd835ec8c16 taken from DigiCert and the lifecycle event that says why the bytes changed. A reader who opens the zip can follow that chain with the four commands printed in docs/render-order.md §103. What the chain does not add is a second operator: the same person ran the carry, the anchor and the audit.

@@ -40,6 +40,39 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPORTS = ("acceptance_report.json",)
 REASON_MIN = 40
+# Round 103: the same three files `acceptance.py` hashes to name the rules a run applied. Compared here
+# so that the tree's own report says, on every run, which rules its numbers were reached under -- round
+# 102 built the refusal in `stations/carry.py`, and this is the same question asked of the file already
+# in the tree rather than of a run's log.
+RULE_FILES = ("acceptance.py", "requirements/requirements.json", "governance/rule_changes.json")
+RULE_VERSION = re.compile(r"^rules-[0-9a-f]{8}$")
+
+
+def rules_here():
+    import hashlib
+    h = hashlib.sha256()
+    for p in RULE_FILES:
+        try:
+            h.update(("%s:%s\n" % (p, hashlib.sha256((HERE / p).read_bytes()).hexdigest())).encode("utf-8"))
+        except OSError:
+            h.update(("%s:None\n" % p).encode("utf-8"))
+    return "rules-" + h.hexdigest()[:8]
+
+
+def rules_problems(report, here=None):
+    """Round 103: a count without the rules it was reached under is a number with no subject.
+
+    Returns (refusals, said, here_rules). The divergence is not a refusal -- the tree is allowed to hold a
+    report from an older battery, and `stations/unanswered.json` is the honest way to say a re-run is
+    owed -- but it is printed on every run, so it cannot be discovered later as a surprise.
+    """
+    here = here if here is not None else rules_here()
+    said = str(((report or {}).get("binding") or {}).get("rule_version") or "").strip()
+    bad = []
+    if not RULE_VERSION.match(said):
+        bad.append("the report does not say which rules it was measured under: binding.rule_version is %r, "
+                   "and a count without its rules is a number with no subject" % (said or "missing",))
+    return bad, said, here
 
 
 def declared(source: Path):
@@ -190,6 +223,12 @@ def main(argv=None):
         print("REFUSED: cannot read %s: %s" % (report_path, e))
         return 3
     bad = problems(report, stations, waiting, retired, report_name=report_path.name)
+    # Round 103: a count is a count under some rules. The report already carries the version it was
+    # measured under; refusing a report that names none, and printing the distance between the two
+    # versions when they differ, is what keeps "73 of 73" from outliving the battery it describes.
+    said_rules, here_rules = None, rules_here()
+    rule_bad, said_rules, here_rules = rules_problems(report, here_rules)
+    bad.extend(rule_bad)
     ci_count = sum(1 for _n, _l, local_only in stations if not local_only)
     local_count = len(stations) - ci_count
     if bad:
@@ -200,9 +239,12 @@ def main(argv=None):
     answered = max(0, ci_count - len(waiting))
     print("%s answers %d of the %d station(s) a CI run asks, in a report written by run %s; "
           "%d registered as waiting on the next run; %d local-only station(s) are outside the "
-          "comparison; 0 problem(s)"
+          "comparison; 0 problem(s); the report was measured under %s and this tree asks %s%s"
           % (report_path.name, answered, ci_count,
-             (report.get("binding") or {}).get("run_id"), len(waiting), local_count))
+             (report.get("binding") or {}).get("run_id"), len(waiting), local_count,
+             said_rules, here_rules,
+             "" if said_rules == here_rules else " -- the rules moved, so these numbers answer an older "
+             "battery and a re-run is owed"))
     return 0
 
 
@@ -280,6 +322,20 @@ def selftest():
         check("the same station registered twice is refused",
               any("registers the same station twice" in p
                   for p in problems(_report(ok_names), stations + [stations[0]], [], retired)))
+        # Round 103: the count's rules. A report that names none is refused; one that names another
+        # version is not refused (the tree may hold an older battery's report) but the distance is
+        # printed, so a reader learns it here rather than from a later contradiction.
+        named = dict(_report(ok_names), binding=dict(_report(ok_names)["binding"],
+                                                     rule_version="rules-1a2b3c4d"))
+        check("a report that says which rules it ran under passes the rule check",
+              rules_problems(named, "rules-1a2b3c4d")[0] == [])
+        check("a report that does not say which rules it ran under is refused",
+              any("does not say which rules" in p
+                  for p in rules_problems(_report(ok_names), "rules-1a2b3c4d")[0]))
+        moved = rules_problems(named, "rules-9f9f9f9f")
+        check("a report from older rules is not a refusal, but both versions are carried so the page can "
+              "print the distance",
+              moved[0] == [] and moved[1] == "rules-1a2b3c4d" and moved[2] == "rules-9f9f9f9f")
     finally:
         try:
             src.unlink()

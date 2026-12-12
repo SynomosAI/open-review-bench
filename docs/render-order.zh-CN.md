@@ -2128,10 +2128,46 @@ run 49006987101 —— §101 用过的那次红灯运行 —— 现在同时收�
 `rules_at()` 是有意做成的第二份实现：两份实现在这棵树和 `HEAD` 上算出同一个数，本身就是互相的检查，
 上面印出的数字来自两份。
 
-**这仍说不了什么。** 这棵树里的报告（`acceptance_report.json`，run 49004002886，提交 4f12f5ea）早于
-这次规则移动：它说 `rules-713411cc`，这棵树现在按 `rules-765e22d6` 问。把更新的运行搬上去没有东西会
-拒，却会一次打断 `diagnose.py` 的四项检查，因为 `reports/ORB-REPORT-0001.json` 是从搬进来的那份文件
-生成的，而重造它的整条链（签名、锚、盖章、生命周期、审计、信任）是一轮的活，不是一步。所以这棵树里留着
-一份被本轮自己的门拒收的报告 —— 这件事写在这里，而不是留给别人去发现：下一轮的第一件事，就是把那一轮
-推送的提交的运行搬进来，并把整条链一起做完。在那之前，诚实的一句话是：`preflight.py` 的 `73 of 73`，
-是一套这棵树已经离开的规则下的计数。
+**这仍说不了什么。** 这棵树里的报告在判决之前有同样的毛病，直到第 103 轮把整条链做完（见 §103）：
+`acceptance_report.json` 是在 4f12f5ea 上按 `rules-713411cc` 量的，而树按 `rules-765e22d6` 提问。它现在
+改由第 103 轮推送的那个提交的运行重造，两个版本因此一致 —— 而且 `preflight.py` 每次运行都把两个版本都
+印出来，于是下一次它们分开时是被说出来的，而不是被发现的。
+
+## §103 · 树里的报告也得过同一道门
+
+§102 以一句让自己不舒服的承认收尾：`stations/carry.py` 拒绝按树已离开的规则绿的报告，而树里的报告正是
+那一份。把更新的运行搬上去会一次打断 `diagnose.py` 的四项检查，所以 §102 试了、看见四个、撤回了。本轮做
+上一轮说要做的事，而且它更像一条链而不是一个决定：
+
+```
+carry --run 49020455913 --write     73 站，refused=0
+reports/report.py --make            73 个用例，摘要 PASS，等级 E2
+reports/sign.py --sign              ed25519:658a2ae150e0cbd5
+cite/cite.py --anchor               DigiCert 2026-12-12T20:17:14Z，cfd835ec8c16
+release/stamp.py --emit             策略 2.16.840.1.114412.7.1 下的时间戳
+reports/report_zh.py --render       73 个用例，0 问题
+reports/lifecycle.py --republish    R1 ALTERED bd6196612c4b -> cfd835ec8c16，理由入账
+audit.py --write                    73 站生成 audit/ 下 6 个文件
+trust/trust.py --render             22 项能力、21 项限制
+diagnose/diagnose.py --write        按新报告重跑各项检查，0 问题
+```
+
+顺序不是偏好：每一步读上一步的产物，而生命周期那一步没有理由就拒绝运行。写进 `reports/lifecycle.jsonl`
+的理由是诚实的那个 —— 旧字节是一套这棵树已经离开的电池的数字 —— 它是一条记录，不是一次安静的覆盖。
+
+**本轮加的门。** `preflight.py` 现在读树里报告的 `binding.rule_version`，并在每次运行时把两个版本都印出来：
+
+```
+acceptance_report.json answers 73 of the 73 station(s) a CI run asks, in a report written by run 49020455913;
+0 registered as waiting on the next run; 1 local-only station(s) are outside the comparison; 0 problem(s);
+the report was measured under rules-45354e95 and this tree asks rules-45354e95
+```
+
+没说规则的报告在这里被拒，措辞与 `stations/carry.py` 同一句。按旧规则量的报告**不**被拒 —— 树里允许放着
+一套旧电池的数字，而 `stations/unanswered.json` 才是说「欠一次重跑」的诚实办法 —— 但句子会以「规则动了，
+这些数字回答的是更旧的电池，欠一次重跑」结尾，每次运行都印，于是这段距离不会后来才作为惊吓被发现。
+`preflight.py` 的自检从 16 条到 19 条：版本一致的通过、没说的被拒、旧的把两个版本都带出来。
+
+**这仍说不了什么。** 说不了重造出来的用例为真。它说的是某次工作流运行产出了什么；运行就是证据，而它身后
+唯一站着的是那份日志，也就是 §100 那条最老的限制。此外上面这条链仍然是一个人、一台机器跑的：§102 撞到的
+四处断裂任何人都能撞到，但目前没有第二个人跑过。
