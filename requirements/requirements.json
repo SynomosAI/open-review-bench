@@ -1265,6 +1265,10 @@
         {
           "on": "2026-12-13",
           "why": "round 100 adds a station that requires the carry tool not to be able to slip a shorter report past the battery; the promise R21 records -- that the battery is asked, and its report carried into the tree -- is unchanged and the digest moved with the new station"
+        },
+        {
+          "on": "2026-12-13",
+          "why": "acceptance.py carried the cross-border station's summary, which said 7 rows over 11 sites; the register now holds 14 rows over 18 sites, and the sentence has to say the number the register holds"
         }
       ],
       "id": "R21",
@@ -1272,7 +1276,7 @@
       "requirement": "running the acceptance battery must leave the checkout unchanged: every report a run produces is written to a directory it is given, so a clean tree after a run means nothing was rewritten and a dirty one is a defect, not a habit",
       "review_scope": "two local runs to separate temporary directories, 25 of 25 stations each, with git status showing only the two files edited by hand and neither report file; the uc30 station now reads the copy it just wrote instead of the tracked one; selftest.yml runs the battery into RUNNER_TEMP and its last step refuses a non-empty git status --porcelain",
       "reviewed_on": "2026-12-13",
-      "sha256": "aff73ebac0564541cc2433bdaa0726cfde9edb6d511641ce22e329bab8713547",
+      "sha256": "6b77cccece0d177340df9fd875cbbe1e80723c4982c983a28f582f7f3d4dcb68",
       "task": "a check must not edit what it checks",
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator"

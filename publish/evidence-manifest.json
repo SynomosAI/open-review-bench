@@ -15,8 +15,8 @@
   {
    "role": "input",
    "path": "acceptance.py",
-   "sha256": "aff73ebac0564541cc2433bdaa0726cfde9edb6d511641ce22e329bab8713547",
-   "bytes": 252183
+   "sha256": "6b77cccece0d177340df9fd875cbbe1e80723c4982c983a28f582f7f3d4dcb68",
+   "bytes": 252212
   },
   {
    "role": "input",
@@ -27,8 +27,8 @@
   {
    "role": "input",
    "path": "requirements/requirements.json",
-   "sha256": "78fe7e82891524119689b687c0283c040e0d8a56a9235962d39b6e08f0d85f59",
-   "bytes": 687299
+   "sha256": "690bfadf4fa739a409f19809e48604feeef23e9a1f56fabb9a9aef27fbacf7c2",
+   "bytes": 687564
   },
   {
    "role": "input",
@@ -45,13 +45,13 @@
   {
    "role": "input",
    "path": "interop/engines/foreign-minimal.json",
-   "sha256": "a35691640926b57740629354ffa64b5b23cea6b04b8316f9af0f9c14c5d61708",
+   "sha256": "13209ab68a2e9d996d9020dc8683128a49e39414abde272dd996224fde692b77",
    "bytes": 2158
   },
   {
    "role": "input",
    "path": "interop/engines/orb-adapter.json",
-   "sha256": "f2a1ef528cb27c8127b900a50f7193555b410f7f3ee8c78342bf437c4e76f7d5",
+   "sha256": "0186fb2154a3a36015731c07f7c15b57257598ea843ea4b20f9a2057d878e7d6",
    "bytes": 2581
   },
   {
@@ -117,25 +117,25 @@
   {
    "role": "output",
    "path": "diagnose/self_diagnosis_report.json",
-   "sha256": "bb77bf06c0a2738890383a9fba2dd3db6b44ce355eff488ac43415e699bd6b83",
+   "sha256": "edb0e2c45130daf22ed70cd674ca48387ebbd52a86b8d4f86afa170298690ee0",
    "bytes": 4329
   },
   {
    "role": "output",
    "path": "diagnose/self_diagnosis_report.md",
-   "sha256": "f180c7ea9299521fd318cafddf8cbee536c24e8115f7ab9b23c3f2ea3727ca88",
+   "sha256": "2c60793b1bcb262f57dc82c86f7f5efe75c79d4b91538e446e46282b3dd8df2d",
    "bytes": 1681
   },
   {
    "role": "output",
    "path": "diagnose/capability_gap_registry.json",
-   "sha256": "842192ad25a7db8c05b8e91654bad729ffd513805c51760b4cac8c5e0f07c0e5",
+   "sha256": "d16d720fbb74687eadc5076745bb0b7c4fdc193e2601f9da620142281125f034",
    "bytes": 827
   },
   {
    "role": "output",
    "path": "interop/merged.json",
-   "sha256": "f7e8b22993fa109f76bbe491b8c87b8e30568037b6faae76a4c508b51a5c0cc3",
+   "sha256": "f9b1ab7c21de5306b6ac3ceb37cb7f24857ebeadafcbe651e07865eb2df0d93d",
    "bytes": 344
   },
   {
@@ -193,5 +193,5 @@
    "bytes": 30008
   }
  ],
- "manifest_digest": "sha256:7c2d636b7d5e5bda"
+ "manifest_digest": "sha256:7262be032737c340"
 }
