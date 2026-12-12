@@ -1088,7 +1088,7 @@ def check_tree(zip_path, drop=None, ask=True, fetch=None, repo=DEFAULT_REPO):
 OUTSIDE_PREFIX = "orb-outside-run v1"
 OUTSIDE_FIELDS = ("by", "archive", "files", "bytes", "sha256", "tree", "census", "tool",
                   "facts", "refused", "verdict", "checked_on", "host", "host_src",
-                  "host_ev", "host_check")
+                  "host_ev", "host_check", "host_bind")
 HOST_SOURCES = ("registry", "mac", "platform")
 HOST_EV_REGISTRY = "HKLM/SOFTWARE/Microsoft/Cryptography/MachineGuid"
 
@@ -1147,6 +1147,44 @@ def host_ident():
 
 
 
+
+
+def host_bind(host, src, ev, check, archive, sha256, by, on):
+    """Round 95: the six numbers that describe a machine, bound to the one row they were taken for.
+
+    Two digests of the same value cannot be shown, from the digests alone, to come from the same
+    value: that is information the pair deliberately throws away, and no amount of arithmetic here
+    gets it back. So this round does not pretend to prove it. What it can do is make the six numbers
+    inseparable from the run they describe -- host, source, place, commitment, and the file, digest,
+    login and day -- so a fingerprint taken on somebody else's machine, or on another day, or against
+    another archive, cannot be pasted onto this row without the bind disagreeing. Anyone can recompute
+    it; that is the point: the desk and a reader compute the same number from the same eight fields.
+    """
+    parts = "|".join(str(x) for x in ("bind", host, src, ev, check, archive, sha256, by, on))
+    return hashlib.sha256(parts.encode("utf-8")).hexdigest()[:16]
+
+
+def host_credential(zip_path=None, by=None, sheet=None):
+    """Round 95: the four numbers as one line somebody can post, plus the command that reproduces it.
+
+    Without an archive the credential is about the machine alone (`for=none`). Given one, the bind is
+    taken over that archive, that login and today, so the credential belongs to the run it describes
+    and cannot be quietly reused on another row.
+    """
+    tag, src, ev, check = host_ident()
+    name, sha = "none", "none"
+    if zip_path:
+        name = os.path.basename(zip_path)
+        dig = hashlib.sha256()
+        with open(zip_path, "rb") as fh:
+            for chunk in iter(lambda: fh.read(1 << 20), b""):
+                dig.update(chunk)
+        sha = dig.hexdigest()
+    who = str(by or "").strip().lower() or "?"
+    on = _today() if zip_path else "none"
+    bind = host_bind(tag, src, ev, check, name, sha, who, on)
+    return ("orb-host-claim v1 host=%s host_src=%s host_ev=%s host_check=%s for=%s by=%s "
+            "checked_on=%s host_bind=%s" % (tag, src, ev, check, name, who, on, bind))
 
 
 def host_tag(system=None, node=None, machine=None):
@@ -1229,16 +1267,20 @@ def outside_run(zip_path, by=None, sheet=None, run=None, host=None, host_src=Non
     else:
         facts["host"], facts["host_src"] = host, (host_src or "given")
         facts["host_ev"], facts["host_check"] = (host_ev or "none"), (host_check or "none")
+    _by = str(by or "").strip().lower() or "?"
+    _on = _today()
+    facts["host_bind"] = host_bind(facts["host"], facts["host_src"], facts["host_ev"],
+                                   facts["host_check"], name, facts["sha256"], _by, _on)
     line = "%s %s" % (OUTSIDE_PREFIX, " ".join(
         "%s=%s" % (k, v) for k, v in (
-            ("by", str(by or "").strip().lower() or "?"),
+            ("by", _by),
             ("archive", name), ("files", facts["files"]), ("bytes", facts["bytes"]),
             ("sha256", facts["sha256"]), ("tree", facts["tree"]), ("census", facts["census"] or "?"),
             ("tool", facts["tool"]), ("facts", len(cfacts) + 1),
             ("refused", len(out)), ("verdict", "PASS" if not out else "FAIL"),
-            ("checked_on", _today()), ("host", facts["host"]),
+            ("checked_on", _on), ("host", facts["host"]),
             ("host_src", facts["host_src"]), ("host_ev", facts["host_ev"]),
-            ("host_check", facts["host_check"]))))
+            ("host_check", facts["host_check"]), ("host_bind", facts["host_bind"]))))
     return (out, line, facts)
 
 
@@ -1374,6 +1416,13 @@ def outside_row_problems(line, sheet=None, maint_path=None):
             out.append("host_check=%s is this machine's own commitment to the value, but host=%s is "
                        "not this machine's name: one of the two was edited, and the pair has to agree"
                        % (got["host_check"], got["host"]))
+    want = host_bind(got["host"], got.get("host_src"), got.get("host_ev"), got.get("host_check"),
+                     got["archive"], got["sha256"], got["by"], got["checked_on"])
+    if got.get("host_bind") != want:
+        out.append("host_bind=%r is not what these six numbers and this row give (%s): the machine's "
+                   "numbers belong to the run they were taken for, and moving a good fingerprint onto "
+                   "another archive, login or day is refused here"
+                   % (got.get("host_bind"), want))
     if _as_plain_date(got["checked_on"]) is None:
         out.append("checked_on=%r is not an ISO date" % got["checked_on"])
     else:
@@ -2464,7 +2513,8 @@ def selftest():
     c("the line names the machine that produced it, where the name came from, and where that value "
       "was read",
       ("host=%s" % FOREIGN) in oline and "host_src=mac" in oline
-      and "host_ev=uuid.getnode" in oline and oline.endswith("host_check=" + FCHK))
+      and "host_ev=uuid.getnode" in oline and ("host_check=" + FCHK) in oline
+      and "host_bind=" in oline)
     here_line = oline.replace("host=" + FOREIGN, "host=" + host_ident()[0])
     c("a row produced on the machine that published the file is refused, whatever login it wears: "
       "the borrowed name does not get past the machine",
@@ -2501,6 +2551,26 @@ def selftest():
       any("one of the two was edited" in x for x in outside_row_problems(
           oline.replace("host_check=" + FCHK, "host_check=" + host_ident()[3]),
           sheet=sh, maint_path=mp)[0]))
+    _t = dict(t.split("=", 1) for t in oline.split()[2:])
+    c("the machine's numbers are bound to the row they were taken for, and a reader reaches the same "
+      "number from the same eight fields",
+      oline.endswith("host_bind=" + host_bind(_t["host"], _t["host_src"], _t["host_ev"],
+                                              _t["host_check"], _t["archive"], _t["sha256"],
+                                              _t["by"], _t["checked_on"])))
+    c("a fingerprint moved onto another day is refused, even though every one of its six numbers is "
+      "well formed",
+      any("belong to the run they were taken for" in x for x in outside_row_problems(
+          oline.replace("checked_on=" + _today(), "checked_on=2026-12-11"),
+          sheet=sh, maint_path=mp)[0]))
+    c("a fingerprint moved onto another login is refused",
+      any("belong to the run they were taken for" in x for x in outside_row_problems(
+          oline.replace("by=someone-else", "by=another-person"), sheet=sh, maint_path=mp)[0]))
+    _cred = host_credential(zship, by="someone-else", sheet=sh)
+    c("the fingerprint can be posted as one line, and bound to the run it was taken for",
+      _cred.startswith("orb-host-claim v1 host=") and ("for=" + os.path.basename(zship)) in _cred
+      and _cred.endswith("host_bind=" + host_bind(host_ident()[0], host_ident()[1], host_ident()[2],
+                                                  host_ident()[3], os.path.basename(zship),
+                                                  _t["sha256"], "someone-else", _today())))
     c("a row that says the name was handed to it is refused",
       any("not a name the machine gave" in x for x in outside_row_problems(
           oline.replace("host_src=mac", "host_src=given"), sheet=sh, maint_path=mp)[0]))
@@ -2564,6 +2634,9 @@ def main(argv=None):
                     help="with --outside-run: the login you are signed in as, so the line can be read back")
     ap.add_argument("--accept-outside-row", metavar="FILE",
                     help="write a passed row into outward/outside-runs.jsonl, once")
+    ap.add_argument("--for-archive", metavar="ZIP",
+                    help="with --host-fingerprint: bind the credential to this archive, this login and "
+                         "today, so it belongs to that run")
     ap.add_argument("--host-fingerprint", action="store_true",
                     help="print this machine's name, where it was read from, and the commitment to "
                          "the value, so somebody else can recompute both numbers")
@@ -2671,8 +2744,7 @@ def main(argv=None):
         return 0 if not problems else 1
     if a.host_fingerprint:
         tag, src, ev, che = host_ident()
-        print("orb-host-fingerprint v1 host=%s host_src=%s host_ev=%s host_check=%s"
-              % (tag, src, ev, che))
+        print(host_credential(a.for_archive, a.by))
         if src == "platform":
             print("  this machine did not identify itself: there is no value to recompute, and the "
                   "line will say so rather than point somewhere")

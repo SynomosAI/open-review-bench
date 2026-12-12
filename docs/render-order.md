@@ -3008,3 +3008,40 @@ Drill on the round-92 archive, three refusals and an empty ledger: the row produ
 the machine and by the checker digest; `host_ev=none` under `host_src=registry` is refused with the
 reason that nothing in the line points at a value a reader would recompute; and our own
 `host_check` under `host=0123456789abcdef` is refused because the pair has to agree.
+
+## §95 · What a pair of digests cannot prove, and what it can be made to carry
+
+The round began by asking for a proof that `host` and `host_check` come from the same value. There is
+no such proof: a digest throws the value away, and two digests of one value are exactly as
+indistinguishable from two digests of two values as the value is unguessable. Writing a check that
+"confirms" it would be writing a check that always says yes.
+
+So the round does the other thing, and says which. The six numbers that describe a machine now travel
+in a seventh, bound to the row they were taken for:
+
+```
+host_bind = sha256("bind|host|src|ev|check|archive|sha256|by|checked_on")[:16]
+```
+
+Anyone — the desk, a reader, a stranger with the line — recomputes the same number from the same eight
+fields. What that buys is not forgery resistance but **belonging**: a genuine fingerprint taken on a
+cooperative outsider's machine, handed over in good faith, can no longer be pasted onto a different
+archive, a different login or a different day without the bind disagreeing. Before this round the four
+numbers were free-floating; a good fingerprint from anywhere fitted any row.
+
+The refusal names the move, not the field:
+
+> host_bind=… is not what these six numbers and this row give (…): the machine's numbers belong to the
+> run they were taken for, and moving a good fingerprint onto another archive, login or day is refused
+
+And `--host-fingerprint --for-archive ZIP --by LOGIN` prints the whole thing as one postable line —
+`orb-host-claim v1 host=… host_src=… host_ev=… host_check=… for=… by=… checked_on=… host_bind=…` — so
+a reader who is handed a fingerprint is handed the run it belongs to as well.
+
+Four new self-tests, 154 to 158: the bind recomputes from the row's own eight fields; a fingerprint
+moved onto another day is refused though all six of its numbers are well formed; moved onto another
+login, refused; and the postable credential's bind is the same number the desk computes for that row.
+
+The honest limit is now written where the claim is: a forger who invents a machine and computes the
+bind himself produces a self-consistent row, and the desk will take it — see §95a in the drill log. The
+bind makes fingerprints belong; it does not make them true.

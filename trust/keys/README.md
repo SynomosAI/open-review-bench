@@ -595,3 +595,11 @@ run needs to be trusted for, it does not prove where the run happened.
 桌子要求来处与名字种类相符（`registry`→MachineGuid 路径，`mac`→`uuid.getnode`，`platform`→`none`/`none`），
 并拒收「本机的承诺挂在别人机器名下」的行。`--host-fingerprint` 把这四个数打出来，供机器主人交付。自检 149→154。
 仍然不是距离的证明：读过别人机器值的伪造者能凑出一致的一对。
+
+#### §95 · 指纹绑在它被取样的那一行上
+
+`host_bind = sha256("bind|host|src|ev|check|archive|sha256|by|checked_on")[:16]`：描述机器的六个数与那次运行
+不可分割，桌子从这一行自己的字段重算。于是一枚来自外人机器的好指纹，不能再挪到别的归档、登录名或日期上。
+`--host-fingerprint --for-archive ZIP --by LOGIN` 把整件事打成一行可张贴的 `orb-host-claim v1`。
+这一轮先问「两份摘要能否被证明同源」——不能，文档如实这么写，而不是加一个永远答「是」的检查。自检 154→158。
+bind 让指纹有归属，不让它变真：凭空造机器、自己算 bind 的人与自己一致，桌子会收下那一行。

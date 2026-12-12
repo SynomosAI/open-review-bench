@@ -441,3 +441,14 @@ match the kind of name, require `platform` to carry `none`/`none`, and refuse th
 under another machine's name. `--host-fingerprint` prints the four fields on their own. Self-tests
 149 → 154. Boundary: a forger who has read another machine's value can produce a consistent pair; what
 this adds is a check that lives outside our hands.
+
+## §95 · The fingerprint belongs to the row it was taken for
+
+`--outside-run` now ends its line with `host_bind`, a digest over host, source, place, commitment,
+archive, digest, login and day — eight fields anyone can recompute, so a genuine fingerprint taken on
+an outsider's machine cannot be pasted onto another archive, login or day without the bind disagreeing.
+`--host-fingerprint --for-archive ZIP --by LOGIN` prints one postable `orb-host-claim v1` line. The
+round asked first whether the two digests could be *proved* to come from one value; they cannot, and
+that is written down rather than papered over with a check that always agrees. Self-tests 154 → 158.
+Boundary: a forger who invents a machine and computes the bind for it is self-consistent, and the desk
+will take that row.

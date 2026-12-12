@@ -978,3 +978,14 @@ this program. The desk requires the place to match the kind of name (`registry` 
 machine's commitment under another machine's name. `--host-fingerprint` prints the four fields for a
 machine owner to hand over. Self-tests 149 → 154. Still not a proof of distance: a forger who has read
 another machine's value can produce a consistent pair.
+
+### §95 · A fingerprint now belongs to a row
+
+`host_bind = sha256("bind|host|src|ev|check|archive|sha256|by|checked_on")[:16]` makes the six numbers
+that describe a machine inseparable from the run they were taken for, and the desk recomputes it from
+the row's own fields: a good fingerprint from an outsider's machine can no longer be moved onto another
+archive, login or day. `--host-fingerprint --for-archive ZIP --by LOGIN` prints the whole thing as one
+postable `orb-host-claim v1` line. This round asked first whether two digests could be *proved* to come
+from one value; they cannot, and the documents say so rather than adding a check that always agrees.
+Self-tests 154 → 158. The bind makes fingerprints belong; it does not make them true — a forger who
+invents a machine and computes the bind agrees with himself, and the desk will take the row.
