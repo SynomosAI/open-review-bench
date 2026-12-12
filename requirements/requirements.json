@@ -1257,6 +1257,10 @@
         {
           "on": "2026-12-12",
           "why": "round 99 added one station to acceptance.py: it runs offline_verifier/check-age.py on the tree, requires the verdict PARTIAL with count=not-in-these-bytes, and refuses a copy whose digests were replaced. Nothing the battery already measured changed; the battery measures one more thing, and the count of stations it defines moved from 72 to 73. Re-taken on the file as it now stands; see docs/render-order.md section 99"
+        },
+        {
+          "on": "2026-12-12",
+          "why": "same round, third take: the receipt was reordered so '1 gap' would stop reading as a claim about the backlog, and the station that reads it still parsed the old field order. The station now reads verdict/gap/record/recomputable/count and passes: self-test 21/21, verdict PARTIAL, a replaced-digest copy refused. Nothing the battery measures changed otherwise. Re-taken on the file as it now stands; see docs/render-order.md section 99"
         }
       ],
       "id": "R21",
@@ -1264,7 +1268,7 @@
       "requirement": "running the acceptance battery must leave the checkout unchanged: every report a run produces is written to a directory it is given, so a clean tree after a run means nothing was rewritten and a dirty one is a defect, not a habit",
       "review_scope": "two local runs to separate temporary directories, 25 of 25 stations each, with git status showing only the two files edited by hand and neither report file; the uc30 station now reads the copy it just wrote instead of the tracked one; selftest.yml runs the battery into RUNNER_TEMP and its last step refuses a non-empty git status --porcelain",
       "reviewed_on": "2026-12-12",
-      "sha256": "576ba020d975f85a5f89a166d10bd90cb1c5f2af6d9a2af066a67ea67fb86543",
+      "sha256": "68d56abb3bb708349ae7b22dbcb5305f898a2d336b06a2911b93afdad16b5a5d",
       "task": "a check must not edit what it checks",
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator"
