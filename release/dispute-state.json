@@ -49,21 +49,21 @@
   "says": "no open dispute",
   "signed_answers": 0,
   "stamps": {
-    "asks": 5,
-    "count": 5,
-    "gen_time": "2026-12-12T20:17:15",
+    "asks": 6,
+    "count": 6,
+    "gen_time": "2026-12-12T21:29:24",
     "line_sha256": "b7c487fe20d7ea2a",
     "max_wait_days": 2,
     "signed_by": "DigiCert Trusted Root G4",
-    "token_sha256": "70e793774bd67636",
+    "token_sha256": "d0892df7fa5352a7",
     "unanswered": 0
   },
   "supplements": 0,
   "supplements_at_cap": 0,
   "wait": {
-    "credential": "orb-wait v1 lines=2 dated=2 open=0 worst=0 bd72dbabd0ff",
+    "credential": "orb-wait v1 lines=2 dated=2 open=0 worst=0 1fd683f193b1",
     "dated": 2,
-    "digest": "bd72dbabd0ff",
+    "digest": "1fd683f193b1",
     "lines": 2,
     "open": 0,
     "worst": 0
