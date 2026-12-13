@@ -11,7 +11,7 @@
     },
     "until": "2027-12-09"
   },
-  "as_of": "orb-read 545096732963 ec302a18714c 59089265b6d192a6 3224",
+  "as_of": "orb-read 3aeca12d5078 ec302a18714c 43ea4cf8689a89cc 3227",
   "changed_lines": {
     "added": 0,
     "removed": 0
@@ -49,14 +49,14 @@
   "says": "no open dispute",
   "signed_answers": 0,
   "stamps": {
-    "asks": 11,
+    "asks": 12,
     "count": 6,
     "gen_time": "2026-12-12T21:29:24",
     "line_sha256": "b7c487fe20d7ea2a",
     "max_wait_days": 2,
     "signed_by": "DigiCert Trusted Root G4",
     "token_sha256": "d0892df7fa5352a7",
-    "unanswered": 5
+    "unanswered": 6
   },
   "supplements": 0,
   "supplements_at_cap": 0,
