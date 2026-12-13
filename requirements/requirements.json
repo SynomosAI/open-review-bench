@@ -8551,6 +8551,31 @@
         "governance/rule_changes.py"
       ],
       "checked_on": "2026-12-13"
+    },
+    {
+      "id": "R161",
+      "outcome": "O4",
+      "deliverable": "governance/rule_changes.py",
+      "command": "python3 governance/rule_changes.py --check",
+      "requirement": "Every entry in the register has to say why a bar moved, and until this round the only test of that sentence was length: eight words. A person can write eight words having read nothing, and the register would record it beside entries that were written by somebody who had opened the run, the report or the frozen tree. Round 107 gives each entry a `reading`: a kind (report, census, run or file), an id, and one clause saying what the reading showed. `--check` does not take the sentence's word for it -- it looks for that artefact in this tree: a report's bytes in reports/lifecycle.jsonl, a census recorded in publish/ledger.jsonl, a run id any log in the tree mentions, or a file hashing to the digest named. An entry that names a run nobody has ever seen is refused by name.",
+      "review_scope": "selftest 10 -> 13: every entry in the committed register names a reading that is in this tree; an entry with no reading is refused as resting on nothing; an entry naming run 99999999999 is refused as a run this tree never mentions; an entry naming preflight.py@deadbeefdead is refused with the digest the file actually has. All nine existing entries were backfilled, and the backfill rewrote the prefix digest RC-0006 records -- the round-106 gate refusing its own author's edit, which is the point of it.",
+      "task": "make a written reason rest on something a reader can open, not on eight words",
+      "status": "met",
+      "verdict": "UNVERIFIED",
+      "verification_method": "governance/rule_changes.py --check against the tree, with the reading of each entry resolved to an artefact on disk; --selftest for the three refusals",
+      "verified_on": "2026-12-13",
+      "reviewed_on": "2026-12-13",
+      "sha256": "c4b4b3d085d1588b68be3ba0b6681fd8256d6b97a47e71781556d6550a356d16",
+      "history": [
+        {
+          "on": "2026-12-13",
+          "why": "registered with the four reading kinds and the three refusals, after the backfill of nine entries showed the prefix gate biting on its own author"
+        },
+        {
+          "on": "2026-12-13",
+          "why": "first binding for R161: governance/rule_changes.py gains reading_problems() and calls it for every entry inside problems()"
+        }
+      ]
     }
   ],
   "verdicts": [

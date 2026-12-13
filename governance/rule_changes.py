@@ -62,6 +62,75 @@ def semver(s):
         return None
 
 
+def _grab(rel, root=None):
+    try:
+        with open(os.path.join(root or ROOT, rel), "rb") as f:
+            return f.read().decode("utf-8", "replace")
+    except OSError:
+        return ""
+
+
+def reading_problems(entry, root=None):
+    """Round 107: an entry must point at a reading that exists in this tree.
+
+    "Somebody wrote a reason down" was the whole claim until now, and eight words are cheap. A person
+    can write them having read nothing. So each entry names the reading it rests on -- a report whose
+    bytes are in the lifecycle log, a census the ledger recorded, a run id a log holds, or a file's
+    digest as it stands -- and `--check` looks for that thing in the tree instead of taking the
+    sentence's word for it. The claim this earns is narrow and worth having: the writer had that
+    artefact in front of them, or invented a name that is nowhere here.
+    """
+    e = entry
+    rid = e.get("id")
+    rd = e.get("reading")
+    if not isinstance(rd, dict):
+        return ["%s: no reading named, so the reason rests on nothing a reader can open" % rid]
+    kind, ident = rd.get("kind"), str(rd.get("id") or "")
+    says = str(rd.get("says") or "")
+    out = []
+    if not ident:
+        out.append("%s: the reading names no id" % rid)
+    if len(says.split()) < 6:
+        out.append("%s: the reading must say in six words what it showed; got %r" % (rid, says))
+    if kind == "report":
+        if ident[:12] not in _grab("reports/lifecycle.jsonl", root):
+            out.append("%s: names report %s, and no lifecycle line in this tree holds those bytes"
+                       % (rid, ident))
+    elif kind == "census":
+        want_v, _, want_c = ident.partition("@")
+        found = False
+        for line in _grab("publish/ledger.jsonl", root).splitlines():
+            try:
+                row = json.loads(line)
+            except ValueError:
+                continue
+            if ("v%s" % row.get("version")) == want_v and str(row.get("commit", "")).startswith(want_c):
+                found = True
+                break
+        if not found:
+            out.append("%s: names census %s, and this tree's publish/ledger.jsonl does not record it"
+                       % (rid, ident))
+    elif kind == "run":
+        blob = "".join(_grab(p, root) for p in ("acceptance_report.json", "outward/outside-runs.jsonl",
+                                                "outward/shipped-archives.jsonl",
+                                                "outward/archive-checks.jsonl"))
+        if ident not in blob:
+            out.append("%s: names run %s, and no log in this tree mentions that run" % (rid, ident))
+    elif kind == "file":
+        path, _, sha = ident.partition("@")
+        try:
+            with open(os.path.join(root or ROOT, path), "rb") as f:
+                got = hashlib.sha256(f.read()).hexdigest()
+        except OSError:
+            out.append("%s: names %s, which is not in this tree" % (rid, path))
+            return out
+        if not sha or not got.startswith(sha.lower()):
+            out.append("%s: names %s@%s, and that file hashes to %s" % (rid, path, sha, got[:12]))
+    else:
+        out.append("%s: reading kind %r is not one of report, census, run, file" % (rid, kind))
+    return out
+
+
 def problems(doc):
     """Every way this register can be wrong, in the order a reader would hit them."""
     bad = []
@@ -121,6 +190,7 @@ def problems(doc):
         why = str(e.get("why") or "")
         if len(why.split()) < 8:
             bad.append("entry %d: the reason must be at least eight words, got %r" % (i, why))
+        bad.extend(reading_problems(e))
         aff = e.get("affects")
         if not isinstance(aff, list) or not aff:
             bad.append("entry %d: affects must name the reports this moved, or say ['none'] with a "
@@ -193,6 +263,9 @@ def selftest():
                              "why": "a rule declared later has no earlier version to climb from, and "
                                     "inventing one would be a history nobody kept",
                              "affects": ["none"], "verdict_changes": [], "approved_by": "maintainer",
+                             "reading": {"kind": "file",
+                                         "id": "requirements/requirements.json@" + digest("requirements/requirements.json")[:12],
+                                         "says": "the requirements file stands at these bytes in the tree"},
                              "basis": "the gate this round adds: the requirements file is a rule too"})
 
     checks.append(("a rule declared later may start from nothing, once", mutated(second_rule) == []))
@@ -204,6 +277,9 @@ def selftest():
                              "rules_sha256": digest("requirements/requirements.json"),
                              "why": "starting from nothing a second time is a rule that forgot where it was",
                              "affects": ["none"], "verdict_changes": [], "approved_by": "maintainer",
+                             "reading": {"kind": "file",
+                                         "id": "requirements/requirements.json@" + digest("requirements/requirements.json")[:12],
+                                         "says": "the requirements file stands at these bytes in the tree"},
                              "basis": "selftest fixture"})
 
     checks.append(("the same rule starting from nothing twice is refused",
@@ -234,6 +310,36 @@ def selftest():
 
     checks.append(("an entry inserted in front of the register's own entry is refused",
                    self_i is not None and mutated(self_inserted) != []))
+
+    # Round 107: the reason must rest on something a reader can open.
+    checks.append(("every entry in the committed register names a reading that is in this tree",
+                   self_i is not None and problems(base) == []))
+    if isinstance(base, dict) and base.get("entries"):
+        one = dict(base["entries"][-1])
+
+        def bare(m):
+            m["entries"][-1].pop("reading", None)
+
+        check = mutated(bare)
+        checks.append(("an entry with no reading at all is refused",
+                       any("rests on nothing" in p for p in check)))
+
+        def invented(m):
+            e = m["entries"][-1]
+            e["reading"] = {"kind": "run", "id": "99999999999", "says": "a run id that does not exist anywhere"}
+
+        check = mutated(invented)
+        checks.append(("an entry naming a run this tree never mentions is refused",
+                       any("names run 99999999999" in p for p in check)))
+
+        def wrong_bytes(m):
+            e = m["entries"][-1]
+            e["reading"] = {"kind": "file", "id": "preflight.py@deadbeefdead",
+                            "says": "a digest of a file that is here but does not hash to this"}
+
+        check = mutated(wrong_bytes)
+        checks.append(("an entry naming a file digest that is not the file's is refused",
+                       any("hashes to" in p for p in check)))
 
     ok = all(v for _, v in checks)
     for n, v in checks:

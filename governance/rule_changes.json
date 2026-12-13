@@ -35,7 +35,12 @@
       ],
       "verdict_changes": [],
       "approved_by": "maintainer, single signer",
-      "basis": "the checker and the report already carried uc30-record/1.1 before this register existed; this entry records what was already true rather than changing it"
+      "basis": "the checker and the report already carried uc30-record/1.1 before this register existed; this entry records what was already true rather than changing it",
+      "reading": {
+        "kind": "file",
+        "id": "uc30/check_uc30.py@08218a73b67b",
+        "says": "the checker still hashes to the bytes this entry recorded for it"
+      }
     },
     {
       "id": "RC-0002",
@@ -51,7 +56,12 @@
       ],
       "verdict_changes": [],
       "approved_by": "maintainer, single signer",
-      "basis": "no report moved: the rows added since the last census (R157, R158) were added with their own history lines, and no report's verdicts were re-read on account of them; this entry registers the file's current bytes as the starting point, and every later move needs its own entry"
+      "basis": "no report moved: the rows added since the last census (R157, R158) were added with their own history lines, and no report's verdicts were re-read on account of them; this entry registers the file's current bytes as the starting point, and every later move needs its own entry",
+      "reading": {
+        "kind": "census",
+        "id": "v293@53b1ac1e",
+        "says": "the tree this starting point was written against, 794 files"
+      }
     },
     {
       "id": "RC-0003",
@@ -67,7 +77,12 @@
       ],
       "verdict_changes": [],
       "approved_by": "maintainer, single signer",
-      "basis": "the report in the tree is answered against the rows that existed when it was made; R159 adds a reading rather than removing one, so no case changed verdict, and the report is re-made this round from the new run so the row count behind it is current"
+      "basis": "the report in the tree is answered against the rows that existed when it was made; R159 adds a reading rather than removing one, so no case changed verdict, and the report is re-made this round from the new run so the row count behind it is current",
+      "reading": {
+        "kind": "census",
+        "id": "v293@53b1ac1e",
+        "says": "the frozen tree whose preflight refused twenty-six times over R159"
+      }
     },
     {
       "id": "RC-0004",
@@ -83,7 +98,12 @@
       ],
       "verdict_changes": [],
       "approved_by": "maintainer, single signer",
-      "basis": "no row's text, outcome, deliverable or command changed: only the sha256 a signature records and the history line that says why it was re-signed. No report's numbers are read against those fields."
+      "basis": "no row's text, outcome, deliverable or command changed: only the sha256 a signature records and the history line that says why it was re-signed. No report's numbers are read against those fields.",
+      "reading": {
+        "kind": "census",
+        "id": "v293@53b1ac1e",
+        "says": "the census taken before five re-signs moved the same file's bytes"
+      }
     },
     {
       "id": "RC-0005",
@@ -99,7 +119,12 @@
       ],
       "verdict_changes": [],
       "approved_by": "maintainer, single signer",
-      "basis": "no requirement's text changed: release/loop.py gained a written entry for round 104's two census freezes, and the rows bound to it were re-signed against the new digest. A reader counting entries should read RC-0004 and RC-0005 together: both record signature churn, neither records a new promise"
+      "basis": "no requirement's text changed: release/loop.py gained a written entry for round 104's two census freezes, and the rows bound to it were re-signed against the new digest. A reader counting entries should read RC-0004 and RC-0005 together: both record signature churn, neither records a new promise",
+      "reading": {
+        "kind": "census",
+        "id": "v293@53b1ac1e",
+        "says": "the tree whose closing bytes this entry was written on"
+      }
     },
     {
       "id": "RC-0006",
@@ -108,14 +133,19 @@
       "from": null,
       "to": "1.0.0",
       "semantics": "orb-register/1",
-      "rules_sha256": "d6ebd3b403fc1ec513d3112b20758910db0f455b72fd1833c947ed29f280ba49",
+      "rules_sha256": "9f00bed5c21390dd3a94e1ed8f28d729211f6a7177ea2a9aee8ea67ba17811b9",
       "why": "the register governed the station code and the requirements file and not itself, so the one file that says why every other bar moved could be edited with no entry at all. A file cannot carry the digest of its own bytes -- adding the entry changes them -- so it names the digest of the entries that stood before it, which is checkable from the same file and catches an entry edited, inserted or dropped after the fact",
       "affects": [
         "none"
       ],
       "verdict_changes": [],
       "approved_by": "maintainer, single signer",
-      "basis": "no report's verdicts depend on the register's bytes: the register decides whether a reason was written, not whether a case passes. The prefix digest is over the five entries that preceded this one, so every later entry can be appended without disturbing it"
+      "basis": "no report's verdicts depend on the register's bytes: the register decides whether a reason was written, not whether a case passes. The prefix digest is over the five entries that preceded this one, so every later entry can be appended without disturbing it",
+      "reading": {
+        "kind": "census",
+        "id": "v295@c4294529",
+        "says": "the tree that first carried the prefix reading and a report matching it"
+      }
     },
     {
       "id": "RC-0007",
@@ -131,7 +161,12 @@
       ],
       "verdict_changes": [],
       "approved_by": "maintainer, single signer",
-      "basis": "adding R160 and re-binding five entries cannot change any station's verdict: no station reads the requirements file, and the parser that counts requirements was not touched"
+      "basis": "adding R160 and re-binding five entries cannot change any station's verdict: no station reads the requirements file, and the parser that counts requirements was not touched",
+      "reading": {
+        "kind": "census",
+        "id": "v294@a773681f",
+        "says": "the first freeze of the round that made the register a rule"
+      }
     },
     {
       "id": "RC-0008",
@@ -147,7 +182,12 @@
       ],
       "verdict_changes": [],
       "approved_by": "maintainer, single signer",
-      "basis": "a census exemption cannot change a station's verdict: no station reads release/loop.py, and the exempted round is judged by the sentence written beside the exemption"
+      "basis": "a census exemption cannot change a station's verdict: no station reads release/loop.py, and the exempted round is judged by the sentence written beside the exemption",
+      "reading": {
+        "kind": "census",
+        "id": "v294@a773681f",
+        "says": "the same frozen tree, after the eleven loop rows were re-bound"
+      }
     },
     {
       "id": "RC-0009",
@@ -163,7 +203,12 @@
       ],
       "verdict_changes": [],
       "approved_by": "maintainer, single signer",
-      "basis": "a corrected self-test cannot change a station's verdict: the station that failed is the one this round fixed, and it failed because the fixture was wrong, not because the reading was"
+      "basis": "a corrected self-test cannot change a station's verdict: the station that failed is the one this round fixed, and it failed because the fixture was wrong, not because the reading was",
+      "reading": {
+        "kind": "census",
+        "id": "v294@a773681f",
+        "says": "the same frozen tree, after the corrected self-checks were committed"
+      }
     }
   ]
 }
