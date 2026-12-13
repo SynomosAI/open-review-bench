@@ -377,8 +377,9 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 315 | 2026-12-13T13:09:21+0800 | republished | `sha256:11e976d76a8a` | round 109 requires a reading sentence to carry a figure its citation holds; the report is  |
 | 316 | 2026-12-13T13:39:43+0800 | republished | `sha256:2d3f13c747a3` | round 110 turns every record reading into a claim the check can falsify; the report is reb |
 | 317 | 2026-12-13T14:10:46+0800 | republished | `sha256:3e1e56bd75cc` | round 111 fixes the claim field by the kind of record; the report is rebuilt from run 4907 |
+| 318 | 2026-12-13T15:09:12+0800 | republished | `sha256:8ce91d2fec0f` | round 112: the register now compares the newest lifecycle line with the report file |
 
-317 events, 317 of them publications. A publication without a reason is refused by
+318 events, 318 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections

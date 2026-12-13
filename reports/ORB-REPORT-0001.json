@@ -1,11 +1,11 @@
 {
  "report_id": "ORB-REPORT-0001",
  "project_id": "SynomosAI/open-review-bench",
- "commit_sha": "85885b762cf7a5f7597160baa3fbb4818a0dec30",
- "census_commit": "9dcf1e3efb04451dd1b383a40601142cb9ab9004",
- "run_id": "49074941489",
+ "commit_sha": "ff29105bb6fe809481e821dea58fff9522e116cc",
+ "census_commit": "b47a4fcabf2668579bdd46c9eea50b1d1852eadb",
+ "run_id": "49080153577",
  "test_suite": "acceptance",
- "test_engine_version": "acceptance.py as committed at 85885b7",
+ "test_engine_version": "acceptance.py as committed at ff29105",
  "rule_version": "uc30-record/1.1",
  "execution_environment": {
   "python": "3.12.10",
@@ -13,7 +13,7 @@
  },
  "evidence_level": "E2",
  "authorization_status": "NOT_GRANTED",
- "timestamp": "2026-12-13T06:07:07+0000",
+ "timestamp": "2026-12-13T07:08:06+0000",
  "limitations": [
   "a maintainer ran this; E3 needs an outside party to repeat it and E4 needs an outside review, and the count of outside records on this bench is 0",
   "a case result says the station held, not that the check is the right check"
@@ -143,7 +143,7 @@
    "test_case_id": "lifecycle increment",
    "result": "PASS",
    "test_input_hash": "sha256:70b5bc23c0ebf80acfd69e0e936ace4f6b9bc13de1e4a3b5d642e702b117a4e2",
-   "test_output_hash": "sha256:92b7a0ddf6c738923df2739f19d0c061adff9fb837869e4f694da291afc82bdd",
+   "test_output_hash": "sha256:ef116d4daedbe1430d6ba56df83d0d230c5bc6fedf36d606eb4766012c189605",
    "limitations": []
   },
   {
@@ -262,14 +262,14 @@
    "test_case_id": "a report can be corrected without erasing it",
    "result": "PASS",
    "test_input_hash": "sha256:430601302e8bee874ed379a61a1fcec9ec54d0308326b81a33413fb099b107ea",
-   "test_output_hash": "sha256:92b7a0ddf6c738923df2739f19d0c061adff9fb837869e4f694da291afc82bdd",
+   "test_output_hash": "sha256:ef116d4daedbe1430d6ba56df83d0d230c5bc6fedf36d606eb4766012c189605",
    "limitations": []
   },
   {
    "test_case_id": "audit describes the run",
    "result": "PASS",
    "test_input_hash": "sha256:07e66186940241b7b4b3980ceeed81a85773c1bd3e9888e015e511d8cbba6af9",
-   "test_output_hash": "sha256:16eb1e77d30658ab25bfc0c2e8544c07f3d09a6bb88a2bf8ef9bb9146dbb8175",
+   "test_output_hash": "sha256:1badbdac08ec49443e5a9c22a5e3e81ba942fa6eb7612b624b77614ee5ba3482",
    "limitations": []
   },
   {
@@ -388,7 +388,7 @@
    "test_case_id": "a report must name the commit it ran on",
    "result": "PASS",
    "test_input_hash": "sha256:c46d7e0fd0649f535e4d7f4730820d5e35c4891d6ac9efa0b04feb161ce99863",
-   "test_output_hash": "sha256:b8ba0cd3262be7bd6f106e5564dee9bf99f76a326d26b8f22f782e6a1223acbd",
+   "test_output_hash": "sha256:7e191100fe668c46c6cc61d90dec5411133c5e326cf2a25a28ba5c4908902f83",
    "limitations": []
   },
   {
@@ -507,7 +507,7 @@
    "test_case_id": "a citation is a claim with a time on it",
    "result": "PASS",
    "test_input_hash": "sha256:e0af7948529436b56a86786675705782dd55fcf31f9c10ae6f4c594c6da7db2b",
-   "test_output_hash": "sha256:0c37bb58e048a0adaba1f271a2be5036c0a8156129cefd62a0c3a6d9f5fa445d",
+   "test_output_hash": "sha256:8295772ac7300395d5b5a2585ed4c4ec2d1171a931bf4b09eae8a70d15256bca",
    "limitations": []
   },
   {
@@ -535,7 +535,7 @@
    "test_case_id": "an age can be recomputed, and the count it cannot reach is printed",
    "result": "PASS",
    "test_input_hash": "sha256:d3262d3c4e47ee8626134c60eb34a390a188b3db1003021acd6a2493f7fb65b9",
-   "test_output_hash": "sha256:7881b255f9daf1486ba033d57c55155c7c14266a2287bce7f9ecd07bfd9270f5",
+   "test_output_hash": "sha256:79877fc30f1f9f9a85276e410a3ab29ca202b26f3d6c5ca80b7a94c897e9914a",
    "limitations": []
   },
   {
