@@ -8363,6 +8363,27 @@
           "why": "first binding for R158: preflight reads binding.rules and names the moved rule file instead of printing two version numbers"
         }
       ]
+    },
+    {
+      "id": "R159",
+      "outcome": "O4",
+      "deliverable": "preflight.py",
+      "command": "python3 preflight.py --check",
+      "requirement": "Round 104 could name the rule file that moved and could not say whether anyone had answered for it: a move named by two digests is visible but unexplained. This tree already keeps written reasons in governance/rule_changes.json, and the requirements file was not in it -- so a row could be added to the bar the tree judges by without a single line saying why. Round 105 reads the register beside the drift: for each moved rule file it prints either 'the move is registered as RC-nnnn' when the tree's bytes are the bytes the newest entry records, or 'no governance entry records these bytes' with both digests, or 'no governance entry covers it at all'. The requirements file is itself now a declared rule with RC-0002 as its starting point, so any later move needs its own entry and governance/rule_changes.py --check refuses the file until it has one.",
+      "review_scope": "selftest 31/31 (was 26): the newest entry for a path is the one that speaks; a move whose bytes are the registered bytes is named by entry id; a move whose bytes no entry records is refused in those words with both digests; a moved file the register never governs says nobody has written down why; no drift says nothing about registration. The register's own self-test grew by two: a rule declared later may start from nothing once, and the same rule starting from nothing twice is refused.",
+      "task": "say whether a named move was answered for, not only that it happened",
+      "status": "done",
+      "verdict": "UNVERIFIED",
+      "verification_method": "own run, single operator, this machine: preflight selftest 31/31, the register's self-test with the two new cases, and the tree's own report read against a register that now declares the requirements file",
+      "verified_on": null,
+      "reviewed_on": "2026-12-13",
+      "sha256": null,
+      "history": [
+        {
+          "on": "2026-12-13",
+          "why": "registered with the three readings (registered by id, bytes not recorded, path never governed) and the register change that makes the requirements file a governed rule"
+        }
+      ]
     }
   ],
   "verdicts": [

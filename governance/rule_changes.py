@@ -83,8 +83,11 @@ def problems(doc):
         if a is not None and not (b > a):
             bad.append("entry %d: %s -> %s does not climb; a rule that goes backwards is a rule "
                        "edited to fit a result" % (i, e.get("from"), e.get("to")))
-        if e.get("from") is None and i != 1:
-            bad.append("entry %d: only the first entry may start from nothing" % i)
+        if e.get("from") is None and seen.get(name) is not None:
+            # Round 105: the register may hold more than one rule, and a rule added later legitimately
+            # starts from nothing in the middle of the file. What must not happen is a rule starting from
+            # nothing a second time -- that is a rule edited to forget where it was.
+            bad.append("entry %d: %r starts from nothing a second time" % (i, name))
         if seen.get(name) and a is not None and seen[name] != e.get("from"):
             bad.append("entry %d: %r jumps from %s, but the last entry left it at %s"
                        % (i, name, e.get("from"), seen[name]))
@@ -153,6 +156,32 @@ def selftest():
         m["entries"][-1]["rules_sha256"] = "0" * 64
 
     checks.append(("a digest that does not match the rule file is refused", mutated(bad_sha) != []))
+
+    # Round 105: a second rule may start from nothing once, and only once.
+    def second_rule(m):
+        m["rules"]["second"] = {"path": "requirements/requirements.json", "semantics": "orb-req/1",
+                                "version": "1.0.0", "decides": "which outcomes the tree promises"}
+        m["entries"].append({"id": "RC-9002", "on": "2026-12-13", "rule": "second", "from": None,
+                             "to": "1.0.0", "semantics": "orb-req/1",
+                             "rules_sha256": digest("requirements/requirements.json"),
+                             "why": "a rule declared later has no earlier version to climb from, and "
+                                    "inventing one would be a history nobody kept",
+                             "affects": ["none"], "verdict_changes": [], "approved_by": "maintainer",
+                             "basis": "the gate this round adds: the requirements file is a rule too"})
+
+    checks.append(("a rule declared later may start from nothing, once", mutated(second_rule) == []))
+
+    def second_start(m):
+        second_rule(m)
+        m["entries"].append({"id": "RC-9003", "on": "2026-12-13", "rule": "second", "from": None,
+                             "to": "1.0.1", "semantics": "orb-req/1",
+                             "rules_sha256": digest("requirements/requirements.json"),
+                             "why": "starting from nothing a second time is a rule that forgot where it was",
+                             "affects": ["none"], "verdict_changes": [], "approved_by": "maintainer",
+                             "basis": "selftest fixture"})
+
+    checks.append(("the same rule starting from nothing twice is refused",
+                   mutated(second_start) != []))
 
     ok = all(v for _, v in checks)
     for n, v in checks:

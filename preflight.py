@@ -133,6 +133,51 @@ def rules_problems(report, here=None, here_rows=None):
     return bad, said, here, drift
 
 
+def registered_moves(doc=None, root=None):
+    """Round 105: for each governed rule path, the id and digest of the newest entry that records it.
+
+    A move named by a digest is visible but not explained. `governance/rule_changes.json` is where this
+    project writes reasons down, so a moved rule file whose current bytes are not the bytes of the newest
+    entry for that path is a bar raised where nobody wrote it down -- round 104 could see that move and
+    could not say whether anyone had answered for it.
+    """
+    root = root or HERE
+    if doc is None:
+        try:
+            doc = json.loads((root / "governance" / "rule_changes.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return {}
+    out = {}
+    for name, rule in (doc.get("rules") or {}).items():
+        path = (rule or {}).get("path")
+        if not path:
+            continue
+        entries = [e for e in (doc.get("entries") or []) if isinstance(e, dict) and e.get("rule") == name]
+        if not entries:
+            continue
+        last = entries[-1]
+        out[path] = {"rule": name, "entry": last.get("id"), "sha256": last.get("rules_sha256")}
+    return out
+
+
+def registration_sentence(drift, registered):
+    """Round 105: say, per moved file, whether a written reason already covers the bytes now in the tree."""
+    if not drift:
+        return ""
+    parts = []
+    for path, _said, here_sha in drift:
+        rec = registered.get(path)
+        if rec and rec.get("sha256") == here_sha:
+            parts.append("%s moved and the move is registered as %s" % (path, rec.get("entry")))
+        elif rec:
+            parts.append("%s moved and no governance entry records these bytes: %s carries %s, the tree hashes %s"
+                         % (path, rec.get("entry"), str(rec.get("sha256"))[:12], str(here_sha)[:12]))
+        else:
+            parts.append("%s moved and no governance entry covers it at all, so nobody has written down why"
+                         % path)
+    return "; ".join(parts)
+
+
 def drift_sentence(drift, here_rows):
     """One line naming the files that moved, with the two digests for each -- the round 104 answer."""
     if not drift:
@@ -313,6 +358,9 @@ def main(argv=None):
         " -- the rules moved, so these numbers answer an older battery and a re-run is owed")
     if drift:
         tail += "; " + drift_sentence(drift, here_rows)
+        registration = registration_sentence(drift, registered_moves())
+        if registration:
+            tail += "; " + registration
     print("%s answers %d of the %d station(s) a CI run asks, in a report written by run %s; "
           "%d registered as waiting on the next run; %d local-only station(s) are outside the "
           "comparison; 0 problem(s); the report was measured under %s and this tree asks %s%s"
@@ -460,6 +508,26 @@ def selftest():
         oldstyle = dict(rows_ok, binding={"rule_version": here_ver})
         check("a report from before the rows existed is compared by version and not refused for missing rows",
               rules_problems(oldstyle, here_ver, here_rows)[0] == [])
+
+        # Round 105: a move named by a digest is visible; whether anyone answered for it is a second
+        # question, and the governance register is where this project answers it.
+        doc = {"rules": {"requirements": {"path": "requirements/requirements.json"}},
+               "entries": [{"id": "RC-0002", "rule": "requirements", "rules_sha256": "b" * 64}]}
+        reg = registered_moves(doc)
+        check("the newest governance entry for a rule path is the one that speaks for it",
+              reg.get("requirements/requirements.json", {}).get("entry") == "RC-0002")
+        mine = [("requirements/requirements.json", "d" * 64, "b" * 64)]
+        check("a move whose bytes are the registered bytes says the move is registered, by id",
+              "the move is registered as RC-0002" in registration_sentence(mine, reg))
+        unreg = [("requirements/requirements.json", "d" * 64, "e" * 64)]
+        check("a move whose bytes no entry records says so, with both digests",
+              "no governance entry records these bytes" in registration_sentence(unreg, reg)
+              and "eeeeeeeeeeee" in registration_sentence(unreg, reg))
+        check("a moved file the register never governs says nobody has written down why",
+              "no governance entry covers it at all" in
+              registration_sentence([("acceptance.py", "d" * 64, "f" * 64)], reg))
+        check("no drift means nothing is said about registration",
+              registration_sentence([], reg) == "")
     finally:
         try:
             src.unlink()

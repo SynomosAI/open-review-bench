@@ -1,27 +1,67 @@
 {
- "note": "Every change to a rule this project judges by, with the digest of the rule file as it stood after the change. A rule is code: uc30/check_uc30.py decides what a record means, and reports/report.py copies its semantics id into every report. If the file can change without an entry here, a report signed last month is being compared against a bar nobody wrote down. The register starts at 1.1.0 because earlier versions were not kept; saying that is more useful than inventing a history for them.",
- "rules": {
-  "uc30": {
-   "path": "uc30/check_uc30.py",
-   "semantics": "uc30-record/1.1",
-   "version": "1.1.0",
-   "decides": "what counts as a pass for a uc30 record: structure, registry root, duplicate items, inclusion proof, claim mapping, state version, ordering"
-  }
- },
- "entries": [
-  {
-   "id": "RC-0001",
-   "on": "2026-12-06",
-   "rule": "uc30",
-   "from": null,
-   "to": "1.1.0",
-   "semantics": "uc30-record/1.1",
-   "rules_sha256": "08218a73b67b05944807f88c6403bfb9d07f0d1f80c6f8807e84d743a22b29c8",
-   "why": "first entry: the register begins here, and earlier versions of this checker were not kept, so their digests cannot be recovered and will not be guessed",
-   "affects": ["ORB-REPORT-0001"],
-   "verdict_changes": [],
-   "approved_by": "maintainer, single signer",
-   "basis": "the checker and the report already carried uc30-record/1.1 before this register existed; this entry records what was already true rather than changing it"
-  }
- ]
+  "note": "Every change to a rule this project judges by, with the digest of the rule file as it stood after the change. A rule is code: uc30/check_uc30.py decides what a record means, and reports/report.py copies its semantics id into every report. If the file can change without an entry here, a report signed last month is being compared against a bar nobody wrote down. The register starts at 1.1.0 because earlier versions were not kept; saying that is more useful than inventing a history for them. Round 105 adds the requirements file to the register: it decides what the tree promises, so a row added there without an entry is a bar raised where nobody wrote it down.",
+  "rules": {
+    "uc30": {
+      "path": "uc30/check_uc30.py",
+      "semantics": "uc30-record/1.1",
+      "version": "1.1.0",
+      "decides": "what counts as a pass for a uc30 record: structure, registry root, duplicate items, inclusion proof, claim mapping, state version, ordering"
+    },
+    "requirements": {
+      "path": "requirements/requirements.json",
+      "semantics": "orb-requirements/1",
+      "version": "1.1.0",
+      "decides": "which outcomes the tree promises and which file answers each of them: the rows a report's numbers are read against, and the file that moved under the report in the tree when the drift sentence named it"
+    }
+  },
+  "entries": [
+    {
+      "id": "RC-0001",
+      "on": "2026-12-06",
+      "rule": "uc30",
+      "from": null,
+      "to": "1.1.0",
+      "semantics": "uc30-record/1.1",
+      "rules_sha256": "08218a73b67b05944807f88c6403bfb9d07f0d1f80c6f8807e84d743a22b29c8",
+      "why": "first entry: the register begins here, and earlier versions of this checker were not kept, so their digests cannot be recovered and will not be guessed",
+      "affects": [
+        "ORB-REPORT-0001"
+      ],
+      "verdict_changes": [],
+      "approved_by": "maintainer, single signer",
+      "basis": "the checker and the report already carried uc30-record/1.1 before this register existed; this entry records what was already true rather than changing it"
+    },
+    {
+      "id": "RC-0002",
+      "on": "2026-12-13",
+      "rule": "requirements",
+      "from": null,
+      "to": "1.0.0",
+      "semantics": "orb-requirements/1",
+      "rules_sha256": "d0eb706a0a495ff02c0fb229b450e74bfbb6bb87865aa1ea14d80d6ba9abf041",
+      "why": "the requirements file is a rule this project judges by and it was never in the register, so any row could be added to it without a written reason: round 104 caught exactly that, as an unregistered move named by a digest. From here the file's bytes must be recorded here or the register refuses",
+      "affects": [
+        "none"
+      ],
+      "verdict_changes": [],
+      "approved_by": "maintainer, single signer",
+      "basis": "no report moved: the rows added since the last census (R157, R158) were added with their own history lines, and no report's verdicts were re-read on account of them; this entry registers the file's current bytes as the starting point, and every later move needs its own entry"
+    },
+    {
+      "id": "RC-0003",
+      "on": "2026-12-13",
+      "rule": "requirements",
+      "from": "1.0.0",
+      "to": "1.1.0",
+      "semantics": "orb-requirements/1",
+      "rules_sha256": "e1cba06d08ab0999123ad8b7112d4bf7a9e58fc2d19dfe25a97451feec875552",
+      "why": "R159 was added to the requirements file, and the file it was added to is now a governed rule, so the row that raised the bar had to be answered for in the same round it was raised",
+      "affects": [
+        "ORB-REPORT-0001"
+      ],
+      "verdict_changes": [],
+      "approved_by": "maintainer, single signer",
+      "basis": "the report in the tree is answered against the rows that existed when it was made; R159 adds a reading rather than removing one, so no case changed verdict, and the report is re-made this round from the new run so the row count behind it is current"
+    }
+  ]
 }
