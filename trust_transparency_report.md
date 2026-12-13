@@ -371,8 +371,9 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 309 | 2026-12-13T02:14:29+0800 | republished | `sha256:bd6196612c4b` | the report was remade because the two stations the tree now asks had no case in it; the by |
 | 310 | 2026-12-13T04:17:37+0800 | republished | `sha256:cfd835ec8c16` | round 103: the report is re-made from the run of the commit this round pushes (49020455913 |
 | 311 | 2026-12-13T05:29:25+0800 | republished | `sha256:0f358444b796` | the bytes were measured under this tree's rules but by a run of an earlier commit; this ro |
+| 312 | 2026-12-13T10:52:22+0800 | republished | `sha256:fa87089851fc` | the report in the tree now answers run 49058130301 |
 
-311 events, 311 of them publications. A publication without a reason is refused by
+312 events, 312 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections
