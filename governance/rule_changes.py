@@ -264,6 +264,74 @@ def newest_line_problems(root=None):
     return []
 
 
+def report_count_problems(root=None):
+    """Round 113: the number the report prints is checked against the run that produced it.
+
+    Round 112 compared the log with the file. The file itself was still testimony about itself: it says
+    `summary: PASS` and carries 73 cases, and nothing in the tree compared either of those with the run it
+    names. A report that calls one case FAIL and still says PASS is a report whose summary is a mood. So:
+    the report's case count must equal the total the run computed, its PASS count must equal the run's
+    `passed`, and its summary word must agree with that count -- all three read from
+    `acceptance_report.json`, which is the run's own arithmetic, not the report's.
+
+    When the two name different runs there is nothing to compare, and saying so is the answer: a count from
+    another run is the count of another run.
+    """
+    rows = []
+    for line in _grab("reports/lifecycle.jsonl", root).splitlines():
+        if line.strip():
+            try:
+                rows.append(json.loads(line))
+            except ValueError:
+                pass
+    if not rows:
+        return []
+    newest = max(rows, key=lambda r: r.get("seq", 0))
+    rid = str(newest.get("report_id") or "")
+    try:
+        rep = json.loads(_grab("reports/" + rid + ".json", root))
+    except ValueError:
+        return []
+    if not isinstance(rep, dict):
+        return []
+    try:
+        run = json.loads(_grab("acceptance_report.json", root))
+    except ValueError:
+        return ["%s names run %s and there is no acceptance report in this tree to hold that run's count"
+                % (rid or "the newest report", str(rep.get("run_id") or "?"))]
+    if not isinstance(run, dict):
+        return []
+    mine = str(rep.get("run_id") or "")
+    theirs = str((run.get("binding") or {}).get("run_id") or "")
+    if not theirs:
+        return ["the acceptance report in this tree names no run, so %s's count cannot be held against one"
+                % (rid or "the report")]
+    if mine != theirs:
+        return ["%s names run %s and the acceptance report in this tree is run %s -- a count taken from "
+                "another run is the count of another run" % (rid or "the report", mine or "?", theirs)]
+
+    cases = [c for c in (rep.get("cases") or []) if isinstance(c, dict)]
+    out = []
+    total = run.get("total")
+    passed = run.get("passed")
+    if isinstance(total, int) and len(cases) != total:
+        out.append("%s carries %d case(s) and run %s ran %d station(s) -- the report's count is not the "
+                   "run's count" % (rid, len(cases), theirs, total))
+    got_pass = sum(1 for c in cases if str(c.get("result")).upper() == "PASS")
+    if isinstance(passed, int) and got_pass != passed:
+        out.append("%s calls %d of its %d case(s) PASS and run %s says %d passed -- one of the two counts "
+                   "was written by hand" % (rid, got_pass, len(cases), theirs, passed))
+    summary = str(rep.get("summary") or "").upper()
+    if isinstance(passed, int) and isinstance(total, int):
+        if summary == "PASS" and got_pass != total:
+            out.append("%s says PASS in summary and calls %d of %d case(s) PASS: the word is ahead of the "
+                       "count it stands for" % (rid, got_pass, total))
+        if summary and summary != "PASS" and got_pass == total:
+            out.append("%s says %s in summary and every one of its %d case(s) passed: the word is behind "
+                       "the count it stands for" % (rid, summary, total))
+    return out
+
+
 def problems(doc):
     """Every way this register can be wrong, in the order a reader would hit them."""
     bad = []
@@ -341,6 +409,7 @@ def problems(doc):
         if changed and len(changed) != len(set(changed)):
             bad.append("entry %d: verdict_changes repeats a case" % i)
     bad.extend(newest_line_problems())
+    bad.extend(report_count_problems())
     return bad
 
 
@@ -388,6 +457,79 @@ def selftest():
             shutil.rmtree(tmp, ignore_errors=True)
     except (OSError, ValueError, KeyError):
         checks.append(("a newest line that names bytes the tree does not hold is refused", False))
+
+    # Round 113: the report's own numbers, held against the run's own arithmetic.
+    checks.append(("the report's case count, PASS count and summary word are the run's numbers",
+                   report_count_problems() == []))
+
+    # The negative half: one case flipped to FAIL in a copy of the tree must be caught -- by the count.
+    try:
+        import shutil
+        import tempfile
+
+        tmp = tempfile.mkdtemp(prefix="orb-counts-")
+        try:
+            os.makedirs(os.path.join(tmp, "reports"))
+            rows = []
+            for line in _grab("reports/lifecycle.jsonl").splitlines():
+                if line.strip():
+                    rows.append(json.loads(line))
+            newest = max(rows, key=lambda r: r.get("seq", 0))
+            rid = str(newest["report_id"])
+            rep = json.loads(_grab("reports/" + rid + ".json"))
+            flipped = False
+            for c in rep.get("cases", []):
+                if str(c.get("result")).upper() == "PASS":
+                    c["result"] = "FAIL"
+                    flipped = True
+                    break
+            with open(os.path.join(tmp, "reports", rid + ".json"), "w", encoding="utf-8",
+                      newline="\n") as f:
+                f.write(json.dumps(rep, ensure_ascii=False, indent=2) + "\n")
+            shutil.copyfile(os.path.join(ROOT, "reports", "lifecycle.jsonl"),
+                            os.path.join(tmp, "reports", "lifecycle.jsonl"))
+            shutil.copyfile(os.path.join(ROOT, "acceptance_report.json"),
+                            os.path.join(tmp, "acceptance_report.json"))
+            checks.append(("a report that calls one case FAIL and still counts the run's passes is refused",
+                           flipped and any("one of the two counts was written by hand" in p
+                                           for p in report_count_problems(tmp))))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    except (OSError, ValueError, KeyError):
+        checks.append(("a report that calls one case FAIL and still counts the run's passes is refused",
+                       False))
+
+    # And the case the round is careful about: a report of another run cannot be held against this one.
+    try:
+        import shutil
+        import tempfile
+
+        tmp = tempfile.mkdtemp(prefix="orb-other-run-")
+        try:
+            os.makedirs(os.path.join(tmp, "reports"))
+            rows = []
+            for line in _grab("reports/lifecycle.jsonl").splitlines():
+                if line.strip():
+                    rows.append(json.loads(line))
+            newest = max(rows, key=lambda r: r.get("seq", 0))
+            rid = str(newest["report_id"])
+            rep = json.loads(_grab("reports/" + rid + ".json"))
+            rep["run_id"] = "0"
+            with open(os.path.join(tmp, "reports", rid + ".json"), "w", encoding="utf-8",
+                      newline="\n") as f:
+                f.write(json.dumps(rep, ensure_ascii=False, indent=2) + "\n")
+            shutil.copyfile(os.path.join(ROOT, "reports", "lifecycle.jsonl"),
+                            os.path.join(tmp, "reports", "lifecycle.jsonl"))
+            shutil.copyfile(os.path.join(ROOT, "acceptance_report.json"),
+                            os.path.join(tmp, "acceptance_report.json"))
+            checks.append(("a report naming a run this tree does not hold the count of is refused by name",
+                           any("is the count of another run" in p
+                               for p in report_count_problems(tmp))))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    except (OSError, ValueError, KeyError):
+        checks.append(("a report naming a run this tree does not hold the count of is refused by name",
+                       False))
 
     def omit_last(m):
         m["entries"] = m["entries"][:-1]

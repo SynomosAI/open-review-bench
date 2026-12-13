@@ -382,6 +382,11 @@ GRANDFATHERED = {
          "report file, computed on the spot. That comparison can only run against bytes that have stopped "
          "moving, which is why it belongs to the same order -- and why touching the rule still costs two "
          "censuses, since the report can only be rebuilt after the run, and the census after the report",
+    113: "the ninth round in a row to freeze twice, and the shortest yet: the same order, one notch further. "
+         "Round 112 held the log against the file; round 113 holds the file against the run -- the case "
+         "count, the PASS count and the summary word must be the numbers `acceptance_report.json` computed. "
+         "Still two censuses, because a report can only be rebuilt after the run and a census after the "
+         "report; the order is the cost now, not the decision",
 }
 
 # A second table, for the other gate. The census table above excuses a round that froze twice; this one

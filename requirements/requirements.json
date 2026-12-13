@@ -9097,6 +9097,27 @@
           "why": "round 112 compares the newest lifecycle line with the report file it describes, adds R166 and GRANDFATHERED[112], and grows the self-tests to 26"
         }
       ]
+    },
+    {
+      "id": "R167",
+      "outcome": "O4",
+      "deliverable": "governance/rule_changes.py",
+      "command": "python3 governance/rule_changes.py --check",
+      "requirement": "Round 112 compared the log with the file, and the file was still testimony about itself: it says `summary: PASS` and carries 73 cases, and nothing in the tree held either of those against the run it names. Round 113 puts the second comparison in. The report's case count must equal the total the run computed, its PASS count must equal the run's `passed`, and its summary word must agree with that count, all three read from `acceptance_report.json`. When the report and the run in the tree name different runs there is nothing to compare, and that is said by name rather than passed over: a count taken from another run is the count of another run.",
+      "review_scope": "selftest 26 -> 29: the three counts of this tree must be the run's own (they are: 73 cases, 73 PASS, summary PASS, run 49080153577); a scratch copy of the tree with one case flipped to FAIL is refused because one of the two counts was written by hand; a scratch copy whose report names run 0 is refused because a count from another run is the count of another run. Every negative case is built in a temporary directory, so the tree under test is copied, doctored and judged, never edited.",
+      "task": "hold the number a report prints against the arithmetic of the run that produced it, not against its own prose",
+      "status": "met",
+      "verdict": "UNVERIFIED",
+      "verification_method": "governance/rule_changes.py --check reads acceptance_report.json and the newest report, and compares the three counts; --selftest builds each disagreement in a copy of the tree",
+      "verified_on": "2026-12-13",
+      "reviewed_on": "2026-12-13",
+      "sha256": "",
+      "history": [
+        {
+          "on": "2026-12-13",
+          "why": "registered at the end of round 112, which compared the log with the file and left the file's own numbers held by nobody"
+        }
+      ]
     }
   ],
   "verdicts": [
