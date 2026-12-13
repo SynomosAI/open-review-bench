@@ -1,6 +1,6 @@
 # Test results
 
-Read from `acceptance_report.json` at 2026-12-13T04:34:37+0000; commit `383f095` as frozen in `publish/inventory.json`.
+Read from `acceptance_report.json` at 2026-12-13T04:34:37+0000; commit `80d88fd` as frozen in `publish/inventory.json`.
 
 | # | station | verdict | detail |
 |---|---|---|---|

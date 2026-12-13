@@ -10,7 +10,7 @@
     "requirements": {
       "path": "requirements/requirements.json",
       "semantics": "orb-requirements/1",
-      "version": "1.1.9",
+      "version": "1.1.10",
       "decides": "which outcomes the tree promises and which file answers each of them: the rows a report's numbers are read against, and the file that moved under the report in the tree when the drift sentence named it"
     },
     "register": {
@@ -293,6 +293,27 @@
       "verdict_changes": [],
       "approved_by": "maintainer, single signer",
       "basis": "a re-binding records the file a row watches; it cannot change what any station decides, and the loop rows it touches are read by no station"
+    },
+    {
+      "id": "RC-0014",
+      "on": "2026-12-13",
+      "rule": "requirements",
+      "from": "1.1.9",
+      "to": "1.1.10",
+      "semantics": "orb-requirements/1",
+      "rules_sha256": "9c46d24893b6e1899946e28b236cef9d0ff92dc99eb35666337a6b9f2b2f022e",
+      "reading": {
+        "kind": "report",
+        "id": "0dcb83e3ca2f",
+        "says": "lifecycle seq 313 holds these bytes, the report the tree carried when the rule changed"
+      },
+      "why": "R163 is registered and thirteen sentences were rewritten to carry a figure their own citation holds; the check that enforces it also refused two of the rewritten sentences before they were committed, which is the only evidence this round can offer that the gate is not decorative",
+      "affects": [
+        "none"
+      ],
+      "verdict_changes": [],
+      "approved_by": "maintainer, single signer",
+      "basis": "a reading sentence is checked against bytes the register already holds; no station reads the register, so no verdict moves"
     }
   ]
 }
