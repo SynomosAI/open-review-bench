@@ -27,14 +27,14 @@
   {
    "role": "input",
    "path": "requirements/requirements.json",
-   "sha256": "026c17f41f000d5fc6e91d073468aa720f3db7d137363e44cb194c98f620fd4e",
-   "bytes": 717589
+   "sha256": "567979fefc076c2e3a115635ab5375139d6e78779dac2a99832a0c8ee9e6cf4b",
+   "bytes": 718101
   },
   {
    "role": "input",
    "path": "governance/rule_changes.json",
-   "sha256": "2dac211f5af721a4ff2993e94aeb0c16ad85a46f2202cfe843b1a4da8adc580c",
-   "bytes": 9122
+   "sha256": "256203145627503d35e7385a3212195098af02bdbf5c2ac1cf6f591f14a8d149",
+   "bytes": 10095
   },
   {
    "role": "input",
@@ -45,13 +45,13 @@
   {
    "role": "input",
    "path": "interop/engines/foreign-minimal.json",
-   "sha256": "5829002cd46aee4257d8bdfcd8a2a2caf24ddfc4ab5eb8bc03a7ca4f63cd464a",
+   "sha256": "278f28f53a4c520e9cddb698cfecac7d94156f4985738ced93d4374fdeb023a0",
    "bytes": 2158
   },
   {
    "role": "input",
    "path": "interop/engines/orb-adapter.json",
-   "sha256": "84ed8f4cdc0a242deba70a6e5382475f596466619143a201ebc68b4a83e5a9f1",
+   "sha256": "4266cfa09496bbc772037c7ca2a5977715db30895f4ac5f8b91e56606977062d",
    "bytes": 2581
   },
   {
@@ -117,25 +117,25 @@
   {
    "role": "output",
    "path": "diagnose/self_diagnosis_report.json",
-   "sha256": "13840493ab4650979a205d220f849fb56beb5bc2126de66f51184ade933666ff",
+   "sha256": "0833dbbf8545da9cf18d5caadce28124ccf22715971c6fa20936ba332523aef3",
    "bytes": 4329
   },
   {
    "role": "output",
    "path": "diagnose/self_diagnosis_report.md",
-   "sha256": "c17423ae3c8b11598b706a68fc5d93ccd87b76cb8cbf4e2854056d9891f45c39",
+   "sha256": "31f5b1dfbe12f3526fb82756a94bda15de2b9c0ecfd9f5253cbf5814adf15e2b",
    "bytes": 1681
   },
   {
    "role": "output",
    "path": "diagnose/capability_gap_registry.json",
-   "sha256": "04cad649206d060acd324425a6752db64516d96d4e7b118bd0f2d6a98978175f",
+   "sha256": "9a8e705ea81e8c15f84eb9bc3a59751ec55b34fa97e836cf7c8cef6149d5f353",
    "bytes": 827
   },
   {
    "role": "output",
    "path": "interop/merged.json",
-   "sha256": "7cf7d777af02857ff73b831ab912f91be39478fa76d03aee363076594ac73de6",
+   "sha256": "0839540e69211340daf208e2cdd003fe4cd706cbd90e17311f0c90a7e985755f",
    "bytes": 344
   },
   {
@@ -193,5 +193,5 @@
    "bytes": 30008
   }
  ],
- "manifest_digest": "sha256:0e69c887fdc88b16"
+ "manifest_digest": "sha256:cb8c510725d7cc4c"
 }

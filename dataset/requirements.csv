@@ -40,7 +40,7 @@ R38,ip/ip.py,e01e607b812b28beeb6feb11e58b22c50d76be88bec628df4ea60f56d4b45e71,UN
 R39,spec/master_spec.py,3ba7bc8276ca05e345b875b480446b582b9caeed359425ce6d90edf949c8c371,UNVERIFIED,python spec/master_spec.py --check
 R40,offline_verifier/verify.py,bbf4bcb0a11a4820233dc11d7609039c645ee2151c91440e0942d2a8c65ee330,UNVERIFIED,python offline_verifier/verify.py --report reports/ORB-REPORT-0001.json --key trust/keys/report-signing-2026.pub.pem
 R41,trust/keys/revocations.json,c02fd2d2d100271474cd4132bf942ff5d1563f1daf114da643af4e3b23c3ec69,UNVERIFIED,python reports/sign.py --verify reports/ORB-REPORT-0001.json
-R42,governance/rule_changes.py,9e2fe131e2d0a2fab76e04f9edb0bc97f8f811ca4541f3131d98460b7a845d67,UNVERIFIED,python governance/rule_changes.py --check
+R42,governance/rule_changes.py,4ce04f3aaa537a0da1d3ff616e7f13514d3bfeb2b05281fe44c17b523675bf06,UNVERIFIED,python governance/rule_changes.py --check
 R43,supply/supply.py,39be4116940a5e95047e5c519b693ac1c952402b94ce69746d72d40855cb95bf,UNVERIFIED,python supply/supply.py --check
 R44,exit/v21.py,b9d29f71e0deb539aa0d1f243854cb70f0b1e4673c0156034790b4ea081324d0,UNVERIFIED,python exit/v21.py --check
 R45,interop/engine.py,f2ad6bf25c58ee452f311112c6fec3511569632c20d4b53a16459547c94ba104,UNVERIFIED,python interop/engine.py --check
@@ -158,4 +158,4 @@ R156,stations/carry.py,589627e4eb1a41ec5dbb162f0f9a13e3a7d9146c2aa21a0f74db7fd82
 R157,preflight.py,68b1f5d8c7cf8aa8f5f1aea18bb6b1e5ebdf07c5dc9ef843805b639dc33c7f55,UNVERIFIED,python3 preflight.py --check
 R158,preflight.py,68b1f5d8c7cf8aa8f5f1aea18bb6b1e5ebdf07c5dc9ef843805b639dc33c7f55,UNVERIFIED,python3 preflight.py --check
 R159,preflight.py,68b1f5d8c7cf8aa8f5f1aea18bb6b1e5ebdf07c5dc9ef843805b639dc33c7f55,UNVERIFIED,python3 preflight.py --check
-R160,governance/rule_changes.py,9e2fe131e2d0a2fab76e04f9edb0bc97f8f811ca4541f3131d98460b7a845d67,UNVERIFIED,python3 governance/rule_changes.py --check
+R160,governance/rule_changes.py,4ce04f3aaa537a0da1d3ff616e7f13514d3bfeb2b05281fe44c17b523675bf06,UNVERIFIED,python3 governance/rule_changes.py --check

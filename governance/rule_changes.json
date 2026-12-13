@@ -10,7 +10,7 @@
     "requirements": {
       "path": "requirements/requirements.json",
       "semantics": "orb-requirements/1",
-      "version": "1.1.4",
+      "version": "1.1.5",
       "decides": "which outcomes the tree promises and which file answers each of them: the rows a report's numbers are read against, and the file that moved under the report in the tree when the drift sentence named it"
     },
     "register": {
@@ -148,6 +148,22 @@
       "verdict_changes": [],
       "approved_by": "maintainer, single signer",
       "basis": "a census exemption cannot change a station's verdict: no station reads release/loop.py, and the exempted round is judged by the sentence written beside the exemption"
+    },
+    {
+      "id": "RC-0009",
+      "on": "2026-12-13",
+      "rule": "requirements",
+      "from": "1.1.4",
+      "to": "1.1.5",
+      "semantics": "orb-requirements/1",
+      "rules_sha256": "567979fefc076c2e3a115635ab5375139d6e78779dac2a99832a0c8ee9e6cf4b",
+      "why": "R42 and R160 are re-bound after the register's own self-checks were corrected: the first version built its fixture by adding a second 'register' rule to the committed register, and the battery refused it at the station that runs --selftest. The bar is unchanged -- same 160 requirements, same commands -- and the row that moved is R160's digest of the file it watches",
+      "affects": [
+        "none"
+      ],
+      "verdict_changes": [],
+      "approved_by": "maintainer, single signer",
+      "basis": "a corrected self-test cannot change a station's verdict: the station that failed is the one this round fixed, and it failed because the fixture was wrong, not because the reading was"
     }
   ]
 }
