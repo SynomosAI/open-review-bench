@@ -27,14 +27,14 @@
   {
    "role": "input",
    "path": "requirements/requirements.json",
-   "sha256": "9c46d24893b6e1899946e28b236cef9d0ff92dc99eb35666337a6b9f2b2f022e",
-   "bytes": 735057
+   "sha256": "bee592188ff1771f7288640c0fc4cbec4276dfb3148dc0fbe2fbb4f4c3ef93ab",
+   "bytes": 741025
   },
   {
    "role": "input",
    "path": "governance/rule_changes.json",
-   "sha256": "36049eeb162095071b8acdd5b5954f86a1dcfa6ea14690322e0e0a9a64b2b27e",
-   "bytes": 16760
+   "sha256": "a8ef342ebdecea4460d61761feb691d4df432dfcaeaa0a286a60a8ccdf035d00",
+   "bytes": 19124
   },
   {
    "role": "input",
@@ -45,13 +45,13 @@
   {
    "role": "input",
    "path": "interop/engines/foreign-minimal.json",
-   "sha256": "22a178035dcdf5270544915f761c89b8575cf1ff711e8b501cc1254dac8a8b28",
+   "sha256": "00711a8be6208a9e3d09e8526b334a8a30b829c71c52f247b8771e8007ea4d97",
    "bytes": 2158
   },
   {
    "role": "input",
    "path": "interop/engines/orb-adapter.json",
-   "sha256": "c6be46fb46b77016e4a5021774d71b24acd877a09cc23aaadeca676004b2e569",
+   "sha256": "c31a62358698c3dc8ea87946f60c5c761c5dd62a9e34c6edd04de67db9908cd2",
    "bytes": 2581
   },
   {
@@ -81,19 +81,19 @@
   {
    "role": "output",
    "path": "audit/test-results.json",
-   "sha256": "93545c7533df99bf975d5afbb9289b7ef8ede6c3a4ded07b9a4c9648ee2c3a63",
+   "sha256": "a276e16d57beda31957c111ac6838db7ce20cdf57f05bf358ad401a725c7aa9e",
    "bytes": 19324
   },
   {
    "role": "output",
    "path": "audit/test-results.md",
-   "sha256": "2b100403bdf5b6073956d2a131b2e6887a3f48db63579880880104cc355d5687",
+   "sha256": "7f80cdabc752da937edbde04a52304ecf814348d137a35d73729dda4982fab88",
    "bytes": 15131
   },
   {
    "role": "output",
    "path": "audit/environment.json",
-   "sha256": "8f32ffbe460c3cc0e80ccb12f5dd97e7402271a6bb397dbe13dbce22a5057af2",
+   "sha256": "b9db3c598c4f3252bca5d376cd021b480c3851a585dcb835b2848959b74c1b4c",
    "bytes": 326
   },
   {
@@ -105,7 +105,7 @@
   {
    "role": "output",
    "path": "audit/reproducibility-report.md",
-   "sha256": "9df7647064419c6ab27305a8aacad2858e7f32deef9ce60a16749118f743e0f0",
+   "sha256": "d1e912b5f1338396c2f3d0e5b678c9ba3759fdff6574c0908579cfe051fe78a8",
    "bytes": 1000
   },
   {
@@ -117,25 +117,25 @@
   {
    "role": "output",
    "path": "diagnose/self_diagnosis_report.json",
-   "sha256": "f1569c548746b4742d4b28aebf16c849d15601abeccf6b0bf2247f5d0aaea9bd",
+   "sha256": "813a862af6fb1022a3342cf75c5d2b910b5bb8401c5ac0acaf34bfce07bd4e6f",
    "bytes": 4329
   },
   {
    "role": "output",
    "path": "diagnose/self_diagnosis_report.md",
-   "sha256": "3ed72acb96349fe2f1a5684bfb88fdc9e2c3d3326d8ff3f2644ce000fdb51f9c",
+   "sha256": "6e2d0c90d74badcc8d05c5a61a0e54abb90e9d164a611b8293209df4122f0ec3",
    "bytes": 1681
   },
   {
    "role": "output",
    "path": "diagnose/capability_gap_registry.json",
-   "sha256": "151001c24e4708a494df1767ad292fb68b132f819a52ce2049c61940c96c6754",
+   "sha256": "aaf24ee91f3bd802da05b3d2076e6343550fff053a4044af84b0581c15fdd72d",
    "bytes": 827
   },
   {
    "role": "output",
    "path": "interop/merged.json",
-   "sha256": "ce668e7f172470bfae4a19719c6a6d0992cacda782e96161f995c98429eb7ba2",
+   "sha256": "806c8f17b5ee26c733324df6ed992d09e079c590348f9d8ed75f67be622c047c",
    "bytes": 344
   },
   {
@@ -193,5 +193,5 @@
    "bytes": 30008
   }
  ],
- "manifest_digest": "sha256:29ac2dd988601920"
+ "manifest_digest": "sha256:8b4116f661e023cc"
 }
