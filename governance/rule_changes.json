@@ -10,7 +10,7 @@
     "requirements": {
       "path": "requirements/requirements.json",
       "semantics": "orb-requirements/1",
-      "version": "1.1.6",
+      "version": "1.1.7",
       "decides": "which outcomes the tree promises and which file answers each of them: the rows a report's numbers are read against, and the file that moved under the report in the tree when the drift sentence named it"
     },
     "register": {
@@ -230,6 +230,27 @@
       "verdict_changes": [],
       "approved_by": "maintainer, single signer",
       "basis": "no station reads the requirements file, and the register's reading check inspects entries rather than verdicts, so no report's numbers can move with this entry"
+    },
+    {
+      "id": "RC-0011",
+      "on": "2026-12-13",
+      "rule": "requirements",
+      "from": "1.1.6",
+      "to": "1.1.7",
+      "semantics": "orb-requirements/1",
+      "rules_sha256": "eb9fe3d36d93cf39460abd44bf79cc1ffa81ca37ab282d8d1877cf9a8edc14bd",
+      "reading": {
+        "kind": "census",
+        "id": "v295@c4294529",
+        "says": "the frozen tree the eleven loop rows were re-bound on"
+      },
+      "why": "eleven rows bound to release/loop.py are re-bound because loop.py gains GRANDFATHERED[107]; no requirement was added, withdrawn or reworded, and the only bytes that moved are the digests those eleven rows publish",
+      "affects": [
+        "none"
+      ],
+      "verdict_changes": [],
+      "approved_by": "maintainer, single signer",
+      "basis": "a census exemption cannot move a station verdict: no station reads release/loop.py, and the exempted round is judged by the sentence beside the exemption"
     }
   ]
 }
