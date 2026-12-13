@@ -10,7 +10,7 @@
     "requirements": {
       "path": "requirements/requirements.json",
       "semantics": "orb-requirements/1",
-      "version": "1.1.5",
+      "version": "1.1.6",
       "decides": "which outcomes the tree promises and which file answers each of them: the rows a report's numbers are read against, and the file that moved under the report in the tree when the drift sentence named it"
     },
     "register": {
@@ -209,6 +209,27 @@
         "id": "v294@a773681f",
         "says": "the same frozen tree, after the corrected self-checks were committed"
       }
+    },
+    {
+      "id": "RC-0010",
+      "on": "2026-12-13",
+      "rule": "requirements",
+      "from": "1.1.5",
+      "to": "1.1.6",
+      "semantics": "orb-requirements/1",
+      "rules_sha256": "2e8bc36cd2e65f2a25ba8eece0e455c343d286329b982676fd3d8f2ad6006cbf",
+      "reading": {
+        "kind": "census",
+        "id": "v295@c4294529",
+        "says": "the frozen tree this row was added on, 794 files at c4294529"
+      },
+      "why": "R161 is registered and three rows re-bound (R42, R160, R161 itself) after the register began demanding a reading for every entry. The bar is otherwise untouched: same 161 requirements, same four outcomes, same commands. What moved is one added requirement and the digests of three rows that watch the register",
+      "affects": [
+        "none"
+      ],
+      "verdict_changes": [],
+      "approved_by": "maintainer, single signer",
+      "basis": "no station reads the requirements file, and the register's reading check inspects entries rather than verdicts, so no report's numbers can move with this entry"
     }
   ]
 }

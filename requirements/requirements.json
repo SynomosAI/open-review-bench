@@ -1916,6 +1916,10 @@
         {
           "on": "2026-12-13",
           "why": "the register's three self-checks now read the committed register instead of appending a duplicate of its own rule, which the first version did and which the battery caught at station 43"
+        },
+        {
+          "on": "2026-12-13",
+          "why": "the register now demands a reading for every entry, and checks it against an artefact in this tree rather than against the sentence's length"
         }
       ],
       "id": "R42",
@@ -1923,7 +1927,7 @@
       "requirement": "every change to a judging rule is a row: the version climbs, the digest of the rule file as it stood after the change is recorded, the reason is at least eight words, and the row names the reports and the cases it moved; the checker, the register and the report must agree on one semantics id, and a digest that no longer matches the file is refused rather than tolerated",
       "review_scope": "7 register self-checks (declared-but-unrecorded rule, backwards version, short reason, no affected set, 'none' while listing cases, digest mismatch, duplicate case id); 1 station probe on a copy whose digest has been moved, which must be refused with a reason; 3-way agreement of semantics id across checker, register and report",
       "reviewed_on": "2026-12-13",
-      "sha256": "4ce04f3aaa537a0da1d3ff616e7f13514d3bfeb2b05281fe44c17b523675bf06",
+      "sha256": "c4b4b3d085d1588b68be3ba0b6681fd8256d6b97a47e71781556d6550a356d16",
       "task": "a rule could change quietly: the checker decides what a record means, and a one-line edit to it would put a report signed last month against a bar nobody wrote down, with nothing on disk to notice",
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator"
@@ -8530,7 +8534,7 @@
       "verification_method": "governance/rule_changes.py --selftest (9/9) plus --check against the tree, and preflight.py --selftest reading the register's own entry as governed by prefix",
       "verified_on": "2026-12-13",
       "reviewed_on": "2026-12-13",
-      "sha256": "4ce04f3aaa537a0da1d3ff616e7f13514d3bfeb2b05281fe44c17b523675bf06",
+      "sha256": "c4b4b3d085d1588b68be3ba0b6681fd8256d6b97a47e71781556d6550a356d16",
       "history": [
         {
           "on": "2026-12-13",
@@ -8543,6 +8547,10 @@
         {
           "on": "2026-12-13",
           "why": "the register's three self-checks now read the committed register instead of appending a duplicate of its own rule, which the first version did and which the battery caught at station 43"
+        },
+        {
+          "on": "2026-12-13",
+          "why": "the register now demands a reading for every entry, and checks it against an artefact in this tree rather than against the sentence's length"
         }
       ],
       "why_it_matters": "a rule that governs the reasons for rule changes and cannot account for its own changes is the shortest path to a tree where every reason is technically present and none is checkable.",
@@ -8574,6 +8582,10 @@
         {
           "on": "2026-12-13",
           "why": "first binding for R161: governance/rule_changes.py gains reading_problems() and calls it for every entry inside problems()"
+        },
+        {
+          "on": "2026-12-13",
+          "why": "the register now demands a reading for every entry, and checks it against an artefact in this tree rather than against the sentence's length"
         }
       ]
     }

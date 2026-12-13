@@ -338,6 +338,14 @@ GRANDFATHERED = {
          "rules and re-chains the report pays twice, and that is a property of the design, not of this "
          "author's care. Recorded here because the exemption from the once-per-round rule is written by the "
          "party the rule gates, and a gate whose exemptions are self-written is worth what its sentences say",
+    107: "the third round in a row to freeze the census twice, v296 and then v297, and by now the table is "
+         "a price list rather than a list of accidents. Round 107 changes governance/rule_changes.py to "
+         "demand a reading for every entry, which moves the register and the requirements file; a report "
+         "measured before those bytes moved can only be replaced by a run made after them; that run needs "
+         "a pushed tree; a push needs a census at the tip; and the census hashes the tree that still holds "
+         "the old report. So the round freezes to be allowed to push, waits, carries the run, and freezes "
+         "again to ship what it carried. Recorded because the exemption is written by the party gated, and "
+         "because a reader comparing rounds 104, 106 and 107 should see one shape, not three excuses",
 }
 
 # A second table, for the other gate. The census table above excuses a round that froze twice; this one

@@ -3573,3 +3573,43 @@ report. So a round that moves the rules and then re-chains the report pays for t
 this and was flagged; round 106 pays it again and writes the second one down in `release/loop.py`
 (`GRANDFATHERED[106]`) rather than letting the gate go quiet. A gate whose exemptions are written by the party
 it gates is worth exactly as much as the sentence attached -- which is the same limit this round is about.
+
+## Round 107 — the reason must name the reading it rests on
+
+Round 105 gave every rule move a written reason and round 106 made the register answer for itself, and
+neither looked at the reason's *content*. The only test was length: eight words. Eight words are cheap. A
+person can write them having opened nothing, and the register would file that sentence beside entries
+written by somebody who had the run, the report and the frozen tree in front of them. Both look the same in
+the file, and the file is what a reader gets.
+
+So every entry now carries a `reading`: a kind, an id, and one clause saying what the reading showed. Four
+kinds, each resolved against an artefact in this tree rather than against the writer's word:
+
+| kind | id looks like | what `--check` does |
+| --- | --- | --- |
+| `report` | `cfd835ec8c16` | looks for those bytes in `reports/lifecycle.jsonl` |
+| `census` | `v295@c4294529` | looks for version 295 at commit c4294529 in `publish/ledger.jsonl` |
+| `run` | `49058130301` | looks for the id in the acceptance report or an `outward/*.jsonl` log |
+| `file` | `preflight.py@68b1f5d8c7cf` | hashes the file and compares |
+
+An entry naming `run 99999999999` is refused by name: `no log in this tree mentions that run`. An entry
+naming `preflight.py@deadbeefdead` is refused with the digest the file actually has. An entry with no
+`reading` at all is refused as *resting on nothing a reader can open*. Self-test 10 → 13.
+
+**The backfill paid for itself.** Nine existing entries had no reading, so all nine were backfilled -- and
+the backfill edited the five entries that `RC-0006`'s prefix digest covers. Round 106's gate refused the
+edit on the spot. The author of the gate had to rewrite the prefix digest it records, in the same commit
+that added the demand. That is the gate working, and it is worth stating plainly: the only reason this
+round could backfill at all is that the previous round left a check that could say *no*.
+
+**What this earns, exactly.** That the writer had that artefact in front of them. Not that they read it
+correctly, and not that the artefact supports the reason. A `census` reading is the weakest of the four --
+naming the frozen tree a change was made on says nothing about whether the change was a good idea. The gap
+between "the reading exists" and "the reading says what the entry claims" is the next honest distance, and
+it is a semantic one, not a structural one.
+
+**The standing cost, again.** A round that moves the rules and re-chains the report pays two censuses,
+because the report can only be made from a run that exists after the rules settle. Round 106 wrote that in
+`GRANDFATHERED[106]`; round 107 pays it again and writes `GRANDFATHERED[107]`. Two rounds in a row is no
+longer an accident -- it is the design's fixed price for rounds whose subject is the rule files, and a
+reader should treat the exemption table as a record of that price rather than as a list of leniencies.
