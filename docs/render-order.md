@@ -3504,9 +3504,10 @@ FAIL the rule register (1 problem(s))
 
 That was R159 being registered -- the row that describes this very reading. It needed `RC-0003`. Then the five
 re-signs (R42, R73, R157, R158, R159) rewrote the same file's bytes, because a signature and its reason are
-stored in the rows, and the register refused again at `62701aaed527`. That is `RC-0004`, whose whole content is
-the honest distinction: *a digest move is not always a rule move.* On this tree, this round produced four
-register entries for one round's work, and three of them say the file moved without any promise changing.
+stored in the rows, and the register refused again at `62701aaed527`. That is `RC-0004`, whose whole content is the honest distinction: *a digest move is not always a rule
+move.* The round's closing freeze added `RC-0005`, recording the bytes after the last signature. So one
+round's work produced five entries: a starting point, the row that raised the bar, and two that say the
+file moved without a single promise changing.
 
 After the chain was re-run the tree reads:
 

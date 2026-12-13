@@ -10,7 +10,7 @@
     "requirements": {
       "path": "requirements/requirements.json",
       "semantics": "orb-requirements/1",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "decides": "which outcomes the tree promises and which file answers each of them: the rows a report's numbers are read against, and the file that moved under the report in the tree when the drift sentence named it"
     }
   },
@@ -78,6 +78,22 @@
       "verdict_changes": [],
       "approved_by": "maintainer, single signer",
       "basis": "no row's text, outcome, deliverable or command changed: only the sha256 a signature records and the history line that says why it was re-signed. No report's numbers are read against those fields."
+    },
+    {
+      "id": "RC-0005",
+      "on": "2026-12-13",
+      "rule": "requirements",
+      "from": "1.1.1",
+      "to": "1.1.2",
+      "semantics": "orb-requirements/1",
+      "rules_sha256": "8fd07562d9d49c333db836c38508b9b83e20c3721b52c872da2b0e4e740368fb",
+      "why": "the round's closing re-signs (R79 and the nine rows bound to release/loop.py) rewrote the file's bytes again, and this entry records the bytes after the last signature rather than leaving the register one round behind the tree it governs",
+      "affects": [
+        "none"
+      ],
+      "verdict_changes": [],
+      "approved_by": "maintainer, single signer",
+      "basis": "no requirement's text changed: release/loop.py gained a written entry for round 104's two census freezes, and the rows bound to it were re-signed against the new digest. A reader counting entries should read RC-0004 and RC-0005 together: both record signature churn, neither records a new promise"
     }
   ]
 }
