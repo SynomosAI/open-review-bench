@@ -651,3 +651,7 @@ bind 让指纹有归属，不让它变真：凭空造机器、自己算 bind 的
 #### §104 · 指的不是「规则动过」，而是哪一份规则文件动过
 
 当这棵树只会印两个版本号时，一句「这里的数字是在别的规则下量的」几乎没法回答：答案要么是「信我」，要么是「你证明给我看」。本轮让这句话变得可以指。`binding.rules` 每份规则文件一行摘要；preflight 现在拒绝不是那三份文件、不是那个顺序的行，拒绝哈希不回它印出的版本的行，并且在版本不同时指名动了的那份、给出两个摘要、把没动的也点出来。在这棵树上第一条真读数是：`the difference is in requirements/requirements.json (the report hashes d951278ee16c, this tree hashes 2b59413f1429); acceptance.py, governance/rule_changes.json did not move`。答复异议的人从此可以指一个文件名而不是一个哈希，读的人只查那一份、不必打开另外两份。它仍然说不出文件里是哪一处改动动了它 —— 摘要命名的是字节，不是意图。
+
+#### §105 · 有人为这次移动答过吗
+
+从这一轮起，答复一句异议要走两步而不是一步。第 104 轮指出是哪份文件，本轮说出树上的字节有没有一条写下的理由覆盖：`the move is registered as RC-nnnn`、或带两个摘要的 `no governance entry records these bytes`、或根本没被治理时的 `no governance entry covers it at all`。这听起来像簿记，直到看见原来缺的是什么：`requirements/requirements.json` —— 这棵树所有数字都拿它对照的那份 —— 完全不受治理，一行可以加在标尺上而不留一个字。现在它是受声明的规则，起点是 RC-0002，`governance/rule_changes.py --check` 在后续移动有自己的条目之前会一直拒绝这个文件。这道门在建成过程中咬了两次：一次是 R159 登记，一次是五次重签动了同一份文件的字节却没动任何承诺（RC-0004）。它查不了的，是那条理由是不是好理由。

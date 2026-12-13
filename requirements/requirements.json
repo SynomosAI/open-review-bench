@@ -1904,14 +1904,18 @@
         {
           "on": "2026-12-06",
           "why": "a rule that can change without a row is a measure that can be moved toward the result"
+        },
+        {
+          "on": "2026-12-13",
+          "why": "governance/rule_changes.py now lets a rule declared later start from nothing once and refuses the same rule starting twice, so the register can hold the requirements file without inventing a history for it"
         }
       ],
       "id": "R42",
       "outcome": "O3",
       "requirement": "every change to a judging rule is a row: the version climbs, the digest of the rule file as it stood after the change is recorded, the reason is at least eight words, and the row names the reports and the cases it moved; the checker, the register and the report must agree on one semantics id, and a digest that no longer matches the file is refused rather than tolerated",
       "review_scope": "7 register self-checks (declared-but-unrecorded rule, backwards version, short reason, no affected set, 'none' while listing cases, digest mismatch, duplicate case id); 1 station probe on a copy whose digest has been moved, which must be refused with a reason; 3-way agreement of semantics id across checker, register and report",
-      "reviewed_on": "2026-12-06",
-      "sha256": "4138aede8134a0152ed2fd4e6fd7b72e922657520b4787b1a8f79d5f3ca96743",
+      "reviewed_on": "2026-12-13",
+      "sha256": "fd8732430419d5f17d6d43a2d79a4bc5f3bdeccf703b922c24f9c5d17f511918",
       "task": "a rule could change quietly: the checker decides what a record means, and a one-line edit to it would put a report signed last month against a bar nobody wrote down, with nothing on disk to notice",
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator"
@@ -2729,6 +2733,10 @@
         {
           "on": "2026-12-13",
           "why": "preflight.py now reads binding.rules as well as binding.rule_version: rows must be the three rule files in order and must hash back to the printed version, and a divergence names the moved file with both digests; 26 of 26 self-checks pass against this file"
+        },
+        {
+          "on": "2026-12-13",
+          "why": "preflight.py reads binding.rules and the governance register, so a count names the rules it was reached under and the file that moved, with the entry that answered for it; 31 of 31 self-checks pass"
         }
       ],
       "id": "R73",
@@ -2736,7 +2744,7 @@
       "requirement": "preflight.py reads the station calls out of acceptance.py without running them, keeps only those whose name is a literal (and refuses the whole comparison when a name is not, so a station cannot slip out of the list by being computed), sets aside the stations registered under an `if` that tests the run's --ci flag, and holds that list against the report kept in the tree in both directions: a station the tree asks that the report has never answered is a problem unless stations/unanswered.json carries the station's name, a YYYY-MM-DD date and a reason of at least 40 characters; an excuse the report now answers, an excuse for a local-only station and an excuse for a station acceptance.py does not register are problems; a station the report answers that the tree no longer asks is a problem unless stations/retired.json covers it; a report with no run_id, a run_id written by a local run, a total that disagrees with the rows, and an empty station list are problems. The workflow runs `preflight.py --check` before the acceptance run, so a station added without either carrying the workflow's report into the tree or writing the register turns CI red",
       "review_scope": "the self-test runs 16 checks on a fixture battery of four literal stations, one of them behind an if that tests the ci flag, plus one station call whose name is a variable: the parser finds all four, reports the fifth rather than dropping it, and the comparison accepts an older report only when the new station is registered, refuses an unregistered new station, refuses an excuse with no date, refuses a reason under the floor, refuses a stale excuse for a station the report now answers, refuses an excuse for a local-only station and for a station that does not exist, refuses a report answering a station the tree dropped, accepts that report once retired.json covers it, refuses a local run and a report with no run id, refuses a total that disagrees with the rows and refuses an empty report. The workflow step runs --check against the report in the tree on every push",
       "reviewed_on": "2026-12-13",
-      "sha256": "67e837605dee4ac82218eda5c70f5c64c9c6ef6c2567651e29da0b9b6f9e08af",
+      "sha256": "5c47ff21c1b1208a80b16be98d3737f140e7886492c5e257b9a605aacb2b2ff1",
       "status": "EXPERIMENTAL",
       "task": "Every checker in this repository compares a report with another report, and all of them take the archived one as the description of the battery. In round 21 the bench grew from 69 stations to 70 while the tree still carried a 69-station report, and the whole run stayed green: stations/ledger.py refused an id that fell out of the list but had nothing to say about one that joined it, audit.py compared verdicts by name over the names it was given, and dataset/build.py compared its table with the archived list. A battery that grows without its report growing is a battery whose newest questions nobody has answered, and the green said otherwise",
       "verdict": "UNVERIFIED",
@@ -8323,7 +8331,7 @@
       "verification_method": "own run, single operator, this machine: preflight selftest 19/19, the tree's own report carried from a green CI run and re-made through the full chain, every gate green afterwards",
       "verified_on": null,
       "reviewed_on": "2026-12-13",
-      "sha256": "67e837605dee4ac82218eda5c70f5c64c9c6ef6c2567651e29da0b9b6f9e08af",
+      "sha256": "5c47ff21c1b1208a80b16be98d3737f140e7886492c5e257b9a605aacb2b2ff1",
       "history": [
         {
           "on": "2026-12-13",
@@ -8336,6 +8344,10 @@
         {
           "on": "2026-12-13",
           "why": "preflight.py gained the row readings (three files in order, rows must hash back to the printed version, drift named per file) and its self-test grew from 19 to 26 checks; the file in this commit is the one those checks ran against"
+        },
+        {
+          "on": "2026-12-13",
+          "why": "preflight.py now also reads the governance register beside the rule drift, so a moved rule file says whether a written reason covers the bytes the tree has; 31 of 31 self-checks pass against this file"
         }
       ]
     },
@@ -8352,7 +8364,7 @@
       "verification_method": "own run, single operator, this machine: preflight selftest 26/26 and the tree's own report read against the tree's three rule files with the drift named by path, digest and non-moved siblings",
       "verified_on": null,
       "reviewed_on": "2026-12-13",
-      "sha256": "67e837605dee4ac82218eda5c70f5c64c9c6ef6c2567651e29da0b9b6f9e08af",
+      "sha256": "5c47ff21c1b1208a80b16be98d3737f140e7886492c5e257b9a605aacb2b2ff1",
       "history": [
         {
           "on": "2026-12-13",
@@ -8361,6 +8373,10 @@
         {
           "on": "2026-12-13",
           "why": "first binding for R158: preflight reads binding.rules and names the moved rule file instead of printing two version numbers"
+        },
+        {
+          "on": "2026-12-13",
+          "why": "preflight.py gained the registration reading: a moved rule file now says whether a governance entry records the bytes the tree has, and its self-test grew from 26 to 31 checks"
         }
       ]
     },
@@ -8377,11 +8393,15 @@
       "verification_method": "own run, single operator, this machine: preflight selftest 31/31, the register's self-test with the two new cases, and the tree's own report read against a register that now declares the requirements file",
       "verified_on": null,
       "reviewed_on": "2026-12-13",
-      "sha256": null,
+      "sha256": "5c47ff21c1b1208a80b16be98d3737f140e7886492c5e257b9a605aacb2b2ff1",
       "history": [
         {
           "on": "2026-12-13",
           "why": "registered with the three readings (registered by id, bytes not recorded, path never governed) and the register change that makes the requirements file a governed rule"
+        },
+        {
+          "on": "2026-12-13",
+          "why": "first binding for R159: preflight reads governance/rule_changes.json beside the drift and names the entry that answers for the moved bytes, or says none does"
         }
       ]
     }

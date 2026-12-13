@@ -10,7 +10,7 @@
     "requirements": {
       "path": "requirements/requirements.json",
       "semantics": "orb-requirements/1",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "decides": "which outcomes the tree promises and which file answers each of them: the rows a report's numbers are read against, and the file that moved under the report in the tree when the drift sentence named it"
     }
   },
@@ -62,6 +62,22 @@
       "verdict_changes": [],
       "approved_by": "maintainer, single signer",
       "basis": "the report in the tree is answered against the rows that existed when it was made; R159 adds a reading rather than removing one, so no case changed verdict, and the report is re-made this round from the new run so the row count behind it is current"
+    },
+    {
+      "id": "RC-0004",
+      "on": "2026-12-13",
+      "rule": "requirements",
+      "from": "1.1.0",
+      "to": "1.1.1",
+      "semantics": "orb-requirements/1",
+      "rules_sha256": "62701aaed527e849d25ff0c4efcc106b459cf27f3c9ab7d8638a5aab9643dc5a",
+      "why": "re-signing R42, R73, R157, R158 and R159 rewrote the requirements file's bytes without changing a single promise: the signatures and their reasons are written into the same file as the rows, so every re-sign moves the digest. This entry records the bytes after the signatures, and says out loud that a digest move is not always a rule move",
+      "affects": [
+        "none"
+      ],
+      "verdict_changes": [],
+      "approved_by": "maintainer, single signer",
+      "basis": "no row's text, outcome, deliverable or command changed: only the sha256 a signature records and the history line that says why it was re-signed. No report's numbers are read against those fields."
     }
   ]
 }

@@ -8,7 +8,7 @@ Measured on 2026-12-13, from `python complexity/complexity.py --check`. This pag
 | covered by at least one requirement | 55 |
 | covered by no requirement (in the debt register) | 68 |
 | core (three or more requirements depend on them) | 11 |
-| requirements | 158 |
+| requirements | 159 |
 
 ## Core modules, and the interface that may not drift
 
@@ -20,7 +20,7 @@ A module is core when three or more requirements run through it, so a change to 
 | diagnose | R31, R151, R152 | 2 |
 | interop | R16, R17, R18, R45, R46 | 5 |
 | offline_verifier | R40, R124, R125, R153 | 4 |
-| preflight.py | R73, R157, R158 | 2 |
+| preflight.py | R73, R157, R158, R159 | 2 |
 | publish | R14, R53, R54, R81 | 4 |
 | receipts | R126, R127, R128, R129, R130, R131, R132, R133, R134, R135, R137, R138, R139, R140, R142, R143, R144, R145, R146, R147, R148, R149, R150 | 18 |
 | release | R79, R80, R82, R84, R85, R86, R87, R88, R89, R90, R91, R92, R93, R94, R95, R96, R97, R98, R99, R100, R101, R102, R103, R104, R105, R106, R107, R108, R109, R110, R111, R112, R113, R114, R115, R116, R117, R118, R119, R120, R121, R122, R123, R141 | 15 |

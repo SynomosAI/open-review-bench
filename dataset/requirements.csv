@@ -40,7 +40,7 @@ R38,ip/ip.py,e01e607b812b28beeb6feb11e58b22c50d76be88bec628df4ea60f56d4b45e71,UN
 R39,spec/master_spec.py,3ba7bc8276ca05e345b875b480446b582b9caeed359425ce6d90edf949c8c371,UNVERIFIED,python spec/master_spec.py --check
 R40,offline_verifier/verify.py,bbf4bcb0a11a4820233dc11d7609039c645ee2151c91440e0942d2a8c65ee330,UNVERIFIED,python offline_verifier/verify.py --report reports/ORB-REPORT-0001.json --key trust/keys/report-signing-2026.pub.pem
 R41,trust/keys/revocations.json,c02fd2d2d100271474cd4132bf942ff5d1563f1daf114da643af4e3b23c3ec69,UNVERIFIED,python reports/sign.py --verify reports/ORB-REPORT-0001.json
-R42,governance/rule_changes.py,4138aede8134a0152ed2fd4e6fd7b72e922657520b4787b1a8f79d5f3ca96743,UNVERIFIED,python governance/rule_changes.py --check
+R42,governance/rule_changes.py,fd8732430419d5f17d6d43a2d79a4bc5f3bdeccf703b922c24f9c5d17f511918,UNVERIFIED,python governance/rule_changes.py --check
 R43,supply/supply.py,39be4116940a5e95047e5c519b693ac1c952402b94ce69746d72d40855cb95bf,UNVERIFIED,python supply/supply.py --check
 R44,exit/v21.py,b9d29f71e0deb539aa0d1f243854cb70f0b1e4673c0156034790b4ea081324d0,UNVERIFIED,python exit/v21.py --check
 R45,interop/engine.py,f2ad6bf25c58ee452f311112c6fec3511569632c20d4b53a16459547c94ba104,UNVERIFIED,python interop/engine.py --check
@@ -71,7 +71,7 @@ R69,crossborder/crossborder.py,20345b3d17417b3e805fd291afe5663b0194d49b98371886c
 R70,cite/cite.py,03d63f23475bef0ac0dc15b45404a8e1584145c8dc3d0bfac404ac07012965c0,UNVERIFIED,python cite/cite.py --check
 R71,cite/chain.py,17861f6a263624aba7f97c26ef4e4fb553d887b4428f1a8b2abb200736f59af3,UNVERIFIED,python cite/chain.py --check
 R72,records/merkle.py,715b713e4a78b87da616da54629b025973b6b8a75ee30bc50011dd9b1d36f5b0,UNVERIFIED,python records/merkle.py --selftest
-R73,preflight.py,67e837605dee4ac82218eda5c70f5c64c9c6ef6c2567651e29da0b9b6f9e08af,UNVERIFIED,python preflight.py --selftest
+R73,preflight.py,5c47ff21c1b1208a80b16be98d3737f140e7886492c5e257b9a605aacb2b2ff1,UNVERIFIED,python preflight.py --selftest
 R74,converge.py,196f2fc17f1e6b48975f0be5ef68b10bc30b802b72c6a25a5d33e40a9ae03cd9,UNVERIFIED,python converge.py --selftest
 R75,cite/cite.py,03d63f23475bef0ac0dc15b45404a8e1584145c8dc3d0bfac404ac07012965c0,UNVERIFIED,python cite/cite.py --selftest
 R76,converge.py,196f2fc17f1e6b48975f0be5ef68b10bc30b802b72c6a25a5d33e40a9ae03cd9,UNVERIFIED,python converge.py --selftest
@@ -155,5 +155,6 @@ R153,offline_verifier/check-age.py,da60090ff810d55ae3e1bb69de3256c595fa279427a50
 R154,stations/carry.py,589627e4eb1a41ec5dbb162f0f9a13e3a7d9146c2aa21a0f74db7fd8224dd8b8,UNVERIFIED,python3 stations/carry.py --selftest
 R155,stations/carry.py,589627e4eb1a41ec5dbb162f0f9a13e3a7d9146c2aa21a0f74db7fd8224dd8b8,UNVERIFIED,python3 stations/carry.py --selftest
 R156,stations/carry.py,589627e4eb1a41ec5dbb162f0f9a13e3a7d9146c2aa21a0f74db7fd8224dd8b8,UNVERIFIED,python3 stations/carry.py --selftest
-R157,preflight.py,67e837605dee4ac82218eda5c70f5c64c9c6ef6c2567651e29da0b9b6f9e08af,UNVERIFIED,python3 preflight.py --check
-R158,preflight.py,67e837605dee4ac82218eda5c70f5c64c9c6ef6c2567651e29da0b9b6f9e08af,UNVERIFIED,python3 preflight.py --check
+R157,preflight.py,5c47ff21c1b1208a80b16be98d3737f140e7886492c5e257b9a605aacb2b2ff1,UNVERIFIED,python3 preflight.py --check
+R158,preflight.py,5c47ff21c1b1208a80b16be98d3737f140e7886492c5e257b9a605aacb2b2ff1,UNVERIFIED,python3 preflight.py --check
+R159,preflight.py,5c47ff21c1b1208a80b16be98d3737f140e7886492c5e257b9a605aacb2b2ff1,UNVERIFIED,python3 preflight.py --check

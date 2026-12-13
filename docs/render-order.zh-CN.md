@@ -2209,3 +2209,36 @@ acceptance.py, governance/rule_changes.json did not move
 需求给出的摘要不同，两句话都说不出是哪一种。这就是下一段诚实的距离，也正是需求文件旁边还有
 `governance/rule_changes.json` 的原因 —— 两者合起来可以说「字节动了，但没有登记规则变更」，那是一句值得拒绝的
 自相矛盾。
+
+## §105 · 看得见的移动，还不等于有人答过
+
+第 104 轮说得出哪份规则文件动了。在这棵树上它指向 `requirements/requirements.json`，并说 `acceptance.py` 与 `governance/rule_changes.json` 没动 —— 这就是「一个待信任的哈希」与「一份可以打开的文件」之间的差别。但它没有回答质疑者真正要问的那句：**有人写下为什么吗？**
+
+`requirements/requirements.json` 从来不在治理日志里。日志只声明了一条规则 `uc30`，它拒绝对应文件无条目地变更；而需求文件 —— 这棵树所有数字都拿它对照的那份 —— 可以改完什么都不留。第 104 轮的真读数已经把它摊开了：漂移指名了文件，而仓库里没有任何一处说这次改动有没有理由。
+
+本轮三件事：
+
+1. **日志可以容纳后来声明的规则。** `governance/rule_changes.py` 原来只允许整份文件的第 1 条从零开始（`i != 1`），于是加第二条规则就必须替它编造一段历史。现在按规则算：后来声明的规则可以从零开始一次，同一条规则第二次从零开始则拒绝。自检 7 → 9。
+2. **需求文件成为受治理的规则。** `rules.requirements` 声明它的路径、语义号 `orb-requirements/1`，以及它决定什么（「这棵树承诺哪些结果，每个结果由哪个文件回答」）。`RC-0002` 登记当时的字节，`affects: ["none"]`，basis 里说明为什么没有报告因此移动。
+3. **preflight 在漂移旁边读日志。** 每份动过的规则文件会得到三句之一：树上字节正是最新条目记录的字节时，「the move is registered as RC-nnnn」；字节未被记录时，「no governance entry records these bytes」并给两个摘要；日志根本不治理这份文件时，「no governance entry covers it at all」。
+
+这道门在本轮建成的当天就咬了两次：
+
+```
+$ python3 governance/rule_changes.py --check
+FAIL the rule register (1 problem(s))
+  rule 'requirements' changed and nobody wrote it down: requirements/requirements.json hashes to
+  e1cba06d08ab, the last entry recorded d0eb706a0a49
+```
+
+那是 R159 登记时 —— 描述这次读数的这一行自己也要有理由。它要了 `RC-0003`。随后五次重签（R42、R73、R157、R158、R159）又改了同一份文件的字节（签名与理由就写在行里），门在 `62701aaed527` 再拒一次。那是 `RC-0004`，整条内容就是一句诚实的区分：**摘要动了，不等于规则动了。** 这一轮的四条登记里，有三条说的是「文件动了，没有任何承诺改变」。
+
+报告链重走之后，树上读到的是：
+
+```
+0 problem(s); the report was measured under rules-<这棵树> and this tree asks rules-<这棵树>
+```
+
+漂移句消失 —— 因为报告由承载「登记读数」的那个提交的运行重造，版本背后的三份摘要就是读者会找到的那三份。
+
+**这仍说不了什么。** 说不了写下的理由是不是**好**理由。门只查条目存在、版本在爬、写了影响哪些报告、理由至少八个词；它查不了这些话是不是真的，一句「下一轮要用」能通过所有结构检查。这就是下一段诚实的距离，也正是这份日志从此必须由人读、而不只是由 `--check` 读的原因。

@@ -725,7 +725,7 @@
   }
  },
  "commands": {
-  "count": 133,
+  "count": 134,
   "items": {
    "acceptance.py --ci --out-dir": [
     "START.md"
@@ -870,6 +870,10 @@
     "README.zh-CN.md",
     "docs/outsider-run.md",
     "docs/outsider-run.zh-CN.md"
+   ],
+   "governance/rule_changes.py --check": [
+    "docs/render-order.md",
+    "docs/render-order.zh-CN.md"
    ],
    "human_sign.py": [
     "CONTRIBUTING.md",

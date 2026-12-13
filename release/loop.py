@@ -317,6 +317,17 @@ GRANDFATHERED = {
          "is the same tail every round since 34 has paid. Recorded rather than forgiven, and round 101's "
          "subject is the hole the first use exposed: every check carry made was about identity, and none "
          "about the verdict",
+    104: "this round froze the census twice, v291 at 4f3424b1 and v292 at fee5733b, and the first freeze was "
+         "taken too early for a reason the round could not have avoided and should have. v291 named the tree "
+         "in which preflight.py learned to name the moved rule file, taken after the content commits and "
+         "before CI had run on them; the round's own subject is that reading, and a reading is only true of "
+         "a run, so the report in the tree still answered an older rule set and the round was not finished. "
+         "The green run then had to exist before the report could be carried, a push needs a census to be "
+         "green, and so v292 named the tree that ships. What makes this a fault rather than a cost is that "
+         "round 103 had already shown the order: push the content, wait for the run, carry, then freeze "
+         "once. The double freeze is the price of taking the census between the content and the run it "
+         "needed. Recorded rather than forgiven, and round 105 is about the hole this round's own drift "
+         "sentence pointed at -- a named move with nothing written down saying why",
 }
 
 # A second table, for the other gate. The census table above excuses a round that froze twice; this one

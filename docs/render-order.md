@@ -3465,3 +3465,60 @@ reformatted requirements file and a new requirement produce different digests an
 which. That is the next honest distance, and it is why `governance/rule_changes.json` exists beside the
 requirements file -- the two together could say "the bytes moved and no rule change was registered", which
 is a contradiction worth refusing.
+
+## §105 · A move that is visible is not yet a move that was answered for
+
+Round 104 could name the rule file that moved. On this tree it named `requirements/requirements.json` and said
+`acceptance.py` and `governance/rule_changes.json` did not move -- which is the difference between a hash to be
+trusted and a file to be opened. It was still not an answer to the question a sceptic actually asks: *did
+anybody write down why?*
+
+`requirements/requirements.json` was not in the governance register. The register declared exactly one rule,
+`uc30`, and refused that file changing without an entry; the requirements file -- the rows every count in this
+tree is read against -- could be edited with nothing written anywhere. Round 104's own reading made that
+concrete: the drift named the file, and nothing in the repository said whether the change had a reason.
+
+The round has three parts.
+
+1. **The register can hold a rule declared later.** `governance/rule_changes.py` allowed only the first entry
+   of the whole file to start from nothing (`i != 1`), which made adding a second rule impossible without
+   inventing a history for it. The rule is now per rule: a rule declared later may start from nothing once,
+   and the same rule starting from nothing a second time is refused. Self-test 7 -> 9.
+2. **The requirements file is a governed rule.** `rules.requirements` declares its path, the semantics id
+   `orb-requirements/1` and what it decides ("which outcomes the tree promises and which file answers each of
+   them"). `RC-0002` registers the bytes as they stood, with `affects: ["none"]` and a basis that says why no
+   report moved on account of it.
+3. **preflight reads the register beside the drift.** For each moved rule file it now prints one of three
+   things: `the move is registered as RC-nnnn` when the tree's bytes are the bytes the newest entry records;
+   `no governance entry records these bytes` with both digests; or `no governance entry covers it at all, so
+   nobody has written down why`. Self-test 26 -> 31.
+
+The gate bit immediately, twice, in the round that built it:
+
+```
+$ python3 governance/rule_changes.py --check
+FAIL the rule register (1 problem(s))
+  rule 'requirements' changed and nobody wrote it down: requirements/requirements.json hashes to
+  e1cba06d08ab, the last entry recorded d0eb706a0a49
+```
+
+That was R159 being registered -- the row that describes this very reading. It needed `RC-0003`. Then the five
+re-signs (R42, R73, R157, R158, R159) rewrote the same file's bytes, because a signature and its reason are
+stored in the rows, and the register refused again at `62701aaed527`. That is `RC-0004`, whose whole content is
+the honest distinction: *a digest move is not always a rule move.* On this tree, this round produced four
+register entries for one round's work, and three of them say the file moved without any promise changing.
+
+After the chain was re-run the tree reads:
+
+```
+0 problem(s); the report was measured under rules-<this tree> and this tree asks rules-<this tree>
+```
+
+with no drift sentence at all -- because the report was re-made from the run of the commit that carries the
+register reading, so the three digests behind the version are the ones a reader will find.
+
+**What this still cannot say.** Whether the reason written in an entry is a *good* reason. The gate checks
+that an entry exists, climbs, names what it affects and runs to at least eight words; it cannot check that the
+words are true, and an entry that says "needed for the next round" satisfies every structural test. That is
+the next honest distance, and it is the reason the register now has to be read by a person, not only by
+`--check`.
