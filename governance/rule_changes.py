@@ -210,33 +210,30 @@ def selftest():
                    mutated(second_start) != []))
 
     # Round 106: the register governs itself, by prefix rather than by its own bytes.
-    def self_rule(m):
-        import copy
-        m["rules"]["register"] = {"path": SELF, "semantics": "orb-register/1", "version": "1.0.0",
-                                  "decides": "which rules this project judges by, and why each of them moved"}
-        m["entries"].append({"id": "RC-9100", "on": "2026-12-13", "rule": "register", "from": None,
-                             "to": "1.0.0", "semantics": "orb-register/1",
-                             "rules_sha256": prefix_digest(m["entries"], len(m["entries"])),
-                             "why": "the register is a rule too, and it names the entries it was written on",
-                             "affects": ["none"], "verdict_changes": [], "approved_by": "maintainer",
-                             "basis": "selftest fixture: the prefix digest is the honest self-reference"})
+    def self_index(entries):
+        rows = [i for i, e in enumerate(entries) if e.get("rule") == "register"]
+        return rows[-1] if rows else None
 
+    self_i = self_index(base["entries"]) if isinstance(base, dict) else None
     checks.append(("a register that names the entries behind its own entry passes",
-                   mutated(self_rule) == []))
+                   self_i is not None and problems(base) == []
+                   and base["entries"][self_i].get("rules_sha256")
+                   == prefix_digest(base["entries"], self_i)))
 
     def self_tampered(m):
-        self_rule(m)
-        m["entries"][1]["why"] = m["entries"][1]["why"] + " and this sentence was added later"
+        i = self_index(m["entries"])
+        j = [k for k, e in enumerate(m["entries"][:i]) if e.get("rule") != "register"][0]
+        m["entries"][j]["why"] = m["entries"][j]["why"] + " and this sentence was added later"
 
     checks.append(("an entry edited after the register's own entry was written is refused",
-                   mutated(self_tampered) != []))
+                   self_i is not None and mutated(self_tampered) != []))
 
     def self_inserted(m):
-        self_rule(m)
+        i = self_index(m["entries"])
         m["entries"].insert(1, dict(m["entries"][0], id="RC-9101"))
 
     checks.append(("an entry inserted in front of the register's own entry is refused",
-                   mutated(self_inserted) != []))
+                   self_i is not None and mutated(self_inserted) != []))
 
     ok = all(v for _, v in checks)
     for n, v in checks:
