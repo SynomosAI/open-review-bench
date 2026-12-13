@@ -3818,5 +3818,12 @@ What is still not compared is the report's *content* against the stations it cla
 verdicts in `reports/ORB-REPORT-0001.json` are checked by the chain (`report.py --check`, `converge`), not by
 this register.
 
+**The plan noticed first.** `converge.py --check` refused the round twice: the register now names
+`reports/lifecycle.jsonl` and carries a write mark, so the render plan asked which step renders it.
+Neither does, and the honest answer is not a new step: `NOT_A_RENDER` gained one entry saying the
+register compares the log with the file, writes nothing into the tree, and that its only write is the
+doctored copy `--selftest` builds in a temporary directory. A gate that has to be answered in prose is
+a gate that was read.
+
 **The price, eighth time.** `v306` and `v307`, and `GRANDFATHERED[112]` is the shortest of the eight: the
 mechanism is a fact about the order, not about the round.

@@ -127,6 +127,10 @@ NOT_A_RENDER = {
     "stations/carry.py": "it moves the report a workflow already wrote into the tree, byte for byte, and "
                          "rewrites nothing: a transport is not a render, and the moment it reshaped the "
                          "bytes the digest it checks would stop matching them",
+    "governance/rule_changes.py": "round 112 made it read the lifecycle log to compare the newest line with "
+                                  "the report file; the check is a comparison and writes nothing into the "
+                                  "tree. The one write in it is the doctored copy --selftest builds in a "
+                                  "temporary directory to prove the refusal, which is not a page either",
 }
 
 
