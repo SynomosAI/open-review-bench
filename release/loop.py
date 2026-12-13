@@ -375,6 +375,13 @@ GRANDFATHERED = {
          "reads the register's reading sentences and not the requirements file's prose. The correction is "
          "recorded in R165 rather than patched into R164, and the count of self-tests is printed by --selftest "
          "instead of being stated by a writer. Two censuses again: rule, then run, then report, then census",
+    112: "the eighth round in a row to freeze the census twice, v306 and then v307, and this entry is the "
+         "shortest of the eight because the mechanism is now a fact about the order and not about the round. "
+         "What round 112 adds is the first place in this tree where a record is compared with the bytes it "
+         "describes rather than with another record: the newest lifecycle line must equal the digest of the "
+         "report file, computed on the spot. That comparison can only run against bytes that have stopped "
+         "moving, which is why it belongs to the same order -- and why touching the rule still costs two "
+         "censuses, since the report can only be rebuilt after the run, and the census after the report",
 }
 
 # A second table, for the other gate. The census table above excuses a round that froze twice; this one

@@ -550,3 +550,7 @@ The receipt line cites a register entry, and the entry's reading is now a query 
 ## §111 · A receipt whose claim has no field to choose
 
 The receipt line points at a register entry, and from round 111 the entry's claim is fixed by the record it cites: `sha256 startswith <digest>` for a lifecycle line, `run_id == <run>` for the acceptance report. A value that is not a prefix of the cited digest is refused, so a true claim about a different record cannot be used as a citation. The round also publishes its own arithmetic error -- round 110 stated 20 self-tests where the file held 23 -- and leaves the wrong sentence in R164 with the correction beside it in R165. A receipt that only ever cites rounds which were right about themselves would be a stranger's receipt, not this tree's.
+
+## §112 · A receipt whose record is compared with the file
+
+From round 112 one comparison in this tree is between a record and the bytes it describes: the newest lifecycle line's `sha256` must equal the digest of `reports/ORB-REPORT-0001.json`, recomputed when the check runs. Older lines stay as history, and the reason is written down rather than assumed. A reader holding this zip can repeat the comparison with `sha256sum` and one `jq`; they do not need to trust either the log or the entry. The boundary is named too: the report's 73 verdicts are checked by the chain, not by this register.

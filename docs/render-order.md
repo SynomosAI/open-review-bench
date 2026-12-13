@@ -3787,3 +3787,36 @@ entry.
 
 **The price, seventh time.** `v304` and `v305`. `GRANDFATHERED[111]` says the mechanism is unchanged and
 now the least interesting part of the entry: rule, then run, then report, then census.
+
+## Round 112 — the log is compared with the file, once
+
+Rounds 106 to 111 built a citation that checks itself. Every one of those checks reads
+`reports/lifecycle.jsonl`, and that log is a record the same hand writes. A line can declare
+`sha256:<x>` for a report whose bytes are `<y>`; every entry still passes, because every entry reads the
+line. Round 112 puts the first comparison between the record and the thing it describes.
+
+If a line is the **newest** for its report, the digest it declares must equal the digest of
+`reports/<report_id>.json`, computed on the spot:
+
+```
+the newest lifecycle line (seq 317) says ORB-REPORT-0001 hashes to 000000000000, and
+reports/ORB-REPORT-0001.json hashes to 3e1e56bd75cc -- the log and the file disagree,
+and every citation in this register reads the log
+```
+
+Older lines are left alone, and that is a decision rather than an omission: an older line describes bytes
+that were replaced on purpose, and a log that agreed with today's file would not be a log. The rule is
+narrow and it is the first of its kind here -- it holds only for the line whose `seq` is the maximum.
+
+**The negative case is built, not hoped for.** `--selftest` copies the report and the log into a temporary
+directory, replaces the newest line's digest with sixty-four zeroes, and asserts the refusal. The tree under
+test is copied, doctored and judged; the working tree is never edited to prove a point.
+
+**What this buys, and what it still does not.** A reader can now ask a question that no earlier round could
+answer: is the digest in the log the digest of the file? Before this round the answer was "the log says so".
+What is still not compared is the report's *content* against the stations it claims to answer -- the 73
+verdicts in `reports/ORB-REPORT-0001.json` are checked by the chain (`report.py --check`, `converge`), not by
+this register.
+
+**The price, eighth time.** `v306` and `v307`, and `GRANDFATHERED[112]` is the shortest of the eight: the
+mechanism is a fact about the order, not about the round.

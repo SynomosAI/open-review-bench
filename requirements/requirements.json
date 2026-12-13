@@ -8984,6 +8984,27 @@
           "why": "round 111 fixes the claim field by record kind, rewrites the register prefix a fourth time, and adds R165 plus GRANDFATHERED[111]"
         }
       ]
+    },
+    {
+      "id": "R166",
+      "outcome": "O4",
+      "deliverable": "governance/rule_changes.py",
+      "command": "python3 governance/rule_changes.py --check",
+      "requirement": "Every citation up to round 111 checked itself against the lifecycle log, and the log is a record the same hand writes: a line can declare sha256:<x> for a report whose bytes are <y> and every entry still passes, because they all read the line. Round 112 puts the first comparison between the log and the tree. If a record is the newest line for its report, the digest it declares must equal the digest of reports/<report_id>.json as it stands, computed on the spot. Older lines are left alone on purpose: they describe bytes that were replaced, and the log is a history, not a snapshot.",
+      "review_scope": "selftest 24 -> 26: the newest line of this tree must equal the digest of the report file (it does, seq 317 = 3e1e56bd75cc), and a scratch copy of the tree whose newest line declares 64 zeroes is refused with the words that the log and the file disagree. The negative case is built in a temporary directory so the tree under test is copied, doctored and judged, never edited.",
+      "task": "compare what the log says with what the tree holds, for the one line that describes current bytes",
+      "status": "met",
+      "verdict": "UNVERIFIED",
+      "verification_method": "governance/rule_changes.py --check recomputes the report digest and compares it with the newest lifecycle line; --selftest builds the disagreement in a copy",
+      "verified_on": "2026-12-13",
+      "reviewed_on": "2026-12-13",
+      "sha256": "aa22e570452f3818bd2dfdc805f4983eccd192863192a3713fbb2985e7b7ec4a",
+      "history": [
+        {
+          "on": "2026-12-13",
+          "why": "registered at the end of round 111, which made citations check themselves against a log nobody compared with the file"
+        }
+      ]
     }
   ],
   "verdicts": [

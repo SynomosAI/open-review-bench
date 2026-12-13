@@ -80,12 +80,9 @@ def _grab(rel, root=None):
 def _records(kind, ident, root=None):
     """The record(s) a reading names, parsed, so a claim can be run against one field.
 
-    Round 110. A sentence that has to contain a number from the citation can still use that number to
-    say something false: `seq 313` is in the line, and so is the word bytes, and a sentence can join them
-    any way it likes. So the reading may now carry a `claim` -- one field, one operator, one value -- and
-    `--check` pulls that field out of the record and compares. Two kinds are records: a lifecycle line
-    (a JSON object holding the report's sha256) and the acceptance report (a JSON object). A file reading
-    is not a record: its identity is already a digest of its own bytes, so there is nothing to query.
+    Round 110. Two kinds are records: a lifecycle line (a JSON object holding the report's sha256) and the
+    acceptance report (a JSON object). A file reading is not: its identity is already a digest of its own
+    bytes, so there is nothing to query.
     """
     out = []
     if kind == "report":
@@ -231,6 +228,42 @@ def reading_problems(entry, root=None):
     return out
 
 
+def newest_line_problems(root=None):
+    """Round 112: the newest lifecycle line is checked against the file it describes.
+
+    Up to round 111 every citation checked itself against the lifecycle log, and the log is a record the
+    same hand writes. A line can say `sha256:<x>` for a report whose bytes are `<y>` and every citation in
+    the register still passes, because they all read the line. This is the first comparison between what
+    the log says and what the tree holds: if a record is the newest line for its report, the digest it
+    declares must be the digest of `reports/<report_id>.json` as it stands. Older lines are left alone --
+    they describe bytes that have since been replaced, on purpose, and the log is a history.
+    """
+    rows = []
+    for line in _grab("reports/lifecycle.jsonl", root).splitlines():
+        if line.strip():
+            try:
+                rows.append(json.loads(line))
+            except ValueError:
+                pass
+    if not rows:
+        return []
+    newest = max(rows, key=lambda r: r.get("seq", 0))
+    rid = str(newest.get("report_id") or "")
+    declared = str(newest.get("sha256") or "")
+    bare = declared.split(":", 1)[1] if declared.startswith("sha256:") else declared
+    try:
+        with open(os.path.join(root or ROOT, "reports", rid + ".json"), "rb") as f:
+            got = hashlib.sha256(f.read()).hexdigest()
+    except OSError:
+        return ["the newest lifecycle line (seq %s) describes %s, and there is no such file in this tree"
+                % (newest.get("seq"), rid or "?")]
+    if bare != got:
+        return ["the newest lifecycle line (seq %s) says %s hashes to %s, and reports/%s.json hashes to %s -- "
+                "the log and the file disagree, and every citation in this register reads the log"
+                % (newest.get("seq"), rid, bare[:12], rid, got[:12])]
+    return []
+
+
 def problems(doc):
     """Every way this register can be wrong, in the order a reader would hit them."""
     bad = []
@@ -307,6 +340,7 @@ def problems(doc):
             bad.append("entry %d: verdict_changes holds something that is not a case id" % i)
         if changed and len(changed) != len(set(changed)):
             bad.append("entry %d: verdict_changes repeats a case" % i)
+    bad.extend(newest_line_problems())
     return bad
 
 
@@ -321,6 +355,39 @@ def selftest():
         return problems(m)
 
     checks.append(("the register as committed passes", problems(base) == []))
+
+    # Round 112: the newest lifecycle line must describe the bytes the tree holds, not just itself.
+    checks.append(("the newest lifecycle line's digest is the digest of the report file in this tree",
+                   newest_line_problems() == []))
+
+    # The negative half: a log that names bytes the tree does not hold must be refused. Built in a scratch
+    # directory so the tree under test is copied, doctored and judged, never edited.
+    try:
+        import shutil
+        import tempfile
+
+        tmp = tempfile.mkdtemp(prefix="orb-newest-")
+        try:
+            os.makedirs(os.path.join(tmp, "reports"))
+            rows = []
+            for line in _grab("reports/lifecycle.jsonl").splitlines():
+                if line.strip():
+                    rows.append(json.loads(line))
+            newest = max(rows, key=lambda r: r.get("seq", 0))
+            shutil.copyfile(os.path.join(ROOT, "reports", str(newest["report_id"]) + ".json"),
+                            os.path.join(tmp, "reports", str(newest["report_id"]) + ".json"))
+            newest = dict(newest, sha256="sha256:" + "0" * 64)
+            with open(os.path.join(tmp, "reports", "lifecycle.jsonl"), "w", encoding="utf-8",
+                      newline="\n") as f:
+                for r in rows[:-1]:
+                    f.write(json.dumps(r) + "\n")
+                f.write(json.dumps(newest) + "\n")
+            checks.append(("a newest line that names bytes the tree does not hold is refused",
+                           any("the log and the file disagree" in p for p in newest_line_problems(tmp))))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    except (OSError, ValueError, KeyError):
+        checks.append(("a newest line that names bytes the tree does not hold is refused", False))
 
     def omit_last(m):
         m["entries"] = m["entries"][:-1]
