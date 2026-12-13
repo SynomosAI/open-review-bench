@@ -1,8 +1,8 @@
 {
  "schema": "orb.acceptance/2",
- "at": "2026-12-13T05:06:07+0000",
+ "at": "2026-12-13T05:36:15+0000",
  "binding": {
-  "rule_version": "rules-dd5b846d",
+  "rule_version": "rules-ee8a52ba",
   "rules": [
    {
     "path": "acceptance.py",
@@ -10,11 +10,11 @@
    },
    {
     "path": "requirements/requirements.json",
-    "sha256": "9c46d24893b6e1899946e28b236cef9d0ff92dc99eb35666337a6b9f2b2f022e"
+    "sha256": "bee592188ff1771f7288640c0fc4cbec4276dfb3148dc0fbe2fbb4f4c3ef93ab"
    },
    {
     "path": "governance/rule_changes.json",
-    "sha256": "36049eeb162095071b8acdd5b5954f86a1dcfa6ea14690322e0e0a9a64b2b27e"
+    "sha256": "a8ef342ebdecea4460d61761feb691d4df432dfcaeaa0a286a60a8ccdf035d00"
    }
   ],
   "environment": {
@@ -26,15 +26,15 @@
   },
   "environment_fingerprint": "env-d4de7712",
   "plan_hash": "sha256:d0f201ffdb91c0d8",
-  "tested_commit_sha": "840c9aa740b4e7ebd1f801c88410dacd42f6ba83",
+  "tested_commit_sha": "e86ca98fec3575316fbc659d3e2d9bb453c4e569",
   "tree_dirty": false,
-  "run_id": "49069849865",
+  "run_id": "49072347984",
   "workflow": "selftest",
   "ref": "refs/heads/main",
   "python": "3.14.4",
   "platform": "linux",
-  "started_at": "2026-12-13T05:05:34+0000",
-  "finished_at": "2026-12-13T05:06:07+0000"
+  "started_at": "2026-12-13T05:35:25+0000",
+  "finished_at": "2026-12-13T05:36:15+0000"
  },
  "status_counts": {
   "PASS": 73,
@@ -275,9 +275,9 @@
    "station": "lifecycle increment",
    "status": "PASS",
    "ok": true,
-   "detail": "314 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "315 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 314,
+    "events": 315,
     "problems": 0
    }
   },
@@ -434,9 +434,9 @@
    "station": "a report can be corrected without erasing it",
    "status": "PASS",
    "ok": true,
-   "detail": "314 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
+   "detail": "315 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)",
    "extra": {
-    "events": 314,
+    "events": 315,
     "problems": 0
    }
   },
@@ -445,7 +445,7 @@
    "station": "audit describes the run",
    "status": "PASS",
    "ok": true,
-   "detail": "6 audit files, commit 80d88fd, 73 stations; 0 problems, 32/72 stations agree",
+   "detail": "6 audit files, commit 1a1ab11, 73 stations; 0 problems, 32/72 stations agree",
    "extra": {
     "files": 6,
     "stations": 73
@@ -646,7 +646,7 @@
    "station": "a report must name the commit it ran on",
    "status": "PASS",
    "ok": true,
-   "detail": "the report names 2d0a5c0a05eb, tree clean, run 49067226226, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
+   "detail": "the report names 840c9aa740b4, tree clean, run 49069849865, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused",
    "extra": {
     "selftest": 0,
     "structure": 0,
@@ -668,7 +668,7 @@
     "files": 30,
     "refused_drop": true,
     "refused_run": true,
-    "tree_problems_at_this_moment": "30 files (9 input, 19 output, 2 log), subject on 2d0a5c0a05eb; 0 problem(s)"
+    "tree_problems_at_this_moment": "30 files (9 input, 19 output, 2 log), subject on 840c9aa740b4; 0 problem(s)"
    }
   },
   {
@@ -967,7 +967,7 @@
    "station": "a citation is a claim with a time on it",
    "status": "PASS",
    "ok": true,
-   "detail": "version 0.19.0, report digest 77dae8753538, anchored by DigiCert Timestamp Authority at 2026-12-13T04:38:40Z (imprint checked, signature walked); DOI: none claimed; fourteen doctored citations are each refused by name; selftest 22/22; the three pages that quote the anchor already carry its numbers",
+   "detail": "version 0.19.0, report digest 11e976d76a8a, anchored by DigiCert Timestamp Authority at 2026-12-13T05:09:14Z (imprint checked, signature walked); DOI: none claimed; fourteen doctored citations are each refused by name; selftest 22/22; the three pages that quote the anchor already carry its numbers",
    "extra": {
     "tree_passes": true,
     "status_names_anchor": true,
@@ -1065,7 +1065,7 @@
    "station": "an age can be recomputed, and the count it cannot reach is printed",
    "status": "PASS",
    "ok": true,
-   "detail": "self-test 21/21; verdict PARTIAL on a record of 55, count declared out of reach; a copy with its digests replaced was refused",
+   "detail": "self-test 21/21; verdict PARTIAL on a record of 58, count declared out of reach; a copy with its digests replaced was refused",
    "extra": {}
   },
   {

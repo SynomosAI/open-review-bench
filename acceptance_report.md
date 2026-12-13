@@ -1,8 +1,8 @@
-# Acceptance run 2026-12-13T05:06:07+0000
+# Acceptance run 2026-12-13T05:36:15+0000
 
-tested commit `840c9aa740b4e7ebd1f801c88410dacd42f6ba83`, tree clean, run `49069849865`, python 3.14.4 on linux.
+tested commit `e86ca98fec3575316fbc659d3e2d9bb453c4e569`, tree clean, run `49072347984`, python 3.14.4 on linux.
 
-plan `sha256:d0f201ffdb91c0d8`, rules `rules-dd5b846d`, environment `env-d4de7712`.
+plan `sha256:d0f201ffdb91c0d8`, rules `rules-ee8a52ba`, environment `env-d4de7712`.
 
 | # | id | station | status | detail |
 |---|---|---|---|---|
@@ -21,7 +21,7 @@ plan `sha256:d0f201ffdb91c0d8`, rules `rules-dd5b846d`, environment `env-d4de771
 | 13 | `st-11df5b` | what would make it a pass | PASS | 37 remedies for 37 codes; 0 problems; selftest 5/5 |
 | 14 | `st-0056db` | garbage is refused, not thrown | PASS | 353 inputs (23 junk carriers, 330 field substitutions), 0 escapes, 0 verdicts outside the four; selftest 5/5 |
 | 15 | `st-3ed506` | packet provenance | PASS | 8 checks |
-| 16 | `st-521dd3` | lifecycle increment | PASS | 314 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report) |
+| 16 | `st-521dd3` | lifecycle increment | PASS | 315 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report) |
 | 17 | `st-2756c0` | lifecycle field mutation | PASS | mutation v1 records_sha256=890cccd06f350dd8 blanks=738 moved=506 silent=2 silent_keys=status,supplier / reverse v1 recor |
 | 18 | `st-8cb322` | plan import | PASS | import self-test 7 checks |
 | 19 | `st-56d91f` | card twins | PASS | 23/23 cards survived their lookalike |
@@ -38,8 +38,8 @@ plan `sha256:d0f201ffdb91c0d8`, rules `rules-dd5b846d`, environment `env-d4de771
 | 30 | `st-935533` | the bench finds its own contradictions | PASS | 10 checks, 1 gaps; 10 check(s), 1 gap(s); 0 problem; self-test 19/19 |
 | 31 | `st-410127` | evidence survives an edit | PASS | 2 evidence event(s); 0 problem; self-test 11/11 (edited blob, restored blob, retraction, citation after retraction, missing blob, orphan blob) |
 | 32 | `st-ffda5b` | report keeps the results apart | PASS | 1 report(s) in reports/; 0 problems; self-test 9/9 (GAP under PASS, PASS without hashes, E4 under maintainer, empty limitations, NOT_RUN under GRANTED, the census commit offered as the measured one, no census_commit at all, a run the acceptance report never produced) |
-| 33 | `st-0654b9` | a report can be corrected without erasing it | PASS | 314 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report) |
-| 34 | `st-b7e103` | audit describes the run | PASS | 6 audit files, commit 80d88fd, 73 stations; 0 problems, 32/72 stations agree |
+| 33 | `st-0654b9` | a report can be corrected without erasing it | PASS | 315 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report) |
+| 34 | `st-b7e103` | audit describes the run | PASS | 6 audit files, commit 1a1ab11, 73 stations; 0 problems, 32/72 stations agree |
 | 35 | `st-75ec34` | two machines agree, or someone says why | PASS | 2 run(s), 0 problem(s); self-test 8/8, 2 runs, 36 stations, 36 agree, 0 differ |
 | 36 | `st-77d5f2` | failing is not the same as not being able to test | PASS | 11 states, 10 rules, 13 cases; 0 problem; self-test 14/14 |
 | 37 | `st-018ab7` | the capability list is not larger than the evidence | PASS | 22 capabilities, 21 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s) |
@@ -56,7 +56,7 @@ plan `sha256:d0f201ffdb91c0d8`, rules `rules-dd5b846d`, environment `env-d4de771
 | 48 | `st-95281d` | attention is not adoption | PASS | four fake users refused on disk, a raised verdict refused, twelve ledger rules and six survival rules self-tested; verdict partly demonstrated, not sustainable, 1 yes of 8; external users 0, third-party implementations 0, reuse 0 |
 | 49 | `st-b8b786` | a claim of being better must run | PASS | every one of the 11 peer rows names a check this bench runs, and three broken tables were refused on disk; 29 rows, 11 peer, 0 rows claiming to lack nothing |
 | 50 | `st-ea8b87` | a module is where its record says | PASS | 123 entries, 35 STABLE and 88 EXPERIMENTAL, and three broken records were refused on disk; 6 of 6 fixtures refused |
-| 51 | `st-512acf` | a report must name the commit it ran on | PASS | the report names 2d0a5c0a05eb, tree clean, run 49067226226, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused |
+| 51 | `st-512acf` | a report must name the commit it ran on | PASS | the report names 840c9aa740b4, tree clean, run 49069849865, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused |
 | 52 | `st-e5a069` | the evidence a run stands on is one hashable list | PASS | 30 files (9 input, 19 output, 2 log) hashed as one list, the list hashed in turn; a dropped row and a manifest about another plan refused on disk; 7 cases in the selftest; the tree's own manifest is compared to the tree before the battery, not after it, because the battery rewrites what it lists |
 | 53 | `st-62ae0e` | a report does not become reviewed by being written | PASS | 42 step(s) on file, the report at verified; a jump to reviewed, a verified mark with no evidence and a review signed by an agent all refused on disk; 11 cases in the selftest |
 | 54 | `st-5b771c` | a claim is only as strong as the receipt it names | PASS | 6 claim(s), 2 refused, 0 receipt(s); 0 problem(s); a claim above E2 with no receipt, a hand-written count that disagrees with the file, a receipt signed by an agent and a receipt no claim points at all refused on disk; 16 cases in the selftest |
@@ -73,11 +73,11 @@ plan `sha256:d0f201ffdb91c0d8`, rules `rules-dd5b846d`, environment `env-d4de771
 | 65 | `st-99593c` | a dataset somebody else can load, and a card that says what it cannot prove | PASS | 13 self-test cases; the tables in the tree pass their own check; a sixth status word, a dropped row, a stale hash, a renamed column, a manifest with no commit, a drifting count, a card without its limits section, a card that claims a use and a receipt with no entry are each refused by name |
 | 66 | `st-4e6c11` | a claim of two institutions needs two of them | PASS | 0 seats in the register and --status says so in one line; the maintainer key filed as a seat, one key filed twice, a seat that ran nothing, a seat with no jurisdiction, a seat with no scope, the maintainer under a second hat, VERIFIED with no receipt and a register that claims two institutions while holding one are each refused by name; two distinct institutions pass; selftest 13/13 |
 | 67 | `st-b29fea` | nothing crosses a border unless somebody wrote it down | PASS | 14 rows over 18 scanned sites, 10 cross a border, 3 into a country nobody here can name, 1 loopback; an undeclared site, a row with no site, a site claimed twice, a site not in the tree, a destination with no country, an unknown country with no reason, a border typed instead of computed, a conclusion in the basis, a read row whose site can write, a write row with no log and a register with no source jurisdiction are each refused by name; an unknown country with a written reason passes; selftest 15/15 |
-| 68 | `st-660dca` | a citation is a claim with a time on it | PASS | version 0.19.0, report digest 77dae8753538, anchored by DigiCert Timestamp Authority at 2026-12-13T04:38:40Z (imprint checked, signature walked); DOI: none claimed; fourteen doctored citations are each refused by name; selftest 22/22; the three pages that quote the anchor already carry its numbers |
+| 68 | `st-660dca` | a citation is a claim with a time on it | PASS | version 0.19.0, report digest 11e976d76a8a, anchored by DigiCert Timestamp Authority at 2026-12-13T05:09:14Z (imprint checked, signature walked); DOI: none claimed; fourteen doctored citations are each refused by name; selftest 22/22; the three pages that quote the anchor already carry its numbers |
 | 69 | `st-d71e92` | a timestamp nobody walked is a claim about cryptography | PASS | the walk ends at DigiCertTrustedRootG4.crt (552f7bdcf1a7), the signer is CN=DigiCert SHA256 RSA4096 Timestamp Respond, the EKU is 1.3.6.1.5.5.7.3.8 only; 11 of 11 doctored inputs refused by name; selftest 9/9 |
 | 70 | `st-46c7fb` | one entry can be proved to a stranger who does not hold the ledger | PASS | 2 checkpoint(s), root 245b8fa8e8d53e7a, 7 ledger entries; merkle self-test 0, checkpoint self-test 0, chain 0 problem; every doctored proof and checkpoint refused by name |
 | 71 | `st-83b4d2` | the order the derived files are rendered in is written down, not remembered | PASS | 19 steps in dependency order, manifest last, read-only pass leaves the tree alone |
-| 72 | `st-70f9be` | an age can be recomputed, and the count it cannot reach is printed | PASS | self-test 21/21; verdict PARTIAL on a record of 55, count declared out of reach; a copy with its digests replaced was refused |
+| 72 | `st-70f9be` | an age can be recomputed, and the count it cannot reach is printed | PASS | self-test 21/21; verdict PARTIAL on a record of 58, count declared out of reach; a copy with its digests replaced was refused |
 | 73 | `st-a625b0` | a run's report can be carried into the tree, and a shorter one cannot | PASS | self-test 23/23; a log without its markdown half is refused by name; a report answering fewer stations than this tree asks is refused in those words; a report with one station that did not pass is refused and that station is named; a report naming rules its commit does not hash to is refused |
 
 73 of 73 stations passed.

@@ -1,5 +1,5 @@
 {
- "commit": "1a1ab11a75a55528183d1d62813af435ca5a59a3",
+ "commit": "4e2a3087bad7103eed5d36bf90c69089ef197dbe",
  "commit_source": "publish/inventory.json",
  "total": 73,
  "passed": 73,
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "314 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "315 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -204,13 +204,13 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "314 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "315 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit 80d88fd, 73 stations; 0 problems, 32/72 stations agree"
+   "detail": "6 audit files, commit 1a1ab11, 73 stations; 0 problems, 32/72 stations agree"
   },
   {
    "n": 35,
@@ -312,7 +312,7 @@
    "n": 51,
    "station": "a report must name the commit it ran on",
    "ok": true,
-   "detail": "the report names 2d0a5c0a05eb, tree clean, run 49067226226, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
+   "detail": "the report names 840c9aa740b4, tree clean, run 49069849865, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
   },
   {
    "n": 52,
@@ -414,7 +414,7 @@
    "n": 68,
    "station": "a citation is a claim with a time on it",
    "ok": true,
-   "detail": "version 0.19.0, report digest 77dae8753538, anchored by DigiCert Timestamp Authority at 2026-12-13T04:38:40Z (imprint checked, signature walked); DOI: none claimed; fourteen doctored citations are each refused by name; selftest 22/22; the three pages that quote the anchor already carry its numbers"
+   "detail": "version 0.19.0, report digest 11e976d76a8a, anchored by DigiCert Timestamp Authority at 2026-12-13T05:09:14Z (imprint checked, signature walked); DOI: none claimed; fourteen doctored citations are each refused by name; selftest 22/22; the three pages that quote the anchor already carry its numbers"
   },
   {
    "n": 69,
@@ -438,7 +438,7 @@
    "n": 72,
    "station": "an age can be recomputed, and the count it cannot reach is printed",
    "ok": true,
-   "detail": "self-test 21/21; verdict PARTIAL on a record of 55, count declared out of reach; a copy with its digests replaced was refused"
+   "detail": "self-test 21/21; verdict PARTIAL on a record of 58, count declared out of reach; a copy with its digests replaced was refused"
   },
   {
    "n": 73,

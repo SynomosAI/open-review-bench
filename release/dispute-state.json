@@ -49,14 +49,14 @@
   "says": "no open dispute",
   "signed_answers": 0,
   "stamps": {
-    "asks": 8,
+    "asks": 9,
     "count": 6,
     "gen_time": "2026-12-12T21:29:24",
     "line_sha256": "b7c487fe20d7ea2a",
     "max_wait_days": 2,
     "signed_by": "DigiCert Trusted Root G4",
     "token_sha256": "d0892df7fa5352a7",
-    "unanswered": 2
+    "unanswered": 3
   },
   "supplements": 0,
   "supplements_at_cap": 0,
