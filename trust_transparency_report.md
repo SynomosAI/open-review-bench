@@ -374,8 +374,9 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 312 | 2026-12-13T10:52:22+0800 | republished | `sha256:fa87089851fc` | the report in the tree now answers run 49058130301 |
 | 313 | 2026-12-13T11:58:11+0800 | republished | `sha256:0dcb83e3ca2f` | the report now answers run 49063807476 |
 | 314 | 2026-12-13T12:38:46+0800 | republished | `sha256:77dae8753538` | round 108 removes a citation kind that no reader could open |
+| 315 | 2026-12-13T13:09:21+0800 | republished | `sha256:11e976d76a8a` | round 109 requires a reading sentence to carry a figure its citation holds; the report is  |
 
-314 events, 314 of them publications. A publication without a reason is refused by
+315 events, 315 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections
