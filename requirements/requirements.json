@@ -8448,6 +8448,37 @@
           "why": "first binding for R159: preflight reads governance/rule_changes.json beside the drift and names the entry that answers for the moved bytes, or says none does"
         }
       ]
+    },
+    {
+      "id": "R160",
+      "outcome": "O4",
+      "deliverable": "governance/rule_changes.py",
+      "command": "python3 governance/rule_changes.py --check",
+      "requirement": "Round 105 read the register beside the drift and could say 'no governance entry covers it at all' about one file: the register itself. The file that says why every other bar moved was not one of the bars it accounted for, so the one edit that would make every other reason unverifiable -- an entry rewritten after the fact -- was the one edit nobody would notice. A file cannot carry the digest of its own bytes, because writing the entry changes them. So the register now governs itself by prefix: an entry about the register records the digest of the entries that stood before it, canonically serialised, and --check recomputes that prefix from the same file. Editing, inserting or dropping any earlier entry changes the prefix, and the register refuses to load until the reason is rewritten too.",
+      "review_scope": "selftest 9/9 (was 7): a register that names the entries behind its own entry passes; an entry edited after the register's own entry was written is refused by id with both digests; an entry inserted in front of it is refused. preflight.py reads the register's own entry as governed by prefix, so a moved register is called registered instead of being reported as unrecorded bytes (preflight selftest 34/34, was 31).",
+      "task": "let the register account for its own change, without a file naming its own digest",
+      "status": "met",
+      "verdict": "UNVERIFIED",
+      "verification_method": "governance/rule_changes.py --selftest (9/9) plus --check against the tree, and preflight.py --selftest reading the register's own entry as governed by prefix",
+      "verified_on": "2026-12-13",
+      "reviewed_on": "2026-12-13",
+      "sha256": "9e2fe131e2d0a2fab76e04f9edb0bc97f8f811ca4541f3131d98460b7a845d67",
+      "history": [
+        {
+          "on": "2026-12-13",
+          "why": "registered with the prefix design: an entry about the register records the digest of the entries before it, recomputed from the same file, so an entry edited, inserted or dropped afterwards is refused by id with both digests"
+        },
+        {
+          "on": "2026-12-13",
+          "why": "first binding for R160: governance/rule_changes.py gains SELF/canonical()/prefix_digest() and refuses the register until its own entry matches the entries behind it"
+        }
+      ],
+      "why_it_matters": "a rule that governs the reasons for rule changes and cannot account for its own changes is the shortest path to a tree where every reason is technically present and none is checkable.",
+      "evidence": "governance/rule_changes.json declares rule 'register' at 1.0.0 with RC-0006 recording the prefix digest of RC-0001..RC-0005; --check prints 'rule register: 6 entr(ies); register at 1.0.0, digest d6ebd3b403fc; 3 report(s) named'.",
+      "bound_files": [
+        "governance/rule_changes.py"
+      ],
+      "checked_on": "2026-12-13"
     }
   ],
   "verdicts": [

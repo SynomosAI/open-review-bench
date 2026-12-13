@@ -26,6 +26,23 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 REG = os.path.join(HERE, "rule_changes.json")
+# Round 106: the register is a rule too, and a file cannot carry the digest of itself -- adding the entry
+# changes the bytes the entry would name. So the register governs itself by *prefix*: an entry about the
+# register records the digest of the entries that stood before it, canonically serialised. That is
+# checkable from the same file, with no git and no second copy, and it catches the fault that matters:
+# an entry edited, inserted or dropped after the fact changes the prefix every later entry was written on.
+SELF = "governance/rule_changes.json"
+
+
+def canonical(entries):
+    """One byte string for a list of entries, so a prefix digest does not depend on formatting."""
+    return "\n".join(json.dumps(e, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+                     for e in entries).encode("utf-8")
+
+
+def prefix_digest(entries, index):
+    """The digest of every entry before `index`, which is what an entry about the register records."""
+    return hashlib.sha256(canonical(entries[:index])).hexdigest()
 
 
 def load(path=None):
@@ -64,6 +81,15 @@ def problems(doc):
             bad.append("rule %r: the register's last entry is %s, the declaration says %s"
                        % (name, e.get("to"), r.get("version")))
         want = e.get("rules_sha256")
+        if r.get("path") == SELF:
+            # Round 106: a file cannot name its own digest, so the register names the entries behind it.
+            index = entries.index(tail[-1])
+            got = prefix_digest(entries, index)
+            if want != got:
+                bad.append("the register's own entry %s records %s for the entries before it, and they hash "
+                           "to %s: an entry was edited, inserted or dropped after it was written"
+                           % (e.get("id"), str(want)[:12], got[:12]))
+            continue
         try:
             got = digest(r["path"])
         except Exception as ex:
@@ -182,6 +208,35 @@ def selftest():
 
     checks.append(("the same rule starting from nothing twice is refused",
                    mutated(second_start) != []))
+
+    # Round 106: the register governs itself, by prefix rather than by its own bytes.
+    def self_rule(m):
+        import copy
+        m["rules"]["register"] = {"path": SELF, "semantics": "orb-register/1", "version": "1.0.0",
+                                  "decides": "which rules this project judges by, and why each of them moved"}
+        m["entries"].append({"id": "RC-9100", "on": "2026-12-13", "rule": "register", "from": None,
+                             "to": "1.0.0", "semantics": "orb-register/1",
+                             "rules_sha256": prefix_digest(m["entries"], len(m["entries"])),
+                             "why": "the register is a rule too, and it names the entries it was written on",
+                             "affects": ["none"], "verdict_changes": [], "approved_by": "maintainer",
+                             "basis": "selftest fixture: the prefix digest is the honest self-reference"})
+
+    checks.append(("a register that names the entries behind its own entry passes",
+                   mutated(self_rule) == []))
+
+    def self_tampered(m):
+        self_rule(m)
+        m["entries"][1]["why"] = m["entries"][1]["why"] + " and this sentence was added later"
+
+    checks.append(("an entry edited after the register's own entry was written is refused",
+                   mutated(self_tampered) != []))
+
+    def self_inserted(m):
+        self_rule(m)
+        m["entries"].insert(1, dict(m["entries"][0], id="RC-9101"))
+
+    checks.append(("an entry inserted in front of the register's own entry is refused",
+                   mutated(self_inserted) != []))
 
     ok = all(v for _, v in checks)
     for n, v in checks:

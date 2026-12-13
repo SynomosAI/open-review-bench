@@ -156,7 +156,10 @@ def registered_moves(doc=None, root=None):
         if not entries:
             continue
         last = entries[-1]
-        out[path] = {"rule": name, "entry": last.get("id"), "sha256": last.get("rules_sha256")}
+        out[path] = {"rule": name, "entry": last.get("id"), "sha256": last.get("rules_sha256"),
+                     # Round 106: a file cannot record its own digest, so an entry about the register
+                     # records the entries behind it. Its digest is not comparable to the file's.
+                     "self": last.get("rule") == "register"}
     return out
 
 
@@ -167,7 +170,11 @@ def registration_sentence(drift, registered):
     parts = []
     for path, _said, here_sha in drift:
         rec = registered.get(path)
-        if rec and rec.get("sha256") == here_sha:
+        if rec and rec.get("self"):
+            parts.append("%s moved and the move is registered as %s -- the register governs itself by "
+                         "prefix, so its entry names the entries behind it rather than these bytes"
+                         % (path, rec.get("entry")))
+        elif rec and rec.get("sha256") == here_sha:
             parts.append("%s moved and the move is registered as %s" % (path, rec.get("entry")))
         elif rec:
             parts.append("%s moved and no governance entry records these bytes: %s carries %s, the tree hashes %s"
@@ -528,6 +535,21 @@ def selftest():
               registration_sentence([("acceptance.py", "d" * 64, "f" * 64)], reg))
         check("no drift means nothing is said about registration",
               registration_sentence([], reg) == "")
+
+        # Round 106: the register is a rule too. Its entry records the entries behind it, so its digest
+        # can never equal the file's own, and the sentence must say that instead of claiming a mismatch.
+        selfdoc = {"rules": {"register": {"path": "governance/rule_changes.json"}},
+                   "entries": [{"id": "RC-0006", "rule": "register", "rules_sha256": "a" * 64}]}
+        selfreg = registered_moves(selfdoc)
+        check("the register's own path is read as governed by prefix, not by its file digest",
+              selfreg.get("governance/rule_changes.json", {}).get("self") is True)
+        said = registration_sentence([("governance/rule_changes.json", "d" * 64, "c" * 64)], selfreg)
+        check("a moved register is called registered, with the prefix reason and no byte mismatch",
+              "RC-0006" in said and "by prefix" in said and "no governance entry" not in said)
+        other = registered_moves({"rules": {"uc30": {"path": "uc30/check_uc30.py"}},
+                                  "entries": [{"id": "RC-0001", "rule": "uc30", "rules_sha256": "a" * 64}]})
+        check("a rule that is not the register is still compared byte for byte",
+              other.get("uc30/check_uc30.py", {}).get("self") is False)
     finally:
         try:
             src.unlink()

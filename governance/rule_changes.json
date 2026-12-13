@@ -12,6 +12,12 @@
       "semantics": "orb-requirements/1",
       "version": "1.1.2",
       "decides": "which outcomes the tree promises and which file answers each of them: the rows a report's numbers are read against, and the file that moved under the report in the tree when the drift sentence named it"
+    },
+    "register": {
+      "path": "governance/rule_changes.json",
+      "semantics": "orb-register/1",
+      "version": "1.0.0",
+      "decides": "which rules this project judges by, and why each of them moved: the file a reader opens to find out whether a bar was raised with a written reason, and therefore the one file whose quiet edit would make every other answer unchecked"
     }
   },
   "entries": [
@@ -94,6 +100,22 @@
       "verdict_changes": [],
       "approved_by": "maintainer, single signer",
       "basis": "no requirement's text changed: release/loop.py gained a written entry for round 104's two census freezes, and the rows bound to it were re-signed against the new digest. A reader counting entries should read RC-0004 and RC-0005 together: both record signature churn, neither records a new promise"
+    },
+    {
+      "id": "RC-0006",
+      "on": "2026-12-13",
+      "rule": "register",
+      "from": null,
+      "to": "1.0.0",
+      "semantics": "orb-register/1",
+      "rules_sha256": "d6ebd3b403fc1ec513d3112b20758910db0f455b72fd1833c947ed29f280ba49",
+      "why": "the register governed the station code and the requirements file and not itself, so the one file that says why every other bar moved could be edited with no entry at all. A file cannot carry the digest of its own bytes -- adding the entry changes them -- so it names the digest of the entries that stood before it, which is checkable from the same file and catches an entry edited, inserted or dropped after the fact",
+      "affects": [
+        "none"
+      ],
+      "verdict_changes": [],
+      "approved_by": "maintainer, single signer",
+      "basis": "no report's verdicts depend on the register's bytes: the register decides whether a reason was written, not whether a case passes. The prefix digest is over the five entries that preceded this one, so every later entry can be appended without disturbing it"
     }
   ]
 }
