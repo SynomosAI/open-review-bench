@@ -10,7 +10,7 @@
     "requirements": {
       "path": "requirements/requirements.json",
       "semantics": "orb-requirements/1",
-      "version": "1.1.8",
+      "version": "1.1.9",
       "decides": "which outcomes the tree promises and which file answers each of them: the rows a report's numbers are read against, and the file that moved under the report in the tree when the drift sentence named it"
     },
     "register": {
@@ -272,6 +272,27 @@
       "verdict_changes": [],
       "approved_by": "maintainer, single signer",
       "basis": "removing a citation kind cannot move a station verdict: no station reads the register, and the check it changes inspects entries rather than results"
+    },
+    {
+      "id": "RC-0013",
+      "on": "2026-12-13",
+      "rule": "requirements",
+      "from": "1.1.8",
+      "to": "1.1.9",
+      "semantics": "orb-requirements/1",
+      "rules_sha256": "a77a463d56477cf8082961e17589ac8764b64be942225aa8aa28299cd13b0635",
+      "reading": {
+        "kind": "report",
+        "id": "0dcb83e3ca2f",
+        "says": "the report the tree carried when fifteen rows were re-bound"
+      },
+      "why": "fifteen rows are re-bound after the retraction: four watch the register, eleven watch release/loop.py; no requirement was added, withdrawn or reworded beyond R162 already recorded under RC-0012, and only published digests moved here",
+      "affects": [
+        "none"
+      ],
+      "verdict_changes": [],
+      "approved_by": "maintainer, single signer",
+      "basis": "a re-binding records the file a row watches; it cannot change what any station decides, and the loop rows it touches are read by no station"
     }
   ]
 }
