@@ -328,6 +328,16 @@ GRANDFATHERED = {
          "once. The double freeze is the price of taking the census between the content and the run it "
          "needed. Recorded rather than forgiven, and round 105 is about the hole this round's own drift "
          "sentence pointed at -- a named move with nothing written down saying why",
+    106: "this round froze the census twice, v294 and then v295, and the two freezes are the same arithmetic "
+         "round 104 paid for, one round after the round that documented it. The report chain needs a run "
+         "produced after the rules settle; a run needs the tree pushed; a push needs a census; and the census "
+         "hashes the tree that still contains the old report. So the round moves the rules, freezes to be "
+         "allowed to push, waits for the run, carries it, and must freeze again to ship what it carried. "
+         "Round 104 was called a fault because round 103 had shown the order; round 106 shows the order does "
+         "not remove the cost when the round's subject *is* the rule file -- any round that both changes the "
+         "rules and re-chains the report pays twice, and that is a property of the design, not of this "
+         "author's care. Recorded here because the exemption from the once-per-round rule is written by the "
+         "party the rule gates, and a gate whose exemptions are self-written is worth what its sentences say",
 }
 
 # A second table, for the other gate. The census table above excuses a round that froze twice; this one

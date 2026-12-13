@@ -10,7 +10,7 @@
     "requirements": {
       "path": "requirements/requirements.json",
       "semantics": "orb-requirements/1",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "decides": "which outcomes the tree promises and which file answers each of them: the rows a report's numbers are read against, and the file that moved under the report in the tree when the drift sentence named it"
     },
     "register": {
@@ -116,6 +116,22 @@
       "verdict_changes": [],
       "approved_by": "maintainer, single signer",
       "basis": "no report's verdicts depend on the register's bytes: the register decides whether a reason was written, not whether a case passes. The prefix digest is over the five entries that preceded this one, so every later entry can be appended without disturbing it"
+    },
+    {
+      "id": "RC-0007",
+      "on": "2026-12-13",
+      "rule": "requirements",
+      "from": "1.1.2",
+      "to": "1.1.3",
+      "semantics": "orb-requirements/1",
+      "rules_sha256": "44c7ad4d2afb041197c2037ccfd1cfffe584e2882f5bef176641f9370339fa2d",
+      "why": "R160 is registered and four readings re-bound (R73, R157, R158, R159 to preflight.py; R42 to the register) because preflight now treats the register's own entry as governed by prefix. The bar itself is unchanged: 160 requirements, the same four outcomes, the same commands. What moved is one added requirement and the digests of five existing ones",
+      "affects": [
+        "none"
+      ],
+      "verdict_changes": [],
+      "approved_by": "maintainer, single signer",
+      "basis": "adding R160 and re-binding five entries cannot change any station's verdict: no station reads the requirements file, and the parser that counts requirements was not touched"
     }
   ]
 }

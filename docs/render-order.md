@@ -3523,3 +3523,53 @@ that an entry exists, climbs, names what it affects and runs to at least eight w
 words are true, and an entry that says "needed for the next round" satisfies every structural test. That is
 the next honest distance, and it is the reason the register now has to be read by a person, not only by
 `--check`.
+
+## Round 106 — the register is a bar too, and it cannot name its own bytes
+
+Round 105 could print, about a file that had moved, `no governance entry covers it at all`. The last time it
+printed that, the file was `governance/rule_changes.json`. The register governed the station code and the
+requirements file and not itself, so the one edit that would make every other reason unverifiable -- an entry
+rewritten after the fact, or an inconvenient one dropped -- was the one edit nothing would notice. Every
+reason would still be present, and none would be checkable.
+
+The obstacle is arithmetic, not policy. An entry that records the digest of the register's own bytes is
+wrong the moment it is written, because writing it changes those bytes. Pinning the digest into a second
+file only moves the question: that file then has the same problem.
+
+So the register governs itself **by prefix**. An entry whose rule is `register` records the digest of the
+entries that stood before it, canonically serialised -- one compact JSON object per entry, sorted keys, joined
+by newlines. `--check` recomputes that prefix from the same file, with no git, no second copy and no
+timestamp. Round 106 declares the rule (`orb-register/1`, starting at `1.0.0`) and writes `RC-0006` with the
+prefix digest of `RC-0001`..`RC-0005`.
+
+What the prefix catches is exactly the fault that matters. Appending a new entry leaves every earlier prefix
+untouched, so ordinary work never trips it. Editing an entry, inserting one in front, or deleting one changes
+the bytes every later entry was written on, and the register refuses to load:
+
+```
+the register's own entry RC-0006 records 4f8a1c02d3be for the entries before it,
+and they hash to 91b7e0d55c34: an entry was edited, inserted or dropped after it was written
+```
+
+Three self-checks were added for the shape (a register that names its own prefix passes; an edited entry is
+refused; an inserted entry is refused), and `preflight.py` learned to read the register's own path as governed
+by prefix rather than by its file digest -- otherwise every round would report the register as moved with no
+entry recording its bytes, which is now permanently true and permanently fine. Preflight's drift sentence for
+that file reads:
+
+```
+governance/rule_changes.json moved and the move is registered as RC-0006 -- the register governs itself by
+prefix, so its entry names the entries behind it rather than these bytes
+```
+
+**What this does not fix.** The prefix digest says *the entries have not changed since the last one about the
+register was written*. It does not say the reasons in them are true, and it does not stop an author from
+writing an entry and its reason in the same sitting. It closes the silent-edit door, not the plausible-sentence
+door.
+
+**The cost of this round, stated plainly.** The report chain needs a run produced *after* the rules settle,
+and a run needs the tree pushed, and a push needs the census, and the census hashes the tree that contains the
+report. So a round that moves the rules and then re-chains the report pays for two censuses. Round 104 paid
+this and was flagged; round 106 pays it again and writes the second one down in `release/loop.py`
+(`GRANDFATHERED[106]`) rather than letting the gate go quiet. A gate whose exemptions are written by the party
+it gates is worth exactly as much as the sentence attached -- which is the same limit this round is about.
