@@ -554,3 +554,7 @@ The receipt line points at a register entry, and from round 111 the entry's clai
 ## §112 · A receipt whose record is compared with the file
 
 From round 112 one comparison in this tree is between a record and the bytes it describes: the newest lifecycle line's `sha256` must equal the digest of `reports/ORB-REPORT-0001.json`, recomputed when the check runs. Older lines stay as history, and the reason is written down rather than assumed. A reader holding this zip can repeat the comparison with `sha256sum` and one `jq`; they do not need to trust either the log or the entry. The boundary is named too: the report's 73 verdicts are checked by the chain, not by this register.
+
+## §113 · A receipt whose numbers are the run's
+
+The archive this receipt rides in carries a report that prints three numbers: 73 cases, 73 passes, the word PASS. Round 112 made the log answer for the file; round 113 makes the file answer for the run. All three numbers are re-derived from `acceptance_report.json` when `governance/rule_changes.py --check` runs, so a reader holding the zip can do the same with `jq` in one line each, and a report of another run is refused by name instead of being compared to a count that is not its own. What this still does not prove is that the 73 stations were the right stations to run; it proves the report did not invent its own arithmetic.

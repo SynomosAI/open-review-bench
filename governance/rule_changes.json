@@ -10,7 +10,7 @@
     "requirements": {
       "path": "requirements/requirements.json",
       "semantics": "orb-requirements/1",
-      "version": "1.1.13",
+      "version": "1.1.14",
       "decides": "which outcomes the tree promises and which file answers each of them: the rows a report's numbers are read against, and the file that moved under the report in the tree when the drift sentence named it"
     },
     "register": {
@@ -457,6 +457,32 @@
       "verdict_changes": [],
       "approved_by": "maintainer, single signer",
       "basis": "the check recomputes a digest of a file already in the tree and compares it with a line already in the tree; no station reads the register, so no verdict can move"
+    },
+    {
+      "id": "RC-0018",
+      "on": "2026-12-13",
+      "rule": "requirements",
+      "from": "1.1.13",
+      "to": "1.1.14",
+      "semantics": "orb-requirements/1",
+      "rules_sha256": "7a0d722b36d80c5c811a07d81ed18724560114c2d697f2235217855cfb101dac",
+      "reading": {
+        "kind": "report",
+        "id": "8ce91d2fec0f",
+        "says": "lifecycle seq 318 holds the report bytes the count check reads, the newest line in this tree",
+        "claim": {
+          "field": "sha256",
+          "op": "startswith",
+          "value": "8ce91d2fec0f"
+        }
+      },
+      "why": "R167 is registered and the report now answers for its own arithmetic: its case count, its PASS count and its summary word are held against acceptance_report.json, and a report of another run is refused by name rather than compared to someone else's count",
+      "affects": [
+        "none"
+      ],
+      "verdict_changes": [],
+      "approved_by": "maintainer, single signer",
+      "basis": "the check reads two files already in the tree and compares three integers; no station reads the register, so no verdict can move"
     }
   ]
 }

@@ -40,7 +40,7 @@ R38,ip/ip.py,e01e607b812b28beeb6feb11e58b22c50d76be88bec628df4ea60f56d4b45e71,UN
 R39,spec/master_spec.py,3ba7bc8276ca05e345b875b480446b582b9caeed359425ce6d90edf949c8c371,UNVERIFIED,python spec/master_spec.py --check
 R40,offline_verifier/verify.py,bbf4bcb0a11a4820233dc11d7609039c645ee2151c91440e0942d2a8c65ee330,UNVERIFIED,python offline_verifier/verify.py --report reports/ORB-REPORT-0001.json --key trust/keys/report-signing-2026.pub.pem
 R41,trust/keys/revocations.json,c02fd2d2d100271474cd4132bf942ff5d1563f1daf114da643af4e3b23c3ec69,UNVERIFIED,python reports/sign.py --verify reports/ORB-REPORT-0001.json
-R42,governance/rule_changes.py,aa22e570452f3818bd2dfdc805f4983eccd192863192a3713fbb2985e7b7ec4a,UNVERIFIED,python governance/rule_changes.py --check
+R42,governance/rule_changes.py,b105861f2d936e2fe0d8580b265ae4a4ba0c7c009b761abe209a8698d4f60438,UNVERIFIED,python governance/rule_changes.py --check
 R43,supply/supply.py,39be4116940a5e95047e5c519b693ac1c952402b94ce69746d72d40855cb95bf,UNVERIFIED,python supply/supply.py --check
 R44,exit/v21.py,b9d29f71e0deb539aa0d1f243854cb70f0b1e4673c0156034790b4ea081324d0,UNVERIFIED,python exit/v21.py --check
 R45,interop/engine.py,f2ad6bf25c58ee452f311112c6fec3511569632c20d4b53a16459547c94ba104,UNVERIFIED,python interop/engine.py --check
@@ -77,14 +77,14 @@ R75,cite/cite.py,03d63f23475bef0ac0dc15b45404a8e1584145c8dc3d0bfac404ac07012965c
 R76,converge.py,f0479889d4f8308d1d72c08ae0d2a8cdd851317cd3ceb9e5074778f4e00eb318,UNVERIFIED,python converge.py --selftest
 R77,reports/sign.py,0e46ef736fd343ce1fc5c60d399bd830abfa05ba053c7835ee574f8597879078,UNVERIFIED,python reports/sign.py --verify reports/ORB-REPORT-0001.json
 R78,workflows/audit.py,d57fde1822feff504b89216423d1e883e70812398c3b95427ae2408b02e958b7,UNVERIFIED,python workflows/audit.py --selftest
-R79,release/loop.py,0ce30cafb41398d2e7e1b0dc9108f6eecc3097c75b18ec45f5ae5f1a76dde986,UNVERIFIED,python release/loop.py --selftest
-R80,release/loop.py,0ce30cafb41398d2e7e1b0dc9108f6eecc3097c75b18ec45f5ae5f1a76dde986,UNVERIFIED,python release/loop.py --check
+R79,release/loop.py,5598299b703494d78b41fb416dfe6b766c867225957315cc4c57da48d2ffaa7c,UNVERIFIED,python release/loop.py --selftest
+R80,release/loop.py,5598299b703494d78b41fb416dfe6b766c867225957315cc4c57da48d2ffaa7c,UNVERIFIED,python release/loop.py --check
 R81,publish/freeze.py,35f00160ad8c5260df7904347a51380fcdb4a6c54cb6ebd8b646dc4efceb0ada,UNVERIFIED,python publish/freeze.py --selftest
-R82,release/loop.py,0ce30cafb41398d2e7e1b0dc9108f6eecc3097c75b18ec45f5ae5f1a76dde986,UNVERIFIED,python release/loop.py --check
+R82,release/loop.py,5598299b703494d78b41fb416dfe6b766c867225957315cc4c57da48d2ffaa7c,UNVERIFIED,python release/loop.py --check
 R83,ip/claims.py,21747f6d4cae1147d0a3e74cad81a5844fbea2f2361e23cecb98824462490936,UNVERIFIED,python ip/claims.py --selftest
-R84,release/loop.py,0ce30cafb41398d2e7e1b0dc9108f6eecc3097c75b18ec45f5ae5f1a76dde986,UNVERIFIED,python release/loop.py --selftest
+R84,release/loop.py,5598299b703494d78b41fb416dfe6b766c867225957315cc4c57da48d2ffaa7c,UNVERIFIED,python release/loop.py --selftest
 R85,release/reread.py,35b01a31d9e97ac85a2eb2a90384825612e85c0f8b5d30dbd9d8860fbc53ac4e,UNVERIFIED,python release/reread.py --selftest
-R86,release/loop.py,0ce30cafb41398d2e7e1b0dc9108f6eecc3097c75b18ec45f5ae5f1a76dde986,UNVERIFIED,python release/loop.py --check
+R86,release/loop.py,5598299b703494d78b41fb416dfe6b766c867225957315cc4c57da48d2ffaa7c,UNVERIFIED,python release/loop.py --check
 R87,release/reread.py,35b01a31d9e97ac85a2eb2a90384825612e85c0f8b5d30dbd9d8860fbc53ac4e,UNVERIFIED,python release/reread.py --selftest
 R88,release/reread.py,35b01a31d9e97ac85a2eb2a90384825612e85c0f8b5d30dbd9d8860fbc53ac4e,UNVERIFIED,python release/reread.py --selftest
 R89,release/reread.py,35b01a31d9e97ac85a2eb2a90384825612e85c0f8b5d30dbd9d8860fbc53ac4e,UNVERIFIED,python release/reread.py --selftest
@@ -113,11 +113,11 @@ R111,release/witness.py,184c99ab6bc9e7a74539d3d85381bc762305601ea17f201a1c6d995c
 R112,release/stamp.py,dfc06cfb4bafcc016d869513b56fc784533a92dd3af563d52b7805e58e84076c,UNVERIFIED,python release/stamp.py --check
 R113,release/stamp.py,dfc06cfb4bafcc016d869513b56fc784533a92dd3af563d52b7805e58e84076c,UNVERIFIED,python release/stamp.py --check
 R114,release/wait.py,a246ffcf5b736178537723c3f731029cda60eac860c0e857e08a2b45fd9c941e,UNVERIFIED,python release/wait.py --check
-R115,release/loop.py,0ce30cafb41398d2e7e1b0dc9108f6eecc3097c75b18ec45f5ae5f1a76dde986,UNVERIFIED,python release/loop.py --check
-R116,release/loop.py,0ce30cafb41398d2e7e1b0dc9108f6eecc3097c75b18ec45f5ae5f1a76dde986,UNVERIFIED,python release/loop.py --check
-R117,release/loop.py,0ce30cafb41398d2e7e1b0dc9108f6eecc3097c75b18ec45f5ae5f1a76dde986,UNVERIFIED,python release/loop.py --check
-R118,release/loop.py,0ce30cafb41398d2e7e1b0dc9108f6eecc3097c75b18ec45f5ae5f1a76dde986,UNVERIFIED,python release/loop.py --check
-R119,release/loop.py,0ce30cafb41398d2e7e1b0dc9108f6eecc3097c75b18ec45f5ae5f1a76dde986,UNVERIFIED,python release/loop.py --check
+R115,release/loop.py,5598299b703494d78b41fb416dfe6b766c867225957315cc4c57da48d2ffaa7c,UNVERIFIED,python release/loop.py --check
+R116,release/loop.py,5598299b703494d78b41fb416dfe6b766c867225957315cc4c57da48d2ffaa7c,UNVERIFIED,python release/loop.py --check
+R117,release/loop.py,5598299b703494d78b41fb416dfe6b766c867225957315cc4c57da48d2ffaa7c,UNVERIFIED,python release/loop.py --check
+R118,release/loop.py,5598299b703494d78b41fb416dfe6b766c867225957315cc4c57da48d2ffaa7c,UNVERIFIED,python release/loop.py --check
+R119,release/loop.py,5598299b703494d78b41fb416dfe6b766c867225957315cc4c57da48d2ffaa7c,UNVERIFIED,python release/loop.py --check
 R120,release/explain.py,6e02d3c9b3e329245554837111adbeb42ef23f5f2415097bff101a07c353cd4d,UNVERIFIED,python release/explain.py --check
 R121,release/explain.py,6e02d3c9b3e329245554837111adbeb42ef23f5f2415097bff101a07c353cd4d,UNVERIFIED,python release/explain.py --check
 R122,release/dispute-intake.py,a81b6a220a392acdc0afd9ed0ae1bb5813ec48822612111f29c13b5e7497a899,UNVERIFIED,python release/dispute-intake.py --selftest
@@ -139,7 +139,7 @@ R137,receipts/answer_receipt.py,0354f66931780bf81dd94bfb69b58dcf3205bf84bd014182
 R138,receipts/answer_receipt.py,0354f66931780bf81dd94bfb69b58dcf3205bf84bd0141823d8548cffac68d34,UNVERIFIED,python3 receipts/answer_receipt.py --ship-archive <zip>
 R139,receipts/answer_receipt.py,0354f66931780bf81dd94bfb69b58dcf3205bf84bd0141823d8548cffac68d34,UNVERIFIED,python3 receipts/answer_receipt.py --check-archive-against <zip>
 R140,receipts/answer_receipt.py,0354f66931780bf81dd94bfb69b58dcf3205bf84bd0141823d8548cffac68d34,UNVERIFIED,python3 receipts/answer_receipt.py --check-archive-against <zip>
-R141,release/loop.py,0ce30cafb41398d2e7e1b0dc9108f6eecc3097c75b18ec45f5ae5f1a76dde986,UNVERIFIED,python3 release/loop.py --check
+R141,release/loop.py,5598299b703494d78b41fb416dfe6b766c867225957315cc4c57da48d2ffaa7c,UNVERIFIED,python3 release/loop.py --check
 R142,receipts/answer_receipt.py,0354f66931780bf81dd94bfb69b58dcf3205bf84bd0141823d8548cffac68d34,UNVERIFIED,python3 receipts/answer_receipt.py --check-tree-against ARCHIVE.zip
 R143,receipts/answer_receipt.py,0354f66931780bf81dd94bfb69b58dcf3205bf84bd0141823d8548cffac68d34,UNVERIFIED,python3 receipts/answer_receipt.py --ship-archive ARCHIVE.zip
 R144,receipts/answer_receipt.py,0354f66931780bf81dd94bfb69b58dcf3205bf84bd0141823d8548cffac68d34,UNVERIFIED,python3 receipts/answer_receipt.py --outside-run ARCHIVE.zip --by LOGIN
@@ -158,10 +158,11 @@ R156,stations/carry.py,589627e4eb1a41ec5dbb162f0f9a13e3a7d9146c2aa21a0f74db7fd82
 R157,preflight.py,68b1f5d8c7cf8aa8f5f1aea18bb6b1e5ebdf07c5dc9ef843805b639dc33c7f55,UNVERIFIED,python3 preflight.py --check
 R158,preflight.py,68b1f5d8c7cf8aa8f5f1aea18bb6b1e5ebdf07c5dc9ef843805b639dc33c7f55,UNVERIFIED,python3 preflight.py --check
 R159,preflight.py,68b1f5d8c7cf8aa8f5f1aea18bb6b1e5ebdf07c5dc9ef843805b639dc33c7f55,UNVERIFIED,python3 preflight.py --check
-R160,governance/rule_changes.py,aa22e570452f3818bd2dfdc805f4983eccd192863192a3713fbb2985e7b7ec4a,UNVERIFIED,python3 governance/rule_changes.py --check
-R161,governance/rule_changes.py,aa22e570452f3818bd2dfdc805f4983eccd192863192a3713fbb2985e7b7ec4a,UNVERIFIED,python3 governance/rule_changes.py --check
-R162,governance/rule_changes.py,aa22e570452f3818bd2dfdc805f4983eccd192863192a3713fbb2985e7b7ec4a,UNVERIFIED,python3 governance/rule_changes.py --check
-R163,governance/rule_changes.py,aa22e570452f3818bd2dfdc805f4983eccd192863192a3713fbb2985e7b7ec4a,UNVERIFIED,python3 governance/rule_changes.py --check
-R164,governance/rule_changes.py,aa22e570452f3818bd2dfdc805f4983eccd192863192a3713fbb2985e7b7ec4a,UNVERIFIED,python3 governance/rule_changes.py --check
-R165,governance/rule_changes.py,aa22e570452f3818bd2dfdc805f4983eccd192863192a3713fbb2985e7b7ec4a,UNVERIFIED,python3 governance/rule_changes.py --check
-R166,governance/rule_changes.py,aa22e570452f3818bd2dfdc805f4983eccd192863192a3713fbb2985e7b7ec4a,UNVERIFIED,python3 governance/rule_changes.py --check
+R160,governance/rule_changes.py,b105861f2d936e2fe0d8580b265ae4a4ba0c7c009b761abe209a8698d4f60438,UNVERIFIED,python3 governance/rule_changes.py --check
+R161,governance/rule_changes.py,b105861f2d936e2fe0d8580b265ae4a4ba0c7c009b761abe209a8698d4f60438,UNVERIFIED,python3 governance/rule_changes.py --check
+R162,governance/rule_changes.py,b105861f2d936e2fe0d8580b265ae4a4ba0c7c009b761abe209a8698d4f60438,UNVERIFIED,python3 governance/rule_changes.py --check
+R163,governance/rule_changes.py,b105861f2d936e2fe0d8580b265ae4a4ba0c7c009b761abe209a8698d4f60438,UNVERIFIED,python3 governance/rule_changes.py --check
+R164,governance/rule_changes.py,b105861f2d936e2fe0d8580b265ae4a4ba0c7c009b761abe209a8698d4f60438,UNVERIFIED,python3 governance/rule_changes.py --check
+R165,governance/rule_changes.py,b105861f2d936e2fe0d8580b265ae4a4ba0c7c009b761abe209a8698d4f60438,UNVERIFIED,python3 governance/rule_changes.py --check
+R166,governance/rule_changes.py,b105861f2d936e2fe0d8580b265ae4a4ba0c7c009b761abe209a8698d4f60438,UNVERIFIED,python3 governance/rule_changes.py --check
+R167,governance/rule_changes.py,b105861f2d936e2fe0d8580b265ae4a4ba0c7c009b761abe209a8698d4f60438,UNVERIFIED,python3 governance/rule_changes.py --check

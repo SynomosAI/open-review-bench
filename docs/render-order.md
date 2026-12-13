@@ -3827,3 +3827,31 @@ a gate that was read.
 
 **The price, eighth time.** `v306` and `v307`, and `GRANDFATHERED[112]` is the shortest of the eight: the
 mechanism is a fact about the order, not about the round.
+
+## 113 · The numbers the report prints are the run's numbers
+
+Round 112 built one comparison between a record and the bytes it describes. The report that came out of it
+was still, in the one place that matters most to a reader, testimony about itself: it printed `summary: PASS`
+and carried 73 cases, and no line in this tree held either number against the run whose id it names. A
+report that called one case FAIL and still said PASS would have passed every gate above.
+
+So the same register gains a second comparison, one notch further out. `report_count_problems(root=None)`
+reads the newest report -- found through `reports/lifecycle.jsonl`, the same door round 112 uses -- takes
+`run_id` from it, and reads `acceptance_report.json`. If the two name different runs, the answer is a
+refusal with a reason, not a pass: a count taken from another run is the count of another run. If they name
+the same run, three things are compared against the run's own arithmetic: the number of cases, the number of
+cases whose `result` is PASS, and the summary word. The last one is the interesting one, because it is what a
+human reads first: PASS in the summary with 72 of 73 cases passing is a word ahead of the count it stands for,
+and a summary that says anything else while all 73 passed is a word behind it.
+
+Two negatives, both built in a temporary copy of the tree: one case flipped to FAIL is refused by the count
+("one of the two counts was written by hand"), and a report whose `run_id` is changed to 0 is refused by the
+run ("a count taken from another run is the count of another run"). `--selftest` is 26 -> 29.
+
+What this buys: a stranger holding the archive can check a report's headline numbers with `jq` against the
+run that produced them, without trusting `reports/report.py`. What it does not buy: that the 73 stations were
+the right stations to run, or that their verdicts are right -- that is still the chain's, and the boundary is
+written here so the next round does not have to rediscover where it is.
+
+**The price, ninth time.** `v308` and `v309`, and `GRANDFATHERED[113]` is the shortest of the nine: the order
+is the cost now, not the decision.
