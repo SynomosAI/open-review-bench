@@ -10,7 +10,7 @@
     "requirements": {
       "path": "requirements/requirements.json",
       "semantics": "orb-requirements/1",
-      "version": "1.1.12",
+      "version": "1.1.13",
       "decides": "which outcomes the tree promises and which file answers each of them: the rows a report's numbers are read against, and the file that moved under the report in the tree when the drift sentence named it"
     },
     "register": {
@@ -431,6 +431,32 @@
       "verdict_changes": [],
       "approved_by": "maintainer, single signer",
       "basis": "the claim compares a digest the register already carries with the line that carries it; no station reads the register, so no verdict can move"
+    },
+    {
+      "id": "RC-0017",
+      "on": "2026-12-13",
+      "rule": "requirements",
+      "from": "1.1.12",
+      "to": "1.1.13",
+      "semantics": "orb-requirements/1",
+      "rules_sha256": "c2d26479a74dcc00bf4da8ec40f1261ffa216162e5df5414d7bbe4bed768d549",
+      "reading": {
+        "kind": "report",
+        "id": "0dcb83e3ca2f",
+        "says": "lifecycle seq 313 holds these bytes, the report the tree carried when the log was first compared with the file",
+        "claim": {
+          "field": "sha256",
+          "op": "startswith",
+          "value": "0dcb83e3ca2f"
+        }
+      },
+      "why": "R166 is registered, the newest lifecycle line is now compared with the report file it names, and converge.py says in NOT_A_RENDER why the register is not a render step; the comparison is narrow on purpose -- older lines stay as history -- and the negative case is built in a temporary copy rather than hoped for",
+      "affects": [
+        "none"
+      ],
+      "verdict_changes": [],
+      "approved_by": "maintainer, single signer",
+      "basis": "the check recomputes a digest of a file already in the tree and compares it with a line already in the tree; no station reads the register, so no verdict can move"
     }
   ]
 }

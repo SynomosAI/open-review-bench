@@ -1277,6 +1277,10 @@
         {
           "on": "2026-12-13",
           "why": "acceptance.py's report-carry station now names the rule version in its fixture and adds a stale-rules case, because round 102 made an unnamed rule version a refusal"
+        },
+        {
+          "on": "2026-12-13",
+          "why": "round 112 added one entry to converge.py's NOT_A_RENDER so the plan names the register it now reads; the step list is unchanged"
         }
       ],
       "id": "R21",
@@ -2842,6 +2846,10 @@
         {
           "on": "2026-12-13",
           "why": "round 100 adds one entry to NOT_A_RENDER so the plan accounts for stations/carry.py, and says in the entry why a transport is not a render: it moves bytes the workflow already wrote and rewrites none, because a reshaped byte would stop matching the digest it checks. The promise this row records is unchanged"
+        },
+        {
+          "on": "2026-12-13",
+          "why": "round 112 added one entry to converge.py's NOT_A_RENDER so the plan names the register it now reads; the step list is unchanged"
         }
       ],
       "id": "R74",
@@ -2849,7 +2857,7 @@
       "requirement": "converge.py holds the render order in one list, each step paired with the reason it sits where it does, and refuses the plan outright when the manifest is not last, when a step appears twice, when a step has no reason, or when a script that reads the acceptance report and writes is neither a step nor listed with a reason for not being one. --plan prints the order with those reasons; --check runs each step's read-only form and stops at the first disagreement, naming the steps it did not reach; --run executes each step's writer in the same order and stops at the first failure, naming what was not run. It does not commit, does not freeze the census and does not re-freeze core assets, because those act on a commit and a command that renders and commits at once leaves no moment where a reader can see the tree in between. Its self-test injects a failing step, a step with no writer, and a reader taken out of the plan",
       "review_scope": "the self-test runs 12 checks: the shipped plan ends with the manifest, has no repeated step, no unaccounted reader and no problems; a plan rotated so the manifest is not last is refused by name; a fixture plan of three steps where the second exits 3 stops at that step, does not print the third, and names it as not run; a two-step plan that passes returns zero; a step with no writer is skipped and says so; the coverage gate names a reader whose step was taken out of the plan. The station runs --selftest, --plan and --check, parses the printed plan (fourteen steps, manifest last, every step with a reason), takes a `git status --porcelain` snapshot either side of the read-only pass, and requires the coverage gate to come back empty on the shipped plan, so a check form that writes is caught as a changed tree and an unplanned reader is caught as a name",
       "reviewed_on": "2026-12-13",
-      "sha256": "196f2fc17f1e6b48975f0be5ef68b10bc30b802b72c6a25a5d33e40a9ae03cd9",
+      "sha256": "f0479889d4f8308d1d72c08ae0d2a8cdd851317cd3ceb9e5074778f4e00eb318",
       "status": "EXPERIMENTAL",
       "task": "Every derived file in this repository is rendered by a script, and the scripts are not independent: the manifest records the bytes of the others, the IP matrix counts files with git ls-files, the diagnosis reads page counts that panorama and outward write. Three rounds running that order lived in a head and was wrong — round 21 rendered the manifest before diagnose and trust, round 22 rendered the IP matrix before its files were committed — and each time CI went red on a difference an ordered command would have removed. A dependency that is remembered is a dependency that will be forgotten, and the failure surfaces as a red run rather than as a missing check",
       "verdict": "UNVERIFIED",
@@ -2940,6 +2948,10 @@
         {
           "on": "2026-12-13",
           "why": "round 100 adds one entry to NOT_A_RENDER so the plan accounts for stations/carry.py, and says in the entry why a transport is not a render: it moves bytes the workflow already wrote and rewrites none, because a reshaped byte would stop matching the digest it checks. The promise this row records is unchanged"
+        },
+        {
+          "on": "2026-12-13",
+          "why": "round 112 added one entry to converge.py's NOT_A_RENDER so the plan names the register it now reads; the step list is unchanged"
         }
       ],
       "id": "R76",
@@ -2947,7 +2959,7 @@
       "requirement": "converge.py answers 'is every writer that reads the report accounted for' as a question rather than a habit. readers_in_the_tree() scans the tracked .py files for the literal report paths and a write mark (\"w\", 'w', --emit, --render, --write); uncovered() returns the ones that are neither a step in the plan nor listed in NOT_A_RENDER with a reason; problems() refuses a shipped plan that leaves one unaccounted. A NOT_A_RENDER entry that says `step: quality` counts only while that step really is in the plan, so taking the step out makes its reader visible again instead of silently exempt.",
       "review_scope": "the self-test's coverage case takes the dataset step out of the plan in memory and requires uncovered() to name dataset/build.py, and requires uncovered() to be empty on the shipped plan; the station runs --plan and --check and requires the same empty answer from the tool the plan ships.",
       "reviewed_on": "2026-12-13",
-      "sha256": "196f2fc17f1e6b48975f0be5ef68b10bc30b802b72c6a25a5d33e40a9ae03cd9",
+      "sha256": "f0479889d4f8308d1d72c08ae0d2a8cdd851317cd3ceb9e5074778f4e00eb318",
       "status": "EXPERIMENTAL",
       "task": "Round 24's two red CI runs had one cause between them, and it was not a wrong line of code: interop/engine.py and validity/quality.py both read the acceptance report and both write a file that says what they read, and neither was a step in the render order. Every step in converge.py passed while the two outputs on the tree described the previous round's report. A plan that lists only the writers somebody remembered is a plan whose silence looks like coverage.",
       "verdict": "UNVERIFIED",
@@ -4001,13 +4013,17 @@
         {
           "on": "2026-12-12",
           "why": "main merged another seat's console fix: subprocess output is decoded as utf-8 instead of the console's code page. release/reread.py changed only in those decode calls; the reading this requirement describes, and the command that produces it, are the same bytes of behaviour"
+        },
+        {
+          "on": "2026-12-13",
+          "why": "round 112 added one entry to converge.py's NOT_A_RENDER so the plan names the register it now reads; the step list is unchanged"
         }
       ],
       "id": "R85",
       "outcome": "O4",
       "requirement": "Round 29 fixed an unanchored round number, round 32 an unanchored census keyword, round 33 an unanchored act word; each correction changed the headline number after the previous one had already been quoted. release/reread.py makes a change of instrument visible as a change: it loads a classifier from its source blob (not from the tree), reads the same git log with the old one and the new one, and writes both readings plus their delta to release/rereads.jsonl. release/loop.py's --check refuses an instrument whose sha256 is not the one the last record was made with, so the reading can only change through a record, and a record whose two readings do not match the log at the record's own commit is refused, because the log keeps growing and a record that had to match today's HEAD would rot by the next commit (the chasing-the-tree mistake of round 30). converge.py runs the check as a step with no writer, because a re-read is a human act taken when the instrument moves",
       "review_scope": "nine self-checks: a classifier imports from source text; two instruments give two readings over one log; the anchored reading counts what the old one over-counted; no record is refused rather than passed; a first record carries a reading and no before; a record made against this tree passes; a reading that cannot be what the log says is refused; a record pinned to an older commit still passes after the log has grown; and a record pinned to a commit nobody holds is refused by name. The first real record reads the log as of 8233b8f with two classifiers: 64.3% (unanchored, dc51c0b) against 44.2% (anchored), 224 commits, a delta of minus 20.1 points, split by kind",
-      "reviewed_on": "2026-12-12",
+      "reviewed_on": "2026-12-13",
       "sha256": "35b01a31d9e97ac85a2eb2a90384825612e85c0f8b5d30dbd9d8860fbc53ac4e",
       "status": "EXPERIMENTAL",
       "task": "the instrument was corrected three times in five rounds, and every time the new number arrived as if it were a discovery",
