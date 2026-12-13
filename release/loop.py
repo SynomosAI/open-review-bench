@@ -367,6 +367,14 @@ GRANDFATHERED = {
          "thirteen sentences into queries against the records they cite, which rewrote the register's own "
          "prefix entry a third time. Written down because six identical prices is not a coincidence a reader "
          "should have to infer: it is the order, and the order is the point",
+    111: "the seventh round in a row to freeze the census twice, v304 and then v305. The mechanism is unchanged "
+         "and is now the least interesting thing in this entry; what is worth writing down is the other thing "
+         "this round found. Round 110's requirement text said its self-tests went 17 to 20, and the file it "
+         "committed had 23 -- the number was the round before's, carried forward, and nothing in this tree "
+         "compares a sentence in requirements.json with a count anywhere, because the figure rule of round 109 "
+         "reads the register's reading sentences and not the requirements file's prose. The correction is "
+         "recorded in R165 rather than patched into R164, and the count of self-tests is printed by --selftest "
+         "instead of being stated by a writer. Two censuses again: rule, then run, then report, then census",
 }
 
 # A second table, for the other gate. The census table above excuses a round that froze twice; this one

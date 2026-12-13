@@ -8891,6 +8891,27 @@
           "why": "round 110 turns every record reading into a claim the check can falsify, rewrites the register prefix a third time, and adds R164 plus GRANDFATHERED[110]"
         }
       ]
+    },
+    {
+      "id": "R165",
+      "outcome": "O4",
+      "deliverable": "governance/rule_changes.py",
+      "command": "python3 governance/rule_changes.py --check",
+      "requirement": "Round 110 let a record be queried and let the writer choose the field, which is the loophole it named and did not close: seq == 313 is true of any line and proves only that the line exists. Round 111 fixes the field by the kind of record. A report reading can only claim sha256 startswith <the digest it already names>; a run reading can only claim run_id == <the run it already names>. A claim on any other field, with any other operator, or with a value that is not a prefix of the digest it cites, is refused. The value is tied to the id for the same reason: a true claim about a different record is still a false citation.",
+      "review_scope": "selftest 23 -> 24: a claim on seq is refused with the words that the field is not the entry to choose; a claim whose value is not a prefix of the cited digest is refused; a run claim naming run 99999999999 against a reading of run 49072347984 is refused. All thirteen report entries now claim sha256 startswith their own digest. This round also records an error of its own: round 110 wrote that the self-tests went 17 -> 20, and the file went 20 -> 23. The number in that sentence was the previous round's, copied forward, and the file at cb636a96 is the record that contradicts it. R164 is left as written rather than quietly corrected, because a row that says what was claimed is worth more than a row that says what should have been.",
+      "task": "take the choice of field away from the writer, so a claim cannot be trivially true",
+      "status": "met",
+      "verdict": "UNVERIFIED",
+      "verification_method": "governance/rule_changes.py --check against this checkout, comparing each fixed-field claim with the record it cites; --selftest for the three refusals; the count of checks is printed by --selftest rather than stated in prose",
+      "verified_on": "2026-12-13",
+      "reviewed_on": "2026-12-13",
+      "sha256": "ff1fa65e15a6c06ee58b298faa071f67d0bd1654d60def552863dc5731617621",
+      "history": [
+        {
+          "on": "2026-12-13",
+          "why": "registered at the end of round 110, which named the free choice of field as its own remaining hole"
+        }
+      ]
     }
   ],
   "verdicts": [

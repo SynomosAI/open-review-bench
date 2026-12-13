@@ -3742,3 +3742,48 @@ removes is the free sentence, not the free choice of field.
 **The price, sixth time.** `v302` and `v303`. `GRANDFATHERED[110]` now says the thing plainly: rule, then
 run, then report, then census -- the report cannot precede the run, the census cannot precede the report,
 so a round that touches a rule pays twice.
+
+## Round 111 — the field is not the writer's to choose
+
+Round 110 gave each record reading a claim and, in its last paragraph, named the hole: the writer picks the
+field, so the writer picks one that is trivially true. `seq == 313` is true of the line and proves nothing
+but that the line exists. This round closes it the only way that works: the field is fixed by the kind of
+record.
+
+| kind | the one claim allowed |
+| --- | --- |
+| `report` | `sha256 startswith <the digest the entry already names>` |
+| `run` | `run_id == <the run the entry already names>` |
+
+A claim on any other field, with any other operator, or whose value is not a prefix of the digest it cites,
+is refused. The value is tied to the id deliberately: a true claim about a *different* record is still a
+false citation, and tying the value to the id makes that impossible rather than unlikely.
+
+```
+RC-0002: a report reading can only claim sha256 startswith <digest>; the field is not the entry's to
+choose, because the free choice is how a writer picks a field that is trivially true. Got seq == '313'
+```
+
+**Thirteen claims replaced.** Every report entry now asserts that the lifecycle line it cites carries a
+`sha256` beginning with the very digest the entry names. That is not a receipt that the line was opened; it
+is the citation checking itself. If somebody edits a line to swap the digest, the claim fails with both
+values printed.
+
+**And one error of this tree's own, recorded rather than patched.** Round 110 wrote that its self-tests went
+from 17 to 20. The file it committed had 23. The number was the previous round's, carried forward by the
+hand that wrote it — and nothing here compares a sentence in `requirements/requirements.json` with a count
+anywhere, because the figure rule of round 109 reads the register's reading sentences and not the
+requirements file's prose. Two changes follow from that, and only one of them is a rule:
+
+- `R164` is left exactly as written, and `R165` records that it is wrong, with the commit that contradicts
+  it. A row that says what was claimed is worth more than a row that says what should have been.
+- The count of self-tests is printed by `--selftest` and no longer stated by a writer in this section.
+
+**What this buys.** A citation now checks itself: the claim's value must be the digest the entry names, and
+the record must agree. The remaining freedom is gone -- a writer cannot choose a cheap field, because there
+is only one field. What is still not checked is whether the digest in the lifecycle line corresponds to the
+*report file* in the tree; that link is the chain's job, and it is checked elsewhere by digest, not by an
+entry.
+
+**The price, seventh time.** `v304` and `v305`. `GRANDFATHERED[111]` says the mechanism is unchanged and
+now the least interesting part of the entry: rule, then run, then report, then census.

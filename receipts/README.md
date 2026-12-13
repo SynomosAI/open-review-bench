@@ -546,3 +546,7 @@ Until round 108 a receipt line could name a reading and then say anything about 
 ## §110 · A receipt whose reason is a query
 
 The receipt line cites a register entry, and the entry's reading is now a query rather than a phrase: `claim {field, op, value}` checked against the record the reading names. `RC-0002`..`RC-0005` assert `seq == 311`, `RC-0006`..`RC-0010` `seq == 312`, `RC-0011`..`RC-0014` `seq == 313`, each equal to the `seq` of the lifecycle line that holds the digest the entry cites. A file reading carries no claim and the entry says why: its id is the digest, so identity and assertion coincide. What this makes checkable is that the sentence uses a field the record holds; what it leaves open is that the writer may choose a field that is trivially true. Both halves are written here, because a gate described only by what it catches is a brochure.
+
+## §111 · A receipt whose claim has no field to choose
+
+The receipt line points at a register entry, and from round 111 the entry's claim is fixed by the record it cites: `sha256 startswith <digest>` for a lifecycle line, `run_id == <run>` for the acceptance report. A value that is not a prefix of the cited digest is refused, so a true claim about a different record cannot be used as a citation. The round also publishes its own arithmetic error -- round 110 stated 20 self-tests where the file held 23 -- and leaves the wrong sentence in R164 with the correction beside it in R165. A receipt that only ever cites rounds which were right about themselves would be a stranger's receipt, not this tree's.

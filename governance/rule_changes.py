@@ -16,7 +16,9 @@ words, and what it did to reports already published. `--check` refuses four shap
 5. since round 107, a `reading` that names nothing a reader can open in this tree;
 6. since round 109, a sentence whose numbers do not come from the reading it cites -- openable is
    not the same as agreeing;
-7. since round 110, a reading that is a record and carries no claim, or a claim the record refuses.
+7. since round 110, a reading that is a record and carries no claim, or a claim the record refuses;
+8. since round 111, a claim that queries a field of the writer's choosing -- the field is fixed by the
+   kind of record, so that "pick the field that is trivially true" is not a way through.
 
     python governance/rule_changes.py --check
     python governance/rule_changes.py --selftest
@@ -179,40 +181,53 @@ def reading_problems(entry, root=None):
                            "names -- a number beside a citation has to come from that citation"
                            % (rid, "'" + says + "'", ident, ", ".join(absent)))
     if kind in ("report", "run"):
-        # Round 110: a number in the sentence proves the writer had the record open. It does not prove
-        # the sentence is true about the record. So the record is queried: one field, one operator.
+        # Round 110 let a record be queried; round 111 takes the choice of field away. If the writer picks
+        # the field, the writer picks the easiest true one -- `seq == 313` is true of the line and proves
+        # only that the line exists. So the field is now fixed by what kind of record it is: a report claim
+        # can only ask whether the line's `sha256` begins with the digest the entry already names, and a run
+        # claim can only ask whether the report's `run_id` equals the run the entry names. The value has to
+        # be consistent with the id for the same reason: otherwise a writer could claim a true thing about
+        # a different record.
         cl = rd.get("claim")
         if not isinstance(cl, dict):
             out.append("%s: the reading is a record, and the entry makes no claim on it -- prose can be "
                        "true of any record, so name one field and the value it holds" % rid)
-        else:
-            field = str(cl.get("field") or "")
-            op = str(cl.get("op") or "")
-            want = cl.get("value")
-            recs = _records(kind, ident, root)
-            if not field or not op or want is None:
-                out.append("%s: the claim needs a field, an operator and a value; got %r" % (rid, cl))
-            elif not recs:
-                out.append("%s: the claim asks about field %r, and no record for %s can be parsed out of "
-                           "this tree" % (rid, field, ident))
+        elif kind == "report":
+            field, op, want = str(cl.get("field") or ""), str(cl.get("op") or ""), str(cl.get("value") or "")
+            if field != "sha256" or op != "startswith":
+                out.append("%s: a report reading can only claim sha256 startswith <digest>; the field is not "
+                           "the entry's to choose, because the free choice is how a writer picks a field that "
+                           "is trivially true. Got %s %s %r" % (rid, field or "?", op or "?", want))
+            elif not want or not ident.startswith(want):
+                out.append("%s: the claim's value %r is not a prefix of the digest the entry names (%s), so "
+                           "it asserts something about a record other than the one cited" % (rid, want, ident))
             else:
-                rec = recs[-1]
-                if field not in rec:
-                    out.append("%s: the claim asks for field %r, and the record it cites holds %s"
-                               % (rid, field, ", ".join(sorted(rec)[:8])))
+                recs = _records(kind, ident, root)
+                if not recs:
+                    out.append("%s: the claim asks about field 'sha256', and no lifecycle line for %s can be "
+                               "parsed out of this tree" % (rid, ident))
                 else:
-                    got = rec[field]
-                    if op == "==":
-                        ok = str(got) == str(want)
-                    elif op == "startswith":
-                        ok = str(got).startswith(str(want))
-                    else:
-                        out.append("%s: claim operator %r is not one of ==, startswith" % (rid, op))
-                        ok = True
-                    if not ok:
-                        out.append("%s: the claim says %s %s %r, and the record it cites holds %r -- a "
-                                   "number beside a citation has to be about that record"
-                                   % (rid, field, op, want, got))
+                    got = str(recs[-1].get("sha256", ""))
+                    # the line writes "sha256:<hex>"; the digest the entry names is the hex, so compare hex
+                    bare = got.split(":", 1)[1] if got.startswith("sha256:") else got
+                    if not bare.startswith(want):
+                        out.append("%s: the claim says sha256 startswith %r, and the line it cites holds %r"
+                                   % (rid, want, got))
+        else:
+            field, op, want = str(cl.get("field") or ""), str(cl.get("op") or ""), str(cl.get("value") or "")
+            if field != "run_id" or op != "==" or want != ident:
+                out.append("%s: a run reading can only claim run_id == %s, the run it names; got %s %s %r"
+                           % (rid, ident, field or "?", op or "?", want))
+            else:
+                recs = _records(kind, ident, root)
+                if not recs:
+                    out.append("%s: the claim asks about field 'run_id', and acceptance_report.json cannot be "
+                               "parsed out of this tree" % rid)
+                else:
+                    got = str(recs[-1].get("run_id", ""))
+                    if got != want:
+                        out.append("%s: the claim says run_id == %r, and the report in this tree carries %r"
+                                   % (rid, want, got))
     return out
 
 
@@ -462,26 +477,36 @@ def selftest():
         checks.append(("a sentence with no figure in it is refused, because it can disagree with nothing",
                        any("carries no number" in p for p in check)))
 
-        # Round 110: a record must be queried, not described.
-        def wrong_claim(m):
+        # Round 110: a record must be queried, not described. Round 111 fixes the field.
+        def wrong_run(m):
+            e = m["entries"][-1]
+            e["reading"] = {"kind": "run", "id": "49072347984",
+                            "says": "the acceptance report of run 49072347984, 73 stations answered",
+                            "claim": {"field": "run_id", "op": "==", "value": "99999999999"}}
+
+        check = mutated(wrong_run)
+        checks.append(("a run claim that points at a different run than the one it names is refused",
+                       any("a run reading can only claim run_id" in p for p in check)))
+
+        def chosen_field(m):
             e = m["entries"][-1]
             e["reading"] = {"kind": "report", "id": "0dcb83e3ca2f",
                             "says": "lifecycle seq 313 holds these bytes, as the record shows",
-                            "claim": {"field": "seq", "op": "==", "value": 999}}
+                            "claim": {"field": "seq", "op": "==", "value": 313}}
 
-        check = mutated(wrong_claim)
-        checks.append(("a claim the record refuses is refused with both values printed",
-                       any("and the record it cites holds" in p for p in check)))
+        check = mutated(chosen_field)
+        checks.append(("a claim on a field of the writer's choosing is refused, because the field is the rule's",
+                       any("not the entry's to choose" in p for p in check)))
 
-        def no_field(m):
+        def loose_value(m):
             e = m["entries"][-1]
             e["reading"] = {"kind": "report", "id": "0dcb83e3ca2f",
                             "says": "lifecycle seq 313 holds these bytes, as the record shows",
-                            "claim": {"field": "station_count", "op": "==", "value": 73}}
+                            "claim": {"field": "sha256", "op": "startswith", "value": "a1b2c3d4e5f6"}}
 
-        check = mutated(no_field)
-        checks.append(("a claim naming a field the record does not hold is refused, with the fields it has",
-                       any("the record it cites holds" in p for p in check)))
+        check = mutated(loose_value)
+        checks.append(("a claim whose value is not a prefix of the digest it cites is refused",
+                       any("not a prefix of the digest" in p for p in check)))
 
         def prose_only(m):
             e = m["entries"][-1]

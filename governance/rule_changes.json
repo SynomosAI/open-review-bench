@@ -62,9 +62,9 @@
         "id": "0f358444b796",
         "says": "lifecycle seq 311 holds these bytes, the report the tree carried when this starting point was written",
         "claim": {
-          "field": "seq",
-          "op": "==",
-          "value": 311
+          "field": "sha256",
+          "op": "startswith",
+          "value": "0f358444b796"
         }
       }
     },
@@ -88,9 +88,9 @@
         "id": "0f358444b796",
         "says": "the same lifecycle seq 311 line, unchanged by the round that raised the row count beside it",
         "claim": {
-          "field": "seq",
-          "op": "==",
-          "value": 311
+          "field": "sha256",
+          "op": "startswith",
+          "value": "0f358444b796"
         }
       }
     },
@@ -114,9 +114,9 @@
         "id": "0f358444b796",
         "says": "the same seq 311 bytes, still the tree's own while five rows were re-signed",
         "claim": {
-          "field": "seq",
-          "op": "==",
-          "value": 311
+          "field": "sha256",
+          "op": "startswith",
+          "value": "0f358444b796"
         }
       }
     },
@@ -140,9 +140,9 @@
         "id": "0f358444b796",
         "says": "the same seq 311 bytes after the closing re-signs",
         "claim": {
-          "field": "seq",
-          "op": "==",
-          "value": 311
+          "field": "sha256",
+          "op": "startswith",
+          "value": "0f358444b796"
         }
       }
     },
@@ -153,7 +153,7 @@
       "from": null,
       "to": "1.0.0",
       "semantics": "orb-register/1",
-      "rules_sha256": "a9e1d82c15ec32748646c5c8240087d48bd6d214085aec9489df99442ce92752",
+      "rules_sha256": "08e95e2654a0543d784e34fc3e60f7ce1b58b6bb7cb1855d7b5ffc9720781cc7",
       "why": "the register governed the station code and the requirements file and not itself, so the one file that says why every other bar moved could be edited with no entry at all. A file cannot carry the digest of its own bytes -- adding the entry changes them -- so it names the digest of the entries that stood before it, which is checkable from the same file and catches an entry edited, inserted or dropped after the fact",
       "affects": [
         "none"
@@ -166,9 +166,9 @@
         "id": "fa87089851fc",
         "says": "lifecycle seq 312 holds these bytes, the report the round that made the register a rule left behind",
         "claim": {
-          "field": "seq",
-          "op": "==",
-          "value": 312
+          "field": "sha256",
+          "op": "startswith",
+          "value": "fa87089851fc"
         }
       }
     },
@@ -192,9 +192,9 @@
         "id": "fa87089851fc",
         "says": "the same seq 312 line, unchanged by the first freeze of that round",
         "claim": {
-          "field": "seq",
-          "op": "==",
-          "value": 312
+          "field": "sha256",
+          "op": "startswith",
+          "value": "fa87089851fc"
         }
       }
     },
@@ -218,9 +218,9 @@
         "id": "fa87089851fc",
         "says": "the same seq 312 bytes, unchanged by the eleven loop re-signs",
         "claim": {
-          "field": "seq",
-          "op": "==",
-          "value": 312
+          "field": "sha256",
+          "op": "startswith",
+          "value": "fa87089851fc"
         }
       }
     },
@@ -244,9 +244,9 @@
         "id": "fa87089851fc",
         "says": "the same seq 312 bytes, unchanged when the corrected self-checks landed",
         "claim": {
-          "field": "seq",
-          "op": "==",
-          "value": 312
+          "field": "sha256",
+          "op": "startswith",
+          "value": "fa87089851fc"
         }
       }
     },
@@ -263,9 +263,9 @@
         "id": "fa87089851fc",
         "says": "the same seq 312 line, the report the tree carried when that row was registered",
         "claim": {
-          "field": "seq",
-          "op": "==",
-          "value": 312
+          "field": "sha256",
+          "op": "startswith",
+          "value": "fa87089851fc"
         }
       },
       "why": "R161 is registered and three rows re-bound (R42, R160, R161 itself) after the register began demanding a reading for every entry. The bar is otherwise untouched: same 161 requirements, same four outcomes, same commands. What moved is one added requirement and the digests of three rows that watch the register",
@@ -289,9 +289,9 @@
         "id": "0dcb83e3ca2f",
         "says": "lifecycle seq 313 holds these bytes, made from run 49063807476",
         "claim": {
-          "field": "seq",
-          "op": "==",
-          "value": 313
+          "field": "sha256",
+          "op": "startswith",
+          "value": "0dcb83e3ca2f"
         }
       },
       "why": "eleven rows bound to release/loop.py are re-bound because loop.py gains GRANDFATHERED[107]; no requirement was added, withdrawn or reworded, and the only bytes that moved are the digests those eleven rows publish",
@@ -315,9 +315,9 @@
         "id": "0dcb83e3ca2f",
         "says": "the same seq 313 bytes, the report the tree carried while the retraction was written",
         "claim": {
-          "field": "seq",
-          "op": "==",
-          "value": 313
+          "field": "sha256",
+          "op": "startswith",
+          "value": "0dcb83e3ca2f"
         }
       },
       "why": "R162 is registered and this round removes a reading kind rather than adding one; the requirements file keeps its 162 rows and its four outcomes, and what moved is one row plus the digests of the rows bound to the register",
@@ -341,9 +341,9 @@
         "id": "0dcb83e3ca2f",
         "says": "the same seq 313 bytes, the report the tree carried when fifteen rows were re-bound",
         "claim": {
-          "field": "seq",
-          "op": "==",
-          "value": 313
+          "field": "sha256",
+          "op": "startswith",
+          "value": "0dcb83e3ca2f"
         }
       },
       "why": "fifteen rows are re-bound after the retraction: four watch the register, eleven watch release/loop.py; no requirement was added, withdrawn or reworded beyond R162 already recorded under RC-0012, and only published digests moved here",
@@ -367,9 +367,9 @@
         "id": "0dcb83e3ca2f",
         "says": "lifecycle seq 313 holds these bytes, the report the tree carried when the rule changed",
         "claim": {
-          "field": "seq",
-          "op": "==",
-          "value": 313
+          "field": "sha256",
+          "op": "startswith",
+          "value": "0dcb83e3ca2f"
         }
       },
       "why": "R163 is registered and thirteen sentences were rewritten to carry a figure their own citation holds; the check that enforces it also refused two of the rewritten sentences before they were committed, which is the only evidence this round can offer that the gate is not decorative",
@@ -393,9 +393,9 @@
         "id": "0dcb83e3ca2f",
         "says": "lifecycle seq 313 holds these bytes, the report the tree carried when the claim rule landed",
         "claim": {
-          "field": "seq",
-          "op": "==",
-          "value": 313
+          "field": "sha256",
+          "op": "startswith",
+          "value": "0dcb83e3ca2f"
         }
       },
       "why": "R164 is registered and thirteen records are now queried rather than described; a claim names one field, one operator and one value, and a field the record does not hold is refused together with the fields it does",
