@@ -8632,6 +8632,31 @@
           "why": "the register now demands a reading for every entry, and checks it against an artefact in this tree rather than against the sentence's length"
         }
       ]
+    },
+    {
+      "id": "R162",
+      "outcome": "O4",
+      "deliverable": "governance/rule_changes.py",
+      "command": "python3 governance/rule_changes.py --check",
+      "requirement": "Round 107 let an entry rest on a census, and a census is a picture of one tree: publish/inventory.json keeps only the newest, so a reader who receives this checkout cannot open a citation of an older one. The entry looked sourced and was unopenable, which is worse than an entry that admits it rests on a sentence. Round 108 removes the kind. Three remain -- the report bytes a lifecycle line holds, a run id some log mentions, a file whose digest still matches -- and every entry whose reading was a census is re-pointed to the report the tree carried on the day it was written. The register refuses a census citation by name, with the reason rather than a code.",
+      "review_scope": "selftest 13 -> 15: a citation of census v296@ad17aa3d is refused with the sentence about the newest tree; a kind that is not one of the three is refused by name. All eleven entries now resolve: nine to lifecycle report bytes (0f358444b796, fa87089851fc, 0dcb83e3ca2f) and one to uc30/check_uc30.py. The re-point rewrote the prefix digest RC-0006 records, so round 106's gate refused the edit again.",
+      "task": "make every citation openable in the tree a reader actually receives",
+      "status": "met",
+      "verdict": "UNVERIFIED",
+      "verification_method": "governance/rule_changes.py --check against this checkout, with each reading resolved to bytes the tree holds; --selftest for the two refusals",
+      "verified_on": "2026-12-13",
+      "reviewed_on": "2026-12-13",
+      "sha256": "69c3ea520006b9629c139333731b5a370b863f799624ca911daecedc73f8874a",
+      "history": [
+        {
+          "on": "2026-12-13",
+          "why": "registered after round 107's census kind was tested against a reader and failed: the tree keeps one census, not a history of them"
+        },
+        {
+          "on": "2026-12-13",
+          "why": "first binding for R162: reading_problems() refuses kind census and names the three kinds that survive"
+        }
+      ]
     }
   ],
   "verdicts": [

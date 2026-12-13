@@ -97,19 +97,14 @@ def reading_problems(entry, root=None):
             out.append("%s: names report %s, and no lifecycle line in this tree holds those bytes"
                        % (rid, ident))
     elif kind == "census":
-        want_v, _, want_c = ident.partition("@")
-        found = False
-        for line in _grab("publish/ledger.jsonl", root).splitlines():
-            try:
-                row = json.loads(line)
-            except ValueError:
-                continue
-            if ("v%s" % row.get("version")) == want_v and str(row.get("commit", "")).startswith(want_c):
-                found = True
-                break
-        if not found:
-            out.append("%s: names census %s, and this tree's publish/ledger.jsonl does not record it"
-                       % (rid, ident))
+        # Round 108: round 107 admitted this kind and this round takes it back. A census is a picture of
+        # one tree; publish/inventory.json holds only the newest one, so a reader who opens this checkout
+        # cannot resolve a citation of an older census at all. The entry would look sourced and be
+        # unopenable -- worse than an entry that admits it rests on a sentence.
+        out.append("%s: names census %s, and a census is a picture of one tree -- this checkout keeps only "
+                   "the newest, so the citation cannot be opened by the reader who receives it. Cite the "
+                   "report bytes, the run, or a file whose digest this tree can still check"
+                   % (rid, ident))
     elif kind == "run":
         blob = "".join(_grab(p, root) for p in ("acceptance_report.json", "outward/outside-runs.jsonl",
                                                 "outward/shipped-archives.jsonl",
@@ -127,7 +122,7 @@ def reading_problems(entry, root=None):
         if not sha or not got.startswith(sha.lower()):
             out.append("%s: names %s@%s, and that file hashes to %s" % (rid, path, sha, got[:12]))
     else:
-        out.append("%s: reading kind %r is not one of report, census, run, file" % (rid, kind))
+        out.append("%s: reading kind %r is not one of report, run, file" % (rid, kind))
     return out
 
 
@@ -340,6 +335,23 @@ def selftest():
         check = mutated(wrong_bytes)
         checks.append(("an entry naming a file digest that is not the file's is refused",
                        any("hashes to" in p for p in check)))
+
+        def older_census(m):
+            e = m["entries"][-1]
+            e["reading"] = {"kind": "census", "id": "v296@ad17aa3d",
+                            "says": "a frozen tree this checkout no longer carries a copy of"}
+
+        check = mutated(older_census)
+        checks.append(("a citation of a census is refused, because this tree keeps only the newest one",
+                       any("cannot be opened by the reader" in p for p in check)))
+
+        def typo_kind(m):
+            e = m["entries"][-1]
+            e["reading"] = {"kind": "censusz", "id": "x", "says": "a kind that is not one of the three"}
+
+        check = mutated(typo_kind)
+        checks.append(("a kind that is not one of the three is refused by name",
+                       any("is not one of" in p for p in check)))
 
     ok = all(v for _, v in checks)
     for n, v in checks:

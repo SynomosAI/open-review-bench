@@ -10,7 +10,7 @@
     "requirements": {
       "path": "requirements/requirements.json",
       "semantics": "orb-requirements/1",
-      "version": "1.1.7",
+      "version": "1.1.8",
       "decides": "which outcomes the tree promises and which file answers each of them: the rows a report's numbers are read against, and the file that moved under the report in the tree when the drift sentence named it"
     },
     "register": {
@@ -58,9 +58,9 @@
       "approved_by": "maintainer, single signer",
       "basis": "no report moved: the rows added since the last census (R157, R158) were added with their own history lines, and no report's verdicts were re-read on account of them; this entry registers the file's current bytes as the starting point, and every later move needs its own entry",
       "reading": {
-        "kind": "census",
-        "id": "v293@53b1ac1e",
-        "says": "the tree this starting point was written against, 794 files"
+        "kind": "report",
+        "id": "0f358444b796",
+        "says": "the report the tree carried while this starting point was written, 73 cases"
       }
     },
     {
@@ -79,9 +79,9 @@
       "approved_by": "maintainer, single signer",
       "basis": "the report in the tree is answered against the rows that existed when it was made; R159 adds a reading rather than removing one, so no case changed verdict, and the report is re-made this round from the new run so the row count behind it is current",
       "reading": {
-        "kind": "census",
-        "id": "v293@53b1ac1e",
-        "says": "the frozen tree whose preflight refused twenty-six times over R159"
+        "kind": "report",
+        "id": "0f358444b796",
+        "says": "the report bytes in the tree the round that raised R159 froze"
       }
     },
     {
@@ -100,9 +100,9 @@
       "approved_by": "maintainer, single signer",
       "basis": "no row's text, outcome, deliverable or command changed: only the sha256 a signature records and the history line that says why it was re-signed. No report's numbers are read against those fields.",
       "reading": {
-        "kind": "census",
-        "id": "v293@53b1ac1e",
-        "says": "the census taken before five re-signs moved the same file's bytes"
+        "kind": "report",
+        "id": "0f358444b796",
+        "says": "the same report, still the tree's own while five rows were re-signed"
       }
     },
     {
@@ -121,9 +121,9 @@
       "approved_by": "maintainer, single signer",
       "basis": "no requirement's text changed: release/loop.py gained a written entry for round 104's two census freezes, and the rows bound to it were re-signed against the new digest. A reader counting entries should read RC-0004 and RC-0005 together: both record signature churn, neither records a new promise",
       "reading": {
-        "kind": "census",
-        "id": "v293@53b1ac1e",
-        "says": "the tree whose closing bytes this entry was written on"
+        "kind": "report",
+        "id": "0f358444b796",
+        "says": "the same report bytes after the closing re-signs"
       }
     },
     {
@@ -133,7 +133,7 @@
       "from": null,
       "to": "1.0.0",
       "semantics": "orb-register/1",
-      "rules_sha256": "9f00bed5c21390dd3a94e1ed8f28d729211f6a7177ea2a9aee8ea67ba17811b9",
+      "rules_sha256": "b52ec00471d197aa42d556fca28960e102edff9b48b8a09d56ad63db8f29e2d4",
       "why": "the register governed the station code and the requirements file and not itself, so the one file that says why every other bar moved could be edited with no entry at all. A file cannot carry the digest of its own bytes -- adding the entry changes them -- so it names the digest of the entries that stood before it, which is checkable from the same file and catches an entry edited, inserted or dropped after the fact",
       "affects": [
         "none"
@@ -142,9 +142,9 @@
       "approved_by": "maintainer, single signer",
       "basis": "no report's verdicts depend on the register's bytes: the register decides whether a reason was written, not whether a case passes. The prefix digest is over the five entries that preceded this one, so every later entry can be appended without disturbing it",
       "reading": {
-        "kind": "census",
-        "id": "v295@c4294529",
-        "says": "the tree that first carried the prefix reading and a report matching it"
+        "kind": "report",
+        "id": "fa87089851fc",
+        "says": "the tree's report the round that made the register a rule left behind"
       }
     },
     {
@@ -163,9 +163,9 @@
       "approved_by": "maintainer, single signer",
       "basis": "adding R160 and re-binding five entries cannot change any station's verdict: no station reads the requirements file, and the parser that counts requirements was not touched",
       "reading": {
-        "kind": "census",
-        "id": "v294@a773681f",
-        "says": "the first freeze of the round that made the register a rule"
+        "kind": "report",
+        "id": "fa87089851fc",
+        "says": "the same report, unchanged by the first freeze of that round"
       }
     },
     {
@@ -184,9 +184,9 @@
       "approved_by": "maintainer, single signer",
       "basis": "a census exemption cannot change a station's verdict: no station reads release/loop.py, and the exempted round is judged by the sentence written beside the exemption",
       "reading": {
-        "kind": "census",
-        "id": "v294@a773681f",
-        "says": "the same frozen tree, after the eleven loop rows were re-bound"
+        "kind": "report",
+        "id": "fa87089851fc",
+        "says": "the same report, unchanged by the eleven loop re-signs"
       }
     },
     {
@@ -205,9 +205,9 @@
       "approved_by": "maintainer, single signer",
       "basis": "a corrected self-test cannot change a station's verdict: the station that failed is the one this round fixed, and it failed because the fixture was wrong, not because the reading was",
       "reading": {
-        "kind": "census",
-        "id": "v294@a773681f",
-        "says": "the same frozen tree, after the corrected self-checks were committed"
+        "kind": "report",
+        "id": "fa87089851fc",
+        "says": "the same report, unchanged when the corrected self-checks landed"
       }
     },
     {
@@ -219,9 +219,9 @@
       "semantics": "orb-requirements/1",
       "rules_sha256": "2e8bc36cd2e65f2a25ba8eece0e455c343d286329b982676fd3d8f2ad6006cbf",
       "reading": {
-        "kind": "census",
-        "id": "v295@c4294529",
-        "says": "the frozen tree this row was added on, 794 files at c4294529"
+        "kind": "report",
+        "id": "fa87089851fc",
+        "says": "the report the tree carried when R161 was registered"
       },
       "why": "R161 is registered and three rows re-bound (R42, R160, R161 itself) after the register began demanding a reading for every entry. The bar is otherwise untouched: same 161 requirements, same four outcomes, same commands. What moved is one added requirement and the digests of three rows that watch the register",
       "affects": [
@@ -240,9 +240,9 @@
       "semantics": "orb-requirements/1",
       "rules_sha256": "eb9fe3d36d93cf39460abd44bf79cc1ffa81ca37ab282d8d1877cf9a8edc14bd",
       "reading": {
-        "kind": "census",
-        "id": "v295@c4294529",
-        "says": "the frozen tree the eleven loop rows were re-bound on"
+        "kind": "report",
+        "id": "0dcb83e3ca2f",
+        "says": "the report the tree carries now, made from run 49063807476"
       },
       "why": "eleven rows bound to release/loop.py are re-bound because loop.py gains GRANDFATHERED[107]; no requirement was added, withdrawn or reworded, and the only bytes that moved are the digests those eleven rows publish",
       "affects": [
@@ -251,6 +251,27 @@
       "verdict_changes": [],
       "approved_by": "maintainer, single signer",
       "basis": "a census exemption cannot move a station verdict: no station reads release/loop.py, and the exempted round is judged by the sentence beside the exemption"
+    },
+    {
+      "id": "RC-0012",
+      "on": "2026-12-13",
+      "rule": "requirements",
+      "from": "1.1.7",
+      "to": "1.1.8",
+      "semantics": "orb-requirements/1",
+      "rules_sha256": "b8549d5e613f028cdecdcfc15bf385fa36cba2a5b7c5e3840b0aa0ecb0085c52",
+      "reading": {
+        "kind": "report",
+        "id": "0dcb83e3ca2f",
+        "says": "the report the tree carried while this retraction was written"
+      },
+      "why": "R162 is registered and this round removes a reading kind rather than adding one; the requirements file keeps its 162 rows and its four outcomes, and what moved is one row plus the digests of the rows bound to the register",
+      "affects": [
+        "none"
+      ],
+      "verdict_changes": [],
+      "approved_by": "maintainer, single signer",
+      "basis": "removing a citation kind cannot move a station verdict: no station reads the register, and the check it changes inspects entries rather than results"
     }
   ]
 }

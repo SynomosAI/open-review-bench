@@ -3613,3 +3613,47 @@ because the report can only be made from a run that exists after the rules settl
 `GRANDFATHERED[106]`; round 107 pays it again and writes `GRANDFATHERED[107]`. Two rounds in a row is no
 longer an accident -- it is the design's fixed price for rounds whose subject is the rule files, and a
 reader should treat the exemption table as a record of that price rather than as a list of leniencies.
+
+## Round 108 — a citation nobody can open is worse than no citation
+
+Round 107 gave every entry a `reading` and let it be one of four kinds, and one of the four was wrong in a
+way that only shows to a stranger. A `census` reading named a frozen tree: `v296@ad17aa3d`. This checkout
+carries `publish/ledger.jsonl`, which records that such a census existed, and `publish/inventory.json`, which
+is the census *now* -- one tree, replaced every round. So the citation pointed at something a reader can
+confirm happened and cannot open. That is worse than an entry admitting it rests on a sentence, because it
+looks sourced.
+
+The kind is gone. Three remain, and each resolves to bytes the tree actually holds:
+
+| kind | what `--check` opens |
+| --- | --- |
+| `report` | the lifecycle log's line for those report bytes |
+| `run` | the acceptance report, or an `outward/*.jsonl` log that mentions the run |
+| `file` | the file, hashed now, compared with the digest the entry names |
+
+Eleven entries were re-pointed: the nine that named a census now name the report the tree carried on the day
+they were written (`0f358444b796`, `fa87089851fc`, `0dcb83e3ca2f`), and `RC-0001` still names
+`uc30/check_uc30.py`, which has not moved. The re-point rewrote the five entries `RC-0006`'s prefix digest
+covers, so the round-106 gate refused the edit a second time -- the second round in a row where the repair
+of the reasons had to answer to the check that guards them.
+
+A census citation is now refused in words rather than by a code:
+
+```
+names census v296@ad17aa3d, and a census is a picture of one tree -- this checkout keeps only the newest,
+so the citation cannot be opened by the reader who receives it
+```
+
+**What this round is, honestly.** It is a retraction. Round 107 shipped a kind and called it the weakest of
+the four; round 108 tested that weakness against the person the register is written for and found the kind
+had to go. A register that can only add checks would be a register that never learns, so the entry that
+records this is `RC-0012` and the requirement that binds it is `R162`, and both say *removed*, not *added*.
+
+**What is still true of the three remaining kinds.** Each proves the artefact existed and can be opened. None
+proves the writer read it correctly, and none proves the artefact supports the sentence beside it. `file` is
+now the strongest, because it can be re-hashed by anyone with the checkout; `report` is the most useful,
+because a report is what a reader came for. The distance left is between *openable* and *true*.
+
+**The price, fourth time.** Four consecutive rounds with two censuses each, `v298` and `v299` this time, and
+`GRANDFATHERED[108]` says what the table has become: the cost of repairing the reasons is the same as the
+cost of adding one, because a report can only be replaced by a run made after the rule bytes settle.

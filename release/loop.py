@@ -346,6 +346,14 @@ GRANDFATHERED = {
          "the old report. So the round freezes to be allowed to push, waits, carries the run, and freezes "
          "again to ship what it carried. Recorded because the exemption is written by the party gated, and "
          "because a reader comparing rounds 104, 106 and 107 should see one shape, not three excuses",
+    108: "the fourth round in a row to freeze the census twice, v298 and then v299, and this time the price "
+         "was paid for a change that made the tree weaker on purpose. Round 107 admitted a reading kind -- "
+         "a census -- that no reader receiving this checkout can open, because publish/inventory.json keeps "
+         "one tree and not a history of them; round 108 removes the kind and re-points eleven entries, which "
+         "touches the register, the requirements file and every row bound to this one. That last part is why "
+         "the table keeps growing: a repair to the reasons costs the same two censuses as an addition, since "
+         "a report can only be replaced by a run made after the bytes settle. Written down so that a reader "
+         "counting the entries here reads a price, not a habit of asking pardon",
 }
 
 # A second table, for the other gate. The census table above excuses a round that froze twice; this one
