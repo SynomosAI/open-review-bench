@@ -15,7 +15,8 @@ words, and what it did to reports already published. `--check` refuses four shap
    listing cases;
 5. since round 107, a `reading` that names nothing a reader can open in this tree;
 6. since round 109, a sentence whose numbers do not come from the reading it cites -- openable is
-   not the same as agreeing.
+   not the same as agreeing;
+7. since round 110, a reading that is a record and carries no claim, or a claim the record refuses.
 
     python governance/rule_changes.py --check
     python governance/rule_changes.py --selftest
@@ -72,6 +73,34 @@ def _grab(rel, root=None):
             return f.read().decode("utf-8", "replace")
     except OSError:
         return ""
+
+
+def _records(kind, ident, root=None):
+    """The record(s) a reading names, parsed, so a claim can be run against one field.
+
+    Round 110. A sentence that has to contain a number from the citation can still use that number to
+    say something false: `seq 313` is in the line, and so is the word bytes, and a sentence can join them
+    any way it likes. So the reading may now carry a `claim` -- one field, one operator, one value -- and
+    `--check` pulls that field out of the record and compares. Two kinds are records: a lifecycle line
+    (a JSON object holding the report's sha256) and the acceptance report (a JSON object). A file reading
+    is not a record: its identity is already a digest of its own bytes, so there is nothing to query.
+    """
+    out = []
+    if kind == "report":
+        for line in _grab("reports/lifecycle.jsonl", root).splitlines():
+            if ident and ident in line:
+                try:
+                    out.append(json.loads(line))
+                except ValueError:
+                    pass
+    elif kind == "run":
+        raw = _grab("acceptance_report.json", root)
+        if raw.strip().startswith("{"):
+            try:
+                out.append(json.loads(raw))
+            except ValueError:
+                pass
+    return out
 
 
 def reading_problems(entry, root=None):
@@ -149,6 +178,41 @@ def reading_problems(entry, root=None):
                 out.append("%s: the sentence says %s, and %s does not hold %s anywhere in the bytes it "
                            "names -- a number beside a citation has to come from that citation"
                            % (rid, "'" + says + "'", ident, ", ".join(absent)))
+    if kind in ("report", "run"):
+        # Round 110: a number in the sentence proves the writer had the record open. It does not prove
+        # the sentence is true about the record. So the record is queried: one field, one operator.
+        cl = rd.get("claim")
+        if not isinstance(cl, dict):
+            out.append("%s: the reading is a record, and the entry makes no claim on it -- prose can be "
+                       "true of any record, so name one field and the value it holds" % rid)
+        else:
+            field = str(cl.get("field") or "")
+            op = str(cl.get("op") or "")
+            want = cl.get("value")
+            recs = _records(kind, ident, root)
+            if not field or not op or want is None:
+                out.append("%s: the claim needs a field, an operator and a value; got %r" % (rid, cl))
+            elif not recs:
+                out.append("%s: the claim asks about field %r, and no record for %s can be parsed out of "
+                           "this tree" % (rid, field, ident))
+            else:
+                rec = recs[-1]
+                if field not in rec:
+                    out.append("%s: the claim asks for field %r, and the record it cites holds %s"
+                               % (rid, field, ", ".join(sorted(rec)[:8])))
+                else:
+                    got = rec[field]
+                    if op == "==":
+                        ok = str(got) == str(want)
+                    elif op == "startswith":
+                        ok = str(got).startswith(str(want))
+                    else:
+                        out.append("%s: claim operator %r is not one of ==, startswith" % (rid, op))
+                        ok = True
+                    if not ok:
+                        out.append("%s: the claim says %s %s %r, and the record it cites holds %r -- a "
+                                   "number beside a citation has to be about that record"
+                                   % (rid, field, op, want, got))
     return out
 
 
@@ -397,6 +461,36 @@ def selftest():
         check = mutated(no_number)
         checks.append(("a sentence with no figure in it is refused, because it can disagree with nothing",
                        any("carries no number" in p for p in check)))
+
+        # Round 110: a record must be queried, not described.
+        def wrong_claim(m):
+            e = m["entries"][-1]
+            e["reading"] = {"kind": "report", "id": "0dcb83e3ca2f",
+                            "says": "lifecycle seq 313 holds these bytes, as the record shows",
+                            "claim": {"field": "seq", "op": "==", "value": 999}}
+
+        check = mutated(wrong_claim)
+        checks.append(("a claim the record refuses is refused with both values printed",
+                       any("and the record it cites holds" in p for p in check)))
+
+        def no_field(m):
+            e = m["entries"][-1]
+            e["reading"] = {"kind": "report", "id": "0dcb83e3ca2f",
+                            "says": "lifecycle seq 313 holds these bytes, as the record shows",
+                            "claim": {"field": "station_count", "op": "==", "value": 73}}
+
+        check = mutated(no_field)
+        checks.append(("a claim naming a field the record does not hold is refused, with the fields it has",
+                       any("the record it cites holds" in p for p in check)))
+
+        def prose_only(m):
+            e = m["entries"][-1]
+            e["reading"] = {"kind": "report", "id": "0dcb83e3ca2f",
+                            "says": "lifecycle seq 313 holds these bytes, as the record shows"}
+
+        check = mutated(prose_only)
+        checks.append(("a record reading with no claim at all is refused, because prose fits any record",
+                       any("makes no claim on it" in p for p in check)))
 
     ok = all(v for _, v in checks)
     for n, v in checks:

@@ -361,6 +361,12 @@ GRANDFATHERED = {
          "its citation holds, which touches the register's own prefix entry again. Written down because a "
          "reader comparing rounds 104 to 109 is entitled to see five identical prices and one reason: the "
          "order this tree insists on -- rule, then run, then report, then census -- puts the census last",
+    110: "the sixth round in a row to freeze the census twice, v302 and then v303, and the mechanism has not "
+         "changed once: a rule change needs a run after the bytes settle, the run needs a report, the report "
+         "moves the tree, and the census can only name a tree that has stopped moving. This round also turned "
+         "thirteen sentences into queries against the records they cite, which rewrote the register's own "
+         "prefix entry a third time. Written down because six identical prices is not a coincidence a reader "
+         "should have to infer: it is the order, and the order is the point",
 }
 
 # A second table, for the other gate. The census table above excuses a round that froze twice; this one

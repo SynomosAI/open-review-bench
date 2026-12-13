@@ -3697,3 +3697,48 @@ it can tell is that a writer who invents a figure gets refused by name, with the
 **The price, fifth time.** `v300` and `v301`. `GRANDFATHERED[109]` says what the repetition means: rule,
 then run, then report, then census -- the order this tree insists on puts the census last, so any round
 that touches a rule pays two freezes.
+
+## Round 110 — a reason that can be false is not a reason
+
+Round 109 made the sentence carry a number from its citation. A number is not an assertion. `seq 313` is in
+the line, the word *bytes* is in the line, and a sentence can join them any way it likes: *seq 313 holds
+these bytes* passes the figure check and says nothing the record can refuse.
+
+So the reading is now a query. Where it names a record -- a lifecycle line, which is JSON holding the
+report's digest, or `acceptance_report.json` -- the entry must carry:
+
+```json
+"claim": {"field": "seq", "op": "==", "value": 313}
+```
+
+`--check` parses the record, takes that one field, and compares. Two operators, `==` and `startswith`. A
+field the record does not hold is refused **with the fields it does hold**; a mismatch prints both values.
+A record reading with no claim is refused too: prose fits any record, which is why it is worth nothing.
+
+```
+RC-0014: the claim says seq == 999, and the record it cites holds 313 -- a number beside a citation
+has to be about that record
+```
+
+**Why a file reading is exempt, and why that is not a loophole.** A file reading's `id` already *is* the
+digest of its own bytes; `file` means "this file hashes to this". There is nothing left to query, because
+the identity and the assertion are the same object. `RC-0001` therefore keeps its sentence and no claim.
+The exemption is written into `R164` so that a reader can check the asymmetry is deliberate rather than
+forgotten.
+
+**Thirteen claims, all `seq`.** `RC-0002`..`RC-0005` claim `== 311`; `RC-0006`..`RC-0010` claim `== 312`;
+`RC-0011`..`RC-0014` claim `== 313`. Each equals the `seq` of the lifecycle line holding the digest that
+entry names -- which is what the sentence was already saying in prose, now said in a form that can fail.
+
+**What this finally buys.** A stranger can now falsify a reason without reading the writer's mind: parse the
+line, read `seq`, compare. Before this round the only way to disagree with an entry was to disagree with its
+prose. After it, there is a field whose value either matches or does not.
+
+**What it still does not buy.** The claim is one field chosen by the writer. `seq == 313` is true and it is
+not evidence *for* anything; it is a receipt that the line was opened, at the exact point the sentence says
+it was. A writer who wants to look scrupulous can pick a field that is trivially true. What this round
+removes is the free sentence, not the free choice of field.
+
+**The price, sixth time.** `v302` and `v303`. `GRANDFATHERED[110]` now says the thing plainly: rule, then
+run, then report, then census -- the report cannot precede the run, the census cannot precede the report,
+so a round that touches a rule pays twice.

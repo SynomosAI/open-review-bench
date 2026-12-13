@@ -8802,6 +8802,27 @@
           "why": "round 109 requires every reading sentence to carry a number its citation holds, rewrites thirteen sentences, and adds R163 plus GRANDFATHERED[109]"
         }
       ]
+    },
+    {
+      "id": "R164",
+      "outcome": "O4",
+      "deliverable": "governance/rule_changes.py",
+      "command": "python3 governance/rule_changes.py --check",
+      "requirement": "Round 109 made the sentence carry a number from its citation, and a number can still be used to say something false: seq 313 is in the line, the word bytes is in the line, and a sentence can join them any way it likes. Round 110 makes the reading a query. Where the reading is a record -- a lifecycle line (JSON holding the report digest) or the acceptance report (JSON) -- the entry must carry claim {field, op, value}, and --check parses the record, takes that one field, and compares. Operators are == and startswith; a field the record does not hold is refused with the fields it does hold; a mismatch prints both values. A file reading is exempt and says why: its identity already is the digest of its own bytes, so there is nothing left to query.",
+      "review_scope": "selftest 17 -> 20: a claim of seq == 999 over the line holding 0dcb83e3ca2f is refused with both values; a claim on station_count, which no lifecycle line holds, is refused with the fields it has; a record reading with no claim is refused as prose that fits any record. Thirteen report entries received claim seq == 311/312/313, each equal to the seq of the line holding the digest each names. The prefix digest RC-0006 records was rewritten again, because RC-0001..0005 changed.",
+      "task": "make a reason a query against the record it cites, not a sentence next to it",
+      "status": "met",
+      "verdict": "UNVERIFIED",
+      "verification_method": "governance/rule_changes.py --check against this checkout, parsing each cited record and comparing one field; --selftest for the three refusals",
+      "verified_on": "2026-12-13",
+      "reviewed_on": "2026-12-13",
+      "sha256": "65e4169de67433c46734ebed3443e8236be364d4ae77cbda2ce0c102efa4d2e0",
+      "history": [
+        {
+          "on": "2026-12-13",
+          "why": "registered at the end of round 109, which proved the number was in the record and could not tell whether the sentence used it honestly"
+        }
+      ]
     }
   ],
   "verdicts": [
