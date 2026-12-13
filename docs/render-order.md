@@ -3657,3 +3657,43 @@ because a report is what a reader came for. The distance left is between *openab
 **The price, fourth time.** Four consecutive rounds with two censuses each, `v298` and `v299` this time, and
 `GRANDFATHERED[108]` says what the table has become: the cost of repairing the reasons is the same as the
 cost of adding one, because a report can only be replaced by a run made after the rule bytes settle.
+
+## Round 109 — the number beside the citation has to come from it
+
+Round 108 made every reading openable. Openable is not the same as agreeing. A sentence could name a
+lifecycle line that exists -- `0dcb83e3ca2f`, seq 313 -- and then put a figure beside it the line does not
+hold: *the report answers 424242 stations*. The line opens, the sentence lies, and every check up to round
+108 passed, because they inspected the door and not what was written on it.
+
+The rule now: a reading sentence must carry at least one number of two digits or more, and **every** such
+number must appear in the bytes the entry cites -- the lifecycle lines holding that report digest, the run
+logs, or the file itself. A sentence with no figure is refused because it can disagree with nothing.
+
+```
+RC-0003: the sentence says 'the same lifecycle seq 311 line, unchanged by the round that raised R159',
+and 0f358444b796 does not hold 159 anywhere in the bytes it names
+```
+
+That refusal is not hypothetical. It fired on **my own** rewritten sentence when the rule went in: `R159`
+is a requirement id, and requirement ids are nowhere in the lifecycle line it cited. The figure had to be
+taken out, not argued for. The same happened to `R161` in `RC-0010`. Two sentences in one sitting, caught by
+the check they were written to satisfy.
+
+**All thirteen entries were rewritten** so each number comes from its own citation:
+
+| entries | number carried | where it comes from |
+| --- | --- | --- |
+| `RC-0002`..`RC-0005` | `311` | the `seq` of the lifecycle line holding `0f358444b796` |
+| `RC-0006`..`RC-0010` | `312` | the `seq` of the line holding `fa87089851fc` |
+| `RC-0011`..`RC-0013` | `313` | the `seq` of the line holding `0dcb83e3ca2f` |
+| `RC-0001` | `256` | the checker's own body, which is the sha256 checker |
+
+**What this buys, and what it does not.** A reader can now do two things in one pass: confirm the reading
+opens, and confirm the sentence's figure is in it. What is still unproven is that the figure *means* what
+the sentence claims -- `seq 313` is a sequence number, not a station count, and the check cannot tell
+whether "seq 313 holds these bytes" is a fair description of a line whose `why` says something else. What
+it can tell is that a writer who invents a figure gets refused by name, with the figure printed.
+
+**The price, fifth time.** `v300` and `v301`. `GRANDFATHERED[109]` says what the repetition means: rule,
+then run, then report, then census -- the order this tree insists on puts the census last, so any round
+that touches a rule pays two freezes.

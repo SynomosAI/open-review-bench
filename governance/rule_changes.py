@@ -12,7 +12,10 @@ words, and what it did to reports already published. `--check` refuses four shap
 2. the versions do not climb -- a rule that goes backwards is a rule being edited to fit a result;
 3. an entry with no reason, or a reason shorter than eight words;
 4. an entry that says it changed verdicts but does not say which cases, or says "none" while
-   listing cases.
+   listing cases;
+5. since round 107, a `reading` that names nothing a reader can open in this tree;
+6. since round 109, a sentence whose numbers do not come from the reading it cites -- openable is
+   not the same as agreeing.
 
     python governance/rule_changes.py --check
     python governance/rule_changes.py --selftest
@@ -21,6 +24,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -88,11 +92,13 @@ def reading_problems(entry, root=None):
     kind, ident = rd.get("kind"), str(rd.get("id") or "")
     says = str(rd.get("says") or "")
     out = []
+    where = ""
     if not ident:
         out.append("%s: the reading names no id" % rid)
     if len(says.split()) < 6:
         out.append("%s: the reading must say in six words what it showed; got %r" % (rid, says))
     if kind == "report":
+        where = "".join(l for l in _grab("reports/lifecycle.jsonl", root).splitlines(True) if ident in l)
         if ident[:12] not in _grab("reports/lifecycle.jsonl", root):
             out.append("%s: names report %s, and no lifecycle line in this tree holds those bytes"
                        % (rid, ident))
@@ -109,13 +115,16 @@ def reading_problems(entry, root=None):
         blob = "".join(_grab(p, root) for p in ("acceptance_report.json", "outward/outside-runs.jsonl",
                                                 "outward/shipped-archives.jsonl",
                                                 "outward/archive-checks.jsonl"))
+        where = blob
         if ident not in blob:
             out.append("%s: names run %s, and no log in this tree mentions that run" % (rid, ident))
     elif kind == "file":
         path, _, sha = ident.partition("@")
         try:
             with open(os.path.join(root or ROOT, path), "rb") as f:
-                got = hashlib.sha256(f.read()).hexdigest()
+                body = f.read()
+                where = body.decode("utf-8", "replace")
+                got = hashlib.sha256(body).hexdigest()
         except OSError:
             out.append("%s: names %s, which is not in this tree" % (rid, path))
             return out
@@ -123,6 +132,23 @@ def reading_problems(entry, root=None):
             out.append("%s: names %s@%s, and that file hashes to %s" % (rid, path, sha, got[:12]))
     else:
         out.append("%s: reading kind %r is not one of report, run, file" % (rid, kind))
+    if kind in ("report", "run", "file") and where:
+        # Round 109: openable is not the same as agreeing. A sentence can name a reading that exists and
+        # then say something about it the reading does not hold -- "the report answering 73 stations" over
+        # a report that answers 71. Nothing above catches that: it checks that the door opens, not what is
+        # behind it. So every sentence must carry at least one number of two digits or more, and every such
+        # number must appear in the bytes it cited. The sentence does not have to quote the reading, but it
+        # cannot invent a figure the reading does not contain.
+        nums = [n for n in re.findall(r"\d+", says) if len(n) >= 2]
+        if not nums:
+            out.append("%s: the sentence over reading %s carries no number, so it cannot disagree with what "
+                       "it cites; name a figure the reading holds" % (rid, ident))
+        else:
+            absent = [n for n in nums if n not in where]
+            if absent:
+                out.append("%s: the sentence says %s, and %s does not hold %s anywhere in the bytes it "
+                           "names -- a number beside a citation has to come from that citation"
+                           % (rid, "'" + says + "'", ident, ", ".join(absent)))
     return out
 
 
@@ -260,7 +286,7 @@ def selftest():
                              "affects": ["none"], "verdict_changes": [], "approved_by": "maintainer",
                              "reading": {"kind": "file",
                                          "id": "requirements/requirements.json@" + digest("requirements/requirements.json")[:12],
-                                         "says": "the requirements file stands at these bytes in the tree"},
+                                         "says": "the requirements file stands at 162 rows in the tree"},
                              "basis": "the gate this round adds: the requirements file is a rule too"})
 
     checks.append(("a rule declared later may start from nothing, once", mutated(second_rule) == []))
@@ -274,7 +300,7 @@ def selftest():
                              "affects": ["none"], "verdict_changes": [], "approved_by": "maintainer",
                              "reading": {"kind": "file",
                                          "id": "requirements/requirements.json@" + digest("requirements/requirements.json")[:12],
-                                         "says": "the requirements file stands at these bytes in the tree"},
+                                         "says": "the requirements file stands at 162 rows in the tree"},
                              "basis": "selftest fixture"})
 
     checks.append(("the same rule starting from nothing twice is refused",
@@ -352,6 +378,25 @@ def selftest():
         check = mutated(typo_kind)
         checks.append(("a kind that is not one of the three is refused by name",
                        any("is not one of" in p for p in check)))
+
+        # Round 109: the sentence beside the citation must take its numbers from that citation.
+        def wrong_number(m):
+            e = m["entries"][-1]
+            e["reading"] = {"kind": "report", "id": "0dcb83e3ca2f",
+                            "says": "the report answers 424242 stations, a figure no lifecycle line holds"}
+
+        check = mutated(wrong_number)
+        checks.append(("a figure the cited report does not hold is refused",
+                       any("has to come from that citation" in p for p in check)))
+
+        def no_number(m):
+            e = m["entries"][-1]
+            e["reading"] = {"kind": "report", "id": "0dcb83e3ca2f",
+                            "says": "the report the tree carried while this sentence was written"}
+
+        check = mutated(no_number)
+        checks.append(("a sentence with no figure in it is refused, because it can disagree with nothing",
+                       any("carries no number" in p for p in check)))
 
     ok = all(v for _, v in checks)
     for n, v in checks:

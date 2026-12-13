@@ -538,3 +538,7 @@ The receipt could already carry an entry id beside a moved rule file. It can now
 ## §108 · A receipt whose citations open
 
 The receipt line that names `RC-nnnn` could, since round 107, also name what the entry read. One of the four kinds was a census, and a census is a picture of a single tree: this checkout replaces `publish/inventory.json` every round, so a citation of an older one is confirmable and unopenable. Round 108 removes the kind and re-points eleven entries to report bytes that `reports/lifecycle.jsonl` still holds. A reader of the receipt can now follow every entry to something in the zip: report bytes, a run id in a log, or a file whose digest they can recompute. Citations that merely record that something once existed are gone, and the entry that removes them says so in the word `removed`.
+
+## §109 · A receipt whose sentences carry a figure from the record
+
+Until round 108 a receipt line could name a reading and then say anything about it. The citation opened; the sentence was unread. Round 109 requires every reading sentence to carry a number of two digits or more and requires each such number to appear in the bytes the entry cites: `311`/`312`/`313` are the `seq` of the lifecycle line holding the cited report digest, `256` is the sha256 checker's own body. A figure the citation does not hold is refused with the figure and the id printed. What a reader can now check is that the number exists in the record; what they still cannot check is that the sentence uses it honestly. That distance is named here rather than closed.

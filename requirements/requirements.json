@@ -8717,6 +8717,27 @@
           "why": "round 108 removes the census reading kind and re-points eleven entries, and loop.py gains GRANDFATHERED[108]; a retraction costs the same two censuses as an addition"
         }
       ]
+    },
+    {
+      "id": "R163",
+      "outcome": "O4",
+      "deliverable": "governance/rule_changes.py",
+      "command": "python3 governance/rule_changes.py --check",
+      "requirement": "Round 108 made every citation openable, and openable is not the same as agreeing. A sentence could name a lifecycle line that exists and then put a figure beside it the line does not hold -- \"the report answering 424242 stations\" over a report that answers 73. Nothing inspected the sentence, only the door it pointed at. Round 109 requires every reading sentence to carry at least one number of two digits or more, and every such number to appear in the bytes the entry cites: the report line, the run log, or the file. A sentence with no figure is refused because it can disagree with nothing; a figure the cited bytes do not hold is refused with the figure and the id named.",
+      "review_scope": "selftest 15 -> 17: a sentence claiming 424242 stations over report 0dcb83e3ca2f is refused with the words about the citation; a sentence with no number is refused as unable to disagree with anything. All thirteen entries rewritten so each number comes from its own citation: seq 311, seq 312, seq 313, and sha256 for the checker. The check caught two of the rewritten sentences itself (R159 and R161 do not appear in the lines they cited) before they were committed.",
+      "task": "make a reason agree on a figure with the reading it names, not merely point at one that opens",
+      "status": "met",
+      "verdict": "UNVERIFIED",
+      "verification_method": "governance/rule_changes.py --check against this checkout, comparing each sentence number with the bytes of the reading it cites; --selftest for the two refusals",
+      "verified_on": "2026-12-13",
+      "reviewed_on": "2026-12-13",
+      "sha256": "4399f66fd527a772ff71d91d3deb78a1f1e21b1aff7a9cf6ac25805b450d1bc0",
+      "history": [
+        {
+          "on": "2026-12-13",
+          "why": "registered at the end of round 108, which left openable citations and nothing that compared the sentence with them"
+        }
+      ]
     }
   ],
   "verdicts": [

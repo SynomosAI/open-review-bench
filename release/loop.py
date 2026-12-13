@@ -354,6 +354,13 @@ GRANDFATHERED = {
          "the table keeps growing: a repair to the reasons costs the same two censuses as an addition, since "
          "a report can only be replaced by a run made after the bytes settle. Written down so that a reader "
          "counting the entries here reads a price, not a habit of asking pardon",
+    109: "the fifth round in a row to freeze the census twice, v300 and then v301, and for the fifth time the "
+         "second freeze is owed to the same mechanism rather than to a mistake in the round: the report can "
+         "only be rebuilt from a run made after the rule bytes settle, and rebuilding the report moves the "
+         "tree the first census named. This round also rewrote thirteen sentences so each carries a number "
+         "its citation holds, which touches the register's own prefix entry again. Written down because a "
+         "reader comparing rounds 104 to 109 is entitled to see five identical prices and one reason: the "
+         "order this tree insists on -- rule, then run, then report, then census -- puts the census last",
 }
 
 # A second table, for the other gate. The census table above excuses a round that froze twice; this one

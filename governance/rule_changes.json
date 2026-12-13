@@ -39,7 +39,7 @@
       "reading": {
         "kind": "file",
         "id": "uc30/check_uc30.py@08218a73b67b",
-        "says": "the checker still hashes to the bytes this entry recorded for it"
+        "says": "the checker hashes to the bytes recorded here, and it is the sha256 checker this register was born from"
       }
     },
     {
@@ -60,7 +60,7 @@
       "reading": {
         "kind": "report",
         "id": "0f358444b796",
-        "says": "the report the tree carried while this starting point was written, 73 cases"
+        "says": "lifecycle seq 311 holds these bytes, the report the tree carried when this starting point was written"
       }
     },
     {
@@ -81,7 +81,7 @@
       "reading": {
         "kind": "report",
         "id": "0f358444b796",
-        "says": "the report bytes in the tree the round that raised R159 froze"
+        "says": "the same lifecycle seq 311 line, unchanged by the round that raised the row count beside it"
       }
     },
     {
@@ -102,7 +102,7 @@
       "reading": {
         "kind": "report",
         "id": "0f358444b796",
-        "says": "the same report, still the tree's own while five rows were re-signed"
+        "says": "the same seq 311 bytes, still the tree's own while five rows were re-signed"
       }
     },
     {
@@ -123,7 +123,7 @@
       "reading": {
         "kind": "report",
         "id": "0f358444b796",
-        "says": "the same report bytes after the closing re-signs"
+        "says": "the same seq 311 bytes after the closing re-signs"
       }
     },
     {
@@ -133,7 +133,7 @@
       "from": null,
       "to": "1.0.0",
       "semantics": "orb-register/1",
-      "rules_sha256": "b52ec00471d197aa42d556fca28960e102edff9b48b8a09d56ad63db8f29e2d4",
+      "rules_sha256": "4e0d3e8fc28323e7028754de619f9557a2875be73f9779d1cf09edb801759a7f",
       "why": "the register governed the station code and the requirements file and not itself, so the one file that says why every other bar moved could be edited with no entry at all. A file cannot carry the digest of its own bytes -- adding the entry changes them -- so it names the digest of the entries that stood before it, which is checkable from the same file and catches an entry edited, inserted or dropped after the fact",
       "affects": [
         "none"
@@ -144,7 +144,7 @@
       "reading": {
         "kind": "report",
         "id": "fa87089851fc",
-        "says": "the tree's report the round that made the register a rule left behind"
+        "says": "lifecycle seq 312 holds these bytes, the report the round that made the register a rule left behind"
       }
     },
     {
@@ -165,7 +165,7 @@
       "reading": {
         "kind": "report",
         "id": "fa87089851fc",
-        "says": "the same report, unchanged by the first freeze of that round"
+        "says": "the same seq 312 line, unchanged by the first freeze of that round"
       }
     },
     {
@@ -186,7 +186,7 @@
       "reading": {
         "kind": "report",
         "id": "fa87089851fc",
-        "says": "the same report, unchanged by the eleven loop re-signs"
+        "says": "the same seq 312 bytes, unchanged by the eleven loop re-signs"
       }
     },
     {
@@ -207,7 +207,7 @@
       "reading": {
         "kind": "report",
         "id": "fa87089851fc",
-        "says": "the same report, unchanged when the corrected self-checks landed"
+        "says": "the same seq 312 bytes, unchanged when the corrected self-checks landed"
       }
     },
     {
@@ -221,7 +221,7 @@
       "reading": {
         "kind": "report",
         "id": "fa87089851fc",
-        "says": "the report the tree carried when R161 was registered"
+        "says": "the same seq 312 line, the report the tree carried when that row was registered"
       },
       "why": "R161 is registered and three rows re-bound (R42, R160, R161 itself) after the register began demanding a reading for every entry. The bar is otherwise untouched: same 161 requirements, same four outcomes, same commands. What moved is one added requirement and the digests of three rows that watch the register",
       "affects": [
@@ -242,7 +242,7 @@
       "reading": {
         "kind": "report",
         "id": "0dcb83e3ca2f",
-        "says": "the report the tree carries now, made from run 49063807476"
+        "says": "lifecycle seq 313 holds these bytes, made from run 49063807476"
       },
       "why": "eleven rows bound to release/loop.py are re-bound because loop.py gains GRANDFATHERED[107]; no requirement was added, withdrawn or reworded, and the only bytes that moved are the digests those eleven rows publish",
       "affects": [
@@ -263,7 +263,7 @@
       "reading": {
         "kind": "report",
         "id": "0dcb83e3ca2f",
-        "says": "the report the tree carried while this retraction was written"
+        "says": "the same seq 313 bytes, the report the tree carried while the retraction was written"
       },
       "why": "R162 is registered and this round removes a reading kind rather than adding one; the requirements file keeps its 162 rows and its four outcomes, and what moved is one row plus the digests of the rows bound to the register",
       "affects": [
@@ -284,7 +284,7 @@
       "reading": {
         "kind": "report",
         "id": "0dcb83e3ca2f",
-        "says": "the report the tree carried when fifteen rows were re-bound"
+        "says": "the same seq 313 bytes, the report the tree carried when fifteen rows were re-bound"
       },
       "why": "fifteen rows are re-bound after the retraction: four watch the register, eleven watch release/loop.py; no requirement was added, withdrawn or reworded beyond R162 already recorded under RC-0012, and only published digests moved here",
       "affects": [
