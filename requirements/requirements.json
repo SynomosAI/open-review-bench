@@ -1281,14 +1281,18 @@
         {
           "on": "2026-12-13",
           "why": "round 112 added one entry to converge.py's NOT_A_RENDER so the plan names the register it now reads; the step list is unchanged"
+        },
+        {
+          "on": "2026-12-14",
+          "why": "environment station now checks both declared dependencies and names the missing install, after 2026-12-13 read 65/73 from one missing install cascading"
         }
       ],
       "id": "R21",
       "outcome": "O3",
       "requirement": "running the acceptance battery must leave the checkout unchanged: every report a run produces is written to a directory it is given, so a clean tree after a run means nothing was rewritten and a dirty one is a defect, not a habit",
       "review_scope": "two local runs to separate temporary directories, 25 of 25 stations each, with git status showing only the two files edited by hand and neither report file; the uc30 station now reads the copy it just wrote instead of the tracked one; selftest.yml runs the battery into RUNNER_TEMP and its last step refuses a non-empty git status --porcelain",
-      "reviewed_on": "2026-12-13",
-      "sha256": "e79d4bd97fd7b9b9bf59a9eebfea21900eb58898ed586054b0b53254c5f93553",
+      "reviewed_on": "2026-12-14",
+      "sha256": "ca4d01d2ac4f9b53a0e4d0517d7e6b4c1841c8d7d9cb3a2b072176909cfa22ef",
       "task": "a check must not edit what it checks",
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator"
