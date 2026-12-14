@@ -2,7 +2,13 @@
 
 What works today, where the evidence is, and what it still cannot do. No adjective in this table is an achievement claim; each row points at something a reader can run or open.
 
-Last measured: 2026-12-06. Acceptance 43 of 44 stations locally, 0 failed, 1 skipped (the station that needs
+Last measured: 2026-12-14, commit 6709fdda, CPython 3.12.3 on Linux x86_64, same-operator run with
+`requirements.txt` installed (cryptography 51.0.1, asn1crypto 1.5.1): acceptance 73 of 73 stations
+passed (`python acceptance.py --ci`), probe selftest 28 checks all true, publish parity OK.
+Without the declared dependencies the same tree reads 65 of 73 -- eight red stations, all of them
+the missing install cascading, which is why the environment station now names it first.
+The paragraph below is the 2026-12-06 measurement, kept as history, not as today's count:
+acceptance 43 of 44 stations locally, 0 failed, 1 skipped (the station that needs
 inputs only this machine has); probe selftest 19 checks; gap cards 3 covered / 11 analogous / 9 out of scope
 over 23 cards; 82 of 82 fixture rows tied to a checker line; 43 requirements over 105 scripts, 41 governed and
 the rest declared out of scope with a reason; 35 of 37 reason codes reached by at least one fixture and the

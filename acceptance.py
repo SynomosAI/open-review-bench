@@ -896,10 +896,23 @@ def s_lifecycle():
 
 
 def s_env():
-    r = run([PY, "-c", "import sys,cryptography;print(sys.version.split()[0], cryptography.__version__)"])
+    # Both declared dependencies, not one: on 2026-12-13 a machine without them
+    # reported 65/73 with eight red stations, six of which looked like real
+    # failures and were only this one missing install cascading. Name the
+    # missing piece and the one command that fixes it, so the count that
+    # follows is never read as a verdict on the tree.
+    code = ("import sys,importlib,importlib.util;missing=[];vers={};"
+            "[vers.__setitem__(m,importlib.import_module(m).__version__) if importlib.util.find_spec(m) else missing.append(m) for m in ('cryptography','asn1crypto')];"
+            "print(sys.version.split()[0], vers.get('cryptography','-'), vers.get('asn1crypto','-'), ','.join(missing) or '-')")
+    r = run([PY, "-c", code])
     parts = r["out"].split()
-    ok = r["rc"] == 0 and len(parts) >= 2
-    return ok, "python %s, cryptography %s" % (parts[0], parts[1]) if ok else r["err"][:120], {}
+    if r["rc"] != 0 or len(parts) < 4:
+        return False, (r["err"] or r["out"])[:160], {}
+    if parts[3] != "-":
+        return False, ("missing declared dependencies: %s -- run: %s -m pip install -r requirements.txt "
+                       "(stations that need them will fail until then; that is this machine, not the tree)"
+                       % (parts[3], PY)), {"missing": parts[3].split(",")}
+    return True, "python %s, cryptography %s, asn1crypto %s" % tuple(parts[:3]), {}
 
 
 def s_probe():

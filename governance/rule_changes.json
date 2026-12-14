@@ -10,7 +10,7 @@
     "requirements": {
       "path": "requirements/requirements.json",
       "semantics": "orb-requirements/1",
-      "version": "1.1.14",
+      "version": "1.1.15",
       "decides": "which outcomes the tree promises and which file answers each of them: the rows a report's numbers are read against, and the file that moved under the report in the tree when the drift sentence named it"
     },
     "register": {
@@ -483,6 +483,32 @@
       "verdict_changes": [],
       "approved_by": "maintainer, single signer",
       "basis": "the check reads two files already in the tree and compares three integers; no station reads the register, so no verdict can move"
+    },
+    {
+      "id": "RC-0019",
+      "on": "2026-12-14",
+      "rule": "requirements",
+      "from": "1.1.14",
+      "to": "1.1.15",
+      "semantics": "orb-requirements/1",
+      "rules_sha256": "ea1a8fa6baae33bcdd75d40f4650ebae1a16c50370aa082760cbc695f1b0e742",
+      "reading": {
+        "kind": "report",
+        "id": "8ce91d2fec0f",
+        "says": "lifecycle seq 318 holds the report bytes the count check reads, the newest line in this tree",
+        "claim": {
+          "field": "sha256",
+          "op": "startswith",
+          "value": "8ce91d2fec0f"
+        }
+      },
+      "why": "R21 is re-bound after the environment station learned to check both declared dependencies and name the missing install, because one missing install read as eight red stations on 2026-12-13",
+      "affects": [
+        "none"
+      ],
+      "verdict_changes": [],
+      "approved_by": "maintainer, single signer",
+      "basis": "the station's verdict on a tree with dependencies installed is unchanged; on a machine without them it now names the missing piece instead of only failing"
     }
   ]
 }
