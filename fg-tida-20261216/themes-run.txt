@@ -1,0 +1,30 @@
+23_dormant_condition_unmet ALLOW_CONDITIONAL expected ALLOW_CONDITIONAL True
+23_ack_unknown_which_triggers NOT_EVALUABLE expected NOT_EVALUABLE True
+23_activate_clean ALLOW expected ALLOW True
+23_activate_intent_stale STALE expected STALE True
+23_activate_grant_revoked REFUSE expected REFUSE True
+23_carrier_unreachable NOT_EVALUABLE expected NOT_EVALUABLE True
+23_condition_met_human_required ESCALATE expected ESCALATE True
+23_escalate_no_role NOT_EVALUABLE expected NOT_EVALUABLE True
+23_conditional_no_deadline NOT_EVALUABLE expected NOT_EVALUABLE True
+23_all_stacked REFUSE expected REFUSE True
+23_stale_plus_escalate STALE expected STALE True
+60_initial_independence_unresolved NOT_EVALUABLE expected NOT_EVALUABLE True
+60_A_two_origins_confirmed ALLOW expected ALLOW True
+60_B_shared_relay_recheck NOT_EVALUABLE expected NOT_EVALUABLE True
+60_B_shared_declared_block REFUSE expected REFUSE True
+60_unrelated_operation ALLOW expected ALLOW True
+60_shared_plus_stale NOT_EVALUABLE expected NOT_EVALUABLE True
+60_shared_plus_revoked REFUSE expected REFUSE True
+60_withdrawal_publication_unreachable NOT_EVALUABLE expected NOT_EVALUABLE True
+60_human_plus_unresolved NOT_EVALUABLE expected NOT_EVALUABLE True
+60_conditional_recheck ALLOW_CONDITIONAL expected ALLOW_CONDITIONAL True
+transition ALLOW_CONDITIONAL timeout STALE STALE
+transition ESCALATE timeout STALE STALE
+transition ALLOW_CONDITIONAL condition_met ALLOW ALLOW
+origin_count_orders [2, 2, 2] order_invariant True
+themes-stacked: 21/21
+transitions: 3/3
+always-allow control: 3/21
+boolean collapse: 2/6 distinctions survive
+timeout-never-allows: True

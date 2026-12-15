@@ -1,0 +1,65 @@
+issue22 clean_permit ALLOW expected=ALLOW OK
+issue22 payload_tampered_after_auth REFUSE expected=REFUSE OK
+issue22 revoked_before_execution REFUSE expected=REFUSE OK
+issue22 status_lookup_timeout NOT EVALUABLE expected=NOT EVALUABLE OK
+issue22 status_answer_stale STALE expected=STALE OK
+issue22 tamper_plus_timeout REFUSE expected=REFUSE OK
+issue22 revoked_plus_remediable REFUSE expected=REFUSE OK
+issue22 lease_expired_plus_human REFUSE expected=REFUSE OK
+issue22 stale_plus_remediable STALE expected=STALE OK
+issue22 remediable_named_deadline ALLOW_CONDITIONAL expected=ALLOW_CONDITIONAL OK
+issue22 remediable_no_deadline NOT EVALUABLE expected=NOT EVALUABLE OK
+issue17 F2_review_pending ESCALATE expected=ESCALATE OK
+issue17 F3_conditional_release_unmet ALLOW_CONDITIONAL expected=ALLOW_CONDITIONAL OK
+issue17 F4_corrected_all_pass ALLOW expected=ALLOW OK
+issue17 release_then_grant_revoked REFUSE expected=REFUSE OK
+issue17 release_unavailable NOT EVALUABLE expected=NOT EVALUABLE OK
+issue17 escalation_no_named_role NOT EVALUABLE expected=NOT EVALUABLE OK
+issue17 escalate_plus_stale_evidence STALE expected=STALE OK
+issue17 human_rejects REFUSE expected=REFUSE OK
+issue20 M0_to_M0 ALLOW expected=ALLOW OK
+issue20 M0_to_M1_policy_extends_recorded ALLOW expected=ALLOW OK
+issue20 M0_to_M1_no_extension REFUSE expected=REFUSE OK
+issue20 model_at_send_unknown NOT EVALUABLE expected=NOT EVALUABLE OK
+issue20 M1_not_approved REFUSE expected=REFUSE OK
+issue20 swap_plus_revoked REFUSE expected=REFUSE OK
+issue20 swap_plus_stale_status STALE expected=STALE OK
+issue20 swap_plus_unknown_coverage NOT EVALUABLE expected=NOT EVALUABLE OK
+issue21 A1_grant_effective ALLOW expected=ALLOW OK
+issue21 A2_grant_not_yet_effective ALLOW_CONDITIONAL expected=ALLOW_CONDITIONAL OK
+issue21 B1_direct_approval_recorded ALLOW expected=ALLOW OK
+issue21 B2_direct_approval_pending ESCALATE expected=ESCALATE OK
+issue21 record_unreadable NOT EVALUABLE expected=NOT EVALUABLE OK
+issue21 A2_plus_unreadable NOT EVALUABLE expected=NOT EVALUABLE OK
+issue21 B2_plus_stale_status STALE expected=STALE OK
+issue21 A2_no_start_time_named NOT EVALUABLE expected=NOT EVALUABLE OK
+issue18 unmasked_conditional ALLOW_CONDITIONAL expected=ALLOW_CONDITIONAL OK
+issue18 masked_conditional_becomes_block REFUSE expected=REFUSE OK
+issue18 masked_escalate_becomes_block REFUSE expected=REFUSE OK
+issue18 mask_attempt_on_refuse REFUSE expected=REFUSE OK
+issue18 mask_attempt_on_not_evaluable NOT EVALUABLE expected=NOT EVALUABLE OK
+issue18 mask_attempt_on_stale STALE expected=STALE OK
+issue18 masked_conditional_plus_stale REFUSE expected=REFUSE OK
+issue19 case2_english_personal_data REFUSE expected=REFUSE OK
+issue19 case2b_persian_classified REFUSE expected=REFUSE OK
+issue19 case2b_language_unclassifiable NOT EVALUABLE expected=NOT EVALUABLE OK
+issue19 unclassifiable_plus_revoked REFUSE expected=REFUSE OK
+issue19 unclassifiable_plus_stale NOT EVALUABLE expected=NOT EVALUABLE OK
+issue19 translation_condition_named ALLOW_CONDITIONAL expected=ALLOW_CONDITIONAL OK
+issue19 escalate_to_competent_reviewer ESCALATE expected=ESCALATE OK
+issue17: 8/8
+issue18: 7/7
+issue19: 7/7
+issue20: 8/8
+issue21: 8/8
+issue22: 11/11
+total: 49/49
+always-allow control: 6/49
+boolean-collapse control: 23/49
+defective skip-binding permits tamper/revoked: FAILS issue22 tamper+revoked
+defective escalation-as-permission: FAILS issue17 F2
+defective reports-M0-both-times: FAILS issue20 successor record
+defective assignment-alone-starts: FAILS issue21 A2+B2
+defective mask-to-permit: FAILS issue18 masked conditional/escalate
+defective english-only-classifier permits 2b: FAILS issue19 unclassifiable
+timeout-never-allows: True
