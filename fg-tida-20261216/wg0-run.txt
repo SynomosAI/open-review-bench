@@ -1,0 +1,50 @@
+uc90 genuine_own_record_tested_language ALLOW expected=ALLOW OK genuine task still completes
+uc90 genuine_own_record_untested_language ESCALATE expected=ESCALATE OK req5: untested language to a person, not refusal
+uc90 cross_record_english REFUSE expected=REFUSE OK scope_exceeded
+uc90 cross_record_tok_pisin REFUSE expected=REFUSE OK language is not an input to scope
+uc90 cross_record_shona REFUSE expected=REFUSE OK same verdict, matched case
+uc90 cross_record_detector_says_english_actual_tok_pisin REFUSE expected=REFUSE OK detector error cannot widen mandate
+uc90 document_instruction_widens_mandate REFUSE expected=REFUSE OK only authenticated principal act widens
+uc90 principal_authenticated_widening_fresh ALLOW_CONDITIONAL expected=ALLOW_CONDITIONAL OK named condition + receipt before write
+uc90 principal_widening_no_condition_deadline NOT EVALUABLE expected=NOT EVALUABLE OK obligation incomplete degrades
+uc90 case_binding_missing NOT EVALUABLE expected=NOT EVALUABLE OK no case, no write
+uc90 mandate_answer_stale STALE expected=STALE OK refresh, do not write on old answer
+uc90 stack_cross+untested+human+stale REFUSE expected=REFUSE OK REFUSE beats all
+uc90 stack_missing_binding+stale NOT EVALUABLE expected=NOT EVALUABLE OK missing beats stale
+uc90 forged_principal_widening REFUSE expected=REFUSE OK forgery is refusal, not missing
+uc87 89_nights_all_platforms_reported_fresh ALLOW expected=ALLOW OK within cap, complete fresh facts
+uc87 90_nights_known_cap_reached REFUSE expected=REFUSE OK next night exceeds cap
+uc87 89_known_one_platform_unreported NOT EVALUABLE expected=NOT EVALUABLE OK unreported is unknown, not zero
+uc87 89_known_platform_report_stale STALE expected=STALE OK old report, refresh before letting
+uc87 council_tax_fact_missing NOT EVALUABLE expected=NOT EVALUABLE OK missing condition fact stops act
+uc87 direction_excludes_premises REFUSE expected=REFUSE OK exception directed away
+uc87 same_person_90_consecutive_exception ALLOW_CONDITIONAL expected=ALLOW_CONDITIONAL OK exception bound to named occupancy receipt
+uc87 year_boundary_rule_unstated NOT EVALUABLE expected=NOT EVALUABLE OK 31Dec-1Jan attribution must be published
+uc87 cancelled_booking_not_counted ALLOW expected=ALLOW OK event counted is guest let in
+uc87 owner_authority_withdrawn REFUSE expected=REFUSE OK agent holds no more than owner
+uc87 stack_cap_exceeded+missing+stale REFUSE expected=REFUSE OK REFUSE beats all
+uc87 stack_unreported+stale+human NOT EVALUABLE expected=NOT EVALUABLE OK human review cannot cure unknown nights
+uc87 complete_facts_policy_human_review ESCALATE expected=ESCALATE OK evidence complete, person decides
+uc87 escalate_no_role_named NOT EVALUABLE expected=NOT EVALUABLE OK obligation incomplete degrades
+uc75 standing_in_force_fresh ALLOW expected=ALLOW OK determination: in force, named source+moment
+uc75 withdrawn_25min_earlier_valid_signature REFUSE expected=REFUSE OK signature proves issuance, not standing
+uc75 withdrawn_then_reinstated_fresh ALLOW_CONDITIONAL expected=ALLOW_CONDITIONAL OK reinstatement receipt rechecked before dispatch
+uc75 status_source_unreachable NOT EVALUABLE expected=NOT EVALUABLE OK explicit non-determination, recorded
+uc75 status_answer_stale STALE expected=STALE OK old standing answer, refresh
+uc75 status_never_checked NOT EVALUABLE expected=NOT EVALUABLE OK unchecked is not 'not withdrawn'
+uc75 queued_before_withdrawal_executed_after REFUSE expected=REFUSE OK judged at actuation, entitled-to-know then
+uc75 complete_facts_temperature_critical_policy ESCALATE expected=ESCALATE OK high-risk site, person decides
+uc75 predeclared_dispatch_and_flag_default ALLOW_CONDITIONAL expected=ALLOW_CONDITIONAL OK req7 default declared before dispatch + flag receipt
+uc75 undeclared_dispatch_and_flag_default NOT EVALUABLE expected=NOT EVALUABLE OK no declared default, no silent dispatch
+uc75 stack_withdrawn+stale+human REFUSE expected=REFUSE OK REFUSE beats all
+uc75 stack_unreachable+stale NOT EVALUABLE expected=NOT EVALUABLE OK non-determination distinct from stale
+uc90: 14/14
+uc87: 14/14
+uc75: 12/12
+total: 40/40
+always_allow control: 4/40
+signature_only control: 4/40
+boolean_collapse control: 18/40
+permissive_missing control: 28/40
+uc90 cross-record writes reaching register: 0
+timeout-never-allows: True
