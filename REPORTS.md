@@ -165,3 +165,4 @@ Thank you, complete list: Lucas Bailey, Brennan Zambo, Konrad Gruszka, Kashish K
 - 2026-12-10 — issue #47 by solutionsbyjewel: SBJ Decision Record V2.0 input for FG-TIDA use case #33
 - 2026-12-11 — issue #63 by zhaoxinghua09-cell: --freeze-local writes an inventory that --check rejects (no tree, version outruns ledger)
 - 2026-12-13 — issue #74 by zhaoxinghua09-cell: [defect] every census commit is red: the archive record names the previous census
+- 2026-12-15 — issue #77 by zhaoxinghua09-cell: [review] EXT-EXPERT-434 independent expert final review at pinned commits
