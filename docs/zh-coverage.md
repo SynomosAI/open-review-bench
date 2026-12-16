@@ -7,7 +7,7 @@
 可以改；没有对照的页面，中文读者点进去看到的还是英文。这不是缺陷，只是事实，所以要写明。
 
 <!-- zh:start -->
-**83 pages carry a Chinese counterpart; 107 do not** (of 272 English pages).
+**83 pages carry a Chinese counterpart; 112 do not** (of 277 English pages).
 
 | Chinese page | mirrors | counterpart exists |
 |---|---|---|
@@ -95,7 +95,7 @@
 | `outreach/review-request.zh-CN.md` | `outreach/review-request.md` | yes |
 | `reports/ORB-REPORT-0001.zh-CN.md` | `reports/ORB-REPORT-0001.md` | **no** |
 
-Pages with no Chinese counterpart: **107 of 272 English pages**. They are listed in full below, so a Chinese reader is not left guessing.
+Pages with no Chinese counterpart: **112 of 277 English pages**. They are listed in full below, so a Chinese reader is not left guessing.
 
 | page |
 |---|
@@ -158,7 +158,9 @@ Pages with no Chinese counterpart: **107 of 272 English pages**. They are listed
 | `docs/uc30.md` |
 | `docs/witness-route.md` |
 | `docs/zh-drift.md` |
+| `ezell-delegation-check/README.md` |
 | `fg-tida-20261211/README.md` |
+| `fg-tida-20261216/README.md` |
 | `fg-tida-geneva-terms/README.md` |
 | `finance_report.md` |
 | `gap-cards/gap_cards.md` |
@@ -169,6 +171,7 @@ Pages with no Chinese counterpart: **107 of 272 English pages**. They are listed
 | `local/LOCAL.md` |
 | `nti-merkle-check/README.md` |
 | `offline_verifier/README.md` |
+| `orie-trust-anchor-check/README.md` |
 | `outreach/ats-cover-letter.md` |
 | `outreach/tl-database-reading.md` |
 | `project-a/ADAPTER-PROTOCOL.md` |
@@ -187,6 +190,8 @@ Pages with no Chinese counterpart: **107 of 272 English pages**. They are listed
 | `reports/STAGES.md` |
 | `retention/RETENTION.md` |
 | `roles-report.md` |
+| `six-value-check/README.md` |
+| `six-value-check/SIX-VALUE-PROPOSAL.md` |
 | `spec/sources/v1.0.md` |
 | `spec/sources/v1.1.md` |
 | `spec/sources/v1.2.md` |

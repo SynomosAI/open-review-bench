@@ -2,11 +2,7 @@
 
 What works today, where the evidence is, and what it still cannot do. No adjective in this table is an achievement claim; each row points at something a reader can run or open.
 
-Last measured: 2026-12-14, commit 6709fdda, CPython 3.12.3 on Linux x86_64, same-operator run with
-`requirements.txt` installed (cryptography 51.0.1, asn1crypto 1.5.1): acceptance 73 of 73 stations
-passed (`python acceptance.py --ci`), probe selftest 28 checks all true, publish parity OK.
-Without the declared dependencies the same tree reads 65 of 73 -- eight red stations, all of them
-the missing install cascading, which is why the environment station now names it first.
+Last measured: 2026-12-16, commit 1a452729 plus the repair branch that carries this page, CPython 3.12.3 on Linux x86_64, same-operator run with `requirements.txt` installed (cryptography 51.0.1, asn1crypto 1.5.1): acceptance 73 of 73 stations passed (`python acceptance.py --ci`), probe selftest 28 checks all true. Publish parity was FAILED on 2026-12-15 (19 unpublished, 10 changed against inventory version 309) because the 2026-12-15 checker directories landed without a freeze, a requirements entry or a lifecycle record; this branch registers them and the freeze that follows it re-records the inventory. The paragraph below is the 2026-12-14 measurement, kept as history: acceptance 73 of 73 at 6709fdda, publish parity OK then; without the declared dependencies the same tree read 65 of 73, which is why the environment station names the install first.
 The paragraph below is the 2026-12-06 measurement, kept as history, not as today's count:
 acceptance 43 of 44 stations locally, 0 failed, 1 skipped (the station that needs
 inputs only this machine has); probe selftest 19 checks; gap cards 3 covered / 11 analogous / 9 out of scope

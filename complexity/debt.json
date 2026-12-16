@@ -711,6 +711,51 @@
    "exit": "regenerate with `python reports/report.py --make`; never hand-edit the summary",
    "review_by": "2027-03-01",
    "source": "diagnose"
+  },
+  {
+   "id": "DEBT-MOD-EZELL-DELEGATION-CHECK",
+   "module": "ezell-delegation-check",
+   "what": "no requirement names this part; it is in the tree and in no promise",
+   "cost": "a part nobody asked for is a part nobody will notice breaking",
+   "exit": "write the requirement that names it, or fold it into a module that has one",
+   "review_by": "2027-03-01",
+   "source": "module"
+  },
+  {
+   "id": "DEBT-MOD-FG-TIDA-20261216",
+   "module": "fg-tida-20261216",
+   "what": "no requirement names this part; it is in the tree and in no promise",
+   "cost": "a part nobody asked for is a part nobody will notice breaking",
+   "exit": "write the requirement that names it, or fold it into a module that has one",
+   "review_by": "2027-03-01",
+   "source": "module"
+  },
+  {
+   "id": "DEBT-MOD-LUNA-AIMS-UC10-CHECK",
+   "module": "luna-aims-uc10-check",
+   "what": "no requirement names this part; it is in the tree and in no promise",
+   "cost": "a part nobody asked for is a part nobody will notice breaking",
+   "exit": "write the requirement that names it, or fold it into a module that has one",
+   "review_by": "2027-03-01",
+   "source": "module"
+  },
+  {
+   "id": "DEBT-MOD-ORIE-TRUST-ANCHOR-CHECK",
+   "module": "orie-trust-anchor-check",
+   "what": "no requirement names this part; it is in the tree and in no promise",
+   "cost": "a part nobody asked for is a part nobody will notice breaking",
+   "exit": "write the requirement that names it, or fold it into a module that has one",
+   "review_by": "2027-03-01",
+   "source": "module"
+  },
+  {
+   "id": "DEBT-MOD-SIX-VALUE-CHECK",
+   "module": "six-value-check",
+   "what": "no requirement names this part; it is in the tree and in no promise",
+   "cost": "a part nobody asked for is a part nobody will notice breaking",
+   "exit": "write the requirement that names it, or fold it into a module that has one",
+   "review_by": "2027-03-01",
+   "source": "module"
   }
  ]
 }
