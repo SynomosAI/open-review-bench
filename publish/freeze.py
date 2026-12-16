@@ -169,7 +169,7 @@ def freeze(note, root=None):
     io.open(inv_path, "w", encoding="utf-8", newline="\n").write(
         json.dumps(inv, indent=1, sort_keys=True) + "\n")
     raw = io.open(inv_path, "rb").read()
-    line = {"at": "2026-12-09", "by": "zhaoxinghua09-cell", "commit": head,
+    line = {"at": __import__("datetime").date.today().isoformat(), "by": "zhaoxinghua09-cell", "commit": head,
             "files": inv["files"], "sha256": hashlib.sha256(raw).hexdigest(),
             "version": version, "note": note.strip()}
     with io.open(os.path.join(root, "publish", "ledger.jsonl"), "a", encoding="utf-8",
