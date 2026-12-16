@@ -1,7 +1,258 @@
 #!/usr/bin/env python3
-"""Auto-record bench external records into the interop ledger."""
-import json, subprocess, sys
-out = subprocess.run(['/opt/hatch/bin/github','call-read-tool','--name','list_issues','--arguments-json',json.dumps({'owner':'SynomosAI','repo':'open-review-bench','state':'OPEN'})],capture_output=True,text=True, encoding="utf-8", errors="replace")
-d=json.loads(out.stdout); issues=json.loads(d['result']['content'][0]['text'])['issues']
-lines=[f"- #{i['number']} {i['title']} by {i['user']['login']}" for i in issues if i['user']['login'] not in ('zhaoxinghua09-cell','stevenzhao07')]
-print('\n'.join(lines) or 'no external issues')
+"""Auto-register outside rerun receipts and render the report wall.
+
+Registry: claims/outside_receipts.jsonl (one JSON object per receipt).
+Wall: REPORTS.md, section between the outside-receipts markers.
+
+Counting rule (the point of this file): a receipt counts as an outside
+run of *this bench* only when category == "bench_outside_run". Runs of
+sister repositories, material brought here to be judged, and issues
+awaiting classification are listed separately and never added into the
+bench count. A receipt without a public URL is listed with that fact
+stated; it is not silently upgraded to a public record.
+
+Usage:
+  python3 auto_record.py --check      # registry valid + wall in sync
+  python3 auto_record.py --render     # rewrite the marked wall section
+  python3 auto_record.py --selftest   # synthetic fixtures, incl. negatives
+  python3 auto_record.py --ingest-issue --number N --login L --title T \
+      --association A --date YYYY-MM-DD --url URL
+      # outsider issue -> pending_classification registry entry (not counted)
+      # owner/member/collaborator issue -> no registry entry (own dry run)
+"""
+import argparse
+import json
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent
+REGISTRY = ROOT / "claims" / "outside_receipts.jsonl"
+WALL = ROOT / "REPORTS.md"
+START = "<!-- outside-receipts:start -->"
+END = "<!-- outside-receipts:end -->"
+CATEGORIES = {"bench_outside_run", "sister_repo_outside_run",
+              "outside_material_brought", "pending_classification"}
+REQUIRED = ("id", "date", "runner", "category", "material", "pin",
+            "environment", "result", "scope", "public_url")
+OWN_ASSOCIATIONS = {"OWNER", "MEMBER", "COLLABORATOR"}
+OWN_LOGINS = {"zhaoxinghua09-cell", "stevenzhao07"}
+
+
+def load(path=REGISTRY):
+    entries = []
+    if not path.exists():
+        return entries
+    for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip():
+            continue
+        try:
+            entries.append(json.loads(line))
+        except json.JSONDecodeError as exc:
+            raise SystemExit(f"{path}:{lineno}: invalid JSON: {exc}")
+    return entries
+
+
+def validate(entries):
+    errors, seen_ids, seen_urls = [], set(), set()
+    for e in entries:
+        for field in REQUIRED:
+            if field not in e:
+                errors.append(f"{e.get('id', '?')}: missing field {field}")
+        if e.get("category") not in CATEGORIES:
+            errors.append(f"{e.get('id', '?')}: bad category {e.get('category')!r}")
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(e.get("date", ""))):
+            errors.append(f"{e.get('id', '?')}: bad date {e.get('date')!r}")
+        if e.get("id") in seen_ids:
+            errors.append(f"duplicate id {e.get('id')}")
+        seen_ids.add(e.get("id"))
+        url = e.get("public_url")
+        if url is not None:
+            if not str(url).startswith("https://"):
+                errors.append(f"{e.get('id')}: public_url is not https")
+            if url in seen_urls:
+                errors.append(f"duplicate public_url {url}")
+            seen_urls.add(url)
+        elif "no public" not in str(e.get("scope", "")) and \
+                "pending" not in str(e.get("scope", "")):
+            errors.append(f"{e.get('id')}: public_url is null but scope "
+                          "does not say so")
+    return errors
+
+
+def counts(entries):
+    bench = [e for e in entries if e["category"] == "bench_outside_run"]
+    sister = [e for e in entries if e["category"] == "sister_repo_outside_run"]
+    pending = [e for e in entries if e["category"] == "pending_classification"]
+    return {
+        "bench": len(bench),
+        "bench_public": sum(1 for e in bench if e["public_url"]),
+        "sister": len(sister),
+        "sister_public": sum(1 for e in sister if e["public_url"]),
+        "pending": len(pending),
+        "total": len(bench) + len(sister),
+    }
+
+
+def _cell(text):
+    return str(text).replace("|", "\\|").replace("\n", " ").replace("\r", " ")
+
+
+def render_section(entries):
+    c = counts(entries)
+    lines = [
+        START,
+        "## Outside rerun receipts, registered (auto-rendered, do not hand-edit)",
+        "",
+        f"As of the registry in `claims/outside_receipts.jsonl`: **{c['bench']} outside "
+        f"runs of this bench** ({c['bench_public']} with a public receipt URL, "
+        f"{c['bench'] - c['bench_public']} by email with no public URL verified), "
+        f"**{c['sister']} outside runs of sister repositories** "
+        f"({c['sister_public']} public, {c['sister'] - c['sister_public']} without a "
+        f"verified public URL), {c['pending']} issue(s) awaiting classification and "
+        "not counted. Sister-repository runs are never added into the bench count. "
+        "Regenerate with `python3 auto_record.py --render`; verify with "
+        "`python3 auto_record.py --check`.",
+        "",
+        "| Date | Runner | Material (pin) | Environment | Result | Scope | Receipt |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for e in sorted(entries, key=lambda x: (x["date"], x["id"])):
+        receipt = f"[public]({e['public_url']})" if e["public_url"] else "no public URL verified"
+        if e["category"] == "pending_classification":
+            receipt += " — pending classification, not counted"
+        lines.append(
+            f"| {e['date']} | {_cell(e['runner'])} | {_cell(e['material'])} "
+            f"({_cell(e['pin'])}) | {_cell(e['environment'])} | {_cell(e['result'])} "
+            f"| {_cell(e['scope'])} | {receipt} |")
+    lines += ["", END]
+    return "\n".join(lines)
+
+
+def render_wall(entries, wall_path=WALL):
+    text = wall_path.read_text(encoding="utf-8")
+    section = render_section(entries)
+    if START in text and END in text:
+        text = re.sub(re.escape(START) + r".*?" + re.escape(END),
+                      section.replace("\\", "\\\\"), text, flags=re.S)
+    else:
+        marker = "## Outside records on this bench: 0"
+        if marker not in text:
+            raise SystemExit("REPORTS.md: no markers and no legacy heading found")
+        text = text.replace(marker, section + "\n\n## Historical correction (2026-12-05): outside records on this bench were 0", 1)
+    wall_path.write_text(text, encoding="utf-8")
+    return text
+
+
+def ingest_issue(entries, number, login, title, association, date, url):
+    """Return (entries, added). Own-account issues never enter the registry."""
+    if association in OWN_ASSOCIATIONS or login in OWN_LOGINS:
+        return entries, False
+    if any(e.get("public_url") == url for e in entries):
+        return entries, False
+    clean_title = " ".join(str(title).split())[:200]
+    entries.append({
+        "id": f"issue-{number}-pending",
+        "date": date,
+        "runner": login,
+        "category": "pending_classification",
+        "material": f"bench issue #{number}: {clean_title}",
+        "pin": "not yet classified",
+        "environment": "not yet classified",
+        "result": "awaiting maintainer classification; not counted as an outside run",
+        "scope": "pending classification",
+        "public_url": url,
+    })
+    return entries, True
+
+
+def save(entries, path=REGISTRY):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(json.dumps(e, ensure_ascii=False, sort_keys=True)
+                              for e in entries) + "\n", encoding="utf-8")
+
+
+def selftest():
+    ok = []
+    base = {"id": "x1", "date": "2026-12-16", "runner": "Outsider",
+            "category": "bench_outside_run", "material": "bench",
+            "pin": "abc", "environment": "Linux", "result": "1/1",
+            "scope": "self-test only", "public_url": "https://example.invalid/1"}
+    ok.append(("valid entry passes", validate([base]) == []))
+    dup = [base, dict(base)]
+    ok.append(("duplicate id rejected", any("duplicate id" in e for e in validate(dup))))
+    missing = dict(base); del missing["pin"]
+    ok.append(("missing pin rejected", any("pin" in e for e in validate([missing]))))
+    nourl = dict(base, public_url=None, scope="email receipt; no public URL verified")
+    ok.append(("null url with stated scope passes", validate([nourl]) == []))
+    silent = dict(base, public_url=None, scope="all good")
+    ok.append(("null url without stated scope rejected", validate([silent]) != []))
+    sister = dict(base, id="x2", category="sister_repo_outside_run",
+                  public_url="https://example.invalid/2")
+    c = counts([base, sister])
+    ok.append(("sister run not in bench count", c["bench"] == 1 and c["sister"] == 1))
+    entries, added = ingest_issue([], 99, "zhaoxinghua09-cell", "own", "OWNER",
+                                  "2026-12-16", "https://example.invalid/99")
+    ok.append(("own issue not registered", not added and entries == []))
+    entries, added = ingest_issue([], 98, "outsider", "ran it\nwith newline", "NONE",
+                                  "2026-12-16", "https://example.invalid/98")
+    ok.append(("outsider issue pending, not counted",
+               added and counts(entries)["bench"] == 0 and counts(entries)["pending"] == 1))
+    entries2, added2 = ingest_issue(entries, 98, "outsider", "again", "NONE",
+                                    "2026-12-16", "https://example.invalid/98")
+    ok.append(("same issue ingested twice is a no-op", not added2 and len(entries2) == 1))
+    section = render_section([base, sister])
+    ok.append(("render states bench and sister counts separately",
+               "1 outside runs of this bench" in section and "1 outside runs of sister" in section))
+    failed = [name for name, passed in ok if not passed]
+    for name, passed in ok:
+        print(f"{'ok  ' if passed else 'FAIL'} {name}")
+    print(f"auto_record selftest: {len(ok) - len(failed)}/{len(ok)}")
+    return 1 if failed else 0
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--render", action="store_true")
+    ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--ingest-issue", action="store_true")
+    ap.add_argument("--number", type=int)
+    ap.add_argument("--login", default="")
+    ap.add_argument("--title", default="")
+    ap.add_argument("--association", default="")
+    ap.add_argument("--date", default="")
+    ap.add_argument("--url", default="")
+    args = ap.parse_args(argv)
+    if args.selftest:
+        return selftest()
+    entries = load()
+    if args.ingest_issue:
+        entries, added = ingest_issue(entries, args.number, args.login, args.title,
+                                      args.association, args.date, args.url)
+        if added:
+            save(entries)
+        print(f"ingest issue #{args.number}: {'registered pending' if added else 'no registry change'}")
+    errors = validate(entries)
+    if errors:
+        for e in errors:
+            print(f"ERROR {e}", file=sys.stderr)
+        return 1
+    if args.render or args.ingest_issue:
+        render_wall(entries)
+        print(f"rendered REPORTS.md from {len(entries)} registry entries")
+    if args.check:
+        wall = WALL.read_text(encoding="utf-8")
+        if render_section(entries) not in wall:
+            print("ERROR REPORTS.md marked section is out of sync; run --render",
+                  file=sys.stderr)
+            return 1
+        c = counts(entries)
+        print(f"auto_record check: {len(entries)} entries, bench={c['bench']} "
+              f"(public {c['bench_public']}), sister={c['sister']} "
+              f"(public {c['sister_public']}), pending={c['pending']}, wall in sync")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
