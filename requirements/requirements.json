@@ -3497,14 +3497,18 @@
         {
           "on": "2026-12-09",
           "why": "round 31: the freeze moves into the tree (freeze.py), converge names the new command, loop.py counts the tail"
+        },
+        {
+          "on": "2026-12-16",
+          "why": "2026-12-16: the ledger line date was hardcoded to 2026-12-09, so every later freeze would have recorded a false date; it now records the day the freeze is taken"
         }
       ],
       "id": "R81",
       "outcome": "O4",
       "requirement": "Every round froze the census with a script in a temporary directory, and that script had no opinion about the tree it read: round 29 froze v168 over nine uncommitted renders and only the parity check caught it afterwards. publish/freeze.py is that script brought into the tree, with the opinions added. --freeze refuses a dirty working tree by name before writing anything and refuses a census with no written note; the entries are recomputed from the commit's own git objects (git ls-tree on the recorded commit), not from files on disk, so a census is a statement about a commit rather than about whatever the working tree happened to hold. --verify compares entries, tree, file count and the ledger line's sha256 against the commit the inventory names, and refuses a commit this checkout does not hold instead of guessing at it",
       "review_scope": "nine self-checks on a repository built in a temporary directory: a dirty tree is refused and nothing is written; a clean tree freezes; the freeze verifies; the census names the commit it was taken at, not the one that carries it; the ledger carries one line for this version; an entry whose blob was edited is refused by path; a commit this checkout does not hold is refused, not guessed; a census with no ledger line is refused. Run against the current tree it reports 0 problems for census v171 at 15f04f49",
-      "reviewed_on": "2026-12-09",
-      "sha256": "35f00160ad8c5260df7904347a51380fcdb4a6c54cb6ebd8b646dc4efceb0ada",
+      "reviewed_on": "2026-12-16",
+      "sha256": "8e5b54d2fe550b2c349b6947fc77dc1563151ec0845dfd9f7ddb644121c75d61",
       "status": "EXPERIMENTAL",
       "task": "the script that froze the census lived outside the repository it froze",
       "verdict": "UNVERIFIED",
