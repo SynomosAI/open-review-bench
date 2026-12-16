@@ -1,5 +1,5 @@
 {
- "commit": "24cc9e2daa4bbdd1acbc7107ce7586677bbdaeeb",
+ "commit": "1fb47f654436a4bf59b56568bcf42053d024a970",
  "entries": {
   ".gitattributes": "62d74cb529f59049527238f3fc0ea69139a48a7e",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -39,7 +39,7 @@
   "README.md": "2e1e1d3f63618146dabf11dcb67ea6b598e89106",
   "README.zh-CN.md": "19dfe0cf620885eac99456a7ba7376dbdd372f64",
   "RECEIVER_CHECKS_20261211.md": "22167b79b02e4c29cde01ca692ad6064487d6ed8",
-  "REPORTS.md": "1a4e4f4517b44236b800ee162d47a50ee3b8e0a3",
+  "REPORTS.md": "ad1f9c888cd52f78ee5ca48a2eecc4fd9c6900b3",
   "REPORT_TEMPLATE.md": "991d8a97dd6ad7f33cb8b0ea9fe6ea575bfe439f",
   "ROUNDS.md": "fc2cba87d26d2d409f6fc712d8a6d47c715f158c",
   "ROUNDS.zh-CN.md": "f3d7c4204d7f76836e3d938d2abe309f83adce48",
@@ -108,7 +108,7 @@
   "claims/claims.json": "b26d59275853b4381015af4c78a51d77592335e7",
   "claims/claims.py": "9959f3615a781fdcdb12a2eac1bdb0e3b277f33e",
   "claims/evidence_levels.py": "1a96d755aaff3c7e9774aee1403480581f38d933",
-  "claims/outside_receipts.jsonl": "e9e0ff59e4bb02f10e9552c4eb38ea47d6ddbe1e",
+  "claims/outside_receipts.jsonl": "233641e94eadac9c468113adc4f1f2ee2c4a14ad",
   "competitors/check.py": "5db6bccd73c030f72f425425700241ac6d041d1c",
   "competitors/history.jsonl": "9c7dbcf531ca939771149d11778aeee79fc13e0b",
   "competitors/rows.json": "3597b62647672162e6b2315fafa023fa9d6c40ec",
@@ -514,8 +514,8 @@
   "publish/explain.md": "9e1b52357dc672536b304c97c6e618be45757cfa",
   "publish/freeze.py": "c4bca45bbccf15ce10b6e55660ffd7b3c11fbb67",
   "publish/freeze_api.py": "8252cc5879e17fc0693d325220bc6be33f7ff35e",
-  "publish/inventory.json": "8e546e06a1eb900821bb70e35048d62065ccd323",
-  "publish/ledger.jsonl": "5278ade09fcf8e3c8f21a623ddb3c4a2b67debdb",
+  "publish/inventory.json": "aa2684f3835425fae3be7a6772fa3841892d3124",
+  "publish/ledger.jsonl": "a3563b507e8e1dd8f5acab920a735445bc765ecf",
   "publish/manifest.py": "12114a8fe52d36451dd6e730ea85e01b28201b3e",
   "publish/ownership.json": "192d38936bd61356f6385ef8975dbe9f4c2b8a51",
   "publish/release-loop.json": "9155b8a66275a6f9cea0e0a92063f489199a7478",
@@ -824,13 +824,13 @@
   "zh_drift.py": "d9c0931c3ffcb5042de4c4ef5ec5cb8b6242ba56"
  },
  "files": 821,
- "note": "register registry-not-claim-review fix and refreshed outward probe",
+ "note": "register Hernan Capucci outside rerun on report wall",
  "previous": {
-  "blob": "8e546e06a1eb900821bb70e35048d62065ccd323",
-  "commit": "24cc9e2daa4bbdd1acbc7107ce7586677bbdaeeb"
+  "blob": "aa2684f3835425fae3be7a6772fa3841892d3124",
+  "commit": "1fb47f654436a4bf59b56568bcf42053d024a970"
  },
  "ref": "main",
  "repo": "SynomosAI/open-review-bench",
- "tree": "d41e364330d5bba5c488866ef98a26c7e09dce4f",
- "version": 313
+ "tree": "b49d416e364ae8660cb7fe56e65acaa1ef09bf70",
+ "version": 314
 }
