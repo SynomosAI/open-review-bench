@@ -79,6 +79,11 @@ def load():
 def refusals(r, existing=None):
     """Why this receipt may not enter the ledger. Empty list means it may."""
     L = levels_module()
+    if r.get("category") in L.REGISTRY_CATEGORIES:
+        # Outside-rerun registry entry (auto_record.py), not a claim review: it is
+        # validated on the registry fields and carries no identity declaration, so
+        # demanding one would fabricate a review. It never counts toward E3/E4.
+        return list(L.receipt_problems([r]))
     out = list(L.receipt_problems([r]))  # the eight fields, and the independence vocabulary
     if out:
         return out
@@ -145,9 +150,11 @@ def check():
         for b in bad:
             print("FAIL " + b)
         return 2
-    print("%d receipt(s) in the ledger, every one carrying the eight fields and an identity block "
-          "whose pointer a third party could check; none of this proves the reviewer is that person, "
-          "and none of it was checked by us" % len(rows))
+    registry = sum(1 for r in rows if r.get("category"))
+    print("%d receipt(s) in the ledger (%d outside-rerun registry entries, validated on the "
+          "registry fields and counting toward no claim level; %d claim reviews carrying the "
+          "eight fields and an identity block); none of this proves a reviewer is that person, "
+          "and none of it was checked by us" % (len(rows), registry, len(rows) - registry))
     return 0
 
 
@@ -164,6 +171,11 @@ GOOD = {
 def selftest():
     checks = {}
     checks["an_empty_ledger_is_valid"] = check() == 0
+    checks["a_registry_entry_needs_no_identity_block"] = refusals(
+        {"id": "bench-1-x", "date": "2026-12-16", "runner": "outsider",
+         "category": "bench_outside_run", "material": "probe", "pin": "abc",
+         "environment": "Linux", "result": "1/1", "scope": "self-test only",
+         "unused_reason": "no claim raised on it"}) == []
     checks["the_letter_example_is_accepted"] = refusals(GOOD) == []
     checks["a_blank_field_is_refused"] = bool(refusals(dict(GOOD, coi="")))
     checks["a_maintainer_account_is_refused"] = bool(
