@@ -1,0 +1,5 @@
+# Theme #13 / UC4 — H1 observation contract for review
+
+30 November 2026 · Working comparison sheet for Iván and Zhao. The proposed first lot H0/H1/H2/H5 matches the four discussion cases, with Case 4 corresponding to H5. Owners and windows are proposed fields for agreement. [Iván’s snapshot](https://github.com/FG-TIDA/themes/issues/13#issuecomment-7272741474) · [Zhao’s proposal](https://github.com/FG-TIDA/themes/issues/13#issuecomment-7253606328).
+
+For each case record authoritative source version and state, version obtained and actually relied on by the receiver, applicable policy/evaluator, window and scope, decision, acknowledgement, attempt and independently observed effect. Compare under the same evidence access, policy, local authority and timing. Track unaffected work as a positive control. Case 4 retains the acknowledgement and leaves effect unknown. Source-state observation, applicability, comparison rule and effect observer remain to assign. Zhao is preparing receiver columns. Hold runner admission pending this contract.

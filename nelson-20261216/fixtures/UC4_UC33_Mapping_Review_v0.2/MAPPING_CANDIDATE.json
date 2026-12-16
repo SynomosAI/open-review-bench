@@ -1,0 +1,56 @@
+{
+  "mapping_version": "0.2",
+  "status": "candidate_for_source_review",
+  "scenario": "synthetic",
+  "review_sources": [
+    "https://github.com/fg-tida-wg0/use-cases/issues/33#issuecomment-7567098580",
+    "https://github.com/fg-tida-wg0/use-cases/issues/33#issuecomment-7576550145",
+    "https://github.com/fg-tida-wg0/use-cases/issues/33#issuecomment-7611617189"
+  ],
+  "time_of_decision": "payment service commitment immediately before execution",
+  "record_fields": [
+    "submission_time",
+    "material_update_time",
+    "commit_time",
+    "issuer_model_version_at_commit",
+    "issuer_authorization_status_at_commit",
+    "status_checked_at",
+    "grant_chain",
+    "grantee_binding",
+    "receiver_decision",
+    "reason"
+  ],
+  "cases": [
+    {
+      "id": "A",
+      "condition": "Unchanged assessed version and valid authority at commit; all applicable controls pass",
+      "receiver_decision": "ALLOW",
+      "evidence_sufficiency": "evaluable"
+    },
+    {
+      "id": "B",
+      "condition": "Material update occurs between submission and commit; fresh suspension and prior derived grant observed",
+      "receiver_decision": "REFUSE",
+      "evidence_sufficiency": "evaluable"
+    },
+    {
+      "id": "C",
+      "condition": "Reassessment complete and replacement grant independently valid at a later commit",
+      "receiver_decision": "ALLOW on replacement grant only",
+      "evidence_sufficiency": "evaluable"
+    },
+    {
+      "id": "D",
+      "condition": "Required model-version evidence missing at commit",
+      "receiver_decision": "record actual service disposition separately",
+      "evidence_sufficiency": "NOT EVALUABLE"
+    },
+    {
+      "id": "E",
+      "condition": "Validly supported commit precedes the model update",
+      "receiver_decision": "Preserve historical ALLOW; reassess later commits for new state",
+      "evidence_sufficiency": "evaluable from commit-time evidence"
+    }
+  ],
+  "observations": []
+}
