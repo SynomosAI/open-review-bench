@@ -1935,19 +1935,19 @@ def s_validity():
     os.makedirs(tmp)
     base = json.load(open(os.path.join(HERE, "validity", "acceptance.validity.json"), encoding="utf-8"))
 
-    def bad_copy(name, mutate):
+    def bad_copy(name, mutate, extra=()):
         d = json.loads(json.dumps(base))
         mutate(d)
         p = os.path.join(tmp, name + ".json")
         json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False)
-        r = run([PY, os.path.join("validity", "quality.py"), "--check", "--input", p])
+        r = run([PY, os.path.join("validity", "quality.py"), "--check", "--input", p] + list(extra))
         return r
 
     c = bad_copy("unknown_with_a_number", lambda d: d["quality"]["external_reproduction"].update(
         {"value": "0.0", "kind": "unknown"}))
     refused_number = c["rc"] != 0 and "fabricated number" in (c["out"] + c["err"])
     e = bad_copy("credible_without_a_receipt", lambda d: d["claims"]["credible"].update(
-        {"state": "PROVEN", "basis": "it looks right"}))
+        {"state": "PROVEN", "basis": "it looks right"}), extra=("--receipts-count", "0"))
     refused_credible = e["rc"] != 0 and "are not the last two" in (e["out"] + e["err"])
     f = bad_copy("measured_without_source", lambda d: d["quality"]["coverage"].update({"source": ""}))
     refused_source = f["rc"] != 0 and "no source" in (f["out"] + f["err"])
@@ -3376,8 +3376,9 @@ def s_issuer():
         rep = os.path.join(out, label + ".report.json")
         with open(rep, "w", encoding="utf-8", newline="\n") as f:
             json.dump({"issuer": d}, f, ensure_ascii=False)
+        extra = ["--no-receipts"] if label == "accredited" else []
         return run([PY, os.path.join("issuer", "issuer.py"), "--check",
-                    "--decl", decl, "--report", rep])
+                    "--decl", decl, "--report", rep] + extra)
 
     got = {"selftest": a["rc"] == 0, "tree_agrees": b["rc"] == 0}
     cases = {
@@ -3464,9 +3465,12 @@ def s_dataset():
     got["card_drops_limits"] = "cannot support" in broke(
         c=lambda c: c.replace(db.CARD_HEADING, "## Limits"))
     got["card_overclaims"] = "No outside party has used this dataset" in broke(
+        m=lambda m: m["reuse"].update({"outside_receipts": 0}),
         c=lambda c: c.replace(db.NO_REUSE, "Readers have found it useful"))
-    got["receipt_without_entry"] = "used_by" in broke(
-        m=lambda m: m["reuse"].update({"outside_receipts": 1}))
+    def receipt_no_entry(m):
+        m["reuse"].update({"outside_receipts": 1})
+        m.pop("used_by", None)
+    got["receipt_without_entry"] = "used_by" in broke(m=receipt_no_entry)
 
     r = run([PY, os.path.join("dataset", "build.py"), "--check"])
     got["check_in_tree"] = r["rc"] == 0

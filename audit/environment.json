@@ -3,7 +3,7 @@
  "implementation": "CPython",
  "platform": "Linux-7.0.0-57-generic-x86_64-with-glibc2.39",
  "machine": "x86_64",
- "commit": "ec25bba0d1d523ffe41708d30187b9acd7b6d245",
+ "commit": "77c207ea0c892784a3943cc18d3ef7d33252fd7d",
  "commit_source": "publish/inventory.json",
  "generated_by": "audit.py --write",
  "acceptance_at": "2026-12-13T07:41:38+0000",

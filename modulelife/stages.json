@@ -605,6 +605,21 @@
    "history": [
     {
      "from": null,
+     "on": "2026-12-16",
+     "to": "EXPERIMENTAL",
+     "why": "thread-scoped checker pinned for outside rerun; no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "fg-tida-20261216-itu-replies",
+   "owner": "the maintainer",
+   "since": "2026-12-16",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
      "on": "2026-12-12",
      "to": "EXPERIMENTAL",
      "why": "arrived on main from another seat's line with no requirement and no stage; recorded here as it stands rather than guessed at, because nothing in this tree says what that seat intends for it"
@@ -1679,6 +1694,21 @@
    "owner": "the maintainer",
    "since": "2026-12-07",
    "stage": "STABLE"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-16",
+     "to": "EXPERIMENTAL",
+     "why": "thread-scoped checker pinned for outside rerun; no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "stacked-halt-check",
+   "owner": "the maintainer",
+   "since": "2026-12-16",
+   "stage": "EXPERIMENTAL"
   },
   {
    "exit_criteria": "a station is actually retired under stations/retired.json, and a second reader confirms that the ledger refuses the same removal without it",

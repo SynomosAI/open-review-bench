@@ -14,7 +14,7 @@
   {
    "path": "dataset/requirements.csv",
    "rows": 167,
-   "sha256": "c22aceb055ad4f3041a111a5e430fa5e34b697812f4d261356b831fe1034d95c"
+   "sha256": "6cef9224fda998619f9fc63bda95c7c116139948b2f1d8ec1e1559535556a335"
   },
   {
    "path": "dataset/limits.csv",
@@ -24,12 +24,14 @@
  ],
  "license": "the tables repeat the repository's records; the licence is the repository's",
  "reuse": {
-  "outside_receipts": 0
+  "outside_receipts": 12
  },
  "schema": "orb-dataset/1",
  "source": {
-  "commit": "e57dda366b8938b1b2237a9c402647c896cef560",
+  "commit": "91cbd12737f40957d50ae283173c851be052bc86",
   "run": null,
   "stations": 73
- }
+ },
+ "used_by": [],
+ "used_by_note": "no outside use of this dataset is recorded; the receipts counted under reuse are outside reruns of the bench and sister repositories, registered in claims/outside_receipts.jsonl, not uses of these tables"
 }

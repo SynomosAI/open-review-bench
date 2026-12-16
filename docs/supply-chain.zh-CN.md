@@ -20,7 +20,7 @@
 |---|---|
 | `cryptography>=42.0` | `cryptography==51.0.1` |
 | `actions/checkout@v4` | `actions/checkout@11d5960a326750d5838078e36cf38b85af677262`（v4.4.0） |
-| `pip install git+https://github.com/AITB-Bench/aitb-bench` | 同上，pin 到 commit `5802703` |
+| `pip install git+https://github.com/AITB-Bench/aitb-bench` | 同上，pin 到 commit `eec2fd2` |
 
 三条都不是正在发生的入侵。三条都是"一旦被入侵就看不见"的位置：运行会绿，报告会写下一个从未包含那段产生结果的代码的 commit。
 

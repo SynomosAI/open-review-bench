@@ -89,14 +89,14 @@ def problems(block, have_receipts=None):
     return out
 
 
-def check(decl_path=DECL, report_path=REPORT):
+def check(decl_path=DECL, report_path=REPORT, have_receipts=None):
     try:
         decl = json.load(open(decl_path, encoding="utf-8"))
         rep = json.load(open(report_path, encoding="utf-8"))
     except Exception as e:
         print("unreadable: %s" % e)
         return 3
-    bad = problems(decl)
+    bad = problems(decl, have_receipts=have_receipts)
     got = rep.get("issuer")
     if not isinstance(got, dict):
         bad.append("the report carries no issuer block")
@@ -131,7 +131,8 @@ def selftest():
         "what was not checked" in p for p in problems(
             copied(statement="This is a self-declaration of a maintainer account.")))
     checks["an externally verified word with no receipt is refused"] = any(
-        "outside receipt" in p for p in problems(copied(kind="accredited laboratory")))
+        "outside receipt" in p for p in problems(copied(kind="accredited laboratory"),
+                                                 have_receipts=[]))
     checks["the same word is allowed once a receipt exists"] = not problems(
         copied(kind="accredited laboratory"), have_receipts=[{"id": "r"}])
     checks["a registration number with no registry is refused"] = any(
@@ -156,11 +157,13 @@ def main(argv):
     ap.add_argument("--decl", default=DECL, help="the declaration to read; defaults to the one in the tree")
     ap.add_argument("--report", default=REPORT, help="the report whose issuer block is compared")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--no-receipts", action="store_true",
+                    help="fixture hook: judge as if no outside receipt were on file")
     a = ap.parse_args(argv)
     if a.selftest:
         return selftest()
     if a.check:
-        return check(a.decl, a.report)
+        return check(a.decl, a.report, have_receipts=[] if a.no_receipts else None)
     ap.print_help()
     return 0
 

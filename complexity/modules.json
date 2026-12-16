@@ -620,6 +620,17 @@
    "covered": false
   },
   {
+   "id": "fg-tida-20261216-itu-replies",
+   "path": "fg-tida-20261216-itu-replies",
+   "kind": "package",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
    "id": "fg-tida-geneva-terms",
    "path": "fg-tida-geneva-terms",
    "kind": "package",
@@ -1707,6 +1718,17 @@
     "python spec/master_spec.py --check"
    ],
    "covered": true
+  },
+  {
+   "id": "stacked-halt-check",
+   "path": "stacked-halt-check",
+   "kind": "package",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
   },
   {
    "id": "stations",

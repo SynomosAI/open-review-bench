@@ -10,7 +10,7 @@
     "requirements": {
       "path": "requirements/requirements.json",
       "semantics": "orb-requirements/1",
-      "version": "1.1.15",
+      "version": "1.1.20",
       "decides": "which outcomes the tree promises and which file answers each of them: the rows a report's numbers are read against, and the file that moved under the report in the tree when the drift sentence named it"
     },
     "register": {
@@ -509,6 +509,136 @@
       "verdict_changes": [],
       "approved_by": "maintainer, single signer",
       "basis": "the station's verdict on a tree with dependencies installed is unchanged; on a machine without them it now names the missing piece instead of only failing"
+    },
+    {
+      "id": "RC-0020",
+      "on": "2026-12-16",
+      "rule": "requirements",
+      "from": "1.1.15",
+      "to": "1.1.16",
+      "semantics": "orb-requirements/1",
+      "rules_sha256": "716ca84af360bc2d26bd4c610c5865f61b4dfe6b4b7c108516d10557d92fc1d9",
+      "reading": {
+        "kind": "report",
+        "id": "8ce91d2fec0f",
+        "says": "lifecycle seq 318 holds the report bytes the count check reads, the newest line in this tree",
+        "claim": {
+          "field": "sha256",
+          "op": "startswith",
+          "value": "8ce91d2fec0f"
+        }
+      },
+      "why": "the census-freeze requirement row was re-bound after the freeze ledger date fix, because the row still described the freeze tool as it stood before that fix and its recorded digest no longer matched the tool",
+      "affects": [
+        "none"
+      ],
+      "verdict_changes": [],
+      "approved_by": "maintainer, single signer",
+      "basis": "only the requirement row's review binding moved; no station verdict, case or published report changes because of this entry"
+    },
+    {
+      "id": "RC-0021",
+      "on": "2026-12-16",
+      "rule": "requirements",
+      "from": "1.1.16",
+      "to": "1.1.17",
+      "semantics": "orb-requirements/1",
+      "rules_sha256": "80fcf65e2302d513193fd0345cc00660963bbd371ff9e0e46f1dfb7e5509f302",
+      "reading": {
+        "kind": "report",
+        "id": "8ce91d2fec0f",
+        "says": "lifecycle seq 318 holds the report bytes the count check reads, the newest line in this tree",
+        "claim": {
+          "field": "sha256",
+          "op": "startswith",
+          "value": "8ce91d2fec0f"
+        }
+      },
+      "why": "three requirement rows were re-bound after their deliverables learned to read the registered outside receipts honestly, because a row bound to yesterday's bytes describes a checker that no longer exists",
+      "affects": [
+        "none"
+      ],
+      "verdict_changes": [],
+      "approved_by": "maintainer, single signer",
+      "basis": "only the three rows' review bindings moved; no station verdict, case or published report changes because of this entry"
+    },
+    {
+      "id": "RC-0022",
+      "on": "2026-12-16",
+      "rule": "requirements",
+      "from": "1.1.17",
+      "to": "1.1.18",
+      "semantics": "orb-requirements/1",
+      "rules_sha256": "7e0fa95becae0f4b7e98119d60df4959e5940bbbf29107adc827034382821922",
+      "reading": {
+        "kind": "report",
+        "id": "8ce91d2fec0f",
+        "says": "lifecycle seq 318 holds the report bytes the count check reads, the newest line in this tree",
+        "claim": {
+          "field": "sha256",
+          "op": "startswith",
+          "value": "8ce91d2fec0f"
+        }
+      },
+      "why": "the acceptance and checker rows were re-bound after their fixtures learned to state the no-receipt condition explicitly, because the tree now registers outside receipts and a fixture that reads the tree would judge a different case than it names",
+      "affects": [
+        "none"
+      ],
+      "verdict_changes": [],
+      "approved_by": "maintainer, single signer",
+      "basis": "only the rows' review bindings moved; no station verdict, case or published report changes because of this entry"
+    },
+    {
+      "id": "RC-0023",
+      "on": "2026-12-16",
+      "rule": "requirements",
+      "from": "1.1.18",
+      "to": "1.1.19",
+      "semantics": "orb-requirements/1",
+      "rules_sha256": "27c747f3590b468fa796492761272697cddbafd3c59593c03b58649d43cfe5d8",
+      "reading": {
+        "kind": "report",
+        "id": "8ce91d2fec0f",
+        "says": "lifecycle seq 318 holds the report bytes the count check reads, the newest line in this tree",
+        "claim": {
+          "field": "sha256",
+          "op": "startswith",
+          "value": "8ce91d2fec0f"
+        }
+      },
+      "why": "the dataset row was re-bound after its card fixture learned to state the zero-receipt condition explicitly, because the tree now registers outside receipts",
+      "affects": [
+        "none"
+      ],
+      "verdict_changes": [],
+      "approved_by": "maintainer, single signer",
+      "basis": "only the row's review binding moved; no station verdict, case or published report changes because of this entry"
+    },
+    {
+      "id": "RC-0024",
+      "on": "2026-12-16",
+      "rule": "requirements",
+      "from": "1.1.19",
+      "to": "1.1.20",
+      "semantics": "orb-requirements/1",
+      "rules_sha256": "0eb9ae6ae2d0d654d227ca5eb1f107a57b5f181c4c3fe364689d18ea5d51588b",
+      "reading": {
+        "kind": "report",
+        "id": "8ce91d2fec0f",
+        "says": "lifecycle seq 318 holds the report bytes the count check reads, the newest line in this tree",
+        "claim": {
+          "field": "sha256",
+          "op": "startswith",
+          "value": "8ce91d2fec0f"
+        }
+      },
+      "why": "the acceptance row was re-bound after its dataset card fixture learned to state the zero-receipt condition explicitly, because the tree now registers outside receipts",
+      "affects": [
+        "none"
+      ],
+      "verdict_changes": [],
+      "approved_by": "maintainer, single signer",
+      "basis": "only the row's review binding moved; no station verdict, case or published report changes because of this entry"
     }
   ]
 }

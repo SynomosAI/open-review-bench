@@ -168,6 +168,18 @@
   },
   {
    "category": "contribution",
+   "path": "fg-tida-20261216-itu-replies/connection_decision_check.py",
+   "what": "FG-TIDA themes connection-decision checker, pinned rerun for the 2026-12-16 thread reply",
+   "why_out_of_scope": "a thread-scoped scenario checker pinned for outside rerun; it answers one thread's cases and is not governed by a bench requirement yet"
+  },
+  {
+   "category": "contribution",
+   "path": "fg-tida-20261216-itu-replies/wg2_true_compute_check.py",
+   "what": "FG-TIDA WG2 true-compute correction checker, pinned rerun for the 2026-12-16 thread reply",
+   "why_out_of_scope": "a thread-scoped scenario checker pinned for outside rerun; it answers one thread's cases and is not governed by a bench requirement yet"
+  },
+  {
+   "category": "contribution",
    "path": "fg-tida-20261216/themes_stacked_check.py",
    "what": "FG-TIDA themes stacked-scenario checker, pinned rerun for the 2026-12-16 thread comments",
    "why_out_of_scope": "a thread-scoped scenario checker pinned for outside rerun; it answers one thread's cases and is not governed by a bench requirement yet"
@@ -545,6 +557,12 @@
    "why_out_of_scope": "a thread-scoped scenario checker pinned for outside rerun; it answers one thread's cases and is not governed by a bench requirement yet"
   },
   {
+   "category": "contribution",
+   "path": "stacked-halt-check/stacked_halt_check.py",
+   "what": "stacked mid-task halt conformance checker, pinned rerun for the 2026-12-16 thread reply",
+   "why_out_of_scope": "a thread-scoped scenario checker pinned for outside rerun; it answers one thread's cases and is not governed by a bench requirement yet"
+  },
+  {
    "category": "gate",
    "path": "tools/parses.py",
    "what": "Every file must be readable as the kind its extension claims: .py compiles or declares itself a tombstone, .json loads, .jsonl line by line, text files decode and are not one base64 line.",
@@ -713,7 +731,7 @@
    "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
   }
  ],
- "panorama_style_count": 185,
+ "panorama_style_count": 188,
  "requirements": null,
- "scripts_counted": 211
+ "scripts_counted": 214
 }

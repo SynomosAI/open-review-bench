@@ -16,11 +16,11 @@ this repository published before that day is still there. What changed is the co
 count that falls between two visits with nothing said between them is exactly the silence
 this page exists to break.
 
-Today the declaration is **273 pages, 122 URLs, 134 commands**. Counts by domain:
+Today the declaration is **274 pages, 131 URLs, 134 commands**. Counts by domain:
 
 | domain | URLs |
 |---|---|
-| github.com | 58 |
+| github.com | 66 |
 | github-com.translate.goog | 13 |
 | raw.githubusercontent.com | 5 |
 | www.legislation.gov.uk | 5 |
@@ -48,6 +48,7 @@ Today the declaration is **273 pages, 122 URLs, 134 commands**. Counts by domain
 | theupdateframework.github.io | 1 |
 | theupdateframework.io | 1 |
 | theupdateframework.org | 1 |
+| tida-datatracker.org | 1 |
 | timestamp.digicert.com | 1 |
 | uptane.org | 1 |
 | www.itu.int | 1 |
