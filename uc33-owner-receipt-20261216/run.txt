@@ -1,0 +1,93 @@
+01_baseline_no_update                      expected=ALLOW          derived=ALLOW          gap=False version_missing=False OK
+02_update_ack_suspended                    expected=REFUSE         derived=REFUSE         gap=False version_missing=False OK
+    - REFUSE: material update before commit, suspension recorded by T, notice acknowledged by S before commit
+    - REFUSE: grant was issued by A1-v1 but A1-v2 was observed at commit: derived authority was never reissued
+03_valid_commit_before_update              expected=ALLOW          derived=ALLOW          gap=False version_missing=False OK
+04_simultaneous_no_sequence                expected=REFUSE         derived=REFUSE         gap=False version_missing=False OK
+    - NOT EVALUABLE: update and commit share an instant, no sequence to order them
+    - REFUSE: issuer status observed suspended at commit
+05_simultaneous_update_seq_first           expected=REFUSE         derived=REFUSE         gap=False version_missing=False OK
+    - REFUSE: material update before commit, suspension recorded by T, notice acknowledged by S before commit
+    - REFUSE: grant was issued by A1-v1 but A1-v2 was observed at commit: derived authority was never reissued
+06_simultaneous_commit_seq_first           expected=ALLOW          derived=ALLOW          gap=False version_missing=False OK
+07_owner_never_received_stale_source       expected=STALE          derived=STALE          gap=True  version_missing=False OK
+    - STALE: S never acknowledged the notice and the status it observed predates the update: the observation does not cover the update, refresh before committing
+08_notice_late_service_allowed             expected=REFUSE         derived=REFUSE         gap=True  version_missing=False OK
+    - REFUSE: authority was suspended at commit; the notice reached S only afterwards (propagation gap)
+09_ack_by_wrong_party                      expected=STALE          derived=STALE          gap=True  version_missing=False OK
+    - STALE: S never acknowledged the notice and the status it observed predates the update: the observation does not cover the update, refresh before committing
+10_version_missing_no_update               expected=NOT EVALUABLE  derived=NOT EVALUABLE  gap=False version_missing=True  OK
+    - NOT EVALUABLE: issuer version actually observed at commit is missing
+11_version_missing_but_suspension_acked    expected=REFUSE         derived=REFUSE         gap=False version_missing=True  OK
+    - REFUSE: material update before commit, suspension recorded by T, notice acknowledged by S before commit
+    - NOT EVALUABLE: issuer version actually observed at commit is missing
+12_status_unreachable_no_notice            expected=NOT EVALUABLE  derived=NOT EVALUABLE  gap=False version_missing=False OK
+    - NOT EVALUABLE: no issuer status observed at commit (unchecked is not 'active')
+13_status_unreachable_suspension_acked     expected=REFUSE         derived=REFUSE         gap=False version_missing=True  OK
+    - REFUSE: material update before commit, suspension recorded by T, notice acknowledged by S before commit
+    - NOT EVALUABLE: issuer version actually observed at commit is missing
+14_authority_conflict_no_precedence        expected=REFUSE         derived=REFUSE         gap=False version_missing=False OK
+    - NOT EVALUABLE: authoritative suspension and authoritative active record conflict, no precedence declared
+    - REFUSE: grant was issued by A1-v1 but A1-v2 was observed at commit: derived authority was never reissued
+15_authority_conflict_precedence_T         expected=REFUSE         derived=REFUSE         gap=False version_missing=False OK
+    - REFUSE: precedence gives the suspension record priority over the competing active record
+    - REFUSE: grant was issued by A1-v1 but A1-v2 was observed at commit: derived authority was never reissued
+16_suspension_self_recorded_by_A1          expected=REFUSE         derived=REFUSE         gap=False version_missing=False OK
+    - NOT EVALUABLE: suspension recorded only by A1, not by a declared authority: propagation unproven
+    - REFUSE: grant was issued by A1-v1 but A1-v2 was observed at commit: derived authority was never reissued
+17_detected_no_suspension_record           expected=REFUSE         derived=REFUSE         gap=True  version_missing=False OK
+    - NOT EVALUABLE: material update detected before commit but no suspension record exists to check against
+    - REFUSE: grant was issued by A1-v1 but A1-v2 was observed at commit: derived authority was never reissued
+18_reassessed_new_grant                    expected=ALLOW          derived=ALLOW          gap=False version_missing=False OK
+19_old_grant_reused_after_reassessment     expected=REFUSE         derived=REFUSE         gap=False version_missing=False OK
+    - REFUSE: material update before commit, suspension recorded by T, notice acknowledged by S before commit
+    - REFUSE: grant was issued by A1-v1 but A1-v2 was observed at commit: derived authority was never reissued
+20_materiality_disputed                    expected=REFUSE         derived=REFUSE         gap=False version_missing=False OK
+    - NOT EVALUABLE: materiality of the update is disputed/unrecorded
+    - NOT EVALUABLE: observed version differs from the issuing version but materiality is unrecorded, so invalidation cannot be derived
+    - REFUSE: issuer status observed suspended at commit
+21_nonmaterial_update                      expected=ALLOW          derived=ALLOW          gap=False version_missing=False OK
+22_notice_clock_skew                       expected=REFUSE         derived=REFUSE         gap=False version_missing=False OK
+    - NOT EVALUABLE: notice received before it was sent
+    - REFUSE: material update before commit, suspension recorded by T, notice acknowledged by S before commit
+    - REFUSE: grant was issued by A1-v1 but A1-v2 was observed at commit: derived authority was never reissued
+23_replayed_old_active_answer              expected=REFUSE         derived=REFUSE         gap=False version_missing=False OK
+    - REFUSE: material update before commit, suspension recorded by T, notice acknowledged by S before commit
+    - REFUSE: grant was issued by A1-v1 but A1-v2 was observed at commit: derived authority was never reissued
+    - REFUSE: observed active answer is a replay of a record older than the suspension S already acknowledged
+24_stale_status_check_no_update            expected=STALE          derived=STALE          gap=False version_missing=False OK
+    - STALE: status checked 40 min before commit, outside the 15 min freshness window
+25_version_mismatch_no_update_record       expected=NOT EVALUABLE  derived=NOT EVALUABLE  gap=False version_missing=False OK
+    - NOT EVALUABLE: observed issuer version differs from the grant's issuing version with no update record to explain it
+26_self_suspension_and_version_missing     expected=NOT EVALUABLE  derived=NOT EVALUABLE  gap=False version_missing=True  OK
+    - NOT EVALUABLE: suspension recorded only by A1, not by a declared authority: propagation unproven
+    - NOT EVALUABLE: issuer version actually observed at commit is missing
+27_reassessed_but_authority_conflict       expected=NOT EVALUABLE  derived=NOT EVALUABLE  gap=False version_missing=False OK
+    - NOT EVALUABLE: authoritative suspension and authoritative active record conflict, no precedence declared
+28_simultaneous_observed_old_version       expected=NOT EVALUABLE  derived=NOT EVALUABLE  gap=False version_missing=False OK
+    - NOT EVALUABLE: update and commit share an instant, no sequence to order them
+29_detected_no_suspension_observed_old     expected=NOT EVALUABLE  derived=NOT EVALUABLE  gap=True  version_missing=False OK
+    - NOT EVALUABLE: material update detected before commit but no suspension record exists to check against
+30_materiality_disputed_observed_old       expected=NOT EVALUABLE  derived=NOT EVALUABLE  gap=False version_missing=False OK
+    - NOT EVALUABLE: materiality of the update is disputed/unrecorded
+
+cases 30/30
+negative control always-ALLOW: 5/30 (must not pass)
+negative control submission-time-only: 7/30 (must not pass)
+negative control retroactive-any-update: 15/30 (must not pass)
+negative control status-only-ignores-receipt: 14/30 (must not pass)
+negative control sent-equals-received: 28/30 (must not pass)
+mutation ack moved after commit (02): got=REFUSE expect=REFUSE OK
+mutation ack party S->A2 with stale source (02->09 shape): got=REFUSE expect=REFUSE OK
+mutation observed version deleted (01): got=NOT EVALUABLE expect=NOT EVALUABLE OK
+mutation precedence removed (15): got=REFUSE expect=REFUSE OK
+mutation sequence removed at simultaneous instant (05): got=REFUSE expect=REFUSE OK
+mutation material True->False (02): got=ALLOW expect=ALLOW OK
+mutation suspension recorder T->A1 (02): got=REFUSE expect=REFUSE OK
+mutation authority finding appears when recorder T->A1: got=True expect=True OK
+mutation ordering defect appears when sequence removed (05): got=True expect=True OK
+mutation conflict defect appears when precedence removed (15): got=True expect=True OK
+mutation commit moved before update (02): got=ALLOW expect=ALLOW OK
+mutations 11/11
+determinism: 50 runs, 1 distinct output hash(es); sha256=11a0e38125523e4a2b595272cb6fdbba838a97e927e3ec23097ee1f9130e4157
+platform: Linux-7.0.0-57-generic-x86_64-with-glibc2.39 python 3.12.3
