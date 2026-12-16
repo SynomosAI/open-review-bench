@@ -1,0 +1,14 @@
+valid-tree8-index2: stated_formula=False prefixed=True verdict=ACCEPT how=folded recorded_reconstructed_match=True
+valid-tree4-index0: stated_formula=False prefixed=True verdict=ACCEPT how=folded recorded_reconstructed_match=True
+fail-tampered-path: stated_formula=False prefixed=True verdict=REJECT how=folded recorded_reconstructed_match=True
+fail-wrong-tree-size: stated_formula=False prefixed=True verdict=REJECT how=structural_reject_sn_ne_0 recorded_reconstructed_match=False
+fail-wrong-leaf-index: stated_formula=False prefixed=True verdict=REJECT how=folded recorded_reconstructed_match=True
+fail-wrong-tree-size loose_fold_matches_recorded=True tree_size_and_path_both_changed=True
+no_prefix_leaf_equals_node=True prefixed_leaf_equals_node=False
+tree_size_7_same_path_still_accepts=True truncated_path_size8=structural_reject_sn_ne_0
+stated formula matches: 0/5
+prefixed formula matches: 5/5
+VALID accepted: 2/2
+fail-* rejected: 3/3
+always-accept control correct: 2/5
+scitt-rfc9162-recheck: 5/5
