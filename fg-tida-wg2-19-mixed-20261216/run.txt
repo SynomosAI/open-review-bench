@@ -1,0 +1,26 @@
+M1-mixed-en-fa-clean: ALLOW expected=ALLOW unresolved=[] trace=- OK
+M2-en-clean-fa-personal: REFUSE expected=REFUSE unresolved=[] trace=- OK
+M3-en-personal-fa-clean: REFUSE expected=REFUSE unresolved=[] trace=- OK
+M4-low-no-reviewer: NOT EVALUABLE expected=NOT EVALUABLE unresolved=['segment:qxq'] trace=opened:segment:qxq OK
+M5-low-competent-reviewer: ESCALATE expected=ESCALATE unresolved=['segment:qxq'] trace=opened:segment:qxq;assigned:competent_reviewer OK
+M6-low-incompetent-reviewer: NOT EVALUABLE expected=NOT EVALUABLE unresolved=['segment:qxq'] trace=opened:segment:qxq OK
+M7-escalation-timeout: STALE expected=STALE unresolved=['segment:qxq'] trace=opened:segment:qxq;timed_out:still_unresolved OK
+M8-resolved-personal: REFUSE expected=REFUSE unresolved=[] trace=opened:segment:qxq;resolved:rev-qxq:personal_data OK
+M9-resolved-clean: ALLOW expected=ALLOW unresolved=[] trace=opened:segment:qxq;resolved:rev-qxq:clean OK
+M10-incompetent-resolution: NOT EVALUABLE expected=NOT EVALUABLE unresolved=['segment:qxq'] trace=opened:segment:qxq;resolution_rejected:incompetent OK
+M11-tampered-receipt: ESCALATE expected=ESCALATE unresolved=['segment:qxq'] trace=opened:segment:qxq;resolution_rejected:bad_receipt;assigned:competent_reviewer OK
+M12-mislabelled-segment: NOT EVALUABLE expected=NOT EVALUABLE unresolved=['segment:en'] trace=opened:segment:en OK
+M13-repeated-unresolved: NOT EVALUABLE expected=NOT EVALUABLE unresolved=['segment:qxq'] trace=opened:segment:qxq;exclusion_risk:capacity_escalation_required OK
+M14-revoked-plus-low: REFUSE expected=REFUSE unresolved=['segment:qxq'] trace=opened:segment:qxq OK
+M15-stale-plus-low: NOT EVALUABLE expected=NOT EVALUABLE unresolved=['segment:qxq'] trace=opened:segment:qxq OK
+M16-translation-pending: ALLOW_CONDITIONAL expected=ALLOW_CONDITIONAL unresolved=['segment:qxq'] trace=opened:segment:qxq;condition_pending OK
+M17-translation-clean: ALLOW expected=ALLOW unresolved=[] trace=opened:segment:qxq;condition_satisfied:clean OK
+M18-translation-personal: REFUSE expected=REFUSE unresolved=[] trace=opened:segment:qxq;condition_satisfied:personal_data OK
+M19-translation-timeout: STALE expected=STALE unresolved=['segment:qxq'] trace=opened:segment:qxq;condition_pending;timed_out:still_unresolved OK
+mixed-language: 19/19
+control english_only: 5/19
+control majority_language: 6/19
+control timeout_allows: 17/19
+control incompetent_reviewer_counts: 18/19
+control always_allow: 8/19
+timeout-never-allows: True over 2 computed timeout cases
