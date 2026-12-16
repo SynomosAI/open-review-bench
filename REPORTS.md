@@ -2,7 +2,29 @@
 
 Every run on this bench leaves a public record. This page collects them: who ran what, the verdict, and where the receipt lives. Missing evidence is not a pass; a defect found in the bench counts as a result.
 
-## Outside records on this bench: 0
+<!-- outside-receipts:start -->
+## Outside rerun receipts, registered (auto-rendered, do not hand-edit)
+
+As of the registry in `claims/outside_receipts.jsonl`: **3 outside runs of this bench** (2 with a public receipt URL, 1 by email with no public URL verified), **9 outside runs of sister repositories** (7 public, 2 without a verified public URL), 0 issue(s) awaiting classification and not counted. Sister-repository runs are never added into the bench count. Regenerate with `python3 auto_record.py --render`; verify with `python3 auto_record.py --check`.
+
+| Date | Runner | Material (pin) | Environment | Result | Scope | Receipt |
+|---|---|---|---|---|---|---|
+| 2026-11-12 | Takao Sato (Poke-nushi), VATE reader | uibc-core (v0.3.0 dc9eba3 (receiving example)) | as reported by runner | 18 S4/S5/S6 comparisons agree; 22 conditions / 66 comparisons agree; reseal case as expected | no public URL verified; do not cite a pins PR as the receipt | no public URL verified |
+| 2026-11-19 | Guigui Wang (Correctover) | uibc-core (main 8a95747; PR #169 branch 343d906) | Debian 13, Python 3.12.14, clean clone | demo 8 steps as advertised incl. step-8 FAIL; main cross_check FAIL (duplicated evidence_id); PR branch AGREEMENT PASS 70/70 | email receipt; public bench record still pending | no public URL verified |
+| 2026-11-29 | Abisheak P | fg-tida-paris-2026 / UC30 (clean clone, 2026-11-29) | Linux, Python 3.13.15, Node v24.22.2 | self-test 50/50; full pack PASS 10/FAIL 1/SKIP 0 (missing cbor2, finding F-01); with deps wire 8/8 | one independent run; not adoption or certification | [public](https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026/blob/main/runs/self/20261129-abisheak.md) |
+| 2026-11-29 | Konrad Gruszka | UC30/SCITT frozen vectors (reader written from docs) (dataset 782bba3cde4286c0ec1d99967d17e8a53f43c108) | Python 3.11 and 3.10 | 12/12 cases match outcome and policy_action; five documentation findings | no UC30 code run; cases 01-08 not blind | [public](https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026/blob/main/runs/self/20261129-konrad.md) |
+| 2026-11-29 | Lars Kersten Kroehl | fg-tida-paris-2026 UC30 (70e0efd6b71a0f69a49fea24d4669d7c2350a612) | Ubuntu 24.04.5, Python 3.13.18, Node v22.23.5 | uc30 self-test 50/50 as expected, exit 0 | minimal-only; networked pack not run | [public](https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026/blob/main/runs/self/20261129-lars.md) |
+| 2026-12-04 | Konrad Gruszka (b7n0de) | rats-verifier-outcome-fixtures (8140022a) | Linux x86_64, five Pythons (3.10-3.14) | run_checks.py PASS, two runs per Python, package 92 entries | different repository; unsigned run report, not a signed witness record | [public](https://github.com/SynomosAI/open-review-bench/issues/25) |
+| 2026-12-09 | Brennan Zambo (zambodotdev) | open-review-bench probe + uibc conformance corpus 0.5.8 (bench 90ee9938; corpus sha256 a5c0e5b7…) | Linux x86_64, Python 3.12.3 | probe 29/29; corpus strict 58/58 (52 FAIL as expected, 5 INCONCLUSIVE, 1 PASS) | bundled reference verifier; reproducibility, not an independent verifier verdict | [public](https://github.com/SynomosAI/open-review-bench/issues/32) |
+| 2026-12-09 | Chung On Leung | fg-tida-paris-2026 five commands (492f004c2761d69a92e9375a8ebc0b0c9c9fea5e) | Linux x86_64 container, Python 3.13.5, no network | 52/52, 5/5, 5/5, competitor table 7 rows, facts 19 checks; all exit 0 | recorded from runner transcript; older pinned baseline | [public](https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026/blob/main/runs/self/20261209-chung-on-leung.md) |
+| 2026-12-09 | Yasha Khandelwal (tech4biz-yasha) | fg-tida-paris-2026 five commands (492f004c2761d69a92e9375a8ebc0b0c9c9fea5e) | macOS 15.6, Python 3.12.7 | 52/52, 5/5, 5/5, competitor table 7 rows, facts 19 checks; all exit 0 | older pinned baseline; Paris pack not run | [public](https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026/issues/26#issuecomment-7538789101) |
+| 2026-12-10 | Jewel Darlington (solutionsbyjewel) | open-review-bench four_value.py (afcdb581f1bd6e66245ca551b8f6af6fe861fe1e) | not stated in issue | self-test 30/30; revoked=None NOT EVALUABLE, revoked=False+fresh ALLOW, revoked=False+stale STALE | self-test and status boundary only | [public](https://github.com/SynomosAI/open-review-bench/issues/47) |
+| 2026-12-10 | Lucas Bailey | open-review-bench uc30/check_uc30.py + Paris/UC30 pack (PR #122 results as reported by email) | Ubuntu, Python 3.12.3, Node v24.20.0 | bench uc30 self-test 82/82; UC30 56/56, crosswalk 56/56, freshness 5/5, Paris pack PASS 15/FAIL 0/SKIP 0; mutation gaps reported | email receipt; no public URL verified | no public URL verified |
+| 2026-12-16 | moyan-reviewer (SixU AI coordination line, as self-described) | fg-tida-paris-2026 five commands (492f004c2761d69a92e9375a8ebc0b0c9c9fea5e) | Linux x86_64, Python 3.12.3, git 2.43.0 | 52/52, 5/5, 5/5, competitor table 7 rows, facts 19 checks/18 reason codes/988 slots; discrepancies none | third environment at same pin; reproducibility only, Paris pack not run | [public](https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026/issues/26#issuecomment-7765443933) |
+
+<!-- outside-receipts:end -->
+
+## Historical correction (2026-12-05): outside records on this bench were 0
 
 As of 2026-12-05 there is no public record of anyone outside this repository running this bench, in whole
 or in part. `claims/outside_receipts.jsonl` is empty, and the count of outside records on this bench is
@@ -47,7 +69,20 @@ own material to be judged, one ran a different repository, and nobody has run th
 
 Clone this repo, run python probe.py --selftest, then open one issue with a claim in one sentence. The machine reply comes back immediately. If anything reads wrong, say so on the issue — every finding is recorded here.
 
-## Statistics and trends (2026-12-05)
+## Statistics and trends (updated 2026-12-16; 2026-12-05 figures kept below as history)
+
+- Outside runs of this bench, registered: **3** (Brennan Zambo #32 and Jewel Darlington #47 public;
+  Lucas Bailey by email, no public URL verified). Method: `claims/outside_receipts.jsonl`,
+  category `bench_outside_run`, rendered by `auto_record.py`; check with
+  `python3 auto_record.py --check`.
+- Outside runs of sister repositories, registered: **9** (7 public, 2 without a verified public
+  URL). These are listed on this wall for completeness and are **not** added into the bench count.
+- The 2026-12-05 zero below was true on that date and is kept as the correction record; it is no
+  longer the current count. A new outsider issue enters the registry as
+  `pending_classification` automatically and counts for nothing until a maintainer classifies it
+  from the receipt itself.
+
+### Historical statistics (2026-12-05)
 
 - Outside records on this bench: **0**. No one outside this repository has run it, in whole or in part,
   and the ledger `claims/outside_receipts.jsonl` is empty.
@@ -66,7 +101,7 @@ Clone this repo, run python probe.py --selftest, then open one issue with a clai
   other, and neither of them ran this bench; both arrived to have something else judged. That is the shape
   of the demand, and the honest reading is that this bench is not yet the thing people come to run.
 
-## Charts
+## Charts (2026-12-05 snapshot, kept as history)
 
 ```mermaid
 pie title Issues answered, by verdict (not one of these is an outside run of this bench)
@@ -117,9 +152,9 @@ Only joint receipts go on this wall; names never run ahead of the receipts.
 
 - Scoped verdicts: missing evidence is named, never passed (issue #26: INCONCLUSIVE closed only after a negative control arrived).
 - Provenance you can recheck: every verdict links its sample, hashes, and commands (issue #24: 678 canonical bytes recomputed by both sides).
-- Outside records, not self-praise: **0**. Two outsiders came; one brought his own material to be judged
-  (#24), one ran a different repository of ours (#25), and neither ran this bench. Printing a zero we do not
-  want is the point of this line.
+- Outside records, not self-praise: the count is produced from the registry, not typed. On
+  2026-12-05 it was **0** and we printed the zero; by 2026-12-16 three outside runs of this bench
+  are registered (two public, one by email). Sister-repository runs stay in their own column.
 - Medical-device grounding: UC30 lifecycle cases run on this bench (defects=0, result=PASS).
 
 ## Environment matrix
@@ -129,10 +164,11 @@ Every verdict records its environment; a result without its environment is not a
 
 ## Trends
 
-Outside records are not growing: the count is zero and has been zero since the bench went public. Activity
-is growing — two outsiders arrived inside two days — and none of that activity is a run of this bench. The
-rule that decides what counts has not changed; what changed is that we stopped counting a neighbour's run
-as ours. Counts that drift are corrected visibly, never silently.
+Outside records were zero on 2026-12-05; the first public outside run of this bench landed on
+2026-12-09 (#32), the second on 2026-12-10 (#47), with a third by email the same day. The rule that
+decides what counts has not changed: a neighbour's run is not ours, and a sister-repository run is
+not a bench run. Counts are rendered from `claims/outside_receipts.jsonl` so they cannot drift
+from the registry; corrections stay visible, never silent.
 
 
 ## Verdicts at a glance
