@@ -2,12 +2,17 @@ name: record-issue
 on:
   issues:
     types: [opened]
-# write-reason: this workflow appends one line to REPORTS.md for every issue opened, so that a report
-# somebody else filed is on the page without a maintainer typing it in. It is the only writer outside
-# the release loop, it touches one file, and it says in the line itself when the author is us.
-# write-back: one line, REPORTS.md, appended and pushed to main. That makes HEAD a commit the census
-# does not describe; the next round's census freeze covers it, and publish_parity reports the gap
-# rather than hiding it (it compares the inventory to the commit the inventory names, not to HEAD).
+# write-reason: this workflow registers every outsider issue in
+# claims/outside_receipts.jsonl as pending_classification and re-renders the
+# REPORTS.md wall section from that registry, so a receipt somebody else filed
+# is on the page without a maintainer typing it in. Pending entries count for
+# nothing: a maintainer classifies bench_outside_run / sister_repo_outside_run /
+# outside_material_brought from the receipt itself before any count moves.
+# Owner/member/collaborator issues never enter the registry; they only get the
+# legacy chronology line, marked as our own dry run.
+# write-back: REPORTS.md + claims/outside_receipts.jsonl, pushed to main. That
+# makes HEAD a commit the census does not describe; the next census freeze
+# covers it, and publish_parity reports the gap rather than hiding it.
 permissions:
   contents: write
 jobs:
@@ -15,28 +20,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
-      - name: Append to report wall
-        # Every value from the event arrives through env:, so the shell reads it as data. Writing
-        # `${{ github.event.issue.title }}` straight into this block is the shape GitHub's hardening
-        # guide warns about: substitution happens before bash parses, so a title can be a command.
+      - name: Register issue and re-render report wall
         env:
           ASSOC: ${{ github.event.issue.author_association }}
           NUMBER: ${{ github.event.issue.number }}
           LOGIN: ${{ github.event.issue.user.login }}
           TITLE: ${{ github.event.issue.title }}
+          URL: ${{ github.event.issue.html_url }}
         run: |
-          # A line in this file is read as somebody else's record. An issue opened by an account that
-          # owns or maintains the repository is our own dry run, and says so in the line itself.
+          python3 auto_record.py --ingest-issue --number "$NUMBER" \
+            --login "$LOGIN" --title "$TITLE" --association "$ASSOC" \
+            --date "$(date -u +%F)" --url "$URL"
+          python3 auto_record.py --check
           case "$ASSOC" in
             OWNER|MEMBER|COLLABORATOR) MARK='**[own dry run, not an outside record]** ' ;;
             *) MARK='' ;;
           esac
-          # A title is one line. Newlines and carriage returns become spaces here rather than turning
-          # one record into three markdown lines that look like a second, unsigned entry.
           clean() { printf '%s' "$1" | tr '\n\r' '  ' | tr -d '\000'; }
-          printf -- '- %s — issue #%s by %s: %s%s\n' "$(date -u +%F)" "$NUMBER" "$(clean "$LOGIN")" "$MARK" "$(clean "$TITLE")" >> REPORTS.md
+          printf -- '- %s — issue #%s by %s: %s%s\n' "$(date -u +%F)" "$NUMBER" \
+            "$(clean "$LOGIN")" "$MARK" "$(clean "$TITLE")" >> REPORTS.md
           git config user.name "bench-record"
           git config user.email "bench-record@users.noreply.github.com"
-          git add REPORTS.md
+          git add REPORTS.md claims/outside_receipts.jsonl
           git commit -m "record: issue #$NUMBER" || exit 0
           git push
