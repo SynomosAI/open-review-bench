@@ -1,6 +1,6 @@
 id,deliverable,sha256,verdict,command
 R1,delegation/chain_check.py,9d864207f7192ab26099fc0fed2b77bb0a8b712364886d2687aa3b16a9d658d3,UNVERIFIED,python delegation/chain_check.py --selftest
-R2,claims/evidence_levels.py,8ae32bbad2b8a2f7583046102f1870d6e67275cd0ec2c0b99799369f1ca7002c,UNVERIFIED,python claims/evidence_levels.py --check
+R2,claims/evidence_levels.py,adf9ce34864ed46672194409f967ee9a08e3d397154301b248fc08e4ab956532,UNVERIFIED,python claims/evidence_levels.py --check
 R3,risk/single_points.py,138cc2eb4773605c8e0d51f46efea770522b37c786344312a0aa76209ccda95b,UNVERIFIED,python risk/single_points.py --check
 R4,COMPETITORS.md,83f1f046a4bfa126a4f374f597193151912be5b226bd86eccd35465bedb5c820,UNVERIFIED,python linkcheck.py
 R5,gaming/vectors.py,96304d821ce6089b82a7ad9f8b46357675f65306dff75f2e7855ec0d11ee5585,UNVERIFIED,python gaming/vectors.py --check

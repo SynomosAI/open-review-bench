@@ -40,14 +40,18 @@
         {
           "on": "2026-12-02",
           "why": "a duplicated claim id is now refused before the ladders are read; found by the mutation run, verdict unchanged (UNVERIFIED)"
+        },
+        {
+          "on": "2026-12-16",
+          "why": "evidence_levels.py changed in 24cc9e2 to distinguish outside-receipt registry entries from claim reviews (registry entries never count toward E3/E4, independence claims refused); selftest and --check pass 2026-12-16, verdict unchanged UNVERIFIED"
         }
       ],
       "id": "R2",
       "outcome": "O2",
       "requirement": "no claim may sit above the evidence behind it",
       "review_scope": "six declared claims, two refused entries, receipt schema",
-      "reviewed_on": "2026-12-02",
-      "sha256": "8ae32bbad2b8a2f7583046102f1870d6e67275cd0ec2c0b99799369f1ca7002c",
+      "reviewed_on": "2026-12-16",
+      "sha256": "adf9ce34864ed46672194409f967ee9a08e3d397154301b248fc08e4ab956532",
       "task": "evidence ladder",
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator"

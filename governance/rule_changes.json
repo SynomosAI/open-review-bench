@@ -10,7 +10,7 @@
     "requirements": {
       "path": "requirements/requirements.json",
       "semantics": "orb-requirements/1",
-      "version": "1.1.20",
+      "version": "1.1.21",
       "decides": "which outcomes the tree promises and which file answers each of them: the rows a report's numbers are read against, and the file that moved under the report in the tree when the drift sentence named it"
     },
     "register": {
@@ -633,6 +633,32 @@
         }
       },
       "why": "the acceptance row was re-bound after its dataset card fixture learned to state the zero-receipt condition explicitly, because the tree now registers outside receipts",
+      "affects": [
+        "none"
+      ],
+      "verdict_changes": [],
+      "approved_by": "maintainer, single signer",
+      "basis": "only the row's review binding moved; no station verdict, case or published report changes because of this entry"
+    },
+    {
+      "id": "RC-0025",
+      "on": "2026-12-16",
+      "rule": "requirements",
+      "from": "1.1.20",
+      "to": "1.1.21",
+      "semantics": "orb-requirements/1",
+      "rules_sha256": "1040a582a4872230091fea9d50a193d3f8004c9666b7baf357a7db278ac31be4",
+      "reading": {
+        "kind": "report",
+        "id": "8ce91d2fec0f",
+        "says": "lifecycle seq 318 holds the report bytes the count check reads, the newest line in this tree",
+        "claim": {
+          "field": "sha256",
+          "op": "startswith",
+          "value": "8ce91d2fec0f"
+        }
+      },
+      "why": "the R2 row was re-bound after evidence_levels learned to distinguish outside-receipt registry entries from claim reviews, because registry entries must never count toward a claim level",
       "affects": [
         "none"
       ],
