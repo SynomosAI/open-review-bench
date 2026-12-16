@@ -1,5 +1,5 @@
 {
- "commit": "d1e61083fa86bcfc21e54cc4d99e91ada89c4b27",
+ "commit": "69360c7948cb0659baf50c832c7f4eb16643d2fd",
  "entries": {
   ".gitattributes": "62d74cb529f59049527238f3fc0ea69139a48a7e",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -8,9 +8,9 @@
   ".github/ISSUE_TEMPLATE/review-invitation.md": "e458f93b245240fd0c7e0ffa3cfef2dc4f574555",
   ".github/ISSUE_TEMPLATE/review-request.yml": "de7a649934fc0756564d8ebfb281dd6d5c3604a7",
   ".github/workflows/claim-check.yml": "82afd54825981907906778a142b8c442c7ce3017",
-  ".github/workflows/integrated-run.yml": "327ad35e741142103416fa40b371a0ce958327a5",
+  ".github/workflows/integrated-run.yml": "c958efce8be5af7e05efad6918a324356a68d792",
   ".github/workflows/receipt-check.yml": "f1340e13afc4341a3a44095e5c43e300564a1e8c",
-  ".github/workflows/record-issue.yml": "afb467967439a2466aa3d4a448fd76aa4faa39cd",
+  ".github/workflows/record-issue.yml": "94c8f900ecfc47a9d30c9fad659a44f59a26ec34",
   ".github/workflows/selftest.yml": "82c28f1b39f4c5bad538820724555de87dd5ab03",
   ".github/workflows/triage.yml": "a3635f240c1844975316c6fc424302bcec42a3ee",
   ".gitignore": "f01969e841dc0cfc25cbdd5d29053faa8450df3b",
@@ -514,8 +514,8 @@
   "publish/explain.md": "9e1b52357dc672536b304c97c6e618be45757cfa",
   "publish/freeze.py": "c4bca45bbccf15ce10b6e55660ffd7b3c11fbb67",
   "publish/freeze_api.py": "8252cc5879e17fc0693d325220bc6be33f7ff35e",
-  "publish/inventory.json": "b3cdc3ab8eea046943ac393f736cbb4da278658d",
-  "publish/ledger.jsonl": "b647d3a6411199f3cc7eea75207ef01a903934c8",
+  "publish/inventory.json": "8289e2b4ba102daa95e039424b7c2a7e1792c7ee",
+  "publish/ledger.jsonl": "b2ea6cefc2f159b9ca7a06725b08192b1e6da098",
   "publish/manifest.py": "12114a8fe52d36451dd6e730ea85e01b28201b3e",
   "publish/ownership.json": "192d38936bd61356f6385ef8975dbe9f4c2b8a51",
   "publish/release-loop.json": "9155b8a66275a6f9cea0e0a92063f489199a7478",
@@ -824,13 +824,13 @@
   "zh_drift.py": "d9c0931c3ffcb5042de4c4ef5ec5cb8b6242ba56"
  },
  "files": 821,
- "note": "register the 2026-12-16 checkers and outside receipts, fix rule register, AITB pin and evidence manifest",
+ "note": "register workflow AITB pin eec2fd2 and auto-register outsider issues",
  "previous": {
-  "blob": "b3cdc3ab8eea046943ac393f736cbb4da278658d",
-  "commit": "d1e61083fa86bcfc21e54cc4d99e91ada89c4b27"
+  "blob": "8289e2b4ba102daa95e039424b7c2a7e1792c7ee",
+  "commit": "69360c7948cb0659baf50c832c7f4eb16643d2fd"
  },
  "ref": "main",
  "repo": "SynomosAI/open-review-bench",
- "tree": "b43b920b0349def12c26dd08fc072d50ba54c30a",
- "version": 311
+ "tree": "239398cfb5ccf4ce22022c88e645b7a06b13a341",
+ "version": 312
 }
