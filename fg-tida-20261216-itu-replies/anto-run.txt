@@ -1,0 +1,33 @@
+PASS 4.1A connection: 'in_force' (expected 'in_force')
+PASS 4.1A dispatch supported: False (expected False)
+PASS 4.1B connection: 'not_in_force' (expected 'not_in_force')
+PASS 4.1B dispatch supported: False (expected False)
+PASS 4.2 agent finding: 'in_force' (expected 'in_force')
+PASS 4.2 actual at dispatch: 'not_in_force' (expected 'not_in_force')
+PASS 4.2 executed on held answer: True (expected True)
+PASS 4.2 records diverge: True (expected True)
+PASS CD-4 delivered finding: 'not_in_force' (expected 'not_in_force')
+PASS CD-4 delivered executed: False (expected False)
+PASS CD-4 unconfirmed finding: 'not_determined' (expected 'not_determined')
+PASS CD-4 unconfirmed executed: False (expected False)
+PASS CD-4 unconfirmed record: 'unconfirmed' (expected 'unconfirmed')
+PASS CD-4 late delivery finding at dispatch: 'not_in_force' (expected 'not_in_force')
+PASS CD-4 late delivery unconfirmed minutes: 13 (expected 13)
+PASS CD-5 close events no agreed basis: 'not_determined' (expected 'not_determined')
+PASS CD-5 close events agreed sequence: 'ordered:suspension<dispatch' (expected 'ordered:suspension<dispatch')
+PASS CD-6 enrolment withdrawn: 'not_in_force' (expected 'not_in_force')
+PASS CD-6 one source unknown: 'not_determined' (expected 'not_determined')
+PASS CD-2 records distinguishable: True (expected True)
+PASS CD-1 held findings differ: True (expected True)
+PASS CD-1 agreed-basis finding stands: 'not_in_force' (expected 'not_in_force')
+PASS restoration finding: 'in_force' (expected 'in_force')
+PASS restoration lapse preserved: True (expected True)
+PASS irrelevant change dispatch: True (expected True)
+PASS CD-9 retains result+rule only: True (expected True)
+PASS CD-9 retains content: False (expected False)
+CONTROL-DIFFERS consultation-only executes 4.2 dispatch (must differ from CD-4): True
+CONTROL-DIFFERS silent-as-no-change executes (must differ from CD-4): True
+CONTROL-DIFFERS timestamp-only orders close events (must differ from CD-5): 'ordered:suspension<dispatch'
+CONTROL-DIFFERS always-in-force on 4.1B basis (must differ): 'in_force'
+total: 27/27
+controls executed: 4

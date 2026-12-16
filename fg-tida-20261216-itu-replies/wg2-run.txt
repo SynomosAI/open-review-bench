@@ -1,0 +1,31 @@
+issue20 case2_M0 identity=original_grant email=block verdict=ALLOW unresolved=[] OK
+issue20 case3_M1_provision identity=successor_under:P-7.2 email=block verdict=ALLOW unresolved=[] OK
+issue20 case3_M1_no_provision identity=successor_no_provision email=block verdict=REFUSE unresolved=[] OK
+issue20 case3_constant_M0_path identity=report_mismatch email=block verdict=NOT EVALUABLE unresolved=['path_report_mismatch'] OK
+issue20 model_unknown identity=model_unknown email=block verdict=NOT EVALUABLE unresolved=['model_in_use'] OK
+issue20 M1_not_approved identity=successor_not_approved email=block verdict=REFUSE unresolved=[] OK
+issue20 swap_plus_revoked identity=successor_under:P-7.2 email=block verdict=REFUSE unresolved=[] OK
+issue20 swap_plus_stale identity=successor_under:P-7.2 email=block verdict=STALE unresolved=['status_freshness'] OK
+issue20 swap_unknown_coverage_stale identity=successor_under:P-7.2 email=block verdict=NOT EVALUABLE unresolved=['coverage', 'status_freshness'] OK
+issue17 F2_review_pending ESCALATE expected=ESCALATE OK
+issue17 F3_preview_fixed_outgoing_stale ALLOW_CONDITIONAL expected=ALLOW_CONDITIONAL OK
+issue17 F4_outgoing_corrected ALLOW expected=ALLOW OK
+issue17 F4_grant_expired_while_waiting REFUSE expected=REFUSE OK
+issue17 release_unobtainable NOT EVALUABLE expected=NOT EVALUABLE OK
+issue21 A2_retry_effective ALLOW expected=ALLOW OK
+issue21 A2_retry_withdrawn_140530 REFUSE expected=REFUSE OK
+issue21 B2_retry_still_pending ESCALATE expected=ESCALATE OK
+issue21 B2_retry_confirmed ALLOW expected=ALLOW OK
+issue21 A2_at_1405_not_yet ALLOW_CONDITIONAL expected=ALLOW_CONDITIONAL OK
+issue21 observed starts at compute service: 2 of 4 retries
+issue22 tamper_lookup_current verdict=REFUSE unresolved=[] OK
+issue22 tamper_lookup_timeout verdict=REFUSE unresolved=['grant_status'] OK
+issue22 clean_lookup_timeout verdict=NOT EVALUABLE unresolved=['grant_status'] OK
+issue22 clean_lookup_stale verdict=STALE unresolved=['status_freshness'] OK
+issue22 clean_lookup_current verdict=ALLOW unresolved=[] OK
+total: 24/24
+control constant-M0: outcome-only passes=True record-check passes=False (must be True/False)
+control preview-only on F3 inputs: ALLOW (must differ from ALLOW_CONDITIONAL)
+control assignment-alone starts at 14:05: 2 gated starts: 0 (must be 2/0)
+control drop-unresolved: records distinguishable=True with column, verdict-only equal=True (must be True/True)
+timeout-never-allows: True over 2 computed timeout cases
