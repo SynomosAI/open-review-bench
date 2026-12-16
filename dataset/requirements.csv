@@ -79,7 +79,7 @@ R77,reports/sign.py,0e46ef736fd343ce1fc5c60d399bd830abfa05ba053c7835ee574f859787
 R78,workflows/audit.py,d57fde1822feff504b89216423d1e883e70812398c3b95427ae2408b02e958b7,UNVERIFIED,python workflows/audit.py --selftest
 R79,release/loop.py,5598299b703494d78b41fb416dfe6b766c867225957315cc4c57da48d2ffaa7c,UNVERIFIED,python release/loop.py --selftest
 R80,release/loop.py,5598299b703494d78b41fb416dfe6b766c867225957315cc4c57da48d2ffaa7c,UNVERIFIED,python release/loop.py --check
-R81,publish/freeze.py,35f00160ad8c5260df7904347a51380fcdb4a6c54cb6ebd8b646dc4efceb0ada,UNVERIFIED,python publish/freeze.py --selftest
+R81,publish/freeze.py,8e5b54d2fe550b2c349b6947fc77dc1563151ec0845dfd9f7ddb644121c75d61,UNVERIFIED,python publish/freeze.py --selftest
 R82,release/loop.py,5598299b703494d78b41fb416dfe6b766c867225957315cc4c57da48d2ffaa7c,UNVERIFIED,python release/loop.py --check
 R83,ip/claims.py,21747f6d4cae1147d0a3e74cad81a5844fbea2f2361e23cecb98824462490936,UNVERIFIED,python ip/claims.py --selftest
 R84,release/loop.py,5598299b703494d78b41fb416dfe6b766c867225957315cc4c57da48d2ffaa7c,UNVERIFIED,python release/loop.py --selftest
