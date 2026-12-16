@@ -1,5 +1,5 @@
 {
- "commit": "69360c7948cb0659baf50c832c7f4eb16643d2fd",
+ "commit": "24cc9e2daa4bbdd1acbc7107ce7586677bbdaeeb",
  "entries": {
   ".gitattributes": "62d74cb529f59049527238f3fc0ea69139a48a7e",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -107,7 +107,7 @@
   "claims/CLAIMS.md": "c11921933aec1cdddf98470130bde374ecc59a9d",
   "claims/claims.json": "b26d59275853b4381015af4c78a51d77592335e7",
   "claims/claims.py": "9959f3615a781fdcdb12a2eac1bdb0e3b277f33e",
-  "claims/evidence_levels.py": "b115bd052d4cc0709d36df57a582e185fa85dea2",
+  "claims/evidence_levels.py": "1a96d755aaff3c7e9774aee1403480581f38d933",
   "claims/outside_receipts.jsonl": "e9e0ff59e4bb02f10e9552c4eb38ea47d6ddbe1e",
   "competitors/check.py": "5db6bccd73c030f72f425425700241ac6d041d1c",
   "competitors/history.jsonl": "9c7dbcf531ca939771149d11778aeee79fc13e0b",
@@ -487,7 +487,7 @@
   "outward/answer-receipts.jsonl": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
   "outward/answers/690ef959ec4c.json": "64ea63076267bd093b7cb76e4ca1870e7bca78db",
   "outward/archive-checks.jsonl": "0c60e9a61344b82f1e45c2e25ee1ffc95d8b440c",
-  "outward/last-probe.json": "79205cd0e8f8e949119f3cb08b94b695ffb3d014",
+  "outward/last-probe.json": "127c4229f4e35269a4a4b59babb460aa95ece171",
   "outward/ledger-dual.txt": "98be29812cdffcd0f5763a717f6b9f8b26f78d97",
   "outward/maintainers-history.json": "0925e0ae1aac38c955d61450c5eb297950fdb1f7",
   "outward/outside-runs.jsonl": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
@@ -514,8 +514,8 @@
   "publish/explain.md": "9e1b52357dc672536b304c97c6e618be45757cfa",
   "publish/freeze.py": "c4bca45bbccf15ce10b6e55660ffd7b3c11fbb67",
   "publish/freeze_api.py": "8252cc5879e17fc0693d325220bc6be33f7ff35e",
-  "publish/inventory.json": "8289e2b4ba102daa95e039424b7c2a7e1792c7ee",
-  "publish/ledger.jsonl": "b2ea6cefc2f159b9ca7a06725b08192b1e6da098",
+  "publish/inventory.json": "8e546e06a1eb900821bb70e35048d62065ccd323",
+  "publish/ledger.jsonl": "5278ade09fcf8e3c8f21a623ddb3c4a2b67debdb",
   "publish/manifest.py": "12114a8fe52d36451dd6e730ea85e01b28201b3e",
   "publish/ownership.json": "192d38936bd61356f6385ef8975dbe9f4c2b8a51",
   "publish/release-loop.json": "9155b8a66275a6f9cea0e0a92063f489199a7478",
@@ -525,7 +525,7 @@
   "receipts/README.md": "d1e9ca3f5b9eddc3fa5378ec60ea9de556fae261",
   "receipts/answer_receipt.py": "14d09b873d8a75ee7e51984ce3293bb1fae4da1f",
   "receive/identity.py": "aed5fbdc4e7599e1cdcd236505ecaae599edc2de",
-  "receive/ingest.py": "430711ee3da3429e1eff70ae9edf352c639c73d7",
+  "receive/ingest.py": "442296a4ddc53024579b9313f077d44f53d2dbb5",
   "receive/stranger_path.py": "51348e4502bcb28a786d6b5c57781be975e82229",
   "receiver.py": "c00d74464875e4ec10666977a63c16b8c93a9f6a",
   "records/actions/run1.stderr": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
@@ -824,13 +824,13 @@
   "zh_drift.py": "d9c0931c3ffcb5042de4c4ef5ec5cb8b6242ba56"
  },
  "files": 821,
- "note": "register workflow AITB pin eec2fd2 and auto-register outsider issues",
+ "note": "register registry-not-claim-review fix and refreshed outward probe",
  "previous": {
-  "blob": "8289e2b4ba102daa95e039424b7c2a7e1792c7ee",
-  "commit": "69360c7948cb0659baf50c832c7f4eb16643d2fd"
+  "blob": "8e546e06a1eb900821bb70e35048d62065ccd323",
+  "commit": "24cc9e2daa4bbdd1acbc7107ce7586677bbdaeeb"
  },
  "ref": "main",
  "repo": "SynomosAI/open-review-bench",
- "tree": "239398cfb5ccf4ce22022c88e645b7a06b13a341",
- "version": 312
+ "tree": "d41e364330d5bba5c488866ef98a26c7e09dce4f",
+ "version": 313
 }

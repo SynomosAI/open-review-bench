@@ -42,6 +42,16 @@ MAINTAINERS = ("stevenzhao07", "zhaoxinghua09-cell", "SynomosAI", "LGD-Eval")
 RECEIPT_KEYS = ("claim", "reviewer", "affiliation", "coi", "scope", "evidence_source",
                 "review_status", "independence")
 INDEPENDENCE = ("independent", "self-review", "second-run-by-us", "maintainer")
+# The same file also carries the outside-rerun registry (auto_record.py): records that
+# somebody ran a pinned artefact, with category/runner/result/scope. Those are not claim
+# reviews: they carry no affiliation/coi/identity declaration, so inventing the eight
+# fields for them would fabricate a review that never happened. A registry entry is
+# validated on its own fields and never counts toward E3/E4 (reviews_for only matches
+# independence == "independent" claim receipts).
+REGISTRY_CATEGORIES = ("bench_outside_run", "sister_repo_outside_run",
+                       "outside_material_brought", "pending_classification")
+REGISTRY_KEYS = ("id", "date", "runner", "category", "material", "pin",
+                 "environment", "result", "scope", "unused_reason")
 
 
 def load_receipts(path=RECEIPTS):
@@ -61,6 +71,15 @@ def receipt_problems(receipts):
     """Every receipt must carry the eight fields; reasons say which one is missing or unusable."""
     out = []
     for i, r in enumerate(receipts):
+        if r.get("category") in REGISTRY_CATEGORIES:
+            missing = [k for k in REGISTRY_KEYS if str(r.get(k) or "").strip() == ""]
+            if missing:
+                out.append("%s: registry entry missing %s"
+                           % (r.get("id") or "receipt #%d" % (i + 1), ", ".join(missing)))
+            if r.get("independence") == "independent":
+                out.append("%s: a registry entry may not claim independence; "
+                           "that word is for claim reviews" % (r.get("id") or i + 1))
+            continue
         who = r.get("reviewer") or "receipt #%d" % (i + 1)
         missing = [k for k in RECEIPT_KEYS if str(r.get(k) or "").strip() == ""]
         if missing:
@@ -210,6 +229,17 @@ def selftest():
         {"claims": [], "refused": [{"id": "x", "level": "E3", "evidence": {"path": "README.md",
                                                                           "command": "x"}}]}, one))
     here = json.load(open(CLAIMS, encoding="utf-8"))
+    registry = [{"id": "bench-1-x", "date": "2026-12-16", "runner": "outsider",
+                 "category": "bench_outside_run", "material": "probe", "pin": "abc",
+                 "environment": "Linux", "result": "1/1", "scope": "self-test only",
+                 "unused_reason": "no claim raised on it"}]
+    checks["a_registry_entry_is_not_a_claim_review"] = (
+        receipt_problems(registry) == []
+        and not support({"id": "x", "level": "E3",
+                         "evidence": {"path": "README.md", "command": "ls"}}, registry)[0]
+        and independent_count(registry) == 0)
+    checks["a_registry_entry_claiming_independence_is_refused"] = bool(receipt_problems(
+        [dict(registry[0], independence="independent")]))
     checks["the_shipped_file_is_consistent"] = check(here, load_receipts()) == []
     checks["nothing_shipped_is_above_e2"] = all(LEVELS.index(c["level"]) <= 2
                                                 for c in here.get("claims", []))
