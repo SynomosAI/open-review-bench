@@ -59,5 +59,5 @@ Not covered: macOS, ARM, python 3.10, a machine with no network.
 - no labelled population exists, so no false-positive or false-negative rate can be computed
 - the two runs in the environment matrix were both executed by the same operator
 
-Evidence level of part A: see `reports/ORB-REPORT-0001.json`. Outside receipts on file: 0.
+Evidence level of part A: see `reports/ORB-REPORT-0001.json`. Outside receipts on file: 12.
 

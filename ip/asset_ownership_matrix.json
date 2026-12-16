@@ -1,11 +1,11 @@
 {
  "note": "One row per tracked file: what class it is in, what licence it carries, who first committed it, and for generated files the command that wrote it. Rendered by `python ip/ip.py --render`; --check refuses a stale copy.",
- "files": 813,
+ "files": 821,
  "by_kind": {
   "generated": 44,
   "licence": 1,
   "manifest": 1,
-  "original": 767
+  "original": 775
  },
  "rows": [
   {
@@ -2453,6 +2453,48 @@
    "author_email": "zhaoxinghua09@gmail.com"
   },
   {
+   "path": "fg-tida-20261216-itu-replies/README.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "fg-tida-20261216-itu-replies/SHA256SUMS",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "fg-tida-20261216-itu-replies/anto-run.txt",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "fg-tida-20261216-itu-replies/connection_decision_check.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "fg-tida-20261216-itu-replies/wg2-run.txt",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "fg-tida-20261216-itu-replies/wg2_true_compute_check.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
    "path": "fg-tida-20261216/README.md",
    "kind": "original",
    "licence": "MIT",
@@ -4454,6 +4496,20 @@
   },
   {
    "path": "spec/sources/v1.9.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "stacked-halt-check/stacked_halt_check.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "stacked-halt-check/stacked_halt_vectors.json",
    "kind": "original",
    "licence": "MIT",
    "author": "Xinghua Zhao",

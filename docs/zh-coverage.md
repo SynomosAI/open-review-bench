@@ -7,7 +7,7 @@
 可以改；没有对照的页面，中文读者点进去看到的还是英文。这不是缺陷，只是事实，所以要写明。
 
 <!-- zh:start -->
-**83 pages carry a Chinese counterpart; 112 do not** (of 277 English pages).
+**83 pages carry a Chinese counterpart; 113 do not** (of 278 English pages).
 
 | Chinese page | mirrors | counterpart exists |
 |---|---|---|
@@ -95,7 +95,7 @@
 | `outreach/review-request.zh-CN.md` | `outreach/review-request.md` | yes |
 | `reports/ORB-REPORT-0001.zh-CN.md` | `reports/ORB-REPORT-0001.md` | **no** |
 
-Pages with no Chinese counterpart: **112 of 277 English pages**. They are listed in full below, so a Chinese reader is not left guessing.
+Pages with no Chinese counterpart: **113 of 278 English pages**. They are listed in full below, so a Chinese reader is not left guessing.
 
 | page |
 |---|
@@ -160,6 +160,7 @@ Pages with no Chinese counterpart: **112 of 277 English pages**. They are listed
 | `docs/zh-drift.md` |
 | `ezell-delegation-check/README.md` |
 | `fg-tida-20261211/README.md` |
+| `fg-tida-20261216-itu-replies/README.md` |
 | `fg-tida-20261216/README.md` |
 | `fg-tida-geneva-terms/README.md` |
 | `finance_report.md` |

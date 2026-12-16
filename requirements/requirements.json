@@ -1285,14 +1285,22 @@
         {
           "on": "2026-12-14",
           "why": "environment station now checks both declared dependencies and names the missing install, after 2026-12-13 read 65/73 from one missing install cascading"
+        },
+        {
+          "on": "2026-12-16",
+          "why": "2026-12-16: the validity, issuer and dataset fixtures now state the no-receipt condition they judge, because outside receipts are registered in the tree"
+        },
+        {
+          "on": "2026-12-16",
+          "why": "2026-12-16: the dataset card fixture now states the zero-receipt condition it judges, because outside receipts are registered in the tree"
         }
       ],
       "id": "R21",
       "outcome": "O3",
       "requirement": "running the acceptance battery must leave the checkout unchanged: every report a run produces is written to a directory it is given, so a clean tree after a run means nothing was rewritten and a dirty one is a defect, not a habit",
       "review_scope": "two local runs to separate temporary directories, 25 of 25 stations each, with git status showing only the two files edited by hand and neither report file; the uc30 station now reads the copy it just wrote instead of the tracked one; selftest.yml runs the battery into RUNNER_TEMP and its last step refuses a non-empty git status --porcelain",
-      "reviewed_on": "2026-12-14",
-      "sha256": "ca4d01d2ac4f9b53a0e4d0517d7e6b4c1841c8d7d9cb3a2b072176909cfa22ef",
+      "reviewed_on": "2026-12-16",
+      "sha256": "b712093d5ae10ae807fa8dba76cacfc6c5eec3879dea91c599a505f6e17e9928",
       "task": "a check must not edit what it checks",
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator"
@@ -2107,14 +2115,22 @@
         {
           "on": "2026-12-07",
           "why": "seven of ten quality items stay UNKNOWN, because the denominator for a rate does not exist here"
+        },
+        {
+          "on": "2026-12-16",
+          "why": "2026-12-16: outside receipts are now registered, so the no-receipt fixture injects an empty receipt count instead of reading the tree"
+        },
+        {
+          "on": "2026-12-16",
+          "why": "2026-12-16: a receipts-count fixture hook lets the no-receipt case be judged without pretending the registered receipts are absent"
         }
       ],
       "id": "R47",
       "outcome": "O3",
       "requirement": "validity/acceptance.validity.json states the four layers separately and all ten v2.3 quality items, each marked measured (with a source file that exists and a command that reproduces it) or UNKNOWN (with a reason), plus one benchmark of each of the four kinds; validity/quality.py refuses a missing item, an unknown carrying a number, a measured item with no source or no command, a benchmark set missing a kind, and a claim of valid or credible while claims/outside_receipts.jsonl is empty; the rendered B report names the commit of the A report it describes",
       "review_scope": "9 fixtures broken on purpose (an item deleted, an unknown carrying 0.98, a measured item with no source, a measured item naming a file that is not here, a measured item with no command, the regression benchmark deleted, validity claimed with no receipt, a report id that does not resolve, and the declaration as it stands); station 47 re-runs three of them on disk against the real declaration",
-      "reviewed_on": "2026-12-07",
-      "sha256": "dd3eef061aa14812a440ec22413d5fb53d928d28735c14ffb8695c4c0898fbbb",
+      "reviewed_on": "2026-12-16",
+      "sha256": "dde07e422c84a28a19163e54eb640ae67febc6ae6a268faa4a655c24e55270b1",
       "task": "v2.3 separates four successes - the program ran, the steps completed, the test measured what it claimed, the conclusion survived an outside look - and says the first two may not be passed off as the last two; the repository had a report about the target and no statement at all about what the test itself was worth",
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator"
@@ -2584,14 +2600,22 @@
         {
           "on": "2026-12-08",
           "why": "the report named a key and a person; it now also names the account the report is issued by, and says plainly that nobody checked that account exists"
+        },
+        {
+          "on": "2026-12-16",
+          "why": "2026-12-16: outside receipts are now registered, so the no-receipt fixture injects an empty receipt list instead of reading the tree"
+        },
+        {
+          "on": "2026-12-16",
+          "why": "2026-12-16: a no-receipts fixture hook lets the accredited-word case be judged without pretending the registered receipts are absent"
         }
       ],
       "id": "R66",
       "outcome": "O1",
       "requirement": "issuer/issuer.json declares the entity a report is issued by, and reports/ORB-REPORT-0001.json carries the same block rather than deriving it, so the two cannot drift apart unseen. The block must name the entity and its kind, must set basis to self-declared because nothing in this tree consults a register, must contain a statement that says in words that it is a self-declaration and what has not been checked. issuer/issuer.py refuses a blank or single-word name, a basis that is not self-declared, a statement missing either admission, certified or accredited or licensed or chartered or audited by when claims/outside_receipts.jsonl holds no receipt, a registration number with no registry named, and a report whose block differs from the declaration",
       "review_scope": "13 cases in --selftest, one for each refusal plus two that must be allowed: a registration number with a registry named, and a plain statement that there is no registration at all; station 64 writes seven blocks that fail in seven ways and one report that disagrees with the register, and requires each refusal to name what broke; the declaration in the tree passes and matches the report as committed",
-      "reviewed_on": "2026-12-08",
-      "sha256": "c00d8ef7defda52b320e2300bd6a1153ca51b3739e7c40230b01164798a62343",
+      "reviewed_on": "2026-12-16",
+      "sha256": "af359b82f2700aeab498a4f624208afe323548228cba64ec4f72c48fcb664786",
       "task": "GLOBAL row 3 read not yet with the reason beside it: the signature names a key, not an institution. A key id says which arithmetic signed a document and nothing about who is answerable for it, so a reader who finds the report wrong has nobody to write to",
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator"
@@ -2611,14 +2635,22 @@
         {
           "on": "2026-12-12",
           "why": "main merged a contributed batch of checks from another seat, and those commits carried the same utf-8 console fix into dataset/build.py. Nothing in the sentence this requirement makes about it changed; the file's bytes did, so the binding is renewed rather than left stale"
+        },
+        {
+          "on": "2026-12-16",
+          "why": "2026-12-16: the manifest now names used_by explicitly, empty with a note, because the counted receipts are bench reruns and not uses of these tables"
+        },
+        {
+          "on": "2026-12-16",
+          "why": "2026-12-16: the card fixture now states the zero-receipt condition it judges, because outside receipts are registered in the tree"
         }
       ],
       "id": "R67",
       "outcome": "O1",
       "requirement": "dataset/ exports three tables that already exist in the tree - one row per station of the last run, one per requirement with the hash of the file it binds, one per admitted limit - plus DATASET.json naming the commit, the run, the row count and the sha256 of each file, plus a card. dataset/build.py --check refuses a row count that drifts from the record, a status word outside the five, a requirement hash that no longer matches its file, a renamed or missing column, a manifest with no commit, a card without the section that says what the dataset cannot support, and a card that claims an outside use that claims/outside_receipts.jsonl does not back",
       "review_scope": "13 checks in --selftest, one per refusal plus the unmutated dataset; station 65 writes the same nine mutations against the real tables and requires each to be refused by a sentence that names it; the tables in the tree pass their own check at 64 stations, 66 requirements and 21 limits",
-      "reviewed_on": "2026-12-12",
-      "sha256": "c2779a2b7333454d7884270cb1e5a02331fdcfc852b1f0398a50a82b8284c73e",
+      "reviewed_on": "2026-12-16",
+      "sha256": "bf87bb671705e4a1fe0a586ebce69e4e2ee3e6cc846b18ec329cfd876e3ba627",
       "task": "GLOBAL row 1 read not yet with LIM-10 beside it: there is no dataset, and a bench that judges other people's data and publishes none of its own is not in a position to ask anybody for theirs",
       "verdict": "UNVERIFIED",
       "verification_method": "own run, single operator"

@@ -192,6 +192,8 @@ def build(root=ROOT):
         "files": [{"path": "dataset/%s.csv" % n, "rows": len(tables[n].decode("utf-8").splitlines()) - 1,
                    "sha256": sha256_bytes(tables[n])} for n in ("stations", "requirements", "limits")],
         "reuse": {"outside_receipts": receipts(root)},
+        "used_by": [],
+        "used_by_note": "no outside use of this dataset is recorded; the receipts counted under reuse are outside reruns of the bench and sister repositories, registered in claims/outside_receipts.jsonl, not uses of these tables",
         "license": "the tables repeat the repository's records; the licence is the repository's",
     }
     return tables, manifest
@@ -295,10 +297,12 @@ def selftest():
     checks["a card with fewer than three limits is refused"] = bool(
         broken(mutate_card=lambda c: c.split(CARD_HEADING)[0] + CARD_HEADING + "\n\n- one thing\n"))
     checks["a card silent about outside use is refused"] = bool(
-        broken(mutate_card=lambda c: c.replace(NO_REUSE, "Readers have found it useful")))
+        broken(mutate_manifest=lambda m: m["reuse"].update({"outside_receipts": 0}),
+               mutate_card=lambda c: c.replace(NO_REUSE, "Readers have found it useful")))
 
     def claim_receipt(m):
         m["reuse"]["outside_receipts"] = 1
+        m.pop("used_by", None)
     checks["a claimed receipt with no used_by entry is refused"] = bool(
         broken(mutate_manifest=claim_receipt))
     ok = sum(1 for v in checks.values() if v)

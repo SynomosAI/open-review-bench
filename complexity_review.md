@@ -4,9 +4,9 @@ Measured on 2026-12-13, from `python complexity/complexity.py --check`. This pag
 
 | | count |
 |---|---|
-| packages and root scripts on disk | 128 |
+| packages and root scripts on disk | 130 |
 | covered by at least one requirement | 55 |
-| covered by no requirement (in the debt register) | 73 |
+| covered by no requirement (in the debt register) | 75 |
 | core (three or more requirements depend on them) | 12 |
 | requirements | 167 |
 
@@ -70,6 +70,7 @@ These are not failures; they are parts that arrived before the requirement regis
 | ezell-delegation-check | package |
 | fg-tida-20261211 | package |
 | fg-tida-20261216 | package |
+| fg-tida-20261216-itu-replies | package |
 | fg-tida-geneva-terms | package |
 | finance_probe.py | script |
 | fitness_check.py | script |
@@ -118,6 +119,7 @@ These are not failures; they are parts that arrived before the requirement regis
 | security_check.py | script |
 | seed_run_records.py | script |
 | six-value-check | package |
+| stacked-halt-check | package |
 | tools | package |
 | trajectory.py | script |
 | twin_check.py | script |

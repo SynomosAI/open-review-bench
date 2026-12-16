@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 273,
+  "count": 274,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -212,6 +212,7 @@
    "docs/zh-drift.md",
    "ezell-delegation-check/README.md",
    "fg-tida-20261211/README.md",
+   "fg-tida-20261216-itu-replies/README.md",
    "fg-tida-20261216/README.md",
    "fg-tida-geneva-terms/README.md",
    "finance_report.md",
@@ -279,9 +280,9 @@
   ]
  },
  "urls": {
-  "count": 122,
+  "count": 131,
   "by_domain": {
-   "github.com": 58,
+   "github.com": 66,
    "github-com.translate.goog": 13,
    "raw.githubusercontent.com": 5,
    "www.legislation.gov.uk": 5,
@@ -309,6 +310,7 @@
    "theupdateframework.github.io": 1,
    "theupdateframework.io": 1,
    "theupdateframework.org": 1,
+   "tida-datatracker.org": 1,
    "timestamp.digicert.com": 1,
    "uptane.org": 1,
    "www.itu.int": 1,
@@ -532,10 +534,16 @@
     "STATUS.md",
     "STATUS.zh-CN.md"
    ],
+   "https://github.com/SynomosAI/open-review-bench/issues/32": [
+    "REPORTS.md"
+   ],
    "https://github.com/SynomosAI/open-review-bench/issues/4": [
     "FORMATS.md",
     "STATUS.md",
     "STATUS.zh-CN.md"
+   ],
+   "https://github.com/SynomosAI/open-review-bench/issues/47": [
+    "REPORTS.md"
    ],
    "https://github.com/SynomosAI/open-review-bench/issues/5": [
     "FORMATS.md",
@@ -616,6 +624,24 @@
    "https://github.com/w3c-cg/aikr/pull/35": [
     "aikr-trust-kr-check/SOLUTIONS.md"
    ],
+   "https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026/blob/main/runs/self/20261129-abisheak.md": [
+    "REPORTS.md"
+   ],
+   "https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026/blob/main/runs/self/20261129-konrad.md": [
+    "REPORTS.md"
+   ],
+   "https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026/blob/main/runs/self/20261129-lars.md": [
+    "REPORTS.md"
+   ],
+   "https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026/blob/main/runs/self/20261209-chung-on-leung.md": [
+    "REPORTS.md"
+   ],
+   "https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026/issues/26#issuecomment-7538789101": [
+    "REPORTS.md"
+   ],
+   "https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026/issues/26#issuecomment-7765443933": [
+    "REPORTS.md"
+   ],
    "https://github.com/zhaoxinghua09-cell/lgd-theory/blob/3288f40fbc29413ee2904e383a29c8bf0f85d85e/Evidence-Gated_AI_Lifecycle_Governance.md#L64-L85": [
     "aikr-trust-kr-check/SOLUTIONS.md"
    ],
@@ -692,6 +718,9 @@
    "https://theupdateframework.org/docs/faq/": [
     "docs/key-revocation.md",
     "docs/key-revocation.zh-CN.md"
+   ],
+   "https://tida-datatracker.org/doc/fg-tida-contribution-160/": [
+    "fg-tida-20261216-itu-replies/README.md"
    ],
    "https://uptane.org/docs/1.2.0/standard/uptane-standard": [
     "docs/publish-chain.md",

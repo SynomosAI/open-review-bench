@@ -32,7 +32,7 @@ refused by the real `--check` — and scans `requirements.txt` for any line with
 |---|---|
 | `cryptography>=42.0` | `cryptography==51.0.1` |
 | `actions/checkout@v4` | `actions/checkout@11d5960a326750d5838078e36cf38b85af677262` (v4.4.0) |
-| `pip install git+https://github.com/AITB-Bench/aitb-bench` | the same, pinned to commit `5802703` |
+| `pip install git+https://github.com/AITB-Bench/aitb-bench` | the same, pinned to commit `eec2fd2` |
 
 None of the three was a live compromise. All three were a place where a compromise would have been
 invisible: the run would have gone green, and the report would have named a commit that never

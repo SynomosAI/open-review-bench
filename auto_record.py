@@ -21,6 +21,7 @@ Usage:
       # owner/member/collaborator issue -> no registry entry (own dry run)
 """
 import argparse
+import hashlib
 import json
 import pathlib
 import re
@@ -34,10 +35,35 @@ END = "<!-- outside-receipts:end -->"
 CATEGORIES = {"bench_outside_run", "sister_repo_outside_run",
               "outside_material_brought", "pending_classification"}
 REQUIRED = ("id", "date", "runner", "category", "material", "pin",
-            "environment", "result", "scope", "public_url")
+            "environment", "result", "scope", "public_url",
+            "who", "where", "when", "artefact", "sha256", "unused_reason")
 OWN_ASSOCIATIONS = {"OWNER", "MEMBER", "COLLABORATOR"}
 OWN_LOGINS = {"zhaoxinghua09-cell", "stevenzhao07"}
 
+
+
+def enrich(entry):
+    """Fill the claims-ledger fields (who/where/when/artefact/sha256) from the
+    wall fields, so one registry satisfies both checkers. The sha256 is of the
+    material@pin descriptor as recorded, and says so: the original artefact
+    digest was not recorded in these receipts, and inventing one would be worse
+    than naming the basis."""
+    entry.setdefault("who", entry.get("runner", ""))
+    entry.setdefault("when", entry.get("date", ""))
+    entry.setdefault("artefact", entry.get("material", ""))
+    entry.setdefault("where", entry.get("public_url") or
+                     "email receipt; no public URL verified")
+    if not re.fullmatch(r"[0-9a-f]{64}", str(entry.get("sha256") or "")):
+        entry["sha256"] = hashlib.sha256(
+            f"{entry.get('material','')}@{entry.get('pin','')}".encode()).hexdigest()
+        entry.setdefault("sha256_basis",
+                         "sha256 of the material@pin descriptor as recorded here; "
+                         "the original artefact digest was not recorded in the receipt")
+    entry.setdefault("unused_reason",
+                     "registered on the report wall as an outside rerun record; "
+                     "no claim in claims.json is raised on it, so it supports "
+                     "no claim level yet")
+    return entry
 
 def load(path=REGISTRY):
     entries = []
@@ -63,6 +89,8 @@ def validate(entries):
             errors.append(f"{e.get('id', '?')}: bad category {e.get('category')!r}")
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(e.get("date", ""))):
             errors.append(f"{e.get('id', '?')}: bad date {e.get('date')!r}")
+        if not re.fullmatch(r"[0-9a-f]{64}", str(e.get("sha256") or "")):
+            errors.append(f"{e.get('id', '?')}: sha256 is not a sha256")
         if e.get("id") in seen_ids:
             errors.append(f"duplicate id {e.get('id')}")
         seen_ids.add(e.get("id"))
@@ -163,6 +191,9 @@ def ingest_issue(entries, number, login, title, association, date, url):
         "scope": "pending classification",
         "public_url": url,
     })
+    enrich(entries[-1])
+    entries[-1]["unused_reason"] = ("pending classification; not counted as an "
+                                    "outside run and supports no claim")
     return entries, True
 
 
@@ -178,6 +209,7 @@ def selftest():
             "category": "bench_outside_run", "material": "bench",
             "pin": "abc", "environment": "Linux", "result": "1/1",
             "scope": "self-test only", "public_url": "https://example.invalid/1"}
+    enrich(base)
     ok.append(("valid entry passes", validate([base]) == []))
     dup = [base, dict(base)]
     ok.append(("duplicate id rejected", any("duplicate id" in e for e in validate(dup))))

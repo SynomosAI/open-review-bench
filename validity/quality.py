@@ -57,7 +57,7 @@ def receipts(root=None):
     return len([l for l in open(p, encoding="utf-8") if l.strip()])
 
 
-def problems(d, root=None):
+def problems(d, root=None, n_out=None):
     root = root or ROOT
     bad = []
     if d.get("format") != "orb-test-validity/1.0":
@@ -104,7 +104,7 @@ def problems(d, root=None):
                        % (b.get("name") or b.get("kind"), src))
 
     claims = d.get("claims") or {}
-    n_out = receipts(root)
+    n_out = receipts(root) if n_out is None else n_out
     for layer in LAYERS:
         c = claims.get(layer)
         if not c:
@@ -182,10 +182,10 @@ def selftest():
     base = json.load(open(p, encoding="utf-8"))
     cases = []
 
-    def run(name, mutate, expect):
+    def run(name, mutate, expect, **kw):
         d = copy.deepcopy(base)
         mutate(d)
-        got = problems(d)
+        got = problems(d, **kw)
         cases.append((name, bool(got), expect))
 
     run("the declaration as it stands", lambda d: None, False)
@@ -199,7 +199,7 @@ def selftest():
     run("the regression benchmark deleted", lambda d: d.update(
         {"benchmarks": [b for b in d["benchmarks"] if b["kind"] != "regression"]}), True)
     run("validity claimed with no outside receipt", lambda d: d["claims"]["valid"].update(
-        {"state": "PROVEN", "basis": "the fixtures passed"}), True)
+        {"state": "PROVEN", "basis": "the fixtures passed"}), True, n_out=0)
     run("a report that is not in this repository",
         lambda d: d.update({"report_id": "ORB-REPORT-9999"}), True)
 
@@ -220,6 +220,8 @@ def main():
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--input", help="read this declaration instead")
+    ap.add_argument("--receipts-count", type=int, default=None,
+                    help="fixture hook: judge as if this many outside receipts were on file")
     ap.add_argument("--out-dir", help="write the B report here instead")
     a = ap.parse_args()
     if a.selftest:
@@ -230,7 +232,7 @@ def main():
     except (OSError, ValueError) as e:
         print("cannot read %s: %s" % (p, e))
         return 3
-    bad = problems(d)
+    bad = problems(d, n_out=a.receipts_count)
     if a.json:
         print(json.dumps({"tool": "validity/quality.py", "declaration": os.path.basename(p),
                           "problems": bad}, ensure_ascii=False, indent=2))
