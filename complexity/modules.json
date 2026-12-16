@@ -587,8 +587,30 @@
    "covered": true
   },
   {
+   "id": "ezell-delegation-check",
+   "path": "ezell-delegation-check",
+   "kind": "package",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
    "id": "fg-tida-20261211",
    "path": "fg-tida-20261211",
+   "kind": "package",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "fg-tida-20261216",
+   "path": "fg-tida-20261216",
    "kind": "package",
    "requirements": [],
    "outcomes": [],
@@ -677,15 +699,25 @@
    "path": "governance",
    "kind": "package",
    "requirements": [
-    "R42"
+    "R42",
+    "R160",
+    "R161",
+    "R162",
+    "R163",
+    "R164",
+    "R165",
+    "R166",
+    "R167"
    ],
    "outcomes": [
-    "O3"
+    "O3",
+    "O4"
    ],
    "purpose": "every change to a judging rule is a row: the version climbs, the digest of the rule file as it stood after the change is recorded, the reason is at least eight words, and the row names the reports and the cases it moved; the checker, the register and the report must agree on one semantics id, and a digest that no longer matches the file is refused rather than tolerated",
    "why_here": "a rule could change quietly: the checker decides what a record means, and a one-line edit to it would put a report signed last month against a bar nobody wrote down, with nothing on disk to notice",
    "contracts": [
-    "python governance/rule_changes.py --check"
+    "python governance/rule_changes.py --check",
+    "python3 governance/rule_changes.py --check"
    ],
    "covered": true
   },
@@ -942,6 +974,17 @@
    "covered": false
   },
   {
+   "id": "luna-aims-uc10-check",
+   "path": "luna-aims-uc10-check",
+   "kind": "package",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
    "id": "merge_records.py",
    "path": "merge_records.py",
    "kind": "script",
@@ -1003,6 +1046,17 @@
     "python3 offline_verifier/check-answer.py --answer <answer.json> --key trust/keys/report-signing-2026.pub.pem --receipt"
    ],
    "covered": true
+  },
+  {
+   "id": "orie-trust-anchor-check",
+   "path": "orie-trust-anchor-check",
+   "kind": "package",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
   },
   {
    "id": "outcomes",
@@ -1619,6 +1673,17 @@
    "id": "seed_run_records.py",
    "path": "seed_run_records.py",
    "kind": "script",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "six-value-check",
+   "path": "six-value-check",
+   "kind": "package",
    "requirements": [],
    "outcomes": [],
    "purpose": "",

@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 268,
+  "count": 273,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -210,7 +210,9 @@
    "docs/witness-route.md",
    "docs/zh-coverage.md",
    "docs/zh-drift.md",
+   "ezell-delegation-check/README.md",
    "fg-tida-20261211/README.md",
+   "fg-tida-20261216/README.md",
    "fg-tida-geneva-terms/README.md",
    "finance_report.md",
    "gap-cards/gap_cards.md",
@@ -229,6 +231,7 @@
    "local/LOCAL.md",
    "nti-merkle-check/README.md",
    "offline_verifier/README.md",
+   "orie-trust-anchor-check/README.md",
    "outreach/FG-TIDA-input-draft.md",
    "outreach/FG-TIDA-input-draft.zh-CN.md",
    "outreach/ats-cover-letter.md",
@@ -252,6 +255,8 @@
    "reports/STAGES.md",
    "retention/RETENTION.md",
    "roles-report.md",
+   "six-value-check/README.md",
+   "six-value-check/SIX-VALUE-PROPOSAL.md",
    "spec/sources/v1.0.md",
    "spec/sources/v1.1.md",
    "spec/sources/v1.2.md",
@@ -274,9 +279,9 @@
   ]
  },
  "urls": {
-  "count": 112,
+  "count": 122,
   "by_domain": {
-   "github.com": 48,
+   "github.com": 58,
    "github-com.translate.goog": 13,
    "raw.githubusercontent.com": 5,
    "www.legislation.gov.uk": 5,
@@ -418,6 +423,9 @@
    ],
    "https://github.com/Cygnux-Labs/Tracekit/issues/1299": [
     "REPORTS.md"
+   ],
+   "https://github.com/FG-TIDA/themes/issues/23#issuecomment-7752467872": [
+    "fg-tida-20261216/README.md"
    ],
    "https://github.com/SynomosAI/open-review-bench": [
     "CONTRIBUTING.md",
@@ -562,6 +570,33 @@
    ],
    "https://github.com/christiaan839-beep/verifiable-receipts/issues/57": [
     "REPORTS.md"
+   ],
+   "https://github.com/fg-tida-wg0/use-cases/issues/75#issuecomment-7753308765": [
+    "fg-tida-20261216/README.md"
+   ],
+   "https://github.com/fg-tida-wg0/use-cases/issues/87#issuecomment-7753235214": [
+    "fg-tida-20261216/README.md"
+   ],
+   "https://github.com/fg-tida-wg0/use-cases/issues/90#issuecomment-7752549611": [
+    "fg-tida-20261216/README.md"
+   ],
+   "https://github.com/fg-tida-wg2/wg2-ibea-charter/issues/17#issuecomment-7752385695": [
+    "fg-tida-20261216/README.md"
+   ],
+   "https://github.com/fg-tida-wg2/wg2-ibea-charter/issues/18#issuecomment-7752934818": [
+    "fg-tida-20261216/README.md"
+   ],
+   "https://github.com/fg-tida-wg2/wg2-ibea-charter/issues/19#issuecomment-7753160755": [
+    "fg-tida-20261216/README.md"
+   ],
+   "https://github.com/fg-tida-wg2/wg2-ibea-charter/issues/20#issuecomment-7753085955": [
+    "fg-tida-20261216/README.md"
+   ],
+   "https://github.com/fg-tida-wg2/wg2-ibea-charter/issues/21#issuecomment-7753010586": [
+    "fg-tida-20261216/README.md"
+   ],
+   "https://github.com/fg-tida-wg2/wg2-ibea-charter/issues/22#issuecomment-7752304436": [
+    "fg-tida-20261216/README.md"
    ],
    "https://github.com/oneshot2001/aar/issues/2": [
     "REPORTS.md"

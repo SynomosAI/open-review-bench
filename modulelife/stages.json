@@ -31,10 +31,6 @@
    "stage": "STABLE"
   },
   {
-   "id": "aikr-trust-kr-check",
-   "stage": "EXPERIMENTAL",
-   "owner": "the seat that contributed it",
-   "since": "2026-12-12",
    "exit_criteria": "a requirement that names this module, or a decision to retire it",
    "history": [
     {
@@ -43,7 +39,11 @@
      "to": "EXPERIMENTAL",
      "why": "arrived on main from another seat's line with no requirement and no stage; recorded here as it stands rather than guessed at, because nothing in this tree says what that seat intends for it"
     }
-   ]
+   ],
+   "id": "aikr-trust-kr-check",
+   "owner": "the seat that contributed it",
+   "since": "2026-12-12",
+   "stage": "EXPERIMENTAL"
   },
   {
    "exit_criteria": "a requirement that names this module, or a decision to retire it",
@@ -61,19 +61,19 @@
    "stage": "EXPERIMENTAL"
   },
   {
-   "id": "angles.py",
-   "stage": "EXPERIMENTAL",
-   "since": "2026-12-10",
-   "owner": "the maintainer",
    "exit_criteria": "a requirement that names this checklist, or a decision to retire it",
    "history": [
     {
      "from": null,
-     "to": "EXPERIMENTAL",
      "on": "2026-12-10",
+     "to": "EXPERIMENTAL",
      "why": "arrived by a commit from another seat during round 76 with no life-cycle record, and with no requirement: An eight-angle review checklist over a record's own fields. Recording the stage says where it stands, not that it is checked"
     }
-   ]
+   ],
+   "id": "angles.py",
+   "owner": "the maintainer",
+   "since": "2026-12-10",
+   "stage": "EXPERIMENTAL"
   },
   {
    "exit_criteria": "a requirement that names this module, or a decision to retire it",
@@ -271,10 +271,6 @@
    "stage": "EXPERIMENTAL"
   },
   {
-   "id": "composition_check.py",
-   "stage": "EXPERIMENTAL",
-   "owner": "the seat that contributed it",
-   "since": "2026-12-12",
    "exit_criteria": "a requirement that names this module, or a decision to retire it",
    "history": [
     {
@@ -283,7 +279,11 @@
      "to": "EXPERIMENTAL",
      "why": "arrived on main from another seat's line with no requirement and no stage; recorded here as it stands rather than guessed at, because nothing in this tree says what that seat intends for it"
     }
-   ]
+   ],
+   "id": "composition_check.py",
+   "owner": "the seat that contributed it",
+   "since": "2026-12-12",
+   "stage": "EXPERIMENTAL"
   },
   {
    "exit_criteria": "a requirement that names this module, or a decision to retire it",
@@ -406,10 +406,6 @@
    "stage": "EXPERIMENTAL"
   },
   {
-   "id": "deusproof_check.py",
-   "stage": "EXPERIMENTAL",
-   "owner": "the seat that contributed it",
-   "since": "2026-12-12",
    "exit_criteria": "a requirement that names this module, or a decision to retire it",
    "history": [
     {
@@ -418,7 +414,11 @@
      "to": "EXPERIMENTAL",
      "why": "arrived on main from another seat's line with no requirement and no stage; recorded here as it stands rather than guessed at, because nothing in this tree says what that seat intends for it"
     }
-   ]
+   ],
+   "id": "deusproof_check.py",
+   "owner": "the seat that contributed it",
+   "since": "2026-12-12",
+   "stage": "EXPERIMENTAL"
   },
   {
    "exit_criteria": "a requirement that names this module, or a decision to retire it",
@@ -556,25 +556,21 @@
    "stage": "EXPERIMENTAL"
   },
   {
-   "id": "fg-tida-20261211",
-   "stage": "EXPERIMENTAL",
-   "owner": "the seat that contributed it",
-   "since": "2026-12-12",
    "exit_criteria": "a requirement that names this module, or a decision to retire it",
    "history": [
     {
      "from": null,
-     "on": "2026-12-12",
+     "on": "2026-12-16",
      "to": "EXPERIMENTAL",
-     "why": "arrived on main from another seat's line with no requirement and no stage; recorded here as it stands rather than guessed at, because nothing in this tree says what that seat intends for it"
+     "why": "thread-scoped checker pinned for outside rerun; no requirement names it yet, so it is recorded as existing and not depended on"
     }
-   ]
+   ],
+   "id": "ezell-delegation-check",
+   "owner": "the maintainer",
+   "since": "2026-12-16",
+   "stage": "EXPERIMENTAL"
   },
   {
-   "id": "fg-tida-geneva-terms",
-   "stage": "EXPERIMENTAL",
-   "owner": "the seat that contributed it",
-   "since": "2026-12-12",
    "exit_criteria": "a requirement that names this module, or a decision to retire it",
    "history": [
     {
@@ -583,7 +579,41 @@
      "to": "EXPERIMENTAL",
      "why": "arrived on main from another seat's line with no requirement and no stage; recorded here as it stands rather than guessed at, because nothing in this tree says what that seat intends for it"
     }
-   ]
+   ],
+   "id": "fg-tida-20261211",
+   "owner": "the seat that contributed it",
+   "since": "2026-12-12",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-16",
+     "to": "EXPERIMENTAL",
+     "why": "thread-scoped checker pinned for outside rerun; no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "fg-tida-20261216",
+   "owner": "the maintainer",
+   "since": "2026-12-16",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-12",
+     "to": "EXPERIMENTAL",
+     "why": "arrived on main from another seat's line with no requirement and no stage; recorded here as it stands rather than guessed at, because nothing in this tree says what that seat intends for it"
+    }
+   ],
+   "id": "fg-tida-geneva-terms",
+   "owner": "the seat that contributed it",
+   "since": "2026-12-12",
+   "stage": "EXPERIMENTAL"
   },
   {
    "exit_criteria": "a requirement that names this module, or a decision to retire it",
@@ -616,19 +646,19 @@
    "stage": "EXPERIMENTAL"
   },
   {
-   "id": "four_value.py",
-   "stage": "EXPERIMENTAL",
-   "since": "2026-12-10",
-   "owner": "the maintainer",
    "exit_criteria": "a requirement that names this rule set, or a decision that the uc30 checker owns these verdict words alone",
    "history": [
     {
      "from": null,
-     "to": "EXPERIMENTAL",
      "on": "2026-12-10",
+     "to": "EXPERIMENTAL",
      "why": "arrived by a commit from another seat during round 76 with no life-cycle record, and with no requirement: A four-value adjudication rule set: ALLOW, REFUSE, NOT EVALUABLE, STALE. Recording the stage says where it stands, not that it is checked"
     }
-   ]
+   ],
+   "id": "four_value.py",
+   "owner": "the maintainer",
+   "since": "2026-12-10",
+   "stage": "EXPERIMENTAL"
   },
   {
    "exit_criteria": "a requirement that names this module, or a decision to retire it",
@@ -781,10 +811,21 @@
    "stage": "EXPERIMENTAL"
   },
   {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-12",
+     "to": "EXPERIMENTAL",
+     "why": "arrived on main from another seat's line with no requirement and no stage; recorded here as it stands rather than guessed at, because nothing in this tree says what that seat intends for it"
+    }
+   ],
    "id": "jewel-fixtures.py",
-   "stage": "EXPERIMENTAL",
    "owner": "the seat that contributed it",
    "since": "2026-12-12",
+   "stage": "EXPERIMENTAL"
+  },
+  {
    "exit_criteria": "a requirement that names this module, or a decision to retire it",
    "history": [
     {
@@ -793,37 +834,26 @@
      "to": "EXPERIMENTAL",
      "why": "arrived on main from another seat's line with no requirement and no stage; recorded here as it stands rather than guessed at, because nothing in this tree says what that seat intends for it"
     }
-   ]
-  },
-  {
+   ],
    "id": "jewel47_mapping_check.py",
-   "stage": "EXPERIMENTAL",
    "owner": "the seat that contributed it",
    "since": "2026-12-12",
-   "exit_criteria": "a requirement that names this module, or a decision to retire it",
-   "history": [
-    {
-     "from": null,
-     "on": "2026-12-12",
-     "to": "EXPERIMENTAL",
-     "why": "arrived on main from another seat's line with no requirement and no stage; recorded here as it stands rather than guessed at, because nothing in this tree says what that seat intends for it"
-    }
-   ]
+   "stage": "EXPERIMENTAL"
   },
   {
-   "id": "jewel_fixture.py",
-   "stage": "EXPERIMENTAL",
-   "since": "2026-12-10",
-   "owner": "the maintainer",
    "exit_criteria": "a requirement that names four_value.py, since a fixture cannot outlive the rule set it feeds",
    "history": [
     {
      "from": null,
-     "to": "EXPERIMENTAL",
      "on": "2026-12-10",
+     "to": "EXPERIMENTAL",
      "why": "arrived by a commit from another seat during round 76 with no life-cycle record, and with no requirement: Three worked cases for four_value.judge. Recording the stage says where it stands, not that it is checked"
     }
-   ]
+   ],
+   "id": "jewel_fixture.py",
+   "owner": "the maintainer",
+   "since": "2026-12-10",
+   "stage": "EXPERIMENTAL"
   },
   {
    "exit_criteria": "one outside receipt filed from a stranger's run of kit/stranger_check.py, or a decision that the kit is not the way",
@@ -841,34 +871,34 @@
    "stage": "EXPERIMENTAL"
   },
   {
-   "id": "lag_tests.py",
-   "stage": "EXPERIMENTAL",
-   "since": "2026-12-10",
-   "owner": "the maintainer",
    "exit_criteria": "a requirement that names four_value.py, since a fixture cannot outlive the rule set it feeds",
    "history": [
     {
      "from": null,
-     "to": "EXPERIMENTAL",
      "on": "2026-12-10",
+     "to": "EXPERIMENTAL",
      "why": "arrived by a commit from another seat during round 76 with no life-cycle record, and with no requirement: Three lag cases (revocation, clock drift, cross-hop TTL) for four_value.judge. Recording the stage says where it stands, not that it is checked"
     }
-   ]
+   ],
+   "id": "lag_tests.py",
+   "owner": "the maintainer",
+   "since": "2026-12-10",
+   "stage": "EXPERIMENTAL"
   },
   {
-   "id": "layers.py",
-   "stage": "EXPERIMENTAL",
-   "since": "2026-12-10",
-   "owner": "the maintainer",
    "exit_criteria": "a requirement that names this checklist, or a decision to retire it",
    "history": [
     {
      "from": null,
-     "to": "EXPERIMENTAL",
      "on": "2026-12-10",
+     "to": "EXPERIMENTAL",
      "why": "arrived by a commit from another seat during round 76 with no life-cycle record, and with no requirement: An eight-layer checklist over booleans a record is handed. Recording the stage says where it stands, not that it is checked"
     }
-   ]
+   ],
+   "id": "layers.py",
+   "owner": "the maintainer",
+   "since": "2026-12-10",
+   "stage": "EXPERIMENTAL"
   },
   {
    "exit_criteria": "a requirement that names this module, or a decision to retire it",
@@ -950,6 +980,21 @@
    "history": [
     {
      "from": null,
+     "on": "2026-12-16",
+     "to": "EXPERIMENTAL",
+     "why": "thread-scoped checker pinned for outside rerun; no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "luna-aims-uc10-check",
+   "owner": "the maintainer",
+   "since": "2026-12-16",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
      "on": "2026-12-07",
      "to": "EXPERIMENTAL",
      "why": "no requirement names it yet, so it is recorded as existing and not depended on"
@@ -976,10 +1021,6 @@
    "stage": "STABLE"
   },
   {
-   "id": "nti-merkle-check",
-   "stage": "EXPERIMENTAL",
-   "owner": "the seat that contributed it",
-   "since": "2026-12-12",
    "exit_criteria": "a requirement that names this module, or a decision to retire it",
    "history": [
     {
@@ -988,7 +1029,11 @@
      "to": "EXPERIMENTAL",
      "why": "arrived on main from another seat's line with no requirement and no stage; recorded here as it stands rather than guessed at, because nothing in this tree says what that seat intends for it"
     }
-   ]
+   ],
+   "id": "nti-merkle-check",
+   "owner": "the seat that contributed it",
+   "since": "2026-12-12",
+   "stage": "EXPERIMENTAL"
   },
   {
    "exit_criteria": "a requirement that names this module, or a decision to retire it",
@@ -1004,6 +1049,21 @@
    "owner": "the maintainer",
    "since": "2026-12-07",
    "stage": "STABLE"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-16",
+     "to": "EXPERIMENTAL",
+     "why": "thread-scoped checker pinned for outside rerun; no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "orie-trust-anchor-check",
+   "owner": "the maintainer",
+   "since": "2026-12-16",
+   "stage": "EXPERIMENTAL"
   },
   {
    "exit_criteria": "a requirement that names this module, or a decision to retire it",
@@ -1081,10 +1141,6 @@
    "stage": "STABLE"
   },
   {
-   "id": "outward_gate.py",
-   "stage": "EXPERIMENTAL",
-   "owner": "the seat that contributed it",
-   "since": "2026-12-12",
    "exit_criteria": "a requirement that names this module, or a decision to retire it",
    "history": [
     {
@@ -1093,7 +1149,11 @@
      "to": "EXPERIMENTAL",
      "why": "arrived on main from another seat's line with no requirement and no stage; recorded here as it stands rather than guessed at, because nothing in this tree says what that seat intends for it"
     }
-   ]
+   ],
+   "id": "outward_gate.py",
+   "owner": "the seat that contributed it",
+   "since": "2026-12-12",
+   "stage": "EXPERIMENTAL"
   },
   {
    "exit_criteria": "a requirement that names this module, or a decision to retire it",
@@ -1246,19 +1306,19 @@
    "stage": "EXPERIMENTAL"
   },
   {
-   "id": "receipts",
-   "owner": "the maintainer",
-   "stage": "EXPERIMENTAL",
-   "since": "2026-12-10",
    "exit_criteria": "one receipt from a login that is not a maintainer, read back and written to outward/answer-receipts.jsonl",
    "history": [
     {
-     "on": "2026-12-10",
      "from": null,
+     "on": "2026-12-10",
      "to": "EXPERIMENTAL",
      "why": "built in round 74 so that a pasted receipt has somewhere to go; no outside receipt has arrived, so it cannot be called stable"
     }
-   ]
+   ],
+   "id": "receipts",
+   "owner": "the maintainer",
+   "since": "2026-12-10",
+   "stage": "EXPERIMENTAL"
   },
   {
    "exit_criteria": "a requirement that names this module, or a decision to retire it",
@@ -1306,10 +1366,21 @@
    "stage": "STABLE"
   },
   {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-12",
+     "to": "EXPERIMENTAL",
+     "why": "arrived on main from another seat's line with no requirement and no stage; recorded here as it stands rather than guessed at, because nothing in this tree says what that seat intends for it"
+    }
+   ],
    "id": "recordweb-issued-copy.py",
-   "stage": "EXPERIMENTAL",
    "owner": "the seat that contributed it",
    "since": "2026-12-12",
+   "stage": "EXPERIMENTAL"
+  },
+  {
    "exit_criteria": "a requirement that names this module, or a decision to retire it",
    "history": [
     {
@@ -1318,13 +1389,13 @@
      "to": "EXPERIMENTAL",
      "why": "arrived on main from another seat's line with no requirement and no stage; recorded here as it stands rather than guessed at, because nothing in this tree says what that seat intends for it"
     }
-   ]
-  },
-  {
+   ],
    "id": "recordweb_candidate_check.py",
-   "stage": "EXPERIMENTAL",
    "owner": "the seat that contributed it",
    "since": "2026-12-12",
+   "stage": "EXPERIMENTAL"
+  },
+  {
    "exit_criteria": "a requirement that names this module, or a decision to retire it",
    "history": [
     {
@@ -1333,28 +1404,13 @@
      "to": "EXPERIMENTAL",
      "why": "arrived on main from another seat's line with no requirement and no stage; recorded here as it stands rather than guessed at, because nothing in this tree says what that seat intends for it"
     }
-   ]
-  },
-  {
+   ],
    "id": "recordweb_candidate_generate.py",
-   "stage": "EXPERIMENTAL",
    "owner": "the seat that contributed it",
    "since": "2026-12-12",
-   "exit_criteria": "a requirement that names this module, or a decision to retire it",
-   "history": [
-    {
-     "from": null,
-     "on": "2026-12-12",
-     "to": "EXPERIMENTAL",
-     "why": "arrived on main from another seat's line with no requirement and no stage; recorded here as it stands rather than guessed at, because nothing in this tree says what that seat intends for it"
-    }
-   ]
+   "stage": "EXPERIMENTAL"
   },
   {
-   "id": "recordweb_candidate_redteam.py",
-   "stage": "EXPERIMENTAL",
-   "owner": "the seat that contributed it",
-   "since": "2026-12-12",
    "exit_criteria": "a requirement that names this module, or a decision to retire it",
    "history": [
     {
@@ -1363,7 +1419,11 @@
      "to": "EXPERIMENTAL",
      "why": "arrived on main from another seat's line with no requirement and no stage; recorded here as it stands rather than guessed at, because nothing in this tree says what that seat intends for it"
     }
-   ]
+   ],
+   "id": "recordweb_candidate_redteam.py",
+   "owner": "the seat that contributed it",
+   "since": "2026-12-12",
+   "stage": "EXPERIMENTAL"
   },
   {
    "exit_criteria": "somebody outside this repository hands the checker a redaction record produced against a file they actually redacted, and the record either carries in force or is refused for a reason they agree is the right one",
@@ -1411,19 +1471,19 @@
    "stage": "EXPERIMENTAL"
   },
   {
-   "id": "report_skeleton.py",
-   "stage": "EXPERIMENTAL",
-   "since": "2026-12-10",
-   "owner": "the maintainer",
    "exit_criteria": "a requirement that names the report it emits, or a decision to retire it",
    "history": [
     {
      "from": null,
-     "to": "EXPERIMENTAL",
      "on": "2026-12-10",
+     "to": "EXPERIMENTAL",
      "why": "arrived by a commit from another seat during round 76 with no life-cycle record, and with no requirement: A receipt-analysis report frame that leaves the verdict to a human. Recording the stage says where it stands, not that it is checked"
     }
-   ]
+   ],
+   "id": "report_skeleton.py",
+   "owner": "the maintainer",
+   "since": "2026-12-10",
+   "stage": "EXPERIMENTAL"
   },
   {
    "exit_criteria": "a requirement that names this module, or a decision to retire it",
@@ -1471,10 +1531,6 @@
    "stage": "EXPERIMENTAL"
   },
   {
-   "id": "rishabh_paired_fixture.py",
-   "stage": "EXPERIMENTAL",
-   "owner": "the seat that contributed it",
-   "since": "2026-12-12",
    "exit_criteria": "a requirement that names this module, or a decision to retire it",
    "history": [
     {
@@ -1483,7 +1539,11 @@
      "to": "EXPERIMENTAL",
      "why": "arrived on main from another seat's line with no requirement and no stage; recorded here as it stands rather than guessed at, because nothing in this tree says what that seat intends for it"
     }
-   ]
+   ],
+   "id": "rishabh_paired_fixture.py",
+   "owner": "the seat that contributed it",
+   "since": "2026-12-12",
+   "stage": "EXPERIMENTAL"
   },
   {
    "exit_criteria": "a requirement that names this module, or a decision to retire it",
@@ -1588,6 +1648,21 @@
    "id": "seed_run_records.py",
    "owner": "the maintainer",
    "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-16",
+     "to": "EXPERIMENTAL",
+     "why": "thread-scoped checker pinned for outside rerun; no requirement names it yet, so it is recorded as existing and not depended on"
+    }
+   ],
+   "id": "six-value-check",
+   "owner": "the maintainer",
+   "since": "2026-12-16",
    "stage": "EXPERIMENTAL"
   },
   {
@@ -1741,10 +1816,6 @@
    "stage": "STABLE"
   },
   {
-   "id": "vc-data-integrity",
-   "stage": "EXPERIMENTAL",
-   "owner": "the seat that contributed it",
-   "since": "2026-12-12",
    "exit_criteria": "a requirement that names this module, or a decision to retire it",
    "history": [
     {
@@ -1753,7 +1824,11 @@
      "to": "EXPERIMENTAL",
      "why": "arrived on main from another seat's line with no requirement and no stage; recorded here as it stands rather than guessed at, because nothing in this tree says what that seat intends for it"
     }
-   ]
+   ],
+   "id": "vc-data-integrity",
+   "owner": "the seat that contributed it",
+   "since": "2026-12-12",
+   "stage": "EXPERIMENTAL"
   },
   {
    "exit_criteria": "a verification signed by a key this repository does not hold is filed on record with a scope that says what was checked, and that person's key appears in verify/keys.json with a name and an affiliation",

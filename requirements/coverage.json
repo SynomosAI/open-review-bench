@@ -1,5 +1,5 @@
 {
- "checked_on": "2026-12-13",
+ "checked_on": "2026-12-16",
  "count_disclosure": "173 scripts counted; 134 governed by a requirement; the rest declared out of scope with a reason; 147 counted by panorama.py skip list, which drops uc30 by name",
  "governed_by_a_requirement": 138,
  "note": "134 of 173 scripts are governed by a requirement (136 requirements; the count is the one requirements.py --check prints, not a second count kept by hand); the rest are declared out of scope with a reason. Round 83b added one script, docs/workflow_check.py, bound to R136.",
@@ -102,6 +102,12 @@
   },
   {
    "category": "contribution",
+   "path": "ezell-delegation-check/ezell_neg_check.py",
+   "what": "Ezell delegation negative-case checker for the WIMSE interop profile",
+   "why_out_of_scope": "a thread-scoped scenario checker pinned for outside rerun; it answers one thread's cases and is not governed by a bench requirement yet"
+  },
+  {
+   "category": "contribution",
    "path": "fg-tida-20261211/incubation-027/check_027.py",
    "what": "ITU FG-TIDA incubation checker contributed by another seat",
    "why_out_of_scope": "a contributed third-party checker (INCUBATION-027..034 v0.1). It arrived by a commit from another seat on main and is not an ORB instrument; a requirement would have to say what ORB guarantees through it, and ORB guarantees nothing through it"
@@ -159,6 +165,24 @@
    "path": "fg-tida-20261211/wg2-hardest-case/wg2_hardest_fixture.py",
    "what": "ITU FG-TIDA incubation checker contributed by another seat",
    "why_out_of_scope": "a contributed third-party checker (INCUBATION-027..034 v0.1). It arrived by a commit from another seat on main and is not an ORB instrument; a requirement would have to say what ORB guarantees through it, and ORB guarantees nothing through it"
+  },
+  {
+   "category": "contribution",
+   "path": "fg-tida-20261216/themes_stacked_check.py",
+   "what": "FG-TIDA themes stacked-scenario checker, pinned rerun for the 2026-12-16 thread comments",
+   "why_out_of_scope": "a thread-scoped scenario checker pinned for outside rerun; it answers one thread's cases and is not governed by a bench requirement yet"
+  },
+  {
+   "category": "contribution",
+   "path": "fg-tida-20261216/wg0_hardest_check.py",
+   "what": "FG-TIDA WG0 hardest-scenario checker, pinned rerun for the 2026-12-16 thread comments",
+   "why_out_of_scope": "a thread-scoped scenario checker pinned for outside rerun; it answers one thread's cases and is not governed by a bench requirement yet"
+  },
+  {
+   "category": "contribution",
+   "path": "fg-tida-20261216/wg2_entry_check.py",
+   "what": "FG-TIDA WG2 entry-scenario checker, pinned rerun for the 2026-12-16 thread comments",
+   "why_out_of_scope": "a thread-scoped scenario checker pinned for outside rerun; it answers one thread's cases and is not governed by a bench requirement yet"
   },
   {
    "category": "contribution",
@@ -323,6 +347,12 @@
    "why_out_of_scope": "produces or checks a signature; bound to the key that is single point s7"
   },
   {
+   "category": "contribution",
+   "path": "luna-aims-uc10-check/luna_aims_uc10_check.py",
+   "what": "Luna AIMS UC-10 checker for the WIMSE interop thread",
+   "why_out_of_scope": "a thread-scoped scenario checker pinned for outside rerun; it answers one thread's cases and is not governed by a bench requirement yet"
+  },
+  {
    "category": "generator",
    "path": "merge_records.py",
    "what": "Merge the medical demo records and the seat run records into one ledger.",
@@ -333,6 +363,12 @@
    "path": "nti-merkle-check/nti_merkle_check.py",
    "what": "NTI merkle-root reading checker contributed by another seat",
    "why_out_of_scope": "a contributed reader for another specification's merkle_root text; the reading is theirs"
+  },
+  {
+   "category": "contribution",
+   "path": "orie-trust-anchor-check/orie_trust_anchor_check.py",
+   "what": "Orie trust-anchor checker for the SCITT thread",
+   "why_out_of_scope": "a thread-scoped scenario checker pinned for outside rerun; it answers one thread's cases and is not governed by a bench requirement yet"
   },
   {
    "category": "gate",
@@ -483,6 +519,30 @@
    "path": "seed_run_records.py",
    "what": "Append two honest operator run records: one for the skeleton, one for the run column.",
    "why_out_of_scope": "writes a page or an attachment; its output is read by a gate, the generator itself is not governed"
+  },
+  {
+   "category": "contribution",
+   "path": "six-value-check/six_value_check.py",
+   "what": "six-value receiver profile checker v1",
+   "why_out_of_scope": "a thread-scoped scenario checker pinned for outside rerun; it answers one thread's cases and is not governed by a bench requirement yet"
+  },
+  {
+   "category": "contribution",
+   "path": "six-value-check/six_value_check_v2.py",
+   "what": "six-value receiver profile checker v2 with transitions",
+   "why_out_of_scope": "a thread-scoped scenario checker pinned for outside rerun; it answers one thread's cases and is not governed by a bench requirement yet"
+  },
+  {
+   "category": "contribution",
+   "path": "six-value-check/six_value_fullchain_check.py",
+   "what": "six-value receiver profile full-chain checker, the pinned rerun cited in outward comments",
+   "why_out_of_scope": "a thread-scoped scenario checker pinned for outside rerun; it answers one thread's cases and is not governed by a bench requirement yet"
+  },
+  {
+   "category": "contribution",
+   "path": "six-value-check/six_value_redteam_check.py",
+   "what": "six-value receiver profile red-team checker",
+   "why_out_of_scope": "a thread-scoped scenario checker pinned for outside rerun; it answers one thread's cases and is not governed by a bench requirement yet"
   },
   {
    "category": "gate",
@@ -653,7 +713,7 @@
    "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
   }
  ],
- "panorama_style_count": 175,
+ "panorama_style_count": 185,
  "requirements": null,
- "scripts_counted": 201
+ "scripts_counted": 211
 }

@@ -1,11 +1,11 @@
 {
  "note": "One row per tracked file: what class it is in, what licence it carries, who first committed it, and for generated files the command that wrote it. Rendered by `python ip/ip.py --render`; --check refuses a stale copy.",
- "files": 794,
+ "files": 813,
  "by_kind": {
   "generated": 44,
   "licence": 1,
   "manifest": 1,
-  "original": 748
+  "original": 767
  },
  "rows": [
   {
@@ -2362,6 +2362,20 @@
    "author_email": "zhaoxinghua09@gmail.com"
   },
   {
+   "path": "ezell-delegation-check/README.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "ezell-delegation-check/ezell_neg_check.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
    "path": "fg-tida-20261211/README.md",
    "kind": "original",
    "licence": "MIT",
@@ -2433,6 +2447,62 @@
   },
   {
    "path": "fg-tida-20261211/wg2-hardest-case/wg2_hardest_fixture.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "fg-tida-20261216/README.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "fg-tida-20261216/SHA256SUMS",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "fg-tida-20261216/themes-run.txt",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "fg-tida-20261216/themes_stacked_check.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "fg-tida-20261216/wg0-run.txt",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "fg-tida-20261216/wg0_hardest_check.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "fg-tida-20261216/wg2-run.txt",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "fg-tida-20261216/wg2_entry_check.py",
    "kind": "original",
    "licence": "MIT",
    "author": "Xinghua Zhao",
@@ -3149,6 +3219,13 @@
    "author_email": "zhaoxinghua09@gmail.com"
   },
   {
+   "path": "luna-aims-uc10-check/luna_aims_uc10_check.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
    "path": "merge_records.py",
    "kind": "original",
    "licence": "MIT",
@@ -3206,6 +3283,20 @@
   },
   {
    "path": "offline_verifier/verify.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "orie-trust-anchor-check/README.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "orie-trust-anchor-check/orie_trust_anchor_check.py",
    "kind": "original",
    "licence": "MIT",
    "author": "Xinghua Zhao",
@@ -4234,6 +4325,48 @@
    "licence": "MIT",
    "author": "Steven Zhao",
    "author_email": "zhaoxinghua06@126.com"
+  },
+  {
+   "path": "six-value-check/README.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "six-value-check/SIX-VALUE-PROPOSAL.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "six-value-check/six_value_check.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "six-value-check/six_value_check_v2.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "six-value-check/six_value_fullchain_check.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "six-value-check/six_value_redteam_check.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
   },
   {
    "path": "spec/baseline.json",

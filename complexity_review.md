@@ -4,10 +4,10 @@ Measured on 2026-12-13, from `python complexity/complexity.py --check`. This pag
 
 | | count |
 |---|---|
-| packages and root scripts on disk | 123 |
+| packages and root scripts on disk | 128 |
 | covered by at least one requirement | 55 |
-| covered by no requirement (in the debt register) | 68 |
-| core (three or more requirements depend on them) | 11 |
+| covered by no requirement (in the debt register) | 73 |
+| core (three or more requirements depend on them) | 12 |
 | requirements | 167 |
 
 ## Core modules, and the interface that may not drift
@@ -18,6 +18,7 @@ A module is core when three or more requirements run through it, so a change to 
 |---|---|---|
 | cite | R70, R71, R75 | 3 |
 | diagnose | R31, R151, R152 | 2 |
+| governance | R42, R160, R161, R162, R163, R164, R165, R166, R167 | 2 |
 | interop | R16, R17, R18, R45, R46 | 5 |
 | offline_verifier | R40, R124, R125, R153 | 4 |
 | preflight.py | R73, R157, R158, R159 | 2 |
@@ -66,7 +67,9 @@ These are not failures; they are parts that arrived before the requirement regis
 | drift | package |
 | evidence_record.py | script |
 | examples | package |
+| ezell-delegation-check | package |
 | fg-tida-20261211 | package |
+| fg-tida-20261216 | package |
 | fg-tida-geneva-terms | package |
 | finance_probe.py | script |
 | fitness_check.py | script |
@@ -83,8 +86,10 @@ These are not failures; they are parts that arrived before the requirement regis
 | layers.py | script |
 | lessons | package |
 | locks.py | script |
+| luna-aims-uc10-check | package |
 | merge_records.py | script |
 | nti-merkle-check | package |
+| orie-trust-anchor-check | package |
 | outreach | package |
 | outreach_check.py | script |
 | outward | package |
@@ -112,6 +117,7 @@ These are not failures; they are parts that arrived before the requirement regis
 | seat_voice.py | script |
 | security_check.py | script |
 | seed_run_records.py | script |
+| six-value-check | package |
 | tools | package |
 | trajectory.py | script |
 | twin_check.py | script |

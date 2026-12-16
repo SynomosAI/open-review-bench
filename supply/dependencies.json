@@ -24,10 +24,10 @@
    "name": "AITB-Bench/aitb-bench",
    "kind": "git",
    "used_in": ".github/workflows/integrated-run.yml",
-   "ref": "5802703309d8b03d864fa2a66c1e58c866c1dca3",
+   "ref": "eec2fd28b0af1368a7f65d3add49cf6f99a7e182",
    "ref_kind": "commit",
    "why": "the instrument layer of the integrated run; pinned to a commit because a branch install is a different program every morning",
-   "governs": "layer 1 of .github/workflows/integrated-run.yml, which asserts that the instrument's own selftest is red by design"
+   "governs": "layer 1 of .github/workflows/integrated-run.yml, which asserts that the instrument's demo passes and its selftest negative controls are red by design with a PASS verdict"
   }
  ],
  "known_unpinned": [
