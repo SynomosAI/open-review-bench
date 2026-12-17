@@ -32,6 +32,7 @@ As of the registry in `claims/outside_receipts.jsonl`: **6 outside runs of this 
 | 2026-12-17 | Xinghua Zhao (same-operator) | trusthandoff 0.4.0 identity binding (2f47b8a8ffaed7fb7a415e2ead133c9710db7cfe) | Linux x86_64, Python 3.12.3 | 9/9; substituted key ACCEPT on default path | first-touch issue; not adoption | [public](https://github.com/trusthandoff/trusthandoff/issues/109) |
 | 2026-12-17 | Xinghua Zhao (same-operator) | Vaara SEP-2828 (7f70b4880ae7db66a3ccc3de9f8ae8afd5c46cfd) | Linux x86_64, Python 3.12.3 | 10/10 + 7/7 PASS | independent rerun by us; not adoption | [public](https://github.com/vaaraio/vaara/tree/7f70b4880ae7db66a3ccc3de9f8ae8afd5c46cfd/conformance/sep2828) |
 
+| 2026-12-17 | Xinghua Zhao (same-operator) | Brennan AER-1 anchor-not-checked kit 1.6.2 | Linux x86_64, Python 3.12.3 | PASS present=true evaluated=false outcome=not checked; corpus 144/147 | case drop issue 107; not adoption | [public](https://github.com/SynomosAI/open-review-bench/issues/107#issuecomment-7808265155) |
 <!-- outside-receipts:end -->
 
 ## Historical correction (2026-12-05): outside records on this bench were 0
