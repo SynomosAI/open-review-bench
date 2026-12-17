@@ -32,7 +32,8 @@ jobs:
           code=$?
           set -e
           echo "selftest_exit=$code"
-          test "$code" = "1"
+          # AITB selftest exits 0 when its negative controls fail as expected.
+          test "$code" = "0"
       - name: Layer 2 cases (UC30 suite, uibc conformance corpus)
         run: |
           set -e
