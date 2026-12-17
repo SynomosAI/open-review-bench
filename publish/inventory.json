@@ -1,5 +1,5 @@
 {
- "commit": "5d70a530462b450cb7bebbd95bf300b2e2b91618",
+ "commit": "2d75492d77640c2056e4d99078926a72e41c80ae",
  "entries": {
   ".gitattributes": "62d74cb529f59049527238f3fc0ea69139a48a7e",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -39,7 +39,7 @@
   "README.md": "2e1e1d3f63618146dabf11dcb67ea6b598e89106",
   "README.zh-CN.md": "19dfe0cf620885eac99456a7ba7376dbdd372f64",
   "RECEIVER_CHECKS_20261211.md": "22167b79b02e4c29cde01ca692ad6064487d6ed8",
-  "REPORTS.md": "c19e85bfeb49094d37dc2d7880afdbaf360805b8",
+  "REPORTS.md": "dbf3f7267d4249333359e00db6ed0accbbb87e7e",
   "REPORT_TEMPLATE.md": "991d8a97dd6ad7f33cb8b0ea9fe6ea575bfe439f",
   "ROUNDS.md": "fc2cba87d26d2d409f6fc712d8a6d47c715f158c",
   "ROUNDS.zh-CN.md": "f3d7c4204d7f76836e3d938d2abe309f83adce48",
@@ -108,7 +108,7 @@
   "claims/claims.json": "b26d59275853b4381015af4c78a51d77592335e7",
   "claims/claims.py": "9959f3615a781fdcdb12a2eac1bdb0e3b277f33e",
   "claims/evidence_levels.py": "1a96d755aaff3c7e9774aee1403480581f38d933",
-  "claims/outside_receipts.jsonl": "f4fa801def18b674a2611c294f6e63f2dc54ff95",
+  "claims/outside_receipts.jsonl": "dd200b6784d657615cd051fae5bbda77b20d5a6d",
   "competitors/check.py": "5db6bccd73c030f72f425425700241ac6d041d1c",
   "competitors/history.jsonl": "9c7dbcf531ca939771149d11778aeee79fc13e0b",
   "competitors/rows.json": "3597b62647672162e6b2315fafa023fa9d6c40ec",
@@ -486,12 +486,12 @@
   "outreach_check.py": "6d16e4cf76c2528c97b7fee0d50caab9fee5a505",
   "outward/answer-receipts.jsonl": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
   "outward/answers/690ef959ec4c.json": "64ea63076267bd093b7cb76e4ca1870e7bca78db",
-  "outward/archive-checks.jsonl": "c18ae1a06fbd9567f331379bd8d41cece884becb",
+  "outward/archive-checks.jsonl": "f1b7bec516a54928615e394f4a1de23b6ce7dcc5",
   "outward/last-probe.json": "5d2a94f0bc7aca3b5002d6a73d08ba6ee0a1821e",
   "outward/ledger-dual.txt": "98be29812cdffcd0f5763a717f6b9f8b26f78d97",
   "outward/maintainers-history.json": "0925e0ae1aac38c955d61450c5eb297950fdb1f7",
   "outward/outside-runs.jsonl": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
-  "outward/shipped-archives.jsonl": "df69165fe368f42afbfe110d6aee2600cdea2990",
+  "outward/shipped-archives.jsonl": "c5589393a92101f90ab9c50742256099fb0bae8f",
   "outward/surfaces.json": "d92c3a801328b71eb70ce2f3c552a1e9fc62e9ba",
   "outward_check.py": "7b39418c824d4ead8a8f485227c34d0848ed7aa0",
   "outward_gate.py": "97787c77c29905c7b1b2d097f33ac076b3a83a63",
@@ -514,8 +514,8 @@
   "publish/explain.md": "9e1b52357dc672536b304c97c6e618be45757cfa",
   "publish/freeze.py": "c4bca45bbccf15ce10b6e55660ffd7b3c11fbb67",
   "publish/freeze_api.py": "8252cc5879e17fc0693d325220bc6be33f7ff35e",
-  "publish/inventory.json": "255d0d75730fee4cb7206f9337686a6bf9bc6b9a",
-  "publish/ledger.jsonl": "3c7137a36a2aa08e71a5bfa1c1ed262a4d87e8cb",
+  "publish/inventory.json": "cfbaee3f80a687d9e70febec23c10369ed742082",
+  "publish/ledger.jsonl": "bf0036b32305d3d0bc78636c30c2d989864c2030",
   "publish/manifest.py": "12114a8fe52d36451dd6e730ea85e01b28201b3e",
   "publish/ownership.json": "192d38936bd61356f6385ef8975dbe9f4c2b8a51",
   "publish/release-loop.json": "9155b8a66275a6f9cea0e0a92063f489199a7478",
@@ -824,13 +824,13 @@
   "zh_drift.py": "d9c0931c3ffcb5042de4c4ef5ec5cb8b6242ba56"
  },
  "files": 821,
- "note": "archive v316 ship record + aeoess outside rerun on report wall",
+ "note": "wall 16 Faruk receipt",
  "previous": {
-  "blob": "255d0d75730fee4cb7206f9337686a6bf9bc6b9a",
-  "commit": "74692fc46d6ebdb267b522a39513719fb3001301"
+  "blob": "cfbaee3f80a687d9e70febec23c10369ed742082",
+  "commit": "2d75492d77640c2056e4d99078926a72e41c80ae"
  },
  "ref": "main",
  "repo": "SynomosAI/open-review-bench",
- "tree": "01e3d89c16df42ab6995fc224663bcb998030ec5",
- "version": 317
+ "tree": "b81547d27aa906290bed86a6342202b141804e6a",
+ "version": 318
 }
