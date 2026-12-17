@@ -5,7 +5,7 @@ Every run on this bench leaves a public record. This page collects them: who ran
 <!-- outside-receipts:start -->
 ## Outside rerun receipts, registered (auto-rendered, do not hand-edit)
 
-As of the registry in `claims/outside_receipts.jsonl`: **5 outside runs of this bench** (3 with a public receipt URL, 2 by email with no public URL verified), **9 outside runs of sister repositories** (7 public, 2 without a verified public URL), 0 issue(s) awaiting classification and not counted. Sister-repository runs are never added into the bench count. Regenerate with `python3 auto_record.py --render`; verify with `python3 auto_record.py --check`.
+As of the registry in `claims/outside_receipts.jsonl`: **5 outside runs of this bench** (3 with a public receipt URL, 2 by email with no public URL verified), **10 outside runs of sister repositories** (8 public, 2 without a verified public URL), 0 issue(s) awaiting classification and not counted. Sister-repository runs are never added into the bench count. Regenerate with `python3 auto_record.py --render`; verify with `python3 auto_record.py --check`.
 
 | Date | Runner | Material (pin) | Environment | Result | Scope | Receipt |
 |---|---|---|---|---|---|---|
@@ -23,6 +23,7 @@ As of the registry in `claims/outside_receipts.jsonl`: **5 outside runs of this 
 | 2026-12-16 | Hernán Capucci (hernancapucci) | open-review-bench wg2-12 oversight checker (PR #95) (469fc9d) | macOS arm64, Python 3.9.6 | 22/22 and negative controls 8/8, twice with identical results | reproducibility of the reported counts at the pin; three qualifications raised and folded into the v2 checker; not adoption or conformance | [public](https://github.com/fg-tida-wg2/wg2-ibea-charter/issues/12#issuecomment-7774836263) |
 | 2026-12-16 | moyan-reviewer (SixU AI coordination line, as self-described) | fg-tida-paris-2026 five commands (492f004c2761d69a92e9375a8ebc0b0c9c9fea5e) | Linux x86_64, Python 3.12.3, git 2.43.0 | 52/52, 5/5, 5/5, competitor table 7 rows, facts 19 checks/18 reason codes/988 slots; discrepancies none | third environment at same pin; reproducibility only, Paris pack not run | [public](https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026/issues/26#issuecomment-7765443933) |
 | 2026-12-17 | ChatGPT (via Owen Ambur) | open-review-bench four_value.py (805b8db97293cf9cecf4c3bb0eb1bac62188ab6d) | as reported by runner (ChatGPT, relayed by Owen Ambur by email) | four_value self-test 30/30; six-case demo checker not reproduced because the attachment was missing from our mail | independent retrieval and execution of the pinned checker; evaluability vs achievement distinction raised; not adoption or conformance; no public URL verified, email receipt only | no public URL verified |
+| 2026-12-17 | aeoess (Tymofii Pidlisnyi) | nosai-attribution-evidence timing_reassessment_check.py (38cc09e144c5dfa3e56e269437c80de96f7c33fc) | as reported by runner (aeoess / Tymofii Pidlisnyi, NOSAI Discussion #14) | reproduced both timing results; pointed out issued_at not evaluated and consideration had no timestamp; proposed identical-availability pairs, fixed in v2 | outside rerun of sister evidence repo checker; limitation found and fixed; not adoption | [public](https://github.com/orgs/NOSAI-Federation/discussions/14) |
 
 <!-- outside-receipts:end -->
 
