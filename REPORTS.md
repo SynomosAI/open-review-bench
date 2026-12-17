@@ -33,6 +33,7 @@ As of the registry in `claims/outside_receipts.jsonl`: **6 outside runs of this 
 | 2026-12-17 | Xinghua Zhao (same-operator) | Vaara SEP-2828 (7f70b4880ae7db66a3ccc3de9f8ae8afd5c46cfd) | Linux x86_64, Python 3.12.3 | 10/10 + 7/7 PASS | independent rerun by us; not adoption | [public](https://github.com/vaaraio/vaara/tree/7f70b4880ae7db66a3ccc3de9f8ae8afd5c46cfd/conformance/sep2828) |
 
 | 2026-12-17 | Xinghua Zhao (same-operator) | Brennan AER-1 anchor-not-checked kit 1.6.2 | Linux x86_64, Python 3.12.3 | PASS present=true evaluated=false outcome=not checked; corpus 144/147 | case drop issue 107; not adoption | [public](https://github.com/SynomosAI/open-review-bench/issues/107#issuecomment-7808265155) |
+| 2026-12-18 | Xinghua Zhao (same-operator) | AgentAvow blind-round reveal package (ZIP sha256 77cead1197e68615093735a97b61cffffc4bd2600393afc00a559e7c206b5e26) | Linux x86_64 | offline checker RESULT PASS; six cases match expected; producer and b7n0de commitments recompute | post-reveal independent check by us, no commitment submitted; Default Settlement per-case and VATE/APS not covered; not a bench outside rerun, not adoption | [public](https://github.com/orgs/NOSAI-Federation/discussions/14#discussioncomment-20498630) |
 <!-- outside-receipts:end -->
 
 ## Historical correction (2026-12-05): outside records on this bench were 0
