@@ -1,5 +1,5 @@
 {
- "commit": "0f09f4f6aece32bf15f6df517da456985a55b127",
+ "commit": "91d2b5af4ff791c57460f355f22e1934b7e4205f",
  "entries": {
   ".gitattributes": "62d74cb529f59049527238f3fc0ea69139a48a7e",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -39,7 +39,7 @@
   "README.md": "2e1e1d3f63618146dabf11dcb67ea6b598e89106",
   "README.zh-CN.md": "19dfe0cf620885eac99456a7ba7376dbdd372f64",
   "RECEIVER_CHECKS_20261211.md": "22167b79b02e4c29cde01ca692ad6064487d6ed8",
-  "REPORTS.md": "b4ba87cda14fc7c858cdf8d71ef22295db21589e",
+  "REPORTS.md": "aa0aacc3b9a71e6616b02d3b74b468d9e5f02fe8",
   "REPORT_TEMPLATE.md": "991d8a97dd6ad7f33cb8b0ea9fe6ea575bfe439f",
   "ROUNDS.md": "fc2cba87d26d2d409f6fc712d8a6d47c715f158c",
   "ROUNDS.zh-CN.md": "f3d7c4204d7f76836e3d938d2abe309f83adce48",
@@ -108,7 +108,7 @@
   "claims/claims.json": "b26d59275853b4381015af4c78a51d77592335e7",
   "claims/claims.py": "9959f3615a781fdcdb12a2eac1bdb0e3b277f33e",
   "claims/evidence_levels.py": "1a96d755aaff3c7e9774aee1403480581f38d933",
-  "claims/outside_receipts.jsonl": "8cc8ab11e1b458f9055c6009852c6dec71322074",
+  "claims/outside_receipts.jsonl": "f72e551164661f098c36e8d1f83fc42b974087ce",
   "competitors/check.py": "5db6bccd73c030f72f425425700241ac6d041d1c",
   "competitors/history.jsonl": "9c7dbcf531ca939771149d11778aeee79fc13e0b",
   "competitors/rows.json": "3597b62647672162e6b2315fafa023fa9d6c40ec",
@@ -514,8 +514,8 @@
   "publish/explain.md": "9e1b52357dc672536b304c97c6e618be45757cfa",
   "publish/freeze.py": "c4bca45bbccf15ce10b6e55660ffd7b3c11fbb67",
   "publish/freeze_api.py": "8252cc5879e17fc0693d325220bc6be33f7ff35e",
-  "publish/inventory.json": "978a87e9414df433f6877eb662d2fc316a3748c5",
-  "publish/ledger.jsonl": "e76e7a5f1cea0adbebfbf2d234fd44a2d91b7486",
+  "publish/inventory.json": "0d9f48139f41372fb925b092d05b900f2009e03b",
+  "publish/ledger.jsonl": "dac7e4d4175fc55b51c36a95eb95576da6f8c69e",
   "publish/manifest.py": "12114a8fe52d36451dd6e730ea85e01b28201b3e",
   "publish/ownership.json": "192d38936bd61356f6385ef8975dbe9f4c2b8a51",
   "publish/release-loop.json": "9155b8a66275a6f9cea0e0a92063f489199a7478",
@@ -824,13 +824,13 @@
   "zh_drift.py": "d9c0931c3ffcb5042de4c4ef5ec5cb8b6242ba56"
  },
  "files": 821,
- "note": "wall 18 Anton",
+ "note": "wall 21",
  "previous": {
-  "blob": "978a87e9414df433f6877eb662d2fc316a3748c5",
-  "commit": "0f09f4f6aece32bf15f6df517da456985a55b127"
+  "blob": "0d9f48139f41372fb925b092d05b900f2009e03b",
+  "commit": "91d2b5af4ff791c57460f355f22e1934b7e4205f"
  },
  "ref": "main",
  "repo": "SynomosAI/open-review-bench",
- "tree": "37df0c84606b7f5771d47a7774cf85fe398ce96c",
- "version": 320
+ "tree": "b82bf3fb5d89737d086e327dbaa4798cbdbe5310",
+ "version": 321
 }
