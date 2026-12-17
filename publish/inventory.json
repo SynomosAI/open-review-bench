@@ -1,5 +1,5 @@
 {
- "commit": "9a44f21fba6e2b4ac8d2485c51fd6aa8bab92c1e",
+ "commit": "5d70a530462b450cb7bebbd95bf300b2e2b91618",
  "entries": {
   ".gitattributes": "62d74cb529f59049527238f3fc0ea69139a48a7e",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -39,7 +39,7 @@
   "README.md": "2e1e1d3f63618146dabf11dcb67ea6b598e89106",
   "README.zh-CN.md": "19dfe0cf620885eac99456a7ba7376dbdd372f64",
   "RECEIVER_CHECKS_20261211.md": "22167b79b02e4c29cde01ca692ad6064487d6ed8",
-  "REPORTS.md": "d21402ba2019a4446b3a997de48058e988697aa1",
+  "REPORTS.md": "c19e85bfeb49094d37dc2d7880afdbaf360805b8",
   "REPORT_TEMPLATE.md": "991d8a97dd6ad7f33cb8b0ea9fe6ea575bfe439f",
   "ROUNDS.md": "fc2cba87d26d2d409f6fc712d8a6d47c715f158c",
   "ROUNDS.zh-CN.md": "f3d7c4204d7f76836e3d938d2abe309f83adce48",
@@ -108,7 +108,7 @@
   "claims/claims.json": "b26d59275853b4381015af4c78a51d77592335e7",
   "claims/claims.py": "9959f3615a781fdcdb12a2eac1bdb0e3b277f33e",
   "claims/evidence_levels.py": "1a96d755aaff3c7e9774aee1403480581f38d933",
-  "claims/outside_receipts.jsonl": "9b6fbc8871c4f864c34544557b1c3ca6b8cbf6b0",
+  "claims/outside_receipts.jsonl": "f4fa801def18b674a2611c294f6e63f2dc54ff95",
   "competitors/check.py": "5db6bccd73c030f72f425425700241ac6d041d1c",
   "competitors/history.jsonl": "9c7dbcf531ca939771149d11778aeee79fc13e0b",
   "competitors/rows.json": "3597b62647672162e6b2315fafa023fa9d6c40ec",
@@ -514,8 +514,8 @@
   "publish/explain.md": "9e1b52357dc672536b304c97c6e618be45757cfa",
   "publish/freeze.py": "c4bca45bbccf15ce10b6e55660ffd7b3c11fbb67",
   "publish/freeze_api.py": "8252cc5879e17fc0693d325220bc6be33f7ff35e",
-  "publish/inventory.json": "99e91d4feb5f32650ce2ad561d105e859a5041d7",
-  "publish/ledger.jsonl": "54cdd15bec73a6d53ef725009f71cd6f47c23ee5",
+  "publish/inventory.json": "255d0d75730fee4cb7206f9337686a6bf9bc6b9a",
+  "publish/ledger.jsonl": "3c7137a36a2aa08e71a5bfa1c1ed262a4d87e8cb",
   "publish/manifest.py": "12114a8fe52d36451dd6e730ea85e01b28201b3e",
   "publish/ownership.json": "192d38936bd61356f6385ef8975dbe9f4c2b8a51",
   "publish/release-loop.json": "9155b8a66275a6f9cea0e0a92063f489199a7478",
@@ -824,13 +824,13 @@
   "zh_drift.py": "d9c0931c3ffcb5042de4c4ef5ec5cb8b6242ba56"
  },
  "files": 821,
- "note": "register ChatGPT via Owen Ambur outside rerun on report wall (email receipt, no public URL)",
+ "note": "archive v316 ship record + aeoess outside rerun on report wall",
  "previous": {
-  "blob": "99e91d4feb5f32650ce2ad561d105e859a5041d7",
-  "commit": "9dd33c00bddc2c5d7303c7b2e427363dd4a16d55"
+  "blob": "255d0d75730fee4cb7206f9337686a6bf9bc6b9a",
+  "commit": "74692fc46d6ebdb267b522a39513719fb3001301"
  },
  "ref": "main",
  "repo": "SynomosAI/open-review-bench",
-  "tree": "47c0874b8e5e62a66dce4ac537724e9f8ee3a228",
- "version": 316
+ "tree": "01e3d89c16df42ab6995fc224663bcb998030ec5",
+ "version": 317
 }
