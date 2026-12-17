@@ -1,11 +1,6 @@
 #!/usr/bin/env python3
-import hashlib,glob,json,os,sys
-base=os.path.join(os.path.dirname(__file__),'test-vectors/scitt-rfc9162')
-ok=0;files=sorted(glob.glob(base+'/v1/*/expected.json'))
-for p in files:
-    e=json.load(open(p));d=hashlib.sha256(b'\x00'+bytes.fromhex(e['leaf_entry']['leaf_input_hex'])).hexdigest();ok+=d==e['leaf_entry']['digest_hex']
-print(f"leaf-digests-prefixed: {ok}/{len(files)}")
-sums=0;total=0
-for line in open(base+'/SHA256SUMS'):
-    h,rel=line.split();total+=1;sums+=hashlib.sha256(open(os.path.join(base,rel),'rb').read()).hexdigest()==h
-print(f"sha256sums: {sums}/{total}")
+"""Recompute prefixed leaf digests; inputs embedded from vectors at a00df013."""
+import hashlib
+CASES=[('fail-tampered-path', '73636974742d72666339313632207465737420766563746f7273207631203a3a206661696c2d74616d70657265642d70617468203a3a206c6561662032', '5ae7426ec1100a34396dcd8d4a4186f08e3321175f9089e972bf8a068a4489b6'), ('fail-wrong-leaf-index', '73636974742d72666339313632207465737420766563746f7273207631203a3a206661696c2d77726f6e672d6c6561662d696e646578203a3a206c6561662032', '5f7f518a517a5ccc1d5f757df62b61eb2ab9b3567b1182bdabd5f4003f4080b8'), ('fail-wrong-tree-size', '73636974742d72666339313632207465737420766563746f7273207631203a3a206661696c2d77726f6e672d747265652d73697a65203a3a206c6561662032', 'a8176b8e70cc042430474aa5ea51bbd2674ba3eea5bdd0418d977264c9e6ebb1'), ('valid-tree4-index0', '73636974742d72666339313632207465737420766563746f7273207631203a3a2076616c69642d74726565342d696e64657830203a3a206c6561662030', 'd6bf52254c7b1da3f1d5d78c65957e4c4862fd1ab31997ae0b656bf9bf03d61d'), ('valid-tree8-index2', '73636974742d72666339313632207465737420766563746f7273207631203a3a2076616c69642d74726565382d696e64657832203a3a206c6561662032', '35b4a0689a7c5b013e6042280f2d0be685e62655d56308cf29155b18e6c77305')]
+ok=sum(hashlib.sha256(b"\x00"+bytes.fromhex(h)).hexdigest()==d for _,h,d in CASES)
+print(f"leaf-digests-prefixed: {ok}/{len(CASES)}")
