@@ -6,16 +6,16 @@
  "operator": "self",
  "rules_id": "foreign-minimal/any-station-fails/1",
  "rules_digest": "sha256:be7c1597deb53aea36ededc7032697fd24b5d5c1644ee756c1eac1638e9aa8f9",
- "subject": "the acceptance run written at 2026-12-13T07:41:38+0000, 73 stations",
- "subject_digest": "sha256:184df2485733d910ff9beb49a6347b777bd34affa8851bca2e927ed2e493ffdd",
- "subject_canonical": "sha256:04d66814225aaea161b465c0c24b2af01a466f97569fd4aa47cfd6b67c93e862",
+ "subject": "the acceptance run written at 2026-12-18T12:04:11+0800, 74 stations",
+ "subject_digest": "sha256:a426246ca213ab8f3d845081698fe587ae685499c4f93fbb1433d2481976063e",
+ "subject_canonical": "sha256:693565e1824273517897d9a6141c8aca7d37f14fa824d6f37aca4438df6f17f6",
  "subjects": [
   {
    "name": "acceptance_report.json",
-   "sha256": "sha256:184df2485733d910ff9beb49a6347b777bd34affa8851bca2e927ed2e493ffdd",
+   "sha256": "sha256:a426246ca213ab8f3d845081698fe587ae685499c4f93fbb1433d2481976063e",
    "hashes": {
-    "sha256": "184df2485733d910ff9beb49a6347b777bd34affa8851bca2e927ed2e493ffdd",
-    "sha512": "2c0c655d7bd480609f59b2e384bc1872e4dad828f981604e433e2d809d884901c38930dd26be3b9b3fe1b3c6dde5138f832530f4f2a02a3e6598ff1242a3007f"
+    "sha256": "a426246ca213ab8f3d845081698fe587ae685499c4f93fbb1433d2481976063e",
+    "sha512": "5180ac4d2aef7e1e4733e521bc6143645853b5898b6d893cec974b175a81682bad660b9871184968604b7b5504a4229a12f886901bf9aa0c38311bb2cb8d56cb"
    }
   }
  ],
@@ -25,12 +25,12 @@
    "interop/engine.py",
    "--emit"
   ],
-  "started_at": "2026-12-16T16:07:20+0000",
-  "finished_at": "2026-12-16T16:07:20+0000",
+  "started_at": "2026-12-18T12:17:53+0800",
+  "finished_at": "2026-12-18T12:17:53+0800",
   "exit_code": null,
   "execution_successful": true
  },
- "verdict": "pass",
+ "verdict": "fail",
  "verdict_scale": [
   "pass",
   "fail",
@@ -39,7 +39,7 @@
  "evidence": [
   {
    "path": "acceptance_report.json",
-   "find": "73 passed, 0 skipped, 0 failed"
+   "find": "64 passed, 1 skipped, 9 failed"
   }
  ],
  "limitations": [
@@ -48,9 +48,9 @@
   "written by the author of ORB, so it is a second opinion from the same desk, not an outside one",
   "this report is written by the process it describes, so its own exit status is not observable from inside; that is why invocation.exit_code is null"
  ],
- "produced_at": "2026-12-16T16:07:20+0000",
+ "produced_at": "2026-12-18T12:17:53+0800",
  "signature": null,
  "result_fingerprint": {
-  "orb/verdict/v1": "e4dc8204b0e4441d13d39b8487543bc9466d88ce9f533aaa4f2da768653ba43f"
+  "orb/verdict/v1": "75ca7edf4d9b26486774c34ce1c64f33fd8dffdbfd173ea250e0aea4944cccb4"
  }
 }

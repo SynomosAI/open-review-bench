@@ -1,14 +1,30 @@
 {
  "stale_after": 6,
  "gaps": {
+  "GAP-5ED1BD": {
+   "first_seen": "2026-12-18",
+   "last_changed": "2026-12-18",
+   "observations": 6,
+   "same_for": 6,
+   "digest": "877b3296d2b6ef88",
+   "check": "coverage is honest"
+  },
   "GAP-8E750B": {
    "first_seen": "2026-12-12",
    "last_changed": "2026-12-12",
-   "observations": 88,
-   "same_for": 88,
+   "observations": 94,
+   "same_for": 94,
    "digest": "ae564b9d4e02067c",
    "check": "ledgers are growing"
+  },
+  "GAP-928C92": {
+   "first_seen": "2026-12-18",
+   "last_changed": "2026-12-18",
+   "observations": 6,
+   "same_for": 1,
+   "digest": "89fa16b9fafc087a",
+   "check": "pages agree with scripts"
   }
  },
- "updated": "2026-12-16"
+ "updated": "2026-12-18"
 }

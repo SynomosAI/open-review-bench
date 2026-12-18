@@ -1,6 +1,20 @@
 {
- "generated_at": "2026-12-16T16:07:20+0000",
+ "generated_at": "2026-12-18T12:17:52+0800",
  "gaps": [
+  {
+   "id": "GAP-5ED1BD",
+   "priority": "P1",
+   "check": "coverage is honest",
+   "result": "FAIL",
+   "evidence": "requirements --check rc=2: FAIL checkers/check_cd4_intervals.py belongs to no requirement and is not declared out of scope",
+   "remedy": "recount with `python requirements/requirements.py --check` and update coverage.json to the number the tree has",
+   "needs": "self",
+   "first_seen": "2026-12-18",
+   "last_changed": "2026-12-18",
+   "observations": 6,
+   "same_for": 6,
+   "stale": true
+  },
   {
    "id": "GAP-8E750B",
    "priority": "P1",
@@ -11,9 +25,23 @@
    "needs": "outside",
    "first_seen": "2026-12-12",
    "last_changed": "2026-12-12",
-   "observations": 88,
-   "same_for": 88,
+   "observations": 94,
+   "same_for": 94,
    "stale": true
+  },
+  {
+   "id": "GAP-928C92",
+   "priority": "P1",
+   "check": "pages agree with scripts",
+   "result": "FAIL",
+   "evidence": "FAIL REPORTS.md: says '14 gaps', the table holds 23",
+   "remedy": "rerun `panorama.py`, `zh_cover.py --write`, `outward_check.py`, `docs/number_check.py`, then re-check",
+   "needs": "self",
+   "first_seen": "2026-12-18",
+   "last_changed": "2026-12-18",
+   "observations": 6,
+   "same_for": 1,
+   "stale": false
   }
  ]
 }

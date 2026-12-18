@@ -5,7 +5,7 @@ This is part B of the v2.3 double report. Part A is `reports/ORB-REPORT-0001.jso
 | what | value |
 |---|---|
 | suite version | acceptance.py as committed at the sha named in part A |
-| part A, run at | 3aeca12 (PASS) |
+| part A, run at | 470fcac (FAIL) |
 | target | whether this bench's own sentences about itself hold when its checks are run |
 | measured | forty-five station results, each one a refusal test over a script or a document in this repository |
 | expected | a station passes when its script refuses what it should refuse and keeps what it should keep |
@@ -59,5 +59,5 @@ Not covered: macOS, ARM, python 3.10, a machine with no network.
 - no labelled population exists, so no false-positive or false-negative rate can be computed
 - the two runs in the environment matrix were both executed by the same operator
 
-Evidence level of part A: see `reports/ORB-REPORT-0001.json`. Outside receipts on file: 13.
+Evidence level of part A: see `reports/ORB-REPORT-0001.json`. Outside receipts on file: 22.
 

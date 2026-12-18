@@ -379,8 +379,10 @@ Funding: none. Declared conflicts: none declared; the maintainer has no commerci
 | 317 | 2026-12-13T14:10:46+0800 | republished | `sha256:3e1e56bd75cc` | round 111 fixes the claim field by the kind of record; the report is rebuilt from run 4907 |
 | 318 | 2026-12-13T15:09:12+0800 | republished | `sha256:8ce91d2fec0f` | round 112: the register now compares the newest lifecycle line with the report file |
 | 319 | 2026-12-13T15:43:18+0800 | republished | `sha256:b55bbc88b7da` | round 113: the report now answers for its own arithmetic against the run |
+| 320 | 2026-12-18T11:37:37+0800 | republished | `sha256:f6fbcc3302cf` | regenerated from a fresh acceptance run on this branch and signed by the report signing ke |
+| 321 | 2026-12-18T12:16:49+0800 | republished | `sha256:dfe731578159` | report regenerated from the final acceptance re-run so the bound run matches the on-disk a |
 
-319 events, 319 of them publications. A publication without a reason is refused by
+321 events, 321 of them publications. A publication without a reason is refused by
 `reports/lifecycle.py --check`, which is why every row above has one.
 
 ## Disputes and corrections

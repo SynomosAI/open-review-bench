@@ -280,9 +280,9 @@
   ]
  },
  "urls": {
-  "count": 132,
+  "count": 143,
   "by_domain": {
-   "github.com": 67,
+   "github.com": 78,
    "github-com.translate.goog": 13,
    "raw.githubusercontent.com": 5,
    "www.legislation.gov.uk": 5,
@@ -429,6 +429,9 @@
    "https://github.com/FG-TIDA/themes/issues/23#issuecomment-7752467872": [
     "fg-tida-20261216/README.md"
    ],
+   "https://github.com/FG-TIDA/themes/issues/62#issuecomment-7825864665": [
+    "REPORTS.md"
+   ],
    "https://github.com/SynomosAI/open-review-bench": [
     "CONTRIBUTING.md",
     "CONTRIBUTING.zh-CN.md",
@@ -502,6 +505,9 @@
     "FORMATS.md",
     "STATUS.md",
     "STATUS.zh-CN.md"
+   ],
+   "https://github.com/SynomosAI/open-review-bench/issues/107#issuecomment-7808265155": [
+    "REPORTS.md"
    ],
    "https://github.com/SynomosAI/open-review-bench/issues/12": [
     "README.md",
@@ -579,6 +585,9 @@
    "https://github.com/christiaan839-beep/verifiable-receipts/issues/57": [
     "REPORTS.md"
    ],
+   "https://github.com/fg-tida-wg0/use-cases/issues/71#issuecomment-7824586511": [
+    "REPORTS.md"
+   ],
    "https://github.com/fg-tida-wg0/use-cases/issues/75#issuecomment-7753308765": [
     "fg-tida-20261216/README.md"
    ],
@@ -612,17 +621,32 @@
    "https://github.com/oneshot2001/aar/issues/2": [
     "REPORTS.md"
    ],
+   "https://github.com/orgs/NOSAI-Federation/discussions/14": [
+    "REPORTS.md"
+   ],
+   "https://github.com/orgs/NOSAI-Federation/discussions/14#discussioncomment-20498630": [
+    "REPORTS.md"
+   ],
    "https://github.com/radotsvetkov/soma/issues/2": [
     "REPORTS.md"
    ],
    "https://github.com/recordweb/rwp/issues/64": [
     "recordweb-candidate-vectors-README.md"
    ],
+   "https://github.com/trusthandoff/trusthandoff/issues/109": [
+    "REPORTS.md"
+   ],
    "https://github.com/vaaraio/vaara/issues/1034": [
+    "REPORTS.md"
+   ],
+   "https://github.com/vaaraio/vaara/tree/7f70b4880ae7db66a3ccc3de9f8ae8afd5c46cfd/conformance/sep2828": [
     "REPORTS.md"
    ],
    "https://github.com/w3c-cg/aikr-trust/issues/5": [
     "aikr-trust-kr-check/SOLUTIONS.md"
+   ],
+   "https://github.com/w3c-cg/aikr-trust/pull/21#issuecomment-7798329151": [
+    "REPORTS.md"
    ],
    "https://github.com/w3c-cg/aikr/pull/35": [
     "aikr-trust-kr-check/SOLUTIONS.md"
@@ -662,6 +686,15 @@
    ],
    "https://github.com/zhaoxinghua09-cell/lgd-theory/blob/3288f40fbc29413ee2904e383a29c8bf0f85d85e/docs/LGD-Lifecycle-Governance-Doctrine-EN-v1.0.md#L27": [
     "aikr-trust-kr-check/SOLUTIONS.md"
+   ],
+   "https://github.com/zhaoxinghua09-cell/nosai-attribution-evidence/blob/2369bcb0f7cef3290b4db94ba2ed967acedb1bc8/remora-v12-20261217/remora_v12_recheck.py": [
+    "REPORTS.md"
+   ],
+   "https://github.com/zhaoxinghua09-cell/nosai-attribution-evidence/blob/8e8a09ca3a2ea46b647b08a2cfa4b555bf369d65/newcomers-20261217/anton_dupkey_check.py": [
+    "REPORTS.md"
+   ],
+   "https://github.com/zhaoxinghua09-cell/nosai-attribution-evidence/blob/ec9017b51f3c85f549261a79d252445dc82d8a82/newcomers-20261217/hestia_check.py": [
+    "REPORTS.md"
    ],
    "https://github.com/zhaoxinghua09-cell/uibc-core/raw/main/conformance/uibc-conformance-0.5.8.zip": [
     "INTEGRATED-RUN.md"

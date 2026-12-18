@@ -1,10 +1,10 @@
 {
- "commit": "1fb47f654436a4bf59b56568bcf42053d024a970",
+ "commit": "89b87fd27c5c2326a3efb1790b926cab7369e8ad",
  "commit_source": "publish/inventory.json",
- "total": 73,
- "passed": 73,
- "failed": 0,
- "skipped": 0,
+ "total": 74,
+ "passed": 64,
+ "failed": 9,
+ "skipped": 1,
  "generated_by": "audit.py --write",
  "note": "read from acceptance_report.json as written; this file does not re-run the battery",
  "stations": [
@@ -12,7 +12,7 @@
    "n": 1,
    "station": "environment",
    "ok": true,
-   "detail": "python 3.14.4, cryptography 51.0.1"
+   "detail": "python 3.12.11, cryptography 51.0.1, asn1crypto 1.5.1"
   },
   {
    "n": 2,
@@ -102,7 +102,7 @@
    "n": 16,
    "station": "lifecycle increment",
    "ok": true,
-   "detail": "318 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "320 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 17,
@@ -186,7 +186,7 @@
    "n": 30,
    "station": "the bench finds its own contradictions",
    "ok": true,
-   "detail": "10 checks, 1 gaps; 10 check(s), 1 gap(s); 0 problem; self-test 19/19"
+   "detail": "10 checks, 3 gaps; 10 check(s), 3 gap(s); 0 problem; self-test 19/19"
   },
   {
    "n": 31,
@@ -204,19 +204,19 @@
    "n": 33,
    "station": "a report can be corrected without erasing it",
    "ok": true,
-   "detail": "318 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
+   "detail": "320 event(s) over 1 report(s); 0 problem; self-test 12/12 (silent edit, republish clears it, history kept, reason length, status as result, correction without supersedes, withdrawn exhibit under an ACTIVE report)"
   },
   {
    "n": 34,
    "station": "audit describes the run",
    "ok": true,
-   "detail": "6 audit files, commit 05cfd95, 73 stations; 0 problems, 32/72 stations agree"
+   "detail": "6 audit files, commit 89b87fd, 74 stations; 0 problems, 32/73 stations agree"
   },
   {
    "n": 35,
    "station": "two machines agree, or someone says why",
-   "ok": true,
-   "detail": "2 run(s), 0 problem(s); self-test 8/8, 2 runs, 36 stations, 36 agree, 0 differ"
+   "ok": false,
+   "detail": "2 run(s), 0 problem(s); self-test 8/8; independent runner rc=1  ] | }, 2 runs, 36 stations, 36 agree, 0 differ"
   },
   {
    "n": 36,
@@ -227,20 +227,20 @@
   {
    "n": 37,
    "station": "the capability list is not larger than the evidence",
-   "ok": true,
-   "detail": "22 capabilities, 21 limitations, 1 issues, ceiling E2; 0 problem; self-test 12/12, ceiling E2 from 0 reproduction(s)"
+   "ok": false,
+   "detail": "22 capabilities, 21 limitations, 1 issues, ceiling E2; 3 problem; self-test 10/12, ceiling E2 from 0 reproduction(s)"
   },
   {
    "n": 38,
    "station": "a part may not grow without saying what it costs",
-   "ok": true,
-   "detail": "123 modules, 11 core, 68 uncovered, 79 debt; 0 problem; self-test 9/9"
+   "ok": false,
+   "detail": "130 modules, 12 core, 75 uncovered, 86 debt; 2 problem; self-test 8/9; BROKEN checkers is on disk and in no register entry | BROKEN GAP-928C92 is an open diagnosis gap and is not in the debt register"
   },
   {
    "n": 39,
    "station": "an asset may not move without a signature",
    "ok": true,
-   "detail": "794 files, 4 class(es), 8 core asset(s); 0 problem; self-test 13/13"
+   "detail": "822 files, 4 class(es), 8 core asset(s); 0 problem; self-test 13/13"
   },
   {
    "n": 40,
@@ -269,8 +269,8 @@
   {
    "n": 44,
    "station": "an exit that only its author can rehearse is not an exit",
-   "ok": true,
-   "detail": "8 v2.1 tests answered (4 proven / 3 not testable / 1 refuted, 0 contradictions), 9 self-checks, 59 portable commands, a PROVEN rewrite refused on disk, and a one-word edit to the report failed verification"
+   "ok": false,
+   "detail": "TimeoutExpired: Command '['/opt/python3.12/bin/python3', 'exit/exit_test.py', '--check']' timed out after 180 seconds"
   },
   {
    "n": 45,
@@ -299,20 +299,20 @@
   {
    "n": 49,
    "station": "a claim of being better must run",
-   "ok": true,
-   "detail": "every one of the 11 peer rows names a check this bench runs, and three broken tables were refused on disk; 29 rows, 11 peer, 0 rows claiming to lack nothing"
+   "ok": false,
+   "detail": "on 'two machines agree, or someone says why', which is not passing in the last run (False); sing_its_verdict_row_is_caught\": true,\n    \"findings_are_read_from_the_module\": true\n  }\n}; dropped=True; invented=True; notpassing=True"
   },
   {
    "n": 50,
    "station": "a module is where its record says",
    "ok": true,
-   "detail": "123 entries, 35 STABLE and 88 EXPERIMENTAL, and three broken records were refused on disk; 6 of 6 fixtures refused"
+   "detail": "130 entries, 35 STABLE and 95 EXPERIMENTAL, and three broken records were refused on disk; 6 of 6 fixtures refused"
   },
   {
    "n": 51,
    "station": "a report must name the commit it ran on",
    "ok": true,
-   "detail": "the report names ff29105bb6fe, tree clean, run 49080153577, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
+   "detail": "the report names 470fcacc51eb, tree dirty, run local-2026-12-18T11:18:40+0800, judged against a checkout; five status words, five broken copies and a plan that does not describe its stations refused"
   },
   {
    "n": 52,
@@ -330,7 +330,7 @@
    "n": 54,
    "station": "a claim is only as strong as the receipt it names",
    "ok": true,
-   "detail": "6 claim(s), 2 refused, 0 receipt(s); 0 problem(s); a claim above E2 with no receipt, a hand-written count that disagrees with the file, a receipt signed by an agent and a receipt no claim points at all refused on disk; 16 cases in the selftest"
+   "detail": "6 claim(s), 2 refused, 22 receipt(s); 0 problem(s); a claim above E2 with no receipt, a hand-written count that disagrees with the file, a receipt signed by an agent and a receipt no claim points at all refused on disk; 16 cases in the selftest"
   },
   {
    "n": 55,
@@ -347,8 +347,8 @@
   {
    "n": 57,
    "station": "a local rule may tighten the core, never loosen it",
-   "ok": true,
-   "detail": "7 core rule(s), 6 of them floors; 2 jurisdiction(s), 3 local rule(s); 0 problem(s); a rule that says loosen, a floor shortened, a rule with no citation and a scope that covers nothing all refused on disk, and the control accepted; 14 cases in the selftest"
+   "ok": false,
+   "detail": "th no sentence saying why is refused\n  FAIL the core in this tree passes its own probes\n13/14 checks; core rule core.report.names_commit is not true of this tree: binding.workflow = None\n1 problem(s); loosen=True; short=True; source=True; scope=True; control=False"
   },
   {
    "n": 58,
@@ -384,7 +384,7 @@
    "n": 63,
    "station": "the report body speaks a second language and carries the same facts",
    "ok": true,
-   "detail": "9 self-test cases; the page in the tree agrees with the JSON on all 73 stations; a dropped station, an invented one, a flipped result, a digest in no field and a page that does not say which document wins are each refused by name"
+   "detail": "9 self-test cases; the page in the tree agrees with the JSON on all 74 stations; a dropped station, an invented one, a flipped result, a digest in no field and a page that does not say which document wins are each refused by name"
   },
   {
    "n": 64,
@@ -413,14 +413,14 @@
   {
    "n": 68,
    "station": "a citation is a claim with a time on it",
-   "ok": true,
-   "detail": "version 0.19.0, report digest 8ce91d2fec0f, anchored by DigiCert Timestamp Authority at 2026-12-13T07:09:06Z (imprint checked, signature walked); DOI: none claimed; fourteen doctored citations are each refused by name; selftest 22/22; the three pages that quote the anchor already carry its numbers"
+   "ok": false,
+   "detail": "tree_passes=False; status_names_anchor=True; no_title=True; no_author=True; half_author=True; no_version=True; no_date=True; wrong_licence=True; no_commit=True; other_commit=True; how_without_digest=True; how_without_version=True; doi_without_registration=True; moved_report=True; anchor_gone=True; unrendered=True; selftest=False; pages_already_agreed=True"
   },
   {
    "n": 69,
    "station": "a timestamp nobody walked is a claim about cryptography",
-   "ok": true,
-   "detail": "the walk ends at DigiCertTrustedRootG4.crt (552f7bdcf1a7), the signer is CN=DigiCert SHA256 RSA4096 Timestamp Respond, the EKU is 1.3.6.1.5.5.7.3.8 only; 11 of 11 doctored inputs refused by name; selftest 9/9"
+   "ok": false,
+   "detail": "refusals missing: tree_passes, selftest_passes; the walk ends at DigiCertTrustedRootG4.crt (552f7bdcf1a7), the signer is CN=DigiCert SHA256 RSA4096 Timestamp Respond, the EKU is 1.3.6.1.5.5.7.3.8 only; 9 of 11 doctored inputs refused by name; selftest 9/9"
   },
   {
    "n": 70,
@@ -431,20 +431,26 @@
   {
    "n": 71,
    "station": "the order the derived files are rendered in is written down, not remembered",
-   "ok": true,
-   "detail": "19 steps in dependency order, manifest last, read-only pass leaves the tree alone"
+   "ok": false,
+   "detail": "a step disagrees with the tree: not run: trust, ip, dataset, engines, merge, quality, number_check, loop, explain, reread, recompute, dispute, manifest -- the plan stops at the first disagreement"
   },
   {
    "n": 72,
    "station": "an age can be recomputed, and the count it cannot reach is printed",
    "ok": true,
-   "detail": "self-test 21/21; verdict PARTIAL on a record of 73, count declared out of reach; a copy with its digests replaced was refused"
+   "detail": "self-test 21/21; verdict PARTIAL on a record of 5, count declared out of reach; a copy with its digests replaced was refused"
   },
   {
    "n": 73,
    "station": "a run's report can be carried into the tree, and a shorter one cannot",
    "ok": true,
    "detail": "self-test 23/23; a log without its markdown half is refused by name; a report answering fewer stations than this tree asks is refused in those words; a report with one station that did not pass is refused and that station is named; a report naming rules its commit does not hash to is refused"
+  },
+  {
+   "n": 74,
+   "station": "pinned theory texts",
+   "ok": false,
+   "detail": "SKIP: _remote/ is not in this checkout (it is gitignored). Run `python pins_fetch.py --fetch` first: remote-pins.json records a public URL and a sha256 for each text, so this station is runnable anywhere with network."
   }
  ]
 }

@@ -16,11 +16,11 @@ this repository published before that day is still there. What changed is the co
 count that falls between two visits with nothing said between them is exactly the silence
 this page exists to break.
 
-Today the declaration is **274 pages, 132 URLs, 134 commands**. Counts by domain:
+Today the declaration is **274 pages, 143 URLs, 134 commands**. Counts by domain:
 
 | domain | URLs |
 |---|---|
-| github.com | 67 |
+| github.com | 78 |
 | github-com.translate.goog | 13 |
 | raw.githubusercontent.com | 5 |
 | www.legislation.gov.uk | 5 |
