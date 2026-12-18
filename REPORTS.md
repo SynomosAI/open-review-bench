@@ -36,6 +36,14 @@ As of the registry in `claims/outside_receipts.jsonl`: **6 outside runs of this 
 | 2026-12-18 | Xinghua Zhao (same-operator) | AgentAvow blind-round reveal package (ZIP sha256 77cead1197e68615093735a97b61cffffc4bd2600393afc00a559e7c206b5e26) | Linux x86_64 | offline checker RESULT PASS; six cases match expected; producer and b7n0de commitments recompute | post-reveal independent check by us, no commitment submitted; Default Settlement per-case and VATE/APS not covered; not a bench outside rerun, not adoption | [public](https://github.com/orgs/NOSAI-Federation/discussions/14#discussioncomment-20498630) |
 | 2026-12-18 | Xinghua Zhao (same-operator) | Miros UC71 mapping checker (0755012a09aefed537e733a5914cecfdd75340d5) | Linux x86_64, Python 3.12.3 | 14/14 derived verdicts, double run byte-identical; always-allow wrong 13/14 | synthetic mapping cases; not adoption | [public](https://github.com/fg-tida-wg0/use-cases/issues/71#issuecomment-7824586511) |
 | 2026-12-18 | Xinghua Zhao (same-operator) | Gouda ADXT readiness checker (2d5414206373d9d70234c5a543faf0d1834857f1) | Linux x86_64, Python 3.12.3 | 10/10 derived verdicts, double run byte-identical | synthetic rows; not adoption | [public](https://github.com/FG-TIDA/themes/issues/62#issuecomment-7825864665) |
+| 2026-12-18 | Sankalp uibc-core corpus delta | members=24 deltas=24, integrity PASS, credit not established | receiver 24/24 | nosai-attribution-evidence@800aef2e |
+| 2026-12-18 | Krathnic UC-10 reason codes | 12/12 mutations 7/7 synthetic | missing-as-failed | nosai-attribution-evidence@accc7485 |
+| 2026-12-18 | Herman Recognized Entities CR | 14/14 synthetic | always-allow 1/14 | nosai-attribution-evidence@d11c6762 |
+| 2026-12-18 | Ilya UOR salt report | 10/10 synthetic | always-allow 2/10 | nosai-attribution-evidence@d11c6762 |
+| 2026-12-18 | Faruk aikr-trust direction | 12/12 synthetic | always-allow 3/12 | comment 7828300066 |
+| 2026-12-18 | Nelson use-cases#33 separation | 13/13 synthetic | always-allow wrong 9/13 | comment 7828320008 |
+| 2026-12-18 | Jewel use-cases#33 ordering | 10/10 synthetic | always-ALLOW wrong 7/10 | comment 7828323741 |
+| 2026-12-18 | Kayode RATS runner decision | letter, no checker | n/a | email 2026-12-18 |
 <!-- outside-receipts:end -->
 
 ## Historical correction (2026-12-05): outside records on this bench were 0
