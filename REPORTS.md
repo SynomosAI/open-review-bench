@@ -47,6 +47,7 @@ As of the registry in `claims/outside_receipts.jsonl`: **6 outside runs of this 
 | 2026-12-18 | Brennan AIMS7 AER-1 kit 1.6.2 | 144 vectors 147 checks pass; 8 rows 1 SUPPORTED 4 PARTIAL 3 NOT EVALUABLE | always-SUPPORTED wrong 7/8 | Slack p1797573102985359 |
 | 2026-12-18 | APS reveal four-field | claims 7/10 sig 6/6 correspondence 3/6; checker 19/19 | collapse merges 4 situations | comment 20506542 |
 | 2026-12-18 | Nelson wg2 coverage rule | 14/14 gap 8/8 synthetic | unknown-as-absent 10 mismatches | comment 7831688152 |
+| 2026-12-18 | Thomas Martin SKIS draft-martin-skis-00 | synthetic checker 14/14 always-allow 3/14 pinned 0e1ec549 | collapse Level0 | Slack p1797585686813759 |
 <!-- outside-receipts:end -->
 
 ## Historical correction (2026-12-05): outside records on this bench were 0
