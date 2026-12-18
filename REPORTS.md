@@ -49,6 +49,9 @@ As of the registry in `claims/outside_receipts.jsonl`: **6 outside runs of this 
 | 2026-12-18 | Nelson wg2 coverage rule | 14/14 gap 8/8 synthetic | unknown-as-absent 10 mismatches | comment 7831688152 |
 | 2026-12-18 | Thomas Martin SKIS draft-martin-skis-00 | synthetic checker 14/14 always-allow 3/14 pinned 0e1ec549 | collapse Level0 | Slack p1797585686813759 |
 | 2026-12-18 | Muhammad Sardar draft-intra-handshake-fail-70 | synthetic checker 14/14 always-allow 1/14 pinned bb7635c2 | valid Evidence binding/authority/freshness split | Slack p1797585925310429 |
+| 2026-12-18 | Xinghua Zhao (same-operator) | Gouda FG-TIDA themes#62 allocation checker (d2530c77d53a07394e078f56f4408f7c86f17f27) | Linux x86_64, Python 3.12.3 | synthetic checker 10/10; always-allow 1/10; double run byte-identical | synthetic rows only; not adoption | [public](https://github.com/FG-TIDA/themes/issues/62#issuecomment-7836715891) |
+| 2026-12-18 | Xinghua Zhao (same-operator) | NOSAI Discussion #14 reassessment invariants checker (d2530c77d53a07394e078f56f4408f7c86f17f27) | Linux x86_64, Python 3.12.3 | synthetic checker 8/8; always-supported 1/8; double run byte-identical | synthetic encoding only; not a rerun of VATE or APS material | [public](https://github.com/orgs/NOSAI-Federation/discussions/14#discussioncomment-20511907) |
+| 2026-12-18 | Xinghua Zhao (same-operator) | Imran agentrust trace-spec#698 nonce checker (d2530c77d53a07394e078f56f4408f7c86f17f27) | Linux x86_64, Python 3.12.3 | synthetic checker 8/8; always-allow 1/8; double run byte-identical | synthetic encoding only; not a rerun of agentrust-trace | [public](https://github.com/agentrust-io/trace-spec/issues/698#issuecomment-7836751909) |
 <!-- outside-receipts:end -->
 
 ## Historical correction (2026-12-05): outside records on this bench were 0
