@@ -215,3 +215,4 @@ Thank you, complete list: Lucas Bailey, Brennan Zambo, Konrad Gruszka, Kashish K
 - 2026-12-15 — issue #77 by zhaoxinghua09-cell: [review] EXT-EXPERT-434 independent expert final review at pinned commits
 - 2026-12-15 — issue #78 by zhaoxinghua09-cell: [review] EXT-AI-PROVIDER-436 cross-provider external AI review at pinned commits
 - 2026-12-17 — issue #107 by zambodotdev: Case drop: AER-1 anchor-not-checked, the not checked vs rejected trap (kit 1.6.2)
+- 2026-12-18 — issue #108 by zhaoxinghua09-cell: acceptance on main d6a2e9a: 69/74 on Windows and Linux (4 FAIL, 1 N/A)
