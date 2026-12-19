@@ -13,7 +13,7 @@ stated; it is not silently upgraded to a public record.
 
 Usage:
   python3 auto_record.py --check      # registry valid + wall in sync
-  python3 auto_record.py --render     # rewrite the marked wall section
+  python3 auto_record.py --render     # append a newly rendered wall section (never rewrite history)
   python3 auto_record.py --selftest   # synthetic fixtures, incl. negatives
   python3 auto_record.py --ingest-issue --number N --login L --title T \
       --association A --date YYYY-MM-DD --url URL
@@ -160,15 +160,24 @@ def render_section(entries):
 def render_wall(entries, wall_path=WALL):
     text = wall_path.read_text(encoding="utf-8")
     section = render_section(entries)
+    if section in text:
+        return text
     if START in text and END in text:
-        text = re.sub(re.escape(START) + r".*?" + re.escape(END),
-                      section.replace("\\", "\\\\"), text, flags=re.S)
+        # REPORTS.md is append-only (publish_parity.reports_append_only). The
+        # old renderer replaced the frozen section, so a new pending receipt
+        # rewrote old lines 8 and 29. Keep the earlier copy verbatim and append
+        # the current rendering after it; the latest complete section still
+        # matches render_section(entries), which is what --check asks.
+        text = text.rstrip("\n") + "\n\n" + section + "\n"
     else:
         marker = "## Outside records on this bench: 0"
         if marker not in text:
             raise SystemExit("REPORTS.md: no markers and no legacy heading found")
         text = text.replace(marker, section + "\n\n## Historical correction (2026-12-05): outside records on this bench were 0", 1)
-    wall_path.write_text(text, encoding="utf-8")
+    # Write LF bytes on every host: the file's prefix is compared byte for byte
+    # with the frozen copy by publish_parity, so a Windows text-mode CRLF rewrite
+    # would itself look like changed history.
+    wall_path.write_bytes(text.encode("utf-8"))
     return text
 
 
@@ -236,6 +245,20 @@ def selftest():
     section = render_section([base, sister])
     ok.append(("render states bench and sister counts separately",
                "1 outside runs of this bench" in section and "1 outside runs of sister" in section))
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        wall = pathlib.Path(td) / "REPORTS.md"
+        initial = "# Report wall\n\n" + render_section([base]) + "\n\n- earlier chronology\n"
+        wall.write_bytes(initial.encode("utf-8"))
+        before = wall.read_bytes()
+        render_wall([base, dict(base, id="x3",
+                                public_url="https://example.invalid/3")], wall)
+        after = wall.read_bytes()
+        ok.append(("render appends and keeps the earlier wall bytes as a prefix",
+                   after.startswith(before)
+                   and render_section([base, dict(base, id="x3",
+                                                   public_url="https://example.invalid/3")])
+                   in after.decode("utf-8")))
     failed = [name for name, passed in ok if not passed]
     for name, passed in ok:
         print(f"{'ok  ' if passed else 'FAIL'} {name}")
