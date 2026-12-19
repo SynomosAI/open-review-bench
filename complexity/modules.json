@@ -631,6 +631,17 @@
    "covered": false
   },
   {
+   "id": "fg-tida-20261219",
+   "path": "fg-tida-20261219",
+   "kind": "package",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
    "id": "fg-tida-geneva-terms",
    "path": "fg-tida-geneva-terms",
    "kind": "package",
@@ -1929,6 +1940,28 @@
    "id": "voice.py",
    "path": "voice.py",
    "kind": "script",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "w3c-agent-identity-20261219",
+   "path": "w3c-agent-identity-20261219",
+   "kind": "package",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
+   "id": "w3c-ai-agent-protocol-20261219",
+   "path": "w3c-ai-agent-protocol-20261219",
+   "kind": "package",
    "requirements": [],
    "outcomes": [],
    "purpose": "",

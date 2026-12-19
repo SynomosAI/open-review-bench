@@ -17,12 +17,12 @@ Every module this repository registers is in one of five stages, and each stage 
 | stage | modules |
 | --- | --- |
 | PROPOSED | 0 |
-| EXPERIMENTAL | 88 |
+| EXPERIMENTAL | 98 |
 | STABLE | 35 |
 | DEPRECATED | 0 |
 | RETIRED | 0 |
 
-123 modules registered, 123 entries, 35 at STABLE and covered by a requirement. The rest are EXPERIMENTAL, and the exit condition on each one is the same sentence, which is honest: nothing needs them yet.
+133 modules registered, 133 entries, 35 at STABLE and covered by a requirement. The rest are EXPERIMENTAL, and the exit condition on each one is the same sentence, which is honest: nothing needs them yet.
 
 ## The record, module by module
 
@@ -52,7 +52,11 @@ Every module this repository registers is in one of five stages, and each stage 
 | `evidence_record.py` | EXPERIMENTAL | 2026-12-10 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `examples` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `exit` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `ezell-delegation-check` | EXPERIMENTAL | 2026-12-16 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `fg-tida-20261211` | EXPERIMENTAL | 2026-12-12 | the seat that contributed it | a requirement that names this module, or a decision to retire it |
+| `fg-tida-20261216` | EXPERIMENTAL | 2026-12-16 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `fg-tida-20261216-itu-replies` | EXPERIMENTAL | 2026-12-16 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `fg-tida-20261219` | EXPERIMENTAL | 2026-12-19 | the seat that contributed it | a requirement that names this module, or a decision to retire it |
 | `fg-tida-geneva-terms` | EXPERIMENTAL | 2026-12-12 | the seat that contributed it | a requirement that names this module, or a decision to retire it |
 | `finance_probe.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `fitness_check.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
@@ -72,8 +76,10 @@ Every module this repository registers is in one of five stages, and each stage 
 | `lessons` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `local` | EXPERIMENTAL | 2026-12-08 | the maintainer | a jurisdiction file written by somebody outside this repository is read by the checker and either refused for a stated reason or carried in force, and the citation in it is checked by a reader who can read the law it names |
 | `locks.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `luna-aims-uc10-check` | EXPERIMENTAL | 2026-12-16 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `merge_records.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `nti-merkle-check` | EXPERIMENTAL | 2026-12-12 | the seat that contributed it | a requirement that names this module, or a decision to retire it |
+| `orie-trust-anchor-check` | EXPERIMENTAL | 2026-12-16 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `outreach` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `outreach_check.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `outward` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
@@ -106,6 +112,8 @@ Every module this repository registers is in one of five stages, and each stage 
 | `seat_voice.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `security_check.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `seed_run_records.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `six-value-check` | EXPERIMENTAL | 2026-12-16 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `stacked-halt-check` | EXPERIMENTAL | 2026-12-16 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `stations` | EXPERIMENTAL | 2026-12-08 | the seat that wrote it | a station is actually retired under stations/retired.json, and a second reader confirms that the ledger refuses the same removal without it |
 | `tools` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `trajectory.py` | EXPERIMENTAL | 2026-12-10 | the maintainer | a requirement that names this module, or a decision to retire it |
@@ -113,6 +121,8 @@ Every module this repository registers is in one of five stages, and each stage 
 | `vc-data-integrity` | EXPERIMENTAL | 2026-12-12 | the seat that contributed it | a requirement that names this module, or a decision to retire it |
 | `verify` | EXPERIMENTAL | 2026-12-08 | the maintainer | a verification signed by a key this repository does not hold is filed on record with a scope that says what was checked, and that person's key appears in verify/keys.json with a name and an affiliation |
 | `voice.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |
+| `w3c-agent-identity-20261219` | EXPERIMENTAL | 2026-12-19 | the seat that contributed it | a requirement that names this module, or a decision to retire it |
+| `w3c-ai-agent-protocol-20261219` | EXPERIMENTAL | 2026-12-19 | the seat that contributed it | a requirement that names this module, or a decision to retire it |
 | `witness.py` | EXPERIMENTAL | 2026-12-10 | the maintainer | a requirement that names this module, or a decision to retire it |
 | `workflows` | EXPERIMENTAL | 2026-12-09 | the maintainer | a round of issues filed by someone other than the maintainer goes onto the report wall through the recorder without a hand editing REPORTS.md, and the audit has run on every workflow for a second round unchanged |
 | `zh_cover.py` | EXPERIMENTAL | 2026-12-07 | the maintainer | a requirement that names this module, or a decision to retire it |

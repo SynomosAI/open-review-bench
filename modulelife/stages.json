@@ -620,6 +620,21 @@
    "history": [
     {
      "from": null,
+     "on": "2026-12-19",
+     "to": "EXPERIMENTAL",
+     "why": "arrived on main from another seat's contribution with no requirement and no lifecycle stage; recorded here as it stands rather than guessed at"
+    }
+   ],
+   "id": "fg-tida-20261219",
+   "owner": "the seat that contributed it",
+   "since": "2026-12-19",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
      "on": "2026-12-12",
      "to": "EXPERIMENTAL",
      "why": "arrived on main from another seat's line with no requirement and no stage; recorded here as it stands rather than guessed at, because nothing in this tree says what that seat intends for it"
@@ -1888,6 +1903,36 @@
    "id": "voice.py",
    "owner": "the maintainer",
    "since": "2026-12-07",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-19",
+     "to": "EXPERIMENTAL",
+     "why": "arrived on main from another seat's contribution with no requirement and no lifecycle stage; recorded here as it stands rather than guessed at"
+    }
+   ],
+   "id": "w3c-agent-identity-20261219",
+   "owner": "the seat that contributed it",
+   "since": "2026-12-19",
+   "stage": "EXPERIMENTAL"
+  },
+  {
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-19",
+     "to": "EXPERIMENTAL",
+     "why": "arrived on main from another seat's contribution with no requirement and no lifecycle stage; recorded here as it stands rather than guessed at"
+    }
+   ],
+   "id": "w3c-ai-agent-protocol-20261219",
+   "owner": "the seat that contributed it",
+   "since": "2026-12-19",
    "stage": "EXPERIMENTAL"
   },
   {

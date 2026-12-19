@@ -1,8 +1,8 @@
 {
- "checked_on": "2026-12-16",
- "count_disclosure": "173 scripts counted; 134 governed by a requirement; the rest declared out of scope with a reason; 147 counted by panorama.py skip list, which drops uc30 by name",
- "governed_by_a_requirement": 138,
- "note": "134 of 173 scripts are governed by a requirement (136 requirements; the count is the one requirements.py --check prints, not a second count kept by hand); the rest are declared out of scope with a reason. Round 83b added one script, docs/workflow_check.py, bound to R136.",
+ "checked_on": "2026-12-20",
+ "count_disclosure": "217 scripts counted; 165 governed by a requirement; the rest declared out of scope with a reason; 191 counted by panorama.py skip list, which drops uc30 by name",
+ "governed_by_a_requirement": 165,
+ "note": "165 of 217 scripts are governed by a requirement (167 requirements); the rest are declared out of scope with a reason. Round 2026-12-20 declared the three new FG-TIDA/AIMS contribution scripts out of scope; no requirement was invented for them.",
  "out_of_scope": [
   {
    "category": "contribution",
@@ -195,6 +195,24 @@
    "path": "fg-tida-20261216/wg2_entry_check.py",
    "what": "FG-TIDA WG2 entry-scenario checker, pinned rerun for the 2026-12-16 thread comments",
    "why_out_of_scope": "a thread-scoped scenario checker pinned for outside rerun; it answers one thread's cases and is not governed by a bench requirement yet"
+  },
+  {
+   "category": "contribution",
+   "path": "fg-tida-20261219/aims191-clock-extension/check_m.py",
+   "what": "Optional freshness-evidence M controls for FG-TIDA #21 / AIMS #191; synthetic inputs.",
+   "why_out_of_scope": "a contributed research control over synthetic inputs, not a protocol conformance or live delivery measurement; no ORB requirement names it"
+  },
+  {
+   "category": "contribution",
+   "path": "fg-tida-20261219/aims191-clock-extension/hard_rows_check.py",
+   "what": "Runnable transcription of the FG-TIDA/AIMS #191 clock-extension rows (synthetic, same-operator).",
+   "why_out_of_scope": "a contributed extension checker for a proposed draft; not governed by an ORB requirement and not a conformance result"
+  },
+  {
+   "category": "contribution",
+   "path": "fg-tida-20261219/hard_rows_check.py",
+   "what": "Runnable transcription of three FG-TIDA rows proposed on 2026-12-19 (synthetic, same-operator).",
+   "why_out_of_scope": "a contributed row checker for a proposed draft; it is not an ORB requirement or a conformance result and nothing in the bench promises its verdicts"
   },
   {
    "category": "contribution",
@@ -731,7 +749,7 @@
    "why_out_of_scope": "runs in CI and gates something else; nothing states what it guarantees, so it is not a requirement row"
   }
  ],
- "panorama_style_count": 188,
+ "panorama_style_count": 191,
  "requirements": null,
- "scripts_counted": 214
+ "scripts_counted": 217
 }

@@ -124,8 +124,10 @@ def facts():
 
 
 CARD_STATEMENTS = [
-    (re.compile(r"(\d+)\s+(?:gap\s+)?cards?\b", re.I)),
-    (re.compile(r"(\d+)\s+gaps?\b", re.I)),
+    # Do not read "c14 gaps found" as a claim that there are 14 gap cards:
+    # the digits must start a word, not continue an identifier such as c14.
+    (re.compile(r"(?<![A-Za-z0-9_])(\d+)\s+(?:gap\s+)?cards?\b", re.I)),
+    (re.compile(r"(?<![A-Za-z0-9_])(\d+)\s+gaps?\b", re.I)),
     (re.compile(r"(\d+)\s*\u5f20(?:\u7f3a\u53e3\u5361|\u5361)")),
     (re.compile(r"(\d+)\s*\u4e2a\u7f3a\u53e3")),
 ]
