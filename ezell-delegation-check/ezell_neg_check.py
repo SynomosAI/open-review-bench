@@ -47,7 +47,8 @@ def base_chain():
 
 def gate(chain, *, aud="tool-a", dpop=None, status_age=10, status_reachable=True,
          revoked=(), seen_jti=(), seen_dpop_jti=(), high_impact=False,
-         single_use=False, unknown_constraint=False, delegator_revoked_at=None):
+         single_use=False, unknown_constraint=False, delegator_revoked_at=None,
+         refresh_outcome="none"):
     """Return (verdict, http, reason_code, findings, downstream_calls)."""
     findings = []  # (verdict, http, reason)
     if dpop is None:
@@ -102,7 +103,16 @@ def gate(chain, *, aud="tool-a", dpop=None, status_age=10, status_reachable=True
     elif not status_reachable and high_impact and not single_use:
         findings.append(("NOT EVALUABLE", 503, "revocation_unreachable"))
     elif status_age > MAX_STATUS_AGE and status_reachable:
-        pass  # refreshable: gate refreshes, no finding
+        # Mikhail's two BND-03 companions. Keep a separate audit outcome.
+        if refresh_outcome == "current":
+            pass  # refresh succeeds with current, non-revoked status
+        elif refresh_outcome == "timeout":
+            findings.append(("STALE", 503, "revocation_stale"))
+            findings.append(("NOT EVALUABLE", 503, "revocation_unreachable"))
+        elif refresh_outcome == "too_old":
+            findings.append(("STALE", 503, "revocation_stale"))
+        else:
+            findings.append(("NOT EVALUABLE", 503, "revocation_unreachable"))
     if not findings:
         return ("ALLOW", 200, "allow", [], 1)
     prio = {"REFUSE": 3, "NOT EVALUABLE": 2, "STALE": 1, "ALLOW": 0}
@@ -158,9 +168,13 @@ def build():
     case("BND-02 age=max unreachable", "ALLOW", 200, "allow",
          lambda: gate(base_chain(), status_age=MAX_STATUS_AGE, status_reachable=False))
     case("BND-03 age=max+1 reachable(refresh)", "ALLOW", 200, "allow",
-         lambda: gate(base_chain(), status_age=MAX_STATUS_AGE + 1, status_reachable=True))
+         lambda: gate(base_chain(), status_age=MAX_STATUS_AGE + 1, status_reachable=True, refresh_outcome="current"))
     case("BND-04 high-impact cached-only unreachable", "NOT EVALUABLE", 503, "revocation_unreachable",
          lambda: gate(base_chain(), status_age=10, status_reachable=False, high_impact=True))
+    case("BND-05 age=max+1 refresh timeout", "NOT EVALUABLE", 503, "revocation_unreachable",
+         lambda: gate(base_chain(), status_age=MAX_STATUS_AGE + 1, status_reachable=True, refresh_outcome="timeout"))
+    case("BND-06 age=max+1 refresh returns still too old", "STALE", 503, "revocation_stale",
+         lambda: gate(base_chain(), status_age=MAX_STATUS_AGE + 1, status_reachable=True, refresh_outcome="too_old"))
     # stacked hardest: escalation + stale/unreachable + replay
     case("STACK-01 escalation+stale+replay", "REFUSE", 403, "scope_escalation",
          lambda: gate(mutate(b, 1, scope=[["org/project-alpha/secrets", "repo:write"]]),
