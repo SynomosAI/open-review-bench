@@ -1,0 +1,1 @@
+node verifier agrees with expected outcomes on 34/34 vectors
