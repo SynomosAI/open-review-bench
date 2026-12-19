@@ -1,0 +1,17 @@
+{
+  "source": "https://github.com/FG-TIDA/themes/issues/29#issuecomment-7198859984",
+  "status": "source_review_pending",
+  "cases": [
+    {
+      "id": "A",
+      "input": "Basis in force",
+      "expected": "Authentication passes, connection stands and curtailment proceeds in the controlled fixture"
+    },
+    {
+      "id": "B",
+      "input": "Market operator withdraws standing at 14:05 before decision at 14:30",
+      "expected": "Authentication passes, basis withdrawn, no actuation, preserve the reason"
+    }
+  ],
+  "observations": []
+}
