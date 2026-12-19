@@ -74,3 +74,13 @@ ALLOW。缺证据，不算通过。
 | This profile | ALLOW: execute + receipt | REFUSE: stop | NOT EVALUABLE: supply evidence | STALE: refresh | Four outcomes, four receiver next steps, priority REFUSE > NOT EVALUABLE > STALE > ALLOW |
 
 中文：XACML 的第四值 NotApplicable 回答“规则不适用”，不是“证据太旧”；OCSP 分开状态与新鲜度，但没给接收方下一步；IETF 草案保留评估状态，但没落成可跑矩阵。本矩阵补接收方动作层，不称首创。
+
+## v1.3 additions — per-gate record and a validity window (2026-12-20)
+
+From *The Doctrine of Governance Determinability* v1.3, DOI 10.5281/zenodo.25432914; implemented in `publish/fixed-examples` v2.
+
+- **A validity window is a field, not a footnote.** A determination record carries `evaluated_at`, `policy_time`, `valid_until`, `as_of`. If `as_of > valid_until` the outcome is **STALE** — the determination has lapsed and must be re-determined; it is not a standing ALLOW.
+- **Per-gate result.** A determination reports one result per gate, in evaluation order — PASS / FAIL / NOT_EVALUATED — plus `first_blocking_gate`. Once a gate is not PASS, the later gates are NOT_EVALUATED (never reached), not a second rejection.
+- **C5-stale-window** is the control case: every comparison passes, the window has lapsed, expected STALE.
+
+中文：有效期窗口是字段（`valid_until` / `as_of`），过期即 STALE，不是永久 ALLOW；每道门单独报 PASS / FAIL / NOT_EVALUATED，第一道非 PASS 的门是 `first_blocking_gate`，后面的门是 NOT_EVALUATED（没跑到），不是第二次拒绝。
