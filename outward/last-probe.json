@@ -1,13 +1,13 @@
 {
- "note": "One anonymous GET per declared URL, from one machine on one day. 200 means the server answered; it does not mean the page still says what we cite it for.",
- "probed_at": "2026-12-16T16:03:40+00:00",
- "universe": 132,
+ "note": "One anonymous GET per declared URL, from one machine on one day. 200 means the server answered; it does not mean the page still says what we cite it for.; 2026-12-20 targeted refresh for 15 newly declared URLs only (existing 132 rows retain their 2026-12-16 checked_at); this environment could not reach the new GitHub URLs",
+ "probed_at": "2026-12-20T07:25:48+08:00",
+ "universe": 147,
  "counts": {
   "reached": 131,
   "answered_error": 1,
-  "unreachable_this_run": 0,
+  "unreachable_this_run": 15,
   "login_door": 2,
-  "looked_more_than_once": 1
+  "looked_more_than_once": 16
  },
  "rows": [
   {
@@ -398,6 +398,21 @@
    "outcome": "reached"
   },
   {
+   "url": "https://github.com/SynomosAI/open-review-bench/blob/a6644c742a81abcc5707ceef4c003b581e37f537/fg-tida-20261219/hard_rows_check.py",
+   "checked_at": "2026-12-20T07:25:26+08:00",
+   "looks": 2,
+   "errors": [
+    "URLError",
+    "URLError"
+   ],
+   "status": 0,
+   "final_url": "https://github.com/SynomosAI/open-review-bench/blob/a6644c742a81abcc5707ceef4c003b581e37f537/fg-tida-20261219/hard_rows_check.py",
+   "bytes": 0,
+   "door": false,
+   "outcome": "unreachable_this_run",
+   "error": "URLError"
+  },
+  {
    "url": "https://github.com/SynomosAI/open-review-bench/blob/f51ab9d10cf81513f694f5965254bd9a1e68d1f9/FOUR_VALUE.md#L5-L14",
    "checked_at": "2026-12-16T16:02:56+00:00",
    "looks": 1,
@@ -539,6 +554,21 @@
    "bytes": 213578,
    "door": false,
    "outcome": "reached"
+  },
+  {
+   "url": "https://github.com/SynomosAI/open-review-bench/issues/107",
+   "checked_at": "2026-12-20T07:25:26+08:00",
+   "looks": 2,
+   "errors": [
+    "URLError",
+    "URLError"
+   ],
+   "status": 0,
+   "final_url": "https://github.com/SynomosAI/open-review-bench/issues/107",
+   "bytes": 0,
+   "door": false,
+   "outcome": "unreachable_this_run",
+   "error": "URLError"
   },
   {
    "url": "https://github.com/SynomosAI/open-review-bench/issues/12",
@@ -860,6 +890,21 @@
    "outcome": "reached"
   },
   {
+   "url": "https://github.com/fg-tida-wg2/wg2-ibea-charter/issues/21#issuecomment-7764134016",
+   "checked_at": "2026-12-20T07:25:26+08:00",
+   "looks": 2,
+   "errors": [
+    "URLError",
+    "URLError"
+   ],
+   "status": 0,
+   "final_url": "https://github.com/fg-tida-wg2/wg2-ibea-charter/issues/21#issuecomment-7764134016",
+   "bytes": 0,
+   "door": false,
+   "outcome": "unreachable_this_run",
+   "error": "URLError"
+  },
+  {
    "url": "https://github.com/fg-tida-wg2/wg2-ibea-charter/issues/22#issuecomment-7752304436",
    "checked_at": "2026-12-16T16:03:07+00:00",
    "looks": 1,
@@ -871,6 +916,36 @@
    "outcome": "reached"
   },
   {
+   "url": "https://github.com/ietf-wg-wimse/draft-ietf-wimse-aims/issues/191#issuecomment-7868230026",
+   "checked_at": "2026-12-20T07:25:26+08:00",
+   "looks": 2,
+   "errors": [
+    "URLError",
+    "URLError"
+   ],
+   "status": 0,
+   "final_url": "https://github.com/ietf-wg-wimse/draft-ietf-wimse-aims/issues/191#issuecomment-7868230026",
+   "bytes": 0,
+   "door": false,
+   "outcome": "unreachable_this_run",
+   "error": "URLError"
+  },
+  {
+   "url": "https://github.com/ietf-wg-wimse/draft-ietf-wimse-aims/issues/191#issuecomment-7869052706",
+   "checked_at": "2026-12-20T07:25:26+08:00",
+   "looks": 2,
+   "errors": [
+    "URLError",
+    "URLError"
+   ],
+   "status": 0,
+   "final_url": "https://github.com/ietf-wg-wimse/draft-ietf-wimse-aims/issues/191#issuecomment-7869052706",
+   "bytes": 0,
+   "door": false,
+   "outcome": "unreachable_this_run",
+   "error": "URLError"
+  },
+  {
    "url": "https://github.com/oneshot2001/aar/issues/2",
    "checked_at": "2026-12-16T16:03:07+00:00",
    "looks": 1,
@@ -880,6 +955,36 @@
    "bytes": 166873,
    "door": false,
    "outcome": "reached"
+  },
+  {
+   "url": "https://github.com/orgs/NOSAI-Federation/discussions/14",
+   "checked_at": "2026-12-20T07:25:26+08:00",
+   "looks": 2,
+   "errors": [
+    "URLError",
+    "URLError"
+   ],
+   "status": 0,
+   "final_url": "https://github.com/orgs/NOSAI-Federation/discussions/14",
+   "bytes": 0,
+   "door": false,
+   "outcome": "unreachable_this_run",
+   "error": "URLError"
+  },
+  {
+   "url": "https://github.com/phiomegaruntime-rgb/phi-infinity-runtime/blob/530156359d86bb2f248590f34fb367bf0322a47b/docs/validation/M_AIMS_191_clock_2026-12-19.md",
+   "checked_at": "2026-12-20T07:25:26+08:00",
+   "looks": 2,
+   "errors": [
+    "URLError",
+    "URLError"
+   ],
+   "status": 0,
+   "final_url": "https://github.com/phiomegaruntime-rgb/phi-infinity-runtime/blob/530156359d86bb2f248590f34fb367bf0322a47b/docs/validation/M_AIMS_191_clock_2026-12-19.md",
+   "bytes": 0,
+   "door": false,
+   "outcome": "unreachable_this_run",
+   "error": "URLError"
   },
   {
    "url": "https://github.com/radotsvetkov/soma/issues/2",
@@ -904,6 +1009,21 @@
    "outcome": "reached"
   },
   {
+   "url": "https://github.com/trusthandoff/trusthandoff/issues/109",
+   "checked_at": "2026-12-20T07:25:26+08:00",
+   "looks": 2,
+   "errors": [
+    "URLError",
+    "URLError"
+   ],
+   "status": 0,
+   "final_url": "https://github.com/trusthandoff/trusthandoff/issues/109",
+   "bytes": 0,
+   "door": false,
+   "outcome": "unreachable_this_run",
+   "error": "URLError"
+  },
+  {
    "url": "https://github.com/vaaraio/vaara/issues/1034",
    "checked_at": "2026-12-16T16:03:08+00:00",
    "looks": 1,
@@ -915,6 +1035,51 @@
    "outcome": "reached"
   },
   {
+   "url": "https://github.com/vaaraio/vaara/tree/7f70b4880ae7db66a3ccc3de9f8ae8afd5c46cfd/conformance/sep2828",
+   "checked_at": "2026-12-20T07:25:37+08:00",
+   "looks": 2,
+   "errors": [
+    "URLError",
+    "URLError"
+   ],
+   "status": 0,
+   "final_url": "https://github.com/vaaraio/vaara/tree/7f70b4880ae7db66a3ccc3de9f8ae8afd5c46cfd/conformance/sep2828",
+   "bytes": 0,
+   "door": false,
+   "outcome": "unreachable_this_run",
+   "error": "URLError"
+  },
+  {
+   "url": "https://github.com/w3c-cg/agent-identity/pull/8",
+   "checked_at": "2026-12-20T07:25:37+08:00",
+   "looks": 2,
+   "errors": [
+    "URLError",
+    "URLError"
+   ],
+   "status": 0,
+   "final_url": "https://github.com/w3c-cg/agent-identity/pull/8",
+   "bytes": 0,
+   "door": false,
+   "outcome": "unreachable_this_run",
+   "error": "URLError"
+  },
+  {
+   "url": "https://github.com/w3c-cg/ai-agent-protocol/pull/54",
+   "checked_at": "2026-12-20T07:25:37+08:00",
+   "looks": 2,
+   "errors": [
+    "URLError",
+    "URLError"
+   ],
+   "status": 0,
+   "final_url": "https://github.com/w3c-cg/ai-agent-protocol/pull/54",
+   "bytes": 0,
+   "door": false,
+   "outcome": "unreachable_this_run",
+   "error": "URLError"
+  },
+  {
    "url": "https://github.com/w3c-cg/aikr-trust/issues/5",
    "checked_at": "2026-12-16T16:03:08+00:00",
    "looks": 1,
@@ -924,6 +1089,21 @@
    "bytes": 187130,
    "door": false,
    "outcome": "reached"
+  },
+  {
+   "url": "https://github.com/w3c-cg/aikr-trust/pull/21#issuecomment-7798329151",
+   "checked_at": "2026-12-20T07:25:37+08:00",
+   "looks": 2,
+   "errors": [
+    "URLError",
+    "URLError"
+   ],
+   "status": 0,
+   "final_url": "https://github.com/w3c-cg/aikr-trust/pull/21#issuecomment-7798329151",
+   "bytes": 0,
+   "door": false,
+   "outcome": "unreachable_this_run",
+   "error": "URLError"
   },
   {
    "url": "https://github.com/w3c-cg/aikr/pull/35",
@@ -1056,6 +1236,51 @@
    "bytes": 232135,
    "door": false,
    "outcome": "reached"
+  },
+  {
+   "url": "https://github.com/zhaoxinghua09-cell/nosai-attribution-evidence/blob/2369bcb0f7cef3290b4db94ba2ed967acedb1bc8/remora-v12-20261217/remora_v12_recheck.py",
+   "checked_at": "2026-12-20T07:25:37+08:00",
+   "looks": 2,
+   "errors": [
+    "URLError",
+    "URLError"
+   ],
+   "status": 0,
+   "final_url": "https://github.com/zhaoxinghua09-cell/nosai-attribution-evidence/blob/2369bcb0f7cef3290b4db94ba2ed967acedb1bc8/remora-v12-20261217/remora_v12_recheck.py",
+   "bytes": 0,
+   "door": false,
+   "outcome": "unreachable_this_run",
+   "error": "URLError"
+  },
+  {
+   "url": "https://github.com/zhaoxinghua09-cell/nosai-attribution-evidence/blob/8e8a09ca3a2ea46b647b08a2cfa4b555bf369d65/newcomers-20261217/anton_dupkey_check.py",
+   "checked_at": "2026-12-20T07:25:37+08:00",
+   "looks": 2,
+   "errors": [
+    "URLError",
+    "URLError"
+   ],
+   "status": 0,
+   "final_url": "https://github.com/zhaoxinghua09-cell/nosai-attribution-evidence/blob/8e8a09ca3a2ea46b647b08a2cfa4b555bf369d65/newcomers-20261217/anton_dupkey_check.py",
+   "bytes": 0,
+   "door": false,
+   "outcome": "unreachable_this_run",
+   "error": "URLError"
+  },
+  {
+   "url": "https://github.com/zhaoxinghua09-cell/nosai-attribution-evidence/blob/ec9017b51f3c85f549261a79d252445dc82d8a82/newcomers-20261217/hestia_check.py",
+   "checked_at": "2026-12-20T07:25:37+08:00",
+   "looks": 2,
+   "errors": [
+    "URLError",
+    "URLError"
+   ],
+   "status": 0,
+   "final_url": "https://github.com/zhaoxinghua09-cell/nosai-attribution-evidence/blob/ec9017b51f3c85f549261a79d252445dc82d8a82/newcomers-20261217/hestia_check.py",
+   "bytes": 0,
+   "door": false,
+   "outcome": "unreachable_this_run",
+   "error": "URLError"
   },
   {
    "url": "https://github.com/zhaoxinghua09-cell/uibc-core/raw/main/conformance/uibc-conformance-0.5.8.zip",
