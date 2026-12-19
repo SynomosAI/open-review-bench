@@ -1,0 +1,14 @@
+original fresh coverage: expected=('permit', 93); original=('permit', 93); M extension=('permit', 93)
+original fresh exclusion: expected=('block', 0); original=('block', 0); M extension=('block', 0)
+original stale arrival: expected=('indeterminate', 0); original=('indeterminate', 0); M extension=('indeterminate', 0)
+exact boundary inclusive: expected=('permit', 93); original=('permit', 93); M extension=('permit', 93)
+bound proven despite clock error: expected=('permit', 93); original=('permit', 93); M extension=('permit', 93)
+clock error straddles bound: expected=('indeterminate', 0); original=('permit', 93); M extension=('indeterminate', 0)
+clock evidence unavailable: expected=('indeterminate', 0); original=('permit', 93); M extension=('indeterminate', 0)
+same read, improved clock bound: expected=('permit', 93); original=('permit', 93); M extension=('permit', 93)
+future timestamp inconsistent: expected=('indeterminate', 0); original=('permit', 93); M extension=('indeterminate', 0)
+fresh reissue of old underlying state: expected=('indeterminate', 0); original=('permit', 93); M extension=('indeterminate', 0)
+fresh reissue of current underlying state: expected=('permit', 93); original=('permit', 93); M extension=('permit', 93)
+as-of age required but not established: expected=('indeterminate', 0); original=('permit', 93); M extension=('indeterminate', 0)
+Extended cases: original 7/12, reference 12/12
+All added cases are hypothetical model cases; byte counts are model outputs.

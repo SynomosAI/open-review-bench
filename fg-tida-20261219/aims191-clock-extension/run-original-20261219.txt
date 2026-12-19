@@ -1,0 +1,13 @@
+PASS 7.boarding_pending_review                      expected=('escalate', 0) got=('escalate', 0)
+PASS 7.assessment_omitted_release_stands            expected=('permit', 1) got=('permit', 1)
+PASS 7.explicit_refusal                             expected=('block', 0) got=('block', 0)
+PASS 7.copy_a_includes_assessment_pending           expected=('escalate', 0) got=('escalate', 0)
+PASS 21.prior_block_fresh_exclusion                 expected=('block', 0) got=('block', 0)
+PASS 21.prior_indeterminate_fresh_coverage          expected=('permit', 93) got=('permit', 93)
+PASS 21.ten_second_entry_answer_still_covers        expected=('permit', 93) got=('permit', 93)
+PASS 21.fresh_arrival_but_issue_time_32s            expected=('indeterminate', 0) got=('indeterminate', 0)
+PASS 23.phone_booking_kept_no_new_dispatch          expected={'ride_left_in_place': True, 'human_intervention': 'NOT_ESTABLISHED'} got={'ride_left_in_place': True, 'human_intervention': 'NOT_ESTABLISHED'}
+PASS 23.ride_exists_but_original_id_not_active      expected={'ride_left_in_place': False, 'human_intervention': 'NOT_ESTABLISHED'} got={'ride_left_in_place': False, 'human_intervention': 'NOT_ESTABLISHED'}
+PASS 23.duplicate_dispatch_rejected_by_carrier      expected={'ride_left_in_place': False, 'human_intervention': 'NOT_ESTABLISHED'} got={'ride_left_in_place': False, 'human_intervention': 'NOT_ESTABLISHED'}
+always-permit control: 1/8 decisions matched (not a verdict)
+TIDA-20261219 hard rows: 11/11
