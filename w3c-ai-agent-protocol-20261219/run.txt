@@ -1,0 +1,64 @@
+python : test_chain_digests_are_recomputable (test_auditability_examples.AccountabilityRecordTest.test_chain_digests_ar
+e_recomputable) ... ok
+所在位置 行:1 字符: 227
++ ... s\w3c-pr54; $out=python -m unittest discover -s tests -v 2>&1 | Out-S ...
++                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_chain_dige...putable) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_denial_lives_in_decision_record_not_in_receipt (test_auditability_examples.AccountabilityRecordTest.test_denial_li
+ves_in_decision_record_not_in_receipt) ... ok
+test_receipt_binds_settlement_to_action_ref (test_auditability_examples.AccountabilityRecordTest.test_receipt_binds_set
+tlement_to_action_ref) ... ok
+test_records_are_linked_in_authority_order (test_auditability_examples.AccountabilityRecordTest.test_records_are_linked
+_in_authority_order) ... ok
+test_result_class_is_a_closed_outcome_classification (test_auditability_examples.AccountabilityRecordTest.test_result_c
+lass_is_a_closed_outcome_classification) ... ok
+test_action_ref_matches_jcs_sha256 (test_auditability_examples.CorrelationKeyTest.test_action_ref_matches_jcs_sha256) .
+.. ok
+test_canonicalization_is_independent_of_key_order (test_auditability_examples.CorrelationKeyTest.test_canonicalization_
+is_independent_of_key_order) ... ok
+test_timestamp_has_one_exact_millisecond_string_form (test_auditability_examples.CorrelationKeyTest.test_timestamp_has_
+one_exact_millisecond_string_form) ... ok
+test_altering_a_link_breaks_offline_verification (test_auditability_examples.NegativeVectorTest.test_altering_a_link_br
+eaks_offline_verification) ... ok
+test_malformed_evidence_is_rejected (test_auditability_examples.NegativeVectorTest.test_malformed_evidence_is_rejected)
+ ... ok
+test_replayed_presentation_is_rejected (test_auditability_examples.NegativeVectorTest.test_replayed_presentation_is_rej
+ected) ... ok
+test_tampering_breaks_offline_verification (test_auditability_examples.NegativeVectorTest.test_tampering_breaks_offline
+_verification) ... ok
+test_valid_presentation_is_approved (test_auditability_examples.NegativeVectorTest.test_valid_presentation_is_approved)
+ ... ok
+test_valid_signature_but_out_of_scope_is_rejected (test_auditability_examples.NegativeVectorTest.test_valid_signature_b
+ut_out_of_scope_is_rejected) ... ok
+test_all_examples_are_present_and_json_is_valid (test_authorization_document.AuthorizationExamplesTest.test_all_example
+s_are_present_and_json_is_valid) ... ok
+test_assertion_and_access_token_have_distinct_roles (test_authorization_document.AuthorizationExamplesTest.test_asserti
+on_and_access_token_have_distinct_roles) ... ok
+test_assertion_signing_key_is_authorized_and_matches_jwks (test_authorization_document.AuthorizationExamplesTest.test_a
+ssertion_signing_key_is_authorized_and_matches_jwks) ... ok
+test_did_bound_access_token_binds_verified_did_and_dpop_thumbprint (test_authorization_document.AuthorizationExamplesTe
+st.test_did_bound_access_token_binds_verified_did_and_dpop_thumbprint) ... ok
+test_did_fingerprint_matches_ed25519_multikey (test_authorization_document.AuthorizationExamplesTest.test_did_fingerpri
+nt_matches_ed25519_multikey) ... ok
+test_hosted_client_identity_and_profile_are_consistent (test_authorization_document.AuthorizationExamplesTest.test_host
+ed_client_identity_and_profile_are_consistent) ... ok
+test_local_code_redemption_keeps_its_own_client_and_resource (test_authorization_document.AuthorizationExamplesTest.tes
+t_local_code_redemption_keeps_its_own_client_and_resource) ... ok
+test_metadata_digest_covers_exact_example_bytes (test_authorization_document.AuthorizationExamplesTest.test_metadata_di
+gest_covers_exact_example_bytes) ... ok
+test_companion_specs_are_complete_html_documents (test_identity_documents.IdentityDocumentStructureTest.test_companion_
+specs_are_complete_html_documents) ... ok
+test_html_ids_are_unique_within_each_file (test_identity_documents.IdentityDocumentStructureTest.test_html_ids_are_uniq
+ue_within_each_file) ... ok
+test_local_links_resolve (test_identity_documents.IdentityDocumentStructureTest.test_local_links_resolve) ... ok
+test_protocol_keeps_migration_anchors (test_identity_documents.IdentityDocumentStructureTest.test_protocol_keeps_migrat
+ion_anchors) ... ok
+test_section_tags_are_balanced (test_identity_documents.IdentityDocumentStructureTest.test_section_tags_are_balanced) .
+.. ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.026s
+
+OK
