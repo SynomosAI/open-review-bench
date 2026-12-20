@@ -1,5 +1,5 @@
 {
- "commit": "64c33ca69df46c047d9ea16c345a1be3d8d4f56a",
+ "commit": "b778ef18f5b4a725d8fc28220e0aab8a7d2b1875",
  "entries": {
   ".gitattributes": "62d74cb529f59049527238f3fc0ea69139a48a7e",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -361,12 +361,12 @@
   "fg-tida-20261216-itu-replies/connection_decision_check.py": "a59fe3305bdefe6721700e3806cea9a5bef28d6f",
   "fg-tida-20261216-itu-replies/wg2-run.txt": "e99bd582605018e824025e475d2db424492ef04b",
   "fg-tida-20261216-itu-replies/wg2_true_compute_check.py": "63c48f87a40bec867ee1c31e35ffcb01c3f05a0f",
-  "fg-tida-20261216/README.md": "eba04e12e2328927c06f3ff1f6a454ceead8d8f1",
-  "fg-tida-20261216/SHA256SUMS": "795cab5f2829b1cb006e26db0e25cd11c533aad0",
+  "fg-tida-20261216/README.md": "d60c774e56c7cdcaf111468cb5d4f0005c7db40c",
+  "fg-tida-20261216/SHA256SUMS": "71f0b4b5153b2bafe236994117b68b0c6dbe9f1d",
   "fg-tida-20261216/themes-run.txt": "5785e677c74ccdcdf2ab5e1c77b7e6ed1785478d",
   "fg-tida-20261216/themes_stacked_check.py": "877573389acbd3d33594fc579a7d3e72982e2e65",
-  "fg-tida-20261216/wg0-run.txt": "31663b190482dc3dd5a7c4db8b8e552efd87ecf3",
-  "fg-tida-20261216/wg0_hardest_check.py": "8a8c3ea90a99e1339103f8d04b6e8da0bf65ff22",
+  "fg-tida-20261216/wg0-run.txt": "56299b981dbe6d75653822274256d47faa8afcb0",
+  "fg-tida-20261216/wg0_hardest_check.py": "7b9d18ae946cd6c5d12cb63843855314c94e1e0e",
   "fg-tida-20261216/wg2-run.txt": "a8c60670b49d45b7634deccb3e05ff9e9d5ede47",
   "fg-tida-20261216/wg2_entry_check.py": "d7d8e3901ef6ae12efffc23a281dc3c3b37c4375",
   "fg-tida-20261219/README.md": "3c3078dfd964f5e1a4cbaf1ddc04f2fd634d77dd",
@@ -506,12 +506,12 @@
   "outreach_check.py": "6d16e4cf76c2528c97b7fee0d50caab9fee5a505",
   "outward/answer-receipts.jsonl": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
   "outward/answers/690ef959ec4c.json": "64ea63076267bd093b7cb76e4ca1870e7bca78db",
-  "outward/archive-checks.jsonl": "1b782de393af9cc0ed03a32f0a9eeea00170a196",
+  "outward/archive-checks.jsonl": "8cd571eb22f9fee6c35d5ab37a631c88e6d3c3e6",
   "outward/last-probe.json": "fbc4b40102661c822f37a653491bf5f55859a9b2",
   "outward/ledger-dual.txt": "98be29812cdffcd0f5763a717f6b9f8b26f78d97",
   "outward/maintainers-history.json": "0925e0ae1aac38c955d61450c5eb297950fdb1f7",
   "outward/outside-runs.jsonl": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
-  "outward/shipped-archives.jsonl": "9a30897ce5d7837ca58d591b605252a92ed4c6f0",
+  "outward/shipped-archives.jsonl": "d8481a2d3ee11a4804ace6162d0af0d979ffe4a7",
   "outward/surfaces.json": "68e9e869355a2639b0f6db25df65cc28b05cc358",
   "outward_check.py": "7b39418c824d4ead8a8f485227c34d0848ed7aa0",
   "outward_gate.py": "97787c77c29905c7b1b2d097f33ac076b3a83a63",
@@ -534,8 +534,8 @@
   "publish/explain.md": "9e1b52357dc672536b304c97c6e618be45757cfa",
   "publish/freeze.py": "c4bca45bbccf15ce10b6e55660ffd7b3c11fbb67",
   "publish/freeze_api.py": "8252cc5879e17fc0693d325220bc6be33f7ff35e",
-  "publish/inventory.json": "3c873de5a544603abfcd864f3aafb36081a4c566",
-  "publish/ledger.jsonl": "65d8806bcff3e599aa0bfe1d4cadbba7fe01bd8f",
+  "publish/inventory.json": "de8f19fc2b30b5f3a811d79a82e780f267476729",
+  "publish/ledger.jsonl": "05b1827fdb5ff7244cd97077c03ae71144ff6da0",
   "publish/manifest.py": "12114a8fe52d36451dd6e730ea85e01b28201b3e",
   "publish/ownership.json": "192d38936bd61356f6385ef8975dbe9f4c2b8a51",
   "publish/release-loop.json": "9155b8a66275a6f9cea0e0a92063f489199a7478",
@@ -849,13 +849,13 @@
   "zh_drift.py": "d9c0931c3ffcb5042de4c4ef5ec5cb8b6242ba56"
  },
  "files": 846,
- "note": "census v329 after outward receipt refresh",
+ "note": "uc65: 13 rows from Venkat Chintha added to wg0_hardest_check (WG0 53/53); README/SHA256SUMS/wg0-run updated",
  "previous": {
-  "blob": "3c873de5a544603abfcd864f3aafb36081a4c566",
-  "commit": "64c33ca69df46c047d9ea16c345a1be3d8d4f56a"
+  "blob": "de8f19fc2b30b5f3a811d79a82e780f267476729",
+  "commit": "b778ef18f5b4a725d8fc28220e0aab8a7d2b1875"
  },
  "ref": "main",
  "repo": "SynomosAI/open-review-bench",
- "tree": "f3b547ca2a406fe39e38b40a4ac18af581c74376",
- "version": 329
+ "tree": "e573f6e211063e0e05f7a1b90411b9f88c89e85f",
+ "version": 330
 }
