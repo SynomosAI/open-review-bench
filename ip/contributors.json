@@ -14,6 +14,17 @@
    "holder": "steven-zhao"
   },
   {
+   "name": "zhaoxinghua09-cell",
+   "emails": [
+    "zhaoxinghua09-cell@users.noreply.github.com"
+   ],
+   "role": "GitHub account of the same author and maintainer (not a separate contributor)",
+   "assignment": "remediation commits authored through the maintainer's GitHub account; same holder as Steven Zhao",
+   "terms": "same holder as Steven Zhao; no separate copyright claim",
+   "since": "2026-12-20",
+   "holder": "steven-zhao"
+  },
+  {
    "name": "SynomosAI",
    "emails": [
     "bench@synomos.ai"

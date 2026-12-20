@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 279,
+  "count": 282,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -37,6 +37,9 @@
    "TRY.md",
    "TRY.zh-CN.md",
    "VALUE.md",
+   "acceptance_history/2026-12-13_49083047855/acceptance_report.md",
+   "acceptance_history/2026-12-20_50610311132/acceptance_report.md",
+   "acceptance_history/README.md",
    "acceptance_report.md",
    "adoption_ledger.md",
    "aikr-trust-kr-check/README.md",
@@ -285,9 +288,9 @@
   ]
  },
  "urls": {
-  "count": 147,
+  "count": 148,
   "by_domain": {
-   "github.com": 82,
+   "github.com": 83,
    "github-com.translate.goog": 13,
    "raw.githubusercontent.com": 5,
    "www.legislation.gov.uk": 5,
@@ -458,6 +461,9 @@
     "kit/RUN_STRANGER.md",
     "kit/RUN_STRANGER.zh-CN.md",
     "spec/sources/v1.0.md"
+   ],
+   "https://github.com/SynomosAI/open-review-bench/actions/runs/50610311132": [
+    "acceptance_history/README.md"
    ],
    "https://github.com/SynomosAI/open-review-bench/blob/a6644c742a81abcc5707ceef4c003b581e37f537/fg-tida-20261219/hard_rows_check.py": [
     "fg-tida-20261219/aims191-clock-extension/README.md"
@@ -842,13 +848,16 @@
   }
  },
  "commands": {
-  "count": 134,
+  "count": 135,
   "items": {
    "acceptance.py --ci --out-dir": [
     "START.md"
    ],
    "audit.py --check": [
     "START.md"
+   ],
+   "binding/binding.py --report --structure-only": [
+    "acceptance_history/README.md"
    ],
    "cite/cite.py --anchor": [
     "docs/cite.md",
