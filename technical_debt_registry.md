@@ -90,6 +90,9 @@ What this bench owes, who would pay it, and when someone will look again. Every 
 | DEBT-MOD-SIX-VALUE-CHECK | no requirement names this part; it is in the tree and in no promise | a part nobody asked for is a part nobody will notice breaking | write the requirement that names it, or fold it into a module that has one | 2027-03-01 | module |
 | DEBT-MOD-FG-TIDA-20261216-ITU-REPLIES | no requirement names this part; it is in the tree and in no promise | a part nobody asked for is a part nobody will notice breaking | write the requirement that names it, or fold it into a module that has one | 2027-03-01 | module |
 | DEBT-MOD-STACKED-HALT-CHECK | no requirement names this part; it is in the tree and in no promise | a part nobody asked for is a part nobody will notice breaking | write the requirement that names it, or fold it into a module that has one | 2027-03-01 | module |
+| DEBT-MOD-FG-TIDA-20261219 | no requirement names this part; it is in the tree and in no promise | a part nobody asked for is a part nobody will notice breaking | write the requirement that names it, or fold it into a module that has one | 2027-03-01 | module |
+| DEBT-MOD-W3C-AGENT-IDENTITY-20261219 | no requirement names this part; it is in the tree and in no promise | a part nobody asked for is a part nobody will notice breaking | write the requirement that names it, or fold it into a module that has one | 2027-03-01 | module |
+| DEBT-MOD-W3C-AI-AGENT-PROTOCOL-20261219 | no requirement names this part; it is in the tree and in no promise | a part nobody asked for is a part nobody will notice breaking | write the requirement that names it, or fold it into a module that has one | 2027-03-01 | module |
 
 ## Why the uncovered modules are on this page rather than absent from it
 

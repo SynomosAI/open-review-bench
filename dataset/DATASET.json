@@ -24,11 +24,11 @@
  ],
  "license": "the tables repeat the repository's records; the licence is the repository's",
  "reuse": {
-  "outside_receipts": 13
+  "outside_receipts": 23
  },
  "schema": "orb-dataset/1",
  "source": {
-  "commit": "cb7f962e9b82cfda1b20ca3e67c2a951f04726bf",
+  "commit": "cd772222aa9de1e1192eb83b2c4c2f0cc6e4425e",
   "run": null,
   "stations": 73
  },
