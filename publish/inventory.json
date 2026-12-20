@@ -1,5 +1,5 @@
 {
- "commit": "d0f615b448027f5b744a9431b5aa40132edd239d",
+ "commit": "64c33ca69df46c047d9ea16c345a1be3d8d4f56a",
  "entries": {
   ".gitattributes": "62d74cb529f59049527238f3fc0ea69139a48a7e",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -506,12 +506,12 @@
   "outreach_check.py": "6d16e4cf76c2528c97b7fee0d50caab9fee5a505",
   "outward/answer-receipts.jsonl": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
   "outward/answers/690ef959ec4c.json": "64ea63076267bd093b7cb76e4ca1870e7bca78db",
-  "outward/archive-checks.jsonl": "a284021ab505dcb370ff7a704381030c8c16cc02",
-  "outward/last-probe.json": "6b2e74729f6022a6abfd590dcf43036583918b0a",
+  "outward/archive-checks.jsonl": "1b782de393af9cc0ed03a32f0a9eeea00170a196",
+  "outward/last-probe.json": "fbc4b40102661c822f37a653491bf5f55859a9b2",
   "outward/ledger-dual.txt": "98be29812cdffcd0f5763a717f6b9f8b26f78d97",
   "outward/maintainers-history.json": "0925e0ae1aac38c955d61450c5eb297950fdb1f7",
   "outward/outside-runs.jsonl": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
-  "outward/shipped-archives.jsonl": "743f8c7cf71c15c60d6375771e5e50ac4bdcdfc6",
+  "outward/shipped-archives.jsonl": "9a30897ce5d7837ca58d591b605252a92ed4c6f0",
   "outward/surfaces.json": "68e9e869355a2639b0f6db25df65cc28b05cc358",
   "outward_check.py": "7b39418c824d4ead8a8f485227c34d0848ed7aa0",
   "outward_gate.py": "97787c77c29905c7b1b2d097f33ac076b3a83a63",
@@ -534,8 +534,8 @@
   "publish/explain.md": "9e1b52357dc672536b304c97c6e618be45757cfa",
   "publish/freeze.py": "c4bca45bbccf15ce10b6e55660ffd7b3c11fbb67",
   "publish/freeze_api.py": "8252cc5879e17fc0693d325220bc6be33f7ff35e",
-  "publish/inventory.json": "a793273549169b07bf45c439421da568629aac5b",
-  "publish/ledger.jsonl": "7a5648b849f35fd429701c03eedcbae886de823e",
+  "publish/inventory.json": "3c873de5a544603abfcd864f3aafb36081a4c566",
+  "publish/ledger.jsonl": "65d8806bcff3e599aa0bfe1d4cadbba7fe01bd8f",
   "publish/manifest.py": "12114a8fe52d36451dd6e730ea85e01b28201b3e",
   "publish/ownership.json": "192d38936bd61356f6385ef8975dbe9f4c2b8a51",
   "publish/release-loop.json": "9155b8a66275a6f9cea0e0a92063f489199a7478",
@@ -849,13 +849,13 @@
   "zh_drift.py": "d9c0931c3ffcb5042de4c4ef5ec5cb8b6242ba56"
  },
  "files": 846,
- "note": "census v328 after registering acceptance_history lifecycle stage",
+ "note": "census v329 after outward receipt refresh",
  "previous": {
-  "blob": "a793273549169b07bf45c439421da568629aac5b",
-  "commit": "d0f615b448027f5b744a9431b5aa40132edd239d"
+  "blob": "3c873de5a544603abfcd864f3aafb36081a4c566",
+  "commit": "64c33ca69df46c047d9ea16c345a1be3d8d4f56a"
  },
  "ref": "main",
  "repo": "SynomosAI/open-review-bench",
- "tree": "838d52c18fa5779f97047ad5473a38ba511a59bd",
- "version": 328
+ "tree": "f3b547ca2a406fe39e38b40a4ac18af581c74376",
+ "version": 329
 }
