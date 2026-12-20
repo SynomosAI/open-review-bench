@@ -24,6 +24,14 @@
       "used_by": "release/stamp.py and offline_verifier/verify.py, to parse an RFC 3161 timestamp token and read the CMS signed attributes out of it",
       "vendored": false,
       "exit": "without it the offline verifier refuses to call the timestamp checked and says so in words, rather than passing a token it cannot read"
+    },
+    {
+      "name": "attenu-guard",
+      "constraint": "==0.23.0",
+      "licence": "Apache-2.0",
+      "used_by": "interop/wimse_upstream_check.py (WIMSE draft -02 upstream vectors plus the reference verifier); zero runtime dependencies",
+      "vendored": false,
+      "exit": "skip the upstream vector family only; ORB's own seven chains are unaffected and stay ABSENT"
     }
   ]
 }
