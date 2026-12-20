@@ -1,0 +1,16 @@
+{
+  "id": 50610311132,
+  "run_number": 2249,
+  "name": "selftest",
+  "workflow_id": 436558884,
+  "event": "push",
+  "status": "completed",
+  "conclusion": "success",
+  "head_sha": "3512922699ec908596ec622c3c61654188cc9601",
+  "head_branch": "main",
+  "run_started_at": "2026-12-20T09:56:32Z",
+  "updated_at": "2026-12-20T09:57:40Z",
+  "html_url": "https://github.com/SynomosAI/open-review-bench/actions/runs/50610311132",
+  "source_log_sha256": "d8b616d4ebd6fd8b2f8af89713750acb15ee7bbf2f861f6bff1be0e5a72c0352",
+  "source_log_note": "gh run view 50610311132 --log; UTF-16LE with ANSI and runner decorations; normalized by stripping the job/step prefix before stations/carry.py"
+}
