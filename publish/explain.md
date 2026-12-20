@@ -31,7 +31,7 @@ characters below are enough for git, and the ledger line is in the tree at that 
 
 ## Every commit the log shows naming no round
 
-310 commits in the log name no round in a footer or in their subject. Each line is the derivation
+232 commits in the log name no round in a footer or in their subject. Each line is the derivation
 of one of them:
 
 | commit | subject | placed in | before | after | why |
@@ -268,86 +268,8 @@ of one of them:
 | `3cdcf2643e3f` | Merge pull request #71 from SynomosAI/round/seats-two-pass | not placed | v265 (round 2026) at `b4a4b80288bc` | v266 (round 87) at `4b10873e1839` | the ledger's round numbers go backwards at v266 |
 | `3ad37e3e9ecc` | #72 docs(receipt): 61/71 is not a failure | not placed | v265 (round 2026) at `b4a4b80288bc` | v266 (round 87) at `4b10873e1839` | the ledger's round numbers go backwards at v266 |
 | `45eba6b2fb8a` | #73 docs: START.md single entry page | not placed | v265 (round 2026) at `b4a4b80288bc` | v266 (round 87) at `4b10873e1839` | the ledger's round numbers go backwards at v266 |
-| `6709fdda9cef` | record: issue #74 | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `716d91d014f1` | fix(env): name missing declared dependencies before the count | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `fca947d69bb6` | Merge pull request #75 from SynomosAI/fix/env-deps-status-20261214 | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `c08278247be6` | Add Ezell delegation NEG checker (WIMSE interop) | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `3f0f57f2ebe6` | Merge pull request #76 from SynomosAI/ezell-delegation-check-20261214 | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `d96c492e4624` | record: issue #77 | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `840a70d9fa5d` | record: issue #78 | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `65eedb26b4ae` | Add Luna/AIMS-11 and Memory UC-10 receiver checker | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `b0b8d8ae44b2` | Merge pull request #79 from SynomosAI/luna-aims-uc10-check-20261215 | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `b9dbb045ad30` | Add trust-anchor verdict checker for hash-envelope receipts | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `f58d101d10c6` | Merge pull request #80 from SynomosAI/orie-trust-anchor-check-20261215 | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `e7ba442c1f79` | Add six-value receiver profile vectors | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `56bb4aa7cc15` | Merge pull request #81 from SynomosAI/six-value-check-20261215 | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `326d6e0112ad` | Add pinned FG-TIDA thread scenario checks and run records | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `1a4527296afc` | Merge pull request #82 from SynomosAI/fg-tida-reports-20261216 | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `79528f59952b` | fix: register the 2026-12-15 checkers and re-render derived files (#83) | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `e57dda366b89` | fix: freeze ledger line records the day the freeze is taken, not 2026... | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `77c207ea0c89` | fix: re-bind R81 to the freeze date fix and re-render (#85) | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `0186f1871fc9` | freeze: census v310, 813 files at 77c207ea | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `0a3f864b9501` | Merge pull request #86 from SynomosAI/freeze/v310-20261216 | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `8e7cedb8b48b` | stacked-halt: checker + vectors for mid-task halt conformance cases (... | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `2cc5b312ae2d` | Add pinned FG-TIDA ITU reply checkers (themes#29, WG2#20 correction) | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `809e0377291b` | Merge pull request #88 from SynomosAI/fg-tida-itu-replies-20261216 | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `805b8db97293` | Merge pull request #87 from SynomosAI/stacked-halt-check-20261216 | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `831e1a6a6ae1` | Report wall: register outside rerun receipts, auto-render counts | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `91cbd12737f4` | Merge pull request #90 from SynomosAI/report-wall-20261216 | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `d1e61083fa86` | fix: register 2026-12-16 checkers and receipts, re-render derived files | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `d0f22cb7a810` | freeze: census v311, 821 files at d1e61083 | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `adb0b955e26b` | Merge pull request #92 from SynomosAI/freeze-v311-20261216 | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `1202ba44279b` | Update integrated-run.yml | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `69360c7948cb` | Update record-issue.yml | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `6e7aa690a7e3` | freeze: census v312, 821 files at 69360c79 | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `40c329189d9e` | Merge pull request #93 from SynomosAI/workflow-20261216 | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `24cc9e2daa4b` | fix: registry entries are not claim reviews; refresh outward probe | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `42cd72ecb9cf` | freeze: census v313, 821 files at 24cc9e2d | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `9593e5d7b8ea` | Merge pull request #94 from SynomosAI/ci-green-20261216 | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `1fb47f654436` | Report wall: register Hernan Capucci outside rerun | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `1fa7ddfd174b` | freeze: census v314, 821 files at 1fb47f65 | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `cb7f962e9b82` | Merge pull request #101 from SynomosAI/hernan-wall-20261216 | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `acc1fced468f` | fix: re-bind R2, register RC-0025, refresh outward declaration and de... | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `9dd33c00bddc` | freeze: census v315, 821 files at acc1fced | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `8eba48591846` | record: ship ORB-v315.zip archive check | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `c4816ffe0b78` | Merge pull request #102 from SynomosAI/ci-fix-20261216 | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `9a44f21fba6e` | report wall: register ChatGPT via Owen outside rerun 30/30 (email rec... | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `74692fc46d6e` | freeze: census v316, 821 files at 9a44f21f | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `2b6ede74d2a4` | Merge pull request #104 from SynomosAI/chatgpt-wall-20261217 | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `5d70a530462b` | archive v316 ship + aeoess wall receipt | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `c86d744e7f1d` | freeze: census v317, 821 files at 5d70a530 | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `63a7ce439962` | archive record: ORB-v317 shipped, census v317 current | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `3d55410c7ba3` | freeze v317 correction: exempt entries at named commit | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `f12d2619be68` | Merge pull request #105 from SynomosAI/archive-v316-aeoess-20261217 | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `2d75492d7764` | wall 16 Faruk receipt Owen filer | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `98c59faa0356` | freeze census v318 wall 16 | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `33ed4a39cd03` | wall 17 Luna receipt | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `4a65bbe70bc0` | freeze v319 wall17 | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `0f09f4f6aece` | wall 18 Anton dupkey | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `ca31fd8a054f` | freeze v320 wall18 | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `91d2b5af4ff7` | wall 21 vaara remora hestia | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `8df57103aa8d` | freeze v321 wall21 | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `14022c96796c` | wall 22 trusthandoff | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `a800d5a7d4c8` | freeze v322 wall22 | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `89b87fd27c5c` | hestia wall correction | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `e574eaddc854` | freeze v323 | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `204c9ceea89c` | Merge pull request #106 from SynomosAI/archive-v316-aeoess-20261217 | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `d6a2e9a64886` | record: issue #107 | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `a64b1f4ef6ad` | record: issue #108 | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `b17c8a122355` | ezell checker: add BND-03 refresh timeout / still-too-old companions | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `b99abbe7b010` | Merge pull request #109 from SynomosAI/ezell-bnd03-two-cases-20261219 | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `a6644c742a81` | fg-tida 2026-12-19: transcription of three proposed D5 rows (11/11) | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `ccbde77266c7` | Merge pull request #110 from SynomosAI/fg-tida-20261219-hard-rows | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `1654333d231c` | w3c agent-identity #8: delegation-continuity 34/34 run record | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `c1a81b6b335b` | Merge pull request #111 from SynomosAI/w3c-agent-identity-20261219 | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `5c3ffd74cda0` | w3c ai-agent-protocol #54: 27-test auditability run record | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `a4ffe558aa8a` | Merge pull request #112 from SynomosAI/w3c-ai-agent-protocol-20261219 | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `526336c45d4b` | fg-tida/AIMS 191: add optional clock-uncertainty extension with credit | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `72d8d411344e` | Merge pull request #113 from SynomosAI/fg-tida-20261219-clock-extension | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `8e01aa746fe1` | docs(four-value): note the v1.3 per-gate record and validity window | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
-| `0840b6404884` | Merge pull request #115 from SynomosAI/lgd-v13-additions | not placed | v309 (round 113) at `ec25bba0d1d5` | -- | no census has frozen this commit: it is at the open end |
 
-**165 of 310 are placed, 145 are refused with the interval they fell in.** The refusals are the honest
+**165 of 232 are placed, 67 are refused with the interval they fell in.** The refusals are the honest
 part: these commits sit in spans where the ledger names no round, and the page says so on the line
 rather than averaging them into a number. What each one is missing is written out below, because a
 refusal nobody can act on is the same as a number nobody can check.
@@ -425,84 +347,6 @@ does not exist, and the sentence that would have to be added to make it exist:
 - `3cdcf2643e3f` (Merge pull request #71 from SynomosAI/round/seats-tw) -- rounds 2026 and 87 are both marked and no round is missing between them, so the pair exists and the reading above should have placed it -- this line is a defect, not a limit
 - `3ad37e3e9ecc` (#72 docs(receipt): 61/71 is not a failure) -- rounds 2026 and 87 are both marked and no round is missing between them, so the pair exists and the reading above should have placed it -- this line is a defect, not a limit
 - `45eba6b2fb8a` (#73 docs: START.md single entry page) -- rounds 2026 and 87 are both marked and no round is missing between them, so the pair exists and the reading above should have placed it -- this line is a defect, not a limit
-- `6709fdda9cef` (record: issue #74) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `716d91d014f1` (fix(env): name missing declared dependencies before ) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `fca947d69bb6` (Merge pull request #75 from SynomosAI/fix/env-deps-s) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `c08278247be6` (Add Ezell delegation NEG checker (WIMSE interop)) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `3f0f57f2ebe6` (Merge pull request #76 from SynomosAI/ezell-delegati) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `d96c492e4624` (record: issue #77) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `840a70d9fa5d` (record: issue #78) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `65eedb26b4ae` (Add Luna/AIMS-11 and Memory UC-10 receiver checker) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `b0b8d8ae44b2` (Merge pull request #79 from SynomosAI/luna-aims-uc10) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `b9dbb045ad30` (Add trust-anchor verdict checker for hash-envelope r) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `f58d101d10c6` (Merge pull request #80 from SynomosAI/orie-trust-anc) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `e7ba442c1f79` (Add six-value receiver profile vectors) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `56bb4aa7cc15` (Merge pull request #81 from SynomosAI/six-value-chec) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `326d6e0112ad` (Add pinned FG-TIDA thread scenario checks and run re) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `1a4527296afc` (Merge pull request #82 from SynomosAI/fg-tida-report) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `79528f59952b` (fix: register the 2026-12-15 checkers and re-render ) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `e57dda366b89` (fix: freeze ledger line records the day the freeze i) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `77c207ea0c89` (fix: re-bind R81 to the freeze date fix and re-rende) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `0186f1871fc9` (freeze: census v310, 813 files at 77c207ea) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `0a3f864b9501` (Merge pull request #86 from SynomosAI/freeze/v310-20) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `8e7cedb8b48b` (stacked-halt: checker + vectors for mid-task halt co) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `2cc5b312ae2d` (Add pinned FG-TIDA ITU reply checkers (themes#29, WG) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `809e0377291b` (Merge pull request #88 from SynomosAI/fg-tida-itu-re) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `805b8db97293` (Merge pull request #87 from SynomosAI/stacked-halt-c) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `831e1a6a6ae1` (Report wall: register outside rerun receipts, auto-r) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `91cbd12737f4` (Merge pull request #90 from SynomosAI/report-wall-20) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `d1e61083fa86` (fix: register 2026-12-16 checkers and receipts, re-r) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `d0f22cb7a810` (freeze: census v311, 821 files at d1e61083) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `adb0b955e26b` (Merge pull request #92 from SynomosAI/freeze-v311-20) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `1202ba44279b` (Update integrated-run.yml) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `69360c7948cb` (Update record-issue.yml) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `6e7aa690a7e3` (freeze: census v312, 821 files at 69360c79) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `40c329189d9e` (Merge pull request #93 from SynomosAI/workflow-20261) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `24cc9e2daa4b` (fix: registry entries are not claim reviews; refresh) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `42cd72ecb9cf` (freeze: census v313, 821 files at 24cc9e2d) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `9593e5d7b8ea` (Merge pull request #94 from SynomosAI/ci-green-20261) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `1fb47f654436` (Report wall: register Hernan Capucci outside rerun) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `1fa7ddfd174b` (freeze: census v314, 821 files at 1fb47f65) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `cb7f962e9b82` (Merge pull request #101 from SynomosAI/hernan-wall-2) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `acc1fced468f` (fix: re-bind R2, register RC-0025, refresh outward d) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `9dd33c00bddc` (freeze: census v315, 821 files at acc1fced) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `8eba48591846` (record: ship ORB-v315.zip archive check) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `c4816ffe0b78` (Merge pull request #102 from SynomosAI/ci-fix-202612) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `9a44f21fba6e` (report wall: register ChatGPT via Owen outside rerun) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `74692fc46d6e` (freeze: census v316, 821 files at 9a44f21f) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `2b6ede74d2a4` (Merge pull request #104 from SynomosAI/chatgpt-wall-) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `5d70a530462b` (archive v316 ship + aeoess wall receipt) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `c86d744e7f1d` (freeze: census v317, 821 files at 5d70a530) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `63a7ce439962` (archive record: ORB-v317 shipped, census v317 curren) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `3d55410c7ba3` (freeze v317 correction: exempt entries at named comm) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `f12d2619be68` (Merge pull request #105 from SynomosAI/archive-v316-) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `2d75492d7764` (wall 16 Faruk receipt Owen filer) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `98c59faa0356` (freeze census v318 wall 16) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `33ed4a39cd03` (wall 17 Luna receipt) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `4a65bbe70bc0` (freeze v319 wall17) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `0f09f4f6aece` (wall 18 Anton dupkey) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `ca31fd8a054f` (freeze v320 wall18) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `91d2b5af4ff7` (wall 21 vaara remora hestia) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `8df57103aa8d` (freeze v321 wall21) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `14022c96796c` (wall 22 trusthandoff) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `a800d5a7d4c8` (freeze v322 wall22) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `89b87fd27c5c` (hestia wall correction) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `e574eaddc854` (freeze v323) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `204c9ceea89c` (Merge pull request #106 from SynomosAI/archive-v316-) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `d6a2e9a64886` (record: issue #107) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `a64b1f4ef6ad` (record: issue #108) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `b17c8a122355` (ezell checker: add BND-03 refresh timeout / still-to) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `b99abbe7b010` (Merge pull request #109 from SynomosAI/ezell-bnd03-t) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `a6644c742a81` (fg-tida 2026-12-19: transcription of three proposed ) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `ccbde77266c7` (Merge pull request #110 from SynomosAI/fg-tida-20261) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `1654333d231c` (w3c agent-identity #8: delegation-continuity 34/34 r) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `c1a81b6b335b` (Merge pull request #111 from SynomosAI/w3c-agent-ide) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `5c3ffd74cda0` (w3c ai-agent-protocol #54: 27-test auditability run ) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `a4ffe558aa8a` (Merge pull request #112 from SynomosAI/w3c-ai-agent-) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `526336c45d4b` (fg-tida/AIMS 191: add optional clock-uncertainty ext) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `72d8d411344e` (Merge pull request #113 from SynomosAI/fg-tida-20261) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `8e01aa746fe1` (docs(four-value): note the v1.3 per-gate record and ) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
-- `0840b6404884` (Merge pull request #115 from SynomosAI/lgd-v13-addit) -- no census has frozen it: it sits at the open end, and the census that closes this round is the sentence it is waiting for
 
 ## What this page cannot tell you
 
