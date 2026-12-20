@@ -28,15 +28,20 @@ python3 wg0_hardest_check.py
 python3 themes_stacked_check.py
 ```
 
-Recorded run: 2026-12-16, Linux x86_64, Python 3.12.3, same-operator,
+Recorded run: 2026-12-16 (uc90/uc87/uc75 rows), Linux x86_64, Python 3.12.3, same-operator,
 each checker run twice with byte-identical output; outputs saved as
 `wg2-run.txt`, `wg0-run.txt`, `themes-run.txt` and re-verified against a
 fresh double run before publication. File hashes are in `SHA256SUMS`.
 
 Results: WG2 49/49 (always-allow control 6/49, boolean-collapse control
-23/49, six named defective variants each fail their row); WG0 40/40
-(always-allow 4/40, signature-only 4/40, boolean-collapse 18/40,
-permissive-missing 28/40); themes 21/21 (always-allow 3/21).
+23/49, six named defective variants each fail their row); WG0 53/53
+(always-allow 5/53, signature-only 5/53, boolean-collapse 24/53,
+permissive-missing 37/53); themes 21/21 (always-allow 3/21).
+
+2026-12-20: 13 `uc65` rows added from Venkat Chintha's email (built from the public
+use case 65 text, Requirements 1-6 and the mandates table; four parts named in our
+reply plus the negative control). Run 2026-12-20, Python 3.13, Windows; rc=0, 53/53.
+The previous 40/40 counts were for the 2026-12-16 set of 40 rows.
 
 ## Per-thread map
 
@@ -52,6 +57,7 @@ permissive-missing 28/40); themes 21/21 (always-allow 3/21).
 | fg-tida-wg0/use-cases#90 | wg0 `uc90` 14/14 | https://github.com/fg-tida-wg0/use-cases/issues/90#issuecomment-7752549611 |
 | fg-tida-wg0/use-cases#87 | wg0 `uc87` 14/14 | https://github.com/fg-tida-wg0/use-cases/issues/87#issuecomment-7753235214 |
 | fg-tida-wg0/use-cases#75 | wg0 `uc75` 12/12 | https://github.com/fg-tida-wg0/use-cases/issues/75#issuecomment-7753308765 |
+| fg-tida-wg0/use-cases#65 | wg0 `uc65` 13/13 | rows from Venkat Chintha (email, 2026-12-20); comment to be posted |
 
 Note: `themes_stacked_check.py` also contains `60_*` rows for
 FG-TIDA/themes#60. No comment was posted there; those rows are included

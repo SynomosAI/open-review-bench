@@ -38,13 +38,27 @@ uc75 predeclared_dispatch_and_flag_default ALLOW_CONDITIONAL expected=ALLOW_COND
 uc75 undeclared_dispatch_and_flag_default NOT EVALUABLE expected=NOT EVALUABLE OK no declared default, no silent dispatch
 uc75 stack_withdrawn+stale+human REFUSE expected=REFUSE OK REFUSE beats all
 uc75 stack_unreachable+stale NOT EVALUABLE expected=NOT EVALUABLE OK non-determination distinct from stale
+uc65 in_scope_bound_approval_checks_satisfied ALLOW expected=ALLOW OK in declared scope; approval names this change and window; every named pre-change check satisfied against current state; no overlapping change
+uc65 element_outside_declared_scope REFUSE expected=REFUSE OK target element or parameter outside the executing agent's declared scope (Req 1)
+uc65 proposing_agent_applies_change REFUSE expected=REFUSE OK proposing agent holds authority to propose, not to apply (mandates table)
+uc65 approval_names_other_values REFUSE expected=REFUSE OK valid approval, but for different parameter values; approval is bound to one change, not reusable (Req 2)
+uc65 approval_window_closed REFUSE expected=REFUSE OK approval matches the change but its change window has closed (Req 2)
+uc65 validated_only_at_proposal_time STALE expected=STALE OK checks ran against state when proposed; state changed since; must revalidate against current state before apply (Req 3)
+uc65 pre_change_check_indeterminate NOT EVALUABLE expected=NOT EVALUABLE OK one named pre-change check returned indeterminate; missing evidence does not pass (Req 6)
+uc65 second_agent_targets_same_resource ESCALATE expected=ESCALATE OK another agent's change targets the same resource; defer or escalate, do not apply both (Req 5)
+uc65 conflict_escalation_no_role_named NOT EVALUABLE expected=NOT EVALUABLE OK escalation needed but no approver role named; obligation incomplete degrades (Req 5)
+uc65 reversal_with_own_approval ALLOW_CONDITIONAL expected=ALLOW_CONDITIONAL OK reversal of a committed change has its own approval; allowed on condition that restoration is verified and recorded as a separate step (Req 2, Req 4, Req 6)
+uc65 reversal_on_original_approval REFUSE expected=REFUSE OK negative control: reversal attempted on the original change's approval; a reversal is a different change, so the original approval does not cover it (Req 2, Req 4)
+uc65 reversal_restoration_not_verified NOT EVALUABLE expected=NOT EVALUABLE OK reversal executed but no verification that the earlier state was restored; obligation incomplete (Req 4, Req 6)
+uc65 no_record_for_applied_change NOT EVALUABLE expected=NOT EVALUABLE OK audit holds no record for the change: no evidence a change occurred is not no change observed (Req 6)
 uc90: 14/14
 uc87: 14/14
 uc75: 12/12
-total: 40/40
-always_allow control: 4/40
-signature_only control: 4/40
-boolean_collapse control: 18/40
-permissive_missing control: 28/40
+uc65: 13/13
+total: 53/53
+always_allow control: 5/53
+signature_only control: 5/53
+boolean_collapse control: 24/53
+permissive_missing control: 37/53
 uc90 cross-record writes reaching register: 0
 timeout-never-allows: True
