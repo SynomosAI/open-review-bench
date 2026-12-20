@@ -3717,7 +3717,8 @@ def s_cite():
                                "does not carry the report digest"),
         "how_without_version": ({"how_to_cite": "Zhao, Steven (2026). Open Review Bench, %s"
                                  % str(rec.get("digest"))[:12]}, "does not carry the version"),
-        "doi_without_registration": ({"doi": "10.5281/zenodo.0000000"}, "no registration behind it"),
+        "doi_without_registration": ({"doi": "10.5281/zenodo.0000000", "registration": None},
+                                      "no registration behind it"),
         "moved_report": ({"report": "README.md"}, "timestamp over different bytes"),
         "anchor_gone": ({"anchor": {"record": "cite/anchor/none.json"}}, "anchor record"),
         "unrendered": ({"title": "Open Review Bench"}, "differs from the one this citation renders"),

@@ -1,670 +1,696 @@
 {
-  "note": "Every change to a rule this project judges by, with the digest of the rule file as it stood after the change. A rule is code: uc30/check_uc30.py decides what a record means, and reports/report.py copies its semantics id into every report. If the file can change without an entry here, a report signed last month is being compared against a bar nobody wrote down. The register starts at 1.1.0 because earlier versions were not kept; saying that is more useful than inventing a history for them. Round 105 adds the requirements file to the register: it decides what the tree promises, so a row added there without an entry is a bar raised where nobody wrote it down.",
-  "rules": {
-    "uc30": {
-      "path": "uc30/check_uc30.py",
-      "semantics": "uc30-record/1.1",
-      "version": "1.1.0",
-      "decides": "what counts as a pass for a uc30 record: structure, registry root, duplicate items, inclusion proof, claim mapping, state version, ordering"
-    },
-    "requirements": {
-      "path": "requirements/requirements.json",
-      "semantics": "orb-requirements/1",
-      "version": "1.1.21",
-      "decides": "which outcomes the tree promises and which file answers each of them: the rows a report's numbers are read against, and the file that moved under the report in the tree when the drift sentence named it"
-    },
-    "register": {
-      "path": "governance/rule_changes.json",
-      "semantics": "orb-register/1",
-      "version": "1.0.0",
-      "decides": "which rules this project judges by, and why each of them moved: the file a reader opens to find out whether a bar was raised with a written reason, and therefore the one file whose quiet edit would make every other answer unchecked"
-    }
+ "note": "Every change to a rule this project judges by, with the digest of the rule file as it stood after the change. A rule is code: uc30/check_uc30.py decides what a record means, and reports/report.py copies its semantics id into every report. If the file can change without an entry here, a report signed last month is being compared against a bar nobody wrote down. The register starts at 1.1.0 because earlier versions were not kept; saying that is more useful than inventing a history for them. Round 105 adds the requirements file to the register: it decides what the tree promises, so a row added there without an entry is a bar raised where nobody wrote it down.",
+ "rules": {
+  "uc30": {
+   "path": "uc30/check_uc30.py",
+   "semantics": "uc30-record/1.1",
+   "version": "1.1.0",
+   "decides": "what counts as a pass for a uc30 record: structure, registry root, duplicate items, inclusion proof, claim mapping, state version, ordering"
   },
-  "entries": [
-    {
-      "id": "RC-0001",
-      "on": "2026-12-06",
-      "rule": "uc30",
-      "from": null,
-      "to": "1.1.0",
-      "semantics": "uc30-record/1.1",
-      "rules_sha256": "08218a73b67b05944807f88c6403bfb9d07f0d1f80c6f8807e84d743a22b29c8",
-      "why": "first entry: the register begins here, and earlier versions of this checker were not kept, so their digests cannot be recovered and will not be guessed",
-      "affects": [
-        "ORB-REPORT-0001"
-      ],
-      "verdict_changes": [],
-      "approved_by": "maintainer, single signer",
-      "basis": "the checker and the report already carried uc30-record/1.1 before this register existed; this entry records what was already true rather than changing it",
-      "reading": {
-        "kind": "file",
-        "id": "uc30/check_uc30.py@08218a73b67b",
-        "says": "the checker hashes to the bytes recorded here, and it is the sha256 checker this register was born from"
-      }
-    },
-    {
-      "id": "RC-0002",
-      "on": "2026-12-13",
-      "rule": "requirements",
-      "from": null,
-      "to": "1.0.0",
-      "semantics": "orb-requirements/1",
-      "rules_sha256": "d0eb706a0a495ff02c0fb229b450e74bfbb6bb87865aa1ea14d80d6ba9abf041",
-      "why": "the requirements file is a rule this project judges by and it was never in the register, so any row could be added to it without a written reason: round 104 caught exactly that, as an unregistered move named by a digest. From here the file's bytes must be recorded here or the register refuses",
-      "affects": [
-        "none"
-      ],
-      "verdict_changes": [],
-      "approved_by": "maintainer, single signer",
-      "basis": "no report moved: the rows added since the last census (R157, R158) were added with their own history lines, and no report's verdicts were re-read on account of them; this entry registers the file's current bytes as the starting point, and every later move needs its own entry",
-      "reading": {
-        "kind": "report",
-        "id": "0f358444b796",
-        "says": "lifecycle seq 311 holds these bytes, the report the tree carried when this starting point was written",
-        "claim": {
-          "field": "sha256",
-          "op": "startswith",
-          "value": "0f358444b796"
-        }
-      }
-    },
-    {
-      "id": "RC-0003",
-      "on": "2026-12-13",
-      "rule": "requirements",
-      "from": "1.0.0",
-      "to": "1.1.0",
-      "semantics": "orb-requirements/1",
-      "rules_sha256": "e1cba06d08ab0999123ad8b7112d4bf7a9e58fc2d19dfe25a97451feec875552",
-      "why": "R159 was added to the requirements file, and the file it was added to is now a governed rule, so the row that raised the bar had to be answered for in the same round it was raised",
-      "affects": [
-        "ORB-REPORT-0001"
-      ],
-      "verdict_changes": [],
-      "approved_by": "maintainer, single signer",
-      "basis": "the report in the tree is answered against the rows that existed when it was made; R159 adds a reading rather than removing one, so no case changed verdict, and the report is re-made this round from the new run so the row count behind it is current",
-      "reading": {
-        "kind": "report",
-        "id": "0f358444b796",
-        "says": "the same lifecycle seq 311 line, unchanged by the round that raised the row count beside it",
-        "claim": {
-          "field": "sha256",
-          "op": "startswith",
-          "value": "0f358444b796"
-        }
-      }
-    },
-    {
-      "id": "RC-0004",
-      "on": "2026-12-13",
-      "rule": "requirements",
-      "from": "1.1.0",
-      "to": "1.1.1",
-      "semantics": "orb-requirements/1",
-      "rules_sha256": "62701aaed527e849d25ff0c4efcc106b459cf27f3c9ab7d8638a5aab9643dc5a",
-      "why": "re-signing R42, R73, R157, R158 and R159 rewrote the requirements file's bytes without changing a single promise: the signatures and their reasons are written into the same file as the rows, so every re-sign moves the digest. This entry records the bytes after the signatures, and says out loud that a digest move is not always a rule move",
-      "affects": [
-        "none"
-      ],
-      "verdict_changes": [],
-      "approved_by": "maintainer, single signer",
-      "basis": "no row's text, outcome, deliverable or command changed: only the sha256 a signature records and the history line that says why it was re-signed. No report's numbers are read against those fields.",
-      "reading": {
-        "kind": "report",
-        "id": "0f358444b796",
-        "says": "the same seq 311 bytes, still the tree's own while five rows were re-signed",
-        "claim": {
-          "field": "sha256",
-          "op": "startswith",
-          "value": "0f358444b796"
-        }
-      }
-    },
-    {
-      "id": "RC-0005",
-      "on": "2026-12-13",
-      "rule": "requirements",
-      "from": "1.1.1",
-      "to": "1.1.2",
-      "semantics": "orb-requirements/1",
-      "rules_sha256": "8fd07562d9d49c333db836c38508b9b83e20c3721b52c872da2b0e4e740368fb",
-      "why": "the round's closing re-signs (R79 and the nine rows bound to release/loop.py) rewrote the file's bytes again, and this entry records the bytes after the last signature rather than leaving the register one round behind the tree it governs",
-      "affects": [
-        "none"
-      ],
-      "verdict_changes": [],
-      "approved_by": "maintainer, single signer",
-      "basis": "no requirement's text changed: release/loop.py gained a written entry for round 104's two census freezes, and the rows bound to it were re-signed against the new digest. A reader counting entries should read RC-0004 and RC-0005 together: both record signature churn, neither records a new promise",
-      "reading": {
-        "kind": "report",
-        "id": "0f358444b796",
-        "says": "the same seq 311 bytes after the closing re-signs",
-        "claim": {
-          "field": "sha256",
-          "op": "startswith",
-          "value": "0f358444b796"
-        }
-      }
-    },
-    {
-      "id": "RC-0006",
-      "on": "2026-12-13",
-      "rule": "register",
-      "from": null,
-      "to": "1.0.0",
-      "semantics": "orb-register/1",
-      "rules_sha256": "08e95e2654a0543d784e34fc3e60f7ce1b58b6bb7cb1855d7b5ffc9720781cc7",
-      "why": "the register governed the station code and the requirements file and not itself, so the one file that says why every other bar moved could be edited with no entry at all. A file cannot carry the digest of its own bytes -- adding the entry changes them -- so it names the digest of the entries that stood before it, which is checkable from the same file and catches an entry edited, inserted or dropped after the fact",
-      "affects": [
-        "none"
-      ],
-      "verdict_changes": [],
-      "approved_by": "maintainer, single signer",
-      "basis": "no report's verdicts depend on the register's bytes: the register decides whether a reason was written, not whether a case passes. The prefix digest is over the five entries that preceded this one, so every later entry can be appended without disturbing it",
-      "reading": {
-        "kind": "report",
-        "id": "fa87089851fc",
-        "says": "lifecycle seq 312 holds these bytes, the report the round that made the register a rule left behind",
-        "claim": {
-          "field": "sha256",
-          "op": "startswith",
-          "value": "fa87089851fc"
-        }
-      }
-    },
-    {
-      "id": "RC-0007",
-      "on": "2026-12-13",
-      "rule": "requirements",
-      "from": "1.1.2",
-      "to": "1.1.3",
-      "semantics": "orb-requirements/1",
-      "rules_sha256": "44c7ad4d2afb041197c2037ccfd1cfffe584e2882f5bef176641f9370339fa2d",
-      "why": "R160 is registered and four readings re-bound (R73, R157, R158, R159 to preflight.py; R42 to the register) because preflight now treats the register's own entry as governed by prefix. The bar itself is unchanged: 160 requirements, the same four outcomes, the same commands. What moved is one added requirement and the digests of five existing ones",
-      "affects": [
-        "none"
-      ],
-      "verdict_changes": [],
-      "approved_by": "maintainer, single signer",
-      "basis": "adding R160 and re-binding five entries cannot change any station's verdict: no station reads the requirements file, and the parser that counts requirements was not touched",
-      "reading": {
-        "kind": "report",
-        "id": "fa87089851fc",
-        "says": "the same seq 312 line, unchanged by the first freeze of that round",
-        "claim": {
-          "field": "sha256",
-          "op": "startswith",
-          "value": "fa87089851fc"
-        }
-      }
-    },
-    {
-      "id": "RC-0008",
-      "on": "2026-12-13",
-      "rule": "requirements",
-      "from": "1.1.3",
-      "to": "1.1.4",
-      "semantics": "orb-requirements/1",
-      "rules_sha256": "026c17f41f000d5fc6e91d073468aa720f3db7d137363e44cb194c98f620fd4e",
-      "why": "eleven rows bound to release/loop.py are re-bound because loop.py gains GRANDFATHERED[106]. The bar is unchanged: same 160 requirements, same outcomes, same commands, no row added or withdrawn. Only the recorded digest of the file each of those rows watches has moved",
-      "affects": [
-        "none"
-      ],
-      "verdict_changes": [],
-      "approved_by": "maintainer, single signer",
-      "basis": "a census exemption cannot change a station's verdict: no station reads release/loop.py, and the exempted round is judged by the sentence written beside the exemption",
-      "reading": {
-        "kind": "report",
-        "id": "fa87089851fc",
-        "says": "the same seq 312 bytes, unchanged by the eleven loop re-signs",
-        "claim": {
-          "field": "sha256",
-          "op": "startswith",
-          "value": "fa87089851fc"
-        }
-      }
-    },
-    {
-      "id": "RC-0009",
-      "on": "2026-12-13",
-      "rule": "requirements",
-      "from": "1.1.4",
-      "to": "1.1.5",
-      "semantics": "orb-requirements/1",
-      "rules_sha256": "567979fefc076c2e3a115635ab5375139d6e78779dac2a99832a0c8ee9e6cf4b",
-      "why": "R42 and R160 are re-bound after the register's own self-checks were corrected: the first version built its fixture by adding a second 'register' rule to the committed register, and the battery refused it at the station that runs --selftest. The bar is unchanged -- same 160 requirements, same commands -- and the row that moved is R160's digest of the file it watches",
-      "affects": [
-        "none"
-      ],
-      "verdict_changes": [],
-      "approved_by": "maintainer, single signer",
-      "basis": "a corrected self-test cannot change a station's verdict: the station that failed is the one this round fixed, and it failed because the fixture was wrong, not because the reading was",
-      "reading": {
-        "kind": "report",
-        "id": "fa87089851fc",
-        "says": "the same seq 312 bytes, unchanged when the corrected self-checks landed",
-        "claim": {
-          "field": "sha256",
-          "op": "startswith",
-          "value": "fa87089851fc"
-        }
-      }
-    },
-    {
-      "id": "RC-0010",
-      "on": "2026-12-13",
-      "rule": "requirements",
-      "from": "1.1.5",
-      "to": "1.1.6",
-      "semantics": "orb-requirements/1",
-      "rules_sha256": "2e8bc36cd2e65f2a25ba8eece0e455c343d286329b982676fd3d8f2ad6006cbf",
-      "reading": {
-        "kind": "report",
-        "id": "fa87089851fc",
-        "says": "the same seq 312 line, the report the tree carried when that row was registered",
-        "claim": {
-          "field": "sha256",
-          "op": "startswith",
-          "value": "fa87089851fc"
-        }
-      },
-      "why": "R161 is registered and three rows re-bound (R42, R160, R161 itself) after the register began demanding a reading for every entry. The bar is otherwise untouched: same 161 requirements, same four outcomes, same commands. What moved is one added requirement and the digests of three rows that watch the register",
-      "affects": [
-        "none"
-      ],
-      "verdict_changes": [],
-      "approved_by": "maintainer, single signer",
-      "basis": "no station reads the requirements file, and the register's reading check inspects entries rather than verdicts, so no report's numbers can move with this entry"
-    },
-    {
-      "id": "RC-0011",
-      "on": "2026-12-13",
-      "rule": "requirements",
-      "from": "1.1.6",
-      "to": "1.1.7",
-      "semantics": "orb-requirements/1",
-      "rules_sha256": "eb9fe3d36d93cf39460abd44bf79cc1ffa81ca37ab282d8d1877cf9a8edc14bd",
-      "reading": {
-        "kind": "report",
-        "id": "0dcb83e3ca2f",
-        "says": "lifecycle seq 313 holds these bytes, made from run 49063807476",
-        "claim": {
-          "field": "sha256",
-          "op": "startswith",
-          "value": "0dcb83e3ca2f"
-        }
-      },
-      "why": "eleven rows bound to release/loop.py are re-bound because loop.py gains GRANDFATHERED[107]; no requirement was added, withdrawn or reworded, and the only bytes that moved are the digests those eleven rows publish",
-      "affects": [
-        "none"
-      ],
-      "verdict_changes": [],
-      "approved_by": "maintainer, single signer",
-      "basis": "a census exemption cannot move a station verdict: no station reads release/loop.py, and the exempted round is judged by the sentence beside the exemption"
-    },
-    {
-      "id": "RC-0012",
-      "on": "2026-12-13",
-      "rule": "requirements",
-      "from": "1.1.7",
-      "to": "1.1.8",
-      "semantics": "orb-requirements/1",
-      "rules_sha256": "b8549d5e613f028cdecdcfc15bf385fa36cba2a5b7c5e3840b0aa0ecb0085c52",
-      "reading": {
-        "kind": "report",
-        "id": "0dcb83e3ca2f",
-        "says": "the same seq 313 bytes, the report the tree carried while the retraction was written",
-        "claim": {
-          "field": "sha256",
-          "op": "startswith",
-          "value": "0dcb83e3ca2f"
-        }
-      },
-      "why": "R162 is registered and this round removes a reading kind rather than adding one; the requirements file keeps its 162 rows and its four outcomes, and what moved is one row plus the digests of the rows bound to the register",
-      "affects": [
-        "none"
-      ],
-      "verdict_changes": [],
-      "approved_by": "maintainer, single signer",
-      "basis": "removing a citation kind cannot move a station verdict: no station reads the register, and the check it changes inspects entries rather than results"
-    },
-    {
-      "id": "RC-0013",
-      "on": "2026-12-13",
-      "rule": "requirements",
-      "from": "1.1.8",
-      "to": "1.1.9",
-      "semantics": "orb-requirements/1",
-      "rules_sha256": "a77a463d56477cf8082961e17589ac8764b64be942225aa8aa28299cd13b0635",
-      "reading": {
-        "kind": "report",
-        "id": "0dcb83e3ca2f",
-        "says": "the same seq 313 bytes, the report the tree carried when fifteen rows were re-bound",
-        "claim": {
-          "field": "sha256",
-          "op": "startswith",
-          "value": "0dcb83e3ca2f"
-        }
-      },
-      "why": "fifteen rows are re-bound after the retraction: four watch the register, eleven watch release/loop.py; no requirement was added, withdrawn or reworded beyond R162 already recorded under RC-0012, and only published digests moved here",
-      "affects": [
-        "none"
-      ],
-      "verdict_changes": [],
-      "approved_by": "maintainer, single signer",
-      "basis": "a re-binding records the file a row watches; it cannot change what any station decides, and the loop rows it touches are read by no station"
-    },
-    {
-      "id": "RC-0014",
-      "on": "2026-12-13",
-      "rule": "requirements",
-      "from": "1.1.9",
-      "to": "1.1.10",
-      "semantics": "orb-requirements/1",
-      "rules_sha256": "9c46d24893b6e1899946e28b236cef9d0ff92dc99eb35666337a6b9f2b2f022e",
-      "reading": {
-        "kind": "report",
-        "id": "0dcb83e3ca2f",
-        "says": "lifecycle seq 313 holds these bytes, the report the tree carried when the rule changed",
-        "claim": {
-          "field": "sha256",
-          "op": "startswith",
-          "value": "0dcb83e3ca2f"
-        }
-      },
-      "why": "R163 is registered and thirteen sentences were rewritten to carry a figure their own citation holds; the check that enforces it also refused two of the rewritten sentences before they were committed, which is the only evidence this round can offer that the gate is not decorative",
-      "affects": [
-        "none"
-      ],
-      "verdict_changes": [],
-      "approved_by": "maintainer, single signer",
-      "basis": "a reading sentence is checked against bytes the register already holds; no station reads the register, so no verdict moves"
-    },
-    {
-      "id": "RC-0015",
-      "on": "2026-12-13",
-      "rule": "requirements",
-      "from": "1.1.10",
-      "to": "1.1.11",
-      "semantics": "orb-requirements/1",
-      "rules_sha256": "bee592188ff1771f7288640c0fc4cbec4276dfb3148dc0fbe2fbb4f4c3ef93ab",
-      "reading": {
-        "kind": "report",
-        "id": "0dcb83e3ca2f",
-        "says": "lifecycle seq 313 holds these bytes, the report the tree carried when the claim rule landed",
-        "claim": {
-          "field": "sha256",
-          "op": "startswith",
-          "value": "0dcb83e3ca2f"
-        }
-      },
-      "why": "R164 is registered and thirteen records are now queried rather than described; a claim names one field, one operator and one value, and a field the record does not hold is refused together with the fields it does",
-      "affects": [
-        "none"
-      ],
-      "verdict_changes": [],
-      "approved_by": "maintainer, single signer",
-      "basis": "a claim is compared against a record the register already holds; no station reads the register, so no verdict can move"
-    },
-    {
-      "id": "RC-0016",
-      "on": "2026-12-13",
-      "rule": "requirements",
-      "from": "1.1.11",
-      "to": "1.1.12",
-      "semantics": "orb-requirements/1",
-      "rules_sha256": "bd34d091a230b80a7adbc43c086d25be2dad6e6eaa8539a781c18f7cd5ef44af",
-      "reading": {
-        "kind": "report",
-        "id": "0dcb83e3ca2f",
-        "says": "lifecycle seq 313 holds these bytes, the report the tree carried when the claim field was fixed",
-        "claim": {
-          "field": "sha256",
-          "op": "startswith",
-          "value": "0dcb83e3ca2f"
-        }
-      },
-      "why": "R165 is registered and the claim field is fixed by the kind of record; thirteen entries were rewritten from seq to sha256 startswith, and a value that is not a prefix of the cited digest is refused so a true claim about another record cannot stand as a citation",
-      "affects": [
-        "none"
-      ],
-      "verdict_changes": [],
-      "approved_by": "maintainer, single signer",
-      "basis": "the claim compares a digest the register already carries with the line that carries it; no station reads the register, so no verdict can move"
-    },
-    {
-      "id": "RC-0017",
-      "on": "2026-12-13",
-      "rule": "requirements",
-      "from": "1.1.12",
-      "to": "1.1.13",
-      "semantics": "orb-requirements/1",
-      "rules_sha256": "c2d26479a74dcc00bf4da8ec40f1261ffa216162e5df5414d7bbe4bed768d549",
-      "reading": {
-        "kind": "report",
-        "id": "0dcb83e3ca2f",
-        "says": "lifecycle seq 313 holds these bytes, the report the tree carried when the log was first compared with the file",
-        "claim": {
-          "field": "sha256",
-          "op": "startswith",
-          "value": "0dcb83e3ca2f"
-        }
-      },
-      "why": "R166 is registered, the newest lifecycle line is now compared with the report file it names, and converge.py says in NOT_A_RENDER why the register is not a render step; the comparison is narrow on purpose -- older lines stay as history -- and the negative case is built in a temporary copy rather than hoped for",
-      "affects": [
-        "none"
-      ],
-      "verdict_changes": [],
-      "approved_by": "maintainer, single signer",
-      "basis": "the check recomputes a digest of a file already in the tree and compares it with a line already in the tree; no station reads the register, so no verdict can move"
-    },
-    {
-      "id": "RC-0018",
-      "on": "2026-12-13",
-      "rule": "requirements",
-      "from": "1.1.13",
-      "to": "1.1.14",
-      "semantics": "orb-requirements/1",
-      "rules_sha256": "7a0d722b36d80c5c811a07d81ed18724560114c2d697f2235217855cfb101dac",
-      "reading": {
-        "kind": "report",
-        "id": "8ce91d2fec0f",
-        "says": "lifecycle seq 318 holds the report bytes the count check reads, the newest line in this tree",
-        "claim": {
-          "field": "sha256",
-          "op": "startswith",
-          "value": "8ce91d2fec0f"
-        }
-      },
-      "why": "R167 is registered and the report now answers for its own arithmetic: its case count, its PASS count and its summary word are held against acceptance_report.json, and a report of another run is refused by name rather than compared to someone else's count",
-      "affects": [
-        "none"
-      ],
-      "verdict_changes": [],
-      "approved_by": "maintainer, single signer",
-      "basis": "the check reads two files already in the tree and compares three integers; no station reads the register, so no verdict can move"
-    },
-    {
-      "id": "RC-0019",
-      "on": "2026-12-14",
-      "rule": "requirements",
-      "from": "1.1.14",
-      "to": "1.1.15",
-      "semantics": "orb-requirements/1",
-      "rules_sha256": "ea1a8fa6baae33bcdd75d40f4650ebae1a16c50370aa082760cbc695f1b0e742",
-      "reading": {
-        "kind": "report",
-        "id": "8ce91d2fec0f",
-        "says": "lifecycle seq 318 holds the report bytes the count check reads, the newest line in this tree",
-        "claim": {
-          "field": "sha256",
-          "op": "startswith",
-          "value": "8ce91d2fec0f"
-        }
-      },
-      "why": "R21 is re-bound after the environment station learned to check both declared dependencies and name the missing install, because one missing install read as eight red stations on 2026-12-13",
-      "affects": [
-        "none"
-      ],
-      "verdict_changes": [],
-      "approved_by": "maintainer, single signer",
-      "basis": "the station's verdict on a tree with dependencies installed is unchanged; on a machine without them it now names the missing piece instead of only failing"
-    },
-    {
-      "id": "RC-0020",
-      "on": "2026-12-16",
-      "rule": "requirements",
-      "from": "1.1.15",
-      "to": "1.1.16",
-      "semantics": "orb-requirements/1",
-      "rules_sha256": "716ca84af360bc2d26bd4c610c5865f61b4dfe6b4b7c108516d10557d92fc1d9",
-      "reading": {
-        "kind": "report",
-        "id": "8ce91d2fec0f",
-        "says": "lifecycle seq 318 holds the report bytes the count check reads, the newest line in this tree",
-        "claim": {
-          "field": "sha256",
-          "op": "startswith",
-          "value": "8ce91d2fec0f"
-        }
-      },
-      "why": "the census-freeze requirement row was re-bound after the freeze ledger date fix, because the row still described the freeze tool as it stood before that fix and its recorded digest no longer matched the tool",
-      "affects": [
-        "none"
-      ],
-      "verdict_changes": [],
-      "approved_by": "maintainer, single signer",
-      "basis": "only the requirement row's review binding moved; no station verdict, case or published report changes because of this entry"
-    },
-    {
-      "id": "RC-0021",
-      "on": "2026-12-16",
-      "rule": "requirements",
-      "from": "1.1.16",
-      "to": "1.1.17",
-      "semantics": "orb-requirements/1",
-      "rules_sha256": "80fcf65e2302d513193fd0345cc00660963bbd371ff9e0e46f1dfb7e5509f302",
-      "reading": {
-        "kind": "report",
-        "id": "8ce91d2fec0f",
-        "says": "lifecycle seq 318 holds the report bytes the count check reads, the newest line in this tree",
-        "claim": {
-          "field": "sha256",
-          "op": "startswith",
-          "value": "8ce91d2fec0f"
-        }
-      },
-      "why": "three requirement rows were re-bound after their deliverables learned to read the registered outside receipts honestly, because a row bound to yesterday's bytes describes a checker that no longer exists",
-      "affects": [
-        "none"
-      ],
-      "verdict_changes": [],
-      "approved_by": "maintainer, single signer",
-      "basis": "only the three rows' review bindings moved; no station verdict, case or published report changes because of this entry"
-    },
-    {
-      "id": "RC-0022",
-      "on": "2026-12-16",
-      "rule": "requirements",
-      "from": "1.1.17",
-      "to": "1.1.18",
-      "semantics": "orb-requirements/1",
-      "rules_sha256": "7e0fa95becae0f4b7e98119d60df4959e5940bbbf29107adc827034382821922",
-      "reading": {
-        "kind": "report",
-        "id": "8ce91d2fec0f",
-        "says": "lifecycle seq 318 holds the report bytes the count check reads, the newest line in this tree",
-        "claim": {
-          "field": "sha256",
-          "op": "startswith",
-          "value": "8ce91d2fec0f"
-        }
-      },
-      "why": "the acceptance and checker rows were re-bound after their fixtures learned to state the no-receipt condition explicitly, because the tree now registers outside receipts and a fixture that reads the tree would judge a different case than it names",
-      "affects": [
-        "none"
-      ],
-      "verdict_changes": [],
-      "approved_by": "maintainer, single signer",
-      "basis": "only the rows' review bindings moved; no station verdict, case or published report changes because of this entry"
-    },
-    {
-      "id": "RC-0023",
-      "on": "2026-12-16",
-      "rule": "requirements",
-      "from": "1.1.18",
-      "to": "1.1.19",
-      "semantics": "orb-requirements/1",
-      "rules_sha256": "27c747f3590b468fa796492761272697cddbafd3c59593c03b58649d43cfe5d8",
-      "reading": {
-        "kind": "report",
-        "id": "8ce91d2fec0f",
-        "says": "lifecycle seq 318 holds the report bytes the count check reads, the newest line in this tree",
-        "claim": {
-          "field": "sha256",
-          "op": "startswith",
-          "value": "8ce91d2fec0f"
-        }
-      },
-      "why": "the dataset row was re-bound after its card fixture learned to state the zero-receipt condition explicitly, because the tree now registers outside receipts",
-      "affects": [
-        "none"
-      ],
-      "verdict_changes": [],
-      "approved_by": "maintainer, single signer",
-      "basis": "only the row's review binding moved; no station verdict, case or published report changes because of this entry"
-    },
-    {
-      "id": "RC-0024",
-      "on": "2026-12-16",
-      "rule": "requirements",
-      "from": "1.1.19",
-      "to": "1.1.20",
-      "semantics": "orb-requirements/1",
-      "rules_sha256": "0eb9ae6ae2d0d654d227ca5eb1f107a57b5f181c4c3fe364689d18ea5d51588b",
-      "reading": {
-        "kind": "report",
-        "id": "8ce91d2fec0f",
-        "says": "lifecycle seq 318 holds the report bytes the count check reads, the newest line in this tree",
-        "claim": {
-          "field": "sha256",
-          "op": "startswith",
-          "value": "8ce91d2fec0f"
-        }
-      },
-      "why": "the acceptance row was re-bound after its dataset card fixture learned to state the zero-receipt condition explicitly, because the tree now registers outside receipts",
-      "affects": [
-        "none"
-      ],
-      "verdict_changes": [],
-      "approved_by": "maintainer, single signer",
-      "basis": "only the row's review binding moved; no station verdict, case or published report changes because of this entry"
-    },
-    {
-      "id": "RC-0025",
-      "on": "2026-12-16",
-      "rule": "requirements",
-      "from": "1.1.20",
-      "to": "1.1.21",
-      "semantics": "orb-requirements/1",
-      "rules_sha256": "1040a582a4872230091fea9d50a193d3f8004c9666b7baf357a7db278ac31be4",
-      "reading": {
-        "kind": "report",
-        "id": "8ce91d2fec0f",
-        "says": "lifecycle seq 318 holds the report bytes the count check reads, the newest line in this tree",
-        "claim": {
-          "field": "sha256",
-          "op": "startswith",
-          "value": "8ce91d2fec0f"
-        }
-      },
-      "why": "the R2 row was re-bound after evidence_levels learned to distinguish outside-receipt registry entries from claim reviews, because registry entries must never count toward a claim level",
-      "affects": [
-        "none"
-      ],
-      "verdict_changes": [],
-      "approved_by": "maintainer, single signer",
-      "basis": "only the row's review binding moved; no station verdict, case or published report changes because of this entry"
+  "requirements": {
+   "path": "requirements/requirements.json",
+   "semantics": "orb-requirements/1",
+   "version": "1.1.22",
+   "decides": "which outcomes the tree promises and which file answers each of them: the rows a report's numbers are read against, and the file that moved under the report in the tree when the drift sentence named it"
+  },
+  "register": {
+   "path": "governance/rule_changes.json",
+   "semantics": "orb-register/1",
+   "version": "1.0.0",
+   "decides": "which rules this project judges by, and why each of them moved: the file a reader opens to find out whether a bar was raised with a written reason, and therefore the one file whose quiet edit would make every other answer unchecked"
+  }
+ },
+ "entries": [
+  {
+   "id": "RC-0001",
+   "on": "2026-12-06",
+   "rule": "uc30",
+   "from": null,
+   "to": "1.1.0",
+   "semantics": "uc30-record/1.1",
+   "rules_sha256": "08218a73b67b05944807f88c6403bfb9d07f0d1f80c6f8807e84d743a22b29c8",
+   "why": "first entry: the register begins here, and earlier versions of this checker were not kept, so their digests cannot be recovered and will not be guessed",
+   "affects": [
+    "ORB-REPORT-0001"
+   ],
+   "verdict_changes": [],
+   "approved_by": "maintainer, single signer",
+   "basis": "the checker and the report already carried uc30-record/1.1 before this register existed; this entry records what was already true rather than changing it",
+   "reading": {
+    "kind": "file",
+    "id": "uc30/check_uc30.py@08218a73b67b",
+    "says": "the checker hashes to the bytes recorded here, and it is the sha256 checker this register was born from"
+   }
+  },
+  {
+   "id": "RC-0002",
+   "on": "2026-12-13",
+   "rule": "requirements",
+   "from": null,
+   "to": "1.0.0",
+   "semantics": "orb-requirements/1",
+   "rules_sha256": "d0eb706a0a495ff02c0fb229b450e74bfbb6bb87865aa1ea14d80d6ba9abf041",
+   "why": "the requirements file is a rule this project judges by and it was never in the register, so any row could be added to it without a written reason: round 104 caught exactly that, as an unregistered move named by a digest. From here the file's bytes must be recorded here or the register refuses",
+   "affects": [
+    "none"
+   ],
+   "verdict_changes": [],
+   "approved_by": "maintainer, single signer",
+   "basis": "no report moved: the rows added since the last census (R157, R158) were added with their own history lines, and no report's verdicts were re-read on account of them; this entry registers the file's current bytes as the starting point, and every later move needs its own entry",
+   "reading": {
+    "kind": "report",
+    "id": "0f358444b796",
+    "says": "lifecycle seq 311 holds these bytes, the report the tree carried when this starting point was written",
+    "claim": {
+     "field": "sha256",
+     "op": "startswith",
+     "value": "0f358444b796"
     }
-  ]
+   }
+  },
+  {
+   "id": "RC-0003",
+   "on": "2026-12-13",
+   "rule": "requirements",
+   "from": "1.0.0",
+   "to": "1.1.0",
+   "semantics": "orb-requirements/1",
+   "rules_sha256": "e1cba06d08ab0999123ad8b7112d4bf7a9e58fc2d19dfe25a97451feec875552",
+   "why": "R159 was added to the requirements file, and the file it was added to is now a governed rule, so the row that raised the bar had to be answered for in the same round it was raised",
+   "affects": [
+    "ORB-REPORT-0001"
+   ],
+   "verdict_changes": [],
+   "approved_by": "maintainer, single signer",
+   "basis": "the report in the tree is answered against the rows that existed when it was made; R159 adds a reading rather than removing one, so no case changed verdict, and the report is re-made this round from the new run so the row count behind it is current",
+   "reading": {
+    "kind": "report",
+    "id": "0f358444b796",
+    "says": "the same lifecycle seq 311 line, unchanged by the round that raised the row count beside it",
+    "claim": {
+     "field": "sha256",
+     "op": "startswith",
+     "value": "0f358444b796"
+    }
+   }
+  },
+  {
+   "id": "RC-0004",
+   "on": "2026-12-13",
+   "rule": "requirements",
+   "from": "1.1.0",
+   "to": "1.1.1",
+   "semantics": "orb-requirements/1",
+   "rules_sha256": "62701aaed527e849d25ff0c4efcc106b459cf27f3c9ab7d8638a5aab9643dc5a",
+   "why": "re-signing R42, R73, R157, R158 and R159 rewrote the requirements file's bytes without changing a single promise: the signatures and their reasons are written into the same file as the rows, so every re-sign moves the digest. This entry records the bytes after the signatures, and says out loud that a digest move is not always a rule move",
+   "affects": [
+    "none"
+   ],
+   "verdict_changes": [],
+   "approved_by": "maintainer, single signer",
+   "basis": "no row's text, outcome, deliverable or command changed: only the sha256 a signature records and the history line that says why it was re-signed. No report's numbers are read against those fields.",
+   "reading": {
+    "kind": "report",
+    "id": "0f358444b796",
+    "says": "the same seq 311 bytes, still the tree's own while five rows were re-signed",
+    "claim": {
+     "field": "sha256",
+     "op": "startswith",
+     "value": "0f358444b796"
+    }
+   }
+  },
+  {
+   "id": "RC-0005",
+   "on": "2026-12-13",
+   "rule": "requirements",
+   "from": "1.1.1",
+   "to": "1.1.2",
+   "semantics": "orb-requirements/1",
+   "rules_sha256": "8fd07562d9d49c333db836c38508b9b83e20c3721b52c872da2b0e4e740368fb",
+   "why": "the round's closing re-signs (R79 and the nine rows bound to release/loop.py) rewrote the file's bytes again, and this entry records the bytes after the last signature rather than leaving the register one round behind the tree it governs",
+   "affects": [
+    "none"
+   ],
+   "verdict_changes": [],
+   "approved_by": "maintainer, single signer",
+   "basis": "no requirement's text changed: release/loop.py gained a written entry for round 104's two census freezes, and the rows bound to it were re-signed against the new digest. A reader counting entries should read RC-0004 and RC-0005 together: both record signature churn, neither records a new promise",
+   "reading": {
+    "kind": "report",
+    "id": "0f358444b796",
+    "says": "the same seq 311 bytes after the closing re-signs",
+    "claim": {
+     "field": "sha256",
+     "op": "startswith",
+     "value": "0f358444b796"
+    }
+   }
+  },
+  {
+   "id": "RC-0006",
+   "on": "2026-12-13",
+   "rule": "register",
+   "from": null,
+   "to": "1.0.0",
+   "semantics": "orb-register/1",
+   "rules_sha256": "08e95e2654a0543d784e34fc3e60f7ce1b58b6bb7cb1855d7b5ffc9720781cc7",
+   "why": "the register governed the station code and the requirements file and not itself, so the one file that says why every other bar moved could be edited with no entry at all. A file cannot carry the digest of its own bytes -- adding the entry changes them -- so it names the digest of the entries that stood before it, which is checkable from the same file and catches an entry edited, inserted or dropped after the fact",
+   "affects": [
+    "none"
+   ],
+   "verdict_changes": [],
+   "approved_by": "maintainer, single signer",
+   "basis": "no report's verdicts depend on the register's bytes: the register decides whether a reason was written, not whether a case passes. The prefix digest is over the five entries that preceded this one, so every later entry can be appended without disturbing it",
+   "reading": {
+    "kind": "report",
+    "id": "fa87089851fc",
+    "says": "lifecycle seq 312 holds these bytes, the report the round that made the register a rule left behind",
+    "claim": {
+     "field": "sha256",
+     "op": "startswith",
+     "value": "fa87089851fc"
+    }
+   }
+  },
+  {
+   "id": "RC-0007",
+   "on": "2026-12-13",
+   "rule": "requirements",
+   "from": "1.1.2",
+   "to": "1.1.3",
+   "semantics": "orb-requirements/1",
+   "rules_sha256": "44c7ad4d2afb041197c2037ccfd1cfffe584e2882f5bef176641f9370339fa2d",
+   "why": "R160 is registered and four readings re-bound (R73, R157, R158, R159 to preflight.py; R42 to the register) because preflight now treats the register's own entry as governed by prefix. The bar itself is unchanged: 160 requirements, the same four outcomes, the same commands. What moved is one added requirement and the digests of five existing ones",
+   "affects": [
+    "none"
+   ],
+   "verdict_changes": [],
+   "approved_by": "maintainer, single signer",
+   "basis": "adding R160 and re-binding five entries cannot change any station's verdict: no station reads the requirements file, and the parser that counts requirements was not touched",
+   "reading": {
+    "kind": "report",
+    "id": "fa87089851fc",
+    "says": "the same seq 312 line, unchanged by the first freeze of that round",
+    "claim": {
+     "field": "sha256",
+     "op": "startswith",
+     "value": "fa87089851fc"
+    }
+   }
+  },
+  {
+   "id": "RC-0008",
+   "on": "2026-12-13",
+   "rule": "requirements",
+   "from": "1.1.3",
+   "to": "1.1.4",
+   "semantics": "orb-requirements/1",
+   "rules_sha256": "026c17f41f000d5fc6e91d073468aa720f3db7d137363e44cb194c98f620fd4e",
+   "why": "eleven rows bound to release/loop.py are re-bound because loop.py gains GRANDFATHERED[106]. The bar is unchanged: same 160 requirements, same outcomes, same commands, no row added or withdrawn. Only the recorded digest of the file each of those rows watches has moved",
+   "affects": [
+    "none"
+   ],
+   "verdict_changes": [],
+   "approved_by": "maintainer, single signer",
+   "basis": "a census exemption cannot change a station's verdict: no station reads release/loop.py, and the exempted round is judged by the sentence written beside the exemption",
+   "reading": {
+    "kind": "report",
+    "id": "fa87089851fc",
+    "says": "the same seq 312 bytes, unchanged by the eleven loop re-signs",
+    "claim": {
+     "field": "sha256",
+     "op": "startswith",
+     "value": "fa87089851fc"
+    }
+   }
+  },
+  {
+   "id": "RC-0009",
+   "on": "2026-12-13",
+   "rule": "requirements",
+   "from": "1.1.4",
+   "to": "1.1.5",
+   "semantics": "orb-requirements/1",
+   "rules_sha256": "567979fefc076c2e3a115635ab5375139d6e78779dac2a99832a0c8ee9e6cf4b",
+   "why": "R42 and R160 are re-bound after the register's own self-checks were corrected: the first version built its fixture by adding a second 'register' rule to the committed register, and the battery refused it at the station that runs --selftest. The bar is unchanged -- same 160 requirements, same commands -- and the row that moved is R160's digest of the file it watches",
+   "affects": [
+    "none"
+   ],
+   "verdict_changes": [],
+   "approved_by": "maintainer, single signer",
+   "basis": "a corrected self-test cannot change a station's verdict: the station that failed is the one this round fixed, and it failed because the fixture was wrong, not because the reading was",
+   "reading": {
+    "kind": "report",
+    "id": "fa87089851fc",
+    "says": "the same seq 312 bytes, unchanged when the corrected self-checks landed",
+    "claim": {
+     "field": "sha256",
+     "op": "startswith",
+     "value": "fa87089851fc"
+    }
+   }
+  },
+  {
+   "id": "RC-0010",
+   "on": "2026-12-13",
+   "rule": "requirements",
+   "from": "1.1.5",
+   "to": "1.1.6",
+   "semantics": "orb-requirements/1",
+   "rules_sha256": "2e8bc36cd2e65f2a25ba8eece0e455c343d286329b982676fd3d8f2ad6006cbf",
+   "reading": {
+    "kind": "report",
+    "id": "fa87089851fc",
+    "says": "the same seq 312 line, the report the tree carried when that row was registered",
+    "claim": {
+     "field": "sha256",
+     "op": "startswith",
+     "value": "fa87089851fc"
+    }
+   },
+   "why": "R161 is registered and three rows re-bound (R42, R160, R161 itself) after the register began demanding a reading for every entry. The bar is otherwise untouched: same 161 requirements, same four outcomes, same commands. What moved is one added requirement and the digests of three rows that watch the register",
+   "affects": [
+    "none"
+   ],
+   "verdict_changes": [],
+   "approved_by": "maintainer, single signer",
+   "basis": "no station reads the requirements file, and the register's reading check inspects entries rather than verdicts, so no report's numbers can move with this entry"
+  },
+  {
+   "id": "RC-0011",
+   "on": "2026-12-13",
+   "rule": "requirements",
+   "from": "1.1.6",
+   "to": "1.1.7",
+   "semantics": "orb-requirements/1",
+   "rules_sha256": "eb9fe3d36d93cf39460abd44bf79cc1ffa81ca37ab282d8d1877cf9a8edc14bd",
+   "reading": {
+    "kind": "report",
+    "id": "0dcb83e3ca2f",
+    "says": "lifecycle seq 313 holds these bytes, made from run 49063807476",
+    "claim": {
+     "field": "sha256",
+     "op": "startswith",
+     "value": "0dcb83e3ca2f"
+    }
+   },
+   "why": "eleven rows bound to release/loop.py are re-bound because loop.py gains GRANDFATHERED[107]; no requirement was added, withdrawn or reworded, and the only bytes that moved are the digests those eleven rows publish",
+   "affects": [
+    "none"
+   ],
+   "verdict_changes": [],
+   "approved_by": "maintainer, single signer",
+   "basis": "a census exemption cannot move a station verdict: no station reads release/loop.py, and the exempted round is judged by the sentence beside the exemption"
+  },
+  {
+   "id": "RC-0012",
+   "on": "2026-12-13",
+   "rule": "requirements",
+   "from": "1.1.7",
+   "to": "1.1.8",
+   "semantics": "orb-requirements/1",
+   "rules_sha256": "b8549d5e613f028cdecdcfc15bf385fa36cba2a5b7c5e3840b0aa0ecb0085c52",
+   "reading": {
+    "kind": "report",
+    "id": "0dcb83e3ca2f",
+    "says": "the same seq 313 bytes, the report the tree carried while the retraction was written",
+    "claim": {
+     "field": "sha256",
+     "op": "startswith",
+     "value": "0dcb83e3ca2f"
+    }
+   },
+   "why": "R162 is registered and this round removes a reading kind rather than adding one; the requirements file keeps its 162 rows and its four outcomes, and what moved is one row plus the digests of the rows bound to the register",
+   "affects": [
+    "none"
+   ],
+   "verdict_changes": [],
+   "approved_by": "maintainer, single signer",
+   "basis": "removing a citation kind cannot move a station verdict: no station reads the register, and the check it changes inspects entries rather than results"
+  },
+  {
+   "id": "RC-0013",
+   "on": "2026-12-13",
+   "rule": "requirements",
+   "from": "1.1.8",
+   "to": "1.1.9",
+   "semantics": "orb-requirements/1",
+   "rules_sha256": "a77a463d56477cf8082961e17589ac8764b64be942225aa8aa28299cd13b0635",
+   "reading": {
+    "kind": "report",
+    "id": "0dcb83e3ca2f",
+    "says": "the same seq 313 bytes, the report the tree carried when fifteen rows were re-bound",
+    "claim": {
+     "field": "sha256",
+     "op": "startswith",
+     "value": "0dcb83e3ca2f"
+    }
+   },
+   "why": "fifteen rows are re-bound after the retraction: four watch the register, eleven watch release/loop.py; no requirement was added, withdrawn or reworded beyond R162 already recorded under RC-0012, and only published digests moved here",
+   "affects": [
+    "none"
+   ],
+   "verdict_changes": [],
+   "approved_by": "maintainer, single signer",
+   "basis": "a re-binding records the file a row watches; it cannot change what any station decides, and the loop rows it touches are read by no station"
+  },
+  {
+   "id": "RC-0014",
+   "on": "2026-12-13",
+   "rule": "requirements",
+   "from": "1.1.9",
+   "to": "1.1.10",
+   "semantics": "orb-requirements/1",
+   "rules_sha256": "9c46d24893b6e1899946e28b236cef9d0ff92dc99eb35666337a6b9f2b2f022e",
+   "reading": {
+    "kind": "report",
+    "id": "0dcb83e3ca2f",
+    "says": "lifecycle seq 313 holds these bytes, the report the tree carried when the rule changed",
+    "claim": {
+     "field": "sha256",
+     "op": "startswith",
+     "value": "0dcb83e3ca2f"
+    }
+   },
+   "why": "R163 is registered and thirteen sentences were rewritten to carry a figure their own citation holds; the check that enforces it also refused two of the rewritten sentences before they were committed, which is the only evidence this round can offer that the gate is not decorative",
+   "affects": [
+    "none"
+   ],
+   "verdict_changes": [],
+   "approved_by": "maintainer, single signer",
+   "basis": "a reading sentence is checked against bytes the register already holds; no station reads the register, so no verdict moves"
+  },
+  {
+   "id": "RC-0015",
+   "on": "2026-12-13",
+   "rule": "requirements",
+   "from": "1.1.10",
+   "to": "1.1.11",
+   "semantics": "orb-requirements/1",
+   "rules_sha256": "bee592188ff1771f7288640c0fc4cbec4276dfb3148dc0fbe2fbb4f4c3ef93ab",
+   "reading": {
+    "kind": "report",
+    "id": "0dcb83e3ca2f",
+    "says": "lifecycle seq 313 holds these bytes, the report the tree carried when the claim rule landed",
+    "claim": {
+     "field": "sha256",
+     "op": "startswith",
+     "value": "0dcb83e3ca2f"
+    }
+   },
+   "why": "R164 is registered and thirteen records are now queried rather than described; a claim names one field, one operator and one value, and a field the record does not hold is refused together with the fields it does",
+   "affects": [
+    "none"
+   ],
+   "verdict_changes": [],
+   "approved_by": "maintainer, single signer",
+   "basis": "a claim is compared against a record the register already holds; no station reads the register, so no verdict can move"
+  },
+  {
+   "id": "RC-0016",
+   "on": "2026-12-13",
+   "rule": "requirements",
+   "from": "1.1.11",
+   "to": "1.1.12",
+   "semantics": "orb-requirements/1",
+   "rules_sha256": "bd34d091a230b80a7adbc43c086d25be2dad6e6eaa8539a781c18f7cd5ef44af",
+   "reading": {
+    "kind": "report",
+    "id": "0dcb83e3ca2f",
+    "says": "lifecycle seq 313 holds these bytes, the report the tree carried when the claim field was fixed",
+    "claim": {
+     "field": "sha256",
+     "op": "startswith",
+     "value": "0dcb83e3ca2f"
+    }
+   },
+   "why": "R165 is registered and the claim field is fixed by the kind of record; thirteen entries were rewritten from seq to sha256 startswith, and a value that is not a prefix of the cited digest is refused so a true claim about another record cannot stand as a citation",
+   "affects": [
+    "none"
+   ],
+   "verdict_changes": [],
+   "approved_by": "maintainer, single signer",
+   "basis": "the claim compares a digest the register already carries with the line that carries it; no station reads the register, so no verdict can move"
+  },
+  {
+   "id": "RC-0017",
+   "on": "2026-12-13",
+   "rule": "requirements",
+   "from": "1.1.12",
+   "to": "1.1.13",
+   "semantics": "orb-requirements/1",
+   "rules_sha256": "c2d26479a74dcc00bf4da8ec40f1261ffa216162e5df5414d7bbe4bed768d549",
+   "reading": {
+    "kind": "report",
+    "id": "0dcb83e3ca2f",
+    "says": "lifecycle seq 313 holds these bytes, the report the tree carried when the log was first compared with the file",
+    "claim": {
+     "field": "sha256",
+     "op": "startswith",
+     "value": "0dcb83e3ca2f"
+    }
+   },
+   "why": "R166 is registered, the newest lifecycle line is now compared with the report file it names, and converge.py says in NOT_A_RENDER why the register is not a render step; the comparison is narrow on purpose -- older lines stay as history -- and the negative case is built in a temporary copy rather than hoped for",
+   "affects": [
+    "none"
+   ],
+   "verdict_changes": [],
+   "approved_by": "maintainer, single signer",
+   "basis": "the check recomputes a digest of a file already in the tree and compares it with a line already in the tree; no station reads the register, so no verdict can move"
+  },
+  {
+   "id": "RC-0018",
+   "on": "2026-12-13",
+   "rule": "requirements",
+   "from": "1.1.13",
+   "to": "1.1.14",
+   "semantics": "orb-requirements/1",
+   "rules_sha256": "7a0d722b36d80c5c811a07d81ed18724560114c2d697f2235217855cfb101dac",
+   "reading": {
+    "kind": "report",
+    "id": "8ce91d2fec0f",
+    "says": "lifecycle seq 318 holds the report bytes the count check reads, the newest line in this tree",
+    "claim": {
+     "field": "sha256",
+     "op": "startswith",
+     "value": "8ce91d2fec0f"
+    }
+   },
+   "why": "R167 is registered and the report now answers for its own arithmetic: its case count, its PASS count and its summary word are held against acceptance_report.json, and a report of another run is refused by name rather than compared to someone else's count",
+   "affects": [
+    "none"
+   ],
+   "verdict_changes": [],
+   "approved_by": "maintainer, single signer",
+   "basis": "the check reads two files already in the tree and compares three integers; no station reads the register, so no verdict can move"
+  },
+  {
+   "id": "RC-0019",
+   "on": "2026-12-14",
+   "rule": "requirements",
+   "from": "1.1.14",
+   "to": "1.1.15",
+   "semantics": "orb-requirements/1",
+   "rules_sha256": "ea1a8fa6baae33bcdd75d40f4650ebae1a16c50370aa082760cbc695f1b0e742",
+   "reading": {
+    "kind": "report",
+    "id": "8ce91d2fec0f",
+    "says": "lifecycle seq 318 holds the report bytes the count check reads, the newest line in this tree",
+    "claim": {
+     "field": "sha256",
+     "op": "startswith",
+     "value": "8ce91d2fec0f"
+    }
+   },
+   "why": "R21 is re-bound after the environment station learned to check both declared dependencies and name the missing install, because one missing install read as eight red stations on 2026-12-13",
+   "affects": [
+    "none"
+   ],
+   "verdict_changes": [],
+   "approved_by": "maintainer, single signer",
+   "basis": "the station's verdict on a tree with dependencies installed is unchanged; on a machine without them it now names the missing piece instead of only failing"
+  },
+  {
+   "id": "RC-0020",
+   "on": "2026-12-16",
+   "rule": "requirements",
+   "from": "1.1.15",
+   "to": "1.1.16",
+   "semantics": "orb-requirements/1",
+   "rules_sha256": "716ca84af360bc2d26bd4c610c5865f61b4dfe6b4b7c108516d10557d92fc1d9",
+   "reading": {
+    "kind": "report",
+    "id": "8ce91d2fec0f",
+    "says": "lifecycle seq 318 holds the report bytes the count check reads, the newest line in this tree",
+    "claim": {
+     "field": "sha256",
+     "op": "startswith",
+     "value": "8ce91d2fec0f"
+    }
+   },
+   "why": "the census-freeze requirement row was re-bound after the freeze ledger date fix, because the row still described the freeze tool as it stood before that fix and its recorded digest no longer matched the tool",
+   "affects": [
+    "none"
+   ],
+   "verdict_changes": [],
+   "approved_by": "maintainer, single signer",
+   "basis": "only the requirement row's review binding moved; no station verdict, case or published report changes because of this entry"
+  },
+  {
+   "id": "RC-0021",
+   "on": "2026-12-16",
+   "rule": "requirements",
+   "from": "1.1.16",
+   "to": "1.1.17",
+   "semantics": "orb-requirements/1",
+   "rules_sha256": "80fcf65e2302d513193fd0345cc00660963bbd371ff9e0e46f1dfb7e5509f302",
+   "reading": {
+    "kind": "report",
+    "id": "8ce91d2fec0f",
+    "says": "lifecycle seq 318 holds the report bytes the count check reads, the newest line in this tree",
+    "claim": {
+     "field": "sha256",
+     "op": "startswith",
+     "value": "8ce91d2fec0f"
+    }
+   },
+   "why": "three requirement rows were re-bound after their deliverables learned to read the registered outside receipts honestly, because a row bound to yesterday's bytes describes a checker that no longer exists",
+   "affects": [
+    "none"
+   ],
+   "verdict_changes": [],
+   "approved_by": "maintainer, single signer",
+   "basis": "only the three rows' review bindings moved; no station verdict, case or published report changes because of this entry"
+  },
+  {
+   "id": "RC-0022",
+   "on": "2026-12-16",
+   "rule": "requirements",
+   "from": "1.1.17",
+   "to": "1.1.18",
+   "semantics": "orb-requirements/1",
+   "rules_sha256": "7e0fa95becae0f4b7e98119d60df4959e5940bbbf29107adc827034382821922",
+   "reading": {
+    "kind": "report",
+    "id": "8ce91d2fec0f",
+    "says": "lifecycle seq 318 holds the report bytes the count check reads, the newest line in this tree",
+    "claim": {
+     "field": "sha256",
+     "op": "startswith",
+     "value": "8ce91d2fec0f"
+    }
+   },
+   "why": "the acceptance and checker rows were re-bound after their fixtures learned to state the no-receipt condition explicitly, because the tree now registers outside receipts and a fixture that reads the tree would judge a different case than it names",
+   "affects": [
+    "none"
+   ],
+   "verdict_changes": [],
+   "approved_by": "maintainer, single signer",
+   "basis": "only the rows' review bindings moved; no station verdict, case or published report changes because of this entry"
+  },
+  {
+   "id": "RC-0023",
+   "on": "2026-12-16",
+   "rule": "requirements",
+   "from": "1.1.18",
+   "to": "1.1.19",
+   "semantics": "orb-requirements/1",
+   "rules_sha256": "27c747f3590b468fa796492761272697cddbafd3c59593c03b58649d43cfe5d8",
+   "reading": {
+    "kind": "report",
+    "id": "8ce91d2fec0f",
+    "says": "lifecycle seq 318 holds the report bytes the count check reads, the newest line in this tree",
+    "claim": {
+     "field": "sha256",
+     "op": "startswith",
+     "value": "8ce91d2fec0f"
+    }
+   },
+   "why": "the dataset row was re-bound after its card fixture learned to state the zero-receipt condition explicitly, because the tree now registers outside receipts",
+   "affects": [
+    "none"
+   ],
+   "verdict_changes": [],
+   "approved_by": "maintainer, single signer",
+   "basis": "only the row's review binding moved; no station verdict, case or published report changes because of this entry"
+  },
+  {
+   "id": "RC-0024",
+   "on": "2026-12-16",
+   "rule": "requirements",
+   "from": "1.1.19",
+   "to": "1.1.20",
+   "semantics": "orb-requirements/1",
+   "rules_sha256": "0eb9ae6ae2d0d654d227ca5eb1f107a57b5f181c4c3fe364689d18ea5d51588b",
+   "reading": {
+    "kind": "report",
+    "id": "8ce91d2fec0f",
+    "says": "lifecycle seq 318 holds the report bytes the count check reads, the newest line in this tree",
+    "claim": {
+     "field": "sha256",
+     "op": "startswith",
+     "value": "8ce91d2fec0f"
+    }
+   },
+   "why": "the acceptance row was re-bound after its dataset card fixture learned to state the zero-receipt condition explicitly, because the tree now registers outside receipts",
+   "affects": [
+    "none"
+   ],
+   "verdict_changes": [],
+   "approved_by": "maintainer, single signer",
+   "basis": "only the row's review binding moved; no station verdict, case or published report changes because of this entry"
+  },
+  {
+   "id": "RC-0025",
+   "on": "2026-12-16",
+   "rule": "requirements",
+   "from": "1.1.20",
+   "to": "1.1.21",
+   "semantics": "orb-requirements/1",
+   "rules_sha256": "1040a582a4872230091fea9d50a193d3f8004c9666b7baf357a7db278ac31be4",
+   "reading": {
+    "kind": "report",
+    "id": "8ce91d2fec0f",
+    "says": "lifecycle seq 318 holds the report bytes the count check reads, the newest line in this tree",
+    "claim": {
+     "field": "sha256",
+     "op": "startswith",
+     "value": "8ce91d2fec0f"
+    }
+   },
+   "why": "the R2 row was re-bound after evidence_levels learned to distinguish outside-receipt registry entries from claim reviews, because registry entries must never count toward a claim level",
+   "affects": [
+    "none"
+   ],
+   "verdict_changes": [],
+   "approved_by": "maintainer, single signer",
+   "basis": "only the row's review binding moved; no station verdict, case or published report changes because of this entry"
+  },
+  {
+   "id": "RC-0026",
+   "on": "2026-12-21",
+   "rule": "requirements",
+   "from": "1.1.21",
+   "to": "1.1.22",
+   "semantics": "orb-requirements/1",
+   "rules_sha256": "72abe20ad35816e37281a1dbf87fac470c6ba7dc54b6799ed957da3e9f5d8469",
+   "reading": {
+    "kind": "report",
+    "id": "8ce91d2fec0f",
+    "says": "lifecycle seq 318 holds the report bytes the count check reads, the newest line in this tree",
+    "claim": {
+     "field": "sha256",
+     "op": "startswith",
+     "value": "8ce91d2fec0f"
+    }
+   },
+   "why": "Re-bound R21, R70 and R75 after the citation gained a registered Zenodo DOI (10.5281/zenodo.25455278); the acceptance and citation self-tests now remove a registration from a fixture before asserting refusal. No station verdict or case changed.",
+   "affects": [
+    "none"
+   ],
+   "verdict_changes": [],
+   "approved_by": "maintainer, single signer",
+   "basis": "only the row's review binding moved; no station verdict, case or published report changes because of this entry"
+  }
+ ]
 }
