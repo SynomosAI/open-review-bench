@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 282,
+  "count": 283,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -39,6 +39,7 @@
    "VALUE.md",
    "acceptance_history/2026-12-13_49083047855/acceptance_report.md",
    "acceptance_history/2026-12-20_50610311132/acceptance_report.md",
+   "acceptance_history/2026-12-20_50650854898/acceptance_report.md",
    "acceptance_history/README.md",
    "acceptance_report.md",
    "adoption_ledger.md",
@@ -288,9 +289,9 @@
   ]
  },
  "urls": {
-  "count": 148,
+  "count": 149,
   "by_domain": {
-   "github.com": 83,
+   "github.com": 84,
    "github-com.translate.goog": 13,
    "raw.githubusercontent.com": 5,
    "www.legislation.gov.uk": 5,
@@ -463,6 +464,9 @@
     "spec/sources/v1.0.md"
    ],
    "https://github.com/SynomosAI/open-review-bench/actions/runs/50610311132": [
+    "acceptance_history/README.md"
+   ],
+   "https://github.com/SynomosAI/open-review-bench/actions/runs/50650854898": [
     "acceptance_history/README.md"
    ],
    "https://github.com/SynomosAI/open-review-bench/blob/a6644c742a81abcc5707ceef4c003b581e37f537/fg-tida-20261219/hard_rows_check.py": [

@@ -1,0 +1,462 @@
+{
+ "schema": "orb.proof-coverage/1",
+ "note": "per-case and per-hop register over interop/wimse_vectors.py; it records ABSENT, not verified. Material fields are detected per kind (signature/certificate/timestamp/witness); derived by interop/proof_coverage.py --write; do not hand-edit.",
+ "summary": {
+  "cases": 7,
+  "cases_absent": 7,
+  "cases_with_material": 0,
+  "hops": 22,
+  "hops_with_proof_material": 0,
+  "proof_fields_counted": 0,
+  "structural_cases_rejected": 7,
+  "cryptographic_cases_verified": 0,
+  "witness_receipts": 0
+ },
+ "claim_gate": {
+  "verdict": "REFUSE",
+  "claim": "the seven WIMSE-shaped cases are cryptographically verified",
+  "reason": "proof material is ABSENT on every hop (0 of 22 hops carry any proof field) and no draft-format verifier exists here; a structural rejection is not cryptographic verification",
+  "required_before_any_verified_claim": [
+   "proof-shaped material on each hop (signature or equivalent)",
+   "a verifier named and run against the material",
+   "positive and negative results recorded per case"
+  ],
+  "claims_allowed": []
+ },
+ "cases": [
+  {
+   "id": "widened scope",
+   "input_object": "interop/wimse_vectors.py::CASES['widened scope']() (2 hop(s))",
+   "hops": 2,
+   "expected_proof_type": "issuer signature over the child delegation's ops/ceiling commitment",
+   "material": {
+    "signature": "ABSENT",
+    "certificate": "ABSENT",
+    "timestamp": "ABSENT",
+    "witness": "ABSENT"
+   },
+   "material_fields_present": [],
+   "verifier": "NONE — no verifier for the draft's tokens exists here; proof_gap.verify() verifies only our own HMAC construction",
+   "expected_result": "reject",
+   "actual_structural_result": "reject: exceeded ceiling; widened scope",
+   "actual_cryptographic_result": "NOT EVALUATED — ABSENT",
+   "missing": [
+    "signature over the child hop's ops (scope) commitment",
+    "issuer public key / certificate binding"
+   ],
+   "status": "ABSENT"
+  },
+  {
+   "id": "exceeded ceiling",
+   "input_object": "interop/wimse_vectors.py::CASES['exceeded ceiling']() (1 hop(s))",
+   "hops": 1,
+   "expected_proof_type": "issuer signature over the root delegation's ops and ceiling",
+   "material": {
+    "signature": "ABSENT",
+    "certificate": "ABSENT",
+    "timestamp": "ABSENT",
+    "witness": "ABSENT"
+   },
+   "material_fields_present": [],
+   "verifier": "NONE — no verifier for the draft's tokens exists here; proof_gap.verify() verifies only our own HMAC construction",
+   "expected_result": "reject",
+   "actual_structural_result": "reject: exceeded ceiling",
+   "actual_cryptographic_result": "NOT EVALUATED — ABSENT",
+   "missing": [
+    "signature over the root hop's ops/ceiling",
+    "issuer public key / certificate binding"
+   ],
+   "status": "ABSENT"
+  },
+  {
+   "id": "spliced parent",
+   "input_object": "interop/wimse_vectors.py::CASES['spliced parent']() (2 hop(s))",
+   "hops": 2,
+   "expected_proof_type": "signature covering the parent link (hash/nonce of the parent token)",
+   "material": {
+    "signature": "ABSENT",
+    "certificate": "ABSENT",
+    "timestamp": "ABSENT",
+    "witness": "ABSENT"
+   },
+   "material_fields_present": [],
+   "verifier": "NONE — no verifier for the draft's tokens exists here; proof_gap.verify() verifies only our own HMAC construction",
+   "expected_result": "reject",
+   "actual_structural_result": "reject: spliced parent",
+   "actual_cryptographic_result": "NOT EVALUATED — ABSENT",
+   "missing": [
+    "signed parent link binding (parent hash or nonce)",
+    "issuer public key / certificate binding"
+   ],
+   "status": "ABSENT"
+  },
+  {
+   "id": "exceeded depth",
+   "input_object": "interop/wimse_vectors.py::CASES['exceeded depth']() (6 hop(s))",
+   "hops": 6,
+   "expected_proof_type": "signature chain whose each hop carries a depth bound the verifier counts",
+   "material": {
+    "signature": "ABSENT",
+    "certificate": "ABSENT",
+    "timestamp": "ABSENT",
+    "witness": "ABSENT"
+   },
+   "material_fields_present": [],
+   "verifier": "NONE — no verifier for the draft's tokens exists here; proof_gap.verify() verifies only our own HMAC construction",
+   "expected_result": "reject",
+   "actual_structural_result": "reject: exceeded depth; non-monotonic expiry",
+   "actual_cryptographic_result": "NOT EVALUATED — ABSENT",
+   "missing": [
+    "signed depth-bound chain",
+    "issuer public key / certificate binding"
+   ],
+   "status": "ABSENT"
+  },
+  {
+   "id": "non-monotonic expiry",
+   "input_object": "interop/wimse_vectors.py::CASES['non-monotonic expiry']() (2 hop(s))",
+   "hops": 2,
+   "expected_proof_type": "trusted timestamp / signed expiry bound inside the delegation token",
+   "material": {
+    "signature": "ABSENT",
+    "certificate": "ABSENT",
+    "timestamp": "ABSENT",
+    "witness": "ABSENT"
+   },
+   "material_fields_present": [],
+   "verifier": "NONE — no verifier for the draft's tokens exists here; proof_gap.verify() verifies only our own HMAC construction",
+   "expected_result": "reject",
+   "actual_structural_result": "reject: non-monotonic expiry",
+   "actual_cryptographic_result": "NOT EVALUATED — ABSENT",
+   "missing": [
+    "trusted timestamp or signed expiry binding",
+    "issuer public key / certificate binding"
+   ],
+   "status": "ABSENT"
+  },
+  {
+   "id": "revoked entry",
+   "input_object": "interop/wimse_vectors.py::CASES['revoked entry']() (3 hop(s))",
+   "hops": 3,
+   "expected_proof_type": "signed revocation status (list or status answer) bound to the token",
+   "material": {
+    "signature": "ABSENT",
+    "certificate": "ABSENT",
+    "timestamp": "ABSENT",
+    "witness": "ABSENT"
+   },
+   "material_fields_present": [],
+   "verifier": "NONE — no verifier for the draft's tokens exists here; proof_gap.verify() verifies only our own HMAC construction",
+   "expected_result": "reject",
+   "actual_structural_result": "reject: revoked entry",
+   "actual_cryptographic_result": "NOT EVALUATED — ABSENT",
+   "missing": [
+    "revocation status / witness bound to the hop",
+    "issuer public key / certificate binding"
+   ],
+   "status": "ABSENT"
+  },
+  {
+   "id": "replayed token",
+   "input_object": "interop/wimse_vectors.py::CASES['replayed token']() (3 hop(s))",
+   "hops": 3,
+   "expected_proof_type": "nonce/freshness witness with a replay registry the verifier consults",
+   "material": {
+    "signature": "ABSENT",
+    "certificate": "ABSENT",
+    "timestamp": "ABSENT",
+    "witness": "ABSENT"
+   },
+   "material_fields_present": [],
+   "verifier": "NONE — no verifier for the draft's tokens exists here; proof_gap.verify() verifies only our own HMAC construction",
+   "expected_result": "reject",
+   "actual_structural_result": "reject: replayed token",
+   "actual_cryptographic_result": "NOT EVALUATED — ABSENT",
+   "missing": [
+    "nonce freshness witness / replay registry",
+    "issuer public key / certificate binding"
+   ],
+   "status": "ABSENT"
+  }
+ ],
+ "hops": [
+  {
+   "id": "baseline[0]",
+   "case": "baseline",
+   "index": 0,
+   "issuer": "user",
+   "subject": "agent-1",
+   "proof_fields_present": [],
+   "proof_artifact": "ABSENT",
+   "status": "ABSENT"
+  },
+  {
+   "id": "baseline[1]",
+   "case": "baseline",
+   "index": 1,
+   "issuer": "agent-1",
+   "subject": "agent-2",
+   "proof_fields_present": [],
+   "proof_artifact": "ABSENT",
+   "status": "ABSENT"
+  },
+  {
+   "id": "baseline[2]",
+   "case": "baseline",
+   "index": 2,
+   "issuer": "agent-2",
+   "subject": "tool-x",
+   "proof_fields_present": [],
+   "proof_artifact": "ABSENT",
+   "status": "ABSENT"
+  },
+  {
+   "id": "widened scope[0]",
+   "case": "widened scope",
+   "index": 0,
+   "issuer": "user",
+   "subject": "agent-1",
+   "proof_fields_present": [],
+   "proof_artifact": "ABSENT",
+   "status": "ABSENT"
+  },
+  {
+   "id": "widened scope[1]",
+   "case": "widened scope",
+   "index": 1,
+   "issuer": "agent-1",
+   "subject": "agent-2",
+   "proof_fields_present": [],
+   "proof_artifact": "ABSENT",
+   "status": "ABSENT"
+  },
+  {
+   "id": "exceeded ceiling[0]",
+   "case": "exceeded ceiling",
+   "index": 0,
+   "issuer": "user",
+   "subject": "agent-1",
+   "proof_fields_present": [],
+   "proof_artifact": "ABSENT",
+   "status": "ABSENT"
+  },
+  {
+   "id": "spliced parent[0]",
+   "case": "spliced parent",
+   "index": 0,
+   "issuer": "user",
+   "subject": "agent-1",
+   "proof_fields_present": [],
+   "proof_artifact": "ABSENT",
+   "status": "ABSENT"
+  },
+  {
+   "id": "spliced parent[1]",
+   "case": "spliced parent",
+   "index": 1,
+   "issuer": "agent-1",
+   "subject": "agent-2",
+   "proof_fields_present": [],
+   "proof_artifact": "ABSENT",
+   "status": "ABSENT"
+  },
+  {
+   "id": "exceeded depth[0]",
+   "case": "exceeded depth",
+   "index": 0,
+   "issuer": "user",
+   "subject": "agent-1",
+   "proof_fields_present": [],
+   "proof_artifact": "ABSENT",
+   "status": "ABSENT"
+  },
+  {
+   "id": "exceeded depth[1]",
+   "case": "exceeded depth",
+   "index": 1,
+   "issuer": "agent-1",
+   "subject": "a1",
+   "proof_fields_present": [],
+   "proof_artifact": "ABSENT",
+   "status": "ABSENT"
+  },
+  {
+   "id": "exceeded depth[2]",
+   "case": "exceeded depth",
+   "index": 2,
+   "issuer": "agent-1",
+   "subject": "a2",
+   "proof_fields_present": [],
+   "proof_artifact": "ABSENT",
+   "status": "ABSENT"
+  },
+  {
+   "id": "exceeded depth[3]",
+   "case": "exceeded depth",
+   "index": 3,
+   "issuer": "agent-1",
+   "subject": "a3",
+   "proof_fields_present": [],
+   "proof_artifact": "ABSENT",
+   "status": "ABSENT"
+  },
+  {
+   "id": "exceeded depth[4]",
+   "case": "exceeded depth",
+   "index": 4,
+   "issuer": "agent-1",
+   "subject": "a4",
+   "proof_fields_present": [],
+   "proof_artifact": "ABSENT",
+   "status": "ABSENT"
+  },
+  {
+   "id": "exceeded depth[5]",
+   "case": "exceeded depth",
+   "index": 5,
+   "issuer": "agent-1",
+   "subject": "a5",
+   "proof_fields_present": [],
+   "proof_artifact": "ABSENT",
+   "status": "ABSENT"
+  },
+  {
+   "id": "non-monotonic expiry[0]",
+   "case": "non-monotonic expiry",
+   "index": 0,
+   "issuer": "user",
+   "subject": "agent-1",
+   "proof_fields_present": [],
+   "proof_artifact": "ABSENT",
+   "status": "ABSENT"
+  },
+  {
+   "id": "non-monotonic expiry[1]",
+   "case": "non-monotonic expiry",
+   "index": 1,
+   "issuer": "agent-1",
+   "subject": "agent-2",
+   "proof_fields_present": [],
+   "proof_artifact": "ABSENT",
+   "status": "ABSENT"
+  },
+  {
+   "id": "revoked entry[0]",
+   "case": "revoked entry",
+   "index": 0,
+   "issuer": "user",
+   "subject": "agent-1",
+   "proof_fields_present": [],
+   "proof_artifact": "ABSENT",
+   "status": "ABSENT"
+  },
+  {
+   "id": "revoked entry[1]",
+   "case": "revoked entry",
+   "index": 1,
+   "issuer": "agent-1",
+   "subject": "agent-2",
+   "proof_fields_present": [],
+   "proof_artifact": "ABSENT",
+   "status": "ABSENT"
+  },
+  {
+   "id": "revoked entry[2]",
+   "case": "revoked entry",
+   "index": 2,
+   "issuer": "agent-2",
+   "subject": "tool-x",
+   "proof_fields_present": [],
+   "proof_artifact": "ABSENT",
+   "status": "ABSENT"
+  },
+  {
+   "id": "replayed token[0]",
+   "case": "replayed token",
+   "index": 0,
+   "issuer": "user",
+   "subject": "agent-1",
+   "proof_fields_present": [],
+   "proof_artifact": "ABSENT",
+   "status": "ABSENT"
+  },
+  {
+   "id": "replayed token[1]",
+   "case": "replayed token",
+   "index": 1,
+   "issuer": "agent-1",
+   "subject": "agent-2",
+   "proof_fields_present": [],
+   "proof_artifact": "ABSENT",
+   "status": "ABSENT"
+  },
+  {
+   "id": "replayed token[2]",
+   "case": "replayed token",
+   "index": 2,
+   "issuer": "agent-2",
+   "subject": "tool-x",
+   "proof_fields_present": [],
+   "proof_artifact": "ABSENT",
+   "status": "ABSENT"
+  }
+ ],
+ "negative_tests": [
+  {
+   "id": "tamper payload",
+   "scope": "our own HMAC construction, not WIMSE",
+   "expected": "verify() is False after the payload is changed post-attachment",
+   "observed": true,
+   "status": "PASS"
+  },
+  {
+   "id": "wrong key",
+   "scope": "our own HMAC construction, not WIMSE",
+   "expected": "verify() is False under another key",
+   "observed": true,
+   "status": "PASS"
+  },
+  {
+   "id": "widened scope still signed",
+   "scope": "our own HMAC construction, not WIMSE",
+   "expected": "the HMAC accepts the widened chain while structural rules still reject it",
+   "observed": {
+    "hmac_accepts": true,
+    "structural_rejects": true
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "wrong issuer",
+   "scope": "WIMSE proof",
+   "expected": "refuse",
+   "observed": null,
+   "status": "NOT_RUN",
+   "why": "ABSENT: no signature and no issuer key exist to verify"
+  },
+  {
+   "id": "expired or invalid timestamp",
+   "scope": "WIMSE proof",
+   "expected": "refuse",
+   "observed": null,
+   "status": "NOT_RUN",
+   "why": "ABSENT: no timestamp material exists; `expires` is only a structural field"
+  },
+  {
+   "id": "wrong subject or scope",
+   "scope": "WIMSE proof",
+   "expected": "refuse",
+   "observed": "structural widened-scope rejection only",
+   "status": "NOT_RUN",
+   "why": "ABSENT: no signed subject/scope binding exists to verify"
+  },
+  {
+   "id": "replayed nonce",
+   "scope": "WIMSE proof",
+   "expected": "reject a replayed token",
+   "observed": "structural duplicate-nonce rejection only",
+   "status": "NOT_RUN",
+   "why": "ABSENT: no proof or replay ledger exists to verify cryptographically"
+  }
+ ]
+}

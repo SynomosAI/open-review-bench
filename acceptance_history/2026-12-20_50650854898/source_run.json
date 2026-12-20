@@ -1,0 +1,17 @@
+{
+  "id": 50650854898,
+  "run_number": 2262,
+  "name": "selftest",
+  "workflow_id": 436558884,
+  "event": "push",
+  "status": "completed",
+  "conclusion": "success",
+  "head_sha": "4d49c0c86bf22a9de3d9ea509695eca1dfb64bdd",
+  "head_branch": "main",
+  "run_started_at": "2026-12-20T16:32:43Z",
+  "updated_at": "2026-12-20T16:34:16Z",
+  "html_url": "https://github.com/SynomosAI/open-review-bench/actions/runs/50650854898",
+  "source_log_sha256": "f6b39ae89a451308919f86a8c3e76d8af90ba8a3657cb16baea4308683f20724",
+  "source_log_note": "GitHub REST actions/jobs/156291855549/logs via gh api --allow-escape-sequences; ANSI prefix retained; job log only",
+  "supersedes_run": 50610311132
+}

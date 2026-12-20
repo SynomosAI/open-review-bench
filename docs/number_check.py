@@ -143,6 +143,8 @@ EXCUSED = {
     ("acceptance_history/2026-12-13_49083047855/acceptance_report.md", "1 gaps"): "the archived run's own fixture count",
     ("acceptance_history/2026-12-20_50610311132/acceptance_report.md", "1 gap"): "the archived run's own fixture count",
     ("acceptance_history/2026-12-20_50610311132/acceptance_report.md", "1 gaps"): "the archived run's own fixture count",
+    ("acceptance_history/2026-12-20_50650854898/acceptance_report.md", "1 gap"): "the archived run's own fixture count",
+    ("acceptance_history/2026-12-20_50650854898/acceptance_report.md", "1 gaps"): "the archived run's own fixture count",
     ("audit/test-results.md", "1 gap"): "a run's own fixture count",
     ("audit/test-results.md", "1 gaps"): "a run's own fixture count",
     ("diagnose/self_diagnosis_report.md", "1 gap"): "a diagnosis fixture",

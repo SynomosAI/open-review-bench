@@ -49,3 +49,29 @@ To recheck a copy:
 sha256sum -c acceptance_history/2026-12-20_50610311132/SHA256SUMS
 python binding/binding.py --structure-only --report acceptance_history/2026-12-20_50610311132/acceptance_report.json
 ```
+
+## 2026-12-20 — run 50650854898
+
+The post-PR-#120 `main` run (main `4d49c0c86bf22a9de3d9ea509695eca1dfb64bdd`). Its acceptance output
+was printed by the workflow but not carried into the tree until this record; the previous record
+(50610311132) was measured before the DOI citation change and therefore names older rules. This
+record **supersedes it as the latest measurement** and keeps it: both stay here, and the signed
+12-13 root pair stays the report the signed chain names.
+
+- run: <https://github.com/SynomosAI/open-review-bench/actions/runs/50650854898>
+- measured commit: `4d49c0c86bf22a9de3d9ea509695eca1dfb64bdd`; workflow `selftest`, event `push`,
+  branch `main`, conclusion `success`
+- Linux · CPython 3.14.4 · environment `env-d4de7712` · rule `rules-319da358`
+- 73 of 73 stations passed; 0 failed; 0 not applicable; 0 unknown; 0 blocked
+- JSON sha256 `1085473ffd82f29cddba377d0bf8f9cf39c36556a83ada36ffba65659cda6801`
+- Markdown sha256 `3bf189b87539cdf9b4ac247b5658f67c095d4d33dae71edca3c67be961bb2c7d`
+
+The bytes were carried from the public run log with `stations/carry.py --run 50650854898
+--from-log … --write`, which checks the run id, the commit, the clean-tree flag, the rule
+version, and the 73-station plan before writing them. This is a same-operator CI run, not a new
+signature and not an independent review.
+
+```
+sha256sum -c acceptance_history/2026-12-20_50650854898/SHA256SUMS
+python binding/binding.py --structure-only --report acceptance_history/2026-12-20_50650854898/acceptance_report.json
+```

@@ -1,11 +1,11 @@
 {
  "note": "One row per tracked file: what class it is in, what licence it carries, who first committed it, and for generated files the command that wrote it. Rendered by `python ip/ip.py --render`; --check refuses a stale copy.",
- "files": 846,
+ "files": 852,
  "by_kind": {
   "generated": 44,
   "licence": 1,
   "manifest": 1,
-  "original": 800
+  "original": 806
  },
  "rows": [
   {
@@ -422,6 +422,34 @@
    "licence": "MIT",
    "author": "zhaoxinghua09-cell",
    "author_email": "zhaoxinghua09-cell@users.noreply.github.com"
+  },
+  {
+   "path": "acceptance_history/2026-12-20_50650854898/SHA256SUMS",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "acceptance_history/2026-12-20_50650854898/acceptance_report.json",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "acceptance_history/2026-12-20_50650854898/acceptance_report.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "acceptance_history/2026-12-20_50650854898/source_run.json",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
   },
   {
    "path": "acceptance_history/README.md",
@@ -3071,6 +3099,20 @@
   },
   {
    "path": "interop/phase-map.json",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "interop/proof_coverage.json",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "interop/proof_coverage.py",
    "kind": "original",
    "licence": "MIT",
    "author": "Xinghua Zhao",
