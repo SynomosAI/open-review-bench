@@ -99,3 +99,21 @@ in the script and the runbook fails until it matches again.
 - Anything about the draft's own test vectors. This file never fetches them and never claims to.
 - That a signature is worthless. It shows the opposite in one direction - a valid proof over an
   unauthorized chain - which is the reason the table keeps the two questions apart.
+
+## Per-case and per-hop proof coverage register
+
+`interop/proof_coverage.py` turns the same 22 hops into a register: for each of the seven WIMSE-shaped
+cases it records the expected proof type, the input object, the material (all four kinds `ABSENT`),
+the verifier (none for the draft's format), the expected result, the structural result actually
+observed, and the missing item; for each of the 22 hops it records the proof-shaped fields present
+(none). It also lists the negative controls from the task list: tamper payload and wrong key were run
+against our own HMAC construction and passed; wrong issuer, expired timestamp, wrong subject/scope
+and replayed nonce are `NOT_RUN` because there is nothing to verify.
+
+    python3 interop/proof_coverage.py --selftest
+    python3 interop/proof_coverage.py --check
+
+The `claim_gate` in `interop/proof_coverage.json` is **REFUSE**: while proof material is ABSENT and
+no verifier for the draft's format exists, the register refuses any claim that the seven cases are
+cryptographically verified. A proof-shaped field added to a fixture is counted, but it does not
+raise `cryptographic_cases_verified` (still 0) or the gate.

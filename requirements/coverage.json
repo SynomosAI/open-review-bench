@@ -747,9 +747,15 @@
    "path": "fg-tida-20261219/aims191-clock-extension/hard_rows_check.py",
    "what": "AIMS 191 clock-extension hard-row checker",
    "why_out_of_scope": "single-issue external mapping checker; no bench requirement states its guarantee yet"
+  },
+  {
+   "category": "checker",
+   "path": "interop/proof_coverage.py",
+   "what": "per-case / per-hop proof coverage register over the seven WIMSE-shaped chains",
+   "why_out_of_scope": "a reporting register over data that R18 (interop/proof_gap.py) already governs; it adds no new proof guarantee, and its counts are derived from the same fixtures and proof_gap count"
   }
  ],
- "panorama_style_count": 191,
+ "panorama_style_count": 192,
  "requirements": null,
- "scripts_counted": 217
+ "scripts_counted": 218
 }

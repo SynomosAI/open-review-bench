@@ -4,10 +4,18 @@
   "GAP-8E750B": {
    "first_seen": "2026-12-12",
    "last_changed": "2026-12-12",
-   "observations": 107,
-   "same_for": 107,
+   "observations": 108,
+   "same_for": 108,
    "digest": "ae564b9d4e02067c",
    "check": "ledgers are growing"
+  },
+  "GAP-928C92": {
+   "first_seen": "2026-12-21",
+   "last_changed": "2026-12-21",
+   "observations": 1,
+   "same_for": 1,
+   "digest": "1964ffe1f6fb7146",
+   "check": "pages agree with scripts"
   }
  },
  "updated": "2026-12-21"

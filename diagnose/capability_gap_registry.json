@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T00:27:12+0800",
+ "generated_at": "2026-12-21T02:13:11+0800",
  "gaps": [
   {
    "id": "GAP-8E750B",
@@ -11,9 +11,23 @@
    "needs": "outside",
    "first_seen": "2026-12-12",
    "last_changed": "2026-12-12",
-   "observations": 107,
-   "same_for": 107,
+   "observations": 108,
+   "same_for": 108,
    "stale": true
+  },
+  {
+   "id": "GAP-928C92",
+   "priority": "P1",
+   "check": "pages agree with scripts",
+   "result": "FAIL",
+   "evidence": "FAIL acceptance_history/2026-12-20_50650854898/acceptance_report.md: says '1 gap', the table holds 23",
+   "remedy": "rerun `panorama.py`, `zh_cover.py --write`, `outward_check.py`, `docs/number_check.py`, then re-check",
+   "needs": "self",
+   "first_seen": "2026-12-21",
+   "last_changed": "2026-12-21",
+   "observations": 1,
+   "same_for": 1,
+   "stale": false
   }
  ]
 }

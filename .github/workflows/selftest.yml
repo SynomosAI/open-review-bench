@@ -492,6 +492,11 @@ jobs:
           python3 interop/proof_gap.py --selftest
           python3 interop/proof_gap.py --check
 
+      - name: every case and hop says whether proof material is present (it is ABSENT)
+        run: |
+          python3 interop/proof_coverage.py --selftest
+          python3 interop/proof_coverage.py --check
+
       # Until now the report kept at the root was one a laptop wrote: it named a commit no run had
       # tested, said the tree was dirty, and named no workflow. The station that quotes it could not
       # tell. This one can: the file must be from a run that had a workflow, a clean tree, and a
@@ -515,5 +520,4 @@ jobs:
             exit 1
           fi
           echo "every step above read the tree and left it unchanged"
-
 
