@@ -1,9 +1,9 @@
 {
- "note": "One anonymous GET per declared URL, from one machine on one day. 200 means the server answered; it does not mean the page still says what we cite it for.",
- "probed_at": "2026-12-20T21:23:22+08:00",
- "universe": 148,
+ "note": "One anonymous GET per declared URL, from one machine on one day. 200 means the server answered; it does not mean the page still says what we cite it for. 2026-12-21: targeted refresh of the newly declared run URL only; earlier rows keep their checked_at.",
+ "probed_at": "2026-12-21T06:12:45+08:00",
+ "universe": 149,
  "counts": {
-  "reached": 94,
+  "reached": 95,
   "answered_error": 1,
   "unreachable_this_run": 53,
   "login_door": 2,
@@ -1931,6 +1931,17 @@
    "door": false,
    "outcome": "unreachable_this_run",
    "error": "URLError"
+  },
+  {
+   "url": "https://github.com/SynomosAI/open-review-bench/actions/runs/50650854898",
+   "checked_at": "2026-12-21T06:12:43+08:00",
+   "looks": 1,
+   "errors": [],
+   "status": 200,
+   "final_url": "https://github.com/SynomosAI/open-review-bench/actions/runs/50650854898",
+   "bytes": 151869,
+   "door": false,
+   "outcome": "reached"
   }
  ]
 }
