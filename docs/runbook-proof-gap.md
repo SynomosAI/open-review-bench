@@ -117,3 +117,25 @@ The `claim_gate` in `interop/proof_coverage.json` is **REFUSE**: while proof mat
 no verifier for the draft's format exists, the register refuses any claim that the seven cases are
 cryptographically verified. A proof-shaped field added to a fixture is counted, but it does not
 raise `cryptographic_cases_verified` (still 0) or the gate.
+
+## Upstream draft -02 vectors — a separate family, not our seven chains
+
+The draft's Appendix B publishes a reference implementation and offline-verification vectors
+(attenu-guard, Apache-2.0). `requirements.txt` pins `attenu-guard==0.23.0`. We replay the -02 set
+and cross-check its cryptographic layers with our own standard-library HS256 verification:
+
+    python3 interop/wimse_upstream_check.py --selftest
+    python3 interop/wimse_upstream_check.py --check
+
+Measured on 2026-12-21 (upstream commit 61fa604a, 39 vectors): the reference verifier agrees with
+all 39 expectations; our independent checks confirm all 6 accept vectors carry valid HS256
+signatures and matching par_hash, detect both par_hash_mismatch vectors, find the one
+signature_invalid vector is an alg-not-accepted (HS256 not in its accepted_algs), and agree on the
+3 expired vectors. `malformed` (17) and `not_narrower` (8) are only recorded as the reference
+verifier sees them — we did not reimplement scope subsumption. Steps 6 (holder binding) and 7
+(status list) are not scored by these vectors, and the HS256 keys are public test fixtures.
+
+This does **not** promote ORB's seven own `interop/wimse_vectors.py` chains: they remain unsigned,
+`interop/proof_coverage.json` still records all 7 ABSENT, `cryptographic_cases_verified` 0 and
+`claim_gate` REFUSE. It is a separate upstream evidence family with its own result file
+`interop/wimse_upstream_result.json`.

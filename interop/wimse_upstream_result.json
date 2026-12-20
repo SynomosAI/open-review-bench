@@ -1,0 +1,642 @@
+{
+ "schema": "orb.wimse-upstream-check/1",
+ "checked_on": "2026-12-21",
+ "upstream": {
+  "repo": "https://github.com/attenu-io/attenu-guard",
+  "commit": "61fa604a8c58106ec8b0ce45ac4f98a39d3efa30",
+  "version": "0.23.0",
+  "license": "Apache-2.0",
+  "vectors": "tests/vectors-02 (installed as attenu_guard.vectors draft02)"
+ },
+ "vectors": {
+  "set": "tests/vectors-02",
+  "draft": "02",
+  "count": 39,
+  "reference_agrees": 39,
+  "reference_disagrees": [],
+  "outcome_counts": {
+   "accept": 6,
+   "principal_altered": 1,
+   "malformed": 17,
+   "audience_mismatch": 1,
+   "signature_invalid": 1,
+   "not_narrower": 8,
+   "expired": 3,
+   "par_hash_mismatch": 2
+  }
+ },
+ "summary": {
+  "accept_vectors": 6,
+  "all_accept_have_valid_signatures_and_par_hash": true,
+  "par_hash_mismatch_vectors": [
+   "reject_altered_sub_and_par_hash.json",
+   "reject_reissued_parent.json"
+  ],
+  "par_hash_vectors_detected_independently": true,
+  "expired_vectors": [
+   "reject_child_exp_exceeds_parent.json",
+   "reject_now_equals_exp.json",
+   "reject_now_after_exp.json"
+  ],
+  "signature_invalid_vectors": [
+   "reject_alg_not_accepted.json"
+  ],
+  "signature_invalid_is_alg_not_accepted": [
+   "reject_alg_not_accepted.json"
+  ]
+ },
+ "limits": [
+  "the reference verifier is attenu-guard's own implementation of its draft; this is a self-consistency score of their vectors, not an independent conformance result",
+  "the independent stdlib checks cover HS256 signature math, par_hash, del_depth, exp monotonicity, the now window and audience; they do NOT reimplement scope subsumption or constraint semantics, so they cannot decide the not_narrower or malformed vectors",
+  "the HS256 test keys are public vector fixtures, not production keys",
+  "steps 6 (holder binding) and 7 (status list) are not scored by these vectors",
+  "these are upstream vectors, not ORB's seven own wimse_vectors cases (still ABSENT)"
+ ],
+ "rows": [
+  {
+   "name": "valid_chain.json",
+   "expect": "accept",
+   "reference_outcome": "accept",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": true,
+    "par_hash_ok": true,
+    "del_depth_equals_position": true,
+    "exp_monotonic": true,
+    "within_now_window": true,
+    "audience_matches": true
+   }
+  },
+  {
+   "name": "valid_audience_array.json",
+   "expect": "accept",
+   "reference_outcome": "accept",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": true,
+    "par_hash_ok": true,
+    "del_depth_equals_position": true,
+    "exp_monotonic": true,
+    "within_now_window": true,
+    "audience_matches": true
+   }
+  },
+  {
+   "name": "valid_opaque_exact.json",
+   "expect": "accept",
+   "reference_outcome": "accept",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": true,
+    "par_hash_ok": true,
+    "del_depth_equals_position": true,
+    "exp_monotonic": true,
+    "within_now_window": true,
+    "audience_matches": true
+   }
+  },
+  {
+   "name": "valid_range_min_max.json",
+   "expect": "accept",
+   "reference_outcome": "accept",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": true,
+    "par_hash_ok": true,
+    "del_depth_equals_position": true,
+    "exp_monotonic": true,
+    "within_now_window": true,
+    "audience_matches": true
+   }
+  },
+  {
+   "name": "valid_unknown_constraint_identical.json",
+   "expect": "accept",
+   "reference_outcome": "accept",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": true,
+    "par_hash_ok": true,
+    "del_depth_equals_position": true,
+    "exp_monotonic": true,
+    "within_now_window": true,
+    "audience_matches": true
+   }
+  },
+  {
+   "name": "reject_principal_altered.json",
+   "expect": "principal_altered",
+   "reference_outcome": "principal_altered",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": true,
+    "par_hash_ok": true,
+    "del_depth_equals_position": true,
+    "exp_monotonic": true,
+    "within_now_window": true,
+    "audience_matches": true
+   }
+  },
+  {
+   "name": "reject_root_without_principal.json",
+   "expect": "malformed",
+   "reference_outcome": "malformed",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": true,
+    "par_hash_ok": true,
+    "del_depth_equals_position": true,
+    "exp_monotonic": true,
+    "within_now_window": true,
+    "audience_matches": true
+   }
+  },
+  {
+   "name": "reject_missing_client_id.json",
+   "expect": "malformed",
+   "reference_outcome": "malformed",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": true,
+    "par_hash_ok": true,
+    "del_depth_equals_position": true,
+    "exp_monotonic": true,
+    "within_now_window": true,
+    "audience_matches": true
+   }
+  },
+  {
+   "name": "reject_aud_null.json",
+   "expect": "malformed",
+   "reference_outcome": "malformed",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": true,
+    "par_hash_ok": true,
+    "del_depth_equals_position": true,
+    "exp_monotonic": true,
+    "within_now_window": true,
+    "audience_matches": false
+   }
+  },
+  {
+   "name": "reject_aud_empty_array.json",
+   "expect": "malformed",
+   "reference_outcome": "malformed",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": true,
+    "par_hash_ok": true,
+    "del_depth_equals_position": true,
+    "exp_monotonic": true,
+    "within_now_window": true,
+    "audience_matches": false
+   }
+  },
+  {
+   "name": "reject_audience_mismatch.json",
+   "expect": "audience_mismatch",
+   "reference_outcome": "audience_mismatch",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": true,
+    "par_hash_ok": true,
+    "del_depth_equals_position": true,
+    "exp_monotonic": true,
+    "within_now_window": true,
+    "audience_matches": false
+   }
+  },
+  {
+   "name": "reject_missing_cnf.json",
+   "expect": "malformed",
+   "reference_outcome": "malformed",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": true,
+    "par_hash_ok": true,
+    "del_depth_equals_position": true,
+    "exp_monotonic": true,
+    "within_now_window": true,
+    "audience_matches": true
+   }
+  },
+  {
+   "name": "reject_cnf_without_confirmation.json",
+   "expect": "malformed",
+   "reference_outcome": "malformed",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": true,
+    "par_hash_ok": true,
+    "del_depth_equals_position": true,
+    "exp_monotonic": true,
+    "within_now_window": true,
+    "audience_matches": true
+   }
+  },
+  {
+   "name": "reject_unsafe_integer.json",
+   "expect": "malformed",
+   "reference_outcome": "malformed",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": true,
+    "par_hash_ok": null,
+    "del_depth_equals_position": true,
+    "exp_monotonic": true,
+    "within_now_window": true,
+    "audience_matches": true
+   }
+  },
+  {
+   "name": "reject_alg_not_accepted.json",
+   "expect": "signature_invalid",
+   "reference_outcome": "signature_invalid",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": false,
+    "par_hash_ok": true,
+    "del_depth_equals_position": true,
+    "exp_monotonic": true,
+    "within_now_window": true,
+    "audience_matches": true
+   }
+  },
+  {
+   "name": "reject_wildcard_over_opaque.json",
+   "expect": "not_narrower",
+   "reference_outcome": "not_narrower",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": true,
+    "par_hash_ok": true,
+    "del_depth_equals_position": true,
+    "exp_monotonic": true,
+    "within_now_window": true,
+    "audience_matches": true
+   }
+  },
+  {
+   "name": "reject_opaque_over_wildcard.json",
+   "expect": "not_narrower",
+   "reference_outcome": "not_narrower",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": true,
+    "par_hash_ok": true,
+    "del_depth_equals_position": true,
+    "exp_monotonic": true,
+    "within_now_window": true,
+    "audience_matches": true
+   }
+  },
+  {
+   "name": "reject_opaque_case_folded.json",
+   "expect": "not_narrower",
+   "reference_outcome": "not_narrower",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": true,
+    "par_hash_ok": true,
+    "del_depth_equals_position": true,
+    "exp_monotonic": true,
+    "within_now_window": true,
+    "audience_matches": true
+   }
+  },
+  {
+   "name": "reject_mixed_case_wildcard.json",
+   "expect": "malformed",
+   "reference_outcome": "malformed",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": true,
+    "par_hash_ok": true,
+    "del_depth_equals_position": true,
+    "exp_monotonic": true,
+    "within_now_window": true,
+    "audience_matches": true
+   }
+  },
+  {
+   "name": "reject_newline_scope.json",
+   "expect": "malformed",
+   "reference_outcome": "malformed",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": true,
+    "par_hash_ok": true,
+    "del_depth_equals_position": true,
+    "exp_monotonic": true,
+    "within_now_window": true,
+    "audience_matches": true
+   }
+  },
+  {
+   "name": "reject_max_lifetime_widened.json",
+   "expect": "not_narrower",
+   "reference_outcome": "not_narrower",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": true,
+    "par_hash_ok": true,
+    "del_depth_equals_position": true,
+    "exp_monotonic": true,
+    "within_now_window": true,
+    "audience_matches": true
+   }
+  },
+  {
+   "name": "reject_max_subtree_widened.json",
+   "expect": "not_narrower",
+   "reference_outcome": "not_narrower",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": true,
+    "par_hash_ok": true,
+    "del_depth_equals_position": true,
+    "exp_monotonic": true,
+    "within_now_window": true,
+    "audience_matches": true
+   }
+  },
+  {
+   "name": "reject_cross_type_lifetime_for_max.json",
+   "expect": "not_narrower",
+   "reference_outcome": "not_narrower",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": true,
+    "par_hash_ok": true,
+    "del_depth_equals_position": true,
+    "exp_monotonic": true,
+    "within_now_window": true,
+    "audience_matches": true
+   }
+  },
+  {
+   "name": "reject_child_exp_exceeds_parent.json",
+   "expect": "expired",
+   "reference_outcome": "expired",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": true,
+    "par_hash_ok": true,
+    "del_depth_equals_position": true,
+    "exp_monotonic": false,
+    "within_now_window": true,
+    "audience_matches": true
+   }
+  },
+  {
+   "name": "reject_child_raises_del_max_depth.json",
+   "expect": "not_narrower",
+   "reference_outcome": "not_narrower",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": true,
+    "par_hash_ok": true,
+    "del_depth_equals_position": true,
+    "exp_monotonic": true,
+    "within_now_window": true,
+    "audience_matches": true
+   }
+  },
+  {
+   "name": "reject_rank_order_mismatch.json",
+   "expect": "not_narrower",
+   "reference_outcome": "not_narrower",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": true,
+    "par_hash_ok": true,
+    "del_depth_equals_position": true,
+    "exp_monotonic": true,
+    "within_now_window": true,
+    "audience_matches": true
+   }
+  },
+  {
+   "name": "reject_rank_without_order.json",
+   "expect": "malformed",
+   "reference_outcome": "malformed",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": true,
+    "par_hash_ok": true,
+    "del_depth_equals_position": true,
+    "exp_monotonic": true,
+    "within_now_window": true,
+    "audience_matches": true
+   }
+  },
+  {
+   "name": "reject_rank_outside_order.json",
+   "expect": "malformed",
+   "reference_outcome": "malformed",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": true,
+    "par_hash_ok": true,
+    "del_depth_equals_position": true,
+    "exp_monotonic": true,
+    "within_now_window": true,
+    "audience_matches": true
+   }
+  },
+  {
+   "name": "reject_duplicate_key_type.json",
+   "expect": "malformed",
+   "reference_outcome": "malformed",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": true,
+    "par_hash_ok": true,
+    "del_depth_equals_position": true,
+    "exp_monotonic": true,
+    "within_now_window": true,
+    "audience_matches": true
+   }
+  },
+  {
+   "name": "reject_constraint_extra_member.json",
+   "expect": "malformed",
+   "reference_outcome": "malformed",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": true,
+    "par_hash_ok": true,
+    "del_depth_equals_position": true,
+    "exp_monotonic": true,
+    "within_now_window": true,
+    "audience_matches": true
+   }
+  },
+  {
+   "name": "reject_detail_extra_member.json",
+   "expect": "malformed",
+   "reference_outcome": "malformed",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": true,
+    "par_hash_ok": true,
+    "del_depth_equals_position": true,
+    "exp_monotonic": true,
+    "within_now_window": true,
+    "audience_matches": true
+   }
+  },
+  {
+   "name": "reject_second_detail.json",
+   "expect": "malformed",
+   "reference_outcome": "malformed",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": true,
+    "par_hash_ok": true,
+    "del_depth_equals_position": true,
+    "exp_monotonic": true,
+    "within_now_window": true,
+    "audience_matches": true
+   }
+  },
+  {
+   "name": "reject_unknown_detail_type.json",
+   "expect": "malformed",
+   "reference_outcome": "malformed",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": true,
+    "par_hash_ok": true,
+    "del_depth_equals_position": true,
+    "exp_monotonic": true,
+    "within_now_window": true,
+    "audience_matches": true
+   }
+  },
+  {
+   "name": "reject_child_adds_detail_type.json",
+   "expect": "malformed",
+   "reference_outcome": "malformed",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": true,
+    "par_hash_ok": true,
+    "del_depth_equals_position": true,
+    "exp_monotonic": true,
+    "within_now_window": true,
+    "audience_matches": true
+   }
+  },
+  {
+   "name": "reject_altered_sub_and_par_hash.json",
+   "expect": "par_hash_mismatch",
+   "reference_outcome": "par_hash_mismatch",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": true,
+    "par_hash_ok": false,
+    "del_depth_equals_position": true,
+    "exp_monotonic": true,
+    "within_now_window": true,
+    "audience_matches": true
+   }
+  },
+  {
+   "name": "reject_reissued_parent.json",
+   "expect": "par_hash_mismatch",
+   "reference_outcome": "par_hash_mismatch",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": true,
+    "par_hash_ok": false,
+    "del_depth_equals_position": true,
+    "exp_monotonic": true,
+    "within_now_window": true,
+    "audience_matches": true
+   }
+  },
+  {
+   "name": "valid_now_before_exp.json",
+   "expect": "accept",
+   "reference_outcome": "accept",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": true,
+    "par_hash_ok": true,
+    "del_depth_equals_position": true,
+    "exp_monotonic": true,
+    "within_now_window": true,
+    "audience_matches": true
+   }
+  },
+  {
+   "name": "reject_now_equals_exp.json",
+   "expect": "expired",
+   "reference_outcome": "expired",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": true,
+    "par_hash_ok": true,
+    "del_depth_equals_position": true,
+    "exp_monotonic": true,
+    "within_now_window": false,
+    "audience_matches": true
+   }
+  },
+  {
+   "name": "reject_now_after_exp.json",
+   "expect": "expired",
+   "reference_outcome": "expired",
+   "reference_agrees": true,
+   "our_crypto_checks": {
+    "signatures_ok": true,
+    "alg_in_accepted": true,
+    "par_hash_ok": true,
+    "del_depth_equals_position": true,
+    "exp_monotonic": true,
+    "within_now_window": false,
+    "audience_matches": true
+   }
+  }
+ ]
+}

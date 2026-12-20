@@ -753,9 +753,15 @@
    "path": "interop/proof_coverage.py",
    "what": "per-case / per-hop proof coverage register over the seven WIMSE-shaped chains",
    "why_out_of_scope": "a reporting register over data that R18 (interop/proof_gap.py) already governs; it adds no new proof guarantee, and its counts are derived from the same fixtures and proof_gap count"
+  },
+  {
+   "category": "checker",
+   "path": "interop/wimse_upstream_check.py",
+   "what": "replays the WIMSE draft -02 upstream vectors (attenu-guard) and cross-checks crypto layers with stdlib HS256",
+   "why_out_of_scope": "a read-only replay of a third-party vector set; its counts are derived from the installed attenu-guard 0.23.0 vectors and it is exercised by CI + selftest; it adds no ORB guarantee about our own seven chains"
   }
  ],
- "panorama_style_count": 192,
+ "panorama_style_count": 193,
  "requirements": null,
- "scripts_counted": 218
+ "scripts_counted": 219
 }

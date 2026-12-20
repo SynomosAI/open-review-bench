@@ -4,11 +4,11 @@ Rendered by `python ip/ip.py --render` from git history, `ip/classify.json` and 
 
 | | |
 |---|---|
-| tracked files | 852 |
+| tracked files | 854 |
 | class: generated | 44 |
 | class: licence | 1 |
 | class: manifest | 1 |
-| class: original | 806 |
+| class: original | 808 |
 | licence | MIT, one licence for the whole tree |
 | copyright holder | Steven Zhao |
 
@@ -39,6 +39,7 @@ Two of the three git identities on this repository belong to one person; the reg
 | cryptography | >=42.0 | Apache-2.0 OR BSD-3-Clause | human_sign.py (Ed25519 signing) | sign with a stdlib-only scheme, or accept unsigned records and say so on the report |
 | opentimestamps-client | optional, binary `ots` | LGPL-3.0 | the external time anchor (optional) | a stamp that cannot be verified offline is dropped from the claim, not silently kept |
 | asn1crypto | ==1.5.1 | MIT | release/stamp.py and offline_verifier/verify.py, to parse an RFC 3161 timestamp token and read the CMS signed attributes out of it | without it the offline verifier refuses to call the timestamp checked and says so in words, rather than passing a token it cannot read |
+| attenu-guard | ==0.23.0 | Apache-2.0 | interop/wimse_upstream_check.py (WIMSE draft -02 upstream vectors plus the reference verifier); zero runtime dependencies | skip the upstream vector family only; ORB's own seven chains are unaffected and stay ABSENT |
 
 ## Core assets, frozen
 

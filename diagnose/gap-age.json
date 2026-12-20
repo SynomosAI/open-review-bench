@@ -4,8 +4,8 @@
   "GAP-8E750B": {
    "first_seen": "2026-12-12",
    "last_changed": "2026-12-12",
-   "observations": 111,
-   "same_for": 111,
+   "observations": 115,
+   "same_for": 115,
    "digest": "ae564b9d4e02067c",
    "check": "ledgers are growing"
   }

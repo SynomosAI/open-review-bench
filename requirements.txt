@@ -10,3 +10,6 @@
 # `.ots` file needs no network.
 cryptography==51.0.1
 asn1crypto==1.5.1
+# WIMSE draft -02 upstream vectors + reference verifier (interop/wimse_upstream_check.py);
+# Apache-2.0; zero runtime dependencies.
+attenu-guard==0.23.0
