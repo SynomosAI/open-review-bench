@@ -31,7 +31,15 @@
   "gen_time": "2026-12-13T07:43:10Z",
   "authority": "DigiCert Timestamp Authority"
  },
- "doi": null,
- "doi_note": "No DOI is claimed and none has been registered: the bench has no Zenodo or DataCite account behind it, and a DOI-shaped string that resolves to nothing would be worse than an empty field. What exists instead is an independent timestamp over the report digest (cite/anchor/), which proves the bytes existed at a time without proving anyone read them.",
- "how_to_cite": "Zhao, Steven (2026). Open Review Bench: a bench that checks its own claims (version 0.19.0), commit 3aeca12, report digest sha256:b55bbc88b7da45a2, timestamped by the DigiCert Timestamp Authority at 2026-12-13T07:43:10Z. https://github.com/SynomosAI/open-review-bench"
+ "doi": "10.5281/zenodo.25455278",
+ "doi_note": "Zenodo version DOI 10.5281/zenodo.25455278, registered 2026-12-20 for the main-branch snapshot at commit 6af541b0 (census v329); concept DOI 10.5281/zenodo.25455277. It is an artifact snapshot DOI, not a peer-reviewed publication. The RFC 3161 timestamp remains separate evidence that the report digest existed at a time.",
+ "how_to_cite": "Zhao, Steven (2026). Open Review Bench: a bench that checks its own claims (version 0.19.0), commit 3aeca12, report digest sha256:b55bbc88b7da45a2, timestamped by the DigiCert Timestamp Authority at 2026-12-13T07:43:10Z. https://github.com/SynomosAI/open-review-bench Version DOI: 10.5281/zenodo.25455278 (concept 10.5281/zenodo.25455277).",
+ "registration": {
+  "registry": "Zenodo (DataCite)",
+  "resolver": "https://doi.org/10.5281/zenodo.25455278",
+  "record": "https://zenodo.org/records/25455278",
+  "concept_doi": "10.5281/zenodo.25455277",
+  "registered_on": "2026-12-20",
+  "snapshot_commit": "6af541b01784c7f490c79b10078fe7e729bb56b8"
+ }
 }

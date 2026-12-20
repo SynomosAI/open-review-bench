@@ -1,8 +1,8 @@
 # What to cite, and what the citation can be checked against
 
-`GLOBAL.md` row 4 of the research table said `not yet`, with four words beside it: *no DOI and no external anchor*. Both halves were true, and only one of them was fixable here.
+`GLOBAL.md` row 4 of the research table once said `not yet`, with four words beside it: *no DOI and no external anchor*. Both halves were true at first. The 2026-12-20 snapshot now has a Zenodo-issued DOI.
 
-A DOI needs a registration this bench has no account for. It would be easy to write `doi: 10.5281/zenodo.0000000` and let a reader discover the truth by clicking. That string is not in this repository.
+The DOI was registered on 2026-12-20: version DOI `10.5281/zenodo.25455278` for the main-branch snapshot at commit `6af541b0` (census v329), concept DOI `10.5281/zenodo.25455277`. `cite/cite.json` carries the registration, and `CITATION.cff` is rendered from it. This is an artifact-snapshot DOI, not a peer-reviewed publication and not proof of adoption; the RFC 3161 timestamp below remains separate evidence that the report digest existed at a time.
 
 An external anchor needs nothing but a third party willing to say *these bytes existed at this time* — and a timestamp authority will say exactly that about a hash without knowing or caring what the hash is of. So this round took one.
 
@@ -65,7 +65,7 @@ So the record is now the only place those numbers are written. `python cite/cite
 
 ## What this cannot do
 
-It cannot make anyone cite the bench. It cannot prove the timestamp authority is trustworthy — it proves that *an* authority answered, and names which one. It cannot replace a DOI where a venue demands one; a venue that requires a DOI will not accept an RFC 3161 token, and the honest answer there is "this bench has no DOI", not a fabricated string. And it cannot stop the report from changing next round: when it does, the anchor goes stale, `--check` says so, and `--anchor` takes a new timestamp over the new bytes — which is what this round did, after the report was rebuilt with the sixty-eighth station in it.
+It cannot make anyone cite the bench. It cannot prove the timestamp authority is trustworthy — it proves that *an* authority answered, and names which one. A DOI and this timestamp answer different questions: the DOI names the snapshot; the token says the report digest existed at a time. Neither is peer review. And it cannot stop the report from changing next round: when it does, the anchor goes stale, `--check` says so, and `--anchor` takes a new timestamp over the new bytes — which is what this round did, after the report was rebuilt with the sixty-eighth station in it.
 
 ## Reproducing it
 

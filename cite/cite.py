@@ -435,11 +435,12 @@ def status(doc):
     p = os.path.join(ROOT, doc.get("anchor", {}).get("record") or "")
     if os.path.exists(p):
         rec = json.load(open(p, encoding="utf-8"))
-    return ("version %s, report digest %s, anchored by %s at %s (imprint %s, signature %s); DOI: "
-            "none claimed" % (doc.get("version"), str(rec.get("digest"))[:12],
-                              rec.get("authority"), rec.get("gen_time"),
-                              "checked" if rec.get("imprint_matches_report") else "not checked",
-                              "walked" if rec.get("signature_verified") else "not walked"))
+    return ("version %s, report digest %s, anchored by %s at %s (imprint %s, signature %s); DOI: %s"
+            % (doc.get("version"), str(rec.get("digest"))[:12],
+               rec.get("authority"), rec.get("gen_time"),
+               "checked" if rec.get("imprint_matches_report") else "not checked",
+               "walked" if rec.get("signature_verified") else "not walked",
+               doc.get("doi") or "none claimed"))
 
 
 def selftest():
@@ -468,7 +469,7 @@ def selftest():
     checks["a how-to-cite line without the version is refused"] = "does not carry the version" in broken(
         how_to_cite="Zhao, Steven (2026). Open Review Bench, sha256:8df04410064dbbec")
     checks["a DOI with no registration is refused"] = "no registration behind it" in broken(
-        doi="10.5281/zenodo.0000000")
+        doi="10.5281/zenodo.0000000", registration=None)
     checks["an abstract that counts the stations is refused"] = "counts" in broken(
         abstract="A bench: 70 stations, 73 requirements, a report.")
     checks["a report that moved is refused"] = "timestamp over different bytes" in " | ".join(
