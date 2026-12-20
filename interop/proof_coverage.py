@@ -14,6 +14,12 @@ verification is 0 of 7, and the gate REFUSES any claim that the chain is
 cryptographically verified. A PASS in this file only ever describes a structural
 rejection; it never becomes a cryptographic result.
 
+Material presence is derived, not typed: every field of every hop in a case is
+read against four field groups (signature / certificate / timestamp / witness),
+and `status` / `material` follow from what was found. Adding such a field moves
+that case to PRESENT but, because no verifier for the draft's format exists,
+never raises `cryptographic_cases_verified` or opens the claim gate.
+
     python3 interop/proof_coverage.py --write   # write interop/proof_coverage.json
     python3 interop/proof_coverage.py --check   # recompute and compare, print summary
     python3 interop/proof_coverage.py --selftest
@@ -32,10 +38,76 @@ import proof_gap as G  # noqa: E402
 import wimse_vectors as W  # noqa: E402
 
 OUT = os.path.join(HERE, "proof_coverage.json")
-MATERIAL_KINDS = ("signature", "certificate", "timestamp", "witness")
+
+# What counts as "material" for each of the four kinds. The signature group is
+# proof_gap's PROOF_FIELDS; the other groups are field names a certificate, a
+# timestamp / transparency receipt, or a witness would plausibly use. They are
+# detection names only — finding one does not verify it.
+MATERIAL_FIELDS = {
+    "signature": ("sig", "signature", "mac", "proof", "jws", "cose", "keystream"),
+    "certificate": ("certificate", "cert", "x5c", "x5t", "certificate_chain"),
+    "timestamp": ("timestamp", "ts", "tsa", "timestamp_token", "time_stamp", "ots", "anchor"),
+    "witness": ("witness", "witnesses", "receipts", "cosignatures", "quorum"),
+}
+MATERIAL_KINDS = tuple(MATERIAL_FIELDS)
 CASE_FIELDS = ("id", "input_object", "hops", "expected_proof_type", "material",
-               "verifier", "expected_result", "actual_structural_result",
-               "actual_cryptographic_result", "missing", "status")
+               "material_fields_present", "verifier", "expected_result",
+               "actual_structural_result", "actual_cryptographic_result", "missing", "status")
+
+# Per-case expectation: the proof form that case would need and what is missing.
+# (The same generic text for all seven was a review finding; these name the
+# specific binding or witness the failure mode is about.)
+EXPECTATIONS = {
+    "widened scope": {
+        "expected_proof_type": "issuer signature over the child delegation's ops/ceiling commitment",
+        "missing": ["signature over the child hop's ops (scope) commitment",
+                    "issuer public key / certificate binding"],
+    },
+    "exceeded ceiling": {
+        "expected_proof_type": "issuer signature over the root delegation's ops and ceiling",
+        "missing": ["signature over the root hop's ops/ceiling",
+                    "issuer public key / certificate binding"],
+    },
+    "spliced parent": {
+        "expected_proof_type": "signature covering the parent link (hash/nonce of the parent token)",
+        "missing": ["signed parent link binding (parent hash or nonce)",
+                    "issuer public key / certificate binding"],
+    },
+    "exceeded depth": {
+        "expected_proof_type": "signature chain whose each hop carries a depth bound the verifier counts",
+        "missing": ["signed depth-bound chain", "issuer public key / certificate binding"],
+    },
+    "non-monotonic expiry": {
+        "expected_proof_type": "trusted timestamp / signed expiry bound inside the delegation token",
+        "missing": ["trusted timestamp or signed expiry binding",
+                    "issuer public key / certificate binding"],
+    },
+    "revoked entry": {
+        "expected_proof_type": "signed revocation status (list or status answer) bound to the token",
+        "missing": ["revocation status / witness bound to the hop",
+                    "issuer public key / certificate binding"],
+    },
+    "replayed token": {
+        "expected_proof_type": "nonce/freshness witness with a replay registry the verifier consults",
+        "missing": ["nonce freshness witness / replay registry",
+                    "issuer public key / certificate binding"],
+    },
+}
+
+
+def _fields_in(hop):
+    """Every material-shaped field this hop carries (any of the four groups)."""
+    return sorted({n for names in MATERIAL_FIELDS.values() for n in names if n in hop})
+
+
+def _material(chain):
+    """kind -> 'ABSENT' | 'PRESENT: <fields>' and the flat field list, derived from the chain."""
+    material = {}
+    for kind, names in MATERIAL_FIELDS.items():
+        hits = sorted({n for h in chain for n in names if n in h})
+        material[kind] = ("PRESENT: " + ", ".join(hits)) if hits else "ABSENT"
+    fields = sorted({n for h in chain for n in _fields_in(h)})
+    return material, fields
 
 
 def _hops(cases, baseline=None):
@@ -47,7 +119,7 @@ def _hops(cases, baseline=None):
         else:
             chain = cases[name]()
         for i, hop in enumerate(chain):
-            found = [f for f in G.PROOF_FIELDS if f in hop]
+            found = _fields_in(hop)
             rows.append({
                 "id": "%s[%d]" % (name, i),
                 "case": name,
@@ -62,28 +134,31 @@ def _hops(cases, baseline=None):
 
 
 def _cases(cases, hops):
-    """One row per adversarial case. Status is derived from its hops, not typed."""
+    """One row per adversarial case. Status/material are derived from its hops."""
     rows = []
     for name in cases:
         chain = cases[name]()
         by_case = [h for h in hops if h["case"] == name]
-        material = any(h["proof_fields_present"] for h in by_case)
+        fields = sorted({n for h in by_case for n in h["proof_fields_present"]})
+        material, _chain_fields = _material(chain)
         rejections = W.rejections(chain)
+        exp = EXPECTATIONS.get(name, {
+            "expected_proof_type": "a digital signature over each delegation hop",
+            "missing": ["signed hop", "named verifier"],
+        })
         rows.append({
             "id": name,
             "input_object": "interop/wimse_vectors.py::CASES[%r]() (%d hop(s))" % (name, len(chain)),
             "hops": len(chain),
-            "expected_proof_type": "a digital signature over each delegation hop (the draft's proof form; not present in our fixtures)",
-            "material": {k: "ABSENT" for k in MATERIAL_KINDS},
+            "expected_proof_type": exp["expected_proof_type"],
+            "material": material,
+            "material_fields_present": fields,
             "verifier": "NONE — no verifier for the draft's tokens exists here; proof_gap.verify() verifies only our own HMAC construction",
             "expected_result": "reject",
             "actual_structural_result": ("reject: " + "; ".join(rejections)) if rejections else "NOT REJECTED",
-            "actual_cryptographic_result": "NOT EVALUATED — ABSENT" if not material else "material present but no verifier has judged it",
-            "missing": ["signed hop (sig/signature/jws/cose)",
-                        "issuer certificate / public key binding",
-                        "timestamp or freshness witness",
-                        "named verifier that accepts the draft's format and its negative controls"],
-            "status": "ABSENT" if not material else "PRESENT",
+            "actual_cryptographic_result": "NOT EVALUATED — ABSENT" if not fields else "material present but no verifier has judged it",
+            "missing": list(exp["missing"]),
+            "status": "ABSENT" if not fields else "PRESENT",
         })
     return rows
 
@@ -136,6 +211,7 @@ def build(cases=None, baseline=None):
     summary = {
         "cases": len(case_rows),
         "cases_absent": sum(1 for c in case_rows if c["status"] == "ABSENT"),
+        "cases_with_material": sum(1 for c in case_rows if c["status"] != "ABSENT"),
         "hops": len(hops),
         "hops_with_proof_material": sum(1 for h in hops if h["proof_fields_present"]),
         "proof_fields_counted": material,
@@ -158,7 +234,8 @@ def build(cases=None, baseline=None):
     return {
         "schema": "orb.proof-coverage/1",
         "note": ("per-case and per-hop register over interop/wimse_vectors.py; it records ABSENT, not "
-                 "verified. Derived by interop/proof_coverage.py --write; do not hand-edit."),
+                 "verified. Material fields are detected per kind (signature/certificate/timestamp/witness); "
+                 "derived by interop/proof_coverage.py --write; do not hand-edit."),
         "summary": summary,
         "claim_gate": gate,
         "cases": case_rows,
@@ -191,6 +268,15 @@ def check():
     return 0 if ok else 2
 
 
+def _with_field(name, field):
+    """A copy of `cases` where case `name`'s first hop carries `field`."""
+    cases = dict(W.CASES)
+    chain = [dict(h) for h in W.CASES[name]()]
+    chain[0][field] = "injected-not-verified"
+    cases[name] = lambda _c=chain: _c
+    return cases
+
+
 def selftest():
     d = build()
     c = {}
@@ -201,15 +287,29 @@ def selftest():
     c["the_count_is_derived_from_the_chains"] = (
         d["summary"]["hops_with_proof_material"] ==
         sum(G.proof_material(ch) for _n, ch in G.chains()))
-    # Negative control: add a proof-shaped field to one hop and the count must move.
+    c["each_case_names_its_own_expected_proof_type"] = (
+        len({row["expected_proof_type"] for row in d["cases"]}) == 7)
+    c["each_case_names_its_own_missing_item"] = (
+        len({tuple(row["missing"]) for row in d["cases"]}) == 7)
+    # Negative control: add proof-shaped material to one hop; the four groups are
+    # detected independently and the count must move.
     fake = [dict(h) for h in W.baseline()]
     fake[0]["sig"] = "not-verified"
     injected = build(baseline=fake)
     c["a_proof_shaped_field_is_counted_not_ignored"] = (
         injected["summary"]["hops_with_proof_material"] == 1)
-    c["a_proof_shaped_field_does_not_raise_cryptographic_verification"] = (
+    c["a_signature_field_does_not_raise_cryptographic_verification"] = (
         injected["summary"]["cryptographic_cases_verified"] == 0
         and injected["claim_gate"]["verdict"] == "REFUSE")
+    for kind, field in (("certificate", "certificate"), ("timestamp", "timestamp"),
+                        ("witness", "witness")):
+        injected_case = build(cases=_with_field("revoked entry", field))
+        row = [r for r in injected_case["cases"] if r["id"] == "revoked entry"][0]
+        c["injected_%s_is_detected_as_present" % kind] = (
+            row["status"] == "PRESENT" and row["material"][kind].startswith("PRESENT"))
+        c["injected_%s_does_not_open_the_gate" % kind] = (
+            injected_case["summary"]["cryptographic_cases_verified"] == 0
+            and injected_case["claim_gate"]["verdict"] == "REFUSE")
     c["structural_rejection_is_not_cryptographic_verification"] = (
         d["summary"]["structural_cases_rejected"] == 7
         and d["summary"]["cryptographic_cases_verified"] == 0)

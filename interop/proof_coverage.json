@@ -1,9 +1,10 @@
 {
  "schema": "orb.proof-coverage/1",
- "note": "per-case and per-hop register over interop/wimse_vectors.py; it records ABSENT, not verified. Derived by interop/proof_coverage.py --write; do not hand-edit.",
+ "note": "per-case and per-hop register over interop/wimse_vectors.py; it records ABSENT, not verified. Material fields are detected per kind (signature/certificate/timestamp/witness); derived by interop/proof_coverage.py --write; do not hand-edit.",
  "summary": {
   "cases": 7,
   "cases_absent": 7,
+  "cases_with_material": 0,
   "hops": 22,
   "hops_with_proof_material": 0,
   "proof_fields_counted": 0,
@@ -27,22 +28,21 @@
    "id": "widened scope",
    "input_object": "interop/wimse_vectors.py::CASES['widened scope']() (2 hop(s))",
    "hops": 2,
-   "expected_proof_type": "a digital signature over each delegation hop (the draft's proof form; not present in our fixtures)",
+   "expected_proof_type": "issuer signature over the child delegation's ops/ceiling commitment",
    "material": {
     "signature": "ABSENT",
     "certificate": "ABSENT",
     "timestamp": "ABSENT",
     "witness": "ABSENT"
    },
+   "material_fields_present": [],
    "verifier": "NONE — no verifier for the draft's tokens exists here; proof_gap.verify() verifies only our own HMAC construction",
    "expected_result": "reject",
    "actual_structural_result": "reject: exceeded ceiling; widened scope",
    "actual_cryptographic_result": "NOT EVALUATED — ABSENT",
    "missing": [
-    "signed hop (sig/signature/jws/cose)",
-    "issuer certificate / public key binding",
-    "timestamp or freshness witness",
-    "named verifier that accepts the draft's format and its negative controls"
+    "signature over the child hop's ops (scope) commitment",
+    "issuer public key / certificate binding"
    ],
    "status": "ABSENT"
   },
@@ -50,22 +50,21 @@
    "id": "exceeded ceiling",
    "input_object": "interop/wimse_vectors.py::CASES['exceeded ceiling']() (1 hop(s))",
    "hops": 1,
-   "expected_proof_type": "a digital signature over each delegation hop (the draft's proof form; not present in our fixtures)",
+   "expected_proof_type": "issuer signature over the root delegation's ops and ceiling",
    "material": {
     "signature": "ABSENT",
     "certificate": "ABSENT",
     "timestamp": "ABSENT",
     "witness": "ABSENT"
    },
+   "material_fields_present": [],
    "verifier": "NONE — no verifier for the draft's tokens exists here; proof_gap.verify() verifies only our own HMAC construction",
    "expected_result": "reject",
    "actual_structural_result": "reject: exceeded ceiling",
    "actual_cryptographic_result": "NOT EVALUATED — ABSENT",
    "missing": [
-    "signed hop (sig/signature/jws/cose)",
-    "issuer certificate / public key binding",
-    "timestamp or freshness witness",
-    "named verifier that accepts the draft's format and its negative controls"
+    "signature over the root hop's ops/ceiling",
+    "issuer public key / certificate binding"
    ],
    "status": "ABSENT"
   },
@@ -73,22 +72,21 @@
    "id": "spliced parent",
    "input_object": "interop/wimse_vectors.py::CASES['spliced parent']() (2 hop(s))",
    "hops": 2,
-   "expected_proof_type": "a digital signature over each delegation hop (the draft's proof form; not present in our fixtures)",
+   "expected_proof_type": "signature covering the parent link (hash/nonce of the parent token)",
    "material": {
     "signature": "ABSENT",
     "certificate": "ABSENT",
     "timestamp": "ABSENT",
     "witness": "ABSENT"
    },
+   "material_fields_present": [],
    "verifier": "NONE — no verifier for the draft's tokens exists here; proof_gap.verify() verifies only our own HMAC construction",
    "expected_result": "reject",
    "actual_structural_result": "reject: spliced parent",
    "actual_cryptographic_result": "NOT EVALUATED — ABSENT",
    "missing": [
-    "signed hop (sig/signature/jws/cose)",
-    "issuer certificate / public key binding",
-    "timestamp or freshness witness",
-    "named verifier that accepts the draft's format and its negative controls"
+    "signed parent link binding (parent hash or nonce)",
+    "issuer public key / certificate binding"
    ],
    "status": "ABSENT"
   },
@@ -96,22 +94,21 @@
    "id": "exceeded depth",
    "input_object": "interop/wimse_vectors.py::CASES['exceeded depth']() (6 hop(s))",
    "hops": 6,
-   "expected_proof_type": "a digital signature over each delegation hop (the draft's proof form; not present in our fixtures)",
+   "expected_proof_type": "signature chain whose each hop carries a depth bound the verifier counts",
    "material": {
     "signature": "ABSENT",
     "certificate": "ABSENT",
     "timestamp": "ABSENT",
     "witness": "ABSENT"
    },
+   "material_fields_present": [],
    "verifier": "NONE — no verifier for the draft's tokens exists here; proof_gap.verify() verifies only our own HMAC construction",
    "expected_result": "reject",
    "actual_structural_result": "reject: exceeded depth; non-monotonic expiry",
    "actual_cryptographic_result": "NOT EVALUATED — ABSENT",
    "missing": [
-    "signed hop (sig/signature/jws/cose)",
-    "issuer certificate / public key binding",
-    "timestamp or freshness witness",
-    "named verifier that accepts the draft's format and its negative controls"
+    "signed depth-bound chain",
+    "issuer public key / certificate binding"
    ],
    "status": "ABSENT"
   },
@@ -119,22 +116,21 @@
    "id": "non-monotonic expiry",
    "input_object": "interop/wimse_vectors.py::CASES['non-monotonic expiry']() (2 hop(s))",
    "hops": 2,
-   "expected_proof_type": "a digital signature over each delegation hop (the draft's proof form; not present in our fixtures)",
+   "expected_proof_type": "trusted timestamp / signed expiry bound inside the delegation token",
    "material": {
     "signature": "ABSENT",
     "certificate": "ABSENT",
     "timestamp": "ABSENT",
     "witness": "ABSENT"
    },
+   "material_fields_present": [],
    "verifier": "NONE — no verifier for the draft's tokens exists here; proof_gap.verify() verifies only our own HMAC construction",
    "expected_result": "reject",
    "actual_structural_result": "reject: non-monotonic expiry",
    "actual_cryptographic_result": "NOT EVALUATED — ABSENT",
    "missing": [
-    "signed hop (sig/signature/jws/cose)",
-    "issuer certificate / public key binding",
-    "timestamp or freshness witness",
-    "named verifier that accepts the draft's format and its negative controls"
+    "trusted timestamp or signed expiry binding",
+    "issuer public key / certificate binding"
    ],
    "status": "ABSENT"
   },
@@ -142,22 +138,21 @@
    "id": "revoked entry",
    "input_object": "interop/wimse_vectors.py::CASES['revoked entry']() (3 hop(s))",
    "hops": 3,
-   "expected_proof_type": "a digital signature over each delegation hop (the draft's proof form; not present in our fixtures)",
+   "expected_proof_type": "signed revocation status (list or status answer) bound to the token",
    "material": {
     "signature": "ABSENT",
     "certificate": "ABSENT",
     "timestamp": "ABSENT",
     "witness": "ABSENT"
    },
+   "material_fields_present": [],
    "verifier": "NONE — no verifier for the draft's tokens exists here; proof_gap.verify() verifies only our own HMAC construction",
    "expected_result": "reject",
    "actual_structural_result": "reject: revoked entry",
    "actual_cryptographic_result": "NOT EVALUATED — ABSENT",
    "missing": [
-    "signed hop (sig/signature/jws/cose)",
-    "issuer certificate / public key binding",
-    "timestamp or freshness witness",
-    "named verifier that accepts the draft's format and its negative controls"
+    "revocation status / witness bound to the hop",
+    "issuer public key / certificate binding"
    ],
    "status": "ABSENT"
   },
@@ -165,22 +160,21 @@
    "id": "replayed token",
    "input_object": "interop/wimse_vectors.py::CASES['replayed token']() (3 hop(s))",
    "hops": 3,
-   "expected_proof_type": "a digital signature over each delegation hop (the draft's proof form; not present in our fixtures)",
+   "expected_proof_type": "nonce/freshness witness with a replay registry the verifier consults",
    "material": {
     "signature": "ABSENT",
     "certificate": "ABSENT",
     "timestamp": "ABSENT",
     "witness": "ABSENT"
    },
+   "material_fields_present": [],
    "verifier": "NONE — no verifier for the draft's tokens exists here; proof_gap.verify() verifies only our own HMAC construction",
    "expected_result": "reject",
    "actual_structural_result": "reject: replayed token",
    "actual_cryptographic_result": "NOT EVALUATED — ABSENT",
    "missing": [
-    "signed hop (sig/signature/jws/cose)",
-    "issuer certificate / public key binding",
-    "timestamp or freshness witness",
-    "named verifier that accepts the draft's format and its negative controls"
+    "nonce freshness witness / replay registry",
+    "issuer public key / certificate binding"
    ],
    "status": "ABSENT"
   }
