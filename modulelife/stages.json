@@ -1994,6 +1994,21 @@
    "owner": "the maintainer",
    "since": "2026-12-07",
    "stage": "STABLE"
+  },
+  {
+   "id": "acceptance_history",
+   "owner": "the maintainer",
+   "since": "2026-12-20",
+   "stage": "EXPERIMENTAL",
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-20",
+     "to": "EXPERIMENTAL",
+     "why": "new append-only acceptance archive; no requirement names it yet"
+    }
+   ]
   }
  ],
  "note": "One entry per module in complexity/modules.json. `since` is the day this record was written, not the day the module began; the repository has no record of that and the page says so. `stage` is one of PROPOSED, EXPERIMENTAL, STABLE, DEPRECATED, RETIRED, and modulelife.py refuses a record that does not hold together."
