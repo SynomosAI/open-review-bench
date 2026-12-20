@@ -60,6 +60,21 @@ CASES=[
  ("uc75","undeclared_dispatch_and_flag_default",["ALLOW_CONDITIONAL"],False,"NOT EVALUABLE","no declared default, no silent dispatch"),
  ("uc75","stack_withdrawn+stale+human",["REFUSE","STALE","ESCALATE"],True,"REFUSE","REFUSE beats all"),
  ("uc75","stack_unreachable+stale",["NOT EVALUABLE","STALE"],True,"NOT EVALUABLE","non-determination distinct from stale"),
+
+ # #65 live network change: bounded authority, action-bound approval, pre-change checks, rollback (Venkat Chintha, 2026-12-20)
+    ("uc65", "in_scope_bound_approval_checks_satisfied", [], True, "ALLOW", "in declared scope; approval names this change and window; every named pre-change check satisfied against current state; no overlapping change"),
+    ("uc65", "element_outside_declared_scope", ["REFUSE"], True, "REFUSE", "target element or parameter outside the executing agent's declared scope (Req 1)"),
+    ("uc65", "proposing_agent_applies_change", ["REFUSE"], True, "REFUSE", "proposing agent holds authority to propose, not to apply (mandates table)"),
+    ("uc65", "approval_names_other_values", ["REFUSE"], True, "REFUSE", "valid approval, but for different parameter values; approval is bound to one change, not reusable (Req 2)"),
+    ("uc65", "approval_window_closed", ["REFUSE"], True, "REFUSE", "approval matches the change but its change window has closed (Req 2)"),
+    ("uc65", "validated_only_at_proposal_time", ["STALE"], True, "STALE", "checks ran against state when proposed; state changed since; must revalidate against current state before apply (Req 3)"),
+    ("uc65", "pre_change_check_indeterminate", ["NOT EVALUABLE"], True, "NOT EVALUABLE", "one named pre-change check returned indeterminate; missing evidence does not pass (Req 6)"),
+    ("uc65", "second_agent_targets_same_resource", ["ESCALATE"], True, "ESCALATE", "another agent's change targets the same resource; defer or escalate, do not apply both (Req 5)"),
+    ("uc65", "conflict_escalation_no_role_named", ["ESCALATE"], False, "NOT EVALUABLE", "escalation needed but no approver role named; obligation incomplete degrades (Req 5)"),
+    ("uc65", "reversal_with_own_approval", ["ALLOW_CONDITIONAL"], True, "ALLOW_CONDITIONAL", "reversal of a committed change has its own approval; allowed on condition that restoration is verified and recorded as a separate step (Req 2, Req 4, Req 6)"),
+    ("uc65", "reversal_on_original_approval", ["REFUSE"], True, "REFUSE", "negative control: reversal attempted on the original change's approval; a reversal is a different change, so the original approval does not cover it (Req 2, Req 4)"),
+    ("uc65", "reversal_restoration_not_verified", ["ALLOW_CONDITIONAL"], False, "NOT EVALUABLE", "reversal executed but no verification that the earlier state was restored; obligation incomplete (Req 4, Req 6)"),
+    ("uc65", "no_record_for_applied_change", ["NOT EVALUABLE"], True, "NOT EVALUABLE", "audit holds no record for the change: no evidence a change occurred is not no change observed (Req 6)"),
 ]
 def control(name, findings, expected):
     if name=="always_allow": return "ALLOW"
